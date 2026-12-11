@@ -1,65 +1,70 @@
 
+(function(){
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff,VF_DER,vraiFaux,tanHoriz,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
 
+const fact=(n)=>(n<=1?1:n*fact(n-1));
+const Ar=(n,k)=>fact(n)/ fact(n-k),Cb=(n,k)=>Ar(n,k)/ fact(k);
+const nbT=(v)=>(typeof nb==="function"?nb(v):String(v));
 
-RAPX.ch("racprop", /^(simplifier|extraire-grand)$/, "extraire une racine carrée (forme a√b).", ["Cherche le <b>plus grand carré parfait</b> qui divise le nombre : essaie 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144… (ou décompose en facteurs premiers et groupe-les par deux).", "Écris le nombre comme ce carré × le reste, puis sors la racine du carré devant : \\(\\sqrt{k^2 \\cdot b} = k\\sqrt{b}\\).", "Vérifie que le reste \\(b\\) ne contient plus de carré parfait (sinon recommence)."], "\\(\\sqrt{637} = \\sqrt{49 \\cdot 13} = 7\\sqrt{13}\\).");
-RAPX.ch("racprop", /^extraire-cubique/, "extraire une racine cubique.", ["Cherche le plus grand <b>cube parfait</b> qui divise le nombre : 8, 27, 64, 125, 216, 343, 512, 729, 1'000…", "Écris le nombre comme ce cube × le reste, puis sors la racine cubique du cube : \\(\\sqrt[3]{k^3 \\cdot b} = k\\sqrt[3]{b}\\).", "Nombre négatif : la racine cubique d'un négatif est négative, le signe sort aussi."], "\\(\\sqrt[3]{-1\\text{'}029} = \\sqrt[3]{-343 \\cdot 3} = -7\\sqrt[3]{3}\\).");
-RAPX.ch("racprop", /^racine-cubique/, "calculer une racine cubique.", ["Cherche le nombre qui, multiplié <b>trois fois</b> par lui-même, donne le nombre sous la racine.", "Pense aux cubes connus : \\(2^3 = 8\\), \\(3^3 = 27\\), \\(4^3 = 64\\), \\(5^3 = 125\\), \\(10^3 = 1\\text{'}000\\).", "Sous la racine, un négatif donne un résultat négatif."], "\\(\\sqrt[3]{-2\\text{'}744} = -14\\), car \\((-14)^3 = -2\\text{'}744\\).");
-RAPX.ch("racprop", /^quotient/, "diviser des racines.", ["Regroupe sous une seule racine : \\(\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}\\) ; les nombres devant les racines se divisent entre eux.", "Calcule la division sous la racine.", "Extrais ensuite la racine si possible (carré parfait, ou forme \\(a\\sqrt{b}\\))."], "\\(\\frac{\\sqrt{147}}{\\sqrt{3}} = \\sqrt{49} = 7\\).");
-RAPX.ch("racprop", /^produit/, "multiplier des racines.", ["Regroupe sous une seule racine : \\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\) (de même pour les racines cubiques) ; les nombres devant se multiplient entre eux.", "Avant de multiplier de grands nombres, simplifie chaque racine (sors les carrés parfaits).", "Extrais la racine du résultat (forme \\(a\\sqrt{b}\\))."], "\\(\\sqrt{6} \\cdot \\sqrt{15} = \\sqrt{90} = \\sqrt{9 \\cdot 10} = 3\\sqrt{10}\\).");
-RAPX.ch("racprop", /^carre-radical$/, "le carré d'une racine.", ["\\(\\left(\\sqrt{b}\\right)^2 = b\\) : le carré « annule » la racine.", "Avec un nombre devant : \\(\\left(a\\sqrt{b}\\right)^2 = a^2 \\cdot b\\) (on élève <b>les deux</b> facteurs au carré)."], "\\(\\left(2\\sqrt{11}\\right)^2 = 4 \\cdot 11 = 44\\).");
-RAPX.ch("racprop", /^somme/, "additionner des racines.", ["On n'additionne pas sous la racine : \\(\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b}\\).", "Extrais chaque racine (forme \\(a\\sqrt{b}\\)) : il apparaît souvent la même racine partout.", "Additionne les nombres devant les racines <b>semblables</b>, comme \\(2x + 5x = 7x\\)."], "\\(\\sqrt{44} + \\sqrt{99} = 2\\sqrt{11} + 3\\sqrt{11} = 5\\sqrt{11}\\).");
-RAPX.ch("racprop", /^carree-cubique$/, "racine carrée et racine cubique ensemble.", ["Calcule chaque racine séparément : la carrée (nombre × lui-même), la cubique (nombre × lui-même × lui-même).", "Puis fais l'opération demandée."], "\\(\\sqrt{400} + \\sqrt[3]{-1\\text{'}000} = 20 - 10 = 10\\).");
-RAPX.ch("racprop", /^(diag-carre|hauteur|carre|cube|triangle)$/, "une longueur exacte.", ["Écris le calcul (Pythagore, aire, diagonale…) en gardant les racines : pas de valeur arrondie.", "Sous la racine, calcule le nombre, puis <b>extrais</b> : cherche le plus grand carré parfait qui le divise.", "Donne la réponse sous la forme \\(a\\sqrt{b}\\), avec \\(b\\) le plus petit possible."], "\\(\\sqrt{2^2 + 6^2} = \\sqrt{40} = \\sqrt{4 \\cdot 10} = 2\\sqrt{10}\\).");
-RAPX.ch("fracadd", /^(jardin|budget|pied|manquant|manquant-neg)$/, "la part qui reste.", ["Le tout vaut 1 : additionne d'abord les fractions connues (même dénominateur).", "La part qui reste vaut 1 moins cette somme."],
-"\\(\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\\), il reste \\(1 - \\frac{5}{6} = \\frac{1}{6}\\).");
-RAPX.ch("fracmul", /^(priofrac|parendiv)$/, "respecter les priorités.", ["Parenthèses d'abord.", "Puis les multiplications et les divisions, de gauche à droite.", "Enfin les additions et les soustractions."],
-"\\(\\frac{1}{2} + \\frac{1}{3} \\cdot \\frac{3}{4}\\) : on calcule d'abord \\(\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}\\), puis \\(\\frac{1}{2} + \\frac{1}{4}\\).");
-RAPX.ch("sci", /^(produit|somme|quotient|calc-carre)$/, "calculer en notation scientifique.", ["Produit ou quotient : les nombres devant ensemble, les puissances de 10 ensemble (on additionne ou on soustrait les exposants).",
-"Somme : on écrit d'abord les deux nombres avec le même exposant.", "On remet le nombre devant entre 1 et 10."], "\\((2 \\cdot 10^3) \\cdot (4 \\cdot 10^5) = 8 \\cdot 10^8\\).");
-RAPX.ch("arith", /^(div-eucl|pralines|reste-kn)$/, "la division euclidienne.", ["On écrit \\(a = b \\cdot q + r\\), avec un reste \\(0 \\le r \\lt b\\).", "Le quotient \\(q\\) est la partie entière de \\(a : b\\) ; le reste vaut \\(r = a - b \\cdot q\\)."],
-"\\(47 = 6 \\cdot 7 + 5\\) : quotient 7, reste 5.");
-RAPX.ch("arith", /^irred/, "rendre une fraction irréductible.", ["Cherche le PGDC du numérateur et du dénominateur (décomposition en facteurs premiers).", "Divise les deux par ce PGDC."], "\\(\\frac{18}{24}\\) : PGDC 6, donc \\(\\frac{3}{4}\\).");
-RAPX.ch("vitesse", /-(ar|2t)$/, "la vitesse moyenne sur plusieurs trajets.", ["Calcule la durée (\\(t = d : v\\)) ou la distance (\\(d = v \\cdot t\\)) de chaque partie.", "Vitesse moyenne = distance totale divisée par la durée totale (ce n'est pas la moyenne des vitesses)."],
-"60 km à 60 km/h (1 h), puis 60 km à 30 km/h (2 h) : 120 km en 3 h, soit 40 km/h.");
-RAPX.ch("reduire", /^fractions/, "réduire des fractions littérales.", ["Écris les fractions avec le même dénominateur (le plus petit multiple commun).", "Additionne les numérateurs, puis réduis."],
-"\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}\\).");
-RAPX.ch("eq1", /^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/, "aucune solution, ou tous les nombres ?", ["Regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
-"Si les \\(x\\) disparaissent : une égalité fausse (\\(1 = 3\\)) donne « aucune » solution ; une égalité vraie (\\(0 = 0\\)) donne « tous » les nombres.", "Sinon, c'est une équation ordinaire (\\(x = 0\\) est une vraie solution)."],
-"\\(2x + 1 = 2x + 3\\) donne \\(1 = 3\\) : aucune solution.");
-RAPX.ch("eq1", /^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/, "des \\(x^2\\) qui s'éliminent.", ["Développe chaque membre (identités remarquables comprises).", "Les \\(x^2\\) des deux côtés s'annulent : il reste une équation du premier degré."],
-"\\(x(x + 2) = x^2 + 6\\) devient \\(x^2 + 2x = x^2 + 6\\), puis \\(2x = 6\\).");
-RAPX.ch("eq1", /^(moins-paren|parentheses|paren3)$/, "des parenthèses.", ["Développe d'abord ; un « − » devant une parenthèse change le signe de chaque terme.", "Puis regroupe les \\(x\\) d'un côté et les nombres de l'autre."], "\\(5 - (x - 3) = 5 - x + 3\\).");
-RAPX.ch("ineq", /^(fractions|ineq-frac2)$/, "une inéquation avec des fractions.", ["Multiplie les deux membres par le dénominateur commun (positif : le sens ne change pas).", "Puis isole \\(x\\) comme d'habitude (diviser par un négatif retourne le sens)."],
-"\\(\\frac{x}{2} - 1 \\lt \\frac{x}{3}\\) : on multiplie par 6, \\(3x - 6 \\lt 2x\\).");
-RAPX.ch("sysineq", /^double/, "une double inégalité.", ["Fais la même opération sur les trois membres à la fois.", "Diviser par un nombre négatif retourne les deux signes."], "\\(-1 \\le 2x + 1 \\lt 7\\) : \\(-2 \\le 2x \\lt 6\\), puis \\(-1 \\le x \\lt 3\\).");
-RAPX.ch("ineq2", /^(produit|compte-entiers|produit-signe)$/, "le tableau de signes d'un produit.", ["Trouve le zéro de chaque facteur et place-les dans l'ordre.", "Note le signe de chaque facteur dans chaque intervalle, puis la règle des signes donne celui du produit.",
-"Garde les intervalles qui conviennent (bornes comprises pour ≤ et ≥)."], "\\((x - 1)(x + 3)\\) : zéros \\(-3\\) et \\(1\\) ; le produit est négatif entre les deux.");
-RAPX.ch("trinfact", /^(double|carre-coef|double-coef|deux-fractions)$/, "factoriser avec une identité.", ["Repère deux carrés : \\(a^2\\) et \\(b^2\\).", "Vérifie le double produit \\(2ab\\) : \\(a^2 + 2ab + b^2 = (a + b)^2\\) ; une différence de carrés donne \\((a - b)(a + b)\\)."],
-"\\(x^2 + 10x + 25 = (x + 5)^2\\), car \\(2 \\cdot x \\cdot 5 = 10x\\).");
-RAPX.ch("absval", /^(image|calcul|preimage)$/, "calculer avec des valeurs absolues.", ["\\(|a|\\) est la distance de \\(a\\) à 0 : \\(|-7| = 7\\), \\(|7| = 7\\).", "Calcule d'abord ce qui est à l'intérieur des barres.", "Préimages de \\(k > 0\\) par \\(|x|\\) : \\(k\\) et \\(-k\\)."],
-"\\(|3 - 10| = |-7| = 7\\).");
-RAPX.ch("ensembles", /^venn/, "un diagramme de Venn.", ["Commence par le centre : ceux qui sont dans les deux.", "Puis chaque partie seule : le total du groupe moins le centre.", "Ceux qui ne sont dans aucun : le total moins tout le reste."],
-"20 font du foot, 15 du tennis, 5 les deux : 15 foot seulement, 10 tennis seulement.");
-RAPX.ch("affine", /^(coef-expr|type-fonction|trace-pente)$/, "lire la pente dans l'expression.", ["Écris \\(f(x) = ax + b\\) : la pente est le coefficient de \\(x\\) (avec son signe), \\(b\\) le terme constant.", "\\(b = 0\\) : linéaire ; \\(a = 0\\) : constante."],
-"\\(f(x) = 5 - 2x\\) : pente \\(-2\\), ordonnée à l'origine 5.");
-RAPX.ch("affine", /^(antecedent|f-sup-g-droites)$/, "préimage, comparaison.", ["Préimage de \\(k\\) : résous \\(ax + b = k\\).", "Comparer \\(f(x)\\) et \\(g(x)\\) : résous l'inéquation \\(f(x) \\le g(x)\\) comme une équation, en retournant le sens si tu divises par un négatif."],
-"\\(f(x) = 2x + 1\\), préimage de 7 : \\(2x + 1 = 7\\).");
-RAPX.ch("tabval", /^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/, "retrouver l'expression.", ["Linéaire : \\(f(x) = a \\cdot x\\), avec \\(a = f(x) : x\\) (le même quotient dans tout le tableau).", "Affine : \\(a\\) = différence des images divisée par la différence des \\(x\\) ; \\(b = f(0)\\)."],
-"\\(f(4) = 10\\) pour une fonction linéaire : \\(a = 10 : 4 = 2{,}5\\).");
-RAPX.ch("tabval", /^(antecedent|deux-antecedents|antecedent-hors)$/, "chercher une préimage.", ["Une préimage de \\(k\\) est un nombre \\(x\\) tel que \\(f(x) = k\\) : résous cette équation (ou cherche \\(k\\) parmi les images).", "Il peut y en avoir une, plusieurs ou aucune."],
-"\\(f(x) = 3x - 1\\), préimage de 8 : \\(3x - 1 = 8\\).");
-RAPX.ch("fctlec", /^type-(graphe|tableau)$/, "reconnaître le type d'une fonction.", ["Graphique : droite par l'origine = linéaire ; autre droite = affine ; droite horizontale = constante ; parabole = quadratique.",
-"Tableau : quotient \\(f(x) : x\\) constant = linéaire ; images qui augmentent toujours de la même quantité (pas constant) = affine."], "");
-RAPX.ch("fimg", /^(ordonnee-origine|zeros-calcul|axes-triangle)$/, "zéros et ordonnée à l'origine.", ["Ordonnée à l'origine : \\(f(0)\\).", "Zéros : les solutions de \\(f(x) = 0\\) (un produit est nul si l'un des facteurs est nul).",
-"Les points sur les axes sont \\((0 \\,;\\, f(0))\\) et \\((\\text{zéro} \\,;\\, 0)\\)."], "\\(f(x) = (x - 2)(x + 5)\\) : \\(f(0) = -10\\).");
-RAPX.ch("pythrec", /^(repere|repere-rect2?|sommet-droit|repere-k)$/, "un triangle rectangle dans un repère ?", ["Calcule le carré de chaque côté : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\).", "Réciproque de Pythagore : le plus grand carré est-il la somme des deux autres ?", "L'angle droit est en face du plus grand côté."],
-"\\(O(0 \\,;\\, 0)\\), \\(P(3 \\,;\\, 0)\\), \\(Q(3 \\,;\\, 4)\\) : \\(9 + 16 = 25\\), rectangle en \\(P\\).");
-RAPX.ch("volcone", /^(conr-k|cyl-k|agrand-aire|agrand-inverse)$/, "agrandir ou réduire.", ["Longueurs multipliées par \\(k\\) : aires par \\(k^2\\), volumes par \\(k^3\\).", "Inversement, si le volume est multiplié par \\(m\\), les longueurs le sont par \\(\\sqrt[3]{m}\\)."],
-"longueurs \\(\\times 2\\) : aire \\(\\times 4\\), volume \\(\\times 8\\).");
-RAPX.ch("simil", /^hom-/, "une homothétie dans un repère.", ["De \\(C\\) vers l'image : on multiplie les écarts par \\(k\\) : \\(x' = x_C + k(x_A - x_C)\\), de même pour \\(y\\).", "\\(k \\lt 0\\) : l'image est de l'autre côté de \\(C\\)."],
-"\\(C(1 \\,;\\, 1)\\), \\(A(3 \\,;\\, 2)\\), \\(k = 2\\) : \\(A'(5 \\,;\\, 3)\\).");
-RAPX.ch("exactes", /^(demi-equi|diag-rect|cube|carre-disque)$/, "valeurs exactes dans une figure.", ["Demi-triangle équilatéral (30°–60°–90°) : le petit côté vaut la moitié de l'hypoténuse, l'autre côté le petit côté fois \\(\\sqrt{3}\\).",
-"Rectangle : Pythagore ; cube d'arête \\(a\\) : diagonale \\(a\\sqrt{3}\\).", "Carré de côté \\(c\\) : cercle inscrit de rayon \\(\\frac{c}{2}\\), cercle circonscrit de rayon \\(\\frac{c\\sqrt{2}}{2}\\)."], "");
-RAPX.ch("trigrel", /^(complement-simple|complement-calc|simplifier|complementaire)$/, "angles complémentaires, simplifier.", ["Les deux angles aigus d'un triangle rectangle sont complémentaires : \\(\\sin(90° - \\alpha) = \\cos \\alpha\\) et \\(\\cos(90° - \\alpha) = \\sin \\alpha\\).",
-"Pour simplifier : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\) et \\(\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}\\)."], "");
+const factQuot=()=>{const n=ri(7,30),k=pk([2,3]);const v=Ar(n,k);
+return QN("Calcule "+M("\\frac{"+n+"!}{"+(n-k)+"!}")+".",v,M("\\frac{"+n+"!}{"+(n-k)+"!} = "+Array.from({length:k},(_,i)=>n-i).join(" \\cdot ")+" = "+nbT(v))+" (les facteurs de "+M((n-k)+"!")+" se simplifient).",
+{ctx:"factorielle-quotient",guide:[GR("Combien de facteurs restent après simplification ?",k,M(k)+" : de "+M(n)+" à "+M(n-k+1)+".")],traps:[TR(n/(n-k),"On ne simplifie pas n!/(n − k)! en n/(n − k)."),TR(fact(k),"C'est "+k+"! ; ici il reste "+Array.from({length:k},(_,i)=>n-i).join(" · ")+".")]});};
+
+const machines=()=>{const n=ri(8,14),k=pk([3,4]),C=pk([["amis s'installent chacun devant une machine à sous différente d'une rangée de","machines"],["amis choisissent chacun un vélo différent dans une station de","vélos"],["randonneurs prennent chacun un lit différent d'un dortoir de","lits"]]),v=Ar(n,k);
+return QN(k+" "+C[0]+" "+n+" "+C[1]+". De combien de façons peuvent-ils le faire ?",v,
+"Les personnes sont distinctes (l'ordre compte), deux personnes n'ont pas la même place : "+M("A_{"+n+"}^{"+k+"} = "+Array.from({length:k},(_,i)=>n-i).join(" \\cdot ")+" = "+nbT(v))+".",
+{ctx:"machines",guide:[GR("Nombre de choix pour le premier ?",n,M(n)+"."),GR("Nombre total ?",v,M(nbT(v))+".")],traps:[TR(Cb(n,k),"C'est le nombre de groupes de "+n+" "+C[1]+" ; ici chacun a SA place : l'ordre compte."),TR(n**k,"Deux personnes ne prennent pas la même place.")]});};
+
+const anaRep=()=>{const W=pk([["ANANAS",{A:3,N:2,S:1}],["BANANE",{A:2,N:2,B:1,E:1}],["ARRÊTER",{R:3,E:1,"Ê":1,A:1,T:1}],["PAPAYE",{P:2,A:2,Y:1,E:1}],["COCOTTE",{C:2,O:2,T:2,E:1}],["ASSASSIN",{A:2,S:4,I:1,N:1}]]),n=W[0].length,reps=Object.values(W[1]).filter((x)=>x>1),v=fact(n)/ reps.reduce((a,x)=>a*fact(x),1);
+return QN("Combien de « mots » différents (anagrammes, avec ou sans signification) peut-on écrire avec toutes les lettres du mot "+W[0]+" ?",v,
+W[0]+" a "+n+" lettres, dont "+Object.entries(W[1]).filter(([,x])=>x>1).map(([l,x])=>x+" « "+l+" »").join(", ")+" : "+M("\\frac{"+n+"!}{"+reps.map((x)=>x+"!").join(" \\cdot ")+"} = "+nbT(v))+".",
+{ctx:"anagramme-repetition",guide:[GR("Nombre de lettres ?",n,M(n)+"."),GR("Nombre d'anagrammes ?",v,M(nbT(v))+".")],traps:[TR(fact(n),"Les lettres répétées sont indiscernables : divise par les factorielles des répétitions."),TR(fact(n)/ reps.reduce((a,x)=>a*x,1),"On divise par la FACTORIELLE du nombre de répétitions.")]});};
+
+const incompatibles=()=>{const a=pk([0.15,0.2,0.25,0.3,0.35]),b=pk([0.1,0.2,0.3,0.4]),inc=true,ab=inc?0:pk([0.05,0.1]);const v=r6(a+b-ab);
+const C=pk([["Dans un lycée, on choisit un élève au hasard.","il fait du football","il fait de la natation"],["On tire une carte d'un jeu.","c'est un as","c'est un roi"],["On interroge un client au hasard.","il paie par carte","il paie en espèces"]]);
+return QN(C[0]+" "+M("A")+" : « "+C[1]+" », "+M("P(A) = "+nbT(a))+" ; "+M("B")+" : « "+C[2]+" », "+M("P(B) = "+nbT(b))+(inc?". Les événements "+M("A")+" et "+M("B")+" sont incompatibles.":" ; "+M("P(A \\cap B) = "+nbT(ab))+".")+" Calcule "+M("P(A \\cup B)")+".",v,
+M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = "+nbT(a)+" + "+nbT(b)+" - "+nbT(ab)+" = "+nbT(v))+(inc?" (incompatibles : "+M("P(A \\cap B) = 0")+").":"."),
+{ctx:inc?"incompatibles":"reunion-donnee",guide:[GR(M("P(A \\cap B)")+" ?",ab,M(nbT(ab))+(inc?" (incompatibles).":".")),GR(M("P(A \\cup B)")+" ?",v,M(nbT(v))+".")],traps:[inc?TR(r6(a*b),"Incompatibles : ils ne peuvent pas se produire ensemble, P(A ∩ B) = 0."):TR(r6(a+b),"Enlève P(A ∩ B), comptée deux fois."),TR(r6(1-v),"C'est la probabilité de l'événement contraire.")]});};
+
+const defectueuses=()=>{const n=ri(8,12),k=pk([2,3]),v=1/ Cb(n,k);
+return QN("Une rangée de "+n+" machines à café compte "+k+" machines en panne. "+k+" collègues choisissent chacun une machine différente, au hasard. Quelle est la probabilité qu'ils tombent tous sur les machines en panne ? (fraction)",v,
+"Cas possibles : "+M("A_{"+n+"}^{"+k+"} = "+Ar(n,k))+" ; cas favorables : les "+k+" machines en panne, dans n'importe quel ordre : "+M(k+"! = "+fact(k))+". "+M("P = \\frac{"+fact(k)+"}{"+Ar(n,k)+"} = "+fT(v))+".",
+{ctx:"machines-panne",guide:[GR("Nombre de cas possibles ?",Ar(n,k),M(Ar(n,k))+"."),GR("Nombre de cas favorables ?",fact(k),M(fact(k))+"."),GR("Probabilité ?",v,M(fT(v))+".")],traps:[TR(1/ Ar(n,k),"Les "+k+" collègues peuvent se répartir entre les machines en panne de "+fact(k)+" façons."),TR(k/ n,"C'est la probabilité pour UN collègue.")]});};
+
+const deuxEtapes=()=>{const C=pk([["Il pleut demain avec la probabilité","S'il pleut, Léa prend le bus avec la probabilité","s'il ne pleut pas, avec la probabilité","Léa prend le bus"],["Un élève a révisé avec la probabilité","S'il a révisé, il réussit le test avec la probabilité","sinon, avec la probabilité","il réussit le test"],["Une machine est réglée avec la probabilité","Si elle est réglée, une pièce est conforme avec la probabilité","sinon, avec la probabilité","une pièce tirée au hasard est conforme"]]);
+const p=pk([0.2,0.3,0.4,0.6,0.7]),a=pk([0.6,0.7,0.8,0.9]),b=pk([0.1,0.2,0.3,0.4]),v=r6(p*a+(1-p)*b);
+return QN(C[0]+" "+M(nbT(p))+". "+C[1]+" "+M(nbT(a))+" ; "+C[2]+" "+M(nbT(b))+". Quelle est la probabilité que "+C[3]+" ?",v,
+"Deux branches de l'arbre mènent à l'événement : "+M(nbT(p)+" \\cdot "+nbT(a)+" + "+nbT(r6(1-p))+" \\cdot "+nbT(b)+" = "+nbT(r6(p*a))+" + "+nbT(r6((1-p)*b))+" = "+nbT(v))+".",
+{ctx:"arbre-deux-branches",guide:[GR("Probabilité de la première branche ?",p*a,M(nbT(r6(p*a)))+"."),GR("Probabilité de la seconde branche ?",(1-p)*b,M(nbT(r6((1-p)*b)))+"."),GR("Probabilité cherchée ?",v,M(nbT(v))+".")],
+traps:[TR(r6(p*a),"Il y a deux branches : ajoute la seconde."),TR(r6(a+b),"Multiplie le long de chaque branche avant d'additionner."),TR(r6((a+b)/ 2),"Les deux branches n'ont pas le même poids.")]});};
+
+const dixAuMoins=()=>{const S=pk([[10,3],[9,4],[11,2],[8,5]]),n=pk([3,4,5,6]),p=S[1]/ 36,v=r6(1-(1-p)**n);
+return{...QN("On lance "+n+" fois deux dés équilibrés. Quelle est la probabilité d'obtenir au moins une fois une somme égale à "+S[0]+" ? (arrondi au millième)",v,
+"Somme "+S[0]+" : "+S[1]+" issues sur 36, "+M("p = \\frac{"+S[1]+"}{36}")+". Contraire : jamais "+S[0]+" en "+n+" lancers, "+M("\\left(1 - \\frac{"+S[1]+"}{36}\\right)^{"+n+"}")+". "+M("P = 1 - \\left(\\frac{"+(36-S[1])+"}{36}\\right)^{"+n+"} \\approx "+nbT(+v.toFixed(3)))+".",
+{ctx:"somme-au-moins",guide:[GR("Nombre d'issues donnant la somme "+S[0]+" (sur 36) ?",S[1],M(S[1])+"."),GR("Probabilité de n'obtenir jamais "+S[0]+" (arrondie au millième) ?",+((1-p)**n).toFixed(3),M(nbT(+((1-p)**n).toFixed(3)))+".",0.001),GR("Probabilité cherchée ?",+v.toFixed(3),M(nbT(+v.toFixed(3)))+".",0.001)],
+traps:[TR(r6(n*p),"On n'additionne pas les probabilités des lancers : passe par le contraire."),TR(r6((1-p)**n),"C'est la probabilité de ne JAMAIS l'obtenir.")]}),spec:{kind:"value",value:+v.toFixed(3),round:0.001},canon:String(+v.toFixed(3)).replace(".",",")};};
+add("combi",1,[old("combi",1,["groupe-jass","groupe-loto","groupe-livres"]),old("combi",1,["podium","bureau","tierce"]),old("combi",1,["course","etagere","photo"]),factQuot]);
+add("combi",2,[old("combi",2,["combinaisons-pizza","combinaisons-mains","combinaisons-deleg"]),old("combi",2,["puissance-qcm","puissance-code","puissance-cadenas"]),old("combi",2,["anagramme"]),machines,anaRep]);
+add("combi",3,[old("combi",3,["comite-exact"]),old("combi",3,["au-moins-une"]),old("combi",3,["poignees-inverse"]),old("combi",3,["cote-a-cote"]),old("combi",3,["chiffres-distincts"])]);
+T14.combi=[["Principe multiplicatif (avec répétition, chiffres)",["puissance-qcm","puissance-code","puissance-cadenas","chiffres-distincts"]],["Permutations (avec ou sans répétition)",["course","etagere","photo","anagramme","anagramme-repetition","cote-a-cote"]],
+["Arrangements (l'ordre compte)",["podium","bureau","tierce","machines","factorielle-quotient"]],["Combinaisons (l'ordre ne compte pas)",["groupe-jass","groupe-loto","groupe-livres","combinaisons-pizza","combinaisons-mains","combinaisons-deleg","comite-exact","poignees-inverse","au-moins-une"]]];
+C14L.combi=["Factorielles, permutations, arrangements, combinaisons","Choisir le modèle : combinaisons, répétitions, anagrammes, places","Comité exact, au moins un, poignées de main, côte à côte, chiffres distincts"];
+add("probaxiomes",1,[old("probaxiomes",1,["simultane-mixte","simultane-deux"]),old("probaxiomes",1,["tous-differents-lettres","tous-differents-chiffres","tous-differents-anniversaires"]),old("probaxiomes",1,["au-moins-un-six","au-moins-un-as"]),incompatibles]);
+add("probaxiomes",2,[old("probaxiomes",2,["sondage-lecture","sondage-animaux","sondage-loisirs"]),old("probaxiomes",2,["jass"]),old("probaxiomes",2,["intersection","reunion"]),defectueuses,old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"])]);
+add("probaxiomes",3,[old("probaxiomes",3,["a-seulement"]),old("probaxiomes",3,["deux-des-produit","deux-des-six","deux-des-somme","deux-des-ecart"]),old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"])]);
+T14.probaxiomes=[["Équiprobabilité : dénombrer les cas",["simultane-mixte","simultane-deux","tous-differents-lettres","tous-differents-chiffres","tous-differents-anniversaires","jass","machines-panne","deux-des-produit","deux-des-six","deux-des-somme","deux-des-ecart"]],
+["Événement contraire (« au moins un »)",["au-moins-un-six","au-moins-un-as"]],["Réunion, intersection, incompatibles",["incompatibles","reunion","intersection","sondage-lecture","sondage-animaux","sondage-loisirs","a-seulement"]],["Axiomes : dé truqué",["de-truque-pair","de-truque-six","de-truque-petit"]]];
+C14L.probaxiomes=["Tirage simultané, tous différents, au moins un, incompatibles","Réunion et intersection, carte de jass, machines en panne, dé truqué","A seulement, deux dés, dé truqué"];
+add("probarbre",1,[old("probarbre",1,["exactement-une"]),old("probarbre",1,["serie-parallele-alarme","serie-parallele-circuit","serie-parallele-reseau"]),old("probarbre",1,["premier-succes-de","premier-succes-archere","premier-succes-basket"]),deuxEtapes]);
+add("probarbre",2,[old("probarbre",2,["urne-sans-remise"]),old("probarbre",2,["urne-deux-couleurs"]),old("probarbre",2,["au-moins-un-archer","au-moins-un-feux-rouges","au-moins-un-graines"]),dixAuMoins]);
+add("probarbre",3,[old("probarbre",3,["deux-urnes-de","deux-urnes-piece"]),old("probarbre",3,["second-tirage"]),old("probarbre",3,["trois-meme-couleur"]),dixAuMoins]);
+T14.probarbre=[["Tirages sans remise",["exactement-une","urne-sans-remise","second-tirage","trois-meme-couleur"]],["Produit le long d'une branche (indépendance)",["premier-succes-de","premier-succes-archere","premier-succes-basket","urne-deux-couleurs"]],
+["Plusieurs branches (deux étapes, deux urnes)",["arbre-deux-branches","deux-urnes-de","deux-urnes-piece"]],["Contraire et montages (« au moins un », série-parallèle)",["serie-parallele-alarme","serie-parallele-circuit","serie-parallele-reseau","au-moins-un-archer","au-moins-un-feux-rouges","au-moins-un-graines","somme-au-moins"]]];
+C14L.probarbre=["Exactement une, série-parallèle, premier succès, deux branches","Sans remise, avec remise, au moins un, somme de deux dés répétée","Deux urnes, second tirage, trois de même couleur, au moins une fois"];
+
+Object.assign(C34C14,{fact,Ar,Cb,nbT,factQuot,machines,anaRep,incompatibles,defectueuses,deuxEtapes,dixAuMoins});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
+})();
 

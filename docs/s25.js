@@ -1,172 +1,241 @@
 
 
-(function () {
-const pk = (a) => a[Math.floor(R.rand() * a.length)];
-const r6 = (v) => +(+v).toFixed(6);
-const D = Math.PI / 180, sin = (a) => Math.sin(a * D), cos = (a) => Math.cos(a * D), tan = (a) => Math.tan(a * D), deg = (x) => x / D;
-const N = (v, k) => String(k === undefined ? r6(v) : +(+v).toFixed(k)).replace(".", "{,}");
-const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 0.02 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
-const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}, o.radical ? { radical: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; return x; };
-const TR = TRAP;
-const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value, round]) => ({ label, spec: Object.assign({ kind: "value", value }, round ? { round } : {}) })), hints, sol });
-const F = (lab, ang) => FIG.trigTriangle(lab, ang);
-const GSr = (ask, value, sol, round) => ({ ask, spec: { kind: "value", value, round }, sol });
+(function(){
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const r6=(v)=>+(+v).toFixed(6);
+const N=(v)=>String(r6(v)).replace(".","{,}");
+const keep=(value,traps)=>{const seen=new Set();return(traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>1e-9&&!seen.has(r6(t.v))&&seen.add(r6(t.v)));};
+const Qv=(q,value,sol,o={})=>{const x={q,spec:Object.assign({kind:"value",value},o.radical?{radical:true}:{},o.pi?{pi:true}:{}),sol,guide:o.guide,traps:keep(value,o.traps),ctx:o.ctx};if(o.fig)x.fig=o.fig;if(o.canon)x.canon=o.canon;if(o.hint)x.hint=o.hint;return x;};
+const TR=TRAP;
+const P=(q,parts,hints,sol,fig)=>({fig,q,parts:parts.map(([label,value])=>({label,spec:{kind:"value",value}})),hints,sol});
+const RS=(k,m)=>M((k===1?"":k)+"\\sqrt{"+m+"}");
+const RC=(k,m)=>(k===1?"":k)+"√"+m;
+const EXA=" (valeur exacte, touche √)";
 
 
-const TG = {
-1: [
-() => { const a = R.int(20, 70), h = R.int(4, 15), v = h * sin(a);
-return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(h) + " cm et un angle aigu " + M(a + "°") + ". Calcule le côté opposé à cet angle (au centième, en cm).", v, M("\\sin " + a + "° = \\frac{\\text{opp}}{" + h + "}") + ", donc " + M("\\text{opp} = " + h + " \\cdot \\sin " + a + "° \\approx " + N(v, 2)) + " cm.",
-{ ctx: "sin-opp", round: 0.01, fig: F(["", "?", h + " cm"], a + "°"), guide: [GSr("Opposé et hypoténuse : sinus. " + M("\\sin " + a + "°") + " (au millième) ?", sin(a), M(N(sin(a), 3)) + ".", 0.001), GSr("Opposé ?", v, M(N(v, 2)) + " cm.", 0.01)], traps: [TR(h * cos(a), "Le côté OPPOSÉ va avec le sinus (le cosinus donne l'adjacent)."), TR(h / sin(a), "On multiplie l'hypoténuse par sin, on ne divise pas.")] }); },
-() => { const a = R.int(20, 70), h = R.int(4, 15), v = h * cos(a);
-return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(h) + " cm et un angle aigu " + M(a + "°") + ". Calcule le côté adjacent à cet angle (au centième, en cm).", v, M("\\cos " + a + "° = \\frac{\\text{adj}}{" + h + "}") + ", donc " + M("\\text{adj} = " + h + " \\cdot \\cos " + a + "° \\approx " + N(v, 2)) + " cm.",
-{ ctx: "cos-adj", round: 0.01, fig: F(["?", "", h + " cm"], a + "°"), guide: [GSr("Adjacent et hypoténuse : cosinus. " + M("\\cos " + a + "°") + " (au millième) ?", cos(a), M(N(cos(a), 3)) + ".", 0.001), GSr("Adjacent ?", v, M(N(v, 2)) + " cm.", 0.01)], traps: [TR(h * sin(a), "Le côté ADJACENT va avec le cosinus."), TR(h * tan(a), "Avec l'hypoténuse : sinus ou cosinus, pas tangente.")] }); },
-() => { const a = R.int(20, 65), d = R.int(3, 12), v = d * tan(a);
-return Qv("Dans un triangle rectangle, le côté adjacent à un angle de " + M(a + "°") + " mesure " + M(d) + " cm. Calcule le côté opposé (au centième, en cm).", v, M("\\tan " + a + "° = \\frac{\\text{opp}}{" + d + "}") + ", " + M("\\text{opp} = " + d + " \\cdot \\tan " + a + "° \\approx " + N(v, 2)) + " cm.",
-{ ctx: "tan-opp", round: 0.01, fig: F([d + " cm", "?", ""], a + "°"), guide: [GSr("Opposé et adjacent : tangente. " + M("\\tan " + a + "°") + " (au millième) ?", tan(a), M(N(tan(a), 3)) + ".", 0.001), GSr("Opposé ?", v, M(N(v, 2)) + " cm.", 0.01)], traps: [TR(d * sin(a), "Sans l'hypoténuse : c'est la tangente (opposé ÷ adjacent)."), TR(d / tan(a), "opp = adj · tan, on multiplie.")] }); },
+const EU={
+1:[
+()=>{const[p,q]=pk([[1,4],[2,8],[4,9],[3,12],[1,9],[4,16],[9,16]]),h=Math.sqrt(p*q);
+return Qv("Dans un triangle rectangle, la hauteur issue de l'angle droit découpe l'hypoténuse en segments de "+M(p)+" cm et "+M(q)+" cm. Calcule la hauteur (en cm).",h,"Théorème de la hauteur : "+M("h^2 = p \\cdot q = "+p*q)+", donc "+M("h = "+h)+" cm.",
+{ctx:"hauteur",fig:GF.altitude(p,q,{lp:p+" cm",lq:q+" cm",lh:"h = ?"}),guide:[GS(M("h^2 = p \\cdot q")+" = ?",p*q,M(p*q)+"."),GS(M("h")+" = ?",h,M(h)+" cm.")],traps:[TR((p+q)/ 2,"C'est h² = p · q (produit), pas la moyenne."),TR(p*q,"N'oublie pas la racine.")]});},
+()=>{const[p,c]=pk([[4,9],[2,8],[1,9],[9,16],[4,25],[3,12]]),a=Math.sqrt(p*c);
+return Qv("Un triangle est rectangle en "+M("C")+", d'hypoténuse "+M("c = "+c)+" cm. La projection de la cathète "+M("a")+" sur l'hypoténuse mesure "+M(p)+" cm. Calcule "+M("a")+" (en cm).",a,"Théorème d'Euclide : "+M("a^2 = p \\cdot c = "+p*c)+", "+M("a = "+a)+" cm.",
+{ctx:"cathete",fig:GF.altitude(p,c-p,{lp:p+" cm",lq:"",lh:"",lc:"c = "+c+" cm",la:"a = ?"}),guide:[GS(M("a^2 = p \\cdot c")+" = ?",p*c,M(p*c)+"."),GS(M("a")+" = ?",a,M(a)+" cm.")],traps:[TR(Math.sqrt(p*(c-p)),"Euclide : a² = p · c (hypoténuse entière), pas p · q."),TR(p*c,"N'oublie pas la racine.")]});},
+()=>{const[a,c]=pk([[6,9],[6,12],[10,20],[12,16],[15,25],[8,16]]),p=(a*a)/ c;
+return Qv("Un triangle rectangle a une hypoténuse de "+M(c)+" cm et une cathète "+M("a = "+a)+" cm. Calcule la projection "+M("p")+" de "+M("a")+" sur l'hypoténuse (en cm).",p,M("a^2 = p \\cdot c")+" : "+M("p = \\frac{"+a*a+"}{"+c+"} = "+N(p))+" cm.",
+{ctx:"projection",fig:GF.altitude(p,c-p,{lp:"p = ?",lq:"",lh:"",la:"a = "+a+" cm",lc:"c = "+c+" cm"}),guide:[GS(M("a^2")+" = ?",a*a,M(a*a)+"."),GS(M("p = a^2 : c")+" = ?",p,M(N(p))+" cm.")],traps:[TR(a*a*c,"On divise a² par c."),TR(c-a,"La projection n'est pas une différence de longueurs.")]});},
 ],
-2: [
-() => { const o = R.int(3, 12), d = R.int(3, 12); if (o === d) return null; const v = deg(Math.atan(o / d));
-return Qv("Les cathètes d'un triangle rectangle mesurent " + M(o) + " cm (opposée à " + M("\\alpha") + ") et " + M(d) + " cm (adjacente). Calcule " + M("\\alpha") + " (au dixième de degré).", v, M("\\tan \\alpha = \\frac{" + o + "}{" + d + "}") + ", " + M("\\alpha = \\tan^{-1}\\left(\\frac{" + o + "}{" + d + "}\\right) \\approx " + N(v, 1) + "°") + ".",
-{ ctx: "atan", round: 0.1, fig: F([d + " cm", o + " cm", ""], "α ?"), guide: [GSr(M("\\tan \\alpha = \\frac{opp}{adj}") + " (au millième) ?", o / d, M(N(o / d, 3)) + ".", 0.001), GSr(M("\\alpha = \\tan^{-1}(\\ldots)") + " ?", v, M(N(v, 1) + "°") + ".", 0.1)], traps: [TR(deg(Math.atan(d / o)), "tan α = OPPOSÉ ÷ adjacent : " + o + " ÷ " + d + "."), TR(90 - v + (o > d ? 0 : 0) + 0.0001 === v ? 0 : 90 - v, "Ça, c'est l'autre angle aigu.")] }); },
-() => { const o = R.int(2, 9), h = o + R.int(1, 8), v = deg(Math.asin(o / h));
-return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(h) + " cm et le côté opposé à " + M("\\alpha") + " mesure " + M(o) + " cm. Calcule " + M("\\alpha") + " (au dixième de degré).", v, M("\\sin \\alpha = \\frac{" + o + "}{" + h + "}") + ", " + M("\\alpha = \\sin^{-1}\\left(\\frac{" + o + "}{" + h + "}\\right) \\approx " + N(v, 1) + "°") + ".",
-{ ctx: "asin", round: 0.1, fig: F(["", o + " cm", h + " cm"], "α ?"), guide: [GSr(M("\\sin \\alpha") + " (au millième) ?", o / h, M(N(o / h, 3)) + ".", 0.001), GSr(M("\\alpha") + " ?", v, M(N(v, 1) + "°") + ".", 0.1)], traps: [TR(deg(Math.acos(o / h)), "Opposé et hypoténuse : sinus, donc sin⁻¹."), TR(deg(Math.atan(o / h)), "Avec l'hypoténuse, ce n'est pas la tangente.")] }); },
-() => { const a = R.int(25, 65), o = R.int(3, 12), v = o / sin(a);
-return Qv("Le côté opposé à un angle de " + M(a + "°") + " d'un triangle rectangle mesure " + M(o) + " cm. Calcule l'hypoténuse (au centième, en cm).", v, M("\\sin " + a + "° = \\frac{" + o + "}{h}") + ", donc " + M("h = \\frac{" + o + "}{\\sin " + a + "°} \\approx " + N(v, 2)) + " cm.",
-{ ctx: "hyp", round: 0.01, fig: F(["", o + " cm", "?"], a + "°"), guide: [GSr(M("\\sin " + a + "°") + " (au millième) ?", sin(a), M(N(sin(a), 3)) + ".", 0.001), GSr("Hypoténuse (" + M(o + " : \\sin " + a + "°") + ") ?", v, M(N(v, 2)) + " cm.", 0.01)], traps: [TR(o * sin(a), "L'hypoténuse est le plus long côté : on DIVISE par sin."), TR(o / cos(a), "Le côté donné est opposé : sinus.")] }); },
+2:[
+()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[9,12,15],[8,15,17]]),h=(a*b)/ c;
+return Qv("Un triangle rectangle a des cathètes de "+M(a)+" cm et "+M(b)+" cm. Calcule la hauteur relative à l'hypoténuse (en cm, valeur exacte).",h,M("c = "+c)+" ; aire "+M("\\frac{a \\cdot b}{2} = \\frac{c \\cdot h}{2}")+", donc "+M("h = \\frac{"+a*b+"}{"+c+"} = "+N(h))+" cm.",
+{ctx:"h-aire",fig:GF.altitude((a*a)/ c,(b*b)/ c,{lp:"",lq:"",lh:"h = ?",la:a+" cm",lb:b+" cm"}),guide:[GS("Hypoténuse "+M("c")+" ?",c,M(c)+" cm."),GS(M("h = \\frac{a \\cdot b}{c}")+" ?",h,M(N(h))+" cm.")],traps:[TR((a+b)/ 2,"Utilise l'aire : a · b = c · h."),TR(a*b,"Divise par l'hypoténuse.")]});},
+()=>{const[h,p]=pk([[6,4],[6,3],[12,9],[8,4],[10,5],[12,8]]),q=(h*h)/ p;
+return Qv("Dans un triangle rectangle, la hauteur relative à l'hypoténuse mesure "+M(h)+" cm et l'un des segments de l'hypoténuse "+M(p)+" cm. Calcule l'autre segment (en cm).",q,M("h^2 = p \\cdot q")+" : "+M("q = \\frac{"+h*h+"}{"+p+"} = "+N(q))+" cm.",
+{ctx:"segment",fig:GF.altitude(p,q,{lp:p+" cm",lq:"?",lh:"h = "+h+" cm"}),guide:[GS(M("h^2")+" ?",h*h,M(h*h)+"."),GS(M("q = h^2 : p")+" ?",q,M(N(q))+" cm.")],traps:[TR(h-p,"Ce n'est pas une différence : h² = p · q."),TR(h*h*p,"On divise h² par p.")]});},
+()=>{const[a,p]=pk([[6,4],[10,5],[12,8],[15,9],[20,16]]),c=(a*a)/ p;
+return Qv("Dans un triangle rectangle, une cathète mesure "+M(a)+" cm et sa projection sur l'hypoténuse "+M(p)+" cm. Calcule l'hypoténuse (en cm).",c,M("a^2 = p \\cdot c")+" : "+M("c = \\frac{"+a*a+"}{"+p+"} = "+N(c))+" cm.",
+{ctx:"hypotenuse",fig:GF.altitude(p,c-p,{lp:p+" cm",lq:"",lh:"",la:a+" cm",lc:"c = ?"}),guide:[GS(M("a^2")+" ?",a*a,M(a*a)+"."),GS(M("c")+" ?",c,M(N(c))+" cm.")],traps:[TR(Math.sqrt(a*a-p*p),"Ça, c'est la hauteur (Pythagore dans le petit triangle) ; on demande c."),TR(a+p,"Utilise a² = p · c.")]});},
 ],
-3: [
-() => { const a = R.int(20, 60), dist = R.int(15, 60), eye = 1.6, v = dist * tan(a) + eye;
-return Qv("Une personne dont les yeux sont à " + M("1{,}6") + " m du sol se tient à " + M(dist) + " m d'un immeuble. Elle voit son sommet sous un angle de " + M(a + "°") + " avec l'horizontale. Quelle est la hauteur de l'immeuble (au centième, en m) ?", v, M(dist + " \\cdot \\tan " + a + "° \\approx " + N(dist * tan(a), 2)) + " m au-dessus des yeux, plus " + M("1{,}6") + " m : " + M(N(v, 2)) + " m.",
-{ ctx: "immeuble", round: 0.01, fig: F([dist + " m", "?", ""], a + "°"), guide: [GSr("Hauteur au-dessus des yeux ?", dist * tan(a), M(N(dist * tan(a), 2)) + " m.", 0.01), GSr("Hauteur totale ?", v, M(N(v, 2)) + " m.", 0.01)], traps: [TR(dist * tan(a), "N'oublie pas d'ajouter la hauteur des yeux."), TR(dist * sin(a) + eye, "La distance est horizontale (adjacent) : tangente.")] }); },
-() => { const L = pk([5, 6, 8, 10]), a = R.int(60, 78), h = L * sin(a), dd = L * cos(a);
-return Qv("Une échelle de " + M(L) + " m est appuyée contre un mur ; elle fait un angle de " + M(a + "°") + " avec le sol. À quelle distance du mur se trouve son pied (au centième, en m) ?", dd, M(L + " \\cdot \\cos " + a + "° \\approx " + N(dd, 2)) + " m (et elle atteint " + M(N(h, 2)) + " m de haut).",
-{ ctx: "echelle", round: 0.01, fig: F(["?", "", L + " m"], a + "°"), guide: [GSr(M("\\cos " + a + "°") + " (au millième) ?", cos(a), M(N(cos(a), 3)) + ".", 0.001), GSr("Distance au mur ?", dd, M(N(dd, 2)) + " m.", 0.01)], traps: [TR(h, "Ça, c'est la hauteur atteinte (côté opposé à l'angle au sol)."), TR(L * tan(a), "L'échelle est l'hypoténuse : cosinus.")] }); },
-() => { const h = pk([120, 150, 200, 250]), dd = pk([1500, 2000, 2500]), v = deg(Math.atan(h / dd));
-return Qv("Une route monte de " + M(h) + " m sur une distance horizontale de " + M(N(dd / 1000) + "\\ \\text{km}") + ". Quel angle fait-elle avec l'horizontale (au dixième de degré) ?", v, M("\\tan \\alpha = \\frac{" + h + "}{" + dd + "}") + " ; " + M("\\alpha \\approx " + N(v, 1) + "°") + " (pente " + M(N((100 * h) / dd, 1) + "\\,\\%") + ").",
-{ ctx: "route", round: 0.1, fig: FIG.trigTriangle([N(dd / 1000) + " km", h + " m", ""], "α ?", v), guide: [GSr("Même unité : " + M("\\tan \\alpha = \\frac{" + h + "}{" + dd + "}") + " (au millième) ?", h / dd, M(N(h / dd, 3)) + ".", 0.001), GSr(M("\\alpha") + " ?", v, M(N(v, 1) + "°") + ".", 0.1)], traps: [TR((100 * h) / dd, "Ça, c'est la pente en % ; on demande l'angle en degrés."), TR(deg(Math.atan(h / (dd / 1000))), "Convertis les km en m avant de diviser.")] }); },
-],
-};
-
-
-const TE = {
-1: [
-() => { const h = 2 * R.int(2, 9);
-return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(h) + " cm et un angle aigu " + M("30°") + ". Calcule, sans calculatrice, le côté opposé à cet angle (en cm).", h / 2, M("\\sin 30° = \\frac{1}{2}") + " : " + M("\\frac{" + h + "}{2} = " + h / 2) + " cm.",
-{ ctx: "sin30", fig: F(["", "?", h + " cm"], "30°"), guide: [GS(M("\\sin 30°") + " (fraction) ?", 0.5, M("\\frac{1}{2}") + "."), GS("Côté opposé ?", h / 2, M(h / 2) + " cm.")], traps: [TR((h * Math.sqrt(3)) / 2, "Ça, c'est le côté adjacent (cos 30°)."), TR(h * 30 / 90, "On utilise sin 30° = 1/2.")] }); },
-() => { const a = pk([45, 45, 30, 60]), v = a === 45 ? 100 : r6(100 * tan(a));
-if (a !== 45) return Qv("Une route est inclinée de " + M(a + "°") + ". Quelle est sa pente en % (au dixième) ?", v, "Pente " + M("= \\tan " + a + "° \\cdot 100\\,\\% \\approx " + N(v, 1) + "\\,\\%") + ".", { ctx: "pente-" + a, round: 0.1, fig: F(["", "", ""], a + "°"), guide: [GSr(M("\\tan " + a + "°") + " (au millième) ?", tan(a), M(N(tan(a), 3)) + ".", 0.001), GSr("Pente en % ?", v, M(N(v, 1) + "\\,\\%") + ".", 0.1)], traps: [TR(a, "Un angle n'est pas une pente : pente = tan(angle) · 100 %."), TR((a / 90) * 100, "Pas une règle de trois : utilise la tangente.")] });
-return Qv("Une rampe est inclinée de " + M("45°") + ". Quelle est sa pente en % ?", 100, M("\\tan 45° = 1") + " : on monte d'autant qu'on avance, soit " + M("100\\,\\%") + ".", { ctx: "pente-45", fig: F(["", "", ""], "45°"), guide: [GS(M("\\tan 45°") + " ?", 1, M(1) + "."), GS("Pente en % ?", 100, M("100\\,\\%") + ".")], traps: [TR(45, "Un angle n'est pas une pente."), TR(50, "45° est la moitié de 90°, mais la pente n'est pas proportionnelle à l'angle.")] }); },
-() => { const k = R.int(2, 9);
-return Qv("Un triangle rectangle isocèle a une hypoténuse de " + M(2 * k) + " cm. Calcule la longueur d'une cathète (valeur exacte, touche √).", k * Math.SQRT2, M("\\cos 45° = \\frac{\\sqrt{2}}{2}") + " : " + M(2 * k + " \\cdot \\frac{\\sqrt{2}}{2} = " + k + "\\sqrt{2}") + " cm.",
-{ ctx: "cos45", radical: true, canon: k + "√2", fig: F(["?", "", 2 * k + " cm"], "45°"), guide: [GSR(M("\\cos 45°") + " ?", Math.SQRT2 / 2, M("\\frac{\\sqrt{2}}{2}") + "."), GSR("Cathète ?", k * Math.SQRT2, M(k + "\\sqrt{2}") + " cm.")], traps: [TR(k, "Les cathètes ne valent pas la moitié de l'hypoténuse."), TR(2 * k * Math.SQRT2, "On multiplie par √2/2, pas par √2.")] }); },
-],
-2: [
-() => { const k = R.int(2, 9);
-return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(2 * k) + " cm et un angle aigu " + M("60°") + ". Calcule le côté opposé à cet angle (valeur exacte, touche √).", k * Math.sqrt(3), M("\\sin 60° = \\frac{\\sqrt{3}}{2}") + " : " + M(2 * k + " \\cdot \\frac{\\sqrt{3}}{2} = " + k + "\\sqrt{3}") + " cm.",
-{ ctx: "sin60", radical: true, canon: k + "√3", fig: F(["", "?", 2 * k + " cm"], "60°"), guide: [GSR(M("\\sin 60°") + " ?", Math.sqrt(3) / 2, M("\\frac{\\sqrt{3}}{2}") + "."), GSR("Côté opposé ?", k * Math.sqrt(3), M(k + "\\sqrt{3}") + " cm.")], traps: [TR(k, "Ça, c'est le côté adjacent (cos 60° = 1/2)."), TR(k * Math.SQRT2, "C'est √3/2 pour 60°.")] }); },
-() => { const p = pk([5, 8, 10, 12, 15]), v = deg(Math.atan(p / 100));
-return Qv("Un panneau indique une pente de " + M(p + "\\,\\%") + ". Quel angle la route fait-elle avec l'horizontale (au dixième de degré) ?", v, M("\\tan \\alpha = " + N(p / 100)) + ", " + M("\\alpha = \\tan^{-1}(" + N(p / 100) + ") \\approx " + N(v, 1) + "°") + ".",
-{ ctx: "angle-pente", round: 0.1, fig: F(["100", String(p), ""], "α ?"), guide: [GS(M("\\tan \\alpha") + " (décimal) ?", p / 100, M(N(p / 100)) + " : on monte de " + p + " m pour 100 m."), GSr(M("\\alpha") + " ?", v, M(N(v, 1) + "°") + ".", 0.1)], traps: [TR(p, "Une pente de " + p + " % n'est pas un angle de " + p + "°."), TR((p * 90) / 100, "Utilise tan⁻¹, pas une règle de trois.")] }); },
-() => { const [o, h] = pk([[3, 5], [4, 5], [5, 13], [12, 13], [8, 17]]), c = Math.sqrt(h * h - o * o) / h;
-return Qv("L'angle " + M("\\alpha") + " est aigu et " + M("\\sin \\alpha = \\frac{" + o + "}{" + h + "}") + ". Calcule " + M("\\cos \\alpha") + " (fraction).", c, M("\\cos^2 \\alpha = 1 - \\frac{" + o * o + "}{" + h * h + "} = \\frac{" + (h * h - o * o) + "}{" + h * h + "}") + ", " + M("\\cos \\alpha = \\frac{" + Math.sqrt(h * h - o * o) + "}{" + h + "}") + ".",
-{ ctx: "pythagore-trig", guide: [GS(M("\\cos^2 \\alpha") + " (fraction) ?", c * c, M("\\frac{" + (h * h - o * o) + "}{" + h * h + "}") + "."), GS(M("\\cos \\alpha") + " ?", c, M("\\frac{" + Math.sqrt(h * h - o * o) + "}{" + h + "}") + ".")], traps: [TR(1 - o / h, "sin² + cos² = 1 : ce sont les CARRÉS."), TR(c * c, "N'oublie pas la racine.")] }); },
-],
-3: [
-() => { const k = R.int(1, 6);
-return Qv("Dans un triangle rectangle, le côté adjacent à un angle de " + M("30°") + " mesure " + M(3 * k) + " cm. Calcule le côté opposé (valeur exacte, touche √).", k * Math.sqrt(3), M("\\tan 30° = \\frac{\\sqrt{3}}{3}") + " : " + M(3 * k + " \\cdot \\frac{\\sqrt{3}}{3} = " + (k === 1 ? "" : k) + "\\sqrt{3}") + " cm.",
-{ ctx: "tan30", radical: true, canon: (k === 1 ? "" : k) + "√3", fig: F([3 * k + " cm", "?", ""], "30°"), guide: [GSR(M("\\tan 30°") + " ?", Math.sqrt(3) / 3, M("\\frac{\\sqrt{3}}{3}") + "."), GSR("Côté opposé ?", k * Math.sqrt(3), M((k === 1 ? "" : k) + "\\sqrt{3}") + " cm.")], traps: [TR(3 * k * Math.sqrt(3), "tan 30° = √3/3 (moins que 1), pas √3."), TR(1.5 * k, "Ça serait sin 30° avec l'hypoténuse.")] }); },
-() => { const p = pk([6, 8, 10, 12]), dkm = pk([1.5, 2, 2.5, 3]), v = p * dkm * 10;
-return Qv("Une route de montagne a une pente de " + M(p + "\\,\\%") + ". De combien de mètres monte-t-on pour " + M(N(dkm) + "\\ \\text{km}") + " parcourus à l'horizontale ?", v, M(p + "\\,\\%") + " : " + M(p) + " m pour 100 m ; " + M(N(dkm * 1000) + " \\cdot " + N(p / 100) + " = " + N(v)) + " m.",
-{ ctx: "denivele", fig: FIG.trigTriangle([N(dkm) + " km", "?", ""], "", Math.atan(p / 100) * 180 / Math.PI), guide: [GS("Distance horizontale en m ?", dkm * 1000, M(N(dkm * 1000)) + " m."), GS("Montée ?", v, M(N(v)) + " m.")], traps: [TR(p * dkm, "Convertis les km en m."), TR(r6(dkm * 1000 * sin(p)), "Une pente en % n'est pas un angle.")] }); },
-() => { const k = R.int(2, 6);
-return Qv("Un triangle équilatéral a des côtés de " + M(2 * k) + " cm. Calcule son aire avec " + M("\\sin 60°") + " (valeur exacte, touche √, en cm²).", k * k * Math.sqrt(3), "Hauteur " + M(2 * k + " \\cdot \\sin 60° = " + k + "\\sqrt{3}") + " ; aire " + M("\\frac{" + 2 * k + " \\cdot " + k + "\\sqrt{3}}{2} = " + k * k + "\\sqrt{3}") + " cm².",
-{ ctx: "aire-equi", fig: GF.isoH(2 * k, 2 * k, { names: false, lb: 2 * k + " cm", ls: 2 * k + " cm", lh: "h" }), radical: true, canon: k * k + "√3", guide: [GSR("Hauteur ?", k * Math.sqrt(3), M(k + "\\sqrt{3}") + "."), GSR("Aire ?", k * k * Math.sqrt(3), M(k * k + "\\sqrt{3}") + " cm².")], traps: [TR(2 * k * k * Math.sqrt(3), "Aire d'un triangle : ÷ 2."), TR(k * k, "N'oublie pas le facteur √3.")] }); },
+3:[
+()=>{const[p,q]=pk([[9,16],[4,9],[1,4],[4,16],[2,8]]),h=Math.sqrt(p*q),A=((p+q)*h)/ 2;
+return Qv("La hauteur issue de l'angle droit d'un triangle rectangle découpe l'hypoténuse en "+M(p)+" cm et "+M(q)+" cm. Calcule l'aire du triangle (en cm²).",A,M("h = \\sqrt{"+p*q+"} = "+h)+" ; "+M("A = \\frac{"+(p+q)+" \\cdot "+h+"}{2} = "+N(A))+" cm².",
+{ctx:"aire",fig:GF.altitude(p,q,{lp:p+" cm",lq:q+" cm",lh:"h"}),guide:[GS(M("h")+" ?",h,M(h)+" cm."),GS("Hypoténuse "+M("p + q")+" ?",p+q,M(p+q)+" cm."),GS("Aire ?",A,M(N(A))+" cm².")],traps:[TR((p+q)*h,"Aire d'un triangle : base · hauteur ÷ 2."),TR((p*q)/ 2,"Calcule d'abord h.")]});},
+()=>{const[p,q,a,b]=pk([[9,16,15,20],[3.6,6.4,6,8],[1.8,3.2,3,4],[25,144,65,156]]),c=p+q,per=a+b+c;
+return Qv("Dans un triangle rectangle, la hauteur relative à l'hypoténuse découpe celle-ci en "+M(N(p))+" cm et "+M(N(q))+" cm. Calcule le périmètre du triangle (en cm).",per,M("c = "+N(c))+" ; "+M("a = \\sqrt{"+N(p)+" \\cdot "+N(c)+"} = "+a)+" ; "+M("b = \\sqrt{"+N(q)+" \\cdot "+N(c)+"} = "+b)+" ; périmètre "+M(N(per))+" cm.",
+{ctx:"perimetre",fig:GF.altitude(p,q,{lp:N(p)+" cm",lq:N(q)+" cm",lh:""}),guide:[GS(M("c")+" ?",c,M(N(c))+"."),GS(M("a = \\sqrt{p \\cdot c}")+" ?",a,M(a)+"."),GS(M("b")+" ?",b,M(b)+"."),GS("Périmètre ?",per,M(N(per))+" cm.")],traps:[TR(a+b,"N'oublie pas l'hypoténuse."),TR(2*c,"Calcule les deux cathètes avec Euclide.")]});},
+()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[9,12,15],[15,20,25]]),p=(a*a)/ c,q=(b*b)/ c,d=(b*b-a*a)/ c;
+return Qv("Un triangle rectangle a des cathètes de "+M(a)+" cm et "+M(b)+" cm. La hauteur issue de l'angle droit coupe l'hypoténuse en deux segments. De combien le plus long dépasse-t-il le plus court (en cm) ?",d,M("c = "+c)+" ; "+M("p = \\frac{"+a*a+"}{"+c+"} = "+N(p))+", "+M("q = \\frac{"+b*b+"}{"+c+"} = "+N(q))+" ; écart "+M(Math.abs(d*1e4-Math.round(d*1e4))<1e-6?N(d):"\\frac{"+(b*b-a*a)+"}{"+c+"} \\approx "+N(Math.round(d*100)/ 100))+" cm.",
+{ctx:"ecart",fig:GF.altitude(p,q,{lp:"",lq:"",lh:"",la:a+" cm",lb:b+" cm"}),guide:[GS(M("p")+" ?",p,M(N(p))+"."),GS(M("q")+" ?",q,M(N(q))+"."),GS("Écart ?",d,M(N(d))+" cm.")],traps:[TR(b-a,"Ce sont les projections qu'on compare, pas les cathètes.")]});},
 ],
 };
 
 
-const TRI = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
-const fr = (p, q) => "\\frac{" + p + "}{" + q + "}";
-const pick3 = () => { const [a, b, c] = pk(TRI), sw = R.rand() < 0.5; return sw ? [b, a, c] : [a, b, c]; };
-const Qx = (q, value, sol, o) => Qv(q, value, sol, Object.assign({ canon: o.canon }, o));
-const TRL = {
-1: [
-() => { const [p, q, c] = pick3();
-return Qx("L'angle " + M("\\alpha") + " est aigu et " + M("\\sin\\alpha = " + fr(p, c)) + ". Calcule " + M("\\cos\\alpha") + " (fraction).", q / c, M("\\cos^2\\alpha = 1 - \\sin^2\\alpha = 1 - " + fr(p * p, c * c) + " = " + fr(q * q, c * c)) + ", donc " + M("\\cos\\alpha = " + fr(q, c)) + " (positif : l'angle est aigu).",
-{ ctx: "sin-vers-cos", canon: q + "/" + c, guide: [GS(M("\\sin^2\\alpha") + " = ? (fraction)", (p * p) / (c * c), M("\\left(" + fr(p, c) + "\\right)^2 = " + fr(p * p, c * c)) + "."), GS(M("\\cos^2\\alpha = 1 - \\sin^2\\alpha") + " = ?", (q * q) / (c * c), M(fr(q * q, c * c)) + "."), GS(M("\\cos\\alpha") + " = ?", q / c, M(fr(q, c)) + " (racine positive).")],
-traps: [TR(1 - p / c, "On utilise les carrés : cos²α = 1 − sin²α, pas cos α = 1 − sin α."), TR((q * q) / (c * c), "C'est cos²α ; il reste à prendre la racine."), TR(p / c, "C'est le sinus ; on cherche le cosinus.")] }); },
-() => { const [p, q, c] = pick3();
-return Qx("L'angle " + M("\\alpha") + " est aigu et " + M("\\cos\\alpha = " + fr(q, c)) + ". Calcule " + M("\\sin\\alpha") + " (fraction).", p / c, M("\\sin^2\\alpha = 1 - " + fr(q * q, c * c) + " = " + fr(p * p, c * c)) + ", donc " + M("\\sin\\alpha = " + fr(p, c)) + ".",
-{ ctx: "cos-vers-sin", canon: p + "/" + c, guide: [GS(M("\\sin^2\\alpha = 1 - \\cos^2\\alpha") + " = ? (fraction)", (p * p) / (c * c), M("1 - " + fr(q * q, c * c) + " = " + fr(p * p, c * c)) + "."), GS(M("\\sin\\alpha") + " = ?", p / c, M(fr(p, c)) + ".")],
-traps: [TR(1 - q / c, "sin²α + cos²α = 1 porte sur les carrés."), TR((p * p) / (c * c), "C'est sin²α ; prends la racine.")] }); },
-() => { const [a0, b0, c] = pk([[3, 4, 5], [7, 24, 25]]), sw = R.rand() < 0.5, p = sw ? b0 : a0, q = sw ? a0 : b0, dS = (p / c).toFixed(2), dC = (q / c).toFixed(2);
-const ask = pk(["tan", "cos"]);
-return ask === "tan"
-? Qx("Pour un angle aigu " + M("\\alpha") + ", " + M("\\sin\\alpha = " + dS.replace(".", "{,}")) + " et " + M("\\cos\\alpha = " + dC.replace(".", "{,}")) + ". Calcule " + M("\\tan\\alpha") + " (fraction ou décimal).", p / q, M("\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha} = \\frac{" + dS.replace(".", "{,}") + "}{" + dC.replace(".", "{,}") + "} = " + fr(p, q)) + ".",
-{ ctx: "tan-quotient", guide: [GS(M("\\tan\\alpha = \\sin\\alpha \\div \\cos\\alpha") + " = ?", p / q, M(fr(p, q)) + ".")], traps: [TR(q / p, "tan α = sin α ÷ cos α (et non l'inverse)."), TR((p * q) / (c * c), "On divise, on ne multiplie pas.")] })
-: Qx("Pour un angle aigu " + M("\\alpha") + ", " + M("\\sin\\alpha = " + dS.replace(".", "{,}")) + ". Calcule " + M("\\cos\\alpha") + " (décimal).", q / c, M("\\cos\\alpha = \\sqrt{1 - " + dS.replace(".", "{,}") + "^2} = \\sqrt{" + (1 - (p / c) ** 2).toFixed(4).replace(/0+$/, "").replace(".", "{,}") + "} = " + dC.replace(".", "{,}")) + ".",
-{ ctx: "decimal", guide: [GS(M(dS.replace(".", "{,}") + "^2") + " = ?", (p / c) ** 2, M(((p / c) ** 2).toFixed(4).replace(/0+$/, "").replace(".", "{,}")) + "."), GS(M("1 - " + dS.replace(".", "{,}") + "^2") + " = ?", 1 - (p / c) ** 2, M((1 - (p / c) ** 2).toFixed(4).replace(/0+$/, "").replace(".", "{,}")) + "."), GS(M("\\cos\\alpha") + " = ?", q / c, M(dC.replace(".", "{,}")) + ".")], traps: [TR(1 - p / c, "On travaille avec les carrés : cos²α = 1 − sin²α."), TR((q / c) ** 2, "C'est cos²α ; prends la racine.")] }); },
+const GC={
+1:[
+()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]]),x=pk([["un écran rectangulaire de "+a+" × "+b+" pouces : quelle est sa diagonale (en pouces) ?","ecran"],["un portail rectangulaire de "+a+" dm sur "+b+" dm : quelle est la longueur de la barre posée en diagonale (en dm) ?","portail"]]);
+return Qv("On considère "+x[0],c,M("\\sqrt{"+a+"^2 + "+b+"^2} = \\sqrt{"+c*c+"} = "+c)+".",{ctx:x[1],fig:GF.rect(b,a,{lw:b+(x[1]==="ecran"?"":" dm"),lh:a+(x[1]==="ecran"?"":" dm"),diag:"?"}),guide:[GS(M(a+"^2 + "+b+"^2")+" ?",c*c,M(c*c)+"."),GS("Diagonale ?",c,M(c)+".")],traps:[TR(a+b,"Pythagore : on additionne les CARRÉS."),TR(c*c,"N'oublie pas la racine.")]});},
+()=>{const[s,bb,h]=pk([[5,6,4],[10,12,8],[13,10,12],[17,16,15],[5,8,3]]);
+return Qv("Un triangle isocèle a deux côtés de "+M(s)+" cm et une base de "+M(bb)+" cm. Calcule sa hauteur relative à la base (en cm).",h,"La hauteur coupe la base en son milieu : "+M("h = \\sqrt{"+s+"^2 - "+bb/ 2+"^2} = "+h)+" cm.",
+{ctx:"isocele",fig:GF.isoH(bb,s,{names:false,lb:bb+" cm",ls:s+" cm",lh:"h = ?"}),guide:[GS("Demi-base ?",bb/ 2,M(bb/ 2)+" cm."),GS(M("h")+" ?",h,M(h)+" cm.")],traps:[TR(Math.sqrt(s*s-bb*bb),"La hauteur coupe la base en deux : utilise la demi-base."),TR(s-bb/ 2,"Pythagore, pas une soustraction de longueurs.")]});},
+()=>{const k=pk([2,3,4,5]);
+return Qv("Un triangle équilatéral a des côtés de "+M(2*k)+" cm. Calcule sa hauteur"+EXA+".",k*Math.sqrt(3),M("h = \\sqrt{"+2*k+"^2 - "+k+"^2} = \\sqrt{"+3*k*k+"} = "+k+"\\sqrt{3}")+" cm.",
+{ctx:"equilateral",radical:true,canon:RC(k,3),fig:GF.isoH(2*k,2*k,{names:false,lb:2*k+" cm",ls:2*k+" cm",lh:"h = ?"}),guide:[GS(M("h^2")+" ?",3*k*k,M(3*k*k)+"."),GSR("Valeur exacte ?",k*Math.sqrt(3),RS(k,3)+" cm.")],traps:[TR(2*k,"La hauteur est plus courte que le côté."),TR(k*Math.sqrt(2),"C'est √(4k² − k²) = k√3.")]});},
 ],
-2: [
-() => { const [p, q, c] = pick3();
-return Qx("L'angle " + M("\\alpha") + " est aigu et " + M("\\sin\\alpha = " + fr(p, c)) + ". Calcule " + M("\\tan\\alpha") + " (fraction).", p / q, M("\\cos\\alpha = \\sqrt{1 - " + fr(p * p, c * c) + "} = " + fr(q, c)) + ", puis " + M("\\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha} = " + fr(p, c) + " \\div " + fr(q, c) + " = " + fr(p, q)) + ".",
-{ ctx: "sin-vers-tan", canon: p + "/" + q, guide: [GS("D'abord " + M("\\cos\\alpha") + " = ?", q / c, M(fr(q, c)) + "."), GS(M("\\tan\\alpha = \\sin\\alpha \\div \\cos\\alpha") + " = ?", p / q, M(fr(p, c) + " \\div " + fr(q, c) + " = " + fr(p, q)) + ".")],
-traps: [TR(q / p, "tan α = sin α ÷ cos α : opposé sur adjacent."), TR(q / c, "C'est cos α ; il faut encore diviser.")] }); },
-() => { const [p, q, c] = pick3(), ask = pk(["sin", "cos"]), v = ask === "sin" ? p / c : q / c;
-return Qx("L'angle " + M("\\alpha") + " est aigu et " + M("\\tan\\alpha = " + fr(p, q)) + ". Calcule " + M("\\" + ask + "\\alpha") + " (fraction).", v, "On dessine un triangle rectangle avec opposé " + M(p) + " et adjacent " + M(q) + " : hypoténuse " + M("\\sqrt{" + p * p + " + " + q * q + "} = " + c) + ". " + M("\\" + ask + "\\alpha = " + (ask === "sin" ? fr(p, c) : fr(q, c))) + ".",
-{ ctx: "tan-vers-" + ask, canon: (ask === "sin" ? p : q) + "/" + c, guide: [GS("Triangle d'opposé " + M(p) + " et d'adjacent " + M(q) + ". Hypoténuse ?", c, M("\\sqrt{" + p * p + " + " + q * q + "} = " + c) + "."), GS(M("\\" + ask + "\\alpha") + " = ?", v, M(ask === "sin" ? fr(p, c) : fr(q, c)) + (ask === "sin" ? " (opposé sur hypoténuse)." : " (adjacent sur hypoténuse)."))],
-traps: [TR(ask === "sin" ? q / c : p / c, ask === "sin" ? "Le sinus, c'est l'opposé sur l'hypoténuse." : "Le cosinus, c'est l'adjacent sur l'hypoténuse."), TR(ask === "sin" ? p / (p + q) : q / (p + q), "L'hypoténuse se calcule avec Pythagore, pas en additionnant.")] }); },
-() => { let p, q; do { q = R.int(3, 7); p = R.int(1, q - 1); } while (gcd(p, q) !== 1 || Number.isInteger(Math.sqrt(q * q - p * p)));
-const r = q * q - p * p; let k = 1, m = r; for (let i = 2; i * i <= m; i++) while (m % (i * i) === 0) { m /= i * i; k *= i; }
-const ex = (k === 1 ? "" : k) + "\\sqrt{" + m + "}", sw = R.rand() < 0.5;
-return Qv("L'angle " + M("\\alpha") + " est aigu et " + M((sw ? "\\cos" : "\\sin") + "\\alpha = " + fr(p, q)) + ". Calcule la valeur exacte de " + M((sw ? "\\sin" : "\\cos") + "\\alpha") + ".", Math.sqrt(r) / q, M((sw ? "\\sin" : "\\cos") + "^2\\alpha = 1 - " + fr(p * p, q * q) + " = " + fr(r, q * q)) + ", donc " + M((sw ? "\\sin" : "\\cos") + "\\alpha = \\frac{" + ex + "}{" + q + "}") + ".",
-{ ctx: "exacte", radical: true, canon: (k === 1 ? "" : k) + "sqrt(" + m + ")/" + q, guide: [GS(M((sw ? "\\sin" : "\\cos") + "^2\\alpha") + " = ? (fraction)", r / (q * q), M("1 - " + fr(p * p, q * q) + " = " + fr(r, q * q)) + "."), GSR(M((sw ? "\\sin" : "\\cos") + "\\alpha") + " = ? (valeur exacte, avec √)", Math.sqrt(r) / q, M("\\frac{\\sqrt{" + r + "}}{" + q + "} = \\frac{" + ex + "}{" + q + "}") + ".")],
-traps: [TR(1 - p / q, "On travaille avec les carrés."), TR(r / (q * q), "C'est le carré ; prends la racine.")] }); },
+2:[
+()=>{const[s,bb,h]=pk([[5,6,4],[10,12,8],[13,10,12],[17,16,15]]),A=(bb*h)/ 2;
+return Qv("Un toit a la forme d'un triangle isocèle : côtés "+M(s)+" m, base "+M(bb)+" m. Calcule son aire (en m²).",A,"Hauteur "+M("\\sqrt{"+s*s+" - "+(bb/ 2)**2+"} = "+h)+" ; aire "+M("\\frac{"+bb+" \\cdot "+h+"}{2} = "+A)+" m².",
+{ctx:"toit",fig:GF.isoH(bb,s,{names:false,lb:bb+" m",ls:s+" m",lh:"h"}),guide:[GS("Hauteur ?",h,M(h)+" m."),GS("Aire ?",A,M(A)+" m².")],traps:[TR(bb*h,"Aire d'un triangle : ÷ 2."),TR((bb*s)/ 2,"Il faut la hauteur, pas le côté oblique.")]});},
+()=>{const[a,b,c,d]=pk([[2,3,6,7],[1,4,8,9],[2,6,9,11],[4,4,7,9],[3,4,12,13]]);
+return Qv("Un carton a pour dimensions "+M(a)+" dm, "+M(b)+" dm et "+M(c)+" dm. Quelle est la longueur de la plus longue baguette qu'on peut y glisser (diagonale de l'espace, en dm) ?",d,M("\\sqrt{"+a+"^2 + "+b+"^2 + "+c+"^2} = \\sqrt{"+d*d+"} = "+d)+" dm.",
+{ctx:"carton",fig:FIG.box(c+" dm",a+" dm",b+" dm"),guide:[GS("Diagonale du fond au carré ("+M(a+"^2 + "+b+"^2")+") ?",a*a+b*b,M(a*a+b*b)+"."),GS("Diagonale de l'espace ?",d,M(d)+" dm.")],traps:[TR(Math.sqrt(a*a+b*b),"Ça, c'est la diagonale du fond ; il faut aussi la hauteur."),TR(a+b+c,"Pythagore deux fois, pas une somme.")]});},
+()=>{const[d1,d2,s]=pk([[6,8,5],[10,24,13],[12,16,10],[16,30,17]]);
+return Qv("Un losange a des diagonales de "+M(d1)+" cm et "+M(d2)+" cm. Calcule la longueur de son côté (en cm).",s,"Les diagonales se coupent en leur milieu à angle droit : "+M("\\sqrt{"+d1/ 2+"^2 + "+d2/ 2+"^2} = "+s)+" cm.",
+{ctx:"losange",fig:GF.losange(d2,d1,{lD:d2+" cm",ld:d1+" cm"}),guide:[GS("Demi-diagonales : "+M(d1/ 2)+" et ?",d2/ 2,M(d2/ 2)+"."),GS("Côté ?",s,M(s)+" cm.")],traps:[TR(Math.sqrt(d1*d1+d2*d2),"On utilise les DEMI-diagonales."),TR((d1+d2)/ 2,"Pythagore dans un des quatre triangles rectangles.")]});},
 ],
-3: [
-() => { const [p, q, c] = pick3(), v = 1 + p / c;
-return Qx("L'angle " + M("\\alpha") + " est aigu et " + M("\\sin\\alpha = " + fr(p, c)) + ". Calcule " + M("\\sin^2\\alpha + \\cos^2\\alpha + \\tan\\alpha \\cdot \\cos\\alpha") + " (fraction).", v, M("\\sin^2\\alpha + \\cos^2\\alpha = 1") + " et " + M("\\tan\\alpha \\cdot \\cos\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha} \\cdot \\cos\\alpha = \\sin\\alpha") + " : " + M("1 + " + fr(p, c) + " = " + fr(c + p, c)) + ".",
-{ ctx: "simplifier", canon: (c + p) + "/" + c, guide: [GS(M("\\sin^2\\alpha + \\cos^2\\alpha") + " = ?", 1, "Toujours " + M(1) + "."), GS(M("\\tan\\alpha \\cdot \\cos\\alpha") + " = ? (c'est une des trois valeurs)", p / c, M("\\sin\\alpha = " + fr(p, c)) + "."), GS("Total ?", v, M(fr(c + p, c)) + ".")],
-traps: [TR(1 + q / c, "tan α · cos α = sin α (et non cos α)."), TR(p / c, "N'oublie pas sin²α + cos²α = 1.")] }); },
-() => { const t = pk([2, 3, 4, 5]), ask = pk(["cos", "sin"]), v = ask === "cos" ? 1 / Math.sqrt(1 + t * t) : t / Math.sqrt(1 + t * t);
-return Qv("L'angle " + M("\\alpha") + " est aigu et " + M("\\tan\\alpha = " + t) + ". Calcule la valeur exacte de " + M("\\" + ask + "\\alpha") + ".", v, "Triangle rectangle d'opposé " + M(t) + " et d'adjacent " + M(1) + " : hypoténuse " + M("\\sqrt{" + (1 + t * t) + "}") + ". " + M("\\" + ask + "\\alpha = \\frac{" + (ask === "cos" ? 1 : t) + "}{\\sqrt{" + (1 + t * t) + "}}") + ".",
-{ ctx: "tan-entier-" + ask, radical: true, canon: (ask === "cos" ? 1 : t) + "/sqrt(" + (1 + t * t) + ")", fig: F(["1", String(t), "?"], "α"), guide: [GS(M("\\tan\\alpha = " + t + " = \\frac{" + t + "}{1}") + " : opposé " + M(t) + ", adjacent " + M(1) + ". Hypoténuse (au carré) ?", 1 + t * t, M(t * t + " + 1 = " + (1 + t * t)) + " : hypoténuse " + M("\\sqrt{" + (1 + t * t) + "}") + "."), GSR(M("\\" + ask + "\\alpha") + " = ? (avec √)", v, M("\\frac{" + (ask === "cos" ? 1 : t) + "}{\\sqrt{" + (1 + t * t) + "}}") + ".")],
-traps: [TR(ask === "cos" ? 1 / t : t / (1 + t), ask === "cos" ? "1/t, c'est l'adjacent sur l'opposé, pas le cosinus." : "L'hypoténuse vient de Pythagore."), TR(ask === "cos" ? t / Math.sqrt(1 + t * t) : 1 / Math.sqrt(1 + t * t), ask === "cos" ? "Ça, c'est le sinus." : "Ça, c'est le cosinus.")] }); },
-() => { const [p, q, c] = pick3(), v = q / p;
-return Qx("L'angle " + M("\\alpha") + " est aigu et " + M("\\sin\\alpha = " + fr(p, c)) + ". Calcule " + M("\\tan(90° - \\alpha)") + " (fraction).", v, "Dans le triangle rectangle, l'autre angle aigu vaut " + M("90° - \\alpha") + " : son opposé est l'adjacent de " + M("\\alpha") + ". Donc " + M("\\tan(90° - \\alpha) = \\frac{\\cos\\alpha}{\\sin\\alpha} = " + fr(q, c) + " \\div " + fr(p, c) + " = " + fr(q, p)) + ".",
-{ ctx: "complementaire", canon: q + "/" + p, guide: [GS(M("\\cos\\alpha") + " = ?", q / c, M(fr(q, c)) + "."), GS(M("\\sin(90° - \\alpha)") + " = ? (l'opposé de l'autre angle est l'adjacent de α)", q / c, M("\\cos\\alpha = " + fr(q, c)) + "."), GS(M("\\tan(90° - \\alpha) = \\frac{\\sin(90° - \\alpha)}{\\cos(90° - \\alpha)}") + " = ?", v, M(fr(q, p)) + ".")],
-traps: [TR(p / q, "Ça, c'est tan α ; pour l'angle complémentaire, opposé et adjacent s'échangent."), TR(q / c, "C'est cos α ; il faut encore diviser.")] }); },
+3:[
+()=>{const[B,b,l,h]=pk([[14,8,5,4],[20,10,13,12],[16,4,10,8],[22,10,10,8]]),A=((B+b)*h)/ 2;
+return Qv("Un trapèze isocèle a des bases de "+M(B)+" cm et "+M(b)+" cm, et des côtés obliques de "+M(l)+" cm. Calcule son aire (en cm²).",A,"Débord de chaque côté "+M("\\frac{"+B+" - "+b+"}{2} = "+(B-b)/ 2)+" ; hauteur "+M("\\sqrt{"+l+"^2 - "+(B-b)/ 2+"^2} = "+h)+" ; aire "+M("\\frac{("+B+" + "+b+") \\cdot "+h+"}{2} = "+A)+" cm².",
+{ctx:"trapeze",fig:GF.trapIso(B,b,h,{lB:B+" cm",lb:b+" cm",ll:l+" cm",lh:"h"}),guide:[GS("Débord de chaque côté ?",(B-b)/ 2,M((B-b)/ 2)+" cm."),GS("Hauteur ?",h,M(h)+" cm."),GS("Aire ?",A,M(A)+" cm².")],traps:[TR((B+b)*h,"Aire d'un trapèze : (B + b) · h ÷ 2."),TR(((B+b)*l)/ 2,"Il faut la hauteur, pas le côté oblique.")]});},
+()=>{const[r,h,g,obj]=pk([[3,4,5,"Un entonnoir"],[5,12,13,"Un chapeau pointu de fête"],[6,8,10,"Un abat-jour"],[8,15,17,"Un chapeau pointu de fête"]]);
+return Qv(obj+" (cône) a un rayon de "+M(r)+" cm et une hauteur de "+M(h)+" cm. Calcule son aire latérale "+M("\\pi r g")+" (valeur exacte avec π, en cm²).",Math.PI*r*g,"Génératrice "+M("g = \\sqrt{"+r+"^2 + "+h+"^2} = "+g)+" ; aire "+M("\\pi \\cdot "+r+" \\cdot "+g+" = "+r*g+"\\pi")+" cm².",
+{ctx:"cone",fig:FIG.cone("r = "+r,"h = "+h),guide:[GS("Génératrice "+M("g")+" ?",g,M(g)+" cm."),GS("Aire latérale (touche π) ?",Math.PI*r*g,M(r*g+"\\pi")+" cm².")],traps:[TR(Math.PI*r*h,"On utilise la génératrice g, pas la hauteur."),TR(Math.PI*r*r,"Ça, c'est l'aire de la base.")]});},
+()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[8,15,17],[9,12,15]]),h=(a*b)/ c,A=(a*b)/ 2;
+return Qv("Un terrain triangulaire est rectangle, de côtés "+M(a)+" m, "+M(b)+" m et "+M(c)+" m. On veut tirer un tuyau depuis le coin de l'angle droit jusqu'au côté le plus long, par le plus court chemin. Quelle est sa longueur (en m) ?",h,"Le plus court chemin est la hauteur : aire "+M(A)+" m², "+M("h = \\frac{2 \\cdot "+A+"}{"+c+"} = "+N(h))+" m.",
+{ctx:"tuyau",fig:GF.altitude((a*a)/ c,(b*b)/ c,{lp:"",lq:"",lh:"?",la:a+" m",lb:b+" m"}),guide:[GS("Aire du terrain ?",A,M(A)+" m²."),GS("Hauteur relative à l'hypoténuse ?",h,M(N(h))+" m.")],traps:[TR(c/ 2,"La médiane n'est pas le plus court chemin : il faut la perpendiculaire."),TR(Math.min(a,b),"Le plus court chemin vers [hypoténuse] est perpendiculaire à celle-ci.")]});},
 ],
 };
 
-const PROBS = {
-trigrel: [() => P("Dans un triangle rectangle, l'angle aigu α vérifie sin α = 0,6. L'hypoténuse mesure 15 cm.", [["a) cos α (décimal)", 0.8], ["b) Côté opposé à α (cm)", 9], ["c) Côté adjacent à α (cm)", 12]], ["cos²α = 1 − 0,36.", "opposé = 15 · sin α."], "a) " + M("\\sqrt{0{,}64} = 0{,}8") + " ; b) " + M("15 \\cdot 0{,}6 = 9") + " ; c) " + M("15 \\cdot 0{,}8 = 12") + " cm.")],
-trigo: [() => P("Un cerf-volant est retenu par un fil tendu de 40 m qui fait un angle de 35° avec le sol (fil tenu à 1 m du sol).", [["a) Hauteur au-dessus de la main (m, au centième)", 22.94, 0.01], ["b) Hauteur au-dessus du sol (m, au centième)", 23.94, 0.01], ["c) Distance horizontale main–cerf-volant (m, au centième)", 32.77, 0.01]], ["Le fil est l'hypoténuse.", "sin pour la hauteur, cos pour l'horizontale."], "a) " + M("40 \\sin 35° \\approx 22{,}94") + " ; b) " + M("23{,}94") + " ; c) " + M("40 \\cos 35° \\approx 32{,}77") + ".")],
-trigexact: [() => P("Un triangle rectangle a une hypoténuse de 12 cm et un angle de 30°.", [["a) Côté opposé à 30° (cm)", 6], ["b) Côté adjacent (cm, valeur exacte : tape 6√3)", 6 * Math.sqrt(3)], ["c) Aire (cm², valeur exacte : tape 18√3)", 18 * Math.sqrt(3)]], ["sin 30° = 1/2.", "cos 30° = √3/2."], "a) 6 ; b) " + M("6\\sqrt{3}") + " ; c) " + M("\\frac{6 \\cdot 6\\sqrt{3}}{2} = 18\\sqrt{3}") + ".")],
+
+const DR={
+1:[
+()=>{const m=3*R.int(2,10);
+return Qv("Dans le triangle "+M("ABC")+", la médiane "+M("[CM]")+" mesure "+M(m)+" cm. "+M("G")+" est le centre de gravité. Calcule "+M("CG")+" (en cm).",(2*m)/ 3,"Le centre de gravité est aux deux tiers de la médiane depuis le sommet : "+M("\\frac{2}{3} \\cdot "+m+" = "+(2*m)/ 3)+" cm.",
+{ctx:"CG",fig:FIG.triLines("medianes",{m:m+" cm"}),guide:[GS("Un tiers de la médiane ?",m/ 3,M(m/ 3)+" cm."),GS(M("CG")+" (deux tiers) ?",(2*m)/ 3,M((2*m)/ 3)+" cm.")],traps:[TR(m/ 2,"G n'est pas au milieu : il est aux 2/3 depuis le sommet."),TR(m/ 3,"Ça, c'est GM ; CG en vaut le double.")]});},
+()=>{const m=3*R.int(2,10);
+return Qv("La médiane "+M("[CM]")+" d'un triangle mesure "+M(m)+" cm. Calcule la distance "+M("GM")+" entre le centre de gravité et le milieu "+M("M")+" (en cm).",m/ 3,M("GM = \\frac{1}{3} \\cdot "+m+" = "+m/ 3)+" cm.",
+{ctx:"GM",fig:FIG.triLines("medianes",{}),guide:[GS(M("GM")+" ?",m/ 3,M(m/ 3)+" cm.")],traps:[TR((2*m)/ 3,"Ça, c'est AG (côté sommet)."),TR(m/ 2,"G partage la médiane en 2/3 et 1/3.")]});},
+()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[9,12,15],[8,15,17],[3,4,5]]);
+return Qv("Un triangle rectangle a des cathètes de "+M(a)+" cm et "+M(b)+" cm. Quel est le rayon de son cercle circonscrit (en cm) ?",c/ 2,"Le centre du cercle circonscrit est le milieu de l'hypoténuse : "+M("r = \\frac{"+c+"}{2} = "+N(c/ 2))+" cm.",
+{ctx:"circonscrit",fig:FIG.rightTriangle([a+" cm",b+" cm",""]),guide:[GS("Hypoténuse ?",c,M(c)+" cm."),GS("Rayon ?",c/ 2,M(N(c/ 2))+" cm.")],traps:[TR(c,"Le diamètre est l'hypoténuse : le rayon en est la moitié."),TR((a+b)/ 2,"Calcule d'abord l'hypoténuse.")]});},
+],
+2:[
+()=>{const A=2*R.int(15,50);
+return Qv("Dans le triangle "+M("ABC")+", "+M("\\widehat{A} = "+A+"°")+". "+M("I")+" est le point d'intersection des bissectrices. Que mesure "+M("\\widehat{BIC}")+" (en degrés) ?",90+A/ 2,M("\\widehat{B} + \\widehat{C} = "+(180-A)+"°")+" ; leurs moitiés font "+M((180-A)/ 2+"°")+" ; "+M("\\widehat{BIC} = 180° - "+(180-A)/ 2+"° = "+(90+A/ 2)+"°")+".",
+{ctx:"bissectrices",fig:FIG.triLines("bissectrices",{A:A+"°"}),guide:[GS(M("\\widehat{B} + \\widehat{C}")+" ?",180-A,M(180-A)+"°."),GS("Leurs moitiés ?",(180-A)/ 2,M((180-A)/ 2)+"°."),GS(M("\\widehat{BIC}")+" ?",90+A/ 2,M(90+A/ 2)+"°.")],traps:[TR(180-A,"Les bissectrices coupent B et C en deux."),TR(A/ 2,"Utilise la somme des angles du triangle BIC.")]});},
+()=>{const g=2*R.int(2,12);
+return Qv("Dans un triangle, le centre de gravité "+M("G")+" est à "+M(g)+" cm du sommet "+M("B")+". Quelle est la longueur de la médiane issue de "+M("B")+" (en cm) ?",(3*g)/ 2,M("BG = \\frac{2}{3} BM")+", donc "+M("BM = \\frac{3}{2} \\cdot "+g+" = "+(3*g)/ 2)+" cm.",
+{ctx:"mediane",guide:[GS("Un tiers de la médiane ("+M("BG : 2")+") ?",g/ 2,M(g/ 2)+" cm."),GS("Médiane ?",(3*g)/ 2,M((3*g)/ 2)+" cm.")],traps:[TR(3*g,"BG vaut les 2/3 de la médiane, pas 1/3."),TR(2*g,"G n'est pas au milieu de la médiane.")]});},
+()=>{const B=R.int(35,65);
+return Qv("Dans le triangle "+M("ABC")+", "+M("\\widehat{B} = "+B+"°")+". On trace la hauteur issue de "+M("A")+", qui coupe "+M("[BC]")+" en "+M("H")+". Que mesure "+M("\\widehat{BAH}")+" (en degrés) ?",90-B,"Le triangle "+M("ABH")+" est rectangle en "+M("H")+" : "+M("180° - 90° - "+B+"° = "+(90-B)+"°")+".",
+{ctx:"hauteur",fig:GF.footH(B,B+"°","?"),guide:[GS("Angle en "+M("H")+" ?",90,"90° : la hauteur est perpendiculaire."),GS(M("\\widehat{BAH}")+" ?",90-B,M(90-B)+"°.")],traps:[TR(180-B,"Le triangle ABH a aussi un angle droit en H."),TR(B,"Ce n'est pas l'angle en B.")]});},
+],
+3:[
+()=>{const m=R.int(2,6),a=3*m;
+return Qv("Un triangle équilatéral a des côtés de "+M(a)+" cm. Calcule le rayon de son cercle circonscrit (distance du centre à un sommet)"+EXA+".",m*Math.sqrt(3),"Hauteur "+M("h = \\frac{"+a+"\\sqrt{3}}{2}")+" ; le centre (centre de gravité) est aux 2/3 : "+M("r = \\frac{2}{3} h = \\frac{"+a+"\\sqrt{3}}{3} = "+(m===1?"":m)+"\\sqrt{3}")+" cm.",
+{ctx:"equilateral-R",radical:true,canon:RC(m,3),guide:[GSR("Hauteur ?",(a*Math.sqrt(3))/ 2,M("\\frac{"+a+"\\sqrt{3}}{2}")+"."),GSR("Rayon (2/3 de la hauteur) ?",m*Math.sqrt(3),RS(m,3)+" cm.")],traps:[TR(a/ 2,"Le centre n'est pas au milieu d'un côté."),TR((a*Math.sqrt(3))/ 2,"Ça, c'est la hauteur entière.")]});},
+()=>{const[a,b,c]=pk([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]]),r=(a+b-c)/ 2;
+return Qv("Un triangle rectangle a des côtés de "+M(a)+", "+M(b)+" et "+M(c)+" cm. Le rayon de son cercle inscrit vaut "+M("r = \\frac{a + b - c}{2}")+". Calcule-le (en cm).",r,M("\\frac{"+a+" + "+b+" - "+c+"}{2} = "+N(r))+" cm.",
+{ctx:"inscrit",guide:[GS(M("a + b - c")+" ?",a+b-c,M(a+b-c)+"."),GS(M("r")+" ?",r,M(N(r))+" cm.")],traps:[TR(c/ 2,"Ça, c'est le rayon du cercle CIRCONSCRIT."),TR(a+b-c,"Divise par 2.")]});},
+()=>{const A=2*R.int(20,45),B=2*R.int(15,40);if(A+B>=170)return null;const C=180-A-B;
+return Qv("Dans le triangle "+M("ABC")+", "+M("\\widehat{A} = "+A+"°")+" et "+M("\\widehat{B} = "+B+"°")+". "+M("I")+" est le centre du cercle inscrit. Que mesure "+M("\\widehat{AIB}")+" ?",180-A/ 2-B/ 2,"Les bissectrices coupent A et B en deux : "+M("180° - "+A/ 2+"° - "+B/ 2+"° = "+(180-A/ 2-B/ 2)+"°")+" (ou "+M("90° + \\frac{"+C+"°}{2}")+").",
+{ctx:"AIB",guide:[GS("Moitiés de A et de B : somme ?",A/ 2+B/ 2,M(A/ 2+B/ 2)+"°."),GS(M("\\widehat{AIB}")+" ?",180-A/ 2-B/ 2,M(180-A/ 2-B/ 2)+"°.")],traps:[TR(C,"Ce n'est pas l'angle C."),TR(180-A-B,"Les bissectrices partagent A et B en deux.")]});},
+],
 };
 
 
-TG[2].push(() => { const al = R.pick([25, 35, 40, 50, 55, 65]), c = R.int(6, 15), v = +(c * Math.sin((al * Math.PI) / 180)).toFixed(2), faux = +(c * Math.cos((al * Math.PI) / 180)).toFixed(2), w = R.pick(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]);
-return Qv("Dans un triangle rectangle, l'hypoténuse mesure " + M(c) + " cm et un angle aigu " + M("\\alpha") + " vaut " + M(al + "°") + ". Pour le côté <b>opposé</b> à " + M("\\alpha") + ", " + w + " écrit : « " + M(c + " \\cdot \\cos " + al + "° \\approx " + dec(faux)) + " cm ». Trouve l'erreur, puis calcule ce côté (au centième, en cm).", v,
-"Erreur : le cosinus relie le côté <b>adjacent</b> et l'hypoténuse. Pour le côté opposé : " + M("\\sin \\alpha = \\frac{\\text{opposé}}{\\text{hypoténuse}}") + ", donc " + M(c + " \\cdot \\sin " + al + "° \\approx " + dec(v)) + " cm.",
-{ round: 0.01, ctx: "erreur", guide: [GS("Quelle fonction relie l'opposé et l'hypoténuse ? Donne " + M("\\sin " + al + "°") + " (au millième).", Math.sin((al * Math.PI) / 180), M("\\sin " + al + "° \\approx " + dec(+Math.sin((al * Math.PI) / 180).toFixed(3))) + ".", 0.001), GS("Côté opposé : " + M(c + " \\cdot \\sin " + al + "°") + " ≈ ? (au centième)", v, M(dec(v)) + " cm.", 0.01)],
-traps: [TRAP(faux, "C'est le calcul de " + w + " : " + M("c \\cdot \\cos \\alpha") + " donne le côté adjacent.")] }); });
-const ALL = { trigo: TG, trigexact: TE, trigrel: TRL };
-for (const [id, lv] of Object.entries(ALL)) {
-GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
-if (typeof VAR !== "undefined") VAR[id] = {};
-if (typeof PROB !== "undefined") delete PROB[id];
-PROB_EXTRA[id] = PROBS[id];
+
+DR[3].push(
+()=>{const[m,h,s]=pk([[5,12,13],[8,6,10],[9,12,15],[6,8,10],[12,9,15],[8,15,17],[15,8,17]]),g=(2*h)/ 3;
+return Qv("Le triangle "+M("ABC")+" est isocèle en "+M("A")+" : "+M("AB = AC = "+s)+" cm et "+M("BC = "+2*m)+" cm. "+M("G")+" est son centre de gravité. Calcule "+M("AG")+" (en cm, fraction acceptée).",g,
+"Dans un triangle isocèle, la hauteur issue de "+M("A")+" est aussi la médiane : elle tombe au milieu "+M("H")+" de "+M("[BC]")+". "+M("AH = \\sqrt{"+s*s+" - "+m*m+"} = "+h)+" ; "+M("G")+" est aux deux tiers de la médiane : "+M("AG = \\frac{2}{3} \\cdot "+h+" = "+N(g))+" cm.",
+{ctx:"isocele-G",fig:GF.isoH(2*m,s,{lb:2*m+" cm",ls:s+" cm",lh:"",names:["B","C","A"]}),guide:[GS(M("BH")+" (H milieu de [BC]) ?",m,M(m)+" cm."),GS(M("AH")+" (Pythagore) ?",h,M(h)+" cm."),GS(M("AG")+" ?",g,M("\\frac{2}{3} \\cdot "+h+" = "+N(g))+" cm.")],
+traps:[TR((2*s)/ 3,"G est sur la médiane [AH], pas sur le côté [AB] : calcule d'abord AH."),TR(h,"C'est la médiane entière ; G est aux 2/3 depuis A."),TR(h/ 3,"Ça, c'est GH ; AG en vaut le double.")]});},
+()=>{const A=R.int(35,85);
+return Qv("Le triangle "+M("ABC")+" a tous ses angles aigus et "+M("\\widehat{A} = "+A+"°")+". "+M("H")+" est son orthocentre (intersection des hauteurs). Que mesure "+M("\\widehat{BHC}")+" (en degrés) ?",180-A,
+"Soient "+M("K")+" et "+M("L")+" les pieds des hauteurs issues de "+M("B")+" et "+M("C")+". Le quadrilatère "+M("AKHL")+" a deux angles droits (en "+M("K")+" et "+M("L")+") : "+M("\\widehat{KHL} = 360° - 90° - 90° - "+A+"° = "+(180-A)+"°")+", et "+M("\\widehat{BHC}")+" lui est opposé par le sommet.",
+{ctx:"orthocentre",guide:[GS("Somme des angles du quadrilatère "+M("AKHL")+" ?",360,"360°."),GS(M("\\widehat{KHL} = \\widehat{BHC}")+" ?",180-A,M(180-A)+"°.")],
+traps:[TR(90+A/ 2,"Ça, c'est l'angle BIC formé par les bissectrices ; ici ce sont les hauteurs."),TR(A,"Les angles en K et L sont droits : BHC = 180° − A."),TR(90-A,"Utilise le quadrilatère AKHL et ses deux angles droits.")]});},
+()=>{const[m,d,s]=pk([[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[12,5,13],[4,3,5],[12,9,15]]);
+return Qv("Le point "+M("P")+" est sur la médiatrice du segment "+M("[AB]")+", avec "+M("AB = "+2*m)+" cm et "+M("PA = "+s)+" cm. Calcule la distance de "+M("P")+" à la droite "+M("(AB)")+" (en cm).",d,
+"La médiatrice coupe "+M("[AB]")+" perpendiculairement en son milieu "+M("I")+" : "+M("AI = "+m)+". Le triangle "+M("PIA")+" est rectangle en "+M("I")+" : "+M("PI = \\sqrt{"+s*s+" - "+m*m+"} = "+d)+" cm (et "+M("PB = PA = "+s)+").",
+{ctx:"mediatrice-pythagore",fig:GF.isoH(2*m,s,{lb:2*m+" cm",ls:s+" cm",lh:"?",names:["A","B","P"]}),guide:[GS(M("AI")+" (I milieu de [AB]) ?",m,M(m)+" cm."),GS(M("PI")+" ?",d,M(d)+" cm.")],
+traps:[TR(s*s-m*m,"C'est PI² : prends la racine."),TR(s-m,"Pythagore : PI² = PA² − AI²."),TR(Math.hypot(s,m),"PA est l'hypoténuse : on soustrait les carrés.")]});});
+
+
+const EX={
+1:[
+()=>{const k=R.int(2,9);
+return Qv("Calcule la diagonale d'un carré de côté "+M(k)+" cm"+EXA+".",k*Math.SQRT2,M("d = \\sqrt{"+k+"^2 + "+k+"^2} = \\sqrt{"+2*k*k+"} = "+k+"\\sqrt{2}")+" cm.",
+{ctx:"diag-carre",fig:FIG.square(k+" cm"),radical:true,canon:RC(k,2),guide:[GS(M("d^2")+" ?",2*k*k,M(2*k*k)+"."),GSR("Valeur exacte ?",k*Math.SQRT2,RS(k,2)+" cm.")],traps:[TR(2*k,"La diagonale est plus courte que deux côtés."),TR(k*Math.sqrt(3),"Pour un carré : k√2.")]});},
+()=>{const k=R.int(2,7);
+return Qv("Calcule la hauteur d'un triangle équilatéral de côté "+M(2*k)+" cm"+EXA+".",k*Math.sqrt(3),M("\\sqrt{"+4*k*k+" - "+k*k+"} = \\sqrt{"+3*k*k+"} = "+k+"\\sqrt{3}")+" cm.",
+{ctx:"h-equi",fig:GF.isoH(2*k,2*k,{names:false,lb:2*k+" cm",ls:2*k+" cm",lh:"h = ?"}),radical:true,canon:RC(k,3),guide:[GS(M("h^2")+" ?",3*k*k,M(3*k*k)+"."),GSR("Valeur exacte ?",k*Math.sqrt(3),RS(k,3)+" cm.")],traps:[TR(k*Math.SQRT2,"Pour l'équilatéral : k√3."),TR(2*k,"La hauteur est plus courte que le côté.")]});},
+()=>{const k=R.int(2,9);
+return Qv("Un carré a une aire de "+M(2*k*k)+" cm². Calcule son côté"+EXA+".",k*Math.SQRT2,M("\\sqrt{"+2*k*k+"} = \\sqrt{"+k*k+" \\cdot 2} = "+k+"\\sqrt{2}")+" cm.",
+{ctx:"cote-aire",fig:FIG.areaSquare(2*k*k+" cm²"),radical:true,canon:RC(k,2),guide:[GS("Plus grand carré parfait qui divise "+M(2*k*k)+" ?",k*k,M(k*k)+"."),GSR("Côté ?",k*Math.SQRT2,RS(k,2)+" cm.")],traps:[TR(k*k,"Le côté est la racine de l'aire."),TR((2*k*k)/ 4,"Diviser par 4 donne le côté à partir du périmètre.")]});},
+],
+2:[
+()=>{const k=R.int(1,5);
+return Qv("Calcule l'aire d'un triangle équilatéral de côté "+M(2*k)+" cm"+EXA+".",k*k*Math.sqrt(3),"Hauteur "+RS(k,3)+" ; aire "+M("\\frac{"+2*k+" \\cdot "+(k===1?"":k)+"\\sqrt{3}}{2} = "+(k*k===1?"":k*k)+"\\sqrt{3}")+" cm².",
+{ctx:"aire-equi",fig:GF.isoH(2*k,2*k,{names:false,lb:2*k+" cm",ls:2*k+" cm",lh:"h"}),radical:true,canon:RC(k*k,3),guide:[GSR("Hauteur ?",k*Math.sqrt(3),RS(k,3)+"."),GSR("Aire ?",k*k*Math.sqrt(3),RS(k*k,3)+" cm².")],traps:[TR(2*k*k*Math.sqrt(3),"Aire d'un triangle : ÷ 2."),TR(k*k*Math.SQRT2,"C'est √3 pour l'équilatéral.")]});},
+()=>{const k=R.int(1,6);
+return Qv("Un rectangle mesure "+M(k)+" cm sur "+M(2*k)+" cm. Calcule sa diagonale"+EXA+".",k*Math.sqrt(5),M("\\sqrt{"+k*k+" + "+4*k*k+"} = \\sqrt{"+5*k*k+"} = "+(k===1?"":k)+"\\sqrt{5}")+" cm.",
+{ctx:"diag-rect",fig:GF.rect(2*k,k,{lw:2*k+" cm",lh:k+" cm",diag:"?"}),radical:true,canon:RC(k,5),guide:[GS(M("d^2")+" ?",5*k*k,M(5*k*k)+"."),GSR("Valeur exacte ?",k*Math.sqrt(5),RS(k,5)+" cm.")],traps:[TR(3*k,"Pythagore, pas la somme des côtés."),TR(k*Math.sqrt(3),"k² + (2k)² = 5k².")]});},
+()=>{const k=R.int(2,9);
+return Qv("La diagonale d'un carré mesure "+RS(k,2)+" cm. Calcule son périmètre (en cm).",4*k,"Diagonale "+M("c\\sqrt{2}")+" : le côté vaut "+M(k)+" cm ; périmètre "+M(4*k)+" cm.",
+{ctx:"perim-diag",fig:FIG.square("c = ?",RC(k,2)+" cm"),guide:[GS("Côté ?",k,M(k)+" cm."),GS("Périmètre ?",4*k,M(4*k)+" cm.")],traps:[TR(4*k*Math.SQRT2,"Le côté vaut k (la diagonale vaut k√2)."),TR(k*k,"Périmètre : 4 côtés.")]});},
+],
+3:[
+()=>{const k=R.int(2,9);
+return Qv("Calcule la diagonale de l'espace d'un cube d'arête "+M(k)+" cm"+EXA+".",k*Math.sqrt(3),"Diagonale d'une face "+RS(k,2)+" ; puis "+M("\\sqrt{"+2*k*k+" + "+k*k+"} = "+k+"\\sqrt{3}")+" cm.",
+{ctx:"cube",fig:FIG.cube(k+" cm","diag"),radical:true,canon:RC(k,3),guide:[GS("Carré de la diagonale d'une face ?",2*k*k,M(2*k*k)+"."),GSR("Diagonale de l'espace ?",k*Math.sqrt(3),RS(k,3)+" cm.")],traps:[TR(k*Math.SQRT2,"Ça, c'est la diagonale d'une face."),TR(3*k,"Pythagore deux fois.")]});},
+()=>{const k=R.int(1,4);
+return Qv("Un hexagone régulier a des côtés de "+M(2*k)+" cm (six triangles équilatéraux). Calcule son aire"+EXA+".",6*k*k*Math.sqrt(3),"Un triangle : "+RS(k*k,3)+" cm² ; six triangles : "+RS(6*k*k,3)+" cm².",
+{ctx:"hexagone",fig:FIG.hexTri(2*k+" cm"),radical:true,canon:RC(6*k*k,3),guide:[GSR("Aire d'un triangle équilatéral de côté "+M(2*k)+" ?",k*k*Math.sqrt(3),RS(k*k,3)+"."),GSR("Aire de l'hexagone ?",6*k*k*Math.sqrt(3),RS(6*k*k,3)+" cm².")],traps:[TR(k*k*Math.sqrt(3),"Il y a six triangles."),TR(3*k*k*Math.sqrt(3),"Six triangles, pas trois.")]});},
+()=>{const k=R.int(2,6);
+return Qv("Un disque est inscrit dans un carré de côté "+M(2*k)+" cm. Calcule l'aire de la partie du carré hors du disque (valeur exacte, touche π, en cm²).",4*k*k-Math.PI*k*k,"Carré "+M(4*k*k)+" cm², disque "+M("\\pi \\cdot "+k+"^2 = "+k*k+"\\pi")+" : "+M(4*k*k+" - "+k*k+"\\pi")+" cm².",
+{ctx:"carre-disque",fig:FIG.squareDisk(2*k+" cm"),pi:true,guide:[GS("Aire du carré ?",4*k*k,M(4*k*k)+"."),GS("Aire du disque (touche π) ?",Math.PI*k*k,M(k*k+"\\pi")+"."),({ask:"Différence ?",spec:{kind:"value",value:4*k*k-Math.PI*k*k,pi:true},sol:M(4*k*k+" - "+k*k+"\\pi")+"."})],traps:[TR(4*k*k-Math.PI*4*k*k,"Le rayon vaut la moitié du côté : "+k+"."),TR(Math.PI*k*k,"On demande la partie HORS du disque.")]});},
+],
+};
+
+
+const AT={
+1:[
+()=>{const a=R.int(25,80),b=R.int(25,80);
+return Qv("Dans un triangle, deux angles mesurent "+M(a+"°")+" et "+M(b+"°")+". Que mesure le troisième (en degrés) ?",180-a-b,"Somme des angles : "+M("180° - "+a+"° - "+b+"° = "+(180-a-b)+"°")+".",
+{ctx:"triangle",fig:FIG.triAngles([a+"°",b+"°","?"]),guide:[GS("Somme des deux angles connus ?",a+b,M(a+b)+"°."),GS("Troisième angle ?",180-a-b,M(180-a-b)+"°.")],traps:[TR(360-a-b,"Dans un triangle, la somme vaut 180° (360° pour un quadrilatère)."),TR(a+b,"On soustrait de 180°.")]});},
+()=>{const s=2*R.int(10,70);
+return Qv("Un triangle isocèle a un angle au sommet de "+M(s+"°")+". Que mesure chacun des angles à la base (en degrés) ?",(180-s)/ 2,M("\\frac{180° - "+s+"°}{2} = "+(180-s)/ 2+"°")+" : les angles à la base sont égaux.",
+{ctx:"isocele",guide:[GS("Somme des deux angles à la base ?",180-s,M(180-s)+"°."),GS("Chacun ?",(180-s)/ 2,M((180-s)/ 2)+"°.")],traps:[TR(180-s,"Les deux angles à la base se partagent ce total."),TR(s,"Les angles à la base sont égaux entre eux, pas à l'angle au sommet.")]});},
+()=>{const a=R.int(60,120),b=R.int(60,120),c=R.int(50,110);if(a+b+c>=340)return null;
+return Qv("Un quadrilatère a trois angles de "+M(a+"°")+", "+M(b+"°")+" et "+M(c+"°")+". Que mesure le quatrième (en degrés) ?",360-a-b-c,"Somme des angles d'un quadrilatère : "+M("360°")+" ; "+M("360 - "+a+" - "+b+" - "+c+" = "+(360-a-b-c))+"°.",
+{ctx:"quadrilatere",guide:[GS("Somme des trois angles ?",a+b+c,M(a+b+c)+"°."),GS("Quatrième ?",360-a-b-c,M(360-a-b-c)+"°.")],traps:[TR(180-(a+b+c)%180,"Un quadrilatère se découpe en deux triangles : 360°."),TR(Math.abs(180-a-b-c),"La somme vaut 360°, pas 180°.")]});},
+],
+2:[
+()=>{const a=R.int(30,75),b=R.int(30,75);
+return Qv("Dans le triangle "+M("ABC")+", "+M("\\widehat{A} = "+a+"°")+" et "+M("\\widehat{B} = "+b+"°")+". On prolonge "+M("[BC]")+" au-delà de "+M("C")+". Que mesure l'angle extérieur en "+M("C")+" (en degrés) ?",a+b,"Angle "+M("\\widehat{C} = "+(180-a-b)+"°")+" ; extérieur "+M("180° - "+(180-a-b)+"° = "+(a+b)+"°")+" (somme des deux autres angles).",
+{ctx:"exterieur",guide:[GS(M("\\widehat{C}")+" ?",180-a-b,M(180-a-b)+"°."),GS("Angle extérieur ?",a+b,M(a+b)+"°.")],traps:[TR(180-a-b,"Ça, c'est l'angle intérieur C."),TR(360-a-b,"Angle extérieur = 180° − angle intérieur.")]});},
+()=>{const b=R.int(25,85);
+return Qv("Un triangle isocèle a deux angles à la base de "+M(b+"°")+". Que mesure l'angle au sommet (en degrés) ?",180-2*b,M("180° - 2 \\cdot "+b+"° = "+(180-2*b)+"°")+".",
+{ctx:"sommet",guide:[GS("Somme des angles à la base ?",2*b,M(2*b)+"°."),GS("Angle au sommet ?",180-2*b,M(180-2*b)+"°.")],traps:[TR(180-b,"Il y a DEUX angles à la base de "+b+"°."),TR(b,"Les angles à la base sont égaux entre eux.")]});},
+()=>{const a=R.int(40,140);if(a===90)return null;
+return Qv("Dans un parallélogramme, un angle mesure "+M(a+"°")+". Que mesure un angle voisin (consécutif), en degrés ?",180-a,"Deux angles consécutifs d'un parallélogramme sont supplémentaires : "+M("180° - "+a+"° = "+(180-a)+"°")+".",
+{ctx:"parallelogramme",guide:[GS("Angle consécutif ?",180-a,M(180-a)+"°.")],traps:[TR(a,"Ce sont les angles OPPOSÉS qui sont égaux."),TR(360-a,"Consécutifs : supplémentaires (180°).")]});},
+],
+3:[
+()=>{const n=pk([5,6,8,9,10,12]),v=((n-2)*180)/ n;
+return Qv("Que mesure chaque angle d'un polygone régulier à "+M(n)+" côtés (en degrés) ?",v,"Somme des angles "+M("("+n+" - 2) \\cdot 180° = "+(n-2)*180+"°")+" ; chacun "+M((n-2)*180+" : "+n+" = "+N(v)+"°")+".",
+{ctx:"polygone",guide:[GS("Somme des angles ("+M("(n - 2) \\cdot 180")+") ?",(n-2)*180,M((n-2)*180)+"°."),GS("Chaque angle ?",v,M(N(v))+"°.")],traps:[TR(360/ n,"Ça, c'est l'angle au centre (ou extérieur), pas l'angle intérieur."),TR(180-360/ n===v?(n*180)/ n:(n*180)/ n,"La somme vaut (n − 2) · 180°.")]});},
+()=>{const[p,q,r]=pk([[1,2,3],[2,3,4],[1,3,5],[2,3,5],[3,4,5]]),k=180/(p+q+r);if(!Number.isInteger(k))return null;
+return Qv("Les angles d'un triangle sont proportionnels à "+M(p)+", "+M(q)+" et "+M(r)+". Que mesure le plus grand (en degrés) ?",r*k,M(p+" + "+q+" + "+r+" = "+(p+q+r))+" parts ; une part "+M("180° : "+(p+q+r)+" = "+k+"°")+" ; le plus grand "+M(r+" \\cdot "+k+" = "+r*k+"°")+".",
+{ctx:"proportion",guide:[GS("Une part (en degrés) ?",k,M(k)+"°."),GS("Plus grand angle ?",r*k,M(r*k)+"°.")],traps:[TR(r*10,"Il faut d'abord trouver la valeur d'une part."),TR(k,"Ça, c'est une part ; le plus grand vaut "+r+" parts.")]});},
+()=>{const n=pk([9,10,12,15,18,20]),v=((n-2)*180)/ n;
+return Qv("Chaque angle d'un polygone régulier mesure "+M(N(v)+"°")+". Combien a-t-il de côtés ?",n,"Angle extérieur "+M("180° - "+N(v)+"° = "+N(180-v)+"°")+" ; "+M("360 : "+N(180-v)+" = "+n)+" côtés.",
+{ctx:"nb-cotes",guide:[GS("Angle extérieur ("+M("180° -")+" angle) ?",180-v,M(N(180-v))+"°."),GS("Nombre de côtés ("+M("360 :")+" angle extérieur) ?",n,M(n)+".")],traps:[TR(Math.round(360/ v),"On divise 360° par l'angle EXTÉRIEUR."),TR(Math.round(180/(180-v)),"La somme des angles extérieurs vaut 360°.")]});},
+],
+};
+
+
+
+const ALL={euclide:EU,geocomb:GC,droitesrem:DR,exactes:EX,angtri:AT};
+for(const[id,lv]of Object.entries(ALL)){
+GEN[id]=(d)=>pickForm(lv[Math.min(Math.max(d,1),3)]);
+if(typeof VAR!=="undefined")VAR[id]={};
+if(typeof PROB!=="undefined")delete PROB[id];
 }
-Object.assign(HINTS_EXTRA, {
-trigo: "SOH-CAH-TOA : sin = opposé/hypoténuse, cos = adjacent/hypoténuse, tan = opposé/adjacent. Pour un angle : sin⁻¹, cos⁻¹, tan⁻¹ (calculatrice en degrés).",
-trigexact: "sin 30° = cos 60° = 1/2 ; sin 60° = cos 30° = √3/2 ; sin 45° = cos 45° = √2/2 ; tan 45° = 1. Pente (%) = tan(angle) · 100.",
+Object.assign(HINTS_EXTRA,{
+euclide:"Triangle rectangle, hauteur h sur l'hypoténuse c = p + q : h² = p · q ; a² = p · c ; b² = q · c ; et a · b = c · h.",
+geocomb:"Cherche le triangle rectangle caché (hauteur d'un isocèle, demi-diagonales, débord d'un trapèze), puis Pythagore.",
+droitesrem:"Centre de gravité : aux 2/3 de chaque médiane depuis le sommet. Triangle rectangle : le centre du cercle circonscrit est le milieu de l'hypoténuse.",
+exactes:"Carré de côté a : diagonale a√2. Équilatéral de côté a : hauteur a√3/2. Garde les racines, ne passe pas aux décimaux.",
+angtri:"Triangle : 180°. Quadrilatère : 360°. Polygone à n côtés : (n − 2) · 180°. Isocèle : angles à la base égaux.",
 });
-if (typeof COMPS !== "undefined") Object.assign(COMPS, {
-trigo: ["Sinus, cosinus, tangente : un côté", "Calculer un angle, l'hypoténuse", "Immeuble, échelle, route"],
-trigexact: ["30°, 45°, pente de 100 %", "60°, angle d'une pente, sin² + cos²", "tan 30°, dénivelé, aire de l'équilatéral"],
+if(typeof COMPS!=="undefined")Object.assign(COMPS,{
+euclide:["Hauteur, cathète, projection","Hauteur par l'aire, segment, hypoténuse","Aire, périmètre, écart"],
+geocomb:["Diagonale, isocèle, équilatéral","Toit, carton, losange","Trapèze, cône, plus court chemin"],
+droitesrem:["Centre de gravité, cercle circonscrit","Bissectrices, médiane, hauteur","Problèmes : équilatéral, isocèle, cercle inscrit, orthocentre, médiatrice"],
+exactes:["Diagonale, hauteur, côté","Aire de l'équilatéral, rectangle, périmètre","Cube, hexagone, disque inscrit"],
+angtri:["Triangle, isocèle, quadrilatère","Angle extérieur, sommet, parallélogramme","Polygones réguliers, angles proportionnels"],
 });
 })();
 

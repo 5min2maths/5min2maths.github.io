@@ -1,658 +1,457 @@
 
 
 
+(function(){
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const nz=(a,b)=>{let v;do v=R.int(a,b);while(v===0);return v;};
+const den=(v)=>{for(let d=1;d<=120;d++)if(Math.abs(v*d-Math.round(v*d))<1e-9)return d;return 0;};
+const fS=(v)=>{const d=den(v);if(d===1)return String(Math.round(v));if(!d)return String(+v.toFixed(6));return Math.round(v*d)+"/"+d;};
+const fT=(v)=>{const d=den(v);if(d===1)return String(Math.round(v));if(!d)return String(+v.toFixed(4)).replace(".","{,}");const n=Math.round(v*d);return(n<0?"-":"")+"\\frac{"+Math.abs(n)+"}{"+d+"}";};
+const par=(v)=>(v<0?"("+v+")":String(v));
+const sg=(v)=>(v<0?" - "+-v:" + "+v);
+const xm=(r)=>(r===0?"x":r>0?"x - "+r:"x + "+-r);
+const lin=(a,b)=>(a===1?"":a===-1?"-":a)+"x"+(b?sg(b):"");
+const tri=(a,b,c)=>(a===1?"":a===-1?"-":a)+"x^2"+(b?(b<0?" - ":" + ")+(Math.abs(b)===1?"":Math.abs(b))+"x":"")+(c?sg(c):"");
+const IT=(ivs)=>ivs.map(([a,ac,b,bc])=>(ac?"[":"]")+(a===-Infinity?"-\\infty":a)+" \\,;\\, "+(b===Infinity?"+\\infty":b)+(bc?"]":"[")).join(" \\cup ");
 
-(function () {
-const pk = (a) => a[Math.floor(R.rand() * a.length)];
-const nz = (a, b) => { let v; do v = R.int(a, b); while (v === 0); return v; };
-const den = (v) => { for (let d = 1; d <= 120; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d; return 0; };
-const fS = (v) => { const d = den(v); if (d === 1) return String(Math.round(v)); if (!d) return String(+v.toFixed(6)); return Math.round(v * d) + "/" + d; };
-const fT = (v) => { const d = den(v); if (d === 1) return String(Math.round(v)); const n = Math.round(v * d); return (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; };
-const par = (v) => (v < 0 ? "(" + v + ")" : String(v));
-const sg = (v) => (v < 0 ? " - " + -v : " + " + v);
-const xm = (r) => (r === 0 ? "x" : r > 0 ? "x - " + r : "x + " + -r);
-const lin = (a, b) => (a === 1 ? "" : a === -1 ? "-" : a) + "x" + (b ? sg(b) : "");
-const co = (a) => (a === 1 ? "" : a === -1 ? "-" : String(a));
-const P2 = (cs) => poly(ptrim(cs));
-
-const show = (spec) => (spec.kind === "pair" || spec.kind === "set" ? spec.values.map(fS).join(" ; ") : "");
-const keepT = (spec, traps) => { const seen = new Set(); return (traps || []).filter((tr) => { if (!tr) return false; if (tr.e) return true;
-if (tr.spec) { let c; try { c = show(tr.spec); if (seen.has(c) || tr.spec.kind !== spec.kind || checkAnswer(tr.spec, c).status !== "correct" || checkAnswer(spec, c).status === "correct") return false; } catch (e) { return false; }
-seen.add(c); return true; }
-return isFinite(tr.v) && Math.abs(tr.v - spec.value) > 1e-9; }); };
-const mk = (q, spec, sol, o) => { const x = { q, spec, sol, guide: o.guide, ctx: o.ctx, traps: keepT(spec, o.traps) }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; if (o.hint) x.hint = o.hint; return x; };
-const QN = (q, value, sol, o) => mk(q, { kind: "value", value }, sol, o);
-const QP = (q, vals, sol, o) => mk(q, { kind: "pair", values: vals }, sol, Object.assign({ canon: vals.map(fS).join(" ; ") }, o));
-const QSet = (q, vals, sol, o) => mk(q, { kind: "set", values: [...new Set(vals)] }, sol, o);
-const QX = (q, expr, form, sol, o) => mk(q, Object.assign({ kind: "expr", expr }, form ? { form } : {}), sol, Object.assign({ canon: expr }, o, { traps: (o.traps || []).filter((tr) => { try { return !Expr.equivalent(Expr.parse(tr.e), Expr.parse(expr)); } catch (e) { return false; } }) }));
-const GP = (ask, vals, sol) => ({ ask, spec: { kind: "pair", values: vals }, sol });
-const GSet = (ask, vals, sol) => ({ ask, spec: { kind: "set", values: [...new Set(vals)] }, sol });
-const GX = (ask, expr, sol) => ({ ask, spec: { kind: "expr", expr }, sol });
-const TP = (vals, m) => ({ spec: { kind: "pair", values: vals }, m });
-const TSet = (vals, m) => ({ spec: { kind: "set", values: [...new Set(vals)] }, m });
-const TX = (e, m) => ({ e, m });
-const TR = TRAP;
-const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
-const DEV = "Développe et réduis : ", FAC = "Factorise au maximum dans \\(\\mathbb{R}\\) : ";
-const fx = (a, p, q) => co(a) + "(" + xm(p) + ")(" + xm(q) + ")";
+const show=(spec)=>spec.kind==="pair"?spec.values.map(fS).join(" ; "):spec.kind==="set"?spec.values.map(fS).join(" ; "):SolSet.show(spec.ivs,false);
+const keepT=(spec,traps)=>{const seen=new Set();return(traps||[]).filter((tr)=>{if(!tr)return false;if(tr.e)return true;
+if(tr.spec){let c;try{c=show(tr.spec);if(seen.has(c)||tr.spec.kind!==spec.kind||checkAnswer(tr.spec,c).status!=="correct"||checkAnswer(spec,c).status==="correct")return false;}catch(e){return false;}
+seen.add(c);return true;}
+return isFinite(tr.v)&&Math.abs(tr.v-spec.value)>1e-9;});};
+const mk=(q,spec,sol,o)=>{const x={q,spec,sol,guide:o.guide,ctx:o.ctx,traps:keepT(spec,o.traps)};if(o.fig)x.fig=o.fig;if(o.canon)x.canon=o.canon;return x;};
+const QN=(q,value,sol,o)=>mk(q,{kind:"value",value},sol,o);
+const QP=(q,vals,sol,o)=>mk(q,{kind:"pair",values:vals},sol,Object.assign({canon:vals.map(fS).join(" ; ")},o));
+const QSet=(q,vals,sol,o)=>mk(q,{kind:"set",values:[...new Set(vals)]},sol,o);
+const QX=(q,expr,sol,o)=>mk(q,{kind:"expr",expr},sol,Object.assign({},o,{traps:(o.traps||[]).filter((tr)=>{try{return!Expr.equivalent(Expr.parse(tr.e),Expr.parse(expr));}catch(e){return false;}})}));
+const QS=(q,ivs,sol,o)=>mk(q,solsetSpec(ivs),sol,Object.assign({canon:SolSet.show(ivs,false)},o));
+const GP=(ask,vals,sol)=>({ask,spec:{kind:"pair",values:vals},sol});
+const GSet=(ask,vals,sol)=>({ask,spec:{kind:"set",values:[...new Set(vals)]},sol});
+const GSS=(ask,ivs,sol)=>({ask,spec:solsetSpec(ivs),sol});
+const GX=(ask,expr,sol)=>({ask,spec:{kind:"expr",expr},sol});
+const TP=(vals,m)=>({spec:{kind:"pair",values:vals},m});
+const TSet=(vals,m)=>({spec:{kind:"set",values:[...new Set(vals)]},m});
+const TS=(ivs,m)=>({spec:solsetSpec(ivs),m});
+const TX=(e,m)=>({e,m});
+const TR=TRAP;
+const P=(q,parts,hints,sol,fig)=>({fig,q,parts:parts.map(([label,value])=>({label,spec:{kind:"value",value}})),hints,sol});
+const FA=" (fraction acceptée)";
+const PL=(fns,o={})=>FIG.plot(fns,[],Object.assign({numbers:true,xr:[-6,6],yr:[-6,6]},o));
 
 
-const PO = {
-1: [
-() => { const a = nz(-4, 4), b = nz(-7, 7), c = nz(-4, 4), e = nz(-7, 7), cs = pmul([a, b], [c, e]); if (Math.abs(a) === 1 && Math.abs(c) === 1) return null;
-return QX(DEV + M("(" + lin(a, b) + ")(" + lin(c, e) + ")") + ".", P2(cs), "expanded", "Double distributivité : " + M(a * c + "x^2" + sg(a * e) + "x" + sg(b * c) + "x" + sg(b * e) + " = " + P2(cs)) + ".",
-{ ctx: "double-distrib", guide: [GS("Coefficient de " + M("x^2") + " ?", a * c, M(a + " \\cdot " + par(c) + " = " + a * c) + "."), GS("Coefficient de " + M("x") + " (" + M(a + " \\cdot " + par(e) + " + " + b + " \\cdot " + par(c)) + ") ?", a * e + b * c, M(a * e + b * c) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2([a * c, 0, b * e]), "Il manque les produits croisés : chaque terme multiplie chaque terme."), TX(P2([a * c, a * e - b * c, b * e]), "Attention aux signes des produits croisés.")] }); },
-() => { const a = R.int(2, 6), b = nz(-6, 6), c = R.int(2, 6), e = nz(-6, 6), cs = [a - c, a * b + c * e]; if (a === c) return null;
-return QX(DEV + M(a + "(" + lin(1, b) + ") - " + c + "(" + lin(1, -e) + ")") + ".", P2(cs), "expanded", M(a + "x" + sg(a * b) + " - " + c + "x" + sg(c * e) + " = " + P2(cs)) + " : le « − » devant la parenthèse change tous les signes.",
-{ ctx: "moins-parenthese", guide: [GX("Développe " + M("-" + c + "(" + lin(1, -e) + ")"), P2([-c, c * e]), M(P2([-c, c * e])) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2([a - c, a * b - c * e]), "−" + c + " · (" + -e + ") = " + c * e + " : le moins change le signe du 2e terme aussi.")] }); },
-() => { const a = nz(-8, 8), k = pk([1, 2, 3]), sq = R.rand() < 0.5, cs = sq ? [k * k, 2 * k * a, a * a] : [k * k, 0, -a * a];
-return QX(DEV + M(sq ? "(" + lin(k, a) + ")^2" : "(" + lin(k, a) + ")(" + lin(k, -a) + ")") + ".", P2(cs), "expanded", (sq ? "Identité " + M("(A + B)^2 = A^2 + 2AB + B^2") : "Identité " + M("(A + B)(A - B) = A^2 - B^2")) + " : " + M(P2(cs)) + ".",
-{ ctx: sq ? "identite-carre" : "identite-diff", guide: [GS(sq ? "Double produit " + M("2AB") + " (coefficient de x) ?" : "Coefficient de " + M("x^2") + " ?", sq ? 2 * k * a : k * k, M(sq ? 2 * k * a : k * k) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")],
-traps: sq ? [TX(P2([k * k, 0, a * a]), "(A + B)² n'est pas A² + B² : il manque le double produit 2AB."), TX(P2([k * k, k * a, a * a]), "Le double produit vaut 2AB.")] : [TX(P2([k * k, 0, a * a]), "(A + B)(A − B) = A² − B² : le dernier terme est négatif.")] }); },
+const FI={
+1:[
+()=>{const b=nz(-5,5),c=nz(-6,6),x=-R.int(1,4),v=x*x+b*x+c;
+return QN("Soit "+M("f(x) = "+tri(1,b,c))+". Calcule "+M("f("+x+")")+".",v,M(par(x)+"^2"+(b<0?" - "+-b:" + "+b)+" \\cdot "+par(x)+sg(c)+" = "+x*x+sg(b*x)+sg(c)+" = "+v)+".",
+{ctx:"image-poly",guide:[GS(M(par(x)+"^2")+" = ?",x*x,M(x*x)+" (un carré est positif)."),GS(M(b+" \\cdot "+par(x))+" = ?",b*x,M(b*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],
+traps:[TR(-x*x+b*x+c,M(par(x)+"^2 = "+x*x)+" : avec les parenthèses, le carré est positif."),TR(x*x-b*x+c,"Attention au signe de "+b+" · ("+x+").")]});},
+()=>{const a=nz(-4,5),b=nz(-8,8),y=R.int(-15,15),x=(y-b)/ a;if(!Number.isInteger(x)||a===1)return null;
+return QN("Soit "+M("f(x) = "+lin(a,b))+". Détermine la préimage de "+M(y)+".",x,M(lin(a,b)+" = "+y+" \\iff "+a+"x = "+(y-b)+" \\iff x = "+x)+".",
+{ctx:"preimage-aff",guide:[GS("On résout "+M(lin(a,b)+" = "+y)+". D'abord "+M(a+"x")+" = ?",y-b,M(y-b)+"."),GS(M("x")+" = ?",x,M(x)+".")],
+traps:[TR(a*y+b,"Ça, c'est l'image de "+y+" ; on cherche x tel que f(x) = "+y+"."),TR((y+b)/ a,"On soustrait "+b+" des deux côtés.")]});},
+()=>{const a=pk([0.5,1,-1,-0.5]),p=R.int(-3,0),q=p+R.int(2,4),f=(x)=>a*(x-p)*(x-q),xs=[-3,-2,-1,0,1,2,3,4].filter((x)=>Number.isInteger(f(x))&&Math.abs(f(x))<=5&&Math.abs(f(x))!==1&&x!==p&&x!==q&&x!==0);if(!xs.length)return null;const x=pk(xs);
+return QN("La courbe représente une fonction "+M("f")+". Lis "+M("f("+x+")")+" sur le graphique.",f(x),"On part de "+M("x = "+x)+" sur l'axe horizontal, on monte (ou descend) jusqu'à la courbe, puis on lit l'ordonnée : "+M("f("+x+") = "+f(x))+".",
+{ctx:"lire-image",fig:PL([{f}]),guide:[GS("Ordonnée du point de la courbe d'abscisse "+M(x)+" ?",f(x),M(f(x))+".")],traps:[TR(x,"f("+x+") est une ordonnée (hauteur), pas une abscisse."),TR(-f(x),"Vérifie si le point est au-dessus ou en dessous de l'axe.")]});},
 ],
-2: [
-() => { const a = R.int(2, 5), b = nz(-6, 6), c = R.int(1, 4), e = R.int(1, 7), cs = padd(pmul([a, b], [a, b]), pscale([c * c, 0, -e * e], -1));
-return QX(DEV + M("(" + lin(a, b) + ")^2 - (" + lin(c, e) + ")(" + lin(c, -e) + ")") + ".", P2(cs), "expanded", M("(" + lin(a, b) + ")^2 = " + P2(pmul([a, b], [a, b]))) + " et " + M("(" + lin(c, e) + ")(" + lin(c, -e) + ") = " + P2([c * c, 0, -e * e])) + " ; on soustrait : " + M(P2(cs)) + ".",
-{ ctx: "carre-moins-produit", guide: [GX("Développe " + M("(" + lin(a, b) + ")^2"), P2(pmul([a, b], [a, b])), M(P2(pmul([a, b], [a, b]))) + "."), GX("Développe " + M("(" + lin(c, e) + ")(" + lin(c, -e) + ")"), P2([c * c, 0, -e * e]), M(P2([c * c, 0, -e * e])) + "."), GX("Différence", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2(padd(pmul([a, b], [a, b]), [-c * c, 0, -e * e])), "On soustrait TOUT le 2e produit : −(" + c * c + "x² − " + e * e + ") = −" + c * c + "x² + " + e * e + "."), TX(P2(padd([a * a, 0, b * b], [-c * c, 0, e * e])), "(A + B)² = A² + 2AB + B².")] }); },
-() => { const a = nz(-4, 4), b = nz(-4, 4), c = nz(-6, 6), cs = pmul([1, a], [1, b, c]);
-return QX(DEV + M("(" + lin(1, a) + ")(" + P2([1, b, c]) + ")") + ".", P2(cs), "expanded", M("x(" + P2([1, b, c]) + ")" + sg(a) + "(" + P2([1, b, c]) + ") = " + P2(cs)) + ".",
-{ ctx: "cubique", guide: [GX("Développe " + M("x(" + P2([1, b, c]) + ")"), P2([1, b, c, 0]), M(P2([1, b, c, 0])) + "."), GX("Développe " + M(a + "(" + P2([1, b, c]) + ")"), P2([a, a * b, a * c]), M(P2([a, a * b, a * c])) + "."), GX("Somme réduite", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2([1, b, c + a]), "Chaque terme de la 1re parenthèse multiplie chaque terme de la 2e."), TX(P2([1, b + a, c + a * b, a * c + 1]), "Regroupe bien les termes de même degré.")] }); },
-() => { const a = nz(-6, 6), b = nz(-6, 6); if (a === b || a === -b) return null; const cs = [2 * (a - b), a * a - b * b];
-return QX(DEV + M("(" + lin(1, a) + ")^2 - (" + lin(1, b) + ")^2") + ".", P2(cs), "expanded", M(P2([1, 2 * a, a * a]) + " - (" + P2([1, 2 * b, b * b]) + ") = " + P2(cs)) + " : les " + M("x^2") + " s'annulent.",
-{ ctx: "difference-carres", guide: [GS("Que devient " + M("x^2 - x^2") + " ?", 0, "0 : il ne reste qu'un 1er degré."), GS("Coefficient de " + M("x") + " ?", 2 * (a - b), M(2 * a + " - " + par(2 * b) + " = " + 2 * (a - b)) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2([2 * (a + b), a * a + b * b]), "On soustrait tout le 2e carré : les signes changent."), TX(String(a * a - b * b), "N'oublie pas les doubles produits.")] }); },
+2:[
+()=>{const k=R.int(-5,5),r=R.int(2,7);
+return QN("Soit "+M("f(x) = \\sqrt{"+xm(-k)+"}")+". Calcule "+M("f("+(r*r-k)+")")+".",r,M("\\sqrt{"+(r*r-k)+sg(k)+"} = \\sqrt{"+r*r+"} = "+r)+".",
+{ctx:"image-racine",guide:[GS("Sous la racine, "+M((r*r-k)+sg(k))+" = ?",r*r,M(r*r)+"."),GS("Racine ?",r,M(r)+".")],traps:[TR(Math.sqrt(r*r-k)+k,"On calcule d'abord tout ce qui est sous la racine."),TR(r*r,"N'oublie pas la racine.")]});},
+()=>{const c=R.int(-6,4),v=R.int(2,7),y=v*v+c;
+return QSet("Soit "+M("f(x) = x^2"+(c?sg(c):""))+". Détermine les préimages de "+M(y)+".",[v,-v],M("x^2"+(c?sg(c):"")+" = "+y+" \\iff x^2 = "+v*v)+" : "+M("x = "+v)+" ou "+M("x = -"+v)+".",
+{ctx:"preimage-carre",guide:[GS(M("x^2")+" = ?",v*v,M(v*v)+"."),GSet("Préimages ?",[v,-v],M(v)+" et "+M(-v)+".")],traps:[TSet([v],"Un carré a deux racines : "+v+" et −"+v+"."),TSet([y*y+c],"On cherche x tel que f(x) = "+y+", pas f("+y+").")]});},
+()=>{const p=R.int(-4,1),q=p+R.int(2,5),f=(x)=>0.5*(x-p)*(x-q),xs=[-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6].filter((x)=>x<(p+q)/ 2&&Number.isInteger(f(x))&&f(x)>0&&f(x)<=5);if(!xs.length)return null;const x1=pk(xs),k=f(x1),x2=p+q-x1;
+return QSet("La courbe représente une fonction "+M("f")+". Lis les solutions de "+M("f(x) = "+k)+" (la droite "+M("y = "+k)+" est en pointillé).",[x1,x2],"La droite horizontale "+M("y = "+k)+" coupe la courbe en "+M("x = "+x1)+" et "+M("x = "+x2)+".",
+{ctx:"lire-preimages",fig:PL([{f}],{hlines:[k]}),guide:[GS("Abscisse du point d'intersection de gauche ?",x1,M(x1)+"."),GSet("Solutions ?",[x1,x2],M(x1)+" et "+M(x2)+".")],traps:[TSet([x1],"La droite coupe la courbe deux fois."),TSet([p,q],"Ça, ce sont les zéros (f(x) = 0) ; on cherche f(x) = "+k+".")]});},
 ],
-3: [
-() => { const a = pk([1, 2]), b = nz(-3, 3), p = nz(-4, 4), r = nz(-5, 5), cube = pmul(pmul([a, b], [a, b]), [a, b]), cs = padd(cube, pscale(pmul([1, p], [1, 0, r]), -1));
-return QX(DEV + M("(" + lin(a, b) + ")^3 - (" + lin(1, p) + ")(" + P2([1, 0, r]) + ")") + ".", P2(cs), "expanded", M("(" + lin(a, b) + ")^3 = " + P2(cube)) + " ; " + M("(" + lin(1, p) + ")(" + P2([1, 0, r]) + ") = " + P2(pmul([1, p], [1, 0, r]))) + " ; différence : " + M(P2(cs)) + ".",
-{ ctx: "cube", guide: [GX("Développe " + M("(" + lin(a, b) + ")^3"), P2(cube), M(P2(cube)) + "."), GX("Développe le produit", P2(pmul([1, p], [1, 0, r])), M(P2(pmul([1, p], [1, 0, r]))) + "."), GX("Différence", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2(padd([a ** 3, 0, 0, b ** 3], pscale(pmul([1, p], [1, 0, r]), -1))), "(A + B)³ n'est pas A³ + B³ : (A + B)³ = A³ + 3A²B + 3AB² + B³.")] }); },
-() => { const a = nz(-4, 4), b = nz(-4, 4), c = nz(-4, 4); if (new Set([a, b, c]).size < 3) return null; const cs = pmul(pmul([1, a], [1, b]), [1, c]);
-return QX(DEV + M("(" + lin(1, a) + ")(" + lin(1, b) + ")(" + lin(1, c) + ")") + ".", P2(cs), "expanded", M("(" + lin(1, a) + ")(" + lin(1, b) + ") = " + P2(pmul([1, a], [1, b]))) + ", puis fois " + M("(" + lin(1, c) + ")") + " : " + M(P2(cs)) + ".",
-{ ctx: "trois-facteurs", guide: [GX("D'abord " + M("(" + lin(1, a) + ")(" + lin(1, b) + ")"), P2(pmul([1, a], [1, b])), M(P2(pmul([1, a], [1, b]))) + "."), GS("Terme constant (" + M(a + " \\cdot " + par(b) + " \\cdot " + par(c)) + ") ?", a * b * c, M(a * b * c) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2([1, a + b + c, a * b * c]), "Le produit de trois facteurs du 1er degré est de degré 3.")] }); },
-() => { const a = pk([1, 2, 3]), k = R.int(1, 5), cs = [a * a, 0, 0, 0, -(k ** 4)];
-return QX(DEV + M("(" + co(a) + "x^2 - " + k * k + ")(" + co(a) + "x^2 + " + k * k + ")") + ".", P2(cs), "expanded", "Identité " + M("(A - B)(A + B) = A^2 - B^2") + " avec " + M("A = " + co(a) + "x^2") + " : " + M(P2(cs)) + ".",
-{ ctx: "identite-x2", guide: [GX(M("A^2 = (" + co(a) + "x^2)^2"), P2([a * a, 0, 0, 0, 0]), M(P2([a * a, 0, 0, 0, 0])) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")],
-traps: [TX(P2([a * a, 0, -(k ** 4)]), "(x²)² = x⁴ : on multiplie les exposants."), TX(P2([a * a, 0, 0, 0, -k * k]), "B² = (" + k * k + ")² = " + k ** 4 + ".")] }); },
+3:[
+()=>{const p=nz(-5,4),q=p+R.int(1,6),y=nz(-8,8),b=-(p+q),c=p*q+y;
+return QSet("Soit "+M("f(x) = "+tri(1,b,c))+". Détermine les préimages de "+M(y)+".",[p,q],M(tri(1,b,c)+" = "+y+" \\iff "+tri(1,b,p*q)+" = 0 \\iff ("+xm(p)+")("+xm(q)+") = 0")+" : "+M("x = "+p)+" ou "+M("x = "+q)+".",
+{ctx:"preimage-tri",guide:[GX("Ramène à « … = 0 » : expression ?","x^2"+(b<0?"-"+-b:"+"+b)+"*x"+(p*q<0?"-"+-p*q:"+"+p*q),M(tri(1,b,p*q)+" = 0")+"."),GSet("Solutions ?",[p,q],M(p)+" et "+M(q)+".")],traps:[TSet([-p,-q],"Les zéros de (x − p)(x − q) sont p et q : attention aux signes.")]});},
+()=>{const a=nz(-3,3),b=nz(-5,5),x=R.int(-3,4),fx=a*x+b,v=a*fx+b;if(a===1||Math.abs(v)>60)return null;
+return QN("Soit "+M("f(x) = "+lin(a,b))+". Calcule "+M("f(f("+x+"))")+".",v,M("f("+x+") = "+fx)+", puis "+M("f("+fx+") = "+a+" \\cdot "+par(fx)+sg(b)+" = "+v)+".",
+{ctx:"compose",guide:[GS("D'abord "+M("f("+x+")")+" ?",fx,M(fx)+"."),GS("Puis "+M("f("+fx+")")+" ?",v,M(v)+".")],traps:[TR(fx,"Il faut appliquer f deux fois."),TR(fx*fx,"f(f(x)) n'est pas f(x)².")]});},
+()=>{const a=nz(-4,5),x=pk([2,3,-2,-1]),y=a*x*x,r=pk([1,4,-3,5].filter((t)=>t!==x));
+return QN("Soit "+M("f(x) = ax^2")+" avec "+M("f("+x+") = "+y)+". Calcule "+M("f("+r+")")+".",a*r*r,M(a+" \\cdot "+par(x)+"^2 = "+y)+" donne "+M("a = "+a)+" ; "+M("f("+r+") = "+a+" \\cdot "+par(r)+"^2 = "+a*r*r)+".",
+{ctx:"parametre",guide:[GS("Valeur de "+M("a")+" ?",a,M(y+" : "+par(x*x)+" = "+a)+"."),GS(M("f("+r+")")+" ?",a*r*r,M(a*r*r)+".")],traps:[TR(y/ x,"f("+x+") = a · "+x+"², donc a = "+y+" ÷ "+x*x+"."),TR(-a*r*r,"Un carré est positif : ("+r+")² = "+r*r+".")]});},
 ],
 };
 
 
-const FC = {
-1: [
-() => { const a = R.int(2, 6), m = nz(-9, 9), e = a + "x(" + lin(1, m) + ")";
-return QX(FAC + M(P2([a, a * m, 0])) + ".", e, "product", "Mise en évidence de " + M(a + "x") + " : " + M(e) + ".",
-{ ctx: "mise-en-evidence", guide: [GX("Facteur commun", a + "x", M(a + "x") + "."), GX("Factorisation", e, M(e) + ".")], traps: [TX("x(" + a + "x" + (a * m < 0 ? "-" + -a * m : "+" + a * m) + ")", "On peut encore sortir " + a + " : factorise au maximum."), TX(a + "(x^2" + (m < 0 ? "-" + -m : "+" + m) + ")", "x aussi est commun aux deux termes.")] }); },
-() => { const a = R.int(1, 6), k = R.int(1, 9), e = co(a) + "(x-" + k + ")(x+" + k + ")";
-return QX(FAC + M(P2([a, 0, -a * k * k])) + ".", e, "product", (a > 1 ? "Mise en évidence de " + M(a) + ", puis " : "") + "différence de carrés " + M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + (a > 1 ? " : " + M(a + "(x - " + k + ")(x + " + k + ")") : "") + ".",
-{ ctx: "diff-carres", guide: [GS("Quel nombre au carré donne " + M(k * k) + " ?", k, M(k) + "."), GX("Factorisation", e, M(e) + ".")], traps: [TX(co(a) + "(x-" + k + ")^2", "x² − " + k * k + " = (x − " + k + ")(x + " + k + ") : différence de carrés, pas un carré."), ...(a > 1 ? [TX("(" + a + "x-" + a * k + ")(x+" + k + ")", "Mets d'abord " + a + " en évidence pour factoriser au maximum.")] : [])] }); },
-() => { const k = nz(-8, 8), a = pk([1, 1, 2, 3]), e = co(a) + "(x" + (k < 0 ? "-" + -k : "+" + k) + ")^2";
-return QX(FAC + M(P2([a, 2 * a * k, a * k * k])) + ".", e, "product", (a > 1 ? "Mise en évidence de " + M(a) + ", puis " : "") + "identité " + M("A^2 + 2AB + B^2 = (A + B)^2") + " : " + M(co(a) + "(" + xm(-k) + ")^2") + ".",
-{ ctx: "carre-parfait", guide: [GS("Le terme constant (" + M(k * k) + ") est le carré de… (avec le signe du terme en x) ?", k, M(k) + "."), GX("Factorisation", e, M(e) + ".")], traps: [TX(co(a) + "(x" + (k < 0 ? "+" + -k : "-" + k) + ")^2", "Le signe dans la parenthèse est celui du terme en x."), TX(co(a) + "(x-" + Math.abs(k) + ")(x+" + Math.abs(k) + ")", "Ce n'est pas une différence de carrés : il y a un terme en x.")] }); },
+const LG={
+1:[
+()=>{const a=pk([0.5,-0.5,1,-1]),p=R.int(-4,1),q=p+(Math.abs(a)===1?pk([2,3,4]):pk([2,3,4,5,6]));if(q>5)return null;const big=R.rand()<0.5;
+return QN("La courbe représente une fonction "+M("f")+". Quel est son plus "+(big?"grand":"petit")+" zéro ?",big?q:p,"La courbe coupe l'axe des "+M("x")+" en "+M(p)+" et en "+M(q)+".",
+{ctx:"zero",fig:PL([{f:(x)=>a*(x-p)*(x-q)}]),guide:[GS("Plus "+(big?"grand":"petit")+" zéro ?",big?q:p,M(big?q:p)+".")],traps:[TR(a*p*q,"Ça, c'est l'ordonnée à l'origine (axe vertical) ; un zéro se lit sur l'axe horizontal."),TR(big?p:q,"On demande le plus "+(big?"grand":"petit")+".")]});},
+()=>{const a=pk([-1,1,0.5]),p=R.int(-3,0),q=p+2*R.int(1,2),f=(x)=>a*(x-p)*(x-q),y0=f(0);if(!Number.isInteger(y0)||Math.abs(y0)>5||y0===0)return null;
+return QN("La courbe représente une fonction "+M("f")+". Quelle est son ordonnée à l'origine "+M("f(0)")+" ?",y0,"La courbe coupe l'axe vertical en "+M(y0)+".",
+{ctx:"ordonnee",fig:PL([{f}]),guide:[GS("Où la courbe coupe-t-elle l'axe vertical ?",y0,M(y0)+".")],traps:[TR(p,"Ça, c'est un zéro (axe horizontal)."),TR(-y0,"Au-dessus ou en dessous de l'axe ?")]});},
+()=>{const m=R.int(-1,1),s=pk([1,1.5]),c=pk([-3,-2,0,2,3]),f=cubicF(m,s,c),xs=[],hi=2*s+c,lo=-2*s+c;const n=hi>0&&lo<0?3:1;if(hi===0||lo===0)return null;
+return QN("La courbe représente une fonction "+M("f")+" (elle continue de monter à droite et de descendre à gauche). Combien de zéros "+M("f")+" a-t-elle ?",n,"La courbe coupe l'axe horizontal "+M(n)+" fois.",
+{ctx:"nb-zeros",fig:PL([{f}]),guide:[GS("Nombre de points d'intersection avec l'axe horizontal ?",n,M(n)+".")],traps:[TR(n===3?1:3,"Compte les passages de la courbe sur l'axe horizontal (y = 0)."),TR(2,"Compte bien tous les points.")]});},
 ],
-2: [
-() => { const p = nz(-7, 7), q = nz(-7, 7), a = pk([1, 1, 2, 3, -1]); if (p === q || p === -q) return null; const cs = pscale(pmul([1, -p], [1, -q]), a), e = co(a) + "(" + xm(p) + ")(" + xm(q) + ")";
-return QX(FAC + M(P2(cs)) + ".", e.replace(/ /g, ""), "product", (a !== 1 ? "Mise en évidence de " + M(a) + ", puis " : "") + "deux nombres de somme " + M(-(p + q)) + " et de produit " + M(p * q) + " : " + M(-p) + " et " + M(-q) + ". " + M(e) + ".",
-{ ctx: "somme-produit", guide: [GSet("Zéros du trinôme ?", [p, q], M(p) + " et " + M(q) + "."), GX("Factorisation", e.replace(/ /g, ""), M(e) + ".")], traps: [TX(co(a) + "(" + xm(-p) + ")(" + xm(-q) + ")".replace(/ /g, ""), "Zéro p ↔ facteur (x − p) : le signe s'inverse.")] }); },
-() => { const a = pk([2, 3, 4]), b = nz(-5, 5), c = R.int(1, 7), e = "(" + lin(a, b - c) + ")(" + lin(a, b + c) + ")";
-return QX(FAC + M("(" + lin(a, b) + ")^2 - " + c * c) + ".", e.replace(/ /g, ""), "product", "Différence de carrés " + M("A^2 - B^2 = (A - B)(A + B)") + " avec " + M("A = " + lin(a, b)) + " et " + M("B = " + c) + " : " + M(e) + ".",
-{ ctx: "diff-carres-bloc", guide: [GS(M("B") + " (" + M("B^2 = " + c * c) + ") ?", c, M(c) + "."), GX("Factorisation", e.replace(/ /g, ""), M(e) + ".")], traps: [TX("(" + lin(a, b) + "-" + c + ")^2", "A² − B² = (A − B)(A + B), pas (A − B)².")] }); },
-() => { const a = R.int(2, 5), p = nz(-6, 6), r = pk([1, 2, 3]) * pk([1, -1]), e = a + "x(x-" + Math.abs(r) + ")(x+" + Math.abs(r) + ")";
-return QX(FAC + M(P2([a, 0, -a * r * r, 0])) + ".", e, "product", "Mise en évidence de " + M(a + "x") + " : " + M(a + "x(x^2 - " + r * r + ")") + ", puis différence de carrés : " + M(e) + ".",
-{ ctx: "evidence-puis-diff", guide: [GX("Après la mise en évidence de " + M(a + "x"), a + "x(x^2-" + r * r + ")", M(a + "x(x^2 - " + r * r + ")") + "."), GX("Factorisation complète", e, M(e) + ".")], traps: [TX(a + "x(x^2-" + r * r + ")", "On peut encore factoriser x² − " + r * r + " (différence de carrés).")] }); },
+2:[
+()=>{const m=R.int(-3,3),s=pk([1,1.5]),c=R.int(-1,1),mx=R.rand()<0.5;if(Math.abs(mx?m-1:m+1)<=1)return null;
+return QN("La courbe représente une fonction "+M("f")+". "+(mx?"Pour quelle valeur de "+M("x")+" atteint-elle son maximum local (le sommet de la « bosse ») ?":"Elle est décroissante entre deux valeurs de "+M("x")+". Quelle est la plus grande des deux ?"),mx?m-1:m+1,"La courbe monte jusqu'en "+M("x = "+(m-1))+", descend jusqu'en "+M("x = "+(m+1))+", puis remonte.",
+{ctx:mx?"max-local":"decroissance",fig:PL([{f:cubicF(m,s,c)}]),guide:[GS("Abscisse de la bosse ?",m-1,M(m-1)+"."),GS("Réponse ?",mx?m-1:m+1,M(mx?m-1:m+1)+".")],traps:[TR(mx?2*s+c:m-1,mx?"Ça, c'est la valeur du maximum (ordonnée) ; on demande l'abscisse.":"La courbe descend après la bosse, jusqu'au creux."),TR(mx?m+1:-2*s+c,mx?"C'est le creux (minimum local).":"On demande une valeur de x, pas une ordonnée.")]});},
+()=>{const m=R.int(-2,2),s=pk([1,1.5]),c=R.int(-1,1),hi=2*s+c,lo=-2*s+c;let k;do k=R.int(-5,5);while(k===hi||k===lo);const n=k<hi&&k>lo?3:1;
+return QN("La courbe représente une fonction "+M("f")+" (elle continue de monter à droite et de descendre à gauche). Combien de solutions l'équation "+M("f(x) = "+k)+" a-t-elle ? La droite "+M("y = "+k)+" est tracée en pointillé.",n,"La droite horizontale "+M("y = "+k)+" coupe la courbe en "+M(n)+" point"+(n>1?"s":"")+".",
+{ctx:"nb-solutions",fig:PL([{f:cubicF(m,s,c)}],{hlines:[k]}),guide:[GS("Points d'intersection avec la droite ?",n,M(n)+".")],traps:[TR(n===3?1:3,"Compte les points d'intersection de la courbe avec la droite pointillée."),TR(k,"On demande un nombre de solutions.")]});},
+()=>{const h=R.int(-3,3),k=R.int(2,5),down=R.rand()<0.5,a=down?-1:1,kk=down?k:-k,f=(x)=>a*(x-h)**2+kk;
+return QN("La courbe représente une fonction "+M("f")+". Quelle est la valeur "+(down?"maximale":"minimale")+" de "+M("f")+" ?",kk,"Le sommet de la parabole est "+M("("+h+" ; "+kk+")")+" : la valeur "+(down?"maximale":"minimale")+" est "+M(kk)+".",
+{ctx:down?"valeur-max":"valeur-min",fig:PL([{f}]),guide:[GP("Sommet ? (« x ; y »)",[h,kk],M("("+h+" ; "+kk+")")+"."),GS("Valeur "+(down?"maximale":"minimale")+" ?",kk,M(kk)+".")],traps:[TR(h,"La valeur d'une fonction est une ordonnée ; "+h+" est l'abscisse où elle est atteinte.")]});},
 ],
-3: [
-() => { const p = nz(-5, 5), q = R.int(1, 5); if (Math.abs(p) === q) return null; const e = "(" + lin(1, p) + ")(x-" + q + ")(x+" + q + ")";
-return QX(FAC + M(P2([1, p, -q * q, -p * q * q])) + ".", e.replace(/ /g, ""), "product", "Groupements : " + M("x^2(" + lin(1, p) + ") - " + q * q + "(" + lin(1, p) + ") = (" + lin(1, p) + ")(x^2 - " + q * q + ")") + ", puis différence de carrés.",
-{ ctx: "groupement", guide: [GX("Après groupement", "(" + lin(1, p).replace(/ /g, "") + ")(x^2-" + q * q + ")", M("(" + lin(1, p) + ")(x^2 - " + q * q + ")") + "."), GX("Factorisation complète", e.replace(/ /g, ""), M(e) + ".")], traps: [TX("(" + lin(1, p).replace(/ /g, "") + ")(x^2-" + q * q + ")", "x² − " + q * q + " se factorise encore.")] }); },
-() => { let a, b, c, e; do { a = R.int(2, 4); b = nz(-5, 5); c = R.int(1, 3); e = nz(-5, 5); } while (gcd(a, Math.abs(b)) !== 1 || gcd(c, Math.abs(e)) !== 1 || a * e === b * c); const f = "(" + lin(a, b) + ")(" + lin(c, e) + ")";
-return QX(FAC + M(P2(pmul([a, b], [c, e]))) + ".", f.replace(/ /g, ""), "product", "Zéros " + M(fT(-b / a)) + " et " + M(fT(-e / c)) + " (discriminant) : " + M(f) + ".",
-{ ctx: "non-unitaire", guide: [GSet("Zéros (fractions acceptées) ?", [-b / a, -e / c], M(fT(-b / a)) + " et " + M(fT(-e / c)) + "."), GX("Factorisation", f.replace(/ /g, ""), M(f) + ".")], traps: [TX("(x" + (b < 0 ? "-" + -b : "+" + b) + ")(x" + (e < 0 ? "-" + -e : "+" + e) + ")", "Le coefficient de x² n'est pas 1 : vérifie en développant.")] }); },
-() => { const k = pk([1, 2, 3]), e = "(x-" + k + ")(x+" + k + ")(x^2+" + k * k + ")";
-return QX(FAC + M("x^4 - " + k ** 4) + ".", e, "product", M("x^4 - " + k ** 4 + " = (x^2 - " + k * k + ")(x^2 + " + k * k + ")") + ", et " + M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " ; " + M("x^2 + " + k * k) + " ne se factorise pas.",
-{ ctx: "x4", guide: [GX("Première différence de carrés", "(x^2-" + k * k + ")(x^2+" + k * k + ")", M("(x^2 - " + k * k + ")(x^2 + " + k * k + ")") + "."), GX("Factorisation complète", e, M(e) + ".")], traps: [TX("(x^2-" + k * k + ")(x^2+" + k * k + ")", "x² − " + k * k + " se factorise encore.")] }); },
-],
-};
-
-
-const TF = {
-1: [
-() => { const p = nz(-7, 7), q = nz(-7, 7); if (p === q || p === -q) return null; const e = "(" + xm(p) + ")(" + xm(q) + ")";
-return QX("Factorise : " + M(P2([1, -(p + q), p * q])) + ".", e.replace(/ /g, ""), "product", "Deux nombres de somme " + M(p + q) + " et de produit " + M(p * q) + " : les zéros " + M(p) + " et " + M(q) + ". " + M(e) + ".",
-{ ctx: "unitaire", guide: [GS("Plus petit zéro ?", Math.min(p, q), M(Math.min(p, q)) + "."), GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + "."), GX("Factorisation", e.replace(/ /g, ""), M(e) + ".")], traps: [TX(("(" + xm(-p) + ")(" + xm(-q) + ")").replace(/ /g, ""), "Zéro p ↔ facteur (x − p).")] }); },
-() => { const p = nz(-6, 6), e = "(" + xm(p) + ")^2";
-return QX("Factorise : " + M(P2([1, -2 * p, p * p])) + ".", e.replace(/ /g, ""), "product", "Un seul zéro (double) : " + M(p) + ". " + M(e) + ".",
-{ ctx: "double", guide: [GS("Zéro double ?", p, M(p) + "."), GX("Factorisation", e.replace(/ /g, ""), M(e) + ".")], traps: [TX(("(" + xm(p) + ")(" + xm(-p) + ")").replace(/ /g, ""), "Développe pour vérifier : ce serait x² − " + p * p + ".")] }); },
-() => { const p = nz(-7, 7), q = nz(-7, 7); if (p === q || p === -q) return null;
-return QSet("Quels sont les zéros de " + M(P2([1, -(p + q), p * q])) + " ?", [p, q], M(P2([1, -(p + q), p * q]) + " = (" + xm(p) + ")(" + xm(q) + ")") + " : zéros " + M(p) + " et " + M(q) + ".",
-{ ctx: "zeros", guide: [GS("Produit des zéros ?", p * q, M(p * q) + "."), GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Les zéros sont p et q quand le trinôme vaut (x − p)(x − q).")] }); },
-],
-2: [
-() => { const a = pk([2, 3, -1, -2]), p = nz(-6, 6), q = nz(-6, 6); if (p === q) return null; const e = (a === -1 ? "-" : a + "*") + "(" + xm(p) + ")*(" + xm(q) + ")";
-return QX("Factorise : " + M(P2([a, -a * (p + q), a * p * q])) + ".", e.replace(/ /g, ""), "product", "Zéros " + M(p) + " et " + M(q) + " : " + M(fx(a, p, q)) + ".",
-{ ctx: "coef-a", guide: [GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + "."), GX("Factorisation (n'oublie pas " + M("a") + ")", e.replace(/ /g, ""), M(fx(a, p, q)) + ".")], traps: [TX(("(" + xm(p) + ")(" + xm(q) + ")").replace(/ /g, ""), "N'oublie pas le coefficient " + a + " devant les parenthèses.")] }); },
-() => { const a = pk([2, 3]), n = pk([1, -1, a === 2 ? 3 : 2, a === 2 ? -3 : -2]), q = nz(-6, 6), e = "(" + a + "x" + (n > 0 ? "-" + n : "+" + -n) + ")(" + xm(q).replace(/ /g, "") + ")";
-return QX("Factorise : " + M(P2([a, -n - a * q, n * q])) + ".", e, "product", "Zéros " + M(fT(n / a)) + " et " + M(q) + " : " + M(a + "(x - " + (n < 0 ? "(" + fT(n / a) + ")" : fT(n / a)) + ")(" + xm(q) + ") = " + e) + ".",
-{ ctx: "zero-fraction", guide: [GSet("Zéros (fraction acceptée) ?", [n / a, q], M(fT(n / a)) + " et " + M(q) + "."), GX("Factorisation", e, M(e) + ".")], traps: [TX("(x" + (n > 0 ? "-" + n : "+" + -n) + ")(" + xm(q).replace(/ /g, "") + ")", "Développe pour vérifier : le coefficient de x² doit être " + a + ".")] }); },
-() => { const a = pk([2, 3, -1, 4]), p = nz(-5, 5), q = nz(-5, 5); if (p === q) return null;
-return QX("Un trinôme a pour coefficient dominant " + M(a) + " et pour zéros " + M(p) + " et " + M(q) + ". Écris-le sous forme développée.", P2([a, -a * (p + q), a * p * q]), "expanded", M(fx(a, p, q) + " = " + P2([a, -a * (p + q), a * p * q])) + ".",
-{ ctx: "reconstruire", guide: [GX("Forme factorisée", (a === -1 ? "-" : a + "*") + "(" + xm(p).replace(/ /g, "") + ")*(" + xm(q).replace(/ /g, "") + ")", M(fx(a, p, q)) + "."), GX("Forme développée", P2([a, -a * (p + q), a * p * q]), M(P2([a, -a * (p + q), a * p * q])) + ".")], traps: [TX(P2([1, -(p + q), p * q]), "N'oublie pas le coefficient " + a + "."), TX(P2([a, a * (p + q), a * p * q]), "Zéro p ↔ facteur (x − p).")] }); },
-],
-3: [
-() => { let a, b, c, d; do { a = pk([2, 3]); b = nz(-3, 3); c = pk([2, 3, 5]); d = nz(-4, 4); } while (gcd(a, Math.abs(b)) !== 1 || gcd(c, Math.abs(d)) !== 1 || a * d === b * c); const e = "(" + lin(a, b) + ")(" + lin(c, d) + ")";
-return QX("Factorise : " + M(P2(pmul([a, b], [c, d]))) + ".", e.replace(/ /g, ""), "product", "Zéros " + M(fT(-b / a)) + " et " + M(fT(-d / c)) + " (discriminant) : " + M(e) + ".",
-{ ctx: "deux-fractions", guide: [GSet("Zéros (fractions acceptées) ?", [-b / a, -d / c], M(fT(-b / a)) + " et " + M(fT(-d / c)) + "."), GX("Factorisation à coefficients entiers", e.replace(/ /g, ""), M(e) + ".")], traps: [TX("(x" + (b < 0 ? "-" + -b : "+" + b) + ")(x" + (d < 0 ? "-" + -d : "+" + d) + ")", "Le coefficient de x² vaut " + a * c + " : vérifie en développant.")] }); },
-() => { const a = pk([2, 3, 4]), p = nz(-5, 5), e = a + "*(" + xm(p).replace(/ /g, "") + ")^2";
-return QX("Factorise : " + M(P2([a, -2 * a * p, a * p * p])) + ".", e, "product", "Mise en évidence de " + M(a) + ", puis carré parfait : " + M(a + "(" + xm(p) + ")^2") + ".",
-{ ctx: "double-coef", guide: [GX("Après la mise en évidence de " + M(a), "x^2" + (p > 0 ? "-" + 2 * p : "+" + -2 * p) + "*x+" + p * p, M(P2([1, -2 * p, p * p])) + "."), GX("Factorisation", e, M(a + "(" + xm(p) + ")^2") + ".")], traps: [TX("(" + a + "x" + (p > 0 ? "-" + p : "+" + -p) + ")^2", "(" + a + "x − …)² donnerait " + a * a + "x² : sors " + a + " en facteur.")] }); },
-() => { const p = nz(-6, 6), q = nz(-6, 6), b = -(p + q), c = p * q; if (p === q) return null; const nb = R.int(0, 2), cc = nb === 0 ? Math.floor(b * b / 4) + R.int(1, 5) : nb === 1 ? b * b / 4 : c; if (nb === 1 && b % 2) return null;
-return QN("Combien de zéros a le trinôme " + M(P2([1, b, cc])) + " ?", nb === 0 ? 0 : nb === 1 ? 1 : 2, M("\\Delta = " + par(b) + "^2 - 4 \\cdot " + par(cc) + " = " + (b * b - 4 * cc)) + " : " + (nb === 0 ? "négatif, aucun zéro (il ne se factorise pas)." : nb === 1 ? "nul, un zéro double." : "positif, deux zéros."),
-{ ctx: "discriminant", guide: [GS(M("\\Delta = b^2 - 4ac") + " = ?", b * b - 4 * cc, M(b * b - 4 * cc) + "."), GS("Nombre de zéros ?", nb === 0 ? 0 : nb === 1 ? 1 : 2, "Selon le signe de Δ.")], traps: [TR(nb === 2 ? 0 : 2, "Δ > 0 : deux zéros ; Δ = 0 : un ; Δ < 0 : aucun."), TR(nb === 1 ? 2 : 1, "Regarde le signe de Δ.")] }); },
+3:[
+()=>{const p=R.int(-4,0),q=p+R.int(2,5),up=R.rand()<0.5,a=up?0.5:-0.5,f=(x)=>a*(x-p)*(x-q),pos=R.rand()<0.5,inside=up!==pos,ivs=inside?[[p,false,q,false]]:[[-Infinity,false,p,false],[q,false,Infinity,false]];
+if(q>5)return null;
+return QS("La courbe représente une fonction "+M("f")+". Résous "+M("f(x) "+(pos?">":"<")+" 0")+" (où la courbe est-elle "+(pos?"au-dessus":"en dessous")+" de l'axe ?).",ivs,"La courbe est "+(pos?"au-dessus":"en dessous")+" de l'axe "+(inside?"entre les zéros":"à l'extérieur des zéros")+" "+M(p)+" et "+M(q)+" : "+M("S = "+IT(ivs))+".",
+{ctx:"signe-graph",fig:PL([{f}]),guide:[GS("Plus petit zéro ?",p,M(p)+"."),GSS("Solution ?",ivs,M(IT(ivs))+".")],traps:[TS(inside?[[-Infinity,false,p,false],[q,false,Infinity,false]]:[[p,false,q,false]],"Regarde où la courbe est "+(pos?"au-dessus":"en dessous")+" de l'axe horizontal."),TS(inside?[[p,true,q,true]]:[[-Infinity,false,p,true],[q,true,Infinity,false]],"Inégalité stricte : les zéros sont exclus.")]});},
+()=>{const h=R.int(-3,3),k=R.int(-4,2),up=R.rand()<0.5,f=(x)=>(up?0.5:-0.5)*(x-h)**2+k,inc=R.rand()<0.5,ivs=up===inc?[[h,true,Infinity,false]]:[[-Infinity,false,h,true]];
+return QS("La courbe représente une fonction "+M("f")+". Sur quel intervalle "+M("f")+" est-elle "+(inc?"croissante":"décroissante")+" ?",ivs,"La parabole "+(up?"descend puis monte":"monte puis descend")+", avec son sommet en "+M("x = "+h)+" : "+M(IT(ivs))+".",
+{ctx:"variations",fig:PL([{f}]),guide:[GS("Abscisse du sommet ?",h,M(h)+"."),GSS("Intervalle ?",ivs,M(IT(ivs))+".")],traps:[TS(up===inc?[[-Infinity,false,h,true]]:[[h,true,Infinity,false]],"Croissante = la courbe monte quand on va vers la droite."),TS(up===inc?[[k,true,Infinity,false]]:[[-Infinity,false,k,true]],"Un intervalle de variation se lit sur l'axe des x.")]});},
+()=>{const p=R.int(-3,0),q=p+R.int(2,4),m=pk([1,-1,0.5]),b0=R.int(-2,2),f=(x)=>0.5*(x-p)*(x-q)+m*x+b0,g=(x)=>m*x+b0;if(q>4||Math.abs(g(p))>5||Math.abs(g(q))>5||!Number.isInteger(g(p))||!Number.isInteger(g(q)))return null;
+return QSet("On a tracé les graphes de "+M("f")+" (courbe) et "+M("g")+" (droite). Résous "+M("f(x) = g(x)")+".",[p,q],"Les deux graphes se coupent en "+M("x = "+p)+" et "+M("x = "+q)+".",
+{ctx:"f-egal-g",fig:PL([{f},{f:g}]),guide:[GS("Abscisse du point d'intersection de gauche ?",p,M(p)+"."),GSet("Solutions ?",[p,q],M(p)+" et "+M(q)+".")],traps:[TSet([g(p),g(q)],"On demande les abscisses x, pas les ordonnées."),TSet([p],"Les graphes se coupent deux fois.")]});},
 ],
 };
 
 
-const F2 = {
-1: [
-() => { const p = nz(-6, 6), q = nz(-6, 6), a0 = pk([1, -1, 2, -2, 3]); if (p === q) return null;
-return QSet("Détermine les zéros de " + M("f(x) = " + P2([a0, -a0 * (p + q), a0 * p * q])) + ".", [p, q], M("f(x) = " + fx(a0, p, q)) + " : zéros " + M(p) + " et " + M(q) + ".",
-{ ctx: "zeros", guide: [GS("Somme des zéros (" + M("-\\frac{b}{a}") + ") ?", p + q, M(p + q) + "."), GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes : (x − p) s'annule en p.")] }); },
-() => { const h = nz(-5, 5), k = nz(-6, 6), a = pk([1, -1, 2, -3]);
-return QP("Quel est le sommet de la parabole " + M("f(x) = " + co(a) + "(" + xm(h) + ")^2" + sg(k)) + " ? Réponds « x ; y ».", [h, k], "Forme canonique " + M("a(x - h)^2 + k") + " : sommet " + M("(" + h + " ; " + k + ")") + ".",
-
-
-{ ctx: "sommet-canon", hint: "Forme canonique a(x − h)² + k : le sommet est (h ; k). Dans (" + xm(h) + ")², h = " + h + " (signe contraire de celui écrit) ; k = " + k + " se lit tel quel.",
-guide: [GS("Abscisse du sommet (" + M("h") + ") ?", h, M(h) + "."), GP("Sommet ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "Dans (x − h)², le sommet a pour abscisse h : (" + xm(h) + ") → " + h + "."), TP([h, -k], "Le + k ou − k se lit tel quel."), TP([-h, -k], "Les deux signes sont inversés : h a le signe contraire de celui écrit dans (" + xm(h) + ")², k garde le sien.")] }); },
-() => { const p = nz(-5, 5), q = nz(-5, 5), a = pk([1, -1, 2, -2]); if (p === q || p * q === 0) return null;
-return QN("Quelle est l'ordonnée à l'origine de la parabole " + M("f(x) = " + fx(a, p, q)) + " ?", a * p * q, M("f(0) = " + co(a) + "(" + -p + ")(" + -q + ") = " + a * p * q) + ".",
-{ ctx: "ordonnee", guide: [GS(M("f(0)") + " = ?", a * p * q, M(a * p * q) + ".")], traps: [TR(p * q, "N'oublie pas le coefficient " + a + "."), TR(-a * p * q, "(0 − " + p + ")(0 − " + q + ") = " + p * q + ".")] }); },
+const RI={
+1:[
+()=>{const a=pk([1,-1])*R.int(2,12),x=nz(-6,6);if(Number.isInteger(a/ x)&&Math.abs(x)===1)return null;
+return QN("Soit "+M("f(x) = \\frac{"+a+"}{x}")+". Calcule "+M("f("+x+")")+FA+".",a/ x,M("\\frac{"+a+"}{"+x+"} = "+fT(a/ x))+".",
+{ctx:"image-inv",guide:[GS("Image"+FA+" ?",a/ x,M(fT(a/ x))+".")],traps:[TR(x/ a,"C'est "+a+" divisé par x, pas l'inverse."),TR(a*x,"On divise par x.")]});},
+()=>{const a=pk([1,-1])*R.int(2,12),y=pk([2,3,4,6,-2,-3,5]);
+return QN("Soit "+M("f(x) = \\frac{"+a+"}{x}")+". Détermine la préimage de "+M(y)+FA+".",a/ y,M("\\frac{"+a+"}{x} = "+y+" \\iff x = \\frac{"+a+"}{"+y+"} = "+fT(a/ y))+".",
+{ctx:"preimage-inv",guide:[GS("On résout "+M("\\frac{"+a+"}{x} = "+y)+" : "+M("x")+FA+" ?",a/ y,M(fT(a/ y))+".")],traps:[TR(y/ a,"x = "+a+" ÷ "+y+" (on multiplie par x puis divise par "+y+")."),TR(a*y,"Ça, c'est a · y ; il faut diviser.")]});},
+()=>{const c=nz(-5,5),r=R.int(2,9);
+return QN("Soit "+M("f(x) = \\sqrt{x}"+sg(c))+". Calcule "+M("f("+r*r+")")+".",r+c,M("\\sqrt{"+r*r+"}"+sg(c)+" = "+r+sg(c)+" = "+(r+c))+".",
+{ctx:"image-sqrt",guide:[GS(M("\\sqrt{"+r*r+"}")+" = ?",r,M(r)+"."),GS("Image ?",r+c,M(r+c)+".")],traps:[TR(Math.sqrt(r*r+c),"La racine porte seulement sur x : on ajoute "+c+" après."),TR(r*r+c,"N'oublie pas la racine.")]});},
 ],
-2: [
-() => { const h = nz(-4, 4), k = R.int(-6, 6), a = pk([1, -1, 2, -2, 3]);
-return QP("Détermine le sommet de la parabole " + M("f(x) = " + P2([a, -2 * a * h, a * h * h + k])) + ". Réponds « x ; y ».", [h, k], M("x_S = -\\frac{b}{2a} = -\\frac{" + -2 * a * h + "}{" + 2 * a + "} = " + h) + " ; " + M("y_S = f(" + h + ") = " + k) + ".",
-{ ctx: "sommet-dev", guide: [GS(M("x_S = -\\frac{b}{2a}") + " ?", h, M(h) + "."), GS(M("y_S = f(x_S)") + " ?", k, M(k) + "."), GP("Sommet ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "\\(x_S = −b ÷ (2a)\\) : attention au signe."), TP([h, a * h * h + k], "\\(y_S = f(" + h + ")\\), pas le terme constant.")] }); },
-() => { let p, q, a; do { a = pk([2, 3, -2]); p = nz(-5, 5); q = nz(-5, 5); } while (p === q);
-return QSet("Résous " + M(P2([a, -a * (p + q), a * p * q]) + " = 0") + ".", [p, q], "On divise par " + M(a) + " : " + M(P2([1, -(p + q), p * q]) + " = 0") + ", soit " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + M(p) + " et " + M(q) + ".",
-{ ctx: "equation-a", guide: [GX("Après division par " + M(a), P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q])) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes.")] }); },
-() => { const h = nz(-4, 4), k = nz(-8, 8), a = pk([1, -1, 2, -2]), up = a > 0;
-return QN("Quelle est la valeur " + (up ? "minimale" : "maximale") + " de " + M("f(x) = " + P2([a, -2 * a * h, a * h * h + k])) + " ?", k, "Sommet en " + M("x = " + h) + " ; " + M("f(" + h + ") = " + k) + " ; la parabole est tournée vers le " + (up ? "haut : c'est un minimum" : "bas : c'est un maximum") + ".",
-{ ctx: up ? "min" : "max", guide: [GS("Abscisse du sommet ?", h, M(h) + "."), GS("Valeur " + (up ? "minimale" : "maximale") + " ?", k, M(k) + ".")], traps: [TR(h, "La valeur est une ordonnée : calcule f(" + h + ")."), TR(a * h * h + k, "Ça, c'est f(0) ; le " + (up ? "minimum" : "maximum") + " est au sommet.")] }); },
+2:[
+()=>{const t=R.int(2,5),c=t*t-t;
+return QSet("Résous "+M("\\sqrt{x} = x - "+c)+". (Attention aux solutions parasites.)",[t*t],"On élève au carré : "+M("x = (x - "+c+")^2")+", d'où "+M(t*t)+" et "+M((1-t)**2)+". Vérification : seule "+M("x = "+t*t)+" convient.",
+{ctx:"sqrt-lin",guide:[GSet("Solutions de "+M("x = (x - "+c+")^2")+" ?",[t*t,(1-t)**2],M(t*t)+" et "+M((1-t)**2)+"."),GSet("Celles qui vérifient l'équation de départ ?",[t*t],M("\\sqrt{"+(1-t)**2+"} = "+(t-1)+" \\ne "+((1-t)**2-c))+" : seule "+M(t*t)+".")],traps:[TSet([t*t,(1-t)**2],"Vérifie chaque solution : élever au carré peut ajouter des solutions parasites.")]});},
+()=>{const k=nz(-6,8),m=R.int(2,7),x=m*m-k;
+return QN("Résous "+M("\\sqrt{"+xm(-k)+"} = "+m)+".",x,"On élève au carré : "+M(xm(-k)+" = "+m*m)+", donc "+M("x = "+x)+".",
+{ctx:"sqrt-const",guide:[GS("Après avoir élevé au carré : "+M(xm(-k))+" = ?",m*m,M(m*m)+"."),GS(M("x")+" = ?",x,M(x)+".")],traps:[TR(m-k,"Il faut élever au carré pour enlever la racine."),TR(m*m+k,"Attention au signe : "+xm(-k)+" = "+m*m+".")]});},
+()=>{const r=R.int(2,6),k=r*r,a=R.rand()<0.5?1:4,kk=k*a;
+return QSet("Pour quelles valeurs de "+M("x")+" les graphes de "+M("f(x) = \\frac{"+kk+"}{x}")+" et "+M("g(x) = "+(a===1?"":a)+"x")+" se coupent-ils ?",[r,-r],M("\\frac{"+kk+"}{x} = "+(a===1?"":a)+"x \\iff x^2 = "+k)+" : "+M("x = \\pm "+r)+".",
+{ctx:"inv-lin",guide:[GS("Après avoir multiplié par x : "+M("x^2")+" = ?",k,M(k)+"."),GSet("Solutions ?",[r,-r],M(r)+" et "+M(-r)+".")],traps:[TSet([r],"x² = "+k+" a deux solutions."),TSet([k,-k],"On cherche x tel que x² = "+k+".")]});},
 ],
-3: [
-() => { const a = pk([-2, 2, 3, -3, -1]), b = nz(-7, 7), c = R.int(-5, 5), xs = -b / (2 * a), ys = a * xs * xs + b * xs + c; if (Number.isInteger(xs)) return null;
-return QP("Détermine le sommet de " + M("f(x) = " + P2([a, b, c])) + ". Réponds « x ; y » (fractions acceptées).", [xs, ys], M("x_S = -\\frac{" + b + "}{" + 2 * a + "} = " + fT(xs)) + " ; " + M("y_S = f(x_S) = " + fT(ys)) + ".",
-{ ctx: "sommet-frac", guide: [GS(M("x_S") + " (fraction) ?", xs, M(fT(xs)) + "."), GS(M("y_S") + " (fraction) ?", ys, M(fT(ys)) + "."), GP("Sommet ?", [xs, ys], M("(" + fT(xs) + " ; " + fT(ys) + ")") + ".")], traps: [TP([-xs, ys], "\\(x_S = −b ÷ (2a)\\)."), TP([xs, c], "\\(y_S = f(x_S)\\), pas c.")] }); },
-() => { const b = 2 * nz(-6, 6), c = b * b / 4;
-return QN("Pour quelle valeur de " + M("c") + " la parabole " + M("y = " + P2([1, b, 0]) + " + c") + " touche-t-elle l'axe des " + M("x") + " en un seul point ?", c, "Un seul zéro : " + M("\\Delta = " + b * b + " - 4c = 0") + ", donc " + M("c = " + c) + ".",
-{ ctx: "tangent-axe", guide: [GS(M("\\Delta = b^2 - 4c") + " doit valoir… ?", 0, "0 (un seul zéro)."), GS(M("c") + " ?", c, M(b * b + " : 4 = " + c) + ".")], traps: [TR(b * b, "Δ = b² − 4c = 0 donne c = b² ÷ 4."), TR(b / 2, "Ça, c'est le zéro double (au signe près) ; on demande c.")] }); },
-() => { const a = pk([1, 2, -1]), h = nz(-4, 4), d = R.int(1, 4), k = -a * d * d;
-return QSet("Une parabole a pour sommet " + M("S(" + h + " ; " + k + ")") + " et coefficient " + M("a = " + a) + ". Quels sont ses zéros ?", [h - d, h + d], M("f(x) = " + co(a) + "(" + xm(h) + ")^2" + sg(k) + " = 0 \\iff (" + xm(h) + ")^2 = " + d * d) + " : " + M("x = " + h + " \\pm " + d) + ", donc " + M("x = " + (h - d)) + " ou " + M("x = " + (h + d)) + ".",
-{ ctx: "zeros-sommet", guide: [GS(M("(" + xm(h) + ")^2") + " = ?", d * d, M(d * d) + "."), GSet("Zéros ?", [h - d, h + d], M(h - d) + " et " + M(h + d) + ".")], traps: [TSet([-d, d], "Les zéros sont symétriques autour de " + h + ", pas de 0."), TSet([h + d], "Il y a deux zéros, symétriques par rapport au sommet.")] }); },
+3:[
+()=>{let p,q;do{p=nz(-5,5);q=nz(-5,5);}while(p===q||p+q===0);const k=p*q,m=-(p+q);
+return QSet("Pour quelles valeurs de "+M("x")+" les graphes de "+M("f(x) = \\frac{"+-k+"}{x}")+" et "+M("g(x) = "+lin(1,m))+" se coupent-ils ?",[p,q],M("\\frac{"+-k+"}{x} = "+lin(1,m)+" \\iff "+tri(1,m,k)+" = 0")+" ; "+M("x = "+p)+" ou "+M("x = "+q)+".",
+{ctx:"inv-aff",fig:FIG.plot([{f:(x)=>-k/ x},{f:(x)=>x+m}],[],{grid:false,ticks:false,fit:[p,q,2*p,2*q,p/ 2,q/ 2],maxH:280}),guide:[GX("Multiplie par x et ramène à « … = 0 »","x^2"+(m<0?"-"+-m:"+"+m)+"*x"+(k<0?"-"+-k:"+"+k),M(tri(1,m,k)+" = 0")+"."),GSet("Solutions ?",[p,q],M(p)+" et "+M(q)+".")],traps:[TSet([-p,-q],"Attention aux signes en factorisant.")]});},
+()=>{const b=R.int(1,4),t=b+R.int(2,5),a=(t-b)**2-t,t2=2*b+1-t;
+return QSet("Résous "+M("\\sqrt{"+xm(-a)+"} = x - "+b)+". (Attention aux solutions parasites.)",[t],"Au carré : "+M(xm(-a)+" = (x - "+b+")^2 \\iff "+tri(1,-(2*b+1),b*b-a)+" = 0")+", d'où "+M(t)+" et "+M(t2)+". Or "+M(t2+" - "+b+" < 0")+" : seule "+M("x = "+t)+" convient.",
+{ctx:"sqrt-param",guide:[GSet("Solutions après avoir élevé au carré ?",[t,t2],M(t)+" et "+M(t2)+"."),GSet("Solutions de l'équation de départ ?",[t],M(t2+" - "+b+" = "+(t2-b))+" < 0 : parasite.")],traps:[TSet([t,t2],"Une racine carrée n'est jamais négative : "+t2+" − "+b+" < 0, donc "+t2+" est parasite.")]});},
+()=>{const p=pk([1,2,3,-2,4]),q=pk([6,-4,3,12,2]),a=p*q,r=pk([3,4,-6,5,8].filter((x)=>x!==p));
+return QN("La courbe de "+M("f(x) = \\frac{a}{x}")+" passe par "+M("P("+p+" ; "+q+")")+". Calcule "+M("f("+r+")")+FA+".",a/ r,M("a = "+p+" \\cdot "+par(q)+" = "+a)+", puis "+M("f("+r+") = \\frac{"+a+"}{"+r+"} = "+fT(a/ r))+".",
+{ctx:"inv-param",guide:[GS(M("a = x \\cdot f(x)")+" = ?",a,M(a)+"."),GS(M("f("+r+")")+FA+" ?",a/ r,M(fT(a/ r))+".")],traps:[TR(q/ p/ r,"a = x · y (on multiplie les coordonnées)."),TR(a*r,"f("+r+") = a ÷ "+r+".")]});},
 ],
 };
 
 
-const FF = {
-1: [
-() => { const a = pk([1, 2, -1, -2, 3]), h = nz(-4, 4), k = nz(-6, 6), cs = [a, -2 * a * h, a * h * h + k];
-return QX(DEV + M(co(a) + "(" + xm(h) + ")^2" + sg(k)) + ".", P2(cs), "expanded", M("(" + xm(h) + ")^2 = " + P2([1, -2 * h, h * h])) + ", fois " + M(a) + ", plus " + M(k) + " : " + M(P2(cs)) + ".",
-{ ctx: "canon-dev", guide: [GX("Développe " + M("(" + xm(h) + ")^2"), P2([1, -2 * h, h * h]), M(P2([1, -2 * h, h * h])) + "."), GX("Résultat", P2(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, -2 * a * h, a * h * h + a * k]), "Le " + k + " est hors de la parenthèse : il n'est pas multiplié par " + a + "."), TX(P2([a, 0, a * h * h + k]), "(x − h)² contient le double produit −2hx.")] }); },
-() => { const h = R.pick([-5, -4, -3, -2, 2, 3, 4, 5]), k = nz(-6, 6);
-return QN("Pour " + M("f(x) = (" + xm(h) + ")^2" + sg(k)) + ", que vaut " + M("h") + " dans la forme " + M("(x - h)^2 + k") + " ?", h, M(xm(h) + " = x - " + par(h)) + " : " + M("h = " + h) + ".",
-{ ctx: "lire-h", guide: [GS(M("h") + " ?", h, M(h) + ".")], traps: [TR(-h, M(xm(h)) + " = x − (" + h + ")."), TR(k, "Ça, c'est k.")] }); },
-() => { const h = nz(-5, 5), k = nz(-8, 8);
-return QN("On écrit " + M(P2([1, -2 * h, h * h + k])) + " sous la forme " + M("(x - h)^2 + k") + ". Que vaut " + M("k") + " ?", k, M("h = " + h) + " et " + M("(" + xm(h) + ")^2 = " + P2([1, -2 * h, h * h])) + ", donc " + M("k = " + (h * h + k) + " - " + h * h + " = " + k) + ".",
-{ ctx: "lire-k", guide: [GS(M("h") + " (moitié du coefficient de x, au signe près) ?", h, M(h) + "."), GS(M("k") + " ?", k, M(k) + ".")], traps: [TR(h * h + k, "Il faut retirer " + h * h + " (le carré de h)."), TR(h * h + k + h * h, "(x − h)² apporte +" + h * h + " : on le soustrait.")] }); },
+const MA={
+1:[
+()=>{const x=pk([["Une piscine propose un abonnement à "," CHF, puis "," CHF par entrée. Combien paie-t-on en tout pour "," entrées (en CHF) ?","piscine"],["Un cours de musique coûte une inscription de "," CHF, puis "," CHF par leçon. Combien coûtent "," leçons en tout (en CHF) ?","musique"],["Un forfait de téléphone coûte "," CHF par mois, plus "," CHF par Go supplémentaire. Combien paie-t-on pour "," Go supplémentaires (en CHF) ?","forfait"]]),F=5*R.int(4,16),p=R.int(3,9),n=R.int(5,20),v=F+p*n;
+return QN(x[0]+M(F)+x[1]+M(p)+x[2]+M(n)+x[3],v,M("C(n) = "+F+" + "+p+"n")+" : "+M("C("+n+") = "+F+" + "+p+" \\cdot "+n+" = "+v)+" CHF.",
+{ctx:x[4],guide:[GS("Part variable ("+M(p+" \\cdot "+n)+") ?",p*n,M(p*n)+"."),GS("Total ?",v,M(v)+" CHF.")],traps:[TR((F+p)*n,"La part fixe se paie une seule fois."),TR(p*n,"N'oublie pas la part fixe de "+F+" CHF.")]});},
+()=>{const F=5*R.int(2,10),p=R.int(2,9),n1=R.int(2,5),n2=n1+R.int(2,6),x=pk([["Une imprimerie facture "," cartes","cartes"],["Un loueur de vélos facture "," heures","velos"]]);
+return QN(x[0]+M(F+p*n1)+" CHF pour "+M(n1)+x[1]+" et "+M(F+p*n2)+" CHF pour "+M(n2)+x[1]+" (part fixe + prix par unité). Quel est le prix par unité (en CHF) ?",p,M("\\frac{"+(F+p*n2)+" - "+(F+p*n1)+"}{"+n2+" - "+n1+"} = \\frac{"+p*(n2-n1)+"}{"+(n2-n1)+"} = "+p)+" CHF.",
+{ctx:x[2],guide:[GS("Différence de prix ?",p*(n2-n1),M(p*(n2-n1))+" CHF."),GS("Pour combien d'unités en plus ?",n2-n1,M(n2-n1)+"."),GS("Prix par unité ?",p,M(p)+" CHF.")],traps:[TR(+((F+p*n2)/ n2).toFixed(4),"Le prix total contient une part fixe : compare deux commandes."),TR(F,"Ça, c'est la part fixe.")]});},
+()=>{const F=pk([4,5,6,7]),p=pk([2,3,4]),k=R.int(6,20),B=F+p*k+R.int(0,p-1);
+return QN("Un taxi coûte "+M(F)+" CHF de prise en charge, puis "+M(p)+" CHF par km. Avec "+M(B)+" CHF, combien de km entiers peut-on parcourir au maximum ?",k,M(F+" + "+p+"x \\le "+B+" \\iff x \\le "+fT((B-F)/ p))+" : au plus "+M(k)+" km.",
+{ctx:"taxi",guide:[GS("Budget après la prise en charge ?",B-F,M(B-F)+" CHF."),GS("Nombre de km entiers ?",k,M(k)+".")],traps:[TR(Math.floor(B/ p),"Retire d'abord la prise en charge."),TR(k+1,"On ne peut pas dépasser le budget.")]});},
 ],
-2: [
-() => { const a = pk([1, 2, -1, -2, 3]), p = R.int(-5, 3), q = p + 2 * R.int(1, 3), h = (p + q) / 2, k = -a * ((q - p) / 2) ** 2; if (p === 0 || q === 0) return null;
-return QN("Soit " + M("f(x) = " + fx(a, p, q)) + ". Dans la forme canonique " + M("a(x - h)^2 + k") + ", que vaut " + M("k") + " ?", k, "Le sommet est au milieu des zéros : " + M("h = " + h) + ". " + M("k = f(" + h + ") = " + k) + ".",
-{ ctx: "fact-k", guide: [GS(M("h") + " (milieu des zéros) ?", h, M("\\frac{" + p + " + " + par(q) + "}{2} = " + h) + "."), GS(M("k = f(h)") + " ?", k, M(k) + ".")], traps: [TR(a * p * q, "Ça, c'est f(0)."), TR(-k, "Attention aux signes dans f(" + h + ").")] }); },
-() => { const a = pk([1, -1, 2]), p = R.int(-5, 2), q = p + 2 * R.int(1, 3), h = (p + q) / 2, k = -a * ((q - p) / 2) ** 2;
-return QP("Quel est le sommet de " + M("f(x) = " + fx(a, p, q)) + " ? Réponds « x ; y ».", [h, k], "Milieu des zéros : " + M("h = " + h) + " ; " + M("f(" + h + ") = " + k) + ".",
-{ ctx: "fact-sommet", guide: [GS(M("h") + " ?", h, M(h) + "."), GP("Sommet ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "Les zéros sont " + p + " et " + q + " (signes inversés dans les parenthèses)."), TP([h, -k], "Calcule f(" + h + ") avec les signes.")] }); },
-() => { const a = pk([2, 3, -2]), h = nz(-4, 4), k = nz(-8, 8), cs = [a, -2 * a * h, a * h * h + k];
-return QN("On écrit " + M(P2(cs)) + " sous la forme " + M(a + "(x - h)^2 + k") + ". Que vaut " + M("k") + " ?", k, M("h = -\\frac{" + cs[1] + "}{" + 2 * a + "} = " + h) + " ; " + M("k = f(" + h + ") = " + k) + ".",
-{ ctx: "dev-k-a", guide: [GS(M("h = -\\frac{b}{2a}") + " ?", h, M(h) + "."), GS(M("k = f(h)") + " ?", k, M(k) + ".")], traps: [TR(cs[2] - h * h, "Avec a = " + a + " : k = c − a·h² = " + cs[2] + " − " + a * h * h + "."), TR(cs[2], "Ça, c'est f(0).")] }); },
+2:[
+()=>{const p1=R.int(8,14),p2=p1-R.int(2,5),F=R.int(25,90),n=Math.floor(F/(p1-p2))+1;
+return QN("Sans abonnement, l'entrée coûte "+M(p1)+" CHF. Avec un abonnement à "+M(F)+" CHF, elle coûte "+M(p2)+" CHF. À partir de combien d'entrées l'abonnement est-il strictement plus avantageux ?",n,M(F+" + "+p2+"n < "+p1+"n \\iff n > "+fT(F/(p1-p2)))+" : à partir de "+M(n)+" entrées.",
+{ctx:"abonnement",guide:[GS("Économie par entrée avec l'abonnement ?",p1-p2,M(p1-p2)+" CHF."),GS("Plus petit entier "+M("n")+" avec "+M(n+" \\cdot "+(p1-p2))+" > "+M(F)+" ?",n,M(n)+".")],traps:[TR(F/(p1-p2),"Le nombre d'entrées est un entier, et il faut « strictement » plus avantageux."),TR(Math.ceil(F/ p2),"Compare les deux tarifs : n > "+F+" ÷ "+(p1-p2)+".")]});},
+()=>{const x=50*R.int(1,8),fa=10*R.int(3,9),fb=fa+x/ 5;
+return QN("Location d'une voiture pour un jour. Offre A : "+M(fa)+" CHF plus "+M("0{,}50")+" CHF par km. Offre B : "+M(fb)+" CHF plus "+M("0{,}30")+" CHF par km. Pour quelle distance (en km) les deux offres coûtent-elles le même prix ?",x,M(fa+" + 0{,}5x = "+fb+" + 0{,}3x \\iff 0{,}2x = "+(fb-fa))+", donc "+M("x = "+x)+" km.",
+{ctx:"location",guide:[GS("Différence des parts fixes ?",fb-fa,M(fb-fa)+" CHF."),GS("Distance ?",x,M((fb-fa)+" : 0{,}2 = "+x)+" km.")],traps:[TR((fb-fa)/ 0.8,"On soustrait : 0,5x − 0,3x = 0,2x."),TR((fb-fa)*0.2,"On divise par 0,2.")]});},
+()=>{const F=5*R.int(2,12),p=R.int(2,9),x=pk([["un abonnement de "+M(F)+" CHF puis "+M(p)+" CHF par séance","seance"],["une prise en charge de "+M(F)+" CHF puis "+M(p)+" CHF par km","km"]]);
+return QX("Un tarif comprend "+x[0]+". Écris le coût "+M("C(x)")+" pour "+M("x")+" "+(x[1]==="km"?"km":"séances")+".",F+"+"+p+"*x",M("C(x) = "+F+" + "+p+"x")+".",
+{ctx:"expr-"+x[1],guide:[GX("Expression de "+M("C(x)"),F+"+"+p+"*x",M(F+" + "+p+"x")+".")],traps:[TX(p+"+"+F+"*x","La part fixe ne dépend pas de x ; c'est le prix unitaire qui multiplie x."),TX("("+F+"+"+p+")*x","La part fixe se paie une seule fois.")]});},
 ],
-3: [
-() => { const a = pk([2, -1, 3]), p = nz(-5, 5), q = nz(-5, 5), cs = [a, -a * (p + q), a * p * q];
-return QX(DEV + M(fx(a, p, q)) + ".", P2(cs), "expanded", M("(" + xm(p) + ")(" + xm(q) + ") = " + P2([1, -(p + q), p * q])) + ", fois " + M(a) + " : " + M(P2(cs)) + ".",
-{ ctx: "fact-dev", guide: [GX("D'abord " + M("(" + xm(p) + ")(" + xm(q) + ")"), P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q])) + "."), GX("Fois " + M(a), P2(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, -(p + q), p * q]), "Le coefficient " + a + " multiplie tous les termes."), TX(P2([a, -a * (p + q), -a * p * q]), (p > 0 ? "(−" + p + ")" : String(-p)) + " · " + (q > 0 ? "(−" + q + ")" : String(-q)) + " = " + p * q + ".")] }); },
-() => { const a = pk([1, 2, -1, -2]), h = nz(-4, 4), d = R.int(1, 4), k = -a * d * d;
-return QSet("Quels sont les zéros de " + M("f(x) = " + co(a) + "(" + xm(h) + ")^2" + sg(k)) + " ?", [h - d, h + d], M("(" + xm(h) + ")^2 = " + d * d) + " : " + M(xm(h) + " = \\pm " + d) + ", donc " + M(h - d) + " et " + M(h + d) + ".",
-{ ctx: "canon-zeros", guide: [GS(M("(" + xm(h) + ")^2") + " = ?", d * d, M(-k + " : " + par(a) + " = " + d * d) + "."), GSet("Zéros ?", [h - d, h + d], M(h - d) + " et " + M(h + d) + ".")], traps: [TSet([h + d], "Deux solutions : " + xm(h) + " = " + d + " ou −" + d + "."), TSet([-h - d, -h + d], "Attention au signe de h.")] }); },
-() => { const a = pk([2, -2, 3]), h = nz(-4, 4), k = nz(-9, 9), cs = [a, -2 * a * h, a * h * h + k];
-return QP("Écris " + M(P2(cs)) + " sous forme canonique " + M("a(x - h)^2 + k") + " et donne le couple « h ; k ».", [h, k], M(P2(cs) + " = " + a + "(" + xm(h) + ")^2" + sg(k)) + " : " + M("h = " + h) + ", " + M("k = " + k) + ".",
-{ ctx: "canon-couple", guide: [GS(M("h") + " ?", h, M(h) + "."), GS(M("k") + " ?", k, M(k) + "."), GP("Couple ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "h = −b ÷ (2a)."), TP([h, cs[2] - h * h], "k = f(h) = c − a·h².")] }); },
+3:[
+()=>{const v=R.int(2,4),h1=R.int(1,3),h2=h1+R.int(2,4),L0=v*R.int(8,14),L1=L0-v*h1,L2=L0-v*h2,T=L0/ v;
+return QN("Une bougie brûle régulièrement. Elle mesure "+M(L1)+" cm après "+M(h1)+" h et "+M(L2)+" cm après "+M(h2)+" h. Après combien d'heures (depuis l'allumage) sera-t-elle entièrement consumée ?",T,"Elle perd "+M("\\frac{"+(L1-L2)+"}{"+(h2-h1)+"} = "+v)+" cm/h ; au départ "+M(L1+" + "+v+" \\cdot "+h1+" = "+L0)+" cm ; "+M(L0+" : "+v+" = "+T)+" h.",
+{ctx:"bougie",guide:[GS("Vitesse de combustion (cm/h) ?",v,M(v)+"."),GS("Longueur au départ ?",L0,M(L0)+" cm."),GS("Durée totale ?",T,M(T)+" h.")],traps:[TR(L2/ v+h2-h1,"Compte depuis l'allumage (t = 0)."),TR(L1/ v,"La bougie mesurait plus au départ : remonte à t = 0."),TR(L2/ v,"On demande la durée depuis l'allumage : ajoute les "+h2+" h déjà passées.")]});},
+()=>{const fix=100*R.int(6,20),c=R.int(2,6),pv=c+R.int(2,6),n=Math.floor(fix/(pv-c))+1;
+return QN("Un artisan a "+M(fix)+" CHF de frais fixes. Chaque objet lui coûte "+M(c)+" CHF et il le vend "+M(pv)+" CHF. Combien d'objets doit-il vendre au minimum pour faire un bénéfice (strictement positif) ?",n,"Bénéfice "+M("B(n) = "+(pv-c)+"n - "+fix)+" ; "+M("B(n) > 0 \\iff n > "+fT(fix/(pv-c)))+" : "+M(n)+" objets.",
+{ctx:"benefice",guide:[GS("Gain par objet vendu ?",pv-c,M(pv-c)+" CHF."),GS("Nombre minimum d'objets ?",n,M(n)+".")],traps:[TR(fix/(pv-c),"Il faut un bénéfice strictement positif, et un nombre entier d'objets."),TR(Math.floor(fix/ pv)+1,"Chaque objet ne rapporte que "+(pv-c)+" CHF (prix de vente − coût).")]});},
+()=>{const V=10*R.int(4,7),c=pk([5,6,8]),r=R.int(5,10),d=((V-r)/ c)*100;if(!Number.isInteger(d))return null;
+return QN("Le réservoir d'une voiture contient "+M(V)+" L. Elle consomme "+M(c)+" L aux 100 km. Après combien de km reste-t-il "+M(r)+" L ?",d,M("R(x) = "+V+" - "+fT(c/ 100)+"x")+" ; "+M("R(x) = "+r+" \\iff x = \\frac{"+(V-r)+"}{"+fT(c/ 100)+"} = "+d)+" km.",
+{ctx:"reservoir",guide:[GS("Litres consommés ?",V-r,M(V-r)+" L."),GS("Distance (km) ?",d,M((V-r)+" : "+c+" \\cdot 100 = "+d)+" km.")],traps:[TR((r/ c)*100,"On cherche quand il RESTE "+r+" L : il a consommé "+(V-r)+" L."),TR((V/ c)*100,"Ça, c'est la distance jusqu'à la panne sèche.")]});},
 ],
 };
 
-const PROBS = {
-polyop: [() => P("A(x) = (x + 3)² et B(x) = (x − 1)(x + 1).", [["a) Coefficient de x dans A", 6], ["b) Terme constant de A − B", 10], ["c) A(2) − B(2)", 22]], ["(x + 3)² = x² + 6x + 9.", "A − B = 6x + 10."], "a) 6 ; b) " + M("9 - (-1) = 10") + " ; c) " + M("25 - 3 = 22") + ".")],
-factor2: [() => P("f(x) = 2x³ − 18x.", [["a) Coefficient mis en évidence (avec x) : quel nombre ?", 2], ["b) Nombre de facteurs du 1er degré après factorisation complète", 3], ["c) Plus grand zéro", 3]], ["2x(x² − 9).", "x² − 9 = (x − 3)(x + 3)."], "a) 2 (2x en évidence) ; b) " + M("2x(x - 3)(x + 3)") + " : 3 facteurs ; c) 3.")],
-trinfact: [() => P("f(x) = 2x² − 2x − 12.", [["a) Discriminant Δ", 100], ["b) Plus grand zéro", 3], ["c) Plus petit zéro", -2]], ["Δ = 4 + 96.", "x = (2 ± 10) ÷ 4."], "a) 100 ; b) 3 ; c) −2 : " + M("f(x) = 2(x - 3)(x + 2)") + ".")],
-f2: [() => P("f(x) = −x² + 4x + 5.", [["a) Abscisse du sommet", 2], ["b) Valeur maximale", 9], ["c) Plus grand zéro", 5]], ["x_S = −4 ÷ (−2).", "f(x) = −(x − 5)(x + 1)."], "a) 2 ; b) " + M("f(2) = 9") + " ; c) 5.")],
-f2formes: [() => P("f(x) = x² − 8x + 12.", [["a) h de la forme canonique", 4], ["b) k de la forme canonique", -4], ["c) Plus petit zéro", 2]], ["(x − 4)² = x² − 8x + 16.", "(x − 4)² = 4 ⇔ x − 4 = ±2."], "a) 4 ; b) " + M("12 - 16 = -4") + " ; c) 2 (et 6).")],
+
+const xmT=(a)=>"("+xm(a)+")";
+const TF={
+1:[
+()=>{const a=nz(-5,5),b=nz(-5,5);
+return QP("Le graphe de "+M("g(x) = "+xmT(a)+"^2"+sg(b))+" est obtenu en déplaçant celui de "+M("f(x) = x^2")+". Quel est le sommet de la parabole de "+M("g")+" ? Réponds « x ; y ».",[a,b],M(xmT(a)+"^2")+" décale de "+M(a)+" horizontalement, "+M(sg(b).trim())+" de "+M(b)+" verticalement : "+M("(0 ; 0) \\to ("+a+" ; "+b+")")+".",
+{ctx:"sommet",fig:PL([{f:(x)=>x*x,dash:true}]),guide:[GS("Décalage horizontal (négatif = vers la gauche) ?",a,M(xmT(a))+" : "+M(a)+"."),GP("Sommet ?",[a,b],M("("+a+" ; "+b+")")+".")],traps:[TP([-a,b],M(xm(a))+" décale de "+a+" : le signe dans la parenthèse est inversé."),TP([b,a],"Abscisse d'abord (horizontal), puis ordonnée.")]});},
+()=>{const a=nz(-5,5),b=nz(-5,5);
+return QX("On décale la parabole "+M("y = x^2")+" de "+M(Math.abs(a))+" vers la "+(a>0?"droite":"gauche")+" et de "+M(Math.abs(b))+" vers le "+(b>0?"haut":"bas")+". Écris l'expression de la nouvelle fonction "+M("g(x)")+".","(x"+(a>0?"-"+a:"+"+-a)+")^2"+(b>0?"+"+b:"-"+-b),M("g(x) = "+xmT(a)+"^2"+sg(b))+".",
+{ctx:"ecrire-g",guide:[GX("Expression de "+M("g(x)"),"(x"+(a>0?"-"+a:"+"+-a)+")^2"+(b>0?"+"+b:"-"+-b),M(xmT(a)+"^2"+sg(b))+".")],traps:[TX("(x"+(a>0?"+"+a:"-"+-a)+")^2"+(b>0?"+"+b:"-"+-b),"Vers la droite de "+Math.abs(a)+" : on remplace x par x − "+Math.abs(a)+" (signe inversé)."),TX("x^2"+(a>0?"-"+a:"+"+-a)+(b>0?"+"+b:"-"+-b),"Le décalage horizontal se fait dans la parenthèse : (x − a)².")]});},
+()=>{const a=nz(-5,5),b=nz(-4,4),f=pk([["|x|","abs"],["x^2","carre"]]);
+return QN("Le graphe de "+M("g(x) = "+(f[1]==="abs"?"|"+xm(a)+"|":xmT(a)+"^2")+sg(b))+" est celui de "+M("f(x) = "+f[0])+" déplacé. De combien d'unités est-il décalé horizontalement (vers la droite : positif, vers la gauche : négatif) ?",a,M(xm(a))+" : décalage de "+M(a)+".",
+{ctx:"decalage-h-"+f[1],guide:[GS("Décalage horizontal ?",a,"On remplace x par "+M(xm(a))+" : "+M(a)+".")],traps:[TR(-a,M(xm(a))+" décale de "+a+" (le signe est inversé dans la parenthèse)."),TR(b,"Ça, c'est le décalage vertical.")]});},
+],
+2:[
+()=>{const p=R.int(-4,4),q=R.int(-4,4),a=nz(-4,4),b=nz(-4,4);
+return QP("Le point "+M("P("+p+" ; "+q+")")+" est sur le graphe de "+M("f")+". On pose "+M("g(x) = f"+xmT(a)+sg(b))+". Quel point du graphe de "+M("g")+" correspond à "+M("P")+" ? Réponds « x ; y ».",[p+a,q+b],"Translation de "+M(a)+" horizontalement et "+M(b)+" verticalement : "+M("("+(p+a)+" ; "+(q+b)+")")+".",
+{ctx:"point",guide:[GS("Nouvelle abscisse ("+M(p+sg(a))+") ?",p+a,M(p+a)+"."),GP("Point ?",[p+a,q+b],M("("+(p+a)+" ; "+(q+b)+")")+".")],traps:[TP([p-a,q+b],"f(x − a) décale de +a horizontalement."),TP([p+b,q+a],"Le décalage horizontal est dans la parenthèse, le vertical à l'extérieur.")]});},
+()=>{const h=nz(-3,3),k=nz(-4,4),a=nz(-3,3),b=nz(-3,3);
+return QP("Soit "+M("f(x) = "+xmT(h)+"^2"+sg(k))+" et "+M("g(x) = f"+xmT(a)+sg(b))+". Quel est le sommet de la parabole de "+M("g")+" ? Réponds « x ; y ».",[h+a,k+b],"Sommet de "+M("f")+" : "+M("("+h+" ; "+k+")")+" ; translation "+M("("+a+" ; "+b+")")+" : "+M("("+(h+a)+" ; "+(k+b)+")")+".",
+{ctx:"sommet-compose",guide:[GP("Sommet de "+M("f")+" ?",[h,k],M("("+h+" ; "+k+")")+"."),GP("Sommet de "+M("g")+" ?",[h+a,k+b],M("("+(h+a)+" ; "+(k+b)+")")+".")],traps:[TP([h-a,k+b],"f(x − a) décale de +a vers la droite."),TP([a,b],"Pars du sommet de f, pas de (0 ; 0).")]});},
+()=>{const h=nz(-4,4),k=nz(-4,4),a=nz(-3,3),b=nz(-3,3),min=R.rand()<0.5,X=h+a,Y=k+b;if(X===0||Y===0||X===h||Y===k)return null;
+return QN("Soit "+M("f(x) = |"+xm(h)+"|"+sg(k))+" et "+M("g(x) = f"+xmT(a)+sg(b))+". "+(min?"Quelle est la valeur minimale de "+M("g")+" ?":"Pour quelle valeur de "+M("x")+" le minimum de "+M("g")+" est-il atteint ?"),min?Y:X,"La pointe du « V » de "+M("f")+" est en "+M("("+h+" ; "+k+")")+" ; la translation "+M("("+a+" ; "+b+")")+" l'amène en "+M("("+X+" ; "+Y+")")+". "+(min?"Minimum de "+M("g")+" : "+M(Y):"Minimum atteint en "+M("x = "+X))+".",
+{ctx:min?"abs-min":"abs-xmin",fig:PL([{f:(x)=>Math.abs(x-h)+k,dash:true}]),guide:[GP("Pointe du V de "+M("f")+" ? (« x ; y »)",[h,k],M("("+h+" ; "+k+")")+"."),GP("Pointe du V de "+M("g")+" ?",[X,Y],M("("+h+sg(a)+" \\,;\\, "+k+sg(b)+") = ("+X+" ; "+Y+")")+"."),GS("Réponse ?",min?Y:X,M(min?Y:X)+".")],
+traps:[TR(min?X:Y,min?"La valeur minimale est une ordonnée.":"On demande l'abscisse x."),TR(min?k-b:h-a,min?"+ "+b+" à l'extérieur : on monte (ou descend) de "+b+".":"f(x − a) décale de +a vers la droite."),TR(min?k:h,"C'est le sommet de f ; il faut encore appliquer la translation.")]});},
+],
+3:[
+()=>{const p=R.int(-3,3),q=nz(-4,4),a=nz(-3,3),b=nz(-4,4),k=pk([-1,2,-2,3]);
+return QP("Le point "+M("P("+p+" ; "+q+")")+" est sur le graphe de "+M("f")+". On pose "+M("g(x) = "+(k===-1?"-":k)+"f"+xmT(a)+sg(b))+". Quel point du graphe de "+M("g")+" correspond à "+M("P")+" ? Réponds « x ; y ».",[p+a,k*q+b],"Abscisse : "+M(p+sg(a)+" = "+(p+a))+". Ordonnée : "+M(k+" \\cdot "+par(q)+sg(b)+" = "+(k*q+b))+".",
+{ctx:"point-k",guide:[GS("Nouvelle abscisse ?",p+a,M(p+a)+"."),GS("Nouvelle ordonnée ("+M(k+" \\cdot "+par(q)+sg(b))+") ?",k*q+b,M(k*q+b)+"."),GP("Point ?",[p+a,k*q+b],M("("+(p+a)+" ; "+(k*q+b)+")")+".")],traps:[TP([p+a,k*(q+b)],"On multiplie d'abord par "+k+", puis on ajoute "+b+"."),TP([p-a,k*q+b],"f(x − a) décale de +a.")]});},
+()=>{const x0=R.int(-2,4),a=nz(-3,3),y0=nz(-6,6),k=pk([2,3,-1,-2]),b=nz(-5,5),X=x0+a,v=k*y0+b;
+return QN("On sait que "+M("f("+x0+") = "+y0)+". Soit "+M("g(x) = "+(k===-1?"-":k)+"f"+xmT(a)+sg(b))+". Calcule "+M("g("+X+")")+".",v,M("g("+X+") = "+(k===-1?"-":k)+"f("+X+sg(-a)+")"+sg(b)+" = "+(k===-1?"-":k)+"f("+x0+")"+sg(b)+" = "+k+" \\cdot "+par(y0)+sg(b)+" = "+v)+".",
+{ctx:"calcul-g",guide:[GS("Dans la parenthèse : "+M(X+sg(-a))+" = ?",x0,M(x0)+"."),GS(M("g("+X+")")+" = ?",v,M(v)+".")],traps:[TR(k*(y0+b),"On multiplie f("+x0+") par "+k+", puis on ajoute "+b+"."),TR(y0+b,"N'oublie pas le facteur "+k+".")]});},
+()=>{const h=nz(-4,4),k=nz(-5,5),b=-2*h,c=h*h+k;
+return QP("Quelle translation (« horizontal ; vertical ») envoie la parabole "+M("y = x^2")+" sur "+M("y = "+tri(1,b,c))+" ?",[h,k],"Forme canonique : "+M(tri(1,b,c)+" = "+xmT(h)+"^2"+sg(k))+" : translation "+M("("+h+" ; "+k+")")+".",
+{ctx:"canonique",guide:[GS("Abscisse du sommet "+M("-\\frac{b}{2}")+" ?",h,M(h)+"."),GS("Ordonnée du sommet "+M("f("+h+")")+" ?",k,M(k)+"."),GP("Translation ?",[h,k],M("("+h+" ; "+k+")")+".")],traps:[TP([-h,k],"\\(x_S = −b ÷ 2 = "+h+"\\)."),TP([h,c],c+" est l'ordonnée à l'origine, pas celle du sommet.")]});},
+],
 };
 
 
-F2[2].push(() => { const a = R.pick([1, 2, -1, -2]), xs = R.pick([-3, -2, 2, 3, 4]), b = -2 * a * xs, c = R.int(-6, 6), w = R.pick(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]);
-return QN("Pour " + M("f(x) = " + P2([a, b, c])) + ", " + w + " calcule l'abscisse du sommet : « " + M("x_S = \\frac{b}{2a} = \\frac{" + b + "}{" + 2 * a + "} = " + -xs) + " ». Trouve l'erreur, puis donne " + M("x_S") + ".", xs,
-"Erreur : la formule est " + M("x_S = -\\frac{b}{2a}") + ". Ici " + M("x_S = -\\frac{" + b + "}{" + 2 * a + "} = " + xs) + ".",
-{ ctx: "erreur", guide: [GS("Formule " + M("x_S = -\\frac{b}{2a}") + " : combien vaut " + M("\\frac{b}{2a}") + " ?", -xs, M(-xs) + "."), GS("Avec le signe moins, " + M("x_S") + " = ?", xs, M(xs) + ".")],
-traps: [TRAP(-xs, "C'est le calcul de " + w + " : il manque le signe moins de la formule.")] }); });
+const opA={"<":"<","<=":"\\le",">":">",">=":"\\ge"};
+const AB=(r)=>"|"+xm(r)+"|";
+const setT=(vs)=>vs.length?M("S = \\{"+vs.map(fT).join(" \\,;\\, ")+"\\}"):M("S = \\varnothing");
+const AV={
+1:[
+()=>{const a=-R.int(2,9),p=R.int(1,6),q=p+R.int(2,9),v=-a-(q-p);if(v===0)return null;
+return QN("Calcule "+M("|"+a+"| - |"+p+" - "+q+"|")+".",v,M("|"+a+"| = "+-a)+" et "+M("|"+p+" - "+q+"| = |"+(p-q)+"| = "+(q-p))+", donc "+M(-a+" - "+(q-p)+" = "+v)+".",
+{ctx:"calcul",guide:[GS(M("|"+a+"|")+" = ?",-a,M(-a)+" : la distance de "+M(a)+" à 0."),GS(M(p+" - "+q)+" = ?",p-q,M(p-q)+"."),GS(M("|"+(p-q)+"|")+" = ?",q-p,M(q-p)+"."),GS("Résultat ?",v,M(-a+" - "+(q-p)+" = "+v)+".")],
+traps:[TR(a-(p-q),"Une valeur absolue n'est jamais négative : "+M("|"+a+"| = "+-a)+"."),TR(-a+(p-q),M("|"+(p-q)+"| = "+(q-p))+", pas "+M(p-q)+"."),TR(Math.abs(a-p+q),"On calcule chaque valeur absolue séparément, puis on soustrait.")]});},
+()=>{const a=-R.int(2,12),b=R.int(1,12),d=b-a,c=pk([
+["temperature","Le matin, le thermomètre indique "+M(a+"\\,°\\text{C}")+" ; l'après-midi, "+M(b+"\\,°\\text{C}")+". De combien de degrés la température a-t-elle monté ?"],
+["droite","Sur une droite graduée, quelle est la distance entre les points d'abscisses "+M(a)+" et "+M(b)+" ?"],
+["altitude","Une plongeuse est à "+M(-a+" \\text{ m}")+" sous le niveau de la mer (altitude "+M(a+" \\text{ m}")+"), une mouette vole à "+M(b+" \\text{ m}")+" au-dessus. Quelle distance verticale les sépare (en m) ?"]]);
+return QN(c[1],d,(c[0]==="temperature"?"Écart ":"Distance ")+M("= |"+b+" - "+par(a)+"| = |"+b+" + "+-a+"| = "+d)+".",
+{ctx:c[0],guide:[GS(M(b+" - "+par(a))+" = ?",d,M(b+" + "+-a+" = "+d)+" : soustraire un négatif, c'est ajouter."),GS("Et dans l'autre sens, "+M(a+" - "+b)+" = ?",a-b,M(a-b)+" : même distance, au signe près ; la distance est la valeur absolue."),GS("Distance ?",d,M(d)+".")],
+traps:[TR(b+a,M(b+" - "+par(a))+" = "+M(b+" + "+-a)+" : soustraire un négatif, c'est ajouter."),TR(a-b,"Une distance est positive : on prend la valeur absolue.")]});},
+()=>{const a=nz(-6,6),b=R.int(1,8);
+return QSet("Résous "+M(AB(a)+" = "+b)+". Sépare les solutions par « ; ».",[a-b,a+b],M(xm(a)+" = "+b)+" donne "+M("x = "+(a+b))+" ; "+M(xm(a)+" = -"+b)+" donne "+M("x = "+(a-b))+". "+setT([a-b,a+b])+" : les deux nombres à distance "+M(b)+" de "+M(a)+".",
+{ctx:"eq-simple",guide:[GS("Premier cas, "+M(xm(a)+" = "+b)+" : "+M("x")+" = ?",a+b,M(a+b)+"."),GS("Deuxième cas, "+M(xm(a)+" = -"+b)+" : "+M("x")+" = ?",a-b,M(a-b)+"."),GSet("Les solutions ?",[a-b,a+b],setT([a-b,a+b])+".")],
+traps:[TSet([a+b],"Il y a deux nombres à distance "+b+" de "+a+" : n'oublie pas le cas « = −"+b+" »."),TSet([b-a,-b-a],M(AB(a)+" = "+b)+" : "+M(xm(a)+" = \\pm "+b)+", donc "+M("x = "+a+" \\pm "+b)+" (attention au signe).")]});},
+()=>{const a=nz(-5,5),c=nz(-4,4),k=a+pk([-1,1])*R.int(2,6),v=Math.abs(k-a)+c;
+return QN("Soit "+M("f(x) = "+AB(a)+sg(c))+". Calcule "+M("f("+k+")")+".",v,M("f("+k+") = |"+k+sg(-a)+"|"+sg(c)+" = |"+(k-a)+"|"+sg(c)+" = "+Math.abs(k-a)+sg(c)+" = "+v)+".",
+{ctx:"image",guide:[GS(M(k+sg(-a))+" = ?",k-a,M(k-a)+"."),GS(M("|"+(k-a)+"|")+" = ?",Math.abs(k-a),M(Math.abs(k-a))+"."),GS(M("f("+k+")")+" = ?",v,M(Math.abs(k-a)+sg(c)+" = "+v)+".")],
+traps:[TR(k-a+c,"La valeur absolue rend positif : "+M("|"+(k-a)+"| = "+Math.abs(k-a))+"."),TR(Math.abs(k+a)+c,"On remplace x par "+k+" dans "+M(xm(a))+" : attention au signe.")]});},
+],
+2:[
+()=>{const k=pk([2,3,4,-2]),c=nz(-7,7),b=R.int(1,9),s1=(b-c)/ k,s2=(-b-c)/ k;if(den(s1)>4||den(s2)>4)return null;
+const e=(k===-2?"-2":k)+"x"+sg(c);
+return QSet("Résous "+M("|"+e+"| = "+b)+". Sépare les solutions par « ; »"+FA+".",[s1,s2],M(e+" = "+b)+" donne "+M("x = "+fT(s1))+" ; "+M(e+" = -"+b)+" donne "+M("x = "+fT(s2))+".",
+{ctx:"eq-lin",guide:[GS("Cas "+M(e+" = "+b)+" : "+M("x")+" = ?",s1,M(k+"x = "+(b-c))+", "+M("x = "+fT(s1))+"."),GS("Cas "+M(e+" = -"+b)+" : "+M("x")+" = ?",s2,M(k+"x = "+(-b-c))+", "+M("x = "+fT(s2))+"."),GSet("Les solutions ?",[s1,s2],setT([s1,s2])+".")],
+traps:[TSet([s1],"Deux cas : "+M(e+" = "+b)+" ou "+M(e+" = -"+b)+"."),TSet([(b+c)/ k,(-b+c)/ k],"On retire "+M(c)+" (on ne l'ajoute pas) avant de diviser par "+M(k)+".")]});},
+()=>{const m=pk([2,3,4]),a=nz(-6,6),r=R.int(1,6),c=nz(-8,8),d=m*r+c;
+return QSet("Résous "+M(m+AB(a)+sg(c)+" = "+d)+". Sépare les solutions par « ; ».",[a-r,a+r],"On isole la valeur absolue : "+M(m+AB(a)+" = "+(d-c))+", "+M(AB(a)+" = "+r)+". Puis "+M("x = "+a+" \\pm "+r)+" : "+setT([a-r,a+r])+".",
+{ctx:"isoler",guide:[GS("On isole d'abord la valeur absolue : "+M(AB(a))+" = ?",r,M(m+AB(a)+" = "+(d-c))+", on divise par "+M(m)+" : "+M(r)+"."),GS("Plus petite solution ?",a-r,M(a+" - "+r+" = "+(a-r))+"."),GSet("Les solutions ?",[a-r,a+r],setT([a-r,a+r])+".")],
+traps:[TSet([a-(d-c),a+(d-c)],"Divise par "+m+" avant de séparer les deux cas."),TSet([a+r],"Deux nombres sont à distance "+r+" de "+a+".")]});},
+()=>{const a=nz(-6,6),c=R.int(3,9),d=c-R.int(1,c+3),r=d-c;
+return QSet("Résous "+M(AB(a)+" + "+c+" = "+d)+". (Écris « aucune » s'il n'y a pas de solution.)",[],"On isole : "+M(AB(a)+" = "+r)+". Une valeur absolue est toujours positive ou nulle : aucune solution, "+M("S = \\varnothing")+".",
+{ctx:"impossible",guide:[GS("On isole : "+M(AB(a))+" = ?",r,M(d+" - "+c+" = "+r)+"."),GSet("Une valeur absolue peut-elle valoir "+M(r)+" ? Solutions (« aucune » s'il n'y en a pas) ?",[],"Non : une distance n'est jamais négative. Aucune solution.")],
+traps:[TSet([a+r,a-r],"Une valeur absolue ne peut pas être négative : "+M(AB(a)+" = "+r)+" est impossible.")]});},
+()=>{const a=nz(-5,5),c=nz(-4,4),r=R.int(1,6),y=c+r;
+return QSet("Soit "+M("f(x) = "+AB(a)+sg(c))+". Détermine les préimages de "+M(y)+". Sépare-les par « ; ».",[a-r,a+r],M(AB(a)+sg(c)+" = "+y)+" donne "+M(AB(a)+" = "+r)+", donc "+M("x = "+a+" \\pm "+r)+" : "+setT([a-r,a+r])+".",
+{ctx:"preimage",guide:[GS("On résout "+M("f(x) = "+y)+". "+M(AB(a))+" = ?",r,M(y+sg(-c)+" = "+r)+"."),GSet("Préimages ?",[a-r,a+r],setT([a-r,a+r])+".")],
+traps:[TSet([a-y,a+y],"On retire d'abord "+M(c)+" : "+M(AB(a)+" = "+r)+"."),TSet([a+r],"Il y a deux préimages.")]});},
+],
+3:[
+()=>{let e;const a=nz(-6,6);do e=nz(-6,6);while(e===a||(a+e)%2!==0);const mid=(a+e)/ 2;
+return QSet("Résous "+M(AB(a)+" = "+AB(e))+".",[mid],"La distance de "+M("x")+" à "+M(a)+" égale sa distance à "+M(e)+" : "+M("x")+" est le milieu, "+M("x = \\frac{"+a+" + "+par(e)+"}{2} = "+mid)+". (Par le calcul : "+M(xm(a)+" = "+xm(e))+" est impossible, "+M(xm(a)+" = -("+xm(e)+")")+" donne "+M("x = "+mid)+".)",
+{ctx:"milieu",guide:[GS("Le nombre cherché est à égale distance de "+M(a)+" et de "+M(e)+" : c'est leur milieu. Milieu = ?",mid,M("\\frac{"+a+" + "+par(e)+"}{2} = "+mid)+"."),GSet("Solutions ?",[mid],setT([mid])+".")],
+traps:[TSet([a,e],"Les solutions sont les x à égale distance de "+a+" et de "+e+" : un seul nombre, le milieu."),TSet([-mid],"Milieu : demi-somme "+M("\\frac{"+a+" + "+par(e)+"}{2}")+".")]});},
+()=>{const a=nz(-6,6),k=pk([2,3,-2,-3]),c=R.int(-6,6),x1=(c+a)/(1-k),x2=(a-c)/(1+k);
+if(!Number.isInteger(x1)||!Number.isInteger(x2)||x1===x2)return null;const v1=k*x1+c>=0,v2=k*x2+c>=0;if(v1===v2)return null;const s=v1?x1:x2,bad=v1?x2:x1,rhs=lin(k,c);
+return QSet("Résous "+M(AB(a)+" = "+rhs)+".",[s],"Cas 1 : "+M(xm(a)+" = "+rhs)+" donne "+M("x = "+x1)+". Cas 2 : "+M("-("+xm(a)+") = "+rhs)+" donne "+M("x = "+x2)+". Le membre de droite est une distance, il doit être positif : en "+M("x = "+bad)+", "+M(rhs)+" vaut "+M(k*bad+c)+" (rejeté). "+setT([s])+".",
+{ctx:"verif",guide:[GS("Cas 1, "+M(xm(a)+" = "+rhs)+" : "+M("x")+" = ?",x1,M("x = "+x1)+"."),GS("Cas 2, "+M("-("+xm(a)+") = "+rhs)+" : "+M("x")+" = ?",x2,M("x = "+x2)+"."),GSet("Le membre de droite doit être positif ou nul (c'est une distance). Solutions retenues ?",[s],"En "+M("x = "+bad)+", "+M(rhs+" = "+(k*bad+c))+" < 0 : rejeté. "+setT([s])+".")],
+traps:[TSet([x1,x2],"Vérifie chaque valeur : "+M(rhs)+" doit être positif ou nul. L'une des deux est à rejeter.")]});},
+()=>{const a=nz(-5,5),b=R.int(1,6),op=pk(["<","<=",">",">="]),inside=op[0]==="<",inc=op.length===2;
+const ivs=inside?[[a-b,inc,a+b,inc]]:[[-Infinity,false,a-b,inc],[a+b,inc,Infinity,false]],wrong=inside?[[-Infinity,false,a-b,!inc],[a+b,!inc,Infinity,false]]:[[a-b,!inc,a+b,!inc]];
+return QS("Résous "+M(AB(a)+" "+opA[op]+" "+b)+". Donne l'ensemble des solutions (intervalle ou réunion d'intervalles).",ivs,M(AB(a))+" est la distance de "+M("x")+" à "+M(a)+". Elle est "+(inside?"inférieure":"supérieure")+" à "+M(b)+(inside?" entre ":" à l'extérieur de ")+M(a-b)+" et "+M(a+b)+" : "+M("S = "+SolSet.show(ivs))+".",
+{ctx:"inequation",guide:[GS("Nombres à distance exactement "+M(b)+" de "+M(a)+" : le plus petit ?",a-b,M(a+" - "+b+" = "+(a-b))+"."),GS("Le plus grand ?",a+b,M(a+b)+"."),GSS("Les x "+(inside?"plus proches":"plus éloignés")+" de "+M(a)+" (distance "+M(opA[op]+" "+b)+") : ensemble ?",ivs,M("S = "+SolSet.show(ivs))+".")],
+traps:[TS(wrong,inside?"Distance plus petite que "+b+" : entre les deux bornes.":"Distance plus grande que "+b+" : à l'extérieur des deux bornes."),TS(inside?[[a-b,!inc,a+b,!inc]]:[[-Infinity,false,a-b,!inc],[a+b,!inc,Infinity,false]],"Crochets : « ≤ » et « ≥ » gardent les bornes, « < » et « > » les excluent.")]});},
+],
+};
 
 
-const PLf = (fns, pts = [], o = {}) => FIG.plot(fns, pts, Object.assign({ numbers: true, xr: [-6, 6], yr: [-6, 6] }, o));
-const dC = (v) => String(v).replace(".", "{,}");
-const sqE = (s, h, k) => (s === -1 ? "-" : s === 1 ? "" : s + "*") + "(x" + (h < 0 ? "+" + -h : "-" + h) + ")^2" + (k < 0 ? "-" + -k : "+" + k);
-F2[1].push(
-() => { const s = pk([1, -1, 0.5, -0.5]), p = R.int(-5, 3), q = p + R.int(2, 6), vy = -s * (q - p) ** 2 / 4; if (q > 5 || Math.abs(vy) > 6 || !p || !q || p === -q) return null;
-return QSet("La parabole représente une fonction " + M("f") + ". Lis ses zéros sur le graphique.", [p, q], "La parabole coupe l'axe horizontal en " + M("x = " + p) + " et " + M("x = " + q) + " : ce sont les zéros de " + M("f") + ".",
-{ ctx: "zeros-lus", fig: PLf([{ f: (x) => s * (x - p) * (x - q) }], [], { yr: [-7, 7] }), guide: [GS("Les zéros sont les abscisses des points où la courbe coupe l'axe HORIZONTAL. Le plus petit ?", p, M(p) + "."), GSet("Les deux zéros ?", [p, q], M(p) + " et " + M(q) + ".")],
-traps: [TSet([-p, -q], "Lis les abscisses avec leur signe : à gauche de l'axe vertical, elles sont négatives."), TSet([s * p * q], "Ça, c'est l'ordonnée à l'origine f(0) (axe vertical). Les zéros se lisent sur l'axe horizontal."), TSet([q], "Il y a deux zéros.")] }); },
-() => { const s = pk([1, -1, 0.5, -0.5, 2, -2]), h = nz(-4, 4), k = nz(-5, 5); if (Math.abs(h) === Math.abs(k) || (s > 0 && k > 3) || (s < 0 && k < -3)) return null;
-return QP("La parabole représente une fonction " + M("f") + ". Lis les coordonnées de son sommet. Réponds « x ; y ».", [h, k], "Le sommet est le point " + (s > 0 ? "le plus bas" : "le plus haut") + " de la parabole : " + M("S(" + h + " ; " + k + ")") + ".",
-{ ctx: "sommet-lu", fig: PLf([{ f: (x) => s * (x - h) ** 2 + k }]), guide: [GS("Sommet = point " + (s > 0 ? "le plus bas" : "le plus haut") + ". Son abscisse (axe horizontal) ?", h, M(h) + "."), GP("Son ordonnée, puis le sommet « x ; y » ?", [h, k], M("(" + h + " ; " + k + ")") + ".")],
-traps: [TP([k, h], "Abscisse d'abord (axe horizontal), puis ordonnée."), TP([-h, k], "Le sommet est " + (h < 0 ? "à gauche" : "à droite") + " de l'axe vertical : vérifie le signe de l'abscisse."), TP([h, -k], "Le sommet est " + (k < 0 ? "sous" : "au-dessus de") + " l'axe horizontal.")] }); },
+const PCW=(p1,c,p2)=>M("f(x) = \\begin{cases} "+p1+" & \\text{si } x < "+c+" \\\\ "+p2+" & \\text{si } x \\ge "+c+" \\end{cases}");
+
+const chf=(v)=>(Number.isInteger(v)?String(v):v.toFixed(2).replace(".","{,}"));
+const TARIFS=[
+["parking",(F,s,p)=>"Un parking coûte "+M(chf(F))+" CHF pour les "+s+" premières heures (ou moins), puis "+M(chf(p))+" CHF par heure supplémentaire.","heures","Combien paie-t-on pour","d'heures","premières"],
+["taxi",(F,s,p)=>"Un taxi facture "+M(chf(F))+" CHF pour les "+s+" premiers kilomètres (ou moins), puis "+M(chf(p))+" CHF par kilomètre supplémentaire.","km","Prix d'une course de","de km","premiers"],
+["forfait",(F,s,p)=>"Un abonnement mobile coûte "+M(chf(F))+" CHF par mois avec "+s+" Go inclus, puis "+M(chf(p))+" CHF par Go supplémentaire.","Go","Facture d'un mois avec","de Go","premiers"],
+["velo",(F,s,p)=>"La location d'un vélo coûte "+M(chf(F))+" CHF pour les "+s+" premières heures (ou moins), puis "+M(chf(p))+" CHF par heure en plus.","heures","Prix pour","d'heures","premières"],
+];
+const tarif=()=>{const T=pk(TARIFS),F=R.int(3,25),s=R.int(2,5),p=pk([1.5,2,2.5,3,4]);return{T,F,s,p};};
+const MO={
+1:[
+()=>{const a=nz(-3,3),b=nz(-4,4),c=R.int(-1,2),e=nz(-4,3),k=pk([c-R.int(1,3),c,c+R.int(1,2)]),first=k<c,v=first?a*k+b:k*k+e,other=first?k*k+e:a*k+b;
+if(other===v)return null;
+return QN("On donne "+PCW(lin(a,b),c,tri(1,0,e))+". Calcule "+M("f("+k+")")+".",v,M(k)+(first?" est plus petit que "+M(c)+" : premier morceau, "+M("f("+k+") = "+a+" \\cdot "+par(k)+sg(b)+" = "+v):" n'est pas plus petit que "+M(c)+" : second morceau, "+M("f("+k+") = "+par(k)+"^2"+sg(e)+" = "+v))+".",
+{ctx:"image",fig:PL([{f:(x)=>a*x+b,to:c-0.001},{f:(x)=>x*x+e,from:c}],{yr:[-6,8]}),guide:[GS("On compare "+M(k)+" à la frontière "+M(c)+". Numéro du morceau à utiliser (1 ou 2) ?",first?1:2,first?M(k+" < "+c)+" : morceau 1.":M(k+" \\ge "+c)+" : morceau 2"+(k===c?" (à la frontière, « ≥ » : c'est le second).":".")),GS(M("f("+k+")")+" = ?",v,M(v)+".")],
+traps:[TR(other,k===c?"À la frontière x = "+c+", c'est « x ≥ "+c+" » qui s'applique : le second morceau.":"Mauvais morceau : compare d'abord "+k+" à "+c+".")]});},
+()=>{const c=R.int(-1,2),a=pk([1,-1,2]),b=R.int(-2,3),d=pk([-1,1,-2,0.5]),g=a*c+b+pk([0,2,-2])-d*c,f=(x)=>(x<c?a*x+b:d*x+g);
+const xs=[-4,-3,-2,-1,0,1,2,3,4].filter((x)=>Number.isInteger(f(x))&&Math.abs(f(x))<=5&&x!==c&&f(x)!==0&&f(x)!==1);if(!xs.length)return null;const k=pk(xs),v=f(k),wrongPiece=k<c?d*k+g:a*k+b;
+return QN("La fonction "+M("f")+" est définie par morceaux (graphique). Lis "+M("f("+k+")")+".",v,"En "+M("x = "+k)+", on est sur la partie "+(k<c?"gauche":"droite")+" de la courbe : on lit "+M("f("+k+") = "+v)+".",
+{ctx:"lecture",fig:PL([{f:(x)=>a*x+b,to:c-0.001},{f:(x)=>d*x+g,from:c}]),guide:[GS("En "+M("x = "+k)+", la courbe est-elle sur la partie gauche (1) ou droite (2) ?",k<c?1:2,k<c?"Gauche : "+M(k+" < "+c)+".":"Droite : "+M(k+" \\ge "+c)+"."),GS("Ordonnée lue ?",v,M(v)+".")],
+traps:[TR(wrongPiece,"Ce morceau-là ne vaut que de l'autre côté de x = "+c+"."),TR(k,"f("+k+") est une ordonnée (hauteur), pas une abscisse.")]});},
+()=>{const{T,F,s,p}=tarif(),t=R.rand()<0.25?R.int(1,s):s+R.int(1,6),extra=Math.max(0,t-s),v=F+p*extra;
+return QN(T[1](F,s,p,t)+" "+T[3]+" "+t+" "+T[2]+" ? (en CHF)",v,extra?M(t+" - "+s+" = "+extra)+" "+T[2]+" en plus : "+M(chf(F)+" + "+extra+" \\cdot "+chf(p)+" = "+chf(v))+" CHF.":M(t+" \\le "+s)+" : seulement le prix de base, "+M(chf(F))+" CHF.",
+{ctx:"tarif-"+T[0],guide:[GS("Combien "+T[4]+" au-delà des "+s+" "+T[5]+" ?",extra,extra?M(t+" - "+s+" = "+extra)+".":"Aucune : "+M(t+" \\le "+s)+"."),GS("Supplément (CHF) ?",p*extra,M(extra+" \\cdot "+chf(p)+" = "+chf(p*extra))+"."),GS("Total (CHF) ?",v,M(chf(v))+".")],
+traps:[TR(F+p*t,"Le supplément ne compte qu'au-delà des "+s+" "+T[5]+"."),TR(p*extra,"N'oublie pas le prix de base, "+chf(F).replace("{,}",",")+" CHF."),TR(p*t,"Fonction par morceaux : prix de base jusqu'à "+s+", puis supplément.")]});},
+],
+2:[
+()=>{const c=R.int(0,2),a=nz(-3,3),b=R.int(-4,4),x1=R.int(c-4,c+2),y=a*x1+b,r=R.int(1,4),e=y-r*r;
+const sols=[...new Set([...(x1<c?[x1]:[]),...[r,-r].filter((x)=>x>=c)])],all=[...new Set([x1,r,-r])];
+if(all.length===sols.length)return null;
+return QSet("On donne "+PCW(lin(a,b),c,tri(1,0,e))+". Résous "+M("f(x) = "+y)+". (Sépare les solutions par « ; » ; « aucune » s'il n'y en a pas.)",sols,
+"Morceau 1 : "+M(lin(a,b)+" = "+y+" \\Rightarrow x = "+x1)+(x1<c?" (gardé, "+M(x1+" < "+c)+")":" (rejeté, "+M(x1+" \\ge "+c)+")")+". Morceau 2 : "+M("x^2 = "+r*r+" \\Rightarrow x = \\pm "+r)+", on garde ceux qui sont "+M("\\ge "+c)+". "+setT(sols)+".",
+{ctx:"equation",guide:[GS("Morceau 1 : "+M(lin(a,b)+" = "+y)+", "+M("x")+" = ?",x1,M("x = "+x1)+(x1<c?" : il est bien "+M("< "+c)+", on le garde.":" : il n'est pas "+M("< "+c)+", on le rejette.")),GS("Morceau 2 : "+M(tri(1,0,e)+" = "+y)+". "+M("x^2")+" = ?",r*r,M("x = "+r)+" ou "+M("x = -"+r)+" ; on garde ceux qui sont "+M("\\ge "+c)+"."),GSet("Solutions retenues ?",sols,setT(sols)+".")],
+traps:[TSet(all,"Chaque solution doit être dans l'intervalle de son morceau : vérifie avec la frontière "+c+".")]});},
+()=>{const a=nz(-6,6),left=R.rand()<0.5;
+const e=left?"-x"+sg(a):xm(a),ex=left?a+"-x":"x"+(a<0?"+"+-a:"-"+a),t=left?a-R.int(1,4):a+R.int(1,4);
+return QX("Pour "+M(left?"x < "+a:"x \\ge "+a)+", écris "+M(AB(a))+" sans valeur absolue.",ex,(left?"Si "+M("x < "+a)+", "+M(xm(a))+" est négatif : "+M(AB(a)+" = -("+xm(a)+") = "+e):"Si "+M("x \\ge "+a)+", "+M(xm(a))+" est positif ou nul : "+M(AB(a)+" = "+e))+". Donc "+M(AB(a))+" est une fonction par morceaux.",
+{ctx:"absmorceaux",guide:[GS("Exemple : pour "+M("x = "+t)+", "+M(t+sg(-a))+" = ?",t-a,M(t-a)+(left?" : négatif, la valeur absolue change son signe.":" : positif, la valeur absolue ne change rien.")),GX("Pour "+M(left?"x < "+a:"x \\ge "+a)+", "+M(AB(a))+" = ?",ex,M(e)+".")],
+traps:left?[TX("x"+(a<0?"+"+-a:"-"+a),"Pour x < "+a+", "+xm(a)+" est négatif : on prend son opposé."),TX("-x"+(a<0?"+"+-a:"-"+a),"L'opposé de "+xm(a)+" est "+(a<0?"−x − "+-a:"−x + "+a)+" : on change le signe des deux termes.")]:[TX(a+"-x","Pour x ≥ "+a+", "+xm(a)+" est déjà positif ou nul : on le garde tel quel.")]});},
+()=>{const{T,F,s,p}=tarif(),extra=R.int(2,8),tot=F+p*extra,t=s+extra;
+return QN(T[1](F,s,p)+" On a payé "+M(chf(tot))+" CHF. Combien "+T[4]+" ?",t,M(chf(tot)+" - "+chf(F)+" = "+chf(p*extra))+" CHF de supplément, soit "+M(chf(p*extra)+" \\div "+chf(p)+" = "+extra)+" "+T[2]+" en plus des "+s+" "+T[5]+" : "+M(t)+" "+T[2]+".",
+{ctx:"tarifinv-"+T[0],guide:[GS("Supplément payé (CHF) ?",p*extra,M(chf(tot)+" - "+chf(F)+" = "+chf(p*extra))+"."),GS("Nombre "+T[4]+" en plus ?",extra,M(chf(p*extra)+" \\div "+chf(p)+" = "+extra)+"."),GS("Nombre total "+T[4]+" ?",t,M(s+" + "+extra+" = "+t)+".")],
+traps:[TR(extra,"Ce sont les "+T[2]+" au-delà des "+s+" "+T[5]+" : ajoute-les."),TR(tot/ p,"Le prix de base couvre les "+s+" "+T[5]+" : retire-le d'abord.")]});},
+],
+3:[
+()=>{const a=nz(-3,3),c=R.int(-2,3),e=R.int(-4,4),m=c*c+e-a*c;
+return QN("On donne "+M("f(x) = \\begin{cases} "+(a===1?"":a===-1?"-":a)+"x + m & \\text{si } x < "+c+" \\\\ "+tri(1,0,e)+" & \\text{si } x \\ge "+c+" \\end{cases}")+". Quelle valeur de "+M("m")+" rend le graphe de "+M("f")+" continu (sans saut) ?",m,
+"Les deux morceaux doivent donner la même valeur en "+M("x = "+c)+" : "+M(a+" \\cdot "+par(c)+" + m = "+par(c)+"^2"+sg(e))+", donc "+M("m = "+m)+".",
+{ctx:"continuite",guide:[GS("Valeur du second morceau en "+M("x = "+c)+" ?",c*c+e,M(par(c)+"^2"+sg(e)+" = "+(c*c+e))+"."),GS("Le premier morceau doit arriver à la même hauteur : "+M(a+" \\cdot "+par(c)+" + m = "+(c*c+e))+". "+M("m")+" = ?",m,M("m = "+(c*c+e)+sg(-a*c)+" = "+m)+".")],
+traps:[TR(c*c+e,"C'est la hauteur au raccord ; il faut encore en déduire m."),TR(c*c+e+a*c,"On retire "+a+" · "+par(c)+" : attention au signe de ce produit.")]});},
+()=>{const c=R.int(-1,2),a1=nz(-3,3),b1=R.int(-4,4),a2=nz(-3,3),b2=R.int(-4,4),y=R.int(-5,6),x1=(y-b1)/ a1,x2=(y-b2)/ a2;
+if(!Number.isInteger(x1)||!Number.isInteger(x2)||x1===x2)return null;const sols=[...(x1<c?[x1]:[]),...(x2>=c?[x2]:[])];if(sols.length===2)return null;
+return QSet("On donne "+PCW(lin(a1,b1),c,lin(a2,b2))+". Résous "+M("f(x) = "+y)+". (« aucune » s'il n'y a pas de solution.)",sols,
+"Morceau 1 : "+M("x = "+x1)+(x1<c?" (gardé)":" (rejeté, pas "+M("< "+c)+")")+". Morceau 2 : "+M("x = "+x2)+(x2>=c?" (gardé)":" (rejeté, pas "+M("\\ge "+c)+")")+". "+setT(sols)+".",
+{ctx:"deux-affines",guide:[GS("Morceau 1, "+M(lin(a1,b1)+" = "+y)+" : "+M("x")+" = ?",x1,M("x = "+x1)+(x1<c?", il est "+M("< "+c)+" : gardé.":", il n'est pas "+M("< "+c)+" : rejeté.")),GS("Morceau 2, "+M(lin(a2,b2)+" = "+y)+" : "+M("x")+" = ?",x2,M("x = "+x2)+(x2>=c?", il est "+M("\\ge "+c)+" : gardé.":", il n'est pas "+M("\\ge "+c)+" : rejeté.")),GSet("Solutions retenues ?",sols,setT(sols)+".")],
+traps:[TSet([x1,x2],"Une solution de morceau ne compte que si elle est dans l'intervalle de ce morceau.")]});},
+()=>{const c=R.int(0,2),a=nz(-2,3),b=R.int(-3,3),e=R.int(-4,2),f=(x)=>(x<c?a*x+b:x*x+e),k=R.int(-3,3),y1=f(k),v=f(y1);if(Math.abs(v)>60||y1===k)return null;
+return QN("On donne "+PCW(lin(a,b),c,tri(1,0,e))+". Calcule "+M("f(f("+k+"))")+".",v,M("f("+k+") = "+y1)+" (morceau "+(k<c?1:2)+"), puis "+M("f("+y1+") = "+v)+" (morceau "+(y1<c?1:2)+").",
+{ctx:"fof",guide:[GS(M("f("+k+")")+" = ?",y1,"Morceau "+(k<c?1:2)+" : "+M(y1)+"."),GS(M("f("+y1+")")+" = ?",v,"Morceau "+(y1<c?1:2)+" (compare "+y1+" à "+c+") : "+M(v)+".")],
+traps:[TR(y1,"C'est f("+k+") ; il faut encore calculer f de ce résultat."),TR(y1<c?y1*y1+e:a*y1+b,"Pour f("+y1+"), compare "+y1+" à la frontière "+c+" : autre morceau.")]});},
+],
+};
+
+const PROBS={
+absval:[()=>P("Sur une route droite, deux bornes sont aux kilomètres 12 et 30. On cherche les points (kilomètre x) dont la somme des distances aux deux bornes vaut 26 km : "+M("|x - 12| + |x - 30| = 26")+".",[["a) Distance entre les deux bornes (km)",18],["b) Plus petite solution x",8],["c) Plus grande solution x",34]],["Entre les bornes, la somme vaut toujours 18 : trop peu.","À gauche de 12, la somme vaut (12 − x) + (30 − x)."],"a) 18 ; b) "+M("42 - 2x = 26")+", "+M("x = 8")+" ; c) par symétrie, "+M("x = 34")+".")],
+morceaux:[()=>P("Un parking : 4 CHF pour les 2 premières heures (ou moins), puis 2,50 CHF par heure supplémentaire, avec un maximum de 20 CHF par jour.",[["a) Prix pour 5 heures (CHF)",11.5],["b) Dès combien d'heures paie-t-on le maximum ?",9],["c) Prix pour 12 heures (CHF)",20]],["5 h = 2 h + 3 h en plus.","4 + 2,5 · (t − 2) ≥ 20."],"a) "+M("4 + 3 \\cdot 2{,}5 = 11{,}5")+" ; b) "+M("2{,}5(t - 2) \\ge 16")+", "+M("t \\ge 8{,}4")+" : dès 9 heures ; c) le maximum, 20 CHF.")],
+fimg:[()=>P("Soit f(x) = x² − 2x − 3.",[["a) f(−2)",5],["b) f(0)",-3],["c) Plus grande préimage de 0",3]],["(−2)² = 4.","x² − 2x − 3 = (x − 3)(x + 1)."],"a) "+M("4 + 4 - 3 = 5")+" ; b) −3 ; c) zéros −1 et 3 : 3.")],
+lectgraph:[()=>P("Une parabole a pour sommet S(2 ; −4) et coupe l'axe des x en 0 et 4.",[["a) Valeur minimale de f",-4],["b) Plus grand zéro",4],["c) Nombre de solutions de f(x) = −2",2]],["Le sommet est le point le plus bas.","y = −2 est au-dessus du sommet."],"a) −4 ; b) 4 ; c) la droite coupe la parabole 2 fois.")],
+racinv:[()=>P("f(x) = 12/x et g(x) = x + 1.",[["a) f(3)",4],["b) Préimage de 6 par f",2],["c) Plus grande abscisse d'intersection de f et g",3]],["12/x = x + 1 ⇔ x² + x − 12 = 0.","(x + 4)(x − 3) = 0."],"a) 4 ; b) 2 ; c) x = 3 (et x = −4).")],
+modaff:[()=>P("Club de fitness : A = 15 CHF par séance ; B = 120 CHF d'abonnement + 7 CHF par séance.",[["a) Coût de 10 séances avec A",150],["b) Coût de 10 séances avec B",190],["c) Nombre minimum de séances pour que B soit strictement moins cher",16]],["15n < 120 + 7n ?","8n > 120 ⇔ n > 15."],"a) 150 ; b) 190 ; c) 16.")],
+transf:[()=>P("f(x) = x² ; g(x) = (x − 3)² − 5.",[["a) Abscisse du sommet de g",3],["b) Ordonnée du sommet de g",-5],["c) g(5)",-1]],["(x − 3) : 3 vers la droite.","g(5) = 2² − 5."],"a) 3 ; b) −5 ; c) −1.")],
+};
+
+
+
+const parab=()=>{const s=pk([1,-1,0.5,-0.5]),h=R.int(-2,2),c=s>0?R.int(-5,-1):R.int(1,5);return{s,h,c,f:(x)=>s*(x-h)**2+c};};
+const okV=(v)=>Number.isInteger(v)&&Math.abs(v)>=2&&Math.abs(v)<=6;
+LG[1].push(
+()=>{const P=parab(),xs=[-4,-3,-2,-1,1,2,3,4].filter((x)=>x!==P.h&&okV(P.f(x))&&Math.abs(P.f(x))!==Math.abs(x));if(!xs.length)return null;const k=pk(xs),v=P.f(k);
+return QN("La courbe représente une fonction "+M("f")+". Lis "+M("f("+k+")")+" sur le graphique.",v,"On part de "+M("x = "+k)+" sur l'axe horizontal, on va verticalement jusqu'à la courbe, puis on lit la hauteur sur l'axe vertical : "+M("f("+k+") = "+v)+".",
+{ctx:"lire-image",fig:PL([{f:P.f}]),guide:[GS("Repère "+M(k)+" sur l'axe horizontal, va jusqu'à la courbe. Hauteur du point atteint ?",v,M(v)+".")],
+traps:[TR(k,"f("+k+") est une ordonnée (hauteur), pas l'abscisse."),TR(-v,"Le point est "+(v<0?"sous":"au-dessus de")+" l'axe horizontal."),TR(P.f(-k),"Ça, c'est f("+-k+") : vérifie de quel côté de l'axe vertical se trouve x = "+k+".")]});},
+()=>{const s=pk([1,-1,0.5,-0.5]),h=R.int(-3,0),c=R.int(-4,4),f=(x)=>s*(x-h)**2+c,xs=[h+1,h+2,h+3,h+4].filter((x)=>Math.abs(x)>=2&&okV(f(x))&&Math.abs(f(x))<=5&&Math.abs(f(x))!==Math.abs(x));if(!xs.length)return null;const x0=pk(xs),v=f(x0);
+return QN("La fonction "+M("f")+" est définie sur "+M("["+h+" \\,;\\, 6]")+" (courbe tracée). Résous "+M("f(x) = "+v)+" en lisant le graphique (il y a une seule solution).",x0,"On part de "+M(v)+" sur l'axe vertical, on va horizontalement jusqu'à la courbe, puis on descend (ou monte) jusqu'à l'axe horizontal : "+M("x = "+x0)+".",
+{ctx:"lire-antecedent",fig:PL([{f,from:h,to:6}],{hlines:[v]}),guide:[GS("Repère "+M(v)+" sur l'axe VERTICAL (droite pointillée). Abscisse du point où elle coupe la courbe ?",x0,M(x0)+".")],
+traps:[TR(v,"On cherche x (axe horizontal), pas la valeur "+v+"."),TR(Number.isInteger(f(v))&&v>=h?f(v):NaN,"Ça, c'est f("+v+"). On cherche le x dont l'image vaut "+v+"."),TR(-x0,"Vérifie de quel côté de l'axe vertical est le point.")]});},
 );
-F2[2].push(
-() => { const s = pk([1, -1]), h = nz(-3, 3), k = s > 0 ? R.int(-5, -1) : R.int(1, 5), e = sqE(s, h, k);
-return QX("La parabole a pour expression " + M("f(x) = (x - h)^2 + k") + " ou " + M("f(x) = -(x - h)^2 + k") + ". Lis son sommet et son orientation, puis écris " + M("f(x)") + ".", e, null, "Sommet lu " + M("S(" + h + " ; " + k + ")") + ", parabole tournée vers le " + (s > 0 ? "haut (signe +)" : "bas (signe −)") + " : " + M("f(x) = " + (s < 0 ? "-" : "") + "(" + xm(h) + ")^2" + sg(k)) + ".",
-{ ctx: "canonique-lue", fig: PLf([{ f: (x) => s * (x - h) ** 2 + k }]), guide: [GS("Abscisse du sommet ?", h, M(h) + "."), GS("Ordonnée du sommet ?", k, M(k) + "."), GX("Tournée vers le " + (s > 0 ? "haut" : "bas") + " : " + M("f(x)") + " = ?", e, M("f(x) = " + (s < 0 ? "-" : "") + "(" + xm(h) + ")^2" + sg(k)) + ".")],
-traps: [TX(sqE(s, -h, k), "Dans (x − h)², h est l'abscisse du sommet : sommet en " + h + " donne (" + xm(h) + ")²."), TX(sqE(-s, h, k), "La parabole est tournée vers le " + (s > 0 ? "haut : coefficient positif." : "bas : signe − devant la parenthèse.")), TX(sqE(s, h, -k), "k est l'ordonnée du sommet, avec son signe.")] }); },
-() => { const s = pk([1, -1, 0.5, -0.5]); let p, q; do { p = R.int(-5, 2); q = p + pk([1, 3, 5]); } while (q > 5); const ax = (p + q) / 2, vy = -s * ((q - p) / 2) ** 2; if (Math.abs(vy) > 6.5) return null;
-return QN("Lis les deux zéros de la parabole, puis donne l'abscisse de son axe de symétrie (nombre décimal).", ax, "Zéros lus : " + M(p) + " et " + M(q) + ". L'axe de symétrie passe au milieu : " + M("x = \\frac{" + p + " + " + (q < 0 ? "(" + q + ")" : q) + "}{2} = " + dC(ax)) + ".",
-{ ctx: "axe-sym", fig: PLf([{ f: (x) => s * (x - p) * (x - q) }], [], { yr: [-7, 7] }), guide: [GS("Plus petit zéro ?", p, M(p) + "."), GS("Plus grand zéro ?", q, M(q) + "."), GS("Milieu des deux (moyenne) ?", ax, M(dC(ax)) + ".")],
-traps: [TR(p + q, "Divise la somme des zéros par 2 (milieu)."), TR(vy, "Ça, c'est l'ordonnée du sommet ; l'axe de symétrie est vertical, on donne son abscisse."), TR((q - p) / 2, "Le milieu, c'est la moyenne (somme ÷ 2), pas la demi-différence.")] }); },
+LG[2].push(
+()=>{const P=parab();let a,b;do{a=R.int(-5,2);b=a+R.int(3,6);}while(b>5);const xs=[];for(let x=a;x<=b;x++)xs.push(x);if(!xs.every((x)=>Number.isInteger(P.f(x)))||Math.abs(P.f(a))>7||Math.abs(P.f(b))>7)return null;
+const mx=R.rand()<0.5,vals=xs.map(P.f),best=mx?Math.max(...vals):Math.min(...vals),at=xs[vals.indexOf(best)],other=mx?Math.min(...vals):Math.max(...vals);if(vals.filter((v)=>v===best).length>1||Math.abs(best)<2)return null;
+return QN("La fonction "+M("f")+" est définie sur "+M("["+a+" \\,;\\, "+b+"]")+" (courbe tracée). Quel est son "+(mx?"maximum":"minimum")+" sur cet intervalle ?",best,"Le point "+(mx?"le plus haut":"le plus bas")+" de la courbe est en "+M("x = "+at)+(at===a||at===b?" (une extrémité de l'intervalle)":" (le sommet)")+" : "+(mx?"maximum ":"minimum ")+M(best)+".",
+{ctx:mx?"max-intervalle":"min-intervalle",fig:PL([{f:P.f,from:a,to:b}],{yr:[-7,7]}),guide:[GS("Repère le point "+(mx?"le plus haut":"le plus bas")+" de la courbe (regarde aussi les extrémités). Son abscisse ?",at,M(at)+"."),GS("Sa hauteur (lue sur l'axe vertical) ?",best,M(best)+".")],
+traps:[TR(at,"Ça, c'est l'abscisse où il est atteint ; "+(mx?"le maximum":"le minimum")+" est une valeur de f (ordonnée)."),TR(other,"Ça, c'est "+(mx?"le minimum":"le maximum")+"."),TR(P.c,"Le sommet n'est pas forcément le point "+(mx?"le plus haut":"le plus bas")+" sur un intervalle : regarde les extrémités.")]});},
+()=>{const s=pk([1,-1,0.5,-0.5]),h=nz(-2,2),c=s>0?R.int(-5,-1):R.int(1,5),f=(x)=>s*(x-h)**2+c,xs=[-4,-3,-2,2,3,4].filter((x)=>x!==h&&Math.abs(f(x))<=6&&Number.isInteger(f(x))&&Math.abs(2*h-x)<=5&&Math.abs(2*h-x)!==Math.abs(x)&&Math.abs(2*h-x)>=2);if(!xs.length)return null;const x0=pk(xs),y0=f(x0),r=2*h-x0;
+return QN("La courbe représente une fonction "+M("f")+" (une parabole). Le point marqué a pour abscisse "+M(x0)+". Quel autre nombre a la même image que "+M(x0)+" ?",r,"La parabole est symétrique par rapport à la droite verticale "+M("x = "+h)+" passant par son sommet. "+M(x0)+" est à "+Math.abs(x0-h)+" de "+M(h)+" ; l'autre nombre est de l'autre côté : "+M(r)+". En effet, "+M("f("+x0+") = f("+r+") = "+y0)+".",
+{ctx:"symetrie",fig:FIG.plot([{f}],[[x0,y0,""]],{numbers:true,xr:[-6,6],yr:[-6,6],hlines:[y0]}),guide:[GS("Abscisse du sommet (axe de symétrie) ?",h,M(h)+"."),GS("Le point marqué et l'autre point de la droite pointillée sont symétriques par rapport à cet axe. Abscisse de l'autre ?",r,M(r)+".")],
+traps:[TR(-x0,"La symétrie n'est pas par rapport à l'axe vertical du repère, mais par rapport à la droite x = "+h+" (sommet)."),TR(y0,"On cherche une abscisse (un nombre x), pas l'image."),TR(h,"Ça, c'est l'abscisse du sommet.")]});},
 );
-F2[3].push(
-() => { const a = pk([2, -2, 3, -3, 0.5, -0.5]), d = Math.abs(a) === 0.5 ? 2 : Math.abs(a) === 3 ? 1 : pk([1, 2]), h = R.int(-3, 2), k = a > 0 ? R.int(-5, -1) : R.int(1, 5), P = [h + d, k + a * d * d]; if (Math.abs(P[1]) > 6 || P[0] > 5) return null;
-return QN("La parabole a pour sommet " + M("S") + " et passe par le point " + M("P") + " (marqués). Elle a pour expression " + M("f(x) = a(x - h)^2 + k") + ". Lis les coordonnées de " + M("S") + " et " + M("P") + ", puis trouve " + M("a") + (Number.isInteger(a) ? "." : " (fraction ou décimal accepté)."), a,
-"Sommet lu " + M("S(" + h + " ; " + k + ")") + ", point " + M("P(" + P[0] + " ; " + P[1] + ")") + ". " + M(P[1] + " = a(" + P[0] + " - " + par(h) + ")^2 + " + par(k)) + ", soit " + M((P[1] - k) + " = " + d * d + "a") + " et " + M("a = " + fT(a)) + ".",
-{ ctx: "a-sommet-point", fig: PLf([{ f: (x) => a * (x - h) ** 2 + k }], [[h, k, "S"], [P[0], P[1], "P"]]), guide: [GS("Écart horizontal entre " + M("S") + " et " + M("P") + " ?", d, M(d) + "."), GS("Écart vertical (de " + M("S") + " à " + M("P") + ", négatif si on descend) ?", a * d * d, M(a * d * d) + "."), GS(M("a") + " = écart vertical ÷ (écart horizontal)² ?", a, M(fT(a)) + ".")],
-traps: d > 1 ? [TR(a * d * d, "Il faut diviser par (écart horizontal)² = " + d * d + "."), TR(a * d, "On divise par le CARRÉ de l'écart horizontal : " + d * d + "."), TR(-a, "La parabole est tournée vers le " + (a > 0 ? "haut : a > 0." : "bas : a < 0."))] : [TR(-a, "La parabole est tournée vers le " + (a > 0 ? "haut : a > 0." : "bas : a < 0.")), TR(P[1], "Ça, c'est l'ordonnée de P ; a se calcule avec l'écart à partir du sommet."), TR(1 / a, "a = écart vertical ÷ (écart horizontal)², pas l'inverse.")] }); },
-() => { const a = pk([2, -2, 0.5, -0.5, 1.5, -1.5]); let p, q; do { p = nz(-4, 3); q = nz(-3, 4); } while (p >= q); const f0 = a * p * q, vy = -a * ((q - p) / 2) ** 2; if (!Number.isInteger(f0) || Math.abs(f0) < 2 || Math.abs(f0) > 6 || Math.abs(vy) > 8) return null;
-return QN("La parabole a pour expression " + M("f(x) = a(x - x_1)(x - x_2)") + ". Lis ses zéros " + M("x_1") + ", " + M("x_2") + " et son ordonnée à l'origine (point marqué), puis trouve " + M("a") + (Number.isInteger(a) ? "." : " (fraction ou décimal accepté)."), a,
-"Zéros lus : " + M(p) + " et " + M(q) + " ; " + M("f(0) = " + f0) + ". Or " + M("f(0) = a \\cdot " + par(-p) + " \\cdot " + par(-q) + " = " + p * q + "a") + ", donc " + M("a = \\frac{" + f0 + "}{" + p * q + "} = " + fT(a)) + ".",
-{ ctx: "a-zeros-f0", fig: PLf([{ f: (x) => a * (x - p) * (x - q) }], [[0, f0, ""]], { yr: [-8, 8], squash: 0.8 }), guide: [GSet("Zéros lus ?", [p, q], M(p) + " et " + M(q) + "."), GS("Ordonnée à l'origine " + M("f(0)") + " (point marqué) ?", f0, M(f0) + "."), GS(M("f(0) = a \\cdot (0 - x_1)(0 - x_2) = " + p * q + "a") + ". Donc " + M("a") + " = ?", a, M(fT(a)) + ".")],
-traps: [TR(f0, "f(0) n'est pas a : f(0) = a · x₁ · x₂."), TR(-a, "La parabole est tournée vers le " + (a > 0 ? "haut : a > 0." : "bas : a < 0.")), TR(f0 / (p + q), "f(0) = a · x₁ · x₂ : on divise par le PRODUIT des zéros.")] }); },
+LG[3].push(
+()=>{const p=R.int(-3,0),q=p+R.int(2,4),m=pk([1,-1,0.5,2]),b0=R.int(-2,2),f=(x)=>0.5*(x-p)*(x-q)+m*x+b0,g=(x)=>m*x+b0;if(q>4||!Number.isInteger(g(p))||!Number.isInteger(g(q))||Math.abs(g(p))>6||Math.abs(g(q))>6)return null;
+const op=pk([">=",">","<=","<"]),inside=op[0]==="<",cl=op.length===2,ivs=inside?[[p,cl,q,cl]]:[[-Infinity,false,p,cl],[q,cl,Infinity,false]],OP={">=":"\\ge",">":">","<=":"\\le","<":"<"}[op];
+return QS("On a tracé les graphes de "+M("f")+" (courbe) et de "+M("g")+" (droite). Résous graphiquement "+M("f(x) "+OP+" g(x)")+".",ivs,"Les graphes se coupent en "+M("x = "+p)+" et "+M("x = "+q)+". La courbe est "+(inside?"en dessous de":"au-dessus de")+" la droite "+(inside?"entre":"à l'extérieur de")+" ces deux abscisses : "+M("S = "+IT(ivs))+".",
+{ctx:"f-sup-g",fig:PL([{f},{f:g}],{yr:[-6,6]}),guide:[GS("Abscisse du point d'intersection de gauche ?",p,M(p)+"."),GS("De droite ?",q,M(q)+"."),GSS("Où la courbe est-elle "+(inside?"en dessous de":"au-dessus de")+" la droite ? Ensemble des solutions :",ivs,M(IT(ivs))+".")],
+traps:[TS(inside?[[-Infinity,false,p,cl],[q,cl,Infinity,false]]:[[p,cl,q,cl]],"Regarde où la courbe est "+(inside?"en DESSOUS de":"au-DESSUS de")+" la droite."),TS(inside?[[p,!cl,q,!cl]]:[[-Infinity,false,p,!cl],[q,!cl,Infinity,false]],cl?"Inégalité large : les points d'intersection sont solutions (crochets fermés).":"Inégalité stricte : les points d'intersection sont exclus."),TS(inside?[[g(p),cl,g(q),cl]].map((r)=>r[0]<r[2]?r:[r[2],cl,r[0],cl]):[[-Infinity,false,Math.min(g(p),g(q)),cl]],"Les solutions sont des abscisses (axe horizontal), pas des ordonnées.")]});},
+()=>{const s=pk([1,-1]),h=R.int(-2,2),c=R.int(-4,4),f=(x)=>s*(x-h)**2+c,xs=[-3,-2,-1,0,1,2,3].filter((x)=>{const y=f(x);return Math.abs(y)<=5&&y!==x&&Math.abs(f(y))<=6&&Math.abs(f(y))>=2&&f(y)!==y;});if(!xs.length)return null;const k=pk(xs),y1=f(k),y2=f(y1);
+return QN("La courbe représente une fonction "+M("f")+". Calcule "+M("f(f("+k+"))")+" en lisant deux fois le graphique.",y2,"On lit d'abord "+M("f("+k+") = "+y1)+", puis l'image de ce résultat : "+M("f("+y1+") = "+y2)+".",
+{ctx:"f-de-f",fig:PL([{f}]),guide:[GS("Première lecture : "+M("f("+k+")")+" ?",y1,M(y1)+"."),GS("Deuxième lecture : "+M("f("+y1+")")+" ? (pars de "+M(y1)+" sur l'axe HORIZONTAL)",y2,M(y2)+".")],
+traps:[TR(y1,"Ça, c'est f("+k+") ; il faut encore lire l'image de "+y1+"."),TR(y1*y1,"f(f(x)) n'est pas f(x)² : on relit l'image de "+y1+" sur la courbe.")]});},
 );
 
-PO[2].push(() => { let a, b; do { a = R.int(2, 7); b = R.int(2, 7); } while (a === b); const w = R.pick(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]);
-const sq = P2([1, -2 * b, b * b]), op = P2([-1, 2 * b, -b * b]), ans = P2([2 * (a + b), a * a - b * b]), faux = P2([2 * (a - b), a * a + b * b]);
-return QX(w + " écrit : « " + M("(x + " + a + ")^2 - (x - " + b + ")^2 = x^2 + " + 2 * a + "x + " + a * a + " - x^2 - " + 2 * b + "x + " + b * b + " = " + faux) + " ». Trouve l'erreur, puis développe et réduis correctement.", ans, "expanded",
-"Erreur : le signe moins s'applique à <b>tout</b> le carré. On développe d'abord " + M("(x - " + b + ")^2 = " + sq) + " entre parenthèses, puis on change tous les signes : " + M("-(" + sq + ") = " + op) + ". Donc " + M("x^2 + " + 2 * a + "x + " + a * a + " - x^2 + " + 2 * b + "x - " + b * b + " = " + ans) + ".",
-{ ctx: "erreur", guide: [GX("Développe " + M("(x - " + b + ")^2") + " :", sq, M(sq) + "."), GX("Change tous les signes : " + M("-(x - " + b + ")^2") + " = ?", op, M(op) + "."), GX("Ajoute " + M("(x + " + a + ")^2 = x^2 + " + 2 * a + "x + " + a * a) + " et réduis :", ans, M(ans) + ".")],
-traps: [TX(faux, "C'est le résultat de " + w + " : le moins change le signe des trois termes du carré.")] }); });
-const ALL = { polyop: PO, factor2: FC, trinfact: TF, f2: F2, f2formes: FF };
-for (const [id, lv] of Object.entries(ALL)) {
-GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
-if (typeof VAR !== "undefined") VAR[id] = {};
-if (typeof PROB !== "undefined") delete PROB[id];
-PROB_EXTRA[id] = PROBS[id];
+FI[2].push(()=>{for(let essai=0;;essai++){const k=R.int(2,5),b=nz(-6,6),c=nz(-9,9),x=-k,v=-k*k+b*x+c,faux=k*k+b*x+c,w=R.pick(["Sam","Lina","Noé","Inès","Yanis","Léa"]);
+const q=QN("Soit "+M("f(x) = "+tri(-1,b,c))+". "+w+" calcule : « "+M("f("+x+") = "+k*k+sg(b*x)+sg(c)+" = "+faux)+" ». Trouve l'erreur, puis donne "+M("f("+x+")")+".",v,
+"Erreur : "+M("-x^2")+" vaut "+M("-("+x+")^2 = -"+k*k)+" : on élève au carré <b>avant</b> d'appliquer le signe moins. "+M("f("+x+") = -"+k*k+sg(b*x)+sg(c)+" = "+v)+".",
+{ctx:"erreur",guide:[GS(M("("+x+")^2")+" = ?",k*k,M(k*k)+"."),GS(M("-("+x+")^2")+" = ?",-k*k,M(-k*k)+" (le moins reste devant le carré)."),GS(M("f("+x+")")+" = ?",v,M(-k*k+sg(b*x)+sg(c)+" = "+v)+".")],
+traps:[TR(faux,"C'est le résultat de "+w+" : "+M("-("+x+")^2 = -"+k*k)+", pas "+M("+"+k*k)+".")]});
+if(essai>=20||(Math.abs(v)>1&&!trivialQ(q,0)&&!answerShown(q)))return q;}});
+
+const deux=()=>{let p,q;do{p=nz(-6,6);q=nz(-6,6);}while(p===q||p===-q||Math.abs(p*q)<2||Math.abs(p*q)>30);return[p,q];};
+FI[1].push(()=>{const[p,q]=deux(),a=pk([1,1,2,-1]),v=a*p*q,F=(a===1?"":a===-1?"-":a)+"("+xm(p)+")("+xm(q)+")";
+const Q=QN("Soit "+M("f(x) = "+F)+". Calcule l'ordonnée à l'origine de "+M("f")+" (l'ordonnée du point où le graphe coupe l'axe vertical).",v,
+"Sur l'axe vertical, "+M("x = 0")+" : "+M("f(0) = "+(a===1?"":a===-1?"-":a+" \\cdot ")+"("+par(-p)+") \\cdot ("+par(-q)+") = "+v)+".",
+{ctx:"ordonnee-origine",guide:[GS("L'ordonnée à l'origine est "+M("f(0)")+". Que vaut la première parenthèse "+M("("+xm(p)+")")+" pour "+M("x = 0")+" ?",-p,M(-p)+"."),GS(M("f(0)")+" = ?",v,M(v)+".")],
+traps:[TR(-v,"Attention aux signes : pour x = 0, "+M(xm(p))+" vaut "+-p+"."),TR(p,"Ça, c'est un zéro (où le graphe coupe l'axe horizontal) ; l'ordonnée à l'origine est f(0)."),TR(q,"Ça, c'est un zéro (axe horizontal) ; l'ordonnée à l'origine est f(0).")]});
+return answerShown(Q)?null:Q;});
+FI[2].push(()=>{const[p,q]=deux(),b=-(p+q),c=p*q;
+return QSet("Soit "+M("f(x) = "+tri(1,b,c))+". Détermine les zéros de "+M("f")+" (les abscisses des points où le graphe coupe l'axe horizontal).",[p,q],
+"On résout "+M("f(x) = 0")+" : "+M(tri(1,b,c)+" = ("+xm(p)+")("+xm(q)+")")+" (deux nombres de somme "+M(-b)+" et de produit "+M(c)+"), donc "+M("x = "+p)+" ou "+M("x = "+q)+".",
+{ctx:"zeros-calcul",guide:[GS("Un zéro est une solution de "+M("f(x) = 0")+". On factorise : deux nombres de produit "+M(c)+" et de somme "+M(-b)+". Le plus petit ?",Math.min(p,q),M(p)+" et "+M(q)+"."),GSet("Zéros de "+M("f")+" ?",[p,q],M(p)+" et "+M(q)+".")],
+traps:[TSet([-p,-q],"Les zéros de (x − p)(x − q) sont p et q : attention aux signes."),TSet([c],"Ça, c'est l'ordonnée à l'origine f(0) ; les zéros annulent f.")]});});
+FI[3].push(()=>{const[p,q]=deux(),b=-(p+q),c=p*q,A=(Math.abs(q-p)*Math.abs(c))/ 2;
+if(!Number.isInteger(2*A)||A>120||A<3)return null;
+return QN("Le graphe de "+M("f(x) = "+tri(1,b,c))+" coupe l'axe horizontal en "+M("A")+" et "+M("B")+", et l'axe vertical en "+M("C")+". Calcule l'aire du triangle "+M("ABC")+" (unités du repère).",A,
+"Zéros : "+M(Math.min(p,q))+" et "+M(Math.max(p,q))+", donc "+M("AB = "+Math.abs(q-p))+". Ordonnée à l'origine : "+M("f(0) = "+c)+", donc la hauteur issue de "+M("C")+" vaut "+M(Math.abs(c))+". Aire "+M("= \\frac{"+Math.abs(q-p)+" \\cdot "+Math.abs(c)+"}{2} = "+String(A).replace(".","{,}"))+".",
+{ctx:"axes-triangle",guide:[GSet("Zéros de "+M("f")+" (abscisses de "+M("A")+" et "+M("B")+") ?",[p,q],M(p)+" et "+M(q)+"."),GS("Longueur "+M("AB")+" ?",Math.abs(q-p),M(Math.abs(q-p))+"."),GS("Ordonnée à l'origine "+M("f(0)")+" ?",c,M(c)+" : la hauteur vaut "+M(Math.abs(c))+"."),GS("Aire du triangle ?",A,M(String(A).replace(".","{,}"))+".")],
+traps:[TR(Math.abs(q-p)*Math.abs(c),"L'aire d'un triangle : base · hauteur ÷ 2."),TR((Math.abs(p+q)*Math.abs(c))/ 2,"La base AB est la distance entre les zéros : |"+q+" − ("+p+")|.")]});});
+const ALL={fimg:FI,lectgraph:LG,racinv:RI,modaff:MA,transf:TF,absval:AV,morceaux:MO};
+for(const[id,lv]of Object.entries(ALL)){
+GEN[id]=(d)=>pickForm(lv[Math.min(Math.max(d,1),3)]);
+if(typeof VAR!=="undefined")VAR[id]={};
+if(typeof PROB!=="undefined")delete PROB[id];
+PROB_EXTRA[id]=PROBS[id];
 }
-Object.assign(HINTS_EXTRA, {
-polyop: "Chaque terme multiplie chaque terme ; identités (A ± B)² = A² ± 2AB + B², (A + B)(A − B) = A² − B². Un « − » devant une parenthèse change tous les signes.",
-factor2: "Dans l'ordre : mise en évidence, identités (différence de carrés, carré parfait), trinôme (somme-produit), groupements. Recommence tant que c'est possible.",
-trinfact: "Zéros x₁ et x₂ (somme-produit ou discriminant) : ax² + bx + c = a(x − x₁)(x − x₂). Δ < 0 : pas de factorisation.",
-f2: "Zéros : factorise ou discriminant. Sommet : \\(x_S = −b/(2a)\\), \\(y_S = f(x_S)\\). a > 0 : minimum ; a < 0 : maximum.",
-f2formes: "Développée ax² + bx + c ; factorisée a(x − x₁)(x − x₂) ; canonique a(x − h)² + k, sommet (h ; k), h = −b/(2a), k = f(h).",
+Object.assign(HINTS_EXTRA,{
+fimg:"Image : remplace x par le nombre (avec des parenthèses). Préimage : résous f(x) = valeur ; il peut y en avoir plusieurs.",
+lectgraph:"Zéros : sur l'axe horizontal. Valeurs : sur l'axe vertical. f(x) = k : abscisses des points de la courbe à la hauteur k.",
+racinv:"√x : élève au carré puis vérifie (solutions parasites). a/x : multiplie par x. Intersection : égalise les deux expressions.",
+modaff:"Coût = part fixe + prix unitaire · quantité. Pour comparer deux offres, égalise-les ; le résultat est souvent un entier à arrondir.",
+transf:"f(x − a) + b : a vers la droite, b vers le haut ; le point (p ; q) devient (p + a ; q + b). k · f(x) multiplie les ordonnées.",
+absval:"|A| est la distance de A à 0. |A| = b (b ≥ 0) : A = b ou A = −b ; isole d'abord la valeur absolue ; si elle doit être négative, aucune solution.",
+morceaux:"Compare d'abord x à la frontière pour choisir le morceau. Pour résoudre, résous dans chaque morceau et garde ce qui est dans le bon intervalle.",
 });
-if (typeof COMPS !== "undefined") Object.assign(COMPS, {
-polyop: ["Distributivité, identités", "Carrés et produits, degré 3", "Cubes, trois facteurs, x⁴"],
-factor2: ["Mise en évidence, identités", "Trinôme, différence de carrés", "Groupements, coefficients, x⁴"],
-trinfact: ["Somme-produit, zéro double", "Coefficient a, zéros fractionnaires", "Deux fractions, discriminant"],
-f2: ["Zéros, sommet canonique, f(0)", "Sommet par la formule, extremum", "Sommet fractionnaire, paramètre"],
-f2formes: ["Développer, lire h et k", "Factorisée → canonique", "Toutes les conversions"],
-});
-})();
-
-
-
-
-(function () {
-const pk = (a) => a[Math.floor(R.rand() * a.length)];
-const nz = (a, b) => { let v; do v = R.int(a, b); while (v === 0); return v; };
-const den = (v) => { for (let d = 1; d <= 120; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d; return 0; };
-const fS = (v) => { const d = den(v); if (d === 1) return String(Math.round(v)); if (!d) return String(+v.toFixed(6)); return Math.round(v * d) + "/" + d; };
-const fT = (v) => { const d = den(v); if (d === 1) return String(Math.round(v)); const n = Math.round(v * d); return (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; };
-const par = (v) => (v < 0 ? "(" + fT(v) + ")" : fT(v));
-const sg = (v) => (v < 0 ? " - " + fT(-v) : " + " + fT(v));
-const xm = (r) => (r === 0 ? "x" : r > 0 ? "x - " + r : "x + " + -r);
-const co = (a) => (a === 1 ? "" : a === -1 ? "-" : fT(a));
-const P2 = (cs) => poly(ptrim(cs));
-const IT = (ivs) => (ivs.length ? SolSet.show(ivs) : "\\varnothing");
-const isInt = (cs) => cs.every((c) => Number.isInteger(c));
-const EX = (cs) => (isInt(cs) ? P2(cs) : pex(cs));
-
-const show = (spec) => (spec.kind === "pair" || spec.kind === "set" ? spec.values.map(fS).join(" ; ") : SolSet.show(spec.ivs, false));
-const keepT = (spec, traps) => { const seen = new Set(); return (traps || []).filter((tr) => { if (!tr) return false; if (tr.e) return true;
-if (tr.spec) { let c; try { c = show(tr.spec); if (seen.has(c) || tr.spec.kind !== spec.kind || checkAnswer(tr.spec, c).status !== "correct" || checkAnswer(spec, c).status === "correct") return false; } catch (e) { return false; }
-seen.add(c); return true; }
-return isFinite(tr.v) && Math.abs(tr.v - spec.value) > 1e-9; }); };
-const mk = (q, spec, sol, o) => { const x = { q, spec, sol, guide: o.guide, ctx: o.ctx, traps: keepT(spec, o.traps) }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; return x; };
-const QN = (q, value, sol, o) => mk(q, { kind: "value", value }, sol, o);
-const QP = (q, vals, sol, o) => mk(q, { kind: "pair", values: vals }, sol, Object.assign({ canon: vals.map(fS).join(" ; ") }, o));
-const QSet = (q, vals, sol, o) => mk(q, { kind: "set", values: [...new Set(vals)] }, sol, o);
-const QX = (q, expr, sol, o) => mk(q, { kind: "expr", expr }, sol, Object.assign({ canon: expr }, o, { traps: (o.traps || []).filter((tr) => { try { return !Expr.equivalent(Expr.parse(tr.e), Expr.parse(expr)); } catch (e) { return false; } }) }));
-const QS = (q, ivs, sol, o) => mk(q, solsetSpec(ivs), sol, Object.assign({ canon: SolSet.show(ivs, false) }, o));
-const GP = (ask, vals, sol) => ({ ask, spec: { kind: "pair", values: vals }, sol });
-const GSet = (ask, vals, sol) => ({ ask, spec: { kind: "set", values: [...new Set(vals)] }, sol });
-const GSS = (ask, ivs, sol) => ({ ask, spec: solsetSpec(ivs), sol });
-const GX = (ask, expr, sol) => ({ ask, spec: { kind: "expr", expr }, sol });
-const TP = (vals, m) => ({ spec: { kind: "pair", values: vals }, m });
-const TSet = (vals, m) => ({ spec: { kind: "set", values: [...new Set(vals)] }, m });
-const TS = (ivs, m) => ({ spec: solsetSpec(ivs), m });
-const TX = (e, m) => ({ e, m });
-const TR = TRAP;
-const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
-const PL = (fns, pts, o = {}) => FIG.plot(fns, pts || [], Object.assign({ numbers: true, xr: [-6, 6], yr: [-6, 6] }, o));
-const quad = (cs) => (x) => cs[0] * x * x + cs[1] * x + cs[2];
-const opp = { "<": ">=", "<=": ">", ">": "<=", ">=": "<" };
-
-
-const FE = {
-1: [
-() => { let p, q, a; do { p = nz(-4, 3); q = nz(-3, 4); a = pk([-1, 2, -2, 1]); } while (p === q || Math.abs(a * p * q) > 5); const c = a * p * q, cs = [a, -a * (p + q), c];
-return QX("La parabole coupe l'axe des " + M("x") + " en " + M(p) + " et " + M(q) + ", et l'axe des " + M("y") + " en " + M(c) + ". Donne l'expression de " + M("f(x)") + ".", EX(cs), M("f(x) = a(" + xm(p) + ")(" + xm(q) + ")") + " ; " + M("f(0) = " + p * q + "a = " + c) + " donc " + M("a = " + a) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "zeros-ordonnee", fig: PL([{ f: quad(cs) }], [[p, 0, ""], [q, 0, ""], [0, c, ""]]), guide: [GS("Coefficient " + M("a") + " (avec " + M("f(0) = a \\cdot " + par(-p) + " \\cdot " + par(-q)) + ") ?", a, M(c + " : " + p * q + " = " + a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([1, -(p + q), p * q]), "Il faut trouver a avec l'ordonnée à l'origine " + c + "."), TX(P2([a, a * (p + q), c]), "Zéro p ↔ facteur (x − p).")] }); },
-() => { const h = nz(-4, 4), k = nz(-5, 5), a = pk([1, -1, 2, -2, 3]), cs = [a, -2 * a * h, a * h * h + k];
-return QX("Une parabole a pour sommet " + M("S(" + h + " \\,;\\, " + k + ")") + " et pour coefficient dominant " + M("a = " + a) + ". Donne l'expression développée de " + M("f(x)") + ".", EX(cs), M("f(x) = " + co(a) + "(" + xm(h) + ")^2" + sg(k) + " = " + P2(cs)) + ".",
-{ ctx: "sommet-a", guide: [GX("Forme canonique", (a === 1 ? "" : a + "*") + "(" + xm(h).replace(/ /g, "") + ")^2" + (k < 0 ? k : "+" + k), M(co(a) + "(" + xm(h) + ")^2" + sg(k)) + "."), GX("Forme développée", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, 2 * a * h, a * h * h + k]), "Sommet d'abscisse h ↔ (x − h)²."), TX(P2([a, -2 * a * h, a * (h * h + k)]), "k est hors de la parenthèse : il n'est pas multiplié par a.")] }); },
-() => { const p = nz(-5, 4), q = p + R.int(1, 6), a = pk([2, -1, 3, -2]), cs = [a, -a * (p + q), a * p * q];
-return QX("Une fonction du 2e degré a pour zéros " + M(p) + " et " + M(q) + ", et pour coefficient dominant " + M(a) + ". Donne son expression développée.", EX(cs), M("f(x) = " + co(a) + "(" + xm(p) + ")(" + xm(q) + ") = " + P2(cs)) + ".",
-{ ctx: "zeros-a", guide: [GX("Forme factorisée", (a === -1 ? "-" : a + "*") + "(" + xm(p).replace(/ /g, "") + ")*(" + xm(q).replace(/ /g, "") + ")", M(co(a) + "(" + xm(p) + ")(" + xm(q) + ")") + "."), GX("Forme développée", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([1, -(p + q), p * q]), "N'oublie pas le coefficient " + a + "."), TX(P2([a, a * (p + q), a * p * q]), "Zéro p ↔ facteur (x − p).")] }); },
-],
-2: [
-() => { const h = nz(-3, 3), k = R.int(-4, 4), a = pk([1, -1, 2, -2]), x1 = h + pk([-2, -1, 1, 2]), y1 = a * (x1 - h) ** 2 + k, cs = [a, -2 * a * h, a * h * h + k]; if (Math.abs(y1) > 6) return null;
-return QX("Une parabole a pour sommet " + M("S(" + h + " \\,;\\, " + k + ")") + " et passe par " + M("P(" + x1 + " \\,;\\, " + y1 + ")") + ". Donne l'expression de " + M("f(x)") + ".", EX(cs), M("f(x) = a(" + xm(h) + ")^2" + sg(k)) + " ; avec " + M("P") + " : " + M(y1 + " = a \\cdot " + (x1 - h) ** 2 + sg(k)) + ", " + M("a = " + a) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "sommet-point", fig: PL([{ f: quad(cs) }], [[h, k, "S"], [x1, y1, "P"]]), guide: [GS("Valeur de " + M("a") + " ?", a, M("(" + y1 + " - " + par(k) + ") : " + (x1 - h) ** 2 + " = " + a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([1, -2 * h, h * h + k]), "Il faut calculer a avec le point P."), TX(P2([a, 2 * a * h, a * h * h + k]), "Sommet d'abscisse h ↔ (x − h)².")] }); },
-() => { const p = nz(-4, 2), q = p + R.int(2, 5), a = pk([1, -1, 2, -2]), x1 = pk([p - 1, q + 1, p + 1].filter((x) => x !== q && x !== 0)), y1 = a * (x1 - p) * (x1 - q), cs = [a, -a * (p + q), a * p * q];
-return QX("Une parabole a pour zéros " + M(p) + " et " + M(q) + " et passe par " + M("P(" + x1 + " \\,;\\, " + y1 + ")") + ". Donne l'expression développée de " + M("f(x)") + ".", EX(cs), M("f(x) = a(" + xm(p) + ")(" + xm(q) + ")") + " ; " + M(y1 + " = a \\cdot " + par(x1 - p) + " \\cdot " + par(x1 - q)) + " donne " + M("a = " + a) + " : " + M(P2(cs)) + ".",
-{ ctx: "zeros-point", guide: [GS(M("(" + x1 + sg(-p) + ")(" + x1 + sg(-q) + ")") + " = ?", (x1 - p) * (x1 - q), M((x1 - p) * (x1 - q)) + "."), GS(M("a") + " ?", a, M(y1 + " : " + par((x1 - p) * (x1 - q)) + " = " + a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([1, -(p + q), p * q]), "Calcule a avec le point P."), TX(P2([-a, a * (p + q), -a * p * q]), "Vérifie le signe de a avec P.")] }); },
-() => { const h = nz(-3, 3), k = R.int(-4, 3), a = pk([1, -1]), cs = [a, -2 * a * h, a * h * h + k];
-return QX("Lis le sommet sur le graphique (la parabole a la même ouverture que " + M(a === 1 ? "y = x^2" : "y = -x^2") + ") et donne l'expression développée de " + M("f(x)") + ".", EX(cs), "Sommet " + M("(" + h + " \\,;\\, " + k + ")") + ", " + M("a = " + a) + " : " + M(co(a) + "(" + xm(h) + ")^2" + sg(k) + " = " + P2(cs)) + ".",
-{ ctx: "graph-sommet", fig: PL([{ f: quad(cs) }]), guide: [GP("Sommet lu ? (« x ; y »)", [h, k], M("(" + h + " ; " + k + ")") + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, 2 * a * h, a * h * h + k]), "Sommet d'abscisse h ↔ (x − h)².")] }); },
-],
-3: [
-() => { const a = nz(-2, 2), b = R.int(-4, 4), c = R.int(-4, 4), xs = [-1, 1, 2], cs = [a, b, c], ys = xs.map(quad(cs)); if (ys.some((y) => Math.abs(y) > 8)) return null;
-return QX("Une parabole passe par " + xs.map((x, i) => M("(" + x + " \\,;\\, " + ys[i] + ")")).join(", ") + ". Donne l'expression " + M("f(x) = ax^2 + bx + c") + ".", EX(cs), "Système : " + M("a - b + c = " + ys[0]) + ", " + M("a + b + c = " + ys[1]) + ", " + M("4a + 2b + c = " + ys[2]) + " ; " + M("b = " + b) + ", " + M("a = " + a) + ", " + M("c = " + c) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "trois-points", fig: PL([{ f: quad(cs) }], xs.map((x, i) => [x, ys[i], ""]), { yr: [-8, 8], squash: 0.75 }), guide: [GS(M("b") + " (soustrais les deux premières équations) ?", b, M("2b = " + (ys[1] - ys[0])) + "."), GS(M("a") + " ?", a, M(a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, -b, c]), "Vérifie le signe de b : (a + b + c) − (a − b + c) = 2b.")] }); },
-() => { const p = nz(-4, 1), d = pk([1, 2, 3]), q = p + 2 * d, Mx = pk([2, 4, 6, -2, -4]) * (d === 1 ? 1 : 1), a = -Mx / (d * d), cs = [a, -a * (p + q), a * p * q]; if (!Number.isInteger(a * (p + q)) || !Number.isInteger(a * p * q)) return null;
-return QX("Une parabole a pour zéros " + M(p) + " et " + M(q) + ", et sa valeur " + (Mx > 0 ? "maximale" : "minimale") + " est " + M(Mx) + ". Donne l'expression développée de " + M("f(x)") + ".", EX(cs), "Sommet au milieu des zéros : " + M("x_S = " + (p + q) / 2) + ". " + M("f(x_S) = a \\cdot " + par(d) + " \\cdot " + par(-d) + " = " + Mx) + " donne " + M("a = " + fT(a)) + " : " + M(P2(cs)) + ".",
-{ ctx: "zeros-extremum", guide: [GS("Abscisse du sommet ?", (p + q) / 2, M((p + q) / 2) + "."), GS(M("a") + " (fraction acceptée) ?", a, M(fT(a)) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([-a, a * (p + q), -a * p * q]), Mx > 0 ? "Un maximum : la parabole est tournée vers le bas (a < 0)." : "Un minimum : a > 0.")] }); },
-() => { const h = nz(-3, 3), a = pk([1, -1, 2]), c = R.int(-4, 4), b = -2 * a * h, x1 = pk([1, 2, -1].filter((x) => x !== h && x !== 2 * h)) , cs = [a, b, c], y1 = quad(cs)(x1);
-return QX("Une parabole a pour axe de symétrie la droite " + M("x = " + h) + ", coupe l'axe des " + M("y") + " en " + M(c) + " et passe par " + M("(" + x1 + " \\,;\\, " + y1 + ")") + ". Donne son expression développée.", EX(cs), M("-\\frac{b}{2a} = " + h + " \\Rightarrow b = " + -2 * h + "a") + " ; " + M("c = " + c) + " ; avec le point : " + M("a = " + a) + ", " + M("b = " + b) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "axe-point", guide: [GX(M("b") + " en fonction de " + M("a"), -2 * h + "*a", M("b = " + -2 * h + "a") + "."), GS(M("a") + " ?", a, M(a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, -b, c]), "Axe x = h ↔ −b ÷ (2a) = h.")] }); },
-],
-};
-
-
-const pts3 = (xs, cs) => xs.map((x) => M("(" + x + " \\,;\\, " + fT(quad(cs)(x)) + ")")).join(", ");
-const T3 = {
-1: [
-() => { const a = pk([1, 2, 3, -1, -2]), b = nz(-4, 4), c = nz(-5, 5), cs = [a, b, c], f = quad(cs);
-return QX("Une parabole passe par " + pts3([0, 1, -1], cs) + ". Détermine l'expression développée de " + M("f(x)") + ".", EX(cs), M("c = f(0) = " + c) + " ; " + M("a + b = " + (f(1) - c)) + " et " + M("a - b = " + (f(-1) - c)) + " : " + M("a = " + a) + ", " + M("b = " + b) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "expr-0-1", guide: [GS(M("c = f(0)") + " ?", c, M(c) + "."), GS(M("a + b = f(1) - c") + " ?", a + b, M(a + b) + "."), GS(M("a") + " (moyenne de " + M("a + b") + " et " + M("a - b") + ") ?", a, M(a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, -b, c]), "a + b = f(1) − c et a − b = f(−1) − c : attention au signe de b.")] }); },
-() => { const a = pk([2, 3, -2, -3]), b = nz(-4, 4), c = nz(-5, 5), cs = [a, b, c], f = quad(cs);
-return QN("Une parabole " + M("f(x) = ax^2 + bx + c") + " passe par " + pts3([0, 1, -1], cs) + ". Que vaut " + M("a") + " ?", a, M("c = " + c) + " ; " + M("a + b = " + (a + b)) + ", " + M("a - b = " + (a - b)) + " ; en additionnant : " + M("2a = " + 2 * a) + ", donc " + M("a = " + a) + ".",
-{ ctx: "a-0-1", guide: [GS(M("c") + " ?", c, M(c) + "."), GS(M("2a") + " (somme des deux équations) ?", 2 * a, M(2 * a) + "."), GS(M("a") + " ?", a, M(a) + ".")], traps: [TR(2 * a, "En additionnant, on obtient 2a : divise par 2."), TR(b, "Ça, c'est b.")] }); },
-() => { const a = pk([1, 2, -1]), b = nz(-3, 3), c = nz(-4, 4), cs = [a, b, c], f = quad(cs);
-return QN("Une parabole passe par " + pts3([0, 1, -1], cs) + ". Calcule " + M("f(2)") + ".", f(2), M("f(x) = " + P2(cs)) + " ; " + M("f(2) = " + 4 * a + sg(2 * b) + sg(c) + " = " + f(2)) + ".",
-{ ctx: "f2-0-1", guide: [GX("Expression de " + M("f(x)"), EX(cs), M(P2(cs)) + "."), GS(M("f(2)") + " ?", f(2), M(f(2)) + ".")], traps: [TR(2 * f(1) - f(0), "La fonction n'est pas affine : trouve d'abord a, b et c.")] }); },
-],
-2: [
-() => { const a = pk([1, 2, -1, -2]), b = nz(-4, 4), c = nz(-4, 4), cs = [a, b, c], f = quad(cs);
-return QX("Une parabole passe par " + pts3([0, 1, 2], cs) + ". Détermine l'expression développée de " + M("f(x)") + ".", EX(cs), M("c = " + c) + " ; " + M("a + b = " + (a + b)) + " ; " + M("4a + 2b = " + (4 * a + 2 * b)) + " ; d'où " + M("2a = " + 2 * a) + ", " + M("a = " + a) + ", " + M("b = " + b) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "expr-0-2", guide: [GS(M("c") + " ?", c, M(c) + "."), GS(M("a") + " (soustrais 2 × (a + b) de 4a + 2b) ?", a, M(a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([b, a, c]), "a est le coefficient de x², b celui de x.")] }); },
-() => { const a = pk([1, 2, -1, 3]), b = pk([-4, -3, -2, 2, 3, 4]), c = nz(-4, 4), cs = [a, b, c];
-return QN("Une parabole " + M("f(x) = ax^2 + bx + c") + " passe par " + pts3([0, 1, 2], cs) + ". Que vaut " + M("b") + " ?", b, M("c = " + c) + ", " + M("a + b = " + (a + b)) + ", " + M("4a + 2b = " + (4 * a + 2 * b)) + " : " + M("a = " + a) + ", " + M("b = " + b) + ".",
-{ ctx: "b-0-2", guide: [GS(M("a") + " ?", a, M(a) + "."), GS(M("b") + " ?", b, M(b) + ".")], traps: [TR(a, "Ça, c'est a."), TR(a + b, "a + b = " + (a + b) + " ; il faut séparer a et b.")] }); },
-() => { const v = R.int(15, 25), h0 = R.int(1, 3), cs = [-5, v, h0], f = quad(cs), t = 3;
-return QN("On lance une balle. Sa hauteur (en m) vaut " + M(h0) + " au départ, " + M(f(1)) + " après " + M(1) + " s et " + M(f(2)) + " après " + M(2) + " s (trajectoire parabolique). Quelle est sa hauteur après " + M(t) + " s ?", f(t), M("h(t) = at^2 + bt + c") + " avec " + M("c = " + h0) + ", " + M("a + b = " + (f(1) - h0)) + ", " + M("4a + 2b = " + (f(2) - h0)) + " : " + M("a = -5") + ", " + M("b = " + v) + ". " + M("h(3) = " + f(3)) + " m.",
-{ ctx: "balle", guide: [GS(M("a") + " ?", -5, M(-5) + "."), GS(M("b") + " ?", v, M(v) + "."), GS(M("h(3)") + " ?", f(3), M(f(3)) + " m.")], traps: [TR(2 * f(2) - f(1), "La hauteur n'augmente pas régulièrement : modélise par une parabole."), TR(f(2), "Calcule h(3).")] }); },
-],
-3: [
-() => { const a = pk([1, 2, -1, -2]), b = nz(-3, 3), c = R.int(-4, 4), cs = [a, b, c], f = quad(cs);
-return QX("Une parabole passe par " + pts3([-1, 1, 2], cs) + ". Détermine l'expression développée de " + M("f(x)") + ".", EX(cs), "Système : " + M("a - b + c = " + f(-1)) + ", " + M("a + b + c = " + f(1)) + ", " + M("4a + 2b + c = " + f(2)) + " : " + M("b = " + b) + ", puis " + M("a = " + a) + ", " + M("c = " + c) + " : " + M("f(x) = " + P2(cs)) + ".",
-{ ctx: "expr-sans-0", guide: [GS(M("b") + " (soustrais les deux premières) ?", b, M("2b = " + (f(1) - f(-1))) + "."), GS(M("a") + " ?", a, M(a) + "."), GX("Expression", EX(cs), M(P2(cs)) + ".")], traps: [TX(P2([a, -b, c]), "(a + b + c) − (a − b + c) = 2b.")] }); },
-() => { const a = pk([2, -2, 3, -3]), b = nz(-4, 4), c = R.int(-4, 4), cs = [a, b, c], f = quad(cs);
-return QN("Une parabole " + M("f(x) = ax^2 + bx + c") + " passe par " + pts3([1, 2, 3], cs) + ". Que vaut " + M("a") + " ?", a, M("f(2) - f(1) = 3a + b = " + (f(2) - f(1))) + " ; " + M("f(3) - f(2) = 5a + b = " + (f(3) - f(2))) + " ; donc " + M("2a = " + 2 * a) + ".",
-{ ctx: "a-1-3", guide: [GS(M("3a + b = f(2) - f(1)") + " ?", 3 * a + b, M(3 * a + b) + "."), GS(M("5a + b = f(3) - f(2)") + " ?", 5 * a + b, M(5 * a + b) + "."), GS(M("a") + " ?", a, M(a) + ".")], traps: [TR(2 * a, "On obtient 2a : divise par 2."), TR(f(2) - f(1), "Différences successives : il faut en faire deux.")] }); },
-() => { const a = pk([1, -1, 2]), h = nz(-3, 3), k = R.int(-4, 4), cs = [a, -2 * a * h, a * h * h + k], xs = [h - 1, h + 1, h + 2];
-return QP("Une parabole passe par " + pts3(xs, cs) + ". Quel est son sommet ? Réponds « x ; y ».", [h, k], M("f(" + (h - 1) + ") = f(" + (h + 1) + ")") + " : l'axe de symétrie est " + M("x = " + h) + ". " + M("f(x) = " + P2(cs)) + ", " + M("f(" + h + ") = " + k) + ".",
-{ ctx: "sommet-3pts", guide: [GS("Les deux premiers points ont la même ordonnée : axe " + M("x") + " = ?", h, M(h) + "."), GX("Expression", EX(cs), M(P2(cs)) + "."), GP("Sommet ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([h, quad(cs)(h + 1)], "Le sommet est sur l'axe, mais son ordonnée est f(" + h + ").")] }); },
-],
-};
-
-
-const IN = {
-1: [
-() => { const p = R.int(-3, 0), q = R.int(1, 4);
-return QSet("Pour quelles valeurs de " + M("x") + " les graphes de " + M("f(x) = x^2") + " et " + M("g(x) = " + P2([p + q, -p * q])) + " se coupent-ils ?", [p, q], M("x^2 = " + P2([p + q, -p * q]) + " \\iff " + P2([1, -(p + q), p * q]) + " = 0 \\iff (" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + M("x = " + p) + " ou " + M("x = " + q) + ".",
-{ ctx: "x2-droite", guide: [GX("Ramène à « … = 0 »", P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q]) + " = 0") + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes en factorisant."), TSet([p * p, q * q], "On demande les abscisses x.")] }); },
-() => { const k = pk([-4, -1, 0, 1, 4, 9]), n = k > 0 ? 2 : k === 0 ? 1 : 0, c = R.int(-3, 3);
-return QN("Combien de points d'intersection ont la parabole " + M("y = x^2" + (c ? sg(c) : "")) + " et la droite horizontale " + M("y = " + (k + c)) + " ?", n, M("x^2" + (c ? sg(c) : "") + " = " + (k + c) + " \\iff x^2 = " + k) + " : " + (n === 2 ? "deux solutions." : n === 1 ? "une seule (x = 0)." : "aucune (un carré n'est jamais négatif)."),
-{ ctx: "horizontale", guide: [GS(M("x^2") + " = ?", k, M(k) + "."), GS("Nombre de points ?", n, M(n) + ".")], traps: [TR(n === 2 ? 1 : 2, "x² = k a deux solutions si k > 0, une si k = 0, aucune si k < 0.")] }); },
-() => { const q = R.int(1, 4), p = -R.int(1, 3);
-return QP("Les graphes de " + M("f(x) = x^2") + " et " + M("g(x) = " + P2([p + q, -p * q])) + " se coupent en deux points. Donne les coordonnées de celui d'abscisse positive. Réponds « x ; y ».", [q, q * q], "Abscisses " + M(p) + " et " + M(q) + " ; " + M("f(" + q + ") = " + q * q) + " : " + M("(" + q + " \\,;\\, " + q * q + ")") + ".",
-{ ctx: "point", guide: [GSet("Abscisses des intersections ?", [p, q], M(p) + " et " + M(q) + "."), GP("Point d'abscisse positive ?", [q, q * q], M("(" + q + " ; " + q * q + ")") + ".")], traps: [TP([p, p * p], "On demande le point d'abscisse positive."), TP([q, q], "L'ordonnée est f(" + q + ") = " + q * q + ".")] }); },
-],
-2: [
-() => { const p = nz(-4, 3), q = p + R.int(1, 5), m = nz(-3, 3), c = R.int(-5, 5), B = m - (p + q), k = c - p * q;
-return QSet("Détermine les abscisses des points d'intersection de " + M("f(x) = " + P2([1, B, c])) + " et " + M("g(x) = " + P2([m, k])) + ".", [p, q], M("f(x) = g(x) \\iff " + P2([1, -(p + q), p * q]) + " = 0") + " : " + M("x = " + p) + " ou " + M("x = " + q) + ".",
-{ ctx: "general", guide: [GX(M("f(x) - g(x)"), P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q])) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes."), TSet([p, q, 0], "Il n'y a que deux solutions.")] }); },
-() => { const m = nz(-4, 4), c = R.int(-4, 4), D = R.int(0, 2), dl = D === 0 ? -pk([4, 8, 12]) : D === 1 ? 0 : pk([4, 8, 16, 20]), k = c - (m * m - dl) / 4 * 0; const kk = c + (dl - m * m) / 4 * -1;
-
-const kv = c - (m * m - dl) / 4, n = dl > 0 ? 2 : dl === 0 ? 1 : 0; if (!Number.isInteger(kv)) return null; void k; void kk;
-return QN("Combien de points d'intersection ont la parabole " + M("y = x^2" + (c ? sg(c) : "")) + " et la droite " + M("y = " + P2([m, kv])) + " ?", n, M("x^2 " + (-m < 0 ? "- " + m : "+ " + -m) + "x" + sg(c - kv) + " = 0") + ", " + M("\\Delta = " + dl) + " : " + (n === 2 ? M("2") + " points." : n === 1 ? M("1") + " point (droite tangente)." : M("0") + " point : aucun point commun.") ,
-{ ctx: "delta", guide: [GS(M("\\Delta") + " de " + M("f(x) - g(x) = 0") + " ?", dl, M(dl) + "."), GS("Nombre de points ?", n, M(n) + ".")], traps: [TR(n === 2 ? 0 : 2, "Δ > 0 : 2 ; Δ = 0 : 1 ; Δ < 0 : 0.")] }); },
-() => { const p = nz(-4, 2), q = p + R.int(1, 5), m = nz(-3, 3), c = R.int(-5, 5), B = m - (p + q), k = c - p * q, y = m * q + k;
-return QP("Les graphes de " + M("f(x) = " + P2([1, B, c])) + " et " + M("g(x) = " + P2([m, k])) + " se coupent en deux points. Donne les coordonnées de celui le plus à droite. Réponds « x ; y ».", [q, y], "Abscisses " + M(p) + " et " + M(q) + " ; " + M("g(" + q + ") = " + y) + ".",
-{ ctx: "point-droite", guide: [GSet("Abscisses ?", [p, q], M(p) + " et " + M(q) + "."), GS("Ordonnée (" + M("g(" + q + ")") + ") ?", y, M(y) + "."), GP("Point ?", [q, y], M("(" + q + " ; " + y + ")") + ".")], traps: [TP([p, m * p + k], "Le plus à droite = la plus grande abscisse."), TP([q, q * q + B * q + c + 1], "Calcule l'ordonnée avec f ou g (même valeur).")] }); },
-],
-3: [
-() => { const b = 2 * nz(-4, 4), c = R.int(-3, 6), v = c - b * b / 4;
-return QN("Pour quelle valeur de " + M("k") + " la droite " + M("y = k") + " est-elle tangente à la parabole " + M("f(x) = " + P2([1, b, c])) + " (un seul point commun) ?", v, "La droite horizontale tangente passe par le sommet : " + M("x_S = " + -b / 2) + ", " + M("k = f(" + -b / 2 + ") = " + v) + ".",
-{ ctx: "tangente-h", guide: [GS("Abscisse du sommet ?", -b / 2, M(-b / 2) + "."), GS(M("k") + " ?", v, M(v) + ".")], traps: [TR(c, "Ça, c'est f(0) ; la tangente horizontale passe par le sommet."), TR(-b / 2, "On demande k, l'ordonnée du sommet.")] }); },
-() => { const a = pk([2, 3, -2]), p = nz(-3, 2), q = p + R.int(1, 4), m = nz(-3, 3), k = R.int(-4, 4), D = [a, -a * (p + q), a * p * q], fc = padd(D, [m, k]);
-return QSet("Détermine les abscisses des points d'intersection de " + M("f(x) = " + P2(fc)) + " et " + M("g(x) = " + P2([m, k])) + ".", [p, q], M("f(x) - g(x) = " + P2(D) + " = " + a + "(" + xm(p) + ")(" + xm(q) + ")") + " : " + M(p) + " et " + M(q) + ".",
-{ ctx: "coef-a", guide: [GX(M("f(x) - g(x)"), P2(D), M(P2(D)) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes."), TSet([a * p, a * q], "Divise d'abord par " + a + ".")] }); },
-() => { const p = nz(-4, 2), d = R.int(2, 6), q = p + d, m = nz(-2, 2), c = R.int(-3, 3), B = m - (p + q), k = c - p * q;
-return QN("La parabole " + M("f(x) = " + P2([1, B, c])) + " et la droite " + M("g(x) = " + P2([m, k])) + " se coupent en deux points. Quelle est la distance horizontale entre ces deux points ?", d, "Abscisses " + M(p) + " et " + M(q) + " : distance " + M(q + " - " + par(p) + " = " + d) + ".",
-{ ctx: "distance", guide: [GSet("Abscisses ?", [p, q], M(p) + " et " + M(q) + "."), GS("Distance ?", d, M(d) + ".")], traps: [TR(Math.abs(p + q), "Distance = différence des abscisses."), TR(q, "C'est l'écart entre les deux abscisses.")] }); },
-],
-};
-
-
-const IP = {
-1: [
-() => { const p = R.int(-4, 2), q = p + R.int(1, 4), b2 = R.int(-3, 3), c2 = R.int(-4, 6), b1 = b2 - 2 * (p + q), c1 = c2 + 2 * p * q;
-return QSet("Détermine les abscisses des points d'intersection des paraboles " + M("f(x) = " + P2([1, b1, c1])) + " et " + M("g(x) = " + P2([-1, b2, c2])) + ".", [p, q], M("f(x) = g(x) \\iff " + P2([2, -2 * (p + q), 2 * p * q]) + " = 0 \\iff 2(" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + M("x = " + p) + " ou " + M("x = " + q) + ".",
-{ ctx: "opposees", guide: [GX(M("f(x) - g(x)"), P2([2, -2 * (p + q), 2 * p * q]), M(P2([2, -2 * (p + q), 2 * p * q])) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes."), TSet([2 * p, 2 * q], "Divise par 2.")] }); },
-() => { const p = R.int(-4, 2), q = p + R.int(1, 4), b2 = R.int(-3, 3), c2 = R.int(-4, 6), b1 = b2 - (p + q), c1 = c2 + p * q;
-return QSet("Détermine les abscisses des points d'intersection des paraboles " + M("f(x) = " + P2([2, b1, c1])) + " et " + M("g(x) = " + P2([1, b2, c2])) + ".", [p, q], M("f(x) = g(x) \\iff " + P2([1, -(p + q), p * q]) + " = 0") + " : " + M(p) + " et " + M(q) + ".",
-{ ctx: "coef2", guide: [GX(M("f(x) - g(x)"), P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q])) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes.")] }); },
-() => { const r = R.int(1, 4), a = R.int(1, 6), b = 2 * r * r - a;
-return QSet("Pour quelles valeurs de " + M("x") + " les paraboles " + M("f(x) = x^2" + sg(-a)) + " et " + M("g(x) = -x^2" + sg(b)) + " se coupent-elles ?", [-r, r], M("x^2 - " + a + " = -x^2" + sg(b) + " \\iff 2x^2 = " + 2 * r * r + " \\iff x^2 = " + r * r) + " : " + M("x = -" + r) + " ou " + M("x = " + r) + ".",
-{ ctx: "symetriques", guide: [GS(M("x^2") + " = ?", r * r, M(r * r) + "."), GSet("Solutions ?", [-r, r], M(-r) + " et " + M(r) + ".")], traps: [TSet([r], "x² = " + r * r + " a deux solutions."), TSet([-r * r, r * r], "On cherche x, pas x².")] }); },
-],
-2: [
-() => { const m = nz(-5, 5), n = Math.abs(m) < 2 ? 0 : Math.abs(m) === 2 ? 1 : 2;
-return QN("Combien de points d'intersection l'hyperbole " + M("y = \\frac{1}{x}") + " et la droite " + M("y = -x" + sg(m)) + " ont-elles ?", n, M("\\frac{1}{x} = -x" + sg(m) + " \\iff x^2 " + (m < 0 ? "+ " + -m : "- " + m) + "x + 1 = 0") + ", " + M("\\Delta = " + (m * m - 4)) + " : " + (n === 0 ? M("0") + " point : aucun." : n === 1 ? M("1") + " seul point (droite tangente)." : M("2") + " points."),
-{ ctx: "hyperbole", guide: [GS(M("\\Delta") + " ?", m * m - 4, M(m * m - 4) + "."), GS("Nombre de points ?", n, M(n) + ".")], traps: [TR(n === 2 ? 0 : 2, "Signe de Δ : > 0 → 2, = 0 → 1, < 0 → 0.")] }); },
-() => { const p = nz(-3, 3), b2 = R.int(-3, 3), c2 = R.int(-4, 4), d = nz(-3, 3), b1 = b2 + d, c1 = c2 - d * p;
-return QN("Les paraboles " + M("f(x) = " + P2([1, b1, c1])) + " et " + M("g(x) = " + P2([1, b2, c2])) + " se coupent en un seul point. Quelle est son abscisse ?", p, "Les termes en " + M("x^2") + " s'annulent : " + M(P2([d, -d * p]) + " = 0 \\iff x = " + p) + ".",
-{ ctx: "meme-a", guide: [GX(M("f(x) - g(x)") + " (de degré 1)", P2([d, -d * p]), M(P2([d, -d * p])) + "."), GS(M("x") + " ?", p, M(p) + ".")], traps: [TR(-p, "Résous " + P2([d, -d * p]) + " = 0 : attention au signe."), TR(d * p, "Divise par " + d + ".")] }); },
-() => { let p, q; do { p = nz(-5, 5); q = nz(-5, 5); } while (p === q || p + q === 0); const k = p * q, m = -(p + q);
-return QSet("Pour quelles valeurs de " + M("x") + " les graphes de " + M("f(x) = \\frac{" + -k + "}{x}") + " et " + M("g(x) = " + P2([1, m])) + " se coupent-ils ?", [p, q], M("\\frac{" + -k + "}{x} = " + P2([1, m]) + " \\iff " + P2([1, m, k]) + " = 0") + " : " + M(p) + " et " + M(q) + ".",
-{ ctx: "hyperbole-droite", guide: [GX("Multiplie par " + M("x") + " et ramène à « … = 0 »", P2([1, m, k]), M(P2([1, m, k]) + " = 0") + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes.")] }); },
-],
-3: [
-() => { const a1 = pk([2, 3]), a2 = 1, p = nz(-3, 3), q = p + R.int(1, 4), b2 = R.int(-3, 3), c2 = R.int(-3, 3), D = [a1 - a2, -(a1 - a2) * (p + q), (a1 - a2) * p * q], f1 = padd(D, [a2, b2, c2]);
-return QP("Les paraboles " + M("f(x) = " + P2(f1)) + " et " + M("g(x) = " + P2([a2, b2, c2])) + " se coupent en deux points. Donne les coordonnées de celui le plus à gauche. Réponds « x ; y ».", [p, quad([a2, b2, c2])(p)], M("f(x) - g(x) = " + P2(D)) + " : " + M(p) + " et " + M(q) + " ; " + M("g(" + p + ") = " + quad([a2, b2, c2])(p)) + ".",
-{ ctx: "point-paraboles", guide: [GSet("Abscisses ?", [p, q], M(p) + " et " + M(q) + "."), GP("Point le plus à gauche ?", [p, quad([a2, b2, c2])(p)], M("(" + p + " ; " + quad([a2, b2, c2])(p) + ")") + ".")], traps: [TP([q, quad([a2, b2, c2])(q)], "Le plus à gauche = la plus petite abscisse.")] }); },
-() => { const b = nz(-4, 4), c = R.int(-3, 3), dl = pk([-8, -4, 0, 4, 8, 16]), cc = (b * b - dl) / 8; if (!Number.isInteger(cc)) return null; const n = dl > 0 ? 2 : dl === 0 ? 1 : 0;
-
-const cc2 = (dl - b * b) / 8; if (!Number.isInteger(cc2)) return null;
-return QN("Combien de points d'intersection ont les paraboles " + M("y = x^2" + (c ? sg(c) : "")) + " et " + M("y = " + P2([-1, b, c + cc2])) + " ?", n, M("2x^2 " + (b > 0 ? "- " + b : "+ " + -b) + "x" + sg(-cc2) + " = 0") + ", " + M("\\Delta = " + dl) + " : " + (n === 2 ? "deux points." : n === 1 ? "un point." : "aucun point."),
-{ ctx: "delta-paraboles", guide: [GX("Équation " + M("f(x) - g(x) = 0"), P2([2, -b, -cc2]), M(P2([2, -b, -cc2]) + " = 0") + "."), GS(M("\\Delta") + " ?", dl, M(dl) + "."), GS("Nombre de points ?", n, M(n) + ".")], traps: [TR(n === 2 ? 0 : 2, "Signe de Δ.")] }); },
-() => { const h = nz(-3, 3), k = R.int(-3, 3), d = R.int(1, 3);
-return QSet("Les paraboles " + M("f(x) = " + P2([1, -2 * h, h * h + k])) + " et " + M("g(x) = " + P2([-1, 2 * h, -h * h + k + 2 * d * d])) + " sont symétriques par rapport à une droite horizontale. Résous " + M("f(x) = g(x)") + ".", [h - d, h + d], M("2(" + xm(h) + ")^2 = " + 2 * d * d + " \\iff (" + xm(h) + ")^2 = " + d * d) + " : " + M(h - d) + " et " + M(h + d) + ".",
-{ ctx: "canon-symetrie", guide: [GS(M("(" + xm(h) + ")^2") + " = ?", d * d, M(d * d) + "."), GSet("Solutions ?", [h - d, h + d], M(h - d) + " et " + M(h + d) + ".")], traps: [TSet([-d, d], "Les solutions sont centrées en " + h + ", pas en 0.")] }); },
-],
-};
-
-
-const opLabel = (op) => OPT[op];
-const IQ = {
-1: [
-() => { const op = pk(["<", "<=", ">", ">="]), p = nz(-6, 4), q = p + R.int(1, 7), f = (x) => (x - p) * (x - q), ivs = signSet(f, [p, q], [], op);
-return QS("Résous " + M("(" + xm(p) + ")(" + xm(q) + ") " + opLabel(op) + " 0") + ".", ivs, "Parabole tournée vers le haut, zéros " + M(p) + " et " + M(q) + " : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "produit", guide: [GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + "."), GSS("Solution ?", ivs, M(IT(ivs)) + ".")], traps: [TS(signSet(f, [p, q], [], opp[op]), "a > 0 : négatif entre les zéros, positif à l'extérieur."), TS(signSet(f, [p, q], [], op.length === 2 ? op[0] : op + "="), op.length === 2 ? "≤ ou ≥ : les zéros sont compris." : "Inégalité stricte : zéros exclus.")] }); },
-() => { const op = pk(["<", "<=", ">", ">="]), k = R.int(1, 6), f = (x) => x * x - k * k, ivs = signSet(f, [-k, k], [], op);
-return QS("Résous " + M("x^2 - " + k * k + " " + opLabel(op) + " 0") + ".", ivs, M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "diff-carres", guide: [GSet("Zéros ?", [-k, k], M(-k) + " et " + M(k) + "."), GSS("Solution ?", ivs, M(IT(ivs)) + ".")], traps: [TS(signSet(f, [-k, k], [], opp[op]), "x² − " + k * k + " est négatif entre −" + k + " et " + k + "."), TS(op[0] === "<" ? [[-Infinity, false, k, op === "<="]] : [[k, op === ">=", Infinity, false]], "N'oublie pas la solution négative : x² = " + k * k + " ⇔ x = ±" + k + ".")] }); },
-() => { const op = pk(["<", "<=", ">", ">="]), k = R.int(1, 6), f = (x) => x * x - k * k, ivs = signSet(f, [-k, k], [], op);
-return QS("Résous " + M("x^2 " + opLabel(op) + " " + k * k) + ".", ivs, M("x^2 " + opLabel(op) + " " + k * k + " \\iff x^2 - " + k * k + " " + opLabel(op) + " 0") + " : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "carre-borne", guide: [GSS("Solution ?", ivs, M(IT(ivs)) + ".")], traps: [TS(op[0] === "<" ? [[-Infinity, false, k, op === "<="]] : [[k, op === ">=", Infinity, false]], "x² ≤ 9 ne donne pas x ≤ 3 : (−4)² = 16 > 9. Pense aux nombres négatifs.")] }); },
-],
-2: [
-() => { const op = pk(["<", "<=", ">", ">="]), p = nz(-6, 4), q = p + R.int(1, 7), a = pk([-1, 2, -2, -1]), f = (x) => a * (x - p) * (x - q), ivs = signSet(f, [p, q], [], op);
-return QS("Résous " + M(P2([a, -a * (p + q), a * p * q]) + " " + opLabel(op) + " 0") + ".", ivs, "Zéros " + M(p) + " et " + M(q) + ". " + M("a = " + a) + (a > 0 ? " > 0" : " < 0") + " : le trinôme est " + (a > 0 ? "positif" : "négatif") + " à l'extérieur des zéros : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "coef-a", guide: [GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + "."), GSS("Solution ?", ivs, M(IT(ivs)) + ".")], traps: [TS(signSet((x) => -f(x), [p, q], [], op), "a = " + a + (a < 0 ? " < 0 : la parabole est tournée vers le bas." : " > 0."))] }); },
-() => { const op = pk(["<", "<=", ">", ">="]), b = R.int(-3, 3), c = R.int(Math.ceil((b * b) / 4) + 1, 9), f = (x) => x * x + b * x + c, ivs = signSet(f, [], [], op);
-return QS("Résous " + M(P2([1, b, c]) + " " + opLabel(op) + " 0") + ".", ivs, M("\\Delta = " + (b * b - 4 * c)) + " < 0 et " + M("a > 0") + " : le trinôme est toujours positif. " + (ivs.length ? M("S = \\mathbb{R}") : "Aucune solution") + ".",
-{ ctx: "delta-negatif", guide: [GS(M("\\Delta") + " ?", b * b - 4 * c, M(b * b - 4 * c) + " < 0 : pas de zéro."), GSS("Solution ?", ivs, ivs.length ? "Tous les réels." : "Aucune.")], traps: [TS(signSet(f, [], [], opp[op]), "a > 0 et Δ < 0 : le trinôme est toujours strictement positif.")] }); },
-() => { const p = nz(-5, 5), gt = R.rand() < 0.5, f = (x) => (x - p) ** 2, ivs = gt ? [[-Infinity, false, p, false], [p, false, Infinity, false]] : [];
-return QS("Résous " + M(P2([1, -2 * p, p * p]) + (gt ? " > " : " < ") + "0") + ".", ivs, M(P2([1, -2 * p, p * p]) + " = (" + xm(p) + ")^2") + " : un carré est " + (gt ? "strictement positif sauf en " + M(p) + " : " + M("S = \\mathbb{R} \\setminus \\{" + p + "\\}") : "jamais négatif : aucune solution") + ".",
-{ ctx: "carre-parfait", guide: [GS("Zéro double ?", p, M(p) + "."), GSS("Solution ?", ivs, gt ? M("\\mathbb{R} \\setminus \\{" + p + "\\}") : "Aucune.")], traps: [TS(gt ? [[-Infinity, false, Infinity, false]] : [[p, true, p, true]], gt ? "En x = " + p + ", le carré vaut 0 : pas > 0." : "Un carré n'est jamais strictement négatif.")] }); },
-],
-3: [
-() => { const op = pk(["<", "<=", ">", ">="]), p = nz(-4, 2), q = p + pk([1, 2, 3, 4, 5]), a = pk([-2, 2, -1, 1]), m = nz(-3, 3), k = R.int(-4, 4), D = pmul([1, -p], [1, -q]).map((v) => v * a), fc = padd(D, [m, k]), f = (x) => a * (x - p) * (x - q), ivs = signSet(f, [p, q], [], op);
-return QS("Soit " + M("f(x) = " + P2(fc)) + " et " + M("g(x) = " + P2([m, k])) + ". Résous " + M("f(x) " + opLabel(op) + " g(x)") + ".", ivs, M("f(x) - g(x) = " + P2(D) + " = " + co(a) + "(" + xm(p) + ")(" + xm(q) + ")") + " : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "f-g", guide: [GX(M("f(x) - g(x)"), P2(D), M(P2(D)) + "."), GSet("Zéros ?", [p, q], M(p) + " et " + M(q) + "."), GSS("Solution ?", ivs, M(IT(ivs)) + ".")], traps: [TS(signSet((x) => -f(x), [p, q], [], op), "Regarde le signe de a = " + a + ".")] }); },
-() => { const p = nz(-5, 3), q = p + R.int(3, 8), lg = R.rand() < 0.5, n = q - p - 1 + (lg ? 2 : 0);
-return QN("Combien de nombres entiers vérifient " + M("(" + xm(p) + ")(" + xm(q) + ") " + (lg ? "\\le" : "<") + " 0") + " ?", n, "Solution " + M((lg ? "[" : "]") + p + " \\,;\\, " + q + (lg ? "]" : "[")) + " : " + M(n) + " entiers.",
-{ ctx: "compte-entiers", guide: [GSS("Solution ?", [[p, lg, q, lg]], M((lg ? "[" : "]") + p + " \\,;\\, " + q + (lg ? "]" : "[")) + "."), GS("Nombre d'entiers ?", n, M(n) + ".")], traps: [TR(lg ? n - 2 : n + 2, lg ? "≤ : les zéros sont compris." : "< : les zéros sont exclus."), TR(q - p, "Compte les entiers un par un.")] }); },
-() => { const r1 = R.int(2, 5), r2 = r1 + R.int(2, 6), s = r1 + r2, A = r1 * r2;
-return QS("Un rectangle a un périmètre de " + M(2 * s) + " cm. On note " + M("x") + " sa longueur (en cm). Pour quelles valeurs de " + M("x") + " son aire est-elle d'au moins " + M(A) + " cm² ?", [[r1, true, r2, true]], "Largeur " + M(s + " - x") + " ; aire " + M("x(" + s + " - x) \\ge " + A + " \\iff x^2 - " + s + "x + " + A + " \\le 0 \\iff (x - " + r1 + ")(x - " + r2 + ") \\le 0") + " : " + M("[" + r1 + " \\,;\\, " + r2 + "]") + ".",
-{ ctx: "rectangle", guide: [GX("Aire en fonction de " + M("x"), "x*(" + s + "-x)", M("x(" + s + " - x)") + "."), GSet("Zéros de " + M("x^2 - " + s + "x + " + A) + " ?", [r1, r2], M(r1) + " et " + M(r2) + "."), GSS("Solution ?", [[r1, true, r2, true]], M("[" + r1 + " \\,;\\, " + r2 + "]") + ".")], traps: [TS([[-Infinity, false, r1, true], [r2, true, Infinity, false]], "L'aire est maximale au milieu : elle dépasse " + A + " ENTRE les zéros."), TS([[r1, false, r2, false]], "« Au moins » : ≥, les bornes sont comprises.")] }); },
-],
-};
-
-
-const ANF = " Donne l'ensemble des solutions (intervalles).";
-const linE = (a, b) => (a === 0 ? fT(b) : co(a) + "x" + (b ? sg(b) : ""));
-
-const fracTraps = (f, zeros, poles, op) => [TS(signSet(f, zeros.concat(poles), [], op), "La valeur interdite (dénominateur nul) est toujours exclue : crochet ouvert."), TS(signSet(f, zeros, poles, opp[op]), "Relis le tableau des signes : tu as pris le signe contraire.")];
-const fracGuide = (zeros, poles, ivs, extra) => (extra || []).concat([GSet("Zéro(s) du numérateur ?", zeros, zeros.map(fT).join(" et ") + "."), GSet("Valeur(s) interdite(s) (dénominateur nul) ?", poles, poles.map(fT).join(" et ") + " : exclue(s) de toute façon."), GSS("Tableau des signes. Ensemble des solutions ?", ivs, M("S = " + IT(ivs)) + ".")]);
-const IFQ = {
-1: [
-() => { const a = nz(-5, 5), b = nz(-5, 5), op = pk(["<", "<=", ">", ">="]); if (a === b) return null; const f = (x) => (x - a) / (x - b), ivs = signSet(f, [a], [b], op);
-return QS("Résous " + M("\\frac{" + xm(a) + "}{" + xm(b) + "} " + OPT[op] + " 0") + "." + ANF, ivs, "Numérateur nul en " + M(a) + ", dénominateur nul en " + M(b) + " (valeur interdite, exclue). Tableau des signes : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "simple", guide: fracGuide([a], [b], ivs), traps: fracTraps(f, [a], [b], op) }); },
-() => { const k = nz(-6, 6), b = nz(-5, 5), op = pk(["<", "<=", ">", ">="]), f = (x) => k / (x - b), ivs = signSet(f, [], [b], op);
-return QS("Résous " + M("\\frac{" + k + "}{" + xm(b) + "} " + OPT[op] + " 0") + "." + ANF, ivs, "Le numérateur " + M(k) + " est " + (k > 0 ? "positif" : "négatif") + " et jamais nul : le quotient a le signe " + (k > 0 ? "du" : "contraire du") + " dénominateur, qui change en " + M(b) + " (exclu). " + M("S = " + IT(ivs)) + ".",
-{ ctx: "numerateur-constant", guide: [GS("Valeur interdite ?", b, M(b) + "."), GSS("Le numérateur " + M(k) + " ne change jamais de signe. Ensemble des solutions ?", ivs, M("S = " + IT(ivs)) + ".")],
-traps: [TS(signSet(f, [b], [], op.length === 2 ? op : op + "="), "La valeur interdite " + b + " est exclue."), TS(signSet(f, [], [b], opp[op]), k < 0 ? "Le numérateur est négatif : le quotient a le signe contraire du dénominateur." : "Relis le signe du dénominateur de part et d'autre de " + b + ".")] }); },
-() => { const z = nz(-4, 4), p = nz(-4, 4), k1 = pk([-1, 1]) * R.int(1, 3), k2 = pk([-1, 1]) * R.int(1, 3), op = pk(["<", "<=", ">", ">="]); if (z === p || (k1 > 0 && k2 > 0)) return null;
-const f = (x) => (k1 * (x - z)) / (k2 * (x - p)), ivs = signSet(f, [z], [p], op);
-return QS("Résous " + M("\\frac{" + linE(k1, -k1 * z) + "}{" + linE(k2, -k2 * p) + "} " + OPT[op] + " 0") + "." + ANF, ivs, "Numérateur nul en " + M(z) + ", dénominateur nul en " + M(p) + " (exclu). Attention : un coefficient de " + M("x") + " est négatif, ce qui inverse le signe de ce facteur. " + M("S = " + IT(ivs)) + ".",
-{ ctx: "coef-negatif", guide: fracGuide([z], [p], ivs), traps: [TS(signSet((x) => (x - z) / (x - p), [z], [p], op), "Un coefficient de x négatif inverse le signe de sa ligne dans le tableau."), ...fracTraps(f, [z], [p], op)] }); },
-],
-2: [
-() => { const b = nz(-4, 4), pp = pk([2, 3, -1]), k = pk([1, 2, -1].filter((v) => v !== pp)), z = nz(-5, 5); if (z === b) return null;
-
-const A = pp - k, q = -A * z - k * b, op = pk(["<", "<=", ">", ">="]), f = (x) => (A * (x - z)) / (x - b), ivs = signSet(f, [z], [b], op);
-const wrongLin = signSet((x) => A * (x - z), [z], [], op);
-return QS("Résous " + M("\\frac{" + linE(pp, q) + "}{" + xm(b) + "} " + OPT[op] + " " + k) + "." + ANF, ivs, "On ne multiplie pas par " + M(xm(b)) + " (signe inconnu) : on soustrait " + M(k) + " et on met au même dénominateur, " + M("\\frac{" + linE(A, -A * z) + "}{" + xm(b) + "} " + OPT[op] + " 0") + ". Tableau des signes : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "comparer-k", guide: [GX("On soustrait " + M(k) + " : " + M("\\frac{" + linE(pp, q) + "}{" + xm(b) + "} - " + par(k) + " = \\frac{?}{" + xm(b) + "}") + ". Numérateur ?", linE(A, -A * z).replace(/\s/g, ""), M(linE(pp, q) + " - " + par(k) + "(" + xm(b) + ") = " + linE(A, -A * z)) + "."), ...fracGuide([z], [b], ivs)],
-traps: [TS(wrongLin, "On ne peut pas multiplier par x − " + b + " sans connaître son signe : la valeur interdite disparaîtrait."), ...fracTraps(f, [z], [b], op)] }); },
-() => { const a = nz(-5, 4), c = a + R.int(1, 5), b = nz(-5, 5), op = pk(["<", "<=", ">", ">="]); if (b === a || b === c) return null; const f = (x) => ((x - a) * (x - c)) / (x - b), ivs = signSet(f, [a, c], [b], op);
-return QS("Résous " + M("\\frac{(" + xm(a) + ")(" + xm(c) + ")}{" + xm(b) + "} " + OPT[op] + " 0") + "." + ANF, ivs, "Zéros du numérateur : " + M(a) + " et " + M(c) + " ; valeur interdite : " + M(b) + ". Tableau des signes à trois lignes : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "trois-facteurs", guide: fracGuide([a, c], [b], ivs), traps: fracTraps(f, [a, c], [b], op) }); },
-() => { const m = R.int(1, 5), b = nz(-6, 6), op = pk(["<", "<=", ">", ">="]); if (Math.abs(b) === m) return null; const f = (x) => (x * x - m * m) / (x - b), ivs = signSet(f, [-m, m], [b], op);
-return QS("Résous " + M("\\frac{x^2 - " + m * m + "}{" + xm(b) + "} " + OPT[op] + " 0") + "." + ANF, ivs, M("x^2 - " + m * m + " = (x - " + m + ")(x + " + m + ")") + " : zéros " + M(-m) + " et " + M(m) + ", valeur interdite " + M(b) + ". " + M("S = " + IT(ivs)) + ".",
-{ ctx: "diff-carres", guide: fracGuide([-m, m], [b], ivs, [GSet("On factorise " + M("x^2 - " + m * m) + ". Ses zéros ?", [-m, m], M("\\pm " + m) + ".")]).filter((g, i) => i !== 1), traps: [TS(signSet(f, [m], [b], op), "x² − " + m * m + " s'annule aussi en −" + m + "."), ...fracTraps(f, [-m, m], [b], op)] }); },
-],
-3: [
-() => { const b = nz(-4, 4), c = nz(-4, 4), op = pk(["<", "<=", ">", ">="]); if (b === c) return null; const f = (x) => (b - c) / ((x - b) * (x - c)), ivs = signSet(f, [], [b, c], op);
-return QS("Résous " + M("\\frac{1}{" + xm(b) + "} " + OPT[op] + " \\frac{1}{" + xm(c) + "}") + "." + ANF, ivs, "On ramène à 0 : " + M("\\frac{1}{" + xm(b) + "} - \\frac{1}{" + xm(c) + "} = \\frac{" + (b - c) + "}{(" + xm(b) + ")(" + xm(c) + ")}") + ". Le numérateur " + M(b - c) + " ne change pas de signe : tout dépend du dénominateur. " + M("S = " + IT(ivs)) + ".",
-{ ctx: "deux-fractions", guide: [GS("On soustrait et on met au même dénominateur " + M("(" + xm(b) + ")(" + xm(c) + ")") + ". Numérateur (un nombre) ?", b - c, M("(" + xm(c) + ") - (" + xm(b) + ") = " + (b - c)) + "."), GSet("Valeurs interdites ?", [b, c], M(b) + " et " + M(c) + "."), GSS("Ensemble des solutions ?", ivs, M("S = " + IT(ivs)) + ".")],
-traps: [TS(signSet((x) => (x - c) - (x - b) > 0 ? 1 : -1, [], [], op), "On ne « croise » pas les dénominateurs sans connaître leur signe."), TS(signSet(f, [], [b, c], opp[op]), "Relis le signe : numérateur " + (b - c) + ".")] }); },
-() => { const m = R.int(1, 4), op = pk(["<", "<=", ">", ">="]), f = (x) => (x * x - m * m) / x, ivs = signSet(f, [-m, m], [0], op);
-return QS("Résous " + M("x " + OPT[op] + " \\frac{" + m * m + "}{x}") + "." + ANF, ivs, "On ne multiplie pas par " + M("x") + " (signe inconnu) : " + M("x - \\frac{" + m * m + "}{x} = \\frac{x^2 - " + m * m + "}{x}") + ", zéros " + M("\\pm " + m) + ", valeur interdite " + M(0) + ". " + M("S = " + IT(ivs)) + ".",
-{ ctx: "x-et-1sur-x", guide: [GX("On ramène à 0 : " + M("x - \\frac{" + m * m + "}{x} = \\frac{?}{x}") + ". Numérateur ?", "x^2-" + m * m, M("x^2 - " + m * m) + "."), ...fracGuide([-m, m], [0], ivs)],
-traps: [TS(signSet((x) => x * x - m * m, [-m, m], [], op), "Multiplier par x change le sens quand x < 0 : on perd des solutions (ou on en ajoute)."), ...fracTraps(f, [-m, m], [0], op)] }); },
-() => { const F = pk([120, 150, 200, 240, 300]), v = pk([2, 3, 4, 5]), s = v + pk([1, 2, 3]), t = F / (s - v), n = Number.isInteger(t) ? t : Math.ceil(t), c = pk([["t-shirts imprimés", "la machine d'impression", "par t-shirt"], ["gâteaux", "le four", "par gâteau"], ["badges", "la presse", "par badge"]]);
-return QN("Pour fabriquer des " + c[0] + ", une association loue " + c[1] + " " + M(F) + " CHF, puis chaque pièce coûte " + M(v) + " CHF de matériel. Le coût moyen par pièce est " + M("\\frac{" + F + " + " + v + "n}{n}") + ". À partir de combien de pièces ce coût moyen est-il d'au plus " + M(s) + " CHF ?", n,
-M("\\frac{" + F + " + " + v + "n}{n} \\le " + s) + " ; comme " + M("n > 0") + ", on peut multiplier par " + M("n") + " sans changer le sens : " + M(F + " + " + v + "n \\le " + s + "n") + ", " + M((s - v) + "n \\ge " + F) + ", " + M("n \\ge " + (Number.isInteger(t) ? t : String(+t.toFixed(2)).replace(".", "{,}"))) + " : à partir de " + M(n) + " pièces.",
-{ ctx: "cout-moyen", guide: [GS("Ici " + M("n > 0") + " : on multiplie par " + M("n") + ", on regroupe. " + M((s - v) + "n \\ge") + " ?", F, M(F) + "."), GS("Plus petit nombre entier " + M("n") + " ?", n, M(n) + ".")],
-traps: [TR(Math.floor(t) === t ? t - 1 : Math.floor(t), "Avec moins de pièces, les frais fixes pèsent trop : arrondis vers le haut."), TR(F / s, "Il faut retirer le coût du matériel : " + (s - v) + "n ≥ " + F + ".")] }); },
-],
-};
-
-const PROBS = {
-ineqfrac: [() => P("On étudie le quotient q(x) = (x − 2)/(x + 3).", [["a) Valeur interdite", -3], ["b) Zéro de q", 2], ["c) Nombre d'entiers x de −10 à 10 tels que q(x) < 0", 4]], ["Le dénominateur s'annule en −3.", "q(x) < 0 entre −3 et 2 (exclus)."], "a) −3 ; b) 2 ; c) " + M("S = \\,]-3 \\,;\\, 2[") + " : les entiers −2, −1, 0, 1, soit 4.")],
-f2expr: [() => P("Une parabole a pour sommet S(1 ; −4) et passe par (3 ; 0).", [["a) Coefficient a", 1], ["b) f(0)", -3], ["c) L'autre zéro", -1]], ["f(x) = a(x − 1)² − 4.", "Les zéros sont symétriques par rapport à x = 1."], "a) " + M("0 = 4a - 4") + ", a = 1 ; b) " + M("f(0) = 1 - 4 = -3") + " ; c) −1.")],
-f2trois: [() => P("Une parabole passe par (0 ; 3), (1 ; 0) et (−1 ; 8).", [["a) c", 3], ["b) a", 1], ["c) b", -4]], ["c = f(0).", "a + b = −3 et a − b = 5."], "a) 3 ; b) " + M("2a = 2") + " ; c) " + M("b = -4") + " : " + M("f(x) = x^2 - 4x + 3") + ".")],
-inter: [() => P("f(x) = x² − 2x − 1 et g(x) = x + 3.", [["a) Plus petite abscisse d'intersection", -1], ["b) Plus grande abscisse d'intersection", 4], ["c) Ordonnée du point le plus à droite", 7]], ["x² − 3x − 4 = 0.", "(x − 4)(x + 1) = 0."], "a) −1 ; b) 4 ; c) " + M("g(4) = 7") + ".")],
-interpar: [() => P("f(x) = x² − 4 et g(x) = −x² + 2x.", [["a) Plus petite abscisse d'intersection", -1], ["b) Plus grande abscisse d'intersection", 2], ["c) Ordonnée du point d'abscisse 2", 0]], ["2x² − 2x − 4 = 0.", "x² − x − 2 = (x − 2)(x + 1)."], "a) −1 ; b) 2 ; c) " + M("f(2) = 0") + ".")],
-ineq2: [() => P("On résout x² − 2x − 8 ≤ 0.", [["a) Plus petit zéro", -2], ["b) Plus grand zéro", 4], ["c) Nombre d'entiers solutions", 7]], ["(x − 4)(x + 2).", "Solution [−2 ; 4]."], "a) −2 ; b) 4 ; c) de −2 à 4 : 7 entiers.")],
-};
-
-
-IQ[2].push(() => { const op = pk(["<", "<=", ">", ">="]), k = R.int(2, 9), f = (x) => x * x - k * k, ivs = signSet(f, [-k, k], [], op), w = R.pick(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]),
-faux = op[0] === "<" ? [[-Infinity, false, k, op === "<="]] : [[k, op === ">=", Infinity, false]];
-return QS(w + " résout " + M("x^2 " + opLabel(op) + " " + k * k) + " : « je prends la racine : " + M("x " + opLabel(op) + " " + k) + " ». Trouve l'erreur, puis donne l'ensemble des solutions.", ivs,
-"Erreur : " + w + " oublie les nombres négatifs ; par exemple " + M("(-" + (k + 1) + ")^2 = " + (k + 1) * (k + 1)) + (op[0] === "<" ? " ne vérifie pas l'inéquation, alors que " + M("-" + (k + 1) + " " + opLabel(op) + " " + k) + "." : " vérifie l'inéquation.") + " " + M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + ", zéros " + M(-k) + " et " + M(k) + " : " + M("S = " + IT(ivs)) + ".",
-{ ctx: "erreur", guide: [GSet("Zéros de " + M("x^2 - " + k * k) + " ?", [-k, k], M(-k) + " et " + M(k) + "."), GSS("Solution ? (parabole tournée vers le haut)", ivs, M(IT(ivs)) + ".")],
-traps: [TS(faux, "C'est la réponse de " + w + " : " + M("\\sqrt{x^2} = |x|") + ", il y a aussi des solutions négatives" + (op[0] === "<" ? " et une borne à gauche." : "."))] }); });
-
-
-const DD = (grille) => { for (let t = 0; t < 60; t++) { const x0 = R.int(-4, 4), y0 = R.int(grille ? -4 : -6, grille ? 4 : 6), m1 = grille ? pk([-2, -1, 1, 2]) : nz(-4, 4), m2 = grille ? pk([-2, -1, 1, 2]) : nz(-4, 4), h1 = y0 - m1 * x0, h2 = y0 - m2 * x0;
-if (m1 === m2 || x0 === 0 || Math.abs(x0) === Math.abs(y0) || !h1 || !h2 || h1 === h2 || (grille && (Math.abs(h1) > 6 || Math.abs(h2) > 6))) continue; return { x0, y0, m1, m2, h1, h2 }; } return null; };
-const verif = (m, h, x0, y0) => M(m + " \\cdot " + par(x0) + sg(h) + " = " + y0);
-IN[1].push(() => { const d = DD(false); if (!d) return null; const { x0, y0, m1, m2, h1, h2 } = d;
-return QP("Les droites " + M("d : y = " + P2([m1, h1])) + " et " + M("e : y = " + P2([m2, h2])) + " se coupent en un point. Calcule ses coordonnées. Réponds « x ; y ».", [x0, y0],
-"On égalise : " + M(P2([m1, h1]) + " = " + P2([m2, h2]) + " \\iff " + P2([m1 - m2, 0]) + " = " + (h2 - h1) + " \\iff x = " + x0) + ", puis " + M("y = " + y0) + " (" + verif(m1, h1, x0, y0) + ") : le point " + M("(" + x0 + " \\,;\\, " + y0 + ")") + ".",
-{ ctx: "deux-droites", guide: [GS("On égalise les deux expressions de " + M("y") + " : " + M(P2([m1, h1]) + " = " + P2([m2, h2])) + ". " + M("x") + " = ?", x0, M(P2([m1 - m2, 0]) + " = " + (h2 - h1)) + ", donc " + M("x = " + x0) + "."), GS(M("y") + " = ? (remplace " + M("x") + " dans " + M("d") + ")", y0, verif(m1, h1, x0, y0) + "."), GP("Point d'intersection ?", [x0, y0], M("(" + x0 + " ; " + y0 + ")") + ".")],
-traps: [TP([y0, x0], "On donne d'abord l'abscisse x, puis l'ordonnée y."), TP([-x0, -m1 * x0 + h1], "En regroupant les x, attention au signe : " + M(P2([m1 - m2, 0]) + " = " + (h2 - h1)) + ".")] }); });
-IN[1].push(() => { const d = DD(true); if (!d) return null; const { x0, y0, m1, m2, h1, h2 } = d;
-return QP("On a tracé les droites " + M("d : y = " + P2([m1, h1])) + " et " + M("e : y = " + P2([m2, h2])) + ". Lis les coordonnées de leur point d'intersection sur le graphique, puis vérifie-les dans les deux équations. Réponds « x ; y ».", [x0, y0],
-"Les droites se croisent sur le nœud " + M("(" + x0 + " \\,;\\, " + y0 + ")") + " du quadrillage. Vérification : " + verif(m1, h1, x0, y0) + " et " + verif(m2, h2, x0, y0) + ".",
-{ ctx: "deux-droites-graphe", fig: PL([{ f: (x) => m1 * x + h1 }, { f: (x) => m2 * x + h2 }]), guide: [GS("Abscisse du point où les deux droites se croisent ?", x0, M(x0) + "."), GS("Contrôle avec " + M("d") + " : pour " + M("x = " + x0) + ", " + M("y") + " = ?", y0, verif(m1, h1, x0, y0) + " : la lecture est juste."), GP("Point d'intersection ?", [x0, y0], M("(" + x0 + " ; " + y0 + ")") + ".")],
-traps: [TP([y0, x0], "On donne d'abord l'abscisse x (horizontale), puis l'ordonnée y."), TP([0, h1], "Ça, c'est l'ordonnée à l'origine de d ; on cherche le point commun aux deux droites.")] }); });
-const ALL = { f2expr: FE, f2trois: T3, inter: IN, interpar: IP, ineq2: IQ, ineqfrac: IFQ };
-for (const [id, lv] of Object.entries(ALL)) {
-GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
-if (typeof VAR !== "undefined") VAR[id] = {};
-if (typeof PROB !== "undefined") delete PROB[id];
-PROB_EXTRA[id] = PROBS[id];
-}
-Object.assign(HINTS_EXTRA, {
-f2expr: "Zéros connus : f(x) = a(x − x₁)(x − x₂). Sommet connu : f(x) = a(x − h)² + k. Un point de plus donne a.",
-f2trois: "f(x) = ax² + bx + c ; chaque point donne une équation. Le point d'abscisse 0 donne c ; f(1) et f(−1) donnent a + b et a − b.",
-inter: "Résous f(x) = g(x) : ramène tout d'un côté (… = 0). Les solutions sont les abscisses ; l'ordonnée se calcule avec f ou g.",
-interpar: "Égale les deux expressions et ramène à « … = 0 ». Si les x² s'annulent, l'équation est du 1er degré. Δ donne le nombre de points.",
-ineq2: "Cherche les zéros, puis le signe : a > 0 → négatif entre les zéros, positif à l'extérieur (l'inverse si a < 0). ≤, ≥ : zéros compris.",
-ineqfrac: "Ramène tout à « … ≷ 0 » sans multiplier par le dénominateur. Zéros du numérateur, valeurs interdites (toujours exclues), puis tableau des signes.",
-});
-if (typeof COMPS !== "undefined") Object.assign(COMPS, {
-f2expr: ["Zéros et ordonnée, sommet et a", "Sommet et point, zéros et point, lecture", "Trois points, extremum, axe de symétrie"],
-f2trois: ["Points d'abscisses 0, 1, −1", "Points 0, 1, 2 ; balle", "Sans abscisse 0, différences, sommet"],
-inter: ["Deux droites, x² et une droite, point", "Cas général, Δ, coordonnées", "Tangente, coefficient a, distance"],
-interpar: ["Deux paraboles", "Hyperbole, même a", "Point, Δ, symétrie"],
-ineq2: ["Produit, différence de carrés, x² ≤ k", "Coefficient a, Δ < 0, carré parfait", "f(x) ≤ g(x), entiers, rectangle"],
-ineqfrac: ["Quotient simple, numérateur constant, coefficients négatifs", "Comparer à un nombre, trois facteurs, différence de carrés", "Deux fractions, x et 1/x, coût moyen"],
+if(typeof COMPS!=="undefined")Object.assign(COMPS,{
+fimg:["Image, préimage, lecture, ordonnée à l'origine","Racine, deux préimages, lecture, zéros","Trinôme, f(f(x)), paramètre, axes"],
+lectgraph:["Zéros, ordonnée à l'origine","Extremums, nombre de solutions","Signe, variations, f(x) = g(x)"],
+racinv:["Images et préimages","Équations avec racine, intersections","Parasites, paramètre"],
+modaff:["Coût total, prix unitaire, budget","Seuil, égalité d'offres, expression","Bougie, bénéfice, réservoir"],
+transf:["Sommet, expression, décalage","Point, sommet composé, valeur absolue","Étirement, calcul de g, forme canonique"],
+absval:["Calculer, distance, équation simple","Isoler, deux cas, aucune solution","Milieu, vérification, inéquation"],
+morceaux:["Image, lecture, tarif","Équation, |x − a| par morceaux, tarif inverse","Continuité, deux morceaux affines, f(f(x))"],
 });
 })();
 

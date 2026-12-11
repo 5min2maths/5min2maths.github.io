@@ -3,55 +3,41 @@
 
 
 
+const RX=(()=>{
+const r6=(v)=>Math.round(v*1e6)/ 1e6;
+const N=(v)=>{let[i,f]=String(r6(v)).split(".");if(i.replace("-","").length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return i+(f?"{,}"+f:"");};
+const A=(v,k)=>N(+(+v).toFixed(k));
+const u=(s)=>("\\ \\text{"+s.replace(/\^([23])/,"}^$1\\text{")+"}").replace(/\\text\{\}$/,"");
+const Q=(v,s)=>M(N(v)+u(s));
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const g2=(a,b)=>(b?g2(b,a%b):Math.abs(a));
 
-
-
-
-(function () {
-if (typeof VARX === "undefined" || typeof TRX === "undefined") return;
-const { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX } = TRX;
-const pk = (a) => a[Math.floor(R.rand() * a.length)];
-const ri = (a, b) => R.int(a, b), nz = (a, b) => R.nz(a, b);
-const TR = (v, m) => ({ v, m }), TSt = (s, m) => ({ s, m }), TP = (vals, m) => ({ spec: { kind: "pair", values: vals.map(r6) }, m });
-const g2 = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
-const par = (v) => (v < 0 ? "(" + fT(v) + ")" : fT(v));
-const sg = (v) => (v < 0 ? " - " + fT(-v) : " + " + fT(v));
-
-const P2 = (cs, x = "x") => { let o = ""; const d = cs.length - 1; cs.forEach((c, i) => { c = r6(c); if (!c) return; const p = d - i, a = Math.abs(c), k = p === 0 ? fT(a) : a === 1 ? "" : fT(a), t = k + (p === 0 ? "" : p === 1 ? x : x + "^{" + p + "}"); o += o === "" ? (c < 0 ? "-" : "") + t : (c < 0 ? " - " : " + ") + t; }); return o || "0"; };
-const pv = (cs, x) => cs.reduce((a, c) => a * x + c, 0);
-const xm = (p, x = "x") => (p === 0 ? x : p > 0 ? x + " - " + fT(p) : x + " + " + fT(-p));
-const lim = (to) => "\\lim_{x \\to " + to + "}";
-const cases = (rows) => "f(x) = \\begin{cases} " + rows.map(([e, c]) => e + " & \\text{si } " + c).join(" \\\\ ") + " \\end{cases}";
-const choose = (q, opts, sol, o) => { const k = opts.findIndex((x) => x[1]) + 1;
-const x = QN(q + opts.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
-{ ctx: o.ctx, guide: (o.guide || []).concat([GR("Numéro de la bonne proposition ?", k, k + ") " + opts[k - 1][0] + ".")]), traps: opts.map((x, i) => (x[1] ? null : TR(i + 1, x[2]))).filter(Boolean) });
-return Object.assign(x, { choix: opts.length, shownOk: true }); };
-const L14 = {}, T14 = {}, C14L = {};
-const prof14 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 14); };
-
-const horsMA1 = (id, q) => { const p = (typeof Engine !== "undefined" && Engine.curProf) || (typeof state !== "undefined" && state && state.profile); if (!p || p.niv === "R" || typeof HORS_MA1 === "undefined" || !HORS_MA1[id]) return false;
-const t = String(q.ctx || "") + " " + String(q.q || ""); return HORS_MA1[id].some((r) => r.test(t)); };
-
-const C14 = (f) => () => { const q = f(); return q ? Object.assign({}, q, { co: [14] }) : q; };
-const add = (id, lv, fns) => { (L14[id] = L14[id] || {})[lv] = C14(() => { for (let t = 0; t < 20; t++) { let q = null; try { q = pk(fns)(); } catch (e) { q = null; } if (q && !horsMA1(id, q)) return q; } return GEN[id](lv); }); };
-const pool = (id, lv) => [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
-
-const old = (id, lv, ctxs) => () => { const fs = pool(id, lv), hit = (c) => ctxs.some((x) => (x.endsWith("*") ? String(c || "").startsWith(x.slice(0, -1)) : x === c));
-for (let t = 0; t < 80; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && hit(q.ctx)) return q; } return null; };
-
-
-
-
-const __reg = (__ks, __ts) => {
-
-globalThis.NO14 = (id, lv) => (L14[id] && L14[id][lv] ? L14[id][lv]() : null);
-globalThis.PRET14 = (globalThis.PRET14 || []).concat(__ks);
-for (const id of __ks) for (const lv of [1, 2, 3]) { const f = () => NO14(id, lv); f.co = [14]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
-
-const getter = (O, id, v14) => { if (!O) return; const d0 = Object.getOwnPropertyDescriptor(O, id), prev = () => (d0 ? (d0.get ? d0.get.call(O) : d0.value) : undefined);
-Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof14() ? v14 : prev()), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
-for (const id of __ts) { if (typeof TECH !== "undefined") getter(TECH, id, T14[id]); if (typeof COMPS !== "undefined" && C14L[id]) getter(COMPS, id, C14L[id]); }
+const FR=(v)=>{
+if(Math.abs(v-Math.round(v))<1e-9)return N(Math.round(v));
+for(let d=2;d<=12;d++){const n=Math.round(v*d);if(Math.abs(n/ d-v)<1e-9){const g=g2(n,d);return(n<0?"-":"")+"\\frac{"+Math.abs(n)/ g+"}{"+d/ g+"}";}}
+return N(v);
 };
-globalThis.C34C14 = { r6, fT, fS, QN, QX, QSet, QP, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TSt, TP, g2, par, sg, P2, pv, xm, lim, cases, choose, L14, T14, C14L, prof14, horsMA1, C14, add, pool, old, __reg };
+
+const lin=(a,b,x="x")=>{
+const c=Math.abs(a-1)<1e-9?x:Math.abs(a+1)<1e-9?"-"+x:FR(a)+x;
+if(Math.abs(a)<1e-9)return FR(b);
+return c+(Math.abs(b)<1e-9?"":b<0?" - "+FR(-b):" + "+FR(b));
+};
+const cx=(a,x="x")=>(Math.abs(a-1)<1e-9?x:Math.abs(a+1)<1e-9?"-"+x:FR(a)+x);
+const sg=(v)=>(v<0?" - "+FR(-v):" + "+FR(v));
+const par=(v)=>(v<0?"("+FR(v)+")":FR(v));
+const pd=(t)=>colonBreak(String(t).split(/(\\\(.*?\\\))/).map((seg,i)=>(i%2?seg:seg.replace(/\{,\}/g,",").replace(/\\text\{'\}/g,"'"))).join(""));
+const X=(o)=>Object.assign({pts:Math.max(1,o.parts.reduce((s,p)=>s+p.pts,0)),chk:[]},o,{q:pd(o.q),sol:pd(o.sol),parts:o.parts.map((p)=>({label:pd(p.label),pts:p.pts}))});
+const ul=(rows)=>"<ol type=\"a\" class=\"mock-parts\">"+rows.map((r)=>"<li>"+r+"</li>").join("")+"</ol>";
+const who=()=>pk(["Lina","Noé","Inès","Yanis","Mia","Sam","Elsa","Luca"]);
+const shuffle=(a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const tab=(head,rows)=>"<table class=\"mtab\"><tr>"+head.map((h)=>"<th>"+h+"</th>").join("")+"</tr>"+rows.map((r)=>"<tr>"+r.map((c)=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</table>";
+
+const VF=(id,lv,L,n=4)=>{const S=shuffle(L).slice(0,n);
+return X({id,lv,titre:"Vrai ou faux ? Justifie",q:"Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie (calcul, exemple ou contre-exemple).",
+parts:S.map((s)=>({label:s[0],pts:1})),sol:ul(S.map((s)=>"<b>"+(s[1]?"Vrai":"Faux")+"</b>. "+s[2]))});};
+const D=Math.PI/ 180;
+return{r6,N,A,u,Q,pk,g2,FR,lin,cx,sg,par,pd,X,ul,who,shuffle,tab,VF,D};
 })();
+
 

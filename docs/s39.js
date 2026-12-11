@@ -6,539 +6,446 @@
 
 
 
-(function () {
-if (typeof NOTIONS === "undefined" || typeof GEN === "undefined") return;
-
-const pk = (a) => a[Math.floor(R.rand() * a.length)];
-const ri = R.int;
-const sh = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const g2 = (a, b) => (b ? g2(b, a % b) : Math.abs(a));
-const lcm = (a, b) => (a * b) / g2(a, b);
-const isP = (n) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
-const smallestFactor = (n) => { for (let i = 2; i * i <= n; i++) if (n % i === 0) return i; return n; };
-const nums = (s) => (s.length ? s.join(" ; ") : "aucune");
-
-const liste = (items) => items.map((t, i) => "<br>(" + (i + 1) + ") " + t).join("");
-const IMPL = "\\Rightarrow";
-
-const keepT = (spec, traps) => { const seen = new Set(); return (traps || []).filter((tr) => {
-if (!tr) return false;
-if (tr.e) { if (spec.kind !== "expr") return false; try { if (Expr.equivalent(Expr.parse(tr.e), Expr.parse(spec.expr))) return false; } catch (e) { return false; } if (seen.has(tr.e)) return false; seen.add(tr.e); return true; }
-if (tr.s) { if (spec.kind !== "set" || !tr.s.every(isFinite)) return false; const k = tr.s.slice().sort((a, b) => a - b).join(";"); if (seen.has(k) || k === spec.values.join(";")) return false; seen.add(k); return true; }
-if (tr.none) { if (spec.kind !== "set" || !spec.values.length || seen.has("none")) return false; seen.add("none"); return true; }
-if (tr.spec) { const c = SolSet.show(tr.spec.ivs, false); if (spec.kind !== "solset" || seen.has(c) || checkAnswer(spec, c).status === "correct" || checkAnswer(tr.spec, c).status !== "correct") return false; seen.add(c); return true; }
-if (spec.kind !== "value" || !isFinite(tr.v) || Math.abs(tr.v - spec.value) < 1e-9 || seen.has(tr.v)) return false; seen.add(tr.v); return true; }); };
-const mk = (q, spec, sol, o) => { const x = { q, spec, sol, guide: o.guide, ctx: o.ctx, traps: keepT(spec, o.traps) }; if (o.canon) x.canon = o.canon; if (o.shownOk) x.shownOk = true; return x; };
-const QN = (q, value, sol, o) => mk(q, { kind: "value", value }, sol, o);
-const QX = (q, expr, sol, o) => mk(q, { kind: "expr", expr }, sol, Object.assign({ canon: expr }, o));
-const QSet = (q, vals, sol, o) => mk(q, { kind: "set", values: [...new Set(vals)].sort((a, b) => a - b) }, sol, Object.assign({ canon: nums([...new Set(vals)].sort((a, b) => a - b)) }, o));
-const QS = (q, ivs, sol, o) => mk(q, solsetSpec(ivs), sol, Object.assign({ canon: SolSet.show(ivs, false) }, o));
-const GX = (ask, expr, sol) => ({ ask, spec: { kind: "expr", expr }, sol });
-const GSet = (ask, vals, sol) => ({ ask, spec: { kind: "set", values: [...new Set(vals)].sort((a, b) => a - b) }, sol });
-const GSS = (ask, ivs, sol) => ({ ask, spec: solsetSpec(ivs), sol });
-const TR = TRAP;
-const TX = (e, m) => ({ e, m });
-const TSt = (s, m) => ({ s, m });
-const TNone = (m) => ({ none: true, m });
-const TS = (ivs, m) => ({ spec: solsetSpec(ivs), m });
-const P = (q, parts, hints, sol) => ({ q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
-const ASK_NUM = " Écris leurs numéros séparés par « ; » (« aucune » s'il n'y en a pas).";
-const INF = Infinity;
 
 
-const TA = {
-1: [
 
-() => { const k = pk([3, 4, 5]), ref = pk(["petit", "grand", "milieu"]); if (ref === "milieu" && k === 4) return null;
-const first = ref === "petit" ? 0 : ref === "grand" ? -(k - 1) : -(k - 1) / 2, c = k * first + (k * (k - 1)) / 2, ex = (c ? k + "*n" + (c > 0 ? "+" : "") + c : k + "*n"), exNeg = k + "*n" + (c > 0 ? "-" + c : "+" + -c);
-const tex = (c ? k + "n " + (c > 0 ? "+ " + c : "- " + -c) : k + "n");
-const tl = [...Array(k).keys()].map((i) => { const d = first + i; return d === 0 ? "n" : "(n " + (d > 0 ? "+ " + d : "- " + -d) + ")"; });
-const terms = (k >= 5 ? [tl[0], tl[1], "\\ldots", tl[k - 1]] : tl).join(" + ");
-return QX("Soit " + M("n") + " un entier. On additionne " + k + " entiers consécutifs dont le " + (ref === "milieu" ? "nombre du milieu" : "plus " + ref) + " est " + M("n") + ". Écris cette somme sous forme réduite (en fonction de " + M("n") + ").", ex,
-M(terms + " = " + tex) + ".",
-{ ctx: "consecutifs-" + ref, guide: [GX("Écris les " + k + " nombres et additionne-les (sans réduire).", ex, M(terms) + "."), GX("Réduis.", ex, M(tex) + ".")],
-traps: [TX(k + "*n", "Il reste un terme constant : les écarts à n s'additionnent."), TX(k + "*n+" + (k * (k + 1)) / 2, "Le premier nombre est n + 0, pas n + 1."), c ? TX(exNeg, "Vérifie les signes : le " + (ref === "grand" ? "plus grand est n, les autres sont n − 1, n − 2…" : "plus petit est n, les autres sont n + 1, n + 2…")) : null] }); },
 
-() => { const c = ri(2, 9), a = pk([3, 4, 6, 7, 8, 9]), u = (a * c) % 10; if (u <= 1) return null;
-return QN("Un entier " + M("n") + " se termine par " + M(c) + " : on peut l'écrire " + M("n = 10k + " + c) + " (avec " + M("k") + " entier naturel). Par quel chiffre se termine " + M(a + "n") + " ?", u,
-M(a + "n = " + a + "(10k + " + c + ") = " + 10 * a + "k + " + a * c + (a * c >= 10 ? " = 10(" + a + "k + " + Math.floor((a * c) / 10) + ") + " + u : ""))  + " : " + M(a + "n") + " se termine par " + M(u) + ".",
-{ ctx: "unites", guide: [GS("Développe " + M(a + "(10k + " + c + ")") + " : quel est le terme constant ?", a * c, M(10 * a + "k + " + a * c) + "."), GS(M(10 * a + "k") + " se termine par 0. Chiffre des unités de " + M(a + "n") + " ?", u, M(a * c) + " se termine par " + M(u) + ".")],
-traps: [TR(c, "Le chiffre des unités change quand on multiplie : calcule " + a + " · " + c + "."), TR(a * c, "On demande un chiffre : le chiffre des unités de " + a * c + "."), TR((a + c) % 10, "On multiplie par " + a + ", on n'additionne pas.")] }); },
+(function(){
+if(typeof NOTIONS==="undefined"||typeof GEN==="undefined")return;
 
-() => { const v = pk([
-["le carré d'un nombre pair", "(2k)^2", "4*k^2", "2*k^2", "(2k)^2 = 4k^2", "carre-pair"],
-["le double d'un nombre impair", "2(2k + 1)", "4*k+2", "4*k+1", "2(2k + 1) = 4k + 2", "double-impair"],
-["la somme d'un nombre pair et du nombre impair qui le suit", "2k + (2k + 1)", "4*k+1", "2*k+1", "2k + (2k + 1) = 4k + 1", "pair-impair"],
-["le produit de deux nombres pairs consécutifs", "2k(2k + 2)", "4*k^2+4*k", "4*k^2+2*k", "2k(2k + 2) = 4k^2 + 4k", "produit-pairs"],
-["le carré d'un nombre impair", "(2k + 1)^2", "4*k^2+4*k+1", "4*k^2+1", "(2k + 1)^2 = 4k^2 + 4k + 1", "carre-impair"],
-["la somme de deux nombres impairs consécutifs", "(2k + 1) + (2k + 3)", "4*k+4", "4*k+2", "(2k + 1) + (2k + 3) = 4k + 4", "impairs-consecutifs"]]);
-return QX("Un nombre pair s'écrit " + M("2k") + " et un nombre impair " + M("2k + 1") + " (" + M("k") + " entier). Écris sous forme réduite, en fonction de " + M("k") + " : " + v[0] + ".", v[2], M(v[4]) + ".",
-{ ctx: v[5], guide: [GX("Écris l'expression avant de réduire.", v[2], M(v[1]) + "."), GX("Développe et réduis.", v[2], M(v[4]) + ".")],
-traps: [TX(v[3], "Développe soigneusement : chaque terme compte (identité remarquable, distributivité)."), TX("2*k", "Il faut traduire toute la phrase, pas seulement « nombre pair ».")] }); },
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const nz=(a,b)=>{let v;do v=R.int(a,b);while(v===0);return v;};
+const r6=(v)=>+(+v).toFixed(9);
+const den=(v)=>{for(let d=1;d<=400;d++)if(Math.abs(v*d-Math.round(v*d))<1e-7)return d;return 0;};
+const fT=(v)=>{v=r6(v);const d=den(v);if(d===1||!d||d>60)return nb(v);const n=Math.round(v*d);return(n<0?"-":"")+"\\frac{"+Math.abs(n)+"}{"+d+"}";};
+const fS=(v)=>{v=r6(v);const d=den(v);if(d===1)return String(Math.round(v));if(!d)return String(v);return Math.round(v*d)+"/"+d;};
+const sg=(v)=>(v<0?" - "+fT(-v):" + "+fT(v));
 
-() => { const d = pk([5, 6, 7, 8, 9, 11]), a = d * ri(2, 6), b = ri(d + 2, 6 * d), r = b % d; if (r < 2) return null;
-return QN("Soit " + M("n") + " un entier naturel. Quel est le reste de la division euclidienne de " + M(a + "n + " + b) + " par " + M(d) + " ?", r,
-M(a + "n + " + b + " = " + d + "(" + a / d + "n + " + Math.floor(b / d) + ") + " + r) + " avec " + M("0 \\le " + r + " < " + d) + " : le reste vaut " + M(r) + ".",
-{ ctx: "reste", guide: [GS(M(a + "n") + " est un multiple de " + M(d) + ". Reste de " + M(b) + " divisé par " + M(d) + " ?", r, M(b + " = " + d + " \\cdot " + Math.floor(b / d) + " + " + r) + "."), GS("Reste de " + M(a + "n + " + b) + " ?", r, M(r) + ".")],
-traps: [TR(b, "Le reste est plus petit que " + d + " : divise encore " + b + " par " + d + "."), TR(Math.floor(b / d), "C'est le quotient de " + b + " par " + d + ", pas le reste.")] }); },
-],
-2: [
+const cfac=(c,v,h)=>(c===1?"":c===-1?"-":fT(c))+(h?"("+v+sg(-h)+")":v);
+const P2=(cs,x="x")=>poly(ptrim(cs),x);
+const tp=(cs,x="x")=>{cs=ptrim(cs);const d=cs.length-1;let o="";
+cs.forEach((c,i)=>{const p=d-i;if(!c)return;const a=Math.abs(c),co=p===0?fS(a):a===1?"":Number.isInteger(r6(a))?fS(a):"("+fS(a)+")";
+const t=co+(p===0?"":p===1?x:x+"^"+p);o+=o===""?(c<0?"-":"")+t:(c<0?" - ":" + ")+t;});
+return o||"0";};
+const pmul2=(a,b)=>{const r=Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>(r[i+j]+=x*y)));return r;};
+const prod=(...ps)=>ps.reduce((a,b)=>pmul2(a,b),[1]);
+const pv=(cs,x)=>cs.reduce((a,c)=>a*x+c,0);
+const fac=(r)=>(r?"("+P2([1,-r])+")":"x");
+const pt=(n,x,y)=>n+"("+fT(x)+" \\,;\\, "+fT(y)+")";
+const vcT=(x,y)=>"\\begin{pmatrix} "+fT(x)+" \\\\ "+fT(y)+" \\end{pmatrix}";
+const keepT=(spec,traps)=>{const seen=new Set();return(traps||[]).filter((tr)=>{
+if(!tr)return false;
+if(tr.e){try{const t=Expr.parse(tr.e);if(Expr.equivalent(t,Expr.parse(spec.expr)))return false;if(seen.has(tr.e))return false;seen.add(tr.e);return true;}catch(e){return false;}}
+if(tr.s){if(spec.kind!=="set"||!tr.s.every(isFinite))return false;const k=tr.s.map(fS).sort().join(";");if(seen.has(k)||checkAnswer(spec,tr.s.map(fS).join(" ; ")).status==="correct")return false;seen.add(k);return true;}
+if(tr.spec){const c=tr.spec.kind==="pair"?tr.spec.values.map(fS).join(" ; "):SolSet.show(tr.spec.ivs,false);if(seen.has(c)||checkAnswer(spec,c).status==="correct"||checkAnswer(tr.spec,c).status!=="correct")return false;seen.add(c);return true;}
+const tol=Math.max(spec.round||0,1e-9);
+if(!isFinite(tr.v)||Math.abs(tr.v-spec.value)<=tol||seen.has(r6(tr.v)))return false;seen.add(r6(tr.v));return true;});};
+const mk=(q,spec,sol,o)=>{const x={q,spec,sol,guide:o.guide,ctx:o.ctx,traps:keepT(spec,o.traps)};if(o.fig)x.fig=o.fig;if(o.canon)x.canon=o.canon;return x;};
+const QN=(q,value,sol,o)=>mk(q,{kind:"value",value},sol,o);
+const QR=(q,value,round,sol,o)=>mk(q,{kind:"value",value,round},sol,o);
+const QX=(q,expr,sol,o)=>mk(q,{kind:"expr",expr},sol,Object.assign({canon:expr},o));
+const QSet=(q,vals,sol,o)=>mk(q,{kind:"set",values:[...new Set(vals.map(r6))].sort((a,b)=>a-b)},sol,o);
+const QP=(q,vals,sol,o)=>mk(q,{kind:"pair",values:vals},sol,Object.assign({canon:vals.map(fS).join(" ; ")},o));
+const QS=(q,ivs,sol,o)=>mk(q,solsetSpec(ivs),sol,Object.assign({canon:SolSet.show(ivs,false)},o));
+const GX=(ask,expr,sol)=>({ask,spec:{kind:"expr",expr},sol});
+const GSet=(ask,vals,sol)=>({ask,spec:{kind:"set",values:[...new Set(vals.map(r6))].sort((a,b)=>a-b)},sol});
+const GP=(ask,vals,sol)=>({ask,spec:{kind:"pair",values:vals},sol});
+const GSS=(ask,ivs,sol)=>({ask,spec:solsetSpec(ivs),sol});
+const TX=(e,m)=>({e,m});
+const TSt=(s,m)=>({s,m});
+const TP=(vals,m)=>({spec:{kind:"pair",values:vals},m});
+const TS=(ivs,m)=>({spec:solsetSpec(ivs),m});
+const TR=TRAP;
+const dg=(v)=>nb(r6(v))+"°";
+const NEG={"<":">=","<=":">",">":"<=",">=":"<"};
+const ssT=(ivs)=>SolSet.show(ivs,true);
 
-() => { const m = pk([7, 11, 13, 17, 19, 23]), k3 = pk([3, 4]), c = (m * k3 * (k3 - 1)) / 2;
-return QX("Soit " + M("k") + " un entier. Écris sous forme réduite la somme de " + k3 + " multiples de " + M(m) + " consécutifs, le premier étant " + M(m + "k") + ".", k3 * m + "*k+" + c,
-M([...Array(k3).keys()].map((i) => (i ? m + "(k + " + i + ")" : m + "k")).filter((t, i) => k3 < 4 || i !== 2).map((t, i) => (k3 >= 4 && i === 2 ? "\\ldots + " + t : t)).join(" + ") + " = " + k3 * m + "k + " + c) + ".",
-{ ctx: "multiples-consecutifs", guide: [GS("Le multiple de " + M(m) + " qui suit " + M(m + "k") + " est " + M(m + "k + ?") + ". Que vaut « ? » ?", m, M(m + "(k + 1) = " + m + "k + " + m) + "."), GX("Somme réduite ?", k3 * m + "*k+" + c, M(k3 * m + "k + " + c) + ".")],
-traps: [TX(k3 * m + "*k+" + (k3 * (k3 - 1)) / 2, "Deux multiples de " + m + " consécutifs diffèrent de " + m + ", pas de 1."), TX(m + "*k+" + m * (k3 - 1), "Additionne les " + k3 + " multiples, pas seulement le premier et le dernier.")] }); },
 
-() => { const v = pk([
-["deux nombres pairs consécutifs", "2n", "2n + 2", "2*n+1", "\\frac{2n + (2n + 2)}{2} = \\frac{4n + 2}{2} = 2n + 1", "4*n+2"],
-["deux nombres impairs consécutifs", "2n + 1", "2n + 3", "2*n+2", "\\frac{(2n + 1) + (2n + 3)}{2} = \\frac{4n + 4}{2} = 2n + 2", "4*n+4"],
-["trois nombres impairs consécutifs", "2n + 1", "2n + 5", "2*n+3", "\\frac{(2n + 1) + (2n + 3) + (2n + 5)}{3} = \\frac{6n + 9}{3} = 2n + 3", "6*n+9"],
-["trois nombres pairs consécutifs", "2n", "2n + 4", "2*n+2", "\\frac{2n + (2n + 2) + (2n + 4)}{3} = \\frac{6n + 6}{3} = 2n + 2", "6*n+6"]]);
-return QX("Soit " + M("n") + " un entier. Exprime sous forme réduite la moyenne de " + v[0] + ", le plus petit étant " + M(v[1]) + ".", v[3], M(v[4]) + ".",
-{ ctx: "moyenne-consecutifs", guide: [GX("Somme des nombres, réduite ?", v[5], M(v[4].split(" = ")[1].replace(/\\frac\{(.*)\}\{\d\}/, "$1")) + "."), GX("Divise par le nombre de termes.", v[3], M(v[4].split(" = ").pop()) + ".")],
-traps: [TX(v[5], "Il reste à diviser par le nombre de termes."), TX(v[3] + "+1", "Le milieu de " + v[1] + " et " + v[2] + " : vérifie avec n = 0.")] }); },
+const OLD={};
+const remonte=(id,lv)=>{
+const g0=GEN[id];if(!g0)return;
+const old=(typeof VAR!=="undefined"&&VAR[id])||{};
+OLD[id]={g0,var:Object.assign({},old)};
+if(typeof VAR!=="undefined"){VAR[id]=Object.assign({},old);for(const d of Object.keys(lv))delete VAR[id][d];if(lv[3]&&!lv[4])delete VAR[id][4];}
 
-() => { const v = pk([
-["deux entiers consécutifs", "(n + 1)^2 - n^2", "2*n+1", "1", "(n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1"],
-["deux nombres pairs consécutifs", "(2n + 2)^2 - (2n)^2", "8*n+4", "4", "(2n + 2)^2 - (2n)^2 = 4n^2 + 8n + 4 - 4n^2 = 8n + 4"],
-["deux nombres impairs consécutifs", "(2n + 3)^2 - (2n + 1)^2", "8*n+8", "8", "(2n + 3)^2 - (2n + 1)^2 = 4n^2 + 12n + 9 - (4n^2 + 4n + 1) = 8n + 8"],
-["deux entiers dont l'un dépasse l'autre de 3", "(n + 3)^2 - n^2", "6*n+9", "9", "(n + 3)^2 - n^2 = n^2 + 6n + 9 - n^2 = 6n + 9"]]);
-return QX("Soit " + M("n") + " un entier. Écris sous forme réduite la différence des carrés de " + v[0] + " (le grand au carré moins le petit au carré) : " + M(v[1]) + ".", v[2], M(v[4]) + ".",
-{ ctx: "diff-carres", guide: [GX("Développe et réduis " + M(v[1]) + ".", v[2], M(v[4]) + ".")],
-traps: [TX(v[3], "(a + b)² ≠ a² + b² : il manque le double produit."), TX("-(" + v[2] + ")", "Le grand au carré moins le petit au carré : attention à l'ordre.")] }); },
-
-() => { const d = pk([4, 5, 6, 7, 9]), r = ri(2, d - 1), k0 = ri(3, 12);
-return QN("Un entier naturel laisse un reste " + M(r) + " quand on le divise par " + M(d) + " : il s'écrit " + M(d + "k + " + r) + ". Quel est le reste de la division de son double par " + M(d) + " ?", (2 * r) % d,
-M("2(" + d + "k + " + r + ") = " + 2 * d + "k + " + 2 * r + (2 * r >= d ? " = " + d + "(2k + 1) + " + (2 * r - d) : "")) + " : le reste vaut " + M((2 * r) % d) + ". (Exemple : " + M(d * k0 + r) + " et " + M(2 * (d * k0 + r) + " = " + d + " \\cdot " + Math.floor((2 * (d * k0 + r)) / d) + " + " + (2 * r) % d) + ".)",
-{ ctx: "reste-double", guide: [GS("Double de " + M(d + "k + " + r) + " : terme constant ?", 2 * r, M(2 * d + "k + " + 2 * r) + "."), GS("Reste de " + M(2 * r) + " divisé par " + M(d) + " ?", (2 * r) % d, M((2 * r) % d) + ".")],
-traps: [TR(2 * r, (2 * r >= d ? "Un reste est plus petit que " + d + " : " + 2 * r + " contient encore " + d + "." : "Vérifie avec un exemple.")), TR(r, "Le double d'un nombre n'a pas forcément le même reste.")].filter((t) => t.v !== (2 * r) % d), shownOk: true }); },
-],
-3: [
-
-() => { const k = pk([3, 5]), n = ri(4, 30), first = 2 * n + 1, S = k * first + k * (k - 1);
-
-return QN("La somme de " + k + " nombres impairs consécutifs vaut " + M(S) + ". Quel est le plus petit de ces nombres ? (Pose " + M("2n + 1") + " pour le plus petit.)", first,
-M([...Array(k).keys()].map((i) => "(2n + " + (2 * i + 1) + ")").filter((t, i) => k < 5 || i < 2 || i === k - 1).map((t, i) => (k >= 5 && i === 2 ? "\\ldots + " + t : t)).join(" + ") + " = " + 2 * k + "n + " + k * k + " = " + S) + " donne " + M("n = " + n) + " ; le plus petit vaut " + M(first) + ".",
-{ ctx: "impairs-somme", guide: [GS("Somme réduite des " + k + " nombres : " + M(2 * k + "n + \\ldots") + ". Quel est le terme constant ?", k * k, M(2 * k + "n + " + k * k) + "."), GS("Résous " + M(2 * k + "n + " + k * k + " = " + S) + " : " + M("n") + " = ?", n, M("n = " + n) + "."), GS("Le plus petit nombre " + M("2n + 1") + " ?", first, M(first) + ".")],
-traps: [TR(n, "n n'est pas le nombre cherché : le plus petit impair est 2n + 1."), TR(S / k, "C'est le nombre du milieu (la moyenne), pas le plus petit."), TR(first + 2 * (k - 1), "C'est le plus grand.")] }); },
-
-() => { const s = ri(12, 22), L = []; for (let x = 100; x <= 995; x += 5) if (String(x).split("").reduce((a, c) => a + +c, 0) === s) L.push(x); if (L.length < 3) return null;
-return QN("Combien de nombres entiers de trois chiffres sont des multiples de 5 et ont une somme des chiffres égale à " + M(s) + " ?", L.length,
-"Un multiple de 5 s'écrit " + M("100a + 10b + c") + " avec " + M("c = 0") + " ou " + M("c = 5") + ". On compte les couples (a ; b) avec " + M("a + b = " + s) + " ou " + M("a + b = " + (s - 5)) + " (a de 1 à 9, b de 0 à 9) : " + L.join(", ") + ", soit " + M(L.length) + " nombres.",
-{ ctx: "trois-chiffres", guide: [GS("Chiffre des unités 0 : combien de couples " + M("(a ; b)") + " avec " + M("a + b = " + s) + " ?", L.filter((x) => x % 10 === 0).length, L.filter((x) => x % 10 === 0).join(", ") || "aucun"), GS("Chiffre des unités 5 : combien avec " + M("a + b = " + (s - 5)) + " ?", L.filter((x) => x % 10 === 5).length, L.filter((x) => x % 10 === 5).join(", ") || "aucun"), GS("Total ?", L.length, M(L.length) + ".")],
-traps: [TR(L.filter((x) => x % 10 === 0).length, "N'oublie pas les nombres qui se terminent par 5."), TR(L.filter((x) => x % 10 === 5).length, "N'oublie pas les nombres qui se terminent par 0.")] }); },
-
-() => { const d = pk([5, 6, 7, 8, 9, 12]), big = R.rand() < 0.5;
-return QN("On cherche les entiers naturels " + M("n > 0") + " dont le quotient et le reste dans la division euclidienne par " + M(d) + " sont égaux. " + (big ? "Quel est le plus grand d'entre eux ?" : "Combien y en a-t-il ?"), big ? d * d - 1 : d - 1,
-M("n = " + d + "q + q = " + (d + 1) + "q") + " avec un reste " + M("q < " + d) + " et " + M("q \\ge 1") + " : " + M("q") + " va de 1 à " + M(d - 1) + ". Il y a " + M(d - 1) + " nombres, le plus grand est " + M((d + 1) * (d - 1) + " = " + (d * d - 1)) + ".",
-{ ctx: big ? "quotient-reste-max" : "quotient-reste-nb", guide: [GS("Si le quotient et le reste valent " + M("q") + ", alors " + M("n = " + d + "q + q = c \\cdot q") + ". Que vaut " + M("c") + " ?", d + 1, M("n = " + d + "q + q = " + (d + 1) + "q") + "."), GS("Plus grande valeur possible de " + M("q") + " (un reste est plus petit que " + M(d) + ") ?", d - 1, M(d - 1) + "."), GS(big ? "Plus grand " + M("n") + " ?" : "Combien de valeurs de " + M("q") + " (de 1 à " + (d - 1) + ") ?", big ? d * d - 1 : d - 1, M(big ? d * d - 1 : d - 1) + ".")],
-traps: big ? [TR(d * d, "Le reste est au plus " + (d - 1) + ", pas " + d + "."), TR(d * (d - 1), "n = " + d + "q + q : n'oublie pas le reste.")] : [TR(d, "Le reste est strictement plus petit que " + d + " et q ≥ 1 : de 1 à " + (d - 1) + "."), TR(d + 1, "Compte les valeurs de q, pas le facteur " + (d + 1) + ".")] }); },
-
-() => { const v = pk([
-["deux chiffres " + M("\\overline{ab} = 10a + b") + " : on ajoute le nombre renversé " + M("\\overline{ba}"), 11, "(10a + b) + (10b + a) = 11a + 11b = 11(a + b)", 2, "somme-renverse"],
-["deux chiffres " + M("\\overline{ab} = 10a + b") + " (avec " + M("a > b") + ") : on lui soustrait le nombre renversé " + M("\\overline{ba}"), 9, "(10a + b) - (10b + a) = 9a - 9b = 9(a - b)", 3, "diff-renverse2"],
-["trois chiffres " + M("\\overline{abc} = 100a + 10b + c") + " (avec " + M("a > c") + ") : on lui soustrait le nombre renversé " + M("\\overline{cba}"), 99, "(100a + 10b + c) - (100c + 10b + a) = 99a - 99c = 99(a - c)", 9, "diff-renverse3"]]);
-return QN("On prend un nombre de " + v[0] + ". Quel est le plus grand entier qui divise toujours le résultat, quels que soient les chiffres ?", v[1],
-M(v[2]) + ". Le facteur " + M("a " + (v[1] === 11 ? "+ b" : "- " + (v[1] === 99 ? "c" : "b"))) + " change d'un nombre à l'autre (il peut valoir 1) : le plus grand diviseur toujours présent est " + M(v[1]) + ".",
-{ ctx: v[4], guide: [GS("Calcule le résultat et mets en évidence : quel nombre apparaît en facteur ?", v[1], M(v[2]) + "."), GS("Le plus grand diviseur commun à tous les résultats ?", v[1], M(v[1]) + ".")],
-traps: [TR(v[3], "C'est un diviseur, mais il y en a un plus grand : mets en évidence."), TR(v[1] === 11 ? 22 : v[1] * 2, "Le facteur restant peut valoir 1 (ou être impair) : ce nombre ne divise pas toujours.")] }); },
-],
+for(const d of Object.keys(lv)){const err=(old[d]||[]).filter((f)=>{try{const q=f();return q&&q.ctx==="erreur";}catch(e){return false;}});
+if(err.length&&Array.isArray(lv[d]))lv[d]=lv[d].concat(err);}
+GEN[id]=(d)=>{const L=lv[Math.min(d,4)]||(d>=4&&lv[3]);return L?(typeof L==="function"?L(d):pickForm(L)):g0(d);};
 };
 
+const ancien=(id,d)=>()=>{const o=OLD[id],vs=(o.var&&o.var[d])||[],k=Math.floor(R.rand()*(vs.length+1)),q=k?vs[k-1]():o.g0(d);if(q&&!q.ctx)q.ctx=id+"-n"+d+"-"+k;return q;};
 
-const PRIMEF = [
-{ t: (p) => "n^2 + n + " + p, f: (p) => (n) => n * n + n + p, ps: [5, 11, 17, 41], from: 0 },
-{ t: () => "2n + 1", f: () => (n) => 2 * n + 1, ps: [0], from: 1 },
-{ t: () => "n^2 + 1", f: () => (n) => n * n + 1, ps: [0], from: 1 },
-{ t: () => "6n + 5", f: () => (n) => 6 * n + 5, ps: [0], from: 0 },
-{ t: (p) => "n^2 - n + " + p, f: (p) => (n) => n * n - n + p, ps: [11, 17], from: 1 },
-{ t: () => "2^n + 1", f: () => (n) => 2 ** n + 1, ps: [0], from: 1 },
-];
-const STATS = [
-["la somme de trois entiers consécutifs est un multiple de 3", true, "n + (n + 1) + (n + 2) = 3(n + 1)"],
-["la somme de cinq entiers consécutifs est un multiple de 5", true, "5n + 10 = 5(n + 2)"],
-["le produit de deux entiers consécutifs est pair", true, "l'un des deux est pair"],
-["le produit de trois entiers consécutifs est un multiple de 6", true, "un des trois est pair, un est multiple de 3"],
-["le carré d'un nombre pair est un multiple de 4", true, "(2k)² = 4k²"],
-["la somme de deux nombres impairs consécutifs est un multiple de 4", true, "(2k + 1) + (2k + 3) = 4(k + 1)"],
-["la différence des carrés de deux impairs consécutifs est un multiple de 8", true, "(2k + 3)² − (2k + 1)² = 8(k + 1)"],
-["(2n + 1)² − 1 est un multiple de 8", true, "4n(n + 1), et n(n + 1) est pair"],
-["le produit de deux nombres impairs est impair", true, "(2k + 1)(2m + 1) = 2(2km + k + m) + 1"],
-["la somme de quatre entiers consécutifs est un multiple de 4", false, "1 + 2 + 3 + 4 = 10"],
-["n² + 1 est impair", false, "n = 1 : 1 + 1 = 2"],
-["n + 5 se termine par 5", false, "n = 1 : 6"],
-["6n + 3 est un nombre premier", false, "n = 1 : 9"],
-["5n + 2 est un multiple de 3", false, "n = 0 : 2"],
-["un multiple de 9 et de 12 est un multiple de 108", false, "36"],
-["la somme d'un nombre pair et d'un nombre premier impair est un nombre premier", false, "4 + 5 = 9"],
-["2n + 3 est un multiple de 3", false, "n = 1 : 5"],
-["tout nombre pair s'écrit 4k (k entier)", false, "6"],
-["n² − n est impair", false, "n = 2 : 2"],
-];
-const PRIMEP = [
-["2p + 1", (p) => 2 * p + 1], ["2p - 1", (p) => 2 * p - 1], ["2p + 3", (p) => 2 * p + 3], ["6p + 1", (p) => 6 * p + 1], ["p^2 + 2", (p) => p * p + 2], ["4p + 3", (p) => 4 * p + 3], ["4p + 1", (p) => 4 * p + 1],
-];
-const firstFail = (f, from) => { for (let n = from; n < 200; n++) if (!isP(f(n))) return n; return null; };
-const CE = {
-1: [
 
-() => { const F = pk(PRIMEF), p = pk(F.ps), f = F.f(p), n = firstFail(f, F.from); if (n === null || n < 2) return null; const v = f(n), sf = smallestFactor(v);
-return QN("Conjecture : « pour tout entier " + M("n \\ge " + F.from) + ", le nombre " + M(F.t(p)) + " est premier ». Quel est le plus petit contre-exemple " + M("n") + " ?", n,
-"On teste " + M("n = " + F.from) + ", " + M(F.from + 1) + "… : " + (n - F.from <= 7 ? [...Array(n - F.from + 1).keys()].map((i) => M(f(F.from + i))).join(", ") : [0, 1, 2].map((i) => M(f(F.from + i))).join(", ") + ", …, " + M(f(n - 1)) + " sont premiers") + ". Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + " n'est pas premier. Un seul contre-exemple suffit : la conjecture est fausse.",
-{ ctx: "premier-" + F.t(1).replace(/[^a-z0-9]/g, ""), guide: [GS("Calcule la valeur pour " + M("n = " + n) + ".", v, M(v) + "."), GS("Est-elle première ? Donne son plus petit diviseur premier.", sf, M(v + " = " + sf + " \\cdot " + v / sf) + "."), GS("Plus petit contre-exemple " + M("n") + " ?", n, M(n) + ".")],
-traps: [TR(v, "On demande la valeur de n, pas celle de l'expression."), TR(n + 1, "Teste aussi les valeurs plus petites."), n - 1 >= F.from ? TR(n - 1, "Pour n = " + (n - 1) + ", on obtient " + f(n - 1) + ", qui est premier.") : null] }); },
+const opT=(op)=>OPT[op];
+const sgn=(f,zs,op)=>signSet(f,zs,[],op);
+const facT=(r)=>(r===0?"x":fac(r));
+const IP={
+1:[
 
-() => { const v = pk(["sq", "eq", "pair4"]);
-if (v === "pair4") { const ce = 4 * ri(3, 20) + 2; let ns = sh([ce, 4 * ri(3, 20), 4 * ri(3, 20) + pk([1, 3]), 4 * ri(3, 20)]); if (new Set(ns).size < 4) return null;
-return QN("Lequel de ces nombres est un contre-exemple à la conjecture « si un entier est pair, alors il est un multiple de 4 » ? " + ns.map((x) => M(x)).join(" ; "), ce,
-"Un contre-exemple vérifie l'hypothèse (pair) mais pas la conclusion (multiple de 4) : " + M(ce + " = 2 \\cdot " + ce / 2) + " est pair mais " + M(ce + " = 4 \\cdot " + (ce - 2) / 4 + " + 2") + ".",
-{ ctx: "lequel-pair4", guide: [GS("Un contre-exemple doit rendre l'hypothèse vraie et la conclusion fausse. Lequel est pair mais pas multiple de 4 ?", ce, M(ce) + ".")], traps: ns.filter((x) => x !== ce).map((x) => TR(x, x % 2 ? x + " est impair : l'hypothèse n'est pas vérifiée, ce n'est pas un contre-exemple." : x + " est un multiple de 4 : la conclusion est vraie.")) }); }
-const c = ri(2, 9), ce = v === "sq" ? -(c + ri(1, 4)) : -c, ns = sh(v === "sq" ? [ce, c + ri(1, 3), c - 1, -(c - 1)] : [ce, c, c + 1, -(c + 2)]); if (new Set(ns).size < 4) return null;
-const conj = v === "sq" ? "si " + M("x^2 > " + c * c) + ", alors " + M("x > " + c) : "si " + M("x^2 = " + c * c) + ", alors " + M("x = " + c);
-return QN("Lequel de ces nombres est un contre-exemple à la conjecture « " + conj + " » ? " + ns.map((x) => M(x)).join(" ; "), ce,
-M("(" + ce + ")^2 = " + ce * ce) + (v === "sq" ? " > " + c * c : "") + " : l'hypothèse est vraie, mais " + M(ce + (v === "sq" ? " < " + c : " \\neq " + c)) + " : la conclusion est fausse.",
-{ ctx: "lequel-" + v, guide: [GS("Un contre-exemple rend l'hypothèse vraie et la conclusion fausse. Lequel ?", ce, M(ce) + ".")],
-traps: ns.filter((x) => x !== ce).map((x) => TR(x, (v === "sq" ? x * x > c * c : x * x === c * c) ? "Pour " + x + ", la conclusion est vraie : ce n'est pas un contre-exemple." : "Pour " + x + ", l'hypothèse est fausse : ce n'est pas un contre-exemple.")) }); },
+()=>{const rs=[];while(rs.length<3){const r=R.int(-6,6);if(!rs.includes(r))rs.push(r);}rs.sort((a,b)=>a-b);
+const op=pk(["<","<=",">",">="]),f=(x)=>(x-rs[0])*(x-rs[1])*(x-rs[2]),ivs=sgn(f,rs,op),sh=rs.slice().sort(()=>R.rand()-0.5);
+return QS("Résous "+M(sh.map(facT).join("")+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
+"Zéros : "+rs.map(fT).join(", ")+". Tableau des signes : le produit est positif à droite de "+M(fT(rs[2]))+", puis change de signe à chaque zéro simple. "+M("S = "+ssT(ivs))+".",
+{ctx:"produit-3",guide:[GSet("Zéros du membre de gauche ? (sépare par « ; »)",rs,rs.map(fT).join(" ; ")+"."),GSS("Ensemble des solutions (tableau des signes) ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn(f,rs,NEG[op]),"Tu as pris les intervalles du signe contraire : à droite du plus grand zéro, le produit est positif."),
+TS(sgn(f,rs,op.length===2?op[0]:op+"="),op.length===2?"Inégalité large : les zéros font partie des solutions.":"Inégalité stricte : les zéros ne sont pas solutions."),
+TS(sgn((x)=>-f(x),rs,op),"Vérifie le signe : prends une valeur test dans chaque intervalle.")]});},
 
-() => { const [a, b] = pk([[4, 6], [6, 9], [6, 8], [9, 12], [10, 15], [4, 10], [12, 18], [8, 12], [6, 15]]), L = lcm(a, b);
-return QN("Conjecture : « si un entier est un multiple de " + M(a) + " et de " + M(b) + ", alors c'est un multiple de " + M(a * b) + " ». Quel est le plus petit contre-exemple strictement positif ?", L,
-"Le plus petit multiple commun de " + M(a) + " et " + M(b) + " est " + M(L) + " (PPMC), et " + M(L) + " n'est pas un multiple de " + M(a * b) + " : la conjecture est fausse (elle n'est vraie que si " + M(a) + " et " + M(b) + " n'ont pas de diviseur commun).",
-{ ctx: "multiple-produit", guide: [GS("Plus petit multiple commun de " + M(a) + " et " + M(b) + " ?", L, M(L) + "."), GS("Est-il un multiple de " + M(a * b) + " ? C'est donc le contre-exemple :", L, M(L) + ".")],
-traps: [TR(a * b, a * b + " vérifie la conclusion : ce n'est pas un contre-exemple."), TR(g2(a, b), g2(a, b) + " n'est pas un multiple de " + a + " et de " + b + ".")] }); },
+()=>{const k=R.int(-4,6);let a=R.int(-6,5),b=R.int(-6,6);if(a===k||b===k||a===b)return null;if(a>b)[a,b]=[b,a];
+const op=pk(["<","<=",">",">="]),f=(x)=>(k-x)*(x-a)*(x-b),rs=[a,b,k].sort((u,v)=>u-v),ivs=sgn(f,rs,op);
+return QS("Résous "+M("("+(k?fT(k)+" - x":"-x")+")"+facT(a)+facT(b)+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
+"Attention au facteur "+M("("+fT(k)+" - x)")+" : il est positif pour "+M("x < "+fT(k))+". "+M("S = "+ssT(ivs))+".",
+{ctx:"facteur-negatif",guide:[GSet("Zéros du membre de gauche ?",rs,rs.map(fT).join(" ; ")+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>(x-k)*(x-a)*(x-b),rs,op),"Le facteur ("+k+" − x) est négatif à droite de "+k+" : le signe du produit est inversé."),
+TS(sgn(f,rs,NEG[op]),"Tu as pris les intervalles du signe contraire.")]});},
+
+()=>{const a=R.int(-5,5);let b=R.int(-5,5);if(a===b)return null;
+const op=pk(["<=",">=","<",">"]),f=(x)=>(x-a)**2*(x-b),ivs=sgn(f,[a,b],op);
+return QS("Résous "+M(fac(a)+"^2"+facT(b)+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles ; un point isolé s'écrit par exemple « x = 2 »).",ivs,
+M(fac(a)+"^2 \\ge 0")+" ne change pas de signe en "+M(fT(a))+" (zéro double) : seul "+M(facT(b))+" décide du signe"+(op.length===2?", et "+M("x = "+fT(a))+" annule le produit":"")+". "+M("S = "+ssT(ivs))+".",
+{ctx:"zero-double",guide:[GSet("Zéros du membre de gauche ?",[a,b],[a,b].sort((u,v)=>u-v).map(fT).join(" ; ")+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>(x-a)*(x-b),[a,b],op),"Le carré ne change pas de signe en "+a+" : ce n'est pas un zéro simple."),
+TS(sgn((x)=>x-b,[b],op),op.length===2?"Le zéro double "+a+" annule le produit : il fait partie des solutions.":"Inégalité stricte : "+a+" annule le produit, il n'est pas solution."),
+TS(sgn(f,[a,b],NEG[op]),"Tu as pris les intervalles du signe contraire.")]});},
 ],
-2: [
+2:[
 
-() => { const v = pk([["n^2 + n + 1", (n) => n * n + n + 1], ["n^2 + 2", (n) => n * n + 2], ["2n^2 + 1", (n) => 2 * n * n + 1], ["n^2 + n + 3", (n) => n * n + n + 3], ["3n + 2", (n) => 3 * n + 2]]), N = ri(6, 10), bad = []; for (let n = 1; n <= N; n++) if (!isP(v[1](n))) bad.push(n); if (bad.length < 2 || bad.length === N) return null;
-return QN("Conjecture : « pour tout entier " + M("n \\ge 1") + ", " + M(v[0]) + " est premier ». Combien d'entiers " + M("n") + " de 1 à " + M(N) + " sont des contre-exemples ?", bad.length,
-"Valeurs : " + [...Array(N).keys()].map((i) => M(v[1](i + 1))).join(", ") + ". Non premiers pour " + M("n") + " = " + bad.join(", ") + " : " + M(bad.length) + " contre-exemples.",
-{ ctx: "compter-ce-" + v[0].replace(/[^a-z0-9]/g, ""), guide: [GS("Plus petit contre-exemple ?", bad[0], M(v[1](bad[0]) + " = " + smallestFactor(v[1](bad[0])) + " \\cdot " + v[1](bad[0]) / smallestFactor(v[1](bad[0])))), GS("Nombre de contre-exemples de 1 à " + M(N) + " ?", bad.length, bad.join(", ") + ".")],
-traps: [TR(N - bad.length, "Tu as compté les valeurs premières : les contre-exemples sont les autres."), TR(bad.length - 1, "Vérifie chaque valeur jusqu'à " + N + "."), TR(bad.length + 1, "Vérifie que chaque nombre est bien composé.")] }); },
+()=>{const k=R.int(1,9);let a=R.int(-6,6),b=R.int(-6,6);if(a===b)return null;if(a>b)[a,b]=[b,a];
+const op=pk(["<","<=",">",">="]),f=(x)=>(x*x+k)*(x-a)*(x-b),ivs=sgn(f,[a,b],op);
+return QS("Résous "+M("(x^2 + "+k+")"+facT(a)+facT(b)+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
+M("x^2 + "+k+" > 0")+" pour tout "+M("x")+" (pas de zéro) : le signe est celui de "+M(facT(a)+facT(b))+". "+M("S = "+ssT(ivs))+".",
+{ctx:"trinome-positif",guide:[GN("Combien de zéros réels a le facteur "+M("x^2 + "+k)+" ?",0,"Aucun : "+M("x^2 + "+k+" \\ge "+k)+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>(x*x-k)*(x-a)*(x-b),[a,b,-Math.sqrt(k),Math.sqrt(k)].filter((v,i,t)=>t.indexOf(v)===i),op),"x² + "+k+" ne s'annule jamais (il ne vaut pas (x − √"+k+")(x + √"+k+"))."),
+TS(sgn(f,[a,b],NEG[op]),"Tu as pris les intervalles du signe contraire.")]});},
 
-() => { let ch; do ch = sh(STATS).slice(0, 4); while (ch.filter((s) => !s[1]).length < 1 || ch.filter((s) => !s[1]).length > 3); const F = ch.map((s, i) => (s[1] ? 0 : i + 1)).filter((x) => x);
-return QSet("Soit " + M("n") + " un entier naturel. Parmi ces conjectures, lesquelles sont fausses ?" + liste(ch.map((s) => "« " + s[0] + " »")) + "<br>" + ASK_NUM, F,
-ch.map((s, i) => "(" + (i + 1) + ") " + (s[1] ? "vraie : " + s[2] : "<b>fausse</b>, contre-exemple : " + s[2])).join(" ; ") + ".",
-{ ctx: "lesquelles-fausses", guide: [GSet("Pour chaque conjecture, cherche un contre-exemple avec de petits nombres. Lesquelles sont fausses ?", F, "Fausses : " + F.join(", ") + ".")],
-traps: [TSt(ch.map((s, i) => (s[1] ? i + 1 : 0)).filter((x) => x), "Ce sont les vraies : on demande les fausses."), F.length > 1 ? TSt([F[0]], "Il y en a d'autres : teste chaque conjecture.") : null, TNone("Une conjecture est fausse dès qu'un seul exemple la contredit : teste de petites valeurs.")] }); },
+()=>{const m=R.int(2,7),a=pk([1,2,3,-1,-2]),op=pk(["<","<=",">",">="]),cs=[a,0,-a*m*m,0],f=(x)=>pv(cs,x),rs=[-m,0,m],ivs=sgn(f,rs,op);
+return QS("Résous "+M(P2(cs)+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
+M(P2(cs)+" = "+(a===1?"":a===-1?"-":a)+"x(x - "+m+")(x + "+m+")")+". Zéros "+M("-"+m)+", 0, "+M(m)+(a<0?" ; le coefficient "+a+" inverse les signes":"")+". "+M("S = "+ssT(ivs))+".",
+{ctx:"mise-en-evidence",guide:[GX("Factorise "+M(P2(cs))+" au maximum.",a+"*x*(x-"+m+")*(x+"+m+")",M((a===1?"":a===-1?"-":a)+"x(x - "+m+")(x + "+m+")")+"."),GSet("Zéros ?",rs,"−"+m+" ; 0 ; "+m+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>a*(x*x-m*m),[-m,m],op),"Tu as divisé par x : on ne divise pas une inéquation par une expression de signe inconnu."),
+TS(sgn((x)=>-f(x),rs,op),a<0?"Le coefficient "+a+" est négatif : il inverse tous les signes.":"Vérifie le signe : à droite de "+m+", "+M(P2(cs))+" est positif.")]});},
 
-() => { const v = pk(PRIMEP); let p = 2; while (p < 200 && (!isP(p) || isP(v[1](p)))) p++; const val = v[1](p), sf = smallestFactor(val);
-return QN("Conjecture : « si " + M("p") + " est un nombre premier, alors " + M(v[0]) + " est aussi un nombre premier ». Quel est le plus petit nombre premier " + M("p") + " qui la contredit ?", p,
-"On teste les nombres premiers dans l'ordre : " + [2, 3, 5, 7, 11, 13, 17, 19, 23].filter((x) => x <= p).map((x) => M("p = " + x) + " donne " + M(v[1](x))).join(", ") + ". " + M(val + " = " + sf + " \\cdot " + val / sf) + " n'est pas premier.",
-{ ctx: "si-premier-" + v[0].replace(/[^a-z0-9]/g, ""), guide: [GS("Valeur de " + M(v[0]) + " pour ce " + M("p") + " ?", val, M(val) + "."), GS("Plus petit diviseur premier de " + M(val) + " ?", sf, M(val + " = " + sf + " \\cdot " + val / sf) + "."), GS("Contre-exemple " + M("p") + " ?", p, M(p) + ".")],
-traps: [TR(val, "On demande p, pas la valeur de " + v[0].replace("^2", "²") + "."), TR(p === 2 ? 3 : 2, "Commence par le plus petit nombre premier, 2, et teste-les dans l'ordre."), TR(9, "9 n'est pas premier : p doit vérifier l'hypothèse.")] }); },
+()=>{const p=pk([1,3,5,-1,-3,-5,7]),h=p/ 2;let a=R.int(-5,5),b=R.int(-5,5);if(a===b||a===h||b===h)return null;
+const op=pk(["<","<=",">",">="]),f=(x)=>(2*x-p)*(x-a)*(x-b),rs=[h,a,b].sort((u,v)=>u-v),ivs=sgn(f,rs,op);
+return QS("Résous "+M("("+P2([2,-p])+")"+facT(a)+facT(b)+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles ; fractions acceptées).",ivs,
+"Zéros : "+rs.map(fT).map(M).join(", ")+" ("+M(P2([2,-p])+" = 0 \\iff x = "+fT(h))+"). "+M("S = "+ssT(ivs))+".",
+{ctx:"demi-entier",guide:[GN("Zéro de "+M(P2([2,-p]))+" ?",h,M("x = "+fT(h))+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>(x-p)*(x-a)*(x-b),[p,a,b].filter((v,i,t)=>t.indexOf(v)===i),op),"2x − "+p+" s'annule en "+fS(h)+", pas en "+p+"."),
+TS(sgn(f,rs,NEG[op]),"Tu as pris les intervalles du signe contraire.")]});},
 ],
-3: [
+3:[
 
-() => { const v = pk([
-{ k: 3, t: "trois nombres impairs consécutifs", f: (n) => 6 * n + 9, first: (n) => 2 * n + 1, g: "(2n + 1) + (2n + 3) + (2n + 5) = 6n + 9", ok: (S) => S >= 9 && (S - 9) % 6 === 0, sol: (S) => 2 * ((S - 9) / 6) + 1, ex: "6*n+9" },
-{ k: 4, t: "quatre entiers consécutifs", f: (n) => 4 * n + 6, first: (n) => n, g: "n + (n + 1) + (n + 2) + (n + 3) = 4n + 6", ok: (S) => S >= 6 && (S - 6) % 4 === 0, sol: (S) => (S - 6) / 4, ex: "4*n+6" },
-{ k: 5, t: "cinq nombres pairs consécutifs", f: (n) => 10 * n + 20, first: (n) => 2 * n, g: "2n + (2n + 2) + \\ldots + (2n + 8) = 10n + 20", ok: (S) => S >= 20 && (S - 20) % 10 === 0, sol: (S) => 2 * ((S - 20) / 10), ex: "10*n+20" }]);
-const yes = R.rand() < 0.5, n = ri(5, 40), S = yes ? v.f(n) : v.f(n) + pk([1, 2, 3].filter((d) => !v.ok(v.f(n) + d))); if (!yes && v.ok(S)) return null;
-const ans = v.ok(S) ? [v.sol(S)] : [];
-return QSet("Peut-on trouver " + v.t + " (positifs) dont la somme vaut " + M(S) + " ? Si oui, donne le plus petit ; sinon, écris « aucune ».", ans,
-M(v.g) + ". " + (ans.length ? M(v.ex.replace("*", "").replace("+", " + ") + " = " + S) + " donne un entier : le plus petit vaut " + M(ans[0]) + "." : M(v.ex.replace("*", "").replace("+", " + ") + " = " + S) + " n'a pas de solution entière : c'est impossible."),
-{ ctx: "existe-" + v.k, guide: [GX("Somme réduite (le plus petit étant " + (v.k === 4 ? M("n") : v.k === 3 ? M("2n + 1") : M("2n")) + ") ?", v.ex, M(v.g) + "."), GSet("Le plus petit nombre (ou « aucune ») ?", ans, ans.length ? M(ans[0]) + "." : "Impossible.")],
-traps: ans.length ? [TNone("Résous l'équation : elle a une solution entière."), TSt([ans[0] + 2 * (v.k - 1) * (v.k === 4 ? 0.5 : 1)], "C'est le plus grand.")] : [TSt([Math.round(S / v.k)], "La moyenne n'est pas forcément un des nombres : vérifie que n est entier.")] }); },
+()=>{const r1=pk([1,-1,2,-2]);let r2=R.int(-6,6),r3=R.int(-6,6);if(new Set([r1,r2,r3]).size<3||r2===0||r3===0)return null;
+const cs=prod([1,-r1],[1,-r2],[1,-r3]),op=pk(["<","<=",">",">="]),f=(x)=>pv(cs,x),rs=[r1,r2,r3].sort((u,v)=>u-v),ivs=sgn(f,rs,op),q=prod([1,-r2],[1,-r3]);
+return QS("Résous "+M(P2(cs)+" "+opT(op)+" 0")+". (Cherche d'abord une racine évidente.)",ivs,
+M("P("+r1+") = 0")+", donc "+M(P2(cs)+" = "+fac(r1)+"("+P2(q)+") = "+fac(r1)+fac(r2)+fac(r3))+". "+M("S = "+ssT(ivs))+".",
+{ctx:"racine-evidente",guide:[GN("Une racine évidente parmi ±1, ±2 ?",r1,M("P("+r1+") = 0")+"."),GX("Quotient de la division par "+M(fac(r1))+" ?",tp(q),M(P2(q))+"."),GSet("Toutes les racines ?",rs,rs.join(" ; ")+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn(f,rs,NEG[op]),"Tu as pris les intervalles du signe contraire."),TS(sgn((x)=>(x-r2)*(x-r3),[r2,r3].sort((u,v)=>u-v),op),"N'oublie pas le facteur "+fac(r1).replace(/\\/g,"")+" dans le tableau des signes.")]});},
 
-() => { const Mx = ri(9, 25), c = Math.floor((Mx - 1) / 2);
-return QN("Conjecture : « la somme de " + M("m") + " entiers consécutifs est toujours un multiple de " + M("m") + " ». Pour combien de valeurs de " + M("m") + " entre 2 et " + M(Mx) + " (comprises) est-elle vraie ?", c,
-M("n + (n + 1) + \\ldots + (n + m - 1) = mn + \\frac{m(m - 1)}{2}") + ". C'est un multiple de " + M("m") + " pour tout " + M("n") + " exactement quand " + M("\\frac{m - 1}{2}") + " est entier, donc quand " + M("m") + " est impair (pour " + M("m") + " pair, " + M("n = 1") + " est un contre-exemple). Valeurs impaires de 3 à " + M(Mx) + " : " + M(c) + ".",
-{ ctx: "m-consecutifs", guide: [GS("Somme de 4 entiers consécutifs à partir de 1 : multiple de 4 ?", 10, "1 + 2 + 3 + 4 = 10 : non, m = 4 ne marche pas."), GS("La conjecture est vraie pour les m impairs. Combien de m impairs de 2 à " + Mx + " ?", c, M(c) + ".")],
-traps: [TR(Mx - 1, "Elle est fausse pour les m pairs (contre-exemple : 1 + 2 = 3 pour m = 2)."), TR(c + 1, "m = 1 n'est pas entre 2 et " + Mx + "."), TR(Mx - 1 - c, "Ce sont les m pairs, pour lesquels elle est fausse.")] }); },
+()=>{const p=R.int(1,3),q=p+R.int(1,3),op=pk(["<","<=",">",">="]),cs=[1,0,-(p*p+q*q),0,p*p*q*q],f=(x)=>pv(cs,x),rs=[-q,-p,p,q],ivs=sgn(f,rs,op);
+return QS("Résous "+M(P2(cs)+" "+opT(op)+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
+"Avec "+M("X = x^2")+" : "+M("X^2 - "+(p*p+q*q)+"X + "+p*p*q*q+" = (X - "+p*p+")(X - "+q*q+")")+", donc "+M(P2(cs)+" = (x - "+p+")(x + "+p+")(x - "+q+")(x + "+q+")")+". "+M("S = "+ssT(ivs))+".",
+{ctx:"bicarree",guide:[GSet("Valeurs de "+M("X = x^2")+" qui annulent "+M("X^2 - "+(p*p+q*q)+"X + "+p*p*q*q)+" ?",[p*p,q*q],p*p+" ; "+q*q+"."),GSet("Zéros en "+M("x")+" ?",rs,rs.join(" ; ")+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>(x-p*p)*(x-q*q),[p*p,q*q],op),"Ce sont les solutions en X = x² : reviens à x (x² = "+p*p+" donne x = ±"+p+")."),
+TS(sgn(f,rs,NEG[op]),"Tu as pris les intervalles du signe contraire.")]});},
 
-() => { const v = pk(["cx", "x3", "cxx"]), c = ri(2, 9);
-if (v === "x3") return QS("Conjecture : « pour tout réel " + M("x") + ", " + M("x^3 \\ge x^2") + " ». Donne l'ensemble de tous les contre-exemples (intervalles).", [[-INF, false, 0, false], [0, false, 1, false]],
-M("x^3 - x^2 = x^2(x - 1) < 0") + " quand " + M("x < 1") + " et " + M("x \\neq 0") + " : contre-exemples " + M("]-\\infty \\,;\\, 0[ \\cup ]0 \\,;\\, 1[") + ".",
-{ ctx: "ce-x3", guide: [GX("Factorise " + M("x^3 - x^2") + ".", "x^2*(x-1)", M("x^2(x - 1)") + "."), GSS("Où ce produit est-il strictement négatif ?", [[-INF, false, 0, false], [0, false, 1, false]], M("x < 1, \\ x \\neq 0") + ".")],
-traps: [TS([[-INF, false, 1, false]], "En x = 0, x³ = x² : ce n'est pas un contre-exemple."), TS([[0, false, 1, false]], "Les nombres négatifs aussi : (−1)³ = −1 < 1.")] });
-if (v === "cx") return QS("Conjecture : « pour tout réel " + M("x") + ", " + M("x^2 \\ge " + c + "x") + " ». Donne l'ensemble de tous les contre-exemples (intervalle).", [[0, false, c, false]],
-M("x^2 - " + c + "x = x(x - " + c + ") < 0") + " exactement pour " + M("0 < x < " + c) + " : contre-exemples " + M("]0 \\,;\\, " + c + "[") + ".",
-{ ctx: "ce-cx", guide: [GX("Factorise " + M("x^2 - " + c + "x") + ".", "x*(x-" + c + ")", M("x(x - " + c + ")") + "."), GSS("Où est-il strictement négatif ?", [[0, false, c, false]], M("]0 \\,;\\, " + c + "[") + ".")],
-traps: [TS([[0, true, c, true]], "En 0 et en " + c + ", il y a égalité : x² ≥ " + c + "x est vrai."), TS([[-INF, false, 0, false], [c, false, INF, false]], "Ce sont les x pour lesquels la conjecture est vraie (strictement).")] });
-return QS("Conjecture : « pour tout réel " + M("x") + ", " + M(c + "x \\ge x^2") + " ». Donne l'ensemble de tous les contre-exemples (intervalles).", [[-INF, false, 0, false], [c, false, INF, false]],
-M(c + "x - x^2 = x(" + c + " - x) < 0") + " pour " + M("x < 0") + " ou " + M("x > " + c) + " : contre-exemples " + M("]-\\infty \\,;\\, 0[ \\cup ]" + c + " \\,;\\, +\\infty[") + ".",
-{ ctx: "ce-cxx", guide: [GX("Factorise " + M(c + "x - x^2") + ".", "x*(" + c + "-x)", M("x(" + c + " - x)") + "."), GSS("Où est-il strictement négatif ?", [[-INF, false, 0, false], [c, false, INF, false]], M("x < 0") + " ou " + M("x > " + c) + ".")],
-traps: [TS([[0, false, c, false]], "Sur ]0 ; " + c + "[, la conjecture est vraie : ce sont les autres x."), TS([[-INF, false, 0, true], [c, true, INF, false]], "En 0 et en " + c + ", il y a égalité : ce ne sont pas des contre-exemples.")] }); },
+()=>{const k=nz(-6,6),op=pk(["<","<=",">",">="]),f=(x)=>x*x*(x-k),rs=[0,k].sort((u,v)=>u-v),ivs=sgn(f,rs,op);
+return QS("Résous "+M("x^3 "+opT(op)+" "+(k===1?"":k===-1?"-":k)+"x^2")+". Donne l'ensemble des solutions (intervalles ; un point isolé s'écrit « x = 0 »).",ivs,
+M("x^3 - "+(k<0?"("+k+")":k)+"x^2 = x^2(x "+(k<0?"+ "+-k:"- "+k)+")")+" ; "+M("x^2")+" ne change pas de signe (zéro double en 0). "+M("S = "+ssT(ivs))+".",
+{ctx:"comparer",guide:[GX("Factorise "+M("x^3 - "+(k<0?"("+k+")":k)+"x^2")+".","x^2*(x"+(k<0?"+"+-k:"-"+k)+")",M("x^2(x"+sg(-k)+")")+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(sgn((x)=>x-k,[k],op),"Tu as divisé par x² : c'est permis seulement si x ≠ 0, et x = 0 doit être examiné à part."),
+TS(sgn((x)=>x*(x-k),rs,op),"Le facteur x² ne change pas de signe en 0 : ce n'est pas un zéro simple.")]});},
 ],
 };
+const GN=(ask,value,sol)=>({ask,spec:{kind:"value",value},sol});
 
 
-const DIVBANK = [
-["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour n = 0, on obtient 9 − 1 = 8"],
-["la différence des carrés de deux nombres pairs consécutifs", 4, "(2n + 2)^2 - (2n)^2 = 8n + 4 = 4(2n + 1)", "pour n = 0, on obtient 4 − 0 = 4"],
-["le nombre n^3 - n (n entier)", 6, "n^3 - n = (n - 1)n(n + 1)", "produit de trois entiers consécutifs ; pour n = 2, on obtient 6"],
-["le produit de trois entiers consécutifs", 6, "n(n + 1)(n + 2)", "un facteur pair et un multiple de 3 ; 1 · 2 · 3 = 6"],
-["le nombre (2n + 1)^2 - 1 (n entier)", 8, "(2n + 1)^2 - 1 = 4n(n + 1)", "n(n + 1) est pair ; pour n = 1, on obtient 8"],
-["le nombre n^2(n^2 - 1) (n entier)", 12, "n^2(n^2 - 1) = n \\cdot (n - 1)n(n + 1)", "multiple de 3 et de 4 ; pour n = 2, on obtient 12"],
-["le produit de quatre entiers consécutifs", 24, "n(n + 1)(n + 2)(n + 3)", "1 · 2 · 3 · 4 = 24"],
-];
-const DA = {
-1: [
-
-() => { const k = pk([3, 5, 7]), h = (k - 1) / 2;
-return QX("On veut démontrer que la somme de " + k + " entiers consécutifs est un multiple de " + M(k) + ". Le plus petit est " + M("n") + " : " + M("n + (n + 1) + \\ldots + (n + " + (k - 1) + ") = " + k + "\\,(\\ldots)") + ". Que met-on dans la parenthèse ?", "n+" + h,
-M("n + (n + 1) + \\ldots + (n + " + (k - 1) + ") = " + k + "n + " + (k * (k - 1)) / 2 + " = " + k + "(n + " + h + ")") + ". Comme " + M("n + " + h) + " est un entier, la somme est un multiple de " + M(k) + ".",
-{ ctx: "somme-consecutifs", guide: [GX("Somme réduite ?", k + "*n+" + (k * (k - 1)) / 2, M(k + "n + " + (k * (k - 1)) / 2) + "."), GX("Mets " + M(k) + " en évidence : contenu de la parenthèse ?", "n+" + h, M(k + "(n + " + h + ")") + ".")],
-traps: [TX("n+" + (k * (k - 1)) / 2, "Divise aussi le terme constant par " + k + "."), TX("n+1", "Il y a " + k + " termes : le terme constant total est " + (k * (k - 1)) / 2 + ".")] }); },
-
-() => { const v = pk([
-["Si " + M("n") + " est impair, alors " + M("n^2") + " est impair", "n = 2k + 1", "(2k + 1)^2 = 2(\\ldots) + 1", "2*k^2+2*k", "(2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1", "4*k^2+4*k", "impair-carre"],
-["Si " + M("n") + " est pair, alors " + M("n^2") + " est un multiple de 4", "n = 2k", "(2k)^2 = 4(\\ldots)", "k^2", "(2k)^2 = 4k^2 = 4(k^2)", "2*k^2", "pair-carre"],
-["Le produit de deux impairs est impair", "2k + 1 \\text{ et } 2m + 1", "(2k + 1)(2m + 1) = 2(\\ldots) + 1", "2*k*m+k+m", "(2k + 1)(2m + 1) = 4km + 2k + 2m + 1 = 2(2km + k + m) + 1", "4*k*m+1", "produit-impairs"],
-["Le produit de deux pairs consécutifs est un multiple de 4", "2k \\text{ et } 2k + 2", "2k(2k + 2) = 4(\\ldots)", "k^2+k", "2k(2k + 2) = 4k^2 + 4k = 4(k^2 + k)", "4*k^2+4*k", "produit-pairs"]]);
-return QX("Démonstration : « " + v[0] + " ». On écrit " + M(v[1]) + " (entiers). Complète : " + M(v[2]) + ". Que met-on dans la parenthèse ?", v[3],
-M(v[4]) + ". La parenthèse est un entier : c'est démontré.",
-{ ctx: v[6], guide: [GX("Développe d'abord.", v[3].includes("m") ? "4*k*m+2*k+2*m+1" : v[5] === "2*k^2" ? "4*k^2" : v[5] + (v[6] === "impair-carre" ? "+1" : ""), M(v[4].split(" = ")[1]) + "."), GX("Mets en évidence : contenu de la parenthèse ?", v[3], M(v[4]) + ".")],
-traps: [TX(v[5], "Il faut encore mettre en évidence : la parenthèse contient l'expression divisée par le facteur."), TX(v[3] + "+1", "Le « + 1 » reste à l'extérieur de la parenthèse.")] }); },
-
-() => { const d = pk([7, 11, 13, 17]), a = ri(2, 6), b = ri(2, 6), minus = R.rand() < 0.4;
-return QX("Démonstration : « si " + M("x") + " et " + M("y") + " sont des multiples de " + M(d) + ", alors " + M(a + "x " + (minus ? "-" : "+") + " " + b + "y") + " aussi ». On écrit " + M("x = " + d + "k") + " et " + M("y = " + d + "m") + ". Complète : " + M(a + "x " + (minus ? "-" : "+") + " " + b + "y = " + d + "\\,(\\ldots)") + ".", a + "*k" + (minus ? "-" : "+") + b + "*m",
-M(a + "x " + (minus ? "-" : "+") + " " + b + "y = " + a * d + "k " + (minus ? "-" : "+") + " " + b * d + "m = " + d + "(" + a + "k " + (minus ? "-" : "+") + " " + b + "m)") + ", et " + M(a + "k " + (minus ? "-" : "+") + " " + b + "m") + " est un entier.",
-{ ctx: "multiples-somme", guide: [GX("Remplace " + M("x") + " et " + M("y") + " et développe.", a * d + "*k" + (minus ? "-" : "+") + b * d + "*m", M(a * d + "k " + (minus ? "-" : "+") + " " + b * d + "m") + "."), GX("Mets " + M(d) + " en évidence.", a + "*k" + (minus ? "-" : "+") + b + "*m", M(d + "(" + a + "k " + (minus ? "-" : "+") + " " + b + "m)") + ".")],
-traps: [TX("k" + (minus ? "-" : "+") + "m", "Les coefficients " + a + " et " + b + " restent dans la parenthèse."), TX(a * d + "*k" + (minus ? "-" : "+") + b * d + "*m", "Il faut mettre " + d + " en évidence.")] }); },
+const ptR=()=>[R.int(-6,6),R.int(-6,6)];
+const sqX=(a)=>(a?"(x"+sg(-a)+")^2":"x^2");
+const CART={
+2:[
+()=>{const A=ptR(),B=ptR(),C=ptR();const D=[A[0]+C[0]-B[0],A[1]+C[1]-B[1]];
+if((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0])===0)return null;
+return QP("Soit "+M(pt("A",...A))+", "+M(pt("B",...B))+" et "+M(pt("C",...C))+". Donne les coordonnées du point "+M("D")+" tel que "+M("ABCD")+" soit un parallélogramme. Réponds « x ; y ».",D,
+M("ABCD")+" parallélogramme ⟺ "+M("\\vec{AD} = \\vec{BC}")+" : "+M("\\vec{BC} = "+vcT(C[0]-B[0],C[1]-B[1]))+", donc "+M(pt("D",...D))+".",
+{ctx:"parallelogramme",guide:[GP("Composantes de "+M("\\vec{BC}")+" ?",[C[0]-B[0],C[1]-B[1]],M(vcT(C[0]-B[0],C[1]-B[1]))+"."),GP("Coordonnées de "+M("D = A + \\vec{BC}")+" ?",D,M(pt("D",...D))+".")],
+traps:[TP([B[0]+C[0]-A[0],B[1]+C[1]-A[1]],"C'est le point tel que ABDC est un parallélogramme : l'ordre des lettres compte (AD = BC)."),TP([A[0]+B[0]-C[0],A[1]+B[1]-C[1]],"Dans ABCD, [AC] et [BD] sont les diagonales : D = A + C − B."),TP([C[0]-B[0],C[1]-B[1]],"Ce sont les composantes de BC ; ajoute-les à A.")]});},
+()=>{const A=ptR(),B=ptR();if(A[0]===B[0]&&A[1]===B[1])return null;const S=[2*B[0]-A[0],2*B[1]-A[1]];
+return QP("Donne les coordonnées du symétrique "+M("A'")+" de "+M(pt("A",...A))+" par rapport à "+M(pt("B",...B))+". Réponds « x ; y ».",S,
+M("B")+" est le milieu de "+M("[AA']")+" : "+M("A' = 2B - A")+", donc "+M(pt("A'",...S))+".",
+{ctx:"symetrique",guide:[GP("Composantes de "+M("\\vec{AB}")+" ?",[B[0]-A[0],B[1]-A[1]],M(vcT(B[0]-A[0],B[1]-A[1]))+"."),GP(M("A' = B + \\vec{AB}")+" ?",S,M(pt("A'",...S))+".")],
+traps:[TP([(A[0]+B[0])/ 2,(A[1]+B[1])/ 2],"C'est le milieu de [AB] ; ici B est le milieu de [AA']."),TP([B[0]-A[0],B[1]-A[1]],"Ce sont les composantes de AB ; ajoute-les à B.")]});},
+()=>{const A=ptR(),k=pk([3,4]),j=R.int(1,k-1),u=[nz(-3,3)*k,nz(-3,3)*k],B=[A[0]+u[0],A[1]+u[1]],P=[A[0]+u[0]*j/ k,A[1]+u[1]*j/ k];
+const fr=j+"/"+k,frT="\\frac{"+j+"}{"+k+"}";
+return QP("Soit "+M(pt("A",...A))+" et "+M(pt("B",...B))+". Donne les coordonnées du point "+M("P")+" de "+M("[AB]")+" tel que "+M("\\vec{AP} = "+frT+"\\,\\vec{AB}")+". Réponds « x ; y ».",P,
+M("\\vec{AB} = "+vcT(...u))+", "+M(frT+"\\vec{AB} = "+vcT(u[0]*j/ k,u[1]*j/ k))+", donc "+M(pt("P",...P))+".",
+{ctx:"partage",guide:[GP("Composantes de "+M("\\vec{AB}")+" ?",u,M(vcT(...u))+"."),GP("Coordonnées de "+M("P = A + "+frT+"\\vec{AB}")+" ?",P,M(pt("P",...P))+".")],
+traps:[TP([u[0]*j/ k,u[1]*j/ k],"Ce sont les composantes de AP : ajoute-les aux coordonnées de A."),TP([B[0]-u[0]*j/ k,B[1]-u[1]*j/ k],"On part de A (AP = "+fr+" AB), pas de B.")]});},
 ],
-2: [
-
-() => { const a = ri(2, 9);
-return QN("Démontre que " + M("(n + " + a + ")^2 - (n - " + a + ")^2") + " est toujours un multiple d'un même entier, quel que soit l'entier " + M("n") + ". Quel est le plus grand entier qui divise toujours cette expression ?", 4 * a,
-M("(n + " + a + ")^2 - (n - " + a + ")^2 = n^2 + " + 2 * a + "n + " + a * a + " - (n^2 - " + 2 * a + "n + " + a * a + ") = " + 4 * a + "n") + ". C'est un multiple de " + M(4 * a) + " ; pour " + M("n = 1") + ", on obtient exactement " + M(4 * a) + ", donc aucun entier plus grand ne divise toujours.",
-{ ctx: "diff-carres-a", guide: [GS("Développe et réduis : on obtient " + M("c \\cdot n") + ". Que vaut " + M("c") + " ?", 4 * a, M(4 * a + "n") + "."), GS("Valeur pour " + M("n = 1") + " ?", 4 * a, M(4 * a) + " : le plus grand diviseur commun est " + M(4 * a) + ".")],
-traps: [TR(2 * a, "Développe les deux carrés : il reste " + 4 * a + "n, pas " + 2 * a + "n."), TR(a * a, "Les termes " + a * a + " s'annulent."), TR(4, "4 divise toujours, mais " + 4 * a + " aussi.")] }); },
-
-() => { const a = ri(2, 12), Sq = R.rand() < 0.5;
-return QN(Sq ? "Pour quelle valeur de " + M("b") + " l'expression " + M("(n - " + a + ")(n + " + a + ") + b") + " est-elle égale à " + M("n^2") + " pour tout entier " + M("n") + " ?" : "On constate : " + M((a + 2) + " \\cdot " + (3 * a + 2)) + " + ? = " + M((2 * a + 2) + "^2") + ". En général, " + M("(n - " + a + ")(n + " + a + ") + b = n^2") + " pour tout " + M("n") + ". Que vaut " + M("b") + " ?", a * a,
-M("(n - " + a + ")(n + " + a + ") = n^2 - " + a * a) + " : il faut ajouter " + M("b = " + a * a) + ". (Le produit de l'entier situé " + a + " avant " + M("n") + " par celui situé " + a + " après, augmenté de " + M(a * a) + ", est le carré de " + M("n") + ".)",
-{ ctx: Sq ? "carre-b" : "carre-exemple", guide: [GS("Développe : " + M("(n - " + a + ")(n + " + a + ") = n^2 - c") + ". Que vaut " + M("c") + " ?", a * a, M("n^2 - " + a * a) + "."), GS(M("b") + " = ?", a * a, M(a * a) + ".")],
-traps: [TR(2 * a, "(n − a)(n + a) = n² − a² : c'est a², pas 2a."), TR(-a * a, "On ajoute b pour compenser le « − " + a * a + " »."), TR(a, "Il faut le carré de " + a + ".")] }); },
-
-() => { const v = pk(DIVBANK);
-return QN("Quel est le plus grand entier qui divise toujours " + v[0].replace(/n\^3 - n|\(2n \+ 1\)\^2 - 1|n\^2\(n\^2 - 1\)/, (m) => M(m)) + " ?", v[1],
-M(v[2]) + " ; " + v[3].replace(/(\d+) − (\d+) = (\d+)/, (m) => M(m.replace("−", "-"))) + " : le plus grand diviseur toujours présent est " + M(v[1]) + ".",
-{ ctx: "divbank-" + v[1] + "-" + v[0].length, guide: [GS("Calcule l'expression pour la plus petite valeur (ou les plus petits nombres) : résultat ?", v[1], v[3] + "."), GS("Démontre (" + M(v[2]) + ") : plus grand diviseur toujours présent ?", v[1], M(v[1]) + ".")],
-traps: [TR(v[1] / 2, "C'est un diviseur, mais pas le plus grand : écris l'expression sous forme factorisée."), TR(v[1] * 2, "Pour la plus petite valeur, on obtient " + v[1] + " : " + v[1] * 2 + " ne divise pas toujours.")] }); },
-],
-3: [
-
-() => { const v = pk(["prog", "carres"]);
-if (v === "carres") { const a = ri(2, 9);
-return QN("Programme : « Choisis un nombre " + M("x \\neq 0") + ". Calcule le carré de " + M("x + " + a) + ", soustrais le carré de " + M("x - " + a) + ", puis divise par " + M("x") + ". » Démontre que le résultat ne dépend pas de " + M("x") + ". Quel est-il ?", 4 * a,
-M("\\frac{(x + " + a + ")^2 - (x - " + a + ")^2}{x} = \\frac{" + 4 * a + "x}{x} = " + 4 * a) + ".",
-{ ctx: "prog-carres", guide: [GS("Développe et réduis " + M("(x + " + a + ")^2 - (x - " + a + ")^2") + " : on obtient " + M("c \\cdot x") + ". Que vaut " + M("c") + " ?", 4 * a, M(4 * a + "x") + "."), GS("Divisé par " + M("x") + " ?", 4 * a, M(4 * a) + ".")],
-traps: [TR(2 * a, "Les deux doubles produits ne s'annulent pas : soustraire un terme négatif, c'est l'ajouter."), TR(2 * a * a, "Les carrés " + a * a + " s'annulent.")] }); }
-const a = ri(3, 30), b = pk([2, 3, 4, 5]), c = pk([2, 5, 10, 3, 4].filter((z) => (a * b) % z === 0 && z !== b)); if (!c) return null; const res = (a * b) / c; if ([a, b, c, 0, 1].includes(res)) return null;
-return QN("Programme : « Choisis un nombre. Ajoute " + M(a) + ". Multiplie par " + M(b) + ". Soustrais " + M(b) + " fois le nombre de départ. Divise par " + M(c) + ". » Démontre que le résultat est toujours le même. Quel est-il ?", res,
-M("\\frac{" + b + "(x + " + a + ") - " + b + "x}{" + c + "} = \\frac{" + b * a + "}{" + c + "} = " + res) + " : le nombre de départ disparaît.",
-{ ctx: "prog-constant", guide: [GS("Avec " + M("x") + " le nombre de départ, réduis " + M(b + "(x + " + a + ") - " + b + "x") + ". Résultat ?", a * b, M(a * b) + "."), GS("Divisé par " + M(c) + " ?", res, M(res) + ".")],
-traps: [TR(a * b, "Il reste à diviser par " + c + "."), TR(a, "Le " + b + " multiplie aussi le " + a + ".")] }); },
-
-() => { const v = pk(["9", "7", "11"]);
-if (v === "9") return QX("Critère de divisibilité par 9 : on écrit un nombre de trois chiffres " + M("N = 100a + 10b + c") + ". Complète : " + M("N - (a + b + c) = 9\\,(\\ldots)") + ".", "11*a+b",
-M("N - (a + b + c) = 99a + 9b = 9(11a + b)") + " : " + M("N") + " et la somme de ses chiffres ont le même reste dans la division par 9 (et par 3).",
-{ ctx: "critere-9", guide: [GX("Calcule " + M("N - (a + b + c)") + " réduit.", "99*a+9*b", M("99a + 9b") + "."), GX("Mets 9 en évidence.", "11*a+b", M("9(11a + b)") + ".")],
-traps: [TX("11*a+b+c", "Le c s'annule : 100a + 10b + c − a − b − c."), TX("99*a+9*b", "Il faut mettre 9 en évidence.")] });
-if (v === "11") return QX("Démontre : « un nombre de deux chiffres plus son renversé est un multiple de 11 ». Avec " + M("10a + b") + " et " + M("10b + a") + ", complète : " + M("(10a + b) + (10b + a) = 11\\,(\\ldots)") + ".", "a+b",
-M("11a + 11b = 11(a + b)") + ".", { ctx: "critere-11", guide: [GX("Somme réduite ?", "11*a+11*b", M("11a + 11b") + "."), GX("Mets 11 en évidence.", "a+b", M("11(a + b)") + ".")], traps: [TX("11*a+11*b", "Il faut mettre 11 en évidence."), TX("10*a+b", "Additionne les deux nombres.")] });
-return QX("Critère de divisibilité par 7 : on écrit " + M("N = 10k + m") + " (" + M("k") + " dizaines, " + M("m") + " unités) et on suppose " + M("k + 5m = 7p") + ". Alors " + M("k = 7p - 5m") + ". Complète : " + M("N = 7\\,(\\ldots)") + ".", "10*p-7*m",
-M("N = 10(7p - 5m) + m = 70p - 49m = 7(10p - 7m)") + " : " + M("N") + " est un multiple de 7.",
-{ ctx: "critere-7", guide: [GX("Remplace " + M("k") + " dans " + M("10k + m") + " et réduis.", "70*p-49*m", M("70p - 49m") + "."), GX("Mets 7 en évidence.", "10*p-7*m", M("7(10p - 7m)") + ".")],
-traps: [TX("10*p-5*m", "Réduis d'abord : −50m + m = −49m."), TX("70*p-49*m", "Il faut mettre 7 en évidence.")] }); },
-
-() => { const d = pk([2, 3, 5, 7]);
-return QX("Par l'absurde : on suppose " + M("\\sqrt{" + d + "} = \\frac{p}{q}") + " (fraction irréductible). Alors " + M("p^2 = " + d + "q^2") + ", donc " + M("p") + " est un multiple de " + d + " : " + M("p = " + d + "k") + ". En remplaçant, " + M("q^2 = \\ldots") + ". Écris " + M("q^2") + " en fonction de " + M("k") + ".", d + "*k^2",
-M(d * d + "k^2 = " + d + "q^2") + " donne " + M("q^2 = " + d + "k^2") + " : " + M("q") + " est aussi un multiple de " + d + ". Alors " + M("p") + " et " + M("q") + " sont divisibles par " + d + " : la fraction n'est pas irréductible, contradiction. Donc " + M("\\sqrt{" + d + "}") + " est irrationnel.",
-{ ctx: "absurde-" + d, guide: [GX("Remplace " + M("p = " + d + "k") + " dans " + M("p^2") + ".", d * d + "*k^2", M("(" + d + "k)^2 = " + d * d + "k^2") + "."), GX("Divise " + M(d * d + "k^2 = " + d + "q^2") + " par " + M(d) + ".", d + "*k^2", M("q^2 = " + d + "k^2") + ".")],
-traps: [TX(d * d + "*k^2", "C'est p² : divise par " + d + " pour obtenir q²."), TX(d + "*k", "(" + d + "k)² = " + d * d + "k² : n'oublie pas le carré.")] }); },
+3:[
+()=>{const A=ptR(),u=[nz(-6,6),nz(-6,6)],v=[nz(-6,6),nz(-6,6)],det=u[0]*v[1]-u[1]*v[0];if(!det||Math.abs(det)<6)return null;
+const B=[A[0]+u[0],A[1]+u[1]],C=[A[0]+v[0],A[1]+v[1]],ar=Math.abs(det)/ 2;
+return QN("Calcule l'aire du triangle "+M("ABC")+" avec "+M(pt("A",...A))+", "+M(pt("B",...B))+" et "+M(pt("C",...C))+".",ar,
+M("\\vec{AB} = "+vcT(...u))+", "+M("\\vec{AC} = "+vcT(...v))+" ; "+M("\\det(\\vec{AB}, \\vec{AC}) = "+fT(u[0])+" \\cdot "+(v[1]<0?"("+v[1]+")":v[1])+" - "+(u[1]<0?"("+u[1]+")":u[1])+" \\cdot "+(v[0]<0?"("+v[0]+")":v[0])+" = "+det)+", aire "+M("= \\frac{|"+det+"|}{2} = "+fT(ar))+".",
+{ctx:"aire-determinant",guide:[GP("Composantes de "+M("\\vec{AB}")+" ?",u,M(vcT(...u))+"."),GP("Composantes de "+M("\\vec{AC}")+" ?",v,M(vcT(...v))+"."),GN(M("\\det(\\vec{AB}, \\vec{AC})")+" ?",det,M(det)+"."),GN("Aire ?",ar,M("\\frac{|"+det+"|}{2} = "+fT(ar))+".")],
+traps:[TR(Math.abs(det),"Le déterminant donne l'aire du parallélogramme : divise par 2."),TR(Math.abs(u[0]*v[1]+u[1]*v[0])/ 2,"Déterminant : x₁y₂ − y₁x₂ (une soustraction)."),TR(Math.abs(u[0]*v[0]+u[1]*v[1])/ 2,"C'est le produit scalaire : l'aire utilise le déterminant.")]});},
+()=>{const A=ptR(),B=ptR();if(A[0]===B[0])return null;const x=(B[0]**2+B[1]**2-A[0]**2-A[1]**2)/(2*(B[0]-A[0]));if(den(x)>2||A[1]**2===B[1]**2)return null;
+return QN("Sur l'axe des abscisses, quel point "+M("P(x \\,;\\, 0)")+" est à égale distance de "+M(pt("A",...A))+" et de "+M(pt("B",...B))+" ? Donne "+M("x")+".",x,
+M("PA^2 = PB^2")+" : "+M(sqX(A[0])+" + "+A[1]**2+" = "+sqX(B[0])+" + "+B[1]**2)+", les "+M("x^2")+" s'éliminent : "+M("x = "+fT(x))+".",
+{ctx:"equidistant",guide:[GN("Développe "+M("PA^2 = PB^2")+" : les termes en "+M("x^2")+" s'éliminent. Coefficient de "+M("x")+" dans "+M("PA^2 - PB^2")+" ?",2*(B[0]-A[0]),M("-2 \\cdot "+par(A[0])+" + 2 \\cdot "+par(B[0])+" = "+2*(B[0]-A[0]))+"."),GN(M("x")+" ?",x,M("x = "+fT(x))+".")],
+traps:[TR((A[0]+B[0])/ 2,"C'est l'abscisse du milieu de [AB] : il n'est pas sur l'axe des abscisses en général."),TR(-x,"Vérifie le signe en résolvant l'équation du 1er degré.")]});},
+()=>{const A=ptR(),p=pk([1,2,-1,-2,3]),q=nz(-5,5),B=[A[0]+p,A[1]+q],c=R.int(-6,6),t=c-A[1];const s=-q*t/ p;if(!Number.isInteger(s)||t===0)return null;const k=A[0]+s,C=[k,c];if(k===0||k===1)return null;
+return QN("Soit "+M(pt("A",...A))+", "+M(pt("B",...B))+" et "+M("C(k \\,;\\, "+c+")")+". Pour quelle valeur de "+M("k")+" le triangle "+M("ABC")+" est-il rectangle en "+M("A")+" ?",k,
+"Rectangle en "+M("A")+" ⟺ "+M("\\vec{AB} \\cdot \\vec{AC} = 0")+" : "+M(cfac(p,"k",A[0])+sg(q)+" \\cdot "+par(t)+" = 0")+", donc "+M("k = "+k)+".",
+{ctx:"angle-droit",guide:[GP("Composantes de "+M("\\vec{AB}")+" ?",[p,q],M(vcT(p,q))+"."),GN(M("\\vec{AB} \\cdot \\vec{AC} = 0")+" : valeur de "+M("k")+" ?",k,M("k = "+k)+".")],
+traps:[TR(A[0]-s,"Vérifie le signe : AB · AC = "+p+"(k − "+A[0]+") + "+q+" · "+(t<0?"("+t+")":t)+"."),TR(A[0]+p*t/ q,"C'est la condition de colinéarité (déterminant nul) : pour un angle droit, le produit scalaire est nul.")]});},
 ],
 };
+const par=(v)=>(v<0?"("+fT(v)+")":fT(v));
+CART[1]=[ancien("cart",1),ancien("cart",2)];
 
 
-
-const PAIRS = [
-() => { const a = pk([3, 4, 5, 6, 7]), k = pk([2, 3]); return { ctx: "multiples", P: M("n") + " est un multiple de " + M(a * k), Q: M("n") + " est un multiple de " + M(a), nP: M("n") + " n'est pas un multiple de " + M(a * k), nQ: M("n") + " n'est pas un multiple de " + M(a), pq: true, qp: false, why: M(a * k + "k = " + a + " \\cdot " + k + "k") + " ; mais " + M(a) + " n'est pas un multiple de " + M(a * k) }; },
-() => ({ ctx: "pair-carre", P: M("n") + " est pair", Q: M("n^2") + " est pair", nP: M("n") + " est impair", nQ: M("n^2") + " est impair", pq: true, qp: true, why: "théorème du cours : " + M("n") + " pair " + M("\\Leftrightarrow n^2") + " pair" }),
-() => { const c = ri(2, 9); return { ctx: "carre-egal", P: M("x = " + c), Q: M("x^2 = " + c * c), nP: M("x \\neq " + c), nQ: M("x^2 \\neq " + c * c), pq: true, qp: false, why: M("x = -" + c) + " vérifie " + M("x^2 = " + c * c) }; },
-() => ({ ctx: "termine-0", P: M("n") + " se termine par 0", Q: M("n") + " est un multiple de 5", nP: M("n") + " ne se termine pas par 0", nQ: M("n") + " n'est pas un multiple de 5", pq: true, qp: false, why: "15 est un multiple de 5 qui ne se termine pas par 0" }),
-() => ({ ctx: "mult4-termine4", P: M("n") + " est un multiple de 4", Q: M("n") + " se termine par 4", nP: M("n") + " n'est pas un multiple de 4", nQ: M("n") + " ne se termine pas par 4", pq: false, qp: false, why: "8 est un multiple de 4 qui ne se termine pas par 4, et 14 se termine par 4 sans être un multiple de 4" }),
-() => ({ ctx: "produit-nul", P: M("xy = 0"), Q: M("x = 0") + " ou " + M("y = 0"), nP: M("xy \\neq 0"), nQ: M("x \\neq 0") + " et " + M("y \\neq 0"), pq: true, qp: true, why: "un produit est nul si et seulement si l'un des facteurs est nul" }),
-() => { const a = ri(2, 6), b = ri(2, 6); return { ctx: "somme-xy", P: M("x = " + a) + " et " + M("y = " + b), Q: M("x + y = " + (a + b)), nP: M("x \\neq " + a) + " ou " + M("y \\neq " + b), nQ: M("x + y \\neq " + (a + b)), pq: true, qp: false, why: M("x = " + (a + b - 1)) + " et " + M("y = 1") + " donnent aussi " + M(a + b) }; },
-() => ({ ctx: "mult6", P: M("n") + " est un multiple de 6", Q: M("n") + " est pair et multiple de 3", nP: M("n") + " n'est pas un multiple de 6", nQ: M("n") + " est impair ou n'est pas un multiple de 3", pq: true, qp: true, why: "6 = 2 · 3, et 2 et 3 n'ont pas de diviseur commun" }),
-() => ({ ctx: "mult8", P: M("n") + " est un multiple de 8", Q: M("n") + " est un multiple de 2 et de 4", nP: M("n") + " n'est pas un multiple de 8", nQ: M("n") + " n'est pas un multiple de 2 ou pas un multiple de 4", pq: true, qp: false, why: "4 est un multiple de 2 et de 4, mais pas de 8" }),
-() => { const c = ri(2, 9); return { ctx: "plus-grand", P: M("x > " + c), Q: M("x^2 > " + c * c), nP: M("x \\le " + c), nQ: M("x^2 \\le " + c * c), pq: true, qp: false, why: M("x = -" + (c + 1)) + " vérifie " + M("x^2 > " + c * c) + " mais pas " + M("x > " + c) }; },
-() => ({ ctx: "carre-losange", P: M("ABCD") + " est un carré", Q: M("ABCD") + " est un losange", nP: M("ABCD") + " n'est pas un carré", nQ: M("ABCD") + " n'est pas un losange", pq: true, qp: false, why: "un losange non rectangle n'est pas un carré" }),
-() => ({ ctx: "pythagore", P: "le triangle " + M("ABC") + " est rectangle en " + M("C"), Q: M("AB^2 = AC^2 + BC^2"), nP: "le triangle " + M("ABC") + " n'est pas rectangle en " + M("C"), nQ: M("AB^2 \\neq AC^2 + BC^2"), pq: true, qp: true, why: "théorème de Pythagore et sa réciproque" }),
-() => { const c = ri(2, 9); return { ctx: "xcx", P: M("x^2 = " + c + "x"), Q: M("x = " + c), nP: M("x^2 \\neq " + c + "x"), nQ: M("x \\neq " + c), pq: false, qp: true, why: M("x = 0") + " vérifie " + M("x^2 = " + c + "x") }; },
-() => ({ ctx: "premier-impair", P: M("n") + " est premier", Q: M("n") + " est impair", nP: M("n") + " n'est pas premier", nQ: M("n") + " est pair", pq: false, qp: false, why: "2 est premier et pair ; 9 est impair et pas premier" }),
-];
-const swap = (s) => (R.rand() < 0.5 ? s : { ...s, P: s.Q, Q: s.P, nP: s.nQ, nQ: s.nP, pq: s.qp, qp: s.pq });
-
-const ctxOf = (s) => { const t = s.P + s.Q, mt = (t.match(/\\\([\s\S]*?\\\)/g) || []).join(" ").replace(/\\[a-zA-Z]+/g, " "), hx = /x/.test(mt), hy = /y/.test(mt);
-return /ABC/.test(t) ? "" : hx && hy ? " (" + M("x") + " et " + M("y") + " sont des réels)" : hx ? " (" + M("x") + " est un réel)" : hy ? " (" + M("y") + " est un réel)" : " (" + M("n") + " est un entier naturel)"; };
-const LIFE = [
-{ c: "parapluie", H: "il pleut quand Léa sort", C: "Léa prend son parapluie", nH: "il ne pleut pas quand Léa sort", nC: "Léa n'a pas son parapluie" },
-{ c: "jazz", H: "Sam aime le jazz", C: "Sam écoute souvent du jazz", nH: "Sam n'aime pas le jazz", nC: "Sam n'écoute pas souvent de jazz" },
-{ c: "astronautes", H: "une personne est un astronaute américain", C: "elle porte une chemise rouge", nH: "elle n'est pas un astronaute américain", nC: "elle ne porte pas de chemise rouge" },
-{ c: "batterie", H: "la batterie du téléphone est vide", C: "le téléphone est éteint", nH: "la batterie n'est pas vide", nC: "le téléphone est allumé" },
-{ c: "vitrine", H: "le magasin est ouvert", C: "la vitrine est éclairée", nH: "le magasin est fermé", nC: "la vitrine n'est pas éclairée" },
-];
-
-const bilan = (ans) => " Réponse : " + (ans.length ? ans.join(" ; ") : "aucune") + ".";
-const IM = {
-1: [
-
-() => { const s = swap(pk(PAIRS)()), ans = [s.pq ? 1 : 0, s.qp ? 2 : 0].filter((x) => x);
-return QSet("On considère les énoncés P : « " + s.P + " » et Q : « " + s.Q + " »" + ctxOf(s) + ". Lesquelles de ces implications sont vraies ?" + liste([M("P " + IMPL + " Q"), M("Q " + IMPL + " P")]) + "<br>" + ASK_NUM, ans,
-"(1) " + (s.pq ? "vraie" : "fausse") + ", (2) " + (s.qp ? "vraie" : "fausse") + " : " + s.why + "." + (ans.length === 2 ? " On écrit " + M("P \\Leftrightarrow Q") + "." : "") + bilan(ans),
-{ ctx: "sens-" + s.ctx, guide: [GSet("Pour chaque implication, cherche un contre-exemple (hypothèse vraie, conclusion fausse). Lesquelles sont vraies ?", ans, s.why + ".")],
-traps: [ans.length === 2 ? TSt([1], "La réciproque est vraie aussi : c'est une équivalence.") : TSt([1, 2], "Une des deux a un contre-exemple : " + s.why + "."), ans.length === 1 ? TSt([3 - ans[0]], "C'est l'autre sens qui est vrai.") : null, ans.length ? TNone("Teste avec un exemple : l'hypothèse vraie entraîne-t-elle la conclusion ?") : TSt([1], "Contre-exemple : " + s.why + ".")] }); },
-
-() => { let s; do s = pk(PAIRS)(); while (!s.pq); const want = pk(["réciproque", "contraposée"]), opts = sh([["rec", "si " + s.Q + ", alors " + s.P], ["contra", "si " + s.nQ + ", alors " + s.nP], ["inv", "si " + s.nP + ", alors " + s.nQ]]), k = opts.findIndex((o) => o[0] === (want === "réciproque" ? "rec" : "contra")) + 1;
-return QN("Implication : « si " + s.P + ", alors " + s.Q + " »" + ctxOf(s) + ". Laquelle de ces phrases est sa " + want + " ?" + liste(opts.map((o) => "« " + o[1] + " »")) + "<br>Écris son numéro.", k,
-"La réciproque échange hypothèse et conclusion ; la contraposée les échange et les nie : « si " + s.nQ + ", alors " + s.nP + " ». La " + want + " est la phrase (" + k + ").",
-{ ctx: "reconnaitre-" + (want === "réciproque" ? "rec" : "contra"), shownOk: true, guide: [GS(want === "réciproque" ? "Réciproque : on échange hypothèse et conclusion. Numéro ?" : "Contraposée : on échange ET on nie les deux. Numéro ?", k, "(" + k + ").")],
-traps: opts.map((o, i) => (o[0] === (want === "réciproque" ? "rec" : "contra") ? null : TR(i + 1, o[0] === "inv" ? "Celle-ci nie sans échanger : ce n'est ni la réciproque ni la contraposée." : o[0] === "rec" ? "C'est la réciproque (échange sans négation)." : "C'est la contraposée (échange et négation)."))) }); },
-
-() => { const L = pk(LIFE), all = [["ok", "On constate que " + L.H + ". On en conclut que " + L.C + "."], ["contra", "On constate que " + L.nC + ". On en conclut que " + L.nH + "."], ["rec", "On constate que " + L.C + ". On en conclut que " + L.H + "."], ["inv", "On constate que " + L.nH + ". On en conclut que " + L.nC + "."]];
-let ch; do ch = sh(all).slice(0, 3); while (!ch.some((x) => x[0] === "ok" || x[0] === "contra") || !ch.some((x) => x[0] === "rec" || x[0] === "inv")); const ans = ch.map((x, i) => (x[0] === "ok" || x[0] === "contra" ? i + 1 : 0)).filter((x) => x);
-return QSet("On sait que l'implication « si " + L.H + ", alors " + L.C + " » est vraie. Quels raisonnements sont corrects (conclusion certaine) ?" + liste(ch.map((x) => x[1])) + "<br>" + ASK_NUM, ans,
-ch.map((x, i) => "(" + (i + 1) + ") " + (x[0] === "ok" ? "correct (l'implication elle-même)" : x[0] === "contra" ? "correct (contraposée)" : x[0] === "rec" ? "incorrect (réciproque)" : "incorrect (on nie sans échanger)")).join(" ; ") + "." + bilan(ans),
-{ ctx: "vie-" + L.c, guide: [GSet("Une implication vraie a une contraposée vraie, mais sa réciproque peut être fausse. Raisonnements corrects ?", ans, ans.join(", ") + ".")],
-traps: [TSt(ch.map((x, i) => (x[0] === "rec" || x[0] === "inv" ? i + 1 : 0)).filter((x) => x), "Ce sont les raisonnements faux : réciproque ou négation sans échange."), TSt([1, 2, 3], "La réciproque d'une implication vraie n'est pas forcément vraie.")] }); },
-],
-2: [
-
-() => { const s = swap(pk(PAIRS)()), n = (s.pq ? 2 : 0) + (s.qp ? 1 : 0);
-return QN("Implication : « si " + s.P + ", alors " + s.Q + " »" + ctxOf(s) + ". Parmi cette implication, sa réciproque et sa contraposée, combien sont vraies ?", n,
-"L'implication est " + (s.pq ? "vraie" : "fausse") + ", donc sa contraposée aussi ; la réciproque est " + (s.qp ? "vraie" : "fausse") + " (" + s.why + "). Total : " + M(n) + ".",
-{ ctx: "compte-" + s.ctx, guide: [GS("Combien parmi l'implication et sa contraposée (elles ont toujours la même valeur) : 0 ou 2 ?", s.pq ? 2 : 0, s.pq ? "Les deux sont vraies." : "Les deux sont fausses."), GS("Total avec la réciproque ?", n, M(n) + ".")],
-traps: [TR(s.pq ? (s.qp ? 2 : 3) : s.qp ? 2 : 1, "Une implication et sa contraposée sont toujours vraies ensemble ou fausses ensemble."), TR(s.pq ? 1 : 2, "Teste aussi la réciproque séparément.")] }); },
-
-() => { const L = [2, 3, 4, 6, 8, 9, 12, 15, 18, 20]; const a = pk(L), b = pk(L.filter((x) => x !== a)), ans = [a % b === 0 ? 1 : 0, b % a === 0 ? 2 : 0].filter((x) => x);
-const ce1 = a % b ? a : null, ce2 = b % a ? b : null;
-return QSet("Soit " + M("n") + " un entier. P : « " + M("n") + " est un multiple de " + M(a) + " », Q : « " + M("n") + " est un multiple de " + M(b) + " ». Lesquelles sont vraies ?" + liste([M("P " + IMPL + " Q"), M("Q " + IMPL + " P")]) + "<br>" + ASK_NUM, ans,
-"(1) " + (ce1 ? "fausse : " + M(a) + " est un multiple de " + M(a) + " mais pas de " + M(b) : "vraie : " + M(a + " = " + b + " \\cdot " + a / b) + ", donc tout multiple de " + M(a) + " est un multiple de " + M(b)) + " ; (2) " + (ce2 ? "fausse : " + M(b) + " n'est pas un multiple de " + M(a) : "vraie : " + M(b + " = " + a + " \\cdot " + b / a)) + "." + bilan(ans),
-{ ctx: "multiples-ab", guide: [GSet("P ⇒ Q est vraie si " + M(b) + " divise " + M(a) + " ; Q ⇒ P si " + M(a) + " divise " + M(b) + ". Lesquelles ?", ans, nums(ans) + ".")],
-traps: [ans.length ? TNone("Un des deux nombres divise l'autre.") : TSt([1], a + " n'est pas un multiple de " + b + " : " + a + " lui-même est un contre-exemple."), ans.length === 1 ? TSt([3 - ans[0]], "C'est l'autre sens.") : null] }); },
-
-() => { const b = pk([3, 4, 5, 6, 7, 9]), k = pk([2, 3, 4]), a = b * k, ce = k === 2 ? 3 * b : 2 * b;
-return QN("L'implication « si " + M("n") + " est un multiple de " + M(a) + ", alors " + M("n") + " est un multiple de " + M(b) + " » est vraie. Sa réciproque est fausse. Quel est le plus petit contre-exemple " + M("n > " + b) + " à cette réciproque ?", ce,
-"Réciproque : « si " + M("n") + " est un multiple de " + M(b) + ", alors c'est un multiple de " + M(a) + " ». Contre-exemple : un multiple de " + M(b) + " qui n'est pas un multiple de " + M(a) + ". Après " + M(b) + " : " + M(2 * b) + (k === 2 ? " est un multiple de " + M(a) + ", donc " + M(3 * b) : "") + ".",
-{ ctx: "ce-reciproque", guide: [GS("Un contre-exemple vérifie l'hypothèse de la réciproque (multiple de " + M(b) + ") sans sa conclusion. Multiples de " + M(b) + " après " + M(b) + " : le premier ?", 2 * b, M(2 * b) + "."), GS("Plus petit qui n'est pas un multiple de " + M(a) + " ?", ce, M(ce) + ".")],
-traps: [TR(a, a + " est un multiple de " + a + " : la conclusion est vraie."), TR(k === 2 ? 2 * b : 3 * b, k === 2 ? 2 * b + " = " + a + " est un multiple de " + a + "." : "Il y en a un plus petit."), TR(2 * a, "Il faut un multiple de " + b + " qui n'est PAS un multiple de " + a + ".")] }); },
-],
-3: [
-
-() => { const c = ri(2, 9), B = pk([
-{ t: "x2c", P: M("x > " + c), Q: M("x^2 > " + c * c), pq: true, qp: false, why: M("x = -" + (c + 1)) + " : " + M("x^2 > " + c * c) + " mais " + M("x < " + c) },
-{ t: "x2lt", P: M("x^2 < " + c * c), Q: M("x < " + c), pq: true, qp: false, why: M("x^2 < " + c * c + " \\Leftrightarrow -" + c + " < x < " + c) + " ; mais " + M("x = -" + 2 * c) + " vérifie " + M("x < " + c) + " et pas " + M("x^2 < " + c * c) },
-{ t: "x3", P: M("x^3 > " + c ** 3), Q: M("x > " + c), pq: true, qp: true, why: "la fonction cube est strictement croissante" },
-{ t: "abs", P: M("|x| < " + c), Q: M("-" + c + " < x < " + c), pq: true, qp: true, why: "c'est la définition de la valeur absolue" },
-{ t: "x2cx", P: M("x^2 \\ge " + c + "x"), Q: M("x \\ge " + c), pq: false, qp: true, why: M("x = -1") + " vérifie " + M("x^2 \\ge " + c + "x") + " ; et si " + M("x \\ge " + c + " > 0") + ", alors " + M("x \\cdot x \\ge " + c + "x") },
-{ t: "inv", P: M("\\frac{1}{x} < \\frac{1}{" + c + "}") + " (" + M("x \\neq 0") + ")", Q: M("x > " + c), pq: false, qp: true, why: M("x = -1") + " vérifie " + M("\\frac{1}{x} < \\frac{1}{" + c + "}") + " ; et " + M("x > " + c + " > 0") + " donne " + M("\\frac{1}{x} < \\frac{1}{" + c + "}") }]), s = swap(B), ans = [s.pq ? 1 : 0, s.qp ? 2 : 0].filter((x) => x);
-return QSet("Pour " + M("x") + " réel : P : « " + s.P + " », Q : « " + s.Q + " ». Lesquelles sont vraies ?" + liste([M("P " + IMPL + " Q"), M("Q " + IMPL + " P")]) + "<br>" + ASK_NUM, ans,
-"(1) " + (s.pq ? "vraie" : "fausse") + ", (2) " + (s.qp ? "vraie" : "fausse") + " : " + s.why + "." + bilan(ans),
-{ ctx: "reels-" + s.t, guide: [GSet("Cherche un contre-exemple, en pensant aux nombres négatifs et à 0. Lesquelles sont vraies ?", ans, s.why + ".")],
-traps: [ans.length === 2 ? TSt([ans[0] === 1 ? 1 : 2], "Les deux sens sont vrais.") : TSt([1, 2], "Pense aux nombres négatifs : " + s.why + "."), ans.length === 1 ? TSt([3 - ans[0]], "C'est l'autre sens.") : null] }); },
-
-() => { const N = ri(20, 60), v = pk([
-{ t: "ou", txt: "« " + M("n") + " est pair ou " + M("n") + " est un multiple de 3 »", f: (n) => !(n % 2 === 0 || n % 3 === 0), neg: M("n") + " est impair et n'est pas un multiple de 3" },
-{ t: "et", txt: "« " + M("n") + " est pair et " + M("n") + " est un multiple de 5 »", f: (n) => !(n % 2 === 0 && n % 5 === 0), neg: M("n") + " est impair ou n'est pas un multiple de 5" },
-{ t: "si", txt: "« si " + M("n") + " est pair, alors " + M("n") + " est un multiple de 4 »", f: (n) => n % 2 === 0 && n % 4 !== 0, neg: M("n") + " est pair et n'est pas un multiple de 4" },
-{ t: "si3", txt: "« si " + M("n") + " est un multiple de 3, alors " + M("n") + " est impair »", f: (n) => n % 3 === 0 && n % 2 === 0, neg: M("n") + " est un multiple de 3 et pair (multiple de 6)" }]);
-let c = 0; for (let n = 1; n <= N; n++) if (v.f(n)) c++;
-return QN("Pour combien d'entiers " + M("n") + " de 1 à " + M(N) + " l'énoncé " + v.txt + " est-il faux ?", c,
-"L'énoncé est faux quand sa négation est vraie : " + v.neg + ". On compte ces entiers de 1 à " + M(N) + " : " + M(c) + ".",
-{ ctx: "negation-" + v.t, guide: [GS("Écris la négation (" + (v.t === "ou" ? "« non (A ou B) » = « non A et non B »" : v.t === "et" ? "« non (A et B) » = « non A ou non B »" : "une implication est fausse quand l'hypothèse est vraie et la conclusion fausse") + "), puis compte. Combien ?", c, v.neg + " : " + M(c) + ".")],
-traps: [TR(N - c, "C'est le nombre de cas où l'énoncé est vrai."), v.t === "ou" ? TR(N - Math.floor(N / 2), "« non (pair ou multiple de 3) » = impair ET pas multiple de 3.") : v.t === "et" ? TR(N - Math.floor(N / 2), "« non (A et B) » = non A OU non B : il suffit qu'une condition manque.") : TR(v.t === "si" ? Math.floor(N / 2) : Math.floor(N / 3), "Une implication n'est fausse que si l'hypothèse est vraie et la conclusion fausse.")] }); },
-
-() => { const v = pk([
-["si " + M("n^2") + " est pair, alors " + M("n") + " est pair", "si " + M("n") + " est impair, alors " + M("n^2") + " est impair", "n = 2k + 1", "n^2 = 2(\\ldots) + 1", "2*k^2+2*k", "(2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1", "c2"],
-["si " + M("n^2") + " est un multiple de 3, alors " + M("n") + " aussi", "si " + M("n") + " n'est pas un multiple de 3, alors " + M("n^2") + " non plus ; premier cas", "n = 3k + 1", "n^2 = 3(\\ldots) + 1", "3*k^2+2*k", "(3k + 1)^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1", "c3a"],
-["si " + M("n^2") + " est un multiple de 3, alors " + M("n") + " aussi", "si " + M("n") + " n'est pas un multiple de 3, alors " + M("n^2") + " non plus ; second cas", "n = 3k + 2", "n^2 = 3(\\ldots) + 1", "3*k^2+4*k+1", "(3k + 2)^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1", "c3b"]]);
-return QX("Pour démontrer « " + v[0] + " », on démontre sa contraposée : « " + v[1] + " ». On pose " + M(v[2]) + " (" + M("k") + " entier). Complète : " + M(v[3]) + ".", v[4],
-M(v[5]) + " : " + M("n^2") + " n'est pas un multiple de " + (v[6] === "c2" ? "2" : "3") + ". La contraposée est vraie, donc l'implication aussi.",
-{ ctx: "contraposee-" + v[6], guide: [GX("Développe " + M("(" + v[2].slice(4) + ")^2") + ".", v[5].split(" = ")[1].replace(/(\d)k/g, "$1*k").replace(/ /g, ""), M(v[5].split(" = ").slice(0, 2).join(" = ")) + "."), GX("Mets en évidence pour faire apparaître le « + 1 » : parenthèse ?", v[4], M(v[5]) + ".")],
-traps: [TX(v[5].split(" = ")[1].replace(/(\d)k/g, "$1*k").replace(/ /g, "").replace(/\+1$|\+4$/, ""), "Il faut encore mettre en évidence (diviser par " + (v[6] === "c2" ? "2" : "3") + ")."), TX(v[4] + "+1", "Le « + 1 » est déjà à l'extérieur.")] }); },
-],
-};
-
-
-const PROBS = {
-tradalg: [
-() => { const n = ri(6, 40), S = 6 * n + 9;
-return P("Trois nombres impairs consécutifs ont pour somme " + S + ". On note 2n + 1 le plus petit.", [["a) Coefficient de n dans la somme réduite", 6], ["b) Terme constant de la somme réduite", 9], ["c) Le plus petit des trois nombres", 2 * n + 1], ["d) Le plus grand des trois nombres", 2 * n + 5]],
-["(2n + 1) + (2n + 3) + (2n + 5) = 6n + 9.", "6n + 9 = " + S + " donne n = " + n + "."], "a) et b) " + M("6n + 9") + " ; c) " + M("n = " + n) + ", le plus petit vaut " + M(2 * n + 1) + " ; d) " + M(2 * n + 5) + "."); },
-() => { const d = pk([6, 7, 8, 9]), r = ri(2, d - 2), q = ri(5, 15), N = d * q + r;
-return P("Un entier N laisse un reste " + r + " dans la division par " + d + " : N = " + d + "k + " + r + ". Exemple : N = " + N + ".", [["a) Quotient k pour N = " + N, q], ["b) Reste de N + 1 dans la division par " + d, r + 1], ["c) Reste de 3N dans la division par " + d, (3 * r) % d], ["d) Reste de N² dans la division par " + d, (r * r) % d]],
-["N + 1 = " + d + "k + " + (r + 1) + ".", "3N = " + 3 * d + "k + " + 3 * r + " ; N² = " + d + "(…) + " + r * r + "."], "a) " + M(N + " = " + d + " \\cdot " + q + " + " + r) + " ; b) " + M(d + "k + " + (r + 1)) + " : reste " + M(r + 1) + " ; c) reste de " + M(3 * r) + " : " + M((3 * r) % d) + " ; d) reste de " + M(r * r) + " : " + M((r * r) % d) + "."); },
-],
-contrex: [
-() => { const p = pk([11, 17]), n0 = firstFail((n) => n * n + n + p, 0), v = n0 * n0 + n0 + p;
-return P("Conjecture : « pour tout entier n ≥ 0, n² + n + " + p + " est un nombre premier ».", [["a) Valeur pour n = 3", 9 + 3 + p], ["b) Plus petit contre-exemple n", n0], ["c) Valeur de l'expression pour ce n", v], ["d) Plus petit diviseur premier de cette valeur", smallestFactor(v)]],
-["Pour n = " + (p - 1) + " : n² + n = n(n + 1) = " + (p - 1) * p + ".", "n² + n + " + p + " = " + p + "(…) pour n = " + (p - 1) + "."], "a) " + M(9 + 3 + p) + " ; b) " + M(n0) + " ; c) " + M(v + " = " + p + "^2") + " ; d) " + M(p) + "."); },
-() => { const [a, b] = pk([[4, 6], [6, 9], [6, 8], [9, 12], [10, 15]]), L = lcm(a, b), N = ri(100, 200);
-return P("Conjecture : « si n est un multiple de " + a + " et de " + b + ", alors n est un multiple de " + a * b + " ».", [["a) Plus petit multiple commun de " + a + " et " + b, L], ["b) Combien de contre-exemples de 1 à " + N + " ?", Math.floor(N / L) - Math.floor(N / (a * b))], ["c) Par quel plus grand nombre un multiple de " + a + " et de " + b + " est-il toujours divisible ?", L]],
-["Les multiples communs de " + a + " et " + b + " sont les multiples de " + L + ".", "Contre-exemples : multiples de " + L + " qui ne sont pas multiples de " + a * b + "."], "a) " + M(L) + " ; b) " + M(Math.floor(N / L) + " - " + Math.floor(N / (a * b)) + " = " + (Math.floor(N / L) - Math.floor(N / (a * b)))) + " ; c) " + M(L) + " (conjecture corrigée)."); },
-],
-demoalg: [
-() => { const k = pk([5, 7]), h = (k - 1) / 2, n = ri(8, 40), S = k * n + (k * (k - 1)) / 2;
-return P(k + " entiers consécutifs ont pour somme " + S + ". On note n le plus petit.", [["a) Coefficient de n dans la somme", k], ["b) Terme constant de la somme", (k * (k - 1)) / 2], ["c) Le plus petit nombre", n], ["d) Le nombre du milieu", n + h]],
-["Somme = " + k + "n + " + (k * (k - 1)) / 2 + " = " + k + "(n + " + h + ").", "Le nombre du milieu est la somme divisée par " + k + "."], "a) " + M(k) + " ; b) " + M((k * (k - 1)) / 2) + " ; c) " + M(n) + " ; d) " + M(S + " ÷ " + k + " = " + (n + h)) + "."); },
-() => { const a = ri(2, 6), n = ri(5, 30);
-return P("On étudie E = (n + " + a + ")² − (n − " + a + ")² pour n entier.", [["a) E pour n = " + n, 4 * a * n], ["b) Coefficient c tel que E = c · n", 4 * a], ["c) Plus grand entier qui divise toujours E", 4 * a]],
-["Développe : les carrés de n et de " + a + " s'annulent.", "Pour n = 1, E = " + 4 * a + "."], "a) " + M(4 * a + " \\cdot " + n + " = " + 4 * a * n) + " ; b) " + M(4 * a) + " ; c) " + M(4 * a) + "."); },
-],
-implication: [
-() => { const b = pk([3, 4, 6]), a = b * pk([2, 3]), N = ri(40, 90);
-return P("Soit n un entier ≥ 1 et l'implication « si n est un multiple de " + a + ", alors n est un multiple de " + b + " ».", [["a) Combien sont vraies parmi l'implication, sa réciproque et sa contraposée ?", 2], ["b) Plus petit contre-exemple n > 0 à la réciproque", b], ["c) Combien de contre-exemples à la réciproque de 1 à " + N + " ?", Math.floor(N / b) - Math.floor(N / a)]],
-["L'implication et sa contraposée sont vraies ensemble.", "Contre-exemples à la réciproque : multiples de " + b + " qui ne sont pas multiples de " + a + "."], "a) 2 (la réciproque est fausse) ; b) " + M(b) + " ; c) " + M(Math.floor(N / b) + " - " + Math.floor(N / a) + " = " + (Math.floor(N / b) - Math.floor(N / a))) + "."); },
-() => { const N = ri(30, 70); let c1 = 0, c2 = 0; for (let n = 1; n <= N; n++) { if (n % 2 === 0 && n % 4 !== 0) c1++; if (n % 4 === 0) c2++; }
-return P("Pour n de 1 à " + N + ", on étudie l'implication « si n est pair, alors n est un multiple de 4 ».", [["a) Nombre de n pour lesquels l'hypothèse est vraie", Math.floor(N / 2)], ["b) Nombre de n pour lesquels l'implication est fausse", c1], ["c) Combien de n vérifient l'hypothèse de la réciproque (multiples de 4) ?", c2]],
-["Elle est fausse quand n est pair et pas multiple de 4.", "Réciproque : si n est multiple de 4, alors n est pair."], "a) " + M(Math.floor(N / 2)) + " ; b) " + M(c1) + " (n = 2, 6, 10…) ; c) " + M(c2) + " (les multiples de 4)."); },
-],
-};
-
-
-const NEW = [
-{ id: "tradalg", theme: "no", label: "Traduire en langage algébrique", ex: "\\text{trois impairs consécutifs} : (2n + 1) + (2n + 3) + (2n + 5)", lv: TA,
-hint: "Pair : 2k ; impair : 2k + 1 ; consécutifs : n, n + 1, n + 2 ; multiple de d : dk ; se termine par c : 10k + c ; reste r dans la division par d : dk + r.",
-lesson: ["Traduire en langage algébrique", "Pour raisonner sur « tous les nombres », on les écrit avec une lettre.", "Un entier pair s'écrit \\(2k\\), un impair \\(2k + 1\\) (\\(k\\) entier). Deux entiers consécutifs : \\(n\\) et \\(n + 1\\) ; deux pairs consécutifs : \\(2k\\) et \\(2k + 2\\). Un multiple de \\(d\\) : \\(dk\\). Un entier qui se termine par \\(c\\) : \\(10k + c\\). Un entier de reste \\(r\\) dans la division par \\(d\\) : \\(dk + r\\) avec \\(0 \\le r < d\\).",
-["Trois entiers consécutifs : \\(n + (n + 1) + (n + 2) = 3n + 3\\).", "Le carré d'un impair : \\((2k + 1)^2 = 4k^2 + 4k + 1\\)."], "Deux nombres impairs différents s'écrivent avec deux lettres : \\(2k + 1\\) et \\(2m + 1\\) (sauf s'ils sont consécutifs : \\(2k + 1\\) et \\(2k + 3\\))."],
-comps: ["Écrire un pair, un impair, des consécutifs avec une lettre", "Traduire une phrase en expression réduite (moyenne, différence de carrés)", "Résoudre un problème d'entiers en le traduisant"] },
-{ id: "contrex", theme: "no", label: "Conjecture et contre-exemple", ex: "n^2 + n + 41 \\text{ premier ? } n = 40 : 41^2", lv: CE,
-hint: "Un contre-exemple rend l'hypothèse vraie et la conclusion fausse. Un seul suffit pour montrer qu'une conjecture est fausse ; des exemples, même nombreux, ne prouvent rien.",
-lesson: ["Conjecture et contre-exemple", "Une conjecture est vraie si elle l'est toujours, sans exception.", "Pour montrer qu'une conjecture est fausse, il suffit d'un contre-exemple : un cas où l'hypothèse est vraie et la conclusion fausse. Pour montrer qu'elle est vraie, des exemples ne suffisent pas : il faut une démonstration (sauf si les cas sont en nombre fini et qu'on les vérifie tous).",
-["« \\(n^2 + n + 41\\) est premier » : vrai de 0 à 39, faux pour \\(n = 40\\) (\\(41^2\\)).", "« Un multiple de 4 et de 6 est un multiple de 24 » : faux, 12."], "Un nombre qui ne vérifie pas l'hypothèse n'est pas un contre-exemple."],
-comps: ["Trouver un contre-exemple à une conjecture", "Décider si une conjecture est vraie ou fausse", "Décrire tous les contre-exemples"] },
-{ id: "demoalg", theme: "no", label: "Démontrer en algèbre", ex: "n + (n + 1) + (n + 2) = 3(n + 1)", lv: DA,
-hint: "Écris les nombres avec une lettre (2k, 2k + 1, n, n + 1…), développe, puis mets en évidence le facteur voulu : la parenthèse doit être un entier.",
-lesson: ["Démontrer en algèbre", "Une démonstration vaut pour tous les nombres à la fois.", "On part de l'hypothèse, traduite avec une lettre ; on calcule (développer, réduire) ; on met en évidence pour faire apparaître la conclusion : « \\(= 3 \\cdot (\\text{entier})\\) » pour un multiple de 3, « \\(= 2 \\cdot (\\text{entier}) + 1\\) » pour un impair. Par l'absurde : on suppose le contraire et on aboutit à une contradiction.",
-["\\(n\\) impair : \\(n^2 = (2k + 1)^2 = 2(2k^2 + 2k) + 1\\), donc \\(n^2\\) est impair.", "\\(x = 7k\\), \\(y = 7m\\) : \\(x + y = 7(k + m)\\)."], "Il faut dire pourquoi la parenthèse est un entier (somme et produit d'entiers)."],
-comps: ["Mettre en évidence pour démontrer une divisibilité", "Trouver et démontrer un diviseur toujours présent", "Démontrer un critère, une propriété par l'absurde"] },
-{ id: "implication", theme: "no", label: "Implication, réciproque, contraposée", ex: "P \\Rightarrow Q \\iff \\text{non } Q \\Rightarrow \\text{non } P", lv: IM,
-hint: "Réciproque de « P ⇒ Q » : « Q ⇒ P » (pas forcément vraie). Contraposée : « non Q ⇒ non P » (toujours de même valeur). Si P ⇒ Q et Q ⇒ P : P ⇔ Q.",
-lesson: ["Implication, réciproque, contraposée", "« Si P, alors Q » : P est l'hypothèse, Q la conclusion.", "La réciproque de \\(P \\Rightarrow Q\\) est \\(Q \\Rightarrow P\\) : elle peut être vraie ou fausse. La contraposée est « si non Q, alors non P » : elle a toujours la même valeur que l'implication. Si l'implication et sa réciproque sont vraies, on écrit \\(P \\Leftrightarrow Q\\). Négations : non (A et B) = non A ou non B ; non (A ou B) = non A et non B.",
-["« Multiple de 9 ⇒ multiple de 3 » : vraie ; réciproque fausse (6).", "« \\(n\\) pair \\(\\Leftrightarrow n^2\\) pair »."], "« Si non P, alors non Q » n'est ni la réciproque ni la contraposée : elle peut être fausse."],
-comps: ["Écrire la réciproque et la contraposée d'une implication", "Décider si une implication, sa réciproque, une équivalence sont vraies", "Nier une proposition, démontrer par la contraposée"] },
+const DR1=[
+()=>{const a=nz(-6,6),b=nz(-5,5),c=R.int(-9,9);if(Math.abs(b)===1)return null;const m=-a/ b,h=-c/ b;
+const eq=P2([a,0]).replace(/x$/,"x")+(b<0?" - "+(b===-1?"":-b):" + "+(b===1?"":b))+"y"+(c?sg(c):"")+" = 0";
+return QX("Écris la droite "+M(eq)+" sous la forme "+M("y = mx + h")+". (fractions acceptées) Écris « y = … ».",tp([m,h]),M("y = "+P2([m,h]))+" : on isole "+M("y")+", puis on divise par "+M(b)+".",
+{ctx:"cartesienne-reduite",guide:[GN("Pente "+M("m")+" ?",m,M("m = -\\frac{a}{b} = "+fT(m))+"."),GX("Équation réduite ?",tp([m,h]),M("y = "+P2([m,h]))+".")],
+traps:[TX(tp([a/ b,h]),"En isolant y, ax passe de l'autre côté : la pente est −a/b."),TX(tp([-a,-c]),"Divise aussi par le coefficient de y ("+b+")."),TX(tp([m,-h]),"Vérifie le signe de l'ordonnée à l'origine : −c/b.")]});},
+()=>{const a=nz(-6,6),b=nz(-6,6),c=R.int(-9,9);if(Math.abs(a)===Math.abs(b))return null;const m=-a/ b,mp=b/ a;
+return QN("Quelle est la pente d'une droite perpendiculaire à la droite "+M(P2([a,0])+(b<0?" - "+(b===-1?"":-b):" + "+(b===1?"":b))+"y = "+c)+" ? (fraction acceptée)",mp,
+"Pente de la droite : "+M(fT(m))+" ; perpendiculaire : "+M("m' = -\\frac{1}{m} = "+fT(mp))+" (produit des pentes "+M("= -1")+").",
+{ctx:"pente-perp",guide:[GN("Pente de la droite donnée ?",m,M(fT(m))+"."),GN("Pente perpendiculaire "+M("-\\frac{1}{m}")+" ?",mp,M(fT(mp))+".")],
+traps:[TR(m,"C'est la pente de la droite donnée (parallèle)."),TR(-m,"Perpendiculaire : on prend l'inverse et on change le signe."),TR(1/ m,"N'oublie pas de changer le signe : m · m' = −1.")]});},
+()=>{const p=pk([1,2,-2,3,4]),q=nz(-6,6),x0=R.int(-5,5),y0=R.int(-6,6),m=q/ p,h=y0-m*x0;if(den(m)>4||q%p===0&&Math.abs(q/ p)===1&&R.rand()<0.5)return null;
+return QX("Donne l'équation de la droite qui passe par "+M(pt("P",x0,y0))+" et de vecteur directeur "+M("\\vec{d} = "+vcT(p,q))+". Écris « y = … » (fractions acceptées).",tp([m,h]),
+"Pente "+M("m = \\frac{"+q+"}{"+p+"} = "+fT(m))+" ; "+M("y = "+cfac(m,"x",x0)+(y0?sg(y0):"")+" = "+P2([m,h]))+".",
+{ctx:"vecteur-directeur",guide:[GN("Pente "+M("m = \\frac{d_2}{d_1}")+" ?",m,M(fT(m))+"."),GX("Équation ?",tp([m,h]),M("y = "+P2([m,h]))+".")],
+traps:[TX(tp([p/ q,y0-p/ q*x0]),"La pente est d₂/d₁ (vertical sur horizontal)."),TX(tp([m,y0]),"L'ordonnée à l'origine n'est pas y₀ : h = y₀ − m·x₀.")]});},
 ];
 
 
-if (typeof TECH !== "undefined") TECH.demoalg = [
-["Démontrer une divisibilité en mettant en évidence", ["somme-consecutifs", "multiples-somme", "carres-ecart", "impairs-somme", "impairs-trois", "diff-carres-a", "critere-11"]],
-["Démontrer une propriété des nombres pairs et impairs", ["impair-carre", "pair-carre", "produit-impairs", "produit-pairs"]],
-["Démontrer avec une identité (carré, programme de calcul)", ["carre-b", "carre-exemple", "carre-produit", "prog-carres", "prog-constant"]],
-["Trouver et démontrer un diviseur toujours présent", ["divbank-*"]],
-["Démontrer un critère de divisibilité, raisonner par l'absurde", ["critere-7", "critere-9", "absurde-*"]],
+const PE3=[
+()=>{let r1=R.int(-4,4),r2=R.int(-4,4);if(r1===r2)return null;const x0=pk([-2,-1,1,2,3].filter((v)=>v!==r1&&v!==r2)),a=pk([1,-1,2,-2,3]);
+const v=a*(x0-r1)*(x0-r2)*(x0*x0+1),cs=prod([a],[1,-r1],[1,-r2],[1,0,1]);
+return QX("Détermine le polynôme "+M("P(x)")+" de degré 4 tel que : "+M(fT(r1))+" et "+M(fT(r2))+" sont des racines de "+M("P")+", "+M("P(x)")+" est divisible par "+M("x^2 + 1")+", et "+M("P("+x0+") = "+v)+". Donne "+M("P(x)")+" sous forme développée.",tp(cs),
+M("P(x) = a"+fac(r1)+fac(r2)+"(x^2 + 1)")+" ; "+M("P("+x0+") = a \\cdot "+(x0-r1)*(x0-r2)*(x0*x0+1)+" = "+v)+" donne "+M("a = "+a)+", d'où "+M("P(x) = "+P2(cs))+".",
+{ctx:"deg4-conditions",guide:[GN("On écrit "+M("P(x) = a"+fac(r1)+fac(r2)+"(x^2 + 1)")+". Que vaut "+M("a")+" ?",a,M("a = \\frac{"+v+"}{"+(x0-r1)*(x0-r2)*(x0*x0+1)+"} = "+a)+"."),GX("Forme développée de "+M("P(x)")+" ?",tp(cs),M(P2(cs))+".")],
+traps:[TX(tp(prod([1,-r1],[1,-r2],[1,0,1])),"Utilise la condition P("+x0+") = "+v+" pour trouver le coefficient a."),TX(tp(prod([a],[1,r1],[1,r2],[1,0,1])),"Une racine r donne le facteur (x − r), pas (x + r).")]});},
+()=>{const r=R.int(-3,3);let s=R.int(-4,4);if(s===r)return null;const x0=pk([-2,-1,1,2,3,4].filter((v)=>v!==r&&v!==s)),a=pk([1,-1,2,-2,3,0.5,-0.5]);
+const v=a*(x0-r)**2*(x0-s);if(!Number.isInteger(v))return null;const cs=prod([a],[1,-r],[1,-r],[1,-s]);
+return QX("Une fonction polynomiale "+M("f")+" de degré 3 a un zéro double en "+M(fT(r))+", un zéro simple en "+M(fT(s))+", et son graphe passe par "+M(pt("",x0,v))+". Donne "+M("f(x)")+" sous forme développée.",tp(cs),
+M("f(x) = a"+fac(r)+"^2"+fac(s))+" ; "+M("f("+x0+") = a \\cdot "+(x0-r)**2*(x0-s)+" = "+v)+" donne "+M("a = "+fT(a))+", d'où "+M("f(x) = "+P2(cs))+".",
+{ctx:"zero-double-point",guide:[GN("On écrit "+M("f(x) = a"+fac(r)+"^2"+fac(s))+". Que vaut "+M("a")+" ?",a,M("a = "+fT(a))+"."),GX("Forme développée ?",tp(cs),M(P2(cs))+".")],
+traps:[TX(tp(prod([a],[1,-r],[1,-s])),"Zéro double : le facteur (x − "+r+") apparaît au carré (degré 3)."),TX(tp(prod([1,-r],[1,-r],[1,-s])),"Utilise le point du graphe pour trouver a.")]});},
+()=>{const rs=[];while(rs.length<3){const r=R.int(-4,4);if(!rs.includes(r))rs.push(r);}const x0=pk([-3,-2,-1,1,2,3,5].filter((v)=>!rs.includes(v))),a=pk([1,-1,2,-2,0.5,-0.5]);
+const k=(x0-rs[0])*(x0-rs[1])*(x0-rs[2]),v=a*k;if(!Number.isInteger(v))return null;const cs=prod([a],[1,-rs[0]],[1,-rs[1]],[1,-rs[2]]);
+return QX("Une fonction polynomiale "+M("f")+" de degré 3 s'annule en "+rs.map(fT).map(M).join(", ")+" et vérifie "+M("f("+x0+") = "+v)+". Donne "+M("f(x)")+" sous forme développée.",tp(cs),
+M("f(x) = a"+rs.map(fac).join(""))+" ; "+M("f("+x0+") = "+k+"a = "+v)+", "+M("a = "+fT(a))+" ; "+M("f(x) = "+P2(cs))+".",
+{ctx:"trois-zeros-point",guide:[GN("Que vaut "+M("a")+" dans "+M("f(x) = a"+rs.map(fac).join(""))+" ?",a,M("a = \\frac{"+v+"}{"+k+"} = "+fT(a))+"."),GX("Forme développée ?",tp(cs),M(P2(cs))+".")],
+traps:[TX(tp(prod([1,-rs[0]],[1,-rs[1]],[1,-rs[2]])),"Il manque le coefficient a, donné par f("+x0+") = "+v+"."),TX(tp(prod([a],[1,rs[0]],[1,rs[1]],[1,rs[2]])),"Un zéro r donne le facteur (x − r).")]});},
 ];
-if (typeof ORDRE !== "undefined") { ORDRE.CO.demoalg = 87.5; ORDRE_THEME.CO_BY.demoalg = { 11: "11C05" }; }
-for (const n of NEW) {
 
 
-if (!NOTIONS.some((x) => x.id === n.id)) NOTIONS.push(Object.assign({ id: n.id, theme: "no", label: n.label, ex: n.ex, CH: [12], MP: null, FR: null }, n.id === "demoalg" ? { CH: [11], again: [12] } : {}));
-GEN[n.id] = (d) => pickForm(n.lv[Math.min(Math.max(d, 1), 3)]);
-HINTS_EXTRA[n.id] = n.hint;
-LESSONS_EXTRA[n.id] = n.lesson;
-if (typeof COMPS !== "undefined") COMPS[n.id] = n.comps;
-if (typeof PROB_EXTRA !== "undefined") PROB_EXTRA[n.id] = PROBS[n.id];
+const pct=(t)=>nb(r6(t*100))+"\\,\\%";
+const MX2=[
+()=>{const C=pk([2500,4000,6000,8500,12000]),t=pk([0.0125,0.015,0.0175,0.022,0.024,0.028]),n=R.int(6,15),v=C*(1+t)**n;
+return QR("Un capital de "+M(nb(C))+" CHF est placé à "+M(pct(t))+" d'intérêt composé par an. Que vaut-il après "+n+" ans (au centime) ?",v,0.01,
+M("C_n = C_0 \\cdot (1 + t)^n = "+nb(C)+" \\cdot "+nb(1+t)+"^{"+n+"} \\approx "+nb(+v.toFixed(2)))+" CHF.",
+{ctx:"capital",guide:[GN("Facteur multiplicatif annuel "+M("1 + t")+" ?",r6(1+t),M(nb(r6(1+t)))),GS("Valeur après "+n+" ans ?",v,M("\\approx "+nb(+v.toFixed(2))),0.01)],
+traps:[TR(+(C*(1+n*t)).toFixed(2),"Intérêts composés : on multiplie par (1 + t) chaque année, on n'ajoute pas n fois le même intérêt."),TR(+(C*(1+t*100)**n).toFixed(2),"Le taux "+nb(t*100)+" % s'écrit "+nb(t)+" : facteur "+nb(1+t)+".")]});},
+()=>{const N0=R.int(120,480)*100,t=pk([0.012,0.016,0.018,0.021,0.025]),n=R.int(5,12),y=R.int(2015,2022),N=Math.round(N0*(1+t)**n);
+const v=N/(1+t)**n;
+return QR("En "+(y+n)+", une commune compte "+M(nb(N))+" habitants, après "+n+" années de croissance de "+M(pct(t))+" par an. Combien en comptait-elle en "+y+" (à l'unité) ?",v,1,
+M("N_0 = \\frac{"+nb(N)+"}{"+nb(1+t)+"^{"+n+"}} \\approx "+nb(Math.round(v)))+" habitants.",
+{ctx:"remonter-le-temps",guide:[GN("Facteur sur "+n+" ans "+M("(1 + t)^{"+n+"}")+" (au millième) ?",+((1+t)**n).toFixed(3),M("\\approx "+nb(+((1+t)**n).toFixed(3)))),GS("Population en "+y+" ?",v,M("\\approx "+nb(Math.round(v))),1)],
+traps:[TR(Math.round(N*(1-t)**n),"Revenir en arrière : on divise par (1 + t)ⁿ, on ne multiplie pas par (1 − t)ⁿ."),TR(Math.round(N*(1-n*t)),"Le taux s'applique chaque année sur la nouvelle valeur.")]});},
+()=>{const t=pk([0.025,0.035,0.04,0.045,0.06]),n=pk([8,10,12,15]),g=((1+t)**n-1)*100;
+return QR("Une population augmente de "+M(pct(t))+" par an. De quel pourcentage a-t-elle augmenté au total en "+n+" ans (au dixième de %) ?",g,0.1,
+M(nb(1+t)+"^{"+n+"} \\approx "+nb(+((1+t)**n).toFixed(4)))+" : augmentation de "+M(nb(+g.toFixed(1))+"\\,\\%")+".",
+{ctx:"taux-global",guide:[GN("Facteur sur "+n+" ans (au millième) ?",+((1+t)**n).toFixed(3),M("\\approx "+nb(+((1+t)**n).toFixed(3)))),GS("Augmentation totale (en %) ?",g,M("\\approx "+nb(+g.toFixed(1))+"\\,\\%"),0.1)],
+traps:[TR(n*t*100,"Les pourcentages ne s'additionnent pas : ils se composent (facteur (1 + t)ⁿ)."),TR((1+t)**n*100,"C'est le facteur en % ; l'augmentation vaut (facteur − 1) · 100.")]});},
+];
+const MX3=[
+()=>{const A=pk([10,12,25,40,80]),k=pk([3,4,5,6,8]),n=R.int(15,60),B=A*k,t=(k**(1/ n)-1)*100;
+return QR("Une grandeur passe de "+M(nb(A))+" à "+M(nb(B))+" en "+n+" ans, avec un taux annuel constant. Quel est ce taux (en %, au centième) ?",t,0.01,
+M("(1 + t)^{"+n+"} = \\frac{"+nb(B)+"}{"+nb(A)+"} = "+k)+", donc "+M("1 + t = "+k+"^{\\frac{1}{"+n+"}} \\approx "+nb(+(k**(1/ n)).toFixed(5)))+" : "+M("t \\approx "+nb(+t.toFixed(2))+"\\,\\%")+".",
+{ctx:"taux-cible",guide:[GN("Facteur total "+M("(1 + t)^{"+n+"}")+" ?",k,M(k)+"."),GS(M("1 + t")+" (au cent-millième) ?",k**(1/ n),M(k+"^{\\frac{1}{"+n+"}} \\approx "+nb(+(k**(1/ n)).toFixed(5))),0.00001),GS("Taux en % ?",t,M("\\approx "+nb(+t.toFixed(2))),0.01)],
+traps:[TR((k-1)/ n*100,"La croissance n'est pas linéaire : (1 + t)ⁿ = "+k+", on prend la racine n-ième."),TR(k/ n*100,"Il faut résoudre (1 + t)ⁿ = "+k+".")]});},
+()=>{const t=pk([0.03,0.04,0.05,0.06,0.08,0.1]),m=((1+t)**(1/ 12)-1)*100;
+return QR("Un placement rapporte "+M(pct(t))+" par an (intérêts composés). Quel taux mensuel constant donne le même résultat sur une année (en %, au millième) ?",m,0.001,
+M("(1 + t_m)^{12} = "+nb(1+t))+", "+M("t_m = "+nb(1+t)+"^{\\frac{1}{12}} - 1 \\approx "+nb(+m.toFixed(3))+"\\,\\%")+".",
+{ctx:"taux-mensuel",guide:[GS(M("1 + t_m = "+nb(1+t)+"^{\\frac{1}{12}}")+" (au cent-millième) ?",(1+t)**(1/ 12),M("\\approx "+nb(+((1+t)**(1/ 12)).toFixed(5))),0.00001),GS("Taux mensuel en % ?",m,M("\\approx "+nb(+m.toFixed(3))),0.001)],
+traps:[TR(t*100/ 12,"Diviser le taux annuel par 12 donne un peu trop : les intérêts mensuels se composent."),TR(((1+t)**12-1)*100,"Sur un mois, on prend la racine 12e, pas la puissance 12.")]});},
+()=>{const A=pk([10,50,120,800]),t=pk([0.035,0.042,0.056,0.064,0.072]),k=pk([5,8,12,20,30]),S=A*k,x=Math.log(k)/ Math.log(1+t),n=Math.ceil(x);if(n-x<0.05||n-x>0.95)return null;
+return QN("Une consommation vaut "+M(nb(A))+" unités et augmente de "+M(pct(t))+" par an. Au bout de combien d'années complètes dépassera-t-elle "+M(nb(S))+" unités ?",n,
+M(nb(A)+" \\cdot "+nb(1+t)+"^n > "+nb(S)+" \\iff "+nb(1+t)+"^n > "+k)+" ; "+M("n > \\frac{\\log "+k+"}{\\log "+nb(1+t)+"} \\approx "+nb(+x.toFixed(2)))+" : "+n+" ans.",
+{ctx:"seuil",guide:[GN("Rapport "+M("\\frac{"+nb(S)+"}{"+nb(A)+"}")+" ?",k,M(k)+"."),GS("Solution de "+M(nb(1+t)+"^n = "+k)+" (au centième) ?",x,M("\\approx "+nb(+x.toFixed(2))),0.01),GN("Nombre d'années complètes ?",n,n+" ans.")],
+traps:[TR(n-1,"Après "+(n-1)+" ans, le seuil n'est pas encore dépassé : arrondis vers le haut."),TR(Math.ceil((k-1)/ t),"La croissance est exponentielle, pas linéaire.")]});},
+];
+
+
+const RC3=[
+()=>{const h=nz(-5,5),k=R.int(-6,6),m=R.int(2,6),v=k+m*m;if(Math.abs(h+m)<=1)return null;
+return QN("La fonction "+M("f(x) = "+fac(h)+"^2"+(k?sg(k):""))+" est une bijection de "+M("["+h+" \\,;\\, +\\infty[")+" vers "+M("["+k+" \\,;\\, +\\infty[")+". Calcule "+M("f^{-1}("+v+")")+".",h+m,
+M("f(x) = "+v+" \\iff "+fac(h)+"^2 = "+m*m+" \\iff x = "+h+" \\pm "+m)+" ; seule "+M("x = "+(h+m))+" est dans "+M("["+h+" \\,;\\, +\\infty[")+".",
+{ctx:"parabole-restreinte",guide:[GSet("Solutions de "+M("f(x) = "+v)+" sur "+M("\\mathbb{R}")+" ?",[h-m,h+m],(h-m)+" ; "+(h+m)+"."),GN("Laquelle est dans l'ensemble de départ ?",h+m,M(h+m)+".")],
+traps:[TR(h-m,"Cette solution n'est pas dans ["+h+" ; +∞[ : la réciproque prend ses valeurs dans l'ensemble de départ."),TR((h+v)**2+k,"C'est f("+v+") ; on demande f⁻¹("+v+").")]});},
+()=>{const b=R.int(-3,4),c=R.int(-4,5),top=b*b+c,m=R.int(2,5),v=top-m*m;if(Math.abs(b+m)<=1)return null;
+return QN("Soit "+M("f(x) = "+P2([-1,2*b,c]))+". On la restreint à "+M("A = ["+b+" \\,;\\, +\\infty[")+" ; elle est alors une bijection de "+M("A")+" vers "+M("]-\\infty \\,;\\, "+top+"]")+". Calcule "+M("f^{-1}("+v+")")+".",b+m,
+M("f(x) = -"+facT(b)+"^2"+(top?sg(top):""))+" ; "+M("f(x) = "+v+" \\iff "+facT(b)+"^2 = "+m*m)+", et "+M("x \\ge "+b)+" donne "+M("x = "+(b+m))+".",
+{ctx:"sommet-restreint",guide:[GN("Ordonnée du sommet (maximum de "+M("f")+") ?",top,M(top)+"."),GN(M(facT(b)+"^2")+" vaut ?",m*m,M(top+" - ("+v+") = "+m*m)+"."),GN(M("f^{-1}("+v+")")+" ?",b+m,M(b+m)+".")],
+traps:[TR(b-m,"Cette solution est hors de A = ["+b+" ; +∞[."),TR(-(v*v)+2*b*v+c,"C'est f("+v+") ; on demande f⁻¹("+v+").")]});},
+()=>{const a=pk([2,3,4,-2]),bb=R.int(-6,6),c=nz(-4,4);
+const ex="((x"+(c<0?"+"+-c:"-"+c)+")^2"+(bb?(bb<0?"+"+-bb:"-"+bb):"")+")/("+a+")";
+return QX("Soit "+M("f(x) = \\sqrt{"+P2([a,bb])+"}"+sg(c))+", bijection de son domaine vers "+M("["+c+" \\,;\\, +\\infty[")+". Donne l'expression de "+M("f^{-1}(x)")+".",ex,
+M("y = \\sqrt{"+P2([a,bb])+"}"+sg(c)+" \\iff (y"+sg(-c)+")^2 = "+P2([a,bb]))+", donc "+M("f^{-1}(x) = \\frac{(x"+sg(-c)+")^2"+sg(-bb).replace(" + 0","")+"}{"+a+"}")+" (pour "+M("x \\ge "+c)+").",
+{ctx:"racine",guide:[GN("Pour commencer : "+M("f^{-1}("+c+")")+", c'est-à-dire le "+M("x")+" tel que "+M("\\sqrt{"+P2([a,bb])+"} = 0")+" ? (fraction acceptée)",-bb/ a,M(fT(-bb/ a))+"."),GX(M("f^{-1}(x)")+" ?",ex,M("\\frac{(x"+sg(-c)+")^2"+sg(-bb).replace(" + 0","")+"}{"+a+"}")+".")],
+traps:[TX("((x"+(c<0?"-"+-c:"+"+c)+")^2"+(bb?(bb<0?"+"+-bb:"-"+bb):"")+")/("+a+")","Isole d'abord la racine : on retire "+c+" (signe)."),TX("(x"+(c<0?"+"+-c:"-"+c)+")^2"+(bb?(bb<0?"+"+-bb:"-"+bb):""),"Divise aussi par "+a+".")]});},
+()=>{const a=pk([2,3,-2,4]),b=R.int(-9,9),m=pk([-4,-3,-2,2,3,4]),v=a*m**3+b;
+return QN("Soit "+M("f(x) = "+P2([a,0,0,b]))+" (bijection de "+M("\\mathbb{R}")+" vers "+M("\\mathbb{R}")+"). Calcule "+M("f^{-1}("+v+")")+".",m,
+M(P2([a,0,0,b])+" = "+v+" \\iff x^3 = \\frac{"+(v-b)+"}{"+a+"} = "+m**3+" \\iff x = "+m)+".",
+{ctx:"cube",guide:[GN("Valeur de "+M("x^3")+" ?",m**3,M(m**3)+"."),GN(M("f^{-1}("+v+")")+" ?",m,M("\\sqrt[3]{"+m**3+"} = "+m)+".")],
+traps:[TR(a*v**3+b,"C'est f("+v+") ; on cherche x tel que f(x) = "+v+"."),TR(Math.cbrt(v/ a),"Retire d'abord "+b+", puis divise par "+a+".")]});},
+];
+
+
+const CP3=[
+()=>{const a=nz(-4,5),b=nz(-6,6),c=nz(-5,5),p=nz(-3,3),q=R.int(-6,6);if(a*c===b)return null;
+const N=[a*p,a*q+b],D=[p,q+c];if(N[0]*D[1]===N[1]*D[0])return null;const ex="("+tp(N)+")/("+tp(D)+")",xv=-(q+c)/ p;
+return QX("Soit "+M("f(x) = \\frac{"+P2([a,b])+"}{x"+sg(c)+"}")+" et "+M("g(x) = "+P2([p,q]))+". Donne "+M("(f \\circ g)(x)")+" sous la forme d'une seule fraction.",ex,
+M("(f \\circ g)(x) = \\frac{"+a+"("+P2([p,q])+")"+sg(b)+"}{"+P2([p,q])+sg(c)+"} = \\frac{"+P2(N)+"}{"+P2(D)+"}")+", pour "+M("x \\neq "+fT(xv))+".",
+{ctx:"homographique-affine",guide:[GX("Numérateur : "+M(a+"\\,g(x)"+sg(b))+" ?",tp(N),M(P2(N))+"."),GX("Dénominateur : "+M("g(x)"+sg(c))+" ?",tp(D),M(P2(D))+"."),GX(M("(f \\circ g)(x)")+" ?",ex,M("\\frac{"+P2(N)+"}{"+P2(D)+"}")+".")],
+traps:[TX(tp(prod([p,q],[a,b]))+"","On remplace x par g(x) dans f : on ne multiplie pas f par g."),TX("("+p+"*("+tp([a,b])+"))/(x"+(c<0?"-"+-c:"+"+c)+")"+(q<0?"-"+-q:"+"+q),"C'est g(f(x)) : pour f ∘ g, on applique g d'abord, puis f.")]});},
+()=>{const a=nz(-3,5),b=nz(-6,6),c=nz(-4,4),al=nz(-4,4),be=nz(-6,6),ga=nz(-4,4);
+if(a*c===b||al*ga===be||a+ga===0||c===ga)return null;const x2=-(b+ga*c)/(a+ga);if(r6(x2)===-c||r6(x2)===-ga||!den(x2)||den(x2)>6)return null;
+const vals=[-c,x2];
+return QSet("Soit "+M("f(x) = \\frac{"+P2([a,b])+"}{x"+sg(c)+"}")+" et "+M("h(x) = \\frac{"+P2([al,be])+"}{x"+sg(ga)+"}")+". Quelles valeurs faut-il exclure du domaine de "+M("h \\circ f")+" ? Sépare-les par « ; » (fractions acceptées).",vals,
+M("f")+" n'est pas définie en "+M(fT(-c))+" ; "+M("h(f(x))")+" ne l'est pas quand "+M("f(x) = "+fT(-ga))+" : "+M(P2([a,b])+" = "+fT(-ga)+"(x"+sg(c)+") \\iff x = "+fT(x2))+".",
+{ctx:"domaine-composee",guide:[GN("Valeur interdite de "+M("f")+" ?",-c,M(fT(-c))+"."),GN("Pour quel "+M("x")+" a-t-on "+M("f(x) = "+fT(-ga))+" (valeur interdite de "+M("h")+") ?",x2,M(fT(x2))+"."),GSet("Valeurs exclues ?",vals,vals.map((v)=>M(fT(v))).join(" ; ")+".")],
+traps:[TSt([-c,-ga],"La valeur interdite de h concerne f(x), pas x : il faut résoudre f(x) = "+(-ga)+"."),TSt([-c],"Il faut aussi exclure les x pour lesquels f(x) est la valeur interdite de h."),TSt([-ga],"N'oublie pas la valeur interdite de f elle-même.")]});},
+()=>{const m=R.int(2,7),op=pk(["fg","gf"]);const ivs=op==="fg"?[[-Infinity,false,-m,true],[m,true,Infinity,false]]:[[0,true,Infinity,false]];
+return QS("Soit "+M("f(x) = \\sqrt{x}")+" et "+M("g(x) = x^2 - "+m*m)+". Donne le domaine de définition de "+M(op==="fg"?"f \\circ g":"g \\circ f")+" (intervalles).",ivs,
+op==="fg"?M("(f \\circ g)(x) = \\sqrt{x^2 - "+m*m+"}")+" existe si "+M("x^2 \\ge "+m*m)+", soit "+M("x \\le -"+m)+" ou "+M("x \\ge "+m)+".":M("(g \\circ f)(x) = (\\sqrt{x})^2 - "+m*m)+" exige d'abord "+M("x \\ge 0")+" (domaine de "+M("f")+") : "+M("D = [0 \\,;\\, +\\infty[")+".",
+{ctx:"domaine-racine",guide:[op==="fg"?GSet("Zéros de "+M("x^2 - "+m*m)+" ?",[-m,m],M("-"+m)+" ; "+M(m)+"."):GN("On applique d'abord "+M("f(x) = \\sqrt{x}")+" : plus petite valeur de "+M("x")+" permise ?",0,M("x \\ge 0")+"."),GSS("Domaine ?",ivs,M(ssT(ivs))+".")],
+traps:op==="fg"?[TS([[m,true,Infinity,false]],"x ≤ −"+m+" convient aussi : x² ≥ "+m*m+"."),TS([[-m,true,m,true]],"La racine exige x² − "+m*m+" ≥ 0 : à l'extérieur de [−"+m+" ; "+m+"]."),TS([[0,true,Infinity,false]],"C'est le domaine de g ∘ f.")]
+:[TS([[-Infinity,false,Infinity,false]],"g ∘ f se simplifie en x − "+m*m+", mais √x doit d'abord exister : x ≥ 0."),TS([[m*m,true,Infinity,false]],"On applique f d'abord : seule la condition x ≥ 0 compte.")]});},
+];
+
+
+const VC3=[
+()=>{const u=[nz(-6,6),nz(-6,6)],v=[nz(-6,6),nz(-6,6)],ps=u[0]*v[0]+u[1]*v[1],nu=Math.hypot(...u),nv=Math.hypot(...v);if(!ps||Math.abs(u[0]*v[1]-u[1]*v[0])<1)return null;
+const ang=Math.acos(ps/(nu*nv))*180/ Math.PI;
+return QR("Calcule l'angle entre "+M("\\vec{u} = "+vcT(...u))+" et "+M("\\vec{v} = "+vcT(...v))+" (en degrés, au centième).",ang,0.01,
+M("\\cos\\alpha = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\, \\|\\vec{v}\\|} = \\frac{"+ps+"}{\\sqrt{"+(u[0]**2+u[1]**2)+"} \\cdot \\sqrt{"+(v[0]**2+v[1]**2)+"}}")+", "+M("\\alpha \\approx "+nb(+ang.toFixed(2))+"°")+".",
+{ctx:"angle",guide:[GN(M("\\vec{u} \\cdot \\vec{v}")+" ?",ps,M(ps)+"."),GS(M("\\cos\\alpha")+" (au dix-millième) ?",ps/(nu*nv),M("\\approx "+nb(+(ps/(nu*nv)).toFixed(4))),0.0001),GS("Angle (au centième de degré) ?",ang,M("\\approx "+dg(+ang.toFixed(2))),0.01)],
+traps:[TR(180-ang,"Le signe du produit scalaire compte : "+(ps<0?"négatif, l'angle est obtus.":"positif, l'angle est aigu.")),TR(Math.acos(ps/(nu*nv)),"Mets la calculatrice en degrés (ce résultat est en radians).")]});},
+()=>{const p=nz(-6,6),q=nz(-7,7),a=nz(-8,8);if(Math.abs(p)===Math.abs(a)||p===1)return null;const y=a*q/ p;
+return QN("Quelle doit être la valeur de "+M("y")+" pour que "+M("\\vec{a} = \\begin{pmatrix} "+fT(a)+" \\\\ y \\end{pmatrix}")+" soit colinéaire à "+M("\\vec{u} = "+vcT(p,q))+" ? (fraction acceptée)",y,
+"Colinéaires ⟺ "+M("\\det(\\vec{a}, \\vec{u}) = "+a+" \\cdot "+par(q)+" - y \\cdot "+par(p)+" = 0")+", donc "+M("y = "+fT(y))+".",
+{ctx:"colineaire",guide:[GN("Facteur "+M("k")+" tel que "+M("\\vec{a} = k\\,\\vec{u}")+" (première composante) ?",a/ p,M("k = \\frac{"+a+"}{"+p+"} = "+fT(a/ p))+"."),GN(M("y = k \\cdot "+par(q))+" ?",y,M(fT(y))+".")],
+traps:[TR(p*q/ a,"Le facteur est a/p = "+fS(a/ p)+" (de u vers a), pas l'inverse."),TR(-a*p/ q,"Colinéaires (même direction), pas perpendiculaires.")]});},
+()=>{const u=[nz(-5,5),nz(-5,5)],v=[nz(-5,5),nz(-5,5)],k=pk([2,3,-2]),l=pk([3,-3,2,-1]),w=[k*u[0]+l*v[0],k*u[1]+l*v[1]],n=Math.hypot(...w);if(Number.isInteger(n)&&R.rand()<0.5||!w[0]||!w[1])return null;
+return QR("Soit "+M("\\vec{u} = "+vcT(...u))+" et "+M("\\vec{v} = "+vcT(...v))+". Calcule "+M("\\|"+(k===1?"":k)+"\\vec{u}"+(l<0?" - "+(l===-1?"":-l):" + "+l)+"\\vec{v}\\|")+" (au centième).",n,0.01,
+M((k)+"\\vec{u}"+(l<0?" - "+(l===-1?"":-l):" + "+l)+"\\vec{v} = "+vcT(...w))+", norme "+M("\\sqrt{"+w[0]**2+" + "+w[1]**2+"} \\approx "+nb(+n.toFixed(2)))+".",
+{ctx:"norme-combinaison",guide:[GP("Composantes de la combinaison ?",w,M(vcT(...w))+"."),GS("Norme (au centième) ?",n,M("\\approx "+nb(+n.toFixed(2))),0.01)],
+traps:[TR(Math.abs(k)*Math.hypot(...u)+Math.abs(l)*Math.hypot(...v),"La norme d'une somme n'est pas la somme des normes : calcule d'abord les composantes."),TR(w[0]**2+w[1]**2,"N'oublie pas la racine carrée.")]});},
+];
+
+
+const VAL=[[0.5,"\\frac{1}{2}",30],[-0.5,"-\\frac{1}{2}",-30],[Math.SQRT1_2,"\\frac{\\sqrt{2}}{2}",45],[Math.sqrt(3)/ 2,"\\frac{\\sqrt{3}}{2}",60],[-Math.sqrt(3)/ 2,"-\\frac{\\sqrt{3}}{2}",-60]];
+const in360=(xs)=>[...new Set(xs.map((x)=>r6(((x%360)+360)%360)))].sort((a,b)=>a-b);
+const TQ3=[
+()=>{const[,cT,al]=pk(VAL),k=pk([2,3]),sols=[];for(let j=-3;j<3*k;j++){sols.push((al+360*j)/ k,(180-al+360*j)/ k);}
+const S=in360(sols.filter((x)=>x>=0&&x<360));
+return QSet("Résous "+M("\\sin("+k+"x) = "+cT)+" pour "+M("0° \\le x < 360°")+". Sépare les solutions par « ; » (en degrés).",S,
+M(k+"x = "+al+"° + k \\cdot 360°")+" ou "+M(k+"x = "+(180-al)+"° + k \\cdot 360°")+", donc "+M("x = "+fT(al/ k)+"° + k \\cdot "+fT(360/ k)+"°")+" ou "+M("x = "+fT((180-al)/ k)+"° + k \\cdot "+fT(360/ k)+"°")+" : "+S.length+" solutions, "+S.map((x)=>M(nb(x)+"°")).join(" ; ")+".",
+{ctx:"sin-kx",guide:[GSet("Valeurs de "+M(k+"x")+" dans "+M("[0° \\,;\\, 360°[")+" ?",in360([al,180-al]),in360([al,180-al]).join(" ; ")+"."),GSet("Toutes les solutions en "+M("x")+" ?",S,S.join(" ; ")+".")],
+traps:[TSt(in360([al,180-al]).map((v)=>v/ k),"La période est divisée par "+k+" : ajoute des multiples de "+fS(360/ k)+"°."),TSt(in360([al,180-al]),"Ce sont les valeurs de "+k+"x : divise par "+k+" (et ajoute les multiples de "+fS(360/ k)+"°).")]});},
+()=>{const b=pk([-60,-30,30,60,90]),c=pk([-45,0,45,120]),u=c-b,w=180-c-b;if(u%2||w%4)return null;
+const S=in360([...[0,1].map((j)=>u/ 2+180*j),...[0,1,2,3].map((j)=>w/ 4+90*j)]);
+return QSet("Résous "+M("\\sin(3x"+(b<0?" - "+-b:" + "+b)+"°) = \\sin(x"+(c?(c<0?" - "+-c:" + "+c)+"°":"")+")")+" pour "+M("0° \\le x < 360°")+". Sépare les solutions par « ; ».",S,
+M("\\sin A = \\sin B \\iff A = B + k \\cdot 360°")+" ou "+M("A = 180° - B + k \\cdot 360°")+" : "+M("2x = "+u+"° + k \\cdot 360°")+" ou "+M("4x = "+w+"° + k \\cdot 360°")+", d'où "+S.map((x)=>M(nb(x)+"°")).join(" ; ")+".",
+{ctx:"sin-egal-sin",guide:[GSet("Cas "+M("3x"+(b<0?" - "+-b:" + "+b)+" = x"+(c?(c<0?" - "+-c:" + "+c):"")+" + k \\cdot 360")+" : solutions dans "+M("[0 \\,;\\, 360[")+" ?",in360([0,1].map((j)=>u/ 2+180*j)),"Solutions du 1er cas : "+in360([0,1].map((j)=>u/ 2+180*j)).join(" ; ")+"."),GSet("Toutes les solutions ?",S,S.join(" ; ")+".")],
+traps:[TSt(in360([0,1].map((j)=>u/ 2+180*j)),"Il y a un second cas : 3x + "+b+" = 180° − (x + "+c+") + k · 360°."),TSt(in360([u/ 2,w/ 4]),"Ajoute les multiples de la période (180° pour 2x, 90° pour 4x).")]});},
+];
+
+
+const AB3=[
+()=>{const a=nz(-6,6),b=R.int(2,7),op=pk(["<","<="]),cl=op==="<=",ivs=[[a-b,cl,a+b,cl]];
+return QS("Résous "+M("|x"+sg(-a)+"| "+opT(op)+" "+b)+". Donne l'ensemble des solutions (intervalle).",ivs,
+M("|x"+sg(-a)+"| "+opT(op)+" "+b)+" : la distance de "+M("x")+" à "+M(a)+" est "+(cl?"au plus ":"inférieure à ")+b+", donc "+M(ssT(ivs))+".",
+{ctx:"distance-inf",guide:[GSet("Solutions de "+M("|x"+sg(-a)+"| = "+b)+" ?",[a-b,a+b],(a-b)+" ; "+(a+b)+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS([[-Infinity,false,a-b,cl],[a+b,cl,Infinity,false]],"|x − a| petit : x est proche de a, donc entre les deux bornes."),TS([[-b-a,cl,b-a,cl]],"Le centre de l'intervalle est "+a+" (x"+(a<0?" + "+-a:" − "+a)+" = 0).")]});},
+()=>{const k=pk([2,3]),a=nz(-7,7),b=R.int(1,7),op=pk([">",">="]),cl=op===">=",lo=(a-b)/ k,hi=(a+b)/ k,ivs=[[-Infinity,false,lo,cl],[hi,cl,Infinity,false]];
+return QS("Résous "+M("|"+P2([k,-a])+"| "+opT(op)+" "+b)+". Donne l'ensemble des solutions (intervalles ; fractions acceptées).",ivs,
+M(P2([k,-a])+" "+opT(op)+" "+b)+" ou "+M(P2([k,-a])+" "+(cl?"\\le":"<")+" -"+b)+" : "+M("x "+(cl?"\\ge ":"> ")+fT(hi))+" ou "+M("x "+(cl?"\\le ":"< ")+fT(lo))+".",
+{ctx:"distance-sup",guide:[GSet("Solutions de "+M("|"+P2([k,-a])+"| = "+b)+" ?",[lo,hi],M(fT(lo))+" ; "+M(fT(hi))+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS([[lo,!cl,hi,!cl]],"|…| > "+b+" : on est loin du centre, donc à l'extérieur des bornes."),TS([[hi,cl,Infinity,false]],"Il y a deux cas : "+P2([k,-a]).replace(/\\/g,"")+" ≥ "+b+" ou ≤ −"+b+".")]});},
+()=>{let a=R.int(-6,6),b=R.int(-6,6);if(Math.abs(a-b)<2)return null;const m=(a+b)/ 2,op=pk(["<","<="]),ivs=a<b?[[-Infinity,false,m,op==="<="]]:[[m,op==="<=",Infinity,false]];
+return QS("Résous "+M("|x"+sg(-a)+"| "+opT(op)+" |x"+sg(-b)+"|")+". Donne l'ensemble des solutions (intervalle ; fraction acceptée).",ivs,
+"Points plus proches de "+M(a)+" que de "+M(b)+" : du côté de "+M(a)+" par rapport au milieu "+M(fT(m))+". "+M("S = "+ssT(ivs))+".",
+{ctx:"plus-proche",guide:[GN("Abscisse du point à égale distance de "+M(a)+" et de "+M(b)+" ?",m,M(fT(m))+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
+traps:[TS(a<b?[[m,op==="<=",Infinity,false]]:[[-Infinity,false,m,op==="<="]],"On veut les points plus proches de "+a+" : du côté de "+a+"."),TS(a<b?[[-Infinity,false,a,op==="<="]]:[[a,op==="<=",Infinity,false]],"La frontière est le milieu de "+a+" et "+b+", pas "+a+".")]});},
+];
+
+
+const pdiv=(A,B)=>{let r=A.slice();const q=[];while(r.length>=B.length){const c=r[0]/ B[0];q.push(c);r=r.map((v,i)=>v-(B[i]!==undefined?c*B[i]:0)).slice(1);}return[q,ptrim(r.length?r:[0])];};
+const PD3=[
+()=>{const r1=R.int(-3,3);let r2=R.int(-3,3);if(r1===r2)return null;const B=prod([1,-r1],[1,-r2]),A=[nz(-3,3),R.int(-4,4),R.int(-5,5),R.int(-6,6),R.int(-6,6)];
+const[Q,Rm]=pdiv(A,B);if(Rm.length<2||!Rm[0]||!Rm[1]||Q.some((c)=>!Number.isInteger(c)))return null;
+
+return QX("Effectue la division euclidienne de "+M("A(x) = "+P2(A))+" par "+M("B(x) = "+P2(B))+". Donne le reste "+M("R(x)")+".",tp(Rm),
+"Quotient "+M("Q(x) = "+P2(Q))+" et "+M("A(x) = B(x)\\,Q(x) + "+P2(Rm))+" : le reste "+M(P2(Rm))+" est de degré 1, inférieur au degré du diviseur.",
+{ctx:"division-deg2",guide:[GX("Quotient "+M("Q(x)")+" ?",tp(Q),M(P2(Q))+"."),GX("Reste "+M("R(x) = A(x) - B(x)\\,Q(x)")+" ?",tp(Rm),M(P2(Rm))+".")],
+traps:[TX(tp(Q),"C'est le quotient ; on demande le reste."),TX(tp(Rm.map((c)=>-c)),"Le reste est A − B·Q : vérifie les signes des soustractions."),TX(tp([Rm[1]]),"Le reste a un degré strictement inférieur à celui du diviseur (ici : degré 1 au plus).")]});},
+()=>{const r1=nz(-3,3);let r2=nz(-3,3),s=nz(-4,4);if(r1===r2||s===r1||s===r2)return null;const c0=-r1*r2*s,a=-(r1+r2+s),b=r1*r2+r1*s+r2*s,B=prod([1,-r1],[1,-r2]);
+return QP("Détermine "+M("a")+" et "+M("b")+" pour que "+M("P(x) = x^3 + ax^2 + bx"+sg(c0))+" soit divisible par "+M(P2(B))+". Réponds « a ; b ».",[a,b],
+M(P2(B)+" = "+fac(r1)+fac(r2))+" : "+M(r1)+" et "+M(r2)+" sont racines de "+M("P")+". Le produit des trois racines vaut "+M(fT(-c0))+", donc la troisième est "+M(s)+" et "+M("P(x) = "+fac(r1)+fac(r2)+fac(s)+" = "+P2([1,a,b,c0]))+" : "+M("a = "+a)+", "+M("b = "+b)+".",
+{ctx:"divisible-deg2",guide:[GSet("Racines de "+M(P2(B))+" ?",[r1,r2],[r1,r2].sort((u,v)=>u-v).join(" ; ")+"."),GN("On écrit "+M("P(x) = "+fac(r1)+fac(r2)+"(x - s)")+". Le terme constant donne "+M("s")+" = ?",s,M(fT(r1*r2)+" \\cdot (-s) = "+c0)+", "+M("s = "+s)+"."),GP(M("a ; b")+" ?",[a,b],M("a = "+a)+", "+M("b = "+b)+".")],
+traps:[TP([b,a],"L'ordre est « a ; b » : a est le coefficient de x²."),TP([-a,-b],"Développe (x − r₁)(x − r₂)(x − s) en gardant les signes.")]});},
+];
+
+
+
+const NEW=[
+{id:"ineqpoly",theme:"fa",label:"Inéquations polynomiales (tableau des signes)",ex:"(x + 2)(3 - x)(x - 5) \\le 0",CH:[13],lv:IP,
+hint:"Ramène tout d'un côté (… ≥ 0), factorise au maximum, cherche les zéros, puis dresse le tableau des signes : un facteur au carré ne change pas de signe.",
+lesson:["Inéquations polynomiales","Le tableau des signes : la méthode de 2e pour toutes les inéquations.","1. Mettre l'inéquation sous la forme \\(P(x) \\ge 0\\) (ou \\(<\\), \\(\\le\\), \\(>\\)). 2. Factoriser \\(P(x)\\) au maximum (mise en évidence, identités, racine évidente). 3. Placer les zéros dans l'ordre et chercher le signe de chaque facteur. 4. Le signe du produit se lit colonne par colonne ; inégalité large : les zéros sont solutions. Un facteur \\((x - a)^2\\) ne change pas de signe ; un facteur \\(x^2 + k\\) (\\(k > 0\\)) est toujours positif.",
+["\\((x + 2)(x - 1)(x - 4) < 0\\) : \\(S = \\,]-\\infty \\,;\\, -2[\\, \\cup \\,]1 \\,;\\, 4[\\)","\\(x^3 \\ge 4x^2 \\iff x^2(x - 4) \\ge 0\\) : \\(S = \\{0\\} \\cup [4 \\,;\\, +\\infty[\\)"],"Ne divise jamais une inéquation par une expression dont tu ne connais pas le signe (x, x², x − 1…) : factorise plutôt."],
+comps:["Résoudre une inéquation produit (tableau des signes)","Factoriser puis résoudre (facteur toujours positif, zéro fractionnaire)","Résoudre une inéquation polynomiale de degré 3 ou 4"],},
+];
+for(const n of NEW){
+if(!NOTIONS.some((x)=>x.id===n.id))NOTIONS.push({id:n.id,theme:n.theme,label:n.label,ex:n.ex,CH:n.CH,MP:null,FR:null});
+GEN[n.id]=(d)=>pickForm(n.lv[Math.min(Math.max(d,1),3)]);
+HINTS_EXTRA[n.id]=n.hint;
+LESSONS_EXTRA[n.id]=n.lesson;
+if(typeof COMPS!=="undefined")COMPS[n.id]=n.comps;
 }
+
+
+remonte("cart",{1:CART[1],2:CART[2],3:CART[3]});
+remonte("droites",{1:DR1});
+remonte("polyexpr",{3:PE3});
+remonte("modexp",{1:[ancien("modexp",2),ancien("modexp",3),MX2[0]],2:MX2,3:MX3});
+remonte("recip",{2:[ancien("recip",2),ancien("recip",3)],3:RC3});
+remonte("compo",{2:[ancien("compo",2),ancien("compo",3)],3:CP3});
+remonte("vecteurs",{2:[ancien("vecteurs",2),ancien("vecteurs",3)],3:VC3});
+if(typeof COMPS!=="undefined"){
+COMPS.cart=["Calculer une distance ou un milieu","Construire un point (parallélogramme, symétrique, partage)","Aire d'un triangle, point équidistant, angle droit"];
+COMPS.droites=["Passer d'une équation cartésienne à y = mx + h ; pente perpendiculaire","Trouver une droite parallèle ou perpendiculaire","Trouver l'intersection de deux droites"];
+COMPS.polyexpr=["Retrouver un polynôme par ses zéros","Retrouver un polynôme (zéro double)","Déterminer un polynôme vérifiant plusieurs conditions"];
+COMPS.modexp=["Calculer une croissance par doublements ou demi-vies","Intérêts composés, valeur initiale, taux global","Trouver un taux ou une durée (racine n-ième, seuil)"];
+COMPS.recip=["Calculer avec une réciproque","Composée et réciproque d'une fonction affine","Réciproque d'une bijection (parabole restreinte, racine, cube)"];
+COMPS.compo=["Calculer avec une composée","Trouver l'expression d'une composée","Composer des fonctions homographiques ; domaine d'une composée"];
+COMPS.vecteurs=["Calculer les composantes d'un vecteur","Combinaisons de vecteurs et produit scalaire","Angle entre deux vecteurs, colinéarité, norme"];
+}
+
+if(typeof VAR!=="undefined"){
+const add=(id,d,fns)=>{VAR[id]=VAR[id]||{};VAR[id][d]=(VAR[id][d]||[]).concat(fns.map((f)=>()=>pickForm([f])));};
+add("trigeq",3,TQ3);
+add("absval",3,AB3);
+add("polydiv",3,PD3);
+}
+
 })();
 

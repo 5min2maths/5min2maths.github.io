@@ -91,7 +91,7 @@ def main():
               f"Messages : dernière lecture {graves} grave(s)")
         print(f"    Infomaniak : {E.get('infomaniak', '?')[:60]} · détail suivi/must.md")
         A = {k: v for k, v in E.get("autres", {}).items() if k != "_"}
-        print(f"    9–16 : {sum(1 for v in A.values() if v.startswith('à faire'))} à faire, {sum(1 for v in A.values() if not v.startswith('à faire'))} en partie (11C05 d'abord)")
+        print(f"    9–16 : {sum(1 for v in A.values() if v.startswith(('à faire', 'à vérifier')))} à faire, {sum(1 for v in A.values() if not v.startswith(('à faire', 'à vérifier')))} en partie (11C05 d'abord)")
         print(f"    Figures (tout le programme) : {E['figures']['mesure'][:40]} · trous : {E['figures']['trous_connus'][:70]}")
     else:
         print("\n".join(out))

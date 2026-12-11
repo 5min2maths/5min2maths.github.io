@@ -1,28 +1,38 @@
 
+(function(){
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
 
-RAPX.both("sci", /^(mg|nm|um|km6|dist-km|cm2|km2|mm2|km3|cm3|dm3|conv-renorm|conv-vitesse)$/, "convertir des unités.", ["Écris le préfixe en puissance de 10 : kilo \\(= 10^3\\), milli \\(= 10^{-3}\\), micro (µ) \\(= 10^{-6}\\), nano \\(= 10^{-9}\\).",
-"Aire : on élève au carré (\\(1\\ \\text{cm}^2 = 10^{-4}\\ \\text{m}^2\\)) ; volume : au cube (\\(1\\ \\text{cm}^3 = 10^{-6}\\ \\text{m}^3\\)).", "Remets le nombre devant entre 1 et 10, en corrigeant l'exposant."],
-"\\(3\\ \\text{mm} = 3 \\cdot 10^{-3}\\ \\text{m}\\).");
-RAPX.both("puiss", /^(astuce|decomp|somme-egale|mise-en-evidence)$/, "calculer astucieusement.", ["Même exposant : \\(a^n \\cdot b^n = (a \\cdot b)^n\\) ; cherche un produit simple (10, 100…).",
-"Somme de termes égaux : \\(2^n + 2^n = 2 \\cdot 2^n = 2^{n+1}\\).", "Mise en évidence : \\(3^{n+1} - 3^n = 3^n(3 - 1)\\)."], "\\(2^5 \\cdot 5^5 = 10^5\\).");
-RAPX.both("denombr", /^(poignees|diagonales|tournoi|tournoi-ar)$/, "compter des paires.", ["Chacune des \\(n\\) personnes (ou équipes) a \\(n - 1\\) partenaires : \\(n(n - 1)\\) couples.",
-"Si l'ordre ne compte pas (poignée de main, match simple), chaque paire est comptée deux fois : on divise par 2 ; en aller et retour, on ne divise pas.", "Diagonales : chaque sommet est relié à \\(n - 3\\) autres sommets, puis on divise par 2."],
-"5 personnes : \\(5 \\cdot 4 : 2 = 10\\) poignées de main.");
-RAPX.both("denombr", /^complement$/, "compter le contraire.", ["Compte toutes les issues.", "Compte celles qui ne conviennent pas.", "Fais la différence."], "codes de 2 chiffres sans le chiffre 0 : \\(100 - 19 = 81\\).");
-RAPX.both("idrem", /^(mental|racines)$/, "calculer avec une identité remarquable.", ["Écris le nombre comme une somme ou une différence simple : \\(49 = 50 - 1\\).", "Applique l'identité : \\((a - b)^2 = a^2 - 2ab + b^2\\), \\((a + b)(a - b) = a^2 - b^2\\)."],
-"\\(51 \\cdot 49 = (50 + 1)(50 - 1) = 2\\text{'}500 - 1\\).");
-RAPX.both("eq2disc", /^(ramener1?|developper)$/, "se ramener à \\(ax^2 + bx + c = 0\\).", ["Développe s'il le faut, puis passe tout du même côté : \\(\\ldots = 0\\).", "Lis \\(a\\), \\(b\\) et \\(c\\) avec leur signe, puis calcule \\(\\Delta\\)."],
-"\\(x^2 = 3x + 4\\) devient \\(x^2 - 3x - 4 = 0\\) : \\(a = 1\\), \\(b = -3\\), \\(c = -4\\).");
-RAPX.both("ensembles", /^(inter|inter-compte|union|complement|difference|inter-infini)$/, "opérations sur les intervalles.", ["Dessine les intervalles sur une même droite graduée.",
-"\\(\\cap\\) : la partie commune ; \\(\\cup\\) : tout ce qui est dans l'un ou l'autre ; \\(A \\setminus B\\) : dans \\(A\\) mais pas dans \\(B\\) ; complémentaire : le reste de \\(\\mathbb{R}\\).", "Regarde chaque borne : comprise ou exclue."],
-"\\([0 \\,;\\, 5] \\cap [3 \\,;\\, 8[ = [3 \\,;\\, 5]\\).");
-RAPX.both("f2", /^(canonique-lue|a-sommet-point|a-zeros-f0)$/, "retrouver l'expression d'une parabole.", ["Lis le sommet \\((h \\,;\\, k)\\) : \\(f(x) = a(x - h)^2 + k\\).", "Trouve \\(a\\) avec un autre point lisible (souvent l'ordonnée à l'origine) ; ouverte vers le haut : \\(a > 0\\)."],
-"sommet \\((1 \\,;\\, 2)\\) et point \\((0 \\,;\\, 5)\\) : \\(a \\cdot 1 + 2 = 5\\).");
-RAPX.both("lectgraph", /^(valeur-min|valeur-max|max-intervalle|min-intervalle|decroissance|max-local|symetrie|variations)$/, "extremums et variations.", ["Maximum : l'ordonnée du point le plus haut (une valeur de \\(y\\)) ; il est atteint en son abscisse.",
-"Croissante là où la courbe monte (de gauche à droite), décroissante là où elle descend.", "Sur un intervalle, ne regarde que la partie de la courbe au-dessus de cet intervalle."], "");
-RAPX.both("pyth", /^(repere|repere-inv|repere-isocele|repere-param)$/, "une distance dans un repère.", ["Écarts : \\(\\Delta x = x_B - x_A\\) et \\(\\Delta y = y_B - y_A\\) (le signe ne compte pas : on les élève au carré).", "Pythagore : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\), puis la racine."],
-"\\(A(1 \\,;\\, 2)\\), \\(B(4 \\,;\\, 6)\\) : \\(AB^2 = 3^2 + 4^2 = 25\\), \\(AB = 5\\).");
-RAPX.both("thales", /^papillon/, "la configuration papillon.", ["Les droites \\((MR)\\) et \\((NT)\\) se coupent en \\(S\\), avec \\((MN) \\parallel (RT)\\) : les triangles \\(SMN\\) et \\(SRT\\) sont tête-bêche.",
-"Mêmes rapports : \\(\\frac{SM}{SR} = \\frac{SN}{ST} = \\frac{MN}{RT}\\) (côté du petit triangle sur le côté correspondant du grand)."], "si \\(SR = 2 \\cdot SM\\), alors \\(RT = 2 \\cdot MN\\).");
-RAPX.both("etudefct", /^nombre-solutions$/, "le nombre de solutions de \\(f(x) = m\\).", ["Dresse le tableau de variations (valeurs des extremums et limites).", "Compte combien de fois la courbe traverse la droite horizontale \\(y = m\\)."], "");
+
+const VF_DER=[
+["Si "+M("f")+" est dérivable en "+M("a")+", alors "+M("f")+" est continue en "+M("a")+".",true,"Dérivable implique continue (la réciproque est fausse)."],
+["Si "+M("f")+" est continue en "+M("a")+", alors "+M("f")+" est dérivable en "+M("a")+".",false,"Contre-exemple : "+M("|x|")+" est continue en 0 mais pas dérivable."],
+["Deux fonctions qui ont la même dérivée sur "+M("\\mathbb{R}")+" sont égales.",false,"Elles diffèrent d'une constante : "+M("x^2")+" et "+M("x^2 + 1")+"."],
+["Si "+M("f'(a) = 0")+", alors "+M("f")+" a un extremum local en "+M("a")+".",false,"Contre-exemple : "+M("x^3")+" en 0 (palier)."],
+["Si "+M("f")+" est dérivable sur "+M("[a \\,;\\, b]")+" et "+M("f(a) = f(b)")+", la courbe a une tangente horizontale entre "+M("a")+" et "+M("b")+".",true,"C'est le théorème de Rolle."],
+["Si "+M("f' > 0")+" sur un intervalle, alors "+M("f")+" est croissante sur cet intervalle.",true,"C'est une conséquence du théorème des accroissements finis."],
+["Une fonction dont la dérivée est nulle sur un intervalle y est constante.",true,"Accroissements finis : "+M("f(b) - f(a) = f'(c)(b - a) = 0")+"."],
+["Si "+M("f")+" a un maximum local en "+M("a")+", alors "+M("f'(a) = 0")+".",false,"Seulement si "+M("f")+" est dérivable en "+M("a")+" : "+M("-|x|")+" a un maximum en 0 sans dérivée."],
+];
+const vraiFaux=()=>{const[s,v,why]=pk(VF_DER);
+return choose("Cette affirmation est-elle vraie ou fausse ?<br>« "+s+" »",[["vraie",v,why],["fausse",!v,why]],why,{ctx:"vrai-faux-derivabilite"});};
+
+const tanHoriz=()=>{for(let t=0;t<40;t++){const p=ri(-4,3),q=p+pk([2,4,6]),a=pk([1,-1,2]),d=ri(-6,6);
+const cs=[a,-1.5*a*(p+q),3*a*p*q,d];if(!cs.every((c)=>Number.isInteger(c))||!cs[1]||!cs[2])continue;
+return QSet("En quelles abscisses la courbe de "+M("f(x) = "+P2(cs))+" a-t-elle une tangente horizontale ? (séparées par « ; »)",[p,q],
+M("f'(x) = "+P2([3*a,2*cs[1],cs[2]])+" = "+(3*a===1?"":3*a===-1?"-":3*a)+"("+xm(p)+")("+xm(q)+")")+" : "+M("f'(x) = 0")+" pour "+M("x = "+p)+" ou "+M("x = "+q)+" (Rolle : entre deux points de même hauteur, il y a une tangente horizontale).",
+{ctx:"tangente-horizontale-delta",guide:[GX("Dérivée "+M("f'(x)")+" ?",P2([3*a,2*cs[1],cs[2]]).replace(/[{}]/g,""),M(P2([3*a,2*cs[1],cs[2]]))+"."),GSet("Zéros de "+M("f'")+" ?",[p,q],M(p+" \\,;\\, "+q)+".")],
+traps:[TSt([-p,-q],"Attention aux signes des zéros de f'."),TSt([p],"f' est de degré 2 : cherche ses deux zéros.")]});}return null;};
+add("derivth",1,[old("derivth",1,["valeur-absolue-carre"]),old("derivth",1,["valeur-absolue-affine"]),old("derivth",1,["demi-tangentes"]),old("derivth",1,["rolle"]),vraiFaux]);
+add("derivth",2,[old("derivth",2,["lagrange-cube"]),old("derivth",2,["raccord-derivable"]),old("derivth",2,["lagrange-inverse"]),old("derivth",2,["lagrange-racine"]),tanHoriz,vraiFaux]);
+add("derivth",3,[old("derivth",3,["rolle-cubique"]),old("derivth",3,["radar-taf"]),old("derivth",3,["majoration"]),old("derivth",3,["angle-demi-tangentes"])]);
+T14.derivth=[["Dérivabilité (valeur absolue, demi-tangentes, raccord)",["valeur-absolue-carre","valeur-absolue-affine","demi-tangentes","raccord-derivable","angle-demi-tangentes"]],
+["Théorème de Rolle (tangente horizontale)",["rolle","rolle-cubique","tangente-horizontale-delta"]],["Théorème des accroissements finis (Lagrange)",["lagrange-cube","lagrange-inverse","lagrange-racine","radar-taf","majoration"]],
+["Énoncés : vrai ou faux justifié",["vrai-faux-derivabilite"]]];
+C14L.derivth=["Point non dérivable, demi-tangentes, Rolle, vrai ou faux","Accroissements finis, raccord dérivable, tangentes horizontales","Rolle pour une cubique, radar, majoration, angle des demi-tangentes"];
+
+Object.assign(C34C14,{VF_DER,vraiFaux,tanHoriz});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
+})();
 

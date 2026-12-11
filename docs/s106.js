@@ -1,64 +1,88 @@
 
-(function () {
-if (typeof C2C13 === "undefined") return;
-const { r6, fT, fS, QN, QX, QSet, QP, QS, GR, GX, GSet, GP, TX, pk, ri, nz, TR, TP, g2, pt, par, tm, lin, red, exS, cerT, devT, TRIP, choose, L13, T13, C13L, C13, add, pool, old, oldT, perimetre, nature, distParam, TSt, gravite, interAxes, deuxPoints, vectDirCart, perpCart, concours, cr, equationC, posPoint, interAxeX, centreDev, paramC, posDroite, interDev, troisPoints, tangentAxe, interRed, interFrac, mediane, paraParam, triInt, orthocentre, circCentre, tanPtsHoriz, REPS, centreAxe, tanEquation, tanOblique, deuxAxes, pmul, prod, padd, ptrim, pval, pT, pS, pdiv, xm, plusP, xmS, DIVS, racineTest, divX2, quotReste, divDeg2Reste, restePuiss, resteDeux, horner2x, zerosT, evidenceZeros, produitNul, bicSimple, factComplet, deg4Rat, tricarree, factDeg4, comportement, signeIntervalle, zerosPointVal, deuxConditions, boite, OPS, OPT, NEG, ssT, evidence2, diffCarres, produit4, QF, fr, lnT, lnS, produitSimple, sommeMemeDen, quotientFrac, sommeDeux, xKsurX, memeDen, deg2Simple, etrangere, SS, GSSv, TSv, comparerSimple, domaineRacine, quotientTrinomes, hom, zeroHomog, den0, formeRedK, axesHomog, centreHomog, formeRed, ahParam, interDroiteH, paramAsym, formeAsym, paramInterdite, sommeTrinome, quotientFractions, paramAucune, etageInverse, etageProduit, continue1, etageQuotient, continue2, etageDouble, continue3, PR, vidange, allerRetour, melange, courant, concentration2, moyInverse, travailEcart, prixUnitaire, tempsGagne, imageInterdite, pointFixe, recipGeneral, QR, pw, puissNeg, coefPuiss, lectureFn, baseFraction, comparerExp, deuxBases, sommePuiss, changeVar, tauxDeuxAns, demiVieInv, demiSeuil, demiVieCalc, chf, comparerPlac, puissSimple, racineVersPuiss, xPuiss, produitRacines2, puissFracBase, calculMixte, quotientRacines4, lg, logFraction, logRacine, propSimple, eqDef, logBaseInv, exprimer, eqLogSimple, eqLog, eqExpLog, calcLog2, inverseLog, exacteInv, baseRacine, produitChaine, calcBaseFrac, equationBase, sommeBases, exacteComp, cubeSimple, pointSym, recipAffFrac, racineVal, verifRecip, compoRecip, recipPoints, recipInter, sansAbs, absCarre, absSommeEq, absDeux, contParam2, troisMorceaux, domaineSimple, compoFracVal, compoEq, compoParam, injChoix, imageIntervalle, restreindreNeg, preimageNeg, restreindreNegFrac, decOrdre, decTrois, decFFrac, decMax, __reg } = C2C13;
-const __L0 = new Set(Object.keys(L13)), __T0 = new Set(Object.keys(T13));
 
-const DG = Math.PI / 180, sn = (a) => Math.sin(a * DG), cs = (a) => Math.cos(a * DG), dg = (v) => nb(v) + "°";
+(function(){
+const r6=(v)=>Math.round(v*1e6)/ 1e6;
+const N=(v)=>{let[i,f]=String(r6(v)).split(".");if(i.replace("-","").length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return i+(f?"{,}"+f:"");};
+const T=(v)=>M(N(v));
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const pd=(t)=>colonBreak(String(t).split(/(\\\(.*?\\\))/).map((seg,i)=>(i%2?seg:seg.replace(/\{,\}/g,",").replace(/\\text\{'\}/g,"'"))).join(""));
+const X=(o)=>Object.assign({pts:Math.max(1,o.parts.reduce((s,p)=>s+p.pts,0))},o,{q:pd(o.q),sol:pd(o.sol),parts:o.parts.map((p)=>({label:pd(p.label),pts:p.pts}))});
+const ul=(rows)=>"<ol type=\"a\" class=\"mock-parts\">"+rows.map((r)=>"<li>"+r+"</li>").join("")+"</ol>";
+const sys=(...r)=>M("\\begin{cases} "+r.join(" \\\\ ")+" \\end{cases}");
+const who=()=>pk(["Lina","Noé","Inès","Yanis","Mia","Sam"]);
 
-const cosExact = () => { const [a, b, c] = pk([[5, 8, 7], [3, 8, 7], [8, 15, 13], [5, 3, 7], [16, 10, 14], [6, 10, 14]]), g = a * a + b * b - c * c === a * b ? 60 : 120;
-return QN("Dans le triangle " + M("ABC") + ", " + M("a = " + a) + ", " + M("b = " + b) + " et l'angle compris " + M("\\gamma = " + g + "°") + ". Calcule " + M("c") + " (valeur exacte).", c,
-"Théorème du cosinus : " + M("c^2 = " + a + "^2 + " + b + "^2 - 2 \\cdot " + a + " \\cdot " + b + " \\cdot \\cos " + g + "° = " + (a * a + b * b) + (g === 60 ? " - " + a * b : " + " + a * b) + " = " + c * c) + ", " + M("c = " + c) + ".",
-{ ctx: "cosinus-exact", guide: [GR(M("c^2") + " ?", c * c, M(c * c) + ".")], traps: [TR(Math.sqrt(a * a + b * b), "Pythagore ne vaut que pour un angle droit : il manque " + M("-2ab\\cos\\gamma") + "."), TR(c * c, "C'est " + M("c^2") + ".")] }); };
-const angleExact = () => { const [a, b, c, g] = pk([[5, 8, 7, 60], [3, 8, 7, 60], [8, 15, 13, 60], [3, 5, 7, 120], [5, 16, 19, 120]]);  const C = (a * a + b * b - c * c) / (2 * a * b);
-return QN("Un triangle a pour côtés " + M("a = " + a) + ", " + M("b = " + b) + " et " + M("c = " + c) + ". Calcule l'angle " + M("\\gamma") + " opposé à " + M("c") + " (en degrés, valeur exacte).", g,
-M("\\cos\\gamma = " + fr("a^2 + b^2 - c^2", "2ab") + " = " + fr(a * a + b * b - c * c, 2 * a * b) + " = " + fT(C)) + ", donc " + M("\\gamma = " + g + "°") + ".",
-{ ctx: "angle-exact", guide: [GR(M("\\cos\\gamma") + " ?", C, M(fT(C)) + ".")], traps: [TR(180 - g, "Le signe de " + M("\\cos\\gamma") + " décide : " + (C > 0 ? "positif, angle aigu." : "négatif, angle obtus."))] }); };
-const ambigu = () => { for (let t = 0; t < 40; t++) { const al = pk([30, 35, 40, 42, 45, 50]), a = ri(5, 9), b = a + ri(1, 4); const s = (b * sn(al)) / a; if (s >= 0.97) continue; const b1 = Math.asin(s) / DG, b2 = 180 - b1; if (al + b2 >= 179) continue;
-return QR("Dans le triangle " + M("ABC") + ", " + M("a = " + a) + ", " + M("b = " + b) + " et " + M("\\alpha = " + al + "°") + ". Deux triangles conviennent (cas ambigu). Donne la plus grande valeur possible de " + M("\\beta") + " (au dixième de degré).", b2, 0.1,
-"Théorème du sinus : " + M("\\sin\\beta = " + fr(b + " \\sin " + al + "°", a) + " \\approx " + nb(Math.round(s * 1000) / 1000)) + " ; " + M("\\beta \\approx " + dg(Math.round(b1 * 10) / 10)) + " ou " + M("\\beta \\approx 180° - " + dg(Math.round(b1 * 10) / 10) + " = " + dg(Math.round(b2 * 10) / 10)) + " (possible, car " + M(al + "° + " + dg(Math.round(b2 * 10) / 10) + " < 180°") + ").",
-{ ctx: "ambigu", guide: [GR("Valeur aiguë de " + M("\\beta") + " (au dixième) ?", b1, M(dg(Math.round(b1 * 10) / 10)) + ".", 0.1)], traps: [TR(b1, "C'est la solution aiguë ; l'angle obtus " + M("180° - \\beta") + " convient aussi.")] }); } return null; };
-const angleObtus = () => { for (let t = 0; t < 30; t++) { const a = ri(4, 9), b = ri(4, 9), c = ri(Math.max(a, b) + 2, a + b - 1); const C = (a * a + b * b - c * c) / (2 * a * b); if (C >= -0.05) continue; const g = Math.acos(C) / DG;
-return QR("Un triangle a pour côtés " + M("a = " + a) + " cm, " + M("b = " + b) + " cm et " + M("c = " + c) + " cm. Calcule son plus grand angle " + M("\\gamma") + " (au dixième de degré).", g, 0.1,
-"Le plus grand angle est opposé au plus grand côté " + M("c") + " : " + M("\\cos\\gamma = " + fr(a * a + b * b - c * c, 2 * a * b) + " \\approx " + nb(Math.round(C * 1000) / 1000)) + " (négatif : angle obtus), " + M("\\gamma \\approx " + dg(Math.round(g * 10) / 10)) + ".",
-{ ctx: "angle-obtus", guide: [GR(M("\\cos\\gamma") + " (au millième) ?", C, M(nb(Math.round(C * 1000) / 1000)) + ".", 0.001)], traps: [TR(180 - g, M("\\cos\\gamma < 0") + " : l'angle est obtus."), TR(Math.acos(Math.abs(C)) / DG, "Garde le signe moins de " + M("\\cos\\gamma") + ".")] }); } return null; };
-const deuxVisees = () => { const d = pk([50, 80, 100, 120, 150]), al = pk([25, 28, 30, 32, 35]), be = al + pk([10, 15, 20, 25]); const h = (d * sn(al) * sn(be)) / sn(be - al);
-return QR("Pour mesurer la hauteur d'une tour, on vise son sommet depuis un point " + M("A") + " (angle d'élévation " + M(al + "°") + "), puis on avance de " + M(d) + " m vers la tour jusqu'en " + M("B") + " (angle d'élévation " + M(be + "°") + "). Quelle est la hauteur de la tour (en m, au dixième) ?", h, 0.1,
-"Dans le triangle " + M("ABS") + " (" + M("S") + " désigne le sommet de la tour), l'angle en " + M("S") + " vaut " + M(be + "° - " + al + "° = " + (be - al) + "°") + ". Sinus : " + M("BS = " + fr(d + " \\sin " + al + "°", "\\sin " + (be - al) + "°") + " \\approx " + nb(Math.round((d * sn(al)) / sn(be - al) * 10) / 10)) + " m ; hauteur " + M("BS \\sin " + be + "° \\approx " + nb(Math.round(h * 10) / 10)) + " m.",
-{ ctx: "deux-visees", guide: [GR("Angle au sommet du triangle " + M("ABS") + " (en degrés) ?", be - al, M(be - al) + "°."), GR(M("BS") + " (au dixième) ?", (d * sn(al)) / sn(be - al), M(nb(Math.round((d * sn(al)) / sn(be - al) * 10) / 10)) + " m.", 0.1)], traps: [TR(d * Math.tan(al * DG), "On ne connaît pas la distance de " + M("A") + " au pied de la tour : passe par le triangle " + M("ABS") + ".")] }); };
-const medianeCos = () => { for (let t = 0; t < 30; t++) { const a = ri(5, 12), b = ri(5, 12), c = ri(Math.abs(a - b) + 2, a + b - 2); const m = Math.sqrt((2 * a * a + 2 * b * b - c * c) / 4);
-return QR("Dans le triangle " + M("ABC") + ", " + M("a = BC = " + a) + ", " + M("b = AC = " + b) + " et " + M("c = AB = " + c) + ". Calcule la longueur de la médiane issue de " + M("C") + " (au centième).", m, 0.01,
-"Angle " + M("\\alpha") + " par le cosinus : " + M("\\cos\\alpha = " + fr(b * b + c * c - a * a, 2 * b * c)) + " ; dans le triangle " + M("AMC") + " (" + M("M") + " milieu de " + M("[AB]") + ", " + M("AM = " + nb(c / 2)) + ") : " + M("CM^2 = " + b * b + " + " + nb((c * c) / 4) + " - 2 \\cdot " + b + " \\cdot " + nb(c / 2) + " \\cos\\alpha") + ", " + M("CM \\approx " + nb(Math.round(m * 100) / 100)) + ".",
-{ ctx: "mediane-cos", guide: [GR(M("\\cos\\alpha") + " (au millième) ?", (b * b + c * c - a * a) / (2 * b * c), M(nb(Math.round(((b * b + c * c - a * a) / (2 * b * c)) * 1000) / 1000)) + ".", 0.001)], traps: [TR((a + b) / 2, "La médiane n'est pas la moyenne des deux côtés.")] }); } return null; };
-add("sinlaw", 1, [old("sinlaw", 1, ["sinus-cote"]), old("sinlaw", 1, ["sinus-angle"]), old("sinlaw", 1, ["troisieme-angle", "v27-sin-ballon"]), cosExact, angleExact]);
-add("sinlaw", 2, [ambigu, old("sinlaw", 2, ["cosinus-cote"]), old("sinlaw", 2, ["bateaux", "sentiers", "parallelogramme"]), old("sinlaw", 2, ["erreur"]), angleObtus]);
-add("sinlaw", 3, [old("sinlaw", 3, ["cosinus-angle"]), old("sinlaw", 3, ["cosinus-puis-sinus"]), old("sinlaw", 3, ["resolution"]), old("sinlaw", 3, ["bouee"]), deuxVisees, medianeCos]);
-T13.sinlaw = [["Théorème du sinus (côté, angle, cas ambigu, distance inaccessible)", ["sinus-cote", "sinus-angle", "troisieme-angle", "v27-sin-ballon", "ambigu", "bouee", "deux-visees"]], ["Théorème du cosinus : un côté", ["cosinus-exact", "cosinus-cote", "bateaux", "sentiers", "parallelogramme", "erreur", "mediane-cos"]],
-["Théorème du cosinus : un angle, résolution complète", ["angle-exact", "angle-obtus", "cosinus-angle", "cosinus-puis-sinus", "resolution"]]];
-C13L.sinlaw = ["Sinus : côté, angle ; cosinus : côté, angle exacts", "Cas ambigu, cosinus, distances, erreur, angle obtus", "Angle par le cosinus, cosinus puis sinus, résolution, deux visées, médiane"];
+const EX=[
 
+()=>{const fa=pk([10,15,20]),pa=pk([0.1,0.2]),pb=pk([0.4,0.5]),x0=r6(fa/(pb-pa));
+return X({id:"affine",lv:1,titre:"Deux forfaits",
+q:"Forfait A : "+fa+" CHF par mois plus "+N(pa).replace("{,}",",")+" CHF la minute. Forfait B : "+N(pb).replace("{,}",",")+" CHF la minute, sans abonnement. On note "+M("x")+" le nombre de minutes par mois.",
+parts:[{label:"Écris le coût "+M("A(x)")+" et le coût "+M("B(x)")+".",pts:1},{label:"Pour combien de minutes les deux forfaits coûtent-ils la même chose ?",pts:2},{label:who()+" téléphone environ 2 h par mois. Quel forfait lui conseilles-tu ? Justifie.",pts:1}],
+sol:ul([M("A(x) = "+N(pa)+"x + "+fa)+", "+M("B(x) = "+N(pb)+"x")+".",M(N(pa)+"x + "+fa+" = "+N(pb)+"x")+", "+M("x = "+N(x0))+" minutes.","120 min : A coûte "+M(N(r6(pa*120+fa)))+" CHF, B "+M(N(r6(pb*120)))+" CHF : "+(pa*120+fa<pb*120?"le forfait A.":"le forfait B.")])});},
 
-const coteAire = () => { const [g, sg] = pk([[30, 0.5], [150, 0.5], [90, 1]]), a = pk([6, 8, 10, 12]), b = pk([5, 7, 9, 11, 14]), A = 0.5 * a * b * sg;
-return QN("Un triangle a une aire de " + M(nb(A)) + " cm². Deux de ses côtés forment un angle de " + M(g + "°") + " ; l'un mesure " + M(a) + " cm. Combien mesure l'autre (en cm) ?", b,
-M(nb(A) + " = " + fr(1, 2) + " \\cdot " + a + " \\cdot b \\cdot \\sin " + g + "°") + " avec " + M("\\sin " + g + "° = " + (sg === 1 ? "1" : fr(1, 2))) + " : " + M("b = " + b) + " cm.", { ctx: "cote-depuis-aire", guide: [GR(M("\\sin " + g + "°") + " ?", sg, M(sg === 1 ? "1" : fr(1, 2)) + ".")], traps: [TR((2 * A) / a, "N'oublie pas le facteur " + M("\\sin " + g + "°") + ".")] }); };
-const aireIsocele = () => { const l = pk([6, 8, 10, 12]), g = pk([40, 50, 70, 80, 100]), A = 0.5 * l * l * sn(g);
-return QR("Un triangle isocèle a deux côtés égaux de " + M(l) + " cm qui forment un angle de " + M(g + "°") + ". Calcule son aire (en cm², au centième).", A, 0.01, M("\\mathcal{A} = " + fr(1, 2) + " \\cdot " + l + "^2 \\cdot \\sin " + g + "° \\approx " + nb(Math.round(A * 100) / 100)) + " cm².",
-{ ctx: "aire-isocele", guide: [GR("Aire (au centième) ?", A, M(nb(Math.round(A * 100) / 100)) + ".", 0.01)], traps: [TR(l * l * sn(g), "Ne pas oublier le " + M(fr(1, 2)) + "."), TR(0.5 * l * l * Math.sin(g), "Calculatrice en degrés !")] }); };
-const losange = () => { const a = pk([5, 6, 8, 10]), g = pk([40, 50, 60, 70, 110]), A = a * a * sn(g);
-return QR("Un losange a des côtés de " + M(a) + " cm et un angle de " + M(g + "°") + ". Calcule son aire (en cm², au centième).", A, 0.01, "Deux triangles égaux : " + M("\\mathcal{A} = 2 \\cdot " + fr(1, 2) + " \\cdot " + a + "^2 \\cdot \\sin " + g + "° \\approx " + nb(Math.round(A * 100) / 100)) + " cm².",
-{ ctx: "losange", guide: [GR("Aire d'un des deux triangles (au centième) ?", A / 2, M(nb(Math.round((A / 2) * 100) / 100)) + ".", 0.01)], traps: [TR(A / 2, "Le losange contient DEUX triangles.")] }); };
-const aireTroisCotes = () => { for (let t = 0; t < 30; t++) { const a = ri(5, 12), b = ri(5, 12), c = ri(Math.abs(a - b) + 2, a + b - 2); const C = (a * a + b * b - c * c) / (2 * a * b), A = 0.5 * a * b * Math.sqrt(1 - C * C);
-return QR("Un triangle a des côtés de " + M(a) + " cm, " + M(b) + " cm et " + M(c) + " cm. Calcule son aire (en cm², au centième).", A, 0.01,
-"Angle " + M("\\gamma") + " (opposé à " + M(c) + ") par le cosinus : " + M("\\cos\\gamma = " + fr(a * a + b * b - c * c, 2 * a * b)) + ", " + M("\\gamma \\approx " + dg(Math.round((Math.acos(C) / DG) * 10) / 10)) + " ; puis " + M("\\mathcal{A} = " + fr(1, 2) + " \\cdot " + a + " \\cdot " + b + " \\cdot \\sin\\gamma \\approx " + nb(Math.round(A * 100) / 100)) + " cm².",
-{ ctx: "aire-trois-cotes", guide: [GR(M("\\gamma") + " (au dixième de degré) ?", Math.acos(C) / DG, M(dg(Math.round((Math.acos(C) / DG) * 10) / 10)) + ".", 0.1)], traps: [TR((a * b) / 2, "Ce serait l'aire d'un triangle rectangle : multiplie par " + M("\\sin\\gamma") + ".")] }); } return null; };
-add("triaire", 1, [old("triaire", 1, ["exact"]), old("triaire", 1, ["calculatrice"]), old("triaire", 1, ["parallelogramme"]), coteAire, aireIsocele]);
-add("triaire", 2, [old("triaire", 2, ["terrain"]), old("triaire", 2, ["equilateral"]), old("triaire", 2, ["angle-depuis-aire"]), losange]);
-add("triaire", 3, [old("triaire", 3, ["hexagone"]), old("triaire", 3, ["randonneurs"]), old("triaire", 3, ["hauteur"]), aireTroisCotes]);
-T13.triaire = [["Aire ½ab sin γ (exacte ou à la calculatrice)", ["exact", "calculatrice", "aire-isocele", "terrain", "aire-trois-cotes"]], ["Figures (parallélogramme, losange, triangle équilatéral, hexagone)", ["parallelogramme", "losange", "equilateral", "hexagone"]],
-["Problème inverse ou combiné (côté, angle, hauteur, distance)", ["cote-depuis-aire", "angle-depuis-aire", "randonneurs", "hauteur"]]];
-C13L.triaire = ["½ab sin γ exact ou calculé, parallélogramme, côté depuis l'aire", "Terrain, triangle équilatéral, angle depuis l'aire, losange", "Hexagone, randonneurs, hauteur, aire par trois côtés"];
+()=>{const l=R.int(8,20),p=R.int(10,30),t=l+p,pa=4*l+2*p;
+return X({id:"sysprob",lv:1,titre:"La ferme",
+q:"Dans une ferme, on compte "+t+" têtes et "+pa+" pattes. Il n'y a que des poules et des lapins.",
+parts:[{label:"Choisis deux inconnues et écris un système.",pts:1},{label:"Résous-le.",pts:2},{label:"Vérifie ta réponse dans l'énoncé.",pts:1}],
+sol:ul([sys("p + \\ell = "+t,"2p + 4\\ell = "+pa)+" ("+M("p")+" poules, "+M("\\ell")+" lapins).",M("2p + 2\\ell = "+2*t)+" ; on soustrait : "+M("2\\ell = "+(pa-2*t))+", "+M("\\ell = "+l)+", "+M("p = "+p)+".",M(p+" + "+l+" = "+t)+" têtes et "+M(2*p+" + "+4*l+" = "+pa)+" pattes ✓."])});},
 
-Object.assign(C2C13, { DG, sn, cs, dg, cosExact, angleExact, ambigu, angleObtus, deuxVisees, medianeCos, coteAire, aireIsocele, losange, aireTroisCotes });
-__reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
+()=>{const[v,c]=pk([[12,2],[15,3],[18,2],[18,3]]);
+const D=(v+c)*2,t2=D/(v-c);
+return X({id:"sysprob",lv:2,titre:"Le bateau et le courant",
+q:"Un bateau descend une rivière : il parcourt "+D+" km en 2 h. Il remonte ensuite la même distance en "+T(r6(t2))+" h.",
+parts:[{label:"Calcule sa vitesse en descendant et en remontant.",pts:1},{label:"En notant "+M("v")+" la vitesse du bateau en eau calme et "+M("c")+" celle du courant, écris un système et résous-le.",pts:2},{label:"Combien de temps lui faudrait-il pour parcourir "+D+" km sur un lac (sans courant) ?",pts:1}],
+sol:ul([M(D+" : 2 = "+(v+c))+" km/h et "+M(D+" : "+N(r6(t2))+" = "+(v-c))+" km/h.",sys("v + c = "+(v+c),"v - c = "+(v-c))+" : "+M("v = "+v)+", "+M("c = "+c)+".",M(D+" : "+v+" \\approx "+N(Math.round((D/ v)*100)/ 100))+" h."])});},
+
+()=>{const a=pk([1,2]),b=pk([-1,1,2]),c=pk([-1,-2]),e=pk([5,4,7]),x0=(e-b)/(a-c),y0=a*x0+b;
+return X({id:"sysgraph",lv:2,titre:"Deux droites",
+q:"On considère les droites "+M("d_1 : y = "+(a===1?"":a)+"x"+(b<0?" - "+-b:" + "+b))+" et "+M("d_2 : y = "+(c===-1?"-":c)+"x + "+e)+".",
+parts:[{label:"Calcule les coordonnées de leur point d'intersection.",pts:2},{label:"Écris l'équation d'une droite "+M("d_3")+" qui n'a aucun point commun avec "+M("d_1")+".",pts:1},{label:"Le système formé par "+M("d_1")+" et "+M("2y = "+2*a+"x"+(2*b<0?" - "+-2*b:" + "+2*b))+" a-t-il une, aucune ou une infinité de solutions ? Explique.",pts:1}],
+sol:ul([M(a+"x"+(b<0?" - "+-b:" + "+b)+" = "+c+"x + "+e)+", "+M("x = "+N(r6(x0)))+", "+M("y = "+N(r6(y0)))+".","Une droite parallèle : même pente "+M(a)+", autre ordonnée à l'origine, par exemple "+M("y = "+(a===1?"":a)+"x + "+(b+5))+".","Une infinité : en divisant par 2, c'est la même équation (droites confondues)."])});},
+
+()=>{const a=pk([1,-1,2]),b=pk([-2,0,3]),c=pk([1,-3,4]),ys=[-1,0,1].map((x)=>a*x*x+b*x+c);
+return X({id:"sys3",lv:3,titre:"La parabole cachée",
+q:"Une parabole "+M("y = ax^2 + bx + c")+" passe par "+M("A(-1 \\,;\\, "+ys[0]+")")+", "+M("B(0 \\,;\\, "+ys[1]+")")+" et "+M("C(1 \\,;\\, "+ys[2]+")")+".",
+parts:[{label:"Écris le système de trois équations.",pts:1},{label:"Résous-le.",pts:2},{label:"La parabole passe-t-elle par "+M("D(2 \\,;\\, "+(4*a+2*b+c+1)+")")+" ? Justifie.",pts:1}],
+sol:ul([sys("a - b + c = "+ys[0],"c = "+ys[1],"a + b + c = "+ys[2]),M("c = "+c)+" ; en additionnant la 1re et la 3e : "+M("2a + 2c = "+(ys[0]+ys[2]))+", "+M("a = "+a)+" ; puis "+M("b = "+b)+".","Non : pour "+M("x = 2")+", "+M("y = "+(4*a+2*b+c))+", pas "+(4*a+2*b+c+1)+"."])});},
+
+()=>{const B=pk([600,750,900]),car=pk([240,300]),p=pk([12,15]),mn=pk([10,12,15]),mx=Math.floor((B-car)/ p);
+return X({id:"sysineq",lv:2,titre:"La sortie de classe",
+q:"Pour une sortie, la classe dispose de "+B+" CHF. Le car coûte "+car+" CHF et l'entrée "+p+" CHF par élève. Il faut au moins "+mn+" élèves pour que le car soit réservé. On note "+M("x")+" le nombre d'élèves.",
+parts:[{label:"Écris un système de deux inéquations.",pts:1},{label:"Résous-le.",pts:2},{label:"Combien de nombres d'élèves sont possibles ?",pts:1}],
+sol:ul([sys(car+" + "+p+"x \\le "+B,"x \\ge "+mn),M(p+"x \\le "+(B-car))+", "+M("x \\le "+N(r6((B-car)/ p)))+" ; avec "+M("x \\ge "+mn)+" : "+M("S = ["+mn+" \\,;\\, "+N(r6((B-car)/ p))+"]")+".","Les entiers de "+mn+" à "+mx+" : "+(mx-mn+1)+" possibilités."])});},
+
+()=>{let z,a,k,b;do{z=pk([2,3,4]);a=pk([-3,-2,2,3]);k=R.int(-6,6);b=(a*z+k)/(a-1);}while(!Number.isInteger(b)||k===0);
+const gk=k<0?" - "+-k:" + "+k,op=a-1<0?"\\le":"\\ge";
+return X({id:"affzero",lv:2,titre:"Étude de signe",
+q:"Soit "+M("f(x) = "+a+"x "+(-a*z<0?"- "+a*z:"+ "+-a*z))+" et "+M("g(x) = x"+gk)+".",
+parts:[{label:"Calcule le zéro de "+M("f")+" et dresse le tableau de signes de "+M("f")+".",pts:2},{label:"Résous "+M("f(x) \\ge g(x)")+".",pts:2}],
+sol:ul(["Zéro : "+M("x = "+z)+". "+(a>0?"Pente positive : "+M("f")+" négative avant "+z+", positive après.":"Pente négative : "+M("f")+" positive avant "+z+", négative après."),M((a-1)+"x \\ge "+(a*z+k))+(a-1<0?" ; on divise par un négatif, le sens change":"")+" : "+M("x "+op+" "+b)+"."])});},
+
+()=>{const h1=pk([2,3]),h2=h1+pk([2,3]),t=pk([75,80,90]),dpl=pk([50,60,70]);
+return X({id:"affine",lv:2,titre:"La facture du plombier",
+q:"Un plombier facture un déplacement fixe et un tarif horaire. Pour "+h1+" h de travail, il demande "+(dpl+t*h1)+" CHF ; pour "+h2+" h, "+(dpl+t*h2)+" CHF.",
+parts:[{label:"Calcule le tarif horaire.",pts:1},{label:"Calcule le prix du déplacement et écris la fonction "+M("P(h)")+".",pts:2},{label:"Un client a payé "+N(dpl+t*4.5)+" CHF. Combien de temps le plombier a-t-il travaillé ?",pts:1}],
+sol:ul([M("\\frac{"+(dpl+t*h2)+" - "+(dpl+t*h1)+"}{"+(h2-h1)+"} = "+t)+" CHF/h.",M((dpl+t*h1)+" - "+t+" \\cdot "+h1+" = "+dpl)+" ; "+M("P(h) = "+t+"h + "+dpl)+".",M(t+"h + "+dpl+" = "+N(dpl+t*4.5))+", "+M("h = 4{,}5")+" : 4 h 30."])});},
+];
+const RAISON=[
+()=>{const w=who();
+return X({id:"sys2",lv:1,titre:"Trouve l'erreur",
+q:w+" résout "+sys("x + y = 10","x - y = 4")+" et répond « "+M("x = 7")+" ».",
+parts:[{label:"Vérifie la valeur de "+w+". Que manque-t-il à sa réponse ?",pts:1},{label:"Donne la solution complète.",pts:1}],
+sol:ul([M("x = 7")+" est juste, mais la solution d'un système est un <b>couple</b> : il manque "+M("y")+".",M("y = 10 - 7 = 3")+" ; "+M("S = \\{(7 \\,;\\, 3)\\}")+", vérifié : "+M("7 - 3 = 4")+"."])});},
+()=>{const S=[["« Deux droites de même pente n'ont jamais de point commun. »",false,"Si elles ont aussi la même ordonnée à l'origine, elles sont confondues (une infinité de points communs)."],["« Un système de deux équations du 1er degré peut avoir exactement deux solutions. »",false,"Deux droites distinctes se coupent en un point au plus ; sinon aucune ou une infinité."],["« Si a < 0, la fonction f(x) = ax + b est positive avant son zéro. »",true,"Elle est décroissante : positive avant le zéro, négative après."],["« Le système x > 3 et x < 1 n'a aucune solution. »",true,"Aucun nombre n'est à la fois plus grand que 3 et plus petit que 1."]];
+return X({id:"sysgraph",lv:1,titre:"Vrai ou faux ? Justifie",q:"Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie (exemple, contre-exemple ou propriété).",
+parts:S.map((s)=>({label:s[0],pts:1})),sol:ul(S.map((s)=>"<b>"+(s[1]?"Vrai":"Faux")+"</b>. "+s[2]))});},
+()=>{const w=who();
+return X({id:"sysineq",lv:2,titre:"Trouve l'erreur",
+q:w+" résout "+sys("-2x + 1 > 7","x + 5 \\ge 0")+" : « "+M("-2x > 6")+", donc "+M("x > -3")+" ; et "+M("x \\ge -5")+". Donc "+M("S = \\,]-3 \\,;\\, +\\infty[")+" ».",
+parts:[{label:"Teste "+M("x = 0")+" dans la première inéquation. Que constates-tu ?",pts:1},{label:"Corrige l'erreur et donne l'ensemble des solutions.",pts:2}],
+sol:ul([M("-2 \\cdot 0 + 1 = 1")+", et "+M("1 > 7")+" est faux : 0 n'est pas solution, alors que "+w+" l'incluait.","En divisant par "+M("-2")+", on retourne le sens : "+M("x < -3")+". Avec "+M("x \\ge -5")+" : "+M("S = [-5 \\,;\\, -3[")+"."])});},
+()=>X({id:"affine",lv:2,titre:"Construis un exemple",
+q:"Réponds à chaque demande par un exemple, et justifie.",
+parts:[{label:"Une fonction affine dont le zéro est 4 et qui est croissante.",pts:1},{label:"Un système de deux équations qui a pour unique solution "+M("(2 \\,;\\, -1)")+".",pts:1},{label:"Un système de deux équations sans solution.",pts:1}],
+sol:ul(["Par exemple "+M("f(x) = x - 4")+" (pente 1 > 0, "+M("f(4) = 0")+").","Par exemple "+sys("x + y = 1","x - y = 3")+" (vérifié : "+M("2 - 1 = 1")+", "+M("2 + 1 = 3")+").","Par exemple "+sys("x + y = 1","x + y = 2")+" : droites parallèles."])}),
+];
+RICH.sys1c={ids:["sys2","sysprob","sysgraph","sys3","affine","affzero","sysineq"],label:"Systèmes et fonctions affines",ex:EX,raison:RAISON,minutes:45};
+RICH.sys1c.min=12;
 })();
 

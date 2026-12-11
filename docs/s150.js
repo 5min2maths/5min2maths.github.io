@@ -1,59 +1,19 @@
 
-Object.assign(VISU.lesson, { idrem: "identites", pyth: "pyth" });
+RAPX.ch("trigfn",/^(position-min|position-max|zero-rad|zeros|min-cos|max-sin)$/,"position des extremums et des zéros.",["\\(\\sin u\\) vaut 1 pour \\(u = 90°\\) (\\(\\frac{\\pi}{2}\\)), \\(-1\\) pour \\(u = 270°\\), 0 pour \\(u = 0°\\) ou \\(180°\\) ; \\(\\cos u\\) vaut 1 pour \\(u = 0\\), \\(-1\\) pour \\(u = 180°\\).","Avec \\(u = kx\\) : on divise ensuite par \\(k\\)."],
+"\\(\\sin(2x)\\) est maximal pour \\(2x = 90°\\), soit \\(x = 45°\\).");
+RAPX.ch("expo",/^(coef-puissance|somme-puissances|changement-variable)$/,"facteur, somme de puissances.",["\\(b^{x + 1} = b \\cdot b^x\\) : sors les puissances de la même base.","Somme : mets \\(b^x\\) en évidence, \\(2^x + 2^{x + 1} = 3 \\cdot 2^x\\).","Changement de variable : pose \\(X = b^x\\) (toujours positif)."],"");
+RAPX.ch("trigcercle",/^(exact-simple|sin-exact|cos-exact|tan-exact)$/,"valeurs exactes.",["Repère l'angle de référence (30°, 45°, 60°) : \\(\\sin 30° = \\frac{1}{2}\\), \\(\\sin 45° = \\frac{\\sqrt{2}}{2}\\), \\(\\sin 60° = \\frac{\\sqrt{3}}{2}\\) (et l'inverse pour le cosinus).","Le quadrant donne le signe : \\(\\cos\\) est l'abscisse, \\(\\sin\\) l'ordonnée du point du cercle."],
+"\\(\\cos 120°\\) : référence 60°, point à gauche, donc négatif.");
+RAPX.ch("homogrec",/^(image-interdite|v27-hom2-interdit|v27-hom3-affiches)$/,"valeur jamais atteinte.",["La valeur que \\(f\\) n'atteint jamais est l'asymptote horizontale \\(y = \\frac{a}{c}\\).","C'est aussi la valeur interdite de \\(f^{-1}\\) (son dénominateur s'annule)."],"");
+RAPX.ch("expfrac",/^(x-puiss|x-puiss-23|x-puiss-neg)$/,"résoudre \\(x^r = a\\).",["Élève les deux membres à la puissance \\(\\frac{1}{r}\\) : \\(x = a^{\\frac{1}{r}}\\) (pour \\(x > 0\\)).","\\(x^{\\frac{2}{3}} = 4\\) donne \\(x = 4^{\\frac{3}{2}}\\)."],"");
+RAPX.ch("probaxiomes",/^de-truque/,"un dé truqué.",["La somme des probabilités des six faces vaut 1.","Écris chaque probabilité avec la même inconnue (« deux fois plus probable » : \\(2p\\)), puis résous."],"");
+RAPX.ch("distances",/^(aire-rectangle|aire-formule|pyramide)$/,"aires et volumes dans l'espace.",["Longueurs : la norme des vecteurs côtés ; aire d'un parallélogramme : \\(\\|\\vec{u} \\times \\vec{v}\\|\\).","Pyramide : \\(V = \\frac{1}{3} \\cdot \\text{aire de la base} \\cdot h\\), où \\(h\\) est la distance du sommet au plan de la base."],"");
+RAPX.ch("binomiale",/^(retrouver-p|retrouver-n|taille-minimale)$/,"retrouver \\(n\\) ou \\(p\\).",["Avec l'espérance : \\(E = np\\) ; avec la variance : \\(V = np(1 - p)\\).","« Au moins un succès » : \\(1 - (1 - p)^n \\ge\\) seuil, puis on cherche le plus petit \\(n\\) (logarithme ou essais)."],"");
+RAPX.ch("normale",/^(trouver-mu|trouver-sigma)$/,"retrouver \\(\\mu\\) ou \\(\\sigma\\).",["La courbe est symétrique autour de \\(\\mu\\) : 50 % au-dessous, 50 % au-dessus.","Repère l'intervalle \\(\\mu \\pm \\sigma\\) (68 %) ou \\(\\mu \\pm 2\\sigma\\) (95 %) dans l'énoncé, et déduis-en \\(\\sigma\\)."],"");
+RAPX.ch("normale",/^effectif$/,"un effectif attendu.",["Calcule la probabilité avec la règle 68-95-99,7.","Effectif attendu = effectif total × cette probabilité."],"");
 
-
-
-
-Object.assign(VISU.lesson, { valnum: "tuyaux", reduire: "tuyaux", progcalc: "tuyaux", uaire: "unites", uvol: "unites", fracconv: "restes" });
-
-
-Object.assign(VISU.lesson, { fracper: "restes", varalea: "equilibre" });
-Object.defineProperty(VISU.lesson, "distrib", { enumerable: true, configurable: true,
-get: () => { const p = typeof state !== "undefined" && state && state.profile; return !p || +p.grade >= (p.system === "FR" ? 9 : 11) ? "rectangle4" : undefined; } });
-
-
-
-
-
-
-Object.assign(VISU.lesson, { arith: "pommier", premiers: "pommier", racprop: ["pommier", "prison"] });
-
-VISU.lesson.premiers = ["pommier", "diviseurs"];
-
-
-VISU.lesson.arith = ["pommier", "venn", "euclide"];
-Object.assign(VISU.lesson, { reladd: "corde", rel: "corde" });
-
-Object.assign(VISU.lesson, { angles: "paralleles", rel: ["corde", "film"], fracmul: "rubans", stats: ["equilibre", "mediane"], quartiles: "mediane", angtri: ["coins", "batons"], fracadd: "parts", fracsimp: "parts", pct: ["cent", "pctsucc"], deccomp: "graduee", decarr: "graduee", symetries: "pliage", puiss: "echiquier", perim: "enclos", solides: "patron", volpave: "patron", echelle: "carte" });
-
-VISU.lesson.aire2 = "decoupe";
-
-Object.assign(VISU.lesson, { eq2: "produit", eq2fact: "produit" });
-
-VISU.lesson.cercthales = "equerre";
-
-VISU.lesson.pythrec = "charniere";
-
-VISU.lesson.denombr = "tenues";
-
-VISU.lesson.airepyr = "apotheme";
-
-VISU.lesson.quadri = "diagonales";
-
-VISU.lesson.polyreg = "pizza";
-
-VISU.lesson.airelat = "deroule";
-
-VISU.lesson.cercle6 = "compas";
-
-VISU.lesson.hauteurs5 = "hauteurs";
-
-VISU.lesson.statfreq = "camembert";
-Object.defineProperty(VISU.lesson, "rac", { enumerable: true, configurable: true,
-get: () => (typeof state !== "undefined" && state && state.profile && +state.profile.grade >= 11 ? ["pommier", "prison"] : "prison") });
-
-Object.defineProperty(VISU.lesson, "angles", { enumerable: true, configurable: true,
-get: () => (typeof state !== "undefined" && state && state.profile && state.profile.system === "FR" ? "paralleles" : ["paralleles", "inscrit"]) });
-VISU.lesson.quartiles = ["mediane", "boite"];
-
+RAPX.ch("vecteurs",/^param-/,"équation vectorielle d'une droite.",["Forme : \\(\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\overrightarrow{OA} + t\\,\\vec d\\), avec un point \\(A\\) et un vecteur directeur \\(\\vec d\\) (par deux points : \\(\\vec d = \\overrightarrow{AB}\\)).","Un point de la droite : remplace \\(t\\) ; un point donné : trouve \\(t\\) avec une ligne, vérifie avec l'autre.","Équation réduite : pente \\(\\frac{d_y}{d_x}\\), puis \\(h\\) avec le point \\(A\\)."],"\\(A(1 \\,;\\, 2)\\), \\(\\vec d = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}\\) : pour \\(t = 2\\), le point \\((7 \\,;\\, 4)\\).");
+RAPX.ch("derivcomp",/^(arc-reference|arctan-compose|arcsin-compose|arccos-compose|arctan-produit)$/,"dériver arcsin, arccos, arctan.",["\\((\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}\\), \\((\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}\\), \\((\\arctan x)' = \\frac{1}{1 + x^2}\\).","Composée : multiplie par la dérivée intérieure ; produit : \\((uv)' = u'v + uv'\\)."],"\\((\\arctan(3x))' = \\frac{3}{1 + 9x^2}\\).");
+RAPX.ch("integrale",/^fint-/,"une fonction définie par une intégrale.",["\\(F(x) = \\int_a^x f(t)\\,dt\\) a pour dérivée \\(F'(x) = f(x)\\) (théorème fondamental) et \\(F(a) = 0\\).","Borne \\(u(x)\\) : \\(G'(x) = u'(x) \\cdot f(u(x))\\).","Extremum de \\(F\\) : là où \\(f\\) change de signe."],"\\(F(x) = \\int_0^x (t - 2)\\,dt\\) : \\(F'(x) = x - 2\\), minimum en \\(x = 2\\).");
+RAPX.ch("polyfact",/^bicarree$/,"une équation bicarrée.",["Pose \\(t = x^2\\) : l'équation devient du 2<sup>e</sup> degré en \\(t\\).","Résous en \\(t\\), puis garde les \\(t \\ge 0\\) : \\(x = \\pm\\sqrt{t}\\)."],"\\(x^4 - 5x^2 + 4 = 0\\) : \\(t = 1\\) ou \\(4\\), donc \\(x = \\pm 1\\) ou \\(\\pm 2\\).");
 
