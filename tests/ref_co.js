@@ -5,6 +5,11 @@
 (function () {
   const out = [], bad = [];
   const ok = (c, m) => { if (!c) bad.push(m); };
+  /* 11.12 (enseignant, tools/grille_difficulte.md, décision structurelle 1) : LA GRILLE DE DIFFICULTÉ PASSE AVANT LA RÈGLE
+     DES TECHNIQUES. On garde ≥ 4 formes par niveau, mais « ≥ 3 techniques » se contrôle sur la NOTION ENTIÈRE (niveaux 1–3
+     réunis), plus sur chaque niveau : un N1 « mâché » peut n'avoir qu'une ou deux techniques s'il n'en existe pas de version
+     mâchée (passage « N1 mâché »). techLvl(clé, hit) cumule les techniques d'un niveau ; le contrôle est fait en fin de page. */
+  const TECHN = {}, techLvl = (key, hit) => { const S = TECHN[key] || (TECHN[key] = new Set()); hit.forEach((k) => { if (k >= 0) S.add(k); }); };
   /* Comptes de tools/ref_co.py (30.11, référentiel cycle) : 245 compétences ; 9e 75, 10e 84, 11e 86 (une année chacune). */
   const EXP = [[9, 75], [10, 84], [11, 86]];
   const THEMES = ["Nombres et opérations", "Grandeurs et mesures", "Fonctions et algèbre", "Espace"]; /* 30.11 : grands thèmes, pas les chapitres du plan de cheminement */
@@ -148,7 +153,7 @@
       ok(sub.indexOf("distrib") < sub.indexOf("idrem") && sub.indexOf("idrem") < sub.indexOf("factor") && sub[sub.length - 1] === "demoalg" && sub[0] === "litelab", "Calcul littéral 11e : ordre du cours (" + sub.join(" ") + ")");
       for (const d of [1, 2, 3]) { const T = TECH.factor, hit = new Set();
         for (let s = 1; s <= 120; s++) { const qq = Engine.build("factor", d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, "factor " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
-        ok(hit.size >= 3, "factor niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); }
+        techLvl("factor 11e", hit); }
       /* 30.11 soir (décisions de l'enseignant) : trinôme x² + sx + p à partir du niveau 2 seulement (factor) ; « aucune / tous /
          x = 0 » à partir du niveau 2 en 11e (eq1) ; demoalg : « Prouver » en 11e, statut « vu » en 1re Collège. */
       { const at = (id, d, re) => { let n = 0; for (let s = 1; s <= 300; s++) if (re.test(Engine.build(id, d, s).ctx || "")) n++; return n; };
@@ -170,7 +175,7 @@
         ok(Array.isArray(T) && T.length >= 4, id + " 11e : techniques (TECH) de 11e");
         if (T) for (const d of [1, 2, 3]) { const hit = new Set();
           for (let s = 1; s <= 150; s++) { const qq = Engine.build(id, d, s); ok((qq.co || []).includes(11), id + " " + d + " : forme hors 11e servie (" + qq.ctx + ")"); const k = T.findIndex((x) => x[1].includes(qq.ctx)); ok(k >= 0, id + " " + d + " : forme sans technique (" + qq.ctx + ")"); hit.add(k); }
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)"); } }
+          techLvl(id, hit); } }
       { const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
         /* 02.12 (/contenu, 1re Collège « prête pour le test ») : la 1re a désormais ses propres techniques d'eq1 (morceau 12o de riche_1c.js), jamais celles de la 11e */
         ok(TECH.eq1 && TECH.eq1.some((x) => /littérales/.test(x[0])) && !TECH.eq1.some((x) => x[1].includes("verif")), "Collège 1re : techniques d'eq1 de 1re (pas celles de la 11e)");
@@ -207,7 +212,7 @@
         for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
           for (let s = 1; s <= 150; s++) { const qq = Engine.make(state, id, d, s); if (Engine.horsCO(state, id, qq)) continue; const k = T ? T.findIndex((x) => x[1].includes(qq.ctx)) : -1; if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); } }
       for (let s = 1; s <= 300; s++) { const qq = Engine.make(state, "eq2disc", 3); if (qq.ctx === "viete") { ok(false, "eq2disc 3 : forme viete servie en 11e (" + qq.code + ")"); break; } }
       out.push("Équations 2 : " + E2.map((id) => id + " " + TECH[id].length).join(", ") + " techniques");
@@ -239,7 +244,7 @@
         for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(id, hit);
           ok(forms.size >= (id === "angles" ? 6 : 3), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         /* 30.11 soir : la technique « tangente » n'est jamais servie en 11e (gardée pour la 1re Collège, la MP et la France) */
         const TAN = id === "cercthales" ? T.filter((x) => /Tangente/.test(x[0])).flatMap((x) => x[1]) : [];
@@ -249,7 +254,8 @@
         for (let s = 1; s <= 150; s++) for (const d of [1, 2, 3, 4]) { const qq = Engine.make(state, "cercthales", d); if (/tangent/i.test(String(qq.q) + (qq.parts || []).map((x) => x.label).join(" "))) tan++; }
         for (let s = 1; s <= 300; s++) for (const d of [1, 2, 3]) if (Engine.build("angles", d, s).ctx === "paralleles-ou-non") par[d]++;
         ok(!tan, "cercthales 11e : " + tan + " questions ou défis de tangente");
-        ok(!par[1] && !par[2] && par[3] > 0, "angles : « les droites sont-elles parallèles ? » au niveau 3 seulement (" + par.slice(1).join(" / ") + ")");
+        /* 11.12 (enseignant, grille de difficulté, décision 2 : pas de QCM au niveau 3) : « parallèles ou non ? » (QCM) au niveau 2 seulement */
+        ok(!par[1] && par[2] > 0 && !par[3], "angles : « les droites sont-elles parallèles ? » au niveau 2 seulement (" + par.slice(1).join(" / ") + ")");
         const P11 = { system: "CH", grade: 11, track: "college" }, ak = richPlan("ang11", ["angles", "cercthales"], "standard");
         ok(!ak.some((it) => it.rich && /tangent/i.test(JSON.stringify(RICH.ang11[it.kind === "raison" ? "raison" : "ex"][it.k]()))), "sujet Angles 11e : exercice de tangente tiré");
         const st0 = state; fresh({ system: "CH", grade: 12, track: "college", minutes: 5 }); let t12 = 0; for (let s = 1; s <= 200; s++) if (/tangent/.test(Engine.build("cercthales", 2 + (s % 2), s).ctx || "")) t12++;
@@ -273,7 +279,7 @@
         for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Thalès : " + rows.length + " lignes du référentiel, " + ["thales", "thalesrec"].map((id) => id + " " + used[id].size + " formes").join(", "));
@@ -296,7 +302,7 @@
         for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(nom + " " + id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push(nom + " : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
@@ -362,7 +368,7 @@
         for (const d of [1, 2, 3]) { const hit = new Set(), lost = new Set(), forms = new Set();
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Systèmes : " + rows.length + " lignes du référentiel, " + ["sys2", "sysprob"].map((id) => id + " " + used[id].size + " formes").join(", "));
@@ -403,7 +409,7 @@
           for (let s = 1; s <= 150; s++) { const qq = Engine.make(state, id, d, s); if (!(qq.co || []).includes(11)) not11++; const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
           ok(!not11, id + " " + d + " : " + not11 + " questions hors formes de 11e");
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(id, hit);
           ok(forms.size >= 3, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Fonctions : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
@@ -465,7 +471,7 @@
           ok(!not11, id + " " + d + " : " + not11 + " questions hors formes de 11e");
           ok(!badv, id + " " + d + " : " + badv + " réponses hors domaine (probabilité dans ]0 ; 1[, dénombrement entier)");
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(id, hit);
           ok(forms.size >= 3, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push("Probabilités : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
@@ -488,6 +494,7 @@
     ok(!!app.querySelector(".js-off .rcomp") && /note de 1 à 6/.test(t) && !/maîtrise|positionn|Plan d'études romand/.test(t), "MP 2e : objectifs MP (repliés par chapitre, 09.12), notes 1–6");
     fresh({ system: "FR", grade: 9, track: "college", minutes: 5 });
     ok(Referentiel.of(state.profile) === "FR" && Referentiel.list(state.profile).length === 53, "France 3e : REF_FR, 53 items");
+    for (const key in TECHN) ok(TECHN[key].size >= 3, key + " : " + TECHN[key].size + " techniques seulement sur la notion (niveaux 1–3 réunis ; règle du 11.12 : grille avant techniques)");
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel CO : " + out.join(" · "));
 })();

@@ -90,7 +90,7 @@ if (ids.includes("distrib")) { let nd = 0; for (let s = 1; s <= 300; s++) { cons
     const m = q.q.match(/\((\d)x [+-] \d+\)\(x [+-] \d+\)/); if (!m || +m[1] < 2 || !/ - \d/.test(q.q)) fail(q.code + " distrib N2 double comme au niveau 1 : " + q.q.replace(/<[^>]+>/g, "").slice(0, 80)); }
   if (nd < 20) fail("distrib N2 double tiré " + nd + " fois seulement");
   const P11 = { system: "CH", grade: 11, track: "college", minutes: 5 };
-  for (const [id, d, cx] of [["litelab", 2, "aire"], ["litelab", 2, "perim"], ["litelab", 3, "magie"], ["litelab", 3, "taxi"], ["litinterp", 2, "sens-age"] /* 11.12 : grille de difficulté, sens-age au N2 en 11e */, ["litinterp", 2, "coef-velo"], ["distrib", 1, "v27-dist-moins"], ["distrib", 2, "trinome"], ["demoalg", 2, "carre-b"], ["demoalg", 3, "prog-carres"]]) {
+  for (const [id, d, cx] of [["litelab", 2, "aire"], ["litelab", 2, "perim"], ["litelab", 3, "magie"], ["litelab", 3, "taxi"], ["litinterp", 2, "sens-age"] /* 11.12 : grille de difficulté, sens-age au N2 en 11e */, ["litinterp", 2, "coef-velo"], ["distrib", 2, "v27-dist-moins"] /* 11.12 : grille, −(a + b) au N2 en 11e (deux signes à changer) */, ["distrib", 2, "trinome"], ["demoalg", 2, "carre-b"], ["demoalg", 3, "prog-carres"]]) {
     let seen = 0; for (let s = 1; s <= 300 && seen < 3; s++) { let q; try { q = Engine.build(id, d, s, P11); } catch (e) { continue; } if (q.ctx !== cx) continue; seen++;
       if (!q.hint || q.hint === HINTS[id] || /le double de la somme|2L \+ 2l, c'est deux longueurs|première parenthèse multiplie chaque terme de la deuxième|la parenthèse doit être un entier/.test(q.hint)) fail(q.code + " (" + cx + ") indice général : " + String(q.hint).slice(0, 90)); }
     if (!seen) fail(id + " N" + d + " forme " + cx + " jamais tirée"); }

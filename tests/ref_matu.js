@@ -4,6 +4,11 @@
 (function () {
   const out = [], bad = [];
   const ok = (c, m) => { if (!c) bad.push(m); };
+  /* 11.12 (enseignant, tools/grille_difficulte.md, décision structurelle 1) : LA GRILLE DE DIFFICULTÉ PASSE AVANT LA RÈGLE
+     DES TECHNIQUES. On garde ≥ 4 formes par niveau, mais « ≥ 3 techniques » se contrôle sur la NOTION ENTIÈRE (niveaux 1–3
+     réunis), plus sur chaque niveau : un N1 « mâché » peut n'avoir qu'une ou deux techniques s'il n'en existe pas de version
+     mâchée (passage « N1 mâché »). techLvl(clé, hit) cumule les techniques d'un niveau ; le contrôle est fait en fin de page. */
+  const TECHN = {}, techLvl = (key, hit) => { const S = TECHN[key] || (TECHN[key] = new Set()); hit.forEach((k) => { if (k >= 0) S.add(k); }); };
   /* Comptes du CSV (referentiel_matu.csv, 25.11) : 1re 98 ; 2e 78 ; 3e 56 communes + 11 MA2 ; 4e 50 communes (4.GV.04a–d « sujets à choix » MA1 ouverts aux deux niveaux, décision du 25.11) + 31 MA2. */
   const EXP = [["1re", 12, null, 98], ["2e", 13, null, 78], ["3e MA1", 14, "N", 56], ["3e MA2", 14, "R", 67], ["4e MA1", 15, "N", 50], ["4e MA2", 15, "R", 81]];
   const P = (grade, niv, extra) => Object.assign({ system: "CH", grade, track: "college", minutes: 5 }, niv ? { niv } : {}, extra || {});
@@ -105,7 +110,7 @@
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET12.includes(id) && !(qq.co && qq.co.includes(12))) notco++; }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [12] (forme d'une autre classe)");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(nom + " " + id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
@@ -128,7 +133,7 @@
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET13.includes(id) && !(qq.co && qq.co.includes(13))) notco++; }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [13] (forme d'une autre classe)");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(nom + " " + id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
@@ -152,7 +157,7 @@
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET14.includes(id) && !(qq.co && qq.co.includes(14))) notco++; }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [14] (forme d'une autre classe)");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(nom + " " + id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
@@ -180,7 +185,7 @@
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => ctxIn(x[1], qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); if (PRET15.includes(id) && !(qq.co && qq.co.includes(15))) notco++; }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [14] (forme d'une autre classe)");
-          ok(hit.size >= 3, id + " niveau " + d + " : " + hit.size + " techniques seulement (niveaux = difficulté, techniques mélangées)");
+          techLvl(nom + " " + id, hit);
           ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
@@ -248,6 +253,7 @@
     chapPret15("4e ch. 5 Nombres complexes", "M4C05", ["cplxalg", "cplxtrig", "cplxeq"], ["4.NC.01a", "4.NC.01b", "4.NC.01c", "4.NC.02a", "4.NC.02b", "4.NC.02c", "4.NC.02d", "4.NC.03a", "4.NC.03b", "4.NC.03c", "4.NC.04a", "4.NC.04b"]);
     chapPret15("4e ch. 6 Suites et séries", "M4C06", ["suitegeom", "serie"], ["4.AN.10a", "4.AN.10b", "4.AN.10c", "4.AN.10d", "4.AN.11a", "4.AN.11b", "4.AN.11c"]);
     chapPret15("4e ch. 7 Géométrie dans l'espace", "M4C07", ["geoesp"], ["4.GV.04a", "4.GV.04b", "4.GV.04c", "4.GV.04d"]);
+    for (const key in TECHN) ok(TECHN[key].size >= 3, key + " : " + TECHN[key].size + " techniques seulement sur la notion (niveaux 1–3 réunis ; règle du 11.12 : grille avant techniques)");
   } catch (e) { bad.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.join(" ; ") : "ok référentiel Collège : " + out.join(" · "));
 })();

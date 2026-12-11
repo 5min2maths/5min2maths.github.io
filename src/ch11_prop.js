@@ -194,7 +194,7 @@
       () => { const c = pickBy([[1.5, "Un escargot avance à", "mm/s", "escargot"], [3, "Une chenille avance à", "mm/s", "chenille"] /* 26.11 (vraisemblance) : un escargot fait environ 1 mm/s (et non 4) */, [5, "Un glacier de montagne avance de", "cm/jour", "glacier"]]);
         if (c[2] === "cm/jour") { const j = pickBy([30, 365, 120]), d = r6(c[0] * j / 100); return Qv(c[1] + " " + Q(c[0], "cm") + " par jour. De combien de mètres avance-t-il en " + j + " jours ?", d, M(c[0] + " \\cdot " + j + " = " + c[0] * j) + " cm = " + Q(d, "m") + ".", { ctx: c[3], guide: [GS("Combien de cm en " + j + " jours ?", c[0] * j, M(c[0] + " \\cdot " + j + " = " + c[0] * j) + " cm."), GS("En mètres ?", d, M(c[0] * j + " : 100 = " + N(d)) + " m.")], traps: [TRAP(c[0] * j, "C'est en centimètres : 1 m = 100 cm.")] }); }
         const d = r6(c[0] * 3600 / 1000);
-        return Qv(c[1] + " " + Q(c[0], c[2]) + ". Quelle distance parcourt-il en une heure (en m) ?", d, "Une heure = 3600 s : " + M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm = " + Q(d, "m") + ".",
+        return Qv(c[1] + " " + Q(c[0], c[2]) + ". Quelle distance parcourt-" + (c[3] === "chenille" ? "elle" : "il") + " en une heure (en m) ?", d, "Une heure = 3600 s : " + M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm = " + Q(d, "m") + ".",
           { ctx: c[3], guide: [GS("Combien de mm en une heure (3600 s) ?", c[0] * 3600, M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm."), GS("En mètres (1 m = 1000 mm) ?", d, M(N(c[0] * 3600) + " : 1000 = " + N(d)) + " m.")], traps: [TRAP(c[0] * 60 / 1000, "Une heure vaut 3600 secondes, pas 60."), TRAP(c[0] * 3600, "C'est en millimètres : 1 m = 1000 mm.")] }); },
     ],
     3: [
@@ -297,7 +297,7 @@
     return Qv("Un car parcourt " + Q(d, "km") + " en 1 h " + mn + " min. " + w + " écrit : « 1 h " + mn + " min " + M("= 1{,}" + mn + u("h")) + ", donc " + M("v = " + N(d) + " : 1{,}" + mn + " \\approx " + N(+wrong.toFixed(1))) + " km/h ». Trouve l'erreur, puis donne la bonne vitesse (en km/h).", v,
       "Erreur : " + mn + " min ne font pas 0," + mn + " h. " + M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60)) + u("h")) + " et " + M("v = " + N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.",
       { ctx: "erreur", guide: [GSd("Écris 1 h " + mn + " min en heures décimales.", 1 + mn / 60, M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60))) + " h."), GS("Bonne vitesse ?", v, M(N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.")],
-        traps: [TRAP(wrong, "C'est le résultat de " + w + " : une heure vaut 60 min, pas 100.")] }); });
+        traps: [TRAP(wrong, "C'est le résultat de " + w + " : il a compté 100 minutes dans une heure ; reprends la conversion." /* 11.12 : sans « 60 », qui peut être la réponse */)] }); });
   GQ[2].push(() => { const m = pickBy(MET.slice(0, 5)), V = R.int(12, 40), mass = r6(m[1] * V), w = who();
     return Qv("Un bloc " + m[0] + " de " + Q(V, "cm^3") + " pèse " + Q(mass, "g") + ". " + w + " calcule sa masse volumique : « " + M("\\rho = " + V + " : " + N(mass) + " \\approx " + N(+(V / mass).toFixed(3))) + " g/cm³ ». Trouve l'erreur, puis donne la bonne masse volumique.", m[1],
       "Erreur : " + w + " a divisé le volume par la masse. " + M("\\rho = \\frac{m}{V} = " + N(mass) + " : " + V + " = " + N(m[1])) + " g/cm³.",

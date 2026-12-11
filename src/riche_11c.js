@@ -1239,7 +1239,7 @@ function screenEvacomResult() {
     const y = a * r + b; if (a < 0 || Math.abs(y) < 2) return null;
     return Qv("Soit " + M("f(x) = " + cx(a) + "\\sqrt{x}" + sg(b)) + ". Quel nombre " + M("x") + " a pour image " + M(y) + " ?", r * r,
       M(cx(a) + "\\sqrt{x}" + sg(b) + " = " + y) + ", " + M(cx(a) + "\\sqrt{x} = " + a * r) + ", " + M("\\sqrt{x} = " + r) + ", donc " + M("x = " + r + "^2 = " + r * r) + ".",
-      { ctx: "image-racine", guide: [GS("Isole la racine : " + M("\\sqrt{x}") + " = ?", r, M(r) + "."), GS("Quel nombre a pour racine carrée " + M(r) + " ? " + M("x") + " = ?", r * r, M(r + "^2 = " + r * r) + ".")], traps: [TR(r, "Ça, c'est √x ; x = " + r + "² = " + r * r + "."), TR(2 * r, "Le nombre dont la racine vaut " + r + " est " + r + "², pas 2 · " + r + ".")] }); };
+      { ctx: "image-racine", guide: [GS("Isole la racine : " + M("\\sqrt{x}") + " = ?", r, M(r) + "."), GS("Quel nombre a pour racine carrée " + M(r) + " ? " + M("x") + " = ?", r * r, M(r + "^2 = " + r * r) + ".")], traps: [TR(r, "Ça, c'est √x ; pour trouver x, élève ce nombre au carré.") /* 11.12 : le piège ne donne plus la réponse */, TR(2 * r, "Le nombre dont la racine vaut " + r + " est " + r + "², pas 2 · " + r + ".")] }); };
   const antecedentFrac = () => { const [p, q] = pk([[3, 4], [2, 3], [-3, 4], [5, 2], [-2, 5], [4, 3]]), a = p / q, b = nz2(-6, 6), x = pk([2, 3, 5, 6, -1, -2, 7]), y = a * x + b;
     if (Number.isInteger(r6(y)) && R.rand() < 0.6 || Number.isInteger(r6(x * p / q)) || Math.abs(y) < 1e-9) return null;
     return Qv("Soit " + M("f(x) = " + lin(a, b)) + ". Complète le tableau : quel nombre " + M("x") + " a pour image " + M(fT(y)) + " ?", x,
@@ -1466,21 +1466,39 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 12; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.FCT11 = (id, lv) => L11[id] && L11[id][lv] ? L11[id][lv]() : null;
+  /* 11.12 (grille, fonctions) : N1 lecture sur la droite quadrillée ; N2 nombres moins simples (décimaux) ; N3 comparer deux
+     fonctions sans méthode dite (réponse construite : ensemble). */
+  const imageDroite = () => { const a = pk([-2, -1, 1, 2, 0.5, -0.5]), b = R.int(-3, 3), f = (t) => a * t + b;
+    const xs = [-4, -3, -2, -1, 1, 2, 3, 4].filter((x) => Number.isInteger(f(x)) && Math.abs(f(x)) <= 5 && Math.abs(f(x)) >= 1 && f(x) !== x && f(x) !== -x); if (!xs.length) return null; const x = pk(xs), v = f(x);
+    return Qv("La droite représente une fonction " + M("f") + ". Quelle est l'image de " + M(x) + " par " + M("f") + " ?", v,
+      "On part de " + M("x = " + x) + " sur l'axe horizontal, on monte (ou descend) jusqu'à la droite, puis on lit la hauteur sur l'axe vertical : " + M("f(" + x + ") = " + v) + ".",
+      { ctx: "image-droite", fig: PL([{ f }]), guide: [GS("Repère " + M(x) + " sur l'axe HORIZONTAL et va jusqu'à la droite : à quelle hauteur est le point ?", v, M(v) + ".")],
+        traps: [TR(x, "L'image se lit sur l'axe vertical."), TR(-v, "Le point est " + (v < 0 ? "sous" : "au-dessus de") + " l'axe horizontal.")] }); };
+  const ordonneeDec = () => { const a = pk([-1.5, 2.5, -0.5, 1.5, -2.5, 0.5, 1.2, -0.8]), b = nz2(-6, 6), x = pk([1.2, 2.4, -1.6, 3.2, -2.4, 0.8, 1.4, -0.6]), y = r6(a * x + b); if (Number.isInteger(a * x) || Math.abs(y) < 0.5) return null;
+    return Qv("Le point " + M("A(" + dT(x) + " \\,;\\, ?)") + " est sur la droite de " + M("f(x) = " + lin(a, b, true)) + ". Quelle est son ordonnée ?", y,
+      "L'ordonnée est l'image de l'abscisse : " + M("f(" + dT(x) + ") = " + subL(a, b, x, true) + " = " + dT(r6(a * x)) + sg(b, true) + " = " + dT(y)) + ".",
+      { ctx: "ordonnee-dec", guide: [GS("Remplace " + M("x") + " par " + M(dT(x)) + " : " + M(dT(a) + " \\cdot " + pD(x)) + " = ?", r6(a * x), M(dT(r6(a * x))) + "."), GS("Ajoute " + M(dT(b)) + " : ordonnée ?", y, M(dT(y)) + ".")],
+        traps: [TR(r6((y - b) / a), "On connaît l'abscisse : on calcule l'image, on ne résout pas d'équation."), TR(r6(-a * x + b), "Attention au signe du produit " + M(dT(a) + " \\cdot " + pD(x)) + "."), TR(r6(a * x - b), "On ajoute " + M(dT(b)) + " (signe compris).")] }); };
+  const memeImage = () => { const k = pk([2, 3, 4, 5, 6, -2, -3, -4]), c = pk([0, 0, 1, -2, 3]), q2 = "x^2" + (c ? sg(c) : ""), l = cx(k) + "x" + (c ? sg(c) : "");
+    return Qs("On donne " + M("f(x) = " + q2) + " et " + M("g(x) = " + l) + ". Pour quels nombres " + M("x") + " les deux fonctions ont-elles la même image ? Écris-les séparés par « ; ».", [0, k],
+      M(q2 + " = " + l) + (c ? " donne " + M("x^2 = " + cx(k) + "x") : "") + ", soit " + M("x^2 - " + (k < 0 ? "(" + k + ")" : k) + "x = 0") + ", " + M("x(x " + (k < 0 ? "+ " + -k : "- " + k) + ") = 0") + " : " + M("x = 0") + " ou " + M("x = " + k) + ".",
+      { ctx: "meme-image", guide: [GS("On écrit " + M("f(x) = g(x)") + " et on ramène tout d'un côté : " + M("x^2 - " + (k < 0 ? "(" + k + ")" : k) + "x = 0") + ". Mets " + M("x") + " en évidence : " + M("x(x - \\ldots) = 0") + ". Que vaut « … » ?", k, M(k) + "."), GS("Une solution est " + M("0") + ". L'autre ?", k, M("x = " + k) + ".")],
+        traps: [TS([k], "Tu as divisé par x : tu perds la solution x = 0 (vérifie : f(0) = g(0))."), TS([0, -k], "Vérifie le signe : x − k = 0 donne x = k.")] }); };
   add("repere", 1, [surCourbe, ordonneePoint, pointTableau, sommetLu]);
-  add("repere", 2, [abscissePoint, intrus, coupeAxes]);
+  add("repere", 2, [abscissePoint, intrus, coupeAxes, ordonneeDec]); /* 11.12 : 4 formes au niveau 2 */
   add("repere", 3, [paramPoint, sommetTableau, interCalc, interLuPair]);
-  add("tabval", 1, [imageFrac, imageQuad, imagePuiss, antecedent]);
-  add("tabval", 2, [imageFrac2, imageRacine, antecedentFrac, lineaireTableau, situationCoef]);
+  add("tabval", 1, [imageFrac, imageQuad, imagePuiss, imageRacine]); /* 11.12 (grille, fonctions) : N1 = image avec la formule ; antécédent au N2 */
+  add("tabval", 2, [imageFrac2, antecedent, antecedentFrac, lineaireTableau, situationCoef]);
   add("tabval", 3, [autreAntecedent, exprTableau, pourcent, imageQuadFrac]);
-  add("affine", 1, [coefExpr, typeFonction, tracePente, penteLue, f0Donne]);
-  add("affine", 2, [deuxPoints(false), exprGraphe(false), interpreter, situationTableau]);
+  add("affine", 1, [coefExpr, typeFonction, tracePente, penteLue]); /* 11.12 (grille) : expression à partir de f(0) et f(3) (changement de registre) au N2 */
+  add("affine", 2, [f0Donne, deuxPoints(false), exprGraphe(false), interpreter, situationTableau]);
   add("affine", 3, [deuxPoints(true), exprGraphe(true), situation2pts, tarifsEgal]);
-  add("fctlec", 1, [imageLue, antecedentsLus, typeGraphe, interLue]);
-  add("fctlec", 2, [nbAntecedents, eqKLue, situationLecture]);
-  add("fctlec", 3, [eqGraphVerif, tarifs3, volumesEgaux, typeTableau]);
+  add("fctlec", 1, [imageLue, imageDroite, typeGraphe, interLue]); /* 11.12 (grille) : N1 lecture d'une image ; antécédents au N2 ; QCM du N3 au N2 ; N3 comparer deux fonctions */
+  add("fctlec", 2, [nbAntecedents, eqKLue, situationLecture, antecedentsLus, typeTableau]);
+  add("fctlec", 3, [eqGraphVerif, tarifs3, volumesEgaux, memeImage]);
   const T11 = {
     repere: [
-      ["Vérifier qu'un point est sur une courbe, calculer une coordonnée manquante", ["sur-courbe", "ordonnee-point", "abscisse-point", "param-point"]],
+      ["Vérifier qu'un point est sur une courbe, calculer une coordonnée manquante", ["sur-courbe", "ordonnee-point", "ordonnee-dec", "abscisse-point", "param-point"]],
       ["Placer les points d'un tableau de valeurs", ["point-tableau", "intrus-tableau", "sommet-tableau"]],
       ["Lire les coordonnées d'un point d'une courbe", ["sommet-lu", "inter-lu"]],
       ["Calculer les points d'intersection (axes, deux droites)", ["coupe-axes", "inter-calc"]]],
@@ -1495,9 +1513,9 @@ function screenEvacomResult() {
       ["Trouver f(x) à partir de deux points (deux images)", ["f0-donne", "deux-points", "deux-points-frac"]],
       ["Interpréter la pente et l'ordonnée à l'origine dans une situation", ["interpreter", "situation-tableau", "situation-2pts", "tarifs-egal"]]],
     fctlec: [
-      ["Lire une image ou des pré-images sur un graphique", ["image-lue", "antecedents-lus", "nb-antecedents"]],
+      ["Lire une image ou des pré-images sur un graphique", ["image-lue", "image-droite", "antecedents-lus", "nb-antecedents"]],
       ["Reconnaître le type d'une fonction (graphique, tableau)", ["type-graphe", "type-tableau"]],
-      ["Résoudre graphiquement une équation", ["inter-lue", "eq-k-lue", "eq-graph-verif"]],
+      ["Résoudre graphiquement une équation", ["inter-lue", "eq-k-lue", "eq-graph-verif", "meme-image"]],
       ["Résoudre un problème modélisé par une fonction", ["situation-lecture", "tarifs", "volumes-egaux"]]] };
   const C11L = {
     repere: ["Points d'une courbe : vérifier, calculer, lire", "Abscisse d'un point, point faux, intersection avec un axe", "Paramètre, sommet, intersection de deux droites"],
@@ -1821,13 +1839,28 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (lv, fns) => { L11[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.TRF11 = (lv) => (L11[lv] ? L11[lv]() : null);
-  add(1, [rapportDist, imageOrigine, longueurImage, proprietes, old(1, 0, "cote"), old(1, 1, "rapport"), old(2, 0, "aire")]); /* 11.12 (grille de difficulté) : rapportClasse (trois étapes) au niveau 2 */
-  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur")]);
-  add(3, [centreCalc, projection, imageTriangle, aireRetour, simiImage, () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
+  /* 11.12 (/contenu, passage « N1 mâché », règle géométrie de la grille : N1 tout sur la figure, question en une ligne ; N2 données
+     dans le texte ; N3 sans figure) : N1 = rapport lu sur la figure, côté d'un triangle semblable (figure cotée), image d'un point
+     (rapport entier positif) ; texte sans figure, rapport négatif, propriétés, aires → N2 ; quadrillage donné (image-triangle) → N2 ;
+     centre par le calcul, projections, similitude : sans figure au N3. */
+  const coteFig = () => { const q = old(1, 0, "cote")(); if (!q || !q.fig) return null; q.q = "Ces deux triangles sont semblables (longueurs en cm). Combien mesure le côté marqué « ? » ?"; return q; };
+  const rapportFig = () => { const k = pk([2, 3, 1.5, 2.5]); let a, b, c; do { a = R.int(2, 8); b = R.int(3, 9); c = R.int(3, 9); } while (!(a + b > c + 1 && a + c > b + 1 && b + c > a + 1) || new Set([a, b, c]).size < 3 || !Number.isInteger(r6(a * k)));
+    return Qv("Le grand triangle est un agrandissement du petit (longueurs en cm). Quel est le rapport d'agrandissement ?", k, M(dT(r6(a * k)) + " : " + a + " = " + kT(k)) + " : on divise une longueur du grand par la longueur correspondante du petit.",
+      { ctx: "rapport-fig", fig: FIG.simTri([a + "", "", ""], [dT(r6(a * k)), "", ""]), guide: [GS("Grand côté ÷ petit côté correspondant : " + M(dT(r6(a * k)) + " : " + a) + " = ?", k, M(kT(k)) + ".")],
+        traps: [TR(r6(1 / k), "Pour un agrandissement, le rapport est plus grand que 1 : grand ÷ petit."), TR(r6(a * k - a), "C'est l'augmentation de longueur ; le rapport est un quotient.")] }); };
+  const imageDist = () => { const k = pk([2, 3]), d = R.int(2, 5);
+    const fig = ligne([["O", 0], ["A", d], ["A'", k * d]], [[0, d, d + " cm", 1], [0, k * d, "?", 2]]);
+    return Qv("L'homothétie de centre " + M("O") + " et de rapport " + M(k) + " envoie " + M("A") + " sur " + M("A'") + ". Combien mesure " + M("OA'") + " (en cm) ?", k * d, M("OA' = " + k + " \\cdot OA = " + k + " \\cdot " + d + " = " + k * d) + " cm.",
+      { ctx: "image-dist", fig, guide: [GS(M("OA' = k \\cdot OA") + " = ?", k * d, M(k + " \\cdot " + d + " = " + k * d) + " cm.")], traps: [TR(d + k, "Le rapport multiplie la distance au centre : " + M(k + " \\cdot " + d) + "."), TR(k * d - d, "C'est la distance " + M("AA'") + " ; on demande " + M("OA'") + ".")] }); };
+  const sansFig = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
+  add(1, [rapportDist, coteFig, rapportFig, imageDist]);
+  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur"),
+    imageOrigine, longueurImage, proprietes, old(1, 1, "rapport"), old(2, 0, "aire"), imageTriangle]);
+  add(3, [sansFig(centreCalc), sansFig(projection), aireRetour, sansFig(simiImage), () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
   const T11 = [
-    ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
+    ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-fig", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
     ["Trouver le centre d'une homothétie", ["centre-grille", "centre-calc"]],
-    ["Construire l'image d'un point ou d'une figure par une homothétie", ["image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle"]],
+    ["Construire l'image d'un point ou d'une figure par une homothétie", ["image-dist", "image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle"]],
     ["Utiliser les propriétés : longueurs × |k|, aires × k², angles et directions conservés", ["longueur-image", "proprietes", "aire", "kdepuisaire", "erreur", "aire-retour", "maquette", "aire-perimetre"]],
     ["Décrire et utiliser une similitude (figures semblables, homothéties composées, homothétie puis isométrie)", ["cote", "rapport", "semblables-oui-non", "composee", "simi-rapport", "simi-image", "composee-plus"]]];
   const C11L = ["Rapport, image d'un point, propriétés d'une homothétie", "Centre, image avec un centre quelconque, figures semblables, composée", "Centre par le calcul, projections, image par une similitude, problèmes"];
@@ -1959,9 +1992,9 @@ function screenEvacomResult() {
   const EVD = (s) => [["une somme d'au moins " + s, (a, b) => a + b >= s], ["un double", (a, b) => a === b], ["au moins un 6", (a, b) => a === 6 || b === 6], ["un produit supérieur à 20", (a, b) => a * b > 20], ["une somme paire", (a, b) => (a + b) % 2 === 0]];
   const desOu = () => { for (let t = 0; t < 20; t++) { const [e1, e2] = sh(EVD(pk([9, 10]))).slice(0, 2), A = COUPLES(e1[1]), B = COUPLES(e2[1]), U = COUPLES((a, b) => e1[1](a, b) || e2[1](a, b)), I = A.length + B.length - U.length;
       if (!I || U.length > 24) continue;
-      return Qv("On lance un dé rouge et un dé bleu ; le tableau ci-dessous a une case par issue. Combien des " + M(36) + " issues donnent " + e1[0] + " OU " + e2[0] + " (ou les deux) ?", U.length,
+      return Qv("On lance un dé rouge et un dé bleu. Combien des " + M(36) + " issues donnent " + e1[0] + " OU " + e2[0] + " (ou les deux) ?", U.length,
         e1[0][0].toUpperCase() + e1[0].slice(1) + " : " + M(A.length) + " issues ; " + e2[0] + " : " + M(B.length) + " ; les deux à la fois : " + M(I) + " (comptées deux fois). Total : " + M(A.length + " + " + B.length + " - " + I + " = " + U.length) + ".",
-        { ctx: "des-ou", fig: desGrid("+"), guide: [GS("Combien d'issues donnent " + e1[0] + " ?", A.length, A.join(", ") + "."), GS("Combien donnent " + e2[0] + " ?", B.length, B.join(", ") + "."), GS("Combien donnent les deux à la fois ?", I, M(I) + "."), GS("Total (sans compter deux fois) ?", U.length, M(U.length) + ".")],
+        { ctx: "des-ou", /* 11.12 (grille, N3 : modéliser seul) : pas de tableau donné, l'élève le dresse */ guide: [GS("Combien d'issues donnent " + e1[0] + " ?", A.length, A.join(", ") + "."), GS("Combien donnent " + e2[0] + " ?", B.length, B.join(", ") + "."), GS("Combien donnent les deux à la fois ?", I, M(I) + "."), GS("Total (sans compter deux fois) ?", U.length, M(U.length) + ".")],
           traps: [TR(A.length + B.length, "Les issues qui vérifient les deux conditions sont comptées deux fois : retire-les une fois."), TR(I, "Ça, ce sont les issues qui vérifient les DEUX ; « ou » les compte toutes.")] }); }
     return null; };
 
@@ -2029,7 +2062,7 @@ function screenEvacomResult() {
   const vennSeul = () => { const V = vennData(), C = VCTX(); if (!V) return null; const un = R.rand() < 0.5, f = un ? V.u - V.i : V.b - V.i;
     return Qf(vennQ(V, C) + " Quelle est la probabilité qu'elle " + (un ? C[8] : C[7]) + " ?" + FA, f, V.N,
       "Les deux : " + M(V.a + " + " + V.b + " - " + V.u + " = " + V.i) + " (avec " + M(V.u + " = " + V.N + " - " + V.c) + "). " + (un ? "Une seule : " + M(V.u + " - " + V.i + " = " + f) : "Seulement « " + C[4] + " » : " + M(V.b + " - " + V.i + " = " + f)) + ". " + M("P = " + FS(f, V.N)) + ".",
-      { ctx: "venn-seul", fig: venn(C[3], C[4], "Univers : " + V.N + " " + C[0]), guide: [GS("Combien en font au moins une ?", V.u, M(V.u) + "."), GS("Combien font les deux ?", V.i, M(V.i) + "."), GS(un ? "Combien en font une seule ?" : "Combien seulement « " + C[4] + " » ?", f, M(f) + "."), GF("Probabilité" + FA + " ?", f, V.N)],
+      { ctx: "venn-seul", /* 11.12 (grille, N3) : pas de diagramme donné */ guide: [GS("Combien en font au moins une ?", V.u, M(V.u) + "."), GS("Combien font les deux ?", V.i, M(V.i) + "."), GS(un ? "Combien en font une seule ?" : "Combien seulement « " + C[4] + " » ?", f, M(f) + "."), GF("Probabilité" + FA + " ?", f, V.N)],
         traps: [TR((un ? V.u : V.b) / V.N, "Il faut retirer ceux qui font les deux."), TR(V.i / V.N, "Ça, ce sont ceux qui font les deux.")] }); };
   const defauts = () => { for (let t = 0; t < 30; t++) { const C = pk([["Dans un atelier, parmi les pièces produites, ", "ont le défaut A", "ont le défaut B", "n'ont aucun défaut", "On choisit une pièce au hasard. Quelle est la probabilité qu'elle ait les deux défauts ? Réponds en %.", "pièces"], ["Dans une fabrique de lentilles, ", "ont un défaut de courbure", "ont un défaut de perméabilité", "n'ont aucun des deux défauts", "On prélève une lentille au hasard. Quelle est la probabilité qu'elle ait les deux défauts ? Réponds en %.", "lentilles"], ["Dans un magasin de vêtements, parmi les clients, ", "achètent un vêtement pour femme", "achètent un vêtement pour homme", "ressortent sans rien acheter", "On choisit un client au hasard. Quelle est la probabilité qu'il achète pour femme ET pour homme ? Réponds en %.", "clients"]]);
       const big = C[5] === "clients", pa = big ? R.int(25, 45) : R.int(3, 9), pb = big ? R.int(20, 40) : R.int(3, 9), i = big ? R.int(5, 15) : R.int(1, Math.min(pa, pb) - 1), no = 100 - (pa + pb - i);
@@ -2096,9 +2129,9 @@ function screenEvacomResult() {
   add("denombr", 1, [old("denombr", 1, 0), old("denombr", 1, 1), sequences, old("denombr", 2, 2), desCompte]); /* 11.12 (grille de difficulté) : jetonsListe (texte long, liste à construire) au niveau 2 ; desCompte reste au niveau 1 (3 techniques par niveau, tests/ref_co) */
   add("denombr", 2, [jetonsListe, old("denombr", 3, 2), old("denombr", 2, 0), old("denombr", 2, 1), old("denombr", 2, 3), seqK, nombresRemise, old("denombr", 3, 0)]);
   add("denombr", 3, [old("denombr", 3, 3), old("denombr", 3, 1), nombresSansRemise, menuContrainte, desOu]); /* 11.12 : le tournoi (comme les poignées de main) au niveau 2 */
-  add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence, tableauEt]); /* 11.12 (grille de difficulté) : vrai-faux, somme à 1 au niveau 2 ; tableau « et » (lecture) reste au niveau 1 (3 techniques par niveau) */
-  add("proba", 2, [vraiFaux, sommeUn, old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
-  add("proba", 3, [old("proba", 3, 0, treeOf), old("proba", 3, 1, treeOf), old("proba", 3, 2, treeOf), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]);
+  add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence]); /* 11.12 (grille, probabilités) : N1 = expérience simple équiprobable ; vrai-faux, somme à 1, tableau à double entrée au niveau 2 */
+  add("proba", 2, [tableauEt, vraiFaux, sommeUn, old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
+  add("proba", 3, [old("proba", 3, 0), old("proba", 3, 1), old("proba", 3, 2), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]); /* 11.12 (grille, N3 : construire l'arbre seul) : plus d'arbre ni de diagramme donnés au niveau 3 */
   const T11 = {
     denombr: [
       ["Principe multiplicatif : arbre, choix successifs (avec répétition)", ["menu", "tenue", "pizza", "cadenas", "code", "sequences", "questionnaire", "menu-contrainte"]],
@@ -2383,42 +2416,42 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); /* jamais null (build) */ }); };
   globalThis.NO11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("rel", 1, [old("rel", 1, ["addition", "moins-negatif"]), old("rel", 1, ["produit", "division"]), old("rel", 3, ["puiss-prio", "gauche-droite"]), relDiv(false)]);
-  add("rel", 2, [old("rel", 3, ["fraction-rel", "crochets"]), old("rel", 3, ["moyenne", "valeur-x"]), relDiv(false), relSomme]);
+  add("rel", 1, [old("rel", 1, ["addition"]), old("rel", 1, ["moins-negatif"]), old("rel", 1, ["produit"]), old("rel", 1, ["division"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("rel", 2, [old("rel", 3, ["fraction-rel", "crochets"]), old("rel", 3, ["moyenne", "valeur-x"]), relDiv(false), relSomme, old("rel", 3, ["puiss-prio", "gauche-droite"])]);
   add("rel", 3, [relSomme, relProduit, relDiv(true), old("rel", 3, ["crochets", "valeur-x"])]);
-  add("fracadd", 1, [old("fracadd", 2, ["ppcm", "negatif"]), old("fracadd", 2, ["trois"]), old("fracadd", 2, ["erreur"]), old("fracadd", 2, ["jardin", "budget", "pied"])]);
-  add("fracadd", 2, [grandPpcm, old("fracadd", 2, ["budget", "pied", "jardin"]), old("fracadd", 3, ["manquant"]), old("fracadd", 3, ["parmoins"])]);
+  add("fracadd", 1, [old("fracadd", 1, ["meme"]), old("fracadd", 1, ["multiple"]), old("fracadd", 1, ["entier"]), old("fracadd", 2, ["ppcm"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("fracadd", 2, [grandPpcm, old("fracadd", 2, ["negatif"]), old("fracadd", 2, ["trois"]), old("fracadd", 2, ["erreur"]), old("fracadd", 2, ["budget", "pied", "jardin"]), old("fracadd", 3, ["manquant"]), old("fracadd", 3, ["parmoins"])]);
   add("fracadd", 3, [grandPpcm, grandPpcm3, old("fracadd", 3, ["rel3"]), old("fracadd", 3, ["parmoins"]), manquantNeg]); /* 05.12 : « manquant » reste au niveau 2 */
-  add("fracmul", 1, [old("fracmul", 2, ["division", "parentier"]), old("fracmul", 2, ["signes"]), old("fracmul", 2, ["erreur"]), old("fracmul", 2, ["recette", "bouteilles", "ruban"])]);
-  add("fracmul", 2, [old("fracmul", 3, ["priofrac"]), old("fracmul", 3, ["heritage"]), old("fracmul", 3, ["etagee"]), puissFrac]);
+  add("fracmul", 1, [old("fracmul", 1, ["produit"]), old("fracmul", 1, ["entierx"]), old("fracmul", 2, ["division", "parentier"]), old("fracmul", 2, ["recette", "bouteilles", "ruban"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("fracmul", 2, [old("fracmul", 2, ["signes"]), old("fracmul", 2, ["erreur"]), old("fracmul", 3, ["priofrac"]), old("fracmul", 3, ["heritage"]), old("fracmul", 3, ["etagee"]), puissFrac]);
   add("fracmul", 3, [puissFrac, etagee2, old("fracmul", 3, ["parendiv"]), old("fracmul", 3, ["heritage"])]);
   add("fracops", 1, [old("fracops", 2, ["parenthese"]), old("fracops", 2, ["div-entier"]), old("fracops", 2, ["priorite"]), old("fracops", 3, ["carre"])]);
   add("fracops", 2, [old("fracops", 3, ["carre"]), old("fracops", 3, ["fraction-etagee"]), old("fracops", 3, ["reservoir"]), decFrac]);
   add("fracops", 3, [decFrac, carreDiv, old("fracops", 3, ["fraction-etagee"]), reservoirInv]); /* 05.12 : le réservoir direct reste au niveau 2 */
-  add("fracconv", 1, [old("fracconv", 2, ["per1"]), old("fracconv", 2, ["p2f", "f2p"]), old("fracconv", 2, ["compare"]), old("fracconv", 3, ["pdefrac"])]);
-  add("fracconv", 2, [old("fracconv", 3, ["permixte", "per2"]), old("fracconv", 3, ["pdefrac"]), pctDec, old("fracconv", 3, ["soldes"])]);
+  add("fracconv", 1, [old("fracconv", 1, ["f2d"]), old("fracconv", 1, ["d2f"]), old("fracconv", 1, ["p2d"]), old("fracconv", 2, ["p2f", "f2p"]), old("fracconv", 2, ["per1"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("fracconv", 2, [old("fracconv", 2, ["compare"]), old("fracconv", 3, ["permixte", "per2"]), old("fracconv", 3, ["pdefrac"]), pctDec, old("fracconv", 3, ["soldes"])]);
   add("fracconv", 3, [perPct, perQuot, pctDec, old("fracconv", 3, ["soldes"])]);
-  add("puiss", 1, [old("puiss", 2, ["negexp"]), old("puiss", 2, ["dix", "quotneg"]), old("puiss", 2, ["erreur"]), old("puiss", 2, ["astuce"])]);
-  add("puiss", 2, [old("puiss", 3, ["mix"]), old("puiss", 3, ["fracneg", "sommeneg"]), old("puiss", 3, ["decomp"]), prodDix]);
+  add("puiss", 1, [old("puiss", 1, ["prod", "pp"]), old("puiss", 1, ["quot"]), old("puiss", 1, ["signe"]), old("puiss", 2, ["negexp"]), old("puiss", 2, ["quotneg"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("puiss", 2, [old("puiss", 2, ["dix"]), old("puiss", 2, ["erreur"]), old("puiss", 2, ["astuce"]), old("puiss", 3, ["mix"]), old("puiss", 3, ["fracneg", "sommeneg"]), old("puiss", 3, ["decomp"]), prodDix]);
   add("puiss", 3, [expoBase, dixMix, prodDix3, old("puiss", 3, ["sommeneg", "fracneg"])]); /* 05.12 : 2ⁿ · 5ⁿ reste au niveau 2 */
-  add("sci", 1, [old("sci", 2, ["renorm"]), old("sci", 2, ["comparer"]), old("sci", 2, ["mg", "nm", "um"])]);
-  add("sci", 2, [old("sci", 2, ["km6", "dist-km"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["cm2", "km2", "mm2"]), old("sci", 3, ["somme"])]);
+  add("sci", 1, [old("sci", 1, ["grand"]), old("sci", 1, ["petit"]), old("sci", 1, ["versdec"]), old("sci", 1, ["dist", "cheveu", "virus", "pop", "bacterie", "lune", "coeur"]), old("sci", 2, ["comparer"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("sci", 2, [old("sci", 2, ["renorm"]), old("sci", 2, ["mg", "nm", "um"]), old("sci", 2, ["km6", "dist-km"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["cm2", "km2", "mm2"]), old("sci", 3, ["somme"])]);
   add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["somme"]), old("sci", 3, ["km3", "cm3", "dm3"]), old("sci", 3, ["cm2", "km2", "mm2"])]); /* 06.12 (ref_co) : renorm-petit (facteur < 1, exposant à diminuer) rétabli à côté de conv-renorm : 3 techniques au niveau 3 */
-  add("scicalc", 1, [old("scicalc", 2, ["prodneg", "carre"]), old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"])]);
-  add("scicalc", 2, [old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
+  add("scicalc", 1, [old("scicalc", 1, ["prod"]), old("scicalc", 1, ["quot"]), old("scicalc", 1, ["prod-renorm"]), old("scicalc", 2, ["prodneg", "carre"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
+  add("scicalc", 2, [old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"]), old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
   add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
   add("racprop", 1, [old("racprop", 1, ["racine-cubique", "racine-cubique-neg"]), old("racprop", 3, ["carree-cubique"]), old("racprop", 1, ["carre-radical"]), old("racprop", 1, ["produit-entier"]), old("racprop", 2, ["simplifier", "quotient"])]);
   add("racprop", 2, [old("racprop", 2, ["extraire-grand", "simplifier"]), old("racprop", 2, ["extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand"]), old("racprop", 2, ["encadrer-cubique", "encadrer-cubique-neg"]), old("racprop", 3, ["produit-radicaux", "quotient-radicaux"]), old("racprop", 3, ["somme"])]);
   add("racprop", 3, [old("racprop", 3, ["somme-coef"]), old("racprop", 3, ["produit-radicaux", "produit-cubique"]), rationaliser, prodQuot, old("racprop", 3, ["hauteur", "diag-carre"])]);
   const T11 = {
     rel: [["Additionner et soustraire des relatifs", ["addition", "moins-negatif", "moyenne", "dec-somme"]], ["Multiplier et diviser des relatifs (règle des signes)", ["produit", "division", "gauche-droite", "dec-division", "dec-division2", "dec-produit"]], ["Enchaîner les opérations (priorités, crochets, valeur d'une expression)", ["puiss-prio", "fraction-rel", "crochets", "valeur-x"]]],
-    fracadd: [["Additionner et soustraire (plus petit dénominateur commun)", ["ppcm", "negatif", "trois", "grand-ppcm", "grand-ppcm3"]], ["Trouver et corriger une erreur", ["erreur"]], ["Résoudre un problème (le reste, la fraction manquante)", ["jardin", "budget", "pied", "manquant", "manquant-neg"]], ["Parenthèses et fractions négatives", ["parmoins", "rel3"]]],
-    fracmul: [["Multiplier et diviser des fractions (signes, inverse)", ["division", "parentier", "signes"]], ["Trouver et corriger une erreur", ["erreur"]], ["Simplifier avant de calculer (puissance, quotient étagé)", ["puiss-frac", "etagee", "etagee-prio"]], ["Respecter les priorités", ["priofrac", "parendiv"]], ["Problème : fraction d'une fraction", ["recette", "bouteilles", "ruban", "heritage"]]],
+    fracadd: [["Additionner et soustraire (plus petit dénominateur commun)", ["meme", "multiple", "entier", "ppcm", "negatif", "trois", "grand-ppcm", "grand-ppcm3"]], ["Trouver et corriger une erreur", ["erreur"]], ["Résoudre un problème (le reste, la fraction manquante)", ["jardin", "budget", "pied", "manquant", "manquant-neg"]], ["Parenthèses et fractions négatives", ["parmoins", "rel3"]]],
+    fracmul: [["Multiplier et diviser des fractions (signes, inverse)", ["produit", "entierx", "division", "parentier", "signes"]], ["Trouver et corriger une erreur", ["erreur"]], ["Simplifier avant de calculer (puissance, quotient étagé)", ["puiss-frac", "etagee", "etagee-prio"]], ["Respecter les priorités", ["priofrac", "parendiv"]], ["Problème : fraction d'une fraction", ["recette", "bouteilles", "ruban", "heritage"]]],
     fracops: [["Calculer d'abord la parenthèse", ["parenthese", "div-entier"]], ["La multiplication avant l'addition", ["priorite"]], ["Carrés et fractions étagées", ["carre", "fraction-etagee", "carre-div"]], ["Décimaux et fractions mêlés", ["dec-frac"]], ["Problème en plusieurs étapes", ["reservoir", "reservoir-inv"]]],
-    fracconv: [["Fraction, décimal, pourcentage", ["p2f", "f2p", "compare", "pct-dec"]], ["Nombres périodiques en fraction", ["per1", "permixte", "per2", "per-quot"]], ["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)", ["pdefrac", "per-pct", "soldes"]]],
-    puiss: [["Exposants négatifs (fraction)", ["negexp", "fracneg", "sommeneg"]], ["Propriétés des puissances (produit, quotient, puissance de puissance)", ["dix", "quotneg", "mix", "expo-relatifs", "erreur"]], ["Puissances de 10 et bases différentes (2 · 5 = 10)", ["astuce", "decomp", "dix-produit", "dix-produit3", "dix-mix"]]],
-    sci: [["Écrire en notation scientifique", ["renorm", "renorm-petit"]], ["Comparer, additionner", ["comparer", "somme"]], ["Convertir des unités en notation scientifique", ["mg", "nm", "um", "km6", "dist-km", "cm2", "km2", "mm2", "km3", "cm3", "dm3", "conv-renorm"]]],
-    scicalc: [["Multiplier en notation scientifique (produits, carrés, longs produits)", ["prodneg", "carre", "long-produit"]], ["Diviser en notation scientifique (quotients)", ["quot-renorm", "erreur", "frac", "sci-quotient"]], ["Problèmes (très grands et très petits nombres)", ["sable", "globules", "feuille", "gouttes", "lumiere", "billets", "riz", "fourmi", "abeille", "terrelune"]]],
+    fracconv: [["Fraction, décimal, pourcentage", ["f2d", "d2f", "p2d", "p2f", "f2p", "compare", "pct-dec"]], ["Nombres périodiques en fraction", ["per1", "permixte", "per2", "per-quot"]], ["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)", ["pdefrac", "per-pct", "soldes"]]],
+    puiss: [["Exposants négatifs (fraction)", ["negexp", "fracneg", "sommeneg"]], ["Propriétés des puissances (produit, quotient, puissance de puissance)", ["prod", "pp", "quot", "signe", "dix", "quotneg", "mix", "expo-relatifs", "erreur"]], ["Puissances de 10 et bases différentes (2 · 5 = 10)", ["astuce", "decomp", "dix-produit", "dix-produit3", "dix-mix"]]],
+    sci: [["Écrire en notation scientifique", ["grand", "petit", "versdec", "dist", "cheveu", "virus", "pop", "bacterie", "lune", "coeur", "renorm", "renorm-petit"]], ["Comparer, additionner", ["comparer", "somme"]], ["Convertir des unités en notation scientifique", ["mg", "nm", "um", "km6", "dist-km", "cm2", "km2", "mm2", "km3", "cm3", "dm3", "conv-renorm"]]],
+    scicalc: [["Multiplier en notation scientifique (produits, carrés, longs produits)", ["prod", "prod-renorm", "prodneg", "carre", "long-produit"]], ["Diviser en notation scientifique (quotients)", ["quot", "quot-renorm", "erreur", "frac", "sci-quotient"]], ["Problèmes (très grands et très petits nombres)", ["sable", "globules", "feuille", "gouttes", "lumiere", "billets", "riz", "fourmi", "abeille", "terrelune"]]],
     racprop: [["Racines carrées et cubiques exactes", ["racine-cubique", "racine-cubique-neg", "carre-radical", "produit-entier", "encadrer-cubique", "encadrer-cubique-neg", "carree-cubique"]], ["Simplifier une racine (a√b, a∛b)", ["simplifier", "extraire-grand", "extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand", "somme", "somme-coef"]], ["Produits et quotients de racines, rationaliser", ["quotient", "produit-radicaux", "quotient-radicaux", "produit-cubique", "rationaliser", "prod-quot"]], ["Valeur exacte dans une figure", ["hauteur", "diag-carre"]]] };
   const C11L = {
     rel: ["Les 4 opérations avec des relatifs", "Expressions avec priorités, divisions par un décimal", "Longues sommes et longs produits de décimaux relatifs"],
@@ -2560,13 +2593,18 @@ function screenEvacomResult() {
   // ---------- niveaux ----------
   const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
   const L11 = {};
-  const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
+  /* 11.12 (grille, figure en géométrie) : au niveau 3, pas de figure (l'élève fait son croquis) ; l'énoncé porte toutes les données */
+  const nofigPy = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
+  const add = (id, lv, fns) => { if (lv === 3) fns = fns.map(nofigPy); (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
+  /* 11.12 : cathète en valeur exacte, données sur la figure (niveau 1) */
+  const cathFig = () => { const q = old("pyth", 2, ["cath-exact"])(); if (!q) return null; const c = /RT = (\d+)/.exec(q.q), a = /RS = (\d+)/.exec(q.q); if (!c || !a) return null;
+    const C = +c[1], A = +a[1]; q.fig = GF.rightTri(Math.sqrt(C * C - A * A), A, { la: "?", lb: A + " cm", lc: C + " cm", names: ["S", "T", "R"] }); q.ctx = "cath-fig"; return q; };
   globalThis.PY11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("pyth", 1, [old("pyth", 2, ["hyp-exact"]), old("pyth", 2, ["cath-exact"]), old("pyth", 2, ["erreur"]), old("pyth", 2, ["parc", "terrain"])]);
-  add("pyth", 2, [cathRad, old("pyth", 2, ["repere"]), old("pyth", 3, ["isorect"]), old("pyth", 3, ["perimetre"]), old("pyth", 3, ["rampe", "toboggan"])]);
+  add("pyth", 1, [old("pyth", 1, ["hyp"]), old("pyth", 1, ["cath"]), old("pyth", 2, ["hyp-exact"]), cathFig]); /* 11.12 (grille, « N1 mâché ») : N1 = tout sur la figure, une application du théorème ; N3 sans figure */
+  add("pyth", 2, [old("pyth", 2, ["cath-exact"]), old("pyth", 2, ["erreur"]), old("pyth", 2, ["parc", "terrain"]), old("pyth", 1, ["echelle", "cerfvolant", "mat"]), cathRad, old("pyth", 2, ["repere"]), old("pyth", 3, ["isorect"]), old("pyth", 3, ["perimetre"]), old("pyth", 3, ["rampe", "toboggan"])]);
   add("pyth", 3, [cathRad, hypRad, old("pyth", 3, ["carrecercle"]), repereInv, old("pyth", 3, ["perimetre"])]); /* 05.12 (lecteur ch. 2, n° 8) : repereInv au lieu de la distance du niveau 2 */
-  add("pythfig", 1, [old("pythfig", 2, ["rect-exact"]), old("pythfig", 2, ["equi"]), old("pythfig", 2, ["pave", "cube"])]);
-  add("pythfig", 2, [trapIso(2), hexagone(2), old("pythfig", 3, ["pave-exact"]), old("pythfig", 3, ["conegen", "conehaut"])]);
+  add("pythfig", 1, [old("pythfig", 1, ["rect", "portail"]) /* écran de 4 cm sur 3 cm : invraisemblable */, old("pythfig", 1, ["carre"]), old("pythfig", 1, ["isocele"]), old("pythfig", 2, ["rect-exact"]), old("pythfig", 2, ["equi"])]); /* 11.12 (grille, « N1 mâché ») : N1 = tout sur la figure, une application du théorème ; N3 sans figure */
+  add("pythfig", 2, [old("pythfig", 2, ["pave", "cube"]), trapIso(2), hexagone(2), old("pythfig", 3, ["pave-exact"]), old("pythfig", 3, ["conegen", "conehaut"])]);
   add("pythfig", 3, [trapIso(3), hexagone(3), old("pythfig", 3, ["pyrhaut", "louvre"]), old("pythfig", 3, ["conehaut", "pave-exact"])]);
   /* 11.12 (/contenu, grille de difficulté de 11e) : niveau 1 direct (une vérification, de tête ; quel angle est droit) ;
      « somme » et « écart » au niveau 2, « compter » (quatre triangles à tester) au niveau 3. */
@@ -2577,13 +2615,29 @@ function screenEvacomResult() {
   const angleDroit = () => { const [A, B, C] = pk(NOMS), k = R.int(0, 2), P = [[A, B, C], [B, C, A], [C, A, B]][k], [X, Y, Z] = P, opts = [A, B, C];
     return choose("Dans le triangle " + M(A + B + C) + ", on a " + M(X + Y + "^2 + " + Y + Z + "^2 = " + X + Z + "^2") + ". En quel sommet est l'angle droit ?", opts.map((v) => [M(v), v === Y, "L'angle droit est opposé au plus grand côté " + M("[" + X + Z + "]") + "."]),
       "Le côté " + M("[" + X + Z + "]") + " est l'hypoténuse : l'angle droit est en " + M(Y) + ", le sommet qui n'est pas sur ce côté.", { ctx: "angle-droit" }); };
-  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, old("pythrec", 1, ["ecart"])]); /* 11.12 : contraposée (écart) gardée au niveau 1 (3 techniques par niveau, tests/ref_co) */
-  add("pythrec", 2, [old("pythrec", 1, ["somme"]), old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
-  add("pythrec", 3, [old("pythrec", 1, ["compter"]), old("pythrec", 3, ["racines"]), old("pythrec", 3, ["cadre"]), old("pythrec", 3, ["menuisier"]), racSommet, repereRect(true)]); /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
+  /* 11.12 (grille, décision 2 : au N3, réponse construite, pas de QCM) : réciproque à l'envers — quelle mesure rend le
+     triangle rectangle, de combien un cadre s'écarte de l'équerre. Les QCM « rectangle ? en quel sommet ? » passent au N2. */
+  const cadreEcart = () => { const [a, b, c] = pk([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]]), k = pk([2, 3, 4, 5, 6, 8, 10, 12]), L = a * k, W = b * k, d = c * k;
+    if (L < 20 || W > 160) return null; const e = pk([-4, -3, -2, -1, 1, 2, 3, 4, 5]), m = d + e;
+    return Qv("Un menuisier assemble un cadre rectangulaire de " + M(W) + " cm" + " sur " + M(L) + " cm" + ". Pour contrôler les angles, il mesure une diagonale : " + M(m) + " cm" + ". De combien de centimètres sa diagonale s'écarte-t-elle de celle d'un cadre parfaitement d'équerre ?", Math.abs(e),
+      "Cadre d'équerre : " + M("d^2 = " + W + "^2 + " + L + "^2 = " + D(W * W) + " + " + D(L * L) + " = " + D(d * d)) + ", donc " + M("d = " + d) + " cm. Mesuré : " + M(m) + " cm, écart " + M(Math.abs(e)) + " cm (diagonale trop " + (e > 0 ? "longue" : "courte") + " : les angles ne sont pas droits).",
+      { ctx: "cadre-ecart", guide: [GS("Si le cadre est d'équerre, la diagonale est l'hypoténuse : " + M("d^2") + " = ?", d * d, M(W + "^2 + " + L + "^2 = " + D(d * d)) + "."), GS("Diagonale d'un cadre d'équerre (cm) ?", d, M("\\sqrt{" + D(d * d) + "} = " + d) + " cm."), GS("Écart avec la mesure (cm) ?", Math.abs(e), M("|" + m + " - " + d + "| = " + Math.abs(e)) + " cm.")],
+        traps: [TR(m * m - d * d, "C'est l'écart entre les carrés : compare les longueurs, après la racine."), TR(d, "C'est la diagonale attendue : la question demande l'écart avec la mesure.")] }); };
+  const racPourQue = () => { const [A, B, C] = pk(NOMS), POOL = [2, 3, 5, 8, 12, 18, 20, 27, 45, 50, 7, 28, 32, 48, 10, 40];
+    for (let t = 0; t < 60; t++) { const p = pk(POOL), sH = pk(POOL.concat([61, 65, 72, 75, 80, 98])), r = sH - p; if (r <= 1 || Number.isInteger(Math.sqrt(sH)) && Number.isInteger(Math.sqrt(p))) continue;
+      const [k, m] = sqf(r); if (m === 1 && k < 2) continue; const L = (n) => { const [a, b] = sqf(n); return rT(a, b); };
+      return Qv("Dans le triangle " + M(A + B + C) + ", " + M(A + C + " = " + L(sH)) + " cm et " + M(A + B + " = " + L(p)) + " cm. Quelle longueur faut-il donner à " + M(B + C) + " pour que le triangle soit rectangle en " + M(B) + " ? (valeur exacte : écris par exemple " + M("3\\sqrt{5}") + ")", k * Math.sqrt(m),
+        "Angle droit en " + M(B) + ", donc l'hypoténuse est le côté opposé, " + M(A + C) + ". " + M(B + C + "^2 = " + A + C + "^2 - " + A + B + "^2 = " + sH + " - " + p + " = " + r) + ", donc " + M(B + C + " = " + (k > 1 && m > 1 ? "\\sqrt{" + r + "} = " : "") + rT(k, m)) + " cm.",
+        { ctx: "rac-pour-que", radical: true, canon: m === 1 ? String(k) : (k === 1 ? "" : k) + "√" + m, guide: [GS("L'angle droit est en " + M(B) + " : l'hypoténuse est le côté en face. " + M(A + C + "^2") + " = ?", sH, M("(" + L(sH) + ")^2 = " + sH) + "."), GS(M(A + B + "^2") + " = ?", p, M("(" + L(p) + ")^2 = " + p) + "."), GS(M(B + C + "^2 = " + A + C + "^2 - " + A + B + "^2") + " = ?", r, M(sH + " - " + p + " = " + r) + "."), { ask: M(B + C) + " (valeur exacte) ?", spec: { kind: "value", value: k * Math.sqrt(m), radical: true }, sol: M(rT(k, m)) + " cm." }],
+          traps: [TR(Math.sqrt(sH + p), M(A + C) + " est l'hypoténuse (en face de l'angle droit en " + M(B) + ") : on soustrait."), TR(r, "C'est " + M(B + C + "^2") + " : prends la racine.")] }); }
+    return null; };
+  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, old("pythrec", 1, ["somme"])]); /* 11.12 (grille ; règle des techniques sur la notion entière) : somme des carrés (méthode dite) au N1, contraposée (écart) au N2 */
+  add("pythrec", 2, [old("pythrec", 3, ["cadre"]), racSommet, repereRect(true), old("pythrec", 1, ["ecart"]), old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
+  add("pythrec", 3, [old("pythrec", 1, ["compter"]), old("pythrec", 3, ["racines"]), old("pythrec", 3, ["menuisier"]), cadreEcart, racPourQue]); /* 11.12 : QCM (cadre, racSommet, repère demi-entier) au niveau 2 */ /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
   const T11 = {
-    pyth: [["Calculer l'hypoténuse", ["hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "repere-inv", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
-    pythfig: [["Rectangle, trapèze isocèle (croquis codé)", ["rect-exact", "trapeze-haut", "trapeze-aire"]], ["Triangle équilatéral, hexagone régulier (valeur exacte)", ["equi", "hexagone-haut", "hexagone-aire"]], ["Dans l'espace : pavé, cube, pyramide, cône", ["pave", "cube", "pave-exact", "conegen", "conehaut", "pyrhaut", "louvre"]]],
-    pythrec: [["Réciproque : montrer qu'un triangle est rectangle", ["direct", "angle-droit", "somme", "decimaux", "racines", "rac-sommet"]], ["Contraposée : montrer qu'il n'est pas rectangle", ["ecart", "compter"]], ["Dans un repère : rectangle ? en quel sommet ?", ["repere", "repere-rect", "repere-rect2"]], ["Théorème, réciproque ou contraposée ? Construire un angle droit", ["quel-theoreme", "trouverx", "cadre", "menuisier"]]] };
+    pyth: [["Calculer l'hypoténuse", ["hyp", "hyp-exact", "parc", "terrain", "rampe", "toboggan", "perimetre", "hyp-radicaux"]], ["Calculer un côté de l'angle droit", ["cath", "cath-fig", "echelle", "cerfvolant", "mat", "cath-exact", "isorect", "cath-radicaux"]], ["Distance dans un repère, figure inscrite", ["repere", "repere-inv", "carrecercle"]], ["Trouver et corriger une erreur", ["erreur"]]],
+    pythfig: [["Rectangle, trapèze isocèle (croquis codé)", ["rect", "portail", "isocele", "rect-exact", "trapeze-haut", "trapeze-aire"]], ["Triangle équilatéral, hexagone régulier (valeur exacte)", ["carre", "equi", "hexagone-haut", "hexagone-aire"]], ["Dans l'espace : pavé, cube, pyramide, cône", ["pave", "cube", "pave-exact", "conegen", "conehaut", "pyrhaut", "louvre"]]],
+    pythrec: [["Réciproque : montrer qu'un triangle est rectangle", ["direct", "angle-droit", "somme", "decimaux", "racines", "rac-sommet"]], ["Contraposée : montrer qu'il n'est pas rectangle", ["ecart", "compter"]], ["Dans un repère : rectangle ? en quel sommet ?", ["repere", "repere-rect", "repere-rect2"]], ["Théorème, réciproque ou contraposée ? Construire un angle droit", ["quel-theoreme", "trouverx", "cadre", "menuisier", "cadre-ecart", "rac-pour-que"]]] };
   const C11L = {
     pyth: ["Hypoténuse ou côté (application directe)", "Valeurs exactes a√b, repère, situations", "Côtés donnés en a√b, figure inscrite"],
     pythfig: ["Rectangle, triangle équilatéral, pavé", "Trapèze isocèle, hexagone, cône", "Aires exactes, pyramide, cône"],
@@ -2675,12 +2729,12 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
   globalThis.PR11 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("vitesse", 1, [old("vitesse", 2, ["car", "aviron", "velo"]), old("vitesse", 2, ["voiture", "train", "bus", "bateau", "glacier", "escargot", "chenille"]), old("vitesse", 2, ["estim-tgv", "estim-car", "estim-voiture", "estim-camion"]), quelleFormule]);
-  add("vitesse", 2, [old("vitesse", 3, ["erreur"]), old("vitesse", 3, ["400m", "bolt", "flojo", "1500m"]), old("vitesse", 3, ["orage", "montagne"]), circuit, lumiere]);
+  add("vitesse", 1, [old("vitesse", 1, ["voiture", "train"]), old("vitesse", 1, ["oiseau", "avion"]), old("vitesse", 1, ["orage", "rando"]), quelleFormule]); /* 11.12 (grille, problèmes à contexte) : N1 = deux nombres, mêmes unités, une opération ; durées en h et min, mm/s → m/h, estimations au N2 */
+  add("vitesse", 2, [old("vitesse", 2, ["car", "aviron", "velo"]), old("vitesse", 2, ["voiture", "train", "bus", "bateau"]), old("vitesse", 2, ["glacier", "escargot", "chenille"]), old("vitesse", 2, ["estim-tgv", "estim-car", "estim-voiture", "estim-camion"]), old("vitesse", 3, ["erreur"]), old("vitesse", 3, ["400m", "bolt", "flojo", "1500m"]), old("vitesse", 3, ["orage", "montagne"]), circuit, lumiere]);
   add("vitesse", 3, [old("vitesse", 3, ["voiture", "moto", "velo"], "ar"), old("vitesse", 3, ["train", "car"], "2t"), circuit, lumiere, old("vitesse", 3, ["400m", "bolt", "flojo", "1500m"])]);
   add("ucomp", 1, [old("ucomp", 1, ["cheval", "vent", "nage", "marche", "sprint", "tram", "escalator", "ski", "drone", "guepard", "oiseau", "tgv", "velo"]), old("ucomp", 2, ["robinet", "pompe"]), old("ucomp", 2, ["glace", "granit", "chene", "mer"]), uniteMV]);
-  add("ucomp", 2, [old("ucomp", 2, ["erreur"]), old("ucomp", 2, ["paresseux", "coccinelle", "fourmi"]), old("ucomp", 2, ["fer", "or", "argent", "cuivre"]), old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"]), dmmin]);
-  add("ucomp", 3, [dmmin, tm3gl, old("ucomp", 3, ["montagne", "oiseaux", "route", "parc"]), old("ucomp", 3, ["son-air", "son-eau", "colibri", "pingpong"]), old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"])]);
+  add("ucomp", 2, [old("ucomp", 3, ["son-air", "son-eau", "colibri", "pingpong"]), old("ucomp", 2, ["erreur"]), old("ucomp", 2, ["paresseux", "coccinelle", "fourmi"]), old("ucomp", 2, ["fer", "or", "argent", "cuivre"]), old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"]), dmmin]);
+  add("ucomp", 3, [dmmin, tm3gl, old("ucomp", 3, ["montagne", "oiseaux", "route", "parc"]), old("ucomp", 3, ["lavage", "cascade", "cave", "jardin"])]); /* 11.12 (grille) : m/min → m/s (une division) au niveau 2 */
   /* 11.12 (/contenu, grille de difficulté de 11e) : niveau 1 de tête (une opération, nombres simples) ; les masses volumiques
      à diviser en décimaux et les durées en min et s passent au niveau 2. */
   const debitSimple = () => { const d = pk([6, 8, 12, 15, 20, 25]), t = R.int(3, 9), inv = R.rand() < 0.5, w = pk([["Un robinet", "remplit un bac"], ["Une pompe", "remplit une cuve"], ["Un tuyau d'arrosage", "remplit un bassin"]]);
@@ -2697,7 +2751,7 @@ function screenEvacomResult() {
   add("gquot", 2, [old("gquot", 1, ["verre", "argent", "plomb", "cuivre"]), old("gquot", 1, ["cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj"]), old("gquot", 1, ["alu-obj", "or-obj"]), old("gquot", 3, ["douche", "cuisine", "jardin"]), old("gquot", 2, ["erreur"]), old("gquot", 2, ["sable", "neige", "sapin", "pierre"]), old("gquot", 2, ["classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou"]), old("gquot", 3, ["arrosoir", "fontaine", "bouteille"]), huileML]);
   add("gquot", 3, [poutre, seau, boisT, old("gquot", 3, ["cuve", "aquarium", "piscine"]), old("gquot", 2, ["estim-air"])]);
   const T11 = {
-    vitesse: [["Calculer une vitesse moyenne", ["car", "aviron", "velo", "400m", "bolt", "flojo", "1500m"]], ["Calculer une distance ou une durée", ["voiture", "train", "bus", "bateau", "glacier", "escargot", "chenille", "orage", "montagne", "circuit", "lumiere-mars"]], ["Vitesse moyenne sur plusieurs trajets", ["voiture-ar", "moto-ar", "velo-ar", "train-2t", "car-2t"]], ["Estimer, choisir la formule, trouver l'erreur", ["estim-tgv", "estim-car", "estim-voiture", "estim-camion", "quelle-formule", "erreur"]]],
+    vitesse: [["Calculer une vitesse moyenne", ["oiseau", "avion", "rando", "car", "aviron", "velo", "400m", "bolt", "flojo", "1500m"]], ["Calculer une distance ou une durée", ["voiture", "train", "bus", "bateau", "glacier", "escargot", "chenille", "orage", "montagne", "circuit", "lumiere-mars"]], ["Vitesse moyenne sur plusieurs trajets", ["voiture-ar", "moto-ar", "velo-ar", "train-2t", "car-2t"]], ["Estimer, choisir la formule, trouver l'erreur", ["estim-tgv", "estim-car", "estim-voiture", "estim-camion", "quelle-formule", "erreur"]]],
     ucomp: [["Convertir une vitesse (km/h, m/s, m/min, dm/min)", ["cheval", "vent", "nage", "marche", "sprint", "tram", "escalator", "ski", "drone", "guepard", "oiseau", "tgv", "velo", "paresseux", "coccinelle", "fourmi", "montagne", "oiseaux", "route", "parc", "son-air", "son-eau", "colibri", "pingpong", "dm-min"]], ["Convertir une masse volumique (g/cm³, kg/m³, t/m³, g/L)", ["glace", "granit", "chene", "mer", "fer", "or", "argent", "cuivre", "t-m3-g-l", "unite-mv"]], ["Convertir un débit (L/min, m³/h)", ["robinet", "pompe", "lavage", "cascade", "cave", "jardin"]], ["Trouver l'erreur", ["erreur"]]],
     gquot: [["Calculer une masse volumique", ["rho-dix", "verre", "argent", "plomb", "cuivre", "sable", "neige", "sapin", "pierre", "bois-t"]], ["Calculer une masse ou un volume", ["masse-dix", "essence", "huile", "miel", "lait", "cuivre-obj", "fer-obj", "plomb-obj", "or-obj", "alu-obj", "argent-obj", "classe", "chambre", "musique", "plomb-bijou", "verre-bijou", "or-bijou", "cuivre-bijou", "estim-air", "huile-ml", "poutre"]], ["Débit, volume, durée", ["debit-simple", "douche", "cuisine", "jardin", "arrosoir", "fontaine", "bouteille", "cuve", "aquarium", "piscine", "seau-debit"]], ["Trouver l'erreur", ["erreur"]]] };
   const C11L = {
@@ -2920,10 +2974,24 @@ function screenEvacomResult() {
   // ===================== niveaux =====================
   const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
   const L11 = {};
-  const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
+  /* 11.12 (/contenu, passage « N1 mâché », règle géométrie de la grille du 11.12 : « N3 : pas de figure — l'élève fait le croquis ») :
+     au niveau 3 des notions de mesures du chapitre 3, la figure est retirée (le texte donne toutes les données ; « Schéma pas à
+     l'échelle » retiré avec elle). Repérage dans l'espace (repere3d) : la figure porte les données, gardée. */
+  const SANS3 = ["vol", "volcone", "airepyr", "volcomp", "volmanq"];
+  const nofig = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
+  const add = (id, lv, fns) => { if (lv === 3 && SANS3.includes(id)) fns = fns.map(nofig); (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
   globalThis.D311 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("vol", 1, [convCap(false), old("vol", 2, ["aquarium", "bac"]), prismeTri, old("vol", 2, ["canette", "verre", "conserve"]), perspCyl]);
-  add("vol", 2, [convCap(true), old("vol", 2, ["trapeze"]), cylDiam, patronCyl, old("vol", 3, ["aireprisme"])]);
+  /* 11.12 (/contenu, « N1 mâché ») : N1 = données de la formule (rayon et hauteur sur la figure, aire de la base donnée), de tête ;
+     contenance en cL ou en L (conversion, arrondi), base triangulaire à calculer → N2. */
+  const cylFig = () => { const r = R.int(2, 5), h = R.int(2, 6), k = r * r * h;
+    return QPi("Calcule le volume de ce cylindre (longueurs en cm).", k, M("V = \\pi r^2 h = \\pi \\cdot " + r + "^2 \\cdot " + h + " = " + k + "\\pi") + " cm³.",
+      { ctx: "cyl-fig", fig: fg("cylinder", "r = " + r, "h = " + h), guide: [GS("Aire de la base " + M("\\pi r^2") + " : le nombre devant " + M("\\pi") + " ?", r * r, M(r + "^2 = " + r * r) + "."), GS("Volume (avec " + M("\\pi") + ") ?", k * Math.PI, M(k + "\\pi") + " cm³.")],
+        traps: [TR(2 * r * h * Math.PI, M("\\pi r^2") + " : le rayon est au carré, pas multiplié par 2."), TR((k / 3) * Math.PI, "Un cylindre n'est pas un cône : pas de division par 3.")] }); };
+  const prismeBase = () => { const A = pk([6, 8, 12, 15, 20, 25, 30]), h = R.int(3, 9);
+    return Qv("Un prisme droit a une base d'aire " + U(A, "cm²") + " et une hauteur de " + U(h, "cm") + ". Calcule son volume (en cm³).", A * h, M("V = A_{\\text{base}} \\cdot h = " + A + " \\cdot " + h + " = " + A * h) + " cm³.",
+      { ctx: "prisme-base", guide: [GS("Aire de la base · hauteur = ?", A * h, M(A * h) + " cm³.")], traps: [TR((A * h) / 3, "Un prisme n'est pas une pyramide : pas de division par 3."), TR(A + h, "On multiplie l'aire de la base par la hauteur.")] }); };
+  add("vol", 1, [convCap(false), perspCyl, cylFig, prismeBase]);
+  add("vol", 2, [convCap(true), old("vol", 2, ["trapeze"]), cylDiam, patronCyl, old("vol", 3, ["aireprisme"]), old("vol", 2, ["aquarium", "bac"]), prismeTri, old("vol", 2, ["canette", "verre", "conserve"])]);
   add("vol", 3, [old("vol", 3, ["tuyau"]), cylDec, old("vol", 3, ["airecyl"]), old("vol", 3, ["aireprisme"]), bouteilles]);
   /* 11.12 (/contenu, grille de difficulté de 11e) : niveaux 1 directs (une étape, de tête) ; les solides composés en deux
      calculs passent au niveau 2, les comparaisons (débordement, place libre) au niveau 3. */
@@ -2947,37 +3015,75 @@ function screenEvacomResult() {
     return Qv("Un " + (w === "prisme" ? "prisme droit" : "récipient cylindrique") + " a une base d'aire " + U(A, "cm²") + " et un volume de " + U(A * h, "cm³") + ". Quelle est sa hauteur (en cm) ?", h,
       "Volume = aire de la base · hauteur, donc hauteur = " + M(A * h + " \\div " + A + " = " + h) + " cm.",
       { ctx: "base-donnee", guide: [GS("Hauteur = volume ÷ aire de la base = ?", h, M(h) + " cm.")], traps: [TR(A * h * A, "On divise le volume par l'aire de la base."), TR(3 * h, "Ce n'est pas une pyramide : pas de tiers ici.")] }); };
-  add("volcone", 1, [old("volcone", 1, ["cone"]), old("volcone", 1, ["sphere-boule", "revolution", "revol-diametre"]), old("volcone", 3, ["sphere"])]); /* 11.12 : pyramide et boule (deux calculs) au niveau 2 */
-  add("volcone", 2, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["boule"]), pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
+  /* 11.12 (/contenu, passage « N1 mâché » ; enseignant sur « revol-diametre » : « il faut comprendre la révolution — le niveau 1
+     doit vraiment être : voilà les données complètement mâchées, applique simplement ») : N1 = une formule appliquée, données
+     de la formule sur la figure (rayon, pas diamètre ; hauteur, pas génératrice), question en une ligne ; révolution, sphère
+     ou boule, diamètre, pyramide par le côté → N2 ; N3 sans figure (SANS3 ci-dessus). */
+  const surFig = (f, re, txt) => () => { const q = f(); if (!q || !q.fig || !re.test(q.q)) return null; q.q = q.q.replace(re, txt); return q; };
+  const pyrBase = () => { const [A, h] = pk([[12, 5], [15, 4], [18, 5], [20, 6], [24, 5], [30, 4], [36, 5], [27, 4], [21, 4], [12, 7]]), V = (A * h) / 3;
+    return Qv("Une pyramide a une base d'aire " + U(A, "cm²") + " et une hauteur de " + U(h, "cm") + ". Calcule son volume (en cm³).", V, M("V = \\frac{A_{\\text{base}} \\cdot h}{3} = \\frac{" + A + " \\cdot " + h + "}{3} = " + V) + " cm³.",
+      { ctx: "pyr-base", guide: [GS(M("A_{\\text{base}} \\cdot h") + " = ?", A * h, M(A + " \\cdot " + h + " = " + A * h) + "."), GS("Divisé par 3 : volume ?", V, M(V) + " cm³.")], traps: [TR(A * h, "Pour une pyramide, on divise par 3."), TR((A * h) / 2, "C'est le tiers (pyramide), pas la moitié.")] }); };
+  add("volcone", 1, [surFig(old("volcone", 1, ["cone"]), /^Calcule le volume d'un cône de rayon .*? cm et de hauteur .*? cm/, "Longueurs en cm. Calcule le volume de ce cône"),
+    surFig(old("volcone", 3, ["sphere"]), /^Calcule l'aire d'une sphère de rayon .*? cm/, "Rayon en cm. Calcule l'aire de cette sphère"),
+    surFig(old("volcone", 1, ["boule"]), /^Calcule le volume d'une boule de rayon .*? cm/, "Rayon en cm. Calcule le volume de cette boule"), pyrBase]);
+  add("volcone", 2, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["revolution"]), old("volcone", 1, ["sphere-boule"]), old("volcone", 1, ["revol-diametre"]), pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
   add("volcone", 3, [sphereAireVol(true), old("volcone", 3, ["conegen", "rayon-depuis-g"]), coneApprox, /* 06.12 (lecteur ch. 3, n° 5) : ×k direct (arête × 2 → volume × 8) retiré du niveau 3, calcul de 9e ; reste ×k³ inverse (agrandInv) */ old("volcone", 3, ["conr", "cyl"], "k"), agrandInv, pyrApo(true), old("volcone", 3, ["coupe-axiale", "section-distance"])]);
-  add("airepyr", 1, [faceTri, old("airepyr", 1, ["lat"]), old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), old("airepyr", 2, ["apo"])]); /* 11.12 : patrons au niveau 2 ; aire totale et apothème gardés au niveau 1 (3 techniques par niveau, tests/ref_co) */
-  add("airepyr", 2, [old("airepyr", 1, ["lat"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["lath"]), patronPyr(true)]);
+  /* 11.12 « N1 mâché » : N1 = une face (texte ou figure cotée), aire latérale, aire totale à partir de l'aire latérale ; toile d'une tente
+     ou d'un toit (contexte), aire totale complète et apothème par Pythagore → N2. */
+  const faceFig = () => { const c = pk([4, 6, 8, 10, 12]), a = R.int(5, 12);
+    return Qv("Cette face d'une pyramide est un triangle (longueurs en cm). Calcule son aire (en cm²).", (c * a) / 2, M("\\frac{" + c + " \\cdot " + a + "}{2} = " + D((c * a) / 2)) + " cm².",
+      { ctx: "face-fig", fig: fg("triangleFig", c + " cm", a + " cm"), guide: [GS("Base · hauteur, divisé par 2 ?", (c * a) / 2, M(D((c * a) / 2)) + " cm².")], traps: [TR(c * a, "Aire d'un triangle : on divise par 2."), TR(c + a, "On multiplie la base par la hauteur.")] }); };
+  const totLat = () => { const c = R.int(3, 8), a = R.int(4, 12), Al = 2 * c * a, At = c * c + Al;
+    return Qv("Une pyramide à base carrée de " + U(c, "cm") + " de côté a une aire latérale de " + U(Al, "cm²") + ". Calcule son aire totale (en cm²).", At, M("A_{\\text{tot}} = A_{\\text{base}} + A_{\\text{lat}} = " + c + "^2 + " + Al + " = " + c * c + " + " + Al + " = " + At) + " cm².",
+      { ctx: "tot-lat", guide: [GS("Aire de la base (" + M(c + "^2") + ") ?", c * c, M(c * c) + " cm²."), GS("Aire totale ?", At, M(At) + " cm².")], traps: [TR(Al + 4 * c, "La base est un carré : son aire est " + M(c + "^2") + ", pas son périmètre."), TR(Al, "L'aire totale comprend aussi la base.")] }); };
+  add("airepyr", 1, [faceTri, faceFig, old("airepyr", 1, ["lat"]), totLat]); /* 11.12 : patrons au niveau 2 ; aire totale et apothème gardés au niveau 1 (3 techniques par niveau, tests/ref_co) */
+  add("airepyr", 2, [old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["lath"]), patronPyr(true), old("airepyr", 2, ["apo"])]);
   add("airepyr", 3, [aireVol(true), aireVol(false), old("airepyr", 3, ["louvre"]), old("airepyr", 3, ["ardoises"]), old("airepyr", 3, ["boite"]), old("airepyr", 2, ["arete"]) /* 06.12 (lecteur ch. 3, n° 5) : lath retirée (c = 6, h = 4 : la leçon) */]);
-  add("volcomp", 1, [deuxCubes, paveCoin, coneTiers, cornetPct(false)]); /* 11.12 : grille de difficulté (niveau 1 de tête) */
+  const paveCube = () => { const L = pk([5, 6, 8, 10]), l = pk([3, 4, 5]), h = pk([2, 3, 4]), c = pk([2, 3]), v = L * l * h + c ** 3;
+    return Qv("Sur un pavé de " + U(L, "cm") + " sur " + U(l, "cm") + " sur " + U(h, "cm") + ", on pose un cube de " + U(c, "cm") + " d'arête. Volume du solide (en cm³) ?", v,
+      M(L + " \\cdot " + l + " \\cdot " + h + " + " + c + "^3 = " + L * l * h + " + " + c ** 3 + " = " + v) + " cm³ : on additionne les volumes.",
+      { ctx: "pave-cube", guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h + 3 * c, M(c + "^3 = " + c + " \\cdot " + c + " \\cdot " + c) + ", pas " + M("3 \\cdot " + c) + "."), TR(L * l * h, "N'oublie pas le cube posé dessus.")] }); };
+  add("volcomp", 1, [deuxCubes, paveCoin, coneTiers, paveCube]); /* 11.12 : grille de difficulté (niveau 1 de tête) ; « N1 mâché » : pourcentage au centième (cornet) au niveau 2 seulement */
   add("volcomp", 2, [old("volcomp", 1, ["cubepyr"]), old("volcomp", 1, ["maison"]), old("volcomp", 1, ["cylcone"]), old("volcomp", 2, ["silo", "gelule"]), old("volcomp", 2, ["cubetrou"]), cornetPct(false)]);
   add("volcomp", 3, [old("volcomp", 3, ["glace", "tente"]), old("volcomp", 3, ["decoupe"]), boiteBalles(true), cornetPct(true), vaseBille, boiteBalles(false)]);
-  add("volmanq", 1, [baseDonnee, old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), isoler(false), old("volmanq", 2, ["pyr"])]); /* 11.12 : prisme (aire de la base à calculer) au niveau 2 ; pyramide gardée au niveau 1 (3 techniques par niveau) */
-  add("volmanq", 2, [old("volmanq", 1, ["prisme"]), isoler(false), old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"])]);
-  add("volmanq", 3, [cuveEau, /* 06.12 (lecteur ch. 3, n° 5) : piscine retirée (même calcul que le pavé du niveau 1) */ old("volmanq", 3, ["entonnoir"]), globe, isoler(true)]);
+  add("volmanq", 1, [baseDonnee, old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), isoler(false)]); /* 11.12 « N1 mâché » : pyramide (3V ÷ côté²) au niveau 2 */
+  add("volmanq", 2, [old("volmanq", 1, ["prisme"]), isoler(false), isoler(true), old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"]), old("volmanq", 2, ["pyr"])]);
+  /* 11.12 (grille, décision 2 : pas de QCM au N3) : même volume, cône ou cylindre — modéliser l'égalité des volumes, réponse construite */
+  const coneCylEgal = () => { const r = pk([3, 4, 5, 6]), hc = pk([2, 2.5, 3, 4, 5]), sens = R.rand() < 0.5, hk = 3 * hc;
+    const q = sens ? "Un cylindre de rayon " + U(r, "cm") + " et de hauteur " + U(hc, "cm") + " est rempli d'eau. On verse toute cette eau dans un cône (pointe en bas) de même rayon, qui se remplit exactement. Quelle est la hauteur du cône (en cm) ?"
+      : "Un cône de rayon " + U(r, "cm") + " et de hauteur " + U(hk, "cm") + " est rempli de sable. On verse tout ce sable dans un cylindre de même rayon. À quelle hauteur le sable arrive-t-il (en cm) ?";
+    const v = sens ? hk : hc;
+    return Qv(q, v, "Mêmes volumes et même base : " + M("\\pi r^2 \\cdot h_{\\text{cyl}} = \\frac{1}{3}\\pi r^2 \\cdot h_{\\text{cône}}") + ", donc " + M("h_{\\text{cône}} = 3 \\cdot h_{\\text{cyl}}") + " : " + (sens ? M("3 \\cdot " + D(hc) + " = " + D(hk)) : M(D(hk) + " \\div 3 = " + D(hc))) + " cm.",
+      { ctx: "cone-cyl-egal", guide: [GS("Volume du " + (sens ? "cylindre" : "cône") + " en fonction de " + M("\\pi") + " : combien de fois " + M("\\pi") + " ?", sens ? r * r * hc : r * r * hk / 3, M(sens ? D(r) + "^2 \\cdot " + D(hc) : "\\frac{1}{3} \\cdot " + D(r) + "^2 \\cdot " + D(hk) + " = " + D(r * r * hk / 3)) + "."),
+        GS("Hauteur cherchée (cm) ?", v, M(sens ? "h = 3 \\cdot " + D(hc) + " = " + D(hk) : "h = " + D(hk) + " \\div 3 = " + D(hc)) + " cm.")],
+        traps: [TR(sens ? hc : hk, "Le cône a le tiers du volume d'un cylindre de même base et même hauteur : les hauteurs ne sont pas égales."), TR(sens ? hc / 3 : hk * 3, "Dans quel sens ? Le cône doit être 3 fois plus haut que le cylindre pour contenir autant.")] }); };
+  add("volmanq", 3, [coneCylEgal, cuveEau, /* 06.12 (lecteur ch. 3, n° 5) : piscine retirée (même calcul que le pavé du niveau 1) */ old("volmanq", 3, ["entonnoir"]), globe]); /* 11.12 : isoler-r (QCM) au niveau 2 */
   /* 06.12 (lecteur critique ch. 3, n° 5, option b de l'enseignant) : vraie forme de milieu au niveau 3, en deux étapes :
          centre d'une face (moyennes, souvent des demis), puis l'AUTRE EXTRÉMITÉ d'un segment dont on connaît le milieu.
          L'extrémité donnée P est un point d'une arête issue de O (à t de O, comme point-arete du niveau 1) : Q, hors du pavé,
          a trois coordonnées non nulles (ni sommet, ni axe). */
   const extremite3d = () => { if (typeof REP3D === "undefined" || typeof TRX === "undefined") return null; const { fig, dims, T3 } = REP3D, { QP, GP, TP } = TRX, r6 = (v) => Math.round(v * 1e6) / 1e6; const [a, b, c] = dims();
-    const F3 = pk([["du dessus", "DEFG", [a / 2, b / 2, c], "OA", 0, a], ["avant", "ABFE", [a, b / 2, c / 2], "OC", 1, b], ["de droite", "BCGF", [a / 2, b, c / 2], "OD", 2, c]]);
+    /* 11.12 (grille : N3 sans figure) : le pavé est décrit par ses sommets O et F, la face par son plan, P par son axe */
+    const F3 = pk([["du dessus", "z = " + c, [a / 2, b / 2, c], "x", 0, a], ["avant", "x = " + a, [a, b / 2, c / 2], "y", 1, b], ["de droite", "y = " + b, [a / 2, b, c / 2], "z", 2, c]]);
     const [fn, fl, K, ar, ax, L] = F3, t = R.int(1, L - 1), pv = [0, 0, 0]; pv[ax] = t;
     const q = K.map((k, i) => r6(2 * k - pv[i]));
     const tr = [[K, "Ça, c'est le centre K, le milieu de [PQ] ; Q est de l'autre côté de K, aussi loin que P."], [K.map((k, i) => r6(k + pv[i])), "Q n'est pas la somme : K est la moyenne de P et de Q, donc \\(x_Q = 2 · x_K − x_P\\)."], [K.map((k) => r6(2 * k)), "Tu as doublé K, mais il faut encore enlever les coordonnées de P : \\(x_Q = 2 · x_K − x_P\\)."], [K.map((k, i) => r6((k + pv[i]) / 2)), "Ça, c'est le milieu de [PK] ; on cherche le point Q dont K est le milieu."]]
       .filter(([v]) => v.some((x, i) => x !== q[i]));
-    return QP("Un pavé droit est posé dans un repère de l'espace (sommet " + M("O") + " à l'origine, longueurs sur la figure). " + M("K") + " est le centre de la face " + fn + " " + M(fl) + " et " + M("P") + " est le point de l'arête " + M("[" + ar + "]") + " situé à " + M(t) + " unité" + (t > 1 ? "s" : "") + " de " + M("O") + ". Le point " + M("Q") + " est tel que " + M("K") + " soit le milieu de " + M("[PQ]") + ". Donne les coordonnées de " + M("Q") + " (« x ; y ; z »).", q,
+    return QP("Dans un repère de l'espace, un pavé droit a pour sommets " + M("O" + T3([0, 0, 0])) + " et, à l'opposé, " + M("F" + T3([a, b, c])) + " ; ses arêtes sont parallèles aux axes. " + M("K") + " est le centre de la face " + fn + " du pavé (dans le plan " + M(fl) + ") et " + M("P") + " est le point de l'axe des " + M(ar) + " situé à " + M(t) + " unité" + (t > 1 ? "s" : "") + " de " + M("O") + ", sur une arête du pavé. Le point " + M("Q") + " est tel que " + M("K") + " soit le milieu de " + M("[PQ]") + ". Donne les coordonnées de " + M("Q") + " (« x ; y ; z »).", q,
       "Centre de la face : " + M("K" + T3(K)) + " (moyenne des coordonnées de deux sommets opposés de la face) ; " + M("P" + T3(pv)) + ". " + M("K") + " est la moyenne de " + M("P") + " et de " + M("Q") + ", donc chaque coordonnée de " + M("Q") + " vaut " + M("2 \\cdot K - P") + " : " + M("Q" + T3(q)) + " (hors du pavé).",
-      { ctx: "extremite", fig: fig(a, b, c, { more: { K, P: pv }, dots: ["K", "P"], accent: [["P", "K", 1]], labels: ["O", "A", "B", "C", "D", "E", "F", "G", "K", "P"] }),
+      { ctx: "extremite",
         hint: "Q est de l'autre côté de K, à la même distance que P : pour chaque coordonnée, 2 fois celle de K moins celle de P.",
-        guide: [GP("Coordonnées du centre " + M("K") + " de la face " + M(fl) + " ?", K, M(T3(K)) + "."), GP("Coordonnées de " + M("P") + " ?", pv, M(T3(pv)) + "."), GP(M("Q = 2 \\cdot K - P") + ", coordonnée par coordonnée ?", q, M(T3(q)) + ".")],
+        guide: [GP("Coordonnées du centre " + M("K") + " de la face " + fn + " (plan " + M(fl) + ") ?", K, M(T3(K)) + "."), GP("Coordonnées de " + M("P") + " ?", pv, M(T3(pv)) + "."), GP(M("Q = 2 \\cdot K - P") + ", coordonnée par coordonnée ?", q, M(T3(q)) + ".")],
         traps: tr.map(([v, m]) => TP(v, m)) }); };
-  add("repere3d", 1, [old("repere3d", 1, ["sommet"]), old("repere3d", 1, ["point-arete"]), old("repere3d", 1, ["volume"]), old("repere3d", 2, ["centre-face"])]); /* 11.12 : centre d'une face gardé au niveau 1 (3 techniques par niveau, tests/ref_co) */
+  const distCentre = () => { const [a, b, c, d] = pk([[2, 3, 6, 7], [1, 4, 8, 9], [2, 6, 9, 11], [4, 4, 7, 9], [6, 6, 7, 11], [2, 10, 11, 15], [4, 8, 8, 12], [3, 4, 12, 13]]), sh = R.rand() < 0.5 ? [a, b, c] : [c, a, b];
+    const [x, y, z] = sh, T = (v) => "(" + v.map(D).join(" \\,;\\, ") + ")";
+    return Qv("Dans un repère de l'espace, un pavé droit a pour sommets " + M("O(0 \\,;\\, 0 \\,;\\, 0)") + " et, à l'opposé, " + M("F" + T(sh)) + " ; ses arêtes sont parallèles aux axes. À quelle distance de " + M("O") + " se trouve le centre " + M("M") + " du pavé ?", d / 2,
+      "Le centre est le milieu de " + M("[OF]") + " : " + M("M" + T(sh.map((v) => v / 2))) + ". " + M("OM = \\sqrt{" + sh.map((v) => (Number.isInteger(v / 2) ? D(v / 2) : "(" + D(v / 2) + ")") + "^2").join(" + ") + "} = " + D(d / 2)) + " (la moitié de " + M("OF = \\sqrt{" + x * x + " + " + y * y + " + " + z * z + "} = " + d) + ").",
+      { ctx: "dist-centre", guide: [GS("Le centre " + M("M") + " est le milieu de la grande diagonale " + M("[OF]") + ". Longueur " + M("OF") + " ?", d, M("\\sqrt{" + x + "^2 + " + y + "^2 + " + z + "^2} = \\sqrt{" + (d * d) + "} = " + d) + "."), GS("Distance " + M("OM") + " ?", d / 2, M(d + " \\div 2 = " + D(d / 2)) + ".")],
+        traps: [TR(d, "C'est la diagonale entière " + M("OF") + " : le centre est au milieu."), TR(x / 2 + y / 2 + z / 2, "On n'additionne pas les coordonnées : distance = racine de la somme des carrés.")] }); };
+  add("repere3d", 1, [old("repere3d", 1, ["sommet"]), old("repere3d", 1, ["point-arete"]), old("repere3d", 1, ["volume"]), old("repere3d", 2, ["centre-face"])]); /* 11.12 (grille) : centre d'une face lu sur la figure, une règle (moyenne de deux sommets) */
   add("repere3d", 2, [old("repere3d", 2, ["centre"]), old("repere3d", 2, ["milieu-arete"]), old("repere3d", 3, ["pyramide-sommet"]), old("repere3d", 3, ["diag-face"])]);
-  add("repere3d", 3, [old("repere3d", 3, ["pyramide-sommet"]), extremite3d, old("repere3d", 3, ["diagonale"]), old("repere3d", 3, ["diag-face"])]); /* 06.12 (option b) : extremite (centre d'une face puis autre extrémité) remplace le centre du pavé (milieu de [OF]), qui reste au niveau 2 */
+  add("repere3d", 3, [extremite3d, nofig(old("repere3d", 3, ["diagonale"])), nofig(old("repere3d", 3, ["diag-face"])), distCentre]); /* 11.12 (grille) : N3 sans figure ; pyramide-sommet (deux pas) au niveau 2 seulement ; distance au centre nouvelle */ /* 06.12 (option b) : extremite (centre d'une face puis autre extrémité) remplace le centre du pavé (milieu de [OF]), qui reste au niveau 2 */
   /* 06.12 (lecteur critique ch. 3 de 11e, n° 1) : l'indice général de vol (formule du volume) égarait sur une aire totale, un patron
      ou une conversion : indices par forme (HINT_VAR, engine.js), ici pour ne pas alourdir le premier chargement des autres classes.
      08.12 (/entretien, chapitres à la demande) : JAMAIS ACTIF jusqu'ici : HINT_VAR est déclaré par engine.js, exécuté APRÈS ce
@@ -2992,12 +3098,12 @@ function screenEvacomResult() {
   const is11 = (p) => !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11);
   (globalThis.HINT_VAR_X = globalThis.HINT_VAR_X || {}).vol = HINT_VOL11.map(([r, h]) => [r, h, is11]);
   const T11 = {
-    vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
-    volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] /* 06.12 : ×k direct de boule, cube, pyramide retiré du niveau 3 */],
-    airepyr: [["Aire latérale (apothème donné)", ["face", "lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
-    volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["deux-cubes", "cone-tiers", "cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["pave-coin", "cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
-    volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["base-donnee", "pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
-    repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité", ["milieu-arete", "centre-face", "centre", "extremite"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
+    vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["prisme-base", "aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["cyl-fig", "canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
+    volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr-base", "pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] /* 06.12 : ×k direct de boule, cube, pyramide retiré du niveau 3 */],
+    airepyr: [["Aire latérale (apothème donné)", ["face", "face-fig", "lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot-lat", "tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
+    volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["pave-cube", "deux-cubes", "cone-tiers", "cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["pave-coin", "cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
+    volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["base-donnee", "pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe", "cone-cyl-egal"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
+    repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité", ["milieu-arete", "centre-face", "centre", "extremite"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face", "dist-centre"]]] };
   const C11L = {
     vol: ["Conversions, prisme, cylindre, perspective", "Contenances, cylindre par le diamètre, patron, aire totale", "Cylindre au centième, aires totales, bouteilles"],
     volcone: ["Cône, aire de la sphère, solides de révolution", "Pyramide (aussi par l'apothème), boule (aussi par le diamètre), agrandissement", "De l'aire au volume, cône au centième, ×k³"],
