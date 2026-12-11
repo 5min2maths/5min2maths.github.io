@@ -2675,7 +2675,7 @@ const RICHU = (() => {
   const entEntre = () => { const lo = -r6(R.int(1, 6) + R.int(1, 9) / 10), d = pk([3, 4, 5, 7]), n = R.int(2 * d + 1, 7 * d); if (n % d === 0) return null;
     const a = Math.ceil(lo), b = Math.floor(n / d), v = b - a + 1;
     return V("entiers-entre", "Combien d'entiers relatifs " + M("x") + " vérifient " + M(D(lo) + " < x < " + F(n, d)) + " ?", v,
-      M(F(n, d) + " = " + D(Math.round(n / d * 100) / 100)) + (Number.isInteger(r6(n / d * 100)) ? "" : "\\ldots") + " : entiers de " + M(a) + " à " + M(b) + ", soit " + M(b + " - (" + a + ") + 1 = " + v) + " entiers (0 compris).",
+      M(F(n, d) + " = " + D(Math.round(n / d * 100) / 100) + (Number.isInteger(r6(n / d * 100)) ? "" : "\\ldots")) + " : entiers de " + M(a) + " à " + M(b) + ", soit " + M(b + " - (" + a + ") + 1 = " + v) + " entiers (0 compris).",
       [GS("Plus petit entier plus grand que " + M(D(lo)) + " ?", a, M(a) + "."), GS("Plus grand entier plus petit que " + M(F(n, d)) + " ?", b, M(b) + "."), GS("Combien d'entiers de " + a + " à " + b + " ?", v, M(b + " - (" + a + ") + 1 = " + v) + ".")],
       [TR(v - 1, "N'oublie pas 0 : c'est un entier relatif."), TR(b - a, "De " + a + " à " + b + ", il y a " + v + " entiers (on compte les deux bouts)."), TR(b + 1, "Les entiers négatifs comptent aussi (dans ℤ).")]); };
   tech("ensco", 1, "entiers-entre");

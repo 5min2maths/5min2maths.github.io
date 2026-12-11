@@ -74,3 +74,7 @@ Les formes neuves coûtent environ 11 Ko gzip au total (≈ 0,4–0,8 Ko chacune
   variete_niveaux, robustesse, corrige_valeur#jeu=co, enonces, riche910, revues_eleves, defis9.
 - Planche : `controle/difficulte_n3c_11-12/` (index.html 9e : avant / après + un tirage par forme neuve, boutons OK / À
   revoir, clé `pepite-difficulte-…-n3c-11-12` ; 1c.html sysgraph), copiée dans Dropbox.
+- Suite complète (une fois, 124 pages, après le commit a62d94a) : 2 échecs, corrigés au commit suivant :
+  corrige_valeur#jeu=rouge (entiers-entre : `\ldots` hors formule) ; plusdefi (9e : les graines 2–6 de l'élève simulé
+  finissent toutes au plancher depuis les N1 mâchés ; graines 7–9 ajoutées aux candidats, même effet mesuré : plan 2,34 →
+  3,24, graine 8). Pages relancées après correction (corrige_valeur rouge et co, plusdefi, suisse, poids, enonces) : vertes.
