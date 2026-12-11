@@ -13,7 +13,7 @@
  },
  "progression_iphone": "à faire : navigator.storage.persist(), invitation à installer / code de sauvegarde dès la 2e séance (ROADMAP, file de consolidation 1)",
  "recalcul_reponses": "à faire : recalcul indépendant des réponses sur des centaines de tirages (ROADMAP, file de consolidation 2)",
- "infomaniak": "à faire : réserver pepiteaucarre.ch (principale) + pepite2.ch (redirection, ² → 2) chez Infomaniak (enseignant, recommandé le 10.12) ; app + script stats/commentaires chez Infomaniak, deux dépôts, tests de bout en bout ; avant ≈ 18.12",
+ "infomaniak": "à faire : réserver pepiteaucarre.ch (principale) + pepite2.ch (redirection, ² → 2) chez Infomaniak (enseignant, recommandé le 10.12) ; app + script stats/commentaires chez Infomaniak, deux dépôts, tests de bout en bout ; avant ≈ 18.12 ; + anti-abus (limite d'envois par appareil et par jour, filtre des commentaires), 11.12",
  "figures": {
   "_": "MUST 8 (11.12) : figures sur tout le programme de chaque classe — chaque notion où une figure aide (géométrie, mesures, espace, fonctions, problèmes) en a une, à tous les niveaux où elle sert ; planche validée par l'enseignant — géométrie : figure aux N1–N2 seulement ; au N3, pas de figure (croquis de l'élève, enseignant 11.12)",
   "mesure": "tools/figures_couv.py <classe> → suivi/figures/<classe>.md (11.12)",
@@ -25,7 +25,7 @@
   "trous_connus": "3e Collège géométrie dans l'espace (1 figure sur 9 notions), 3e France (fr_3e.js : 0) ; galerie sans sections 3e–4e Collège"
  },
  "autres": {
-  "_": "MUST 9–21 (enseignant, 11.12 : « ajouter tes points au MUST ») — contenu exigé en entier sur 11C05 (calcul littéral, chapitre de janvier) et 11C06 ; ailleurs (11e, 9e–10e, 1re Collège) à viser",
+  "_": "MUST 9–23 (enseignant, 11.12 : « ajouter tes points au MUST ») — contenu exigé en entier sur 11C05 (calcul littéral, chapitre de janvier) et 11C06 ; ailleurs (11e, 9e–10e, 1re Collège) à viser",
   "9. Leçons justes, au niveau, progressives": "à vérifier : 11C05 d'abord (vocabulaire du plan d'études, exemples justes, rien d'affiché que le défi n'a pas présenté)",
   "10. Pas à pas et indices qui aboutissent": "en partie mesuré : robot (le guide aboutit à la réponse) ; à vérifier forme par forme sur 11C05",
   "11. Énoncés vraisemblables, jamais triviaux": "audit par tirages existant ; objectif zéro alerte 9e–11e, 11C05 d'abord",
@@ -38,6 +38,8 @@
   "18. Trois premières séances encourageantes": "à faire : test (élèves simulés faible / moyen / fort, 11e en janvier, 11C05) ; pas de N3 en premier ; moteur non touché sans l'enseignant",
   "19. Chemin de rattrapage juste": "à vérifier : prérequis déclarés de 11C05 → notions de 10e, questions de rappel réelles",
   "20. Codes de question figés au 11.01": "à faire : une forme ne change plus de niveau sans nouveau code (carnet « À polir », liens #q-) ; test de stabilité des codes",
-  "21. Données de janvier complètes": "à vérifier après Infomaniak : chaque question envoie niveau, temps, issue (calibrage de janvier)"
+  "21. Données de janvier complètes": "à vérifier après Infomaniak : chaque question envoie niveau, temps, issue (calibrage de janvier)",
+  "22. Les mises à jour arrivent chez les élèves": "à faire : test qu'une publication atteint un appareil déjà installé dans la journée (service worker, iPhone compris)",
+  "23. Aucun contenu recopié": "à faire : audit automatique des reprises textuelles (EVACOM, MER, évaluations de collègues, Maurizio, sites français) + relecture des cas"
  }
 }
