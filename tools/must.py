@@ -23,7 +23,7 @@ import json, re, subprocess, sys, time, datetime
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent
-MUST = [("11", "CH11", "11e"), ("10", "CH10", "10e"), ("9", "CH9", "9e")]
+MUST = [("11", "CH11", "11e"), ("10", "CH10", "10e"), ("9", "CH9", "9e"), ("1C", "CH12", "1re Collège"), ("2C", "CH13", "2e Collège")]  # 11.12 : 1re–2e Collège dans le périmètre (anciens élèves)
 FR = [("FR10", "FR10", "2nde"), ("FR9", "FR9", "3e"), ("FR11", "FR11", "1re"), ("FR12", "FR12", "Tle")]
 
 
