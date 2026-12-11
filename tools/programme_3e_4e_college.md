@@ -214,7 +214,7 @@ Niveau MA1 / MA2 relu (programme 2021, oraux Sismondi) : asymptotes obliques = M
   d'un cube (triangle BDE, rectangle diagonal, hexagone régulier), section parallèle d'une pyramide, tronc de cône. Les
   propriétés de perspective et la nature des sections, jusqu'ici classées « hors saisie », sont devenues calculables
   (dimensions et aires). Programme 2021 : « notions de géométrie dans l'espace » = sujet à choix de MA1 ; gardée N (visible
-  aussi en MA2, comme `appllin` et `bases`) : **à trancher**.
+  aussi en MA2, comme `appllin` et `bases`) : **à trancher**. **Tranché le 11.12 (enseignant) : gardée en 4e, N1 à remonter au niveau de la 4e** (le N1 diagonale de pavé / volume de pyramide est du niveau cycle).
 - 4e MA2 (niv R) : `densite` (4.PS.03e) et `approxnorm` (4.PS.04d), chapitre M4C04. Approximation normale : valeurs de Φ
   données dans l'énoncé (style table), σ ∈ {2,5 ; 5 ; 10} pour des z à deux décimales ; la calculatrice TI-30X Plus donne
   les mêmes valeurs.
