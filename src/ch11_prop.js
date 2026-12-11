@@ -297,7 +297,7 @@
     return Qv("Un car parcourt " + Q(d, "km") + " en 1 h " + mn + " min. " + w + " écrit : « 1 h " + mn + " min " + M("= 1{,}" + mn + u("h")) + ", donc " + M("v = " + N(d) + " : 1{,}" + mn + " \\approx " + N(+wrong.toFixed(1))) + " km/h ». Trouve l'erreur, puis donne la bonne vitesse (en km/h).", v,
       "Erreur : " + mn + " min ne font pas 0," + mn + " h. " + M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60)) + u("h")) + " et " + M("v = " + N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.",
       { ctx: "erreur", guide: [GSd("Écris 1 h " + mn + " min en heures décimales.", 1 + mn / 60, M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60))) + " h."), GS("Bonne vitesse ?", v, M(N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.")],
-        traps: [TRAP(wrong, "C'est le résultat de " + w + " : une heure vaut 60 min, pas 100.")] }); });
+        traps: [TRAP(wrong, "C'est le résultat de " + w + " : il a compté 100 minutes dans une heure ; reprends la conversion." /* 11.12 : sans « 60 », qui peut être la réponse */)] }); });
   GQ[2].push(() => { const m = pickBy(MET.slice(0, 5)), V = R.int(12, 40), mass = r6(m[1] * V), w = who();
     return Qv("Un bloc " + m[0] + " de " + Q(V, "cm^3") + " pèse " + Q(mass, "g") + ". " + w + " calcule sa masse volumique : « " + M("\\rho = " + V + " : " + N(mass) + " \\approx " + N(+(V / mass).toFixed(3))) + " g/cm³ ». Trouve l'erreur, puis donne la bonne masse volumique.", m[1],
       "Erreur : " + w + " a divisé le volume par la masse. " + M("\\rho = \\frac{m}{V} = " + N(mass) + " : " + V + " = " + N(m[1])) + " g/cm³.",

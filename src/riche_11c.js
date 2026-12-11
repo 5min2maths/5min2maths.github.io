@@ -1239,7 +1239,7 @@ function screenEvacomResult() {
     const y = a * r + b; if (a < 0 || Math.abs(y) < 2) return null;
     return Qv("Soit " + M("f(x) = " + cx(a) + "\\sqrt{x}" + sg(b)) + ". Quel nombre " + M("x") + " a pour image " + M(y) + " ?", r * r,
       M(cx(a) + "\\sqrt{x}" + sg(b) + " = " + y) + ", " + M(cx(a) + "\\sqrt{x} = " + a * r) + ", " + M("\\sqrt{x} = " + r) + ", donc " + M("x = " + r + "^2 = " + r * r) + ".",
-      { ctx: "image-racine", guide: [GS("Isole la racine : " + M("\\sqrt{x}") + " = ?", r, M(r) + "."), GS("Quel nombre a pour racine carrée " + M(r) + " ? " + M("x") + " = ?", r * r, M(r + "^2 = " + r * r) + ".")], traps: [TR(r, "Ça, c'est √x ; x = " + r + "² = " + r * r + "."), TR(2 * r, "Le nombre dont la racine vaut " + r + " est " + r + "², pas 2 · " + r + ".")] }); };
+      { ctx: "image-racine", guide: [GS("Isole la racine : " + M("\\sqrt{x}") + " = ?", r, M(r) + "."), GS("Quel nombre a pour racine carrée " + M(r) + " ? " + M("x") + " = ?", r * r, M(r + "^2 = " + r * r) + ".")], traps: [TR(r, "Ça, c'est √x ; pour trouver x, élève ce nombre au carré.") /* 11.12 : le piège ne donne plus la réponse */, TR(2 * r, "Le nombre dont la racine vaut " + r + " est " + r + "², pas 2 · " + r + ".")] }); };
   const antecedentFrac = () => { const [p, q] = pk([[3, 4], [2, 3], [-3, 4], [5, 2], [-2, 5], [4, 3]]), a = p / q, b = nz2(-6, 6), x = pk([2, 3, 5, 6, -1, -2, 7]), y = a * x + b;
     if (Number.isInteger(r6(y)) && R.rand() < 0.6 || Number.isInteger(r6(x * p / q)) || Math.abs(y) < 1e-9) return null;
     return Qv("Soit " + M("f(x) = " + lin(a, b)) + ". Complète le tableau : quel nombre " + M("x") + " a pour image " + M(fT(y)) + " ?", x,

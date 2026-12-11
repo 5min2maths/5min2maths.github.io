@@ -113,7 +113,8 @@ for (const [id, [g, chap, niv]] of Object.entries(CHP)) {
     if (!Q.every((x, i) => Math.abs(x - val[i]) < 1e-9)) fail(q.code + " extremite : " + val + " au lieu de " + Q);
     if ((q.traps || []).some((t) => t.spec && t.spec.values.every((x, i) => Math.abs(x - val[i]) < 1e-9))) fail(q.code + " extremite : un piège égale la réponse");
     if ((q.traps || []).length < 3) fail(q.code + " extremite : " + (q.traps || []).length + " pièges");
-    if (!q.fig || !/>K</.test(q.fig)) fail(q.code + " extremite : K absent de la figure");
+    /* 11.12 (enseignant, grille de difficulté : N3 sans figure, croquis à faire) : plus de figure au niveau 3 ; K défini dans l'énoncé */
+    if (q.fig) fail(q.code + " extremite : figure au niveau 3"); else if (!/K/.test(String(q.q))) fail(q.code + " extremite : K absent de l'énoncé");
     if (val.some((x) => x === 0)) fail(q.code + " extremite : coordonnée nulle " + val);
     if (!q.guide || q.guide.length < 3) fail(q.code + " extremite : pas à pas incomplet"); }
   if (!f3.has("extremite") || f3.has("centre") || ne < 20) fail("repere3d niveau 3 : " + [...f3] + " (extremite " + ne + ")"); }
