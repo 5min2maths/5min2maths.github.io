@@ -579,7 +579,7 @@ function startPlacement() {
     /* 26.11 (revue p4, n° 3 : 9e très faible, positionnement 7:19 puis séance 6:46 le premier jour) : 3 questions ratées ou
        « Je ne sais pas » suffisent à situer l'élève, le positionnement s'arrête là. */
     if (i >= plan.length || (state.placement.miss || 0) >= 3) { state.placeMiss = state.placement.miss || 0; state.placed = true; state.placedOn = day(); /* 26.11 soir : série d'automatismes courte ce jour-là (Engine.autoN) */ const pr = state.placement.n ? { n: state.placement.n, ok: state.placement.ok || 0, dk: state.placement.dk || 0 } : null; delete state.placement; Engine.snapPlaced(state); /* revue p5, n° 12 */ save(); return screenPlacementDone(pr); }
-    const id = plan[i], q = Engine.make(state, id, Engine.placementLevel(state, i)); /* 27.11 (n° 29) : 1re question au niveau 1 */
+    const id = plan[i], q = Engine.placementMake(state, id, i); /* 27.11 (n° 29) : 1re question au niveau 1 ; 11.12 : deux au N1, questions courtes */
     renderQuestion(q, {
       eyebrow: "Étape 2 sur 2 · question " + (i + 1) + " sur " + plan.length + (plan.length - i > 1 ? " · encore " + (plan.length - i - 1) + " après celle-ci · environ " + (plan.length - i) + " min" /* 26.11 : une minute par question (mesuré : 4 à 5 min pour 5) */ : " · la dernière !") + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / plan.length) * 100)}%"></i></span>`, single: true, track: "positionnement",
       /* 26.11 (revue p4, n° 5) : les ratés du positionnement ne vont plus au carnet (l'écran de fin dit « ces questions

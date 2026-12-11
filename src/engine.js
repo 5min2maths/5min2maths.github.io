@@ -96,9 +96,11 @@ const ADAPT = { win: 16, min: 8, low: 0.55, aim: 0.7, high: 0.85, down: 20, up: 
 const PREV_PEN = 2;
 const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "🏔 Défi", rev: "🧠 Révision", rem: "🧱 Une base à consolider" };
 // Remédiation (13.11) : notions de base à reprendre quand une notion échoue deux fois de suite.
+/* 11.12 (MUST 19, chemin de rattrapage de 11C05) : litelab ← tradexpr ; parenth ← rel, reduire ; factor ← + idrem, arith (mise en
+   évidence = plus grand facteur commun) ; idrem ← + monomes ((3a)²) ; demoalg ← + litelab (tradalg est une notion de 1re Collège). */
 const PREREQ = { eq1: ["rel", "valnum"], eq2: ["factor", "eq1"], eq2disc: ["eq2fact", "rel"], eq2fact: ["factor"], fracadd: ["fracsimp", "arith"], fracmul: ["fracsimp"],
-  fracops: ["fracadd", "fracmul", "rel"], pyth: ["carres", "rac"], pythfig: ["pyth"], pythrec: ["pyth"], thales: ["prop"], affine: ["valnum", "rel"], factor: ["distrib"],
-  idrem: ["distrib"], sys2: ["eq1"], trigo: ["prop"], pct: ["prop"], pctvar: ["pct"], ineq: ["eq1"], domaine: ["eq1"], f2: ["eq2"], probeq: ["eq1"], eqfrac: ["fracadd", "eq1"],
+  fracops: ["fracadd", "fracmul", "rel"], pyth: ["carres", "rac"], pythfig: ["pyth"], pythrec: ["pyth"], thales: ["prop"], affine: ["valnum", "rel"], factor: ["distrib", "idrem", "arith"],
+  idrem: ["distrib", "monomes"], sys2: ["eq1"], trigo: ["prop"], pct: ["prop"], pctvar: ["pct"], ineq: ["eq1"], domaine: ["eq1"], f2: ["eq2"], probeq: ["eq1"], eqfrac: ["fracadd", "eq1"],
   reduire: ["rel"], distrib: ["rel"], sci: ["puiss"], scicalc: ["sci"], monomes: ["puiss"], racenc: ["rac"], valnum: ["prio", "rel"], rel: ["prio"], fracsimp: ["arith"],
   sysineq: ["ineq"], ineqfrac: ["ineq"], eqirr: ["eq2disc"], absval: ["eq1"], trinfact: ["eq2disc"], vol: ["aire2"], echelle: ["prop"],
   // 23.11 : dérivation (3e Collège, src/ch3c_ana.js)
@@ -126,14 +128,14 @@ const PREREQ = { eq1: ["rel", "valnum"], eq2: ["factor", "eq1"], eq2disc: ["eq2f
   cplxalg: ["eq2disc"], cplxtrig: ["cplxalg", "trigexact"], cplxeq: ["cplxtrig", "eq2disc"], suitegeom: ["expo", "log"], serie: ["suitegeom", "limitinf"],
   intparties: ["integrale", "derivprodquot"], intsubst: ["integrale", "derivcomp"], etudelnexp: ["lnexp", "variations"], eqdiff: ["croissance", "primitives"],
   // 24.11 (agent niv1c) : 1re Collège, chapitre Argumenter (src/ch1c_arg.js) ; divcrit et tradexpr deviennent des prérequis
-  tradalg: ["tradexpr", "valnum"], contrex: ["divcrit", "premiers"], demoalg: ["tradalg", "distrib"], implication: ["contrex", "divcrit"], ratden: ["rac", "idrem"], racprop: ["rac"], fracper: ["fracops"],
+  tradalg: ["tradexpr", "valnum"], contrex: ["divcrit", "premiers"], demoalg: ["tradalg", "litelab", "distrib"], implication: ["contrex", "divcrit"], ratden: ["rac", "idrem"], racprop: ["rac"], fracper: ["fracops"],
   // 24.11 : MP 3e (src/ch_mp3.js) et MP 4e (src/ch_mp4.js)
   eqabs: ["eq1"], eqbic: ["eq2disc"], eqirrmp: ["eq2disc"], eqratmp: ["fracrat", "eq2disc"], puisrat: ["puiss", "rac"], logdef: ["puiss"], logprop: ["logdef"],
   eqexp: ["logdef"], eqlog: ["logprop"], croissexp: ["eqexp"], volmp: ["pyth"], similmp: ["volmp"],
   coordmp: ["pyth"], vectmp: ["coordmp"], scalmp: ["vectmp"], droiteparam: ["vectmp"], ineqmp: ["eq1", "eq2disc"], fctmp: ["fimg"], polymp: ["factor", "eq2disc"],
   sinusmp: ["trigfn"], explogfn: ["eqexp", "logdef"],
   // 24.11 (chantier G, agent greste) : MP 4e (projection, position de droites, fonctions rationnelles) ; 4e Collège (algèbre linéaire, loi normale)
-  projmp: ["scalmp"], pvectmp: ["scalmp"], posdroites: ["droiteparam"], fratmp: ["fracrat", "ineqmp"], matrices: ["sys2"], translin: ["matrices"], appllin: ["translin"], normale: ["varalea", "statdesc"], statdesc: ["varalea"], stats: ["diagr"], quartiles: ["diagr"] };
+  projmp: ["scalmp"], pvectmp: ["scalmp"], posdroites: ["droiteparam"], fratmp: ["fracrat", "ineqmp"], matrices: ["sys2"], translin: ["matrices"], appllin: ["translin"], normale: ["varalea", "statdesc"], statdesc: ["varalea"], stats: ["diagr"], quartiles: ["diagr"], litelab: ["tradexpr"], parenth: ["rel", "reduire"]};
 // 24.11 (audit de niveau 1re Collège, tools/niveau_1c.md) : notions du CO dont le niveau 1 est trop facile au Collège (voir make).
 const UPC = ["demoalg", /* 29.11 (enseignant : « en 1re c'est une reprise mais avec un niveau de questions plus fort ») */ "droitesinter", /* 25.11 : N1 donnait la réponse dans l énoncé en 2e Collège */ "arith", "rel", "fracops", "puiss", "sci", "racprop", "tabval", "eq1", "eqfrac", "formule", "probeq", "affine", "ineq", "sysprob",
   "reduire", "monomes", "parenth", "distrib", "idrem", "factor", "eq2", "simil", "thales", "pyth", "pythfig", "pythrec", "geocomb", "angles", "angtri", "cercthales"];
@@ -1279,10 +1281,10 @@ const Engine = {
   },
 
   // Difficulté : visée ≈ 70 % de réussite (question ≈ 150 points sous le Mathélo), corrigée par la maîtrise de la notion.
-  difficulty(state, id, brut) {
+  difficulty(state, id, brut, viaPd) {
     /* 06.12 « Plus de défi » : la même recherche, cible relevée (tadj prêté le temps de l'appel, que la recherche est seule à lire ici) */
     const pd = brut ? 0 : plusDefiElo(state);
-    if (pd) { const t = state.tadj; state.tadj = (t || 0) + pd; try { return this.difficulty(state, id, true); } finally { if (t === undefined) delete state.tadj; else state.tadj = t; } }
+    if (pd) { const t = state.tadj; state.tadj = (t || 0) + pd; try { return this.difficulty(state, id, true, true); } finally { if (t === undefined) delete state.tadj; else state.tadj = t; } }
     const cap = difficultyCap(state.profile), m = state.notions[id].m;
     let best = 1, bestGap = Infinity;
     for (let d = 1; d <= cap; d++) {
@@ -1291,6 +1293,10 @@ const Engine = {
     }
     if (m < 0.3) best = Math.max(1, best - 1);
     if (m > 0.8) best = Math.min(cap, best + 1);
+    /* 11.12 (enseignant, MUST 18 ; simulation 11e : 1re séance = révisions de 9e–10e au niveau 3, quatre de suite pour l'élève
+       moyen) : tant que le Mathélo est provisoire (moins de 20 réponses, soit les ~3 premières séances), niveau 2 au plus et
+       pas de problème de niveau 4. Avec « Plus de défi » (choix explicite de l'élève, viaPd) : un cran de plus, niveau 3 au plus. */
+    if (state.elo && state.elo.n < 20) return Math.min(best, viaPd ? 3 : 2); /* « Plus de défi » : un cran de plus */
     // Niveau 4 (problème) : notion solide, Mathélo suffisant, environ une fois sur trois.
     if (hasProb(id) && m >= 0.7 && state.elo.r >= itemRating(state.profile, id, 4) - 250 && Math.random() < 0.35) return 4;
     return best;
@@ -1616,7 +1622,17 @@ const Engine = {
 
   /* 27.11 (décision de l'enseignant, n° 29 ; tools/archive/eleves_faibles_26-11.md, proposition 3) : niveau de la question i du
      positionnement. La première au niveau 1 (première impression), les suivantes au niveau 2 (positionnement discriminant). */
-  placementLevel(state, i) { return i === 0 ? 1 : Math.min(2, difficultyCap(state.profile)); },
+  /* 11.12 (enseignant, MUST 18 : premières séances encourageantes) : les DEUX premières au niveau 1, puis niveau 2. */
+  placementLevel(state, i) { return i <= 1 ? 1 : Math.min(2, difficultyCap(state.profile)); },
+  /* 11.12 (MUST 18 ; simulation 11e : « repere3d » niveau 2 = pyramide sur un pavé dans un repère de l'espace, en 4e question
+     d'un tout premier contact) : question de positionnement COURTE — jusqu'à 5 tirages, le premier de 35 mots au plus sans
+     parties, sinon le plus court. */
+  placementMake(state, id, i) {
+    const d = this.placementLevel(state, i), len = (q) => String(q.q || "").replace(/\\\(.*?\\\)/g, " f ").replace(/<[^>]*>/g, " ").split(/\s+/).filter(Boolean).length + 40 * ((q.parts || []).length);
+    let best = null, bl = Infinity;
+    for (let k = 0; k < 5; k++) { const q = this.make(state, id, d); if (!q) continue; const l = len(q); if (l < bl) { best = q; bl = l; } if (l <= 35) break; }
+    return best;
+  },
   // Résultat d'une question de positionnement : true, false ou null (« je ne sais pas »).
   placementResult(state, id, ok, d = 2, q) {
     this.updateElo(state, id, d, ok === true ? 1 : 0);
@@ -1739,6 +1755,9 @@ const Engine = {
       if (f === "defi" && this.struggling(state)) continue;
       /* 26.11 (revue p6, n° 15 : positionnement 6:52 puis défi de niveau 4 en 3 parties) : pas de défi le jour du positionnement */
       if (f === "defi" && state.placedOn === today) continue;
+      /* 11.12 (enseignant, MUST 18 ; simulation 11e : séance « défi seul » au jour 2–3, élève faible compris) : pas de défi du
+         jour pendant la première semaine après le positionnement, ni pour un élève sous le plancher. */
+      if (f === "defi" && ((state.placedOn && addDays(state.placedOn, 7) > today) || this.underFloor(state))) continue; /* 11.12 : sans date de positionnement (progression restaurée par code, état ancien) = semaine passée, sinon plus jamais de défi */
       sc += Math.random() * 0.4;
       if (!best || sc > best.sc) best = { f, sc };
     }
