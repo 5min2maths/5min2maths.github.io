@@ -15,7 +15,14 @@ Chaque niveau se lit **dans la classe où la notion est au programme** (une noti
 | **3** | plusieurs étapes, problème inverse, transfert ; niveau d'une vraie évaluation | il faut comprendre un énoncé | papier-crayon quasiment obligatoire |
 | **4 (défi)** | inchangé : problème riche, au-delà d'une question d'évaluation ordinaire | | papier-crayon |
 
-Les trois axes du tableau sont **obligatoires**. Les critères suivants (validés le 10.12) servent d'**indicateurs**, pour
+**Niveau 1 précisé par l'enseignant (11.12, planche 11e, volcone « revol-diametre ») :** « le niveau 1 doit vraiment être :
+voilà les données complètement mâchées, applique simplement ». Donc au N1 : les données sont **directement celles de la
+formule** (le rayon, pas le diamètre ; les mêmes unités ; la hauteur, pas la génératrice), **aucune notion à interpréter**
+(pas de « solide de révolution » à se représenter, pas de figure à décoder), une seule application de la règle.
+Tout ce qui demande de passer du diamètre au rayon, de convertir, de se représenter la situation ou de choisir la formule
+va au **N2** au minimum. Cette règle est **obligatoire** (4e axe) et explique une bonne part des N1 jugés trop lourds.
+
+Les trois axes du tableau, plus la règle du N1 ci-dessus, sont **obligatoires**. Les critères suivants (validés le 10.12) servent d'**indicateurs**, pour
 départager un cas douteux, sans obligation :
 
 | Indicateur | Niveau 1 | Niveau 3 |
@@ -25,8 +32,12 @@ départager un cas douteux, sans obligation :
 | Changement de registre | aucun | texte → expression, graphique ou figure → calcul |
 | Pièges | aucun piège classique | un piège de signe, d'unité ou de priorité est normal |
 
+**Durée du N3 (enseignant, 11.12)** : un N3 peut être un vrai problème de plus de 5 min — « le concept c'est de faire des
+maths, pas 5 minutes vite faits par jour pour s'illusionner qu'on en fait » ; ne jamais raccourcir ni déclasser un N3 pour sa
+durée.
+
 **Contrôle sur les données réelles (janvier 2027)** : temps cible ≈ moins de 30 s au niveau 1, ≈ 1 min au niveau 2,
-2 à 4 min au niveau 3 ; comparé aux temps médians et aux taux de réussite des élèves.
+pas de plafond au niveau 3 ; comparé aux temps médians et aux taux de réussite des élèves.
 
 ## Application
 1. Sonde automatique (à partir de `tests/_diff_sonde.html`, 10.12) : pour chaque notion × niveau, tirages réels →
