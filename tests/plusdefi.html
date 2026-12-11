@@ -122,8 +122,8 @@ window.ensurePacks = () => Promise.resolve();
     /* seuil +10 : élève fort déjà près du plafond de niveaux de son année, l'option n'a que peu de marge (mesuré le 10.12 :
        +32 avant les notions 11FA2, +15 après ; plan du jour d'un élève moyen : +60 à +120) */
     /* 11.12 (/contenu, grille « N1 mâché » de 11e : niveaux 1 plus faciles, items recalibrés) : écart mesuré +9 ; seuil +5
-       (l'option doit toujours servir plus difficile ; à revoir avec /entretien si l'écart continue de baisser) */
-    if (fd.rat < f0.rat + 5) fails.push("fort : questions pas plus difficiles avec l'option (Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat) + ")");
+       (l'option doit toujours servir plus difficile ; à revoir avec /entretien si l'écart continue de baisser) — 11.12 (session principale) : l'écart +9 venait d'un bug (pas de défi du jour sans date de positionnement, corrigé) ; seuil remis à +10 */
+    if (fd.rat < f0.rat + 10) fails.push("fort : questions pas plus difficiles avec l'option (Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat) + ")");
     log.push("fort : Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat));
   } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") : "ok plus de défi") + " (" + Math.round((_D.now() - t0) / 1000) + " s)\n" + log.join("\n");
