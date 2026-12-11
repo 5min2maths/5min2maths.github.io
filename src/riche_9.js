@@ -2005,6 +2005,82 @@ const RICHU = (() => {
   set("divcrit", 3, [rt(div36), rt(etoiles), old("divcrit", 3, ["compte-intervalle-18", "compte-intervalle-6", "compte-intervalle-15"]), old("divcrit", 3, ["combien-chiffres-9", "combien-chiffres-3"]), old("divcrit", 2, ["compte-4", "compte-25"])]);
   more("divcrit", 2, old("divcrit", 3, ["chiffre-12"])); tech("divcrit", 1, "deux-chiffres"); tech("divcrit", 2, "chiffre-36");
   set("arith", 3, [B("arith", 3, /bus/, "bus"), B("arith", 3, /sachets/, "sachets"), B("arith", 3, /paver/, "pavage"), bouquets, facteurs(true), pgPpProd, morceaux, restes]);
+  // --- proportionnalité, fractions : prop, proptab, change, fractout, fracsimp ---
+  const PRD = [["Du fromage se vend au poids", "kg", "fromage"], ["Du tissu se vend au mètre", "m", "tissu"], ["De l'essence se vend au litre", "L", "essence"], ["Du raisin se vend au poids", "kg", "raisin"]];
+  const prixDec = () => { const [t, u, o] = pk(PRD), pu = pk([2.4, 3.6, 4.8, 6.2, 12.4, 18.6, 1.84, 2.16, 24.8]), q1 = r6(R.int(3, 9) / 2 + pk([0, 0.2, 0.3])), q2 = r6(R.int(3, 11) / 2), p1 = r6(pu * q1), v = r6(pu * q2);
+    if (q1 === q2 || Math.round(p1 * 100) !== r6(p1 * 100) || Math.round(v * 100) !== r6(v * 100) || Number.isInteger(q1)) return null;
+    return V("prix-decimal", t + " : " + M(D(q1) + "\\ \\text{" + u + "}") + " de " + o + " coûtent " + M(D(p1)) + " CHF. Combien coûtent " + M(D(q2) + "\\ \\text{" + u + "}") + " (en CHF) ?", v,
+      "Prix d'un " + u + " : " + M(D(p1) + " : " + D(q1) + " = " + D(pu)) + " CHF ; pour " + D(q2).replace("{,}", ",") + " " + u + " : " + M(D(q2) + " \\cdot " + D(pu) + " = " + D(v)) + " CHF.",
+      [GS("Prix d'un " + u + " (CHF) ?", pu, M(D(p1) + " : " + D(q1) + " = " + D(pu)) + "."), GS("Prix de " + D(q2).replace("{,}", ",") + " " + u + " (CHF) ?", v, M(D(q2) + " \\cdot " + D(pu) + " = " + D(v)) + ".")],
+      [TR(r6(p1 + (q2 - q1)), "On ne peut pas ajouter les quantités aux prix : passe par le prix d'un " + u + "."), TR(r6(p1 * q2), "Multiplie le prix d'UN " + u + ", pas celui de " + D(q1).replace("{,}", ",") + " " + u + "."), TR(r6(q1 / p1 * q2), "Prix d'un " + u + " = prix : quantité.")]); };
+  const recMax = () => { const n = pk([4, 6, 8]), f = pk([50, 60, 75, 80, 90, 120]), c1 = R.int(7, 18), c2 = 2 * R.int(4, 9); if (c1 === c2) return null; const a = f * n, b = n / 2, F0 = f * c1, E = c2 / 2, v = Math.min(c1, c2);
+    return V("recette-max", "Une recette pour " + M(n) + " personnes demande " + M(a) + " g de farine et " + M(b) + " œufs. Il reste " + Mi(F0) + " g de farine et " + M(E) + " œufs. Pour combien de personnes au plus peut-on préparer la recette ?", v,
+      "Farine : " + M(a + " : " + n + " = " + f) + " g par personne, " + M(F0 + " : " + f + " = " + c1) + " personnes. Œufs : un œuf pour 2 personnes, " + M(E + " \\cdot 2 = " + c2) + " personnes. Le plus petit l'emporte : " + M(v) + ".",
+      [GS("Farine par personne (g) ?", f, M(a + " : " + n + " = " + f) + " g."), GS("Personnes avec la farine ?", c1, M(F0 + " : " + f + " = " + c1) + "."), GS("Personnes avec les œufs ?", c2, "Un œuf pour 2 personnes : " + M(c2) + "."), GS("Au plus ?", v, "Le plus petit des deux : " + M(v) + ".")],
+      [TR(Math.max(c1, c2), "Il faut assez de farine ET assez d'œufs : c'est le plus petit nombre qui compte."), TR(c1 + c2, "On ne fait pas la somme : chaque ingrédient limite le nombre de personnes.")]); };
+  const autonomie = () => { const c = pk([4.8, 5.6, 6.4, 7.2, 4.5, 5.5, 6.5, 7.5]), R0 = pk([36, 40, 45, 48, 52, 54, 60]), v = r6((R0 / c) * 100); if (!Number.isInteger(v)) return null;
+    return V("autonomie", "Une voiture consomme " + M(D(c)) + " L d'essence pour " + M(100) + " km. Son réservoir plein contient " + M(R0) + " L. Combien de kilomètres peut-elle parcourir avec un plein ?", v,
+      M(R0 + " : " + D(c) + " = " + D(r6(R0 / c))) + " fois la consommation de 100 km : " + M(D(r6(R0 / c)) + " \\cdot 100 = " + v) + " km.",
+      [GS("Combien de fois " + D(c).replace("{,}", ",") + " L dans " + R0 + " L ?", r6(R0 / c), M(R0 + " : " + D(c) + " = " + D(r6(R0 / c))) + "."), GS("Distance (km) ?", v, M(v) + " km.")],
+      [TR(r6(R0 * c), "La consommation se divise : combien de fois " + D(c).replace("{,}", ",") + " L dans le réservoir ?"), TR(r6(R0 / c), "C'est le nombre de tranches de 100 km."), TR(r6((c / R0) * 100), "Divise le réservoir par la consommation, pas l'inverse.")]); };
+  set("prop", 3, [rt(prixDec), rt(recMax), rt(autonomie), B("prop", 3, /tissu/, "tissu"), propReco]);
+  more("prop", 2, B("prop", 3, /imprimante/, "imprimante")); tech("prop", 0, "prix-decimal"); tech("prop", 1, "recette-max", "autonomie");
+  const tabInv = () => { const k = pk([1.25, 1.5, 1.6, 2.5, 0.8, 1.2, 0.6, 2.4]), x1 = pk([5, 10, 15, 20, 25]), x2 = R.int(3, 14), x3 = r6(R.int(5, 40) / 2), y1 = r6(k * x1), y2 = r6(k * x2), y3 = r6(k * x3);
+    if (x3 === x1 || x3 === x2 || x1 === x2 || !Number.isInteger(r6(y3 * 100))) return null;
+    return V("tab-inverse", "Tableau de proportionnalité : " + M(x1 + " \\to " + D(y1) + " \\quad " + x2 + " \\to " + D(y2) + " \\quad ? \\to " + D(y3)) + ". Quel nombre de la première ligne correspond à " + M(D(y3)) + " ?", x3,
+      "Coefficient (1re ligne → 2e) : " + M(D(y1) + " : " + x1 + " = " + D(k)) + ". On remonte en divisant : " + M(D(y3) + " : " + D(k) + " = " + D(x3)) + ".",
+      [GS("Coefficient de la 1re à la 2e ligne ?", k, M(D(y1) + " : " + x1 + " = " + D(k)) + "."), GS("Nombre cherché ?", x3, M(D(y3) + " : " + D(k) + " = " + D(x3)) + ".")],
+      [TR(r6(y3 * k), "On remonte de la 2e ligne à la 1re : on DIVISE par le coefficient."), TR(r6(y3 - (y1 - x1)), "Dans un tableau de proportionnalité, on multiplie, on n'ajoute pas un écart.")]); };
+  const coefInv = () => { const k = pk([1.25, 2.5, 0.8, 0.4, 1.6, 0.625, 2, 4, 5]), x = R.int(3, 12), y = r6(k * x), v = r6(1 / k); if (!Number.isInteger(r6(v * 1000))) return null;
+    const [l1, l2] = pk([["la masse (kg)", "le prix (CHF)"], ["la durée (h)", "la distance (km)"], ["le volume (L)", "la masse (kg)"]]);
+    return V("coef-inverse", "Dans un tableau de proportionnalité, la 1re ligne donne " + l1 + ", la 2e " + l2 + " ; " + M(x) + " correspond à " + M(D(y)) + ". Par quel nombre faut-il multiplier un nombre de la 2e ligne pour obtenir celui de la 1re ?", v,
+      "De la 1re à la 2e ligne : " + M(D(y) + " : " + x + " = " + D(k)) + ". Dans l'autre sens : " + M(x + " : " + D(y) + " = " + D(v)) + " (vérification : " + M(D(y) + " \\cdot " + D(v) + " = " + x) + ").",
+      [GS("Coefficient de la 1re à la 2e ligne ?", k, M(D(y) + " : " + x + " = " + D(k)) + "."), GS("Coefficient de la 2e à la 1re ligne ?", v, M(x + " : " + D(y) + " = " + D(v)) + ".")],
+      [TR(k, "C'est le coefficient de la 1re ligne vers la 2e ; on demande l'autre sens."), TR(r6(-k), "Le coefficient inverse se trouve par une division, pas avec un signe.")]); };
+  set("proptab", 3, [B("proptab", 3, /Tableau de proportionnalité :/, "complete-somme"), recoCorr, rt(tabInv), rt(coefInv)]);
+  tech("proptab", 0, "coef-inverse"); tech("proptab", 1, "tab-inverse");
+  const retour = () => { const t1 = pk([0.96, 0.95, 0.94]), t2 = r6(t1 - pk([0.02, 0.03, 0.04])), C = pk([240, 288, 300, 360, 380, 480, 570]), e = r6(C / t1), d = R.int(10, 25) * 10; if (!Number.isInteger(r6(e * 10)) || d >= e - 20) return null; const r = r6(e - d), v = r6(r * t2); if (!Number.isInteger(r6(v * 100))) return null;
+    return V("retour", "Avant un voyage, Noé change " + M(C) + " CHF en euros au taux " + M("1\\ \\text{EUR} = " + D(t1) + "\\ \\text{CHF}") + ". Il dépense " + M(d) + " EUR. Au retour, il rechange ses euros au taux " + M("1\\ \\text{EUR} = " + D(t2) + "\\ \\text{CHF}") + ". Combien de francs récupère-t-il ?", v,
+      M(C + " : " + D(t1) + " = " + D(e)) + " EUR ; il en reste " + M(D(e) + " - " + d + " = " + D(r)) + " EUR ; " + M(D(r) + " \\cdot " + D(t2) + " = " + D(v)) + " CHF.",
+      [GS("Euros obtenus au départ ?", e, M(C + " : " + D(t1) + " = " + D(e)) + "."), GS("Euros qui restent ?", r, M(D(r)) + "."), GS("Francs récupérés ?", v, M(D(r) + " \\cdot " + D(t2) + " = " + D(v)) + ".")],
+      [TR(r6(r * t1), "Au retour, le taux n'est plus le même : " + D(t2).replace("{,}", ",") + "."), TR(r6(C * t1), "Des CHF aux EUR, on divise par le taux."), TR(r6(C - d * t2), "Convertis d'abord en euros, puis enlève les dépenses.")]); };
+  const tauxCh = () => { const t = pk([0.94, 0.95, 0.96, 0.92, 1.04, 1.05]), n = pk([150, 200, 250, 300, 350, 400]), k = pk([2, 3, 4, 5]), tot = r6(n * t + k);
+    return V("taux-cherche", "Pour obtenir " + M(n) + " EUR, Mia a payé " + M(D(tot)) + " CHF, dont " + M(k) + " CHF de frais. Quel était le taux de change (1 EUR = ? CHF) ?", t,
+      "Sans les frais : " + M(D(tot) + " - " + k + " = " + D(r6(n * t))) + " CHF pour " + n + " EUR ; " + M(D(r6(n * t)) + " : " + n + " = " + D(t)) + " CHF pour 1 EUR.",
+      [GS("Prix des euros sans les frais (CHF) ?", r6(n * t), M(D(tot) + " - " + k + " = " + D(r6(n * t))) + "."), GS("Taux (CHF pour 1 EUR) ?", t, M(D(r6(n * t)) + " : " + n + " = " + D(t)) + ".")],
+      [TR(r6(tot / n), "Enlève d'abord les frais : ils ne dépendent pas du montant."), TR(r6(n / (tot - k)), "Le taux donne les CHF pour 1 EUR : CHF : EUR.")]); };
+  set("change", 3, [rt(retour), rt(tauxCh), B("change", 3, /Un jeu coûte/, "jeu"), B("change", 3, /hôtel/, "hotel"), B("change", 3, /baskets/, "baskets"), chComm]);
+  tech("change", 1, "retour", "taux-cherche");
+  const resteReste = () => { const [a, b] = pk([[1, 3], [2, 5], [1, 4], [3, 8], [2, 3], [1, 5]]), [c, d] = pk([[1, 4], [1, 3], [2, 5], [1, 6], [3, 4]]), T = b * d * R.int(2, 6) * 5, x = (T / b) * a, r1 = T - x, y = (r1 / d) * c, v = r1 - y; if (!Number.isInteger(y)) return null; const w = pk([{ n: "Lina", Il: "Elle" }, { n: "Noé", Il: "Il" }, { n: "Inès", Il: "Elle" }, { n: "Yanis", Il: "Il" }]);
+    return V("reste-du-reste", w.n + " a " + M(T) + " CHF. " + w.Il + " dépense " + M(F(a, b)) + " de cette somme pour un vélo d'occasion, puis " + M(F(c, d)) + " de ce qui lui reste pour un casque. Combien lui reste-t-il (en CHF) ?", v,
+      "Vélo : " + M(F(a, b) + " \\text{ de } " + T + " = " + x) + " ; reste " + M(T + " - " + x + " = " + r1) + ". Casque : " + M(F(c, d) + " \\text{ de } " + r1 + " = " + y) + " ; reste " + M(r1 + " - " + y + " = " + v) + " CHF.",
+      [GS("Prix du vélo ?", x, M(T + " : " + b + " \\cdot " + a + " = " + x) + "."), GS("Reste après le vélo ?", r1, M(r1) + "."), GS("Prix du casque ?", y, M(F(c, d)) + " de " + r1 + " : " + M(y) + "."), GS("Reste à la fin ?", v, M(v) + ".")],
+      [TR(T - x - (T / d) * c, "Le casque coûte " + c + "/" + d + " de ce qui RESTE, pas de la somme de départ."), TR(x + y, "C'est ce qu'il a dépensé ; on demande ce qui reste."), TR(r1, "Il faut encore payer le casque.")]); };
+  const toutReste = () => { const [a, b] = pk([[3, 8], [2, 5], [5, 8], [3, 7], [4, 9], [3, 5], [5, 12]]), u = R.int(9, 45), T = b * u, rest = (b - a) * u, [o, p, verb] = pk([["livre", "pages", "Après avoir lu"], ["trajet", "km", "Après avoir parcouru"], ["puzzle", "pièces", "Après avoir posé"]]);
+    return V("tout-reste", verb + " " + M(F(a, b)) + " de son " + o + ", Tom constate qu'il lui reste " + M(rest) + " " + p + ". Combien de " + p + " le " + o + " compte-t-il en tout ?", T,
+      "Il reste " + M(F(b - a, b)) + " du " + o + " : " + M(F(b - a, b) + " = " + rest) + ", donc " + M(F(1, b) + " = " + rest + " : " + (b - a) + " = " + u) + " et le tout vaut " + M(b + " \\cdot " + u + " = " + T) + ".",
+      [GS("Quelle fraction reste-t-il ? (" + (b - a) + "/" + b + " : tape le numérateur)", b - a, M(F(b - a, b)) + "."), GS("Combien vaut " + M(F(1, b)) + " ?", u, M(rest + " : " + (b - a) + " = " + u) + "."), GS("Le tout ?", T, M(b + " \\cdot " + u + " = " + T) + ".")],
+      [TR(Math.round((rest / a) * b), rest + " " + p + " est ce qui RESTE : " + (b - a) + "/" + b + ", pas " + a + "/" + b + "."), TR(rest * b, "Divise d'abord par " + (b - a) + " pour trouver 1/" + b + "."), TR(rest + Math.round(rest * a / b), "Le reste n'est pas une fraction du reste : retrouve 1/" + b + " du tout.")]); };
+  const troisParts = () => { const [b1, b2] = pk([[4, 7], [3, 8], [4, 5], [3, 10], [6, 4], [5, 3]]), a1 = R.int(1, b1 - 1), a2 = R.int(1, b2 - 1), n = b1 * b2 * R.int(2, 5), x = (n / b1) * a1, y = (n / b2) * a2, v = n - x - y; if (v <= 0 || gcd9(a1, b1) > 1 || gcd9(a2, b2) > 1) return null;
+    return V("trois-parts", "Un collège compte " + M(n) + " élèves de 9e. " + M(F(a1, b1)) + " des élèves viennent à pied, " + M(F(a2, b2)) + " en bus et les autres à vélo. Combien viennent à vélo ?", v,
+      "À pied : " + M(F(a1, b1) + " \\text{ de } " + n + " = " + x) + " ; en bus : " + M(F(a2, b2) + " \\text{ de } " + n + " = " + y) + " ; à vélo : " + M(n + " - " + x + " - " + y + " = " + v) + ".",
+      [GS("À pied ?", x, M(n + " : " + b1 + " \\cdot " + a1 + " = " + x) + "."), GS("En bus ?", y, M(n + " : " + b2 + " \\cdot " + a2 + " = " + y) + "."), GS("À vélo ?", v, M(v) + ".")],
+      [TR(x + y, "C'est le nombre d'élèves à pied ou en bus ; on demande ceux qui viennent à vélo."), TR(n - x, "Enlève aussi ceux qui viennent en bus.")]); };
+  set("fractout", 3, [rt(resteReste), rt(toutReste), rt(troisParts), B("fractout", 3, /d'un nombre valent/, "nombre"), B("fractout", 3, /dépensé/, "argent"), ftFrac]);
+  more("fractout", 2, B("fractout", 3, /rempli aux/, "capacite")); tech("fractout", 0, "trois-parts"); tech("fractout", 1, "reste-du-reste"); tech("fractout", 2, "tout-reste");
+  const irr3 = () => { const g = pk([12, 14, 15, 18, 21, 24, 28, 36, 42, 45]), [a, b] = pk([[2, 3], [3, 4], [4, 7], [5, 6], [3, 8], [5, 9], [4, 9], [7, 8], [2, 7], [5, 7]]), n = g * a, d = g * b; if (d < 100) return null;
+    return V("irr-3ch", "Rends la fraction " + M(F(n, d)) + " irréductible. Quel est le numérateur de la fraction obtenue ?", a,
+      "PGDC de " + n + " et " + d + " : " + M(g) + ". " + M(F(n, d) + " = " + F(n + " : " + g, d + " : " + g) + " = " + F(a, b)) + " (ou par étapes : par 2, par 3, par 7…).",
+      [GS("PGDC de " + n + " et " + d + " (ou plus grand diviseur commun) ?", g, M(g) + "."), GS("Numérateur irréductible ?", a, M(n + " : " + g + " = " + a) + " ; " + M(F(a, b)) + ".")],
+      [TR(n / fct(g)[0][0], "Ce n'est pas encore irréductible : continue de simplifier."), TR(b, "C'est le dénominateur ; on demande le numérateur.")]); };
+  const sommeT = () => { const [a, b] = pk([[3, 8], [2, 7], [4, 9], [5, 6], [3, 10], [5, 12], [7, 9], [4, 11]]), k = R.int(4, 13), s = (a + b) * k, dif = R.rand() < 0.4;
+    const S = dif ? (b - a) * k : s;
+    return V("somme-termes", "Trouve la fraction égale à " + M(F(a, b)) + " dont " + (dif ? "le dénominateur dépasse le numérateur de " : "la somme du numérateur et du dénominateur vaut ") + M(S) + ". Quel est son numérateur ?", a * k,
+      "En amplifiant " + M(F(a, b)) + " par " + M("k") + ", " + (dif ? "l'écart devient " + M((b - a) + "k") : "la somme devient " + M((a + b) + "k")) + " : " + M((dif ? b - a : a + b) + "k = " + S) + ", " + M("k = " + k) + " ; " + M(F(a, b) + " = " + F(a * k, b * k)) + ".",
+      [GS((dif ? "Écart" : "Somme") + " des termes de " + M(F(a, b)) + " ?", dif ? b - a : a + b, M(dif ? b + " - " + a + " = " + (b - a) : a + " + " + b + " = " + (a + b)) + "."), GS("Amplifier par combien ?", k, M(S + " : " + (dif ? b - a : a + b) + " = " + k) + "."), GS("Numérateur ?", a * k, M(a + " \\cdot " + k + " = " + a * k) + ".")],
+      [TR(b * k, "C'est le dénominateur."), TR(k, "C'est le nombre par lequel on amplifie."), TR(Math.round(S / 2), "Les deux termes ne sont pas égaux : amplifie " + a + "/" + b + ".")]); };
+  set("fracsimp", 3, [rt(irr3), rt(sommeT), B("fracsimp", 3, /^Écris .*fraction irréductible/, "dec-frac"), simpCtx, egalesF]);
+  more("fracsimp", 2, B("fracsimp", 3, /Rends la fraction/, "irr-grand")); tech("fracsimp", 0, "somme-termes"); tech("fracsimp", 1, "irr-3ch");
 
   // ===================== enregistrement =====================
   for (const id of Object.keys(L9)) for (const lv of [1, 2, 3]) if (L9[id][lv]) { const f = () => L9[id][lv](); f.co = [9]; f.only = true; f.d9 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }

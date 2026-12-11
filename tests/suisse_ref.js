@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -579775156, "10college": 782792032, "11college": -861263296, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1846235728, "10college": 782792032, "11college": -861263296, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
   "10college|affine": 1955283527,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -1592,7 +1592,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -579775156, "10college":
   "9college|angtri": -268668032,
   "9college|angtype": -2094207144,
   "9college|arith": -1672607736,
-  "9college|change": -1081859263,
+  "9college|change": 2042146909,
   "9college|dec10": 1283421913,
   "9college|decadd": -981283257,
   "9college|decarr": -440046078,
@@ -1609,8 +1609,8 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -579775156, "10college":
   "9college|fracconv": -471904572,
   "9college|fracper": -1972462082,
   "9college|fracrep": 1721372684,
-  "9college|fracsimp": 654767634,
-  "9college|fractout": -632240255,
+  "9college|fracsimp": -1918929519,
+  "9college|fractout": 1977073343,
   "9college|isom": -189908289,
   "9college|litelab": -555738977,
   "9college|multdiv": 1419200805,
@@ -1620,8 +1620,8 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -579775156, "10college":
   "9college|pow9": -825992961,
   "9college|premiers": 2777591,
   "9college|prio": -1897454493,
-  "9college|prop": 1339546284,
-  "9college|proptab": -498625272,
+  "9college|prop": -1392756017,
+  "9college|proptab": 1457769904,
   "9college|quadri": 570932440,
   "9college|reladd": -1823844274,
   "9college|relrep": 1308677348,
