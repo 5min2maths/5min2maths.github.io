@@ -57,6 +57,9 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    du 11.12) → précalculer à la construction (comme jesais.py), sonde tests/_butin.html ; ménage des pages `tests/_*.html` non suivies ;
    rapports de `tools/archive/` de plus de 7 jours → `archive_locale/` (hors dépôt).
 4. /contenu **défis** à repenser (après 11C05).
+4 bis. /app **visualisations cachées** (enseignant, 11.12 soir : « les visualisations sont cachées dans l'app ») : vues une seule fois
+   (leçon courte de la 1re rencontre, après Devine), jamais dans le Rappel de cours ni après des erreurs. À décider : (a) Rappel de
+   cours avec la visualisation (recommandé), (b) « 👁 Revoir en image » après 2 erreurs ; plus un accès dans « Ma progression ».
 5. Grille N1–N3 pour les autres classes (France ensuite).
 
 ## Branches ouvertes
