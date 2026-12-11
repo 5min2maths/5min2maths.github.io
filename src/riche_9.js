@@ -2081,6 +2081,87 @@ const RICHU = (() => {
       [TR(b * k, "C'est le dénominateur."), TR(k, "C'est le nombre par lequel on amplifie."), TR(Math.round(S / 2), "Les deux termes ne sont pas égaux : amplifie " + a + "/" + b + ".")]); };
   set("fracsimp", 3, [rt(irr3), rt(sommeT), B("fracsimp", 3, /^Écris .*fraction irréductible/, "dec-frac"), simpCtx, egalesF]);
   more("fracsimp", 2, B("fracsimp", 3, /Rends la fraction/, "irr-grand")); tech("fracsimp", 0, "somme-termes"); tech("fracsimp", 1, "irr-3ch");
+  // --- géométrie du plan : angtri, angtype, quadri, perim, aire1, aire2 ---
+  const extIso = () => { const apex = R.rand() < 0.5, e = apex ? 2 * R.int(46, 85) : R.int(96, 170); const base = apex ? e / 2 : 180 - e, A = 180 - 2 * base; if (A <= 0 || base <= 0) return null;
+    return V("ext-iso", "Le triangle " + M("ABC") + " est isocèle de sommet principal " + M("A") + ". " + (apex ? "L'angle extérieur en " + M("A") + " (entre " + M("[AB]") + " et le prolongement de " + M("[CA]") + ") mesure " + M(e + "°") + ". Combien mesure l'angle " + M("\\widehat{B}") + " (en degrés) ?" : "L'angle extérieur en " + M("C") + " (entre " + M("[CA]") + " et le prolongement de " + M("[BC]") + ") mesure " + M(e + "°") + ". Combien mesure l'angle " + M("\\widehat{A}") + " (en degrés) ?"), apex ? base : A,
+      apex ? M("\\widehat{A} = 180° - " + e + "° = " + A + "°") + " ; les angles à la base sont égaux : " + M("(180° - " + A + "°) : 2 = " + base + "°") + "." : M("\\widehat{C} = 180° - " + e + "° = " + base + "°") + " ; " + M("\\widehat{B} = \\widehat{C} = " + base + "°") + " ; " + M("\\widehat{A} = 180° - 2 \\cdot " + base + "° = " + A + "°") + ".",
+      apex ? [GS(M("\\widehat{A}") + " (en degrés) ?", A, M("180° - " + e + "° = " + A + "°") + "."), GS(M("\\widehat{B}") + " ?", base, M("(180° - " + A + "°) : 2 = " + base + "°") + ".")] : [GS(M("\\widehat{C}") + " (en degrés) ?", base, M("180° - " + e + "° = " + base + "°") + "."), GS(M("\\widehat{B}") + " ?", base, "Isocèle en A : " + M("\\widehat{B} = \\widehat{C}") + "."), GS(M("\\widehat{A}") + " ?", A, M("180° - 2 \\cdot " + base + "° = " + A + "°") + ".")],
+      apex ? [TR(A, "C'est l'angle au sommet ; on demande un angle à la base."), TR(180 - e, "Calcule d'abord l'angle au sommet, puis partage le reste en deux.")] : [TR(base, "C'est un angle à la base ; on demande l'angle au sommet."), TR(180 - e, "Les DEUX angles à la base mesurent " + base + "°.")]); };
+  const QP = [[1, 2, 3, 4], [2, 3, 4, 6], [2, 3, 5, 8], [3, 4, 5, 6], [1, 3, 4, 7], [2, 2, 3, 5]];
+  const quadParts = () => { const P = pk(QP), s = P.reduce((a, b) => a + b, 0), u = 360 / s, big = R.rand() < 0.6, v = (big ? Math.max(...P) : Math.min(...P)) * u;
+    return V("quad-parts", "Les quatre angles d'un quadrilatère sont proportionnels à " + P.join(", ").replace(/, (\d)$/, " et $1") + ". Combien mesure son " + (big ? "plus grand" : "plus petit") + " angle (en degrés) ?", v,
+      "Somme des angles : " + M("360°") + " ; " + M(P.join(" + ") + " = " + s) + " parts ; une part : " + M("360° : " + s + " = " + u + "°") + " ; " + (big ? "plus grand" : "plus petit") + " angle : " + M((big ? Math.max(...P) : Math.min(...P)) + " \\cdot " + u + "° = " + v + "°") + ".",
+      [GS("Nombre de parts ?", s, M(s) + "."), GS("Une part (en degrés) ?", u, M("360° : " + s + " = " + u + "°") + "."), GS("Angle demandé ?", v, M(v + "°") + ".")],
+      [TR((big ? Math.max(...P) : Math.min(...P)) * (180 / s), "La somme des angles d'un QUADRILATÈRE vaut 360°."), TR(u, "C'est une part ; multiplie par " + (big ? Math.max(...P) : Math.min(...P)) + ".")]); };
+  set("angtri", 3, [old("angtri", 3, ["proportion", "ecarts"]), old("angtri", 3, ["trapeze", "trois-egaux"]), isoEcart, rt(extIso), quadParts]);
+  more("angtri", 2, triPossible); tech("angtri", 1, "ext-iso"); tech("angtri", 2, "quad-parts");
+  const horloge = () => { const h = R.int(1, 11), m = pk([10, 20, 30, 40, 50]), H = 30 * h + m / 2, Mn = 6 * m; let a = Math.abs(H - Mn); if (a > 180) a = 360 - a; if (a < 20 || a === 90) return null;
+    return V("horloge", "Il est " + h + " h " + m + ". Quel est le plus petit angle formé par les deux aiguilles de l'horloge (en degrés) ? (La petite aiguille avance aussi pendant l'heure.)", a,
+      "Grande aiguille : " + M(m + " \\cdot 6° = " + Mn + "°") + " depuis le 12. Petite aiguille : " + M(h + " \\cdot 30° + " + m + " \\cdot 0{,}5° = " + D(H) + "°") + ". Écart : " + M(a + "°") + ".",
+      [GS("Position de la grande aiguille (degrés depuis le 12) ?", Mn, "6° par minute : " + M(Mn + "°") + "."), GS("Position de la petite aiguille (degrés depuis le 12) ?", H, "30° par heure et 0,5° par minute : " + M(D(H) + "°") + "."), GS("Plus petit angle entre les aiguilles ?", a, M(a + "°") + ".")],
+      [TR(Math.abs(30 * h - Mn) > 180 ? 360 - Math.abs(30 * h - Mn) : Math.abs(30 * h - Mn), "La petite aiguille a avancé de " + m / 2 + "° depuis " + h + " h."), TR(360 - a, "On demande le PLUS PETIT des deux angles.")]); };
+  const tourParts = () => { const P = pk([[1, 2, 3], [2, 3, 4], [1, 3, 5], [3, 4, 5], [1, 2, 6], [2, 5, 8]]), s = P.reduce((a, b) => a + b, 0), u = 270 / s; if (!Number.isInteger(u)) return null; const v = Math.max(...P) * u;
+    return V("tour-parts", "Autour d'un point " + M("O") + ", on a tracé un angle droit et trois autres angles, proportionnels à " + P.join(", ").replace(/, (\d)$/, " et $1") + ", qui complètent le tour. Combien mesure le plus grand de ces trois angles (en degrés) ?", v,
+      "Il reste " + M("360° - 90° = 270°") + " pour " + M(s) + " parts : " + M("270° : " + s + " = " + u + "°") + " ; " + M(Math.max(...P) + " \\cdot " + u + "° = " + v + "°") + ".",
+      [GS("Angle à partager (en degrés) ?", 270, M("360° - 90° = 270°") + "."), GS("Une part ?", u, M("270° : " + s + " = " + u + "°") + "."), GS("Plus grand angle ?", v, M(v + "°") + ".")],
+      [TR(Math.max(...P) * 360 / s, "Enlève d'abord l'angle droit : il reste 270°."), TR(Math.max(...P) * (180 / s), "Un tour complet fait 360°, pas 180°.")]); };
+  const rentrant = () => { const k = pk([2, 3, 4, 5, 7, 8, 9, 11]), s = 360 / (k + 1), v = k * s;
+    return V("rentrant", "Un angle rentrant et un angle saillant forment ensemble un tour complet. L'angle rentrant mesure " + M(k) + " fois l'angle saillant. Combien mesure l'angle rentrant (en degrés) ?", v,
+      "Tour complet : " + M("360°") + " = " + M(k + 1) + " fois l'angle saillant ; saillant " + M("360° : " + (k + 1) + " = " + s + "°") + " ; rentrant " + M(k + " \\cdot " + s + "° = " + v + "°") + " (entre 180° et 360° : rentrant)."
+      , [GS("Le tour complet vaut combien de fois l'angle saillant ?", k + 1, M(k + " + 1 = " + (k + 1)) + "."), GS("Angle saillant ?", s, M(s + "°") + "."), GS("Angle rentrant ?", v, M(v + "°") + ".")],
+      [TR(s, "C'est l'angle saillant."), TR(360 / k, "Le tour complet contient l'angle saillant " + (k + 1) + " fois (" + k + " fois dans le rentrant, plus lui-même)."), TR(r6((180 / (k + 1)) * k), "Un tour complet fait 360°.")]); };
+  set("angtype", 3, [horloge, rt(tourParts), rentrant, bissectrice(true), bisTri]);
+  more("angtype", 2, B("angtype", 3, /droits ou plats/, "droits-plats"), medEqui); tech("angtype", 0, "rentrant"); tech("angtype", 1, "horloge", "tour-parts");
+  const los60 = () => Object.assign(los60b(), { hint: "Un losange a quatre côtés égaux : regarde le triangle formé par deux côtés voisins et la petite diagonale." });
+  const los60b = () => { const c = r6(R.int(25, 95) / 10), g = R.rand() < 0.5 ? 60 : 120;
+    return V("losange-60", "Un losange " + M("ABCD") + " a des côtés de " + M(D(c)) + " cm et l'angle " + M("\\widehat{A}") + " mesure " + M(g + "°") + ". Combien mesure la plus courte de ses deux diagonales (en cm) ?", c,
+      (g === 120 ? "L'angle voisin " + M("\\widehat{B}") + " mesure " + M("180° - 120° = 60°") + ". " : "") + "La diagonale qui joint les deux sommets voisins de l'angle de 60° coupe le losange en deux triangles isocèles dont l'angle au sommet mesure 60° : leurs angles à la base valent " + M("(180° - 60°) : 2 = 60°") + ", ils sont équilatéraux. La petite diagonale mesure " + M(D(c)) + " cm.",
+      [GS("Angle aigu du losange (en degrés) ?", 60, g === 120 ? "L'angle B (voisin de A) : 180° − 120° = 60°." : "L'angle A."), GS("Angles à la base du triangle isocèle formé ?", 60, M("(180° - 60°) : 2 = 60°") + " : triangle équilatéral."), GS("Petite diagonale (cm) ?", c, M(D(c)) + " cm.")],
+      [TR(r6(2 * c), "La diagonale n'est pas le double du côté : le triangle est équilatéral."), TR(r6(c / 2), "Le triangle formé est équilatéral : la diagonale mesure autant qu'un côté."), TR(r6(4 * c), "C'est le périmètre du losange.")]); };
+  const trapIso = () => Object.assign(trapIsob(), { hint: "Dans un trapèze, deux angles le long d'un côté non parallèle sont supplémentaires (180°) ; s'il est isocèle, les angles d'une même base sont égaux." });
+  const trapIsob = () => { const k = pk([2, 3, 4, 5]), C = 180 / (k + 1), A = k * C;
+    return V("trapeze-iso", "Dans un trapèze isocèle " + M("ABCD") + " de bases " + M("[AB]") + " et " + M("[CD]") + ", l'angle " + M("\\widehat{A}") + " mesure " + M(k) + " fois l'angle " + M("\\widehat{C}") + ". Combien mesure " + M("\\widehat{A}") + " (en degrés) ?", A,
+      "Trapèze : " + M("\\widehat{A} + \\widehat{D} = 180°") + " (angles entre deux parallèles) ; isocèle : " + M("\\widehat{D} = \\widehat{C}") + ". Donc " + M("\\widehat{A} + \\widehat{C} = 180°") + ", soit " + M(k + 1) + " parts de " + M(C + "°") + " : " + M("\\widehat{A} = " + A + "°") + ".",
+      [GS(M("\\widehat{A} + \\widehat{C}") + " (en degrés) ?", 180, "Â + D̂ = 180° et D̂ = Ĉ."), GS(M("\\widehat{C}") + " ?", C, M("180° : " + (k + 1) + " = " + C + "°") + "."), GS(M("\\widehat{A}") + " ?", A, M(k + " \\cdot " + C + "° = " + A + "°") + ".")],
+      [TR(k * 360 / (k + 1), "Dans un trapèze isocèle, Â + Ĉ = 180° (et pas 360°)."), TR(C, "C'est l'angle Ĉ.")]); };
+  set("quadri", 3, [old("quadri", 3, ["rect-diag"]), old("quadri", 3, ["losange-diag"]), los60, trapIso, B("quadri", 2, /un angle est le/, "multiple")]);
+  tech("quadri", 1, "losange-60"); tech("quadri", 2, "trapeze-iso");
+  const rectRap = () => { const l = r6(R.int(15, 64) / 10), k = pk([2, 3, 4, 5]), L = r6(k * l), P = r6(2 * (L + l));
+    return V("rect-rapport", "Un rectangle a un périmètre de " + M(D(P)) + " cm et sa longueur vaut " + M(k) + " fois sa largeur. Combien mesure sa longueur (en cm) ?", L,
+      "Demi-périmètre : " + M(D(P) + " : 2 = " + D(r6(P / 2))) + " cm = " + M(k + 1) + " largeurs ; largeur " + M(D(r6(P / 2)) + " : " + (k + 1) + " = " + D(l)) + " cm ; longueur " + M(k + " \\cdot " + D(l) + " = " + D(L)) + " cm.",
+      [GS("Demi-périmètre (cm) ?", r6(P / 2), M(D(r6(P / 2))) + "."), GS("Largeur (cm) ?", l, M(D(r6(P / 2)) + " : " + (k + 1) + " = " + D(l)) + "."), GS("Longueur (cm) ?", L, M(D(L)) + ".")],
+      [TR(r6(P / 2 / k), "Longueur + largeur = " + (k + 1) + " largeurs, pas " + k + "."), TR(r6((P / (k + 1)) * k), "Le périmètre compte deux longueurs et deux largeurs : partage d'abord en deux."), TR(l, "C'est la largeur.")]); };
+  const memeP = () => { const a = r6(R.int(52, 160) / 10), b = r6(R.int(24, 90) / 10), c = r6((a + b) / 2); if (a <= b || !Number.isInteger(r6(c * 10))) return null; const v = r6(c * c);
+    return V("meme-perim", "Un carré a le même périmètre qu'un rectangle de " + M(D(a)) + " cm sur " + M(D(b)) + " cm. Quelle est l'aire du carré (en cm²) ?", v,
+      "Périmètre du rectangle : " + M("2 \\cdot (" + D(a) + " + " + D(b) + ") = " + D(r6(2 * (a + b)))) + " cm ; côté du carré : " + M(D(r6(2 * (a + b))) + " : 4 = " + D(c)) + " cm ; aire " + M(D(c) + " \\cdot " + D(c) + " = " + D(v)) + " cm².",
+      [GS("Périmètre du rectangle (cm) ?", r6(2 * (a + b)), M(D(r6(2 * (a + b))))+ "."), GS("Côté du carré (cm) ?", c, M(D(c)) + "."), GS("Aire du carré (cm²) ?", v, M(D(v)) + ".")],
+      [TR(r6(a * b), "Même PÉRIMÈTRE, pas même aire : calcule le côté du carré."), TR(r6(4 * c), "C'est le périmètre ; on demande l'aire."), TR(c, "C'est le côté du carré.")]); };
+  set("perim", 3, [rectRap, rt(memeP), B("perim", 3, /encoche/, "encoche"), B("perim", 3, /Dans un coin/, "coin"), piquets, cadrePerim]);
+  tech("perim", 0, "rect-rapport", "meme-perim");
+  const peinture = () => { const L = r6(R.int(7, 13) / 2), H = pk([2.4, 2.5, 2.6]), [o, ol, oh] = pk([["une porte", 0.9, 2], ["une fenêtre", 1.2, 1.5], ["une baie vitrée", 2, 2.2]]), c = pk([4, 5, 6, 8]), A = r6(L * H - ol * oh), n = Math.ceil(A / c - 1e-9); if (Number.isInteger(r6(A / c))) return null;
+    return V("peinture", "On peint un mur rectangulaire de " + M(D(L)) + " m sur " + M(D(H)) + " m, dans lequel il y a " + o + " de " + M(D(ol)) + " m sur " + M(D(oh)) + " m (qu'on ne peint pas). Un pot de peinture couvre " + M(c + "\\ \\text{m}^2") + ". Combien de pots faut-il acheter ?", n,
+      "Mur : " + M(D(L) + " \\cdot " + D(H) + " = " + D(r6(L * H))) + " m² ; à peindre : " + M(D(r6(L * H)) + " - " + D(r6(ol * oh)) + " = " + D(A)) + " m² ; " + M(D(A) + " : " + c + " \\approx " + D(r6(Math.round((A / c) * 100) / 100))) + " : il faut " + M(n) + " pots (on arrondit au-dessus).",
+      [GS("Aire du mur (m²) ?", r6(L * H), M(D(r6(L * H)))+ "."), GS("Aire à peindre (m²) ?", A, M(D(r6(L * H)) + " - " + D(r6(ol * oh)) + " = " + D(A)) + "."), GS("Nombre de pots ?", n, "Arrondi au-dessus : " + M(n) + ".")],
+      [TR(n - 1, "Avec " + (n - 1) + " pots, il manque de la peinture : on arrondit au-dessus."), TR(Math.ceil(r6(L * H) / c - 1e-9), "On ne peint pas " + o + " : enlève son aire."), TR(Math.ceil(r6(2 * (L + H)) / c), "C'est une aire qu'il faut, pas un périmètre.")]); };
+  const hautHyp = () => { const k = pk([1, 1.5, 2, 2.5, 3, 4, 5]), a = r6(3 * k), b = r6(4 * k), c = r6(5 * k), h = r6(2.4 * k), S = r6(a * b / 2);
+    return V("hauteur-hyp", "Le triangle " + M("ABC") + " est rectangle en " + M("A") + ", avec " + M("AB = " + D(a)) + " cm, " + M("AC = " + D(b)) + " cm et " + M("BC = " + D(c)) + " cm. Combien mesure la hauteur issue de " + M("A") + " (perpendiculaire à " + M("[BC]") + ") (en cm) ?", h,
+      "Aire avec les côtés de l'angle droit : " + M(D(a) + " \\cdot " + D(b) + " : 2 = " + D(S)) + " cm². La même aire avec la base " + M("[BC]") + " : " + M(D(c) + " \\cdot h : 2 = " + D(S)) + ", donc " + M("h = " + D(r6(2 * S)) + " : " + D(c) + " = " + D(h)) + " cm.",
+      [GS("Aire du triangle (cm²) ?", S, M(D(a) + " \\cdot " + D(b) + " : 2 = " + D(S)) + "."), GS(M("BC \\cdot h") + " = ?", r6(2 * S), "Le double de l'aire : " + M(D(r6(2 * S))) + "."), GS("Hauteur (cm) ?", h, M(D(r6(2 * S)) + " : " + D(c) + " = " + D(h)) + ".")],
+      [TR(r6(S / c), "Aire = base · hauteur : 2 ; double d'abord l'aire."), TR(r6(c / 2), "La hauteur n'arrive pas au milieu de [BC] en général."), TR(a, "AB est une hauteur relative à [AC], pas à [BC].")]); };
+  set("aire1", 3, [rt(peinture), hautHyp, rectAireLong, B("aire1", 3, /chambre/, "chambre"), B("aire1", 3, / dm et /, "tri-unites"), old("aire1", 2, ["erreur"])]);
+  tech("aire1", 1, "hauteur-hyp"); tech("aire1", 2, "peinture");
+  const losCarre = () => { const s = R.int(4, 12), A = s * s, L = []; for (let d = 3; d <= 2 * A; d++) if ((2 * A) % d === 0 && d !== 2 * A / d && d !== s && d <= 30 && 2 * A / d <= 30) L.push(d); if (!L.length) return null; const d1 = pk(L), d2 = (2 * A) / d1;
+    return V("losange-carre", "Un losange a la même aire qu'un carré de " + M(s) + " cm de côté. Une diagonale du losange mesure " + M(d1) + " cm. Combien mesure l'autre (en cm) ?", d2,
+      "Aire du carré : " + M(s + " \\cdot " + s + " = " + A) + " cm². Losange : " + M(d1 + " \\cdot d : 2 = " + A) + ", donc " + M(d1 + " \\cdot d = " + 2 * A) + " et " + M("d = " + 2 * A + " : " + d1 + " = " + d2) + " cm.",
+      [GS("Aire du carré (cm²) ?", A, M(A) + "."), GS("Produit des diagonales ?", 2 * A, "Le double de l'aire : " + M(2 * A) + "."), GS("Autre diagonale (cm) ?", d2, M(2 * A + " : " + d1 + " = " + d2) + ".")],
+      [TR(A / d1, "Aire du losange = d · D : 2 : double d'abord l'aire."), TR(s, "Le losange n'a pas forcément les mêmes diagonales que le carré.")]); };
+  const paraPrix = () => { const b = r6(R.int(150, 480) / 10), h = R.int(12, 35), p = pk([85, 120, 150, 240]), A = r6(b * h), v = r6(A * p);
+    return V("para-prix", "Un terrain a la forme d'un parallélogramme : un côté mesure " + M(D(b)) + " m et la distance entre ce côté et le côté opposé vaut " + M(h) + " m. Le terrain est vendu " + M(p) + " CHF le m². Quel est son prix (en CHF) ?", v,
+      "La distance entre les côtés opposés est la hauteur : aire " + M(D(b) + " \\cdot " + h + " = " + D(A)) + " m² ; prix " + M(D(A) + " \\cdot " + p + " = " + Ni(v)) + " CHF.",
+      [GS("Aire du terrain (m²) ?", A, M(D(b) + " \\cdot " + h + " = " + D(A)) + "."), GS("Prix (CHF) ?", v, M(D(A) + " \\cdot " + p) + ".")],
+      [TR(r6((A / 2) * p), "Un parallélogramme : base · hauteur, sans diviser par 2."), TR(r6(2 * (b + h) * p), "C'est une aire qu'il faut.")]); };
+  set("aire2", 3, [rt(losCarre), paraPrix, B("aire2", 3, /côté oblique/, "para-oblique"), B("aire2", 3, /Un triangle a une base/, "tri-piege"), B("aire2", 3, /des côtés de/, "para-2h"), a2Cmp]);
+  tech("aire2", 0, "para-prix"); tech("aire2", 1, "losange-carre");
 
   // ===================== enregistrement =====================
   for (const id of Object.keys(L9)) for (const lv of [1, 2, 3]) if (L9[id][lv]) { const f = () => L9[id][lv](); f.co = [9]; f.only = true; f.d9 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
