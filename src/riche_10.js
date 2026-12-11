@@ -902,6 +902,14 @@
   const nbNeg = () => { const n = R.int(5, 9), pos = R.rand() < 0.5, v = pos ? (n % 2 ? n - 1 : n) : n % 2 ? n : n - 1;
     return V("nb-negatifs", "Un produit de " + n + " facteurs non nuls est " + (pos ? "positif" : "négatif") + ". Combien de ces facteurs peuvent être négatifs, au plus ?", v, "Le produit est " + (pos ? "positif" : "négatif") + " quand le nombre de facteurs négatifs est " + (pos ? "pair" : "impair") + " ; au plus " + n + " facteurs, donc " + M(v) + ".", [GS("Faut-il un nombre pair ou impair de facteurs négatifs ? (0 pair, 1 impair)", pos ? 0 : 1, pos ? "Pair." : "Impair."), GS("Au plus ?", v, M(v) + ".")], [TR(n, "Avec " + n + " facteurs négatifs, le produit serait " + (n % 2 ? "négatif" : "positif") + "."), TR(v - 1, "On peut en avoir un de plus… de 2 en 2.")]); };
   more("rel", 1, signeProd, regleSignes); more("rel", 2, divManq, variation); more("rel", 3, dette, nbNeg); more("rel", 3, old("rel", 3, ["fraction-rel"]));
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 10e, tools/grille_difficulte.md) : −a⁴ (piège de priorité) au N2 ; au N3, plus
+     de forme à une étape (gauche-droite, moyenne, partage de dette → N2) ni de QCM. Formes reprises par leur ctx. */
+  { const S = { 1: A10a.rel[1].slice(), 2: A10a.rel[2].slice(), 3: A10a.rel[3].slice() };
+    const fx = (lv, cs) => () => { for (let t = 0; t < 80; t++) { let q = null; try { q = pk(S[lv])(); } catch (e) { q = null; } if (q && cs.includes(q.ctx)) return q; } return null; };
+    const G = { 1: ["1:signe-produit|regle-signes", "1:prod-signes", "1:moins-negatif|addition", "1:temperature|plongeur", "1:division|produit", "1:puiss-par"],
+      2: ["1:puiss-sans-par", "2:priorite", "2:variation", "2:puiss-sans-par|puiss-par", "2:prod-signes", "2:suite", "2:denivele|ecart-temp", "2:div-manquant", "3:gauche-droite", "3:moyenne", "3:partage-dette"],
+      3: ["3:valeur-x", "3:eval-prio", "3:nb-negatifs", "3:crochets", "3:fraction-rel", "3:puiss-comp"] };
+    for (const lv of [1, 2, 3]) { const a = A10a.rel[lv]; a.length = 0; a.push(...G[lv].map((x) => fx(+x[0], x.slice(2).split("|")))); } }
   for (const id of Object.keys(L10)) for (const lv of [1, 2, 3]) { const f = () => L10[id][lv](); f.co = [10]; f.only = true; f.d10 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
   const T10 = {
     rel: [["Additionner et soustraire des relatifs", ["addition", "moins-negatif", "suite"]], ["Multiplier et diviser (règle des signes, plusieurs facteurs)", ["produit", "division", "gauche-droite", "prod-signes", "signe-produit", "regle-signes", "div-manquant", "nb-negatifs"]], ["Puissances de relatifs (−3² ou (−3)²)", ["puiss-sans-par", "puiss-par", "puiss-comp"]], ["Enchaîner les opérations (priorités, crochets, valeur d'une expression)", ["priorite", "crochets", "fraction-rel", "valeur-x", "eval-prio"]], ["Problèmes (températures, altitudes, moyenne)", ["temperature", "plongeur", "denivele", "ecart-temp", "moyenne", "variation", "partage-dette"]]],
@@ -2586,6 +2594,193 @@
   set("rotation", 3, [rt(rotCentre)].concat(A10.rotation[3]));
   tech("rotation", 2, "rot90-centre");
 
+
+  // ===================== 11.12 après-midi (/contenu, GRILLE N1–N3 en 10e) =====================
+  /* Grille de difficulté validée par l'enseignant (tools/grille_difficulte.md, 10–11.12) : N1 « données mâchées » (une étape,
+     données = celles de la règle, mêmes unités, en géométrie la figure porte les données) ; N2 = données à extraire du texte,
+     une étape de plus, QCM de reconnaissance ; N3 = vrai problème, réponse construite (aucun QCM), sans figure en géométrie
+     (l'élève fait son croquis). Formes reprises par leur ctx depuis les niveaux d'avant (« n:ctx1|ctx2 » = niveau d'origine
+     et étiquettes), déplacées plutôt que réécrites ; formes neuves seulement là où un niveau n'avait pas de version conforme.
+     Rapport : tools/archive/contenu_difficulte_10e_2c_11-12.md. */
+  const grille10 = (id, spec, geo) => { const S = { 1: A10[id][1].slice(), 2: A10[id][2].slice(), 3: A10[id][3].slice() };
+    const fx = (lv, cs) => () => { for (let t = 0; t < 80; t++) { let q = null; try { q = pk(S[lv])(); } catch (e) { q = null; } if (q && cs.includes(q.ctx)) return q; } return null; };
+    const nf = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(voir la figure\)/g, "").replace(/\s*\(Schéma pas à l'échelle\.\)/g, ""); } return q; };
+    const nq = (f) => () => { const q = f(); return q && q.choix ? null : q; };
+    for (const lv of [1, 2, 3]) { const fns = spec[lv].map((s) => { const f = typeof s === "string" ? fx(+s[0], s.slice(2).split("|")) : s; return lv === 3 ? (geo ? nf(nq(f)) : nq(f)) : f; });
+      set(id, lv, fns); } };
+  const sg10 = (c) => (c < 0 ? " - " + -c : " + " + c);
+  // ---------- formes neuves (N1 mâchés, N3 à modéliser) ----------
+  const ECH10 = [[20, 4, 9, "un meuble"], [50, 6, 12, "un mur"], [100, 5, 15, "une façade"]];
+  const planCm = () => { const [n, a0, a1, o] = pk(ECH10), a = R.int(a0, a1), v = a * n;
+    return V("plan-cm", "Sur un plan à l'échelle " + M("1\\,:\\," + n) + ", " + o + " mesure " + M(a) + " cm. Quelle est sa longueur réelle (en cm) ?", v, "Échelle " + M("1\\,:\\," + n) + " : 1 cm sur le plan = " + M(n) + " cm en réalité, donc " + M(a + " \\cdot " + n + " = " + D(v)) + " cm.",
+      [GS("Longueur réelle = longueur sur le plan · " + M(n) + " = ?", v, M(D(v)) + " cm.")], [TR(a / n, "Le plan est plus petit que la réalité : on multiplie par " + M(n) + ".")]); };
+  const reelPlan = () => { const [n, a0, a1, o] = pk(ECH10), a = R.int(a0, a1), v = a * n;
+    return V("plan-reel-cm", "On dessine " + o + " de " + M(D(v)) + " cm sur un plan à l'échelle " + M("1\\,:\\," + n) + ". Quelle est sa longueur sur le plan (en cm) ?", a, "Sur le plan, les longueurs sont " + M(n) + " fois plus petites : " + M(D(v) + " : " + n + " = " + a) + " cm.",
+      [GS("Longueur sur le plan = longueur réelle : " + M(n) + " = ?", a, M(a) + " cm.")], [TR(v * n, "Le plan est plus petit que la réalité : on divise par " + M(n) + ".")]); };
+  const echLue = () => { const n = pk([25, 50, 200, 500]), a = R.int(2, 6), v = a * n;
+    return V("echelle-lue", "Sur un plan, " + M(a) + " cm représentent " + M(D(v)) + " cm en réalité. L'échelle est " + M("1\\,:\\,n") + ". Que vaut " + M("n") + " ?", n, "Mêmes unités : 1 cm représente " + M(D(v) + " : " + a + " = " + n) + " cm, donc l'échelle est " + M("1\\,:\\," + n) + ".",
+      [GS("1 cm sur le plan représente combien de cm ?", n, M(D(v) + " : " + a + " = " + n) + ".")], [TR(v, "C'est ce que représentent " + a + " cm ; ramène à 1 cm.")]); };
+  const membre = () => { const a = R.int(2, 7), b = R.int(1, 9), x = R.int(2, 6), c = R.int(1, a - 1 || 1), d = a * x + b - c * x;
+    return V("membre-gauche", "On remplace " + M("x") + " par " + M(x) + " dans l'équation " + M(a + "x + " + b + " = " + (c === 1 ? "" : c) + "x" + sg10(d)) + ". Que vaut le membre de gauche ?", a * x + b, M(a + " \\cdot " + x + " + " + b + " = " + (a * x + b)) + ".",
+      [GS(M(a + " \\cdot " + x + " + " + b) + " = ?", a * x + b, M(a * x + b) + ".")], [TR(a * 10 + x + b, M(a + "x") + " veut dire " + M(a + " \\cdot x") + ".")]); };
+  const KM = [[2, "double"], [3, "triple"], [4, "quadruple"]];
+  const nbGuide = () => { const [k, nm] = pk(KM), x = R.int(3, 15), b = R.int(2, 15), c = k * x + b;
+    return V("nombre-guide", "On note " + M("x") + " un nombre. Le " + nm + " de " + M("x") + ", augmenté de " + M(b) + ", vaut " + M(c) + ". Que vaut " + M("x") + " ?", x, "Équation : " + M(k + "x + " + b + " = " + c) + ", donc " + M(k + "x = " + (c - b)) + " et " + M("x = " + x) + ".",
+      [GS("L'équation est " + M(k + "x + " + b + " = " + c) + ". Que vaut " + M(k + "x") + " ?", c - b, M(c + " - " + b + " = " + (c - b)) + "."), GS(M("x") + " = ?", x, M((c - b) + " : " + k + " = " + x) + ".")], [TR(k * (c - b), "On divise par " + k + ".")]); };
+  const perimGuide = () => { const x = R.int(3, 12), d = R.int(2, 8), P = 4 * x + 2 * d;
+    return V("perim-guide", "On note " + M("x") + " la largeur d'un rectangle (en cm). Sa longueur vaut " + M("x + " + d) + ". Son périmètre vaut " + M(P) + " cm. Que vaut " + M("x") + " ?", x, "Équation : " + M("2x + 2(x + " + d + ") = " + P) + ", soit " + M("4x + " + 2 * d + " = " + P) + ", donc " + M("x = " + x) + " cm.",
+      [GS("L'équation se réduit à " + M("4x + " + 2 * d + " = " + P) + ". Que vaut " + M("4x") + " ?", 4 * x, M(4 * x) + "."), GS(M("x") + " = ?", x, M(x) + " cm.")], [TR(P / 4, "La longueur n'est pas égale à la largeur : écris bien les quatre côtés.")]); };
+  const anglesGuide = () => { const a = R.int(5, 30), b = a + R.int(5, 40), x = (180 - a - b) / 3; if (!Number.isInteger(x) || x < 20) return null;
+    return V("angles-guide", "Dans un triangle, on note " + M("x") + " la mesure du plus petit angle (en degrés). Les deux autres mesurent " + M("x + " + a) + " et " + M("x + " + b) + ". Que vaut " + M("x") + " ?", x, "Somme des angles : " + M("x + (x + " + a + ") + (x + " + b + ") = 180") + ", soit " + M("3x + " + (a + b) + " = 180") + ", donc " + M("x = " + x) + "°.",
+      [GS("L'équation se réduit à " + M("3x + " + (a + b) + " = 180") + ". Que vaut " + M("3x") + " ?", 3 * x, M(180 - a - b) + "."), GS(M("x") + " = ?", x, M(x) + "°.")], [TR(60, "Les trois angles ne sont pas égaux.")]); };
+  const eqChoix = () => { const [k, nm] = pk(KM), b = R.int(2, 9), c = R.int(12, 40), moins = R.rand() < 0.5, s = moins ? " - " : " + ";
+    return QC("Le " + nm + " d'un nombre " + M("x") + ", " + (moins ? "diminué" : "augmenté") + " de " + M(b) + ", vaut " + M(c) + ". Quelle équation traduit cette phrase ?",
+      [[M(k + "x" + s + b + " = " + c), ""], [M(k + "(x" + s + b + ") = " + c), "Ici, on prend le " + nm + " de la somme ; la phrase prend d'abord le " + nm + " de " + M("x") + "."], [M("x" + s + b + " = " + k + " \\cdot " + c), "Le " + nm + " porte sur " + M("x") + ", pas sur " + M(c) + "."], [M(k + "x" + (moins ? " + " : " - ") + b + " = " + c), "Regarde le mot « " + (moins ? "diminué" : "augmenté") + " »."]],
+      "Le " + nm + " de " + M("x") + " s'écrit " + M(k + "x") + ", puis on " + (moins ? "retire " : "ajoute ") + M(b) + ".", "eq-choix"); };
+  const aireL10 = () => { const a = R.int(2, 6), b = R.int(2, 5), c = R.int(1, 6), B = a + 2 * b, C = b * c;
+    const e = "x^2+" + B + "*x-" + C;
+    return QE("Une surface est formée de deux rectangles accolés : l'un mesure " + M("x") + " sur " + M("(x + " + a + ")") + ", l'autre " + M(b) + " sur " + M("(2x - " + c + ")") + " (en cm). Exprime l'aire totale de la figure, développée et réduite.", e,
+      "Aire = " + M("x(x + " + a + ") + " + b + "(2x - " + c + ") = x^2 + " + a + "x + " + 2 * b + "x - " + C + " = x^2 + " + B + "x - " + C) + " (cm²).",
+      { ctx: "aire-L", guide: [tGX("Plan : écris l'aire totale comme la somme des aires des deux rectangles (tu peux laisser les parenthèses) :", "x*(x+" + a + ")+" + b + "*(2*x-" + c + ")", M("x(x + " + a + ") + " + b + "(2x - " + c + ")") + "."), tGX("Développe les deux produits :", "x^2+" + a + "*x+" + 2 * b + "*x-" + C, M("x^2 + " + a + "x + " + 2 * b + "x - " + C) + "."), tGX("Réduis :", e, M("x^2 + " + B + "x - " + C) + ".", "reduced")],
+        traps: [tTX("x^2+" + B + "*x-" + c, "Le " + M(b) + " multiplie aussi le " + M(c) + ".")] }); };
+  const progDev = () => { const a = R.int(2, 9), k = R.int(2, 6), K = k + 2, C = k * a;
+    const e = K + "*x-" + C;
+    return QE("Programme de calcul : choisis un nombre " + M("x") + ", soustrais " + M(a) + ", multiplie le résultat par " + M(k) + ", puis ajoute le double du nombre de départ. Exprime le résultat en fonction de " + M("x") + ", développé et réduit.", e,
+      "Résultat : " + M(k + "(x - " + a + ") + 2x = " + k + "x - " + C + " + 2x = " + K + "x - " + C) + ".",
+      { ctx: "prog-dev", guide: [tGX("Plan : écris le programme en une expression (tu peux laisser les parenthèses) :", k + "*(x-" + a + ")+2*x", M(k + "(x - " + a + ") + 2x") + "."), tGX("Développe et réduis :", e, M(K + "x - " + C) + ".", "reduced")],
+        traps: [tTX(K + "*x-" + a, "Le facteur " + M(k) + " multiplie aussi le " + M(a) + "."), tTX(k + "*x-" + (C - 2), "On ajoute le double de " + M("x") + ", pas 2.")] }); };
+  const abPos = () => { const a = R.int(2, 7), b = R.int(2, 7), c = R.int(1, 6), d = R.int(1, 6);
+    return QE("Réduis : " + M(a + "a + " + b + "b + " + c + "a + " + d + "b") + ".", (a + c) + "*a+" + (b + d) + "*b", "On regroupe les termes en " + M("a") + " et les termes en " + M("b") + " : " + M((a + c) + "a + " + (b + d) + "b") + ".",
+      { ctx: "ab-pos", guide: [tGX("Termes en " + M("a") + " : " + M(a + "a + " + c + "a") + " = ?", (a + c) + "*a", M((a + c) + "a") + "."), tGX("Résultat réduit :", (a + c) + "*a+" + (b + d) + "*b", M((a + c) + "a + " + (b + d) + "b") + ".", "reduced")], traps: [tTX((a + b + c + d) + "*a*b", "On n'additionne que des termes semblables.")] }); };
+  const x2Pos = () => { const a = R.int(2, 6), b = R.int(2, 9), c = R.int(1, 5), d = R.int(1, 8);
+    return QE("Réduis et ordonne : " + M(a + "x^2 + " + b + "x + " + c + "x^2 + " + d + "x") + ".", (a + c) + "*x^2+" + (b + d) + "*x", M(a + "x^2 + " + c + "x^2 = " + (a + c) + "x^2") + " et " + M(b + "x + " + d + "x = " + (b + d) + "x") + ".",
+      { ctx: "x2-pos", guide: [tGX("Termes en " + M("x^2") + " ?", (a + c) + "*x^2", M((a + c) + "x^2") + "."), tGX("Résultat :", (a + c) + "*x^2+" + (b + d) + "*x", M((a + c) + "x^2 + " + (b + d) + "x") + ".", "reduced")], traps: [tTX((a + b + c + d) + "*x^2", M("x^2") + " et " + M("x") + " ne sont pas semblables."), tTX((a + b + c + d) + "*x^3", M("x^2") + " et " + M("x") + " ne sont pas semblables.")] }); };
+  const troisPos = () => { const a = R.int(2, 6), b = R.int(2, 9), c = R.int(2, 6), d = R.int(1, 5);
+    return QE("Réduis : " + M(a + "x + " + b + " + " + c + "x + " + d + "x") + ".", (a + c + d) + "*x+" + b, M(a + "x + " + c + "x + " + d + "x = " + (a + c + d) + "x") + ", le nombre " + M(b) + " reste seul : " + M((a + c + d) + "x + " + b) + ".",
+      { ctx: "trois-pos", guide: [tGX("Termes en " + M("x") + " ?", (a + c + d) + "*x", M((a + c + d) + "x") + "."), tGX("Résultat :", (a + c + d) + "*x+" + b, M((a + c + d) + "x + " + b) + ".", "reduced")], traps: [tTX((a + b + c + d) + "*x", "Le nombre " + M(b) + " n'a pas de " + M("x") + " : il reste à part.")] }); };
+  const perimRed = () => { const a = R.int(2, 5), b = R.int(2, 9), c = R.int(1, 4), d = R.int(1, 6), e2 = R.int(2, 6), f = R.int(1, 8), A = a + c + e2, B = b - d + f; if (!B) return null;
+    const e = A + "*x" + (B < 0 ? "-" + -B : "+" + B);
+    return QE("Les côtés d'un triangle mesurent " + M("(" + a + "x + " + b + ")") + ", " + M("(" + c + "x - " + d + ")") + " et " + M("(" + e2 + "x + " + f + ")") + " (en cm). Exprime son périmètre, réduit.", e,
+      "Périmètre = somme des trois côtés : " + M(a + "x + " + b + " + " + c + "x - " + d + " + " + e2 + "x + " + f + " = " + A + "x" + sg10(B)) + " (cm).",
+      { ctx: "perim-red", guide: [tGX("Plan : le périmètre est la somme des trois côtés. Écris-la (tu peux laisser les parenthèses) :", "(" + a + "*x+" + b + ")+(" + c + "*x-" + d + ")+(" + e2 + "*x+" + f + ")", M("(" + a + "x + " + b + ") + (" + c + "x - " + d + ") + (" + e2 + "x + " + f + ")") + "."), tGX("Réduis :", e, M(A + "x" + sg10(B)) + ".", "reduced")],
+        traps: [tTX(A + "*x+" + (b + d + f), "Le côté " + M("(" + c + "x - " + d + ")") + " apporte " + M("-" + d) + ".")] }); };
+  const redTrou = () => { const a = R.int(2, 9), c = R.int(2, 9), b = R.int(1, 9), d = R.int(2, 12), k = d - a + c; if (k === 0 || k === 1 || k === -1) return null;
+    return QE("Quel monôme faut-il ajouter à " + M(a + "x + " + b + " - " + c + "x") + " pour obtenir " + M(d + "x + " + b) + " ?", k + "*x", M(a + "x + " + b + " - " + c + "x = " + (a - c) + "x + " + b) + " ; pour arriver à " + M(d + "x + " + b) + ", il faut ajouter " + M(k + "x") + ".",
+      { ctx: "red-trou", guide: [tGX("Plan : réduis d'abord " + M(a + "x + " + b + " - " + c + "x") + " :", (a - c) + "*x+" + b, M((a - c) + "x + " + b) + ".", "reduced"), tGX("Monôme à ajouter (" + M(d + "x") + " moins " + M((a - c) + "x") + ") ?", k + "*x", M(k + "x") + ".", "reduced")],
+        traps: [tTX((d - a) + "*x", "Réduis d'abord l'expression de départ : le " + M("-" + c + "x") + " compte.")] }); };
+  const monoVol = () => { const a = R.int(2, 5), b = R.int(2, 5), c = R.int(2, 6), K = a * b * c;
+    return QE("Un pavé droit a pour dimensions " + M(a + "x") + ", " + M(b + "x") + " et " + M(c + "y") + " (en cm). Exprime son volume par un monôme.", K + "*x^2*y", "Volume = produit des trois dimensions : " + M(a + "x \\cdot " + b + "x \\cdot " + c + "y = " + K + "x^2y") + " (cm³).",
+      { ctx: "mono-volume", guide: [tGX("Plan : quel produit donne le volume ? (écris-le avec les trois dimensions)", a + "*x*" + b + "*x*" + c + "*y", M(a + "x \\cdot " + b + "x \\cdot " + c + "y") + "."), tGX("Monôme réduit :", K + "*x^2*y", M(K + "x^2y") + ".", "reduced")], traps: [tTX((a + b + c) + "*x^2*y", "On multiplie les coefficients, on ne les additionne pas.")] }); };
+  const monoTrou = () => { const a = pk([2, 3, 4, 5, -2, -3]), b = pk([2, 3, 4, -2, -3, -4]), p = R.int(1, 3), q = R.int(1, 3), P = { x: p + q, y: 1 };
+    return QE("Par quel monôme faut-il multiplier " + M(mono(a, { x: p }, true)) + " pour obtenir " + M(mono(a * b, P, true)) + " ?", mono(b, { x: q, y: 1 }, false), M(mono(a, { x: p }, true) + " \\cdot " + mono(b, { x: q, y: 1 }, true) + " = " + mono(a * b, P, true)) + " : coefficient " + M(a * b + " : " + (a < 0 ? "(" + a + ")" : a) + " = " + b) + ", exposant de " + M("x") + " : " + M(p + q + " - " + p + " = " + q) + ", et il faut un " + M("y") + ".",
+      { ctx: "mono-manquant", guide: [GS("Plan : on cherche le coefficient, puis les lettres. Coefficient ?", b, M(a * b + " : " + (a < 0 ? "(" + a + ")" : a) + " = " + b) + "."), GS("Exposant de " + M("x") + " ?", q, M(p + q + " - " + p + " = " + q) + "."), tGX("Le monôme :", mono(b, { x: q, y: 1 }, false), M(mono(b, { x: q, y: 1 }, true)) + ".", "reduced")],
+        traps: [tTX(mono(-b, { x: q, y: 1 }, false), "Attention au signe du coefficient."), tTX(mono(b, { x: p + q, y: 1 }, false), "Les exposants s'additionnent : il manque seulement " + M("x^{" + q + "}") + ".")] }); };
+  const equivTrou = () => { const a = R.int(2, 7), b = R.int(2, 9), c = pk([2, 3, 4, 5, -2, -3]), K = a + c; if (K === 0 || K === 1) return null;
+    return QE("Quel monôme faut-il écrire à la place des pointillés pour que l'égalité soit vraie pour tout " + M("x") + " ? " + M(a + "(x - " + b + ") + \\ldots = " + K + "x - " + a * b), c + "*x",
+      M(a + "(x - " + b + ") = " + a + "x - " + a * b) + " ; pour obtenir " + M(K + "x - " + a * b) + ", il manque " + M(mono(c, { x: 1 }, true)) + ".",
+      { ctx: "equiv-trou", guide: [tGX("Plan : développe d'abord " + M(a + "(x - " + b + ")") + " :", a + "*x-" + a * b, M(a + "x - " + a * b) + ".", "reduced"), tGX("Monôme manquant ?", c + "*x", M(mono(c, { x: 1 }, true)) + ".", "reduced")],
+        traps: [tTX(K + "*x", "Développe d'abord : il y a déjà " + M(a + "x") + " à gauche.")] }); };
+  // ---------- recomposition, notion par notion ----------
+  grille10("pythfig", { 1: ["1:portail", "1:ecran", "1:rect", "1:diag-face"],
+    2: ["1:losange-carreau|losange-vitrail|losange-panneau", "2:rect-exact", "2:carre", "2:isocele", "2:equi", "2:cyl-baton", "2:pave|cube", "2:trapeze-rect", "2:armoire", "2:poutre", "2:isocele-aire"],
+    3: ["3:isocele-aire", "3:tige", "3:trapeze-rect", "3:chalet", "3:louvre", "3:pyrhaut", "3:boite-diag", "3:pave-exact", "3:hexagone", "3:cyl-baton"] }, true);
+  grille10("pyth", { 1: ["1:hyp", "1:cath", "1:hyp", "1:cath", "1:hyp-nom|egalite|angle-droit|hyp-propriete|quand|hyp-longueurs"],
+    2: ["1:mat|cerfvolant|echelle", "2:echelle-fenetre|rando", "2:tyrolienne", "2:erreur", "2:hyp-exact", "2:cath-exact", "2:aires-carres|aires-cathete", "2:quelle-operation", "2:perimetre", "3:ecran-h", "3:toboggan|rampe", "2:rampe-sol"],
+    3: ["3:terrain", "3:echelle-glisse", "3:jogging", "3:hauteur-angle-droit", "2:tyrolienne", "2:parc"] }, true);
+  grille10("grandmanq", { 1: ["1:tri-haut", "1:rect-larg", "1:carre-cote", "1:r-perim", "2:losange-diag"],
+    2: ["1:rect-double", "2:r-aire", "2:trap-haut", "2:para-base", "2:rect-perim"],
+    3: ["3:r-aire", "3:rect-perim-aire", "3:para-meme-aire", "3:tri-meme-aire", "3:trap-base"] }, true);
+  grille10("airelat", { 1: ["1:prisme-tri", "1:pave-tot", "1:cyl-lat", "1:cyl-lat-pi3", "1:lat-cube", "1:lat-formule|formule-cyl"],
+    2: ["1:crayon", "2:peinture|murs", "2:etiquette", "2:cyl-lat-d", "2:prisme-tot", "2:rouleau", "2:cyl-lat-h", "3:cyl-tot"],
+    3: ["3:pot", "3:lat-h", "3:emballage", "3:murs", "3:cyl-tot-d", "3:prisme-tot"] }, true);
+  grille10("polyreg", { 1: ["1:centre", "1:rapporteur", "1:roue", "1:carre-inscrit|hexagone-compas", "1:construire"],
+    2: ["1:centre-nom", "1:interieur", "2:deduction", "2:somme", "2:carre-diagonale", "2:triangle-un-sur-deux", "2:hexagone-diametre|hexagone-perimetre", "2:possible", "2:n-centre"],
+    3: ["3:aire-apotheme", "3:pavage", "3:n-somme", "3:n-interieur", "3:deduction"] }, true);
+  grille10("disque", { 1: ["1:c-rayon", "1:a-rayon", "1:pi3-perim", "1:sect-quart|arc-quart", "1:formule-aire|formule-perim|formule-arc|formule-secteur", "1:a-en-pi", "1:c-diam"],
+    2: ["1:roue", "1:demi-cercle", "1:rayon", "1:arc-fraction|sect-part", "2:demi-disque", "2:arc-horloge", "2:coins", "2:a-diam", "2:arroseur", "2:rayon-aire", "2:arc|secteur", "2:c-inverse", "2:parts", "2:arc-rayon", "2:a-perim", "3:sect-pi3|arc-pi3", "2:roue-dist", "2:erreur", "2:a-double"],
+    3: ["3:a-prix", "3:tours", "3:secteur-angle", "3:sect-rayon", "3:arc-piste", "3:perim-secteur", "3:arc-angle", "3:sect-reste", "3:couronne", "3:demi-disque-perim"] }, true);
+  grille10("rotation", { 1: ["1:aiguille", "1:polygone", "1:rot180", "1:petite|minutes", "1:rot-proprietes|rot-180-sym", "1:rot-mesures"],
+    2: ["2:etoile", "2:identifier", "2:rot-sens", "2:rot-mesures", "2:eolienne", "2:rot-tours", "3:rot90", "3:erreur-sens"],
+    3: ["3:grande-roue", "3:v27-rot-demi", "3:rot-tours", "3:rot90-centre", "3:v27-rot-horaire", "3:rot90"] }, true);
+  grille10("repere", { 1: ["1:abscisse-donnee", "1:ordonnee", "1:lire-coord", "1:abscisse", "1:longueur", "1:sur-droite"],
+    2: ["2:demi-unite", "2:longueur-lue", "2:sym-centre", "2:milieu-lu", "2:milieu", "3:aire-lue"],
+    3: ["3:aire", "3:quatrieme-sommet", "3:triangle", "2:parallelogramme"] }, true);
+  grille10("voldecomp", { 1: ["1:cuve-frac", "1:cubes", "1:accoles", "1:coin", "1:rangement"],
+    2: ["1:citerne", "2:boite-aux-lettres", "2:trou", "2:escalier", "2:bassin", "2:cyl-creux", "2:robinet", "2:pluie", "2:piscine-l", "2:maison", "2:hauteur-eau", "2:perce"],
+    3: ["3:cyl-creux", "3:maison", "3:aquarium-frac", "3:verres-cyl", "3:vidange", "3:bassin", "3:hauteur-eau", "3:boite-aux-lettres"] }, true);
+  grille10("vol", { 1: ["1:pave", "1:cylindre", "1:cyl-base-h", "1:base-h", "1:cubes-unite", "1:formule-vol"],
+    2: ["1:prisme", "1:hauteur-simple", "2:cyl-pi3", "2:pave-dim", "2:verre|canette|conserve", "2:tente", "2:trapeze", "2:aquarium|bac"],
+    3: ["3:prisme-h", "3:tuyau", "3:cyl-litres", "3:prisme-rect", "3:tente", "3:cyl-h", "3:trapeze", "3:cyl-r"] }, true);
+  grille10("echelle", { 1: ["1:agrandi", rt(planCm), rt(reelPlan), rt(echLue)],
+    2: ["1:plan-mur", "1:reel-carte", "1:trouver-n1", "2:erreur", "2:trouver-n", "2:carte-reel", "2:reel-maquette|maquette-reel"],
+    3: ["3:maquette-n", "3:deux-cartes", "3:echelle-agrandi", "3:plan"] });
+  tech("echelle", 0, "plan-cm"); tech("echelle", 1, "plan-reel-cm"); tech("echelle", 2, "echelle-lue");
+  grille10("pente", { 1: ["1:droite", "1:toboggan", "1:pente-route", "1:denivele"],
+    2: ["1:horiz-simple", "2:chemin", "2:rampe", "2:erreur-km", "2:gravir", "2:descente", "2:comparer"],
+    3: ["3:pente-carte", "3:altitude", "3:comparer", "3:route-km", "3:carte-echelle"] });
+  grille10("pct", { 1: ["1:calc", "1:college", "1:part-pct", "1:complement-pct", "1:pct-fraction", "1:lait"],
+    2: ["1:baisse", "2:pct-reste", "2:erreur", "2:pct-de-pct", "2:pct-comparer", "2:reduction"],
+    3: ["3:hausse-depart", "3:baisse-depart", "3:pct-comparer", "3:pct-de-pct", "3:club-depart", "3:erreur"] });
+  grille10("pctvar", { 1: ["1:hausse", "1:baisse", "1:coefficient", "1:coef-qcm", "2:quotidien"],
+    2: ["1:taux", "2:methode-qcm", "2:erreur", "2:retour", "2:offres", "2:affaire", "3:successives"],
+    3: ["1:avant-hausse", "3:tva-tva", "3:avant-baisse", "3:depart2", "3:tva-ht"] });
+  grille10("vitesse", { 1: ["1:train", "1:tgv", "1:oiseau", "1:voiture", "1:bateau", "1:avion", "1:rando", "1:velo", "1:course", "1:orage", "1:faucon"],
+    2: ["2:bateau-m|train-m|aviron-m|car-m|camion-m|bus-m|velo-m|voiture-m", "2:chenille|escargot|glacier", "2:estim-voiture|estim-camion|estim-car|estim-tgv"],
+    3: ["3:bolt|flojo|400m|1500m", "3:erreur", "3:montagne-km|orage-km"] });
+  grille10("carres", { 1: ["1:carre", "1:racine", "1:cube", "1:aire|chaises|potager"],
+    2: ["2:cube-dec", "2:decimal", "2:carre-3chiffres", "2:somme-carres", "3:encadrer", "3:racine-somme", "3:cube-dec"],
+    3: ["3:terrasse-bordure", "3:cube-boite|cube-de|cube-glace", "3:decimal-petit"] });
+  grille10("rac", { 1: ["1:carre-parfait", "1:racine-cubique", "1:carrelage|jardin|terrain"],
+    2: ["1:racine-decimal", "2:racine-fraction", "2:rac-calc", "2:arete-boite|arete-de", "2:erreur", "2:perimetre-tapis|perimetre-salle"],
+    3: ["3:cube-aire", "3:perimetre-champ", "3:deux-carres", "3:meme-aire-terrasse|meme-aire-rectangle", "3:arete-aquarium"] });
+  grille10("racenc", { 1: ["1:rac-vs-entier", "1:proche", "1:n-max-ent", "1:cote-carre", "1:rac-entier", "1:encadre-haut|encadre-bas", "1:comparer"],
+    2: ["2:compte-n", "2:rac-estimer", "2:ranger", "2:rac-somme", "2:dixieme", "2:entre-racines", "2:ranger-mixte", "2:ranger-eval", "2:rac-decimal"],
+    3: ["3:compte-n", "3:entre-racines", "3:plus-grand-n", "3:dixieme", "3:ranger-eval"] });
+  grille10("sci", { 1: ["1:grand", "1:versdec", "1:petit", "1:lune|cheveu|dist|pop|bacterie|coeur|virus"],
+    2: ["2:comparer", "2:renorm", "2:km6|dist-km", "2:nm|um|mg", "2:egales", "3:renorm-petit", "3:somme"],
+    3: ["3:km3|km2", "3:dm3|cm3|mm2|cm2", "3:egales"] });
+  grille10("scicalc", { 1: ["1:prod", "1:quot", "1:ordi|dechets|abeilles|fibre"],
+    2: ["1:prod-renorm", "2:quot-renorm", "2:prodneg", "2:erreur", "2:feuille|gouttes|sable|globules"],
+    3: ["3:carre", "3:frac", "3:lumiere|riz", "3:abeille|terrelune|fourmi", "3:billets"] });
+  grille10("fracmul", { 1: ["1:division", "1:entierx", "1:produit", "1:sentier|cantine|velo"],
+    2: ["2:signes", "2:parentier", "2:eval-div", "2:erreur", "2:ruban|bouteilles|recette", "3:escargot"],
+    3: ["3:parendiv", "3:heritage", "3:priofrac", "3:etagee"] });
+  grille10("eq1", { 1: ["1:simple", "1:negatif", "1:deuxcotes", "1:qcm-solution", "1:equiv-etape"],
+    2: ["1:fraction", "1:balance", "1:paren-droite", "2:pense-nombre", "2:coef-decimal|decimaux", "2:parentheses|moins-paren", "2:carres-simples", "2:erreur", "2:balance-2", "3:coef-fraction"],
+    3: ["3:parametre", "3:perimetre", "3:tarifs", "3:paren3|decparen", "3:dec-deuxparen|carres-deux", "3:indeterminee|impossible"] });
+  grille10("eqfrac", { 1: ["1:numerateur", "1:coefficient", "1:xsura", "1:diviser"],
+    2: ["1:deuxfractions", "1:tiers-moitie", "2:xdeuxcotes", "2:croix"],
+    3: ["3:sommefractions", "3:troupeau", "3:erreur", "3:deuxnumerateurs"] });
+  grille10("eqverif", { 1: ["1:lequel", "1:verif-oui-non", "1:lequel-rel", rt(membre)],
+    2: ["1:verif-trouve", "1:verif-tous", "2:v27-ver-seul", "2:verif-combien", "2:lequel-rel"],
+    3: ["3:v27-ver-p", "3:verif-combien", "3:combien-x2", "3:v27-ver-seul"] });
+  tech("eqverif", 0, "membre-gauche");
+  grille10("probeq", { 1: [rt(nbGuide), rt(perimGuide), rt(anglesGuide), rt(eqChoix)],
+    2: ["1:angles-rect", "1:calculatrices", "1:ages", "1:consecutifs", "1:notes", "2:angles|trapeze", "2:ferme", "2:entrees", "2:fractions", "2:ages-double", "2:reduction", "2:tirelire"],
+    3: ["3:billets", "3:suite", "3:ages-capitaine", "3:tarifs", "3:restaurant", "3:salaire", "3:partage", "3:poursuite"] });
+  tech("probeq", 0, "nombre-guide", "eq-choix"); tech("probeq", 2, "perim-guide", "angles-guide");
+  grille10("distrib", { 1: ["1:simple", "1:lettre", "1:v27-dist-aire", "2:trinome"],
+    2: ["1:dev-plus", "1:negatif", "1:v27-dist-moins", "2:erreur", "2:deuxsimples", "2:deuxdev", "2:trinome-neg"],
+    3: ["3:dec-deux", "3:troisdev", "3:deuxlettres", rt(aireL10), rt(progDev)] });
+  tech("distrib", 2, "aire-L", "prog-dev");
+  grille10("reduire", { 1: ["1:lin", rt(abPos), rt(x2Pos), rt(troisPos)],
+    2: ["1:ab", "1:x2", "1:trois", "2:desordre", "2:xy", "2:decimaux", "2:prod-reduire", "3:erreur"],
+    3: ["3:a2b", "3:deg-haut", "3:fractions", rt(perimRed), rt(redTrou)] });
+  tech("reduire", 0, "trois-pos", "perim-red", "red-trou"); tech("reduire", 1, "x2-pos"); tech("reduire", 2, "ab-pos");
+  grille10("monomes", { 1: ["1:simple", "1:exposants", "1:vocab-partie|vocab-coef|vocab-degre"],
+    2: ["1:carre", "1:signe", "2:eval-trois", "2:trois", "2:vocab-semblables", "2:erreur", "2:deuxlettres", "2:vocab-degre-produit"],
+    3: ["3:trois", "3:prod-reduire", "3:eval-trois", rt(monoVol), rt(monoTrou)] });
+  tech("monomes", 2, "mono-volume", "mono-manquant");
+  grille10("litconv", { 1: ["1:interp-mots|interp|interp-figure|interp-prix|interp-struct|sens", "1:ordre-ecriture|plus-court|ecriture-courte|ecr-somme", "1:intrus|equiv-developpe|equiv-vf|conv-verif", "1:carre-coef|parenthese-carre", "1:interp-formule"],
+    2: ["1:interp-inverse", "2:court-signes", "2:contre-exemple", "2:interp-sit|interp-lettre|interp-prog", "2:contre-ex-qcm", "2:test-valeur", "2:equiv-reduire", "2:moins-carre", "3:equiv-aire", "3:equiv-deuxsimples"],
+    3: ["3:test-valeur", "3:conv-pieges", "3:compte-equiv", rt(equivTrou)] });
+  tech("litconv", 1, "equiv-trou");
+  grille10("tabval", { 1: ["1:lire-image", "1:affine", "1:carre", "1:ax2", "1:point-graphe|forme-graphe"],
+    2: ["1:lire-antecedent", "1:tableau", "2:tableau-lu", "2:sens-parabole", "2:location", "2:ax2-neg", "2:second-degre", "2:deux-antecedents", "2:antecedent", "3:produit"],
+    3: ["3:antecedent-hors", "3:chute", "3:prolonger", "3:ax2-ante", "3:trouver-a"] });
+  grille10("affine", { 1: ["1:b-lu", "1:image-lue", "1:image", "1:type"],
+    2: ["1:taxi|velo", "2:expression-lue", "2:antecedent", "2:pente-fraction", "2:graphe", "2:tracer"],
+    3: ["3:temperature", "3:forfaits", "3:deux-points", "3:expression-fraction"] });
 
   // ===================== installation =====================
   for (const id of Object.keys(L10)) for (const lv of [1, 2, 3]) { const f = () => L10[id][lv](); f.co = [10]; f.only = true; f.d10 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
