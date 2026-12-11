@@ -69,7 +69,7 @@ window.ensurePacks = () => Promise.resolve();
          (moyen régulier, graines 3, 4, 2, 5, 6 ; puis irrégulier, graines 3 à 6 ; plan sous le plafond, niveau moyen < 3) et on exige le même effet qu'avant (+40 Mathélo) ;
          aucun élève hors plancher = échec. Élève en difficulté : règle de la partie D bis (plan identique), testée plus bas. */
       const niv0 = () => { const L = []; for (let g = 1; g <= 10; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(state)), ["app", "app", "defi", "rev"])).forEach((e) => L.push(+String(e).split("|")[1] || 1)); return avg(L); };
-      let gr = null; const CAND = [["moyen_regulier", 3], ["moyen_regulier", 4], ["moyen_regulier", 2], ["moyen_regulier", 5], ["moyen_regulier", 6], ["irregulier", 3], ["irregulier", 4], ["irregulier", 5], ["irregulier", 6]];
+      let gr = null; const CAND = [["moyen_regulier", 3], ["moyen_regulier", 4], ["moyen_regulier", 2], ["moyen_regulier", 5], ["moyen_regulier", 6], ["irregulier", 3], ["irregulier", 4], ["irregulier", 5], ["irregulier", 6], ["moyen_regulier", 7], ["moyen_regulier", 8], ["irregulier", 7], ["irregulier", 8], ["moyen_regulier", 9], ["irregulier", 9]]; /* 11.12 (/contenu N3 c) : N1 de 9e « mâchés », les graines 2–6 finissent toutes au plancher en 9e : graines 7–9 ajoutées */
       /* 1er passage : sous le plafond de niveaux ; sinon (MP1 : plan déjà vers 3,2) le premier hors plancher, mesuré au Mathélo des items */
       for (const plaf of [true, false]) { for (const [pf, g] of CAND) {
         SimEleves.simulate(cl, pf, { semaines: 5, graine: g });

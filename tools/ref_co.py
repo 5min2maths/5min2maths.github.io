@@ -388,7 +388,7 @@ FORMES9 = {
     "9NO1.04": {"deccomp": ["droite", "milieu", "graduation-pas", "droite-lettre", "droite-placer", "droite-ecart", "droite-frac", "droite-reperes", "droite-cm"]},
     "9NO1.05": {"deccomp": ["deux", "plusgrand", "somme-compare", "ranger", "ecritures", "entre", "suivant", "egaux", "chiffre-manquant", "classement"]},
     "9NO1.06": {"decarr": ["encadrer", "encadrer-dizaine", "defaut-exces", "plusgrand-arr"]},
-    "9NO1.07": {"decarr": ["arr-dixieme", "arr-unite", "arr-centieme", "retenue", "arr-piege", "dizaine-centaine"]},
+    "9NO1.07": {"decarr": ["arr-dixieme", "arr-unite", "arr-centieme", "retenue", "arr-piege", "dizaine-centaine", "dizaine-centaine-1"]},
     "9NO2.01": {"tradexpr": ["vocabulaire", "double-somme", "triple-diff", "quotient-somme", "somme-produit", "prod-somme-diff", "diff-prod-quot", "moitie-produit", "livret"]},
     "9NO2.08": {"prio": ["calculatrice", "barre", "gauche-droite", "touches", "calc-carre", "calc-paren", "calc-quotient", "calc-estimer", "calc-puiss"]},
     "9NO3.02": {"prio": ["div", "pm", "2prod", "gauche-droite", "longue", "paren", "crochet", "barre", "crochet3", "carre-pos", "quotient-carre", "puiss-dec", "puiss-epreuve", "achat", "piscine", "taxi", "erreur", "prio-cible"]},
@@ -417,8 +417,8 @@ FORMES9 = {
     "9FA1.01": {"proptab": ["reco-tab", "coef-prix", "mult-par", "coef", "reco-propriete", "reco-promo", "reco-quel-tableau", "reco-corriger", "coef-inverse"], "prop": ["reco"]},
     "9FA1.02": {"prop": ["pommes", "cahiers", "tissu", "conso", "robinet", "recette", "machine", "imprimante", "prix-decimal", "recette-max", "autonomie"], "proptab": ["tab-1", "tab-2", "par-personne", "complete", "complete-somme", "tab-inverse"]},
     "9FA2.01": {"litelab": ["phrase", "carre", "phrase-somme", "plus-court", "puissance-qcm", "sens", "conv-carre", "conv-parenth", "erreur-ecriture"]},
-    "9FA2.03": {"litelab": ["aire", "pave", "decoupe", "entiers", "prix", "suite-expression", "perim-expr", "age", "billets"]},
-    "9DO1.01": {"diagr": ["barres", "secteur-effectif", "moyenne", "v27-moy-somme", "v27-moy-lecture", "v27-moy-vélo", "v27-moy-saut", "notes", "moy-atteindre", "moy-correction", "moy-groupes"], "fctlec": ["lire-max", "duree-hausse", "lire-image", "difference"]},
+    "9FA2.03": {"litelab": ["aire", "pave", "decoupe", "entiers", "prix", "suite-expression", "perim-expr", "billets", "pave-total", "allee", "sortie", "programme-expr"]},  # 11.12 (/contenu N3 c) : age (hors programme de 9e) retiré
+    "9DO1.01": {"diagr": ["barres", "secteur-effectif", "moyenne", "v27-moy-somme", "v27-moy-lecture", "v27-moy-vélo", "v27-moy-saut", "notes", "moy-atteindre", "moy-correction", "moy-groupes"], "fctlec": ["lire-max", "duree-hausse", "lire-image", "difference", "quand-valeur", "coef-graphe", "taux-moyen", "variation-totale", "coef-inverse", "tarif-lu", "lire-image-1", "lire-max-1", "valeur-max-1"]},
 }
 RICHE9 = ROOT / "src" / "riche_9.js"
 
