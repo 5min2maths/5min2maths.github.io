@@ -9,6 +9,15 @@ enregistrés dans localStorage, bouton de téléchargement. Formules rendues par
 import html, json, re, subprocess, sys
 from pathlib import Path
 
+
+def figcss():
+    """11.12 : styles des figures de l'app (variables :root, .f-*, .fig), sinon les SVG s'affichent en aplats noirs sans traits
+    (planche 11e : « la figure de l'œil est bizarre »)."""
+    css = re.sub(r"/\*.*?\*/", "", (Path(__file__).resolve().parent.parent / "src" / "style.css").read_text(encoding="utf-8"), flags=re.S)
+    root = re.search(r":root\s*{[^}]*}", css)
+    rules = [r.strip() for r in re.findall(r"[^{}]+{[^{}]*}", css) if re.search(r"\.f-|\.fig\b", r.split("{")[0]) and "@" not in r]
+    return "<style id='figcss'>" + (root.group(0) if root else "") + "".join(rules) + "</style>"
+
 R = Path(__file__).resolve().parent.parent
 JS = r"""<pre id="out">x</pre><script>
 const out=[];try{
@@ -77,7 +86,7 @@ def main():
              'document.getElementById("dl").onclick=()=>{const txt=rows.map(d=>{const v=S[d.dataset.k]||{};return d.dataset.k+" | "+(v.v||"—")+(v.r?" | "+v.r:"");}).join("\\n");'
              'const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=' + json.dumps(f"difficulte_{cl}_{jour}_avis.txt") + ';a.click();};save();</script>')
     sortie.parent.mkdir(parents=True, exist_ok=True)
-    sortie.write_text("\n".join(H) + "\n", encoding="utf-8")
+    sortie.write_text("\n".join(H).replace("</title>", "</title>" + figcss(), 1) + "\n", encoding="utf-8")
     print(f"{sortie} : {len(ids)} notions")
 
 
