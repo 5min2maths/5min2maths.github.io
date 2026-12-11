@@ -156,6 +156,10 @@ T13.decomp=[["Trouver la fonction intérieure g",["dec-g-puiss","v27-dec2-rac","
 C13L.decomp=["Intérieur d'une puissance ou d'une racine, extérieur, ordre de composition","Extérieur d'une fraction, intérieur, trois fonctions","Forme canonique, somme, intérieur, maximum par décomposition"];
 
 Object.assign(C2C13,{cubeSimple,pointSym,recipAffFrac,racineVal,verifRecip,compoRecip,recipPoints,recipInter,sansAbs,absCarre,absSommeEq,absDeux,contParam2,troisMorceaux,domaineSimple,compoFracVal,compoEq,compoParam,injChoix,imageIntervalle,restreindreNeg,preimageNeg,restreindreNegFrac,decOrdre,decTrois,decFFrac,decMax});
+
+{const G=globalThis.C2C13.grille13;
+G("recip",{1:["1:recip-n3-0","1:recip-valeur","1:point-symetrique","1:cube-simple"],2:["1:recip-intersection","2:racine-valeur","2:recip-n2-0","2:recip-affine-frac","2:verif-recip"],3:["3:racine","3:recip-points","3:parabole-restreinte","3:sommet-restreint","3:compo-recip","3:cube"]});
+G("bijection",{1:["1:v27-bij-gauche","1:injective-choix","1:v27-bij-preimage","1:bij-canonique"],2:["2:restreindre-neg","2:image-intervalle","2:v27-bij2-gauche","2:v27-bij2-preimage"],3:["3:restreindre-frac","3:image-intervalle-neg","3:preimage-neg","3:compter-injectives"]});}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

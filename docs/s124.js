@@ -166,6 +166,19 @@ T13.ineqgraph=[["Signe de f : courbe au-dessus ou au-dessous de l'axe (asymptote
 C13L.ineqgraph=["Lire f(x) ≷ 0, f(x) ≷ k, f(x) ≷ g(x), compter les entiers","Asymptote verticale, zéro double, solutions entières, trois intersections","Zéro double, encadrement, intersection à calculer, trois intersections"];
 
 Object.assign(C2C13,{pmul,prod,padd,ptrim,pval,pT,pS,pdiv,xm,plusP,xmS,DIVS,racineTest,divX2,quotReste,divDeg2Reste,restePuiss,resteDeux,horner2x,zerosT,evidenceZeros,produitNul,bicSimple,factComplet,deg4Rat,tricarree,factDeg4,comportement,signeIntervalle,zerosPointVal,deuxConditions,boite,OPS,OPT,NEG,ssT,evidence2,diffCarres,produit4});
+
+{const G=globalThis.C2C13.grille13;
+const zerosFact=()=>{const a=nz(-7,7),b=nz(-7,7),c=pk([1,3,5,-1,-3]);if(a===b)return null;
+return QSet("Résous "+M("(x"+tm(-a,"",false)+")(x"+tm(-b,"",false)+")(2x"+tm(-c,"",false)+") = 0")+". Sépare les solutions par « ; ».",[a,b,c/ 2],
+"Un produit est nul si l'un de ses facteurs est nul : "+M("x = "+fT(a))+", "+M("x = "+fT(b))+" ou "+M("2x = "+fT(c))+", soit "+M("x = "+fS(c/ 2))+".",
+{ctx:"zeros-facteurs",guide:[GR("Le facteur "+M("2x"+tm(-c,"",false))+" s'annule pour "+M("x")+" = ?",c/ 2,M(fS(c/ 2))+".")]});};
+const valP=()=>{const a=pk([-2,-1,1,2,3]),b=ri(-5,5),c=ri(-9,9),d=ri(-12,12),v=a**3+b*a*a+c*a+d;
+return QN("Soit "+M("P(x) = x^3"+tm(b,"x^2",false)+tm(c,"x",false)+tm(d,"",false))+". Calcule "+M("P("+fT(a)+")")+".",v,
+M("P("+fT(a)+") = "+par(a)+"^3"+(b?" + "+par(b)+" \\cdot "+par(a)+"^2":"")+(c?" + "+par(c)+" \\cdot "+par(a):"")+(d?" + "+par(d):"")+" = "+fT(v))+"."+(v?"":" Donc "+M(fT(a))+" est une racine de "+M("P")+"."),
+{ctx:"valeur-P",guide:[GR(M(par(a)+"^3")+" = ?",a**3,M(fT(a**3))+"."),GR(M("P("+fT(a)+")")+" = ?",v,M(fT(v))+".")],traps:[TR(-(a**3)+b*a*a+c*a+d,M(par(a)+"^3")+" : attention au signe.")]});};
+G("polyfact",{1:["1:produit-nul",zerosFact,valP,"1:evidence-zeros"],2:["1:bicarree-simple","1:racine-donnee","2:racine-evidente","2:factor-complet","2:bicarree","2:bicarree-neg"],3:["3:racine-frac","3:factor-deg4","3:tricarree","3:deg4-rationnelles"]});
+G("polydiv",{1:["1:racine-test","1:quotient-xa","1:reste-xa","1:div-x2"],2:["2:quotient-reste","2:div-deg2-reste","2:reste-puissance","2:param-k"],3:["3:reste-deux","3:divisible-deg2","3:division-deg2","3:horner-2x"]});
+for(const[id,i,c]of[["polyfact",0,"zeros-facteurs"],["polyfact",0,"valeur-P"]])if(T13[id]&&T13[id][i])T13[id][i][1].push(c);}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

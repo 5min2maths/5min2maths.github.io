@@ -349,6 +349,17 @@ return choose("Le segment "+M("[AB]")+" est un diamètre d'un cercle de centre "
 "Le triangle "+M("ABC")+" est rectangle en "+M("C")+" seulement si "+M("C")+" est sur le cercle de diamètre "+M("[AB]")+", c'est-à-dire si "+M("OC")+" vaut le rayon ("+M(r)+" cm). Ici "+M("OC = "+oc)+" cm : "+(w===0?"oui.":w===1?"non, "+M("C")+" est à l'intérieur.":"non, "+M("C")+" est à l'extérieur."),
 {ctx:"rectangle-oc",guide:[GS("Distance du centre au point "+M("C")+" comparée au rayon "+M(r)+" : "+M("OC")+" − rayon = ?",oc-r,M(oc+" - "+r+" = "+(oc-r))+"."),GS("Numéro de la bonne réponse ?",w+1,"("+(w+1)+").")]});},
 
+
+"long-cercle":()=>{const[a,b,c]=pk(TRIP),k=pk([1,2]),A=a*k,B=b*k,C=c*k,sw=R.rand()<0.5,x=sw?B:A,y=sw?A:B;
+return Qv("Un triangle "+M("ABC")+" a pour côtés "+M("AB = "+C)+" cm et "+M("AC = "+x)+" cm. Quelle longueur faut-il donner à "+M("[BC]")+" (en cm) pour que le point "+M("C")+" soit sur le cercle de diamètre "+M("[AB]")+" ?",y,
+M("C")+" est sur le cercle de diamètre "+M("[AB]")+" exactement quand l'angle en "+M("C")+" est droit (cercle de Thalès) : "+M("BC^2 = AB^2 - AC^2 = "+C*C+" - "+x*x+" = "+y*y)+", donc "+M("BC = "+y)+" cm.",
+{ctx:"long-cercle",guide:[GS("Pour que "+M("C")+" soit sur le cercle de diamètre "+M("[AB]")+", l'angle en "+M("C")+" doit être droit : "+M("[AB]")+" est l'hypoténuse. "+M("BC^2 = AB^2 - AC^2")+" = ?",y*y,M(C*C+" - "+x*x+" = "+y*y)+"."),GS(M("BC")+" (cm) ?",y,M("\\sqrt{"+y*y+"} = "+y)+" cm.")],
+traps:[TR(Math.sqrt(C*C+x*x),M("[AB]")+" est le diamètre, donc l'hypoténuse : on soustrait."),TR(y*y,"C'est "+M("BC^2")+" : prends la racine."),TR(C/ 2,"Ça, c'est le rayon du cercle.")]});},
+"rayon-circ":()=>{const[a,b,c]=pk(TRIP),k=pk([1,2,3]),A=a*k,B=b*k,C=c*k;
+return Qv("Le triangle "+M("RST")+" est rectangle en "+M("T")+", avec "+M("RT = "+A)+" cm et "+M("ST = "+B)+" cm. Quel est le rayon du cercle qui passe par ses trois sommets (en cm) ?",C/ 2,
+"Le triangle est rectangle en "+M("T")+" : son cercle circonscrit a pour diamètre l'hypoténuse "+M("[RS]")+" (cercle de Thalès). "+M("RS^2 = "+A+"^2 + "+B+"^2 = "+C*C)+", "+M("RS = "+C)+" cm ; rayon "+M(C+" : 2 = "+String(C/ 2).replace(".","{,}"))+" cm.",
+{ctx:"rayon-circ",guide:[GS("Le centre du cercle est le milieu de l'hypoténuse. Hypoténuse "+M("RS")+" (cm) ?",C,M("\\sqrt{"+A*A+" + "+B*B+"} = "+C)+" cm."),GS("Rayon (cm) ?",C/ 2,M(C+" : 2 = "+String(C/ 2).replace(".","{,}"))+" cm.")],
+traps:[TR(C,"C'est le diamètre : le rayon en est la moitié."),TR((A+B)/ 2,"Le diamètre est l'hypoténuse (Pythagore), pas la somme des côtés.")]});},
 "angle-chaine":()=>{const b=2*R.int(20,70),t=b;
 const fig=circ({A:180,B:0,C:t},["AB","BC","CA","OC"],[["O","B","C",b+"°",16],["B","A","C","?",22]]);
 return Qv(OC+M("[AB]")+" est un diamètre et "+M("C")+" un point du cercle. "+M("\\widehat{BOC} = "+b+"°")+". Combien mesure "+M("\\widehat{ABC}")+" ?",90-b/ 2,
@@ -366,11 +377,12 @@ M("AC^2 + BC^2 = "+a0*a0+" + "+b*b+" = "+s)+" et "+M("AB^2 = "+c*c)+(yes?" : ég
 {ctx:"sur-cercle",guide:[GS(M("AC^2 + BC^2")+" = ?",s,M(a0*a0+" + "+b*b+" = "+s)+"."),GS(M("AB^2")+" = ?",c*c,M(c*c)+"."),GS("Numéro de la bonne réponse ?",yes?1:2,yes?"(1).":"(2).")]});},
 };
 {
+const NF=(f)=>()=>{const q=f();if(q)delete q.fig;return q;};
 const byCtx=(lv,cx)=>CT[lv].filter((f)=>{for(let s=0;s<40;s++){try{const q=f();if(q&&q.ctx===cx)return true;}catch(e){}}return false;});
 const L11={
 1:[...byCtx(1,"thales-sommet"),...byCtx(1,"cote"),...byCtx(2,"angle"),CT11.milieu],
-2:[...byCtx(2,"circonscrit"),...byCtx(3,"decoupe"),CT11["rectangle-oc"]],
-3:[...byCtx(3,"aire"),CT11["angle-chaine"],CT11["sur-cercle"]],
+2:[...byCtx(2,"circonscrit"),...byCtx(3,"decoupe"),CT11["rectangle-oc"],CT11["sur-cercle"]],
+3:[...byCtx(3,"aire").map(NF),NF(CT11["angle-chaine"]),CT11["long-cercle"],CT11["rayon-circ"]],
 };
 if(typeof VARX!=="undefined")for(const lv of[1,2,3]){const f=C11(()=>pk(L11[lv])());f.co=[11];f.only=true;VARX.cercthales=VARX.cercthales||{};VARX.cercthales[lv]=(VARX.cercthales[lv]||[]).concat([f]);}
 globalThis.CO_X=globalThis.CO_X||{hors:{},txt:{}};
@@ -407,6 +419,16 @@ cercthales:[
 const ALL={angles:ANG,cercthales:CT};
 for(const[id,lv]of Object.entries(ALL)){
 GEN[id]=(d)=>pickForm(lv[Math.min(Math.max(d,1),3)]);
+
+
+
+if(id==="angles"&&typeof VARX!=="undefined"){
+const byC=(l,cs)=>lv[l].filter((f)=>{for(let t=0;t<40;t++){try{const q=f();if(q&&cs.includes(q.ctx))return true;}catch(e){}}return false;});
+const NF=(f)=>()=>{const q=f();if(q)delete q.fig;return q;};
+const L={2:lv[2].concat(byC(3,["chaine-proprietes","paralleles-ou-non"])),3:byC(3,["chaine-cercle","chaine-diametre","equation-cercle","equation","para-iso","plat"]).map(NF)};
+for(const l of[2,3]){if(!L[l].length)continue;const f=()=>{for(let t=0;t<14;t++){const q=pk(L[l])();if(q&&(l<3||!/marqu/.test(q.q))){q.co=[11];return q;}}return null;};
+f.co=[11];f.only=true;f.lv11=true;VARX.angles=VARX.angles||{};VARX.angles[l]=(VARX.angles[l]||[]).filter((g)=>!(g.only&&g.co&&g.co.includes(11))).concat([f]);}
+}
 if(typeof VAR!=="undefined")VAR[id]={};
 if(typeof PROB!=="undefined")delete PROB[id];
 PROB_EXTRA[id]=PROBS[id];
@@ -433,7 +455,7 @@ cercthales:[
 
 ["Cercle de Thalès : reconnaître l'angle droit, réciproque",["thales-sommet","milieu","rectangle-oc","sur-cercle"]],
 ["Cercle de Thalès : calculs d'angles",["angle","decoupe","angle-chaine"]],
-["Cercle de Thalès et Pythagore : côtés, rayon du cercle circonscrit, aire",["cote","circonscrit","aire"]],
+["Cercle de Thalès et Pythagore : côtés, rayon du cercle circonscrit, aire",["cote","circonscrit","aire","long-cercle","rayon-circ"]],
 ["Tangente au cercle (perpendiculaire au rayon)",["tangente","tangente-angle","rayon","deux-tangentes","tangentes-angle"]],
 ],
 });
@@ -804,7 +826,10 @@ add11("thales",1,[old("thales",1,["AE"]),old("thales",1,["DE"]),old("thales",1,[
 add11("thales",2,[old("thales",1,["immeuble","arbre","mat"]),old("thales",2,["semblables-aire"]),old("thales",2,["papillon-dec","decimal"]),old("thales",2,["erreur"]),old("thales",2,["homme-ombre"]),old("thales",2,["DB"])]);
 add11("thalesrec",1,[old("thalesrec",1,["AB"]),old("thalesrec",1,["papillon"]),old("thalesrec",1,["AC"]),old("thalesrec",1,["para-oui-non"])]);
 add11("thalesrec",2,[old("thalesrec",1,["toit","etagere"]),old("thalesrec",2,["decimaux"]),old("thalesrec",2,["para-somme"]),old("thalesrec",2,["papillon-oui-non"]),old("thalesrec",2,["contraposee"])]);
-add11("thalesrec",3,[old("thalesrec",1,["compter"]),old("thalesrec",3,["prouver-calculer"]),old("thalesrec",3,["EC"]),old("thalesrec",3,["compter-decimaux"]),old("thalesrec",3,["papillon-BC"])]);
+
+const NF=(f)=>()=>{const q=f();if(q){delete q.fig;q.q=String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/,"");}return q;};
+add11("thales",3,[NF(old("thales",3,["trapeze"])),NF(old("thales",3,["puits"])),NF(old("thales",3,["etang","riviere"])),NF(old("thales",3,["equation"])),NF(old("thales",3,["papillon-somme"]))]);
+add11("thalesrec",3,[old("thalesrec",1,["compter"]),NF(old("thalesrec",3,["prouver-calculer"])),NF(old("thalesrec",3,["EC"])),NF(old("thalesrec",3,["compter-decimaux"])),NF(old("thalesrec",3,["papillon-BC"]))]);
 }
 })();
 

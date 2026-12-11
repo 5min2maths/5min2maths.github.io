@@ -119,13 +119,18 @@ traps:[TR(((s*hk)/ 2)*Math.sqrt(3),"C'est un seul triangle : l'hexagone en conti
 
 const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
 const L11={};
-const add=(id,lv,fns)=>{(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return GEN[id](lv);});};
+
+const nofigPy=(f)=>()=>{const q=f();if(q){delete q.fig;q.q=String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/,"");}return q;};
+const add=(id,lv,fns)=>{if(lv===3)fns=fns.map(nofigPy);(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return GEN[id](lv);});};
+
+const cathFig=()=>{const q=old("pyth",2,["cath-exact"])();if(!q)return null;const c=/RT = (\d+)/.exec(q.q),a=/RS = (\d+)/.exec(q.q);if(!c||!a)return null;
+const C=+c[1],A=+a[1];q.fig=GF.rightTri(Math.sqrt(C*C-A*A),A,{la:"?",lb:A+" cm",lc:C+" cm",names:["S","T","R"]});q.ctx="cath-fig";return q;};
 globalThis.PY11=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
-add("pyth",1,[old("pyth",2,["hyp-exact"]),old("pyth",2,["cath-exact"]),old("pyth",2,["erreur"]),old("pyth",2,["parc","terrain"])]);
-add("pyth",2,[cathRad,old("pyth",2,["repere"]),old("pyth",3,["isorect"]),old("pyth",3,["perimetre"]),old("pyth",3,["rampe","toboggan"])]);
+add("pyth",1,[old("pyth",1,["hyp"]),old("pyth",1,["cath"]),old("pyth",2,["hyp-exact"]),cathFig]);
+add("pyth",2,[old("pyth",2,["cath-exact"]),old("pyth",2,["erreur"]),old("pyth",2,["parc","terrain"]),old("pyth",1,["echelle","cerfvolant","mat"]),cathRad,old("pyth",2,["repere"]),old("pyth",3,["isorect"]),old("pyth",3,["perimetre"]),old("pyth",3,["rampe","toboggan"])]);
 add("pyth",3,[cathRad,hypRad,old("pyth",3,["carrecercle"]),repereInv,old("pyth",3,["perimetre"])]);
-add("pythfig",1,[old("pythfig",2,["rect-exact"]),old("pythfig",2,["equi"]),old("pythfig",2,["pave","cube"])]);
-add("pythfig",2,[trapIso(2),hexagone(2),old("pythfig",3,["pave-exact"]),old("pythfig",3,["conegen","conehaut"])]);
+add("pythfig",1,[old("pythfig",1,["rect","portail"]),old("pythfig",1,["carre"]),old("pythfig",1,["isocele"]),old("pythfig",2,["rect-exact"]),old("pythfig",2,["equi"])]);
+add("pythfig",2,[old("pythfig",2,["pave","cube"]),trapIso(2),hexagone(2),old("pythfig",3,["pave-exact"]),old("pythfig",3,["conegen","conehaut"])]);
 add("pythfig",3,[trapIso(3),hexagone(3),old("pythfig",3,["pyrhaut","louvre"]),old("pythfig",3,["conehaut","pave-exact"])]);
 
 
@@ -136,13 +141,29 @@ M(t[0]+"^2 + "+t[1]+"^2 = "+s+(yes?" = ":" \\neq ")+t[2]+"^2 = "+c2)+(yes?" : le
 const angleDroit=()=>{const[A,B,C]=pk(NOMS),k=R.int(0,2),P=[[A,B,C],[B,C,A],[C,A,B]][k],[X,Y,Z]=P,opts=[A,B,C];
 return choose("Dans le triangle "+M(A+B+C)+", on a "+M(X+Y+"^2 + "+Y+Z+"^2 = "+X+Z+"^2")+". En quel sommet est l'angle droit ?",opts.map((v)=>[M(v),v===Y,"L'angle droit est opposé au plus grand côté "+M("["+X+Z+"]")+"."]),
 "Le côté "+M("["+X+Z+"]")+" est l'hypoténuse : l'angle droit est en "+M(Y)+", le sommet qui n'est pas sur ce côté.",{ctx:"angle-droit"});};
-add("pythrec",1,[quelTheoreme,recDirect,angleDroit,old("pythrec",1,["ecart"])]);
-add("pythrec",2,[old("pythrec",1,["somme"]),old("pythrec",2,["decimaux"]),old("pythrec",2,["trouverx"]),old("pythrec",2,["repere"]),repereRect(false)]);
-add("pythrec",3,[old("pythrec",1,["compter"]),old("pythrec",3,["racines"]),old("pythrec",3,["cadre"]),old("pythrec",3,["menuisier"]),racSommet,repereRect(true)]);
+
+
+const cadreEcart=()=>{const[a,b,c]=pk([[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]]),k=pk([2,3,4,5,6,8,10,12]),L=a*k,W=b*k,d=c*k;
+if(L<20||W>160)return null;const e=pk([-4,-3,-2,-1,1,2,3,4,5]),m=d+e;
+return Qv("Un menuisier assemble un cadre rectangulaire de "+M(W)+" cm"+" sur "+M(L)+" cm"+". Pour contrôler les angles, il mesure une diagonale : "+M(m)+" cm"+". De combien de centimètres sa diagonale s'écarte-t-elle de celle d'un cadre parfaitement d'équerre ?",Math.abs(e),
+"Cadre d'équerre : "+M("d^2 = "+W+"^2 + "+L+"^2 = "+D(W*W)+" + "+D(L*L)+" = "+D(d*d))+", donc "+M("d = "+d)+" cm. Mesuré : "+M(m)+" cm, écart "+M(Math.abs(e))+" cm (diagonale trop "+(e>0?"longue":"courte")+" : les angles ne sont pas droits).",
+{ctx:"cadre-ecart",guide:[GS("Si le cadre est d'équerre, la diagonale est l'hypoténuse : "+M("d^2")+" = ?",d*d,M(W+"^2 + "+L+"^2 = "+D(d*d))+"."),GS("Diagonale d'un cadre d'équerre (cm) ?",d,M("\\sqrt{"+D(d*d)+"} = "+d)+" cm."),GS("Écart avec la mesure (cm) ?",Math.abs(e),M("|"+m+" - "+d+"| = "+Math.abs(e))+" cm.")],
+traps:[TR(m*m-d*d,"C'est l'écart entre les carrés : compare les longueurs, après la racine."),TR(d,"C'est la diagonale attendue : la question demande l'écart avec la mesure.")]});};
+const racPourQue=()=>{const[A,B,C]=pk(NOMS),POOL=[2,3,5,8,12,18,20,27,45,50,7,28,32,48,10,40];
+for(let t=0;t<60;t++){const p=pk(POOL),sH=pk(POOL.concat([61,65,72,75,80,98])),r=sH-p;if(r<=1||Number.isInteger(Math.sqrt(sH))&&Number.isInteger(Math.sqrt(p)))continue;
+const[k,m]=sqf(r);if(m===1&&k<2)continue;const L=(n)=>{const[a,b]=sqf(n);return rT(a,b);};
+return Qv("Dans le triangle "+M(A+B+C)+", "+M(A+C+" = "+L(sH))+" cm et "+M(A+B+" = "+L(p))+" cm. Quelle longueur faut-il donner à "+M(B+C)+" pour que le triangle soit rectangle en "+M(B)+" ? (valeur exacte : écris par exemple "+M("3\\sqrt{5}")+")",k*Math.sqrt(m),
+"Angle droit en "+M(B)+", donc l'hypoténuse est le côté opposé, "+M(A+C)+". "+M(B+C+"^2 = "+A+C+"^2 - "+A+B+"^2 = "+sH+" - "+p+" = "+r)+", donc "+M(B+C+" = "+(k>1&&m>1?"\\sqrt{"+r+"} = ":"")+rT(k,m))+" cm.",
+{ctx:"rac-pour-que",radical:true,canon:m===1?String(k):(k===1?"":k)+"√"+m,guide:[GS("L'angle droit est en "+M(B)+" : l'hypoténuse est le côté en face. "+M(A+C+"^2")+" = ?",sH,M("("+L(sH)+")^2 = "+sH)+"."),GS(M(A+B+"^2")+" = ?",p,M("("+L(p)+")^2 = "+p)+"."),GS(M(B+C+"^2 = "+A+C+"^2 - "+A+B+"^2")+" = ?",r,M(sH+" - "+p+" = "+r)+"."),{ask:M(B+C)+" (valeur exacte) ?",spec:{kind:"value",value:k*Math.sqrt(m),radical:true},sol:M(rT(k,m))+" cm."}],
+traps:[TR(Math.sqrt(sH+p),M(A+C)+" est l'hypoténuse (en face de l'angle droit en "+M(B)+") : on soustrait."),TR(r,"C'est "+M(B+C+"^2")+" : prends la racine.")]});}
+return null;};
+add("pythrec",1,[quelTheoreme,recDirect,angleDroit,old("pythrec",1,["somme"])]);
+add("pythrec",2,[old("pythrec",3,["cadre"]),racSommet,repereRect(true),old("pythrec",1,["ecart"]),old("pythrec",2,["decimaux"]),old("pythrec",2,["trouverx"]),old("pythrec",2,["repere"]),repereRect(false)]);
+add("pythrec",3,[old("pythrec",1,["compter"]),old("pythrec",3,["racines"]),old("pythrec",3,["menuisier"]),cadreEcart,racPourQue]);
 const T11={
-pyth:[["Calculer l'hypoténuse",["hyp-exact","parc","terrain","rampe","toboggan","perimetre","hyp-radicaux"]],["Calculer un côté de l'angle droit",["cath-exact","isorect","cath-radicaux"]],["Distance dans un repère, figure inscrite",["repere","repere-inv","carrecercle"]],["Trouver et corriger une erreur",["erreur"]]],
-pythfig:[["Rectangle, trapèze isocèle (croquis codé)",["rect-exact","trapeze-haut","trapeze-aire"]],["Triangle équilatéral, hexagone régulier (valeur exacte)",["equi","hexagone-haut","hexagone-aire"]],["Dans l'espace : pavé, cube, pyramide, cône",["pave","cube","pave-exact","conegen","conehaut","pyrhaut","louvre"]]],
-pythrec:[["Réciproque : montrer qu'un triangle est rectangle",["direct","angle-droit","somme","decimaux","racines","rac-sommet"]],["Contraposée : montrer qu'il n'est pas rectangle",["ecart","compter"]],["Dans un repère : rectangle ? en quel sommet ?",["repere","repere-rect","repere-rect2"]],["Théorème, réciproque ou contraposée ? Construire un angle droit",["quel-theoreme","trouverx","cadre","menuisier"]]]};
+pyth:[["Calculer l'hypoténuse",["hyp","hyp-exact","parc","terrain","rampe","toboggan","perimetre","hyp-radicaux"]],["Calculer un côté de l'angle droit",["cath","cath-fig","echelle","cerfvolant","mat","cath-exact","isorect","cath-radicaux"]],["Distance dans un repère, figure inscrite",["repere","repere-inv","carrecercle"]],["Trouver et corriger une erreur",["erreur"]]],
+pythfig:[["Rectangle, trapèze isocèle (croquis codé)",["rect","portail","isocele","rect-exact","trapeze-haut","trapeze-aire"]],["Triangle équilatéral, hexagone régulier (valeur exacte)",["carre","equi","hexagone-haut","hexagone-aire"]],["Dans l'espace : pavé, cube, pyramide, cône",["pave","cube","pave-exact","conegen","conehaut","pyrhaut","louvre"]]],
+pythrec:[["Réciproque : montrer qu'un triangle est rectangle",["direct","angle-droit","somme","decimaux","racines","rac-sommet"]],["Contraposée : montrer qu'il n'est pas rectangle",["ecart","compter"]],["Dans un repère : rectangle ? en quel sommet ?",["repere","repere-rect","repere-rect2"]],["Théorème, réciproque ou contraposée ? Construire un angle droit",["quel-theoreme","trouverx","cadre","menuisier","cadre-ecart","rac-pour-que"]]]};
 const C11L={
 pyth:["Hypoténuse ou côté (application directe)","Valeurs exactes a√b, repère, situations","Côtés donnés en a√b, figure inscrite"],
 pythfig:["Rectangle, triangle équilatéral, pavé","Trapèze isocèle, hexagone, cône","Aires exactes, pyramide, cône"],

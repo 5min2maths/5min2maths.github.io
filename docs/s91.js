@@ -158,7 +158,7 @@ return Qv("Soit "+M("f(x) = "+cx(a)+"\\sqrt{x}"+sg(b))+". Calcule "+M("f("+x+")"
 const y=a*r+b;if(a<0||Math.abs(y)<2)return null;
 return Qv("Soit "+M("f(x) = "+cx(a)+"\\sqrt{x}"+sg(b))+". Quel nombre "+M("x")+" a pour image "+M(y)+" ?",r*r,
 M(cx(a)+"\\sqrt{x}"+sg(b)+" = "+y)+", "+M(cx(a)+"\\sqrt{x} = "+a*r)+", "+M("\\sqrt{x} = "+r)+", donc "+M("x = "+r+"^2 = "+r*r)+".",
-{ctx:"image-racine",guide:[GS("Isole la racine : "+M("\\sqrt{x}")+" = ?",r,M(r)+"."),GS("Quel nombre a pour racine carrée "+M(r)+" ? "+M("x")+" = ?",r*r,M(r+"^2 = "+r*r)+".")],traps:[TR(r,"Ça, c'est √x ; x = "+r+"² = "+r*r+"."),TR(2*r,"Le nombre dont la racine vaut "+r+" est "+r+"², pas 2 · "+r+".")]});};
+{ctx:"image-racine",guide:[GS("Isole la racine : "+M("\\sqrt{x}")+" = ?",r,M(r)+"."),GS("Quel nombre a pour racine carrée "+M(r)+" ? "+M("x")+" = ?",r*r,M(r+"^2 = "+r*r)+".")],traps:[TR(r,"Ça, c'est √x ; pour trouver x, élève ce nombre au carré."),TR(2*r,"Le nombre dont la racine vaut "+r+" est "+r+"², pas 2 · "+r+".")]});};
 const antecedentFrac=()=>{const[p,q]=pk([[3,4],[2,3],[-3,4],[5,2],[-2,5],[4,3]]),a=p/ q,b=nz2(-6,6),x=pk([2,3,5,6,-1,-2,7]),y=a*x+b;
 if(Number.isInteger(r6(y))&&R.rand()<0.6||Number.isInteger(r6(x*p/ q))||Math.abs(y)<1e-9)return null;
 return Qv("Soit "+M("f(x) = "+lin(a,b))+". Complète le tableau : quel nombre "+M("x")+" a pour image "+M(fT(y))+" ?",x,
@@ -385,21 +385,39 @@ const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
 const L11={};
 const add=(id,lv,fns)=>{(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<12;t++){const q=pk(fns)();if(q)return q;}return null;});};
 globalThis.FCT11=(id,lv)=>L11[id]&&L11[id][lv]?L11[id][lv]():null;
+
+
+const imageDroite=()=>{const a=pk([-2,-1,1,2,0.5,-0.5]),b=R.int(-3,3),f=(t)=>a*t+b;
+const xs=[-4,-3,-2,-1,1,2,3,4].filter((x)=>Number.isInteger(f(x))&&Math.abs(f(x))<=5&&Math.abs(f(x))>=1&&f(x)!==x&&f(x)!==-x);if(!xs.length)return null;const x=pk(xs),v=f(x);
+return Qv("La droite représente une fonction "+M("f")+". Quelle est l'image de "+M(x)+" par "+M("f")+" ?",v,
+"On part de "+M("x = "+x)+" sur l'axe horizontal, on monte (ou descend) jusqu'à la droite, puis on lit la hauteur sur l'axe vertical : "+M("f("+x+") = "+v)+".",
+{ctx:"image-droite",fig:PL([{f}]),guide:[GS("Repère "+M(x)+" sur l'axe HORIZONTAL et va jusqu'à la droite : à quelle hauteur est le point ?",v,M(v)+".")],
+traps:[TR(x,"L'image se lit sur l'axe vertical."),TR(-v,"Le point est "+(v<0?"sous":"au-dessus de")+" l'axe horizontal.")]});};
+const ordonneeDec=()=>{const a=pk([-1.5,2.5,-0.5,1.5,-2.5,0.5,1.2,-0.8]),b=nz2(-6,6),x=pk([1.2,2.4,-1.6,3.2,-2.4,0.8,1.4,-0.6]),y=r6(a*x+b);if(Number.isInteger(a*x)||Math.abs(y)<0.5)return null;
+return Qv("Le point "+M("A("+dT(x)+" \\,;\\, ?)")+" est sur la droite de "+M("f(x) = "+lin(a,b,true))+". Quelle est son ordonnée ?",y,
+"L'ordonnée est l'image de l'abscisse : "+M("f("+dT(x)+") = "+subL(a,b,x,true)+" = "+dT(r6(a*x))+sg(b,true)+" = "+dT(y))+".",
+{ctx:"ordonnee-dec",guide:[GS("Remplace "+M("x")+" par "+M(dT(x))+" : "+M(dT(a)+" \\cdot "+pD(x))+" = ?",r6(a*x),M(dT(r6(a*x)))+"."),GS("Ajoute "+M(dT(b))+" : ordonnée ?",y,M(dT(y))+".")],
+traps:[TR(r6((y-b)/ a),"On connaît l'abscisse : on calcule l'image, on ne résout pas d'équation."),TR(r6(-a*x+b),"Attention au signe du produit "+M(dT(a)+" \\cdot "+pD(x))+"."),TR(r6(a*x-b),"On ajoute "+M(dT(b))+" (signe compris).")]});};
+const memeImage=()=>{const k=pk([2,3,4,5,6,-2,-3,-4]),c=pk([0,0,1,-2,3]),q2="x^2"+(c?sg(c):""),l=cx(k)+"x"+(c?sg(c):"");
+return Qs("On donne "+M("f(x) = "+q2)+" et "+M("g(x) = "+l)+". Pour quels nombres "+M("x")+" les deux fonctions ont-elles la même image ? Écris-les séparés par « ; ».",[0,k],
+M(q2+" = "+l)+(c?" donne "+M("x^2 = "+cx(k)+"x"):"")+", soit "+M("x^2 - "+(k<0?"("+k+")":k)+"x = 0")+", "+M("x(x "+(k<0?"+ "+-k:"- "+k)+") = 0")+" : "+M("x = 0")+" ou "+M("x = "+k)+".",
+{ctx:"meme-image",guide:[GS("On écrit "+M("f(x) = g(x)")+" et on ramène tout d'un côté : "+M("x^2 - "+(k<0?"("+k+")":k)+"x = 0")+". Mets "+M("x")+" en évidence : "+M("x(x - \\ldots) = 0")+". Que vaut « … » ?",k,M(k)+"."),GS("Une solution est "+M("0")+". L'autre ?",k,M("x = "+k)+".")],
+traps:[TS([k],"Tu as divisé par x : tu perds la solution x = 0 (vérifie : f(0) = g(0))."),TS([0,-k],"Vérifie le signe : x − k = 0 donne x = k.")]});};
 add("repere",1,[surCourbe,ordonneePoint,pointTableau,sommetLu]);
-add("repere",2,[abscissePoint,intrus,coupeAxes]);
+add("repere",2,[abscissePoint,intrus,coupeAxes,ordonneeDec]);
 add("repere",3,[paramPoint,sommetTableau,interCalc,interLuPair]);
-add("tabval",1,[imageFrac,imageQuad,imagePuiss,antecedent]);
-add("tabval",2,[imageFrac2,imageRacine,antecedentFrac,lineaireTableau,situationCoef]);
+add("tabval",1,[imageFrac,imageQuad,imagePuiss,imageRacine]);
+add("tabval",2,[imageFrac2,antecedent,antecedentFrac,lineaireTableau,situationCoef]);
 add("tabval",3,[autreAntecedent,exprTableau,pourcent,imageQuadFrac]);
-add("affine",1,[coefExpr,typeFonction,tracePente,penteLue,f0Donne]);
-add("affine",2,[deuxPoints(false),exprGraphe(false),interpreter,situationTableau]);
+add("affine",1,[coefExpr,typeFonction,tracePente,penteLue]);
+add("affine",2,[f0Donne,deuxPoints(false),exprGraphe(false),interpreter,situationTableau]);
 add("affine",3,[deuxPoints(true),exprGraphe(true),situation2pts,tarifsEgal]);
-add("fctlec",1,[imageLue,antecedentsLus,typeGraphe,interLue]);
-add("fctlec",2,[nbAntecedents,eqKLue,situationLecture]);
-add("fctlec",3,[eqGraphVerif,tarifs3,volumesEgaux,typeTableau]);
+add("fctlec",1,[imageLue,imageDroite,typeGraphe,interLue]);
+add("fctlec",2,[nbAntecedents,eqKLue,situationLecture,antecedentsLus,typeTableau]);
+add("fctlec",3,[eqGraphVerif,tarifs3,volumesEgaux,memeImage]);
 const T11={
 repere:[
-["Vérifier qu'un point est sur une courbe, calculer une coordonnée manquante",["sur-courbe","ordonnee-point","abscisse-point","param-point"]],
+["Vérifier qu'un point est sur une courbe, calculer une coordonnée manquante",["sur-courbe","ordonnee-point","ordonnee-dec","abscisse-point","param-point"]],
 ["Placer les points d'un tableau de valeurs",["point-tableau","intrus-tableau","sommet-tableau"]],
 ["Lire les coordonnées d'un point d'une courbe",["sommet-lu","inter-lu"]],
 ["Calculer les points d'intersection (axes, deux droites)",["coupe-axes","inter-calc"]]],
@@ -414,9 +432,9 @@ affine:[
 ["Trouver f(x) à partir de deux points (deux images)",["f0-donne","deux-points","deux-points-frac"]],
 ["Interpréter la pente et l'ordonnée à l'origine dans une situation",["interpreter","situation-tableau","situation-2pts","tarifs-egal"]]],
 fctlec:[
-["Lire une image ou des pré-images sur un graphique",["image-lue","antecedents-lus","nb-antecedents"]],
+["Lire une image ou des pré-images sur un graphique",["image-lue","image-droite","antecedents-lus","nb-antecedents"]],
 ["Reconnaître le type d'une fonction (graphique, tableau)",["type-graphe","type-tableau"]],
-["Résoudre graphiquement une équation",["inter-lue","eq-k-lue","eq-graph-verif"]],
+["Résoudre graphiquement une équation",["inter-lue","eq-k-lue","eq-graph-verif","meme-image"]],
 ["Résoudre un problème modélisé par une fonction",["situation-lecture","tarifs","volumes-egaux"]]]};
 const C11L={
 repere:["Points d'une courbe : vérifier, calculer, lire","Abscisse d'un point, point faux, intersection avec un axe","Paramètre, sommet, intersection de deux droites"],

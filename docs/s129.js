@@ -59,6 +59,10 @@ T13.triaire=[["Aire ½ab sin γ (exacte ou à la calculatrice)",["exact","calcul
 C13L.triaire=["½ab sin γ exact ou calculé, parallélogramme, côté depuis l'aire","Terrain, triangle équilatéral, angle depuis l'aire, losange","Hexagone, randonneurs, hauteur, aire par trois côtés"];
 
 Object.assign(C2C13,{DG,sn,cs,dg,cosExact,angleExact,ambigu,angleObtus,deuxVisees,medianeCos,coteAire,aireIsocele,losange,aireTroisCotes});
+
+{const G=globalThis.C2C13.grille13;
+G("sinlaw",{1:["1:sinus-cote","1:sinus-angle","2:cosinus-cote","1:troisieme-angle"],2:["1:cosinus-exact","1:angle-exact","1:v27-sin-ballon","2:angle-obtus","2:erreur","2:bateaux","2:ambigu","2:parallelogramme","2:sentiers","3:cosinus-angle"],3:["3:resolution","3:cosinus-puis-sinus","3:deux-visees","3:bouee","3:mediane-cos"]},true);
+G("triaire",{1:["1:calculatrice","1:exact","1:aire-isocele","1:parallelogramme"],2:["1:cote-depuis-aire","2:angle-depuis-aire","2:equilateral","2:losange","2:terrain"],3:["3:randonneurs","3:aire-trois-cotes","3:hauteur","3:hexagone"]},true);}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

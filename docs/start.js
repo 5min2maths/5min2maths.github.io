@@ -8,7 +8,7 @@ const VOTE_ENDPOINT="https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7gq
 
 
 
-const BUILD="70efc1b639";
+const BUILD="cba2e3241d";
 const ERR_MAX=5;
 var errMem=null;
 
@@ -28,6 +28,30 @@ if(!statsOk())return false;
 try{return!!VOTE_ENDPOINT&&location.protocol==="https:"&&!/claude/.test(location.hostname)&&!isAuthor()&&!/^#(auteur|parent)/.test(location.hash);}
 catch(e){return false;}
 }
+
+
+
+
+
+const OUTBOX_KEY="m2m-envois",OUTBOX_MAX=300,OUTBOX_DAYS=14;
+let collectPost=(rec,keep)=>fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:!!keep,body:JSON.stringify(rec)});
+function outboxGet(){try{const a=JSON.parse(localStorage.getItem(OUTBOX_KEY)||"[]");return Array.isArray(a)?a:[];}catch(e){return[];}}
+function outboxPut(a){try{if(a.length)localStorage.setItem(OUTBOX_KEY,JSON.stringify(a.slice(-OUTBOX_MAX)));else localStorage.removeItem(OUTBOX_KEY);}catch(e){}}
+function outboxAdd(rec){const a=outboxGet();a.push({t:Date.now(),r:rec});outboxPut(a);}
+function collect(rec,keep){
+try{return Promise.resolve(collectPost(rec,keep)).then(()=>true,()=>{outboxAdd(rec);return false;});}
+catch(e){outboxAdd(rec);return Promise.resolve(false);}
+}
+let outboxBusy=false;
+function collectFlush(){
+if(outboxBusy||!VOTE_ENDPOINT||(typeof navigator!=="undefined"&&navigator.onLine===false))return Promise.resolve(0);
+const lim=Date.now()-OUTBOX_DAYS*864e5,a=outboxGet().filter((x)=>x&&x.r&&x.t>=lim);
+outboxPut([]);
+if(!a.length)return Promise.resolve(0);
+outboxBusy=true;
+return Promise.all(a.map((x)=>collect(x.r))).then((ok)=>ok.filter(Boolean).length).finally(()=>{outboxBusy=false;});
+}
+window.addEventListener("online",()=>{try{collectFlush();}catch(e){}});
 
 
 const errFile=(u)=>{const b=String(u||"").split(/[?#]/)[0];return b?(b.split("/").pop()||"page").slice(0,40):"";};
@@ -66,7 +90,7 @@ try{
 if(!envoyer())return null;
 const rec=errRecord(msg,src,ligne,col,stack);
 if(!rec||!errGate(rec))return null;
-fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(rec)}).catch(()=>{});
+collect(rec,true);
 return rec;
 }catch(e){return null;}
 }
@@ -96,7 +120,7 @@ return a[a.length-1];
 }
 const errLogSent=(rec)=>{if(!rec)return;const a=errLogGet(),x=a.find((y)=>y.msg===rec.msg&&y.src===rec.src&&y.ligne===rec.ligne&&y.v===rec.v);if(x){x.s=1;errLogPut(a);}};
 
-function errFlush(envoyer=errCanSend,post=(rec)=>fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify(rec)}).catch(()=>{})){
+function errFlush(envoyer=errCanSend,post=(rec)=>collect(rec,true)){
 try{
 if(!envoyer())return[];
 const a=errLogGet(),out=[];
@@ -261,7 +285,12 @@ const pick=(a)=>a[Math.floor(Math.random()*a.length)];
 
 
 
-window.divSign=(t)=>frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g,(m,txt)=>txt||" \\div "));
+
+
+
+const DIV_NOM=/^(\s*\(?(?:\\mathcal\{[A-Z]\}|\\Delta|[dD](?:_\{?\w+\}?|[0-9'])?)\)?\s*) : (?=[^=]*=)/;
+window.divSign=(t)=>{const m=DIV_NOM.exec(t);if(m)return m[1]+" \\mathrel{:} "+window.divSign(t.slice(m[0].length));
+return frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g,(m,txt)=>txt||" \\div "));};
 
 
 
@@ -579,7 +608,7 @@ state.placement.i=i;save();
 
 
 if(i>=plan.length||(state.placement.miss||0)>=3){state.placeMiss=state.placement.miss||0;state.placed=true;state.placedOn=day();const pr=state.placement.n?{n:state.placement.n,ok:state.placement.ok||0,dk:state.placement.dk||0}:null;delete state.placement;Engine.snapPlaced(state);save();return screenPlacementDone(pr);}
-const id=plan[i],q=Engine.make(state,id,Engine.placementLevel(state,i));
+const id=plan[i],q=Engine.placementMake(state,id,i);
 renderQuestion(q,{
 eyebrow:"Étape 2 sur 2 · question "+(i+1)+" sur "+plan.length+(plan.length-i>1?" · encore "+(plan.length-i-1)+" après celle-ci · environ "+(plan.length-i)+" min":" · la dernière !")+`<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i/ plan.length)*100)}%"></i></span>`,single:true,track:"positionnement",
 
@@ -1981,7 +2010,7 @@ function sendNow(ids){
 try{
 if(!canSend())return;
 const p=state.profile,niveau=statNiveau(p);
-fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",body:JSON.stringify({ev:"now",ids:ids.join(","),niveau,mois:day().slice(0,7)})}).catch(()=>{});
+collect({ev:"now",ids:ids.join(","),niveau,mois:day().slice(0,7)});
 }catch(e){}
 }
 
@@ -3462,7 +3491,7 @@ function ping(ev,extra={}){
 try{
 if(!VOTE_ENDPOINT||location.protocol!=="https:"||/claude/.test(location.hostname)||isAuthor()||location.hash==="#auteur"||/^#parent/.test(location.hash)||!statsOk())return;
 if(ev==="open"){if(localStorage.getItem("m2m-ping")===day())return;localStorage.setItem("m2m-ping",day());errFlush();}
-fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",body:JSON.stringify({ev,dev:deviceId(),date:day(),...extra})}).catch(()=>{});
+collect({ev,dev:deviceId(),date:day(),...extra});
 }catch(e){}
 }
 
@@ -3486,7 +3515,7 @@ function sigSend(S){
 if(!S||!canSend())return;
 const p=state&&state.profile,niveau=p?statNiveau(p):"";
 const{t0,...rec}=S;
-try{fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({...rec,sec:S.sec!=null?S.sec:sigSec(S),niveau,dev:deviceId(),date:day()})}).catch(()=>{});}catch(e){}
+try{collect({...rec,sec:S.sec!=null?S.sec:sigSec(S),niveau,dev:deviceId(),date:day()},true);}catch(e){}
 }
 function sigOpen(rec){sigClose();sig={uid:Math.random().toString(36).slice(2,10),t0:Date.now(),aide:"",issue:"",...rec};return sig;}
 function sigClose(){if(!sig)return;if(!sig.issue)sig.issue="quitte";sigSend(sig);sig=null;}
@@ -3560,7 +3589,7 @@ const p=state&&state.profile,niveau=p?statNiveau(p):"";
 state.comments=(state.comments||[]).concat({code,text,date:day()}).slice(-50);
 Badges.onFeedback(state);
 save();
-if(VOTE_ENDPOINT&&location.protocol==="https:"&&!/claude/.test(location.hostname))fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",body:JSON.stringify({ev:"comment",code,text:text.slice(0,500),niveau:(isAuthor()?"auteur · ":"")+niveau,dev:deviceId(),date:day()})}).catch(()=>{});
+if(VOTE_ENDPOINT&&location.protocol==="https:"&&!/claude/.test(location.hostname))collect({ev:"comment",code,text:text.slice(0,500),niveau:(isAuthor()?"auteur · ":"")+niveau,dev:deviceId(),date:day()});
 }catch(e){}
 }
 
@@ -3570,7 +3599,7 @@ state.votes=state.votes||{};
 if(v!=="facile")Badges.onFeedback(state);
 state.votes[code]={v,date:day()};
 save();
-if(canSend())fetch(VOTE_ENDPOINT,{method:"POST",mode:"no-cors",body:JSON.stringify({code,vote:v,date:day(),dev:deviceId()})}).catch(()=>{});
+if(canSend())collect({code,vote:v,date:day(),dev:deviceId()});
 }catch(e){}
 }
 
@@ -3643,13 +3672,18 @@ app.querySelectorAll("[data-dd]").forEach((b)=>(b.onclick=()=>{const v=b.dataset
 const go=document.getElementById("ddgo");if(go)go.onclick=()=>{homeTab="today";startSession();};
 document.getElementById("ddb").onclick=back;const b0=document.getElementById("ddb0");if(b0)b0.onclick=back;
 }
+
+
+
+const CUR_MISS=["Le calcul ci-dessous montre pourquoi.","Regarde le calcul : c'est lui qui tranche.","L'intuition se trompe souvent ici ; le calcul, non.","","Vérifie avec le calcul, puis relis l'explication.",""];
+function curBetMiss(q){let h=0;const t=String((q&&q.titre)||"");for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return CUR_MISS[Math.abs(h)%CUR_MISS.length];}
 function screenCurious(q,back,from="",nextFn){
 if(!q){toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe.");return back();}
 if(state){state.curSeen=[...(state.curSeen||[]).filter((k)=>k!==q.key),q.key].slice(-20);save();}
 const F=CUR_FAM[q.fam]||{label:"Question curieuse",ic:"🤔"};
 
 const roundC=q.calc.round||(!q.calc.range&&Math.abs(q.calc.value*1e4-Math.round(q.calc.value*1e4))>1e-6?0.01:0);
-const spec={kind:"value",value:q.calc.value,...(roundC?{round:roundC}:{})};
+const spec={kind:"value",value:q.calc.value,...(roundC?{round:roundC}:{}),...(/probabilit/i.test(q.calc.label)&&/en %/.test(q.calc.label)?{pctIn:true}:{})};
 
 if(((CURIEUX.find((c)=>c.key===q.key)||{}).uses||[]).some((u)=>/^(trigo|trigexact|sinlaw)$/.test(u)))spec.trigKeys=true;
 h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · ${F.label}</div>
@@ -3697,7 +3731,7 @@ inp.disabled=true;["kp","cok","cidk"].forEach((x)=>$(x)&&$(x).remove());prev.rem
 app.querySelectorAll("#cbet button").forEach((x)=>{if(+x.dataset.i===q.bet.good)x.classList.add("act-ok-btn");else if(x.getAttribute("aria-pressed")==="true")x.classList.add("act-wrong");});
 const val=(q.calc.range?"environ ":"")+String(+(+q.calc.value).toFixed(roundC?Math.max(0,-Math.floor(Math.log10(roundC))):4)).replace(/^\d+/,(i)=>i.replace(/\B(?=(\d{3})+(?!\d))/g,"'")).replace(".",",");
 $("cfb").innerHTML=`<div class="fb ${calcOk?"ok":"hint"} pop">${calcOk?"✓ Juste !":"Réponse : "+val}
-      <span>${betOk?"Et ton intuition était la bonne : bravo !":"Ton pari était : « "+q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i]+" ». La bonne réponse : « "+q.bet.choices[q.bet.good]+" ». Beaucoup de gens se trompent ici : c'est tout l'intérêt !"}</span></div>`;
+      <span>${betOk?"Et ton intuition était la bonne : bravo !":"Ton pari était : « "+q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i]+" ». La bonne réponse : « "+q.bet.choices[q.bet.good]+" ». "+curBetMiss(q)}</span></div>`;
 typeset($("cfb"));
 show($("cs3"));$("cnext").hidden=false;
 };
@@ -3726,6 +3760,10 @@ function screenHistory(k,back,nextFn){
 const H=HISTOIRE[k],E=H.ex(),spec=Object.assign(E.calc?{kind:"value",value:E.value}:{kind:"value",value:E.value,final:true},
 
 E.round?{round:E.round}:{},E.proba?{pctOk:true,round:E.round||0.001}:{});
+
+
+
+if(!spec.round){const m=/au (centième|dixième|millième)|à l'unité/.exec(String(E.q||""));if(m)spec.round=m[1]==="centième"?0.01:m[1]==="dixième"?0.1:m[1]==="millième"?0.001:1;}
 Histoire.seen(state,k);save();
 h(`${brand}${backTop("hback0")}<div class="eyebrow">📜 Chercheurs d'or · ${H.t}</div>
   <div class="card pop stack hist-story"><h2>${H.titre}</h2><div class="figwrap">${H.fig(E)}</div><p>${H.txt}</p>
@@ -3994,9 +4032,12 @@ if(!ids.length){toast("Aucune notion pour cette classe.");back();return;}
 
 const sys=(state.profile&&state.profile.system)||"CH";
 const cur=typeof CURIEUX!=="undefined"&&typeof Curieux!=="undefined"?CURIEUX.filter((c)=>!c.sys||c.sys===sys):[];
-const nh=typeof HISTOIRE!=="undefined"?HISTOIRE.length:0,tir=Math.floor(Math.random()*(ids.length+cur.length+nh));
-if(tir>=ids.length&&tir<ids.length+cur.length)return screenCurious(Curieux.build(cur[tir-ids.length].key),back,"",()=>screenRandom(back));
-if(tir>=ids.length+cur.length)return screenHistory(tir-ids.length-cur.length,back,()=>screenRandom(back));
+
+
+
+const nh=typeof HISTOIRE!=="undefined"?HISTOIRE.length:0,rub=Math.random();
+if(cur.length&&rub>=0.8&&rub<0.9)return screenCurious(Curieux.build(cur[Math.floor(Math.random()*cur.length)].key),back,"",()=>screenRandom(back));
+if(nh&&rub>=0.9)return screenHistory(Math.floor(Math.random()*nh),back,()=>screenRandom(back));
 let q=null;
 for(let k=0;k<20&&!q;k++){
 const id=ids[Math.floor(Math.random()*ids.length)],d=1+Math.floor(Math.random()*4);
@@ -4089,6 +4130,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 
 
 ping("open");
+try{if(location.protocol==="https:"&&!/claude/.test(location.hostname))collectFlush();}catch(e){}
 
 
 

@@ -198,6 +198,41 @@ T13.cercletan=[["Cercle par conditions (diamètre, point, centre sur un axe, tan
 C13L.cercletan=["Diamètre, point, tangent à un axe, tangentes horizontales","Cercles tangents, centre sur un axe, équation d'une tangente","Pente de la tangente, rayon tangent à une droite oblique, tangent aux deux axes"];
 
 Object.assign(C2C13,{perimetre,nature,distParam,TSt,gravite,interAxes,deuxPoints,vectDirCart,perpCart,concours,cr,equationC,posPoint,interAxeX,centreDev,paramC,posDroite,interDev,troisPoints,tangentAxe,interRed,interFrac,mediane,paraParam,triInt,orthocentre,circCentre,tanPtsHoriz,REPS,centreAxe,tanEquation,tanOblique,deuxAxes});
+
+{const G=globalThis.C2C13.grille13;
+
+const fx13=(id,lv,c)=>{const f=L13[id][lv];return()=>{for(let t=0;t<80;t++){let q=null;try{q=f();}catch(e){q=null;}if(q&&q.ctx===c)return q;}return null;};};
+const sansRep=(f)=>()=>{const q=f();if(!q||!q.spec||!isFinite(q.spec.value))return q;const a=String(Math.round(q.spec.value*1e6)/ 1e6);
+return(q.traps||[]).some((t)=>new RegExp("=\\s*"+a.replace(".","\\.")+"(?![\\d,.])").test(String(t.m)))?null:q;};
+
+const natureH=(()=>{const f=fx13("cart",2,"nature");return()=>{const q=f();if(q)q.hint="Calcule les carrés des trois longueurs et compare-les : deux égales (isocèle), la somme de deux égale à la troisième (rectangle).";return q;};})();
+const rhsR2=()=>{const a=nz(-6,6),b=nz(-6,6),r=ri(2,9);
+return QN("Le cercle de centre "+M(pt("C",a,b))+" et de rayon "+M(r)+" a pour équation "+M("(x"+tm(-a,"",false)+")^2 + (y"+tm(-b,"",false)+")^2 = k")+". Que vaut "+M("k")+" ?",r*r,
+"Équation d'un cercle : "+M("(x - a)^2 + (y - b)^2 = r^2")+", donc "+M("k = "+r+"^2 = "+r*r)+".",
+{ctx:"rhs-r2",guide:[GR("Le membre de droite est le carré du rayon : "+M(r+"^2")+" = ?",r*r,M(r*r)+".")],traps:[TR(r,"Le membre de droite est "+M("r^2")+", pas "+M("r")+"."),TR(2*r,M("r^2")+" veut dire "+M("r \\cdot r")+".")]});};
+const interAbs=()=>{const a=nz(-4,4),c=nz(-4,4),x=nz(-6,6);if(a===c)return null;const b=ri(-9,9),d=(a-c)*x+b;
+return QN("Les droites "+M(red(a,b))+" et "+M(red(c,d))+" se coupent en un point. Quelle est son abscisse ?",x,
+"Au point commun, les deux ordonnées sont égales : "+M(exS(a,b)+" = "+exS(c,d))+", donc "+M(fT(a-c)+"x = "+fT(d-b))+" et "+M("x = "+fT(x))+".",
+{ctx:"inter-abs",guide:[GR("On écrit "+M(exS(a,b)+" = "+exS(c,d))+". Que vaut "+M("x")+" ?",x,M("x = "+fT(x))+".")],traps:[TR(a*x+b,"C'est l'ordonnée du point ; on demande l'abscisse.")]});};
+const interVert=()=>{const a=nz(-5,5),b=ri(-9,9),x=nz(-6,6),y=a*x+b;
+return QN("Les droites "+M(red(a,b))+" et "+M("x = "+fT(x))+" se coupent en un point. Quelle est son ordonnée ?",y,
+"Le point commun a pour abscisse "+M(fT(x))+" : "+M("y = "+fT(a)+" \\cdot "+par(x)+(b?(b>0?" + ":" - ")+Math.abs(b):"")+" = "+fT(y))+".",
+{ctx:"inter-vert",guide:[GR("Remplace "+M("x")+" par "+M(fT(x))+" dans "+M(red(a,b))+" : "+M("y")+" = ?",y,M(fT(y))+".")],traps:[TR(x,"C'est l'abscisse du point ; on demande l'ordonnée.")]});};
+const perpPente=()=>{const p=pk([2,3,4,5,-2,-3,-4,0.5,-0.5]),v=-1/ p;
+return QN("Une droite a pour pente "+M(fT(p))+". Quelle est la pente d'une droite qui lui est perpendiculaire ? (fraction acceptée)",v,
+"Deux droites (non verticales) sont perpendiculaires si le produit de leurs pentes vaut "+M("-1")+" : "+M("m' = -\\frac{1}{"+fT(p)+"} = "+fS(v))+".",
+{ctx:"perp-pente",guide:[GR("Produit des pentes = "+M("-1")+". Pente cherchée ?",v,M(fS(v))+".")],traps:[TR(-p,"On prend l'inverse ET l'opposé."),TR(1/ p,"Il faut aussi changer le signe.")]});};
+G("cercle",{1:["1:centre-rayon","1:point-position",rhsR2,"1:equation-c"],2:["1:inter-axe-x","2:centre-dev","2:position-droite","2:rayon-dev","2:param-c"],3:["3:inter-droite","3:trois-points","3:inter-dev","3:rayon-tangent"]});
+G("droitesinter",{1:["1:inter-reduites",interAbs,perpPente,interVert],2:["1:deux-points-inter","1:mediane","2:inter-frac","2:hauteur","2:mediatrice"],3:["1:offres-sport","2:rencontre","3:aire-triangle","3:orthocentre","3:parallele-param","3:circ-centre"]},true);
+G("cart",{1:["1:cart-n2-0","1:cart-n1-0","1:v27-phare","1:v27-cart-inv"],2:["1:perimetre",natureH,"2:parallelogramme","2:symetrique","2:centre-gravite","2:distance-param","2:partage"],3:["3:gravite-inverse","3:equidistant","3:aire-determinant","3:angle-droit"]},true);
+const penteAB=()=>{const x1=ri(-6,4),y1=ri(-6,6),dx=pk([1,2,3,4,5]),m=pk([2,3,-2,-3,0.5,-0.5,1.5]),dy=m*dx;if(!Number.isInteger(dy))return null;
+return QN("Quelle est la pente de la droite qui passe par "+M(pt("A",x1,y1))+" et "+M(pt("B",x1+dx,y1+dy))+" ? (fraction acceptée)",m,
+M("m = \\frac{y_B - y_A}{x_B - x_A} = \\frac{"+fT(dy)+"}{"+dx+"} = "+fS(m))+".",
+{ctx:"pente-ab",guide:[GR(M("\\frac{y_B - y_A}{x_B - x_A}")+" = ?",m,M(fS(m))+".")],traps:[TR(1/ m,"Différence des ordonnées en haut, des abscisses en bas.")]});};
+G("droites",{1:["1:cartesienne-reduite","1:inter-axes","1:vecteur-directeur",penteAB],2:["1:pente-perp","2:deux-points","2:parallele","2:vect-dir-cart","2:perpendiculaire","2:parametre"],3:["3:perp-cart","3:systeme","3:concours","3:point-sur-droite"]});
+const tanH=sansRep(fx13("cercletan",2,"tan-droite-h"));
+G("cercletan",{1:["1:v27-cer-P","1:tan-pts-horiz","1:diam-r2","1:v27-cer2-axe","1:v27-cer-diam"],2:["2:tan-equation","2:v27-cer2-deux",tanH,"2:centre-axe"],3:["3:v27-tan-centre","3:v27-tan-h","3:deux-axes","3:pente-tan","3:tangent-oblique"]},true);
+for(const[id,i,c]of[["cercle",0,"rhs-r2"],["droitesinter",0,"inter-abs"],["droitesinter",1,"perp-pente"],["droitesinter",0,"inter-vert"],["droites",0,"pente-ab"]])if(T13[id]&&T13[id][i])T13[id][i][1].push(c);}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

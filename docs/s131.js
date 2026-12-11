@@ -53,6 +53,9 @@ T13.vecteurs=[["Composantes, points, norme",["composantes","v27-vec-A","v27-vec-
 C13L.vecteurs=["Composantes, points, combinaison, produit scalaire (calcul direct)","Point d'une équation vectorielle, perpendicularité à paramètre, norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite","Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
 
 Object.assign(C2C13,{vc,combinaison,orthoK,normeParam});
+
+{const G=globalThis.C2C13.grille13;
+G("vecteurs",{1:["1:combinaison","1:composantes","1:scalaire-simple","1:v27-vec-B|v27-vec-A|v27-vec-jeu"],2:["2:colineaire","2:vecteurs-n2-0","2:vecteurs-n3-0","2:angle","2:param-deux-points","2:param-reduite","2:param-point","2:param-t","2:orthogonal-k"],3:["3:norme-param","3:norme-combinaison","3:angle","3:param-reduite","3:param-axe"]},true);}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

@@ -121,9 +121,9 @@ traps:[TR(a*b*c-1,"Il n'y a pas qu'un seul menu interdit : avec poisson et tarte
 const EVD=(s)=>[["une somme d'au moins "+s,(a,b)=>a+b>=s],["un double",(a,b)=>a===b],["au moins un 6",(a,b)=>a===6||b===6],["un produit supérieur à 20",(a,b)=>a*b>20],["une somme paire",(a,b)=>(a+b)%2===0]];
 const desOu=()=>{for(let t=0;t<20;t++){const[e1,e2]=sh(EVD(pk([9,10]))).slice(0,2),A=COUPLES(e1[1]),B=COUPLES(e2[1]),U=COUPLES((a,b)=>e1[1](a,b)||e2[1](a,b)),I=A.length+B.length-U.length;
 if(!I||U.length>24)continue;
-return Qv("On lance un dé rouge et un dé bleu ; le tableau ci-dessous a une case par issue. Combien des "+M(36)+" issues donnent "+e1[0]+" OU "+e2[0]+" (ou les deux) ?",U.length,
+return Qv("On lance un dé rouge et un dé bleu. Combien des "+M(36)+" issues donnent "+e1[0]+" OU "+e2[0]+" (ou les deux) ?",U.length,
 e1[0][0].toUpperCase()+e1[0].slice(1)+" : "+M(A.length)+" issues ; "+e2[0]+" : "+M(B.length)+" ; les deux à la fois : "+M(I)+" (comptées deux fois). Total : "+M(A.length+" + "+B.length+" - "+I+" = "+U.length)+".",
-{ctx:"des-ou",fig:desGrid("+"),guide:[GS("Combien d'issues donnent "+e1[0]+" ?",A.length,A.join(", ")+"."),GS("Combien donnent "+e2[0]+" ?",B.length,B.join(", ")+"."),GS("Combien donnent les deux à la fois ?",I,M(I)+"."),GS("Total (sans compter deux fois) ?",U.length,M(U.length)+".")],
+{ctx:"des-ou",guide:[GS("Combien d'issues donnent "+e1[0]+" ?",A.length,A.join(", ")+"."),GS("Combien donnent "+e2[0]+" ?",B.length,B.join(", ")+"."),GS("Combien donnent les deux à la fois ?",I,M(I)+"."),GS("Total (sans compter deux fois) ?",U.length,M(U.length)+".")],
 traps:[TR(A.length+B.length,"Les issues qui vérifient les deux conditions sont comptées deux fois : retire-les une fois."),TR(I,"Ça, ce sont les issues qui vérifient les DEUX ; « ou » les compte toutes.")]});}
 return null;};
 
@@ -191,7 +191,7 @@ traps:[TR(V.u/ V.N,"Ça, c'est « au moins une des deux » ; on veut les deux à
 const vennSeul=()=>{const V=vennData(),C=VCTX();if(!V)return null;const un=R.rand()<0.5,f=un?V.u-V.i:V.b-V.i;
 return Qf(vennQ(V,C)+" Quelle est la probabilité qu'elle "+(un?C[8]:C[7])+" ?"+FA,f,V.N,
 "Les deux : "+M(V.a+" + "+V.b+" - "+V.u+" = "+V.i)+" (avec "+M(V.u+" = "+V.N+" - "+V.c)+"). "+(un?"Une seule : "+M(V.u+" - "+V.i+" = "+f):"Seulement « "+C[4]+" » : "+M(V.b+" - "+V.i+" = "+f))+". "+M("P = "+FS(f,V.N))+".",
-{ctx:"venn-seul",fig:venn(C[3],C[4],"Univers : "+V.N+" "+C[0]),guide:[GS("Combien en font au moins une ?",V.u,M(V.u)+"."),GS("Combien font les deux ?",V.i,M(V.i)+"."),GS(un?"Combien en font une seule ?":"Combien seulement « "+C[4]+" » ?",f,M(f)+"."),GF("Probabilité"+FA+" ?",f,V.N)],
+{ctx:"venn-seul",guide:[GS("Combien en font au moins une ?",V.u,M(V.u)+"."),GS("Combien font les deux ?",V.i,M(V.i)+"."),GS(un?"Combien en font une seule ?":"Combien seulement « "+C[4]+" » ?",f,M(f)+"."),GF("Probabilité"+FA+" ?",f,V.N)],
 traps:[TR((un?V.u:V.b)/ V.N,"Il faut retirer ceux qui font les deux."),TR(V.i/ V.N,"Ça, ce sont ceux qui font les deux.")]});};
 const defauts=()=>{for(let t=0;t<30;t++){const C=pk([["Dans un atelier, parmi les pièces produites, ","ont le défaut A","ont le défaut B","n'ont aucun défaut","On choisit une pièce au hasard. Quelle est la probabilité qu'elle ait les deux défauts ? Réponds en %.","pièces"],["Dans une fabrique de lentilles, ","ont un défaut de courbure","ont un défaut de perméabilité","n'ont aucun des deux défauts","On prélève une lentille au hasard. Quelle est la probabilité qu'elle ait les deux défauts ? Réponds en %.","lentilles"],["Dans un magasin de vêtements, parmi les clients, ","achètent un vêtement pour femme","achètent un vêtement pour homme","ressortent sans rien acheter","On choisit un client au hasard. Quelle est la probabilité qu'il achète pour femme ET pour homme ? Réponds en %.","clients"]]);
 const big=C[5]==="clients",pa=big?R.int(25,45):R.int(3,9),pb=big?R.int(20,40):R.int(3,9),i=big?R.int(5,15):R.int(1,Math.min(pa,pb)-1),no=100-(pa+pb-i);
@@ -258,9 +258,9 @@ globalThis.PRB11=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
 add("denombr",1,[old("denombr",1,0),old("denombr",1,1),sequences,old("denombr",2,2),desCompte]);
 add("denombr",2,[jetonsListe,old("denombr",3,2),old("denombr",2,0),old("denombr",2,1),old("denombr",2,3),seqK,nombresRemise,old("denombr",3,0)]);
 add("denombr",3,[old("denombr",3,3),old("denombr",3,1),nombresSansRemise,menuContrainte,desOu]);
-add("proba",1,[old("proba",1,0),old("proba",1,1),old("proba",1,2),cartes,old("proba",1,3),vocab,frequence,tableauEt]);
-add("proba",2,[vraiFaux,sommeUn,old("proba",2,0,()=>[desGrid("+"),"Le tableau ci-dessous a une case par issue."]),old("proba",2,1,()=>[desGrid("×"),"Le tableau ci-dessous a une case par issue."]),old("proba",2,2),old("proba",2,3,treeOf),old("proba",2,4),tableauOu,venn2,defauts,sansRemise2e,freqAttendue,estimer,strategie]);
-add("proba",3,[old("proba",3,0,treeOf),old("proba",3,1,treeOf),old("proba",3,2,treeOf),old("proba",3,3),tableauPct,vennSeul,nombresProba,urneAjout]);
+add("proba",1,[old("proba",1,0),old("proba",1,1),old("proba",1,2),cartes,old("proba",1,3),vocab,frequence]);
+add("proba",2,[tableauEt,vraiFaux,sommeUn,old("proba",2,0,()=>[desGrid("+"),"Le tableau ci-dessous a une case par issue."]),old("proba",2,1,()=>[desGrid("×"),"Le tableau ci-dessous a une case par issue."]),old("proba",2,2),old("proba",2,3,treeOf),old("proba",2,4),tableauOu,venn2,defauts,sansRemise2e,freqAttendue,estimer,strategie]);
+add("proba",3,[old("proba",3,0),old("proba",3,1),old("proba",3,2),old("proba",3,3),tableauPct,vennSeul,nombresProba,urneAjout]);
 const T11={
 denombr:[
 ["Principe multiplicatif : arbre, choix successifs (avec répétition)",["menu","tenue","pizza","cadenas","code","sequences","questionnaire","menu-contrainte"]],

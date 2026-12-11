@@ -95,6 +95,11 @@ T13.trigeq2=[["Équations sin(bx) = k, cos(bx) = k",["double-sin","double-cos","
 C13L.trigeq2=["sin(2x) = k, maximum d'un modèle, période, valeur du modèle","sin(3x) = k, a et d d'une sinusoïde, hauteur et heure de marée","cos(bx) = 0, grande roue, équation du port"];
 
 Object.assign(C2C13,{amplitudeNeg,zeroRad,periodeParam,EX,exactSimple,coordAxe,arc,radTours,sinXPlus,cosIntervalle,complSimple,assocDeux,assocRad,tripleSin,valeurModele});
+
+{const G=globalThis.C2C13.grille13;
+G("trigassoc",{1:["1:compl-simple","1:assoc-cos-alpha|assoc-sin-alpha|assoc-sin180+alpha|assoc-sin180-alpha|assoc-cos180-alpha|assoc-cos360-alpha","2:complementaire"],2:["1:reference","1:pythagore","2:obtus","2:assoc-deux","2:tan"],3:["3:combinaison","3:assoc-rad","3:expression","3:quadrant-1|quadrant-4"]});
+G("trigeq",{1:["1:valeurs-cles","1:isoler-cos","1:isoler-sin","1:sin-pos|cos-pos"],2:["1:sin-x-plus","3:isoler2-cos|isoler2-sin","2:sin=cos","2:2sin+1","2:tan","2:sin-neg","2:cos-neg","2:2cos+1"],3:["3:sin-kx","3:sin-egal-sin","3:cos-intervalle","3:carre"]});
+G("trigeq2",{1:["1:periode-h|periode-min","1:valeur-modele","1:modele-max-serre|modele-max-bassin","1:modele-min-serre|modele-min-bassin"],2:["1:double-sin|double-cos","2:port-hauteur","2:triple-sin","2:sinusoide-a","2:port-heure","2:sinusoide-d"],3:["3:port-equation","3:cos-bx-0","3:roue-min","3:roue-max"]});}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

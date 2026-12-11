@@ -101,6 +101,12 @@ T13.expfrac=[["Calculer une puissance à exposant rationnel (racine n-ième)",["
 C13L.expfrac=["Racines, a^(p/q), racine en puissance, x^(1/q) = a","Exposants négatifs, fractions, produit de racines, x^(p/q) = a","Calculs mêlés, quotients de racines, exposant négatif"];
 
 Object.assign(C2C13,{QR,pw,puissNeg,coefPuiss,lectureFn,baseFraction,comparerExp,deuxBases,sommePuiss,changeVar,tauxDeuxAns,demiVieInv,demiSeuil,demiVieCalc,chf,comparerPlac,puissSimple,racineVersPuiss,xPuiss,produitRacines2,puissFracBase,calculMixte,quotientRacines4});
+
+{const G=globalThis.C2C13.grille13;
+G("modexp",{1:["1:capital","1:modexp-n2-2","1:modexp-n2-0","1:modexp-n2-1"],2:["1:erreur","1:taux-deux-ans","1:modexp-n3-2|modexp-n3-1|modexp-n3-0","2:taux-global","2:demi-vie-inverse","2:demi-seuil"],3:["3:seuil","3:taux-mensuel","3:comparer-placements","3:demi-vie-calcul","3:taux-cible","2:remonter-le-temps"]});
+
+const prodRacH=(()=>{const f=L13.expfrac[3];return()=>{for(let t=0;t<80;t++){let q=null;try{q=f();}catch(e){q=null;}if(q&&q.ctx==="produit-racines"){q.hint="Écris chaque racine comme une puissance : la racine n-ième de x^p vaut x^(p/n) ; puis additionne les exposants.";return q;}}return null;};})();
+G("expfrac",{1:["1:x-puiss","1:rac-somme","1:puiss-simple","1:racine-vers-puiss"],2:["2:puiss-negative-frac","2:produit-racines2","2:puiss-frac-base","2:x-puiss-23"],3:[prodRacH,"3:x-puiss-neg","3:quotient-racines4","3:calcul-mixte"]});}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

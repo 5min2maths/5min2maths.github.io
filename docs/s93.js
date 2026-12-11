@@ -273,13 +273,28 @@ const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
 const L11={};
 const add=(lv,fns)=>{L11[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return null;});};
 globalThis.TRF11=(lv)=>(L11[lv]?L11[lv]():null);
-add(1,[rapportDist,imageOrigine,longueurImage,proprietes,old(1,0,"cote"),old(1,1,"rapport"),old(2,0,"aire")]);
-add(2,[rapportClasse,rapportGrille,rapportPara,centreGrille,imageCentre,imageAntecedent,distanceAA,semblables,composee(2),simiRapport,old(2,1,"kdepuisaire"),old(2,3,"erreur")]);
-add(3,[centreCalc,projection,imageTriangle,aireRetour,simiImage,()=>composee(R.rand()<0.5?3:4)(),old(3,0,"maquette"),old(3,1,"aire-perimetre")]);
+
+
+
+
+const coteFig=()=>{const q=old(1,0,"cote")();if(!q||!q.fig)return null;q.q="Ces deux triangles sont semblables (longueurs en cm). Combien mesure le côté marqué « ? » ?";return q;};
+const rapportFig=()=>{const k=pk([2,3,1.5,2.5]);let a,b,c;do{a=R.int(2,8);b=R.int(3,9);c=R.int(3,9);}while(!(a+b>c+1&&a+c>b+1&&b+c>a+1)||new Set([a,b,c]).size<3||!Number.isInteger(r6(a*k)));
+return Qv("Le grand triangle est un agrandissement du petit (longueurs en cm). Quel est le rapport d'agrandissement ?",k,M(dT(r6(a*k))+" : "+a+" = "+kT(k))+" : on divise une longueur du grand par la longueur correspondante du petit.",
+{ctx:"rapport-fig",fig:FIG.simTri([a+"","",""],[dT(r6(a*k)),"",""]),guide:[GS("Grand côté ÷ petit côté correspondant : "+M(dT(r6(a*k))+" : "+a)+" = ?",k,M(kT(k))+".")],
+traps:[TR(r6(1/ k),"Pour un agrandissement, le rapport est plus grand que 1 : grand ÷ petit."),TR(r6(a*k-a),"C'est l'augmentation de longueur ; le rapport est un quotient.")]});};
+const imageDist=()=>{const k=pk([2,3]),d=R.int(2,5);
+const fig=ligne([["O",0],["A",d],["A'",k*d]],[[0,d,d+" cm",1],[0,k*d,"?",2]]);
+return Qv("L'homothétie de centre "+M("O")+" et de rapport "+M(k)+" envoie "+M("A")+" sur "+M("A'")+". Combien mesure "+M("OA'")+" (en cm) ?",k*d,M("OA' = "+k+" \\cdot OA = "+k+" \\cdot "+d+" = "+k*d)+" cm.",
+{ctx:"image-dist",fig,guide:[GS(M("OA' = k \\cdot OA")+" = ?",k*d,M(k+" \\cdot "+d+" = "+k*d)+" cm.")],traps:[TR(d+k,"Le rapport multiplie la distance au centre : "+M(k+" \\cdot "+d)+"."),TR(k*d-d,"C'est la distance "+M("AA'")+" ; on demande "+M("OA'")+".")]});};
+const sansFig=(f)=>()=>{const q=f();if(q){delete q.fig;q.q=String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/,"");}return q;};
+add(1,[rapportDist,coteFig,rapportFig,imageDist]);
+add(2,[rapportClasse,rapportGrille,rapportPara,centreGrille,imageCentre,imageAntecedent,distanceAA,semblables,composee(2),simiRapport,old(2,1,"kdepuisaire"),old(2,3,"erreur"),
+imageOrigine,longueurImage,proprietes,old(1,1,"rapport"),old(2,0,"aire"),imageTriangle]);
+add(3,[sansFig(centreCalc),sansFig(projection),aireRetour,sansFig(simiImage),()=>composee(R.rand()<0.5?3:4)(),old(3,0,"maquette"),old(3,1,"aire-perimetre")]);
 const T11=[
-["Trouver le rapport d'une homothétie (valeur et signe)",["rapport-dist","rapport-classe","rapport-grille","rapport-para","projection-projecteur","projection-ombre","projection-stenope"]],
+["Trouver le rapport d'une homothétie (valeur et signe)",["rapport-dist","rapport-fig","rapport-classe","rapport-grille","rapport-para","projection-projecteur","projection-ombre","projection-stenope"]],
 ["Trouver le centre d'une homothétie",["centre-grille","centre-calc"]],
-["Construire l'image d'un point ou d'une figure par une homothétie",["image-origine","image-centre","image-antecedent","distance-AA","image-triangle"]],
+["Construire l'image d'un point ou d'une figure par une homothétie",["image-dist","image-origine","image-centre","image-antecedent","distance-AA","image-triangle"]],
 ["Utiliser les propriétés : longueurs × |k|, aires × k², angles et directions conservés",["longueur-image","proprietes","aire","kdepuisaire","erreur","aire-retour","maquette","aire-perimetre"]],
 ["Décrire et utiliser une similitude (figures semblables, homothéties composées, homothétie puis isométrie)",["cote","rapport","semblables-oui-non","composee","simi-rapport","simi-image","composee-plus"]]];
 const C11L=["Rapport, image d'un point, propriétés d'une homothétie","Centre, image avec un centre quelconque, figures semblables, composée","Centre par le calcul, projections, image par une similitude, problèmes"];

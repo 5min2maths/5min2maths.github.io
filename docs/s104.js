@@ -141,6 +141,52 @@ add("ineq",3,[ineqFrac2,old("ineq",3,["offres"]),old("ineq",3,["double-negatif"]
 T12.ineq=[["Résoudre (coefficient négatif : le sens change)",["deux-membres","parentheses","erreur"]],["Inéquations à fractions",["fractions","ineq-frac2"]],["Double inégalité, aucune ou toutes les solutions",["double-negatif","aucune-tous"]],["Problèmes (comparer des offres)",["offres"]]];
 C12L.ineq=["Deux membres, fraction, aucune ou tous","Parenthèses, double inégalité, offres","Deux fractions, offres, double inégalité"];
 T12.sysgraph=[["Lire la solution sur le graphique",["lecture-general","lecture","bougies","trois-droites","demi-unites","concourantes-lues"]],["Calculer le point d'intersection",["egaliser","egaliser-frac","concourantes"]],["Parallèles ou confondues : paramètre, nombre de solutions",["paralleles","pente-lue-parallele","propor","confondues","unique","confondues2"]]];
+
+
+
+
+const sysS=(...rows)=>M("\\begin{cases} "+rows.join(" \\\\ ")+" \\end{cases}");
+const QL12=(q,labs,k,sol,ctx,tr)=>{const x=TRX.QN(q+"<br>Tape "+labs.map((l,i)=>(i+1)+" pour "+l).join(", ")+".",k,sol+" Réponse : "+k+".",{ctx,guide:[TRX.GR("Numéro ?",k,sol)],traps:tr||[]});x.choix=labs.length;x.shownOk=true;x.co=[12];return x;};
+const nbSol=()=>{const t=R.int(0,2),a=R.nz(-4,4),b=R.int(-6,6);let c=a,d=b;
+if(t===0){do d=R.int(-6,6);while(d===b);}else if(t===1){do c=R.nz(-4,4);while(c===a);d=R.int(-6,6);}
+const e2=t===2?"y = "+(b?b+(a<0?" - ":" + ")+(Math.abs(a)===1?"":Math.abs(a))+"x":(a===-1?"-":a===1?"":a)+"x"):"y = "+lin(c,d);
+const why=t===0?"même pente "+M(a)+", ordonnées à l'origine différentes : droites parallèles, aucune solution.":t===1?"pentes différentes ("+M(a)+" et "+M(c)+") : droites sécantes, une seule solution.":"c'est la même droite écrite autrement : une infinité de solutions.";
+return QL12("Combien de solutions le système "+sysS("y = "+lin(a,b),e2)+" a-t-il ?",["aucune","une seule","une infinité"],t+1,"Compare les pentes et les ordonnées à l'origine : "+why,"nb-sol",
+[TR(t===1?1:2,t===1?"Les pentes sont différentes : les droites se coupent.":"Même pente : les droites ne se coupent pas en un seul point.")].filter((x)=>x.v!==t+1));};
+const AB=[[2,8,4],[1,9,3],[1,4,2],[3,12,6],[2,18,6],[4,9,6],[3,3,3],[1,16,4],[2,2,2]];
+const paramCarre=()=>{const[A,B,k]=pk(AB),sw=R.rand()<0.5?1:-1,p=A*R.nz(-4,5),q=sw*(k/ A)*p,ask0=R.rand()<0.6;if(!Number.isInteger(q)||!p)return null;
+const none=-sw*k,inf=sw*k,v=ask0?none:inf;
+return Qv("Pour quelle valeur de "+M("m")+" le système "+sysS("mx + "+(A===1?"":A)+"y = "+p,B+"x + my = "+q)+(ask0?" n'a-t-il aucune solution ?":" a-t-il une infinité de solutions ?"),v,
+"Pas de solution unique quand les coefficients de "+M("x")+" et de "+M("y")+" sont proportionnels : "+M("\\frac{m}{"+B+"} = \\frac{"+A+"}{m}")+", donc "+M("m^2 = "+A*B)+" et "+M("m = "+k)+" ou "+M("m = -"+k)+". Pour "+M("m = "+inf)+", les membres de droite sont dans le même rapport : droites confondues (infinité) ; pour "+M("m = "+none)+", ils ne le sont pas : droites parallèles (aucune solution).",
+{ctx:"param-carre",guide:[GS("Coefficients proportionnels : "+M("m \\cdot m = "+A+" \\cdot "+B)+". Que vaut "+M("m^2")+" ?",A*B,M(A*B)+"."),GS("Valeur positive de "+M("m")+" ?",k,M(k)+" (ou "+M(-k)+")."),GS("Pour "+M("m = "+inf)+", la 2e équation est la 1re multipliée par "+M(fT(F(B,inf)))+", membre de droite compris. Donc, pour "+(ask0?"aucune solution":"une infinité")+", "+M("m")+" = ?",v,M("m = "+v)+".")],
+traps:[TR(-v,ask0?"Pour m = "+inf+", les deux équations sont proportionnelles en entier : droites confondues, une infinité de solutions.":"Pour m = "+none+", les membres de droite ne sont pas dans le même rapport : droites parallèles, aucune solution."),TR(A*B,"C'est m² ; prends la racine."),TR(Math.sqrt(A*B)*2,"m² = "+A*B+" : m = ±"+k+".")]});};
+const QP12=(q,vals,sol,o)=>({q,spec:{kind:"pair",values:vals.map(fv)},sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,fig:o.fig,co:[12],canon:vals.map(fC).join(" ; ")});
+const lueCalc=()=>{const s=pk([2,-2,3,-1,1,-3,0.5,-0.5]),h=R.int(-3,3),c=R.nz(-3,3),e=R.int(-5,5);if(c===s||h===0&&s===1)return null;
+const S=s===0.5?F(1,2):s===-0.5?F(-1,2):F(s,1),num=F((e-h)*S[1],S[0]-c*S[1]),x=num,y=F(S[0]*x[0]+h*S[1]*x[1],S[1]*x[1]);if(x[1]===1||x[1]>7||Math.abs(fv(x))>6||Math.abs(fv(y))>8)return null;
+const sT=fT(S),dEq="y = "+(S[1]===1?lin(s,h):(s<0?"-":"")+"\\frac{1}{2}x"+(h?sg(h):""));
+return QP12("La droite "+M("(d)")+" est tracée. La droite "+M("(g)")+" a pour équation "+M("y = "+lin(c,e))+". Trouve l'équation de "+M("(d)")+" sur le graphique, puis calcule les coordonnées exactes du point d'intersection de "+M("(d)")+" et "+M("(g)")+" (fractions acceptées). Réponds « x ; y ».",[x,y],
+"Sur le graphique : "+M("(d)")+" coupe l'axe vertical en "+M(h)+" et a pour pente "+M(sT)+" : "+M(dEq)+". On égalise : "+M(dEq.slice(4)+" = "+lin(c,e))+", "+M("x = "+fT(x))+" ; "+M("y = "+fT(y))+".",
+{ctx:"lue-calculee",fig:FIG.plot([{f:(t)=>s*t+h}],[],{numbers:true,xr:[-6,6],yr:[-6,6],label:"droite (d)"}),
+guide:[GS("Ordonnée à l'origine de "+M("(d)")+" (lue) ?",h,M(h)+"."),GS("Pente de "+M("(d)")+" (lue : de combien monte-t-elle quand on avance de 1) ?",s,M(sT)+"."),GS(M("x")+" du point d'intersection (fraction) ?",fv(x),M("x = "+fT(x))+"."),{ask:"Point « x ; y » ?",spec:{kind:"pair",values:[fv(x),fv(y)]},sol:M("("+fT(x)+" \\,;\\, "+fT(y)+")")+"."}],
+traps:[{spec:{kind:"pair",values:[fv(y),fv(x)]},m:"x d'abord, puis y."},{spec:{kind:"pair",values:[Math.round(fv(x)),Math.round(fv(y))]},m:"Le point n'est pas sur un nœud du quadrillage : calcule-le exactement."}]});};
+const rt12=(f)=>()=>{for(let i=0;i<40;i++){const q=f();if(q)return q;}return null;};
+
+
+const lecture1=()=>{const x0=R.int(-3,3),y0=R.int(-3,3);if(x0===y0||!x0&&!y0)return null;let a,c;do{a=R.nz(-2,2);c=R.nz(-2,2);}while(a===c);const b=y0-a*x0,d=y0-c*x0;if(Math.abs(b)>6||Math.abs(d)>6)return null;
+return QP12("Solution du système formé par les deux droites tracées ? Réponds « x ; y ».",[F(x0),F(y0)],"Les droites se coupent en "+M("("+x0+" \\,;\\, "+y0+")")+" : c'est la solution.",
+{ctx:"lecture-1",fig:FIG.plot([{f:(x)=>a*x+b},{f:(x)=>c*x+d,cls:"f-blue"}],[],{numbers:true,xr:[-6,6],yr:[-6,6]}),guide:[{ask:"Solution « x ; y » (point où les droites se coupent) ?",spec:{kind:"pair",values:[x0,y0]},sol:M("("+x0+" \\,;\\, "+y0+")")+"."}],
+traps:[{spec:{kind:"pair",values:[y0,x0]},m:"x d'abord, puis y."}]});};
+const verifPt=()=>{const x0=R.nz(-4,4),y0=R.nz(-5,5),a=R.nz(-3,3),c=R.nz(-3,3);if(a===c)return null;const ok=R.rand()<0.5,yy=ok?y0:y0+R.nz(-2,2),b=y0-a*x0,d=yy-c*x0;
+return QL12("Le point "+M("("+x0+" \\,;\\, "+y0+")")+" est-il la solution du système "+sysS("y = "+lin(a,b),"y = "+lin(c,d))+" ?",["oui","non"],ok?1:2,
+"1re équation : "+M(a+" \\cdot ("+x0+")"+(b?sg(b):"")+" = "+y0)+" ✓ ; 2e : "+M(c+" \\cdot ("+x0+")"+(d?sg(d):"")+" = "+(c*x0+d))+(ok?" ✓ : oui.":" ≠ "+y0+" : non."),"verif-point");};
+add("sysgraph",1,[rt12(lecture1),old("sysgraph",1,["egaliser"]),nbSol,rt12(verifPt)]);
+add("sysgraph",2,[old("sysgraph",1,["lecture"]),old("sysgraph",1,["lecture-general"]),old("sysgraph",1,["bougies"]),old("sysgraph",1,["paralleles"]),old("sysgraph",2,["propor"]),old("sysgraph",2,["confondues"]),old("sysgraph",2,["egaliser-frac"]),old("sysgraph",2,["pente-lue-parallele"]),old("sysgraph",2,["trois-droites"])]);
+const PL12=(f,ask,opts,k,sol)=>()=>{const q=f();if(!q)return null;
+q.guide=[{ask:ask+" Tape "+opts.map((o,i)=>(i+1)+" pour « "+o+" »").join(", ")+".",spec:{kind:"value",value:k},sol}].concat(q.guide||[]);return q;};
+add("sysgraph",3,[PL12(rt12(paramCarre),"Plan ?",["remplacer m par 0","écrire que les coefficients de x et de y sont proportionnels","résoudre par substitution"],2,"Pas de solution unique : coefficients de x et de y proportionnels."),
+PL12(rt12(lueCalc),"Plan ?",["lire l'équation de (d), puis égaliser les deux équations","lire le point d'intersection sur le quadrillage","additionner les deux équations"],1,"Le point n'est pas sur un nœud : on lit l'équation de (d), puis on calcule."),old("sysgraph",3,["unique","confondues2"]),old("sysgraph",3,["concourantes","concourantes-lues"]),old("sysgraph",3,["demi-unites"])]);
+T12.sysgraph[1][1].push("lue-calculee");T12.sysgraph[0][1].push("lecture-1");T12.sysgraph[1][1].push("verif-point");T12.sysgraph[2][1].push("nb-sol","param-carre");
+C12L.sysgraph=["Lire ou calculer un point d'intersection, nombre de solutions","Paramètre (parallèles, confondues), point fractionnaire, trois droites","Paramètre à deux valeurs, droite lue puis calcul exact, droites concourantes, demi-unités"];
 add("eqspec",1,[old("eqspec",1,["indeterminee","impossible","xzero"]),old("eqspec",2,["parentheses"]),old("eqspec",2,["erreur"])]);
 add("eqspec",2,[old("eqspec",2,["identite","produits"]),old("eqspec",1,["unique"]),old("eqspec",3,["param-aucune"])]);
 add("eqspec",3,[old("eqspec",3,["produits-unique"]),old("eqspec",3,["param-tous","param-aucune"]),old("eqspec",2,["erreur"])]);

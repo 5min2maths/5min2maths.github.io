@@ -262,6 +262,26 @@ T13.homogrec=[["Expression de la réciproque (isoler x)",["recip-simple","v27-ho
 C13L.homogrec=["Réciproque de a/x + b, f⁻¹(k), valeur jamais atteinte","Réciproque en une fraction, valeur interdite de f⁻¹, préimage","Point du graphe de f⁻¹, points sur y = x, réciproque générale, coût moyen"];
 
 Object.assign(C2C13,{QF,fr,lnT,lnS,produitSimple,sommeMemeDen,quotientFrac,sommeDeux,xKsurX,memeDen,deg2Simple,etrangere,SS,GSSv,TSv,comparerSimple,domaineRacine,quotientTrinomes,hom,zeroHomog,den0,formeRedK,axesHomog,centreHomog,formeRed,ahParam,interDroiteH,paramAsym,formeAsym,paramInterdite,sommeTrinome,quotientFractions,paramAucune,etageInverse,etageProduit,continue1,etageQuotient,continue2,etageDouble,continue3,PR,vidange,allerRetour,melange,courant,concentration2,moyInverse,travailEcart,prixUnitaire,tempsGagne,imageInterdite,pointFixe,recipGeneral});
+
+{const G=globalThis.C2C13.grille13;
+const etageSimple=()=>{const a=pk([2,3,4,6,8,9,12]),b=pk([2,3,4]);if(a%b)return null;
+return QX("Simplifie "+M("\\dfrac{\\frac{"+a+"}{x}}{\\frac{"+b+"}{x^2}}")+" (pour "+M("x \\ne 0")+").",(a/ b)+"*x",
+"Diviser par une fraction, c'est multiplier par son inverse : "+M("\\frac{"+a+"}{x} \\cdot \\frac{x^2}{"+b+"} = "+(a/ b===1?"":a/ b)+"x")+".",
+{ctx:"etage-simple",guide:[GX("Écris le produit par l'inverse, puis simplifie :",(a/ b)+"*x",M((a/ b===1?"":a/ b)+"x")+".")],traps:[TX((a*b)+"/x^3","On multiplie par l'INVERSE de la fraction du bas.")]});};
+const robGuide=()=>{const[a,b,t]=pk([[3,6,2],[4,12,3],[6,12,4],[10,15,6],[12,24,8],[6,3,2],[20,30,12]]);
+return QN("Un robinet remplit une cuve en "+M(a)+" h, un autre en "+M(b)+" h. En une heure, ils remplissent ensemble "+M("\\frac{1}{"+a+"} + \\frac{1}{"+b+"}")+" de la cuve. On note "+M("t")+" la durée du remplissage avec les deux robinets : "+M("\\frac{1}{t} = \\frac{1}{"+a+"} + \\frac{1}{"+b+"}")+". Que vaut "+M("t")+" (en h) ?",t,
+M("\\frac{1}{"+a+"} + \\frac{1}{"+b+"} = \\frac{1}{"+t+"}")+", donc "+M("t = "+t)+" h.",
+{ctx:"robinets-guide",guide:[GR(M("\\frac{1}{"+a+"} + \\frac{1}{"+b+"}")+" = ? (fraction)",1/ t,M("\\frac{1}{"+t+"}")+"."),GR(M("t")+" = ?",t,M(t)+" h.")],traps:[TR(a+b,"Les débits s'ajoutent, pas les durées."),TR((a+b)/ 2,"Ce n'est pas une moyenne : ensemble, c'est plus rapide que chacun.")]});};
+const melGuide=()=>{const[V,p,q]=pk([[12,40,30],[10,30,20],[20,25,20],[6,50,30],[8,60,40],[15,20,12]]),s=V*p/ 100,x=s/(q/ 100)-V;if(!Number.isInteger(x)||x<=0)return null;
+return QN("On a "+M(V)+" L de sirop dilué à "+M(p)+" % de sucre, soit "+M(fT(s))+" L de sucre. On ajoute "+M("x")+" litres d'eau pour obtenir une concentration de "+M(q)+" % : "+M("\\frac{"+fT(s)+"}{"+V+" + x} = "+fT(q/ 100))+". Que vaut "+M("x")+" ?",x,
+M(fT(s)+" = "+fT(q/ 100)+"("+V+" + x)")+", donc "+M(V+" + x = "+fT(V+x))+" et "+M("x = "+x)+" L.",
+{ctx:"melange-guide",guide:[GR("Volume total "+M(V+" + x")+" = ?",V+x,M(fT(s)+" : "+fT(q/ 100)+" = "+fT(V+x))+" L."),GR(M("x")+" = ?",x,M(x)+" L.")],traps:[TR(V+x,"C'est le volume total ; on demande l'eau ajoutée.")]});};
+G("fracrat",{1:["1:evidence","1:somme-meme-den","1:diff-carres","1:trinome"],2:["1:produit-simple","2:deux-trinomes","2:somme-deux","2:oppose","2:evidence-diff","2:quotient-frac"],3:["3:difference","3:produit","3:carre-parfait","3:division"]});
+G("fracetage",{1:["1:etage-monome","1:continue1","2:etage-somme",etageSimple],2:["1:etage-produit","1:etage-inverse","2:etage-quotient-b","2:etage-quotient","2:continue2"],3:["3:etage-diff","3:continue3","3:etage-double","3:etage-quotient3"]});
+G("homogrec",{1:["1:recip-simple","1:v27-hom-val","1:image-interdite","1:v27-hom-expr"],2:["2:v27-hom2-interdit","2:v27-hom2-c","2:recip-onefrac","2:preimage"],3:["3:recip-general","3:v27-hom3-graphe","3:v27-hom3-affiches","3:point-fixe"]});
+G("probrat",{1:[robGuide,melGuide,"1:aller-retour","1:robinet-vidange"],2:["1:robinets","1:melange","2:vitesse-moyenne-inverse","2:travail-second","2:concentration2","2:courant"],3:["3:travail-ecart","3:temps-gagne","3:cycliste","3:prix-unitaire"]});
+for(const[id,i,c]of[["fracetage",0,"etage-simple"],["probrat",0,"robinets-guide"]])if(T13[id]&&T13[id][i])T13[id][i][1].push(c);
+if(T13.probrat)T13.probrat[T13.probrat.length-1][1].push("melange-guide");}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

@@ -290,9 +290,11 @@ reveal:two?"Pire cas : tu tires d'abord les "+b+" bleues. Il en faut encore 2, f
 }});
 add({key:"gauss",fam:"enigme",uses:[],outil:"l'astuce de Gauss : on additionne la somme avec elle-même à l'envers, chaque paire vaut n + 1.",
 make(){
-const n=pk([40,50,60,80,100,200]),v=(n*(n+1))/ 2;
-return{titre:"L'astuce du petit Gauss",q:"Vers 1785, un maître d'école demande à ses élèves d'additionner tous les nombres de 1 à "+M(n)+". Le petit Carl Friedrich Gauss répond au bout d'une minute.",
-bet:{q:"Le résultat est environ…",choices:[P(n*10),P(n*n/ 2),P(n*n*5)],good:1},
+
+
+const n=pk([40,50,60,80,120,200]),v=(n*(n+1))/ 2;
+return{titre:"L'astuce du petit Gauss",q:"Vers 1785, un maître d'école demande à ses élèves d'additionner tous les nombres de 1 à 100, pour avoir la paix un moment. Le petit Carl Friedrich Gauss, 8 ans, répond "+P(5050)+" au bout d'une minute. À ton tour, avec les nombres de 1 à "+M(n)+".",
+bet:{q:"La somme de 1 à "+n+" est environ…",choices:[P(n*10),P(n*n/ 2),P(n*n*5)],good:1},
 calc:{label:"Calcule "+M("1 + 2 + 3 + \\dots + "+n),value:v},
 reveal:"Écris la somme deux fois, à l'endroit et à l'envers : "+M("(1 + "+n+") + (2 + "+(n-1)+") + \\dots")+". Chaque paire vaut "+M(n+1)+", et il y a "+M(n)+" paires : "+M(n+" \\cdot "+(n+1)+" = "+N(n*(n+1)))+". C'est le double de la somme : "+M(N(n*(n+1))+" \\div 2 = "+N(v))+"."};
 }});
@@ -4807,7 +4809,7 @@ sol:`Les carrés sont \\(1^2, 2^2, \\dots\\) tant que \\(k^2 \\le ${tm(N)}\\). C
 txt:"Vers 952, à Damas, un savant nommé al-Uqlīdisī écrit un livre pour apprendre à calculer avec les chiffres indiens. Il y propose de calculer sur le papier, à l'encre, plutôt que dans le sable où l'on efface les étapes. Et il fait quelque chose de nouveau : pour diviser 19 par deux cinq fois de suite, il écrit le résultat avec un petit signe qui sépare la partie entière, 0'59375. C'est le plus ancien exemple connu de nombre décimal, six siècles avant Stevin.",
 fig:()=>svg(300,90,`${T(150,40,"19 → 9,5 → 4,75 → 2,375 → …",'style="font-size:14px"')}${T(150,72,"0ʹ59375",'style="font-size:20px"')}`,"19 divisé par deux cinq fois de suite"),
 ex:()=>{const n=pk([3,5,7,11,13,19]),k=pk([3,4,5]),v=n/ 2**k;
-return{q:`Comme al-Uqlīdisī, divise ${n} par deux ${k} fois de suite. Quel nombre décimal obtiens-tu ?`,value:v,
+return{q:`Comme al-Uqlīdisī, divise ${n} par 2 ${["","une","deux","trois","quatre","cinq","six","sept"][k]||k} fois de suite. Quel nombre décimal obtiens-tu ?`,value:v,
 sol:`Diviser par deux ${k} fois, c'est diviser par \\(2^{${k}} = ${2**k}\\) : \\(\\frac{${n}}{${2**k}} = ${dec(v,6)}\\).`};}},
 
 

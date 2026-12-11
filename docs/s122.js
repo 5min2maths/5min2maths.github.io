@@ -53,6 +53,14 @@ const getter=(O,id,v13)=>{if(!O)return;const d0=Object.getOwnPropertyDescriptor(
 Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof13()?v13:prev()),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
 for(const id of __ts){if(typeof TECH!=="undefined")getter(TECH,id,T13[id]);if(typeof COMPS!=="undefined"&&C13L[id])getter(COMPS,id,C13L[id]);}
 };
-globalThis.C2C13={r6,fT,fS,QN,QX,QSet,QP,QS,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TP,g2,pt,par,tm,lin,red,exS,cerT,devT,TRIP,choose,L13,T13,C13L,C13,add,pool,old,oldT,__reg};
+
+
+
+const grille13=(id,spec,geo)=>{const S={1:L13[id][1],2:L13[id][2],3:L13[id][3]};
+const fx=(lv,cs)=>()=>{for(let t=0;t<80;t++){let q=null;try{q=S[lv]();}catch(e){q=null;}if(q&&cs.includes(q.ctx))return q;}return null;};
+const nf=(f)=>()=>{const q=f();if(q){delete q.fig;q.q=String(q.q).replace(/\s*\(voir la figure\)/g,"").replace(/\s*\(Schéma pas à l'échelle\.\)/g,"");}return q;};
+const nq=(f)=>()=>{const q=f();return q&&q.choix?null:q;};
+for(const lv of[1,2,3])add(id,lv,spec[lv].map((s)=>{const f=typeof s==="string"?fx(+s[0],s.slice(2).split("|")):s;return lv===3?(geo?nf(nq(f)):nq(f)):f;}));};
+globalThis.C2C13={r6,fT,fS,QN,QX,QSet,QP,QS,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TP,g2,pt,par,tm,lin,red,exS,cerT,devT,TRIP,choose,L13,T13,C13L,C13,add,grille13,pool,old,oldT,__reg};
 })();
 

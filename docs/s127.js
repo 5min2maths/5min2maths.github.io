@@ -65,6 +65,10 @@ T13.logbase=[["Changer de base : valeur exacte",["exacte","exacte-inverse","base
 C13L.logbase=["Valeurs exactes, calculatrice, log_b a = 1/log_a b","Base √b, chaîne de logarithmes, base < 1","Quotient, somme de bases, aˣ = bˣ⁻ᵏ, puissances fractionnaires"];
 
 Object.assign(C2C13,{lg,logFraction,logRacine,propSimple,eqDef,logBaseInv,exprimer,eqLogSimple,eqLog,eqExpLog,calcLog2,inverseLog,exacteInv,baseRacine,produitChaine,calcBaseFrac,equationBase,sommeBases,exacteComp});
+
+{const G=globalThis.C2C13.grille13;
+G("log",{1:["1:log-fraction","1:prop-simple","1:calcul","1:eq-def"],2:["1:log-racine","2:eq-log-simple","2:log-base-inverse","2:resoudre-10x","2:exprimer","2:erreur","3:proprietes"],3:["3:v27-log-base","3:eq-exp-log","3:eq-log","3:v27-log-puiss"]});
+G("logbase",{1:["1:calc-log2","1:inverse","1:exacte-inverse","1:exacte"],2:["2:calculatrice","2:base-racine","2:calc-base-frac","3:exacte-composee"],3:["3:equation-base","3:somme-bases","3:quotient","2:produit-chaine"]});}
 __reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

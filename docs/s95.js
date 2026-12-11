@@ -179,42 +179,42 @@ const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
 const L11={};
 const add=(id,lv,fns)=>{(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return GEN[id](lv);});};
 globalThis.NO11=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
-add("rel",1,[old("rel",1,["addition","moins-negatif"]),old("rel",1,["produit","division"]),old("rel",3,["puiss-prio","gauche-droite"]),relDiv(false)]);
-add("rel",2,[old("rel",3,["fraction-rel","crochets"]),old("rel",3,["moyenne","valeur-x"]),relDiv(false),relSomme]);
+add("rel",1,[old("rel",1,["addition"]),old("rel",1,["moins-negatif"]),old("rel",1,["produit"]),old("rel",1,["division"])]);
+add("rel",2,[old("rel",3,["fraction-rel","crochets"]),old("rel",3,["moyenne","valeur-x"]),relDiv(false),relSomme,old("rel",3,["puiss-prio","gauche-droite"])]);
 add("rel",3,[relSomme,relProduit,relDiv(true),old("rel",3,["crochets","valeur-x"])]);
-add("fracadd",1,[old("fracadd",2,["ppcm","negatif"]),old("fracadd",2,["trois"]),old("fracadd",2,["erreur"]),old("fracadd",2,["jardin","budget","pied"])]);
-add("fracadd",2,[grandPpcm,old("fracadd",2,["budget","pied","jardin"]),old("fracadd",3,["manquant"]),old("fracadd",3,["parmoins"])]);
+add("fracadd",1,[old("fracadd",1,["meme"]),old("fracadd",1,["multiple"]),old("fracadd",1,["entier"]),old("fracadd",2,["ppcm"])]);
+add("fracadd",2,[grandPpcm,old("fracadd",2,["negatif"]),old("fracadd",2,["trois"]),old("fracadd",2,["erreur"]),old("fracadd",2,["budget","pied","jardin"]),old("fracadd",3,["manquant"]),old("fracadd",3,["parmoins"])]);
 add("fracadd",3,[grandPpcm,grandPpcm3,old("fracadd",3,["rel3"]),old("fracadd",3,["parmoins"]),manquantNeg]);
-add("fracmul",1,[old("fracmul",2,["division","parentier"]),old("fracmul",2,["signes"]),old("fracmul",2,["erreur"]),old("fracmul",2,["recette","bouteilles","ruban"])]);
-add("fracmul",2,[old("fracmul",3,["priofrac"]),old("fracmul",3,["heritage"]),old("fracmul",3,["etagee"]),puissFrac]);
+add("fracmul",1,[old("fracmul",1,["produit"]),old("fracmul",1,["entierx"]),old("fracmul",2,["division","parentier"]),old("fracmul",2,["recette","bouteilles","ruban"])]);
+add("fracmul",2,[old("fracmul",2,["signes"]),old("fracmul",2,["erreur"]),old("fracmul",3,["priofrac"]),old("fracmul",3,["heritage"]),old("fracmul",3,["etagee"]),puissFrac]);
 add("fracmul",3,[puissFrac,etagee2,old("fracmul",3,["parendiv"]),old("fracmul",3,["heritage"])]);
 add("fracops",1,[old("fracops",2,["parenthese"]),old("fracops",2,["div-entier"]),old("fracops",2,["priorite"]),old("fracops",3,["carre"])]);
 add("fracops",2,[old("fracops",3,["carre"]),old("fracops",3,["fraction-etagee"]),old("fracops",3,["reservoir"]),decFrac]);
 add("fracops",3,[decFrac,carreDiv,old("fracops",3,["fraction-etagee"]),reservoirInv]);
-add("fracconv",1,[old("fracconv",2,["per1"]),old("fracconv",2,["p2f","f2p"]),old("fracconv",2,["compare"]),old("fracconv",3,["pdefrac"])]);
-add("fracconv",2,[old("fracconv",3,["permixte","per2"]),old("fracconv",3,["pdefrac"]),pctDec,old("fracconv",3,["soldes"])]);
+add("fracconv",1,[old("fracconv",1,["f2d"]),old("fracconv",1,["d2f"]),old("fracconv",1,["p2d"]),old("fracconv",2,["p2f","f2p"]),old("fracconv",2,["per1"])]);
+add("fracconv",2,[old("fracconv",2,["compare"]),old("fracconv",3,["permixte","per2"]),old("fracconv",3,["pdefrac"]),pctDec,old("fracconv",3,["soldes"])]);
 add("fracconv",3,[perPct,perQuot,pctDec,old("fracconv",3,["soldes"])]);
-add("puiss",1,[old("puiss",2,["negexp"]),old("puiss",2,["dix","quotneg"]),old("puiss",2,["erreur"]),old("puiss",2,["astuce"])]);
-add("puiss",2,[old("puiss",3,["mix"]),old("puiss",3,["fracneg","sommeneg"]),old("puiss",3,["decomp"]),prodDix]);
+add("puiss",1,[old("puiss",1,["prod","pp"]),old("puiss",1,["quot"]),old("puiss",1,["signe"]),old("puiss",2,["negexp"]),old("puiss",2,["quotneg"])]);
+add("puiss",2,[old("puiss",2,["dix"]),old("puiss",2,["erreur"]),old("puiss",2,["astuce"]),old("puiss",3,["mix"]),old("puiss",3,["fracneg","sommeneg"]),old("puiss",3,["decomp"]),prodDix]);
 add("puiss",3,[expoBase,dixMix,prodDix3,old("puiss",3,["sommeneg","fracneg"])]);
-add("sci",1,[old("sci",2,["renorm"]),old("sci",2,["comparer"]),old("sci",2,["mg","nm","um"])]);
-add("sci",2,[old("sci",2,["km6","dist-km"]),old("sci",3,["renorm-petit"]),old("sci",3,["cm2","km2","mm2"]),old("sci",3,["somme"])]);
+add("sci",1,[old("sci",1,["grand"]),old("sci",1,["petit"]),old("sci",1,["versdec"]),old("sci",1,["dist","cheveu","virus","pop","bacterie","lune","coeur"]),old("sci",2,["comparer"])]);
+add("sci",2,[old("sci",2,["renorm"]),old("sci",2,["mg","nm","um"]),old("sci",2,["km6","dist-km"]),old("sci",3,["renorm-petit"]),old("sci",3,["cm2","km2","mm2"]),old("sci",3,["somme"])]);
 add("sci",3,[old("sci",3,["conv-renorm"]),old("sci",3,["renorm-petit"]),old("sci",3,["somme"]),old("sci",3,["km3","cm3","dm3"]),old("sci",3,["cm2","km2","mm2"])]);
-add("scicalc",1,[old("scicalc",2,["prodneg","carre"]),old("scicalc",2,["quot-renorm"]),old("scicalc",2,["erreur"]),old("scicalc",2,["sable","globules","feuille","gouttes"])]);
-add("scicalc",2,[old("scicalc",3,["frac"]),old("scicalc",3,["lumiere","billets"]),old("scicalc",3,["riz","fourmi","abeille","terrelune"]),longProd]);
+add("scicalc",1,[old("scicalc",1,["prod"]),old("scicalc",1,["quot"]),old("scicalc",1,["prod-renorm"]),old("scicalc",2,["prodneg","carre"])]);
+add("scicalc",2,[old("scicalc",2,["quot-renorm"]),old("scicalc",2,["erreur"]),old("scicalc",2,["sable","globules","feuille","gouttes"]),old("scicalc",3,["frac"]),old("scicalc",3,["lumiere","billets"]),old("scicalc",3,["riz","fourmi","abeille","terrelune"]),longProd]);
 add("scicalc",3,[longProd,sciQuot,old("scicalc",3,["frac"]),old("scicalc",3,["lumiere","terrelune"])]);
 add("racprop",1,[old("racprop",1,["racine-cubique","racine-cubique-neg"]),old("racprop",3,["carree-cubique"]),old("racprop",1,["carre-radical"]),old("racprop",1,["produit-entier"]),old("racprop",2,["simplifier","quotient"])]);
 add("racprop",2,[old("racprop",2,["extraire-grand","simplifier"]),old("racprop",2,["extraire-cubique","extraire-cubique-neg","extraire-cubique-grand"]),old("racprop",2,["encadrer-cubique","encadrer-cubique-neg"]),old("racprop",3,["produit-radicaux","quotient-radicaux"]),old("racprop",3,["somme"])]);
 add("racprop",3,[old("racprop",3,["somme-coef"]),old("racprop",3,["produit-radicaux","produit-cubique"]),rationaliser,prodQuot,old("racprop",3,["hauteur","diag-carre"])]);
 const T11={
 rel:[["Additionner et soustraire des relatifs",["addition","moins-negatif","moyenne","dec-somme"]],["Multiplier et diviser des relatifs (règle des signes)",["produit","division","gauche-droite","dec-division","dec-division2","dec-produit"]],["Enchaîner les opérations (priorités, crochets, valeur d'une expression)",["puiss-prio","fraction-rel","crochets","valeur-x"]]],
-fracadd:[["Additionner et soustraire (plus petit dénominateur commun)",["ppcm","negatif","trois","grand-ppcm","grand-ppcm3"]],["Trouver et corriger une erreur",["erreur"]],["Résoudre un problème (le reste, la fraction manquante)",["jardin","budget","pied","manquant","manquant-neg"]],["Parenthèses et fractions négatives",["parmoins","rel3"]]],
-fracmul:[["Multiplier et diviser des fractions (signes, inverse)",["division","parentier","signes"]],["Trouver et corriger une erreur",["erreur"]],["Simplifier avant de calculer (puissance, quotient étagé)",["puiss-frac","etagee","etagee-prio"]],["Respecter les priorités",["priofrac","parendiv"]],["Problème : fraction d'une fraction",["recette","bouteilles","ruban","heritage"]]],
+fracadd:[["Additionner et soustraire (plus petit dénominateur commun)",["meme","multiple","entier","ppcm","negatif","trois","grand-ppcm","grand-ppcm3"]],["Trouver et corriger une erreur",["erreur"]],["Résoudre un problème (le reste, la fraction manquante)",["jardin","budget","pied","manquant","manquant-neg"]],["Parenthèses et fractions négatives",["parmoins","rel3"]]],
+fracmul:[["Multiplier et diviser des fractions (signes, inverse)",["produit","entierx","division","parentier","signes"]],["Trouver et corriger une erreur",["erreur"]],["Simplifier avant de calculer (puissance, quotient étagé)",["puiss-frac","etagee","etagee-prio"]],["Respecter les priorités",["priofrac","parendiv"]],["Problème : fraction d'une fraction",["recette","bouteilles","ruban","heritage"]]],
 fracops:[["Calculer d'abord la parenthèse",["parenthese","div-entier"]],["La multiplication avant l'addition",["priorite"]],["Carrés et fractions étagées",["carre","fraction-etagee","carre-div"]],["Décimaux et fractions mêlés",["dec-frac"]],["Problème en plusieurs étapes",["reservoir","reservoir-inv"]]],
-fracconv:[["Fraction, décimal, pourcentage",["p2f","f2p","compare","pct-dec"]],["Nombres périodiques en fraction",["per1","permixte","per2","per-quot"]],["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)",["pdefrac","per-pct","soldes"]]],
-puiss:[["Exposants négatifs (fraction)",["negexp","fracneg","sommeneg"]],["Propriétés des puissances (produit, quotient, puissance de puissance)",["dix","quotneg","mix","expo-relatifs","erreur"]],["Puissances de 10 et bases différentes (2 · 5 = 10)",["astuce","decomp","dix-produit","dix-produit3","dix-mix"]]],
-sci:[["Écrire en notation scientifique",["renorm","renorm-petit"]],["Comparer, additionner",["comparer","somme"]],["Convertir des unités en notation scientifique",["mg","nm","um","km6","dist-km","cm2","km2","mm2","km3","cm3","dm3","conv-renorm"]]],
-scicalc:[["Multiplier en notation scientifique (produits, carrés, longs produits)",["prodneg","carre","long-produit"]],["Diviser en notation scientifique (quotients)",["quot-renorm","erreur","frac","sci-quotient"]],["Problèmes (très grands et très petits nombres)",["sable","globules","feuille","gouttes","lumiere","billets","riz","fourmi","abeille","terrelune"]]],
+fracconv:[["Fraction, décimal, pourcentage",["f2d","d2f","p2d","p2f","f2p","compare","pct-dec"]],["Nombres périodiques en fraction",["per1","permixte","per2","per-quot"]],["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)",["pdefrac","per-pct","soldes"]]],
+puiss:[["Exposants négatifs (fraction)",["negexp","fracneg","sommeneg"]],["Propriétés des puissances (produit, quotient, puissance de puissance)",["prod","pp","quot","signe","dix","quotneg","mix","expo-relatifs","erreur"]],["Puissances de 10 et bases différentes (2 · 5 = 10)",["astuce","decomp","dix-produit","dix-produit3","dix-mix"]]],
+sci:[["Écrire en notation scientifique",["grand","petit","versdec","dist","cheveu","virus","pop","bacterie","lune","coeur","renorm","renorm-petit"]],["Comparer, additionner",["comparer","somme"]],["Convertir des unités en notation scientifique",["mg","nm","um","km6","dist-km","cm2","km2","mm2","km3","cm3","dm3","conv-renorm"]]],
+scicalc:[["Multiplier en notation scientifique (produits, carrés, longs produits)",["prod","prod-renorm","prodneg","carre","long-produit"]],["Diviser en notation scientifique (quotients)",["quot","quot-renorm","erreur","frac","sci-quotient"]],["Problèmes (très grands et très petits nombres)",["sable","globules","feuille","gouttes","lumiere","billets","riz","fourmi","abeille","terrelune"]]],
 racprop:[["Racines carrées et cubiques exactes",["racine-cubique","racine-cubique-neg","carre-radical","produit-entier","encadrer-cubique","encadrer-cubique-neg","carree-cubique"]],["Simplifier une racine (a√b, a∛b)",["simplifier","extraire-grand","extraire-cubique","extraire-cubique-neg","extraire-cubique-grand","somme","somme-coef"]],["Produits et quotients de racines, rationaliser",["quotient","produit-radicaux","quotient-radicaux","produit-cubique","rationaliser","prod-quot"]],["Valeur exacte dans une figure",["hauteur","diag-carre"]]]};
 const C11L={
 rel:["Les 4 opérations avec des relatifs","Expressions avec priorités, divisions par un décimal","Longues sommes et longs produits de décimaux relatifs"],

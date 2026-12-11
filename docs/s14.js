@@ -412,13 +412,46 @@ GX("Le volume (arête au cube) :",e,vm(k**3,3*m)+".")],
 traps:[TX(k**3+"*"+v+"^"+(m+2),"Au cube, on multiplie l'exposant par 3 ("+F("("+v+"^{"+m+"})^3 = "+v+"^{"+3*m+"}")+"), on ne lui ajoute pas 2."),TX(3*k+"*"+v+"^"+3*m,"Le coefficient aussi est au cube : "+F(k+"^3 = "+k**3)+"."),TX(k**3*6+"*"+v+"^"+3*m,"C'est un volume, pas une aire totale.")]}));};
 add11("litecr",1,[old("litecr",1,["choix-ecriture"]),old("litecr",1,["partie-litterale"]),old("litecr",1,["ecrire-court"]),old("litecr",1,["degre"]),old("litecr",2,["semblable","semblable-oppose"])]);
 add11("litecr",2,[old("litecr",2,["erreur"]),old("litecr",2,["ecrire-long"]),old("litecr",2,["lire-*"]),old("litecr",3,["degre-poly"]),old("litecr",3,["monome-*"]),old("litecr",3,["quelle-vaut"])]);
-add11("litecr",3,[litPave,litVal2,litInv]);
 add11("litinterp",1,[old("litinterp",1,["sens-cercle","sens-cube"]),old("litinterp",1,["sens-rect"]),old("litinterp",2,["sens-entiers"])]);
-add11("litinterp",2,[old("litinterp",1,["sens-prix","sens-age"]),old("litinterp",2,["coef-*"]),old("litinterp",2,["quelle-expr-entiers","quelle-expr-taxi"]),old("litinterp",3,["sens-*"]),old("litinterp",3,["programme-inverse"])]);
-add11("litinterp",3,[old("litinterp",3,["programme"]),old("litinterp",3,["compte-justes-*"]),old("litinterp",2,["quelle-expr-cinema","quelle-expr-rectangle"])]);
-add11("litequiv",1,[old("litequiv",1,["egale-a"]),old("litequiv",1,["conclure"]),old("litequiv",1,["un-essai"])]);
-add11("litequiv",2,[old("litequiv",1,["contre-exemple"]),old("litequiv",2,["intrus"]),old("litequiv",2,["compte-carre"]),old("litequiv",2,["vrai-faux"])]);
-add11("litequiv",3,[old("litequiv",3,["vrai-faux-3"]),old("litequiv",3,["compte-carre3"]),old("litequiv",3,["meme-valeur"]),old("litequiv",3,["trouve-k-*"])]);
+
+
+
+
+const litMonManq=()=>{const k=R.int(2,5),p=R.int(1,3),q=R.int(1,2),r=R.int(1,3),t=R.int(0,2),m=nz(-5,5);if(Math.abs(m)<2)return null;
+const A=[["a",p],["b",q]],Mm=[["a",r],["b",t]],C=[["a",p+r],["b",q+t]],e=mP(m,Mm);
+return red(QX("Par quel monôme faut-il multiplier "+F(mT(-k,A))+" pour obtenir "+F(mT(-k*m,C))+" ?",e,
+"Coefficient : "+F(dec(-k*m)+" : ("+-k+") = "+m)+" ; exposants : on soustrait ("+F("a^{"+(p+r)+"} : a^{"+p+"} = a^{"+r+"}")+(t?", "+F("b^{"+(q+t)+"} : b^{"+q+"} = b^{"+t+"}"):", "+F("b")+" a déjà le bon exposant")+"). Le monôme cherché est "+F(mT(m,Mm))+".",
+{ctx:"monome-manquant",guide:[GR("Plan : coefficient, puis chaque lettre. Par quel nombre multiplier "+F(-k)+" pour obtenir "+F(-k*m)+" ?",m,F(m)+"."),GX("Le monôme cherché (exposants : on soustrait) :",e,F(mT(m,Mm))+".")],
+traps:[TX(mP(-m,Mm),"Attention au signe : "+F("("+-k+") \\cdot ("+m+") = "+-k*m)+"."),TX(mP(m,[["a",p+r+p],["b",q+t+q]]),"En multipliant, on ADDITIONNE les exposants : pour trouver le monôme manquant, on les soustrait.")]}));};
+const interpProg=()=>{const a=R.int(2,5),b=R.int(2,9),c=R.int(2,4),d=R.int(1,12);if(c*b===d)return null;const e=a*c+"*n"+(c*b-d>0?"+":"")+(c*b-d);
+return red(QX("Programme de calcul : « Choisis un nombre "+F("n")+". Multiplie-le par "+a+". Ajoute "+b+". Multiplie le résultat par "+c+". Soustrais "+d+". » Écris le résultat en fonction de "+F("n")+", réduit.",e,
+F(c+"("+a+"n + "+b+") - "+d+" = "+a*c+"n + "+c*b+" - "+d+" = "+a*c+"n"+sg(c*b-d))+".",
+{ctx:"programme-red",guide:[GX("Plan : traduis le programme dans l'ordre ; le résultat qu'on multiplie va entre parenthèses :",c+"*("+a+"*n+"+b+")-"+d,F(c+"("+a+"n + "+b+") - "+d)+"."),GX("Développe et réduis :",e,F(a*c+"n"+sg(c*b-d))+".")],
+traps:[TX(a*c+"*n+"+(b-d),"On multiplie TOUT le résultat par "+c+" : le "+b+" aussi."),TX(a+"*n+"+(c*b-d),"Le "+c+" multiplie aussi "+F(a+"n")+".")]}));};
+const interpRect=()=>{const k=pk([2,3]),b=R.int(2,9),e=(2*k+2)+"*x+"+2*b;
+return red(QX("Un rectangle a une largeur de "+F("x")+" cm ; sa longueur mesure "+b+" cm de plus que "+(k===2?"le double":"le triple")+" de sa largeur. Écris son périmètre (en cm), réduit.",e,
+"Longueur : "+F(k+"x + "+b)+" ; périmètre : "+F("2(x + "+k+"x + "+b+") = "+(2*k+2)+"x + "+2*b)+".",
+{ctx:"perim-rel",guide:[GX("Plan : la longueur d'abord. Longueur ?",k+"*x+"+b,F(k+"x + "+b)+"."),GX("Périmètre = 2 · (largeur + longueur), réduit :",e,F((2*k+2)+"x + "+2*b)+".")],
+traps:[TX((k+1)+"*x+"+b,"Ça, c'est un demi-périmètre : multiplie par 2."),TX("x*("+k+"*x+"+b+")","Ça, c'est l'aire. Le périmètre est la longueur du tour.")]}));};
+const interpInv=()=>{const[nom,u,v,a,b,x1,x2]=pk([["un forfait de téléphone","m","mois",R.int(9,25),10*R.int(2,8),3,6],["la location d'un vélo électrique","h","heures",R.int(12,18),R.int(10,20),2,5],["un abonnement de fitness","m","mois",R.int(35,60),10*R.int(5,9),2,4]]);
+const P1=a*x1+b,P2=a*x2+b,e=a+"*"+u+"+"+b;
+return red(QX("Le prix de "+nom+" est de la forme "+F("P = a \\cdot "+u+" + b")+" (en CHF ; "+F(u)+" = nombre de "+v+", "+F("b")+" = frais fixes). Pour "+x1+" "+v+", on paie "+P1+" CHF ; pour "+x2+" "+v+", "+P2+" CHF. Écris "+F("P")+" en fonction de "+F(u)+".",e,
+"En "+(x2-x1)+" "+v+" de plus, on paie "+F(P2+" - "+P1+" = "+(P2-P1))+" CHF de plus, donc "+F("a = "+(P2-P1)+" : "+(x2-x1)+" = "+a)+" ; "+F("b = "+P1+" - "+a+" \\cdot "+x1+" = "+b)+". Donc "+F("P = "+a+u+" + "+b)+".",
+{ctx:"coef-inverse",guide:[GR("Plan : "+F("a")+" (prix par unité) d'abord. De combien le prix augmente-t-il entre "+x1+" et "+x2+" "+v+" ?",P2-P1,F(P2-P1)+" CHF."),GR(F("a")+" = ?",a,F((P2-P1)+" : "+(x2-x1)+" = "+a)+"."),GR(F("b")+" = ?",b,F(P1+" - "+a*x1+" = "+b)+"."),GX(F("P")+" en fonction de "+F(u)+" :",e,F(a+u+" + "+b)+".")],
+traps:[TX((P2-P1)+"*"+u+"+"+b,F(P2-P1)+" CHF, c'est pour "+(x2-x1)+" "+v+" de plus : divise pour avoir le prix d'une unité."),TX(P1/ x1+"*"+u,"Il y a des frais fixes : le prix n'est pas proportionnel au nombre de "+v+".")]}));};
+const eqDev=()=>{const k=R.int(2,7),b=R.int(2,9),v=pk(["x","a","y"]);
+return QC("Laquelle de ces expressions est égale à "+F(k+"("+v+" + "+b+")")+" ?",[[F(k+v+" + "+k*b),""],[F(k+v+" + "+b),"Le "+k+" multiplie aussi le "+b+"."],[F(v+" + "+k*b),"Le "+k+" multiplie aussi "+F(v)+"."],[F((k+b)+v),"On ne peut pas additionner un terme en "+F(v)+" et un nombre."]],
+"On développe : le facteur multiplie chaque terme, "+F(k+"("+v+" + "+b+") = "+k+v+" + "+k*b)+".",{ctx:"egale-dev",guide:[]});};
+const eqRed=()=>{const a=R.int(2,7),b=R.int(2,9),c=R.int(2,6),v=pk(["x","a","n"]);
+return QC("Laquelle de ces expressions est égale à "+F(a+v+" + "+b+" + "+c+v)+" ?",[[F((a+c)+v+" + "+b),""],[F((a+b+c)+v),"On n'additionne pas un nombre et un terme en "+F(v)+"."],[F(a+v+" + "+(b+c)),"Le "+c+" est un terme en "+F(v)+" : il va avec "+F(a+v)+"."],[F((a+c)+v+"^2 + "+b),"En additionnant "+F(a+v)+" et "+F(c+v)+", l'exposant ne change pas."]],
+"On réduit les termes semblables : "+F(a+v+" + "+c+v+" = "+(a+c)+v)+".",{ctx:"egale-red",guide:[]});};
+add11("litecr",3,[litPave,litVal2,litInv,litMonManq]);
+add11("litinterp",2,[old("litinterp",1,["sens-prix","sens-age"]),old("litinterp",2,["coef-*"]),old("litinterp",2,["quelle-expr-entiers","quelle-expr-taxi"]),old("litinterp",3,["sens-*"]),old("litinterp",3,["programme-inverse"]),
+old("litinterp",3,["programme"]),old("litinterp",2,["quelle-expr-cinema","quelle-expr-rectangle"])]);
+add11("litinterp",3,[old("litinterp",3,["compte-justes-*"]),interpProg,interpRect,interpInv]);
+add11("litequiv",1,[old("litequiv",1,["conclure"]),old("litequiv",1,["un-essai"]),eqDev,eqRed]);
+add11("litequiv",2,[old("litequiv",1,["contre-exemple"]),old("litequiv",2,["intrus"]),old("litequiv",2,["compte-carre"]),old("litequiv",2,["vrai-faux"]),old("litequiv",1,["egale-a"]),old("litequiv",3,["vrai-faux-3"])]);
+add11("litequiv",3,[old("litequiv",3,["compte-carre3"]),old("litequiv",3,["meme-valeur"]),old("litequiv",3,["trouve-k-*"])]);
 }
 })();
 
