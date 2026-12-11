@@ -1603,7 +1603,8 @@ function screenEvacomResult() {
   const KD = [2, 3, 1.5, 2.5, 0.5, -2, -3, -1.5, -0.5, 2 / 3, -3 / 4, 4 / 3, -2 / 3, 3 / 4, -2.5];
   const rapportDist = () => { const k = pk(KD), m = den(k), d = m === 1 ? R.int(2, 7) : m * R.int(1, m === 2 ? 4 : 2), D = r6(Math.abs(k) * d), same = k > 0;
     const fig = ligne([["O", 0], ["A", d], ["A'", k * d]], same ? [[0, d, d + " cm", 1], [0, k * d, dT(D) + " cm", k > 1 ? 2 : 2]] : [[0, d, d + " cm", 1], [k * d, 0, dT(D) + " cm", 1]]);
-    return Qv("Les points " + M("O") + ", " + M("A") + " et " + M("A'") + " sont alignés, " + M("A'") + (same ? " du même côté de " + M("O") + " que " + M("A") : " de l'autre côté de " + M("O") + " que " + M("A")) + " ; " + M("OA = " + d) + " cm et " + M("OA' = " + dT(D)) + " cm. Quel est le rapport de l'homothétie de centre " + M("O") + " qui envoie " + M("A") + " sur " + M("A'") + " ?", k,
+    /* 11.12 (enseignant, planche 11e) : « trop de texte pour du niveau 1 — tout sur la figure, question simple et directe » */
+    return Qv("Quel est le rapport de l'homothétie de centre " + M("O") + " qui envoie " + M("A") + " sur " + M("A'") + " ?", k,
       M("\\frac{OA'}{OA} = \\frac{" + dT(D) + "}{" + d + "} = " + kT(Math.abs(k))) + (same ? " ; " + M("A'") + " est du même côté de " + M("O") + " que " + M("A") + " : rapport positif, " + M("k = " + kT(k)) + "." : " ; " + M("O") + " est entre " + M("A") + " et " + M("A'") + " : rapport négatif, " + M("k = " + kT(k)) + "."),
       { ctx: "rapport-dist", fig, hk: { O: "O", k, pairs: [["A", "A'"]], len: [["O", "A", d], ["O", "A'", D]] },
         guide: [GS("Quotient " + M("OA' \\div OA") + " ?", Math.abs(k), M(kT(Math.abs(k))) + "."), GS("Signe : " + (same ? "même côté, rapport positif" : "côtés opposés, rapport négatif") + ". Rapport " + M("k") + " ?", k, M(kT(k)) + ".")],
