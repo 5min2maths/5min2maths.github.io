@@ -41,6 +41,17 @@ durée.
 **Contrôle sur les données réelles (janvier 2027)** : temps cible ≈ moins de 30 s au niveau 1, ≈ 1 min au niveau 2,
 pas de plafond au niveau 3 ; comparé aux temps médians et aux taux de réussite des élèves.
 
+## Problèmes de géométrie : la figure règle le niveau (enseignant, 11.12) — OBLIGATOIRE
+
+| Niveau | Figure | Données | Question |
+|---|---|---|---|
+| **1** | figure fournie | toutes les données (simples) clairement indiquées sur la figure | directe et simple |
+| **2** | figure fournie | pas forcément sur la figure : l'élève les extrait du texte | peut être moins directe |
+| **3** | **pas de figure** | dans le texte | demande une vraie compréhension de l'énoncé pour **faire un croquis**, puis résoudre |
+
+Conséquences : au N3 de géométrie, l'absence de figure est **voulue** (le MUST 8 « figures sur tout le programme » porte
+sur les N1–N2 ; un N3 avec figure est à revoir, sa figure peut passer au N2) ; au N1, aucune donnée seulement dans le texte.
+
 ## Application
 1. Sonde automatique (à partir de `tests/_diff_sonde.html`, 10.12) : pour chaque notion × niveau, tirages réels →
    nombre d'étapes du corrigé, types de nombres, présence d'un contexte, longueur et nature de la consigne, calcul faisable de tête ou non (taille des nombres, nombre d'opérations intermédiaires à retenir) ;
