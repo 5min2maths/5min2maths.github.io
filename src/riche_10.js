@@ -2566,6 +2566,27 @@
   set("grandmanq", 3, [B("grandmanq", 3, /parallélogramme de base/, "para-meme-aire"), B("grandmanq", 3, /triangle de base/, "tri-meme-aire"), B("grandmanq", 2, /trapèze/, "trap-haut"), rectPerim(true), rAire, rt(trapBaseN3)]);
   tech("grandmanq", 1, "trap-base");
 
+  // ===================== 11.12 matin (/contenu N3 b) : repere, rotation =====================
+  const Pt = (x, y) => M("(" + x + " \\,;\\, " + y + ")");
+  const quatSommet = () => { const A = [R.int(-6, 2), R.int(-5, 3)], u = [R.int(2, 7), R.int(-3, 3)], w = [R.int(-2, 3), R.int(2, 6)], B0 = [A[0] + u[0], A[1] + u[1]], C = [B0[0] + w[0], B0[1] + w[1]], Dd = [A[0] + w[0], A[1] + w[1]], y = R.rand() < 0.5, v = y ? Dd[1] : Dd[0];
+    if (u[1] === 0 && w[0] === 0 || v === 0 || v === 1) return null; const nm = y ? "l'ordonnée" : "l'abscisse";
+    return V("quatrieme-sommet", M("ABCD") + " est un parallélogramme, avec " + M("A") + Pt(A[0], A[1]) + ", " + M("B") + Pt(B0[0], B0[1]) + " et " + M("C") + Pt(C[0], C[1]) + ". Quelle est " + nm + " du sommet " + M("D") + " ?", v,
+      "Dans un parallélogramme, on passe de " + M("B") + " à " + M("C") + " comme de " + M("A") + " à " + M("D") + ", avec le déplacement " + Pt((w[0] > 0 ? "+" : "") + w[0], (w[1] > 0 ? "+" : "") + w[1]) + ", donc " + M("D") + Pt(Dd[0], Dd[1]) + ". (Les diagonales ont le même milieu.)",
+      [GS("Déplacement horizontal de B à C ?", w[0], M(C[0] + " - " + P2(B0[0]) + " = " + w[0]) + "."), GS("Déplacement vertical de B à C ?", w[1], M(C[1] + " - " + P2(B0[1]) + " = " + w[1]) + "."), GS(nm[0].toUpperCase() + nm.slice(1) + " de D ?", v, M("D") + Pt(Dd[0], Dd[1]) + ".")],
+      [TR(y ? C[1] + u[1] : C[0] + u[0], "L'ordre des lettres compte : D est relié à A et à C, en face de B."), TR(y ? B0[1] + C[1] - A[1] : B0[0] + C[0] - A[0], "Ce point ferait le parallélogramme ABDC (D en face de A) ; ici D est en face de B."), TR(y ? A[1] - w[1] : A[0] - w[0], "Même déplacement que de B à C, dans le même sens.")]); };
+  const rp3 = A10.repere[3].slice();
+  set("repere", 3, [rt(quatSommet), rp3[0], rp3[1], rp3[2], rp3[3]]);
+  tech("repere", 2, "quatrieme-sommet");
+  const rotCentre = () => { const a = R.int(-3, 3), b = R.int(-3, 3), x = R.int(-5, 5), y0 = R.int(-5, 5), h = R.rand() < 0.5, yy = R.rand() < 0.5; if ((a === 0 && b === 0) || (x === a && y0 === b)) return null;
+    const dx = x - a, dy = y0 - b, X = h ? a + dy : a - dy, Y = h ? b - dx : b + dx, v = yy ? Y : X, nm = yy ? "l'ordonnée" : "l'abscisse"; if (v === 0 || v === 1) return null;
+    return V("rot90-centre", "On fait tourner le point " + M("A") + Pt(x, y0) + " d'un quart de tour (" + M("90°") + ") dans le sens " + (h ? "des aiguilles d'une montre" : "inverse des aiguilles d'une montre") + ", autour du centre " + M("C") + Pt(a, b) + ". Quelle est " + nm + " de l'image " + M("A'") + " ?", v,
+      "De " + M("C") + " à " + M("A") + " : " + Pt((dx > 0 ? "+" : "") + dx, (dy > 0 ? "+" : "") + dy) + ". Après un quart de tour " + (h ? "horaire" : "antihoraire") + ", ce déplacement devient " + Pt(X - a, Y - b) + " : " + M("A'") + Pt(X, Y) + ".",
+      [GS("Déplacement horizontal de C à A ?", dx, M(dx) + "."), GS("Déplacement vertical de C à A ?", dy, M(dy) + "."), GS(nm[0].toUpperCase() + nm.slice(1) + " de A' ?", v, M("A'") + Pt(X, Y) + ".")],
+      [TR(yy ? (h ? b + dx : b - dx) : (h ? a - dy : a + dy), "Attention au sens de rotation : vérifie sur un croquis."), TR(yy ? (h ? -x : x) : (h ? y0 : -y0), "Le centre n'est pas l'origine : pars du déplacement de C à A."), TR(yy ? 2 * b - y0 : 2 * a - x, "C'est un demi-tour ; on fait un quart de tour.")]); };
+  set("rotation", 3, [rt(rotCentre)].concat(A10.rotation[3]));
+  tech("rotation", 2, "rot90-centre");
+
+
   // ===================== installation =====================
   for (const id of Object.keys(L10)) for (const lv of [1, 2, 3]) { const f = () => L10[id][lv](); f.co = [10]; f.only = true; f.d10 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
   const prof10 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
