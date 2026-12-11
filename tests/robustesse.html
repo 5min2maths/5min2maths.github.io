@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Robustesse : mises à jour (« Nouvelle version prête »), migrations des données enregistrées, accessibilité (annonces, clavier, animations réduites).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : maj, migration, a11y.
+     (mécanisme : tests/lot.js). Sections : maj, envois, migration, a11y.
      Une seule section : robustesse.html#section=maj -->
 <body><main id="app"></main>
 <script>try {
@@ -72,6 +72,33 @@ try {
   Upd.ready = false; Upd.lastCheck = 0; screenHome(); Upd.visible(); ok(n === 3 && !app.querySelector(".upd-line"), "retour sans mise à jour : recherche seulement");
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n").slice(1, 3).join(" ")); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC mises à jour\n" + fails.join("\n") : "ok mises à jour : ligne à l'accueil et au bilan seulement, rechargement automatique au retour, recherche toutes les 30 min au plus";
+});
+/* ======== envois (11.12, MUST 7 : réessai des envois vers le point de collecte) ======== */
+Lot.section("envois", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+/* Un envoi qui échoue (réseau coupé) est gardé (m2m-envois) et renvoyé au démarrage ou au retour du réseau ; un envoi
+   réussi ne laisse rien ; plafond 300 ; plus de 14 jours = abandonné ; rien de bloquant. */
+const fails = [], ok = (c, m) => { if (!c && fails.length < 30) fails.push(m); }, sent = [];
+(async () => {
+  try {
+    localStorage.removeItem(OUTBOX_KEY);
+    let panne = true; collectPost = (rec) => (panne ? Promise.reject(new TypeError("Failed to fetch")) : (sent.push(rec), Promise.resolve({})));
+    const r1 = await collect({ ev: "x", n: 1 }), r2 = await collect({ code: "q-a-1", vote: "bien" });
+    ok(r1 === false && r2 === false && outboxGet().length === 2, "panne : 2 envois gardés (" + outboxGet().length + ")");
+    panne = false; const n = await collectFlush();
+    ok(n === 2 && sent.length === 2 && sent[0].n === 1 && sent[1].vote === "bien", "retour du réseau : les 2 envois partent, dans l'ordre (" + n + ")");
+    ok(outboxGet().length === 0 && localStorage.getItem(OUTBOX_KEY) === null, "file vide après l'envoi");
+    await collect({ ev: "y" }); ok(outboxGet().length === 0 && sent.length === 3, "envoi réussi : rien de gardé");
+    panne = true; for (let i = 0; i < 320; i++) await collect({ ev: "z", i });
+    const a = outboxGet(); ok(a.length === 300 && a[0].r.i === 20, "plafond 300, les plus anciens tombent (" + a.length + ")");
+    a.forEach((x, i) => { if (i < 100) x.t = Date.now() - 15 * 864e5; }); outboxPut(a);
+    panne = false; sent.length = 0; const m = await collectFlush();
+    ok(m === 200 && sent.length === 200, "envois de plus de 14 jours abandonnés (" + m + ")");
+    panne = true; await collect({ ev: "w" }); panne = false; const k = await collectFlush(); ok(k === 1, "panne puis reprise : renvoyé");
+    collectPost = () => { throw new Error("boum"); }; let ex = null; try { await collect({ ev: "v" }); } catch (e) { ex = e; }
+    ok(!ex && outboxGet().length === 1, "erreur synchrone : jamais d'exception, envoi gardé");
+  } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n").slice(1, 3).join(" ")); }
+  document.getElementById("out").textContent = fails.length ? "ÉCHEC envois\n" + fails.join("\n") : "ok envois : gardés en cas de panne, renvoyés au retour du réseau, plafond 300, 14 jours, jamais bloquant";
+})();
 });
 /* ======== migration (ancienne page tests/migration.html) ======== */
 Lot.section("migration", { html: `<style>body{margin:0}#app{width:360px;max-width:360px;box-sizing:border-box}</style>

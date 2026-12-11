@@ -28,6 +28,30 @@ function errCanSend() {
   try { return !!VOTE_ENDPOINT && location.protocol === "https:" && !/claude/.test(location.hostname) && !isAuthor() && !/^#(auteur|parent)/.test(location.hash); }
   catch (e) { return false; }
 }
+/* 11.12 (MUST 7, réessai des envois) : tout envoi vers le point de collecte passe par collect(). Un envoi qui échoue
+   (hors ligne, réseau coupé, serveur injoignable : fetch rejeté) est gardé sur l'appareil (clé m2m-envois, 300 envois et
+   14 jours au plus) et renvoyé au prochain démarrage ou au retour du réseau (collectFlush). Jamais bloquant, jamais
+   visible ; en mode no-cors une réponse d'erreur du serveur ne se voit pas : seules les pannes réseau sont rejouées.
+   post : remplaçable par les tests (tests/robustesse.html). */
+const OUTBOX_KEY = "m2m-envois", OUTBOX_MAX = 300, OUTBOX_DAYS = 14;
+let collectPost = (rec, keep) => fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: !!keep, body: JSON.stringify(rec) });
+function outboxGet() { try { const a = JSON.parse(localStorage.getItem(OUTBOX_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function outboxPut(a) { try { if (a.length) localStorage.setItem(OUTBOX_KEY, JSON.stringify(a.slice(-OUTBOX_MAX))); else localStorage.removeItem(OUTBOX_KEY); } catch (e) {} }
+function outboxAdd(rec) { const a = outboxGet(); a.push({ t: Date.now(), r: rec }); outboxPut(a); }
+function collect(rec, keep) {
+  try { return Promise.resolve(collectPost(rec, keep)).then(() => true, () => { outboxAdd(rec); return false; }); }
+  catch (e) { outboxAdd(rec); return Promise.resolve(false); }
+}
+let outboxBusy = false;
+function collectFlush() {
+  if (outboxBusy || !VOTE_ENDPOINT || (typeof navigator !== "undefined" && navigator.onLine === false)) return Promise.resolve(0);
+  const lim = Date.now() - OUTBOX_DAYS * 864e5, a = outboxGet().filter((x) => x && x.r && x.t >= lim);
+  outboxPut([]);
+  if (!a.length) return Promise.resolve(0);
+  outboxBusy = true;
+  return Promise.all(a.map((x) => collect(x.r))).then((ok) => ok.filter(Boolean).length).finally(() => { outboxBusy = false; });
+}
+window.addEventListener("online", () => { try { collectFlush(); } catch (e) {} });
 // Nom court d'un fichier : « https://x.github.io/app/index.html?v=2 » → « index.html » ; « https://x.github.io/ » (code
 // intégré à la page publiée) → « page ».
 const errFile = (u) => { const b = String(u || "").split(/[?#]/)[0]; return b ? (b.split("/").pop() || "page").slice(0, 40) : ""; };
@@ -66,7 +90,7 @@ function errReport(msg, src, ligne, col, stack, envoyer = errCanSend) {
     if (!envoyer()) return null;
     const rec = errRecord(msg, src, ligne, col, stack);
     if (!rec || !errGate(rec)) return null;
-    fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(rec) }).catch(() => {});
+    collect(rec, true);
     return rec;
   } catch (e) { return null; } // le rapporteur ne doit jamais provoquer d'erreur lui-même
 }
@@ -96,7 +120,7 @@ function errLog(msg, src, ligne, stack) {
 }
 const errLogSent = (rec) => { if (!rec) return; const a = errLogGet(), x = a.find((y) => y.msg === rec.msg && y.src === rec.src && y.ligne === rec.ligne && y.v === rec.v); if (x) { x.s = 1; errLogPut(a); } };
 // Envoie les erreurs du journal pas encore parties ; envoyer : remplaçable par les tests (tests/erreurs.html).
-function errFlush(envoyer = errCanSend, post = (rec) => fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify(rec) }).catch(() => {})) {
+function errFlush(envoyer = errCanSend, post = (rec) => collect(rec, true)) {
   try {
     if (!envoyer()) return [];
     const a = errLogGet(), out = [];
@@ -1981,7 +2005,7 @@ function sendNow(ids) {
   try {
     if (!canSend()) return;
     const p = state.profile, niveau = statNiveau(p);
-    fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ev: "now", ids: ids.join(","), niveau, mois: day().slice(0, 7) }) }).catch(() => {});
+    collect({ ev: "now", ids: ids.join(","), niveau, mois: day().slice(0, 7) });
   } catch (e) {}
 }
 
@@ -3462,7 +3486,7 @@ function ping(ev, extra = {}) {
   try {
     if (!VOTE_ENDPOINT || location.protocol !== "https:" || /claude/.test(location.hostname) || isAuthor() || location.hash === "#auteur" || /^#parent/.test(location.hash) || !statsOk()) return; /* 24.11 : rien depuis l'espace parent */
     if (ev === "open") { if (localStorage.getItem("m2m-ping") === day()) return; localStorage.setItem("m2m-ping", day()); errFlush(); /* 27.11 : journal d'erreurs */ }
-    fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ev, dev: deviceId(), date: day(), ...extra }) }).catch(() => {});
+    collect({ ev, dev: deviceId(), date: day(), ...extra });
   } catch (e) {}
 }
 
@@ -3486,7 +3510,7 @@ function sigSend(S) {
   if (!S || !canSend()) return;
   const p = state && state.profile, niveau = p ? statNiveau(p) : "";
   const { t0, ...rec } = S;
-  try { fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({ ...rec, sec: S.sec != null ? S.sec : sigSec(S), niveau, dev: deviceId(), date: day() }) }).catch(() => {}); } catch (e) {}
+  try { collect({ ...rec, sec: S.sec != null ? S.sec : sigSec(S), niveau, dev: deviceId(), date: day() }, true); } catch (e) {}
 }
 function sigOpen(rec) { sigClose(); sig = { uid: Math.random().toString(36).slice(2, 10), t0: Date.now(), aide: "", issue: "", ...rec }; return sig; }
 function sigClose() { if (!sig) return; if (!sig.issue) sig.issue = "quitte"; sigSend(sig); sig = null; }
@@ -3560,7 +3584,7 @@ function comment(code, text) {
     state.comments = (state.comments || []).concat({ code, text, date: day() }).slice(-50);
     Badges.onFeedback(state);
     save();
-    if (VOTE_ENDPOINT && location.protocol === "https:" && !/claude/.test(location.hostname)) fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ ev: "comment", code, text: text.slice(0, 500), niveau: (isAuthor() ? "auteur · " : "") + niveau, dev: deviceId(), date: day() }) }).catch(() => {});
+    if (VOTE_ENDPOINT && location.protocol === "https:" && !/claude/.test(location.hostname)) collect({ ev: "comment", code, text: text.slice(0, 500), niveau: (isAuthor() ? "auteur · " : "") + niveau, dev: deviceId(), date: day() });
   } catch (e) {}
 }
 
@@ -3570,7 +3594,7 @@ function vote(code, v) {
     if (v !== "facile") Badges.onFeedback(state);
     state.votes[code] = { v, date: day() };
     save();
-    if (canSend()) fetch(VOTE_ENDPOINT, { method: "POST", mode: "no-cors", body: JSON.stringify({ code, vote: v, date: day(), dev: deviceId() }) }).catch(() => {});
+    if (canSend()) collect({ code, vote: v, date: day(), dev: deviceId() });
   } catch (e) {}
 }
 
@@ -4089,6 +4113,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude/.
 
 // Démarrage
 ping("open");
+try { if (location.protocol === "https:" && !/claude/.test(location.hostname)) collectFlush(); } catch (e) {} /* 11.12 (MUST 7) : envois restés en attente (déjà filtrés à l'envoi : accord, auteur, parent) */
 /* 27.11 (agent ordre) : la page a été rechargée pour exécuter le code de la classe choisie (ensurePacks, chargeur de
    docs/index.html) : on termine le choix de classe. Garde : code exécuté différent de celui de la classe de l'élève
    (ne devrait pas arriver) → rechargement avec tout le code, jamais une séance avec d'autres générateurs. */
