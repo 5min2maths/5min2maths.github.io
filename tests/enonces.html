@@ -430,5 +430,14 @@ Lot.section("p3_26_11", { html: `<main id="app" style="width:360px"></main><pre 
   document.getElementById("out").textContent = fail.concat(out).join("\n") + "\n" + (fail.length ? fail.length + " ÉCHEC(S)" : "tout ok");
 })().catch((e) => { document.getElementById("out").textContent = "EXC " + e.message + "\n" + e.stack; });
 });
+/* ======== divsign (11.12) : « : » qui nomme une droite ou un plan reste « : » ; les divisions restent ÷ ======== */
+Lot.section("divsign", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+  const f = [], D = (t) => window.divSign(t), has = (t, s) => t.includes(s);
+  const cas = [
+    ["\\mathcal{P} : 6x + 2y - 3z - 38 = 0", false], ["d : y = 2x + 1", false], ["d_1 : x = 1 + t", false], ["(d) : y = 3", false],
+    ["\\Delta : y = -x", false], ["t = d : v", true], ["x : 4 = 7", true], ["12 : 4 = 3", true], ["d : 4", true], ["a : b", true]];
+  for (const [t, div] of cas) { const r = D(t); if (has(r, "\\div") !== div) f.push("« " + t + " » → « " + r + " »" + (div ? " (division attendue)" : " (« : » attendu)")); }
+  document.getElementById("out").textContent = f.length ? "ÉCHEC divsign\n" + f.join("\n") : "ok divsign : 𝒫 / d / Δ nommés gardent « : », " + cas.filter((c) => c[1]).length + " divisions en ÷";
+});
 Lot.lance();
 </script>

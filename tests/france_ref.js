@@ -1,7 +1,7 @@
 /* Référence de tests/france.html (non-régression France ; régénérée par python3 tools/france_ref.py, changement français VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1558359049, "7college": 216805194, "8college": -1898812916, "9college": 1933314196, "10lycee": -1964168578, "11lycee": -1133120160, "12lycee": 14757951}, per: {
+window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1558359049, "7college": 216805194, "8college": -1898812916, "9college": 1933314196, "10lycee": 860950447, "11lycee": -1133120160, "12lycee": 14757951}, per: {
   "10lycee|absval": 1496791813,
   "10lycee|affine": 1070951526,
   "10lycee|affzero": -1519865395,
@@ -95,7 +95,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1558359049, "7college":
   "10lycee|simil": -1296209407,
   "10lycee|solides": -2044090884,
   "10lycee|statfreq": 1651367639,
-  "10lycee|stats": -1788676123,
+  "10lycee|stats": 984648842,
   "10lycee|structexpr": -370674432,
   "10lycee|symax": 2048524137,
   "10lycee|symetries": 42593521,

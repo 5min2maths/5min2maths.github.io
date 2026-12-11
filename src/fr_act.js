@@ -4476,7 +4476,9 @@ function frDefis(G) {
   /* =================== Statistiques et probabilités =================== */
   /* ---------- stats (AU.25, SP.05, SP.06) ---------- */
   const CL = (lv) => { const b = pk([[0, 10], [10, 5], [150, 10], [0, 20]]), n = 4, e = Array.from({ length: n }, () => ri(2, 12)), cls = e.map((x, i) => [b[0] + i * b[1], b[0] + (i + 1) * b[1]]); return { e, cls, N: e.reduce((a, c) => a + c, 0) }; };
-  const clTab = (C, lab) => M("\\begin{array}{c|" + "c".repeat(C.e.length) + "} \\text{" + lab + "} & " + C.cls.map(([a, b]) => "[" + a + " \\,;\\, " + b + "[").join(" & ") + " \\\\ \\hline \\text{effectif} & " + C.e.join(" & ") + " \\end{array}");
+  /* 11.12 (commentaire auteur, stats-2 en 2nde : « tableau sort du cadre ») : tableau en colonnes (une ligne par classe),
+     au lieu d'une ligne de 4 à 6 intervalles qui débordait à 360 px. */
+  const clTab = (C, lab) => M("\\begin{array}{c|c} \\text{" + lab + "} & \\text{effectif} \\\\ \\hline " + C.cls.map(([a, b], i) => "[" + a + " \\,;\\, " + b + "[ & " + C.e[i]).join(" \\\\ ") + " \\end{array}");
   const classesMoy = (lv) => () => { const C = CL(lv), ctr = C.cls.map(([a, b]) => (a + b) / 2), S = C.e.reduce((a, x, i) => a + x * ctr[i], 0), m = r6(S / C.N); if (String(m).split(".")[1] && String(m).split(".")[1].length > 2) return null;
     return V("Une série est regroupée en classes : " + clTab(C, "classe") + ". Calcule la moyenne en prenant le centre de chaque classe.", m, "Centres : " + ctr.join(" ; ") + ". Moyenne " + M("\\frac{" + C.e.map((x, i) => x + " \\times " + N(ctr[i])).join(" + ") + "}{" + C.N + "} = " + N(m)) + ".", "classes-moy", [GR("Effectif total ?", C.N, C.N + ".")], [TR(r6(ctr.reduce((a, b) => a + b, 0) / ctr.length), "Pondère chaque centre par l'effectif de sa classe.")]); };
   const classeMed = (lv) => () => { const C = CL(lv), half = C.N / 2; let c = 0, k = 0; for (; k < C.e.length; k++) { c += C.e[k]; if (c >= half) break; } if (c === half) return null;

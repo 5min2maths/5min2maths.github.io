@@ -285,7 +285,12 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 // Signe de division (14.11, décision de l'utilisateur) : « : » devient ÷ dans toutes les formules, au rendu.
 // Restent « : » : le texte \text{…}, la ponctuation suivie de \; ou ;, et ce qui n'a pas d'espaces (échelle 1\,:\,200, f\colon).
-window.divSign = (t) => frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g, (m, txt) => txt || " \\div "));
+/* 11.12 (auteur : « 𝒫 ÷ 6x + 2y − 3z − 38 », pourquoi un divisé après le P ?) : « : » qui NOMME une droite ou un plan en tête
+   de formule (𝒫 : …, d : …, d_1 : …, (d) : …, Δ : …), suivi d'une équation, reste « : ». Seulement ces noms-là : « x : 4 = 7 »
+   ou « t = d : v » restent des divisions. */
+const DIV_NOM = /^(\s*\(?(?:\\mathcal\{[A-Z]\}|\\Delta|[dD](?:_\{?\w+\}?|[0-9'])?)\)?\s*) : (?=[^=]*=)/;
+window.divSign = (t) => { const m = DIV_NOM.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
+  return frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g, (m, txt) => txt || " \\div ")); };
 // Milliers par système (22.11, chantier seconde FR) : les générateurs écrivent 1\text{'}200 (usage suisse) ; pour un profil
 // français, la formule devient 1\,200 (espace fine). Sans effet tant que la France est masquée (SYSTEMS.FR commenté).
 // 25.11 (audit France) : toute la localisation des formules (frLocalPart, src/curriculum.js : milliers, CHF → €, PGCD…).
@@ -3667,13 +3672,18 @@ function screenDailyDone(kind, back, from = "") {
   const go = document.getElementById("ddgo"); if (go) go.onclick = () => { homeTab = "today"; startSession(); };
   document.getElementById("ddb").onclick = back; const b0 = document.getElementById("ddb0"); if (b0) b0.onclick = back;
 }
+/* 11.12 (commentaire auteur : « Beaucoup de gens se trompent ici : c'est tout l'intérêt ! Cette phrase qui revient n'est pas
+   très utile. Boring. Ou alors la changer et l'adapter ») : pari raté → une phrase courte qui renvoie au calcul, variée et
+   stable pour une même question (choisie d'après le titre), parfois rien. */
+const CUR_MISS = ["Le calcul ci-dessous montre pourquoi.", "Regarde le calcul : c'est lui qui tranche.", "L'intuition se trompe souvent ici ; le calcul, non.", "", "Vérifie avec le calcul, puis relis l'explication.", ""];
+function curBetMiss(q) { let h = 0; const t = String((q && q.titre) || ""); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return CUR_MISS[Math.abs(h) % CUR_MISS.length]; }
 function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
   if (!q) { toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe."); return back(); }
   if (state) { state.curSeen = [...(state.curSeen || []).filter((k) => k !== q.key), q.key].slice(-20); save(); }
   const F = CUR_FAM[q.fam] || { label: "Question curieuse", ic: "🤔" };
   /* 28.11 (testeur : « 200/3 » refusé pour 66,666667) : valeur non décimale finie sans arrondi précisé → accepter au centième (et la fraction exacte) */
   const roundC = q.calc.round || (!q.calc.range && Math.abs(q.calc.value * 1e4 - Math.round(q.calc.value * 1e4)) > 1e-6 ? 0.01 : 0);
-  const spec = { kind: "value", value: q.calc.value, ...(roundC ? { round: roundC } : {}) }; // calcul tapé accepté (commentaire du 21.11), même au CO
+  const spec = { kind: "value", value: q.calc.value, ...(roundC ? { round: roundC } : {}), ...(/probabilit/i.test(q.calc.label) && /en %/.test(q.calc.label) ? { pctIn: true } : {}) }; /* 11.12 (commentaire auteur, cur-mere : « accepter une réponse en format décimal ») : probabilité demandée en % → décimal ou fraction aussi acceptés */ // calcul tapé accepté (commentaire du 21.11), même au CO
   /* 08.12 (commentaire de l'auteur sur cur-pise) : trésor qui utilise la trigonométrie (vue en classe : CURIEUX.available) → touches sin, cos, tan */
   if (((CURIEUX.find((c) => c.key === q.key) || {}).uses || []).some((u) => /^(trigo|trigexact|sinlaw)$/.test(u))) spec.trigKeys = true;
   h(`${brand}${backTop("cback0")}<div class="eyebrow">${F.ic} Trésors cachés · ${F.label}</div>
@@ -3721,7 +3731,7 @@ function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suiv
     app.querySelectorAll("#cbet button").forEach((x) => { if (+x.dataset.i === q.bet.good) x.classList.add("act-ok-btn"); else if (x.getAttribute("aria-pressed") === "true") x.classList.add("act-wrong"); });
     const val = (q.calc.range ? "environ " : "") + String(+(+q.calc.value).toFixed(roundC ? Math.max(0, -Math.floor(Math.log10(roundC))) : 4)).replace(/^\d+/, (i) => i.replace(/\B(?=(\d{3})+(?!\d))/g, "'")).replace(".", ",");
     $("cfb").innerHTML = `<div class="fb ${calcOk ? "ok" : "hint"} pop">${calcOk ? "✓ Juste !" : "Réponse : " + val}
-      <span>${betOk ? "Et ton intuition était la bonne : bravo !" : "Ton pari était : « " + q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i] /* 29.11 : comme sur le bouton (HTML et formules du générateur), plus d'échappement */ + " ». La bonne réponse : « " + q.bet.choices[q.bet.good] + " ». Beaucoup de gens se trompent ici : c'est tout l'intérêt !"}</span></div>`;
+      <span>${betOk ? "Et ton intuition était la bonne : bravo !" : "Ton pari était : « " + q.bet.choices[+app.querySelector('#cbet button[aria-pressed="true"]').dataset.i] /* 29.11 : comme sur le bouton (HTML et formules du générateur), plus d'échappement */ + " ». La bonne réponse : « " + q.bet.choices[q.bet.good] + " ». " + curBetMiss(q)}</span></div>`;
     typeset($("cfb")); /* 29.11 (commentaire de l'auteur sur cur-carre50 : « \\((30 + 2)^2 = …\\) » en TeX brut dans le message) : formules du pari composées */
     show($("cs3")); $("cnext").hidden = false;
   };
@@ -3750,6 +3760,10 @@ function screenHistory(k, back, nextFn) { /* 03.12 : nextFn = « suivant » impo
   const H = HISTOIRE[k], E = H.ex(), spec = Object.assign(E.calc ? { kind: "value", value: E.value } : { kind: "value", value: E.value, final: true },
     /* 09.12 (commentaire auteur, hist-252) : probabilité (E.proba) en fraction, décimal (au millième) ou % (touche %) ; E.round : arrondi admis */
     E.round ? { round: E.round } : {}, E.proba ? { pctOk: true, round: E.round || 0.001 } : {});
+  /* 11.12 (commentaire auteur, hist-346 : « 22/13 n'a pas été accepté ») : l'énoncé demandait « (au centième) » mais la réponse
+     attendue n'avait pas d'arrondi déclaré : seule la valeur arrondie (1,69) passait, la valeur exacte 22/13 était comptée fausse.
+     Arrondi lu dans l'énoncé quand l'histoire n'en déclare pas. */
+  if (!spec.round) { const m = /au (centième|dixième|millième)|à l'unité/.exec(String(E.q || "")); if (m) spec.round = m[1] === "centième" ? 0.01 : m[1] === "dixième" ? 0.1 : m[1] === "millième" ? 0.001 : 1; }
   Histoire.seen(state, k); save();
   h(`${brand}${backTop("hback0")}<div class="eyebrow">📜 Chercheurs d'or · ${H.t}</div>
   <div class="card pop stack hist-story"><h2>${H.titre}</h2><div class="figwrap">${H.fig(E)}</div><p>${H.txt}</p>
@@ -4018,9 +4032,12 @@ function screenRandom(back) {
      chaque élément a la même chance : notion, trésor caché (CURIEUX du système du profil) ou récit (HISTOIRE). */
   const sys = (state.profile && state.profile.system) || "CH";
   const cur = typeof CURIEUX !== "undefined" && typeof Curieux !== "undefined" ? CURIEUX.filter((c) => !c.sys || c.sys === sys) : [];
-  const nh = typeof HISTOIRE !== "undefined" ? HISTOIRE.length : 0, tir = Math.floor(Math.random() * (ids.length + cur.length + nh));
-  if (tir >= ids.length && tir < ids.length + cur.length) return screenCurious(Curieux.build(cur[tir - ids.length].key), back, "", () => screenRandom(back)); /* 03.12 (auteur : « après je ne tourne que sur des maths cachées ») */
-  if (tir >= ids.length + cur.length) return screenHistory(tir - ids.length - cur.length, back, () => screenRandom(back));
+  /* 11.12 (auteur : « au hasard je tombe beaucoup sur histoires et maths curieuses ») : la même chance PAR ÉLÉMENT donnait
+     ~9 tirages sur 10 hors questions (des centaines de récits et de trésors pour 30 à 60 notions). Tirage PAR RUBRIQUE :
+     80 % questions de la classe, 10 % trésors cachés, 10 % histoires. */
+  const nh = typeof HISTOIRE !== "undefined" ? HISTOIRE.length : 0, rub = Math.random();
+  if (cur.length && rub >= 0.8 && rub < 0.9) return screenCurious(Curieux.build(cur[Math.floor(Math.random() * cur.length)].key), back, "", () => screenRandom(back));
+  if (nh && rub >= 0.9) return screenHistory(Math.floor(Math.random() * nh), back, () => screenRandom(back));
   let q = null;
   for (let k = 0; k < 20 && !q; k++) {
     const id = ids[Math.floor(Math.random() * ids.length)], d = 1 + Math.floor(Math.random() * 4);

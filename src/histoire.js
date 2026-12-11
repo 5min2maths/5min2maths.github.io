@@ -1524,7 +1524,7 @@
       txt: "Vers 952, à Damas, un savant nommé al-Uqlīdisī écrit un livre pour apprendre à calculer avec les chiffres indiens. Il y propose de calculer sur le papier, à l'encre, plutôt que dans le sable où l'on efface les étapes. Et il fait quelque chose de nouveau : pour diviser 19 par deux cinq fois de suite, il écrit le résultat avec un petit signe qui sépare la partie entière, 0'59375. C'est le plus ancien exemple connu de nombre décimal, six siècles avant Stevin.",
       fig: () => svg(300, 90, `${T(150, 40, "19 → 9,5 → 4,75 → 2,375 → …", 'style="font-size:14px"')}${T(150, 72, "0ʹ59375", 'style="font-size:20px"')}`, "19 divisé par deux cinq fois de suite"),
       ex: () => { const n = pk([3, 5, 7, 11, 13, 19]), k = pk([3, 4, 5]), v = n / 2 ** k;
-        return { q: `Comme al-Uqlīdisī, divise ${n} par deux ${k} fois de suite. Quel nombre décimal obtiens-tu ?`, value: v,
+        return { q: `Comme al-Uqlīdisī, divise ${n} par 2 ${["", "une", "deux", "trois", "quatre", "cinq", "six", "sept"][k] || k} fois de suite. Quel nombre décimal obtiens-tu ?` /* 11.12 (commentaire auteur, hist-227) : « divise 7 par 2 cinq fois de suite » */, value: v,
           sol: `Diviser par deux ${k} fois, c'est diviser par \\(2^{${k}} = ${2 ** k}\\) : \\(\\frac{${n}}{${2 ** k}} = ${dec(v, 6)}\\).` }; } },
     /* 06.12 (session principale, 13e série) : sources — A. Einstein, Notes autobiographiques (1949) ; IBM, Deep Blue contre
        G. Kasparov (New York, 11.05.1997, 3½ – 2½) ; L. Pacioli, Summa de arithmetica (Venise, 1494) ; E. N. Lorenz,

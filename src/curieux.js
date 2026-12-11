@@ -290,9 +290,11 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
   add({ key: "gauss", fam: "enigme", uses: [], outil: "l'astuce de Gauss : on additionne la somme avec elle-même à l'envers, chaque paire vaut n + 1.",
     make() {
-      const n = pk([40, 50, 60, 80, 100, 200]), v = (n * (n + 1)) / 2;
-      return { titre: "L'astuce du petit Gauss", q: "Vers 1785, un maître d'école demande à ses élèves d'additionner tous les nombres de 1 à " + M(n) + ". Le petit Carl Friedrich Gauss répond au bout d'une minute.",
-        bet: { q: "Le résultat est environ…", choices: [P(n * 10), P(n * n / 2), P(n * n * 5)], good: 1 },
+      /* 11.12 (commentaire auteur, cur-gauss : « c'est pas la somme de 1 à 100 l'histoire ? ») : l'histoire garde 1 à 100
+         (5050) ; c'est la question posée à l'élève qui change de nombre, avec la même astuce. */
+      const n = pk([40, 50, 60, 80, 120, 200]), v = (n * (n + 1)) / 2;
+      return { titre: "L'astuce du petit Gauss", q: "Vers 1785, un maître d'école demande à ses élèves d'additionner tous les nombres de 1 à 100, pour avoir la paix un moment. Le petit Carl Friedrich Gauss, 8 ans, répond " + P(5050) + " au bout d'une minute. À ton tour, avec les nombres de 1 à " + M(n) + ".",
+        bet: { q: "La somme de 1 à " + n + " est environ…", choices: [P(n * 10), P(n * n / 2), P(n * n * 5)], good: 1 },
         calc: { label: "Calcule " + M("1 + 2 + 3 + \\dots + " + n), value: v },
         reveal: "Écris la somme deux fois, à l'endroit et à l'envers : " + M("(1 + " + n + ") + (2 + " + (n - 1) + ") + \\dots") + ". Chaque paire vaut " + M(n + 1) + ", et il y a " + M(n) + " paires : " + M(n + " \\cdot " + (n + 1) + " = " + N(n * (n + 1))) + ". C'est le double de la somme : " + M(N(n * (n + 1)) + " \\div 2 = " + N(v)) + "." };
     } });
