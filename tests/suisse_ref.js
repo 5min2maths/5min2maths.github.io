@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1897539832, "10college": 1690340254, "11college": -838471636, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1897539832, "10college": 1690340254, "11college": -1009072459, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
   "10college|affine": 687916925,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -172,7 +172,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1897539832, "10college"
   "11college|reladd": -8362078,
   "11college|relrep": 294957959,
   "11college|repere": -254670861,
-  "11college|repere3d": 1442579173,
+  "11college|repere3d": 1488597356,
   "11college|rotation": -768150221,
   "11college|sci": -1588668068,
   "11college|scicalc": 1808584546,
@@ -186,12 +186,12 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1897539832, "10college"
   "11college|thalesrec": -1270863758,
   "11college|tradexpr": 1416561524,
   "11college|uaire": -820005523,
-  "11college|ucomp": 1495435617,
+  "11college|ucomp": 1934670761,
   "11college|ulong": -2005443351,
   "11college|utemps": -746591971,
   "11college|uvol": -1497821181,
   "11college|valnum": 1591236434,
-  "11college|vitesse": 474675442,
+  "11college|vitesse": 1767647172,
   "11college|vol": 940050308,
   "11college|volcomp": 256229031,
   "11college|volcone": -1384111123,

@@ -194,7 +194,7 @@
       () => { const c = pickBy([[1.5, "Un escargot avance à", "mm/s", "escargot"], [3, "Une chenille avance à", "mm/s", "chenille"] /* 26.11 (vraisemblance) : un escargot fait environ 1 mm/s (et non 4) */, [5, "Un glacier de montagne avance de", "cm/jour", "glacier"]]);
         if (c[2] === "cm/jour") { const j = pickBy([30, 365, 120]), d = r6(c[0] * j / 100); return Qv(c[1] + " " + Q(c[0], "cm") + " par jour. De combien de mètres avance-t-il en " + j + " jours ?", d, M(c[0] + " \\cdot " + j + " = " + c[0] * j) + " cm = " + Q(d, "m") + ".", { ctx: c[3], guide: [GS("Combien de cm en " + j + " jours ?", c[0] * j, M(c[0] + " \\cdot " + j + " = " + c[0] * j) + " cm."), GS("En mètres ?", d, M(c[0] * j + " : 100 = " + N(d)) + " m.")], traps: [TRAP(c[0] * j, "C'est en centimètres : 1 m = 100 cm.")] }); }
         const d = r6(c[0] * 3600 / 1000);
-        return Qv(c[1] + " " + Q(c[0], c[2]) + ". Quelle distance parcourt-il en une heure (en m) ?", d, "Une heure = 3600 s : " + M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm = " + Q(d, "m") + ".",
+        return Qv(c[1] + " " + Q(c[0], c[2]) + ". Quelle distance parcourt-" + (c[3] === "chenille" ? "elle" : "il") + " en une heure (en m) ?", d, "Une heure = 3600 s : " + M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm = " + Q(d, "m") + ".",
           { ctx: c[3], guide: [GS("Combien de mm en une heure (3600 s) ?", c[0] * 3600, M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm."), GS("En mètres (1 m = 1000 mm) ?", d, M(N(c[0] * 3600) + " : 1000 = " + N(d)) + " m.")], traps: [TRAP(c[0] * 60 / 1000, "Une heure vaut 3600 secondes, pas 60."), TRAP(c[0] * 3600, "C'est en millimètres : 1 m = 1000 mm.")] }); },
     ],
     3: [
