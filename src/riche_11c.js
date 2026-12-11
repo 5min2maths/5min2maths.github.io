@@ -1466,21 +1466,39 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 12; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.FCT11 = (id, lv) => L11[id] && L11[id][lv] ? L11[id][lv]() : null;
+  /* 11.12 (grille, fonctions) : N1 lecture sur la droite quadrillée ; N2 nombres moins simples (décimaux) ; N3 comparer deux
+     fonctions sans méthode dite (réponse construite : ensemble). */
+  const imageDroite = () => { const a = pk([-2, -1, 1, 2, 0.5, -0.5]), b = R.int(-3, 3), f = (t) => a * t + b;
+    const xs = [-4, -3, -2, -1, 1, 2, 3, 4].filter((x) => Number.isInteger(f(x)) && Math.abs(f(x)) <= 5 && Math.abs(f(x)) >= 1 && f(x) !== x && f(x) !== -x); if (!xs.length) return null; const x = pk(xs), v = f(x);
+    return Qv("La droite représente une fonction " + M("f") + ". Quelle est l'image de " + M(x) + " par " + M("f") + " ?", v,
+      "On part de " + M("x = " + x) + " sur l'axe horizontal, on monte (ou descend) jusqu'à la droite, puis on lit la hauteur sur l'axe vertical : " + M("f(" + x + ") = " + v) + ".",
+      { ctx: "image-droite", fig: PL([{ f }]), guide: [GS("Repère " + M(x) + " sur l'axe HORIZONTAL et va jusqu'à la droite : à quelle hauteur est le point ?", v, M(v) + ".")],
+        traps: [TR(x, "L'image se lit sur l'axe vertical."), TR(-v, "Le point est " + (v < 0 ? "sous" : "au-dessus de") + " l'axe horizontal.")] }); };
+  const ordonneeDec = () => { const a = pk([-1.5, 2.5, -0.5, 1.5, -2.5, 0.5, 1.2, -0.8]), b = nz2(-6, 6), x = pk([1.2, 2.4, -1.6, 3.2, -2.4, 0.8, 1.4, -0.6]), y = r6(a * x + b); if (Number.isInteger(a * x) || Math.abs(y) < 0.5) return null;
+    return Qv("Le point " + M("A(" + dT(x) + " \\,;\\, ?)") + " est sur la droite de " + M("f(x) = " + lin(a, b, true)) + ". Quelle est son ordonnée ?", y,
+      "L'ordonnée est l'image de l'abscisse : " + M("f(" + dT(x) + ") = " + subL(a, b, x, true) + " = " + dT(r6(a * x)) + sg(b, true) + " = " + dT(y)) + ".",
+      { ctx: "ordonnee-dec", guide: [GS("Remplace " + M("x") + " par " + M(dT(x)) + " : " + M(dT(a) + " \\cdot " + pD(x)) + " = ?", r6(a * x), M(dT(r6(a * x))) + "."), GS("Ajoute " + M(dT(b)) + " : ordonnée ?", y, M(dT(y)) + ".")],
+        traps: [TR(r6((y - b) / a), "On connaît l'abscisse : on calcule l'image, on ne résout pas d'équation."), TR(r6(-a * x + b), "Attention au signe du produit " + M(dT(a) + " \\cdot " + pD(x)) + "."), TR(r6(a * x - b), "On ajoute " + M(dT(b)) + " (signe compris).")] }); };
+  const memeImage = () => { const k = pk([2, 3, 4, 5, 6, -2, -3, -4]), c = pk([0, 0, 1, -2, 3]), q2 = "x^2" + (c ? sg(c) : ""), l = cx(k) + "x" + (c ? sg(c) : "");
+    return Qs("On donne " + M("f(x) = " + q2) + " et " + M("g(x) = " + l) + ". Pour quels nombres " + M("x") + " les deux fonctions ont-elles la même image ? Écris-les séparés par « ; ».", [0, k],
+      M(q2 + " = " + l) + (c ? " donne " + M("x^2 = " + cx(k) + "x") : "") + ", soit " + M("x^2 - " + (k < 0 ? "(" + k + ")" : k) + "x = 0") + ", " + M("x(x " + (k < 0 ? "+ " + -k : "- " + k) + ") = 0") + " : " + M("x = 0") + " ou " + M("x = " + k) + ".",
+      { ctx: "meme-image", guide: [GS("On écrit " + M("f(x) = g(x)") + " et on ramène tout d'un côté : " + M("x^2 - " + (k < 0 ? "(" + k + ")" : k) + "x = 0") + ". Mets " + M("x") + " en évidence : " + M("x(x - \\ldots) = 0") + ". Que vaut « … » ?", k, M(k) + "."), GS("Une solution est " + M("0") + ". L'autre ?", k, M("x = " + k) + ".")],
+        traps: [TS([k], "Tu as divisé par x : tu perds la solution x = 0 (vérifie : f(0) = g(0))."), TS([0, -k], "Vérifie le signe : x − k = 0 donne x = k.")] }); };
   add("repere", 1, [surCourbe, ordonneePoint, pointTableau, sommetLu]);
-  add("repere", 2, [abscissePoint, intrus, coupeAxes]);
+  add("repere", 2, [abscissePoint, intrus, coupeAxes, ordonneeDec]); /* 11.12 : 4 formes au niveau 2 */
   add("repere", 3, [paramPoint, sommetTableau, interCalc, interLuPair]);
-  add("tabval", 1, [imageFrac, imageQuad, imagePuiss, antecedent]);
-  add("tabval", 2, [imageFrac2, imageRacine, antecedentFrac, lineaireTableau, situationCoef]);
+  add("tabval", 1, [imageFrac, imageQuad, imagePuiss, imageRacine]); /* 11.12 (grille, fonctions) : N1 = image avec la formule ; antécédent au N2 */
+  add("tabval", 2, [imageFrac2, antecedent, antecedentFrac, lineaireTableau, situationCoef]);
   add("tabval", 3, [autreAntecedent, exprTableau, pourcent, imageQuadFrac]);
-  add("affine", 1, [coefExpr, typeFonction, tracePente, penteLue, f0Donne]);
-  add("affine", 2, [deuxPoints(false), exprGraphe(false), interpreter, situationTableau]);
+  add("affine", 1, [coefExpr, typeFonction, tracePente, penteLue]); /* 11.12 (grille) : expression à partir de f(0) et f(3) (changement de registre) au N2 */
+  add("affine", 2, [f0Donne, deuxPoints(false), exprGraphe(false), interpreter, situationTableau]);
   add("affine", 3, [deuxPoints(true), exprGraphe(true), situation2pts, tarifsEgal]);
-  add("fctlec", 1, [imageLue, antecedentsLus, typeGraphe, interLue]);
-  add("fctlec", 2, [nbAntecedents, eqKLue, situationLecture]);
-  add("fctlec", 3, [eqGraphVerif, tarifs3, volumesEgaux, typeTableau]);
+  add("fctlec", 1, [imageLue, imageDroite, typeGraphe, interLue]); /* 11.12 (grille) : N1 lecture d'une image ; antécédents au N2 ; QCM du N3 au N2 ; N3 comparer deux fonctions */
+  add("fctlec", 2, [nbAntecedents, eqKLue, situationLecture, antecedentsLus, typeTableau]);
+  add("fctlec", 3, [eqGraphVerif, tarifs3, volumesEgaux, memeImage]);
   const T11 = {
     repere: [
-      ["Vérifier qu'un point est sur une courbe, calculer une coordonnée manquante", ["sur-courbe", "ordonnee-point", "abscisse-point", "param-point"]],
+      ["Vérifier qu'un point est sur une courbe, calculer une coordonnée manquante", ["sur-courbe", "ordonnee-point", "ordonnee-dec", "abscisse-point", "param-point"]],
       ["Placer les points d'un tableau de valeurs", ["point-tableau", "intrus-tableau", "sommet-tableau"]],
       ["Lire les coordonnées d'un point d'une courbe", ["sommet-lu", "inter-lu"]],
       ["Calculer les points d'intersection (axes, deux droites)", ["coupe-axes", "inter-calc"]]],
@@ -1495,9 +1513,9 @@ function screenEvacomResult() {
       ["Trouver f(x) à partir de deux points (deux images)", ["f0-donne", "deux-points", "deux-points-frac"]],
       ["Interpréter la pente et l'ordonnée à l'origine dans une situation", ["interpreter", "situation-tableau", "situation-2pts", "tarifs-egal"]]],
     fctlec: [
-      ["Lire une image ou des pré-images sur un graphique", ["image-lue", "antecedents-lus", "nb-antecedents"]],
+      ["Lire une image ou des pré-images sur un graphique", ["image-lue", "image-droite", "antecedents-lus", "nb-antecedents"]],
       ["Reconnaître le type d'une fonction (graphique, tableau)", ["type-graphe", "type-tableau"]],
-      ["Résoudre graphiquement une équation", ["inter-lue", "eq-k-lue", "eq-graph-verif"]],
+      ["Résoudre graphiquement une équation", ["inter-lue", "eq-k-lue", "eq-graph-verif", "meme-image"]],
       ["Résoudre un problème modélisé par une fonction", ["situation-lecture", "tarifs", "volumes-egaux"]]] };
   const C11L = {
     repere: ["Points d'une courbe : vérifier, calculer, lire", "Abscisse d'un point, point faux, intersection avec un axe", "Paramètre, sommet, intersection de deux droites"],
@@ -1974,9 +1992,9 @@ function screenEvacomResult() {
   const EVD = (s) => [["une somme d'au moins " + s, (a, b) => a + b >= s], ["un double", (a, b) => a === b], ["au moins un 6", (a, b) => a === 6 || b === 6], ["un produit supérieur à 20", (a, b) => a * b > 20], ["une somme paire", (a, b) => (a + b) % 2 === 0]];
   const desOu = () => { for (let t = 0; t < 20; t++) { const [e1, e2] = sh(EVD(pk([9, 10]))).slice(0, 2), A = COUPLES(e1[1]), B = COUPLES(e2[1]), U = COUPLES((a, b) => e1[1](a, b) || e2[1](a, b)), I = A.length + B.length - U.length;
       if (!I || U.length > 24) continue;
-      return Qv("On lance un dé rouge et un dé bleu ; le tableau ci-dessous a une case par issue. Combien des " + M(36) + " issues donnent " + e1[0] + " OU " + e2[0] + " (ou les deux) ?", U.length,
+      return Qv("On lance un dé rouge et un dé bleu. Combien des " + M(36) + " issues donnent " + e1[0] + " OU " + e2[0] + " (ou les deux) ?", U.length,
         e1[0][0].toUpperCase() + e1[0].slice(1) + " : " + M(A.length) + " issues ; " + e2[0] + " : " + M(B.length) + " ; les deux à la fois : " + M(I) + " (comptées deux fois). Total : " + M(A.length + " + " + B.length + " - " + I + " = " + U.length) + ".",
-        { ctx: "des-ou", fig: desGrid("+"), guide: [GS("Combien d'issues donnent " + e1[0] + " ?", A.length, A.join(", ") + "."), GS("Combien donnent " + e2[0] + " ?", B.length, B.join(", ") + "."), GS("Combien donnent les deux à la fois ?", I, M(I) + "."), GS("Total (sans compter deux fois) ?", U.length, M(U.length) + ".")],
+        { ctx: "des-ou", /* 11.12 (grille, N3 : modéliser seul) : pas de tableau donné, l'élève le dresse */ guide: [GS("Combien d'issues donnent " + e1[0] + " ?", A.length, A.join(", ") + "."), GS("Combien donnent " + e2[0] + " ?", B.length, B.join(", ") + "."), GS("Combien donnent les deux à la fois ?", I, M(I) + "."), GS("Total (sans compter deux fois) ?", U.length, M(U.length) + ".")],
           traps: [TR(A.length + B.length, "Les issues qui vérifient les deux conditions sont comptées deux fois : retire-les une fois."), TR(I, "Ça, ce sont les issues qui vérifient les DEUX ; « ou » les compte toutes.")] }); }
     return null; };
 
@@ -2044,7 +2062,7 @@ function screenEvacomResult() {
   const vennSeul = () => { const V = vennData(), C = VCTX(); if (!V) return null; const un = R.rand() < 0.5, f = un ? V.u - V.i : V.b - V.i;
     return Qf(vennQ(V, C) + " Quelle est la probabilité qu'elle " + (un ? C[8] : C[7]) + " ?" + FA, f, V.N,
       "Les deux : " + M(V.a + " + " + V.b + " - " + V.u + " = " + V.i) + " (avec " + M(V.u + " = " + V.N + " - " + V.c) + "). " + (un ? "Une seule : " + M(V.u + " - " + V.i + " = " + f) : "Seulement « " + C[4] + " » : " + M(V.b + " - " + V.i + " = " + f)) + ". " + M("P = " + FS(f, V.N)) + ".",
-      { ctx: "venn-seul", fig: venn(C[3], C[4], "Univers : " + V.N + " " + C[0]), guide: [GS("Combien en font au moins une ?", V.u, M(V.u) + "."), GS("Combien font les deux ?", V.i, M(V.i) + "."), GS(un ? "Combien en font une seule ?" : "Combien seulement « " + C[4] + " » ?", f, M(f) + "."), GF("Probabilité" + FA + " ?", f, V.N)],
+      { ctx: "venn-seul", /* 11.12 (grille, N3) : pas de diagramme donné */ guide: [GS("Combien en font au moins une ?", V.u, M(V.u) + "."), GS("Combien font les deux ?", V.i, M(V.i) + "."), GS(un ? "Combien en font une seule ?" : "Combien seulement « " + C[4] + " » ?", f, M(f) + "."), GF("Probabilité" + FA + " ?", f, V.N)],
         traps: [TR((un ? V.u : V.b) / V.N, "Il faut retirer ceux qui font les deux."), TR(V.i / V.N, "Ça, ce sont ceux qui font les deux.")] }); };
   const defauts = () => { for (let t = 0; t < 30; t++) { const C = pk([["Dans un atelier, parmi les pièces produites, ", "ont le défaut A", "ont le défaut B", "n'ont aucun défaut", "On choisit une pièce au hasard. Quelle est la probabilité qu'elle ait les deux défauts ? Réponds en %.", "pièces"], ["Dans une fabrique de lentilles, ", "ont un défaut de courbure", "ont un défaut de perméabilité", "n'ont aucun des deux défauts", "On prélève une lentille au hasard. Quelle est la probabilité qu'elle ait les deux défauts ? Réponds en %.", "lentilles"], ["Dans un magasin de vêtements, parmi les clients, ", "achètent un vêtement pour femme", "achètent un vêtement pour homme", "ressortent sans rien acheter", "On choisit un client au hasard. Quelle est la probabilité qu'il achète pour femme ET pour homme ? Réponds en %.", "clients"]]);
       const big = C[5] === "clients", pa = big ? R.int(25, 45) : R.int(3, 9), pb = big ? R.int(20, 40) : R.int(3, 9), i = big ? R.int(5, 15) : R.int(1, Math.min(pa, pb) - 1), no = 100 - (pa + pb - i);
@@ -2111,9 +2129,9 @@ function screenEvacomResult() {
   add("denombr", 1, [old("denombr", 1, 0), old("denombr", 1, 1), sequences, old("denombr", 2, 2), desCompte]); /* 11.12 (grille de difficulté) : jetonsListe (texte long, liste à construire) au niveau 2 ; desCompte reste au niveau 1 (3 techniques par niveau, tests/ref_co) */
   add("denombr", 2, [jetonsListe, old("denombr", 3, 2), old("denombr", 2, 0), old("denombr", 2, 1), old("denombr", 2, 3), seqK, nombresRemise, old("denombr", 3, 0)]);
   add("denombr", 3, [old("denombr", 3, 3), old("denombr", 3, 1), nombresSansRemise, menuContrainte, desOu]); /* 11.12 : le tournoi (comme les poignées de main) au niveau 2 */
-  add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence, tableauEt]); /* 11.12 (grille de difficulté) : vrai-faux, somme à 1 au niveau 2 ; tableau « et » (lecture) reste au niveau 1 (3 techniques par niveau) */
-  add("proba", 2, [vraiFaux, sommeUn, old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
-  add("proba", 3, [old("proba", 3, 0, treeOf), old("proba", 3, 1, treeOf), old("proba", 3, 2, treeOf), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]);
+  add("proba", 1, [old("proba", 1, 0), old("proba", 1, 1), old("proba", 1, 2), cartes, old("proba", 1, 3), vocab, frequence]); /* 11.12 (grille, probabilités) : N1 = expérience simple équiprobable ; vrai-faux, somme à 1, tableau à double entrée au niveau 2 */
+  add("proba", 2, [tableauEt, vraiFaux, sommeUn, old("proba", 2, 0, () => [desGrid("+"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 1, () => [desGrid("×"), "Le tableau ci-dessous a une case par issue."]), old("proba", 2, 2), old("proba", 2, 3, treeOf), old("proba", 2, 4), tableauOu, venn2, defauts, sansRemise2e, freqAttendue, estimer, strategie]);
+  add("proba", 3, [old("proba", 3, 0), old("proba", 3, 1), old("proba", 3, 2), old("proba", 3, 3), tableauPct, vennSeul, nombresProba, urneAjout]); /* 11.12 (grille, N3 : construire l'arbre seul) : plus d'arbre ni de diagramme donnés au niveau 3 */
   const T11 = {
     denombr: [
       ["Principe multiplicatif : arbre, choix successifs (avec répétition)", ["menu", "tenue", "pizza", "cadenas", "code", "sequences", "questionnaire", "menu-contrainte"]],
