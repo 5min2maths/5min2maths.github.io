@@ -3,6 +3,7 @@
 
 Usage : python3 tools/suisse_ref.py          → régénère tests/suisse_ref.js (S = 6, celui de la suite) et affiche les notions changées
         python3 tools/suisse_ref.py --voir   → affiche seulement les différences avec la référence actuelle (rien n'est écrit)
+        python3 tools/suisse_ref.py --gel-ok "raison" → après le 11.01.2027 (codes figés, MUST 20), seul moyen de régénérer
 
 À lancer SEULEMENT pour un changement suisse voulu (agent /contenu sur une classe suisse), dans le même commit que ce changement.
 Un agent qui travaille sur la France ne régénère jamais la référence : tests/suisse.html doit rester vert tel quel.
@@ -45,6 +46,17 @@ def main():
         print("%d notions-profils changées sur %d%s" % (len(d), len(ks), (" : " + ", ".join(d[:60])) if d else ""))
     if "--voir" in sys.argv:
         return
+    # MUST 20 (enseignant, 11.12) : codes de question FIGÉS dès l'ouverture du 11.01.2027. Un code « notion-niveau-graine » est
+    # gardé dans le carnet « À polir » et les liens #q- ; changer le tirage d'un code (forme déplacée de niveau, énoncé réécrit)
+    # change la question que l'élève retrouve. Après le 11.01 : régénération refusée sans --gel-ok "raison" (journal tools/codes_gel.log),
+    # à réserver aux corrections (corrigé faux, énoncé absurde) ; un enrichissement ajoute des formes sans déplacer les anciennes.
+    import datetime
+    if old and d and datetime.date.today() >= datetime.date(2027, 1, 11):
+        if "--gel-ok" not in sys.argv or sys.argv.index("--gel-ok") + 1 >= len(sys.argv):
+            raise SystemExit("CODES FIGÉS depuis le 11.01.2027 : %d notions-profils changeraient de tirage. Correction voulue ? "
+                             "python3 tools/suisse_ref.py --gel-ok \"raison\"" % len(d))
+        with open(ROOT / "tools" / "codes_gel.log", "a", encoding="utf-8") as f:
+            f.write("%s | %s | %s\n" % (datetime.date.today(), sys.argv[sys.argv.index("--gel-ok") + 1], ", ".join(d)))
     lignes = ",\n".join("  %s: %d" % (json.dumps(k), v) for k, v in sorted(o["per"].items()))
     REF.write_text("/* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU\n"
                    "   seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,\n"
