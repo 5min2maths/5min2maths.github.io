@@ -20,7 +20,9 @@ voilà les données complètement mâchées, applique simplement ». Donc au N1 
 formule** (le rayon, pas le diamètre ; les mêmes unités ; la hauteur, pas la génératrice), **aucune notion à interpréter**
 (pas de « solide de révolution » à se représenter, pas de figure à décoder), une seule application de la règle.
 Tout ce qui demande de passer du diamètre au rayon, de convertir, de se représenter la situation ou de choisir la formule
-va au **N2** au minimum. Cette règle est **obligatoire** (4e axe) et explique une bonne part des N1 jugés trop lourds.
+va au **N2** au minimum. Quand il y a une figure, **les données sont sur la figure et la question tient en une ligne**, sans phrase qui
+redit la figure (11.12, simil « rapport-dist » : « trop de texte pour du niveau 1 — mettre tout sur la figure et poser une
+question simple et directe »). Cette règle est **obligatoire** (4e axe) et explique une bonne part des N1 jugés trop lourds.
 
 Les trois axes du tableau, plus la règle du N1 ci-dessus, sont **obligatoires**. Les critères suivants (validés le 10.12) servent d'**indicateurs**, pour
 départager un cas douteux, sans obligation :

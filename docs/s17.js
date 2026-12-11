@@ -747,11 +747,18 @@ traps:[TP([y,x],"Dans l'ordre demandé : l'âge de l'adulte d'abord."),TP([n*(y+
 {
 const byCtx=(L,cx)=>L.filter((f)=>{for(let t=0;t<60;t++){try{const q=f();if(q&&q.ctx===cx)return true;}catch(e){}}return false;});
 const P1C=["courant","concentration","trains","chiffres"];
+
+const pick=(L,cxs)=>()=>{for(let t=0;t<120;t++){let q=null;try{q=L[Math.floor(R.rand()*L.length)]();}catch(e){q=null;}if(q&&cxs.includes(q.ctx))return q;}return null;};
 const S11={
-sys2:{1:SYS2[1].concat([lectureGraphe])},
-sysprob:{2:[...byCtx(SPROB[2],"echange"),...byCtx(SPROB[2],"melange"),isoPerim,agesFutur],3:SPROB[3].concat(byCtx(SPROB[2],"courant"),byCtx(SPROB[2],"chiffres"))},
+
+
+sys2:{1:[pick(SYS2[1],["verif"]),pick(SYS2[1],["subst-x"]),pick(SYS2[1],["addition"]),lectureGraphe],
+2:SYS2[2].concat([pick(SYS2[1],["subst"]),pick(SYS2[1],["cinema","piscine"])]),
+3:[pick(SYS2[3],["droite"]),pick(SYS2[3],["fracsys"]),pick(SYS2[3],["abonnement"]),pick(SYS2[3],["verif-param"])]},
+sysprob:{1:[pick(SPROB[1],["ages"]),pick(SPROB[1],["somme-diff"]),pick(SPROB[1],["rectangle"]),pick(SPROB[1],["tirelire"])],
+2:[...byCtx(SPROB[2],"echange"),...byCtx(SPROB[2],"melange"),isoPerim,agesFutur,pick(SPROB[1],["billets"])],3:SPROB[3].concat(byCtx(SPROB[2],"courant"),byCtx(SPROB[2],"chiffres"))},
 };
-if(S11.sysprob[3].length<SPROB[3].length+2||S11.sysprob[2].length!==4)throw new Error("ch1c_sys 30.11 soir : formes de 11e introuvables ("+S11.sysprob[2].length+", "+S11.sysprob[3].length+")");
+if(S11.sysprob[3].length<SPROB[3].length+2||S11.sysprob[2].length!==5)throw new Error("ch1c_sys 30.11 soir : formes de 11e introuvables ("+S11.sysprob[2].length+", "+S11.sysprob[3].length+")");
 if(typeof VARX!=="undefined")for(const id in S11)for(const lv in S11[id]){
 const L=S11[id][lv],f=()=>{let q=null;for(let t=0;t<30&&!q;t++)q=L[Math.floor(R.rand()*L.length)]();if(q)q.co=[11];return q;};
 f.co=[11];f.only=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);

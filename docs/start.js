@@ -8,7 +8,7 @@ const VOTE_ENDPOINT="https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7gq
 
 
 
-const BUILD="37482697bc";
+const BUILD="70efc1b639";
 const ERR_MAX=5;
 var errMem=null;
 

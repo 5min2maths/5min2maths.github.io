@@ -1,137 +1,109 @@
 
 (function(){
-if(typeof C34C15==="undefined")return;
-const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,__reg}=C34C15;
-const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
 
 
+const sinCarre=()=>{const a=pk([3,5,7]);
+return QN("Soit "+M("f(x) = \\sin^2("+a+"x)")+". Calcule "+M("f'\\left(\\frac{\\pi}{"+12*a+"}\\right)")+".",a/ 2,
+M("f'(x) = 2\\sin("+a+"x) \\cdot \\cos("+a+"x) \\cdot "+a+" = "+a+"\\sin("+2*a+"x)")+". En "+M("x = \\frac{\\pi}{"+12*a+"}")+" : "+M(a+"\\sin\\left(\\frac{\\pi}{6}\\right) = "+fT(a/ 2))+".",
+{ctx:"sin-carre",guide:[GX("Dérivée de "+M("u^2")+" avec "+M("u = \\sin("+a+"x)")+" : "+M("2u \\cdot u'")+". Que vaut "+M("u'")+" ? (écris cos(…))",a+"cos("+a+"x)",M(a+"\\cos("+a+"x)")+"."),GR(M("f'\\left(\\frac{\\pi}{"+12*a+"}\\right)")+" ?",a/ 2,M(fT(a/ 2))+".")],
+traps:[TR(1/ 2,"N'oublie pas la dérivée intérieure "+a+" (de "+a+"x)."),TR(a,"sin(π/6) = 1/2."),TR(a*a,"La dérivée de sin("+a+"x) est "+a+"cos("+a+"x), une seule fois le facteur "+a+".")]});};
 
-const puissNeg=()=>{const a=pk([3,6,9,-3,-6]),b=pk([4,8,16,-8,-4]),v=(7*a)/ 3+(3*b)/ 8;
-return QN("Soit "+M("F")+" la primitive de "+M("f(x) = "+fT(a)+"x^2 "+(b<0?"-":"+")+" \\frac{"+Math.abs(b)+"}{x^3}")+" (pour "+M("x > 0")+") telle que "+M("F(1) = 0")+". Calcule "+M("F(2)")+".",v,
-M("\\frac{"+Math.abs(b)+"}{x^3} = "+Math.abs(b)+"x^{-3}")+" a pour primitive "+M(Math.abs(b)+" \\cdot \\frac{x^{-2}}{-2} = -\\frac{"+Math.abs(b)/ 2+"}{x^2}")+". Donc "+M("F(x) = "+fT(a/ 3)+"x^3 "+(b<0?"+":"-")+" \\frac{"+fT(Math.abs(b)/ 2)+"}{x^2} + C")+", "+M("F(1) = 0")+" donne "+M("C = "+fT(-(a/ 3-b/ 2)))+", et "+M("F(2) = "+fT(v))+".",
-{ctx:"puissance-negative",guide:[GX("Une primitive de "+M("x^{-3}")+" ?","-1/(2x^2)",M("\\frac{x^{-2}}{-2} = -\\frac{1}{2x^2}")+"."),GR("Constante "+M("C")+" ?",-(a/ 3-b/ 2),M(fT(-(a/ 3-b/ 2)))+"."),GR(M("F(2)")+" ?",v,M(fT(v))+".")],
-traps:[TR((8*a)/ 3-b/ 8,"N'oublie pas la constante fixée par F(1) = 0."),TR((7*a)/ 3-(3*b)/ 8,"La primitive de x⁻³ est x⁻²/(−2) : attention au signe."),TR((7*a)/ 3+(15*b)/ 64,"L'exposant AUGMENTE : x⁻³ devient x⁻², pas x⁻⁴.")]});};
+const prodPuiss=()=>{for(let t=0;t<30;t++){const p=nz(-3,4),q=pk([1,2,3]),r=pk([-1,1,-2]),n=pk([2,3,4]),s=q+r;if(!s||Math.abs(s)>3||1+p===0)continue;
+const v=2*s**n+(1+p)*n*s**(n-1)*2*q;
+return QN("Soit "+M("f(x) = ("+P2([1,0,p])+")("+P2([q,0,r])+")^{"+n+"}")+". Calcule "+M("f'(1)")+".",v,
+M("f'(x) = 2x("+P2([q,0,r])+")^{"+n+"} + ("+P2([1,0,p])+") \\cdot "+n+"("+P2([q,0,r])+")^{"+(n-1)+"} \\cdot "+2*q+"x")+". En 1 : "+M("2 \\cdot "+par(s)+"^{"+n+"} + "+par(1+p)+" \\cdot "+n+" \\cdot "+par(s)+"^{"+(n-1)+"} \\cdot "+2*q+" = "+v)+".",
+{ctx:"produit-puissance",guide:[GR("Dérivée de "+M("("+P2([q,0,r])+")^{"+n+"}")+" en "+M("x = 1")+" ?",n*s**(n-1)*2*q,M(n+" \\cdot "+par(s)+"^{"+(n-1)+"} \\cdot "+2*q+" = "+n*s**(n-1)*2*q)+"."),GR(M("f'(1)")+" ?",v,M(v)+".")],
+traps:[TR(2*s**n+(1+p)*n*s**(n-1),"Dérivée intérieure : ("+q+"x² "+(r<0?"− "+-r:"+ "+r)+")' = "+2*q+"x."),TR(2*n*q*s**(n-1),"Règle du produit : (uv)' = u'v + uv'.")]});}return null;};
 
-const affineNeg=()=>{const c=pk([1,2]),k=pk([2,3,4]),n=pk([2,3,4,5]),D=k*(n+1),v=-(c**(n+1))/ D;if(Math.abs(v)<0.1||Math.abs(v)>30)return null;
-return QN("Soit "+M("F")+" la primitive de "+M("f(x) = ("+c+" - "+k+"x)^{"+n+"}")+" qui s'annule en "+M("x = "+fT(c/ k))+". Calcule "+M("F(0)")+".",v,
-M("F(x) = \\frac{("+c+" - "+k+"x)^{"+(n+1)+"}}{-"+k+" \\cdot "+(n+1)+"} = -\\frac{("+c+" - "+k+"x)^{"+(n+1)+"}}{"+D+"}")+" (on divise par la dérivée "+M("-"+k)+" de "+M(c+" - "+k+"x")+") ; elle s'annule bien en "+M(fT(c/ k))+". "+M("F(0) = -\\frac{"+c**(n+1)+"}{"+D+"} = "+fT(v))+".",
-{ctx:"affine-negative",guide:[GR("Par quel nombre divise-t-on "+M("("+c+" - "+k+"x)^{"+(n+1)+"}")+" (nouvel exposant × dérivée de "+M(c+" - "+k+"x")+") ?",-D,M((n+1)+" \\cdot (-"+k+") = "+-D)+"."),GR(M("F(0)")+" ?",v,M(fT(v))+".")],
-traps:[TR(-v,"La dérivée de "+c+" − "+k+"x est −"+k+" : la primitive change de signe."),TR(-(c**(n+1))/(n+1),"Il faut aussi diviser par "+k+" (dérivée de l'intérieur, au signe près)."),TR(-(c**(n+1))/(k*n),"On divise par le NOUVEL exposant "+(n+1)+".")]});};
+const quotCarre=()=>{for(let t=0;t<30;t++){const a=pk([1,2,3,-1,-2]),b=nz(-4,4),c=pk([1,2]),d=nz(-3,3);if(a*d===b*c)continue;const A=-a*c,B=a*d-2*b*c;if(!A||!B)continue;
+const e="("+fS(A)+"x"+(B<0?" - "+fS(-B):" + "+fS(B))+")/("+(c===1?"":c)+"x"+(d<0?" - "+-d:" + "+d)+")^3";
+return QX("Dérive et simplifie : "+M("f(x) = \\frac{"+P2([a,b])+"}{("+P2([c,d])+")^{2}}")+". Écris "+M("f'(x)")+" avec le dénominateur "+M("("+P2([c,d])+")^3")+".",e,
+M("f'(x) = \\frac{"+a+"("+P2([c,d])+")^2 - ("+P2([a,b])+") \\cdot 2("+P2([c,d])+") \\cdot "+c+"}{("+P2([c,d])+")^4}")+" ; on simplifie par "+M("("+P2([c,d])+")")+" : "+M("f'(x) = \\frac{"+P2([A,B])+"}{("+P2([c,d])+")^3}")+".",
+{ctx:"quotient-carre",guide:[GX("Numérateur après simplification par "+M("("+P2([c,d])+")")+" ?",P2([A,B]).replace(/[{}]/g,""),M(a+"("+P2([c,d])+") - "+2*c+"("+P2([a,b])+") = "+P2([A,B]))+".")],
+traps:[TX("("+P2([-A,-B]).replace(/[{}]/g,"")+")/("+(c===1?"":c)+"x"+(d<0?" - "+-d:" + "+d)+")^3","Quotient : u'v − uv', dans cet ordre.")]});}return null;};
 
-const trigExp=()=>{const m=pk([2,3,4,6]),a=pk([2,3,4,-2]),k=pk([2,3,5]),c=pk([1,2,3,4,5,6]),am=a*m,ck=c/ k;if(c%k===0)return null;
-const ans=(am===1?"":fS(am)+"*")+"sin(x/"+m+") + "+fS(ck)+"*(exp("+k+"x) - 1)";
-return QX("Donne la primitive "+M("F")+" de "+M("f(x) = "+fT(a)+"\\cos\\left(\\frac{x}{"+m+"}\\right) + "+(c===1?"":c)+"e^{"+k+"x}")+" qui vérifie "+M("F(0) = 0")+".",ans,
-"Une primitive de "+M("\\cos\\left(\\frac{x}{"+m+"}\\right)")+" est "+M(m+"\\sin\\left(\\frac{x}{"+m+"}\\right)")+" (on divise par "+M("\\frac{1}{"+m+"}")+") et une primitive de "+M("e^{"+k+"x}")+" est "+M("\\frac{1}{"+k+"}e^{"+k+"x}")+". "+M("F(x) = "+fT(am)+"\\sin\\left(\\frac{x}{"+m+"}\\right) + "+fT(ck)+"e^{"+k+"x} + C")+" et "+M("F(0) = "+fT(ck)+" + C = 0")+" : "+M("C = "+fT(-ck))+", donc "+M("F(x) = "+fT(am)+"\\sin\\left(\\frac{x}{"+m+"}\\right) + "+fT(ck)+"\\left(e^{"+k+"x} - 1\\right)")+".",
-{ctx:"trig-exp",guide:[GX("Une primitive de "+M(fT(a)+"\\cos\\left(\\frac{x}{"+m+"}\\right)")+" ?",fS(am)+"*sin(x/"+m+")",M(fT(am)+"\\sin\\left(\\frac{x}{"+m+"}\\right)")+"."),GX("Une primitive de "+M((c===1?"":c)+"e^{"+k+"x}")+" ?",fS(ck)+"*exp("+k+"x)",M(fT(ck)+"e^{"+k+"x}")+"."),GX(M("F(x)")+" (avec "+M("F(0) = 0")+") ?",ans,M(fT(am)+"\\sin\\left(\\frac{x}{"+m+"}\\right) + "+fT(ck)+"\\left(e^{"+k+"x} - 1\\right)")+".")],
-traps:[TX(fS(a/ m)+"*sin(x/"+m+") + "+fS(ck)+"*(exp("+k+"x) - 1)","La dérivée de x/"+m+" est 1/"+m+" : on DIVISE par 1/"+m+", donc on multiplie par "+m+"."),TX(fS(am)+"*sin(x/"+m+") + "+fS(ck)+"*exp("+k+"x)","Avec F(0) = 0, il faut une constante (car e⁰ = 1)."),TX(fS(-am)+"*sin(x/"+m+") + "+fS(ck)+"*(exp("+k+"x) - 1)","La primitive de cos est sin (sans signe −).")]});};
+const cbrtInv=()=>{const k=pk([3,6,9,12]),c=pk([16,32,64,128]),v=k/ 3-c/ 64;
+return QN("Soit "+M("f(x) = "+k+"\\sqrt[3]{x^2} + \\frac{"+c+"}{x}")+". Calcule "+M("f'(8)")+".",v,
+M("f(x) = "+k+"x^{\\frac{2}{3}} + "+c+"x^{-1}")+" ; "+M("f'(x) = "+fT((2*k)/ 3)+"x^{-\\frac{1}{3}} - \\frac{"+c+"}{x^2}")+". En 8 : "+M(fT((2*k)/ 3)+" \\cdot \\frac{1}{2} - \\frac{"+c+"}{64} = "+fT(v))+".",
+{ctx:"racine-cubique-inverse",guide:[GR("Dérivée de "+M(k+"x^{\\frac{2}{3}}")+" en 8 ?",k/ 3,M(fT((2*k)/ 3)+" \\cdot 8^{-\\frac{1}{3}} = "+fT(k/ 3))+"."),GR("Dérivée de "+M("\\frac{"+c+"}{x}")+" en 8 ?",-c/ 64,M(fT(-c/ 64))+"."),GR(M("f'(8)")+" ?",v,M(fT(v))+".")],
+traps:[TR(k/ 3+c/ 64,"(1/x)' = −1/x² : signe moins."),TR((2*k)/ 3-c/ 64,"\\(8^{−1/3} = 1/2\\).")]});};
 
-const lnAffine=()=>{const a=pk([2,3,4,5]),b=pk([1,2,3,5]),kk=pk([1,2,3]),k=a*kk,m=pk([2,3,5,7]);if(b%a===0)return null;const x1=(m+b)/ a,v=kk*Math.log(m);
-return QN("Soit "+M("F")+" la primitive de "+M("f(x) = \\frac{"+k+"}{"+a+"x - "+b+"}")+" (pour "+M("x > "+fT(b/ a))+") telle que "+M("F\\left("+fT((1+b)/ a)+"\\right) = 0")+". Calcule "+M("F\\left("+fT(x1)+"\\right)")+" (valeur exacte).",v,
-M("\\frac{"+k+"}{"+a+"x - "+b+"} = "+fT(kk)+" \\cdot \\frac{"+a+"}{"+a+"x - "+b+"}")+" est de la forme "+M("\\frac{u'}{u}")+" : "+M("F(x) = "+(kk===1?"":kk)+"\\ln("+a+"x - "+b+") + C")+". En "+M(fT((1+b)/ a))+", "+M(a+"x - "+b+" = 1")+" et "+M("\\ln 1 = 0")+", donc "+M("C = 0")+" ; "+M("F\\left("+fT(x1)+"\\right) = "+(kk===1?"":kk)+"\\ln("+m+")")+".",
-{ctx:"ln-affine",canon:(kk===1?"":kk)+"ln("+m+")",guide:[GR("Écris "+M("f(x) = c \\cdot \\frac{"+a+"}{"+a+"x - "+b+"}")+". Que vaut "+M("c")+" ?",kk,M(kk)+"."),GR("Valeur de "+M(a+"x - "+b)+" en "+M("x = "+fT(x1))+" ?",m,M(m)+"."),GR(M("F\\left("+fT(x1)+"\\right)")+" ?",v,M((kk===1?"":kk)+"\\ln("+m+")")+".")],
-traps:[TR(k*Math.log(m),"La dérivée de "+a+"x − "+b+" vaut "+a+" : divise par "+a+"."),TR(kk*Math.log10(m),"ln est le logarithme naturel (base e)."),kk===1?null:TR(Math.log(m),"N'oublie pas le facteur "+kk+" ("+k+" = "+kk+" · "+a+").")]});};
-add("primitives",1,[old("primitives",1,["verifier"]),old("primitives",1,["polynome"]),old("primitives",1,["condition"]),old("primitives",2,["cosinus"]),puissNeg]);
-add("primitives",2,[old("primitives",2,["inverse-carre"]),old("primitives",2,["puissance-rac","puissance-xrac"]),old("primitives",2,["affine-puissance"]),trigExp,old("primitives",3,["cout-marginal"])]);
-add("primitives",3,[old("primitives",3,["simplifier"]),affineNeg,lnAffine,old("primitives",3,["pente-donnee"]),old("primitives",3,["position-*"])]);
-T15.primitives=[["Vérifier une primitive par dérivation",["verifier"]],["Primitives des puissances (polynômes, 1/xⁿ, racines)",["polynome","inverse-carre","puissance-rac","puissance-xrac","puissance-negative","simplifier"]],
-["Composée affine et fonctions de référence (cos, sin, eˣ, 1/x)",["cosinus","affine-puissance","affine-negative","trig-exp","ln-affine"]],["Condition initiale ; problèmes (position, coût)",["condition","pente-donnee","position-*","cout-marginal"]]];
-C15L.primitives=["Vérifier par dérivation, polynômes, 1/x³, condition initiale","Puissances, racines, composée affine, cos et eˣ, coût marginal","Simplifier, (c − kx)ⁿ, k/(ax − b), pente donnée, position"];
+const quotH=()=>{const p=pk([-1,1,2,-2]),q=nz(-5,5),r=nz(-5,5),a=nz(-3,3),m=2*p*a+q;
+return QX("Soit "+M("f(x) = "+P2([p,q,r]))+". Simplifie le quotient "+M("\\frac{f("+a+" + h) - f("+a+")}{h}")+" (pour "+M("h \\neq 0")+").",P2([p,m],"h").replace(/[{}]/g,""),
+M("f("+a+" + h) - f("+a+") = "+P2([p,m,0],"h"))+" ; divisé par "+M("h")+" : "+M(P2([p,m],"h"))+". Quand "+M("h \\to 0")+", il tend vers "+M("f'("+a+") = "+m)+".",
+{ctx:"quotient-h-expr",guide:[GR("Coefficient de "+M("h")+" dans "+M("f("+a+" + h) - f("+a+")")+" ?",m,M(m)+"."),GR("Coefficient de "+M("h^2")+" ?",p,M(p)+".")],
+traps:[TX(fS(m),"On demande le quotient, pas encore sa limite (h ≠ 0)."),TX(P2([p,-m],"h").replace(/[{}]/g,""),"Développe ("+a+" + h)² avec soin.")]});};
+const o=old;
+add("tauxvar",1,[o("tauxvar",1,["graphique"]),o("tauxvar",1,["polynome"]),o("tauxvar",1,["culture","balle","vidange"])]);
+add("tauxvar",2,[o("tauxvar",2,["inverse"]),o("tauxvar",2,["chute-bille","chute-skieur","chute-luge"]),o("tauxvar",2,["inconnue"]),o("tauxvar",3,["quotient-h"])]);
+add("tauxvar",3,[o("tauxvar",3,["cout"]),o("tauxvar",3,["petit-intervalle"]),o("tauxvar",3,["quotient-h"]),o("tauxvar",2,["inconnue"])]);
+T14.tauxvar=[["Taux de variation moyen d'une fonction donnée",["polynome","inverse","inconnue","petit-intervalle"]],["Lecture graphique (pente d'une sécante)",["graphique"]],["Modèles : vitesse moyenne, coût",["culture","balle","vidange","chute-bille","chute-skieur","chute-luge","cout"]],["Taux entre a et a + h",["quotient-h"]]];
+C14L.tauxvar=["Taux moyen : formule, graphique, modèle","Taux d'une fonction inverse, vitesse moyenne, inconnue, taux entre a et a + h","Coût, petit intervalle, taux entre a et a + h"];
+add("nbderive",1,[o("nbderive",1,["definition-x2"]),o("nbderive",1,["tangente-lue"]),o("nbderive",1,["eq-tangente-val","eq-tangente-*"]),o("nbderive",2,["pente-parabole"])]);
+add("nbderive",2,[o("nbderive",2,["definition-inverse"]),o("nbderive",2,["definition-x2b"]),o("nbderive",2,["pente-parabole"]),o("nbderive",2,["derivee-nulle"]),quotH]);
+add("nbderive",3,[o("nbderive",3,["definition-cube"]),o("nbderive",3,["definition-racine"]),o("nbderive",3,["vitesse-instantanee"]),quotH]);
+T14.nbderive=[["Lecture graphique du nombre dérivé",["tangente-lue","derivee-nulle","eq-tangente-*"]],["Définition : polynôme, inverse, quotient en h",["definition-x2","definition-x2b","definition-inverse","quotient-h-expr"]],["Définition : cube, racine (conjuguée)",["definition-cube","definition-racine"]],["Pente de la tangente, vitesse instantanée",["pente-parabole","vitesse-instantanee"]]];
+C14L.nbderive=["Lire f'(a), définition pour x², pente d'une tangente","Définition (inverse, trinôme), quotient en h, dérivée nulle","Définition (cube, racine), vitesse instantanée, quotient en h"];
+add("derivref",1,[o("derivref",1,["puissance"]),o("derivref",1,["multiple"]),o("derivref",1,["valeur-puissance"]),o("derivref",2,["racine"]),o("derivref",3,["trigo-sin","trigo-cos"])]);
+add("derivref",2,[o("derivref",2,["inverse-puissance"]),o("derivref",2,["racine"]),o("derivref",2,["exposant-x32","exposant-cbrt","exposant-x52"]),o("derivref",3,["coefficient"]),o("derivref",3,["trigo-valeur"])]);
+add("derivref",3,[o("derivref",3,["trigo-sin","trigo-cos"]),o("derivref",3,["trigo-valeur"]),o("derivref",3,["coefficient"]),o("derivref",2,["exposant-x32","exposant-cbrt","exposant-x52"])]);
+T14.derivref=[["Dérivée d'une puissance de x",["puissance","multiple","valeur-puissance","coefficient"]],["Exposants négatifs et fractionnaires (1/xⁿ, √x, ∛x)",["inverse-puissance","racine","exposant-x32","exposant-cbrt","exposant-x52"]],["Sinus et cosinus",["trigo-sin","trigo-cos","trigo-valeur"]]];
+C14L.derivref=["Puissances de x, √x, sin et cos","1/xⁿ, racines comme puissances, coefficient, valeur trigonométrique","Sinus et cosinus, coefficient, exposants fractionnaires"];
+add("derivregles",1,[o("derivregles",1,["degre3"]),o("derivregles",1,["degre2"]),o("derivregles",1,["valeur-poly"]),o("derivregles",3,["parametre"])]);
+add("derivregles",2,[o("derivregles",2,["puissance-inverse"]),o("derivregles",2,["simplifier-1","simplifier-2"]),o("derivregles",2,["developper"]),cbrtInv,o("derivregles",3,["vitesse-max"])]);
+add("derivregles",3,[o("derivregles",3,["pente-donnee"]),o("derivregles",3,["vitesse-max"]),o("derivregles",3,["parametre"]),cbrtInv,o("derivregles",2,["simplifier-1","simplifier-2"])]);
+T14.derivregles=[["Dériver un polynôme, une somme de puissances",["degre2","degre3","puissance-inverse","simplifier-1","simplifier-2","developper"]],["Valeur de la dérivée en un point",["valeur-poly","racine-cubique-inverse"]],["Utiliser la dérivée : paramètre, pente donnée, vitesse",["parametre","pente-donnee","vitesse-max"]]];
+C14L.derivregles=["Dériver un polynôme, f'(a), tangente horizontale","Somme de puissances, simplifier, ∛(x²) + c/x, vitesse maximale","Pente donnée, vitesse, paramètre, ∛(x²) + c/x"];
+add("derivprodquot",1,[o("derivprodquot",1,["produit-affines"]),o("derivprodquot",1,["inverse-affine"]),o("derivprodquot",1,["produit-valeur"]),o("derivprodquot",2,["quotient-affines"])]);
+add("derivprodquot",2,[o("derivprodquot",2,["produit-racine"]),o("derivprodquot",2,["quotient-valeur"]),o("derivprodquot",2,["quotient-affines"]),quotCarre,o("derivprodquot",1,["produit-affines"])]);
+add("derivprodquot",3,[o("derivprodquot",3,["quotient-degre2"]),o("derivprodquot",3,["medicament-t","medicament-C"]),o("derivprodquot",3,["tangentes-horizontales"]),quotCarre,o("derivprodquot",2,["produit-racine"])]);
+T14.derivprodquot=[["Règle du produit",["produit-affines"]],["Règle du quotient (simplifier)",["inverse-affine","quotient-affines","quotient-degre2","quotient-carre"]],["Valeur de la dérivée d'un produit ou d'un quotient",["produit-valeur","quotient-valeur","produit-racine"]],["Utiliser produit et quotient (tangente horizontale, maximum)",["tangentes-horizontales","medicament-t","medicament-C"]]];
+C14L.derivprodquot=["Produit, inverse, quotient de fonctions affines","Produit avec racine, quotient, quotient au carré simplifié","Quotient de degré 2, tangentes horizontales, médicament, quotient au carré"];
+add("derivcomp",1,[o("derivcomp",1,["racine-affine"]),o("derivcomp",1,["trigo-sin","trigo-cos"]),o("derivcomp",1,["puissance-affine"]),o("derivcomp",2,["puissance-carre"])]);
+add("derivcomp",2,[o("derivcomp",2,["racine-carre"]),o("derivcomp",2,["puissance-carre"]),o("derivcomp",2,["inverse-puissance"]),sinCarre,o("derivcomp",3,["produit-composee"])]);
+add("derivcomp",3,[o("derivcomp",3,["racine-expression"]),o("derivcomp",3,["produit-composee"]),o("derivcomp",3,["grande-roue","maree"]),prodPuiss,sinCarre]);
+T14.derivcomp=[["Puissance ou racine d'une fonction affine",["puissance-affine","racine-affine"]],["Composée trigonométrique (sin(ax), sin²(ax))",["trigo-sin","trigo-cos","sin-carre"]],["Composée d'un polynôme (carré, inverse, racine)",["puissance-carre","inverse-puissance","racine-carre","racine-expression"]],["Produit et composée ; modèles périodiques",["produit-composee","produit-puissance","grande-roue","maree"]],["Fonctions réciproques arcsin, arccos, arctan (MA2)",["arc-reference","arctan-compose","arcsin-compose","arccos-compose","arctan-produit"]]];
+C14L.derivcomp=["Puissance et racine d'une affine, sin(ax), cos(ax)","Composée d'un polynôme, sin²(ax), produit et composée","Racine d'un polynôme, (x² + p)(qx² + r)ⁿ, modèles périodiques"];
 
+const dc=(v)=>String(r6(v)).replace(".","{,}");
+const approxAff=()=>{if(R.rand()<0.5){const x0=ri(1,6),y0=nz(-9,9),m=nz(-6,6),h=pk([0.1,0.2,-0.1,-0.2,0.05,0.3]),v=r6(y0+m*h);
+return QN("On sait que "+M("f("+x0+") = "+y0)+" et "+M("f'("+x0+") = "+m)+". Avec l'approximation affine (la tangente en "+M(x0)+"), donne une valeur approchée de "+M("f("+dc(x0+h)+")")+".",v,
+M("f("+x0+" + h) \\approx f("+x0+") + f'("+x0+") \\cdot h")+" avec "+M("h = "+dc(h))+" : "+M(y0+" + "+par(m)+" \\cdot "+(h<0?"("+dc(h)+")":dc(h))+" = "+dc(v))+".",
+{ctx:"approx-donnees",guide:[GR(M("h")+" (écart à "+M(x0)+") ?",h,M(dc(h))+"."),GR("Valeur approchée ?",v,M(dc(v))+".")],traps:[TR(y0+m,"On multiplie la pente par l'écart h = "+dc(h)+", pas par 1."),TR(r6(m*h),"On part de f("+x0+") = "+y0+"."),TR(r6(y0-m*h),"Signe : f("+x0+") + f'("+x0+") · h.")]});}
+const n=pk([3,4,5,6,8,10]),h=pk([0.01,0.02,0.03,-0.01,-0.02]),v=r6(1+n*h),x=r6(1+h);
+return QN("Avec l'approximation affine de "+M("f(x) = x^{"+n+"}")+" en "+M("x = 1")+" (la tangente), donne une valeur approchée de "+M(dc(x)+"^{"+n+"}")+".",v,
+M("f(1) = 1")+" et "+M("f'(x) = "+n+"x^{"+(n-1)+"}")+", "+M("f'(1) = "+n)+" : "+M(dc(x)+"^{"+n+"} \\approx 1 + "+n+" \\cdot "+(h<0?"("+dc(h)+")":dc(h))+" = "+dc(v))+" (la calculatrice donne "+M(dc(Math.round(x**n*1e4)/ 1e4))+").",
+{ctx:"approx-puissance",guide:[GR(M("f'(1)")+" ?",n,M(n)+"."),GR("Valeur approchée ?",v,M(dc(v))+".")],traps:[TR(r6(n*x),"C'est n · x : l'approximation est f(1) + f'(1) · h avec h = "+dc(h)+"."),TR(x,"f'(1) = "+n+" : l'écart h est multiplié par "+n+"."),TR(r6(1+(n-1)*h),"La pente en 1 est n = "+n+".")]});};
+add("tangente",1,[o("tangente",1,["ordonnee-origine"]),o("tangente",1,["parabole"]),o("tangente",1,["donnees"]),o("tangente",2,["approx-racine"])]);
+add("tangente",2,[o("tangente",2,["hyperbole"]),o("tangente",2,["cubique"]),o("tangente",2,["approx-racine"]),o("tangente",3,["point-pente"]),approxAff]);
+add("tangente",3,[o("tangente",3,["point-pente"]),o("tangente",3,["tangentes-origine"]),o("tangente",3,["newton"]),o("tangente",2,["cubique"])]);
+T14.tangente=[["Équation de la tangente",["parabole","donnees","cubique","hyperbole"]],["Utiliser la tangente (ordonnée à l'origine, point de pente donnée)",["ordonnee-origine","point-pente"]],["Approximation affine, méthode de Newton",["approx-racine","approx-donnees","approx-puissance","newton"]],["Tangentes issues d'un point",["tangentes-origine"]]];
+C14L.tangente=["Équation d'une tangente, ordonnée à l'origine, approximation","Tangente (cubique, hyperbole), approximation, point de pente donnée","Point de pente donnée, tangentes par l'origine, Newton"];
+add("variations",1,[o("variations",1,["cubique-symetrique"]),o("variations",1,["racine-double"]),o("variations",2,["decroissance"]),o("variations",2,["somme-inverse-abs","somme-inverse-val"])]);
+add("variations",2,[o("variations",2,["cubique-max"]),o("variations",2,["decroissance"]),o("variations",2,["somme-inverse-abs","somme-inverse-val"]),o("variations",3,["parametre-extremum"])]);
+add("variations",3,[o("variations",3,["rationnelle-min"]),o("variations",3,["parametre-extremum"]),o("variations",3,["degre4"]),o("variations",2,["cubique-max"])]);
+T14.variations=[["Extrema par le signe de f'",["cubique-symetrique","racine-double","parametre-extremum"]],["Variations et valeur d'un extremum (degré 3)",["cubique-max","decroissance"]],["Fonctions avec 1/x, rationnelles, degré 4",["somme-inverse-abs","somme-inverse-val","rationnelle-min","degre4"]]];
+C14L.variations=["Extrema avec le signe de f', décroissance, x + k/x","Maximum d'une cubique, décroissance, x + k/x, paramètre","Minimum d'une rationnelle, paramètre, degré 4, maximum"];
+add("optimderiv",1,[o("optimderiv",1,["produit-y","produit-P"]),o("optimderiv",1,["cout-moyen-q","cout-moyen-CM"]),o("optimderiv",1,["boite-surface-V","boite-surface-x"]),o("optimderiv",2,["rectangle-parabole-A","rectangle-parabole-x"])]);
+add("optimderiv",2,[o("optimderiv",2,["boite-V","boite-x"]),o("optimderiv",2,["rectangle-parabole-A","rectangle-parabole-x"]),o("optimderiv",2,["usine-B","usine-q"])]);
+add("optimderiv",3,[o("optimderiv",3,["boite-ouverte-x","boite-ouverte-S"]),o("optimderiv",3,["camion"]),o("optimderiv",3,["conserve-h","conserve-r"]),o("optimderiv",2,["rectangle-parabole-A","rectangle-parabole-x"])]);
+T14.optimderiv=[["Nombres, coûts, bénéfice (une variable)",["produit-y","produit-P","cout-moyen-q","cout-moyen-CM","usine-B","usine-q","camion"]],["Boîtes et conserves (volume, surface)",["boite-surface-V","boite-surface-x","boite-V","boite-x","boite-ouverte-x","boite-ouverte-S","conserve-h","conserve-r"]],["Géométrie : rectangle sous une parabole",["rectangle-parabole-A","rectangle-parabole-x"]]];
+C14L.optimderiv=["Produit, coût moyen, boîte de surface donnée, rectangle sous une parabole","Boîte découpée, rectangle sous une parabole, bénéfice","Boîte ouverte, camion, conserve, rectangle sous une parabole"];
+add("derivseconde",1,[o("derivseconde",1,["lecture-seconde"]),o("derivseconde",1,["valeur-seconde"]),o("derivseconde",1,["inflexion-cubique"]),o("derivseconde",2,["concave-cubique","convexe-cubique"])]);
+add("derivseconde",2,[o("derivseconde",2,["concave-cubique","convexe-cubique"]),o("derivseconde",2,["point-inflexion"]),o("derivseconde",2,["inflexion-quartique"]),o("derivseconde",1,["valeur-seconde"])]);
+add("derivseconde",3,[o("derivseconde",3,["inflexion-cloche"]),o("derivseconde",3,["tangente-inflexion"]),o("derivseconde",3,["parametre-inflexion"]),o("derivseconde",2,["inflexion-quartique"]),o("derivseconde",2,["concave-cubique","convexe-cubique"])]);
+T14.derivseconde=[["Calculer ou lire f''",["lecture-seconde","valeur-seconde"]],["Point d'inflexion d'un polynôme",["inflexion-cubique","point-inflexion","inflexion-quartique"]],["Concavité (signe de f'')",["concave-cubique","convexe-cubique"]],["Inflexion : paramètre, tangente, fonction rationnelle",["inflexion-cloche","tangente-inflexion","parametre-inflexion"]]];
+C14L.derivseconde=["Lire ou calculer f'', inflexion d'une cubique, concavité","Concavité, point d'inflexion, degré 4, f''(a)","Inflexions d'une rationnelle, tangente d'inflexion, paramètre"];
+add("etudefct",1,[o("etudefct",1,["domaine"]),o("etudefct",1,["maximum-cubique"]),o("etudefct",1,["zeros-cubique"]),o("etudefct",2,["x-plus-inverse"])]);
+add("etudefct",2,[o("etudefct",2,["bicarree"]),o("etudefct",2,["rationnelle-bosse"]),o("etudefct",2,["x-plus-inverse"]),o("etudefct",1,["maximum-cubique"])]);
+add("etudefct",3,[o("etudefct",3,["rationnelle-oblique-max","rationnelle-oblique-min"]),o("etudefct",3,["nombre-solutions"]),o("etudefct",3,["quartique-palier"]),o("etudefct",2,["rationnelle-bosse"]),o("etudefct",2,["bicarree"])]);
+T14.etudefct=[["Zéros et domaine",["zeros-cubique","domaine","bicarree"]],["Extremums d'un polynôme",["maximum-cubique","quartique-palier"]],["Extremums d'une fonction rationnelle",["rationnelle-bosse","x-plus-inverse","rationnelle-oblique-max","rationnelle-oblique-min"]],["Nombre de solutions de f(x) = m",["nombre-solutions"]]];
+C14L.etudefct=["Domaine, zéros, maximum d'une cubique, x + k/x","Bicarrée, maximum d'une rationnelle, x + k/x, cubique","Extremum d'une rationnelle, nombre de solutions, palier"];
 
-
-const sinPuiss=()=>{const n=pk([2,3,4]),up=pk(["2","6"]),a=(n+1)*pk([1,2,3]),s=up==="2"?1:0.5,v=(a/(n+1))*s**(n+1);
-const ub=up==="2"?"\\frac{\\pi}{2}":"\\frac{\\pi}{6}";
-return QN("Calcule "+M("\\int_0^{"+ub+"} "+a+"\\cos(x)\\sin^{"+n+"}(x)\\,dx")+".",v,
-M(a+"\\cos(x)\\sin^{"+n+"}(x)")+" est de la forme "+M("c \\cdot u' u^{"+n+"}")+" avec "+M("u = \\sin x")+" : une primitive est "+M(fT(a/(n+1))+"\\sin^{"+(n+1)+"}(x)")+". "+M("\\sin\\left("+ub+"\\right) = "+fT(s))+" et "+M("\\sin 0 = 0")+" : l'intégrale vaut "+M(fT(a/(n+1))+" \\cdot "+(s===1?"1":"\\left(\\frac{1}{2}\\right)^{"+(n+1)+"}")+" = "+fT(v))+".",
-{ctx:"u-prime-u-n",guide:[GX("Une primitive de "+M(a+"\\cos(x)\\sin^{"+n+"}(x)")+" ?",fS(a/(n+1))+"*sin(x)^"+(n+1),M(fT(a/(n+1))+"\\sin^{"+(n+1)+"}(x)")+"."),GR("Valeur de "+M("\\sin\\left("+ub+"\\right)")+" ?",s,M(fT(s))+"."),GR("Intégrale ?",v,M(fT(v))+".")],
-traps:[TR(a*s**(n+1),"On divise par le nouvel exposant "+(n+1)+"."),TR((a/ n)*s**n,"L'exposant augmente : \\(\\sin^{"+n+"}\\) devient \\(\\sin^{"+(n+1)+"}\\)."),TR(-v,"La dérivée de sin est cos : pas de signe −.")]});};
-
-const nombreC=()=>{for(let t=0;t<60;t++){const a=pk([3,6,-3]),b=nz(-6,6),c=ri(-4,6),L=pk([2,3]);
-const I=(a*L**3)/ 3+(b*L*L)/ 2+c*L,m=I/ L,D=b*b-4*a*(c-m);if(D<=0)continue;const s=Math.sqrt(D),r1=(-b-s)/(2*a),r2=(-b+s)/(2*a);
-const ins=[r1,r2].filter((r)=>r>0.05&&r<L-0.05);if(ins.length!==1||Number.isInteger(r6(ins[0]*10)))continue;const cc=ins[0],other=cc===r1?r2:r1;
-return QR("Théorème de la moyenne : trouve le nombre "+M("c")+" de "+M("[0 \\,;\\, "+L+"]")+" tel que "+M("g(c)")+" soit la valeur moyenne de "+M("g(x) = "+P2([a,b,c]))+" sur "+M("[0 \\,;\\, "+L+"]")+" (arrondi au centième).",cc,0.01,
-"Valeur moyenne : "+M("m = \\frac{1}{"+L+"}\\int_0^{"+L+"} g(x)\\,dx = \\frac{"+fT(I)+"}{"+L+"} = "+fT(m))+". On résout "+M("g(c) = "+fT(m))+" : "+M(P2([a,b,c-m],"c")+" = 0")+", d'où "+M("c \\approx "+nb2(+r1.toFixed(2)))+" ou "+M("c \\approx "+nb2(+r2.toFixed(2)))+". Seul "+M("c \\approx "+nb2(+cc.toFixed(2)))+" est dans "+M("[0 \\,;\\, "+L+"]")+".",
-{ctx:"nombre-c",guide:[GR(M("\\int_0^{"+L+"} g(x)\\,dx")+" ?",I,M(fT(I))+"."),GR("Valeur moyenne "+M("m")+" ?",m,M(fT(m))+"."),GR(M("c")+" dans "+M("[0 \\,;\\, "+L+"]")+" (au centième) ?",cc,M(nb2(+cc.toFixed(2)))+".",0.01)],
-traps:[TR(m,"C'est la valeur moyenne m ; on cherche l'abscisse c où g(c) = m."),TR(other,"Cette solution n'est pas dans [0 ; "+L+"]."),TR(L/ 2,"c n'est pas forcément le milieu de l'intervalle.")]});}return null;};
-add("integrale",1,[old("integrale",2,["moyenne"]),old("integrale",1,["aire-trapeze","constante"]),old("integrale",1,["polynome"]),old("integrale",1,["chasles","bornes-inversees"]),old("integrale",1,["linearite"]),old("integrale",2,["sinus"])]);
-add("integrale",2,[old("integrale",2,["racine","inverse-carre"]),old("integrale",2,["cosinus-constante","cosinus-2x"]),old("integrale",2,["moyenne","moyenne-temperature"]),sinPuiss,old("integrale",3,["freinage"])]);
-add("integrale",3,[old("integrale",3,["affine-puissance"]),sinPuiss,nombreC,old("integrale",3,["debit"]),old("integrale",3,["borne-quadratique","borne-cube"])]);
-T15.integrale=[["Intégrale et aire ; propriétés (Chasles, linéarité)",["aire-trapeze","constante","chasles","bornes-inversees","linearite"]],["Calculer une intégrale avec une primitive",["polynome","racine","inverse-carre","cosinus-constante","sinus","cosinus-2x","affine-puissance","u-prime-u-n"]],
-["Valeur moyenne ; théorème de la moyenne",["moyenne","moyenne-temperature","nombre-c"]],["Problèmes (vitesse, débit, borne inconnue)",["freinage","debit","borne-quadratique","borne-cube"]],["Fonction définie par une intégrale (MA2)",["fint-derivee","fint-valeur","fint-composee","fint-extremum"]]];
-C15L.integrale=["Aire, Chasles, linéarité, polynômes, sinus, valeur moyenne","Racines, cos, valeur moyenne, cos · sinⁿ, freinage","Composée affine, cos · sinⁿ, nombre c de la moyenne, débit, borne"];
-
-
-
-const troisCourbes=()=>{const m=pk([2,3]),k=pk([1,4,9]),r=Math.sqrt(k),v=k*Math.log(m),gT="\\frac{x}{"+m*m+"}",hT=k===1?"\\frac{1}{x}":"\\frac{"+k+"}{x}";
-return QN("Dans le premier quadrant, on considère le domaine délimité par les courbes de "+M("f(x) = x")+", "+M("g(x) = "+gT)+" et "+M("h(x) = "+hT)+" ("+M("x > 0")+"). Calcule son aire (valeur exacte).",v,
-"Intersections : "+M("f = h")+" en "+M("x = "+r)+" ; "+M("g = h")+" en "+M("x = "+m*r)+". Aire "+M("= \\int_0^{"+r+"} \\left(x - "+gT+"\\right) dx + \\int_{"+r+"}^{"+m*r+"} \\left("+hT+" - "+gT+"\\right) dx = "+fT((k*(1-1/(m*m)))/ 2)+" + \\left("+(k===1?"":k)+"\\ln("+m+") - "+fT((k*(1-1/(m*m)))/ 2)+"\\right) = "+(k===1?"":k)+"\\ln("+m+")")+".",
-{ctx:"trois-courbes",canon:(k===1?"":k)+"ln("+m+")",guide:[GR("Abscisse de l'intersection de "+M("f")+" et "+M("h")+" ?",r,M(r)+"."),GR("Abscisse de l'intersection de "+M("g")+" et "+M("h")+" ?",m*r,M(m*r)+"."),GR("Aire sur "+M("[0 \\,;\\, "+r+"]")+" (entre "+M("f")+" et "+M("g")+") ?",(k*(1-1/(m*m)))/ 2,M(fT((k*(1-1/(m*m)))/ 2))+"."),GR("Aire totale ?",v,M((k===1?"":k)+"\\ln("+m+")")+".")],
-traps:[TR((k*(1-1/(m*m)))/ 2,"Ce n'est que la première partie : au-delà de x = "+r+", la courbe du haut est h."),TR(2*v,"La primitive de "+k+"/x est "+k+"ln(x) : ln("+m*r+") − ln("+r+") = ln("+m+")."),TR(k*Math.log(m*r),"Soustrais la valeur de la primitive à la borne "+r+".")]});};
-add("aireint",1,[old("aireint",1,["sous-courbe"]),old("aireint",1,["parabole-axe"]),old("aireint",1,["droite-parabole"]),old("aireint",2,["changement-signe"])]);
-add("aireint",2,[old("aireint",2,["changement-signe"]),old("aireint",2,["cubique-impaire"]),old("aireint",2,["deux-paraboles"]),old("aireint",2,["parabole-droite"]),old("aireint",3,["parametre-borne"])]);
-add("aireint",3,[old("aireint",3,["racine-droite"]),old("aireint",3,["corde"]),troisCourbes,old("aireint",3,["parametre-droite"]),old("aireint",2,["cubique-impaire"])]);
-T15.aireint=[["Aire sous une courbe positive",["sous-courbe","parabole-axe"]],["Fonction qui change de signe",["changement-signe","cubique-impaire"]],
-["Aire entre deux ou trois courbes",["droite-parabole","deux-paraboles","parabole-droite","racine-droite","corde","trois-courbes"]],["Aire avec un paramètre",["parametre-borne","parametre-droite"]]];
-C15L.aireint=["Aire sous une courbe, entre une droite et une parabole, changement de signe","Changement de signe, cubique, deux courbes, paramètre","Racine et droite, corde, trois courbes (x, x/4, 4/x), paramètre"];
-
-
-const anneauRacine=()=>{const a=pk([2,3,4,6]),c=(a**3)/ 6;
-return QN("Le domaine compris entre les courbes "+M("y = \\sqrt{"+a+"x}")+" et "+M("y = x")+" (pour "+M("0 \\leq x \\leq "+a)+") tourne autour de l'axe des abscisses. Calcule le volume du solide obtenu (valeur exacte).",c*Math.PI,
-"Sur "+M("[0 \\,;\\, "+a+"]")+", "+M("\\sqrt{"+a+"x} \\geq x")+" (elles se coupent en 0 et en "+M(a)+"). Volume "+M("= \\pi\\int_0^{"+a+"} \\left("+a+"x - x^2\\right) dx = \\pi\\left("+fT((a**3)/ 2)+" - "+fT((a**3)/ 3)+"\\right) = "+piT(c))+".",
-{ctx:"anneau-racine",canon:piS(c),guide:[GR("Abscisse du second point d'intersection ?",a,M(a)+"."),GR(M("\\int_0^{"+a+"} "+a+"x\\,dx")+" ?",(a**3)/ 2,M(fT((a**3)/ 2))+"."),GR(M("\\int_0^{"+a+"} x^2\\,dx")+" ?",(a**3)/ 3,M(fT((a**3)/ 3))+"."),GR("Volume ?",c*Math.PI,M(piT(c))+".")],
-traps:[TR((Math.PI*a**3)/ 30,"On soustrait les CARRÉS (f² − g²), pas le carré de la différence (f − g)²."),TR((Math.PI*a**3)/ 2,"Il faut retirer le volume engendré par y = x (le trou)."),TR(c,"N'oublie pas le facteur π.")]});};
-
-const oeuf=()=>{const[cn,cd]=pk([[1,4],[1,2],[1,3]]),L=pk([3,4,6]),c2=(cn*cn)/(cd*cd),v=(c2*L**4)/ 12;if(TRX.den(r6(v))>40)return null;
-const cT="\\frac{"+cn+"}{"+cd+"}";
-return QN("En tournant autour de l'axe des abscisses, le graphe de "+M("f(x) = "+cT+"\\sqrt{x^2("+L+" - x)}")+" entre "+M("x = 0")+" et "+M("x = "+L)+" engendre un solide en forme d'œuf. Calcule son volume (valeur exacte).",v*Math.PI,
-M("f(x)^2 = "+fT(c2)+"\\left("+L+"x^2 - x^3\\right)")+". Volume "+M("= \\pi \\cdot "+fT(c2)+"\\int_0^{"+L+"} \\left("+L+"x^2 - x^3\\right) dx = \\pi \\cdot "+fT(c2)+"\\left("+fT(L**4/ 3)+" - "+fT(L**4/ 4)+"\\right) = "+piT(v))+".",
-{ctx:"oeuf",canon:piS(v),guide:[GX("Développe "+M("f(x)^2")+".","("+fS(c2*L)+")*x^2 - ("+fS(c2)+")*x^3",M(fT(c2*L)+"x^2 - "+fT(c2)+"x^3")+"."),GR(M("\\int_0^{"+L+"} \\left("+L+"x^2 - x^3\\right) dx")+" ?",L**4/ 12,M(fT(L**4/ 12))+"."),GR("Volume ?",v*Math.PI,M(piT(v))+".")],
-traps:[TR((Math.PI*L**4)/ 12,"f(x)² contient aussi le facteur ("+cn+"/"+cd+")² = "+fS(c2)+"."),TR(v,"N'oublie pas le facteur π."),TR((Math.PI*cn*L**4)/(12*cd),"On élève f au carré : le coefficient devient ("+cn+"/"+cd+")².")]});};
-add("volrev",1,[old("volrev",1,["cylindre"]),old("volrev",1,["cone"]),old("volrev",1,["paraboloide"]),old("volrev",2,["corolle"]),old("volrev",3,["parametre-cone"])]);
-add("volrev",2,[old("volrev",1,["tronc-cone"]),old("volrev",2,["boule","demi-boule"]),old("volrev",2,["trompette"]),anneauRacine,old("volrev",3,["parametre-borne"])]);
-add("volrev",3,[old("volrev",3,["anneau"]),old("volrev",3,["vase"]),oeuf,old("volrev",3,["parametre-borne"]),anneauRacine]);
-T15.volrev=[["Cône, cylindre, tronc de cône",["cylindre","cone","tronc-cone"]],["Volume par l'intégrale π∫f(x)² dx",["paraboloide","corolle","boule","demi-boule","trompette","vase","oeuf"]],
-["Domaine entre deux courbes (solide creux)",["anneau","anneau-racine"]],["Volume avec un paramètre",["parametre-borne","parametre-cone"]]];
-C15L.volrev=["Cylindre, cône, paraboloïde, corolle, paramètre","Tronc de cône, boule, trompette, solide creux, paramètre","Solide creux, vase, œuf (√(x²(L − x))), paramètre"];
-
-
-
-const affineSin=()=>{const a=pk([2,3,4]),b=pk([1,2,3,-1]),up=pk(["pi","pi2"]),v=up==="pi"?a*Math.PI+2*b:a+b,ub=up==="pi"?"\\pi":"\\frac{\\pi}{2}";
-const canon=up==="pi"?a+"π"+(b<0?" - ":" + ")+Math.abs(2*b):String(a+b);
-return QN("Calcule "+M("\\int_0^{"+ub+"} ("+lin(a,b)+")\\sin(x)\\,dx")+" en intégrant par parties (valeur exacte).",v,
-M("u = "+lin(a,b))+", "+M("v' = \\sin x")+" : "+M("u' = "+a)+", "+M("v = -\\cos x")+". "+M("\\int = \\left[-("+lin(a,b)+")\\cos x\\right]_0^{"+ub+"} + "+a+"\\int_0^{"+ub+"} \\cos x\\,dx")+(up==="pi"?" "+M("= ("+a+"\\pi"+sg(b)+") + "+fT(b)+" + 0"):" "+M("= (0 + "+fT(b)+") + "+a+" \\cdot 1"))+" "+M("= "+(up==="pi"?a+"\\pi"+sg(2*b):fT(a+b)))+".",
-{ctx:"affine-sin",canon,guide:[GX("Avec "+M("v' = \\sin x")+", que vaut "+M("v")+" ?","-cos(x)",M("-\\cos x")+"."),GR("Crochet "+M("\\left[-("+lin(a,b)+")\\cos x\\right]_0^{"+ub+"}")+" ?",up==="pi"?a*Math.PI+2*b:b,up==="pi"?M(a+"\\pi"+sg(2*b))+".":M(fT(b))+"."),GR("Intégrale ?",v,M(up==="pi"?a+"\\pi"+sg(2*b):fT(a+b))+".")],
-traps:[TR(up==="pi"?a*Math.PI:a,"N'oublie pas la contribution du terme constant "+b+" dans le crochet."),TR(up==="pi"?-(a*Math.PI+2*b):-(a+b),"Une primitive de sin x est −cos x : attention aux signes."),TR(up==="pi"?a*Math.PI+b:b,"Il reste à ajouter "+a+"∫cos x dx.")]});};
-add("intparties",1,[old("intparties",1,["primitive-x-exp"]),old("intparties",1,["x-exp"]),old("intparties",1,["ln-seul"]),old("intparties",2,["x-cos"])]);
-add("intparties",2,[old("intparties",2,["x-sin"]),old("intparties",2,["x-exp-neg"]),old("intparties",2,["affine-exp"]),affineSin,old("intparties",3,["xn-ln"])]);
-add("intparties",3,[old("intparties",3,["x2-exp"]),old("intparties",3,["exp-cos","exp-sin"]),old("intparties",3,["xn-ln"]),affineSin]);
-T15.intparties=[["Polynôme × exponentielle",["primitive-x-exp","x-exp","x-exp-neg","affine-exp"]],["Polynôme × sinus ou cosinus",["x-sin","x-cos","affine-sin"]],["Logarithme par parties (ln x, xⁿ ln x)",["ln-seul","xn-ln"]],
-["Deux intégrations ; intégrale qui revient",["x2-exp","exp-cos","exp-sin"]]];
-C15L.intparties=["x·eˣ, ln x, x·cos x","x·sin x, x·e^(−x), (ax + b)eˣ, (ax + b)sin x, xⁿ ln x","x²eˣ, eˣcos x, eˣsin x, xⁿ ln x, (ax + b)sin x"];
-
-
-
-const lnSurAffine=()=>{const a=pk([2,3,4]),n=pk([1,2,3]),v=(n*n)/(2*a);if(n===1&&a===2)return null;
-return QN("Calcule "+M("\\int_0^{\\frac{e^{"+n+"} - 1}{"+a+"}} \\frac{\\ln("+a+"x + 1)}{"+a+"x + 1}\\,dx")+" avec la substitution "+M("u = \\ln("+a+"x + 1)")+".",v,
-M("u = \\ln("+a+"x + 1)")+", "+M("du = \\frac{"+a+"}{"+a+"x + 1}\\,dx")+" : l'intégrale devient "+M("\\frac{1}{"+a+"}\\int_0^{"+n+"} u\\,du = \\frac{1}{"+a+"} \\cdot \\frac{"+n*n+"}{2} = "+fT(v))+" (bornes : "+M("x = 0 \\Rightarrow u = 0")+", "+M("x = \\frac{e^{"+n+"} - 1}{"+a+"} \\Rightarrow u = "+n)+").",
-{ctx:"ln-sur-affine",guide:[GR("Nouvelle borne supérieure (valeur de "+M("u")+") ?",n,M(n)+"."),GR("Facteur devant "+M("\\int u\\,du")+" ?",1/ a,M("\\frac{1}{"+a+"}")+" (car "+M("dx = \\frac{"+a+"x + 1}{"+a+"}\\,du")+")."),GR("Intégrale ?",v,M(fT(v))+".")],
-traps:[TR((n*n)/ 2,"Comme du = "+a+"/("+a+"x + 1) dx, il reste un facteur 1/"+a+"."),TR(n/ a,"∫u du = u²/2."),TR(((Math.exp(n)-1)/ a)**2/ 2/ a,"Change aussi les bornes : u va de 0 à "+n+".")]});};
-
-const r3=(c)=>{const d=TRX.den(r6(c)),n=Math.round(c*d);return(n===1?"":n)+"√3"+(d===1?"":"/"+d);};
-const sinT=()=>{const r=pk([1,2,3,4]),w=pk(["moitie","entier","racine2"]),r2=r*r;
-const[ubT,tT,val,can]=w==="entier"?[String(r),"\\frac{\\pi}{2}",(r2*Math.PI)/ 4,piS(r2/ 4)]:w==="moitie"?[r===1?"\\frac{1}{2}":fT(r/ 2),"\\frac{\\pi}{6}",r2*(Math.PI/ 12+Math.sqrt(3)/ 8),piS(r2/ 12)+" + "+r3(r2/ 8)]:[r===1?"\\frac{\\sqrt{2}}{2}":r===2?"\\sqrt{2}":"\\frac{"+r+"\\sqrt{2}}{2}","\\frac{\\pi}{4}",r2*(Math.PI/ 8+0.25),piS(r2/ 8)+" + "+fS(r2/ 4)];
-return QN("Calcule "+M("\\int_0^{"+ubT+"} \\sqrt{"+r2+" - x^2}\\,dx")+" avec le changement de variable "+M("x = "+(r===1?"":r)+"\\sin t")+" (valeur exacte).",val,
-M("dx = "+(r===1?"":r)+"\\cos t\\,dt")+", "+M("\\sqrt{"+r2+" - x^2} = "+(r===1?"":r)+"\\cos t")+" ; "+M("t")+" va de 0 à "+M(tT)+". L'intégrale devient "+M((r2===1?"":r2)+"\\int_0^{"+tT+"} \\cos^2 t\\,dt = \\frac{"+r2+"}{2}\\left[t + \\frac{\\sin 2t}{2}\\right]_0^{"+tT+"}")+", soit "+M(can.replace(/π/g,"\\pi").replace(/√3/g,"\\sqrt{3}"))+".",
-{ctx:"sin-t",canon:can,guide:[GR("Nouvelle borne supérieure "+M("t")+" (en radians) ?",w==="entier"?Math.PI/ 2:w==="moitie"?Math.PI/ 6:Math.PI/ 4,M(tT)+"."),GR("Après substitution, l'intégrale s'écrit "+M("c\\int \\cos^2 t\\,dt")+". Que vaut "+M("c")+" ?",r2,M(r2)+"."),GR("Intégrale ?",val,M(can.replace(/π/g,"\\pi").replace(/√3/g,"\\sqrt{3}"))+".")],
-traps:[TR(w==="entier"?r2*Math.PI/ 2:w==="moitie"?r2*Math.PI/ 6:r2*Math.PI/ 4,"cos²t vaut (1 + cos 2t)/2 : il faut diviser par 2 et garder le terme en sin 2t."),TR(val/ r,"Comme dx = "+r+" cos t dt, le facteur est "+r2+", pas "+r+"."),TR(w==="entier"?r:w==="moitie"?r/ 2:r*Math.SQRT2/ 2,"Change aussi les bornes (en t), puis intègre cos²t.")]});};
-add("intsubst",1,[old("intsubst",1,["affine-puissance"]),old("intsubst",1,["racine-affine"]),old("intsubst",1,["u-prime-puissance"]),old("intsubst",2,["trigo"])]);
-add("intsubst",2,[old("intsubst",2,["x-sur-quadratique"]),old("intsubst",2,["un-sur-xlnx"]),old("intsubst",2,["trigo"]),lnSurAffine,old("intsubst",1,["racine-affine"])]);
-add("intsubst",3,[old("intsubst",3,["x-sur-racine","x-racine"]),old("intsubst",3,["exp-sur-exp"]),sinT,lnSurAffine]);
-T15.intsubst=[["Substitution affine u = ax + b",["affine-puissance","racine-affine"]],["u = g(x) avec g'(x) dx (puissances, quotients, eˣ)",["u-prime-puissance","x-sur-quadratique","x-sur-racine","x-racine","exp-sur-exp"]],
-["u = sin x, u = ln x",["trigo","un-sur-xlnx","ln-sur-affine"]],["Substitution trigonométrique x = r sin t",["sin-t"]]];
-C15L.intsubst=["u = ax + b, u = x² + c, u = sin x","x ÷ (x² + c), 1 ÷ (x ln x), ln(ax + 1) ÷ (ax + 1)","x ÷ √(x² + c), eˣ ÷ (eˣ + c), x = r sin t, ln(ax + 1) ÷ (ax + 1)"];
-
-Object.assign(C34C15,{puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT});
-__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
+Object.assign(C34C14,{sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
 })();
 

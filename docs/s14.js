@@ -347,7 +347,7 @@ lesson:["Règles et conventions d'écriture","Une expression littérale s'écrit
 "On n'écrit pas le signe de multiplication devant une lettre ou une parenthèse : \\(3 \\cdot x = 3x\\), \\(2 \\cdot (x + 1) = 2(x + 1)\\). Le coefficient (le nombre) se place devant, puis les lettres dans l'ordre alphabétique : \\(y \\cdot 4 \\cdot x = 4xy\\). Un produit de lettres égales s'écrit avec un exposant : \\(x \\cdot x \\cdot x = x^3\\). On n'écrit ni le coefficient 1 ni l'exposant 1 : \\(1x = x\\), \\(-1x = -x\\). Un exposant ne porte que sur ce qui le précède immédiatement : \\(3x^2 = 3 \\cdot x \\cdot x\\), alors que \\((3x)^2 = 9x^2\\) et \\(-x^2 = -(x^2)\\). Vocabulaire du monôme \\(-5a^2b\\) : coefficient \\(-5\\), partie littérale \\(a^2b\\), degré \\(2 + 1 = 3\\) ; deux monômes semblables ont la même partie littérale.",
 ["\\(2 \\cdot a \\cdot (-3) \\cdot b \\cdot a = -6a^2b\\) : coefficient \\(-6\\), degré 3.","Pour \\(x = -2\\) : \\(-3x^2 = -3 \\cdot 4 = -12\\), mais \\((-3x)^2 = 36\\)."],
 "\\(x \\cdot x = x^2\\) mais \\(x + x = 2x\\) : on multiplie ou on additionne, ce n'est pas la même écriture."],
-comps:["Écrire un produit sous forme conventionnelle ; coefficient, partie littérale, degré","Monômes semblables ; lire une expression (où porte l'exposant, le signe −)","Exprimer une grandeur par un monôme ; degré d'un polynôme"],
+comps:["Écrire un produit sous forme conventionnelle ; coefficient, partie littérale, degré, monômes semblables","Lire une expression (où porte l'exposant, le signe −) ; exprimer une grandeur par un monôme ; degré d'un polynôme","Calculer en plusieurs étapes : aire d'un pavé, valeur à deux lettres, problème inverse"],
 act:{retiens:{regle:"Coefficient devant, lettres ensuite dans l'ordre alphabétique ; \\(x \\cdot x = x^2\\) ; pas de 1 inutile. L'exposant ne porte que sur ce qui le précède : \\(3x^2 = 3 \\cdot x \\cdot x\\).",exemple:["\\(2 \\cdot a \\cdot (-3) \\cdot b \\cdot a = -6a^2b\\).","Degré de \\(-6a^2b\\) : \\(2 + 1 = 3\\)."],piege:"\\(x + x = 2x\\), mais \\(x \\cdot x = x^2\\)."},
 predict:{q:"\\(2x \\cdot 3x\\) s'écrit…",choices:["\\(6x^2\\)","\\(6x\\)","\\(5x^2\\)"],good:0,why:"On multiplie les coefficients (2 · 3 = 6) et les lettres (x · x = x²)."},
 defis:["Écris \\(4 \\cdot y \\cdot (-2) \\cdot y \\cdot y\\) sous la forme \\(k y^3\\) : tape \\(k\\).","Tape le degré du monôme \\(5a^2 \\cdot b \\cdot a\\)."],
@@ -358,7 +358,7 @@ lesson:["Interpréter une expression littérale","Une expression littérale raco
 "Chaque lettre représente une grandeur (une longueur, un prix, un âge, un nombre entier). Pour interpréter une expression, on lit chaque morceau dans la situation : dans un rectangle de longueur \\(L\\) et de largeur \\(l\\), \\(2L + 2l\\) additionne deux longueurs et deux largeurs (le périmètre), \\(L \\cdot l\\) est l'aire. Dans une formule comme \\(P = 2{,}5k + 6\\), le coefficient \\(2{,}5\\) dit de combien \\(P\\) augmente quand \\(k\\) augmente de 1, et \\(6\\) est la part fixe. Pour choisir la bonne expression, on vérifie avec des valeurs simples, et on fait attention aux parenthèses : « le double de \\(n + 1\\) » s'écrit \\(2(n + 1)\\).",
 ["Avec \\(n\\) entier : \\(2n + 1\\) est un nombre impair ; \\(n(n + 1)\\) est le produit de deux entiers consécutifs.","\\(P = 2{,}5k + 6\\) : passer de 10 à 14 km fait augmenter le prix de \\(4 \\cdot 2{,}5 = 10\\) CHF."],
 "Une partie fixe (inscription, prise en charge) n'est payée qu'une fois : elle n'est pas multipliée."],
-comps:["Dire ce que représente une expression (figure, prix, âges)","Choisir l'expression d'une situation ; sens d'un coefficient","Interpréter dans un contexte nouveau ; programmes de calcul"],
+comps:["Dire ce que représente une expression (figure, nombre entier)","Interpréter une expression (prix, âges) ; choisir l'expression d'une situation ; sens d'un coefficient","Traduire un programme ou une situation en expression ; compter les expressions justes"],
 act:{retiens:{regle:"On lit l'expression dans la situation, morceau par morceau. Un coefficient dit de combien le résultat change quand la lettre augmente de 1 ; un terme seul est une part fixe.",exemple:["Rectangle : \\(2L + 2l\\) = périmètre, \\(L \\cdot l\\) = aire.","\\(P = 2{,}5k + 6\\) : chaque km coûte 2,50 CHF, la prise en charge 6 CHF."],piege:"\\(2n + 1\\) (le nombre qui suit le double) n'est pas \\(2(n + 1)\\) (le double du nombre qui suit)."},
 predict:{q:"Un rectangle a pour longueur L et pour largeur l. Que représente \\(L \\cdot l\\) ?",choices:["son aire","son périmètre","sa diagonale"],good:0,why:"Longueur fois largeur : c'est l'aire. Le périmètre est \\(2L + 2l\\)."},
 defis:["Un taxi coûte \\(P = 2{,}5k + 6\\) CHF pour \\(k\\) km. Tape de combien le prix augmente quand on passe de 10 km à 14 km.","Avec \\(n = 7\\), tape la valeur de \\(n(n + 1)\\) (le produit de deux entiers consécutifs)."],
@@ -369,7 +369,7 @@ lesson:["Reconnaître des expressions équivalentes","Deux expressions sont équ
 "Pour montrer que deux expressions sont équivalentes, on les développe et on les réduit : si on obtient la même forme réduite, elles sont égales pour toutes les valeurs. Exemple : \\((x - 3)^2 = x^2 - 6x + 9\\) et \\((3 - x)^2 = 9 - 6x + x^2\\) : équivalentes. Pour montrer que deux expressions ne sont pas équivalentes, il suffit d'UNE valeur qui donne deux résultats différents (un contre-exemple) : pour \\(x = 1\\), \\((x + 3)^2 = 16\\) mais \\(x^2 + 9 = 10\\). Attention : un essai qui donne la même valeur ne prouve rien (pour \\(x = 0\\), \\((x + 3)^2\\) et \\(x^2 + 9\\) valent toutes deux 9).",
 ["\\(2(x + 3) - x\\), \\(x + 6\\) et \\(3x - (2x - 6)\\) sont équivalentes : toutes se réduisent à \\(x + 6\\).","\\(2x + 3\\) et \\(5x\\) : pour \\(x = 0\\), 3 et 0. Pas équivalentes."],
 "\\((x + 3)^2\\) n'est pas \\(x^2 + 9\\) : il manque le terme \\(6x\\)."],
-comps:["Reconnaître une expression équivalente ; contre-exemple numérique","Trouver l'intrus ; vrai ou faux justifié","Compter les expressions équivalentes ; trouver une forme équivalente"],
+comps:["Reconnaître une expression équivalente ; un essai réussi ne prouve rien","Contre-exemple numérique ; trouver l'intrus ; vrai ou faux justifié","Compter les expressions équivalentes ; trouver une forme équivalente"],
 act:{retiens:{regle:"Équivalentes : même forme réduite (on développe et on réduit). Pas équivalentes : un seul contre-exemple suffit. Un essai qui marche ne prouve rien.",exemple:["\\((x - 3)^2\\) et \\((3 - x)^2\\) : toutes deux \\(x^2 - 6x + 9\\).","\\((x + 3)^2\\) et \\(x^2 + 9\\) pour \\(x = 1\\) : 16 et 10."],piege:"Pour \\(x = 0\\), \\((x + 3)^2\\) et \\(x^2 + 9\\) valent 9 : ça ne prouve pas qu'elles sont équivalentes."},
 predict:{q:"Pour \\(x = 0\\), \\((x + 3)^2\\) et \\(x^2 + 9\\) valent toutes deux 9. Sont-elles équivalentes ?",choices:["non","oui","on ne peut rien dire d'autre"],good:0,why:"Pour \\(x = 1\\) : 16 et 10. Un essai qui marche ne prouve rien ; un contre-exemple suffit pour dire « non »."},
 
@@ -381,5 +381,44 @@ if(typeof ORDRE!=="undefined"&&ORDRE.CO)Object.assign(ORDRE.CO,{litecr:42.2,liti
 if(typeof ORDRE_THEME!=="undefined"&&ORDRE_THEME.CO_BY)Object.assign(ORDRE_THEME.CO_BY,{litecr:{11:"11C05"},litinterp:{11:"11C05"},litequiv:{11:"11C05"}});
 const JS=globalThis.JJ_SUB&&globalThis.JJ_SUB["CO.11C05"];
 if(JS&&JS[0]&&!JS[0].ids.includes("litecr"))JS[0].ids.splice(1,0,"litecr","litinterp","litequiv");
+
+
+
+if(typeof VARX!=="undefined"){
+const hit=(ctxs)=>(c)=>ctxs.some((x)=>(x.endsWith("*")?String(c||"").startsWith(x.slice(0,-1)):x===c));
+const old=(id,lv,ctxs)=>()=>{const h=hit(ctxs);for(let t=0;t<150;t++){let q=null;try{q=GEN[id](lv);}catch(e){q=null;}if(q&&h(q.ctx))return q;}return null;};
+const add11=(id,lv,fns)=>{const f=()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q){q.co=[11];return q;}}return GEN[id](lv);};
+f.co=[11];f.only=true;f.lv11=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).filter((g)=>!(g.only&&g.co&&g.co.includes(11))).concat([f]);};
+
+const litPave=()=>{const k1=R.int(2,5),k2=R.int(2,5),k3=R.int(2,6);if(k1===k2)return null;
+const A=2*k1*k2,B=2*(k1+k2)*k3,e=A+"*a^2+"+B+"*a*b";
+return red(QX("Un pavé droit a pour dimensions "+F(k1+"a")+", "+F(k2+"a")+" et "+F(k3+"b")+". Exprime l'aire totale de ses six faces, réduite.",e,
+"Faces : "+F(k1+"a \\cdot "+k2+"a = "+k1*k2+"a^2")+", "+F(k1+"a \\cdot "+k3+"b = "+k1*k3+"ab")+", "+F(k2+"a \\cdot "+k3+"b = "+k2*k3+"ab")+", chacune deux fois : "+F("2("+k1*k2+"a^2 + "+k1*k3+"ab + "+k2*k3+"ab) = "+A+"a^2 + "+B+"ab")+".",
+{ctx:"aire-pave",guide:[GX("Aire de la face "+F(k1+"a")+" sur "+F(k2+"a")+" (un monôme) :",k1*k2+"*a^2",F(k1*k2+"a^2")+"."),GX("Aires des faces "+F(k1+"a")+" sur "+F(k3+"b")+" et "+F(k2+"a")+" sur "+F(k3+"b")+", additionnées et réduites :",(k1+k2)*k3+"*a*b",F(k1*k3+"ab + "+k2*k3+"ab = "+(k1+k2)*k3+"ab")+"."),
+GX("Aire totale (chaque face compte deux fois), réduite :",e,F(A+"a^2 + "+B+"ab")+".")],
+traps:[TX(k1*k2+"*a^2+"+(k1+k2)*k3+"*a*b","Ce sont trois faces : chaque face a sa face opposée, de même aire."),TX(k1*k2*k3+"*a^2*b","C'est le volume ; on demande l'aire des faces.")]}));};
+const litVal2=()=>{const a=R.int(2,3),b=R.int(2,4),t1=-a*a*b,t2=-2*a*b*b,t3=-a*a*b*b,v=t1+t2+t3;
+return QN("Calcule "+F("-x^2y + 2xy^2 - (xy)^2")+" pour "+F("x = -"+a)+" et "+F("y = "+b)+".",v,
+F("-(-"+a+")^2 \\cdot "+b+" + 2 \\cdot (-"+a+") \\cdot "+b+"^2 - ((-"+a+") \\cdot "+b+")^2 = "+t1+" "+(t2<0?"- "+-t2:"+ "+t2)+" - "+-t3+" = "+v)+".",
+{ctx:"valeur-2l",guide:[GR("Premier terme "+F("-x^2y")+" : l'exposant porte seulement sur "+F("x")+". Valeur ?",t1,F("-("+a*a+") \\cdot "+b+" = "+t1)+"."),
+GR("Deuxième terme "+F("2xy^2")+" ?",t2,F("2 \\cdot (-"+a+") \\cdot "+b*b+" = "+t2)+"."),GR("Troisième terme "+F("-(xy)^2")+" ?",t3,F("-("+-a*b+")^2 = "+t3)+"."),GR("Total ?",v,F(v)+".")],
+traps:[TR(v-2*t1,F("-x^2")+" : on élève "+F("x")+" au carré, puis on prend l'opposé ; "+F("-(-"+a+")^2 = -"+a*a)+"."),TR(v-2*t3,"Le carré de "+F("xy")+" est positif ; le « − » devant le change en négatif.")]});};
+const litInv=()=>{const k=R.int(2,4),m=R.int(1,3),v=pk(["a","b","y"]),e=k**3+"*"+v+"^"+3*m,ar=k+"*"+v+(m>1?"^"+m:"");
+const vm=(c,p)=>F(c+v+(p>1?"^{"+p+"}":""));
+return red(QX("L'aire d'une face d'un cube vaut "+vm(k*k,2*m)+". Exprime le volume de ce cube par un monôme, écrit le plus simplement possible.",e,
+"La face est un carré : "+F("("+k+v+(m>1?"^{"+m+"}":"")+")^2 = "+k*k+v+"^{"+2*m+"}")+", donc l'arête mesure "+vm(k,m)+". Volume : "+F("("+k+v+(m>1?"^{"+m+"}":"")+")^3 = "+k**3+v+"^{"+3*m+"}")+".",
+{ctx:"cube-inverse",guide:[GR("Quel nombre, élevé au carré, donne "+F(k*k)+" ?",k,F(k+"^2 = "+k*k)+"."),GX("L'arête du cube (le monôme dont le carré est "+vm(k*k,2*m)+") :",ar,vm(k,m)+" : en élevant au carré, on double l'exposant."),
+GX("Le volume (arête au cube) :",e,vm(k**3,3*m)+".")],
+traps:[TX(k**3+"*"+v+"^"+(m+2),"Au cube, on multiplie l'exposant par 3 ("+F("("+v+"^{"+m+"})^3 = "+v+"^{"+3*m+"}")+"), on ne lui ajoute pas 2."),TX(3*k+"*"+v+"^"+3*m,"Le coefficient aussi est au cube : "+F(k+"^3 = "+k**3)+"."),TX(k**3*6+"*"+v+"^"+3*m,"C'est un volume, pas une aire totale.")]}));};
+add11("litecr",1,[old("litecr",1,["choix-ecriture"]),old("litecr",1,["partie-litterale"]),old("litecr",1,["ecrire-court"]),old("litecr",1,["degre"]),old("litecr",2,["semblable","semblable-oppose"])]);
+add11("litecr",2,[old("litecr",2,["erreur"]),old("litecr",2,["ecrire-long"]),old("litecr",2,["lire-*"]),old("litecr",3,["degre-poly"]),old("litecr",3,["monome-*"]),old("litecr",3,["quelle-vaut"])]);
+add11("litecr",3,[litPave,litVal2,litInv]);
+add11("litinterp",1,[old("litinterp",1,["sens-cercle","sens-cube"]),old("litinterp",1,["sens-rect"]),old("litinterp",2,["sens-entiers"])]);
+add11("litinterp",2,[old("litinterp",1,["sens-prix","sens-age"]),old("litinterp",2,["coef-*"]),old("litinterp",2,["quelle-expr-entiers","quelle-expr-taxi"]),old("litinterp",3,["sens-*"]),old("litinterp",3,["programme-inverse"])]);
+add11("litinterp",3,[old("litinterp",3,["programme"]),old("litinterp",3,["compte-justes-*"]),old("litinterp",2,["quelle-expr-cinema","quelle-expr-rectangle"])]);
+add11("litequiv",1,[old("litequiv",1,["egale-a"]),old("litequiv",1,["conclure"]),old("litequiv",1,["un-essai"])]);
+add11("litequiv",2,[old("litequiv",1,["contre-exemple"]),old("litequiv",2,["intrus"]),old("litequiv",2,["compte-carre"]),old("litequiv",2,["vrai-faux"])]);
+add11("litequiv",3,[old("litequiv",3,["vrai-faux-3"]),old("litequiv",3,["compte-carre3"]),old("litequiv",3,["meme-valeur"]),old("litequiv",3,["trouve-k-*"])]);
+}
 })();
 

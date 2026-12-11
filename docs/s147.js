@@ -1,29 +1,20 @@
 
-RAPX.ch("pow9",/^racine$/,"retrouver la base.",["Cherche le nombre qui, multiplié par lui-même (2 fois pour un carré, 3 fois pour un cube), donne le résultat.","Essaie des nombres simples, puis ajuste."],"\\(? \\cdot ? = 49\\) : \\(7 \\cdot 7 = 49\\).");
-RAPX.ch("relrep",/^(milieu|milieu-b|v27-rel-plongeurs|v27-rel-tiers)$/,"milieu et partage d'un segment.",["Distance entre les deux nombres : le plus grand moins le plus petit.","Milieu : on avance de la moitié de cette distance depuis le plus petit (ou : la somme des deux nombres divisée par 2).","Partage en 3 : on avance d'un tiers de la distance."],
-"entre \\(-4\\) et \\(6\\) : distance 10, milieu \\(-4 + 5 = 1\\).");
-RAPX.ch("fracper",/^rang-groupe$/,"le chiffre d'un rang donné.",["Repère la période et sa longueur \\(p\\) (le groupe de chiffres qui se répète).","Divise le rang cherché par \\(p\\) : le reste dit quel chiffre du groupe on obtient (reste 0 : le dernier du groupe)."],
-"\\(0{,}\\overline{142857}\\) : 6 chiffres ; rang 20 = 3 groupes et reste 2, donc le 2e chiffre du groupe : 4.");
-RAPX.ch("volpave",/^(pave-hauteur|cube-arete|recipient-hauteur)$/,"retrouver une dimension.",["Écris la formule : \\(V = a \\cdot b \\cdot c\\) (cube : \\(V = a^3\\)).","Divise le volume par le produit des dimensions connues (cube : cherche le nombre dont le cube vaut \\(V\\))."],
-"\\(V = 60\\ \\text{cm}^3\\), base \\(5 \\times 4\\) : hauteur \\(60 : 20 = 3\\) cm.");
-RAPX.ch("vol",/^(pave-dim|cyl-h)$/,"retrouver une dimension.",["Volume = aire de la base × hauteur.","Hauteur = volume divisé par l'aire de la base (cylindre : base \\(\\pi r^2\\))."],"\\(V = 300\\ \\text{cm}^3\\), base \\(50\\ \\text{cm}^2\\) : hauteur 6 cm.");
-RAPX.ch("agrand",/^(perim-moitie|perim-k|angle-k|angle|perimetre)$/,"ce qui change, ce qui ne change pas.",["Toutes les longueurs sont multipliées par \\(k\\) : le périmètre aussi.","Les angles ne changent pas : la forme est gardée."],"facteur 3 : un périmètre de 10 cm devient 30 cm, un angle de 40° reste 40°.");
-RAPX.ch("decadd",/^(parenthese|regrouper)$/,"parenthèses, regrouper.",["Calcule d'abord les parenthèses.","Sans parenthèses, on peut changer l'ordre des termes d'une somme : regroupe ceux qui font un compte rond."],
-"\\(2{,}7 + 5{,}6 + 7{,}3 = (2{,}7 + 7{,}3) + 5{,}6 = 10 + 5{,}6\\).");
-RAPX.ch("rel",/^(puiss-sans-par|puiss-par|puiss-comp)$/,"puissances de nombres relatifs.",["\\((-3)^2\\) : l'exposant porte sur \\(-3\\), \\((-3) \\cdot (-3) = 9\\).","\\(-3^2\\) : l'exposant porte seulement sur 3, le « − » reste devant : \\(-(3 \\cdot 3) = -9\\).","Exposant pair : résultat positif ; impair : le signe reste."],"");
-RAPX.ch("ordgr",/^(arrondir|arrondir-dec)$/,"arrondir.",["Repère le chiffre du rang demandé.","Regarde le chiffre juste après : 0 à 4, on garde ; 5 à 9, on augmente de 1 le chiffre du rang."],"\\(3{,}467\\) au dixième : le chiffre suivant est 6, donc \\(3{,}5\\).");
-RAPX.ch("premiers",/^(decomp-simp|decomp-pgdc|decomp-ppmc|carre-decomp)$/,"utiliser la décomposition.",["PGDC : les facteurs premiers communs, avec le plus petit exposant ; PPMC : tous les facteurs, avec le plus grand exposant.",
-"Simplifier une fraction : on barre les facteurs communs au numérateur et au dénominateur.","Carré parfait : tous les exposants de la décomposition sont pairs."],"\\(12 = 2^2 \\cdot 3\\) et \\(18 = 2 \\cdot 3^2\\) : PGDC \\(2 \\cdot 3 = 6\\), PPMC \\(2^2 \\cdot 3^2 = 36\\).");
-RAPX.ch("aire3",/^(stade-perim|fenetre-perim|perim-quart)$/,"un périmètre par décomposition.",["Le périmètre suit seulement le contour extérieur : les côtés intérieurs ne comptent pas.","Un demi-cercle de rayon \\(r\\) mesure \\(\\pi r\\), un quart de cercle \\(\\frac{\\pi r}{2}\\)."],
-"rectangle 10 × 4 terminé par deux demi-cercles de rayon 2 : \\(2 \\cdot 10 + 2 \\cdot \\pi \\cdot 2\\).");
-RAPX.ch("pct",/^(part-pct|pct-de-pct)$/,"exprimer une proportion en pourcentage.",["Divise la part par le total.","Multiplie par 100."],"12 élèves sur 30 : \\(12 : 30 = 0{,}4\\), soit 40 %.");
-RAPX.ch("polyreg",/^(construire|possible|aire-apotheme)$/,"polygone régulier : angles et aire.",["Angle au centre : \\(\\frac{360°}{n}\\) ; un polygone régulier existe pour un angle intérieur donné si \\(n\\) est entier.","Aire : \\(n\\) triangles égaux, chacun d'aire \\(\\frac{\\text{côté} \\cdot \\text{apothème}}{2}\\)."],
-"hexagone de côté 4 cm et d'apothème 3,5 cm : \\(6 \\cdot \\frac{4 \\cdot 3{,}5}{2}\\).");
-RAPX.ch("grandmanq",/^(para-meme-aire|tri-meme-aire|losange-diag)$/,"même aire, diagonale d'un losange.",["Calcule l'aire connue.","Losange : \\(A = \\frac{D \\cdot d}{2}\\), donc \\(d = \\frac{2A}{D}\\) ; triangle : \\(h = \\frac{2A}{b}\\)."],"losange d'aire 24 et de grande diagonale 8 : \\(d = 48 : 8\\).");
-RAPX.ch("grandmanq",/^(r-perim|r-aire)$/,"rayon ou diamètre d'un cercle.",["Périmètre : \\(P = 2 \\pi r\\), donc \\(r = P : (2\\pi)\\).","Aire : \\(A = \\pi r^2\\), donc \\(r^2 = A : \\pi\\), puis la racine."],"avec \\(\\pi = 3\\) : \\(P = 36\\) donne \\(r = 36 : 6\\).");
-RAPX.ch("pythfig",/^(losange-carreau|losange-vitrail|losange-panneau|trapeze-rect)$/,"losange, trapèze.",["Losange : les diagonales sont perpendiculaires et se coupent en leur milieu ; un côté est l'hypoténuse d'un triangle rectangle de cathètes les demi-diagonales.",
-"Trapèze rectangle : trace la hauteur depuis le sommet ; elle découpe un rectangle et un triangle rectangle."],"diagonales 6 et 8 : demi-diagonales 3 et 4, côté 5.");
-RAPX.ch("eqverif",/^(verif-trouve|v27-ver-p)$/,"trouver un coefficient.",["Remplace l'inconnue par la solution donnée.","Il reste une équation dont l'inconnue est le coefficient : résous-la."],"\\(x = 2\\) est solution de \\(ax + 3 = 11\\) : \\(2a + 3 = 11\\).");
+(function(){
+if(typeof C34C15==="undefined")return;
+const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT,lnQuotient,deuxMesures,polyExp,gaussMax,verifPrim,xyPrime,eqMat,cisaillement,par0,projDroite,sevQ,stylos,miseEquitable,sommeDes,cubiqueZ,par,cZ,lieuAxe,lieuArg,__reg}=C34C15;
+const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
 
-RAPX.ch("litelab",/^suite-/,"une suite de nombres.",["Calcule les écarts entre deux nombres voisins (le suivant moins le précédent).","Écarts égaux : on ajoute toujours le même nombre ; écarts qui changent : regarde comment ils changent, ou si l'on multiplie.","Rang \\(n\\) : du 1<sup>er</sup> au \\(n\\)<sup>e</sup> nombre, on ajoute l'écart \\(n - 1\\) fois."],"\\(3 \;;\; 7 \;;\; 11\\) : écart 4 ; le 10<sup>e</sup> nombre vaut \\(3 + 9 \\cdot 4\\).");
+add("suitegeom",1,[old("suitegeom",1,["geo-terme","arith-terme"]),old("suitegeom",1,["raison-arith"]),old("suitegeom",1,["raison-geo"]),old("suitegeom",2,["seuil"])]);
+add("suitegeom",2,[old("suitegeom",2,["seuil"]),old("suitegeom",2,["somme-geo-*"]),old("suitegeom",2,["somme-arith-*"]),old("suitegeom",3,["nombre-termes"])]);
+add("suitegeom",3,[old("suitegeom",3,["epargne"]),old("suitegeom",3,["nombre-termes"]),old("suitegeom",3,["arithmetico-geometrique"]),old("suitegeom",2,["somme-geo-*"])]);
+T15.suitegeom=[["Suite arithmétique (terme, raison, somme)",["arith-terme","raison-arith","somme-arith-*"]],["Suite géométrique (terme, raison, somme)",["geo-terme","raison-geo","somme-geo-*"]],["Seuil, nombre de termes",["seuil","nombre-termes"]],["Problèmes (épargne, suite arithmético-géométrique)",["epargne","arithmetico-geometrique"]]];
+C15L.suitegeom=["Terme général, raison arithmétique ou géométrique, seuil","Seuil, sommes géométriques et arithmétiques, nombre de termes","Épargne, nombre de termes, suite arithmético-géométrique, somme géométrique"];
+add("serie",1,[old("serie",1,["somme-infinie","balle"]),old("serie",1,["periodique","periodique-decale"]),old("serie",3,["telescopique","telescopique-2"]),old("serie",2,["parametre"])]);
+add("serie",2,[old("serie",2,["rang-precision"]),old("serie",2,["dalembert"]),old("serie",2,["parametre"]),old("serie",3,["flocon"]),old("serie",3,["maclaurin-geo"])]);
+add("serie",3,[old("serie",3,["carres-imbriques","flocon"]),old("serie",3,["maclaurin-exp","maclaurin-ln"]),old("serie",3,["telescopique","telescopique-2"]),old("serie",2,["dalembert"])]);
+T15.serie=[["Série géométrique (somme, rebonds, figures)",["somme-infinie","balle","flocon","carres-imbriques","parametre"]],["Nombre périodique en fraction",["periodique","periodique-decale"]],["Convergence (d'Alembert, séries télescopiques, rang)",["dalembert","telescopique","telescopique-2","rang-precision"]],["Développement de Mac-Laurin",["maclaurin-*"]]];
+C15L.serie=["Somme d'une série géométrique, balle, nombre périodique, série télescopique","Rang, d'Alembert, paramètre, flocon, Mac-Laurin de 1 ÷ (1 − x)","Carrés imbriqués, flocon, Mac-Laurin, série télescopique, d'Alembert"];
+
+__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
+})();
 

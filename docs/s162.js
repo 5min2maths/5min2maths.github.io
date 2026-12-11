@@ -1,190 +1,181 @@
 
+
+
+
 (function(){
-if(typeof ACTIVE==="undefined"||!window.AMP34H)return;
-const{nb,n0,clamp,svg,T,Tx,L,plain,tu,dot,hunt,hunt0,W,guide}=window.AMP34H;
+
+const nb=(v)=>String(+(+v).toFixed(4)).replace(".",",").replace("-","−");
+const gcd=(a,b)=>(b?gcd(b,a%b):Math.abs(a));
+const fr=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n).replace("-","−"):String(n).replace("-","−")+"/"+d;};
+const SUP={"-":"⁻",0:"⁰",1:"¹",2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸",9:"⁹"};
+const sup=(n)=>String(n).split("").map((c)=>SUP[c]||c).join("");
+const ok=(good,low)=>(good?'<b class="act-ok">✓ égalité</b>':low?"trop petit":"trop grand");
+const svg=(w,h,g,lab)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+
+
+
+
+
+const hunt=(o)=>Object.assign(hunt0(o),{o,mk:hunt0});
+const hunt0=(o)=>(box,onWin)=>{
+let x=o.ask?null:o.start,step=0;
+const draw=()=>{
+const s=Math.min(step,o.wins.length-1),fig=x===null?(o.blank?o.blank(s):""):o.show(x,s);
+const ctl=o.ask?(actAnswerHtml(o.label||"Ta réponse"))
+:actStepper(o.label||"x",nb(x),"x");
+box.innerHTML=fig+ctl+(o.note?`<div class="small muted">${o.note}</div>`:"");
+if(o.ask){
+const inp=box.querySelector(".act-in");if(x!==null)inp.value=nb(x).replace("−","-");const go=()=>{const v=Number(String(inp.value).replace(/,/g,".").replace("−","-").replace(/\s/g,"").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/,(s,u,w)=>String(u/ w)));if(inp.value.trim()===""||!isFinite(v)){$hint(box,"Tape un nombre.");return;}x=v;draw();if(!check())$hint(box,o.miss||(box.querySelector("svg.fig")?"Pas encore : regarde la figure, puis recalcule.":"Pas encore : relis les calculs affichés, puis recalcule."));};
+actAnswerBind(box,go);
+}else box.querySelectorAll('[data-st="x"]').forEach((b)=>(b.onclick=()=>{x=Math.max(o.min,Math.min(o.max,+(x+ +b.dataset.d*(o.step||1)).toFixed(6)));draw();check();}));
+};
+const check=()=>{if(step>=o.wins.length)return false;const m=o.wins[step](x);if(m){onWin(step,m);step++;if(o.ask)x=null;draw();return true;}return false;};
+draw();
+};
+const W=(target,msg)=>(x)=>(Math.abs(x-target)<1e-9?msg:"");
+
+const bar=(a,b,n,y,cls)=>{const x0=20,w=280;let g=`<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w*a)/ b}" height="18" class="${cls}"/>`;
+if(n&&n<=60)for(let k=1;k<n;k++)g+=`<line x1="${x0+(w*k)/ n}" y1="${y}" x2="${x0+(w*k)/ n}" y2="${y+18}" class="f-line" stroke-width="0.6"/>`;
+return g;};
+const T=(x,y,s,a="middle",sz=12,cls="f-txt")=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L=(x1,y1,x2,y2,cls="f-line",w=1.6)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
+
+const line=(from,to)=>{const X=(v)=>160+v*12;let g=L(10,30,310,30);for(let v=-12;v<=12;v++)g+=L(X(v),26,X(v),34,"f-line",v%5?0.6:1.2)+(v%5?"":T(X(v),50,String(v).replace("-","−"),"middle",10));
+if(from!==null)g+=`<circle cx="${X(from)}" cy="30" r="5" class="f-dot"/>`;if(to!==null&&Math.abs(to)<=12)g+=`<path d="M${X(from)},22 Q${(X(from)+X(to))/ 2},2 ${X(to)},22" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="30" r="5" class="f-accent"/>`;
+return svg(320,58,g,"droite graduée");};
+
+const thal=(k,labs)=>{const A=[30,120],B=[290,140],C=[230,20],D=[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k],E=[A[0]+(C[0]-A[0])*k,A[1]+(C[1]-A[1])*k];
+let g=`<polygon points="${A} ${B} ${C}" class="f-shape"/>`+L(D[0],D[1],E[0],E[1],"f-accent",2.4)+T(A[0]-10,A[1]+4,"A")+T(B[0]+8,B[1]+4,"B")+T(C[0]+8,C[1],"C")+T(D[0],D[1]+16,"D")+T(E[0]-8,E[1]-6,"E");
+const mid=(P,Q,dy)=>[(P[0]+Q[0])/ 2,(P[1]+Q[1])/ 2+dy];
+for(const[k2,P,Q,dy]of[["AD",A,D,16],["DB",D,B,16],["AE",A,E,-8],["EC",E,C,-8],["DE",D,E,0],["BC",B,C,0]])if(labs[k2]){const[x,y]=mid(P,Q,dy);g+=T(x+(k2==="DE"||k2==="BC"?14:0),y,labs[k2],"middle",12,/\?/.test(labs[k2])?"f-txt f-accent":"f-txt");}
+return svg(320,160,g,"configuration de Thalès");};
+const plain=(html)=>`<div class="act-out">${html}</div>`;
+
 Object.assign(ACTIVE,{
-
-eqbic:{
-
-retiens:{regle:"Bicarrée \\(ax^4 + bx^2 + c = 0\\) : on pose \\(X = x^2\\), on résout \\(aX^2 + bX + c = 0\\), puis on revient à \\(x\\) (\\(x^2 = X\\)). Une valeur \\(X < 0\\) est rejetée : un carré n'est jamais négatif.",exemple:["\\(x^4 - 10x^2 + 9 = 0\\) : \\(X = 1\\) ou \\(9\\), \\(S = \\{-3 ; -1 ; 1 ; 3\\}\\)","\\(x^4 + 3x^2 - 4 = 0\\) : \\(X = 1\\) ou \\(X = -4\\) (rejetée), \\(S = \\{-1 ; 1\\}\\)"],piege:"N'oublie pas de revenir à \\(x\\) : \\(X = 9\\) donne deux solutions, \\(x = 3\\) et \\(x = -3\\)."},
-predict:{q:"Dans \\(x^4 - 13x^2 + 36 = 0\\), on pose \\(X = x^2\\). On obtient…",choices:["\\(X^2 - 13X + 36 = 0\\)","\\(X - 13X + 36 = 0\\)","\\(X^4 - 13X + 36 = 0\\)"],good:0,
-why:"x⁴ = (x²)² = X² : l'équation de degré 4 devient une équation du 2e degré en X, qu'on sait résoudre."},
-defis:["\\(x^4 - 10x^2 + 9 = 0\\) : avec \\(X = x^2\\), on trouve \\(X = 1\\) ou \\(X = 9\\). Quelle est la plus grande solution \\(x\\) ?","\\(x^4 + 3x^2 - 4 = 0\\) : combien de solutions réelles \\(x\\) ?"],
-play:guide(["On revient à x : x² = 1 ou x² = 9, donc x = ±1 ou x = ±3","X² + 3X − 4 = (X − 1)(X + 4) : X = 1 ou X = −4 ; puis x² = X"],
-[W(3,"x² = 9 donne x = 3 ou x = −3, et x² = 1 donne x = 1 ou x = −1 : S = {−3 ; −1 ; 1 ; 3}. La plus grande : 3."),
-W(2,"X = 1 donne x = 1 ou x = −1 ; X = −4 est rejetée, car un carré x² n'est jamais négatif. Deux solutions.")]),
+rel:{
+predict:{q:"Combien font (−5) − (−8) ?",choices:["−13","3","−3"],good:1,why:"Soustraire −8, c'est ajouter 8 : −5 + 8 = 3. Sur la droite, on part de −5 et on avance de 8."},
+defis:["Calcule (−5) − (−8).","Calcule −7 + 4.","Calcule (−3) · (−4)."],
+play:hunt({ask:true,label:"Résultat",
+blank:(s)=>line([-5,-7,-3][s],null),
+show:(x,s)=>line([-5,-7,-3][s],x)+plain(["−5 − (−8) = −5 + 8","−7 + 4 : signes contraires, 7 − 4 = 3, signe de −7","(−3) · (−4) : même signe → positif, 3 · 4"][s]+" → tu proposes <b>"+nb(x)+"</b>"),
+wins:[W(3,"Soustraire un négatif, c'est ajouter son opposé : −5 + 8 = 3."),W(-3,"On recule de 7 puis on avance de 4 : on arrive à −3."),W(12,"Moins fois moins donne plus : (−3) · (−4) = 12.")]}),
 },
-eqirrmp:{
+fracops:{
 
-retiens:{regle:"1. Isoler la racine. 2. Élever au carré et résoudre. 3. Vérifier chaque solution dans l'équation de départ : élever au carré peut ajouter des solutions parasites.",exemple:["\\(\\sqrt{2x + 1} = 5\\) : \\(2x + 1 = 25\\), \\(x = 12\\)","\\(\\sqrt{x + 7} = x + 1\\) : \\(x^2 + x - 6 = 0\\), \\(x = 2\\) ou \\(x = -3\\) (parasite) ; \\(S = \\{2\\}\\)"],piege:"Une solution de l'équation élevée au carré n'est pas forcément une solution : \\(x = -3\\) donne \\(\\sqrt{4} = 2\\), mais \\(-3 + 1 = -2\\)."},
-predict:{q:"\\(\\sqrt{x + 3} = x - 3\\). En élevant au carré, on trouve \\(x = 1\\) ou \\(x = 6\\). Les solutions de l'équation sont…",choices:["6 seulement","1 et 6","1 seulement"],good:0,
-why:"On vérifie dans l'équation de départ : x = 6 donne √9 = 3 et 6 − 3 = 3 ✓ ; x = 1 donne √4 = 2, mais 1 − 3 = −2 ✗. Élever au carré a ajouté une solution parasite, 1."},
-defis:["Résous \\(\\sqrt{2x + 1} = 5\\).","Résous \\(\\sqrt{x + 7} = x + 1\\) : élève au carré, résous, puis vérifie. Quelle est la solution ?"],
-play:guide(["On élève au carré : 2x + 1 = 25","x + 7 = (x + 1)² = x² + 2x + 1, donc x² + x − 6 = 0 : x = 2 ou x = −3. Vérifie les deux"],
-[W(12,"2x + 1 = 25, donc x = 12. Vérification : √25 = 5 ✓."),
-W(2,"x = 2 : √9 = 3 et 2 + 1 = 3 ✓. x = −3 : √4 = 2, mais −3 + 1 = −2 ✗ (solution parasite). S = {2}.")]),
+retiens:{regle:"On détermine le signe, puis on calcule. Un nombre pair de signes − donne un résultat positif, un nombre impair un résultat négatif. Multiplier : numérateurs entre eux, dénominateurs entre eux. Diviser : multiplier par l'inverse.",exemple:["\\(\\left(-\\frac{3}{4}\\right) \\cdot 8 = -6\\)","\\(\\left(-\\frac{6}{5}\\right) : \\left(-\\frac{3}{10}\\right) = \\frac{6}{5} \\cdot \\frac{10}{3} = 4\\)"],piege:"Trois facteurs négatifs donnent un résultat négatif : \\(\\left(-\\frac{2}{3}\\right) \\cdot \\left(-\\frac{3}{4}\\right) \\cdot \\left(-\\frac{1}{2}\\right) = -\\frac{1}{4}\\)."},
+predict:{q:"Quel est le signe de (−2/3) · (−3/4) · (−1/2) ?",choices:["positif","négatif"],good:1,why:"Trois facteurs négatifs : un nombre impair de signes − donne un résultat négatif (ici −1/4)."},
+defis:["Calcule (−3/4) · 8.","Calcule 1/2 − 3/4 · 2/3.","Calcule (−6/5) : (−3/10)."],
+play:hunt({ask:true,label:"Résultat (entier)",
+show:(x,s)=>plain(["(−3/4) · 8 = −(3 · 8)/4 = −24/4","3/4 · 2/3 d'abord (priorité) = 6/12 = 1/2, puis 1/2 − 1/2","(−6/5) · (−10/3) (on multiplie par l'inverse) = 60/15"][s]+"<br>tu proposes <b>"+nb(x)+"</b>"),
+wins:[W(-6,"−24/4 = −6 : négatif fois positif donne négatif."),W(0,"La multiplication passe avant : 1/2 − 1/2 = 0."),W(4,"Diviser, c'est multiplier par l'inverse : (−6/5) · (−10/3) = 60/15 = 4, positif.")]}),
 },
-eqratmp:{
-
-retiens:{regle:"1. Valeurs interdites : celles qui annulent un dénominateur. 2. Multiplier les deux membres par le dénominateur. 3. Résoudre l'équation obtenue. 4. Rejeter les solutions interdites.",exemple:["\\(\\frac{6}{x - 1} = 3\\) : \\(6 = 3(x - 1)\\), \\(x = 3\\) (pas interdite)","Robinets : \\(\\frac{1}{6} + \\frac{1}{t} = \\frac{1}{4}\\), donc \\(t = 12\\) h"]},
-predict:{q:"\\(\\dfrac{x}{x - 2} = \\dfrac{2}{x - 2}\\). Le nombre \\(x = 2\\) est-il solution ?",choices:["Non : 2 est une valeur interdite","Oui","Oui, c'est la seule solution"],good:0,
-why:"Pour x = 2, le dénominateur x − 2 vaut 0 : les fractions n'existent pas. En multipliant, on trouve x = 2, mais il faut la rejeter : l'équation n'a pas de solution."},
-defis:["Résous \\(\\dfrac{6}{x - 1} = 3\\).","Le robinet A remplit un bassin en 6 h. Avec le robinet B, les deux ensemble le remplissent en 4 h. Combien d'heures faut-il au robinet B seul ?"],
-play:guide(["Valeur interdite : 1. On multiplie par (x − 1) : 6 = 3(x − 1)","En 1 h, A remplit 1/6 du bassin, B en remplit 1/t, ensemble 1/4 : 1/6 + 1/t = 1/4"],
-[W(3,"6 = 3x − 3, donc x = 3 (ce n'est pas la valeur interdite 1). Vérification : 6 ÷ 2 = 3 ✓."),
-W(12,"1/t = 1/4 − 1/6 = 3/12 − 2/12 = 1/12, donc t = 12 h.")]),
+rac:{
+predict:{q:"Combien vaut √(9 + 16) ?",choices:["7","5","25"],good:1,why:"On calcule d'abord sous la racine : √25 = 5. Ce n'est pas √9 + √16 = 3 + 4 = 7 !"},
+defis:["Agrandis le carré jusqu'à une aire de 49.","Puis jusqu'à une aire de 81.","Trouve le plus grand côté entier dont l'aire reste sous 50 (√50 est entre … et …)."],
+play:hunt({label:"Côté",start:1,min:1,max:10,
+show:(x,s)=>{const u=13;let g="";for(let i=0;i<x;i++)for(let j=0;j<x;j++)g+=`<rect x="${30+i*u}" y="${5+j*u}" width="${u}" height="${u}" class="${x*x>50&&s===2?"f-fill2":"f-fill"}" stroke="var(--ink)" stroke-width="0.4"/>`;
+return svg(320,140,g,"carré de côté "+x)+plain("côté "+x+" → aire "+x+"² = <b>"+x*x+"</b>"+(s===2?(x*x<50?" (sous 50)":" (dépasse 50)"):""));},
+wins:[W(7,"Côté 7 : 7² = 49, donc √49 = 7."),W(9,"√81 = 9."),(x)=>(x===7?"7² = 49 < 50 < 64 = 8² : donc 7 < √50 < 8.":"")]}),
 },
-
-puisrat:{
-
-retiens:{regle:"\\(\\sqrt[q]{a} = a^{\\frac{1}{q}}\\) et \\(\\sqrt[q]{a^p} = a^{\\frac{p}{q}}\\) (\\(a > 0\\)) : on prend la racine, puis la puissance. \\(a^{-r} = \\frac{1}{a^r}\\).",exemple:["\\(8^{\\frac{1}{3}} = \\sqrt[3]{8} = 2\\)","\\(16^{\\frac{3}{4}} = 2^3 = 8\\)","\\(9^{-\\frac{1}{2}} = \\frac{1}{\\sqrt{9}} = \\frac{1}{3}\\)"]},
-predict:{q:"\\(8^{\\frac{1}{3}}\\) vaut…",choices:["2","8/3","24"],good:0,
-why:"L'exposant 1/3 est la racine cubique : 8 puissance 1/3 = ∛8 = 2, car 2³ = 8. Ce n'est ni 8 ÷ 3, ni 8 · 3."},
-defis:["Calcule \\(16^{\\frac{3}{4}}\\).","Calcule \\(9^{-\\frac{1}{2}}\\) (fraction acceptée)."],
-play:guide(["16 puissance 3/4 = (racine 4e de 16)³","L'exposant négatif donne l'inverse : 9 puissance −1/2 = 1 ÷ 9 puissance 1/2 = 1 ÷ √9"],
-[W(8,"La racine 4e de 16 vaut 2 (2⁴ = 16), puis 2³ = 8."),
-W(1/ 3,"√9 = 3, puis l'inverse : 1/3. Un exposant négatif donne un inverse, pas un nombre négatif.")]),
+angles:{
+predict:{q:"Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…",choices:["70°","110°","20°"],good:0,why:"Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles du même côté (co-intérieurs) sont supplémentaires : 70° + 110° = 180°."},
+defis:["Angle alterne-interne de 70° : sa mesure ?","Angle co-intérieur (même côté, entre les parallèles) de 70° : sa mesure ?","Un triangle a des angles de 48° et 75° : le troisième ?"],
+play:hunt({ask:true,label:"Mesure (en degrés)",
+blank:(s)=>s<2?svg(320,120,L(20,30,300,30)+L(20,90,300,90)+L(110,120,210,0,"f-accent",2)+T(200,26,"70°","start"),"parallèles et sécante"):svg(320,120,`<polygon points="40,100 280,100 150,15" class="f-shape"/>`+T(60,95,"48°","start")+T(262,95,"75°","end")+T(150,40,"?","middle",13,"f-txt f-accent"),"triangle"),
+show:(x,s)=>plain("tu proposes <b>"+nb(x)+"°</b>"+(s===2?" ; somme : 48 + 75 + "+nb(x)+" = "+nb(123+x)+"°":"")),
+wins:[W(70,"Alternes-internes et parallèles : angles égaux."),W(110,"Co-intérieurs : 70° + 110° = 180°."),W(57,"La somme des angles d'un triangle vaut 180° : 180 − 48 − 75 = 57.")]}),
 },
-logdef:{
-
-retiens:{regle:"Pour \\(b > 0\\), \\(b \\ne 1\\) et \\(N > 0\\) : \\(\\log_b N = x \\iff b^x = N\\) (« \\(b\\) à quelle puissance donne \\(N\\) ? »). \\(\\log\\) (sans base) est le logarithme en base 10. Un logarithme peut être négatif, mais pas son argument.",exemple:["\\(\\log_3 81 = 4\\) car \\(3^4 = 81\\)","\\(\\log 0{,}001 = -3\\) car \\(0{,}001 = 10^{-3}\\)"]},
-predict:{q:"\\(\\log_2 8\\) vaut…",choices:["3","4","16"],good:0,
-why:"log₂ 8 répond à la question « 2 à quelle puissance donne 8 ? » : 2³ = 8, donc log₂ 8 = 3. (4, c'est 8 ÷ 2 : le logarithme est un exposant.)"},
-defis:["Calcule \\(\\log_3 81\\).","Calcule \\(\\log 0{,}001\\) (logarithme en base 10)."],
-play:guide(["3 à quelle puissance donne 81 ?","0,001 = 1/1000 = 10 à quelle puissance ?"],
-[W(4,"3⁴ = 81, donc log₃ 81 = 4."),
-W(-3,"0,001 = 10⁻³, donc log 0,001 = −3. Un logarithme peut être négatif (mais pas son argument).")]),
+cercthales:{
+predict:{q:"Le triangle ABC est inscrit dans un cercle de diamètre [AB]. L'angle en C mesure…",choices:["90°","60°","ça dépend de C"],good:0,why:"C'est le cercle de Thalès : où que soit C sur le cercle, l'angle ACB est droit."},
+defis:["L'angle en A mesure 35° : combien mesure l'angle en B ?","Diamètre AB = 10, AC = 6 : calcule BC.","Un angle au centre mesure 100° : l'angle inscrit qui intercepte le même arc ?"],
+play:hunt({ask:true,label:"Ta réponse",
+blank:()=>svg(320,150,`<circle cx="160" cy="80" r="62" class="f-soft" stroke="var(--ink)"/><polygon points="98,80 222,80 130,25" class="f-shape"/>`+T(90,84,"A","end")+T(230,84,"B","start")+T(126,18,"C"),"cercle de Thalès"),
+show:(x,s)=>plain(["90 + 35 + "+nb(x)+" = "+nb(125+x)+"°","6² + "+nb(x)+"² = "+nb(36+x*x)+" (il faut 10² = 100)","angle inscrit = moitié de l'angle au centre ; tu proposes "+nb(x)+"°"][s]),
+wins:[W(55,"Angle droit en C : 180 − 90 − 35 = 55°."),W(8,"Pythagore dans le triangle rectangle en C : 36 + 64 = 100."),W(50,"L'angle inscrit vaut la moitié de l'angle au centre : 50°.")]}),
 },
-logprop:{
-
-retiens:{regle:"\\(\\log(ab) = \\log a + \\log b\\) et \\(\\log(a^n) = n \\log a\\).",exemple:["\\(\\log 50 + \\log 2 = \\log 100 = 2\\)","\\(\\log 8 + 3\\log 5 = \\log 8 + \\log 125 = \\log 1000 = 3\\)","\\(\\log 16 = 4\\log 2 \\approx 1{,}204\\)"]},
-predict:{q:"\\(\\log 50 + \\log 2\\) vaut…",choices:["2","\\(\\log 52\\)","100"],good:0,
-why:"log a + log b = log(ab) : log 50 + log 2 = log(50 · 2) = log 100 = 2. La somme des logarithmes est le logarithme du produit, pas de la somme."},
-defis:["Calcule \\(\\log 8 + 3\\log 5\\) (indice : \\(3\\log 5 = \\log 5^3\\)).","On sait que \\(\\log 2 \\approx 0{,}301\\). Calcule \\(\\log 16\\) avec cette valeur."],
-play:guide(["3 log 5 = log 125, puis log 8 + log 125 = log(8 · 125)","16 = 2⁴, donc log 16 = 4 log 2"],
-[W(3,"log 8 + log 125 = log 1000 = 3."),
-W(1.204,"log 16 = 4 · log 2 ≈ 4 · 0,301 = 1,204.")]),
+thales:{
+predict:{q:"(DE) ∥ (BC), AD = 2, AB = 6, BC = 9. Combien mesure DE ?",choices:["3","5","4,5"],good:0,why:"Le grand triangle est 3 fois plus grand (6 ÷ 2 = 3) : DE = 9 ÷ 3 = 3. On compare des rapports, pas des différences."},
+defis:["AD = 2, AB = 6, BC = 9 : calcule DE.","Même figure, AC = 12 : calcule AE.","Un bâton de 2 m a une ombre de 3 m ; l'ombre d'un arbre mesure 15 m. Hauteur de l'arbre ?"],
+play:hunt({ask:true,label:"Longueur",
+blank:(s)=>s<2?thal(1/ 3,s===0?{AD:"2",DB:"4",BC:"9",DE:"?"}:{AD:"2",DB:"4",AE:"?",EC:"AC = 12"}):plain("bâton 2 m ↔ ombre 3 m ; arbre ? ↔ ombre 15 m"),
+show:(x,s)=>(s<2?thal(1/ 3,s===0?{AD:"2",DB:"4",BC:"9",DE:nb(x)}:{AD:"2",DB:"4",AE:nb(x),EC:"AC = 12"}):"")+plain(["DE/BC = "+nb(x)+"/9 ; AD/AB = 2/6","AE/AC = "+nb(x)+"/12 ; AD/AB = 2/6","hauteur/ombre : "+nb(x)+"/15 ; bâton : 2/3"][s]),
+wins:[W(3,"2/6 = 3/9 : DE = 3."),W(4,"AE = 12 ÷ 3 = 4."),W(10,"Ombre 5 fois plus longue (15 ÷ 3) : arbre 5 fois plus haut, 10 m.")]}),
 },
-
-eqexp:{
-
-retiens:{regle:"Si les deux membres s'écrivent avec la même base : \\(b^A = b^B \\iff A = B\\). Sinon, on prend le logarithme : \\(b^x = c \\iff x = \\frac{\\log c}{\\log b}\\).",piege:"Écris d'abord les deux membres avec la même base (\\(27 = 3^3\\), \\(16 = 2^4\\)) avant d'égaler les exposants."},
-predict:{q:"\\(2^{x + 1} = 16\\). Que vaut \\(x\\) ?",choices:["3","7","8"],good:0,
-why:"16 = 2⁴ : les deux membres ont la même base 2, donc les exposants sont égaux : x + 1 = 4 et x = 3."},
-defis:["Résous \\(3^{2x - 1} = 27\\).","Résous \\(2^x = 5\\) : \\(x = \\dfrac{\\log 5}{\\log 2}\\). Donne \\(x\\) au centième."],
-play:guide(["27 = 3³ : même base, donc 2x − 1 = 3","Calculatrice : log 5 ÷ log 2, puis arrondis au centième"],
-[W(2,"2x − 1 = 3, donc x = 2. Vérification : 3³ = 27 ✓."),
-W(2.32,"log 5 ÷ log 2 ≈ 0,699 ÷ 0,301 ≈ 2,32. Vérification : 2 puissance 2,32 ≈ 5 ✓.")]),
+thalesrec:{
+predict:{q:"AD = 3, AB = 9, AE = 4, AC = 12. Les droites (DE) et (BC) sont-elles parallèles ?",choices:["Oui","Non"],good:0,why:"AD/AB = 3/9 = 1/3 et AE/AC = 4/12 = 1/3 : les rapports sont égaux, donc (DE) ∥ (BC) (réciproque de Thalès)."},
+defis:["AD = 4, AB = 10, AE = 6 : quelle longueur AC rend (DE) ∥ (BC) ?","AD = 5, AB = 15, AC = 21 : quelle longueur AE ?","AD = 6, AC = 20, AE = 8 : quelle longueur AB ?"],
+play:hunt({ask:true,label:"Longueur",
+blank:(s)=>thal(0.4,[{AD:"4",AE:"6",EC:"AC = ?"},{AD:"5",DB:"AB = 15",AE:"?"},{AD:"6",DB:"AB = ?",AE:"8"}][s]),
+show:(x,s)=>plain(["AD/AB = 4/10 ; AE/AC = 6/"+nb(x),"AD/AB = 5/15 ; AE/AC = "+nb(x)+"/21","produits en croix : AD · AC = 120 ; AE · AB = 8 · "+nb(x)+" = "+nb(8*x)][s]),
+wins:[W(15,"4/10 = 6/15 = 0,4 : parallèles."),W(7,"5/15 = 7/21 = 1/3."),W(15,"6 · 20 = 8 · 15 = 120 : produits en croix égaux.")]}),
 },
-eqlog:{
-
-retiens:{regle:"1. Domaine : chaque argument de logarithme doit être strictement positif. 2. Se ramener à \\(\\log_b A = k\\) (avec \\(\\log a + \\log b = \\log(ab)\\)), puis \\(A = b^k\\). 3. Résoudre et garder les solutions du domaine.",exemple:["\\(\\log(2x + 4) = 2\\) : \\(2x + 4 = 100\\), \\(x = 48\\)","\\(\\log x + \\log(x - 3) = 1\\) : \\(x(x - 3) = 10\\), \\(x = 5\\) (\\(-2\\) rejetée)"]},
-predict:{q:"\\(\\log_2(x - 1) = 3\\). Que vaut \\(x\\) ?",choices:["9","7","4"],good:0,
-why:"log₂ A = 3 signifie A = 2³ = 8 : x − 1 = 8, donc x = 9. Et 9 − 1 = 8 > 0 : x = 9 est dans le domaine."},
-defis:["Résous \\(\\log(2x + 4) = 2\\).","Résous \\(\\log x + \\log(x - 3) = 1\\) (domaine : \\(x > 3\\))."],
-play:guide(["log A = 2 signifie A = 10² = 100 : 2x + 4 = 100","log x + log(x − 3) = log(x(x − 3)) = 1, donc x(x − 3) = 10 : x² − 3x − 10 = 0"],
-[W(48,"2x + 4 = 100, donc x = 48 ; 2 · 48 + 4 = 100 > 0 ✓."),
-W(5,"x² − 3x − 10 = (x − 5)(x + 2) : x = 5 ou x = −2. Le domaine impose x > 3 : seule 5 convient.")]),
+repere:{
+predict:{q:"Où se trouve le point (−3 ; 2) ?",choices:["en haut à gauche","en bas à droite","en haut à droite"],good:0,why:"La 1re coordonnée (abscisse) se lit horizontalement : −3, à gauche. La 2e (ordonnée) verticalement : 2, en haut."},
+defis:["A(−4 ; 2) et B(6 ; 2) : abscisse du milieu de [AB] ?","Distance entre C(1 ; 1) et D(1 ; −6) ?","Symétrique de P(3 ; −5) par rapport à l'axe des abscisses : son ordonnée ?","Pour f(x) = 2x − 1, la colonne x = 3 du tableau de valeurs donne le couple (3 ; y) : que vaut y ? Le point (3 ; y) est sur la droite de f."],
+play:hunt({ask:true,label:"Ta réponse",
+blank:(s)=>{const X=(v)=>160+v*20,Y=(v)=>80-v*10;let g=L(20,80,300,80)+L(160,5,160,155);const pts=[[[-4,2,"A"],[6,2,"B"]],[[1,1,"C"],[1,-6,"D"]],[[3,-5,"P"]],[[0,-1,"E"],[1,1,"F"]]][s];for(const[a,b,n]of pts)g+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>`+(X(a)>230?T(X(a)-8,Y(b)-6,(n+"("+a+" ; "+b+")").replace(/-/g,"−"),"end",11):T(X(a)+8,Y(b)-6,(n+"("+a+" ; "+b+")").replace(/-/g,"−"),"start",11));return svg(320,160,g,"repère");},
+show:(x,s)=>plain(["milieu : (−4 + 6) ÷ 2","même abscisse : on compte de 1 à −6","symétrie par rapport à l'axe horizontal : l'abscisse reste, l'ordonnée change de signe","f(3) = 2 · 3 − 1 (E et F sont deux autres points de la droite)"][s]+" ; tu proposes <b>"+nb(x)+"</b>"),
+wins:[W(1,"(−4 + 6) ÷ 2 = 1."),W(7,"1 − (−6) = 7."),W(5,"Le symétrique est (3 ; 5)."),W(5,"f(3) = 2 · 3 − 1 = 5 : le couple (3 ; 5) du tableau est le point à placer.")]}),
 },
-croissexp:{
-
-retiens:{regle:"Modèle exponentiel \\(f(n) = f_0 \\cdot q^n\\) : à chaque période, on multiplie par \\(q\\) (hausse de 10 % : \\(q = 1{,}1\\)). Doublement toutes les \\(T\\) heures : \\(f_0 \\cdot 2^{t/T}\\). Pour trouver la durée, on résout \\(q^n = k\\).",exemple:["100 bactéries, doublement toutes les 3 h : après 12 h, \\(100 \\cdot 2^4 = 1\\text{'}600\\)","\\(100 \\cdot 2^{t/3} = 6\\text{'}400\\) : \\(2^{t/3} = 64 = 2^6\\), \\(t = 18\\) h"],piege:"Ce n'est pas linéaire : deux hausses de 10 % font \\(1{,}1^2 = 1{,}21\\), soit +21 %, pas +20 %."},
-predict:{q:"Un prix augmente de 10 % par an pendant 2 ans. Au total, il a augmenté de…",choices:["21 %","20 %","12 %"],good:0,
-why:"Chaque année, on multiplie par 1,1 : 1,1 · 1,1 = 1,21, soit +21 %. Les pourcentages successifs ne s'additionnent pas."},
-defis:["Une population de 100 bactéries double toutes les 3 heures. Combien y en a-t-il après 12 heures ?","Après combien d'heures y en a-t-il 6'400 ?"],
-play:guide(["En 12 heures, la population double 12 ÷ 3 = 4 fois : 100 · 2⁴","100 · 2 puissance (t ÷ 3) = 6'400, donc 2 puissance (t ÷ 3) = 64 = 2⁶"],
-[W(1600,"12 ÷ 3 = 4 doublements : 100 · 2⁴ = 100 · 16 = 1'600 bactéries."),
-W(18,"t ÷ 3 = 6, donc t = 18 heures.")]),
+tabval:{
+predict:{q:"f(x) = 2x − 3. Combien vaut f(−1) ?",choices:["−5","−1","5"],good:0,why:"On remplace x par −1 : 2 · (−1) − 3 = −2 − 3 = −5."},
+defis:["Complète : f(4) = ?","Complète : f(0) = ?","Pour quel x a-t-on f(x) = 7 ?"],
+play:hunt({ask:true,label:"Ta réponse",
+blank:(s)=>tab([-1,0,1,4],s),
+show:(x,s)=>tab([-1,0,1,4],s,x),
+wins:[W(5,"2 · 4 − 3 = 5."),W(-3,"2 · 0 − 3 = −3 : c'est l'ordonnée à l'origine."),W(5,"2x − 3 = 7 ⇔ 2x = 10 ⇔ x = 5 (on remonte le calcul).")]}),
 },
+simil:{
+predict:{q:"On double tous les côtés d'un carré. Son aire est multipliée par…",choices:["2","4","8"],good:1,why:"Longueurs × 2, donc aire × 2 · 2 = 4 : on voit 4 copies du petit carré dans le grand."},
+defis:["Trouve le rapport k qui multiplie l'aire par 9.","Puis l'aire par 16.","Pour un cube, quel rapport multiplie le volume par 8 ?"],
+play:hunt({label:"Rapport k",start:1,min:1,max:5,
+show:(x,s)=>{const u=22;let g="";for(let i=0;i<x;i++)for(let j=0;j<x;j++)g+=`<rect x="${40+i*u}" y="${8+j*u}" width="${u}" height="${u}" class="${i||j?"f-fill2":"f-fill"}" stroke="var(--ink)" stroke-width="0.6"/>`;
+return svg(320,124,g,"agrandissement de rapport "+x)+plain("k = "+x+" → longueurs × "+x+", aire × "+x+"² = <b>"+x*x+"</b>, volume × "+x+"³ = <b>"+x**3+"</b>");},
+wins:[W(3,"k = 3 : aire × 9 (k²)."),W(4,"k = 4 : aire × 16."),(x)=>(x===2?"k = 2 : volume × 2³ = 8 (k³).":"")]}),
+},
+denombr:{
 
-volmp:{
+retiens:{regle:"Si on choisit d'abord parmi \\(a\\) possibilités, puis parmi \\(b\\), il y a \\(a \\cdot b\\) possibilités (c'est un arbre) : on multiplie, on n'additionne pas.",exemple:["3 t-shirts et 4 pantalons : \\(3 \\cdot 4 = 12\\) tenues.","6 personnes : \\(\\frac{6 \\cdot 5}{2} = 15\\) poignées de main."]},
+predict:{q:"2 casquettes et 5 t-shirts : combien de tenues différentes ?",choices:["7","10","25"],good:1,why:"Chaque casquette se combine avec chacun des 5 t-shirts : 2 · 5 = 10 (arbre). On multiplie, on n'additionne pas."},
+defis:["3 t-shirts, 4 pantalons : nombre de tenues ?","5 coureurs : nombre de podiums (or, argent, bronze) ?","6 personnes se serrent toutes la main : nombre de poignées ?"],
+play:hunt({ask:true,label:"Nombre",
+show:(x,s)=>plain(["arbre : 3 branches, puis 4 sur chacune","or : 5 choix, argent : 4, bronze : 3","chacun serre 5 mains ; chaque poignée est comptée deux fois"][s]+" ; tu proposes <b>"+nb(x)+"</b>"),
+wins:[W(12,"3 · 4 = 12."),W(60,"5 · 4 · 3 = 60 : sans répétition."),W(15,"6 · 5 ÷ 2 = 15.")]}),
+},
+proba:{
+predict:{q:"On lance deux dés et on additionne. Quelle somme sort le plus souvent ?",choices:["12","7","elles ont toutes la même chance"],good:1,why:"7 s'obtient de 6 façons (1+6, 2+5, …, 6+1) sur 36, 12 d'une seule (6+6) : les sommes ne sont pas équiprobables."},
+defis:["Combien d'issues pour deux dés ?","De combien de façons obtient-on 7 ?","Et 10 ?"],
+play:hunt({ask:true,label:"Nombre",
+blank:(s)=>grid(s===1?7:s===2?10:0),
+show:(x,s)=>grid(s===1?7:s===2?10:0)+plain(s?"cases coloriées : la somme vaut "+(s===1?7:10)+" ; tu proposes <b>"+nb(x)+"</b>":"tableau 6 × 6 ; tu proposes <b>"+nb(x)+"</b>"),
+wins:[W(36,"6 · 6 = 36 issues."),W(6,"6 façons sur 36 : P(7) = 6/36 = 1/6."),W(3,"4+6, 5+5, 6+4 : 3 façons, P(10) = 3/36 = 1/12.")]}),
+},
+carres:{
 
-retiens:{regle:"Cylindre : \\(V = A_{\\text{base}} \\cdot h = \\pi r^2 h\\). Cône : \\(V = \\frac{A_{\\text{base}} \\cdot h}{3}\\), le tiers du cylindre de même base et de même hauteur.",exemple:["Cylindre \\(r = 2\\), \\(h = 5\\) : \\(V = \\pi \\cdot 4 \\cdot 5 = 20\\pi\\) cm³","Cône \\(r = 3\\), \\(V = 12\\pi\\) : \\(\\frac{9\\pi h}{3} = 12\\pi\\), \\(h = 4\\) cm"],piege:"Pour le cône, n'oublie pas de diviser par 3."},
-predict:{q:"Un cône et un cylindre ont la même base et la même hauteur. Le volume du cône est…",choices:["le tiers de celui du cylindre","la moitié de celui du cylindre","le même"],good:0,
-why:"Cylindre : A_base · h ; cône : A_base · h ÷ 3. Il faut trois cônes pleins pour remplir le cylindre."},
-defis:["Cylindre de rayon 2 cm et de hauteur 5 cm. Son volume vaut k · π cm³ : que vaut k ?","Un cône a un volume de 12π cm³ et un rayon de 3 cm. Quelle est sa hauteur (en cm) ?"],
-play:guide(["V = π · r² · h = π · 2² · 5","V = π · r² · h ÷ 3 = π · 9 · h ÷ 3 = 3π · h"],
-[W(20,"π · 4 · 5 = 20π ≈ 62,83 cm³."),
-W(4,"3π · h = 12π, donc h = 4 cm.")]),
+retiens:{regle:"Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\). Sous une racine, on calcule d'abord ce qui est dessous. Cube : \\(a^3 = a \\cdot a \\cdot a\\), et la racine cubique le défait.",exemple:["\\(\\sqrt{144} = 12\\)","\\(0{,}3^2 = 0{,}09\\)","\\(14^2 = 196 < 200 < 225 = 15^2\\)","\\(\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\), pas \\(6 + 8\\)","\\(\\sqrt[3]{64} = 4\\) car \\(4 \\cdot 4 \\cdot 4 = 64\\)"]},
+
+plus:[{d:"Calcule \\(\\sqrt{6^2 + 8^2}\\).",ans:10,ok:"6² + 8² = 36 + 64 = 100, et √100 = 10. Ce n'est pas 6 + 8 = 14 : on calcule d'abord sous la racine.",no:"Calcule d'abord ce qui est sous la racine : 6² + 8², puis prends la racine."},
+{d:"Calcule \\(\\sqrt[3]{64}\\) : quel nombre, multiplié trois fois par lui-même, donne 64 ?",ans:4,ok:"4 · 4 · 4 = 64 : la racine cubique de 64 vaut 4.",no:"Essaie 2 · 2 · 2, puis 3 · 3 · 3, puis 4 · 4 · 4…"},
+{d:"Un dé cubique a un volume de \\(64\\ \\text{cm}^3\\). Quelle est l'aire totale de ses six faces (en cm²) ?",ans:96,ok:"Arête : 4 cm (4 · 4 · 4 = 64, la question d'avant) ; une face : 16 cm² ; six faces : 96 cm².",no:"Trouve d'abord l'arête (quel nombre au cube donne 64 ?), puis l'aire d'une face, puis multiplie par 6."}],
+predict:{q:"Combien vaut 0,3² ?",choices:["0,9","0,09","0,6"],good:1,why:"0,3 · 0,3 = 0,09 : deux chiffres après la virgule. Élever au carré, c'est multiplier par lui-même, pas par 2 ni par 3."},
+defis:["Quel nombre positif a pour carré 144 ?","Quel nombre positif a pour carré 121 ?","Quel est le plus grand entier dont le carré est inférieur à 200 ?"],
+play:hunt({ask:true,label:"Ta réponse",
+show:(x,s)=>plain(nb(x)+"² = <b>"+nb(x*x)+"</b>"+(s===2?(x*x<200?" (sous 200)":" (dépasse 200)"):"")),
+wins:[W(12,"12² = 144 : √144 = 12."),W(11,"11² = 121 : √121 = 11."),W(14,"14² = 196 < 200 < 225 = 15².")]}),
+},
+pctvar:{
+predict:{q:"Un prix augmente de 10 %, puis baisse de 10 %. À la fin, il est…",choices:["revenu au prix de départ","plus bas qu'au départ","plus haut qu'au départ"],good:1,why:"100 → 110 (× 1,1) → 99 (× 0,9) : la baisse de 10 % porte sur 110, un montant plus grand. × 1,1 × 0,9 = × 0,99."},
+defis:["Un article à 80 CHF augmente de 25 %. Nouveau prix ?","Un article à 50 CHF baisse de 20 %. Nouveau prix ?","Un prix passe de 40 à 50 CHF. Augmentation en % ?"],
+play:hunt({ask:true,label:"Ta réponse",
+show:(x,s)=>plain(["80 · 1,25 (coefficient d'une hausse de 25 %)","50 · 0,8 (coefficient d'une baisse de 20 %)","hausse 10 CHF sur 40 CHF : 10/40"][s]+" ; tu proposes <b>"+nb(x)+"</b>"),
+wins:[W(100,"80 · 1,25 = 100 CHF."),W(40,"50 · 0,8 = 40 CHF."),W(25,"10/40 = 0,25 = 25 % : on divise par le prix de DÉPART.")]}),
 },
 });
 
-if(typeof manipLesson==="undefined")return;
+function tab(xs,s,x){const f=(t)=>2*t-3;const cells=s===2?[[x??"?",7]]:xs.map((t)=>[t,(s===0&&t===4)||(s===1&&t===0)?(x??"?"):f(t)]);
+return`<div class="act-out"><table style="margin:auto;border-collapse:collapse"><tr><th style="padding:4px 10px;border:1px solid var(--line)">x</th>${cells.map((c)=>`<td style="padding:4px 10px;border:1px solid var(--line)">${nb(c[0])==="NaN"?c[0]:String(c[0]).replace("-","−")}</td>`).join("")}</tr><tr><th style="padding:4px 10px;border:1px solid var(--line)">f(x) = 2x − 3</th>${cells.map((c)=>`<td style="padding:4px 10px;border:1px solid var(--line)">${String(c[1]).replace("-","−")}</td>`).join("")}</tr></table></div>`;}
 
-
-{
-const X=(v)=>160+v*14,LY=108;
-const E=[{c:3,d:5,txt:"|x − 3| = 5"},{c:3,d:5,txt:"|x − 3| = 5"},{c:-2,d:4,txt:"|x + 2| = 4"}];
-const ex=(x,c)=>"|"+n0(x)+(c<0?" + "+-c:" − "+c)+"| = |"+n0(x-c)+"| = "+Math.abs(x-c);
-ACTIVE.eqabs={
-
-retiens:{regle:"\\(|a - b|\\) est la distance entre \\(a\\) et \\(b\\) ; \\(|x + 2| = |x - (-2)|\\) est la distance entre \\(x\\) et \\(-2\\). \\(|A| = c\\) avec \\(c > 0\\) : \\(A = c\\) ou \\(A = -c\\), deux solutions. Avec \\(c < 0\\) : aucune solution.",exemple:["\\(|x - 3| = 5\\) : \\(x = 8\\) ou \\(x = -2\\)","\\(|x + 2| = 4\\) : \\(x = 2\\) ou \\(x = -6\\)","\\(|2x - 1| = 7\\) : \\(2x - 1 = 7\\) ou \\(2x - 1 = -7\\), \\(x = 4\\) ou \\(x = -3\\)"]},
-predict:{q:"Combien de solutions a l'équation \\(|x - 1| = 4\\) ?",choices:["2","1","aucune"],good:0,
-why:"|x − 1| est la distance entre x et 1. Deux nombres sont à distance 4 de 1 : 5 (à droite) et −3 (à gauche)."},
-defis:["|x − 3| est la distance entre x et 3. Glisse le point x pour que cette distance vaille 5.","Trouve l'autre solution de |x − 3| = 5.","|x + 2| = |x − (−2)| est la distance entre x et −2. Place x sur une solution de |x + 2| = 4."],
-play:manipLesson({W:320,H:150,aria:"droite graduée avec un point à placer",
-note:"Glisse le point rouge le long de la droite (ou flèches du clavier). On vérifie quand tu le lâches.",
-init:(s,prev)=>({x:s===1&&prev?prev.x:0,first:s===1&&prev?prev.x:null}),
-handles:(st)=>[{x:X(st.x),y:LY,label:"point x = "+n0(st.x),role:"slider",svg:dot("var(--margin)","x"),R:24}],
-move:(st,k,p)=>{st.x=clamp(Math.round((p.x-160)/ 14),-10,10);},
-nudge:(st,k,dx,dy)=>{st.x=clamp(st.x+dx+dy,-10,10);},
-draw:(st,s)=>{const c=E[s].c;let g=Tx(8,18,E[s].txt,"start",15,' font-weight="700"')+`<line x1="8" y1="${LY}" x2="312" y2="${LY}" stroke="var(--ink)" stroke-width="1.5"/>`;
-for(let v=-10;v<=10;v++)g+=`<line x1="${X(v)}" y1="${LY-(v%5?4:7)}" x2="${X(v)}" y2="${LY+(v%5?4:7)}" stroke="var(--ink)"/>`+(v%2===0&&v!==c?T(X(v),LY+22,n0(v),"middle",10):"");
-g+=`<circle cx="${X(c)}" cy="${LY}" r="5" fill="var(--ink)"/>`+Tx(X(c),LY+22,n0(c),"middle",11,' font-weight="800"');
-if(st.first!==null&&st.first!==undefined)g+=`<circle cx="${X(st.first)}" cy="${LY}" r="6" fill="var(--ok)" opacity=".7"/>`+Tx(X(st.first),LY+36,"trouvé","middle",9,' fill="var(--ok)"');
-const d=Math.abs(st.x-c);
-if(d)g+=`<line x1="${X(c)}" y1="${LY-30}" x2="${X(st.x)}" y2="${LY-30}" stroke="var(--blue)" stroke-width="3"/><line x1="${X(c)}" y1="${LY-36}" x2="${X(c)}" y2="${LY-24}" stroke="var(--blue)" stroke-width="2"/><line x1="${X(st.x)}" y1="${LY-36}" x2="${X(st.x)}" y2="${LY-24}" stroke="var(--blue)" stroke-width="2"/>`+Tx((X(c)+X(st.x))/ 2,LY-38,"distance "+d,"middle",12,' font-weight="700" fill="var(--blue)"');
-return g;},
-out:(st,s)=>`x = ${n0(st.x)} : <b>${ex(st.x,E[s].c)}</b>`,
-hint:(st,s)=>{const{c,d}=E[s];
-if(s===1&&st.x===st.first)return"C'est la solution déjà trouvée : cherche de l'autre côté de 3.";
-if(s===2&&Math.abs(st.x-2)===d&&Math.abs(st.x-c)!==d)return"Attention : |x + 2| mesure la distance à −2, pas à 2.";
-const e=Math.abs(st.x-c);return e===d?"":"La distance vaut "+e+" : il faut "+d+".";},
-goal:[(st)=>(Math.abs(st.x-3)===5?"x = "+n0(st.x)+" est à distance 5 de 3 : "+ex(st.x,3)+". Il y a une autre solution, de l'autre côté de 3.":""),
-(st)=>(Math.abs(st.x-3)===5&&st.x!==st.first?"Les deux solutions : x = −2 et x = 8, de part et d'autre de 3. Par le calcul : x − 3 = 5 ou x − 3 = −5.":""),
-(st)=>(Math.abs(st.x+2)===4?"|x + 2| = 4 : x = 2 ou x = −6, à distance 4 de −2. Par le calcul : x + 2 = 4 ou x + 2 = −4.":"")],
-ask:[null,{q:"Sans la droite : combien de solutions a |x + 4| = −2 ?",ans:0,ok:"Aucune : une valeur absolue est une distance, elle n'est jamais négative.",no:"Une distance peut-elle valoir −2 ?"},
-{q:"Sans la droite : quelle est la plus petite solution de |2x − 1| = 7 ?",ans:-3,ok:"2x − 1 = 7 ou 2x − 1 = −7 : x = 4 ou x = −3. La plus petite : −3.",no:"Écris les deux cas : 2x − 1 = 7 ou 2x − 1 = −7."}]}),
-};
-}
-
-
-{
-const AX=120,AY=232,HP=200,RP=92,HC=12,VF=640,px=HP/ HC;
-const vol=(h)=>VF*Math.pow(h/ HC,3);
-const r1=(v)=>nb(Math.round(v*10)/ 10);
-const TG=[80,270,10];
-ACTIVE.similmp={
-
-retiens:{regle:"Deux solides sont semblables si toutes les longueurs sont multipliées par le même rapport \\(k\\). Alors les volumes sont multipliés par \\(k^3\\).",exemple:["Verre conique rempli à mi-hauteur : \\(\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}\\) du volume","Rempli à mi-hauteur, il contient 30 mL : plein, \\(8 \\cdot 30 = 240\\) mL"]},
-predict:{q:"Un verre conique est rempli jusqu'à la moitié de sa hauteur. Il contient…",choices:["la moitié de son volume","le quart de son volume","le huitième de son volume"],good:2,
-why:"Le liquide forme un petit cône semblable au verre, de rapport k = 1/2 : les longueurs sont divisées par 2, le volume par 2³ = 8."},
-defis:["Le verre plein (12 cm de haut) contient 640 mL. Tire la surface du liquide pour qu'il contienne 80 mL.","Remplis-le pour qu'il contienne 270 mL.","Et pour qu'il ne contienne que 10 mL."],
-play:manipLesson({W:320,H:250,aria:"verre conique avec un niveau de liquide à régler",
-note:"Glisse la poignée rouge le long de la règle : le niveau du liquide suit. On vérifie quand tu la lâches.",
-init:(s,prev)=>({h:prev?prev.h:12}),
-handles:(st)=>[{x:262,y:AY-st.h*px,label:"niveau du liquide, "+nb(st.h)+" cm",role:"slider",svg:dot("var(--margin)",""),R:24}],
-move:(st,k,p)=>{st.h=clamp(Math.round(((AY-p.y)/ px)*2)/ 2,0.5,12);},
-nudge:(st,k,dx,dy)=>{st.h=clamp(st.h+0.5*(dx+dy),0.5,12);},
-draw:(st)=>{const yl=AY-st.h*px,w=(RP*st.h)/ HC;
-let g=`<polygon points="${AX},${AY} ${AX-w},${yl} ${AX+w},${yl}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>`;
-g+=`<polyline points="${AX-RP},${AY-HP} ${AX},${AY} ${AX+RP},${AY-HP}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+L(AX-RP,AY-HP,AX+RP,AY-HP,"f-line",1);
-g+=`<line x1="${AX+w}" y1="${yl}" x2="262" y2="${yl}" stroke="var(--margin)" stroke-dasharray="4 3"/>`+`<line x1="248" y1="${AY}" x2="248" y2="${AY-HP}" stroke="var(--ink)" stroke-width="1.5"/>`;
-for(let c=0;c<=HC;c++)g+=`<line x1="${c%2?244:240}" y1="${AY-c*px}" x2="248" y2="${AY-c*px}" stroke="var(--ink)"/>`+(c%2?"":T(236,AY-c*px+4,String(c),"end",9));
-g+=T(248,AY+14,"cm","middle",9)+Tx(AX,AY-HP-6,"plein : 640 mL","middle",11,' fill="var(--ink-soft)"');
-return g;},
-out:(st)=>{const k=st.h/ HC;return`h = ${nb(st.h)} cm : k = ${nb(st.h)} ÷ 12 ≈ ${nb(Math.round(k*1000)/ 1000)} ; volume = k³ · 640 ≈ <b>${r1(vol(st.h))} mL</b>`;},
-hint:(st,s)=>{const v=vol(st.h),t=TG[s];
-if(s===0&&st.h===1.5)return"Hauteur divisée par 8 : le volume est divisé par bien plus. Le volume suit k³, pas k.";
-return Math.abs(v-t)<1e-9?"":v<t?"Pas assez : monte le niveau.":"Trop : baisse le niveau.";},
-goal:[(st)=>(st.h===6?"h = 6 cm : k = 0,5 et 0,5³ = 0,125, soit 640 ÷ 8 = 80 mL. À mi-hauteur, le verre n'est rempli qu'au huitième !":""),
-(st)=>(st.h===9?"h = 9 cm : k = 0,75 et 0,75³ = 0,421875 : 0,421875 · 640 = 270 mL. Aux trois quarts de la hauteur, moins de la moitié du volume.":""),
-(st)=>(st.h===3?"h = 3 cm : k = 0,25 et 0,25³ = 1/64 : 640 ÷ 64 = 10 mL.":"")],
-ask:[{q:"Sans la figure : un verre conique de 10 cm, rempli jusqu'à 5 cm, contient 30 mL. Combien contient-il plein (en mL) ?",ans:240,ok:"k = 0,5, le volume est divisé par 8 : plein, il contient 8 · 30 = 240 mL.",no:"Le liquide est un cône de rapport 1/2 : son volume est 2³ = 8 fois plus petit que le verre plein."},null,
-{q:"Sans la figure : jusqu'à quelle hauteur (au dixième de cm) faut-il remplir ce verre de 12 cm pour qu'il soit à moitié plein ?",ans:9.5,ok:"k³ = 0,5, donc k = ∛0,5 ≈ 0,794 et h ≈ 0,794 · 12 ≈ 9,5 cm.",no:"Le volume est multiplié par k³ = 0,5 : calcule k = ∛0,5, puis h = 12k."}]}),
-};
-}
-
+function grid(t){const u=22;let g="";for(let i=1;i<=6;i++){g+=T(70+i*u,14,i)+T(56,28+i*u-6,i);for(let j=1;j<=6;j++)g+=`<rect x="${59+i*u}" y="${10+j*u-6}" width="${u}" height="${u}" class="${i+j===t?"f-fill":"f-soft"}" stroke="var(--ink)" stroke-width="0.4"/>`+T(70+i*u,26+j*u-6+1,i+j,"middle",9);}
+return svg(320,160,g,"tableau des sommes de deux dés");}
 })();
-
 

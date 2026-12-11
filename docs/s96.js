@@ -1,93 +1,160 @@
 
-
-
-
-
-
-
 (function(){
-if(typeof VARX==="undefined"||typeof solsetSpec==="undefined")return;
+if(typeof VARX==="undefined")return;
 const pk=(a)=>a[Math.floor(R.rand()*a.length)];
-const ri=(a,b)=>R.int(a,b);
-const sh=(a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const inf=(v)=>(v===Infinity?"+\\infty":v===-Infinity?"-\\infty":String(v));
-const IT=(ivs)=>ivs.map(([a,ac,b,bc])=>(ac?"[":"]")+inf(a)+" \\,;\\, "+inf(b)+(bc?"]":"[")).join(" \\cup ");
+const r6=(v)=>Math.round(v*1e6)/ 1e6;
+const D=(v)=>{const s=r6(v)<0?"-":"";let[i,f]=String(Math.abs(r6(v))).split(".");if(i.length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return s+i+(f?"{,}"+f:"");};
 const TR=(v,m)=>({v,m});
-const Qv=(q,value,sol,o={})=>{const x={q,spec:{kind:"value",value},sol,guide:o.guide,traps:(o.traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>1e-9),ctx:o.ctx,co:[12]};if(o.shownOk)x.shownOk=true;return x;};
-const QS=(q,ivs,sol,o={})=>({q,spec:solsetSpec(ivs),sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,co:[12],canon:SolSet.show(ivs,false)});
-const GSS=(ask,ivs,sol)=>({ask,spec:solsetSpec(ivs),sol});
-const TS=(ivs,m)=>({spec:solsetSpec(ivs),m});
+const keep=(value,traps)=>{const seen=new Set();return(traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>1e-9&&!seen.has(r6(t.v))&&seen.add(r6(t.v)));};
+const Qv=(q,value,sol,o={})=>{const x={q,spec:Object.assign({kind:"value",value},o.radical?{radical:true}:{}),sol,guide:o.guide,traps:keep(value,o.traps),ctx:o.ctx,co:[11]};if(o.canon)x.canon=o.canon;if(o.fig)x.fig=o.fig;if(o.shownOk)x.shownOk=true;if(o.hint)x.hint=o.hint;return x;};
+const choose=(q,opts,sol,o)=>{const k=opts.findIndex((x)=>x[1])+1;
+return Object.assign(Qv(q+opts.map((x,i)=>"<br>("+(i+1)+") "+x[0]).join("")+"<br>Écris son numéro.",k,"Réponse ("+k+") : "+sol,
+{ctx:o.ctx,fig:o.fig,hint:o.hint,guide:(o.guide||[]).concat([GS("Numéro de la bonne réponse ?",k,"("+k+") : "+opts[k-1][0]+".")]),traps:opts.map((x,i)=>(x[1]?null:TR(i+1,"("+(i+1)+") : "+x[2]))).filter(Boolean)}),{choix:opts.length,shownOk:true});};
+const sqf=(n)=>{let k=1,m=n;for(let p=2;p*p<=m;p++)while(m%(p*p)===0){m/=p*p;k*=p;}return[k,m];};
+const rT=(k,m)=>(m===1?String(k):(k===1?"":k)+"\\sqrt{"+m+"}");
 const old=(id,lv,ctxs)=>()=>{const fs=[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co),((typeof VARX!=="undefined"&&VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.co));
-const hit=(c)=>ctxs.some((x)=>(x.endsWith("*")?String(c||"").startsWith(x.slice(0,-1)):x===c));
-for(let t=0;t<80;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&hit(q.ctx))return Object.assign(q,{co:[12]});}return null;};
-const L12={},T12={},C12L={};
-const add=(id,lv,fns)=>{(L12[id]=L12[id]||{})[lv]=()=>{for(let t=0;t<14;t++){let q=null;try{q=pk(fns)();}catch(e){q=null;}if(q){q.co=[12];return q;}}return GEN[id](lv);};};
+for(let t=0;t<40;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&ctxs.includes(q.ctx))return Object.assign(q,{co:[11]});}return null;};
+const NOMS=[["A","B","C"],["D","E","F"],["R","S","T"],["K","L","M"]];
 
 
-const difference=()=>{for(let t=0;t<30;t++){const a=ri(-9,-2),b=a+ri(5,10),c=a+ri(1,4),d=c+ri(1,3),ac=R.rand()<0.5,bc=R.rand()<0.5,cc=R.rand()<0.5,dc=R.rand()<0.5;if(d>=b)continue;
-const A=[a,ac,b,bc],B=[c,cc,d,dc],res=[[a,ac,c,!cc],[d,!dc,b,bc]];
-return QS("On donne "+M("A = "+IT([A]))+" et "+M("B = "+IT([B]))+". Écris "+M("A \\setminus B")+" (les éléments de "+M("A")+" qui ne sont pas dans "+M("B")+") à l'aide d'intervalles.",res,
-"On enlève "+M("B")+" du milieu de "+M("A")+" : il reste deux morceaux, "+M(IT(res))+" ; les bornes de "+M("B")+" changent de crochet.",
-{ctx:"difference",guide:[GSS("Morceau de gauche ?",[res[0]],M(IT([res[0]]))+"."),GSS("Réponse (les deux morceaux, avec ∪) ?",res,M(IT(res))+".")],traps:[TS([B],"Ça, c'est "+M("B")+" (ou "+M("A \\cap B")+") : on veut ce qui RESTE de "+M("A")+"."),TS([[a,ac,c,cc],[d,dc,b,bc]],"Les bornes de "+M("B")+" appartiennent à "+M("B")+" : elles sont retirées de "+M("A")+" (crochet tourné vers l'extérieur) si "+M("B")+" les contient.")]});}return null;};
-const NOMBRES=[["-3","Z"],["0{,}5","Q"],["\\sqrt{16}","N"],["\\frac{2}{3}","Q"],["\\sqrt{2}","R"],["\\pi","R"],["-\\frac{12}{4}","Z"],["0{,}\\overline{3}","Q"],["\\sqrt{7}","R"],["-\\sqrt{9}","Z"],["\\frac{22}{7}","Q"],["1{,}414","Q"],["\\sqrt{0{,}25}","Q"],["\\frac{\\sqrt{8}}{\\sqrt{2}}","N"],["2\\pi","R"],["-0{,}\\overline{12}","Q"],["\\sqrt{50}","R"],["\\frac{18}{6}","N"],["1 + \\sqrt{3}","R"],["-\\frac{7}{2}","Q"]];
-const RANG={N:0,Z:1,Q:2,R:3},NOMSET={N:"\\mathbb{N}",Z:"\\mathbb{Z}",Q:"\\mathbb{Q}"};
-const classer=(lv)=>()=>{const L=sh(NOMBRES).slice(0,lv===1?5:6),set=lv===1?pk(["N","Z"]):pk(["Q","Z"]),ins=L.filter((x)=>RANG[x[1]]<=RANG[set]),irr=L.filter((x)=>x[1]==="R");
-const ask=lv===1?"appartiennent à "+M(NOMSET[set]):pk([0,1])?"appartiennent à "+M(NOMSET[set]):"sont irrationnels (dans "+M("\\mathbb{R} \\setminus \\mathbb{Q}")+")",irrQ=/irrationnels/.test(ask),v=irrQ?irr.length:ins.length;
-if(v<1||v===L.length)return null;
-return Qv("Parmi les nombres "+L.map((x)=>M(x[0])).join(" ; ")+", combien "+ask+" ?",v,(irrQ?"Irrationnels : "+(irr.map((x)=>M(x[0])).join(", ")||"aucun"):"Dans "+M(NOMSET[set])+" : "+ins.map((x)=>M(x[0])).join(", "))+", soit "+M(v)+" nombre"+(v>1?"s":"")+". Simplifie d'abord ("+M("\\sqrt{16} = 4")+", "+M("-\\frac{12}{4} = -3")+"…) ; un nombre périodique est rationnel ; "+M("\\sqrt{2}")+", "+M("\\pi")+" ne le sont pas.",
-{ctx:lv===1?"classer":"classer2",shownOk:true,guide:[Qv("Combien ?",v,M(v)+".")].map((g)=>({ask:"Combien ?",spec:g.spec,sol:g.sol})),
-traps:[TR(irrQ?irr.length+L.filter((x)=>/overline/.test(x[0])).length:L.filter((x)=>RANG[x[1]]<=RANG[set]&&!/sqrt|frac/.test(x[0])).length,irrQ?"Un nombre périodique est rationnel (c'est une fraction).":"Simplifie d'abord : "+M("\\sqrt{16}")+" ou "+M("\\frac{18}{6}")+" sont des entiers.")]});};
-const VENN=[[20,30,(n)=>"Dans une classe de "+n+" élèves","font du football","font du ski","font les deux","ne font ni l'un ni l'autre","ne font ni football ni ski"],
-[30,80,(n)=>"Un club de musique compte "+n+" membres","jouent du piano","chantent dans le chœur","font les deux","ne font ni l'un ni l'autre","ne font ni piano ni chant"],
-[80,200,(n)=>"On a interrogé "+n+" personnes","parlent anglais","parlent allemand","parlent les deux langues","ne parlent aucune des deux","ne parlent ni anglais ni allemand"],
-[120,400,(n)=>"Dans un collège de "+n+" élèves","ont un vélo","ont une trottinette","ont les deux","n'ont ni l'un ni l'autre","n'ont ni vélo ni trottinette"]];
-const venn=(lv)=>()=>{for(let t=0;t<40;t++){const[lo,hi,intro,A,B,both,none2,none3]=pk(VENN);
-const n=ri(lo,hi),a=ri(Math.ceil(n/ 4),Math.floor(n*0.7)),b=ri(Math.ceil(n/ 5),Math.floor(n*0.6)),x=ri(2,Math.min(a,b)-2),none=n-(a+b-x);if(none<1||x>=Math.min(a,b)||a===b)continue;
-if(lv===2)return Qv(intro(n)+" : "+a+" "+A+", "+b+" "+B+" et "+x+" "+both+". Combien "+none2+" ?",none,
-"Au moins l'un des deux : "+M(a+" + "+b+" - "+x+" = "+(a+b-x))+" (les "+x+" sont comptés deux fois dans "+M(a+" + "+b)+") ; "+M(n+" - "+(a+b-x)+" = "+none)+".",
-{ctx:"venn",guide:[GS("Combien seulement dans le premier groupe ?",a-x,M(a+" - "+x+" = "+(a-x))+"."),GS("Combien dans au moins un des deux groupes ?",a+b-x,M((a-x)+" + "+b+" = "+(a+b-x))+"."),GS("Ni l'un ni l'autre ?",none,M(none)+".")],
-traps:[TR(n-a-b,"Les "+x+" qui sont dans les deux groupes ont été retirés deux fois."),TR(n-a-b-x,"On AJOUTE l'intersection, comptée deux fois dans "+a+" + "+b+".")]});
-return Qv(intro(n)+" : "+a+" "+A+", "+b+" "+B+" et "+none+" "+none3+". Combien "+both+" ?",x,
-"Au moins l'un des deux : "+M(n+" - "+none+" = "+(n-none))+" ; "+M("|A \\cup B| = |A| + |B| - |A \\cap B|")+" donne "+M("|A \\cap B| = "+a+" + "+b+" - "+(n-none)+" = "+x)+".",
-{ctx:"venn-deux",guide:[GS("Combien dans au moins un des deux groupes ?",n-none,M(n+" - "+none+" = "+(n-none))+"."),GS("Dans les deux ?",x,M(a+" + "+b+" - "+(n-none)+" = "+x)+".")],
-traps:[TR(a+b-n,"Il faut d'abord retirer ceux qui ne sont dans aucun groupe."),TR(n-none-a,"On cherche l'intersection : "+M("|A| + |B| - |A \\cup B|")+".")]});}return null;};
-add("ensembles",1,[old("ensembles",1,["ecrire-int"]),old("ensembles",1,["compte-ferme","compte-ouvert"]),old("ensembles",1,["plus-grand-entier","plus-petit-entier"]),old("ensembles",2,["inter"]),classer(1)]);
-add("ensembles",2,[old("ensembles",2,["union","complement"]),old("ensembles",2,["inter-compte"]),difference,classer(2),venn(2),old("ensembles",3,["double-ineq"])]);
-add("ensembles",3,[old("ensembles",3,["distance"]),old("ensembles",3,["double-ineq"]),old("ensembles",3,["inter-infini"]),venn(3)]);
-T12.ensembles=[["Intervalles : écrire, lire, compter les entiers",["ecrire-int","compte-ferme","compte-ouvert","plus-grand-entier","plus-petit-entier"]],["Intersection, réunion, différence, complémentaire",["inter","inter-compte","union","complement","difference","inter-infini"]],["Inégalités et distance → intervalle",["double-ineq","distance"]],["Ensembles de nombres ℕ, ℤ, ℚ, ℝ",["classer","classer2"]],["Diagrammes de Venn (dénombrer)",["venn","venn-deux"]]];
-C12L.ensembles=["Intervalles, intersection, ℕ et ℤ","Réunion, différence A \\ B, ℚ et irrationnels, Venn","Distance, inégalités doubles, intersection de Venn"];
-
-
-add("demoalg",1,[old("demoalg",2,["impairs-somme","impairs-trois","carres-ecart","diff-carres-a"]),old("demoalg",2,["carre-b","carre-exemple"]),old("demoalg",2,["divbank-*"])]);
-add("demoalg",2,[old("demoalg",3,["critere-11"]),old("demoalg",3,["carre-produit","prog-constant"]),old("demoalg",3,["critere-9"]),old("demoalg",2,["divbank-*"])]);
-add("demoalg",3,[old("demoalg",3,["absurde-*"]),old("demoalg",3,["critere-7"]),old("demoalg",3,["prog-carres"]),old("demoalg",2,["divbank-*"])]);
-T12.demoalg=[["Démontrer une divisibilité en mettant en évidence",["impairs-somme","impairs-trois","carres-ecart","diff-carres-a","critere-11"]],["Démontrer avec une identité (carré, programme de calcul)",["carre-b","carre-exemple","carre-produit","prog-carres","prog-constant"]],["Trouver et démontrer un diviseur toujours présent",["divbank-*"]],["Démontrer un critère de divisibilité, raisonner par l'absurde",["critere-7","critere-9","absurde-*"]]];
-C12L.demoalg=["Mise en évidence, identités, diviseur toujours présent","Critères par 9 et 11, programmes de calcul","Irrationalité par l'absurde, critère par 7"];
+const quelTheoreme=()=>{const[A,B,C]=pk(NOMS),k=R.int(0,2),t=pk([[6,8,10],[5,12,13],[9,12,15],[8,15,17]]),u=pk([[6,8,11],[5,12,14],[7,9,12],[8,10,13]]);
+const sit=[
+"Le triangle "+M(A+B+C)+" est rectangle en "+M(A)+", avec "+M(A+B+" = "+t[0])+" cm et "+M(A+C+" = "+t[1])+" cm. On veut calculer "+M(B+C)+".",
+"Dans le triangle "+M(A+B+C)+", "+M(A+B+" = "+t[0])+" cm, "+M(A+C+" = "+t[1])+" cm et "+M(B+C+" = "+t[2])+" cm. On a calculé "+M(A+B+"^2 + "+A+C+"^2 = "+(t[0]**2+t[1]**2))+" et "+M(B+C+"^2 = "+t[2]**2)+". On veut montrer que le triangle est rectangle.",
+"Dans le triangle "+M(A+B+C)+", "+M(A+B+" = "+u[0])+" cm, "+M(A+C+" = "+u[1])+" cm et "+M(B+C+" = "+u[2])+" cm. On a calculé "+M(A+B+"^2 + "+A+C+"^2 = "+(u[0]**2+u[1]**2))+" et "+M(B+C+"^2 = "+u[2]**2)+". On veut montrer qu'il n'est pas rectangle."][k];
+const opts=[["le théorème de Pythagore",k===0,"le théorème sert à CALCULER un côté d'un triangle qu'on SAIT rectangle."],["la réciproque du théorème de Pythagore",k===1,"la réciproque sert à MONTRER qu'un triangle EST rectangle (égalité vérifiée)."],["la contraposée du théorème de Pythagore",k===2,"la contraposée sert à montrer qu'un triangle N'EST PAS rectangle (égalité fausse)."]];
+return choose(sit+" Quel énoncé utilises-tu ?",opts,["on sait que le triangle est rectangle et on calcule un côté : théorème de Pythagore.","l'égalité est vérifiée, on conclut que le triangle est rectangle : réciproque.","l'égalité est fausse ("+(u[0]**2+u[1]**2)+" ≠ "+u[2]**2+"), on conclut qu'il n'est pas rectangle : contraposée."][k],
+{ctx:"quel-theoreme",guide:[GS("Sait-on déjà que le triangle est rectangle ? (1 = oui, 0 = non)",k===0?1:0,k===0?"Oui : on peut CALCULER un côté avec le théorème.":"Non : c'est ce qu'on veut savoir.")]});};
 
 
 
-const TA=["consecutifs-petit","consecutifs-grand","consecutifs-milieu","carre-impair","double-impair","pair-impair","produit-pairs","impairs-consecutifs","carre-pair"];
-add("tradalg",1,[old("tradalg",1,TA),old("tradalg",1,["reste"]),old("tradalg",1,["unites"])]);
-add("tradalg",2,[old("tradalg",2,["moyenne-consecutifs","multiples-consecutifs"]),old("tradalg",2,["diff-carres"]),old("tradalg",2,["reste-double"]),old("tradalg",3,["diff-renverse2","somme-renverse"])]);
-add("tradalg",3,[old("tradalg",3,["quotient-reste-max","quotient-reste-nb"]),old("tradalg",3,["diff-renverse2","diff-renverse3","somme-renverse"]),old("tradalg",3,["impairs-somme","trois-chiffres"])]);
-add("contrex",1,[old("contrex",1,["premier-*","multiple-produit"]),old("contrex",1,["lequel-*"]),old("contrex",2,["compter-ce-*"])]);
-add("contrex",2,[old("contrex",2,["compter-ce-*"]),old("contrex",2,["si-premier-*"]),old("contrex",2,["lesquelles-fausses"])]);
-add("contrex",3,[old("contrex",3,["ce-cxx","ce-cx","ce-x3"]),old("contrex",3,["m-consecutifs"]),old("contrex",3,["existe-*"]),old("contrex",2,["si-premier-*"])]);
-const TT={
-tradalg:[["Écrire un pair, un impair, des consécutifs avec une lettre (et réduire)",TA.concat(["moyenne-consecutifs","multiples-consecutifs","diff-carres"])],
-["Restes de divisions euclidiennes en langage algébrique",["reste","reste-double","quotient-reste-max","quotient-reste-nb"]],
-["Chiffre des unités, nombres renversés (10k + c, 10a + b)",["unites","diff-renverse2","diff-renverse3","somme-renverse"]],
-["Résoudre un problème d'entiers en le traduisant",["impairs-somme","trois-chiffres"]]],
-contrex:[["Trouver le plus petit contre-exemple",["premier-*","multiple-produit","si-premier-*"]],["Reconnaître un contre-exemple, des conjectures fausses",["lequel-*","lesquelles-fausses"]],["Compter ou décrire tous les contre-exemples",["compter-ce-*","ce-cxx","ce-cx","ce-x3","m-consecutifs"]],["Existe-t-il ? Prouver ou réfuter",["existe-*"]]],
-implication:[["Réciproque et contraposée : les écrire, compter les vraies",["reconnaitre-rec","reconnaitre-contra","compte-*"]],["Quelles implications sont vraies ? (équivalence)",["sens-*","multiples-ab","reels-*"]],["Raisonnements de la vie courante",["vie-*"]],["Nier une proposition (et, ou, si… alors)",["negation-*"]],["Contre-exemple à une réciproque, démontrer par la contraposée",["ce-reciproque","contraposee-*"]]]};
-for(const id of Object.keys(TT))T12[id]=TT[id];
 
-globalThis.NO12B=(id,lv)=>(L12[id]&&L12[id][lv]?L12[id][lv]():null);
-globalThis.PRET12=(globalThis.PRET12||[]).concat(Object.keys(L12));
-for(const id of Object.keys(L12))for(const lv of[1,2,3]){const f=()=>NO12B(id,lv);f.co=[12];f.only=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);}
-const prof12=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===12);};
-const getter=(O,id,v12)=>{if(!O)return;const d0=Object.getOwnPropertyDescriptor(O,id),prev=()=>(d0?(d0.get?d0.get.call(O):d0.value):undefined);
-Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof12()?v12:prev()),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
-for(const id of Object.keys(T12)){if(typeof TECH!=="undefined")getter(TECH,id,T12[id]);if(typeof COMPS!=="undefined"&&C12L[id])getter(COMPS,id,C12L[id]);}
+
+const rectOpts=(A,B,C,sq)=>{const S=sq.slice().sort((x,y)=>x[0]-y[0]),mx=S[2][0],right=S[0][0]+S[1][0]===mx,at=right?S[2][1]:null,opp=sq.filter((x)=>x[0]===mx).map((x)=>x[1]);
+const m=(v)=>right?(v?"l'angle droit est en face du PLUS GRAND côté : quel côté a le plus grand carré ? Le sommet cherché n'est pas sur ce côté.":"compare le plus grand carré à la somme des deux autres : sont-ils égaux ?")
+:opp.includes(v)?"c'est bien en face du plus grand côté qu'il faudrait l'angle droit, mais vérifie l'égalité : la somme des deux plus petits carrés vaut-elle EXACTEMENT le plus grand ?"
+:"vérifie d'abord l'égalité : la somme des deux plus petits carrés vaut-elle exactement le plus grand ? (Et l'angle droit ne pourrait être qu'en face du plus grand côté.)";
+return{S,right,at,opts:[["oui, rectangle en "+M(A),at===A,m(A)],["oui, rectangle en "+M(B),at===B,m(B)],["oui, rectangle en "+M(C),at===C,m(C)],["non, il n'est pas rectangle",!right,m(null)]]};};
+const HRR="Pour chaque côté, trace le triangle rectangle des écarts : côté² = (écart des abscisses)² + (écart des ordonnées)². Puis compare le plus grand carré à la somme des deux autres.";
+
+
+const repereRect=(hard)=>()=>{const[A,B,C]=pk(NOMS);let P,ok;
+for(let t=0;t<30;t++){const V=[R.int(-4,3),R.int(-3,3)],p=R.int(1,4)*pk([-1,1]),q=R.int(1,4)*pk([-1,1]),k=pk([1,2,1]),u=[p,q],w=[-k*q,k*p];
+ok=R.rand()<0.7;const W=ok?w:[w[0]+pk([-1,1]),w[1]];const pts=[V,[V[0]+u[0],V[1]+u[1]],[V[0]+W[0],V[1]+W[1]]];
+if(pts.some(([x,y])=>Math.abs(x)>8||Math.abs(y)>8))continue;const r=R.int(0,2);P=[pts[r],pts[(r+1)%3],pts[(r+2)%3]];break;}
+if(!P)return null;
+if(hard){P=P.map(([x,y])=>[x/ 2,y/ 2]);if(P.flat().filter((x)=>!Number.isInteger(x)).length<2)return null;}
+const d2=(X,Y)=>(X[0]-Y[0])**2+(X[1]-Y[1])**2,ab=d2(P[0],P[1]),bc=d2(P[1],P[2]),ac=d2(P[0],P[2]),S=[[ab,C],[bc,A],[ac,B]].sort((x,y)=>x[0]-y[0]);
+const right=S[0][0]+S[1][0]===S[2][0],at=right?S[2][1]:null;if(!right&&Math.abs(S[0][0]+S[1][0]-S[2][0])>(hard?1.5:6))return null;
+const pt=(n,X)=>M(n+"("+D(X[0])+" \\,;\\, "+D(X[1])+")");
+const opts=rectOpts(A,B,C,[[ab,C],[bc,A],[ac,B]]).opts;
+return choose("Dans un repère orthonormé, "+pt(A,P[0])+", "+pt(B,P[1])+" et "+pt(C,P[2])+". Calcule "+M(A+B+"^2")+", "+M(B+C+"^2")+" et "+M(A+C+"^2")+" (inutile de calculer les longueurs), puis dis si le triangle "+M(A+B+C)+" est rectangle.",opts,
+M(A+B+"^2 = "+D(ab))+", "+M(B+C+"^2 = "+D(bc))+", "+M(A+C+"^2 = "+D(ac))+". "+(right?M(D(S[0][0])+" + "+D(S[1][0])+" = "+D(S[2][0]))+" : réciproque, rectangle en "+M(at)+" (sommet opposé au plus grand côté).":M(D(S[0][0])+" + "+D(S[1][0])+" = "+D(S[0][0]+S[1][0])+" \\neq "+D(S[2][0]))+" : contraposée, il n'est pas rectangle."),
+{ctx:hard?"repere-rect2":"repere-rect",hint:HRR,guide:[GS(M(A+B+"^2")+" = (différence des x)² + (différence des y)² = ?",ab,M("("+D(P[1][0]-P[0][0])+")^2 + ("+D(P[1][1]-P[0][1])+")^2 = "+D(ab))+"."),GS(M(B+C+"^2")+" = ?",bc,M(D(bc))+"."),GS(M(A+C+"^2")+" = ?",ac,M(D(ac))+"."),GS("Somme des deux plus petits carrés ?",S[0][0]+S[1][0],M(D(S[0][0])+" + "+D(S[1][0])+" = "+D(S[0][0]+S[1][0]))+(right?", égal au plus grand carré.":", différent du plus grand carré ("+D(S[2][0])+")."))]});};
+
+
+
+
+const shuf3=(a)=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const racSommet=()=>{const[A,B,C]=pk(NOMS),POOL=[2,3,5,8,12,18,20,27,45,50,9,16,25,36,7,28,32,48];
+for(let t=0;t<60;t++){const p=pk(POOL),q=pk(POOL),ok=R.rand()<0.65,s3=p+q+(ok?0:pk([-2,-1,1,2]));if(s3<=Math.max(p,q))continue;
+const sq3=[p,q,s3],rad=sq3.filter((n)=>!Number.isInteger(Math.sqrt(n))).length;if(rad<2)continue;
+const sides=shuf3(sq3),sq=[[sides[0],C],[sides[1],A],[sides[2],B]],R0=rectOpts(A,B,C,sq);
+const L=(n)=>{const[k,m]=sqf(n);return rT(k,m);},sq2=(n)=>{const[k,m]=sqf(n);return m===1?M(k+"^2 = "+n):k===1?M("(\\sqrt{"+m+"})^2 = "+n):M("("+k+"\\sqrt{"+m+"})^2 = "+k+"^2 \\cdot "+m+" = "+n);};
+const sd=[[A+B,sides[0]],[B+C,sides[1]],[A+C,sides[2]]];
+return choose("Le triangle "+M(A+B+C)+" a pour côtés "+sd.map(([nm,n])=>M(nm+" = "+L(n))+" cm").join(", ")+". Est-il rectangle ? Si oui, en quel sommet ?",R0.opts,
+sd.map(([nm,n])=>sq2(n)).join(" ; ")+". "+(R0.right?M(R0.S[0][0]+" + "+R0.S[1][0]+" = "+R0.S[2][0])+" : réciproque, rectangle en "+M(R0.at)+" (en face du plus grand côté).":M(R0.S[0][0]+" + "+R0.S[1][0]+" = "+(R0.S[0][0]+R0.S[1][0])+" \\neq "+R0.S[2][0])+" : contraposée, il n'est pas rectangle."),
+{ctx:"rac-sommet",hint:"Élève chaque côté au carré : (a√b)² = a² · b. Puis compare le plus grand carré à la somme des deux autres ; l'angle droit est en face du plus grand côté.",
+guide:sd.map(([nm,n])=>GS(M(nm+"^2")+" = ?",n,sq2(n)+".")).concat([GS("Somme des deux plus petits carrés ?",R0.S[0][0]+R0.S[1][0],M(R0.S[0][0]+" + "+R0.S[1][0]+" = "+(R0.S[0][0]+R0.S[1][0]))+(R0.right?", égal au plus grand carré.":", différent du plus grand carré ("+R0.S[2][0]+")."))])});}
+return null;};
+
+
+
+const repereInv=()=>{for(let t=0;t<40;t++){const[a,b,c]=pk([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[8,15,17],[15,8,17]]),x1=R.int(-5,4),y1=R.int(-4,4),y2=y1+b*pk([-1,1]),x=x1+a;
+if(!x1||[y1,y2,c,a,b].includes(x)||Math.abs(y2)>12)continue;
+const P=(n,X,Y)=>M(n+"("+X+" \\,;\\, "+Y+")");
+return Qv("Dans un repère orthonormé (unité : 1 cm), "+P("A",x1,y1)+" et "+P("B","x",y2)+", avec "+M("x > "+x1)+". On sait que "+M("AB = "+c)+" cm. Calcule "+M("x")+".",x,
+"Écart vertical : "+M("|"+y2+" - "+(y1<0?"("+y1+")":y1)+"| = "+b)+". "+M("AB")+" est l'hypoténuse : écart horizontal au carré "+M("= "+c+"^2 - "+b+"^2 = "+(c*c-b*b))+", écart "+M(a)+". Donc "+M("x = "+x1+" + "+a+" = "+x)+".",
+{ctx:"repere-inv",hint:"Trace le triangle rectangle : ses cathètes sont l'écart des abscisses et l'écart des ordonnées ; ici on connaît l'hypoténuse AB, donc on soustrait.",
+guide:[GS("Écart vertical entre "+M("A")+" et "+M("B")+" ?",b,M(b)+"."),GS("Écart horizontal au carré : "+M(c+"^2 - "+b+"^2")+" = ?",c*c-b*b,M(c*c-b*b)+"."),GS("Écart horizontal ?",a,M(a)+"."),GS(M("x = "+x1+" + \\text{écart}")+" = ?",x,M(x)+".")],
+traps:[TR(a,"C'est l'écart des abscisses : "+M("x")+" vaut l'abscisse de "+M("A")+" plus cet écart."),TR(x1-a,M("x > "+x1)+" : on ajoute l'écart à l'abscisse de "+M("A")+"."),TR(x1+Math.sqrt(c*c+b*b),M("AB")+" est l'hypoténuse : pour l'écart horizontal, on soustrait les carrés.")]});}
+return null;};
+
+
+const cathRad=()=>{const[A,B,C]=pk(NOMS);let a,m,b,n,k,r;
+for(let t=0;t<60;t++){a=R.int(2,7);m=pk([2,3,5,6,7,10]);b=R.int(2,6);n=pk([2,3,5,6,10]);const v=a*a*m-b*b*n;if(v<=1||m===n)continue;[k,r]=sqf(v);if(r>1&&k>1)break;r=0;}
+if(!r)return null;const H=a*a*m,L=b*b*n,val=k*Math.sqrt(r);
+return Qv("Le triangle "+M(A+B+C)+" est rectangle en "+M(B)+". On donne "+M(A+C+" = "+a+"\\sqrt{"+m+"}")+" cm et "+M(A+B+" = "+b+"\\sqrt{"+n+"}")+" cm. Calcule "+M(B+C)+" en valeur exacte, sous la forme "+M("a\\sqrt{b}")+" avec "+M("b")+" le plus petit possible.",val,
+"Rectangle en "+M(B)+" : "+M(A+C)+" est l'hypoténuse. "+M(B+C+"^2 = "+A+C+"^2 - "+A+B+"^2 = ("+a+"\\sqrt{"+m+"})^2 - ("+b+"\\sqrt{"+n+"})^2 = "+H+" - "+L+" = "+(H-L))+", donc "+M(B+C+" = \\sqrt{"+(H-L)+"} = "+rT(k,r))+" cm.",
+{ctx:"cath-radicaux",radical:true,canon:k+"√"+r,fig:GF.rightTri(1,1.6,{names:[B,C,A],la:"",lb:"",lc:""}),
+guide:[GS(M("("+a+"\\sqrt{"+m+"})^2")+" = ?",H,M(a+"^2 \\cdot "+m+" = "+H)+"."),GS(M("("+b+"\\sqrt{"+n+"})^2")+" = ?",L,M(b+"^2 \\cdot "+n+" = "+L)+"."),GS(M(B+C+"^2")+" (on soustrait : "+M(A+C)+" est l'hypoténuse) = ?",H-L,M(H+" - "+L+" = "+(H-L))+"."),GSR("Simplifie "+M("\\sqrt{"+(H-L)+"}")+" :",val,M(rT(k,r))+".")],
+traps:[TR(Math.sqrt(H+L),M(A+C)+" est l'hypoténuse (en face de l'angle droit en "+B+") : on SOUSTRAIT."),TR(Math.sqrt(a*a*m)-Math.sqrt(b*b*n),"On soustrait les CARRÉS, pas les longueurs."),TR(Math.sqrt(Math.abs(a*m-b*n)),M("("+a+"\\sqrt{"+m+"})^2 = "+a+"^2 \\cdot "+m)+" : le nombre devant la racine est aussi élevé au carré.")]});};
+const hypRad=()=>{const[A,B,C]=pk(NOMS);let a,m,b,n,k,r;
+for(let t=0;t<60;t++){a=R.int(2,6);m=pk([2,3,5,6,7]);b=R.int(2,6);n=pk([2,3,5,6,10]);const v=a*a*m+b*b*n;if(m===n)continue;[k,r]=sqf(v);if(r>1&&k>1)break;r=0;}
+if(!r)return null;const H=a*a*m,L=b*b*n,val=k*Math.sqrt(r);
+return Qv("Le triangle "+M(A+B+C)+" est rectangle en "+M(C)+", avec "+M(C+A+" = "+a+"\\sqrt{"+m+"}")+" cm et "+M(C+B+" = "+b+"\\sqrt{"+n+"}")+" cm. Calcule "+M(A+B)+" en valeur exacte, sous la forme "+M("a\\sqrt{b}")+" avec "+M("b")+" le plus petit possible.",val,
+M(A+B+"^2 = ("+a+"\\sqrt{"+m+"})^2 + ("+b+"\\sqrt{"+n+"})^2 = "+H+" + "+L+" = "+(H+L))+", donc "+M(A+B+" = \\sqrt{"+(H+L)+"} = "+rT(k,r))+" cm.",
+{ctx:"hyp-radicaux",radical:true,canon:k+"√"+r,
+guide:[GS(M("("+a+"\\sqrt{"+m+"})^2")+" = ?",H,M(H)+"."),GS(M("("+b+"\\sqrt{"+n+"})^2")+" = ?",L,M(L)+"."),GS(M(A+B+"^2")+" = ?",H+L,M(H+L)+"."),GSR("Simplifie "+M("\\sqrt{"+(H+L)+"}")+" :",val,M(rT(k,r))+".")],
+traps:[TR(Math.sqrt(a*m+b*n),"Le nombre devant la racine est aussi élevé au carré."),TR(Math.sqrt(Math.abs(H-L)),M(A+B)+" est l'hypoténuse : on ADDITIONNE les carrés.")]});};
+
+
+const TRI=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,6,10],[12,5,13],[4,3,5],[12,9,15],[8,15,17]];
+const trapIso=(lv)=>()=>{const[e,h,c]=pk(TRI),b=R.int(3,12),Bb=b+2*e,A=((Bb+b)/ 2)*h,[P,Q,S,T]=pk([["A","B","C","D"],["E","F","G","H"],["K","L","M","N"]]);
+const q="Un trapèze isocèle "+M(P+Q+S+T)+" a pour bases "+M(P+Q+" = "+Bb)+" cm et "+M(S+T+" = "+b)+" cm. Ses deux autres côtés mesurent "+M(c)+" cm. "+(lv===3?"Calcule l'aire de ce trapèze (en cm²).":"Calcule sa hauteur (en cm).")+" Commence par un croquis codé (hauteurs, angles droits, longueurs connues).";
+const g=[GS("Les deux hauteurs découpent la grande base : longueur de chaque bout qui dépasse "+M("\\frac{"+Bb+" - "+b+"}{2}")+" ?",e,M("("+Bb+" - "+b+") : 2 = "+e)+" cm."),GS("Hauteur (Pythagore dans le petit triangle rectangle : hypoténuse "+c+") ?",h,M("h^2 = "+c+"^2 - "+e+"^2 = "+(c*c-e*e))+", "+M("h = "+h)+" cm.")];
+return Qv(q,lv===3?A:h,"Chaque bout qui dépasse mesure "+M("("+Bb+" - "+b+") : 2 = "+e)+" cm ; "+M("h = \\sqrt{"+c+"^2 - "+e+"^2} = "+h)+" cm"+(lv===3?" ; aire "+M("\\frac{("+Bb+" + "+b+") \\cdot "+h+"}{2} = "+D(A))+" cm².":"."),
+{ctx:lv===3?"trapeze-aire":"trapeze-haut",guide:lv===3?g.concat([GS("Aire "+M("\\frac{(B + b) \\cdot h}{2}")+" ?",A,M(D(A))+" cm².")]):g,
+traps:lv===3?[TR(((Bb+b)/ 2)*c,"La hauteur n'est pas le côté oblique : calcule-la avec Pythagore."),TR((Bb+b)*h,"N'oublie pas de diviser par 2.")]:[TR(Math.sqrt(c*c-(Bb-b)**2),"Le bout qui dépasse vaut la MOITIÉ de la différence des bases (il y en a un de chaque côté)."),TR(Math.sqrt(c*c+e*e),"Le côté oblique est l'hypoténuse : on soustrait.")]});};
+const hexagone=(lv)=>()=>{const s=2*R.int(2,9),hk=s/ 2,A=(3*s*s)/ 2;
+if(lv===2)return Qv("Un hexagone régulier de côté "+M(s)+" cm est formé de six triangles équilatéraux identiques. Calcule la hauteur d'un de ces triangles, en valeur exacte (forme "+M("a\\sqrt{b}")+").",hk*Math.sqrt(3),
+"La hauteur coupe le côté en deux : "+M("h^2 = "+s+"^2 - "+hk+"^2 = "+(s*s-hk*hk))+", "+M("h = \\sqrt{"+(s*s-hk*hk)+"} = "+rT(hk,3))+" cm.",
+{ctx:"hexagone-haut",radical:true,canon:hk+"√3",guide:[GS("La hauteur d'un triangle équilatéral coupe la base en son milieu : demi-côté ?",hk,M(hk)+" cm."),GS(M("h^2 = "+s+"^2 - "+hk+"^2")+" = ?",s*s-hk*hk,M(s*s-hk*hk)+"."),GSR("h (valeur exacte simplifiée) ?",hk*Math.sqrt(3),M(rT(hk,3))+" cm.")],
+traps:[TR(Math.sqrt(s*s+hk*hk),"Le côté est l'hypoténuse du demi-triangle : on soustrait."),TR(Math.sqrt(s*s-s*s/ 4)*2,"On coupe le côté en DEUX : le demi-côté vaut "+hk+".")]});
+return Qv("Calcule l'aire d'un hexagone régulier de côté "+M(s)+" cm, en valeur exacte (forme "+M("a\\sqrt{b}")+"). Ses diagonales le partagent en six triangles équilatéraux identiques.",A*Math.sqrt(3),
+"Hauteur d'un triangle : "+M("\\sqrt{"+s+"^2 - "+hk+"^2} = "+rT(hk,3))+" ; aire d'un triangle "+M("\\frac{"+s+" \\cdot "+rT(hk,3)+"}{2} = "+rT((s*hk)/ 2,3))+" ; hexagone "+M("6 \\cdot "+rT((s*hk)/ 2,3)+" = "+rT(A,3))+" cm².",
+{ctx:"hexagone-aire",radical:true,canon:A+"√3",guide:[GSR("Hauteur d'un des triangles équilatéraux ?",hk*Math.sqrt(3),M(rT(hk,3))+" cm."),GSR("Aire d'un triangle "+M("\\frac{\\text{base} \\cdot h}{2}")+" ?",((s*hk)/ 2)*Math.sqrt(3),M(rT((s*hk)/ 2,3))+" cm²."),GSR("Aire de l'hexagone (6 triangles) ?",A*Math.sqrt(3),M(rT(A,3))+" cm².")],
+traps:[TR(((s*hk)/ 2)*Math.sqrt(3),"C'est un seul triangle : l'hexagone en contient 6."),TR(6*s*hk*Math.sqrt(3),"Aire d'un triangle = base · hauteur ÷ 2.")]});};
+
+
+const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
+const L11={};
+const add=(id,lv,fns)=>{(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return GEN[id](lv);});};
+globalThis.PY11=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
+add("pyth",1,[old("pyth",2,["hyp-exact"]),old("pyth",2,["cath-exact"]),old("pyth",2,["erreur"]),old("pyth",2,["parc","terrain"])]);
+add("pyth",2,[cathRad,old("pyth",2,["repere"]),old("pyth",3,["isorect"]),old("pyth",3,["perimetre"]),old("pyth",3,["rampe","toboggan"])]);
+add("pyth",3,[cathRad,hypRad,old("pyth",3,["carrecercle"]),repereInv,old("pyth",3,["perimetre"])]);
+add("pythfig",1,[old("pythfig",2,["rect-exact"]),old("pythfig",2,["equi"]),old("pythfig",2,["pave","cube"])]);
+add("pythfig",2,[trapIso(2),hexagone(2),old("pythfig",3,["pave-exact"]),old("pythfig",3,["conegen","conehaut"])]);
+add("pythfig",3,[trapIso(3),hexagone(3),old("pythfig",3,["pyrhaut","louvre"]),old("pythfig",3,["conehaut","pave-exact"])]);
+
+
+const recDirect=()=>{const yes=R.rand()<0.5,t=yes?pk([[3,4,5],[6,8,10],[5,12,13],[9,12,15]]):pk([[4,5,6],[5,6,8],[6,7,9],[4,6,7],[5,7,9]]),s=t[0]*t[0]+t[1]*t[1],c2=t[2]*t[2];
+return choose("Un triangle a des côtés de "+t[0]+" cm, "+t[1]+" cm et "+t[2]+" cm. Est-il rectangle ?",[["oui",yes,"Compare "+M(t[0]+"^2 + "+t[1]+"^2 = "+s)+" et "+M(t[2]+"^2 = "+c2)+" : ils sont différents."],["non",!yes,"Compare "+M(t[0]+"^2 + "+t[1]+"^2 = "+s)+" et "+M(t[2]+"^2 = "+c2)+" : ils sont égaux."],["on ne peut pas le savoir sans mesurer les angles",false,"Les trois longueurs suffisent : on compare la somme des carrés des deux petits côtés au carré du plus grand (réciproque de Pythagore)."]],
+M(t[0]+"^2 + "+t[1]+"^2 = "+s+(yes?" = ":" \\neq ")+t[2]+"^2 = "+c2)+(yes?" : le triangle est rectangle (réciproque de Pythagore).":" : le triangle n'est pas rectangle."),
+{ctx:"direct",guide:[GS("Somme des carrés des deux petits côtés ?",s,M(t[0]*t[0]+" + "+t[1]*t[1]+" = "+s)+".")]});};
+const angleDroit=()=>{const[A,B,C]=pk(NOMS),k=R.int(0,2),P=[[A,B,C],[B,C,A],[C,A,B]][k],[X,Y,Z]=P,opts=[A,B,C];
+return choose("Dans le triangle "+M(A+B+C)+", on a "+M(X+Y+"^2 + "+Y+Z+"^2 = "+X+Z+"^2")+". En quel sommet est l'angle droit ?",opts.map((v)=>[M(v),v===Y,"L'angle droit est opposé au plus grand côté "+M("["+X+Z+"]")+"."]),
+"Le côté "+M("["+X+Z+"]")+" est l'hypoténuse : l'angle droit est en "+M(Y)+", le sommet qui n'est pas sur ce côté.",{ctx:"angle-droit"});};
+add("pythrec",1,[quelTheoreme,recDirect,angleDroit,old("pythrec",1,["ecart"])]);
+add("pythrec",2,[old("pythrec",1,["somme"]),old("pythrec",2,["decimaux"]),old("pythrec",2,["trouverx"]),old("pythrec",2,["repere"]),repereRect(false)]);
+add("pythrec",3,[old("pythrec",1,["compter"]),old("pythrec",3,["racines"]),old("pythrec",3,["cadre"]),old("pythrec",3,["menuisier"]),racSommet,repereRect(true)]);
+const T11={
+pyth:[["Calculer l'hypoténuse",["hyp-exact","parc","terrain","rampe","toboggan","perimetre","hyp-radicaux"]],["Calculer un côté de l'angle droit",["cath-exact","isorect","cath-radicaux"]],["Distance dans un repère, figure inscrite",["repere","repere-inv","carrecercle"]],["Trouver et corriger une erreur",["erreur"]]],
+pythfig:[["Rectangle, trapèze isocèle (croquis codé)",["rect-exact","trapeze-haut","trapeze-aire"]],["Triangle équilatéral, hexagone régulier (valeur exacte)",["equi","hexagone-haut","hexagone-aire"]],["Dans l'espace : pavé, cube, pyramide, cône",["pave","cube","pave-exact","conegen","conehaut","pyrhaut","louvre"]]],
+pythrec:[["Réciproque : montrer qu'un triangle est rectangle",["direct","angle-droit","somme","decimaux","racines","rac-sommet"]],["Contraposée : montrer qu'il n'est pas rectangle",["ecart","compter"]],["Dans un repère : rectangle ? en quel sommet ?",["repere","repere-rect","repere-rect2"]],["Théorème, réciproque ou contraposée ? Construire un angle droit",["quel-theoreme","trouverx","cadre","menuisier"]]]};
+const C11L={
+pyth:["Hypoténuse ou côté (application directe)","Valeurs exactes a√b, repère, situations","Côtés donnés en a√b, figure inscrite"],
+pythfig:["Rectangle, triangle équilatéral, pavé","Trapèze isocèle, hexagone, cône","Aires exactes, pyramide, cône"],
+pythrec:["Rectangle ou non (de tête), quel angle est droit, quel énoncé ?, contraposée","Réciproque par le calcul, décimaux, repère, longueur à trouver","Racines, repère, plusieurs triangles, angle droit à vérifier"]};
+const prof11=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===11);};
+const getter=(O,id,v11)=>{if(!O)return;const v0=O[id];Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof11()?v11:v0),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
+for(const id of Object.keys(T11)){if(typeof TECH!=="undefined")getter(TECH,id,T11[id]);if(typeof COMPS!=="undefined")getter(COMPS,id,C11L[id]);}
 })();
+
+
+
+
+
+
 

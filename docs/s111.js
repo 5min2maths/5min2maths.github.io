@@ -3,41 +3,35 @@
 
 
 
-const RX=(()=>{
-const r6=(v)=>Math.round(v*1e6)/ 1e6;
-const N=(v)=>{let[i,f]=String(r6(v)).split(".");if(i.replace("-","").length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return i+(f?"{,}"+f:"");};
-const A=(v,k)=>N(+(+v).toFixed(k));
-const u=(s)=>("\\ \\text{"+s.replace(/\^([23])/,"}^$1\\text{")+"}").replace(/\\text\{\}$/,"");
-const Q=(v,s)=>M(N(v)+u(s));
-const pk=(a)=>a[Math.floor(R.rand()*a.length)];
-const g2=(a,b)=>(b?g2(b,a%b):Math.abs(a));
+(function(){
+if(typeof VARX==="undefined"||typeof FIG==="undefined")return;
+const pk=(a)=>a[Math.floor(R.rand()*a.length)],TR=(v,m)=>({v,m}),TS=(vals,m)=>({spec:{kind:"set",values:vals},m});
+const PL=(f,pts)=>FIG.plot([{f}],pts||[],{numbers:true,xr:[-6,6],yr:[-6,6]});
+const para=()=>{const a=pk([1,-1,0.5,-0.5]),h=R.int(-2,2),m=a>0?R.int(-4,0):R.int(0,4);return{a,h,m,f:(x)=>a*(x-h)*(x-h)+m};};
+const nbPre=()=>{for(let t=0;t<40;t++){const P=para(),s=Math.sign(P.a),d=R.int(1,3),c=pk([0,1,2]),k=c===1?P.m:c===2?P.m+s*d:P.m-s*d;if(Math.abs(k)>5||(c!==1&&k===0))continue;
+const msg="Les préimages de "+k+" sont les abscisses des points de la courbe à la hauteur "+k+" : imagine la droite "+M("y = "+k)+" et compte ses points communs avec la courbe (le sommet est à la hauteur "+P.m+").";
+return{q:"La courbe est la parabole d'une fonction "+M("f")+" définie sur "+M("\\mathbb{R}")+" (elle continue au-delà du cadre). Combien de préimages le nombre "+M(k)+" a-t-il par "+M("f")+" ?",
+spec:{kind:"value",value:c},ctx:"nb-preimages",co:[12],fig:PL(P.f),choix:3,choix0:true,shownOk:true,
+sol:"La droite "+M("y = "+k)+(c?" coupe la courbe en "+(c>1?"deux points":"un seul point, le sommet"):" ne coupe pas la courbe : elle passe "+(s>0?"sous le":"au-dessus du")+" sommet")+" ; "+M(k)+(c?" a "+c+" préimage"+(c>1?"s":""):" n'a aucune préimage")+".",
+guide:[GS("À quelle hauteur est le sommet de la parabole ?",P.m,M(P.m)+"."),GS("Combien de points de la courbe sont à la hauteur "+M(k)+" ?",c,M(c)+".")],
+traps:[0,1,2].filter((v)=>v!==c).map((v)=>TR(v,msg))};}return null;};
+const toutes=()=>{for(let t=0;t<40;t++){const P=para(),x0=R.int(-4,4),x1=2*P.h-x0,y=P.f(x0);if(x0===P.h||Math.abs(x1)>5||!Number.isInteger(y)||Math.abs(y)>5)continue;
+const L=[x0,x1].sort((u,v)=>u-v);
+return{q:"La courbe est la parabole d'une fonction "+M("f")+". Lis "+M("f("+x0+")")+" sur le graphique, puis donne <b>toutes</b> les préimages de ce nombre.",
+spec:{kind:"set",values:L},ctx:"lire-toutes-preimages",co:[12],fig:PL(P.f),canon:L.join(" ; "),
+sol:M("f("+x0+") = "+y)+". La droite "+M("y = "+y)+" coupe la parabole en deux points, symétriques par rapport à l'axe "+M("x = "+P.h)+" : les préimages de "+M(y)+" sont "+M(L[0])+" et "+M(L[1])+".",
+guide:[GS("Lis "+M("f("+x0+")")+" :",y,M(y)+"."),{ask:"Préimages de "+M(y)+" ?",spec:{kind:"set",values:L},sol:M(L[0])+" et "+M(L[1])+" ("+M(x0)+" en est une, l'autre est sa symétrique)."}],
+traps:[TS([x1],M(x0)+" est aussi une préimage de "+M(y)+" : "+M("f("+x0+") = "+y)+"."),TS([x0],"La parabole est symétrique : un autre point de la courbe est à la même hauteur."),TS([y],"On demande des abscisses x telles que f(x) = "+y+", pas l'image.")]};}return null;};
+const vocab=()=>{for(let t=0;t<40;t++){const P=para(),a=R.int(-4,4),b=P.f(a);if(a===0||b===0||a===b||!Number.isInteger(b)||Math.abs(b)>5||Math.abs(P.f(b)-a)<1e-9)continue;
+const vrai=pk([M("f("+a+") = "+b),M(b)+" est l'image de "+M(a),M(a)+" est une préimage de "+M(b)]),faux=[M("f("+b+") = "+a),M(a)+" est l'image de "+M(b),M(b)+" est une préimage de "+M(a)];
+const opts=[[vrai,true]].concat(faux.map((x)=>[x,false])).map((o)=>[R.rand(),o]).sort((u,v)=>u[0]-v[0]).map((u)=>u[1]),k=opts.findIndex((o)=>o[1])+1;
+return{q:"La courbe représente une fonction "+M("f")+" ; le point "+M("A")+" est sur la courbe. Laquelle de ces phrases est juste ?"+opts.map((o,i)=>"<br>("+(i+1)+") "+o[0]).join("")+"<br>Écris son numéro.",
+spec:{kind:"value",value:k},ctx:"lire-vocab",co:[12],fig:PL(P.f,[[a,b,"A"]]),choix:4,shownOk:true,
+sol:"Réponse ("+k+") : "+M("A("+a+" \\,;\\, "+b+")")+", donc "+M("f("+a+") = "+b)+" : "+M(b)+" est l'image de "+M(a)+", et "+M(a)+" est une préimage de "+M(b)+".",
+guide:[GS("Abscisse de "+M("A")+" ?",a,M(a)+"."),GS("Ordonnée de "+M("A")+" ?",b,M(b)+"."),GS("Numéro de la phrase juste ?",k,"("+k+").")],
+traps:opts.map((o,i)=>(o[1]?null:TR(i+1,"L'image se lit sur l'axe vertical : "+M("f("+a+") = "+b)+" (abscisse "+a+", ordonnée "+b+")."))).filter(Boolean)};}return null;};
+const reg=(lv,fn)=>{const f=()=>fn()||GEN.fimg(lv);f.co=[12];VARX.fimg=VARX.fimg||{};VARX.fimg[lv]=(VARX.fimg[lv]||[]).concat([f]);};
 
-const FR=(v)=>{
-if(Math.abs(v-Math.round(v))<1e-9)return N(Math.round(v));
-for(let d=2;d<=12;d++){const n=Math.round(v*d);if(Math.abs(n/ d-v)<1e-9){const g=g2(n,d);return(n<0?"-":"")+"\\frac{"+Math.abs(n)/ g+"}{"+d/ g+"}";}}
-return N(v);
-};
-
-const lin=(a,b,x="x")=>{
-const c=Math.abs(a-1)<1e-9?x:Math.abs(a+1)<1e-9?"-"+x:FR(a)+x;
-if(Math.abs(a)<1e-9)return FR(b);
-return c+(Math.abs(b)<1e-9?"":b<0?" - "+FR(-b):" + "+FR(b));
-};
-const cx=(a,x="x")=>(Math.abs(a-1)<1e-9?x:Math.abs(a+1)<1e-9?"-"+x:FR(a)+x);
-const sg=(v)=>(v<0?" - "+FR(-v):" + "+FR(v));
-const par=(v)=>(v<0?"("+FR(v)+")":FR(v));
-const pd=(t)=>colonBreak(String(t).split(/(\\\(.*?\\\))/).map((seg,i)=>(i%2?seg:seg.replace(/\{,\}/g,",").replace(/\\text\{'\}/g,"'"))).join(""));
-const X=(o)=>Object.assign({pts:Math.max(1,o.parts.reduce((s,p)=>s+p.pts,0)),chk:[]},o,{q:pd(o.q),sol:pd(o.sol),parts:o.parts.map((p)=>({label:pd(p.label),pts:p.pts}))});
-const ul=(rows)=>"<ol type=\"a\" class=\"mock-parts\">"+rows.map((r)=>"<li>"+r+"</li>").join("")+"</ol>";
-const who=()=>pk(["Lina","Noé","Inès","Yanis","Mia","Sam","Elsa","Luca"]);
-const shuffle=(a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const tab=(head,rows)=>"<table class=\"mtab\"><tr>"+head.map((h)=>"<th>"+h+"</th>").join("")+"</tr>"+rows.map((r)=>"<tr>"+r.map((c)=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</table>";
-
-const VF=(id,lv,L,n=4)=>{const S=shuffle(L).slice(0,n);
-return X({id,lv,titre:"Vrai ou faux ? Justifie",q:"Pour chaque affirmation, dis si elle est vraie ou fausse, et justifie (calcul, exemple ou contre-exemple).",
-parts:S.map((s)=>({label:s[0],pts:1})),sol:ul(S.map((s)=>"<b>"+(s[1]?"Vrai":"Faux")+"</b>. "+s[2]))});};
-const D=Math.PI/ 180;
-return{r6,N,A,u,Q,pk,g2,FR,lin,cx,sg,par,pd,X,ul,who,shuffle,tab,VF,D};
+reg(1,()=>(R.rand()<0.5?null:pk([vocab,nbPre])()));reg(2,()=>(R.rand()<0.5?null:pk([toutes,nbPre])()));
 })();
-
 

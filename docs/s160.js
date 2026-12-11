@@ -2,181 +2,395 @@
 
 
 (function(){
+const R2={
+eq1:["Équations du 1er degré","Résoudre, c'est trouver tous les nombres qui rendent l'égalité vraie.",
+"Une équation est une balance : on peut faire la même opération des deux côtés (ajouter, soustraire, multiplier ou diviser par un nombre non nul) sans changer ses solutions. On regroupe les \\(x\\) d'un côté et les nombres de l'autre, puis on divise par le coefficient de \\(x\\), avec son signe. On contrôle en remplaçant \\(x\\) dans l'équation de départ.",
+["\\(6x - 7 = 2x + 5\\), \\(4x = 12\\), \\(x = 3\\). Contrôle : \\(11 = 11\\).","\\(7 - 2x = 15\\), \\(-2x = 8\\), \\(x = -4\\).","\\(4x + 1 = 2x + 8\\), \\(2x = 7\\), \\(x = \\frac{7}{2}\\) : la solution peut être une fraction."],
+"Un terme qui « change de côté » change de signe : c'est parce qu'on l'a soustrait (ou ajouté) des deux côtés."],
+eqfrac:["Parenthèses et fractions","On se ramène à une équation sans parenthèses ni fractions.",
+"Parenthèses : on développe (ou on divise d'abord les deux membres, si c'est plus simple). Un « − » devant une parenthèse change le signe de chaque terme. Fractions : on multiplie <b>chaque terme</b> des deux membres par le plus petit dénominateur commun ; un « − » devant une fraction porte sur tout son numérateur. Deux fractions égales : produit en croix.",
+["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).","\\(\\frac{x + 1}{2} - \\frac{x - 3}{3} = 2\\) ; fois 6 : \\(3(x + 1) - 2(x - 3) = 12\\), \\(x = 3\\).","\\(\\frac{2x - 1}{3} = \\frac{x + 4}{2}\\) ; en croix : \\(2(2x - 1) = 3(x + 4)\\), \\(x = 14\\)."],
+"Quand on multiplie par 6, le nombre seul du membre de droite est aussi multiplié par 6."],
+eqspec:["Aucune solution, tous les nombres","Une équation du 1er degré n'a pas toujours une seule solution.",
+"Si, en regroupant, les \\(x\\) disparaissent, il reste une égalité entre deux nombres. Fausse (\\(3 = 5\\)) : aucun nombre ne convient, \\(S = \\varnothing\\). Vraie (\\(0 = 0\\)) : tous les nombres conviennent, \\(S = \\mathbb{R}\\). Si les \\(x\\) ne disparaissent pas, il y a une seule solution, qui peut être \\(0\\).",
+["\\(2x + 3 = 2x + 5\\) donne \\(3 = 5\\) : faux, aucune solution.","\\(3(x + 2) = 3x + 6\\) donne \\(0 = 0\\) : vrai, tous les nombres.","\\(5x + 2 = 3x + 2\\) donne \\(2x = 0\\), \\(x = 0\\) : une solution."],
+"« \\(x = 0\\) » est une solution ; « aucune solution » est tout autre chose."],
+formule:["Transformer une formule","Isoler une lettre, c'est résoudre une équation dont cette lettre est l'inconnue.",
+"Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés. Si la lettre est au carré et représente une grandeur positive, on termine par une racine carrée.",
+["\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).","\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\).","\\(A = \\pi r^2\\), \\(r^2 = \\frac{A}{\\pi}\\), \\(r = \\sqrt{\\frac{A}{\\pi}}\\)."],
+"Dans \\(v = u + at\\), on soustrait \\(u\\) <b>avant</b> de diviser par \\(a\\) : \\(t = \\frac{v - u}{a}\\)."],
+probeq:["Mettre un problème en équation","L'algèbre traduit un énoncé en une équation qu'on sait résoudre.",
+"1. Lire et repérer ce qu'on cherche. 2. Choisir l'inconnue et écrire ce qu'elle représente. 3. Traduire l'énoncé en équation (un dessin ou un tableau aide). 4. Résoudre. 5. Vérifier dans l'énoncé, pas seulement dans l'équation. 6. Répondre par une phrase.",
+["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).","Prix après 20 % de réduction : 300 CHF, donc \\(0{,}8x = 300\\), \\(x = 375\\) CHF.","Notes 4 ; 4,5 ; 5 : pour 5 de moyenne avec une 4e note, \\(\\frac{13{,}5 + x}{4} = 5\\), \\(x = 6{,}5\\) : impossible !"],
+"Une solution de l'équation peut ne pas convenir au problème (note supérieure à 6, nombre d'objets non entier, âge négatif)."],
+eq2fact:["Résoudre en factorisant","Beaucoup d'équations du 2e degré se résolvent sans formule.",
+"Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\), une (0) si \\(a = 0\\), aucune si \\(a < 0\\). Sinon : on ramène tout à gauche (\\(\\ldots = 0\\)), on factorise (mise en évidence, identité remarquable, trinôme) et on annule chaque facteur.",
+["\\(4x^2 = 9\\), \\(x = \\pm\\frac{3}{2}\\).","\\(x^2 = 5x\\), \\(x(x - 5) = 0\\) : \\(x = 0\\) ou \\(x = 5\\).","\\(x^2 + 4x = 21\\), \\((x + 7)(x - 3) = 0\\) : \\(x = -7\\) ou \\(x = 3\\)."],
+"Ne divise jamais par \\(x\\) : tu perdrais la solution \\(x = 0\\)."],
+eq2:["Le produit nul","Un produit vaut zéro si et seulement si l'un de ses facteurs vaut zéro.",
+"\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\). Un facteur qui ne s'annule jamais (\\(3\\), \\(x^2 + 1\\)) ne donne pas de solution.",
+["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).","\\((3x - 1)(x + 4)x = 0\\) : trois solutions, \\(\\frac{1}{3}\\), \\(-4\\) et \\(0\\).","\\((x - 2)(x + 3) = 6\\) : on développe d'abord, \\(x^2 + x - 12 = 0\\), puis \\((x + 4)(x - 3) = 0\\)."],
+"Seul 0 a cette propriété : \\((x - 2)(x + 3) = 6\\) ne dit pas que \\(x - 2 = 6\\)."],
+eq2disc:["La formule du 2e degré","Une méthode qui marche pour toute équation \\(ax^2 + bx + c = 0\\).",
+"On calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\). Si \\(\\Delta = 0\\) : une solution \\(x = \\frac{-b}{2a}\\). Si \\(\\Delta < 0\\) : aucune solution réelle. La somme des solutions vaut \\(-\\frac{b}{a}\\), leur produit \\(\\frac{c}{a}\\).",
+["\\(5x^2 - 4x - 1 = 0\\) : \\(\\Delta = 36\\), \\(x = \\frac{4 \\pm 6}{10}\\), soit \\(1\\) ou \\(-\\frac{1}{5}\\).","\\(x^2 - 2x + 1 = 0\\) : \\(\\Delta = 0\\), \\(x = 1\\).","\\(x^2 - 2x - 1 = 0\\) : \\(\\Delta = 8\\), \\(x = 1 \\pm \\sqrt{2}\\)."],
+"On divise par \\(2a\\), et le numérateur commence par \\(-b\\) : si \\(b = -4\\), \\(-b = 4\\)."],
+probeq2:["Problèmes du 2e degré","Certains problèmes mènent à une équation qui contient \\(x^2\\).",
+"On pose l'inconnue, on écrit l'équation (aire, Pythagore, produit…), on la ramène à \\(ax^2 + bx + c = 0\\) et on la résout. Puis on garde seulement les solutions qui ont un sens : une longueur ou une durée est positive, une largeur d'allée ne dépasse pas le jardin.",
+["Rectangle de largeur \\(x\\), longueur \\(x + 3\\), aire 40 : \\(x^2 + 3x - 40 = 0\\), \\(x = 5\\) (on écarte \\(-8\\)).","Deux entiers consécutifs de produit 72 : \\(n(n + 1) = 72\\), \\(n = 8\\)."],
+"L'équation a souvent deux solutions ; le problème n'en garde parfois qu'une."],
+eq3:["Équations de degré 3","On se ramène à un produit nul.",
+"On ramène tout à gauche, on met en évidence \\(x\\) (ou \\(x^2\\), ou un groupe), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.",
+["\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\).","\\(x^3 - 7x^2 + 12x = 0\\), \\(x(x - 3)(x - 4) = 0\\).","\\(x^3 + 2x^2 - 9x - 18 = (x + 2)(x^2 - 9)\\) : \\(-3\\), \\(-2\\), \\(3\\)."],
+"Diviser par \\(x\\) fait perdre la solution \\(x = 0\\)."],
+bicarre:["Équations bicarrées","Une équation en \\(x^4\\) et \\(x^2\\) est du 2e degré « déguisée ».",
+"On pose \\(X = x^2\\), on résout \\(aX^2 + bX + c = 0\\), puis on revient à \\(x\\) : chaque \\(X > 0\\) donne deux solutions \\(\\pm\\sqrt{X}\\), \\(X = 0\\) donne \\(0\\), et \\(X < 0\\) n'en donne aucune.",
+["\\(x^4 - 5x^2 + 4 = 0\\) : \\(X = 1\\) ou \\(X = 4\\), donc \\(x = \\pm 1\\) ou \\(x = \\pm 2\\).","\\(x^4 + 3x^2 - 4 = 0\\) : \\(X = 1\\) ou \\(X = -4\\), donc \\(x = \\pm 1\\)."],
+"Les solutions sont les valeurs de \\(x\\), pas celles de \\(X\\) : il faut revenir à \\(x\\)."],
+eqirr:["Équations irrationnelles","L'inconnue est sous une racine carrée.",
+"On isole la racine, on élève les deux membres au carré, on résout, puis on <b>vérifie</b> chaque valeur dans l'équation de départ. Élever au carré peut ajouter des solutions « parasites » : si \\(A^2 = B^2\\), on a \\(A = B\\) ou \\(A = -B\\). Une racine carrée n'est jamais négative.",
+["\\(\\sqrt{x + 3} = 4\\), \\(x + 3 = 16\\), \\(x = 13\\).","\\(\\sqrt{x + 7} = x + 1\\), au carré \\(x^2 + x - 6 = 0\\) : \\(2\\) convient, \\(-3\\) est parasite (\\(x + 1 = -2 < 0\\))."],
+"\\(\\sqrt{x + 1} = -2\\) n'a aucune solution : une racine n'est jamais négative."],
+};
+for(const[id,v]of Object.entries(R2))LESSONS[id]=L_(...v);
 
-const nb=(v)=>String(+(+v).toFixed(4)).replace(".",",").replace("-","−");
-const gcd=(a,b)=>(b?gcd(b,a%b):Math.abs(a));
-const fr=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n).replace("-","−"):String(n).replace("-","−")+"/"+d;};
-const SUP={"-":"⁻",0:"⁰",1:"¹",2:"²",3:"³",4:"⁴",5:"⁵",6:"⁶",7:"⁷",8:"⁸",9:"⁹"};
-const sup=(n)=>String(n).split("").map((c)=>SUP[c]||c).join("");
-const ok=(good,low)=>(good?'<b class="act-ok">✓ égalité</b>':low?"trop petit":"trop grand");
-const svg=(w,h,g,lab)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+
+const fr=(v)=>{if(Math.abs(v-Math.round(v))<1e-9)return String(Math.round(v)).replace("-","−");for(let d=2;d<=60;d++)if(Math.abs(v*d-Math.round(v*d))<1e-9)return(v<0?"−":"")+Math.abs(Math.round(v*d))+"/"+d;return String(+v.toFixed(3)).replace(".",",").replace("-","−");};
+const nb=(v)=>String(+(+v).toFixed(3)).replace(".",",").replace("-","−");
+const cx=(a)=>{const s=fr(Math.abs(a));return(a<0?"−":"")+(s==="1"?"x":s.includes("/")?s.replace("/","x/"):s+"x");};
+const side=(a,b)=>{if(Math.abs(a)<1e-9&&Math.abs(b)<1e-9)return"0";let t=Math.abs(a)>1e-9?cx(a):"";if(Math.abs(b)>1e-9)t+=t?(b<0?" − ":" + ")+fr(Math.abs(b)):fr(b);return t;};
+const near=(u,v)=>Math.abs(u-v)<1e-9;
 
 
+const balance=(E,opts={})=>(box,onWin)=>{
+let step=0,k=1,st,hist;
+const load=()=>{if(step>=E.length)return;st=E[step].slice(0,4);hist=[E[step][4]||side(st[0],st[1])+" = "+side(st[2],st[3])];k=1;};
+load();
+const ops=[["+","+ k"],["-","− k"],["+x","+ kx"],["-x","− kx"],["*","× k"],["/","÷ k"]];
+const draw=()=>{
+if(step>=E.length)return;
+const[a,b,c,d]=st,gone=near(a,0)&&near(c,0);
+box.innerHTML=`<div class="act-out">${hist.map((h,i)=>(i?"⇔ ":"")+h).join("<br>")}</div>
+        ${gone?`<div class="small muted">Plus de x : l'égalité ${fr(b)} = ${fr(d)} est ${near(b,d)?"vraie":"fausse"}. Que conclus-tu ?</div><div class="seg"><button type="button" data-c="none">Aucune solution</button><button type="button" data-c="all">Tous les nombres</button></div>`
+:`${actStepper("k",fr(k),"k")}<div class="seg act-ops">${ops.map(([o,l])=>`<button type="button" data-o="${o}">${l.replace("kx",Math.abs(k)===1?(k<0?"(−x)":"x"):(k<0?"("+fr(k)+"x)":fr(k)+"x")).replace("k",k<0?"("+fr(k)+")":fr(k))}</button>`).join("")}</div><div class="small muted">La même opération s'applique aux deux membres.</div>`}`;
+if(!gone){
+actBindStepper(box,"k",()=>k,(v)=>{k=v===0?(k>0?-1:1):v;draw();},-12,12);
+box.querySelectorAll("[data-o]").forEach((el)=>(el.onclick=()=>{
+const o=el.dataset.o;
+if(o==="+"){st[1]+=k;st[3]+=k;}else if(o==="-"){st[1]-=k;st[3]-=k;}
+else if(o==="+x"){st[0]+=k;st[2]+=k;}else if(o==="-x"){st[0]-=k;st[2]-=k;}
+else if(o==="*")st=st.map((v)=>v*k);else st=st.map((v)=>v/ k);
+st=st.map((v)=>(Math.abs(v-Math.round(v))<1e-9?Math.round(v):v));
+hist.push(side(st[0],st[1])+" = "+side(st[2],st[3]));if(hist.length>6)hist.splice(1,1);check();
+}));
+}else box.querySelectorAll("[data-c]").forEach((el)=>(el.onclick=()=>{
+const ok=(el.dataset.c==="all")===near(st[1],st[3]);
+if(!ok){$hint(box,"Relis l'égalité qui reste : est-elle vraie ou fausse ?");return;}
+onWin(step,E[step][5]||(near(st[1],st[3])?"0 = 0 est toujours vrai : tous les nombres sont solutions.":"L'égalité est fausse quel que soit x : aucune solution."));step++;load();draw();
+}));
+};
+const check=()=>{
+const[a,b,c,d]=st;
+const sol=(near(a,1)&&near(b,0)&&near(c,0))?d:(near(c,1)&&near(d,0)&&near(a,0))?b:null;
+if(sol!==null){onWin(step,E[step][5]||"Solution : x = "+fr(sol)+".<br>Contrôle-la dans l'équation de départ.");step++;load();}
+draw();
+};
+draw();
+};
 
 
 
 const hunt=(o)=>Object.assign(hunt0(o),{o,mk:hunt0});
 const hunt0=(o)=>(box,onWin)=>{
-let x=o.ask?null:o.start,step=0;
+let x=o.start,step=0;const seen=new Set();
 const draw=()=>{
-const s=Math.min(step,o.wins.length-1),fig=x===null?(o.blank?o.blank(s):""):o.show(x,s);
-const ctl=o.ask?(actAnswerHtml(o.label||"Ta réponse"))
-:actStepper(o.label||"x",nb(x),"x");
-box.innerHTML=fig+ctl+(o.note?`<div class="small muted">${o.note}</div>`:"");
-if(o.ask){
-const inp=box.querySelector(".act-in");if(x!==null)inp.value=nb(x).replace("−","-");const go=()=>{const v=Number(String(inp.value).replace(/,/g,".").replace("−","-").replace(/\s/g,"").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/,(s,u,w)=>String(u/ w)));if(inp.value.trim()===""||!isFinite(v)){$hint(box,"Tape un nombre.");return;}x=v;draw();if(!check())$hint(box,o.miss||(box.querySelector("svg.fig")?"Pas encore : regarde la figure, puis recalcule.":"Pas encore : relis les calculs affichés, puis recalcule."));};
-actAnswerBind(box,go);
-}else box.querySelectorAll('[data-st="x"]').forEach((b)=>(b.onclick=()=>{x=Math.max(o.min,Math.min(o.max,+(x+ +b.dataset.d*(o.step||1)).toFixed(6)));draw();check();}));
+box.innerHTML=actStepper(o.label||"x",nb(x),"x")+o.show(x,step)+(o.note?`<div class="small muted">${o.note}</div>`:"");
+box.querySelectorAll('[data-st="x"]').forEach((b)=>(b.onclick=()=>{x=Math.max(o.min,Math.min(o.max,+(x+ +b.dataset.d*(o.step||1)).toFixed(6)));draw();check();}));
 };
-const check=()=>{if(step>=o.wins.length)return false;const m=o.wins[step](x);if(m){onWin(step,m);step++;if(o.ask)x=null;draw();return true;}return false;};
+const check=()=>{if(step>=o.wins.length)return;const m=o.wins[step](x,seen);if(m){onWin(step,m);step++;check();}};
 draw();
 };
-const W=(target,msg)=>(x)=>(Math.abs(x-target)<1e-9?msg:"");
 
-const bar=(a,b,n,y,cls)=>{const x0=20,w=280;let g=`<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w*a)/ b}" height="18" class="${cls}"/>`;
-if(n&&n<=60)for(let k=1;k<n;k++)g+=`<line x1="${x0+(w*k)/ n}" y1="${y}" x2="${x0+(w*k)/ n}" y2="${y+18}" class="f-line" stroke-width="0.6"/>`;
-return g;};
-const T=(x,y,s,a="middle",sz=12,cls="f-txt")=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L=(x1,y1,x2,y2,cls="f-line",w=1.6)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
 
-const line=(from,to)=>{const X=(v)=>160+v*12;let g=L(10,30,310,30);for(let v=-12;v<=12;v++)g+=L(X(v),26,X(v),34,"f-line",v%5?0.6:1.2)+(v%5?"":T(X(v),50,String(v).replace("-","−"),"middle",10));
-if(from!==null)g+=`<circle cx="${X(from)}" cy="30" r="5" class="f-dot"/>`;if(to!==null&&Math.abs(to)<=12)g+=`<path d="M${X(from)},22 Q${(X(from)+X(to))/ 2},2 ${X(to)},22" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="30" r="5" class="f-accent"/>`;
-return svg(320,58,g,"droite graduée");};
-
-const thal=(k,labs)=>{const A=[30,120],B=[290,140],C=[230,20],D=[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k],E=[A[0]+(C[0]-A[0])*k,A[1]+(C[1]-A[1])*k];
-let g=`<polygon points="${A} ${B} ${C}" class="f-shape"/>`+L(D[0],D[1],E[0],E[1],"f-accent",2.4)+T(A[0]-10,A[1]+4,"A")+T(B[0]+8,B[1]+4,"B")+T(C[0]+8,C[1],"C")+T(D[0],D[1]+16,"D")+T(E[0]-8,E[1]-6,"E");
-const mid=(P,Q,dy)=>[(P[0]+Q[0])/ 2,(P[1]+Q[1])/ 2+dy];
-for(const[k2,P,Q,dy]of[["AD",A,D,16],["DB",D,B,16],["AE",A,E,-8],["EC",E,C,-8],["DE",D,E,0],["BC",B,C,0]])if(labs[k2]){const[x,y]=mid(P,Q,dy);g+=T(x+(k2==="DE"||k2==="BC"?14:0),y,labs[k2],"middle",12,/\?/.test(labs[k2])?"f-txt f-accent":"f-txt");}
-return svg(320,160,g,"configuration de Thalès");};
-const plain=(html)=>`<div class="act-out">${html}</div>`;
-
-const tu=(x)=>" ; tu proposes <b>"+nb(x)+"</b>";
-
-const DI2=[
-{f:(x)=>2*x-1,g:(x)=>x+3,fl:"y = 2x − 1",gl:"y = x + 3",xr:[-1,8],yr:[-3,16],gx:1,gy:2},
-{f:(x)=>3*x-2,g:(x)=>-x+6,fl:"y = 3x − 2",gl:"y = −x + 6",xr:[-1,5],yr:[-4,12],gx:1,gy:2},
-{f:(x)=>20+2*x,g:(x)=>50+x,fl:"A : 20 + 2x",gl:"B : 50 + x",xr:[0,50],yr:[0,130],gx:5,gy:10,unit:" CHF"},
-];
-const twoLines=(s,x)=>{
-const D=DI2[s],W0=300,H0=190,ml=30,mb=20,X=(v)=>ml+((v-D.xr[0])/(D.xr[1]-D.xr[0]))*(W0-ml-10),Y=(v)=>H0-mb-((v-D.yr[0])/(D.yr[1]-D.yr[0]))*(H0-mb-10);
-let g="";
-for(let v=Math.ceil(D.xr[0]/ D.gx)*D.gx;v<=D.xr[1];v+=D.gx)g+=L(X(v),Y(D.yr[0]),X(v),Y(D.yr[1]),"f-grid",0.7);
-for(let v=Math.ceil(D.yr[0]/ D.gy)*D.gy;v<=D.yr[1];v+=D.gy)g+=L(X(D.xr[0]),Y(v),X(D.xr[1]),Y(v),"f-grid",0.7);
-if(D.yr[0]<=0)g+=L(X(D.xr[0]),Y(0),X(D.xr[1]),Y(0),"f-line",1.2);
-if(D.xr[0]<=0)g+=L(X(0),Y(D.yr[0]),X(0),Y(D.yr[1]),"f-line",1.2);
-for(let v=Math.ceil(D.xr[0]/ D.gx)*D.gx;v<=D.xr[1];v+=D.gx*(D.gx===1?1:2))if(v)g+=T(X(v),Y(Math.max(D.yr[0],0))+13,nb(v),"middle",9);
-for(let v=Math.ceil(D.yr[0]/ D.gy)*D.gy;v<=D.yr[1];v+=D.gy*2)if(v)g+=T(X(Math.max(D.xr[0],0))-4,Y(v)+3,nb(v),"end",9);
-const seg=(f,cls)=>L(X(D.xr[0]),Y(f(D.xr[0])),X(D.xr[1]),Y(f(D.xr[1])),cls,2.2);
-g=`<defs><clipPath id="di-clip"><rect x="${ml}" y="10" width="${W0-ml-10}" height="${H0-mb-10}"/></clipPath></defs>`+g+`<g clip-path="url(#di-clip)">${seg(D.f,"f-accent")}${seg(D.g,"f-blue")}</g>`;
-g+=T(W0-12,22,D.fl,"end",11,"f-txt f-accent")+T(W0-12,36,D.gl,"end",11,"f-txt f-blue");
-let out="";
-if(x!==null&&x>=D.xr[0]&&x<=D.xr[1]){
-const y1=D.f(x),y2=D.g(x),same=Math.abs(y1-y2)<1e-9;
-g+=L(X(x),Y(D.yr[0]),X(x),Y(D.yr[1]),"f-line",1)+`<circle cx="${X(x)}" cy="${Y(y1)}" r="4" class="f-dot"/><circle cx="${X(x)}" cy="${Y(y2)}" r="4" class="f-dot"/>`;
-out=`<div class="act-out">x = ${nb(x)} : ${D.fl.split(":")[0].replace("y = ","")} donne <b>${nb(y1)}${D.unit||""}</b>, ${D.gl.split(":")[0].replace("y = ","")} donne <b>${nb(y2)}${D.unit||""}</b> → ${same?'<b class="act-ok">même valeur : c\'est le point commun</b>':"pas encore le même"}</div>`;
-}else if(x!==null)out=`<div class="act-out">x = ${nb(x)} est hors du graphique : essaie entre ${nb(D.xr[0])} et ${nb(D.xr[1])}.</div>`;
-return svg(W0,H0,g,"deux droites dans un repère")+out;
+const chooser=(D)=>(box,onWin)=>{
+let step=0,j=0;
+const draw=()=>{
+if(step>=D.length)return;
+const S=D[step],cur=S[j];
+box.innerHTML=`<div class="act-out">${S.slice(0,j+1).map((s)=>s.f).join("<br>⇔ ")}</div><div class="small muted">${cur.ask}</div>
+        <div class="seg">${cur.ch.map((c,i)=>`<button type="button" data-ch="${i}">${c}</button>`).join("")}</div>`;
+box.querySelectorAll("[data-ch]").forEach((el)=>(el.onclick=()=>{
+if(+el.dataset.ch!==cur.good){$hint(box,cur.no);return;}
+j++;
+if(j>=S.length-1){onWin(step,S[S.length-1].f+". "+S[S.length-1].why);step++;j=0;}
+draw();
+}));
 };
+draw();
+};
+
+const sq=(v)=>nb(v*v);
 Object.assign(ACTIVE,{
-droites:{
-
-retiens:{regle:"Pente par deux points : \\(m = \\frac{y_B - y_A}{x_B - x_A}\\) (variation verticale ÷ variation horizontale) : quand x augmente de 1, y augmente de \\(m\\). Deux droites perpendiculaires ont des pentes dont le produit vaut \\(-1\\).",exemple:["Par \\((0 \\, ; 1)\\) et \\((2 \\, ; 5)\\) : \\(m = \\frac{4}{2} = 2\\)","Perpendiculaire à \\(y = 3x - 1\\) : pente \\(-\\frac{1}{3}\\)"],piege:"Perpendiculaire à une pente 3 : pente \\(-\\frac{1}{3}\\) (produit \\(-1\\)), pas \\(-3\\)."},
-predict:{q:"Une droite passe par (0 ; 1) et (2 ; 5). Sa pente vaut…",choices:["2","4","1/2"],good:0,why:"Pente = variation verticale ÷ variation horizontale = (5 − 1) ÷ (2 − 0) = 4 ÷ 2 = 2 : quand x augmente de 1, y augmente de 2."},
-defis:["Pente de la droite qui passe par (1 ; 3) et (4 ; 9) ?","La droite y = 2x + h passe par (3 ; 4). Que vaut h ?","Pente d'une droite perpendiculaire à y = 3x − 1 ? (fraction)"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["(9 − 3) ÷ (4 − 1)","4 = 2 · 3 + h","pente · 3 = −1"][s]+tu(x)),
-wins:[W(2,"6 ÷ 3 = 2."),W(-2,"4 = 6 + h, donc h = −2."),W(-1/ 3,"Perpendiculaires : produit des pentes = −1, donc −1/3.")]}),
+eq1:{
+predict:{q:"Dans 3x + 5 = 20, on « fait passer » le 5 de l'autre côté. Que fait-on vraiment ?",choices:["On soustrait 5 des deux côtés","On efface le 5","On divise par 5"],good:0,why:"Une équation est une balance : on retire 5 des deux plateaux, 3x = 15. Le 5 ne « saute » pas : il est soustrait des deux côtés."},
+defis:["Résous 3x + 5 = 20 en choisissant k et l'opération.","Résous 5x − 3 = 2x + 9 : commence par les x.","Résous 7 − 2x = 15 (attention au signe de −2x)."],
+play:balance([[3,5,0,20],[5,-3,2,9],[-2,7,0,15]]),
 },
-droitesinter:{
+eqfrac:{
 
-plus:[{d:"La droite d : \\(y = 3x - 2\\). Deux droites (non verticales) sont perpendiculaires quand le produit de leurs pentes vaut \\(-1\\). Tape la pente \\(m\\) d'une perpendiculaire à d.",ans:-1/ 3,ok:"3 · m = −1, donc m = −1/3 : on inverse la pente et on change son signe.",no:"Cherche m tel que 3 · m = −1 (fraction acceptée)."}],
+retiens:{regle:"Fractions : on multiplie chaque terme des deux membres par le plus petit dénominateur commun (un multiple de tous les dénominateurs). Un nombre seul est lui aussi multiplié. Il reste une équation sans fraction, qu'on résout.",exemple:["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).","\\(\\frac{x}{4} - 1 = \\frac{x}{6}\\) ; fois 12 : \\(3x - 12 = 2x\\), \\(x = 12\\).","\\(\\frac{x + 1}{2} = \\frac{x - 3}{3} + 2\\) ; fois 6 : \\(3(x + 1) = 2(x - 3) + 12\\), \\(x = 3\\)."]},
+predict:{q:"Pour faire disparaître les fractions de x/2 + x/3 = 5, on multiplie les deux membres par…",choices:["5","6","2 + 3"],good:1,why:"6 est un multiple de 2 et de 3 : 6 · x/2 = 3x et 6 · x/3 = 2x. Et le 5 devient 30."},
+defis:["Résous x/2 + x/3 = 5 : multiplie d'abord par 6.","Résous x/4 − 1 = x/6.","Résous (x + 1)/2 = (x − 3)/3 + 2."],
+play:balance([[1/ 2+1/ 3,0,0,5,"x/2 + x/3 = 5"],[1/ 4,-1,1/ 6,0,"x/4 − 1 = x/6"],[1/ 2,1/ 2,1/ 3,1,"(x + 1)/2 = (x − 3)/3 + 2"]]),
+},
+eqspec:{
+predict:{q:"3x + 1 = 3x + 4 : combien de solutions ?",choices:["Une : x = 0","Aucune","Une infinité"],good:1,why:"Quel que soit x, le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution."},
+defis:["Résous 2x + 3 = 2x + 5.","Résous 3(x + 1) = 3x + 3.","Résous 4x + 1 = x + 1 (attention : les x ne disparaissent pas)."],
+play:balance([[2,3,2,5],[3,3,3,3,"3(x + 1) = 3x + 3"],[4,1,1,1,"4x + 1 = x + 1","x = 0 : c'est une vraie solution, pas « aucune solution »."]]),
+},
+formule:{
 
-retiens:{regle:"Intersection de deux droites : au point commun, les deux \\(y\\) sont égaux. On égale les deux expressions, on résout en \\(x\\), puis on calcule \\(y\\). Deux droites de pentes \\(m\\) et \\(m'\\) sont perpendiculaires si \\(m \\cdot m' = -1\\).",exemple:["Perpendiculaire à \\(y = 3x - 2\\) : pente \\(-\\frac{1}{3}\\).","\\(y = x + 1\\) et \\(y = -x + 5\\) : \\(x + 1 = -x + 5\\), donc \\(x = 2\\) et \\(y = 3\\).","Offres \\(20 + 2x\\) et \\(50 + x\\) : \\(20 + 2x = 50 + x\\), même prix pour 30 km."],piege:"Le point d'intersection a deux coordonnées : une fois \\(x\\) trouvé, calcule \\(y\\)."},
-predict:{q:"Les droites y = x + 1 et y = −x + 5 se coupent pour x = …",choices:["2","3","1"],good:0,why:"Au point d'intersection, les deux y sont égaux : x + 1 = −x + 5, donc 2x = 4 et x = 2 (puis y = 3)."},
+retiens:{regle:"Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés.",exemple:["\\(P = 4c\\), \\(c = \\frac{P}{4}\\).","\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).","\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\)."],piege:"Dans \\(A = \\frac{(B + b)h}{2}\\), on défait d'abord \\(: 2\\) et \\(\\cdot h\\), puis on soustrait \\(b\\) en dernier."},
+predict:{q:"Dans v = d/t, pour isoler t, la première opération est…",choices:["× t des deux côtés","÷ v des deux côtés","− d des deux côtés"],good:0,why:"t est au dénominateur : on le fait remonter en multipliant par t, v · t = d ; puis on divise par v."},
+defis:["Isole c dans P = 4c.","Isole t dans v = d/t.","Isole B dans A = (B + b) · h / 2."],
+play:chooser([
+[{f:"P = 4c",ask:"Que fais-tu des deux côtés ?",ch:["÷ 4","− 4","× 4"],good:0,no:"c est multiplié par 4 : on défait une multiplication par une division."},{f:"c = P/4",why:"On a défait « × 4 »."}],
+[{f:"v = d/t",ask:"Première opération ?",ch:["÷ t","× t","− d"],good:1,no:"t est au dénominateur : on multiplie par t pour le faire remonter."},{f:"v · t = d",ask:"Et maintenant ?",ch:["÷ v","× v","− v"],good:0,no:"t est multiplié par v : on divise par v."},{f:"t = d/v",why:"On défait de l'extérieur vers l'intérieur."}],
+[{f:"A = (B + b) · h / 2",ask:"Première opération ?",ch:["− b","× 2","÷ h"],good:1,no:"Commence par l'extérieur : la division par 2."},{f:"2A = (B + b) · h",ask:"Ensuite ?",ch:["÷ h","− b","÷ 2"],good:0,no:"La parenthèse est multipliée par h : divise par h."},{f:"2A/h = B + b",ask:"Enfin ?",ch:["+ b","− b","÷ b"],good:1,no:"On a B + b : on retire b."},{f:"B = 2A/h − b",why:"Trois opérations défaites, dans l'ordre inverse."}],
+]),
+},
+probeq:{
+
+retiens:{exemple:["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).","Somme 75 : \\(3n + 3 = 75\\), \\(n = 24\\) (24, 25, 26).","Quatre consécutifs de somme 98 : \\(4n + 6 = 98\\), \\(n = 23\\)."],piege:"Écris ce que représente l'inconnue : ici \\(n\\) est le plus petit, celui du milieu est \\(n + 1\\)."},
+predict:{q:"Trois entiers consécutifs ont pour somme 36. Le plus petit est…",choices:["12","11","10"],good:1,why:"n + (n + 1) + (n + 2) = 3n + 3 = 36, donc n = 11 : 11 + 12 + 13 = 36. 12 est celui du milieu."},
+defis:["Trouve trois entiers consécutifs de somme 48.","Trouve trois entiers consécutifs de somme 75.","Avec 4 nombres : trouve quatre entiers consécutifs de somme 98."],
+play(box,onWin){
+let n=10,k=3,step=0;
+const draw=()=>{
+const L=Array.from({length:k},(_,i)=>n+i),S=L.reduce((a,b)=>a+b,0);
+box.innerHTML=`<div class="seg">${[3,4].map((v)=>`<button type="button" data-k="${v}" aria-pressed="${v===k}">${v} nombres</button>`).join("")}</div>${actStepper("n (le plus petit)",n,"n")}
+            <div class="act-out">${L.join(" + ")} = <b>${S}</b><br><span class="small muted">en écriture littérale : ${k}n + ${k===3?3:6} = ${k} · ${n} + ${k===3?3:6}</span></div>`;
+actBindStepper(box,"n",()=>n,(v)=>{n=v;draw();check();},1,60);
+box.querySelectorAll("[data-k]").forEach((el)=>(el.onclick=()=>{k=+el.dataset.k;draw();check();}));
+};
+const T=[[3,48,"3n + 3 = 48 ⇔ 3n = 45 ⇔ n = 15."],[3,75,"3n + 3 = 75 ⇔ n = 24 : l'équation évite de tâtonner."],[4,98,"4n + 6 = 98 ⇔ 4n = 92 ⇔ n = 23."]];
+const check=()=>{if(step<3){const[kk,S,m]=T[step];if(k===kk&&kk*n+(kk===3?3:6)===S){onWin(step,m);step++;}}};
+draw();
+},
+},
+eq2fact:{
+
+retiens:{regle:"Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\). Sinon : on ramène tout à gauche (\\(\\ldots = 0\\)), on met en évidence et on annule chaque facteur.",exemple:["\\(x^2 = 16\\), \\(x = 4\\) ou \\(x = -4\\).","\\(x^2 = 3x\\), \\(x(x - 3) = 0\\) : \\(x = 0\\) ou \\(x = 3\\)."]},
+predict:{q:"x² = 3x : combien de solutions ?",choices:["Une : x = 3","Deux : 0 et 3","Aucune"],good:1,why:"0² = 3 · 0 = 0 et 3² = 3 · 3 = 9 : deux solutions. Diviser par x aurait fait perdre x = 0."},
+defis:["Trouve un nombre x tel que x² = 3x.","Trouves-en un autre !","Mode x² = 16 : trouve la solution négative."],
+play:hunt({start:1,min:-6,max:6,show:(x,st)=>st<2
+?`<div class="act-out">Équation : x² = 3x<br>Membre de gauche : x² = (${nb(x)})² = <b>${sq(x)}</b><br>Membre de droite : 3x = 3 · (${nb(x)}) = <b>${nb(3*x)}</b><br>${x*x===3*x?"<b>Égaux ✓</b>":"Pas égaux"}</div>`
+:`<div class="act-out">Nouvelle équation : x² = 16<br>x² = (${nb(x)})² = <b>${sq(x)}</b><br>${x*x===16?"<b>Égal à 16 ✓</b>":"Pas égal à 16"}</div>`,note:"Change x avec − et + ; compare les deux membres.",
+wins:[(x,s)=>(x*x===3*x?(s.add(x),"x = "+nb(x)+" : "+sq(x)+" = "+nb(3*x)+"."):null),(x,s)=>(x*x===3*x&&!s.has(x)?"Deux solutions : 0 et 3. x(x − 3) = 0.":null),(x)=>(x===-4?"x = −4 : (−4)² = 16. x² = 16 a deux solutions, ±4.":null)]}),
+},
+eq2:{
+
+retiens:{regle:"\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\).",exemple:["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).","\\((x - 2)(x + 5) = -6\\) : on développe d'abord, \\(x^2 + 3x - 4 = 0\\), puis \\((x + 4)(x - 1) = 0\\)."]},
+predict:{q:"(x − 2)(x + 5) = 0. Une solution est…",choices:["x = −2","x = 2","x = 5"],good:1,why:"Si x = 2, le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est x = −5."},
+defis:["Trouve un x qui rend (x − 2)(x + 5) nul.","Trouve l'autre.","Trouve un x tel que (x − 2)(x + 5) = −6."],
+play:hunt({start:0,min:-8,max:6,show:(x)=>`<div class="act-out">(${nb(x)} − 2) · (${nb(x)} + 5) = ${nb(x-2)} · ${nb(x+5)} = <b>${nb((x-2)*(x+5))}</b></div>`,
+wins:[(x,s)=>((x-2)*(x+5)===0?(s.add(x),"x = "+nb(x)+" : un facteur vaut 0, donc le produit aussi."):null),(x,s)=>((x-2)*(x+5)===0&&!s.has(x)?"Les deux solutions : 2 et −5, une par facteur.":null),(x)=>((x-2)*(x+5)===-6?"x = "+nb(x)+" convient, mais ni x − 2 ni x + 5 ne vaut −6 : le produit nul ne marche qu'avec 0. Il faut développer : x² + 3x − 4 = 0, soit x = 1 ou x = −4.":null)]}),
+},
+eq2disc:{
+
+plus:[{d:"\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.",ans:6,ok:"x = (4 + 8) ÷ 2 = 6. Ici b = −4, donc −b = 4, et √64 = 8.",no:"−b = 4, √Δ = 8 et 2a = 2."},
+{d:"Et la plus petite solution ?",ans:-2,ok:"x = (4 − 8) ÷ 2 = −2. Vérification : 4 + 8 − 12 = 0.",no:"Prends le signe − devant √Δ."}],
+
+retiens:{regle:"Pour \\(ax^2 + bx + c = 0\\), on calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions. Si \\(\\Delta = 0\\) : une solution. Si \\(\\Delta < 0\\) : aucune solution réelle (la parabole ne touche pas l'axe des x). Si \\(\\Delta \\ge 0\\), les solutions sont \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\).",exemple:["\\(x^2 - 4x + c = 0\\) : \\(\\Delta = 16 - 4c\\).","\\(c = 4\\) : \\(\\Delta = 0\\), une solution ; \\(c > 4\\) : aucune ; \\(c < 0\\) : deux.","\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\), \\(x = \\frac{4 \\pm 8}{2}\\), donc \\(x = 6\\) ou \\(x = -2\\)."],piege:"Dans \\(\\Delta = b^2 - 4ac\\), \\(b^2\\) est toujours positif : avec \\(b = -4\\), \\(b^2 = 16\\)."},
+predict:{q:"x² − 4x + c = 0. Si c devient très grand, le nombre de solutions…",choices:["augmente","devient 0","reste 2"],good:1,why:"La parabole monte : elle ne touche plus l'axe des x. Δ = 16 − 4c devient négatif dès que c > 4."},
+defis:["Choisis c pour que l'équation ait exactement une solution.","Choisis c pour qu'elle n'en ait aucune.","Choisis c négatif : combien de solutions ?"],
+play(box,onWin){
+let c=1,step=0;
+const draw=()=>{
+const D=16-4*c,n=D>0?2:D===0?1:0,W=300,H=150,gx=(x)=>150+(x-2)*34,gy=(y)=>110-y*9;
+let p="";for(let x=-2;x<=6.01;x+=0.1)p+=(p?" L":"M")+gx(x).toFixed(1)+","+Math.max(-20,gy(x*x-4*x+c)).toFixed(1);
+const sols=D>0?[2-Math.sqrt(D)/ 2,2+Math.sqrt(D)/ 2]:D===0?[2]:[];
+box.innerHTML=actStepper("c",c,"c")+`<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="parabole"><line x1="0" y1="${gy(0)}" x2="${W}" y2="${gy(0)}" class="f-line"/><path d="${p}" class="f-line" fill="none" stroke-width="2"/>${sols.map((s)=>`<circle cx="${gx(s)}" cy="${gy(0)}" r="5" class="f-dot"/>`).join("")}</svg>
+            <div class="act-out">Δ = 16 − 4 · ${nb(c)} = <b>${nb(D)}</b><br>Nombre de solutions : <b>${n}</b>${sols.length?"<br>x ≈ "+sols.map((s)=>nb(+s.toFixed(2))).join(" ; x ≈ "):""}</div>`;
+actBindStepper(box,"c",()=>c,(v)=>{c=v;draw();check();},-8,10);
+};
+const check=()=>{
+const D=16-4*c;
+if(step===0&&D===0){onWin(0,"c = 4 : Δ = 0, la parabole touche l'axe en x = 2 ; x² − 4x + 4 = (x − 2)².");step=1;}
+else if(step===1&&D<0){onWin(1,"c = "+c+" : Δ < 0, la parabole ne coupe pas l'axe : aucune solution réelle.");step=2;}
+else if(step===2&&c<0){onWin(2,"Si c < 0, −4c > 0 donc Δ > 0 : toujours deux solutions.");step=3;}
+};
+draw();
+},
+},
+probeq2:{
 
 
-defis:["y = 2x − 1 et y = x + 3 : pour quel x les deux droites donnent-elles le même y ?","y = 3x − 2 et y = −x + 6 : pour quel x ont-elles le même y ?","Location d'une voiture. Offre A : 20 CHF + 2 CHF par km ; offre B : 50 CHF + 1 CHF par km. Pour combien de km les deux offres coûtent-elles le même prix ?"],
-play:hunt({ask:true,label:"x =",blank:(s)=>twoLines(s,null),show:(x,s)=>twoLines(s,x),
-wins:[W(4,"2 · 4 − 1 = 7 et 4 + 3 = 7 : les droites se coupent en (4 ; 7)."),W(2,"3 · 2 − 2 = 4 et −2 + 6 = 4 : point commun (2 ; 4)."),W(30,"20 + 2 · 30 = 80 CHF et 50 + 30 = 80 CHF : pour 30 km, même prix ; au-delà, B est moins chère.")]}),
-},
-recipaff:{
 
-retiens:{regle:"Si \\(f(a) = b\\), alors \\(f^{-1}(b) = a\\) : \\(f^{-1}(b)\\) est le nombre dont l'image vaut \\(b\\), on résout \\(f(x) = b\\). Le point \\((a ; b)\\) du graphique de \\(f\\) devient \\((b ; a)\\) sur celui de \\(f^{-1}\\).",exemple:["\\(f(x) = 2x + 3\\) : \\(2x + 3 = 11\\), donc \\(f^{-1}(11) = 4\\)","\\(f(x) = 3x - 6\\) : \\(3x - 6 = 0\\), donc \\(f^{-1}(0) = 2\\)","\\((2 ; 9)\\) sur \\(f\\) donne \\((9 ; 2)\\) sur \\(f^{-1}\\)"]},
-predict:{q:"f(x) = 2x + 3. Que vaut f⁻¹(11) ?",choices:["4","25","1/11"],good:0,why:"f⁻¹(11) est le nombre dont l'image vaut 11 : 2x + 3 = 11, donc x = 4. (25, c'est f(11) ; 1/11 n'a rien à voir.)"},
-defis:["f(x) = 3x − 6. Que vaut f⁻¹(0) ?","f(x) = 5x + 2. Que vaut f⁻¹(27) ?","Le point (2 ; 9) est sur le graphique de f. Le point de f⁻¹ d'ordonnée 2 a quelle abscisse ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["3x − 6 = 0","5x + 2 = 27","on échange x et y"][s]+tu(x)),
-wins:[W(2,"3x = 6, donc x = 2."),W(5,"5x = 25, donc x = 5."),W(9,"La réciproque échange les coordonnées : (9 ; 2).")]}),
+retiens:{regle:"Méthode en 4 étapes : <b>1.</b> choisis l'inconnue (ici la largeur \\(x\\)) ; <b>2.</b> traduis l'énoncé en équation (aire = largeur · longueur : \\(x(x + 3) = 40\\)) ; <b>3.</b> ramène à « … = 0 » et résous (factorisation ou \\(\\Delta\\)) ; <b>4.</b> garde seulement les solutions qui ont un sens : une longueur est positive.",
+exemple:["Aire 40 : \\(x(x + 3) = 40\\), donc \\(x^2 + 3x - 40 = 0\\), soit \\((x - 5)(x + 8) = 0\\) : \\(x = 5\\) ou \\(x = -8\\). Une largeur est positive : \\(x = 5\\), le rectangle mesure 5 sur 8.","Aire 70 : \\(x^2 + 3x - 70 = 0\\), soit \\((x - 7)(x + 10) = 0\\) : on garde \\(x = 7\\) (rectangle 7 sur 10) et on écarte \\(-10\\)."]},
+predict:{q:"Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…",choices:["5","8","10"],good:0,why:"5 · 8 = 40. L'équation x(x + 3) = 40 a aussi la solution −8, qu'on écarte : une largeur est positive."},
+defis:["Trouve la largeur pour une aire de 40.","Trouve la largeur pour une aire de 70.","Et pour une aire de 28 ?"],
+play:hunt({start:2,min:1,max:12,label:"largeur x",show:(x)=>`<svg class="fig" viewBox="0 0 320 ${Math.round(20+x*9)}" role="img" aria-label="rectangle"><rect x="10" y="10" width="${(x+3)*18}" height="${x*9}" class="f-shape"/></svg><div class="act-out">Largeur ${nb(x)}, longueur ${nb(x+3)}<br>Aire : ${nb(x)} · ${nb(x+3)} = <b>${nb(x*(x+3))}</b></div>`,
+wins:[(x)=>(x*(x+3)===40?"x = 5 : 5 · 8 = 40. L'équation x(x + 3) = 40 s'écrit x² + 3x − 40 = 0, soit (x − 5)(x + 8) = 0 : x = 5 ou x = −8, et une largeur négative est écartée.":null),(x)=>(x*(x+3)===70?"x = 7 : 7 · 10 = 70. Équation : x² + 3x − 70 = 0, soit (x − 7)(x + 10) = 0 ; on écarte −10.":null),(x)=>(x*(x+3)===28?"x = 4 : x² + 3x − 28 = 0, soit (x − 4)(x + 7) = 0 ; on écarte −7.":null)]}),
 },
-trigcercle:{
+eq3:{
 
-retiens:{regle:"Un tour complet mesure \\(2\\pi\\) radians, donc \\(180° = \\pi\\) rad. Le point associé à l'angle \\(\\alpha\\) a pour coordonnées \\((\\cos\\alpha \\, ; \\sin\\alpha)\\). Pour un angle du 2e quadrant, on part de l'angle de référence (120° → 60°) et on met le signe du quadrant.",exemple:["\\(\\frac{\\pi}{6}\\) rad \\(= \\frac{180°}{6} = 30°\\)","\\(\\cos 120° = -\\cos 60° = -0{,}5\\)"]},
-predict:{q:"Un demi-tour (180°) vaut combien de radians ?",choices:["π","2π","180"],good:0,why:"Un tour complet mesure 2π radians (le périmètre du cercle de rayon 1), donc un demi-tour vaut π."},
-defis:["Combien de degrés vaut π/6 rad ?","135° = k · π/4. Que vaut k ?","cos 120° (en décimal) ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["π = 180°, donc π/6 = 180° ÷ 6","π/4 = 45°","120° : quadrant 2, angle de référence 60°"][s]+tu(x)),
-wins:[W(30,"180 ÷ 6 = 30°."),W(3,"135 ÷ 45 = 3, soit 3π/4."),W(-0.5,"cos 60° = 0,5 et le cosinus est négatif dans le quadrant 2 : −0,5.")]}),
+retiens:{regle:"On ramène tout à gauche, on met en évidence \\(x\\), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.",exemple:["\\(x^3 - 4x = 0\\), \\(x(x - 2)(x + 2) = 0\\) : \\(-2\\), \\(0\\), \\(2\\).","\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\)."]},
+predict:{q:"x³ − 4x = 0 : combien de solutions au plus ?",choices:["1","2","3"],good:2,why:"x(x − 2)(x + 2) = 0 : trois facteurs, trois solutions : −2, 0 et 2."},
+defis:["Trouve une solution positive de x³ − 4x = 0.","Trouve une solution négative.","Trouve la troisième."],
+play:hunt({start:1,min:-4,max:4,show:(x)=>`<div class="act-out">${nb(x)}³ − 4 · ${nb(x)} = ${nb(x**3)} − ${nb(4*x).replace("−","(−")+(x<0?")":"")} = <b>${nb(x**3-4*x)}</b></div>`,
+wins:[(x)=>(x>0&&x**3===4*x?"x = 2 : 8 − 8 = 0.":null),(x)=>(x<0&&x**3===4*x?"x = −2 : −8 + 8 = 0.":null),(x)=>(x===0?"x = 0 : x(x − 2)(x + 2) = 0 a trois solutions.":null)]}),
 },
-trigfn:{
-predict:{q:"La période de sin(2x) (x en degrés) est…",choices:["180°","720°","360°"],good:0,why:"Avec 2x, l'angle va deux fois plus vite : la courbe se répète deux fois plus souvent, période 360° ÷ 2 = 180°."},
-defis:["Valeur maximale de 3 sin x + 2 ?","Période (en degrés) de cos(4x) ?","Plus petit x > 0 (en degrés) où sin(3x) = 1 ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["sin x vaut au plus 1","360° ÷ 4","sin vaut 1 pour un angle de 90°"][s]+tu(x)),
-wins:[W(5,"3 · 1 + 2 = 5."),W(90,"360 ÷ 4 = 90°."),W(30,"3x = 90°, donc x = 30°.")]}),
+bicarre:{
+predict:{q:"x⁴ − 5x² + 4 = 0. Si l'on pose X = x², l'équation devient…",choices:["X² − 5X + 4 = 0","X⁴ − 5X + 4 = 0","X − 5X + 4 = 0"],good:0,why:"x⁴ = (x²)² = X². C'est une équation du 2e degré en X : X = 1 ou X = 4."},
+defis:["Trouve une solution x de x⁴ − 5x² + 4 = 0.","Trouve une solution x de valeur absolue différente.","Trouve les quatre solutions."],
+play:hunt({start:0,min:-3,max:3,show:(x)=>`<div class="act-out">X = x² = <b>${sq(x)}</b><br>X² − 5X + 4 = ${sq(x*x)} − ${nb(5*x*x)} + 4 = <b>${nb(x**4-5*x*x+4)}</b><br>${x**4-5*x*x+4===0?"<b>Solution ✓</b>":"Pas une solution"}</div>`,note:"Chaque valeur de X positive donne deux x opposés.",
+wins:[(x,s)=>(x**4-5*x*x+4===0?(s.add(x),"x = "+nb(x)+" : X = "+sq(x)+"."):null),(x,s)=>{if(x**4-5*x*x+4===0)s.add(x);return[...s].some((u)=>Math.abs(u)!==Math.abs(x))&&x**4-5*x*x+4===0?"Deux valeurs de X : 1 et 4.":null;},(x,s)=>{if(x**4-5*x*x+4===0)s.add(x);return s.size===4?"Quatre solutions : −2, −1, 1, 2 (X = 1 et X = 4 en donnent deux chacune).":null;}]}),
 },
-sinlaw:{
-predict:{q:"Dans un triangle, le plus grand côté est toujours en face…",choices:["du plus grand angle","du plus petit angle","d'un angle droit"],good:0,why:"Théorème du sinus : a ÷ sin α = b ÷ sin β. Plus l'angle est grand, plus le côté opposé est long."},
-defis:["α = 30°, β = 90° et a = 5. Calcule b.","a = 3, b = 4 et γ = 90°. Que vaut c² ?","Triangle équilatéral : que vaut cos γ ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["b = a · sin β ÷ sin α = 5 · 1 ÷ 0,5","c² = a² + b² − 2ab cos 90°","côtés égaux : cos γ = (a² + a² − a²) ÷ (2a²)"][s]+tu(x)),
-wins:[W(10,"5 ÷ 0,5 = 10 : le côté en face de l'angle droit est le plus long."),W(25,"cos 90° = 0 : on retrouve Pythagore, c² = 25."),W(0.5,"cos γ = a² ÷ (2a²) = 0,5, donc γ = 60°.")]}),
+eqirr:{
+predict:{q:"√(x + 3) = x − 3. En élevant au carré, on trouve x = 6 ou x = 1. Les deux conviennent-elles ?",choices:["Oui","Non, seulement 6","Non, seulement 1"],good:1,why:"Pour 1 : √4 = 2, mais x − 3 = −2. Une racine n'est jamais négative : 1 est une solution « parasite »."},
+defis:["Trouve x tel que √(x + 7) = x + 1.","Trouve un x tel que les carrés soient égaux mais pas les deux membres.","Trouve x tel que √(x + 7) = 4."],
+play:hunt({start:0,min:-7,max:12,show:(x)=>`<div class="act-out">Membre de gauche : √(x + 7) = <b>${nb(+Math.sqrt(x+7).toFixed(3))}</b><br>Membre de droite : x + 1 = <b>${nb(x+1)}</b><br><span class="small muted">Au carré, à gauche : x + 7 = ${nb(x+7)}<br>Au carré, à droite : (x + 1)² = ${sq(x+1)}</span></div>`,
+wins:[(x)=>(Math.sqrt(x+7)===x+1?"x = 2 : √9 = 3 = 2 + 1.":null),(x)=>(x+7===(x+1)**2&&Math.sqrt(x+7)!==x+1?"x = −3 : 4 = 4 au carré, mais √4 = 2 ≠ −2. Le carré a « oublié » le signe : on vérifie toujours.":null),(x)=>(Math.sqrt(x+7)===4?"x = 9 : x + 7 = 16.":null)]}),
 },
-trigeq:{
-predict:{q:"Combien de solutions a sin x = 0,5 pour 0° ≤ x < 360° ?",choices:["2","1","4"],good:0,why:"Deux points du cercle ont l'ordonnée 0,5 : 30° et 180° − 30° = 150°."},
-defis:["Plus grande solution de sin x = 0,5 (entre 0° et 360°) ?","Plus petite solution de cos x = −0,5 ?","Solution de tan x = 1 entre 180° et 360° ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["sin(180° − x) = sin x","cos 60° = 0,5 ; cosinus négatif dans le quadrant 2","tan 45° = 1 ; la tangente se répète tous les 180°"][s]+tu(x)),
-wins:[W(150,"180° − 30° = 150°."),W(120,"180° − 60° = 120° (l'autre est 240°)."),W(225,"45° + 180° = 225°.")]}),
-},
-trigassoc:{
+});
+})();
 
-retiens:{regle:"\\(\\sin(180° - \\alpha) = \\sin \\alpha\\) (symétrie par rapport à l'axe vertical : même ordonnée). \\(\\cos(-\\alpha) = \\cos \\alpha\\) (même abscisse). Toujours : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\).",exemple:["\\(\\sin \\alpha = 0{,}6\\) : \\(\\sin(180° - \\alpha) = 0{,}6\\)","\\(\\cos \\alpha = 0{,}8\\) : \\(\\cos(-\\alpha) = 0{,}8\\)","\\(\\sin \\alpha = 0{,}6\\), \\(\\alpha\\) aigu : \\(\\cos^2 \\alpha = 1 - 0{,}36 = 0{,}64\\), \\(\\cos \\alpha = 0{,}8\\)"],piege:"Avec \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\), choisis le signe selon le quadrant : positif pour un angle aigu."},
-predict:{q:"Si sin α = 0,6, alors sin(180° − α) vaut…",choices:["0,6","−0,6","0,8"],good:0,why:"α et 180° − α sont symétriques par rapport à l'axe vertical : même ordonnée, donc même sinus."},
-defis:["cos α = 0,8. Que vaut cos(−α) ?","sin α = 0,6. Que vaut sin(180° + α) ?","sin α = 0,6 et α aigu. Que vaut cos α ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["−α : symétrie par rapport à l'axe horizontal","180° + α : symétrie par rapport au centre","cos² α = 1 − sin² α"][s]+tu(x)),
-wins:[W(0.8,"Même abscisse, donc cos(−α) = cos α = 0,8."),W(-0.6,"Point opposé : ordonnée opposée, −0,6."),W(0.8,"cos² α = 1 − 0,36 = 0,64, donc cos α = 0,8 (positif, angle aigu).")]}),
-},
-trigeq2:{
 
-retiens:{regle:"\\(h(t) = d + a\\sin(bt)\\) : hauteur moyenne \\(d\\), amplitude \\(a\\) ; maximum \\(d + a\\), minimum \\(d - a\\). Période : \\(\\frac{360°}{b}\\). Le premier maximum arrive quand \\(bt = 90°\\).",exemple:["\\(h(t) = 4 + 2\\sin(30t)\\) : maximum 6 m, période \\(360 \\div 30 = 12\\) h","Marée haute : \\(30t = 90\\), donc \\(t = 3\\) h"],piege:"4 m est la hauteur moyenne et 2 m l'amplitude : le maximum est \\(4 + 2 = 6\\) m."},
-predict:{q:"La marée d'un port : h(t) = 4 + 2 sin(30t) (en m). La hauteur maximale est…",choices:["6 m","4 m","2 m"],good:0,why:"sin vaut au plus 1 : 4 + 2 · 1 = 6 m. (4 m, c'est la hauteur moyenne ; 2 m, l'amplitude.)"},
-defis:["Période de h, en heures (le sinus fait un tour pour 30t = 360) ?","Hauteur minimale (en m) ?","À quelle heure la marée est-elle haute pour la première fois ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["30t = 360","sin vaut au moins −1","30t = 90"][s]+tu(x)),
-wins:[W(12,"t = 12 h : deux marées hautes par jour."),W(2,"4 − 2 = 2 m."),W(3,"t = 3 h.")]}),
-},
-triaire:{
 
-retiens:{regle:"Aire du triangle : \\(\\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin\\gamma\\), où \\(\\gamma\\) est l'angle entre les côtés \\(a\\) et \\(b\\). Un parallélogramme est fait de deux tels triangles : aire \\(a \\cdot b \\cdot \\sin\\gamma\\).",exemple:["\\(a = 6\\), \\(b = 8\\), \\(\\gamma = 30°\\) : aire \\(= \\frac{1}{2} \\cdot 48 \\cdot \\frac{1}{2} = 12\\).","Angle droit : \\(\\sin 90° = 1\\), aire \\(\\frac{1}{2} \\cdot 10 \\cdot 4 = 20\\).","Parallélogramme 5 et 8, angle 30° : \\(5 \\cdot 8 \\cdot 0{,}5 = 20\\)."]},
-predict:{q:"Un triangle a deux côtés de 6 cm et 8 cm qui forment un angle de 30°. Son aire vaut…",choices:["12 cm²","24 cm²","48 cm²"],good:0,why:"Aire = ½ · 6 · 8 · sin 30° = ½ · 48 · 0,5 = 12 cm². La hauteur sur le côté 8 vaut 6 · sin 30° = 3."},
-defis:["Côtés 10 et 4, angle de 90° entre eux : aire ?","Côtés 6 et 6, angle de 150° : aire ? (sin 150° = 0,5)","Parallélogramme de côtés 5 et 8, angle de 30° : aire ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["½ · 10 · 4 · sin 90°","½ · 6 · 6 · 0,5","5 · 8 · sin 30° (deux triangles)"][s]+tu(x)),
-wins:[W(20,"sin 90° = 1 : on retrouve base × hauteur ÷ 2 = 20."),W(9,"½ · 36 · 0,5 = 9."),W(20,"40 · 0,5 = 20.")]}),
-},
-statfreq:{
 
-retiens:{regle:"Fréquence \\(= \\frac{\\text{effectif}}{\\text{effectif total}}\\) (souvent en \\(\\%\\)). Diagramme circulaire : angle \\(= \\text{fréquence} \\cdot 360°\\).",exemple:["10 sur 40 : \\(25\\,\\%\\), angle \\(0{,}25 \\cdot 360° = 90°\\)","Secteur de 72° : \\(\\frac{72}{360} = 20\\,\\%\\)"]},
-predict:{q:"Sur 40 personnes, 10 répondent « oui ». La fréquence de « oui » est…",choices:["25 %","10 %","40 %"],good:0,why:"Fréquence = effectif ÷ total = 10 ÷ 40 = 0,25 = 25 %."},
-defis:["Angle du secteur « oui » (10 sur 40) dans un diagramme circulaire ?","30 % de 60 personnes, c'est combien de personnes ?","Un secteur mesure 72° : quel pourcentage ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["0,25 · 360°","0,3 · 60","72 ÷ 360"][s]+tu(x)),
-wins:[W(90,"Un quart du tour : 90°."),W(18,"0,3 · 60 = 18."),W(20,"72 ÷ 360 = 0,2 = 20 %.")]}),
-},
-stats:{
+(function(){
+const R2={
+sys2:["Systèmes de deux équations","Résoudre un système, c'est trouver le couple \\((x \\,;\\, y)\\) qui vérifie les deux équations à la fois.",
+"Substitution : on isole une inconnue dans une équation et on la remplace dans l'autre. Combinaison : on multiplie les équations pour que l'addition (ou la soustraction) fasse disparaître une inconnue. On termine en calculant l'autre inconnue et en vérifiant dans les <b>deux</b> équations.",
+["\\(\\begin{cases} x + y = 10 \\\\ x - y = 2 \\end{cases}\\) : en additionnant, \\(2x = 12\\), \\(x = 6\\), \\(y = 4\\).","\\(\\begin{cases} y = 2x + 1 \\\\ 3x + y = 11 \\end{cases}\\) : \\(3x + 2x + 1 = 11\\), \\(x = 2\\), \\(y = 5\\)."],
+"La réponse est un couple : x d'abord, puis y."],
+sysprob:["Problèmes à deux inconnues","Deux informations, deux inconnues : un système.",
+"1. Nommer les deux inconnues (et écrire ce qu'elles représentent). 2. Écrire une équation par information. 3. Résoudre. 4. Vérifier dans l'énoncé et répondre par une phrase.",
+["35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules.","Avec le courant : \\(v + c = 20\\) ; contre : \\(v - c = 14\\) ; donc \\(v = 17\\), \\(c = 3\\)."],
+"Vérifie que la solution a un sens : un nombre d'animaux est entier et positif."],
+sysgraph:["Systèmes et droites","Chaque équation d'un système 2 × 2 est une droite ; la solution est leur point commun.",
+"Droites sécantes (pentes différentes) : une solution. Droites parallèles distinctes (même pente, ordonnées à l'origine différentes) : aucune solution. Droites confondues (équations proportionnelles) : une infinité de solutions.",
+["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.","\\(2x + 3y = 6\\) et \\(4x + 6y = 12\\) : confondues, une infinité.","\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."],
+"Compare les pentes après avoir isolé y dans chaque équation."],
+sys3:["Systèmes de trois équations","On ramène le système à un système 2 × 2, puis à une équation.",
+"On élimine une inconnue en combinant deux paires de lignes ; on résout le système 2 × 2 obtenu ; on remonte pour trouver la troisième inconnue. Un système « en escalier » (triangulaire) se résout directement de bas en haut.",
+["\\(\\begin{cases} x + y + z = 6 \\\\ y + z = 5 \\\\ z = 2 \\end{cases}\\) : \\(z = 2\\), \\(y = 3\\), \\(x = 1\\).","Astuce quand chaque ligne est la somme de deux inconnues : \\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\). On additionne les trois lignes : \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\). On retranche chaque ligne de 12 : \\(z = 12 - 7 = 5\\), \\(x = 12 - 9 = 3\\), \\(y = 12 - 8 = 4\\)."],
+"Garde l'ordre (x ; y ; z) dans la réponse."],
+affine:["Fonctions affines","\\(f(x) = ax + b\\) : une droite de pente \\(a\\) et d'ordonnée à l'origine \\(b\\).",
+"La pente se calcule avec deux points : \\(a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}\\). L'ordonnée à l'origine est \\(b = f(0)\\), ou \\(b = f(x_1) - a x_1\\). Deux droites parallèles ont la même pente.",
+["\\(f(1) = 5\\), \\(f(3) = 9\\) : \\(a = \\frac{4}{2} = 2\\), \\(b = 3\\), \\(f(x) = 2x + 3\\).","Taxi : 6 CHF + 3 CHF/km : \\(f(x) = 3x + 6\\)."],
+"La pente est (différence des images) ÷ (différence des x), dans le même ordre en haut et en bas."],
+affzero:["Zéro et signe","Une fonction affine change de signe une seule fois, en son zéro.",
+"Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse. Pour \\(f(x) > g(x)\\), on étudie le signe de \\(f(x) - g(x)\\).",
+["\\(f(x) = 2x - 6\\) : zéro 3, \\(f(x) > 0\\) pour \\(x > 3\\).","\\(f(x) = -3x + 12\\) : zéro 4, \\(f(x) > 0\\) pour \\(x < 4\\)."],
+"En divisant par un nombre négatif, on retourne le sens de l'inégalité."],
+sysineq:["Systèmes d'inéquations","Toutes les conditions doivent être vraies en même temps.",
+"On résout chaque inéquation, on représente les solutions sur une même droite graduée et on garde la partie commune (l'intersection). Crochet fermé pour ≤ et ≥ (borne comprise), ouvert pour < et >. Si les parties ne se chevauchent pas : aucune solution.",
+["\\(x > 2\\) et \\(x \\le 5\\) : \\(S = \\,]2 \\,;\\, 5]\\).","\\(-2x > 4\\) donne \\(x < -2\\) (sens retourné).","\\(x < 1\\) et \\(x > 4\\) : \\(S = \\varnothing\\)."],
+"On garde la partie commune, pas la réunion des deux."],
+};
+for(const[id,v]of Object.entries(R2))LESSONS[id]=L_(...v);
 
-retiens:{regle:"Moyenne : la somme des valeurs divisée par l'effectif. Médiane : la valeur du milieu de la série triée. Une valeur extrême tire la moyenne, pas la médiane.",exemple:["Série 2 ; 3 ; 100 : moyenne 35, médiane 3.","Notes 4 et 5, moyenne visée 5 : somme \\(3 \\cdot 5 = 15\\), 3e note 6."]},
-predict:{q:"Série 2 ; 3 ; 100. Quel nombre représente le mieux une valeur « typique » ?",choices:["la médiane, 3","la moyenne, 35","l'étendue, 98"],good:0,why:"La valeur extrême 100 tire la moyenne vers le haut (35) ; la médiane (3) n'est pas influencée."},
-defis:["Moyenne de 4 ; 5 ; 9 ?","Médiane de 7 ; 1 ; 4 ; 10 ; 3 ?","Notes 4 et 5 : quelle 3e note pour une moyenne de 5 ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["(4 + 5 + 9) ÷ 3","on trie : 1 ; 3 ; 4 ; 7 ; 10","il faut une somme de 3 · 5 = 15"][s]+tu(x)),
-wins:[W(6,"18 ÷ 3 = 6."),W(4,"Valeur du milieu : 4."),W(6,"15 − 4 − 5 = 6.")]}),
+const nb=(v)=>String(+(+v).toFixed(4)).replace(".",",").replace("-","−");
+const svg=(w,h,g,lab)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+
+const hunt=(o)=>Object.assign(hunt0(o),{o,mk:hunt0});
+const hunt0=(o)=>(box,onWin)=>{
+let x=null,step=0;
+const draw=()=>{
+const s=Math.min(step,o.wins.length-1);
+box.innerHTML=(actAnswerHtml(o.label||"Ta réponse"))+o.show(x,s);
+const inp=box.querySelector(".act-in");if(x!==null)inp.value=nb(x).replace("−","-");const go=()=>{const v=Number(String(inp.value).replace(/,/g,".").replace("−","-").replace(/\s/g,"").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/,(s,u,w)=>String(u/ w)));if(inp.value.trim()===""||!isFinite(v)){$hint(box,"Tape un nombre.");return;}x=v;draw();if(!check())$hint(box,box.querySelector("svg.fig")?"Pas encore : regarde la figure, puis recalcule.":"Pas encore : relis les calculs affichés, puis recalcule.");};
+actAnswerBind(box,go);
+};
+const check=()=>{if(step>=o.wins.length)return false;const m=o.wins[step](x);if(m){onWin(step,m);step++;x=null;draw();return true;}return false;};
+draw();
+};
+const W=(target,msg)=>(x)=>(x!==null&&Math.abs(x-target)<1e-9?msg:"");
+
+const plot=(fs,v,opts={})=>{const X=(x)=>160+x*18,Y=(y)=>110-y*12;let g="";
+for(let k=-8;k<=8;k++)g+=`<line x1="${X(k)}" y1="10" x2="${X(k)}" y2="210" class="f-grid"/>`;
+for(let k=-8;k<=8;k++)g+=`<line x1="16" y1="${Y(k)}" x2="304" y2="${Y(k)}" class="f-grid"/>`;
+g+=`<line x1="16" y1="${Y(0)}" x2="304" y2="${Y(0)}" class="f-line"/><line x1="${X(0)}" y1="10" x2="${X(0)}" y2="210" class="f-line"/>`;
+fs.forEach((f,i)=>{g+=`<line x1="${X(-8)}" y1="${Y(f(-8))}" x2="${X(8)}" y2="${Y(f(8))}" class="${i?"f-line":"f-accent"}" stroke-width="2.4" clip-path="inset(0)"/>`;});
+if(v!==null&&v!==undefined&&Math.abs(v)<=8){g+=`<line x1="${X(v)}" y1="10" x2="${X(v)}" y2="210" class="f-line" stroke-dasharray="4 4"/>`;fs.forEach((f)=>{const y=f(v);if(Math.abs(y)<=8.5)g+=`<circle cx="${X(v)}" cy="${Y(y)}" r="4.5" class="f-dot"/>`;});}
+(opts.pts||[]).forEach(([a,b])=>(g+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>`));
+return svg(320,220,`<clipPath id="pcs"><rect x="16" y="10" width="288" height="200"/></clipPath><g clip-path="url(#pcs)">${g}</g>`,"repère");};
+
+Object.assign(ACTIVE,{
+sys2:{
+predict:{q:"x + y = 8 et x − y = 2. Que vaut x ?",choices:["5","4","3"],good:0,why:"En additionnant les deux équations, les y disparaissent : 2x = 10, donc x = 5 (et y = 3). 4 et 4 font bien 8, mais 4 − 4 ne fait pas 2."},
+defis:["y = −x + 10 et y = x − 2 : quelle valeur de x rend les deux y égaux ?","y = 2x + 1 et y = −x + 7 : trouve x.","y = x + 3 et y = −2x − 3 : trouve x."],
+play:hunt({label:"x =",
+show:(x,s)=>{const F=[[(t)=>-t+10,(t)=>t-2],[(t)=>2*t+1,(t)=>-t+7],[(t)=>t+3,(t)=>-2*t-3]][s];
+return plot(F,x)+(x===null?`<div class="small muted">Les deux droites représentent les deux équations. Calcule x par substitution ou par combinaison.</div>`:`<div class="act-out">En x = ${nb(x)} : 1re droite y = ${nb(F[0](x))}, 2e droite y = ${nb(F[1](x))} → ${Math.abs(F[0](x)-F[1](x))<1e-9?'<b class="act-ok">même point : c\'est la solution</b>':"écart "+nb(Math.abs(F[0](x)-F[1](x)))}</div>`);},
+wins:[W(6,"−x + 10 = x − 2, 2x = 12, x = 6 ; y = 4. Solution (6 ; 4)."),W(2,"2x + 1 = −x + 7, 3x = 6, x = 2 ; y = 5. Solution (2 ; 5)."),W(-2,"x + 3 = −2x − 3, 3x = −6, x = −2 ; y = 1. Solution (−2 ; 1).")]}),
 },
-quartiles:{
-predict:{q:"Dans une boîte à moustaches, la « boîte » (de Q1 à Q3) contient…",choices:["environ la moitié des valeurs","environ un quart des valeurs","toutes les valeurs"],good:0,why:"Q1, la médiane et Q3 partagent la série en quatre parts d'environ 25 % : la boîte en contient deux, soit la moitié."},
-defis:["Étendue de 3 ; 9 ; 15 ; 4 ?","Série triée 2 ; 4 ; 5 ; 7 ; 9 ; 12 ; 15 : Q1 ?","Et Q3 ?"],
-play:hunt({ask:true,label:"Ta réponse",show:(x,s)=>plain(["max − min","moitié inférieure : 2 ; 4 ; 5 (sans la médiane 7)","moitié supérieure : 9 ; 12 ; 15"][s]+tu(x)),
-wins:[W(12,"15 − 3 = 12."),W(4,"Médiane de 2 ; 4 ; 5 : 4."),W(12,"Médiane de 9 ; 12 ; 15 : 12 (écart interquartile 8).")]}),
+sysprob:{
+
+retiens:{exemple:["10 têtes et 28 pattes : si tout était des poules, 20 pattes ; il en manque 8, soit 4 lapins.","35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules."]},
+predict:{q:"Dans une ferme : 8 têtes et 22 pattes (poules et lapins). Combien de lapins ?",choices:["3","5","4"],good:0,why:"Si tous étaient des poules : 16 pattes. Il en manque 6, et chaque lapin ajoute 2 pattes : 3 lapins (et 5 poules)."},
+defis:["10 têtes, 28 pattes : combien de lapins ?","20 têtes, 56 pattes : combien de lapins ?","35 têtes, 94 pattes : combien de lapins ?"],
+play:hunt({label:"Lapins :",
+show:(x,s)=>{const[n,p]=[[10,28],[20,56],[35,94]][s];if(x===null)return`<div class="small muted">${n} têtes, ${p} pattes. Écris le système p + ℓ = ${n}, 2p + 4ℓ = ${p}, ou raisonne « si tous étaient des poules… ».</div>`;
+const l=Math.max(0,Math.min(n,Math.round(x))),po=n-l,legs=2*po+4*l;let g="";
+for(let k=0;k<n;k++)g+=`<circle cx="${20+(k%18)*16}" cy="${20+Math.floor(k/ 18)*22}" r="6" class="${k<l?"f-fill":"f-fill2"}"/>`;
+return svg(320,20+Math.ceil(n/ 18)*22,g,l+" lapins")+`<div class="act-out">${l} lapins et ${po} poules : ${4*l} + ${2*po} = <b>${legs} pattes</b> (il en faut ${p}) → ${legs===p?'<b class="act-ok">✓</b>':legs<p?"pas assez":"trop"}</div>`;},
+wins:[W(4,"4 lapins, 6 poules : 16 + 12 = 28."),W(8,"8 lapins, 12 poules : 32 + 24 = 56."),W(12,"Si tout était des poules : 70 pattes ; il en manque 24, soit 12 lapins.")]}),
+},
+sysgraph:{
+
+retiens:{exemple:["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.","\\(x + y = 4\\) et \\(y = -x + 4\\) : confondues, une infinité.","\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."]},
+predict:{q:"Le système y = 2x + 1 et y = 2x − 3 a…",choices:["une solution","aucune solution","une infinité de solutions"],good:1,why:"Même pente 2, ordonnées à l'origine différentes : droites parallèles, jamais de point commun."},
+defis:["Quelle pente m rend y = mx + 1 parallèle à y = 3x − 2 ?","Quelle valeur de b rend y = −x + b confondue avec la droite x + y = 4 ?","Quelle pente m fait couper y = mx et y = 2x + 4 en x = 2 ?"],
+play:hunt({label:"Valeur :",
+show:(v,s)=>{const base=[(t)=>3*t-2,(t)=>4-t,(t)=>2*t+4][s],mine=v===null?null:[(t)=>v*t+1,(t)=>-t+v,(t)=>v*t][s];
+const out=v===null?`<div class="small muted">${["Deux droites parallèles ont la même pente.","Isole y dans x + y = 4.","Au point d'intersection, les deux droites ont le même y."][s]}</div>`
+:`<div class="act-out">${["pentes : "+nb(v)+" et 3 → "+(v===3?'<b class="act-ok">parallèles : aucune solution</b>':"sécantes : une solution"),"y = −x + "+nb(v)+" et y = −x + 4 → "+(v===4?'<b class="act-ok">confondues : une infinité de solutions</b>':"parallèles distinctes : aucune"),"en x = 2 : "+nb(2*v)+" et 8 → "+(v===4?'<b class="act-ok">elles se coupent en (2 ; 8)</b>':"pas encore")][s]}</div>`;
+return plot(mine?[base,mine]:[base],s===2?2:null)+out;},
+wins:[W(3,"Même pente 3 : parallèles (ordonnées 1 et −2 différentes), aucune solution."),W(4,"x + y = 4 s'écrit y = −x + 4 : avec b = 4, les droites sont confondues."),W(4,"2m = 2 · 2 + 4 = 8, donc m = 4.")]}),
+},
+sys3:{
+
+retiens:{regle:"Un système « en escalier » (triangulaire) se résout de bas en haut : on trouve \\(z\\), puis on remonte pour \\(y\\), puis pour \\(x\\). Quand chaque ligne est la somme de deux inconnues, on additionne les trois lignes : on obtient \\(2(x + y + z)\\).",exemple:["\\(\\begin{cases} x + y + z = 9 \\\\ y + z = 7 \\\\ z = 3 \\end{cases}\\) : \\(z = 3\\), \\(y = 4\\), \\(x = 2\\).","\\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\) : la somme des lignes donne \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\)."]},
+predict:{q:"x + y + z = 6, y + z = 5 et z = 2. Que vaut x ?",choices:["1","3","4"],good:0,why:"On remonte : z = 2, puis y = 5 − 2 = 3, puis x = 6 − 3 − 2 = 1."},
+defis:["Système x + y + z = 9, y + z = 7, z = 3 : que vaut y ?","Même système : que vaut x ?","x + y = 7, y + z = 9, x + z = 8 : additionne les trois lignes. Que vaut x + y + z ?"],
+play:hunt({label:"Ta réponse :",
+show:(v,s)=>`<div class="act-out" style="text-align:left">${["x + y + z = 9<br>y + z = 7<br>z = 3","x + y + z = 9<br>y + z = 7 (donc y = 4)<br>z = 3","x + y = 7<br>y + z = 9<br>x + z = 8"][s]}</div>`+(v===null?"":`<div class="act-out">${[v===4?"✓ y = 7 − 3 = 4":"Avec z = 3 : y + 3 = 7…",v===2?"✓ x = 9 − 4 − 3 = 2":"x + 4 + 3 = 9…",v===12?"✓ 2(x + y + z) = 24, donc 12":"La somme des trois lignes vaut 24 = 2(x + y + z)…"][s]}</div>`),
+wins:[W(4,"z = 3, donc y = 7 − 3 = 4."),W(2,"x = 9 − 4 − 3 = 2 : solution (2 ; 4 ; 3)."),W(12,"2(x + y + z) = 24, donc x + y + z = 12 ; puis z = 12 − 7 = 5, x = 3, y = 4.")]}),
+},
+affine:{
+predict:{q:"f(x) = 2x + 3. Que vaut f(0) ?",choices:["2","3","5"],good:1,why:"f(0) = 2 · 0 + 3 = 3 : c'est l'ordonnée à l'origine b, là où la droite coupe l'axe vertical."},
+defis:["Pente de la droite qui passe par (0 ; 1) et (2 ; 5) ?","Ordonnée à l'origine de la droite de pente 3 passant par (1 ; 1) ?","Pente de la droite qui passe par (−2 ; 4) et (2 ; 2) ?"],
+play:hunt({label:"Ta réponse :",
+show:(v,s)=>{const P=[[[0,1],[2,5]],[[1,1]],[[-2,4],[2,2]]][s],f=v===null?null:[(t)=>v*t+1,(t)=>3*t+v,(t)=>v*(t+2)+4][s];
+const ok=v!==null&&[v===2,v===-2,v===-0.5][s];
+return plot(f?[f]:[],null,{pts:P})+(v===null?`<div class="small muted">${["Pente = (différence des y) ÷ (différence des x).","b = y − a · x avec le point donné.","Attention : la droite descend."][s]}</div>`:`<div class="act-out">${ok?'<b class="act-ok">La droite passe par les points.</b>':"La droite ne passe pas par tous les points."}</div>`);},
+wins:[W(2,"a = (5 − 1) ÷ (2 − 0) = 2."),W(-2,"b = 1 − 3 · 1 = −2 : f(x) = 3x − 2."),W(-0.5,"a = (2 − 4) ÷ (2 − (−2)) = −2 ÷ 4 = −0,5 : la droite descend.")]}),
+},
+affzero:{
+
+retiens:{regle:"Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse."},
+predict:{q:"f(x) = 3x − 12. Son zéro est…",choices:["−12","4","12"],good:1,why:"3x − 12 = 0 donne x = 4 : la droite coupe l'axe horizontal en 4. −12 est l'ordonnée à l'origine."},
+defis:["Zéro de f(x) = 2x − 6 ?","Zéro de f(x) = −3x + 12 ?","Zéro de f(x) = 0,5x + 2 ?"],
+play:hunt({label:"x =",
+show:(v,s)=>{const f=[(t)=>2*t-6,(t)=>-3*t+12,(t)=>0.5*t+2][s];
+return plot([f],v)+(v===null?`<div class="small muted">Le zéro est l'abscisse où la droite coupe l'axe horizontal.</div>`:`<div class="act-out">f(${nb(v)}) = <b>${nb(f(v))}</b> → ${Math.abs(f(v))<1e-9?'<b class="act-ok">zéro !</b>':f(v)>0?"positif":"négatif"}</div>`);},
+wins:[W(3,"2x = 6, x = 3. Avant 3, f est négative ; après, positive (pente positive)."),W(4,"−3x = −12, x = 4. Pente négative : f est positive avant 4."),W(-4,"0,5x = −2, x = −4.")]}),
+},
+sysineq:{
+predict:{q:"x > 2 et x ≤ 5. Le nombre 5 est-il solution ?",choices:["Oui","Non"],good:0,why:"5 > 2 et 5 ≤ 5 : les deux conditions sont vraies. S = ]2 ; 5], crochet fermé en 5."},
+defis:["x > 2 et x ≤ 5 : le plus grand entier solution ?","2x − 1 > 3 et x + 4 ≤ 9 : le plus petit entier solution ?","−2x > 4 et x > −5 : le plus grand entier solution ?"],
+play:hunt({label:"Entier :",
+show:(v,s)=>{const[lo,li,hi,hc]=[[2,false,5,true],[2,false,5,true],[-5,false,-2,false]][s],X=(t)=>160+t*20;
+let g=`<line x1="10" y1="40" x2="310" y2="40" class="f-line"/>`;for(let k=-7;k<=7;k++)g+=`<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="45" class="f-line"/><text x="${X(k)}" y="60" class="f-txt" text-anchor="middle" font-size="10">${k}</text>`;
+g+=`<line x1="${X(lo)}" y1="40" x2="${X(hi)}" y2="40" class="f-accent" stroke-width="5"/><text x="${X(lo)}" y="30" class="f-txt" text-anchor="middle">${li?"[":"]"}</text><text x="${X(hi)}" y="30" class="f-txt" text-anchor="middle">${hc?"]":"["}</text>`;
+const inside=v!==null&&(v>lo||(li&&v===lo))&&(v<hi||(hc&&v===hi));
+if(v!==null&&Math.abs(v)<=7)g+=`<circle cx="${X(v)}" cy="40" r="6" class="${inside?"f-dot":"f-soft"}" stroke="var(--ink)"/>`;
+return(v===null?`<div class="small muted">${["Lis directement les deux conditions.","Résous chaque ligne : 2x > 4 et x ≤ 5.","−2x > 4 : on divise par −2, le sens change."][s]}</div>`:svg(320,70,g,"droite graduée")+`<div class="act-out">${nb(v)} ${inside?"vérifie les deux conditions":"ne vérifie pas les deux conditions"}</div>`);},
+wins:[W(5,"5 est compris (≤) : S = ]2 ; 5]."),W(3,"x > 2 et x ≤ 5 : le plus petit entier est 3 (2 est exclu)."),W(-3,"−2x > 4 donne x < −2 ; avec x > −5 : S = ]−5 ; −2[, le plus grand entier est −3.")]}),
 },
 });
 })();

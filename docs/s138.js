@@ -1,76 +1,72 @@
 
 (function(){
-if(typeof C34C15==="undefined")return;
-const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT,lnQuotient,deuxMesures,polyExp,gaussMax,verifPrim,xyPrime,__reg}=C34C15;
-const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff,VF_DER,vraiFaux,tanHoriz,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
+
+const fact=(n)=>(n<=1?1:n*fact(n-1));
+const Ar=(n,k)=>fact(n)/ fact(n-k),Cb=(n,k)=>Ar(n,k)/ fact(k);
+const nbT=(v)=>(typeof nb==="function"?nb(v):String(v));
+
+const factQuot=()=>{const n=ri(7,30),k=pk([2,3]);const v=Ar(n,k);
+return QN("Calcule "+M("\\frac{"+n+"!}{"+(n-k)+"!}")+".",v,M("\\frac{"+n+"!}{"+(n-k)+"!} = "+Array.from({length:k},(_,i)=>n-i).join(" \\cdot ")+" = "+nbT(v))+" (les facteurs de "+M((n-k)+"!")+" se simplifient).",
+{ctx:"factorielle-quotient",guide:[GR("Combien de facteurs restent après simplification ?",k,M(k)+" : de "+M(n)+" à "+M(n-k+1)+".")],traps:[TR(n/(n-k),"On ne simplifie pas n!/(n − k)! en n/(n − k)."),TR(fact(k),"C'est "+k+"! ; ici il reste "+Array.from({length:k},(_,i)=>n-i).join(" · ")+".")]});};
+
+const machines=()=>{const n=ri(8,14),k=pk([3,4]),C=pk([["amis s'installent chacun devant une machine à sous différente d'une rangée de","machines"],["amis choisissent chacun un vélo différent dans une station de","vélos"],["randonneurs prennent chacun un lit différent d'un dortoir de","lits"]]),v=Ar(n,k);
+return QN(k+" "+C[0]+" "+n+" "+C[1]+". De combien de façons peuvent-ils le faire ?",v,
+"Les personnes sont distinctes (l'ordre compte), deux personnes n'ont pas la même place : "+M("A_{"+n+"}^{"+k+"} = "+Array.from({length:k},(_,i)=>n-i).join(" \\cdot ")+" = "+nbT(v))+".",
+{ctx:"machines",guide:[GR("Nombre de choix pour le premier ?",n,M(n)+"."),GR("Nombre total ?",v,M(nbT(v))+".")],traps:[TR(Cb(n,k),"C'est le nombre de groupes de "+n+" "+C[1]+" ; ici chacun a SA place : l'ordre compte."),TR(n**k,"Deux personnes ne prennent pas la même place.")]});};
+
+const anaRep=()=>{const W=pk([["ANANAS",{A:3,N:2,S:1}],["BANANE",{A:2,N:2,B:1,E:1}],["ARRÊTER",{R:3,E:1,"Ê":1,A:1,T:1}],["PAPAYE",{P:2,A:2,Y:1,E:1}],["COCOTTE",{C:2,O:2,T:2,E:1}],["ASSASSIN",{A:2,S:4,I:1,N:1}]]),n=W[0].length,reps=Object.values(W[1]).filter((x)=>x>1),v=fact(n)/ reps.reduce((a,x)=>a*fact(x),1);
+return QN("Combien de « mots » différents (anagrammes, avec ou sans signification) peut-on écrire avec toutes les lettres du mot "+W[0]+" ?",v,
+W[0]+" a "+n+" lettres, dont "+Object.entries(W[1]).filter(([,x])=>x>1).map(([l,x])=>x+" « "+l+" »").join(", ")+" : "+M("\\frac{"+n+"!}{"+reps.map((x)=>x+"!").join(" \\cdot ")+"} = "+nbT(v))+".",
+{ctx:"anagramme-repetition",guide:[GR("Nombre de lettres ?",n,M(n)+"."),GR("Nombre d'anagrammes ?",v,M(nbT(v))+".")],traps:[TR(fact(n),"Les lettres répétées sont indiscernables : divise par les factorielles des répétitions."),TR(fact(n)/ reps.reduce((a,x)=>a*x,1),"On divise par la FACTORIELLE du nombre de répétitions.")]});};
+
+const incompatibles=()=>{const a=pk([0.15,0.2,0.25,0.3,0.35]),b=pk([0.1,0.2,0.3,0.4]),inc=true,ab=inc?0:pk([0.05,0.1]);const v=r6(a+b-ab);
+const C=pk([["Dans un lycée, on choisit un élève au hasard.","il fait du football","il fait de la natation"],["On tire une carte d'un jeu.","c'est un as","c'est un roi"],["On interroge un client au hasard.","il paie par carte","il paie en espèces"]]);
+return QN(C[0]+" "+M("A")+" : « "+C[1]+" », "+M("P(A) = "+nbT(a))+" ; "+M("B")+" : « "+C[2]+" », "+M("P(B) = "+nbT(b))+(inc?". Les événements "+M("A")+" et "+M("B")+" sont incompatibles.":" ; "+M("P(A \\cap B) = "+nbT(ab))+".")+" Calcule "+M("P(A \\cup B)")+".",v,
+M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = "+nbT(a)+" + "+nbT(b)+" - "+nbT(ab)+" = "+nbT(v))+(inc?" (incompatibles : "+M("P(A \\cap B) = 0")+").":"."),
+{ctx:inc?"incompatibles":"reunion-donnee",guide:[GR(M("P(A \\cap B)")+" ?",ab,M(nbT(ab))+(inc?" (incompatibles).":".")),GR(M("P(A \\cup B)")+" ?",v,M(nbT(v))+".")],traps:[inc?TR(r6(a*b),"Incompatibles : ils ne peuvent pas se produire ensemble, P(A ∩ B) = 0."):TR(r6(a+b),"Enlève P(A ∩ B), comptée deux fois."),TR(r6(1-v),"C'est la probabilité de l'événement contraire.")]});};
+
+const defectueuses=()=>{const n=ri(8,12),k=pk([2,3]),v=1/ Cb(n,k);
+return QN("Une rangée de "+n+" machines à café compte "+k+" machines en panne. "+k+" collègues choisissent chacun une machine différente, au hasard. Quelle est la probabilité qu'ils tombent tous sur les machines en panne ? (fraction)",v,
+"Cas possibles : "+M("A_{"+n+"}^{"+k+"} = "+Ar(n,k))+" ; cas favorables : les "+k+" machines en panne, dans n'importe quel ordre : "+M(k+"! = "+fact(k))+". "+M("P = \\frac{"+fact(k)+"}{"+Ar(n,k)+"} = "+fT(v))+".",
+{ctx:"machines-panne",guide:[GR("Nombre de cas possibles ?",Ar(n,k),M(Ar(n,k))+"."),GR("Nombre de cas favorables ?",fact(k),M(fact(k))+"."),GR("Probabilité ?",v,M(fT(v))+".")],traps:[TR(1/ Ar(n,k),"Les "+k+" collègues peuvent se répartir entre les machines en panne de "+fact(k)+" façons."),TR(k/ n,"C'est la probabilité pour UN collègue.")]});};
+
+const deuxEtapes=()=>{const C=pk([["Il pleut demain avec la probabilité","S'il pleut, Léa prend le bus avec la probabilité","s'il ne pleut pas, avec la probabilité","Léa prend le bus"],["Un élève a révisé avec la probabilité","S'il a révisé, il réussit le test avec la probabilité","sinon, avec la probabilité","il réussit le test"],["Une machine est réglée avec la probabilité","Si elle est réglée, une pièce est conforme avec la probabilité","sinon, avec la probabilité","une pièce tirée au hasard est conforme"]]);
+const p=pk([0.2,0.3,0.4,0.6,0.7]),a=pk([0.6,0.7,0.8,0.9]),b=pk([0.1,0.2,0.3,0.4]),v=r6(p*a+(1-p)*b);
+return QN(C[0]+" "+M(nbT(p))+". "+C[1]+" "+M(nbT(a))+" ; "+C[2]+" "+M(nbT(b))+". Quelle est la probabilité que "+C[3]+" ?",v,
+"Deux branches de l'arbre mènent à l'événement : "+M(nbT(p)+" \\cdot "+nbT(a)+" + "+nbT(r6(1-p))+" \\cdot "+nbT(b)+" = "+nbT(r6(p*a))+" + "+nbT(r6((1-p)*b))+" = "+nbT(v))+".",
+{ctx:"arbre-deux-branches",guide:[GR("Probabilité de la première branche ?",p*a,M(nbT(r6(p*a)))+"."),GR("Probabilité de la seconde branche ?",(1-p)*b,M(nbT(r6((1-p)*b)))+"."),GR("Probabilité cherchée ?",v,M(nbT(v))+".")],
+traps:[TR(r6(p*a),"Il y a deux branches : ajoute la seconde."),TR(r6(a+b),"Multiplie le long de chaque branche avant d'additionner."),TR(r6((a+b)/ 2),"Les deux branches n'ont pas le même poids.")]});};
+
+const dixAuMoins=()=>{const S=pk([[10,3],[9,4],[11,2],[8,5]]),n=pk([3,4,5,6]),p=S[1]/ 36,v=r6(1-(1-p)**n);
+return{...QN("On lance "+n+" fois deux dés équilibrés. Quelle est la probabilité d'obtenir au moins une fois une somme égale à "+S[0]+" ? (arrondi au millième)",v,
+"Somme "+S[0]+" : "+S[1]+" issues sur 36, "+M("p = \\frac{"+S[1]+"}{36}")+". Contraire : jamais "+S[0]+" en "+n+" lancers, "+M("\\left(1 - \\frac{"+S[1]+"}{36}\\right)^{"+n+"}")+". "+M("P = 1 - \\left(\\frac{"+(36-S[1])+"}{36}\\right)^{"+n+"} \\approx "+nbT(+v.toFixed(3)))+".",
+{ctx:"somme-au-moins",guide:[GR("Nombre d'issues donnant la somme "+S[0]+" (sur 36) ?",S[1],M(S[1])+"."),GR("Probabilité de n'obtenir jamais "+S[0]+" (arrondie au millième) ?",+((1-p)**n).toFixed(3),M(nbT(+((1-p)**n).toFixed(3)))+".",0.001),GR("Probabilité cherchée ?",+v.toFixed(3),M(nbT(+v.toFixed(3)))+".",0.001)],
+traps:[TR(r6(n*p),"On n'additionne pas les probabilités des lancers : passe par le contraire."),TR(r6((1-p)**n),"C'est la probabilité de ne JAMAIS l'obtenir.")]}),spec:{kind:"value",value:+v.toFixed(3),round:0.001},canon:String(+v.toFixed(3)).replace(".",",")};};
+add("combi",1,[old("combi",1,["groupe-jass","groupe-loto","groupe-livres"]),old("combi",1,["podium","bureau","tierce"]),old("combi",1,["course","etagere","photo"]),factQuot]);
+add("combi",2,[old("combi",2,["combinaisons-pizza","combinaisons-mains","combinaisons-deleg"]),old("combi",2,["puissance-qcm","puissance-code","puissance-cadenas"]),old("combi",2,["anagramme"]),machines,anaRep]);
+add("combi",3,[old("combi",3,["comite-exact"]),old("combi",3,["au-moins-une"]),old("combi",3,["poignees-inverse"]),old("combi",3,["cote-a-cote"]),old("combi",3,["chiffres-distincts"])]);
+T14.combi=[["Principe multiplicatif (avec répétition, chiffres)",["puissance-qcm","puissance-code","puissance-cadenas","chiffres-distincts"]],["Permutations (avec ou sans répétition)",["course","etagere","photo","anagramme","anagramme-repetition","cote-a-cote"]],
+["Arrangements (l'ordre compte)",["podium","bureau","tierce","machines","factorielle-quotient"]],["Combinaisons (l'ordre ne compte pas)",["groupe-jass","groupe-loto","groupe-livres","combinaisons-pizza","combinaisons-mains","combinaisons-deleg","comite-exact","poignees-inverse","au-moins-une"]]];
+C14L.combi=["Factorielles, permutations, arrangements, combinaisons","Choisir le modèle : combinaisons, répétitions, anagrammes, places","Comité exact, au moins un, poignées de main, côte à côte, chiffres distincts"];
 
 
+add("probaxiomes",1,[old("probaxiomes",2,["intersection","reunion"]),old("probaxiomes",2,["jass"]),old("probaxiomes",3,["deux-des-six","deux-des-somme","deux-des-ecart","deux-des-produit"]),incompatibles,old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"])]);
+add("probaxiomes",2,[old("probaxiomes",2,["sondage-lecture","sondage-animaux","sondage-loisirs"]),old("probaxiomes",1,["simultane-mixte","simultane-deux"]),old("probaxiomes",3,["a-seulement"]),defectueuses,old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"])]);
+add("probaxiomes",3,[old("probaxiomes",1,["tous-differents-lettres","tous-differents-chiffres","tous-differents-anniversaires"]),old("probaxiomes",1,["au-moins-un-six","au-moins-un-as"]),old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"]),old("probaxiomes",1,["simultane-mixte"])]);
+T14.probaxiomes=[["Équiprobabilité : dénombrer les cas",["simultane-mixte","simultane-deux","tous-differents-lettres","tous-differents-chiffres","tous-differents-anniversaires","jass","machines-panne","deux-des-produit","deux-des-six","deux-des-somme","deux-des-ecart"]],
+["Événement contraire (« au moins un »)",["au-moins-un-six","au-moins-un-as"]],["Réunion, intersection, incompatibles",["incompatibles","reunion","intersection","sondage-lecture","sondage-animaux","sondage-loisirs","a-seulement"]],["Axiomes : dé truqué",["de-truque-pair","de-truque-six","de-truque-petit"]]];
+C14L.probaxiomes=["Réunion et intersection, carte de jass, deux dés, incompatibles, dé truqué","Sondages, tirage simultané, A seulement, machines en panne, dé truqué","Tous différents, au moins un (contraire), dé truqué, tirage mixte"];
+add("probarbre",1,[old("probarbre",1,["exactement-une"]),old("probarbre",1,["serie-parallele-alarme","serie-parallele-circuit","serie-parallele-reseau"]),old("probarbre",1,["premier-succes-de","premier-succes-archere","premier-succes-basket"]),deuxEtapes]);
+add("probarbre",2,[old("probarbre",2,["urne-sans-remise"]),old("probarbre",2,["urne-deux-couleurs"]),old("probarbre",2,["au-moins-un-archer","au-moins-un-feux-rouges","au-moins-un-graines"]),dixAuMoins]);
+add("probarbre",3,[old("probarbre",3,["deux-urnes-de","deux-urnes-piece"]),old("probarbre",3,["second-tirage"]),old("probarbre",3,["trois-meme-couleur"]),dixAuMoins]);
+T14.probarbre=[["Tirages sans remise",["exactement-une","urne-sans-remise","second-tirage","trois-meme-couleur"]],["Produit le long d'une branche (indépendance)",["premier-succes-de","premier-succes-archere","premier-succes-basket","urne-deux-couleurs"]],
+["Plusieurs branches (deux étapes, deux urnes)",["arbre-deux-branches","deux-urnes-de","deux-urnes-piece"]],["Contraire et montages (« au moins un », série-parallèle)",["serie-parallele-alarme","serie-parallele-circuit","serie-parallele-reseau","au-moins-un-archer","au-moins-un-feux-rouges","au-moins-un-graines","somme-au-moins"]]];
+C14L.probarbre=["Exactement une, série-parallèle, premier succès, deux branches","Sans remise, avec remise, au moins un, somme de deux dés répétée","Deux urnes, second tirage, trois de même couleur, au moins une fois"];
 
-const eqMat=()=>{for(let t=0;t<40;t++){const A=[[nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3)]],d=det(A);if(Math.abs(d)!==1&&Math.abs(d)!==2)continue;
-const X=[[nz(-4,4),ri(-4,4)],[ri(-4,4),nz(-4,4)]],B=mul(A,X),inv=[[A[1][1]/ d,-A[0][1]/ d],[-A[1][0]/ d,A[0][0]/ d]],wrong=mul(B,inv);
-if(wrong[0][0]===X[0][0]&&wrong[0][1]===X[0][1])continue;
-return QP("Avec "+M("A = "+mX(A))+" et "+M("B = "+mX(B))+", trouve la matrice "+M("X")+" telle que "+M("A \\cdot X = B")+". Donne sa première ligne, « a ; b ».",X[0],
-M("\\det A = "+d)+" : "+M("A^{-1} = "+mX(inv))+". On multiplie à GAUCHE par "+M("A^{-1}")+" : "+M("X = A^{-1}B = "+mX(X))+".",
-{ctx:"equation-matricielle",guide:[GR(M("\\det A")+" ?",d,M(d)+"."),GP("Première ligne de "+M("A^{-1}")+" ?",inv[0],M("("+fT(inv[0][0])+" \\,;\\, "+fT(inv[0][1])+")")+"."),GP("Première ligne de "+M("X = A^{-1}B")+" ?",X[0],M("("+X[0][0]+" \\,;\\, "+X[0][1]+")")+".")],
-traps:[TP(wrong[0],"Le produit n'est pas commutatif : X = A⁻¹B (A⁻¹ à gauche), pas BA⁻¹."),TP(mul(A,B)[0],"On multiplie par l'INVERSE de A."),TP([B[0][0]/ A[0][0],B[0][1]/ A[0][1]],"On ne divise pas une matrice terme à terme.")]});}return null;};
-
-const cisaillement=()=>{const a=pk([1,1,2,-1]),k=nz(-4,4),n=pk([3,4,5]);if(a===2&&n===5)return null;const v=n*a**(n-1)*k;
-return QN("Soit "+M("A = "+mX([[a,k],[0,a]]))+". Calcule "+M("A^{"+n+"}")+" et donne son coefficient en haut à droite.",v,
-M("A^2 = "+mX([[a*a,2*a*k],[0,a*a]]))+", "+M("A^3 = "+mX([[a**3,3*a*a*k],[0,a**3]]))+"… Par récurrence, "+M("A^{n} = "+"\\begin{pmatrix} a^{n} & n\\,a^{n-1}k \\\\ 0 & a^{n} \\end{pmatrix}")+" : ici "+M(n+" \\cdot "+par0(a**(n-1))+" \\cdot "+par0(k)+" = "+v)+".",
-{ctx:"puissance-cisaillement",guide:[GR("Coefficient en haut à droite de "+M("A^2")+" ?",2*a*k,M(2*a*k)+"."),GR("Coefficient en haut à droite de "+M("A^3")+" ?",3*a*a*k,M(3*a*a*k)+"."),GR("Et pour "+M("A^{"+n+"}")+" ?",v,M(v)+".")],
-traps:[TR(k**n,"On ne met pas chaque coefficient à la puissance : calcule A², A³…"),TR(n*k,a===1?"":"Le coefficient diagonal "+a+" intervient aussi : \\(n·a^{n−1}·k\\)."),TR(a**n*k,"Calcule A² puis A³ : le coefficient en haut à droite vaut \\(n·a^{n−1}·k\\).")].filter((x)=>x.m)});};
-const par0=(v)=>(v<0?"("+v+")":String(v));
-add("matrices",1,[old("matrices",1,["matrice-vecteur"]),old("matrices",1,["combinaison"]),old("matrices",1,["determinant"]),old("matrices",2,["produit"]),old("matrices",2,["non-inversible"])]);
-add("matrices",2,[old("matrices",2,["inverse"]),old("matrices",2,["non-inversible"]),old("matrices",3,["carre"]),old("matrices",3,["det-produit"]),cisaillement]);
-add("matrices",3,[old("matrices",3,["det-multiple","det-inverse"]),old("matrices",3,["cramer"]),eqMat,cisaillement]);
-T15.matrices=[["Opérations (combinaison, produit, puissances, matrice × vecteur)",["matrice-vecteur","combinaison","produit","carre","puissance-cisaillement"]],["Déterminant et ses propriétés",["determinant","det-produit","det-multiple","det-inverse"]],
-["Inverse ; équation A·X = B",["inverse","non-inversible","equation-matricielle"]],["Système par Cramer",["cramer"]]];
-C15L.matrices=["Matrice × vecteur, combinaison, déterminant, produit, inversibilité","Inverse, inversibilité, A², det(AB), puissances d'un cisaillement","det(kA), det(A⁻¹), Cramer, A·X = B, puissances d'un cisaillement"];
-
-
-
-const projDroite=()=>{for(let t=0;t<60;t++){const m=pk([1,2,3,-1,-2]),x=nz(-8,8),y=nz(-8,8),s=x+m*y,D=1+m*m;if(s%D!==0||s===0)continue;const u=s/ D,img=[u,m*u];if(img[0]===x&&img[1]===y)continue;
-const dT="y = "+(m===1?"":m===-1?"-":m)+"x";
-return QP("La projection orthogonale sur la droite "+M(dT)+" a pour matrice "+M("\\frac{1}{"+D+"}"+mX([[1,m],[m,m*m]]))+". Donne l'image du point "+M("P("+x+" \\,;\\, "+y+")")+". Réponds « x ; y ».",img,
-M("\\frac{1}{"+D+"}\\begin{pmatrix} "+x+sg(m*y)+" \\\\ "+(m*x)+sg(m*m*y)+" \\end{pmatrix} = \\frac{1}{"+D+"}\\begin{pmatrix} "+s+" \\\\ "+m*s+" \\end{pmatrix} = \\begin{pmatrix} "+u+" \\\\ "+m*u+" \\end{pmatrix}")+". Vérification : le point est sur "+M(dT)+".",
-{ctx:"projection-droite",guide:[GR("Première composante avant division par "+M(D)+" ?",s,M(s)+"."),GP("Image ?",img,M("("+u+" \\,;\\, "+m*u+")")+".")],
-traps:[TP([s,m*s],"N'oublie pas le facteur 1/"+D+"."),TP([2*u-x,2*m*u-y],"C'est l'image par la symétrie d'axe "+dT+" ; on demande la projection.")]});}return null;};
-add("translin",1,[old("translin",1,["image-point"]),old("translin",1,["symdiag","homothetie"]),old("translin",1,["rot90","rot-90"]),old("translin",1,["aire-image"])]);
-add("translin",2,[old("translin",2,["antecedent"]),old("translin",2,["colonnes"]),old("translin",2,["composition"]),old("translin",3,["rotation-angle"]),projDroite]);
-add("translin",3,[old("translin",3,["aire-composee"]),old("translin",3,["aire-parametre"]),old("translin",3,["rotation-angle"]),projDroite,old("translin",2,["antecedent"])]);
-T15.translin=[["Matrices des transformations usuelles (rotations, symétries, projections)",["symdiag","homothetie","rot90","rot-90","rotation-angle","projection-droite"]],["Image, antécédent, matrice par les images",["image-point","antecedent","colonnes"]],
-["Composition de transformations",["composition","aire-composee"]],["Déterminant et aires",["aire-image","aire-parametre"]]];
-C15L.translin=["Image d'un point, symétrie, homothétie, rotation d'un quart de tour, aire image","Antécédent, matrice par les images, composition, rotation d'angle quelconque, projection","Aire après composition, paramètre, rotation, projection sur une droite, antécédent"];
-
-
-add("appllin",1,[old("appllin",1,["noyau"]),old("appllin",1,["det-nul"]),old("appllin",1,["composantes-vers-canonique"]),old("appllin",2,["image"])]);
-add("appllin",2,[old("appllin",2,["image"]),old("appllin",2,["image-appartient"]),old("appllin",2,["composantes"]),old("appllin",3,["parametre-noyau"])]);
-add("appllin",3,[old("appllin",3,["image-par-base"]),old("appllin",3,["parametre-noyau"]),old("appllin",3,["changement-base"]),old("appllin",2,["image-appartient"])]);
-T15.appllin=[["Noyau ; matrice non inversible",["noyau","det-nul","parametre-noyau"]],["Image d'une application linéaire",["image","image-appartient"]],["Composantes dans une base ; image par une base",["composantes-vers-canonique","composantes","changement-base","image-par-base"]]];
-C15L.appllin=["Noyau, paramètre pour un noyau non nul, composantes, image","Image, appartenance à l'image, composantes, paramètre et noyau","Image par une base, paramètre et noyau, changement de base, appartenance"];
-
-
-add("syslin",1,[old("syslin",1,["det-systeme"]),old("syslin",1,["determinant-Dx","determinant-Dy"]),old("syslin",1,["cramer-x","cramer-y"]),old("syslin",2,["parametre-m"])]);
-add("syslin",2,[old("syslin",2,["det3"]),old("syslin",2,["parametre-m"]),old("syslin",2,["inverse"]),old("syslin",1,["cramer-x","cramer-y"]),old("syslin",3,["probleme-*"])]);
-add("syslin",3,[old("syslin",3,["cramer3"]),old("syslin",3,["infinite"]),old("syslin",3,["probleme-*"]),old("syslin",2,["det3"])]);
-T15.syslin=[["Forme matricielle ; déterminants D, Dₓ, D_y",["det-systeme","determinant-Dx","determinant-Dy"]],["Règle de Cramer (2 × 2, 3 × 3) ; inverse",["cramer-x","cramer-y","cramer3","inverse"]],
-["Système avec paramètre",["parametre-m","infinite"]],["Déterminant 3 × 3",["det3"]],["Problème à mettre en système",["probleme-*"]]];
-C15L.syslin=["Forme matricielle, Dₓ, D_y, Cramer, paramètre","Déterminant 3 × 3, paramètre, inverse, Cramer, problème","Cramer 3 × 3, infinité de solutions, problème, déterminant 3 × 3"];
-
-
-
-const sevQ=()=>{const k=nz(-4,4),c=nz(-5,5),ok=pk([["\\{(x \\,;\\, y) : y = "+fT(k)+"x\\}","droite par l'origine"],["\\{(x \\,;\\, y) : "+(k<0?"x - "+-k:"x + "+k)+"y = 0\\}","droite par l'origine"],["\\{(t \\,;\\, "+fT(k)+"t) : t \\in \\mathbb{R}\\}","droite par l'origine"]]);
-const opts=[["\\("+ok[0]+"\\)",true],["\\(\\{(x \\,;\\, y) : y = "+fT(k)+"x "+(c<0?"- "+-c:"+ "+c)+"\\}\\)",false,"Ne contient pas le vecteur nul (0 ; 0) : pas un sous-espace."],["\\(\\{(x \\,;\\, y) : xy = 0\\}\\)",false,"Réunion de deux droites : (1 ; 0) + (0 ; 1) = (1 ; 1) n'y est plus (pas stable par addition)."],["\\(\\{(x \\,;\\, y) : x \\geq 0\\}\\)",false,"Pas stable par multiplication par −1 : (1 ; 0) y est, (−1 ; 0) non."]];
-for(let i=opts.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
-return choose("Lequel de ces ensembles est un sous-espace vectoriel de "+M("\\mathbb{R}^2")+" ?",opts,"Un sous-espace contient le vecteur nul et est stable par addition et par multiplication par un réel : seule la "+ok[1]+" convient.",
-{ctx:"sous-espace",guide:[GR("Combien de ces ensembles contiennent le vecteur nul (0 ; 0) ?",3,"Tous sauf la droite qui ne passe pas par l'origine : 3.")]});};
-add("bases",1,[old("bases",1,["composantes-plan"]),old("bases",1,["vers-usuelle"]),old("bases",1,["liee-plan"]),sok(old("bases",3,["dimension"])),sevQ]);
-add("bases",2,[old("bases",2,["composantes-espace"]),old("bases",2,["combinaison-coplanaire"]),old("bases",2,["liee-espace"]),old("bases",3,["changement-base"])]);
-add("bases",3,[old("bases",3,["changement-base"]),old("bases",3,["appartenance"]),sok(old("bases",3,["dimension"])),old("bases",2,["combinaison-coplanaire"])]);
-T15.bases=[["Composantes dans une base",["composantes-plan","vers-usuelle","composantes-espace"]],["Famille liée ou libre, coplanarité",["liee-plan","liee-espace","combinaison-coplanaire"]],["Sous-espace, sous-espace engendré, dimension",["sous-espace","appartenance","dimension"]],["Changement de base",["changement-base"]]];
-C15L.bases=["Composantes dans une base du plan, retour aux coordonnées, famille liée, dimension","Composantes dans l'espace, coplanarité, famille liée, changement de base","Changement de base, appartenance à un sous-espace, dimension, coplanarité"];
-
-Object.assign(C34C15,{eqMat,cisaillement,par0,projDroite,sevQ});
-__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
+Object.assign(C34C14,{fact,Ar,Cb,nbT,factQuot,machines,anaRep,incompatibles,defectueuses,deuxEtapes,dixAuMoins});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
 })();
 

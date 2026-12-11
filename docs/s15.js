@@ -463,7 +463,7 @@ traps:[TS([a+c,c-b],"Le produit nul ne marche qu'avec 0 à droite. Ici, il faut 
 ()=>{const a=nz(-7,7),b=nz(-6,6),c=nz(-6,6);if(b+c===a||b+c===0)return EPN[3][1]();
 return Qs("Résous : "+M("("+xm(a)+")("+L(1,b)+") = ("+xm(a)+")("+L(2,-c)+")")+"."+ASK,[a,b+c],"On ramène tout à gauche et on met "+M("("+xm(a)+")")+" en évidence : "+M("("+xm(a)+")("+L(1,b)+" - "+L(2,-c)+") = ("+xm(a)+")("+L(-1,b+c)+") = 0")+" : "+SS([a,b+c])+".",
 {ctx:"simplifier-interdit",guide:[GS("Ramène à 0 et mets "+M("("+xm(a)+")")+" en évidence : il reste "+M("("+L(1,b)+") - ("+L(2,-c)+") = -x + \\ ?"),b+c,M(L(-1,b+c))+"."),GSet("Solutions ?",[a,b+c],SS([a,b+c])+".")],
-traps:[TS([b+c],"Tu as simplifié par "+M("("+xm(a)+")")+" : interdit, car il peut valoir 0. Tu as perdu "+M("x = "+a)+".")]});},
+traps:[TS([b+c],"Tu as simplifié par "+M("("+xm(a)+")")+" : interdit, car il peut valoir 0. Tu as perdu la solution qui annule ce facteur.")]});},
 ()=>{let r1,r2;do{r1=nz(-8,8);r2=nz(-8,8);}while(r1===r2||r1===-r2);
 return Qv("L'équation "+M("x^2 + bx + c = 0")+" a pour solutions "+M(r1)+" et "+M(r2)+". Que vaut "+M("c")+" ?",r1*r2,"Elle s'écrit "+M("("+xm(r1)+")("+xm(r2)+") = 0")+", soit "+M(T2(1,-(r1+r2),r1*r2)+" = 0")+" : "+M("c = "+r1*r2)+".",
 {ctx:"construire",guide:[GS("Elle s'écrit "+M("("+xm(r1)+")("+xm(r2)+") = 0")+". Développe : coefficient "+M("b")+" ?",-(r1+r2),M("b = "+-(r1+r2))+"."),GS("Terme constant "+M("c")+" ?",r1*r2,M(P(-r1)+" \\cdot "+P(-r2)+" = "+r1*r2)+".")],

@@ -1214,7 +1214,7 @@ factor:["Factoriser : cas directs (facteur commun, identités)","Factoriser avec
 
 if(typeof TECH!=="undefined")Object.assign(TECH,{
 factor:[
-["Mettre en évidence un facteur commun (nombre, lettre, parenthèse)",["nombre","lettre","lettre2","parenthese"]],
+["Mettre en évidence un facteur commun (nombre, lettre, parenthèse)",["nombre","lettre","lettre2","parenthese","commun-par"]],
 ["Factoriser une différence de deux carrés",["diffcarres","diffcarres2","diffcarres-inv"]],
 ["Reconnaître et factoriser un carré parfait",["carre","carre2"]],
 ["Factoriser un trinôme x² + sx + p (somme et produit)",["trinome-pos","trinome","trinome-complete"]],
@@ -1227,5 +1227,90 @@ distrib:[
 ["Développer et réduire une somme de produits",["deuxsimples","difference","troisdev","deuxdev","deuxlettres","degre3","dec-deux"]],
 ],
 });
+
+
+
+
+if(typeof VARX!=="undefined"){
+const pool11=(id,lv)=>[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co||f.co.includes(11)),
+((VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.only&&!f.lv11&&(!f.co||f.co.includes(11))));
+const old=(id,lv,ctxs)=>()=>{const fs=pool11(id,lv);for(let t=0;t<150;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&ctxs.includes(q.ctx))return q;}return null;};
+const add11=(id,lv,fns)=>{const f=()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q){q.co=[11];return q;}}return GEN[id](lv);};
+f.co=[11];f.only=true;f.lv11=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).filter((g)=>!(g.only&&g.co&&g.co.includes(11))).concat([f]);};
+const sx=(c)=>(c<0?" - "+-c:" + "+c);
+
+const parTrou=()=>{const a=R.int(5,9),b=R.int(2,a-2),c=nz(-9,9),L=lin(a-b,-c),B=lin(b,c);
+return Qx("Quelle expression faut-il écrire dans la parenthèse pour que l'égalité soit vraie pour tout "+M("x")+" ? "+M(a+"x - (\\ldots) = "+tex(B)),L,
+"La parenthèse vaut "+M(a+"x - ("+tex(B)+")")+" : "+M(a+"x - "+b+"x"+sx(-c)+" = "+tex(L))+". Contrôle : "+M(a+"x - ("+tex(L)+") = "+a+"x - "+(a-b)+"x"+sx(c)+" = "+tex(B))+".",
+{...red,ctx:"trou",guide:[GX("La parenthèse vaut "+M(a+"x - ("+tex(B)+")")+". Enlève cette parenthèse (sans réduire) :",a+"*x-"+b+"*x"+(c<0?"+"+-c:"-"+c),M(a+"x - "+b+"x"+sx(-c))+"."),
+GX("Réduis : la parenthèse cherchée est…",L,M(tex(L))+".","reduced"),GX("Contrôle : "+M(a+"x - ("+tex(L)+")")+" = ?",B,M(tex(B))+" : c'est bien le membre de droite.","reduced")],
+traps:[TX(lin(a-b,c),"Le « − » devant la parenthèse change son signe : le nombre seul de la parenthèse est l'opposé de "+M(c)+"."),TX(lin(b-a,c),"C'est l'opposé de la bonne parenthèse : contrôle en l'écrivant dans l'égalité.")]});};
+const parPerim=()=>{const a=R.int(2,4),b=R.int(2,9),c=R.int(2,5),d=R.int(1,6),e=R.int(2,4),f=nz(-5,8),p=a+c+e,k=b-d+f;
+if(k===0)return null;const L=lin(e,f),P=lin(p,k);
+return Qx("Le périmètre d'un triangle mesure "+M(tex(P))+" cm. Deux de ses côtés mesurent "+M("("+a+"x + "+b+")")+" cm et "+M("("+c+"x - "+d+")")+" cm. Exprime la longueur du troisième côté, réduite.",L,
+"Troisième côté = périmètre − les deux côtés : "+M(tex(P)+" - ("+a+"x + "+b+") - ("+c+"x - "+d+") = "+tex(P)+" - "+a+"x - "+b+" - "+c+"x + "+d+" = "+tex(L))+" (cm).",
+{...red,ctx:"perim",guide:[GX("Écris le calcul : périmètre − premier côté − deuxième côté, sans parenthèses (sans réduire) :",plain(P)+"-"+a+"*x-"+b+"-"+c+"*x+"+d,M(tex(P)+" - "+a+"x - "+b+" - "+c+"x + "+d)+"."),
+GS("Termes en "+M("x")+" : "+M(p+"x - "+a+"x - "+c+"x")+" = ? "+M("x"),e,M(e+"x")+"."),GX("Le troisième côté, réduit :",L,M(tex(L))+" cm.","reduced")],
+traps:[TX(lin(e,f-2*d),"Le côté "+M("("+c+"x - "+d+")")+" est soustrait en entier : "+M("-(-"+d+") = +"+d)+"."),TX(lin(p+a+c,k+b-d),"On cherche ce qui reste : on soustrait les deux côtés connus du périmètre.")]});};
+const parVal=()=>{const a=R.int(2,5),b=R.int(2,9),c=R.int(2,9),d=R.int(2,4),k=R.int(2,4),A=lin(-a-1-d,7+b+c),v=(a+1+d)*k+7+b+c;
+return Qn("On considère "+M("A = 7 - ("+a+"x - "+b+") - [x - ("+c+" - "+d+"x)]")+". Réduis "+M("A")+", puis calcule sa valeur pour "+M("x = -"+k)+".",v,
+"Parenthèse intérieure du crochet : "+M("x - ("+c+" - "+d+"x) = "+(1+d)+"x - "+c)+". Donc "+M("A = 7 - "+a+"x + "+b+" - "+(1+d)+"x + "+c+" = "+tex(A))+". Pour "+M("x = -"+k)+" : "+M(tex(A).replace("x"," \\cdot (-"+k+")")+" = "+v)+".",
+{ctx:"valeur",guide:[GX("Réduis le crochet "+M("[x - ("+c+" - "+d+"x)]")+" :",lin(1+d,-c),M((1+d)+"x - "+c)+".","reduced"),GX("Réduis "+M("A")+" :",A,M("A = "+tex(A))+".","reduced"),
+GS("Valeur de "+M("A")+" pour "+M("x = -"+k)+" ?",v,M(v)+".")],
+traps:[{v:(a-1-d)*k+7+b-c,m:"Le crochet est précédé d'un « − » : tous ses termes changent de signe, après avoir réduit l'intérieur."},{v:-(a+1+d)*k+7+b+c,m:"Remplace "+M("x")+" par "+M("(-"+k+")")+" : moins par moins donne plus."}]});};
+add11("parenth",1,[old("parenth",1,["moins"]),old("parenth",1,["moins2"]),old("parenth",2,["oppose"])]);
+add11("parenth",2,[old("parenth",1,["deux"]),old("parenth",2,["trois"]),old("parenth",2,["opposes"]),old("parenth",3,["emboite"]),old("parenth",3,["erreur"])]);
+add11("parenth",3,[old("parenth",3,["crochets"]),parTrou,parPerim,parVal]);
+
+const facPar=()=>{const a=R.int(1,7),b=R.int(2,5),c=nz(-7,7),s=R.rand()<0.5,F=lin(1,-a),G=s?lin(b-1,c+a):lin(b+1,c-a);
+if(G.length<2||gcd2(G[0][0],G[1][0])!==1)return null;const L=mulP(F,G);
+const E=M("(x - "+a+")("+tex(lin(b,c))+") "+(s?"-":"+")+" (x - "+a+")^2");
+return Qx("Factorise au maximum, puis réduis chaque facteur : "+E+".",plain(L),
+"Le facteur commun est "+M("(x - "+a+")")+" : "+M("(x - "+a+")[("+tex(lin(b,c))+") "+(s?"-":"+")+" (x - "+a+")] = (x - "+a+")("+tex(G)+")")+".",
+{form:"product",minFactors:2,ctx:"commun-par",guide:[GX("Quel est le facteur commun aux deux termes ?",F,M("x - "+a)+" : "+M("(x - "+a+")^2 = (x - "+a+")(x - "+a+")")+"."),
+GX("Écris ce qui reste dans le crochet, réduit : "+M("("+tex(lin(b,c))+") "+(s?"-":"+")+" (x - "+a+")")+" = ?",G,M(tex(G))+".","reduced"),
+GX("La forme factorisée :",plain(L),M("(x - "+a+")("+tex(G)+")")+".","product")],
+traps:[TX(plain(mulP(F,s?lin(b-1,c-a):lin(b+1,c+a))),s?"Le « − » devant le carré change le signe de "+M("-"+a)+" : "+M("-(x - "+a+") = -x + "+a)+".":"Recopie "+M("(x - "+a+")")+" avec son signe : "+M("+(x - "+a+") = x - "+a)+".")]});};
+add11("factor",1,[old("factor",1,["nombre"]),old("factor",1,["lettre"]),old("factor",1,["diffcarres"]),old("factor",1,["carre"])]);
+add11("factor",2,[old("factor",2,["parenthese"]),old("factor",2,["trinome-pos","trinome"]),old("factor",2,["diffcarres2","diffcarres-inv"]),old("factor",2,["erreur-mise"]),old("factor",1,["erreur-id"]),
+old("factor",1,["maximal1"]),old("factor",3,["trinome-complete"]),old("factor",2,["methode"]),old("factor",2,["lettre2","carre2"])]);
+add11("factor",3,[old("factor",3,["trinome-max"]),old("factor",3,["maximal-carre"]),old("factor",3,["cube"]),old("factor",3,["binome-identite"]),old("factor",3,["erreur"]),facPar]);
+
+const idSomme=()=>{const a=R.int(2,7),b=R.int(2,7);if(a===b)return null;const L=addP(mulP(lin(1,a),lin(1,a)),mulP(lin(1,-b),lin(1,b)),[[-2,{x:2}]]);
+return Qx("Développe et réduis : "+M("(x + "+a+")^2 + (x - "+b+")(x + "+b+") - 2x^2")+".",L,
+M("x^2 + "+2*a+"x + "+a*a+" + x^2 - "+b*b+" - 2x^2 = "+tex(L))+".",
+{...red,ctx:"somme3",guide:[GX("Développe "+M("(x + "+a+")^2")+" :",mulP(lin(1,a),lin(1,a)),M(tex(mulP(lin(1,a),lin(1,a))))+".","reduced"),
+GX("Développe "+M("(x - "+b+")(x + "+b+")")+" :",mulP(lin(1,-b),lin(1,b)),M("x^2 - "+b*b)+".","reduced"),GX("Additionne, retire "+M("2x^2")+" et réduis :",L,M(tex(L))+".","reduced")],
+traps:[TX(addP(L,[[-2*a,{x:1}]]),M("(x + "+a+")^2")+" a un double produit : "+M("2 \\cdot x \\cdot "+a+" = "+2*a+"x")+"."),TX(addP(L,[[2*b*b,{}]]),M("(x - "+b+")(x + "+b+") = x^2 - "+b*b)+" : le carré de "+b+" est soustrait.")]});};
+const idAgrandi=()=>{const a=R.int(2,9),L=norm([[2*a,{x:1}],[a*a,{}]]);
+return Qx("On allonge de "+M(a)+" cm chaque côté d'un carré de côté "+M("x")+" cm. De combien son aire augmente-t-elle ? Écris l'expression réduite (en cm²).",L,
+"Nouvelle aire : "+M("(x + "+a+")^2 = x^2 + "+2*a+"x + "+a*a)+". Augmentation : "+M("x^2 + "+2*a+"x + "+a*a+" - x^2 = "+tex(L))+" (cm²).",
+{...red,ctx:"agrandi",guide:[GX("Nouvelle aire (expression) :","(x+"+a+")^2",M("(x + "+a+")^2")+"."),GX("Développe-la :",mulP(lin(1,a),lin(1,a)),M(tex(mulP(lin(1,a),lin(1,a))))+".","reduced"),
+GX("Retire l'ancienne aire "+M("x^2")+" :",L,M(tex(L))+".","reduced")],
+traps:[TX(String(a*a),"Ce n'est que le petit carré du coin : il y a aussi deux bandes de "+M(a+"x")+" cm²."),TX(norm([[a,{x:1}],[a*a,{}]]),"Il y a DEUX bandes le long des côtés : "+M("2 \\cdot "+a+"x")+"."),TX(norm([[1,{x:2}],[2*a,{x:1}],[a*a,{}]]),"C'est la nouvelle aire ; on demande de combien elle augmente.")]});};
+add11("idrem",1,[old("idrem",1,["plus"]),old("idrem",1,["moins"]),old("idrem",1,["diff"]),old("idrem",1,["v27-idrem-trou"])]);
+add11("idrem",2,[old("idrem",2,["coef"]),old("idrem",2,["deuxlettres"]),old("idrem",2,["diff2"]),old("idrem",2,["erreur"]),old("idrem",1,["v27-idrem-carre"]),old("idrem",3,["completer"])]);
+add11("idrem",3,[old("idrem",3,["mental"]),old("idrem",3,["racines"]),old("idrem",3,["diffcarres"]),idSomme,idAgrandi]);
+
+const progConsec=()=>{const k=pk([1,3,5]),e=k===1?"n+1":"n+"+(k+1)/ 2,aj=(k+1)/ 2;
+return Qx("Programme : « Choisis un entier "+M("n")+". Calcule le carré de l'entier qui le suit, soustrais le carré de "+M("n")+", ajoute "+M(k)+", puis divise par 2. » Écris le résultat en fonction de "+M("n")+", réduit.",e,
+M("\\frac{(n + 1)^2 - n^2 + "+k+"}{2} = \\frac{2n + 1 + "+k+"}{2} = \\frac{2n + "+(k+1)+"}{2} = "+(aj===1?"n + 1":"n + "+aj))+" : le résultat est toujours un entier.",
+{...red,ctx:"prog-consec",guide:[GX("Développe et réduis "+M("(n + 1)^2 - n^2")+" :","2*n+1",M("n^2 + 2n + 1 - n^2 = 2n + 1")+".","reduced"),GX("Ajoute "+M(k)+" :","2*n+"+(k+1),M("2n + "+(k+1))+".","reduced"),GX("Divise par 2 :",e,M(e.replace("*",""))+".","reduced")],
+traps:[TX("2*n+"+(k+1),"Il reste à diviser par 2 : chaque terme est divisé."),TX("n+"+(k+1),"Divise aussi le nombre seul par 2.")]});};
+const carresConsec=()=>{if(R.rand()<0.5){const e2="n^2+1";
+return Qx("Démontre que la somme des carrés de deux entiers qui encadrent "+M("n")+" ("+M("n - 1")+" et "+M("n + 1")+") est toujours un nombre pair. Écris-la sous la forme "+M("2 \\cdot (\\ldots)")+" : que vaut la parenthèse ?",e2,
+M("(n - 1)^2 + (n + 1)^2 = n^2 - 2n + 1 + n^2 + 2n + 1 = 2n^2 + 2 = 2(n^2 + 1)")+". Comme "+M("n^2 + 1")+" est un entier, la somme est paire.",
+{...red,ctx:"carres-consec",guide:[GX("Développe "+M("(n - 1)^2")+" :","n^2-2*n+1",M("n^2 - 2n + 1")+".","reduced"),GX("Additionne "+M("(n + 1)^2")+" et réduis :","2*n^2+2",M("2n^2 + 2")+" : les termes en "+M("n")+" s'annulent.","reduced"),GX("Mets 2 en évidence : la parenthèse ?",e2,M("2(n^2 + 1)")+".")],
+traps:[TX("2*n^2+2","Il reste à mettre 2 en évidence."),TX("n^2","Divise aussi le 2 par 2 : il reste "+M("n^2 + 1")+".")]});}
+const e="n^2+n";
+return Qx("Démontre que la somme des carrés de deux entiers consécutifs, diminuée de 1, est toujours un nombre pair. Avec "+M("n")+" et "+M("n + 1")+", écris-la sous la forme "+M("2 \\cdot (\\ldots)")+" : que vaut la parenthèse ?",e,
+M("n^2 + (n + 1)^2 - 1 = n^2 + n^2 + 2n + 1 - 1 = 2n^2 + 2n = 2(n^2 + n)")+". Comme "+M("n^2 + n")+" est un entier, le nombre est pair.",
+{...red,ctx:"carres-consec",guide:[GX("Écris la somme diminuée de 1, avec "+M("n")+" :","n^2+(n+1)^2-1",M("n^2 + (n + 1)^2 - 1")+"."),GX("Développe et réduis :","2*n^2+2*n",M("2n^2 + 2n")+".","reduced"),GX("Mets 2 en évidence : la parenthèse ?",e,M("2(n^2 + n)")+".")],
+traps:[TX("2*n^2+2*n","Il reste à mettre 2 en évidence."),TX("n^2+1",M("(n + 1)^2 = n^2 + 2n + 1")+" : n'oublie pas le double produit.")]});};
+add11("demoalg",1,[old("demoalg",1,["somme-consecutifs"]),old("demoalg",1,["multiples-somme"]),old("demoalg",1,["pair-carre"]),old("demoalg",2,["impairs-somme"]),old("demoalg",2,["carres-ecart"])]);
+add11("demoalg",2,[old("demoalg",1,["produit-pairs"]),old("demoalg",1,["impair-carre","produit-impairs"]),old("demoalg",2,["carre-b","carre-exemple"]),old("demoalg",3,["carre-produit"]),
+old("demoalg",3,["critere-11"]),old("demoalg",3,["prog-constant"]),old("demoalg",2,["impairs-trois"])]);
+add11("demoalg",3,[old("demoalg",3,["prog-carres"]),old("demoalg",2,["diff-carres-a"]),progConsec,carresConsec]);
+}
 })();
 
