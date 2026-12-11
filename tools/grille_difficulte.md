@@ -52,6 +52,51 @@ pas de plafond au niveau 3 ; comparé aux temps médians et aux taux de réussit
 Conséquences : au N3 de géométrie, l'absence de figure est **voulue** (le MUST 8 « figures sur tout le programme » porte
 sur les N1–N2 ; un N3 avec figure est à revoir, sa figure peut passer au N2) ; au N1, aucune donnée seulement dans le texte.
 
+## Règles par type de problème (validées par l'enseignant le 11.12) — OBLIGATOIRES
+
+Esprit commun : N1 = tout est mâché ; N2 = il faut extraire ou faire une étape de plus ; N3 = comprendre, modéliser,
+organiser seul. Au N3, aucune limite de durée ; au N1, des nombres simples.
+
+**Calcul littéral** (réduire, développer, factoriser, identités)
+- N1 : méthode dite (« développe », « avec (a+b)² ») ; expression courte, coefficients entiers positifs, une seule règle.
+- N2 : deux règles enchaînées, ou coefficients négatifs ou fractionnaires, ou méthode à reconnaître (« factorise » sans dire comment).
+- N3 : choisir et enchaîner seul (factoriser au maximum, mise en évidence puis identité) ; écrire l'expression à partir d'un
+  texte ou d'une figure ; prouver une égalité.
+
+**Équations**
+- N1 : équation donnée ; une ou deux opérations, solution entière.
+- N2 : parenthèses, fractions ou inconnue des deux côtés ; solution non entière possible ; ou mise en équation guidée (« on note x… »).
+- N3 : énoncé à mettre en équation sans aide (choisir l'inconnue), résoudre, interpréter et vérifier dans le contexte.
+
+**Problèmes à contexte** (proportionnalité, pourcentages, vitesses, grandeurs quotients)
+- N1 : tableau ou deux nombres donnés directement ; une seule opération (règle de trois, pourcentage d'une quantité).
+- N2 : données dans un court texte, conversion d'unité ou deux étapes (hausse puis baisse, vitesse puis durée).
+- N3 : texte plus long avec une donnée inutile ou à déduire ; problème inverse (prix avant remise, taux à trouver) ; plusieurs
+  étapes à organiser seul.
+
+**Fonctions et graphiques**
+- N1 : lire une valeur sur un graphique quadrillé, ou calculer une image avec la formule donnée.
+- N2 : antécédent, lecture avec interprétation (« quand est-ce que… »), ou passage d'un registre à l'autre (tableau → expression).
+- N3 : modéliser une situation (expression à partir d'un texte), comparer deux fonctions, résoudre un problème avec le graphique
+  sans qu'on dise comment.
+
+**Géométrie** : voir la section précédente (N1 tout sur la figure, N2 données dans le texte, N3 sans figure, croquis de l'élève).
+
+**Mesures, aires, volumes**
+- N1 : formule à appliquer directement, données = celles de la formule, mêmes unités, figure cotée.
+- N2 : conversion d'unités, ou donnée à déduire (diamètre → rayon, hauteur par Pythagore), ou solide composé simple.
+- N3 : pas de figure ; problème inverse (hauteur à partir du volume) ; solide composé ou situation réelle à modéliser.
+
+**Probabilités et statistiques**
+- N1 : expérience simple, équiprobable, dénombrement direct (un dé, une urne décrite).
+- N2 : deux épreuves (arbre ou tableau donné ou à compléter), fréquences à calculer à partir d'un tableau.
+- N3 : modéliser seul (construire l'arbre) ; problème inverse (combien de boules pour que…) ; interpréter et décider.
+
+**Démonstration et argumentation**
+- N1 : compléter une démonstration à trous, ou vrai / faux avec la règle donnée.
+- N2 : choisir la bonne justification parmi plusieurs, ou trouver un contre-exemple.
+- N3 : rédiger une preuve courte sans aide (ex. la somme de trois entiers consécutifs est multiple de 3).
+
 ## Application
 1. Sonde automatique (à partir de `tests/_diff_sonde.html`, 10.12) : pour chaque notion × niveau, tirages réels →
    nombre d'étapes du corrigé, types de nombres, présence d'un contexte, longueur et nature de la consigne, calcul faisable de tête ou non (taille des nombres, nombre d'opérations intermédiaires à retenir) ;
