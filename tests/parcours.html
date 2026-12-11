@@ -517,8 +517,9 @@ try {
   ok(!own.length, "10e : niveau 1 propre à la 10e (fracadd, solides, aire3, fracrep, fracsimp, prop) " + own.join(" "));
   ok(/^decadd-1-/.test(Engine.make(S9, "decadd", 1).code) && /^prio-1-/.test(Engine.make(S9, "prio", 1).code), "UP10 : la 9e ne change pas");
   /* HORS_CO[10] */
-  const l10 = cnt(S10, "litconv", 3), v10 = cnt(S10, "valnum", 1);
-  ok(!l10["equiv-double"] && l10["equiv-deuxsimples"] >= 5, "litconv 3 : pas de double distributivité en 10e, deux simples distributivités à la place (09.12 : plus en 11e, remplacée par litequiv) " + JSON.stringify(l10));
+  /* 11.12 après-midi (/contenu, grille N1–N3) : equiv-deuxsimples (QCM) passe au N2, le N3 est sans QCM ; equiv-double absent des deux */
+  const l2 = cnt(S10, "litconv", 2), l10 = Object.assign({}, l2, { "equiv-double": (l2["equiv-double"] || 0) + (cnt(S10, "litconv", 3)["equiv-double"] || 0) }), v10 = cnt(S10, "valnum", 1);
+  ok(!l10["equiv-double"] && l10["equiv-deuxsimples"] >= 5, "litconv 2–3 : pas de double distributivité en 10e, deux simples distributivités à la place (09.12 : plus en 11e, remplacée par litequiv) " + JSON.stringify(l10));
   ok(!v10.aire && !v10.perim && v10["quot-rel"] >= 5 && v10["paren-rel"] >= 5 && Object.keys(v10).length >= 3, "valnum 1 en 10e : plus de formule du rectangle, formes avec relatifs " + JSON.stringify(v10));
   /* formes de 10e, tirées (mémoire des ctx corrigée) et réservées à la 10e */
   const F = [["fracrep", 2, ["neg-compare", "neg-ranger"]], ["fracrep", 3, ["neg-encadrer", "neg-compter"]], ["aire3", 2, ["demi-disque-fenetre", "quart-disque"]], ["aire3", 3, ["stade-perim", "stade-aire"]], ["solides", 3, ["pyr-inverse-faces", "pyr-inverse-aretes"]]];
@@ -670,7 +671,9 @@ const keep = typeof state !== "undefined" ? state : null;
 try {
   const S10 = st(10), S11 = st(11);
   /* 11.12 (/contenu, grille de difficulté) : échelle sous la fenêtre et randonnée décimale passées du N1 au N2 en 10e */
-  const F = [["pyth", 2, ["tyrolienne", "rampe-sol", "echelle-fenetre", "rando"]], ["pyth", 3, ["jogging", "hauteur-angle-droit"]], ["pythfig", 1, ["losange-panneau", "losange-vitrail", "losange-carreau"]], ["pythfig", 2, ["trapeze-rect", "armoire"]], ["pythfig", 3, ["chalet", "hexagone"]], ["pyth", 4, ["antenne"]], ["pythfig", 4, ["armoire"]]];
+  /* 11.12 après-midi (/contenu, grille N1–N3 en 10e) : losanges de pythfig N1 → N2 (calcul de la demi-diagonale d'abord) ; eq1
+     impossible / indéterminée N2 → N3 ; probeq angles-rect N1 → N2 ; eqfrac troupeau au N3 seulement (problème). */
+  const F = [["pyth", 2, ["tyrolienne", "rampe-sol", "echelle-fenetre", "rando"]], ["pyth", 3, ["jogging", "hauteur-angle-droit"]], ["pythfig", 2, ["losange-panneau", "losange-vitrail", "losange-carreau"]], ["pythfig", 2, ["trapeze-rect", "armoire"]], ["pythfig", 3, ["chalet", "hexagone"]], ["pyth", 4, ["antenne"]], ["pythfig", 4, ["armoire"]]];
   /* 30.11 (/entretien, test aléatoire) : 120 tirages → « échelle-fenêtre » (≈ 4 %) sortait parfois moins de 3 fois (≈ 1 fois sur 7) ; 360 tirages */
   /* 01.12 e (/contenu, 10e ch. 8 « prêt pour le test ») : en 10e, on compte les formes TIRÉES (Engine.build, profil 10e) et non
      plus 360 questions servies le même jour à un même élève (Engine.make) : l'anti-répétition des scènes (sceneStale) écarte
@@ -742,7 +745,7 @@ const P = (s) => { try { return Expr.parse(s.replace(/,/g, ".").replace(/'/g, ""
 const eqOf = (t) => { const m = /(?:Résous|équation)\s*:?\s*(.+?) = (.+?)(?:\.\s|\s\?|\.$)/.exec(t); return m ? [P(m[1]), P(m[2])] : null; };
 try {
   const S10 = st(10), S11 = st(11);
-  const F = [["eq1", 2, ["moins-paren", "impossible", "indeterminee", "carres-simples"]], ["eq1", 3, ["dec-deuxparen", "carres-deux"]], ["eqverif", 2, ["verif-tous", "verif-trouve", "verif-combien"]], ["probeq", 2, ["ferme", "tirelire", "entrees", "angles"]], ["probeq", 1, ["angles-rect"]], /* 01.12 e (10e ch. 9 « prêt pour le test ») : angles-rect (un angle aigu triple de l'autre) passe au niveau 1, volontairement */ ["probeq", 3, ["ages-capitaine", "billets"]], ["eqfrac", 2, ["troupeau"]], ["probeq", 4, ["coffre"]], ["eqfrac", 4, ["partage"]]];
+  const F = [["eq1", 2, ["moins-paren", "carres-simples"]], ["eq1", 3, ["dec-deuxparen", "carres-deux", "impossible", "indeterminee"]], ["eqverif", 2, ["verif-tous", "verif-trouve", "verif-combien"]], ["probeq", 2, ["ferme", "tirelire", "entrees", "angles", "angles-rect"]], /* 01.12 e (10e ch. 9 « prêt pour le test ») : angles-rect (un angle aigu triple de l'autre) passe au niveau 1, volontairement */ ["probeq", 3, ["ages-capitaine", "billets"]], ["eqfrac", 3, ["troupeau"]], ["probeq", 4, ["coffre"]], ["eqfrac", 4, ["partage"]]];
   for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 240), c11 = cnt(S11, id, d, 60);
     /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js paquet 11) : des formes de 10e sont reprises en 11e (même ctx, q.co = [11]) */
     const R11 = ["moins-paren", "impossible", "indeterminee", "carres-simples", "decparen", "paren3", "dec-deuxparen", "carres-deux", "ferme", "tirelire", "entrees", "angles", "angles-rect", "ages-capitaine", "billets", "troupeau"];
