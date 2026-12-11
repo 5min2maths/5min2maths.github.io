@@ -1821,13 +1821,28 @@ function screenEvacomResult() {
   const L11 = {};
   const add = (lv, fns) => { L11[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return null; }); };
   globalThis.TRF11 = (lv) => (L11[lv] ? L11[lv]() : null);
-  add(1, [rapportDist, imageOrigine, longueurImage, proprietes, old(1, 0, "cote"), old(1, 1, "rapport"), old(2, 0, "aire")]); /* 11.12 (grille de difficulté) : rapportClasse (trois étapes) au niveau 2 */
-  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur")]);
-  add(3, [centreCalc, projection, imageTriangle, aireRetour, simiImage, () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
+  /* 11.12 (/contenu, passage « N1 mâché », règle géométrie de la grille : N1 tout sur la figure, question en une ligne ; N2 données
+     dans le texte ; N3 sans figure) : N1 = rapport lu sur la figure, côté d'un triangle semblable (figure cotée), image d'un point
+     (rapport entier positif) ; texte sans figure, rapport négatif, propriétés, aires → N2 ; quadrillage donné (image-triangle) → N2 ;
+     centre par le calcul, projections, similitude : sans figure au N3. */
+  const coteFig = () => { const q = old(1, 0, "cote")(); if (!q || !q.fig) return null; q.q = "Ces deux triangles sont semblables (longueurs en cm). Combien mesure le côté marqué « ? » ?"; return q; };
+  const rapportFig = () => { const k = pk([2, 3, 1.5, 2.5]); let a, b, c; do { a = R.int(2, 8); b = R.int(3, 9); c = R.int(3, 9); } while (!(a + b > c + 1 && a + c > b + 1 && b + c > a + 1) || new Set([a, b, c]).size < 3 || !Number.isInteger(r6(a * k)));
+    return Qv("Le grand triangle est un agrandissement du petit (longueurs en cm). Quel est le rapport d'agrandissement ?", k, M(dT(r6(a * k)) + " : " + a + " = " + kT(k)) + " : on divise une longueur du grand par la longueur correspondante du petit.",
+      { ctx: "rapport-fig", fig: FIG.simTri([a + "", "", ""], [dT(r6(a * k)), "", ""]), guide: [GS("Grand côté ÷ petit côté correspondant : " + M(dT(r6(a * k)) + " : " + a) + " = ?", k, M(kT(k)) + ".")],
+        traps: [TR(r6(1 / k), "Pour un agrandissement, le rapport est plus grand que 1 : grand ÷ petit."), TR(r6(a * k - a), "C'est l'augmentation de longueur ; le rapport est un quotient.")] }); };
+  const imageDist = () => { const k = pk([2, 3]), d = R.int(2, 5);
+    const fig = ligne([["O", 0], ["A", d], ["A'", k * d]], [[0, d, d + " cm", 1], [0, k * d, "?", 2]]);
+    return Qv("L'homothétie de centre " + M("O") + " et de rapport " + M(k) + " envoie " + M("A") + " sur " + M("A'") + ". Combien mesure " + M("OA'") + " (en cm) ?", k * d, M("OA' = " + k + " \\cdot OA = " + k + " \\cdot " + d + " = " + k * d) + " cm.",
+      { ctx: "image-dist", fig, guide: [GS(M("OA' = k \\cdot OA") + " = ?", k * d, M(k + " \\cdot " + d + " = " + k * d) + " cm.")], traps: [TR(d + k, "Le rapport multiplie la distance au centre : " + M(k + " \\cdot " + d) + "."), TR(k * d - d, "C'est la distance " + M("AA'") + " ; on demande " + M("OA'") + ".")] }); };
+  const sansFig = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
+  add(1, [rapportDist, coteFig, rapportFig, imageDist]);
+  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur"),
+    imageOrigine, longueurImage, proprietes, old(1, 1, "rapport"), old(2, 0, "aire"), imageTriangle]);
+  add(3, [sansFig(centreCalc), sansFig(projection), aireRetour, sansFig(simiImage), () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
   const T11 = [
-    ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
+    ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-fig", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
     ["Trouver le centre d'une homothétie", ["centre-grille", "centre-calc"]],
-    ["Construire l'image d'un point ou d'une figure par une homothétie", ["image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle"]],
+    ["Construire l'image d'un point ou d'une figure par une homothétie", ["image-dist", "image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle"]],
     ["Utiliser les propriétés : longueurs × |k|, aires × k², angles et directions conservés", ["longueur-image", "proprietes", "aire", "kdepuisaire", "erreur", "aire-retour", "maquette", "aire-perimetre"]],
     ["Décrire et utiliser une similitude (figures semblables, homothéties composées, homothétie puis isométrie)", ["cote", "rapport", "semblables-oui-non", "composee", "simi-rapport", "simi-image", "composee-plus"]]];
   const C11L = ["Rapport, image d'un point, propriétés d'une homothétie", "Centre, image avec un centre quelconque, figures semblables, composée", "Centre par le calcul, projections, image par une similitude, problèmes"];
@@ -2920,10 +2935,24 @@ function screenEvacomResult() {
   // ===================== niveaux =====================
   const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
   const L11 = {};
-  const add = (id, lv, fns) => { (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
+  /* 11.12 (/contenu, passage « N1 mâché », règle géométrie de la grille du 11.12 : « N3 : pas de figure — l'élève fait le croquis ») :
+     au niveau 3 des notions de mesures du chapitre 3, la figure est retirée (le texte donne toutes les données ; « Schéma pas à
+     l'échelle » retiré avec elle). Repérage dans l'espace (repere3d) : la figure porte les données, gardée. */
+  const SANS3 = ["vol", "volcone", "airepyr", "volcomp", "volmanq"];
+  const nofig = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
+  const add = (id, lv, fns) => { if (lv === 3 && SANS3.includes(id)) fns = fns.map(nofig); (L11[id] = L11[id] || {})[lv] = C11(() => { for (let t = 0; t < 14; t++) { const q = pk(fns)(); if (q) return q; } return GEN[id](lv); }); };
   globalThis.D311 = (id, lv) => (L11[id] && L11[id][lv] ? L11[id][lv]() : null);
-  add("vol", 1, [convCap(false), old("vol", 2, ["aquarium", "bac"]), prismeTri, old("vol", 2, ["canette", "verre", "conserve"]), perspCyl]);
-  add("vol", 2, [convCap(true), old("vol", 2, ["trapeze"]), cylDiam, patronCyl, old("vol", 3, ["aireprisme"])]);
+  /* 11.12 (/contenu, « N1 mâché ») : N1 = données de la formule (rayon et hauteur sur la figure, aire de la base donnée), de tête ;
+     contenance en cL ou en L (conversion, arrondi), base triangulaire à calculer → N2. */
+  const cylFig = () => { const r = R.int(2, 5), h = R.int(2, 6), k = r * r * h;
+    return QPi("Calcule le volume de ce cylindre (longueurs en cm).", k, M("V = \\pi r^2 h = \\pi \\cdot " + r + "^2 \\cdot " + h + " = " + k + "\\pi") + " cm³.",
+      { ctx: "cyl-fig", fig: fg("cylinder", "r = " + r, "h = " + h), guide: [GS("Aire de la base " + M("\\pi r^2") + " : le nombre devant " + M("\\pi") + " ?", r * r, M(r + "^2 = " + r * r) + "."), GS("Volume (avec " + M("\\pi") + ") ?", k * Math.PI, M(k + "\\pi") + " cm³.")],
+        traps: [TR(2 * r * h * Math.PI, M("\\pi r^2") + " : le rayon est au carré, pas multiplié par 2."), TR((k / 3) * Math.PI, "Un cylindre n'est pas un cône : pas de division par 3.")] }); };
+  const prismeBase = () => { const A = pk([6, 8, 12, 15, 20, 25, 30]), h = R.int(3, 9);
+    return Qv("Un prisme droit a une base d'aire " + U(A, "cm²") + " et une hauteur de " + U(h, "cm") + ". Calcule son volume (en cm³).", A * h, M("V = A_{\\text{base}} \\cdot h = " + A + " \\cdot " + h + " = " + A * h) + " cm³.",
+      { ctx: "prisme-base", guide: [GS("Aire de la base · hauteur = ?", A * h, M(A * h) + " cm³.")], traps: [TR((A * h) / 3, "Un prisme n'est pas une pyramide : pas de division par 3."), TR(A + h, "On multiplie l'aire de la base par la hauteur.")] }); };
+  add("vol", 1, [convCap(false), perspCyl, cylFig, prismeBase]);
+  add("vol", 2, [convCap(true), old("vol", 2, ["trapeze"]), cylDiam, patronCyl, old("vol", 3, ["aireprisme"]), old("vol", 2, ["aquarium", "bac"]), prismeTri, old("vol", 2, ["canette", "verre", "conserve"])]);
   add("vol", 3, [old("vol", 3, ["tuyau"]), cylDec, old("vol", 3, ["airecyl"]), old("vol", 3, ["aireprisme"]), bouteilles]);
   /* 11.12 (/contenu, grille de difficulté de 11e) : niveaux 1 directs (une étape, de tête) ; les solides composés en deux
      calculs passent au niveau 2, les comparaisons (débordement, place libre) au niveau 3. */
@@ -2947,18 +2976,49 @@ function screenEvacomResult() {
     return Qv("Un " + (w === "prisme" ? "prisme droit" : "récipient cylindrique") + " a une base d'aire " + U(A, "cm²") + " et un volume de " + U(A * h, "cm³") + ". Quelle est sa hauteur (en cm) ?", h,
       "Volume = aire de la base · hauteur, donc hauteur = " + M(A * h + " \\div " + A + " = " + h) + " cm.",
       { ctx: "base-donnee", guide: [GS("Hauteur = volume ÷ aire de la base = ?", h, M(h) + " cm.")], traps: [TR(A * h * A, "On divise le volume par l'aire de la base."), TR(3 * h, "Ce n'est pas une pyramide : pas de tiers ici.")] }); };
-  add("volcone", 1, [old("volcone", 1, ["cone"]), old("volcone", 1, ["sphere-boule", "revolution", "revol-diametre"]), old("volcone", 3, ["sphere"])]); /* 11.12 : pyramide et boule (deux calculs) au niveau 2 */
-  add("volcone", 2, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["boule"]), pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
+  /* 11.12 (/contenu, passage « N1 mâché » ; enseignant sur « revol-diametre » : « il faut comprendre la révolution — le niveau 1
+     doit vraiment être : voilà les données complètement mâchées, applique simplement ») : N1 = une formule appliquée, données
+     de la formule sur la figure (rayon, pas diamètre ; hauteur, pas génératrice), question en une ligne ; révolution, sphère
+     ou boule, diamètre, pyramide par le côté → N2 ; N3 sans figure (SANS3 ci-dessus). */
+  const surFig = (f, re, txt) => () => { const q = f(); if (!q || !q.fig || !re.test(q.q)) return null; q.q = q.q.replace(re, txt); return q; };
+  const pyrBase = () => { const [A, h] = pk([[12, 5], [15, 4], [18, 5], [20, 6], [24, 5], [30, 4], [36, 5], [27, 4], [21, 4], [12, 7]]), V = (A * h) / 3;
+    return Qv("Une pyramide a une base d'aire " + U(A, "cm²") + " et une hauteur de " + U(h, "cm") + ". Calcule son volume (en cm³).", V, M("V = \\frac{A_{\\text{base}} \\cdot h}{3} = \\frac{" + A + " \\cdot " + h + "}{3} = " + V) + " cm³.",
+      { ctx: "pyr-base", guide: [GS(M("A_{\\text{base}} \\cdot h") + " = ?", A * h, M(A + " \\cdot " + h + " = " + A * h) + "."), GS("Divisé par 3 : volume ?", V, M(V) + " cm³.")], traps: [TR(A * h, "Pour une pyramide, on divise par 3."), TR((A * h) / 2, "C'est le tiers (pyramide), pas la moitié.")] }); };
+  add("volcone", 1, [surFig(old("volcone", 1, ["cone"]), /^Calcule le volume d'un cône de rayon .*? cm et de hauteur .*? cm/, "Longueurs en cm. Calcule le volume de ce cône"),
+    surFig(old("volcone", 3, ["sphere"]), /^Calcule l'aire d'une sphère de rayon .*? cm/, "Rayon en cm. Calcule l'aire de cette sphère"),
+    surFig(old("volcone", 1, ["boule"]), /^Calcule le volume d'une boule de rayon .*? cm/, "Rayon en cm. Calcule le volume de cette boule"), pyrBase]);
+  add("volcone", 2, [old("volcone", 1, ["pyr"]), old("volcone", 1, ["revolution"]), old("volcone", 1, ["sphere-boule"]), old("volcone", 1, ["revol-diametre"]), pyrApo(false), old("volcone", 2, ["cornet", "erreur"]), old("volcone", 2, ["demiboule"]), bouleDiam, old("volcone", 2, ["section-forme", "section-rayon", "generatrice"]), agrandAire, sphereAireVol(false), old("volcone", 2, ["pyrrect", "pyrcube"])]);
   add("volcone", 3, [sphereAireVol(true), old("volcone", 3, ["conegen", "rayon-depuis-g"]), coneApprox, /* 06.12 (lecteur ch. 3, n° 5) : ×k direct (arête × 2 → volume × 8) retiré du niveau 3, calcul de 9e ; reste ×k³ inverse (agrandInv) */ old("volcone", 3, ["conr", "cyl"], "k"), agrandInv, pyrApo(true), old("volcone", 3, ["coupe-axiale", "section-distance"])]);
-  add("airepyr", 1, [faceTri, old("airepyr", 1, ["lat"]), old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), old("airepyr", 2, ["apo"])]); /* 11.12 : patrons au niveau 2 ; aire totale et apothème gardés au niveau 1 (3 techniques par niveau, tests/ref_co) */
-  add("airepyr", 2, [old("airepyr", 1, ["lat"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["lath"]), patronPyr(true)]);
+  /* 11.12 « N1 mâché » : N1 = une face (texte ou figure cotée), aire latérale, aire totale à partir de l'aire latérale ; toile d'une tente
+     ou d'un toit (contexte), aire totale complète et apothème par Pythagore → N2. */
+  const faceFig = () => { const c = pk([4, 6, 8, 10, 12]), a = R.int(5, 12);
+    return Qv("Cette face d'une pyramide est un triangle (longueurs en cm). Calcule son aire (en cm²).", (c * a) / 2, M("\\frac{" + c + " \\cdot " + a + "}{2} = " + D((c * a) / 2)) + " cm².",
+      { ctx: "face-fig", fig: fg("triangleFig", c + " cm", a + " cm"), guide: [GS("Base · hauteur, divisé par 2 ?", (c * a) / 2, M(D((c * a) / 2)) + " cm².")], traps: [TR(c * a, "Aire d'un triangle : on divise par 2."), TR(c + a, "On multiplie la base par la hauteur.")] }); };
+  const totLat = () => { const c = R.int(3, 8), a = R.int(4, 12), Al = 2 * c * a, At = c * c + Al;
+    return Qv("Une pyramide à base carrée de " + U(c, "cm") + " de côté a une aire latérale de " + U(Al, "cm²") + ". Calcule son aire totale (en cm²).", At, M("A_{\\text{tot}} = A_{\\text{base}} + A_{\\text{lat}} = " + c + "^2 + " + Al + " = " + c * c + " + " + Al + " = " + At) + " cm².",
+      { ctx: "tot-lat", guide: [GS("Aire de la base (" + M(c + "^2") + ") ?", c * c, M(c * c) + " cm²."), GS("Aire totale ?", At, M(At) + " cm².")], traps: [TR(Al + 4 * c, "La base est un carré : son aire est " + M(c + "^2") + ", pas son périmètre."), TR(Al, "L'aire totale comprend aussi la base.")] }); };
+  add("airepyr", 1, [faceTri, faceFig, old("airepyr", 1, ["lat"]), totLat]); /* 11.12 : patrons au niveau 2 ; aire totale et apothème gardés au niveau 1 (3 techniques par niveau, tests/ref_co) */
+  add("airepyr", 2, [old("airepyr", 1, ["toit", "tente"]), old("airepyr", 1, ["tot"]), patronPyr(false), old("airepyr", 2, ["lath"]), patronPyr(true), old("airepyr", 2, ["apo"])]);
   add("airepyr", 3, [aireVol(true), aireVol(false), old("airepyr", 3, ["louvre"]), old("airepyr", 3, ["ardoises"]), old("airepyr", 3, ["boite"]), old("airepyr", 2, ["arete"]) /* 06.12 (lecteur ch. 3, n° 5) : lath retirée (c = 6, h = 4 : la leçon) */]);
-  add("volcomp", 1, [deuxCubes, paveCoin, coneTiers, cornetPct(false)]); /* 11.12 : grille de difficulté (niveau 1 de tête) */
+  const paveCube = () => { const L = pk([5, 6, 8, 10]), l = pk([3, 4, 5]), h = pk([2, 3, 4]), c = pk([2, 3]), v = L * l * h + c ** 3;
+    return Qv("Sur un pavé de " + U(L, "cm") + " sur " + U(l, "cm") + " sur " + U(h, "cm") + ", on pose un cube de " + U(c, "cm") + " d'arête. Volume du solide (en cm³) ?", v,
+      M(L + " \\cdot " + l + " \\cdot " + h + " + " + c + "^3 = " + L * l * h + " + " + c ** 3 + " = " + v) + " cm³ : on additionne les volumes.",
+      { ctx: "pave-cube", guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h + 3 * c, M(c + "^3 = " + c + " \\cdot " + c + " \\cdot " + c) + ", pas " + M("3 \\cdot " + c) + "."), TR(L * l * h, "N'oublie pas le cube posé dessus.")] }); };
+  add("volcomp", 1, [deuxCubes, paveCoin, coneTiers, paveCube]); /* 11.12 : grille de difficulté (niveau 1 de tête) ; « N1 mâché » : pourcentage au centième (cornet) au niveau 2 seulement */
   add("volcomp", 2, [old("volcomp", 1, ["cubepyr"]), old("volcomp", 1, ["maison"]), old("volcomp", 1, ["cylcone"]), old("volcomp", 2, ["silo", "gelule"]), old("volcomp", 2, ["cubetrou"]), cornetPct(false)]);
   add("volcomp", 3, [old("volcomp", 3, ["glace", "tente"]), old("volcomp", 3, ["decoupe"]), boiteBalles(true), cornetPct(true), vaseBille, boiteBalles(false)]);
-  add("volmanq", 1, [baseDonnee, old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), isoler(false), old("volmanq", 2, ["pyr"])]); /* 11.12 : prisme (aire de la base à calculer) au niveau 2 ; pyramide gardée au niveau 1 (3 techniques par niveau) */
-  add("volmanq", 2, [old("volmanq", 1, ["prisme"]), isoler(false), old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"])]);
-  add("volmanq", 3, [cuveEau, /* 06.12 (lecteur ch. 3, n° 5) : piscine retirée (même calcul que le pavé du niveau 1) */ old("volmanq", 3, ["entonnoir"]), globe, isoler(true)]);
+  add("volmanq", 1, [baseDonnee, old("volmanq", 1, ["pave"]), old("volmanq", 1, ["cyl"]), isoler(false)]); /* 11.12 « N1 mâché » : pyramide (3V ÷ côté²) au niveau 2 */
+  add("volmanq", 2, [old("volmanq", 1, ["prisme"]), isoler(false), isoler(true), old("volmanq", 2, ["cone"]), old("volmanq", 2, ["boule"]), old("volmanq", 3, ["boite"]), old("volmanq", 2, ["pyr"])]);
+  /* 11.12 (grille, décision 2 : pas de QCM au N3) : même volume, cône ou cylindre — modéliser l'égalité des volumes, réponse construite */
+  const coneCylEgal = () => { const r = pk([3, 4, 5, 6]), hc = pk([2, 2.5, 3, 4, 5]), sens = R.rand() < 0.5, hk = 3 * hc;
+    const q = sens ? "Un cylindre de rayon " + U(r, "cm") + " et de hauteur " + U(hc, "cm") + " est rempli d'eau. On verse toute cette eau dans un cône (pointe en bas) de même rayon, qui se remplit exactement. Quelle est la hauteur du cône (en cm) ?"
+      : "Un cône de rayon " + U(r, "cm") + " et de hauteur " + U(hk, "cm") + " est rempli de sable. On verse tout ce sable dans un cylindre de même rayon. À quelle hauteur le sable arrive-t-il (en cm) ?";
+    const v = sens ? hk : hc;
+    return Qv(q, v, "Mêmes volumes et même base : " + M("\\pi r^2 \\cdot h_{\\text{cyl}} = \\frac{1}{3}\\pi r^2 \\cdot h_{\\text{cône}}") + ", donc " + M("h_{\\text{cône}} = 3 \\cdot h_{\\text{cyl}}") + " : " + (sens ? M("3 \\cdot " + D(hc) + " = " + D(hk)) : M(D(hk) + " \\div 3 = " + D(hc))) + " cm.",
+      { ctx: "cone-cyl-egal", guide: [GS("Volume du " + (sens ? "cylindre" : "cône") + " en fonction de " + M("\\pi") + " : combien de fois " + M("\\pi") + " ?", sens ? r * r * hc : r * r * hk / 3, M(sens ? D(r) + "^2 \\cdot " + D(hc) : "\\frac{1}{3} \\cdot " + D(r) + "^2 \\cdot " + D(hk) + " = " + D(r * r * hk / 3)) + "."),
+        GS("Hauteur cherchée (cm) ?", v, M(sens ? "h = 3 \\cdot " + D(hc) + " = " + D(hk) : "h = " + D(hk) + " \\div 3 = " + D(hc)) + " cm.")],
+        traps: [TR(sens ? hc : hk, "Le cône a le tiers du volume d'un cylindre de même base et même hauteur : les hauteurs ne sont pas égales."), TR(sens ? hc / 3 : hk * 3, "Dans quel sens ? Le cône doit être 3 fois plus haut que le cylindre pour contenir autant.")] }); };
+  add("volmanq", 3, [coneCylEgal, cuveEau, /* 06.12 (lecteur ch. 3, n° 5) : piscine retirée (même calcul que le pavé du niveau 1) */ old("volmanq", 3, ["entonnoir"]), globe]); /* 11.12 : isoler-r (QCM) au niveau 2 */
   /* 06.12 (lecteur critique ch. 3, n° 5, option b de l'enseignant) : vraie forme de milieu au niveau 3, en deux étapes :
          centre d'une face (moyennes, souvent des demis), puis l'AUTRE EXTRÉMITÉ d'un segment dont on connaît le milieu.
          L'extrémité donnée P est un point d'une arête issue de O (à t de O, comme point-arete du niveau 1) : Q, hors du pavé,
@@ -2992,11 +3052,11 @@ function screenEvacomResult() {
   const is11 = (p) => !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11);
   (globalThis.HINT_VAR_X = globalThis.HINT_VAR_X || {}).vol = HINT_VOL11.map(([r, h]) => [r, h, is11]);
   const T11 = {
-    vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
-    volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] /* 06.12 : ×k direct de boule, cube, pyramide retiré du niveau 3 */],
-    airepyr: [["Aire latérale (apothème donné)", ["face", "lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
-    volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["deux-cubes", "cone-tiers", "cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["pave-coin", "cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
-    volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["base-donnee", "pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
+    vol: [["Convertir volumes et contenances (1 dm³ = 1 L)", ["conv-cap", "conv-cap2", "conv-bouteilles"]], ["Volume d'un prisme droit (base rectangle, triangle, trapèze)", ["prisme-base", "aquarium", "bac", "trapeze", "prisme-tri"]], ["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)", ["cyl-fig", "canette", "verre", "conserve", "cyl-diam", "cyl-dec", "tuyau"]], ["Développement, perspective et aire totale (prisme, cylindre)", ["persp-cyl", "patron-cyl-mc", "patron-cyl", "patron-cyl-inv", "aireprisme", "airecyl"]]],
+    volcone: [["Reconnaître et décrire le cône et la sphère (révolution, sections)", ["sphere-boule", "revolution", "revol-diametre", "section-forme", "section-rayon", "section-distance", "coupe-axiale"]], ["Volume d'une pyramide (hauteur avec Pythagore)", ["pyr-base", "pyr", "pyrrect", "pyrcube", "pyr-apotheme"]], ["Volume d'un cône (rayon, génératrice)", ["cone", "cornet", "erreur", "conegen", "generatrice", "rayon-depuis-g", "cone-approx"]], ["Boule et sphère : volume, aire, de l'aire au volume", ["boule", "demiboule", "sphere", "boule-diam", "sphere-aire-vol", "sphere-aire-vol2"]], ["Agrandissement et réduction (×k, ×k², ×k³)", ["conr-k", "cyl-k", "agrand-aire", "agrand-inverse"]] /* 06.12 : ×k direct de boule, cube, pyramide retiré du niveau 3 */],
+    airepyr: [["Aire latérale (apothème donné)", ["face", "face-fig", "lat", "toit", "tente"]], ["Aire totale et patron (base + quatre triangles)", ["tot-lat", "tot", "patron-apo", "patron-aire"]], ["Apothème avec Pythagore (hauteur ou arête)", ["apo", "lath", "arete"]], ["De l'aire totale à l'apothème, à la hauteur, au volume", ["aire-apotheme", "aire-volume"]], ["Problèmes (toile, ardoises, Louvre, coût)", ["louvre", "ardoises", "boite"]]],
+    volcomp: [["Additionner des volumes (solide surmonté, assemblé)", ["pave-cube", "deux-cubes", "cone-tiers", "cubepyr", "maison", "cylcone", "silo", "gelule", "glace", "tente"]], ["Soustraire des volumes (trou, découpe, place libre)", ["pave-coin", "cubetrou", "decoupe", "boite-balles"]], ["Comparer : débordement, pourcentage d'un volume", ["vase-bille", "cornet-pct", "balles-pct"]]],
+    volmanq: [["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)", ["base-donnee", "pave", "cyl", "prisme", "boite", "cuve-eau"]], ["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule", ["pyr", "cone", "boule", "entonnoir", "globe", "cone-cyl-egal"]], ["Isoler une variable dans une formule de volume", ["isoler", "isoler-r"]]],
     repere3d: [["Lire les coordonnées d'un point (sommet, point d'une arête)", ["sommet", "point-arete", "pyramide-sommet"]], ["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité", ["milieu-arete", "centre-face", "centre", "extremite"]], ["Longueurs, diagonales et volume à partir des coordonnées", ["volume", "diagonale", "diag-face"]]] };
   const C11L = {
     vol: ["Conversions, prisme, cylindre, perspective", "Contenances, cylindre par le diamètre, patron, aire totale", "Cylindre au centième, aires totales, bouteilles"],
