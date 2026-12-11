@@ -14,7 +14,7 @@ agrand, diagr, uvol, volpave, fracrep, ulong, fracper, reladd, deccomp, prio, ai
 problèmes inverses, plusieurs étapes, énoncés à comprendre ; formes légères rendues au N2) ; 10e repere, rotation (6 / 34).
 DIFF_EXP, suisse_ref, FORMES9/10 à jour. **Poids** (plafonds inchangés) : 9e 1'097 Ko gzip, marge 36 Ko ; 10e 1'290, marge 58 Ko.
 **Sonde** : N3 estimé des 20 notions 1,94 → 2,06 ; 9e montent 17 → 18 / 49 (conformes 6 → 5, bruit N1–N2) ; 10e inchangée ;
-must « Je sais… » 9e 59/59, 10e 82/82. **Planche** : controle/difficulte_9e_n3b_11-12/ (index.html 9e : avant / après + un
+must « Je sais… » 9e 59/59, 10e 82/82. **Suite complète** : 124 pages, aucun échec (poids ordre compris). **Planche** : controle/difficulte_9e_n3b_11-12/ (index.html 9e : avant / après + un
 tirage par forme neuve avec réponse ; 10e.html).
 **À décider** : (1) 10 notions de 9e restantes (decread, decarr, numer, ordgr, valnum, utemps : N3 déjà ≈ 2,5, défaut au N1 ;
 litelab, decprob, fctlec ; ensco = notion de 10e servie en 9e) ; (2) 10e rel (bloc A10a), disque, reduire.

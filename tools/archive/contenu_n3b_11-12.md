@@ -43,6 +43,9 @@ vraisemblance, guides, variete_niveaux, robustesse, corrige_valeur, enonces, ric
 9e : ≈ 1'082 (après defis.js par classe, marge 51 Ko) → **1'097 Ko** gzip, plafond 1'133 : marge **36 Ko** (> 25). 10e : 1'289 → 1'290 Ko,
 plafond 1'348 : marge **58 Ko**. Coût ≈ 0,4 Ko gzip par forme neuve.
 
+## Suite complète
+124 pages, aucun échec (tools/run_tests.sh, poids ordre compris), après le dernier commit de contenu, build à jour.
+
 ## Planche
 `~/Projets/5min2maths-presentation/controle/difficulte_9e_n3b_11-12/` : `index.html` (9e, 20 notions : 2 questions par
 niveau avant / après, puis « Chaque nouveau N3 », un tirage par forme neuve avec énoncé et réponse, 41 avis OK / À revoir),
