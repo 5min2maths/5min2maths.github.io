@@ -380,7 +380,7 @@ FORMES9 = {
     # rattachées en plus (formes existantes qui posent la compétence) : 9NO1.05 entre, suivant ; 9NO2.01 somme-produit, prod-somme-diff,
     # diff-prod-quot, moitie-produit ; 9GM1.04 bouteilles ; 9FA2.03 suite-expression.
     # 03.12 (/contenu, Mes compétences : lignes qui partageaient une notion entière)
-    "9GM1.04": { "uvol": ["cap", "vol-cap", "vol", "somme-cap", "intrus", "bouteilles", "egal-qcm", "verres", "aquarium"] },
+    "9GM1.04": { "uvol": ["cap", "vol-cap", "vol", "somme-cap", "intrus", "bouteilles", "egal-qcm", "verres", "aquarium", "doses", "vidange"] },
     "9GM1.05": { "utemps": ["cuisine", "jeu", "conv", "train", "batterie", "match", "car", "rando", "video", "course", "gps", "appli", "film", "musique", "natation", "train-h", "marathon-s", "conv-s", "erreur", "car-h", "avion-h", "trajet", "concert", "film-s", "concert-s", "hms", "geneve-dec", "rando-dec", "serie-dec"] },
     "9NO1.01": {"decread": ["rang", "virgule"]},
     "9NO1.02": {"decread": ["frac-dec", "dec-frac", "nb-parts", "fd-den", "fd-qcm", "fd-intrus", "fd-ampl", "fd-compare", "fd-mesure", "fd-somme"]},
@@ -393,9 +393,9 @@ FORMES9 = {
     "9NO2.08": {"prio": ["calculatrice", "barre", "gauche-droite", "touches", "calc-carre", "calc-paren", "calc-quotient", "calc-estimer", "calc-puiss"]},
     "9NO3.02": {"prio": ["div", "pm", "2prod", "gauche-droite", "longue", "paren", "crochet", "barre", "crochet3", "carre-pos", "quotient-carre", "puiss-dec", "puiss-epreuve", "achat", "piscine", "taxi", "erreur"]},
     "9NO3.03": {"tradexpr": ["somme-produit", "triple-diff", "double-somme", "quotient-somme", "prod-somme-diff", "diff-prod-quot", "moitie-produit", "litteral", "carre-diff", "diff-carre", "moitie-carre", "carre-somme2", "carre-somme", "somme-carres", "choisir-expr", "programme-inverse"]},
-    "9GM1.01": {"ulong": ["conv-long", "calc-m", "intrus", "piste", "comparer", "mixte"]},
-    "9GM1.02": {"ulong": ["conv-masse", "colis", "camion", "comparer", "mixte"]},
-    "9GM1.06": {"ulong": ["piste", "colis", "camion"], "uvol": ["bouteilles", "somme-cap"], "utemps": ["trajet-s", "match", "train", "cuisine", "train-h", "car-h", "avion-h"]},
+    "9GM1.01": {"ulong": ["conv-long", "calc-m", "intrus", "piste", "comparer", "mixte", "pas"]},
+    "9GM1.02": {"ulong": ["conv-masse", "colis", "camion", "comparer", "mixte", "monte-charge"]},
+    "9GM1.06": {"ulong": ["piste", "colis", "camion", "pas", "monte-charge"], "uvol": ["bouteilles", "somme-cap"], "utemps": ["trajet-s", "match", "train", "cuisine", "train-h", "car-h", "avion-h"]},
     "9ES1.04": {"angtype": ["bissectrice", "mediatrice-perimetre", "bissectrice-inverse", "med-definition", "med-propriete", "med-distance", "med-milieu", "bis-triangle", "med-equidistant"]},
     "9ES1.05": {"angtype": ["aigus", "obtus", "droits-plats", "plat", "droit", "tour-4", "tour-3", "pizza", "nature", "horloge", "tour-parts", "rentrant"]},
     "9ES3.01": {"angtri": ["isocele", "sommet", "iso-ecart", "type-tri", "rect-aigu", "nature-cotes", "equi-perim", "possible", "axes", "ext-iso"]},
@@ -404,12 +404,12 @@ FORMES9 = {
     "9NO4.05": {"arith": ["sachets", "bus", "pavage", "bouquets", "rangs", "morceaux", "restes", "rectangles", "equipes"]},
     "9NO5.01": {"relrep": ["v27-rel-gauche", "distance", "v27-rel-alti", "monte", "repere-dist", "milieu", "v27-rel-plongeurs", "v27-rel-tiers", "milieu-b", "quadrant", "repere-aire"]},
     "9NO5.02": {"relrep": ["v27-releves", "v27-voisin", "plus-grand", "plus-petit", "v27-entre", "val-abs", "oppose", "abs-max", "inegalite"]},
-    "9NO5.03": {"reladd": ["signes-contraires", "meme-signe", "droite", "somme-dec", "moins-positif", "moins-negatif", "erreur", "simplifiee", "regrouper", "opposes"]},
-    "9NO5.04": {"reladd": ["compte", "ascenseur", "ecart-altitude", "ecart-temperature", "temperature", "plongeur", "solde", "fuseau", "golf"]},
+    "9NO5.03": {"reladd": ["signes-contraires", "meme-signe", "droite", "somme-dec", "moins-positif", "moins-negatif", "erreur", "simplifiee", "regrouper", "opposes", "trou-rel"]},
+    "9NO5.04": {"reladd": ["compte", "ascenseur", "ecart-altitude", "ecart-temperature", "temperature", "plongeur", "solde", "fuseau", "golf", "releves", "compte-inverse"]},
     # 10.12 (/contenu, « Je sais… » 9NO6.01 « représenter une fraction ») : formes repr-* (riche_9.js) ; 9NO6.02 = comparer, ranger, encadrer
     "9NO6.01": {"fracrep": ["repr-figure", "repr-quadrillage", "repr-droite", "repr-droite-2", "repr-placer", "repr-placer-equiv", "repr-unite", "repr-quel-point", "repr-segment", "repr-cases", "repr-tablette", "repr-plus-un"]},
-    "9NO6.02": {"fracrep": ["compare-meme", "compare", "ranger", "proche-un", "encadrer", "compter", "approx", "plus-que-un", "meme-num"]},
-    "9NO6.05": {"fracper": ["rang-frac", "periode-long", "groupe-deux", "rang-groupe", "notation", "fini-periodique", "arrondi-per", "compare-per", "partage"]},
+    "9NO6.02": {"fracrep": ["compare-meme", "compare", "ranger", "proche-un", "encadrer", "compter", "approx", "plus-que-un", "meme-num", "compte-entre", "plus-grande"]},
+    "9NO6.05": {"fracper": ["rang-frac", "periode-long", "groupe-deux", "rang-groupe", "notation", "fini-periodique", "arrondi-per", "compare-per", "partage", "rang-loin"]},
     "9NO6.06": {"fracper": ["per-entier", "somme-neuviemes", "per-qcm", "complement-per", "tiers", "dix-x", "neuf-periode", "fois-neuf", "somme-per"]},
     "9NO6.07": {"fractout": ["de-nombre", "trajet", "minutes", "gateau", "reservoir-reste", "garcons", "erreur", "masse", "de-fraction", "reste-simple", "trois-parts", "reste-du-reste"]},
     "9NO6.08": {"fracadd": ["meme", "multiple", "entier", "entier-moins", "ppcm", "trois", "trois-pos", "erreur", "complement"]},
@@ -418,7 +418,7 @@ FORMES9 = {
     "9FA1.02": {"prop": ["pommes", "cahiers", "tissu", "conso", "robinet", "recette", "machine", "imprimante", "prix-decimal", "recette-max", "autonomie"], "proptab": ["tab-1", "tab-2", "par-personne", "complete", "complete-somme", "tab-inverse"]},
     "9FA2.01": {"litelab": ["phrase", "carre", "phrase-somme", "plus-court", "puissance-qcm", "sens", "conv-carre", "conv-parenth", "erreur-ecriture"]},
     "9FA2.03": {"litelab": ["aire", "pave", "decoupe", "entiers", "prix", "suite-expression", "perim-expr", "age", "billets"]},
-    "9DO1.01": {"diagr": ["barres", "secteur-effectif", "moyenne", "v27-moy-somme", "v27-moy-lecture", "v27-moy-vélo", "v27-moy-saut", "notes", "moy-atteindre"], "fctlec": ["lire-max", "duree-hausse", "lire-image", "difference"]},
+    "9DO1.01": {"diagr": ["barres", "secteur-effectif", "moyenne", "v27-moy-somme", "v27-moy-lecture", "v27-moy-vélo", "v27-moy-saut", "notes", "moy-atteindre", "moy-correction", "moy-groupes"], "fctlec": ["lire-max", "duree-hausse", "lire-image", "difference"]},
 }
 RICHE9 = ROOT / "src" / "riche_9.js"
 
