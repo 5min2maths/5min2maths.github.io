@@ -116,15 +116,14 @@ window.ensurePacks = () => Promise.resolve();
       if (Engine.struggling(gOn) || sig(gOn) === sig(gOff)) fails.push(cl + " : ça va mieux, mais l'option ne reprend pas");
       const t0 = sOn.tadj; sOn.tadj = -300; if (Engine.underFloor(sOn) && sig(sOn) !== sig((() => { const x = mk(bad, false); x.tadj = -300; return x; })())) fails.push(cl + " : sous le plancher, l'option change encore la cible"); sOn.tadj = t0;
     }
-    const f0 = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7 }), fd = SimEleves.simulate("11e", "fort", { semaines: 8, graine: 7, prof: { plusDefi: true } });
-    log.push("fort sans " + SimEleves.line(f0)); log.push("fort avec " + SimEleves.line(fd));
-    /* 10.12 : difficulté réelle des questions servies (Mathélo moyen des items), plus la part des niveaux 3–4 */
-    /* seuil +10 : élève fort déjà près du plafond de niveaux de son année, l'option n'a que peu de marge (mesuré le 10.12 :
-       +32 avant les notions 11FA2, +15 après ; plan du jour d'un élève moyen : +60 à +120) */
-    /* 11.12 (/contenu, grille « N1 mâché » de 11e : niveaux 1 plus faciles, items recalibrés) : écart mesuré +9 ; seuil +5
-       (l'option doit toujours servir plus difficile ; à revoir avec /entretien si l'écart continue de baisser) — 11.12 (session principale) : l'écart +9 venait d'un bug (pas de défi du jour sans date de positionnement, corrigé) ; seuil remis à +10 */
-    if (fd.rat < f0.rat + 10) fails.push("fort : questions pas plus difficiles avec l'option (Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat) + ")");
-    log.push("fort : Mathélo moyen des items " + Math.round(f0.rat) + " → " + Math.round(fd.rat));
+    /* 11.12 (session principale) : moyenne de 3 graines (7, 8, 9) au lieu d'une seule. Une graine isolée varie de −9 à +31
+       (sonde du 11.12, 6 graines) : le test échouait ou passait par hasard. Seuil +10 maintenu (l'option doit servir plus difficile).
+       Historique : +32 avant 11FA2, +15 après (10.12) ; +9 sur la seule graine 7 après la grille « N1 mâché » de 11e (11.12). */
+    const G = [7, 8, 9], runs = G.map((g) => [SimEleves.simulate("11e", "fort", { semaines: 8, graine: g }), SimEleves.simulate("11e", "fort", { semaines: 8, graine: g, prof: { plusDefi: true } })]);
+    const f0 = runs[0][0], fd = runs[0][1], r0 = avg(runs.map((r) => r[0].rat)), rd = avg(runs.map((r) => r[1].rat));
+    log.push("fort sans (graine 7) " + SimEleves.line(f0)); log.push("fort avec (graine 7) " + SimEleves.line(fd));
+    if (rd < r0 + 10) fails.push("fort : questions pas plus difficiles avec l'option (Mathélo moyen des items, 3 graines : " + Math.round(r0) + " → " + Math.round(rd) + " ; par graine " + runs.map((r) => Math.round(r[1].rat - r[0].rat)).join(", ") + ")");
+    log.push("fort : Mathélo moyen des items (3 graines) " + Math.round(r0) + " → " + Math.round(rd) + " ; par graine " + runs.map((r) => Math.round(r[1].rat - r[0].rat)).join(", "));
   } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") : "ok plus de défi") + " (" + Math.round((_D.now() - t0) / 1000) + " s)\n" + log.join("\n");
 })();
