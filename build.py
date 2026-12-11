@@ -218,6 +218,13 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
     "lessons2.js@3": ["FRc", "FRl"],  # 06.12 soir (/contenu) : rappels de technique suisses de 11e–1re (RAPPEL_X) : pas en France
     "lessons2.js@4": ["FRc", "FRl"],  # idem, 2e–4e Collège
+    # 11.12 nuit (/entretien, defis.js par classe ; rapport tools/archive/entretien_defis_11-12.md) : défis (DEFIS) rangés dans le
+    # paquet des classes qui ont leur générateur (GEN[id] : seule condition d'enregistrement) ; ids des défis enregistrés et
+    # tirages identiques classe par classe (sonde de l'archive). @1 = paquet 10p (racprop, recipaff, défis de 1re Collège ajoutés).
+    "defis.js@2": ["FRc"],         # paquet 14 : dérivées (14, 15, MP 3e–4e, lycée français)
+    "defis.js@3": ["FRc"],         # paquet 15 : intégrales, probabilités, ln/exp (15, MP 4e, lycée français)
+    "defis.js@4": ["FRc", "FRl"],  # paquet 15 : volrev, matrices, normale, translin (4e Collège, MP 4e)
+    "defis.js@5": ["FRc", "FRl"],  # paquet mp34 : défis MP 3e–4e (eqexp, logdef, vectmp…)
 }
 # 07.12 nuit (/entretien poids France ; rapport tools/archive/entretien_poids_fr_07-12.md) : contenu SUISSE retiré du premier
 # chargement des classes françaises (FRc → 6e–3e, FRl → 2nde–Tle), choisi par empreinte (tools/poids.py ordre : questions,
