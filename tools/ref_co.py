@@ -413,7 +413,7 @@ FORMES9 = {
     "9NO6.06": {"fracper": ["per-entier", "somme-neuviemes", "per-qcm", "complement-per", "tiers", "dix-x", "neuf-periode", "fois-neuf", "somme-per"]},
     "9NO6.07": {"fractout": ["de-nombre", "trajet", "minutes", "gateau", "reservoir-reste", "garcons", "erreur", "masse", "de-fraction", "reste-simple", "trois-parts", "reste-du-reste"]},
     "9NO6.08": {"fracadd": ["meme", "multiple", "entier", "entier-moins", "ppcm", "trois", "trois-pos", "erreur", "complement"]},
-    "9NO6.09": {"fractout": ["nombre", "argent", "capacite", "tout-unite", "tout-reste"], "fracadd": ["fete", "reservoir", "trajet", "jardin", "budget", "pied", "manquant"]},
+    "9NO6.09": {"fractout": ["nombre", "argent", "capacite", "tout-unite", "tout-reste"], "fracadd": ["fete", "reservoir", "trajet", "jardin", "budget", "pied", "manquant", "reste-total"]},
     "9FA1.01": {"proptab": ["reco-tab", "coef-prix", "mult-par", "coef", "reco-propriete", "reco-promo", "reco-quel-tableau", "reco-corriger", "coef-inverse"], "prop": ["reco"]},
     "9FA1.02": {"prop": ["pommes", "cahiers", "tissu", "conso", "robinet", "recette", "machine", "imprimante", "prix-decimal", "recette-max", "autonomie"], "proptab": ["tab-1", "tab-2", "par-personne", "complete", "complete-somme", "tab-inverse"]},
     "9FA2.01": {"litelab": ["phrase", "carre", "phrase-somme", "plus-court", "puissance-qcm", "sens", "conv-carre", "conv-parenth", "erreur-ecriture"]},

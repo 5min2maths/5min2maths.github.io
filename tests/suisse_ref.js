@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 671057790, "10college": 1690340254, "11college": -861263296, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1897539832, "10college": 1690340254, "11college": -861263296, "12college": -941662521, "13college": 1800091400, "14college": 963070159, "15college": 1873475345, "12mp": 373432526, "13mp": -187374521, "14mp": 2092583845, "15mp": -1632219626}, per: {
   "10college|affine": 687916925,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -1605,8 +1605,8 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 671057790, "10college": 
   "9college|divcrit": 859051500,
   "9college|ensco": 1709752615,
   "9college|fctlec": -1188583635,
-  "9college|fracadd": -1962332227,
-  "9college|fracconv": -471904572,
+  "9college|fracadd": 2071671710,
+  "9college|fracconv": 1733678977,
   "9college|fracper": -1600091480,
   "9college|fracrep": 2050486308,
   "9college|fracsimp": -1918929519,
@@ -1617,7 +1617,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 671057790, "10college": 
   "9college|numer": 1783305441,
   "9college|ordgr": -1304164635,
   "9college|perim": 426532558,
-  "9college|pow9": -825992961,
+  "9college|pow9": 1339268083,
   "9college|premiers": 1243159636,
   "9college|prio": 384592245,
   "9college|prop": 726078797,
