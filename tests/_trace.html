@@ -343,6 +343,8 @@ window.confirm = () => true; window.print = () => {};
     else if (c === "auto") { const chs = nowChapters(); const i = chs.findIndex((ch) => ch.ids.some((id) => (state.notions[id] || {}).status === "encours")); k = i >= 0 ? Math.min(cards.length - 1, i + 1) : Math.floor(cards.length / 2); }
     else { const i = cards.findIndex((b) => new RegExp(c, "i").test(b.innerText)); k = i >= 0 ? i : 0; }
     await click(cards[k], "chapitre : " + cards[k].querySelector("b").innerText);
+    /* 11.12 : écran « Et en ce moment, plutôt quoi ? » (chapitre puis « Tout le chapitre » ou des « Je sais… ») */
+    if ($("nowall")) await click($("nowall"), "Tout le chapitre");
     log("    ⓘ notions du chapitre : " + (state.now && state.now.ids || []).map((id) => id + "=" + ((state.notions[id] || {}).status || "absente")).join(", "));
     shot("ACCUEIL après choix du chapitre", { max: 1500 });
   }
