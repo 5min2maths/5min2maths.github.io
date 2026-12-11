@@ -597,3 +597,14 @@ Marges avant : 9e 4 Ko (1'129 / 1'133), 10e 6 Ko (1'342 / 1'348), après le lot 
 Chromium, cssText identique ; POIDS.css écrit par build.py). Plafonds inchangés.
 **Proposé** : defis.js par classe (132 Ko gzip commun, environ 70 % pour des notions au-delà de la 10e : −60 à −90 Ko en
 9e et 10e) ; lessons2.js et act_manip2.js (parties 11e+ à isoler) ; perco.js à examiner.
+
+## defis.js par classe (11.12 nuit, /entretien ; rapport tools/archive/entretien_defis_11-12.md)
+
+**Fait** : src/defis.js découpé en morceaux « @paquet » : outils communs dans DEFX (code commun), un IIFE par groupe de classes
+qui complète DEFIS (= OUT), fin commune (enregistrement : DEFIS[id] seulement si GEN[id]). Critère : une classe charge les défis
+dont elle a le générateur (chapitres différés compris) ; ids enregistrés et tirages identiques pour les 18 classes.
+Morceaux (build.py RETIRE_0212) : commun 84 ids ; @1 10p ; @2 paquet 14 sans collège FR ; @3 paquet 15 sans collège FR ;
+@4 paquet 15 sans France ; @5 mp34 sans France. Contrôle permanent : tools/poids.py ordre (« défis (DEFIS) … aucun manquant »).
+**Poids** : 9e 1'129 → 1'082 (marge 4 → 51), 10e 1'332 → 1'289 (16 → 59), nouvel élève −48, 11e–2e et MP 1re–2e −42, France
+collège −42, lycée −21, MP 4e +6 (tout chargé, 6 segments). Plafonds inchangés.
+**Reste possible** : critère « catalogue » (la 9e garde 84 défis à cause des GEN communs de generators.js / gen2 / gen3).
