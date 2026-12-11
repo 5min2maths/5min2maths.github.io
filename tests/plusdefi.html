@@ -70,10 +70,12 @@ window.ensurePacks = () => Promise.resolve();
          aucun élève hors plancher = échec. Élève en difficulté : règle de la partie D bis (plan identique), testée plus bas. */
       const niv0 = () => { const L = []; for (let g = 1; g <= 10; g++) seeded(100 + g, () => Engine.planSlots(JSON.parse(JSON.stringify(state)), ["app", "app", "defi", "rev"])).forEach((e) => L.push(+String(e).split("|")[1] || 1)); return avg(L); };
       let gr = null; const CAND = [["moyen_regulier", 3], ["moyen_regulier", 4], ["moyen_regulier", 2], ["moyen_regulier", 5], ["moyen_regulier", 6], ["irregulier", 3], ["irregulier", 4], ["irregulier", 5], ["irregulier", 6], ["moyen_regulier", 7], ["moyen_regulier", 8], ["irregulier", 7], ["irregulier", 8], ["moyen_regulier", 9], ["irregulier", 9]]; /* 11.12 (/contenu N3 c) : N1 de 9e « mâchés », les graines 2–6 finissent toutes au plancher en 9e : graines 7–9 ajoutées */
+      /* 11.12 soir (session principale) : « sous le plafond » = niveau moyen < 2,8 (et non < 3) : en 2e, après la grille N1–N3,
+         l'élève retenu (graine 6) était à 2,97 sans l'option, sans marge pour monter (+37 pour +40). Seuil +40 inchangé. */
       /* 1er passage : sous le plafond de niveaux ; sinon (MP1 : plan déjà vers 3,2) le premier hors plancher, mesuré au Mathélo des items */
       for (const plaf of [true, false]) { for (const [pf, g] of CAND) {
         SimEleves.simulate(cl, pf, { semaines: 5, graine: g });
-        if ((state.tadj || 0) > ADAPT.floor && !Engine.struggling(state) && (!plaf || niv0() < 3)) { gr = pf + " graine " + g; break; }
+        if ((state.tadj || 0) > ADAPT.floor && !Engine.struggling(state) && (!plaf || niv0() < 2.8)) { gr = pf + " graine " + g; break; }
       } if (gr) break; }
       if (gr === null) { fails.push(cl + " : aucun élève simulé hors plancher, pas en difficulté et sous le plafond"); continue; }
       if (gr !== "moyen_regulier graine 3") log.push(cl + " : " + gr + " (moyen régulier graine 3 au plancher, en difficulté ou au plafond)");
