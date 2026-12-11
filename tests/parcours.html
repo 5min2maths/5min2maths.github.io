@@ -669,7 +669,8 @@ const cnt = (S, id, d, n = 80) => { const c = {}; for (let k = 0; k < n; k++) { 
 const keep = typeof state !== "undefined" ? state : null;
 try {
   const S10 = st(10), S11 = st(11);
-  const F = [["pyth", 1, ["echelle-fenetre", "rando"]], ["pyth", 2, ["tyrolienne", "rampe-sol"]], ["pyth", 3, ["jogging", "hauteur-angle-droit"]], ["pythfig", 1, ["losange-panneau", "losange-vitrail", "losange-carreau"]], ["pythfig", 2, ["trapeze-rect", "armoire"]], ["pythfig", 3, ["chalet", "hexagone"]], ["pyth", 4, ["antenne"]], ["pythfig", 4, ["armoire"]]];
+  /* 11.12 (/contenu, grille de difficulté) : échelle sous la fenêtre et randonnée décimale passées du N1 au N2 en 10e */
+  const F = [["pyth", 2, ["tyrolienne", "rampe-sol", "echelle-fenetre", "rando"]], ["pyth", 3, ["jogging", "hauteur-angle-droit"]], ["pythfig", 1, ["losange-panneau", "losange-vitrail", "losange-carreau"]], ["pythfig", 2, ["trapeze-rect", "armoire"]], ["pythfig", 3, ["chalet", "hexagone"]], ["pyth", 4, ["antenne"]], ["pythfig", 4, ["armoire"]]];
   /* 30.11 (/entretien, test aléatoire) : 120 tirages → « échelle-fenêtre » (≈ 4 %) sortait parfois moins de 3 fois (≈ 1 fois sur 7) ; 360 tirages */
   /* 01.12 e (/contenu, 10e ch. 8 « prêt pour le test ») : en 10e, on compte les formes TIRÉES (Engine.build, profil 10e) et non
      plus 360 questions servies le même jour à un même élève (Engine.make) : l'anti-répétition des scènes (sceneStale) écarte
