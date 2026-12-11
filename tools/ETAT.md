@@ -58,8 +58,9 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    rapports de `tools/archive/` de plus de 7 jours → `archive_locale/` (hors dépôt).
 4. /contenu **défis** à repenser (après 11C05).
 4 bis. /app **visualisations cachées** (enseignant, 11.12 soir : « les visualisations sont cachées dans l'app ») : vues une seule fois
-   (leçon courte de la 1re rencontre, après Devine), jamais dans le Rappel de cours ni après des erreurs. À décider : (a) Rappel de
-   cours avec la visualisation (recommandé), (b) « 👁 Revoir en image » après 2 erreurs ; plus un accès dans « Ma progression ».
+   (leçon courte de la 1re rencontre, après Devine), jamais dans le Rappel de cours ni après des erreurs. DÉCIDÉ (11.12 soir) : (1) le Rappel de
+   cours de chaque question montre la visualisation de la notion ; (3) un 👁 sur les lignes « Je sais… » de « Ma progression » qui en ont
+   une. PAS de « Revoir en image » après 2 erreurs. Agent /app après l'agent couverture ; captures 360 px avant fusion.
 5. Grille N1–N3 pour les autres classes (France ensuite).
 
 ## Branches ouvertes
