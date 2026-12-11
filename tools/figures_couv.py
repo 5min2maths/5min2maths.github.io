@@ -8,9 +8,7 @@ Pour chaque notion de la classe (au programme de l'année, comme la sonde de dif
   - géométrie = thème « es » + thème « gm » sauf conversions, durées et grandeurs quotients (GM_SANS_GEO) : figure ATTENDUE
     aux N1–N2 → manque = trou ; figure au N3 = à revoir ;
   - GM_SANS_GEO : liste indicative (une conversion n'a pas besoin de figure) ;
-  - « no », « fa » : informatif (graphiques de fonctions : à juger) ;
-  - 11.12 : géométrie ANALYTIQUE et vecteurs (ANA : 3e–4e Collège) : « figure là où elle aide » (grille, règles par type) ; comptée
-    à part : formes avec figure, sans figure utile (SANS_UTILE, jugement à confirmer par l'enseignant), à juger ; N3 avec figure à revoir.
+  - « no », « fa » : informatif (graphiques de fonctions : à juger).
 Sortie : suivi/figures/<classe>.md (détail) et une ligne de synthèse ; --json : suivi/figures/<classe>.json (pour tools/must.py).
 
 Usage : python3 tools/figures_couv.py CH11 [CH9 CH10 …] [--n 12]
@@ -67,35 +65,11 @@ def sonde(cl, n):
 
 # Grandeurs et mesures SANS géométrie (conversions, durées, grandeurs quotients) : figure non attendue.
 GM_SANS_GEO = {"gquot", "p8conv", "uaire", "ulong", "utemps", "uvol", "vitesse", "ucomp"}
-geo = lambda row: (row["theme"] == "es" and row["id"] not in ANA) or (row["theme"] == "gm" and row["id"] not in GM_SANS_GEO)
-
-# 11.12 (/contenu figures 3e–4e) : géométrie ANALYTIQUE et vecteurs (grille, règles par type : « figure là où elle aide », pas la règle
-# N1 = tout sur la figure de la géométrie). Comptées à part ; N3 avec figure toujours à revoir. SANS_UTILE : formes N1–N2 jugées
-# sans figure utile (paramètre inconnu : rien à dessiner ; équation à décoder ; la figure donnerait la réponse ; dessin non
-# fidèle) — jugement de l'agent, soumis à l'enseignant (tools/archive/contenu_figures3e4e_11-12.md, « À décider »).
-ANA = {"vect3d", "colin", "droite3d", "plans", "posrel", "pscal3d", "distances", "sphere", "pvect", "translin", "bases"}
-SANS_UTILE = {
-    "vect3d": {"chasles": "vecteurs sans point de départ", "norme-inconnue": "composante inconnue"},
-    "droite3d": {"parametre-direction": "direction inconnue"},
-    "plans": {"point-st": "plan paramétrique (traces = calcul)", "param-appartenance": "plan paramétrique", "point-plan-m": "point inconnu",
-              "trace-axe": "la figure donnerait la réponse", "trace-plan": "la figure donnerait la réponse"},
-    "posrel": {"droite-plan": "triangle des traces trompeur (intersection souvent hors du triangle)", "parallele-m": "paramètre inconnu",
-               "plans-paralleles": "paramètre inconnu", "secantes-m": "paramètre inconnu", "droite-contenue": "paramètre inconnu",
-               "deux-plans": "deux plans : figure illisible", "position-droites": "la figure donnerait la réponse"},
-    "pscal3d": {"orthogonal-m": "paramètre inconnu", "rectangle-m": "paramètre inconnu"},
-    "distances": {"plans-paralleles": "deux plans : figure illisible"},
-    "sphere": {"sphere-centre": "la figure donnerait la réponse", "sphere-developpee": "équation à décoder", "plan-normal": "la figure donnerait la réponse (d)",
-               "cercle-section": "équation à décoder"},
-    "translin": {"image-point": "matrice quelconque (calcul)", "antecedent": "matrice quelconque (calcul)", "aire-image": "aire et déterminant",
-                 "composition": "produit de matrices", "colonnes": "images de la base : la figure montrerait la construction (méthode) — à confirmer"},
-    "bases": {"liee-plan": "paramètre inconnu", "sous-espace": "ensembles", "dimension": "rang", "composantes-espace": "système 3 × 3",
-              "combinaison-coplanaire": "système 3 × 3", "liee-espace": "paramètre inconnu", "changement-base": "deux bases : figure illisible"},
-}
+geo = lambda row: row["theme"] == "es" or (row["theme"] == "gm" and row["id"] not in GM_SANS_GEO)
 
 
 def analyse(D):
     lignes, trous, n3fig, es_ok, es_tot, gm_manq = [], [], [], 0, 0, []
-    ana_manq, ana_su, ana_fig = [], [], [0, 0]
     for row in D["res"]:
         th, lv = row["theme"], row["lv"]
         sans = {d: [k for k, f in lv.get(str(d), {}).items() if f["fig"] == 0] for d in (1, 2)}
@@ -109,18 +83,11 @@ def analyse(D):
             for d in (1, 2):
                 trous += [(row["id"], d, k, lv[str(d)][k]["q"]) for k in sans[d]]
             n3fig += [(row["id"], k) for k in avec3]
-        elif row["id"] in ANA:  # 11.12 : analytique, figure là où elle aide
-            su = SANS_UTILE.get(row["id"], {})
-            for d in (1, 2):
-                for k in sans[d]:
-                    (ana_su if k in su else ana_manq).append((row["id"], d, k, su.get(k) or lv[str(d)][k]["q"]))
-                ana_fig[0] += tot[d] - len(sans[d]); ana_fig[1] += tot[d]
-            n3fig += [(row["id"], k) for k in avec3]
         elif th == "gm":  # conversions, durées, grandeurs quotients : indicatif
             for d in (1, 2):
                 gm_manq += [(row["id"], d, k, lv[str(d)][k]["q"]) for k in sans[d]]
         lignes.append(f"| {row['id']} — {row['label']} | {th} | {cnt(1)} | {cnt(2)} | {cnt(3)} |")
-    return lignes, trous, n3fig, es_ok, es_tot, gm_manq, ana_manq, ana_su, ana_fig
+    return lignes, trous, n3fig, es_ok, es_tot, gm_manq
 
 
 def main():
@@ -131,23 +98,19 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for cl in a or ["CH11"]:
         D = sonde(cl, n)
-        lignes, trous, n3fig, es_ok, es_tot, gm_manq, ana_manq, ana_su, ana_fig = analyse(D)
+        lignes, trous, n3fig, es_ok, es_tot, gm_manq = analyse(D)
         synth = f"{cl} : géométrie (espace + mesures géométriques) {es_ok}/{es_tot} notions avec figure à toutes les formes N1–N2 ; {len(trous)} formes N1–N2 sans figure ; " \
-                f"{len(n3fig)} formes N3 avec figure (à revoir) ; mesures (gm) : {len(gm_manq)} formes N1–N2 sans figure (à juger)" + \
-                (f" ; analytique : {ana_fig[0]}/{ana_fig[1]} formes N1–N2 avec figure, {len(ana_su)} sans figure utile, {len(ana_manq)} à juger" if ana_fig[1] else "")
+                f"{len(n3fig)} formes N3 avec figure (à revoir) ; mesures (gm) : {len(gm_manq)} formes N1–N2 sans figure (à juger)"
         md = [f"# Couverture des figures — {cl} (tools/figures_couv.py, {n} tirages par niveau)", "",
               "Règle (grille, 11.12) : N1 figure + toutes les données dessus ; N2 figure, données éventuellement dans le texte ; N3 sans figure.", "",
               f"**{synth}**", "",
               "| notion | thème | N1 formes avec figure | N2 | N3 avec figure (à éviter en géométrie) |", "|---|---|---|---|---|"] + lignes
         md += ["", "## Géométrie : formes N1–N2 sans figure (trous)"] + [f"- {i} N{d} « {k} » : {q}" for i, d, k, q in trous]
         md += ["", "## Géométrie : formes N3 avec figure (à revoir : la figure peut passer au N2)"] + [f"- {i} « {k} »" for i, k in n3fig]
-        if ana_fig[1]:
-            md += ["", "## Analytique et vecteurs : formes N1–N2 sans figure, à juger (figure là où elle aide)"] + [f"- {i} N{d} « {k} » : {q}" for i, d, k, q in ana_manq]
-            md += ["", "## Analytique et vecteurs : formes N1–N2 sans figure utile (SANS_UTILE, à confirmer)"] + [f"- {i} N{d} « {k} » : {q}" for i, d, k, q in ana_su]
         md += ["", "## Mesures : formes N1–N2 sans figure (à juger : une conversion n'en a pas besoin)"] + [f"- {i} N{d} « {k} » : {q}" for i, d, k, q in gm_manq]
         (OUT / f"{cl}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
         (OUT / f"{cl}.json").write_text(json.dumps({"classe": cl, "es_ok": es_ok, "es_tot": es_tot, "trous": len(trous), "n3fig": len(n3fig),
-                                                    "gm_sans": len(gm_manq), "ana_fig": ana_fig, "ana_sans_utile": len(ana_su), "ana_a_juger": len(ana_manq)}, ensure_ascii=False), encoding="utf-8")
+                                                    "gm_sans": len(gm_manq)}, ensure_ascii=False), encoding="utf-8")
         print(synth)
 
 

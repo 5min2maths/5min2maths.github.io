@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -100679604, "10college": -1368296136, "11college": 1431276004, "12college": 1456806878, "13college": -2142727274, "14college": 575654493, "15college": 60177763, "12mp": 1465962588, "13mp": -1905097515, "14mp": -338556877, "15mp": 218436516}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -100679604, "10college": -1368296136, "11college": 1431276004, "12college": 1456806878, "13college": -2142727274, "14college": 575654493, "15college": 2059407263, "12mp": 1465962588, "13mp": -1905097515, "14mp": -338556877, "15mp": 218436516}, per: {
   "10college|affine": 687916925,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -1280,7 +1280,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -100679604, "10college":
   "15college|fracsimp": -670145588,
   "15college|fractout": -88885324,
   "15college|geocomb": 1474892216,
-  "15college|geoesp": -32954036,
+  "15college|geoesp": 1917128476,
   "15college|gquot": -542259459,
   "15college|grandmanq": 1335663086,
   "15college|graphefct": 19404981,

@@ -73,68 +73,6 @@
   /* (x - a)² en TeX */
   const sq = (v, c) => (r6(c) ? "(" + v + (c < 0 ? " + " + fT(-c) : " - " + fT(c)) + ")^2" : v + "^2");
   const sphT = (C, r2) => sq("x", C[0]) + " + " + sq("y", C[1]) + " + " + sq("z", C[2]) + " = " + fT(r2);
-  /* 11.12 (/contenu figures 3e–4e) : repère de l'espace en perspective cavalière (x vers l'avant à gauche, y à droite, z en haut,
-     comme repere3d de 11e), à l'échelle des valeurs tirées. Grille (11.12) : géométrie analytique, figure là où elle aide ; on ne
-     dessine QUE les données de l'énoncé (jamais un point calculé : milieu, image, pied, intersection). o = { pts: { A: [x, y, z] },
-     drop: noms (pointillés vers le plan xOy puis vers les axes, pour lire les coordonnées), seg: [[A, B]], vec: [[A, B]] (flèche),
-     arr: [[nom, [x, y, z]]] (vecteur issu de O), tri: [[A, B, C]] (rempli), line: [[point, direction, nom]], plane: [n, d, nom]
-     (triangle des traces sur les axes), sphere: [centre, rayon], arc: [A, B, C] (angle en A), lab } */
-  const R3 = (o) => {
-    const P0 = o.pts || {}, ns = Object.keys(P0), bag = ns.map((n) => P0[n]), f1 = (v) => (+v).toFixed(1), nrm0 = (u) => Math.hypot(...u) || 1;
-    (o.arr || []).forEach(([, v]) => bag.push(v));
-    const B0 = bag.concat((o.line || []).map(([A]) => A)), S0 = Math.max(6, ...[0, 1, 2].map((i) => Math.max(0, ...B0.map((p) => p[i])) - Math.min(0, ...B0.map((p) => p[i]))));
-    const LN = (o.line || []).map(([A, u, nm]) => { const T = (0.5 * S0) / nrm0(u); return [add(A, mul(-T, u)), add(A, mul(T, u)), nm]; });
-    LN.forEach(([a, b]) => bag.push(a, b));
-    let PLN = null;
-    if (o.plane) { const [n, d, nm] = o.plane; if (d && n.every((x) => x)) { const I = [0, 1, 2].map((i) => { const p = [0, 0, 0]; p[i] = r6(-d / n[i]); return p; }); if (I.every((p) => Math.abs(p[0] + p[1] + p[2]) <= 2.2 * S0)) { PLN = [I, nm]; bag.push(...I); } } }
-    if (o.sphere) { const [C, r] = o.sphere; [0, 1, 2].forEach((i) => { const a = C.slice(), b = C.slice(); a[i] += r; b[i] -= r; bag.push(a, b); }); }
-    const lo = [0, 1, 2].map((i) => Math.min(0, ...bag.map((p) => p[i])) - 0.6), hi = [0, 1, 2].map((i) => Math.max(0, ...bag.map((p) => p[i])) + 1.6);
-    const AX = [0, 1, 2].map((i) => { const a = [0, 0, 0], b = [0, 0, 0]; a[i] = lo[i]; b[i] = hi[i]; return [a, b]; });
-    /* fuyante choisie pour que deux points nommés (et O) ne tombent pas au même endroit du dessin (comme repere3d de 11e) */
-    const named = bag.slice(0, ns.length).concat([[0, 0, 0]], ...LN.map(([a, b]) => [a, b])) /* une droite vue par la tranche serait un point */, raw = (k) => (p) => [p[1] - k * p[0], -(p[2] - k * p[0])];
-    const sep = (k) => { const R2 = named.map(raw(k)); let m = Infinity; for (let i = 0; i < R2.length; i++) for (let j = i + 1; j < R2.length; j++) m = Math.min(m, Math.hypot(R2[i][0] - R2[j][0], R2[i][1] - R2[j][1])); return m; };
-    const k = sep(0.354) >= 0.9 ? 0.354 : [0.45, 0.27, 0.55].reduce((b, x) => (sep(x) > sep(b) + 0.05 ? x : b), 0.354), rw = raw(k);
-    const all = bag.concat(...AX).map(rw), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
-    const W = 300, mg = 24, s = Math.min((W - 2 * mg) / Math.max(Math.max(...xs) - x0, 1e-9), (230 - 2 * mg) / Math.max(Math.max(...ys) - y0, 1e-9));
-    const H = Math.round((Math.max(...ys) - y0) * s + 2 * mg), X = (p) => { const r = rw(p); return [mg + (r[0] - x0) * s, mg + (r[1] - y0) * s]; };
-    const SEG = [], BOX = [];
-    let g = "";
-    const line = (A, B, cls, ex = "", hit = true) => { if (hit) SEG.push([A, B]); return '<line x1="' + f1(A[0]) + '" y1="' + f1(A[1]) + '" x2="' + f1(B[0]) + '" y2="' + f1(B[1]) + '" class="' + cls + '"' + ex + "/>"; };
-    const head = (A, B, cls) => { const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, e = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], n = [-e[1], e[0]], b = [B[0] - 9 * e[0], B[1] - 9 * e[1]];
-      return '<polygon points="' + [B, [b[0] + 4 * n[0], b[1] + 4 * n[1]], [b[0] - 4 * n[0], b[1] - 4 * n[1]]].map((q) => f1(q[0]) + "," + f1(q[1])).join(" ") + '" class="' + cls + '"/>'; };
-    const txt = (x, y, str, cls = "f-txt", sz = 13, it = false) => '<text x="' + f1(x) + '" y="' + f1(y) + '" class="' + cls + '" text-anchor="middle" font-size="' + sz + '"' + (it ? ' font-style="italic"' : "") + ">" + str + "</text>";
-    const DSH = ' stroke-dasharray="4 3" stroke-width="1" opacity=".7"';
-    if (PLN) g += '<polygon points="' + PLN[0].map((p) => X(p).map(f1).join(",")).join(" ") + '" class="f-fill2" style="fill-opacity:.35"/>';
-    if (o.sphere) { const C = X(o.sphere[0]); g += '<circle cx="' + f1(C[0]) + '" cy="' + f1(C[1]) + '" r="' + f1(o.sphere[1] * s) + '" class="f-blue" fill="none" stroke-width="1.8"/>'; }
-    AX.forEach(([a, b], i) => { const A = X(a), B = X(b); g += line(A, B, "f-line", ' stroke-width="1.2"') + head(A, B, "f-head");
-      for (let v = Math.ceil(lo[i]); v <= hi[i] - 0.6 && s >= 7; v++) if (v) { const p = [0, 0, 0]; p[i] = v; const Q = X(p), d = i === 2 ? [3, 0] : [0, 3]; g += line([Q[0] - d[0], Q[1] - d[1]], [Q[0] + d[0], Q[1] + d[1]], "f-line", ' stroke-width="1"', false); }
-      const T = [B[0] + [-8, 10, 0][i], B[1] + [12, 4, -6][i]]; g += txt(T[0], T[1], "xyz"[i], "f-txt", 12, true); BOX.push([T[0] - 6, T[1] - 11, T[0] + 6, T[1] + 3]); });
-    for (const n of o.drop || []) { const p = P0[n], F = [p[0], p[1], 0], A = X(p), B = X(F);
-      if (p[2]) g += line(A, B, "f-line", DSH);
-      if (p[0] && p[1]) g += line(B, X([p[0], 0, 0]), "f-line", DSH) + line(B, X([0, p[1], 0]), "f-line", DSH); }
-    for (const T of o.tri || []) { const Q = T.map((n) => X(P0[n])); g += '<polygon points="' + Q.map((q) => f1(q[0]) + "," + f1(q[1])).join(" ") + '" class="f-fill2" style="fill-opacity:.45"/>'; Q.forEach((q, i) => SEG.push([q, Q[(i + 1) % Q.length]])); }
-    for (const [a, b] of o.seg || []) g += line(X(P0[a]), X(P0[b]), "f-line", ' stroke-width="2"');
-    for (const [a, b] of LN) g += line(X(a), X(b), "f-blue", ' stroke-width="2"');
-    for (const [a, b] of o.vec || []) { const A = X(P0[a]), B = X(P0[b]); g += line(A, B, "f-accent", ' stroke-width="2.4"') + head(A, B, "f-headacc"); }
-    for (const [, v] of o.arr || []) { const A = X([0, 0, 0]), B = X(v); g += line(A, B, "f-accent", ' stroke-width="2.4"') + head(A, B, "f-headacc"); }
-    if (o.arc) { const [A, B, C] = o.arc.map((n) => X(P0[n])), a1 = Math.atan2(B[1] - A[1], B[0] - A[0]), a2 = Math.atan2(C[1] - A[1], C[0] - A[0]); let da = a2 - a1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
-      const r = 16, E = [A[0] + r * Math.cos(a2), A[1] + r * Math.sin(a2)], S1 = [A[0] + r * Math.cos(a1), A[1] + r * Math.sin(a1)]; g += '<path d="M' + f1(S1[0]) + "," + f1(S1[1]) + " A" + r + "," + r + " 0 0," + (da > 0 ? 1 : 0) + " " + f1(E[0]) + "," + f1(E[1]) + '" class="f-accent" fill="none" stroke-width="2"/>'; }
-    /* noms : 16 directions autour du point, la plus proche de « vers l'extérieur » qui ne touche ni un trait ni un autre nom */
-    const cx = W / 2, cy = H / 2, hits = (b) => b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2 || SEG.some(([A, B]) => { for (let i = 0; i <= 40; i++) { const x = A[0] + ((B[0] - A[0]) * i) / 40, y = A[1] + ((B[1] - A[1]) * i) / 40; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return true; } return false; }) || BOX.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]);
-    const DOT = ns.map((n) => X(P0[n])).concat([X([0, 0, 0])]); DOT.forEach((A) => BOX.push([A[0] - 4, A[1] - 4, A[0] + 4, A[1] + 4]));
-    const name = (A, str, cls = "f-txt", it = false) => { const a0 = Math.atan2(A[1] - cy, A[0] - cx), w = 8.5 * str.length + 3; let best = null;
-      for (const d of [11, 15, 20, 26]) for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8), x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 5, b = [x - w / 2, y - 12, x + w / 2, y + 2]; if (!hits(b)) best = [x, y, b]; }
-      if (!best) { const x = A[0] + 12 * Math.cos(a0), y = A[1] + 12 * Math.sin(a0) + 5; best = [x, y, [x - w / 2, y - 12, x + w / 2, y + 2]]; }
-      BOX.push(best[2]); g += txt(best[0], best[1], str, cls, 13, it); };
-    name(X([0, 0, 0]), "O");
-    ns.forEach((n) => name(X(P0[n]), n));
-    (o.arr || []).forEach(([nm, v]) => name(X(v), nm, "f-accent f-txt", true));
-    LN.forEach(([, b, nm]) => nm && name(X(b), nm, "f-blue f-txt", true));
-    if (PLN && PLN[1]) { const Q = PLN[0].map(X); name([(Q[0][0] + Q[1][0] + Q[2][0]) / 3, (Q[0][1] + Q[1][1] + Q[2][1]) / 3], PLN[1], "f-blue f-txt", true); }
-    DOT.forEach((A, i) => { g += '<circle cx="' + f1(A[0]) + '" cy="' + f1(A[1]) + '" r="' + (i < ns.length ? 3.5 : 2.5) + '" class="f-dot"/>'; });
-    return '<svg class="fig" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + (o.lab || "repère de l'espace") + '" xmlns="http://www.w3.org/2000/svg">' + g + "</svg>";
-  };
-  globalThis.R3FIG = R3;
   // ---------- constructeurs ----------
   const keepT = (spec, traps) => { const seen = new Set(), tol = Math.max(spec.round || 0, 1e-9); return (traps || []).filter((tr) => {
     if (!tr) return false;
@@ -178,26 +116,26 @@
     1: [
       () => { const A = rp(5), B = rp(5), u = sub(B, A); if (u.some((x) => !x)) return null;
         return QP("Donne les composantes du vecteur " + M(vec("AB")) + " avec " + ptN("A", A) + " et " + ptN("B", B) + "." + TRIP, u, "Extrémité moins origine : " + M(vec("AB") + " = " + v3(u)) + ".",
-          { ctx: "composantes", fig: R3({ pts: { A, B }, drop: ["A", "B"], vec: [["A", "B"]], lab: "points A et B, vecteur AB" }), guide: [G("Première composante " + M("x_B - x_A") + " ?", u[0], M(fT(B[0]) + " - " + par(A[0]) + " = " + fT(u[0])) + "."), G("Deuxième " + M("y_B - y_A") + " ?", u[1], M(fT(B[1]) + " - " + par(A[1]) + " = " + fT(u[1])) + "."), G("Troisième " + M("z_B - z_A") + " ?", u[2], M(fT(B[2]) + " - " + par(A[2]) + " = " + fT(u[2])) + "."), GP("Composantes de " + M(vec("AB")) + " ?", u, M(v3(u)) + ".")],
+          { ctx: "composantes", guide: [G("Première composante " + M("x_B - x_A") + " ?", u[0], M(fT(B[0]) + " - " + par(A[0]) + " = " + fT(u[0])) + "."), G("Deuxième " + M("y_B - y_A") + " ?", u[1], M(fT(B[1]) + " - " + par(A[1]) + " = " + fT(u[1])) + "."), G("Troisième " + M("z_B - z_A") + " ?", u[2], M(fT(B[2]) + " - " + par(A[2]) + " = " + fT(u[2])) + "."), GP("Composantes de " + M(vec("AB")) + " ?", u, M(v3(u)) + ".")],
             traps: [TP(sub(A, B), "Extrémité moins origine : B − A, pas A − B."), TP(add(A, B), "On soustrait les coordonnées (B − A), on ne les additionne pas.")] }); },
       () => { const A = rp(6), h = rv(3), B = add(A, mul(2, h)), Mi = add(A, h);
         return QP("Donne les coordonnées du milieu " + M("M") + " de " + M("[AB]") + " avec " + ptN("A", A) + " et " + ptN("B", B) + "." + TRIP, Mi, "Moyenne des coordonnées : " + M("M = \\left(\\frac{x_A + x_B}{2} \\,;\\, \\frac{y_A + y_B}{2} \\,;\\, \\frac{z_A + z_B}{2}\\right)") + " = " + pt(Mi) + ".",
-          { ctx: "milieu", fig: R3({ pts: { A, B }, drop: ["A", "B"], seg: [["A", "B"]], lab: "segment [AB] dans un repère de l'espace" }), guide: [G(M("x_M") + " ?", Mi[0], M("\\frac{" + fT(A[0]) + " + " + par(B[0]) + "}{2} = " + fT(Mi[0])) + "."), G(M("y_M") + " ?", Mi[1], M(fT(Mi[1])) + "."), G(M("z_M") + " ?", Mi[2], M(fT(Mi[2])) + "."), GP("Milieu ?", Mi, pt(Mi) + ".")],
+          { ctx: "milieu", guide: [G(M("x_M") + " ?", Mi[0], M("\\frac{" + fT(A[0]) + " + " + par(B[0]) + "}{2} = " + fT(Mi[0])) + "."), G(M("y_M") + " ?", Mi[1], M(fT(Mi[1])) + "."), G(M("z_M") + " ?", Mi[2], M(fT(Mi[2])) + "."), GP("Milieu ?", Mi, pt(Mi) + ".")],
             traps: [TP(h, "Le milieu est la moyenne \\((x_A + x_B) ÷ 2\\), pas la demi-différence."), TP(add(A, B), "N'oublie pas de diviser par 2.")] }); },
       () => { const a = pk([2, 3, -2, -3, 4]), b = pk([2, 3, -2, -3]), u = rp(4), v = rp(4); if (isZ(u) || isZ(v)) return null; const w = add(mul(a, u), mul(b, v)); if (isZ(w)) return null;
         const ex = co(a) + "\\vec{u}" + (b < 0 ? " - " : " + ") + Math.abs(b) + "\\vec{v}";
         return QP("Avec " + vN("u", u) + " et " + vN("v", v) + ", calcule les composantes de " + M(ex) + "." + TRIP, w, M(fT(a) + "\\vec{u} = " + v3(mul(a, u))) + ", " + M(fT(b) + "\\vec{v} = " + v3(mul(b, v))) + " ; on additionne : " + M(v3(w)) + ".",
-          { ctx: "combinaison", fig: R3({ arr: [["u", u], ["v", v]], lab: "vecteurs u et v issus de O" }), guide: [GP("Composantes de " + M(fT(a) + "\\vec{u}") + " ?", mul(a, u), M(v3(mul(a, u))) + "."), GP("Composantes de " + M(fT(b) + "\\vec{v}") + " ?", mul(b, v), M(v3(mul(b, v))) + "."), GP("Somme ?", w, M(v3(w)) + ".")],
+          { ctx: "combinaison", guide: [GP("Composantes de " + M(fT(a) + "\\vec{u}") + " ?", mul(a, u), M(v3(mul(a, u))) + "."), GP("Composantes de " + M(fT(b) + "\\vec{v}") + " ?", mul(b, v), M(v3(mul(b, v))) + "."), GP("Somme ?", w, M(v3(w)) + ".")],
             traps: [TP(add(mul(a, u), v), "Multiplie aussi chaque composante de v par " + b + "."), TP(add(mul(a, u), mul(-b, v)), "Attention au signe devant v."), TP(add(u, v), "Les coefficients " + a + " et " + b + " multiplient les vecteurs.")] }); },
     ],
     2: [
       () => { const [p, d] = qv(), A = rp(5), B = add(A, p);
         return QN("Calcule la distance " + M("AB") + " avec " + ptN("A", A) + " et " + ptN("B", B) + ", c'est-à-dire la norme de " + M(vec("AB")) + ".", d, M(vec("AB") + " = " + v3(p)) + ", " + M("\\|" + vec("AB") + "\\| = \\sqrt{" + p.map((x) => par(x) + "^2").join(" + ") + "} = \\sqrt{" + d * d + "} = " + d) + ".",
-          { ctx: "norme", fig: R3({ pts: { A, B }, drop: ["A", "B"], seg: [["A", "B"]], lab: "segment [AB] dans un repère de l'espace" }), guide: [GP("Composantes de " + M(vec("AB")) + " ?", p, M(v3(p)) + "."), G("Somme des carrés des composantes ?", d * d, M(p.map((x) => x * x).join(" + ") + " = " + d * d) + "."), G("Norme ?", d, M("\\sqrt{" + d * d + "} = " + d) + ".")],
+          { ctx: "norme", guide: [GP("Composantes de " + M(vec("AB")) + " ?", p, M(v3(p)) + "."), G("Somme des carrés des composantes ?", d * d, M(p.map((x) => x * x).join(" + ") + " = " + d * d) + "."), G("Norme ?", d, M("\\sqrt{" + d * d + "} = " + d) + ".")],
             traps: [TR(Math.abs(p[0]) + Math.abs(p[1]) + Math.abs(p[2]), "Pythagore dans l'espace : √(a² + b² + c²), on n'additionne pas les composantes."), TR(d * d, "N'oublie pas la racine carrée."), TR(Math.hypot(p[0], p[1]), "Il y a trois composantes : n'oublie pas z.")] }); },
       () => { const A = rp(5), B = rp(5), C = rp(5); if (isZ(cross(sub(B, A), sub(C, B)))) return null; const Dp = add(A, sub(C, B));
         return QP(M("ABCD") + " est un parallélogramme (sommets dans cet ordre) avec " + ptN("A", A) + ", " + ptN("B", B) + " et " + ptN("C", C) + ". Donne les coordonnées de " + M("D") + "." + TRIP, Dp, "Dans " + M("ABCD") + ", " + M(vec("AD") + " = " + vec("BC")) + " : " + M("D = A + " + vec("BC") + " = " + ptT(Dp)) + ".",
-          { ctx: "parallelogramme", fig: R3({ pts: { A, B, C }, seg: [["A", "B"], ["B", "C"]], lab: "points A, B, C du parallélogramme ABCD" }), guide: [GP("Composantes de " + M(vec("BC")) + " ?", sub(C, B), M(v3(sub(C, B))) + "."), GP(M("D = A + " + vec("BC")) + " ?", Dp, pt(Dp) + ".")],
+          { ctx: "parallelogramme", guide: [GP("Composantes de " + M(vec("BC")) + " ?", sub(C, B), M(v3(sub(C, B))) + "."), GP(M("D = A + " + vec("BC")) + " ?", Dp, pt(Dp) + ".")],
             traps: [TP(add(B, sub(C, A)), "C'est le parallélogramme ABDC : dans ABCD, on a AD = BC."), TP(add(A, sub(B, C)), "Dans ABCD, AD = BC : D = A + (C − B)."), TP(add(C, sub(B, A)), "Ce point complète ABEC ; dans ABCD, AD = BC.")] }); },
       () => { const u = rv(4), v = rv(4), w = sub(v, u); if (w.some((x) => !x)) return null;
         return QP("On connaît " + vN("AB", u) + " et " + vN("AC", v) + ". Donne les composantes de " + M(vec("BC")) + "." + TRIP, w, "Chasles : " + M(vec("BC") + " = " + vec("BA") + " + " + vec("AC") + " = " + vec("AC") + " - " + vec("AB") + " = " + v3(w)) + ".",
@@ -215,7 +153,7 @@
             traps: [TR(c * c, "C'est m² : prends la racine carrée."), TR(d - Math.abs(a) - Math.abs(b), "Pythagore : m² = d² − a² − b², pas m = d − a − b."), TR(Math.sqrt(d * d + a * a + b * b), "On soustrait a² et b² de d².")] }); },
       () => { const Gc = rp(4), p = rv(3), q = rv(3); if (isZ(cross(p, q))) return null; const A = add(Gc, p), B = add(Gc, q), C = sub(sub(Gc, p), q);
         return QP("Donne le centre de gravité " + M("G") + " du triangle de sommets " + ptN("A", A) + ", " + ptN("B", B) + " et " + ptN("C", C) + "." + TRIP, Gc, M("G = \\frac{A + B + C}{3}") + " (moyenne des trois sommets) : " + pt(Gc) + ".",
-          { ctx: "centre-gravite", fig: R3({ pts: { A, B, C }, tri: [["A", "B", "C"]], lab: "triangle ABC dans un repère de l'espace" }), guide: [G(M("x_G = \\frac{x_A + x_B + x_C}{3}") + " ?", Gc[0], M("\\frac{" + (A[0] + B[0] + C[0]) + "}{3} = " + Gc[0]) + "."), G(M("y_G") + " ?", Gc[1], M(Gc[1]) + "."), G(M("z_G") + " ?", Gc[2], M(Gc[2]) + "."), GP("Centre de gravité ?", Gc, pt(Gc) + ".")],
+          { ctx: "centre-gravite", guide: [G(M("x_G = \\frac{x_A + x_B + x_C}{3}") + " ?", Gc[0], M("\\frac{" + (A[0] + B[0] + C[0]) + "}{3} = " + Gc[0]) + "."), G(M("y_G") + " ?", Gc[1], M(Gc[1]) + "."), G(M("z_G") + " ?", Gc[2], M(Gc[2]) + "."), GP("Centre de gravité ?", Gc, pt(Gc) + ".")],
             traps: [TP(add(add(A, B), C), "Divise la somme par 3."), TP(mul(0.5, add(A, B)), "C'est le milieu de [AB] ; G est la moyenne des trois sommets.")] }); },
     ],
   };
@@ -271,29 +209,29 @@
     1: [
       () => { const A = rp(4), u = rv(3), t = pk([2, 3, -2, -3]), Q = add(A, mul(t, u));
         return QP("La droite " + M("d") + " a pour équations paramétriques " + eqD(A, u) + ". Donne le point de " + M("d") + " obtenu pour " + M("t = " + t) + "." + TRIP, Q, "On remplace " + M("t") + " par " + M(t) + " : " + pt(Q) + ".",
-          { ctx: "point-t", fig: R3({ line: [[A, u, "d"]], lab: "droite d dans un repère de l'espace" }), guide: [G(M("x") + " ?", Q[0], M(fT(A[0]) + " + " + par(u[0]) + " \\cdot " + par(t) + " = " + fT(Q[0])) + "."), G(M("y") + " ?", Q[1], M(fT(Q[1])) + "."), G(M("z") + " ?", Q[2], M(fT(Q[2])) + "."), GP("Point ?", Q, pt(Q) + ".")],
+          { ctx: "point-t", guide: [G(M("x") + " ?", Q[0], M(fT(A[0]) + " + " + par(u[0]) + " \\cdot " + par(t) + " = " + fT(Q[0])) + "."), G(M("y") + " ?", Q[1], M(fT(Q[1])) + "."), G(M("z") + " ?", Q[2], M(fT(Q[2])) + "."), GP("Point ?", Q, pt(Q) + ".")],
             traps: [TP(mul(t, u), "N'oublie pas le point de départ (le terme sans t)."), TP(add(A, u), "Remplace t par " + t + ".")] }); },
       () => { const A = rp(4), u = rv(3), t = pk([2, 3, -2, 4, -3]), Q = add(A, mul(t, u));
         return QN("Le point " + ptN("P", Q) + " est sur la droite " + eqD(A, u) + ". Pour quelle valeur du paramètre " + M("t") + " ?", t, M(fT(Q[0]) + " = " + cmp(A[0], [u[0]], ["t"])) + " donne " + M("t = " + t) + " ; les deux autres équations donnent la même valeur.",
-          { ctx: "parametre", fig: R3({ pts: { P: Q }, line: [[A, u, "d"]], lab: "droite d et point P" }), shownOk: true, guide: [G("Avec la première équation : " + M(fT(u[0]) + "t") + " = ?", Q[0] - A[0], M(fT(Q[0]) + " - " + par(A[0]) + " = " + fT(Q[0] - A[0])) + "."), G(M("t") + " ?", t, M(t) + ".")],
+          { ctx: "parametre", shownOk: true, guide: [G("Avec la première équation : " + M(fT(u[0]) + "t") + " = ?", Q[0] - A[0], M(fT(Q[0]) + " - " + par(A[0]) + " = " + fT(Q[0] - A[0])) + "."), G(M("t") + " ?", t, M(t) + ".")],
             traps: [TR(Q[0] - A[0], "Divise encore par " + u[0] + "."), TR(-t, "Attention au signe."), TR(Q[0], "On résout \\(x_P = x_A + t·u_x\\).")] }); },
       () => { const A = rp(5), B = rp(5), u = sub(B, A); if (u.some((x) => !x) || !A[2]) return null; const ex = cmpS(A[2], u[2], "t");
         return QX("On paramètre la droite " + M("(AB)") + " par " + M("(x \\,;\\, y \\,;\\, z) = A + t\\," + vec("AB")) + ", avec " + ptN("A", A) + " et " + ptN("B", B) + ". Donne l'expression de " + M("z") + " en fonction de " + M("t") + ".", ex, M(vec("AB") + " = " + v3(u)) + ", donc " + M("z = " + cmp(A[2], [u[2]], ["t"])) + ".",
-          { ctx: "equation-AB", fig: R3({ pts: { A, B }, drop: ["A", "B"], line: [[A, u, ""]], lab: "droite (AB)" }), guide: [G("Troisième composante de " + M(vec("AB")) + " ?", u[2], M(fT(B[2]) + " - " + par(A[2]) + " = " + fT(u[2])) + "."), GX(M("z") + " en fonction de " + M("t") + " ?", ex, M("z = " + cmp(A[2], [u[2]], ["t"])) + ".")],
+          { ctx: "equation-AB", guide: [G("Troisième composante de " + M(vec("AB")) + " ?", u[2], M(fT(B[2]) + " - " + par(A[2]) + " = " + fT(u[2])) + "."), GX(M("z") + " en fonction de " + M("t") + " ?", ex, M("z = " + cmp(A[2], [u[2]], ["t"])) + ".")],
             traps: [TX(cmpS(B[2], u[2], "t"), "On part de A (t = 0 donne A), pas de B."), TX(cmpS(A[2], B[2], "t"), "Le coefficient de t est \\(z_B − z_A\\)."), TX(cmpS(A[2], -u[2], "t"), "AB = B − A : attention au signe.")] }); },
     ],
     2: [
       () => { const A = rv(6), u = rv(3), k = R.int(0, 2), name = ["yOz", "xOz", "xOy"][k], vr = ["x", "y", "z"][k], t = r6(-A[k] / u[k]); if (!Number.isInteger(t) || Math.abs(t) < 2) return null; const Q = A.map((x, i) => (i === k ? 0 : r6(x + t * u[i])));
         return QP("Donne le point d'intersection de la droite " + eqD(A, u) + " avec le plan " + M(name) + " (d'équation " + M(vr + " = 0") + ")." + TRIP, Q, M(vr + " = 0") + " donne " + M("t = " + t) + " : " + pt(Q) + ".",
-          { ctx: "plan-coord", fig: R3({ line: [[A, u, "d"]], lab: "droite d dans un repère de l'espace" }), guide: [G("On pose " + M(vr + " = 0") + " : " + M("t") + " = ?", t, M(t) + "."), GP("Point ?", Q, pt(Q) + ".")],
+          { ctx: "plan-coord", guide: [G("On pose " + M(vr + " = 0") + " : " + M("t") + " = ?", t, M(t) + "."), GP("Point ?", Q, pt(Q) + ".")],
             traps: [TP(A.map((x, i) => (i === k ? 0 : x)), "Calcule t, puis les deux autres coordonnées."), TP(A.map((x, i) => (i === k ? 0 : r6(x - t * u[i]))), "Attention au signe de t.")] }); },
       () => { const A = rp(4), u = rv(3), t = pk([2, 3, -2, -3]), Q = add(A, mul(t, u)); if (Math.abs(Q[2]) < 2) return null;
         return QN("Le point " + M("P(" + fT(Q[0]) + " \\,;\\, " + fT(Q[1]) + " \\,;\\, m)") + " appartient à la droite " + eqD(A, u) + ". Que vaut " + M("m") + " ?", Q[2], "Avec " + M("x") + " : " + M("t = " + t) + " (même valeur avec " + M("y") + ") ; " + M("m = " + fT(A[2]) + " + " + par(u[2]) + " \\cdot " + par(t) + " = " + fT(Q[2])) + ".",
-          { ctx: "coordonnee-manquante", fig: R3({ line: [[A, u, "d"]], lab: "droite d dans un repère de l'espace" }), guide: [G(M("t") + " (avec l'équation de x) ?", t, M(t) + "."), G(M("m") + " ?", Q[2], M(fT(Q[2])) + ".")],
+          { ctx: "coordonnee-manquante", guide: [G(M("t") + " (avec l'équation de x) ?", t, M(t) + "."), G(M("m") + " ?", Q[2], M(fT(Q[2])) + ".")],
             traps: [TR(A[2] + u[2] * Q[0], "Remplace t (et non x) dans l'équation de z."), TR(A[2] + u[2], "Calcule d'abord t avec x."), TR(u[2] * t, "N'oublie pas le terme constant " + A[2] + ".")] }); },
       () => { const A = rp(4), B = rp(4), u = rv(3), t = pk([2, 3, -2]); if (A.every((x, i) => x === B[i])) return null; const Q = add(B, mul(t, u));
         return QP("La droite " + M("d") + " passe par " + ptN("B", B) + " et est parallèle à la droite " + M("d'") + " : " + eqD(A, u) + ". On paramètre " + M("d") + " avec le même vecteur directeur que " + M("d'") + ". Donne le point de " + M("d") + " obtenu pour " + M("t = " + t) + "." + TRIP, Q, "Vecteur directeur de " + M("d'") + " : " + M(v3(u)) + ". " + M("d") + " : " + M("B + t\\," + v3(u)) + " ; pour " + M("t = " + t) + " : " + pt(Q) + ".",
-          { ctx: "parallele", fig: R3({ pts: { B }, line: [[A, u, "d'"]], lab: "droite d' et point B" }), guide: [GP("Vecteur directeur de " + M("d'") + " ?", u, M(v3(u)) + "."), GP("Point " + M("B + " + t + "\\vec{u}") + " ?", Q, pt(Q) + ".")],
+          { ctx: "parallele", guide: [GP("Vecteur directeur de " + M("d'") + " ?", u, M(v3(u)) + "."), GP("Point " + M("B + " + t + "\\vec{u}") + " ?", Q, pt(Q) + ".")],
             traps: [TP(add(A, mul(t, u)), "C'est le point de d' ; d passe par B."), TP(add(B, u), "Remplace t par " + t + "."), TP(add(B, mul(t, A)), "Le vecteur directeur est formé des coefficients de t, pas du point de départ.")] }); },
     ],
     3: [
@@ -331,7 +269,7 @@
     2: [
       () => { const n = rv(4), A = rp(4), d0 = nz(-6, 6), d = -dot(n, A); if (Math.abs(d) < 2 || d === d0) return null;
         return QN("Le plan " + M("\\pi'") + " passe par " + ptN("A", A) + " et est parallèle au plan " + M("\\pi : " + plT(n, d0)) + ". Son équation s'écrit " + M(lt(n, ["x", "y", "z"]) + " + d = 0") + ". Que vaut " + M("d") + " ?", d, "Plans parallèles : même vecteur normal " + M(v3(n)) + ". " + M("A \\in \\pi'") + " : " + M("d = -(" + fT(n[0]) + " \\cdot " + par(A[0]) + " + " + fT(n[1]) + " \\cdot " + par(A[1]) + " + " + fT(n[2]) + " \\cdot " + par(A[2]) + ") = " + d) + ".",
-          { ctx: "parallele", fig: R3({ pts: { A }, plane: [n, d0, "π"], lab: "plan π et point A" }), guide: [G(M("ax_A + by_A + cz_A") + " ?", -d, M(-d) + "."), G(M("d") + " ?", d, M(d) + ".")],
+          { ctx: "parallele", guide: [G(M("ax_A + by_A + cz_A") + " ?", -d, M(-d) + "."), G(M("d") + " ?", d, M(d) + ".")],
             traps: [TR(-d, "\\(d = −(a·x_A + b·y_A + c·z_A)\\) : attention au signe."), TR(d0, "C'est le d de π ; π' passe par A.")] }); },
       () => { const A = rp(3), u = rv(3), v = rv(3); if (u[0] * v[1] - u[1] * v[0] === 0) return null; const s0 = nz(-2, 2), t0 = nz(-2, 2), Q = add(A, add(mul(s0, u), mul(t0, v))); if (Math.abs(Q[2]) < 2) return null;
         return QN("Le point " + M("P(" + fT(Q[0]) + " \\,;\\, " + fT(Q[1]) + " \\,;\\, m)") + " appartient au plan " + eqPl(A, u, v) + ". Que vaut " + M("m") + " ?", Q[2], "Les équations de " + M("x") + " et " + M("y") + " donnent " + M("s = " + s0) + " et " + M("t = " + t0) + " ; puis " + M("m = " + fT(Q[2])) + ".",
@@ -347,7 +285,7 @@
         for (let i = 0; i < 40 && pts.length < 3; i++) { const x = R.int(-4, 4), y = R.int(-3, 3), z = r6(-(x + b * y + d) / c); if (Number.isInteger(z) && Math.abs(z) <= 9 && !pts.some((q) => q[0] === x && q[1] === y)) pts.push([x, y, z]); }
         if (pts.length < 3 || isZ(cross(sub(pts[1], pts[0]), sub(pts[2], pts[0])))) return null; const [A, B, C] = pts;
         return QP("Le plan passant par " + ptN("A", A) + ", " + ptN("B", B) + " et " + ptN("C", C) + " a une équation de la forme " + M("x + by + cz + d = 0") + ". Trouve " + M("b") + ", " + M("c") + " et " + M("d") + ". Réponds « b ; c ; d ».", [b, c, d], "Chaque point vérifie l'équation : trois équations en " + M("b, c, d") + ". Solution : " + M("\\pi : " + plT(n, d)) + ", donc " + M("b = " + b) + ", " + M("c = " + c) + ", " + M("d = " + d) + ".",
-          { ctx: "trois-points", fig: R3({ pts: { A, B, C }, tri: [["A", "B", "C"]], lab: "triangle ABC dans un repère de l'espace" }), guide: [G(M("b") + " ?", b, M(b) + "."), G(M("c") + " ?", c, M(c) + "."), G(M("d") + " ?", d, M(d) + "."), GP("Réponse « b ; c ; d » ?", [b, c, d], M(b + " \\,;\\, " + c + " \\,;\\, " + d) + ".")],
+          { ctx: "trois-points", guide: [G(M("b") + " ?", b, M(b) + "."), G(M("c") + " ?", c, M(c) + "."), G(M("d") + " ?", d, M(d) + "."), GP("Réponse « b ; c ; d » ?", [b, c, d], M(b + " \\,;\\, " + c + " \\,;\\, " + d) + ".")],
             traps: [TP([-b, -c, -d], "Le coefficient de x vaut 1 : vérifie les signes avec le point A."), TP([c, b, d], "b est le coefficient de y, c celui de z.")] }); },
       () => { const u = rv(3), v = rv(3); let n = red(cross(u, v)); if (isZ(n) || !n[0] || n.some((x) => Math.abs(x) > 12)) return null; if (n[0] < 0) n = mul(-1, n); const A = rp(3), d = -dot(n, A);
         return QP("Écris une équation cartésienne du plan " + M("\\pi") + " : " + eqPl(A, u, v) + " sous la forme " + M(lt([n[0]], ["x"]) + " + by + cz + d = 0") + ". Réponds « b ; c ; d ».", [n[1], n[2], d], "Un vecteur normal " + M("\\vec{n}") + " est orthogonal aux deux vecteurs directeurs " + M(v3(u)) + " et " + M(v3(v)) + " : " + M("\\vec{n} = " + v3(n)) + ". Avec " + ptN("A", A) + " : " + M("d = " + d) + ". " + M("\\pi : " + plT(n, d)) + ".",
@@ -412,7 +350,7 @@
     1: [
       () => { const u = rv(5), v = rv(5), p = dot(u, v); if (Math.abs(p) < 2) return null;
         return QN("Calcule le produit scalaire " + M("\\vec{u} \\cdot \\vec{v}") + " avec " + vN("u", u) + " et " + vN("v", v) + ".", p, M("\\vec{u} \\cdot \\vec{v} = " + u.map((x, i) => par(x) + " \\cdot " + par(v[i])).join(" + ") + " = " + p) + ".",
-          { ctx: "calcul", fig: R3({ arr: [["u", u], ["v", v]], lab: "vecteurs u et v issus de O" }), guide: [G("Somme des deux premiers produits " + M("u_x v_x + u_y v_y") + " ?", u[0] * v[0] + u[1] * v[1], M(u[0] * v[0] + u[1] * v[1]) + "."), G("Avec " + M("u_z v_z") + " ?", p, M(p) + ".")],
+          { ctx: "calcul", guide: [G("Somme des deux premiers produits " + M("u_x v_x + u_y v_y") + " ?", u[0] * v[0] + u[1] * v[1], M(u[0] * v[0] + u[1] * v[1]) + "."), G("Avec " + M("u_z v_z") + " ?", p, M(p) + ".")],
             traps: [TR(u[0] * v[0] + u[1] * v[1], "Il y a trois produits dans l'espace : n'oublie pas z."), TR(u[0] * v[0] + u[1] * v[1] - u[2] * v[2], "On additionne les trois produits."), TR(u[0] + u[1] + u[2] + v[0] + v[1] + v[2], "On multiplie composante par composante, puis on additionne.")] }); },
       () => { const u = [nz(-4, 4), pk([1, -1, 2, -2]), nz(-4, 4)], v0 = nz(-4, 4), v2 = nz(-4, 4), m = r6(-(u[0] * v0 + u[2] * v2) / u[1]); if (!Number.isInteger(m) || Math.abs(m) < 2) return null;
         return QN("Pour quelle valeur de " + M("m") + " les vecteurs " + vN("u", u) + " et " + M("\\vec{v} = \\begin{pmatrix} " + fT(v0) + " \\\\ m \\\\ " + fT(v2) + " \\end{pmatrix}") + " sont-ils orthogonaux ?", m, "Orthogonaux ⟺ " + M("\\vec{u} \\cdot \\vec{v} = 0") + " : " + M(par(u[0]) + " \\cdot " + par(v0) + sgc(u[1], "m") + " + " + par(u[2]) + " \\cdot " + par(v2) + " = 0") + ", donc " + M("m = " + m) + ".",
@@ -420,17 +358,17 @@
             traps: [TR(-m, "Attention au signe : " + u[1] + "m = " + (-(u[0] * v0 + u[2] * v2)) + "."), TR(u[0] * v0 + u[2] * v2, "Divise par " + u[1] + " (et change de côté).")] }); },
       () => { const u = rv(3), v = rv(3), c = dot(u, v) / (nrm(u) * nrm(v)); if (Math.abs(c) > 0.999 || Math.abs(c) < 1e-9) return null; const a = angle(u, v);
         return QR("Calcule l'angle entre les vecteurs " + vN("u", u) + " et " + vN("v", v) + " (en degrés, arrondi au dixième).", a, 0.1, M("\\cos\\alpha = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\, \\|\\vec{v}\\|} = \\frac{" + dot(u, v) + "}{\\sqrt{" + nn2(u) + "} \\cdot \\sqrt{" + nn2(v) + "}}") + ", " + M("\\alpha \\approx " + D(a, 0.1) + "°") + ".",
-          { ctx: "angle", fig: R3({ arr: [["u", u], ["v", v]], lab: "vecteurs u et v issus de O" }), guide: [G(M("\\vec{u} \\cdot \\vec{v}") + " ?", dot(u, v), M(dot(u, v)) + "."), G(M("\\cos\\alpha") + " (au millième) ?", c, M(D(c, 0.001)) + ".", 0.001), G(M("\\alpha") + " (au dixième de degré) ?", a, M(D(a, 0.1) + "°") + ".", 0.1)],
+          { ctx: "angle", guide: [G(M("\\vec{u} \\cdot \\vec{v}") + " ?", dot(u, v), M(dot(u, v)) + "."), G(M("\\cos\\alpha") + " (au millième) ?", c, M(D(c, 0.001)) + ".", 0.001), G(M("\\alpha") + " (au dixième de degré) ?", a, M(D(a, 0.1) + "°") + ".", 0.1)],
             traps: [TR(180 - a, "L'angle de deux vecteurs est entre 0° et 180° : garde le signe du produit scalaire."), TR(Math.acos(c), "Donne l'angle en degrés, pas en radians."), TR(DEG * Math.acos(Math.max(-1, Math.min(1, dot(u, v) / (nn2(u) * nn2(v))))), "On divise par le produit des normes (avec les racines).")] }); },
     ],
     2: [
       () => { const A = rp(4), B = rp(4), C = rp(4), u = sub(B, A), v = sub(C, A); if (isZ(cross(u, v))) return null; const a = angle(u, v);
         return QR("Calcule l'angle " + M("\\widehat{BAC}") + " du triangle de sommets " + ptN("A", A) + ", " + ptN("B", B) + ", " + ptN("C", C) + " (en degrés, au dixième).", a, 0.1, M(vec("AB") + " = " + v3(u)) + ", " + M(vec("AC") + " = " + v3(v)) + " ; " + M("\\cos\\widehat{BAC} = \\frac{" + dot(u, v) + "}{\\sqrt{" + nn2(u) + "} \\cdot \\sqrt{" + nn2(v) + "}}") + ", " + M("\\widehat{BAC} \\approx " + D(a, 0.1) + "°") + ".",
-          { ctx: "angle-triangle", fig: R3({ pts: { A, B, C }, tri: [["A", "B", "C"]], arc: ["A", "B", "C"], lab: "triangle ABC, angle en A" }), guide: [GP(M(vec("AB")) + " ?", u, M(v3(u)) + "."), GP(M(vec("AC")) + " ?", v, M(v3(v)) + "."), G(M(vec("AB") + " \\cdot " + vec("AC")) + " ?", dot(u, v), M(dot(u, v)) + "."), G("Angle (au dixième) ?", a, M(D(a, 0.1) + "°") + ".", 0.1)],
+          { ctx: "angle-triangle", guide: [GP(M(vec("AB")) + " ?", u, M(v3(u)) + "."), GP(M(vec("AC")) + " ?", v, M(v3(v)) + "."), G(M(vec("AB") + " \\cdot " + vec("AC")) + " ?", dot(u, v), M(dot(u, v)) + "."), G("Angle (au dixième) ?", a, M(D(a, 0.1) + "°") + ".", 0.1)],
             traps: [TR(180 - a, "Les deux vecteurs partent de A : AB et AC (pas BA)."), TR(angle(sub(A, B), sub(C, B)), "C'est l'angle en B ; on demande l'angle en A.")] }); },
       () => { const [u, d] = qv(4), v = rv(5), p = dot(u, v); if (!p || den(Math.abs(p) / d) === 1 && Math.abs(p) / d < 2) return null; const L = Math.abs(p) / d;
         return QN("Calcule la longueur de la projection orthogonale du vecteur " + vN("v", v) + " sur la direction de " + vN("u", u) + " (fractions acceptées).", L, "Longueur " + M("\\frac{|\\vec{u} \\cdot \\vec{v}|}{\\|\\vec{u}\\|} = " + frT(Math.abs(p), d)) + ".",
-          { ctx: "projection-longueur", fig: R3({ arr: [["u", u], ["v", v]], lab: "vecteurs u et v issus de O" }), guide: [G(M("\\vec{u} \\cdot \\vec{v}") + " ?", p, M(p) + "."), G(M("\\|\\vec{u}\\|") + " ?", d, M("\\sqrt{" + d * d + "} = " + d) + "."), G("Longueur de la projection ?", L, M(fT(L)) + ".")],
+          { ctx: "projection-longueur", guide: [G(M("\\vec{u} \\cdot \\vec{v}") + " ?", p, M(p) + "."), G(M("\\|\\vec{u}\\|") + " ?", d, M("\\sqrt{" + d * d + "} = " + d) + "."), G("Longueur de la projection ?", L, M(fT(L)) + ".")],
             traps: [TR(Math.abs(p) / (d * d), "On divise par ‖u‖, pas par ‖u‖² (‖u‖² sert pour le vecteur projeté)."), TR(Math.abs(p), "Divise par la norme de u.")] }); },
       () => { const A = rp(3), p = [nz(-3, 3), nz(-3, 3), pk([1, -1, 2, -2])], c0 = nz(-3, 3), c1 = nz(-3, 3), w2 = r6(-(p[0] * c0 + p[1] * c1) / p[2]); if (!Number.isInteger(w2)) return null; const B = add(A, p), C = [A[0] + c0, A[1] + c1, A[2] + w2]; if (Math.abs(C[2]) < 2) return null;
         /* 25.11 (formule de 335 px sur téléphone) : corrigé avec AC écrit, produits sans « · » devant une parenthèse, m − z_A simplifié. */
@@ -441,7 +379,7 @@
     3: [
       () => { const base = pk([[1, 2, 2], [1, 1, 1], [2, 1, 2], [1, 1, 2], [1, 2, 3]]), u = perm(base).map((x) => x * sgn()), v = rv(4), k = dot(u, v) / nn2(u); if (!k || den(k) > 3) return null; const w = mul(k, u);
         return QP("Donne le projeté orthogonal du vecteur " + vN("v", v) + " sur la droite dirigée par " + vN("u", u) + " (le vecteur projeté)." + TRIP + " (fractions acceptées)", w, "Vecteur projeté " + M("\\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|^2}\\,\\vec{u} = \\frac{" + dot(u, v) + "}{" + nn2(u) + "}\\,\\vec{u} = " + v3(w)) + ".",
-          { ctx: "projection-vecteur", fig: R3({ arr: [["u", u], ["v", v]], lab: "vecteurs u et v issus de O" }), guide: [G(M("\\vec{u} \\cdot \\vec{v}") + " ?", dot(u, v), M(dot(u, v)) + "."), G(M("\\|\\vec{u}\\|^2") + " ?", nn2(u), M(nn2(u)) + "."), G("Coefficient " + M("\\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|^2}") + " ?", k, M(fT(k)) + "."), GP("Vecteur projeté ?", w, M(v3(w)) + ".")],
+          { ctx: "projection-vecteur", guide: [G(M("\\vec{u} \\cdot \\vec{v}") + " ?", dot(u, v), M(dot(u, v)) + "."), G(M("\\|\\vec{u}\\|^2") + " ?", nn2(u), M(nn2(u)) + "."), G("Coefficient " + M("\\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|^2}") + " ?", k, M(fT(k)) + "."), GP("Vecteur projeté ?", w, M(v3(w)) + ".")],
             traps: [TP(mul(dot(u, v), u), "Divise par ‖u‖² = " + nn2(u) + "."), TP(mul(-k, u), "Attention au signe du produit scalaire."), TP(mul(k, v), "Le vecteur projeté est colinéaire à u (on multiplie u, pas v).")] }); },
       () => { const { u, w, n } = orth(2), A = rp(3), t0 = pk([1, -1, 2]), H = add(A, mul(t0, u)), Pp = add(H, w), AP = sub(Pp, A);
         return QP("Donne le projeté orthogonal " + M("H") + " du point " + ptN("P", Pp) + " sur la droite " + M("d") + " : " + eqD(A, u) + "." + TRIP, H, M("H = A + t\\,\\vec{u}") + " avec " + M("t = \\frac{" + vec("AP") + " \\cdot \\vec{u}}{\\|\\vec{u}\\|^2} = \\frac{" + dot(AP, u) + "}{" + n * n + "} = " + t0) + " : " + M("H") + pt(H) + ".",
@@ -462,7 +400,7 @@
     1: [
       () => { const [n, nn] = qv(5), Pp = rp(4), m = R.int(2, 3 * nn); if (m % nn === 0 && m / nn < 2) return null; const s = sgn(), d = s * m - dot(n, Pp), L = m / nn;
         return QN("Calcule la distance du point " + ptN("P", Pp) + " au plan " + M("\\pi : " + plT(n, d)) + " (fractions acceptées).", L, M("\\delta = \\frac{|" + fT(n[0]) + " \\cdot " + par(Pp[0]) + " + " + fT(n[1]) + " \\cdot " + par(Pp[1]) + " + " + fT(n[2]) + " \\cdot " + par(Pp[2]) + " + " + par(d) + "|}{\\sqrt{" + nn * nn + "}} = " + frT(m, nn)) + ".",
-          { ctx: "point-plan", fig: R3({ pts: { P: Pp }, plane: [n, d, "π"], lab: "plan π et point P" }), guide: [G("On remplace " + M("P") + " dans le membre de gauche : " + M("ax_P + by_P + cz_P + d") + " = ?", s * m, M(s * m) + "."), G("Norme du vecteur normal ?", nn, M("\\sqrt{" + nn * nn + "} = " + nn) + "."), G("Distance ?", L, M(fT(L)) + ".")],
+          { ctx: "point-plan", guide: [G("On remplace " + M("P") + " dans le membre de gauche : " + M("ax_P + by_P + cz_P + d") + " = ?", s * m, M(s * m) + "."), G("Norme du vecteur normal ?", nn, M("\\sqrt{" + nn * nn + "} = " + nn) + "."), G("Distance ?", L, M(fT(L)) + ".")],
             traps: [TR(m, "Divise par la norme du vecteur normal."), TR(m / (nn * nn), "On divise par ‖n‖, pas par ‖n‖²."), TR(-L, "Une distance est positive : valeur absolue.")] }); },
       () => { const [n, nn] = qv(5), d1 = nz(-9, 9), m = R.int(2, 2 * nn), d2 = d1 + m * sgn(), L = m / nn; if (m % nn === 0 && L < 2) return null;
         return QN("Calcule la distance entre les plans parallèles " + M("\\pi_1 : " + plT(n, d1)) + " et " + M("\\pi_2 : " + plT(n, d2)) + " (fractions acceptées).", L, "Même vecteur normal " + M(v3(n)) + " de norme " + M(nn) + " : " + M("\\delta = \\frac{|" + fT(d1) + " - " + par(d2) + "|}{" + nn + "} = " + fT(L)) + ".",
@@ -470,27 +408,27 @@
             traps: [TR(Math.abs(d1 + d2) / nn, "On soustrait d₁ − d₂ (même vecteur normal)."), TR(m, "Divise par la norme du vecteur normal.")] }); },
       () => { const { u, w, n } = orth(), k1 = n > 3 ? 1 : pk([1, 2]), k2 = n > 3 ? 1 : pk([1, 2]), A = rp(3), B = add(A, mul(k1, u)), C = add(A, mul(k2, w)), S = (k1 * k2 * n * n) / 2;
         return QN("Le triangle de sommets " + ptN("A", A) + ", " + ptN("B", B) + " et " + ptN("C", C) + " est rectangle en " + M("A") + " (vérifie-le : " + M(vec("AB") + " \\cdot " + vec("AC") + " = 0") + "). Calcule son aire.", S, M("AB = \\sqrt{" + k1 * k1 * n * n + "} = " + k1 * n) + ", " + M("AC = " + k2 * n) + " ; aire " + M("\\frac{" + k1 * n + " \\cdot " + k2 * n + "}{2} = " + fT(S)) + ".",
-          { ctx: "aire-rectangle", fig: R3({ pts: { A, B, C }, tri: [["A", "B", "C"]], lab: "triangle ABC rectangle en A" }), guide: [G(M(vec("AB") + " \\cdot " + vec("AC")) + " ?", 0, M("0") + " : rectangle en A."), G(M("AB") + " ?", k1 * n, M(k1 * n) + "."), G(M("AC") + " ?", k2 * n, M(k2 * n) + "."), G("Aire ?", S, M(fT(S)) + ".")],
+          { ctx: "aire-rectangle", guide: [G(M(vec("AB") + " \\cdot " + vec("AC")) + " ?", 0, M("0") + " : rectangle en A."), G(M("AB") + " ?", k1 * n, M(k1 * n) + "."), G(M("AC") + " ?", k2 * n, M(k2 * n) + "."), G("Aire ?", S, M(fT(S)) + ".")],
             traps: [TR(2 * S, "Aire d'un triangle rectangle : produit des côtés de l'angle droit ÷ 2."), TR((k1 + k2) * n, "L'aire est un produit (÷ 2), pas une somme.")] }); },
     ],
     2: [
       () => { const { u, w, n } = orth(2), k = pk([1, 2]), A = rp(3), t0 = pk([1, -1, 2, -2]), H = add(A, mul(t0, u)), Pp = add(H, mul(k, w)), AP = sub(Pp, A);
         return QN("Calcule la distance du point " + ptN("P", Pp) + " à la droite " + M("d") + " : " + eqD(A, u) + ".", k * n, "Pied de la perpendiculaire : " + M("H = A + t\\,\\vec{u}") + " avec " + M("t = \\frac{" + vec("AP") + " \\cdot \\vec{u}}{\\|\\vec{u}\\|^2} = " + t0) + ", " + M("H") + pt(H) + " ; " + M("PH = \\sqrt{" + k * k * n * n + "} = " + k * n) + ".",
-          { ctx: "point-droite", fig: R3({ pts: { P: Pp }, line: [[A, u, "d"]], lab: "droite d et point P" }), guide: [GP(M(vec("AP")) + " ?", AP, M(v3(AP)) + "."), G(M("t = \\frac{" + vec("AP") + " \\cdot \\vec{u}}{\\|\\vec{u}\\|^2}") + " ?", t0, M(t0) + "."), GP("Pied " + M("H") + " ?", H, pt(H) + "."), G("Distance " + M("PH") + " ?", k * n, M(k * n) + ".")],
+          { ctx: "point-droite", guide: [GP(M(vec("AP")) + " ?", AP, M(v3(AP)) + "."), G(M("t = \\frac{" + vec("AP") + " \\cdot \\vec{u}}{\\|\\vec{u}\\|^2}") + " ?", t0, M(t0) + "."), GP("Pied " + M("H") + " ?", H, pt(H) + "."), G("Distance " + M("PH") + " ?", k * n, M(k * n) + ".")],
             traps: [TR(nrm(AP), "C'est la distance AP ; la distance à la droite se mesure perpendiculairement (pied H)."), TR(k * k * n * n, "N'oublie pas la racine carrée.")] }); },
       () => { const A = rp(3), u = rv(3), v = rv(3); if (isZ(cross(u, v)) || !dot(u, v)) return null; const S = 0.5 * Math.sqrt(nn2(u) * nn2(v) - dot(u, v) ** 2), B = add(A, u), C = add(A, v);
         return QR("Calcule l'aire du triangle de sommets " + ptN("A", A) + ", " + ptN("B", B) + " et " + ptN("C", C) + " (arrondie au centième). Utilise " + M("\\mathcal{A} = \\frac{1}{2}\\sqrt{AB^2 \\cdot AC^2 - (" + vec("AB") + " \\cdot " + vec("AC") + ")^2}") + ".", S, 0.01, M("AB^2 = " + nn2(u)) + ", " + M("AC^2 = " + nn2(v)) + ", " + M(vec("AB") + " \\cdot " + vec("AC") + " = " + dot(u, v)) + " ; " + M("\\mathcal{A} = \\frac{1}{2}\\sqrt{" + nn2(u) * nn2(v) + " - " + dot(u, v) ** 2 + "} \\approx " + D(S, 0.01)) + ".",
-          { ctx: "aire-formule", fig: R3({ pts: { A, B, C }, tri: [["A", "B", "C"]], lab: "triangle ABC dans un repère de l'espace" }), guide: [G(M("AB^2") + " ?", nn2(u), M(nn2(u)) + "."), G(M("AC^2") + " ?", nn2(v), M(nn2(v)) + "."), G(M(vec("AB") + " \\cdot " + vec("AC")) + " ?", dot(u, v), M(dot(u, v)) + "."), G("Aire (au centième) ?", S, M(D(S, 0.01)) + ".", 0.01)],
+          { ctx: "aire-formule", guide: [G(M("AB^2") + " ?", nn2(u), M(nn2(u)) + "."), G(M("AC^2") + " ?", nn2(v), M(nn2(v)) + "."), G(M(vec("AB") + " \\cdot " + vec("AC")) + " ?", dot(u, v), M(dot(u, v)) + "."), G("Aire (au centième) ?", S, M(D(S, 0.01)) + ".", 0.01)],
             traps: [TR(0.5 * nrm(u) * nrm(v), "½·AB·AC n'est l'aire que si le triangle est rectangle en A."), TR(2 * S, "N'oublie pas le facteur ½."), TR(0.5 * Math.sqrt(nn2(u) * nn2(v) + dot(u, v) ** 2), "On soustrait le carré du produit scalaire.")] }); },
       () => { const [n, nn] = qv(5), r = rv(2), u = red(cross(n, r)); if (isZ(u) || u.some((x) => Math.abs(x) > 9)) return null; const A = rp(3), m = R.int(2, 3 * nn); if (m % nn === 0 && m / nn < 2) return null; const s = sgn(), d = s * m - dot(n, A), L = m / nn;
         return QN("La droite " + M("d") + " : " + eqD(A, u) + " est parallèle au plan " + M("\\pi : " + plT(n, d)) + ". Calcule la distance entre " + M("d") + " et " + M("\\pi") + " (fractions acceptées).", L, M("\\vec{n} \\cdot \\vec{u} = 0") + " : tous les points de " + M("d") + " sont à la même distance de " + M("\\pi") + ". Avec " + ptN("A", A) + " : " + M("\\delta = " + frT(m, nn)) + ".",
-          { ctx: "droite-plan", fig: R3({ line: [[A, u, "d"]], plane: [n, d, "π"], lab: "droite d parallèle au plan π" }), guide: [G(M("\\vec{n} \\cdot \\vec{u}") + " ?", 0, M("0") + " : la droite est parallèle au plan."), G("On remplace " + M("A") + " (point de " + M("d") + ") dans le membre de gauche de " + M("\\pi") + " : valeur ?", s * m, M(s * m) + "."), G("Distance ?", L, M(fT(L)) + ".")],
+          { ctx: "droite-plan", guide: [G(M("\\vec{n} \\cdot \\vec{u}") + " ?", 0, M("0") + " : la droite est parallèle au plan."), G("On remplace " + M("A") + " (point de " + M("d") + ") dans le membre de gauche de " + M("\\pi") + " : valeur ?", s * m, M(s * m) + "."), G("Distance ?", L, M(fT(L)) + ".")],
             traps: [TR(m, "Divise par la norme du vecteur normal (" + nn + ")."), TR(Math.abs(dot(n, A)) / nn, "Remplace les coordonnées de A dans tout le membre de gauche, d compris.")] }); },
     ],
     3: [
       () => { const [n, nn] = qv(5), T = rp(3), m = R.int(2, 3 * nn), s = sgn(), d = s * m - dot(n, T), S = 3 * R.int(2, 9), h = m / nn, V = (S * h) / 3;
         return QN("La base d'une pyramide est un triangle du plan " + M("\\pi : " + plT(n, d)) + ", d'aire " + M(S) + ". Son sommet est " + ptN("T", T) + ". Calcule le volume de la pyramide (fractions acceptées).", V, "Hauteur = distance de " + M("T") + " à " + M("\\pi") + " : " + M("h = " + frT(m, nn)) + " ; " + M("V = \\frac{1}{3} \\cdot " + S + " \\cdot " + fT(h) + " = " + fT(V)) + ".",
-          { ctx: "pyramide", fig: R3({ pts: { T }, plane: [n, d, "π"], lab: "plan π et sommet T" }), guide: [G("Hauteur " + M("h") + " (distance de " + M("T") + " au plan) ?", h, M(fT(h)) + "."), G("Volume ?", V, M(fT(V)) + ".")],
+          { ctx: "pyramide", guide: [G("Hauteur " + M("h") + " (distance de " + M("T") + " au plan) ?", h, M(fT(h)) + "."), G("Volume ?", V, M(fT(V)) + ".")],
             traps: [TR(S * h, "Volume d'une pyramide : base × hauteur ÷ 3."), TR((S * h) / 2, "Pyramide : on divise par 3."), TR((S * m) / 3, "La hauteur est m ÷ ‖n‖ = " + m + " ÷ " + nn + ".")] }); },
       () => { const [q0, nn] = qv(4); const iz = q0.findIndex((x) => Math.abs(x) <= 2); if (iz < 0) return null; const n = q0.slice(); [n[iz], n[2]] = [n[2], n[iz]]; const Dd = R.int(1, 3), m1 = R.int(-4, 4), m2 = r6(m1 - (2 * Dd * nn) / n[2]); if (!Number.isInteger(m2)) return null; const K = Dd * nn - n[2] * m1, p0 = R.int(-3, 3), p1 = R.int(-3, 3), d = K - n[0] * p0 - n[1] * p1;
         return QSet("Pour quelles valeurs de " + M("m") + " le point " + M("P(" + fT(p0) + " \\,;\\, " + fT(p1) + " \\,;\\, m)") + " est-il à la distance " + M(Dd) + " du plan " + M("\\pi : " + plT(n, d)) + " ? Sépare les valeurs par « ; ».", [m1, m2], M("\\frac{|" + lt([n[2], K], ["m", ""]) + "|}{" + nn + "} = " + Dd) + ", donc " + M(lt([n[2], K], ["m", ""]) + " = \\pm " + Dd * nn) + " : " + M("m = " + m1) + " ou " + M("m = " + m2) + ".",
@@ -516,13 +454,13 @@
             traps: [TP(mul(-1, C), "(x − a)² : le centre a pour abscisse a ; « x + 2 » donne a = −2.")] }); },
       () => { const C = rp(4), [p, d] = qv(), A = add(C, p);
         return QN("Calcule le rayon de la sphère de centre " + ptN("C", C) + " qui passe par " + ptN("A", A) + ".", d, M("r = CA = \\sqrt{" + p.map((x) => par(x) + "^2").join(" + ") + "} = \\sqrt{" + d * d + "} = " + d) + ".",
-          { ctx: "rayon-point", fig: R3({ pts: { C, A }, seg: [["C", "A"]], lab: "centre C et point A de la sphère" }), guide: [GP(M(vec("CA")) + " ?", p, M(v3(p)) + "."), G(M("CA^2") + " ?", d * d, M(d * d) + "."), G("Rayon ?", d, M(d) + ".")],
+          { ctx: "rayon-point", guide: [GP(M(vec("CA")) + " ?", p, M(v3(p)) + "."), G(M("CA^2") + " ?", d * d, M(d * d) + "."), G("Rayon ?", d, M(d) + ".")],
             traps: [TR(d * d, "C'est r² : prends la racine."), TR(2 * d, "C'est le diamètre ; le rayon est CA."), TR(Math.abs(p[0]) + Math.abs(p[1]) + Math.abs(p[2]), "Distance : √(Δx² + Δy² + Δz²).")] }); },
     ],
     2: [
       () => { const A = rp(5), h = rv(3), B = add(A, mul(2, h)), Mi = add(A, h), d = -dot(h, Mi); if (Math.abs(d) < 2) return null;
         return QN("Le plan médiateur de " + M("[AB]") + ", avec " + ptN("A", A) + " et " + ptN("B", B) + ", a une équation de la forme " + M(lt(h, ["x", "y", "z"]) + " + d = 0") + ". Que vaut " + M("d") + " ?", d, "Plan médiateur : perpendiculaire à " + M("[AB]") + " (vecteur normal " + M(vec("AB") + " = " + v3(mul(2, h))) + ", colinéaire à " + M(v3(h)) + ") et passant par le milieu " + M("M") + pt(Mi) + " : " + M("d = " + d) + ".",
-          { ctx: "plan-mediateur", fig: R3({ pts: { A, B }, drop: ["A", "B"], seg: [["A", "B"]], lab: "segment [AB] dans un repère de l'espace" }), guide: [GP("Milieu " + M("M") + " de " + M("[AB]") + " ?", Mi, pt(Mi) + "."), G(M("d = -(ax_M + by_M + cz_M)") + " ?", d, M(d) + ".")],
+          { ctx: "plan-mediateur", guide: [GP("Milieu " + M("M") + " de " + M("[AB]") + " ?", Mi, pt(Mi) + "."), G(M("d = -(ax_M + by_M + cz_M)") + " ?", d, M(d) + ".")],
             traps: [TR(-dot(h, A), "Le plan médiateur passe par le milieu de [AB], pas par A."), TR(dot(h, Mi), "\\(d = −(a·x_M + b·y_M + c·z_M)\\) : attention au signe."), TR(-dot(h, B), "Il passe par le milieu M, pas par B.")] }); },
       () => { const C = rv(4), r = R.int(2, 7), K = nn2(C) - r * r; if (!K) return null;
         return QN("La sphère " + M("x^2 + y^2 + z^2 " + (lt([-2 * C[0], -2 * C[1], -2 * C[2], K], XYZ).replace(/^-/, "- ").replace(/^(?=\d)/, "+ ")) + " = 0") + " a quel rayon ?", r, "On complète les carrés : " + M(sphT(C, r * r)) + ". Centre " + pt(C) + ", rayon " + M("\\sqrt{" + r * r + "} = " + r) + ".",
@@ -530,7 +468,7 @@
             traps: [TR(r * r, "C'est r² : prends la racine carrée."), TR(K > 0 ? NaN : Math.sqrt(-K), "Le terme constant ne donne pas r² directement : complète d'abord les carrés.")] }); },
       () => { const C = rp(4), [p] = qv(), T = add(C, p), d = -dot(p, T);
         return QP("Le point " + ptN("T", T) + " est sur la sphère de centre " + ptN("C", C) + ". Le plan tangent à la sphère en " + M("T") + " a une équation de la forme " + M(lt([p[0]], ["x"]) + " + by + cz + d = 0") + ". Réponds « b ; c ; d ».", [p[1], p[2], d], "Le plan tangent en " + M("T") + " est perpendiculaire au rayon : vecteur normal " + M(vec("CT") + " = " + v3(p)) + ". Il passe par " + M("T") + " : " + M("d = " + d) + ". " + M(plT(p, d)) + ".",
-          { ctx: "plan-tangent", fig: R3({ pts: { C, T }, seg: [["C", "T"]], sphere: [C, Math.sqrt(nn2(p))], lab: "sphère de centre C et point T" }), guide: [GP(M(vec("CT")) + " ?", p, M(v3(p)) + "."), G(M("d = -(ax_T + by_T + cz_T)") + " ?", d, M(d) + "."), GP("Réponse « b ; c ; d » ?", [p[1], p[2], d], M(p[1] + " \\,;\\, " + p[2] + " \\,;\\, " + d) + ".")],
+          { ctx: "plan-tangent", guide: [GP(M(vec("CT")) + " ?", p, M(v3(p)) + "."), G(M("d = -(ax_T + by_T + cz_T)") + " ?", d, M(d) + "."), GP("Réponse « b ; c ; d » ?", [p[1], p[2], d], M(p[1] + " \\,;\\, " + p[2] + " \\,;\\, " + d) + ".")],
             traps: [TP([p[1], p[2], -dot(p, C)], "Le plan tangent passe par T, pas par le centre C."), TP([p[1], p[2], -d], "\\(d = −(a·x_T + b·y_T + c·z_T)\\) : attention au signe.")] }); },
     ],
     3: [
