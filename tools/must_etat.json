@@ -33,7 +33,7 @@
   "13. Français et notation suisse impeccables": "lecteurs critiques (1 chapitre/jour) ; virgule, ' milliers, ÷, unités, réponse juste jamais refusée pour son écriture",
   "14. Vrais appareils": "à faire : Safari iPhone, vieil Android, tablette ; premier chargement en 4G (≈ 1,3 Mo en 11e)",
   "15. Mentions légales complètes": "à faire : 13 champs [À COMPLÉTER] (tools/confidentialite.md), à refaire avec Infomaniak",
-  "16. Correctif rapide": "à faire : gel du code le 02.01 + procédure écrite (corriger un corrigé faux dans la journée, revenir à la version précédente)",
+  "16. Correctif rapide": "procédure écrite (11.12) : tools/correctif_rapide.md (repérer, corriger le jour même, codes figés --gel-ok, publier, revenir en arrière) ; étiquette locale pub-… à chaque publication (tools/publier.sh). RESTE : gel du code le 02.01 et un essai à blanc à la répétition générale",
   "17. Méthodes et vocabulaire de l'enseignant (11C05)": "à faire : leçons, pas à pas, corrigés alignés sur la théorie distribuée et les évaluations de 11e (passage complet 11C05)",
   "18. Trois premières séances encourageantes": "fait (décisions de l'enseignant du 11.12, src/engine.js) : positionnement = 2 premières questions N1 puis N2, la plus courte de 5 tirages ; Mathélo provisoire (< 20 réponses) → niveau 2 au plus, pas de N4 (sauf « Plus de défi ») ; pas de « défi du jour » la 1re semaine ni sous le plancher. Simulé : placement 1,1,2,2,2, aucun N3 au début, élève faible jamais en défi",
   "19. Chemin de rattrapage juste": "prérequis 11C05 complétés le 11.12 (PREREQ : litelab, parenth, factor, idrem, demoalg → traduction, distributivité, monômes, arithmétique) ; questions de rappel réelles à revoir au passage complet 11C05",
