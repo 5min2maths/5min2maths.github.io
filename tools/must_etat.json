@@ -35,7 +35,7 @@
   "15. Mentions légales complètes": "à faire : 13 champs [À COMPLÉTER] (tools/confidentialite.md), à refaire avec Infomaniak",
   "16. Correctif rapide": "à faire : gel du code le 02.01 + procédure écrite (corriger un corrigé faux dans la journée, revenir à la version précédente)",
   "17. Méthodes et vocabulaire de l'enseignant (11C05)": "à faire : leçons, pas à pas, corrigés alignés sur la théorie distribuée et les évaluations de 11e (passage complet 11C05)",
-  "18. Trois premières séances encourageantes": "à faire : test (élèves simulés faible / moyen / fort, 11e en janvier, 11C05) ; pas de N3 en premier ; moteur non touché sans l'enseignant",
+  "18. Trois premières séances encourageantes": "mesuré le 11.12 (tests/_trace.html, 11e au 11.01, faible / moyen / fort, chapitre 11C05) : chapitre bien servi (N1 📚) ; MAIS (a) positionnement = 5 questions hors 11C05, surtout N2, dont repere3d N2 (problème 3D long) ; (b) jour 1 « rev » : N3 en premier (faible : prio N3 ; moyen : 4 N3 de suite) ; (c) jour 2–3 : séance « défi du jour » seule (d4) même pour l'élève faible → décisions moteur de l'enseignant",
   "19. Chemin de rattrapage juste": "à vérifier : prérequis déclarés de 11C05 → notions de 10e, questions de rappel réelles",
   "20. Codes de question figés au 11.01": "en place côté suisse (11.12) : après le 11.01, tools/suisse_ref.py refuse toute régénération qui change des tirages sans --gel-ok \"raison\" (journal tools/codes_gel.log) ; enrichir = ajouter des formes, jamais déplacer. France : pas d'empreinte des tirages (seulement le catalogue) → à créer (france_ref, sur le modèle suisse) avant le 2.01",
   "21. Données de janvier complètes": "à vérifier après Infomaniak : chaque question envoie niveau, temps, issue (calibrage de janvier)",
