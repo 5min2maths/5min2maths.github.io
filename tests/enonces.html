@@ -5,12 +5,12 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange (12.12).
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1 (12.12).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
 <script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/referentiel.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_couv.js"></script><script src="../src/fr_fin.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/app.js"></script><script src="../src/presente.js"></script>
-<script src="lot.js"></script>
+<script src="figcheck.js"></script><script src="lot.js"></script>
 <script>
 /* ======== revue_26_11 (ancienne page tests/revue_26_11.html) ======== */
 Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
@@ -498,6 +498,38 @@ try {
     for (const [k, a] of Object.entries(pos)) { const n = +k.split("/")[1]; if (a.length < 150) continue; for (let p = 1; p <= n; p++) { const f = a.filter((x) => x === p).length / a.length; ok(Math.abs(f - 1 / n) < 0.07, g + "e niveau " + k + " : solution en position " + p + " dans " + Math.round(100 * f) + " % des tirages (" + a.length + ")"); } info.push(g + "e " + k + " : " + [1, 2, 3, 4].slice(0, n).map((p) => Math.round(100 * a.filter((x) => x === p).length / a.length) + " %").join(" / ")); }
     for (const [k, c] of Object.entries(cnt)) { const tot = Object.values(c).reduce((a, b) => a + b, 0); if (tot < 80) continue; const mx = Math.max(...Object.values(c)); ok(mx / tot < 0.7, g + "e " + k + " : la même réponse dans " + Math.round(100 * mx / tot) + " % des tirages " + JSON.stringify(c)); info.push(g + "e " + k + " " + JSON.stringify(c)); }
   }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== figs_n1 (12.12, /contenu) ========
+   Formes de niveau 1 qui n'avaient pas de figure (commentaire aire3-1-lwk « une figure serait bienvenue » ; mission figures
+   N1 : volcomp, pythrec, pythfig diag-face, triaire aire-isocele et parallélogramme). Chaque tirage de ces formes a une
+   figure ; aucune étiquette n'est la réponse ; contrôle automatique des figures (tests/figcheck.js : hors cadre,
+   superpositions, étiquette coupée par un trait). Les triangles de pythrec sont « à main levée » : aucun angle proche de 90°. */
+Lot.section("figs_n1", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const CAS = [["CH", 10, "aire3", ["maison", "pelouse-bassin", "lettre-t"]], ["CH", 9, "aire3", ["maison", "lettre-t"]], ["CH", 10, "pythfig", ["diag-face"]],
+    ["CH", 11, "volcomp", ["deux-cubes", "cone-tiers", "pave-coin", "pave-cube"]], ["CH", 11, "pythrec", ["angle-droit", "somme", "direct", "quel-theoreme"]], ["CH", 13, "triaire", ["parallelogramme", "aire-isocele"]]];
+  for (const [sys, g, id, ctxs] of CAS) {
+    const P = { system: sys, grade: g, track: "college" }, seen = {}; ctxs.forEach((c) => (seen[c] = 0));
+    for (let s = 1; s <= 160; s++) { let q; try { q = Engine.build(id, 1, s, P); } catch (e) { fails.push(id + " s" + s + " EXC " + e.message); continue; }
+      if (!q || !ctxs.includes(q.ctx)) continue; seen[q.ctx]++;
+      ok(!!q.fig, sys + g + " " + q.code + " (" + q.ctx + ") sans figure");
+      if (!q.fig) continue;
+      const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].replace(/\s*(cm³|cm²|cm|m²|m)$/, "").replace(",", ".").trim());
+      if (typeof q.value === "number" && !q.choix) ok(!labs.some((l) => l !== "" && Math.abs(+l - q.value) < 1e-9), q.code + " (" + q.ctx + ") : la réponse " + q.value + " est écrite sur la figure");
+      if (s <= 40) for (const d of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + d.type + " : " + d.detail);
+    }
+    for (const c of ctxs) ok(seen[c] > 0, sys + g + " " + id + " : forme " + c + " jamais tirée au niveau 1");
+    info.push(sys + g + " " + id + " : " + ctxs.map((c) => c + " " + seen[c]).join(", "));
+  }
+  /* triangles « à main levée » : aucun angle droit apparent */
+  const P11 = { system: "CH", grade: 11, track: "college" };
+  for (let s = 1; s <= 60; s++) { const q = Engine.build("pythrec", 1, s, P11); if (!q || !/main levée/.test(q.fig || "")) continue;
+    const pts = (/<polygon points="([^"]+)"/.exec(q.fig) || [])[1].split(" ").map((p) => p.split(",").map(Number));
+    for (let i = 0; i < 3; i++) { const V = pts[i], A = pts[(i + 1) % 3], B = pts[(i + 2) % 3], u = [A[0] - V[0], A[1] - V[1]], w = [B[0] - V[0], B[1] - V[1]];
+      const ang = (Math.acos((u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w)) * 180) / Math.PI; ok(Math.abs(ang - 90) > 15, q.code + " : angle de " + ang.toFixed(0) + "° sur un triangle à main levée"); } }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });

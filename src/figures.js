@@ -158,11 +158,16 @@ const FIG = (() => {
     if (va && vb && vc) {
       const k = 0.5 * Math.SQRT1_2, u = Math.min(190 / (va + vb * k), 110 / (vc + vb * k)), mn = 22, cl = (v) => { if (v < mn) { forced = forced || v < mn * 0.7; return mn; } return v; };
       w = cl(va * u); h = cl(vc * u); const d = cl(vb * u * 0.5 * 1.414) / 1.414; dx = d; dy = -d;
+    } else if (o && o.face && va && vc) {
+      /* 12.12 (pythfig diag-face, 10e, sans figure) : seule la face avant est cotée (largeur la, hauteur lc) ; elle est à
+         l'échelle, la profondeur reste libre. Sa diagonale est tracée en pointillé avec « ? » (jamais sa longueur). */
+      const u = Math.min(170 / va, 110 / vc), mn = 26; w = Math.max(mn, va * u); h = Math.max(mn, vc * u); forced = va * u < mn * 0.7 || vc * u < mn * 0.7; dx = 34; dy = -26;
     }
     const x = 60, y = 14 - dy;
     let b = '<rect x="' + x + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" class="f-shape"/>';
     b += P([[x, y], [x + dx, y + dy], [x + w + dx, y + dy], [x + w, y]].map((p) => p.map(f1)), "f-shape2") + P([[x + w, y], [x + w + dx, y + dy], [x + w + dx, y + h + dy], [x + w, y + h]].map((p) => p.map(f1)), "f-shape2");
     b += t(f1(x + w / 2), f1(y + h + 18), la) + t(f1(x + w + dx / 2 + 10), f1(y + h + dy / 2 + 6), lb, "f-txt", "start") + t(x - 8, f1(y + h / 2 + 4), lc, "f-txt", "end");
+    if (o && o.face) b += L(x, f1(y + h), f1(x + w), f1(y), "f-accent", 'stroke-dasharray="5 4" stroke-width="2"') + t(f1(x + w / 2 - 6), f1(y + h / 2 - 4), "?", "f-accent f-txt", "end", 16);
     if (o && (o.A || o.G)) {
       b += L(x, f1(y + h), f1(x + w + dx), f1(y + dy), "f-accent", 'stroke-dasharray="5 4"');
       if (o.A) b += t(x - 4, f1(y + h + 15), o.A, "f-txt", "end", 13);
@@ -584,6 +589,53 @@ const FIG = (() => {
     g += t(f1(cx + R + 6), f1(by + 4), lr, "f-accent f-txt", "start", 12);
     return svg(300, Math.round(by + H + 14), g, "cornet : cône et demi-boule");
   }
+  /* 12.12 (/contenu, volcomp N1 sans figure : deux cubes empilés, pavé surmonté d'un cube, pavé dont on découpe un coin,
+     cylindre surmonté d'un cône) : solides composés en perspective cavalière (fuyantes à 45°, réduction 0,35), à l'échelle
+     des longueurs de l'énoncé, seulement leurs cotes (jamais un volume calculé).
+     kind = "cubes" (o.a, o.b : arêtes, le plus petit dessus), "pavecube" (o.L, o.l, o.h, o.c : cube posé dans le coin avant
+     gauche), "coin" (o.L, o.l, o.h, o.c : cube enlevé au coin avant droit du haut), "cylcone" (o.v : volume du cylindre,
+     cône de même base et de même hauteur). o.u : unité affichée. */
+  function solComp(kind, o) {
+    const U = " " + (o.u || "cm"), kk = 0.35;
+    if (kind === "cylcone") {
+      const cx = 130, R = 62, ry = 14, yb = 178, yt = 108, ya = 38, D = 'stroke-dasharray="5 4"';
+      let g = '<path d="M' + (cx - R) + "," + yt + " L" + (cx - R) + "," + yb + " A" + R + "," + ry + " 0 0 0 " + (cx + R) + "," + yb + " L" + (cx + R) + "," + yt + ' Z" class="f-shape"/>';
+      g += '<path d="M' + (cx - R) + "," + yb + " A" + R + "," + ry + " 0 0 1 " + (cx + R) + "," + yb + '" class="f-line" fill="none" ' + D + "/>";
+      g += P([[cx - R, yt], [cx, ya], [cx + R, yt]], "f-shape2") + '<path d="M' + (cx - R) + "," + yt + " A" + R + "," + ry + " 0 0 0 " + (cx + R) + "," + yt + '" class="f-shape2"/>';
+      g += '<path d="M' + (cx - R) + "," + yt + " A" + R + "," + ry + " 0 0 1 " + (cx + R) + "," + yt + '" class="f-line" fill="none" ' + D + "/>";
+      const xh = cx + R + 16, bar = (y0, y1, lab) => L(xh, y0, xh, y1) + L(xh - 4, y0, xh + 4, y0) + L(xh - 4, y1, xh + 4, y1) + t(xh + 7, f1((y0 + y1) / 2 + 5), lab, "f-txt", "start", 13);
+      g += bar(yt, yb, "h") + bar(ya, yt, "h") + t(cx, f1((yt + yb) / 2 + 12), o.v + " cm³", "f-txt", "middle", 13) + t(cx, f1((yt + yb) / 2 - 8), "cylindre", "f-txt", "middle", 11) + t(cx, yt - 30, "cône", "f-txt", "middle", 11);
+      return svg(300, 196, g, "cylindre surmonté d'un cône de même base et de même hauteur");
+    }
+    const boxes = kind === "cubes" ? (() => { const B = Math.max(o.a, o.b), s = Math.min(o.a, o.b); return [[0, 0, 0, B, B, B], [0, 0, B, s, s, s]]; })()
+      : kind === "pavecube" ? [[0, 0, 0, o.L, o.l, o.h], [0, 0, o.h, o.c, o.c, o.c]] : [[0, 0, 0, o.L, o.l, o.h]];
+    const xs = [], ys = [];
+    for (const [x, y, z, w, d, h] of boxes) { xs.push(x, x + w + d * kk); ys.push(z, z + h + d * kk); }
+    const wx = Math.max(...xs), hz = Math.max(...ys), u = Math.min(170 / wx, 140 / hz), x0 = 70, y0 = 24 + hz * u;
+    const Pr = (X, Y, Z) => [+(x0 + X * u + Y * u * kk).toFixed(1), +(y0 - Z * u - Y * u * kk).toFixed(1)];
+    const F = (pts, cls) => P(pts.map((q) => Pr(...q)), cls);
+    let g = "";
+    if (kind === "coin") {
+      const { L: a, l: b, h: c, c: e } = o;
+      g += F([[0, 0, c], [a - e, 0, c], [a - e, e, c], [a, e, c], [a, b, c], [0, b, c]], "f-shape2");
+      g += F([[a, 0, 0], [a, b, 0], [a, b, c], [a, e, c], [a, e, c - e], [a, 0, c - e]], "f-shape2");
+      g += F([[0, 0, 0], [a, 0, 0], [a, 0, c - e], [a - e, 0, c - e], [a - e, 0, c], [0, 0, c]], "f-shape");
+      g += F([[a - e, 0, c - e], [a, 0, c - e], [a, e, c - e], [a - e, e, c - e]], "f-shape2") + F([[a - e, e, c - e], [a, e, c - e], [a, e, c], [a - e, e, c]], "f-shape") + F([[a - e, 0, c - e], [a - e, e, c - e], [a - e, e, c], [a - e, 0, c]], "f-shape2");
+      /* coin enlevé : arêtes du pavé d'origine en pointillé */
+      const D = 'stroke-dasharray="4 4"', q1 = Pr(a - e, 0, c), q2 = Pr(a, 0, c), q3 = Pr(a, 0, c - e), q4 = Pr(a, e, c);
+      g += L(...q1, ...q2, "f-line", D) + L(...q2, ...q3, "f-line", D) + L(...q2, ...q4, "f-line", D);
+      const m = Pr(a - e, 0, c - e / 2); /* cote de l'arête du cube enlevé : à gauche de son arête verticale, dans la face avant */
+      g += t(f1(m[0] - 6), f1(m[1] + 5), e + U, "f-txt", "end", 12);
+    } else for (const [x, y, z, w, d, h] of boxes) {
+      g += F([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], "f-shape2") + F([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], "f-shape2") + F([[x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]], "f-shape");
+    }
+    /* cotes : arêtes verticales avant gauche (hauteur de chaque bloc), largeur dessous, profondeur à droite */
+    const [bx, by, bz, bw, bd, bh] = boxes[0], lab = (v) => v + U;
+    const pL = Pr(bx, 0, bz + bh / 2); g += t(f1(pL[0] - 7), f1(pL[1] + 5), lab(kind === "cubes" ? bh : o.h), "f-txt", "end", 13);
+    if (kind !== "cubes") { const pb = Pr(bw / 2, 0, 0), pd = Pr(bw, bd / 2, 0); g += t(pb[0], f1(pb[1] + 17), lab(o.L), "f-txt", "middle", 13) + t(f1(pd[0] + 8), f1(pd[1] + 8), lab(o.l), "f-txt", "start", 13); }
+    if (boxes[1]) { const [, , z1, , , h1] = boxes[1], p2 = Pr(0, 0, z1 + h1 / 2); g += t(f1(p2[0] - 7), f1(p2[1] + 5), lab(h1), "f-txt", "end", 13); }
+    return svg(300, Math.round(y0 + 30), g, kind === "coin" ? "pavé dont on a enlevé un cube au coin" : kind === "cubes" ? "deux cubes empilés" : "pavé surmonté d'un cube");
+  }
   // Cube percé d'un trou cylindrique de part en part (perpendiculaire à la face avant) ; k = rayon / arête (pour l'échelle).
   function cubeHole(la, lr, k) {
     const x = 70, y = 50, s = 110, dx = 39, dy = -39, D = 'stroke-dasharray="5 4"', rr = Math.max(8, Math.min(0.42, k) * s), cx = x + s / 2, cy = y + s / 2;
@@ -663,5 +715,5 @@ const FIG = (() => {
       return svg(340, 160, '<polygon points="' + pts.map((q) => f1(q[0]) + "," + f1(q[1])).join(" ") + '" class="f-fill2"/>', "figure : " + kind); }
     return svg(340, 160, t(170, 140, kind, "f-txt", "middle", 150).replace("<text", '<text style="font-family:Arial,Helvetica,sans-serif;font-weight:700"'), "lettre " + kind);
   }
-  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt, fracArea, fracLine, nets, netNum, symFig };
+  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, solComp, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt, fracArea, fracLine, nets, netNum, symFig };
 })();
