@@ -1461,7 +1461,9 @@ box.innerHTML="";const L9pa=VISU.patates(box);
   const t=box.querySelector(".vz-out").textContent;ok(t.includes(vrai?": vraie":": fausse"),"patates "+p+"→"+q+" : verdict");
   const eP=box.querySelector("svg .vz-P"),eQ=box.querySelector("svg .vz-Q"),nbs=[...box.querySelectorAll("svg .vz-nb")];ok(nbs.length===24,"patates "+p+"→"+q+" : 24 nombres");
   for(const n of nbs){const k=+n.dataset.k,c=n.querySelector("circle"),x=+c.getAttribute("cx"),y=+c.getAttribute("cy");
-   ok(dans(eP,x,y)===P(k)&&dans(eQ,x,y)===Q(k),"patates "+p+"→"+q+" : "+k+" mal placé");}
+   ok(dans(eP,x,y)===P(k)&&dans(eQ,x,y)===Q(k),"patates "+p+"→"+q+" : "+k+" mal placé");
+   /* 12.12 (enseignant : « les éléments bien dans les patates ») : la pastille ENTIÈRE dans sa région (8 points du bord du cercle) */
+   if(P(k)||Q(k))for(let a=0;a<8;a++){const bx=x+10.5*Math.cos(a*Math.PI/4),by=y+10.5*Math.sin(a*Math.PI/4);ok(dans(eP,bx,by)===P(k)&&dans(eQ,bx,by)===Q(k),"patates "+p+"→"+q+" : "+k+" déborde de sa patate");}}
   ok(box.querySelectorAll("svg .vz-p").length===[...Array(24)].filter((_,i)=>P(i+1)&&!Q(i+1)).length,"patates "+p+"→"+q+" : contre-exemples");
   if(cf){ok(t.includes(vrai?"aucun n'est dans P":"est hors de Q mais dans P"),"patates "+p+"→"+q+" : contraposée");ok(nbs.filter((n)=>/opacity:.25/.test(n.getAttribute("style"))).length===[...Array(24)].filter((_,i)=>Q(i+1)).length,"patates : Q éteint");}
   if((p==="m6"&&q==="m3")||(p==="pair"&&q==="m5"))L5("patates "+p+"→"+q+(cf?" contraposée":""));}

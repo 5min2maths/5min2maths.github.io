@@ -7073,26 +7073,43 @@ VISU._h = (() => {
       for (let k = 1; k <= N; k++) R[P(k) ? (Q(k) ? "pq" : "p") : Q(k) ? "q" : "o"].push(k); return R; };
     ctl.regions = regions;
     // contraposée : les nombres de Q s'éteignent, on regarde ceux qui sont hors de Q
-    const grille = (L, x0, y0, cols, cls, col, fond) => L.map((k, i) => { const x = x0 + (i % cols) * 22, y = y0 + Math.floor(i / cols) * 21, on = st.sel === k, eteint = st.contra && PROP[st.q][1](k);
-      return `<g class="vz-nb ${cls}" data-k="${k}" style="cursor:pointer${eteint ? ";opacity:.25" : ""}"><circle cx="${x}" cy="${y}" r="${on ? 10.5 : 9.5}" style="fill:${fond};stroke:${on ? "var(--ink)" : col};stroke-width:${on ? 2.4 : 1.4}"/>${TC(x, y + 4, String(k), 10, "var(--ink)", 700)}</g>`; }).join("");
+    const pastille = (k, x, y, cls, col, fond) => { const on = st.sel === k, eteint = st.contra && PROP[st.q][1](k);
+      return `<g class="vz-nb ${cls}" data-k="${k}" style="cursor:pointer${eteint ? ";opacity:.25" : ""}"><circle cx="${x}" cy="${y}" r="${on ? 10.5 : 9.5}" style="fill:${fond};stroke:${on ? "var(--ink)" : col};stroke-width:${on ? 2.4 : 1.4}"/>${TC(x, y + 4, String(k), 10, "var(--ink)", 700)}</g>`; };
+    const grille = (L, x0, y0, cols, cls, col, fond) => L.map((k, i) => pastille(k, x0 + (i % cols) * 22, y0 + Math.floor(i / cols) * 21, cls, col, fond)).join("");
+    /* 12.12 (enseignant, planche du lot 9 : « attention que les éléments soient bien dans les patates ») : placement calculé.
+       Chaque pastille (rayon 10,5 au plus) est tout entière dans sa région : dans l'ellipse voulue à 12 près, hors de l'autre à 12 près,
+       loin des lettres P et Q ; points d'une grille de pas 22 × 21, les plus proches du cœur de la région. */
+    const dansE = (E, x, y, m) => ((x - E[0]) / (E[2] - m)) ** 2 + ((y - E[1]) / (E[3] - m)) ** 2 <= 1;
+    const horsE = (E, x, y, m) => ((x - E[0]) / (E[2] + m)) ** 2 + ((y - E[1]) / (E[3] + m)) ** 2 >= 1;
+    const placer = (L, ok, lettres, cls, col, fond) => {
+      if (!L.length) return "";
+      for (const [dx, dy] of [[22, 21], [21, 20], [20, 19]]) for (const [ox, oy] of [[0, 0], [dx / 2, 0], [0, dy / 2], [dx / 2, dy / 2]]) {
+        const C = [];
+        for (let y = 12 + oy; y <= 152; y += dy) for (let x = 12 + ox; x <= 308; x += dx)
+          if (ok(x, y) && lettres.every(([lx, ly]) => Math.hypot(x - lx, y - ly) > 19)) C.push([x, y]);
+        if (C.length < L.length) continue;
+        const mx = C.reduce((a, c) => a + c[0], 0) / C.length, my = C.reduce((a, c) => a + c[1], 0) / C.length;
+        const pris = C.sort((a, b) => Math.hypot(a[0] - mx, (a[1] - my) * 1.4) - Math.hypot(b[0] - mx, (b[1] - my) * 1.4)).slice(0, L.length)
+          .sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+        return L.map((k, i) => pastille(k, pris[i][0], pris[i][1], cls, col, fond)).join("");
+      }
+      return grille(L, 20, 20, 6, cls, col, fond); /* jamais atteint (test : 20 couples) */
+    };
     const draw = () => {
       const R = regions(), [tp] = PROP[st.p], [tq] = PROP[st.q], vrai = R.p.length === 0, cf = st.contra;
       let g = "";
       const ell = (cx, cy, rx, ry, col, cls) => `<ellipse class="${cls}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="fill:${col};fill-opacity:.12;stroke:${col};stroke-width:2"/>`;
       const fP = cf ? "#fff" : "#e8f0fd", fQ = cf ? "#fff" : "#fdf3dc";
-      if (vrai) { // P dans Q
-        g += ell(170, 78, 146, 72, OR, "vz-Q") + ell(96, 80, 58, 44, BLEU, "vz-P");
-        g += TC(274, 18, "Q", 14, ORF, 800) + TC(96, 30, "P", 14, BLEU, 800);
-        g += grille(R.pq, 74, 66, 3, "vz-pq", BLEU, fP) + grille(R.q, 172, 44, 6, "vz-q", OR, fQ);
-      } else if (R.q.length === 0) { // Q dans P (implication fausse, réciproque vraie)
-        g += ell(150, 78, 146, 72, BLEU, "vz-P") + ell(234, 80, 58, 44, OR, "vz-Q");
-        g += TC(46, 18, "P", 14, BLEU, 800) + TC(234, 30, "Q", 14, ORF, 800);
-        g += grille(R.pq, 212, 66, 3, "vz-pq", BLEU, fP) + grille(R.p, 26, 44, 6, "vz-p", ROUGE, "#fde8e7");
-      } else { // chevauchement
-        g += ell(104, 80, 98, 70, BLEU, "vz-P") + ell(216, 80, 98, 70, OR, "vz-Q");
-        g += TC(36, 18, "P", 14, BLEU, 800) + TC(284, 18, "Q", 14, ORF, 800);
-        g += grille(R.p, 30, 42, 4, "vz-p", ROUGE, "#fde8e7") + grille(R.pq, 138, 52, 2, "vz-pq", BLEU, fP) + grille(R.q, 214, 42, 4, "vz-q", OR, fQ);
-      }
+      const M = 12; let EP, EQ, lP, lQ;
+      if (vrai) { EQ = [170, 78, 146, 72]; EP = [96, 80, 58, 44]; lQ = [274, 18]; lP = [96, 30]; } // P dans Q
+      else if (R.q.length === 0) { EP = [150, 78, 146, 72]; EQ = [234, 80, 58, 44]; lP = [46, 18]; lQ = [234, 30]; } // Q dans P
+      else { EP = [104, 80, 98, 70]; EQ = [216, 80, 98, 70]; lP = [36, 18]; lQ = [284, 18]; } // chevauchement
+      g += vrai ? ell(...EQ, OR, "vz-Q") + ell(...EP, BLEU, "vz-P") : ell(...EP, BLEU, "vz-P") + ell(...EQ, OR, "vz-Q");
+      g += TC(lP[0], lP[1], "P", 14, BLEU, 800) + TC(lQ[0], lQ[1], "Q", 14, ORF, 800);
+      const lt = [[lP[0], lP[1] - 5], [lQ[0], lQ[1] - 5]];
+      g += placer(R.p, (x, y) => dansE(EP, x, y, M) && horsE(EQ, x, y, M), lt, "vz-p", ROUGE, "#fde8e7");
+      g += placer(R.pq, (x, y) => dansE(EP, x, y, M) && dansE(EQ, x, y, M), lt, "vz-pq", BLEU, fP);
+      g += placer(R.q, (x, y) => dansE(EQ, x, y, M) && horsE(EP, x, y, M), lt, "vz-q", OR, fQ);
       g += TC(8, 172, "ni P ni Q", 10, "var(--ink-soft)", 700, "start");
       g += grille(R.o, 18, 188, 14, "vz-o", "#8e9aa6", cf ? "#e7f6ea" : "var(--card, #fff)");
       svg.innerHTML = g;
