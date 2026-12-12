@@ -38,17 +38,18 @@ pour que la règle exécutable de la grille N1–N3 contrôle le niveau de chaqu
 
 ## Retouches de règle proposées (non appliquées ; effet mesuré sur les 121 divergences)
 
-- R1 nombres moins sympathiques → au moins N2 : 121 → 102 (23 résolues, 4 nouvelles : eq2fact direct-frac, eq2 facteur-frac,
+- R1 (**refusée 12.12** par l'enseignant) nombres moins sympathiques → au moins N2 : 121 → 102 (23 résolues, 4 nouvelles : eq2fact direct-frac, eq2 facteur-frac,
   repere3d centre-face, thales semblables — N1 à nombres non entiers, à regarder).
-- R5 géométrie avec données dans le texte → au moins N2 : 121 → 123 (11 résolues, 13 nouvelles : N1 de géométrie sans figure,
+- R5 (**refusée 12.12** par l'enseignant) géométrie avec données dans le texte → au moins N2 : 121 → 123 (11 résolues, 13 nouvelles : N1 de géométrie sans figure,
   vraies violations de la grille ou figures à ajouter : pythrec direct / somme / angle-droit / quel-theoreme, volcone pyr-base /
   boule-formule, airepyr face / tot-lat / patron-pyr-faces, volmanq base-donnee / isoler, repere3d volume, angles justif-relation).
-- R7 supprimer « ou données sur la figure » dans la condition N1 : 121 → 114 (7 résolues, 0 nouvelle).
-- R6 géométrie sans figure + deux étapes → N3 : 121 → 119 (2 résolues, 0 nouvelle).
-- R8 piège classique → au moins N2 : 121 → 117 (4 résolues, 0 nouvelle).
+- R7 (**acceptée 12.12**, appliquée) supprimer « ou données sur la figure » dans la condition N1 : 121 → 114 (7 résolues, 0 nouvelle).
+- R6 (**acceptée 12.12**, appliquée) géométrie sans figure + deux étapes → N3 : 121 → 119 (2 résolues, 0 nouvelle).
+- R8 (**acceptée 12.12**, appliquée) piège classique → au moins N2 : 121 → 117 (4 résolues, 0 nouvelle).
 - Ensemble R1 + R5 + R6 + R7 + R8 : 121 → 100 (38 résolues, 17 nouvelles).
 - R2 (algèbre, deux étapes + méthode à trouver → N3) rejetée : 10 résolues, 11 nouvelles. À la place, R9 : un attribut
-  « enchaînement non guidé » (deux techniques à enchaîner sans que la consigne les annonce), à lire forme par forme.
+  « enchaînement non guidé » (deux techniques à enchaîner sans que la consigne les annonce), à lire forme par forme (non tranchée 12.12).
+- Suite : tri des cas douteux, tools/archive/contenu_tri11_12-12.md (121 → 108 → 79).
 - Recommandation : appliquer R7, R6, R8 (aucune nouvelle divergence) ; R1 et R5 après avis de l'enseignant sur les N1 qu'elles
   font remonter.
 

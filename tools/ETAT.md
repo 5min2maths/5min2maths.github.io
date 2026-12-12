@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 12.12.2026 (/contenu, audit 11e).
+Dernière mise à jour : 12.12.2026 (/contenu, tri 11e).
 
 ## Cap
 
@@ -150,6 +150,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 soir (/contenu, tri 11e, agent/contenu, non fusionnée)** : R7, R6, R8 appliquées (regle() + grille ; R1, R5 refusées,
+  R9 non tranchée) : divergences 121 → 108 ; tri des 62 + 6 cas douteux : 23 formes déplacées (11e seule ; formule par opérations
+  à défaire, demoalg/denombr → N1, eq2/probeq2/simil/sysprob/volcone → N3…), 2 attributs relus → 82 ; sonde 10/30,
+  MUST 66/66 inchangés ; suisse_ref (11college) et DIFF_EXP à jour. À décider : planche controle/tri_11e_12-12 (9 cartes +
+  5 figures à ajouter). Suite complète verte (5cb1322). Rapport archive/contenu_tri11_12-12.md.
 - **12.12 soir (/contenu, attributs 11e, agent/contenu, non fusionnée)** : 691/691 formes de 11e lues (tools/diff_attr.json,
   2 tirages au moins) ; divergences avec la règle 301 → 124 (lecture) → 121 (4 déplacements nets : eq2disc parametre-b N3, racprop
   produit-cubique N1, simil composee-plus N2, sysprob fete N2 ; suisse_ref et DIFF_EXP à jour). Contrôle branché (diff_attr.py --controle,
@@ -199,5 +204,3 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 - **11.12 soir, PUBLIÉ** (4b46f18, étiquette pub-2026-12-11-1923, suite complète verte). Remarques de l'enseignant sur la planche
   10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
-- **11.12 soir (session principale)** : fusion de la grille N1–N3 10e + 2e Collège (08a4f87) ; plusdefi : élève « sous le
-  plafond » = niveau < 2,8 (2e à 2,97 sans marge), seuil +40 inchangé (d370e3d) ; ETAT réduit (journal archivé).
