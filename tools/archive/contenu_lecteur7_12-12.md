@@ -73,3 +73,8 @@ hypoténuse). Les ctx ne changent pas : difficulte_exp et suisse_ref non concern
   - `plusdefi` (9e) : sur master, un seul élève simulé sur 15 n'était pas au plancher ; la retouche de contenu 9e a déplacé
     sa trajectoire. Ajout de candidats (graines 10–12), critères et seuil +40 inchangés (9e retient irrégulier graine 10, +98).
     **Signal pour /entretien** : en 9e, 14 élèves moyens simulés sur 15 finissent au plancher après 5 semaines.
+- Suite complète (126 pages) : 2 échecs, corrigés depuis.
+  - `parcours` nickel10_ch9 : le recalcul lisait les équations séparées par « ; ». Il lit maintenant « une par ligne »
+    (`&nbsp;` retiré dans `txt`).
+  - `test.html` « diagnostic signe » : une question sans texte = contexte inconnu, donc les messages signe et puissance
+    restent affichés.
