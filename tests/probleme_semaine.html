@@ -129,7 +129,7 @@ setWeek(0);
   const L = Engine.digMore(state, 8), rows = [...app.querySelectorAll(".dig-row")], vis = rows.filter((r) => !r.closest("details"));
   ok(/✓ Problème de la semaine trouvé/.test(T()) && /Creuser encore/.test(T()), "8 : mine après : « trouvé » ou « Creuser encore » absent");
   ok(rows.length === L.length && vis.length === Math.min(4, L.length) && (L.length <= 4 || app.querySelector("details.dig-more")), "8 : liste : " + rows.length + " lignes, " + vis.length + " visibles (" + L.length + ")");
-  ok(rows.every((r) => /\d parties · ≈ \d+ min/.test(r.textContent) && r.querySelector(".dig-t").textContent.length > 10 && !/\\\(|\\[a-z]/.test(r.textContent)), "8 : ligne sans libellé, parties ou durée (ou TeX brut)");
+  ok(rows.every((r) => /\d parties/.test(r.textContent) && !/≈|\bmin\b/.test(r.querySelector(".dig-m").textContent) /* 12.12 : sans durée */ && r.querySelector(".dig-t").textContent.length > 10 && !/\\\(|\\[a-z]/.test(r.textContent)), "8 : ligne sans libellé ou parties, avec durée, ou TeX brut");
   ok(rows.some((r) => /semaine du \d\d\.\d\d/.test(r.textContent)), "8 : « semaine du … » absent");
   ok(rows.every((r) => r.getBoundingClientRect().height >= 44 || !r.offsetParent), "8 : ligne de moins de 44 px");
   /* un appui lance le problème ; fin : digNote, pas de filon, pas de séance du jour, pas de bonus de la semaine */

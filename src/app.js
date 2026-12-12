@@ -1008,14 +1008,15 @@ function digTitle(code) {
   const s = (t.match(/^.*?[.!?:](?=\s|$)/) || [t])[0];
   return s.length <= 90 ? s : s.slice(0, 86).replace(/\s+\S*$/, "") + " …";
 }
+/* 12.12 : pas de durée affichée sur les lignes ni sur le problème de la semaine (décision du 30.11 : trop fluctuant) */
 const digRow = (x) => `<button type="button" class="dig-row" data-code="${esc(x.code)}"><span class="dig-t">${esc(digTitle(x.code) || nLabel(x.id))}</span>
-  <span class="dig-m small"><b>${esc(nLabel(x.id))}</b> · ${x.parts} parties · ≈ ${x.minutes} min</span>${x.kind === "semaine" || x.done ? `<span class="dig-tags small">${x.week ? `<span class="dig-wk">${digWeek(x.week)}</span>` : ""}${x.done ? '<span class="dig-done">déjà fait ✓</span>' : ""}</span>` : ""}</button>`;
+  <span class="dig-m small"><b>${esc(nLabel(x.id))}</b> · ${x.parts} parties</span>${x.kind === "semaine" || x.done ? `<span class="dig-tags small">${x.week ? `<span class="dig-wk">${digWeek(x.week)}</span>` : ""}${x.done ? '<span class="dig-done">déjà fait ✓</span>' : ""}</span>` : ""}</button>`;
 function mineHtml(wp, wpDone) {
   if (!wp) return `<div class="card flat stack"><div class="eyebrow">⛏️ Problème de la semaine</div><h3>Pas encore de problème pour toi</h3><p class="small muted">Les problèmes arrivent avec les notions que tu as déjà travaillées. Fais quelques séances !</p></div>`;
   if (!wpDone) { const q = Engine.weeklyQuestion(state);
     return `<div class="card stack mine-hero"><div class="eyebrow">⛏️ Problème de la semaine</div><h2>${nLabel(wp)}</h2>
       <p class="muted">Un grand problème en plusieurs parties, avec des indices si tu bloques. Facultatif, et il rapporte gros.</p>
-      <div class="row mine-info">${q && q.parts ? `<span class="small muted">${q.parts.length} parties · ≈ ${Engine.probMinutes(q)} min</span>` : ""}<span class="mine-bonus">+${YP.weekly} ${NUG_MINI()} pépites</span></div>
+      <div class="row mine-info">${q && q.parts ? `<span class="small muted">${q.parts.length} parties</span>` : ""}<span class="mine-bonus">+${YP.weekly} ${NUG_MINI()} pépites</span></div>
       <button class="btn-primary btn-big" id="wp">Relever le défi</button>
       <p class="small muted">Un nouveau problème chaque semaine.</p></div>`; }
   const L = Engine.digMore(state, 8);
