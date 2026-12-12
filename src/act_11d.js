@@ -70,15 +70,10 @@
       g += T(x0, 88, nb(x) + " fois √3", "start", 11); }
     return svg(320, 96, g, "segments de longueurs √12 et √27"); };
 
-  /* 12.12 (commentaire racprop-3-1j9, 11e : « Essai sur la figure n'est pas adapté ») : l'écran s'appelle « Essaie sur la figure »,
-     mais les défis 4 (∛2 · ∛4) et 5 (encadrer ∛−100) n'avaient pas de figure (texte seul). Défi 4 : le cube de volume 2 · 4 = 8 et
-     son arête ; défi 5 : droite graduée de −130 à 0, les cubes (−5)³ = −125 et (−4)³ = −64 de part et d'autre de −100, la
-     proposition x³ placée dessus. */
-  const cube8 = (x) => { if (x !== null && Number.isInteger(x) && x >= 1 && x <= 4) return cube(x, x === 2 ? "f-fill2" : "f-fill");
-    const u = 22, dx = 11, dy = -9, x0 = 138, y0 = 104, a = 2 * u, top = y0 - a, P = (pts) => pts.map((q) => q.join(",")).join(" ");
-    return svg(320, 132, `<polygon points="${P([[x0, top], [x0 + a, top], [x0 + a + 2 * dx, top + 2 * dy], [x0 + 2 * dx, top + 2 * dy]])}" class="f-soft" stroke="var(--ink)" stroke-width="0.8"/>`
-      + `<polygon points="${P([[x0 + a, y0], [x0 + a, top], [x0 + a + 2 * dx, top + 2 * dy], [x0 + a + 2 * dx, y0 + 2 * dy]])}" class="f-soft" stroke="var(--ink)" stroke-width="0.8"/>`
-      + R(x0, top, a, a, "f-soft") + T(x0 + a / 2, y0 + 16, "arête ?") + T(x0 + a + 2 * dx + 8, top + a / 2, "volume 2 · 4 = 8", "start", 11), "cube de volume 8, arête inconnue"); };
+  /* 12.12 (commentaire racprop-3-1j9, 11e : « Essai sur la figure n'est pas adapté ») : le défi ∛2 · ∛4 n'a rien à essayer sur une
+     figure : il est RETIRÉ de « Essaie sur la figure » (le cube de volume 8 ajouté le matin soufflait la réponse, enseignant 12.12) ;
+     la règle du produit des racines cubiques reste au Retiens. Défi d'encadrement (∛−100) : droite graduée de −130 à 0, la
+     proposition x³ placée dessus (manipulation au cœur de l'encadrement). */
   const ligne100 = (x) => { const X = (v) => 20 + ((v + 130) / 130) * 280, y = 46;
     let g = `<line x1="${X(-130)}" y1="${y}" x2="${X(0)}" y2="${y}" class="f-line" stroke-width="1.4"/>`;
     for (let v = -130; v <= 0; v += 10) g += `<line x1="${X(v)}" y1="${y - 4}" x2="${X(v)}" y2="${y + 4}" class="f-line" stroke-width="0.8"/>`;
@@ -104,18 +99,16 @@
       retiens: { regle: "\\(\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}\\) (\\(a, b\\) positifs). Pour simplifier, on sort le plus grand carré parfait : \\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt{2}\\). On additionne seulement des racines semblables : \\(2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\). La racine cubique suit la même règle pour le produit : \\(\\sqrt[3]{a} \\cdot \\sqrt[3]{b} = \\sqrt[3]{ab}\\). Pour encadrer une racine cubique, on cherche les cubes voisins : \\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(-5 < \\sqrt[3]{-100} < -4\\).", exemple: ["\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{16} = 4\\).", "\\(\\sqrt{12} + \\sqrt{27} = 2\\sqrt{3} + 3\\sqrt{3} = 5\\sqrt{3}\\).", "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\)."] },
       predict: { q: "Laquelle de ces égalités est vraie ?", choices: ["\\(\\sqrt{9} \\cdot \\sqrt{16} = \\sqrt{9 \\cdot 16}\\)", "\\(\\sqrt{9} + \\sqrt{16} = \\sqrt{9 + 16}\\)", "les deux"], good: 0, /* 03.12 (commentaire lecon-racprop) : racines en formules */
         why: "\\(\\sqrt{9} \\cdot \\sqrt{16} = 3 \\cdot 4 = 12\\), et \\(\\sqrt{144} = 12\\) aussi. Mais \\(\\sqrt{9} + \\sqrt{16} = 7\\), alors que \\(\\sqrt{25} = 5\\). La racine d'un produit est le produit des racines ; pour une somme, ça ne marche pas." },
-      defis: ["Le rectangle a pour côtés \\(\\sqrt{2}\\) et \\(\\sqrt{8}\\). Calcule son aire \\(\\sqrt{2} \\cdot \\sqrt{8}\\).", "Un carré a une aire de 72. Son côté s'écrit \\(a\\sqrt{2}\\) : trouve \\(a\\).", "\\(\\sqrt{12} + \\sqrt{27} = a\\sqrt{3}\\) : trouve \\(a\\).", "Même règle du produit pour les racines cubiques : calcule \\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4}\\).", /* 04.12 (commentaire lecon-racprop : « pas adapté à l'encadrement ») : la leçon prépare aussi aux encadrements de racines cubiques */ "Encadrer : \\(\\sqrt[3]{-100}\\) est entre deux entiers consécutifs. Essaie des cubes et donne le plus petit des deux."],
+      defis: ["Le rectangle a pour côtés \\(\\sqrt{2}\\) et \\(\\sqrt{8}\\). Calcule son aire \\(\\sqrt{2} \\cdot \\sqrt{8}\\).", "Un carré a une aire de 72. Son côté s'écrit \\(a\\sqrt{2}\\) : trouve \\(a\\).", "\\(\\sqrt{12} + \\sqrt{27} = a\\sqrt{3}\\) : trouve \\(a\\).", /* 04.12 (commentaire lecon-racprop : « pas adapté à l'encadrement ») : la leçon prépare aussi aux encadrements de racines cubiques */ "Encadrer : \\(\\sqrt[3]{-100}\\) est entre deux entiers consécutifs. Essaie des cubes et donne le plus petit des deux."],
       play: hunt({ ask: true, label: "Ta réponse",
-        blank: (s) => [rect28(null), sq72(null), seg3(null), cube8(null), ligne100(null)][s],
+        blank: (s) => [rect28(null), sq72(null), seg3(null), ligne100(null)][s],
         show: (x, s) => [rect28(x) + plain("tu proposes " + nb(x) + " ; " + nb(x) + "² = " + nb(x * x) + " (il faut 2 · 8 = 16)"),
           sq72(x) + plain(nb(x) + " × " + nb(x) + " carrés d'aire 2 = " + nb(2 * x * x) + " (il faut 72)"),
           seg3(x) + plain("√12 + √27 ≈ 8,66 ; " + nb(x) + "√3 ≈ " + nb(+(x * Math.sqrt(3)).toFixed(2))),
-          cube8(x) + plain("tu proposes " + nb(x) + " ; " + nb(x) + "³ = " + nb(x ** 3) + " (il faut 2 · 4 = 8)"),
           ligne100(x) + plain("(" + nb(x) + ")³ = " + nb(x ** 3) + (x ** 3 <= -100 ? " : en dessous de −100" : " : au-dessus de −100") + (Number.isInteger(x) && x < 0 ? " ; et (" + nb(x + 1) + ")³ = " + nb((x + 1) ** 3) : ""))][s],
         wins: [W(4, "\\(\\sqrt{2} \\cdot \\sqrt{8} = \\sqrt{2 \\cdot 8} = \\sqrt{16} = 4\\). Le produit de deux racines est la racine du produit."),
           W(6, "\\(72 = 36 \\cdot 2\\), donc \\(\\sqrt{72} = \\sqrt{36} \\cdot \\sqrt{2} = 6\\sqrt{2}\\). On sort le plus grand carré parfait (36 carrés d'aire 2)."),
           W(5, "\\(\\sqrt{12} = 2\\sqrt{3}\\) et \\(\\sqrt{27} = 3\\sqrt{3}\\), donc la somme vaut \\(5\\sqrt{3}\\). On n'additionne que des racines semblables."),
-          W(2, "\\(\\sqrt[3]{2} \\cdot \\sqrt[3]{4} = \\sqrt[3]{8} = 2\\), car \\(2^3 = 8\\). La racine cubique suit la même règle pour le produit."),
           W(-5, "\\(4^3 = 64 < 100 < 125 = 5^3\\), donc \\(4 < \\sqrt[3]{100} < 5\\). Avec le signe : \\(-5 < \\sqrt[3]{-100} < -4\\) (l'ordre s'inverse). Le plus petit est \\(-5\\).")] }),
     },
   });

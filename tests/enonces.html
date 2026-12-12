@@ -510,7 +510,7 @@ Lot.section("figs_n1", { html: `<pre id="out">en cours</pre>` }, function () {
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
 try {
   const CAS = [["CH", 10, "aire3", ["maison", "pelouse-bassin", "lettre-t"]], ["CH", 9, "aire3", ["maison", "lettre-t"]], ["CH", 10, "pythfig", ["diag-face"]],
-    ["CH", 11, "volcomp", ["deux-cubes", "cone-tiers", "pave-coin", "pave-cube"]], ["CH", 13, "triaire", ["parallelogramme", "aire-isocele"]]];
+    ["CH", 11, "volcomp", ["deux-cubes", "marches", "pave-coin", "pave-cube"] /* 12.12 : cone-tiers au niveau 2 */], ["CH", 13, "triaire", ["parallelogramme", "aire-isocele"]]];
   for (const [sys, g, id, ctxs] of CAS) {
     const P = { system: sys, grade: g, track: "college" }, seen = {}; ctxs.forEach((c) => (seen[c] = 0));
     for (let s = 1; s <= 160; s++) { let q; try { q = Engine.build(id, 1, s, P); } catch (e) { fails.push(id + " s" + s + " EXC " + e.message); continue; }

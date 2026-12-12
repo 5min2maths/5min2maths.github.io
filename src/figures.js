@@ -608,7 +608,9 @@ const FIG = (() => {
       return svg(300, 196, g, "cylindre surmonté d'un cône de même base et de même hauteur");
     }
     const boxes = kind === "cubes" ? (() => { const B = Math.max(o.a, o.b), s = Math.min(o.a, o.b); return [[0, 0, 0, B, B, B], [0, 0, B, s, s, s]]; })()
-      : kind === "pavecube" ? [[0, 0, 0, o.L, o.l, o.h], [0, 0, o.h, o.c, o.c, o.c]] : [[0, 0, 0, o.L, o.l, o.h]];
+      : kind === "pavecube" ? [[0, 0, 0, o.L, o.l, o.h], [0, 0, o.h, o.c, o.c, o.c]]
+      : kind === "marches" ? [[0, 0, 0, o.a, o.l, o.h1], [o.a, 0, 0, o.b, o.l, o.h2]] /* 12.12 : deux pavés côte à côte (marches), volcomp N1 */
+      : [[0, 0, 0, o.L, o.l, o.h]];
     const xs = [], ys = [];
     for (const [x, y, z, w, d, h] of boxes) { xs.push(x, x + w + d * kk); ys.push(z, z + h + d * kk); }
     const wx = Math.max(...xs), hz = Math.max(...ys), u = Math.min(170 / wx, 140 / hz), x0 = 70, y0 = 24 + hz * u;
@@ -629,6 +631,10 @@ const FIG = (() => {
     } else for (const [x, y, z, w, d, h] of boxes) {
       g += F([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], "f-shape2") + F([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], "f-shape2") + F([[x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]], "f-shape");
     }
+    if (kind === "marches") { const lab = (v) => v + U, p1 = Pr(0, 0, o.h1 / 2), pa = Pr(o.a / 2, 0, 0), pb = Pr(o.a + o.b / 2, 0, 0), p2 = Pr(o.a + o.b, 0, o.h2 / 2), pd = Pr(o.a + o.b, o.l / 2, o.h2);
+      g += t(f1(p1[0] - 7), f1(p1[1] + 5), lab(o.h1), "f-txt", "end", 13) + t(pa[0], f1(pa[1] + 17), lab(o.a), "f-txt", "middle", 13) + t(pb[0], f1(pb[1] + 17), lab(o.b), "f-txt", "middle", 13)
+        + t(f1(p2[0] + 7), f1(p2[1] + 5), lab(o.h2), "f-txt", "start", 13) + t(f1(pd[0] + 8), f1(pd[1] - 2), lab(o.l), "f-txt", "start", 13);
+      return svg(300, Math.round(y0 + 30), g, "deux pavés côte à côte, de même profondeur (deux marches)"); }
     /* cotes : arêtes verticales avant gauche (hauteur de chaque bloc), largeur dessous, profondeur à droite */
     const [bx, by, bz, bw, bd, bh] = boxes[0], lab = (v) => v + U;
     const pL = Pr(bx, 0, bz + bh / 2); g += t(f1(pL[0] - 7), f1(pL[1] + 5), lab(kind === "cubes" ? bh : o.h), "f-txt", "end", 13);

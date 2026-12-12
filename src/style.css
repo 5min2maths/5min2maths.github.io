@@ -1375,3 +1375,7 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 /* 12.12 : boutons des visualisations (choix « 3 », « ½ », « − 1 »…) : zone de toucher d'au moins 44 × 44 px */
 .vz-box button { min-width: 44px; min-height: 44px; }
 .vz-box select { min-height: 44px; }
+/* 12.12 (enseignant, eqverif-3 : valeurs proposées trop serrées) : liste de nombres proposés en pastilles bien séparées */
+.vals { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35em .2em; vertical-align: middle; margin: .15em 0; }
+.vals .val { display: inline-block; padding: .12em .7em; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); white-space: nowrap; line-height: 1.5; }
+.vals .vsep { color: var(--ink-soft); opacity: .45; font-size: .8em; margin: 0 .1em; }
