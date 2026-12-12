@@ -48,7 +48,14 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 0. /contenu **17 commentaires non traités du 10–11.12** (erreurs visibles d'abord : vol-1 et disque-2 au-dessus du niveau 10e,
    hist-142 réponse dans l'énoncé, eqverif-3 1re réponse souvent juste, volcone-3 rappel hors sujet, racprop-3 essai sur figure, réponses
    décimales cur-mere / motifs, derivref-3 calcul refusé, débordements) ; puis lignes `tools/commentaires_traites.txt` et suivi.py.
-0 bis. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
+0 ter. /app **visualisations au centre** (enseignant, 12.12 matin, complète la décision du 11.12 soir ; commentaire 11.12 20:21) :
+   (a) **format « Leçon »** dans le 🔁 Changer des séances (à côté d'Automatismes, Défi…) : visualisations des notions en cours ou
+   récentes ; (b) **écran plein écran** comme dans la vidéo de présentation : on ne voit QUE la visualisation (manipulable, phrase-titre),
+   jamais noyée dans une question, un Retiens ou un Manipule ; la question d'ancrage éventuelle vient sur l'écran SUIVANT ;
+   (c) le même écran plein écran s'ouvre depuis le Rappel de cours et depuis le 👁 des lignes « Je sais… » de « Ma progression » ;
+   (d) la visualisation RESTE aussi dans le Retiens de la leçon. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
+   1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
+0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
    Restent en classe : constructions, perspective, tangente (11ES2.04, décision du 30.11). Système résolu graphiquement : reste @?.
@@ -63,10 +70,6 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    du 11.12) → précalculer à la construction (comme jesais.py), sonde tests/_butin.html ; ménage des pages `tests/_*.html` non suivies ;
    rapports de `tools/archive/` de plus de 7 jours → `archive_locale/` (hors dépôt).
 4. /contenu **défis** à repenser (après 11C05).
-4 bis. /app **visualisations cachées** (enseignant, 11.12 soir : « les visualisations sont cachées dans l'app ») : vues une seule fois
-   (leçon courte de la 1re rencontre, après Devine), jamais dans le Rappel de cours ni après des erreurs. DÉCIDÉ (11.12 soir) : (1) le Rappel de
-   cours de chaque question montre la visualisation de la notion ; (3) un 👁 sur les lignes « Je sais… » de « Ma progression » qui en ont
-   une. PAS de « Revoir en image » après 2 erreurs. Agent /app après l'agent couverture ; captures 360 px avant fusion.
 5. Grille N1–N3 pour les autres classes (France ensuite).
 
 ## Branches ouvertes
