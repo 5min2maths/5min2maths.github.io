@@ -61,7 +61,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    non vue depuis longtemps ; (f) choix de la notion : en classe > ratée récemment > visualisation la moins récemment vue (pas la même
    animation deux séances de suite, attention aux visualisations partagées : tuyaux = progcalc + litequiv) ; (g) contrôle de CHAQUE
    visualisation en plein écran (360 px et 1440 px), 11e et 1re Collège d'abord, n'activer que celles qui tiennent (30 impeccables
-   > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : un NOM comme les autres formats (enseignant 12.12), proposition « 👁 Visualisation » (à défaut « Leçon en images »), à confirmer sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
+   > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : un NOM comme les autres formats (enseignant 12.12), « 👁 Visualisation » VALIDÉ (12.12). Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
    1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
    VALIDÉ 12.12 (même lot /app) : (j) **« Plus de défi » proposé au bilan** (carte unique : « Ça a l'air facile pour toi. Tu veux
    plus de défi ? Oui / Non », après plusieurs séances très réussies ; plus jamais après un Non) ; (k) **« Me tester » proposé au bilan**
