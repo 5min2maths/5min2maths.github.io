@@ -63,6 +63,12 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    visualisation en plein écran (360 px et 1440 px), 11e et 1re Collège d'abord, n'activer que celles qui tiennent (30 impeccables
    > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : « Comprendre » ou « En images » (pas « Leçon », trop scolaire), l'enseignant choisit sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
    1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
+   VALIDÉ 12.12 (même lot /app) : (j) **« Plus de défi » proposé au bilan** (carte unique : « Ça a l'air facile pour toi. Tu veux
+   plus de défi ? Oui / Non », après plusieurs séances très réussies ; plus jamais après un Non) ; (k) **« Me tester » proposé au bilan**
+   parfois, sur une ligne « Je sais… » presque acquise (3 questions) ; (l) **bouton « Envoyer Pépite² à un copain »** (partage du
+   téléphone, lien + une phrase) aux moments de fierté (nouveau grade, géode, Jour J réussi), jamais dans une question ; lien marqué
+   `?p=1` SANS identifiant pour compter les arrivées par partage (stats anonymes existantes ; mesure de la diffusion naturelle) ;
+   aucun parrainage, aucun suivi. Libellés = propositions à montrer sur captures.
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
@@ -109,7 +115,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
 - **12.12 matin (enseignant)** : 🔁 Changer gardé, la rotation fait le travail (format visualisation tiré d'office). Inventaire
-  des fonctions cachées : à décider « Plus de défi » proposé au bilan, « Me tester » proposé au bilan, bouton « Envoyer à un copain ».
+  des fonctions cachées : les trois (Plus de défi, Me tester au bilan, Envoyer à un copain) AJOUTÉS au lot /app.
 - **12.12 matin (enseignant)** : diamants de difficulté LAISSÉS affichés ; consolider la grille N1–N3 de notre côté, ajuster
   plus tard avec l'usage. Critère de réussite = diffusion naturelle depuis quelques groupes → qualité maximale à l'ouverture.
 - **12.12 matin (session principale)** : agent/couverture FUSIONNÉE (correctif app.js « pas d'échange d'automatisme juste après la
