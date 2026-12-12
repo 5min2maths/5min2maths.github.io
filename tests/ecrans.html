@@ -82,6 +82,8 @@ if (!FRAME) {
       session = { fmt: "app", plan: ["eq1|1|app", "eq1|2|app", "eq1|2|app"], i: 3, score: 2, answered: 3, tried: 3, solvedN: 2, firstN: 2, start: Date.now() - 300000, elo0: state.elo.r, ids: new Set(["eq1"]), res: { eq1: { ok: 2, n: 3 } } }; screenSummary(); },
     rappel: () => { newSt(); session = null; const q = Engine.finalize(state, "eq2", Engine.build("eq2", 1, 11)); renderQuestion(q, opt({ onNotYet: () => 0, onEasy: () => 0 })); const d = document.querySelector("details.lesson"); if (d) { d.open = true; d.dispatchEvent(new Event("toggle")); setTimeout(() => d.scrollIntoView(), 50); } },
     visu: () => { newSt(); visuFull("produit", { page: true, eyebrow: "👁 Visualisation · étape 1 sur 4", go: "À moi : 3 questions", onGo: () => 0 }); },
+    accueilvisu: () => { newSt(); Object.assign(state.notions.eq2, { seen: 3, ok: 2, m: 0.5, status: "encours" }); state.today = { date: day(), f: "visu" }; save(); homeTab = "today"; screenHome(); },
+    seancevisu: () => { newSt(); Object.assign(state.notions.eq2, { seen: 3, ok: 2, m: 0.5, status: "encours" }); state.today = { date: day(), f: "visu" }; save(); startSession(); },
     progvisu: () => { newSt(); screenProgress(); },
     vzcalque: () => { CAP.rappel(); setTimeout(() => { const b = document.querySelector(".vz-open"); if (b) b.click(); }, 200); },
   };

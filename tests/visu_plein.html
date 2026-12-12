@@ -65,7 +65,8 @@ if (!FRAME) {
   };
 } else window.addEventListener("load", () => {
   const W = innerWidth, H = innerHeight, res = { __fmt: (VISU.FORMAT || []).slice() };
-  state = Engine.newState({ system: "CH", grade: 11, track: "co", minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
+  const g0 = +P.get("g") || 11, sys0 = P.get("sys") || "CH"; /* captures : profil (France : #cap&sys=FR&g=9) */
+  state = Engine.newState({ system: sys0, grade: g0, track: sys0 === "CH" && g0 >= 12 ? "college" : sys0 === "FR" ? "college" : "co", minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
   const one = (n) => {
     visuFull(n, { page: true, eyebrow: "👁 Visualisation · étape 1 sur 4", go: "À moi : 3 questions", onGo: () => 0 });
     window.scrollTo(0, 0);

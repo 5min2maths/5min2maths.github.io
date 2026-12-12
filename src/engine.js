@@ -742,7 +742,7 @@ const FORMATS = {
      entière (filon, pépites) : une visualisation en plein écran, puis 3 questions sur sa notion (2 pour un élève en grande
      difficulté). Tirée d'office par la rotation (chooseFormat) au bon moment ; jamais sans visualisation non vue depuis
      VISU_GAP jours (Engine.visuPick) ; seulement les visualisations contrôlées en plein écran (VISU.FORMAT, src/visu.js). */
-  visu: { label: "👁 Visualisation", slots: ["app", "app", "app"], text: "Une animation à manipuler, puis 3 questions." },
+  visu: { label: "👁 Visualisation", slots: ["app", "app", "app"], text: "Une animation, puis 3 questions." },
 };
 const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 };
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
@@ -1854,7 +1854,7 @@ const Engine = {
     return c[k];
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
-  fmtText(state, f) { if (f === "visu" && this.struggling(state)) return "Une animation à manipuler, puis 2 questions."; const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
+  fmtText(state, f) { if (f === "visu" && this.struggling(state)) return "Une animation, puis 2 questions."; const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
   /* 12.12 (/app) : notion et visualisation de la séance « 👁 Visualisation ». Candidates : notions ouvertes déjà travaillées (ou du
      chapitre en classe, posées sans leçon) dont une visualisation contrôlée en plein écran (VISU.FORMAT) n'a pas été vue depuis
      VISU_GAP jours (state.visus : nom → dernier jour vu, toutes portes confondues) ni à la dernière séance de ce format
