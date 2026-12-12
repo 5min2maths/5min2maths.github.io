@@ -65,12 +65,12 @@ try{
 // 1. positionnement : progression, reprise après « fermeture »
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);/* 24.11 : carte des statistiques déjà répondue, sinon elle prend la place des autres cartes */
 UI.tuto=1;/* 29.11 : prise en main déjà vue (testée dans la section prise_en_main) */startPlacement();const n=state.placement.plan.length;ok(n>=3,"1 plan "+n);
-ok(/question 1 sur/.test(app.textContent)&&!!app.querySelector(".pbar"),"1 eyebrow et barre");
+ok(/question 1(?!\d)/.test(app.textContent)&&!!app.querySelector(".pbar")&&!/après celle-ci|min\b/.test(app.querySelector(".eyebrow").textContent),"1 eyebrow et barre, sans promesse de nombre ni de durée (12.12)");
 document.getElementById("idk").click();document.getElementById("nx").click();
 ok(state.placement.i===1,"1 position gardée "+state.placement.i);
 const saved=JSON.parse(JSON.stringify(state.placement));
 startPlacement(); // comme au rechargement
-ok(/question 2 sur/.test(app.textContent),"1 reprise à la question 2");
+ok(/question 2(?!\d)/.test(app.textContent),"1 reprise à la question 2");
 ok(JSON.stringify(state.placement.plan)===JSON.stringify(saved.plan),"1 même plan");
 for(let k=0;k<n+2&&state.placement;k++){document.getElementById("idk").click();document.getElementById("nx").click();}
 ok(state.placed&&!state.placement,"1 fin : placed, plus de placement");
@@ -235,9 +235,9 @@ type("10/16"); ok(!$("tans").disabled&&/irréductible/.test($("tfb").textContent
 type("0,625"); ok(!$("tans").disabled&&/fraction irréductible/.test($("tfb").textContent),"8 0,625 refusé (fraction demandée)");
 type("5/8"); ok($("tans").disabled,"9 5/8 accepté");
 $("tnext").click(); ok(!!$("scrbtn")&&/De tête/.test(app.textContent),"11 carte brouillon");
-$("tnext").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"12 fin : positionnement, prise en main notée vue");
-state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); ok(/question 1 sur/.test(app.textContent),"13 vue une fois : plus de prise en main");
-delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); $("tskip").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"14 « Passer » : positionnement direct");
+$("tnext").click(); ok(UI.tuto===1&&/question 1(?!\d)/.test(app.textContent),"12 fin : positionnement, prise en main notée vue");
+state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); ok(/question 1(?!\d)/.test(app.textContent),"13 vue une fois : plus de prise en main");
+delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); $("tskip").click(); ok(UI.tuto===1&&/question 1(?!\d)/.test(app.textContent),"14 « Passer » : positionnement direct");
 screenSettings(); $("tuto").click(); ok(/Prise en main · 1 sur 3/i.test(app.textContent),"15 rejouable depuis les Réglages"); $("tskip").click(); ok(!!$("tuto"),"16 « Passer » ramène aux Réglages");
 }catch(e){fails.push("EXC "+e.stack)}
 document.getElementById("out").textContent=fails.length?"ÉCHEC\n"+fails.join("\n"):"OK ("+okN[0]+" contrôles)";
