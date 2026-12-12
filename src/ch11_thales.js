@@ -412,7 +412,7 @@
     /* rampe vue de côté : sol horizontal, pente, deux poteaux verticaux (hauteurs agrandies : schéma pas à l'échelle) */
     const rampeSvg = (d1, d2, lh) => { const W = 8, H = 3.2, x1 = (d1 / d2) * W, g = GEO().pt("A", 0, 0, false).pt("D", x1, 0, false).pt("B", W, 0, false).pt("E", x1, (H * d1) / d2, false).pt("C", W, H, false);
       g.seg("A", "B").seg("A", "C").seg("D", "E", { cls: "f-accent", w: 2 }).seg("B", "C", { cls: "f-accent", w: 2 }).right("D", "A", "E").right("B", "A", "C");
-      g.side("D", "E", lh).side("B", "C", "?").side("A", "D", d1 + " m", { inside: true }).text([W * 0.55, -1.1], "distance au grand poteau : " + d2 + " m");
+      g.side("D", "E", lh, { inside: true }).side("B", "C", "?").side("A", "D", d1 + " m").text([W * 0.55, -1.25], "distance au grand poteau : " + d2 + " m"); /* 12.12 (enseignant, planche couverture : « labels overlap ») : hauteur du petit poteau à sa droite, distance sous le sol */
       return g.svg("rampe et poteaux"); };
     const rampeFig = () => { const d1 = pk([2, 3, 4]), h1 = pk([0.2, 0.3, 0.4, 0.5]), m = pk([3, 4, 5]), d2 = d1 * m, h2 = r6(h1 * m), x = pk(["une rampe d'accès", "un toboggan droit", "une passerelle en pente"]);
       return Qv("Le long de " + x + ", deux poteaux verticaux la soutiennent (figure). Quelle est la hauteur du grand poteau, en m ?", h2,
