@@ -77,3 +77,13 @@ Total CH13 : 9 notions conformes sur 34 avant et après (la sonde reste sévère
 4. a-en-pi retiré de la 10e (forme sans objet sans π).
 5. Tuiles : la couleur or de « x » a été choisie pour la cohérence avec « identités » ; si l'enseignant préfère une autre
    palette, une seule table (FILL dans src/act_manip2.js).
+
+## Suite complète (12.12, 27fb1fe)
+
+124 pages testées, 2 échecs :
+- `plusdefi.html`, deux mesures qui dépendent de la graine :
+  - **2e** : un seul élève simulé est hors plancher (irrégulier, graine 6) et il est déjà au plafond (2,97) ; on obtient +37 pour un seuil de +40. Sur master, c'est irrégulier graine 8 qui était retenu.
+  - **11e fort** : +6 pour un seuil de +10 (graines 7, 8, 9).
+  - Sur 15 graines (1 à 15), la moyenne est de **+6,3 sur master** et de **+4,3 sur la branche**. Le seuil de +10 n'est donc pas tenu sur master non plus : master passait grâce aux graines 7, 8, 9.
+  - Le seuil n'a pas été touché. À traiter par /entretien : plus de graines, et 2e presque toujours au plancher.
+- `seance.html#remed` : passé au deuxième essai, sans modification (instable).
