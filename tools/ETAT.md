@@ -61,7 +61,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    non vue depuis longtemps ; (f) choix de la notion : en classe > ratée récemment > visualisation la moins récemment vue (pas la même
    animation deux séances de suite, attention aux visualisations partagées : tuyaux = progcalc + litequiv) ; (g) contrôle de CHAQUE
    visualisation en plein écran (360 px et 1440 px), 11e et 1re Collège d'abord, n'activer que celles qui tiennent (30 impeccables
-   > 60 inégales) ; (h) nom du format : « Comprendre » ou « En images » (pas « Leçon », trop scolaire), l'enseignant choisit sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
+   > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : « Comprendre » ou « En images » (pas « Leçon », trop scolaire), l'enseignant choisit sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
    1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
@@ -108,6 +108,8 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 matin (enseignant)** : 🔁 Changer gardé, la rotation fait le travail (format visualisation tiré d'office). Inventaire
+  des fonctions cachées : à décider « Plus de défi » proposé au bilan, « Me tester » proposé au bilan, bouton « Envoyer à un copain ».
 - **12.12 matin (enseignant)** : diamants de difficulté LAISSÉS affichés ; consolider la grille N1–N3 de notre côté, ajuster
   plus tard avec l'usage. Critère de réussite = diffusion naturelle depuis quelques groupes → qualité maximale à l'ouverture.
 - **12.12 matin (session principale)** : agent/couverture FUSIONNÉE (correctif app.js « pas d'échange d'automatisme juste après la
