@@ -119,6 +119,13 @@ for(const id of ids){ try{ screenLesson(id,()=>{}); click('#pc button[data-i="'+
   const bad=/✗|[A-ZÉÈ]{4,}[ :]/.test(ex.join(" · ")); // une vérification intermédiaire ratée (aide absente, clavier…) compte comme un échec (24.11)
   log.push(id+" : "+(fin&&!ov&&!bad&&!/NaN|undefined/.test(html)?"OK":"ÉCHEC"+(/NaN|undefined/.test(html)?" (NaN/undefined)":"")+(ov?" (débordement à 360 px)":"")+(bad?" (vérification ratée)":""))+" · "+ex.join(" · "));
   }catch(e){log.push(id+" EXC "+e.message+" "+(e.stack||"").split("\n")[1])} }
+/* 12.12 (commentaire idrem-1-2om : « donner des couleurs aux différentes briques x², x, 1 ») : trois sortes de tuiles, trois
+   couleurs, celles de la visualisation « identités » (x² bleu, x or, 1 vert) ; les tuiles négatives restent rouges. */
+try{ screenLesson("idrem",()=>{}); click('#pc button[data-i="'+ACTIVE.idrem.predict.good+'"]');
+  const f={}; document.querySelectorAll("rect[data-tuile]").forEach((r)=>{ if(r.getAttribute("fill")!=="var(--bad-soft)") (f[r.dataset.tuile]=f[r.dataset.tuile]||new Set()).add(r.getAttribute("fill")); });
+  const c=["x2","x","1"].map((t)=>f[t]&&[...f[t]].join("/"));
+  log.push(c.every(Boolean)&&new Set(c).size===3&&c.every((x)=>!x.includes("/"))&&c[0]==="var(--blue)"&&c[1]==="var(--gold)"&&c[2]==="var(--ok)"?"tuiles colorées : OK (x² "+c[0]+", x "+c[1]+", 1 "+c[2]+")":"ÉCHEC tuiles x², x, 1 : couleurs "+JSON.stringify(c));
+}catch(e){log.push("tuiles colorées EXC "+e.message)}
 if(window.__errs.length) log.push("ERREURS JS : "+window.__errs.join(" | "));
 // échecs en tête (tools/run_tests.sh n'affiche que le début du journal)
 log.sort((a,b)=>(/ÉCHEC|EXC|ERREURS/.test(b)?1:0)-(/ÉCHEC|EXC|ERREURS/.test(a)?1:0));

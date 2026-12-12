@@ -19,11 +19,14 @@
   const set = (id, o) => { Object.defineProperty(ACTIVE, id, { get: () => o, set: () => {}, enumerable: true, configurable: true }); };
 
   // ---------- tuiles algébriques ----------
-  // x² : grand carré, x : barre, 1 : petit carré. Positif : bleu plein ; négatif : rouge clair en pointillé.
-  const TS = { x2: [40, 40], x: [40, 14], 1: [14, 14] }, LAB = { x2: "x²", x: "x", 1: "" };
+  // x² : grand carré, x : barre, 1 : petit carré. Positif : plein ; négatif : rouge clair en pointillé.
+  /* 12.12 (commentaire idrem-1-2om, 11e : « donner des couleurs aux différentes briques x², x, 1 ; illustrera aussi les monômes
+     non semblables ») : une couleur par sorte de tuile, celles de la visualisation « identités » (visu.js : a² bleu, ab or,
+     b² vert) : x² bleu, x or, 1 vert. */
+  const TS = { x2: [40, 40], x: [40, 14], 1: [14, 14] }, LAB = { x2: "x²", x: "x", 1: "" }, FILL = { x2: "var(--blue)", x: "var(--gold)", 1: "var(--ok)" }, INK = { x2: "#fff", x: "var(--gold-ink)", 1: "#fff" };
   const tile = (t, s, w, h, lab) => { const [W, H] = w ? [w, h] : TS[t], neg = s < 0, L = lab != null ? lab : LAB[t];
-    return `<rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="2" fill="${neg ? "var(--bad-soft)" : "var(--blue)"}" stroke="${neg ? "var(--bad)" : "var(--ink)"}" stroke-width="1.2"${neg ? ' stroke-dasharray="3 2"' : ""}/>` +
-      (L || neg ? `<text y="${Math.min(H / 2 - 1, 4)}" text-anchor="middle" font-size="${H < 14 ? 10 : 12}" font-weight="700" fill="${neg ? "var(--bad)" : "#fff"}" style="pointer-events:none">${neg ? "−" : ""}${H < 14 && W < 14 ? "" : L}</text>` : ""); };
+    return `<rect x="${-W / 2}" y="${-H / 2}" width="${W}" height="${H}" rx="2" fill="${neg ? "var(--bad-soft)" : FILL[t]}" stroke="${neg ? "var(--bad)" : "var(--ink)"}" stroke-width="1.2"${neg ? ' stroke-dasharray="3 2"' : ""} data-tuile="${t}"/>` +
+      (L || neg ? `<text y="${Math.min(H / 2 - 1, 4)}" text-anchor="middle" font-size="${H < 14 ? 10 : 12}" font-weight="700" fill="${neg ? "var(--bad)" : INK[t]}" style="pointer-events:none">${neg ? "−" : ""}${H < 14 && W < 14 ? "" : L}</text>` : ""); };
 
   // ===================== Réduire : trier les tuiles dans trois bacs =====================
   {
