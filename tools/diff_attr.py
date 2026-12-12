@@ -124,7 +124,9 @@ def main():
             key = cl + "|" + k
             if reg.get(key, {}).get("source") == "lu": reg[key]["niv"] = sorted(o["niv"]); continue
             reg[key] = auto(cl, k, o)
-        for key in [x for x in reg if x.startswith(cl + "|") and x[len(cl) + 1:] not in D]: del reg[key]  # forme qui n'est plus servie
+        for key in [x for x in reg if x.startswith(cl + "|") and x[len(cl) + 1:] not in D]:  # forme non tirée : supprimée si « auto » ;
+            if reg[key].get("source") == "lu": print("  non tirée (attributs « lu » gardés) :", key)  # « lu » gardée (12.12 : une forme
+            else: del reg[key]  # rare peut manquer aux 120 tirages — section-rayon perdue au tri du 12.12 ; retirer à la main si supprimée)
         REG.write_text("{\n" + ",\n".join(json.dumps(k, ensure_ascii=False) + ": " + json.dumps(reg[k], ensure_ascii=False) for k in sorted(reg)) + "\n}\n", encoding="utf-8")
     sans = [k for k in D if cl + "|" + k not in reg]
     div = []

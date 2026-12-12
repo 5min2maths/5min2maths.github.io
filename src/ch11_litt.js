@@ -984,14 +984,14 @@
     // ---------- factor N1 : la méthode est dite dans la consigne ; « trouve l'erreur » du trinôme au N2 ----------
     const dit = (f, txt) => () => { const q = f(); if (q && typeof q.q === "string") q.q = q.q.replace(/^Factorise[^:]*:\s*/, txt + " : "); return q; };
     add11("factor", 1, [dit(old("factor", 1, ["nombre"]), "Factorise en mettant le facteur commun en évidence"), dit(old("factor", 1, ["lettre"]), "Factorise en mettant le plus grand facteur commun en évidence"),
-      dit(old("factor", 1, ["diffcarres"]), "Factorise avec l'identité " + M("a^2 - b^2 = (a - b)(a + b)")), dit(old("factor", 1, ["carre"]), "Factorise ce carré parfait (de la forme " + M("(a + b)^2") + " ou " + M("(a - b)^2") + ")")]);
-    add11("factor", 2, [old("factor", 2, ["parenthese"]), old("factor", 2, ["trinome-pos", "trinome"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["erreur-mise"]), old("factor", 1, ["erreur-id"]),
+      dit(old("factor", 1, ["diffcarres"]), "Factorise avec l'identité " + M("a^2 - b^2 = (a - b)(a + b)")), dit(old("factor", 1, ["carre"]), "Factorise ce carré parfait (de la forme " + M("(a + b)^2") + " ou " + M("(a - b)^2") + ")"), /* 12.12 (règle exécutable, tri des cas douteux) */ old("factor", 2, ["trinome-pos"]) /* forme (x + …)(x + …) donnée, nombres positifs */]);
+    add11("factor", 2, [old("factor", 2, ["parenthese"]), old("factor", 2, ["trinome"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["erreur-mise"]), old("factor", 1, ["erreur-id"]),
       old("factor", 1, ["maximal1"]), old("factor", 3, ["trinome-complete"]), old("factor", 2, ["methode"]), old("factor", 2, ["lettre2", "carre2"]), old("factor", 3, ["erreur"])]);
     add11("factor", 3, [old("factor", 3, ["trinome-max"]), old("factor", 3, ["maximal-carre"]), old("factor", 3, ["cube"]), old("factor", 3, ["binome-identite"]), facPar]);
     // ---------- demoalg N1 : compléter une preuve à un pas ; (n + 3)² − n² (identité puis mise en évidence) au N2 ----------
-    add11("demoalg", 1, [old("demoalg", 1, ["somme-consecutifs"]), old("demoalg", 1, ["multiples-somme"]), old("demoalg", 1, ["pair-carre"]), old("demoalg", 2, ["impairs-somme"])]);
+    add11("demoalg", 1, [old("demoalg", 1, ["somme-consecutifs"]), old("demoalg", 1, ["multiples-somme"]), old("demoalg", 1, ["pair-carre"]), old("demoalg", 2, ["impairs-somme"]), /* 12.12 (règle exécutable, tri des cas douteux) */ old("demoalg", 2, ["impairs-trois"]), old("demoalg", 3, ["critere-11"]) /* même structure à trous qu'impairs-somme */]);
     add11("demoalg", 2, [old("demoalg", 1, ["produit-pairs"]), old("demoalg", 1, ["impair-carre", "produit-impairs"]), old("demoalg", 2, ["carre-b", "carre-exemple"]), old("demoalg", 3, ["carre-produit"]),
-      old("demoalg", 3, ["critere-11"]), old("demoalg", 3, ["prog-constant"]), old("demoalg", 2, ["impairs-trois"]), old("demoalg", 2, ["carres-ecart"])]);
+      old("demoalg", 3, ["prog-constant"]), old("demoalg", 2, ["carres-ecart"])]);
   }
 })();
 // @paquet 11s — 09.12 (/contenu niveau 11e) : litecr, litinterp, litequiv ; à partir de la 11e (catalogues du Collège et de la MP), jamais en 9e–10e ; retiré en France (build.py)
@@ -1446,7 +1446,7 @@
       old("litinterp", 3, ["programme"]), old("litinterp", 2, ["quelle-expr-cinema", "quelle-expr-rectangle"]), old("litinterp", 3, ["compte-justes-*"])]);
     add11("litinterp", 3, [interpProg, interpRect, interpInv]); /* 12.12 (audit de difficulté 11e) : « combien sont justes ? » (reconnaître, sans écrire) au N2 */
     add11("litequiv", 1, [old("litequiv", 1, ["conclure"]), old("litequiv", 1, ["un-essai"]), eqDev, eqRed]);
-    add11("litequiv", 2, [old("litequiv", 1, ["contre-exemple"]), old("litequiv", 2, ["intrus"]), old("litequiv", 2, ["compte-carre"]), old("litequiv", 2, ["vrai-faux"]), old("litequiv", 1, ["egale-a"]), old("litequiv", 3, ["vrai-faux-3"])]);
-    add11("litequiv", 3, [old("litequiv", 3, ["compte-carre3"]), old("litequiv", 3, ["meme-valeur"]), old("litequiv", 3, ["trouve-k-*"])]);
+    add11("litequiv", 2, [old("litequiv", 1, ["contre-exemple"]), old("litequiv", 2, ["intrus"]), old("litequiv", 2, ["compte-carre"]), old("litequiv", 2, ["vrai-faux"]), old("litequiv", 1, ["egale-a"]), old("litequiv", 3, ["vrai-faux-3"]), old("litequiv", 3, ["compte-carre3"]) /* 12.12 (règle exécutable, tri des cas douteux) */]);
+    add11("litequiv", 3, [old("litequiv", 3, ["meme-valeur"]), old("litequiv", 3, ["trouve-k-*"])]);
   }
 })();
