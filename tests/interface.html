@@ -3,11 +3,11 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Interface : accueil (exemple selon la classe), mode auteur, navigation, améliorations élèves du 21.11 (positionnement, série, bilan, visite guidée, paliers…), choix de la voie, positionnement par type, signaux et erreurs envoyés.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : accueil_demo, auteur, home_nav, ux_2111, ux_2111b, voie, placement_type, signaux, erreurs, animations.
+     (mécanisme : tests/lot.js). Sections : accueil_demo, auteur, ux_2111, ux_2111b, voie, prise_en_main, placement_type, signaux, erreurs, animations.
      Une seule section : interface.html#section=accueil_demo -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
-<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
 <script src="lot.js"></script>
 <script>
 /* ======== accueil_demo (ancienne page tests/accueil_demo.html) ======== */
@@ -53,21 +53,10 @@ try{
 }catch(e){fails.push("EXC "+e.message)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
-/* ======== home_nav (ancienne page tests/home_nav.html) ======== */
-Lot.section("home_nav", { html: `<main id="app"></main><pre id="log"></pre>` }, function () {
-try{ state = Engine.newState({ system: "CH", grade: 9, track: "college", minutes: 5 }); Engine.autoInit(state); state.streak={count:4,last:day()}; save(); homeTab="today"; screenHome();
-const L=[]; document.querySelector('.tab[data-tab="prog"]').click(); L.push("clic Progrès -> "+document.querySelector(".home-panel").dataset.tab);
-const sw=(dx)=>{ const t=document.querySelector(".home-panel"); const mk=(x)=>new Touch({identifier:1,target:t,clientX:x,clientY:300});
- t.dispatchEvent(new TouchEvent("touchstart",{bubbles:true,touches:[mk(200)],changedTouches:[mk(200)]}));
- t.dispatchEvent(new TouchEvent("touchend",{bubbles:true,touches:[],changedTouches:[mk(200+dx)]})); };
-sw(120); L.push("glisser à droite -> "+document.querySelector(".home-panel").dataset.tab);
-sw(-120); L.push("glisser à gauche -> "+document.querySelector(".home-panel").dataset.tab);
-document.getElementById("settings").click(); L.push("roue -> "+document.querySelector("h2").textContent+", barre: "+!!document.querySelector(".tabs")+", has-tabs: "+app.classList.contains("has-tabs"));
-document.getElementById("back").click(); L.push("retour -> "+document.querySelector(".home-panel").dataset.tab);
-document.getElementById("log").textContent=L.join("\n"); }catch(e){document.getElementById("log").textContent="ERR "+e.stack}
-});
+/* home_nav supprimé le 02.12 : il testait les onglets et le glissement de l'accueil, retirés le 22.11 (accueil à 6 cases ; cases contrôlées par ergo et lot_26_11). */
 /* ======== ux_2111 (ancienne page tests/ux_2111.html) ======== */
 Lot.section("ux_2111", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 // Améliorations UX du 21.11 : reprise du positionnement, série (record, rappel), bilan par notion, bouton « plus facile », légendes du clavier.
 const fails=[], ok=(c,m)=>{if(!c)fails.push(m)};
 const _rq=renderQuestion; renderQuestion=function(q,opt){window.__q=q;return _rq(q,opt)};
@@ -75,7 +64,7 @@ const answer=(good)=>{const q=window.__q;const fr=(v)=>{if(Math.abs(v*1e6-Math.r
 try{
 // 1. positionnement : progression, reprise après « fermeture »
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);/* 24.11 : carte des statistiques déjà répondue, sinon elle prend la place des autres cartes */
-startPlacement();const n=state.placement.plan.length;ok(n>=3,"1 plan "+n);
+UI.tuto=1;/* 29.11 : prise en main déjà vue (testée dans la section prise_en_main) */startPlacement();const n=state.placement.plan.length;ok(n>=3,"1 plan "+n);
 ok(/question 1 sur/.test(app.textContent)&&!!app.querySelector(".pbar"),"1 eyebrow et barre");
 document.getElementById("idk").click();document.getElementById("nx").click();
 ok(state.placement.i===1,"1 position gardée "+state.placement.i);
@@ -130,6 +119,16 @@ state.history.push({date:day(),n:1,score:1});ok(/écran d'accueil/.test(returnCa
 UI.installLater=day();ok(returnCard()==="","9 « plus tard » : plus rien");
 state.history.unshift({date:addDays(day(),-2),n:1,score:1});ok(!/rappel/.test(returnCard()),"9 plus de carte rappel");
 screenSettings();ok(!/Un rappel chaque jour/.test(app.textContent),"9 pas de rappel dans les réglages");
+// 9 bis (05.12) : Android hors Chrome (Opera…) → conseil d'ouvrir dans Chrome ; Chrome Android et iPhone → rien
+{const ua0=Object.getOwnPropertyDescriptor(Navigator.prototype,"userAgent"),setUA=(u)=>Object.defineProperty(navigator,"userAgent",{get:()=>u,configurable:true});
+ const UAS={opera:"Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 OPR/85.0.0.0",
+  firefox:"Mozilla/5.0 (Android 14; Mobile; rv:132.0) Gecko/132.0 Firefox/132.0",
+  chrome:"Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+  samsung:"Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36",
+  iphone:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/132.0 Mobile/15E148 Safari/605.1.15"};
+ try{for(const [k,u] of Object.entries(UAS)){setUA(u);delete UI.installed;const c=installCard("bilan"),oui=/ouvre ce site dans <b>Chrome<\/b>/.test(c)&&/Sauvegarder ou transférer/.test(c);
+   ok(oui===(k==="opera"||k==="firefox"),"9 bis install "+k+" : conseil Chrome "+(oui?"affiché":"absent"));}}
+ finally{delete navigator.userAgent;if(navigator.userAgent!==(ua0&&ua0.get.call(navigator)))fails.push("9 bis : UA non rétabli");}}
 }catch(e){fails.push("EXC "+e.message+" "+e.stack)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
@@ -141,7 +140,7 @@ try{
 state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);/* 24.11 : carte des statistiques déjà répondue, sinon elle prend la place des autres cartes */state.placed=true;
 for(const id in state.notions)state.notions[id].lessonSeen=true;
 // 2. visite guidée
-homeTab="today";screenHome();ok(!!document.getElementById("tour")&&/pépite du jour/.test(document.getElementById("tour").textContent) /* 27.11 : « Ta pépite du jour » */&&app.querySelector(".sess-card.tour-hi"),"2 bulle 1 (accueil à cases, 22.11)");
+homeTab="today";screenHome();ok(!!document.getElementById("tour")&&/fouille du jour/.test(document.getElementById("tour").textContent) /* 27.11 : « Ta pépite du jour » ; 29.11 : « Ta récolte du jour » (SEANCE_LABEL_TU) ; 09.12 : « Ta fouille du jour » */&&app.querySelector(".sess-card.tour-hi"),"2 bulle 1 (accueil à cases, 22.11)");
 document.getElementById("tournext").click();/* 26.11 (décision de l'enseignant : Mathélo caché par défaut) : la bulle 2 présente le grade de l'année */ ok(homeTab==="today"&&/grade/.test(document.getElementById("tour").textContent)&&app.querySelector(".elo-band.tour-hi"),"2 bulle 2 sur le grade");
 document.getElementById("tourskip").click();ok(state.tourDone&&!document.getElementById("tour")&&homeTab==="today","2 passer : fini");
 screenHome();ok(!document.getElementById("tour"),"2 plus de visite ensuite");
@@ -152,14 +151,14 @@ ok(state.resume&&state.resume.s.i===1&&state.resume.s.answered===1,"1 séance ga
 session=null;homeTab="today";screenHome();ok(/étape <b>2 sur 3<\/b>/.test(app.innerHTML),"1 carte Reprendre"); /* 25.11 : « étape » (la leçon compte dans le compteur) */
 document.getElementById("resgo").click();ok(session&&session.i===1&&session.ids instanceof Set&&/2 sur 3/.test(app.textContent),"1 reprise à la question 2");
 document.getElementById("idk").click();document.getElementById("nx").click();document.getElementById("idk").click();document.getElementById("nx").click();
-ok(/Réussies/.test(app.textContent)&&!state.resume,"1 bilan : plus de reprise"); /* 28.11 : « Score » → « Réussies » (enseignant) */
+ok(/Score/.test(app.textContent)&&!state.resume,"1 bilan : plus de reprise"); /* 28.11 : « Score » → « Réussies » ; 30.11 : retour à « Score » (enseignant) */
 // 5. format de demain
 ok(/Demain : /.test(app.textContent)&&state.tomorrow&&state.tomorrow.date===addDays(day(),1),"5 format de demain annoncé");
 const other=Object.keys(FORMATS).find(f=>f!==state.today.f);state.tomorrow={date:day(),f:other};delete state.today;ok(Engine.todayFormat(state)===other,"5 promesse tenue le lendemain");
 // 3. paliers
 /* 25.11 (grades de l'année, voulu) : le grade suit les points de l'année et non plus le Mathélo ; tests/grades_annee.html */
 ypSync();state.yp.pts=1700;homeTab="today";screenHome();ok(/Enquêteur\u00a0· 11e/.test(app.textContent)&&/Chercheur dans 100/.test(app.textContent)&&!!app.querySelector(".eb-next .nug-ic") /* 27.11 : pts → 🟡 (pépites) ; 28.11 : 🟡 → mini-pépite dessinée (NUG_IC) */,"3 grade : "+(app.querySelector(".eb-grade")||{}).textContent);
-ok(gradeOf(0).name==="Pousse"&&gradeOf(1100).name==="Explorateur"&&gradeOf(3000).name==="Expert"&&gradeOf(9000).next===null,"3 paliers en points de l'année");
+ok(gradeOf(0).name==="Prospecteur"/* 09.12 : ex-Pousse */&&gradeOf(1100).name==="Explorateur"&&gradeOf(3000).name==="Expert"&&gradeOf(9000).next===null,"3 paliers en points de l'année");
 // 4. bilan de la semaine (simulé un lundi)
 const dd=new Date(day()+"T12:00:00"),dow=(dd.getDay()+6)%7,mon=addDays(day(),-dow);
 state.history=[{date:addDays(mon,-6),n:5,score:4},{date:addDays(mon,-4),n:3,score:2},{date:addDays(mon,-2),n:4,score:4}];state.elo.log=[[addDays(mon,-8),1200],[addDays(mon,-2),1240]];delete state.recapSeen;
@@ -219,11 +218,35 @@ try{
 }catch(e){fails.push("EXC "+e.message)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
+/* ======== prise_en_main (29.11, commentaires de l'auteur : parcours d'introduction au pavé, calcul ou valeur, brouillon) ======== */
+Lot.section("prise_en_main", { html: `<div id="app"></div><pre id="out"></pre>` }, function () {
+const fails=[],okN=[0],ok=(c,m)=>{okN[0]++;if(!c)fails.push(m)};window.scrollTo=()=>{};Element.prototype.scrollIntoView=function(){};
+try{
+delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);statsSet(false);save();
+startPlacement(); ok(/Prise en main · 1 sur 3/i.test(app.textContent)&&!!document.getElementById("kp")&&!!document.getElementById("tskip"),"1 prise en main avant le positionnement, pavé et « Passer »");
+const $=(x)=>document.getElementById(x), type=(v)=>{$("tans").value=v;$("tok").click();};
+type("6"); ok(!!$("tans")&&!$("tans").disabled&&/touche √/.test($("tfb").textContent),"2 « 6 » : on demande la touche √");
+type("√36"); ok($("tans").disabled&&!!$("tmore"),"3 √36 accepté, tâche suivante proposée");
+$("tmore").click(); type("x^2+6x+9"); ok($("tans").disabled&&!!$("tmore"),"4 x^2+6x+9 accepté");
+$("tmore").click(); type("y=3x+5"); ok($("tans").disabled&&$("tnext").className==="btn-primary","4b y=3x+5 accepté (même carte, 29.11 : 3 cartes), Suivant devient principal");
+$("tnext").click(); type("3,45*11"); ok($("tans").disabled,"5 calcul tapé accepté (3,45*11)");
+$("tmore").click(); ok(document.querySelector("#kp.k-num")&&!document.querySelector('#kp [data-k="*"]'),"6 valeur seule : pavé à chiffres, sans ×");
+type("10/16"); ok(!$("tans").disabled&&/irréductible/.test($("tfb").textContent),"7 10/16 refusé (à simplifier)");
+type("0,625"); ok(!$("tans").disabled&&/fraction irréductible/.test($("tfb").textContent),"8 0,625 refusé (fraction demandée)");
+type("5/8"); ok($("tans").disabled,"9 5/8 accepté");
+$("tnext").click(); ok(!!$("scrbtn")&&/De tête/.test(app.textContent),"11 carte brouillon");
+$("tnext").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"12 fin : positionnement, prise en main notée vue");
+state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); ok(/question 1 sur/.test(app.textContent),"13 vue une fois : plus de prise en main");
+delete UI.tuto; uiSave(); state=Engine.newState({system:"CH",grade:11,track:"college",minutes:5});Engine.autoInit(state);save(); startPlacement(); $("tskip").click(); ok(UI.tuto===1&&/question 1 sur/.test(app.textContent),"14 « Passer » : positionnement direct");
+screenSettings(); $("tuto").click(); ok(/Prise en main · 1 sur 3/i.test(app.textContent),"15 rejouable depuis les Réglages"); $("tskip").click(); ok(!!$("tuto"),"16 « Passer » ramène aux Réglages");
+}catch(e){fails.push("EXC "+e.stack)}
+document.getElementById("out").textContent=fails.length?"ÉCHEC\n"+fails.join("\n"):"OK ("+okN[0]+" contrôles)";
+});
 /* ======== placement_type (ancienne page tests/placement_type.html) ======== */
 Lot.section("placement_type", { html: `<main id="app"></main><pre id="log"></pre>` }, function () {
 const L=[];try{window.scrollTo=()=>{};Element.prototype.scrollIntoView=function(){};
 for(const g of [11,12]){ state=Engine.newState({system:"CH",grade:g,track:"college",minutes:5}); Engine.autoInit(state); save();
- startPlacement(); for(let k=0;k<12;k++){ const card=document.querySelector(".ans, input"); if(!card){L.push(g+"e étape "+k+" : pas de champ ; "+document.body.innerText.slice(0,80).replace(/\n/g," "));break;}
+ UI.tuto=1; /* 29.11 */ startPlacement(); for(let k=0;k<12;k++){ const card=document.querySelector(".ans, input"); if(!card){L.push(g+"e étape "+k+" : pas de champ ; "+document.body.innerText.slice(0,80).replace(/\n/g," "));break;}
   const before=document.body.innerText.slice(0,60).replace(/\n/g," "); card.value="5"; card.dispatchEvent(new Event("input",{bubbles:true}));
   const after=document.querySelector(".ans, input"); L.push(g+"e étape "+k+" : "+(after===card?"champ conservé":"CHAMP DISPARU")+" | "+before);
   const ok=document.getElementById("ok")||[...document.querySelectorAll("button")].find(b=>/Valider|Vérifier/.test(b.textContent)); if(ok) ok.click(); const fb=document.querySelector(".feedback, .fb, #fb"); L.push("   retour : "+(fb?fb.textContent.slice(0,50):"AUCUN"));
@@ -387,12 +410,12 @@ try {
   // 1. bonne réponse : pépite + « +N » (N = pépites gagnées), décorative, ne bloque rien
   const r = run(false);
   ok(app.querySelector(".fb.ok"), "1 réponse juste reconnue");
-  ok(r.gain > 0 && r.f && r.f.getAttribute("aria-hidden") === "true" && r.f.textContent.trim() === "+" + r.gain, "1 pépite qui s'envole « +" + r.gain + " » : " + (r.f && r.f.textContent));
+  ok(r.gain > 0 && r.f && r.f.getAttribute("aria-hidden") === "true" && r.f.querySelector("b").textContent.trim() === "+" + r.gain /* 29.11 : + étincelles ✦ décoratives */, "1 pépite qui s'envole « +" + r.gain + " » : " + (r.f && r.f.textContent));
   ok(r.f && getComputedStyle(r.f).pointerEvents === "none", "1 pépite : pointer-events none");
   const nx = document.getElementById("nx"); ok(nx && !nx.disabled, "1 « Continuer » utilisable tout de suite");
   // 28.11 (enseignant) : plus de gerbe à chaque bonne réponse (la pépite suffit) ; pépite plus visible (0,7 s)
   ok(!document.querySelector(".burst"), "1 pas de gerbe à une bonne réponse");
-  ok(r.f && r.f.getAnimations().some((x) => x.effect.getTiming().duration === 700), "1 envol de 0,7 s");
+  ok(r.f && r.f.getAnimations().some((x) => x.effect.getTiming().duration === 1100), "1 envol de 1,1 s (29.11, avant 0,7 s)");
   // 5. barre de séance : glisse jusqu'à la largeur « après la réponse »
   const bar = app.querySelector(".eyebrow .pbar > i"); ok(bar && bar.style.width === "50%" && /width/.test(getComputedStyle(bar).transitionProperty), "5 barre : 50 % avec transition (" + (bar && bar.style.width) + ")");
   // écran suivant de la même séance : part de 50 % (pas de saut en arrière, même pour « Refaire »)

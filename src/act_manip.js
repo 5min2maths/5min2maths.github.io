@@ -68,14 +68,15 @@
     const d2 = (P, Q) => (P[0] - Q[0]) ** 2 + (P[1] - Q[1]) ** 2;
     let lastC = null;
     const right = (C) => near((A[0] - C[0]) * (B[0] - C[0]) + (A[1] - C[1]) * (B[1] - C[1]), 0);
+    let PYCFG; /* 28.11 (nickel 10e, ch. 8) : configuration gardée pour la version de 10e (plus bas) */
     ACTIVE.pyth = {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "L'hypoténuse est le plus grand côté, en face de l'angle droit. Dans un triangle rectangle, l'aire du carré construit sur l'hypoténuse est la somme des aires des carrés construits sur les deux autres côtés : \\(c^2 = a^2 + b^2\\). L'égalité n'est vraie que pour un angle droit : si l'angle est obtus, \\(c^2 > a^2 + b^2\\). Pour trouver une cathète, on soustrait : \\(b^2 = c^2 - a^2\\).", exemple: ["Cathètes 6 et 8 : \\(c^2 = 36 + 64 = 100\\), \\(c = 10\\).", "Hypoténuse 13, cathète 5 : \\(b^2 = 169 - 25 = 144\\), \\(b = 12\\)."] },
       /* 24.11 : calcul d'une cathète, en défi court */
       plus: [{ d: "Triangle rectangle : l'hypoténuse mesure 13 cm et une cathète 5 cm. Longueur de l'autre cathète, en cm ?", ans: 12, ok: "Le carré de l'hypoténuse est la somme des deux autres : b² = 13² − 5² = 169 − 25 = 144, donc b = 12 cm.", no: "Cette fois, on soustrait : 13² − 5², puis la racine carrée." }],
-      predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ce sont les carrés qui s'additionnent, pas les côtés : tu vas le voir avec les aires des carrés." },
+      predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ni 6 + 8 = 14 (on additionne les carrés, pas les côtés), ni 6 · 8 = 48 (c'est une aire, pas une longueur) : tu vas le voir avec les aires des carrés." }, /* 05.12 (lecteur critique ch. 2, n° 4) : 48 = produit, expliqué */
       defis: ["Déplace le sommet C pour que l'angle en C soit droit. Compare l'aire du grand carré à celle des deux autres.", "Trouve une autre position de C où l'angle en C est droit.", "Place C pour que l'angle en C soit plus grand qu'un angle droit (obtus). Que devient l'égalité ?"],
-      play: manip({ W: 320, H: 300,
+      play: manip(PYCFG = { W: 320, H: 300,
         note: "Glisse le point C. On vérifie quand tu le lâches.",
         init: (s) => ({ C: s === 2 ? [2.5, 3.5] : [3, 3] }),
         handles: (st) => [{ x: X(st.C[0]), y: Y(st.C[1]), label: "sommet C", text: "C" }],
@@ -102,6 +103,27 @@
           { q: "Un triangle a des côtés 5, 7 et 9. Est-il rectangle ? Tape 1 pour oui, 0 pour non.", ans: 0, ok: "25 + 49 = 74, différent de 81 : pas d'égalité, donc pas rectangle (réciproque de Pythagore).", no: "Compare 5² + 7² et 9²." },
         ] }),
     };
+    /* 28.11 (nickel 10e, ch. 8 ; plan de cheminement 10e : « ⚠️ Pas de réciproque ») : en 10e, la dernière question ne demande
+       plus si un triangle 5, 7, 9 est rectangle (réciproque, 11e) mais une cathète ; l'angle obtus montre seulement que le
+       théorème exige un angle droit ; le Retiens n'énonce pas l'inégalité c² > a² + b² (règle du 15.11 : ce que la leçon présente). */
+    {
+      const P11 = ACTIVE.pyth, g = PYCFG.goal;
+      const P10 = Object.assign({}, P11, {
+        retiens: Object.assign({}, P11.retiens, { regle: "L'hypoténuse est le plus grand côté, en face de l'angle droit. Dans un triangle rectangle, l'aire du carré construit sur l'hypoténuse est la somme des aires des carrés construits sur les deux autres côtés : \\(c^2 = a^2 + b^2\\). Le théorème ne s'applique que dans un triangle rectangle. Pour trouver une cathète, on soustrait : \\(b^2 = c^2 - a^2\\)." }),
+        play: manip(Object.assign({}, PYCFG, {
+          goal: [g[0], g[1], (st) => ((A[0] - st.C[0]) * (B[0] - st.C[0]) + (A[1] - st.C[1]) * (B[1] - st.C[1]) < -1e-9 ? "Angle obtus : la somme des deux petits carrés n'est plus égale au grand. Le théorème de Pythagore ne s'applique que dans un triangle rectangle." : "")],
+          ask: [PYCFG.ask[0], PYCFG.ask[1], { q: "Un triangle rectangle a une hypoténuse de 10 et une cathète de 6. Combien mesure l'autre cathète ?", ans: 8, ok: "Pour une cathète, on soustrait : 10² − 6² = 100 − 36 = 64, et √64 = 8.", no: "L'hypoténuse est le plus grand côté : 10² − 6², puis la racine." }] })),
+      });
+      const co10 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10;
+      /* 05.12 (lecteur critique ch. 2, n° 5 : la leçon ne préparait ni la distance dans un repère, niveaux 2–3 de 11e) : en 11e CO,
+         une question « plus » (A(0 ; 2), B(6 ; 3)) et le Retiens qui la reprend. Autres classes : inchangé. */
+      const co11 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 11;
+      const P11e = Object.assign({}, P11, {
+        retiens: Object.assign({}, P11.retiens, { regle: P11.retiens.regle + " Dans un repère, on trace le triangle rectangle : ses cathètes sont l'écart des abscisses et l'écart des ordonnées.",
+          exemple: P11.retiens.exemple.concat(["\\(A(0 \\,;\\, 2)\\), \\(B(6 \\,;\\, 3)\\) : écarts 6 et 1, \\(AB^2 = 36 + 1 = 37\\), \\(AB = \\sqrt{37}\\)."]) }),
+        plus: (P11.plus || []).concat([{ d: "Dans un repère, \\(A(0 \\,;\\, 2)\\) et \\(B(6 \\,;\\, 3)\\). Trace le triangle rectangle des écarts : combien vaut \\(AB^2\\) ?", ans: 37, ok: "Écart des abscisses 6, écart des ordonnées 1 : AB² = 6² + 1² = 37, donc AB = √37.", no: "Écart des abscisses : 6 − 0 ; écart des ordonnées : 3 − 2. Puis la somme de leurs carrés." }]) });
+      Object.defineProperty(ACTIVE, "pyth", { get: () => (co10() ? P10 : co11() ? P11e : P11), set: () => {}, enumerable: true, configurable: true });
+    }
   }
 
   // ===================== Fonctions affines : on déplace deux points =====================
@@ -148,7 +170,10 @@
     const lane = (k) => LY - 30 - k * 34;
     ACTIVE.fracconv = {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Fraction → décimal : on divise le numérateur par le dénominateur. Pourcentage : « pour cent », donc sur 100. Pour comparer, on écrit tout de la même manière.", exemple: ["\\(\\frac{3}{8} = 3 : 8 = 0{,}375 = 37{,}5\\,\\%\\).", "\\(\\frac{4}{5} = 0{,}8 = 80\\,\\%\\) ; \\(35\\,\\% = 0{,}35\\).", "\\(\\frac{1}{5} = 0{,}2 < \\frac{3}{8} < 0{,}45\\)."], piege: "Un nombre plus long n'est pas plus grand : \\(0{,}375 < 0{,}4\\)." },
+      retiens: { regle: "Fraction → décimal : on divise le numérateur par le dénominateur. Pourcentage : « pour cent », donc sur 100. Pour comparer, on écrit tout de la même manière. Nombre périodique → fraction : une période d'un chiffre se met sur 9 (\\(0{,}\\overline{3} = \\frac{3}{9} = \\frac{1}{3}\\)) ; la partie entière s'ajoute.", exemple: ["\\(\\frac{3}{8} = 3 \\div 8 = 0{,}375 = 37{,}5\\,\\%\\).", "\\(\\frac{4}{5} = 0{,}8 = 80\\,\\%\\) ; \\(35\\,\\% = 0{,}35\\).", "\\(\\frac{1}{5} = 0{,}2 < \\frac{3}{8} < 0{,}45\\).", "\\(2{,}\\overline{6} = 2 + \\frac{6}{9} = 2 + \\frac{2}{3} = \\frac{8}{3}\\)."], piege: "Un nombre plus long n'est pas plus grand : \\(0{,}375 < 0{,}4\\)." },
+      /* 05.12 (lecteur critique, calibrage ch. 1, n° 5) : les questions des niveaux 2–3 portent sur les nombres périodiques ; deux défis les préparent */
+      plus: [{ d: "\\(0{,}\\overline{3} = 0{,}333\\ldots\\) Avec \\(x = 0{,}\\overline{3}\\), \\(10x - x = 3\\), donc \\(9x = 3\\). Écris \\(x\\) en fraction irréductible (tape-la avec /).", ans: 1 / 3, ok: "9x = 3, donc x = 3/9 = 1/3. Une période d'un chiffre se met sur 9.", no: "9x = 3 : divise 3 par 9, puis simplifie." },
+        { d: "Écris \\(2{,}\\overline{6} = 2{,}666\\ldots\\) en fraction irréductible (tape-la avec /).", ans: 8 / 3, ok: "0,6̄ = 6/9 = 2/3, et 2 + 2/3 = 8/3.", no: "Écris d'abord 0,6̄ sur 9, simplifie, puis ajoute 2 = 6/3." }],
       predict: { q: "Lequel est le plus grand : 3/8, 0,4 ou 35 % ?", choices: ["3/8", "0,4", "35 %"], good: 1, why: "3/8 = 0,375 et 35 % = 0,35 : en écriture décimale, 0,4 est le plus grand. Pour comparer, on écrit tout de la même manière." },
       defis: ["Place 1/2, 1/4 et 3/4 sur la droite.", "Place 0,6, 35 % et 4/5.", "Place 3/8, 0,45 et 1/5."],
       play: manip({ W: 320, H: 190,

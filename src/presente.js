@@ -104,7 +104,7 @@ function pzQuestionFR() {
   const pool = Object.keys(st.notions).filter((id) => ["vu", "encours"].includes(st.notions[id].status) && GEN[id]);
   for (let k = 0; k < 40 && pool.length; k++) {
     const id = pool[Math.floor(Math.random() * pool.length)];
-    let q; try { q = Engine.build(id, 1, 1 + Math.floor(Math.random() * 46655)); } catch (e) { continue; }
+    let q; try { q = Engine.build(id, 1, 1 + Math.floor(Math.random() * 46655), st.profile); } catch (e) { continue; } /* 02.12 : avec le profil français (sinon une forme réservée aux classes romandes pouvait sortir : test separation, 01.12) */
     if (q && q.spec && q.spec.kind === "value" && !q.parts && q.guide && q.guide.length) return Engine.finalize(st, id, q);
   }
   return Engine.finalize(st, "prio", Engine.build("prio", 1, 7));
@@ -125,7 +125,7 @@ function screenDecouvrir() {
 
   <section class="pz-s pz-hero">
     <div class="eyebrow">${PZ.fr() ? "Pour les élèves · de la 6e à la terminale" : "Pour les élèves · 9e à 4e, Collège et MP"}</div>
-    <h1 class="pz-big">${APP_TAGLINE_HTML}.</h1>
+    <h1 class="pz-big">${APP_TAGLINE_HTML}</h1>
     <p class="muted"><b>Environ 5 minutes par jour, juste à ton niveau.</b> Une question choisie pour toi, une correction tout de suite, et l'app t'aide étape par étape quand tu bloques.</p>
     <div class="pz-chips pz-anim"><span>📱 sur ton téléphone</span><span>🙈 sans compte, sans nom</span><span>🆓 gratuit, sans pub</span><span>📚 ${PZ.fr() ? "programmes officiels" : "plan d'études genevois"}</span></div>
     <button type="button" class="btn-primary pz-next">Essayer tout de suite ↓</button>
@@ -141,10 +141,11 @@ function screenDecouvrir() {
   <section class="pz-s">
     <div class="eyebrow">⚙️ Comment ça marche</div><h2>L'app s'adapte à toi</h2>
     <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🎯 Ta pépite du jour</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon trésor.</p></div>
+      <div class="card flat"><b>🎯 ${SEANCE_LABEL_TU}</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon butin.</p></div>
       <div class="card flat"><b>🪜 Pas à pas</b><p class="small">Une erreur ? L'app repère le piège (« tu as pris l'angle extérieur ? ») et te guide, une étape à la fois.</p></div>
       <div class="card flat"><b>✨ À polir</b><p class="small">Chaque question ratée devient une pépite brute qui attend sa revanche : réussis-la du premier coup, elle est polie (deux fois de suite si tu es à l'aise).</p></div>
-      <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et les notions : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
+      <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et le chapitre : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
+      <div class="card flat"><b>📈 Ma progression</b><p class="small">Chaque chapitre de ton année et tes « Je sais… » : à découvrir, en cours, automatisme acquis, consolidé. Les mêmes que dans la grille de Jour J.</p></div>
     </div>
   </section>
 
@@ -182,7 +183,7 @@ function pzSolve(box) {
   const trap = q.traps && q.traps[0] && q.traps[0].m ? q.traps[0].m : "";
   box.innerHTML = `<div class="card stack par-pb pz-q"><div class="qmeta"><span class="chip">${n ? esc(n.label) : "Problème"}</span><button type="button" class="btn-ghost small" id="pzother2">Un autre ↻</button></div>
     <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
-    <div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small"><li>« Qu'est-ce qu'on cherche ? »</li><li>« Qu'est-ce que tu sais déjà, dans l'énoncé ? »</li><li>« Tu peux m'expliquer ce que tu as essayé ? »</li></ul></div>
+    ${Parents.ask(q, null, "votre enfant")}
     ${G.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si votre enfant bloque.</span><div id="pzhints" class="stack"></div><button type="button" class="btn-sec small" id="pzhint">Dévoiler l'indice 1 / ${G.length}</button></div>` : ""}
     ${trap ? `<div class="par-diag"><b>🔎 Un piège fréquent</b><div class="small">${escT(trap)}</div></div>` : ""}
     <details class="par-fold par-sol"><summary>🔑 La solution complète (pour vous)</summary><div class="sol">${q.sol}</div></details></div>`;
@@ -230,7 +231,7 @@ function screenParents() {
       <p><b>4 jours de pratique sur 7.</b> Belle régularité !</p>
       <p class="par-gems">${typeof NUG_IC === "string" ? NUG_IC : ""} Cette semaine, votre enfant a trouvé <b>38 pépites</b> et en a poli <b>2</b>.</p>
       <div><b>Ce qui a été travaillé</b><ul class="plain par-list small"><li>• Équations du 1er degré</li><li>• Théorème de Pythagore</li></ul></div>
-      <div class="par-fete"><span>🏅</span><div><b>À fêter</b><div class="small">Une erreur enfin réussie : une pépite polie !</div></div></div></div>
+      <div class="par-fete"><span>🏅</span><div><b>À fêter</b><div class="small">Une erreur corrigée : une pépite polie !</div></div></div></div>
     <p class="small"><b>Ce que vous ne verrez pas</b> : ni notes, ni niveau, ni heures de connexion, ni liste de fautes. L'effort et les progrès, c'est tout.</p>
   </section>
 
@@ -255,7 +256,7 @@ function screenParents() {
     <div class="eyebrow">🚀 Mise en route</div><h2>Trois étapes, une seule fois</h2>
     <ol class="pz-list pz-anim"><li><b>Installez l'app sur son téléphone</b> (QR code ci-dessous).</li>
     <li><b>Choisissez ensemble</b> sa classe, le chapitre en cours et la date de la prochaine évaluation.</li>
-    <li><b>Chaque semaine</b>, il vous envoie son lien : dans l'app, Mon trésor → « 👪 Envoyer à mes parents ». Il voit exactement ce que vous verrez.</li></ol>
+    <li><b>Chaque semaine</b>, il vous envoie son lien : dans l'app, Mon butin → « 👪 Envoyer à mes parents ». Il voit exactement ce que vous verrez.</li></ol>
     <p class="small muted">Plusieurs enfants ? Leurs liens se rangent côte à côte, sur votre téléphone seulement.</p>
   </section>
 
@@ -291,7 +292,7 @@ function pzCoverage() {
   /* Chapitres du plan de l'année (total) : CO « 9C.. », Collège « M3C.. », lycée français « 2.. / 1.. / T.. ». */
   const total = (p) => {
     const ref = Engine.refOf(p), L = (typeof THEME_LABEL !== "undefined" && THEME_LABEL[ref]) || {};
-    const pre = ref === "CO" ? p.grade + "C" : ref === "MATU" ? "M" + (p.grade - 11) + "C" : ref === "FR" && p.grade >= 10 ? { 10: "2", 11: "1", 12: "T" }[p.grade] : null;
+    const pre = ref === "CO" ? p.grade + "C" : ref === "MATU" ? "M" + (p.grade - 11) + "C" : ref === "FR" ? { 6: "C6", 7: "C5", 8: "C4", 9: "C3", 10: "2", 11: "1", 12: "T" }[p.grade] : null; /* 09.12 : vrais chapitres au collège français aussi (FR_CHAPITRES) */
     /* 25.11 (agent col34) : en 3e–4e MA1, les chapitres faits seulement de notions MA2 (4e : complexes, suites et séries) ne sont pas au plan. */
     const ma1 = ref === "MATU" && p.grade >= 14 && p.niv !== "R", OT = typeof ORDRE_THEME !== "undefined" ? ORDRE_THEME : {};
     const inPlan = (k) => !ma1 || NOTIONS.some((n) => n.niv !== "R" && ["MATU", "MATU_ALT", "MATU_REP"].some((m) => (OT[m] || {})[n.id] === k));
@@ -302,7 +303,7 @@ function pzCoverage() {
     try {
       const c = Engine.catalog(p).filter((x) => x.current), isNew = (x) => (placeOf(x, p) || [0])[0] === p.grade;
       nw = c.filter(isNew).length; rep = c.length - nw; tot = total(p);
-      const ref = Engine.refOf(p), pre = ref === "CO" ? "CO." + p.grade + "C" : ref === "MATU" ? "MATU.M" + (p.grade - 11) + "C" : null;
+      const ref = Engine.refOf(p), pre = ref === "CO" ? "CO." + p.grade + "C" : ref === "MATU" ? "MATU.M" + (p.grade - 11) + "C" : ref === "FR" ? "FR." + { 6: "C6", 7: "C5", 8: "C4", 9: "C3", 10: "2", 11: "1", 12: "T" }[p.grade] : null; /* 09.12 : France, chapitres de l'année seulement */
       ch = new Set(c.map((x) => x.theme).filter((k) => (pre ? k.startsWith(pre) : true))).size;
     } catch (e) {}
     return [l, nw, rep, ch, tot];
@@ -339,7 +340,7 @@ function screenEnseignants() {
   <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
 
   <section class="pz-s pz-hero">
-    <div class="eyebrow">👩‍🏫 ${PZ.fr() ? "Pour les enseignant·es · collège et lycée" : "Pour les enseignant·es · secondaire I et II"}</div>
+    <div class="eyebrow">👩‍🏫 ${PZ.fr() ? "Pour les enseignantes et enseignants · collège et lycée" : "Pour les enseignantes et enseignants · secondaire I et II"}</div>
     <h1 class="pz-big">Un entraînement quotidien,<br><span class="mark">aligné sur votre programme</span>,<br>que vos élèves font vraiment.</h1>
     <p class="muted">Environ 5 minutes par jour sur le téléphone : des questions au niveau de chaque élève, une correction immédiate et une aide pas à pas. Pour vous, aucune préparation ni correction, et aucune donnée d'élève à gérer.</p>
     <div class="pz-nums pz-anim"><div><span class="pz-num" id="pznn" data-to="${nNotions}">${nNotions}</span><small>notions</small></div><div><span class="pz-num" data-to="${nClasses}">${nClasses}</span><small>${PZ.fr() ? "classes, de la 6e à la terminale" : "classes, de la 9e à la 4e (CO, Collège, MP)"}</small></div><div><span class="pz-num" data-to="0">0</span><small>compte à créer</small></div></div>
@@ -374,7 +375,8 @@ function screenEnseignants() {
     <div class="pz-cov pz-anim" id="pzcov">${pzCovHtml(cov)}</div>
     <div class="pz-grid pz-anim">
       <div class="card flat"><b>🏫 « En ce moment en classe »</b><p class="small">L'élève reconnaît son chapitre à un exercice typique : environ 2 questions sur 3 portent alors dessus.</p></div>
-      <div class="card flat"><b>📝 « Jour J »</b><p class="small">Il donne la date et les notions de votre évaluation : révision jour après jour, puis un sujet de préparation corrigé.</p></div>
+      <div class="card flat"><b>📝 « Jour J »</b><p class="small">Il donne la date et le chapitre de votre évaluation : révision jour après jour, puis un sujet de préparation corrigé, avec la grille « Je sais… » (avant / test rapide / après).</p></div>
+      <div class="card flat"><b>📈 « Ma progression »</b><p class="small">Les chapitres de l'année, et pour chacun les « Je sais… » ${PZ.fr() ? "du programme" : "du plan d'études"} avec leur état : à découvrir, en cours, automatisme acquis, consolidé.</p></div>
     </div>
   </section>
 
@@ -408,7 +410,7 @@ function screenEnseignants() {
     <div class="eyebrow">🧭 Honnêtement</div><h2>Ce que l'app ne fait pas</h2>
     <div class="pz-grid pz-anim">
       <div class="card flat"><b>Remplacer le cours</b><p class="small">Elle entraîne ce qui a été vu en classe ; elle n'introduit pas une notion à votre place.</p></div>
-      <div class="card flat"><b>Noter vos élèves</b><p class="small">Pas de note ni de classement. Les pépites (le travail de l'année, elles ne se perdent jamais) sont le seul score de l'élève ; son niveau est dit en mots (« en bonne voie », « solide »…) dans Mon trésor. Pas une évaluation.</p></div>
+      <div class="card flat"><b>Noter vos élèves</b><p class="small">Pas de note ni de classement. Les pépites (le travail de l'année, elles ne se perdent jamais) sont le seul score de l'élève ; son niveau est dit en mots (« en bonne voie », « solide »…) dans Mon butin. Pas une évaluation.</p></div>
       <div class="card flat"><b>Suivre une classe</b><p class="small">Il n'y a pas de tableau de bord enseignant : sans compte, aucune donnée nominative ne remonte.</p></div>
       <div class="card flat"><b>Tout évaluer</b><p class="small">Constructions, raisonnements rédigés et démonstrations restent l'affaire de la classe.</p></div>
     </div>

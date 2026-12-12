@@ -173,7 +173,7 @@ Avant le choix, comme au premier tour :
 - Suite (27.11) : « Pépitemaths » jugé collé ; Pépimaths, Pépitix, Mathépite proposés (libres) ; l'enseignant trouve les noms
   avec « maths » trop scolaires. Proposition en cours : nom « Pépite » seul, slogan « Deviens une pépite en maths », adresse
   mapepite.ch / mapepite.app (libres ; pepite.* pris). Mots courts de l'or (Filon, Carat, Oro) pris. L'enseignant réfléchit ;
-  idée : faire voter la 11LS en décembre. Marque « Pépite » (éducation / logiciels) à vérifier sur Swissreg et INPI.
+  idée : faire voter la classe pilote en décembre. Marque « Pépite » (éducation / logiciels) à vérifier sur Swissreg et INPI.
 
 ## ✅ NOM CHOISI (27.11, enseignant : « oui c'est ça le truc ! ») : **Pépite²** — dit « Pépite au carré »
 - Slogan : « Deviens une pépite en maths ». Triple sens : pépite, carré des maths (x²), « c'est carré » (maîtrisé).

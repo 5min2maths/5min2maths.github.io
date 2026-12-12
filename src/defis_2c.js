@@ -191,7 +191,7 @@
     if (triv(p) || triv(rho) || Math.abs(p) > 40 || (Q[0] === h && Q[1] === k) || triv(Q[0]) || triv(Q[1]) || P.some((x) => x === 0)) return null;
     return PB("Le point " + M("T" + pt(P[0], P[1])) + " est sur le cercle " + M("\\Gamma : " + circ(h, k, r)) + ".",
       [["a) Pente de la tangente à " + M("\\Gamma") + " en " + M("T"), m], ["b) Ordonnée à l'origine de cette tangente", p], ["c) Rayon du cercle de centre " + M("Q" + pt(Q[0], Q[1])) + " tangent à cette droite (exact ou au centième)", rho, Number.isInteger(r6(rho * 100)) ? 0 : 0.01]],
-      ["Trouve le centre C du cercle (complète les carrés). La tangente en T est perpendiculaire au rayon CT : pente = −1 ÷ (pente de CT).", "c) Le rayon cherché est la distance de Q à la tangente : écris-la sous la forme ax + by + c = 0 et utilise |a·x_Q + b·y_Q + c| ÷ √(a² + b²)."],
+      ["Trouve le centre C du cercle (complète les carrés). La tangente en T est perpendiculaire au rayon CT : pente = −1 ÷ (pente de CT).", "c) Le rayon cherché est la distance de Q à la tangente : écris-la sous la forme ax + by + c = 0 et utilise \\(|a·x_Q + b·y_Q + c| ÷ √(a^2 + b^2)\\)."],
       "Centre " + M("C" + pt(h, k)) + " ; " + M("\\overrightarrow{CT} = (" + u + " \\,;\\, " + v + ")") + ", pente de " + M("CT") + " : " + M(F(v / u)) + ". a) " + M("m = " + F(m)) + ". b) " + M("y = " + F(m) + "x + p") + " passe par " + M("T") + " : " + M("p = " + P[1] + " - " + pr(m) + " \\cdot " + pr(P[0]) + " = " + F(p)) + ". c) Tangente : " + M(poly([u, 0]).replace(/x$/, "x") + sg(v) + "y" + sg(-(u * P[0] + v * P[1])) + " = 0") + ", distance " + M("\\frac{|" + u + " \\cdot " + pr(Q[0]) + sg(v) + " \\cdot " + pr(Q[1]) + sg(-(u * P[0] + v * P[1])) + "|}{" + r + "} = " + F(rho)) + ".");
   });
 
@@ -205,7 +205,7 @@
     const Ny = Y0 + Math.ceil(ns), N2 = Math.ceil(ns) + pk([8, 12, 15, 20]), t2 = (Math.pow(k, 1 / N2) - 1) * 100, Vn = ctx.c0 * Math.pow(1 + t / 100, n);
     return PB(ctx.w + " était de " + M(N(ctx.c0)) + " " + ctx.u + " en " + Y0 + " ; " + ctx.pro + " augmente de " + M(N(t) + " \\,\\%") + " par an.",
       [["a) " + ctx.lab + " en " + (Y0 + n) + " (" + ctx.rdw + ")", Math.round(Vn), 1], ["b) En quelle année dépassera-t-on " + M(N(S)) + " " + ctx.u + " ?", Ny], ["c) Quel taux annuel (en %, au centième) ne ferait atteindre ce seuil qu'en " + (Y0 + N2) + " ?", Math.round(t2 * 100) / 100, 0.01]],
-      ["Chaque année, on multiplie par 1 + " + Td(t) + "/100 = " + Td(1 + t / 100) + " : V(n) = " + Td(ctx.c0) + " · " + Td(1 + t / 100) + "ⁿ.", "b) Résous " + Td(1 + t / 100) + "ⁿ > " + Td(k) + " avec le logarithme. c) (1 + t)^" + N2 + " = " + Td(k) + " : prends la racine " + N2 + "-ième."],
+      ["Chaque année, on multiplie par 1 + " + Td(t) + "/100 = " + Td(1 + t / 100) + " : V(n) = " + Td(ctx.c0) + " · " + Td(1 + t / 100) + "ⁿ.", "b) Résous " + Td(1 + t / 100) + "ⁿ > " + Td(k) + " avec le logarithme. c) \\((1 + t)^{" + N2 + "} = " + N(k) + "\\) : prends la racine " + N2 + "-ième."],
       "a) " + M(N(ctx.c0) + " \\cdot " + N(r6(1 + t / 100)) + "^{" + n + "} \\approx " + N(Math.round(Vn))) + ". b) " + M(N(r6(1 + t / 100)) + "^n > \\frac{" + N(S) + "}{" + N(ctx.c0) + "} = " + N(k) + " \\iff n > \\frac{\\log " + N(k) + "}{\\log " + N(r6(1 + t / 100)) + "} \\approx " + N(Math.round(ns * 100) / 100)) + ", donc " + M("n = " + Math.ceil(ns)) + " : en " + Ny + ". c) " + M("(1 + t)^{" + N2 + "} = " + N(k) + " \\iff t = \\sqrt[" + N2 + "]{" + N(k) + "} - 1 \\approx " + N(Math.round(t2 * 100) / 100) + " \\,\\%") + ".");
   });
   PX("expfrac", () => { /* E5.3 : exposant rationnel d'un quotient de racines, écriture avec une racine, valeur numérique */
@@ -219,7 +219,7 @@
     const val = 2 ** num;
     return PB("Soit " + M("a > 0") + " et " + M("E = \\dfrac{" + rt(t[0]) + " \\cdot " + rt(t[1]) + "}{" + rt(t[2]) + " \\cdot " + rt(t[3]) + "}") + ".",
       [["a) " + M("E = a^r") + " : valeur de " + M("r") + " (fraction)", r], ["b) On écrit " + M("E = " + an + " \\cdot \\sqrt[" + D + "]{a^m}") + " avec " + M("0 < m < " + D) + " : valeur de " + M("m"), m], ["c) Valeur de " + M("E") + " pour " + M("a = " + 2 ** D), val]],
-      ["Écris chaque racine comme une puissance : ⁿ√(a^e) = a^(e/n). Produit : on additionne les exposants ; quotient : on soustrait.", "b) Sépare l'exposant en partie entière et reste : " + T(r) + " = " + n0 + " + " + m + "/" + D + ". c) " + 2 ** D + " = 2^" + D + "."],
+      ["Écris chaque racine comme une puissance : \\(\\sqrt[n]{a^e} = a^{e/n}\\). Produit : on additionne les exposants ; quotient : on soustrait.", "b) Sépare l'exposant en partie entière et reste : " + T(r) + " = " + n0 + " + " + m + "/" + D + ". c) \\(" + 2 ** D + " = 2^{" + D + "}\\)."],
       M("E = a^{" + t.map(([n, e]) => frac(e, n)).slice(0, 2).join(" + ") + " - " + frac(t[2][1], t[2][0]) + " - " + frac(t[3][1], t[3][0]) + "}") + ", a) " + M("r = " + F(r)) + ". b) " + M("a^{" + F(r) + "} = " + an + " \\cdot a^{" + frac(m, D) + "} = " + an + " \\sqrt[" + D + "]{a^{" + m + "}}") + ", " + M("m = " + m) + ". c) " + M("(2^{" + D + "})^{" + F(r) + "} = 2^{" + num + "} = " + N(val)) + ".");
   });
 
@@ -282,14 +282,14 @@
     if (triv(K) || L > 9) return null;
     return PB("Résous l'équation " + M("\\log_{" + b ** m + "} x " + (plus ? "+" : "-") + " \\log_{" + b + "} x = " + K) + ".",
       [["a) " + M("\\log_{" + b ** m + "} x = c \\cdot \\log_{" + b + "} x") + " : valeur de " + M("c") + " (fraction)", 1 / m], ["b) Valeur de " + M("\\log_{" + b + "} x"), y], ["c) Solution " + M("x") + " (fraction acceptée)", x]],
-      ["Changement de base : log_" + b ** m + " x = log_" + b + " x ÷ log_" + b + " " + b ** m + ".", "Remplace, puis résous l'équation du 1er degré en y = log_" + b + " x. Enfin x = " + b + "^y."],
+      ["Changement de base : \\(\\log_{" + b ** m + "} x = \\log_{" + b + "} x ÷ \\log_{" + b + "} " + b ** m + "\\).", "Remplace, puis résous l'équation du 1er degré en \\(y = \\log_{" + b + "} x\\). Enfin \\(x = " + b + "^y\\)."],
       "a) " + M("\\log_{" + b + "} " + b ** m + " = " + m) + ", donc " + M("\\log_{" + b ** m + "} x = \\frac{1}{" + m + "} \\log_{" + b + "} x") + ". b) " + M("\\left(\\frac{1}{" + m + "} " + (plus ? "+" : "-") + " 1\\right) y = " + K + " \\iff y = " + y) + ". c) " + M("x = " + b + "^{" + y + "} = " + F(x)) + ".");
   });
   PX("logbase", () => { /* E7.3 : a^(x + p) = b^x → x = log_{b/a}(a^p) */
     const [a, b] = pk([[2, 3], [2, 5], [3, 5], [3, 7], [2, 7], [5, 7], [3, 4], [4, 5]]), p = pk([2, 3]), x = (p * Math.log(a)) / (Math.log(b) - Math.log(a));
     return PB("Résous l'équation " + M(a + "^{x + " + p + "} = " + b + "^x") + ".",
       [["a) On écrit la solution " + M("x = \\log_c d") + " : valeur de " + M("c") + " (fraction acceptée)", b / a], ["b) Valeur de " + M("d"), a ** p], ["c) Valeur de " + M("x") + " (au millième)", Math.round(x * 1000) / 1000, 0.001]],
-      ["Développe : " + a + "^(x + " + p + ") = " + a + "^x · " + a ** p + ". Regroupe les puissances d'exposant x d'un côté.", "(" + b + "/" + a + ")^x = " + a ** p + " ⟺ x = log_(" + b + "/" + a + ") " + a ** p + " = ln " + a ** p + " ÷ ln(" + b + "/" + a + ")."],
+      ["Développe : \\(" + a + "^{x + " + p + "} = " + a + "^x · " + a ** p + "\\). Regroupe les puissances d'exposant x d'un côté.", "\\((" + b + "/" + a + ")^x = " + a ** p + "\\) ⟺ \\(x = \\log_{" + b + "/" + a + "} " + a ** p + "\\) = ln " + a ** p + " ÷ ln(" + b + "/" + a + ")."],
       M(a + "^x \\cdot " + a ** p + " = " + b + "^x \\iff \\left(\\frac{" + b + "}{" + a + "}\\right)^x = " + a ** p) + ", a) b) " + M("x = \\log_{" + frac(b, a) + "} " + a ** p) + ". c) " + M("x = \\frac{\\ln " + a ** p + "}{\\ln " + frac(b, a) + "} \\approx " + N(Math.round(x * 1000) / 1000)) + ".");
   });
 

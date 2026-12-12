@@ -1,4 +1,4 @@
-// Générateurs recalibrés sur les référentiels (CO : PER / plan Budé ; Collège : programme CdG 2021 et
+// Générateurs recalibrés sur les référentiels (CO : PER / plan de l'établissement ; Collège : programme CdG 2021 et
 // épreuves communes SISM ; MP : PEE). Chargé après generators.js : complète et remplace des entrées de GEN.
 // Niveaux : 1 = question de base du chapitre, 2 = question type d'épreuve, 3 = question exigeante (LS / MA2).
 
@@ -74,11 +74,14 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     let g = "";
     if (o.grid !== false) for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(y0), X(x), Y(y1), "f-grid");
     if (o.grid !== false) for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(x0), Y(y), X(x1), Y(y), "f-grid");
+    /* 30.11 (lot figures 2 : axe des x caché sous l'aire coloriée d'une intégrale) : surfaces sous les axes et les courbes. */
+    (o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
     g += L(X(x0), Y(0), X(x1), Y(0)) + L(X(0), Y(y0), X(0), Y(y1));
     const Xi = (px) => x0 + ((px - 10) / (W - 20)) * (x1 - x0);
     /* 24.11 soir (galerie : « 10 » et « −1 » sur une courbe raide) : test plus fin, y compris quand la courbe traverse la
        boîte du chiffre entre deux échantillons (courbe presque verticale). */
     const near = (cx, cy, hw = 9) => fns.some((F) => { let prev = null; for (let px = cx - hw; px <= cx + hw; px += 0.5) { const v = F.f(Xi(px)); if (!isFinite(v)) { prev = null; continue; } const d = Y(v) - cy; if (Math.abs(d) < 8 || (prev !== null && prev * d < 0 && Math.abs(prev - d) < 400)) return true; prev = d; } return false; });
+    const TB = []; // 30.11 : boîtes des chiffres des axes (les noms des points les évitent)
     let tk = ""; /* chiffres des axes : dessinés après les courbes, avec un liseré (classe f-tick) pour rester lisibles */
     if (o.numbers) {
       /* 24.11 (agent MP 4e : chiffres de l'axe sur la courbe là où elle coupe l'axe) : si la courbe passe sur le chiffre,
@@ -89,11 +92,11 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
            chiffre deviendrait ambigu (essayé, « 1 2 3 » serrés). */
         const hw = 3 + 3 * String(x).length;
         const c = [[0, 9], [0, -9]].find(([dx, dy]) => !near(X(x) + dx, Y(0) + dy, hw)) || [0, 9];
-        tk += t(X(x) + c[0], c[1] > 0 ? Y(0) + 13 : Y(0) - 5, x, "f-txt f-tick", "middle", 10); }
+        tk += t(X(x) + c[0], c[1] > 0 ? Y(0) + 13 : Y(0) - 5, x, "f-txt f-tick", "middle", 10); TB.push([X(x) - hw, (c[1] > 0 ? Y(0) + 13 : Y(0) - 5) - 8, X(x) + hw, (c[1] > 0 ? Y(0) + 13 : Y(0) - 5) + 1]); }
       for (let y = Math.ceil(y0); y <= y1; y++) if (y && y % (o.step || 1) === 0) {
         const c = [[-10, 0], [10, 0]].find(([dx, dy]) => !near(X(0) + dx, Y(y) + dy)) || [-10, 0];
         const dot = pts.some((p) => p[0] === 0 && Math.abs(p[1] - y) < 0.5) ? 4 : 0; /* point posé sur l'axe à cette hauteur : chiffre écarté du disque */
-        tk += t(c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot, Y(y) + 4 + c[1], y, "f-txt f-tick", c[0] > 0 ? "start" : "end", 10); }
+        tk += t(c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot, Y(y) + 4 + c[1], y, "f-txt f-tick", c[0] > 0 ? "start" : "end", 10); { const w = 6 * String(y).length, x0 = c[0] > 0 ? X(0) + 4 + dot : X(0) - 4 - dot - w; TB.push([x0, Y(y) - 4, x0 + w, Y(y) + 5]); } }
     } else if (o.ticks !== false) {
       for (let x = Math.ceil(x0); x <= x1; x++) g += L(X(x), Y(0) - 3, X(x), Y(0) + 3);
       for (let y = Math.ceil(y0); y <= y1; y++) g += L(X(0) - 3, Y(y), X(0) + 3, Y(y));
@@ -110,13 +113,13 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
       }
       g += '<path d="' + d + '" class="' + (F.cls || (k ? "f-line" : "f-accent")) + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"' + (F.dash ? ' stroke-dasharray="5 4"' : "") + "/>";
     });
-    (o.polys || []).forEach((Q) => (g += P(Q.map(([x, y]) => [X(x), Y(y)]), "f-fill2")));
     // Cercles entiers (22.11 : les demi-cercles tracés comme deux fonctions s'arrêtaient avant l'axe) : [cx, cy, r, cls].
     (o.circles || []).forEach(([cx, cy, r, cls]) => (g += '<ellipse cx="' + X(cx).toFixed(1) + '" cy="' + Y(cy).toFixed(1) + '" rx="' + (X(cx + r) - X(cx)).toFixed(1) + '" ry="' + (Y(cy) - Y(cy + r)).toFixed(1) + '" class="' + (cls || "f-blue") + '" fill="none" stroke-width="2.4" clip-path="url(#' + id + ')"/>'));
     (o.segs || []).forEach(([xa, ya, xb, yb, cls]) => (g += L(X(xa), Y(ya), X(xb), Y(yb), cls || "f-line", 'stroke-width="2"')));
     (o.vlines || []).forEach((x) => (g += L(X(x), Y(y0), X(x), Y(y1), "f-line", 'stroke-dasharray="4 4"')));
     (o.hlines || []).forEach((y) => (g += L(X(x0), Y(y), X(x1), Y(y), "f-line", 'stroke-dasharray="4 4"')));
     g += tk; /* 24.11 soir : après les asymptotes aussi (le « 1 » disparaissait sous x = 1 en traitillé) */
+    (o.tags || []).forEach(([x, y, s]) => (g += t(X(x), Y(y) + 5, s, "f-txt f-tick", "middle", 14))); /* 30.11 : nom d'une courbe (f, g), sans point */
     // 24.11 (robot : « C » sortait du cadre à droite) : l'étiquette passe à gauche du point près du bord droit, en dessous près du haut.
     /* 24.11 soir (galerie : « P » posé sur la courbe) : nom du point dans le premier coin libre (haut droite, haut gauche, bas droite,
        bas gauche), en restant dans le cadre et hors des chiffres de l'axe des y. */
@@ -124,8 +127,33 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
       g += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="4" class="f-dot"/>';
       if (!s) return;
       const px = X(x), py = Y(y), cand = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18) && !(o.numbers && sx < 0 && x >= 0 && px - X(0) < 34) && !(o.numbers && sx > 0 && x < 0 && X(0) - px < 34));
-      const ok = cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
-      g += t(px + ok[0] * 7, ok[1] < 0 ? py - 7 : py + 16, s, "f-txt", ok[0] > 0 ? "start" : "end", 12);
+      /* 30.11 (lot figures 2 : « A » posé sur la corde, sur le segment [AB], sur le cercle) : le coin libre évite aussi les
+         segments, les cercles et les courbes limitées à [from ; to] (la corde était prolongée par le test). */
+      const busy = (cx, cy) => fns.some((F) => { for (let qx = cx - 6; qx <= cx + 6; qx += 0.5) { const xv = Xi(qx); if ((F.from !== undefined && xv < F.from) || (F.to !== undefined && xv > F.to)) continue; const v = F.f(xv); if (isFinite(v) && Math.abs(Y(v) - cy) < 8) return true; } return false; })
+        || (o.segs || []).concat((o.polys || []).flatMap((Q) => Q.map((p, i) => [p[0], p[1], Q[(i + 1) % Q.length][0], Q[(i + 1) % Q.length][1]]))).some(([xa, ya, xb, yb]) => { const ax = X(xa), ay = Y(ya), bx = X(xb), by = Y(yb), dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax) * dx + (cy - ay) * dy) / l2)); return Math.hypot(ax + u * dx - cx, ay + u * dy - cy) < 9; })
+        || (y0 < 0 && y1 > 0 && Math.abs(cy - Y(0)) < 9) || (x0 < 0 && x1 > 0 && Math.abs(cx - X(0)) < 9)
+        || TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])
+        || (o.circles || []).some(([ccx, ccy, r]) => { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r), e = Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry); return Math.abs(e - 1) * Math.min(rx, ry) < 10; });
+      let ok = cand.find(([sx, sy]) => !busy(px + sx * 11, py + sy * 11)), far = 0;
+      if (!ok) { ok = cand.find(([sx, sy]) => !busy(px + sx * 17, py + sy * 17)); if (ok) far = 6; } // coins proches pris : un cran plus loin
+      // 30.11 : coins pris (point au bord du cadre, sur un cercle et un segment) : au-dessus, en dessous, à gauche, à droite.
+      const ax = [[0, -1, px, py - 10, "middle"], [0, 1, px, py + 18, "middle"], [-1, 0, px - 9, py + 4, "end"], [1, 0, px + 9, py + 4, "start"]].find(([sx, sy, tx0, ty0, an]) => ty0 > 12 && ty0 < H - 2 && (an !== "start" || px < W - 24) && (an !== "end" || px > 24) && !busy(px + sx * 12, py + sy * 12));
+      if (ax && !ok) { g += t(ax[2], ax[3], s, "f-txt", ax[4], 12); return; }
+      let o2 = ok || cand.find(([sx, sy]) => !near(px + sx * 11, py + sy * 11, 6)) || cand[0] || [px > W - 24 ? -1 : 1, py < 18 ? 1 : -1];
+      /* 01.12 b (robot, cercletan-1-chn : « A » posé sur [AB], point sur le cercle ET au bout du segment, près de l'axe des y) :
+         tout est pris → le coin le plus DÉGAGÉ (plus grande distance aux segments, cercles, axes ; chiffres de l'axe exclus),
+         au lieu du premier coin, qui pouvait être sur le segment. */
+      if (!ok && busy(px + o2[0] * 11, py + o2[1] * 11)) {
+        const gap = (cx, cy) => { let m = 99; const sg = (o.segs || []).concat((o.polys || []).flatMap((Q) => Q.map((p, i) => [p[0], p[1], Q[(i + 1) % Q.length][0], Q[(i + 1) % Q.length][1]])));
+          for (const [xa, ya, xb, yb] of sg) { const ax0 = X(xa), ay0 = Y(ya), dx = X(xb) - ax0, dy = Y(yb) - ay0, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax0) * dx + (cy - ay0) * dy) / l2)); m = Math.min(m, Math.hypot(ax0 + u * dx - cx, ay0 + u * dy - cy)); }
+          for (const [ccx, ccy, r] of o.circles || []) { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r); m = Math.min(m, Math.abs(Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry) - 1) * Math.min(rx, ry)); }
+          if (y0 < 0 && y1 > 0) m = Math.min(m, Math.abs(cy - Y(0))); if (x0 < 0 && x1 > 0) m = Math.min(m, Math.abs(cx - X(0)));
+          if (TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])) m = 0; return m; };
+        const all = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18));
+        let best = null; for (const [sx, sy] of all) for (const d of [11, 17]) { const v = gap(px + sx * d, py + sy * d); if (!best || v > best[0] + 0.5) best = [v, sx, sy, d]; }
+        if (best && best[0] > gap(px + o2[0] * 11, py + o2[1] * 11)) { o2 = [best[1], best[2]]; far = best[3] > 11 ? 6 : 0; }
+      }
+      g += t(px + o2[0] * (7 + far), o2[1] < 0 ? py - 7 - far : py + 16 + far, s, "f-txt", o2[0] > 0 ? "start" : "end", 12);
     });
     return svg(W, H, g, o.label || "graphique");
   };
@@ -155,13 +183,15 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, ex = cx + r * Math.cos(-a), ey = cy + r * Math.sin(-a);
     let g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
     g += '<path d="M' + cx + "," + cy + " L" + (cx + r) + "," + cy + " A" + r + "," + r + " 0 " + (deg > 180 ? 1 : 0) + ",0 " + ex.toFixed(1) + "," + ey.toFixed(1) + ' Z" class="f-fill2"/>';
-    g += t(cx + r / 2, cy + 16, lr) + (lang ? t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12) : "");
+    g += t(cx + r / 2, cy + 16, lr) + (lang ? (deg < 70 ? t((cx + (r + 8) * Math.cos(a / 2)).toFixed(1), (cy - (r + 8) * Math.sin(a / 2) + 4).toFixed(1), lang, "f-accent f-txt", "start", 12) : t(cx + 18, cy - 8, lang, "f-accent f-txt", "start", 12)) : ""); // 30.11 (audit) : secteur étroit, « 30° » coupé par le rayon → hors du disque, sur la bissectrice
     return svg(300, 190, g, "secteur");
   };
   // Boule.
+  /* 30.11 (même règle que le cône) : étiquette au bout du rayon, hors de la boule (au-dessus de l'équateur en pointillé, elle
+     était à 20 px de son rayon ; sur le rayon, une étiquette longue « r = 2,5 cm » coupait le cercle). */
   FIG.sphere = function (lr) {
-    let g = '<circle cx="150" cy="90" r="70" class="f-shape"/><ellipse cx="150" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
-    g += L(150, 90, 220, 90, "f-accent") + t(185, 66, lr, "f-accent f-txt"); // 28.11 : au-dessus de l'équateur en pointillé (l'étiquette le chevauchait)
+    let g = '<circle cx="140" cy="90" r="70" class="f-shape"/><ellipse cx="140" cy="90" rx="70" ry="18" class="f-line" fill="none" stroke-dasharray="4 4"/>';
+    g += L(140, 90, 210, 90, "f-accent", 'stroke-width="2"') + '<circle cx="140" cy="90" r="2.5" fill="var(--ink)"/>' + t(216, 95, lr, "f-accent f-txt", "start");
     return svg(300, 180, g, "boule");
   };
   // Prisme droit à base triangulaire : lb = base du triangle, lh = sa hauteur, lH = longueur du prisme.
@@ -175,11 +205,13 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     const T = [[0, 0], [b0, 0], [cx0, h0]];
     const scr = (p, z, ox, oy) => [ox + p[0] * u + z * u * ez[0], oy - p[1] * u - z * u * ez[1]];
     // minimums lisibles
-    const sx = Math.max(1, 30 / (b0 * u)), sy = Math.max(1, 24 / (h0 * u)), sz = Math.max(1, 26 / (H0 * u * kz));
+    let sx = Math.max(1, 30 / (b0 * u)); const sy = Math.max(1, 24 / (h0 * u)), sz = Math.max(1, 26 / (H0 * u * kz));
+    /* 30.11 (audit des figures : triangle aiguille, « 10 cm » coupé par le flanc) : schéma, hauteur du triangle ≤ 1,1 × base */
+    if (!right && (h0 * sy) / (b0 * sx) > 1.1) sx = (h0 * sy) / (1.1 * b0);
     if (Math.max(sx, sy, sz) > 1.45) forced = true;
     const b1 = b0 * sx, h1 = h0 * sy, H1 = H0 * sz; T[1][0] = b1; T[2][0] = cx0 * sx; T[2][1] = h1;
     u = Math.min(u, 200 / (b1 + H1 * ez[0]), 130 / (h1 + H1 * ez[1]));
-    const ox = right && lh ? 76 : 40, oy = 16 + h1 * u + H1 * u * ez[1];
+    const lwh = String(lh || "").length * 7.6, ox = lh ? Math.max(40, 30 + lwh) + (right ? 6 : 0) : 40, oy = 16 + h1 * u + H1 * u * ez[1];
     const F = T.map((p) => scr(p, 0, ox, oy)), B = T.map((p) => scr(p, H1, ox, oy));
     // Face latérale du côté i → i+1 vue si sa normale sortante pointe vers l'observateur (direction de fuite).
     const vis = [0, 1, 2].map((i) => { const P1 = T[i], Q1 = T[(i + 1) % 3]; return (Q1[1] - P1[1]) * Math.cos(phi) - (Q1[0] - P1[0]) * Math.sin(phi) > 1e-9; });
@@ -193,7 +225,9 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     if (right) g += FIG.rightMark(F[0], F[1], F[2], 10);
     else if (lh) { const foot = scr([T[2][0], 0], 0, ox, oy); g += L(F[2][0].toFixed(1), F[2][1].toFixed(1), foot[0].toFixed(1), foot[1].toFixed(1), "f-accent", 'stroke-dasharray="5 4"'); }
     g += t(((F[0][0] + F[1][0]) / 2).toFixed(1), (F[0][1] + 18).toFixed(1), lb);
-    g += right ? t((F[0][0] - 8).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 4).toFixed(1), lh, "f-accent f-txt", "end") : t((F[2][0] + 6).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 10).toFixed(1), lh, "f-accent f-txt", "start");
+    g += right ? t((F[0][0] - 8).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 4).toFixed(1), lh, "f-accent f-txt", "end") : (() => { /* 30.11 (audit des figures : « 10 cm » coupé par les arêtes cachées vues à travers la face avant) : hauteur en cote
+      à gauche du triangle, de la couleur de son pointillé */ const x = F[0][0] - 12, A = 'style="stroke:var(--margin)"';
+      return L(x.toFixed(1), F[0][1].toFixed(1), x.toFixed(1), F[2][1].toFixed(1), "f-line", A) + L((x - 4).toFixed(1), F[0][1].toFixed(1), (x + 4).toFixed(1), F[0][1].toFixed(1), "f-line", A) + L((x - 4).toFixed(1), F[2][1].toFixed(1), (x + 4).toFixed(1), F[2][1].toFixed(1), "f-line", A) + t((x - 6).toFixed(1), ((F[0][1] + F[2][1]) / 2 + 5).toFixed(1), lh, "f-accent f-txt", "end"); })();
     g += t(((F[1][0] + B[1][0]) / 2 + 8).toFixed(1), ((F[1][1] + B[1][1]) / 2 + 14).toFixed(1), lH, "f-txt", "start");
     if (forced) g += t(316, (oy + 26).toFixed(0), "(pas à l'échelle)", "f-txt", "end", 10);
     return svg(320, Math.round(oy + 32), g, right ? "prisme droit à base triangle rectangle" : "prisme");
@@ -321,7 +355,7 @@ Object.assign(GEN, {
     let p, q; do { p = R.int(2, 9); q = R.int(2, 9); } while (p === q || gcd(p, q) !== 1);
     if (d === 1) return { q: "Détermine le PGDC de " + M(g * p) + " et " + M(g * q) + ".", spec: { kind: "value", value: g }, traps: [TRAP(g * p * q, "Ça, c'est le PPMC (le plus petit multiple commun). Le PGDC est le plus grand nombre qui divise les deux."), TRAP(g * p * g * q, "C'est le produit des deux nombres. Le PGDC est un diviseur commun : il est plus petit que chacun d'eux.")], sol: M(g * p + " = " + g + " \\cdot " + p) + " et " + M(g * q + " = " + g + " \\cdot " + q) + " : PGDC " + M("= " + g) + ".", guide: pgdcGuide(g * p, g * q, g) };
     if (d === 2) return { q: "Détermine le PPMC de " + M(g * p) + " et " + M(g * q) + ".", spec: { kind: "value", value: g * p * q }, traps: [TRAP(g, "Ça, c'est le PGDC (le plus grand diviseur commun). Le PPMC est le plus petit multiple commun : il est plus grand que les deux nombres."), TRAP(g * p * g * q, "Le produit est bien un multiple commun, mais pas le plus petit : divise-le par le PGDC.")], sol: "PPMC " + M("= \\frac{" + g * p + " \\cdot " + g * q + "}{\\text{PGDC}} = \\frac{" + g * p * g * q + "}{" + g + "} = " + g * p * q) + ".",
-      guide: [GS("D'abord le PGDC de " + M(g * p) + " et " + M(g * q) + " : ?", g, M(g * p + " = " + g + " \\cdot " + p) + ", " + M(g * q + " = " + g + " \\cdot " + q) + " : PGDC " + M("= " + g) + "."), GS("Le produit des deux nombres : " + M(g * p + " \\cdot " + g * q) + " = ?", g * p * g * q, M(g * p + " \\cdot " + g * q + " = " + g * p * g * q) + "."), GS("PPMC = produit : PGDC. Combien ?", g * p * q, M(g * p * g * q + " : " + g + " = " + g * p * q) + ".")] };
+      guide: [GS("D'abord le PGDC de " + M(g * p) + " et " + M(g * q) + " : ?", g, M(g * p + " = " + g + " \\cdot " + p) + ", " + M(g * q + " = " + g + " \\cdot " + q) + " : PGDC " + M("= " + g) + "."), GS("Le produit des deux nombres : " + M(g * p + " \\cdot " + g * q) + " = ?", g * p * g * q, M(g * p + " \\cdot " + g * q + " = " + g * p * g * q) + "."), GS("PPMC = produit ÷ PGDC. Combien ?", g * p * q, M(g * p * g * q + " : " + g + " = " + g * p * q) + ".")] };
     if (R.rand() < 0.5) {
       const a = R.pick([6, 8, 9, 10, 12, 15]), b = R.pick([4, 6, 10, 14, 16, 20]); if (a === b) return GEN.arith(3);
       const l = (a * b) / gcd(a, b);
@@ -335,7 +369,7 @@ Object.assign(GEN, {
     if (d === 1) {
       const n = R.pick([4, 5, 6]), xs = Array.from({ length: n }, () => R.int(2, 20)), sum = xs.reduce((a, b) => a + b, 0);
       if ((sum * 2) % n) return GEN.diagr(1);
-      return { guide: [GS("Somme des valeurs ?", sum, M(xs.join(" + ") + " = " + sum) + "."), GS("Moyenne = somme : nombre de valeurs (" + n + ") ?", sum / n, M(sum + " : " + n + " = " + dec(sum / n)) + ".")], q: "Calcule la moyenne de la série : " + M(xs.join(" ; ")) + ".", spec: { kind: "value", value: sum / n },
+      return { guide: [GS("Somme des valeurs ?", sum, M(xs.join(" + ") + " = " + sum) + "."), GS("Moyenne = somme ÷ nombre de valeurs (" + n + ") ?", sum / n, M(sum + " : " + n + " = " + dec(sum / n)) + ".")], q: "Calcule la moyenne de la série : " + M(xs.join(" ; ")) + ".", spec: { kind: "value", value: sum / n },
         traps: [TRAP(sum, "C'est la somme des valeurs. Pour la moyenne, divise-la par le nombre de valeurs (" + n + ")."), TRAP(((s) => n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2)([...xs].sort((x, y) => x - y)), "Ça, c'est la médiane (la valeur du milieu). La moyenne, c'est la somme des valeurs divisée par leur nombre.")], sol: M("\\frac{" + xs.join(" + ") + "}{" + n + "} = \\frac{" + sum + "}{" + n + "} = " + dec(sum / n)) + "." };
     }
     if (d === 2) {
@@ -794,7 +828,7 @@ Object.assign(GEN, {
     if (d === 2) {
       const r = [R.nz(-3, 3), R.nz(-4, 4), R.nz(-5, 5)], a = R.pick([1, 2, -1]); if (new Set(r).size < 3) return GEN.polyfact(2);
       const P = pscale(pmul(pmul([1, -r[0]], [1, -r[1]]), [1, -r[2]]), a);
-      return { guide: [GS("Essaie les diviseurs du terme constant. Avec " + M("x = " + r[0]) + ", combien vaut " + M("P(" + r[0] + ")") + " ?", 0, "0 : " + M(r[0]) + " est racine."), GS("Après Horner par " + M(xm(r[0])) + ", le trinôme a deux racines. Leur produit ?", r[1] * r[2], M(r[1] * r[2]) + "."), { ask: "Ensemble des solutions ? (sépare par « ; »)", spec: { kind: "set", values: r }, sol: M("S = \\{" + [...r].sort((u, v) => u - v).join(" ; ") + "\\}") + "." }], q: "Résous " + M(poly(P) + " = 0") + ". Cherche d'abord une racine évidente.", spec: { kind: "set", values: r }, traps: [{ s: [r[1], r[2]], m: "N'oublie pas la racine évidente " + M(r[0]) + " : elle est aussi solution." }], sol: "Racine évidente : " + M("x = " + r[0]) + " (diviseur du terme constant, " + M("P(" + r[0] + ") = 0") + "). Horner par " + M(xm(r[0])) + ", puis le trinôme restant : " + M("S = \\{" + [...r].sort((u, v) => u - v).join(" ; ") + "\\}") + "." };
+      return { guide: [GS("Essaie les diviseurs du terme constant. Avec " + M("x = " + r[0]) + ", combien vaut " + M("P(" + r[0] + ")") + " ?", 0, "0 : " + M(r[0]) + " est racine."), GS("Après Horner par " + M(xm(r[0])) + ", le trinôme a deux racines. Leur produit ?", r[1] * r[2], M(r[1] * r[2]) + "."), { ask: "Ensemble des solutions ? (sépare par « ; »)", spec: { kind: "set", values: r }, sol: M("S = \\{" + [...r].sort((u, v) => u - v).join(" ; ") + "\\}") + "." }], q: "Résous " + M(poly(P) + " = 0") + ". Cherche d'abord une racine évidente.", spec: { kind: "set", values: r }, traps: [{ s: [r[1], r[2]], m: "N'oublie pas la racine évidente trouvée au départ : elle est aussi solution." }], sol: "Racine évidente : " + M("x = " + r[0]) + " (diviseur du terme constant, " + M("P(" + r[0] + ") = 0") + "). Horner par " + M(xm(r[0])) + ", puis le trinôme restant : " + M("S = \\{" + [...r].sort((u, v) => u - v).join(" ; ") + "\\}") + "." };
     }
     if (R.rand() < 0.5) {
       const a = R.int(1, 3), b = R.int(a + 1, 5);
@@ -829,7 +863,7 @@ Object.assign(GEN, {
     if (d === 1) {
       const r = R.nz(-6, 6), b = R.nz(-5, 5), x = R.nz(-6, 6); if (x === r) return GEN.eqrat(1);
       const a = b * (x - r);
-      return { guide: [GS("Valeur interdite (le dénominateur s'annule) ?", r, M("x \\ne " + r) + "."), GS("On multiplie par " + M(xm(r)) + " : " + M(a + " = " + b + "(" + xm(r) + ")") + ". Combien vaut " + M(xm(r)) + " ?", x - r, M(a + " : " + par(b) + " = " + (x - r)) + "."), { ask: "Ensemble des solutions ? (sépare par « ; », ou « aucune »)", spec: { kind: "set", values: [x] }, sol: M("S = \\{" + x + "\\}") + "." }], q: "Résous " + M("\\frac{" + a + "}{" + xm(r) + "} = " + b) + ".", spec: { kind: "set", values: [x] }, traps: [{ s: [r], m: "C'est la valeur interdite : elle annule le dénominateur." }, { s: [a / b - r], m: "Attention au signe : " + M(xm(r) + " = " + (x - r)) + " donne " + M("x = " + x) + "." }], sol: "Domaine " + M("x \\ne " + r) + " ; " + M(a + " = " + b + "(" + xm(r) + ")") + " donc " + M("x = " + x) + "." };
+      return { guide: [GS("Valeur interdite (le dénominateur s'annule) ?", r, M("x \\ne " + r) + "."), GS("On multiplie par " + M(xm(r)) + " : " + M(a + " = " + b + "(" + xm(r) + ")") + ". Combien vaut " + M(xm(r)) + " ?", x - r, M(a + " : " + par(b) + " = " + (x - r)) + "."), { ask: "Ensemble des solutions ? (sépare par « ; », ou « aucune »)", spec: { kind: "set", values: [x] }, sol: M("S = \\{" + x + "\\}") + "." }], q: "Résous " + M("\\frac{" + a + "}{" + xm(r) + "} = " + b) + ".", spec: { kind: "set", values: [x] }, traps: [{ s: [r], m: "C'est la valeur interdite : elle annule le dénominateur." }, { s: [a / b - r], m: "Attention au signe en isolant " + M("x") + " : " + M("x - a = c") + " donne " + M("x = c + a") + "." }], sol: "Domaine " + M("x \\ne " + r) + " ; " + M(a + " = " + b + "(" + xm(r) + ")") + " donc " + M("x = " + x) + "." };
     }
     if (d === 2) {
       const p = R.nz(-5, 5), q = R.nz(-5, 5), A = R.nz(-5, 5), B = R.nz(-5, 5);

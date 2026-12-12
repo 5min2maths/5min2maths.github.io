@@ -120,7 +120,7 @@
             traps: [TR(n * k, "Il faut replacer la virgule : " + N(a) + " a " + nd(a) + " décimale(s)."), TR(r6(v / 10), "Le résultat a autant de décimales que " + N(a) + " (pas plus).")] }); },
       () => { const p = r6(R.int(5, 95) / 20), n = R.int(3, 12), c = pk([["Un stylo coûte", "stylos"], ["Un ticket de bus coûte", "tickets"], ["Un croissant coûte", "croissants"]]), v = r6(p * n);
         return Qv(c[0] + " " + M(C(p)) + " CHF. Combien coûtent " + M(n) + " " + c[1] + " (en CHF) ?", v, M(n + " \\cdot " + C(p) + " = " + C(v)) + " CHF.",
-          { ctx: "achat", guide: [G("Prix de " + M(n) + " " + c[1] + " : " + M(n + " \\cdot " + C(p)) + " = ?", v, M(C(v)) + " CHF.")], traps: [TR(r6(p + n), "On multiplie le prix par le nombre d'objets."), TR(r6(Math.round(p * 100) * n), "Replace la virgule (les centimes).")] }); },
+          { ctx: "achat", guide: [G("En centimes : " + M(C(p)) + " CHF = " + M(Math.round(p * 100)) + " ct. " + M(n + " \\cdot " + Math.round(p * 100)) + " = ?", Math.round(p * 100) * n, M(Math.round(p * 100) * n) + " ct."), G("Et en CHF (100 ct = 1 CHF) ?", v, M(C(v)) + " CHF.")], /* 05.12 (vote 👎 decmul 1 ; audit du 04.12 : pas à pas d'une seule étape = la question) */ traps: [TR(r6(p + n), "On multiplie le prix par le nombre d'objets."), TR(r6(Math.round(p * 100) * n), "Replace la virgule (les centimes).")] }); },
       () => { const a = dec(0.5, 99, pk([1, 2])), f = pk([10, 100, 1000, 0.1, 0.01]), v = r6(a * f);
         return Qv("Calcule : " + M(N(a) + " \\cdot " + N(f)), v, f >= 1 ? "Multiplier par " + N(f) + " : la virgule se déplace de " + Math.log10(f) + " rang" + (f > 10 ? "s" : "") + " vers la droite, " + M(N(v)) + "." : "Multiplier par " + N(f) + ", c'est diviser par " + N(1 / f) + " : la virgule se déplace vers la gauche, " + M(N(v)) + ".",
           { ctx: "puissance10", guide: [G("La virgule se déplace de combien de rangs ?", Math.abs(Math.round(Math.log10(f))), Math.abs(Math.round(Math.log10(f))) + " rang(s), vers la " + (f >= 1 ? "droite (le nombre grandit)." : "gauche (le nombre devient plus petit).")), G("Résultat ?", v, M(N(v)) + ".")],
@@ -217,7 +217,8 @@
           { ctx: c[1], guide: [G("Écart = plus grand − plus petit : " + M(bb + " - " + par(a)) + " = ?", vv, M(bb + " + " + -a + " = " + vv) + ".")], traps: [TR(bb + a, "Soustraire un négatif, c'est ajouter : " + bb + " − (" + a + ") = " + bb + " + " + -a + "."), TR(-vv, "Un écart est positif.")] }); },
     ],
     3: [
-      () => { const xs = Array.from({ length: 5 }, () => nz(-12, 12)), v = xs.reduce((s, x) => s + x, 0), pos = xs.filter((x) => x > 0).reduce((s, x) => s + x, 0), neg = xs.filter((x) => x < 0).reduce((s, x) => s + x, 0);
+      () => { let xs; do xs = Array.from({ length: 5 }, () => nz(-12, 12)); while (xs.filter((x) => x < 0).length < 2 || xs.filter((x) => x > 0).length < 2); /* 28.11 (audit 10e) : « 7 + 11 + 9 + 4 + 8 » sortait (que des positifs) */
+        const v = xs.reduce((s, x) => s + x, 0), pos = xs.filter((x) => x > 0).reduce((s, x) => s + x, 0), neg = xs.filter((x) => x < 0).reduce((s, x) => s + x, 0);
         const e = xs.map((x, i) => (i === 0 ? String(x) : x < 0 ? " - " + -x : " + " + x)).join("");
         return Qv("Calcule : " + M(e), v, "On regroupe les positifs (" + M(pos) + ") et les négatifs (" + M(neg) + ") : " + M(pos + " + " + par(neg) + " = " + v) + ".",
           { ctx: "regrouper", guide: [G("Somme des termes positifs ?", pos, M(pos) + "."), G("Somme des termes négatifs ?", neg, M(neg) + "."), G("Total ?", v, M(v) + ".")], traps: [TR(pos - neg, "Les termes négatifs se soustraient : total = " + pos + " + (" + neg + ")."), TR(-v, "Vérifie le signe.")] }); },

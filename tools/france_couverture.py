@@ -25,44 +25,70 @@ MAP = {
     # 5e (2026)
     "5e.NC.11": ["tradexpr", "progcalc"], "5e.EG.05": ["empil"], "5e.EG.20": ["bissec6"], "5e.EG.31": ["hauteurs5"], "5e.EG.29": ["aire1", "hauteurs5"], "5e.PF.11": ["tabform5"], "5e.PF.12": ["tabform5"], "5e.PF.14": ["tabform5", "lectgraph"], "5e.PF.15": ["tabform5"], "5e.EG.06": ["empil"], "5e.EG.25": ["mediatrice"], "5e.EG.28": ["mediatrice"], "5e.NC.33": ["automat"], "5e.NC.47": ["automat"], "5e.NC.55": ["motifs"], "5e.NC.56": ["motifs"], "5e.NC.57": ["motifs"], "5e.NC.58": ["automat"], "5e.NC.62": ["structexpr"],
     # 4e (attendus 2019)
-    "4e-2019.NC.21": ["premiers"], "4e-2019.NC.22": ["structexpr"], "4e-2019.NC.25": ["probeq", "progcalc"], "4e-2019.EG.07": ["thales4e", "cos4e", "pyth"],
-    "4e-2019.PF.04": ["prop", "agrand", "ratio"],
+    "4e-2019.NC.21": ["premiers"], "4e-2019.NC.22": ["structexpr"], "4e-2019.NC.25": ["probeq", "progcalc"],
+    "4e-2019.PF.04": ["prop", "agrand", "thales4e"],  # 04.12 : Thalès (triangles emboîtés)
+    "4e-2019.PF.02": ["prop", "ratio"],  # 04.12 après-midi : ratio remis en 4e (programme 2020, partager selon un ratio = quatrième proportionnelle)
+    "4e-2019.EG.05": ["repere"], "4e-2019.EG.07": ["thales4e", "cos4e", "pyth", "pythrec"], "4e-2019.NC.16": ["agrand", "pyth", "pythfig", "carres", "racenc"],  # 04.12 : se repérer dans un pavé droit (repere, formes de 4e) ; réciproque de Pythagore
     # 3e (attendus 2019)
     "3e-2019.NC.02": ["fracops", "autodnb"], "3e-2019.NC.07": ["premiers", "divcrit"], "3e-2019.NC.10": ["idrem", "factor", "autodnb"],
     "3e-2019.PF.01": ["linfn"], "3e-2019.PF.12": ["linfn"], "3e-2019.PF.09": ["affine", "linfn"], "3e-2019.PF.02": ["pctvar", "linfn"],
-    # 2nde (2026)
-    "2nde.AP.03": ["algopy"], "2nde.AP.06": ["algopy"], "2nde.AP.07": ["algopy", "stats"], "2nde.AP.08": ["algopy"], "2nde.NC.10": ["ratio", "tauxevol", "compdiff"], "2nde.AU.01": ["compdiff"],
-    "2nde.GE.01": ["vect3e"], "2nde.GE.02": ["vect3e"], "2nde.GE.03": ["vect3e"], "2nde.GE.05": ["vect3e"], "2nde.GE.06": ["vect3e", "vecgeo"], "2nde.GE.07": ["vect3e", "cart"],
-    "2nde.GE.08": ["droites", "vect3e"], "2nde.GE.09": ["droites", "vect3e"], "2nde.AN.08": ["tabvar", "lectgraph"], "2nde.AN.09": ["tabvar", "lectgraph"],
-    "2nde.AN.05": ["tabsignes", "ineq1"], "2nde.SP.05": ["stats", "diagr"], "2nde.SP.07": ["probcond"], "2nde.SP.11": ["probcond"], "2nde.SP.12": ["probcond", "proba2"],
-    "2nde.SP.13": ["probcond", "proba2"], "2nde.SP.14": ["probcond"], "2nde.SP.10": ["probcond"], "2nde.AN.12": ["tabvar", "lectgraph"], "2nde.AN.06": ["ineq", "lectgraph"], "2nde.AU.18": ["affine", "linfn"], "2nde.AU.10": ["eq1", "eq2fact", "ineq1"],
-    # 1re spécialité (2026)
-    "1re.AU.06": ["ineq1", "affzero", "ineq2", "tabsignes"], "1re.AU.07": ["distrib", "factor", "idrem"], "1re.AU.09": ["lectgraph", "tabvar"], "1re.AU.13": ["diagr", "stats", "quartiles"],
-    "1re.AU.15": ["stats", "quartiles"], "1re.AU.16": ["probcond", "probtot"], "1re.AU.17": ["probcond", "probtot"],
+    # 04.12 (/contenu, 3e française « prête pour le test ») : se repérer sur une sphère (repere, formes de 3e) ; deux épreuves (proba2) ;
+    # proportionnalité en géométrie (Thalès, triangles semblables, homothéties) ; passer d'une représentation d'une fonction à une autre
+    "3e-2019.EG.03": ["repere"], "3e-2019.DP.04": ["proba", "proba2"], "3e-2019.PF.03": ["prop", "thales", "simil"],
+    "3e-2019.PF.05": ["fimg", "tabval", "lectgraph"], "3e-2019.PF.06": ["fimg", "tabval", "lectgraph"], "3e-2019.PF.07": ["fimg", "tabval", "lectgraph"],
+    # 2nde (2026) — 04.12 après-midi (/contenu, 2nde « prête pour le test ») : catalogue de 2nde (FR_HIDE[10]) ; automatismes AU.19–AU.30
+    # (géométrie, statistiques, probabilités) ajoutés au référentiel le 04.12 (tools/referentiels_fr.py)
+    "2nde.AU.01": ["compdiff"], "2nde.AU.02": ["fracops"], "2nde.AU.03": ["puiss"], "2nde.AU.04": ["fracconv"], "2nde.AU.05": ["ordgr"], "2nde.AU.06": ["ordgr"],
+    "2nde.AU.07": ["ucomp"], "2nde.AU.08": ["parenth"], "2nde.AU.09": ["distrib", "idrem", "factor"], "2nde.AU.10": ["eq1", "eq2fact", "ineq1"], "2nde.AU.11": ["formule"],
+    "2nde.AU.12": ["valnum"], "2nde.AU.13": ["pct"], "2nde.AU.14": ["pct"], "2nde.AU.15": ["tauxevol"], "2nde.AU.16": ["lectgraph"], "2nde.AU.17": ["fimg"], "2nde.AU.18": ["affine"],
+    "2nde.AU.19": ["absval", "ensembles"], "2nde.AU.20": ["vect3e", "cart"], "2nde.AU.21": ["valnum"], "2nde.AU.22": ["pyth", "thales", "cart"], "2nde.AU.23": ["trigo"], "2nde.AU.24": ["statfreq", "lectgraph"],
+    "2nde.AU.25": ["stats", "quartiles"], "2nde.AU.26": ["quartiles"], "2nde.AU.27": ["proba"], "2nde.AU.28": ["proba"], "2nde.AU.29": ["proba"], "2nde.AU.30": ["proba"],
+    "2nde.NC.01": ["multdiv"], "2nde.NC.02": ["fracops"], "2nde.NC.03": ["ensembles", "absval"], "2nde.NC.04": ["ensembles"], "2nde.NC.05": ["decarr"], "2nde.NC.06": ["decarr"],
+    "2nde.NC.07": ["puiss", "rac", "fracops"], "2nde.NC.08": ["formule"], "2nde.NC.09": ["factor", "distrib", "idrem", "eq2fact"], "2nde.NC.10": ["compdiff", "tauxevol"],
+    "2nde.NC.11": ["ineq1"], "2nde.NC.12": ["eq1", "ineq1", "eq2fact"],
+    "2nde.GE.02": ["vect3e"], "2nde.GE.03": ["vect3e"], "2nde.GE.04": ["cart"], "2nde.GE.05": ["vect3e"], "2nde.GE.06": ["vect3e"], "2nde.GE.07": ["vect3e", "cart"],
+    "2nde.GE.08": ["droites"], "2nde.GE.09": ["droites"], "2nde.GE.11": ["droites", "vect3e"], "2nde.GE.12": ["droites"], "2nde.GE.13": ["droitesinter"],
+    "2nde.AN.01": ["fimg"], "2nde.AN.02": ["modaff"], "2nde.AN.03": ["fref", "absval"], "2nde.AN.04": ["fref", "lectgraph"], "2nde.AN.05": ["tabsignes"], "2nde.AN.06": ["lectgraph"],
+    "2nde.AN.07": ["fref"], "2nde.AN.08": ["tabvar", "lectgraph"], "2nde.AN.09": ["tabvar", "lectgraph"], "2nde.AN.11": ["affzero"], "2nde.AN.12": ["tabvar"], "2nde.AN.13": ["fref", "absval"], "2nde.AN.14": ["fref"],
+    "2nde.SP.01": ["pct", "statfreq"], "2nde.SP.02": ["tauxevol", "pct"], "2nde.SP.03": ["tauxevol"], "2nde.SP.04": ["tauxevol"], "2nde.SP.05": ["stats"], "2nde.SP.06": ["stats", "quartiles"],
+    "2nde.SP.07": ["probcond"], "2nde.SP.08": ["probcond"], "2nde.SP.11": ["probcond"], "2nde.SP.12": ["probcond"], "2nde.SP.13": ["probcond"], "2nde.SP.14": ["probcond"],
+    "2nde.AP.03": ["algopy"], "2nde.AP.05": ["algopy"], "2nde.AP.06": ["algopy"], "2nde.AP.07": ["algopy", "stats"], "2nde.AP.08": ["algopy"],
+    # 1re spécialité (2026) — 05.12 nuit (/contenu, 1re « prête pour le test ») : catalogue de 1re (FR_HIDE[11] : pctvar, probtot, varalea,
+    # ineq1… retirés) ; chaque capacité saisissable rattachée à une notion du catalogue de 1re (Jour J complet)
+    "1re.AU.01": ["tauxevol", "pctvar"], "1re.AU.02": ["tauxevol", "pctvar"], "1re.AU.03": ["tauxevol", "pctvar"], "1re.AU.04": ["tauxevol", "pctvar"], "1re.AU.05": ["eq2", "eq2fact"],
+    "1re.AU.08": ["lectgraph"], "1re.AU.14": ["lectgraph", "quartiles"], "1re.AL.03": ["suitedef", "suitearith", "suitegeo"], "1re.AL.06": ["suitedef"], "1re.AL.07": ["ineq2", "affzero"],
+    "1re.AL.08": ["trinfact"], "1re.AL.09": ["trinfact", "eq2fact", "eq2disc"], "1re.AL.10": ["eq2disc", "f2formes", "optim", "f2", "inter"], "1re.AN.03": ["nbderive"],
+    "1re.AN.13": ["expfn", "expderiv"], "1re.GE.01": ["pscal"], "1re.GE.06": ["cercle"], "1re.GE.07": ["cercle"], "1re.SP.02": ["condbayes"], "1re.SP.03": ["probarbre"], "1re.SP.05": ["vaesp"], "1re.SP.06": ["vaesp"],
+    "1re.AU.06": ["affzero", "ineq2", "eq2"], "1re.AU.07": ["distrib", "factor", "idrem"], "1re.AU.09": ["lectgraph", "tabvar"], "1re.AU.13": ["stats", "quartiles", "lectgraph"],
+    "1re.AU.15": ["stats", "quartiles"], "1re.AU.16": ["probcond", "condbayes"], "1re.AU.17": ["probcond", "condbayes"],
     "1re.AL.01": ["suitedef"], "1re.AL.02": ["suitedef", "suitearith", "suitegeo"], "1re.AL.04": ["suitearith", "suitegeo", "suitesomme"], "1re.AL.05": ["suitearith", "suitegeo"],
     "1re.AN.01": ["tauxvar"], "1re.AN.02": ["nbderive", "tangente"], "1re.AN.04": ["tangente"], "1re.AN.05": ["tangente"], "1re.AN.06": ["derivref", "derivregles", "derivprodquot"],
-    "1re.AN.07": ["variations"], "1re.AN.09": ["variations", "posrelc"], "1re.AN.08": ["optimderiv", "optim"], "1re.AN.10": ["variations", "f2"], "1re.AN.11": ["expfn"], "1re.AN.12": ["expderiv"],
+    "1re.AN.07": ["variations"], "1re.AN.09": ["variations", "posrelc"], "1re.AN.08": ["optimderiv", "optim"], "1re.AN.10": ["variations", "f2", "f2formes"], "1re.AN.11": ["expfn"], "1re.AN.12": ["expderiv"],
     "1re.AN.13": ["expderiv"], "1re.AN.14": ["expderiv", "suitegeo"], "1re.AN.15": ["trigrad"], "1re.AN.16": ["trigrad"],
-    "1re.GE.02": ["pscal"], "1re.GE.03": ["pscal"], "1re.GE.04": ["droitenorm"], "1re.GE.05": ["droitenorm"], "1re.GE.08": ["droitenorm", "pscal", "cart"],
-    "1re.SP.01": ["probtot", "condbayes"], "1re.SP.04": ["probarbre"], "1re.SP.07": ["vaesp", "varalea"], "1re.SP.08": ["vaesp", "varalea"], "1re.SP.09": ["vaesp", "varalea"],
+    "1re.GE.02": ["pscal"], "1re.GE.03": ["pscal"], "1re.GE.04": ["droitenorm"], "1re.GE.05": ["droitenorm"], "1re.GE.08": ["droitenorm", "pscal", "cercle"],
+    "1re.SP.01": ["condbayes", "probcond"], "1re.SP.04": ["probarbre"], "1re.SP.07": ["vaesp"], "1re.SP.08": ["vaesp"], "1re.SP.09": ["vaesp"],
     # Tle spécialité (texte 2026 du JSON ; 2019 en vigueur, contenus voisins)
     "Tle.AG.01": ["denombr", "combi"], "Tle.AG.02": ["denombr", "combi"], "Tle.AG.04": ["colin"], "Tle.AG.05": ["posrel"], "Tle.AG.06": ["colin"], "Tle.AG.07": ["colin"],
     "Tle.AG.08": ["colin", "vect3d"], "Tle.AG.10": ["distances", "pscal3d"], "Tle.AG.11": ["distances"], "Tle.AG.12": ["pscal3d", "plans"], "Tle.AG.13": ["droite3d"],
     "Tle.AG.14": ["plans"], "Tle.AG.15": ["pscal3d", "distances"], "Tle.AG.16": ["posrel", "colin"],
     "Tle.AN.01": ["suitelim"], "Tle.AN.02": ["recurrence"], "Tle.AN.03": ["suitelim", "suitegeo"], "Tle.AN.04": ["limites", "limitinf", "suitelim"], "Tle.AN.05": ["asymptotes"],
     "Tle.AN.06": ["derivcomp", "lnexp"], "Tle.AN.10": ["derivseconde"], "Tle.AN.11": ["tvi"], "Tle.AN.12": ["tvi", "suitelim"], "Tle.AN.13": ["lnfr", "lnexp"],
-    "Tle.AN.14": ["lnfr", "etudelnexp", "croissance"], "Tle.AN.15": ["trigfr"], "Tle.AN.16": ["trigfr"], "Tle.AN.17": ["trigfr"], "Tle.AN.18": ["trigfr"],
-    "Tle.AN.19": ["primitives"], "Tle.AN.20": ["eqdiff"], "Tle.AN.21": ["eqdiff"], "Tle.AN.22": ["integrale"], "Tle.AN.23": ["integrale", "intparties"],
-    "Tle.AN.24": ["intmaj"], "Tle.AN.25": ["aireint"], "Tle.AN.26": ["suiteint"], "Tle.AN.27": ["integrale"],
-    "Tle.SP.01": ["probarbre", "binom"], "Tle.SP.02": ["binom", "binomiale"], "Tle.SP.03": ["binom", "binomiale"], "Tle.SP.06": ["sommeva"], "Tle.SP.07": ["sommeva"],
+    "Tle.AN.14": ["lnfr", "etudelnexp", "croissance"], "Tle.AN.15": ["trigfr"], "Tle.AN.16": ["trigfr"],
+    "Tle.AN.17": ["primitives"], "Tle.AN.18": ["eqdiff"], "Tle.AN.19": ["eqdiff"], "Tle.AN.20": ["integrale"], "Tle.AN.21": ["integrale", "intparties"],
+    "Tle.AN.22": ["intmaj"], "Tle.AN.23": ["aireint"], "Tle.AN.24": ["suiteint"], "Tle.AN.25": ["integrale"],  # 05.12 nuit : Tle sur le programme 2019 (2 items de trigo en moins, codes décalés)
+    "Tle.SP.01": ["probarbre", "binomiale"], "Tle.SP.02": ["binomiale"], "Tle.SP.03": ["binomiale"],  # 05.12 nuit : binom retirée en Tle (formes reprises dans binomiale)
+    "Tle.SP.06": ["sommeva"], "Tle.SP.07": ["sommeva"],
+    # 05.12 nuit (Tle française « prête pour le test ») : capacités de Tle 2019 rattachées aux notions qui les entraînent
+    "Tle.AG.03": ["vect3d", "colin"], "Tle.AG.09": ["pscal3d", "distances"], "Tle.AN.07": ["etudefct", "etudelnexp", "derivcomp"],
+    "Tle.AN.08": ["derivseconde"], "Tle.AN.09": ["etudefct", "derivseconde"], "Tle.SP.04": ["binomiale"], "Tle.SP.05": ["sommeva"],
 }
 # Couverture partielle (la notion ne traite qu'une partie de l'attendu)
-PARTIEL = {"2nde.AN.12", "6e.NC.42", "6e.NC.26", "3e-2019.NC.07", "2nde.AP.08", "1re.AN.05", "6e.EG.02", "6e.EG.17", "5e.EG.28", "1re.AN.13", "1re.GE.08", "1re.SP.04", "2nde.SP.10",
-           "Tle.AG.06", "Tle.AG.12", "Tle.AN.12"}  # 25.11 (agent trous) : Tle.AN.21 complet (y' = ay + f, eqdiff)
+PARTIEL = {"2nde.AN.12", "2nde.AU.20", "6e.NC.42", "6e.NC.26", "2nde.AP.08", "1re.AN.05", "6e.EG.02", "6e.EG.17", "5e.EG.28", "1re.AN.13", "1re.GE.08", "1re.SP.04", "2nde.SP.10",
+           "Tle.AG.06", "Tle.AG.12", "Tle.AN.12", "Tle.AN.08", "Tle.AN.09"}  # 25.11 (agent trous) : Tle.AN.19 (ex-AN.21) complet (y' = ay + f, eqdiff)
 # Attendu couvert en partie seulement tant que la notion indiquée manque (notions créées par agent/frfin, 25.11 au soir)
-SANS = {"1re.AN.09": "posrelc", "2nde.NC.10": "compdiff"}
+SANS = {"1re.AN.09": "posrelc"}  # 04.12 : 2nde.NC.10 complet (compdiff, tauxevol)
 # Non saisissables en plus de ceux du JSON : Python (listes) en Tle
-NS = {"Tle.AP.01", "Tle.AP.02", "Tle.AP.03", "Tle.AP.04"}
+NS = {"Tle.AP.01", "Tle.AP.02", "Tle.AP.03", "Tle.AP.04", "4e-2019.PI.07", "3e-2019.PI.07"}  # 04.12 : bloc personnalisé (programmation), non saisissable
 
 
 def load(path):
@@ -187,7 +213,7 @@ FOOT = """
   de points, EG.01, 04, 05), `bissec6` (bissectrice : calculs d'angles, EG.11–12 ; reprise en 5e pour EG.20), `filtre6`
   (filtrer un tableau selon un ou plusieurs critères, DP.04) ; 5e `tabform5` (formules, tableaux de valeurs et graphiques
   sans la notation f(x), PF.11, 12, 14, 15), `hauteurs5` (aire, deux hauteurs, triangle obtus, orthocentre, EG.29–31).
-- **Étendue** : `eqdiff` reçoit trois formes y' = ay + f (solution particulière donnée, affine, exponentielle) : Tle.AN.21
+- **Étendue** : `eqdiff` reçoit trois formes y' = ay + f (solution particulière donnée, affine, exponentielle) : Tle.AN.19
   complet (formes partagées avec la 4e MA2 du Collège).
 - Contrôle : `tests/trous.html` (générateurs, classes, séparation des systèmes), `tests/act_trous.html` (leçons actives).
 

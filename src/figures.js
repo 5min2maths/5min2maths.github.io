@@ -130,6 +130,19 @@ const FIG = (() => {
     if (/^\s*d\b/.test(String(lr || ""))) return svg(300, 150, '<circle cx="150" cy="75" r="62" class="f-shape"/>' + L(88, 75, 212, 75, "f-accent", 'stroke-width="2"') + '<circle cx="150" cy="75" r="3" class="f-dot"/>' + t(150, 68, lr, "f-accent f-txt"), "disque et son diamètre");
     return svg(300, 150, '<circle cx="150" cy="75" r="62" class="f-shape"/>' + L(150, 75, 212, 75, "f-accent", 'stroke-width="2"') + '<circle cx="150" cy="75" r="3" class="f-dot"/>' + (String(lr).length * 7.5 > 56 ? t(219, 80, lr, "f-accent f-txt", "start") : t(181, 68, lr, "f-accent f-txt")), "disque"); // 24.11 : étiquette longue hors du disque (elle coupait le cercle)
   }
+  /* 30.11 (commentaire de l'auteur sur vol-3-630 : « ajouter un schéma de section du tuyau ? ») : coupe d'un tuyau (cylindre
+     creux) = couronne : matière grisée, trou blanc ; rayon extérieur vers la droite, rayon intérieur vers la gauche, chaque
+     valeur sur son segment ; trou d'au moins 30 px pour que l'étiquette y tienne ; la longueur reste dans l'énoncé. */
+  function pipeSection(lR, lr, R0, r) {
+    /* rayon extérieur en oblique (vers le bas à droite), valeur HORS du cercle au bout du segment ; rayon intérieur
+       horizontal vers la gauche, valeur DANS le trou ; proportions fidèles, trou d'au moins 36 px (étiquette lisible). */
+    const RR = 74, ri = Math.max(36, Math.min(RR - 20, (RR * r) / R0)), cx = 130, cy = 84, a = (35 * Math.PI) / 180;
+    const ex = cx + RR * Math.cos(a), ey = cy + RR * Math.sin(a);
+    return svg(300, 172, `<circle cx="${cx}" cy="${cy}" r="${RR}" class="f-shape"/><circle cx="${cx}" cy="${cy}" r="${ri.toFixed(1)}" class="f-line" style="fill:var(--card,#fff)"/>`
+      + L(cx, cy, ex.toFixed(1), ey.toFixed(1), "f-accent", 'stroke-width="2"') + L(cx, cy, (cx - ri).toFixed(1), cy, "f-accent", 'stroke-width="2"') + `<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`
+      + t((ex + 6).toFixed(1), (ey + 12).toFixed(1), lR, "f-accent f-txt", "start", 13) + t((cx - ri / 2).toFixed(1), cy - 8, lr, "f-accent f-txt", "middle", 12), "coupe d'un tuyau (couronne)");
+  }
+
   // 28.11 : ld = étiquette de la diagonale quand elle est donnée (au-dessus de la diagonale, sans la chevaucher).
   function square(ls, ld) {
     return svg(300, 160, '<rect x="80" y="14" width="130" height="130" class="f-shape"/>' + L(80, 144, 210, 14, "f-accent", 'stroke-dasharray="6 4"') + t(145, 158, ls, /\?/.test(ls) ? "f-accent f-txt" : "f-txt") + (ld ? t(139, 73, ld, "f-accent f-txt", "end", 14) : t(158, 74, "?", "f-accent f-txt", "start", 16)), "carré");
@@ -137,7 +150,9 @@ const FIG = (() => {
   // Pavé droit en perspective cavalière ; la = largeur (devant), lb = profondeur, lc = hauteur.
   // 24.11 (galerie) : à l'échelle des trois dimensions quand elles sont toutes données (un cube a l'air d'un cube,
   // l'arête de 1 cm est la plus courte) ; arête mini 22 px, avec « pas à l'échelle » si on a dû forcer. Sinon forme d'origine.
-  function box(la, lb, lc) {
+  /* 05.12 (lecteur critique ch. 2, n° 9 : « diagonale [AG] » sans aucun sommet sur la figure) : o = { A, G } place A (avant, en bas à
+     gauche) et G (arrière, en haut à droite) et trace la diagonale [AG] en pointillé (sa longueur n'est jamais écrite). */
+  function box(la, lb, lc, o) {
     const va = num(la), vb = num(lb), vc = num(lc);
     let w = 150, h = 80, dx = 50, dy = -36, forced = false;
     if (va && vb && vc) {
@@ -148,6 +163,11 @@ const FIG = (() => {
     let b = '<rect x="' + x + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" class="f-shape"/>';
     b += P([[x, y], [x + dx, y + dy], [x + w + dx, y + dy], [x + w, y]].map((p) => p.map(f1)), "f-shape2") + P([[x + w, y], [x + w + dx, y + dy], [x + w + dx, y + h + dy], [x + w, y + h]].map((p) => p.map(f1)), "f-shape2");
     b += t(f1(x + w / 2), f1(y + h + 18), la) + t(f1(x + w + dx / 2 + 10), f1(y + h + dy / 2 + 6), lb, "f-txt", "start") + t(x - 8, f1(y + h / 2 + 4), lc, "f-txt", "end");
+    if (o && (o.A || o.G)) {
+      b += L(x, f1(y + h), f1(x + w + dx), f1(y + dy), "f-accent", 'stroke-dasharray="5 4"');
+      if (o.A) b += t(x - 4, f1(y + h + 15), o.A, "f-txt", "end", 13);
+      if (o.G) b += t(f1(x + w + dx + 5), f1(y + dy - 2), o.G, "f-txt", "start", 13);
+    }
     return svg(300, Math.round(y + h + 28), b + (forced ? noScale(296, Math.round(y + h + 24)) : ""), "pavé");
   }
   // Cube en perspective cavalière (face avant carrée, fuyantes à 45°, réduction 0,5) ; arêtes cachées en pointillé.
@@ -170,7 +190,7 @@ const FIG = (() => {
     if (withPyr === "diag") {
       const A = 'style="stroke:var(--margin);stroke-width:2.2"';
       g += L(F[3][0], F[3][1], F[1][0], F[1][1], "f-line", A) + L(F[0][0], F[0][1], B[2][0], B[2][1], "f-line", 'style="stroke:var(--ok);stroke-width:2.4" stroke-dasharray="7 4"'); /* 28.11 (enseignant) : D d'une autre couleur que d, pointillés gardés */
-      g += t(x + s * 0.72 + 6, y + s * 0.72 + 12, "d", "f-accent f-txt", "start") + t(F[0][0] + (B[2][0] - F[0][0]) * 0.75 + 8, F[0][1] + (B[2][1] - F[0][1]) * 0.75 + 4, "D", "f-txt", "start").replace("<text ", '<text style="fill:var(--ok);font-weight:700" ');
+      g += t(x + s * 0.3 + 14, y + s * 0.3 - 2, "d", "f-accent f-txt", "start") /* 28.11 (commentaire : « petit d pas bien positionné ») : à côté du trait, en haut */ + t(F[0][0] + (B[2][0] - F[0][0]) * 0.75 + 8, F[0][1] + (B[2][1] - F[0][1]) * 0.75 + 4, "D", "f-txt", "start").replace("<text ", '<text style="fill:var(--ok);font-weight:700" ');
       return svg(300, 190, g + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube : diagonale d'une face d et diagonale du cube D");
     }
     return svg(300, 190, g + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start") + t(x - 8, y + s / 2, la, "f-txt", "end"), withPyr ? "pyramide inscrite dans un cube" : "cube");
@@ -180,29 +200,69 @@ const FIG = (() => {
   function pyramid(lc, lh, o = {}) {
     let b = P([[60, 140], [200, 140], [250, 110], [110, 110]], "f-shape2") + P([[60, 140], [200, 140], [150, 20]], "f-shape") + P([[200, 140], [250, 110], [150, 20]], "f-shape2");
     if (lh) b += L(155, 125, 150, 20, "f-accent", 'stroke-dasharray="5 4"');
-    if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M121,140 L121,131.5 L129,131" class="f-line" fill="none"/>' + t(103, 124, o.apo, "f-blue f-txt", "middle", 13);
+    if (o.apo) b += L(150, 20, 130, 140, "f-line", 'style="stroke:var(--blue);stroke-width:2"') + '<path d="M118.0,140.0 L120.0,128.2 L132.0,128.2" class="f-line" fill="none"/>' + t(111, 115, o.apo, "f-blue f-txt", "middle", 13); /* 30.11 : contre l'apothème (était à 15 px) ; angle droit tracé le long de la base ET de l'apothème (avant : petit carré vertical, « angle droit pas clair », enseignant 30.11) */
     if (o.edge) b += t(187, 104, o.edge, "f-txt", "start", 13);
+    /* 05.12 (signaux : volcone 2, pyramide SABCD par l'apothème, 75 % d'échec) : o.letters = sommets S, A, B, C (D est caché derrière la face avant), centre O de la base,
+       milieu M de [AB] et hauteur [SO] en pointillé (sans valeur), comme l'énoncé les nomme ; la cote de la base passe à droite de M. */
+    if (o.letters) {
+      b += L(150, 20, 155, 125, "f-line", 'stroke-dasharray="5 4"') + L(155, 125, 130, 140, "f-line", 'stroke-dasharray="3 3"') + '<circle cx="155" cy="125" r="2.2" class="f-dot"/>';
+      b += t(150, 13, "S", "f-txt", "middle", 13) + t(54, 146, "A", "f-txt", "end", 13) + t(206, 148, "B", "f-txt", "start", 13) + t(256, 112, "C", "f-txt", "start", 13) + t(164, 125, "O", "f-txt", "start", 13) + t(130, 155, "M", "f-txt", "middle", 13);
+      return svg(300, 162, b + t(98, 157, lc), "pyramide SABCD, apothème SM et hauteur SO");
+    }
     // 24.11 (galerie : « h = … » coupait l'arête de droite) : à gauche de la hauteur, dans le bas de la face avant.
     return svg(300, 162, b + t(130, 158, lc) + (lh ? (o.apo ? t(157, 134, lh, "f-accent f-txt", "start", 12) : t(147, 112, lh, "f-accent f-txt", "end")) : ""), o.apo ? "pyramide et apothème" : "pyramide");
   }
-  // Cône (24.11, galerie) : proportions réelles rayon / hauteur quand elles sont connues (« r = 8 », « h = 3 » ; « g = … »
-  // donne la hauteur par Pythagore ; « d = … » : diamètre dessiné en entier). Inconnue (« ? », « h ») : forme d'origine.
+  // Cône (24.11, galerie) : « r = … » rayon, « d = … » diamètre dessiné en entier, « h = … » hauteur, « g = … » génératrice
+  // (posée sur le flanc, la hauteur s'en déduit pour la forme). Inconnue (« ? », « h ») : forme moyenne.
+  /* 30.11 (commentaire de l'auteur sur volcone-2-lx6 : « cône mal dessiné », h = 8 et r = 15 donnaient une galette, « r = 15 »
+     flottait sous la base) : SCHÉMA aux proportions bornées, h/r ramené entre 0,7 et 2,5 (jamais galette ni aiguille), avec
+     « (pas à l'échelle) » si on a dû le ramener ; chaque grandeur a son segment (rayon ou diamètre sur la base, hauteur en
+     pointillé, génératrice = flanc droit renforcé) et son étiquette posée dessus : au-dessus du rayon s'il y a la place, sinon
+     au bout de la base ; hauteur à côté du pointillé, sinon en cote de même couleur à gauche. Le cône se décale et la figure
+     s'élargit pour que rien ne sorte du cadre (contrôle : tests/figcheck.js, section figs_extremes de tests/questions.html). */
   function cone(lr, lh) {
-    const isD = /^\s*d\b/.test(String(lr || "")), v = num(lr), r0 = v == null ? null : isD ? v / 2 : v;
-    let hv = /^\s*g\b/.test(String(lh || "")) ? (num(lh) && r0 && num(lh) > r0 ? Math.sqrt(num(lh) ** 2 - r0 ** 2) : null) : num(lh);
-    let R = 80, H = 110, forced = false;
-    if (r0 && hv) { const u = Math.min(100 / r0, 120 / hv); R = r0 * u; H = hv * u; if (R < 30) { forced = R < 21; R = 30; } if (H < 40) { forced = forced || H < 28; H = 40; } }
-    /* 28.11 (audit des figures) : étiquette de hauteur trop large pour l'intérieur du cône → cote à gauche ; le cône est
-       réduit (mêmes proportions) pour que l'étiquette tienne à gauche de la cote. */
-    const lw = String(lh || "").length * 7.5, wide = lw > R * 0.45 - 10;
-    if (wide && H >= 75 && 128 - R - lw < 4) { const f = Math.max(0.45, (124 - lw) / R); R *= f; H = Math.max(75, H * f); }
-    const by = 20 + H, ry = Math.max(8, R * 0.22);
-    let b = '<ellipse cx="150" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + P([[150 - R, by], [150 + R, by], [150, 20]].map((p) => p.map(f1)), "f-shape") + L(150, f1(by), 150, 20, "f-accent", 'stroke-dasharray="5 4"') + L(f1(isD ? 150 - R : 150), f1(by), f1(150 + R), f1(by), "f-accent");
-    const flat = H < 75, thin = R < 75; // cône aplati ou étroit : étiquettes hors des flancs
-    b += isD || flat || thin ? t(f1(isD ? 150 : 150 + R / 2), f1(by + ry + 16), lr, "f-accent f-txt") : t(f1(150 + R / 2), f1(by - 6), lr, "f-accent f-txt");
-    const cx = 150 - R - 14; // cône étroit : hauteur en cote à gauche
-    const lhT = (thin || wide) && !flat ? L(f1(cx), 20, f1(cx), f1(by)) + L(f1(cx - 5), 20, f1(cx + 5), 20) + L(f1(cx - 5), f1(by), f1(cx + 5), f1(by)) + t(f1(cx - 8), f1(20 + H / 2 + 5), lh, "f-accent f-txt", "end") : t(156, f1(20 + H * (flat ? 0.72 : 0.45) + 4), lh, "f-accent f-txt", "start", flat ? 12 : 14);
-    return svg(300, Math.round(by + ry + (isD || flat || thin ? 24 : 12)), b + lhT + (forced ? noScale(296, Math.round(by + ry + 8)) : ""), "cône");
+    const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh);
+    const isD = /^\s*d\b/.test(sr), v = num(sr), r0 = v == null ? null : isD ? v / 2 : v;
+    const isG = /^\s*g\b/.test(sh), gv = isG ? num(sh) : null, hv = isG ? (gv && r0 && gv > r0 ? Math.sqrt(gv * gv - r0 * r0) : null) : num(sh);
+    let k = r0 && hv ? hv / r0 : 1.4; const forced = k < 1 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(1, Math.min(2.5, k)); /* 29.11 soir (auteur : « toujours pas parfait ») : h/r ≥ 1, jamais aplati */
+    const R = Math.min(84, 118 / k), H = R * k, top = 20, by = top + H, ry = Math.max(10, R * 0.3);
+    const half = (y) => (R * (y - top)) / H, w14 = (x) => x.length * 7.6; // demi-largeur du cône à la hauteur y ; largeur d'une étiquette (14 px)
+    // Positions relatives à l'axe du cône (x = 0) ; [x, y, ancre].
+    let rP = null, hP = null, cote = false, gP = null;
+    if (sr) { const w = w14(sr), mid = isD ? -R / 2 : R / 2;
+      const depth = (x) => (Math.abs(x) >= R ? 0 : ry * Math.sqrt(1 - (x / R) ** 2)), xo = Math.abs(mid) + w / 2; /* place sous le segment, au-dessus de l'arc avant */
+      rP = isD ? (depth(w / 2 + 2) >= 19 ? [0, by + 15, "middle"] : [R + 7, by + 5, "start"]) /* diamètre : sous son milieu, sinon au bout */
+        : depth(xo + 2) >= 19 && Math.abs(mid) - w / 2 >= 4 ? [mid, by + 15, "middle"] : [R + 7, by + 5, "start"]; } /* sous le rayon, dans la moitié avant de la base ; sinon sous la base (diamètre) ou au bout du rayon */
+    const hl = isG ? "" : sh;
+    if (hl) { const w = w14(hl);
+      const Y = [top + 0.5 * H + 5, top + 0.58 * H + 5, top + 0.72 * H + 5, by - 26], fit = (y) => 6 + w + 3 <= half(y - 11);
+      /* 29.11 soir : d'abord au-dessus de l'arc arrière (pointillés), sinon avec un halo qui les masque sous l'étiquette */
+      for (const y of Y) if (y <= by - ry - 5 && fit(y)) { hP = [6, y, "start"]; break; }
+      const xe = 6 + w; if (!hP && !isD && xe < R && ry * Math.sqrt(1 - (xe / R) ** 2) >= 20) hP = [-6, by - 6, "end"]; /* à gauche du pied de la hauteur, entre l'arc arrière et le centre (le rayon est à droite) */
+      /* sinon : cote à gauche (jamais d'étiquette sur les pointillés) */
+      if (!hP) cote = true; }
+    if (isG) { const L0 = Math.hypot(R, H), n = [H / L0, -R / L0]; gP = [R / 2 + 9 * n[0], top + H / 2 + 9 * n[1] + 4, "start"]; }
+    // Étendue horizontale → position de l'axe et largeur de la figure.
+    let lo = -R, hi = R;
+    if (cote) lo = Math.min(lo, -R - 14 - 7 - w14(hl));
+    if (rP && rP[2] === "start") hi = Math.max(hi, R + 7 + w14(sr));
+    if (gP) hi = Math.max(hi, gP[0] + w14(sh));
+    const cx = Math.max(150, 6 - lo), W = Math.max(300, Math.ceil(cx + hi + 6)), X = (x) => f1(cx + x);
+    /* 29.11 soir : contour = deux flancs + arc AVANT de la base (plein) ; arc arrière en pointillé (caché) ; plus de diamètre plein
+       en travers de la base (qui faisait « triangle posé sur une lentille »). */
+    // Points de tangence des flancs (un peu au-dessus des extrémités de la base) : y = −ry²/H, x = ±R·√(1 − ry²/H²).
+    const ty = by - (ry * ry) / H, tx = R * Math.sqrt(Math.max(0, 1 - (ry * ry) / (H * H)));
+    const A0 = X(-tx) + ',' + f1(ty), A1 = X(tx) + ',' + f1(ty), arc = (big) => ' ' + f1(R) + ' ' + f1(ry) + ' 0 ' + big + ' 1 ';
+    let b = '<path d="M' + A0 + ' L' + X(0) + ',' + top + ' L' + A1 + ' A' + arc(1) + A0 + ' Z" class="f-shape"/>' + '<path d="M' + A0 + ' A' + arc(0) + A1 + '" class="f-line" fill="none" stroke-dasharray="5 4"/>';
+    b += L(X(0), f1(by), X(0), top, "f-accent", 'stroke-dasharray="5 4"') + L(X(isD ? -R : 0), f1(by), X(R), f1(by), "f-accent", 'stroke-width="2"') + '<circle cx="' + X(0) + '" cy="' + f1(by) + '" r="2.5" fill="var(--ink)"/>';
+    if (isG) b += L(X(R), f1(by), X(0), top, "f-accent", 'stroke-width="2.4"');
+    if (rP) b += t(X(rP[0]), f1(rP[1]), sr, "f-accent f-txt", rP[2]);
+    if (hP) b += t(X(hP[0]), f1(hP[1]), hl, "f-accent f-txt", hP[2]);
+    if (cote) { const c = cx - R - 14, A = 'style="stroke:var(--margin)"';
+      b += L(f1(c), top, f1(c), f1(by), "f-line", A) + L(f1(c - 5), top, f1(c + 5), top, "f-line", A) + L(f1(c - 5), f1(by), f1(c + 5), f1(by), "f-line", A) + t(f1(c - 7), f1(top + H / 2 + 5), hl, "f-accent f-txt", "end"); }
+    if (gP) b += t(X(gP[0]), f1(gP[1]), sh, "f-accent f-txt", "start");
+    const Hs = Math.round(by + ry + (rP && rP[1] > by + ry ? 8 : 0) + (forced ? 24 : 12));
+    return svg(W, Hs, b + (forced ? noScale(W - 4, Hs - 6) : ""), "cône");
   }
   // Agrandissement : petite et grande figure.
   // kind : "" ou "rect" (forme, jamais affichée : « (rect) » apparaissait dans la figure, galerie 24.11), « 1:200 »
@@ -232,11 +292,14 @@ const FIG = (() => {
   // Rectangle à paver (commentaire testeur du 15.11 : figure illisible) : rectangle à l'échelle des vraies dimensions,
   // un carré en pointillé « ? » dans un coin (le carré cherché, sans donner sa taille).
   function tiles(a, b, la, lb) { // 24.11 : rectangle décalé à droite (le robot : l'étiquette de gauche « 56 cm » sortait du cadre)
-    const k = Math.min(220 / a, 120 / b), W = a * k, H = b * k, s = Math.min(W, H) / 3.2;
+    /* 30.11 (lot figures 2 : 18 × 4, carré « ? » de 15 px, le « ? » coupé par son pointillé) : carré d'au moins 26 px ;
+       rectangle très allongé ramené à 1 : 4 au plus, avec « (pas à l'échelle) ». */
+    const k = Math.min(220 / a, 120 / b), W0 = a * k, H0 = b * k, fix = H0 < W0 / 4.2 || W0 < H0 / 4.2, H = Math.max(H0, W0 / 4.2), W = Math.max(W0, H0 / 4.2), s = Math.max(26, Math.min(W, H) / 3.2);
     let g = '<rect x="64" y="20" width="' + W.toFixed(1) + '" height="' + H.toFixed(1) + '" class="f-fill2" stroke="var(--ink)" stroke-width="1.5"/>';
     g += '<rect x="64" y="20" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="4 3"/>';
     g += t(64 + s / 2, 25 + s / 2, "?", "f-accent f-txt");
-    return svg(300, H + 50, g + t(64 + W / 2, H + 40, la) + t(58, 24 + H / 2, lb, "f-txt", "end"), "rectangle à paver avec des carrés");
+    if (fix) g += W >= H ? t(64 + W, H + 56, "(pas à l'échelle)", "f-txt", "end", 10) : t(72 + W, 20 + H, "(pas à l'échelle)", "f-txt", "start", 10);
+    return svg(300, H + (fix && W >= H ? 62 : 50), g + t(64 + W / 2, H + 40, la) + t(58, 24 + H / 2, lb, "f-txt", "end"), "rectangle à paver avec des carrés");
   }
 
   // Parabole y = a(x - p)(x - q) ou a x² + b x + c, avec points marqués.
@@ -269,7 +332,7 @@ const FIG = (() => {
     const x0 = Math.round(160 - W / 2 - 10), A = [x0, H + 22], B = [x0 + W, H + 22], C = [x0 + W, 22], f1 = (v) => v.toFixed(1);
     const ra = Math.min(40, W * 0.45), ex = A[0] + ra * Math.cos(r), ey = A[1] - ra * Math.sin(r), lr = ra + 8, lx = A[0] + lr * Math.cos(r / 2), ly = A[1] - lr * Math.sin(r / 2);
     let b = P([A, B, C].map((p) => p.map(f1)), "f-shape") + '<rect x="' + f1(B[0] - 12) + '" y="' + f1(B[1] - 12) + '" width="12" height="12" class="f-line" fill="none"/>';
-    b += '<path d="M' + f1(A[0] + ra) + "," + f1(A[1]) + " A" + ra + "," + ra + " 0 0,0 " + f1(ex) + "," + f1(ey) + '" class="f-accent" fill="none" stroke-width="2"/>' + (th > 55 ? t(f1(A[0] - 8), f1(A[1] - 2), angle, "f-accent f-txt", "end", 13) : t(f1(lx + 2), f1(ly + 5), angle, "f-accent f-txt", "start", 13)); // angle raide : étiquette à gauche du sommet
+    b += '<path d="M' + f1(A[0] + ra) + "," + f1(A[1]) + " A" + ra + "," + ra + " 0 0,0 " + f1(ex) + "," + f1(ey) + '" class="f-accent" fill="none" stroke-width="2"/>' + (th > 55 || th < 26 ? t(f1(A[0] - 8), f1(A[1] - 2), angle, "f-accent f-txt", "end", 13) : t(f1(lx + 2), f1(ly + 5), angle, "f-accent f-txt", "start", 13)); // angle raide, ou aigu (30.11, audit : « α ? » coupé par l'hypoténuse sous 26°) : étiquette à gauche du sommet
     b += t(f1(A[0] + W / 2), f1(A[1] + 20), lab[0]) + t(f1(B[0] + 12), f1(22 + H / 2 + 4), lab[1], "f-txt", "start") + t(f1(A[0] + W / 2 - 10), f1(22 + H / 2 - 6), lab[2], "f-txt", "end");
     return svg(320, Math.round(H + 52), b, "triangle rectangle et angle");
   }
@@ -295,21 +358,47 @@ const FIG = (() => {
     g += L(O[0], O[1], A[0], A[1], "f-line", 'style="stroke:var(--blue);stroke-width:2"') + L(O[0], O[1], B[0], B[1], "f-line", 'style="stroke:var(--blue);stroke-width:2"');
     g += L(A[0], A[1], C[0], C[1], "f-line", 'style="stroke-width:2"') + L(B[0], B[1], C[0], C[1], "f-line", 'style="stroke-width:2"');
     g += '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-    g += t(A[0] - 10, A[1] + 12, "A") + t(B[0] + 10, B[1] + 12, "B") + t(C[0], C[1] - 8, "C") + t(cx - 12, cy - 4, "O");
-    g += '<text x="' + (O[0] + 36 * Math.cos(wO.m)).toFixed(1) + '" y="' + (O[1] + 36 * Math.sin(wO.m) + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">' + lCenter + "</text>";
-    g += '<text x="' + (C[0] + 42 * Math.cos(wC.m)).toFixed(1) + '" y="' + (C[1] + 42 * Math.sin(wC.m) + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--margin)">' + lInscribed + "</text>";
+    /* 30.11 (audit des figures, angle étroit) : « O » et les étiquettes d'angle coupés par les cordes CA, CB ; positions
+       essayées tour à tour (segHits) jusqu'à n'en toucher aucune. */
+    const SG = [[...O, ...A], [...O, ...B], [...A, ...C], [...B, ...C]];
+    const spot = (V, m0, ds, w, ext = []) => { for (const d of ds) for (const da of [0, 0.3, -0.3, 0.6, -0.6, 1, -1, 1.6, -1.6, 2.2, -2.2, Math.PI]) { const x = V[0] + d * Math.cos(m0 + da), y = V[1] + d * Math.sin(m0 + da) + 4; if (!segHits([x - w / 2, y - 11, x + w / 2, y], SG.concat(ext)) && !ringHit([x - w / 2, y - 11, x + w / 2, y], cx, cy, r)) return [x, y]; } return [V[0] + ds[0] * Math.cos(m0), V[1] + ds[0] * Math.sin(m0) + 4]; };
+    const pO = spot(O, -Math.PI / 2 - 0.7, [15, 19], 12), lw = (s) => String(s || "").length * 7.5 + 2;
+    const pC = spot(O, wO.m, [36, 44, 52], lw(lCenter)), pI = spot(C, wC.m, [42, 50, 58, 34], lw(lInscribed));
+    g += t(A[0] - 10, A[1] + 12, "A") + t(B[0] + 10, B[1] + 12, "B") + t(C[0], C[1] - 8, "C") + t(pO[0].toFixed(1), pO[1].toFixed(1), "O");
+    g += '<text x="' + pC[0].toFixed(1) + '" y="' + pC[1].toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">' + lCenter + "</text>";
+    g += '<text x="' + pI[0].toFixed(1) + '" y="' + pI[1].toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="var(--margin)">' + lInscribed + "</text>";
     return svg(300, 180, g, "angle au centre AOB (bleu) et angle inscrit ACB (rouge)");
   }
 
   // Cercle trigonométrique avec un angle (degrés).
+  /* 30.11 (commentaire de l'auteur sur trigcercle-2-zgf : « angle pas propre » ; à 60°, « 60° » coupé par le pointillé
+     vertical, axes invisibles) : les axes étaient tracés AVANT le disque, qui les recouvrait ; ils sont maintenant tracés
+     par-dessus, avec des flèches. L'étiquette de l'angle est placée par essais (bissectrice, de plus en plus loin, puis à
+     l'extérieur du cercle) à un endroit où aucun trait ne la touche : axes, rayon, pointillés, arc, cercle, point. */
+  const segHits = (box, segs) => segs.some(([x1, y1, x2, y2]) => { const n = Math.max(2, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2)); for (let i = 0; i <= n; i++) { const x = x1 + ((x2 - x1) * i) / n, y = y1 + ((y2 - y1) * i) / n; if (x >= box[0] && x <= box[2] && y >= box[1] && y <= box[3]) return true; } return false; });
+  const ringHit = (box, cx, cy, r) => { const near = Math.hypot(Math.max(box[0] - cx, 0, cx - box[2]), Math.max(box[1] - cy, 0, cy - box[3])), far = Math.max(...[[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].map(([x, y]) => Math.hypot(x - cx, y - cy))); return near <= r + 2 && far >= r - 2; };
+  function unitAxes(cx, cy, r) {
+    return L(cx - r - 18, cy, cx + r + 22, cy, "f-line", 'marker-end="url(#arr)"') + L(cx, cy + r + 14, cx, cy - r - 18, "f-line", 'marker-end="url(#arr)"') + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11);
+  }
   function unitCircle(deg, label) {
-    const cx = 150, cy = 95, r = 75, a = (deg * Math.PI) / 180, px = cx + r * Math.cos(a), py = cy - r * Math.sin(a);
-    let g = L(60, cy, 240, cy) + L(cx, 10, cx, 180) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
-    g += L(cx, cy, px, py, "f-accent", 'stroke-width="2.5"') + L(px, py, px, cy, "f-line", 'stroke-dasharray="4 4"') + L(px, py, cx, py, "f-line", 'stroke-dasharray="4 4"');
-    const large = deg % 360 > 180 ? 1 : 0, ax = cx + 22 * Math.cos(a), ay = cy - 22 * Math.sin(a);
-    g += '<path d="M' + (cx + 22) + "," + cy + " A22,22 0 " + large + ",0 " + ax.toFixed(1) + "," + ay.toFixed(1) + '" class="f-accent" fill="none" stroke-width="2"/>';
-    g += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5" class="f-dot"/>' + t(cx + 30, cy - 8, label || deg + "°", "f-accent f-txt", "start", 12) + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11);
-    return svg(300, 190, g, "cercle trigonométrique");
+    const cx = 150, cy = 98, r = 75, a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), px = cx + r * c, py = cy - r * s;
+    const lab = label == null ? deg + "°" : String(label);
+    let g = defs() + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>' + unitAxes(cx, cy, r);
+    const segs = [[cx - r - 18, cy, cx + r + 22, cy], [cx, cy + r + 14, cx, cy - r - 18], [cx, cy, px, py]];
+    if (Math.abs(c) > 0.02 && Math.abs(s) > 0.02) { g += L(f1(px), f1(py), f1(px), cy, "f-line", 'stroke-dasharray="4 4"') + L(f1(px), f1(py), cx, f1(py), "f-line", 'stroke-dasharray="4 4"'); segs.push([px, py, px, cy], [px, py, cx, py]); }
+    g += L(cx, cy, f1(px), f1(py), "f-accent", 'stroke-width="2.5"');
+    const m = deg % 360, AR = 22;
+    if (m !== 0) { const ax = cx + AR * c, ay = cy - AR * s; g += '<path d="M' + (cx + AR) + "," + cy + " A" + AR + "," + AR + " 0 " + (m > 180 ? 1 : 0) + ",0 " + f1(ax) + "," + f1(ay) + '" class="f-accent" fill="none" stroke-width="2"/>'; }
+    g += '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="5" class="f-dot"/>';
+    if (lab) {
+      const w = lab.length * 7 + 2, h = 11, bis = (m === 0 ? 0 : m / 2) * (Math.PI / 180), box = (x, y) => [x - w / 2, y - h, x + w / 2, y + 1];
+      const ok = (x, y) => { const b = box(x, y); return b[0] > 2 && b[2] < 298 && b[1] > 2 && b[3] < 194 && !segHits(b, segs) && !ringHit(b, cx, cy, AR) && !ringHit(b, cx, cy, r) && Math.hypot(Math.max(b[0] - px, 0, px - b[2]), Math.max(b[1] - py, 0, py - b[3])) > 7; };
+      let pos = null;
+      for (const d of [34, 40, 46, 52, 58, 64, 96, 104]) for (const da of [0, 8, -8, 16, -16]) { const u = bis + (da * Math.PI) / 180, x = cx + d * Math.cos(u), y = cy - d * Math.sin(u) + h / 2; if (!pos && ok(x, y)) pos = [x, y]; }
+      if (!pos) pos = [cx + 46 * Math.cos(bis), cy - 46 * Math.sin(bis) + h / 2];
+      g += t(f1(pos[0]), f1(pos[1]), lab, "f-accent f-txt", "middle", 12);
+    }
+    return svg(300, 196, g, "cercle trigonométrique");
   }
   // Triangle ABC tracé avec ses vrais angles (24.11, galerie) : [AB] horizontal en bas, C au-dessus, cadré dans la boîte
   // [x0, x0 + W] × [y0, y0 + H]. Angles en degrés aux sommets A et B. Renvoie les trois sommets.
@@ -376,36 +465,70 @@ const FIG = (() => {
     gg += sideLab(B, C, G, lab[0], "f-txt", 14, 320) + sideLab(A, C, G, lab[1], "f-txt", 14, 320) + sideLab(A, B, G, lab[2], "f-txt", 14, 320);
     if (lab[3]) {
       // Arc à l'angle nommé ; étiquette dans l'angle (A, B) ou vers le centre du triangle (C, souvent étroit).
-      const i = lab[4] === "C" ? 2 : lab[4] === "B" ? 1 : 0, P1 = V[i];
+      // 30.11 : « α = 80°, β = 70° » (deux angles donnés) : chaque angle à son sommet, avec son arc.
+      const parts = String(lab[3]).split(/,\s*(?=[αβγ])/).map((txt) => [/^α/.test(txt) ? 0 : /^β/.test(txt) ? 1 : /^γ/.test(txt) ? 2 : lab[4] === "C" ? 2 : lab[4] === "B" ? 1 : 0, txt]);
+      for (const [i, txt] of parts) { const P1 = V[i];
       if (!(Math.abs(ang[i] - 90) < 0.5 && g[i] != null)) gg += arcMark(P1, V[(i + 1) % 3], V[(i + 2) % 3], 16);
-      gg += i === 2 ? t(f1(G[0]), f1(G[1] + 8), lab[3], "f-accent f-txt", "middle", 12) : t(f1(i === 0 ? P1[0] + 24 : P1[0] - 24), f1(P1[1] - 7), lab[3], "f-accent f-txt", i === 0 ? "start" : "end", 12);
+      /* 30.11 (lot figures 2 : « γ = 70° » au centre du triangle, à 60 px de son arc ; « γ = ? » coupé par les côtés d'un angle
+         étroit) : sur la bissectrice, juste au-delà de l'arc, si l'étiquette tient dans l'angle ; sinon à côté du sommet C. */
+      /* Même règle aux sommets A et B (« α = 80°, β = 70° » coupé par le côté [AC]) ; l'étiquette évite aussi les noms des
+         sommets et les longueurs déjà posées (« γ = 150° » sur « b = 11 »). */
+      const U = V[(i + 1) % 3], Wv = V[(i + 2) % 3], wl = String(txt).length * 6.9;
+      const boxes = [...gg.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*text-anchor="(\w+)" font-size="(\d+)">([^<]*)<\/text>/g)].map((m) => { const x = +m[1], y = +m[2], w = m[5].length * +m[4] * 0.56, x0 = m[3] === "start" ? x : m[3] === "end" ? x - w : x - w / 2; return [x0 - 2, y - +m[4] * 0.75 - 2, x0 + w + 2, y + 3]; });
+      const free = (bx) => !boxes.some((q) => bx[0] < q[2] && q[0] < bx[2] && bx[1] < q[3] && q[1] < bx[3]) && bx[0] > 2 && bx[2] < 318 && bx[1] > 2 && bx[3] < 166;
+      const cutS = (bx, m = 0) => [[A, B], [A, C], [B, C]].some(([p, q]) => { for (let k = 0; k <= 60; k++) { const x = p[0] + ((q[0] - p[0]) * k) / 60, y = p[1] + ((q[1] - p[1]) * k) / 60; if (x >= bx[0] - m && x <= bx[2] + m && y >= bx[1] - m && y <= bx[3] + m) return true; } return false; });
+      const n1 = Math.hypot(U[0] - P1[0], U[1] - P1[1]), n2 = Math.hypot(Wv[0] - P1[0], Wv[1] - P1[1]), ux = (U[0] - P1[0]) / n1 + (Wv[0] - P1[0]) / n2, uy = (U[1] - P1[1]) / n1 + (Wv[1] - P1[1]) / n2, ul = Math.hypot(ux, uy) || 1;
+      let gl = null;
+      for (const d of [26, 30]) { const cx = P1[0] + (ux / ul) * d, cy = P1[1] + (uy / ul) * d + 4, bx = [cx - wl / 2 - 3, cy - 12, cx + wl / 2 + 3, cy + 3]; if (!gl && !cutS(bx) && free(bx)) gl = t(f1(cx), f1(cy), txt, "f-accent f-txt", "middle", 12); }
+      if (!gl) { // hors du triangle, contre le sommet (à moins de 10 px de l'arc), sans toucher un côté, un nom ou une longueur
+        const inTri = (x, y) => { const sg = (p, q) => (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]), s1 = sg(A, B), s2 = sg(B, C), s3 = sg(C, A); return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0); };
+        const okBox = (bx) => free(bx) && !cutS(bx, 2) && !inTri((bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2);
+        const arcP = []; { const a1 = Math.atan2(U[1] - P1[1], U[0] - P1[0]), a2 = Math.atan2(Wv[1] - P1[1], Wv[0] - P1[0]); let da = a2 - a1; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI; for (let k = 0; k <= 12; k++) arcP.push([P1[0] + 16 * Math.cos(a1 + (da * k) / 12), P1[1] + 16 * Math.sin(a1 + (da * k) / 12)]); }
+        const dArc = (bx) => Math.min(...arcP.map(([x, y]) => Math.hypot(Math.max(bx[0] - x, 0, x - bx[2]), Math.max(bx[1] - y, 0, y - bx[3]))));
+        let best = null, bd = Infinity;
+        for (const an of ["start", "end", "middle"]) for (let k = 0; k < 24; k++) for (const rr of [8, 12, 16]) { const th = (k * Math.PI) / 12, x = P1[0] + rr * Math.cos(th) + (an === "start" ? 4 : an === "end" ? -4 : 0), y = P1[1] + (rr + 4) * Math.sin(th) + 4, bx = an === "start" ? [x, y - 11, x + wl, y + 1] : an === "end" ? [x - wl, y - 11, x, y + 1] : [x - wl / 2, y - 11, x + wl / 2, y + 1];
+          if ((an === "start" ? Math.cos(th) > 0.2 : an === "end" ? Math.cos(th) < -0.2 : Math.abs(Math.cos(th)) < 0.5) && okBox(bx)) { const dv = dArc(bx); if (dv < bd - 0.5) { bd = dv; best = [x, y, an]; } } }
+        gl = best ? t(f1(best[0]), f1(best[1]), txt, "f-accent f-txt", best[2], 12) : t(f1(i === 0 ? P1[0] + 24 : P1[0] - 24), f1(P1[1] - 7), txt, "f-accent f-txt", i === 0 ? "start" : "end", 12); }
+      gg += gl; }
     }
     return svg(320, 168, gg, "triangle quelconque");
   }
 
-  // Cylindre (13.11, retour testeur) : base arrière en pointillés, rayon sur la face du haut avec son étiquette
-  // au-dessus du bord (sans chevauchement), hauteur en cote à droite.
-  // 24.11 (galerie : « cylindres tous identiques ») : proportions réelles rayon / hauteur quand les deux sont donnés.
+  // Cylindre (13.11, retour testeur) : base arrière en pointillés, rayon sur la face du haut, hauteur en cote.
+  // 24.11 (galerie : « cylindres tous identiques ») : proportions des valeurs données.
+  /* 30.11 (même règle que le cône, commentaire de l'auteur du 29.11) : SCHÉMA, h/r ramené entre 0,7 et 2,5 ; étiquette du
+     rayon posée sur le rayon (dans l'ellipse du haut) s'il y a la place, sinon au bout du rayon, à droite du bord — la cote
+     de hauteur passe alors à gauche ; figure élargie si une étiquette sortait du cadre. */
   function cylinder(lr, lh) {
-    const r0 = num(lr), h0 = num(lh), X0 = 135;
-    let R = 70, H = 100, forced = false;
-    if (r0 && h0) { const u = Math.min(80 / r0, 120 / h0); R = r0 * u; H = h0 * u; if (R < 26) { forced = R < 18; R = 26; } if (H < 30) { forced = forced || H < 20; H = 30; } }
-    const ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, xl = X0 - R, xr = X0 + R;
+    /* 01.12 b (/contenu, 3D de 11e) : « d = … » = diamètre, tracé en entier sur l'ellipse du haut (avant : posé sur un rayon),
+       et la forme suit le rayon d ÷ 2. */
+    const sr = String(lr == null ? "" : lr), sh = String(lh == null ? "" : lh), isD = /^\s*d\b/.test(sr), r0 = num(sr) && isD ? num(sr) / 2 : num(sr), h0 = num(sh);
+    let k = r0 && h0 ? h0 / r0 : 1.43; const forced = k < 0.7 - 1e-9 || k > 2.5 + 1e-9; k = Math.max(0.7, Math.min(2.5, k));
+    const R = Math.min(80, 120 / k), H = R * k, ry = Math.max(7, R * 0.23), top = 22 + ry, bot = top + H, w13 = (x) => x.length * 7;
+    // Étiquette du rayon dans l'ellipse du haut : le bord arrière doit passer au-dessus du corps des lettres aux deux bouts.
+    const wr = w13(sr), m = isD ? 0 : R / 2, rim = (x) => ry * Math.sqrt(Math.max(0, 1 - (x / R) ** 2));
+    const inside = !sr || (isD ? wr / 2 <= R - 4 && rim(wr / 2) >= 12.5 : m - wr / 2 >= 4 && m + wr / 2 <= R - 2 && Math.min(rim(m - wr / 2), rim(m + wr / 2)) >= 12.5);
+    const coteLeft = !inside, wh = (sh.length || 1) * 7.6;
+    const lo = coteLeft ? -R - 20 - 10 - wh : -R, hi = coteLeft ? R + 6 + wr : R + 20 + 10 + wh;
+    const X0 = Math.max(135, 6 - lo), W = Math.max(300, Math.ceil(X0 + hi + 6)), xl = X0 - R, xr = X0 + R;
     const A = (sw, cls, extra = "") => '<path d="M' + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 " + sw + " " + f1(xr) + " " + f1(bot) + '" class="' + cls + '" fill="none" ' + extra + "/>";
     let g = '<path d="M' + f1(xl) + " " + f1(top) + " L" + f1(xl) + " " + f1(bot) + " A" + f1(R) + " " + f1(ry) + " 0 0 0 " + f1(xr) + " " + f1(bot) + " L" + f1(xr) + " " + f1(top) + ' Z" fill="var(--blue-soft)" stroke="none"/>';
     g += A(1, "f-line", 'stroke-dasharray="5 4"') + A(0, "f-line") + L(f1(xl), f1(top), f1(xl), f1(bot)) + L(f1(xr), f1(top), f1(xr), f1(bot));
-    g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
-    const cx = xr + 20;
+    g += '<ellipse cx="' + X0 + '" cy="' + f1(top) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-shape2"/>' + '<circle cx="' + X0 + '" cy="' + f1(top) + '" r="2.5" fill="var(--ink)"/>' + L(isD ? f1(xl) : X0, f1(top), f1(xr), f1(top), "f-accent", 'stroke-width="2.2"');
+    const cx = coteLeft ? xl - 20 : xr + 20;
     g += L(f1(cx), f1(top), f1(cx), f1(bot)) + L(f1(cx - 5), f1(top), f1(cx + 5), f1(top)) + L(f1(cx - 5), f1(bot), f1(cx + 5), f1(bot));
-    return svg(300, Math.round(bot + ry + 12), g + t(f1(X0 + R / 2), f1(top - ry - 5), lr, "f-accent f-txt") + t(f1(cx + 10), f1((top + bot) / 2 + 5), lh, "f-txt", "start") + (forced ? noScale(296, Math.round(bot + ry + 8)) : ""), "cylindre");
+    const rT = !sr ? "" : inside ? t(f1(X0 + m), f1(isD ? top - 5 : top - 3), sr, "f-accent f-txt", "middle", 13) : t(f1(xr + 6), f1(top + 5), sr, "f-accent f-txt", "start", 13);
+    const Hs = Math.round(bot + ry + (forced ? 22 : 12));
+    return svg(W, Hs, g + rT + t(f1(coteLeft ? cx - 10 : cx + 10), f1((top + bot) / 2 + 5), sh, "f-txt", coteLeft ? "end" : "start") + (forced ? noScale(W - 4, Hs - 6) : ""), "cylindre");
   }
 
+  // 30.11 : axes tracés par-dessus le disque (ils étaient cachés dessous), étiquette du côté opposé à l'axe vertical.
   function unitLine(axis, v, label) {
-    const cx = 150, cy = 95, r = 75;
-    let g = L(60, cy, 240, cy) + L(cx, 10, cx, 180) + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>';
-    if (axis === "y") g += L(50, cy - v * r, 250, cy - v * r, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(252, cy - v * r + 4, label, "f-accent f-txt", "start", 12);
-    else g += L(cx + v * r, 8, cx + v * r, 182, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(cx + v * r + 4, 18, label, "f-accent f-txt", "start", 12);
-    return svg(320, 190, g + t(cx + r + 8, cy + 14, "1", "f-txt", "start", 11), "cercle trigonométrique");
+    const cx = 150, cy = 98, r = 75;
+    let g = defs() + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="f-shape"/>' + unitAxes(cx, cy, r);
+    if (axis === "y") g += L(50, f1(cy - v * r), 250, f1(cy - v * r), "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + t(254, f1(cy - v * r + 4), label, "f-accent f-txt", "start", 12);
+    else g += L(f1(cx + v * r), 8, f1(cx + v * r), 188, "f-accent", 'stroke-width="2" stroke-dasharray="6 4"') + (v < -0.01 ? t(f1(cx + v * r - 5), 16, label, "f-accent f-txt", "end", 12) : t(f1(cx + v * r + 5), 16, label, "f-accent f-txt", "start", 12));
+    return svg(320, 196, g, "cercle trigonométrique");
   }
 
   /* 28.11 (audit des figures, /contenu figures) : figures pour des questions qui n'en avaient pas. Toujours les seules
@@ -423,24 +546,41 @@ const FIG = (() => {
     const g = '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" style="fill:var(--margin);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.6"/>' + '<circle cx="' + (x + s / 2) + '" cy="' + (y + s / 2) + '" r="' + s / 2 + '" class="f-shape"/>';
     return svg(300, 166, g + t(x + s / 2, y + s + 20, ls), "disque inscrit dans un carré");
   }
+  /* 01.12 c (/contenu, 10e ch. 2, évaluation commune 10e LS Q11.1) : carré dont on retire un quart de disque centré en un
+     sommet (rayon = côté) ; la partie qui reste est teintée ; ls = côté du carré. */
+  function quarterSquare(ls) {
+    const x = 85, y = 12, s = 130;
+    const g = '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" style="fill:var(--margin);fill-opacity:0.25;stroke:var(--ink);stroke-width:1.6"/>' + '<path d="M' + x + "," + (y + s) + " L" + (x + s) + "," + (y + s) + " A" + s + "," + s + " 0 0,0 " + x + "," + y + ' Z" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.6"/>' + '<circle cx="' + x + '" cy="' + (y + s) + '" r="3" class="f-dot"/>';
+    return svg(300, 166, g + t(x + s / 2, y + s + 20, ls), "carré dont on a retiré un quart de disque");
+  }
+  /* 01.12 d (/contenu, 10e ch. 7, évaluation commune 10e Q10) : rectangle dont on a retiré un carré dans le coin supérieur
+     gauche (terrasse) ; lw, lh = côtés du rectangle (bas, droite), lx = côté du carré (sur ses deux côtés intérieurs). */
+  function notchRect(lw, lh, lx) {
+    const x = 50, y = 14, W = 210, H = 100, s = 64;
+    const g = P([[x, y + H], [x + W, y + H], [x + W, y], [x + s, y], [x + s, y + s], [x, y + s]], "f-shape");
+    return svg(300, H + 42, g + t(x + W / 2, y + H + 22, lw) + t(x + W + 8, y + H / 2 + 5, lh, "f-txt", "start") + t(x + s * 0.4, y + s - 7, lx, "f-accent f-txt") + t(x + s - 7, y + s * 0.4 + 5, lx, "f-accent f-txt", "end"), "rectangle dont on a retiré un carré dans un coin");
+  }
   // Gélule (vue de profil) : cylindre terminé par deux demi-boules ; d = diamètre, L = longueur totale (vd, vL : valeurs pour l'échelle).
   function capsule(ld, lL, vd, vL) {
-    const u = Math.min(230 / vL, 90 / vd), r = (vd * u) / 2, w = vL * u, x0 = 150 - w / 2, x1 = 150 + w / 2, cy = r + 28;
+    /* 09.12 (commentaire auteur : « on a l'impression que d = 6 est aussi la hauteur du cylindre ») : le diamètre n'est plus
+       un trait au milieu de la partie cylindrique, mais une cote à gauche de la gélule (même style que la longueur). */
+    const C = 175, u = Math.min(230 / vL, 90 / vd), r = (vd * u) / 2, w = vL * u, x0 = C - w / 2, x1 = C + w / 2, cy = r + 28;
     let g = '<path d="M' + f1(x0 + r) + "," + f1(cy - r) + " L" + f1(x1 - r) + "," + f1(cy - r) + " A" + f1(r) + "," + f1(r) + " 0 0 1 " + f1(x1 - r) + "," + f1(cy + r) + " L" + f1(x0 + r) + "," + f1(cy + r) + " A" + f1(r) + "," + f1(r) + " 0 0 1 " + f1(x0 + r) + "," + f1(cy - r) + ' Z" class="f-shape"/>';
     g += L(f1(x0 + r), f1(cy - r), f1(x0 + r), f1(cy + r), "f-line", 'stroke-dasharray="4 4"') + L(f1(x1 - r), f1(cy - r), f1(x1 - r), f1(cy + r), "f-line", 'stroke-dasharray="4 4"');
-    g += L(150, f1(cy - r), 150, f1(cy + r), "f-accent", 'stroke-width="2"') + t(150, f1(cy - r - 7), ld, "f-accent f-txt", "middle", 13);
+    const xd = x0 - 12;
+    g += L(f1(xd), f1(cy - r), f1(xd), f1(cy + r), "f-accent", 'stroke-width="2"') + L(f1(xd - 5), f1(cy - r), f1(xd + 5), f1(cy - r), "f-accent") + L(f1(xd - 5), f1(cy + r), f1(xd + 5), f1(cy + r), "f-accent") + t(f1(xd), f1(cy - r - 7), ld, "f-accent f-txt", "middle", 13);
     const yb = cy + r + 16;
-    g += L(f1(x0), yb, f1(x1), yb) + L(f1(x0), yb - 5, f1(x0), yb + 5) + L(f1(x1), yb - 5, f1(x1), yb + 5) + t(150, yb + 18, lL);
-    return svg(300, Math.round(yb + 26), g, "gélule : cylindre et deux demi-boules");
+    g += L(f1(x0), yb, f1(x1), yb) + L(f1(x0), yb - 5, f1(x0), yb + 5) + L(f1(x1), yb - 5, f1(x1), yb + 5) + t(C, yb + 18, lL);
+    return svg(330, Math.round(yb + 26), g, "gélule : cylindre et deux demi-boules");
   }
   // Cornet de glace : cône pointe en bas, surmonté d'une demi-boule de même rayon (vr, vh : valeurs pour l'échelle).
   function iceCone(lr, lh, vr, vh) {
-    const u = Math.min(70 / vr, 150 / (vh + vr)), R = vr * u, H = vh * u, ry = Math.max(6, R * 0.22), by = 14 + R, cx = 168;
+    /* 30.11 : schéma, h/r du cône ramené entre 0,7 et 2,6 (aiguille à 4,5 pour h = 9, r = 2) ; cote de hauteur de la couleur de son étiquette */ const kk = Math.max(0.7, Math.min(2.6, vh / vr)), R = Math.min(70, 150 / (kk + 1)), H = R * kk, ry = Math.max(6, R * 0.22), by = 14 + R, cx = 168;
     let g = '<path d="M' + f1(cx - R) + "," + f1(by) + " A" + f1(R) + "," + f1(R) + " 0 0 1 " + f1(cx + R) + "," + f1(by) + ' Z" class="f-shape2"/>';
     g += P([[cx - R, by], [cx + R, by], [cx, by + H]].map((p) => p.map(f1)), "f-shape") + '<ellipse cx="' + cx + '" cy="' + f1(by) + '" rx="' + f1(R) + '" ry="' + f1(ry) + '" class="f-line"/>';
     g += L(cx, f1(by), f1(cx + R), f1(by), "f-accent", 'stroke-width="2"') + L(cx, f1(by), cx, f1(by + H), "f-accent", 'stroke-dasharray="5 4"');
     const xl = cx - R - 14; // hauteur du cône en cote à gauche, rayon à droite du bord (sans chevauchement)
-    g += L(f1(xl), f1(by), f1(xl), f1(by + H)) + L(f1(xl - 5), f1(by), f1(xl + 5), f1(by)) + L(f1(xl - 5), f1(by + H), f1(xl + 5), f1(by + H)) + t(f1(xl - 7), f1(by + H / 2 + 5), lh, "f-accent f-txt", "end", 13);
+    const A = 'style="stroke:var(--margin)"'; g += L(f1(xl), f1(by), f1(xl), f1(by + H), "f-line", A) + L(f1(xl - 5), f1(by), f1(xl + 5), f1(by), "f-line", A) + L(f1(xl - 5), f1(by + H), f1(xl + 5), f1(by + H), "f-line", A) + t(f1(xl - 7), f1(by + H / 2 + 5), lh, "f-accent f-txt", "end", 13);
     g += t(f1(cx + R + 6), f1(by + 4), lr, "f-accent f-txt", "start", 12);
     return svg(300, Math.round(by + H + 14), g, "cornet : cône et demi-boule");
   }
@@ -452,14 +592,15 @@ const FIG = (() => {
     g += L(B[0][0], B[0][1], F[0][0], F[0][1], "f-line", D) + L(B[0][0], B[0][1], B[1][0], B[1][1], "f-line", D) + L(B[0][0], B[0][1], B[3][0], B[3][1], "f-line", D);
     g += '<circle cx="' + f1(cx + dx) + '" cy="' + f1(cy + dy) + '" r="' + f1(rr) + '" class="f-line" stroke-dasharray="4 4"/>' + '<circle cx="' + cx + '" cy="' + cy + '" r="' + f1(rr) + '" class="f-soft"/>';
     g += L(cx, cy, f1(cx + rr), cy, "f-accent", 'stroke-width="2"') + '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-    return svg(300, 190, g + t(f1(cx + rr / 2), cy - 6, lr, "f-accent f-txt", "middle", 13) + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube percé d'un trou cylindrique");
+    return svg(300, 190, g + (cx + rr + 5 + String(lr).length * 7.5 <= x + s - 4 ? t(f1(cx + rr + 5), cy + 5, lr, "f-accent f-txt", "start", 13) : t(f1(cx + rr / 2), cy - 6, lr, "f-accent f-txt f-halo-t", "middle", 13)) /* 30.11 (lot figures 2 : « r = 3 » au bout du rayon débordait sur l'arête du cube) : au bout du rayon seulement s'il tient dans la face, sinon sur le rayon, détouré */ /* 30.11 (audit) : petit trou, « r = 1 » coupait le cercle → au bout du rayon, hors du trou */ + t(x + s / 2, y + s + 20, la) + t(x + s + dx / 2 + 8, y + s + dy / 2 + 8, la, "f-txt", "start"), "cube percé d'un trou cylindrique");
   }
   // Demi-boule (bol) : bord en ellipse, rayon marqué.
+  // 30.11 : étiquette posée sur le rayon, dans l'ellipse du bord (elle flottait au-dessus du bord arrière, à 20 px du rayon).
   function halfBall(lr) {
-    const cx = 150, cy = 42, R = 90, ry = 18;
+    const cx = 150, cy = 42, R = 90, ry = 22;
     let g = '<path d="M' + (cx - R) + "," + cy + " A" + R + "," + R + " 0 0 0 " + (cx + R) + "," + cy + ' Z" class="f-shape"/>' + '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + R + '" ry="' + ry + '" class="f-shape2"/>';
     g += L(cx, cy, cx + R, cy, "f-accent", 'stroke-width="2"') + '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="var(--ink)"/>';
-    return svg(300, cy + R + 12, g + t(cx + R / 2, cy - ry - 6, lr, "f-accent f-txt"), "demi-boule");
+    return svg(300, cy + R + 12, g + t(cx + R * 0.45, cy - 5, lr, "f-accent f-txt", "middle", 13), "demi-boule");
   }
   // Boule coupée par un plan (vue en coupe) : rayon R de la boule, distance d du centre au plan, rayon r de la section.
   // vR, vd : valeurs pour l'échelle (la position du plan suit l'énoncé) ; étiquettes vides = non affichées.
@@ -474,5 +615,53 @@ const FIG = (() => {
     return svg(300, 180, g, "boule coupée par un plan");
   }
 
-  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, square, box, cube, pyramid, cone, hexTri, squareDisk, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt };
+  /* 10.12 (/contenu, « Je sais… » de 9e : représenter une fraction, reconnaître un développement) : figures sans la réponse.
+     fracArea : barre, quadrillage ou disque découpé en d parts égales, parts « on » coloriées (indices), jamais de fraction écrite ;
+     fracLine : droite graduée de 0 à u, d graduations par unité, entiers seuls étiquetés, points marqués par une lettre ;
+     nets : 2 à 4 développements (cases [colonne, ligne]) numérotés (1)…(4) ; netNum : un développement aux faces numérotées. */
+  function fracArea(kind, d, on, opt = {}) {
+    const S = new Set(on), st = ' style="stroke:var(--ink);stroke-width:1.3"';
+    let b = "";
+    if (kind === "disk") {
+      const cx = 170, cy = 78, r = 66, P = (k) => [cx + r * Math.sin((2 * Math.PI * k) / d), cy - r * Math.cos((2 * Math.PI * k) / d)];
+      for (let k = 0; k < d; k++) { const [x1, y1] = P(k), [x2, y2] = P(k + 1);
+        b += '<path d="M' + cx + "," + cy + " L" + f1(x1) + "," + f1(y1) + " A" + r + "," + r + " 0 0 1 " + f1(x2) + "," + f1(y2) + ' Z" class="' + (S.has(k) ? "f-fill" : "f-soft") + '"' + st + "/>"; }
+      return svg(340, 156, b, "disque découpé en " + d + " parts égales");
+    }
+    const rows = kind === "grid" ? opt.r || 2 : 1, cols = d / rows, cw = Math.min(280 / cols, 46), ch = kind === "grid" ? Math.min(120 / rows, cw) : 40, x0 = (340 - cols * cw) / 2, y0 = 12;
+    for (let k = 0; k < d; k++) { const x = x0 + (k % cols) * cw, y = y0 + Math.floor(k / cols) * ch;
+      b += '<rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(cw) + '" height="' + f1(ch) + '" class="' + (S.has(k) ? "f-fill" : "f-soft") + '"' + st + "/>"; }
+    return svg(340, y0 + rows * ch + 12, b, (kind === "grid" ? "quadrillage" : "bande") + " découpé en " + d + " parts égales");
+  }
+  function fracLine(u, d, marks) {
+    const x0 = 22, x1 = 318, X = (v) => x0 + (v / u) * (x1 - x0);
+    let b = L(x0 - 8, 60, x1 + 12, 60, "f-line", 'marker-end="url(#arr)"');
+    for (let k = 0; k <= u * d; k++) { const big = k % d === 0; b += L(f1(X(k / d)), big ? 50 : 54, f1(X(k / d)), big ? 70 : 66, "f-line"); if (big) b += t(f1(X(k / d)), 90, k / d, "f-txt f-tick", "middle", 13); }
+    (marks || []).forEach(([v, lab]) => { b += '<circle cx="' + f1(X(v)) + '" cy="60" r="5" class="f-dot"/>' + t(f1(X(v)), 40, lab, "f-accent f-txt", "middle", 15); });
+    return svg(340, 100, defs() + b, "droite graduée de 0 à " + u + ", " + d + " graduations par unité");
+  }
+  function nets(list) {
+    const cw = 170, chh = 96; let b = "";
+    list.forEach((cells, i) => { const ox = (i % 2) * cw, oy = Math.floor(i / 2) * chh, mx = Math.max(...cells.map((c) => c[0])) + 1, my = Math.max(...cells.map((c) => c[1])) + 1, z = Math.min(26, 140 / mx, 66 / my), dx = ox + 22 + (140 - mx * z) / 2, dy = oy + 20 + (66 - my * z) / 2;
+      b += t(ox + 12, oy + 18, "(" + (i + 1) + ")", "f-accent f-txt", "middle", 13);
+      cells.forEach(([x, y]) => { b += '<rect x="' + f1(dx + x * z) + '" y="' + f1(dy + y * z) + '" width="' + f1(z) + '" height="' + f1(z) + '" class="f-fill2"/>'; }); });
+    return svg(340, Math.ceil(list.length / 2) * chh + 4, b, list.length + " développements numérotés");
+  }
+  function netNum(cells, labels) {
+    const mx = Math.max(...cells.map((c) => c[0])) + 1, my = Math.max(...cells.map((c) => c[1])) + 1, z = Math.min(44, 300 / mx, 150 / my), dx = (340 - mx * z) / 2, dy = 10;
+    let b = "";
+    cells.forEach(([x, y], i) => { b += '<rect x="' + f1(dx + x * z) + '" y="' + f1(dy + y * z) + '" width="' + f1(z) + '" height="' + f1(z) + '" class="f-fill2"/>' + t(f1(dx + x * z + z / 2), f1(dy + y * z + z / 2 + 6), labels[i], "f-txt", "middle", 16); });
+    return svg(340, dy + my * z + 10, b, "développement d'un cube aux faces numérotées");
+  }
+  /* 10.12 (/contenu, « Je sais… » de 9e : axes et centre de symétrie d'une figure) : polygone ou lettre seuls, sans axe tracé. */
+  function symFig(kind) {
+    const P = { carre: [[110, 20], [230, 20], [230, 140], [110, 140]], rectangle: [[70, 35], [270, 35], [270, 125], [70, 125]], losange: [[170, 10], [260, 80], [170, 150], [80, 80]],
+      parallelogramme: [[100, 30], [280, 30], [240, 130], [60, 130]], isocele: [[170, 12], [240, 145], [100, 145]], trapeze: [[120, 30], [220, 30], [270, 130], [70, 130]],
+      cerfvolant: [[170, 10], [240, 60], [170, 150], [100, 60]] }[kind];
+    const reg = { equilateral: 3, pentagone: 5, hexagone: 6, octogone: 8, heptagone: 7 }[kind];
+    if (P || reg) { const pts = P || Array.from({ length: reg }, (_, k) => [170 + 72 * Math.cos(-Math.PI / 2 + (2 * Math.PI * k) / reg), (reg === 3 ? 100 : 82) + 72 * Math.sin(-Math.PI / 2 + (2 * Math.PI * k) / reg)]);
+      return svg(340, 160, '<polygon points="' + pts.map((q) => f1(q[0]) + "," + f1(q[1])).join(" ") + '" class="f-fill2"/>', "figure : " + kind); }
+    return svg(340, 160, t(170, 140, kind, "f-txt", "middle", 150).replace("<text", '<text style="font-family:Arial,Helvetica,sans-serif;font-weight:700"'), "lettre " + kind);
+  }
+  return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt, fracArea, fracLine, nets, netNum, symFig };
 })();

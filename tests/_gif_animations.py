@@ -17,6 +17,7 @@ GIFS = {
     "3_pepite_polie": ("shine", 0, 640, (0, 400, 360, 640), 2),
     "4_filon_bilan": ("flame", 0, 680, (0, 40, 360, 260), 2),
     "4_filon_entete": ("chip", 0, 680, (0, 0, 360, 90), 2),
+    "7_ouverture": ("splash", 0, 4500, None, 1),   # 29.11 : écran d'ouverture ralenti, la pépite grossit (0,5 → 2 s), texte ensuite (fenêtre ≥ 500 px : utiliser _cap_commentaires.html#cap=splash pour 360 px)
     "5_barre_seance": ("bar", 0, 520, (0, 90, 360, 170), 2),
 }
 def shot(a, dark, t):
@@ -28,7 +29,7 @@ def shot(a, dark, t):
     return p
 for name in sys.argv[1:] or GIFS:
     a, dark, end, crop, k = GIFS[name]
-    st = 35 if a == "nug" else 40   # 28.11 : envol plus long, une image toutes les 35 ms (≥ 20 images)
+    st = 35 if a == "nug" else 100 if a == "splash" else 40   # 28.11 : envol plus long, une image toutes les 35 ms (≥ 20 images)
     ts = [0] + list(range(st, end + 1, st))
     ims = []
     for t in ts:

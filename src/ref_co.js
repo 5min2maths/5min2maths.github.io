@@ -1,200 +1,260 @@
-// Généré par tools/ref_co.py (25.11) : référentiel du Cycle d'orientation (9e–11e) = Plan d'études romand (PER),
-// cycle 3, MSN 31 à 34 : progression des apprentissages, intitulés courts (texte officiel en commentaire ci-dessous).
-// Source : portail.ciip.ch (tableaux du PER, API publique per.ciip.ch), récupérés le 25.11.2026.
-// Champs : code, niveau (0 : profil CO sans niveau), axe, champ du PER, intitulé, 1re année, dernière année.
-// 31-RP [9e–11e] PER : Résolution de problèmes géométriques en lien avec les figures et les transformations étudiées
-// 31-FG1 [9e–10e] PER : Reconnaissance, dénomination, description de figures planes selon leurs propriétés (symétrie-s interne-s, côtés, angles, somme des angles, diagonales) et construction de : triangles, quadrilatères, cercles
-// 31-FG2 [10e–11e] PER : … et construction de : polygones réguliers (Niv 1s-2-3)
-// 31-FG3 [9e–9e] PER : Reconnaissance et dénomination des angles (aigu, obtus, droit, plat)
-// 31-FG4 [9e–10e] PER : Reconnaissance, dénomination, description des propriétés et construction de : droites parallèles, droites perpendiculaires ; hauteur, médiatrice, bissectrice ; cercles inscrit et circonscrit (Niv 1s-2-3) ; médiane, centre de gravité (Niv 2-3)
-// 31-FG5 [11e–11e] PER : … tangente, angle au centre d'un cercle, angle inscrit dans un cercle, angles isométriques (opposés par le sommet, alternes-internes,…) (Niv 2s-3) ; cercle de Thalès (Niv 3)
-// 31-FG6 [9e–11e] PER : Représentation de figures planes par un croquis et/ou un dessin à l'échelle (y compris l'échelle 1:1)
-// 31-SO1 [9e–10e] PER : Reconnaissance, dénomination, description de solides selon leurs propriétés (faces, sommets, arêtes, polyèdre ou non) : cube, parallélépipède rectangle, prisme droit, cylindre, pyramide
-// 31-SO2 [11e–11e] PER : … : cône, sphère
-// 31-SO3 [9e–10e] PER : Réalisation de développements et construction de solides : cube, parallélépipède rectangle, prisme droit
-// 31-SO4 [11e–11e] PER : … : cylindre (Niv 1s-2-3) ; pyramide régulière (Niv 2-3)
-// 31-SO5 [9e–11e] PER : Représentation de solides en perspective
-// 31-TR1 [9e–10e] PER : Reconnaissance et dénomination des isométries : translation, symétrie axiale, rotation, symétrie centrale
-// 31-TR2 [9e–10e] PER : Description et identification des caractéristiques d'une isométrie (vecteur de translation, axe de symétrie, centre de rotation ou de symétrie, conservation des grandeurs,…)
-// 31-TR3 [11e–11e] PER : Description et identification des caractéristiques d'une : homothétie (centre, rapport,…) ; similitude (Niv 3s) (Niv 2-3)
-// 31-TR4 [9e–11e] PER : Anticipation de la position d'une figure plane après une ou plusieurs isométries
-// 31-TR5 [9e–11e] PER : Réalisation de frises ou de pavages à l'aide d'isométries
-// 31-TR6 [9e–10e] PER : À l'aide des instruments ou de logiciels appropriés, construction de l'image d'une figure plane par une isométrie : translation, symétrie axiale, rotation, symétrie centrale
-// 31-TR7 [10e–10e] PER : Agrandissement et réduction de figures planes en utilisant la proportionnalité (9e : Niv s)
-// 31-TR8 [11e–11e] PER : Construction de l'image d'une figure plane : par une homothétie ; par une similitude (Niv 3s) (Niv 2-3)
-// 31-RE [9e–11e] PER : Utilisation de systèmes de repérage pour communiquer des positions et des itinéraires, pour placer des points (plan et espace)
-// 32-RP [9e–11e] PER : Résolution de problèmes numériques […] notamment : traduction des données d'un problème en opérations arithmétiques, en respectant les conventions d'écriture
-// 32-CALC [9e–11e] PER : Connaissance et utilisation de diverses fonctions de la calculatrice : quatre opérations de base, parenthèses, mise en mémoire et récupération de valeurs, puissance, racine,… ; prise en compte de l'ordre dans lequel la calculatrice effectue les opérations
-// 32-AL1 [10e–11e] PER : Exploration de situations aléatoires
-// 32-AL2 [11e–11e] PER : Traitement de situations aléatoires à l'aide de notions de probabilités (Niv 2-3)
-// 32-NB1 [9e–9e] PER : Reconnaissance et utilisation de propriétés des nombres naturels : critères de divisibilité, multiples et diviseurs communs
-// 32-NB2 [9e–10e] PER : … : ppmc, pgdc, nombres premiers, produit de facteurs (9e : Niv 2-3 ; 10e : Niv 1)
-// 32-NB3 [9e–11e] PER : Connaissance et utilisation de différentes écritures d'un même nombre
-// 32-NB4 [9e–9e] PER : Comparaison, approximation, encadrement, représentation sur une droite et ordre de grandeur de nombres écrits sous forme : entière dans ℤ ; décimale dans ℚ
-// 32-NB5 [9e–10e] PER : … sous forme : fractionnaire (y compris simplification et amplification), de pourcentage (9e : dans ℚ+ ; 10e : dans ℚ)
-// 32-NB6 [9e–10e] PER : … sous forme : de puissance aᵇ (a sous forme décimale, b dans ℕ)
-// 32-NB7 [10e–11e] PER : … sous forme : de la notation scientifique a·10ⁿ (n dans ℕ : Niv 1s ; n dans ℤ : Niv 2-3)
-// 32-NB8 [10e–11e] PER : … sous forme : de racine carrée et cubique dans ℝ+
-// 32-NB9 [9e–11e] PER : Discernement des ensembles de nombres, découverte de quelques nombres irrationnels
-// 32-NB10 [9e–11e] PER : Exploration de quelques systèmes de numération (Rome, Égypte, Babylone, binaire,…)
-// 32-CA1 [9e–10e] PER : Connaissance et utilisation des priorités des opérations (y compris parenthèses)
-// 32-CA2 [9e–10e] PER : Connaissance et utilisation des propriétés des opérations pour organiser et effectuer des calculs de manière efficace et pour donner des estimations : addition, soustraction, multiplication, division
-// 32-CA3 [10e–10e] PER : … : puissances (a, b, m et n dans ℕ) : aᵐ·aⁿ = aᵐ⁺ⁿ ; aᵐ : aⁿ = aᵐ⁻ⁿ ; (aᵐ)ⁿ = aᵐ·ⁿ ; aᵐ·bᵐ = (a·b)ᵐ (Niv 2-3)
-// 32-CA4 [11e–11e] PER : … : racines carrées (cubiques), y compris extraction d'entiers (a et b dans ℕ) : √a·√b = √(a·b) ; √a : √b = √(a:b) ; √(a²·b) = a·√b (Niv 3)
-// 32-CA5 [9e–11e] PER : Utilisation de procédures de calcul réfléchi ou de calcul mental avec des nombres rationnels positifs sous forme décimale (+, −, ∙, :) ; utilisation des algorithmes […] inférieurs à 10000, ayant au plus deux décimales (9e)
-// 32-CA6 [9e–11e] PER : … calcul réfléchi ou calcul mental avec des nombres entiers relatifs de -100 à +100 (+, −, ∙, :) (9e–10e : Niv 2-3 ; 10e : + Niv 1 ; 11e : Niv 1) ; nombres rationnels sous forme décimale (+, −, ∙, :) (10e–11e : Niv 2-3)
-// 32-CA7 [9e–10e] PER : … nombres rationnels positifs sous forme fractionnaire (+, −) (9e : Niv 3 ; 10e : Niv 1-2), calcul réfléchi et algorithmes
-// 32-CA8 [10e–11e] PER : … nombres rationnels sous forme fractionnaire (+, −, ·, :) (10e : Niv 3 ; 11e : Niv 1-2)
-// 32-CA9 [10e–11e] PER : … calcul réfléchi ou calcul mental avec des : carrés parfaits pour en extraire la racine
-// 33-RP [9e–11e] PER : Résolution de problèmes en lien avec les notions étudiées (fonctions, diagrammes, expressions algébriques et équations)
-// 33-PR1 [9e–10e] PER : Résolution de problèmes de proportionnalité (propriétés, facteur de la proportionnalité) : quantité / quantité (prix, poids, devises,…), agrandissement et réduction de figures
-// 33-PR2 [10e–11e] PER : … : échelle, pourcentage, pente
-// 33-PR3 [11e–11e] PER : … : vitesse moyenne ; masse volumique (Niv 1s-2-3) ; débit (Niv 3)
-// 33-FO1 [9e–11e] PER : Reconnaissance de situations pouvant être modélisées par des fonctions
-// 33-FO2 [9e–11e] PER : Lecture et interprétation de tableaux de valeurs, de représentations graphiques
-// 33-FO3 [9e–11e] PER : Représentation d'une relation où interviennent deux grandeurs variables par : un tableau de valeurs ; une représentation graphique ; un ou plusieurs opérateurs ; passage d'une représentation à une autre : de l'opérateur au tableau de valeurs et inversement, du tableau de valeurs à la représentation graphique et inversement
-// 33-FO4 [10e–11e] PER : … de l'expression fonctionnelle au tableau de valeurs et à la représentation graphique : x→b, x→ax, x→ax+b, x→ax² (10e : Niv 2-3 ; 11e : tous niveaux)
-// 33-FO5 [11e–11e] PER : … de la représentation graphique à l'expression fonctionnelle (Niv 2-3) : x→b, x→ax, x→ax+b (a et b dans ℚ)
-// 33-DI1 [9e–11e] PER : Lecture de données (horaires, statistiques,…) et interprétation de diagrammes
-// 33-DI2 [9e–9e] PER : Réalisation de diagrammes : diagramme cartésien, en colonnes
-// 33-DI3 [10e–11e] PER : Réalisation de diagrammes : diagramme circulaire, en barre (Niv 1s-2-3)
-// 33-DI4 [9e–11e] PER : Utilisation d'outils appropriés (tableur, grapheur,…)
-// 33-LI1 [10e–11e] PER : Connaissance et utilisation des règles et conventions usuelles d'écriture algébrique (9e : Niv 2s-3s ; 10e : Niv 1s-2-3 ; 11e : Niv 1)
-// 33-LI2 [9e–11e] PER : Détermination de la valeur numérique d'une expression littérale en substituant des nombres aux lettres (9e : Niv 2-3 ; 10e–11e : tous niveaux)
-// 33-LI3 [10e–11e] PER : Élaboration d'expressions littérales à partir d'énoncés de problèmes, de figures géométriques ou d'expressions verbales (9e : Niv 2s-3s ; 10e–11e : Niv 2-3 ; 11e : Niv 1s)
-// 33-LI4 [10e–11e] PER : Interprétation d'expressions littérales et identification de celles qui sont équivalentes (Niv 2-3)
-// 33-LI5 [10e–11e] PER : Connaissance de la terminologie, écriture réduite et ordonnée de : monômes (10e) ; polynômes de degré ≤ 3 (11e) (Niv 2-3) ; addition, réduction de polynômes du premier degré (11e, Niv 1)
-// 33-LI6 [10e–10e] PER : Opérations sur les polynômes : addition, soustraction et multiplication de monômes (Niv 2-3)
-// 33-LI7 [10e–11e] PER : … : addition, soustraction et multiplication de polynômes (Niv 2-3)
-// 33-LI8 [11e–11e] PER : … : connaissance et utilisation d'identités remarquables de degré 2 (Niv 3)
-// 33-LI9 [11e–11e] PER : … : décomposition de polynômes en produit de facteurs (Niv 3)
-// 33-LI10 [11e–11e] PER : … : utilisation du calcul littéral comme outil de preuve dans des cas simples (Niv 3)
-// 33-EQ1 [10e–11e] PER : Résolution de problèmes nécessitant le recours à l'algèbre ; traduction d'une situation par une équation du premier degré à une inconnue
-// 33-EQ2 [11e–11e] PER : Traduction d'une situation par un système d'équations du premier degré à deux inconnues (Niv 3)
-// 33-EQ3 [11e–11e] PER : Traduction d'une situation par une équation du deuxième degré à une inconnue (Niv 3)
-// 33-EQ4 [10e–11e] PER : Résolution d'équations du premier degré à une inconnue à l'aide des règles d'équivalence
-// 33-EQ5 [11e–11e] PER : Résolution d'un système d'équations du premier degré à deux inconnues à l'aide des méthodes de combinaison linéaire et de substitution (Niv 3)
-// 33-EQ6 [11e–11e] PER : Résolution d'équations du deuxième degré à une inconnue par factorisation ou à l'aide de la formule de Viète (Niv 3)
-// 33-EQ7 [11e–11e] PER : Expression de chacune des variables d'une formule connue en fonction des autres (Niv 2-3)
-// 34-RP [9e–11e] PER : Résolution de problèmes de mesurage en lien avec les grandeurs et les théorèmes étudiés
-// 34-ME1 [9e–11e] PER : Comparaison, classement et mesure de grandeurs (longueur, aire, volume, angle, masse) par manipulation de lignes, angles, surfaces, ou solides, en utilisant des unités conventionnelles et non conventionnelles
-// 34-ME2 [9e–9e] PER : Estimation de grandeurs, choix d'une unité adéquate, prise de mesure à l'aide d'un instrument adapté et expression d'une grandeur dans diverses unités : longueur, angle (mesure en degrés), masse, aire
-// 34-ME3 [10e–11e] PER : … : volume, capacité ; temps (9e : Niv s)
-// 34-ME4 [11e–11e] PER : … : vitesse (10e : Niv s) ; autres grandeurs (débit, masse volumique,…) (Niv 1s-2-3)
-// 34-ME5 [9e–11e] PER : Sensibilisation aux aspects culturels (degré Fahrenheit, mile, pouce, mille marin, nœud,…) et historiques (coudée, pied, arpent,…) de la mesure
-// 34-CG1 [9e–9e] PER : Mesure des dimensions adéquates et calcul : du périmètre d'un polygone
-// 34-CG2 [9e–9e] PER : … de l'aire d'un carré, d'un rectangle, d'un triangle, d'un parallélogramme, d'un losange (par décomposition et à l'aide d'une formule)
-// 34-CG3 [9e–11e] PER : … de l'aire d'un polygone par décomposition en figures simples (9e–10e) ; du périmètre et de l'aire d'une surface par décomposition en figures simples (10e–11e)
-// 34-CG4 [10e–10e] PER : … du périmètre et de l'aire d'un disque
-// 34-CG5 [10e–11e] PER : … de la longueur d'un arc de cercle et de l'aire d'un secteur circulaire (Niv 2-3)
-// 34-CG6 [9e–9e] PER : … du volume et de l'aire du cube et du parallélépipède rectangle
-// 34-CG7 [9e–11e] PER : … du volume (par décomposition et à l'aide d'une formule) et de l'aire de prismes droits (9e–10e : Niv 2-3 ; 10e–11e : Niv 1)
-// 34-CG8 [10e–11e] PER : … du volume et de l'aire du cylindre (10e : Niv 2-3) ; du volume du cylindre (11e : Niv 1)
-// 34-CG9 [11e–11e] PER : … du volume et de l'aire : d'une pyramide (Niv 2-3), d'une sphère (Niv 3) ; du volume d'un cône (Niv 2-3)
-// 34-CG10 [10e–11e] PER : … du volume d'un solide (en le décomposant au besoin en solides simples)
-// 34-CG11 [10e–11e] PER : Calcul d'une grandeur manquante à partir de celles qui sont connues (hauteur d'un triangle à partir de sa base et de son aire,…)
-// 34-CG12 [10e–11e] PER : Utilisation du théorème de Pythagore (10e–11e : Niv 2-3 ; 11e : Niv 1)
-// 34-CG13 [11e–11e] PER : Utilisation de la proportionnalité des figures semblables et du théorème de Thalès (Niv 2-3)
+// Généré par tools/ref_co.py (30.11) : compétences du Cycle d'orientation (9e–11e) = référentiel cycle
+// (par grand thème : Nombres et opérations, Grandeurs et mesures, Fonctions et algèbre, Espace), prescriptions DGEO en priorité (écarts :
+// tools/referentiel_cycle_ecarts.md). Pas de section : toutes les compétences de l'année.
+// Champs : code, niveau (0), thème, groupe (0), intitulé, année, année, champ du PER.
 const REF_CO = {
   niv: ["tous"],
-  th: ["Espace", "Nombres", "Opérations", "Grandeurs et mesures"],
-  no: ["Éléments pour la résolution de problèmes", "Figures géométriques planes", "Solides", "Transformations géométriques", "Repérage dans le plan et dans l'espace", "Nombres", "Calculs", "Fonctions", "Diagrammes", "Algèbre – Calcul littéral", "Algèbre – Équations", "Mesure de grandeurs et conversion d'unités", "Calcul de grandeurs"],
+  th: ["Nombres et opérations", "Grandeurs et mesures", "Fonctions et algèbre", "Espace"],
+  no: [""],
   c: [
-    ["31-RP", 0, 0, 0, "Résoudre des problèmes géométriques (figures, transformations)", 9, 11],
-    ["31-FG1", 0, 0, 1, "Reconnaître, décrire et construire triangles, quadrilatères et cercles (côtés, angles, diagonales, symétries)", 9, 10],
-    ["31-FG2", 0, 0, 1, "Reconnaître, décrire et construire des polygones réguliers", 10, 11],
-    ["31-FG3", 0, 0, 1, "Reconnaître et nommer les angles (aigu, obtus, droit, plat)", 9, 9],
-    ["31-FG4", 0, 0, 1, "Parallèles, perpendiculaires, hauteur, médiatrice, bissectrice, médiane : propriétés et construction", 9, 10],
-    ["31-FG5", 0, 0, 1, "Tangente, angle au centre, angle inscrit, angles isométriques, cercle de Thalès", 11, 11],
-    ["31-FG6", 0, 0, 1, "Représenter une figure par un croquis ou un dessin à l'échelle", 9, 11],
-    ["31-SO1", 0, 0, 2, "Reconnaître et décrire cube, pavé, prisme droit, cylindre, pyramide (faces, arêtes, sommets)", 9, 10],
-    ["31-SO2", 0, 0, 2, "Reconnaître et décrire le cône et la sphère", 11, 11],
-    ["31-SO3", 0, 0, 2, "Réaliser le développement d'un cube, d'un pavé, d'un prisme droit", 9, 10],
-    ["31-SO4", 0, 0, 2, "Réaliser le développement d'un cylindre, d'une pyramide régulière", 11, 11],
-    ["31-SO5", 0, 0, 2, "Représenter un solide en perspective", 9, 11],
-    ["31-TR1", 0, 0, 3, "Reconnaître et nommer les isométries : translation, symétries axiale et centrale, rotation", 9, 10],
-    ["31-TR2", 0, 0, 3, "Identifier les caractéristiques d'une isométrie (vecteur, axe, centre, angle)", 9, 10],
-    ["31-TR3", 0, 0, 3, "Identifier les caractéristiques d'une homothétie (centre, rapport)", 11, 11],
-    ["31-TR4", 0, 0, 3, "Anticiper la position d'une figure après une ou plusieurs isométries", 9, 11],
-    ["31-TR5", 0, 0, 3, "Réaliser des frises et des pavages", 9, 11],
-    ["31-TR6", 0, 0, 3, "Construire l'image d'une figure par une isométrie", 9, 10],
-    ["31-TR7", 0, 0, 3, "Agrandir et réduire une figure (proportionnalité)", 10, 10],
-    ["31-TR8", 0, 0, 3, "Construire l'image d'une figure par une homothétie", 11, 11],
-    ["31-RE", 0, 0, 4, "Se repérer dans le plan et dans l'espace (placer des points, coordonnées)", 9, 11],
-    ["32-RP", 0, 1, 0, "Résoudre des problèmes numériques (traduire l'énoncé en calcul)", 9, 11],
-    ["32-CALC", 0, 1, 0, "Utiliser la calculatrice (parenthèses, mémoire, puissance, racine)", 9, 11],
-    ["32-AL1", 0, 1, 0, "Explorer des situations aléatoires (dénombrer les possibilités)", 10, 11],
-    ["32-AL2", 0, 1, 0, "Calculer des probabilités", 11, 11],
-    ["32-NB1", 0, 1, 5, "Critères de divisibilité, multiples et diviseurs", 9, 9],
-    ["32-NB2", 0, 1, 5, "PPMC, PGDC, nombres premiers, décomposition en facteurs premiers", 9, 10],
-    ["32-NB3", 0, 1, 5, "Passer d'une écriture d'un nombre à une autre (décimale, fraction, pourcentage)", 9, 11],
-    ["32-NB4", 0, 1, 5, "Comparer, encadrer, arrondir des entiers relatifs et des décimaux ; les placer sur une droite", 9, 9],
-    ["32-NB5", 0, 1, 5, "Comparer et encadrer des fractions, des pourcentages ; simplifier, amplifier", 9, 10],
-    ["32-NB6", 0, 1, 5, "Comparer et estimer des puissances", 9, 10],
-    ["32-NB7", 0, 1, 5, "Notation scientifique : écrire, comparer, ordre de grandeur", 10, 11],
-    ["32-NB8", 0, 1, 5, "Encadrer et comparer des racines carrées et cubiques", 10, 11],
-    ["32-NB9", 0, 1, 5, "Distinguer les ensembles de nombres ; découvrir des irrationnels", 9, 11],
-    ["32-NB10", 0, 1, 5, "Explorer des systèmes de numération (romain, égyptien, binaire…)", 9, 11],
-    ["32-CA1", 0, 1, 6, "Priorités des opérations (parenthèses comprises)", 9, 10],
-    ["32-CA2", 0, 1, 6, "Utiliser les propriétés des opérations pour calculer efficacement et estimer", 9, 10],
-    ["32-CA3", 0, 1, 6, "Règles de calcul des puissances", 10, 10],
-    ["32-CA4", 0, 1, 6, "Propriétés des racines carrées (et cubiques), extraction d'entiers", 11, 11],
-    ["32-CA5", 0, 1, 6, "Calculer avec des nombres décimaux positifs (+, −, ×, :)", 9, 11],
-    ["32-CA6", 0, 1, 6, "Calculer avec des nombres relatifs (+, −, ×, :)", 9, 11],
-    ["32-CA7", 0, 1, 6, "Additionner et soustraire des fractions", 9, 10],
-    ["32-CA8", 0, 1, 6, "Multiplier et diviser des fractions, fractions relatives", 10, 11],
-    ["32-CA9", 0, 1, 6, "Extraire la racine d'un carré parfait", 10, 11],
-    ["33-RP", 0, 2, 0, "Résoudre des problèmes (fonctions, diagrammes, expressions, équations)", 9, 11],
-    ["33-PR1", 0, 2, 0, "Proportionnalité : prix, poids, devises, agrandissements", 9, 10],
-    ["33-PR2", 0, 2, 0, "Proportionnalité : échelle, pourcentage, pente", 10, 11],
-    ["33-PR3", 0, 2, 0, "Proportionnalité : vitesse moyenne, masse volumique, débit", 11, 11],
-    ["33-FO1", 0, 2, 7, "Reconnaître une situation qui se modélise par une fonction", 9, 11],
-    ["33-FO2", 0, 2, 7, "Lire et interpréter un tableau de valeurs, un graphique", 9, 11],
-    ["33-FO3", 0, 2, 7, "Représenter une relation par un tableau, un graphique, un opérateur ; passer de l'un à l'autre", 9, 11],
-    ["33-FO4", 0, 2, 7, "De l'expression fonctionnelle au tableau de valeurs et au graphique", 10, 11],
-    ["33-FO5", 0, 2, 7, "Du graphique à l'expression fonctionnelle (x → ax + b)", 11, 11],
-    ["33-DI1", 0, 2, 8, "Lire et interpréter des données et des diagrammes", 9, 11],
-    ["33-DI2", 0, 2, 8, "Réaliser un diagramme cartésien, en colonnes", 9, 9],
-    ["33-DI3", 0, 2, 8, "Réaliser un diagramme circulaire, en barre", 10, 11],
-    ["33-DI4", 0, 2, 8, "Utiliser un tableur, un grapheur", 9, 11],
-    ["33-LI1", 0, 2, 9, "Règles et conventions d'écriture algébrique", 10, 11],
-    ["33-LI2", 0, 2, 9, "Calculer la valeur d'une expression littérale", 9, 11],
-    ["33-LI3", 0, 2, 9, "Écrire une expression littérale (énoncé, figure, phrase)", 10, 11],
-    ["33-LI4", 0, 2, 9, "Interpréter des expressions et reconnaître des expressions équivalentes", 10, 11],
-    ["33-LI5", 0, 2, 9, "Réduire et ordonner monômes et polynômes", 10, 11],
-    ["33-LI6", 0, 2, 9, "Additionner, soustraire, multiplier des monômes", 10, 10],
-    ["33-LI7", 0, 2, 9, "Additionner, soustraire, multiplier des polynômes (développer)", 10, 11],
-    ["33-LI8", 0, 2, 9, "Identités remarquables de degré 2", 11, 11],
-    ["33-LI9", 0, 2, 9, "Factoriser un polynôme", 11, 11],
-    ["33-LI10", 0, 2, 9, "Prouver avec le calcul littéral", 11, 11],
-    ["33-EQ1", 0, 2, 10, "Traduire un problème par une équation du premier degré", 10, 11],
-    ["33-EQ2", 0, 2, 10, "Traduire un problème par un système de deux équations", 11, 11],
-    ["33-EQ3", 0, 2, 10, "Traduire un problème par une équation du deuxième degré", 11, 11],
-    ["33-EQ4", 0, 2, 10, "Résoudre une équation du premier degré", 10, 11],
-    ["33-EQ5", 0, 2, 10, "Résoudre un système de deux équations (combinaison, substitution)", 11, 11],
-    ["33-EQ6", 0, 2, 10, "Résoudre une équation du deuxième degré (factorisation, formule)", 11, 11],
-    ["33-EQ7", 0, 2, 10, "Exprimer une variable d'une formule en fonction des autres", 11, 11],
-    ["34-RP", 0, 3, 0, "Résoudre des problèmes de mesurage", 9, 11],
-    ["34-ME1", 0, 3, 11, "Comparer, classer et mesurer des grandeurs (longueur, aire, volume, angle, masse)", 9, 11],
-    ["34-ME2", 0, 3, 11, "Estimer et convertir longueurs, masses, aires", 9, 9],
-    ["34-ME3", 0, 3, 11, "Estimer et convertir volumes, capacités, durées", 10, 11],
-    ["34-ME4", 0, 3, 11, "Vitesse, débit, masse volumique : unités", 11, 11],
-    ["34-ME5", 0, 3, 11, "Unités d'autres cultures et d'autrefois (mile, pouce, coudée…)", 9, 11],
-    ["34-CG1", 0, 3, 12, "Périmètre d'un polygone", 9, 9],
-    ["34-CG2", 0, 3, 12, "Aire du carré, du rectangle, du triangle, du parallélogramme, du losange", 9, 9],
-    ["34-CG3", 0, 3, 12, "Aire et périmètre par décomposition en figures simples", 9, 11],
-    ["34-CG4", 0, 3, 12, "Périmètre et aire du disque", 10, 10],
-    ["34-CG5", 0, 3, 12, "Longueur d'un arc, aire d'un secteur", 10, 11],
-    ["34-CG6", 0, 3, 12, "Volume et aire du cube et du pavé", 9, 9],
-    ["34-CG7", 0, 3, 12, "Volume et aire d'un prisme droit", 9, 11],
-    ["34-CG8", 0, 3, 12, "Volume et aire du cylindre", 10, 11],
-    ["34-CG9", 0, 3, 12, "Volume et aire d'une pyramide, volume d'un cône et d'une sphère", 11, 11],
-    ["34-CG10", 0, 3, 12, "Volume d'un solide décomposé en solides simples", 10, 11],
-    ["34-CG11", 0, 3, 12, "Calculer une grandeur manquante (hauteur à partir de l'aire…)", 10, 11],
-    ["34-CG12", 0, 3, 12, "Utiliser le théorème de Pythagore", 10, 11],
-    ["34-CG13", 0, 3, 12, "Figures semblables et théorème de Thalès", 11, 11]
+    ["9NO1.01", 0, 0, 0, "Lire et écrire des nombres dans le système décimal (base 10)", 9, 9, "MSN 32"],
+    ["9NO1.02", 0, 0, 0, "Passer de l'écriture décimale à l'écriture fractionnaire décimale et inversement", 9, 9, "MSN 32"],
+    ["9NO1.03", 0, 0, 0, "Décomposer un nombre décimal (unités, dixièmes, centièmes…)", 9, 9, "MSN 32"],
+    ["9NO1.04", 0, 0, 0, "Repérer un nombre sur une droite graduée", 9, 9, "MSN 32"],
+    ["9NO1.05", 0, 0, 0, "Comparer et classer des nombres décimaux", 9, 9, "MSN 32"],
+    ["9NO1.06", 0, 0, 0, "Encadrer un nombre décimal selon une précision donnée", 9, 9, "MSN 32"],
+    ["9NO1.07", 0, 0, 0, "Arrondir ou donner une approximation d'un nombre décimal", 9, 9, "MSN 32"],
+    ["9NO2.01", 0, 0, 0, "Connaître les livrets et le vocabulaire des opérations", 9, 9, "MSN 32"],
+    ["9NO2.02", 0, 0, 0, "Déterminer un ordre de grandeur du résultat d'une opération", 9, 9, "MSN 32"],
+    ["9NO2.03", 0, 0, 0, "Additionner et soustraire des nombres décimaux", 9, 9, "MSN 32"],
+    ["9NO2.04", 0, 0, 0, "Multiplier et diviser un nombre décimal par 10 / 100 / 1000 et par 0,1 / 0,01 / 0,001", 9, 9, "MSN 32"],
+    ["9NO2.05", 0, 0, 0, "Multiplier deux nombres décimaux", 9, 9, "MSN 32"],
+    ["9NO2.06", 0, 0, 0, "Diviser un nombre décimal par un nombre entier puis par un nombre décimal", 9, 9, "MSN 32"],
+    ["9NO2.07", 0, 0, 0, "Résoudre un problème avec des nombres décimaux", 9, 9, "MSN 32"],
+    ["9NO2.08", 0, 0, 0, "Utiliser les fonctions de base de la calculatrice et l'ordre de ses opérations", 9, 9, "MSN 32"],
+    ["9NO3.01", 0, 0, 0, "Utiliser la notation de puissance et calculer une puissance d'un nombre décimal positif", 9, 9, "MSN 32"],
+    ["9NO3.02", 0, 0, 0, "Calculer une expression numérique en respectant les priorités des opérations", 9, 9, "MSN 32"],
+    ["9NO3.03", 0, 0, 0, "Traduire un énoncé en une expression numérique", 9, 9, "MSN 32"],
+    ["9NO4.01", 0, 0, 0, "Donner des multiples et la liste des diviseurs d'un nombre entier (et communs)", 9, 9, "MSN 32"],
+    ["9NO4.02", 0, 0, 0, "Connaître et utiliser les critères de divisibilité (2, 3, 5, 9, 10, 25, 100)", 9, 9, "MSN 32"],
+    ["9NO4.03", 0, 0, 0, "Reconnaître un nombre premier et décomposer un nombre en produit de facteurs premiers", 9, 9, "MSN 32"],
+    ["9NO4.04", 0, 0, 0, "Déterminer le PGDC et le PPMC de deux nombres", 9, 9, "MSN 32"],
+    ["9NO4.05", 0, 0, 0, "Résoudre un problème faisant intervenir des nombres entiers", 9, 9, "MSN 32"],
+    ["9NO5.01", 0, 0, 0, "Repérer un nombre relatif sur un axe gradué et un point dans un repère", 9, 9, "MSN 32"],
+    ["9NO5.02", 0, 0, 0, "Donner la valeur absolue, comparer et classer des nombres relatifs", 9, 9, "MSN 32"],
+    ["9NO5.03", 0, 0, 0, "Additionner et soustraire des nombres relatifs et simplifier l'écriture d'une somme", 9, 9, "MSN 32"],
+    ["9NO5.04", 0, 0, 0, "Résoudre un problème faisant intervenir des nombres relatifs", 9, 9, "MSN 32"],
+    ["9NO6.01", 0, 0, 0, "Représenter une fraction (géométriquement et sur une droite)", 9, 9, "MSN 32"],
+    ["9NO6.02", 0, 0, 0, "Comparer, encadrer et donner une approximation d'une fraction", 9, 9, "MSN 32"],
+    ["9NO6.03", 0, 0, 0, "Amplifier et simplifier une fraction (fraction irréductible)", 9, 9, "MSN 32"],
+    ["9NO6.04", 0, 0, 0, "Passer d'une écriture à l'autre (fraction, nombre décimal, pourcentage)", 9, 9, "MSN 32"],
+    ["9NO6.05", 0, 0, 0, "Convertir une fraction en nombre périodique", 9, 9, "MSN 32"],
+    ["9NO6.06", 0, 0, 0, "Convertir un nombre périodique en fraction", 9, 9, "MSN 32"],
+    ["9NO6.07", 0, 0, 0, "Calculer la fraction d'un tout", 9, 9, "MSN 32"],
+    ["9NO6.08", 0, 0, 0, "Additionner et soustraire des fractions (y compris mentalement)", 9, 9, "MSN 32"],
+    ["9NO6.09", 0, 0, 0, "Résoudre un problème faisant intervenir des fractions", 9, 9, "MSN 32"],
+    ["9GM1.01", 0, 1, 0, "Transformer des unités de longueur (m)", 9, 9, "MSN 34"],
+    ["9GM1.02", 0, 1, 0, "Transformer des unités de masse (g)", 9, 9, "MSN 34"],
+    ["9GM1.03", 0, 1, 0, "Transformer des unités d'aire (m²)", 9, 9, "MSN 34"],
+    ["9GM1.04", 0, 1, 0, "Transformer des unités de volume et de capacité (m³, L)", 9, 9, "MSN 34"],
+    ["9GM1.05", 0, 1, 0, "Transformer des unités de temps (s, min, h) et calculer des durées", 9, 9, "MSN 34"],
+    ["9GM1.06", 0, 1, 0, "Résoudre un problème utilisant des unités de mesure", 9, 9, "MSN 34"],
+    ["9GM2.01", 0, 1, 0, "Calculer le périmètre d'un polygone", 9, 9, "MSN 34"],
+    ["9GM2.02", 0, 1, 0, "Calculer l'aire d'un carré, d'un rectangle et d'un triangle", 9, 9, "MSN 34"],
+    ["9GM2.03", 0, 1, 0, "Calculer l'aire d'un parallélogramme et d'un losange (par décomposition et par formule)", 9, 9, "MSN 34"],
+    ["9GM2.04", 0, 1, 0, "Calculer l'aire d'un polygone par décomposition en figures simples", 9, 9, "MSN 34"],
+    ["9GM3.01", 0, 1, 0, "Calculer le volume et l'aire d'un cube et d'un pavé droit", 9, 9, "MSN 34"],
+    ["9FA1.01", 0, 2, 0, "Reconnaître une situation et un tableau de proportionnalité", 9, 9, "MSN 33"],
+    ["9FA1.02", 0, 2, 0, "Calculer une quatrième proportionnelle (quantité / quantité, prix, poids…)", 9, 9, "MSN 33"],
+    ["9FA1.03", 0, 2, 0, "Utiliser un taux de change", 9, 9, "MSN 33"],
+    ["9FA1.04", 0, 2, 0, "Agrandir ou réduire une figure ou une quantité", 9, 9, "MSN 33"],
+    ["9FA2.01", 0, 2, 0, "Écrire une expression littérale en respectant les conventions", 9, 9, "MSN 33"],
+    ["9FA2.02", 0, 2, 0, "Substituer une valeur dans une expression littérale", 9, 9, "MSN 33"],
+    ["9FA2.03", 0, 2, 0, "Élaborer une expression littérale à partir d'un énoncé ou d'une figure", 9, 9, "MSN 33"],
+    ["9DO1.01", 0, 2, 0, "Lire et interpréter un diagramme", 9, 9, "MSN 33"],
+    ["9DO1.02", 0, 2, 0, "Réaliser un diagramme cartésien ou en colonnes", 9, 9, "MSN 33"],
+    ["9ES1.01", 0, 3, 0, "Connaître le vocabulaire de base (point, droite, demi-droite, segment, longueur)", 9, 9, "MSN 31"],
+    ["9ES1.02", 0, 3, 0, "Reconnaître et construire des droites parallèles et perpendiculaires", 9, 9, "MSN 31"],
+    ["9ES1.03", 0, 3, 0, "Faire un croquis et un dessin codés", 9, 9, "MSN 31"],
+    ["9ES1.04", 0, 3, 0, "Connaître les propriétés de la médiatrice et de la bissectrice et savoir les construire", 9, 9, "MSN 31"],
+    ["9ES1.05", 0, 3, 0, "Connaître la typologie des angles (nul, aigu, droit, obtus, plat, rentrant, plein)", 9, 9, "MSN 31"],
+    ["9ES1.06", 0, 3, 0, "Mesurer et construire un angle avec le rapporteur", 9, 9, "MSN 31"],
+    ["9ES2.01", 0, 3, 0, "Connaître la définition du cercle et savoir le construire", 9, 9, "MSN 31"],
+    ["9ES2.02", 0, 3, 0, "Connaître les propriétés des quadrilatères particuliers (parallélogramme, losange, rectangle, carré)", 9, 9, "MSN 31"],
+    ["9ES2.03", 0, 3, 0, "Construire un quadrilatère particulier", 9, 9, "MSN 31"],
+    ["9ES3.01", 0, 3, 0, "Connaître la typologie des triangles et leurs propriétés", 9, 9, "MSN 31"],
+    ["9ES3.02", 0, 3, 0, "Construire un triangle", 9, 9, "MSN 31"],
+    ["9ES3.03", 0, 3, 0, "Construire les hauteurs d'un triangle", 9, 9, "MSN 31"],
+    ["9ES3.04", 0, 3, 0, "Construire le cercle circonscrit et le cercle inscrit d'un triangle", 9, 9, "MSN 31"],
+    ["9ES3.05", 0, 3, 0, "Construire les médianes et le centre de gravité d'un triangle", 9, 9, "MSN 31"],
+    ["9ES3.06", 0, 3, 0, "Connaître et utiliser la somme des angles d'un triangle", 9, 9, "MSN 31"],
+    ["9ES4.01", 0, 3, 0, "Reconnaître, nommer et décrire les solides (cube, pavé, prisme droit : faces, arêtes, sommets)", 9, 9, "MSN 31"],
+    ["9ES4.02", 0, 3, 0, "Réaliser le développement d'un cube ou d'un pavé et construire le solide", 9, 9, "MSN 31"],
+    ["9ES4.03", 0, 3, 0, "Représenter un cube, un pavé ou un prisme droit en perspective", 9, 9, "MSN 31"],
+    ["9ES5.01", 0, 3, 0, "Construire l'image d'une figure par une symétrie axiale ou centrale ou par une translation", 9, 9, "MSN 31"],
+    ["10NO1.01", 0, 0, 0, "Effectuer les 4 opérations avec des nombres décimaux et donner un ordre de grandeur", 10, 10, "MSN 32"],
+    ["10NO1.02", 0, 0, 0, "Calculer une expression numérique en respectant les priorités des opérations", 10, 10, "MSN 32"],
+    ["10NO1.03", 0, 0, 0, "Additionner des nombres relatifs", 10, 10, "MSN 32"],
+    ["10NO1.04", 0, 0, 0, "Soustraire des nombres relatifs et simplifier l'écriture d'une somme algébrique", 10, 10, "MSN 32"],
+    ["10NO1.05", 0, 0, 0, "Multiplier et diviser des nombres relatifs (règle des signes, produit de plusieurs facteurs)", 10, 10, "MSN 32"],
+    ["10NO1.06", 0, 0, 0, "Calculer une expression numérique avec des nombres relatifs en respectant les priorités", 10, 10, "MSN 32"],
+    ["10NO1.07", 0, 0, 0, "Résoudre un problème faisant intervenir des nombres relatifs", 10, 10, "MSN 32"],
+    ["10NO2.01", 0, 0, 0, "Décomposer un nombre en produit de facteurs premiers", 10, 10, "MSN 32"],
+    ["10NO2.02", 0, 0, 0, "Déterminer le PGDC et le PPMC de deux nombres", 10, 10, "MSN 32"],
+    ["10NO2.03", 0, 0, 0, "Comparer, encadrer une fraction et la placer sur une droite graduée", 10, 10, "MSN 32"],
+    ["10NO2.04", 0, 0, 0, "Simplifier une fraction (la rendre irréductible) et l'amplifier", 10, 10, "MSN 32"],
+    ["10NO2.05", 0, 0, 0, "Passer d'une écriture à l'autre (fraction, nombre décimal, pourcentage)", 10, 10, "MSN 32"],
+    ["10NO2.06", 0, 0, 0, "Additionner et soustraire des fractions dans Q+", 10, 10, "MSN 32"],
+    ["10NO2.07", 0, 0, 0, "Additionner et soustraire mentalement des fractions simples dans Q+", 10, 10, "MSN 32"],
+    ["10NO2.08", 0, 0, 0, "Multiplier et diviser des fractions", 10, 10, "MSN 32"],
+    ["10NO2.09", 0, 0, 0, "Effectuer les 4 opérations avec des fractions dans Q", 10, 10, "MSN 32"],
+    ["10NO2.10", 0, 0, 0, "Convertir un nombre périodique en fraction", 10, 10, "MSN 32"],
+    ["10NO2.11", 0, 0, 0, "Calculer un pourcentage d'une quantité et exprimer une proportion en pourcentage", 10, 10, "MSN 32"],
+    ["10NO2.12", 0, 0, 0, "Résoudre un problème de fractions et de pourcentages", 10, 10, "MSN 32"],
+    ["10NO3.01", 0, 0, 0, "Connaître les carrés parfaits et les cubes usuels", 10, 10, "MSN 32"],
+    ["10NO3.02", 0, 0, 0, "Calculer une racine carrée ou cubique (exacte ou à la calculatrice)", 10, 10, "MSN 32"],
+    ["10NO3.03", 0, 0, 0, "Encadrer une racine entre deux entiers consécutifs et la placer sur une droite", 10, 10, "MSN 32"],
+    ["10NO3.04", 0, 0, 0, "Comparer et classer des nombres écrits sous forme de racines", 10, 10, "MSN 32"],
+    ["10NO3.05", 0, 0, 0, "Écrire un grand nombre en notation scientifique (exposants positifs)", 10, 10, "MSN 32"],
+    ["10NO3.06", 0, 0, 0, "Écrire un petit nombre en notation scientifique (exposants négatifs)", 10, 10, "MSN 32"],
+    ["10NO3.07", 0, 0, 0, "Utiliser les propriétés des puissances (produit, quotient, puissance d'une puissance)", 10, 10, "MSN 32"],
+    ["10NO3.08", 0, 0, 0, "Calculer avec des nombres en notation scientifique", 10, 10, "MSN 32"],
+    ["10GM1.01", 0, 1, 0, "Calculer le périmètre d'un cercle", 10, 10, "MSN 34"],
+    ["10GM1.02", 0, 1, 0, "Calculer l'aire d'un disque", 10, 10, "MSN 34"],
+    ["10GM1.03", 0, 1, 0, "Calculer la longueur d'un arc de cercle", 10, 10, "MSN 34"],
+    ["10GM1.04", 0, 1, 0, "Calculer l'aire d'un secteur circulaire", 10, 10, "MSN 34"],
+    ["10GM1.05", 0, 1, 0, "Calculer le périmètre et l'aire d'une surface par décomposition en figures simples", 10, 10, "MSN 34"],
+    ["10GM1.06", 0, 1, 0, "Calculer une grandeur manquante (hauteur d'un triangle à partir de son aire, rayon à partir du périmètre…)", 10, 10, "MSN 34"],
+    ["10GM2.01", 0, 1, 0, "Calculer le volume d'un prisme droit", 10, 10, "MSN 34"],
+    ["10GM2.02", 0, 1, 0, "Calculer l'aire latérale et l'aire totale d'un prisme droit", 10, 10, "MSN 34"],
+    ["10GM2.03", 0, 1, 0, "Calculer le volume d'un solide par décomposition", 10, 10, "MSN 34"],
+    ["10GM2.04", 0, 1, 0, "Calculer le volume d'un cylindre", 10, 10, "MSN 34"],
+    ["10GM2.05", 0, 1, 0, "Calculer l'aire latérale et l'aire totale d'un cylindre", 10, 10, "MSN 34"],
+    ["10GM2.06", 0, 1, 0, "Convertir des unités de volume et de capacité (m³, dm³, L)", 10, 10, "MSN 34"],
+    ["10GM2.07", 0, 1, 0, "Résoudre un problème de volumes et de contenances", 10, 10, "MSN 34"],
+    ["10GM3.01", 0, 1, 0, "Convertir des unités de temps (s, min, h ; écritures décimale et sexagésimale)", 10, 10, "MSN 34"],
+    ["10GM3.02", 0, 1, 0, "Calculer des durées et des horaires", 10, 10, "MSN 34"],
+    ["10GM3.03", 0, 1, 0, "Calculer une vitesse, une distance ou une durée", 10, 10, "MSN 34"],
+    ["10GM4.01", 0, 1, 0, "Connaître le théorème de Pythagore et identifier l'hypoténuse", 10, 10, "MSN 34"],
+    ["10GM4.02", 0, 1, 0, "Calculer l'hypoténuse d'un triangle rectangle", 10, 10, "MSN 34"],
+    ["10GM4.03", 0, 1, 0, "Calculer un côté de l'angle droit", 10, 10, "MSN 34"],
+    ["10GM4.04", 0, 1, 0, "Utiliser le théorème de Pythagore dans une figure plane (diagonale, hauteur, problème)", 10, 10, "MSN 34"],
+    ["10GM4.05", 0, 1, 0, "Utiliser le théorème de Pythagore dans l'espace (diagonale d'un pavé…)", 10, 10, "MSN 34"],
+    ["10FA1.01", 0, 2, 0, "Appliquer les règles et conventions d'écriture (signe ×, exposants, ordre des facteurs)", 10, 10, "MSN 33"],
+    ["10FA1.02", 0, 2, 0, "Substituer une valeur dans une expression littérale", 10, 10, "MSN 33"],
+    ["10FA1.03", 0, 2, 0, "Élaborer une expression littérale à partir d'un énoncé de problème", 10, 10, "MSN 33"],
+    ["10FA1.04", 0, 2, 0, "Élaborer une expression littérale à partir d'une figure géométrique (périmètre, aire)", 10, 10, "MSN 33"],
+    ["10FA1.05", 0, 2, 0, "Interpréter une expression littérale (la traduire en mots, l'associer à une situation)", 10, 10, "MSN 33"],
+    ["10FA1.06", 0, 2, 0, "Reconnaître des expressions équivalentes", 10, 10, "MSN 33"],
+    ["10FA1.07", 0, 2, 0, "Réduire et ordonner une somme de monômes à coefficients entiers", 10, 10, "MSN 33"],
+    ["10FA1.08", 0, 2, 0, "Multiplier des monômes", 10, 10, "MSN 33"],
+    ["10FA1.09", 0, 2, 0, "Développer un produit d'un monôme par un polynôme (simple distributivité)", 10, 10, "MSN 33"],
+    ["10FA2.01", 0, 2, 0, "Vérifier si un nombre est solution d'une équation", 10, 10, "MSN 33"],
+    ["10FA2.02", 0, 2, 0, "Résoudre une équation du type ax + b = c avec les règles d'équivalence", 10, 10, "MSN 33"],
+    ["10FA2.03", 0, 2, 0, "Résoudre une équation avec l'inconnue dans les deux membres", 10, 10, "MSN 33"],
+    ["10FA2.04", 0, 2, 0, "Résoudre une équation avec parenthèses ou fractions simples", 10, 10, "MSN 33"],
+    ["10FA2.05", 0, 2, 0, "Mettre un problème en équation, le résoudre et vérifier la solution", 10, 10, "MSN 33"],
+    ["10FA3.01", 0, 2, 0, "Utiliser une échelle (longueur réelle, longueur sur le plan, déterminer l'échelle)", 10, 10, "MSN 33"],
+    ["10FA3.02", 0, 2, 0, "Calculer une augmentation ou une diminution en pourcentage", 10, 10, "MSN 33"],
+    ["10FA3.03", 0, 2, 0, "Retrouver une valeur initiale ou un pourcentage de variation", 10, 10, "MSN 33"],
+    ["10FA3.04", 0, 2, 0, "Calculer et utiliser une pente (en pourcentage et comme rapport)", 10, 10, "MSN 33"],
+    ["10FA3.05", 0, 2, 0, "Résoudre un problème de proportionnalité", 10, 10, "MSN 33"],
+    ["10FA4.01", 0, 2, 0, "Lire les coordonnées d'un point et placer des points dans un repère", 10, 10, "MSN 33"],
+    ["10FA4.02", 0, 2, 0, "Compléter un tableau de valeurs à partir d'une expression fonctionnelle", 10, 10, "MSN 33"],
+    ["10FA4.03", 0, 2, 0, "Tracer x → b, x → ax, x → ax + b (a et b dans Z)", 10, 10, "MSN 33"],
+    ["10FA4.04", 0, 2, 0, "Tracer x → ax² à l'aide d'un tableau de valeurs", 10, 10, "MSN 33"],
+    ["10FA4.05", 0, 2, 0, "Reconnaître une situation de proportionnalité sur un graphique", 10, 10, "MSN 33"],
+    ["10DO1.01", 0, 2, 0, "Lire et interpréter des données (tableaux, horaires, statistiques)", 10, 10, "MSN 33"],
+    ["10DO1.02", 0, 2, 0, "Interpréter un diagramme", 10, 10, "MSN 33"],
+    ["10DO1.03", 0, 2, 0, "Réaliser un diagramme circulaire", 10, 10, "MSN 33"],
+    ["10DO1.04", 0, 2, 0, "Réaliser un diagramme en barres", 10, 10, "MSN 33"],
+    ["10ES1.01", 0, 3, 0, "Reconnaître, nommer et décrire le cylindre et la pyramide", 10, 10, "MSN 31"],
+    ["10ES1.02", 0, 3, 0, "Réaliser le développement d'un prisme droit et construire le solide", 10, 10, "MSN 31"],
+    ["10ES1.03", 0, 3, 0, "Représenter un prisme droit en perspective", 10, 10, "MSN 31"],
+    ["10ES2.01", 0, 3, 0, "Reconnaître et décrire un polygone régulier (angles, axes de symétrie)", 10, 10, "MSN 31"],
+    ["10ES2.02", 0, 3, 0, "Construire un polygone régulier inscrit dans un cercle", 10, 10, "MSN 31"],
+    ["10ES3.01", 0, 3, 0, "Construire l'image d'une figure par une rotation (centre, angle, sens)", 10, 10, "MSN 31"],
+    ["10ES3.02", 0, 3, 0, "Identifier les caractéristiques d'une rotation", 10, 10, "MSN 31"],
+    ["10ES3.03", 0, 3, 0, "Agrandir ou réduire une figure plane par proportionnalité", 10, 10, "MSN 31"],
+    ["11NO1.01", 0, 0, 0, "Effectuer les 4 opérations avec des nombres relatifs", 11, 11, "MSN 32"],
+    ["11NO1.02", 0, 0, 0, "Additionner et soustraire des fractions", 11, 11, "MSN 32"],
+    ["11NO1.03", 0, 0, 0, "Multiplier et diviser des fractions", 11, 11, "MSN 32"],
+    ["11NO1.04", 0, 0, 0, "Calculer avec des fractions relatives en respectant les priorités", 11, 11, "MSN 32"],
+    ["11NO1.05", 0, 0, 0, "Calculer mentalement avec des fractions dans Q+ (4 opérations)", 11, 11, "MSN 32"],
+    ["11NO1.06", 0, 0, 0, "Utiliser différentes écritures d'un même nombre (fraction, décimal, pourcentage, notation scientifique)", 11, 11, "MSN 32"],
+    ["11NO1.07", 0, 0, 0, "Écrire un nombre en notation scientifique (exposants positifs)", 11, 11, "MSN 32"],
+    ["11NO1.08", 0, 0, 0, "Utiliser les propriétés des puissances (exposants entiers relatifs)", 11, 11, "MSN 32"],
+    ["11NO1.09", 0, 0, 0, "Calculer avec des nombres en notation scientifique", 11, 11, "MSN 32"],
+    ["11NO1.10", 0, 0, 0, "Simplifier une racine et calculer avec des racines (propriétés des racines)", 11, 11, "MSN 32"],
+    ["11NO1.11", 0, 0, 0, "Utiliser la calculatrice (priorités, puissances, racines, notation scientifique)", 11, 11, "MSN 32"],
+    ["11DO1.01", 0, 0, 0, "Dénombrer des possibilités (liste, tableau, arbre)", 11, 11, "MSN 32"],
+    ["11DO1.02", 0, 0, 0, "Réaliser une expérience aléatoire et interpréter des fréquences", 11, 11, "MSN 32"],
+    ["11DO1.03", 0, 0, 0, "Utiliser le vocabulaire des probabilités (issue, événement, certain, impossible)", 11, 11, "MSN 32"],
+    ["11DO1.04", 0, 0, 0, "Calculer une probabilité en dénombrant les cas favorables et possibles", 11, 11, "MSN 32"],
+    ["11GM1.01", 0, 1, 0, "Calculer l'hypoténuse ou un côté de l'angle droit (application directe)", 11, 11, "MSN 34"],
+    ["11GM1.02", 0, 1, 0, "Utiliser le théorème de Pythagore dans un problème (croquis, figure à compléter)", 11, 11, "MSN 34"],
+    ["11GM1.03", 0, 1, 0, "Utiliser la réciproque du théorème pour montrer qu'un triangle est rectangle", 11, 11, "MSN 34"],
+    ["11GM1.04", 0, 1, 0, "Utiliser la contraposée pour montrer qu'un triangle n'est pas rectangle", 11, 11, "MSN 34"],
+    ["11GM2.01", 0, 1, 0, "Calculer le volume d'un cylindre", 11, 11, "MSN 34"],
+    ["11GM2.02", 0, 1, 0, "Calculer le volume d'une pyramide", 11, 11, "MSN 34"],
+    ["11GM2.03", 0, 1, 0, "Calculer l'aire latérale et l'aire totale d'une pyramide (apothème avec Pythagore)", 11, 11, "MSN 34"],
+    ["11GM2.04", 0, 1, 0, "Calculer le volume d'un cône", 11, 11, "MSN 34"],
+    ["11GM2.05", 0, 1, 0, "Calculer le volume et l'aire d'une boule / sphère", 11, 11, "MSN 34"],
+    ["11GM2.06", 0, 1, 0, "Calculer le volume d'un solide composé", 11, 11, "MSN 34"],
+    ["11GM2.07", 0, 1, 0, "Calculer une grandeur manquante (isoler une dimension dans une formule de volume)", 11, 11, "MSN 34"],
+    ["11GM3.01", 0, 1, 0, "Reconnaître des figures semblables et utiliser la proportionnalité des longueurs", 11, 11, "MSN 34"],
+    ["11GM3.02", 0, 1, 0, "Reconnaître une configuration de Thalès (triangles emboîtés, papillon)", 11, 11, "MSN 34"],
+    ["11GM3.03", 0, 1, 0, "Calculer une longueur avec le théorème de Thalès", 11, 11, "MSN 34"],
+    ["11GM3.04", 0, 1, 0, "Utiliser la réciproque du théorème de Thalès (droites parallèles)", 11, 11, "MSN 34"],
+    ["11GM3.05", 0, 1, 0, "Utiliser la contraposée du théorème de Thalès", 11, 11, "MSN 34"],
+    ["11GM3.06", 0, 1, 0, "Résoudre un problème avec le théorème de Thalès (mesure de hauteurs…)", 11, 11, "MSN 34"],
+    ["11FA1.01", 0, 2, 0, "Convertir des unités composées (km/h et m/s, g/cm³ et kg/m³, L/min…)", 11, 11, "MSN 33"],
+    ["11FA1.02", 0, 2, 0, "Calculer une vitesse moyenne, une distance ou une durée", 11, 11, "MSN 33"],
+    ["11FA1.03", 0, 2, 0, "Calculer une masse volumique, une masse ou un volume", 11, 11, "MSN 33"],
+    ["11FA1.04", 0, 2, 0, "Calculer un débit, un volume ou une durée", 11, 11, "MSN 33"],
+    ["11FA1.05", 0, 2, 0, "Résoudre un problème de grandeurs quotients", 11, 11, "MSN 33"],
+    ["11FA2.01", 0, 2, 0, "Appliquer les règles et conventions d'écriture", 11, 11, "MSN 33"],
+    ["11FA2.02", 0, 2, 0, "Substituer une valeur dans une expression littérale", 11, 11, "MSN 33"],
+    ["11FA2.03", 0, 2, 0, "Élaborer une expression littérale à partir d'un problème, d'une figure ou d'une expression", 11, 11, "MSN 33"],
+    ["11FA2.04", 0, 2, 0, "Interpréter une expression littérale", 11, 11, "MSN 33"],
+    ["11FA2.05", 0, 2, 0, "Reconnaître des expressions équivalentes", 11, 11, "MSN 33"],
+    ["11FA2.06", 0, 2, 0, "Réduire et ordonner un polynôme du 1er degré à une inconnue (coefficients entiers)", 11, 11, "MSN 33"],
+    ["11FA2.07", 0, 2, 0, "Réduire et ordonner un polynôme de degré ≤ 3 à 3 inconnues au plus", 11, 11, "MSN 33"],
+    ["11FA2.08", 0, 2, 0, "Supprimer des parenthèses précédées d'un signe + ou −", 11, 11, "MSN 33"],
+    ["11FA2.09", 0, 2, 0, "Développer avec la simple distributivité", 11, 11, "MSN 33"],
+    ["11FA2.10", 0, 2, 0, "Développer avec la double distributivité", 11, 11, "MSN 33"],
+    ["11FA2.11", 0, 2, 0, "Développer avec les identités remarquables", 11, 11, "MSN 33"],
+    ["11FA2.12", 0, 2, 0, "Factoriser par mise en évidence", 11, 11, "MSN 33"],
+    ["11FA2.13", 0, 2, 0, "Factoriser avec les identités remarquables et le trinôme (x + a)(x + b)", 11, 11, "MSN 33"],
+    ["11FA2.14", 0, 2, 0, "Utiliser le calcul littéral pour prouver une propriété simple", 11, 11, "MSN 33"],
+    ["11FA3.01", 0, 2, 0, "Résoudre une équation du 1er degré à une inconnue", 11, 11, "MSN 33"],
+    ["11FA3.02", 0, 2, 0, "Résoudre une équation du 1er degré avec parenthèses ou fractions", 11, 11, "MSN 33"],
+    ["11FA3.03", 0, 2, 0, "Mettre un problème en équation (1er degré) et le résoudre", 11, 11, "MSN 33"],
+    ["11FA3.04", 0, 2, 0, "Transformer une formule (exprimer une variable en fonction des autres)", 11, 11, "MSN 33"],
+    ["11FA3.05", 0, 2, 0, "Résoudre une équation produit nul", 11, 11, "MSN 33"],
+    ["11FA3.06", 0, 2, 0, "Résoudre une équation du 2e degré par factorisation", 11, 11, "MSN 33"],
+    ["11FA3.07", 0, 2, 0, "Résoudre une équation du 2e degré avec la formule de Viète", 11, 11, "MSN 33"],
+    ["11FA3.08", 0, 2, 0, "Mettre un problème en équation du 2e degré et le résoudre", 11, 11, "MSN 33"],
+    ["11FA4.01", 0, 2, 0, "Vérifier qu'un couple est solution d'un système", 11, 11, "MSN 33"],
+    ["11FA4.02", 0, 2, 0, "Résoudre un système de 2 équations à 2 inconnues par substitution", 11, 11, "MSN 33"],
+    ["11FA4.03", 0, 2, 0, "Résoudre un système de 2 équations à 2 inconnues par combinaison", 11, 11, "MSN 33"],
+    ["11FA4.04", 0, 2, 0, "Mettre un problème en système d'équations et le résoudre", 11, 11, "MSN 33"],
+    ["11FA5.01", 0, 2, 0, "Placer des points et tracer une droite ou une courbe à l'aide de points", 11, 11, "MSN 33"],
+    ["11FA5.02", 0, 2, 0, "Tracer x → b, ax, ax + b, ax² à l'aide d'un tableau de valeurs (a et b dans Z)", 11, 11, "MSN 33"],
+    ["11FA5.03", 0, 2, 0, "Tracer x → b, ax, ax + b (a et b dans Q)", 11, 11, "MSN 33"],
+    ["11FA5.04", 0, 2, 0, "Tracer x → ax², x → a/x, x → x³ à l'aide d'un tableau de valeurs", 11, 11, "MSN 33"],
+    ["11FA5.05", 0, 2, 0, "Tracer x → ax² + bx + c et x → √x", 11, 11, "MSN 33"],
+    ["11FA5.06", 0, 2, 0, "Interpréter la pente et l'ordonnée à l'origine d'une fonction affine", 11, 11, "MSN 33"],
+    ["11FA5.07", 0, 2, 0, "Trouver l'expression d'une fonction affine à partir de son graphique", 11, 11, "MSN 33"],
+    ["11FA5.08", 0, 2, 0, "Résoudre un problème modélisé par une fonction (lecture de graphique, image, antécédent)", 11, 11, "MSN 33"],
+    ["11ES1.01", 0, 3, 0, "Reconnaître, nommer et décrire le cône et la sphère", 11, 11, "MSN 31"],
+    ["11ES1.02", 0, 3, 0, "Réaliser le développement d'un cylindre", 11, 11, "MSN 31"],
+    ["11ES1.03", 0, 3, 0, "Représenter un cylindre en perspective", 11, 11, "MSN 31"],
+    ["11ES1.04", 0, 3, 0, "Réaliser le développement d'une pyramide régulière et la représenter en perspective", 11, 11, "MSN 31"],
+    ["11ES1.05", 0, 3, 0, "Repérer un point dans un repère d'axes en 3D", 11, 11, "MSN 31"],
+    ["11ES2.01", 0, 3, 0, "Connaître et utiliser les angles adjacents et opposés par le sommet", 11, 11, "MSN 31"],
+    ["11ES2.02", 0, 3, 0, "Connaître et utiliser les angles alternes-internes et correspondants (droites parallèles)", 11, 11, "MSN 31"],
+    ["11ES2.03", 0, 3, 0, "Connaître et utiliser les angles inscrits et au centre d'un cercle", 11, 11, "MSN 31"],
+    ["11ES2.04", 0, 3, 0, "Connaître et utiliser la tangente au cercle", 11, 11, "MSN 31"],
+    ["11ES2.05", 0, 3, 0, "Connaître et utiliser le cercle de Thalès", 11, 11, "MSN 31"],
+    ["11ES2.06", 0, 3, 0, "Justifier un calcul d'angle par un raisonnement déductif", 11, 11, "MSN 31"],
+    ["11ES3.01", 0, 3, 0, "Identifier le centre et le rapport d'une homothétie", 11, 11, "MSN 31"],
+    ["11ES3.02", 0, 3, 0, "Construire l'image d'une figure par une homothétie", 11, 11, "MSN 31"],
+    ["11ES3.03", 0, 3, 0, "Décrire et identifier une similitude", 11, 11, "MSN 31"],
+    ["11ES3.04", 0, 3, 0, "Construire l'image d'une figure par une similitude", 11, 11, "MSN 31"]
   ],
-  // item → notions de l'app (« id » : tous les niveaux de question ; « id@13 » : niveaux 1 et 3)
-  q: {"31-FG1":["quadri","angtri"],"31-FG2":["polyreg","angtri@3"],"31-FG3":["angtype"],"31-FG5":["angles","cercthales"],"31-SO1":["solides"],"31-SO2":["volcone"],"31-TR1":["isom@12"],"31-TR2":["rotation@12"],"31-TR3":["simil"],"31-TR4":["isom@13"],"31-TR6":["symetries","rotation@3"],"31-TR7":["agrand"],"31-TR8":["simil"],"31-RE":["repere","repere3d"],"32-RP":["decprob","tradexpr"],"32-AL1":["denombr"],"32-AL2":["proba"],"32-NB1":["divcrit","multdiv"],"32-NB2":["premiers","arith"],"32-NB3":["decread","fracconv","fracper"],"32-NB4":["relrep","deccomp","decarr"],"32-NB5":["fracrep","fracsimp"],"32-NB6":["pow9"],"32-NB7":["sci"],"32-NB8":["racenc","rac@2"],"32-NB9":["ensco"],"32-NB10":["numer"],"32-CA1":["prio"],"32-CA2":["ordgr","dec10"],"32-CA3":["puiss","scicalc"],"32-CA4":["racprop"],"32-CA5":["decadd","decmul","decdiv"],"32-CA6":["reladd","rel"],"32-CA7":["fracadd"],"32-CA8":["fracmul","fracops","fractout"],"32-CA9":["carres","rac@1"],"33-PR1":["proptab","prop","change"],"33-PR2":["echelle","pct","pctvar","pente"],"33-PR3":["vitesse","gquot"],"33-FO1":["fctlec@23"],"33-FO2":["fctlec@13"],"33-FO4":["tabval","affine@13"],"33-FO5":["affine@2"],"33-DI1":["diagr@13"],"33-DI3":["diagr@2"],"33-LI1":["litconv@1"],"33-LI2":["valnum"],"33-LI3":["litelab"],"33-LI4":["litconv@23"],"33-LI5":["reduire"],"33-LI6":["monomes"],"33-LI7":["distrib","parenth"],"33-LI8":["idrem"],"33-LI9":["factor"],"33-EQ1":["probeq@12"],"33-EQ2":["sysprob"],"33-EQ3":["probeq2","probeq@3"],"33-EQ4":["eq1","eqfrac","eqverif@12"],"33-EQ5":["sys2"],"33-EQ6":["eq2","eq2fact","eq2disc","eqverif@3"],"33-EQ7":["formule"],"34-RP":["ulong@3"],"34-ME2":["ulong","uaire"],"34-ME3":["uvol","utemps"],"34-ME4":["ucomp"],"34-CG1":["perim"],"34-CG2":["aire1","aire2"],"34-CG3":["aire3","perim@3"],"34-CG4":["disque@12"],"34-CG5":["disque@3"],"34-CG6":["volpave","vol@1"],"34-CG7":["vol@2","airelat@1"],"34-CG8":["vol@3","airelat@23"],"34-CG9":["volcone","airepyr"],"34-CG10":["voldecomp","volcomp"],"34-CG11":["grandmanq","volmanq"],"34-CG12":["pyth","pythfig","pythrec"],"34-CG13":["simil","thales","thalesrec"]},
-  /* formes retenues par objectif (« Me tester ») : src/ref_formes.js (27.11, n° 22) */
+  // compétence → notions de l'app (« id » : tous les niveaux de question ; « id@13 » : niveaux 1 et 3)
+  q: {"9NO1.01":["decread@1","numer"],"9NO1.02":["decread@3"],"9NO1.03":["decread@12"],"9NO1.05":["deccomp"],"9NO1.06":["decarr@2"],"9NO1.07":["decarr@13"],"9NO2.02":["ordgr"],"9NO2.03":["decadd"],"9NO2.04":["dec10"],"9NO2.05":["decmul"],"9NO2.06":["decdiv"],"9NO2.07":["decprob"],"9NO3.01":["pow9"],"9NO3.02":["prio"],"9NO3.03":["tradexpr"],"9GM1.01":["ulong"],"9GM1.02":["ulong@12"],"9GM1.03":["uaire"],"9GM1.04":["uvol"],"9GM1.05":["utemps"],"9GM1.06":["ulong@3"],"9ES1.05":["angtype"],"9ES2.02":["quadri"],"9ES3.06":["angtri@12"],"9NO4.01":["multdiv"],"9NO4.02":["divcrit"],"9NO4.03":["premiers"],"9NO4.04":["arith@12"],"9NO4.05":["arith@3"],"9GM2.01":["perim"],"9GM2.02":["aire1"],"9GM2.03":["aire2"],"9GM2.04":["aire3"],"9NO5.01":["relrep@23"],"9NO5.02":["relrep@1"],"9NO5.03":["reladd@12"],"9NO5.04":["reladd@3"],"9ES4.01":["solides"],"9GM3.01":["volpave"],"9NO6.01":["fracrep"],"9NO6.02":["fracrep"],"9NO6.03":["fracsimp"],"9NO6.04":["fracconv@1"],"9NO6.05":["fracper@12"],"9NO6.06":["fracper@3"],"9NO6.07":["fractout@12"],"9NO6.08":["fracadd@12"],"9NO6.09":["fractout@3"],"9FA1.01":["proptab"],"9FA1.02":["prop"],"9FA1.03":["change"],"9FA1.04":["agrand"],"9FA2.02":["valnum"],"9FA2.03":["litelab"],"9ES5.01":["symetries","isom"],"9DO1.01":["fctlec"],"10NO1.01":["decadd","decmul","decdiv","ordgr"],"10NO1.02":["prio"],"10NO1.03":["reladd"],"10NO1.04":["reladd"],"10NO1.05":["rel"],"10NO1.06":["rel","prio"],"10NO1.07":["rel","reladd"],"10GM1.01":["disque"],"10GM1.02":["disque"],"10GM1.03":["disque"],"10GM1.04":["disque"],"10GM1.05":["aire3"],"10GM1.06":["grandmanq","disque"],"10NO2.01":["premiers"],"10NO2.02":["arith"],"10NO2.03":["fracrep"],"10NO2.04":["fracsimp"],"10NO2.05":["fracconv"],"10NO2.06":["fracadd"],"10NO2.07":["fracadd"],"10NO2.08":["fracmul"],"10NO2.09":["fracops"],"10NO2.10":["fracper","fracconv"],"10NO2.11":["pct"],"10NO2.12":["pct","fractout","fracops"],"10ES1.01":["solides"],"10GM2.01":["vol"],"10GM2.02":["airelat"],"10GM2.03":["voldecomp"],"10GM2.04":["vol"],"10GM2.05":["airelat"],"10GM2.06":["uvol"],"10GM2.07":["voldecomp"],"10GM3.01":["utemps"],"10GM3.02":["utemps"],"10GM3.03":["vitesse"],"10NO3.01":["carres"],"10NO3.02":["rac","carres"],"10NO3.03":["racenc"],"10NO3.04":["racenc"],"10NO3.05":["sci"],"10NO3.06":["sci"],"10NO3.07":["puiss"],"10NO3.08":["scicalc"],"10FA1.01":["litconv"],"10FA1.02":["valnum"],"10FA1.05":["litconv","tradexpr"],"10FA1.06":["litconv"],"10FA1.03":["litelab"],"10FA1.04":["litelab"],"10FA1.07":["reduire"],"10FA1.08":["monomes"],"10FA1.09":["distrib"],"10GM4.01":["pyth"],"10GM4.02":["pyth"],"10GM4.03":["pyth"],"10GM4.04":["pythfig","pyth"],"10GM4.05":["pythfig"],"10FA2.01":["eqverif"],"10FA2.02":["eq1"],"10FA2.03":["eq1"],"10FA2.04":["eqfrac","eq1"],"10FA2.05":["probeq"],"10FA3.01":["echelle"],"10FA3.02":["pctvar@1"],"10FA3.03":["pctvar@23"],"10FA3.04":["pente"],"10FA3.05":["prop"],"10FA4.01":["repere"],"10FA4.02":["tabval@12"],"10FA4.03":["affine@1"],"10FA4.05":["fctlec"],"10ES2.01":["polyreg","angtri@3"],"10ES3.01":["rotation@3"],"10ES3.02":["rotation@12"],"10ES3.03":["agrand"],"10DO1.01":["diagr@13"],"10DO1.03":["diagr@2"],"11NO1.01":["rel"],"11NO1.02":["fracadd"],"11NO1.03":["fracmul"],"11NO1.04":["fracops"],"11NO1.05":["fracadd@1","fracmul@1"],"11NO1.06":["fracconv"],"11NO1.07":["sci"],"11NO1.08":["puiss"],"11NO1.09":["scicalc"],"11NO1.10":["racprop"],"11GM1.01":["pyth"],"11GM1.02":["pyth","pythfig"],"11GM1.03":["pythrec"],"11GM1.04":["pythrec"],"11ES1.01":["volcone"],"11ES1.05":["repere3d"],"11ES1.02":["vol"],"11ES1.03":["vol"],"11ES1.04":["airepyr"],"11GM2.01":["vol"],"11GM2.02":["volcone"],"11GM2.03":["airepyr"],"11GM2.04":["volcone"],"11GM2.05":["volcone","volcomp"],"11GM2.06":["volcomp"],"11GM2.07":["volmanq"],"11FA1.01":["ucomp"],"11FA1.02":["vitesse"],"11FA1.03":["gquot"],"11FA1.04":["gquot"],"11FA1.05":["gquot@3","vitesse@3"],"11FA2.01":["litecr"],"11FA2.04":["litinterp"],"11FA2.05":["litequiv"],"11FA2.02":["valnum"],"11FA2.03":["litelab"],"11FA2.06":["reduire"],"11FA2.07":["reduire"],"11FA2.08":["parenth"],"11FA2.09":["distrib"],"11FA2.10":["distrib"],"11FA2.11":["idrem"],"11FA2.12":["factor"],"11FA2.13":["factor"],"11FA2.14":["demoalg"],"11FA3.01":["eq1"],"11FA3.02":["eqfrac","eq1"],"11FA3.03":["probeq","eq1@3"],"11FA3.04":["formule"],"11FA3.05":["eq2"],"11FA3.06":["eq2fact"],"11FA3.07":["eq2disc"],"11FA3.08":["probeq2"],"11ES2.01":["angles"],"11ES2.02":["angles"],"11ES2.03":["angles"],"11ES2.05":["cercthales"],"11ES2.06":["angles"],"11GM3.01":["thales","simil"],"11GM3.02":["thales"],"11GM3.03":["thales"],"11GM3.04":["thalesrec"],"11GM3.05":["thalesrec"],"11GM3.06":["thales"],"11FA4.01":["sys2"],"11FA4.02":["sys2"],"11FA4.03":["sys2"],"11FA4.04":["sysprob"],"11FA5.01":["repere"],"11FA5.02":["tabval","repere"],"11FA5.03":["affine"],"11FA5.04":["tabval","fctlec"],"11FA5.05":["tabval","repere"],"11FA5.06":["affine","tabval"],"11FA5.07":["affine"],"11FA5.08":["fctlec","affine"],"11ES3.01":["simil"],"11ES3.02":["simil"],"11ES3.03":["simil"],"11ES3.04":["simil"],"11DO1.01":["denombr"],"11DO1.02":["proba"],"11DO1.03":["proba"],"11DO1.04":["proba"]},
+  // formes retenues par compétence (« Me tester »)
+  f: {"11NO1.02":{"fracadd":["jardin","budget","negatif","trois","erreur","pied","ppcm","manquant","parmoins","grand-ppcm","grand-ppcm3","rel3"]},"11NO1.03":{"fracmul":["erreur","recette","bouteilles","signes","parentier","ruban","division","puiss-frac","etagee","priofrac","heritage","parendiv","etagee-prio"]},"11GM2.03":{"airepyr":["tot","apo","lat","toit","tente","lath","aire-apotheme","arete","aire-volume","louvre","ardoises","boite"]},"11FA1.02":{"vitesse":["voiture","car","estim-car","escargot","quelle-formule","aviron","estim-camion","train","velo","chenille","glacier","estim-tgv","estim-voiture","bus","bateau","orage","400m","lumiere-mars","erreur","montagne","circuit","flojo","1500m","bolt"]},"10FA1.01":{"litconv":["parenthese-carre","moins-carre","ecriture-courte","carre-coef"]},"10FA1.05":{"litconv":["interp","interp-sit","interp-prog","interp-lettre","interp-struct"],"tradexpr":["choisir-expr"]},"10FA1.06":{"litconv":["equiv-developpe","equiv-reduire","contre-exemple","equiv-deuxsimples","compte-equiv"]},"10FA1.03":{"litelab":["phrase","carre","phrase-somme","phrase-red","entiers","prix","solde","ages-futur","age","taxi","pairs","magie"]},"10FA1.04":{"litelab":["perim","aire","decoupe","pave","terrasse","terrasse-perim","terrasse-val"]},"10GM4.01":{"pyth":["hyp-nom","egalite","erreur"]},"10GM4.02":{"pyth":["hyp","hyp-exact","echelle-fenetre","rando","tyrolienne","rampe","toboggan"]},"10GM4.03":{"pyth":["cath","cath-exact","cerfvolant","mat","echelle","rampe-sol"]},"10GM4.04":{"pyth":["parc","terrain","perimetre","hauteur-angle-droit","jogging"],"pythfig":["portail","rect","ecran","rect-exact","carre","losange-carreau","losange-vitrail","losange-panneau","trapeze-rect","isocele","isocele-aire","equi","poutre","hexagone","chalet"]},"10GM4.05":{"pythfig":["pave","cube","armoire","boite-diag","pave-exact","louvre","pyrhaut"]},"10FA2.02":{"eq1":["simple","negatif","equiv-etape"]},"10FA2.03":{"eq1":["deuxcotes","fraction","decimaux","erreur","impossible","indeterminee","parametre"]},"10FA2.04":{"eq1":["paren-droite","parentheses","moins-paren","carres-simples","paren3","decparen","dec-deuxparen","carres-deux"]},"10ES1.01":{"solides":["pyr-faces","pyr-aretes","pyr-sommets","pyr-inverse-faces","pyr-inverse-aretes","prisme-pyr"]},"10GM2.02":{"airelat":["prisme-tri","crayon","peinture","prisme-tot","pave-tot"]},"10GM2.05":{"airelat":["cyl-lat","cyl-lat-d","etiquette","cyl-lat-pi3","pot","cyl-tot","cyl-tot-d"]},"10GM2.03":{"voldecomp":["accoles","escalier","piscine-l","maison","coin","trou","cyl-creux"]},"10GM2.07":{"voldecomp":["citerne","bassin","aquarium-frac","vidange"]},"10GM3.01":{"utemps":["car","rando","jeu","film","course","musique","video","marathon-s","film-s","concert-s","hms","conv","batterie","gps","appli","erreur","conv-s","trajet","natation","concert","geneve-dec","serie-dec","rando-dec"]},"10GM3.02":{"utemps":["match","train","cuisine","train-h","car-h","avion-h"]},"10NO3.01":{"carres":["carre","cube","carre-3chiffres","cube-dec","encadrer"]},"10NO3.02":{"carres":["racine","decimal","decimal-petit","potager","chaises","aire","somme-carres","racine-somme","cube-glace","cube-de","cube-boite"]},"10NO3.03":{"racenc":["proche","encadre-bas","encadre-haut","dixieme","compte-n","n-max-ent","plus-grand-n"]},"10NO3.04":{"racenc":["comparer","ranger","ranger-eval","entre-racines"]},"10NO3.05":{"sci":["grand","dist","coeur","lune","pop","renorm","km6","dist-km","km2","km3","versdec","comparer","somme"]},"10NO3.06":{"sci":["petit","cheveu","virus","bacterie","renorm-petit","mg","um","nm","mm2","cm2","cm3","dm3","egales"]},"10NO2.05":{"fracconv":["f2d","d2f","p2d","p2f","f2p","test","sport","billes","compare"]},"10NO2.06":{"fracadd":["ppcm","trois","trois-pos","negatif","rel3","entier-moins","eval-diff","parmoins","manquant","complete","ts-dec","erreur"]},"10NO2.07":{"fracadd":["meme","multiple","entier","fete","reservoir","trajet"]},"10NO2.08":{"fracmul":["produit","entierx","signes","division","parentier","eval-div","erreur"]},"10NO2.09":{"fracops":["diff-negative","produit","quotient","parenthese","priorite","eval-prio","ts-prio","div-entier","carre","fraction-etagee","ts-dec"]},"10NO2.10":{"fracconv":["per1","per2","permixte"]},"10NO2.11":{"pct":["lait","calc","college","part-pct","pct-de-pct"]},"10NO2.12":{"pct":["baisse","reduction","erreur","hausse-depart","club-depart","baisse-depart"],"fracops":["reservoir","reservoir-eval","boulangerie"]},"10GM1.01":{"disque":["c-rayon","c-diam","roue","pi3-perim","roue-dist"]},"10GM1.02":{"disque":["a-rayon","a-diam","a-perim","erreur"]},"10GM1.03":{"disque":["arc","arc-pi3","perim-secteur"]},"10GM1.04":{"disque":["secteur","secteur-angle","sect-pi3"]},"10GM1.06":{"disque":["rayon","rayon-aire"]},"10NO1.02":{"prio":["div","pm","2prod","paren","crochet","barre","crochet3","frac","carre","puiss","carre-pos","quotient-carre","puiss-dec","taxi","achat","piscine","erreur"]},"10NO1.03":{"reladd":["signes-contraires","meme-signe","somme-dec"]},"10NO1.04":{"reladd":["moins-negatif","erreur","simplifiee","regrouper","opposes"]},"10NO1.05":{"rel":["produit","division","gauche-droite","prod-signes"]},"10NO1.06":{"rel":["priorite","crochets","fraction-rel","valeur-x","eval-prio","puiss-sans-par","puiss-par","puiss-comp"],"prio":["rel","rel-puiss"]},"10NO1.07":{"rel":["temperature","plongeur","denivele","ecart-temp","moyenne"],"reladd":["compte","ascenseur","ecart-altitude","ecart-temperature","temperature","plongeur","solde"]},"9ES3.06":{"angtri":["quadrilatere","isocele","triangle","sommet","parallelogramme","exterieur","proportion","trois-egaux","trapeze","ecarts"]},"10ES2.01":{"angtri":["polygone","nb-cotes"]},"10GM2.01":{"vol":["pave","aquarium","trapeze","bac","prisme","prisme-rect","pave-dim"]},"10GM2.04":{"vol":["cylindre","canette","verre","conserve","tuyau","cyl-pi3","cyl-litres","cyl-h"]},"11GM2.01":{"vol":["canette","verre","conserve","cyl-diam","cyl-dec","tuyau","airecyl"]},"11ES1.02":{"vol":["patron-cyl","patron-cyl-inv","patron-cyl-mc","patron-feuille"]},"11ES1.03":{"vol":["persp-cyl","persp-segments","persp-diametre","persp-echelle","persp-vf","persp-reel","persp-reservoir","persp-compare","persp-aire"]},"11ES1.04":{"airepyr":["patron-apo","patron-aire","arete","patron-pyr-faces","patron-arete","patron-hauteur"]},"11ES1.01":{"volcone":["sphere-boule","revol-diametre","revolution","section-forme","generatrice","section-rayon","rayon-depuis-g","coupe-axiale","section-distance"]},"11GM2.02":{"volcone":["pyr","pyrrect","pyrcube","pyr-apotheme"]},"11GM2.04":{"volcone":["cone","conegen","cornet","erreur","cone-approx"]},"11GM2.05":{"volcone":["boule","demiboule","sphere","boule-diam","sphere-aire-vol","sphere-aire-vol2","boule-formule","billes-fonte","dome-peinture"],"volcomp":["boite-balles","vase-bille"]},"11GM3.01":{"simil":["cote","rapport","erreur","kdepuisaire","aire","maquette","aire-perimetre","semblables-oui-non"],"thales":["semblables","semblables-aire"]},"11GM3.02":{"thales":["egalite","papillon","papillon-dec","papillon-somme","cfg-triangles","cfg-cote","cfg-para","cfg-rapport","cfg-texte","cfg-trapeze","cfg-perimetre"]},"11GM3.03":{"thales":["DE","AE","DB","decimal","erreur","trapeze","equation","papillon","papillon-dec","papillon-somme"]},"11GM3.04":{"thalesrec":["AC","AB","decimaux","EC","prouver-calculer","papillon","papillon-BC","para-oui-non"]},"11GM3.05":{"thalesrec":["contraposee","compter","compter-decimaux","toit","etagere","para-oui-non","para-somme","papillon-oui-non"]},"11GM3.06":{"thales":["arbre","immeuble","mat","homme-ombre","riviere","etang","puits","ombre-fig","rampe-fig","etang-fig"]},"11ES3.01":{"simil":["rapport-dist","rapport-fig","rapport-classe","rapport-grille","rapport-para","projection-projecteur","projection-ombre","projection-stenope","centre-grille","centre-calc"]},"11ES3.02":{"simil":["image-origine","image-centre","image-antecedent","distance-AA","image-triangle","longueur-image","proprietes","aire-retour"]},"11ES3.03":{"simil":["semblables-oui-non","simi-rapport","composee","cote","rapport","aire","kdepuisaire","erreur","maquette","aire-perimetre"]},"11ES3.04":{"simil":["simi-image","composee-plus","image-triangle","image-centre"]},"11DO1.01":{"denombr":["menu","tenue","pizza","cadenas","code","sequences","questionnaire","menu-contrainte","podium","election","livres","file","relais","code-diff","jetons-liste","nombres-sans-remise","des-compte","seq-k","nombres-remise","des-ou","poignees","diagonales","tournoi","tournoi-ar","complement"]},"11DO1.02":{"proba":["frequence","frequence-attendue","estimer-composition","freq-pct","freq-proche","freq-cumul","de-truque","capture","roue-angle"]},"11DO1.03":{"proba":["vocabulaire","vrai-faux","somme-un","tombola","ampoules","defauts","erreur","incompatibles","ni-ni","contraire-evt"]},"11DO1.04":{"proba":["urne","de-pair","de-mult3","de-premier","de-sup4","mot","cartes","urne-ajout","tableau-et","tableau-ou","venn","venn-seul","tableau-pct","somme","produit","pieces","remise","sans-remise-2e","sans-remise-rr","sans-remise-rv","meme-couleur","au-moins-de2","au-moins-pieces3","au-moins-de3","nombres-proba","strategie"]},"11ES2.01":{"angles":["oppose","adjacent","plat-trois","plat","tri-exterieur"]},"11ES2.02":{"angles":["correspondants","alternes","co-internes","alternes-externes","deux-etapes","equation","chaine-proprietes","para-triangle","para-iso"]},"11ES2.03":{"angles":["centre","inscrit","meme-arc","iso-rayons","isocele","inscrit-base","inscrit-obtus","meme-arc-tri","quadri-inscrit","chaine-cercle","chaine-diametre","equation-cercle"]},"11ES2.05":{"cercthales":["thales-sommet","angle","decoupe","cote","circonscrit","aire","milieu","rectangle-oc","angle-chaine","sur-cercle"]},"11ES2.06":{"angles":["propriete","paralleles-ou-non","chaine-cercle","chaine-diametre","para-iso","tri-exterieur","meme-arc-tri","chaine-proprietes","justif-vf","justif-relation"]},"11FA4.01":{"sys2":["verif","special","verif-param","lecture-graphe","verif-oui-non","couple-complet","verif-frac","verif-param2","verif-contexte"]},"11FA4.02":{"sys2":["subst","subst-x","subst-isoler","cinema","piscine","droite"]},"11FA4.03":{"sys2":["addition","combin","fraction","ordonner","erreur","fracsys","abonnement"]},"11NO1.05":{"fracadd":["ppcm","trois","jardin","budget","pied"],"fracmul":["division","parentier","recette","bouteilles","ruban"]},"11GM1.03":{"pythrec":["somme","decimaux","racines","trouverx","cadre","menuisier","repere","repere-rect","repere-rect2","quel-theoreme"]},"11GM1.04":{"pythrec":["ecart","compter","repere-rect","repere-rect2","quel-theoreme"]},"11FA1.03":{"gquot":["verre","argent","plomb","cuivre","sable","neige","sapin","pierre","bois-t","essence","huile","miel","lait","cuivre-obj","fer-obj","plomb-obj","or-obj","alu-obj","argent-obj","classe","chambre","musique","plomb-bijou","verre-bijou","or-bijou","cuivre-bijou","estim-air","huile-ml","poutre","erreur"]},"11FA1.04":{"gquot":["douche","cuisine","jardin","arrosoir","fontaine","bouteille","cuve","aquarium","piscine","seau-debit"]},"11FA1.05":{"gquot":["poutre","seau-debit","bois-t","cuve","aquarium","piscine"],"vitesse":["circuit","lumiere-mars","voiture-ar","moto-ar","velo-ar","train-2t","car-2t"]},"11NO1.07":{"sci":["renorm","comparer","km6","dist-km","km2","km3","somme"]},"10FA4.05":{"fctlec":["reco-tableau","reco-situation","reco-graphe","coef-graphe"]},"11FA5.01":{"repere":["sur-courbe","ordonnee-point","point-tableau","sommet-lu","abscisse-point","intrus-tableau","coupe-axes","param-point","sommet-tableau","inter-calc","inter-lu"]},"11FA5.02":{"tabval":["image-frac","image-quad","antecedent","image-frac2","antecedent-frac","image-quad-frac"],"repere":["point-tableau","intrus-tableau","sommet-tableau"]},"11FA5.03":{"affine":["coef-expr","type-fonction","trace-pente","pente-lue"]},"11FA5.04":{"tabval":["image-puiss","expr-tableau","point-courbe-puiss","image-puiss-frac","antecedent-puiss","coef-puiss","puiss-rapport"],"fctlec":["type-graphe","type-tableau"]},"11FA5.05":{"tabval":["image-quad","image-quad-frac","image-racine","autre-antecedent","racine-dec","point-parabole","para-min-tableau"],"repere":["sommet-tableau","sommet-lu","intrus-tableau"]},"11FA5.06":{"affine":["interpreter","situation-tableau","situation-2pts","coef-expr","pente-sens","interp-choix","vidange"],"tabval":["situation-coef","pourcent"]},"11FA5.07":{"affine":["pente-lue","expr-graphe","expr-graphe-frac","f0-donne","deux-points","deux-points-frac","ordonnee-lue","expr-choix","expr-graphe-pb"]},"11GM1.01":{"pyth":["erreur","hyp-exact","cath-exact","cath-radicaux","hyp-radicaux","hyp","cath","cath-fig","carrecercle"]},"11GM1.02":{"pyth":["parc","terrain","repere","rampe","toboggan","perimetre","isorect","repere-inv","carrecercle"]},"11FA2.06":{"reduire":["decimaux","fractions","fractions-binomes"]},"11FA2.07":{"reduire":["x2","xy","desordre","erreur","a2b"]},"11FA2.09":{"distrib":["trinome","deuxsimples","erreur","dec-deux","troisdev","deuxlettres","deuxdev","negatif","v27-dist-moins","v27-dist-aire"]},"11FA2.10":{"distrib":["double","double2","difference","degre3","aire-cadre","prog-dist"]},"11FA2.12":{"factor":["lettre","nombre","lettre2","erreur-mise","parenthese"]},"11FA2.13":{"factor":["carre","erreur-id","diffcarres","maximal1","carre2","methode","trinome-pos","diffcarres-inv","trinome","diffcarres2","trinome-complete","maximal","erreur","maximal-carre","trinome-max","cube","binome-identite"]},"11FA3.01":{"eq1":["fraction","deuxcotes","erreur","negatif","decimaux","cas-aucune","cas-zero"]},"11FA3.02":{"eq1":["paren1","carres1","carres-simples","indeterminee","erreur-paren","parentheses","impossible","decparen","carres-elimines","cas-tous","moins-paren","cas-identite","paren3","dec-deuxparen","carres-deux","identites"]},"11FA3.03":{"eq1":["carre-mots"]},"11FA5.08":{"fctlec":["image-lue","antecedents-lus","nb-antecedents","inter-lue","eq-k-lue","eq-graph-verif","situation-lecture","tarifs","volumes-egaux"],"affine":["tarifs-egal"]}},
 };

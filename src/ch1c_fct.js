@@ -224,7 +224,7 @@
           { ctx: "calcul-g", guide: [GS("Dans la parenthèse : " + M(X + sg(-a)) + " = ?", x0, M(x0) + "."), GS(M("g(" + X + ")") + " = ?", v, M(v) + ".")], traps: [TR(k * (y0 + b), "On multiplie f(" + x0 + ") par " + k + ", puis on ajoute " + b + "."), TR(y0 + b, "N'oublie pas le facteur " + k + ".")] }); },
       () => { const h = nz(-4, 4), k = nz(-5, 5), b = -2 * h, c = h * h + k;
         return QP("Quelle translation (« horizontal ; vertical ») envoie la parabole " + M("y = x^2") + " sur " + M("y = " + tri(1, b, c)) + " ?", [h, k], "Forme canonique : " + M(tri(1, b, c) + " = " + xmT(h) + "^2" + sg(k)) + " : translation " + M("(" + h + " ; " + k + ")") + ".",
-          { ctx: "canonique", guide: [GS("Abscisse du sommet " + M("-\\frac{b}{2}") + " ?", h, M(h) + "."), GS("Ordonnée du sommet " + M("f(" + h + ")") + " ?", k, M(k) + "."), GP("Translation ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "x_S = −b ÷ 2 = " + h + "."), TP([h, c], c + " est l'ordonnée à l'origine, pas celle du sommet.")] }); },
+          { ctx: "canonique", guide: [GS("Abscisse du sommet " + M("-\\frac{b}{2}") + " ?", h, M(h) + "."), GS("Ordonnée du sommet " + M("f(" + h + ")") + " ?", k, M(k) + "."), GP("Translation ?", [h, k], M("(" + h + " ; " + k + ")") + ".")], traps: [TP([-h, k], "\\(x_S = −b ÷ 2 = " + h + "\\)."), TP([h, c], c + " est l'ordonnée à l'origine, pas celle du sommet.")] }); },
     ],
   };
 
@@ -342,7 +342,7 @@
         return QN("On donne " + M("f(x) = \\begin{cases} " + (a === 1 ? "" : a === -1 ? "-" : a) + "x + m & \\text{si } x < " + c + " \\\\ " + tri(1, 0, e) + " & \\text{si } x \\ge " + c + " \\end{cases}") + ". Quelle valeur de " + M("m") + " rend le graphe de " + M("f") + " continu (sans saut) ?", m,
           "Les deux morceaux doivent donner la même valeur en " + M("x = " + c) + " : " + M(a + " \\cdot " + par(c) + " + m = " + par(c) + "^2" + sg(e)) + ", donc " + M("m = " + m) + ".",
           { ctx: "continuite", guide: [GS("Valeur du second morceau en " + M("x = " + c) + " ?", c * c + e, M(par(c) + "^2" + sg(e) + " = " + (c * c + e)) + "."), GS("Le premier morceau doit arriver à la même hauteur : " + M(a + " \\cdot " + par(c) + " + m = " + (c * c + e)) + ". " + M("m") + " = ?", m, M("m = " + (c * c + e) + sg(-a * c) + " = " + m) + ".")],
-            traps: [TR(c * c + e, "C'est la hauteur au raccord ; il faut encore en déduire m."), TR(c * c + e + a * c, "On retire " + a + " · " + par(c) + " = " + a * c + " (attention au signe).")] }); },
+            traps: [TR(c * c + e, "C'est la hauteur au raccord ; il faut encore en déduire m."), TR(c * c + e + a * c, "On retire " + a + " · " + par(c) + " : attention au signe de ce produit.")] }); },
       () => { const c = R.int(-1, 2), a1 = nz(-3, 3), b1 = R.int(-4, 4), a2 = nz(-3, 3), b2 = R.int(-4, 4), y = R.int(-5, 6), x1 = (y - b1) / a1, x2 = (y - b2) / a2;
         if (!Number.isInteger(x1) || !Number.isInteger(x2) || x1 === x2) return null; const sols = [...(x1 < c ? [x1] : []), ...(x2 >= c ? [x2] : [])]; if (sols.length === 2) return null;
         return QSet("On donne " + PCW(lin(a1, b1), c, lin(a2, b2)) + ". Résous " + M("f(x) = " + y) + ". (« aucune » s'il n'y a pas de solution.)", sols,

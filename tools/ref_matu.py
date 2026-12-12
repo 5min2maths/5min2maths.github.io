@@ -32,7 +32,7 @@ NIVEAUX = {
     "simil": {"1.GE.03a": [1], "1.GE.03c": [2, 3]},
     "factor": {"1.AL.03a": [1], "1.AL.03b": [2, 3], "1.AL.03c": [3]},
     "affine": {"1.FO.05b": [2]},
-    "angles": {"1.GE.01a": [1, 2, 3], "1.GE.01c": [2, 3]},
+    "angles": {"1.GE.01a": [1, 2, 3], "1.GE.01c": [2, 3], "1.GE.01e": [2, 3]},  # 10.12 : justifier (formes justif-*, src/riche_1c.js)
     "polyop": {"1.AL.01c": [1], "1.AL.02a": [2]},
     "factor2": {"1.AL.03d": [3]},
     "fimg": {"1.FO.03a": [1, 2], "1.FO.03b": [3], "1.FO.03c": [1, 2, 3], "1.FO.04a": [1, 2]},

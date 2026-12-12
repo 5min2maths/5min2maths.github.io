@@ -18,8 +18,10 @@ const Badges = {
   },
   // Notes des compétences.
   notes(state) { return Object.values(state.comps || {}).map(compNote).filter((n) => n !== null); },
-  // Notion maîtrisée : toutes ses compétences notées 5 ou plus.
-  notionProgress(state, id) { const cs = compsOf(id); return [cs.filter((c) => (compNote((state.comps || {})[c.cid]) ?? 0) >= 5).length, cs.length]; },
+  // Notion maîtrisée : toutes ses compétences notées 5 ou plus, et la notion maîtrisée (29.11 : Engine.mastered, plusieurs
+  // réussites sur plusieurs jours) ; sinon la progression s'arrête juste avant le dernier pas.
+  notionProgress(state, id) { const cs = compsOf(id), k = cs.filter((c) => (compNote((state.comps || {})[c.cid]) ?? 0) >= 5).length;
+    return [k === cs.length && !Engine.mastered((state.notions || {})[id]) ? Math.max(0, k - 1) : k, cs.length]; },
   // Notions ouvertes de l'année (vues ou en cours) d'un thème.
   openOf(state, th) {
     return Engine.catalog(state.profile).filter((c) => c.current && c.theme === th && state.notions[c.id] && ["vu", "encours"].includes(state.notions[c.id].status)).map((c) => c.id);
@@ -43,7 +45,9 @@ const Badges = {
   },
   // Badges de l'élève : les badges de thème suivent le découpage de son référentiel (CO, matu ou MP).
   list(state) {
-    const themes = state && state.profile ? Engine.themeOrder(Engine.catalog(state.profile).filter((c) => c.current), state.profile) : Object.keys(THEMES);
+    let themes = state && state.profile ? Engine.themeOrder(Engine.catalog(state.profile).filter((c) => c.current), state.profile) : Object.keys(THEMES);
+    /* 09.12 (/contenu, découpage des chapitres France) : badges de chapitre pour les chapitres de l'année seulement (pas « 6e · Fractions ») */
+    if (state && state.profile && state.profile.system === "FR") themes = themes.filter((th) => !/^(\d+e|2nde|1re|Tle) · /.test(Engine.themeLabel(th, state.profile)));
     /* 28.11 (agent pepite-ecrans, séparation France / romand) : le profil France n'a pas de notes 1–6 (niveaux de maîtrise
        du LSU) ; les critères des badges de maîtrise le disent sans note. Seuils de calcul inchangés. */
     const fr = !!(state && state.profile && state.profile.system === "FR");

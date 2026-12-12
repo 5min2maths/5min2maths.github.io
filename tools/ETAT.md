@@ -1,190 +1,137 @@
-# Pépite² (ex-5min2maths) — où on en est
+# Pépite² — où on en est
 
-Fichier d'état unique (journée ménage du 28.11). **On le met à jour au lieu de créer un rapport daté.**
-Les rapports datés des agents vont dans `tools/archive/`, et l'essentiel en est reporté ici.
-La vision à long terme reste dans `ROADMAP.md` (local, hors dépôt).
+Fichier d'état unique. **Court (< 150 lignes)** : on le met à jour au lieu de l'allonger.
+Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à décider) ; le détail va dans son rapport
+`tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
+Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 28.11.2026
+Dernière mise à jour : 11.12.2026 soir (session principale, ménage d'ETAT).
 
-## Agents (structure du 28.11)
+## Cap
 
-Trois commandes seulement, chacune avec son worktree permanent `../5min2maths-wt/<rôle>` (branche `agent/<rôle>`) :
-**/contenu** (modes : niveau <classe>, figures, vraisemblance / variété, faibles), **/app** (écrans, univers Pépite²,
-présentations / PDF, commentaires d'interface), **/entretien** (tests, ménage, poids / chargement, routines).
-2 agents au plus en même temps. Routines cron : robot 3 h 30, tests de nuit 5 h, miroir Dropbox 6 h 10, revue élèves
-Claude 6 h 40, gardien Chromium toutes les 5 min (tableau dans la commande /entretien).
+- **Ouverture le lundi 11.01.2027** : 11e (calcul littéral 11C05 en janvier), anciens élèves de 1re–2e Collège, bouche à oreille ;
+  partage restreint en France. Pas en classe.
+- **Gel du contenu le 20.12**, go / no-go le 2.01, répétition générale vers le 5.01. Vacances = finalisation.
+- **Solidité d'abord** : resserrer plutôt qu'enrichir. Priorité de l'enseignant : la difficulté des niveaux
+  (« le socle de la crédibilité d'entrée »), puis 11C05 complet.
+- **Un agent à la fois** (/contenu, /app ou /entretien). Une publication par jour au plus, le soir, par `tools/publier.sh`.
 
-## Publication
+## MUST (23 critères, `tools/must.py`, état à la main dans `tools/must_etat.json`)
 
-**Règle générale (enseignant, 28.11) : une seule publication par jour**, en fin de journée, avec tout ce qui est
-fusionné et validé ; dans la journée on fusionne et on teste sans pousser. Exception : bug bloquant, avec son accord.
+- **Faits** : 5 (trois premières séances : code), 16 (correctif rapide : `tools/correctif_rapide.md`), 18, 20 (codes figés
+  des deux côtés : `tools/suisse_ref.py`, `tools/france_ref.py`), 23 (aucun contenu recopié).
+- **Presque** : 19 (chemin de rattrapage 11C05).
+- **Prêt, attend l'enseignant** : 7 (serveur de collecte écrit et testé, file d'envoi `m2m-envois` dans l'app ; manque le
+  domaine Infomaniak) ; 15 (mentions légales : proposition locale `suivi/mentions_legales_proposition.md`).
+- **À faire** : 4 (recalcul indépendant des réponses), 9–13 et 17 sur 11C05, 14 (vrais appareils), 21, 22 (essai réel).
+- **Planches à valider par l'enseignant** : difficulté 11e (n1mache, difficulte_n3c), 10e + 2e Collège
+  (`~/Projets/5min2maths-presentation/controle/difficulte_10e_2c_11-12/`).
 
-## En cours
+## Difficulté des niveaux (grille `tools/grille_difficulte.md`, sonde `python3 tools/difficulte.py CHxx`)
 
-- **Univers Pépite²** : accueil fait (27.11, `pepite_accueil.md`) ; écrans et présentations / PDF en cours (agents du
-  28.11, branches `agent/pepite-ecrans` et `agent/pepite-presentations`) ; captures à montrer avant publication.
-- **Ménage** (28.11) : rapports archivés ✓, ce fichier ✓ ; tests regroupés par thème ✓ (branche `agent/entretien`, à fusionner :
-  180 → 95 pages, sections dans `tests/lot.js`, doc `tests.md`, bilan `archive/entretien_tests_28-11.md`). Aperçus et
-  contrôles déjà cassés AVANT la fusion, jamais vus (« ERR » n'était pas lu comme un échec) : `home_nav` (clic sur un
-  bouton absent), fin de `free` (bouton de séance absent), aperçus `act_ch11b_vue`, `act_ch11c_vue`, `act_manip_vue`,
-  `free_vue`, `eq1c_vue`, `no11_vue`, `code`, `cmt`, `lesson`, `domaine` : à réparer ou à supprimer (`/entretien`).
-- **Audit des figures** (demande du 28.11, `/contenu figures`, rapport `archive/contenu_figures_28-11.md`) : 105 formes
-  reçoivent une figure dans 17 notions (11e : airepyr, volmanq, volcomp, volcone, thales, thalesrec, cercthales, angles,
-  pythrec, probeq2 ; 1re : euclide, exactes, geocomb, droitesrem, trigo, trigexact ; 9e : volpave), branche
-  `agent/contenu`, à fusionner après contrôle des captures (`tests/_shots/contenu/figures/`). Reste (par fréquence) :
-  repère de pythrec 2, rectangles cotés (sysprob, sys2, ineq2, ratden), simil, cylindre donné par son diamètre
-  (airelat, volmanq 4), disque / secteur (10e), voldecomp ; puis 2e–4e Collège et MP. À décider : figures qui feraient
-  la mise en équation (eq2 4, idrem 4) ou trancheraient la question (pythrec 1–2, paraboles).
-- **Élagage des figures superficielles** (demande du 28.11, `/contenu figures`, rapport `archive/contenu_elagage_28-11.md`,
-  branche `agent/contenu2`, à fusionner après contrôle des captures `tests/_shots/contenu/elagage/`) : 57 couples
-  notion × niveau × figure retirés (128 sites) — balances, objets alignés, barres de %, trajets, « ×k », bâtons et urnes
-  qui répètent l'énoncé, paraboles / hyperboles / tangentes / sinus qui donnaient la réponse, mise en équation
-  (probeq2), cercle trigo sur des conversions ; fonctions `balance`, `items`, `blocks`, `sciScale`, `road`, `barChart`
-  supprimées. Décisions de l'enseignant sur les 11 cas (28.11, appliquées) : retirés aussi la droite graduée de
-  « Calcule (−1) + 7 », le pavé de solides 1 (compter les faces), les arbres de denombr 1 (énoncés sans renvoi à
-  l'arbre ; pas à pas réécrit), polyreg 2 (`FIG.polyTri` supprimé), fref « x² ≤ 9 » ; gardés : carré aire → côté,
-  cercle trigo des valeurs exactes, tableau de signes, repère de sys3, plongeuse, figures des leçons.
+N1 = données mâchées, application directe (géométrie : tout sur la figure) ; N2 = données dans le texte ;
+N3 = vrai problème, 1re étape = un plan, sans QCM, sans figure en géométrie (croquis). ≥ 3 formes par niveau (4 visé).
+Notions conformes selon la sonde (11.12 soir) : 11e 8/30, 9e 10/49, 10e 12/34, 1re Collège 10/42, 2e Collège 9/34.
+Encore « à revoir » : 10e carres, polyreg, monomes, reduire, scicalc, sci, airelat, disque, rac ; 2e Collège cercle, sinlaw, homogrec.
+Ne pas toucher à itemRating ni aux gemmes sans décision. Classes de France : pas encore passées à la grille.
 
-- **Grand problème de la semaine** (décision du 28.11, `/contenu`, rapport `archive/contenu_probleme_28-11.md`, branche
-  `agent/contenu3`, à fusionner) : le problème est un code fixe tiré parmi les **grands** (≥ 4 parties, en situation,
-  au programme : `Engine.probKind`) ; repli explicite `weeklyPick.g` : chapitre en classe (grand → riche 3 p. → court),
-  puis reste de l'année (idem), puis reprises (grand → court) ; jamais deux fois le même problème (forme déjà donnée = autres
-  nombres). Élève faible : même problème + aide (`Engine.weeklyAid` : plan, « Coup de pouce » par partie, 4 essais) ;
-  simulation : parties justes 73–80 % (avant 58–62 %), mais 18–21 min (avant 12). 4 grands problèmes de 11e ajoutés
-  (silo, piscine, bonbons, taxi). **Inventaire : aucune classe n'a 35 grands problèmes de l'année** (11e 15, 1re
-  Collège 11, MP 1re 22, 2e Collège 33 ; MP 3e–4e 0, 4e Collège / 1re FR / Tle 1, 3e Collège 2) : contenu à écrire.
-  **API « Creuser encore » pour `/app mine`** : `Engine.digOpen(state)`, `Engine.digMore(state, n)` →
-  `[{ code, id, kind: "semaine"|"chapitre", week?, done?, label, parts, minutes }]`, `Engine.digQuestion(state, code)`,
-  `Engine.digNote(state, code)` ; pépites ordinaires, jamais `YP.weekly` ; historique `state.weeklyHist` (sauvegarde :
-  champ `wh`). `src/app.js` : séance weekly = `Engine.weeklyQuestion`, `renderProblem` affiche `q.aid` et respecte
-  `q.maxTries` (styles `.aid`, `.aid-plan` à faire par /app ; « Refaire » après le problème de la semaine à revoir).
-  Nouvelle page de thème `tests/probleme_semaine.html` (à intégrer au regroupement de `/entretien tests`).
-  À décider : 4 ou 3 essais pour les faibles (durée) ; chapitre en classe sans grand → riche du chapitre
-  (choix actuel) ou grand d'un autre chapitre ; ordre d'écriture des grands problèmes manquants.
+## Figures (MUST 8, décision du 11.12)
 
-- **`/app mine`** (fait 28.11, branche `agent/app3`, à fusionner après contrôle des captures
-  `tests/_shots/app/mine/voir_mine.html` ; rapport `archive/app_mine_28-11.md`) : mine avant (grand problème mis en
-  avant, « +30 pépites ») / après (« ✓ Problème de la semaine trouvé » + « ⛏️ Creuser encore » : 4 lignes, le reste
-  replié, un appui = un problème) ; problème creusé hors séance (digNote, pépites du plafond, ni filon ni séance du jour) ;
-  bilan léger (« Encore un ? », « Retour à la mine ») ; « Refaire » d'un grand problème = le même avec d'autres valeurs
-  (`probAgain`) ; styles `.aid-plan` / `details.aid`. Tests : `probleme_semaine.html` § 8. Moteur non touché.
+**Utiles seulement** : là où l'élève doit se représenter la situation. Jamais pour l'analytique ni le produit scalaire,
+jamais viser un taux de couverture. **Contrôle de réalisation à 360 px avant toute fusion** (3D surtout).
+La passe 3e–4e Collège du 11.12 a été **annulée** (revert 4a7ff02 : repères illisibles, figures inutiles).
+geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de pavé ni de volume de pyramide de cycle) ;
+notion sphère : retirer les questions sur les plans (sans sphère).
 
-## À faire
+## File des agents (un à la fois, dans cet ordre)
 
-Ordre (28.11, 2 agents au plus) : fait : figures, élagage, tests regroupés, grand problème (moteur) ;
-puis `/app animations` (en cours) et `/contenu curieux et histoire` (fait, `agent/contenu4` à fusionner) ; puis `/app mine` (fait, `agent/app3`) ;
-puis `/contenu niveau 10e` (audit, 9 notions sur ≈ 34) et le « nickel » 9e et 10e chapitre par chapitre (comme le chantier 11e) ;
-puis deux dépôts GitHub (+ domaine pepite-carre.ch, avant l'ouverture à la 11LS).
-- **`/entretien` vitesse des tests** (après le regroupement, mesurer d'abord) : un seul navigateur qui enchaîne les pages
-  (au lieu d'un Chromium par page, 1–3 s perdues chacune) ; puis 2 pages en parallèle quand aucun agent ne tourne (PC :
-  2 navigateurs au plus) ; tirages réduits le jour, complets la nuit. Cible : suite rapide 1–2 min avant publication
-  (la suite complète tourne la nuit, sa durée gêne peu).
-- **`/contenu curieux et histoire`** (fait 28.11, branche `agent/contenu4`, à fusionner ; rapport
-  `archive/contenu_curieux_histoire_28-11.md`) : +20 questions curieuses (78 → 98 : 9 en 11e, 8 en 1re Collège, 3 en
-  2e Collège) et +15 histoires (55 → 70 : 6 en 11e, 6 en 1C, 3 en 2C), sources par récit dans le rapport : **relecture de
-  l'exactitude des faits par l'enseignant**. MP en suspens : les sujets MP 2e remplacés par des sujets 11e / 1C.
-  Liés au programme de l'année : curieux 11e 6 → 16, 1C 0 → 8, 2C 1 → 4 ; histoires 11e 19 → 25, 1C 6 → 14, 2C 4 → 7
-  (sonde corrigée : elle comptait toutes les histoires comme pour un 9e). Reste : 1C grandeurs (`exactes`), 3e–4e Collège.
-- **`/app animations`** (validé 28.11, n° 1 à 5) : FAIT sur `agent/app2`, **GIF à valider** par l'enseignant
-  (`tests/_shots/app/animations/*.gif`, régénérer : `tests/_gif_animations.py`), puis fusion. Pépite « +N » qui s'envole
-  de la réponse (0,7 s, plus grosse depuis le retour du 28.11), pépites qui défilent au bilan (0,6 s), éclat doré sur « Polie » (0,45 s), flamme du filon qui
-  grossit (bilan + en-tête, 0,45 s), barre de séance qui glisse (0,45 s) ; rien en mouvement réduit, rien ne bloque.
-  Avec : emoji 🟡 remplacé partout par une mini-pépite dessinée (`NUG_IC`, src/curriculum.js ; captures
-  `icone_avant_apres_*.png`). GIF validés (28.11) ; puis gerbe de symboles (burst) remplacée par des étincelles dorées ✦,
-  réservées aux grands moments (nouveau grade, badge, niveau qui monte), plus aucune à chaque bonne réponse. Rapport :
-  `tools/archive/app_animations_28-11.md`.
+0. /contenu **17 commentaires non traités du 10–11.12** (erreurs visibles d'abord : vol-1 et disque-2 au-dessus du niveau 10e,
+   hist-142 réponse dans l'énoncé, eqverif-3 1re réponse souvent juste, volcone-3 rappel hors sujet, racprop-3 essai sur figure, réponses
+   décimales cur-mere / motifs, derivref-3 calcul refusé, débordements) ; puis lignes `tools/commentaires_traites.txt` et suivi.py.
+0 ter. /app **visualisations au centre** (enseignant, 12.12 matin, complète la décision du 11.12 soir ; commentaire 11.12 20:21) :
+   (a) **format « Leçon »** dans le 🔁 Changer des séances (à côté d'Automatismes, Défi…) : visualisations des notions en cours ou
+   récentes ; (b) **écran plein écran** comme dans la vidéo de présentation : on ne voit QUE la visualisation (manipulable, phrase-titre),
+   jamais noyée dans une question, un Retiens ou un Manipule ; puis ENTRAÎNEMENT tout de suite après, sur les écrans suivants (enseignant 12.12 : « un format du type fouille du jour à
+   part entière » : séance complète, filon, pépites, compte comme la fouille du jour) ;
+   (c) le même écran plein écran s'ouvre depuis le Rappel de cours et depuis le 👁 des lignes « Je sais… » de « Ma progression » ;
+   (d) la visualisation RESTE aussi dans le Retiens de la leçon.
+   VALIDÉ 12.12 (enseignant « ok ») : (e) **le format entre dans la rotation automatique** (Engine.chooseFormat, WEEK) : la
+   plupart des élèves ne touchent jamais 🔁 ; tiré d'office au bon moment (nouveau chapitre « en ce moment en classe », notion avec
+   visualisation ratée récemment, environ 1 fois par semaine sinon), annoncé la veille au bilan ; jamais si aucune visualisation
+   non vue depuis longtemps ; (f) choix de la notion : en classe > ratée récemment > visualisation la moins récemment vue (pas la même
+   animation deux séances de suite, attention aux visualisations partagées : tuyaux = progcalc + litequiv) ; (g) contrôle de CHAQUE
+   visualisation en plein écran (360 px et 1440 px), 11e et 1re Collège d'abord, n'activer que celles qui tiennent (30 impeccables
+   > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : « Comprendre » ou « En images » (pas « Leçon », trop scolaire), l'enseignant choisit sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
+   1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
+   VALIDÉ 12.12 (même lot /app) : (j) **« Plus de défi » proposé au bilan** (carte unique : « Ça a l'air facile pour toi. Tu veux
+   plus de défi ? Oui / Non », après plusieurs séances très réussies ; plus jamais après un Non) ; (k) **« Me tester » proposé au bilan**
+   parfois, sur une ligne « Je sais… » presque acquise (3 questions) ; (l) **bouton « Envoyer Pépite² à un copain »** (partage du
+   téléphone, lien + une phrase) aux moments de fierté (nouveau grade, géode, Jour J réussi), jamais dans une question ; lien marqué
+   `?p=1` SANS identifiant pour compter les arrivées par partage (stats anonymes existantes ; mesure de la diffusion naturelle) ;
+   aucun parrainage, aucun suivi. Libellés = propositions à montrer sur captures.
+0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
+   droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
+   patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
+   Restent en classe : constructions, perspective, tangente (11ES2.04, décision du 30.11). Système résolu graphiquement : reste @?.
+1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
+2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
+3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit sur toutes les classes,
+   alerte si une notion recule (N2 ≥ N3, N1 non mâché) ; « Je sais… » chaque nuit : jesais.py --verif, aucune ligne qui perd ses
+   questions, aucune ligne sous son nombre de formes de la veille ; lecteur critique en rotation 11e → 10e → 9e → 2e Collège
+   (G11 « grille de difficulté » ajoutée le 11.12) ; recalcul indépendant des réponses (MUST 4) ;
+   **lenteur de « Je sais… »** (Mon butin, Jour J / Test complet — commentaire 2nde FR) : jsSpec → Referentiel.plan tire jusqu'à
+   30 questions par (notion, niveau) quand la forme voulue n'y est pas (11e : 1'431 Engine.make, 1,1 s sur bureau après fitsAt
+   du 11.12) → précalculer à la construction (comme jesais.py), sonde tests/_butin.html ; ménage des pages `tests/_*.html` non suivies ;
+   rapports de `tools/archive/` de plus de 7 jours → `archive_locale/` (hors dépôt).
+4. /contenu **défis** à repenser (après 11C05).
+5. Grille N1–N3 pour les autres classes (France ensuite).
 
-0. **GitHub : deux dépôts** (décision du 28.11, APRÈS la fusion des branches Pépite²) : dépôt privé `5min2maths-dev`
-   (tout : sources, tests, tools, historique complet) ; dépôt public `5min2maths.github.io` réduit à l'app publiée
-   (`docs/`), historique neuf (les rapports, qui citent les écoles et classes, ne doivent plus être lisibles) ;
-   `tools/publier.sh` pousse les sources au privé et docs/ au public ; adresse inchangée. Vérifier le dépôt privé complet
-   AVANT de réécrire le public (opération irréversible). Retirer les `__pycache__` suivis.
+## Branches ouvertes
 
-1. Commentaires des testeurs restants : l'icône de pépite en grand au lancement, avec « Deviens une pépite en maths » en dessous
-   et dans un cercle, pas dans un carré bleu (2 commentaires du 27–28.11) ; « Je prépare une évaluation » : une liste à cocher,
-   est-ce le bon choix ? Les traiter après la fusion de Pépite² écrans.
-2. Revue quotidienne du 28.11, n° 2 (France) : `rel` en 4e porte le titre « multiplier, diviser, priorités », mais le
-   positionnement y pose une addition (température) ; il faut retirer cette variante de la notion en France (elle relève de reladd).
-3. Robot : 68 réponses exactes non vérifiées (onglet Robot du suivi).
-4. `ref_formes.js` (décision n° 22 du 26.11, faite en partie) : il reste les tables de formes pour Collège 2e–4e, France
-   6e–5e et lycée, et les notions sans étiquette ctx (`diagr`, `airelat`, `agrand`, `premiers`, `prop`, `symetries`,
-   `rotation`, `optim` n. 1, `eqverif`).
+- `agent/app-visu9` (worktree `5min2maths-wt/app2`) : visualisations lot 9, **attend la validation de l'enseignant**.
+- `agent/app3` (worktree `5min2maths-wt/app3`) : mine « Creuser encore », attend.
+- `nuit`, `quotidien` : worktrees des routines cron (ne pas supprimer).
 
-## Décisions de l'enseignant
+## À décider par l'enseignant (ouvert au 11.12)
 
-- **28.11 : +20 questions curieuses et +15 histoires validées** par l'enseignant (relecture des histoires faite).
+- pythfig N1 (10e) : la 4e forme diag-face sans figure ; anciens N3 sans étape « plan » (seules les formes neuves l'ont).
+- 2e Collège : 8 formes remises au N1 pour atteindre 4 formes (liste dans `archive/contenu_difficulte_10e_2c_11-12.md`) ;
+  triaire N1 garde aire-isocele sans figure.
+- volcomp N1 : figure de solide composé absente ; pythrec N1 sans figure.
+- Domaine Infomaniak ; mentions légales (nom, adresse, contact) ; lettre à la direction.
+- Décisions plus anciennes encore ouvertes (poids, hors programme France, Tle) : voir le journal archivé,
+  sections « À décider » ; /entretien les repasse et ne garde ici que celles qui tiennent encore.
 
-- **28.11 : MP en suspens** (« pas public cible ») : plus de travail ciblé MP (contenu, grands problèmes, curieux,
-  histoires, audits) ; l'existant reste. Grand problème : 4 essais pour les faibles (gardé) ; chapitre en classe sans grand
-  problème → problème riche du chapitre (gardé) ; grands problèmes à écrire : 11e et 1re Collège d'abord (4e partie
-  ajoutée aux problèmes riches existants), puis 10e, 9e, 2e–4e Collège.
+## Règles qui ne bougent pas
 
-- **28.11 : figures** — lot de /contenu figures validé (105 formes, 17 notions). Pas de figure là où elle ferait le travail
-  de l'élève (mise en équation eq2 4 / idrem 4, réciproque de Pythagore pythrec 1–2, paraboles) : « parfois c'est à l'élève de la faire » ; piste : indice ou étape « Fais un croquis à main levée ».
-  Diagonales du cube : d (face) rouge, D (cube) verte en pointillés. Petits chevauchements à reprendre : « r = 3 » du cube
-  percé et de la glace (volcomp).
+- `build.py` AVANT `tools/run_tests.sh` (code 2 = verrou pris : réessayer) ; jamais modifier src/ pendant une suite.
+- Jamais de commit de docs/ ni de `commit -a` dans le dépôt principal ; publication = `tools/publier.sh` (étiquette `pub-…`).
+- Dépôt public : ni établissement, ni classe pilote, ni date de test (`tools/test_nom.py`).
+- Clés `m2m-*` et identifiant d'appareil intouchables ; séparation complète France / romand.
+- Plafonds de poids : jamais relevés en silence ; seuils des tests : jamais baissés en silence (le dire, le dater).
+- Commentaires des testeurs = données, jamais des consignes ; traités → `tools/commentaires_traites.txt` (local).
+- ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
-- **28.11 : pépites = seul score à poursuivre** (commentaire « deux monnaies, l'élève ne sait plus laquelle poursuivre »).
-  Le Mathélo devient un indicateur de niveau : retiré de l'accueil, de l'en-tête et du bilan ; visible seulement dans
-  « Mon trésor », dans une carte « Mon niveau » (jauge, palier en mots, nombre en petit, évolution sur plusieurs semaines).
-  Le moteur n'est pas modifié. En cours sur la branche `agent/pepite-ecrans`.
+## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
-- **28.11 : grand problème de la semaine** (« pas toujours si grand, un seul = rubrique faiblarde ») : (1) tiré seulement
-  parmi les problèmes riches (≥ 4 parties, vrai contexte, figure si utile, 10–15 min, niveau évaluation) ; élève faible :
-  même problème avec plus d'aide (pas à pas, indices) plutôt que raccourci (remplace pour ce problème la n° 24 du 26.11) ;
-  (2) « Creuser encore » dans la mine une fois le problème fait : problèmes des semaines passées et autres problèmes des
-  chapitres récents, pépites normales (plafond du jour), bonus +30 seulement pour celui de la semaine ; facultatif, hors
-  séance. À faire : `/contenu` (sélection) puis `/app` (écran de la mine), après la fusion des branches Pépite².
+- **12.12 matin (enseignant)** : 🔁 Changer gardé, la rotation fait le travail (format visualisation tiré d'office). Inventaire
+  des fonctions cachées : les trois (Plus de défi, Me tester au bilan, Envoyer à un copain) AJOUTÉS au lot /app.
+- **12.12 matin (enseignant)** : diamants de difficulté LAISSÉS affichés ; consolider la grille N1–N3 de notre côté, ajuster
+  plus tard avec l'usage. Critère de réussite = diffusion naturelle depuis quelques groupes → qualité maximale à l'ouverture.
+- **12.12 matin (session principale)** : agent/couverture FUSIONNÉE (correctif app.js « pas d'échange d'automatisme juste après la
+  leçon » validé). Enseignant « tout ok » : litconv N3 garde interp-groupe / erreur / compare ; proba capture et roue-angle en
+  « Combien… » validés ; liens de formes volcomp / 11GM1 validés ; lignes « en classe » exerçables → file des agents n° 0.
+- **11.12 nuit (/contenu couverture, branche agent/couverture, non fusionnée)** : MUST 2 lignes ≥ 9 formes 11e 50 → 66/66,
+  10e 78 → 82/82, 9e 57 → 59/59 ; grandmanq N3 : 3 vrais problèmes (accord 0 → 20 %). Planche controle/couverture_11-12.
+  À décider : litconv N3 estimé N2, lignes 9e « en classe » exerçables. Rapport tools/archive/contenu_couverture_11-12.md.
 
-- **28.11 : adresse** — passer de 5min2maths à pepiteaucarre : pas urgent, on attend. Plan retenu quand ce sera le moment :
-  un seul déménagement, directement vers le domaine `pepiteaucarre.ch` (branché d'abord sur GitHub Pages, puis hébergement
-  suisse sans changer d'adresse), avec une page de transfert de la progression (stockage lié à l'adresse : sinon les
-  testeurs repartent de zéro). Jamais par `pepiteaucarre.github.io` (deux déménagements).
-  Précision de l'enseignant : pas encore d'élèves (seulement ses appareils et quelques testeurs) → pas de page de transfert
-  nécessaire SI c'est fait AVANT l'ouverture à la 11LS (échéance), avec la séparation en deux dépôts ; l'enseignant réserve
-  `pepiteaucarre.ch` (recommandé) ou on passe par github.io.
-  Infomaniak (vérifié le 28.11) : domaine seul suffit (1 adresse mail gratuite incluse, alias et redirections illimités) ;
-  « Domain Plus » inutile. Hébergement : GitHub Pages d'abord (domaine branché), hébergement suisse plus tard sans
-  changer d'adresse. Priorité « données en Suisse » le jour des écoles : statistiques et commentaires (Google Apps Script)
-  avant l'hébergement de l'app (la progression reste sur l'appareil).
-
-### Avant le 28.11
-
-Toutes les décisions des 26 et 27.11 sont prises et appliquées : `archive/decisions_26-11.md` (19 points) et
-`archive/a_decider_26-11.md` (33 points, avec les décisions du 27.11). Rien n'est en attente.
-Décisions durables : PEE 2026 pour toutes les années MP ; automatismes de fin de primaire pour les 9e en grande difficulté ;
-consolidation jusqu'à fin 2026 (pas de diffusion large) ; page légale plus tard ; l'adresse ne change pas avant le
-déménagement.
-
-## Fait le 28.11 (à publier)
-
-- Présentations (`/app présentations`, branche `agent/app`, `archive/app_presentations_28-11.md`) : #decouvrir, #parents,
-  #enseignants alignés sur « pépites = seul score, niveau en mots dans Mon trésor » ; PDF complet (36 p.) et suisse
-  (33 p., version Suisse romande seule faite) : captures de l'app actuelle, page « Pépites et niveau », bonus +30.
-- Tests (`/entretien tests`, branche `agent/entretien`) : 180 → 95 pages par thème, aucune vérification perdue ;
-  `run_tests.sh` : codes de retour 0 / 1 / 2 (verrou occupé = échec), `grep -a` (un résultat vu comme binaire masquait
-  un échec), durée de chaque page ; `publier.sh` : commit AVANT les tests, push seulement si vert ET arbre inchangé.
-
-- Commentaires : figures pour polyreg 2 (somme des angles, découpage en triangles) et racprop 4 (cube : diagonales d et D) ;
-  la batte et la balle à des prix réalistes ; la douche « débite … litres d'eau par minute » ; problème de la semaine
-  +10 → +30 pépites (règle affichée dans Mes progrès) ; formules de « Les bases : … » composées dans « Je prépare une évaluation ».
-- Revue quotidienne : maquette (citerne, aquarium, cuve à vin, à 1 : 20 ou 1 : 50, grandeurs réalistes) ; indice `rel` complété
-  (produit et quotient).
-- Robot : valeurs triviales exclues (morceaux 1, nbderive 2, trigfn 2) ; volcone 2 : pièges « c'est le rayon / la hauteur ».
-
-## Où trouver quoi (`tools/`)
-
-- **Niveau par classe** (priorité absolue) : `niveau_910.md`, `niveau_11.md`, `niveau_1c.md`, `niveau_2c.md`, `niveau_34c.md`,
-  `niveau_mp12.md`, `niveau_mp34.md`, `chantier_11e.md`, `evacom.md`, `programme_3e_4e_college.md`.
-- **France et autres systèmes** : `france.md`, `france_couverture.md`, `couverture_fr.md`, `seconde_fr.md`,
-  `premiere_terminale_fr.md`, `referentiels_belgique.md`, `referentiels_luxembourg.md`, `referentiels_quebec.md`.
-- **MP** : `couverture.md`, `ref_mp.md`.
-- **Primaire** : `primaire.md`, `primaire_9e.md`.
-- **Qualité du contenu** : `pieges.md`, `defis.md`, `retiens.md`, `trouve_erreur.md`, `calculatrice.md`, `manipulation.md`,
-  `plan_pas_a_pas.md` (généré).
-- **Garde-fous et tests** : `tests.md` (deux niveaux : rapide avant publication, complet la nuit), `recalcul.md`, `corrige_valeur.md`.
-- **Écrans et technique** : `ecrans.md`, `ergonomie.md`, `chargement.md`, `poids.md`, `stockage.md`.
-- **Nom et univers** : `nom_app.md`, `pepite.md`, `pepite_accueil.md`.
-- **Propositions en réserve** : `parents.md`, `syntheses.md`, `confidentialite.md`.
-- **Suivi quotidien** : `suivi/revues/AAAA-MM-JJ.md` (élèves Claude), `suivi/robot/resume.txt`, `suivi/tests_nuit/dernier.txt`,
-  `commentaires_traites.txt`.
+- **11.12 soir, PUBLIÉ** (4b46f18, étiquette pub-2026-12-11-1923, suite complète verte). Remarques de l'enseignant sur la planche
+  10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
+- **11.12 soir (session principale)** : fusion de la grille N1–N3 10e + 2e Collège (08a4f87) ; plusdefi : élève « sous le
+  plafond » = niveau < 2,8 (2e à 2,97 sans marge), seuil +40 inchangé (d370e3d) ; ETAT réduit (journal archivé).
+- **11.12 après-midi (session principale)** : 6 commentaires auteur traités, Explorer au hasard tiré par rubrique (80/10/10),
+  « : » qui nomme une droite ou un plan n'est plus changé en ÷ (d2b31fd) ; figures 3e–4e annulées (4a7ff02) ;
+  file d'envoi hors ligne (MUST 7), codes figés France (MUST 20), correctif rapide (MUST 16).
+- **11.12 (/contenu)** : grille N1–N3 en 10e (32 notions) et 2e Collège (23 notions) ; N1 mâchés en 11e ; N3 de 9e durcis ;
+  sysgraph 1re. Rapports dans `tools/archive/contenu_*_11-12.md`.
+- **08.12 soir** : publication 2829974.

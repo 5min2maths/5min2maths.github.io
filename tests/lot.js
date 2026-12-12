@@ -31,7 +31,7 @@
    affiché (aperçus : page.html#section=vue&id=pyth, paramètre lu par Lot.param("id")). */
 (function () {
   const SECTIONS = [];
-  const MAUVAIS = (t) => /ÉCHEC|FAIL|EXC/.test(t) || /^(en cours|chargement)/i.test(t);
+  const MAUVAIS = (t) => /ÉCHEC|FAIL|EXC|\bERR\b/.test(t) /* 02.12 : « ERR » (erreur écrite par une section) compte enfin comme un échec */ || /^(en cours|chargement)/i.test(t);
   /* minuteries posées par la section (setTimeout) : on attend qu'elles aient toutes sonné avant de lire le résultat et
      de passer à la suivante (sinon elles sonneraient pendant la section suivante, sur un écran qui n'est plus le leur) */
   const ST = window.setTimeout.bind(window), CT = window.clearTimeout.bind(window), enAttente = new Set();

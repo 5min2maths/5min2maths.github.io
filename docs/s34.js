@@ -1,2285 +1,467 @@
 
-
-
-
-
-
-
-const mockSeed = () => Math.floor(Math.random() * 46655) + 1;
-
-
-const MOCK_LV = {
-facile: { label: "Facile", A: 1, B: (n) => [1, 2], vf: 1, prob: false },
-standard: { label: "Standard", A: 1, B: (n) => (n <= 2 ? [1, 2, 3] : [2, 3]), vf: 2, prob: true },
-exigeant: { label: "Exigeant", A: 2, B: (n) => (n <= 2 ? [2, 3, 4] : [3, 4]), vf: 3, prob: true },
-};
-
-
-
-
-
-
-const richFRCat = {};
-function richOkFR(f, profile) {
-if (!profile || profile.system !== "FR") return true;
-const g = profile.grade, cat = (richFRCat[g] = richFRCat[g] || new Set(Engine.catalog({ system: "FR", grade: g, track: "college", minutes: 5 }).map((n) => n.id)));
-for (const sd of [1, 2, 3]) { R.seed(sd); let x; try { x = f(); } catch (e) { return false; } if (!cat.has(x.id) || horsFRTexte(g, qTextAll(x))) return false; }
-return true;
-}
-function richPlan(ch, ids, level) {
-const C = RICH[ch], items = [], mine = C.ids.filter((id) => ids.includes(id));
-const prof = typeof state !== "undefined" && state && state.profile;
-
-const dA = ({ facile: [1, 1, 1, 1], standard: [1, 2, 1, 2], exigeant: [2, 2, 3, 2] }[level] || [1, 2, 1, 2]).map((d) => Math.max(d, C.minA || 1));
-
-R.seed(mockSeed()); const pickA = mine.length > dA.length ? shuffle(mine.slice()).slice(0, dA.length).sort((a, b) => mine.indexOf(a) - mine.indexOf(b)) : mine;
-dA.forEach((d, k) => items.push({ part: "A", id: pickA[k % pickA.length], d, seed: mockSeed() }));
-const lvOk = { facile: (l) => l <= 2, standard: () => true, exigeant: (l) => l >= 2 }[level] || (() => true);
-
-
-
-const probe = (arr, kind) => arr.map((f, k) => { R.seed(1); const x = f(); return { k, id: x.id, lv: x.lv, kind, ok: ids.includes(x.id) && richOkFR(f, prof) }; }).filter((x) => x.ok);
-let ex = probe(C.ex, "ex");
-if (ex.filter((x) => lvOk(x.lv)).length >= Math.min(3, ex.length)) ex = ex.filter((x) => lvOk(x.lv));
-R.seed(mockSeed());
-
-const scOf = (x) => { try { R.seed(1); return sceneKey(C.ex[x.k]()); } catch (e) { return null; } };
-const shuf = shuffle(ex), fresh = shuf.filter((x) => !sceneStale(typeof state !== "undefined" ? state : null, scOf(x))), exB = [];
-R.seed(mockSeed());
-for (const x of fresh.concat(shuf.filter((y) => !fresh.includes(y)))) { const k = scOf(x); if (exB.length < 3 && !(k && exB.some((y) => scOf(y) === k))) exB.push(x); }
-exB.forEach((x, j) => items.push({ part: "B", ex: j, rich: ch, kind: "ex", k: x.k, id: x.id, d: 3, seed: mockSeed() }));
-const used = new Set(exB.map((x) => x.id)), rest = ids.filter((id) => !used.has(id)).concat(ids.filter((id) => used.has(id)));
-for (let j = exB.length, r = 0; j < 3 && r < rest.length; j++, r++) [2, 3].forEach((d) => items.push({ part: "B", ex: j, id: rest[r], d, seed: mockSeed() }));
-const rs = shuffle(probe(C.raison, "raison")).slice(0, 2);
-rs.forEach((x) => items.push({ part: "C", rich: ch, kind: "raison", k: x.k, id: x.id, d: 3, seed: mockSeed() }));
-if (!rs.length) ids.slice(0, 2).forEach((id) => items.push({ part: "C", id, d: 2, seed: mockSeed(), vf: true }));
-return items;
-}
-function mockPlan(ids, level = "standard") {
-const ch = typeof richChapter === "function" && richChapter(ids);
-if (ch) return richPlan(ch, ids, level);
-const L = MOCK_LV[level] || MOCK_LV.standard, items = [], n = ids.length;
-
-ids.slice(0, 5).forEach((id) => items.push({ part: "A", id, d: L.A, seed: mockSeed() }));
-
-ids.slice(0, 4).forEach((id, ex) => L.B(n).forEach((d) => items.push({ part: "B", ex, id, d: d === 4 && typeof hasProb === "function" && hasProb(id) ? 3 : d, seed: mockSeed() })));
-
-ids.slice(0, n >= 3 ? 2 : 1).forEach((id, k) => items.push({ part: "C", id: ids[(k + 1) % n], d: L.vf, seed: mockSeed(), vf: true }));
-const pid = L.prob && ids.find((id) => typeof hasProb === "function" && hasProb(id));
-if (pid) items.push({ part: "C", id: pid, d: 4, seed: mockSeed() });
-return items;
-}
-
-
-function mockShow(v) {
-if (!isFinite(v)) return null;
-if (Math.abs(v * 1e6 - Math.round(v * 1e6)) < 1e-6) return dec(+v.toFixed(6));
-for (let d = 2; d <= 60; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return frac(n, d); }
-return null;
-}
-
-function mockVF(it, q) {
-const sp = q.spec || {};
-if (sp.kind !== "value" || sp.round || mockShow(sp.value) === null || q.ctx === "erreur" || /Trouve l.erreur/.test(q.q || "")) return null;
-const v = sp.value, isTrue = it.seed % 2 === 0;
-let w = v;
-if (!isTrue) {
-const t = (q.traps || []).find((x) => mockShow(x.v) !== null && Math.abs(x.v - v) > 1e-9);
-if (t) w = t.v;
-else { const k = (it.seed % 3) + 1; w = Number.isInteger(v) ? v + (it.seed % 4 < 2 ? k : -k) : +(v + (it.seed % 4 < 2 ? 1 : -1) * k * 10 ** -Math.min(3, String(v).split(".")[1].length)).toFixed(6); }
-if (w === v || mockShow(w) === null) w = v + 2;
-}
-const who = ["Léa", "Noé", "Lina", "Sam", "Yanis", "Inès"][it.seed % 6];
-return { ...q, vfTrue: w === v,
-q: q.q + "<br>" + who + " répond " + M(mockShow(w)) + ". <b>A-t-" + (["Léa", "Lina", "Inès"].includes(who) ? "elle" : "il") + " raison ? Justifie.</b>",
-sol: "<b>" + (w === v ? "Vrai" : "Faux, la bonne réponse est " + M(mockShow(v))) + ".</b> " + (q.sol || "") };
-}
-
-const mockTitle = (x) => (x.q.parts ? "Problème" : x.vf ? "Vrai ou faux ?" : /Trouve l.erreur/.test(x.q.q || "") ? "Trouve l'erreur" : "Question");
-function mockQuestions() {
-return state.mock.items.map((it) => {
-if (it.rich && RICH[it.rich]) { R.seed(it.seed); const q = moneyQ(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]()); return { ...it, id: q.id, q, pts: q.pts }; }
-let q = Engine.make(state, it.id, it.d, it.seed);
-if (it.vf) { const f = mockVF(it, q); if (f) q = f; else it = { ...it, vf: false }; }
-return { ...it, q, pts: q.parts ? 2 * q.parts.length : it.vf ? 2 : it.part === "A" ? it.d : Math.min(it.d, 4) };
-});
-}
-
-
-
-
-function mockDistinct(items) {
-const seen = new Set(), scenes = new Set();
-for (const it of items) if (it.rich && RICH[it.rich]) { try { R.seed(it.seed); const k = sceneKey(RICH[it.rich][it.kind === "raison" ? "raison" : "ex"][it.k]()); if (k) scenes.add(k); } catch (e) {  } }
-const res = items.map((it) => {
-if (it.rich || !it.id) return it;
-for (let t = 0; t < 15; t++) {
-let f = "", hors = false, sk = null; try { const q = Engine.make(state, it.id, it.d, it.seed); f = it.id + "|" + (q.ctx || qForm(q)); hors = !!(Engine.horsCO && Engine.horsCO(state, it.id, q)); sk = sceneKey(q); } catch (e) { return it; }
-const vu = sk && (scenes.has(sk) || (t < 10 && sceneStale(state, sk)));
-if (!seen.has(f) && ((!hors && !vu) || t === 14)) { seen.add(f); if (sk) scenes.add(sk); return it; }
-it = { ...it, seed: mockSeed() };
-}
-return it;
-});
-scenes.forEach((k) => sceneNote(state, k));
-return res;
-}
-function mockNew(level) {
-level = level || (state.mock && state.mock.level) || "standard";
-state.mock = { date: day(), ids: state.prep.ids.slice(), level, items: mockDistinct(mockPlan(state.prep.ids, level)), done: null };
-save();
-}
-const ptsTxt = (p) => p + " pt" + (p > 1 ? "s" : "");
-
-function screenMock() {
-if (!Engine.prepActive(state)) return screenHome();
-if (!state.mock || state.mock.ids.join() !== state.prep.ids.join()) mockNew();
-const qs = mockQuestions(), total = qs.reduce((s, x) => s + x.pts, 0), minutes = state.mock.items.some((it) => it.rich) ? 45 : Math.max(15, Math.round((total * 1.5) / 5) * 5);
-let num = 0;
-const qHtml = (x, label) => `<div class="mock-q"><div class="spread"><b>${label}</b></div>
-    <div>${x.q.q}</div>${x.q.fig ? `<div class="figwrap">${x.q.fig}</div>` : ""}
-    ${x.q.parts ? `<ol type="a" class="mock-parts">${x.q.parts.map((p) => `<li>${p.label}<div class="mock-space"></div></li>`).join("")}</ol>` : '<div class="mock-space"></div>'}</div>`;
-const A = qs.filter((x) => x.part === "A"), B = qs.filter((x) => x.part === "B"), C = qs.filter((x) => x.part === "C");
-const exs = [...new Set(B.map((x) => x.ex))];
-h(`<div class="mock-head">${brand}<div class="eyebrow">Sujet de préparation · environ ${minutes} min</div>
-  <h2>Je m'entraîne pour mon évaluation</h2><p class="small muted">${state.prep.ids.map(nLabel).join(" · ")} · niveau ${MOCK_LV[state.mock.level || "standard"].label.toLowerCase()}</p></div>
-  <div class="seg no-print" id="mlv">${Object.entries(MOCK_LV).map(([k, v]) => `<button type="button" data-lv="${k}" aria-pressed="${(state.mock.level || "standard") === k}">${v.label}</button>`).join("")}</div>
-  <div class="card flat"><p class="small">Pour t'entraîner avant ton évaluation. <b>Rien n'est noté</b> : il n'y a pas de note, et personne d'autre que toi ne voit le résultat. Fais-le sur une feuille, sans regarder tes cours, puis corrige-toi avec le corrigé.</p></div>
-  <section class="mock-part"><h3>A. Automatismes</h3>${A.map((x) => qHtml(x, "Question " + ++num)).join("")}</section>
-  <section class="mock-part"><h3>B. Exercices</h3>${exs.map((e, k) => { const L = B.filter((x) => x.ex === e); num++; return `<div class="mock-ex"><h4>Exercice ${k + 1} · ${L[0].q.titre || nLabel(L[0].id)}</h4>${L.map((x, j) => qHtml(x, x.q.titre ? "" : String.fromCharCode(97 + j) + ")")).join("")}</div>`; }).join("")}</section>
-  ${C.length ? `<section class="mock-part"><h3>C. Raisonnement</h3>${C.map((x) => qHtml(x, x.q.titre || (x.q.parts ? "Problème" : mockTitle(x)))).join("")}</section>` : ""}
-  <div class="stack no-print">
-    <button class="btn-primary btn-big" id="corr">J'ai fini : voir le corrigé</button>
-    <div class="row"><button class="btn-primary" id="print">🖨 Imprimer / PDF</button><button class="btn-ghost" id="again">Un autre sujet</button><button class="btn-ghost" id="back">Retour</button></div>
-  </div>`);
-app.querySelectorAll("#mlv button").forEach((b) => (b.onclick = () => { if (b.dataset.lv !== (state.mock.level || "standard")) { mockNew(b.dataset.lv); screenMock(); } }));
-document.getElementById("corr").onclick = screenMockCorr;
-document.getElementById("print").onclick = () => window.print();
-document.getElementById("again").onclick = () => { mockNew(); screenMock(); };
-document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
-}
-
-function screenMockCorr() {
-const qs = mockQuestions(), marks = qs.map(() => null);
-const partName = { A: "A. Automatismes", B: "B. Exercices", C: "C. Raisonnement" };
-h(`${brand}<div class="eyebrow">Sujet de préparation · corrigé</div><h2>Corrige-toi</h2>
-  <p class="small muted">Compare avec ta feuille et coche honnêtement, question par question. Pour « Vrai ou faux », la justification compte : sans justification juste, coche « en partie ».</p>
-  <div class="mock-list">${qs.map((x, i) => `${i === 0 || qs[i - 1].part !== x.part ? `<h3>${partName[x.part]}</h3>` : ""}<div class="mock-q card flat"><div class="spread"><b>${x.q.titre ? x.q.titre : x.part === "B" ? "Exercice · " + nLabel(x.id) : x.vf || x.part === "C" ? mockTitle(x) : x.q.parts ? "Problème" : "Question"}</b></div>
-    <div class="small">${x.q.q}</div>
-    <div class="rule"><b>Corrigé</b> · ${x.q.sol || ""}</div>
-    <div class="seg mock-mark" data-i="${i}"><button type="button" data-v="1">✓ Juste</button><button type="button" data-v="0.5">½ En partie</button><button type="button" data-v="0">✗ Faux</button></div></div>`).join("")}</div>
-  <p class="small muted" id="merr"></p>
-  <button class="btn-primary btn-big" id="valid">Valider ma correction</button>
-  <button class="btn-ghost" id="back">Revenir au sujet</button>`);
-app.querySelectorAll(".mock-mark").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
-marks[+g.dataset.i] = +b.dataset.v; g.querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", y === b));
-})));
-document.getElementById("back").onclick = screenMock;
-document.getElementById("valid").onclick = () => {
-const miss = marks.findIndex((m) => m === null);
-if (miss >= 0) { document.getElementById("merr").textContent = "Il te reste " + marks.filter((m) => m === null).length + " question(s) à cocher."; app.querySelectorAll(".mock-mark")[miss].scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-qs.forEach((x, i) => Engine.recordComp(state, x.id, x.d, marks[i]));
-const total = qs.reduce((s, x) => s + x.pts, 0), pts = qs.reduce((s, x, i) => s + x.pts * marks[i], 0);
-const byId = {}; qs.forEach((x, i) => { (byId[x.id] = byId[x.id] || []).push(marks[i]); });
-const ok = Object.keys(byId).filter((id) => byId[id].every((m) => m === 1)), weak = Object.keys(byId).filter((id) => byId[id].some((m) => m < 1));
-const cnt = { juste: marks.filter((m) => m === 1).length, partie: marks.filter((m) => m === 0.5).length, faux: marks.filter((m) => m === 0).length };
-state.mock.done = { date: day(), pts, total, ...cnt, n: marks.length };
-if (typeof prepMark === "function") prepMark("mock");
-Badges.check(state); save();
-screenMockResult(cnt, marks.length, ok, weak);
-};
-}
-
-
-function screenMockResult(cnt, n, ok, weak) {
-h(`${brand}<div class="eyebrow">Sujet de préparation · bilan</div><h2>Où tu en es</h2>
-  <div class="card stack"><p><b>${cnt.juste}</b> question${cnt.juste > 1 ? "s" : ""} juste${cnt.juste > 1 ? "s" : ""} sur ${n}${cnt.partie ? ` · <b>${cnt.partie}</b> en partie` : ""}${cnt.faux ? ` · <b>${cnt.faux}</b> à revoir` : ""}</p><p class="small muted">Ce n'est pas une note : c'est pour savoir quoi travailler d'ici ton évaluation.</p></div>
-  ${ok.length ? `<div class="card flat"><h3>✓ Acquis</h3><ul>${ok.map((id) => `<li>${nLabel(id)}</li>`).join("")}</ul></div>` : ""}
-  ${weak.length ? `<div class="card flat stack"><h3>À retravailler</h3><ul>${weak.map((id) => `<li>${nLabel(id)}</li>`).join("")}</ul>
-    <button class="btn-primary" id="rev">Réviser ces notions maintenant</button></div>` : '<div class="card flat"><p>Tout est juste : bravo ! Une séance de révision par jour suffit jusqu\'à l\'évaluation.</p></div>'}
-  <div class="row"><button class="btn-primary" id="again">Un autre sujet</button><button class="btn-ghost" id="home">Retour à l'accueil</button></div>`);
-if (cnt.juste >= 0.8 * n) burst();
-if (document.getElementById("rev")) document.getElementById("rev").onclick = () => {
-session = { plan: weak.flatMap((id) => [id + "|2", id + "|3"]), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true };
-nextQuestion();
-};
-document.getElementById("again").onclick = () => { mockNew(); screenMock(); };
-document.getElementById("home").onclick = () => { homeTab = "test"; screenHome(); };
-}
-
-
-
-
-
-
-
-
-const AT_MAX = 8;
-
-
-function qcmFmt(v, spec, text) {
-const thou = (n) => { const s = String(Math.abs(n)); return (n < 0 ? "-" : "") + (s.length > 4 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, "'") : s); };
-const ratio = (x, maxD = 60) => { for (let d = 1; d <= maxD; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return [n, d]; } return null; };
-const fr = ([n, d]) => (d === 1 ? thou(n) : (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}");
-
-if (spec.sci && v !== 0) { const e = Math.floor(Math.log10(Math.abs(v)) + 1e-12), a = +(v / 10 ** e).toPrecision(10); return (Math.abs(v) >= 1 && Math.abs(v) < 10) ? String(+v.toPrecision(10)).replace(".", "{,}") : String(a).replace(".", "{,}") + " \\cdot 10^{" + e + "}"; }
-if (Number.isInteger(v) || Math.abs(v - Math.round(v)) < 1e-9) return thou(Math.round(v));
-if (spec.round) { const k = Math.max(0, Math.round(-Math.log10(spec.round))); return String((+v.toFixed(k))).replace(".", "{,}"); }
-const wantFrac = /sous forme (de|d'une) fraction|fraction irréductible|en fraction|\(fraction/i.test(text || "");
-
-if (!wantFrac && Math.abs(v - +v.toFixed(6)) < 1e-9) return String(+v.toFixed(6)).replace(".", "{,}");
-const q = ratio(v, wantFrac ? 1000 : 60);
-const term = q && ((d) => { while (d % 2 === 0) d /= 2; while (d % 5 === 0) d /= 5; return d === 1; })(q[1]);
-if (q && (wantFrac || !term)) return fr(q);
-if (term) return String(+v.toFixed(6)).replace(".", "{,}");
-const p = ratio(v / Math.PI, 12);
-if (p) return (p[0] === 1 && p[1] === 1 ? "" : p[1] === 1 ? thou(p[0]) : fr(p)) + "\\pi";
-
-const sqf = (n) => { for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return false; return true; };
-for (let b = 2; b <= 300; b++) {
-if (!sqf(b)) continue;
-const a = ratio(v / Math.sqrt(b), 24); if (!a || Math.abs(a[0]) > 200) continue;
-const [n, d] = a, sg = n < 0 ? "-" : "", num = (Math.abs(n) === 1 ? "" : Math.abs(n)) + "\\sqrt{" + b + "}";
-return sg + (d === 1 ? num : "\\frac{" + num + "}{" + d + "}");
-}
-return "\\approx " + String(+v.toFixed(2)).replace(".", "{,}");
-}
-
-
-
-function qcmLike(v, good, q) {
-const f = qcmFmt(v, q.spec, q.q), plain = /^-?[\d']+(\{,\}\d+)?$/;
-
-if (/^\\approx/.test(good)) return /^\\approx/.test(f) ? f : "\\approx " + String(+v.toFixed(2)).replace(".", "{,}");
-if (plain.test(good) && !plain.test(f)) return String(Math.abs(v) >= 1 ? +v.toFixed(2) : +v.toPrecision(3)).replace(".", "{,}");
-if (/\\frac/.test(good) && !/sqrt|pi/.test(good) && plain.test(f) && !Number.isInteger(v)) {
-for (let d = 2; d <= 60; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; }
-}
-return f;
-}
-
-
-
-function qcmPlausible(v, g, spec) {
-if (!isFinite(v)) return false;
-if (g === 0) return Math.abs(v) <= 10 && v !== 0;
-if (v === 0) return Math.abs(g) <= 3;
-if (spec.sci) return Math.abs(Math.floor(Math.log10(Math.abs(v))) - Math.floor(Math.log10(Math.abs(g)))) <= 2;
-const r = Math.abs(v / g);
-return r >= 1 / 10.5 && r <= 10.5;
-}
-
-
-const qcmNegOk = (q, g) => g < 0 || /[-−]\s*[\d(]|[\d)]\s*[-−]/.test(String(q.q).replace(/<[^>]+>/g, ""));
-function qcmNear(g, good, q) {
-const neg = qcmNegOk(q, g), out = [];
-const ratio = (x, maxD = 60) => { for (let d = 1; d <= maxD; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) < 1e-9) return [n, d]; } return null; };
-const sq = /\\sqrt\{(\d+)\}/.exec(good);
-if (/\\pi/.test(good)) { const k = g / Math.PI; [k + 1, k - 1, 2 * k, k / 2, k + 2].forEach((x) => out.push(x * Math.PI)); }
-else if (sq) { const r = Math.sqrt(+sq[1]), a = g / r; [a + 1, a - 1, 2 * a, a + 2].forEach((x) => out.push(x * r)); }
-else if (/\\cdot 10\^/.test(good)) { const e = Math.floor(Math.log10(Math.abs(g)) + 1e-12), m = g / 10 ** e; [m * 10 ** (e + 1), m * 10 ** (e - 1), (m + 1) * 10 ** e, m * 10 ** (e + 2)].forEach((x) => out.push(x)); }
-else if (/\\frac/.test(good)) { const f = ratio(g); if (f) { const [n, d] = f; [[n + 1, d], [n - 1, d], [n, d + 1], [d, n], [n + d, d], [n, d - 1]].forEach(([x, y]) => y && out.push(x / y)); } }
-else {
-const dec = /\{,\}(\d+)/.exec(good), u = dec ? 10 ** -dec[1].length : Math.max(1, 10 ** (Math.floor(Math.log10(Math.abs(g) || 1)) - 1));
-[g + u, g - u, g + 2 * u, g - 2 * u, g + 10 * u, g - 10 * u, g + 3 * u].forEach((x) => out.push(+x.toFixed(10)));
-}
-if (neg && g !== 0) out.push(-g);
-return shuffle(out.filter((x) => isFinite(x) && (neg || x >= 0 || g < 0)));
-}
-
-
-function qcmMake(id, d) {
-for (let t = 0; t < 30; t++) {
-let q; try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655)); q = Engine.finalize(state, id, q); } catch (e) { continue; }
-if (Engine.horsCO && Engine.horsCO(state, id, q)) continue;
-if (!q || q.parts || !q.spec || q.spec.kind !== "value" || !isFinite(q.spec.value)) continue;
-const g = q.spec.value, good = qcmFmt(g, q.spec, q.q), seen = new Set([good]), wrong = [];
-const tol = Math.max(q.spec.round ? q.spec.round : 0, 1e-9 * Math.max(1, Math.abs(g)));
-const negOk = qcmNegOk(q, g);
-const take = (v, m) => { if (wrong.length >= 3 || !qcmPlausible(v, g, q.spec) || !qcmPlausible(+(+v).toFixed(2), g, q.spec)  || Math.abs(v - g) <= tol || (v < 0 && !negOk)) return; const f = qcmLike(v, good, q); if (seen.has(f) || /NaN|undefined|Infinity/.test(f) || (/approx/.test(f) && !/approx/.test(good))) return; seen.add(f); wrong.push({ f, m }); };
-for (const tr of q.traps || []) take(tr.v, tr.m);
-if (!wrong.length) continue;
-for (const v of qcmNear(g, good, q)) take(v, "");
-if (wrong.length < 3) continue;
-const choices = shuffle([{ f: good, ok: true }, ...wrong]);
-return { id, d, q, choices };
-}
-return null;
-}
-
-
-
-
-
-
-function atTypedOk(id, lv) {
-for (let t = 0; t < 6; t++) { try { const q = Engine.build(id, lv, 1 + Math.floor(Math.random() * 46655)); if (q && q.spec && !q.parts) return true; } catch (e) {} }
-return false;
-}
-function atRows(ids) {
-const per = ids.map((id) => compsOf(id).map((c) => ({ cid: c.cid, id, lv: c.i + 1, label: c.label })));
-const out = [], has = (c) => out.some((o) => o.cid === c.cid), max = Math.max(AT_MAX, ids.length);
-const add = (c) => {
-if (!c || has(c) || out.length >= max) return false;
-if (qcmMake(c.id, c.lv)) { out.push({ ...c, mode: "qcm" }); return true; }
-if (atTypedOk(c.id, c.lv)) { out.push({ ...c, mode: "tape" }); return true; }
-return false;
-};
-
-per.forEach((L) => { for (const c of L.slice().sort((x, y) => x.lv - y.lv)) if (add(c)) break; });
-
-per.forEach((L) => { const top = L.slice().sort((x, y) => y.lv - x.lv).find((c) => c.lv >= 2 && !has(c)); if (top) add(top); });
-
-per.forEach((L) => L.forEach(add));
-return out.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id) || a.lv - b.lv);
-}
-function atState() {
-const key = state.prep.ids.join();
-if (!state.autotest || state.autotest.key !== key) state.autotest = { key, rows: atRows(state.prep.ids), avant: {}, runs: [] };
-
-if (!Array.isArray(state.autotest.rows)) state.autotest.rows = atRows(state.prep.ids);
-return state.autotest;
-}
-const AT_SYM = { 2: "✓", 1: "~", 0: "✗" };
-const atCell = (v) => (v === undefined || v === null ? '<span class="muted">·</span>' : `<span class="at-s at-${v}">${AT_SYM[v]}</span>`);
-
-function screenQcm() {
-if (!Engine.prepActive(state)) return screenHome();
-const A = atState();
-if (A.rows.length < 2) {
-h(`${brand}<div class="eyebrow">Autoévaluation</div><h2>Pas de test rapide pour ces notions</h2>
-    <p class="muted">Les notions de ton évaluation se prêtent mal aux questions à choix. Fais plutôt le sujet de préparation ou une révision ciblée.</p>
-    <button class="btn-primary btn-big" id="back">Retour</button>`);
-document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
-return;
-}
-if (A.runs.length) return atGrid();
-const all = () => A.rows.every((r) => A.avant[r.cid] !== undefined);
-h(`${brand}<div class="eyebrow">Je prépare mon évaluation · étape 1 sur 2</div><h2>Autoévaluation</h2>
-  <p class="small muted">Pour chaque ligne, sois honnête : ✓ je sais faire, ~ à peu près, ✗ pas encore. Ensuite, un test rapide (une question par ligne) te dira si tu avais raison.</p>
-  <div class="card flat at-grid"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c" style="width:auto">✓ oui · ~ à peu près · ✗ pas encore</span></div>${A.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}</span>
-    <div class="seg at-seg" data-cid="${r.cid}">${[2, 1, 0].map((v) => `<button type="button" data-v="${v}" aria-pressed="${A.avant[r.cid] === v}" aria-label="${["pas encore", "à peu près", "je sais faire"][v]}">${AT_SYM[v]}</button>`).join("")}</div></div>`).join("")}</div>
-  <p class="small muted" id="aterr"></p>
-  <button class="btn-primary btn-big" id="atgo">Commencer le test rapide (${A.rows.length} questions)</button>
-  <button class="btn-ghost" id="back">Retour</button>`);
-app.querySelectorAll(".at-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => (b.onclick = () => {
-A.avant[g.dataset.cid] = +b.dataset.v; save(); g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-})));
-document.getElementById("back").onclick = () => { homeTab = "test"; screenHome(); };
-document.getElementById("atgo").onclick = () => {
-if (!all()) { const n = A.rows.filter((r) => A.avant[r.cid] === undefined).length; document.getElementById("aterr").textContent = "Il te reste " + n + " ligne" + (n > 1 ? "s" : "") + " à cocher."; return; }
-atTest();
-};
-}
-
-
-function atTest() {
-const A = atState(), items = A.rows.map((r) => ({ row: r, it: r.mode === "tape" ? null : qcmMake(r.id, r.lv) })), res = {};
-const head = (i, lab = "") => `${A.runs.length ? "Test rapide · après" : "Je prépare mon évaluation · étape 2 sur 2"} · ${i + 1} sur ${items.length}${lab ? " · " + esc(lab) : ""}<span class="pbar" aria-hidden="true"><i style="width:${Math.round((i / items.length) * 100)}%"></i></span>`;
-const show = (i) => {
-if (i >= items.length) { A.runs.push({ date: day(), r: res }); A.runs = A.runs.slice(-6); if (typeof prepMark === "function") { prepMark("autoeval"); prepMark("apres"); } Badges.check(state); save(); return atGrid(true); }
-
-if (!items[i].it) {
-const row = items[i].row; let q = null;
-for (let t = 0; t < 8 && !(q && q.spec && !q.parts); t++) { try { q = Engine.make(state, row.id, row.lv); } catch (e) { q = null; } }
-if (!q) { i++; return show(i); }
-return renderQuestion(q, { eyebrow: head(i, row.label), single: true, track: "autotest",
-onDone: (r) => { res[row.cid] = r.solved ? 1 : 0; Engine.recordComp(state, row.id, q.d, res[row.cid]); save(); },
-onNext: () => show(i + 1) });
-}
-const { row, it } = items[i], q = it.q, pct = Math.round((i / items.length) * 100);
-h(`${brand}<div class="eyebrow">${A.runs.length ? "Test rapide · après" : "Je prépare mon évaluation · étape 2 sur 2"} · ${i + 1} sur ${items.length}<span class="pbar" aria-hidden="true"><i style="width:${pct}%"></i></span></div>
-    <div class="card pop"><div class="qmeta"><span class="chip">${row.label}</span></div>
-    <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
-    ${scratchHtml()}
-    <p class="small muted">Une seule réponse est juste. Calcule d'abord, puis choisis.</p>
-    <div class="qcm-choices">${it.choices.map((c, k) => `<button type="button" class="qcm-c" data-k="${k}"><span class="qcm-l">${"ABCD"[k]}</span><span>\\(${c.f}\\)</span></button>`).join("")}</div>
-    <div id="fb" aria-live="polite"></div></div>`);
-const S = typeof sigOpen === "function" ? sigOpen({ ev: "q", code: q.code, d: it.d, kind: "qcm", fmt: "autotest" }) : null;
-bindScratch(S);
-app.querySelectorAll(".qcm-c").forEach((b) => (b.onclick = () => {
-const c = it.choices[+b.dataset.k];
-app.querySelectorAll(".qcm-c").forEach((x) => { x.disabled = true; if (it.choices[+x.dataset.k].ok) x.classList.add("qcm-good"); });
-if (!c.ok) b.classList.add("qcm-bad");
-res[row.cid] = c.ok ? 1 : 0;
-if (S) { S.issue = c.ok ? "ok1" : "faux"; S.essais = 1; S.sec = sigSec(S); if (!c.ok) S.rep1 = c.f.slice(0, 20); }
-Engine.recordComp(state, row.id, it.d, res[row.cid]); save();
-if (typeof buzz === "function") buzz(c.ok);
-if (c.ok) burst();
-const fb = document.getElementById("fb");
-fb.innerHTML = `<div class="fb ${c.ok ? "ok" : "bad"} pop"><b>${c.ok ? "✓ Juste !" : "✗ Ce n'est pas ça."}</b>${c.ok ? "" : `<div class="diag">🔎 ${escT(c.m || "Refais le calcul étape par étape : la correction ci-dessous montre la méthode.")}</div>`}
-        <details class="solfull"${c.ok ? "" : " open"}><summary>La correction</summary><div class="sol">${q.sol}</div></details></div>
-        <div class="actions"><button class="btn-primary" id="nx">${i + 1 < items.length ? "Question suivante" : "Voir ma grille"}</button></div>`;
-typeset(fb);
-document.getElementById("nx").onclick = () => show(i + 1);
-document.getElementById("nx").focus();
-}));
-};
-show(0);
-}
-
-
-function atGrid(fresh) {
-const A = atState(), first = A.runs[0], last = A.runs.length > 1 ? A.runs[A.runs.length - 1] : null, cur = (last || first).r;
-const msg = (r) => {
-const av = A.avant[r.cid], v = cur[r.cid];
-if (v === undefined) return "";
-if (v === 0 && av === 2) return '<span class="at-m warn">⚠️ Tu pensais savoir : à revoir en priorité</span>';
-if (v === 0) return '<span class="at-m">À travailler</span>';
-if (last && first.r[r.cid] === 0) return '<span class="at-m good">📈 Réussi cette fois</span>';
-if (av === 0) return '<span class="at-m good">👍 Tu sais mieux que tu ne le crois</span>';
-return "";
-};
-const weak = A.rows.filter((r) => cur[r.cid] === 0), ok = A.rows.filter((r) => cur[r.cid] === 1).length, n = A.rows.filter((r) => cur[r.cid] !== undefined).length;
-const surprise = A.rows.filter((r) => cur[r.cid] === 0 && A.avant[r.cid] === 2).length;
-h(`${brand}<div class="eyebrow">Autoévaluation · ${last ? "avant / après" : "ta grille"}</div><h2>${fresh ? (ok === n ? "Tout juste !" : ok >= n / 2 ? "Ta grille est remplie" : "Tu sais maintenant quoi réviser") : "Ta grille"}</h2>
-  <div class="card flat at-grid at-res"><div class="at-row at-head"><span class="at-l">Je sais…</span><span class="at-c">Avant</span><span class="at-c">${last ? "1er test" : "Test"}</span>${last ? '<span class="at-c">Après</span>' : ""}</div>
-  ${A.rows.map((r) => `<div class="at-row"><span class="at-l">${r.label}${msg(r)}</span><span class="at-c">${atCell(A.avant[r.cid])}</span><span class="at-c">${atCell(first.r[r.cid] === 1 ? 2 : first.r[r.cid] === 0 ? 0 : undefined)}</span>${last ? `<span class="at-c">${atCell(last.r[r.cid] === 1 ? 2 : last.r[r.cid] === 0 ? 0 : undefined)}</span>` : ""}</div>`).join("")}</div>
-  <div class="card stack"><p><b>${ok}</b> juste${ok > 1 ? "s" : ""} sur ${n}${surprise ? ` · <b>${surprise}</b> surprise${surprise > 1 ? "s" : ""} (tu pensais savoir)` : ""}</p>
-  <p class="small muted">Ce n'est pas une note. ${last ? "Compare tes colonnes : c'est ton progrès depuis le " + first.date.slice(8, 10) + "." + first.date.slice(5, 7) + "." : (typeof prepLeft === "function" && Engine.prepActive(state) && prepLeft(state.prep.date) <= 1 ? "Ton évaluation est toute proche : relis d'abord les compétences à revoir." : "Refais le test rapide dans quelques jours, juste avant l'évaluation : ta colonne « Après » se remplira.")}</p></div>
-  ${weak.length ? `<div class="card flat stack"><h3>À revoir${surprise ? " (en priorité les ⚠️)" : ""}</h3>${[...new Set(weak.map((r) => r.id))].map((id) => `<div class="spread"><span class="small">${nLabel(id)}</span>${LESSONS[id] ? `<button type="button" class="btn-ghost small atles" data-id="${id}">📖 Leçon</button>` : ""}</div>`).join("")}
-    <button class="btn-primary" id="rev">Réviser ces compétences maintenant</button></div>` : ""}
-  <div class="row"><button class="btn-primary" id="again">Refaire le test rapide</button><button class="btn-ghost" id="home">Retour</button></div>
-  <button class="btn-ghost small" id="reset">Recommencer l'autoévaluation (nouvelle colonne Avant)</button>`);
-if (fresh && ok === n) burst();
-app.querySelectorAll(".atles").forEach((b) => (b.onclick = () => screenLesson(b.dataset.id, () => atGrid(), true)));
-const rv = document.getElementById("rev");
-if (rv) rv.onclick = () => {
-const pri = weak.filter((r) => A.avant[r.cid] === 2).concat(weak.filter((r) => A.avant[r.cid] !== 2));
-session = { plan: pri.flatMap((r) => [r.id + "|" + r.lv, r.id + "|" + r.lv]), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true };
-nextQuestion();
-};
-document.getElementById("again").onclick = atTest;
-document.getElementById("home").onclick = () => { homeTab = "test"; screenHome(); };
-document.getElementById("reset").onclick = () => { state.autotest = null; save(); screenQcm(); };
-}
-
-
-const FREE_READY = ["utemps", "ucomp", "vitesse", "gquot", "litelab", "valnum", "reduire", "monomes", "parenth", "distrib", "idrem", "factor",
-"eq1", "eqfrac", "eqspec", "formule", "probeq", "eq2fact", "eq2", "eq2disc", "probeq2", "eq3", "bicarre", "eqirr", "sys2", "sysprob", "sysgraph", "sys3", "affine", "affzero", "sysineq",
-"prio", "fracadd", "fracmul", "fracconv", "puiss", "sci", "scicalc", "pyth", "pythfig", "pythrec", "vol", "volcone", "airepyr", "volcomp", "volmanq", "angles", "cercthales", "thales", "thalesrec", "simil", "repere", "tabval"];
-
-
-
-const HINTS = {
-prio: "D'abord les parenthèses, puis les puissances, puis × et :, enfin + et −.",
-rel: "Moins par moins donne plus. Et attention : −3² = −9, alors que (−3)² = 9.",
-fracadd: "Mets les fractions au même dénominateur avant d'additionner les numérateurs.",
-fracmul: "Multiplie les numérateurs entre eux et les dénominateurs entre eux. Diviser, c'est multiplier par l'inverse.",
-pct: "p % de N, c'est p/100 × N. Une hausse de p % multiplie par (1 + p/100).",
-puiss: "aᵐ · aⁿ = aᵐ⁺ⁿ et (aᵐ)ⁿ = aᵐⁿ. Une puissance négative est un inverse.",
-sci: "Notation scientifique : a · 10ⁿ avec 1 ≤ a < 10. Compte de combien de rangs la virgule se déplace.",
-rac: "Cherche le plus grand carré qui divise le nombre : √72 = √(36 · 2) = 6√2.",
-valnum: "Remplace la lettre par le nombre entre parenthèses, puis respecte les priorités.",
-reduire: "Regroupe les termes de même nature : les x², les x, les nombres.",
-distrib: "Chaque terme de la première parenthèse multiplie chaque terme de la seconde.",
-idrem: "(a + b)² = a² + 2ab + b² : n'oublie pas le double produit 2ab.",
-factor: "Cherche d'abord un facteur commun, puis une identité remarquable.",
-eq1: "Fais la même opération des deux côtés pour isoler x.",
-eq2: "Un produit est nul si l'un de ses facteurs est nul : résous chaque facteur = 0.",
-prop: "Calcule d'abord pour 1 (passage à l'unité), puis multiplie.",
-vitesse: "v = d / t. Attention aux unités : 1 h = 60 min, et 1 m/s = 3,6 km/h.",
-echelle: "Longueurs × k, aires × k², volumes × k³.",
-aires: "Triangle : b·h/2 ; trapèze : (B + b)·h/2 ; disque : π·r².",
-pyth: "Hypoténuse² = somme des carrés des deux autres côtés.",
-vol: "Prisme : base × hauteur ; pyramide et cône : base × hauteur / 3.",
-thales: "Écris les trois rapports égaux AD/AB = AE/AC = DE/BC, puis utilise les deux utiles.",
-affine: "f(x) = ax + b : a est la pente, b l'ordonnée à l'origine.",
-eq3: "Mets x en évidence, puis factorise ce qui reste.",
-eq2disc: "Δ = b² − 4ac ; si Δ > 0, x = (−b ± √Δ) / 2a ; si Δ < 0, aucune solution.",
-sys2: "Additionne ou soustrais les équations pour éliminer une inconnue, ou isole-la et remplace.",
-fimg: "Image : remplace x par le nombre. Préimage : résous f(x) = valeur.",
-f2: "Sommet : x = −b / 2a, puis calcule f en ce point. Zéros : f(x) = 0.",
-inter: "Les graphes se coupent là où f(x) = g(x) : mets tout d'un côté et résous.",
-angles: "L'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc.",
-euclide: "Hauteur : h² = p · q. Euclide : cathète² = projection · hypoténuse.",
-trigo: "SOH CAH TOA : sin = opposé/hypoténuse, cos = adjacent/hypoténuse, tan = opposé/adjacent.",
-cart: "Distance : √((xB − xA)² + (yB − yA)²). Milieu : moyenne des coordonnées. Pente : Δy / Δx.",
-recip: "(f ∘ g)(x) = f(g(x)) : calcule d'abord g. Réciproque : résous y = f(x) pour x.",
-sinlaw: "Sinus : a / sin α = b / sin β. Cosinus : c² = a² + b² − 2ab·cos γ.",
-expo: "Écris les deux membres comme puissances de la même base, puis égale les exposants.",
-log: "log_b(x) = y signifie b^y = x. Pour résoudre b^x = c : x = ln c / ln b.",
-absval: "|A| = b (b ≥ 0) donne A = b ou A = −b. Une valeur absolue n'est jamais négative.",
-ineq: "Comme une équation, mais on retourne le signe en multipliant ou divisant par un négatif.",
-trigcercle: "180° = π rad. Sur le cercle trigonométrique, le point a pour coordonnées (cos α ; sin α).",
-trigeq: "Sur [0° ; 360°[ : sin x = s donne x et 180° − x ; cos x = c donne x et 360° − x.",
-stats: "Moyenne : somme / effectif. Médiane : valeur du milieu de la série triée. Écart-type : √(moyenne des carrés des écarts).",
-};
-if (typeof HINTS_EXTRA !== "undefined") Object.assign(HINTS, HINTS_EXTRA);
-
-
-const STATE_V = 2;
-const Store = {
-key: "5m2m.v1",
-load() { try { return JSON.parse(localStorage.getItem(this.key)) || null; } catch (e) { return null; } },
-save(s) { try { localStorage.setItem(this.key, JSON.stringify(s)); } catch (e) {} },
-clear() { try { localStorage.removeItem(this.key); } catch (e) {} },
-};
-
-const day = (d = new Date()) => d.toISOString().slice(0, 10);
-const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return day(d); };
-const INTERVALS = [0, 1, 3, 7, 14, 30];
-
-const FR_DOMAINS = { NC: "Nombres et calculs", OGD: "Organisation et gestion de données, fonctions", GM: "Grandeurs et mesures", EG: "Espace et géométrie", AP: "Algorithmique et programmation" };
-function frDomain(id) {
-const n = NOTIONS.find((x) => x.id === id) || {}, L = n.label || "";
-if (/algorithm|programm/i.test(L)) return "AP";
-if (/diagramme|moyenne|médiane|statist|probab|proportion|pourcentage|fonction|graphique|tableau|échelle|vitesse|débit|grandeurs quotients/i.test(L)) return "OGD";
-return { no: "NC", fa: "NC", gm: "GM", es: "EG" }[n.theme] || "NC";
-}
-const TARGET = { drill: -300, app: -100, defi: 80, defi4: 80, rev: -150 };
-
-
-
-
-
-const ADAPT = { win: 16, min: 8, low: 0.55, aim: 0.7, high: 0.85, down: 20, up: 10, lo: -300, hi: 120, floor: -150 };
-
-
-const PREV_PEN = 2;
-const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "🏔 Défi", rev: "🧠 Révision", rem: "🧱 Une base à consolider" };
-
-const PREREQ = { eq1: ["rel", "valnum"], eq2: ["factor", "eq1"], eq2disc: ["eq2fact", "rel"], eq2fact: ["factor"], fracadd: ["fracsimp", "arith"], fracmul: ["fracsimp"],
-fracops: ["fracadd", "fracmul", "rel"], pyth: ["carres", "rac"], pythfig: ["pyth"], pythrec: ["pyth"], thales: ["prop"], affine: ["valnum", "rel"], factor: ["distrib"],
-idrem: ["distrib"], sys2: ["eq1"], trigo: ["prop"], pct: ["prop"], pctvar: ["pct"], ineq: ["eq1"], domaine: ["eq1"], f2: ["eq2"], probeq: ["eq1"], eqfrac: ["fracadd", "eq1"],
-reduire: ["rel"], distrib: ["rel"], sci: ["puiss"], scicalc: ["sci"], monomes: ["puiss"], racenc: ["rac"], valnum: ["prio", "rel"], rel: ["prio"], fracsimp: ["arith"],
-sysineq: ["ineq"], ineqfrac: ["ineq"], eqirr: ["eq2disc"], absval: ["eq1"], trinfact: ["eq2disc"], vol: ["aire2"], echelle: ["prop"],
-
-tauxvar: ["fimg"], nbderive: ["tauxvar"], derivref: ["puiss"], derivregles: ["derivref"], derivprodquot: ["derivregles"], derivcomp: ["derivregles", "compo"],
-tangente: ["nbderive", "droites"], variations: ["derivregles", "ineq2"], optimderiv: ["variations"],
-
-ineqpoly: ["polyfact", "ineqfrac"],
-
-vect3d: ["vecteurs"], colin: ["vect3d"], droite3d: ["vect3d"], plans: ["droite3d"], posrel: ["plans"], pscal3d: ["vect3d"], distances: ["pscal3d", "plans"], sphere: ["plans", "pscal3d"],
-
-limites: ["fracrat", "factor"], limitinf: ["limites"], asymptotes: ["limitinf", "fracrat"], continuite: ["limites", "morceaux"],
-derivseconde: ["derivregles"], etudefct: ["variations", "asymptotes"], combi: ["denombr"], probaxiomes: ["proba"], probarbre: ["probaxiomes"],
-
-primitives: ["derivregles"], integrale: ["primitives"], aireint: ["integrale"], volrev: ["integrale"], lnexp: ["log", "derivcomp"], croissance: ["expo", "log"],
-condbayes: ["proba"], varalea: ["proba"], binomiale: ["varalea"],
-
-derivth: ["continuite", "nbderive"], pvect: ["pscal3d"], syslin: ["matrices"], bases: ["matrices", "vect3d"], bayes: ["condbayes"],
-
-geoesp: ["pythfig", "trigo"], densite: ["integrale", "varalea"], approxnorm: ["binomiale", "normale"], graphefct: ["fimg"], ineqgraph: ["ineqpoly", "inter"],
-
-isom: ["symetries"], ensco: ["relrep", "fracconv"], numer: ["decread"], fctlec: ["repere", "proptab"], litconv: ["valnum", "distrib"],
-repere3d: ["pythfig", "vol"], cercle6: ["disque"], bissec6: ["angtri"], filtre6: ["diagr"], tabform5: ["valnum"], hauteurs5: ["aire1"],
-cplxalg: ["eq2disc"], cplxtrig: ["cplxalg", "trigexact"], cplxeq: ["cplxtrig", "eq2disc"], suitegeom: ["expo", "log"], serie: ["suitegeom", "limitinf"],
-intparties: ["integrale", "derivprodquot"], intsubst: ["integrale", "derivcomp"], etudelnexp: ["lnexp", "variations"], eqdiff: ["croissance", "primitives"],
-
-tradalg: ["tradexpr", "valnum"], contrex: ["divcrit", "premiers"], demoalg: ["tradalg", "distrib"], implication: ["contrex", "divcrit"], ratden: ["rac", "idrem"], racprop: ["rac"], fracper: ["fracops"],
-
-eqabs: ["eq1"], eqbic: ["eq2disc"], eqirrmp: ["eq2disc"], eqratmp: ["fracrat", "eq2disc"], puisrat: ["puiss", "rac"], logdef: ["puiss"], logprop: ["logdef"],
-eqexp: ["logdef"], eqlog: ["logprop"], croissexp: ["eqexp"], volmp: ["pyth"], similmp: ["volmp"],
-coordmp: ["pyth"], vectmp: ["coordmp"], scalmp: ["vectmp"], droiteparam: ["vectmp"], ineqmp: ["eq1", "eq2disc"], fctmp: ["fimg"], polymp: ["factor", "eq2disc"],
-sinusmp: ["trigfn"], explogfn: ["eqexp", "logdef"],
-
-projmp: ["scalmp"], pvectmp: ["scalmp"], posdroites: ["droiteparam"], fratmp: ["fracrat", "ineqmp"], matrices: ["sys2"], translin: ["matrices"], appllin: ["translin"], normale: ["varalea", "statdesc"], statdesc: ["varalea"], stats: ["diagr"], quartiles: ["diagr"] };
-
-const UPC = ["droitesinter",  "arith", "rel", "fracops", "puiss", "sci", "racprop", "tabval", "eq1", "eqfrac", "formule", "probeq", "affine", "ineq", "sysprob",
-"reduire", "monomes", "parenth", "distrib", "idrem", "factor", "eq2", "simil", "thales", "pyth", "pythfig", "pythrec", "geocomb", "angles", "angtri", "cercthales"];
-const UPC_MIN = { fracper: 3 };
-
-
-
-
-const HORS_MA1 = { asymptotes: [/oblique/i], etudefct: [/oblique/i] };
-
-
-
-const HORS_MP = { droitesrem: ["inscrit", "orthocentre"] };
-const HORS_CO = {
-
-
-9: {
-prio: ["rel", "puiss", "carre", "frac"],
-valnum: ["frac", /=\s*-/],
-fracadd: ["negatif", "parmoins", "rel3", (q) => !!(q.spec && q.spec.kind === "value" && q.spec.value < 0)],
-angtri: ["polygone", "nb-cotes", /polygone régulier/],
-litelab: ["perim", "magie", "age", "taxi"],
-fracconv: ["per2", "permixte"],
-fracper: [/seul le \d se répète|\{,\}(\d)(?!\1)(\d)\1\2/],
-quadri: [/axes? de symétrie/],
-
-pct: [(q) => /^succ-/.test(String(q.ctx || ""))],
-},
-
-
-10: {
-distrib: ["double", "double2", "degre3", "difference", /on retire un carré/],
-reduire: ["fractions-binomes"],
-eq1: ["identites", "carres-elimines", "lit-a", "lit-b", "lit-c", "lit-d", "lit-e"],
-affine: ["f-sup-g-droites"],
-pythfig: ["conehaut", "conegen"],
-echelle: [/\baires?\b|volume|cube|m³|dm³/],
-vitesse: [/aller de|aller-retour|, puis [^.]*km\/h/],
-},
-};
-
-
-
-
-
-
-const HORS_FR_TXT = [
-[/équation (?:cartésienne )?(?:du|d'un|de ce) cercle|cercle (?:circonscrit )?d'équation|\\left\(x\s*[-+][^)]*\\right\)\^\{?2\}?\s*\+\s*\\left\(y|\(x\s*[-+−][^()]*\)\^\{?2\}?\s*\+\s*\(y\s*[-+−]|\(x\s*[-+−][^()]*\)²\s*\+\s*\(y|x\^\{?2\}?\s*\+\s*y\^\{?2\}?|x²\s*\+\s*y²/, 11, "équation de cercle"],
-[/perpendiculaire[^.?!;]{0,160}(?:pente|coefficient directeur|y\s*=|équation)|(?:pente|coefficient directeur|y\s*=|équation)[^.?!;]{0,160}perpendiculaire|produit des pentes/, 11, "orthogonalité de droites (repère)"],
-[/produit scalaire|vecteur normal|orthogona/, 11, "produit scalaire, orthogonalité"],
-
-[/différence de (?:deux )?carrés|a\^\{?2\}?\s*-\s*b\^\{?2\}?|a²\s*[−-]\s*b²/, 9, "différence de deux carrés"],
-
-[/[Qq]uartile|\bQ_?\{?[13]\}?(?!\d)|[Mm]oustache/, 10, "quartiles"],
-[/(?:médiatrice|hauteur issue)[^.?!;]{0,120}(?:équation|y\s*=)|(?:équation|y\s*=)[^.?!;]{0,120}(?:médiatrice|hauteur issue)/, 11, "médiatrice, hauteur en repère"],
+(function(S){
+const{pk,nz,g2,r9,grp,nf,nt,eu,EUR,PC,par,FT,den,fT,sg,lin,linE,OPT,IV,show,keepT,mk,QN,QP,QSet,QS,GP,GSS,GSet,TP,TS,TSet,TR,FA,SETQ,P,uid,svg,tx,ln,vecGrid,treeFig,signTable,rayFig,fval,signSet,facT,facS,facZ,zero,complement,twoFac,INEQ1,PROBA2,PR,rdv,nett,et,fx,VL,PROBA2P}=S;
+
+
+const CROIS=[
+{pop:"élèves",lieu:"un lycée de Nantes",un:"un élève",A:"F",tA:"l'élève est une fille",rA:["Filles","Garçons"],B:"D",tB:"l'élève est demi-pensionnaire",cB:["Demi-pens.","Externes"]},
+{pop:"habitants",lieu:"une enquête menée à Lyon",un:"un habitant",A:"J",tA:"la personne a moins de 30 ans",rA:["− de 30 ans","30 ans et +"],B:"V",tB:"la personne se déplace à vélo",cB:["Vélo","Autre"]},
+{pop:"spectateurs",lieu:"un cinéma de Lille",un:"un spectateur",A:"T",tA:"le spectateur a vu le film en 3D",rA:["3D","2D"],B:"C",tB:"le spectateur a acheté du pop-corn",cB:["Pop-corn","Sans"]},
+{pop:"salariés",lieu:"une entreprise de Bordeaux",un:"un salarié",A:"C",tA:"le salarié est cadre",rA:["Cadres","Autres"],B:"W",tB:"le salarié télétravaille",cB:["Télétravail","Sur site"]},
+{pop:"clients",lieu:"une librairie de Strasbourg",un:"un client",A:"E",tA:"le client est étudiant",rA:["Étudiants","Autres"],B:"N",tB:"le client a acheté une BD",cB:["BD","Pas de BD"]},
 ];
-const qTextAll = (q) => [q.q, q.sol, ...(q.parts || []).map((x) => x.label), ...(q.guide || []).flatMap((g) => [g.ask, g.sol])].map((t) => String(t || "")).join(" ");
-
-function horsFRTexte(grade, t) { for (const [r, g, lab] of HORS_FR_TXT) if (grade < g && r.test(t)) return lab; return null; }
-
-
-
-
-const SCENES = [
-[/parc[^.?!]{0,90}diagonale|diagonale[^.?!]{0,90}parc|coin au coin opposé|coupe en diagonale/i, "parc-diagonale"],
-[/table ronde/i, "table-ronde"], [/pizza[^.?!]{0,60}(?:diamètre|ronde|rayon)|(?:diamètre|rayon)[^.?!]{0,60}pizza/i, "pizza"], [/tapis rond/i, "tapis-rond"],
-[/échelle[^.?!]{0,90}(?:mur|façade)|(?:mur|façade)[^.?!]{0,90}échelle/i, "echelle-mur"],
-[/carrel/i, "carrelage"], [/enclos/i, "enclos"], [/cerf-volant/i, "cerf-volant"],
-
-
-[/robinet/i, "robinet"], [/viennent (?:à|en) vélo/i, "velo-eleves"],
-];
-function sceneKey(q) { const t = q ? String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ") : ""; for (const [r, k] of SCENES) if (r.test(t)) return k; return null; }
-
-function sceneStale(state, k) { const c = state && state.ctxDay; return !!(k && c && c["s:" + k] && c["s:" + k] >= addDays(day(), -6)); }
-function sceneNote(state, k) { if (k && state) (state.ctxDay = state.ctxDay || {})["s:" + k] = day(); }
-function horsCO(state, id, q) {
-const p = state && state.profile;
-
-if (q && (q.co || q.mp) && p && !(p.system === "CH" && (p.track === "mp" ? (q.mp || []) : (q.co || [])).includes(p.grade))) return true;
-
-
-if (q && p && p.system === "FR") { const t = String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ") + " " + (q.guide || []).map((g) => g.ask || "").join(" "); if (/\bEUR\b|Suisse|suisse|CHF[\s\S]*(€|\beuros?\b)|(€|\beuros?\b)[\s\S]*CHF/.test(t)) return true; }
-
-
-
-if (q && q.fr && p && !(p.system === "FR" && q.fr.includes(p.grade))) return true;
-if (q && p && p.system === "FR" && p.grade && horsFRTexte(p.grade, qTextAll(q))) return true;
-if (q && p && p.system === "FR" && typeof HORS_FR !== "undefined" && HORS_FR[id]) {
-const t = String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ");
-if (HORS_FR[id].some(([r, g]) => p.grade < g && (typeof r === "string" ? q.ctx === r || (r.endsWith("*") && String(q.ctx || "").startsWith(r.slice(0, -1))) : r instanceof RegExp ? r.test(t) : r(q)))) return true;
-}
-if (q && p && p.system === "CH" && p.track === "mp" && HORS_MP[id] && HORS_MP[id].includes(q.ctx)) return true;
-if (!q || !p || p.system !== "CH" || p.track === "mp") return false;
-
-
-if (p.grade >= 14 && p.niv !== "R" && HORS_MA1[id]) { const t = String(q.ctx || "") + " " + String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" "); if (HORS_MA1[id].some((r) => r.test(t))) return true; }
-const L = HORS_CO[p.grade] && HORS_CO[p.grade][id];
-if (!L) return false;
-const txt = String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ");
-return L.some((r) => (typeof r === "string" ? q.ctx === r : r instanceof RegExp ? r.test(txt) : r(q)));
-}
-
-
-function racineCO(q) {
-const un = (sp) => { if (sp && sp.radical) delete sp.radical; };
-un(q.spec); (q.guide || []).forEach((g) => { un(g.spec); if (g.ask) g.ask = g.ask.replace(" : simplifie", ""); }); (q.parts || []).forEach((x) => un(x.spec));
-if (q.q) q.q = q.q.replace(/écris par exemple \\\(3\\sqrt\{5\}\\\)/g, "écris par exemple \\(\\sqrt{13}\\)");
-return q;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-const CALC_THEME = { no: false, gm: true, es: true, fa: true };
-const CALC_NON = [
-"ulong", "uaire", "uvol", "utemps", "ucomp",
-"trigcercle", "trigassoc", "trigrel",
-"valnum", "eq1", "eqfrac", "probeq", "eqverif", "eqspec", "structexpr", "fimg", "progcalc", "log", "logbase", "expo",
-];
-const CALC_OUI = [
-"diagr", "pct", "denombr", "stats", "statfreq", "quartiles", "statdesc", "combi", "probaxiomes", "probarbre", "condbayes",
-"varalea", "binomiale", "normale", "proba2", "tauxevol", "probcond", "probtot", "vaesp", "binom", "bayes",
+const crois=()=>{const c=pk(CROIS),k=pk([1,2,5]),a=R.int(6,30)*k,b=R.int(6,30)*k,cc=R.int(6,30)*k,d=R.int(6,30)*k;return{c,a,b,cc,d,N:a+b+cc+d};};
+const tab=(T,hide)=>{const{c,a,b,cc,d,N}=T,v={a,b,cc,d},cell=(k)=>(hide===k?"\\boldsymbol{?}":nf(v[k]));
+return M("\\small\\begin{array}{l|c|c|c} & \\text{"+c.cB[0]+"} & \\text{"+c.cB[1]+"} & \\text{Total} \\\\ \\hline \\text{"+c.rA[0]+"} & "+cell("a")+" & "+cell("b")+" & "+nf(a+b)+" \\\\ \\text{"+c.rA[1]+"} & "+cell("cc")+" & "+cell("d")+" & "+nf(cc+d)+" \\\\ \\hline \\text{Total} & "+nf(a+cc)+" & "+nf(b+d)+" & "+nf(N)+" \\end{array}");};
+const evts=(c)=>"On note "+M(c.A)+" l'évènement « "+c.tA+" » et "+M(c.B)+" l'évènement « "+c.tB+" ».";
+const pr=(v)=>[0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9].filter((x)=>x!==v);
+const DEPIST=[
+["Une maladie touche","des personnes d'une région. Un test de dépistage est positif chez","des malades et chez","des personnes saines (faux positifs). Le test d'une personne prise au hasard est positif. Quelle est la probabilité qu'elle soit réellement malade ?","malade","test positif"],
+["Dans un magasin de Marseille,","des clients ont un article non payé dans leur sac. Le portique sonne pour","de ces clients et, par erreur, pour","des clients honnêtes. Le portique sonne. Quelle est la probabilité que le client ait vraiment un article non payé ?","fraude","portique sonne"],
+["Parmi les courriels reçus par une mairie,","sont des courriels frauduleux. Le filtre bloque","des courriels frauduleux et, par erreur,","des courriels normaux. Un courriel est bloqué. Quelle est la probabilité qu'il soit frauduleux ?","frauduleux","bloqué"],
 ];
 
-const CALC_LIBRE = ["sci", "scicalc"];
-const CALC_SANS = /sans calculatrice|mentalement|de tête|calcul mental/i, CALC_AVEC = /à la calculatrice|avec (la|une|ta) calculatrice|valeur exacte avec ln/i;
-const CALC_POW = /forme d'une (seule )?puissance|comme une (seule )?puissance|puissance de 10/i;
-
-function calcNotion(id) {
-if (CALC_LIBRE.includes(id)) return null;
-if (CALC_NON.includes(id)) return false;
-if (CALC_OUI.includes(id)) return true;
-const n = typeof NOTIONS !== "undefined" && NOTIONS.find((x) => x.id === id);
-return n && n.theme in CALC_THEME ? CALC_THEME[n.theme] : true;
-}
-
-function calcPermis(id, txt, spec, own) {
-if (own === "oui" || own === "non") return own === "oui";
-if (CALC_SANS.test(txt)) return false;
-if (CALC_AVEC.test(txt) || (spec && spec.round)) return true;
-return calcNotion(id);
-}
-
-const polyLike = (n) => {
-if (!n) return true;
-if (n.t === "par" || n.t === "neg") return polyLike(n.a);
-if (n.t === "num" || n.t === "var") return true;
-if (["add", "sub", "mul"].includes(n.t)) return polyLike(n.a) && polyLike(n.b);
-if (n.t === "div") return polyLike(n.a) && Expr.vars(n.b).size === 0 && !/const|fn/.test(JSON.stringify(n.b));
-if (n.t === "pow") { const e = Expr.unpar(n.b); return polyLike(n.a) && e.t === "num" && Number.isInteger(e.v) && e.v >= 0; }
-return false;
+const revele=(p,q,r,v)=>[p,1-p,q,1-q,r,1-r].some((x)=>Math.abs(x-v)<1e-9);
+const PCOND={
+1:[
+()=>{const T=crois(),{c,a,b,N}=T,v=(a+b)/ N;
+return QN("Dans "+c.lieu+", on a interrogé "+M(nf(N))+" "+c.pop+". "+tab(T)+" Quelle est la fréquence des « "+c.rA[0]+" » parmi l'ensemble des "+c.pop+" ?"+FA,v,"Fréquence marginale : effectif de la ligne sur l'effectif total, "+M("\\frac{"+nf(a+b)+"}{"+nf(N)+"} = "+fT(v))+".",
+{ctx:"marginale",guide:[GS("Effectif total de la ligne « "+c.rA[0]+" » ?",a+b,M(nf(a)+" + "+nf(b)+" = "+nf(a+b))+"."),GS("Fréquence : "+M("\\frac{"+nf(a+b)+"}{"+nf(N)+"}")+" = ?",v,M(fT(v))+".")],
+traps:[TR(a/ N,"Ça, c'est la fréquence d'une seule case ; on veut toute la ligne « "+c.rA[0]+" »."),TR((a+b)/(a+T.cc),"On divise par l'effectif total "+nt(N)+".")]});},
+()=>{const T=crois(),{c,a,b,cc,N}=T,v=a/(a+b);
+return QN("Dans "+c.lieu+", on a interrogé "+M(nf(N))+" "+c.pop+". "+tab(T)+" Parmi les « "+c.rA[0]+" », quelle est la fréquence des « "+c.cB[0]+" » ?"+FA,v,"Fréquence conditionnelle : on se place dans la ligne « "+c.rA[0]+" » ("+nt(a+b)+" "+c.pop+"), "+M("\\frac{"+nf(a)+"}{"+nf(a+b)+"} = "+fT(v))+".",
+{ctx:"conditionnelle",guide:[GS("Combien de « "+c.rA[0]+" » en tout ?",a+b,M(nf(a+b))+" : c'est le nouveau total."),GS("Fréquence "+M("\\frac{"+nf(a)+"}{"+nf(a+b)+"}")+" = ?",v,M(fT(v))+".")],
+traps:[TR(a/ N,"« Parmi les "+c.rA[0]+" » : on divise par "+nt(a+b)+", pas par l'effectif total."),TR(a/(a+cc),"Ça, c'est la fréquence des « "+c.rA[0]+" » parmi les « "+c.cB[0]+" » : l'ordre compte.")]});},
+()=>{const T=crois(),{c,a,b,cc,d}=T,k=pk(["a","b","cc","d"]),v=T[k],row=k==="a"||k==="b"?a+b:cc+d,oth={a:b,b:a,cc:d,d:cc}[k];
+return QN("Dans "+c.lieu+", on a interrogé "+T.N+" "+c.pop+". Complète la case manquante du tableau croisé. "+tab(T,k),v,"Sur sa ligne, le total vaut "+M(nf(row))+" : "+M(nf(row)+" - "+nf(oth)+" = "+nf(v))+".",
+{ctx:"case-manquante",guide:[GS("Total de la ligne de la case manquante ?",row,M(nf(row))+"."),GS("Case manquante : "+M(nf(row)+" - "+nf(oth))+" = ?",v,M(nf(v))+".")],
+traps:[TR(row+oth,"La case et sa voisine font le total de la ligne : on soustrait."),TR(T.N-row-oth,"Utilise le total de la ligne (ou de la colonne) de la case.")]});},
+],
+2:[
+()=>{const T=crois(),{c,a,b,cc,N}=T,v=a/(a+b);
+return QN("Dans "+c.lieu+", on choisit au hasard "+c.un+". "+tab(T)+" "+evts(c)+" Calcule "+M("P_{"+c.A+"}("+c.B+")")+"."+FA,v,M("P_{"+c.A+"}("+c.B+")")+" : probabilité de "+M(c.B)+" sachant "+M(c.A)+". On se place dans la ligne « "+c.rA[0]+" » : "+M("\\frac{"+nf(a)+"}{"+nf(a+b)+"} = "+fT(v))+".",
+{ctx:"pab-tableau",guide:[GS("On sait que "+M(c.A)+" est réalisé : combien de "+c.pop+" restent possibles ?",a+b,M(nf(a+b))+" (ligne « "+c.rA[0]+" »)."),GS(M("P_{"+c.A+"}("+c.B+")")+" = ?",v,M("\\frac{"+nf(a)+"}{"+nf(a+b)+"} = "+fT(v))+".")],
+traps:[TR(a/(a+cc),"Ça, c'est "+M("P_{"+c.B+"}("+c.A+")")+", sachant "+c.A+" : on divise par l'effectif de "+c.A+"."),TR(a/ N,"Ça, c'est P("+c.A+" ∩ "+c.B+") : « sachant "+c.A+" » réduit l'univers à "+c.A+".")]});},
+()=>{const c=pk(CROIS),p=pk(pr()),q=pk(pr()),r=pk(pr(q)),v=r9(p*q);if(revele(p,q,r,v))return null;
+return QN("On choisit au hasard "+c.un+" ("+c.lieu+"). "+evts(c)+" L'arbre pondéré décrit la situation. Calcule "+M("P("+c.A+" \\cap "+c.B+")")+".",v,"Produit des probabilités le long du chemin "+M(c.A)+" puis "+M(c.B)+" : "+M(nf(p)+" \\times "+nf(q)+" = "+nf(v))+".",
+{ctx:"arbre-inter",fig:treeFig([c.A,c.B],[p,q,r]),guide:[GS("Probabilité de la première branche, "+M("P("+c.A+")")+" ?",p,M(nf(p))+"."),GS("Puis "+M("P_{"+c.A+"}("+c.B+")")+" ?",q,M(nf(q))+" (branche de "+c.A+" vers "+c.B+")."),GS("On multiplie : "+M("P("+c.A+" \\cap "+c.B+")")+" = ?",v,M(nf(v))+".")],
+traps:[TR(r9(p+q),"Le long d'un chemin, on multiplie les probabilités (on n'additionne pas)."),TR(q,"Ça, c'est "+M("P_{"+c.A+"}("+c.B+")")+" ; il faut encore multiplier par "+M("P("+c.A+")")+".")]});},
+()=>{const c=pk(CROIS),p=pk(pr()),q=pk(pr()),r=pk(pr(q)),v=r9(p*q+(1-p)*r);if(revele(p,q,r,v))return null;
+return QN("On choisit au hasard "+c.un+" ("+c.lieu+"). "+evts(c)+" L'arbre pondéré décrit la situation. Calcule "+M("P("+c.B+")")+".",v,"Deux chemins mènent à "+M(c.B)+" (formule des probabilités totales) : "+M(nf(p)+" \\times "+nf(q)+" + "+nf(r9(1-p))+" \\times "+nf(r)+" = "+nf(v))+".",
+{ctx:"arbre-totale",fig:treeFig([c.A,c.B],[p,q,r]),guide:[GS("Chemin "+M(c.A)+" puis "+M(c.B)+" : probabilité ?",r9(p*q),M(nf(p)+" \\times "+nf(q)+" = "+nf(r9(p*q)))+"."),GS("Chemin "+M("\\bar{"+c.A+"}")+" puis "+M(c.B)+" : probabilité ?",r9((1-p)*r),M(nf(r9(1-p))+" \\times "+nf(r)+" = "+nf(r9((1-p)*r)))+"."),GS(M("P("+c.B+")")+" = ?",v,"On additionne les deux chemins : "+M(nf(v))+".")],
+traps:[TR(r9(p*q),"Il y a un second chemin qui mène à "+c.B+" : en passant par "+c.A+"̅."),TR(r9(q+r),"On multiplie le long de chaque chemin avant d'additionner."),TR(r9(q*r),"On additionne les probabilités des deux chemins.")]});},
+],
+3:[
+()=>{const D=pk(DEPIST),p=pk([0.01,0.02,0.05,0.1]),s=pk([0.9,0.95,0.99]),f=pk([0.02,0.05,0.1]),num=r9(p*s),tot=r9(p*s+(1-p)*f),v=num/ tot;if(revele(p,s,f,v))return null;
+return QN(D[0]+" "+PC(p*100)+" "+D[1]+" "+PC(s*100)+" "+D[2]+" "+PC(f*100)+" "+D[3]+" (arrondie au centième)",v,"On note M : « "+D[4]+" » et T : « "+D[5]+" ». "+M("P(M \\cap T) = "+nf(p)+" \\times "+nf(s)+" = "+nf(num))+" ; "+M("P(T) = "+nf(num)+" + "+nf(r9(1-p))+" \\times "+nf(f)+" = "+nf(tot))+" ; "+M("P_T(M) = \\frac{"+nf(num)+"}{"+nf(tot)+"} \\approx "+nf(+v.toFixed(2)))+".",
+{ctx:"faux-positifs",round:0.01,fig:treeFig(["M","T"],[p,s,f]),guide:[GS(M("P(M \\cap T)")+" = ?",num,M(nf(p)+" \\times "+nf(s)+" = "+nf(num))+"."),GS(M("P(T)")+" (deux chemins) = ?",tot,M(nf(num)+" + "+nf(r9(1-p))+" \\times "+nf(f)+" = "+nf(tot))+"."),GS(M("P_T(M) = \\frac{P(M \\cap T)}{P(T)}")+" ≈ ? (au centième)",v,M("\\approx "+nf(+v.toFixed(2)))+".",0.01)],
+traps:[TR(s,"Ça, c'est "+M("P_M(T)")+" (le test chez les malades). On demande l'inverse, "+M("P_T(M)")+" : malade sachant le test positif."),TR(num,"Ça, c'est P(M ∩ T) ; il faut diviser par P(T)."),TR(1-f,"Les faux positifs comptent, mais il faut passer par P(T).")]});},
+()=>{const T=crois(),{c,a,b,cc}=T,v=a/(a+cc);
+return QN("Dans "+c.lieu+", on choisit au hasard "+c.un+". "+tab(T)+" "+evts(c)+" Calcule "+M("P_{"+c.B+"}("+c.A+")")+"."+FA,v,"Sachant "+M(c.B)+" : on se place dans la colonne « "+c.cB[0]+" » ("+nt(a+cc)+"), "+M("P_{"+c.B+"}("+c.A+") = \\frac{"+nf(a)+"}{"+nf(a+cc)+"} = "+fT(v))+".",
+{ctx:"pba-tableau",guide:[GS("« Sachant "+c.B+" » : quel est l'effectif de "+M(c.B)+" (colonne « "+c.cB[0]+" ») ?",a+cc,M(nf(a+cc))+"."),GS(M("P_{"+c.B+"}("+c.A+")")+" = ?",v,M(fT(v))+".")],
+traps:[TR(a/(a+b),"Ça, c'est "+M("P_{"+c.A+"}("+c.B+")")+". Ici, on sait que "+c.B+" est réalisé : on divise par l'effectif de "+c.B+"."),TR(a/ T.N,"Ça, c'est P("+c.A+" ∩ "+c.B+").")]});},
+()=>{const c=pk(CROIS),pa=pk([0.2,0.25,0.4,0.5,0.6,0.75,0.8]),q=pk([0.15,0.2,0.3,0.35,0.45,0.6,0.7]),inter=r9(pa*q),swap=R.rand()<0.5;
+const X=swap?c.B:c.A,Y=swap?c.A:c.B;
+return QN("On choisit au hasard "+c.un+" ("+c.lieu+"). "+evts(c)+" On sait que "+M("P("+X+") = "+nf(pa))+" et "+M("P("+c.A+" \\cap "+c.B+") = "+nf(inter))+". Calcule "+M("P_{"+X+"}("+Y+")")+".",q,M("P_{"+X+"}("+Y+") = \\frac{P("+c.A+" \\cap "+c.B+")}{P("+X+")} = \\frac{"+nf(inter)+"}{"+nf(pa)+"} = "+nf(q))+".",
+{ctx:"definition",guide:[GS("Formule : "+M("P_{"+X+"}("+Y+") = \\frac{P("+c.A+" \\cap "+c.B+")}{P("+X+")}")+". Calcule "+M("\\frac{"+nf(inter)+"}{"+nf(pa)+"}")+".",q,M(nf(q))+".")],
+traps:[TR(r9(inter*pa),"On divise par "+M("P("+X+")")+", car "+M("P("+c.A+" \\cap "+c.B+") = P("+X+") \\times P_{"+X+"}("+Y+")")+"."),TR(r9(inter/(1-pa)),"On divise par P("+X+"), pas par P("+X+"̅).")]});},
+],
 };
-const exprForm = (sp, txt) => {
-if (!sp || sp.kind !== "expr" || sp.form || typeof Expr === "undefined") return;
-const f = /factoris/i.test(txt), d = /développ|réduis|réduire|réduite|simplifi|supprime les parenthèses|^\s*calcule/i.test(txt);
-if (f === d) return;
-let t; try { t = Expr.parse(sp.expr); } catch (e) { return; }
-if (f && Expr.isProduct(t)) sp.form = "product";
-else if (d && polyLike(t)) sp.form = "reduced";
-};
 
-
-const DRILL_OK = {};
-
-const NO_DRILL = ["probeq", "probeq2", "sysprob", "probrat", "decprob"];
-const FORMATS = {
-defi: { label: "🏔 Défi du jour", slots: ["defi4"], text: "Un seul problème, prends ton temps." },
-
-auto: { label: "⚡ Série d'automatismes", slots: ["drill", "drill", "drill", "drill", "drill", "drill"], text: "6 calculs rapides, enchaînés." },
-app: { label: "🧩 Applications", slots: ["app", "app", "app"], text: "Trois questions de fond." },
-mixte: { label: "⚖️ Mixte", slots: ["drill", "app", "defi"], text: "Automatisme, application, défi." },
-revision: { label: "🧠 Révision", slots: ["rev", "rev", "rev", "rev"], text: "Tes notions à revoir aujourd'hui." },
-};
-const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1 };
-
-
-
-const harmos = (system, grade) => (system === "FR" ? grade + 2 : grade);
-
-function itemRating(profile, id, d) {
-const n = NOTIONS.find((x) => x.id === id);
-
-
-const pl = placeOf(n, profile) || n.CH || n.MP || n.FR, base = profile.system === "CH" && n.CH ? Math.min(n.CH[0], pl[0]) : pl[0];
-const g = base + Math.max(0, pl[0] - base) / 2;
-return 700 + (harmos(profile.system, g) - 8) * 150 + 40 + (d - 1) * 130;
-}
-
-const ELO_REF = [[8, 850], [9, 1000], [10, 1150], [11, 1300], [12, 1450], [13, 1600], [14, 1750], [15, 1900]];
-function eloLabel(profile, r) {
-const sys = SYSTEMS[profile.system] || (typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN[profile.system]) || { grades: [] };
-const name = (h) => { const g = sys.grades.find(([gg]) => harmos(profile.system, gg) === h); return g ? g[1] : h === 12 ? (profile.system === "FR" ? "2nde" : "1re du Collège") : h === 13 ? (profile.system === "FR" ? "1re" : "2e du Collège") : h === 14 || h === 15 ? (h - 11) + "e du Collège" : h + "e"; };
-let lvl = ELO_REF[0];
-for (const ref of ELO_REF) if (r >= ref[1] - 75) lvl = ref;
-const h = lvl[0], gap = r - lvl[1];
-const adj = gap >= 60 ? "solide" : gap <= -40 ? "en route vers la fin" : "typique de fin";
-return r < ELO_REF[0][1] - 75 ? "En route vers la fin de " + name(8) : "Niveau " + adj + (adj === "solide" ? " de " : " de ") + name(h);
-}
-
-
-
-
-function splitSol(html) {
-const t = String(html || ""), cut = (re) => {
-const parts = []; let depth = 0, tag = false, last = 0;
-for (let i = 0; i < t.length; i++) {
-const c = t[i];
-if (t.startsWith("\\(", i)) depth++; else if (t.startsWith("\\)", i)) depth = Math.max(0, depth - 1);
-else if (c === "<") tag = true; else if (c === ">") tag = false;
-if (depth || tag) continue;
-const m = re.exec(t.slice(i, i + 8));
-if (m && m.index === 0) { const end = i + m[1].length; parts.push(t.slice(last, end).trim()); last = end; i = end - 1; }
-}
-parts.push(t.slice(last).trim());
-return parts.filter((p) => p.replace(/<[^>]+>/g, "").trim().length > 1);
-};
-let p = cut(/^([.;] )(?=[A-ZÀ-Ý(\\<]|[a-zà-ÿ])/);
-if (p.length < 2) p = cut(/^(,)(?= (donc|soit|puis|d'où) )/);
-if (p.length >= 2 && p.length <= 6) return p;
-
-let best = null;
-for (const m of t.matchAll(/\\\(([\s\S]*?)\\\)/g)) {
-const cuts = []; let dep = 0;
-for (let i = 0; i < m[1].length; i++) {
-const c = m[1][i]; if (c === "{") dep++; else if (c === "}") dep--;
-if (dep) continue;
-if (c === "=" && m[1][i - 1] !== "\\" && m[1][i + 1] !== "=") cuts.push(i);
-else if (m[1].startsWith("\\iff", i)) cuts.push(i);
-}
-if (cuts.length >= 2 && (!best || cuts.length > best.cuts.length)) best = { m, cuts };
-}
-if (!best) return null;
-const { m, cuts } = best, before = t.slice(0, m.index), after = t.slice(m.index + m[0].length);
-const steps = cuts.slice(1).map((c) => before + "\\(" + m[1].slice(0, c).trim() + "\\)");
-steps.push(t);
-return steps.length <= 6 ? steps : [...steps.slice(0, 4), t];
-}
-
-
-
-
-
-function trivialQ(q, k) {
-const raw = String(q.q || "").replace(/<[^>]+>/g, " ");
-if (/(^|[^\d.,{}])[+-]\s*0(?![\d.,{])/.test(raw)) return "terme nul";
-if (/\\cdot\s*1(?![\d.,{])|×\s*1(?![\d.,{])|\^\s*\{?\s*1\s*\}?(?![\d.,{])/.test(raw)) return "facteur ou exposant 1";
-const sp = q.spec || {};
-if (sp.kind !== "value" || typeof sp.value !== "number") return "";
-const nums = (raw.replace(/\{,\}/g, ".").replace(/[\^_]\s*(\{[^}]*\}|-?\d)/g, " ").replace(/\\[a-zA-Z]+/g, " ").match(/-?\d+(?:[.,]\d+)?/g) || []).map((t) => +t.replace(",", "."));
-if (!q.shownOk && nums.includes(sp.value) && new Set(nums).size < nums.length) return "réponse dans l'énoncé, données égales";
-
-if (k < 2 && !q.choix && (sp.value === 0 || Math.abs(sp.value) === 1)) return "réponse 0 ou ±1";
-return "";
-}
-
-
-
-function answerShown(q) {
-const sp = q.spec || {}, raw = String(q.q || "").replace(/<[^>]+>/g, " ");
-
-if (q.shownOk || q.choix || sp.kind !== "value" || !Number.isInteger(sp.value) || Math.abs(sp.value) < 2 || /ces nombres|parmi|lequel|laquelle/i.test(raw)) return false;
-const nums = (raw.replace(/\{,\}/g, ".").replace(/\\[a-zA-Z]+/g, " ").match(/-?\d+(?:[.,]\d+)?/g) || []).map((t) => +t.replace(",", "."));
-return nums.includes(sp.value) || nums.includes(-sp.value);
-}
-
-
-const qForm = (q) => String(q.q || "").replace(/\d+(?:[.,]\d+|\{,\}\d+)?/g, "#").replace(/\s+/g, " ");
-
-const Engine = {
-newState(profile) {
-const h = harmos(profile.system, profile.grade);
-const start = 700 + (h - 8) * 150 + 100;
-return { v: STATE_V, profile, notions: {}, streak: { count: 0, last: null }, history: [], created: day(), elo: { r: Math.round(start), n: 0, log: [] } };
-},
-
-
-
-catalog(profile) {
-
-
-const ma1 = profile.system === "CH" && profile.track !== "mp" && profile.grade >= 14 && profile.niv !== "R";
-
-return NOTIONS.filter((n) => { const pl = placeOf(n, profile); return pl && pl[0] <= profile.grade && !(ma1 && n.niv === "R") && !n.prim; }).map((n) => {
-const [g] = placeOf(n, profile);
-
-
-
-const yr = "M" + (profile.grade - 11), sesa = profile.system === "CH" && profile.track !== "mp" && profile.grade >= 12 && typeof ORDRE_THEME !== "undefined" &&
-[(ORDRE_THEME.MATU || {})[n.id], (ORDRE_THEME.MATU_ALT || {})[n.id], (ORDRE_THEME.MATU_REP || {})[n.id]].some((k) => (k || "").startsWith(yr));
-
-
-const coYear = this.coChap(profile, n.id, true);
-
-
-const again = sesa || coYear || (profile.track !== "mp" && ((profile.system === "FR" ? n.againFR : n.again) || []).includes(profile.grade));
-const label = profile.system === "FR" && n.labelFR && profile.grade < n.labelFR[0] ? n.labelFR[1] : n.label;
-return { ...n, label, theme: this.themeKey(profile, n.id), defaultStatus: g < profile.grade ? "vu" : "avenir", current: g === profile.grade || again, again };
-});
-},
-
-refOf(profile) { return profile.system === "FR" ? "FR" : profile.track === "mp" ? "MP" : profile.grade >= 12 ? "MATU" : "CO"; },
-
-
-
-coChap(profile, id, onlyThisYear = false) {
-if (profile.system !== "CH" || profile.grade > 11 || typeof ORDRE_THEME === "undefined") return null;
-const by = (ORDRE_THEME.CO_BY || {})[id];
-if (!by) return null;
-if (by[profile.grade]) return by[profile.grade];
-if (onlyThisYear) return null;
-const ys = Object.keys(by).map(Number).sort((a, b) => a - b), y = ys.filter((v) => v <= profile.grade).pop() ?? ys[0];
-return by[y];
-},
-themeKey(profile, id) {
-const co = this.coChap(profile, id);
-if (co) return "CO." + co;
-const ref = this.refOf(profile), alt = ref === "MATU" && typeof ORDRE_THEME !== "undefined" && ([(ORDRE_THEME.MATU_REP || {})[id], (ORDRE_THEME.MATU_ALT || {})[id]].find((k) => (k || "").startsWith("M" + (profile.grade - 11))) || (ORDRE_THEME.MATU_ALT || {})[id]);
-
-const k = alt && alt.startsWith("M" + (profile.grade - 11)) ? alt : ref !== "CO" && typeof ORDRE_THEME !== "undefined" && (ORDRE_THEME[ref] || {})[id];
-
-
-
-
-if (ref === "FR" && (!k || profile.grade <= 9)) return "FRD." + frDomain(id);
-if (k) return ref + "." + k;
-const by = typeof ORDRE_THEME !== "undefined" && (ORDRE_THEME.CO_BY || {})[id];
-if (ref !== "CO" && by) { const ys = Object.keys(by).map(Number).sort((a, b) => a - b); return "CO." + by[ys[ys.length - 1]]; }
-return NOTIONS.find((n) => n.id === id).theme;
-},
-
-themeLabel(key, profile) {
-const [ref, k] = key.split(".");
-if (!k) return THEMES[key];
-if (ref === "FRD") return (profile && profile.grade >= 10 ? "Collège · " : "") + FR_DOMAINS[k];
-
-const fy = ref === "FR" && k !== "2AU" && { 2: [10, "2nde"], 1: [11, "1re"], T: [12, "Tle"] }[k[0]];
-if (fy && profile && fy[0] !== profile.grade) return fy[1] + " · " + THEME_LABEL.FR[k];
-const y = ref === "CO" && k.split("C")[0], coElsewhere = profile && this.refOf(profile) !== "CO";
-return (y && profile && +y !== profile.grade ? (coElsewhere ? "CO " : "") + y + "e · " : "") + THEME_LABEL[ref][k];
-},
-
-
-themeOrder(list, profile) {
-const keys = [...new Set(list.map((c) => c.theme))], pos = (k) => {
-const [ref, t] = k.split(".");
-if (!t) return 1000 + Object.keys(THEMES).indexOf(k);
-if (ref === "FRD") return (profile && profile.grade >= 10 ? 600 : 0) + Object.keys(FR_DOMAINS).indexOf(t);
-return Object.keys(THEME_LABEL[ref]).indexOf(t) + (ref === "CO" && profile && +t.split("C")[0] !== profile.grade ? 500 : 0);
-};
-return keys.sort((a, b) => pos(a) - pos(b));
-},
-
-rank(profile, id) {
-
-if (profile.system === "FR" && profile.grade <= 9 && ORDRE.FR_COL && ORDRE.FR_COL[id] !== undefined) return ORDRE.FR_COL[id];
-const ref = this.refOf(profile);
-const r = (ORDRE[ref] || {})[id] ?? ORDRE.CO[id];
-return r ?? 1000 + NOTIONS.findIndex((n) => n.id === id);
-},
-newNotion(status) {
-return { status, m: status === "vu" ? 0.55 : status === "encours" ? 0.4 : 0, box: status === "vu" ? 1 : 0, due: day(), seen: 0, ok: 0 };
-},
-autoInit(state) {
-this.initNotions(state, Object.fromEntries(this.catalog(state.profile).map((c) => [c.id, c.defaultStatus])));
-this.unlock(state);
-},
-
-
-
-unlock(state, date = new Date()) {
-const today = day(date), p = state.profile;
-const cur = Object.keys(state.notions).filter((id) => { const pl = placeOf(NOTIONS.find((n) => n.id === id), p); return pl && pl[0] === p.grade; })
-.sort((a, b) => this.rank(p, a) - this.rank(p, b));
-for (const id of cur) { const s = state.notions[id]; if (s.status === "nonvu" && (!s.retry || s.retry <= today)) s.status = "avenir"; }
-const open = () => cur.filter((id) => ["encours", "vu"].includes(state.notions[id].status));
-const active = () => open().filter((id) => { const s = state.notions[id]; return !(s.ok >= 2 && s.m >= 0.6); }).length;
-const minOpen = Math.ceil((cur.length * schoolMonth(date)) / 10);
-let changed = false;
-while (active() < 3 || open().length < minOpen) {
-const next = cur.find((id) => state.notions[id].status === "avenir");
-if (!next) break;
-Object.assign(state.notions[next], { status: "encours", m: Math.max(0.4, state.notions[next].m), due: today });
-changed = true;
-}
-return changed;
-},
-
-notYet(state, id) {
-const s = state.notions[id];
-if (!s) return;
-s.status = "nonvu"; s.retry = addDays(day(), 21); s.due = s.retry;
-this.unlock(state);
-},
-
-
-
-
-
-
-snap(state, today = day()) {
-if (!state || !state.notions) return;
-const S = Array.isArray(state.snaps) ? state.snaps : [];
-if (S.length && S[S.length - 1] && S[S.length - 1].d === today) return;
-const c = {};
-for (const [cid, rec] of Object.entries(state.comps || {})) { const n = compNote(rec); if (n !== null) c[cid] = Math.round(n * 2); }
-const k = Object.keys(state.notions).filter((id) => { const s = state.notions[id]; return s && s.seen > 0 && s.m >= 0.7; });
-const lim = addDays(today, -6);
-state.snaps = [...S.filter((x) => x && x.d >= lim && x.d < today), { d: today, c, k }];
-},
-
-
-snapPlaced(state, today = day()) {
-if (!state || !state.notions) return;
-this.snap(state, today);
-const x = state.snaps[state.snaps.length - 1];
-if (x && x.d === today) x.k = Object.keys(state.notions).filter((id) => { const s = state.notions[id]; return s && s.seen > 0 && s.m >= 0.7; });
-},
-
-
-
-
-week(state, today = day()) {
-const lim = addDays(today, -6), S = (Array.isArray(state.snaps) ? state.snaps : []).filter((x) => x && x.d >= lim && x.d <= today);
-const ref = S[0] || null, H = (state.history || []).filter((x) => x && x.date >= lim && x.date <= today && x.n > 0);
-const out = { ups: [], first: [], cons: [], fixed: 0, days: H.length, n: H.reduce((a, x) => a + (x.n || 0), 0), since: null };
-out.fixed = (Array.isArray(state.carnetOut) ? state.carnetOut : []).filter((d) => d >= lim && d <= today).length;
-if (!ref) return out;
-
-if (H.some((x) => x.date < ref.d)) out.since = ref.d;
-const lab = (cid) => { const [id, i] = cid.split(":"), L = COMPS[id]; return (L && L[+i]) || (NOTIONS.find((x) => x.id === id) || {}).label || id; };
-for (const [cid, rec] of Object.entries(state.comps || {})) {
-const a = compNote(rec);
-if (a === null) continue;
-const b = ref.c && ref.c[cid] != null ? ref.c[cid] / 2 : null;
-if (b === null) out.first.push({ cid, label: lab(cid), a });
-else if (a > b) out.ups.push({ cid, label: lab(cid), b, a });
-}
-out.ups.sort((x, y) => y.a - y.b - (x.a - x.b) || y.a - x.a);
-const had = new Set(ref.k || []);
-out.cons = Object.keys(state.notions || {}).filter((id) => { const s = state.notions[id]; return s && s.status !== "prim"  && s.seen > 0 && s.m >= 0.7 && !had.has(id); });
-return out;
-},
-
-recordComp(state, id, d, score) {
-this.snap(state);
-state.comps = state.comps || {};
-const cid = compOf(id, d), rec = (state.comps[cid] = state.comps[cid] || { r: [], n: 0 }), before = compNote(rec);
-rec.r.push(score); rec.r = rec.r.slice(-8); rec.n++; rec.last = day();
-if (d >= 2 || +cid.split(":")[1] > 0) rec.hi = true;
-if (typeof Badges !== "undefined") Badges.onComp(state, cid, before, compNote(rec));
-},
-
-
-
-
-
-upgrade(state) {
-let ch = false;
-const set = (o, k, v) => { o[k] = v; ch = true; }, num = (x) => typeof x === "number" && isFinite(x);
-const p = state.profile;
-if (!num(p.grade)) set(p, "grade", +p.grade || 9);
-if (p.system === "CH" && p.track !== "mp" && p.track !== "college") set(p, "track", "college");
-if (!num(p.minutes)) set(p, "minutes", 5);
-if (!state.notions || typeof state.notions !== "object" || Array.isArray(state.notions)) set(state, "notions", {});
-const ST = ["vu", "encours", "avenir", "nonvu"];
-for (const [id, n] of Object.entries(state.notions)) {
-if (!n || typeof n !== "object") { state.notions[id] = this.newNotion("avenir"); ch = true; continue; }
-if (!ST.includes(n.status)) set(n, "status", "vu");
-for (const k of ["m", "box", "seen", "ok"]) if (!num(n[k])) set(n, k, k === "m" ? (n.status === "vu" ? 0.55 : 0) : 0);
-if (typeof n.due !== "string") set(n, "due", day());
-}
-if (!state.streak || typeof state.streak !== "object") set(state, "streak", { count: 0, last: null });
-else if (!num(state.streak.count)) set(state.streak, "count", 0);
-if (!Array.isArray(state.history)) set(state, "history", []);
-else if (state.history.some((x) => !x || typeof x.date !== "string" || !num(x.n))) set(state, "history", state.history.filter((x) => x && typeof x.date === "string" && num(x.n)));
-if (!state.elo || !num(state.elo.r)) set(state, "elo", { ...(state.elo || {}), r: this.newState(p).elo.r });
-if (!num(state.elo.n)) set(state.elo, "n", 0);
-if (!Array.isArray(state.elo.log)) set(state.elo, "log", []);
-if (typeof state.created !== "string") set(state, "created", (state.history[0] && state.history[0].date) || day());
-if (state.carnet !== undefined && !Array.isArray(state.carnet)) set(state, "carnet", []);
-if (Array.isArray(state.carnet) && state.carnet.some((x) => !x || !x.id || !x.d)) set(state, "carnet", state.carnet.filter((x) => x && x.id && x.d));
-if (state.comps && typeof state.comps === "object") for (const [cid, r] of Object.entries(state.comps)) if (!r || !Array.isArray(r.r)) { delete state.comps[cid]; ch = true; }
-if (state.v !== STATE_V) set(state, "v", STATE_V);
-return ch;
-},
-
-
-migrate(state) {
-let changed = false;
-for (const c of this.catalog(state.profile)) if (!state.notions[c.id]) { state.notions[c.id] = this.newNotion(c.defaultStatus); changed = true; }
-
-for (const s of Object.values(state.notions)) if (s.status === "nonvu" && !s.retry) { s.status = "avenir"; changed = true; }
-
-
-for (const s of Object.values(state.notions)) if (s.placed && !s.seen && !s.lessonSeen && s.box >= 2) { s.seen = 1; s.lessonSeen = true; changed = true; }
-
-for (const [cid, rec] of Object.entries(state.comps || {})) if (rec && !rec.hi && +cid.split(":")[1] > 0) { rec.hi = true; changed = true; }
-for (const id of Object.keys(state.notions)) { const n = NOTIONS.find((x) => x.id === id); if (!n || !placeOf(n, state.profile)) { delete state.notions[id]; changed = true; } }
-if (this.unlock(state)) changed = true;
-return changed;
-},
-
-initNotions(state, statuses) {
-state.notions = {};
-for (const [id, status] of Object.entries(statuses)) {
-state.notions[id] = this.newNotion(status);
-}
-},
-
-
-
-
-
-
-
-
-
-freePlan(state, scope, n = 6) {
-const theme = (id) => (NOTIONS.find((x) => x.id === id) || {}).theme || "";
-
-
-
-
-const yearSet = new Set(this.catalog(state.profile).filter((c) => c.current).map((c) => c.id)), need = this.remob(state, yearSet);
-const all = Object.keys(state.notions).filter((id) => GEN[id]), yr = all.filter((id) => yearSet.has(id));
-const pool = yr.length >= n ? yr.concat(all.filter((id) => !yearSet.has(id) && need.has(id))) : all;
-const inYear = (id) => yr.length < n || yearSet.has(id);
-const s = (id) => state.notions[id], ok = (id) => !state.notions[id] || (s(id).seen > 0 && s(id).m >= 0.7);
-const seen = pool.filter((id) => s(id).seen > 0), L = seen.length ? seen.reduce((t, id) => t + s(id).m, 0) / seen.length : 0.6;
-const tier = seen.length < 3 ? "mid" : L >= 0.75 ? "fort" : L < 0.55 ? "fragile" : "mid";
-const sh = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const rk = (id) => this.rank(state.profile, id);
-
-
-const recent = (state.freeRecent || []).flat(), rec = (id) => recent.filter((x) => x === id).length;
-const byRecent = (a) => a.map((id, i) => [id, i]).sort((x, y) => rec(x[0]) - rec(y[0]) || x[1] - y[1]).map((x) => x[0]);
-const strong = byRecent(sh(pool.filter((id) => inYear(id) && s(id).seen > 0 && s(id).m >= 0.7)));
-
-let weak = pool.filter((id) => s(id).seen > 0 && s(id).m < 0.7).sort((a, b) => s(a).m + 0.3 * rec(a) - s(b).m - 0.3 * rec(b) + (Math.random() - 0.5) * 0.1);
-if (tier === "fragile") weak = [...new Set(weak.flatMap((id) => [...(PREREQ[id] || []).filter((p) => all.includes(p) && !ok(p)), id]))];
-
-
-let fresh = pool.filter((id) => inYear(id) && !s(id).seen).sort((a, b) => rk(a) - rk(b));
-if (tier === "fragile") fresh = fresh.filter((id) => (PREREQ[id] || []).every(ok));
-const win = tier === "fort" ? fresh.slice(Math.min(4, Math.max(0, fresh.length - 8)), Math.min(4, Math.max(0, fresh.length - 8)) + 20) : fresh.slice(0, tier === "fragile" ? 10 : 20);
-fresh = byRecent(sh(win.length ? win : fresh));
-const want = tier === "fort" ? [1, 1, n - 2] : tier === "fragile" ? [1, n - 2, 1] : [Math.round(n / 3), Math.round(n / 3), n - 2 * Math.round(n / 3)];
-const groups = [strong, weak, fresh], out = [], used = new Set();
-
-
-const fam = (id) => { try { return this.themeKey(state.profile, id) || theme(id); } catch (e) { return theme(id); } };
-const famN = (id) => out.filter((x) => fam(x) === fam(id)).length;
-const take = (g, cap = true) => { const last = out.length ? theme(out[out.length - 1]) : "", free = (id) => !used.has(id) && (!cap || famN(id) < 2); let k = g.findIndex((id) => free(id) && theme(id) !== last); if (k < 0) k = g.findIndex(free); if (k < 0) return false; used.add(g[k]); out.push(g[k]); return true; };
-for (let round = 0; out.length < n && round < 3 * n; round++) { const gi = [1, 2, 0][round % 3]; if (want[gi] > 0 && take(groups[gi])) want[gi]--; else if (want.every((w, i) => w <= 0 || !groups[i].some((id) => !used.has(id) && famN(id) < 2))) { if (!groups.some((g) => take(g))) break; } }
-while (out.length < n && (groups.some((g) => take(g)) || groups.some((g) => take(g, false)))) {}
-const cap = difficultyCap(state.profile);
-state.freeRecent = [...(state.freeRecent || []), out.slice()].slice(-2);
-return out.map((id) => { let d = this.difficulty(state, id); if (tier === "fort" && s(id).seen > 0 && s(id).m >= 0.85) d = Math.min(cap, d + 1); return id + "|" + d; });
-},
-
-
-
-
-remob(state, year) {
-const need = new Set(), coince = (s) => !!s && s.seen > 0 && (s.m < 0.45 || (s.fails || 0) >= 2);
-for (const [id, s] of Object.entries(state.notions)) {
-if (!year.has(id)) { if (coince(s)) need.add(id); continue; }
-if (s.seen >= 2 && coince(s)) for (const p of PREREQ[id] || []) if (state.notions[p] && !year.has(p)) need.add(p);
-}
-if (this.eloDrop(state)) for (const [id, s] of Object.entries(state.notions)) if (!year.has(id) && s.seen > 0) need.add(id);
-return need;
-},
-eligible(state) {
-return Object.entries(state.notions).filter(([, s]) => s.status === "vu" || s.status === "encours").map(([id]) => id);
-},
-
-
-difficulty(state, id) {
-const cap = difficultyCap(state.profile), m = state.notions[id].m;
-let best = 1, bestGap = Infinity;
-for (let d = 1; d <= cap; d++) {
-const gap = Math.abs(itemRating(state.profile, id, d) - (state.elo.r - 150 + (state.tadj || 0)));
-if (gap < bestGap) { bestGap = gap; best = d; }
-}
-if (m < 0.3) best = Math.max(1, best - 1);
-if (m > 0.8) best = Math.min(cap, best + 1);
-
-if (hasProb(id) && m >= 0.7 && state.elo.r >= itemRating(state.profile, id, 4) - 250 && Math.random() < 0.35) return 4;
-return best;
-},
-
-
-
-eloRefund(state, delta) {
-if (!(delta < 0)) return 0;
-const back = Math.round(-delta / 2), e = state.elo; e.r += back;
-const last = e.log[e.log.length - 1]; if (last && last[0] === day()) last[1] = e.r;
-return back;
-},
-
-updateElo(state, id, d, score, weight = 1) {
-this.snap(state);
-const e = state.elo, q = itemRating(state.profile, id, d);
-const expected = 1 / (1 + Math.pow(10, (q - e.r) / 400));
-const K = (e.n < 20 ? 48 : e.n < 60 ? 32 : 20) * weight;
-let delta = Math.round(K * (score - expected));
-
-
-
-if (e.n < 20 && d <= 1 && delta < -15) delta = -15;
-e.r = Math.max(400, e.r + delta);
-e.n++;
-const today = day(), last = e.log[e.log.length - 1];
-if (last && last[0] === today) last[1] = e.r; else e.log.push([today, e.r]);
-e.log = e.log.slice(-90);
-return delta;
-},
-
-
-
-finalize(state, id, q) {
-const p = state && state.profile;
-if (q && p && p.system === "CH" && p.track !== "mp" && p.grade <= 10) racineCO(q);
-if (!q) return q;
-const txt0 = String(q.q || "");
-const mark = (sp, txt, own, step) => {
-if (!sp) return;
-if (!step) exprForm(sp, txt);
-
-
-if (sp.kind === "value" && !sp.round && /valeur exacte/i.test(txt) && !/approch|arrondi/i.test(txt)) sp.exact = true;
-
-if (!step && sp.kind === "value" && !sp.round && isFinite(sp.value) && !Number.isInteger(sp.value) && /fraction irréductible|sous forme (?:de|d'une) fraction/i.test(txt)) sp.frac = true;
-if (sp.kind !== "value" || sp.sci || sp.final) return;
-if (calcPermis(id, txt, sp, own) === false) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
-};
-mark(q.spec, txt0, q.calcul);
-(q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));
-(q.guide || []).forEach((g) => mark(g.spec, txt0 + " " + (g.ask || ""), g.calcul || q.calcul, true));
-
-
-
-if (p && p.system === "FR" && typeof FR_NOTES === "function") { const r = FR_NOTES(id, q); if (r) q = r; }
-
-
-if (p && p.system === "FR" && p.grade) {
-if (q.traps) q = { ...q, traps: q.traps.filter((t) => !horsFRTexte(p.grade, String(t.m || ""))) };
-if (q.hints) q = { ...q, hints: q.hints.filter((h) => !horsFRTexte(p.grade, String(h || ""))) };
-if (q.hint && horsFRTexte(p.grade, String(q.hint))) q = { ...q, hint: plainTeX(typeof HINTS_FR_COL !== "undefined" && HINTS_FR_COL[id] && !horsFRTexte(p.grade, HINTS_FR_COL[id]) ? HINTS_FR_COL[id] : HINTS[id] && !horsFRTexte(p.grade, HINTS[id]) ? HINTS[id] : "Relis l'énoncé et fais un calcul à la fois.") };
-}
-if (p && p.system === "FR" && typeof frLocal === "function") {
-const SKIP = new Set(["spec", "canon", "code", "id", "ctx", "e", "expr", "values", "value"]);
-
-const loc = (v, d) => typeof v === "string" ? (typeof frIdTxt === "function" && !/^\s*<svg/.test(v) ? frIdTxt(id, frLocalQ(v), p.grade) : frLocalQ(v)) : d > 6 || !v || typeof v !== "object" ? v : Array.isArray(v) ? v.map((x) => loc(x, d + 1))
-: Object.getPrototypeOf(v) !== Object.prototype ? v : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, SKIP.has(k) ? x : loc(x, d + 1)]));
-q = loc(q, 0);
-}
-return q;
-},
-make(state, id, d, seed, vary) {
-let level = d || this.difficulty(state, id);
-const asked = level;
-const keep = (q) => { if (q && typeof q === "object" && q.d && q.d !== 4 && asked !== 4) q.d = asked; return q; };
-
-
-
-
-
-const UP11 = ["prio", "fracadd", "fracconv", "fracmul", "fracops", "puiss", "sci", "scicalc", "rac", "carres", "pyth", "pythfig", "vol",
-"vitesse", "valnum", "litelab", "reduire", "monomes", "distrib", "eq1", "eqfrac", "probeq", "affine", "repere", "tabval", "pctvar"];
-if (level === 1 && UP11.includes(id) && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 11) level = 2;
-
-
-
-
-
-
-
-const UPMP = {
-12: ["prio", "rel", "arith", "fracadd", "fracmul", "fracsimp", "fracconv", "fracops", "puiss", "rac", "premiers", "divcrit", "pctvar",
-"monomes", "distrib", "parenth", "formule", "eq1", "eqfrac", "probeq", "eq2", "eq2fact", "sys2", "sysprob", "pyth", "pythfig", "pythrec",
-"thales", "angles", "cercthales", "geocomb"],
-13: ["affine", "modaff", "affzero", "droitesinter"],
-};
-if (level === 1 && state && state.profile && state.profile.system === "CH" && state.profile.track === "mp" && (UPMP[state.profile.grade] || []).includes(id)) level = 2;
-
-
-
-const UP9 = ["decread", "deccomp", "perim", "aire1", "solides", "quadri"];
-if (level === 1 && UP9.includes(id) && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 9) level = 2;
-
-
-const UP2 = { rel: 11 };
-if (level === 2 && UP2[id] && state && state.profile && state.profile.grade >= UP2[id]) level = 3;
-
-
-
-if (level < 3 && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade >= 12) {
-if (UPC_MIN[id]) level = Math.max(level, UPC_MIN[id]); else if (UPC.includes(id)) level += 1;
-}
-
-
-
-if (level < 3 && state && state.profile && state.profile.system === "FR" && typeof UPFR !== "undefined" && UPFR[state.profile.grade] && UPFR[state.profile.grade][id]) level = Math.max(level, UPFR[state.profile.grade][id]);
-
-if (seed && state && state.profile && state.profile.system === "FR") { let q = this.build(id, level, seed); for (let k = 1; k <= 40 && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977);
-
-if (horsCO(state, id, q) && level > 1) return this.make(state, id, level - 1, seed);
-return keep(this.finalize(state, id, q)); }
-
-if (seed) { let q = this.build(id, level, seed); for (let k = 1; k <= 12 && q && q.fr && horsCO(state, id, q); k++) q = this.build(id, level, seed + k * 977); return keep(this.finalize(state, id, q)); }
-const rec = ((state.recentQ = state.recentQ || {})[id] = (state.recentQ[id] || []));
-const key = (q) => { let h = 0; for (const c of String(q.q) + JSON.stringify(q.spec)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
-let q;
-
-const ctxs = ((state.recentCtx = state.recentCtx || {})[id] = (state.recentCtx[id] || []));
-
-
-const forms = ((state.recentForm = state.recentForm || {})[id] = (state.recentForm[id] || []));
-
-
-
-const pKey = (x) => x && x.spec && x.spec.kind === "multi" ? "p:" + (x.ctx || String(x.q).replace(/\\\(.*?\\\)|<[^>]*>/g, " ").replace(/[^A-Za-zÀ-ÿ' ]/g, " ").trim().split(/\s+/).slice(0, 4).join(" ").toLowerCase()) : null;
-const cday = (state.ctxDay = state.ctxDay || {}), lim = addDays(day(), -6), stale = (x) => { const k = pKey(x); return !!(k && cday[k] && cday[k] >= lim) || sceneStale(state, sceneKey(x)); };
-
-
-const short4 = level === 4 && this.weak4(state), long4 = (x) => short4 && !!x && x.d === 4 && Array.isArray(x.parts) && x.parts.length > 3;
-let found = false, fresh1 = null, lastOk = null, lv = level;
-
-
-for (let k = 0, t = 0; k < 16 && !found && t < 60; t++) {
-if (t && t % 15 === 0 && !lastOk && lv > 1) lv -= 1;
-q = this.build(id, lv);
-if (horsCO(state, id, q) || long4(q)) continue;
-k++; lastOk = q;
-const fresh = !rec.includes(key(q)) && !(q.ctx && ctxs.includes(q.ctx)) && !stale(q);
-if (fresh && !forms.includes(qForm(q))) found = true;
-else if (fresh && !fresh1) fresh1 = q;
-}
-if (!found && fresh1) q = fresh1;
-else if (!found && lastOk) q = lastOk;
-if (vary && stale(q) && level === 4) return this.make(state, id, 3);
-if (pKey(q)) { for (const k in cday) if (cday[k] < lim) delete cday[k]; cday[pKey(q)] = day(); }
-sceneNote(state, sceneKey(q));
-rec.push(key(q)); state.recentQ[id] = rec.slice(-15);
-if (q.ctx) state.recentCtx[id] = [...ctxs, q.ctx].slice(-2);
-state.recentForm[id] = [...forms, qForm(q)].slice(-2);
-return keep(this.finalize(state, id, q));
-},
-
-build(id, level, seed) {
-seed = seed || Math.floor(Math.random() * 46655) + 1;
-R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0));
-const code = id + "-" + level + "-" + seed.toString(36);
-
-
-const tidy = (t) => typeof t !== "string" ? t : t.replace(/([(=+\-\s{]|\\\()(-?)1([a-z])(?![a-z{])/g, "$1$2$3").replace(/([(=+\s{]|\\\()-1([A-Z])(?![a-zA-Z{])/g, "$1-$2").replace(/\+\s*-\s*(?=[\da-z(\\])/g, "- ").replace(/-\s*-\s*(?=[\da-z(\\])/g, "+ ")
-
-.replace(/(^|[^\w)}'′\\])(-?(?:\d+|[ak])?)((?:\([^()]*\)){2,})/g, (m, b, c, g) => { const fs = g.match(/\([^()]*\)/g); if (fs.filter((f) => f === "(x)").length !== 1 || fs.length < 2 || /\\|∘/.test(g)) return m; return b + c + "x" + fs.filter((f) => f !== "(x)").join(""); });
-
-if (level === 4 && hasProb(id)) { const p = moneyQ(R.pick(probList(id).concat((typeof PROBX !== "undefined" && PROBX[id]) || []))());
-const P = { ...p, q: tidy(plainTeX(p.q)), sol: tidy(plainTeX(p.sol)), hints: (p.hints || []).map(plainTeX) }; if (p.parts) P.parts = p.parts.map((x) => ({ ...x, label: plainTeX(x.label) }));
-return { ...P, id, d: 4, seed, code, spec: { kind: "multi" }, hint: P.hints[0] }; }
-
-
-let q, keep = null;
-for (let k = 0; k < 6; k++) {
-if (k) R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0) + k * 15485863);
-
-
-const vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][level]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][level]) || []), vk = vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
-q = vk ? vs[vk - 1]() : GEN[id](level);
-q.q = tidy(q.q); q.sol = tidy(q.sol);
-if (trivialQ(q, k)) continue;
-if (!answerShown(q)) { keep = null; break; }
-if (!keep) keep = q;
-}
-if (keep) q = keep;
-q = moneyQ(q);
-if (q.guide) q.guide = q.guide.map((g) => ({ ...g, ask: colonBreak(tidy(g.ask)), sol: colonBreak(tidy(g.sol)) }));
-q.q = colonBreak(q.q); q.sol = colonBreak(q.sol);
-if (q.traps) q.traps = q.traps.map((t) => ({ ...t, m: colonBreak(t.m) }));
-if (q.hints) q.hints = q.hints.map(colonBreak);
-if (q.traps && q.spec && q.spec.kind === "value") q.traps = q.traps.filter((t) => isFinite(t.v) && Math.abs(t.v - q.spec.value) > Math.max(q.spec.round || 0, 1e-6 * (Math.abs(q.spec.value) >= 1 ? Math.abs(q.spec.value) : Math.max(Math.abs(q.spec.value), 1e-300))));
-if (q.parts) q.parts = q.parts.map((p) => ({ ...p, label: colonBreak(tidy(p.label)) }));
-
-if (q.spec && q.spec.kind === "value" && /notation scientifique/.test(q.q) && !/^Calcule : /.test(q.q)) {
-q.spec = { ...q.spec, sci: true };
-if (!q.canon) { const e = Math.floor(Math.log10(Math.abs(q.spec.value)) + 1e-9), a = +(q.spec.value / 10 ** e).toFixed(8); q.canon = String(a).replace(".", ",") + "*10^" + e; }
-}
-return { ...q, id, d: level, seed, code, hint: plainTeX(q.hint || HINTS[id]) };
-},
-
-horsCO(state, id, q) { return horsCO(state, id, q); },
-
-fromCode(code) {
-const m = /^([a-z0-9]+)-([1-4])-([a-z0-9]+)$/.exec(String(code).trim().toLowerCase());
-if (!m || !GEN[m[1]] || (m[2] === "4" && !hasProb(m[1]))) return null;
-return this.build(m[1], +m[2], parseInt(m[3], 36));
-},
-
-
-placementPlan(state) {
-const all = this.eligible(state), recent = all.filter((id) => this.isRecent(state, id));
-const ids = recent.length >= 3 ? recent : all;
-const byTheme = {};
-for (const id of ids) {
-const n = NOTIONS.find((x) => x.id === id);
-(byTheme[n.theme] = byTheme[n.theme] || []).push(n);
-}
-const pl = (n) => placeOf(n, state.profile);
-Object.values(byTheme).forEach((arr) => arr.sort((a, b) => pl(b)[0] - pl(a)[0] || pl(b)[1] - pl(a)[1]));
-const plan = [];
-while (plan.length < 5 && Object.values(byTheme).some((a) => a.length)) {
-for (const arr of Object.values(byTheme)) if (arr.length && plan.length < 5) plan.push(arr.shift().id);
-}
-return plan;
-},
-
-
-
-placementLevel(state, i) { return i === 0 ? 1 : Math.min(2, difficultyCap(state.profile)); },
-
-placementResult(state, id, ok, d = 2) {
-this.updateElo(state, id, d, ok === true ? 1 : 0);
-this.recordComp(state, id, d, ok === true ? 1 : 0);
-const s = state.notions[id];
-
-
-if (ok === true) Object.assign(s, { m: 0.75, box: 2, due: addDays(day(), 3), seen: Math.max(1, s.seen || 0), lessonSeen: true });
-else if (ok === false) Object.assign(s, { m: 0.3, box: 0, due: day() });
-else Object.assign(s, { m: 0.2, box: 0, due: day() });
-s.placed = true;
-},
-
-
-
-
-
-oldNeed(state) {
-const el = this.eligible(state), old = el.filter((id) => !this.isRecent(state, id)), need = new Set();
-const coince = (s) => s.seen > 0 && (s.m < 0.45 || (s.fails || 0) >= 2);
-for (const id of old) if (coince(state.notions[id])) need.add(id);
-for (const id of el) if (!old.includes(id) && state.notions[id].seen >= 2 && coince(state.notions[id])) for (const p of PREREQ[id] || []) if (old.includes(p)) need.add(p);
-if (this.eloDrop(state)) old.forEach((id) => need.add(id));
-return need;
-},
-eloDrop(state) { const lim = addDays(day(), -30), peak = Math.max(state.elo.r, ...((state.elo.log || []).filter((x) => x[0] >= lim).map((x) => x[1]))); return peak - state.elo.r >= 120; },
-
-isRecent(state, id) {
-const pl = placeOf(NOTIONS.find((n) => n.id === id), state.profile);
-const n = NOTIONS.find((x) => x.id === id);
-if (n && n.prim) return false;
-return pl && (pl[0] >= state.profile.grade - 1 || (state.profile.track !== "mp" && (n.again || []).includes(state.profile.grade)));
-},
-
-
-
-prevPenalty(state) {
-const g = state.profile.grade, el = this.eligible(state), out = new Set(), keep = new Set();
-const coince = (s) => !!s && s.seen > 0 && (s.m < 0.45 || (s.fails || 0) >= 2);
-const yearOf = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !pl ? null : pl[0] === g || (state.profile.track !== "mp" && (n.again || []).includes(g)) ? 0 : pl[0] === g - 1 ? -1 : -2; };
-for (const id of el) if (yearOf(id) === 0 && state.notions[id].seen >= 2 && coince(state.notions[id])) for (const p of PREREQ[id] || []) keep.add(p);
-for (const id of el) if (yearOf(id) === -1 && !coince(state.notions[id]) && !keep.has(id)) out.add(id);
-return out;
-},
-
-pool(state, kind) {
-return this.eligible(state);
-},
-
-
-oldLevels(state, id, levels, target) {
-const s = state.notions[id], weak = s.m < 0.45 || this.eloDrop(state);
-
-if (this.underFloor(state)) return levels.filter((d) => itemRating(state.profile, id, d) >= state.elo.r - 350);
-return levels.filter((d) => weak ? d >= 2 : d >= 3 && itemRating(state.profile, id, d) >= target - 150);
-},
-
-recentRate(state) { const L = state.last1 || []; return L.length >= ADAPT.min ? L.reduce((a, b) => a + b, 0) / L.length : null; },
-adapt(state, ok1) {
-state.last1 = [...(state.last1 || []), ok1 ? 1 : 0].slice(-ADAPT.win);
-const r = this.recentRate(state); if (r === null) return;
-let a = state.tadj || 0;
-if (r < ADAPT.low || (a < 0 && r < ADAPT.aim - 0.05) || (a > 0 && r < ADAPT.aim)) a -= ADAPT.down;
-else if (r > ADAPT.high || (a < 0 && r > ADAPT.aim + 0.05)) a += ADAPT.up;
-state.tadj = Math.max(ADAPT.lo, Math.min(ADAPT.hi, a));
-},
-underFloor(state) { const r = this.recentRate(state); return (state.tadj || 0) <= ADAPT.floor && r !== null && r < ADAPT.aim - 0.05; },
-
-
-chooseFormat(state, exclude = [], today = day()) {
-const since = addDays(today, -7), log = (state.formats || []).filter((f) => f.date >= since && f.date < today);
-const recentRev = log.some((x) => x.f === "revision" && x.date >= addDays(today, -3));
-const yesterday = (state.formats || []).filter((f) => f.date < today).slice(-1)[0];
-const due = this.eligible(state).filter((id) => state.notions[id].due <= today).length;
-let best = null;
-for (const f of Object.keys(FORMATS)) {
-if (exclude.includes(f)) continue;
-let sc = WEEK[f] - log.filter((x) => x.f === f).length;
-if (yesterday && yesterday.f === f) sc -= 3;
-if (f === "revision") sc += due >= 4 && !recentRev ? 1 : due >= 4 ? 0 : -1;
-if (f === "defi" && !this.eligible(state).some((id) => hasProb(id) && this.isRecent(state, id))) sc -= 0.5;
-
-if (f === "defi" && this.underFloor(state)) sc -= 1.5;
-
-
-if (f === "defi" && this.struggling(state)) continue;
-
-if (f === "defi" && state.placedOn === today) continue;
-sc += Math.random() * 0.4;
-if (!best || sc > best.sc) best = { f, sc };
-}
-return best ? best.f : "mixte";
-},
-
-
-
-
-
-
-lessonDue(state, id) {
-const s = state.notions[id];
-return !!(s && typeof LESSONS !== "undefined" && LESSONS[id] && !s.lessonSeen && (s.status === "encours" || s.m < 0.4));
-},
-
-
-
-
-
-nowHas(state, id) { return this.nowActive(state) && state.now.ids.includes(id); },
-lessonFirst(state, id) { const s = state.notions[id]; return this.lessonDue(state, id) && (!s.seen || s.status === "encours") && !this.nowHas(state, id); },
-
-
-
-
-
-
-lessonHold(state) {
-if (!this.struggling(state)) return false;
-let last = null;
-for (const s of Object.values(state.notions)) if (s && s.lessonDay && (!last || s.lessonDay > last.lessonDay)) last = s;
-if (!last) return false;
-return (last.ok || 0) <= (last.lessonOk0 || 0) && (last.seen || 0) - (last.lessonN0 || 0) < 4 && last.lessonDay >= addDays(day(), -7);
-},
-lessonPick(state, ids) {
-const now = this.nowActive(state) ? state.now.ids : [], s = (id) => state.notions[id];
-const key = (id) => (now.includes(id) ? 0 : s(id).status === "encours" ? 1 : 2) * 1e5 + (s(id).status === "encours" || now.includes(id) ? this.rank(state.profile, id) : Math.round(s(id).m * 1000));
-return [...ids].sort((a, b) => key(a) - key(b))[0] || null;
-},
-
-
-
-
-struggling(state) { const L = state.last1 || [], r = L.length ? L.reduce((a, b) => a + b, 0) / L.length : 1;
-
-return this.underFloor(state) || (L.length >= 5 && r < ADAPT.low) || (L.length < 5 && state.elo.n < 20 && (state.placeMiss || 0) >= 3 && r < 0.75); },
-
-
-
-
-firstDayN(state) { return 2; },
-firstDayCap(state, plan) {
-if (!plan || state.placedOn !== day()) return plan;
-const out = plan.slice(0, this.firstDayN(state)).map((e) => { const x = String(e).split("|"); if (!/^PROB:/.test(x[0]) && +x[1] > 2) x[1] = "2"; return x.join("|"); });
-return Object.assign(out, plan.noLesson ? { noLesson: true } : {});
-},
-
-
-
-belowClass(state) {
-const h = harmos(state.profile.system, state.profile.grade), r0 = 700 + (h - 8) * 150 + 100, L = state.last1 || [];
-return state.elo.r + (state.tadj || 0) < r0 || (L.length >= 5 && L.reduce((a, b) => a + b, 0) / L.length < ADAPT.aim);
-},
-
-
-weak4(state) { return !!(state && state.profile && state.elo) && (this.struggling(state) || this.belowClass(state)); },
-shortProb(state, id) {
-const c = (this._short = this._short || {}), k = [state.profile.system, state.profile.grade, state.profile.track, state.profile.niv, id].join("|");
-if (!(k in c)) { c[k] = false; for (let s = 1; s <= 24 && !c[k]; s++) { try { const q = this.build(id, 4, s); if (q && q.d === 4 && Array.isArray(q.parts) && q.parts.length >= 2 && q.parts.length <= 3 && !horsCO(state, id, q)) c[k] = true; } catch (e) { break; } } }
-return c[k];
-},
-autoN(state) { return state.placedOn === day() ? this.firstDayN(state) : this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
-fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " calculs rapides, enchaînés." : FORMATS[f].text; },
-planSession(state, format) { return this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format)); },
-
-
-
-
-
-
-
-
-ownYear(state, plan, format) {
-if (!Array.isArray(plan) || plan.length < 3 || this.nowActive(state) || this.struggling(state) || this.eloDrop(state) || state.placedOn === day()) return plan;
-const g = state.profile.grade, idOf = (e) => String(e).split("|")[0];
-const own = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!pl && pl[0] === g && !n.prim; };
-if (plan.some((e) => own(idOf(e)))) return plan;
-const coince = (id) => { const s = state.notions[id]; return !!s && s.seen > 0 && (s.m < 0.45 || (s.fails || 0) >= 2); };
-
-let at = -1;
-for (const j of [...Array(plan.length).keys()].slice(1, -1).concat(plan.length - 1)) if (at < 0 && !String(plan[j]).startsWith("PROB:") && !coince(idOf(plan[j])) && !this.lessonDue(state, idOf(plan[j]))) at = j;
-if (at < 0) return plan;
-const kind = String(plan[at]).split("|")[2] || "app", inPlan = new Set(plan.map(idOf));
-
-
-const vue = (id) => !!state.notions[id] && state.notions[id].seen > 0;
-const ex = new Set(this.eligible(state).filter((id) => !own(id) || inPlan.has(id) || !vue(id)));
-const b = this.planSlots(state, [kind], { exclude: ex })[0];
-if (!b) return plan;
-const x = b.split("|"), les = this.lessonDue(state, x[0]);
-
-if (les && !plan.noLesson && format !== "auto" && (format || this.todayFormat(state)) !== "auto") return plan;
-if (les) x[1] = "1";
-plan[at] = x.join("|");
-return plan;
-},
-planSession0(state, format) {
-
-const f = format || this.todayFormat(state), slots = f === "auto" ? FORMATS.auto.slots.slice(0, this.autoN(state)) : FORMATS[f].slots.slice(0, state.placedOn === day() ? this.firstDayN(state) : this.struggling(state) ? 3 : 9);
-const el = this.eligible(state), pend = el.filter((id) => this.lessonFirst(state, id));
-
-
-const nowLes = el.filter((id) => this.nowHas(state, id) && this.lessonDue(state, id));
-const noLes = (p) => Object.assign(p, { noLesson: true });
-if (!pend.length && !nowLes.length) return this.planSlots(state, slots);
-const exclude = new Set(pend);
-
-if (f !== "auto" && this.lessonHold(state)) { const p = this.planSlots(state, slots, { exclude }); if (new Set(p.map((e) => String(e).split("|")[0])).size >= Math.min(2, p.length) && p.length) return noLes(p); }
-if (f === "revision" || f === "defi") { const p = this.planSlots(state, slots, { exclude }); if (p.length) return noLes(p); }
-
-
-if (f === "auto") { const p = this.planSlots(state, slots, { exclude }); return p.length ? p : this.planSlots(state, slots); }
-const keep = this.lessonPick(state, [...pend, ...nowLes]);
-exclude.add(keep);
-const rest = slots.length >= 3 ? slots.slice(1, -1) : slots.slice(1);
-const k0 = slots[0] === "defi4" ? "defi" : slots[0];
-const out = [keep + "|1|" + k0, ...this.planSlots(state, rest, { exclude })];
-
-
-while (slots.length >= 3 && out.length < slots.length - 1) out.push(keep + "|" + Math.min(2, out.length) + "|" + (rest[0] === "defi4" ? "defi" : rest[0] || "app"));
-return out;
-},
-
-oneLesson(state, plan, n) {
-const idOf = (e) => String(e).split("|")[0], pend = plan.map(idOf).filter((id) => state.notions[id] && this.lessonDue(state, id));
-if (!pend.length) return plan.slice(0, n);
-
-if (this.lessonHold(state)) { const r = plan.filter((e) => !pend.includes(idOf(e))); if (r.length) return r.slice(0, n); }
-const keep = this.lessonPick(state, pend), e0 = plan.find((e) => idOf(e) === keep).split("|");
-const rest = plan.filter((e) => !pend.includes(idOf(e)));
-return [[keep, 1, ...e0.slice(2)].join("|"), ...rest].slice(0, Math.max(1, n - 1));
-},
-
-todayFormat(state) {
-const today = day();
-
-if (!state.today || state.today.date !== today) state.today = { date: today, f: state.tomorrow && state.tomorrow.date === today && FORMATS[state.tomorrow.f] && !(state.tomorrow.f === "defi" && this.struggling(state))  ? state.tomorrow.f : this.chooseFormat(state) };
-
-if (state.today.f === "defi" && state.placedOn === today) state.today.f = this.chooseFormat(state, ["defi"]);
-return state.today.f;
-},
-
-tomorrowFormat(state) {
-const tm = addDays(day(), 1);
-if (!state.tomorrow || state.tomorrow.date !== tm) state.tomorrow = { date: tm, f: this.chooseFormat(state, [], tm) };
-return state.tomorrow.f;
-},
-
-otherFormat(state) {
-const cur = this.todayFormat(state), order = Object.keys(FORMATS);
-state.today = { date: day(), f: order[(order.indexOf(cur) + 1) % order.length] };
-return state.today.f;
-},
-
-logFormat(state, f) {
-const today = day();
-state.formats = (state.formats || []).filter((x) => x.date >= addDays(today, -30));
-if (!state.formats.some((x) => x.date === today && x.f === f)) state.formats.push({ date: today, f });
-},
-
-
-planSlots(state, slots, opts = {}) {
-const today = day(), elo = state.elo.r + (state.tadj || 0) , cap = difficultyCap(state.profile), used = new Set(), plan = [], ex = opts.exclude || new Set();
-const under = slots.length >= 3 && this.underFloor(state), maxOld = slots.includes("rev") || under ? 2 : 1;
-let old = 0;
-
-
-
-
-const need = [...this.oldNeed(state)];
-const wantRappel = slots.length > 1 && need.length > 0;
-const rappelAt = wantRappel ? slots.length - 1 - Math.floor(Math.random() * Math.min(2, slots.length)) : -1;
-
-const rappel2 = wantRappel && under ? (rappelAt === slots.length - 1 ? slots.length - 2 : slots.length - 1) : -1;
-
-const nowIds = this.nowActive(state) ? state.now.ids.filter((id) => state.notions[id] && ["vu", "encours"].includes(state.notions[id].status)) : [];
-const nowK = nowIds.length ? (slots.length === 1 ? 1 : Math.round((slots.length * 2) / 3)) : 0;
-
-
-
-
-const prevPen = !this.nowActive(state) && !this.struggling(state) && !this.eloDrop(state) ? this.prevPenalty(state) : null;
-const usedPair = new Set(), cnt = new Map(), weak4 = this.weak4(state);
-
-
-
-const choose = (kind, base, rappel, only, isNow, free) => {
-let best = null, pool = only || this.pool(state, base);
-if (kind === "rev" && !only) { const due = pool.filter((id) => state.notions[id].due <= today || state.notions[id].m < 0.5); if (due.length) pool = due; }
-for (const id of pool) {
-if (ex.has(id)) continue;
-if (!free && (cnt.get(id) || 0) >= 2) continue;
-const s = state.notions[id], recent = this.isRecent(state, id), target = elo + TARGET[kind] + (s.easy || 0) * 120;
-
-
-if (!isNow && (rappel ? recent : !recent)) continue;
-if (kind === "drill" && !this.drillable(state, id)) continue;
-let levels = [1, 2, 3].filter((d) => d <= cap && (base !== "defi" || d >= 2) && (kind !== "drill" || d === 1));
-if ((kind === "defi4" || kind === "defi") && hasProb(id) && (!weak4 || this.shortProb(state, id))) levels.push(4);
-if (!recent) levels = this.oldLevels(state, id, levels, target);
-
-
-
-
-
-if (kind !== "drill" && levels.some((d) => d >= 2) && this.minLevel(state, id) >= 2) levels = levels.filter((d) => d >= 2);
-for (const d of levels) {
-let sc = Math.abs(itemRating(state.profile, id, d) - target) / 100;
-if (rappel) sc = (s.m < 0.45 ? -1 : 0) + Math.max(0, itemRating(state.profile, id, d) - target) / 200;
-if (s.due <= today && base !== "defi") sc -= 0.6;
-if (kind === "app" || kind === "rev") sc -= (1 - s.m) * 0.8;
-if (s.status === "encours") sc -= 0.4;
-if (this.prepActive(state) && state.prep.ids.includes(id)) sc -= 1.2;
-if (used.has(id)) sc += only ? 0.5 : 2;
-if (usedPair.has(id + "|" + d)) sc += 1;
-if (d === 4) sc -= kind === "defi4" ? 3 : 0.3;
-if (prevPen && !rappel && !isNow && prevPen.has(id)) sc += PREV_PEN;
-
-
-
-
-if (isNow && s.last && s.last < today && s.last >= addDays(today, -2) && (s.box || 0) >= 1) sc += s.last === addDays(today, -1) ? 0.8 : 0.4;
-sc += Math.random() * 0.5;
-if (!best || sc < best.sc) best = { id, d, sc };
-}
-}
-return best;
-};
-const nowPart = [];
-for (const [si, kind] of slots.entries()) {
-const base = kind === "defi4" ? "defi" : kind;
-if (si < nowK && si !== rappelAt && si !== rappel2) {
-const b = choose(kind, base, false, nowIds, true);
-if (b) { used.add(b.id); usedPair.add(b.id + "|" + b.d); cnt.set(b.id, (cnt.get(b.id) || 0) + 1); nowPart.push(b.id + "|" + b.d + "|" + base); continue; }
-}
-let best = (si === rappelAt || si === rappel2) && old < maxOld ? choose(kind, base, true, need) : null;
-if (best) old++; else best = choose(kind, base, false);
-if (!best) best = choose(kind, base, true);
-if (!best) best = choose(kind, base, false, null, false, true) || choose(kind, base, true, null, false, true);
-if (!best) continue;
-used.add(best.id); cnt.set(best.id, (cnt.get(best.id) || 0) + 1);
-plan.push(best.id + "|" + best.d + "|" + base);
-}
-
-return [...nowPart.sort((x, y) => +x.split("|")[1] - +y.split("|")[1]), ...plan];
-},
-
-
-
-tooEasy(state, id, d, kind) {
-this.snap(state);
-const s = state.notions[id];
-s.easy = Math.min(3, (s.easy || 0) + 1);
-s.m = Math.min(1, s.m + (1 - s.m) * 0.25);
-s.box = Math.min(5, s.box + 1);
-s.due = addDays(day(), INTERVALS[s.box]);
-if (s.status === "encours" && s.m > 0.7) s.status = "vu";
-const delta = this.updateElo(state, id, d, 1, 0.5);
-this.recordComp(state, id, d, 1);
-
-const cap = difficultyCap(state.profile), top = hasProb(id) && kind !== "drill" ? 4 : Math.min(3, cap);
-return { delta, next: d < top && d < 4 ? id + "|" + (d + 1) + "|" + (kind === "drill" ? "app" : kind || "app") : null };
-},
-
-
-record(state, id, d, tries, solved, partial) {
-this.snap(state);
-const s = state.notions[id];
-s.fails = (partial !== undefined ? partial < 0.5 : !solved) ? (s.fails || 0) + 1 : solved && tries === 1 ? 0 : s.fails || 0;
-if (typeof Badges !== "undefined") Badges.onAnswer(state, id, d, tries, solved, partial);
-if (partial !== undefined) {
-this.recordComp(state, id, d, partial);
-s.seen++;
-s.m = Math.min(1, Math.max(0, s.m + (partial - 0.5) * 0.2));
-if (partial >= 0.99) { s.box = Math.min(5, s.box + 1); s.ok++; } else if (partial < 0.5) s.box = 0;
-s.due = addDays(day(), partial >= 0.99 ? INTERVALS[s.box] : 1);
-this.adapt(state, partial >= 0.99 && tries <= 1);
-return partial;
-}
-const today = day();
-
-if (s.lessonSeen && !s.lessonDay) { s.lessonDay = today; s.lessonOk0 = s.ok || 0; s.lessonN0 = s.seen || 0; }
-s.seen++;
-s.last = today;
-if (solved && tries === 1) {
-s.m = Math.min(1, s.m + (1 - s.m) * (0.18 + 0.06 * d));
-s.box = Math.min(5, s.box + 1);
-s.ok++;
-} else if (solved) {
-s.m = Math.min(1, s.m + (1 - s.m) * 0.06);
-} else {
-s.m = s.m * 0.6;
-s.box = 0;
-if (s.easy) s.easy--;
-}
-s.due = addDays(today, solved && tries === 1 ? INTERVALS[s.box] : 1);
-if (s.status === "encours" && s.m > 0.7) s.status = "vu";
-const sc = solved ? (tries === 1 ? 1 : 0.5) : 0;
-this.adapt(state, sc === 1);
-this.recordComp(state, id, d, sc);
-this.unlock(state);
-return sc;
-},
-
-finishDay(state, answered, score) {
-const today = day();
-if (answered > 0) {
-if (typeof Badges !== "undefined") Badges.onDay(state, today);
-
-let joker = false;
-if (state.streak.last !== today) {
-const wk = this.weekOf(today);
-if (state.streak.last === addDays(today, -1)) state.streak.count++;
-else if (state.streak.count && state.streak.last === addDays(today, -2) && state.streak.jokerWk !== wk) { state.streak.count++; state.streak.jokerWk = wk; joker = true; }
-else state.streak.count = 1;
-}
-state.streak.last = today;
-state.streak.best = Math.max(state.streak.best || 0, state.streak.count);
-const h = state.history.find((x) => x.date === today);
-if (h) { h.n += answered; h.score += score; } else state.history.push({ date: today, n: answered, score });
-state.history = state.history.slice(-120);
-return joker ? "joker" : "";
-}
-return "";
-},
-
-weekOf(d) { const x = new Date(d + "T12:00:00"); return addDays(d, -((x.getDay() + 6) % 7)); },
-
-jokerFree(state, today = day()) { return state.streak.jokerWk !== this.weekOf(today); },
-
-
-
-
-
-
-
-
-isDrill(q) {
-if (!q || q.parts || !q.spec || q.fig || q.figure || q.ctx === "erreur" || q.spec.round || q.spec.radical) return false;
-
-
-if (NO_DRILL.includes(q.id)) return false;
-const t = String(q.q || "").replace(/<[^>]+>/g, " ").replace(/\\[()]/g, "").replace(/\s+/g, " ").trim();
-
-
-if (t.length > 170 || /mets? (?:le problème )?en équation|l'âge|ans de plus|ans de moins|(?:double|triple|quadruple) de (?:l'âge|celui|celle)|arrondi|au dixième|au centième|au millième|à l'unité|près\b|(?<!sans )calculatrice|\\approx|≈|Trouve l'erreur/i.test(t)) return false;
-const v = q.spec.value;
-const simple = (x) => Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 || [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 16, 20].some((d) => Math.abs(x * d - Math.round(x * d)) < 1e-9);
-if (q.spec.kind === "value" && typeof v === "number" && !simple(v)) return false;
-return true;
-},
-makeDrill(state, id) {
-for (let k = 0; k < 15; k++) { let q = null; try { q = this.make(state, id, 1, undefined, true); } catch (e) { return null; } if (this.isDrill(q)) return q; }
-return null;
-},
-
-drillable(state, id) {
-const key = (state.profile.system || "") + (state.profile.track || "") + state.profile.grade + "|" + id;
-
-if (!(key in DRILL_OK)) { let n = 0; for (let k = 1; k <= 8; k++) { let q = null; try { q = this.make(state, id, 1, k * 101); } catch (e) {} if (this.isDrill(q)) n++; } DRILL_OK[key] = n >= 4; }
-return DRILL_OK[key];
-},
-swapLesson(state, plan, i) {
-const idOf = (e) => String(e).split("|")[0], k = String(plan[i]).split("|")[2], kind = TARGET[k] !== undefined ? k : "app";
-const ex = new Set([...plan.map(idOf), ...this.eligible(state).filter((id) => this.lessonDue(state, id) || !state.notions[id].seen)]);
-return this.planSlots(state, [kind], { exclude: ex })[0] || null;
-},
-
-
-
-
-easeNext(state, plan, i, id, d) {
-const nx = String(plan[i + 1] || "").split("|");
-if (!state.notions[nx[0]] || nx[2] === "rem" || String(plan[i + 1]).startsWith("PROB:")) return null;
-const feel = (x, dd) => itemRating(state.profile, x, dd) - 200 * ((state.notions[x] || {}).m || 0);
-const bar = feel(id, d), kind = nx[2] === "drill" ? "drill" : nx[2] || "app";
-if (feel(nx[0], +nx[1] || 1) < bar - 50) return null;
-const ok = (x, dd) => GEN[x] && state.notions[x] && ["vu", "encours"].includes(state.notions[x].status) && !this.lessonFirst(state, x) && (kind !== "drill" || (dd === 1 && this.drillable(state, x)));
-if (d > 1 && d !== 4 && ok(id, d - 1)) return id + "|" + (d - 1) + "|" + (kind === "drill" ? "app" : kind);
-if (d === 4 && ok(id, 2)) return id + "|2|" + kind;
-const pre = (PREREQ[id] || []).filter((p) => ok(p, 1) && feel(p, 1) < bar).sort((a, b) => state.notions[a].m - state.notions[b].m)[0];
-if (pre) return pre + "|1|rem";
-const inPlan = new Set(plan.map((e) => String(e).split("|")[0]));
-const best = this.eligible(state).filter((x) => x !== id && !inPlan.has(x) && this.isRecent(state, x) && state.notions[x].seen > 0 && ok(x, 1) && feel(x, 1) < bar - 50)
-.sort((a, b) => feel(a, 1) - feel(b, 1))[0];
-return best ? best + "|1|" + kind : null;
-},
-
-
-
-
-
-
-
-
-
-
-lessonShows(state, plan, j, sess) {
-const nid = String(plan[j] || "").split("|")[0];
-if (!nid || String(plan[j]).startsWith("PROB:") || !state.notions[nid] || !this.lessonDue(state, nid)) return false;
-const S = sess || {};
-if (S.noLesson || plan.noLesson || S.fmt === "auto") return false;
-return !S.lessonDone && (S.lessonAt == null || S.lessonAt === j);
-},
-replayNext(state, plan, i, id, d, kind, sess) {
-if (!this.struggling(state) || i + 1 >= plan.length || kind === "drill" || !(d >= 1 && d < 4) || !GEN[id] || !state.notions[id]) return null;
-const nx = String(plan[i + 1]), nid = nx.split("|")[0];
-if (nx.startsWith("PROB:") || (nid !== id && this.lessonShows(state, plan, i + 1, sess))) return null;
-return id + "|" + Math.max(1, d - 1) + "|" + (kind === "rem" || kind === "carnet" || !kind ? "app" : kind);
-},
-remediation(state, id) {
-const s = state.notions[id];
-if (!s || (s.fails || 0) < 2) return null;
-const cands = (PREREQ[id] || []).filter((p) => state.notions[p] && GEN[p]);
-if (!cands.length) return null;
-s.fails = 0;
-return cands.sort((a, b) => state.notions[a].m - state.notions[b].m)[0];
-},
-
-
-
-nowActive(state) { return !!(state.now && state.now.ids && state.now.ids.length); },
-
-nowStale(state, today = day()) { return this.nowActive(state) && addDays(state.now.since, 7) <= today; },
-setNow(state, ids) {
-state.now = ids.length ? { ids, since: day() } : null;
-for (const id of ids) { const n = state.notions[id]; if (n && n.status !== "vu" && n.status !== "encours") { Object.assign(n, { status: "encours", m: Math.max(0.4, n.m), due: day() }); delete n.retry; } }
-},
-
-nowSuggest(state, n = 6) {
-const p = state.profile, cur = this.catalog(p).filter((c) => c.current && state.notions[c.id]).sort((a, b) => this.rank(p, a.id) - this.rank(p, b.id));
-const open = cur.filter((c) => ["vu", "encours"].includes(state.notions[c.id].status) && !(state.notions[c.id].m >= 0.75 && state.notions[c.id].ok >= 3));
-const next = cur.filter((c) => ["avenir", "nonvu"].includes(state.notions[c.id].status));
-return [...open.slice(-4), ...next.slice(0, n)].slice(0, n).map((c) => c.id);
-},
-prepActive(state) { return !!(state.prep && state.prep.ids.length && state.prep.date >= day()); },
-
-
-
-
-minLevel(state, id) {
-const s = state.notions[id]; if (!s || this.underFloor(state)) return 1;
-
-
-
-return (s.m >= 0.45 || (!s.seen && !s.placed)) && state.elo.r + (state.tadj || 0) >= itemRating(state.profile, id, 2) ? 2 : 1;
-},
-planPrep(state) {
-const ids = state.prep.ids.filter((id) => state.notions[id]);
-const order = [...ids].sort((a, b) => state.notions[a].m - state.notions[b].m);
-const plan = [];
-for (let i = 0; order.length && plan.length < 4; i++) { const id = order[i % order.length]; plan.push(id + "|" + Math.min(3, Math.max(this.difficulty(state, id), this.minLevel(state, id)))); }
-return plan;
-},
-
-
-
-
-weeklyProblem(state) {
-const d = new Date(), week = d.getFullYear() + "-" + Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 6048e5);
-
-
-const worked = (id) => { const s = state.notions[id]; return this.nowHas(state, id) || (s && s.seen > 0 && s.m > 0); };
-const ids = this.eligible(state).filter((id) => hasProb(id) && worked(id));
-if (!ids.length) return null;
-
-
-const nowSig = this.nowActive(state) ? state.now.ids.join(",") : "", done = typeof weekKey === "function" && state.weeklyDone === weekKey();
-if (state.weeklyPick && state.weeklyPick.week === week && state.weeklyPick.v === 4 && ids.includes(state.weeklyPick.id) && (done || (state.weeklyPick.now || "") === nowSig)) return state.weeklyPick.id;
-const r = state.elo.r, m = (id) => (state.notions[id] || {}).m || 0;
-
-
-const g = state.profile.grade, yr = (id) => { try { const p = placeOf(NOTIONS.find((n) => n.id === id), state.profile); return p ? p[0] : g; } catch (e) { return g; } };
-
-
-const yearSet = new Set(this.catalog(state.profile).filter((c) => c.current).map((c) => c.id));
-
-
-
-
-const tier = (id) => { const own = yr(id) === g, ch = this.nowHas(state, id); return own && ch ? 0 : own ? 1 : ch ? 2 : yearSet.has(id) ? 3 : 4; };
-const score = (id) => { const it = itemRating(state.profile, id, 4), gap = g - yr(id);
-return Math.abs(it - (r + 150)) + (it < r ? 150 : 0) + (gap >= 1 ? 250 * gap : 0) + (m(id) < 0.3 ? 400 : 0); };
-
-
-
-const real = (id) => { for (let k = 1; k <= 12; k++) { try { const q = this.build(id, 4, k); if (q && q.d === 4 && Array.isArray(q.parts) && q.parts.length >= 2 && !horsCO(state, id, q)) return true; } catch (e) { return false; } } return false; };
-let best = [];
-for (let t = 0; t <= 4 && !best.length; t++)
-for (const id of ids.filter((x) => tier(x) === t).sort((a, b) => score(a) - score(b))) { if (real(id)) best.push(id); if (best.length >= 3) break; }
-if (!best.length) return null;
-const n = +week.split("-")[1], id = best[n % best.length];
-state.weeklyPick = { week, id, v: 4, now: nowSig };
-return id;
-},
-
-isProvisional(state) { return state.elo.n < 20; },
-
-themeLevels(state) {
-const out = {};
-for (const [id, s] of Object.entries(state.notions)) {
-if (s.status !== "vu" && s.status !== "encours") continue;
-const th = NOTIONS.find((n) => n.id === id).theme;
-(out[th] = out[th] || []).push(s.m);
-}
-return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length]));
-},
+const TSIG={
+1:[
+()=>{const a=pk([2,3,4,5,-2,-3,-4]),z=R.int(-7,7)||3,b=-a*z;
+return QN("Dans le tableau de signes de "+M("f(x) = "+lin(a,b))+", pour quelle valeur de "+M("x")+" le signe change-t-il ?",z,"Le signe change là où "+M("f(x) = 0")+" : "+M(lin(a,b)+" = 0 \\iff x = "+nf(z))+".",
+{ctx:"zero-affine",guide:[GS("On résout "+M(lin(a,b)+" = 0")+" : "+M(nf(a)+"x")+" = ?",-b,M(nf(-b))+"."),GS(M("x")+" = ?",z,M(nf(z))+".")],traps:[TR(-z,"Attention au signe : "+nt(a)+"x = "+nt(-b)+"."),TR(b,"Le changement de signe a lieu en x = −b/a, pas en b.")]});},
+()=>{const a=pk([2,3,4,-2,-3,-1]),z=nz(-6,6),b=-a*z,op=pk([">","<"]),ivs=signSet([[a,b]],[],op);
+return QS("Pour quelles valeurs de "+M("x")+" a-t-on "+M(lin(a,b)+" "+OPT[op]+" 0")+" ?"+SETQ,ivs,"Zéro en "+M("x = "+nf(z))+" ; le coefficient de "+M("x")+" est "+(a>0?"positif : "+M("-")+" puis "+M("+"):"négatif : "+M("+")+" puis "+M("-"))+". Donc "+M(IV(ivs))+".",
+{ctx:"signe-affine",guide:[GS("Valeur qui annule "+M(lin(a,b))+" ?",z,M(nf(z))+"."),GS("Signe de "+M(lin(a,b))+" pour "+M("x")+" très grand : 1 pour « + », −1 pour « − » ?",a>0?1:-1,"Même signe que "+M("a = "+nf(a))+" (à droite du zéro)."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(complement(ivs),"C'est l'autre côté : regarde le signe du coefficient de x ("+nt(a)+")."),TS(signSet([[Math.abs(a),-Math.abs(a)*z]],[],op),"Avec un coefficient négatif, les signes sont « + » puis « − ».")]});},
+()=>{const[f1,f2]=twoFac(true),z1=zero(f1),z2=zero(f2);
+return QSet("On veut dresser le tableau de signes de "+M("P(x) = "+facT(f1)+facT(f2))+". Quelles valeurs de "+M("x")+" faut-il placer dans la première ligne ? (Sépare-les par « ; ».)",[z1,z2],"Ce sont les valeurs qui annulent un facteur : "+M(facS(f1).replace(/−/g,"-")+" = 0 \\iff x = "+nf(z1))+" et "+M(facS(f2).replace(/−/g,"-")+" = 0 \\iff x = "+nf(z2))+".",
+{ctx:"valeurs-ligne",guide:[GS("Zéro de "+M(lin(...f1))+" ?",z1,M(nf(z1))+"."),GS("Zéro de "+M(lin(...f2))+" ?",z2,M(nf(z2))+".")],traps:[TSet([-z1,-z2],"Le zéro de x − a est a (et non −a)."),TSet([f1[1],f2[1]],"On cherche x tel que chaque facteur s'annule, pas les nombres de l'expression.")]});},
+],
+2:[
+()=>{const[f1,f2]=twoFac(false),op=pk([">","<",">=","<="]),ivs=signSet([f1,f2],[],op),z1=zero(f1),z2=zero(f2);
+return QS("Résous "+M(facT(f1)+facT(f2)+" "+OPT[op]+" 0")+" à l'aide d'un tableau de signes."+SETQ,ivs,"Zéros : "+M(nf(z1))+" et "+M(nf(z2))+". Le produit est positif à l'extérieur des zéros et négatif entre eux. "+M("S = "+IV(ivs))+".",
+{ctx:"produit",fig:signTable([[facS(f1),z1],[facS(f2),z2]],"produit"),guide:[GS("Plus petit zéro ?",z1,M(nf(z1))+"."),GS("Plus grand zéro ?",z2,M(nf(z2))+"."),GS("Signe du produit entre les deux zéros : 1 pour « + », −1 pour « − » ?",-1,"Un facteur positif et un négatif : « − »."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(complement(ivs),"C'est l'ensemble contraire : le produit est négatif entre les zéros, positif à l'extérieur.")]});},
+()=>{let f1,f2;do{[f1,f2]=twoFac(true);}while(f1[0]*f2[0]>0);const op=pk([">","<",">=","<="]),ivs=signSet([f1,f2],[],op),z1=zero(f1),z2=zero(f2);
+return QS("Résous "+M(facT(f1)+facT(f2)+" "+OPT[op]+" 0")+"."+SETQ,ivs,"Zéros "+M(nf(z1))+" et "+M(nf(z2))+". Un des coefficients de "+M("x")+" est négatif : le produit est négatif à l'extérieur des zéros, positif entre eux. "+M("S = "+IV(ivs))+".",
+{ctx:"produit-negatif",fig:signTable([[facS(f1),z1],[facS(f2),z2]],"produit"),guide:[GS("Le facteur de coefficient négatif est positif à gauche de son zéro. Signe du produit pour x très grand : 1 ou −1 ?",-1,"Un facteur « + », l'autre « − » : « − »."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(complement(ivs),"Attention au facteur dont le coefficient de x est négatif : son signe est « + » puis « − »."),TS(signSet([[Math.abs(f1[0]),Math.abs(f1[0])*-z1],[Math.abs(f2[0]),Math.abs(f2[0])*-z2]],[],op),"Avec un coefficient négatif, les signes du facteur sont inversés.")]});},
+()=>{const k=pk([1,2,3,-1,-2]),z=nz(-7,7),op=pk([">","<",">=","<="]),f1=[k,0],f2=[1,-z],ivs=signSet([f1,f2],[],op),A=k,B=-k*z;
+return QS("Résous "+M((A===1?"":A===-1?"-":A)+"x^2"+sg(B).replace(/(\d)$/,"$1x")+" "+OPT[op]+" 0")+" (factorise d'abord)."+SETQ,ivs,M((A===1?"":A===-1?"-":A)+"x^2"+sg(B)+"x = "+nf(k)+"x(x"+sg(-z)+")").replace("1x(","x(").replace("-1x(","-x(")+" ; zéros "+M("0")+" et "+M(nf(z))+". "+M("S = "+IV(ivs))+".",
+{ctx:"factoriser",guide:[GSet("Valeurs qui annulent l'expression (factorise par x) ?",[0,z],M("0")+" et "+M(nf(z))+"."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(complement(ivs),"Vérifie le signe du coefficient de x² : il donne le signe à l'extérieur des zéros."),TS(signSet([[1,-z]],[],op),"On ne divise pas par x (son signe change) : on factorise et on fait un tableau de signes.")]});},
+],
+3:[
+()=>{const[f1,f2]=twoFac(false),swap=R.rand()<0.5,nu=swap?f2:f1,de=swap?f1:f2,op=pk([">=","<=",">","<"]),ivs=signSet([nu],[de],op),zn=zero(nu),zd=zero(de);
+return QS("Résous "+M("\\frac{"+lin(...nu)+"}{"+lin(...de)+"} "+OPT[op]+" 0")+"."+SETQ,ivs,"Zéro du numérateur "+M(nf(zn))+", valeur interdite "+M(nf(zd))+" (double barre, toujours exclue). Le quotient a le signe du produit. "+M("S = "+IV(ivs))+".",
+{ctx:"quotient",fig:signTable([[facS(nu),zn],[facS(de),zd,true]],"quotient"),guide:[GS("Valeur interdite (dénominateur nul) ?",zd,M(nf(zd))+" : elle est toujours exclue (crochet ouvert)."),GS("Zéro du numérateur ?",zn,M(nf(zn))+(op.length===2?" : inclus, car l'inégalité est large.":" : exclu, l'inégalité est stricte.")),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(complement(ivs).map(([a,ai,b,bi])=>[a,ai&&Math.abs(a-zd)>1e-9,b,bi&&Math.abs(b-zd)>1e-9]),"C'est l'ensemble contraire : refais les signes colonne par colonne.")]});},
+()=>{let f1,f2;do{[f1,f2]=twoFac(true);}while(f1[0]*f2[0]>0);const swap=R.rand()<0.5,nu=swap?f2:f1,de=swap?f1:f2,op=pk([">=","<=",">","<"]),ivs=signSet([nu],[de],op),zn=zero(nu),zd=zero(de);
+return QS("Résous "+M("\\frac{"+lin(...nu)+"}{"+lin(...de)+"} "+OPT[op]+" 0")+"."+SETQ,ivs,"Zéro du numérateur "+M(nf(zn))+", valeur interdite "+M(nf(zd))+". Un des coefficients de "+M("x")+" est négatif : les signes de ce facteur sont « + » puis « − ». "+M("S = "+IV(ivs))+".",
+{ctx:"quotient-negatif",guide:[GS("Valeur interdite ?",zd,M(nf(zd))+"."),GS("Signe du quotient pour x très grand : 1 ou −1 ?",-1,"Un facteur « + », l'autre « − » : « − »."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(signSet([[Math.abs(nu[0]),-Math.abs(nu[0])*zn]],[[Math.abs(de[0]),-Math.abs(de[0])*zd]],op),"Un coefficient de x est négatif : ce facteur est positif à gauche de son zéro.")]});},
+()=>{const z=nz(-5,5),k=pk([2,3,4,5,6]),c=pk([1,2,-1,-2]),op=pk([">=","<=",">","<"]),nu=[-c,k+c*z],de=[1,-z];
+if(nu[0]===0||Math.abs(zero(nu)-z)<1e-9)return null;const ivs=signSet([nu],[de],op);
+return QS("Résous "+M("\\frac{"+k+"}{x"+sg(-z)+"} "+OPT[op]+" "+c)+" (ramène à « … "+OPT[op].replace("\\ge","≥").replace("\\le","≤")+" 0 »)."+SETQ,ivs,M("\\frac{"+k+"}{x"+sg(-z)+"} - "+par(c)+" = \\frac{"+lin(...nu)+"}{x"+sg(-z)+"}")+" ; zéro "+M(fT(zero(nu)))+", valeur interdite "+M(nf(z))+". "+M("S = "+IV(ivs))+".",
+{ctx:"ramener",guide:[GS("Une seule fraction : numérateur de "+M("\\frac{"+k+"}{x"+sg(-z)+"} - "+par(c))+", zéro du numérateur ?"+FA,zero(nu),M(k+" - "+par(c)+"(x"+sg(-z)+") = "+lin(...nu))+", nul pour "+M("x = "+fT(zero(nu)))+"."),GS("Valeur interdite ?",z,M(nf(z))+"."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(signSet([[c,k-c*z].map((v,i)=>(i?v:v))],[],op===">="?"<=":op==="<="?">=":op===">"?"<":">"),"On ne multiplie pas par ("+(z===0?"x":z<0?"x + "+nt(-z):"x − "+nt(z))+") : son signe change. On ramène tout d'un côté."),TS(signSet([[c,-k-c*z].map((v)=>v)],[],op),"On ne « fait pas passer » le dénominateur : on écrit une seule fraction comparée à 0.")]});},
+],
 };
 
 
-if (typeof LESSONS !== "undefined") for (const L of Object.values(LESSONS)) if (L && typeof L === "object") { for (const k of ["intro", "regle", "piege"]) if (typeof L[k] === "string") L[k] = colonBreak(L[k]); if (Array.isArray(L.exemple)) L.exemple = L.exemple.map(colonBreak); }
-if (typeof ACTIVE !== "undefined") for (const A of Object.values(ACTIVE)) if (A && A.predict) A.predict.why = colonBreak(A.predict.why);
-
-
-
-
-
-(function () {
-const plan0 = Engine.planSession, one0 = Engine.oneLesson, P = () => (typeof PRIM !== "undefined" ? PRIM : null);
-
-
-Engine.planSession = function (state, format) { const p = plan0.call(this, state, format), X = P(); if (X) X.note(state); return X ? (state.placedOn === day() ? X.strip(p) : X.inject(state, X.vary(state, X.strip(p)))) : p; };
-Engine.oneLesson = function (state, plan, n) { const X = P(); return X ? X.inject(state, X.vary(state, one0.call(this, state, X.strip(plan), n))) : one0.call(this, state, plan, n); };
-})();
-
-
-
-
-
-
-
-
-
-const Parents = {
-KEY: "m2m-parents",
-OLD: 10,
-cur: null,
-load() {
-try { const x = JSON.parse(localStorage.getItem(this.KEY) || "null"); if (x && Array.isArray(x.kids)) return x; } catch (e) {}
-return { kids: [], last: null };
-},
-store(x) { try { localStorage.setItem(this.KEY, JSON.stringify(x)); return true; } catch (e) { return false; } },
-url(code) { return location.origin + location.pathname + "#parent=" + code; },
-newId() { return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); },
-fmt(d) { return d.slice(8, 10) + "." + d.slice(5, 7) + "." + d.slice(0, 4); },
-
-
-async open(code) {
-const raw = await Backup.read(code);
-if (!raw || raw.v !== 1 || !raw.p) throw new Error("code");
-if (typeof window.ensurePacks === "function") { try { await window.ensurePacks(raw.p); } catch (e) {} }
-return { raw, s: Backup.unpack(raw, raw.t || day()) };
-},
-label(id) { const n = typeof NOTIONS !== "undefined" && NOTIONS.find((x) => x.id === id); return (n && n.label) || ""; },
-
-problem(code) {
-let q = null;
-try { q = Engine.fromCode(code); } catch (e) { q = null; }
-if (!q) return null;
-const n = NOTIONS.find((x) => x.id === q.id), y = (n && n.CH && n.CH[0]) || 12;
-q = Engine.finalize({ profile: { system: "CH", grade: y } }, q.id, q);
-return q;
-},
-
-week(s, t) {
-const w = Engine.week(s, t), lim = addDays(t, -6);
-const dates = new Set((s.history || []).filter((x) => x && x.n > 0 && x.date >= lim && x.date <= t).map((x) => x.date));
-const days = [...Array(7)].map((_, i) => addDays(t, i - 6)).map((d) => ({ d, on: dates.has(d) }));
-const ids = [];
-for (const [cid, r] of Object.entries(s.comps || {})) { const id = cid.split(":")[0]; if (r && r.last && r.last >= lim && r.last <= t && !ids.includes(id) && this.label(id)) ids.push(id); }
-const now = (s.now && Array.isArray(s.now.ids) ? s.now.ids : []).filter((id) => this.label(id));
-let fete = null;
-if (w.cons.length) fete = { ic: "🏅", txt: "Une notion maîtrisée : <b>" + esc(this.label(w.cons[0]) || "") + "</b>" + (w.cons.length > 1 ? " (et " + (w.cons.length - 1) + " autre" + (w.cons.length > 2 ? "s" : "") + ")" : "") + "." };
-else if (w.fixed) fete = { ic: "✨", txt: w.fixed > 1 ? w.fixed + " pépites polies : des erreurs réussies à nouveau du premier coup." : "Une pépite polie : une erreur réussie à nouveau du premier coup." };
-else if (w.ups.length) fete = { ic: "📈", txt: "Un progrès en <b>" + esc(w.ups[0].label) + "</b>." };
-else if (w.days) fete = { ic: "💪", txt: w.days + " jour" + (w.days > 1 ? "s" : "") + " de pratique : c'est l'effort qui compte." };
-
-
-const cap = typeof YP !== "undefined" ? YP.cap : 40, ses = typeof YP !== "undefined" ? YP.session : 10;
-const gems = (s.history || []).filter((x) => x && x.n > 0 && x.date >= lim && x.date <= t).reduce((a, x) => a + Math.min(cap, Math.round(x.n + 3 * (x.score || 0)) + ses), 0);
-return { days, n: w.days, ids: ids.slice(0, 4), more: Math.max(0, ids.length - 4), now: now.slice(0, 3), fete, gems, polished: w.fixed || 0 };
-},
-
-curious(s, t) {
-if (typeof Curieux === "undefined") return null;
-const av = Curieux.available(s); if (!av.length) return null;
-const wk = Math.floor(new Date(t + "T12:00:00") / 6048e5);
-return Curieux.build(av[wk % av.length].key, (wk % 9000) + 1);
-},
-story(t, s) {
-if (typeof HISTOIRE === "undefined" || !HISTOIRE.length) return null;
-const L = typeof Histoire !== "undefined" ? HISTOIRE.filter((H) => Histoire.ok(H, s)) : HISTOIRE;
-return L.length ? L[Math.floor(new Date(t + "T12:00:00") / 6048e5) % L.length] : null;
-},
+const TX=[3,4,6,8,12,15,18,22,35,40,-3,-4,-6,-8,-12,-15,-18,-22,-35,-40];
+const VILLES=["Montpellier","Rennes","Angers","Dijon","Grenoble","Tours","Reims","Le Havre","Brest","Limoges"];
+const TAUX={
+1:[
+()=>{const t=pk(TX),cm=r9(1+t/ 100),inv=R.rand()<0.5;
+if(inv)return QN("On multiplie une quantité par "+M(nf(cm))+". Quel est le taux d'évolution correspondant (en %, négatif pour une baisse) ?",t,M(nf(cm)+" = 1 "+sg(t/ 100).replace(" ",""))+" : taux "+M(nf(t)+"\\,\\%")+".",
+{ctx:"cm-vers-taux",guide:[GS("Écart entre le coefficient et 1 : "+M(nf(cm)+" - 1")+" = ?",r9(t/ 100),M(nf(r9(t/ 100)))+"."),GS("En pour cent ?",t,M(nf(t)+"\\,\\%")+".")],traps:[TR(r9(cm*100),"Le coefficient "+nt(cm)+" correspond à "+nt(cm*100)+" % de la valeur de départ : l'évolution, c'est l'écart avec 100 %."),TR(-t,"Coefficient "+(cm>1?"plus grand":"plus petit")+" que 1 : c'est une "+(t>0?"hausse":"baisse")+".")]});
+return QN((t>0?"Augmenter":"Diminuer")+" une quantité de "+PC(Math.abs(t))+" revient à la multiplier par quel nombre (coefficient multiplicateur) ?",cm,M("1 "+(t>0?"+":"-")+" \\frac{"+Math.abs(t)+"}{100} = "+nf(cm))+".",
+{ctx:"taux-vers-cm",guide:[GS(M(Math.abs(t)+"\\,\\%")+" en écriture décimale ?",Math.abs(t)/ 100,M(nf(Math.abs(t)/ 100))+"."),GS("Coefficient multiplicateur ?",cm,M("1 "+(t>0?"+":"-")+" "+nf(Math.abs(t)/ 100)+" = "+nf(cm))+".")],traps:[TR(Math.abs(t)/ 100,"Multiplier par "+nt(Math.abs(t)/ 100)+" donne "+Math.abs(t)+" % de la quantité, pas la quantité "+(t>0?"augmentée":"diminuée")+"."),TR(r9(1-t/ 100),(t>0?"Hausse":"Baisse")+" : on "+(t>0?"ajoute":"retire")+" "+nt(Math.abs(t)/ 100)+" à 1.")]});},
+()=>{const S=pk([["le prix d'un ticket de tram à Strasbourg",[1.6,2,2.5]],["le loyer mensuel d'un studio à Bordeaux",[400,480,560,640]],["le prix d'une baguette dans une boulangerie de Lille",[1,1.2]],["le prix d'un abonnement de vélo en libre-service à Paris",[20,40,80]]]),vd=pk(S[1]),cm=pk([1.25,1.2,1.5,0.8,0.75,1.1,0.9,1.05]),va=r9(vd*cm),diff=R.rand()<0.5;
+if(Math.abs(va*100-Math.round(va*100))>1e-6)return null;
+return diff?QN("En un an, "+S[0]+" passe de "+EUR(vd)+" à "+EUR(va)+". Compare par une différence : de combien d'euros a-t-il varié ? (négatif pour une baisse)",r9(va-vd),"Variation absolue : "+M(eu(va)+" - "+eu(vd)+" = "+eu(r9(va-vd)))+" €.",
+{ctx:"difference",guide:[GS("Valeur d'arrivée moins valeur de départ ?",r9(va-vd),M(eu(r9(va-vd)))+" €.")],traps:[TR(r9(vd-va),"Variation = valeur d'arrivée − valeur de départ (négative pour une baisse)."),TR(cm,"Ça, c'est le quotient (comparaison multiplicative) ; on demande la différence.")]})
+:QN("En un an, "+S[0]+" passe de "+EUR(vd)+" à "+EUR(va)+". Compare par un quotient : par quel nombre a-t-il été multiplié ?",cm,"Coefficient multiplicateur : "+M("\\frac{"+eu(va)+"}{"+eu(vd)+"} = "+nf(cm))+".",
+{ctx:"quotient",guide:[GS("Quotient "+M("\\frac{\\text{arrivée}}{\\text{départ}}")+" = ?",cm,M(nf(cm))+(cm>1?" : plus grand que 1, c'est une hausse.":" : plus petit que 1, c'est une baisse."))],traps:[TR(r9(vd/ va),"On divise la valeur d'arrivée par celle de départ."),TR(r9(va-vd),"Ça, c'est la différence ; on demande le quotient.")]});},
+()=>{const v=pk(VILLES),vd=pk([12000,25000,40000,48000,64000,75000,150000]),t=pk([-8,-5,-4,2,4,5,6,12,15]),va=r9(vd*(1+t/ 100));
+return QN("La population d'une commune proche de "+v+" passe de "+""+M(nf(vd))+" à "+M(nf(va))+" habitants en dix ans. Quel est le taux d'évolution, en % ? (négatif pour une baisse)",t,M("\\frac{"+nf(va)+" - "+nf(vd)+"}{"+nf(vd)+"} = \\frac{"+nf(r9(va-vd))+"}{"+nf(vd)+"} = "+nf(t/ 100))+", soit "+M(nf(t)+"\\,\\%")+".",
+{ctx:"taux-deux-valeurs",guide:[GS("Variation absolue ?",r9(va-vd),M(nf(r9(va-vd)))+" habitants."),GS("Taux en % : "+M("\\frac{"+nf(r9(va-vd))+"}{"+nf(vd)+"} \\times 100")+" = ?",t,M(nf(t)+"\\,\\%")+".")],traps:[TR(r9(va-vd),"Ça, c'est la variation absolue ; le taux la divise par la valeur de départ."),TR(r9(((va-vd)/ va)*100),"On divise par la valeur de DÉPART "+nt(vd)+".")]});},
+],
+2:[
+()=>{const t1=pk([10,20,25,30,50]),t2=pk([-10,-20,-40,-50,10,20]),g=r9(((1+t1/ 100)*(1+t2/ 100)-1)*100),S=pk(["Le prix d'un vélo électrique","Le nombre d'abonnés d'une médiathèque de Caen","Le prix d'un billet de TER","Le chiffre d'affaires d'une crêperie de Quimper"]);
+if(g===0)return null;
+return QN(S+" "+(t1>0?"augmente":"baisse")+" de "+PC(t1)+", puis "+(t2>0?"augmente":"baisse")+" de "+PC(Math.abs(t2))+". Quel est le taux d'évolution global, en % ? (négatif pour une baisse)",g,"On multiplie les coefficients : "+M(nf(1+t1/ 100)+" \\times "+nf(r9(1+t2/ 100))+" = "+nf(r9(1+g/ 100)))+", soit "+M(nf(g)+"\\,\\%")+".",
+{ctx:"successives",guide:[GS("Coefficient de la 1re évolution ?",r9(1+t1/ 100),M(nf(r9(1+t1/ 100)))+"."),GS("Coefficient de la 2e ?",r9(1+t2/ 100),M(nf(r9(1+t2/ 100)))+"."),GS("Coefficient global (produit) ?",r9(1+g/ 100),M(nf(r9(1+g/ 100)))+"."),GS("Taux global en % ?",g,M(nf(g)+"\\,\\%")+".")],traps:[TR(t1+t2,"Les pourcentages successifs ne s'additionnent pas : on multiplie les coefficients."),TR(r9((1+t1/ 100)*(1+t2/ 100)*100),"Le coefficient global "+nt(r9(1+g/ 100))+" correspond à une évolution de "+nt(g)+" %.")]});},
+()=>{const p1=pk([40,45,50,60,70,80]),p2=pk([15,20,25,30,35,40]),v=r9((p1*p2)/ 100),S=pk([["des élèves d'un lycée de Rennes sont des filles","d'entre elles font partie de l'association sportive","des élèves sont des filles inscrites à l'association sportive"],["des clients d'un supermarché de Nancy paient par carte","d'entre eux paient sans contact","des clients paient par carte sans contact"],["des habitants d'un village du Jura ont un vélo","d'entre eux ont un vélo électrique","des habitants ont un vélo électrique"]]);
+return QN(M(p1+"\\,\\%")+" "+S[0]+" et "+M(p2+"\\,\\%")+" "+S[1]+". Quel pourcentage "+S[2]+" ?",v,"Proportion d'une proportion : "+M("\\frac{"+p1+"}{100} \\times \\frac{"+p2+"}{100} = "+nf(v/ 100))+", soit "+M(nf(v)+"\\,\\%")+".",
+{ctx:"pourcentage-de-pourcentage",guide:[GS("En décimal : "+M(nf(p1/ 100)+" \\times "+nf(p2/ 100))+" = ?",r9(v/ 100),M(nf(r9(v/ 100)))+"."),GS("En pour cent ?",v,M(nf(v)+"\\,\\%")+".")],traps:[TR(p2,"Les "+p2+" % sont pris « parmi » un groupe, pas parmi tout le monde."),TR(p1+p2,"Un pourcentage de pourcentage se multiplie.")]});},
+()=>{const t=pk([20,25,-20,-25,5,-10,50,-40]),cm=r9(1+t/ 100),vd=pk([80,120,160,240,360,400,640]),va=r9(vd*cm),S=pk(["une trottinette","un forfait de ski à Chamonix","une console de jeux","une nuit d'hôtel à Annecy"]);
+if(Math.abs(va*100-Math.round(va*100))>1e-6)return null;
+return QN("Après "+(t>0?"une hausse":"une baisse")+" de "+PC(Math.abs(t))+", le prix d'"+S+" est de "+EUR(va)+". Quel était le prix avant "+(t>0?"la hausse":"la baisse")+" (en €) ?",vd,"Prix initial × "+M(nf(cm))+" = "+M(eu(va))+", donc prix initial "+M("= \\frac{"+eu(va)+"}{"+nf(cm)+"} = "+eu(vd))+" €.",
+{ctx:"valeur-initiale",guide:[GS("Coefficient multiplicateur ?",cm,M(nf(cm))+"."),GS("On divise : "+M("\\frac{"+eu(va)+"}{"+nf(cm)+"}")+" = ?",vd,M(eu(vd))+" €.")],traps:[TR(r9(va*(1-t/ 100)),"On ne retire pas "+Math.abs(t)+" % du nouveau prix : le pourcentage porte sur l'ancien. On divise par le coefficient."),TR(r9(va*cm),"On divise par le coefficient (on remonte l'évolution).")]});},
+],
+3:[
+()=>{const[t,r]=pk([[25,-20],[100,-50],[-20,25],[-50,100],[60,-37.5],[150,-60],[-75,300],[300,-75],[-60,150],[-37.5,60]]);
+return QN("Le prix d'une action a "+(t>0?"augmenté":"baissé")+" de "+PC(Math.abs(t))+". Quel taux d'évolution le ramènerait à sa valeur de départ ? (taux réciproque, en %, négatif pour une baisse)",r,"Coefficient "+M(nf(r9(1+t/ 100)))+" ; coefficient réciproque "+M("\\frac{1}{"+nf(r9(1+t/ 100))+"} = "+nf(r9(1+r/ 100)))+" : taux "+M(nf(r)+"\\,\\%")+".",
+{ctx:"reciproque",guide:[GS("Coefficient de l'évolution ?",r9(1+t/ 100),M(nf(r9(1+t/ 100)))+"."),GS("Coefficient réciproque (l'inverse) ?",r9(1+r/ 100),M(nf(r9(1+r/ 100)))+"."),GS("Taux réciproque en % ?",r,M(nf(r)+"\\,\\%")+".")],traps:[TR(-t,"Une baisse de "+Math.abs(t)+" % ne compense pas une hausse de "+Math.abs(t)+" % : le pourcentage ne porte pas sur la même valeur.")]});},
+()=>{const t=pk([2,3,4,5,-2,-3,-5]),n=R.int(3,6),g=(Math.pow(1+t/ 100,n)-1)*100;
+return QN("Le nombre d'élèves d'un collège de Toulouse "+(t>0?"augmente":"baisse")+" de "+PC(Math.abs(t))+" par an pendant "+n+" ans. Quel est le taux d'évolution global, en % (arrondi au dixième, négatif pour une baisse) ?",g,"Coefficient global "+M(nf(r9(1+t/ 100))+"^{"+n+"} \\approx "+nf(+(1+g/ 100).toFixed(4)))+", soit environ "+M(nf(+g.toFixed(1))+"\\,\\%")+".",
+{ctx:"repetees",round:0.1,guide:[GS("Coefficient annuel ?",r9(1+t/ 100),M(nf(r9(1+t/ 100)))+"."),GS("Coefficient global "+M(nf(r9(1+t/ 100))+"^{"+n+"}")+" (au dix-millième) ?",+(1+g/ 100).toFixed(4),M("\\approx "+nf(+(1+g/ 100).toFixed(4)))+".",0.0001),GS("Taux global en % (au dixième) ?",g,M("\\approx "+nf(+g.toFixed(1))+"\\,\\%")+".",0.1)],
+traps:[TR(n*t,"On n'additionne pas "+n+" fois "+t+" % : on multiplie "+n+" fois par "+nt(r9(1+t/ 100))+"."),TR(+((Math.pow(1+t/ 100,n-1)-1)*100).toFixed(1),"Il y a "+n+" évolutions, donc la puissance "+n+".")]});},
+()=>{const t1=pk([25,20,-20,60,50]),cm2=pk([0.72,0.8,0.9,1.2,1.25,0.75]),g=r9(((1+t1/ 100)*cm2-1)*100),t2=r9((cm2-1)*100);
+if(Math.abs(g*10-Math.round(g*10))>1e-6||g===0||t2===-t1)return null;
+return QN("Le prix d'un panier de fruits au marché de Nice "+(t1>0?"augmente":"baisse")+" de "+PC(Math.abs(t1))+" en juin, puis évolue encore en juillet. Sur les deux mois, l'évolution globale est de "+PC(g)+". Quel est le taux d'évolution de juillet, en % ? (négatif pour une baisse)",t2,"Coefficient global "+M(nf(r9(1+g/ 100)))+" ; coefficient de juillet "+M("\\frac{"+nf(r9(1+g/ 100))+"}{"+nf(r9(1+t1/ 100))+"} = "+nf(cm2))+", soit "+M(nf(t2)+"\\,\\%")+".",
+{ctx:"taux-inconnu",guide:[GS("Coefficient global ?",r9(1+g/ 100),M(nf(r9(1+g/ 100)))+"."),GS("Coefficient de juillet "+M("\\frac{"+nf(r9(1+g/ 100))+"}{"+nf(r9(1+t1/ 100))+"}")+" = ?",cm2,M(nf(cm2))+"."),GS("Taux de juillet en % ?",t2,M(nf(t2)+"\\,\\%")+".")],traps:[TR(r9(g-t1),"On ne soustrait pas les pourcentages : on divise les coefficients.")]});},
+],
 };
 
 
-function parentCard() {
-return `<div class="card flat stack par-card"><div class="eyebrow">👪 Mes parents</div>
-    <p class="small muted">Montre ta semaine à tes parents, et propose-leur de résoudre avec toi un problème qui t'a résisté.</p>
-    <button type="button" class="btn-sec" id="parentgo">👪 Envoyer à mes parents</button></div>`;
-}
-document.addEventListener("click", (e) => { if (e.target && e.target.closest && e.target.closest("#parentgo")) screenParentShare(); });
-async function screenParentShare() {
-const back = () => { homeTab = "prog"; screenHome(); };
-if (!state) return;
-if (!state.pid) { state.pid = Parents.newId(); save(); }
-h(`${brand}<h2>Envoyer à <span class="mark">mes parents</span></h2><p class="muted">Préparation du lien…</p>`);
-let code = null;
-try { code = await Backup.encode(state); } catch (e) { code = null; }
-if (!code) { h(`${brand}<div class="card flat"><p>Impossible de créer le lien sur ce navigateur.</p></div><button class="btn-primary btn-big" id="pback">Retour</button>`); document.getElementById("pback").onclick = back; return; }
-const url = Parents.url(code), qr = url.length <= 2000 && typeof QR !== "undefined" ? QR.svg(url) : "";
-const nC = Math.min(3, (state.carnet || []).length);
-h(`${brand}<h2>Envoyer à <span class="mark">mes parents</span></h2>
-  <p class="muted">Tes parents recevront un lien. Il s'ouvre sur leur téléphone, sans compte. Rien n'est gardé sur un serveur : tout est dans le lien.</p>
-  <div class="card flat stack par-see"><b>👀 Ce qu'ils verront</b><ul class="plain par-list">
-    <li>✅ Combien de jours tu t'es entraîné·e cette semaine, et combien de pépites tu as trouvées et polies</li>
-    <li>✅ Les notions que tu as travaillées (leur nom, pas tes résultats)</li>
-    <li>✅ Une réussite à fêter</li>
-    <li>✅ ${nC ? (nC > 1 ? nC + " problèmes de tes pépites à polir, pour les résoudre" : "1 problème de tes pépites à polir, pour le résoudre") + " avec toi (avec des indices, pas la réponse d'abord)" : "Rien à polir : pas de problème à résoudre ensemble"}</li>
-    <li>✅ Une question curieuse à faire en famille, et des conseils pour t'aider</li></ul>
-    <b>🙈 Ce qu'ils ne verront pas</b><ul class="plain par-list">
-    <li>✖ Ton Mathélo ni tes notes de compétences</li>
-    <li>✖ La liste de toutes tes erreurs, ni tes réponses</li>
-    <li>✖ Les heures où tu t'entraînes</li></ul>
-    <p class="small muted">Ils ne peuvent rien changer à ta progression. Le lien montre ta semaine d'aujourd'hui : renvoie-en un nouveau la semaine prochaine.</p></div>
-  <div class="row par-row">${navigator.share ? '<button class="btn-primary" id="pshare">📤 Envoyer le lien</button>' : ""}<button class="${navigator.share ? "btn-sec" : "btn-primary"}" id="pcopy">Copier le lien</button></div>
-  <span class="small muted" id="pmsg"></span>
-  ${qr ? `<details class="card flat par-qr"><summary>Montrer un QR code</summary><p class="small muted">Ton parent le scanne avec l'appareil photo de son téléphone.</p><div class="qrwrap">${qr}</div></details>` : ""}
-  <button class="btn-ghost" id="ppreview">Voir la page de mes parents</button>
-  <button class="btn-primary btn-big" id="pback">Retour</button>`);
-const $ = (x) => document.getElementById(x), msg = $("pmsg");
-if ($("pshare")) $("pshare").onclick = () => navigator.share({ title: "Ma semaine de maths", text: "Ma semaine sur " + APP_NAME + " (ouvre ce lien) :", url }).catch(() => {});
-$("pcopy").onclick = async () => { try { await navigator.clipboard.writeText(url); msg.textContent = "Lien copié : colle-le dans un message à tes parents."; } catch (e) { msg.textContent = "Copie impossible ici : utilise le QR code."; } };
-$("ppreview").onclick = () => screenParentView(null, { code, preview: true, back: () => screenParentShare() });
-$("pback").onclick = back;
-}
+const PN=(x,y,n)=>M(n+"("+nf(x)+" \\,;\\, "+nf(y)+")");
+const VC=(n,u)=>M("\\vec{"+n+"}\\begin{pmatrix} "+nf(u[0])+" \\\\ "+nf(u[1])+" \\end{pmatrix}");
+const VB=(n)=>"\\overrightarrow{"+n+"}";
+const PAIRQ=" Réponds « x ; y ».";
+const VECT={
+1:[
+()=>{let u1,u2,x0,y0;do{u1=nz(-5,5);u2=nz(-4,4);x0=R.int(0,8);y0=R.int(0,6);}while(x0+u1<0||x0+u1>8||y0+u2<0||y0+u2>6||Math.abs(u1)===Math.abs(u2));
+return QP("Lis les coordonnées du vecteur "+M("\\vec{u}")+" dessiné sur le quadrillage (une case = une unité)."+PAIRQ,[u1,u2],"De l'origine à l'extrémité de la flèche : "+M(nf(u1))+" horizontalement, "+M(nf(u2))+" verticalement : "+M("\\vec{u}\\begin{pmatrix} "+u1+" \\\\ "+u2+" \\end{pmatrix}")+".",
+{ctx:"lire",fig:vecGrid([[x0,y0,u1,u2,"u"]],[],[0,8],[0,6]),guide:[GS("Déplacement horizontal (vers la droite : positif) ?",u1,M(nf(u1))+"."),GS("Déplacement vertical (vers le haut : positif) ?",u2,M(nf(u2))+".")],traps:[TP([u2,u1],"D'abord l'abscisse (horizontal), puis l'ordonnée (vertical)."),TP([-u1,-u2],"On part de l'origine de la flèche vers sa pointe."),TP([x0+u1,y0+u2],"Ce sont les coordonnées de la pointe ; un vecteur, c'est un déplacement.")]});},
+()=>{const A=[R.int(-6,6),R.int(-6,6)],B=[R.int(-6,6),R.int(-6,6)],u=[B[0]-A[0],B[1]-A[1]];if(!u[0]||!u[1])return null;
+return QP("On donne "+PN(A[0],A[1],"A")+" et "+PN(B[0],B[1],"B")+". Calcule les coordonnées du vecteur "+M(VB("AB"))+"."+PAIRQ,u,M(VB("AB")+"\\begin{pmatrix} x_B - x_A \\\\ y_B - y_A \\end{pmatrix} = \\begin{pmatrix} "+nf(B[0])+" - "+par(A[0])+" \\\\ "+nf(B[1])+" - "+par(A[1])+" \\end{pmatrix} = \\begin{pmatrix} "+u[0]+" \\\\ "+u[1]+" \\end{pmatrix}")+".",
+{ctx:"ab",guide:[GS(M("x_B - x_A")+" = ?",u[0],M(nf(B[0])+" - "+par(A[0])+" = "+u[0])+"."),GS(M("y_B - y_A")+" = ?",u[1],M(u[1])+".")],traps:[TP([-u[0],-u[1]],"C'est "+"BA"+" : pour AB, on fait « arrivée − départ », B − A."),TP([A[0]+B[0],A[1]+B[1]],"On soustrait les coordonnées (B − A), on ne les additionne pas.")]});},
+()=>{const u=[nz(-6,6),nz(-6,6)],v=[nz(-6,6),nz(-6,6)],w=[u[0]+v[0],u[1]+v[1]];if(!w[0]||!w[1])return null;const[P,Q,S]=pk([["A","B","C"],["E","F","G"],["R","S","T"]]);
+return QP("On sait que "+M(VB(P+Q)+"\\begin{pmatrix} "+u[0]+" \\\\ "+u[1]+" \\end{pmatrix}")+" et "+M(VB(Q+S)+"\\begin{pmatrix} "+v[0]+" \\\\ "+v[1]+" \\end{pmatrix}")+". Calcule les coordonnées de "+M(VB(P+S))+"."+PAIRQ,w,"Relation de Chasles : "+M(VB(P+S)+" = "+VB(P+Q)+" + "+VB(Q+S))+", donc "+M("\\begin{pmatrix} "+u[0]+" + "+par(v[0])+" \\\\ "+u[1]+" + "+par(v[1])+" \\end{pmatrix} = \\begin{pmatrix} "+w[0]+" \\\\ "+w[1]+" \\end{pmatrix}")+".",
+{ctx:"chasles",guide:[GS("Chasles : "+M(VB(P+S)+" = "+VB(P+Q)+" + "+VB(Q+S))+". Abscisse ?",w[0],M(u[0]+" + "+par(v[0])+" = "+w[0])+"."),GS("Ordonnée ?",w[1],M(w[1])+".")],traps:[TP([u[0]-v[0],u[1]-v[1]],"Chasles : on additionne "+P+Q+" et "+Q+S+"."),TP([v[0]-u[0],v[1]-u[1]],"On additionne les deux vecteurs (pas de soustraction).")]});},
+],
+2:[
+()=>{const u=[nz(-5,5),nz(-5,5)],v=[nz(-5,5),nz(-5,5)],k=pk([2,3,-2,-3]),m=pk([1,-1,2,-2,3]),w=[k*u[0]+m*v[0],k*u[1]+m*v[1]];
+const cm=(c)=>(c===1?" + ":c===-1?" - ":c<0?" - "+-c:" + "+c);
+return QP("On donne "+VC("u",u)+" et "+VC("v",v)+". Calcule les coordonnées de "+M(k+"\\vec{u}"+cm(m)+"\\vec{v}")+"."+PAIRQ,w,"Coordonnée par coordonnée : "+M(k+" \\times "+par(u[0])+cm(m)+(Math.abs(m)===1?"":"\\times ")+par(v[0])+" = "+w[0])+" et "+M(k+" \\times "+par(u[1])+cm(m)+(Math.abs(m)===1?"":"\\times ")+par(v[1])+" = "+w[1])+".",
+{ctx:"combinaison",guide:[GP("Coordonnées de "+M(k+"\\vec{u}")+" ?",[k*u[0],k*u[1]],M("("+k*u[0]+" \\,;\\, "+k*u[1]+")")+"."),GP("Coordonnées de "+M(k+"\\vec{u}"+cm(m)+"\\vec{v}")+" ?",w,M("("+w[0]+" \\,;\\, "+w[1]+")")+".")],traps:[TP([k*u[0]+m*v[0],u[1]+m*v[1]],"Le nombre "+k+" multiplie les deux coordonnées de u."),TP([k*u[0]-m*v[0],k*u[1]-m*v[1]],"Attention au signe devant v.")]});},
+()=>{const A=[R.int(-5,3),R.int(-5,3)],B=[A[0]+R.int(2,6),A[1]+nz(-3,3)],C=[B[0]+nz(-3,3),B[1]+R.int(2,5)],D=[A[0]+C[0]-B[0],A[1]+C[1]-B[1]];
+return QP("On donne "+PN(A[0],A[1],"A")+", "+PN(B[0],B[1],"B")+" et "+PN(C[0],C[1],"C")+". Calcule les coordonnées du point "+M("D")+" tel que "+M("ABCD")+" soit un parallélogramme."+PAIRQ,D,M("ABCD")+" est un parallélogramme si "+M(VB("AD")+" = "+VB("BC"))+". "+M(VB("BC")+"\\begin{pmatrix} "+(C[0]-B[0])+" \\\\ "+(C[1]-B[1])+" \\end{pmatrix}")+", donc "+M("D("+nf(A[0])+" + "+par(C[0]-B[0])+" \\,;\\, "+nf(A[1])+" + "+par(C[1]-B[1])+") = ("+D[0]+" \\,;\\, "+D[1]+")")+".",
+{ctx:"parallelogramme",
+guide:[GP("Coordonnées de "+M(VB("BC"))+" ?",[C[0]-B[0],C[1]-B[1]],M("("+(C[0]-B[0])+" \\,;\\, "+(C[1]-B[1])+")")+"."),GP("On reporte depuis A : "+M("D = A + "+VB("BC"))+" ?",D,M("D("+D[0]+" \\,;\\, "+D[1]+")")+".")],
+traps:[TP([B[0]+C[0]-A[0],B[1]+C[1]-A[1]],"L'ordre des sommets compte : ABCD, donc AD = BC (D est l'image de A)."),TP([(A[0]+C[0])/ 2,(A[1]+C[1])/ 2],"Ça, c'est le centre du parallélogramme (milieu de [AC]).")]});},
+()=>{const A=[R.int(-5,5),R.int(-5,5)],u=[nz(-4,4),nz(-4,4)],k=pk([2,3,-1,-2]),Mx=[A[0]+k*u[0],A[1]+k*u[1]],B=[A[0]+u[0],A[1]+u[1]];
+return QP("On donne "+PN(A[0],A[1],"A")+" et "+PN(B[0],B[1],"B")+". Calcule les coordonnées du point "+M("M")+" tel que "+M(VB("AM")+" = "+(k===-1?"-":k)+VB("AB"))+"."+PAIRQ,Mx,M(VB("AB")+"\\begin{pmatrix} "+u[0]+" \\\\ "+u[1]+" \\end{pmatrix}")+", "+M(VB("AM")+"\\begin{pmatrix} "+k*u[0]+" \\\\ "+k*u[1]+" \\end{pmatrix}")+", donc "+M("M("+nf(A[0])+" + "+par(k*u[0])+" \\,;\\, "+nf(A[1])+" + "+par(k*u[1])+") = ("+Mx[0]+" \\,;\\, "+Mx[1]+")")+".",
+{ctx:"point-image",guide:[GP("Coordonnées de "+M(VB("AB"))+" ?",u,M("("+u[0]+" \\,;\\, "+u[1]+")")+"."),GP("Coordonnées de "+M(VB("AM"))+" ?",[k*u[0],k*u[1]],M("("+k*u[0]+" \\,;\\, "+k*u[1]+")")+"."),GP(M("M = A + "+VB("AM"))+" ?",Mx,M("M("+Mx[0]+" \\,;\\, "+Mx[1]+")")+".")],
+traps:[TP([k*u[0],k*u[1]],"Ce sont les coordonnées du vecteur AM ; le point M s'obtient en partant de A."),TP([B[0]+k*u[0],B[1]+k*u[1]],"Le vecteur AM part de A, pas de B.")]});},
 
-
-
-function parentRoute() {
-const m = /^#parent(?:=(.+))?$/.exec(location.hash);
-if (!m) return false;
-if (m[1]) parentImport(m[1]); else screenParentView(null);
-return true;
-}
-const parExit = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
-async function parentImport(code) {
-h(`${brand}<div class="eyebrow">👪 Espace parent</div><p class="muted">Ouverture…</p>`);
-let o;
-try { o = await Parents.open(code); } catch (e) {
-h(`${brand}<div class="eyebrow">👪 Espace parent</div><div class="card flat stack"><h3>Ce lien est incomplet</h3><p class="small muted">Il a peut-être été coupé en le copiant. Demandez à votre enfant de vous le renvoyer depuis l'app : Mon trésor → « 👪 Envoyer à mes parents ».</p></div><button class="btn-primary btn-big" id="pxback">Retour</button>`);
-document.getElementById("pxback").onclick = () => (Parents.load().kids.length ? (history.replaceState(null, "", "#parent"), screenParentView(null)) : parExit());
-return;
-}
-code = String(code).trim().replace(/^.*#(r|parent)=/, "").replace(/\s+/g, "");
-const L = Parents.load(), t = o.raw.t || day(), pid = o.raw.pid || null;
-const known = pid && L.kids.find((k) => k.pid === pid);
-const done = (kid, msg) => { history.replaceState(null, "", "#parent"); L.last = kid.id; Parents.store(L); screenParentView(kid.id); if (msg) toast(msg, 3500); };
-if (known) {
-if (known.t && known.t > t) return done(known, "Vous aviez déjà une photo plus récente de " + known.nick + " : elle est gardée.");
-Object.assign(known, { code, t, got: day() });
-return done(known, "Semaine de " + known.nick + " mise à jour.");
-}
-
-const others = L.kids.filter((k) => !pid || !k.pid);
-h(`${brand}<div class="eyebrow">👪 Espace parent</div><h2>La semaine de <span class="mark">votre enfant</span></h2>
-  <div class="card flat stack"><label for="pnick"><b>Comment l'appelez-vous ?</b></label>
-    <span class="small muted">Un prénom ou un surnom. Il reste sur ce téléphone et n'est envoyé nulle part.</span>
-    <input id="pnick" class="par-input" maxlength="24" autocomplete="off" placeholder="Prénom ou surnom">
-    <button class="btn-primary" id="pnew">Voir sa semaine</button></div>
-  ${others.length ? `<div class="card flat stack"><b>C'est un enfant déjà enregistré ?</b><span class="small muted">Ce nouveau lien remplacera son ancienne photo.</span><div class="row par-kids">${others.map((k) => `<button type="button" class="btn-sec" data-kid="${k.id}">${esc(k.nick)}</button>`).join("")}</div></div>` : ""}`);
-const nick = document.getElementById("pnick");
-const add = () => { const v = nick.value.trim().slice(0, 24) || "Mon enfant"; const kid = { id: Parents.newId(), pid, nick: v, code, t, got: day() }; L.kids.push(kid); done(kid); };
-document.getElementById("pnew").onclick = add;
-nick.onkeydown = (e) => { if (e.key === "Enter") add(); };
-app.querySelectorAll("[data-kid]").forEach((b) => (b.onclick = () => { const k = L.kids.find((x) => x.id === b.dataset.kid); if (k.t && k.t > t) return done(k, "Vous aviez déjà une photo plus récente : elle est gardée."); Object.assign(k, { code, t, got: day(), pid: pid || k.pid || null }); done(k, "Semaine de " + k.nick + " mise à jour."); }));
-}
-
-async function screenParentView(id, opt = {}) {
-const L = Parents.load();
-let kid = null, code = opt.code;
-if (!opt.preview) {
-kid = L.kids.find((k) => k.id === id) || L.kids.find((k) => k.id === L.last) || L.kids[0];
-if (!kid) return screenParentEmpty();
-code = kid.code;
-if (L.last !== kid.id) { L.last = kid.id; Parents.store(L); }
-}
-h(`${brand}<div class="eyebrow">👪 Espace parent</div><p class="muted">Ouverture…</p>`);
-let o;
-try { o = await Parents.open(code); } catch (e) { o = null; }
-if (!o) { h(`${brand}<div class="card flat"><p>Ce code ne se lit plus. Demandez un nouveau lien à votre enfant.</p></div><button class="btn-primary btn-big" id="pxback">Retour</button>`); document.getElementById("pxback").onclick = opt.back || parExit; return; }
-const { raw, s } = o, t = raw.t || day(), nick = opt.preview ? "votre enfant" : kid.nick, N = esc(opt.preview ? "votre enfant" : kid.nick);
-const age = daysBetween(t, day()), W = Parents.week(s, t);
-const JR = ["D", "L", "M", "M", "J", "V", "S"];
-const reg = W.n >= 4 ? "Belle régularité !" : W.n ? "Un bon début : quelques minutes par jour suffisent." : "Pas de séance cette semaine-là. Proposez-lui le défi du jour ensemble ?";
-const pbs = (s.carnet || []).slice().reverse().map((x) => ({ x, q: Parents.problem(x.code) })).filter((p) => p.q).slice(0, 3);
-const cur = Parents.curious(s, t), H = Parents.story(t, s);
-const tabs = !opt.preview && L.kids.length > 1 ? `<div class="row par-kids" role="tablist">${L.kids.map((k) => `<button type="button" class="${k.id === kid.id ? "btn-primary" : "btn-sec"} small" data-kid="${k.id}" aria-pressed="${k.id === kid.id}">${esc(k.nick)}</button>`).join("")}</div>` : "";
-const lessonOf = (qid) => {
-const Ls = typeof LESSONS !== "undefined" && LESSONS[qid];
-if (!Ls || !Ls.regle) return "";
-const ex = Array.isArray(Ls.exemple) ? Ls.exemple[0] : Ls.exemple;
-return `<details class="par-fold"><summary>📘 Rappel de cours : ${Ls.titre}</summary><div class="small"><p>${Ls.intro || ""}</p><p>${Ls.regle}</p>${ex ? `<p class="muted">Exemple : ${ex}</p>` : ""}</div></details>`;
+()=>{const[a,b,c]=pk([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[4,3,5],[12,5,13],[9,12,15],[8,15,17]]),u=[a*pk([1,-1]),b*pk([1,-1])];
+return QN("Dans un repère orthonormé, on donne "+VC("u",u)+". Calcule la norme "+M("\\lVert \\vec{u} \\rVert")+".",c,M("\\lVert \\vec{u} \\rVert = \\sqrt{"+par(u[0])+"^2 + "+par(u[1])+"^2} = \\sqrt{"+c*c+"} = "+c)+".",
+{ctx:"norme",guide:[GS("Somme des carrés des coordonnées ?",c*c,M(a*a+" + "+b*b+" = "+c*c)+"."),GS("Norme (racine carrée) ?",c,M("\\sqrt{"+c*c+"} = "+c)+".")],
+traps:[TR(Math.abs(u[0])+Math.abs(u[1]),"La norme n'est pas la somme des coordonnées : c'est la racine de la somme des carrés."),TR(c*c,"Il reste à prendre la racine carrée."),TR(u[0]+u[1],"Les carrés font disparaître les signes : la norme est la racine de la somme des carrés.")]});},
+],
+3:[
+()=>{const u=[nz(-6,6),nz(-6,6)],v=[nz(-6,6),nz(-6,6)],d=u[0]*v[1]-u[1]*v[0];if(d===0||Math.abs(d)===1)return null;
+return QN("On donne "+VC("u",u)+" et "+VC("v",v)+". Calcule le déterminant "+M("\\det(\\vec{u}, \\vec{v})")+". Les vecteurs sont-ils colinéaires ?",d,M("\\det(\\vec{u}, \\vec{v}) = x_u y_v - y_u x_v = "+par(u[0])+" \\times "+par(v[1])+" - "+par(u[1])+" \\times "+par(v[0])+" = "+d)+" : non nul, donc les vecteurs ne sont pas colinéaires.",
+{ctx:"determinant",guide:[GS(M("x_u \\times y_v")+" = ?",u[0]*v[1],M(u[0]*v[1])+"."),GS(M("y_u \\times x_v")+" = ?",u[1]*v[0],M(u[1]*v[0])+"."),GS("Déterminant (différence) ?",d,M(d)+".")],traps:[TR(u[0]*v[0]+u[1]*v[1],"Le déterminant croise : \\(x_u × y_v − y_u × x_v\\)."),TR(u[0]*v[1]+u[1]*v[0],"C'est une différence des produits croisés."),TR(-d,"L'ordre compte : \\(x_u × y_v − y_u × x_v\\).")]});},
+()=>{const a=nz(-5,5),b=nz(-6,6),c=pk([2,3,-2,-3,4]),m=(a*b)/ c;if(!Number.isInteger(m)||m===0||Math.abs(m)===1||m===a)return null;
+return QN("Pour quelle valeur de "+M("m")+" les vecteurs "+M("\\vec{u}\\begin{pmatrix} m \\\\ "+a+" \\end{pmatrix}")+" et "+M("\\vec{v}\\begin{pmatrix} "+b+" \\\\ "+c+" \\end{pmatrix}")+" sont-ils colinéaires ?",m,"Colinéaires si le déterminant est nul : "+M("m \\times "+par(c)+" - "+par(a)+" \\times "+par(b)+" = 0")+", donc "+M(c+"m = "+a*b)+" et "+M("m = "+m)+".",
+{ctx:"parametre",guide:[GS("Déterminant : "+M("m \\times "+par(c)+" - "+par(a)+" \\times "+par(b))+". Calcule "+M(par(a)+" \\times "+par(b))+".",a*b,M(a*b)+" : on résout "+M(c+"m - "+par(a*b)+" = 0")+"."),GS(M("m")+" = ?",m,M(m)+".")],traps:[TR((a*c)/ b,"Le déterminant croise : m × "+par(c)+" − "+par(a)+" × "+par(b)+" = 0."),TR(-m,"Vérifie le signe : "+c+"m = "+a*b+".")]});},
+()=>{const A=[R.int(-4,2),R.int(-4,4)],s=[pk([1,2,3]),nz(-3,3)],k=pk([2,3,-1,-2]),xC=A[0]+k*s[0],y=A[1]+k*s[1],B=[A[0]+s[0],A[1]+s[1]];
+return QN("On donne "+PN(A[0],A[1],"A")+", "+PN(B[0],B[1],"B")+" et "+M("C("+nf(xC)+" \\,;\\, y)")+". Pour quelle valeur de "+M("y")+" les points "+M("A")+", "+M("B")+", "+M("C")+" sont-ils alignés ?",y,M(VB("AB")+"\\begin{pmatrix} "+s[0]+" \\\\ "+s[1]+" \\end{pmatrix}")+" et "+M(VB("AC")+"\\begin{pmatrix} "+(xC-A[0])+" \\\\ "+(A[1]?"y - "+par(A[1]):"y")+" \\end{pmatrix}")+" colinéaires : "+M((s[0]===1?"":s[0])+(A[1]?"(y - "+par(A[1])+")":"y")+" - "+par(s[1])+" \\times "+par(xC-A[0])+" = 0")+", donc "+M("y = "+y)+".",
+{ctx:"alignement",guide:[GP("Coordonnées de "+M(VB("AB"))+" ?",s,M("("+s[0]+" \\,;\\, "+s[1]+")")+"."),GS("Abscisse de "+M(VB("AC"))+" ?",xC-A[0],M(nf(xC)+" - "+par(A[0])+" = "+(xC-A[0]))+" : c'est "+k+" fois "+s[0]+", donc "+M(VB("AC")+" = "+k+VB("AB"))+"."),GS(M("y")+" = ?",y,M(nf(A[1])+" + "+k+" \\times "+par(s[1])+" = "+y)+".")],
+traps:[TR(k*s[1],"Ça, c'est l'ordonnée du vecteur AC ; celle du point C vaut "+M("y_A")+" + "+k*s[1]+"."),TR(A[1]+s[1],"C est plus loin que B : AC = "+k+" AB.")]});},
+],
 };
-const STEPS = pbs.map((p) => (p.q.guide && p.q.guide.length ? p.q.guide.map((g) => `<div>${g.ask}</div>${g.sol ? `<details class="par-fold"><summary class="small">Réponse de cette étape</summary><div class="small">${g.sol}</div></details>` : ""}`) : (splitSol(p.q.sol) || []).map((t2) => `<div>${t2}</div>`)));
-const pbHtml = (p, i) => {
-const q = p.q, x = p.x, lab = Parents.label(q.id);
-const steps = STEPS[i];
-const trap = x.m ? `<div class="par-diag"><b>🔎 Ce que l'app a repéré</b><div class="small">${escT(x.m)}</div></div>` : (q.traps && q.traps[0] && q.traps[0].m ? `<div class="par-diag"><b>🔎 Un piège fréquent ici</b><div class="small">${escT(q.traps[0].m)}</div></div>` : "");
-return `<details class="card flat stack par-pb" ${i === 0 ? "open" : ""}><summary><b>Problème ${i + 1}</b>${lab ? ` · <span class="small">${esc(lab)}</span>` : ""}</summary>
-      <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
-      ${q.parts ? `<ol class="small">${q.parts.map((pp) => `<li>${pp.label}</li>`).join("")}</ol>` : ""}
-      <div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small"><li>« Qu'est-ce qu'on cherche ? »</li><li>« Qu'est-ce que tu sais déjà, dans l'énoncé ? »</li><li>« Tu peux m'expliquer comment tu t'y es pris·e ? »</li></ul></div>
-      ${steps.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si ${N} bloque.</span><div class="par-hints" data-n="0"></div><button type="button" class="btn-sec small par-next" data-pb="${i}">Indice suivant (1 sur ${steps.length})</button></div>` : ""}
-      ${trap}
-      ${lessonOf(q.id)}
-      <details class="par-fold par-sol"><summary>🔑 La solution complète (pour vous)</summary><div class="sol">${q.sol}</div></details>
-      <p class="small muted">Ensuite, ${N} refait ce problème dans l'app, avec d'autres nombres (rubrique « À polir ») : deux réussites de suite du premier coup, et cette pépite est polie.</p></details>`;
+
+
+const d1=(lo,hi)=>R.int(lo*10,hi*10)/ 10;
+const FREF={
+1:[
+()=>{let a,b;do{a=-d1(1,9);b=-d1(1,9);}while(Math.abs(a-b)<0.3||Number.isInteger(a)||Number.isInteger(b));const big=Math.min(a,b);
+return QN("Sans calculer les carrés : lequel des deux nombres "+M(nf(a))+" et "+M(nf(b))+" a le plus grand carré ? Donne ce nombre.",big,"La fonction carré est décroissante sur "+M("]-\\infty \\,;\\, 0]")+" : le plus petit des deux, "+M(nf(big))+", a le plus grand carré ("+M(nf(big)+"^2 = "+nf(r9(big*big)))+").",
+{ctx:"comparer-carres",shownOk:true,guide:[GS("Le plus petit des deux nombres ?",big,M(nf(big))+"."),GS("Sur les négatifs, le carré est décroissant : le plus grand carré est celui de quel nombre ?",big,M(nf(big))+" : plus loin de 0, plus grand carré.")],traps:[TR(a===big?b:a,"Pour des nombres négatifs, le plus grand (le plus proche de 0) a le plus PETIT carré : la fonction carré est décroissante sur ]−∞ ; 0].")]});},
+()=>{const r=pk([4,5,6,7,8,9,11,12,13]),neg=R.rand()<0.2,k=r*r;
+return QSet("Résous "+M("x^2 = "+(neg?"-":"")+nf(k))+". (Sépare les solutions par « ; », ou « aucune ».)",neg?[]:[-r,r],neg?"Un carré est toujours positif ou nul : aucune solution.":"La parabole "+M("y = x^2")+" coupe la droite "+M("y = "+nf(k))+" en deux points : "+M("x = -"+r)+" ou "+M("x = "+r)+".",
+{ctx:neg?"carre-negatif":"carre-egal",guide:neg?[GSet("Un carré peut-il être négatif ? Solutions ?",[],"Non : aucune solution.")]:[GS("Nombre positif dont le carré vaut "+M(nf(k))+" ?",r,M(r)+"."),GSet("Solutions ?",[-r,r],M("-"+r)+" et "+M(r)+".")],
+traps:neg?[TSet([r],"Le carré d'un nombre n'est jamais négatif."),TSet([-r,r],"(−"+r+")² = "+k+", pas −"+k+".")]:[TSet([r],"Il y a deux solutions : "+r+" et −"+r+"."),TSet([k/ 2],"Le carré n'est pas le double.")]});},
+()=>{const neg=R.rand()<0.5,[a,b]=pk([[0.2,0.5],[0.4,2.5],[1.6,2.5],[0.8,1.25],[4,5],[2,8],[0.25,4],[1.5,3]]),A=neg?-b:a,B=neg?-a:b,big=neg?A:A;
+return QN("Sans calculer : lequel des deux nombres "+M(nf(A))+" et "+M(nf(B))+" a le plus grand inverse ? Donne ce nombre.",big,"La fonction inverse est décroissante sur "+(neg?M("]-\\infty \\,;\\, 0["):M("]0 \\,;\\, +\\infty["))+" : le plus petit nombre, "+M(nf(A))+", a le plus grand inverse ("+M("\\frac{1}{"+nf(A)+"} = "+fT(1/ A))+").",
+{ctx:neg?"comparer-inverses-neg":"comparer-inverses",shownOk:true,guide:[GS("La fonction inverse est décroissante sur cet intervalle. Plus petit des deux nombres ?",A,M(nf(A))+"."),GS("Nombre qui a le plus grand inverse ?",A,M(nf(A))+".")],traps:[TR(B,"La fonction inverse est décroissante : le plus grand nombre a le plus petit inverse.")]});},
+],
+2:[
+()=>{const r=pk([2,3,4,5,6,7,9,10]),op=pk(["<=","<"]),k=r*r,ivs=[[-r,op==="<=",r,op==="<="]];
+return QS("Résous "+M("x^2 "+OPT[op]+" "+nf(k))+"."+SETQ,ivs,"La parabole "+M("y = x^2")+" est sous la droite "+M("y = "+nf(k))+" entre ses points d'intersection "+M("x = -"+r)+" et "+M("x = "+r)+" : "+M("S = "+IV(ivs))+".",
+{ctx:"carre-inf",guide:[GSet("Solutions de "+M("x^2 = "+nf(k))+" ?",[-r,r],M("-"+r)+" et "+M(r)+"."),GSS("Ensemble des solutions de l'inéquation ?",ivs,M(IV(ivs))+".")],
+traps:[TS([[-Infinity,false,r,op==="<="]],"Les nombres très négatifs ont un grand carré : (−"+(r+10)+")² > "+k+". Il y a une borne de chaque côté."),TS([[-Infinity,false,-r,op==="<="],[r,op==="<=",Infinity,false]],"C'est l'ensemble des x dont le carré est PLUS GRAND.")]});},
+()=>{const r=pk([2,3,4,5,6,8,10]),op=pk([">",">="]),k=r*r,I=op===">=",ivs=[[-Infinity,false,-r,I],[r,I,Infinity,false]];
+return QS("Résous "+M("x^2 "+OPT[op]+" "+nf(k))+"."+SETQ,ivs,"Le carré dépasse "+M(nf(k))+" quand "+M("x")+" est loin de 0 : à gauche de "+M("-"+r)+" ou à droite de "+M(r)+". "+M("S = "+IV(ivs))+".",
+{ctx:"carre-sup",guide:[GSet("Solutions de "+M("x^2 = "+nf(k))+" ?",[-r,r],M("-"+r)+" et "+M(r)+"."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS([[r,I,Infinity,false]],"Il manque les nombres négatifs : (−"+(r+1)+")² = "+(r+1)*(r+1)+" convient aussi."),TS([[-r,I,r,I]],"C'est l'ensemble des x dont le carré est plus PETIT.")]});},
+()=>{const k=pk([2,3,4,5,6,7,8,9]),op=pk(["<=","<",">",">="]),sm=op[0]==="<",I=op.length===2,ivs=sm?[[0,true,k*k,I]]:[[k*k,I,Infinity,false]];
+return QS("Résous "+M("\\sqrt{x} "+OPT[op]+" "+k)+"."+SETQ,ivs,"La racine carrée n'est définie que pour "+M("x \\ge 0")+" et elle est croissante : "+M("\\sqrt{x} "+OPT[op]+" "+k+" \\iff "+(sm?"0 \\le x ":"x ")+OPT[op]+" "+k*k)+". "+M("S = "+IV(ivs))+".",
+{ctx:sm?"racine-inf":"racine-sup",guide:[GS("Pour quel "+M("x")+" a-t-on "+M("\\sqrt{x} = "+k)+" ?",k*k,M(k+"^2 = "+k*k)+"."),GSS("Ensemble des solutions (n'oublie pas "+M("x \\ge 0")+") ?",ivs,M(IV(ivs))+".")],
+traps:sm?[TS([[-Infinity,false,k*k,I]],"√x n'existe pas pour x < 0 : l'intervalle commence à 0."),TS([[0,true,k,I]],"On élève au carré : √x ≤ "+k+" donne x ≤ "+k*k+".")]:[TS([[k,I,Infinity,false]],"On élève au carré : x "+(I?"≥ ":"> ")+k*k+".")]});},
+],
+3:[
+()=>{const[k,inv]=pk([[2,0.5],[4,0.25],[5,0.2],[10,0.1],[0.5,2],[0.25,4],[0.2,5]]),op=pk([">","<"]),ivs=op===">"?[[0,false,inv,false]]:[[-Infinity,false,0,false],[inv,false,Infinity,false]];
+return QS("Résous "+M("\\frac{1}{x} "+OPT[op]+" "+nf(k))+" (avec "+M("x \\ne 0")+")."+SETQ,ivs,"La courbe de "+M("x \\mapsto \\frac{1}{x}")+" coupe la droite "+M("y = "+nf(k))+" en "+M("x = "+fT(inv))+". "+(op===">"?"Elle est au-dessus pour "+M("0 < x < "+fT(inv)):"Elle est en dessous pour "+M("x < 0")+" (valeurs négatives) et pour "+M("x > "+fT(inv)))+". "+M("S = "+IV(ivs))+".",
+{ctx:op===">"?"inverse-sup":"inverse-inf",fig:FIG.plot([{f:(x)=>(Math.abs(x)>0.05?1/ x:NaN)}],[],{xr:k>=4?[-2,2]:[-Math.max(4,Math.ceil(inv)+1),Math.max(4,Math.ceil(inv)+1)],yr:k<1?[-2,2]:[-Math.max(4,k+2),Math.max(4,k+2)],hlines:[k],numbers:false,minH:170,maxH:280,label:"hyperbole y = 1/x"}),
+guide:[GS("Pour quel "+M("x")+" a-t-on "+M("\\frac{1}{x} = "+nf(k))+" ?"+FA,inv,M("x = \\frac{1}{"+nf(k)+"} = "+fT(inv))+"."),GSS("Ensemble des solutions (pense aux x négatifs) ?",ivs,M(IV(ivs))+".")],
+traps:op===">"?[TS([[-Infinity,false,inv,false]],"Pour x < 0, 1/x est négatif : il ne peut pas dépasser "+nt(k)+".")]:[TS([[inv,false,Infinity,false]],"Les x négatifs conviennent aussi : 1/x y est négatif, donc plus petit que "+nt(k)+".")]});},
+()=>{let a,b;do{a=R.int(-6,5);b=R.int(a+2,7);}while(a===0||b===0);const lo=a>=0?a*a:b<=0?b*b:0,hi=Math.max(a*a,b*b),ivs=[[lo,true,hi,true]];
+return QS("On sait que "+M(a+" \\le x \\le "+b)+". Dans quel intervalle se trouve "+M("x^2")+" ? Donne le plus petit intervalle possible.",ivs,(a<0&&b>0?"L'intervalle contient 0 : le carré y vaut 0 (minimum). Le plus grand carré est celui de l'extrémité la plus loin de 0, "+M(Math.abs(a)>b?a:b)+".":a>=0?"Sur les positifs, le carré est croissant : l'ordre est conservé.":"Sur les négatifs, le carré est décroissant : l'ordre est inversé.")+" "+M("x^2 \\in "+IV(ivs))+".",
+{ctx:a<0&&b>0?"encadrer-0":"encadrer",guide:[GS("Plus petite valeur de "+M("x^2")+" sur l'intervalle ?",lo,M(nf(lo))+(a<0&&b>0?" (en x = 0, qui est dans l'intervalle).":".")),GS("Plus grande valeur ?",hi,M(nf(hi))+"."),GSS("Intervalle de "+M("x^2")+" ?",ivs,M(IV(ivs))+".")],
+traps:a<0?[TS([[Math.min(a*a,b*b),true,Math.max(a*a,b*b),true]],b>0?"0 est entre "+a+" et "+b+" : x² peut valoir 0.":"Les deux bornes sont négatives : le carré inverse l'ordre.")].filter(()=>!(a>=0)):[]});},
+()=>{const[a,b]=pk([[2,5],[4,10],[0.5,4],[2,8],[-5,-2],[-4,-0.5],[1,4],[0.25,2]]),lo=1/ b,hi=1/ a,ivs=[[lo,true,hi,true]];
+return QS("On sait que "+M(nf(a)+" \\le x \\le "+nf(b))+". Dans quel intervalle se trouve "+M("\\frac{1}{x}")+" ?"+FA,ivs,"La fonction inverse est décroissante sur "+(a>0?M("]0 \\,;\\, +\\infty["):M("]-\\infty \\,;\\, 0["))+" : l'ordre s'inverse, "+M(fT(1/ b)+" \\le \\frac{1}{x} \\le "+fT(1/ a))+".",
+{ctx:"encadrer-inverse",guide:[GS("Inverse de "+M(nf(a))+" ?"+FA,1/ a,M(fT(1/ a))+"."),GS("Inverse de "+M(nf(b))+" ?"+FA,1/ b,M(fT(1/ b))+"."),GSS("Intervalle (l'ordre s'inverse) ?",ivs,M(IV(ivs))+".")],
+traps:[TS([[a,true,b,true]],"Il faut prendre les inverses des bornes."),TS([[-hi,true,-lo,true]],"L'inverse de "+nt(a)+" est 1/"+nt(a)+", pas son opposé.")]});},
+],
 };
-h(`${brand}<div class="eyebrow">👪 Espace parent${opt.preview ? " · aperçu" : ""}</div>${tabs}
-  <h2>La semaine de <span class="mark">${N}</span></h2>
-  <p class="small muted">Photo du ${Parents.fmt(t)}${s.profile && SYSTEMS[s.profile.system] ? " · " + esc(gradeName(s.profile)) : ""} · lecture seule</p>
-  ${age > Parents.OLD ? `<div class="card flat par-old"><b>⏳ Cette photo date de ${age} jours.</b><p class="small">Demandez à ${N} de vous renvoyer un lien : dans l'app, Mon trésor → « 👪 Envoyer à mes parents ».</p></div>` : ""}
-  ${opt.preview ? `<div class="card flat par-old"><b>Aperçu</b><p class="small">Voici exactement ce que verront tes parents.</p></div>` : ""}
-  <div class="card stack par-week"><div class="eyebrow">📅 Sa semaine</div>
-    <div class="par-days" aria-label="${W.n} jours de pratique sur 7">${W.days.map((d) => `<span class="${d.on ? "on" : ""}" title="${Parents.fmt(d.d)}">${JR[new Date(d.d + "T12:00:00").getDay()]}</span>`).join("")}</div>
-    <p><b>${W.n} jour${W.n > 1 ? "s" : ""} de pratique sur 7.</b> ${reg}</p>
-    ${W.gems ? `<p class="par-gems">🟡 Cette semaine, ${N} a trouvé <b>${W.gems} pépite${W.gems > 1 ? "s" : ""}</b>${W.polished ? ` et en a poli <b>${W.polished}</b>` : ""}.</p>` : ""}
-    ${W.ids.length ? `<div><b>Ce qui a été travaillé</b><ul class="plain par-list small">${W.ids.map((x) => `<li>• ${esc(Parents.label(x))}</li>`).join("")}${W.more ? `<li class="muted">et ${W.more} autre${W.more > 1 ? "s" : ""}</li>` : ""}</ul></div>` : ""}
-    ${W.now.length ? `<p class="small">📚 En classe en ce moment : ${W.now.map((x) => esc(Parents.label(x))).join(" · ")}</p>` : ""}
-    ${W.fete ? `<div class="par-fete"><span>${W.fete.ic}</span><div><b>À fêter</b><div class="small">${W.fete.txt}</div></div></div>` : ""}
-  </div>
-  <div class="stack par-solve"><div class="eyebrow">🤝 Résoudre ensemble</div>
-    ${pbs.length ? `<p class="small muted">${pbs.length > 1 ? "Des problèmes" : "Un problème"} qui ${pbs.length > 1 ? "ont" : "a"} résisté à ${N}. Pas besoin d'être fort en maths : posez des questions, laissez expliquer, les indices sont là.</p>${pbs.map(pbHtml).join("")}`
-: `<div class="card flat"><p class="small">Rien à polir : bravo ! Rien à résoudre ensemble cette semaine.</p></div>`}
-  </div>
-  ${cur || H ? `<div class="card stack par-fun"><div class="eyebrow">🎲 À faire ensemble</div>
-    ${cur ? `<h3>${cur.titre}</h3><div class="qtext">${cur.q}</div>${cur.fig ? `<div class="figwrap">${cur.fig}</div>` : ""}<p><b>Chacun parie :</b> ${cur.bet.q}</p><div class="par-bets">${cur.bet.choices.map((c) => `<span>${c}</span>`).join("")}</div>
-      <details class="par-fold"><summary>Le fin mot (après les paris)</summary><div class="sol">${cur.reveal}</div></details>` : ""}
-    ${H ? `<details class="par-fold"><summary>📜 Une histoire à lui raconter : ${H.titre}</summary><div class="small"><p>${H.txt}</p></div></details>` : ""}
-  </div>` : ""}
-  <div class="card flat stack par-tips"><div class="eyebrow">💡 Pour l'accompagner</div><ul class="plain par-list small">
-    <li><b>Valorisez l'effort</b>, pas le résultat : « Tu t'es entraîné·e 4 jours, bravo. »</li>
-    <li><b>Laissez ${N} expliquer</b> : c'est en expliquant qu'on comprend.</li>
-    <li><b>Ne donnez pas la réponse</b> : un indice, une question, puis on attend.</li></ul></div>
-  ${opt.preview ? `<button class="btn-primary btn-big" id="pxback">Retour</button>` : `<div class="card flat stack par-manage"><b>Sur ce téléphone</b>
-    <span class="small muted">Rien n'est envoyé sur Internet : la page lit le lien reçu. Chaque semaine, ${N} peut vous renvoyer un nouveau lien depuis l'app (Mon trésor → « 👪 Envoyer à mes parents »).</span>
-    <details class="par-fold"><summary>Coller un lien reçu</summary><textarea class="code-box" id="ppaste" rows="3" placeholder="https://…#parent=…"></textarea><button type="button" class="btn-sec small" id="ppgo">Ouvrir</button></details>
-    <div class="row par-row"><button type="button" class="btn-ghost small" id="pren">Renommer</button><button type="button" class="btn-ghost small" id="pdel">Retirer ${N} de ce téléphone</button></div></div>
-    <button class="btn-primary btn-big" id="pxback">Quitter l'espace parent</button>`}`);
-pageQ = "page-parent";
-const $ = (x) => document.getElementById(x);
-app.querySelectorAll(".par-next").forEach((b) => (b.onclick = () => {
-const i = +b.dataset.pb, box = b.parentNode.querySelector(".par-hints"), n = +box.dataset.n, S = STEPS[i];
-if (n >= S.length) return;
-box.insertAdjacentHTML("beforeend", `<div class="par-hint pop"><span class="small muted">Étape ${n + 1}</span>${S[n]}</div>`);
-box.dataset.n = n + 1; typeset(box.lastElementChild);
-if (n + 1 >= S.length) b.remove(); else b.textContent = "Indice suivant (" + (n + 2) + " sur " + S.length + ")";
-}));
-app.querySelectorAll(".par-kids [data-kid]").forEach((b) => (b.onclick = () => screenParentView(b.dataset.kid)));
-$("pxback").onclick = opt.back || parExit;
-if (opt.preview) return;
-$("ppgo").onclick = () => { const v = $("ppaste").value.trim(); if (v) parentImport(v); };
-$("pren").onclick = () => { const v = (prompt("Nouveau surnom :", kid.nick) || "").trim().slice(0, 24); if (!v) return; const L2 = Parents.load(), k = L2.kids.find((x) => x.id === kid.id); if (k) { k.nick = v; Parents.store(L2); } screenParentView(kid.id); };
-$("pdel").onclick = () => { if (!confirm("Retirer " + nick + " de ce téléphone ? (Rien ne change dans l'app de votre enfant.)")) return; const L2 = Parents.load(); L2.kids = L2.kids.filter((x) => x.id !== kid.id); if (L2.last === kid.id) L2.last = null; Parents.store(L2); screenParentView(null); };
+
+
+const esc=(s)=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const PY=(lines)=>'<pre class="py">'+esc(lines.join("\n"))+"</pre>";
+const ALGO={
+1:[
+()=>{const x=R.int(3,12),k=nz(-6,9),a1=x,b=2*a1+k,a2=b-a1;
+return QN("Qu'affiche ce programme Python ?"+PY(["a = "+x,"b = 2 * a + "+k,"a = b - a","print(a)"]).replace("+ -","- ").replace(/\+ -(\d)/,"- $1"),a2,"Ligne par ligne : "+M("a = "+x)+" ; "+M("b = 2 \\times "+x+sg(k)+" = "+b)+" ; "+M("a = "+b+" - "+x+" = "+a2)+". Le programme affiche "+M(a2)+".",
+{ctx:"affectations",guide:[GS("Valeur de "+M("b")+" après la 2e ligne ?",b,M(b)+"."),GS("Nouvelle valeur de "+M("a")+" (on utilise l'ancienne valeur de "+M("a")+", "+x+") ?",a2,M(b+" - "+x+" = "+a2)+".")],traps:[TR(b,"print(a) affiche a, pas b."),TR(x,"La 3e ligne modifie a : a prend la valeur b − a.")]});},
+()=>{const a=pk([2,3,4,5,-2]),b=R.int(1,9),c=pk([-4,-3,-2,2,3,5]),v=a*c*c-b;
+return QN("On a défini la fonction Python ci-dessous. Que renvoie "+M("\\texttt{f("+c+")}")+" ?"+PY(["def f(x):","    return "+a+" * x**2 - "+b]),v,M("f("+c+") = "+a+" \\times "+par(c)+"^2 - "+b+" = "+a+" \\times "+c*c+" - "+b+" = "+v)+". (En Python, ** est la puissance.)",
+{ctx:"fonction",guide:[GS(M(par(c)+"^2")+" (x**2 avec x = "+c+") ?",c*c,M(c*c)+"."),GS("Valeur renvoyée ?",v,M(a+" \\times "+c*c+" - "+b+" = "+v)+".")],traps:[TR((a*c)**2-b,"La puissance passe avant la multiplication : "+a+" * x**2 = "+a+" × (x²)."),TR(-a*c*c-b,"("+c+")² = "+c*c+" est positif."),TR(a*c*2-b,"x**2 est x au carré, pas 2x.")]});},
+()=>{const p=pk([12,15,18,24,35,40]),q=R.int(2,5),r=pk([10,20,25]),tot=p*q,fin=r9(tot*(1-r/ 100)),S=pk(["livre","place de concert","maillot","jeu de société"]);
+return QN("Ce programme calcule le prix d'un achat de "+S+"s (en €) avec une remise. Qu'affiche-t-il ?"+PY(["prix = "+p,"quantite = "+q,"total = prix * quantite","remise = total * "+String(r/ 100),"total = total - remise","print(total)"]),fin,M("total = "+p+" \\times "+q+" = "+tot)+" ; "+M("remise = "+tot+" \\times "+nf(r/ 100)+" = "+nf(r9(tot*r/ 100)))+" ; "+M("total = "+tot+" - "+nf(r9(tot*r/ 100))+" = "+nf(fin))+".",
+{ctx:"remise",guide:[GS("Valeur de "+M("\\texttt{total}")+" à la 3e ligne ?",tot,M(tot)+"."),GS("Valeur de "+M("\\texttt{remise}")+" ?",r9(tot*r/ 100),M(nf(r9(tot*r/ 100)))+"."),GS("Valeur affichée ?",fin,M(nf(fin))+".")],traps:[TR(r9(tot*r/ 100),"C'est la remise ; le programme affiche le total après remise."),TR(tot,"La 5e ligne retire la remise du total.")]});},
+],
+2:[
+()=>{const t=[pk([4,5,6]),pk([7,8,9]),pk([10,11.5,12])],a1=pk([10,12,14]),a2=pk([16,18,26]),age=pk([a1-1,a1,a1+2,a2-1,a2,a2+5]),v=age<a1?t[0]:age<a2?t[1]:t[2];
+return QN("Un musée de Nantes calcule le prix d'entrée avec cette fonction. Que renvoie "+M("\\texttt{tarif("+age+")}")+" ?"+PY(["def tarif(age):","    if age < "+a1+":","        return "+t[0],"    elif age < "+a2+":","        return "+t[1],"    else:","        return "+String(t[2])]),v,M(age)+(age<a1?" < "+a1+" : première branche.":" n'est pas < "+a1+(age<a2?" mais "+age+" < "+a2+" : deuxième branche.":" ni < "+a2+" : branche else."))+" La fonction renvoie "+M(nf(v))+".",
+{ctx:"si-sinon",guide:[GS("Le test "+M("\\texttt{"+age+" < "+a1+"}")+" est-il vrai (1) ou faux (0) ?",age<a1?1:0,age<a1?"Vrai.":"Faux"+(age===a1?" : "+age+" n'est pas strictement plus petit que "+a1+".":".")),GS("Valeur renvoyée ?",v,M(nf(v))+".")],
+traps:[TR(age<a1?t[1]:age<a2?(age===a1?t[0]:t[2]):t[1],"Le test « < » est strict : "+(age===a1||age===a2?age+" < "+age+" est faux.":"relis chaque condition dans l'ordre."))]});},
+()=>{const n0=pk([6,10,12,14,18,20,7,9,11,13]),f=(n)=>(n%2===0?n/ 2:3*n+1),v=f(f(n0));
+return QN("Que renvoie "+M("\\texttt{suivant(suivant("+n0+"))}")+" ? ("+M("\\texttt{n \\% 2}")+" est le reste de la division par 2, "+M("\\texttt{//}")+" le quotient entier.)"+PY(["def suivant(n):","    if n % 2 == 0:","        return n // 2","    else:","        return 3 * n + 1"]),v,M("\\texttt{suivant("+n0+")} = "+f(n0))+" ("+(n0%2?"impair : 3n + 1":"pair : n // 2")+"), puis "+M("\\texttt{suivant("+f(n0)+")} = "+v)+" ("+(f(n0)%2?"impair":"pair")+").",
+{ctx:"syracuse",guide:[GS(M("\\texttt{suivant("+n0+")}")+" = ?",f(n0),M(n0)+(n0%2?" est impair : "+M("3 \\times "+n0+" + 1 = "+f(n0)):" est pair : "+M(n0+" \\div 2 = "+f(n0)))+"."),GS("Puis "+M("\\texttt{suivant("+f(n0)+")}")+" = ?",v,M(v)+".")],traps:[TR(f(n0),"La fonction est appelée deux fois : suivant(suivant("+n0+"))."),TR(n0%2?(3*n0+1)*3+1:n0/ 4,"Relis le test pour chaque valeur : pair ou impair ?")]});},
+()=>{const a=nz(-8,8),b=nz(-8,8);if(a===b||Math.abs(a-b)<2)return null;const v=Math.abs(a-b);
+return QN("Que renvoie "+M("\\texttt{ecart("+a+", "+b+")}")+" ?"+PY(["def ecart(a, b):","    if a > b:","        return a - b","    else:","        return b - a"]),v,M(a+" > "+b)+(a>b?" est vrai : on renvoie "+M(a+" - "+par(b)+" = "+v):" est faux : on renvoie "+M(b+" - "+par(a)+" = "+v))+". (C'est la distance entre les deux nombres.)",
+{ctx:"ecart",guide:[GS("Le test "+M("\\texttt{"+a+" > "+b+"}")+" est-il vrai (1) ou faux (0) ?",a>b?1:0,a>b?"Vrai.":"Faux."),GS("Valeur renvoyée ?",v,M(v)+".")],traps:[TR(a-b===v?b-a:a-b,"Relis le test : la fonction renvoie toujours un nombre positif."),TR(Math.abs(a+b),"On soustrait : a − b ou b − a.")]});},
+],
+3:[
+()=>{const a=pk([0,1,2,3]),n=R.int(5,11),k=pk([1,2,3]),v=(()=>{let s=0;for(let i=a;i<n;i++)s+=k*i;return s;})(),incl=(()=>{let s=0;for(let i=a;i<=n;i++)s+=k*i;return s;})();
+return QN("Qu'affiche ce programme ? ("+M("\\texttt{range("+a+", "+n+")}")+" parcourt les entiers de "+a+" à "+(n-1)+".)"+PY(["s = 0","for i in range("+a+", "+n+"):","    s = s + "+(k===1?"i":k+" * i"),"print(s)"]),v,"On ajoute "+(k===1?"":k+" fois ")+"les entiers de "+M(a)+" à "+M(n-1)+" ("+M(n)+" est exclu) : "+M((k===1?"":k+" \\times (")+(n-a>6?[a,a+1,a+2,"\\ldots",n-1].join(" + "):Array.from({length:n-a},(_,j)=>a+j).join(" + "))+(k===1?"":")")+" = "+v)+".",
+{ctx:"boucle-for",guide:[GS("Dernière valeur prise par "+M("\\texttt{i}")+" ?",n-1,M(n-1)+" : la borne "+n+" est exclue."),GS("Valeur affichée ?",v,M(v)+".")],traps:[TR(incl,"range("+a+", "+n+") s'arrête à "+(n-1)+" : "+n+" n'est pas compris."),TR(n-a,"Ça, c'est le nombre de tours ; s accumule les valeurs.")]});},
+()=>{const S=pk([["capital","Un livret d'épargne de","€ rapporte","Au bout de combien d'années le capital dépasse-t-il le seuil ?"],["population","Une colonie de bactéries de","individus grandit de","Combien d'heures faut-il pour dépasser le seuil ?"]]),u0=pk([100,200,500,1000]),m=pk([1.5,2,1.25]),seuil=u0*pk([3,5,8,10]);let u=u0,n=0;while(u<seuil){u*=m;n++;}
+return QN("Qu'affiche ce programme ?"+PY(["u = "+u0,"n = 0","while u < "+seuil+":","    u = u * "+String(m),"    n = n + 1","print(n)"]),n,"On multiplie "+M("u")+" par "+M(nf(m))+" tant que "+M("u < "+nf(seuil))+" : "+(()=>{let w=u0,L=[nf(w)];for(let i=0;i<n;i++){w=r9(w*m);L.push(nf(Math.round(w*100)/ 100));}return M(L.join(" \\to "))+(m===1.25?" (valeurs arrondies au centième)":"");})()+". La boucle tourne "+M(n)+" fois.",
+{ctx:"boucle-while",guide:[GS("Valeur de "+M("u")+" après un tour ?",r9(u0*m),M(nf(r9(u0*m)))+"."),GS("Nombre de tours (valeur de n à la fin) ?",n,M(n)+" : après "+n+" tours, "+M("u = "+nf(r9(u)))+" n'est plus inférieur à "+M(nf(seuil))+".")],traps:[TR(n-1,"La boucle s'arrête seulement quand u ≥ "+seuil+" : compte aussi le dernier tour."),TR(n+1,"Quand u atteint ou dépasse "+seuil+", on sort de la boucle sans incrémenter n.")]});},
+()=>{const a=pk([2,3,-1]),b=nz(-3,4),u0=R.int(1,4),n=R.int(3,4);let u=u0;const L=[u];for(let k=0;k<n;k++){u=a*u+b;L.push(u);}if(Math.abs(u)>400)return null;
+return QN("Qu'affiche ce programme ?"+PY(["u = "+u0,"for k in range("+n+"):","    u = "+(a===-1?"-u":a+" * u")+(b<0?" - "+-b:" + "+b),"print(u)"]),u,"La boucle tourne "+M(n)+" fois : "+M(L.join(" \\to "))+".",
+{ctx:"suite",guide:[GS("Valeur de "+M("u")+" après le 1er tour ?",L[1],M(L[1])+"."),GS("Après le 2e tour ?",L[2],M(L[2])+"."),GS("Valeur affichée (après "+n+" tours) ?",u,M(u)+".")],traps:[TR(L[n-1],"range("+n+") fait "+n+" tours (k = 0 à "+(n-1)+")."),TR(a*L[n]+b,"range("+n+") fait exactement "+n+" tours, pas "+(n+1)+".")]});},
+],
+};
+
+
+const sqF=(o={})=>FIG.plot([{f:(x)=>x*x,from:o.from,to:o.to}].concat(o.more||[]),o.pts||[],Object.assign({numbers:true,xr:[-4,4],yr:[-1,10],squash:0.62,label:"parabole y = x²"},o.opt||{}));
+const OPS={">":">","<":"<",">=":"\\ge","<=":"\\le"};
+FREF[1].push(
+()=>{const r=pk([2,3,1.5,2.5]),k=r*r;
+return QSet("Sur le graphique de la fonction carré, on a tracé la droite "+M("y = "+nf(k))+". Lis les solutions de "+M("x^2 = "+nf(k))+". (Sépare-les par « ; ».)",[-r,r],"La droite coupe la parabole en deux points d'abscisses "+M(nf(-r))+" et "+M(nf(r))+" (symétriques par rapport à l'axe vertical).",
+{ctx:"carre-lu",fig:sqF({opt:{hlines:[k]}}),guide:[GS("Abscisse du point d'intersection de droite"+(Number.isInteger(r)?"":" (à mi-chemin entre deux graduations)")+" ?",r,M(nf(r))+"."),GSet("Les deux solutions ?",[-r,r],M(nf(-r))+" et "+M(nf(r))+".")],
+traps:[TSet([r],"La droite coupe la parabole deux fois : n'oublie pas la solution négative."),TSet([k],"On cherche les abscisses x (axe horizontal), pas la hauteur "+nt(k)+"."),TSet([-Math.floor(r),Math.floor(r)],"Lis précisément : le point est à mi-chemin entre deux graduations.")]});},
+()=>{const x0=pk([0.5,-0.5,2,-2]),v=1/ x0;
+return QN("Le point "+M("M")+" est sur la courbe de la fonction inverse "+M("x \\mapsto \\frac{1}{x}")+". Lis son abscisse sur le graphique, puis donne son ordonnée (nombre décimal accepté).",v,"On lit l'abscisse de "+M("M")+" : "+M(nf(x0))+". Son ordonnée est son image : "+M("\\frac{1}{"+nf(x0)+"} = "+nf(v))+" (on peut la lire aussi sur l'axe vertical).",
+{ctx:"inverse-lu",fig:FIG.plot([{f:(x)=>(Math.abs(x)>0.05?1/ x:NaN)}],[[x0,v,"M"]],{numbers:true,xr:[-5,5],yr:[-5,5],label:"hyperbole y = 1/x"}),guide:[GS("Abscisse de "+M("M")+" (axe horizontal) ?",x0,M(nf(x0))+"."),GS("Ordonnée = inverse de l'abscisse ?",v,M(nf(v))+".")],
+traps:[TR(x0,"Ça, c'est l'abscisse ; on demande l'ordonnée (axe vertical)."),TR(-v,"Le point est "+(v<0?"sous":"au-dessus de")+" l'axe horizontal : l'inverse garde le signe."),TR(-x0,"L'inverse n'est pas l'opposé.")]});},
+);
+FREF[2].push(
+()=>{let r1,r2;do{r1=R.int(-3,1);r2=R.int(-1,3);}while(r1>=r2||r1===-r2);const m=r1+r2,p=-r1*r2;
+return QSet("On a tracé la parabole "+M("y = x^2")+" et une droite "+M("d")+". Résous graphiquement "+M("x^2 = "+lin(m,p))+" (équation de "+M("d")+"). (Sépare les solutions par « ; ».)",[r1,r2],"La droite coupe la parabole aux points d'abscisses "+M(r1)+" et "+M(r2)+" : ce sont les solutions. Vérification : "+M(par(r1)+"^2 = "+r1*r1)+" et "+M(nf(m)+" \\cdot "+par(r1)+(p?sg(p):"")+" = "+(m*r1+p))+".",
+{ctx:"carre-droite",fig:sqF({more:[{f:(x)=>m*x+p,cls:"f-blue"}]}),guide:[GS("Abscisse du point d'intersection de gauche ?",r1,M(r1)+"."),GSet("Les deux solutions ?",[r1,r2],M(r1)+" et "+M(r2)+".")],
+traps:[TSet([r1*r1,r2*r2],"Les solutions sont des abscisses (axe horizontal), pas les hauteurs des points."),TSet([-r1,-r2],"Vérifie le signe : regarde de quel côté de l'axe vertical sont les points.")]});},
+()=>{const c=pk([2,3]),eqn=R.rand()<0.5,k=c,sq=c*c;
+if(eqn)return QN("On a tracé la courbe de "+M("x \\mapsto \\sqrt{x}")+" et la droite "+M("y = \\frac{x}{"+c+"}")+". Elles se coupent en deux points. Lis l'abscisse du point qui n'est pas l'origine : c'est la solution non nulle de "+M("\\sqrt{x} = \\frac{x}{"+c+"}")+".",sq,"Les courbes se coupent en "+M("(0 \\,;\\, 0)")+" et "+M("("+sq+" \\,;\\, "+c+")")+" : "+M("\\sqrt{"+sq+"} = "+c+" = \\frac{"+sq+"}{"+c+"}")+".",
+{ctx:"racine-droite",fig:FIG.plot([{f:(x)=>Math.sqrt(x),from:0},{f:(x)=>x/ c,cls:"f-blue"}],[],{numbers:true,xr:[-1,sq+1],yr:[-1,c+1],label:"racine et droite"}),guide:[GS("Hauteur (ordonnée) du point d'intersection qui n'est pas l'origine ?",c,M(c)+"."),GS("Son abscisse (axe horizontal) ? Vérifie : "+M("\\sqrt{x}")+" doit valoir "+M(c)+".",sq,M(sq)+" : "+M("\\sqrt{"+sq+"} = "+c)+" et "+M(sq+" : "+c+" = "+c)+".")],
+traps:[TR(c,"Ça, c'est l'ordonnée du point (hauteur) ; on demande x."),TR(c*2,"Lis l'abscisse sur l'axe horizontal.")]});
+const op=pk(["<=","<"]),I=op==="<=",ivs=[[0,true,sq,I]];
+return QS("On a tracé la courbe de "+M("x \\mapsto \\sqrt{x}")+" et la droite "+M("y = "+k)+". Résous graphiquement "+M("\\sqrt{x} "+OPS[op]+" "+k)+"."+SETQ,ivs,"La courbe est sous la droite pour "+M("x")+" entre "+M(0)+" (début de la courbe) et "+M(sq)+" (point d'intersection) : "+M("S = "+IV(ivs))+".",
+{ctx:"racine-lue",fig:FIG.plot([{f:(x)=>Math.sqrt(x),from:0}],[],{numbers:true,xr:[-1,sq+1],yr:[-1,k+1],hlines:[k],label:"racine et droite horizontale"}),guide:[GS("Abscisse du point où la courbe coupe la droite ?",sq,M(sq)+"."),GSS("Ensemble des solutions (la courbe commence en 0) ?",ivs,M(IV(ivs))+".")],
+traps:[TS([[-Infinity,false,sq,I]],"√x n'existe pas pour x < 0 : la courbe commence en 0."),TS([[0,true,k,I]],"Les solutions se lisent sur l'axe horizontal : jusqu'au point d'intersection ("+sq+")."),TS([[sq,I,Infinity,false]],"Là, la courbe est AU-DESSUS de la droite.")]});},
+);
+FREF[3].push(
+()=>{const[c,r,lbl]=pk([[4,2,"\\frac{x}{4}"],[1,1,"x"],[0.25,0.5,"4x"]]),op=pk([">=",">","<=","<"]),I=op.length===2,ge=op[0]===">";
+const ivs=ge?[[-Infinity,false,-r,I],[0,false,r,I]]:[[-r,I,0,false],[r,I,Infinity,false]];
+return QS("On a tracé la courbe de "+M("x \\mapsto \\frac{1}{x}")+" et la droite "+M("y = "+lbl)+". Lis les abscisses des points d'intersection, puis résous graphiquement "+M("\\frac{1}{x} "+OPS[op]+" "+lbl)+"."+SETQ,ivs,
+"Points d'intersection en "+M("x = "+nf(-r))+" et "+M("x = "+nf(r))+". L'hyperbole est "+(ge?"au-dessus":"en dessous")+" de la droite "+(ge?"à gauche de "+M(nf(-r))+" et entre "+M(0)+" (exclu) et "+M(nf(r)):"entre "+M(nf(-r))+" et "+M(0)+" (exclu) et à droite de "+M(nf(r)))+" : "+M("S = "+IV(ivs))+".",
+{ctx:"inverse-droite",fig:FIG.plot([{f:(x)=>(Math.abs(x)>0.05?1/ x:NaN)},{f:(x)=>x/ c,cls:"f-blue"}],[],{numbers:true,xr:[-4,4],yr:[-4,4],label:"hyperbole et droite"}),guide:[GS("Abscisse du point d'intersection de droite ?",r,M(nf(r))+"."),GSS("Où l'hyperbole est-elle "+(ge?"au-dessus":"en dessous")+" de la droite (0 est exclu) ?",ivs,M(IV(ivs))+".")],
+traps:[TS(ge?[[-r,I,0,false],[r,I,Infinity,false]]:[[-Infinity,false,-r,I],[0,false,r,I]],"Regarde où l'hyperbole est "+(ge?"AU-DESSUS":"EN DESSOUS")+" de la droite."),TS(ge?[[-r,I,r,I]]:[[-Infinity,false,-r,I],[r,I,Infinity,false]],"0 est une valeur interdite : la courbe change de côté en x = 0.")]});},
+()=>{const kind=pk(["mix","neg","pos"]),mx=kind==="mix"?true:R.rand()<0.5;let a,b;do{a=kind==="pos"?R.int(1,2):R.int(-3,-1);b=kind==="neg"?R.int(-2,-1):kind==="pos"?R.int(2,3):R.int(1,3);}while(a>=b||Math.abs(a)===Math.abs(b)||(kind==="pos"&&a>=b));
+const sqs=[a*a,b*b],v=mx?Math.max(...sqs):Math.min(...sqs),wrong=mx?Math.min(...sqs):Math.max(...sqs);if(Math.abs(v)<2)return null;
+return QN("On a tracé la fonction carré pour "+M("x \\in ["+a+" \\,;\\, "+b+"]")+". Lis sur le graphique la valeur "+(mx?"maximale":"minimale")+" de "+M("x^2")+" sur cet intervalle.",v,(kind==="mix"?"L'intervalle contient 0 (minimum 0) ; ":kind==="neg"?"Sur les négatifs, le carré est décroissant ; ":"Sur les positifs, le carré est croissant ; ")+"le point "+(mx?"le plus haut":"le plus bas")+" de l'arc est en "+M("x = "+(sqs.indexOf(v)?b:a))+" : "+M(v)+".",
+{ctx:"encadrement-carre",fig:sqF({from:a,to:b,pts:[[a,a*a,""],[b,b*b,""]]}),guide:[GS("Hauteur de l'extrémité gauche de l'arc ("+M("x = "+a)+") ?",a*a,M(a*a)+"."),GS("De l'extrémité droite ("+M("x = "+b)+") ?",b*b,M(b*b)+"."),GS("Valeur "+(mx?"maximale":"minimale")+" sur l'arc ?",v,M(v)+(kind==="mix"&&!mx?"":"."))],
+traps:[TR(wrong,kind==="neg"?"Sur les négatifs, x² diminue quand x augmente : le plus grand carré est en "+a+".":"Regarde la hauteur des deux extrémités de l'arc."),TR(mx?b:a,"On demande une valeur de x² (hauteur), pas l'abscisse."),TR(kind==="mix"?0:NaN,"0 est le minimum ; on demande le maximum.")]});},
+);
+
+const TAUXP=[()=>{
+const cx=pk(["prix","commune","abonnes","soldes","voiture"]);
+if(cx==="prix"){
+const[obj,P0]=pk([["Le prix d'un forfait journée de ski à "+pk(["Chamonix","Val Thorens","La Clusaz","Font-Romeu","Superbagnères","Les Arcs"]),20*R.int(2,3)],["Le loyer mensuel d'un studio à "+pk(VL),20*R.int(20,34)],["Le prix d'un abonnement annuel à une salle d'escalade de "+pk(VL),20*R.int(15,25)],["Le prix d'une trottinette électrique",20*R.int(12,24)]]);
+let t1,t2;do{t1=5*R.int(1,6);t2=5*R.int(1,6);}while((100+t1)*(100-t2)===10000);
+const p1=r9((P0*(100+t1))/ 100),p2=r9((p1*(100-t2))/ 100),g=r9(((100+t1)*(100-t2)-10000)/ 100);
+return PR(cx,obj+" valait "+et(P0)+" € en 2024. Il augmente de "+t1+" % en 2025, puis baisse de "+t2+" % en 2026.",
+[["a) Prix en 2025 (€)",p1],["b) Prix en 2026 (€)",p2],["c) Taux d'évolution global de 2024 à 2026 (en %, négatif pour une baisse)",g]],
+["Coefficients : "+nt(r9(1+t1/ 100))+" puis "+nt(r9(1-t2/ 100))+".","Le taux global se lit sur le produit des coefficients, pas sur la somme des taux."],
+"a) "+M(eu(P0)+" \\times "+nf(r9(1+t1/ 100))+" = "+eu(p1))+" € ; b) "+M(eu(p1)+" \\times "+nf(r9(1-t2/ 100))+" = "+eu(p2))+" € ; c) "+M(nf(r9(1+t1/ 100))+" \\times "+nf(r9(1-t2/ 100))+" = "+nf(r9(1+g/ 100)))+", soit "+M((g>0?"+":"")+nf(g)+"\\,\\%")+".");
 }
-function screenParentEmpty() {
-h(`${brand}<div class="eyebrow">👪 Espace parent</div><h2>Accompagner <span class="mark">sans surveiller</span></h2>
-  <div class="card flat stack"><p>Votre enfant vous envoie un lien depuis l'app : Mon trésor → « 👪 Envoyer à mes parents ». En l'ouvrant, vous voyez sa semaine, un problème à résoudre ensemble et une activité à faire en famille.</p>
-  <p class="small muted">Pas de compte, rien n'est envoyé sur Internet : tout est dans le lien, et reste sur ce téléphone.</p>
-  <label for="ppaste"><b>Vous avez reçu un lien ?</b></label><textarea class="code-box" id="ppaste" rows="3" placeholder="https://…#parent=…"></textarea><button type="button" class="btn-primary" id="ppgo">Ouvrir</button></div>
-  <button class="btn-ghost" id="pxback">Retour</button>`);
-document.getElementById("ppgo").onclick = () => { const v = document.getElementById("ppaste").value.trim(); if (v) parentImport(v); };
-document.getElementById("pxback").onclick = parExit;
+if(cx==="commune"||cx==="abonnes"){
+const com=cx==="commune",t=com?pk([1.5,2,2.5,3,4]):pk([5,6,8,10,12]),q=1+t/ 100;
+let A;do A=com?200*R.int(15,120):100*R.int(20,300);while(!nett(A*q**3,1)||!nett((q**3-1)*100,0.1));
+const a1=r9(A*q),a3=A*q**3,g=(q**3-1)*100;
+const txt=com?"La population d'une commune de la périphérie de "+pk(VL)+" augmente de "+nt(t)+" % par an depuis 2020 ; elle comptait "+nt(A)+" habitants en 2020."
+:"Une chaîne vidéo de recettes de cuisine compte "+nt(A)+" abonnés au 1er janvier. Le nombre d'abonnés augmente de "+t+" % par mois.";
+return PR(cx,txt,
+[["a) "+(com?"Population en 2021":"Abonnés au 1er février"),a1],["b) "+(com?"Population en 2023 (arrondie à l'unité)":"Abonnés au 1er avril (arrondi à l'unité)"),a3,1],["c) Taux d'évolution global sur ces trois "+(com?"années":"mois")+" (en %, au dixième)",g,0.1]],
+["Augmenter de "+nt(t)+" %, c'est multiplier par "+nt(q)+".","Trois évolutions de "+nt(t)+" % : coefficient "+nt(q)+"³ (et non 3 × "+nt(t)+" %)."],
+"a) "+M(nf(A)+" \\times "+nf(q)+" = "+nf(a1))+" ; b) "+M(nf(A)+" \\times "+nf(q)+"^3 \\approx "+nf(rdv(a3,1)))+" ; c) "+M(nf(q)+"^3 \\approx "+nf(rdv(q**3,0.0001)))+", soit environ "+M("+"+nf(rdv(g,0.1))+"\\,\\%")+".");
 }
+if(cx==="soldes"){
+const[obj,gen]=pk([["un manteau","Il"],["une paire de baskets","Elle"],["un vélo de ville","Il"],["une console de jeu","Elle"],["une tente de camping","Elle"]]);
+let I,t;do{I=5*R.int(8,60);t=pk([10,20,25,30,40]);}while(!nett((100/(100-t)-1)*100,0.1)&&t!==20&&t!==25);
+const Pn=r9((I*(100-t))/ 100),q=r9(1-t/ 100),h=(100/(100-t)-1)*100;
+return PR(cx,"Pendant les soldes d'hiver, le prix d'"+obj+" baisse de "+t+" %. "+gen+" coûte maintenant "+et(Pn)+" €.",
+[["a) Coefficient multiplicateur de la baisse",q],["b) Prix avant les soldes (€)",I],["c) Taux de hausse qu'il faudrait pour revenir au prix d'avant (en %, au dixième)",h,0.1]],
+["Prix après = prix avant × "+nt(q)+" : on divise pour remonter.","Coefficient réciproque : 1 ÷ "+nt(q)+"."],
+"a) "+M("1 - "+nf(t/ 100)+" = "+nf(q))+" ; b) "+M(eu(Pn)+" \\div "+nf(q)+" = "+eu(I))+" € ; c) "+M("\\frac{1}{"+nf(q)+"} \\approx "+nf(rdv(1/ q,0.0001)))+", soit une hausse d'environ "+M(nf(rdv(h,0.1))+"\\,\\%")+" (et non "+t+" %).");
+}
+let P0,t;do{P0=500*R.int(16,40);t=pk([10,12,15,18,20]);}while(!nett(P0*(1-t/ 100)**3,1)||!nett((1-(1-t/ 100)**3)*100,0.1));
+const q=r9(1-t/ 100),v1=r9(P0*q),v3=P0*q**3,g=(1-q**3)*100,obj=pk(["Une voiture d'occasion","Un camping-car","Une moto"]);
+return PR(cx,obj+" achetée "+et(P0)+" € perd "+t+" % de sa valeur chaque année.",
+[["a) Valeur après 1 an (€)",v1],["b) Valeur après 3 ans (€, arrondie à l'unité)",v3,1],["c) Perte de valeur en 3 ans (en % de la valeur d'achat, au dixième)",g,0.1]],
+["Perdre "+t+" %, c'est multiplier par "+nt(q)+".","Sur 3 ans : coefficient "+nt(q)+"³ ; la perte n'est pas 3 × "+t+" %."],
+"a) "+M(eu(P0)+" \\times "+nf(q)+" = "+eu(v1))+" € ; b) "+M(eu(P0)+" \\times "+nf(q)+"^3 \\approx "+nf(rdv(v3,1)))+" € ; c) "+M(nf(q)+"^3 = "+nf(r9(q**3)))+" : perte "+M("(1 - "+nf(r9(q**3))+") \\times 100 \\approx "+nf(rdv(g,0.1))+"\\,\\%")+".");
+}];
+const VECTP=[()=>{
+const cx=pk(["parallelogramme","alignement","deplacement"]),pt=(n,x,y)=>n+"("+nt(x)+" ; "+nt(y)+")";
+if(cx==="parallelogramme"){
+let A,B,C,d;do{A=[R.int(-4,5),R.int(-4,5)];B=[R.int(-4,7),R.int(-4,7)];C=[R.int(-4,7),R.int(-4,7)];d=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);}while(!d||A[0]===B[0]||B[1]===C[1]);
+const D=[A[0]+C[0]-B[0],A[1]+C[1]-B[1]],u=[B[0]-A[0],B[1]-A[1]],w=[C[0]-A[0],C[1]-A[1]],bc=[C[0]-B[0],C[1]-B[1]];
+const intro=pk(["Dans un repère, on donne ","Sur le plan d'un jardin à la française (repère orthonormé, unité : 10 m), trois coins d'un bassin en forme de parallélogramme ABCD sont ","Sur l'écran d'un logiciel de géométrie, on place "]);
+return PR(cx,intro+pt("A",...A)+", "+pt("B",...B)+" et "+pt("C",...C)+".",
+[["a) Abscisse du point D tel que ABCD soit un parallélogramme",D[0]],["b) Ordonnée de D",D[1]],["c) Déterminant des vecteurs AB et AC",d]],
+["ABCD parallélogramme ⇔ vecteur AD = vecteur BC.","det(u, v) = \\(x_u × y_v − y_u × x_v\\)."],
+"a), b) "+M("\\overrightarrow{BC}("+nf(bc[0])+" \\,;\\, "+nf(bc[1])+")")+", donc "+M("D("+nf(A[0])+sg(bc[0])+" \\,;\\, "+nf(A[1])+sg(bc[1])+") = ("+nf(D[0])+" \\,;\\, "+nf(D[1])+")")+" ; c) "+M("\\overrightarrow{AB}("+nf(u[0])+" \\,;\\, "+nf(u[1])+")")+", "+M("\\overrightarrow{AC}("+nf(w[0])+" \\,;\\, "+nf(w[1])+")")+" : "+M(par(u[0])+" \\times "+par(w[1])+" - "+par(u[1])+" \\times "+par(w[0])+" = "+nf(d))+" (non nul : A, B, C ne sont pas alignés).");
+}
+if(cx==="alignement"){
+let A,u,C,d,k,L;do{A=[R.int(-3,4),R.int(-3,4)];u=[R.nz(-4,4),R.nz(-4,4)];C=[R.int(-3,8),R.int(-3,8)];d=u[0]*(C[1]-A[1])-u[1]*(C[0]-A[0]);k=pk([2,3,-1,-2]);L=Math.hypot(u[0],u[1]);}while(!d||!nett(L,0.1)||Math.abs(u[0])===Math.abs(u[1]));
+const B=[A[0]+u[0],A[1]+u[1]],E=[A[0]+k*u[0],A[1]+k*u[1]],w=[C[0]-A[0],C[1]-A[1]];
+const intro=pk([["Sur la carte d'une course d'orientation en forêt de Fontainebleau (repère orthonormé, unité : 100 m), les balises A et B ont pour coordonnées ","le poste de secours"],["Sur le plan d'un parc à Lille (repère orthonormé, unité : 10 m), deux lampadaires sont en ","un banc"],["Dans un repère orthonormé, on donne ","le point"]]);
+return PR(cx,intro[0]+pt("A",...A)+" et "+pt("B",...B)+" ; "+intro[1]+" C est en "+pt("C",...C)+".",
+[["a) Déterminant des vecteurs AB et AC",d],["b) Ordonnée du point E d'abscisse "+nt(E[0])+" aligné avec A et B",E[1]],["c) Longueur AB (en unités, au dixième)",L,0.1]],
+["A, B, E alignés ⇔ det(AB, AE) = 0.","\\(AB = √((x_B − x_A)^2 + (y_B − y_A)^2)\\)."],
+"a) "+M("\\overrightarrow{AB}("+nf(u[0])+" \\,;\\, "+nf(u[1])+")")+", "+M("\\overrightarrow{AC}("+nf(w[0])+" \\,;\\, "+nf(w[1])+")")+" : "+M(par(u[0])+" \\times "+par(w[1])+" - "+par(u[1])+" \\times "+par(w[0])+" = "+nf(d))+" (non alignés) ; b) "+M("\\overrightarrow{AE}("+nf(E[0]-A[0])+" \\,;\\, "+(A[1]?"y - "+par(A[1]):"y")+")")+" colinéaire à "+M("\\overrightarrow{AB}")+" : "+M("y = "+nf(E[1]))+" ; c) "+M("\\sqrt{"+par(u[0])+"^2 + "+par(u[1])+"^2} = \\sqrt{"+(u[0]**2+u[1]**2)+"} \\approx "+nf(rdv(L,0.1)))+".");
+}
+const[s0,s1]=pk([[3,4],[4,3],[6,8],[8,6],[5,12],[12,5],[8,15],[9,12]]),s=[s0*pk([1,-1]),s1*pk([1,-1])];
+let u,v,A;do{u=[R.nz(-7,7),R.nz(-7,7)];v=[s[0]-u[0],s[1]-u[1]];A=[R.int(-5,5),R.int(-5,5)];}while(!v[0]||!v[1]||u[0]*v[1]-u[1]*v[0]===0);
+const Z=[A[0]+s[0],A[1]+s[1]],n=Math.hypot(s0,s1),[who,unit]=pk([["Un robot d'un entrepôt de Saint-Priest, près de Lyon, part du point","1 m"],["Un voilier, sur une carte marine de la baie de Quiberon, part du point","1 mille marin"],["Le personnage d'un jeu vidéo part de la case","1 case"],["Un drone de livraison, au-dessus d'une zone d'activités de Toulouse, part du point","10 m"]]);
+return PR(cx,who+" "+pt("A",...A)+" (repère orthonormé, unité : "+unit+"). Il se déplace selon le vecteur u("+nt(u[0])+" ; "+nt(u[1])+"), puis selon le vecteur v("+nt(v[0])+" ; "+nt(v[1])+").",
+[["a) Abscisse du point d'arrivée",Z[0]],["b) Ordonnée du point d'arrivée",Z[1]],["c) Distance entre le départ et l'arrivée (en unités)",n]],
+["Les deux déplacements s'enchaînent : vecteur u + v.","Distance : norme de u + v."],
+"a), b) "+M("\\vec{u} + \\vec{v} = ("+nf(s[0])+" \\,;\\, "+nf(s[1])+")")+", arrivée "+M("("+nf(A[0])+sg(s[0])+" \\,;\\, "+nf(A[1])+sg(s[1])+") = ("+nf(Z[0])+" \\,;\\, "+nf(Z[1])+")")+" ; c) "+M("\\sqrt{"+par(s[0])+"^2 + "+par(s[1])+"^2} = \\sqrt{"+(s0*s0+s1*s1)+"} = "+n)+".");
+}];
+const PCONDP=[()=>{
+const cx=pk(["lycee","depistage","club","usine"]);
+if(cx==="club"){
+const N=pk([80,100,125,160,200,250]),sport=pk(["handball","judo","basket","escalade","rugby","natation"]);
+let F,fc,gc;do{F=R.int(Math.round(N*0.3),Math.round(N*0.6));fc=R.int(5,F-5);gc=R.int(5,N-F-5);}while(!nett((100*fc)/ F,1)||!nett((100*fc)/(fc+gc),1)||fc===gc);
+const G=N-F,C=fc+gc;
+return PR(cx,"Un club de "+sport+" de "+pk(VL)+" compte "+N+" licenciés : "+F+" filles et "+G+" garçons. "+fc+" filles et "+gc+" garçons jouent en compétition. On choisit un licencié au hasard ; F : « c'est une fille », C : « la personne joue en compétition ».",
+[["a) P(C) (en décimal)",C/ N],["b) "+M("P_F(C)")+" (au centième)",fc/ F,0.01],["c) "+M("P_C(F)")+" (au centième)",fc/ C,0.01]],
+[M("P_F(C)")+" : on se limite aux "+F+" filles.",M("P_C(F)")+" : on se limite aux "+C+" licenciés en compétition."],
+"a) "+M("\\frac{"+C+"}{"+N+"} = "+nf(C/ N))+" ; b) "+M("\\frac{"+fc+"}{"+F+"} \\approx "+nf(rdv(fc/ F,0.01)))+" ; c) "+M("\\frac{"+fc+"}{"+C+"} \\approx "+nf(rdv(fc/ C,0.01)))+".");
+}
+let p,q1,q2,txt,A,B,Ab,ctr=0;
+do{
+if(cx==="lycee"){p=5*R.int(8,14);q1=10*R.int(2,8);q2=10*R.int(2,8);}
+else if(cx==="depistage"){p=pk([1,2,4,5,8,10]);q1=pk([90,95,98]);q2=pk([2,3,5,10]);}
+else{p=5*R.int(6,14);q1=pk([1,2,3,4,5]);q2=pk([1,2,3,4,5,6]);}
+ctr++;
+}while((q1===q2||!nett((p*q1)/(p*q1+(100-p)*q2),0.01))&&ctr<200);
+const a=(p*q1)/ 10000,b=a+((100-p)*q2)/ 10000,c=a/ b;
+if(cx==="lycee"){const[ev,lt]=pk([["prennent le bus","B"],["font du sport à l'association sportive","S"],["ont un abonnement à la médiathèque","M"]]);A="D";B=lt;Ab="D̄";
+txt="Dans un lycée de "+pk(VL)+", "+p+" % des élèves sont demi-pensionnaires (évènement D). Parmi eux, "+q1+" % "+ev+" (évènement "+lt+") ; parmi les autres élèves, "+q2+" % "+ev+".";}
+else if(cx==="depistage"){A="M";B="T";Ab="M̄";
+txt="Une maladie touche "+p+" % de la population d'une région. Un test de dépistage est positif pour "+q1+" % des malades et pour "+q2+" % des personnes non malades. On teste une personne au hasard ; M : « la personne est malade », T : « le test est positif ».";}
+else{const[obj,gen]=pk([["vélos électriques","assemblés"],["casques de vélo","fabriqués"],["smartphones reconditionnés","préparés"]]);A="A";B="D";Ab="Ā";
+txt="Une usine de "+pk(VL)+" a deux chaînes de production de "+obj+" : la chaîne A en produit "+p+" %, la chaîne B le reste. "+q1+" % des "+obj+" "+gen+" sur A et "+q2+" % de ceux "+gen+" sur B ont un défaut. On choisit un produit au hasard ; D : « il a un défaut ».";}
+return PR(cx,txt,
+[["a) P("+A+" ∩ "+B+") (en décimal)",a],["b) P("+B+") (en décimal)",b],["c) "+M("P_"+B+"("+A+")")+", arrondie au centième",c,0.01]],
+["Arbre : "+A+" ("+nt(p/ 100)+"), puis "+B+" sachant "+A+" ("+nt(q1/ 100)+").","P("+B+") : on additionne les deux chemins qui mènent à "+B+" ; puis "+M("P_"+B+"("+A+") = P("+A+" \\cap "+B+") ÷ P("+B+")")+"."],
+"a) "+M(nf(p/ 100)+" \\times "+nf(q1/ 100)+" = "+nf(a))+" ; b) "+M(nf(a)+" + "+nf(r9(1-p/ 100))+" \\times "+nf(q2/ 100)+" = "+nf(r9(b)))+" ; c) "+M("\\frac{"+nf(a)+"}{"+nf(r9(b))+"} \\approx "+nf(rdv(c,0.01)))+".");
+}];
+const ALGOP=[()=>{
+const cx=pk(["somme","epargne","tarif"]);
+if(cx==="somme"){
+const a=pk([0,1,2,3,5,10]),k=pk([1,1,2,3]),full=R.rand()<0.6,m1=R.int(3,6),m2=R.int(8,12),f=(n)=>a+(k*(full?n*(n+1):n*(n-1)))/ 2;
+let S;do S=R.int(60,300);while([...Array(60).keys()].some((n)=>f(n)===S));
+let n0=0;while(f(n0)<=S)n0++;
+return PR(cx,"On considère la fonction Python ci-dessous."+PY(["def f(n):","    s = "+a,"    for i in range("+(full?"1, n + 1":"n")+"):","        s = s + "+(k===1?"i":k+" * i"),"    return s"]),
+[["a) f("+m1+")",f(m1)],["b) f("+m2+")",f(m2)],["c) Plus petit entier n tel que f(n) > "+S,n0]],
+[full?"range(1, n + 1) donne i = 1, 2, …, n.":"range(n) donne i = 0, 1, …, n − 1 (n est exclu).","c) Calcule f(n) pour des n de plus en plus grands, ou utilise la somme 1 + 2 + … + m = m(m + 1)/2."],
+"f(n) = "+M(a+" + "+(k===1?"":k+" \\times ")+"("+(full?"1 + 2 + \\dots + n":"0 + 1 + \\dots + (n - 1)")+")")+". a) "+M("f("+m1+") = "+f(m1))+" ; b) "+M("f("+m2+") = "+f(m2))+" ; c) "+M("f("+(n0-1)+") = "+f(n0-1)+" \\le "+S)+" et "+M("f("+n0+") = "+f(n0)+" > "+S)+" : "+M("n = "+n0)+".");
+}
+if(cx==="epargne"){
+const who=pk(["Lucas","Emma","Yanis","Léna","Théo","Zoé"]),t=pk([2,3,4,5]),C=100*R.int(5,30),q=1+t/ 100;
+const yrs=(s)=>{let c=C,n=0;while(c<s){c*=q;n++;}return n;};
+let S1,S2;do{S1=50*Math.round((C*(1.1+R.rand()*0.25))/ 50);S2=50*Math.round((C*(1.4+R.rand()*0.5))/ 50);}while([S1,S2].some((s)=>Math.abs(Math.log(s/ C)/ Math.log(q)-Math.round(Math.log(s/ C)/ Math.log(q)))<1e-3)||yrs(S1)===yrs(S2)||yrs(S1)<2);
+return PR(cx,who+" place "+nt(C)+" € sur un livret à "+t+" % par an (intérêts composés). On considère la fonction Python ci-dessous."+PY(["def annees(seuil):","    capital = "+C,"    n = 0","    while capital < seuil:","        capital = capital * "+q.toFixed(2),"        n = n + 1","    return n"]),
+[["a) Valeur de capital après le premier passage dans la boucle (€)",r9(C*q)],["b) annees("+S1+")",yrs(S1)],["c) annees("+S2+")",yrs(S2)]],
+["Chaque passage multiplie le capital par "+nt(q)+" et ajoute 1 à n.","La boucle s'arrête dès que capital ≥ seuil ; n compte les années."],
+"a) "+M(nf(C)+" \\times "+nf(q)+" = "+nf(r9(C*q)))+" € ; b) "+M(nf(C)+" \\times "+nf(q)+"^{"+(yrs(S1)-1)+"} \\approx "+nf(rdv(C*q**(yrs(S1)-1),0.01))+" < "+nf(S1))+" et "+M(nf(C)+" \\times "+nf(q)+"^{"+yrs(S1)+"} \\approx "+nf(rdv(C*q**yrs(S1),0.01))+" \\ge "+nf(S1))+" : "+yrs(S1)+" ; c) de même, "+M(nf(C)+" \\times "+nf(q)+"^{"+yrs(S2)+"} \\approx "+nf(rdv(C*q**yrs(S2),0.01)))+" : "+yrs(S2)+".");
+}
+const[lieu,ag]=pk([["un musée de Bordeaux",[4,18]],["la patinoire de Grenoble",[6,16]],["un parc d'attractions près de Nantes",[3,12]],["la piscine municipale de Rennes",[5,18]]]),p1=R.int(3,9),p2=p1+R.int(3,8);
+const prix=(x)=>(x<ag[0]?0:x<ag[1]?p1:p2),e1=ag[1],e2=R.int(ag[0],ag[1]-1);
+const fam=[R.int(35,48),R.int(33,46),R.int(1,ag[0]-1),R.int(ag[0],ag[1]-1),ag[1]],tot=fam.reduce((s,x)=>s+prix(x),0);
+return PR(cx,"Le tarif d'entrée dans "+lieu+" est calculé par la fonction Python ci-dessous (âge en années, prix en euros)."+PY(["def prix(age):","    if age < "+ag[0]+":","        return 0","    elif age < "+ag[1]+":","        return "+p1,"    else:","        return "+p2]),
+[["a) prix("+e2+")",prix(e2)],["b) prix("+e1+")",prix(e1)],["c) Prix total pour une famille dont les âges sont "+fam.join(", ")+" (€)",tot]],
+["if … elif … else : la première condition vraie l'emporte.","« age < "+ag[1]+" » est fausse pour "+ag[1]+" : on passe au else."],
+"a) "+M(ag[0]+" \\le "+e2+" < "+ag[1])+" : "+p1+" € ; b) "+M(e1+" < "+ag[1])+" est faux : "+p2+" € ; c) "+fam.map(prix).join(" + ")+" = "+tot+" €.");
+}];
+Object.assign(S,{CROIS,crois,tab,evts,pr,DEPIST,revele,PCOND,TSIG,TX,VILLES,TAUX,PN,VC,VB,PAIRQ,VECT,d1,FREF,esc,PY,ALGO,sqF,OPS,TAUXP,VECTP,PCONDP,ALGOP});
+})(FR2NDE);
 

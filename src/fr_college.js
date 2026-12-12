@@ -91,7 +91,7 @@ const FR_NEW = [
   const P = (v) => (v < 0 ? "(" + N(v) + ")" : N(v));
   const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
   const p15 = (v) => +(+v).toPrecision(15); /* 26.11 (recalcul) : valeur exacte dans la réponse attendue (r6 donnait 0,666667 pour 2/3 : la fraction tapée était refusée) ; r6 reste pour l'affichage */
-  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value: p15(value) }, sol, guide: o.guide, traps: keep(p15(value), o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; return x; };
+  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value: p15(value) }, sol, guide: o.guide, traps: keep(p15(value), o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.hint) x.hint = o.hint; /* 04.12 : indice propre à la forme (il était perdu) */ return x; };
   const G = (ask, value, sol) => GS(ask, p15(value), sol);
   const TR = (v, m) => TRAP(r6(v), m);
   const Qx = (q, e, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "expr", expr: e }, o.form ? { form: o.form } : {}), sol, guide: o.guide, ctx: o.ctx };
@@ -208,9 +208,9 @@ const FR_NEW = [
           { ctx: "partage", guide: [G("Combien de parts en tout ?", a + b, M(a + " + " + b + " = " + (a + b)) + "."), G("Valeur d'une part (en €) ?", u, M(N(S0) + " \\div " + (a + b) + " = " + N(u)) + " €."), G("Part de " + (two ? p2 : p1) + " (en €) ?", v, M((two ? b : a) + " \\times " + N(u) + " = " + N(v)) + " €.")],
             traps: [TR(S0 / 2, "Le partage n'est pas égal : il suit le ratio " + a + " ∶ " + b + "."), TR(u, "C'est la valeur d'une part ; " + (two ? p2 : p1) + " en reçoit " + (two ? b : a) + "."), TR((two ? a : b) * u, "C'est la part de " + (two ? p1 : p2) + ".")] }); },
       () => { const [a, b] = pk([[2, 3], [3, 4], [1, 2], [3, 5], [2, 7], [4, 5], [5, 6], [1, 3]]), k = R.int(2, 9), c = pk([["filles", "garçons", "Dans un club de basket de " + ville() + ", il y a"], ["romans", "BD", "Au CDI, on compte"], ["chats", "chiens", "Dans un refuge de " + ville() + ", il y a"], ["adultes", "enfants", "Dans un car pour " + ville() + ", il y a"]]);
-        return { q: c[2] + " " + M(a * k) + " " + c[0] + " et " + M(b * k) + " " + c[1] + ". Écris le ratio " + c[0] + " : " + c[1] + " sous forme irréductible. Réponds « a ; b ».", spec: { kind: "pair", values: [a, b] }, ctx: "simplifier",
+        return { q: c[2] + " " + M(a * k) + " " + c[0] + " et " + M(b * k) + " " + c[1] + ". Écris le ratio " + c[0] + " : " + c[1] + " sous forme irréductible. Réponds « a ; b ».", spec: { kind: "pair", values: [a, b], ratio: true }, ctx: "simplifier",
           sol: "On divise les deux nombres par " + k + " : " + RT(a * k, b * k) + " = " + RT(a, b) + ".",
-          guide: [G("Par quel plus grand nombre peut-on diviser " + (a * k) + " et " + (b * k) + " ?", k, M(a * k + " = " + k + " \\times " + a) + " et " + M(b * k + " = " + k + " \\times " + b) + "."), { ask: "Ratio irréductible ? Réponds « a ; b ».", spec: { kind: "pair", values: [a, b] }, sol: RT(a, b) + "." }],
+          guide: [G("Par quel plus grand nombre peut-on diviser " + (a * k) + " et " + (b * k) + " ?", k, M(a * k + " = " + k + " \\times " + a) + " et " + M(b * k + " = " + k + " \\times " + b) + "."), { ask: "Ratio irréductible ? Réponds « a ; b ».", spec: { kind: "pair", values: [a, b], ratio: true }, sol: RT(a, b) + "." }],
           traps: [TR(a / b, "Un ratio s'écrit avec deux nombres : réponds « " + a + " ; " + b + " ».")] }; },
       () => { const c = pk([["une vinaigrette", "d'huile", "de vinaigre", "cL", 3, 1], ["un mortier", "de sable", "de ciment", "seaux", 4, 1], ["un sirop dilué", "d'eau", "de sirop", "cL", 7, 1], ["une peinture verte", "de jaune", "de bleu", "L", 2, 3], ["un cocktail de fruits", "de jus d'orange", "de jus d'ananas", "cL", 3, 2]]), [, x, y, un, a, b] = c, k = R.int(2, 12), rev = R.rand() < 0.5;
         const given = rev ? a * k : b * k, v = rev ? b * k : a * k;
@@ -297,7 +297,7 @@ const FR_NEW = [
     const tick = (p, q, n) => { const m = mid(X[p], X[q]), dx = X[q][0] - X[p][0], dy = X[q][1] - X[p][1], l = Math.hypot(dx, dy), ux = -dy / l, uy = dx / l, tx = dx / l, ty = dy / l; let g = "";
       for (let k = 0; k < n; k++) { const off = (k - (n - 1) / 2) * 4; g += '<line x1="' + (m[0] + tx * off - ux * 6) + '" y1="' + (m[1] + ty * off - uy * 6) + '" x2="' + (m[0] + tx * off + ux * 6) + '" y2="' + (m[1] + ty * off + uy * 6) + '" class="f-accent" stroke-width="1.6"/>'; } return g; };
     const lab = (t, x, y) => '<text x="' + x + '" y="' + y + '" class="f-txt" font-size="15" text-anchor="middle">' + t + "</text>";
-    const vlab = (p, q, t, side = 1, at = 0.5) => { const m = [X[p][0] + (X[q][0] - X[p][0]) * at, X[p][1] + (X[q][1] - X[p][1]) * at], dx = X[q][0] - X[p][0], dy = X[q][1] - X[p][1], l = Math.hypot(dx, dy), o = (16 + 14 * Math.abs(dy / l)) * side; return '<text x="' + (m[0] - dy / l * o) + '" y="' + (m[1] + dx / l * o + 5) + '" class="f-accent f-txt" font-size="14" text-anchor="middle">' + t + "</text>"; };
+    const vlab = (p, q, t, side = 1, at = 0.5) => { const m = [X[p][0] + (X[q][0] - X[p][0]) * at, X[p][1] + (X[q][1] - X[p][1]) * at], dx = X[q][0] - X[p][0], dy = X[q][1] - X[p][1], l = Math.hypot(dx, dy), o = (16 + 14 * Math.abs(dy / l)) * side; return '<text x="' + (m[0] - dy / l * o) + '" y="' + (m[1] + dx / l * o + 5) + '" class="' + (/\?/.test(t) ? "f-accent f-txt" : "f-txt") + '" font-size="14" text-anchor="middle">' + t + "</text>"; }; // 30.11 (lot figures 2) : longueur donnée à l'encre, comme son côté ; seule l'inconnue en couleur
     let g = '<polygon points="' + ["A", "B", "C"].map((p) => X[p].join(",")).join(" ") + '" class="f-shape"/>';
     (o.segs || []).forEach(([p, q, dash]) => (g += seg(p, q, "f-blue", dash ? ' stroke-dasharray="5 4" stroke-width="1.8"' : ' stroke-width="2"')));
     (o.ticks || []).forEach(([p, q, n]) => (g += tick(p, q, n)));
@@ -455,9 +455,9 @@ const FR_NEW = [
     { nm: "allumettes", k: "triangles", st: "tri", a: 2, b: 1 },
   ];
   const QPAT = [
-    { k: "carré", f: (n) => { const c = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) c.push([i, j]); return c; }, v: (n) => n * n, g: (n) => [G("À l'étape " + n + ", combien de carreaux par côté ?", n, M(n) + "."), G("Nombre de carreaux ?", n * n, M(n + " \\times " + n + " = " + n * n) + ".")] },
-    { k: "rectangle", f: (n) => { const c = []; for (let i = 0; i <= n; i++) for (let j = 0; j < n; j++) c.push([i, j]); return c; }, v: (n) => n * (n + 1), g: (n) => [G("Nombre de lignes à l'étape " + n + " ?", n, M(n) + "."), G("Nombre de carreaux par ligne ?", n + 1, M(n + 1) + "."), G("Nombre de carreaux ?", n * (n + 1), M(n + " \\times " + (n + 1) + " = " + n * (n + 1)) + ".")] },
-    { k: "escalier", f: (n) => { const c = []; for (let j = 0; j < n; j++) for (let i = 0; i <= j; i++) c.push([i, j]); return c; }, v: (n) => (n * (n + 1)) / 2, g: (n) => [G("Combien de carreaux sur la dernière marche (en bas) à l'étape " + n + " ?", n, M(n) + "."), G("Total " + M("1 + 2 + \\dots + " + n) + " ?", (n * (n + 1)) / 2, M("1 + 2 + \\dots + " + n + " = " + (n * (n + 1)) / 2) + ".")] },
+    { k: "carré", f: (n) => { const c = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) c.push([i, j]); return c; }, v: (n) => n * n, s: (n) => "À l'étape " + n + ", le carré a " + n + " carreaux de côté : " + M(n + " \\times " + n + " = " + n * n) + " carreaux.", g: (n) => [G("À l'étape " + n + ", combien de carreaux par côté ?", n, M(n) + "."), G("Nombre de carreaux ?", n * n, M(n + " \\times " + n + " = " + n * n) + ".")] },
+    { k: "rectangle", f: (n) => { const c = []; for (let i = 0; i <= n; i++) for (let j = 0; j < n; j++) c.push([i, j]); return c; }, v: (n) => n * (n + 1), s: (n) => "À l'étape " + n + ", le rectangle a " + n + " lignes de " + (n + 1) + " carreaux : " + M(n + " \\times " + (n + 1) + " = " + n * (n + 1)) + " carreaux.", g: (n) => [G("Nombre de lignes à l'étape " + n + " ?", n, M(n) + "."), G("Nombre de carreaux par ligne ?", n + 1, M(n + 1) + "."), G("Nombre de carreaux ?", n * (n + 1), M(n + " \\times " + (n + 1) + " = " + n * (n + 1)) + ".")] },
+    { k: "escalier", f: (n) => { const c = []; for (let j = 0; j < n; j++) for (let i = 0; i <= j; i++) c.push([i, j]); return c; }, v: (n) => (n * (n + 1)) / 2, s: (n) => "À l'étape " + n + ", l'escalier a des marches de 1, 2, …, " + n + " carreaux : " + M("1 + 2 + \\dots + " + n + " = " + (n * (n + 1)) / 2) + " carreaux.", g: (n) => [G("Combien de carreaux sur la dernière marche (en bas) à l'étape " + n + " ?", n, M(n) + "."), G("Total " + M("1 + 2 + \\dots + " + n) + " ?", (n * (n + 1)) / 2, M("1 + 2 + \\dots + " + n + " = " + (n * (n + 1)) / 2) + ".")] },
   ];
   const patFig = (P0, steps = [1, 2, 3]) => {
     let g = "", x = 6;
@@ -466,7 +466,11 @@ const FR_NEW = [
       const c = P0.f(n), w = Math.max(...c.map((p) => p[0])) + 1, h = Math.max(...c.map((p) => p[1])) + 1; return { n, c, w, h };
     });
     const totW = parts.reduce((t, p) => t + p.w, 0), sz = Math.min(22, Math.floor((318 - 14 * steps.length) / totW)), H = Math.max(...parts.map((p) => p.h)) * sz;
+    /* 30.11 (lot figures 2 : « Étape 1 » coupé au bord gauche, plus large que son motif d'un carreau) : chaque étape occupe au
+       moins la largeur de son étiquette, motif centré dessous ; le cadre s'élargit si besoin. */
+    parts.forEach((p) => { const lw = 7.6 * ("Étape " + p.n).length + 4; p.pad = Math.max(0, lw - p.w * sz); });
     for (const p of parts) {
+      x += p.pad / 2;
       const y0 = 8 + H - p.h * sz;
       if (P0.st === "sq") { const L = (x1, y1, x2, y2) => (g += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="f-accent" stroke-width="3" stroke-linecap="round"/>');
         for (let k = 0; k < p.n; k++) { L(x + k * sz, y0, x + (k + 1) * sz, y0); L(x + k * sz, y0 + sz, x + (k + 1) * sz, y0 + sz); L(x + k * sz, y0, x + k * sz, y0 + sz); } L(x + p.n * sz, y0, x + p.n * sz, y0 + sz); }
@@ -475,9 +479,9 @@ const FR_NEW = [
         for (let k = 0; k + 1 < V.length; k++) L(V[k], V[k + 1]); for (let k = 0; k + 2 < V.length; k++) L(V[k], V[k + 2]); }
       else p.c.forEach(([i, j]) => (g += '<rect x="' + (x + i * sz) + '" y="' + (y0 + j * sz) + '" width="' + sz + '" height="' + sz + '" class="f-fill2"/>'));
       g += '<text x="' + (x + (p.w * sz) / 2) + '" y="' + (H + 28) + '" class="f-txt" font-size="13" text-anchor="middle">Étape ' + p.n + "</text>";
-      x += p.w * sz + 14;
+      x += p.w * sz + 14 + p.pad / 2;
     }
-    return '<svg class="fig" viewBox="0 0 330 ' + (H + 36) + '" role="img" aria-label="motif aux étapes ' + steps.join(", ") + '">' + g + "</svg>";
+    return '<svg class="fig" viewBox="0 0 ' + Math.max(330, Math.ceil(x - 8)) + " " + (H + 36) + '" role="img" aria-label="motif aux étapes ' + steps.join(", ") + '">' + g + "</svg>";
   };
   const cnt = (P0, n) => P0.a * n + P0.b;
   const intro = (P0) => "Voici les trois premières étapes d'un motif " + de(P0.nm) + ". ";
@@ -521,7 +525,7 @@ const FR_NEW = [
           { ctx: P0.k, fig: patFig(P0), guide: [{ ask: "Formule à l'étape " + M("n") + " ?", spec: { kind: "expr", expr: P0.a + "n+" + P0.b }, sol: M(P0.a + "n + " + P0.b) + "." }, G("Étape " + n + " ?", v, M(P0.a + " \\times " + n + " + " + P0.b + " = " + v) + ".")],
             traps: [TR(cnt(P0, 1) * n, "Le motif n'est pas proportionnel."), TR(P0.a * n, "Ajoute les " + P0.b + " " + P0.nm + " qui ne changent pas.")] }); },
       () => { const Q0 = pk(QPAT), n = R.int(6, 10), v = Q0.v(n), lin = Q0.v(3) + (n - 3) * (Q0.v(3) - Q0.v(2));
-        return Qv("Voici les trois premières étapes d'un motif de carreaux en " + Q0.k + ". Combien de carreaux à l'étape " + n + " ?", v, "Ce motif ne grandit pas de façon régulière : on décrit sa forme à l'étape " + n + ". " + Q0.g(n).map((x) => x.sol).join(" "),
+        return Qv("Voici les trois premières étapes d'un motif de carreaux en " + Q0.k + ". Combien de carreaux à l'étape " + n + " ?", v, "Ce motif ne grandit pas de façon régulière : on décrit sa forme. " + Q0.s(n) /* 07.12 (testeur collège FR, 3e ronde, n° 4 : « à l'étape 6. 6. 6 × 6 = 36. ») */,
           { ctx: "q" + Q0.k, fig: patFig(Q0, [1, 2, 3]), guide: Q0.g(n), traps: [TR(lin, "L'ajout n'est pas le même à chaque étape : décris plutôt la forme de l'étape " + n + "."), TR(Q0.v(3) * n / 3, "Le motif n'est pas proportionnel.")] }); },
     ],
   };
@@ -535,7 +539,7 @@ const FR_NEW = [
       () => { const a = R.int(3, 9), b = R.int(3, 9), n = a * b;
         return Qv(SC + "complète " + M(a + " \\times \\ldots = " + n) + ".", b, M(a + " \\times " + b + " = " + n) + ", donc il manque " + M(b) + " (c'est " + M(n + " \\div " + a) + ").", { ctx: "trou", guide: [G("Il manque " + M(n + " \\div " + a) + " = ?", b, M(b) + ".")], traps: [TR(n - a, "On cherche un facteur : on divise " + n + " par " + a + "."), TR(n * a, "On divise, on ne multiplie pas.")] }); },
       () => { const big = pk([100, 1000]), a = big === 100 ? R.int(12, 88) : R.int(120, 880); if (a % 10 === 0) return null; const v = big - a;
-        return Qv(SC + "combien faut-il ajouter à " + M(N(a)) + " pour obtenir " + M(N(big)) + " ?", v, M(N(a) + " + " + N(v) + " = " + N(big)) + ".", { ctx: "complement", guide: [G("Jusqu'à la dizaine suivante : combien ajouter à " + M(N(a)) + " ?", 10 - (a % 10), M(N(a) + " + " + (10 - (a % 10)) + " = " + N(a + 10 - (a % 10))) + "."), G("Puis jusqu'à " + M(N(big)) + " ? Total ajouté :", v, M(N(v)) + ".")], traps: [TR(v + 10, "Attention à la retenue : " + N(a) + " + " + N(v) + " = " + N(big) + "."), TR(big - a - 10 < 0 ? v + 1 : v - 10, "Vérifie par une addition.")] }); },
+        return Qv(SC + "combien faut-il ajouter à " + M(N(a)) + " pour obtenir " + M(N(big)) + " ?", v, M(N(a) + " + " + N(v) + " = " + N(big)) + ".", { ctx: "complement", guide: [G("Jusqu'à la dizaine suivante : combien ajouter à " + M(N(a)) + " ?", 10 - (a % 10), M(N(a) + " + " + (10 - (a % 10)) + " = " + N(a + 10 - (a % 10))) + "."), G("Puis jusqu'à " + M(N(big)) + " ? Total ajouté :", v, M(N(v)) + ".")], traps: [TR(v + 10, "Attention à la retenue : calcule " + M(N(a) + " + " + N(v + 10)) + ", ça ne fait pas " + M(N(big)) + "." /* 07.12 nuit (testeur collège FR) : TeX brut « 1\\,000 », et le message donnait la réponse */), TR(big - a - 10 < 0 ? v + 1 : v - 10, "Vérifie par une addition.")] }); },
       () => { const a = R.int(3, 9), b = R.int(4, 12), n = a * b;
         return Qv(SC + "calcule " + M(n + " \\div " + a) + ".", b, M(a + " \\times " + b + " = " + n) + ", donc " + M(n + " \\div " + a + " = " + b) + ".", { ctx: "division", guide: [G("Dans la table de " + a + ", quel nombre multiplié par " + a + " donne " + n + " ?", b, M(a + " \\times " + b + " = " + n) + ".")], traps: [TR(n - a, "Diviser, ce n'est pas soustraire."), TR(b + 1, "Vérifie : " + a + " × " + (b + 1) + " = " + a * (b + 1) + ".")] }); },
     ],
@@ -566,7 +570,7 @@ const FR_NEW = [
         if (m % 10 === 0) return null;
         return Qv(SC + "calcule " + M(c[0] + " \\times " + m) + " astucieusement.", v, M(c[0] + " \\times " + m + " = " + c[0] + " \\times " + c[1] + " \\times " + m / c[1] + " = " + c[0] * c[1] + " \\times " + m / c[1] + " = " + N(v)) + ".",
           { ctx: "astuce", guide: [G(M(c[0] + " \\times " + c[1]) + " = ?", c[0] * c[1], M(c[0] * c[1]) + "."), G(M(m + " \\div " + c[1]) + " = ?", m / c[1], M(m / c[1]) + "."), G("Résultat ?", v, M(c[0] * c[1] + " \\times " + m / c[1] + " = " + N(v)) + ".")],
-            traps: [TR(v / 10, "Vérifie l'ordre de grandeur : " + c[0] + " × " + m + " ≈ " + c[0] * m + "."), TR(c[0] * c[1] + m / c[1], "On multiplie les deux résultats.")] }); },
+            traps: [TR(v / 10, "Ordre de grandeur : " + m + " fois " + c[0] + ", c'est bien plus que " + M(N(v / 10)) + "."), TR(c[0] * c[1] + m / c[1], "Tu as additionné " + c[0] * c[1] + " et " + m / c[1] + " : il faut les multiplier.")] }); }, /* 07.12 nuit (testeur collège FR, automat-2-lgd) : le piège donnait le résultat exact */
       () => { const t = pk(["pres100", "pres10"]);
         if (t === "pres100") { const sg2 = pk([1, -1]), k = R.int(2, 4), b = R.int(3, 9), a = 100 + sg2 * k, v = a * b;
           return Qv(SC + "calcule " + M(a + " \\times " + b) + ".", v, M(a + " \\times " + b + " = 100 \\times " + b + (sg2 > 0 ? " + " : " - ") + k + " \\times " + b + " = " + 100 * b + (sg2 > 0 ? " + " : " - ") + k * b + " = " + v) + ".",
@@ -606,7 +610,7 @@ const FR_NEW = [
       ["Carrés d'allumettes en ligne : 4, 7, 10… On ajoute 3, il reste 1 : étape \\(n\\) : \\(3n + 1\\) ; étape 10 : 31.", "Pour 61 allumettes : \\(3n + 1 = 61\\), donc \\(n = 20\\)."],
       "Le motif n'est pas proportionnel : l'étape 10 n'est pas 10 fois l'étape 1."],
     automat: ["Automatismes de calcul mental", "Quelques faits connus par cœur et quelques astuces suffisent pour calculer vite et sans calculatrice.",
-      "Tables de multiplication ; \\(\\frac{1}{4} = 0{,}25\\), \\(\\frac{1}{5} = 0{,}2\\), \\(\\frac{1}{8} = 0{,}125\\) ; 10 % = le dixième, 25 % = le quart, 50 % = la moitié ; multiplier par 0,5, c'est diviser par 2 ; \\(25 \\times 4 = 100\\) et \\(125 \\times 8 = 1\\,000\\). Le nombre qui, multiplié par 7, donne 3 est \\(\\frac{3}{7}\\).",
+      "Tables de multiplication ; \\(\\frac{1}{4} = 0{,}25\\), \\(\\frac{1}{5} = 0{,}2\\), \\(\\frac{1}{8} = 0{,}125\\) ; 10 % = le dixième, 25 % = le quart, 50 % = la moitié ; multiplier par 0,5, c'est diviser par 2 ; \\(25 \\times 4 = 100\\) et \\(125 \\times 8 = 1\\,000\\). Le nombre qui, multiplié par 7, donne 3 est \\(\\frac{3}{7}\\). Grille Yohaku : au bout de chaque ligne et en bas de chaque colonne, la somme (ou le produit) de ses cases ; on commence par une ligne ou une colonne où il ne manque qu'un nombre.",
       ["\\(25 \\times 36 = 25 \\times 4 \\times 9 = 900\\).", "\\(102 \\times 7 = 700 + 14 = 714\\) ; 15 % de 60 : 10 % = 6, 5 % = 3, donc 9."],
       "Multiplier par un nombre plus petit que 1 (comme 0,5) rend le résultat plus petit."],
     ratio: ["Ratios et partage proportionnel", "Partager selon le ratio \\(2\\,:\\,3\\), c'est faire 2 + 3 = 5 parts égales ; l'un en prend 2, l'autre 3.",
@@ -636,3 +640,216 @@ const FR_NEW = [
 
 // ======================= Fin : application des rattachements =======================
 applyFrCollege();
+
+// ---------- Jour J de 6e : intitulés COURTS (décision de l'enseignant du 05.12) ----------
+/* 06.12 : la grille « Je sais… », le test rapide et le test complet de 6e affichent ces intitulés courts ; l'intitulé
+   officiel (REF_FR, cycle 3 2025) s'affiche au toucher (qcm.js, jjLabel). Seuls les attendus rattachés à une notion dont l'officiel dépasse 48 signes ou se dit plus simplement ; en 6e seulement. */
+globalThis.REF_FR_COURT = {
+  "6e.NC.01": "La valeur d'un chiffre selon son rang", "6e.NC.02": "Unités, dizaines… dixièmes, centièmes, millièmes",
+  "6e.NC.03": "Les grands nombres entiers", "6e.NC.05": "Ce qu'est un pourcentage",
+  "6e.NC.06": "Virgule, fraction, nombre mixte, pourcentage", "6e.NC.07": "Placer un décimal sur une demi-droite graduée",
+  "6e.NC.08": "Lire un décimal sur une demi-droite graduée", "6e.NC.09": "Comparer deux décimaux", "6e.NC.10": "Ranger des décimaux",
+  "6e.NC.11": "Arrondir à l'unité, au dixième, au centième", "6e.NC.12": "Arrondir un nombre non décimal",
+  "6e.NC.13": "Encadrer, intercaler un décimal", "6e.NC.14": "Additionner, soustraire des décimaux",
+  "6e.NC.15": "Multiplier par 0,1 ; 0,01 ; 0,001", "6e.NC.16": "Diviser par 10, 100, 1 000", "6e.NC.17": "Le sens du produit de deux décimaux",
+  "6e.NC.18": "Multiplier deux décimaux", "6e.NC.19": "Contrôler avec un ordre de grandeur", "6e.NC.20": "Problèmes de multiplication",
+  "6e.NC.21": "Diviser un décimal par un entier < 10", "6e.NC.22": "Problèmes de division décimale", "6e.NC.23": "La division euclidienne",
+  "6e.NC.24": "Problèmes de division euclidienne", "6e.NC.25": "Une fraction est une division", "6e.NC.26": "Le quotient de a par b",
+  "6e.NC.27": "Égalités à trous (× ?)", "6e.NC.28": "Placer une fraction sur une demi-droite", "6e.NC.30": "Fraction : entier, décimal ou non",
+  "6e.NC.31": "Prendre une fraction d'un nombre", "6e.NC.32": "Fractions égales", "6e.NC.33": "Comparer, encadrer des fractions",
+  "6e.NC.34": "Ranger des fractions", "6e.NC.35": "Additionner, soustraire des fractions", "6e.NC.36": "Fraction × entier",
+  "6e.NC.37": "Problèmes de fractions", "6e.NC.39": "Le sens d'un pourcentage", "6e.NC.40": "Une proportion en pourcentage",
+  "6e.NC.41": "Appliquer un pourcentage", "6e.NC.42": "Problèmes avec un schéma en barres", "6e.NC.43": "Motifs qui grandissent",
+  "6e.DP.04": "Filtrer un tableau", "6e.DP.05": "Une probabilité, entre 0 et 1", "6e.DP.06": "Calculer une probabilité simple",
+  "6e.DP.07": "Fréquence et probabilité", "6e.PF.01": "Ce qu'est la proportionnalité", "6e.PF.02": "Proportionnel ou non ?",
+  "6e.PF.03": "Problèmes de proportionnalité", "6e.PF.04": "Tableau de proportionnalité", "6e.PF.05": "Les échelles",
+  "6e.GM.01": "Périmètre du disque et diamètre", "6e.GM.02": "Formule du périmètre du disque",
+  "6e.GM.04": "Périmètre d'une figure composée", "6e.GM.05": "Problèmes de longueurs", "6e.GM.06": "Convertir des aires",
+  "6e.GM.07": "Formule de l'aire d'un carré, d'un rectangle", "6e.GM.08": "Aire d'un carré, d'un rectangle", "6e.GM.09": "Le centimètre cube",
+  "6e.GM.11": "Calculer un volume", "6e.GM.12": "Calculer avec des horaires et des durées",
+  "6e.GM.13": "Problèmes d'horaires et de durées", "6e.EG.01": "Distance entre deux points",
+  "6e.EG.02": "Le milieu d'un segment", "6e.EG.03": "Cercle, disque, rayon, diamètre, corde", "6e.EG.04": "Cercle et disque, à distance d'un point",
+  "6e.EG.05": "Problèmes de distance à un point", "6e.EG.06": "La médiatrice d'un segment", "6e.EG.07": "Propriété de la médiatrice",
+  "6e.EG.08": "Problèmes avec la médiatrice", "6e.EG.11": "La bissectrice d'un angle",
+  "6e.EG.12": "Utiliser la bissectrice", "6e.EG.14": "Angles des triangles particuliers", "6e.EG.15": "Somme des angles d'un triangle",
+  "6e.EG.16": "Calculer un angle d'un triangle", "6e.EG.17": "Les médiatrices d'un triangle", "6e.EG.19": "Le symétrique d'un point",
+  "6e.EG.18": "Le cercle circonscrit à un triangle", "6e.EG.20": "Propriétés de la symétrie axiale", "6e.EG.21": "Assemblages de cubes",
+};
+
+// ---------- 07.12 nuit (/contenu, décision n° 5 de l'enseignant) : sujets riches suisses (banques « (9e) », « (10e) ») servis en France ----------
+// Maths au programme de la classe française : version française (contexte, vocabulaire, euros, notes sur 20) ; sinon l'exercice
+// n'est pas tiré (FR_RICH_MIN : classe française minimale, 6 = 6e … 9 = 3e ; le lycée reçoit tout, en révision). Lu par richFn
+// (src/sujet.js). Suisse inchangée : fichier chargé en France seulement, et profil vérifié à l'appel (pages de test).
+const FR_RICH_MIN = { geo9E2: 7, geo9R1: 7, dec9E2: 7, dec9R1: 7, frac9E1: 7, frac9R0: 7, frac9E3: 8, frac10E1: 8, frac10E2: 8, frac10R1: 8,
+  transf9E1: 8, transf9E2: 8, transf9E3: 8, transf9R1: 8, rel10E1: 8, diagrE1: 8, diagrR0: 8, prop9E3: 9, prop10E3: 9, transf10E1: 9, transf10E3: 9, transf10R0: 9 };
+const FR_RICH_W = [[/\bCHF\b/g, "€"] /* avant le contrôle des sujets « change CHF ↔ € » (horsCO, src/engine.js), qui gardent « EUR » */, [/arrondissant chaque prix au franc/g, "arrondissant chaque prix à l'euro"], [/Justifie \(PPMC\)\./g, "Justifie (plus petit multiple commun)."],
+  [/\b([Ll])e rabais\b/g, "$1a remise"], [/\bun rabais\b/g, "une remise"], [/\bRabais\b/g, "Remise"], [/\brabais\b/g, "remise"], [/\bcourse d'école\b/g, "sortie scolaire"]];
+function frRichQ(q) {
+  const t = (s) => (typeof s === "string" ? FR_QWORDS.concat(FR_RICH_W).reduce((a, [re, by]) => a.replace(re, by), s) : s);
+  return q && typeof q === "object" ? { ...q, titre: t(q.titre), q: t(q.q), sol: t(q.sol), parts: Array.isArray(q.parts) ? q.parts.map((p) => ({ ...p, label: t(p.label) })) : q.parts } : q;
+}
+const FR_RICH_EX = (() => {
+  const r6 = (v) => Math.round(v * 1e6) / 1e6, sum = (a) => a.reduce((x, y) => x + y, 0);
+  return {
+    /* 10e · relatifs : altitude (Genève et sommets valaisans → Chamonix et sommets français) */
+    rel10E0: () => { const { X, ul, N, A, pk, u } = RICHH, T0 = pk([6, 9, 12]), a1 = pk([1700, 2200, 2700]), [mt, S] = pk([["du mont Blanc", 4806], ["du mont Maudit", 4465], ["de la Barre des Écrins", 4102], ["de l'Aiguille Verte", 4122]]),
+        t1 = r6(T0 - (0.6 * (a1 - 1000)) / 100), tS = r6(T0 - (0.6 * (S - 1000)) / 100), z = 1000 + (T0 / 0.6) * 100;
+      return X({ id: "rel", lv: 1, titre: "Il fait plus froid en altitude",
+        q: "À Chamonix (altitude " + N(1000) + " m), il fait " + M(N(T0) + u("°C")) + ". En montagne, la température baisse d'environ " + M("0{,}6" + u("°C")) + " chaque fois qu'on monte de 100 m. Le téléphérique le plus proche a coûté " + pk([12, 25, 40]) + " millions d'euros.",
+        parts: [{ label: "Quelle température fait-il à " + N(a1) + " m d'altitude ?", pts: 2 }, { label: "Quelle température fait-il au sommet " + mt + " (" + N(S) + " m) ? Arrondis au dixième.", pts: 2 }, { label: "À quelle altitude fait-il 0 °C ?", pts: 1 }, { label: "Quel est l'écart de température entre Chamonix et le sommet ?", pts: 1 }],
+        sol: ul(["On monte de " + N(a1 - 1000) + " m : " + M(T0 + " - " + N((a1 - 1000) / 100) + " \\times 0{,}6 = " + N(t1)) + " °C.", M(T0 + " - " + N((S - 1000) / 100) + " \\times 0{,}6 \\approx " + A(tS, 1)) + " °C.", "Il faut perdre " + T0 + " °C : " + M(T0 + " : 0{,}6 = " + N(T0 / 0.6)) + " fois 100 m, donc " + M(N(1000) + " + " + N(z - 1000) + " = " + N(z)) + " m. Le prix du téléphérique ne sert à rien.", M(T0 + " - (" + A(tS, 1) + ") = " + A(T0 - tS, 1)) + " °C."]),
+        chk: [[tS < 0 && t1 !== 0, "signes"]], vals: [t1, tS, z, T0 - tS] }); },
+    /* 10e · pourcentages : TVA suisse (8,1 %) → TVA française (20 %), HT / TTC */
+    prop10E1: () => { const { X, ul, N, pk, u } = RICHH, E = (v) => M(N(v) + u("€")), P = pk([240, 380, 520]), ttc = r6(P * 1.2), s = pk([15, 20, 30]), sold = r6(P * (1 - s / 100)), Qn = pk([150, 200, 250]), orig = Qn / 1.25, dbl = r6(P * 0.96);
+      return X({ id: "pctvar", lv: 2, titre: "Prix et pourcentages", q: "Un vélo coûte " + E(P) + " hors taxes (HT). La TVA est de " + M("20\\,\\%") + ".",
+        parts: [{ label: "Quel est son prix TTC (toutes taxes comprises) ? Par quel nombre multiplie-t-on ?", pts: 2 }, { label: "En solde, le prix HT baisse de " + s + " %. Quel est le nouveau prix HT ?", pts: 1 }, { label: "Après une hausse de 25 %, un casque coûte " + E(Qn) + ". Quel était son prix avant la hausse ?", pts: 2 }, { label: "Le prix HT du vélo augmente de 20 %, puis baisse de 20 %. Revient-il à " + E(P) + " ? Calcule.", pts: 1 }],
+        sol: ul([M(P + " \\times 1{,}2 = " + N(ttc)) + " € (100 % + 20 % = 120 %).", M(P + " \\times " + N(1 - s / 100) + " = " + N(sold)) + " €.", M(Qn + " : 1{,}25 = " + N(orig)) + " € (et non " + Qn + " − 25 %, car les 25 % portaient sur l'ancien prix).", M(P + " \\times 1{,}2 \\times 0{,}8 = " + P + " \\times 0{,}96 = " + N(dbl)) + " € : non, il a baissé de 4 %."]),
+        chk: [[Math.abs(orig * 1.25 - Qn) < 1e-9, "inverse"], [dbl < P, "baisse"]], vals: [ttc, sold, orig, dbl] }); },
+    /* diagrammes : notes suisses (1 à 6, « test ») → notes sur 20, « contrôle » */
+    diagrE1: () => { const { X, ul, tab, N, A } = RICHH, notes = [6, 8, 10, 12, 14, 16, 18]; let e; do e = notes.map(() => R.int(0, 6)); while (sum(e) < 16 || sum(e) > 26 || e[0] + e[1] === 0 || e.slice(2).every((x) => !x));
+      const n = sum(e), S = sum(notes.map((x, i) => x * e[i])), ok = sum(e.slice(2)), list = []; notes.forEach((x, i) => { for (let k = 0; k < e[i]; k++) list.push(x); }); const med = n % 2 ? list[(n - 1) / 2] : (list[n / 2 - 1] + list[n / 2]) / 2;
+      return X({ id: "diagr", lv: 2, titre: "Les notes du contrôle", q: "Voici les notes (sur 20) d'une classe à un contrôle." + tab(["note", ...notes.map(String)], [["effectif", ...e.map(String)]]),
+        parts: [{ label: "Combien d'élèves ont passé le contrôle ?", pts: 1 }, { label: "Calcule la moyenne de la classe (au centième).", pts: 2 }, { label: "Quel pourcentage des élèves a obtenu au moins 10 ? (au dixième)", pts: 1 }, { label: "Quelle est la médiane ? Explique comment tu la trouves.", pts: 2 }],
+        sol: ul([M(e.join(" + ") + " = " + n) + " élèves.", M("\\frac{" + notes.map((x, i) => (e[i] ? e[i] + " \\times " + x : "")).filter(Boolean).join(" + ") + "}{" + n + "} = \\frac{" + S + "}{" + n + "} \\approx " + A(S / n, 2)) + ".", M("\\frac{" + ok + "}{" + n + "} \\approx " + A((ok / n) * 100, 1) + "\\,\\%") + ".", "On range les " + n + " notes : " + (n % 2 ? "la " + (n + 1) / 2 + "e" : "la moyenne de la " + n / 2 + "e et de la " + (n / 2 + 1) + "e") + " est " + M(N(med)) + " (autant d'élèves au-dessus qu'en dessous)."]),
+        chk: [[ok > 0 && ok < n, "pourcentage"]], vals: [n, S / n, (ok / n) * 100, med] }); },
+    diagrE3: () => { const { X, ul, A, pk, who } = RICHH; let t, goal, need; do { t = [R.int(8, 15), R.int(8, 16), R.int(9, 16), R.int(7, 15)]; goal = pk([12, 14]); need = 5 * goal - sum(t); } while (new Set(t).size < 3 || need < 6 || need > 21);
+      const s = sum(t), w = who();
+      return X({ id: "diagr", lv: 2, titre: "La moyenne à atteindre", q: w.n + " a obtenu ces notes (sur 20) aux quatre premiers contrôles du trimestre : " + t.join(" ; ") + ". Il y aura un cinquième contrôle, et la moyenne se calcule sur les cinq notes.",
+        parts: [{ label: "Calcule sa moyenne actuelle (au centième).", pts: 1 }, { label: "Quelle note doit-" + w.il + " obtenir au 5e contrôle pour avoir exactement " + goal + " de moyenne ? Est-ce possible (notes de 0 à 20) ?", pts: 2 }, { label: "Quelle moyenne aurait-" + w.il + " avec un 20 au 5e contrôle ?", pts: 1 }],
+        sol: ul([M("(" + t.join(" + ") + ") : 4 = " + s + " : 4 \\approx " + A(s / 4, 2)) + ".", "Il faut une somme de " + M("5 \\times " + goal + " = " + 5 * goal) + " : " + M(5 * goal + " - " + s + " = " + need) + ". " + (need <= 20 ? "C'est possible." : "Impossible : il faudrait plus de 20."), M("(" + s + " + 20) : 5 = " + A((s + 20) / 5, 2)) + "."]),
+        chk: [[(s + need) / 5 === goal, "inverse"]], vals: [s / 4, need, (s + 20) / 5] }); },
+    diagrR1: () => { const { X, ul, tab, A, pk, who } = RICHH, v = [10, 12, 14, 16]; let e; do e = [pk([2, 3]), pk([5, 6]), pk([7, 8]), pk([2, 4])]; while (Math.abs(sum(v.map((x, i) => x * e[i])) / sum(e) - 13) < 0.005);
+      const n = sum(e), S = sum(v.map((x, i) => x * e[i])), w = who();
+      return X({ id: "diagr", lv: 2, titre: "Trouve l'erreur", q: "Notes (sur 20) d'un groupe :" + tab(["note", ...v.map(String)], [["effectif", ...e.map(String)]]) + w.n + " calcule la moyenne : " + M("(10 + 12 + 14 + 16) : 4 = 13") + ".",
+        parts: [{ label: "Quelle est son erreur ?", pts: 1 }, { label: "Calcule la vraie moyenne (au centième).", pts: 1 }],
+        sol: ul([w.Il + " n'a pas tenu compte des effectifs : chaque note compte autant de fois qu'elle a été obtenue.", M("\\frac{" + v.map((x, i) => e[i] + " \\times " + x).join(" + ") + "}{" + n + "} = \\frac{" + S + "}{" + n + "} \\approx " + A(S / n, 2)) + "."]),
+        chk: [[Math.abs(S / n - 13) > 0.004, "différent"]], vals: [S / n] }); },
+  };
+})();
+function frRichEx(ch, kind, k, f) {
+  const p = typeof state !== "undefined" && state && state.profile, key = ch + (kind === "raison" ? "R" : "E") + k;
+  if (!p || p.system !== "FR") return f;
+  if (p.grade < (FR_RICH_MIN[key] || 0)) return null;
+  const o = FR_RICH_EX[key] || f;
+  return () => frRichQ(o());
+}
+
+// ======================= 5. Chapitres de chaque classe française (09.12) =======================
+/* 09.12 (/contenu, mission urgente « découpage des chapitres » ; testeur 2nde : « c'est le bazar, on a tout plein de trucs différents
+   dans Nombres et calculs », « y'a vraiment tout et n'importe quoi dans ce chapitre ») : au collège, les « chapitres » étaient les
+   4 domaines du cycle (5e « Nombres et calculs » : 29 notions, dont 12 de 6e) ; en 2nde, « Automatismes » (15 notions de collège) et
+   « Nombres et calculs » (multiples de 6e, arrondis…). Désormais, VRAIS chapitres de chaque classe, comme dans un cahier ou un manuel
+   (progressions de type Sésamath / maths-et-tiques / coopmaths : modèle, pas copie), dans l'ordre habituel de l'année.
+   Règle : un chapitre de l'année ne contient que des notions du programme de CETTE classe : notions placées dans la classe, et
+   reprises explicitement au programme de la classe (againFR / FR_SHOW, ex. fractions en 5e, Pythagore, Thalès, trigonométrie en
+   2nde). Une notion d'une classe antérieure qui n'est pas listée ici va dans le chapitre de SA classe (« 6e · Fractions »), replié
+   sous « Chapitres des années précédentes » (Engine.themeKey). Notions retirées d'une classe (FR_HIDE : cercthales, milieux, ineq1,
+   vecgeo, racinv, ineq, probaxiomes) rangées quand même, pour qu'aucune ne retombe dans un domaine. Contrôle :
+   tests/chapitre_classe.html#section=decoupage, tests/denominations.html. */
+const FR_CHAPITRES = {
+  6: [
+    ["C6DEC", "Nombres décimaux", ["decread", "deccomp", "decarr"]],
+    ["C6CAL", "Calculer avec les décimaux", ["automat", "decadd", "decmul", "dec10", "decdiv", "ordgr", "decprob"]],
+    ["C6ARI", "Multiples et diviseurs", ["multdiv"]],
+    ["C6FRA", "Fractions", ["fracrep", "fracsimp", "fractout", "fracadd", "fracconv"]],
+    ["C6PRO", "Proportionnalité et pourcentages", ["prop", "proptab", "echelle6", "pct"]],
+    ["C6MOT", "Suites de motifs", ["motifs"]],
+    ["C6DON", "Données et probabilités", ["filtre6", "proba6"]],
+    ["C6MES", "Longueurs, masses et durées", ["ulong", "utemps"]],
+    ["C6AIR", "Périmètres, aires et volumes", ["perim", "aire1", "uaire", "disque", "volpave"]],
+    ["C6ANG", "Angles", ["angtype", "angtri", "bissec6"]],
+    ["C6SYM", "Symétrie axiale et médiatrice", ["symax", "mediatrice"]],
+    ["C6CER", "Cercle", ["cercle6"]],
+  ],
+  7: [
+    ["C5PRI", "Priorités opératoires", ["prio", "structexpr", "tradexpr", "pow9"]],
+    ["C5REL", "Nombres relatifs et repérage", ["relrep", "reladd", "repere"]],
+    ["C5DIV", "Divisibilité", ["multdiv", "divcrit"]],
+    ["C5FRA", "Fractions", ["fracrep", "fracsimp", "fractout", "fracadd"]],
+    ["C5LIT", "Calcul littéral", ["progcalc", "litelab", "valnum", "distrib", "reduire", "parenth", "factor"]],
+    ["C5EQ", "Équations", ["eqverif", "eq1", "probeq"]],
+    ["C5PRO", "Proportionnalité", ["prop", "proptab", "pct", "vitesse"]],
+    ["C5GRA", "Tableaux de valeurs et graphiques", ["tabform5"]],
+    ["C5STA", "Statistiques", ["statfreq", "diagr"]],
+    ["C5PRB", "Probabilités", ["proba6", "proba"]],
+    ["C5ANG", "Angles et parallélisme", ["angtype", "angtri", "angles"]],
+    ["C5TRI", "Triangles : hauteurs et médiatrices", ["mediatrice", "hauteurs5"]],
+    ["C5QUA", "Parallélogrammes", ["quadri"]],
+    ["C5SYM", "Symétries", ["symax", "symetries"]],
+    ["C5AIR", "Périmètres et aires", ["perim", "aire1", "disque", "aire2", "aire3"]],
+    ["C5VOL", "Solides et volumes", ["volpave", "uvol", "vol", "empil"]],
+  ],
+  8: [
+    ["C4REL", "Nombres relatifs", ["rel"]],
+    ["C4FRA", "Fractions", ["fracmul", "fracops"]],
+    ["C4PUI", "Puissances", ["puiss", "sci"]],
+    ["C4PRE", "Nombres premiers", ["premiers"]],
+    ["C4LIT", "Calcul littéral", ["distrib", "reduire", "monomes"]],
+    ["C4EQ", "Équations", ["eq1", "eqfrac", "probeq"]],
+    ["C4PYT", "Théorème de Pythagore", ["carres", "racenc", "pyth", "pythrec", "pythfig", "cercthales"]],
+    ["C4COS", "Cosinus", ["cos4e"]],
+    ["C4THA", "Triangles emboîtés et proportionnalité", ["thales4e", "milieux"]],
+    ["C4PRO", "Proportionnalité et ratios", ["prop", "ratio"]],
+    ["C4AGR", "Échelles, agrandissements et réductions", ["echelle", "agrand"]],
+    ["C4GRA", "Lire et interpréter des graphiques", ["lectgraph"]],
+    ["C4STA", "Statistiques", ["statfreq", "diagr", "quartiles"]],
+    ["C4PRB", "Probabilités", ["proba"]],
+    ["C4TRA", "Translations et symétries", ["symetries"]],
+    ["C4REP", "Se repérer dans le plan et l'espace", ["repere"]],
+    ["C4SOL", "Solides et volumes", ["solides", "volcone"]],
+    ["C4UNI", "Grandeurs composées", ["ucomp"]],
+  ],
+  9: [
+    ["C3AUT", "Automatismes du brevet", ["autodnb"]],
+    ["C3ARI", "Arithmétique", ["divcrit", "premiers"]],
+    ["C3PUI", "Puissances et notation scientifique", ["puiss", "scicalc"]],
+    ["C3RAC", "Racines carrées", ["rac"]],
+    ["C3LIT", "Calcul littéral et identités remarquables", ["distrib", "reduire", "factor", "idrem"]],
+    ["C3EQ", "Équations", ["eq1", "probeq", "eq2", "eq2fact", "ineq1"]],
+    ["C3FON", "Notion de fonction", ["lectgraph", "tabval", "fimg"]],
+    ["C3AFF", "Fonctions affines et linéaires", ["affine", "linfn", "modaff"]],
+    ["C3PCT", "Pourcentages et évolutions", ["pctvar"]],
+    ["C3GQ", "Grandeurs composées", ["ucomp", "gquot"]],
+    ["C3STA", "Statistiques", ["statfreq", "diagr", "quartiles"]],
+    ["C3PRB", "Probabilités", ["proba", "proba2"]],
+    ["C3THA", "Théorème de Thalès", ["thales", "thalesrec"]],
+    ["C3TRI", "Trigonométrie", ["trigo"]],
+    ["C3TRA", "Rotations et homothéties", ["rotation", "simil", "vecgeo"]],
+    ["C3ESP", "Espace : solides, sections et volumes", ["repere", "volcone", "volcomp"]],
+  ],
+  10: [
+    ["2NB", "Nombres et intervalles", ["ensembles", "decarr", "ordgr"]],
+    ["2AR", "Multiples, diviseurs, nombres premiers", ["multdiv"]],
+    ["2CN", "Fractions, puissances, racines", ["fracops", "puiss", "rac"]],
+    ["2CL", "Calcul littéral", ["valnum", "parenth", "distrib", "idrem", "factor", "formule"]],
+    ["2EQ", "Équations et inéquations", ["eq1", "eq2fact", "compdiff", "ineq1", "ineq", "tabsignes"]],
+    ["2VE", "Vecteurs et repérage", ["vect3e", "cart"]],
+    ["2DR", "Droites et systèmes", ["droites", "droitesinter"]],
+    ["2TR", "Triangles : Pythagore, Thalès, trigonométrie", ["pyth", "thales", "trigo"]],
+    ["2FG", "Fonctions : généralités", ["fimg", "lectgraph", "tabvar"]],
+    ["2FR", "Fonctions de référence", ["fref", "racinv", "absval"]],
+    ["2FA", "Fonctions affines", ["affine", "modaff", "affzero"]],
+    ["2EV", "Proportions et évolutions", ["fracconv", "pct", "tauxevol", "ucomp"]],
+    ["2ST", "Statistiques", ["statfreq", "stats", "quartiles"]],
+    ["2PR", "Probabilités", ["proba", "probaxiomes", "probcond"]],
+    ["2AL", "Algorithmique et programmation", ["algopy"]],
+  ],
+  /* 1re : automatismes de l'épreuve anticipée (programme 2026-2027) en deux chapitres, en tête de l'année ; les autres chapitres de 1re
+     et de Tle sont ceux de fr_couv.js (ORDRE_THEME.FR). */
+  11: [
+    ["1AC", "Automatismes (épreuve anticipée) : calculs", ["autoea", "distrib", "idrem", "factor", "eq2", "eq2fact", "tauxevol"]],
+    ["1AF", "Automatismes (épreuve anticipée) : fonctions et données", ["droites", "lectgraph", "affzero", "tabvar", "stats", "quartiles", "probcond"]],
+  ],
+};
+(function () {
+  if (typeof THEME_LABEL === "undefined") return;
+  THEME_LABEL.FR = THEME_LABEL.FR || {};
+  const G = (globalThis.FR_THEME_G = globalThis.FR_THEME_G || {});
+  for (const [g, L] of Object.entries(FR_CHAPITRES)) {
+    const m = (G[g] = Object.assign({}, G[g] || {}));
+    for (const [k, lab, ids] of L) { THEME_LABEL.FR[k] = lab; for (const id of ids) m[id] = k; }
+  }
+  /* anciens chapitres de 2nde (src/fr_2nde.js : Automatismes, Nombres et calculs, Géométrie, Fonctions, Statistiques et probabilités,
+     Algorithmique) : remplacés par les chapitres ci-dessus ; plus aucune notion ne s'y range (contrôle : libellé « undefined »). */
+  for (const k of ["2AU", "2NC", "2GE", "2AN", "2SP", "2AP"]) delete THEME_LABEL.FR[k];
+})();

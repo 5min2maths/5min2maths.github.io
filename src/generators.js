@@ -37,7 +37,13 @@ const colonBreak = (s) => {
        vraie phrase (3 mots au moins) précède la formule ; sinon le « : » reste sur la ligne. */
     const phrase = i > 0 && (String(parts[i - 2] || "").split(/[.;!?]|<br>/).pop().match(/\p{L}{2,}/gu) || []).length >= 3;
     /* 26.11 (revue p3, n° 7 : « en divisant par x⏎« x = 5 » ») : un « : » avant une citation reste « : ». */
-    if (i > 0 && !depth) t = t.replace(/^\s*:\s+(?=«)/, " : ").replace(/^\s*:\s+(?=[^\s«])/, BR).replace(/^\s*:\s*$/, i + 1 < parts.length && phrase ? BR : " : "); /* juste après une formule (26.11 soir, n° 9 : espace après « : ») */
+    /* 05.12 (revue des élèves du 05.12, n° 7 : « 6x et le nombre −1 ⏎ 6x − 1. », le « : » disparaissait) : entre deux formules,
+       le « : » n'est remplacé par le retour à la ligne qu'après une phrase TERMINÉE par un énoncé complet (égalité, inégalité :
+       « \(x = 3\) : \(9 = 9\) », règle du 16.11). Après un simple terme (« le nombre \(-1\) : \(6x - 1\) », « On simplifie
+       par \(3\) : \(\frac{3}{12} = …\) »), le « : » reste en fin de ligne, PUIS on passe à la ligne : rien ne disparaît, et
+       « 3 : 3/12 » ne se lit plus comme une division (essai d'un « : » sur la ligne : 587 corrigés relus comme des divisions). */
+    const rel = i > 0 && /=|<|>|\\[lg]e|\\neq|\\iff|\\Rightarrow|\\approx|[≤≥≠≈]/.test(String(parts[i - 1] || ""));
+    if (i > 0 && !depth) t = t.replace(/^\s*:\s+(?=«)/, " : ").replace(/^\s*:\s+(?=[^\s«])/, BR).replace(/^\s*:\s*$/, i + 1 < parts.length && phrase ? (rel ? BR : "\u00a0:" + BR) : " : "); /* juste après une formule (26.11 soir, n° 9 : espace après « : ») */
     t = outQ(t, (u) => {
       u = u.replace(/(^|[.!?]\s+|<br>)([^.!?<:«»]*?=[^.!?<:«»]*?[0-9A-Za-zÀ-ÿ²³⁴)\]]) : (?=\S)/g, "$1$2" + BR); /* « x = 3 : … » */
       // « Divisibles par 9 : 117, 126 » se lit « 9 ÷ 117 » : on garde les deux-points et on passe à la ligne.
@@ -51,7 +57,9 @@ const colonBreak = (s) => {
      finie (. ! ?) ; jamais au milieu d'une phrase (« Sachant que :<br>P(x) = …<br>est divisible », revue p5, n° 8). */
   /* 26.11 (revue p6, n° 7 : « 2k = 8⏎K = 4 », « k² = 36⏎K = 6 ») : pas de majuscule à une variable — lettre seule suivie
      (éventuellement d'un exposant, d'un indice ou d'un argument) d'un signe de relation : « k = 4 », « k² = 36 », « f(x) = 3 ». */
-  const VAR = /^[a-zàâçéèêëîïôûù](?:[²³⁴]|\^\S+|_\S+|\([^)]*\))?\s*[=<>≤≥≠]/;
+  /* 07.12 nuit (testeur leçons FR, n° 4 : « F''(0) = 0 », « X² est une primitive », « X + 3 = x − (−3) », « I et −i ») : aussi
+     les primes, une suite d'exposants ou d'arguments, un opérateur, ou « est / et / sont / vaut / ou » après la lettre seule. */
+  const VAR = /^[a-zâçéèêëîïôûù](?:(?:['’″](?!\p{L}))+|[²³⁴]|\^\S+|_\S+|\([^)]*\))*\s*(?:[=<>≤≥≠+\-−·×÷]|(?:est|et|sont|vaut|ou)(?![\p{L}]))/u;
   const up = (m, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : "<br>" + sp + c.toUpperCase();
   return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g, up).replace(/([.!?]\s*(?:<\/[a-z]+>)?\s*)<br>(\s*)([a-zàâçéèêëîïôûù])/g, (m, pre, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : pre + "<br>" + sp + c.toUpperCase()).replace(/\u2063/g, "");
 };
@@ -62,7 +70,7 @@ const colonBreak = (s) => {
 const plurTidy = (s) => s.replace(/(^|[^\d,.])(\d+) (\p{L}+)\(s\)/gu, (m, b, n, w) => b + n + " " + w + (+n >= 2 ? "s" : ""));
 /* 26.11 soir (vraisemblance) : élision devant un nom commun ou un pronom à voyelle (« combien de entrées », « une liste de élèves »,
    « que il touche ») ; liste fermée de mots (pas de h aspiré : « de hauteur » reste). */
-const ELIDE_W = "heures?|habitants?|années?|élèves?|enfants?|euros?|œufs?|arbres?|amis?|entrées?|ordinateurs?|abonnés?|images?|unités?|objets?|exercices?|issues?|angles?|arêtes?|étages?|essais?|oranges?|ampoules?|abricots?|avions?|eau|il|ils|elle|elles|on|abord|autres?|essence|argent|huile|herbe|hiver|hôtel|été|automne|aire|axe|intervalle|ensemble|équation|expression|inconnue|entier";
+const ELIDE_W = "heures?|habitants?|années?|élèves?|enfants?|euros?|œufs?|arbres?|amis?|entrées?|ordinateurs?|abonnés?|images?|unités?|objets?|exercices?|issues?|angles?|arêtes?|étages?|essais?|oranges?|ampoules?|abricots?|avions?|eau|il|ils|elle|elles|on|abord|autres?|essence|argent|huile|herbe|hiver|hôtel|été|automne|aire|axe|intervalle|ensemble|équation|expression|inconnue|entier|un|une" /* 07.12 nuit : « que un rectangle » → « qu'un » */;
 const elideTidy = (s) => s.replace(new RegExp("(^|[^\\p{L}'’\\\\])([dD]e|[qQ]ue|[jJ]usque|[lL]orsque|[pP]uisque) (?=(?:" + ELIDE_W + ")(?![\\p{L}]))", "gu"), (m, b, w) => b + w.slice(0, -1) + "'");
 /* 26.11 (revue p6, n° 14 : « Les notes d'Yanis ») : pas d'élision devant Y suivi d'une voyelle (Yanis, Yasmine) ; « d'Yves » reste. */
 const moneyTidy = (s) => typeof s !== "string" ? s : elideTidy(plurTidy(s)).replace(/(^|[^\p{L}])([dD]e|[qQ]ue) (?=(?:[AEIOUÉÈÊÎ]|Y(?=[^aeiouyéèêëîïôûù]))[a-zàâçéèêëîïôûù]+)/gu, (m, b, w) => b + w.slice(0, -1) + "'").replace(/(^|[^\p{L}])([dD]e|[àÀ]) Le (?=\p{Lu})/gu, (m, b, w) => b + (/^[dD]/.test(w) ? w[0] + "u" : w === "à" ? "au" : "Au") + " ").replace(/(^|[^\p{L}])([dD]e|[àÀ]) Les (?=\p{Lu})/gu, (m, b, w) => b + (/^[dD]/.test(w) ? w[0] + "es" : w === "à" ? "aux" : "Aux") + " ").replace(/(\d(?:\{,\}|,))(\d)(?![\d{]|\{,|,\d)((?:\\\))?(?:\s|\\[ ,;]|~|&nbsp;|\\text\{\s*|\\mathrm\{\s*)*(?:CHF|€|francs?(?![a-z])|euros?(?![a-z])))/g, (m, a, b, c) => a + b + "0" + c);
@@ -70,8 +78,20 @@ const moneyTidy = (s) => typeof s !== "string" ? s : elideTidy(plurTidy(s)).repl
 const ONE_N = "boules|billes|jetons|cartes|perles|bonbons|stylos|livres|pièces|bleues|vertes|rouges|blanches|noires|jaunes|connexions|lancers|élèves|personnes|filles|garçons|enfants|adultes|flèches|tirs|paniers|buts";
 const ONE_A = "réussies|réussis|francs|rouges|bleues|vertes|blanches|noires|jaunes|gagnants|gagnantes|défectueuses|ratés|manqués";
 const oneTidy = (s) => typeof s !== "string" ? s : s.replace(new RegExp("(^|[^\\d,.'\\-−\\w])((?:\\\\\\()?1(?:\\\\\\))?) (" + ONE_N + ")(?: (" + ONE_A + "))?(?![\\p{L}])", "gu"), (m, b, one, n, a) => b + one + " " + n.slice(0, -1) + (a ? " " + a.slice(0, -1) : ""));
+/* 07.12 nuit (testeur 11e, 5e ronde, n° 5 : « (1x + 3)(3x + 7) », « 1x = −24 », « x² + 1x + k », « 4j − 1(24 − j) ») : coefficient 1
+   omis dans les formules, comme le ferait un enseignant. Jamais dans « 1x = x » (rappel voulu), ni après un chiffre, une virgule ou « } ». */
+/* 07.12 nuit (non-régression 6, n° 4 : « 1(−1) + 1(m) » → « (−1) + (m) ») : « 1( » retiré seulement devant une parenthèse qui contient
+   une opération, et pas dans l'énoncé (échafaudage « − 1(x − 3) » des factorisations gardé : par = false). */
+const coef1 = (s, par = true) => typeof s !== "string" || !/1[a-z(]/.test(s) ? s : s.split(/(\\\([\s\S]*?\\\))/).map((t, i) => i % 2 ? (() => {
+  t = t.replace(/(^\\\(|[\s(=+\-−])1([a-fi-kn-rt-z])(?![a-zA-Z{])(?!\s*=\s*\2(?![a-zA-Z]))/g, "$1$2");
+  return par ? t.replace(/([+\-−]\s*)1\(([^()]*)\)/g, (m, a, x) => (/.\s*(?:[+\-−]|\\cdot|\\times)\s*./.test(x.trim()) ? a + "(" + x + ")" : m)) : t; })() : t).join("");
+const coefQ = (q) => { const o = { ...q, q: coef1(q.q, false), sol: coef1(q.sol) }; if (Array.isArray(q.hints)) o.hints = q.hints.map(coef1);
+  if (Array.isArray(q.parts)) o.parts = q.parts.map((p) => (p && typeof p === "object" ? { ...p, label: coef1(p.label, false), sol: coef1(p.sol) } : p));
+  if (Array.isArray(q.guide)) o.guide = q.guide.map((g) => (g && typeof g === "object" ? { ...g, ask: coef1(g.ask), sol: coef1(g.sol) } : g));
+  if (Array.isArray(q.traps)) o.traps = q.traps.map((t) => (t && typeof t === "object" ? { ...t, m: coef1(t.m) } : t)); return o; };
 const moneyQ = (q) => {
   if (!q || typeof q !== "object") return q;
+  q = coefQ(q);
   const o = { ...q, q: oneTidy(moneyTidy(q.q)), sol: moneyTidy(q.sol) };
   if (Array.isArray(q.hints)) o.hints = q.hints.map(moneyTidy);
   if (Array.isArray(q.parts)) o.parts = q.parts.map((p) => (p && typeof p === "object" ? { ...p, label: oneTidy(moneyTidy(p.label)) } : p));
@@ -97,7 +117,12 @@ const pickForm = (L) => {
   }
   return null;
 };
-const pgdcGuide = (x, y, g) => { const a = Math.min(x, y), b = Math.max(x, y); return [
+/* 07.12 nuit (testeur FR ronde 6, n° 11) : en France (cycle 4), ni PGCD ni « diviseur de la différence » : on simplifie avec les
+   critères de divisibilité (5e) ou la décomposition en facteurs premiers (4e), par un diviseur commun puis « encore ? ». */
+const pgdcGuide = (x, y, g) => { const a = Math.min(x, y), b = Math.max(x, y);
+  const P = typeof Engine !== "undefined" && Engine.curProf; if (P && P.system === "FR" && P.grade <= 9) return [
+    GS("Par quel nombre peux-tu diviser à la fois " + M(a) + " et " + M(b) + " ? Utilise les critères de divisibilité, et prends le plus grand possible.", g, M(a + " = " + g + " \\times " + a / g) + " et " + M(b + " = " + g + " \\times " + b / g) + " : on divise les deux par " + M(g) + ", et on ne peut plus simplifier.")];
+  return [
   GS("Tout diviseur commun de " + M(a) + " et " + M(b) + " divise aussi leur différence. Calcule " + M(b + " - " + a) + ".", b - a, M(b + " - " + a + " = " + (b - a)) + "."),
   GS("Cherche le plus grand diviseur de " + M(b - a) + " qui divise aussi " + M(a) + " : PGDC = ?", g, M(a + " = " + g + " \\cdot " + a / g) + " et " + M(b + " = " + g + " \\cdot " + b / g) + " : PGDC " + M("= " + g) + ".")]; };
 const dec = (v) => String(+(+v).toFixed(10)).replace(".", "{,}");
@@ -662,7 +687,7 @@ Object.assign(GEN, {
     }
     if (d === 2) {
       const b = R.pick([2, 3]), k = R.nz(-3, 3); let n; do n = R.int(2, b === 2 ? 6 : 5); while (Math.abs(n - k) <= 1); // 24.11 : x = n − k jamais 0 ni ±1 (robot) ; boucle toujours finie (n jusqu'à 5 pour la base 3)
-      return { guide: [GS(M(b ** n) + " = " + M(b + "^{?}") + " : exposant ?", n, M(b + "^{" + n + "}") + "."), GS("Donc " + M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + " : x = ?", n - k, M("x = " + (n - k)) + ".")], q: "Résous : " + M(b + "^{x " + (k < 0 ? "- " + -k : "+ " + k) + "} = " + b ** n) + ".", spec: { kind: "value", value: n - k }, traps: [TRAP(n + k, "Attention au signe en isolant x : de " + M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + ", on tire " + M("x = " + (n - k)) + "."), TRAP(n, "C'est la valeur de l'exposant entier. Il reste à isoler x.")], sol: M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + ", donc " + M("x = " + (n - k)) + "." };
+      return { guide: [GS(M(b ** n) + " = " + M(b + "^{?}") + " : exposant ?", n, M(b + "^{" + n + "}") + "."), GS("Donc " + M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + " : x = ?", n - k, M("x = " + (n - k)) + ".")], q: "Résous : " + M(b + "^{x " + (k < 0 ? "- " + -k : "+ " + k) + "} = " + b ** n) + ".", spec: { kind: "value", value: n - k }, traps: [TRAP(n + k, "Attention au signe en isolant x : on " + (k < 0 ? "ajoute " + -k : "soustrait " + k) + " des deux côtés."), TRAP(n, "C'est la valeur de l'exposant entier. Il reste à isoler x.")], sol: M("x " + (k < 0 ? "- " + -k : "+ " + k) + " = " + n) + ", donc " + M("x = " + (n - k)) + "." };
     }
     const C = 1000 * R.int(1, 9), t = R.pick([1, 1.5, 2, 2.5, 3]), n = R.int(3, 12);
     const v = C * Math.pow(1 + t / 100, n);
@@ -882,14 +907,14 @@ const PROB_EXTRA = {
     const mt = m0 * Math.pow(0.5, t / T), n = Math.ceil((T * Math.log(m0 / seuil)) / Math.log(2));
     return { q: "Une substance radioactive a une demi-vie de " + M(T) + " ans : sa masse est divisée par 2 tous les " + M(T) + " ans. On part de " + M(m0) + " g.",
       parts: [{ label: "a) Masse après " + 2 * T + " ans (g)", spec: { kind: "value", value: m0 / 4 } }, { label: "b) Masse après " + t + " ans (g, au centième)", spec: { kind: "value", value: mt, round: 0.01 } }, { label: "c) Après combien d'années entières la masse devient-elle inférieure à " + decTxt(seuil) + " g ?", spec: { kind: "value", value: n } }],
-      hints: ["m(t) = " + m0 + " · 0,5^(t / " + T + ").", "c) Résous " + m0 + " · 0,5^(t/" + T + ") < " + decTxt(seuil) + " avec les logarithmes, puis arrondis à l'année supérieure."],
+      hints: ["\\(m(t) = " + m0 + " · 0{,}5^{t/" + T + "}\\).", "c) Résous \\(" + m0 + " · 0{,}5^{t/" + T + "}\\) < " + decTxt(seuil) + " avec les logarithmes, puis arrondis à l'année supérieure."],
       sol: "a) " + M(m0 + " \\cdot 0{,}5^2 = " + m0 / 4) + " g. b) " + M(m0 + " \\cdot 0{,}5^{" + t + "/" + T + "} \\approx " + dec(r2(mt))) + " g. c) " + M("t > " + T + " \\cdot \\frac{\\ln " + dec(m0 / seuil) + "}{\\ln 2} \\approx " + dec(r2((T * Math.log(m0 / seuil)) / Math.log(2)))) + " : " + M(n) + " ans." };
   }],
   log: [() => {
     const n = R.pick([5, 8, 10, 12, 15, 20]), t = (Math.pow(2, 1 / n) - 1) * 100;
     return { q: "La population d'une ville double en " + M(n) + " ans, avec un taux de croissance annuel constant.",
       parts: [{ label: "a) Taux de croissance annuel (en %, au centième)", spec: { kind: "value", value: t, round: 0.01 } }, { label: "b) Facteur de multiplication en " + 3 * n + " ans", spec: { kind: "value", value: 8 } }],
-      hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "q = 2^(1/" + n + ") ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
+      hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "\\(q = 2^{1/" + n + "}\\) ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
       sol: "a) " + M("q = 2^{1/" + n + "} \\approx " + dec(Math.pow(2, 1 / n).toFixed(4))) + ", taux " + M("\\approx " + dec(r2(t)) + "\\,\\%") + ". b) " + M("2^3 = 8") + "." };
   }],
   sinlaw: [() => {
@@ -948,4 +973,3 @@ const PROB_EXTRA = {
 };
 const probList = (id) => [...(PROB[id] ? [PROB[id]] : []), ...(PROB_EXTRA[id] || [])];
 const hasProb = (id) => probList(id).length > 0 || (typeof PROBX !== "undefined" && !!(PROBX[id] && PROBX[id].length)); /* 25.11 : défis PROBX seuls (9e, src/defis_9.js) */
-const probFor = (id) => R.pick(probList(id));

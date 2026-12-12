@@ -8,7 +8,7 @@
   const F = (a, b) => { const g = gcd(a, b), p = a / g, q = b / g; return q === 1 ? String(p) : "\\frac{" + p + "}{" + q + "}"; };
   const FS = (a, b) => (gcd(a, b) > 1 ? "\\frac{" + a + "}{" + b + "} = " + F(a, b) : F(a, b));
   const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
-  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value }, sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; return x; };
+  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: { kind: "value", value }, sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.hint) x.hint = o.hint; /* 04.12 : indice propre à la forme (il était perdu) */ return x; };
   const TR = TRAP;
   const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
   const FA = " (fraction acceptée)";
@@ -41,7 +41,7 @@
         if (n === 10 && k === 4) return null;
         return Qv(x[0] + ". Combien de codes différents existe-t-il ?", v, M(Array(k).fill(n).join(" \\cdot ") + " = " + n + "^" + k + " = " + v) + " codes.",
           { ctx: x[1], guide: [GS("Nombre de choix pour chaque position ?", n, M(n) + " (on peut répéter)."), GS("Nombre de codes : " + M(n + "^" + k) + " = ?", v, M(v) + ".")],
-            traps: [TR(n * k, "On ne multiplie pas par le nombre de molettes : chaque molette multiplie les possibilités par " + n + "."), TR(k ** n, "C'est " + n + "^" + k + " : " + k + " positions, " + n + " choix chacune.")] }); },
+            traps: [TR(n * k, "On ne multiplie pas par le nombre de molettes : chaque molette multiplie les possibilités par " + n + "."), TR(k ** n, "C'est \\(" + n + "^{" + k + "}\\) : " + k + " positions, " + n + " choix chacune.")] }); },
       () => { const a = R.int(2, 4), b = R.int(3, 5), x = pk([["Pour aller de A à B, il y a " + M(a) + " chemins ; de B à C, il y a " + M(b) + " chemins. Combien de trajets différents de A à C passant par B ?", "chemins", "A → B", "B → C", "trajet"], ["Une glace : on choisit un cornet parmi " + M(a) + " et un parfum parmi " + M(b) + ". Combien de glaces différentes ?", "glaces", "cornet", "parfum", "glace"]]);
         return Qv(x[0], a * b, M(a + " \\cdot " + b + " = " + a * b) + " " + x[1] + ".",
           { ctx: x[4], guide: [GS("Chaque choix de la 1re étape se combine avec chaque choix de la 2e : on multiplie. " + M(a + " \\cdot " + b) + " = ?", a * b, M(a * b) + ".")], traps: [TR(a + b, "Chaque choix de la 1re étape se combine avec chaque choix de la 2e : on multiplie.")] }); },
@@ -101,7 +101,7 @@
           "Cas favorables : " + fav.join(", ") + " (" + f + ") sur " + fc + " : " + M(FS(f, fc)) + ".",
           { ctx: "de-" + ev[2], guide: [GS("Combien de faces conviennent ?", f, fav.join(", ") + " : " + M(f) + "."), GS("Probabilité" + FA + " ?", f / fc, M(FS(f, fc)) + ".")],
             traps: [TR(f / 6, "Ce dé a " + fc + " faces, pas 6."), TR(1 / fc, "Plusieurs faces conviennent : compte-les toutes.")] }); },
-      () => { const w = pk(["MATHEMATIQUES", "PROBABILITE", "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]), voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
+      () => { const w = pk(["MATHEMATIQUES", "PROBABILITE", typeof Engine !== "undefined" && Engine.curProf && Engine.curProf.system === "FR" ? "FRANCE" : "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]) /* 08.12 (/contenu) : en France, « FRANCE » au lieu de « GENEVE » (même tirage en Suisse) */, voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
         return Qv("On écrit chaque lettre du mot " + w + " sur un carton, et on tire un carton au hasard. Quelle est la probabilité de tirer une voyelle ?" + FA, voy / n,
           M(voy) + " voyelles sur " + M(n) + " lettres : " + M(FS(voy, n)) + ".",
           { ctx: "mot", guide: [GS("Nombre de cartons ?", n, M(n) + "."), GS("Nombre de voyelles (avec les répétitions) ?", voy, M(voy) + "."), GS("Probabilité" + FA + " ?", voy / n, M(FS(voy, n)) + ".")],
@@ -176,6 +176,7 @@
       { ctx: "erreur", guide: [GS("Liste les issues paires ou au moins " + s + ", sans répéter : combien y en a-t-il ?", U.length, U.join(", ") + "."), GS("Probabilité ?", U.length / 6, M(frac(U.length, 6)) + ".")],
         traps: [TRAP((3 + Bv.length) / 6, "C'est le calcul de " + w + " : les issues communes aux deux événements sont comptées deux fois.")] }); });
   const ALL = { denombr: DN, proba: PB };
+  globalThis.PRB_BASE = ALL; /* 30.11 (12. Probabilités de 11e) : formes reprises par les niveaux de 11e (riche_11c.js, PRB11) */
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
     if (typeof VAR !== "undefined") VAR[id] = {};
@@ -190,4 +191,13 @@
     denombr: ["Dénombrer avec un arbre, codes", "Dénombrer sans répétition", "Paires, diagonales, complément"],
     proba: ["Probabilité simple, contraire", "Deux dés, pièces, avec remise", "Sans remise, au moins un"],
   });
+})();
+/* 30.11 (/contenu, 12. Probabilités de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e (f.co = [11],
+   f.only) ; formes dans src/riche_11c.js (PRB11, morceau « 11o », 11e seule). Le Collège, la MP et la France gardent leur tirage. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["denombr", "proba"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof PRB11 === "function" ? PRB11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
 })();

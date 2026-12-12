@@ -1,183 +1,250 @@
 
 
 
-(function () {
+(function(){
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const nz=(a,b)=>{let v;do v=R.int(a,b);while(v===0);return v;};
+const nz2=(a,b)=>{let v;do v=R.int(a,b);while(Math.abs(v)<2);return v;};
+const keep=(value,traps)=>{const seen=new Set();return(traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>1e-9&&!seen.has(t.v)&&seen.add(t.v));};
+const Qv=(q,value,sol,o={})=>{const x={q,spec:{kind:"value",value},sol,guide:o.guide,traps:keep(value,o.traps),ctx:o.ctx};if(o.fig)x.fig=o.fig;return x;};
+const TR=TRAP;
+const P=(q,parts,hints,sol)=>({q,parts:parts.map(([label,value])=>({label,spec:{kind:"value",value}})),hints,sol});
+const pt=(n,x,y)=>M(n+"("+x+" \\,;\\, "+y+")");
+const pr=(v)=>(v<0?"("+v+")":String(v));
+const lin=(a,b)=>(a===1?"":a===-1?"-":a)+"x"+(b?(b<0?" - "+-b:" + "+b):"");
+const table=(xs,ys)=>M("\\begin{array}{c|"+xs.map(()=>"c").join("|")+"} x & "+xs.join(" & ")+" \\\\ \\hline f(x) & "+ys.join(" & ")+" \\end{array}");
 
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-const fr = (n, d) => { const g = gcd(n, d) || 1; n /= g; d /= g; return d === 1 ? String(n).replace("-", "−") : String(n).replace("-", "−") + "/" + d; };
-const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
-const sup = (n) => String(n).split("").map((c) => SUP[c] || c).join("");
-const ok = (good, low) => (good ? '<b class="act-ok">✓ égalité</b>' : low ? "trop petit" : "trop grand");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
 
-
-
-
-
-const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
-const hunt0 = (o) => (box, onWin) => {
-let x = o.ask ? null : o.start, step = 0;
-const draw = () => {
-const s = Math.min(step, o.wins.length - 1), fig = x === null ? (o.blank ? o.blank(s) : "") : o.show(x, s);
-const ctl = o.ask ? (actAnswerHtml(o.label || "Ta réponse"))
-: actStepper(o.label || "x", nb(x), "x");
-box.innerHTML = fig + ctl + (o.note ? `<div class="small muted">${o.note}</div>` : "");
-if (o.ask) {
-const inp = box.querySelector(".act-in"); if (x !== null) inp.value = nb(x).replace("−", "-"); const go = () => { const v = Number(String(inp.value).replace(/,/g, ".").replace("−", "-").replace(/\s/g, "").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/, (s, u, w) => String(u / w))); if (inp.value.trim() === "" || !isFinite(v)) { $hint(box, "Tape un nombre."); return; } x = v; draw(); if (!check()) $hint(box, o.miss || (box.querySelector("svg.fig") ? "Pas encore : regarde la figure, puis recalcule." : "Pas encore : relis les calculs affichés, puis recalcule.")); };
-actAnswerBind(box, go);
-} else box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { x = Math.max(o.min, Math.min(o.max, +(x + +b.dataset.d * (o.step || 1)).toFixed(6))); draw(); check(); }));
+const REP={
+1:[
+()=>{const x=nz2(-5,5),y=nz2(-4,4),ask=R.int(0,1);
+return Qv("Lis sur le graphique "+(ask?"l'ordonnée":"l'abscisse")+" du point "+M("A")+".",ask?y:x,M("A")+" a pour coordonnées "+pt("A",x,y)+" : "+(ask?"ordonnée (lue sur l'axe vertical) "+y:"abscisse (lue sur l'axe horizontal) "+x)+".",
+{ctx:ask?"ordonnee":"abscisse",fig:FIG.plot([],[[x,y,"A"]],{numbers:true}),guide:[GS((ask?"L'ordonnée se lit sur l'axe vertical":"L'abscisse se lit sur l'axe horizontal")+" : descends ou va horizontalement jusqu'à l'axe. Valeur ?",ask?y:x,M(ask?y:x)+".")],
+traps:[TR(ask?x:y,ask?"Ça, c'est l'abscisse (axe horizontal). L'ordonnée se lit sur l'axe vertical.":"Ça, c'est l'ordonnée. L'abscisse se lit sur l'axe horizontal (on la donne en premier)."),TR(ask?-y:-x,"Attention au signe : le point est "+(ask?(y<0?"sous":"au-dessus de")+" l'axe horizontal.":(x<0?"à gauche":"à droite")+" de l'axe vertical."))]});},
+()=>{const x=nz2(-7,7),y=nz2(-7,7),axe=R.int(0,1);
+return Qv("À quelle distance le point "+pt("P",x,y)+" est-il de l'axe "+(axe?"des ordonnées (vertical)":"des abscisses (horizontal)")+" ?",Math.abs(axe?x:y),"La distance à l'axe "+(axe?"vertical est la valeur absolue de l'abscisse":"horizontal est la valeur absolue de l'ordonnée")+" : "+Math.abs(axe?x:y)+".",
+{ctx:axe?"dist-y":"dist-x",guide:[GS("Quelle coordonnée mesure l'écart à l'axe "+(axe?"vertical : l'abscisse":"horizontal : l'ordonnée")+". Sa valeur ?",axe?x:y,M(axe?x:y)+"."),GS("Une distance est positive : ?",Math.abs(axe?x:y),M(Math.abs(axe?x:y))+".")],
+traps:[TR(Math.abs(axe?y:x),"On s'éloigne de l'axe "+(axe?"vertical en se déplaçant horizontalement : c'est l'abscisse qui compte.":"horizontal en se déplaçant verticalement : c'est l'ordonnée qui compte.")),TR(axe?x:y,"Une distance est toujours positive.")]});},
+()=>{const x=nz2(-6,6),y=nz2(-6,6),s=pk(["o","x","y"]),img=s==="o"?[-x,-y]:s==="x"?[x,-y]:[-x,y],ask=R.int(0,1);
+return Qv("Quel est "+(ask?"l'ordonnée":"l'abscisse")+" du symétrique de "+pt("A",x,y)+(s==="o"?" par rapport à l'origine":s==="x"?" par rapport à l'axe des abscisses":" par rapport à l'axe des ordonnées")+" ?",img[ask],
+"Symétrique "+(s==="o"?"par rapport à l'origine : les deux coordonnées changent de signe":s==="x"?"par rapport à l'axe horizontal : seule l'ordonnée change de signe":"par rapport à l'axe vertical : seule l'abscisse change de signe")+" : "+pt("A'",img[0],img[1])+".",
+{ctx:"sym-"+s,guide:[GS("Abscisse du symétrique ?",img[0],M(img[0])+"."),GS("Ordonnée du symétrique ?",img[1],M(img[1])+". On demande "+(ask?"l'ordonnée":"l'abscisse")+" : "+M(img[ask])+"."),GS("Réponse ?",img[ask],M(img[ask])+".")],
+traps:[TR(ask?y:x,"Pour cette symétrie, "+(ask?"l'ordonnée":"l'abscisse")+" change "+(img[ask]===(ask?y:x)?"pas":"de signe")+"."),TR(-img[ask],"Revois quelle coordonnée change de signe.")]});},
+],
+2:[
+()=>{const x1=R.int(-5,-1),y1=R.int(-4,-1),w=R.int(3,6),h=R.int(2,5),s=R.int(1,3),D=[x1+s,y1+h];
+return Qv("Trois sommets d'un parallélogramme "+M("ABCD")+" sont "+pt("A",x1,y1)+", "+pt("B",x1+w,y1)+" et "+pt("C",x1+w+s,y1+h)+". Quelle est l'abscisse du sommet "+M("D")+" ?",D[0],
+"Pour aller de "+M("B")+" à "+M("C")+", on avance de "+M(s)+" et on monte de "+M(h)+" ; de même de "+M("A")+" à "+M("D")+" : "+pt("D",D[0],D[1])+".",
+{ctx:"parallelogramme",fig:FIG.plot([],[[x1,y1,"A"],[x1+w,y1,"B"],[x1+w+s,y1+h,"C"]],{numbers:true}),guide:[GS("De "+M("B")+" à "+M("C")+", de combien avance-t-on horizontalement ?",s,M(s)+"."),GS("On fait le même déplacement depuis "+M("A")+" : abscisse de "+M("D")+" ?",D[0],M(x1+" + "+s+" = "+D[0])+".")],
+traps:[TR(x1,"C'est l'abscisse de A ; dans un parallélogramme, D est décalé comme C l'est par rapport à B."),TR(x1+w+s-w-s-s,"Le déplacement de B à C se reporte de A à D (même sens).")]});},
+()=>{let a,b,c,d;do{a=R.int(-6,6);b=R.int(-6,6);c=R.int(-6,6);d=R.int(-6,6);}while((a+c)%2||(b+d)%2||(a===c&&b===d)||Math.abs((a+c)/ 2)<2||Math.abs((b+d)/ 2)<2);const ask=R.int(0,1),m=[(a+c)/ 2,(b+d)/ 2];
+return Qv("Quelle est "+(ask?"l'ordonnée":"l'abscisse")+" du milieu "+M("M")+" du segment "+M("[AB]")+", avec "+pt("A",a,b)+" et "+pt("B",c,d)+" ?",m[ask],"On fait la moyenne des coordonnées : "+pt("M",m[0],m[1])+".",
+{ctx:"milieu",guide:[GS("Somme des "+(ask?"ordonnées":"abscisses")+" ?",ask?b+d:a+c,M(ask?b+d:a+c)+"."),GS("Divisée par 2 ?",m[ask],M(m[ask])+".")],traps:[TR(ask?b+d:a+c,"Il faut diviser la somme par 2."),TR(ask?(d-b)/ 2:(c-a)/ 2,"Le milieu, c'est la moyenne (somme ÷ 2), pas la demi-différence.")]});},
+()=>{const y=nz(-5,5),x1=R.int(-6,-1),x2=x1+R.int(2,9);
+return Qv("Quelle est la longueur du segment d'extrémités "+pt("A",x1,y)+" et "+pt("B",x2,y)+" (unité : 1 carreau) ?",x2-x1,"Même ordonnée : segment horizontal, longueur "+M(x2+" - "+pr(x1)+" = "+(x2-x1))+".",
+{ctx:"longueur",guide:[GS("Les deux points ont la même ordonnée : on soustrait les abscisses. "+M(x2+" - "+pr(x1))+" = ?",x2-x1,M(x2-x1)+".")].concat([GS("Longueur ?",x2-x1,M(x2-x1)+".")]),traps:[TR(x2+x1,"On soustrait les abscisses (attention au signe de "+x1+")."),TR(Math.abs(x2)-Math.abs(x1),"Soustraire "+pr(x1)+", c'est ajouter "+-x1+".")]});},
+],
+3:[
+()=>{const x1=R.int(-5,0),y1=R.int(-5,0),w=R.int(3,8),h=R.int(2,6);
+return Qv("Calcule l'aire du rectangle de sommets "+pt("A",x1,y1)+", "+pt("B",x1+w,y1)+", "+pt("C",x1+w,y1+h)+", "+pt("D",x1,y1+h)+" (en carreaux).",w*h,"Largeur "+M((x1+w)+" - "+pr(x1)+" = "+w)+", hauteur "+M((y1+h)+" - "+pr(y1)+" = "+h)+", aire "+M(w*h)+".",
+{ctx:"aire",guide:[GS("Largeur "+M("AB")+" ?",w,M(w)+"."),GS("Hauteur "+M("BC")+" ?",h,M(h)+"."),GS("Aire ?",w*h,M(w*h)+".")],traps:[TR(2*(w+h),"Ça, c'est le périmètre."),TR((x1+w)*(y1+h),"Calcule les longueurs des côtés (différences des coordonnées), pas le produit des coordonnées de C.")]});},
+()=>{const a=nz(-3,3),b=R.int(-4,4),x=nz(-4,4),y=a*x+b;
+return Qv("Le point "+pt("P",x,"y")+" est sur la droite d'équation "+M("y = "+lin(a,b))+". Que vaut "+M("y")+" ?",y,M("y = "+pr(a)+" \\cdot "+pr(x)+(b<0?" - "+-b:" + "+b)+" = "+y)+".",
+{ctx:"sur-droite",guide:[GS(M(pr(a)+" \\cdot "+pr(x))+" = ?",a*x,M(a*x)+"."),GS(M("y")+" = ?",y,M(y)+".")],traps:[TR(a+x+b,"On multiplie a par x."),TR(a*x-b,"Attention au signe de "+b+".")]});},
+()=>{const x1=R.int(-4,1),y1=R.int(-3,2),x2=x1+R.int(2,6),y3=y1+R.int(2,6),xc=R.int(x1,x2);
+return Qv("Calcule l'aire du triangle de sommets "+pt("A",x1,y1)+", "+pt("B",x2,y1)+" et "+pt("C",xc,y3)+" (en carreaux).",((x2-x1)*(y3-y1))/ 2,"Base "+M("AB = "+(x2-x1))+" (horizontale), hauteur "+M((y3-y1))+" (écart vertical de C) : aire "+M("\\frac{"+(x2-x1)+" \\cdot "+(y3-y1)+"}{2} = "+String(((x2-x1)*(y3-y1))/ 2).replace(".","{,}"))+".",
+{ctx:"triangle",guide:[GS("Base "+M("AB")+" ?",x2-x1,M(x2-x1)+"."),GS("Hauteur (écart vertical entre C et [AB]) ?",y3-y1,M(y3-y1)+"."),GS("Aire ?",((x2-x1)*(y3-y1))/ 2,M(String(((x2-x1)*(y3-y1))/ 2).replace(".","{,}"))+".")],traps:[TR((x2-x1)*(y3-y1),"Aire d'un triangle : base × hauteur ÷ 2.")]});},
+],
 };
-const check = () => { if (step >= o.wins.length) return false; const m = o.wins[step](x); if (m) { onWin(step, m); step++; if (o.ask) x = null; draw(); return true; } return false; };
-draw();
+
+
+const TAB={
+1:[
+()=>{const a=nz(-4,5),b=nz(-8,8),x=nz(-5,5),v=a*x+b;
+return Qv("Soit "+M("f(x) = "+lin(a,b))+". Calcule "+M("f("+x+")")+" pour compléter le tableau de valeurs.",v,M("f("+x+") = "+pr(a)+" \\cdot "+pr(x)+(b<0?" - "+-b:" + "+b)+" = "+v)+".",
+{ctx:"affine",guide:[GS(M(pr(a)+" \\cdot "+pr(x))+" = ?",a*x,M(a*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR(a+x+b,"On remplace x par "+x+" et on multiplie."),TR(-a*x+b,"Attention aux signes du produit.")]});},
+()=>{const c=R.int(1,9),x=-R.int(2,6),v=x*x-c;
+return Qv("Soit "+M("f(x) = x^2 - "+c)+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = ("+x+")^2 - "+c+" = "+x*x+" - "+c+" = "+v)+".",
+{ctx:"carre",guide:[GS(M("("+x+")^2")+" = ? (un carré est positif)",x*x,M(x*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR(-x*x-c,"("+x+")² est positif : "+x*x+"."),TR(2*x-c,"x² n'est pas 2x.")]});},
+()=>{const a=nz(-3,4),b=R.int(-5,5),xs=[-2,-1,0,1,2],k=R.int(0,4),ys=xs.map((x,i)=>(i===k?"?":a*x+b));
+return Qv("Ce tableau est celui d'une fonction affine. Complète la case « ? ». "+table(xs,ys),a*xs[k]+b,"Les valeurs augmentent de "+M(a)+" à chaque pas : la case vaut "+M(a*xs[k]+b)+".",
+{ctx:"tableau",guide:[GS("De combien augmente "+M("f(x)")+" quand "+M("x")+" augmente de 1 ? (lis deux cases voisines connues)",a,M(a)+"."),GS("Valeur de la case « ? » ?",a*xs[k]+b,M(a*xs[k]+b)+".")],traps:[TR(a*xs[k]+b+a,"Compte bien les pas entre la case connue et la case cherchée."),TR(a*xs[k]+b-a,"Compte bien les pas entre la case connue et la case cherchée.")]});},
+],
+2:[
+()=>{const a=nz2(-4,5),b=nz(-8,8),x=nz2(-6,7),v=a*x+b;
+return Qv("Soit "+M("f(x) = "+lin(a,b))+". Quel nombre a pour image "+M(v)+" ? (on cherche sa préimage)",x,M(lin(a,b)+" = "+v)+", "+M(a+"x = "+(v-b))+", "+M("x = "+x)+".",
+{ctx:"antecedent",guide:[GS("Résous "+M(lin(a,b)+" = "+v)+" : "+M(a+"x")+" = ?",v-b,M(a+"x = "+(v-b))+"."),GS(M("x")+" = ?",x,M("x = "+x)+".")],traps:[TR(a*v+b,"On cherche le x dont l'image vaut "+v+" (préimage), pas l'image de "+v+"."),TR((v+b)/ a,"Pour isoler ax, on soustrait "+b+".")]});},
+()=>{const a=pk([2,3,-2]),b=pk([-3,-1,1,4]),x=nz(-3,3),v=a*x*x+b*x;
+return Qv("Soit "+M("f(x) = "+a+"x^2"+(b<0?" - "+(b===-1?"":-b):" + "+(b===1?"":b))+"x")+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = "+a+" \\cdot "+pr(x)+"^2 "+(b<0?"-":"+")+" "+Math.abs(b)+" \\cdot "+pr(x)+" = "+a*x*x+(b*x<0?" - "+-b*x:" + "+b*x)+" = "+v)+".",
+{ctx:"second-degre",guide:[GS(M(a+" \\cdot "+pr(x)+"^2")+" = ?",a*x*x,M(a*x*x)+"."),GS(M(b+" \\cdot "+pr(x))+" = ?",b*x,M(b*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR((a*x)**2+b*x,"Le carré porte sur x seulement : a · x², pas (a · x)²."),TR(-a*x*x+b*x,"x² est positif.")]});},
+()=>{const pc=pk([5,6,8]),p=pk([2,3,2.5]),xs=[0,5,10,20],k=R.int(1,3),ys=xs.map((x,i)=>(i===k?"?":String(+(pc+p*x).toFixed(2)).replace(".","{,}")));
+return Qv("Une location coûte "+pc+" CHF plus "+String(p).replace(".",",")+" CHF par heure. Complète le tableau (heures → prix en CHF). "+M("\\begin{array}{c|c|c|c|c} \\text{h} & "+xs.join(" & ")+" \\\\ \\hline \\text{CHF} & "+ys.join(" & ")+" \\end{array}"),pc+p*xs[k],
+M(pc+" + "+String(p).replace(".","{,}")+" \\cdot "+xs[k]+" = "+String(pc+p*xs[k]).replace(".","{,}"))+" CHF.",
+{ctx:"location",guide:[GS("Partie variable pour "+xs[k]+" h ?",p*xs[k],M(String(p*xs[k]).replace(".","{,}"))+" CHF."),GS("Prix total ?",pc+p*xs[k],M(String(pc+p*xs[k]).replace(".","{,}"))+" CHF.")],traps:[TR(p*xs[k],"N'oublie pas les "+pc+" CHF de base."),TR((pc+p)*xs[k],"La partie fixe ne se paie qu'une fois.")]});},
+],
+3:[
+()=>{const a=R.pick([-4,-3,-2,2,3,4]),b=R.int(-6,6),xs=[-2,1,3,6],ys=xs.map((x)=>a*x+b);
+return Qv("Ce tableau est celui d'une fonction affine "+M("f(x) = ax + b")+". "+table(xs,ys)+" Que vaut la pente "+M("a")+" ?",a,"Entre "+M("x = 1")+" et "+M("x = 3")+" : "+M("a = \\frac{"+ys[2]+" - "+pr(ys[1])+"}{3 - 1} = "+a)+".",
+{ctx:"pente",guide:[GS("Écart des images entre "+M("x = 1")+" et "+M("x = 3")+" ?",ys[2]-ys[1],M(ys[2]-ys[1])+"."),GS("Divisé par l'écart des "+M("x")+" (2) : "+M("a")+" = ?",a,M(a)+".")],traps:[TR(ys[2]-ys[1],"Divise par l'écart des x (ici 2) : les colonnes ne sont pas espacées de 1."),TR(ys[1],"C'est une image, pas la pente.")]});},
+()=>{const a=nz(-4,4),b=nz(-6,6),xs=[-2,1,3],ys=xs.map((x)=>a*x+b);
+return Qv("Ce tableau est celui d'une fonction affine "+M("f(x) = ax + b")+". "+table(xs,ys)+" Que vaut "+M("b = f(0)")+" ?",b,"Pente "+M("\\frac{"+ys[2]+" - "+pr(ys[1])+"}{2} = "+a)+" ; "+M("b = f(1) - a = "+ys[1]+" - "+pr(a)+" = "+b)+".",
+{ctx:"ordonnee",guide:[GS("Pente "+M("a")+" ?",a,M(a)+"."),GS(M("f(0) = f(1) - a")+" = ?",b,M(b)+".")],traps:[TR(ys[1]+a,"De x = 1 à x = 0, on recule d'un pas : on retire a."),TR(ys[0],"C'est f(−2), pas f(0).")]});},
+()=>{const r=R.int(1,4),s=R.int(1,4),x=-R.int(1,5),v=(x-r)*(x+s);
+return Qv("Soit "+M("f(x) = (x - "+r+")(x + "+s+")")+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = ("+x+" - "+r+")("+x+" + "+s+") = "+pr(x-r)+" \\cdot "+pr(x+s)+" = "+v)+".",
+{ctx:"produit",guide:[GS("Premier facteur "+M(x+" - "+r)+" ?",x-r,M(x-r)+"."),GS("Deuxième facteur "+M(x+" + "+s)+" ?",x+s,M(x+s)+"."),GS("Produit ?",v,M(v)+".")],traps:[TR(-v,"Attention au signe du produit (règle des signes)."),TR((x-r)+(x+s),"C'est un produit, pas une somme.")]});},
+],
 };
-const W = (target, msg) => (x) => (Math.abs(x - target) < 1e-9 ? msg : "");
 
-const bar = (a, b, n, y, cls) => { const x0 = 20, w = 280; let g = `<rect x="${x0}" y="${y}" width="${w}" height="18" class="f-soft" stroke="var(--ink)" stroke-width="1"/><rect x="${x0}" y="${y}" width="${(w * a) / b}" height="18" class="${cls}"/>`;
-if (n && n <= 60) for (let k = 1; k < n; k++) g += `<line x1="${x0 + (w * k) / n}" y1="${y}" x2="${x0 + (w * k) / n}" y2="${y + 18}" class="f-line" stroke-width="0.6"/>`;
-return g; };
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"/>`;
+const PROBS={
 
-const line = (from, to) => { const X = (v) => 160 + v * 12; let g = L(10, 30, 310, 30); for (let v = -12; v <= 12; v++) g += L(X(v), 26, X(v), 34, "f-line", v % 5 ? 0.6 : 1.2) + (v % 5 ? "" : T(X(v), 50, String(v).replace("-", "−"), "middle", 10));
-if (from !== null) g += `<circle cx="${X(from)}" cy="30" r="5" class="f-dot"/>`; if (to !== null && Math.abs(to) <= 12) g += `<path d="M${X(from)},22 Q${(X(from) + X(to)) / 2},2 ${X(to)},22" class="f-accent" fill="none" stroke-width="2"/><circle cx="${X(to)}" cy="30" r="5" class="f-accent"/>`;
-return svg(320, 58, g, "droite graduée"); };
-
-const thal = (k, labs) => { const A = [30, 120], B = [290, 140], C = [230, 20], D = [A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k], E = [A[0] + (C[0] - A[0]) * k, A[1] + (C[1] - A[1]) * k];
-let g = `<polygon points="${A} ${B} ${C}" class="f-shape"/>` + L(D[0], D[1], E[0], E[1], "f-accent", 2.4) + T(A[0] - 10, A[1] + 4, "A") + T(B[0] + 8, B[1] + 4, "B") + T(C[0] + 8, C[1], "C") + T(D[0], D[1] + 16, "D") + T(E[0] - 8, E[1] - 6, "E");
-const mid = (P, Q, dy) => [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2 + dy];
-for (const [k2, P, Q, dy] of [["AD", A, D, 16], ["DB", D, B, 16], ["AE", A, E, -8], ["EC", E, C, -8], ["DE", D, E, 0], ["BC", B, C, 0]]) if (labs[k2]) { const [x, y] = mid(P, Q, dy); g += T(x + (k2 === "DE" || k2 === "BC" ? 14 : 0), y, labs[k2], "middle", 12, /\?/.test(labs[k2]) ? "f-txt f-accent" : "f-txt"); }
-return svg(320, 160, g, "configuration de Thalès"); };
-const plain = (html) => `<div class="act-out">${html}</div>`;
-
-const tu = (x) => " ; tu proposes <b>" + nb(x) + "</b>";
-
-const DI2 = [
-{ f: (x) => 2 * x - 1, g: (x) => x + 3, fl: "y = 2x − 1", gl: "y = x + 3", xr: [-1, 8], yr: [-3, 16], gx: 1, gy: 2 },
-{ f: (x) => 3 * x - 2, g: (x) => -x + 6, fl: "y = 3x − 2", gl: "y = −x + 6", xr: [-1, 5], yr: [-4, 12], gx: 1, gy: 2 },
-{ f: (x) => 20 + 2 * x, g: (x) => 50 + x, fl: "A : 20 + 2x", gl: "B : 50 + x", xr: [0, 50], yr: [0, 130], gx: 5, gy: 10, unit: " CHF" },
-];
-const twoLines = (s, x) => {
-const D = DI2[s], W0 = 300, H0 = 190, ml = 30, mb = 20, X = (v) => ml + ((v - D.xr[0]) / (D.xr[1] - D.xr[0])) * (W0 - ml - 10), Y = (v) => H0 - mb - ((v - D.yr[0]) / (D.yr[1] - D.yr[0])) * (H0 - mb - 10);
-let g = "";
-for (let v = Math.ceil(D.xr[0] / D.gx) * D.gx; v <= D.xr[1]; v += D.gx) g += L(X(v), Y(D.yr[0]), X(v), Y(D.yr[1]), "f-grid", 0.7);
-for (let v = Math.ceil(D.yr[0] / D.gy) * D.gy; v <= D.yr[1]; v += D.gy) g += L(X(D.xr[0]), Y(v), X(D.xr[1]), Y(v), "f-grid", 0.7);
-if (D.yr[0] <= 0) g += L(X(D.xr[0]), Y(0), X(D.xr[1]), Y(0), "f-line", 1.2);
-if (D.xr[0] <= 0) g += L(X(0), Y(D.yr[0]), X(0), Y(D.yr[1]), "f-line", 1.2);
-for (let v = Math.ceil(D.xr[0] / D.gx) * D.gx; v <= D.xr[1]; v += D.gx * (D.gx === 1 ? 1 : 2)) if (v) g += T(X(v), Y(Math.max(D.yr[0], 0)) + 13, nb(v), "middle", 9);
-for (let v = Math.ceil(D.yr[0] / D.gy) * D.gy; v <= D.yr[1]; v += D.gy * 2) if (v) g += T(X(Math.max(D.xr[0], 0)) - 4, Y(v) + 3, nb(v), "end", 9);
-const seg = (f, cls) => L(X(D.xr[0]), Y(f(D.xr[0])), X(D.xr[1]), Y(f(D.xr[1])), cls, 2.2);
-g = `<defs><clipPath id="di-clip"><rect x="${ml}" y="10" width="${W0 - ml - 10}" height="${H0 - mb - 10}"/></clipPath></defs>` + g + `<g clip-path="url(#di-clip)">${seg(D.f, "f-accent")}${seg(D.g, "f-blue")}</g>`;
-g += T(W0 - 12, 22, D.fl, "end", 11, "f-txt f-accent") + T(W0 - 12, 36, D.gl, "end", 11, "f-txt f-blue");
-let out = "";
-if (x !== null && x >= D.xr[0] && x <= D.xr[1]) {
-const y1 = D.f(x), y2 = D.g(x), same = Math.abs(y1 - y2) < 1e-9;
-g += L(X(x), Y(D.yr[0]), X(x), Y(D.yr[1]), "f-line", 1) + `<circle cx="${X(x)}" cy="${Y(y1)}" r="4" class="f-dot"/><circle cx="${X(x)}" cy="${Y(y2)}" r="4" class="f-dot"/>`;
-out = `<div class="act-out">x = ${nb(x)} : ${D.fl.split(":")[0].replace("y = ", "")} donne <b>${nb(y1)}${D.unit || ""}</b>, ${D.gl.split(":")[0].replace("y = ", "")} donne <b>${nb(y2)}${D.unit || ""}</b> → ${same ? '<b class="act-ok">même valeur : c\'est le point commun</b>' : "pas encore le même"}</div>`;
-} else if (x !== null) out = `<div class="act-out">x = ${nb(x)} est hors du graphique : essaie entre ${nb(D.xr[0])} et ${nb(D.xr[1])}.</div>`;
-return svg(W0, H0, g, "deux droites dans un repère") + out;
+repere:[
+()=>{const w=R.int(3,7),h=R.int(2,5),s=nz(-2,3),A=[R.int(-3,2),R.int(-2,2)],B=[A[0]+w,A[1]],C=[B[0]+s,B[1]+h],D=[A[0]+s,A[1]+h];
+const[cx,txt,extra]=pk([["geometrie","Dans un repère, un parallélogramme ABCD a pour sommets ",null],["parcelle","Sur un plan quadrillé (1 carreau = 10 m), une parcelle a la forme d'un parallélogramme ABCD de sommets ",["d) Aire réelle de la parcelle (m²)",w*h*100,"1 carreau = 10 m · 10 m = 100 m²"]],
+["jeu","Dans un jeu vidéo, une plateforme a la forme d'un parallélogramme ABCD ; sur la grille de l'écran (1 carreau = 8 pixels), ses sommets sont ",["d) Aire de la plateforme (en pixels²)",w*h*64,"1 carreau = 8 · 8 = 64 pixels²"]]]);
+const parts=[["a) Abscisse de D",D[0]],["b) Ordonnée de D",D[1]],["c) Aire (en carreaux)",w*h]].concat(extra?[[extra[0],extra[1]]]:[]);
+return Object.assign(P(txt+pt("A",A[0],A[1])+", "+pt("B",B[0],B[1])+" et "+pt("C",C[0],C[1])+".",parts,
+["Le déplacement de B à C se reporte de A à D : D = A + (C − B).","Aire d'un parallélogramme = base × hauteur ; ici la base [AB] est horizontale."],
+"De B à C : "+M((s<0?s:"+"+s)+"")+" en x et "+M("+"+h)+" en y, donc "+pt("D",D[0],D[1])+" : a) "+M(D[0])+" ; b) "+M(D[1])+" ; c) base "+M(w)+", hauteur "+M(h)+" : "+M(w+" \\cdot "+h+" = "+w*h)+" carreaux"+(extra?" ; d) "+extra[2]+", donc "+M(w*h+" \\cdot "+extra[1]/(w*h)+" = "+extra[1]):"")+"."),{ctx:cx});},
+()=>{let A,Mi;do{A=[R.int(-5,5),R.int(-5,5)];Mi=[R.int(-3,4),R.int(-3,4)];}while(A[0]===Mi[0]||A[1]===Mi[1]);
+const B=[2*Mi[0]-A[0],2*Mi[1]-A[1]],[cx,txt]=pk([["milieu","Dans un repère, le point "+pt("M",Mi[0],Mi[1])+" est le milieu du segment [AB], avec "+pt("A",A[0],A[1])+"."],
+["rendez-vous","Sur un plan quadrillé (1 carreau = 100 m), Léa habite en "+pt("A",A[0],A[1])+". Elle donne rendez-vous à Noé exactement à mi-chemin de leurs maisons, au point "+pt("M",Mi[0],Mi[1])+". Noé habite en B."],
+["passerelle","Sur le plan d'un parc (repère en dizaines de mètres), une passerelle droite part de "+pt("A",A[0],A[1])+" ; son pilier central est en son milieu "+pt("M",Mi[0],Mi[1])+". L'autre extrémité est B."]]);
+return Object.assign(P(txt,[["a) Abscisse de B",B[0]],["b) Ordonnée de B",B[1]]],
+["Le milieu est la moyenne des coordonnées : \\(("+A[0]+" + x_B) ÷ 2 = "+Mi[0]+"\\).","Ou : de A à M, on se déplace de "+(Mi[0]-A[0])+" en x et "+(Mi[1]-A[1])+" en y ; on refait le même déplacement de M à B."],
+M("x_B = 2 \\cdot "+pr(Mi[0])+" - "+pr(A[0])+" = "+B[0])+" et "+M("y_B = 2 \\cdot "+pr(Mi[1])+" - "+pr(A[1])+" = "+B[1])+" : "+pt("B",B[0],B[1])+"."),{ctx:cx});},
+],
+tabval:[
+()=>P("Une bougie de 20 cm diminue de 1,5 cm par heure. On note h(t) sa hauteur après t heures.",[["a) h(2)",17],["b) h(6)",11],["c) Après combien d'heures mesure-t-elle 8 cm ?",8]],["h(t) = 20 − 1,5 t.","c) Résous 20 − 1,5 t = 8."],"a) 17 ; b) 11 ; c) 8 h."),
+()=>P("Soit f(x) = x² − 4x.",[["a) f(−1)",5],["b) f(2)",-4],["c) f(5)",5],["d) Un autre nombre que 5 qui a pour image 5",-1]],["Remplace x et calcule.","d) Regarde a)."],"a) 5 ; b) −4 ; c) 5 ; d) −1."),
+],
 };
-Object.assign(ACTIVE, {
-droites: {
-
-retiens: { regle: "Pente par deux points : \\(m = \\frac{y_B - y_A}{x_B - x_A}\\) (variation verticale ÷ variation horizontale) : quand x augmente de 1, y augmente de \\(m\\). Deux droites perpendiculaires ont des pentes dont le produit vaut \\(-1\\).", exemple: ["Par \\((0 \\, ; 1)\\) et \\((2 \\, ; 5)\\) : \\(m = \\frac{4}{2} = 2\\)", "Perpendiculaire à \\(y = 3x - 1\\) : pente \\(-\\frac{1}{3}\\)"], piege: "Perpendiculaire à une pente 3 : pente \\(-\\frac{1}{3}\\) (produit \\(-1\\)), pas \\(-3\\)." },
-predict: { q: "Une droite passe par (0 ; 1) et (2 ; 5). Sa pente vaut…", choices: ["2", "4", "1/2"], good: 0, why: "Pente = variation verticale ÷ variation horizontale = (5 − 1) ÷ (2 − 0) = 4 ÷ 2 = 2 : quand x augmente de 1, y augmente de 2." },
-defis: ["Pente de la droite qui passe par (1 ; 3) et (4 ; 9) ?", "La droite y = 2x + h passe par (3 ; 4). Que vaut h ?", "Pente d'une droite perpendiculaire à y = 3x − 1 ? (fraction)"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["(9 − 3) ÷ (4 − 1)", "4 = 2 · 3 + h", "pente · 3 = −1"][s] + tu(x)),
-wins: [W(2, "6 ÷ 3 = 2."), W(-2, "4 = 6 + h, donc h = −2."), W(-1 / 3, "Perpendiculaires : produit des pentes = −1, donc −1/3.")] }),
-},
-droitesinter: {
-
-plus: [{ d: "La droite d : \\(y = 3x - 2\\). Deux droites (non verticales) sont perpendiculaires quand le produit de leurs pentes vaut \\(-1\\). Tape la pente \\(m\\) d'une perpendiculaire à d.", ans: -1 / 3, ok: "3 · m = −1, donc m = −1/3 : on inverse la pente et on change son signe.", no: "Cherche m tel que 3 · m = −1 (fraction acceptée)." }],
-
-retiens: { regle: "Intersection de deux droites : au point commun, les deux \\(y\\) sont égaux. On égale les deux expressions, on résout en \\(x\\), puis on calcule \\(y\\). Deux droites de pentes \\(m\\) et \\(m'\\) sont perpendiculaires si \\(m \\cdot m' = -1\\).", exemple: ["Perpendiculaire à \\(y = 3x - 2\\) : pente \\(-\\frac{1}{3}\\).", "\\(y = x + 1\\) et \\(y = -x + 5\\) : \\(x + 1 = -x + 5\\), donc \\(x = 2\\) et \\(y = 3\\).", "Offres \\(20 + 2x\\) et \\(50 + x\\) : \\(20 + 2x = 50 + x\\), même prix pour 30 km."], piege: "Le point d'intersection a deux coordonnées : une fois \\(x\\) trouvé, calcule \\(y\\)." },
-predict: { q: "Les droites y = x + 1 et y = −x + 5 se coupent pour x = …", choices: ["2", "3", "1"], good: 0, why: "Au point d'intersection, les deux y sont égaux : x + 1 = −x + 5, donc 2x = 4 et x = 2 (puis y = 3)." },
 
 
-defis: ["y = 2x − 1 et y = x + 3 : pour quel x les deux droites donnent-elles le même y ?", "y = 3x − 2 et y = −x + 6 : pour quel x ont-elles le même y ?", "Location d'une voiture. Offre A : 20 CHF + 2 CHF par km ; offre B : 50 CHF + 1 CHF par km. Pour combien de km les deux offres coûtent-elles le même prix ?"],
-play: hunt({ ask: true, label: "x =", blank: (s) => twoLines(s, null), show: (x, s) => twoLines(s, x),
-wins: [W(4, "2 · 4 − 1 = 7 et 4 + 3 = 7 : les droites se coupent en (4 ; 7)."), W(2, "3 · 2 − 2 = 4 et −2 + 6 = 4 : point commun (2 ; 4)."), W(30, "20 + 2 · 30 = 80 CHF et 50 + 30 = 80 CHF : pour 30 km, même prix ; au-delà, B est moins chère.")] }),
-},
-recipaff: {
+TAB[2].push(()=>{const a=R.pick([2,3,-2,-3,4]),x1=R.int(-3,1),dx=R.int(1,3),y1=R.int(-4,4),x2=x1+dx,y2=y1+a*dx,w=R.pick(["Sam","Lina","Noé","Inès","Yanis","Léa"]);
+return Qv("Une droite passe par "+M("A("+x1+" ; "+y1+")")+" et "+M("B("+x2+" ; "+y2+")")+". "+w+" calcule sa pente : « "+M("\\frac{"+x2+" - "+par(x1)+"}{"+y2+" - "+par(y1)+"} = "+frac(dx,a*dx))+" ». Trouve l'erreur, puis donne la bonne pente.",a,
+"Erreur : la pente, c'est la variation <b>verticale</b> divisée par la variation <b>horizontale</b> : "+M("\\frac{"+y2+" - "+par(y1)+"}{"+x2+" - "+par(x1)+"} = \\frac{"+a*dx+"}{"+dx+"} = "+a)+".",
+{ctx:"erreur",guide:[GS("Variation verticale "+M("y_B - y_A")+" ?",a*dx,M(a*dx)+"."),GS("Variation horizontale "+M("x_B - x_A")+" ?",dx,M(dx)+"."),GS("Pente = vertical ÷ horizontal ?",a,M(a)+".")],
+traps:[TRAP(1/ a,"C'est le calcul de "+w+" : le quotient est à l'envers.")]});});
 
-retiens: { regle: "Si \\(f(a) = b\\), alors \\(f^{-1}(b) = a\\) : \\(f^{-1}(b)\\) est le nombre dont l'image vaut \\(b\\), on résout \\(f(x) = b\\). Le point \\((a ; b)\\) du graphique de \\(f\\) devient \\((b ; a)\\) sur celui de \\(f^{-1}\\).", exemple: ["\\(f(x) = 2x + 3\\) : \\(2x + 3 = 11\\), donc \\(f^{-1}(11) = 4\\)", "\\(f(x) = 3x - 6\\) : \\(3x - 6 = 0\\), donc \\(f^{-1}(0) = 2\\)", "\\((2 ; 9)\\) sur \\(f\\) donne \\((9 ; 2)\\) sur \\(f^{-1}\\)"] },
-predict: { q: "f(x) = 2x + 3. Que vaut f⁻¹(11) ?", choices: ["4", "25", "1/11"], good: 0, why: "f⁻¹(11) est le nombre dont l'image vaut 11 : 2x + 3 = 11, donc x = 4. (25, c'est f(11) ; 1/11 n'a rien à voir.)" },
-defis: ["f(x) = 3x − 6. Que vaut f⁻¹(0) ?", "f(x) = 5x + 2. Que vaut f⁻¹(27) ?", "Le point (2 ; 9) est sur le graphique de f. Le point de f⁻¹ d'ordonnée 2 a quelle abscisse ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["3x − 6 = 0", "5x + 2 = 27", "on échange x et y"][s] + tu(x)),
-wins: [W(2, "3x = 6, donc x = 2."), W(5, "5x = 25, donc x = 5."), W(9, "La réciproque échange les coordonnées : (9 ; 2).")] }),
-},
-trigcercle: {
 
-retiens: { regle: "Un tour complet mesure \\(2\\pi\\) radians, donc \\(180° = \\pi\\) rad. Le point associé à l'angle \\(\\alpha\\) a pour coordonnées \\((\\cos\\alpha \\, ; \\sin\\alpha)\\). Pour un angle du 2e quadrant, on part de l'angle de référence (120° → 60°) et on met le signe du quadrant.", exemple: ["\\(\\frac{\\pi}{6}\\) rad \\(= \\frac{180°}{6} = 30°\\)", "\\(\\cos 120° = -\\cos 60° = -0{,}5\\)"] },
-predict: { q: "Un demi-tour (180°) vaut combien de radians ?", choices: ["π", "2π", "180"], good: 0, why: "Un tour complet mesure 2π radians (le périmètre du cercle de rayon 1), donc un demi-tour vaut π." },
-defis: ["Combien de degrés vaut π/6 rad ?", "135° = k · π/4. Que vaut k ?", "cos 120° (en décimal) ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["π = 180°, donc π/6 = 180° ÷ 6", "π/4 = 45°", "120° : quadrant 2, angle de référence 60°"][s] + tu(x)),
-wins: [W(30, "180 ÷ 6 = 30°."), W(3, "135 ÷ 45 = 3, soit 3π/4."), W(-0.5, "cos 60° = 0,5 et le cosinus est négatif dans le quadrant 2 : −0,5.")] }),
-},
-trigfn: {
-predict: { q: "La période de sin(2x) (x en degrés) est…", choices: ["180°", "720°", "360°"], good: 0, why: "Avec 2x, l'angle va deux fois plus vite : la courbe se répète deux fois plus souvent, période 360° ÷ 2 = 180°." },
-defis: ["Valeur maximale de 3 sin x + 2 ?", "Période (en degrés) de cos(4x) ?", "Plus petit x > 0 (en degrés) où sin(3x) = 1 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["sin x vaut au plus 1", "360° ÷ 4", "sin vaut 1 pour un angle de 90°"][s] + tu(x)),
-wins: [W(5, "3 · 1 + 2 = 5."), W(90, "360 ÷ 4 = 90°."), W(30, "3x = 90°, donc x = 30°.")] }),
-},
-sinlaw: {
-predict: { q: "Dans un triangle, le plus grand côté est toujours en face…", choices: ["du plus grand angle", "du plus petit angle", "d'un angle droit"], good: 0, why: "Théorème du sinus : a ÷ sin α = b ÷ sin β. Plus l'angle est grand, plus le côté opposé est long." },
-defis: ["α = 30°, β = 90° et a = 5. Calcule b.", "a = 3, b = 4 et γ = 90°. Que vaut c² ?", "Triangle équilatéral : que vaut cos γ ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["b = a · sin β ÷ sin α = 5 · 1 ÷ 0,5", "c² = a² + b² − 2ab cos 90°", "côtés égaux : cos γ = (a² + a² − a²) ÷ (2a²)"][s] + tu(x)),
-wins: [W(10, "5 ÷ 0,5 = 10 : le côté en face de l'angle droit est le plus long."), W(25, "cos 90° = 0 : on retrouve Pythagore, c² = 25."), W(0.5, "cos γ = a² ÷ (2a²) = 0,5, donc γ = 60°.")] }),
-},
-trigeq: {
-predict: { q: "Combien de solutions a sin x = 0,5 pour 0° ≤ x < 360° ?", choices: ["2", "1", "4"], good: 0, why: "Deux points du cercle ont l'ordonnée 0,5 : 30° et 180° − 30° = 150°." },
-defis: ["Plus grande solution de sin x = 0,5 (entre 0° et 360°) ?", "Plus petite solution de cos x = −0,5 ?", "Solution de tan x = 1 entre 180° et 360° ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["sin(180° − x) = sin x", "cos 60° = 0,5 ; cosinus négatif dans le quadrant 2", "tan 45° = 1 ; la tangente se répète tous les 180°"][s] + tu(x)),
-wins: [W(150, "180° − 30° = 150°."), W(120, "180° − 60° = 120° (l'autre est 240°)."), W(225, "45° + 180° = 225°.")] }),
-},
-trigassoc: {
 
-retiens: { regle: "\\(\\sin(180° - \\alpha) = \\sin \\alpha\\) (symétrie par rapport à l'axe vertical : même ordonnée). \\(\\cos(-\\alpha) = \\cos \\alpha\\) (même abscisse). Toujours : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\).", exemple: ["\\(\\sin \\alpha = 0{,}6\\) : \\(\\sin(180° - \\alpha) = 0{,}6\\)", "\\(\\cos \\alpha = 0{,}8\\) : \\(\\cos(-\\alpha) = 0{,}8\\)", "\\(\\sin \\alpha = 0{,}6\\), \\(\\alpha\\) aigu : \\(\\cos^2 \\alpha = 1 - 0{,}36 = 0{,}64\\), \\(\\cos \\alpha = 0{,}8\\)"], piege: "Avec \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\), choisis le signe selon le quadrant : positif pour un angle aigu." },
-predict: { q: "Si sin α = 0,6, alors sin(180° − α) vaut…", choices: ["0,6", "−0,6", "0,8"], good: 0, why: "α et 180° − α sont symétriques par rapport à l'axe vertical : même ordonnée, donc même sinus." },
-defis: ["cos α = 0,8. Que vaut cos(−α) ?", "sin α = 0,6. Que vaut sin(180° + α) ?", "sin α = 0,6 et α aigu. Que vaut cos α ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["−α : symétrie par rapport à l'axe horizontal", "180° + α : symétrie par rapport au centre", "cos² α = 1 − sin² α"][s] + tu(x)),
-wins: [W(0.8, "Même abscisse, donc cos(−α) = cos α = 0,8."), W(-0.6, "Point opposé : ordonnée opposée, −0,6."), W(0.8, "cos² α = 1 − 0,36 = 0,64, donc cos α = 0,8 (positif, angle aigu).")] }),
-},
-trigeq2: {
+const PAIRQ=" Réponds « x ; y ».";
+const Qp=(q,vals,sol,o={})=>{const same=(V)=>V.length===vals.length&&V.every((v,i)=>Math.abs(v-vals[i])<1e-9),seen=new Set();
+const traps=(o.traps||[]).filter((t)=>t&&t.spec&&t.spec.values.every(isFinite)&&!same(t.spec.values)&&!seen.has(t.spec.values.join(";"))&&seen.add(t.spec.values.join(";")));
+const x={q,spec:{kind:"pair",values:vals},sol,guide:o.guide,traps,ctx:o.ctx,canon:vals.join(" ; ")};if(o.fig)x.fig=o.fig;return x;};
+const GPr=(ask,vals,sol)=>({ask,spec:{kind:"pair",values:vals},sol});
+const TPr=(vals,m)=>({spec:{kind:"pair",values:vals},m});
+const dT=(v)=>String(v).replace(".","{,}");
+const NOMS=["A","B","C","D","E","M","P","R"];
 
-retiens: { regle: "\\(h(t) = d + a\\sin(bt)\\) : hauteur moyenne \\(d\\), amplitude \\(a\\) ; maximum \\(d + a\\), minimum \\(d - a\\). Période : \\(\\frac{360°}{b}\\). Le premier maximum arrive quand \\(bt = 90°\\).", exemple: ["\\(h(t) = 4 + 2\\sin(30t)\\) : maximum 6 m, période \\(360 \\div 30 = 12\\) h", "Marée haute : \\(30t = 90\\), donc \\(t = 3\\) h"], piege: "4 m est la hauteur moyenne et 2 m l'amplitude : le maximum est \\(4 + 2 = 6\\) m." },
-predict: { q: "La marée d'un port : h(t) = 4 + 2 sin(30t) (en m). La hauteur maximale est…", choices: ["6 m", "4 m", "2 m"], good: 0, why: "sin vaut au plus 1 : 4 + 2 · 1 = 6 m. (4 m, c'est la hauteur moyenne ; 2 m, l'amplitude.)" },
-defis: ["Période de h, en heures (le sinus fait un tour pour 30t = 360) ?", "Hauteur minimale (en m) ?", "À quelle heure la marée est-elle haute pour la première fois ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["30t = 360", "sin vaut au moins −1", "30t = 90"][s] + tu(x)),
-wins: [W(12, "t = 12 h : deux marées hautes par jour."), W(2, "4 − 2 = 2 m."), W(3, "t = 3 h.")] }),
-},
-triaire: {
+const lattice=(n,lo,hi,noAxis=true)=>{const L=[];let g=0;while(L.length<n&&g++<500){const x=R.int(lo,hi),y=R.int(lo,hi);if(noAxis&&(!x||!y))continue;if(L.some((p)=>(p[0]===x&&p[1]===y)||(p[0]===y&&p[1]===x)))continue;L.push([x,y]);}return L;};
+const repFig=(pts,o={})=>FIG.plot([],pts,Object.assign({numbers:true,xr:[-5,5],yr:[-5,5]},o));
+REP[1].push(
+()=>{const P3=lattice(3,-5,5),k=R.int(0,2),nm=pk([["A","B","C"],["D","E","F"],["P","Q","R"]]),[x,y]=P3[k];if(Math.abs(x)===Math.abs(y)||Math.abs(x)<2&&Math.abs(y)<2)return null;
+return Qp("Lis sur le graphique les coordonnées du point "+M(nm[k])+"."+PAIRQ,[x,y],M(nm[k])+" est "+(x<0?"à gauche":"à droite")+" de l'axe vertical (abscisse "+M(x)+") et "+(y<0?"sous":"au-dessus de")+" l'axe horizontal (ordonnée "+M(y)+") : "+pt(nm[k],x,y)+".",
+{ctx:"lire-coord",fig:repFig(P3.map((p,i)=>[p[0],p[1],nm[i]])),guide:[GS("Abscisse de "+M(nm[k])+" : descends (ou monte) jusqu'à l'axe horizontal. Valeur ?",x,M(x)+"."),GS("Ordonnée : va horizontalement jusqu'à l'axe vertical. Valeur ?",y,M(y)+"."),GPr("Coordonnées « x ; y » ?",[x,y],pt(nm[k],x,y)+".")],
+traps:[TPr([y,x],"Un point s'écrit (abscisse ; ordonnée) : l'axe horizontal d'abord."),TPr([x,-y],"Le point est "+(y<0?"sous":"au-dessus de")+" l'axe horizontal : vérifie le signe de l'ordonnée."),TPr([-x,y],"Le point est "+(x<0?"à gauche":"à droite")+" de l'axe vertical : vérifie le signe de l'abscisse.")]});},
+()=>{const k=nz2(-5,5),y=nz2(-5,5);if(Math.abs(y)===Math.abs(k))return null;let yd;do yd=nz2(-5,5);while(Math.abs(yd)===Math.abs(k)||yd===y);
+const extra=lattice(1,-5,5).filter((p)=>p[0]!==k&&p[1]!==k&&p[0]!==yd),pts=[[k,y],[yd,k]].concat(extra).sort(()=>R.rand()-0.5).map((p,i)=>[p[0],p[1],NOMS[i]]);
+const T=pts.find((p)=>p[0]===k&&p[1]===y);
+return Qv("Sur le graphique, un seul point a pour abscisse "+M(k)+". Quelle est son ordonnée ?",y,"Le point d'abscisse "+M(k)+" est "+pt(T[2],k,y)+" : son ordonnée est "+M(y)+".",
+{ctx:"abscisse-donnee",fig:repFig(pts),guide:[GS("L'abscisse se lit sur l'axe horizontal : repère "+M(k)+" sur cet axe et monte (ou descends) jusqu'au point. Puis lis la hauteur du point sur l'axe vertical : ?",y,M(y)+" (point "+M(T[2])+").")],
+traps:[TR(yd,"Tu as pris le point dont l'ORDONNÉE vaut "+k+". On cherche celui dont l'abscisse (axe horizontal) vaut "+k+"."),TR(-y,"Attention au signe : le point est "+(y<0?"sous":"au-dessus de")+" l'axe horizontal."),TR(k,"On donne l'abscisse "+k+" ; on demande l'ordonnée du point.")]});},
+);
+REP[2].push(
+()=>{const hor=R.rand()<0.5,c=nz2(-4,4),a=-R.int(1,5),b=R.int(1,5),A=hor?[a,c]:[c,a],B=hor?[b,c]:[c,b];
+return Qv("Lis les coordonnées de "+M("A")+" et de "+M("B")+" sur le graphique, puis calcule la longueur "+M("AB")+" (unité : 1 carreau).",b-a,pt("A",A[0],A[1])+" et "+pt("B",B[0],B[1])+" : même "+(hor?"ordonnée":"abscisse")+", segment "+(hor?"horizontal":"vertical")+". "+M("AB = "+b+" - "+pr(a)+" = "+(b-a))+".",
+{ctx:"longueur-lue",fig:repFig([[A[0],A[1],"A"],[B[0],B[1],"B"]],{segs:[[A[0],A[1],B[0],B[1],"f-accent"]]}),guide:[GS((hor?"Abscisse":"Ordonnée")+" de "+M("A")+" ?",a,M(a)+"."),GS((hor?"Abscisse":"Ordonnée")+" de "+M("B")+" ?",b,M(b)+"."),GS("Longueur "+M(b+" - "+pr(a))+" = ?",b-a,M(b-a)+" carreaux (compte-les pour vérifier).")],
+traps:[TR(b+a,"Soustrais les "+(hor?"abscisses":"ordonnées")+" : "+b+" − ("+a+") = "+b+" + "+-a+"."),TR(Math.abs(c),"Ça, c'est la distance à l'axe ; on cherche la longueur du segment.")]});},
+()=>{let a,b,c,d;do{a=R.int(-5,5);b=R.int(-5,5);c=R.int(-5,5);d=R.int(-5,5);}while(!a||!b||!c||!d||(a+c)%2||(b+d)%2||Math.abs(a-c)<2||Math.abs(b-d)<2||Math.abs((a+c)/ 2)<2&&Math.abs((b+d)/ 2)<2);const ask=R.int(0,1),m=[(a+c)/ 2,(b+d)/ 2];if(Math.abs(m[ask])<2)return null;
+return Qv("Lis les coordonnées de "+M("A")+" et "+M("B")+" sur le graphique. Quelle est "+(ask?"l'ordonnée":"l'abscisse")+" du milieu "+M("M")+" de "+M("[AB]")+" ?",m[ask],pt("A",a,b)+", "+pt("B",c,d)+" : moyenne des "+(ask?"ordonnées":"abscisses")+", "+M("\\frac{"+(ask?b:a)+" + "+pr(ask?d:c)+"}{2} = "+m[ask])+".",
+{ctx:"milieu-lu",fig:repFig([[a,b,"A"],[c,d,"B"]],{segs:[[a,b,c,d]]}),guide:[GS((ask?"Ordonnée":"Abscisse")+" de "+M("A")+" ?",ask?b:a,M(ask?b:a)+"."),GS((ask?"Ordonnée":"Abscisse")+" de "+M("B")+" ?",ask?d:c,M(ask?d:c)+"."),GS("Moyenne des deux ?",m[ask],M(m[ask])+".")],
+traps:[TR(m[1-ask],"Ça, c'est "+(ask?"l'abscisse":"l'ordonnée")+" du milieu."),TR(ask?b+d:a+c,"Divise la somme par 2."),TR(ask?(d-b)/ 2:(c-a)/ 2,"Le milieu, c'est la moyenne (somme ÷ 2), pas la demi-différence.")]});},
+()=>{const ask=R.int(0,1),hx=R.int(-4,3)+0.5,iy=nz2(-4,4),P=ask?[iy,hx]:[hx,iy],v=P[ask];
+return Qv("Le point "+M("P")+" est à mi-chemin entre deux lignes du quadrillage. Lis son "+(ask?"ordonnée":"abscisse")+" (nombre décimal).",v,M("P")+" est entre les graduations "+M(dT(Math.floor(v)))+" et "+M(dT(Math.ceil(v)))+" de l'axe "+(ask?"vertical":"horizontal")+", au milieu : "+M(dT(v))+".",
+{ctx:"demi-unite",fig:repFig([[P[0],P[1],"P"]]),guide:[GS("Entre quelles graduations de l'axe "+(ask?"vertical":"horizontal")+" est "+M("P")+" ? La plus petite ?",Math.floor(v),M(Math.floor(v))+" (et "+M(Math.ceil(v))+")."),GS("Le milieu des deux ?",v,M(dT(v))+".")],
+traps:[TR(Math.floor(v),"Le point est au milieu entre deux lignes : ajoute 0,5."),TR(Math.ceil(v),"Le point est au milieu entre deux lignes, pas sur la ligne."),TR(P[1-ask],"Ça, c'est "+(ask?"l'abscisse":"l'ordonnée")+" (l'autre axe).")]});},
+);
+REP[3].push(
+()=>{const x1=R.int(-5,-1),x2=x1+R.int(3,7),y1=R.int(-4,-1),xc=R.int(-4,4),yc=y1+R.int(3,7),A=((x2-x1)*(yc-y1))/ 2;
+return Qv("Lis les coordonnées des sommets du triangle "+M("ABC")+" sur le graphique, puis calcule son aire (en carreaux).",A,pt("A",x1,y1)+", "+pt("B",x2,y1)+", "+pt("C",xc,yc)+". Base "+M("AB = "+(x2-x1))+" (horizontale), hauteur "+M(yc+" - "+pr(y1)+" = "+(yc-y1))+" : aire "+M("\\frac{"+(x2-x1)+" \\cdot "+(yc-y1)+"}{2} = "+dT(A))+".",
+{ctx:"aire-lue",fig:repFig([[x1,y1,"A"],[x2,y1,"B"],[xc,yc,"C"]],{polys:[[[x1,y1],[x2,y1],[xc,yc]]]}),guide:[GS("Base "+M("AB")+" (écart des abscisses de A et B) ?",x2-x1,M(x2+" - "+pr(x1)+" = "+(x2-x1))+"."),GS("Hauteur : écart vertical entre "+M("C")+" et la droite "+M("(AB)")+" ?",yc-y1,M(yc+" - "+pr(y1)+" = "+(yc-y1))+"."),GS("Aire ?",A,M(dT(A))+" carreaux.")],
+traps:[TR((x2-x1)*(yc-y1),"Aire d'un triangle : base × hauteur ÷ 2."),TR(((x2-x1)*yc)/ 2,"La hauteur se mesure depuis la base AB (ordonnée "+y1+"), pas depuis l'axe horizontal.")]});},
+()=>{const P2=lattice(2,-4,4),[A,B]=P2,S=[2*B[0]-A[0],2*B[1]-A[1]];if(Math.abs(S[0])>9||Math.abs(S[1])>9||(A[0]===B[0]||A[1]===B[1]))return null;
+return Qp("Le point "+M("A'")+" est le symétrique de "+M("A")+" par rapport au point "+M("B")+" ("+M("B")+" est le milieu de "+M("[AA']")+"). Lis les coordonnées de "+M("A")+" et "+M("B")+", puis donne celles de "+M("A'")+"."+PAIRQ,S,
+"De "+M("A")+" à "+M("B")+" : "+M((B[0]-A[0]<0?"":"+")+(B[0]-A[0]))+" horizontalement, "+M((B[1]-A[1]<0?"":"+")+(B[1]-A[1]))+" verticalement ; on refait le même déplacement depuis "+M("B")+" : "+pt("A'",S[0],S[1])+".",
+{ctx:"sym-centre",fig:repFig([[A[0],A[1],"A"],[B[0],B[1],"B"]]),guide:[GS("Déplacement horizontal de "+M("A")+" à "+M("B")+" (négatif vers la gauche) ?",B[0]-A[0],M(B[0]+" - "+pr(A[0])+" = "+(B[0]-A[0]))+"."),GS("Déplacement vertical ?",B[1]-A[1],M(B[1]+" - "+pr(A[1])+" = "+(B[1]-A[1]))+"."),GPr("On refait ce déplacement depuis "+M("B")+" : coordonnées de "+M("A'")+" ?",S,pt("A'",S[0],S[1])+".")],
+traps:[TPr([-A[0],-A[1]],"Ça, c'est le symétrique par rapport à l'origine ; ici le centre est B."),TPr([B[0]-A[0],B[1]-A[1]],"Ça, c'est le déplacement de A à B ; ajoute-le aux coordonnées de B."),TPr([S[1],S[0]],"x d'abord, puis y.")]});},
+);
 
-retiens: { regle: "Aire du triangle : \\(\\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin\\gamma\\), où \\(\\gamma\\) est l'angle entre les côtés \\(a\\) et \\(b\\). Un parallélogramme est fait de deux tels triangles : aire \\(a \\cdot b \\cdot \\sin\\gamma\\).", exemple: ["\\(a = 6\\), \\(b = 8\\), \\(\\gamma = 30°\\) : aire \\(= \\frac{1}{2} \\cdot 48 \\cdot \\frac{1}{2} = 12\\).", "Angle droit : \\(\\sin 90° = 1\\), aire \\(\\frac{1}{2} \\cdot 10 \\cdot 4 = 20\\).", "Parallélogramme 5 et 8, angle 30° : \\(5 \\cdot 8 \\cdot 0{,}5 = 20\\)."] },
-predict: { q: "Un triangle a deux côtés de 6 cm et 8 cm qui forment un angle de 30°. Son aire vaut…", choices: ["12 cm²", "24 cm²", "48 cm²"], good: 0, why: "Aire = ½ · 6 · 8 · sin 30° = ½ · 48 · 0,5 = 12 cm². La hauteur sur le côté 8 vaut 6 · sin 30° = 3." },
-defis: ["Côtés 10 et 4, angle de 90° entre eux : aire ?", "Côtés 6 et 6, angle de 150° : aire ? (sin 150° = 0,5)", "Parallélogramme de côtés 5 et 8, angle de 30° : aire ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["½ · 10 · 4 · sin 90°", "½ · 6 · 6 · 0,5", "5 · 8 · sin 30° (deux triangles)"][s] + tu(x)),
-wins: [W(20, "sin 90° = 1 : on retrouve base × hauteur ÷ 2 = 20."), W(9, "½ · 36 · 0,5 = 9."), W(20, "40 · 0,5 = 20.")] }),
-},
-statfreq: {
-
-retiens: { regle: "Fréquence \\(= \\frac{\\text{effectif}}{\\text{effectif total}}\\) (souvent en \\(\\%\\)). Diagramme circulaire : angle \\(= \\text{fréquence} \\cdot 360°\\).", exemple: ["10 sur 40 : \\(25\\,\\%\\), angle \\(0{,}25 \\cdot 360° = 90°\\)", "Secteur de 72° : \\(\\frac{72}{360} = 20\\,\\%\\)"] },
-predict: { q: "Sur 40 personnes, 10 répondent « oui ». La fréquence de « oui » est…", choices: ["25 %", "10 %", "40 %"], good: 0, why: "Fréquence = effectif ÷ total = 10 ÷ 40 = 0,25 = 25 %." },
-defis: ["Angle du secteur « oui » (10 sur 40) dans un diagramme circulaire ?", "30 % de 60 personnes, c'est combien de personnes ?", "Un secteur mesure 72° : quel pourcentage ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["0,25 · 360°", "0,3 · 60", "72 ÷ 360"][s] + tu(x)),
-wins: [W(90, "Un quart du tour : 90°."), W(18, "0,3 · 60 = 18."), W(20, "72 ÷ 360 = 0,2 = 20 %.")] }),
-},
-stats: {
-
-retiens: { regle: "Moyenne : la somme des valeurs divisée par l'effectif. Médiane : la valeur du milieu de la série triée. Une valeur extrême tire la moyenne, pas la médiane.", exemple: ["Série 2 ; 3 ; 100 : moyenne 35, médiane 3.", "Notes 4 et 5, moyenne visée 5 : somme \\(3 \\cdot 5 = 15\\), 3e note 6."] },
-predict: { q: "Série 2 ; 3 ; 100. Quel nombre représente le mieux une valeur « typique » ?", choices: ["la médiane, 3", "la moyenne, 35", "l'étendue, 98"], good: 0, why: "La valeur extrême 100 tire la moyenne vers le haut (35) ; la médiane (3) n'est pas influencée." },
-defis: ["Moyenne de 4 ; 5 ; 9 ?", "Médiane de 7 ; 1 ; 4 ; 10 ; 3 ?", "Notes 4 et 5 : quelle 3e note pour une moyenne de 5 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["(4 + 5 + 9) ÷ 3", "on trie : 1 ; 3 ; 4 ; 7 ; 10", "il faut une somme de 3 · 5 = 15"][s] + tu(x)),
-wins: [W(6, "18 ÷ 3 = 6."), W(4, "Valeur du milieu : 4."), W(6, "15 − 4 − 5 = 6.")] }),
-},
-quartiles: {
-predict: { q: "Dans une boîte à moustaches, la « boîte » (de Q1 à Q3) contient…", choices: ["environ la moitié des valeurs", "environ un quart des valeurs", "toutes les valeurs"], good: 0, why: "Q1, la médiane et Q3 partagent la série en quatre parts d'environ 25 % : la boîte en contient deux, soit la moitié." },
-defis: ["Étendue de 3 ; 9 ; 15 ; 4 ?", "Série triée 2 ; 4 ; 5 ; 7 ; 9 ; 12 ; 15 : Q1 ?", "Et Q3 ?"],
-play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["max − min", "moitié inférieure : 2 ; 4 ; 5 (sans la médiane 7)", "moitié supérieure : 9 ; 12 ; 15"][s] + tu(x)),
-wins: [W(12, "15 − 3 = 12."), W(4, "Médiane de 2 ; 4 ; 5 : 4."), W(12, "Médiane de 9 ; 12 ; 15 : 12 (écart interquartile 8).")] }),
-},
+const tabFig=(fns,pts=[],o={})=>FIG.plot(fns,pts,Object.assign({numbers:true,xr:[-6,6],yr:[-6,6]},o));
+TAB[1].push(
+()=>{const a=pk([2,-2,3,-3,1,-1]),b=R.int(-3,3),xs=[-3,-2,-1,1,2,3].filter((x)=>Math.abs(a*x+b)<=6&&Math.abs(a*x+b)>=2&&Math.abs(a*x+b)!==Math.abs(x));if(!xs.length)return null;const k=pk(xs),v=a*k+b;
+return Qv("La droite représente la fonction "+M("f")+". Lis sur le graphique la valeur qui manque dans le tableau : "+table([k],["?"]),v,"On part de "+M("x = "+k)+" sur l'axe horizontal, on va verticalement jusqu'à la droite, puis horizontalement jusqu'à l'axe vertical : "+M("f("+k+") = "+v)+".",
+{ctx:"lire-image",fig:tabFig([{f:(x)=>a*x+b}]),guide:[GS("Repère "+M("x = "+k)+" sur l'axe horizontal, va jusqu'à la droite. À quelle hauteur est le point de la droite ?",v,M(v)+".")],
+traps:[TR(k,"f("+k+") est une hauteur (axe vertical), pas l'abscisse "+k+"."),TR(-v,"Le point de la droite est "+(v<0?"sous":"au-dessus de")+" l'axe horizontal."),TR(b,"Ça, c'est f(0), là où la droite coupe l'axe vertical.")]});},
+()=>{const a=pk([2,-2,3,-3]),b=R.int(-3,3),xs=[-3,-2,2,3].filter((x)=>Math.abs(a*x+b)<=6&&Math.abs(a*x+b)>=2&&Math.abs(a*x+b)!==Math.abs(x));if(!xs.length)return null;const k=pk(xs),v=a*k+b;
+return Qv("La droite représente la fonction "+M("f")+". Pour quelle valeur de "+M("x")+" a-t-on "+M("f(x) = "+v)+" ? Lis-la sur le graphique.",k,"On part de "+M(v)+" sur l'axe vertical, on va horizontalement jusqu'à la droite, puis verticalement jusqu'à l'axe horizontal : "+M("x = "+k)+".",
+{ctx:"lire-antecedent",fig:tabFig([{f:(x)=>a*x+b}]),guide:[GS("Repère "+M(v)+" sur l'axe VERTICAL, va horizontalement jusqu'à la droite. Abscisse du point atteint ?",k,M(k)+".")],
+traps:[TR(a*v+b,"Ça, c'est f("+v+") (image). On cherche le x dont l'image vaut "+v+" : pars de l'axe vertical."),TR(-k,"Le point est "+(k<0?"à gauche":"à droite")+" de l'axe vertical."),TR(v,"On cherche une abscisse, pas la valeur "+v+" donnée.")]});},
+);
+TAB[2].push(
+()=>{const s=pk([1,-1]),h=R.int(-2,2),c=s>0?R.int(-6,-2):R.int(2,6),f=(x)=>s*(x-h)**2+c,xs=[-5,-4,-3,-2,-1,0,1,2,3,4,5].filter((x)=>x!==h&&Math.abs(f(x))<=6&&Math.abs(f(x))>=2);if(xs.length<3)return null;
+const side=R.rand()<0.5?xs.filter((x)=>x>h):xs.filter((x)=>x<h);if(side.length<3)return null;
+const pick3=side.sort(()=>R.rand()-0.5).slice(0,3).sort((u,w)=>u-w),k=R.int(0,2),v=f(pick3[k]);if(pick3.some((x)=>Math.abs(x)===Math.abs(v)))return null;
+return Qv("La courbe représente la fonction "+M("f")+". Complète le tableau en lisant le graphique : "+table(pick3,pick3.map((x,i)=>(i===k?"?":f(x)))),v,"Au-dessus (ou au-dessous) de "+M("x = "+pick3[k])+", le point de la courbe est à la hauteur "+M(v)+" : "+M("f("+pick3[k]+") = "+v)+".",
+{ctx:"tableau-lu",fig:tabFig([{f}],[],{yr:[-6,6]}),guide:[GS("Vérifie une case connue : "+M("f("+pick3[(k+1)%3]+")")+" lu sur la courbe ?",f(pick3[(k+1)%3]),M(f(pick3[(k+1)%3]))+" : c'est bien la valeur du tableau."),GS("Même méthode pour "+M("x = "+pick3[k])+" : hauteur du point de la courbe ?",v,M(v)+".")],
+traps:[TR(pick3[k],"f("+pick3[k]+") se lit sur l'axe vertical."),TR(-v,"Le point est "+(v<0?"sous":"au-dessus de")+" l'axe horizontal.")]});},
+()=>{const s=pk([1,-1,0.5,-0.5]),h=R.int(-3,2),d=pk([1,2,3]),c=s>0?R.int(-6,-2):R.int(2,6),f=(x)=>s*(x-h)**2+c,x2=h+d,x1=h-d,k=f(x2),big=R.rand()<0.5,ans=big?x2:x1;
+if(!Number.isInteger(k)||Math.abs(k)<2||Math.abs(k)>6||Math.abs(ans)<2||x1<-6||x2>6||Math.abs(ans)===Math.abs(k))return null;
+return Qv("La courbe représente la fonction "+M("f")+". L'équation "+M("f(x) = "+k)+" a deux solutions. Lis-les sur le graphique et donne la plus "+(big?"grande":"petite")+".",ans,"La droite horizontale "+M("y = "+k)+" coupe la courbe en "+M("x = "+x1)+" et "+M("x = "+x2)+" : la plus "+(big?"grande":"petite")+" est "+M(ans)+".",
+{ctx:"deux-antecedents",fig:tabFig([{f}],[],{hlines:[k]}),guide:[GS("Repère "+M(k)+" sur l'axe vertical (droite en pointillé). Abscisse du point d'intersection de gauche ?",x1,M(x1)+"."),GS("Et de droite ?",x2,M(x2)+"."),GS("La plus "+(big?"grande":"petite")+" ?",ans,M(ans)+".")],
+traps:[TR(big?x1:x2,"On demande la plus "+(big?"grande":"petite")+" des deux solutions."),TR(f(k),"Ça, c'est f("+k+"). On cherche les x dont l'image vaut "+k+"."),TR(h,"Ça, c'est l'abscisse du sommet.")]});},
+);
+TAB[3].push(
+()=>{const a=pk([2,-2,3,-3,0.5,-0.5]),b=nz2(-3,3),X=pk([8,10,12,-8,-10]),v=a*X+b;if(Math.abs(v)<2)return null;
+return Qv("La droite représente une fonction affine "+M("f")+". Lis deux valeurs sur le graphique, puis calcule "+M("f("+X+")")+" (hors du graphique).",v,"On lit "+M("f(0) = "+b)+" et "+M("f(2) = "+(2*a+b))+" : pente "+M("a = \\frac{"+(2*a+b)+" - "+pr(b)+"}{2} = "+dT(a))+". Donc "+M("f(x) = "+dT(a)+"x"+(b<0?" - "+-b:" + "+b))+" et "+M("f("+X+") = "+dT(v))+".",
+{ctx:"prolonger",fig:tabFig([{f:(x)=>a*x+b}],[[0,b,""],[2,2*a+b,""]]),guide:[GS("Lis "+M("f(0)")+" (où la droite coupe l'axe vertical) :",b,M(b)+"."),GS("Lis "+M("f(2)")+" :",2*a+b,M(2*a+b)+"."),GS("Pente (variation de f quand x augmente de 1) ?",a,M(dT(a))+"."),GS(M("f("+X+") = a \\cdot "+pr(X)+" + b")+" = ?",v,M(dT(v))+".")],
+traps:[TR(a*X,"N'oublie pas l'ordonnée à l'origine "+b+"."),TR(b*X+a,"La pente multiplie x ; f(0) est le terme constant."),TR(-v,"Vérifie le signe de la pente : la droite "+(a>0?"monte":"descend")+".")]});},
+()=>{const a=pk([2,-2,3,-3]),b=nz2(-3,3),x=pk([5,6,7,-5,-6,-7]),V=a*x+b;
+return Qv("La droite représente une fonction affine "+M("f")+". Lis sa pente et son ordonnée à l'origine, puis trouve le nombre "+M("x")+" tel que "+M("f(x) = "+V)+" (hors du graphique).",x,"On lit "+M("b = "+b)+" et "+M("a = "+a)+" : "+M(lin(a,b)+" = "+V)+", "+M(a+"x = "+(V-b))+", "+M("x = "+x)+".",
+{ctx:"antecedent-hors",fig:tabFig([{f:(t)=>a*t+b}],[[0,b,""],[1,a+b,""]]),guide:[GS("Ordonnée à l'origine "+M("b")+" (lue sur l'axe vertical) ?",b,M(b)+"."),GS("Pente : de combien la droite monte-t-elle (négatif si elle descend) quand on avance de 1 ?",a,M(a)+"."),GS("Résous "+M(lin(a,b)+" = "+V)+" : "+M("x")+" = ?",x,M("x = "+x)+".")],
+traps:[TR(a*V+b,"Ça, c'est f("+V+") ; on cherche le x dont l'image vaut "+V+"."),TR((V+b)/ a,"Pour isoler ax, on soustrait b = "+b+"."),TR(-x,"Vérifie le signe de la pente.")]});},
+);
+const ALL={repere:REP,tabval:TAB};
+for(const[id,lv]of Object.entries(ALL)){
+GEN[id]=(d)=>pickForm(lv[Math.min(Math.max(d,1),3)]);
+if(typeof VAR!=="undefined")VAR[id]={};
+if(typeof PROB!=="undefined")delete PROB[id];
+PROB_EXTRA[id]=PROBS[id];
+}
+Object.assign(HINTS_EXTRA,{
+repere:"Un point s'écrit (abscisse ; ordonnée) : l'abscisse se lit sur l'axe horizontal, l'ordonnée sur l'axe vertical. Milieu : moyenne des coordonnées.",
+tabval:"Pour compléter un tableau, remplace x par la valeur de la colonne et calcule. Pour une préimage, cherche la colonne où f(x) vaut le nombre donné.",
 });
+if(typeof COMPS!=="undefined")Object.assign(COMPS,{
+repere:["Lire des coordonnées, distance aux axes, symétries","Sommet d'un rectangle, milieu, longueur","Aires, point sur une droite"],
+tabval:["Calculer une image, compléter un tableau","Antécédent, 2e degré, situation","Pente et ordonnée à l'origine depuis un tableau"],
+});
+})();
+
+
+
+
+(function(){
+if(typeof VARX==="undefined")return;
+for(const id of["repere","tabval","affine","fctlec"])for(const lv of[1,2,3]){
+const f=()=>(typeof FCT11==="function"?FCT11(id,lv):null);f.co=[11];f.only=true;
+VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);
+}
+})();
+
+
+(function(){
+if(typeof VARX==="undefined")return;
+for(const lv of[1,2,3]){
+const f=()=>(typeof TRF11==="function"?TRF11(lv):null);f.co=[11];f.only=true;
+VARX.simil=VARX.simil||{};VARX.simil[lv]=(VARX.simil[lv]||[]).concat([f]);
+}
 })();
 

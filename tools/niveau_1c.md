@@ -2,7 +2,7 @@
 
 Établi le 24.11.2026 (agent niv1c), après l'alerte de l'enseignant : « dans le thème Argumenter, on demande à un élève de 1re ce
 qu'on demanderait à un élève de 9e ». Usage interne. Classe : 1re du Collège (grade 12, filière gymnasiale, MA1 normal et MA2
-avancé : en 1re, même programme, MA2 va plus vite et plus loin dans les épreuves). Registre machine : `tools/niveau.json`.
+avancé, choisi **dès la 1re** — correction de l'enseignant du 06.12 : en 1re, programme commun, mais MA2 va plus vite et plus loin dans les épreuves ; décision du 06.12 : MA2 doit toujours se distinguer de MA1 dans l'app). Registre machine : `tools/niveau.json`.
 
 ## 1. Sources
 

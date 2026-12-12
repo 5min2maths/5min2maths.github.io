@@ -20,7 +20,7 @@ Non récupérés : « Plan d'études 2023-2024 » et « Présentation CdG R25 »
 
 ## 2. Organisation genevoise
 
-- Mathématiques = **discipline fondamentale (DF)** à deux niveaux : **niveau normal MA1** (4 h/sem.) et **niveau avancé MA2** (4 h en 1re–2e, **6 h en 3e–4e**). Le choix du niveau se fait à l'entrée en 2e (ge.ch) ; MA2 obligatoire avec l'OS PAM, conseillé pour les études scientifiques ou économiques.
+- Mathématiques = **discipline fondamentale (DF)** à deux niveaux : **niveau normal MA1** (4 h/sem.) et **niveau avancé MA2** (4 h en 1re–2e, **6 h en 3e–4e**). Le choix du niveau se fait **dès la 1re** (correction de l'enseignant, 06.12 ; ge.ch disait « entrée en 2e ») ; l'app le demande dès la 1re et MA2 doit toujours se distinguer de MA1 (décision du 06.12) ; MA2 obligatoire avec l'OS PAM, conseillé pour les études scientifiques ou économiques.
 - La consigne parle de « normal DF/DN et renforcé OS/NR » : à Genève, les documents officiels disent **normal (MA1) / avancé (MA2)** ; « renforcé » est le terme vaudois / CRM. Dans l'app : *normal* = MA1, *renforcé* = MA2.
 - En 3e–4e, MA2 = programme MA1 **plus** des savoir-faire et des chapitres propres (voir § 3).
 - Répartition 3e / 4e (oraux Sismondi, Sésamath Ma3 / Ma4) :
@@ -214,7 +214,7 @@ Niveau MA1 / MA2 relu (programme 2021, oraux Sismondi) : asymptotes obliques = M
   d'un cube (triangle BDE, rectangle diagonal, hexagone régulier), section parallèle d'une pyramide, tronc de cône. Les
   propriétés de perspective et la nature des sections, jusqu'ici classées « hors saisie », sont devenues calculables
   (dimensions et aires). Programme 2021 : « notions de géométrie dans l'espace » = sujet à choix de MA1 ; gardée N (visible
-  aussi en MA2, comme `appllin` et `bases`) : **à trancher**.
+  aussi en MA2, comme `appllin` et `bases`) : **à trancher**. **Tranché le 11.12 (enseignant) : gardée en 4e, N1 à remonter au niveau de la 4e** (le N1 diagonale de pavé / volume de pyramide est du niveau cycle).
 - 4e MA2 (niv R) : `densite` (4.PS.03e) et `approxnorm` (4.PS.04d), chapitre M4C04. Approximation normale : valeurs de Φ
   données dans l'énoncé (style table), σ ∈ {2,5 ; 5 ; 10} pour des z à deux décimales ; la calculatrice TI-30X Plus donne
   les mêmes valeurs.

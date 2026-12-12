@@ -1,0 +1,46 @@
+{
+ "_": "État à la main des critères du MUST qui ne se mesurent pas (tools/must.py, ROADMAP « MUST AVANT L'OUVERTURE », 10.12). Mettre à jour quand l'enseignant valide.",
+ "ouverture": "2027-01-11",
+ "referentiels_valides": {
+  "9": true,
+  "10": true,
+  "11": true,
+  "_": "validés par l'enseignant le 09.12 (maquettes « Je sais… », 5 critères, toutes les classes) ; « non » du 10.12 = erreur corrigée le 11.12"
+ },
+ "planches_difficulte_validees": {
+  "CH9": false,
+  "CH10": false,
+  "CH11": false
+ },
+ "progression_iphone": "fait côté code depuis le 26.11 (constaté le 11.12 ; tools/stockage.md) : stockage persistant demandé après la 1re séance et à l'installation ; iPhone dans le navigateur : carte « installer ou garder ton code » dès la 2e séance, toutes les 2 semaines au plus ; rappel du code de sauvegarde après 7 jours. RESTE : vérification sur un vrai iPhone (MUST 14, répétition générale ≈ 5.01)",
+ "recalcul_reponses": "à faire : recalcul indépendant des réponses sur des centaines de tirages (ROADMAP, file de consolidation 2)",
+ "infomaniak": "en partie (11.12) : serveur de collecte écrit et testé (tools/serveur/collecte.php, même contrat que votes.gs, SQLite hors dossier public, anti-abus : 3000 envois/appareil/jour, 20 commentaires, 120/min par IP ; test tools/serveur/test_collecte.sh : 30 vérifications vertes). RESTE : domaine pepiteaucarre.ch + pepite2.ch et hébergement web chez Infomaniak (enseignant) ; dépôt du fichier + config ; VOTE_ENDPOINT et outils de lecture rebranchés ; import facultatif de l'historique Google ; tests de bout en bout sur le domaine ; avant ≈ 18.12 — 11.12 après-midi : réessai des envois FAIT (collect, file m2m-envois, robustesse#envois)",
+ "figures": {
+  "_": "MUST 8 (11.12, précisé l'après-midi) : figures UTILES seulement (« une figure doit être utile sinon pas d'intérêt ») : là où il faut se représenter la situation (géométrie, solides, graphique à lire) ; rien pour l'analytique, les vecteurs, le produit scalaire, le calcul ; jamais un taux de formes avec figure comme objectif ; réalisation contrôlée à 360 px avant fusion ; planche validée par l'enseignant. Géométrie : N1–N2 avec figure, N3 sans. chaque notion où une figure aide (géométrie, mesures, espace, fonctions, problèmes) en a une, à tous les niveaux où elle sert ; planche validée par l'enseignant — géométrie : figure aux N1–N2 seulement ; au N3, pas de figure (croquis de l'élève, enseignant 11.12)",
+  "mesure": "tools/figures_couv.py <classe> → suivi/figures/<classe>.md (11.12)",
+  "planches_validees": {
+   "9": false,
+   "10": false,
+   "11": false
+  },
+  "trous_connus": "3e Collège géométrie dans l'espace (1 figure sur 9 notions), 3e France (fr_3e.js : 0) ; galerie sans sections 3e–4e Collège"
+ },
+ "autres": {
+  "_": "MUST 9–23 (enseignant, 11.12 : « ajouter tes points au MUST ») — contenu exigé en entier sur 11C05 (calcul littéral, chapitre de janvier) et 11C06 ; ailleurs (11e, 9e–10e, 1re Collège) à viser",
+  "9. Leçons justes, au niveau, progressives": "à vérifier : 11C05 d'abord (vocabulaire du plan d'études, exemples justes, rien d'affiché que le défi n'a pas présenté)",
+  "10. Pas à pas et indices qui aboutissent": "en partie mesuré : robot (le guide aboutit à la réponse) ; à vérifier forme par forme sur 11C05",
+  "11. Énoncés vraisemblables, jamais triviaux": "audit par tirages existant ; objectif zéro alerte 9e–11e, 11C05 d'abord",
+  "12. Jour J couvre tout le chapitre": "à vérifier : 11C05 puis 11C06 (toutes les compétences du plan d'études du chapitre)",
+  "13. Français et notation suisse impeccables": "lecteurs critiques (1 chapitre/jour) ; virgule, ' milliers, ÷, unités, réponse juste jamais refusée pour son écriture",
+  "14. Vrais appareils": "à faire : Safari iPhone, vieil Android, tablette ; premier chargement en 4G (≈ 1,3 Mo en 11e)",
+  "15. Mentions légales complètes": "proposition pour les 13 champs prête (11.12, suivi/mentions_legales_proposition.md, version après Infomaniak : projet personnel, consentement, données en Suisse, PFPDT) ; RESTE : validation de l'enseignant (nom, adresse, e-mail de contact) puis mise à jour de l'app à la bascule",
+  "16. Correctif rapide": "procédure écrite (11.12) : tools/correctif_rapide.md (repérer, corriger le jour même, codes figés --gel-ok, publier, revenir en arrière) ; étiquette locale pub-… à chaque publication (tools/publier.sh). RESTE : gel du code le 02.01 et un essai à blanc à la répétition générale",
+  "17. Méthodes et vocabulaire de l'enseignant (11C05)": "à faire : leçons, pas à pas, corrigés alignés sur la théorie distribuée et les évaluations de 11e (passage complet 11C05)",
+  "18. Trois premières séances encourageantes": "fait (décisions de l'enseignant du 11.12, src/engine.js) : positionnement = 2 premières questions N1 puis N2, la plus courte de 5 tirages ; Mathélo provisoire (< 20 réponses) → niveau 2 au plus, pas de N4 (sauf « Plus de défi ») ; pas de « défi du jour » la 1re semaine ni sous le plancher. Simulé : placement 1,1,2,2,2, aucun N3 au début, élève faible jamais en défi",
+  "19. Chemin de rattrapage juste": "prérequis 11C05 complétés le 11.12 (PREREQ : litelab, parenth, factor, idrem, demoalg → traduction, distributivité, monômes, arithmétique) ; questions de rappel réelles à revoir au passage complet 11C05",
+  "20. Codes de question figés au 11.01": "en place des deux côtés (11.12) : Suisse (tools/suisse_ref.py) et France (tools/france_ref.py, tests/france.html, 18 720 tirages) ; après le 11.01, toute régénération qui change des tirages est refusée sans --gel-ok \"raison\" (journal tools/codes_gel.log)",
+  "21. Données de janvier complètes": "à vérifier après Infomaniak : chaque question envoie niveau, temps, issue (calibrage de janvier)",
+  "22. Les mises à jour arrivent chez les élèves": "en partie : mécanisme en place (recherche au retour, « Nouvelle version prête », rechargement à l'accueil ; tests/robustesse.html) ; essai réel sur le domaine définitif, iPhone compris, à la répétition générale (≈ 5.01)",
+  "23. Aucun contenu recopié": "fait (validé par l'enseignant le 11.12 : « les formulations mathématiques, même très personnelles — difficile pour quelqu'un de dire c'est ma phrase ») ; audit tools/audit_copie.py : seules des reprises d'ÉNONCÉS entiers compteraient ; relance de contrôle avant le gel du 2.01"
+ }
+}

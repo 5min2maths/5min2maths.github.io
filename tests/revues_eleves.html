@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Revues des élèves joués et décisions de l'enseignant (26.11) : corrections contrôlées une à une (problèmes, indices, séance Révision, corrigés, bilan, carnet, séries, bouton Vérifier, contextes…).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue26, decisions26, p5_26_11, p6_26_11.
+     (mécanisme : tests/lot.js). Sections : revue26, decisions26, p5_26_11, p6_26_11, retours (05.12 : ce que voit un élève qui se trompe, 9e à 2e Collège, 4e et 3e FR).
      Une seule section : revues_eleves.html#section=revue26 -->
 <body><main id="app"></main>
 <script>try {
@@ -16,7 +16,7 @@ window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage
 window.fetch = () => Promise.resolve(new Response("{}")); if (navigator.sendBeacon) navigator.sendBeacon = () => true; window.ensurePacks = () => Promise.resolve();
 { let seed = 5; Math.random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
 } catch (e) {}</script>
-<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
 <script src="lot.js"></script>
 <script>
 /* ======== revue26 (ancienne page tests/revue26.html) ======== */
@@ -50,6 +50,17 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
     ok(!/^Diviser par un décimal/.test(h1) && /entiers/.test(h1), "decdiv-1-ond (÷ un entier) : indice général (" + h1.slice(0, 60) + ")");
     let hc = ""; for (let s = 1; s <= 200 && !hc; s++) { const q = Engine.build("deccomp", 1, s); if (/dépasse/.test(q.q)) hc = q.hint; }
     ok(hc && !/^Compare d'abord les unités/.test(hc) && /écart/.test(hc), "deccomp « de combien dépasse » : indice qui parle de l'écart (" + hc.slice(0, 60) + ")");
+    /* 08.12 (/contenu) : indices par forme de vol en 11e (HINT_VAR_X, riche_11c.js), jamais actifs avant ; pas en 10e */
+    { const seen11 = {}, seen10 = {};
+      for (let s = 1; s <= 300; s++) for (const d of [2, 3]) { const a = Engine.build("vol", d, s, { system: "CH", grade: 11, track: "college" }), b = Engine.build("vol", d, s, { system: "CH", grade: 10, track: "college" });
+        seen11[a.ctx] = a.hint; seen10[b.ctx] = b.hint; }
+      ok(/^Aire totale/.test(seen11.airecyl || seen11.aireprisme || ""), "vol 11e : indice d'aire totale absent (" + String(seen11.airecyl || seen11.aireprisme).slice(0, 50) + ")");
+      ok(/2πr/.test(seen11["patron-cyl"] || seen11["patron-cyl-inv"] || ""), "vol 11e : indice du patron absent");
+      ok(/1'000 L/.test(seen11["conv-cap2"] || seen11["conv-cap"] || ""), "vol 11e : indice de conversion absent");
+      ok(!Object.values(seen10).some((h) => /^Aire totale|2πr|1'000 L/.test(h || "")), "vol 10e : indice de 11e servi"); }
+    /* 08.12 (commentaire gquot-2-7fc, « sacrée chambre ! ») : une pièce d'habitation de 9 m sur 6 m au plus, jamais « chambre » */
+    for (let s = 1; s <= 300; s++) { const q = Engine.build("gquot", 2, s, { system: "CH", grade: 11, track: "college" }); if (q.ctx !== "chambre") continue;
+      const m = q.q.match(/\((\d+)\\ \\text\{m\}\\\) sur \\\((\d+)/); ok(!/chambre/.test(q.q) && m && +m[1] <= 9 && +m[2] <= 6, q.code + " : pièce invraisemblable : " + q.q.slice(60, 160)); }
 
     /* 3. Séance Révision : libellé du format, même sur une notion jamais travaillée */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
@@ -81,7 +92,7 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
     state.placedOn = day(); const n3 = Engine.planSession(state, "auto").length, t3 = Engine.fmtText(state, "auto");
     state.placedOn = addDays(day(), -1); state.tadj = -200; state.last1 = [0, 0, 1, 0, 0, 1, 0, 0, 1, 0];
     const n4 = Engine.underFloor(state) ? Engine.planSession(state, "auto").length : -1;
-    ok(n6 === 6 && n3 === 2 && n4 === 4 && /^2 calculs/.test(t3), "automatismes : " + n6 + " / " + n3 + " (jour du positionnement, « " + t3 + " ») / " + n4 + " (sous le plancher)");
+    ok(n6 === 6 && n3 === 6 && n4 === 4 && t3 === FORMATS.auto.text /* 30.11 soir : plus de limite le jour du positionnement */, "automatismes : " + n6 + " / " + n3 + " (jour du positionnement, « " + t3 + " ») / " + n4 + " (sous le plancher)");
 
     /* 8. « Je prépare une évaluation » en 1re du Collège après un positionnement : chapitre en classe + dernier travaillé */
     fresh({ system: "CH", grade: 12, track: "college", minutes: 5 });
@@ -106,6 +117,7 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
 });
 /* ======== decisions26 (ancienne page tests/decisions26.html) ======== */
 Lot.section("decisions26", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
+Engine.EX_MAX = 0; /* 30.11 : exemples résolus automatiques coupés dans cette section (règles d'avant ; exemples : parcours.html#section=exemples30) */
 /* Décisions de l'enseignant du 26.11 (tools/archive/decisions_26-11.md) : contrôles des n° 2, 4, 5, 6, 10, 12, 15, 16. */
 const out = [], fail = [], ok = (c, m) => (c ? out : fail).push((c ? "ok " : "ÉCHEC ") + m);
 const fresh = (prof) => { state = Engine.newState(prof); Engine.autoInit(state); state.placed = true; save(); return state; };
@@ -153,10 +165,10 @@ try {
     let qt = 0, med = 0, n = 0;
     for (const lv of [1, 2, 3, 4]) for (let k = 0; k < 25; k++) { const q = Engine.make(state, "quartiles", lv); n++; const t = q.q + " " + (q.parts || []).map((p) => p.label).join(" ");
       if (/quartile|Q_1|Q_3|moustache/i.test(t)) qt++; if (/médiane/i.test(t)) med++; }
-    ok(cq && cq.label === "Étendue, médiane" && !qt && med >= 40, "5. FR " + (g === 8 ? "4e" : "3e") + " : libellé « " + (cq && cq.label) + " », " + qt + " question(s) à quartiles, " + med + " sur " + n + " sur la médiane");
+    ok(cq && cq.label === (g === 8 ? "Médiane" : "Étendue, médiane") /* 04.12 : 4e = médiane seule (4e.DP.02), étendue en 3e */ && !qt && med >= 40, "5. FR " + (g === 8 ? "4e" : "3e") + " : libellé « " + (cq && cq.label) + " », " + qt + " question(s) à quartiles, " + med + " sur " + n + " sur la médiane");
   }
   fresh({ system: "FR", grade: 10, track: "college", minutes: 5 });
-  { let qt = 0, fr = 0; for (const lv of [2, 3]) for (let k = 0; k < 20; k++) { const q = Engine.make(state, "quartiles", lv); if (/quartile|Q_1|Q_3|moustache/i.test(q.q)) qt++; if (q.fr) fr++; }
+  { let qt = 0, fr = 0; for (const lv of [2, 3]) for (let k = 0; k < 20; k++) { const q = Engine.make(state, "quartiles", lv); if (/quartile|Q_1|Q_3|moustache/i.test(q.q)) qt++; if (q.fr && q.fr.some((g) => g < 10)) fr++; } /* 04.12 : formes f.fr = [10] (2nde) permises, pas celles du collège */
     ok(qt >= 30 && !fr, "5. FR 2nde : quartiles gardés (" + qt + "/40), aucune forme réservée au collège"); }
   for (const prof of [{ system: "CH", grade: 13, track: "mp", minutes: 5 }, { system: "CH", grade: 15, track: "college", minutes: 5 }]) {
     fresh(prof); if (!state.notions.quartiles) continue;
@@ -246,7 +258,7 @@ try {
     }
   }
   /* la 3e garde a² − b² ; la Suisse n'est pas touchée */
-  fresh(FR(9)); { let m = 0; for (let k = 1; k <= 30; k++) if (Engine.make(state, "factor", 2, k).ctx === "diffcarres") m++; ok(m > 0, "3e FR : plus de différence de carrés"); }
+  fresh(FR(9)); { let m = 0; for (let k = 1; k <= 30; k++) for (const d of [1, 2]) if (/^diffcarres/.test(Engine.make(state, "factor", d, k).ctx)) m++; ok(m > 0, "3e FR : plus de différence de carrés"); } /* 29.11 : x² − a² au niveau 1 (niveaux = difficulté) */
   fresh({ system: "CH", grade: 11, track: "college" }); { let m = 0; for (let k = 1; k <= 30; k++) if (/diffcarres/.test(Engine.make(state, "factor", 2, k).ctx)) m++; ok(m > 0, "11e : plus de différence de carrés"); }
   log.push("1 : " + n1 + " questions");
 
@@ -266,7 +278,24 @@ try {
 
   /* ---- 3. note 6 et badges ---- */
   ok(compNote({ r: [1, 1, 1], n: 3 }) === 5, "3 réponses de niveau 1 : note " + compNote({ r: [1, 1, 1], n: 3 }));
-  ok(compNote({ r: [1, 1, 1], n: 3, hi: true }) === 6 && compNote({ r: [1, 1, 1, 1, 1], n: 5 }) === 6, "note 6 refusée avec preuves");
+  /* 29.11 (commentaire de l'auteur, page-mes-competences) ; 30.11 : règle « 6 : tout juste deux jours consécutifs » (compSix) ;
+     ancien savoir-faire sans journal : 6 réponses */
+  const E6 = [["2026-11-20", 1, 1, "a"], ["2026-11-21", 2, 1, "b"], ["2026-11-21", 2, 1, "a"]];
+  ok(compNote({ r: [1, 1, 1], n: 3, e: E6 }) === 6 && compNote({ r: [1, 1, 1, 1, 1, 1], n: 6, hi: true }) === 6, "note 6 refusée avec preuves");
+  /* 30.11 (enseignant) : « 6 : si tout juste avec une question difficile, ou deux jours consécutifs » */
+  ok(compNote({ r: [1, 1, 1], n: 3, hi: true }) === 5 && compNote({ r: [1, 1, 1], n: 3, e: E6.map((x) => ["2026-11-21", x[1], x[2], x[3]]) }) === 5,
+    "note 6 sans preuves (un seul jour, ancien journal court)");
+  ok(compNote({ r: [1, 1, 1], n: 3, e: E6.map((x) => [x[0], 1, x[2], "a"]) }) === 6, "6 : tout juste deux jours consécutifs, même forme et niveau 1");
+  ok(compNote({ r: [1, 1, 1], n: 3, e: [["2026-11-20", 1, 1, "a"], ["2026-11-22", 1, 1, "a"], ["2026-11-22", 1, 1, "b"]] }) === 5, "jours non consécutifs : 5");
+  ok(compNote({ r: [1, 0, 1, 1], n: 4, e: [["2026-11-20", 1, 1, "a"], ["2026-11-21", 1, 0, "a"], ["2026-11-21", 1, 1, "b"], ["2026-11-22", 1, 1, "a"]] }) < 6, "erreur un des deux jours : pas 6");
+  ok(compNote({ r: [1, 1, 1, 0.5], n: 4, e: [["2026-11-20", 1, 1, "a"], ["2026-11-21", 1, 1, "a"], ["2026-11-21", 1, 1, "b"], ["2026-11-23", 1, 0.5, "a"]] }) < 6, "erreur après les deux jours : pas 6");
+  ok(compNote({ r: [1, 1, 1], n: 3, e: [["2026-11-21", 1, 1, "a"], ["2026-11-21", 2, 1, "b"], ["2026-11-21", 3, 1, "c"]] }) === 6, "un seul jour, tout juste avec une question difficile (niveau 3) : 6");
+  ok(compNote({ r: [1, 1, 1], n: 3, e: [["2026-11-21", 1, 1, "a"], ["2026-11-21", 2, 1, "b"], ["2026-11-21", 2, 1, "c"]] }) === 5, "un seul jour, tout juste sans question difficile : 5");
+  ok(compNote({ r: [1, 0, 1], n: 3, e: [["2026-11-21", 3, 1, "a"], ["2026-11-21", 2, 0, "b"], ["2026-11-21", 3, 1, "c"]] }) < 6, "une erreur parmi les 3 dernières : pas 6");
+  { fresh({ system: "CH", grade: 14, track: "college" }); for (let k = 0; k < 3; k++) { const q = Engine.make(state, "combi", 3); Engine.recordComp(state, "combi", 3, 1, "f" + k); }
+    ok(compNote(state.comps[compOf("combi", 3)]) === 6, "combi : 3 réussites difficiles (niveau 3) le même jour → 6 (règle du 30.11 : " + compNote(state.comps[compOf("combi", 3)]) + ")");
+    fresh({ system: "CH", grade: 14, track: "college" }); for (let k = 0; k < 3; k++) Engine.recordComp(state, "combi", 2, 1, "f" + k);
+    ok(compNote(state.comps[compOf("combi", 2)]) === 5, "combi : 3 réussites de niveau 2 le même jour → 5, pas 6 (" + compNote(state.comps[compOf("combi", 2)]) + ")"); }
   fresh({ system: "CH", grade: 15, track: "mp" }); state.badges = {};
   for (let k = 0; k < 3; k++) Engine.recordComp(state, "coordmp", 1, 1);
   ok(!state.badges.expert, "badge Expert après 3 questions de niveau 1");
@@ -291,7 +320,7 @@ try {
     state.tomorrow = null; state.today = null; state.tomorrow = { date: day(), f: "defi" };
     ok(Engine.todayFormat(state) !== "defi", "défi annoncé tenu pour un élève en grande difficulté");
     fresh({ system: "CH", grade: 9, track: "college" }); state.placedOn = day(); state.placeMiss = 3;
-    for (const f of ["revision", "app", "auto", "mixte"]) ok(Engine.planSession(state, f).length <= 2, "jour 1 après 3 ratés : " + f + " de " + Engine.planSession(state, f).length);
+    for (const f of ["revision", "app", "auto", "mixte"]) ok(Engine.planSession(state, f).length <= (f === "auto" ? Engine.autoN(state) : Engine.struggling(state) ? 3 : 9), "jour 1 après 3 ratés : séance normale (30.11 soir) " + f + " de " + Engine.planSession(state, f).length);
   }
 
   /* ---- 6. automatismes : pas de mise en équation ---- */
@@ -304,7 +333,7 @@ try {
 
   /* ---- 7. quartiles en France : indice et libellé ---- */
   fresh(FR(8));
-  ok(nLabel("quartiles") === "Étendue, médiane" && nLab("quartiles") === "Étendue, médiane", "4e FR : libellé « " + nLab("quartiles") + " »");
+  ok(nLabel("quartiles") === "Médiane" && nLab("quartiles") === "Médiane", "4e FR : libellé « " + nLab("quartiles") + " »");
   for (let k = 1; k <= 20; k++) { const q = Engine.make(state, "quartiles", 1, k); ok(!/quartile|Q1|Q3|Q_1/i.test(String(q.hint) + " " + (q.hints || []).join(" ")), "4e FR, indice quartiles : " + q.hint); }
   fresh(FR(10)); ok(/quartile/i.test(Engine.make(state, "quartiles", 1, 3).hint || HINTS.quartiles), "2nde : indice des quartiles perdu");
 
@@ -356,7 +385,7 @@ try {
 
   /* ---- 14. fraction irréductible exigée ---- */
   ok(checkAnswer({ kind: "value", value: 15 / 16, frac: true }, "0,9375").status === "form" && checkAnswer({ kind: "value", value: 15 / 16, frac: true }, "15/16").status === "correct", "0,9375 accepté pour une fraction irréductible");
-  fresh(FR(8)); { let m = 0; for (let k = 1; k <= 30; k++) { const q = Engine.make(state, "fracmul", 2, k); if (/fraction irréductible/.test(q.q) && !Number.isInteger(q.spec.value)) { m++; ok(q.spec.frac, "fracmul : spec.frac absent (" + q.code + ")"); } } ok(m > 0, "fracmul : aucune consigne « fraction irréductible »"); }
+  fresh(FR(8)); { let m = 0; for (let k = 1; k <= 30; k++) { const q = Engine.make(state, "fracmul", 2, k); if (/fraction irréductible|simplifiée au maximum/.test(q.q) /* 04.12 : formulation française */ && !Number.isInteger(q.spec.value)) { m++; ok(q.spec.frac, "fracmul : spec.frac absent (" + q.code + ")"); } } ok(m > 0, "fracmul : aucune consigne « fraction irréductible »"); }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 14).join("\n") : "ok revue p5 (14 points) : " + log.join(" | ");
 });
@@ -409,6 +438,17 @@ for (const pr of [{ system: "FR", grade: 6, track: "college" }, { system: "CH", 
   ok(Engine.weeklyProblem(state) === null, "2 : " + pr.system + "-" + pr.grade + " : rien de travaillé, pas de Problème");
 }
 log.push("2 : " + n2 + " états");
+/* 05.12 (revue du 05.12, n° 3 : Noah, juin de 11e, Problème de 9e « 2/5 en nombre décimal ») : notions de l'année validées au
+   positionnement (« vu », sans séance) et reprises travaillées → le Problème est pris dans l'année */
+let n2b = 0;
+for (const pr of [{ system: "CH", grade: 11, track: "college" }, { system: "CH", grade: 10, track: "college" }, { system: "FR", grade: 9, track: "college" }]) {
+  for (const r of [800, 1100, 1400]) {
+    fresh(pr); setAll(state, (id) => yrOf(id) === pr.grade ? { status: "vu", seen: 0, m: 0.6 } : { status: "vu", seen: 3, m: 0.8 }); state.elo.r = r; delete state.weeklyPick;
+    const id = Engine.weeklyProblem(state); n2b++;
+    ok(id && yrOf(id) === pr.grade, "2 bis : " + pr.system + "-" + pr.grade + ", Mathélo " + r + " : Problème " + id + "@" + (id && yrOf(id)) + " au lieu d'une notion de l'année");
+  }
+}
+log.push("2 bis : " + n2b + " profils (année validée au positionnement)");
 
 /* tirages de défis */
 const draws = (pr, id, d, n, f) => { fresh(pr); for (let k = 1; k <= n; k++) { const q = Engine.make(state, id, d); if (q) f(q, k); } };
@@ -450,7 +490,7 @@ for (const [pr, succOk] of [[{ system: "FR", grade: 6, track: "college" }, false
 log.push("6 : " + JSON.stringify(cnt6["FR-6"]));
 
 /* ---- 7. colonBreak : pas de majuscule à une variable ---- */
-for (const [s, bad, good] of [["Le double produit vaut 2k = 8 : k = 4", /K = 4/, /<br>k = 4/], ["On a k² = 36 : k = 6", /K = 6/, /k = 6/], ["x = 3 : la solution est 3", null, /<br>La solution/], ["On pose t = 2 : f(t) = 5", /F\(t\)/, /f\(t\) = 5/]]) {
+for (const [s, bad, good] of [["Le double produit vaut 2k = 8 : k = 4", /K = 4/, /<br>k = 4/], ["On a k² = 36 : k = 6", /K = 6/, /k = 6/], ["x = 3 : la solution est 3", null, /<br>La solution/], ["On pose t = 2 : f(t) = 5", /F\(t\)/, /f\(t\) = 5/], /* 07.12 nuit (testeur leçons FR, n° 4) */ ["f''(x) = 6x : f''(0) = 0, et f'' change de signe", /F''/, /f''\(0\)/], ["(x²)' = 2x : x² est une primitive de 2x", /X²/, /x² est/], ["Pour le centre : x + 3 = x − (−3)", /X \+/, /x \+ 3/], ["Deux solutions : i et −i sont solutions", /I et/, /i et −i/]]) {
   const o = colonBreak(s); ok((!bad || !bad.test(o)) && good.test(o), "7 : colonBreak « " + s + " » → « " + o + " »"); }
 
 /* ---- 8. fracrat evidence : c) pas déjà répondue par b) ---- */
@@ -470,9 +510,9 @@ draws({ system: "CH", grade: 15, track: "mp" }, "logprop", 2, 120, (q) => { if (
 draws({ system: "FR", grade: 6, track: "college" }, "decread", 1, 120, (q) => { const m = /chiffre des (dizaines|unités) \?/.exec(q.q); if (m) ok(/À gauche de la virgule/.test(q.sol) && !/À droite/.test(q.sol), "11 : decread " + q.code + " : « " + strip(q.sol).slice(0, 60) + " »"); });
 
 /* ---- 12. « Me tester » : formes de angtri ---- */
-fresh({ system: "CH", grade: 10, track: "college" });
-{ const r = Referentiel.find(state.profile, "31-FG1"), F = Referentiel.forms(r, "angtri"); ok(F && !F.includes("polygone") && !F.includes("nb-cotes") && F.includes("trapeze"), "12 : 31-FG1, formes de angtri " + F);
-  const ps = Referentiel.plan(state.profile, r); ok(ps.some(([id]) => id === "angtri"), "12 : 31-FG1 sans angtri"); }
+fresh({ system: "CH", grade: 9, track: "college" }); /* 30.11 : référentiel cycle, 9ES3.06 (somme des angles) remplace 31-FG1 */
+{ const r = Referentiel.find(state.profile, "9ES3.06"), F = Referentiel.forms(r, "angtri"); ok(F && !F.includes("polygone") && !F.includes("nb-cotes") && F.includes("trapeze"), "12 : 9ES3.06, formes de angtri " + F);
+  const ps = Referentiel.plan(state.profile, r); ok(ps.some(([id]) => id === "angtri"), "12 : 9ES3.06 sans angtri"); }
 
 /* ---- 13. angles : coefficient 1 omis ---- */
 draws({ system: "CH", grade: 11, track: "college" }, "angles", 3, 150, (q) => ok(!/\(1x/.test(q.q + " " + (q.fig || "") + " " + q.sol), "13 : « (1x » dans " + q.code));
@@ -492,12 +532,101 @@ state.last1 = [1, 1, 1, 1, 1, 1, 1, 1];
 ok(Engine.autoN(state) === FORMATS.auto.slots.length, "15 : élève à l'aise : série de " + Engine.autoN(state));
 fresh({ system: "FR", grade: 6, track: "college" }); setAll(state, () => ({ status: "vu", seen: 2, m: 0.8 })); state.placedOn = day();
 { let d = 0; for (let k = 0; k < 40; k++) if (Engine.chooseFormat(state) === "defi") d++; ok(d === 0, "15 : défi du jour le jour du positionnement (" + d + "/40)");
-  state.today = { date: day(), f: "defi" }; ok(Engine.todayFormat(state) !== "defi", "15 : défi déjà tiré le jour du positionnement"); }
+  state.today = { date: day(), f: "defi" }; ok(Engine.todayFormat(state) !== "defi", "15 : défi déjà tiré le jour du positionnement");
+  /* 01.12 (enseignant) : le Défi est proposé dans « Changer » dès le jour du positionnement, au choix, et reste choisi */
+  let vu = false; for (let k = 0; k < Object.keys(FORMATS).length; k++) if (Engine.otherFormat(state) === "defi") { vu = true; break; }
+  ok(vu, "01.12 : « Changer » propose le Défi le jour du positionnement"); ok(Engine.todayFormat(state) === "defi", "01.12 : Défi choisi par « Changer » gardé le jour du positionnement"); }
+/* 01.12 (décision de l'enseignant, revue du 01.12 n° 5) : jamais de Défi du jour sur une notion dont la leçon reste à voir */
+fresh({ system: "CH", grade: 10, track: "college" }); { let k0 = 0; setAll(state, () => (k0++ % 2 ? { status: "vu", seen: 2, m: 0.6 } : {})); }
+{ let neuf = 0, n = 0; for (let k = 0; k < 30; k++) { state.today = { date: day(), f: "defi", choisi: true }; const p = Engine.planSession(state, "defi");
+    if (p.length && !String(p[0]).startsWith("PROB:")) { n++; if (Engine.lessonDue(state, String(p[0]).split("|")[0])) neuf++; } }
+  ok(n > 0 && neuf === 0, "01.12 : Défi sur une notion nouvelle (" + neuf + "/" + n + ")"); log.push("défi sur notion vue " + (n - neuf) + "/" + n); }
 
+/* 03.12 (auteur, page-mes-competences) : une ligne du référentiel qui précise ses formes ne compte que les réponses à ces formes */
+{ const r = Referentiel.find({ system: "CH", grade: 12, track: "college" }, "1.AL.02b");
+  if (r && r.forms && r.forms.idrem) { const cid = compOf("idrem", 2), d0 = day(), mk = (c) => [d0, 2, 1, formKey({ ctx: c })];
+    const st1 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk("autre"), mk("autre"), mk("autre")] } } };
+    ok(Referentiel.note(st1, r) === null, "03.12 : 3 réponses à une autre forme notent la ligne 1.AL.02b");
+    const st2 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk(r.forms.idrem[0]), mk(r.forms.idrem[0]), mk(r.forms.idrem[0])] } } };
+    ok(Referentiel.note(st2, r) !== null, "03.12 : 3 réponses à la forme de la ligne ne la notent pas"); log.push("notes par forme ok"); }
+  else ok(false, "03.12 : ligne 1.AL.02b sans formes"); }
+/* 03.12 (auteur : « 5 notes en analyse combinatoire après 3 questions ») : en 3e, 3 réponses à des combinaisons notent 3.PS.01d, pas 3.PS.01a–c ;
+   et toutes les lignes de 3e qui partagent une notion précisent leurs formes */
+{ const P3 = { system: "CH", grade: 14, track: "college", niv: "R" }, f = (c) => Referentiel.find(P3, c), cid = compOf("combi", 1), d0 = day(), mk = (c) => [d0, 1, 1, formKey({ ctx: c })];
+  const st3 = { comps: { [cid]: { r: [1, 1, 1], n: 3, e: [mk("groupe-jass"), mk("groupe-loto"), mk("groupe-livres")] } } };
+  const notes = ["3.PS.01a", "3.PS.01b", "3.PS.01c", "3.PS.01d", "3.PS.01e"].map((c) => (f(c) ? Referentiel.note(st3, f(c)) : "absente"));
+  ok(notes[3] !== null && notes[0] === null && notes[1] === null && notes[2] === null && notes[4] === null, "03.12 : 3 combinaisons notent " + notes.join(" / ") + " (attendu : 3.PS.01d seule)");
+  const L = Referentiel.list(P3).filter(Referentiel.hasQuestions), by = {}; for (const r of L) for (const c of Referentiel.cids(r)) (by[c] = by[c] || []).push(r);
+  const sans = Object.keys(by).filter((c) => by[c].length > 1 && by[c].some((r) => !r.forms || !r.forms[c.split(":")[0]]));
+  ok(!sans.length, "03.12 : savoir-faire de 3e partagés sans formes : " + sans.join(", ")); log.push("3e : notes par forme ok"); }
+/* 05.12 (revue du 05.12, n° 7 : « 6x et le nombre −1 ⏎ 6x − 1. », « : » disparu) : après un simple terme, « : » gardé en fin de
+   ligne puis retour ; après une égalité (phrase terminée), retour seul (règle du 16.11) */
+{ const a = colonBreak("Les \\(x\\) : \\(2x + 4x = 6x\\) et le nombre \\(-1\\) : \\(6x - 1\\).");
+  ok(/\(-1\\\)\u00a0:<br>\\\(6x - 1/.test(a), "05.12 : « le nombre −1 : 6x − 1 » → " + a);
+  const b = colonBreak("On vérifie avec \\(x = 3\\) : \\(9 = 9\\).");
+  ok(/x = 3\\\)<br>\\\(9 = 9/.test(b), "05.12 : après une égalité, retour seul → " + b); log.push("colonBreak n° 7 ok"); }
+/* 05.12 (revue du 05.12, n° 5 : tâche unique du jour J−3 « Test complet · 7 questions ») : lancée comme tâche du jour, 5 questions
+   au plus, puis « Étape du jour faite ✓ » (étape cochée) ; la suite se reprend quand on veut, depuis Jour J (sans limite) */
+{ fresh({ system: "CH", grade: 11, track: "college" }); const ids = Engine.catalog(state.profile).filter((c) => c.current && state.notions[c.id]).map((c) => c.id).slice(0, 6);
+  state.prep = { ids, date: addDays(day(), 3), start: addDays(day(), -4), log: {} }; state.fullTest = null; const n = ftState(true).rows.length;
+  ok(prepKind() === "complet", "05.12 : J−3 → test complet attendu (" + prepKind() + ")");
+  ok(/5 questions au plus/.test(prepTask("complet").text), "05.12 : carte J−3 sans « 5 questions au plus »");
+  startPrepTask("complet"); const t0 = document.getElementById("app").textContent;
+  ok(n > 5 && t0.includes("Aujourd'hui : 5 questions") && !t0.includes(n + " questions,"), "05.12 : J−3 annonce " + n + " questions (" + t0.slice(0, 160) + ")");
+  document.getElementById("ftgo").click(); ftState().i = 5; ftNext();
+  const t1 = document.getElementById("app").textContent;
+  ok(/Étape du jour faite/.test(t1) && state.prep.log[day()] === "complet", "05.12 : arrêt après 5 questions et étape cochée (" + t1.slice(0, 120) + ")");
+  ok(!/Étape du jour faite/.test((screenFull(), document.getElementById("ftgo").click(), document.getElementById("app").textContent)), "05.12 : reprise depuis Jour J sans arrêt");
+  state.prep = null; state.fullTest = null; log.push("J−3 : 5 questions sur " + n); }
 const out = [(fails.length ? "ÉCHEC " : "ok ") + "p6_26_11 : " + fails.length + " échec(s) · " + log.join(" · ")].concat(fails.slice(0, 40));
 document.getElementById("out").textContent = out.join("\n");
 
 } catch (e) { document.getElementById("out").textContent = "EXC " + e.message + "\n" + e.stack; }
+});
+/* ======== retours (04.12, /contenu, audit « élève qui se trompe beaucoup », tools/archive/contenu_robustesse_04-12.md ;
+   05.12 : déplacée de questions.html, qui ne charge pas toutes les sources — riche_9, riche_10, riche_2c, fr_*… —, et étendue
+   à 9e, 10e, 2e Collège, 4e et 3e françaises ; archive/contenu_robustesse2_05-12.md) ======== */
+Lot.section("retours", { html: `<pre id="out">en cours</pre>` }, function () {
+/* Ce que voit un élève qui se trompe (11e et 1re Collège, notions de la classe, niveaux 1 à 4) :
+   1. message de piège sans la réponse : la réponse attendue n'y est pas donnée (« = −7 », « x = 4 », ou toutes les
+      solutions qui manquent à l'élève ; la solution 0 perdue en divisant par x est l'erreur elle-même : admise) ;
+   2. indice de la forme posée : aucune phrase de l'indice ne cite une forme absente de la question (table HINT_MARKERS
+      de src/engine.js, la même que hintFit) ;
+   3. pas à pas et défis sans étape vide. */
+const fails = [], ok = (c, m) => { if (!c && fails.length < (/tous/.test(location.hash) ? 5000 : 40)) fails.push(m); };
+const norm = (t) => String(t == null ? "" : t).replace(/<[^>]*>/g, " ").replace(/\\text\{['’]\}/g, "").replace(/\{,\}/g, ",").replace(/\\[,;!]/g, "").replace(/['’ ]/g, "").replace(/ /g, " ").replace(/\\iff|⟺|\\Leftrightarrow/g, "=");
+const nums = (t) => new Set((norm(t).match(/-?\d+(?:,\d+)?/g) || []));
+const nf = (v) => Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(+v.toFixed(6)).replace(".", ",");
+const esc = (x) => x.replace(/[-\\^$*+?.()|[\]{}]/g, "\\$&");
+let n = 0, nt = 0, nh = 0, ng = 0;
+const want = (/classes=([\w,]+)/.exec(location.hash) || [, "9,10,11,12,13,f8,f9"])[1].split(",");
+try {
+  /* 05.12 (/contenu, robustesse 2) : aussi 9e, 10e, 2e Collège, 4e et 3e françaises (#classes=… pour une partie) */
+  const PROF = { 9: { system: "CH", grade: 9 }, 10: { system: "CH", grade: 10 }, 11: { system: "CH", grade: 11, track: "college" }, 12: { system: "CH", grade: 12, track: "college" }, 13: { system: "CH", grade: 13, track: "college" }, f8: { system: "FR", grade: 8, track: "college" }, f9: { system: "FR", grade: 9, track: "college" } };
+  for (const g of want) {
+    const st = Engine.newState(Object.assign({ minutes: 5 }, PROF[g]));
+    for (const c of Engine.catalog(st.profile).filter((x) => x.current)) {
+      const id = c.id; if (!GEN[id]) continue;
+      for (const d of [1, 2, 3, 4]) { if (d === 4 && !hasProb(id)) continue;
+        for (let s = 1; s <= 6; s++) {
+          let q; try { q = Engine.build(id, d, s, st.profile); if (!q || Engine.horsCO(st, id, q)) continue; q = Engine.finalize(st, id, q); } catch (e) { fails.push("EXC " + g + " " + id + "-" + d + "-" + s + " " + e.message); continue; }
+          n++; const tag = g + " " + q.code + " [" + q.ctx + "] ", sp = q.spec || {}, qn = nums(q.q);
+          /* 1. pièges */
+          for (const t of q.traps || []) { nt++; const m = norm(t.m);
+            if (sp.kind === "value" && isFinite(sp.value)) { const a = nf(sp.value);
+              ok(["0", "1", "-1"].includes(a) || qn.has(a) || !new RegExp("(=|donne|vaut|est)\\s*\\(?\\s*" + esc(a) + "(?![\\d,])").test(m), tag + "piège qui donne la réponse " + a + " : " + t.m); }
+            if (sp.kind === "set" && (sp.values || []).length) { const have = new Set((t.s || []).map(nf)), need = sp.values.map(nf).filter((x) => !have.has(x) && x !== "0"), mn = nums(m);
+              ok(!need.length || !need.every((x) => mn.has(x)) || need.every((x) => qn.has(x)), tag + "piège qui donne les solutions manquantes " + need.join(" ; ") + " : " + t.m); } }
+          /* 2. indice */
+          const ctx = [q.q, q.sol, ...(q.guide || []).map((x) => x.ask), ...(q.parts || []).map((p) => p.label)].join(" ");
+          for (const h of (d === 4 ? [] : [q.hint]).filter(Boolean)) { nh++; /* défis (niveau 4) : indices écrits pour le défi */ /* 05.12 : l'indice du 1er essai seulement ; les indices des défis (q.hints, « a) … ») sont écrits pour leur partie */
+            for (const ph of String(h).split(/(?<=[.?!])\s+/)) for (const [mk, need] of HINT_MARKERS) ok(!mk.test(ph) || need.test(ctx), tag + "indice qui cite une forme absente (" + mk.source + ") : " + ph); }
+          /* 3. étapes */
+          for (const [k, x] of (q.guide || []).entries()) { ng++; ok(String(x.ask || "").replace(/[\s?:=. ]/g, "") !== "", tag + "étape " + (k + 1) + " vide"); }
+          for (const [k, p] of (q.parts || []).entries()) { ng++; ok(String(p.label || "").replace(/[\s?:=. ]/g, "") !== "", tag + "partie " + (k + 1) + " sans consigne"); }
+        } } } }
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC retours (" + fails.length + ")\n" + fails.join("\n") : "ok retours : " + n + " questions (" + want.join(", ") + "), " + nt + " pièges sans la réponse, " + nh + " indices de la forme posée, " + ng + " étapes non vides";
 });
 Lot.lance();
 </script>

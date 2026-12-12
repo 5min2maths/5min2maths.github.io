@@ -2,14 +2,14 @@
 // l'échelle automatique. Étiquettes de côtés placées vers l'extérieur de la figure ; « ? » en couleur d'accent.
 // Une figure illustre ou aide à démarrer : elle ne donne jamais la réponse (contrôle dans tests/test.html).
 function GEO() {
-  const pts = [], back = [], ops = [];
+  const pts = [], back = [], ops = [], SG = [], LB = [], ARC = []; // SG, LB, ARC (30.11) : segments tracés, pour placer les étiquettes d'angle hors des traits
   const P = (p) => (Array.isArray(p) ? p : g.p[p]);
   const g = {
     p: {},
     pt(name, x, y, show = true) { g.p[name] = [x, y]; pts.push([x, y]); if (show) ops.push((T) => T.name(name, [x, y])); return g; },
     add(...ps) { ps.forEach((p) => pts.push(P(p))); return g; },
-    poly(names, cls = "f-shape") { const ps = names.map(P); ps.forEach((p) => pts.push(p)); back.push((T) => '<polygon points="' + ps.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="' + cls + '"/>'); return g; },
-    seg(a, b, o = {}) { const A = P(a), B = P(b); ops.push((T) => '<line x1="' + T.X(A) + '" y1="' + T.Y(A) + '" x2="' + T.X(B) + '" y2="' + T.Y(B) + '" class="' + (o.cls || "f-line") + '"' + (o.dash ? ' stroke-dasharray="5 4"' : "") + (o.w ? ' stroke-width="' + o.w + '"' : "") + "/>"); return g; },
+    poly(names, cls = "f-shape") { const ps = names.map(P); ps.forEach((p, i) => SG.push([p, ps[(i + 1) % ps.length]])); ps.forEach((p) => pts.push(p)); back.push((T) => '<polygon points="' + ps.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="' + cls + '"/>'); return g; },
+    seg(a, b, o = {}) { const A = P(a), B = P(b); SG.push([A, B]); ops.push((T) => '<line x1="' + T.X(A) + '" y1="' + T.Y(A) + '" x2="' + T.X(B) + '" y2="' + T.Y(B) + '" class="' + (o.cls || "f-line") + '"' + (o.dash ? ' stroke-dasharray="5 4"' : "") + (o.w ? ' stroke-width="' + o.w + '"' : "") + "/>"); return g; },
     side(a, b, label, o = {}) { if (o.draw) g.seg(a, b, o); const A = P(a), B = P(b); ops.push((T) => T.lab([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], label, A, B, o.inside)); return g; },
     right(v, a, b) { const V = P(v), A = P(a), B = P(b); ops.push((T) => { const u = T.dir(V, A, 10), w = T.dir(V, B, 10), x = T.X(V), y = T.Y(V); return '<path d="M' + (x + u[0]) + "," + (y + u[1]) + " L" + (x + u[0] + w[0]) + "," + (y + u[1] + w[1]) + " L" + (x + w[0]) + "," + (y + w[1]) + '" class="f-line" fill="none"/>'; }); return g; },
     angle(v, a, b, label, o = {}) {
@@ -21,7 +21,15 @@ function GEO() {
         /* 28.11 (audit des figures : « (4x + 16)° » coupé par la sécante) : étiquette longue (expression) alignée à partir
            de la bissectrice, du côté où elle s'éloigne des demi-droites, au lieu d'être centrée dessus. */
         const bx = bis[0] / bl, an = String(label || "").length > 4 ? (bx > 0.3 ? "start" : bx < -0.3 ? "end" : "middle") : "middle", o2 = an === "middle" ? off : r + 6;
-        const lx = x + bx * o2, ly = y + (bis[1] / bl) * o2 + 4;
+        let lx = x + bx * o2, ly = y + (bis[1] / bl) * o2 + 4;
+        /* 30.11 (audit des figures, tests/figcheck.js : « ? » d'un angle aigu de 20° posé sur le côté opposé) : si l'étiquette
+           touche un segment de la figure, autres distances sur la bissectrice, puis légèrement de part et d'autre. */
+        if (label && an === "middle") {
+          const wl = String(label).length * 7 + 2, hit = (cx, cy) => { const b = [cx - wl / 2, cy - 11, cx + wl / 2, cy]; return ARC.some(([ax, ay, ar]) => { const nr = Math.hypot(Math.max(b[0] - ax, 0, ax - b[2]), Math.max(b[1] - ay, 0, ay - b[3])), fr = Math.max(Math.hypot(b[0] - ax, b[1] - ay), Math.hypot(b[2] - ax, b[1] - ay), Math.hypot(b[0] - ax, b[3] - ay), Math.hypot(b[2] - ax, b[3] - ay)); return nr <= ar + 1 && fr >= ar - 1; }) || LB.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]) || SG.some(([A0, B0]) => { const a0 = [T.X(A0), T.Y(A0)], b0 = [T.X(B0), T.Y(B0)]; for (let i = 0; i <= 30; i++) { const px = a0[0] + ((b0[0] - a0[0]) * i) / 30, py = a0[1] + ((b0[1] - a0[1]) * i) / 30; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]) return true; } return false; }); };
+          if (hit(lx, ly)) { const ba = Math.atan2(bis[1], bis[0]); let done = false;
+            for (const d of [r + 12, r + 20, r + 28, r + 36, off + 10]) for (const da of [0, 0.25, -0.25, 0.5, -0.5].filter((x) => Math.abs(x) <= 0.4 * ang) /* 30.11 (robot, angles-1-fov : « 32° » passé sous d₁) : jamais hors de l'angle */) { if (done) break; const cx = x + d * Math.cos(ba + da), cy = y + d * Math.sin(ba + da) + 4; if (!hit(cx, cy)) { lx = cx; ly = cy; done = true; } } }
+          LB.push([lx - wl / 2, ly - 11, lx + wl / 2, ly]); ARC.push([x, y, r]);
+        }
         return '<path d="M' + (x + u[0]) + "," + (y + u[1]) + " A" + r + "," + r + " 0 0 " + (cross > 0 ? 1 : 0) + " " + (x + w[0]) + "," + (y + w[1]) + '" class="' + (/\?/.test(label) ? "f-accent" : "f-line") + '" fill="none"/>' + (label ? T.txt(lx, ly, label, an) : "");
       });
       return g;
@@ -31,7 +39,8 @@ function GEO() {
     text(p, s, dx = 0, dy = 0) { const A = P(p); ops.push((T) => T.txt(T.X(A) + dx, T.Y(A) + dy, s)); return g; },
     // Élément dessiné avec l'échelle connue (T : X, Y, s, txt) — placements qui dépendent de la taille à l'écran.
     raw(fn) { ops.push(fn); return g; },
-    svg(label = "figure", W = 300, Hmax = 190) {
+    under(fn) { back.push(fn); return g; }, // 30.11 : comme raw, mais sous les surfaces (dessiné avec les polygones et cercles)
+    svg(label = "figure", W = 300, Hmax = 190, cls = "") {
       const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), m = 24, mx = 44;
       const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
       const s = Math.min((W - 2 * mx) / Math.max(x1 - x0, 1e-6), (Hmax - 2 * m) / Math.max(y1 - y0, 1e-6));
@@ -51,7 +60,9 @@ function GEO() {
           if ((mid[0] - cx) * nx + (mid[1] - cy) * ny < 0 !== !!inside) { nx = -nx; ny = -ny; }
           // côté presque vertical : texte aligné à gauche ou à droite du côté, pour ne pas le chevaucher
           if (Math.abs(nx) > 0.75) return T.txt(T.X(mid) + nx * 8, T.Y(mid) - ny * 8 + 4, str, nx > 0 ? "start" : "end");
-          return T.txt(T.X(mid) + nx * 14, T.Y(mid) - ny * 14 + 4, str);
+          // 30.11 (lot figures 2 : « a = 6 cm » à cheval sur la cathète penchée) : étiquette longue écartée selon sa largeur.
+          const dd = Math.max(14, Math.abs(nx) * String(str).length * 3.6 + Math.abs(ny) * 6 + 5);
+          return T.txt(T.X(mid) + nx * dd, T.Y(mid) - ny * dd + 4, str);
         },
       };
       const body = back.concat(ops).map((f) => f(T)).join("");
@@ -62,7 +73,7 @@ function GEO() {
         vx0 = Math.min(vx0, a0 - 3); vx1 = Math.max(vx1, a0 + w + 3); vy0 = Math.min(vy0, y - fs - 2); vy1 = Math.max(vy1, y + 4);
       }
       const vb = [vx0, vy0, vx1 - vx0, vy1 - vy0].map((v) => +v.toFixed(1)).join(" ");
-      return '<svg class="fig" viewBox="' + vb + '" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + body + "</svg>";
+      return '<svg class="fig' + (cls ? " " + cls : "") + '" viewBox="' + vb + '" role="img" aria-label="' + label + '" xmlns="http://www.w3.org/2000/svg">' + body + "</svg>";
     },
   };
   return g;
@@ -74,17 +85,30 @@ const GF = {
   // names : true (A, B, C), false (sans noms) ou [angle droit, sommet du haut, sommet de droite] (21.11 : DEF, RST…).
   rightTri(a, b, { la = "", lb = "", lc = "", angA = "", names = true } = {}) {
     const [C, B, A] = Array.isArray(names) ? names : ["C", "B", "A"], show = names !== false;
+    /* 30.11 (lot figures 2 : cathètes 60 et 12, 9 et 1 → aiguille, « C » sur la cote du petit côté) : schéma aux
+       proportions bornées (petite cathète ≥ 0,4 × la grande), « (pas à l'échelle) » si ramené. Pas de ramenage si un angle
+       est donné (la figure doit le montrer tel quel). */
+    const fix = !angA && Math.min(a, b) < Math.max(a, b) * 0.4;
+    if (fix) { if (a < b) a = b * 0.4; else b = a * 0.4; }
     const g = GEO().pt(C, 0, 0, show).pt(B, 0, a, show).pt(A, b, 0, show).poly([A, B, C]).right(C, A, B);
     g.side(B, C, la).side(A, C, lb).side(A, B, lc);
     if (angA) g.angle(A, B, C, angA, { r: 24 });
+    if (fix) g.raw((T) => '<text x="' + (T.X([b, a]) - 6).toFixed(1) + '" y="' + (T.Y([b, a]) + 8).toFixed(1) + '" class="f-txt" text-anchor="start" font-size="10">(pas à l\'échelle)</text>');
     return g.svg("triangle rectangle");
   },
   // Hauteur issue de l'angle droit : p = projection de [BC] (côté de B), q = projection de [AC] (côté de A).
   altitude(p, q, { lp = "p", lq = "q", lh = "h", la = "", lb = "", lc = "" } = {}) {
-    const h = Math.sqrt(p * q), g = GEO().pt("B", 0, 0).pt("A", p + q, 0).pt("C", p, h).pt("H", p, 0, false).poly(["A", "B", "C"]).text("H", "H", 9, -7); // 24.11 : H au-dessus de l'hypoténuse (le robot : « H » chevauchait l'étiquette de [BH])
-    g.seg("C", "H", { cls: "f-accent", dash: true }).right("H", "A", "C").right("C", "A", "B");
-    g.side("B", "H", lp).side("H", "A", lq).side("C", "H", lh, { inside: true }) /* 24.11 : h à droite de la hauteur (le robot : « h = ? » chevauchait la cathète [BC]) */.side("B", "C", la).side("A", "C", lb);
-    if (lc) g.add([p / 2 + q / 2, -h * 0.3]).text([(p + q) / 2, 0], lc, 0, 30);
+    /* 30.11 (lot figures 2, audit tests/figcheck.js : « H » posé sur l'équerre du pied, « c = ? » loin de l'hypoténuse,
+       [BH] de 8 px pour p = 1, q = 24) : schéma aux proportions bornées (pied entre 22 % et 78 % de l'hypoténuse) ;
+       « H » au-dessus de l'hypoténuse du côté le plus long, l'équerre du pied de l'autre côté ; h du même côté que « H »,
+       plus haut ; c sur une ligne de cote sous [BH] et [HA]. */
+    const r = Math.min(0.78, Math.max(0.22, p / (p + q))), P0 = r * (p + q), Q0 = (p + q) - P0, h = Math.sqrt(P0 * Q0), sd = Q0 >= P0 ? 1 : -1;
+    const g = GEO().pt("B", 0, 0).pt("A", p + q, 0).pt("C", P0, h).pt("H", P0, 0, false).poly(["A", "B", "C"]).text("H", "H", sd * 9, -6);
+    g.seg("C", "H", { cls: "f-accent", dash: true }).right("H", sd > 0 ? "B" : "A", "C").right("C", "A", "B");
+    g.side("B", "H", lp).side("H", "A", lq).side("B", "C", la).side("A", "C", lb);
+    if (lh) g.raw((T) => { const hp = h * T.s, yp = Math.min(0.7 * hp, Math.max(30, 0.36 * hp)); return T.txt(T.X([P0, 0]) + sd * 7, T.Y([0, 0]) - yp + 4, lh, sd > 0 ? "start" : "end"); });
+    if (lc) g.raw((T) => { const y = T.Y([0, 0]) + 27, x0 = T.X([0, 0]), x1 = T.X([p + q, 0]);
+      return '<path d="M' + x0 + "," + (y - 4) + " v8 M" + x0 + "," + y + " H" + x1 + " M" + x1 + "," + (y - 4) + ' v8" class="f-line" stroke-width="1" fill="none"/>' + T.txt((x0 + x1) / 2, y + 15, lc); });
     return g.svg("hauteur sur l'hypoténuse");
   },
   // Triangle isocèle de base b et de côtés s, hauteur en pointillé.
@@ -113,11 +137,15 @@ const GF = {
     if (lb) g.angle("B", "C", "A", lb, { r: 22 });
     return g.svg("parallélogramme");
   },
-  losange(D, d, { lD = "", ld = "" } = {}) {
+  losange(D0, d0, { lD = "", ld = "" } = {}) {
+    /* 30.11 (lot figures 2 : diagonales 16 et 3, losange plat où « 16 cm » et « 3 cm » touchaient les côtés) : schéma aux
+       proportions bornées (petite diagonale ≥ 0,4 × la grande), « (pas à l'échelle) » si on a dû le ramener. */
+    const big = Math.max(D0, d0), sm = Math.min(D0, d0), fix = sm < 0.4 * big, sm1 = fix ? 0.4 * big : sm, D = D0 >= d0 ? big : sm1, d = D0 >= d0 ? sm1 : big;
     const g = GEO().pt("A", 0, 0, false).pt("B", D / 2, -d / 2, false).pt("C", D, 0, false).pt("E", D / 2, d / 2, false).poly(["A", "B", "C", "E"]);
     g.seg("A", "C", { dash: true }).seg("B", "E", { dash: true }).right([D / 2, 0], "C", "E");
     // 28.11 (audit des figures : étiquettes sur les diagonales) : lD au-dessus de la grande diagonale, ld à droite de la petite.
     g.text([D * 0.3, 0], lD, 0, -5).raw((T) => T.txt(T.X([D / 2, d * 0.2]) + 6, T.Y([D / 2, d * 0.2]) + 4, ld, "start"));
+    if (fix) g.raw((T) => '<text x="' + T.X([D, -d / 2]).toFixed(1) + '" y="' + (T.Y([D, -d / 2]) + 4).toFixed(1) + '" class="f-txt" text-anchor="end" font-size="10">(pas à l\'échelle)</text>');
     return g.svg("losange");
   },
   rect(w, h, { lw = "", lh = "", diag = "" } = {}) {
@@ -131,8 +159,15 @@ const GF = {
     const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b - e, false).pt("D", a - c, b - e, false).pt("E", a - c, b, false).pt("F", 0, b, false).poly(["A", "B", "C", "D", "E", "F"]);
     // 24.11 (galerie : « 2 cm » sous la marche chevauchait le bord droit) : cote de la marche [DC] au-dessus, dans
     // l'entaille, à droite de [ED] ; cote de [ED] à gauche, dans la figure — les deux ne se touchent jamais.
-    g.side("A", "B", la).side("F", "A", lb).side("E", "D", le, { inside: true });
-    if (lc) g.raw((T) => { const x = T.X([a - c, 0]), wt = String(lc).length * 7.5; return T.txt(Math.max((x + T.X([a, 0])) / 2, x + 5 + wt / 2), T.Y([0, b - e]) - 7, lc); });
+    // 30.11 (lot figures 2 : « 2 cm » de [ED] passé dans l'entaille, sur « 5 cm ») : cote de [ED] explicitement à gauche de [ED].
+    g.side("A", "B", la).side("F", "A", lb);
+    /* 29.11 soir (auteur, perim niveau 3 : « confusion possible : à quoi correspond le 2 cm ? », les deux cotes se
+       touchaient au fond de l'entaille) : le coin enlevé est montré en pointillé (côtés du rectangle de départ) et chaque
+       cote est posée sur SON côté pointillé, dehors : largeur c au-dessus, profondeur e à droite. */
+    g.seg([a - c, b], [a, b], { dash: true }).seg([a, b], [a, b - e], { dash: true });
+    if (lc || le) g.add([a + Math.max(1.2, a * 0.14), b]);
+    if (lc) g.raw((T) => T.txt((T.X([a - c, 0]) + T.X([a, 0])) / 2, T.Y([0, b]) - 7, lc));
+    if (le) g.raw((T) => T.txt(T.X([a, 0]) + 7, (T.Y([0, b]) + T.Y([0, b - e])) / 2 + 5, le, "start"));
     return g.svg("rectangle découpé");
   },
   // Rectangle a × b, avec à droite un rectangle c × e posé sur la même base.
@@ -145,12 +180,19 @@ const GF = {
     const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("S", a / 2, b + h, false).pt("D", 0, b, false).poly(["A", "B", "C", "S", "D"]);
     g.seg("D", "C", { dash: true }).seg("S", [a / 2, b], { cls: "f-accent", dash: true }).side("A", "B", labs.a || "").side("B", "C", labs.b || "");
     // 28.11 (audit des figures : la cote du toit coupait le pan gauche) : à droite de la hauteur, dans le bas du toit.
-    if (labs.h) g.raw((T) => T.txt(T.X([a / 2, b + h * 0.3]) + 6, T.Y([a / 2, b + h * 0.3]) + 4, labs.h, "start"));
+    /* 30.11 (audit : toit étroit, « 6 m » coupé par le pan droit) : dans le toit s'il y a la place, sinon en cote à droite. */
+    if (labs.h) g.add([a * 1.45, b]).raw((T) => { const half = (T.X([a, 0]) - T.X([0, 0])) * 0.35, lw = String(labs.h).length * 7.6 + 8;
+      if (half >= lw) return T.txt(T.X([a / 2, b + h * 0.3]) + 6, T.Y([a / 2, b + h * 0.3]) + 4, labs.h, "start");
+      const x = T.X([a, 0]) + 12, y0 = T.Y([a, b]), y1 = T.Y([a, b + h]);
+      return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h, "start"); });
     return g.svg("façade");
   },
   frame(a, b, w, labs = {}) {
     const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("D", 0, b, false).poly(["A", "B", "C", "D"]).poly([[w, w], [a - w, w], [a - w, b - w], [w, b - w]], "f-soft");
-    g.side("A", "B", labs.a || "").side("B", "C", labs.b || "").text([w / 2, b / 2], labs.w || "", 14, 0);
+    // 30.11 (lot figures 2 : « 1 cm » à cheval sur le bord intérieur) : cote de la largeur en travers de la bande gauche,
+    // étiquette juste à droite du bord intérieur.
+    g.side("A", "B", labs.a || "").side("B", "C", labs.b || "");
+    if (labs.w) g.seg([0, b / 2], [w, b / 2], { w: 1.2 }).raw((T) => T.txt(T.X([w, 0]) + 5, T.Y([0, b / 2]) + 5, labs.w, "start"));
     return g.svg("cadre");
   },
   // Triangle quelconque : côtés a et b issus de C formant l'angle gamma.
@@ -178,22 +220,33 @@ const GF = {
   },
   // Cercle de diamètre [AB] et point C du cercle (angle en degrés depuis A), angles et côtés optionnels.
   // 28.11 (audit des figures) : lACO / lBCO = angles en C de part et d'autre du rayon [OC] (sans équerre en C).
-  diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "" } = {}) {
+  /* 04.12 (commentaire de l'enseignant sur cercthales-1-o64 : « il ne faut pas marquer l'angle droit dans ce genre de cas ! C'est
+     une propriété à connaître ») : plus d'équerre en C dans les questions ; seulement dans la leçon (right: true). */
+  diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "", right = false } = {}) {
     const t = (cAng * Math.PI) / 180, g = GEO().pt("A", -1, 0).pt("B", 1, 0).pt("C", Math.cos(t), Math.sin(t)).circle([0, 0], 1, "f-soft").poly(["A", "B", "C"]);
-    if (!lACO && !lBCO) g.right("C", "A", "B");
+    if (right && !lACO && !lBCO) g.right("C", "A", "B");
     g.side("A", "C", lAC).side("B", "C", lBC).side("A", "B", lAB, { inside: true });
     if (lA) g.angle("A", "B", "C", lA, { r: 24 });
     if (lB) g.angle("B", "C", "A", lB, { r: 24 });
     if (center || lACO || lBCO) g.pt("O", 0, 0).dot("O");
     if (lACO || lBCO) g.seg("C", "O", { dash: true }).angle("C", "A", "O", lACO, { r: 14 }).angle("C", "O", "B", lBCO, { r: 20 });
-    return g.svg("cercle de Thalès");
+    // 30.11 (lot figures 2 : « 9 cm », « ? » posés sur le contour du cercle) : étiquettes détourées (halo), lisibles sur le contour.
+    return g.svg("cercle de Thalès", 300, 190, "f-halo");
   },
   // Tangente issue d'un point P extérieur : rayon r, distance OP = d.
   // 28.11 (audit des figures) : lP / lO = angles en P et en O ; both = les deux tangentes (T et T'), sans le segment [OP].
-  tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false } = {}) {
+  /* 04.12 : même règle que diam (angle droit entre tangente et rayon = propriété à utiliser) : équerre seulement dans la leçon (right: true). */
+  tangent(r, d, { lr = "", ld = "", lt = "", lP = "", lO = "", both = false, right = false } = {}) {
     const ang = Math.acos(r / d), T = [r * Math.cos(ang), r * Math.sin(ang)];
-    const g = GEO().pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).circle([0, 0], r, "f-soft").poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).right("T", "O", "P").dot("O");
-    if (both) g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).right("T'", "O", "P").seg("O", "P", { dash: true });
+    /* 30.11 (lot figures 2 : P à 1,08 r, triangle OTP minuscule dans un grand disque, « ? » de l'angle en O posé près de P) :
+       si P est proche du cercle, seul un arc du cercle autour de T (et T') est tracé : le triangle occupe la figure. */
+    const g = GEO(), arcOnly = d < 1.6 * r;
+    if (!arcOnly) g.circle([0, 0], r, "f-soft");
+    else { const a0 = both ? -ang - 0.6 : -0.45, a1 = ang + 0.6, n = 24, A = []; for (let i = 0; i <= n; i++) { const t = a0 + ((a1 - a0) * i) / n; A.push([r * Math.cos(t), r * Math.sin(t)]); }
+      g.add(...A).under((Tr) => '<path d="M' + A.map((p) => Tr.X(p) + "," + Tr.Y(p)).join(" L") + '" class="f-soft" style="fill:none"/>'); }
+    g.pt("O", 0, 0).pt("P", d, 0).pt("T", T[0], T[1]).poly(both ? ["O", "T", "P"] : ["O", "P", "T"]).dot("O");
+    if (right) g.right("T", "O", "P");
+    if (both) { g.pt("T'", T[0], -T[1]).poly(["O", "T'", "P"]).seg("O", "P", { dash: true }); if (right) g.right("T'", "O", "P"); }
     g.side("O", "T", lr).side("O", "P", both ? "" : ld).side("P", "T", lt);
     if (both && ld) g.text([d * 0.62, 0], ld, 0, -6);
     if (lP) g.angle("P", "O", "T", lP, { r: 16 });
@@ -206,11 +259,22 @@ const GF = {
     // Rapport borné à 0,3–0,75 pour le dessin (avec AD = 3 et DB = 30, D, E et les longueurs se chevauchaient en A).
     const k0 = k; k = Math.max(0.3, Math.min(0.75, k)); const kE = labs.kE ? (labs.kE * k) / k0 : k, A = [0, 0], B = [6, -4], C = [7.5, 1.5], D = [B[0] * k, B[1] * k], E = [C[0] * kE, C[1] * kE];
     // 24.11 (robot : « D » chevauchait la longueur de [AD]) : D et E nommés vers l'intérieur du triangle, les longueurs restent à l'extérieur.
-    const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], inw = (P) => { const dx = G[0] - P[0], dy = G[1] - P[1], l = Math.hypot(dx, dy) || 1; return [(dx / l) * 14, -(dy / l) * 14 + 4]; };
-    const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D, false).pt("E", ...E, false).poly(["A", "B", "C"]).seg("D", "E", { cls: "f-accent", w: 2 }).text("D", "D", ...inw(D)).text("E", "E", ...inw(E));
-    for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["DE", "D", "E"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
+    const G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+    /* 30.11 (lot figures 2 : « D » et « E » posés sur le segment rouge [DE]) : noms de D et E du côté de [BC] (hors de [DE]),
+       un peu décalés vers B et C ; longueur DE du côté de A. */
+    const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D, false).pt("E", ...E, false).poly(["A", "B", "C"]).seg("D", "E", { cls: "f-accent", w: 2 });
+    g.raw((T) => { const d = [T.X(E) - T.X(D), T.Y(E) - T.Y(D)], l = Math.hypot(...d) || 1; let n = [-d[1] / l, d[0] / l]; const m = [(T.X(D) + T.X(E)) / 2, (T.Y(D) + T.Y(E)) / 2];
+      if ((T.X(A) - m[0]) * n[0] + (T.Y(A) - m[1]) * n[1] > 0) n = [-n[0], -n[1]]; // n : vers [BC]
+      const Gs = [T.X(G), T.Y(G)], nm = (P, Q, s) => { const u = [T.X(Q) - T.X(P), T.Y(Q) - T.Y(P)], ul = Math.hypot(...u) || 1; let v = [-u[1] / ul, u[0] / ul]; if ((Gs[0] - T.X(P)) * v[0] + (Gs[1] - T.Y(P)) * v[1] < 0) v = [-v[0], -v[1]];
+        return T.txt(T.X(P) + (n[0] + v[0]) * 10, T.Y(P) + (n[1] + v[1]) * 10 + 4, s); };
+      let out = nm(D, B, "D") + nm(E, C, "E");
+      if (labs.DE) out += T.txt(m[0] - n[0] * 9, m[1] - n[1] * 9 + 4, labs.DE, -n[0] > 0.3 ? "start" : -n[0] < -0.3 ? "end" : "middle");
+      return out; });
+    for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
     if (labs.AB) g.side([B[0] * 0.55, B[1] * 0.55], [B[0] * 0.95, B[1] * 0.95], "", { inside: false }).text([B[0] * 0.78 + 0.6, B[1] * 0.78 - 0.9], labs.AB);
     if (labs.AC) g.text([C[0] * 0.78 - 0.4, C[1] * 0.78 + 0.9], labs.AC);
+    /* 01.12 (défi thalesrec 4, étagère) : « AB = … » sous [DB], du côté extérieur (labs.AB, près de B, touchait [BC]). */
+    if (labs.ABout) g.text([B[0] * 0.68 - 0.55, B[1] * 0.68 - 0.85], labs.ABout);
     return g.svg("configuration de Thalès");
   },
   // Ombres : bâton de hauteur h et ombre s ; arbre d'ombre S.
@@ -237,7 +301,12 @@ const GF = {
     else g.side("A", "B", labs.a || "");
     g.side("B", "C", labs.h1 || "");
     // 28.11 (audit des figures : la cote coupait le flanc du toit) : à droite de la hauteur en pointillé, dans le bas du toit.
-    if (kind !== "dome" && labs.h2) g.raw((T) => T.txt(T.X([w / 2, h1 + h2 * 0.3]) + 6, T.Y([w / 2, h1 + h2 * 0.3]) + 4, labs.h2, "start"));
+    /* 30.11 (audit des figures : toit étroit, « 6 m » coupé par le flanc) : dans le toit s'il y a la place (demi-largeur à 30 % de
+       la hauteur ≥ largeur de l'étiquette), sinon en cote à droite du toit. */
+    if (kind !== "dome" && labs.h2) g.add([w * 1.45, h1]).raw((T) => { const half = (T.X([w, 0]) - T.X([0, 0])) * 0.35, lw = String(labs.h2).length * 7.6 + 8;
+      if (half >= lw) return T.txt(T.X([w / 2, h1 + h2 * 0.3]) + 6, T.Y([w / 2, h1 + h2 * 0.3]) + 4, labs.h2, "start");
+      const x = T.X([w, 0]) + 12, y0 = T.Y([w, h1]), y1 = T.Y([w, h1 + h2]);
+      return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h2, "start"); });
     return g.svg("solide composé");
   },
   // Cadran d'horloge : aiguille de midi et aiguille sur le nombre k.
@@ -265,7 +334,11 @@ const GF = {
   // Angle droit partagé en deux angles (complément) : a = angle du bas.
   complement(a, la, lb) {
     const r = (a * Math.PI) / 180, u = [4 * Math.cos(r), 4 * Math.sin(r)];
-    return GEO().pt("O", 0, 0, false).add([-0.6, -0.6], [4.4, 4.4]).seg("O", [4.4, 0]).seg("O", [0, 4.4]).seg("O", u).right("O", [4, 0], [0, 4]).angle("O", [4, 0], u, la, { r: 34 }).angle("O", u, [0, 4], lb, { r: 46 }).svg("angle droit partagé");
+    // 30.11 (lot figures 2 : « 12° » posé sur l'arc de l'autre angle) : le plus grand angle d'abord, pour que l'étiquette du
+    // petit évite son arc (GEO.angle place chaque étiquette hors des arcs déjà tracés).
+    const g = GEO().pt("O", 0, 0, false).add([-0.6, -0.6], [4.4, 4.4]).seg("O", [4.4, 0]).seg("O", [0, 4.4]).seg("O", u).right("O", [4, 0], [0, 4]);
+    if (a < 45) g.angle("O", u, [0, 4], lb, { r: 46 }).angle("O", [4, 0], u, la, { r: 34 }); else g.angle("O", [4, 0], u, la, { r: 34 }).angle("O", u, [0, 4], lb, { r: 46 });
+    return g.svg("angle droit partagé");
   },
   // Angle au centre AOB d'un cercle de centre O et triangle AOB (isocèle) ; lo = angle en O, la = angle en A.
   centralTri(deg, lo, la) {
@@ -307,7 +380,8 @@ const GF = {
     const g = GEO().pt("A", 0, 0, false).pt("B", w, 0, false).pt("C", w, h1, false).pt("D", 0, h1, false).pt("S", w / 2, -h2, false).poly(["S", "B", "C", "D", "A"]);
     g.seg("A", "B", { dash: true }).seg("S", [w / 2, 0], { cls: "f-accent", dash: true }).seg([w / 2, h1], "C", { cls: "f-accent", w: 2 }).text([w * 0.75, h1], labs.r || "", 0, -8);
     g.side("B", "C", labs.h1 || "");
-    if (labs.h2) g.raw((T) => T.txt(T.X([w / 2, -h2 * 0.3]) + 6, T.Y([w / 2, -h2 * 0.3]) + 4, labs.h2, "start"));
+    /* 30.11 (audit des figures : « 1 m » coupé par le flanc du cône, fond peu profond) : hauteur du fond en cote à droite. */
+    if (labs.h2) g.add([w + 0.35 * w, 0]).raw((T) => { const x = T.X([w, 0]) + 12, y0 = T.Y([w, 0]), y1 = T.Y([w, -h2]); return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h2, "start"); });
     return g.svg("silo : cylindre et fond conique");
   },
 };

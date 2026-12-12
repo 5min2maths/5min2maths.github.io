@@ -42,7 +42,7 @@ const COMPS = {
   aire2: ["Calculer l'aire d'un parallélogramme", "Calculer l'aire d'un losange", "Choisir la bonne hauteur"],
   aire3: ["Calculer une aire par décomposition", "Calculer une aire par décomposition", "Calculer une aire par différence"],
   volpave: ["Calculer le volume d'un pavé", "Calculer l'aire totale d'un cube ou d'un pavé", "Passer d'un volume à une contenance"],
-  solides: ["Décrire un cube ou un pavé", "Décrire un prisme droit", "Décrire un prisme droit"],
+  solides: ["Décrire un cube ou un pavé", "Décrire un prisme droit ou une pyramide", "Décrire un prisme droit ou une pyramide"] /* 28.11 : pyramide (10e) */,
   proptab: ["Trouver un coefficient de proportionnalité", "Trouver un coefficient de proportionnalité", "Compléter un tableau de proportionnalité"],
   change: ["Convertir des euros en francs", "Convertir des francs en euros", "Comparer des prix en deux monnaies"],
   agrand: ["Trouver le facteur d'agrandissement", "Agrandir ou réduire une longueur", "Agrandir ou réduire avec une fraction"],
@@ -190,6 +190,11 @@ const COMPS = {
   stats: ["Calculer une moyenne", "Calculer une médiane", "Calculer un écart-type"],
 };
 
+/* 29.11 (Jour J, décision de l'enseignant : « les niveaux règlent la difficulté, pas le type de technique ») : pour une
+   notion dont chaque niveau mélange plusieurs techniques, TECH[id] = [[libellé, [ctx…]], …] donne les techniques à faire
+   passer par la grille « Je sais… » et le test complet du chapitre (src/qcm.js, jjRows). Rempli par les modules de
+   chapitre (src/ch11_litt.js : factor, distrib). Sans entrée : une ligne par compétence (COMPS, par niveau). */
+const TECH = {};
 // Compétence d'une question : notion + niveau (le problème compte pour le niveau 3).
 function compOf(id, d) {
   const L = COMPS[id];
@@ -206,8 +211,29 @@ function compsOf(id) {
 /* 26.11 (revue p5, n° 3 : 3 questions de niveau 1 réussies au « Me tester » → note 6, « Première compétence » et « Expert »
    d'un coup) : la note 6 demande des preuves : au moins une réponse de niveau 2 ou plus (rec.hi, posé par Engine.recordComp),
    ou 5 réponses ; sinon la note s'arrête à 5. */
+/* 29.11 (commentaire de l'auteur, page-mes-competences : « 6 partout en combinatoire après 3 questions dont 2 quasi
+   identiques ») : au-dessus de 5, il faut des preuves (compSix) : au moins 3 réussites du premier coup, sur au moins
+   2 jours différents, dont une au niveau 2 ou plus, sur au moins 2 formes de question différentes (ctx, sinon l'énoncé
+   sans ses nombres), et aucun échec dans les 3 dernières réponses. Journal rec.e = [jour, niveau, score, forme] (8 au
+   plus), tenu par Engine.recordComp. Savoir-faire noté avant le 29.11 (réponses sans journal) : tant que le journal a
+   moins de 3 réponses, ancienne règle durcie (niveau 2 ou plus ET au moins 6 réponses). */
+function compSix(rec) {
+  const E = Array.isArray(rec.e) ? rec.e.filter((x) => Array.isArray(x)) : [];
+  if (E.length < 3 && (rec.n || rec.r.length) > E.length) return !!rec.hi && Math.max(rec.r.length, rec.n || 0) >= 6;
+  /* 30.11 (enseignant ; commentaire « testé 2 fois, tout juste 2 fois, note 5, je comprends pas » ; « l'élève qui a tout bon,
+     ça l'ennuie de refaire la même chose avec d'autres valeurs s'il sait faire ») : 6 si TOUT JUSTE (du premier coup), au
+     choix : (a) avec au moins une question difficile (niveau 3) parmi les 3 dernières réponses, toutes justes ; (b) deux
+     jours CONSÉCUTIFS sans erreur, et aucune erreur depuis. Avant : 3 réussites sur 2 jours différents, niveau 2, 2 formes. */
+  const last3 = E.slice(-3);
+  if (last3.length === 3 && last3.every((x) => x[2] === 1) && last3.some((x) => x[1] >= 3)) return true;
+  const days = [...new Set(E.map((x) => x[0]))].sort(), perfect = (d) => E.filter((x) => x[0] === d).every((x) => x[2] === 1);
+  for (let i = 1; i < days.length; i++)
+    if (addDays(days[i - 1], 1) === days[i] && perfect(days[i - 1]) && perfect(days[i]) && E.filter((x) => x[0] > days[i]).every((x) => x[2] === 1)) return true;
+  return false;
+}
+const SIX_TXT = "6 : si tout juste avec une question difficile, ou deux jours consécutifs"; /* 30.11 : texte unique de la règle (intros, mention sous un 5) */
 function compNote(rec) {
   if (!rec || rec.r.length < 3) return null;
   const avg = rec.r.reduce((a, b) => a + b, 0) / rec.r.length, n = Math.round((1 + 5 * avg) * 2) / 2;
-  return n > 5 && !rec.hi && Math.max(rec.r.length, rec.n || 0) < 5 ? 5 : n;
+  return n > 5 && !compSix(rec) ? 5 : n;
 }

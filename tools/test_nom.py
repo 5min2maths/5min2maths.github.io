@@ -40,5 +40,11 @@ if "LOGO_MARK" not in re.search(r"^const brand = .*$", app, re.M).group(0):
 for f in ("icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png", "favicon.svg"):
     if not (SRC / "pwa" / f).exists() or f not in b:
         bad.append(f"src/pwa/{f} absent ou non copié par build.py")
+# 30.11 : dépôt PUBLIC : aucun nom d'établissement ni de classe pilote dans les fichiers suivis (hors docs/ et dist/, générés).
+import subprocess
+_pat = "11" + "LS|Bud" + "é|Bud" + "e/"  # motif découpé : ce fichier ne se signale pas lui-même
+_hits = subprocess.run(["git", "grep", "-l", "-E", _pat, "--", ".", ":!docs", ":!dist"], capture_output=True, text=True, cwd=SRC.parent).stdout.split()
+if _hits:
+    bad.append("dépôt public : nom d'établissement ou de classe dans " + ", ".join(_hits[:5]))
 print(("ÉCHEC " + " | ".join(bad[:20])) if bad else "ok nom de l'app centralisé (" + APP.get("APP_NAME", "?") + ")")
 sys.exit(1 if bad else 0)

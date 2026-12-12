@@ -343,8 +343,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : PGDC, PPMC, division euclidienne (consolider le CO)",
   "etalon": "tools/niveau_1c.md E1.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -355,10 +355,17 @@
    },
    "9e": {
     "classe": "9e",
-    "plan": "9C04 · Arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 4 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "9C04 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -366,8 +373,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : calculs à parenthèses imbriquées, ordre des opérations",
   "etalon": "tools/niveau_1c.md E1.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -396,8 +403,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : opérations sur les fractions, fraction irréductible",
   "etalon": "tools/niveau_1c.md E1.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -415,10 +422,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C03 · Écriture fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -431,10 +438,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C03 · Écriture fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -462,9 +469,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -478,9 +485,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -488,8 +495,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : puissances de 10, écriture scientifique",
   "etalon": "tools/niveau_1c.md E1.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -508,9 +515,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -518,8 +525,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : puissances entières positives, nulles et négatives",
   "etalon": "tools/niveau_1c.md E1.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -538,9 +545,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -568,9 +575,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -578,8 +585,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : extraire les facteurs carrés, simplifier",
   "etalon": "tools/niveau_1c.md E1.3",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -601,8 +608,8 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : rendre rationnel le dénominateur",
   "etalon": "tools/niveau_1c.md E1.4",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -617,15 +624,22 @@
   "classe": "1re Collège",
   "plan": "M1C01 · Ma1 Ch1 : nombres rationnels, période, fraction ↔ décimal",
   "etalon": "tools/niveau_1c.md E1.5",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "9e": {
     "classe": "9e",
-    "plan": "9C08 · Écriture fractionnaire dans ℚ⁺",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -633,8 +647,8 @@
   "classe": "1re Collège",
   "plan": "M1C02 · Ma1 Ch2 : ensembles de nombres, ∪, ∩, \\, intervalles",
   "etalon": "tools/niveau_1c.md E2.1–E2.3",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -654,10 +668,10 @@
   "par_classe": {
    "9e": {
     "classe": "9e",
-    "plan": "9C01 · Écritures décimale et fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
    }
   }
  },
@@ -677,10 +691,10 @@
    },
    "9e": {
     "classe": "9e",
-    "plan": "9C04 · Arithmétique",
-    "etalon": "tools/niveau_910.md § 2, chapitre 4 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "9C04 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
    }
   }
  },
@@ -688,50 +702,59 @@
   "classe": "1re Collège",
   "plan": "M1C03 · Ma1 Ch3 th. 1–2 : traduire en langage algébrique (pair, impair, multiple, consécutifs)",
   "etalon": "tools/niveau_1c.md E3.2, E3.4",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "contrex": {
   "classe": "1re Collège",
   "plan": "M1C03 · Ma1 Ch3 th. 3–5 : conjecture, contre-exemple",
   "etalon": "tools/niveau_1c.md E3.3, E3.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "demoalg": {
   "classe": "1re Collège",
   "plan": "M1C03 · Ma1 Ch3 th. 5 : démonstration directe ; cours 1MA2 : absurde",
   "etalon": "tools/niveau_1c.md E3.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
+  "par_classe": {
+   "11e": {
+    "classe": "11e",
+    "plan": "11C05 · 33-LI10 : calcul littéral comme outil de preuve (cas simples)",
+    "etalon": "plan de séquence classe pilote (Ex. 42–45 : consécutifs, impairs, carrés, tour de magie)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau (formes de 11e ajoutées ; diviseur toujours présent, critères par 7 et 9, absurde réservés au Collège)"
+   }
+  }
  },
  "implication": {
   "classe": "1re Collège",
   "plan": "M1C03 · Ma1 Ch3 th. 4 et 6 : implication, réciproque, contraposée ; cours 1MA2 : négation",
   "etalon": "tools/niveau_1c.md E3.1, E3.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : techniques de 1re, niveaux du 24.11 ; tools/archive/contenu_1c_02-12.md)"
  },
  "absval": {
   "classe": "1re Collège",
   "plan": "M1C04 · Ma1 Ch4 : fonctions élémentaires (valeur absolue)",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "morceaux": {
   "classe": "1re Collège",
   "plan": "M1C04 · Ma1 Ch4 : modéliser (fonctions par morceaux)",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "domaine": {
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.01a–c : domaine de définition",
   "etalon": "tools/niveau_1c.md E4.1",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -746,22 +769,23 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.02b : tableau de valeurs",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C10 · tableaux de valeurs, ax²",
-    "etalon": "tools/niveau_11.md § 2, E-10-2",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])",
+    "plan": "11C10 · images, pré-images, x², x³, a/x, √x (11FA5.02, 04–06)"
    },
    "10e": {
     "classe": "10e",
     "plan": "10C11 · Fonctions",
-    "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   }
  },
@@ -769,8 +793,8 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.03a–c : images, préimages",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : techniques de 1re, niveaux du 24.11 ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -785,8 +809,8 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.04a–d : lecture graphique",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -801,15 +825,15 @@
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.10–11 : racine carrée et inverse",
   "etalon": "tools/niveau_1c.md E4.3, E4.4",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "modaff": {
   "classe": "1re Collège",
   "plan": "M1C04 · 1.FO.12a : modéliser par une fonction du 1er degré",
   "etalon": "tools/niveau_1c.md E5.3",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 2e": {
     "classe": "MP 2e",
@@ -824,29 +848,29 @@
   "classe": "1re Collège",
   "plan": "M1C04 · Ma1 Ch4 : fonctions élémentaires, translations",
   "etalon": "tools/niveau_1c.md E4.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "ineq": {
   "classe": "1re Collège",
   "plan": "M1C05 · inéquations du 1er degré",
   "etalon": "tools/niveau_1c.md E5.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "eq1": {
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04a–b : équations du 1er degré",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · 1er degré (révision)",
-    "etalon": "tools/niveau_11.md § 2, E-6-1",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "plan": "11C06 · 1er degré (33-EQ4) : niveaux = difficulté, techniques mélangées",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier de 11e)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -858,9 +882,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C09 · Équations",
-    "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -868,15 +892,15 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04b : coefficients fractionnaires",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · 1er degré à fractions",
-    "etalon": "tools/niveau_11.md § 2, E-6-1",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "plan": "11C06 · 1er degré à fractions (33-EQ4)",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier de 11e)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -888,9 +912,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C09 · Équations",
-    "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -898,8 +922,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04c : équations impossibles, identités",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -914,14 +938,14 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04d : transformer une formule",
   "etalon": "tools/niveau_1c.md E5.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · transformation de formules (LC/LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-3",
-    "audit": "25.11.2026",
+    "plan": "11C06 · transformation de formules (33-EQ7)",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier de 11e)",
+    "audit": "29.11.2026",
     "verdict": "au niveau"
    },
    "MP 1re": {
@@ -937,15 +961,15 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.04e : problèmes du 1er degré",
   "etalon": "tools/niveau_1c.md E5.4",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C06 · mise en équation",
-    "etalon": "tools/niveau_11.md § 2, E-6-2",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "plan": "11C06 · mise en équation (33-EQ1)",
+    "etalon": "tools/niveau_11.md § 2, E-6-1 à E-6-3 ; MER 11e FA236–FA289 (pas de dossier de 11e)",
+    "audit": "29.11.2026",
+    "verdict": "au niveau"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -957,9 +981,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C09 · Équations",
-    "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -967,8 +991,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07a–b : systèmes 2×2",
   "etalon": "tools/niveau_1c.md E5.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -990,8 +1014,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07c : interprétation graphique",
   "etalon": "tools/niveau_1c.md E5.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : techniques de 1re, niveaux du 24.11 ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1006,8 +1030,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07d : systèmes 3×3",
   "etalon": "tools/niveau_1c.md E5.5",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1022,8 +1046,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.AL.07e : problèmes à plusieurs inconnues",
   "etalon": "tools/niveau_1c.md E5.4",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1045,15 +1069,16 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.FO.05–06 : fonctions du 1er degré",
   "etalon": "tools/niveau_1c.md E5.3, E5.5",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C10 · fonctions affines",
-    "etalon": "tools/niveau_11.md § 2, E-10-1",
-    "audit": "25.11.2026",
-    "verdict": "remonté"
+    "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])",
+    "plan": "11C10 · linéaire, affine, expression par deux points ou un graphique (11FA5.03, 06–08)"
    },
    "MP 2e": {
     "classe": "MP 2e",
@@ -1065,9 +1090,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C11 · Fonctions",
-    "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   }
  },
@@ -1075,8 +1100,8 @@
   "classe": "1re Collège",
   "plan": "M1C05 · 1.FO.05d : zéro et signe",
   "etalon": "tools/niveau_1c.md E5.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 2e": {
     "classe": "MP 2e",
@@ -1091,15 +1116,15 @@
   "classe": "1re Collège",
   "plan": "M1C05 · systèmes d'inéquations",
   "etalon": "tools/niveau_1c.md E5.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau"
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)"
  },
  "reduire": {
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01a–b : réduire",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1117,10 +1142,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C07 · Calcul littéral (simple distributivité)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1128,8 +1153,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01a : monômes",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1147,10 +1172,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C07 · Calcul littéral (simple distributivité)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1158,8 +1183,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01c–d : développer des polynômes",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1174,8 +1199,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01b : suppression de parenthèses",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1197,8 +1222,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.01c : distributivité",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1216,10 +1241,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C07 · Calcul littéral (simple distributivité)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 7 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1227,8 +1252,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.02a–c : identités remarquables",
   "etalon": "tools/niveau_1c.md E6.1",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
@@ -1250,15 +1275,15 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.03a–b : factoriser",
   "etalon": "tools/niveau_1c.md E6.2",
-  "audit": "24.11.2026",
-  "verdict": "remonté",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "11e": {
     "classe": "11e",
     "plan": "11C05 · décomposition en facteurs (LS)",
     "etalon": "tools/niveau_11.md § 2, E-5-6",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "audit": "29.11.2026",
+    "verdict": "au niveau (29.11 : niveaux = difficulté, techniques mélangées à chaque niveau)"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1273,8 +1298,8 @@
   "classe": "1re Collège",
   "plan": "M1C06 · 1.AL.03c–e : factoriser au maximum",
   "etalon": "tools/niveau_1c.md E6.2",
-  "audit": "24.11.2026",
-  "verdict": "au niveau",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; src/riche_1c.js morceau 12o ; tools/archive/contenu_1c_02-12.md)",
   "par_classe": {
    "MP 1re": {
     "classe": "MP 1re",
@@ -1302,9 +1327,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · 2e degré par factorisation (LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-4",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier de 11e",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "x² = a, mise en évidence, identités, trinôme, « quelle méthode ? » (MER FA316–FA324)"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1325,9 +1351,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · 2e degré par factorisation (LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-4",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier de 11e",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "produit nul, carré nul, écrire une équation de solutions données (MER FA318–FA320)"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1348,9 +1375,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · formule de Viète (LS, plan de cheminement)",
-    "etalon": "tools/niveau_11.md § 2, E-6-4",
-    "audit": "25.11.2026",
-    "verdict": "à valider"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier de 11e",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "formule de Viète = formule de résolution (PER 33-EQ6, MER FA322–FA323) ; relations somme / produit (viete) écartées en 11e"
    },
    "MP 1re": {
     "classe": "MP 1re",
@@ -1387,9 +1415,10 @@
    "11e": {
     "classe": "11e",
     "plan": "11C06 · mise en équation du 2e degré (LS)",
-    "etalon": "tools/niveau_11.md § 2, E-6-5",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "MER 11e (FA316–FA333) et PER 33-EQ3, 33-EQ6 ; pas encore de dossier de 11e",
+    "audit": "29.11.2026",
+    "verdict": "au niveau",
+    "note": "problèmes de nombres, d'aires, Pythagore, chute, prix (MER FA321, FA325–FA330)"
    }
   }
  },
@@ -1533,10 +1562,11 @@
   "par_classe": {
    "11e": {
     "classe": "11e",
-    "plan": "11C11 · homothétie, similitude",
-    "etalon": "tools/niveau_11.md § 2, E-11-1",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "11C11 · homothétie (centre, rapport et signe, image), similitude (11ES3.01–04)",
+    "etalon": "MER 11e ES81–ES99 et polycopié de transformations 11e d'un collègue (pas d'évaluation de 11e de l'enseignant sur ce chapitre) ; rapport tools/archive/contenu_transformations11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])"
    }
   }
  },
@@ -1586,10 +1616,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C08 · Théorème de Pythagore (sans réciproque)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C08 · Théorème de Pythagore",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1616,10 +1646,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C08 · Théorème de Pythagore (sans réciproque)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C08 · Théorème de Pythagore",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -1742,10 +1772,10 @@
   "par_classe": {
    "9e": {
     "classe": "9e",
-    "plan": "9C03 · Géométrie du plan",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C03 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
    }
   }
  },
@@ -2176,10 +2206,18 @@
    },
    "9e": {
     "classe": "9e",
-    "plan": "9C01 · Écritures décimale et fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C01 · Nombres relatifs et révision des décimaux",
+    "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "remonté",
+    "remarque": "UP10 : niveau 1 → 2"
    }
   }
  },
@@ -2199,10 +2237,17 @@
    },
    "9e": {
     "classe": "9e",
-    "plan": "9C08 · Écriture fractionnaire dans ℚ⁺",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2222,10 +2267,17 @@
    },
    "9e": {
     "classe": "9e",
-    "plan": "9C08 · Écriture fractionnaire dans ℚ⁺",
-    "etalon": "tools/niveau_910.md § 2, chapitre 8 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2245,10 +2297,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C03 · Écriture fractionnaire",
-    "etalon": "tools/niveau_910.md § 2, chapitre 3 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2262,9 +2314,9 @@
    "10e": {
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
-    "etalon": "tools/niveau_910.md § 2, chapitre 6 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2277,10 +2329,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C04 · 3D (ES et GM)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C04 · 3D : espace, grandeurs et mesures",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2321,10 +2373,10 @@
   "par_classe": {
    "10e": {
     "classe": "10e",
-    "plan": "10C05 · Unités (temps et vitesses, sensibilisation)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 5 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "10C05 · Unités",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
    }
   }
  },
@@ -2351,10 +2403,17 @@
   "par_classe": {
    "9e": {
     "classe": "9e",
-    "plan": "9C10 · Calcul littéral (R2/R3)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 10 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C10 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -2367,10 +2426,17 @@
   "par_classe": {
    "9e": {
     "classe": "9e",
-    "plan": "9C10 · Calcul littéral (R2/R3)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 10 (9e)",
-    "audit": "25.11.2026",
-    "verdict": "corrigé"
+    "plan": "9C10 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   },
+   "10e": {
+    "classe": "10e",
+    "plan": "10C07 · Calcul littéral",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
    }
   }
  },
@@ -2383,19 +2449,20 @@
  },
  "repere": {
   "classe": "11e",
-  "plan": "11C10 · repère (révision)",
-  "etalon": "tools/niveau_11.md § 2, E-10-1",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
+  "plan": "11C10 · points d'une courbe, intersections (11FA5.01–02, 05)",
+  "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+  "audit": "30.11.2026",
+  "verdict": "corrigé",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C11 · Fonctions",
-    "etalon": "tools/niveau_910.md § 2, chapitre 11 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
-  }
+  },
+  "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])"
  },
  "pctvar": {
   "classe": "11e",
@@ -2413,10 +2480,10 @@
    },
    "10e": {
     "classe": "10e",
-    "plan": "10C10 · Proportionnalité (échelle, %, pente)",
-    "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e)",
-    "audit": "25.11.2026",
-    "verdict": "au niveau"
+    "plan": "10C10 · Proportionnalité",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
    }
   }
  },
@@ -2621,7 +2688,23 @@
   "plan": "S1.CN.07–08 (*) : nombres premiers, décomposition",
   "etalon": "tools/niveau_mp12.md § 2, E-CN-4",
   "audit": "25.11.2026",
-  "verdict": "à valider"
+  "verdict": "à valider",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   },
+   "9e": {
+    "classe": "9e",
+    "plan": "9C04 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   }
+  }
  },
  "fracsimp": {
   "classe": "MP 1re",
@@ -2629,7 +2712,23 @@
   "etalon": "tools/niveau_mp12.md § 2, E-CN-1",
   "audit": "25.11.2026",
   "verdict": "à valider",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "defi": "propre à la 9e (src/defis_9.js, 25.11)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   },
+   "9e": {
+    "classe": "9e",
+    "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   }
+  }
  },
  "eqparam": {
   "classe": "MP 1re",
@@ -2654,316 +2753,853 @@
  },
  "decread": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "deccomp": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "decarr": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "ordgr": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C01 · Nombres relatifs et révision des décimaux",
+    "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "remonté",
+    "remarque": "UP10 : niveau 1 → 2"
+   }
+  }
  },
  "decadd": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C01 · Nombres relatifs et révision des décimaux",
+    "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "remonté",
+    "remarque": "UP10 : niveaux 1–2 → 3 (révision)"
+   }
+  }
  },
  "dec10": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "à valider",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "— · pas d'objectif de 10e",
+    "etalon": "tools/niveau_910.md § 2, chapitre — (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "hors programme",
+    "remarque": "retiré de l'année de 10e (9NO2.04 seulement)"
+   }
+  }
  },
  "decmul": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C01 · Nombres relatifs et révision des décimaux",
+    "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "remonté",
+    "remarque": "UP10 : niveau 1 → 2"
+   }
+  }
  },
  "decdiv": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C01 · Nombres relatifs et révision des décimaux",
+    "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "remonté",
+    "remarque": "UP10 : niveau 1 → 2"
+   }
+  }
  },
  "decprob": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "pow9": {
   "classe": "9e",
-  "plan": "9C01 · Écritures décimale et fractionnaire",
-  "etalon": "tools/niveau_910.md § 2, chapitre 1 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "ulong": {
   "classe": "9e",
-  "plan": "9C02 · Unités et mesures",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C02 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "uaire": {
   "classe": "9e",
-  "plan": "9C02 · Unités et mesures",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C02 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "uvol": {
   "classe": "9e",
-  "plan": "9C02 · Unités et mesures",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C02 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C04 · 3D : espace, grandeurs et mesures",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   }
+  }
  },
  "utemps": {
   "classe": "9e",
-  "plan": "9C02 · Unités et mesures",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C02 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C05 · Unités",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   }
+  }
  },
  "angtype": {
   "classe": "9e",
-  "plan": "9C03 · Géométrie du plan",
-  "etalon": "tools/niveau_910.md § 2, chapitre 3 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C03 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "quadri": {
   "classe": "9e",
-  "plan": "9C03 · Géométrie du plan",
-  "etalon": "tools/niveau_910.md § 2, chapitre 3 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "remonté"
+  "plan": "9C03 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "multdiv": {
   "classe": "9e",
-  "plan": "9C04 · Arithmétique",
-  "etalon": "tools/niveau_910.md § 2, chapitre 4 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C04 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "perim": {
   "classe": "9e",
-  "plan": "9C05 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 5 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "aire1": {
   "classe": "9e",
-  "plan": "9C05 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 5 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "aire2": {
   "classe": "9e",
-  "plan": "9C05 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 5 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "aire3": {
   "classe": "9e",
-  "plan": "9C05 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 5 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C02 · Aires et périmètres",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   }
+  }
  },
  "relrep": {
   "classe": "9e",
-  "plan": "9C06 · Nombres relatifs",
-  "etalon": "tools/niveau_910.md § 2, chapitre 6 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C06 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "reladd": {
   "classe": "9e",
-  "plan": "9C06 · Nombres relatifs",
-  "etalon": "tools/niveau_910.md § 2, chapitre 6 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C06 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C01 · Nombres relatifs et révision des décimaux",
+    "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "remonté",
+    "remarque": "UP10 : niveaux 1–2 → 3 ; N3 « regrouper » corrigé"
+   }
+  }
  },
  "solides": {
   "classe": "9e",
-  "plan": "9C07 · 3D (ES et GM)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 7 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "remonté",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C07 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C04 · 3D : espace, grandeurs et mesures",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   }
+  }
  },
  "volpave": {
   "classe": "9e",
-  "plan": "9C07 · 3D (ES et GM)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 7 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C07 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "fracrep": {
   "classe": "9e",
-  "plan": "9C08 · Écriture fractionnaire dans ℚ⁺",
-  "etalon": "tools/niveau_910.md § 2, chapitre 8 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "à valider",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   }
+  }
  },
  "fractout": {
   "classe": "9e",
-  "plan": "9C08 · Écriture fractionnaire dans ℚ⁺",
-  "etalon": "tools/niveau_910.md § 2, chapitre 8 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C03 · Écriture fractionnaire et arithmétique",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+   }
+  }
  },
  "proptab": {
   "classe": "9e",
-  "plan": "9C09 · Proportionnalité",
-  "etalon": "tools/niveau_910.md § 2, chapitre 9 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C09 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "— · pas d'objectif de 10e",
+    "etalon": "tools/niveau_910.md § 2, chapitre — (10e) ; § 3 (28.11)",
+    "audit": "28.11.2026",
+    "verdict": "hors programme",
+    "remarque": "retiré de l'année de 10e (9FA1.01)"
+   }
+  }
  },
  "prop": {
   "classe": "9e",
-  "plan": "9C09 · Proportionnalité",
-  "etalon": "tools/niveau_910.md § 2, chapitre 9 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C09 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C10 · Proportionnalité",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+    "remarque": "UP10 : niveaux 1–2 → 3"
+   }
+  }
  },
  "change": {
   "classe": "9e",
-  "plan": "9C09 · Proportionnalité",
-  "etalon": "tools/niveau_910.md § 2, chapitre 9 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C09 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "agrand": {
   "classe": "9e",
-  "plan": "9C09 · Proportionnalité",
-  "etalon": "tools/niveau_910.md § 2, chapitre 9 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau",
-  "defi": "propre à la 9e (src/defis_9.js, 25.11)"
+  "plan": "9C09 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C13 · Transformations du plan",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+    "remarque": "agrandissements LC/LS"
+   }
+  }
  },
  "symetries": {
   "classe": "9e",
-  "plan": "9C11 · Transformations du plan",
-  "etalon": "tools/niveau_910.md § 2, chapitre 11 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "9C11 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
  },
  "diagr": {
   "classe": "9e",
-  "plan": "9C12 · Diagrammes",
-  "etalon": "tools/niveau_910.md § 2, chapitre 12 (9e)",
-  "audit": "25.11.2026",
-  "verdict": "à valider"
+  "plan": "9C12 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+  "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "par_classe": {
+   "10e": {
+    "classe": "10e",
+    "plan": "10C14 · Diagrammes",
+    "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+    "remarque": "angle d'un secteur"
+   }
+  }
  },
  "disque": {
   "classe": "10e",
   "plan": "10C02 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "grandmanq": {
   "classe": "10e",
   "plan": "10C02 · Aires et périmètres",
-  "etalon": "tools/niveau_910.md § 2, chapitre 2 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "airelat": {
   "classe": "10e",
-  "plan": "10C04 · 3D (ES et GM)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C04 · 3D : espace, grandeurs et mesures",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "voldecomp": {
   "classe": "10e",
-  "plan": "10C04 · 3D (ES et GM)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 4 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C04 · 3D : espace, grandeurs et mesures",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
  },
  "eqverif": {
   "classe": "10e",
   "plan": "10C09 · Équations",
-  "etalon": "tools/niveau_910.md § 2, chapitre 9 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
  },
  "echelle": {
   "classe": "10e",
-  "plan": "10C10 · Proportionnalité (échelle, %, pente)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "corrigé"
+  "plan": "10C10 · Proportionnalité",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "pente": {
   "classe": "10e",
-  "plan": "10C10 · Proportionnalité (échelle, %, pente)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 10 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C10 · Proportionnalité",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "polyreg": {
   "classe": "10e",
-  "plan": "10C12 · Figures planes (polygones réguliers)",
-  "etalon": "tools/niveau_910.md § 2, chapitre 12 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "plan": "10C12 · Figures planes",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
  },
  "rotation": {
   "classe": "10e",
   "plan": "10C13 · Transformations du plan",
-  "etalon": "tools/niveau_910.md § 2, chapitre 13 (10e)",
-  "audit": "25.11.2026",
-  "verdict": "au niveau"
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
+ },
+ "numer": {
+  "classe": "9e",
+  "plan": "9C01 · Écritures décimale et fractionnaire décimale",
+  "etalon": "PER MSN 32 (systèmes de numération), aide-mémoire 9e p. 21, MER 9e NO73 ; tools/archive/contenu_decisions_07-12.md",
+  "audit": "07.12.2026",
+  "verdict": "au niveau (07.12 soir : 9e seulement, sans romain ni binaire ; niveaux 2–3 = valeur positionnelle, puissances de 10, dizaines/centaines contenues, additif vs positionnel, base 60)",
+  "remarque": "plus en 10e ni en 11e (UP10 sans effet)"
+ },
+ "ensco": {
+  "classe": "10e",
+  "plan": "10C06 · Puissances et racines",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)",
+  "remarque": "ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ"
+ },
+ "litconv": {
+  "classe": "10e",
+  "plan": "10C07 · Calcul littéral",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)",
+  "remarque": "double distributivité écartée ; deux simples distributivités"
+ },
+ "fctlec": {
+  "classe": "10e",
+  "plan": "10C11 · Fonctions",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+  "remarque": "lecture de graphiques",
+  "par_classe": {
+   "11e": {
+    "classe": "11e",
+    "etalon": "évaluations « Fonctions » de 11e de l'enseignant (format) ; rapport tools/archive/contenu_fonctions11_30-11.md",
+    "audit": "30.11.2026",
+    "verdict": "corrigé",
+    "remarque": "prêt pour le test : niveaux = difficulté, formes de 11e seules (f.co = [11])",
+    "plan": "11C10 · lecture graphique, résolution graphique, problèmes (11FA5.04, 08)"
+   }
+  }
+ },
+ "isom": {
+  "classe": "10e",
+  "plan": "10C13 · Transformations du plan",
+  "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
+  "audit": "01.12.2026",
+  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+  "remarque": "isométries, rotation, compositions",
+  "par_classe": {
+   "9e": {
+    "classe": "9e",
+    "plan": "9C11 · niveaux de 9e (src/riche_9.js, paquet 9s)",
+    "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
+    "audit": "01.12.2026",
+    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+   }
+  }
+ },
+ "graphefct": {
+  "classe": "1re Collège",
+  "plan": "M1C04 · Ma1 Ch4 : fonction ou non, graphe d'une fonction (1.FO.02c)",
+  "etalon": "tools/niveau_1c.md § 2, M1C04",
+  "audit": "02.12.2026",
+  "verdict": "au niveau (02.12 : prêt pour le test, niveaux de 1re = difficulté, ≥ 3 techniques par niveau ; tools/archive/contenu_1c_02-12.md)"
+ },
+ "_france": {
+  "note": "08.12 (/contenu niveau 2nde FR) : audits de niveau des classes françaises, par classe puis notion (tools/suivi.py lit les notions suisses au premier niveau ; ce bloc n'y est pas affiché).",
+  "2nde FR": {
+   "ordgr": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.05, AU.06",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = 50 × 80, 0,48 × 467, partage, essence (6e) ; défi 4 = coût d'une sortie (6e). Après : quotients de puissances de 10, tailles en sciences, estimations en plusieurs étapes, affichage de calculatrice ; défis année-lumière et eau d'une ville"
+   },
+   "valnum": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.12, AU.21, NC.07",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = R = 12/3, aire d'un trapèze, (a − b)², volume au cm³ (4e) ; après : valeurs exactes (fractions, a + √b, kπ), formules avec puissances de 10 ; défis TGV et racine solution"
+   },
+   "multdiv": {
+    "classe": "2nde FR",
+    "plan": "2nde.NC.01",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = nombre de diviseurs, multiples entre deux bornes (collège) ; après : multiple garanti par le calcul littéral, primalité jusqu'à √n, rendre un carré"
+   },
+   "pct": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.13–14, SP.01–02",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : niveau 2 = mêmes types que le niveau 1 (12 % de 1 200) ; après : proportion de proportion, réunion de deux groupes, proportion manquante"
+   },
+   "statfreq": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.24, SP.01",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "remonté",
+    "remarque": "avant : 2–3 = angle d'un diagramme circulaire (5e) ; après : réunion de deux séries, fréquence manquante"
+   },
+   "rac": {
+    "classe": "2nde FR",
+    "plan": "2nde.NC.04, AU.03",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : niveau 2 « périmètre d'une salle carrée d'aire 324 m² » (4e), à remplacer au prochain passage"
+   },
+   "modaff": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.16–18, AU.25–26, AN.05",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : quelques formes de niveau 1 du collège (tarif fixe + prix unitaire, étendue), acceptées comme automatismes"
+   },
+   "quartiles": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.16–18, AU.25–26, AN.05",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : quelques formes de niveau 1 du collège (tarif fixe + prix unitaire, étendue), acceptées comme automatismes"
+   },
+   "affine": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.16–18, AU.25–26, AN.05",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde) ; réserve : quelques formes de niveau 1 du collège (tarif fixe + prix unitaire, étendue), acceptées comme automatismes"
+   },
+   "pyth": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.22–23 (reprises du collège, FR_SHOW[10])",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (reprises du collège demandées par les automatismes ; valeurs exactes et problèmes aux niveaux 2–3)"
+   },
+   "thales": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.22–23 (reprises du collège, FR_SHOW[10])",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (reprises du collège demandées par les automatismes ; valeurs exactes et problèmes aux niveaux 2–3)"
+   },
+   "trigo": {
+    "classe": "2nde FR",
+    "plan": "2nde.AU.22–23 (reprises du collège, FR_SHOW[10])",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (reprises du collège demandées par les automatismes ; valeurs exactes et problèmes aux niveaux 2–3)"
+   },
+   "decarr": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fracconv": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "puiss": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)",
+    "remarque": "défi 4 à une seule forme (variété, pas niveau)"
+   },
+   "distrib": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "eq1": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fracops": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "proba": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "idrem": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "factor": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)",
+    "remarque": "défi 4 à une seule forme (variété, pas niveau)"
+   },
+   "formule": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "ucomp": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "parenth": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "eq2fact": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fimg": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "absval": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "ensembles": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "lectgraph": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "affzero": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "cart": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "droites": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "droitesinter": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "stats": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "ineq1": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "tabsignes": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "tauxevol": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "vect3e": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "fref": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "probcond": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "algopy": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "tabvar": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   },
+   "compdiff": {
+    "classe": "2nde FR",
+    "plan": "tools/niveau_fr2nde.md (automatismes et capacités)",
+    "etalon": "tools/niveau_fr2nde.md § 08.12 (étalons par chapitre) ; tools/archive/contenu_niveau_2nde_08-12.md",
+    "audit": "08.12.2026",
+    "verdict": "au niveau (1 = automatisme de 2nde, 2–3 = contrôle de 2nde)"
+   }
+  }
+ },
+ "litecr": {
+  "classe": "11e",
+  "etalon": "dossier « Calcul littéral » de 11e de l'enseignant et révision EVACOM (tools/niveau_11.md § 2, E-5) ; champ EVACOM 11e ; rapport tools/archive/contenu_11fa2_09-12.md",
+  "audit": "09.12.2026",
+  "plan": "11C05 · Calcul littéral (11FA2.01, conventions d'écriture, vocabulaire du monôme)",
+  "verdict": "créé au niveau (09.12 : 3 niveaux, ≥ 4 formes par niveau ; niveau 1 = automatismes de 11e, niveaux 2–3 = items d'évaluation)",
+  "remarque": "conventions entre crochets au champ EVACOM (années antérieures), vocabulaire du monôme de 11e"
+ },
+ "litinterp": {
+  "classe": "11e",
+  "etalon": "dossier « Calcul littéral » de 11e de l'enseignant et révision EVACOM (tools/niveau_11.md § 2, E-5) ; champ EVACOM 11e ; rapport tools/archive/contenu_11fa2_09-12.md",
+  "audit": "09.12.2026",
+  "plan": "11C05 · Calcul littéral (11FA2.04, interpréter une expression)",
+  "verdict": "créé au niveau (09.12 : 3 niveaux, ≥ 5 formes par niveau)",
+  "remarque": "figure, prix, âges, entiers, sens d'un coefficient, programmes de calcul"
+ },
+ "litequiv": {
+  "classe": "11e",
+  "etalon": "dossier « Calcul littéral » de 11e de l'enseignant et révision EVACOM (tools/niveau_11.md § 2, E-5) ; champ EVACOM 11e ; rapport tools/archive/contenu_11fa2_09-12.md",
+  "audit": "09.12.2026",
+  "plan": "11C05 · Calcul littéral (11FA2.05, expressions équivalentes)",
+  "verdict": "créé au niveau (09.12 : 3 niveaux, ≥ 3 formes par niveau)",
+  "remarque": "intrus, compter les équivalentes de (x ± a)², contre-exemple, vrai ou faux justifié, un essai ne prouve rien"
  }
 }

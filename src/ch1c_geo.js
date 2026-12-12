@@ -5,7 +5,7 @@
   const r6 = (v) => +(+v).toFixed(6);
   const N = (v) => String(r6(v)).replace(".", "{,}");
   const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
-  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}, o.pi ? { pi: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; return x; };
+  const Qv = (q, value, sol, o = {}) => { const x = { q, spec: Object.assign({ kind: "value", value }, o.radical ? { radical: true } : {}, o.pi ? { pi: true } : {}), sol, guide: o.guide, traps: keep(value, o.traps), ctx: o.ctx }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; if (o.hint) x.hint = o.hint; /* 04.12 : indice propre à la forme (il était perdu) */ return x; };
   const TR = TRAP;
   const P = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
   const RS = (k, m) => M((k === 1 ? "" : k) + "\\sqrt{" + m + "}");
@@ -105,7 +105,7 @@
       () => { const g = 2 * R.int(2, 12);
         return Qv("Dans un triangle, le centre de gravité " + M("G") + " est à " + M(g) + " cm du sommet " + M("B") + ". Quelle est la longueur de la médiane issue de " + M("B") + " (en cm) ?", (3 * g) / 2, M("BG = \\frac{2}{3} BM") + ", donc " + M("BM = \\frac{3}{2} \\cdot " + g + " = " + (3 * g) / 2) + " cm.",
           { ctx: "mediane", guide: [GS("Un tiers de la médiane (" + M("BG : 2") + ") ?", g / 2, M(g / 2) + " cm."), GS("Médiane ?", (3 * g) / 2, M((3 * g) / 2) + " cm.")], traps: [TR(3 * g, "BG vaut les 2/3 de la médiane, pas 1/3."), TR(2 * g, "G n'est pas au milieu de la médiane.")] }); },
-      () => { const B = R.int(35, 80);
+      () => { const B = R.int(35, 65); /* 05.12 (robot, droitesrem-2-nmd, B = 78°) : au-delà de 65°, H tombe contre B (« 78° » coupé par la hauteur, angle BAH trop fin pour son arc) */
         return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{B} = " + B + "°") + ". On trace la hauteur issue de " + M("A") + ", qui coupe " + M("[BC]") + " en " + M("H") + ". Que mesure " + M("\\widehat{BAH}") + " (en degrés) ?", 90 - B, "Le triangle " + M("ABH") + " est rectangle en " + M("H") + " : " + M("180° - 90° - " + B + "° = " + (90 - B) + "°") + ".",
           { ctx: "hauteur", fig: GF.footH(B, B + "°", "?"), guide: [GS("Angle en " + M("H") + " ?", 90, "90° : la hauteur est perpendiculaire."), GS(M("\\widehat{BAH}") + " ?", 90 - B, M(90 - B) + "°.")], traps: [TR(180 - B, "Le triangle ABH a aussi un angle droit en H."), TR(B, "Ce n'est pas l'angle en B.")] }); },
     ],
@@ -215,20 +215,13 @@
     ],
   };
 
-  const PROBS = {
-    euclide: [() => P("Triangle rectangle : la hauteur issue de l'angle droit coupe l'hypoténuse en 9 cm et 16 cm.", [["a) Hauteur (cm)", 12], ["b) Plus petite cathète (cm)", 15], ["c) Aire (cm²)", 150]], ["h² = 9 · 16.", "a² = 9 · 25."], "a) 12 ; b) " + M("\\sqrt{9 \\cdot 25} = 15") + " ; c) " + M("\\frac{25 \\cdot 12}{2} = 150") + ".")],
-    geocomb: [() => P("Une tente a la forme d'un prisme : la façade est un triangle isocèle de côtés 2,5 m et de base 4 m ; la tente est longue de 3 m.", [["a) Hauteur de la façade (m)", 1.5], ["b) Aire de la façade (m²)", 3], ["c) Volume de la tente (m³)", 9]], ["Demi-base 2 m.", "Volume = aire de la façade · longueur."], "a) " + M("\\sqrt{6{,}25 - 4} = 1{,}5") + " ; b) 3 ; c) 9.")],
-    droitesrem: [() => P("Triangle ABC rectangle en C, AC = 6 cm, BC = 8 cm.", [["a) Rayon du cercle circonscrit (cm)", 5], ["b) Longueur de la médiane issue de C (cm)", 5], ["c) Distance de C au centre de gravité (cm)", 10 / 3]], ["Hypoténuse 10.", "La médiane issue de l'angle droit vaut la moitié de l'hypoténuse."], "a) 5 ; b) 5 ; c) " + M("\\frac{2}{3} \\cdot 5 = \\frac{10}{3}") + ".")],
-    exactes: [() => P("Un carré a un côté de 4 cm.", [["a) d² (carré de la diagonale)", 32], ["b) Aire du carré construit sur la diagonale (cm²)", 32], ["c) Rapport de cette aire à celle du carré", 2]], ["d = 4√2.", "(4√2)² = 32."], "a) 32 ; b) 32 ; c) 2.")],
-    angtri: [() => P("Un pentagone régulier ABCDE.", [["a) Somme des angles (°)", 540], ["b) Chaque angle (°)", 108], ["c) Angle ABE du triangle isocèle ABE (°)", 36]], ["(5 − 2) · 180.", "ABE isocèle en A, angle en A = 108°."], "a) 540 ; b) 108 ; c) " + M("\\frac{180 - 108}{2} = 36") + ".")],
-  };
+  /* 07.12 (/contenu, compensation du poids) : défis de niveau 4 retirés, morts (remplacés par DEFIS de defis.js, chargé après). */
 
   const ALL = { euclide: EU, geocomb: GC, droitesrem: DR, exactes: EX, angtri: AT };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
     if (typeof VAR !== "undefined") VAR[id] = {};
     if (typeof PROB !== "undefined") delete PROB[id];
-    PROB_EXTRA[id] = PROBS[id];
   }
   Object.assign(HINTS_EXTRA, {
     euclide: "Triangle rectangle, hauteur h sur l'hypoténuse c = p + q : h² = p · q ; a² = p · c ; b² = q · c ; et a · b = c · h.",

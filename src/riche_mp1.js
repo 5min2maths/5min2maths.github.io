@@ -1,3 +1,4 @@
+// @chapitre RICH_mp — 08.12 (/entretien, chapitres à la demande 2) : banque RICH de la MP 1re, chargée avec tous les chapitres de la classe (préparation, Jour J : Chap.need(null) de src/app.js)
 // MP 1re · Calcul numérique (23.11) : sujet de préparation riche, niveau des épreuves CFPT MP1 (Test S1.1, base
 // Maurizio) : SANS calculatrice, nombres choisis pour se calculer à la main. Outils communs : RX (riche_mp2.js).
 (function () {

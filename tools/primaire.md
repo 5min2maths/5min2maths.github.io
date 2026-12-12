@@ -158,7 +158,7 @@ Ensuite : 11. fractions de même dénominateur (comparer, additionner, fraction 
 - **Inégalités.** Les écarts à l'EC 8P de maths sont les plus forts (retard scolaire, milieu, REP) : l'audio,
   la manipulation et des énoncés courts comptent plus que le nombre de notions.
 - **Qualité.** Une erreur d'énoncé fait plus de dégâts face à un enfant seul. Même règle que pour le CO :
-  finir proprement quelques notions avec des enseignants du primaire testeurs (Budé n'a pas de primaire :
+  finir proprement quelques notions avec des enseignants du primaire testeurs (l'établissement n'a pas de primaire :
   trouver une classe de 7P ou 8P) avant d'étendre.
 - **Programmes mouvants.** France : CM2 au nouveau programme dès 2026-27 seulement. Suisse : le PER complet
   n'est lisible que sur portail.ciip.ch (dynamique) ; 7 éléments du référentiel sont repris de mémoire et

@@ -167,3 +167,38 @@ surréservation). Aucun défi en dessous du niveau 3.
 3. Limites restantes : probaxiomes N2 (sondage, une carte de jass), vect3d N3, croissance N3 (intérêts composés) — remonter aussi ?
 4. **Loi normale sans table** : les épreuves genevoises utilisent la table numérique ; la notion se limite à la règle 68-95-99,7.
 5. derivcomp : ajouter des formes d'épreuve (sin²(7x), quotient à dénominateur au carré à simplifier) ?
+
+## 6. 3e « prête pour le test » (03.12.2026, /contenu ; rapport `archive/contenu_3c_03-12.md`)
+
+Chapitres 2 à 6 de 3e (28 notions) au standard : morceau « 14o » de `src/riche_col34.js` (3e Collège seule), VARX
+`f.co = [14]`, `f.only`, `PRET14` ; niveaux = difficulté (1 = automatismes de 3e, 2–3 = épreuves semestrielles 3MA1 / 3MA2,
+4 = défis existants) ; ≥ 3 techniques et ≥ 4 formes par niveau (contrôle `chapPret14`, `tests/ref_matu.js`) ; TECH et COMPS de 3e.
+Niveau MA1 / MA2 : formes de `HORS_MA1` (asymptote oblique) jamais tirées en MA1 (≥ 3 formes par niveau en MA1).
+Formes nouvelles (33) tirées des étalons : E-3.2-1 (Horner, cubique / trinôme), E-3.2-2 (conjuguée (c − √(c² − kx²))/x²),
+S3A Ex. 1d (tan(ax)/(bx), sin(ax)/(bx), sin(ax)/(x² + bx)), E-3.2-5 adapté MA1 (√(x² + ax) − √(x² + bx)), S3A Ex. 2
+(construire une fonction depuis ses asymptotes), E-3.2-3 (trou, asymptote horizontale de trinômes, position), E-3.2-4
+(prolongement par continuité), S3A Ex. 5 (continue ou non, trois morceaux), E-3.3-1 (quotient en h), E-3.3-2 (sin²(ax),
+(x² + p)(qx² + r)ⁿ, quotient au carré simplifié, ∛(x²) + c/x), S3A Ex. 8 / S3B Ex. 7 (vrai ou faux justifié, tangentes
+horizontales), E-3.5-1 et E-3.5-2 (machines), E-3.5-3 (au moins une somme donnée en n lancers), anagrammes à lettres
+répétées, factorielles, incompatibles, arbre à deux branches, point de partage, alignement avec paramètre, position de deux droites.
+Le reste = formes du 24–25.11 réparties par difficulté (une forme peut servir à deux niveaux voisins).
+Non traité : chapitre 1 « Prérequis » (notions de 2e reprises : polyfact, expo et log n'ont qu'une forme par niveau en 3e).
+
+## 7. 4e « prête pour le test » (03.12.2026, /contenu ; rapport `archive/contenu_4c_03-12.md`)
+
+Chapitres 1 à 7 de 4e (28 notions, dont 10 MA2 entières : intparties, intsubst, eqdiff, densite, approxnorm, les 3 notions
+des complexes, les 2 des suites et séries) au standard : morceau « 15o » de `src/riche_col34.js` (4e Collège seule), VARX `f.co = [15]`,
+`f.only`, `PRET15` ; niveaux = difficulté (1 = automatismes de 4e, 2–3 = épreuves 4MA1 / 4MA2 de Sismondi, déc. 2023,
+4 = défis existants au niveau de la maturité, présents pour les 28 notions) ; ≥ 3 techniques et ≥ 4 formes par niveau
+(contrôle `chapPret15`, `tests/ref_matu.js`, MA2 et MA1) ; TECH et COMPS de 4e.
+Formes nouvelles (25) tirées des étalons : E-4.1-1 (5x² + 3/x³, (c − kx)ⁿ, cos(x/m) + eᵏˣ, k/(ax − b)), S4A Ex. 3b
+(cos x · sinⁿ x), E-4.1-2 (nombre c du théorème de la moyenne), E-4.1-3 (aire entre x, x/m² et k/x = k ln m), solide creux
+entre √(ax) et x, E-4.1-4 (œuf c·√(x²(L − x))), E-4.1-5 ((ax + b) sin x par parties ; x = r sin t), S4B Ex. 1a
+(ln(ax + 1)/(ax + 1)), ln(x + a) − ln(x − b) = ln k, E-4.2-4 (modèle à partir de deux mesures), E-4.2-1 et S4B Ex. 5
+(extremums de (a − x)²/eˣ et (b − x²)/eˣ), E-4.2-2 (maximum de a·x·e^(−bx²)), E-4.2-3 / S4A Ex. 8d (vrai ou faux : F
+primitive de f), S4B Ex. 7a (xy' − ny = αxⁿ⁺¹ − βxⁿ⁻¹), E-4.3-1 (A·X = B), E-4.3-3 (puissances d'un cisaillement),
+E-4.3-2 (projection orthogonale sur y = mx), E-4.4-1 (stylos de 4 couleurs, Bayes), E-4.4-3 (mise équitable), E-4.4-4
+(exactement k fois une somme de deux dés), S4B Ex. 7b (z(az² + bz + c) = 0).
+Le reste = formes du 24–25.11 réparties par difficulté (une forme de niveau 2 peut servir au niveau 1 quand il fallait
+une 3e technique : ex. valeur moyenne, probabilités totales, équation du 1er degré dans ℂ).
+Non traité : statistique descriptive sans nouvelle forme (étalon E-4.4-5 tiré du référentiel, aucune épreuve sur le disque).

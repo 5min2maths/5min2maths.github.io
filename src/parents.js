@@ -26,6 +26,18 @@ const Parents = {
     if (typeof window.ensurePacks === "function") { try { await window.ensurePacks(raw.p); } catch (e) {} }
     return { raw, s: Backup.unpack(raw, raw.t || day()) };
   },
+  ansShow(a, q) { try { return typeof previewHtml === "function" ? previewHtml(String(a), { ...(q.spec || {}), final: true }) : esc(a); } catch (e) { return esc(a); } },
+  ask(q, x, N) {
+    x = x || {}; const L = [];
+    const txt = String(q.q || "").replace(/\\\(.*?\\\)/g, " x ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const Ls = typeof LESSONS !== "undefined" && LESSONS[q.id], regle = Ls && Ls.titre ? Ls.titre : this.label(q.id);
+    if (x.a) L.push(`<li>${N} avait répondu ${this.ansShow(x.a, q)}. Demandez : « Comment as-tu trouvé ça ? »</li>`);
+    else L.push(`<li>« Montre-moi ce que tu as fait. »</li>`);
+    if (q.parts || txt.length > 120) L.push(`<li>« Qu'est-ce qu'on cherche ? Quelles données de l'énoncé servent ? »</li>`);
+    else if (q.fig) L.push(`<li>« Montre-moi sur la figure ce qu'on connaît et ce qu'on cherche. »</li>`);
+    else L.push(`<li>« Quelle règle s'applique ici ? »${regle ? ` <span class="muted">(pour vous : ${esc(regle)})</span>` : ""}</li>`);
+    return `<div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small">${L.join("")}</ul></div>`;
+  },
   label(id) { const n = typeof NOTIONS !== "undefined" && NOTIONS.find((x) => x.id === id); return (n && n.label) || ""; },
   /* Question du carnet, telle que l'enfant l'a vue (même exigence qu'en séance au CO, comme showCode). */
   problem(code) {
@@ -39,13 +51,13 @@ const Parents = {
   /* Résumé de la semaine (7 jours jusqu'à la photo), sans Mathélo, sans heures, sans liste d'erreurs. */
   week(s, t) {
     const w = Engine.week(s, t), lim = addDays(t, -6);
-    const dates = new Set((s.history || []).filter((x) => x && x.n > 0 && x.date >= lim && x.date <= t).map((x) => x.date));
+    const dates = new Set((s.history || []).filter((x) => x && x.n > 0 && x.t !== 0 /* 09.12 : jour avec essai (règle du filon) */ && x.date >= lim && x.date <= t).map((x) => x.date));
     const days = [...Array(7)].map((_, i) => addDays(t, i - 6)).map((d) => ({ d, on: dates.has(d) }));
     const ids = [];
     for (const [cid, r] of Object.entries(s.comps || {})) { const id = cid.split(":")[0]; if (r && r.last && r.last >= lim && r.last <= t && !ids.includes(id) && this.label(id)) ids.push(id); }
     const now = (s.now && Array.isArray(s.now.ids) ? s.now.ids : []).filter((id) => this.label(id));
     let fete = null;
-    if (w.cons.length) fete = { ic: "🏅", txt: "Une notion maîtrisée : <b>" + esc(this.label(w.cons[0]) || "") + "</b>" + (w.cons.length > 1 ? " (et " + (w.cons.length - 1) + " autre" + (w.cons.length > 2 ? "s" : "") + ")" : "") + "." };
+    if (w.cons.length) fete = { ic: "🏅", txt: "Consolidé cette semaine : <b>" + esc(this.label(w.cons[0]) || "") + "</b>" + (w.cons.length > 1 ? " (et " + (w.cons.length - 1) + " autre" + (w.cons.length > 2 ? "s" : "") + ")" : "") + "." };
     else if (w.fixed) fete = { ic: "✨", txt: w.fixed > 1 ? w.fixed + " pépites polies : des erreurs réussies à nouveau du premier coup." : "Une pépite polie : une erreur réussie à nouveau du premier coup." };
     else if (w.ups.length) fete = { ic: "📈", txt: "Un progrès en <b>" + esc(w.ups[0].label) + "</b>." };
     else if (w.days) fete = { ic: "💪", txt: w.days + " jour" + (w.days > 1 ? "s" : "") + " de pratique : c'est l'effort qui compte." };
@@ -89,7 +101,7 @@ async function screenParentShare() {
   h(`${brand}<h2>Envoyer à <span class="mark">mes parents</span></h2>
   <p class="muted">Tes parents recevront un lien. Il s'ouvre sur leur téléphone, sans compte. Rien n'est gardé sur un serveur : tout est dans le lien.</p>
   <div class="card flat stack par-see"><b>👀 Ce qu'ils verront</b><ul class="plain par-list">
-    <li>✅ Combien de jours tu t'es entraîné·e cette semaine, et combien de pépites tu as trouvées et polies</li>
+    <li>✅ Combien de jours d'entraînement cette semaine, et combien de pépites tu as trouvées et polies</li>
     <li>✅ Les notions que tu as travaillées (leur nom, pas tes résultats)</li>
     <li>✅ Une réussite à fêter</li>
     <li>✅ ${nC ? (nC > 1 ? nC + " problèmes de tes pépites à polir, pour les résoudre" : "1 problème de tes pépites à polir, pour le résoudre") + " avec toi (avec des indices, pas la réponse d'abord)" : "Rien à polir : pas de problème à résoudre ensemble"}</li>
@@ -124,7 +136,7 @@ async function parentImport(code) {
   h(`${brand}<div class="eyebrow">👪 Espace parent</div><p class="muted">Ouverture…</p>`);
   let o;
   try { o = await Parents.open(code); } catch (e) {
-    h(`${brand}<div class="eyebrow">👪 Espace parent</div><div class="card flat stack"><h3>Ce lien est incomplet</h3><p class="small muted">Il a peut-être été coupé en le copiant. Demandez à votre enfant de vous le renvoyer depuis l'app : Mon trésor → « 👪 Envoyer à mes parents ».</p></div><button class="btn-primary btn-big" id="pxback">Retour</button>`);
+    h(`${brand}<div class="eyebrow">👪 Espace parent</div><div class="card flat stack"><h3>Ce lien est incomplet</h3><p class="small muted">Il a peut-être été coupé en le copiant. Demandez à votre enfant de vous le renvoyer depuis l'app : Mon butin → « 👪 Envoyer à mes parents ».</p></div><button class="btn-primary btn-big" id="pxback">Retour</button>`);
     document.getElementById("pxback").onclick = () => (Parents.load().kids.length ? (history.replaceState(null, "", "#parent"), screenParentView(null)) : parExit());
     return;
   }
@@ -179,6 +191,10 @@ async function screenParentView(id, opt = {}) {
     return `<details class="par-fold"><summary>📘 Rappel de cours : ${Ls.titre}</summary><div class="small"><p>${Ls.intro || ""}</p><p>${Ls.regle}</p>${ex ? `<p class="muted">Exemple : ${ex}</p>` : ""}</div></details>`;
   };
   const STEPS = pbs.map((p) => (p.q.guide && p.q.guide.length ? p.q.guide.map((g) => `<div>${g.ask}</div>${g.sol ? `<details class="par-fold"><summary class="small">Réponse de cette étape</summary><div class="small">${g.sol}</div></details>` : ""}`) : (splitSol(p.q.sol) || []).map((t2) => `<div>${t2}</div>`)));
+  /* 29.11 soir (enseignant : « trop générique, pas applicable dans tous les cas ») : étape 1 propre au problème —
+     sa réponse si on la connaît (« Comment as-tu trouvé … ? »), puis UNE question selon le genre : problème en situation,
+     figure, ou calcul (avec le nom de la règle pour le parent). */
+  const askHtml = (p) => Parents.ask(p.q, p.x, N);
   const pbHtml = (p, i) => {
     const q = p.q, x = p.x, lab = Parents.label(q.id);
     const steps = STEPS[i];
@@ -186,7 +202,7 @@ async function screenParentView(id, opt = {}) {
     return `<details class="card flat stack par-pb" ${i === 0 ? "open" : ""}><summary><b>Problème ${i + 1}</b>${lab ? ` · <span class="small">${esc(lab)}</span>` : ""}</summary>
       <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
       ${q.parts ? `<ol class="small">${q.parts.map((pp) => `<li>${pp.label}</li>`).join("")}</ol>` : ""}
-      <div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small"><li>« Qu'est-ce qu'on cherche ? »</li><li>« Qu'est-ce que tu sais déjà, dans l'énoncé ? »</li><li>« Tu peux m'expliquer comment tu t'y es pris·e ? »</li></ul></div>
+      ${askHtml(p)}
       ${steps.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si ${N} bloque.</span><div class="par-hints" data-n="0"></div><button type="button" class="btn-sec small par-next" data-pb="${i}">Indice suivant (1 sur ${steps.length})</button></div>` : ""}
       ${trap}
       ${lessonOf(q.id)}
@@ -196,7 +212,7 @@ async function screenParentView(id, opt = {}) {
   h(`${brand}<div class="eyebrow">👪 Espace parent${opt.preview ? " · aperçu" : ""}</div>${tabs}
   <h2>La semaine de <span class="mark">${N}</span></h2>
   <p class="small muted">Photo du ${Parents.fmt(t)}${s.profile && SYSTEMS[s.profile.system] ? " · " + esc(gradeName(s.profile)) : ""} · lecture seule</p>
-  ${age > Parents.OLD ? `<div class="card flat par-old"><b>⏳ Cette photo date de ${age} jours.</b><p class="small">Demandez à ${N} de vous renvoyer un lien : dans l'app, Mon trésor → « 👪 Envoyer à mes parents ».</p></div>` : ""}
+  ${age > Parents.OLD ? `<div class="card flat par-old"><b>⏳ Cette photo date de ${age} jours.</b><p class="small">Demandez à ${N} de vous renvoyer un lien : dans l'app, Mon butin → « 👪 Envoyer à mes parents ».</p></div>` : ""}
   ${opt.preview ? `<div class="card flat par-old"><b>Aperçu</b><p class="small">Voici exactement ce que verront tes parents.</p></div>` : ""}
   <div class="card stack par-week"><div class="eyebrow">📅 Sa semaine</div>
     <div class="par-days" aria-label="${W.n} jours de pratique sur 7">${W.days.map((d) => `<span class="${d.on ? "on" : ""}" title="${Parents.fmt(d.d)}">${JR[new Date(d.d + "T12:00:00").getDay()]}</span>`).join("")}</div>
@@ -216,11 +232,11 @@ async function screenParentView(id, opt = {}) {
     ${H ? `<details class="par-fold"><summary>📜 Une histoire à lui raconter : ${H.titre}</summary><div class="small"><p>${H.txt}</p></div></details>` : ""}
   </div>` : ""}
   <div class="card flat stack par-tips"><div class="eyebrow">💡 Pour l'accompagner</div><ul class="plain par-list small">
-    <li><b>Valorisez l'effort</b>, pas le résultat : « Tu t'es entraîné·e 4 jours, bravo. »</li>
+    <li><b>Valorisez l'effort</b>, pas le résultat : « 4 jours d'entraînement, bravo. »</li>
     <li><b>Laissez ${N} expliquer</b> : c'est en expliquant qu'on comprend.</li>
     <li><b>Ne donnez pas la réponse</b> : un indice, une question, puis on attend.</li></ul></div>
   ${opt.preview ? `<button class="btn-primary btn-big" id="pxback">Retour</button>` : `<div class="card flat stack par-manage"><b>Sur ce téléphone</b>
-    <span class="small muted">Rien n'est envoyé sur Internet : la page lit le lien reçu. Chaque semaine, ${N} peut vous renvoyer un nouveau lien depuis l'app (Mon trésor → « 👪 Envoyer à mes parents »).</span>
+    <span class="small muted">Rien n'est envoyé sur Internet : la page lit le lien reçu. Chaque semaine, ${N} peut vous renvoyer un nouveau lien depuis l'app (Mon butin → « 👪 Envoyer à mes parents »).</span>
     <details class="par-fold"><summary>Coller un lien reçu</summary><textarea class="code-box" id="ppaste" rows="3" placeholder="https://…#parent=…"></textarea><button type="button" class="btn-sec small" id="ppgo">Ouvrir</button></details>
     <div class="row par-row"><button type="button" class="btn-ghost small" id="pren">Renommer</button><button type="button" class="btn-ghost small" id="pdel">Retirer ${N} de ce téléphone</button></div></div>
     <button class="btn-primary btn-big" id="pxback">Quitter l'espace parent</button>`}`);
@@ -242,7 +258,7 @@ async function screenParentView(id, opt = {}) {
 }
 function screenParentEmpty() {
   h(`${brand}<div class="eyebrow">👪 Espace parent</div><h2>Accompagner <span class="mark">sans surveiller</span></h2>
-  <div class="card flat stack"><p>Votre enfant vous envoie un lien depuis l'app : Mon trésor → « 👪 Envoyer à mes parents ». En l'ouvrant, vous voyez sa semaine, un problème à résoudre ensemble et une activité à faire en famille.</p>
+  <div class="card flat stack"><p>Votre enfant vous envoie un lien depuis l'app : Mon butin → « 👪 Envoyer à mes parents ». En l'ouvrant, vous voyez sa semaine, un problème à résoudre ensemble et une activité à faire en famille.</p>
   <p class="small muted">Pas de compte, rien n'est envoyé sur Internet : tout est dans le lien, et reste sur ce téléphone.</p>
   <label for="ppaste"><b>Vous avez reçu un lien ?</b></label><textarea class="code-box" id="ppaste" rows="3" placeholder="https://…#parent=…"></textarea><button type="button" class="btn-primary" id="ppgo">Ouvrir</button></div>
   <button class="btn-ghost" id="pxback">Retour</button>`);

@@ -8,6 +8,10 @@ téléphone, code de la question (reproductible dans l'app : …/#q-<code>), én
 Les figures signalées par le robot (suivi/robot/dernier.json, problèmes « figure… ») sont encadrées en rouge avec le
 motif, et regroupées en tête. Appelé à la fin de tools/bot_eleve.py (routine de nuit) ; à la main :
 python3 tools/galerie.py [--n 1] [--seed 20261124]
+
+30.11 (/contenu figures) : python3 tools/galerie.py --suspects [--n 6] [--only volcone,trigcercle,balayage]
+→ suivi/galerie/suspects.html : planche réduite aux CAS SUSPECTS (tirages ordinaires + tirages aux bornes + balayage des
+solides et des angles, contrôle automatique tests/figcheck.js), une figure par ligne, en grand, lisible sur un téléphone.
 """
 import datetime, html, json, re, subprocess, sys
 from pathlib import Path
@@ -40,8 +44,8 @@ def problemes_figures():
     return out
 
 
-def dump(n, seed, codes, limite=300):
-    url = f"file://{PAGE}#seed={seed}&n={n}&codes={','.join(c for c in codes if re.fullmatch(r'[a-z0-9]+-[1-4]-[a-z0-9]+', c))}"
+def dump(n, seed, codes, limite=300, extra=""):
+    url = f"file://{PAGE}#seed={seed}&n={n}&codes={','.join(c for c in codes if re.fullmatch(r'[a-z0-9]+-[1-4]-[a-z0-9]+', c))}{extra}"
     try:
         r = subprocess.run(["timeout", "-k", "5", str(limite), "chromium", "--headless", "--disable-gpu", "--no-sandbox", "--window-size=1200,900",
                             "--virtual-time-budget=600000", "--dump-dom", url], capture_output=True, text=True, timeout=limite + 30)
@@ -84,8 +88,35 @@ def build(n, seed, flags):
     return doc, info, marques
 
 
+def suspects(n, seed, only):
+    dom = dump(n, seed, [], limite=500, extra="&mode=suspects" + (f"&only={only}" if only else ""))
+    m = dom and re.search(r'<main id="gal">(.*)</main>', dom, re.S)
+    o = dom and re.search(r'<pre id="out"[^>]*>(.*?)</pre>', dom, re.S)
+    if not m or not o or not o.group(1).strip():
+        raise SystemExit("galerie --suspects : page incomplète (délai dépassé ?)")
+    info = json.loads(html.unescape(o.group(1)))
+    css = (ROOT / "src" / "style.css").read_text()
+    galcss = re.search(r'<style id="galcss">(.*?)</style>', PAGE.read_text(), re.S).group(1)
+    titre = f"Figures suspectes — {datetime.date.today().strftime('%d.%m.%Y')}"
+    doc = (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+           f"<title>{titre}</title><style>{css}</style><style>{galcss}</style></head><body><main id=\"gal\">{m.group(1)}</main></body></html>")
+    OUT.mkdir(parents=True, exist_ok=True)
+    f = OUT / "suspects.html"
+    f.write_text(doc)
+    types = ", ".join(f"{v} {k}" for k, v in info["types"].items())
+    print(f"Figures suspectes : {info['suspects']} sur {info['figures']} figures dessinées ({types}) → {f}")
+    if info.get("erreurs"):
+        print(f"  {len(info['erreurs'])} erreur(s) : " + " ; ".join(info["erreurs"][:5]))
+    return info
+
+
 def main():
     a = sys.argv
+    if "--suspects" in a:
+        sync_scripts()
+        suspects(int(a[a.index("--n") + 1]) if "--n" in a else 6, a[a.index("--seed") + 1] if "--seed" in a else datetime.date.today().strftime("%Y%m%d"),
+                 a[a.index("--only") + 1] if "--only" in a else "")
+        return
     n = int(a[a.index("--n") + 1]) if "--n" in a else 2
     seed = a[a.index("--seed") + 1] if "--seed" in a else datetime.date.today().strftime("%Y%m%d")
     sync_scripts()

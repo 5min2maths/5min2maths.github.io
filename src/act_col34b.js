@@ -507,24 +507,24 @@
         exemple: ["Classes \\([10 \\,;\\, 20[\\), \\([20 \\,;\\, 30[\\), \\([30 \\,;\\, 40[\\) d'effectifs 4, 6, 4 : \\(\\bar x = \\frac{15 \\cdot 4 + 25 \\cdot 6 + 35 \\cdot 4}{14} = 25\\).", "\\(\\bar x = 30\\), \\(\\overline{x^2} = 925\\) : \\(\\sigma = \\sqrt{925 - 900} = 5\\).", "\\(\\bar x = 20\\), \\(\\sigma = 5\\), \\(y = 3x + 40\\) : \\(\\bar y = 100\\), \\(\\sigma_y = 15\\)."],
         piege: "Ajouter \\(b\\) à toutes les valeurs déplace la moyenne mais ne change pas l'écart-type." },
       predict: { q: "Classes [10 ; 20[ (effectif 4) et [20 ; 30[ (effectif 6). Pour calculer la moyenne, on remplace chaque classe par…", choices: ["son centre (15 et 25)", "sa borne inférieure (10 et 20)", "son effectif"], good: 0,
-        why: "Le centre représente au mieux les valeurs de la classe : x̄ = (15 · 4 + 25 · 6) ÷ 10 = 21." },
-      defis: ["Classes [10 ; 20[, [20 ; 30[, [30 ; 40[ d'effectifs 4, 6 et n. Règle n pour que la moyenne vaille 25.", "Une série a x̄ = 20 et σ = 5. On transforme chaque valeur par y = ax + b. Règle a et b pour obtenir ȳ = 100 et σ_y = 15."],
+        why: "Le centre représente au mieux les valeurs de la classe : \\(\\bar{x}\\) = (15 · 4 + 25 · 6) ÷ 10 = 21." },
+      defis: ["Classes [10 ; 20[, [20 ; 30[, [30 ; 40[ d'effectifs 4, 6 et n. Règle n pour que la moyenne vaille 25.", "Une série a \\(\\bar{x} = 20\\) et σ = 5. On transforme chaque valeur par y = ax + b. Règle a et b pour obtenir \\(\\bar{y} = 100\\) et σ_y = 15."],
       play: slide({
         ctl: (s) => (s ? [{ k: "a", lab: "a", min: 0.5, max: 4, step: 0.5 }, { k: "b", lab: "b", min: -20, max: 60, step: 10 }] : [{ k: "n", lab: "Effectif n de [30 ; 40[", min: 0, max: 12 }]),
         init: (s) => (s ? { a: 1, b: 0 } : { n: 1 }),
         fig: (st, s) => {
-          if (!s) { const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N; return graph({ xr: [5, 45], yr: [-0.5, 13], gx: 5, lx: 10, gy: 1, ly: 2, H: 190, polys: bars([[15, 4], [25, 6], [35, n]], 10), vl: [[m, "f-accent"]], txt: [[m, 12.2, "x̄"]], lab: "histogramme des trois classes et moyenne" }); }
+          if (!s) { const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N; return graph({ xr: [5, 45], yr: [-0.5, 13], gx: 5, lx: 10, gy: 1, ly: 2, H: 190, polys: bars([[15, 4], [25, 6], [35, n]], 10), vl: [[m, "f-accent"]], txt: [[m, 12.2, "moyenne"]], lab: "histogramme des trois classes et moyenne" }); }
           const y1 = 15 * st.a + st.b, y2 = 25 * st.a + st.b, m = 20 * st.a + st.b, sd = 5 * st.a;
-          return graph({ xr: [-20, 180], yr: [-0.5, 7], gx: 10, lx: 40, gy: 1, ly: 2, H: 170, polys: bars([[15, 5], [25, 5]], 3, "f-soft").concat(bars([[y1, 5], [y2, 5]], 3 * st.a)), vl: [[m, "f-accent"]], segs: [[m - sd, 6, m + sd, 6, "f-accent", 2]], txt: [[m, 6.4, "ȳ ± σ"]], lab: "série de départ (clair) et série transformée" }); },
+          return graph({ xr: [-20, 180], yr: [-0.5, 7], gx: 10, lx: 40, gy: 1, ly: 2, H: 170, polys: bars([[15, 5], [25, 5]], 3, "f-soft").concat(bars([[y1, 5], [y2, 5]], 3 * st.a)), vl: [[m, "f-accent"]], segs: [[m - sd, 6, m + sd, 6, "f-accent", 2]], txt: [[m, 6.4, "moyenne ± σ"]], lab: "série de départ (clair) et série transformée" }); },
         out: (st, s) => {
-          if (s) return "ȳ = a·x̄ + b = " + nb(st.a) + " · 20 " + sg(st.b).trim() + " = <b>" + nb(20 * st.a + st.b) + "</b><br>σ_y = |a|·σ = " + nb(st.a) + " · 5 = <b>" + nb(5 * st.a) + "</b>";
+          if (s) return "<span style='text-decoration:overline'>y</span> = a·<span style='text-decoration:overline'>x</span> + b = " + nb(st.a) + " · 20 " + sg(st.b).trim() + " = <b>" + nb(20 * st.a + st.b) + "</b><br>σ_y = |a|·σ = " + nb(st.a) + " · 5 = <b>" + nb(5 * st.a) + "</b>";
           const n = st.n, N = 10 + n, m = (60 + 150 + 35 * n) / N, q = (225 * 4 + 625 * 6 + 1225 * n) / N, sd = Math.sqrt(q - m * m);
-          return "x̄ = (15 · 4 + 25 · 6 + 35 · " + n + ") ÷ " + N + " = <b>" + nb(+m.toFixed(2)) + "</b><br>moyenne des carrés = (15² · 4 + 25² · 6 + 35² · " + n + ") ÷ " + N + " ≈ " + nb(+q.toFixed(2)) + "<br>σ = √(moyenne des carrés − x̄²) ≈ <b>" + nb(+sd.toFixed(2)) + "</b>"; },
+          return "<span style='text-decoration:overline'>x</span> = (15 · 4 + 25 · 6 + 35 · " + n + ") ÷ " + N + " = <b>" + nb(+m.toFixed(2)) + "</b><br>moyenne des carrés = (15² · 4 + 25² · 6 + 35² · " + n + ") ÷ " + N + " ≈ " + nb(+q.toFixed(2)) + "<br>σ = √(moyenne des carrés − moyenne²) ≈ <b>" + nb(+sd.toFixed(2)) + "</b>"; },
         goal: [(st) => (st.n === 4 ? "n = 4 : (60 + 150 + 140) ÷ 14 = 350 ÷ 14 = 25. Avec 4 valeurs de chaque côté, la série est symétrique autour de 25." : ""),
           (st) => (st.a === 3 && st.b === 40 ? "a = 3 étire la série (σ × 3 = 15), b = 40 la décale sans changer la dispersion : 3 · 20 + 40 = 100." : "")],
         miss: (st, s) => (s ? (st.a === 3 ? "Bon écart-type : b décale toutes les valeurs sans changer la dispersion. Règle b pour la moyenne." : "σ_y = |a| · 5 : seul a change la dispersion.") : "On veut (210 + 35n) ÷ (10 + n) = 25."),
-        ask: [{ q: "Une série a pour moyenne x̄ = 30 et pour moyenne des carrés 925. Tape son écart-type σ.", ans: 5, ok: "σ = √(925 − 30²) = √25 = 5.", no: "σ = √(moyenne des carrés − x̄²)." },
-          { q: "Températures : x̄ = 20 °C, σ = 5 °C. En degrés Fahrenheit (y = 1,8x + 32), tape σ_y.", ans: 9, ok: "σ_y = 1,8 · 5 = 9 °F ; le + 32 ne change pas l'écart-type.", no: "σ_y = |a| · σ : le terme b n'intervient pas." }] }),
+        ask: [{ q: "Une série a pour moyenne \\(\\bar{x} = 30\\) et pour moyenne des carrés 925. Tape son écart-type σ.", ans: 5, ok: "σ = √(925 − 30²) = √25 = 5.", no: "σ = √(moyenne des carrés − moyenne²)." },
+          { q: "Températures : \\(\\bar{x}\\) = 20 °C, σ = 5 °C. En degrés Fahrenheit (y = 1,8x + 32), tape σ_y.", ans: 9, ok: "σ_y = 1,8 · 5 = 9 °F ; le + 32 ne change pas l'écart-type.", no: "σ_y = |a| · σ : le terme b n'intervient pas." }] }),
     },
   });
 
@@ -536,7 +536,7 @@
   const toi = (cp, wins) => hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(cp[s] + "<br>" + tu(x)), wins });
   Object.assign(ACTIVE, {
     derivth: {
-      retiens: { regle: "Rolle : si \\(f(a) = f(b)\\), il existe \\(c\\) entre \\(a\\) et \\(b\\) avec \\(f'(c) = 0\\). Lagrange : il existe \\(c\\) avec \\(f'(c) = \\frac{f(b) - f(a)}{b - a}\\), la tangente parallèle à la corde. On trouve \\(c\\) en résolvant cette équation.", exemple: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f'(c) = 2c - 6 = 0\\), \\(c = 3\\).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : corde de pente \\(\\frac{1}{4}\\), \\(\\frac{1}{2\\sqrt{c}} = \\frac{1}{4}\\), \\(c = 4\\)."], piege: "\\(c\\) n'est pas toujours le milieu de l'intervalle (ici 5, mais \\(c = 4\\))." },
+      retiens: { regle: "Rolle : si \\(f(a) = f(b)\\), il existe \\(c\\) entre \\(a\\) et \\(b\\) avec \\(f'(c) = 0\\). Lagrange : il existe \\(c\\) avec \\(f'(c) = \\frac{f(b) - f(a)}{b - a}\\), la tangente parallèle à la corde. On trouve \\(c\\) en résolvant cette équation.", exemple: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f'(c) = 2c - 6 = 0\\), \\(c = 3\\).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : corde de pente \\(\\frac{1}{4}\\), \\(\\frac{1}{2\\sqrt{c}} = \\frac{1}{4}\\), \\(c = 4\\)."], piege: "\\(c\\) n'est pas toujours le milieu de l'intervalle : pour \\(\\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\), le milieu est 5, mais \\(c = 4\\)." /* 29.11 (commentaire de l'auteur, « ici 5, mais c = 4 » ambigu : de quoi 5 est-il le milieu ?) */ },
       predict: { q: "La courbe de \\(f(x) = |x|\\) a une pointe en 0. Est-elle dérivable en 0 ?", choices: ["non : les pentes à gauche (−1) et à droite (1) diffèrent", "oui, car elle est continue", "oui, et f'(0) = 0"], good: 0,
         why: "f est continue en 0, mais ses deux demi-tangentes ont les pentes −1 et 1 : pas de tangente unique, pas de dérivée. Continue n'implique pas dérivable." },
       defis: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f(1) = f(5)\\). Trouve \\(c\\) avec \\(f'(c) = 0\\) (Rolle).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : trouve \\(c\\) où la tangente est parallèle à la corde (Lagrange)."],
@@ -603,9 +603,9 @@
       retiens: { regle: "Suite arithmétique : \\(u_n = u_1 + (n - 1)r\\) et \\(S_n = \\frac{n(u_1 + u_n)}{2}\\). Géométrique : \\(u_n = u_1q^{n - 1}\\) et \\(S_n = u_1\\frac{q^n - 1}{q - 1}\\).", exemple: ["\\(1 + 3 + 5 + \\ldots + 29\\) : \\(29 = 1 + (n - 1) \\cdot 2\\), \\(n = 15\\) termes.", "\\(S = \\frac{15 \\cdot (1 + 29)}{2} = 225\\)"], piege: "De \\(u_1\\) à \\(u_n\\), on ajoute la raison \\(n - 1\\) fois." },
       predict: { q: "Combien vaut \\(1 + 2 + 3 + \\ldots + 100\\) ?", choices: ["5'050", "10'000", "5'000"], good: 0,
         why: "Gauss : on groupe 1 + 100, 2 + 99, … : 50 paires de somme 101, donc 5'050 = 100 · 101 ÷ 2." },
-      defis: ["Combien de termes dans \\(1 + 3 + 5 + \\ldots + 29\\) ?", "Calcule cette somme."],
+      defis: ["Combien de termes dans \\(1 + 3 + 5 + \\ldots + 29\\) ?", "Calcule la somme \\(1 + 3 + 5 + \\ldots + 29\\)."], /* 03.12 (commentaire suitegeom-2 : « on ne voit pas la somme ») */
       play: toi(["u_n = 1 + (n − 1) · 2 = 29", "S = n(premier + dernier) ÷ 2"],
-        [W(15, "1 + 2(n − 1) = 29 donne n = 15."), W(225, "15 · (1 + 29) ÷ 2 = 225 (c'est aussi 15²).")]),
+        [W(15, "\\(1 + 2(n - 1) = 29\\) donne \\(n = 15\\)."), W(225, "\\(\\frac{15 \\cdot (1 + 29)}{2} = 225\\) (c'est aussi \\(15^2\\)).")]),
     },
     serie: {
       retiens: { regle: "Si \\(|q| < 1\\), \\(u_0 + u_0q + u_0q^2 + \\ldots = \\frac{u_0}{1 - q}\\). Un nombre périodique est une telle série.", exemple: ["\\(1 + \\frac{1}{2} + \\frac{1}{4} + \\ldots = \\frac{1}{1 - \\frac{1}{2}} = 2\\)", "\\(0{,}\\overline{36} = \\frac{36}{100} \\cdot \\frac{1}{1 - \\frac{1}{100}} = \\frac{36}{99} = \\frac{4}{11}\\)"], piege: "La formule ne vaut que pour \\(|q| < 1\\) ; sinon la somme n'a pas de limite." },

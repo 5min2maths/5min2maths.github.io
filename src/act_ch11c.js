@@ -111,11 +111,11 @@
     },
     repere: {
       predict: { q: "Où se trouve le point (−3 ; 2) ?", choices: ["en haut à gauche", "en bas à droite", "en haut à droite"], good: 0, why: "La 1re coordonnée (abscisse) se lit horizontalement : −3, à gauche. La 2e (ordonnée) verticalement : 2, en haut." },
-      defis: ["A(−4 ; 2) et B(6 ; 2) : abscisse du milieu de [AB] ?", "Distance entre C(1 ; 1) et D(1 ; −6) ?", "Symétrique de P(3 ; −5) par rapport à l'axe des abscisses : son ordonnée ?"],
+      defis: ["A(−4 ; 2) et B(6 ; 2) : abscisse du milieu de [AB] ?", "Distance entre C(1 ; 1) et D(1 ; −6) ?", "Symétrique de P(3 ; −5) par rapport à l'axe des abscisses : son ordonnée ?", /* 04.12 (audit robustesse : en 11e, les questions de repère partent d'une fonction) */ "Pour f(x) = 2x − 1, la colonne x = 3 du tableau de valeurs donne le couple (3 ; y) : que vaut y ? Le point (3 ; y) est sur la droite de f."],
       play: hunt({ ask: true, label: "Ta réponse",
-        blank: (s) => { const X = (v) => 160 + v * 20, Y = (v) => 80 - v * 10; let g = L(20, 80, 300, 80) + L(160, 5, 160, 155); const pts = [[[-4, 2, "A"], [6, 2, "B"]], [[1, 1, "C"], [1, -6, "D"]], [[3, -5, "P"]]][s]; for (const [a, b, n] of pts) g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>` + (X(a) > 230 ? T(X(a) - 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "end", 11) : T(X(a) + 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "start", 11)); /* 24.11 : près du bord droit, étiquette à gauche (« B(6 ; 2 » coupé) */ return svg(320, 160, g, "repère"); },
-        show: (x, s) => plain(["milieu : (−4 + 6) ÷ 2", "même abscisse : on compte de 1 à −6", "symétrie par rapport à l'axe horizontal : l'abscisse reste, l'ordonnée change de signe"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
-        wins: [W(1, "(−4 + 6) ÷ 2 = 1."), W(7, "1 − (−6) = 7."), W(5, "Le symétrique est (3 ; 5).")] }),
+        blank: (s) => { const X = (v) => 160 + v * 20, Y = (v) => 80 - v * 10; let g = L(20, 80, 300, 80) + L(160, 5, 160, 155); const pts = [[[-4, 2, "A"], [6, 2, "B"]], [[1, 1, "C"], [1, -6, "D"]], [[3, -5, "P"]], [[0, -1, "E"], [1, 1, "F"]]][s]; for (const [a, b, n] of pts) g += `<circle cx="${X(a)}" cy="${Y(b)}" r="4" class="f-dot"/>` + (X(a) > 230 ? T(X(a) - 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "end", 11) : T(X(a) + 8, Y(b) - 6, (n + "(" + a + " ; " + b + ")").replace(/-/g, "−"), "start", 11)); /* 24.11 : près du bord droit, étiquette à gauche (« B(6 ; 2 » coupé) */ return svg(320, 160, g, "repère"); },
+        show: (x, s) => plain(["milieu : (−4 + 6) ÷ 2", "même abscisse : on compte de 1 à −6", "symétrie par rapport à l'axe horizontal : l'abscisse reste, l'ordonnée change de signe", "f(3) = 2 · 3 − 1 (E et F sont deux autres points de la droite)"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
+        wins: [W(1, "(−4 + 6) ÷ 2 = 1."), W(7, "1 − (−6) = 7."), W(5, "Le symétrique est (3 ; 5)."), W(5, "f(3) = 2 · 3 − 1 = 5 : le couple (3 ; 5) du tableau est le point à placer.")] }),
     },
     tabval: {
       predict: { q: "f(x) = 2x − 3. Combien vaut f(−1) ?", choices: ["−5", "−1", "5"], good: 0, why: "On remplace x par −1 : 2 · (−1) − 3 = −2 − 3 = −5." },
@@ -152,7 +152,11 @@
     },
     carres: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\).", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)"] },
+      retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\). Sous une racine, on calcule d'abord ce qui est dessous. Cube : \\(a^3 = a \\cdot a \\cdot a\\), et la racine cubique le défait.", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)", "\\(\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\), pas \\(6 + 8\\)", "\\(\\sqrt[3]{64} = 4\\) car \\(4 \\cdot 4 \\cdot 4 = 64\\)"] },
+      /* 05.12 (/contenu, audit du 04.12 : leçon partielle) : les questions de 11e demandent aussi √(a² + b²), des cubes et des racines cubiques) */
+      plus: [{ d: "Calcule \\(\\sqrt{6^2 + 8^2}\\).", ans: 10, ok: "6² + 8² = 36 + 64 = 100, et √100 = 10. Ce n'est pas 6 + 8 = 14 : on calcule d'abord sous la racine.", no: "Calcule d'abord ce qui est sous la racine : 6² + 8², puis prends la racine." },
+        { d: "Calcule \\(\\sqrt[3]{64}\\) : quel nombre, multiplié trois fois par lui-même, donne 64 ?", ans: 4, ok: "4 · 4 · 4 = 64 : la racine cubique de 64 vaut 4.", no: "Essaie 2 · 2 · 2, puis 3 · 3 · 3, puis 4 · 4 · 4…" },
+        { d: "Un dé cubique a un volume de \\(64\\ \\text{cm}^3\\). Quelle est l'aire totale de ses six faces (en cm²) ?", ans: 96, ok: "Arête : 4 cm (4 · 4 · 4 = 64, la question d'avant) ; une face : 16 cm² ; six faces : 96 cm².", no: "Trouve d'abord l'arête (quel nombre au cube donne 64 ?), puis l'aire d'une face, puis multiplie par 6." }],
       predict: { q: "Combien vaut 0,3² ?", choices: ["0,9", "0,09", "0,6"], good: 1, why: "0,3 · 0,3 = 0,09 : deux chiffres après la virgule. Élever au carré, c'est multiplier par lui-même, pas par 2 ni par 3." },
       defis: ["Quel nombre positif a pour carré 144 ?", "Quel nombre positif a pour carré 121 ?", "Quel est le plus grand entier dont le carré est inférieur à 200 ?"],
       play: hunt({ ask: true, label: "Ta réponse",

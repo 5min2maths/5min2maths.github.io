@@ -49,4 +49,6 @@ echo "$P" | grep -aq "ÉCHEC" && annule "échec du test de chargement"
 CH=$(git status --porcelain -- $CHEMINS | grep -v -e ' tests/_syntaxe.html$' -e ' tests/_probe.py$')
 [ -z "$CH" ] || annule "fichiers modifiés pendant les tests (non testés) :
 $(echo "$CH" | head -10)"
-git push -q && echo "publié : $(git log --oneline -1)"
+git push -q && echo "publié : $(git log --oneline -1)" && git tag "pub-$(date +%Y-%m-%d-%H%M)" 2>/dev/null
+# 11.12 (MUST 16, correctif rapide) : chaque publication réussie reçoit une étiquette LOCALE pub-AAAA-MM-JJ-HHMM (non poussée),
+# pour revenir à la version précédente en une commande (tools/correctif_rapide.md).

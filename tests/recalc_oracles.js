@@ -1413,10 +1413,25 @@ const RECALC = (() => {
     return /Abscisse de B'/.test(lab) ? 2 * h - bx : /Ordonnée de C'/.test(lab) ? 2 * k - cy : /Aire/.test(lab) ? Math.abs((bx - ax) * (cy - ay) - (cx - ax) * (by - ay)) / 2 : null; });
   DF("isom", /envoie le point B\((-?\d+) ; (-?\d+)\) sur le point C\((-?\d+) ; (-?\d+)\)\. Un sommet du motif est A\((-?\d+) ; (-?\d+)\)/, (g, lab) => { const [bx, by, cx, cy, ax, ay] = g.map(nn);
     return /Abscisse de A'(?!')/.test(lab) ? ax + cx - bx : /Ordonnée de A'/.test(lab) ? ay + cy - by : /A''/.test(lab) ? ax + 2 * (cx - bx) : null; });
-  /* numer (9e, perco) */
-  const romVal = (s) => { const V = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 }; let t = 0; for (let i = 0; i < s.length; i++) t += V[s[i]] < (V[s[i + 1]] || 0) ? -V[s[i]] : V[s[i]]; return t; };
-  DF("numer", /(?:inscription|la date|construction :) ([MDCLXVI]{3,}) \./, (g, lab) => { const v = romVal(g[0]); return /Année/.test(lab) ? v : /jusqu'en 2026/.test(lab) ? 2026 - v : /symboles/.test(lab) ? g[0].length : null; });
-  DF("numer", /en binaire : ([01]+) (?:puis|et) ([01]+) \./, (g, lab) => { const a = parseInt(g[0], 2), b = parseInt(g[1], 2); return lab.startsWith("a)") ? a : lab.startsWith("b)") ? b : /somme/.test(lab) ? a + b : null; });
+  /* numer (9e, perco) ; 07.12 soir : défis romain et binaire retirés (maths curieuses), billets et relais (base 60) ajoutés */
+  DF("numer", /retrait de ([\d']+) francs en billets de 1000, 100 et 10 francs/, (g, lab) => { const n = nn(g[0]), a = Math.floor(n / 1000), b = Math.floor((n % 1000) / 100), c = Math.floor((n % 100) / 10);
+    return /que des billets de 100/.test(lab) ? Math.floor(n / 100) : /billets de 1000/.test(lab) ? a : /en tout/.test(lab) ? a + b + c + (n % 10) : null; });
+  DF("numer", /relais court trois étapes en (.+?)\./, (g, lab) => { const D = [...g[0].matchAll(/(?:(\d+) h )?(\d+) min (\d+) s/g)]; if (D.length !== 3) return NaN; const S = D.reduce((t, m) => t + 3600 * (+m[1] || 0) + 60 * +m[2] + +m[3], 0);
+    return /en secondes/.test(lab) ? S : /minutes après/.test(lab) ? Math.floor((S % 3600) / 60) : /heures complètes \?/.test(lab) ? Math.floor(S / 3600) : null; });
+  /* numer niveaux 2 et 3 (07.12 soir) : formes de 9e recalculées depuis l'énoncé */
+  {
+    const eg = (t) => { const c = (re) => { const m = re.exec(t); return m ? +m[1] : 0; }; return 1000 * c(/(\d+) fleurs? de lotus/) + 100 * c(/(\d+) cordes? enroulées?/) + 10 * c(/(\d+) anses?/) + c(/(\d+) bâtons?/); };
+    const dig = (n) => String(n).split("").reduce((s, z) => s + +z, 0);
+    T("numer", /Dans le nombre ([\d']+), que vaut le chiffre (\d) \?/, (n, d) => { const s = String(nn(n)), i = s.indexOf(d); return s.split(d).length !== 2 ? NaN : +d * 10 ** (s.length - 1 - i); }, { raw: true });
+    T("numer", /Dans ([\d']+), on remplace le chiffre (\d) par un (\d)\. De combien le nombre (augmente|diminue)/, (n, d, e, sens) => { const s = String(nn(n)), i = s.indexOf(d); if (s.split(d).length !== 2 || (sens === "augmente") !== (+e > +d)) return NaN; return Math.abs(+e - +d) * 10 ** (s.length - 1 - i); }, { raw: true });
+    T("numer", /Combien de (dizaines|centaines|milliers) y a-t-il en tout dans ([\d']+) \?/, (u, n) => Math.floor(nn(n) / { dizaines: 10, centaines: 100, milliers: 1000 }[u]), { raw: true });
+    T("numer", /a fabriqué ([\d']+) vis\. On les range dans des \S+ de (\d+) vis\. Combien de \S+ \S+ remplit-on/, (n, k) => Math.floor(nn(n) / nn(k)), { raw: true });
+    T("numer", /n'a pas regroupé ses symboles : il a écrit (.+?)\. Quel nombre a-t-il écrit/, (t) => eg(/il a écrit (.+?)\. Quel/.exec(t)[1]), { text: true });
+    T("numer", /le premier s'écrit avec (.+?) ; le second avec (.+?)\. On écrit leur somme avec le moins de symboles/, (t) => { const m = /le premier s'écrit avec (.+?) ; le second avec (.+?)\. On/.exec(t); const S = eg(m[1]) + eg(m[2]); return S > 9999 ? NaN : dig(S); }, { text: true });
+    T("numer", /formé de (\d+) milliers, (\d+) centaines et (\d+) unités\. Combien contient-il de centaines en tout/, (a, b, u) => Math.floor((1000 * a + 100 * b + u) / 100));
+    T("numer", /(\d+) h (\d+) min (\d+) s\. Combien de secondes cela fait-il en tout/, (h, m, s) => 3600 * h + 60 * m + s);
+    T("numer", /([\d']+) secondes\. On écrit cette durée en heures, minutes et secondes : combien de minutes y a-t-il après les heures complètes/, (n) => Math.floor((nn(n) % 3600) / 60), { raw: true });
+  }
   DF("numer", /un scribe écrit un nombre avec (.+?)\./, (g, lab) => { const c = (re) => { const m = re.exec(g[0]); return m ? +m[1] : 0; }, n = 1000 * c(/(\d+) fleurs? de lotus/) + 100 * c(/(\d+) cordes? enroulées?/) + 10 * c(/(\d+) anses?/) + c(/(\d+) bâtons?/), ds = (x) => String(x).split("").reduce((s, z) => s + +z, 0);
     return /Quel est ce nombre/.test(lab) ? n : /a-t-il utilisés/.test(lab) ? ds(n) : /double/.test(lab) ? ds(2 * n) : null; });
   /* approxnorm (4e Collège, ch4c_trous) : table de Φ contrôlée, z recalculé */
@@ -1843,7 +1858,7 @@ const RECALC = (() => {
     return v ? (v[0] * v[0]) / k : m ? m[0] ** 2 : D2 ? Math.sqrt(k * D2[0]) : null; });
   DF("valnum", /tombe d'environ d = 5t\^2 mètres/, (g, lab) => { const t = lm(lab, /pour t = (\d+(?:,\d+)?) s/), m = lm(lab, /multipliée par (\d+)/), D2 = lm(lab, /chute de (\d+) m/);
     return t ? 5 * t[0] ** 2 : m ? m[0] ** 2 : D2 ? Math.sqrt(D2[0] / 5) : null; });
-  DF("valnum", /F = 1,8 · C \+ 32/, (g, lab) => { const c = lm(lab, /pour C = ([-−]?\d+)/), f = lm(lab, /indique (\d+(?:,\d+)?) °F/), k = lm(lab, /hausse de (\d+) °C/);
+  DF("valnum", /F = 1,8 · C \+ 32/, (g, lab) => { const c = lm(lab, /pour C = ([-−]?\d+(?:,\d+)?)/) /* 01.12 : C décimal (défi de 9e « fahrenheit-c », 37,5 °C) */, f = lm(lab, /indique (\d+(?:,\d+)?) °F/), k = lm(lab, /hausse de (\d+) °C/);
     return c ? 1.8 * c[0] + 32 : f ? (f[0] - 32) / 1.8 : k ? 1.8 * k[0] : null; });
   const PV = (P0, h, b, lab, aOf) => { const P2 = P0 * (1 + h / 100) * (1 - b / 100); return pick(lab, { a: aOf(P2), b: (P2 / P0 - 1) * 100, c: { v: (P0 / P2 - 1) * 100, st: 0.1 } }); };
   DF("pctvar", rs("vélo coûte # CHF\\. Son prix augmente de # %, puis il est soldé à -(\\d+) %"), (g, lab) => PV(...g.map(nn), lab, (x) => x));
@@ -1873,7 +1888,10 @@ const RECALC = (() => {
   const posR = (a, b, c) => (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
   DF("probeq2", rs("photo de # cm sur # cm est entourée d'un cadre de largeur x\\. L'ensemble mesure # cm²"), (g, lab) => { const [w, h, A] = g.map(nn); return pick(lab, { a: w * h, b: posR(4, 2 * (w + h), w * h - A), c: A - w * h }); });
   DF("probeq2", rs("deux nombres entiers positifs consécutifs vaut #\\."), (g, lab) => { const n = posR(1, 1, -nn(g[0])); return pick(lab, { a: n, b: n + 1, c: n * n + (n + 1) ** 2 }); });
-  DF("probeq2", rs("carré de # cm de côté en allongeant chaque côté de x cm\\. Son aire augmente alors de # cm²"), (g, lab) => { const [c, D] = g.map(nn), x = posR(1, 2 * c, -D); return pick(lab, { a: c * c, b: x, c: 4 * (c + x) }); });
+  DF("probeq2", rs("carré de # cm de côté en allongeant chaque côté de x cm\\. Son aire augmente alors de # cm²"), (g, lab) => { const [c, D] = g.map(nn), x = posR(1, 2 * c, -D);
+    /* 28.11 soir (grands problèmes, src/defis_sec2.js) : version en 4 parties, lue par le libellé (aire du nouveau carré, aire doublée) */
+    if (/nouveau carré \(cm²\)/.test(lab)) return (c + x) ** 2; if (/aire double/.test(lab)) return c * (Math.SQRT2 - 1);
+    return pick(lab, { a: c * c, b: x, c: 4 * (c + x) }); });
   DF("litelab", /rectangle a une largeur x cm et une longueur x \+ (\d+) cm/, (g, lab) => { const k = nn(g[0]), x = lm(lab, /pour x = (\d+)/), P = lm(lab, /périmètre de (\d+) cm/);
     return pick(lab, { a: x ? 4 * x[0] + 2 * k : null, b: x ? x[0] * (x[0] + k) : null, c: P ? (P[0] - 2 * k) / 4 : null }); });
   DF("litelab", /triangle isocèle a une base de x cm, et ses deux autres côtés mesurent chacun x \+ (\d+) cm/, (g, lab) => { const k = nn(g[0]), x = lm(lab, /pour x = (\d+)/), P = lm(lab, /périmètre (?:de|vaut) (\d+) cm/);
@@ -2016,7 +2034,12 @@ const RECALC = (() => {
   DF("ensembles", rs("On donne A = \\[§ ; §\\[ et B = \\]§ ; §\\]"), (g, lab) => ENSO(...g.map(nn), lab));
   DF("ensembles", rx("ouvert de # h \\(compris\\) à # h \\(non compris\\) ; Léo est libre après # h \\(non compris\\) et jusqu'à # h \\(compris\\)"), (g, lab) => ENSO(...g.map(nn), lab));
   DF("ensembles", rx("jeunes de # ans \\(compris\\) à # ans \\(non compris\\)\\. Le tarif « jeune adulte » s'applique au-delà de # ans \\(non compris\\) et jusqu'à # ans \\(compris\\)"), (g, lab) => ENSO(...g.map(nn), lab));
-  DF("trinfact", /B\(x\) = (-[^(]+?) \(en milliers/, (g, lab) => { const c = pl2(g[0]); if (!c) return null; const s = -c[1] / (2 * c[0]); return pick(lab, { b: s, c: c[0] * s * s + c[1] * s + c[2] }); });
+  DF("trinfact", /B\(x\) = (-[^(]+?) \(en milliers/, (g, lab) => { const c = pl2(g[0]); if (!c) return null; const s = -c[1] / (2 * c[0]);
+    /* 28.11 soir : lu par le libellé (version en 4 parties de src/defis_sec2.js : zéros, sommet, maximum) */
+    const z = qroots(c[0], c[1], c[2]).sort((u, v) => u - v);
+    if (/^\S+ Plus petite production/.test(lab)) return z.length === 2 ? z[0] : NaN; if (/^\S+ Plus grande production/.test(lab)) return z.length === 2 ? z[1] : NaN;
+    if (/plus grand bénéfice/.test(lab)) return s; if (/Bénéfice maximal/.test(lab)) return c[0] * s * s + c[1] * s + c[2];
+    return pick(lab, { b: s, c: c[0] * s * s + c[1] * s + c[2] }); });
   DF("trinfact", /sa hauteur vaut h\(x\) = (-[^(]+?) \(m\)/, (g, lab) => { const c = pl2(g[0]); if (!c) return null; const r = rq(...c), s = -c[1] / (2 * c[0]); return pick(lab, { a: Math.max(...r), b: s, c: c[0] * s * s + c[1] * s + c[2] }); });
   DF("trinfact", /On considère P\(x\) = ([^.]+)\./, (g, lab) => { const c = pl2(g[0]); if (!c) return null; const r = rq(...c), m = lm(lab, /P\((-?\d+)\)/); let k = 0; for (let x = -60; x <= 60; x++) if (c[0] * x * x + c[1] * x + c[2] < 0) k++;
     return pick(lab, { a: r[0] + r[1], b: k, c: m ? c[0] * m[0] ** 2 + c[1] * m[0] + c[2] : null }); });
@@ -2052,6 +2075,9 @@ const RECALC = (() => {
   DF("ineq", rx("en moyenne # points par match sur ses # premiers matchs\\. \\S+ vise une moyenne d'au moins # points"), (g, lab) => { const [m, n, M0] = g.map(nn); return pick(lab, { a: n * m, b: (n + 1) * M0 - n * m, c: ce(((n + 2) * M0 - n * m) / 2) }); });
   DF("f2expr", rs("sommet S\\(§ ; §\\) et passe par le point \\(§ ; §\\)"), (g, lab) => { const [h, k, x1, y1] = g.map(nn), a = (y1 - k) / (x1 - h) ** 2; return pick(lab, { a, c: a * h * h + k }); });
   DF("f2expr", rx("pieds sont au sol, à # m l'un de l'autre, et son sommet est à # m de haut"), (g, lab) => { const [w, H] = g.map(nn), h = w / 2, a = -H / (h * h), L = lm(lab, /large de (\d+) m/), y = lm(lab, /à (\d+(?:,\d+)?) m de haut/);
+    /* 28.11 soir (grands problèmes, src/defis_sec2.js) : version en 4 parties, lue par le libellé */
+    const yAt = (x) => H + a * x * x, wy = lm(lab, /Largeur de l'arche à (\d+(?:,\d+)?) m de hauteur/), dp = lm(lab, /à (\d+(?:,\d+)?) m d'un pied/), cw = lm(lab, /camion de (\d+(?:,\d+)?) m de large/);
+    if (wy) return 2 * Math.sqrt((wy[0] - H) / a); if (dp) return yAt(h - dp[0]); if (cw) return yAt(cw[0] / 2);
     return pick(lab, { a, b: L ? a * ((L[0] / 2) ** 2 - h * h) : null, c: y ? Math.sqrt(y[0] / a + h * h) : null }); });
   DF("f2expr", rx("il est à # m au-dessus de la route ; il est fixé au sommet de deux pylônes de # m, à # m de part et d'autre"), (g, lab) => { const [h0, H, d] = g.map(nn), a = (H - h0) / (d * d), x = lm(lab, /à (\d+) m du milieu/), y = lm(lab, /à (\d+(?:,\d+)?) m de haut/);
     return pick(lab, { a, b: x ? h0 + a * x[0] ** 2 : null, c: y ? Math.sqrt((y[0] - h0) / a) : null }); });
@@ -2357,6 +2383,8 @@ const RECALC = (() => {
   DX("appllin", /pour matrice A = pmatrix/, (g, lab, txt, x) => { const m = /pmatrix\} (-?\d+) & (-?\d+) \\\\ (-?\d+) & (-?\d+) \\end/.exec(x.raw); if (!m) return null; const [a, b, c, d] = m.slice(1).map(Number), det = a * d - b * c;
     const S = lm(lab, /triangle d'aire (\d+(?:,\d+)?)/), im = /dont l'image est \((-?\d+) ; (-?\d+)\)/.exec(txt);
     if (im) { const p = nn(im[1]), q = nn(im[2]); return pick(lab, { a: det, b: (p * d - b * q) / det, c: (a * q - p * c) / det }); }
+    /* 03.12 : problème de la matrice de rang 1 (appllin-4, matrice écrite en pmatrix depuis le 03.12 ; avant : « (a ; b | c ; d) » en texte) */
+    if (det === 0 && !S && b !== 0 && a !== 0) return pick(lab, { a: -a / b, b: c / a, c: a + b, d: c + d });
     return pick(lab, { a: det, b: Math.abs(det), c: S ? Math.abs(det) * S[0] : null }); });
   DF("condbayes", rx("Une maladie touche # % de la population\\. Un test est positif chez # % des malades et chez # % des personnes saines"), (g, lab) => { const [pi, se, fp] = g.map((t) => nn(t) / 100), pT = pi * se + (1 - pi) * fp;
     return pick(lab, { a: 100 * pT, b: (100 * pi * se) / pT, c: (100 * pi * se * se) / (pi * se * se + (1 - pi) * fp * fp) }); });

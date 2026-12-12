@@ -15,7 +15,25 @@ window.fetch = () => Promise.resolve(new Response("{}")); if (navigator.sendBeac
       notion du catalogue a son générateur et donne des questions de chaque niveau sans erreur (une page fille par classe).
    Données : tests/_poids_data.js, écrit par build.py. Contrôle d'équivalence complet avec les sources (mêmes questions,
    leçons, registres de la classe) : python3 tools/poids.py ordre (lancé par tools/run_tests.sh). */
-const PLAFOND_KO = { nouveau: 740, 11: 1355, 12: 1435, "13mp": 1790, fr8: 2060 }; /* gzip ; mesures du 27.11 (agent ordre) : 696, 1290, 1369, 1741, 2011 ; 27.11 soir : 722 avec le logo Pépite² de l en-tête, plafond 740 ; 28.11 : 1324 (11e) et 1402 (1re) avec les figures de /contenu figures (105 formes) et la carte Mon niveau → plafonds 1355 et 1435 (même marge ≈ 30 Ko) */
+/* BUDGET DE POIDS (06.12 soir, /entretien poids ; détails, mesures et historique : tools/poids.md § « Budget par classe »).
+   Premier chargement (index.html + segments de la classe + start.js, Ko gzip) = MESURE du 06.12 soir + MARGE_KO, marge de budget
+   COMMUNE à toutes les fusions jusqu'au gel du 20.12. RÈGLE : on ne relève plus un plafond à « mesure + 1 » ou « + 2 » à
+   chaque fusion (≈ 60 relèvements du 29.11 au 06.12). Une fusion consomme la marge ; marge épuisée = alléger ailleurs (sortir
+   du premier chargement ce qui n'y sert pas, voir tools/poids.md) ou décision explicite de l'enseignant, notée dans
+   tools/poids.md (jamais ici en commentaire). Le résultat affiche la marge restante de chaque classe (« reste N »). */
+const MARGE_KO = 15; /* marge de budget jusqu'au 20.12 ; à revoir au gel (tools/poids.md) */
+const PLAFOND_KO = { /* mesures du 06.12 soir (master 91005f6) */ nouveau: 722 + MARGE_KO, 9: 1118 + MARGE_KO, 10: 1333 + MARGE_KO, 11: 1445 + MARGE_KO, 12: 1549 + MARGE_KO, 13: 1620 + MARGE_KO, 14: 1748 + MARGE_KO, 15: 1864 + MARGE_KO, "12mp": 1496 + MARGE_KO, "13mp": 1481 + MARGE_KO, "14mp": 1875 + MARGE_KO, "15mp": 1990 + MARGE_KO, fr6: 1655 + MARGE_KO, fr7: 1689 + MARGE_KO, fr8: 1720 + MARGE_KO, fr9: 1745 + MARGE_KO, fr10: 2051 + MARGE_KO, fr11: 2041 + MARGE_KO, fr12: 2034 + MARGE_KO };
+/* 09.12 (/app ; décision de l'enseignant du 08.12) : plafond « tous chapitres vus » (élève qui a travaillé tous les chapitres
+   différés, tous chargés) = MESURE du 08.12 (master fb198ee, mesurée le 09.12 par /app sur ce commit) + 15 Ko. Classes sans
+   chapitre différé (9e, 10e, France) : même poids que le premier chargement, déjà plafonné. Détails : tools/poids.md. */
+const MARGE_TV_KO = 15;
+/* 09.12 soir (décision de l'enseignant) : + 12 Ko pour la 11e et la 1re–4e Collège = notions litecr, litinterp, litequiv
+   (11FA2.01, .04, .05, morceau ch11_litt.js@1 ≈ 18 Ko gzip, catalogue du Collège = classes antérieures comprises). */
+const LIT11_KO = 12;
+const PLAFOND_TV_KO = { 11: 1450 + MARGE_TV_KO + LIT11_KO, 12: 1565 + MARGE_TV_KO + LIT11_KO, 13: 1637 + MARGE_TV_KO + LIT11_KO, 14: 1757 + MARGE_TV_KO + LIT11_KO, 15: 1873 + MARGE_TV_KO + LIT11_KO, "12mp": 1513 + MARGE_TV_KO, "13mp": 1499 + MARGE_TV_KO, "14mp": 1894 + MARGE_TV_KO, "15mp": 2009 + MARGE_TV_KO,
+  /* 10.12 (/entretien ; décision de l'enseignant du 09.12 soir, point 6) : France découpée en chapitres (3e, 2nde, 1re, Tle) =
+     MESURE de master 530899c (avant l'allègement du 10.12) + 15 Ko, comme le Collège. Détails : tools/poids.md. */
+  fr9: 1760 + MARGE_TV_KO, fr10: 2043 + MARGE_TV_KO, fr11: 2017 + MARGE_TV_KO, fr12: 2035 + MARGE_TV_KO };
 const PROFILS = {
   9: { system: "CH", grade: 9, track: "college" }, 10: { system: "CH", grade: 10, track: "college" }, 11: { system: "CH", grade: 11, track: "college" },
   12: { system: "CH", grade: 12, track: "college" }, 13: { system: "CH", grade: 13, track: "college" }, 14: { system: "CH", grade: 14, track: "college" },
@@ -32,7 +50,7 @@ else mere();
 
 function charge(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => ko(new Error(src)); document.body.appendChild(s); }); }
 
-function cleDe(p) { return p.system === "FR" ? "FR" : p.grade + (p.track === "mp" && p.grade >= 12 ? "mp" : ""); }
+function cleDe(p) { return p.system === "FR" ? (p.grade === 6 ? "FR6" : p.grade === 7 ? "FR5" : p.grade === 8 ? "FR4" : p.grade === 9 ? "FR3" : p.grade <= 9 ? "FRc" : p.grade === 10 ? "FR10" : p.grade === 11 ? "FR11" : p.grade === 12 ? "FR12" : "FRl") : p.grade + (p.track === "mp" && p.grade >= 12 ? "mp" : ""); }
 function segsDe(p) { return p ? POIDS.classes[cleDe(p)] : POIDS.commun; }
 
 /* Page fille : une classe, ses segments dans l'ordre, puis toutes les notions du catalogue. */
@@ -61,16 +79,39 @@ function mere() {
   const fails = [], ok = (c, m) => { if (!c && fails.length < 40) fails.push(m); };
   const F = POIDS.files, lignes = [];
   /* 1. plafonds */
-  const premier = (p) => ["index.html"].concat(segsDe(p).map((i) => POIDS.seg[i][0]), ["start.js"]);
+  /* 08.12 (/entretien, CHAPITRES À LA DEMANDE ; tools/poids.md § « Chapitres à la demande ») : premier chargement = élève de la
+     classe sans chapitre en cours ni notion travaillée : sans les chapitres différés (POIDS.chap), chargés à la demande. Le
+     plafond porte sur lui ; « tous chapitres vus » (élève qui a travaillé tous les chapitres) est affiché, et plafonné
+     depuis le 09.12 (PLAFOND_TV_KO, décision de l'enseignant du 08.12). */
+  /* 0. 11.12 (/entretien) : CSS publié minifié (tools/minijs.py minicss) ≡ CSS source : mêmes règles lues par Chromium (cssText) */
+  if (!POIDS.css) ok(false, "POIDS.css absent (build.py) : CSS publié non contrôlé");
+  else {
+    const regles = (t) => { const st = document.createElement("style"); st.media = "not all"; st.textContent = t; document.head.appendChild(st);
+      const r = [...st.sheet.cssRules].map((x) => x.cssText); st.remove(); return r; };
+    const a = regles(POIDS.css[0]), b = regles(POIDS.css[1]);
+    ok(a.length > 100 && a.join("\n") === b.join("\n"), "CSS publié différent du CSS source (" + a.length + " / " + b.length + " règles" + (a.length === b.length ? ", 1re différence : " + (a.find((x, i) => x !== b[i]) || "").slice(0, 120) : "") + ")");
+    ok(POIDS.css[1].length < POIDS.css[0].length, "CSS publié pas plus léger que la source");
+  }
+  const CH = POIDS.chap || {};
+  const premier = (p, tv) => ["index.html"].concat(segsDe(p).filter((i) => tv || !CH[i]).map((i) => POIDS.seg[i][0]), ["start.js"]);
   const ko = (fs, i) => Math.round(fs.reduce((a, f) => a + (F[f] ? F[f][i] : NaN), 0) / 1024);
   for (const [k, max] of Object.entries(PLAFOND_KO)) {
     const fs = premier(k === "nouveau" ? null : PROFILS[k]), g = ko(fs, 1);
     ok(g <= max, k + " : premier chargement " + g + " Ko gzip > plafond " + max + " Ko");
-    lignes.push(k + " " + g + " Ko");
+    const tv = ko(premier(k === "nouveau" ? null : PROFILS[k], true), 1);
+    const tvMax = PLAFOND_TV_KO[k]; if (tvMax) ok(tv <= tvMax, k + " : tous chapitres vus " + tv + " Ko gzip > plafond " + tvMax + " Ko"); /* 09.12 */
+    lignes.push(k + " " + g + " Ko (reste " + (max - g) + ")" + (tv !== g ? " ; tous chapitres vus " + tv + " Ko" + (tvMax ? " (reste " + (tvMax - tv) + ")" : "") : ""));
   }
   const fx = POIDS.x.flatMap((i) => POIDS.seg[i][2]);
   for (const f of ["histoire.js", "curieux.js", "presente.js"]) ok(fx.indexOf(f) >= 0, f + " doit être dans le paquet x");
+  ok(fx.some((f) => /^riche_11c\.js@/.test(f)), "sujet blanc EVACOM (src/riche_11c.js, morceau « x ») doit être dans le paquet x"); /* 02.12 */
   ok(Object.values(POIDS.classes).concat([POIDS.commun]).every((L) => L.every((i) => POIDS.x.indexOf(i) < 0)), "paquet x requis avant le premier écran");
+  /* 04.12 (/app) : code des visualisations (src/visu.js, morceau « v ») chargé à la demande, jamais avant le premier écran ;
+     registre (titres, VISU.mount) dans le code commun */
+  const fv = (POIDS.v || []).flatMap((i) => POIDS.seg[i][2]);
+  ok(fv.some((f) => /^visu\.js@/.test(f)), "code des visualisations (src/visu.js, morceau « v ») doit être dans le paquet v");
+  ok(POIDS.seg.some((s) => s[1] === "" && s[2].indexOf("visu.js") >= 0), "registre des visualisations (début de src/visu.js) doit être dans le code commun");
+  ok(Object.values(POIDS.classes).concat([POIDS.commun]).every((L) => L.every((i) => (POIDS.v || []).indexOf(i) < 0)), "paquet v requis avant le premier écran");
   /* 2. segments = liste JS, dans l'ordre ; classes : sous-suites croissantes */
   const pub = POIDS.seg.flatMap((s) => s[2]).concat(["app.js"]);
   ok(pub.join() === POIDS.JS.join(), "segments mis bout à bout ≠ liste JS de build.py");

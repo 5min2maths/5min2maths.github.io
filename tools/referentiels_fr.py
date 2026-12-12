@@ -167,7 +167,10 @@ def parse_lycee(text, classe):
                 grp = ""
                 while i < len(L):
                     t = L[i].strip()
-                    if t in doms: break
+                    # 04.12 (/contenu, 2nde) : en 2nde, les automatismes ont aussi des groupes « Géométrie », « Statistiques »,
+                    # « Probabilités » (titres homonymes des domaines) : on ne s'arrête qu'au vrai domaine, suivi de « Objectifs ».
+                    # 1re et Tle inchangées (leur découpage reste celui d'avant).
+                    if t in doms and not (classe == "2nde" and not any(L[j].strip() == "Objectifs" for j in range(i + 1, min(i + 4, len(L))))): break
                     if t and not t.startswith("−") and len(t) < 50 and not t.endswith((".", ";", ":")) and not L[i].startswith("   "):
                         grp = t
                     elif t.startswith("−"):
@@ -235,7 +238,7 @@ DOCS = [
     ("lycee_2026_2nde_GT.pdf", "ly", "2nde", "BO n° 14 du 2 avril 2026 : en vigueur dès 2026-2027"),
     ("lycee_2026_1re_specialite.pdf", "ly", "1re", "BO n° 14 du 2 avril 2026 : spécialité, en vigueur dès 2026-2027"),
     ("lycee_2026_1re_maths_integrees_ens_sci.pdf", "ly", "1re-ES", "BO n° 14 du 2 avril 2026 : mathématiques intégrées à l'enseignement scientifique (élèves sans spécialité)"),
-    ("lycee_2026_Tle_specialite.pdf", "ly", "Tle", "BO n° 14 du 2 avril 2026 : spécialité, en vigueur dès 2027-2028 (programme 2019 en 2026-2027)"),
+    ("lycee_2019_Tle_specialite.pdf", "ly19", "Tle", "BO spécial n° 8 du 25 juillet 2019 : spécialité, en vigueur en 2026-2027 (le programme 2026 entre en Tle en 2027-2028) — 05.12 nuit, erreur corrigée (avant : programme 2026)"),
     ("lycee_2026_Tle_maths_complementaires.pdf", "ly", "Tle-comp", "BO n° 14 du 2 avril 2026 : option maths complémentaires, dès 2027-2028"),
     ("lycee_2019_Tle_maths_expertes.pdf", "ly", "Tle-exp", "BO spécial n° 8 du 25 juillet 2019 : option maths expertes (pas de nouveau texte publié au BO du 2 avril 2026)"),
 ]
@@ -254,7 +257,7 @@ CLASSES = {
     "2nde": {"label": "2nde générale et technologique", "age": "15-16 ans", "harmos": "1re sec. II (Collège / MP1)", "cycle": "lycée", "app": 10},
     "1re": {"label": "1re générale, spécialité mathématiques", "age": "16-17 ans", "harmos": "2e sec. II", "cycle": "lycée", "app": 11},
     "1re-ES": {"label": "1re générale, mathématiques intégrées à l'enseignement scientifique", "age": "16-17 ans", "harmos": "2e sec. II", "cycle": "lycée", "app": 11},
-    "Tle": {"label": "Terminale générale, spécialité mathématiques (programme 2026)", "age": "17-18 ans", "harmos": "3e sec. II", "cycle": "lycée", "app": 12},
+    "Tle": {"label": "Terminale générale, spécialité mathématiques (programme 2019, en vigueur en 2026-2027)", "age": "17-18 ans", "harmos": "3e sec. II", "cycle": "lycée", "app": 12},
     "Tle-comp": {"label": "Terminale, option mathématiques complémentaires (programme 2026)", "age": "17-18 ans", "harmos": "3e sec. II", "cycle": "lycée", "app": 12},
     "Tle-exp": {"label": "Terminale, option mathématiques expertes (programme 2019)", "age": "17-18 ans", "harmos": "3e-4e sec. II", "cycle": "lycée", "app": 12},
 }
@@ -264,6 +267,41 @@ DOM_LABEL = {"NC": "Nombres et calculs", "GM": "Grandeurs et mesures", "EG": "Es
              "GE": "Géométrie", "AG": "Algèbre et géométrie", "SP": "Statistiques et probabilités", "PS": "Probabilités et statistique",
              "CX": "Nombres complexes", "AR": "Arithmétique", "GR": "Graphes et matrices", "VL": "Variation linéaire",
              "VE": "Variation exponentielle", "AI": "Analyse de l'information chiffrée", "PA": "Phénomènes aléatoires", "MQ": "Modélisation quadratique"}
+
+# 05.12 nuit (/contenu, Tle française) : en 2026-2027, la Tle suit le programme 2019 (BO spécial n° 8 du 25 juillet 2019 ; le
+# programme 2026 n'entre en Tle qu'en 2027-2028). Mise en page différente du texte 2026 : titres de section précédés de la
+# puce U+F0B7, capacités précédées de U+F02D, sommaire sans indentation. Mêmes codes de domaine (AG, AN, SP, AP).
+def parse_lycee_2019(text, classe):
+    L = text.split("\n")
+    doms = {"Algèbre et géométrie": "AG", "Analyse": "AN", "Probabilités": "SP", "Algorithmique et programmation": "AP", "Vocabulaire ensembliste et logique": "VL"}
+    k0 = [i for i, l in enumerate(L) if l.strip() == "Programme"][1]
+    items, dom, sub, i = [], None, None, k0 + 1
+    while i < len(L):
+        s = L[i].strip()
+        if s in doms:
+            dom, sub = doms[s], None
+        elif s[:1] == "\uf0b7":
+            t = s[1:].strip()
+            if t not in ("Objectifs", "Histoire des mathématiques"): sub = t
+        elif s.startswith("Capacités attendues") and dom:
+            i += 1
+            while i < len(L):
+                t = L[i].strip()
+                if t.startswith(STOP) or t[:1] == "\uf0b7" or t in doms: break
+                if t[:1] == "\uf02d":
+                    txt = t[1:].strip(); i += 1
+                    while i < len(L):
+                        u = L[i].strip()
+                        if not u or u[:1] in ("\uf02d", "\uf0b7") or u.startswith(STOP) or u in doms or u.startswith("©"): break
+                        if not noisy(L[i]): txt += " " + u
+                        i += 1
+                    items.append({"classe": classe, "domaine": dom, "theme": sub or "", "groupe": "", "texte": clean(txt)})
+                    continue
+                i += 1
+            continue
+        i += 1
+    return items
+
 
 INFINITIF = re.compile(r"^(?:L’|L'|S’|S')?\w+(?:er|ir|re|oir|dre)\b|^(?:Il|À partir|Exemples|Pour|Dans|Sur|Fonctions|Lois)\b")
 
@@ -276,7 +314,7 @@ def collect():
             print("introuvable :", f, file=sys.stderr); continue
         else:
             t = pdftext(f)
-            its = parse_cycle(t, c) if kind == "cycle" else parse_attendus(t, c + "-2019") if kind == "att" else parse_lycee(t, c)
+            its = parse_cycle(t, c) if kind == "cycle" else parse_attendus(t, c + "-2019") if kind == "att" else parse_lycee_2019(t, c) if kind == "ly19" else parse_lycee(t, c)
         groups = {(x["classe"], x["groupe"]) for x in its}
         for x in its:
             x["source"] = f
@@ -291,14 +329,42 @@ def collect():
     for x in items:
         k = (x["classe"], x["domaine"]); seen[k] = seen.get(k, 0) + 1
         x["code"] = "%s.%s.%02d" % (x["classe"], x["domaine"], seen[k])
+    # 09.12 (contrôle d'exhaustivité contre les PDF) : items officiels que l'extraction manquait. Numérotés APRÈS les
+    # codes existants du domaine (aucun code déjà utilisé ne bouge ; les maquettes « Je sais… » s'y réfèrent).
+    for c, d, th, grp, txt, f in AJOUTS:
+        k = (c, d); seen[k] = seen.get(k, 0) + 1
+        items.append({"classe": c, "domaine": d, "theme": th, "groupe": grp, "texte": txt, "source": f, "code": "%s.%s.%02d" % (c, d, seen[k])})
     return items
+
+C3P = "c3_2025_programme_BO16.pdf"
+_TEMPS, _CONF = "Le repérage dans le temps et les durées", "Étude de configurations planes"
+AJOUTS = [
+    # Tle (programme 2019) : « Capacité attendue » au singulier, non reconnue par parse_lycee_2019
+    ("Tle", "SP", "Concentration, loi des grands nombres", "", "Appliquer l’inégalité de Bienaymé-Tchebychev pour définir une taille d’échantillon, en fonction de la précision et du risque choisi", "lycee_2019_Tle_specialite.pdf"),
+    # 6e : objectif coupé sur deux lignes dans le PDF
+    ("6e", "EG", _CONF, "", "Connaître et utiliser les angles ainsi que le lexique et les notations qui s’y rapportent : angle droit, angle plat, angle plein, angle nul, angle aigu, angle obtus, angles opposés par le sommet, angles adjacents, angles supplémentaires", C3P),
+    # 6e : automatismes du cycle 3 (puces « — L’élève… / Il… »), absents de l'extraction
+    ("6e", "GM", _TEMPS, "Automatismes", "Lire l’heure sur un cadran à aiguilles ou sur un affichage digital (heures, minutes et secondes)", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Placer les aiguilles pour qu’une horloge indique une heure donnée", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Connaître les unités de durée (jour, heure, minute, seconde) et les relations qui les lient", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Savoir combien de jours il y a dans une année (bissextile ou non), d’années dans un siècle et dans un millénaire", C3P),
+    ("6e", "GM", _TEMPS, "Automatismes", "Savoir qu’une demi-heure c’est 30 minutes, un quart d’heure 15 minutes, trois quarts d’heure 45 minutes", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Connaître le lexique et le codage des objets de base de la géométrie plane : angle droit, égalité de longueurs, égalité d’angles", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Reconnaître un carré, un rectangle, un triangle", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Reconnaître si une figure possède un ou plusieurs axes de symétrie", C3P),
+    ("6e", "EG", _CONF, "Automatismes", "Coder des angles droits et des longueurs égales", C3P),
+    ("6e", "PF", "", "Automatismes", "Repérer des relations multiplicatives simples entre des nombres (double, quadruple, moitié, tiers, quart)", C3P),
+    ("6e", "PF", "", "Automatismes", "Associer automatiquement « 4 fois plus grand, 4 fois plus petit, 5 fois plus, 5 fois moins » à une multiplication ou à une division", C3P),
+]
 
 # Artefacts d'extraction (exposants aplatis par pdftotext) : corrections ponctuelles du texte officiel.
 FIXES = [("3 × 3 × 3 × 3 = 34", "3 × 3 × 3 × 3 = 3⁴"), ("2² = 4 ; 23 = 8 ; 33 = 27", "2² = 4 ; 2³ = 8 ; 3³ = 27"),
          ("10² = 100 ; 103 = 1 000", "10² = 100 ; 10³ = 1 000"), ("𝑥2 = a", "𝑥² = a"), ("Il factorise une expression du type a - b", "Il factorise une expression du type a² − b²"),
          ("a 2 + 2ab + b 2 = (a + b) 2 a 2 – 2ab + b 2 = (a – b) 2 a 2 – b 2 = (a – b) (a + b)", "a² + 2ab + b² = (a + b)², a² – 2ab + b² = (a – b)², a² – b² = (a – b)(a + b)"),
          ("équations de la forme x = a", "équations de la forme x² = a"), ("ln q n = n ln q", "ln qⁿ = n ln q"),
-         ("t ↦ eat", "t ↦ e^(at)"), ("t ↦ e–kt et t ↦ ekt", "t ↦ e^(–kt) et t ↦ e^(kt)"), ("un+1 = ƒ (un)", "u(n+1) = ƒ(u(n))")]
+         ("t ↦ eat", "t ↦ e^(at)"), ("t ↦ e–kt et t ↦ ekt", "t ↦ e^(–kt) et t ↦ e^(kt)"), ("un+1 = ƒ (un)", "u(n+1) = ƒ(u(n))"),
+         # 04.12 (/contenu, 2nde) : fraction Card(A)/Card(Ω) des automatismes de probabilités, aplatie sur deux lignes
+         ("composent. Card(A)", "composent"), ("Utiliser la relation P(A) = dans le cas de l’équiprobabilité. Card(Ω)", "Utiliser la relation P(A) = Card(A) / Card(Ω) dans le cas de l’équiprobabilité")]
 
 # ---------------- Correspondance attendus → notions de l'app ----------------
 # notion → liste de (motif sur la classe, motif sur le texte de l'attendu), insensible à la casse.

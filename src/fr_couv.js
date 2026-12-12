@@ -35,8 +35,16 @@ const HORS_FR = {
   quartiles: [[/quartile|Q_1|Q_3|moustache/i, 10]],
   /* 26.11 (audit lycée, tools/archive/audit_fr_lycee_26-11.md) : 2nde 2026 = produit nul, x² = a, forme factorisée donnée ; la
      factorisation d'un trinôme (racines par somme et produit, discriminant) et la forme canonique sont de 1re (1re.AL). */
-  eq2fact: [["ramener-zero", 11], ["trinome", 11], ["erreur", 11], ["facteur-num", 11]],
-  fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11]],
+  eq2fact: [["ramener-zero", 11], ["trinome", 11], ["trinome-simple", 11], ["erreur", 11], ["facteur-num", 11]],
+  fimg: [["zeros-calcul", 11], ["preimage-tri", 11], ["axes-triangle", 11],
+    /* 04.12 (/contenu, 3e française) : défis de fimg = composée f(f(x)) et forme canonique (2nde) ; défis de lectgraph =
+       inéquations f(x) ≤ g(x) lues sur un graphique (2nde) : hors des attendus 2019 de 3e. 04.12 après-midi (/contenu, restes du
+       collège) : écartés avant la 2nde (seule la 3e les servait), la 3e a ses défis (q.fr = [9], morceau fr3 de fr_act.js). */
+    [(q) => q.d === 4 && !q.fr, 11]],
+  /* 04.12 après-midi : idem en 2nde (forme canonique a(x − h)² + k, trinôme : 1re) ; la 2nde a ses défis (q.fr = [10], morceau fr10) */
+  lectgraph: [[(q) => q.d === 4 && !q.fr && ["infeg", "supeg", "inf", "sup"].includes(q.ctx), 11]],
+  /* 04.12 (/contenu, rapport fr4 « Reste ») : défis de volcone qui parlent de boule ou de sphère (volume d'une boule : 3e.GM.01) : pas avant la 3e */
+  volcone: [[(q) => q.d === 4 && /\bboules?\b|sphère/.test(String(q.q || "") + " " + (q.parts || []).map((x) => x.label || "").join(" ")), 9]],
   /* équations avec radical (√x = x − 12, solutions parasites) : hors programme français ; 12/x = x − 1 : trinôme (1re) */
   racinv: [["sqrt-lin", 99], ["sqrt-param", 99], ["inv-aff", 11]],
   /* systèmes linéaires retirés du programme de 2nde 2026 : intersection de droites données par leur équation réduite (droitesinter) */
@@ -45,6 +53,8 @@ const HORS_FR = {
   cart: [["angle-droit", 11]],
   /* 26.11 soir (agent defisch3) : notes sur 6 (barème suisse) écartées en France ; la France a la forme « notes20 » (q.fr) */
   stats: [["notes6", 99]],
+  /* 03.12 soir (/contenu) : lieux suisses dans l'énoncé (« trajet Genève–Berne » de utemps, cycliste partie de Genève) : écartés en France */
+  utemps: [[/Genève|Lausanne|\bBerne\b/, 99]], probeq: [[/Genève|Lausanne|\bBerne\b/, 99]],
   /* 26.11 (revue p6, n° 6) : défi pct à pourcentages successifs (coefficient multiplicateur, 3e.NC) : pas avant la 3e */
   pct: [["succ-*", 9]],
   /* 1re 2026 : « le calcul effectif de la forme canonique dans le cas général n'est pas un attendu » (complétion du carré, a = 1) */
@@ -54,16 +64,20 @@ const HORS_FR = {
      a² − b² = (a − b)(a + b) ; 2nde : carré parfait lu à l'envers ; 1re : trinôme (somme et produit, racines).
      Défi (niveau 4 : calcul mental par a² − b², (100 − 2)(100 + 2)) : 3e. */
   factor: [["lettre", 8], ["parenthese", 9], ["diffcarres", 9], ["diffcarres2", 9], ["maximal", 9], ["cube", 9], ["carre", 10],
-    ["trinome", 11], ["trinome-complete", 11], ["erreur", 11], [(q) => q.d === 4, 9]],
+    ["trinome", 11], ["trinome-complete", 11], ["erreur", 11], [(q) => q.d === 4, 9],
+    /* 29.11 (11e : niveaux = difficulté, techniques mélangées) : formes ajoutées, même repères annuels */
+    ["lettre2", 8], ["diffcarres-inv", 9], ["maximal1", 9], ["erreur-id", 10], ["binome-identite", 9], ["erreur-mise", 8], ["carre2", 10],
+    ["maximal-carre", 10], ["trinome-pos", 11], ["trinome-max", 11], ["methode", 11]],
   /* même revue : développer — 5e : k(a + b), k positif ; 4e : produit de relatifs, x · x = x², double distributivité ;
      3e : différence de deux produits ; 2nde : binôme × trinôme (degré 3). */
   idrem: [["racines", 10] /* (a + √b)² : calcul avec radicaux, 2nde */],
-  distrib: [["negatif", 8], ["lettre", 8], ["double", 8], ["double2", 8], ["trinome", 8], ["difference", 9], ["deuxdev", 9], ["degre3", 10]],
+  distrib: [["negatif", 8], ["lettre", 8], ["double", 8], ["double1", 8], ["double2", 8], ["trinome", 8], ["difference", 9], ["deuxdev", 9], ["degre3", 10]],
 };
 
 /* 26.11 (revue p5, n° 7) : indice de la notion pour une classe française où l'indice suisse parle d'un contenu hors programme
    (horsFRTexte : quartiles avant la 2nde). Lu par Engine.finalize. */
 const HINTS_FR_COL = {
+  disque: "Périmètre du cercle : 2 × π × r (ou π × diamètre). Aire du disque : π × r × r. Si on te donne le diamètre, divise-le par 2 pour avoir le rayon.", /* 07.12 : sans secteur avant la 3e */
   quartiles: "Trie la série. Étendue = plus grande valeur − plus petite. Médiane : la valeur du milieu (effectif pair : la moyenne des deux valeurs du milieu).",
 };
 
@@ -138,6 +152,13 @@ const UPFR = {
   const N = (id) => NOTIONS.find((x) => x.id === id);
   { const q = N("quartiles"); if (q) q.labelFR = [10, "Étendue, médiane"]; }
   { const q = N("droitesinter"); if (q) q.labelFR = [11, "Intersection de droites"]; }
+  /* 03.12 soir (/contenu, 5e française) : libellés de 5e (translations : 4e ; angles inscrits : hors programme du collège) */
+  { const q = N("symetries"); if (q && !q.labelFR) q.labelFR = [8, "Symétrie axiale et demi-tour"]; }
+  { const q = N("angles"); if (q && !q.labelFR) q.labelFR = [8, "Angles et parallélisme"]; }
+  /* 04.12 (/contenu, 4e française) : libellés de 4e (n.labelG[8], Engine.catalog) : contenus de 2019 seulement */
+  for (const [id, lab] of [["quartiles", "Médiane"], ["symetries", "Translation, symétries"], ["lectgraph", "Lire et interpréter un graphique"], ["repere", "Repérage dans le plan et dans un pavé droit"], ["volcone", "Volumes de la pyramide et du cône"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 8: lab }); }
+  /* 04.12 (/contenu, 3e française) : libellés de 3e (attendus 2019 : ni variations, ni réunion d'événements) */
+  for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents"], ["proba2", "Probabilités : contraire, deux épreuves"], ["simil", "Triangles semblables, homothéties"], ["diagr", "Histogrammes, diagrammes et moyennes"], ["repere", "Se repérer dans le plan, dans un pavé droit, sur une sphère"], ["eq2fact", "Équations x² = a, factoriser pour résoudre"], ["idrem", "Développer (a + b)(a − b), (a + b)², (a − b)²"], ["solides", "Solides : éléments, patrons, sections planes"]]) { const q = N(id); if (q) q.labelG = Object.assign(q.labelG || {}, { 9: lab }); }
   /* 26.11 (audit lycée) : vocabulaire français dans les libellés (13 = toutes les classes françaises) : racines, antécédents,
      fonction affine ; « zéro » et « préimage » sont des usages suisses. */
   for (const [id, lab] of [["lectgraph", "Lire un graphique : images, antécédents, variations"], ["f2", "Parabole : racines et sommet"],
@@ -188,17 +209,19 @@ const UPFR = {
     "1EX": ["expfn", "expderiv"],
     "1TR": ["trigrad"],
     "1PS": ["pscal", "droitenorm", "cercle"],
-    "1PR": ["probtot", "probarbre", "condbayes", "vaesp", "varalea"],
+    "1PR": ["probtot", "probarbre", "condbayes"],
+    "1VA": ["vaesp", "varalea"], /* 09.12 (découpage des chapitres) : variables aléatoires = chapitre à part, comme dans les manuels */
     "TSU": ["suitelim", "recurrence"],
     "TLI": ["limites", "limitinf", "asymptotes", "continuite", "tvi"],
-    "TDE": ["derivcomp", "derivseconde", "etudefct"],
+    "TDE": ["compo", "derivcomp", "derivseconde", "etudefct"], /* 09.12 : composée = compléments sur la dérivation (ex-« Compléments ») */
     "TLN": ["lnexp", "lnfr", "etudelnexp", "croissance"],
     "TTR": ["trigfr"],
     "TPR": ["primitives", "eqdiff"],
     "TIN": ["integrale", "aireint", "intmaj", "intparties", "suiteint"],
-    "TDN": ["denombr", "combi", "binom", "binomiale", "sommeva"],
+    "TDN": ["denombr", "combi"],
+    "TBI": ["binom", "binomiale", "sommeva"], /* 09.12 : dénombrement et loi binomiale séparés */
     "TES": ["vect3d", "colin", "droite3d", "plans", "posrel", "pscal3d", "distances"],
-    "TAU": ["compo"] /* 27.11, n° 15 : eq3 retiré du catalogue français */,
+    /* 27.11, n° 15 : eq3 retiré du catalogue français ; 09.12 : « Compléments » (compo seule) fondu dans TDE */
   };
   ORDRE.FR = ORDRE.FR || {}; ORDRE_THEME.FR = ORDRE_THEME.FR || {}; THEME_LABEL.FR = THEME_LABEL.FR || {}; /* pages de test sans fr_2nde.js */
   // Progression du collège (ORDRE.FR_COL, fr_college.js) et de 2nde (ORDRE.FR, fr_2nde.js) pour les notions créées le 25.11.
@@ -212,8 +235,8 @@ const UPFR = {
   let rk = 1000;
   for (const [ch, ids] of Object.entries(CHAP)) for (const id of ids) { if (!N(id)) continue; ORDRE.FR[id] = rk++; ORDRE_THEME.FR[id] = ch; }
   Object.assign(THEME_LABEL.FR, { "1SU": "Suites numériques", "1SD": "Second degré", "1DE": "Dérivation", "1EX": "Fonction exponentielle", "1TR": "Trigonométrie",
-    "1PS": "Produit scalaire, géométrie repérée", "1PR": "Probabilités conditionnelles, variables aléatoires",
+    "1PS": "Produit scalaire, géométrie repérée", "1PR": "Probabilités conditionnelles", "1VA": "Variables aléatoires",
     "TSU": "Suites, récurrence", "TLI": "Limites, continuité", "TDE": "Dérivation, convexité", "TLN": "Logarithme népérien", "TTR": "Fonctions sinus et cosinus",
-    "TPR": "Primitives, équations différentielles", "TIN": "Calcul intégral", "TDN": "Dénombrement, loi binomiale, sommes de variables aléatoires",
-    "TES": "Géométrie dans l'espace", "TAU": "Compléments" });
+    "TPR": "Primitives, équations différentielles", "TIN": "Calcul intégral", "TDN": "Combinatoire et dénombrement", "TBI": "Loi binomiale, sommes de variables aléatoires",
+    "TES": "Géométrie dans l'espace" });
 })();

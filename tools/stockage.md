@@ -46,6 +46,11 @@ Pas d'IndexedDB. Le service worker (docs/sw.js) ne met en cache que le code de l
    `navigator.storage.persist()` sans rien afficher, puis `navigator.storage.persisted()` ; le résultat est gardé dans
    `UI.persisted` (1 accordé, 0 refusé, `"na"` : navigateur sans cette fonction, ou Firefox hors iOS). Date de la
    demande : `UI.persistAsked`. (src/app.js, `storagePersist`.)
+   **À l'installation (06.12)** : à l'événement `appinstalled`, ou au premier lancement de l'app installée (6 s après le
+   premier écran, `display-mode: standalone` ou `navigator.standalone`), une **seule** demande de plus si le stockage n'est
+   pas encore accordé (`UI.persistInst` = date ; même avant la première séance). C'est le cas où Chrome et WebKit l'accordent.
+   Toujours sans message. L'état (accordé, refusé, sans objet, pas encore demandé ; dates) et la réponse actuelle de
+   `navigator.storage.persisted()` sont affichés dans Réglages → Statistiques d'usage (auteur), carte « Cet appareil ».
 2. **Carte iPhone** (src/app.js, `iosStoreCard`) : seulement sur iPhone / iPad **dans le navigateur** (ni
    `display-mode: standalone`, ni `navigator.standalone`), dès la **2e séance terminée** (`UI.sessN`, ou les jours de
    pratique pour un élève d'avant le compteur). Elle s'affiche **sous** la carte de séance (le bouton « Ma séance du

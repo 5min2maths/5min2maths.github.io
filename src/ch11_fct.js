@@ -73,7 +73,7 @@
     2: [
       () => { const a = nz2(-4, 5), b = nz(-8, 8), x = nz2(-6, 7), v = a * x + b;
         return Qv("Soit " + M("f(x) = " + lin(a, b)) + ". Quel nombre a pour image " + M(v) + " ? (on cherche sa préimage)" /* 26.11 soir : usage suisse (FR_WORDS → son antécédent) */, x, M(lin(a, b) + " = " + v) + ", " + M(a + "x = " + (v - b)) + ", " + M("x = " + x) + ".",
-          { ctx: "antecedent", guide: [GS("Résous " + M(lin(a, b) + " = " + v) + " : " + M(a + "x") + " = ?", v - b, M(a + "x = " + (v - b)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")], traps: [TR(a * v + b, "On cherche le x dont l'image vaut " + v + " (antécédent), pas l'image de " + v + "."), TR((v + b) / a, "Pour isoler ax, on soustrait " + b + ".")] }); },
+          { ctx: "antecedent", guide: [GS("Résous " + M(lin(a, b) + " = " + v) + " : " + M(a + "x") + " = ?", v - b, M(a + "x = " + (v - b)) + "."), GS(M("x") + " = ?", x, M("x = " + x) + ".")], traps: [TR(a * v + b, "On cherche le x dont l'image vaut " + v + " (préimage), pas l'image de " + v + "."), TR((v + b) / a, "Pour isoler ax, on soustrait " + b + ".")] }); },
       () => { const a = pk([2, 3, -2]), b = pk([-3, -1, 1, 4]), x = nz(-3, 3), v = a * x * x + b * x;
         return Qv("Soit " + M("f(x) = " + a + "x^2" + (b < 0 ? " - " + (b === -1 ? "" : -b) : " + " + (b === 1 ? "" : b)) + "x") + ". Calcule " + M("f(" + x + ")") + ".", v, M("f(" + x + ") = " + a + " \\cdot " + pr(x) + "^2 " + (b < 0 ? "-" : "+") + " " + Math.abs(b) + " \\cdot " + pr(x) + " = " + a * x * x + (b * x < 0 ? " - " + -b * x : " + " + b * x) + " = " + v) + ".",
           { ctx: "second-degre", guide: [GS(M(a + " \\cdot " + pr(x) + "^2") + " = ?", a * x * x, M(a * x * x) + "."), GS(M(b + " \\cdot " + pr(x)) + " = ?", b * x, M(b * x) + "."), GS(M("f(" + x + ")") + " = ?", v, M(v) + ".")], traps: [TR((a * x) ** 2 + b * x, "Le carré porte sur x seulement : a · x², pas (a · x)²."), TR(-a * x * x + b * x, "x² est positif.")] }); },
@@ -110,7 +110,7 @@
           ["rendez-vous", "Sur un plan quadrillé (1 carreau = 100 m), Léa habite en " + pt("A", A[0], A[1]) + ". Elle donne rendez-vous à Noé exactement à mi-chemin de leurs maisons, au point " + pt("M", Mi[0], Mi[1]) + ". Noé habite en B."],
           ["passerelle", "Sur le plan d'un parc (repère en dizaines de mètres), une passerelle droite part de " + pt("A", A[0], A[1]) + " ; son pilier central est en son milieu " + pt("M", Mi[0], Mi[1]) + ". L'autre extrémité est B."]]);
         return Object.assign(P(txt, [["a) Abscisse de B", B[0]], ["b) Ordonnée de B", B[1]]],
-          ["Le milieu est la moyenne des coordonnées : (" + A[0] + " + x_B) ÷ 2 = " + Mi[0] + ".", "Ou : de A à M, on se déplace de " + (Mi[0] - A[0]) + " en x et " + (Mi[1] - A[1]) + " en y ; on refait le même déplacement de M à B."],
+          ["Le milieu est la moyenne des coordonnées : \\((" + A[0] + " + x_B) ÷ 2 = " + Mi[0] + "\\).", "Ou : de A à M, on se déplace de " + (Mi[0] - A[0]) + " en x et " + (Mi[1] - A[1]) + " en y ; on refait le même déplacement de M à B."],
           M("x_B = 2 \\cdot " + pr(Mi[0]) + " - " + pr(A[0]) + " = " + B[0]) + " et " + M("y_B = 2 \\cdot " + pr(Mi[1]) + " - " + pr(A[1]) + " = " + B[1]) + " : " + pt("B", B[0], B[1]) + "."), { ctx: cx }); },
     ],
     tabval: [
@@ -123,7 +123,7 @@
   TAB[2].push(() => { const a = R.pick([2, 3, -2, -3, 4]), x1 = R.int(-3, 1), dx = R.int(1, 3), y1 = R.int(-4, 4), x2 = x1 + dx, y2 = y1 + a * dx, w = R.pick(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]);
     return Qv("Une droite passe par " + M("A(" + x1 + " ; " + y1 + ")") + " et " + M("B(" + x2 + " ; " + y2 + ")") + ". " + w + " calcule sa pente : « " + M("\\frac{" + x2 + " - " + par(x1) + "}{" + y2 + " - " + par(y1) + "} = " + frac(dx, a * dx)) + " ». Trouve l'erreur, puis donne la bonne pente.", a,
       "Erreur : la pente, c'est la variation <b>verticale</b> divisée par la variation <b>horizontale</b> : " + M("\\frac{" + y2 + " - " + par(y1) + "}{" + x2 + " - " + par(x1) + "} = \\frac{" + a * dx + "}{" + dx + "} = " + a) + ".",
-      { ctx: "erreur", guide: [GS("Variation verticale " + M("y_B - y_A") + " ?", a * dx, M(a * dx) + "."), GS("Variation horizontale " + M("x_B - x_A") + " ?", dx, M(dx) + "."), GS("Pente = vertical : horizontal ?", a, M(a) + ".")],
+      { ctx: "erreur", guide: [GS("Variation verticale " + M("y_B - y_A") + " ?", a * dx, M(a * dx) + "."), GS("Variation horizontale " + M("x_B - x_A") + " ?", dx, M(dx) + "."), GS("Pente = vertical ÷ horizontal ?", a, M(a) + ".")],
         traps: [TRAP(1 / a, "C'est le calcul de " + w + " : le quotient est à l'envers.")] }); });
   // ===================== Chantier X (24.11) : lecture sur figure =====================
   // L'élève LIT sur le repère (coordonnées, image, antécédent) ; les coordonnées ne sont jamais écrites sur la figure.
@@ -220,10 +220,30 @@
   }
   Object.assign(HINTS_EXTRA, {
     repere: "Un point s'écrit (abscisse ; ordonnée) : l'abscisse se lit sur l'axe horizontal, l'ordonnée sur l'axe vertical. Milieu : moyenne des coordonnées.",
-    tabval: "Pour compléter un tableau, remplace x par la valeur de la colonne et calcule. Pour un antécédent, cherche la colonne où f(x) vaut le nombre donné.",
+    tabval: "Pour compléter un tableau, remplace x par la valeur de la colonne et calcule. Pour une préimage, cherche la colonne où f(x) vaut le nombre donné.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     repere: ["Lire des coordonnées, distance aux axes, symétries", "Sommet d'un rectangle, milieu, longueur", "Aires, point sur une droite"],
     tabval: ["Calculer une image, compléter un tableau", "Antécédent, 2e degré, situation", "Pente et ordonnée à l'origine depuis un tableau"],
   });
+})();
+/* 30.11 (/contenu, 10. Fonctions de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e (f.co = [11],
+   f.only : la 11e ne tire qu'elle, les autres classes ne la voient pas). Les formes sont dans src/riche_11c.js (paquet 11s,
+   jamais chargé en 9e–10e) ; l'entrée est posée ici, dans le paquet 11, pour que le registre VARX soit le même dans toutes
+   les classes (empreinte de tools/poids.py). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["repere", "tabval", "affine", "fctlec"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof FCT11 === "function" ? FCT11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();
+/* 30.11 (/contenu, 11. Transformations de 11e « prêt pour le test ») : simil, même mécanisme (f.co = [11], f.only) ; formes dans
+   src/riche_11c.js (TRF11, paquet 11s). La 1re Collège (reprise) garde son tirage. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const lv of [1, 2, 3]) {
+    const f = () => (typeof TRF11 === "function" ? TRF11(lv) : null); f.co = [11]; f.only = true;
+    VARX.simil = VARX.simil || {}; VARX.simil[lv] = (VARX.simil[lv] || []).concat([f]);
+  }
 })();

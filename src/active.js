@@ -62,7 +62,11 @@ const ACTIVE = {
 
     /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
 
-    retiens: { regle: "D'abord les calculs entre parenthèses. Puis les multiplications et les divisions. Enfin les additions et les soustractions.", exemple: ["\\(2 + 3 \\cdot 4 - 1\\) : d'abord \\(3 \\cdot 4 = 12\\), puis \\(2 + 12 - 1 = 13\\).", "\\((2 + 3) \\cdot 4 - 1 = 20 - 1 = 19\\).", "\\(2 + 3 \\cdot (4 - 1) = 2 + 9 = 11\\)."], piege: "Sans parenthèses, la multiplication passe avant l'addition : \\(2 + 3 \\cdot 4 = 14\\), pas \\(20\\)." },
+    retiens: () => (prio11() ? PRIO11_RETIENS : PRIO_RETIENS),
+    /* 05.12 (rapport /contenu du 04.12 : leçon de 9e servie telle quelle en 11e, où prio travaille relatifs et puissances) :
+       à partir de la 11e, trois questions tapées après les parenthèses : −3² ou (−3)², puis une puissance dans un calcul.
+       La leçon de 9e ne change pas (prio11() faux en 9e et 10e). */
+    get plus() { return prio11() ? PRIO11_PLUS : undefined; },
     predict: { q: "Combien fait 2 + 3 · 4 ?", choices: ["20", "14"], good: 1,
       why: "La multiplication passe avant l'addition : 3 · 4 = 12, puis 2 + 12 = 14." },
     defis: ["Sans parenthèses, 2 + 3 · 4 − 1 vaut 13. Place des parenthèses pour obtenir 19.", "Et maintenant pour obtenir 11."],
@@ -96,6 +100,16 @@ const ACTIVE = {
     },
   },
 };
+
+// 05.12 : leçon prio en 11e et au-delà (Collège, MP, France 1re–Tle) : puissances et signe (−3² ou (−3)²).
+const prio11 = () => typeof state !== "undefined" && !!state && !!state.profile && +state.profile.grade >= 11;
+const PRIO_RETIENS = { regle: "D'abord les calculs entre parenthèses. Puis les multiplications et les divisions. Enfin les additions et les soustractions.", exemple: ["\\(2 + 3 \\cdot 4 - 1\\) : d'abord \\(3 \\cdot 4 = 12\\), puis \\(2 + 12 - 1 = 13\\).", "\\((2 + 3) \\cdot 4 - 1 = 20 - 1 = 19\\).", "\\(2 + 3 \\cdot (4 - 1) = 2 + 9 = 11\\)."], piege: "Sans parenthèses, la multiplication passe avant l'addition : \\(2 + 3 \\cdot 4 = 14\\), pas \\(20\\)." };
+const PRIO11_RETIENS = { regle: "D'abord les calculs entre parenthèses. Puis les puissances. Puis les multiplications et les divisions. Enfin les additions et les soustractions.", exemple: ["\\((2 + 3) \\cdot 4 - 1 = 20 - 1 = 19\\).", "\\(-3^2 = -(3 \\cdot 3) = -9\\), mais \\((-3)^2 = (-3) \\cdot (-3) = 9\\).", "\\(10 - 2 \\cdot 3^2 = 10 - 2 \\cdot 9 = 10 - 18 = -8\\)."], piege: "Sans parenthèses, l'exposant ne porte que sur le nombre : \\(-3^2 = -9\\), pas \\(9\\)." };
+const PRIO11_PLUS = [
+  { d: "Calcule \\(-3^2\\).", ans: -9, ok: "\\(-3^2 = -(3 \\cdot 3) = -9\\) : la puissance passe avant le signe −, l'exposant ne porte que sur \\(3\\).", no: "La puissance passe d'abord : calcule \\(3^2\\), puis mets le signe − devant." },
+  { d: "Et \\((-3)^2\\) ?", ans: 9, ok: "\\((-3)^2 = (-3) \\cdot (-3) = 9\\) : avec les parenthèses, le carré porte sur \\(-3\\) tout entier.", no: "Avec les parenthèses, on multiplie \\(-3\\) par lui-même : moins par moins…" },
+  { d: "Calcule \\(10 - 2 \\cdot 3^2\\).", ans: -8, ok: "La puissance d'abord : \\(3^2 = 9\\) ; puis \\(2 \\cdot 9 = 18\\) ; enfin \\(10 - 18 = -8\\).", no: "Ordre : la puissance, puis la multiplication, puis la soustraction. Ce n'est pas \\(8^2\\) ni \\(6^2\\)." },
+];
 
 // ---- 9e · 4. Arithmétique (14.11) ----
 // Petit compteur − valeur + (réutilisé par plusieurs manipulations).
@@ -251,23 +265,23 @@ Object.assign(ACTIVE, {
       let i = 2, step = 0;
       const fr = (a, b) => { if (b === 0) return null; const g = (u, v) => (v ? g(v, u % v) : Math.abs(u)); const k = g(a, b) * Math.sign(b); const n = a / k, d = b / k; return d === 1 ? String(n) : (n < 0 ? "−" : "") + Math.abs(n) + "/" + d; };
       const draw = () => {
-        const [x, y] = P[i], W = 330, H = 300, X = (u) => 165 + u * 14, Y = (v) => 150 - v * 14;
-        let g = '<line x1="' + X(-10.5) + '" y1="' + Y(0) + '" x2="' + X(10.5) + '" y2="' + Y(0) + '" class="f-line" stroke-width="1"/><line x1="' + X(0) + '" y1="' + Y(-10.5) + '" x2="' + X(0) + '" y2="' + Y(10.5) + '" class="f-line" stroke-width="1"/>';
-        g += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="70" class="f-blue" stroke-width="2"/>';
+        const [x, y] = P[i], W = 330, H = 300, X = (u) => 165 + u * 19, Y = (v) => 150 - v * 19; /* 05.12 (2 votes 👎, leçon relue à 360 px) : figure agrandie (14 → 19 px par unité), étiquettes séparées */
+        let g = '<line x1="' + X(-8.2) + '" y1="' + Y(0) + '" x2="' + X(8.2) + '" y2="' + Y(0) + '" class="f-line" stroke-width="1"/><line x1="' + X(0) + '" y1="' + Y(-7.6) + '" x2="' + X(0) + '" y2="' + Y(7.6) + '" class="f-line" stroke-width="1"/>';
+        g += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="95" class="f-blue" stroke-width="2"/>';
         // rayon et son triangle de pente (avancer de x, monter de y)
         g += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(x) + '" y2="' + Y(y) + '" class="f-line" stroke-width="2.5"/>';
         if (x && y) g += '<path d="M' + X(0) + "," + Y(0) + " L" + X(x) + "," + Y(0) + " L" + X(x) + "," + Y(y) + '" class="f-line" fill="none" stroke-dasharray="4 3"/>' +
           '<text x="' + X(x / 2) + '" y="' + (Y(0) + (y > 0 ? 15 : -6)) + '" class="f-txt" text-anchor="middle" font-size="12">' + (x > 0 ? "+" : "−") + Math.abs(x) + "</text>" +
-          '<text x="' + (X(x) + (x > 0 ? 5 : -5)) + '" y="' + Y(y / 2) + '" class="f-txt" text-anchor="' + (x > 0 ? "start" : "end") + '" font-size="12">' + (y > 0 ? "+" : "−") + Math.abs(y) + "</text>";
+          '<text x="' + (X(x) + (x > 0 ? -5 : 5)) /* 05.12 : dans le triangle du rayon, côté O */ + '" y="' + Y(y / 2) + '" class="f-txt" text-anchor="' + (x > 0 ? "end" : "start") + '" font-size="12">' + (y > 0 ? "+" : "−") + Math.abs(y) + "</text>";
         // tangente : direction (y ; −x), triangle de pente depuis T
         const tx = y, ty = -x, L = 1.9;
         g += '<line x1="' + X(x - tx * L) + '" y1="' + Y(y - ty * L) + '" x2="' + X(x + tx * L) + '" y2="' + Y(y + ty * L) + '" class="f-accent" stroke-width="2.5"/>';
         if (tx && ty) { const s = tx > 0 ? 1 : -1, ax = s * tx, ay = s * ty; // on avance vers la droite
           g += '<path d="M' + X(x) + "," + Y(y) + " L" + X(x + ax) + "," + Y(y) + " L" + X(x + ax) + "," + Y(y + ay) + '" class="f-accent" fill="none" stroke-dasharray="4 3"/>' +
-            '<text x="' + X(x + ax / 2) + '" y="' + (Y(y) + (ay > 0 ? 15 : -6)) + '" class="f-accent f-txt" text-anchor="middle" font-size="12">+' + ax + "</text>" +
+            '<text x="' + X(x + ax / 2) + '" y="' + (Y(y) + (ay > 0 ? -6 : 15)) /* 05.12 : dans le triangle de la tangente */ + '" class="f-accent f-txt" text-anchor="middle" font-size="12">+' + ax + "</text>" +
             '<text x="' + (X(x + ax) + 5) + '" y="' + Y(y + ay / 2) + '" class="f-accent f-txt" font-size="12">' + (ay > 0 ? "+" : "−") + Math.abs(ay) + "</text>"; }
         g += '<circle cx="' + X(0) + '" cy="' + Y(0) + '" r="3.5" class="f-dot"/><text x="' + (X(0) + (x < 0 ? 7 : -7)) + '" y="' + (Y(0) + (y > 0 ? 16 : -7)) + '" class="f-txt" text-anchor="' + (x < 0 ? "start" : "end") + '" font-size="13">O</text>';
-        g += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="6" class="f-dot"/><text x="' + (X(x) + (x >= 0 ? 10 : -10)) + '" y="' + (Y(y) + (y >= 0 ? -22 : 32)) /* 24.11 : au-dessus de la cote de la tangente (« T(3 ; 4) » et « +4 » se chevauchaient) */ + '" class="f-txt" text-anchor="' + (x >= 0 ? "start" : "end") + '" font-size="13">T(' + x + " ; " + y + ")</text>";
+        g += '<circle cx="' + X(x) + '" cy="' + Y(y) + '" r="6" class="f-dot"/><text x="' + (y ? X(x * 1.28) : X(x) - Math.sign(x) * 9).toFixed(1) + '" y="' + (y ? Y(y * 1.28) + 5 : Y(0) - 12).toFixed(1) + '" class="f-txt" text-anchor="' + (!y ? (x > 0 ? "end" : "start") : x > 0 ? "start" : x < 0 ? "end" : "middle") + '" font-size="13">T(' + x + " ; " + y + ")</text>"; /* 05.12 : T nommé hors du cercle, dans le prolongement du rayon (avant : contre les cotes de la tangente) ; T(±5 ; 0) : au-dessus, côté intérieur (le bord de la figure le coupait) */
         const mr = fr(y, x), mt = fr(-x, y);
         box.innerHTML = `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="cercle, rayon OT et tangente en T(${x} ; ${y})">${g}</svg>
           <label class="dyn-ctl"><input type="range" min="0" max="${P.length - 1}" step="1" value="${i}" aria-label="déplacer T sur le cercle"><span class="small muted">Fais glisser pour déplacer T sur le cercle.</span></label>
@@ -363,13 +377,16 @@ function actRetiens(A, L) {
 /* 25.11 (séance de 5 minutes, revue d'un élève simulé) : opts.short (leçon dans une séance) = Devine puis Retiens tout
    de suite ; les défis deviennent facultatifs (bouton discret). Hors séance (rappel, Mes compétences) : parcours complet. */
 function activeLesson(id, L0, cont, review, opts = {}) {
-  const A0 = ACTIVE[id], P = A0.predict, X = actPrep(A0), A = Object.assign({}, A0, { defis: X.defis, play: X.play }), L = actRetiens(A0, L0);
+  const A0 = typeof actOf === "function" ? actOf(id) : ACTIVE[id], P = A0.predict, X = actPrep(A0), A = Object.assign({}, A0, { defis: X.defis, play: X.play }), L = actRetiens(A0, L0);
   const tail = lessonBody(id), fb = tail.slice(tail.indexOf('<div class="lfb"'));
   const short = !!opts.short && !review, optLab = X.mode === "guide" ? "S'entraîner : " + X.defis.length + " question" + (X.defis.length > 1 ? "s" : "") + " (facultatif)" : "Essayer sur la figure (facultatif)";
-  h(`${brand}<div class="eyebrow">${review ? "Leçon · à toi de jouer" : opts.eyebrow || "Nouvelle notion · à toi de jouer"}</div>
+  const vz = typeof VISU !== "undefined" && VISU.lesson[id]; /* 30.11 : « 👁 Visualise » (débit → intégrale, rotation → volume) */
+  const inSess = !review && typeof session !== "undefined" && session && session.plan && session.i < session.plan.length && typeof sessStopHtml === "function"; /* 29.11 : sortie de séance (app.js, sessStop) */
+  h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ? "Leçon · à toi de jouer" : opts.eyebrow || "Nouvelle notion · à toi de jouer"}</div>
   <div class="card pop lesson-card stack"><h2>${L.titre}</h2>
     <div class="act-step"><div class="act-h"><span class="act-n">1</span> Devine</div><p>${P.q}</p>${P.fig ? `<div class="figwrap">${P.fig}</div>` : ""}
       <div class="seg" id="pc">${predOrder(P.choices.length).map((i) => `<button type="button" data-i="${i}">${P.choices[i]}</button>`).join("")}</div><div id="pfb" aria-live="polite"></div></div>
+    ${vz ? `<div class="act-step vz-step" id="s1v" hidden><div class="act-h">👁 Visualise</div><div id="vz" class="stack"></div></div>` : "" /* 30.11 : visualisation animée (src/visu.js) ; 04.12 : APRÈS « Devine » */}
     <div class="act-step" id="s2" hidden><div class="act-h"><span class="act-n">${short ? "+" : 2}</span> ${X.titre}</div>
       <ul class="act-done" id="adone"></ul><div id="gfb" aria-live="polite"></div><p class="act-goal" id="goal"></p><div id="play" class="stack"></div>
       <button type="button" class="btn-ghost small" id="skip">${X.mode === "guide" ? "Passer" : "Passer les défis"}</button></div>
@@ -379,8 +396,15 @@ function activeLesson(id, L0, cont, review, opts = {}) {
   </div>
   <button class="btn-primary btn-big" id="go" hidden>${review ? "Retour à mes compétences" : "J'ai compris, à moi !"}</button>`);
   const $ = (s) => document.getElementById(s);
-  const reveal = (el) => { el.hidden = false; el.classList.add("pop"); setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
-  const finish = () => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3")); typeset($("s3")); } $("go").hidden = false; };
+  if (inSess) $("lstop").onclick = sessStop;
+  /* 04.12 (décision de l'enseignant) : « 👁 Visualise » vient APRÈS « Devine » : l'élève prédit d'abord, la visualisation
+     montre ensuite le pourquoi (avant, en tête, elle donnait la réponse de la prédiction : cplxtrig, cplxalg, appllin…).
+     Elle n'est montée et affichée qu'une fois la prédiction faite ; l'écran défile jusqu'à elle (pas jusqu'aux défis ni
+     jusqu'à « Retiens », qui s'ouvrent en dessous). */
+  let vzOn = false;
+  const showVz = () => { if (!vz || vzOn) return false; vzOn = true; const s = $("s1v"); s.hidden = false; s.classList.add("pop"); VISU.mount($("vz"), vz); setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); return true; }; /* 04.12 : une ou plusieurs visualisations (volcone : pyramide, Archimède) */
+  const reveal = (el, still) => { el.hidden = false; el.classList.add("pop"); if (!still) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
+  const finish = (still) => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3"), still); typeset($("s3")); } $("go").hidden = false; };
   // Défi : formules \( … \) rendues (ex. fractions, 22.11), sinon texte brut.
   /* 26.11 (revue p3, n° 5 : « Défi 1 × 5 m de tissu », profil FR) : le séparateur de l'en-tête n'est pas un point médian en
      France (la localisation · → × le prenait pour un produit). */
@@ -394,15 +418,16 @@ function activeLesson(id, L0, cont, review, opts = {}) {
     if (!ok) b.classList.add("act-wrong");
     $("pfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"}">${ok ? "Exact !" : "Pas tout à fait."} ${P.why}</div>`; typeset($("pfb"));
     if (started) return; started = true;
-    if (short) { finish(); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
-    play();
+    const v = showVz();
+    if (short) { finish(v); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
+    play(v);
   }));
-  function play() {
+  function play(still) {
     setGoal(X.lab(0) + goalSep() + A.defis[0]);
-    reveal($("s2"));
+    reveal($("s2"), still);
     A.play($("play"), (k, msg) => {
       const more = k + 1 < A.defis.length;
-      $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`;
+      $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`; if (String(msg).includes("\\(")) typeset($("gfb")); /* 03.12 (commentaire lecon-racprop : « même dans le texte en vert les racines ne sont pas complètes ») : formules du message de réussite */
       if (typeof sig !== "undefined" && sig && sig.ev === "lecon") sigAide(sig, "f");
       // 25.11 soir (revue d'un testeur : « ✓ 2,75 convient… » s'affichait sous la figure, hors de vue) : le retour est placé
       // au-dessus de la consigne (#gfb avant #goal), là où l'élève regarde quand l'écran revient sur la consigne.

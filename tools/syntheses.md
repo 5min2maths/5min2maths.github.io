@@ -136,7 +136,7 @@ Les acquis restent repliés : ne pas faire relire ce qui est su (et la fiche tie
 | **5. Je refais la carte** | cases mélangées à replacer, comparaison | aucune | ≈ 1 jour | — |
 | 6. Extension | 1re Collège, puis MP2, 10e, 9e | idem par niveau | — | idem |
 
-Ordre conseillé : 1 → 2 → 3 sur **Calcul littéral et Proportionnalité (11e)**, tester avec la 11LS avant un test,
+Ordre conseillé : 1 → 2 → 3 sur **Calcul littéral et Proportionnalité (11e)**, tester avec la classe pilote avant un test,
 puis 4 → 5 si les élèves l'utilisent (mesure : ouvertures de la fiche, trous révélés, impressions ; signal élève, pas
 relecture exhaustive, cf. principe du 20.11).
 

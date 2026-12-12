@@ -39,7 +39,7 @@
     pythrec: ["La réciproque de Pythagore", "Pythagore sert aussi à savoir si un triangle est rectangle.",
       "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque) ; sinon, il ne l'est pas. C'est le principe de l'équerre des maçons : 3, 4, 5 (ou 60, 80, 100 cm).",
       ["5, 12, 13 : \\(25 + 144 = 169 = 13^2\\), rectangle.", "5, 7, 9 : \\(25 + 49 = 74 \\neq 81\\), pas rectangle.", "1,5 ; 2 ; 2,5 : \\(2{,}25 + 4 = 6{,}25\\), rectangle."],
-      "Une égalité « presque » vraie ne suffit pas : 74 et 81, ce n'est pas égal."],
+      "Une égalité « presque » vraie ne suffit pas : 10, 11, 15 donne 221 et 225, ce n'est pas égal."],
     vol: ["Volumes des prismes et cylindres", "Volume = aire de la base × hauteur.",
       "On empile des couches identiques à la base. Pavé : \\(a \\cdot b \\cdot c\\). Prisme : aire du triangle (ou du trapèze) de base × longueur. Cylindre : \\(\\pi r^2 h\\). Contenances : \\(1\\ \\text{L} = 1\\ \\text{dm}^3 = 1000\\ \\text{cm}^3\\), \\(1\\ \\text{cL} = 10\\ \\text{cm}^3\\).",
       ["Pavé 4 × 3 × 3 : 12 cubes par couche, 3 couches, \\(36\\ \\text{cm}^3\\).", "Prisme de base triangulaire (base 6, hauteur 4), long de 10 : \\(12 \\cdot 10 = 120\\).", "Cylindre \\(r = 3\\), \\(h = 5\\) : \\(45\\pi \\approx 141{,}4\\)."],
@@ -145,11 +145,12 @@
     },
     puiss: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Chaque fois que l'exposant baisse de 1, on divise par \\(a\\). Ainsi \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\). Même base : \\(a^m \\cdot a^n = a^{m + n}\\), \\(a^m \\div a^n = a^{m - n}\\) et \\((a^m)^n = a^{m \\cdot n}\\).", exemple: ["\\(2^3 = 8\\), \\(2^2 = 4\\), \\(2^1 = 2\\), \\(2^0 = 1\\)", "\\(2^{-1} = \\frac{1}{2}\\), \\(2^{-3} = \\frac{1}{8}\\)", "\\(2^5 \\cdot 2^3 = 2^8\\), \\(7^9 \\div 7^4 = 7^5\\), \\((5^3)^4 = 5^{12}\\)"], piege: "\\(-3^2 = -9\\) : le carré ne porte que sur 3. Mais \\((-3)^2 = 9\\)." },
+      retiens: { regle: "Chaque fois que l'exposant baisse de 1, on divise par \\(a\\). Ainsi \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\). Même base : \\(a^m \\cdot a^n = a^{m + n}\\), \\(a^m \\div a^n = a^{m - n}\\) et \\((a^m)^n = a^{m \\cdot n}\\). Même exposant : \\(a^n \\cdot b^n = (a \\cdot b)^n\\).", exemple: ["\\(2^3 = 8\\), \\(2^2 = 4\\), \\(2^1 = 2\\), \\(2^0 = 1\\)", "\\(2^{-1} = \\frac{1}{2}\\), \\(2^{-3} = \\frac{1}{8}\\)", "\\(2^5 \\cdot 2^3 = 2^8\\), \\(7^9 \\div 7^4 = 7^5\\), \\((5^3)^4 = 5^{12}\\)", "\\(2^6 \\cdot 5^6 = (2 \\cdot 5)^6 = 10^6\\)"], piege: "\\(-3^2 = -9\\) : le carré ne porte que sur 3. Mais \\((-3)^2 = 9\\)." },
       /* 24.11 : règles de calcul et −3², essentielles à la notion, en défis courts */
       plus: [{ d: "\\(2^5 \\cdot 2^3 = 2^n\\). Tape \\(n\\).", ans: 8, ok: "5 facteurs 2, puis 3 autres : 8 facteurs. On garde la base et on additionne les exposants : 2⁸.", no: "Compte les facteurs 2 : 5, puis encore 3." },
         { d: "\\(7^9 \\div 7^4 = 7^n\\). Tape \\(n\\).", ans: 5, ok: "4 facteurs 7 se simplifient : il en reste 9 − 4 = 5. On soustrait les exposants : 7⁵.", no: "Diviser par 7⁴ enlève 4 facteurs 7." },
         { d: "\\((5^3)^4 = 5^n\\). Tape \\(n\\).", ans: 12, ok: "(5³)⁴ = 5³ · 5³ · 5³ · 5³ : 4 fois 3 facteurs, soit 5¹². On multiplie les exposants.", no: "C'est 5³ écrit 4 fois." },
+        { d: "\\(2^6 \\cdot 5^6 = 10^n\\). Tape \\(n\\).", ans: 6, ok: "Même exposant : on regroupe les bases. 2⁶ · 5⁶ = (2 · 5)⁶ = 10⁶.", no: "Écris 2⁶ · 5⁶ comme six fois (2 · 5)." } /* 05.12 (lecteur critique, n° 6) : a^n · b^n = (ab)^n, clé des niveaux 2–3 */,
         { d: "Calcule \\(-3^2\\).", ans: -9, ok: "Le carré ne porte que sur 3 : −3² = −(3 · 3) = −9. Avec des parenthèses, (−3)² = 9.", no: "Sans parenthèses, l'exposant ne s'applique pas au signe −." }],
       predict: { q: "Que vaut 2⁻³ ?", choices: ["−8", "1/8", "−6"], good: 1, why: "Chaque fois que l'exposant baisse de 1, on divise par 2 : 2³ = 8, 2² = 4, 2¹ = 2, 2⁰ = 1, 2⁻¹ = 1/2, 2⁻² = 1/4, 2⁻³ = 1/8." },
       defis: ["Descends l'escalier jusqu'à 2⁰. Que vaut-il ?", "Trouve l'exposant qui donne 1/2.", "Trouve l'exposant qui donne 1/8."],
@@ -160,7 +161,11 @@
     },
     sci: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "On place la virgule après le premier chiffre non nul : c'est \\(a\\), entre 1 et 10. L'exposant \\(n\\) compte de combien de rangs on a déplacé la virgule : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1.", exemple: ["\\(4\\text{'}500\\text{'}000 = 4{,}5 \\cdot 10^6\\).", "\\(450 = 4{,}5 \\cdot 10^2\\).", "\\(0{,}00052 = 5{,}2 \\cdot 10^{-4}\\)."] },
+      retiens: { regle: "On place la virgule après le premier chiffre non nul : c'est \\(a\\), entre 1 et 10. L'exposant \\(n\\) compte de combien de rangs on a déplacé la virgule : positif pour un nombre plus grand que 10, négatif pour un nombre plus petit que 1. Pour convertir, on multiplie par une puissance de 10 : \\(1\\ \\text{km} = 10^3\\ \\text{m}\\), \\(1\\ \\text{nm} = 10^{-9}\\ \\text{m}\\) ; pour des aires l'exposant double, pour des volumes il triple.", exemple: ["\\(4\\text{'}500\\text{'}000 = 4{,}5 \\cdot 10^6\\).", "\\(450 = 4{,}5 \\cdot 10^2\\).", "\\(0{,}00052 = 5{,}2 \\cdot 10^{-4}\\).", "\\(680\\ \\text{nm} = 680 \\cdot 10^{-9}\\ \\text{m} = 6{,}8 \\cdot 10^{-7}\\ \\text{m}\\).", "\\(1\\ \\text{km}^2 = (10^3\\ \\text{m})^2 = 10^6\\ \\text{m}^2\\)."] },
+      /* 05.12 (lecteur critique, calibrage ch. 1, n° 5) : la moitié des questions sont des conversions d'unités ; trois défis les préparent */
+      plus: [{ d: "\\(1\\ \\text{km} = 10^n\\ \\text{m}\\). Tape \\(n\\).", ans: 3, ok: "1 km = 1000 m = 10³ m.", no: "Combien de mètres dans un kilomètre ? Compte les zéros." },
+        { d: "\\(1\\ \\text{km}^2 = 10^n\\ \\text{m}^2\\). Tape \\(n\\).", ans: 6, ok: "Un carré de 1 km de côté : 10³ m · 10³ m = 10⁶ m². Pour une aire, l'exposant double.", no: "1 km² est un carré de 1000 m sur 1000 m." },
+        { d: "\\(680\\ \\text{nm} = 6{,}8 \\cdot 10^n\\ \\text{m}\\) (\\(1\\ \\text{nm} = 10^{-9}\\ \\text{m}\\)). Tape \\(n\\).", ans: -7, ok: "680 · 10⁻⁹ = 6,8 · 10² · 10⁻⁹ = 6,8 · 10⁻⁷ m.", no: "Écris d'abord 680 = 6,8 · 10², puis additionne les exposants." }],
       predict: { q: "0,00052 en notation scientifique, c'est…", choices: ["5,2 · 10⁴", "5,2 · 10⁻⁴", "52 · 10⁻⁵"], good: 1, why: "La virgule recule de 4 rangs pour arriver à 5,2 : le nombre est plus petit que 1, l'exposant est négatif, −4. 52 · 10⁻⁵ est juste en valeur, mais 52 n'est pas entre 1 et 10." },
       defis: ["Écris 4'500'000 sous la forme 4,5 · 10ⁿ.", "Écris 0,00045 sous la forme 4,5 · 10ⁿ.", "Écris 450 sous la forme 4,5 · 10ⁿ."],
       play: hunt({ ask: true, label: "Exposant n", start: 0, min: -8, max: 9,
@@ -171,7 +176,7 @@
     },
     scicalc: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Produit : on multiplie les nombres devant et on additionne les exposants. À la fin, on remet le nombre devant entre 1 et 10, en corrigeant l'exposant.", exemple: ["\\((3 \\cdot 10^4) \\cdot (2 \\cdot 10^5) = 6 \\cdot 10^9\\).", "\\((5 \\cdot 10^6) \\cdot (4 \\cdot 10^2) = 20 \\cdot 10^8 = 2 \\cdot 10^9\\)."] },
+      retiens: { regle: "Produit : on multiplie les nombres devant et on additionne les exposants. Quotient : on divise les nombres devant et on soustrait les exposants. À la fin, on remet le nombre devant entre 1 et 10, en corrigeant l'exposant.", exemple: ["\\((3 \\cdot 10^4) \\cdot (2 \\cdot 10^5) = 6 \\cdot 10^9\\).", "\\((5 \\cdot 10^6) \\cdot (4 \\cdot 10^2) = 20 \\cdot 10^8 = 2 \\cdot 10^9\\).", "\\((4 \\cdot 10^3) \\div (8 \\cdot 10^{-2}) = 0{,}5 \\cdot 10^5 = 5 \\cdot 10^4\\)."] } /* 05.12 (lecteur critique, n° 6) : le quotient, présent dans les défis et dans la moitié des questions */,
       predict: { q: "(2 · 10³) · (4 · 10⁵) = ?", choices: ["8 · 10⁸", "8 · 10¹⁵", "6 · 10⁸"], good: 0, why: "On multiplie les nombres (2 · 4 = 8) et on additionne les exposants (3 + 5 = 8) : 10³ · 10⁵, c'est 3 + 5 facteurs 10." },
       defis: ["(3 · 10⁴) · (2 · 10⁵) = 6 · 10ⁿ : trouve n.", "(4 · 10³) ÷ (8 · 10⁻²) = 5 · 10ⁿ : trouve n.", "(5 · 10⁶) · (4 · 10²) = 2 · 10ⁿ : trouve n."],
       play: hunt({ ask: true, label: "n", start: 5, min: -4, max: 14,
@@ -194,8 +199,11 @@
     },
     pythfig: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Diagonale d'un rectangle : les deux côtés et la diagonale forment un triangle rectangle. Grande diagonale d'un pavé : \\(d^2 = a^2 + b^2 + c^2\\).", exemple: ["Rectangle 9 × 12 : \\(d = \\sqrt{81 + 144} = 15\\).", "Pavé 2 × 3 × 6 : \\(d = \\sqrt{4 + 9 + 36} = 7\\)."], piege: "La diagonale est l'hypoténuse : on additionne les carrés, puis on prend la racine." },
-      predict: { q: "Un rectangle mesure 6 cm sur 8 cm. Sa diagonale mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "La diagonale coupe le rectangle en deux triangles rectangles : √(36 + 64) = √100 = 10." },
+      /* 05.12 (lecteur critique ch. 2, n° 6 : leçon et Retiens qu'en additions, alors que la moitié des questions soustrait) :
+         questions gardées = hauteur du triangle isocèle (soustraction) et pavé ; la diagonale du rectangle est dans « Devine ». */
+      garde: [1, 2],
+      retiens: { regle: "Diagonale d'un rectangle : les deux côtés et la diagonale forment un triangle rectangle. Hauteur d'un triangle isocèle : elle coupe la base en son milieu, et le côté est l'hypoténuse : \\(h^2 = \\text{côté}^2 - (\\text{demi-base})^2\\) (on soustrait). Grande diagonale d'un pavé : \\(d^2 = a^2 + b^2 + c^2\\).", exemple: ["Rectangle 9 × 12 : \\(d = \\sqrt{81 + 144} = 15\\).", "Isocèle 10, 10, base 12 : \\(h = \\sqrt{100 - 36} = 8\\).", "Pavé 2 × 3 × 6 : \\(d = \\sqrt{4 + 9 + 36} = 7\\)."], piege: "Repère l'hypoténuse (en face de l'angle droit) : si on la cherche, on additionne les carrés ; si on la connaît, on soustrait." },
+      predict: { q: "Un rectangle mesure 6 cm sur 8 cm. Sa diagonale mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "La diagonale coupe le rectangle en deux triangles rectangles : √(36 + 64) = √100 = 10. Ni 6 + 8 = 14, ni 6 · 8 = 48 (c'est l'aire du rectangle, pas une longueur)." },
       defis: ["Rectangle 9 × 12 : trouve la diagonale.", "Triangle isocèle de côtés 10, 10 et de base 12 : trouve la hauteur.", "Pavé 2 × 3 × 6 : trouve la grande diagonale."],
       play: hunt({ ask: true, label: "Longueur", start: 5, min: 1, max: 20,
         show: (x, s) => { const L = [["Triangle (9 ; 12 ; diagonale) : 9² + 12² = 225", 225, x * x, "diagonale² = " + x * x], ["Triangle (demi-base 6 ; hauteur ; côté 10) : 6² + h² = " + (36 + x * x), 100, 36 + x * x, "côté² = 100"], ["Pavé : 2² + 3² + 6² = 49", 49, x * x, "diagonale² = " + x * x]][s];
@@ -204,7 +212,12 @@
     },
     pythrec: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque) ; sinon, il ne l'est pas.", exemple: ["5, 7, 9 : \\(25 + 49 = 74 \\neq 81\\), pas rectangle.", "6, 8, 10 : \\(36 + 64 = 100 = 10^2\\), rectangle.", "20, 21, 29 : \\(400 + 441 = 841 = 29^2\\), rectangle."] },
+      /* 05.12 (lecteur critique ch. 2, n° 2 : questions de la leçon = théorème direct, Retiens muet sur la place de l'angle droit,
+         « 74 et 81 » pas « presque » égaux) : une question de réciproque (10, 11, 15) et une « en quel sommet » (5, 5, √50). */
+      garde: [0],
+      plus: [{ d: "Côtés 10, 11 et 15 : le triangle est-il rectangle ? Tape 1 pour oui, 0 pour non.", ans: 0, ok: "10² + 11² = 100 + 121 = 221, et 15² = 225 : presque, mais pas égal, donc pas rectangle.", no: "Compare 15² à 10² + 11², exactement." },
+        { d: "Triangle \\(ABC\\) : \\(AB = 5\\), \\(BC = 5\\), \\(AC = \\sqrt{50}\\). Calcule \\(AB^2 + BC^2\\).", ans: 50, ok: "25 + 25 = 50 = (√50)² : rectangle. L'angle droit est en B, en face du plus grand côté [AC].", no: "AB² = 25 et BC² = 25 : additionne-les, puis compare à AC² = (√50)² = 50." }],
+      retiens: { regle: "On calcule le carré du plus grand côté et la somme des carrés des deux autres. S'ils sont égaux, le triangle est rectangle (réciproque), et l'angle droit est en face du plus grand côté ; sinon, il ne l'est pas.", exemple: ["6, 8, 10 : \\(36 + 64 = 100 = 10^2\\), rectangle.", "\\(AB = 5\\), \\(BC = 5\\), \\(AC = \\sqrt{50}\\) : \\(25 + 25 = 50\\), rectangle en \\(B\\) (en face de \\([AC]\\)).", "10, 11, 15 : \\(100 + 121 = 221 \\neq 225\\), pas rectangle."], piege: "Une égalité « presque » vraie ne suffit pas : 221 et 225, ce n'est pas égal." },
       predict: { q: "Un triangle de côtés 5, 7 et 9 est-il rectangle ?", choices: ["Oui", "Non", "On ne peut pas savoir"], good: 1, why: "5² + 7² = 25 + 49 = 74, mais 9² = 81. Pas d'égalité : il n'est pas rectangle." },
       defis: ["Côtés 6, 8 et x (le plus grand) : trouve x pour que le triangle soit rectangle.", "Côtés 7, x et 25 (25 le plus grand) : trouve x.", "Côtés 20, 21 et x (le plus grand) : trouve x."],
       play: hunt({ ask: true, label: "x", start: 10, min: 1, max: 40,
@@ -223,9 +236,12 @@
     },
     volcone: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Pyramide et cône : \\(V = \\frac{1}{3} \\cdot A_{\\text{base}} \\cdot h\\) : il en faut 3 pour remplir le prisme (ou le cylindre) de même base et de même hauteur. Deux fois moins haut : deux fois moins de volume. Boule de rayon \\(r\\) : \\(V = \\frac{4}{3}\\pi r^3\\).", exemple: ["Pyramide base 6 × 6, hauteur 5 : \\(\\frac{36 \\cdot 5}{3} = 60\\).", "Cône \\(r = 3\\), \\(h = 4\\) : \\(\\frac{9\\pi \\cdot 4}{3} = 12\\pi\\).", "Cônes deux fois moins hauts : 6 pour remplir le cylindre.", "Boule de rayon 3 : \\(V = \\frac{4}{3}\\pi \\cdot 27 = 36\\pi\\)."], piege: "N'oublie pas le facteur \\(\\frac{1}{3}\\) (et \\(\\frac{4}{3}\\) pour la boule)." },
+      retiens: { regle: "Pyramide et cône : \\(V = \\frac{1}{3} \\cdot A_{\\text{base}} \\cdot h\\) : il en faut 3 pour remplir le prisme (ou le cylindre) de même base et de même hauteur. Deux fois moins haut : deux fois moins de volume. Boule de rayon \\(r\\) : \\(V = \\frac{4}{3}\\pi r^3\\) ; aire de la sphère : \\(4\\pi r^2\\). Toutes les longueurs multipliées par \\(k\\) : le volume est multiplié par \\(k^3\\).", exemple: ["Pyramide base 6 × 6, hauteur 5 : \\(\\frac{36 \\cdot 5}{3} = 60\\).", "Cône \\(r = 3\\), \\(h = 4\\) : \\(\\frac{9\\pi \\cdot 4}{3} = 12\\pi\\).", "Cônes deux fois moins hauts : 6 pour remplir le cylindre.", "Boule de rayon 3 : \\(V = \\frac{4}{3}\\pi \\cdot 27 = 36\\pi\\).", "Apothème 17, demi-côté 8 : hauteur \\(\\sqrt{17^2 - 8^2} = 15\\)."], piege: "N'oublie pas le facteur \\(\\frac{1}{3}\\) (et \\(\\frac{4}{3}\\) pour la boule)." },
       /* 24.11 : la boule fait partie de la notion (« Pyramide, cône, boule ») */
-      plus: [{ d: "Une boule de rayon 3 cm a pour volume \\(V = \\frac{4}{3}\\pi r^3 = k\\pi\\ \\text{cm}^3\\). Tape \\(k\\).", ans: 36, ok: "r³ = 27, et 4/3 · 27 = 36 : V = 36π cm³, environ 113 cm³.", no: "Calcule d'abord r³ = 3 · 3 · 3, puis multiplie par 4/3." }],
+      /* 05.12 (/contenu, audit du 04.12 : leçon partielle) : les questions de 11e demandent aussi une pyramide à calculer et des agrandissements) */
+      plus: [{ d: "Une boule de rayon 3 cm a pour volume \\(V = \\frac{4}{3}\\pi r^3 = k\\pi\\ \\text{cm}^3\\). Tape \\(k\\).", ans: 36, ok: "r³ = 27, et 4/3 · 27 = 36 : V = 36π cm³, environ 113 cm³.", no: "Calcule d'abord r³ = 3 · 3 · 3, puis multiplie par 4/3." },
+        { d: "Une pyramide à base carrée de côté 9 cm a une hauteur de 4 cm. Calcule son volume (en cm³).", ans: 108, ok: "Base : 9 · 9 = 81 cm² ; V = ⅓ · 81 · 4 = 108 cm³.", no: "Aire de la base (un carré), puis ⅓ · base · hauteur." },
+        { d: "On multiplie toutes les longueurs d'un cône par 2. Par combien son volume est-il multiplié ?", ans: 8, ok: "Le volume dépend de trois longueurs : 2 · 2 · 2 = 8. Longueurs × k : volume × k³ (et aire × k²).", no: "Pense à un cube d'arête 1 dont on double l'arête : combien de petits cubes d'arête 1 contient-il ?" }],
       predict: { q: "Combien de pyramides (même base, même hauteur) faut-il pour remplir un prisme ?", choices: ["2", "3", "4"], good: 1, why: "Une pyramide vaut exactement le tiers du prisme de même base et même hauteur : V = ⅓ · base · hauteur." },
       defis: ["Combien de cônes (même base, même hauteur) pour remplir le cylindre ?", "Combien de pyramides (même base, même hauteur) pour remplir le pavé ?", "Des cônes de même base, mais deux fois moins hauts : combien pour le cylindre ?"],
       play: hunt({ ask: true, label: "Nombre de solides versés", start: 1, min: 1, max: 8,
@@ -242,25 +258,25 @@
     },
     airepyr: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Pyramide régulière à base carrée de côté \\(c\\) : la hauteur \\(h\\), le demi-côté \\(\\frac{c}{2}\\) et l'apothème \\(a\\) (la hauteur d'une face) forment un triangle rectangle : \\(a^2 = h^2 + \\left(\\frac{c}{2}\\right)^2\\). Aire latérale : 4 triangles de base \\(c\\) et de hauteur \\(a\\) ; aire totale : on ajoute la base \\(c^2\\).", exemple: ["\\(c = 6\\), \\(h = 4\\) : \\(a = \\sqrt{16 + 9} = 5\\).", "\\(c = 10\\), \\(h = 12\\) : \\(a = \\sqrt{144 + 25} = 13\\).", "\\(c = 6\\), \\(a = 5\\) : aire latérale \\(4 \\cdot \\frac{6 \\cdot 5}{2} = 60\\), aire totale \\(60 + 36 = 96\\)."] },
-      /* 24.11 : aire latérale et aire totale (notion « Aire d'une pyramide, apothème ») */
-      plus: [{ d: "Pyramide du « Devine » : base carrée de 6 cm, apothème 5 cm. Aire latérale (les 4 faces triangulaires), en cm² ?", ans: 60, ok: "Une face : 6 · 5 ÷ 2 = 15 cm². Quatre faces : 4 · 15 = 60 cm². L'apothème est la hauteur de chaque face.", no: "Chaque face est un triangle de base 6 et de hauteur 5 (l'apothème)." },
-        /* 25.11 (revue : ce défi se contentait d'ajouter la base ; le piège du cours est hauteur ou apothème) : une
-           application qui mêle les deux, la hauteur est donnée et l'apothème est à calculer. */
-        { d: "Nouvelle pyramide : base carrée de 12 cm, hauteur 8 cm. Aire totale (4 faces et base), en cm² ?", ans: 384, ok: "Apothème : √(8² + 6²) = 10 cm (pas la hauteur 8 !). Quatre faces : 4 · 12 · 10 ÷ 2 = 240 cm². Plus la base 12 · 12 = 144 cm² : 384 cm².", no: "La hauteur d'une face est l'apothème, pas la hauteur 8 de la pyramide : calcule d'abord l'apothème avec Pythagore (8 et la moitié de 12)." }],
+      retiens: { regle: "Pyramide régulière à base carrée de côté \\(c\\) : la hauteur \\(h\\), le demi-côté \\(\\frac{c}{2}\\) et l'apothème \\(a\\) (la hauteur d'une face) forment un triangle rectangle : \\(a^2 = h^2 + \\left(\\frac{c}{2}\\right)^2\\). Aire latérale : 4 triangles de base \\(c\\) et de hauteur \\(a\\) ; aire totale : on ajoute la base \\(c^2\\).", exemple: ["\\(c = 6\\), \\(h = 4\\) : \\(a = \\sqrt{16 + 9} = 5\\).", "\\(c = 10\\), \\(h = 12\\) : \\(a = \\sqrt{144 + 25} = 13\\).", "\\(c = 6\\), \\(a = 5\\) : aire latérale \\(4 \\cdot \\frac{6 \\cdot 5}{2} = 60\\), aire totale \\(60 + 36 = 96\\).", "Arête latérale 13, demi-côté 5 : apothème \\(\\sqrt{13^2 - 5^2} = 12\\) (on soustrait les carrés)."] },
+      /* 05.12 (vote 👎 leçon airepyr ; audit du 04.12 : les 3 défis demandaient tous l'apothème, alors que les questions de 11e
+         demandent surtout l'aire latérale et l'aire totale) : défis en escalier apothème → aire latérale → aire totale ; « plus » =
+         une application (toit), sans reprendre les nombres des défis. */
+      plus: [{ d: "Un toit en forme de pyramide régulière à base carrée de 12 m a une hauteur de 8 m. Combien de m² de tuiles pour couvrir ses 4 faces ?", ans: 240, ok: "Apothème : √(8² + 6²) = 10 m (pas la hauteur 8 !). Une face : 12 · 10 ÷ 2 = 60 m² ; quatre faces : 240 m². Pas de base : un toit n'a pas de plancher à couvrir.", no: "La hauteur d'une face est l'apothème, pas la hauteur 8 du toit : calcule d'abord l'apothème avec Pythagore (8 et la moitié de 12)." }],
       predict: { q: "Une pyramide à base carrée de 6 cm a une hauteur de 4 cm. Son apothème a (la hauteur d'une face triangulaire, en bleu) mesure…", fig: pyrFig(6, 4), choices: ["4 cm", "5 cm", "7 cm"], good: 1, why: "Hauteur, demi-côté et apothème forment un triangle rectangle : √(4² + 3²) = √25 = 5. L'apothème est plus long que la hauteur." },
-      // Défis (22.11) : même tâche à chaque fois (trouver l'apothème), sans reprendre la pyramide du « Devine » ; l'aire latérale n'apparaît qu'une fois l'apothème juste.
-      defis: ["Nouvelle pyramide : base 10 cm, hauteur 12 cm. Tape l'apothème.", "Base 16 cm, hauteur 6 cm. Tape l'apothème.", "Base 8 cm, hauteur 3 cm. Tape l'apothème."],
-      play: hunt({ ask: true, label: "Apothème", start: 3, min: 1, max: 20,
-        blank: (s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s]; return pyrFig(c, h); },
-        show: (x, s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s], t = h * h + (c / 2) ** 2;
-          return pyrFig(c, h, x) + `<div class="act-out">hauteur² + demi-côté² = ${h}² + ${c / 2}² = ${t} ; apothème² = ${x}² = ${x * x} → ${ok(t === x * x, x * x < t)}${t === x * x ? `<br>aire latérale : 4 · (${c} · ${x}) ÷ 2 = <b>${2 * c * x} cm²</b>` : ""}</div>`; },
-        note: "Sous l'apothème, il y a le demi-côté de la base.",
-        wins: [W(13, "√(144 + 25) = 13 ; aire latérale 2 · 10 · 13 = 260 cm²."), W(10, "√(36 + 64) = 10 ; aire latérale 2 · 16 · 10 = 320 cm²."), W(5, "√(9 + 16) = 5 ; aire latérale 2 · 8 · 5 = 80 cm².")] }),
+      defis: ["Nouvelle pyramide : base 10 cm, hauteur 12 cm. Tape l'apothème (en cm).", "Base 16 cm, apothème 10 cm. Tape l'aire latérale : les 4 faces triangulaires (en cm²).", "Base 8 cm, hauteur 3 cm. Tape l'aire totale : les 4 faces et la base (en cm²)."],
+      play: hunt({ ask: true, label: "Ta réponse", start: 3, min: 1, max: 400,
+        blank: (s) => { const [c, h, a] = [[10, 12], [16, 6, 10], [8, 3]][s]; return pyrFig(c, h, a); },
+        show: (x, s) => { const [c, h] = [[10, 12], [16, 6], [8, 3]][s], t = h * h + (c / 2) ** 2, a = Math.sqrt(t), lat = 2 * c * a, tot = lat + c * c;
+          if (s === 0) return pyrFig(c, h, x) + `<div class="act-out">hauteur² + demi-côté² = ${h}² + ${c / 2}² = ${t} ; apothème² = ${x}² = ${x * x} → ${ok(t === x * x, x * x < t)}${t === x * x ? `<br>aire latérale : 4 · (${c} · ${x}) ÷ 2 = <b>${lat} cm²</b>` : ""}</div>`;
+          if (s === 1) return pyrFig(c, h, a) + `<div class="act-out">aire latérale ${x} cm² → ${ok(x === lat, x < lat)}${x === lat ? `<br>une face : ${c} · ${a} ÷ 2 = ${lat / 4} cm² ; quatre faces : <b>${lat} cm²</b>` : x === lat / 4 ? "<br>ça, c'est une seule face" : x === 2 * lat ? "<br>une face est un triangle : base · hauteur ÷ 2" : ""}</div>`;
+          return pyrFig(c, h, x === tot ? a : null) + `<div class="act-out">aire totale ${x} cm² → ${ok(x === tot, x < tot)}${x === tot ? `<br>apothème ${a} ; 4 faces : ${lat} cm² ; base : ${c * c} cm² ; total <b>${tot} cm²</b>` : x === lat ? "<br>ça, ce sont les 4 faces : ajoute la base" : x === 2 * c * h + c * c ? "<br>la hauteur d'une face est l'apothème, pas la hauteur de la pyramide" : ""}</div>`; },
+        note: "Sous l'apothème, il y a le demi-côté de la base. Une face est un triangle de base le côté et de hauteur l'apothème.",
+        wins: [W(13, "√(144 + 25) = 13 : l'apothème est plus long que la hauteur."), W(320, "Une face : 16 · 10 ÷ 2 = 80 cm² ; quatre faces : 320 cm²."), W(144, "Apothème √(9 + 16) = 5 ; 4 faces : 4 · 8 · 5 ÷ 2 = 80 cm² ; base 64 cm² ; total 144 cm².")] }),
     },
     volcomp: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "On repère les solides, on calcule chaque volume avec ses propres dimensions, puis on additionne. On garde \\(\\pi\\) en facteur jusqu'au bout.", exemple: ["Cube de 3 cm d'arête + pyramide de hauteur 3 : \\(27 + 9 = 36\\).", "Pour 39 en tout : pyramide de \\(39 - 27 = 12\\), donc \\(\\frac{9h}{3} = 12\\), \\(h = 4\\).", "Cylindre \\(r = 1\\), \\(h = 4\\) (\\(4\\pi\\)) + cône : \\(\\frac{\\pi h}{3} = 2\\pi\\), \\(h = 6\\)."], piege: "Le cône ou la pyramide n'a que le tiers du volume d'un cylindre ou d'un prisme de même base et de même hauteur." },
+      retiens: { regle: "On repère les solides, on calcule chaque volume avec ses propres dimensions, puis on additionne. On garde \\(\\pi\\) en facteur jusqu'au bout.", exemple: ["Cube de 3 cm d'arête + pyramide de hauteur 3 : \\(27 + 9 = 36\\).", "Pour 39 en tout : pyramide de \\(39 - 27 = 12\\), donc \\(\\frac{9h}{3} = 12\\), \\(h = 4\\).", "Cylindre \\(r = 1\\), \\(h = 4\\) (\\(4\\pi\\)) + cône : \\(\\frac{\\pi h}{3} = 2\\pi\\), \\(h = 6\\).", "Cube de 10 cm percé d'un trou de rayon 3 : on soustrait, \\(1\\text{'}000 - 90\\pi \\approx 717\\ \\text{cm}^3\\)."], piege: "Le cône ou la pyramide n'a que le tiers du volume d'un cylindre ou d'un prisme de même base et de même hauteur." },
       predict: { q: "Un cube de 3 cm d'arête est surmonté d'une pyramide de même base, haute de 3 cm. Volume total du solide ?", choices: ["36 cm³", "54 cm³", "30 cm³"], good: 0, why: "Cube : 3 · 3 · 3 = 27. Pyramide : ⅓ · 9 · 3 = 9. Total : 36 cm³. On additionne les volumes des parties." },
       defis: ["On change la hauteur de la pyramide (même cube de 3 cm d'arête). Quelle hauteur donne 39 cm³ en tout ?", "Même cube : quelle hauteur de pyramide donne 45 cm³ en tout ?", "Cylindre (r = 1, h = 4) et cône de même base : quelle hauteur de cône pour 6π en tout ?"],
       play: hunt({ ask: true, label: "Hauteur du toit", start: 1, min: 1, max: 12,
@@ -270,7 +286,7 @@
     },
     volmanq: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "On écrit la formule, on remplace ce qu'on connaît, puis on isole la dimension cherchée.", exemple: ["Cylindre \\(r = 3\\), \\(V = 36\\pi\\) : \\(9\\pi h = 36\\pi\\), \\(h = 4\\).", "Pavé de base 5 × 4, \\(V = 140\\) : \\(20h = 140\\), \\(h = 7\\)."], piege: "\\(\\pi \\cdot 3^2 \\cdot h = 36\\pi\\) : on divise par \\(9\\pi\\), pas par 3." },
+      retiens: { regle: "On écrit la formule, on remplace ce qu'on connaît, puis on isole la dimension cherchée.", exemple: ["Cylindre \\(r = 3\\), \\(V = 36\\pi\\) : \\(9\\pi h = 36\\pi\\), \\(h = 4\\).", "Pavé de base 5 × 4, \\(V = 140\\) : \\(20h = 140\\), \\(h = 7\\).", "Cylindre \\(h = 9\\), \\(V = 300\\) : \\(9\\pi r^2 = 300\\), \\(r = \\sqrt{300 : 9\\pi} \\approx 3{,}3\\) (racine carrée à la fin)."], piege: "\\(\\pi \\cdot 3^2 \\cdot h = 36\\pi\\) : on divise par \\(9\\pi\\), pas par 3." },
       predict: { q: "Un cylindre de rayon 2 cm a un volume de 20π cm³. Sa hauteur mesure…", choices: ["5 cm", "10 cm", "4 cm"], good: 0, why: "π · 2² · h = 20π, donc 4h = 20 et h = 5. On remplace ce qu'on connaît, puis on isole h." },
       defis: ["Cylindre de rayon 3 et de volume 36π : calcule la hauteur.", "Cône de rayon 3 et de volume 18π : calcule la hauteur.", "Pavé de base 5 × 4 et de volume 140 cm³ : calcule la hauteur."],
       play: hunt({ ask: true, label: "Hauteur", start: 1, min: 1, max: 12,

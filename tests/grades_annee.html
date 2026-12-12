@@ -1,13 +1,13 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../src/style.css"><body><main id="app"></main><pre id="log"></pre>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
-<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
 <script>
 if (window === top) {
   document.body.innerHTML = '<iframe src="grades_annee.html#cadre" style="width:360px;height:740px;border:0"></iframe><pre id="log">en cours</pre>';
   window.addEventListener("message", (e) => { if (typeof e.data === "string" && e.data.startsWith("ga:")) document.getElementById("log").textContent = e.data.slice(3); });
 } else window.addEventListener("load", () => {
 document.head.insertAdjacentHTML("beforeend", "<style>html { scrollbar-width: none; }</style>");
-// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : départ Pousse dans chaque système,
+// Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : départ Prospecteur dans chaque système,
 // titre avec la classe, simulation d'une année (4 profils d'élèves), remise à zéro au changement d'année et de classe,
 // rien en « Refaire », plafond du jour, migration d'un état existant, code de sauvegarde, rien ne dépasse à 360 px.
 const OUT = [], INFO = []; let nbF = 0;
@@ -16,18 +16,18 @@ try {
   Element.prototype.scrollIntoView = function () {};
   statsSet(false);
   const mk = (p) => { const s = Engine.newState({ minutes: 5, track: "college", ...p }); return s; };
-  // 1) Départ Pousse et titre avec la classe, dans chaque système
+  // 1) Départ Prospecteur (ex-Pousse, 09.12) et titre avec la classe, dans chaque système
   const P = [[{ system: "CH", grade: 11 }, "11e"], [{ system: "CH", grade: 13 }, "2e Coll."], [{ system: "CH", grade: 12, track: "mp" }, "MP 1re"], [{ system: "CH", grade: 13, track: "mp" }, "MP 2e"],
     [{ system: "CH", grade: 9 }, "9e"], [{ system: "FR", grade: 8 }, "4e"], [{ system: "FR", grade: 10 }, "2nde"], [{ system: "FR", grade: 12 }, "Tle"]];
   for (const [p, tag] of P) {
     state = mk(p); const y = ypSync(state, "2026-09-01");
     ok(classTag(state.profile) === tag, "classe " + JSON.stringify(p) + " → " + classTag(state.profile));
-    ok(y.pts === 0 && gradeOf(y.pts).name === "Pousse" && gradeOf(0).title === "Pousse\u00a0· " + tag, "départ Pousse " + tag + " : " + gradeOf(y.pts).title);
+    ok(y.pts === 0 && gradeOf(y.pts).name === "Prospecteur" && gradeOf(0).title === "Prospecteur\u00a0· " + tag /* 09.12 : ex-Pousse */, "départ Prospecteur " + tag + " : " + gradeOf(y.pts).title);
   }
   ok(!/Coll|MP/.test(classTag({ system: "FR", grade: 11, track: "college" })), "France : pas de libellé romand");
   // 2) Barème : Refaire = 0, plafond du jour, séances, problème de la semaine
   ok(ypPoints(2, { solved: true, tries: 1 }, true) === 0, "Refaire : 0 point");
-  ok(ypPoints(1, { solved: false, dontKnow: true }) === 1 && ypPoints(1, { solved: true, tries: 2 }) === 3 && ypPoints(4, { solved: true, tries: 1 }) === 7, "barème d'une question");
+  ok(ypPoints(1, { solved: false, dontKnow: true }) === 0 && ypPoints(1, { solved: false, tries: 2 }) === 1 && ypPoints(1, { solved: true, tries: 2 }) === 3 && ypPoints(4, { solved: true, tries: 1 }) === 7, "barème d'une question (30.11 : question passée = 0, tentée et ratée = 1)");
   state = mk({ system: "CH", grade: 11 });
   for (let k = 0; k < 30; k++) { for (let q = 0; q < 5; q++) ypAdd(state, 7, null, "2026-10-05"); ypAdd(state, YP.session, "s", "2026-10-05"); }
   ok(state.yp.pts === YP.cap, "plafond du jour : " + state.yp.pts);
@@ -35,6 +35,11 @@ try {
   ok(state.yp.pts === YP.cap + YP.weekly, "problème de la semaine : une fois par semaine, hors plafond " + state.yp.pts);
   ypAdd(state, YP.session, "s", "2026-10-06"); ypAdd(state, YP.session, "s", "2026-10-06"); ypAdd(state, YP.session, "s", "2026-10-06");
   ok(state.yp.pts === YP.cap + YP.weekly + 2 * YP.session, "deux séances comptées par jour au plus");
+  /* 30.11 (commentaires de l'auteur : « 7 pépites pour le problème de la semaine ») : le bonus suit la classe */
+  { const s = mk({ system: "CH", grade: 9 }); ok(ypAdd(s, YP.weekly, "w", "2026-11-25") === YP.weekly, "bonus de la semaine en 9e");
+    s.profile.grade = 11; ok(ypAdd(s, YP.weekly, "w", "2026-11-26") === YP.weekly, "autre classe la même semaine : bonus aussi");
+    s.profile.grade = 9; ok(ypAdd(s, YP.weekly, "w", "2026-11-27") === 0, "retour en 9e la même semaine : pas deux fois");
+    ok(ypAdd(s, YP.weekly, "w", "2026-12-01") === YP.weekly, "semaine suivante : bonus"); }
   // 3) Simulation d'une année (rentrée 24.08.2026, vacances genevoises approximatives)
   const HOL = [["2026-10-19", "2026-10-23"], ["2026-12-21", "2027-01-01"], ["2027-02-15", "2027-02-19"], ["2027-03-29", "2027-04-09"]];
   const rnd = (seed) => () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
@@ -74,26 +79,27 @@ try {
   // 4) Remise à zéro : nouvelle année, autre classe, retour à la classe
   state = mk({ system: "CH", grade: 10 }); ypSync(state, "2026-09-01"); state.yp.pts = 2600;
   let y = ypSync(state, "2027-08-20");
-  ok(y.pts === 0 && y.past.length === 1 && y.past[0].c === "10e" && y.past[0].p === 2600, "nouvelle année : départ Pousse, année passée gardée " + JSON.stringify(y.past));
+  ok(y.pts === 0 && y.past.length === 1 && y.past[0].c === "10e" && y.past[0].p === 2600, "nouvelle année : départ Prospecteur, année passée gardée " + JSON.stringify(y.past));
   state.profile = { ...state.profile, grade: 11 }; y = ypSync(state, "2027-08-21");
-  ok(y.pts === 0 && y.c === "11e" && gradeOf(0).title === "Pousse\u00a0· 11e", "nouvelle classe " + y.c);
-  y.pts = 500; state.profile = { ...state.profile, grade: 10 }; ypSync(state, "2027-09-02"); ok(state.yp.pts === 0 && state.yp.c === "10e", "autre classe la même année : départ Pousse");
+  ok(y.pts === 0 && y.c === "11e" && gradeOf(0).title === "Prospecteur\u00a0· 11e", "nouvelle classe " + y.c);
+  y.pts = 500; state.profile = { ...state.profile, grade: 10 }; ypSync(state, "2027-09-02"); ok(state.yp.pts === 0 && state.yp.c === "10e", "autre classe la même année : départ Prospecteur");
   state.profile = { ...state.profile, grade: 11 }; ypSync(state, "2027-09-03"); ok(state.yp.pts === 500, "retour à la classe : points rendus " + state.yp.pts);
   ok(state.yp.past.length === 1, "souvenirs (10e vide la 2e année : pas gardée) " + JSON.stringify(state.yp.past));
   // changement de classe par l'écran (nouvel état) : points archivés, numéros gardés
   state = mk({ system: "CH", grade: 11 }); Engine.autoInit(state); state.placed = true; ypSync(state); state.yp.pts = 1200; state.gradeNo = { Apprenti: 12 };
   draft = { ...state.profile, grade: 10, keepSys: true }; screenLevel(); document.getElementById("next").click();
-  ok(state.profile.grade === 10 && state.yp && ypSync().pts === 0 && state.yp.past.some((x) => x.c === "11e" && x.p === 1200) && state.gradeNo.Apprenti === 12, "écran classe : départ Pousse, souvenir 11e, collector gardé");
+  ok(state.profile.grade === 10 && state.yp && ypSync().pts === 0 && state.yp.past.some((x) => x.c === "11e" && x.p === 1200) && state.gradeNo.Apprenti === 12, "écran classe : départ Prospecteur, souvenir 11e, collector gardé");
   // 5) Pas de points en « Refaire » (vraie séance)
   state = mk({ system: "CH", grade: 11 }); ypSync(state); Engine.autoInit(state); state.placed = true; for (const id in state.notions) state.notions[id].lessonSeen = true;
   /* 26.11 (revue p4, n° 3–4) : plus de « Refaire » dans une série d'automatismes (une question par créneau) : séance de révision */
   session = { fmt: "revision", plan: ["prio|1", "fracadd|1", "puiss|1"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), pinged: true }; nextQuestion();
   document.getElementById("idk").click(); const p1 = ypPts();
-  ok(p1 === 1 && session.ypg === 1, "question faite (je ne sais pas) : +1 " + p1);
+  ok(p1 === 0 && (session.ypg || 0) === 0, "question passée (je ne sais pas) : 0 pépite (30.11) " + p1);
   const rd = document.getElementById("redo"); ok(!!rd, "bouton Refaire");
   if (rd) { rd.click(); document.getElementById("idk").click(); ok(ypPts() === p1, "Refaire : aucun point " + ypPts()); document.getElementById("nx").click(); }
-  while (session && session.i < session.plan.length && document.getElementById("idk")) { document.getElementById("idk").click(); document.getElementById("nx").click(); }
-  ok(/Pépites/.test(app.textContent) /* 27.11 : points → pépites */ && ypPts() === 3 + YP.session && /\+13/.test(app.querySelector(".yp-row").textContent) && /avant Apprenti/.test(app.textContent), "fin de séance : +N points · encore X avant… " + (app.querySelector(".yp-row") || {}).textContent);
+  /* 30.11 : l'élève qui ne sait pas devient « en difficulté » : exemple résolu avant la question (« J'ai compris → à moi ») */
+  while (session && session.i < session.plan.length && (document.getElementById("idk") || document.getElementById("exgo"))) { if (document.getElementById("exgo")) { document.getElementById("exgo").click(); continue; } document.getElementById("idk").click(); document.getElementById("nx").click(); }
+  ok(/Pépites/.test(app.textContent) /* 27.11 : points → pépites */ && ypPts() === 0 && /\+0/.test(app.querySelector(".yp-row").textContent) /* 30.11 : séance entièrement passée = 0 (avant : +13) */ && /avant Apprenti/.test(app.textContent), "fin de séance : +N points · encore X avant… " + (app.querySelector(".yp-row") || {}).textContent);
   // 6) Migration d'un état existant
   const old = mk({ system: "CH", grade: 11 }); delete old.yp; old.gradeNo = { Stratège: 41 }; old.elo.r = 1340; old.elo.n = 200;
   old.history = [{ date: "2026-06-20", n: 9, score: 7 }, { date: "2026-09-02", n: 5, score: 3 }, { date: "2026-09-03", n: 12, score: 11 }, { date: "2026-11-25", n: 4, score: 2 }];
@@ -127,10 +133,10 @@ try {
     session = { fmt: "auto", plan: ["prio|1", "fracadd|1", "puiss|1"], i: 3, score: 2, answered: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), pinged: true, ypg: 30 }; screenSummary(); scan("fin de séance " + tag);
   }
   state = mk({ system: "FR", grade: 8 }); state.placed = true; ypSync(state); state.yp.pts = 120; screenGrades(); scan("Mes grades France");
-  ok(/Pousse\u00a0· 4e/.test(app.textContent) && !/Coll\.|MP | × /.test(app.textContent) && /encore 30 pépites/.test(app.textContent), "France : titre 4e " + app.textContent.slice(0, 300));
+  ok(/Prospecteur\u00a0· 4e/.test(app.textContent) /* 09.12 : ex-Pousse */ && !/Coll\.|MP | × /.test(app.textContent) && /encore 30 pépites/.test(app.textContent), "France : titre 4e " + app.textContent.slice(0, 300));
   // nouveau grade en fin de séance
   state = mk({ system: "CH", grade: 11 }); Engine.autoInit(state); state.placed = true; ypSync(state); state.yp.pts = 140; state.yp.d = day(); state.yp.dp = 0;
-  session = { fmt: "auto", plan: ["prio|1", "fracadd|1", "puiss|1"], i: 3, score: 3, answered: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), pinged: true, ypg: 6 }; screenSummary();
+  session = { fmt: "auto", plan: ["prio|1", "fracadd|1", "puiss|1"], i: 3, score: 3, answered: 3, tried: 3, solvedN: 3, start: Date.now(), elo0: state.elo.r, ids: new Set(["prio"]), pinged: true, ypg: 6 }; screenSummary(); /* 30.11 : tried / solvedN (bonus de séance seulement si 3 questions tentées et une réussite) */
   ok(/Tu es maintenant Apprenti\u00a0· 11e/.test(app.textContent) && /encore 200 avant Arpenteur/.test(app.textContent), "nouveau grade en fin de séance (+10 séance) " + (app.querySelector(".yp-row") || {}).textContent); scan("nouveau grade");
 } catch (e) { OUT.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 OUT.unshift((nbF ? "ÉCHEC " + nbF + " échec(s)" : "OK grades de l'année") + "\n" + INFO.join("\n"));

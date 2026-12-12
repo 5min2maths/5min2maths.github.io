@@ -7,7 +7,7 @@ automatismes de 2e, jamais ceux d'une année inférieure. Registre : `tools/nive
 ## Sources (données, usage interne)
 
 - Programme du Collège de Genève 2021, maths p. 80–84 : `~/DATA/Enseignement/Sources/Officiel/sism_college_geneve/programme_cdg_2021.txt`
-  (2e MA1 et MA2 : **même programme**, texte commun « 2e MA1 et MA2 » ; MA2 = plus d'heures en 3e–4e seulement).
+  (2e MA1 et MA2 : **même programme**, texte commun « 2e MA1 et MA2 » ; MA2 = plus d'heures en 3e–4e ; niveau choisi dès la 1re, et MA2 doit toujours se distinguer de MA1 dans l'app : décisions de l'enseignant du 06.12).
 - PEC 2024 (CDIP), `Officiel/College_GE/` : cadre général (arithmétique-algèbre, analyse, géométrie, stochastique), pas de
   répartition par année.
 - Épreuves regroupées de 2e, Collège Sismondi : **2MA1 du 11.12.2023** (90', polynômes, fractions rationnelles, vecteurs)
@@ -188,3 +188,12 @@ formules vérifiée à 328 px (`tests/_mathjax_largeur.html#lv=4&ids=…`, aucun
 révisent ces notions (`co: [13, 14, 15]`) ; (2) probrat et fracetage n'ont pas d'étalon d'épreuve (niveau estimé) ;
 (3) recip demande l'expression de f⁻¹ avec une racine : la vérification accepte toute écriture équivalente, mais seulement
 si le domaine de f⁻¹ contient au moins deux des points-tests (d'où B choisi pour : k ≤ −2 si a > 0, k ≥ 2 si a < 0).
+
+## « Prêt pour le test » — 03.12.2026 (agent /contenu, morceau « 13o » de `src/riche_2c.js`)
+
+Les 37 notions des chapitres 1, 3 à 10 ont des niveaux propres à la 2e Collège (VARX `f.co = [13]`, `f.only`, `PRET13`) :
+1 = automatismes de 2e, 2–3 = niveau des épreuves 2MA1 / 2MA2, au moins 3 techniques (TECH de 2e) et 4 formes par niveau,
+Jour J complet, objectifs 2.AL / 2.FO / 2.GE filtrés par forme (`src/ref_formes.js`, rattachés à tous les niveaux). Contrôle
+permanent : `chapPret13` (`tests/ref_matu.js`), `tests/corrige_valeur.html#jeu=c13`. Détail : `tools/archive/contenu_2c_03-12.md`.
+Le chapitre 2 (Raisonner en géométrie) reste vide (décision en attente). Les formes d'origine (UPC de droitesinter compris)
+restent inchangées pour la MP 2e, la 1re, les 3e–4e et la France.

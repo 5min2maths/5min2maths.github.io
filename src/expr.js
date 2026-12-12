@@ -3,8 +3,11 @@
 // Inspiré de Probability Puzzles (atorch) : on ne fixe pas le format de la réponse.
 
 const Expr = (() => {
-  function tokenize(src) {
-    const s = src
+  /* 08.12 (commentaire de l'auteur sur cur-pise, 4e Collège : « touches cos, sin etc. ») : o.deg = angles en degrés (touches
+     sin, cos, tan et réciproques du pavé de calcul, spec.trigKeys) : sin, cos, tan lisent des degrés, sin⁻¹, cos⁻¹, tan⁻¹
+     (aussi « arcsin », « asin ») rendent des degrés, « ° » est ignoré. Sans o.deg : radians, comme avant (dérivation). */
+  function tokenize(src, o = {}) {
+    const s = String(src)
       .replace(/[−–]/g, "-").replace(/[×·∙⋅]/g, "*").replace(/[÷:]/g, "/")
       .replace(/²/g, "^2").replace(/³/g, "^3")
       .replace(/(\d)'(?=\d{3})/g, "$1")          // séparateur de milliers 1'200
@@ -28,6 +31,7 @@ const Expr = (() => {
       if (c === "√") { toks.push({ t: "fn", v: "sqrt" }); i++; continue; }
       if (c === "∛") { toks.push({ t: "fn", v: "cbrt" }); i++; continue; }
       if (c === "π") { toks.push({ t: "const", v: "pi" }); i++; continue; }
+      if (c === "°" && o.deg) { i++; continue; }
       if (/[a-zA-Zéè]/.test(c)) {
         let j = i;
         while (j < s.length && /[a-zA-Zéè]/.test(s[j])) j++;
@@ -37,7 +41,9 @@ const Expr = (() => {
         else if (w === "ln") toks.push({ t: "fn", v: "ln" });
         else if (w === "log") toks.push({ t: "fn", v: "log" });
         // 23.11 (dérivation, 3e Collège) : fonctions sin, cos, tan (radians) et exp.
-        else if (["sin", "cos", "tan", "exp"].includes(w)) toks.push({ t: "fn", v: w });
+        else if (["sin", "cos", "tan"].includes(w) && s.startsWith("⁻¹", j)) { toks.push({ t: "fn", v: "a" + w, deg: !!o.deg }); j += 2; }
+        else if (/^a(?:rc)?(sin|cos|tan)$/.test(w)) toks.push({ t: "fn", v: "a" + w.slice(-3), deg: !!o.deg });
+        else if (["sin", "cos", "tan", "exp"].includes(w)) toks.push(w === "exp" ? { t: "fn", v: w } : { t: "fn", v: w, deg: !!o.deg });
         else if (w === "e" && !/[a-z]/i.test(s[j] || "")) toks.push({ t: "const", v: "e" });
         else if (w === "pi") toks.push({ t: "const", v: "pi" });
         // 24.11 (4e Collège, ln et exp) : dans un mot fait seulement de x et de e (« xe^x »), e est la constante e.
@@ -51,8 +57,8 @@ const Expr = (() => {
     return toks;
   }
 
-  function parse(src) {
-    const toks = tokenize(src);
+  function parse(src, o) {
+    const toks = tokenize(src, o);
     let p = 0;
     const peek = () => toks[p];
     const isOp = (v) => peek() && peek().t === "op" && peek().v === v;
@@ -114,7 +120,7 @@ const Expr = (() => {
       if (k.t === "fn") {
         p++;
         // √2, √(x+1), √x : l'argument est un facteur (avec sa puissance éventuelle)
-        return { t: "fn", f: k.v, a: power() };
+        return k.deg ? { t: "fn", f: k.v, a: power(), deg: true } : { t: "fn", f: k.v, a: power() };
       }
       if (isOp("(")) {
         p++;
@@ -142,7 +148,10 @@ const Expr = (() => {
       case "mul": return evaluate(n.a, env) * evaluate(n.b, env);
       case "div": return evaluate(n.a, env) / evaluate(n.b, env);
       case "pow": return Math.pow(evaluate(n.a, env), evaluate(n.b, env));
-      case "fn": { const v = evaluate(n.a, env); return n.f === "sqrt" ? Math.sqrt(v) : n.f === "cbrt" ? Math.cbrt(v) : n.f === "ln" ? Math.log(v) : n.f === "sin" ? Math.sin(v) : n.f === "cos" ? Math.cos(v) : n.f === "tan" ? Math.tan(v) : n.f === "exp" ? Math.exp(v) : Math.log10(v); }
+      case "fn": { const v = evaluate(n.a, env), D = Math.PI / 180;
+        if (n.deg && /^(sin|cos|tan)$/.test(n.f)) return Math[n.f](v * D);
+        if (/^a(sin|cos|tan)$/.test(n.f)) return Math[n.f](v) / (n.deg ? D : 1);
+        return n.f === "sqrt" ? Math.sqrt(v) : n.f === "cbrt" ? Math.cbrt(v) : n.f === "ln" ? Math.log(v) : n.f === "sin" ? Math.sin(v) : n.f === "cos" ? Math.cos(v) : n.f === "tan" ? Math.tan(v) : n.f === "exp" ? Math.exp(v) : Math.log10(v); }
       default: return NaN;
     }
   }
@@ -160,7 +169,8 @@ const Expr = (() => {
       case "mul": return tex(n.a) + (n.implicit ? " " : " \\cdot ") + tex(n.b);
       case "div": return "\\frac{" + tex(unpar(n.a)) + "}{" + tex(unpar(n.b)) + "}";
       case "pow": return "{" + tex(n.a) + "}^{" + tex(unpar(n.b)) + "}";
-      case "fn": return n.f === "sqrt" ? "\\sqrt{" + tex(unpar(n.a)) + "}" : n.f === "cbrt" ? "\\sqrt[3]{" + tex(unpar(n.a)) + "}" : "\\" + n.f + "\\left(" + tex(unpar(n.a)) + "\\right)";
+      case "fn": return n.f === "sqrt" ? "\\sqrt{" + tex(unpar(n.a)) + "}" : n.f === "cbrt" ? "\\sqrt[3]{" + tex(unpar(n.a)) + "}" : /^a(sin|cos|tan)$/.test(n.f) ? "\\" + n.f.slice(1) + "^{-1}\\left(" + tex(unpar(n.a)) + "\\right)"
+        : "\\" + n.f + "\\left(" + tex(unpar(n.a)) + (n.deg ? "^{\\circ}" : "") + "\\right)";
       case "list": return n.items.map(tex).join(" \\; ; \\; ");
       case "eq": return tex(n.a) + " = " + tex(n.b);
       default: return "?";
@@ -205,9 +215,12 @@ const Expr = (() => {
       if (m.t === "neg") return walk(m.a, den);
       if (m.t === "num") { if (den) dens++; else nums++; if (!den && m.v === 0) ok = false; return; }
       if (m.t === "const") { nums++; return; }
+      /* 02.12 (/contenu, décision de l'enseignant : puissances littérales de 1re, l'élève écrit aᵐbⁿ) : exposant entier négatif
+         (a^-3 b^4) et lettre au dénominateur (b^4/a^3) = monôme réduit, chaque lettre une seule fois. */
+      const ex = (e) => { e = unpar(e); return e.t === "num" ? e.v : e.t === "neg" && unpar(e.a).t === "num" ? -unpar(e.a).v : null; };
+      if (m.t === "var") { if (pw[m.v]) ok = false; pw[m.v] = den ? -1 : 1; return; }
+      if (m.t === "pow" && unpar(m.a).t === "var" && ex(m.b) !== null && ex(m.b) !== 0) { const v = unpar(m.a).v; if (pw[v]) ok = false; pw[v] = den ? -ex(m.b) : ex(m.b); return; }
       if (den) { ok = false; return; }
-      if (m.t === "var") { if (pw[m.v]) ok = false; pw[m.v] = 1; return; }
-      if (m.t === "pow" && unpar(m.a).t === "var" && unpar(m.b).t === "num") { const v = unpar(m.a).v; if (pw[v]) ok = false; pw[v] = unpar(m.b).v; return; }
       if (m.t === "mul") { walk(m.a, den); walk(m.b, den); return; }
       if (m.t === "div") { walk(m.a, den); walk(m.b, true); return; }
       ok = false;
@@ -229,6 +242,40 @@ const Expr = (() => {
     if (n.t === "mul") return sumFactors(n.a) + sumFactors(n.b);
     if (n.t === "pow" && hasSum(n.a)) return unpar(n.b).t === "num" ? unpar(n.b).v : 1;
     return hasSum(n) ? 1 : 0;
+  }
+
+  /* 29.11 (décision de l'enseignant : « 2(10x + 4) accepté pour 4(5x + 2) ») : facteurs « somme » d'un produit qui
+     contiennent encore un facteur commun (coefficients entiers de pgdc > 1, ou la lettre dans chaque terme : x² + 3x).
+     Polynômes à une lettre seulement, coefficients lus par interpolation aux points 0…6 (degré ≤ 6). */
+  function factorsOf(n, out = []) {
+    n = unpar(n);
+    while (n.t === "neg") n = unpar(n.a);
+    if (n.t === "mul") { factorsOf(n.a, out); factorsOf(n.b, out); }
+    else if (n.t === "pow" && hasSum(n.a)) factorsOf(n.a, out);
+    else out.push(n);
+    return out;
+  }
+  function coefs(n, v) {
+    const N = 7, ys = [];
+    for (let x = 0; x < N; x++) { const y = evaluate(n, { [v]: x }); if (!isFinite(y)) return null; ys.push(y); }
+    const A = ys.map((y, i) => [...Array.from({ length: N }, (_, k) => i ** k), y]);
+    for (let c = 0; c < N; c++) { let p = c; for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r; [A[c], A[p]] = [A[p], A[c]];
+      for (let r = 0; r < N; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= N; k++) A[r][k] -= f * A[c][k]; } }
+    const cs = A.map((row, i) => row[N] / row[i]);
+    if (!cs.every((c) => Math.abs(c - Math.round(c)) < 1e-6)) return null;
+    return cs.map(Math.round);
+  }
+  const gcdI = (a, b) => (b ? gcdI(b, a % b) : Math.abs(a));
+  function loose(n) {
+    let k = 0;
+    for (const f of factorsOf(n)) {
+      if (!hasSum(f)) continue;
+      const vs = [...vars(f)]; if (vs.length !== 1) continue;
+      const c = coefs(f, vs[0]); if (!c) continue;
+      const nz = c.filter((x) => x !== 0); if (nz.length < 2) continue;
+      if (c[0] === 0 || nz.reduce(gcdI) > 1) k++;
+    }
+    return k;
   }
 
   const SAMPLES = [-3.7, -1.3, 0.6, 2.2, 4.1];
@@ -260,7 +307,7 @@ const Expr = (() => {
     while (n.t === "neg") n = unpar(n.a);
     return n.t === "div" && !hasDiv(n.a) && !hasDiv(n.b);
   }
-  return { parse, evaluate, tex, vars, isProduct, isExpanded, isReduced, sumFactors, equivalent, sameValue, unpar, nodes, hasDiv, isOneFrac };
+  return { parse, evaluate, tex, vars, isProduct, isExpanded, isReduced, sumFactors, loose, equivalent, sameValue, unpar, nodes, hasDiv, isOneFrac };
 })();
 
 // Ensembles de solutions (inéquations, domaines) : réunion d'intervalles [a, aIncl, b, bIncl].
@@ -369,6 +416,8 @@ function diagnose(q, input) {
       if (tr.none && none) return tr.m;
       if (tr.all && all) return tr.m;
       if (tr.s && got && same(got, tr.s)) return tr.m;
+      /* 07.12 nuit (testeur FR ronde 7, n° 1 : pièges TSet { spec: { kind: "set", values } } jamais déclenchés, 44 sur 292) */
+      if (tr.spec && tr.spec.kind === "set" && Array.isArray(tr.spec.values) && got && same(got, tr.spec.values)) return tr.m;
     }
     if (got && !spec.all && spec.values.length && got.length === spec.values.length && same(got.map((x) => -x), spec.values)) return "Les nombres sont bons, mais pas les signes : " + "x − a = 0 donne x = a.";
     return null;
@@ -377,9 +426,13 @@ function diagnose(q, input) {
   let v; try { const t = Expr.parse(input); if (Expr.vars(t).size) return null; v = Expr.evaluate(t); } catch (e) { return null; }
   if (!isFinite(v)) return null;
   const w = spec.value, tol = (x, y) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 : 0, 1e-6 * (Math.abs(y) >= 1 ? Math.abs(y) : Math.max(Math.abs(y), 1e-300))); // relative : très petits nombres (17.11)
-  for (const tr of q.traps || []) if (tol(v, tr.v)) return tr.m;
+  { let best = null; for (const tr of q.traps || []) if (tr.v !== undefined && tol(v, tr.v) && (!best || Math.abs(v - tr.v) < Math.abs(v - best.v))) best = tr; if (best) return best.m; }
+  /* 05.12 (lecteur critique ch. 2, n° 3 : « −3 » → « pas le signe » pour un numéro de choix) : réponse = numéro d'un choix (q.choix)
+     ou comptage (q.compte) : seuls les pièges écrits pour la question ont un sens, pas les messages de calcul génériques. */
+  if (q.choix || q.compte) return null;
   if (w !== 0 && tol(v, -w)) return "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
-  for (const k of [1, 2, 3]) if (w !== 0 && (tol(v, w * 10 ** k) || tol(v, w / 10 ** k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
+  const tolK = (x, y, f) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 * f : 0, 1e-6 * Math.max(Math.abs(y), 1e-300));
+  for (const k of [1, 2, 3]) if (w !== 0 && (tolK(v, w * 10 ** k, 10 ** k) || tolK(v, w / 10 ** k, 10 ** -k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
   if (w !== 0 && Math.abs(w) !== 1 && tol(v, 1 / w)) return "Tu as inversé : c'est l'inverse de la bonne réponse (numérateur et dénominateur échangés ?).";
   /* 26.11 soir (revue d'un testeur : « n'oublie pas la racine carrée » pour une boule, où c'est la racine cubique) : messages
      génériques EXACTS dans tous les cas — ils décrivent la réponse, sans deviner l'opération oubliée. */
@@ -391,6 +444,36 @@ function diagnose(q, input) {
 
 // Saisie d'un ensemble de solutions (16.11) : « x = 3 ou x = -2 », « x1 = 3 ; x2 = -2 », « S = {3 ; -2} » sont lus comme « 3 ; -2 ».
 /* 25.11 : Ø, ø, ⌀ (sosies de ∅) et { } acceptés pour « aucune ». */
+/* 06.12 (parcours /contenu : « 8 km », « 46,88 CHF », « 78,5 cm » refusés ; décision de l'enseignant « ok pour les unités, fais-le
+   dès que possible ») : une unité courante tapée après un nombre est ignorée pour les réponses numériques (kind "value").
+   Une seule unité, en fin de réponse, après un chiffre, π, √ ou une parenthèse ; « % » garde son traitement (pctOk). */
+const UNIT_ALT = "(km\\/h|m\\/s|km\\/l|km[²³23]|[mcd]?m[²³23]|mm[²³23]?|km|cm|dm|m|ha|[mcdh]?[lL]|mg|kg|g|t|tonnes?|min|h|s|sec|secondes?|minutes?|heures?|jours?|j|ans?|années?|semaines?|mois|CHF|[Ff]r\\.?|francs?|€|euros?|EUR|cts?|centimes?|°C|°|degrés?|pixels?|personnes?|élèves?|habitants?|litres?|mètres?|kilomètres?|centimètres?|grammes?|kilos?|kilogrammes?)",
+  UNIT_RE = RegExp("^(.*[\\dπ)²³])\\s*" + UNIT_ALT + "\\.?\\s*$");
+function stripUnit(s) { const m = String(s).trim().match(UNIT_RE); return m && /\d/.test(m[1]) ? m[1].trim() : String(s); }
+/* 08.12 (décision de l'enseignant, 2e série n° 3) : unité tapée comparée à l'unité attendue (spec.unit, lue dans le corrigé par
+   unitOf, Engine.finalize). Clé commune des écritures d'une même unité ; "" = mot non vérifié (personnes, élèves…) : comme avant. */
+const UNIT_SYN = { l: "l", litre: "l", kilo: "kg", kilogramme: "kg", gramme: "g", tonne: "t", fr: "CHF", "fr.": "CHF", franc: "CHF", euro: "€", eur: "€", sec: "s", seconde: "s", minute: "min", heure: "h", jour: "j", an: "an", année: "an", semaine: "sem", degré: "°", mètre: "m", kilomètre: "km", centimètre: "cm", ct: "ct", centime: "ct", "dm³": "l", "cm³": "ml", "°c": "°" };
+function unitKey(u) {
+  u = String(u).replace(/(m)2$/, "$1²").replace(/(m)3$/, "$1³");
+  if (/^(pixel|personne|élève|habitant)/.test(u)) return "";
+  if (/^[mcdh]?L$/.test(u)) u = u.toLowerCase();
+  const b = u.length > 2 && !/^(cts|ans|mois)$|\//.test(u) ? u.replace(/s$/, "") : u, k = b.toLowerCase();
+  return UNIT_SYN[k] || (k === "cts" ? "ct" : k === "ans" ? "an" : u);
+}
+/* Unité attendue : les nombres du corrigé égaux à la réponse (à l'arrondi écrit près) suivis d'une unité ; une seule clé, sinon rien. */
+function unitOf(sol, sp, ask) {
+  if (!sp || sp.kind !== "value" || !isFinite(sp.value) || sp.pctOk) return;
+  const t = String(sol || "").replace(/\\(?:text|mathrm)\s*\{([^{}]*)\}/g, " $1").replace(/\\[,;:! ()]|~|\\quad|[\u202f\u00a0]/g, " ").replace(/\{,\}/g, ",")
+    .replace(/\^\{?2\}?/g, "²").replace(/\^\{?3\}?/g, "³").replace(/\^\{?\\circ\}?/g, "°").replace(/\\euro\b/g, "€");
+  const ks = new Set(), re = RegExp("(\\d[\\d'’]*(?:,\\d+)?)(?:\\s*(?=[°€])|\\s+)" + UNIT_ALT + "(?![\\wÀ-ÿ²³/^'’])", "g");
+  for (const m of t.matchAll(re)) {
+    const n = +m[1].replace(/['’]/g, "").replace(",", "."), dec = (m[1].split(",")[1] || "").length, v = Math.abs(sp.value);
+    if (Math.abs(n - v) <= (sp.round ? sp.round / 2 : 0) + (dec ? 0.5 * 10 ** -dec : 0) + 1e-9 * Math.max(1, v)) ks.add(unitKey(m[2]));
+  }
+  /* consigne « en X » (« Quel est son volume, en litres ? ») : l'unité du corrigé doit en être une, sinon rien */
+  const k = ks.size === 1 && [...ks][0], en = [...String(ask || "").matchAll(RegExp("\\ben " + UNIT_ALT + "(?![\\wÀ-ÿ²³])", "g"))].map((m) => unitKey(m[1]));
+  return k && (!en.length || en.includes(k)) ? k : undefined;
+}
 const NONE_RE = /aucun|∅|Ø|ø|⌀|vide|pas de solution|impossible|\{\s*\}/i, ALL_RE = /\btou[st]e?s?\b|ℝ|\bR\b|infinit/;
 const setInput = (input) => String(input).replace(/\bou\b/gi, ";").replace(/\b[a-zA-Z]\w*\s*=(?!=)/g, " ").replace(/[{}]/g, " ").replace(/^\s*;|;\s*$/g, "").trim();
 /* 25.11 : forme « résultat final » (spec.final). Renvoie null si la réponse est un résultat, sinon le message à afficher
@@ -435,7 +518,93 @@ function roundedFrac(node, want) {
 // spec.kind : "value" (valeur numérique, round = précision demandée), "expr" (expression en x,
 // form = "product" | "expanded"), "set" (liste de solutions), "choice" (index d'option).
 // Résultat : { status: "correct" | "close" | "wrong" | "invalid" | "form", message }
+/* 01.12 (enseignant : « il faut traiter toutes ces formules qui s'affichent mal dans la zone rouge de correction ») :
+   bonne réponse d'une spécification, en HTML avec formules \( … \), pour « Les bonnes réponses » des problèmes
+   (src/app.js) et partout où l'on montre la réponse attendue. Avant : l'expression interne brute
+   (« (11*x+(-37))/(1*x+(-14)) ») et rien pour les ensembles, couples, inéquations et intervalles.
+   Contrôle sur tout le catalogue : tests/corrige_valeur.html#section=reponses_parties. */
+const AnsShow = (() => {
+  const P = (t, a) => ({ t, a }), B = (t, a, b, x) => Object.assign({ t, a, b }, x || {});
+  const atom = (n) => ["num", "var", "const", "fn", "par", "pow"].includes(n.t) && !(n.t === "num" && n.v < 0);
+  const isSum = (n) => n.t === "add" || n.t === "sub";
+  const negOf = (n) => (n.t === "neg" ? n.a : n.t === "num" && n.v < 0 ? { t: "num", v: -n.v } : n.t === "par" && (n.a.t === "neg" || (n.a.t === "num" && n.a.v < 0)) ? negOf(n.a) : null);
+  const isNum = (n, v) => n.t === "num" && Math.abs(n.v - v) < 1e-12;
+  function pretty(n) {
+    if (!n || typeof n !== "object") return n;
+    switch (n.t) {
+      case "par": { const a = pretty(n.a); return atom(a) || a.t === "div" ? a : P("par", a); }
+      case "neg": { const a = pretty(n.a); if (a.t === "num") return { t: "num", v: -a.v }; if (a.t === "neg") return a.a; return P("neg", isSum(a) ? P("par", a) : a); }
+      case "add": case "sub": {
+        let a = pretty(n.a), b = pretty(n.b), t = n.t;
+        if (isNum(a, 0)) return t === "add" ? b : pretty(P("neg", b));
+        if (isNum(b, 0)) return a;
+        const nb = negOf(b); if (nb) { b = nb; t = t === "add" ? "sub" : "add"; }
+        if (t === "sub" && isSum(b)) b = P("par", b);
+        return B(t, a, b);
+      }
+      case "mul": {
+        let a = pretty(n.a), b = pretty(n.b);
+        if (isNum(a, 1)) return b; if (isNum(b, 1)) return a;
+        if (isNum(a, -1)) return pretty(P("neg", b));
+        if (isSum(a)) a = P("par", a); if (isSum(b)) b = P("par", b);
+        if (b.t === "neg" || (b.t === "num" && b.v < 0)) b = P("par", b);
+        const bNeg = b.t === "par" && (b.a.t === "neg" || (b.a.t === "num" && b.a.v < 0));
+        const imp = !bNeg && (["var", "const", "par", "fn"].includes(b.t) || (b.t === "pow" && b.a.t !== "num"));
+        return B("mul", a, b, imp ? { implicit: true } : {});
+      }
+      case "div": { const a = Expr.unpar(pretty(n.a)), b = Expr.unpar(pretty(n.b)); if (isNum(b, 1)) return a; if (b.t === "num" && b.v < 0) return pretty(P("neg", B("div", a, { t: "num", v: -b.v }))); return B("div", a, b); }
+      case "pow": { const a = pretty(n.a), b = pretty(n.b); if (isNum(b, 1)) return a; return B("pow", atom(a) && a.t !== "pow" ? a : P("par", a), b); }
+      case "fn": return Object.assign({}, n, { a: pretty(n.a) });
+      case "list": return Object.assign({}, n, { items: n.items.map(pretty) });
+      case "eq": return B("eq", pretty(n.a), pretty(n.b));
+      default: return n;
+    }
+  }
+  const M = (t) => "\\(" + t + "\\)";
+  const texOf = (src) => { try { return Expr.tex(pretty(Expr.parse(String(src)))); } catch (e) { return null; } };
+  // nombre : entier, décimal court (virgule), sinon fraction (dénominateur ≤ 100) ; arrondi demandé respecté
+  const numTex = (v, round) => {
+    if (!isFinite(v)) return v > 0 ? "+\\infty" : "-\\infty";
+    if (round) return String(+(Math.round(+(v / round).toPrecision(12)) * round).toPrecision(12)).replace(".", "{,}");
+    const r = +v.toPrecision(10);
+    if (Number.isInteger(r) || String(Math.abs(r)).split(".")[1].length <= 4) return milliers(r);
+    for (let d = 2; d <= 100; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return (v < 0 ? "-" : "") + "\\frac{" + Math.abs(Math.round(v * d)) + "}{" + d + "}";
+    return String(+v.toPrecision(6)).replace(".", "{,}");
+  };
+  const milliers = (r) => { const [e, d] = String(Math.abs(r)).split("."); const g = Math.abs(r) >= 10000 ? e.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}") : e; return (r < 0 ? "-" : "") + g + (d ? "{,}" + d : ""); };
+  const OP = { "<": "<", ">": ">", "<=": "\\leq", ">=": "\\geq" };
+  function html(sp) {
+    if (!sp) return "";
+    switch (sp.kind) {
+      case "value": return isFinite(sp.value) ? M(numTex(sp.value, sp.round)) : "";
+      case "expr": { const t = sp.expr ? texOf(sp.expr) : null; return t ? M(t) : ""; }
+      case "set":
+        if (sp.all) return "tous les nombres";
+        if (!sp.values || !sp.values.length) return M("S = \\varnothing");
+        return M(sp.values.map((v) => (typeof v === "number" ? numTex(v) : texOf(v) || String(v))).join(" \\; ; \\; "));
+      case "pair": return sp.values ? M("(" + sp.values.map((v) => (typeof v === "number" ? numTex(v) : texOf(v) || String(v))).join(" \\, ; \\, ") + ")") : "";
+      case "ineq": return isFinite(sp.value) && OP[sp.op] ? M("x " + OP[sp.op] + " " + numTex(sp.value)) : "";
+      case "solset": return typeof SolSet !== "undefined" && sp.ivs ? M(SolSet.show(sp.ivs, true)) : "";
+      case "choice": { const c = sp.choices || sp.options; return c && c[sp.index] != null ? String(c[sp.index]) : ""; }
+      default: return "";
+    }
+  }
+  return { html, pretty, texOf };
+})();
+
 function checkAnswer(spec, input) {
+  /* 09.12 (commentaire auteur, binomiale-4 : « accepter réponse en décimal, proba se donne souvent entre 0 et 1 ») : probabilité
+     demandée « en % » (spec.pctIn, posé par Engine.finalize) : un décimal ou une fraction entre 0 et 1 est aussi accepté. */
+  if (spec.pctIn && spec.kind === "value" && spec.value > 1) {
+    if (/%\s*$/.test(String(input))) return checkAns(Object.assign({}, spec, { pctIn: false }), String(input).replace(/%\s*$/, "").trim()); /* « 34,9 % » */
+    const a = checkAns({ kind: "value", value: spec.value / 100, round: (spec.round || 0.1) / 100 }, input);
+    if (a.status === "correct" || a.status === "close") return a;
+  }
+  const m = spec.unit && spec.kind === "value" && String(input).trim().match(UNIT_RE), r = checkAns(spec, input), u = m && /\d/.test(m[1]) && unitKey(m[2]);
+  return u && u !== spec.unit && r.status === "correct" ? { status: "form", message: "Vérifie l'unité." } : r;
+}
+function checkAns(spec, input) {
+  if (spec.kind === "value" && !(spec.pctOk && /%\s*$/.test(String(input)))) input = stripUnit(input);
   if (spec.kind === "choice") return { status: input === spec.index ? "correct" : "wrong" };
   if (spec.kind === "ineq") {
     const m = String(input).replace(/≤/g, "<=").replace(/≥/g, ">=").match(/^\s*x\s*(<=|>=|<|>)\s*(.+)$/i);
@@ -457,6 +626,15 @@ function checkAnswer(spec, input) {
     try { got = SolSet.parse(input); } catch (e) { return { status: "invalid", message: e.message }; }
     return SolSet.check(spec.ivs, got);
   }
+  /* 01.12 (probabilités, spec.pctOk posé par Engine.finalize) : « 86 % » ou « 33,33 % » = 0,86 ou 1/3 (pourcentage arrondi au centième admis). */
+  if (spec.kind === "value" && spec.pctOk && /%\s*$/.test(String(input))) {
+    const raw = String(input).replace(/%\s*$/, "").trim().replace(/[\s'’]/g, "").replace(",", ".");
+    if (!/^-?\d+(\.\d+)?$/.test(raw)) return { status: "invalid", message: "Écris le pourcentage avec un nombre, par exemple 86 %." };
+    const p = +raw / 100;
+    if (Expr.sameValue(p, spec.value) || Math.abs(p - spec.value) <= 5e-5 + 1e-12) return { status: "correct" };
+    if (Math.abs(p - spec.value) <= 5e-3) return { status: "close", message: "Presque : vérifie l'arrondi du pourcentage (au centième, par exemple 33,33 %)." };
+    return { status: "wrong" };
+  }
   const none = NONE_RE.test(String(input));
   // « tous » (équation indéterminée, 16.11) : tout nombre est solution.
   if (spec.kind === "set" && (spec.all || ALL_RE.test(String(input)))) return { status: spec.all && ALL_RE.test(String(input)) && !none ? "correct" : "wrong" };
@@ -464,7 +642,7 @@ function checkAnswer(spec, input) {
   let tree;
   /* 27.11 (agent recalcfr : « (−5 ; −2) » refusé, « Parenthèse non fermée ») : coordonnées entre parenthèses ou crochets acceptées */
   const pairIn = (t) => { const m = String(t).trim().match(/^[(\[]\s*([^()\[\]]*;[^()\[\]]*)\s*[)\]]$/); return m ? m[1] : String(t); };
-  try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(input) : String(input)); }
+  try { tree = Expr.parse(spec.kind === "set" ? setInput(input) : spec.kind === "pair" ? pairIn(spec.ratio ? String(input).replace(/\s*[:∶]\s*/g, " ; ") : input) /* 07.12 nuit (ronde 6, n° 7) : ratio « 1 : 3 » accepté */ : String(input), spec.trigKeys ? { deg: true } : undefined); }
   catch (e) { return { status: "invalid", message: e.message }; }
   if (spec.kind === "value") {
     // final (14.11, retour testeur : « on peut taper le calcul ») : la réponse est le résultat, pas l'opération.
@@ -494,11 +672,18 @@ function checkAnswer(spec, input) {
       return { status: "wrong" };
     }
     if (!spec.plain && !spec.radical && roundedFrac(tree, spec.value)) return { status: "form", message: ROUNDED_FRAC };
-    if (Expr.sameValue(v, spec.value)) {
+    /* 03.12 (revue des élèves Claude, n° 1, haute : 6 · 10⁻¹² compté juste pour 6 · 10⁻¹⁴, 5 · 10⁻⁶ « très proche » de 10⁻⁵) :
+       valeur attendue très petite (|v| < 10⁻³, non nulle) : comparaison RELATIVE à la valeur (avant : écart absolu de 10⁻⁹ et 10⁻³). */
+    const tiny = spec.value !== 0 && Math.abs(spec.value) < 1e-3, same = tiny ? Math.abs(v - spec.value) <= 1e-9 * Math.abs(spec.value) : Expr.sameValue(v, spec.value);
+    if (same) {
       // Forme exigée par la consigne (audit 13.11) : notation scientifique, racine simplifiée a√b.
       const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
       if (spec.sci) {
         const m = raw.match(/^(-?\d+(?:\.\d+)?)\*10\^\(?(-?\d+)\)?$/), a = m ? Math.abs(+m[1]) : 0;
+        /* 04.12 (commentaire de l'enseignant sur sci-1-x9r : « le calculateur donne la valeur décimale ») : un calcul recopié de
+           l'énoncé (0,00205*10^-1) n'est pas une réponse : on ne dit pas « la valeur est juste », on demande le résultat. */
+        const calcul = !m && !/^-?\d+(\.\d+)?$/.test(raw) && !/^10\^\(?-?\d+\)?$/.test(raw);
+        if (calcul) return { status: "form", calc: true, message: "Donne le résultat, pas le calcul : un seul nombre a · 10^n avec 1 ≤ a < 10 (par exemple 4,5*10^-3)." };
         if (!(m && a >= 1 && a < 10) && !(/^-?\d+(\.\d+)?$/.test(raw) && Math.abs(v) >= 1 && Math.abs(v) < 10)) return { status: "form", message: "La valeur est juste ; écris-la en notation scientifique : a · 10^n avec 1 ≤ a < 10 (par exemple 4,5*10^-3)." };
       }
       /* 26.11 (revue élèves, A11 : 12,2262409946 accepté pour 120√3/17) : racine exacte demandée (spec.radical, pas d'arrondi prévu) :
@@ -511,11 +696,16 @@ function checkAnswer(spec, input) {
         // a√b, et aussi a√b/c, (a√b)/c, a/√b (20.11 : √21/5 ou √2/2 étaient refusés) ; « sqrt » tapé au clavier = √.
         const rr = raw.replace(/sqrt/gi, "√").replace(/^\((.*)\)(\/\d+)$/, "$1$2");
         const m = rr.match(/^-?(\d*)\*?√\(?(\d+)\)?(?:\/(\d+))?$/) || rr.match(/^-?(\d+)\/√\(?(\d+)\)?$/), sqf = (n) => { for (let k = 2; k * k <= n; k++) if (n % (k * k) === 0) return false; return true; };
+        /* 04.12 (robot : « 6+2√7 », « 32+10√7 », « √2+1 » refusés avec « simplifie ») : somme d'un rationnel et d'une racine simplifiée,
+           p ± q√r ou q√r ± p, éventuellement le tout sur un entier : ((p ± q√r)/s) ; chaque radicande sans facteur carré. */
+        const rad = "(\\d*)\\*?√\\(?(\\d+)\\)?", rat = "\\d+(?:\\/\\d+)?";
+        const ms = rr.match(new RegExp("^\\(?-?" + rat + "[+-]" + rad + "\\)?(?:\\/\\d+)?$")) || rr.match(new RegExp("^\\(?-?" + rad + "[+-]" + rat + "\\)?(?:\\/\\d+)?$"));
+        if (ms && sqf(+ms[2]) && +ms[2] > 1) return { status: "correct" };
         if (!(/^-?\d+(\/\d+|\.\d+)?$/.test(raw) || (m && sqf(+m[2])))) return { status: "form", message: "La valeur est juste ; simplifie : écris a√b avec b le plus petit possible (par exemple 6√3)." };
       }
       return { status: "correct" };
     }
-    if (Math.abs(v - spec.value) <= 1e-3 * Math.max(1, Math.abs(spec.value))) return { status: "close", message: "Très proche : donne la valeur exacte (fraction, racine, π…)." };
+    if (!spec.sci && Math.abs(v - spec.value) <= 1e-3 * (tiny ? Math.abs(spec.value) : Math.max(1, Math.abs(spec.value)))) return { status: "close", message: "Très proche : donne la valeur exacte (fraction, racine, π…)." };
     return { status: "wrong" };
   }
   if (spec.kind === "set") {
@@ -537,13 +727,15 @@ function checkAnswer(spec, input) {
   if (spec.kind === "pair") {
     const items = tree.t === "list" ? tree.items : [tree];
     const n = spec.values.length;
-    if (items.length !== n || items.some((i) => Expr.vars(i).size)) return { status: "invalid", message: n === 3 ? "Donne trois nombres séparés par « ; » (x, puis y, puis z)." : "Donne deux nombres séparés par « ; » (x d'abord, puis y)." };
+    if (items.length !== n || items.some((i) => Expr.vars(i).size)) return { status: "invalid", message: n === 3 ? "Donne trois nombres séparés par « ; » (x, puis y, puis z)." : spec.ratio ? "Donne deux nombres séparés par « ; », dans l'ordre de l'énoncé." : "Donne deux nombres séparés par « ; » (x d'abord, puis y)." };
     /* 26.11 (décision n° 10) : coordonnées justes, mais une fraction donnée en décimal arrondi */
     { const g = items.map((i) => Expr.evaluate(i)); if (!g.every((x, k) => Expr.sameValue(x, spec.values[k])) && items.every((it, k) => Expr.sameValue(g[k], spec.values[k]) || roundedFrac(it, spec.values[k]))) return { status: "form", message: ROUNDED_FRAC }; }
     if (n === 3) { const g = items.map((i) => Expr.evaluate(i)); if (g.every((v, k) => Expr.sameValue(v, spec.values[k]))) return { status: "correct" }; return g.filter((v, k) => Expr.sameValue(v, spec.values[k])).length >= 1 ? { status: "close", message: "Une partie est juste : vérifie chaque valeur dans les trois équations." } : { status: "wrong" }; }
     const [u, v] = items.map((i) => Expr.evaluate(i));
     if (Expr.sameValue(u, spec.values[0]) && Expr.sameValue(v, spec.values[1])) return { status: "correct" };
-    if (Expr.sameValue(u, spec.values[1]) && Expr.sameValue(v, spec.values[0])) return { status: "close", message: "Les deux valeurs sont justes, mais dans le mauvais ordre : x d'abord." };
+    if (Expr.sameValue(u, spec.values[1]) && Expr.sameValue(v, spec.values[0])) return { status: "close", message: spec.ratio ? "Les deux nombres sont justes, mais dans le mauvais ordre : respecte l'ordre de l'énoncé." : "Les deux valeurs sont justes, mais dans le mauvais ordre : x d'abord." };
+    /* 07.12 nuit (ronde 6, n° 7 : « 9 ; 27 » sans diagnostic) : ratio égal mais pas irréductible */
+    if (spec.ratio && v && spec.values[1] && Expr.sameValue(u / v, spec.values[0] / spec.values[1]) && Math.abs(u) > Math.abs(spec.values[0])) return { status: "close", message: "C'est le bon ratio, mais pas sous forme irréductible : divise encore les deux nombres par un même nombre." };
     return { status: "wrong" };
   }
   if (spec.kind === "expr") {
@@ -557,6 +749,9 @@ function checkAnswer(spec, input) {
     if (spec.form === "expanded" && !Expr.isExpanded(tree)) return { status: "form", message: "C'est égal, mais il reste des parenthèses : développe complètement." };
     if (spec.form === "reduced" && !(Expr.isExpanded(tree) && Expr.isReduced(tree))) return { status: "form", message: "C'est égal, mais ce n'est pas réduit : enlève les parenthèses et regroupe les termes semblables (chaque lettre une seule fois par terme)." };
     if (spec.minFactors && Expr.sumFactors(tree) < spec.minFactors) return { status: "form", message: "C'est égal et factorisé, mais pas au maximum : un des facteurs se factorise encore." };
+    /* 29.11 (décision de l'enseignant) : 2(10x + 4) pour 4(5x + 2), 2(x² + 3x) pour 2x(x + 3) : juste, mais le facteur
+       commun mis en évidence n'est pas le plus grand (statut forme, comme une fraction à simplifier). */
+    if (spec.form === "product" && Expr.loose(tree) > Expr.loose(target)) return { status: "form", message: "C'est juste, mais pas au maximum : une parenthèse contient encore un facteur commun. Mets en évidence le plus grand facteur commun." };
     return { status: "correct" };
   }
   return { status: "invalid" };

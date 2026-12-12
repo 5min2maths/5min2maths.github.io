@@ -41,13 +41,16 @@
   const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", sup = (n) => String(n).split("").map((d) => SUP[+d]).join("");
   const nb = (v) => String(+(+v).toFixed(3)).replace(".", ",").replace("-", "−");
   const term = (c, l, first) => { const s = c < 0 ? (first ? "−" : " − ") : first ? "" : " + "; const a = Math.abs(c); return s + (l ? (a === 1 ? "" : a) + l : a); };
+  const g11 = () => typeof state !== "undefined" && !!state && !!state.profile && +state.profile.grade >= 11; /* 10.12 : ajouts de 11e (comme prio11, active.js) */
   const poly = (ts) => { const f = ts.filter(([c]) => c !== 0); return f.length ? f.map(([c, l], i) => term(c, l, i === 0)).join("") : "0"; };
 
   Object.assign(ACTIVE, {
     // ---- Écrire une expression : deux machines ----
     litelab: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Le début de la phrase donne l'opération qu'on fait en dernier, donc la forme de l'expression. « Le triple de la somme de x et 5 » : on fait d'abord la somme, puis on la triple, c'est \\(3(x + 5)\\). « La somme du triple de x et de 5 » : on triple d'abord x, puis on ajoute 5, c'est \\(3x + 5\\).", exemple: ["Machine A « × 3, puis + 5 » : \\(3x + 5\\) ; 5 donne 20.", "Machine B « + 5, puis × 3 » : \\(3(x + 5) = 3x + 15\\) ; 5 donne 30.", "Toujours \\(B - A = 3x + 15 - (3x + 5) = 10\\)."] },
+      retiens: () => { const r = { regle: "Le début de la phrase donne l'opération qu'on fait en dernier, donc la forme de l'expression. « Le triple de la somme de x et 5 » : on fait d'abord la somme, puis on la triple, c'est \\(3(x + 5)\\). « La somme du triple de x et de 5 » : on triple d'abord x, puis on ajoute 5, c'est \\(3x + 5\\).", exemple: ["Machine A « × 3, puis + 5 » : \\(3x + 5\\) ; 5 donne 20.", "Machine B « + 5, puis × 3 » : \\(3(x + 5) = 3x + 15\\) ; 5 donne 30.", "Toujours \\(B - A = 3x + 15 - (3x + 5) = 10\\)."] }; if (g11()) r.exemple = r.exemple.concat(["Rectangle de largeur \\(x\\) et de longueur \\(x + 3\\) : aire \\(x(x + 3) = x^2 + 3x\\), périmètre \\(2x + 2(x + 3) = 4x + 6\\)."]); return r; },
+      /* 10.12 (lecture critique ch. 5 de 11e, n° 8 : la leçon faisait résoudre, les questions font traduire une figure) */
+      get plus() { return g11() ? [{ d: "Un rectangle a une largeur \\(x\\) et une longueur \\(x + 3\\). Son aire développée s'écrit \\(x^2 + kx\\). Tape \\(k\\).", ans: 3, ok: "Aire = largeur · longueur = x(x + 3) = x² + 3x : toute la longueur x + 3 est multipliée par x.", no: "Aire = largeur · longueur : x · (x + 3), avec des parenthèses." }] : undefined; }, /* 11e et au-delà */
       predict: { q: "« Le triple de la somme de x et 5 » s'écrit…", choices: ["3x + 5", "3(x + 5)"], good: 1, why: "La phrase commence par « le triple de… » : c'est l'opération qu'on fait en dernier. On calcule d'abord la somme x + 5, puis on la triple. Il faut des parenthèses." },
       defis: ["Voici la machine A : « × 3, puis + 5 ». Trouve le nombre qui donne 20.", "Voici la machine B : « + 5, puis × 3 ». Trouve le nombre qui donne 30.", "Compare les deux machines : essaie trois nombres. Que vaut toujours B − A ?"],
       play(box, onWin) {
@@ -74,7 +77,11 @@
     // ---- Valeur numérique : curseur ----
     valnum: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { exemple: ["\\(2x^2 - 3x\\) pour \\(x = 3\\) : \\(2 \\cdot 9 - 9 = 9\\).", "Pour \\(x = -2\\) : \\(2 \\cdot (-2)^2 - 3 \\cdot (-2) = 8 + 6 = 14\\).", "Pour \\(x = 1{,}5\\) : \\(2 \\cdot 2{,}25 - 4{,}5 = 0\\)."] },
+      /* 10.12 (lecture critique ch. 5 de 11e, n° 7 : la leçon ne préparait ni la valeur fractionnaire ni les deux lettres) : en 11e
+         et au-delà seulement (la leçon de 9e, notion de base, et de 5e en France ne change pas), comme prio (active.js). */
+      retiens: () => ({ exemple: g11() ? ["\\(2x^2 - 3x\\) pour \\(x = 3\\) : \\(2 \\cdot 9 - 9 = 9\\).", "Pour \\(x = -2\\) : \\(2 \\cdot (-2)^2 - 3 \\cdot (-2) = 8 + 6 = 14\\).", "Pour \\(x = -\\frac{2}{3}\\) : \\(x^2 = \\frac{4}{9}\\) (le carré d'un nombre négatif est positif).", "Deux lettres : \\(a^2 - 3ab\\) pour \\(a = -1\\) et \\(b = 2\\) : \\(1 + 6 = 7\\)."] : ["\\(2x^2 - 3x\\) pour \\(x = 3\\) : \\(2 \\cdot 9 - 9 = 9\\).", "Pour \\(x = -2\\) : \\(2 \\cdot (-2)^2 - 3 \\cdot (-2) = 8 + 6 = 14\\).", "Pour \\(x = 1{,}5\\) : \\(2 \\cdot 2{,}25 - 4{,}5 = 0\\)."] }),
+      get plus() { return g11() ? [{ d: "Pour \\(x = -\\frac{2}{3}\\), tape la valeur de \\(x^2\\) (fraction acceptée).", ans: 4 / 9, ok: "(−2/3)² = (−2/3) · (−2/3) = 4/9 : positif.", no: "Multiplie la fraction par elle-même : numérateurs entre eux, dénominateurs entre eux." },
+        { d: "Calcule \\(a^2 - 3ab\\) pour \\(a = -1\\) et \\(b = 2\\).", ans: 7, ok: "(−1)² − 3 · (−1) · 2 = 1 + 6 = 7.", no: "Remplace chaque lettre par sa valeur entre parenthèses : (−1)² − 3 · (−1) · 2." }] : undefined; },
       predict: { q: "Combien vaut x² pour x = −3 ?", choices: ["−9", "9", "−6"], good: 1, why: "(−3)² = (−3) · (−3) = 9 : le carré d'un nombre négatif est positif." },
       defis: ["Trouve un nombre x qui donne 9 pour 2x² − 3x.", "Trouve un nombre négatif x qui donne 14.", "Trouve un nombre x non nul qui donne 0."],
       play(box, onWin) {

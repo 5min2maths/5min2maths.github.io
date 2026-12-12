@@ -2,253 +2,280 @@
 
 
 
-(function () {
-if (typeof ACTIVE === "undefined") return;
-const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
-const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const T = (x, y, s, a = "middle", sz = 12, cls = "f-txt") => `<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L = (x1, y1, x2, y2, cls = "f-line", w = 1.6, dash) => `<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" class="${cls}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
-const Pg = (pts, cls, ex = "") => `<polygon points="${pts.map((p) => p.map((v) => (+v).toFixed(1)).join(",")).join(" ")}" class="${cls}"${ex}/>`;
-const dot = (x, y, cls = "f-dot", r = 5) => `<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" class="${cls}"/>`;
-const plain = (h) => `<div class="act-out">${h}</div>`;
 
 
-let UID = 0;
-const graph = (o) => {
-const W = 320, m = 8, H = o.H || 220, [x0, x1] = o.xr, [y0, y1] = o.yr, X = (v) => m + ((v - x0) / (x1 - x0)) * (W - 2 * m), Y = (v) => H - m - ((v - y0) / (y1 - y0)) * (H - 2 * m), id = "fra" + ++UID;
-let g = "", c = "";
-for (let v = Math.ceil(x0 / o.gx) * o.gx; v <= x1 + 1e-9; v += o.gx) g += L(X(v), Y(y0), X(v), Y(y1), "f-grid", 0.7);
-for (let v = Math.ceil(y0 / o.gy) * o.gy; v <= y1 + 1e-9; v += o.gy) g += L(X(x0), Y(v), X(x1), Y(v), "f-grid", 0.7);
-const ya = Math.min(Math.max(0, y0), y1), xa = Math.min(Math.max(0, x0), x1);
-g += L(X(x0), Y(ya), X(x1), Y(ya), "f-line", 1.2) + L(X(xa), Y(y0), X(xa), Y(y1), "f-line", 1.2);
-for (let v = Math.ceil(x0 / o.lx) * o.lx; v <= x1 + 1e-9; v += o.lx) if (Math.abs(v) > 1e-9) g += T(X(v), Math.min(Y(ya) + 13, H - 2), nb(+v.toFixed(4)), "middle", 10, "f-txt f-tick");
-for (let v = Math.ceil(y0 / o.ly) * o.ly; v <= y1 + 1e-9; v += o.ly) if (Math.abs(v) > 1e-9) g += T(Math.max(X(xa) - 4, 22), Y(v) + 3.5, nb(+v.toFixed(4)), "end", 10, "f-txt f-tick");
-for (const [P, cls, op] of o.polys || []) c += `<polygon points="${P.map(([x, y]) => X(x).toFixed(1) + "," + Y(Math.max(y0, Math.min(y1, y))).toFixed(1)).join(" ")}" class="${cls || "f-fill2"}" style="stroke:none;opacity:${op || 0.6}"/>`;
-for (const F of o.fns || []) { let d = "", pen = false; const a = Math.max(x0, F.from ?? x0), b = Math.min(x1, F.to ?? x1);
-for (let i = 0; i <= 240; i++) { const x = a + ((b - a) * i) / 240, y = F.f(x); if (!isFinite(y) || y < y0 - 2 * (y1 - y0) || y > y1 + 2 * (y1 - y0)) { pen = false; continue; } d += (pen ? "L" : "M") + X(x).toFixed(1) + "," + Y(y).toFixed(1) + " "; pen = true; }
-c += `<path d="${d}" class="${F.cls || "f-blue"}" fill="none" stroke-width="2.4"/>`; }
-for (const [xa2, ya2, xb, yb, cls, w, dash] of o.segs || []) c += L(X(xa2), Y(ya2), X(xb), Y(yb), cls || "f-line", w || 2, dash);
-let p = ""; for (const [x, y, lab, cls] of o.pts || []) { p += dot(X(x), Y(y), cls || "f-dot", 4.5); if (lab) p += T(X(x) + 8, Y(y) - 7, lab, "start", 12); }
-return svg(W, H, `<defs><clipPath id="${id}"><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${H - 2 * m}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${p}`, o.lab || "repère");
-};
 
 
-const slide = (o) => (box, onWin) => {
-let step = 0, st = null, done = false;
-const start = () => {
-st = Object.assign({}, o.init(step));
-const cs = o.ctl(step);
-box.innerHTML = `<div class="s2c-fig"></div>` + cs.map((c) => `<label class="dyn-ctl"><span class="small">${c.lab} : <b class="s2c-v" data-k="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${st[c.k]}" aria-label="${c.lab}"></label>`).join("") +
-`<div class="act-out s2c-out" aria-live="polite"></div><div class="small muted">${(typeof o.note === "function" ? o.note(step) : o.note) || "Fais glisser " + (cs.length > 1 ? "les curseurs" : "le curseur") + " : on vérifie quand tu lâches."}</div>`;
-box.querySelectorAll('input[type="range"]').forEach((inp) => {
-inp.oninput = () => { if (done) return; st[inp.dataset.k] = +inp.value; refresh(); };
-inp.onchange = () => { if (done) return; st[inp.dataset.k] = +inp.value; refresh(); check(); };
+
+const FR2NDE={};
+(function(S){
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const nz=(a,b)=>{let v;do v=R.int(a,b);while(v===0);return v;};
+const g2=(a,b)=>(b?g2(b,a%b):Math.abs(a));
+const r9=(v)=>+(+v).toFixed(9);
+
+const grp=(i)=>(i.length>=4?i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\,"):i);
+const nf=(v)=>{v=r9(v);const[i,f]=String(Math.abs(v)).split(".");return(v<0?"-":"")+grp(i)+(f?"{,}"+f:"");};
+const nt=(v)=>nf(v).replace(/\\,/g,"\u202f").replace("{,}",",").replace(/^-/,"−");
+
+const eu=(v)=>{const c=Math.round(v*100)/ 100,s=Number.isInteger(c)?String(Math.abs(c)):Math.abs(c).toFixed(2),[i,f]=s.split(".");return(c<0?"-":"")+grp(i)+(f?"{,}"+f:"");};
+const EUR=(v)=>M(eu(v)+"\\ \\text{€}");
+const PC=(v)=>M(nf(v)+"\\,\\%");
+const par=(v)=>(v<0?"("+nf(v)+")":nf(v));
+
+const FT=(n,d)=>{if(d<0){n=-n;d=-d;}const g=g2(n,d)||1;n/=g;d/=g;return d===1?String(n):(n<0?"-":"")+"\\frac{"+Math.abs(n)+"}{"+d+"}";};
+const den=(v)=>{for(let d=1;d<=400;d++)if(Math.abs(v*d-Math.round(v*d))<1e-9)return d;return 0;};
+const fT=(v)=>{const d=den(v);if(d===1)return nf(Math.round(v));if(!d||d>40)return nf(+v.toFixed(4));return FT(Math.round(v*d),d);};
+const sg=(v)=>(v<0?" - "+nf(-v):" + "+nf(v));
+const lin=(a,b)=>(a===1?"":a===-1?"-":nf(a))+"x"+(b?sg(b):"");
+const linE=(a,b)=>a+"*x"+(b<0?"-"+-b:b?"+"+b:"");
+const OPT={">":">","<":"<",">=":"\\ge","<=":"\\le"};
+const IV=(ivs)=>(ivs.length?ivs.map(([a,ai,b,bi])=>(ai?"[":"]")+(a===-Infinity?"-\\infty":fT(a))+" \\,;\\, "+(b===Infinity?"+\\infty":fT(b))+(bi?"]":"[")).join(" \\cup "):"\\varnothing");
+
+const show=(spec)=>(spec.kind==="pair"||spec.kind==="set"?spec.values.map((v)=>{const d=den(v);return d>1&&d<=40?Math.round(v*d)+"/"+d:String(r9(v));}).join(" ; "):SolSet.show(spec.ivs,false));
+const keepT=(spec,traps)=>{const seen=new Set();return(traps||[]).filter((tr)=>{if(!tr)return false;if(tr.e)return true;
+if(tr.spec){let c;try{c=show(tr.spec);if(seen.has(c)||tr.spec.kind!==spec.kind||checkAnswer(tr.spec,c).status!=="correct"||checkAnswer(spec,c).status==="correct")return false;}catch(e){return false;}
+seen.add(c);return true;}
+if(!isFinite(tr.v)||seen.has(r9(tr.v)))return false;seen.add(r9(tr.v));return Math.abs(tr.v-spec.value)>Math.max(spec.round||0,1e-9);});};
+const mk=(q,spec,sol,o)=>{const x={q,spec,sol,guide:o.guide,ctx:o.ctx,traps:keepT(spec,o.traps)};if(o.fig)x.fig=o.fig;if(o.canon)x.canon=o.canon;if(o.shownOk)x.shownOk=true;return x;};
+const QN=(q,value,sol,o)=>mk(q,Object.assign({kind:"value",value},o.round?{round:o.round}:{}),sol,o);
+const QP=(q,vals,sol,o)=>mk(q,{kind:"pair",values:vals},sol,Object.assign({canon:vals.map((v)=>String(v)).join(" ; ")},o));
+const QSet=(q,vals,sol,o)=>mk(q,{kind:"set",values:[...new Set(vals)]},sol,o);
+const QS=(q,ivs,sol,o)=>mk(q,solsetSpec(ivs),sol,Object.assign({canon:SolSet.show(ivs,false)},o));
+const GP=(ask,vals,sol)=>({ask,spec:{kind:"pair",values:vals},sol});
+const GSS=(ask,ivs,sol)=>({ask,spec:solsetSpec(ivs),sol});
+const GSet=(ask,vals,sol)=>({ask,spec:{kind:"set",values:[...new Set(vals)]},sol});
+const TP=(vals,m)=>({spec:{kind:"pair",values:vals},m});
+const TS=(ivs,m)=>({spec:solsetSpec(ivs),m});
+const TSet=(vals,m)=>({spec:{kind:"set",values:[...new Set(vals)]},m});
+const TR=TRAP;
+const FA=" (fraction acceptée)";
+const SETQ=" Donne l'ensemble des solutions (intervalle ou réunion d'intervalles).";
+const P=(q,parts,hints,sol,fig)=>({fig,q,parts:parts.map(([label,value])=>({label,spec:{kind:"value",value}})),hints,sol});
+
+
+let uid=0;
+const svg=(w,h,g,label)=>'<svg class="fig" viewBox="0 0 '+w+" "+h+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+g+"</svg>";
+const tx=(x,y,s,o={})=>'<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" class="'+(o.cls||"f-txt")+'" text-anchor="'+(o.a||"middle")+'" font-size="'+(o.size||13)+'">'+s+"</text>";
+const ln=(x1,y1,x2,y2,cls="f-line",extra="")=>'<line x1="'+(+x1).toFixed(1)+'" y1="'+(+y1).toFixed(1)+'" x2="'+(+x2).toFixed(1)+'" y2="'+(+y2).toFixed(1)+'" class="'+cls+'" '+extra+"/>";
+
+function vecGrid(vecs,pts=[],xr=[0,9],yr=[0,7]){
+const id="fv"+ ++uid,U=30,W=(xr[1]-xr[0])*U+24,H=(yr[1]-yr[0])*U+24,X=(x)=>12+(x-xr[0])*U,Y=(y)=>H-12-(y-yr[0])*U;
+let g='<defs><marker id="'+id+'" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="f-headacc"/></marker></defs>';
+for(let x=xr[0];x<=xr[1];x++)g+=ln(X(x),Y(yr[0]),X(x),Y(yr[1]),"f-grid");
+for(let y=yr[0];y<=yr[1];y++)g+=ln(X(xr[0]),Y(y),X(xr[1]),Y(y),"f-grid");
+vecs.forEach(([x0,y0,u1,u2,nm])=>{
+g+=ln(X(x0),Y(y0),X(x0+u1),Y(y0+u2),"f-accent",'stroke-width="2.6" marker-end="url(#'+id+')"');
+const mx=(X(x0)+X(x0+u1))/ 2,my=(Y(y0)+Y(y0+u2))/ 2,nx=-u2,ny=u1,nn=Math.hypot(nx,ny)||1;
+if(nm)g+=tx(mx+(14*nx)/ nn,my-(14*ny)/ nn+5,nm,{cls:"f-accent f-txt",size:15});
 });
-refresh();
-};
-const refresh = () => {
-box.querySelector(".s2c-fig").innerHTML = o.fig(st, step);
-box.querySelectorAll(".s2c-v").forEach((b) => (b.textContent = o.fmt ? o.fmt(b.dataset.k, st[b.dataset.k], step) : nb(st[b.dataset.k])));
-box.querySelector(".s2c-out").innerHTML = o.out(st, step);
-};
-const check = () => {
-if (done) return;
-const mm = o.goal[step](st);
-if (!mm) { const t = o.miss && o.miss(st, step); if (t) $hint(box, t); else { const el = box.querySelector(".act-hint"); if (el) el.textContent = ""; } return; }
-onWin(step, mm); step++;
-if (step < o.goal.length) start(); else done = true;
-};
-start();
-};
-const near = (a, b, t = 1e-9) => Math.abs(a - b) <= t;
+pts.forEach(([x,y,nm])=>(g+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3.5" class="f-dot"/>'+tx(X(x)+9,Y(y)-7,nm,{a:"start",size:13})));
+return svg(W,H,g,"quadrillage avec vecteurs");
+}
+
+function treeFig(lab,p){
+const f=(v)=>(v===null?"?":nt(v)),[A,B]=lab;
+const R0=[18,110],N1=[[130,55],[130,165]],N2=[[262,28],[262,82],[262,138],[262,192]];
+let g='<circle cx="'+R0[0]+'" cy="'+R0[1]+'" r="4" class="f-dot"/>';
+const lb=[[A,f(p[0])],[A+"\u0305",p[0]===null?"?":nt(r9(1-p[0]))]];
+N1.forEach((n,i)=>{g+=ln(R0[0],R0[1],n[0]-12,n[1])+tx(n[0],n[1]+5,lb[i][0],{size:15})+tx((R0[0]+n[0])/ 2-4,(R0[1]+n[1])/ 2+(i?18:-8),lb[i][1],{cls:"f-accent f-txt",size:13});});
+const q=[p[1],p[2]];
+N2.forEach((n,j)=>{const i=j>>1,top=!(j&1),v=q[i]===null?null:top?q[i]:r9(1-q[i]);
+g+=ln(N1[i][0]+12,N1[i][1],n[0]-14,n[1])+tx(n[0],n[1]+5,top?B:B+"\u0305",{size:15})+tx((N1[i][0]+n[0])/ 2+4,(N1[i][1]+n[1])/ 2+(top?-6:16),q[i]===null?"?":nt(v),{cls:"f-accent f-txt",size:13});});
+return svg(300,214,g,"arbre pondéré");
+}
 
 
-
-const grid = (o) => { const s = 22, W = o.cols * s + 24, H = o.rows * s + 24, gx = (x) => 12 + x * s, gy = (y) => 12 + (o.rows - y) * s; let g = "";
-for (let i = 0; i <= o.cols; i++) g += L(gx(i), gy(0), gx(i), gy(o.rows), "f-grid", 0.9);
-for (let j = 0; j <= o.rows; j++) g += L(gx(0), gy(j), gx(o.cols), gy(j), "f-grid", 0.9);
-if (o.v !== undefined) g += L(gx(o.v), gy(0) + 6, gx(o.v), gy(o.rows) - 6, "f-accent", 2.4, "7 4") + T(gx(o.v) + 5, gy(o.rows) + 3, "(d)", "start", 12, "f-accent f-txt");
-if (o.h !== undefined) g += L(gx(0) - 6, gy(o.h), gx(o.cols) + 6, gy(o.h), "f-accent", 2.4, "7 4") + T(gx(o.cols) - 3, gy(o.h) - 5, "(d)", "end", 12, "f-accent f-txt");
-for (const [a, b] of o.segs || []) g += L(gx(a[0]), gy(a[1]), gx(b[0]), gy(b[1]), "f-line", 1.2, "3 3");
-for (const [x, y, nm, cls] of o.pts) g += dot(gx(x), gy(y), cls) + T(gx(x) + 7, gy(y) - 7, nm, "start", 13);
-return svg(W, H, g, o.lab || "quadrillage"); };
-
-const cubes = (h) => { const nx = h.length, ny = h[0].length, s = 28, k = 0.42 * s, P = (x, y, z) => [x * s + y * k, -z * s - y * k], Hm = 4;
-const [a] = P(0, 0, 0), [b] = P(nx, ny, 0), top = P(0, ny, Hm)[1], ox = (320 - (b - a)) / 2 - a, oy = 10 - top, Q = (x, y, z) => { const [u, v] = P(x, y, z); return [ox + u, oy + v]; };
-let g = "";
-for (let y = ny - 1; y >= 0; y--) for (let x = 0; x < nx; x++) for (let z = 0; z < h[x][y]; z++) {
-g += Pg([Q(x, y, z), Q(x + 1, y, z), Q(x + 1, y, z + 1), Q(x, y, z + 1)], "f-shape", ' stroke-width="1.3"');
-g += Pg([Q(x, y, z + 1), Q(x + 1, y, z + 1), Q(x + 1, y + 1, z + 1), Q(x, y + 1, z + 1)], "f-shape2", ' stroke-width="1.3"');
-g += Pg([Q(x + 1, y, z), Q(x + 1, y + 1, z), Q(x + 1, y + 1, z + 1), Q(x + 1, y, z + 1)], "f-shape", ' style="fill:var(--blue);fill-opacity:.5" stroke-width="1.3"'); }
-return svg(320, Math.round(oy + 6), g, "empilement de cubes"); };
-const faceView = (f) => { const s = 20; let g = ""; f.forEach((z, x) => { for (let k = 0; k < z; k++) g += `<rect x="${110 + x * s}" y="${8 + (3 - k) * s}" width="${s}" height="${s}" class="f-shape2"/>`; }); return svg(320, 100, g + T(100, 70, "vue de face", "end", 11), "vue de face à obtenir"); };
-
-Object.assign(ACTIVE, {
-
-symax: {
-retiens: { regle: "Le symétrique \\(A'\\) de \\(A\\) par rapport à \\((d)\\) est sur la perpendiculaire à \\((d)\\) passant par \\(A\\), à la même distance de \\((d)\\), de l'autre côté : \\((d)\\) est la médiatrice de \\([AA']\\).",
-exemple: ["Axe vertical : \\(A\\) à 3 carreaux à gauche de \\((d)\\), \\(A'\\) à 3 carreaux à droite, sur la même ligne.", "Axe horizontal : \\(A\\) à 2 carreaux au-dessus, \\(A'\\) à 2 carreaux au-dessous, sur la même colonne."],
-piege: "On ne fait pas glisser le point le long de l'axe : \\(A'\\) reste sur la perpendiculaire à \\((d)\\)." },
-predict: { q: "A est à 3 carreaux à gauche d'un axe vertical (d). Où est son symétrique A' ?", choices: ["3 carreaux à droite de (d), même ligne", "6 carreaux à droite de (d)", "3 carreaux au-dessous de A"], good: 0,
-why: "On plie le long de (d) : A vient se poser à la même distance de l'axe, de l'autre côté, sur la même ligne." },
-defis: ["Place A', le symétrique de A par rapport à l'axe vertical (d).", "Même chose avec un axe horizontal."],
-play: slide({
-ctl: () => [{ k: "x", lab: "Colonne de A'", min: 0, max: 12 }, { k: "y", lab: "Ligne de A'", min: 0, max: 8 }],
-init: (s) => (s ? { x: 4, y: 4 } : { x: 6, y: 2 }),
-fig: (st, s) => grid(s ? { cols: 12, rows: 8, h: 3, pts: [[8, 6, "A"], [st.x, st.y, "A'", "f-fill"]], segs: [[[8, 6], [st.x, st.y]]], lab: "point A, axe horizontal et point A'" } : { cols: 12, rows: 8, v: 5, pts: [[2, 5, "A"], [st.x, st.y, "A'", "f-fill"]], segs: [[[2, 5], [st.x, st.y]]], lab: "point A, axe vertical et point A'" }),
-out: (st, s) => s ? "A est à <b>3</b> carreaux au-dessus de (d). A' est à " + nb(Math.abs(st.y - 3)) + " carreau(x) " + (st.y >= 3 ? "au-dessus" : "au-dessous") + (st.x === 8 ? ", sur la même colonne." : ", pas sur la même colonne que A.")
-: "A est à <b>3</b> carreaux à gauche de (d). A' est à " + nb(Math.abs(st.x - 5)) + " carreau(x) " + (st.x >= 5 ? "à droite" : "à gauche") + (st.y === 5 ? ", sur la même ligne." : ", pas sur la même ligne que A."),
-goal: [(st) => (st.x === 8 && st.y === 5 ? "A' est à 3 carreaux à droite de (d), sur la même ligne que A : (d) coupe [AA'] en son milieu, à angle droit." : ""),
-(st) => (st.x === 8 && st.y === 0 ? "A' est à 3 carreaux au-dessous de (d), sur la même colonne que A." : "")],
-miss: (st, s) => (s ? (st.x !== 8 ? "A' doit rester sur la colonne de A (perpendiculaire à l'axe)." : "Même distance à l'axe que A, de l'autre côté.") : (st.y !== 5 ? "A' doit rester sur la ligne de A (perpendiculaire à l'axe)." : "Même distance à l'axe que A, de l'autre côté.")),
-}),
-},
-
-mediatrice: {
-retiens: { regle: "Un point \\(M\\) est sur la médiatrice de \\([AB]\\) exactement quand \\(MA = MB\\). La médiatrice est la perpendiculaire à \\([AB]\\) en son milieu.",
-exemple: ["\\(A\\) en 2, \\(B\\) en 8 : les points à égale distance de \\(A\\) et de \\(B\\) sont sur la droite verticale qui passe par 5.", "\\(A\\) en 1, \\(B\\) en 7 : médiatrice en 4."],
-piege: "Le point doit être à égale distance des deux extrémités, à n'importe quelle hauteur : la médiatrice est une droite, pas un seul point." },
-predict: { q: "A est en 2 et B en 8 sur une droite graduée. Les points à égale distance de A et de B sont…", choices: ["sur la perpendiculaire en 5", "seulement le point 5", "sur la droite (AB)"], good: 0,
-why: "Tous les points de la perpendiculaire à [AB] en son milieu (5) sont à égale distance de A et de B : c'est la médiatrice." },
-defis: ["Déplace M (à 4 unités au-dessus de l'axe) pour que MA = MB.", "Même chose avec A en 1, B en 7 et M à 3 unités au-dessus."],
-play: slide({
-ctl: () => [{ k: "x", lab: "Abscisse de M", min: 0, max: 10, step: 0.5 }],
-init: (s) => ({ x: s ? 6 : 2 }),
-fig: (st, s) => { const A = s ? 1 : 2, B = s ? 7 : 8, h = s ? 3 : 4; return graph({ xr: [-0.5, 10.5], yr: [-1, 5], gx: 1, gy: 1, lx: 1, ly: 1, H: 200, segs: [[A, 0, B, 0, "f-line", 3], [A, 0, st.x, h, "f-blue", 2], [B, 0, st.x, h, "f-blue", 2]], pts: [[A, 0, "A"], [B, 0, "B"], [st.x, h, "M", "f-fill"]], lab: "segment AB et point M" }); },
-out: (st, s) => { const A = s ? 1 : 2, B = s ? 7 : 8, h = s ? 3 : 4, ma = Math.hypot(st.x - A, h), mb = Math.hypot(st.x - B, h); return "MA ≈ <b>" + nb(+ma.toFixed(2)) + "</b> · MB ≈ <b>" + nb(+mb.toFixed(2)) + "</b>" + (near(ma, mb) ? " : égales" : ""); },
-goal: [(st) => (st.x === 5 ? "MA = MB = √(3² + 4²) = 5 : M est sur la perpendiculaire à [AB] en son milieu (5), la médiatrice." : ""),
-(st) => (st.x === 4 ? "M est au-dessus du milieu 4 de [AB] : MA = MB. Quelle que soit la hauteur, la médiatrice passe par le milieu." : "")],
-miss: (st) => "Rapproche M du point de l'axe qui est à mi-chemin entre A et B.",
-}),
-},
-
-echelle6: {
-retiens: { regle: "Échelle \\(\\frac{1}{n}\\) : 1 cm sur le plan représente \\(n\\) cm en réalité. Longueur sur le plan = longueur réelle ÷ \\(n\\), dans la même unité.",
-exemple: ["Mur de 6 m = 600 cm, dessiné par 3 cm : \\(600 \\div 3 = 200\\), échelle \\(\\frac{1}{200}\\).", "Carte au \\(\\frac{1}{25\\,000}\\) : 2 km = 200 000 cm, sur la carte \\(200\\,000 \\div 25\\,000 = 8\\) cm."],
-piege: "Convertis avant de diviser : 6 m ÷ 3 cm ne donne pas l'échelle, 600 cm ÷ 3 cm oui." },
-predict: { q: "Sur un plan au 1/100, un mur de 4 m mesure…", choices: ["4 cm", "40 cm", "400 cm"], good: 0,
-why: "4 m = 400 cm ; au 1/100, on divise par 100 : 4 cm sur le plan." },
-defis: ["Choisis l'échelle pour qu'un mur de 6 m mesure 3 cm sur le plan.", "Carte au 1/25 000 : règle la longueur sur la carte pour représenter 2 km."],
-play: slide({
-ctl: (s) => [s ? { k: "c", lab: "Longueur sur la carte (cm)", min: 1, max: 12, step: 0.5 } : { k: "n", lab: "Échelle 1/n, n", min: 50, max: 500, step: 50 }],
-init: (s) => (s ? { c: 3 } : { n: 100 }),
-fig: (st, s) => { const cmv = s ? st.c : 600 / st.n, px = Math.min(300, cmv * 25); return svg(320, 70, L(10, 30, 10 + px, 30, "f-accent", 5) + L(10, 22, 10, 38) + L(10 + px, 22, 10 + px, 38) + T(10, 58, "0", "middle", 11) + T(10 + Math.min(px, 290), 58, nb(+cmv.toFixed(2)) + " cm", "middle", 11), "segment dessiné sur le plan"); },
-out: (st, s) => s ? nb(st.c) + " cm × 25 000 = " + nb(st.c * 25000) + " cm = <b>" + nb(st.c * 0.25) + " km</b> en réalité" : "6 m = 600 cm ; au 1/" + st.n + " : 600 ÷ " + st.n + " = <b>" + nb(+(600 / st.n).toFixed(2)) + " cm</b> sur le plan",
-goal: [(st) => (st.n === 200 ? "Au 1/200 : 600 cm ÷ 200 = 3 cm. On divise la longueur réelle par la longueur du plan, en cm : 600 ÷ 3 = 200." : ""), (st) => (st.c === 8 ? "8 cm × 25 000 = 200 000 cm = 2 km (1 km = 100 000 cm)." : "")],
-miss: (st, s) => (s ? "2 km = 200 000 cm ; divise par 25 000." : "Plus n est grand, plus le dessin est petit."),
-}),
-},
-
-proba6: {
-retiens: { regle: "Quand toutes les issues ont la même chance : \\(P = \\frac{\\text{issues favorables}}{\\text{issues possibles}}\\). Ajouter des boules rouges change les deux nombres.",
-exemple: ["2 rouges et 6 bleues : \\(P(\\text{rouge}) = \\frac{2}{8} = \\frac{1}{4}\\).", "9 rouges et 6 bleues : \\(P(\\text{rouge}) = \\frac{9}{15} = 0{,}6\\)."],
-piege: "On divise par le nombre total de boules, pas par le nombre de boules bleues." },
-predict: { q: "Un sac contient 2 boules rouges et 6 bleues. La probabilité de tirer une rouge est…", choices: ["1/4", "1/3", "2/6"], good: 0,
-why: "8 boules en tout, dont 2 rouges : 2/8 = 1/4. (2/6 compare les rouges aux bleues, pas au total.)" },
-defis: ["Le sac contient 6 boules bleues. Mets des rouges pour que P(rouge) = 1/4.", "Maintenant pour que P(rouge) = 0,6."],
-play: slide({
-ctl: () => [{ k: "r", lab: "Boules rouges", min: 0, max: 12 }],
-init: (s) => ({ r: s ? 3 : 0 }),
-fig: (st) => FIG.urn({ rouges: st.r, bleues: 6 }),
-out: (st) => "P(rouge) = " + st.r + "/" + (st.r + 6) + " ≈ <b>" + nb(+(st.r / (st.r + 6)).toFixed(3)) + "</b>",
-goal: [(st) => (st.r === 2 ? "2 rouges sur 8 boules : 2/8 = 1/4." : ""), (st) => (st.r === 9 ? "9 rouges sur 15 boules : 9/15 = 3/5 = 0,6." : "")],
-miss: (st, s) => (s ? "0,6 = 3/5 : il faut 3 rouges pour 2 bleues." : "1/4 : une boule sur quatre est rouge."),
-}),
-},
-
-
-empil: {
-retiens: { regle: "Vue de face : dans chaque colonne, autant de carrés que la pile la plus haute. Nombre de cubes : on additionne les hauteurs de toutes les piles.",
-exemple: ["Piles de derrière 3, 1, 2 devant des piles de 1 : vue de face 3, 1, 2.", "Avec 3 cubes devant et 9 derrière : 12 cubes, quelle que soit la façon de répartir les 9."],
-piege: "Sur la vue de face, les piles de devant et de derrière ne s'additionnent pas : on voit la plus haute." },
-predict: { q: "Une pile de 3 cubes est derrière une pile de 1 cube. Sur la vue de face, cette colonne montre…", choices: ["3 carrés", "4 carrés", "1 carré"], good: 0,
-why: "De face, on voit la pile la plus haute (3) ; la pile de devant cache le bas de celle de derrière." },
-defis: ["Règle les piles de derrière pour obtenir la vue de face dessinée (3, 1, 2).", "Obtiens un empilement de 12 cubes en tout."],
-play: slide({
-ctl: () => [{ k: "a", lab: "Pile de gauche (derrière)", min: 1, max: 4 }, { k: "b", lab: "Pile du milieu (derrière)", min: 1, max: 4 }, { k: "c", lab: "Pile de droite (derrière)", min: 1, max: 4 }],
-init: (s) => (s ? { a: 2, b: 2, c: 2 } : { a: 1, b: 2, c: 4 }),
-fig: (st, s) => cubes([[1, st.a], [1, st.b], [1, st.c]]) + (s ? "" : faceView([3, 1, 2])),
-out: (st) => "Vue de face : " + [st.a, st.b, st.c].join(", ") + " · nombre de cubes : 3 + " + st.a + " + " + st.b + " + " + st.c + " = <b>" + (3 + st.a + st.b + st.c) + "</b>",
-goal: [(st) => (st.a === 3 && st.b === 1 && st.c === 2 ? "Les piles de derrière (3, 1, 2) dépassent celles de devant (1) : la vue de face montre 3, 1 et 2 carrés." : ""),
-(st) => (st.a + st.b + st.c === 9 ? "3 cubes devant + " + (st.a + st.b + st.c) + " derrière = 12 cubes (on compte aussi les cubes cachés en bas)." : "")],
-miss: (st, s) => (s ? "Compte aussi les 3 cubes de la rangée de devant." : "Chaque colonne de la vue de face montre la pile la plus haute."),
-note: (s) => "Fais glisser les curseurs : on vérifie quand tu lâches.",
-}),
-},
-
-
-compdiff: {
-retiens: { regle: "Pour comparer \\(A\\) et \\(B\\), on étudie le signe de \\(A - B\\). Si \\(A\\) et \\(B\\) sont positifs, on peut comparer \\(\\frac{A}{B}\\) à 1.",
-exemple: ["\\(A = x^2 + 9\\), \\(B = 6x\\) : \\(A - B = (x - 3)^2 \\geqslant 0\\), égal à 0 seulement pour \\(x = 3\\).", "\\(\\frac{2^{10}}{1\\,000} = 1{,}024 > 1\\) : \\(2^{10} > 1\\,000\\), alors que \\(2^9 = 512\\)."],
-piege: "Un quotient se compare à 1 (pas à 0), et seulement pour des nombres positifs." },
-predict: { q: "Pour tout x, comparer x² + 9 et 6x : laquelle est vraie ?", choices: ["x² + 9 ≥ 6x toujours", "x² + 9 < 6x pour x grand", "Ça dépend de x"], good: 0,
-why: "x² + 9 − 6x = (x − 3)², un carré : jamais négatif. Donc x² + 9 ≥ 6x pour tout x." },
-defis: ["A = x² + 9 et B = 6x. Trouve x qui rend A − B le plus petit possible.", "Trouve le plus petit entier n tel que 2ⁿ ÷ 1 000 > 1."],
-play: slide({
-ctl: (s) => [s ? { k: "n", lab: "n", min: 1, max: 14 } : { k: "x", lab: "x", min: -2, max: 8, step: 0.5 }],
-init: (s) => (s ? { n: 4 } : { x: 0 }),
-fig: (st, s) => s ? graph({ xr: [0, 15], yr: [0, 2.2], gx: 1, gy: 0.2, lx: 2, ly: 0.4, H: 170, segs: [[0, 1, 15, 1, "f-accent", 2, "6 4"], [st.n, 0, st.n, Math.min(2.2, 2 ** st.n / 1000), "f-blue", 6]], lab: "quotient 2 puissance n sur 1000" })
-: graph({ xr: [-2.5, 8.5], yr: [-5, 90], gx: 1, gy: 10, lx: 2, ly: 20, H: 200, fns: [{ f: (x) => x * x + 9, cls: "f-blue" }, { f: (x) => 6 * x, cls: "f-accent" }], segs: [[st.x, 6 * st.x, st.x, st.x * st.x + 9, "f-line", 3]], lab: "courbes de A et B" }),
-out: (st, s) => s ? "2^" + st.n + " = " + (2 ** st.n) + " ; quotient 2^" + st.n + " ÷ 1 000 = <b>" + nb(2 ** st.n / 1000) + "</b>" + (2 ** st.n > 1000 ? " > 1" : " < 1") : "A = " + nb(st.x * st.x + 9) + " · B = " + nb(6 * st.x) + " · A − B = <b>" + nb(st.x * st.x + 9 - 6 * st.x) + "</b>",
-goal: [(st) => (st.x === 3 ? "A − B = (x − 3)² vaut 0 en x = 3 et reste positif ailleurs : A ≥ B pour tout x." : ""), (st) => (st.n === 10 ? "2¹⁰ = 1 024 : le quotient 1,024 dépasse 1 (pour n = 9, 0,512 < 1)." : "")],
-miss: (st, s) => (s ? (2 ** st.n > 1000 ? "Le quotient dépasse 1, mais cherche le plus petit n." : "Le quotient est encore inférieur à 1.") : "Le segment mesure A − B : rends-le le plus court possible."),
-}),
-},
-
-
-posrelc: {
-retiens: { regle: "On étudie le signe de \\(d(x) = f(x) - g(x)\\) : \\(d(x) > 0\\), \\(C_f\\) au-dessus ; \\(d(x) = 0\\), point commun ; \\(d(x) < 0\\), au-dessous.",
-exemple: ["\\(f(x) = x^2\\), \\(g(x) = x + 2\\) : \\(d(x) = (x - 2)(x + 1)\\), points communs en \\(-1\\) et 2.", "Entre \\(-1\\) et 2, \\(d(x) < 0\\) : la parabole est sous la droite ; l'écart est le plus grand en \\(x = \\frac{1}{2}\\)."],
-piege: "On compare \\(f(x)\\) et \\(g(x)\\) pour un même \\(x\\) : c'est le signe de la différence qui compte." },
-predict: { q: "f(x) = x² et g(x) = x + 2. En x = 0, la parabole est…", choices: ["sous la droite", "sur la droite", "au-dessus de la droite"], good: 0,
-why: "f(0) = 0 et g(0) = 2 : d(0) = −2 < 0, la parabole est au-dessous." },
-defis: ["Déplace x jusqu'au point commun d'abscisse positive.", "Trouve x où la parabole est le plus loin sous la droite."],
-play: slide({
-ctl: () => [{ k: "x", lab: "x", min: -3, max: 4, step: 0.5 }],
-init: (s) => ({ x: s ? -2 : 0 }),
-fig: (st) => graph({ xr: [-3.3, 4.3], yr: [-2, 10], gx: 1, gy: 1, lx: 1, ly: 2, H: 220, fns: [{ f: (x) => x * x, cls: "f-blue" }, { f: (x) => x + 2, cls: "f-accent" }], segs: [[st.x, st.x * st.x, st.x, st.x + 2, "f-line", 3]], pts: [[st.x, st.x * st.x, "", "f-dot"]], lab: "parabole et droite" }),
-out: (st) => { const d = st.x * st.x - st.x - 2; return "f(x) = " + nb(st.x * st.x) + " · g(x) = " + nb(st.x + 2) + " · d(x) = f(x) − g(x) = <b>" + nb(d) + "</b> : " + (d > 0 ? "C_f au-dessus" : d < 0 ? "C_f au-dessous" : "point commun"); },
-goal: [(st) => (st.x === 2 ? "d(2) = 4 − 4 = 0 : point commun. d(x) = (x − 2)(x + 1) s'annule aussi en −1." : ""), (st) => (st.x === 0.5 ? "d(0,5) = −2,25 : c'est le minimum de d (sommet en x = 1/2), le plus grand écart sous la droite." : "")],
-miss: (st, s) => (s ? "Cherche le x où d(x) est le plus négatif." : "Le segment doit disparaître (d(x) = 0), avec x > 0."),
-}),
-},
-
-
-intmaj: {
-retiens: { regle: "Pour une fonction décroissante sur \\([a \\,;\\, b]\\), les rectangles de hauteur la valeur à droite sont sous la courbe, ceux de hauteur la valeur à gauche au-dessus : ils encadrent l'intégrale. Avec \\(n\\) rectangles, l'écart vaut \\(\\frac{(b - a)(f(a) - f(b))}{n}\\).",
-exemple: ["\\(\\int_1^2 \\frac{dx}{x}\\) avec 5 rectangles : écart \\(\\frac{1 \\times 0{,}5}{5} = 0{,}1\\).", "Avec 9 rectangles : écart \\(\\frac{0{,}5}{9} \\approx 0{,}056\\)."],
-piege: "Plus on prend de rectangles, plus l'encadrement est précis : l'écart est divisé par \\(n\\)." },
-predict: { q: "On encadre ∫₁² dx/x avec des rectangles. Si on double leur nombre, l'écart entre le minorant et le majorant…", choices: ["est divisé par 2", "ne change pas", "est divisé par 4"], good: 0,
-why: "Pour une fonction monotone, l'écart vaut (b − a)(f(a) − f(b)) ÷ n : il est divisé par 2 quand n double." },
-defis: ["Choisis le plus petit nombre de rectangles pour un écart au plus égal à 0,1.", "Et pour un écart inférieur à 0,06."],
-play: slide({
-ctl: () => [{ k: "n", lab: "Nombre de rectangles", min: 1, max: 12 }],
-init: (s) => ({ n: s ? 2 : 1 }),
-fig: (st) => { const n = st.n, h = 1 / n, polys = []; for (let k = 0; k < n; k++) { const a = 1 + k * h, b = a + h; polys.push([[[a, 0], [b, 0], [b, 1 / a], [a, 1 / a]], "f-soft", 0.8], [[[a, 0], [b, 0], [b, 1 / b], [a, 1 / b]], "f-fill2", 0.9]); }
-return graph({ xr: [0.8, 2.2], yr: [-0.1, 1.15], gx: 0.1, gy: 0.1, lx: 0.2, ly: 0.2, H: 210, polys, fns: [{ f: (x) => 1 / x, from: 0.85, cls: "f-blue" }], lab: "rectangles sous et sur la courbe de 1/x" }); },
-out: (st) => { const n = st.n; let lo = 0, up = 0; for (let k = 0; k < n; k++) { up += 1 / (n + k); lo += 1 / (n + k + 1); } return "minorant ≈ " + nb(+lo.toFixed(4)) + " · majorant ≈ " + nb(+up.toFixed(4)) + " · écart = 0,5 ÷ " + n + " ≈ <b>" + nb(+(0.5 / n).toFixed(4)) + "</b>"; },
-goal: [(st) => (st.n === 5 ? "Écart 0,5 ÷ 5 = 0,1 : 0,646 ≤ ln 2 ≤ 0,746." : ""), (st) => (st.n === 9 ? "Écart 0,5 ÷ 9 ≈ 0,056 < 0,06 (avec 8 : 0,0625, trop grand)." : "")],
-miss: (st, s) => (0.5 / st.n <= (s ? 0.06 : 0.1) ? "L'écart convient, mais cherche le plus petit nombre de rectangles." : "Écart encore trop grand : ajoute des rectangles."),
-}),
-},
-
-suiteint: {
-retiens: { regle: "\\(I_n = \\int_0^1 x^n\\,dx = \\frac{1}{n + 1}\\). Sur \\([0 \\,;\\, 1]\\), \\(x^{n+1} \\leqslant x^n\\) : la suite décroît, et tend vers 0.",
-exemple: ["\\(I_4 = \\frac{1}{5} = 0{,}2\\).", "\\(I_n < 0{,}1 \\iff n + 1 > 10 \\iff n \\geqslant 10\\)."],
-piege: "\\(I_9 = \\frac{1}{10} = 0{,}1\\) n'est pas strictement inférieur à 0,1." },
-predict: { q: "Sur [0 ; 1], quand n augmente, l'aire sous la courbe de xⁿ…", choices: ["diminue", "augmente", "reste la même"], good: 0,
-why: "Pour 0 ≤ x ≤ 1, x^(n+1) = x · xⁿ ≤ xⁿ : la courbe descend, l'aire diminue (elle vaut 1/(n + 1))." },
-defis: ["Trouve n pour que l'aire Iₙ vaille 0,2.", "Trouve le plus petit n tel que Iₙ < 0,1."],
-play: slide({
-ctl: () => [{ k: "n", lab: "n", min: 0, max: 14 }],
-init: (s) => ({ n: s ? 3 : 1 }),
-fig: (st) => { const n = st.n, P = [[0, 0]]; for (let i = 0; i <= 60; i++) P.push([i / 60, (i / 60) ** n]); P.push([1, 0]);
-return graph({ xr: [-0.1, 1.15], yr: [-0.1, 1.15], gx: 0.1, gy: 0.1, lx: 0.2, ly: 0.2, H: 230, polys: [[P, "f-fill2", 0.8]], fns: [{ f: (x) => x ** n, from: 0, to: 1, cls: "f-blue" }], lab: "aire sous x puissance n entre 0 et 1" }); },
-out: (st) => "Iₙ = 1/(n + 1) = 1/" + (st.n + 1) + " ≈ <b>" + nb(+(1 / (st.n + 1)).toFixed(4)) + "</b>",
-goal: [(st) => (st.n === 4 ? "I₄ = 1/5 = 0,2." : ""), (st) => (st.n === 10 ? "I₁₀ = 1/11 ≈ 0,091 < 0,1 ; I₉ = 0,1 exactement, pas strictement inférieur." : "")],
-miss: (st, s) => (s ? (1 / (st.n + 1) < 0.1 ? "C'est inférieur à 0,1, mais cherche le plus petit n." : "Iₙ est encore au moins égal à 0,1.") : "Iₙ = 1/(n + 1) : pour 0,2 = 1/5, que vaut n + 1 ?"),
-}),
-},
+function signTable(factors,last,signs){
+const zs=[...new Set(factors.map((f)=>r9(f[1])))].sort((a,b)=>a-b),W=330,c0=96,rh=30,H=rh*(factors.length+2)+4;
+const X=(k)=>c0+26+((W-c0-52)*(k+1))/(zs.length+1);
+let g='<rect x="2" y="2" width="'+(W-4)+'" height="'+(H-4)+'" class="f-line" fill="none"/>'+ln(c0,2,c0,H-2);
+g+=tx(c0/ 2,22,"x",{size:14})+tx(c0+14,22,"−∞",{size:13})+tx(W-16,22,"+∞",{size:13});
+zs.forEach((z,k)=>(g+=tx(X(k),22,nt(z),{size:13})));
+const rows=factors.map((f)=>[f[0],f]).concat([[last,null]]);
+rows.forEach(([name,f],r)=>{
+const y=rh*(r+1)+2;
+g+=ln(2,y,W-2,y)+tx(c0/ 2,y+20,name,{size:name.length>11?11:13});
+zs.forEach((z,k)=>{
+if(f&&Math.abs(f[1]-z)>1e-9)return;
+const isDen=f?f[2]:factors.some((ff)=>ff[2]&&Math.abs(ff[1]-z)<1e-9);
+g+=isDen?ln(X(k)-2,y,X(k)-2,y+rh)+ln(X(k)+2,y,X(k)+2,y+rh):tx(X(k),y+20,"0",{size:13})+ln(X(k),y,X(k),y+rh,"f-grid");
 });
-})();
+if(signs&&signs[r])signs[r].forEach((sgn,k)=>(g+=tx(k===0?(c0+X(0))/ 2+6:k===zs.length?(X(k-1)+W)/ 2-4:(X(k-1)+X(k))/ 2,y+21,sgn,{cls:"f-accent f-txt",size:16})));
+});
+return svg(W,H,g,"tableau de signes à compléter");
+}
+
+function rayFig(a,right,incl){
+const W=320,H=64,x0=a-5,X=(x)=>20+((x-x0)*(W-40))/ 10,y=34;
+let g=ln(10,y,W-10,y);
+for(let x=x0;x<=x0+10;x++)g+=ln(X(x),y-4,X(x),y+4)+(x===a||x===x0+1||x===x0+9||x===0?tx(X(x),y+20,nt(x),{size:12}):"");
+g+=ln(X(a),y,right?W-12:12,y,"f-accent",'stroke-width="4"');
+const open=right?!incl:incl,d=open?-7:7;
+g+='<path d="M'+(X(a)+d)+","+(y-10)+" L"+X(a)+","+(y-10)+" L"+X(a)+","+(y+10)+" L"+(X(a)+d)+","+(y+10)+'" class="f-accent" stroke-width="2.6" fill="none"/>';
+return svg(W,H,g,"droite graduée");
+}
+
+window.FR2NDE_FIG={vecGrid,treeFig,signTable};
+
+
+const fval=(fs,x)=>fs.reduce((p,[a,b])=>p*(a*x+b),1);
+function signSet(nums,dens,op){
+const zd=dens.map(([a,b])=>-b/ a),cr=[...new Set(nums.concat(dens).map(([a,b])=>r9(-b/ a)))].sort((u,v)=>u-v),pts=[-Infinity,...cr,Infinity];
+const isD=(x)=>zd.some((z)=>Math.abs(z-x)<1e-9);
+const ok=(x)=>{if(isD(x))return false;const v=fval(nums,x)/ fval(dens,x),e=Math.abs(v)<1e-12?0:v;return op===">"?e>0:op==="<"?e<0:op===">="?e>=0:e<=0;};
+const ivs=[];
+for(let i=0;i<pts.length-1;i++){
+const lo=pts[i],hi=pts[i+1],mid=lo===-Infinity?(hi===Infinity?0:hi-1):hi===Infinity?lo+1:(lo+hi)/ 2;
+if(!ok(mid))continue;
+const loIn=isFinite(lo)&&ok(lo),hiIn=isFinite(hi)&&ok(hi),last=ivs[ivs.length-1];
+if(last&&last[2]===lo&&last[3]){last[2]=hi;last[3]=hiIn;}else ivs.push([lo,loIn,hi,hiIn]);
+}
+return ivs;
+}
+
+
+const facT=([a,b])=>(b===0?(a<0?"("+lin(a,0)+")":lin(a,0)):"("+lin(a,b)+")");
+const facS=([a,b])=>lin(a,b).replace(/\{,\}/g,",").replace(/ - /g," − ").replace(/^-/,"−");
+const facZ=()=>{const a=pk([1,1,1,2,3,-1,-2]),z=R.int(-6,6);return[a,-a*z];};
+const zero=([a,b])=>r9(-b/ a);
+const complement=(ivs)=>{const out=[];let lo=-Infinity,li=false;for(const[a,ai,b,bi]of ivs){if(a>lo||(a===lo&&!ai&&!li&&isFinite(a)))out.push([lo,li,a,!ai]);lo=b;li=!bi;}if(lo<Infinity)out.push([lo,li,Infinity,false]);return out.filter(([a,,b])=>a<b);};
+const twoFac=(allowNeg)=>{let f1,f2;do{f1=facZ();f2=facZ();}while(zero(f1)===zero(f2)||(!allowNeg&&(f1[0]<0||f2[0]<0))||(f1[1]===0&&f2[1]===0));return zero(f1)<zero(f2)?[f1,f2]:[f2,f1];};
+
+const INEQ1={
+1:[
+()=>{const a=pk([2,3,4,5]),b=nz(-6,6),op=pk([">",">=","<","<="]),c=R.int(-5,15),L=pickN([-3,-2,-1,0,1,2,3,4,5,6],5).sort((u,v)=>u-v),okv=(x)=>{const v=a*x+b;return op===">"?v>c:op===">="?v>=c:op==="<"?v<c:v<=c;},n=L.filter(okv).length;
+if(n<2||n>4)return null;
+return QN("Parmi les nombres "+L.map((x)=>M(x)).join(" ; ")+", combien sont solutions de l'inéquation "+M(lin(a,b)+" "+OPT[op]+" "+c)+" ?",n,"On teste chaque nombre : "+L.map((x)=>M(lin(a,b).replace("x","\\times "+par(x)).replace(/^(\d)/,"$1")+" = "+(a*x+b))+(okv(x)?" ✓":" ✗")).join(" ; ")+". Il y en a "+M(n)+".",
+{ctx:"tester",guide:[GS("Valeur de "+M(lin(a,b))+" pour "+M("x = "+L[0])+" ?",a*L[0]+b,M(a*L[0]+b)+(okv(L[0])?" : solution.":" : pas solution.")),GS("Nombre de solutions dans la liste ?",n,M(n)+".")],
+traps:[TR(5-n,"Tu as compté les nombres qui ne sont PAS solutions."),TR(L.filter((x)=>{const v=a*x+b;return op.length===2?v>c||v<c?(op[0]===">"?v>c:v<c):false:(op[0]===">"?v>=c:v<=c);}).length,"Attention au cas d'égalité : « "+(op.length===2?"≥ / ≤ » inclut":"> / < » exclut")+" l'égalité.")]});},
+()=>{const a=pk([2,3,4,5,6,8]),s=nz(-9,9),op=pk([">",">=","<","<="]),b=a*s+(R.rand()<0.3?pk([1,2,-1]):0),sol=b/ a,ivs=op[0]===">"?[[sol,op===">=",Infinity,false]]:[[-Infinity,false,sol,op==="<="]];
+return QS("Résous "+M(a+"x "+OPT[op]+" "+nf(b))+"."+SETQ,ivs,"On divise par "+M(a)+", positif : le sens ne change pas. "+M("x "+OPT[op]+" "+fT(sol))+", "+M("S = "+IV(ivs))+".",
+{ctx:"ax-b",guide:[GS("Borne : "+M("\\frac{"+nf(b)+"}{"+a+"}")+" = ?"+FA,sol,M(fT(sol))+"."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(op[0]===">"?[[-Infinity,false,sol,op===">="]]:[[sol,op==="<=",Infinity,false]],"On divise par "+a+", qui est positif : le sens de l'inégalité ne change pas."),TS(op[0]===">"?[[b-a,op===">=",Infinity,false]]:[[-Infinity,false,b-a,op==="<="]],a+"x, c'est "+a+" × x : on divise par "+a+" (on ne soustrait pas).")]});},
+()=>{const a=pk([2,3,4,5]),b=nz(-9,9),c=R.int(-10,20),big=R.rand()<0.5,op=big?pk([">",">="]):pk(["<","<="]),t=(c-b)/ a;
+if(Number.isInteger(t)&&op.length===1&&R.rand()<0.5)return null;
+const v=big?(op===">="?Math.ceil(t-1e-9):Math.floor(t+1e-9)+1):op==="<="?Math.floor(t+1e-9):Math.ceil(t-1e-9)-1;
+return QN("Quel est le "+(big?"plus petit":"plus grand")+" nombre entier solution de "+M(lin(a,b)+" "+OPT[op]+" "+c)+" ?",v,M(lin(a,b)+" "+OPT[op]+" "+c+" \\iff "+a+"x "+OPT[op]+" "+(c-b)+" \\iff x "+OPT[op]+" "+fT(t))+". "+(big?"Le plus petit":"Le plus grand")+" entier qui convient est "+M(v)+".",
+{ctx:"entier",guide:[GS("Borne : "+M("x "+OPT[op]+" ?")+FA,t,M(fT(t))+(Number.isInteger(t)?(op.length===2?" (incluse).":" (exclue)."):".")),GS((big?"Plus petit":"Plus grand")+" entier ?",v,M(v)+".")],
+traps:[TR(big?v-1:v+1,Number.isInteger(t)?"L'inégalité est "+(op.length===2?"large : "+t+" est solution.":"stricte : "+t+" n'est pas solution."):"Vérifie avec x = "+(big?v-1:v+1)+" : ça ne marche pas.")]});},
+],
+2:[
+()=>{const a=pk([2,3,4,5]),s=nz(-8,8),b=nz(-9,9),c=-a*s+b,op=pk([">",">=","<","<="]),ivs=signSet([[-a,b-c]],[],op);
+return QS("Résous "+M(lin(-a,b)+" "+OPT[op]+" "+c)+"."+SETQ,ivs,M("-"+a+"x "+OPT[op]+" "+(c-b))+". On divise par "+M("-"+a)+", négatif : on change le sens. "+M("x "+OPT[{">":"<","<":">",">=":"<=","<=":">="}[op]]+" "+s)+", "+M("S = "+IV(ivs))+".",
+{ctx:"coef-negatif",guide:[GS("Après avoir retiré "+M(nf(b))+" : "+M("-"+a+"x "+OPT[op]+" ?"),c-b,M(c-b)+"."),GS("On divise par "+M("-"+a)+" : borne ?",s,M(s)+" — et le sens de l'inégalité change."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(complement(ivs).map(([lo,li,hi,hi2])=>[lo,isFinite(lo)?op.length===2:li,hi,isFinite(hi)?op.length===2:hi2]),"On divise par un nombre négatif (−"+a+") : le sens de l'inégalité change.")]});},
+()=>{let a,c;do{a=nz(-6,7);c=nz(-6,7);}while(a===c);const s=nz(-7,7),b=nz(-9,9),d=(a-c)*s+b,op=pk([">",">=","<","<="]),ivs=signSet([[a-c,b-d]],[],op);
+return QS("Résous "+M(lin(a,b)+" "+OPT[op]+" "+lin(c,d))+"."+SETQ,ivs,"On regroupe les "+M("x")+" à gauche : "+M(lin(a-c,0)+" "+OPT[op]+" "+(d-b))+(a-c<0?" ; on divise par "+M(a-c)+", négatif : le sens change":"")+". "+M("S = "+IV(ivs))+".",
+{ctx:"deux-membres",guide:[GS("Coefficient de "+M("x")+" après regroupement à gauche ?",a-c,M(nf(a)+" - "+par(c)+" = "+(a-c))+"."),GS("Nombre à droite ?",d-b,M(nf(d)+" - "+par(b)+" = "+(d-b))+"."),GSS("Ensemble des solutions ?",ivs,M(IV(ivs))+".")],
+traps:[TS(signSet([[Math.abs(a-c),(a-c>0?1:-1)*(b-d)]],[],op),a-c<0?"Le coefficient "+(a-c)+" est négatif : on change le sens en divisant.":"Vérifie le sens."),TS(complement(ivs).map(([lo,li,hi,hi2])=>[lo,isFinite(lo)?op.length===2:li,hi,isFinite(hi)?op.length===2:hi2]),"C'est l'ensemble contraire.")]});},
+()=>{const a=nz(-4,4),right=R.rand()<0.5,incl=R.rand()<0.5,ivs=right?[[a,incl,Infinity,false]]:[[-Infinity,false,a,incl]];
+return QS("La droite graduée représente l'ensemble des solutions d'une inéquation (le crochet indique si "+M(a)+" est compris). Écris cet ensemble sous forme d'intervalle.",ivs,"Le trait part de "+M(a)+" vers la "+(right?"droite":"gauche")+" ; le crochet est tourné "+(incl?"vers le trait : "+M(a)+" est compris":"vers l'extérieur : "+M(a)+" est exclu")+". "+M(IV(ivs))+".",
+{ctx:"droite-graduee",fig:rayFig(a,right,incl),guide:[GS("Le trait va-t-il vers la droite (1) ou vers la gauche (−1) ?",right?1:-1,right?"Vers la droite : jusqu'à "+M("+\\infty")+".":"Vers la gauche : depuis "+M("-\\infty")+"."),GSS("Intervalle ?",ivs,M(IV(ivs))+".")],
+traps:[TS(right?[[-Infinity,false,a,incl]]:[[a,incl,Infinity,false]],"Regarde de quel côté de "+a+" va le trait.")],shownOk:true});},
+],
+3:[
+()=>{const S=pk([["Un cinéma de Lille","la séance","la carte d'abonnement","séances","elle"],["Une piscine de Grenoble","l'entrée","la carte annuelle","entrées","elle"],["Un musée de Lyon","la visite","le pass","visites","il"]]),p=pk([8,9,10,12]),r=pk([4,5,6,7].filter((v)=>v<p)),F=R.int(3,12)*5,t=F/(p-r),n=Math.floor(t+1e-9)+1;
+return QN(S[0]+" propose deux tarifs : "+EUR(p)+" "+S[1]+", ou "+S[2]+" à "+EUR(F)+" puis "+EUR(r)+" "+S[1]+". À partir de combien "+(/^[aeiouéè]/.test(S[3])?"d'":"de ")+S[3]+" "+S[2]+" est-"+S[4]+" strictement plus avantageu"+(S[4]==="il"?"x":"se")+" ?",n,"Avec "+M("n")+" "+S[3]+" : "+M(F+" + "+r+"n < "+p+"n \\iff "+F+" < "+(p-r)+"n \\iff n > "+fT(t))+". Le plus petit entier est "+M(n)+".",
+{ctx:"tarifs",guide:[GS("Inéquation : "+M(F+" + "+r+"n < "+p+"n")+". Après regroupement, "+M((p-r)+"n > ?"),F,M(F)+"."),GS("Borne "+M("n > ?")+FA,t,M(fT(t))+"."),GS("Plus petit nombre entier ?",n,M(n)+(Number.isInteger(t)?" (à "+t+", les deux tarifs sont égaux : pas strictement plus avantageux).":"."))],
+traps:[TR(Math.floor(t+1e-9),Number.isInteger(t)?"Pour "+t+", les deux tarifs sont égaux : il faut un de plus.":"Pour "+Math.floor(t)+", la carte coûte encore plus cher : vérifie."),TR(Math.ceil(F/ p),"Il faut comparer les deux tarifs, pas seulement le prix de la carte.")]});},
+()=>{const n1=R.int(6,16),n2=R.int(5,16),goal=pk([10,11,12,13,14]),need=3*goal-n1-n2;if(need<=8||need>20)return null;
+return QN("Inès a eu "+M(n1)+" et "+M(n2)+" sur 20 à ses deux premiers devoirs de mathématiques. Quelle note minimale doit-elle avoir au troisième pour que sa moyenne soit au moins de "+M(goal)+" ?",need,"Avec la note "+M("x")+" : "+M("\\frac{"+n1+" + "+n2+" + x}{3} \\ge "+goal+" \\iff "+(n1+n2)+" + x \\ge "+3*goal+" \\iff x \\ge "+need)+".",
+{ctx:"moyenne",guide:[GS("Total de points nécessaire sur les trois devoirs ?",3*goal,M("3 \\times "+goal+" = "+3*goal)+"."),GS("Note minimale ?",need,M(3*goal+" - "+(n1+n2)+" = "+need)+".")],
+traps:[TR(goal,"Avec "+goal+", la moyenne n'atteint pas "+goal+" : les deux premières notes la tirent vers le bas (ou le haut)."),TR(2*goal-n1-n2+goal-goal,"Il y a trois notes : on multiplie "+goal+" par 3.")]});},
+()=>{const pc=pk([4,5,6]),km=pk([1.5,2,2.5]),B=R.int(20,60),t=(B-pc)/ km,n=Math.floor(t+1e-9),C=pk(["Toulouse","Marseille","Nice","Lyon"]);
+if(Number.isInteger(t)&&R.rand()<0.5)return null;
+return QN("À "+C+", un taxi facture "+EUR(pc)+" de prise en charge puis "+EUR(km)+" par kilomètre. Avec "+EUR(B)+" au plus, quelle distance entière maximale (en km) peut-on parcourir ?",n,M(nf(pc)+" + "+nf(km)+"d \\le "+B+" \\iff d \\le "+fT(t)+(Number.isInteger(t)?"":" \\approx "+nf(+t.toFixed(2))))+" : au plus "+M(n)+" km.",
+{ctx:"budget",guide:[GS("Budget restant après la prise en charge (€) ?",B-pc,M(B+" - "+pc+" = "+(B-pc))+"."),GS("Nombre entier maximal de km ?",n,M(nf(B-pc)+" \\div "+nf(km)+(Number.isInteger(t)?" = ":" \\approx ")+nf(+t.toFixed(2)))+" : "+M(n)+".")],
+traps:[TR(n+1,"Avec "+(n+1)+" km, on dépasse "+B+" € : on arrondit vers le bas."),TR(Math.floor(B/ km),"N'oublie pas la prise en charge de "+pc+" €.")]});},
+],
+};
+
+
+const PROBA2={
+1:[
+()=>{const S=pk([["qu'il pleuve demain à Brest","qu'il ne pleuve pas"],["que le TER Rouen–Paris soit en retard","qu'il soit à l'heure"],["qu'une graine de tournesol germe","qu'elle ne germe pas"],["qu'un client d'une boulangerie de Tours prenne un croissant","qu'il n'en prenne pas"]]),p=pk([0.12,0.15,0.27,0.35,0.38,0.42,0.58,0.63,0.7,0.85]);
+return QN("La probabilité "+S[0]+" est "+M(nf(p))+". Quelle est la probabilité "+S[1]+" ?",r9(1-p),"Évènement contraire : "+M("P(\\bar{A}) = 1 - P(A) = 1 - "+nf(p)+" = "+nf(r9(1-p)))+".",
+{ctx:"contraire",guide:[GS(M("1 - "+nf(p))+" = ?",r9(1-p),M(nf(r9(1-p)))+".")],traps:[TR(p,"C'est la probabilité de l'évènement lui-même ; on demande le contraire."),TR(r9(100-p),"Une probabilité est entre 0 et 1 : on calcule 1 − "+nt(p)+".")]});},
+()=>{const r=R.int(3,9),b=R.int(2,8),v=R.int(1,6),N=r+b+v,c=pk([["rouge",r],["bleue",b],["verte",v]]);
+return QN("Un sac contient "+M(r)+" billes rouges, "+M(b)+" bleues et "+M(v)+" vertes. On tire une bille au hasard. Quelle est la probabilité qu'elle ne soit pas "+c[0]+" ?"+FA,(N-c[1])/ N,M("P(\\text{"+c[0]+"}) = "+FT(c[1],N))+", donc "+M("P(\\text{pas "+c[0]+"}) = 1 - "+FT(c[1],N)+" = "+FT(N-c[1],N))+".",
+{ctx:"contraire-sac",guide:[GS("Nombre total de billes ?",N,M(N)+"."),GS("Probabilité de tirer une bille "+c[0]+" ?"+FA,c[1]/ N,M(FT(c[1],N))+"."),GS("Probabilité de l'évènement contraire ?"+FA,(N-c[1])/ N,M(FT(N-c[1],N))+".")],traps:[TR(c[1]/ N,"C'est la probabilité de tirer une bille "+c[0]+" ; on veut l'évènement contraire."),TR((N-c[1])/ c[1],"On divise par le nombre total de billes, "+N+".")]});},
+()=>{const ps=pk([[0.15,0.4,0.25],[0.1,0.35,0.3],[0.05,0.45,0.2],[0.22,0.18,0.4],[0.3,0.12,0.33]]),miss=r9(1-ps[0]-ps[1]-ps[2]),k=R.int(0,3),L=ps.slice();L.splice(k,0,null);
+return QN("Une roue de loterie a quatre secteurs, notés 1 à 4. On connaît les probabilités : "+L.map((p,i)=>M("P("+(i+1)+") = "+(p===null?"?":nf(p)))).join(" ; ")+". Calcule la probabilité manquante.",miss,"La somme des probabilités de toutes les issues vaut 1 : "+M("1 - "+ps.map(nf).join(" - ")+" = "+nf(miss))+".",
+{ctx:"loi",guide:[GS("Somme des trois probabilités connues ?",r9(1-miss),M(nf(r9(1-miss)))+"."),GS("Probabilité manquante ?",miss,M("1 - "+nf(r9(1-miss))+" = "+nf(miss))+".")],traps:[TR(r9(1-miss),"Ça, c'est la somme des probabilités connues ; il manque ce qu'il faut pour arriver à 1.")]});},
+],
+2:[
+()=>{const E=pk([[["un dé équilibré à 6 faces",6],[["obtenir un 6",1],["obtenir un nombre pair",3],["obtenir un multiple de 3",2]]],[["une roue à 8 secteurs égaux numérotés de 1 à 8",8],[["obtenir 8",1],["obtenir un nombre impair",4],["obtenir plus que 5",3]]],[["une pièce équilibrée",2],[["obtenir pile",1]]]]),F=pk([[["un dé équilibré à 6 faces",6],[["obtenir un 6",1],["obtenir un nombre premier",3],["obtenir moins que 3",2]]],[["une pièce équilibrée",2],[["obtenir face",1]]],[["un dé équilibré à 4 faces",4],[["obtenir 4",1],["obtenir 1 ou 2",2]]]]);
+if(E[0][0]===F[0][0])return null;
+const a=pk(E[1]),b=pk(F[1]),v=(a[1]*b[1])/(E[0][1]*F[0][1]);
+return QN("On lance "+E[0][0]+", puis "+F[0][0]+". Quelle est la probabilité d'"+a[0]+" avec le premier, puis d'"+b[0]+" avec le second ?"+FA,v,"Les deux épreuves sont indépendantes : on multiplie le long de la branche, "+M(FT(a[1],E[0][1])+" \\times "+FT(b[1],F[0][1])+" = "+FT(a[1]*b[1],E[0][1]*F[0][1]))+".",
+{ctx:"independantes",guide:[GS("Probabilité de "+a[0]+" ?"+FA,a[1]/ E[0][1],M(FT(a[1],E[0][1]))+"."),GS("Probabilité de "+b[0]+" avec "+F[0][0]+" ?"+FA,b[1]/ F[0][1],M(FT(b[1],F[0][1]))+"."),GS("Produit ?"+FA,v,M(FT(a[1]*b[1],E[0][1]*F[0][1]))+".")],traps:[TR(a[1]/ E[0][1]+b[1]/ F[0][1],"Pour « … puis … », on multiplie (on n'additionne pas).")]});},
+()=>{const r=R.int(3,7),b=R.int(2,6),N=r+b,v=(r*(r-1))/(N*(N-1)),C=pk(["rouges","noires","jaunes"]);
+return QN("Une urne contient "+M(r)+" boules "+C+" et "+M(b)+" blanches. On tire deux boules successivement, sans remise. Quelle est la probabilité d'obtenir deux boules "+C+" ?"+FA,v,M(FT(r,N)+" \\times "+FT(r-1,N-1)+" = "+FT(r*(r-1),N*(N-1)))+" : au second tirage, il reste "+M(N-1)+" boules dont "+M(r-1)+" "+C+".",
+{ctx:"sans-remise",guide:[GS("Probabilité au 1er tirage ?"+FA,r/ N,M(FT(r,N))+"."),GS("Au 2e tirage (une boule "+C.replace(/s$/,"")+" en moins) ?"+FA,(r-1)/(N-1),M(FT(r-1,N-1))+"."),GS("Produit ?"+FA,v,M(FT(r*(r-1),N*(N-1)))+".")],traps:[TR((r*r)/(N*N),"Sans remise, il reste "+(N-1)+" boules au second tirage, dont "+(r-1)+" "+C+"."),TR(r/ N+(r-1)/(N-1),"Le long d'une branche, on multiplie.")]});},
+()=>{const r=R.int(2,7),b=R.int(2,7),N=r+b,v=(2*r*b)/(N*N);
+if(r===b)return null;
+return QN("Une urne contient "+M(r)+" jetons verts et "+M(b)+" jetons orange. On tire un jeton, on le remet, puis on en tire un second. Quelle est la probabilité d'obtenir deux jetons de couleurs différentes ?"+FA,v,"Deux chemins : vert puis orange, et orange puis vert. "+M(FT(r,N)+" \\times "+FT(b,N)+" + "+FT(b,N)+" \\times "+FT(r,N)+" = "+FT(2*r*b,N*N))+".",
+{ctx:"deux-chemins",guide:[GS("Probabilité de « vert puis orange » ?"+FA,(r*b)/(N*N),M(FT(r*b,N*N))+"."),GS("Combien de chemins donnent deux couleurs différentes ?",2,"Deux : VO et OV."),GS("Probabilité totale ?"+FA,v,M(FT(2*r*b,N*N))+".")],traps:[TR((r*b)/(N*N),"Il y a deux chemins : vert puis orange ET orange puis vert."),TR((2*r*b)/(N*(N-1)),"Avec remise, il y a toujours "+N+" jetons au second tirage.")]});},
+],
+3:[
+()=>{const pa=pk([0.3,0.35,0.4,0.45,0.5,0.6]),pb=pk([0.2,0.25,0.3,0.4,0.5]),pi=pk([0.05,0.1,0.15].filter((x)=>x<Math.min(pa,pb))),v=r9(pa+pb-pi),S=pk(["Dans un lycée de Poitiers, on choisit un élève au hasard. A : « il pratique un sport en club » ; B : « il joue d'un instrument ».","On choisit au hasard un abonné d'une médiathèque d'Amiens. A : « il emprunte des romans » ; B : « il emprunte des BD ».","On choisit au hasard un client d'un camping des Landes. A : « il loue un vélo » ; B : « il loue un kayak »."]);
+return QN(S+" On sait que "+M("P(A) = "+nf(pa))+", "+M("P(B) = "+nf(pb))+" et "+M("P(A \\cap B) = "+nf(pi))+". Calcule "+M("P(A \\cup B)")+".",v,M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = "+nf(pa)+" + "+nf(pb)+" - "+nf(pi)+" = "+nf(v))+".",
+{ctx:"reunion",guide:[GS(M("P(A) + P(B)")+" = ?",r9(pa+pb),M(nf(r9(pa+pb)))+"."),GS("On retire l'intersection, comptée deux fois : "+M("P(A \\cup B)")+" = ?",v,M(nf(v))+".")],traps:[TR(r9(pa+pb),"Les éléments de A ∩ B sont comptés deux fois : on retire P(A ∩ B)."),TR(r9(pa+pb+pi),"On retire P(A ∩ B), on ne l'ajoute pas.")]});},
+()=>{const[deck,A,nA,B,nB,nI]=pk([[32,"un cœur",8,"un roi",4,1],[32,"une carte rouge",16,"un as",4,2],[32,"une figure (valet, dame ou roi)",12,"un pique",8,3],[52,"un cœur",13,"un roi",4,1],[52,"une figure (valet, dame ou roi)",12,"un trèfle",13,3]]),v=(nA+nB-nI)/ deck;
+return QN("On tire une carte au hasard dans un jeu de "+deck+" cartes. Quelle est la probabilité de tirer "+A+" ou "+B+" ?"+FA,v,M("P = \\frac{"+nA+"}{"+deck+"} + \\frac{"+nB+"}{"+deck+"} - \\frac{"+nI+"}{"+deck+"} = "+FT(nA+nB-nI,deck))+" ("+(nI===1?"la carte qui est les deux à la fois est comptée une seule fois":"les "+nI+" cartes qui sont les deux à la fois sont comptées une seule fois")+").",
+{ctx:"cartes",guide:[GS("Nombre de cartes qui sont "+A+" ?",nA,M(nA)+"."),GS("Nombre de cartes qui sont à la fois "+A+" et "+B+" ?",nI,M(nI)+"."),GS("Nombre de cartes favorables (sans compter deux fois) ?",nA+nB-nI,M(nA+" + "+nB+" - "+nI+" = "+(nA+nB-nI))+"."),GS("Probabilité ?"+FA,v,M(FT(nA+nB-nI,deck))+".")],
+traps:[TR((nA+nB)/ deck,"Les cartes qui sont à la fois "+A+" et "+B+" sont comptées deux fois."),TR(nI/ deck,"« ou » : l'une, l'autre ou les deux (c'est la réunion, pas l'intersection).")]});},
+()=>{const pa=pk([0.4,0.45,0.5,0.55,0.6]),pb=pk([0.3,0.35,0.45,0.5]),pi=pk([0.1,0.15,0.2,0.25].filter((x)=>x<Math.min(pa,pb))),pu=r9(pa+pb-pi);
+return QN("Pour deux évènements "+M("A")+" et "+M("B")+", on sait que "+M("P(A) = "+nf(pa))+", "+M("P(B) = "+nf(pb))+" et "+M("P(A \\cup B) = "+nf(pu))+". Calcule "+M("P(A \\cap B)")+".",pi,M("P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = "+nf(pa)+" + "+nf(pb)+" - "+nf(pu)+" = "+nf(pi))+".",
+{ctx:"intersection",guide:[GS(M("P(A) + P(B)")+" = ?",r9(pa+pb),M(nf(r9(pa+pb)))+"."),GS(M("P(A \\cap B)")+" = ?",pi,M(nf(r9(pa+pb))+" - "+nf(pu)+" = "+nf(pi))+".")],traps:[TR(r9(pa*pb),"On ne sait pas si A et B sont indépendants : on utilise P(A ∪ B) = P(A) + P(B) − P(A ∩ B)."),TR(r9(pa+pb+pu),"On isole P(A ∩ B) : P(A) + P(B) − P(A ∪ B).")]});},
+],
+};
+
+
+
+
+const PR=(ctx,q,parts,hints,sol)=>({ctx,q,hints,sol,parts:parts.map(([label,value,round])=>({label,spec:Object.assign({kind:"value",value:r9(value)},round?{round}:{})}))});
+const rdv=(v,s)=>r9(Math.round(r9(v/ s))*s);
+const nett=(v,s)=>Math.abs((r9(v/ s)%1)-0.5)>0.02;
+const et=(v)=>eu(v).replace(/\\,/g," ").replace("{,}",",");
+const fx=(v)=>{const d=den(v);return d>1&&d<=400?Math.round(v*d)+"/"+d:nt(v);};
+const VL=["Nantes","Rennes","Lille","Bordeaux","Toulouse","Strasbourg","Lyon","Montpellier","Dijon","Clermont-Ferrand","Orléans","Amiens"];
+const PROBA2P=[()=>{
+const cx=pk(["de","urne","sondage","qcm"]);
+if(cx==="de"){
+const n=pk([6,8,10,12,20]),sup=R.rand()<0.5;let k,f;
+if(sup){k=R.int(Math.ceil(n/ 2)+1,n-1);f=n-k+1;}else{k=pk([3,4,5].filter((m)=>Math.floor(n/ m)>=2));f=Math.floor(n/ k);}
+const p=f/ n,a=p*p,b=(1-p)*(1-p),c=1-b,lab=sup?"un nombre supérieur ou égal à "+k:"un multiple de "+k,jeu=pk(["Pour un jeu de société","Pour un jeu de rôle","Pendant une partie de jeu de plateau"]);
+return PR(cx,jeu+", on lance deux fois un dé équilibré à "+n+" faces numérotées de 1 à "+n+". On note S l'évènement « obtenir "+lab+" » à un lancer.",
+[["a) P(S aux deux lancers)"+FA,a],["b) P(S à aucun des deux lancers)"+FA,b],["c) P(S au moins une fois)"+FA,c]],
+["À un lancer : "+f+" issues favorables sur "+n+".","« Au moins une fois » est le contraire de « aucune fois »."],
+"À un lancer, "+M("P(S) = "+FT(f,n))+". a) Les lancers sont indépendants : "+M(FT(f,n)+" \\times "+FT(f,n)+" = "+fT(a))+" ; b) "+M(fT(1-p)+" \\times "+fT(1-p)+" = "+fT(b))+" ; c) contraire de b) : "+M("1 - "+fT(b)+" = "+fT(c))+".");
+}
+if(cx==="urne"){
+const[cont,sg1,pl,f1,f2,a1,a2,fem,sorte]=pk([["Un sac","bille","billes","rouges","bleues","rouge","bleue",true,"couleur"],["Une trousse","feutre","feutres","noirs","verts","noir","vert",false,"couleur"],["Une boîte","chocolat","chocolats","noirs","au lait","noir","au lait",false,"sorte"],["Un bocal","bonbon","bonbons","à la fraise","à la menthe","à la fraise","à la menthe",false,"sorte"]]);
+let r,v;do{r=R.int(3,8);v=R.int(2,7);}while(r+v>12||r===v);
+const N=r+v,a=(r*(r-1))/(N*(N-1)),b=(r*(r-1)+v*(v-1))/(N*(N-1)),c=1-a,un=fem?"une":"un";
+return PR(cx,cont+" contient "+r+" "+pl+" "+f1+" et "+v+" "+pl+" "+f2+". On tire au hasard "+un+" "+sg1+", on "+(fem?"la":"le")+" garde, puis on en tire "+un+" second"+(fem?"e":"")+" (tirage sans remise).",
+[["a) P(deux "+pl+" "+f1+")"+FA,a],["b) P(deux "+pl+" de la même "+sorte+")"+FA,b],["c) P(au moins "+un+" "+sg1+" "+a2+")"+FA,c]],
+["Sans remise : au second tirage, il reste "+(N-1)+" "+pl+".","« Au moins "+un+" "+a2+" » est le contraire de « deux "+f1+" »."],
+"a) "+M("\\frac{"+r+"}{"+N+"} \\times \\frac{"+(r-1)+"}{"+(N-1)+"} = "+fT(a))+" ; b) on ajoute « deux "+f2+" » : "+M(fT(a)+" + \\frac{"+v+"}{"+N+"} \\times \\frac{"+(v-1)+"}{"+(N-1)+"} = "+fT(b))+" ; c) "+M("1 - "+fT(a)+" = "+fT(c))+".");
+}
+if(cx==="sondage"){
+const N=pk([200,250,400,500]),[e1,e2]=pk([["pratique un sport en club","joue d'un instrument de musique"],["lit au moins un livre par mois","va au cinéma au moins une fois par mois"],["a un abonnement de bus ou de TER","vient au lycée à vélo au moins une fois par semaine"],["est inscrit à l'association sportive","fait partie de la chorale"]]);
+let a,b,c;do{a=R.int(Math.round(N*0.2),Math.round(N*0.55));b=R.int(Math.round(N*0.15),Math.round(N*0.5));c=R.int(Math.round(N*0.05),Math.round(N*0.15));}while(c>=Math.min(a,b)||a+b-c>=N||a===b);
+const u=a+b-c;
+return PR(cx,"Dans un lycée de "+pk(VL)+", on interroge "+N+" élèves. Soit A : « l'élève "+e1+" » et B : « l'élève "+e2+" ». "+a+" élèves sont dans A, "+b+" dans B, et "+c+" dans les deux. On choisit un de ces élèves au hasard.",
+[["a) P(A ∩ B) (en décimal)",c/ N],["b) P(A ∪ B) (en décimal)",u/ N],["c) P(ni A ni B) (en décimal)",1-u/ N]],
+["P(A ∪ B) = P(A) + P(B) − P(A ∩ B) : les élèves des deux groupes ne sont comptés qu'une fois.","« Ni A ni B » est le contraire de « A ou B »."],
+"a) "+M("\\frac{"+c+"}{"+N+"} = "+nf(c/ N))+" ; b) "+M(nf(a/ N)+" + "+nf(b/ N)+" - "+nf(c/ N)+" = "+nf(u/ N))+" ; c) "+M("1 - "+nf(u/ N)+" = "+nf(r9(1-u/ N)))+".");
+}
+const k=pk([3,4,5]),n=pk([2,3]),q=(k-1)/ k,a=Math.pow(1/ k,n),b=Math.pow(q,n),c=1-b,quiz=pk(["un QCM de SVT","un quiz de culture générale","un QCM d'histoire-géographie","un jeu télévisé"]);
+return PR(cx,"Dans "+quiz+", chaque question propose "+k+" réponses dont une seule est juste. Sans réfléchir, "+pk(["Hugo","Léa","Nathan","Manon","Yanis","Chloé"])+" répond au hasard à "+n+" questions (réponses indépendantes).",
+[["a) P("+(n===2?"les deux":"les trois")+" réponses justes)"+FA,a],["b) P(aucune réponse juste)"+FA,b],["c) P(au moins une réponse juste)"+FA,c]],
+["Pour une question : P(juste) = 1/"+k+", P(fausse) = "+(k-1)+"/"+k+".","On multiplie le long d'une branche ; « au moins une » est le contraire de « aucune »."],
+"a) "+M("\\left(\\frac{1}{"+k+"}\\right)^{"+n+"} = "+fT(a))+" ; b) "+M("\\left(\\frac{"+(k-1)+"}{"+k+"}\\right)^{"+n+"} = "+fT(b))+" ; c) "+M("1 - "+fT(b)+" = "+fT(c))+".");
+}];
+Object.assign(S,{pk,nz,g2,r9,grp,nf,nt,eu,EUR,PC,par,FT,den,fT,sg,lin,linE,OPT,IV,show,keepT,mk,QN,QP,QSet,QS,GP,GSS,GSet,TP,TS,TSet,TR,FA,SETQ,P,uid,svg,tx,ln,vecGrid,treeFig,signTable,rayFig,fval,signSet,facT,facS,facZ,zero,complement,twoFac,INEQ1,PROBA2,PR,rdv,nett,et,fx,VL,PROBA2P});
+})(FR2NDE);
 

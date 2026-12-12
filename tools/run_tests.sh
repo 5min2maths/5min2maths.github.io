@@ -7,6 +7,8 @@
 #                                         les changements non publiés + échecs de la nuit (tools/tests_rapides.py),
 #                                         et tools/poids.py ordre --rapide (toutes les classes, premier écran)
 # Une page de test écrit son résultat dans un <pre> ; « ÉCHEC », « FAIL » ou « EXC » = échec.
+# 06.12 soir (/entretien ; faux vert du 05.12 : erreur de syntaxe dans visu.html, page comptée « ok ») : AUCUN résultat écrit
+# = ÉCHEC, sauf page d'aperçu déclarée par <meta name="apercu"> (badges-screen, gallery, icone-parabole, lessons-gal).
 cd "$(dirname "$0")/.." || exit 1
 # 23.11 (machine saturée : plusieurs agents lançaient leurs tests en même temps) : une seule série de tests à la fois
 # sur toute la machine (verrou partagé par tous les worktrees), et 2 navigateurs en parallèle au plus (24.11 : 4 cœurs, charge 9 avec les agents).
@@ -39,8 +41,9 @@ un() {
 import sys,re,html
 s=open(sys.argv[1],errors='replace').read().replace(chr(0),''); m=re.findall(r'<pre[^>]*>(.*?)</pre>',s,re.S)
 t=html.unescape(m[-1]).strip() if m else ''
-bad=re.search(r'ÉCHEC|FAIL|EXC',t) or re.match(r'(en cours|chargement)',t,re.I)  # 24.11 : page restée « en cours » (erreur JS) = échec
-print(('ÉCHEC ' if bad else 'ok ')+(t[:260].replace(chr(10),' | ') or '(page d aperçu, sans résultat écrit)'))" "$t")
+bad=re.search(r'ÉCHEC|FAIL|EXC|\bERR\b',t) or re.match(r'(en cours|chargement)',t,re.I)  # 24.11 : page restée « en cours » (erreur JS) = échec
+ap=re.search(r'<meta name=\"apercu\"',open(sys.argv[2],errors='replace').read(4000))  # 06.12 soir (/entretien) : page sans résultat = ÉCHEC, sauf page d'aperçu déclarée
+print(('ÉCHEC ' if bad or (not t and not ap) else 'ok ')+(t[:260].replace(chr(10),' | ') or ('(page d aperçu, sans résultat écrit)' if ap else 'aucun résultat écrit (erreur de script ? page sans <pre> ?)')))" "$t" "$fp")
     [ -n "$out" ] || out="ÉCHEC résultat illisible (lecture du DOM impossible)"   # 28.11 : jamais un succès par défaut
   else
     if [ -n "$pid" ] && [ ! -d /proc/$pid ]; then out="ÉCHEC navigateur sorti sans résultat"; else out="ÉCHEC délai dépassé (400 s) : page abandonnée"; fi
@@ -73,9 +76,15 @@ SYN=$(timeout -k 5 90 chromium --headless --disable-gpu --no-sandbox --enable-lo
 R=$(echo "$L" | xargs -P ${M2M_PARALLELE:-2} -I{} bash -c 'un "$1"' _ {} 9>&-)
 # 25.11 : une page en échec pendant la série (2 navigateurs, machine chargée : kp_stable mesure des positions au
 # minutage près) est reprise une fois, seule ; elle ne compte comme échec que si elle échoue encore.
+# 02.12 (publication annulée 3 fois par « navigateur sorti sans résultat » sur r27, vert 4 fois sur 4 seul) : panne de l'outil
+# (navigateur sorti, délai dépassé) → pause de 5 s puis jusqu'à 2 reprises ; un échec écrit par la page : 1 reprise, comme avant.
 for f in $(echo "$R" | grep "ÉCHEC" | cut -d: -f1 | grep "^tests/"); do
-  r2=$(un "$f" 9>&-)
-  if ! echo "$r2" | grep -q "ÉCHEC"; then R=$(echo "$R" | grep -vF "$f: "; echo "$r2 (réussie à la reprise)"); fi
+  n=1; echo "$R" | grep -F "$f: " | grep -qE "navigateur sorti sans résultat|délai dépassé" && n=2
+  for k in $(seq 1 $n); do
+    sleep 5; r2=$(un "$f" 9>&-)
+    if ! echo "$r2" | grep -q "ÉCHEC"; then R=$(echo "$R" | grep -vF "$f: "; echo "$r2 (réussie à la reprise)"); break; fi
+    echo "$r2" | grep -qE "navigateur sorti sans résultat|délai dépassé" || break
+  done
 done
 # 26.11 : nom de l'app centralisé (constantes APP_* de src/curriculum.js), contrôle sur les sources.
 R=$(printf '%s\ntools/test_nom.py: %s' "$R" "$(python3 tools/test_nom.py)")

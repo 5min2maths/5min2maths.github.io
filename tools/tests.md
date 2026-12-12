@@ -37,6 +37,11 @@ regroupées par THÈME, sans perdre une seule vérification (bilan : `tools/arch
   (`recalcul*`, `corrige_valeur`, `vraisemblance*`, `test`, `primaire`…) et celles dont les fichiers chargés sont
   uniques (leçons actives `act_9a` … `act_mp34`, pas à pas `college34` … `mp34`, référentiels `ref_co`, `ref_fr`… : `ref_co.js` et `ref_mp.js` se lancent eux-mêmes au chargement).
 
+- **Non-régression suisse** (07.12 nuit, /entretien) : `tests/suisse.html` (ex-sonde `tests/_chhash.html` des agents /contenu,
+  dans la suite, ≈ 12 s) : 38'808 tirages des 11 profils suisses (énoncé, corrigé, contexte, parties, réponse, **pièges et
+  indices**) comparés à `tests/suisse_ref.js`. Un agent qui travaille sur la France ne la régénère JAMAIS ; changement suisse
+  voulu : `python3 tools/suisse_ref.py` (liste des notions changées) dans le même commit.
+
 Thèmes (sections = anciennes pages) : `actives` (17 : leçons actives de base, défis d'arithmétique, aperçus),
 `interface` (9), `seance` (9), `questions` (6), `parcours` (4 : décisions et revues du 27.11), `robustesse` (maj,
 migration, a11y), `saisie` (6), `mathjax` (6 : MathJax réel), `catalogue` (6), `revues_eleves` (4 : revues et

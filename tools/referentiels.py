@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DB = Path.home() / "Dropbox/2026-2027"
 REFS = {
-    "CO": (DB / "Bude/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv", "code", "competence"),
+    "CO": (next(iter(sorted(DB.glob("*/Groupe Maths/Banque commune/Referentiel/referentiel_cycle.csv"))), DB / "referentiel_cycle.csv"), "code", "competence"),
     "MATU": (DB / "Matu/Referentiel/referentiel_matu.csv", "code", "competence"),
     "MP": (DB / "CFPT/Referentiel/referentiel_MP.csv", "code", "competence"),
 }
@@ -53,7 +53,7 @@ MAP = {
     "affine": {"CO": r"10FA4\.0[35]|11FA5\.0[35678]", "MATU": r"1\.FO\.05[abc]|1\.FO\.06[ab]", "MP": r"S3\.FA\.0[1256]"},
     "angtri": {"MATU": r"1\.GE\.01b", "CO": r"9ES3\.0[16]"},
     "polyreg": {"CO": r"10ES2\.01"},
-    "angles": {"CO": r"11ES2\.0[1236]", "MATU": r"1\.GE\.01[ac]", "MP": r"S2\.GE\.08"},
+    "angles": {"CO": r"11ES2\.0[1236]", "MATU": r"1\.GE\.01[ace]", "MP": r"S2\.GE\.08"},  # 10.12 : 1.GE.01e (justifier), formes justif-* de 1re
     "polyop": {"MATU": r"1\.AL\.01[bcd]|1\.AL\.02[ac]", "MP": r"S1\.CA\.0[45]"},
     "factor2": {"MATU": r"1\.AL\.03[bde]", "MP": r"S1\.CA\.0[6-9]"},
     "eq3": {"MATU": r"1\.AL\.06[ab]"},
@@ -171,7 +171,7 @@ SESA = {"M1C01": "1. Nombres", "M1C02": "2. Ensembles", "M1C03": "3. Argumenter"
         "M2C01": "1. Équations cartésiennes", "M2C02": "2. Raisonner en géométrie", "M2C03": "3. Fonctions polynomiales",
         "M2C04": "4. Fonctions rationnelles", "M2C05": "5. Exponentielles", "M2C06": "6. Composition et réciproque", "M2C07": "7. Logarithmes",
         "M2C08": "8. Trigonométrie du triangle quelconque", "M2C09": "9. Fonctions trigonométriques",
-        "M2C10": "Géométrie vectorielle",  # pas de chapitre Sésamath en 2e (Ma3) ; enseignée en 2e chez pinkmaths
+        "M2C10": "10. Géométrie vectorielle",  # pas de chapitre Sésamath en 2e (Ma3) ; enseignée en 2e chez pinkmaths ; 09.12 : numérotée (10e chapitre de 2e, tools/niveau_2c.md)
         # 23.11 : 3e et 4e du Collège (Sésamath Ma3, Ma4 ; tools/programme_3e_4e_college.md)
         "M3C01": "1. Prérequis", "M3C02": "2. Limites et continuité", "M3C03": "3. Dérivation", "M3C04": "4. Dérivation (théorie)",
         "M3C05": "5. Combinatoire et probabilités", "M3C06": "6. Géométrie vectorielle",

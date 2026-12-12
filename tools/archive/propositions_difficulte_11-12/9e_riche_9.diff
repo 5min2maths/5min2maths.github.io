@@ -1,0 +1,80 @@
+diff --git a/src/riche_9.js b/src/riche_9.js
+index 6821117..1e2796f 100644
+--- a/src/riche_9.js
++++ b/src/riche_9.js
+@@ -984,11 +984,11 @@ const RICHU = (() => {
+     return Qv("Elena court deux fois par semaine. Le mercredi, elle fait " + M(a) + " tours de stade ; le samedi, " + M(b) + " tours de stade, puis " + M(D(f)) + " km en forêt. Un tour de stade mesure " + M(t) + " m. Combien de kilomètres court-elle par semaine ?", tot,
+       "Tours : " + M((a + b) + " \\cdot " + t + " = " + D((a + b) * t)) + " m " + M("= " + D(r6((a + b) * t / 1000))) + " km ; avec la forêt : " + M(D(r6((a + b) * t / 1000)) + " + " + D(f) + " = " + D(tot)) + " km.",
+       { ctx: "stade", guide: [GS("Distance des tours de stade (en m) ?", (a + b) * t, M(D((a + b) * t)) + " m."), GS("En km ?", r6((a + b) * t / 1000), M(D(r6((a + b) * t / 1000))) + " km."), GS("Total de la semaine (km) ?", tot, M(D(tot)) + " km.")], traps: [TR(r6((a + b) * t + f), "Convertis les mètres en kilomètres avant d'ajouter."), TR(r6(a * t / 1000), "Compte aussi le samedi.")] }); };
+-  add("decprob", 1, [B("decprob", 1, /sac de farine/, "farine"), B("decprob", 1, /cahier coûte/, "cahier"), B("decprob", 1, /verre contient/, "verre"), bateau, bd]);
+-  add("decprob", 2, [B("decprob", 2, /taxi/, "taxi"), B("decprob", 2, /Tu achètes/, "rendu"), B("decprob", 2, /Tu as/, "cinema"), stade, bd]);
++  add("decprob", 1, [B("decprob", 1, /sac de farine/, "farine"), B("decprob", 1, /cahier coûte/, "cahier"), B("decprob", 1, /verre contient/, "verre")]);
++  add("decprob", 2, [bateau, B("decprob", 2, /taxi/, "taxi"), B("decprob", 2, /Tu achètes/, "rendu"), B("decprob", 2, /Tu as/, "cinema"), stade, bd]);
+   add("decprob", 3, [B("decprob", 3, /corde/, "corde"), B("decprob", 3, /offrent un cadeau/, "cadeau"), B("decprob", 3, /addition/, "addition"), courses, stade, B("decprob", 2, /Tu as/, "cinema")]);
+   T9.decprob = [["Une opération (prix, masse, contenance)", ["farine", "cahier", "verre"]], ["Plusieurs étapes (achats, rendu de monnaie)", ["bateau", "taxi", "rendu", "cinema"]], ["Changer d'unité en cours de route", ["stade"]], ["Partager, retrouver une valeur inconnue", ["corde", "cadeau", "addition", "courses", "bd"]]];
+-  C9.decprob = ["Prix, masses et contenances, bateau chargé", "Rendu de monnaie, taxi, tours de stade, bandes dessinées", "Partages, liste de courses (épreuve)"];
++  C9.decprob = ["Prix, masses et contenances", "Bateau chargé, rendu de monnaie, taxi, tours de stade, bandes dessinées", "Partages, liste de courses (épreuve)"];
+ 
+   // ---------- pow9 : puissances (carrés, cubes, puissances de 10, décimaux, enchaînements) ----------
+   const p10 = () => { const k = pk([1, 2, 3]); if (k === 1) { const a = R.int(2, 9), e = R.int(3, 5), b = R.int(1, 9), f = R.int(1, e - 1), v = a * 10 ** e + b * 10 ** f; return Qv("Calcule : " + M(a + " \\cdot 10^" + e + " + " + b + " \\cdot 10^" + f), v, M("10^" + e + " = " + D(10 ** e)) + " et " + M("10^" + f + " = " + D(10 ** f)) + " : " + M(D(a * 10 ** e) + " + " + D(b * 10 ** f) + " = " + D(v)) + ".", { ctx: "puiss10", guide: [GS(M(a + " \\cdot 10^" + e) + " = ?", a * 10 ** e, M(D(a * 10 ** e)) + "."), GS(M(b + " \\cdot 10^" + f) + " = ?", b * 10 ** f, M(D(b * 10 ** f)) + "."), GS("Somme ?", v, M(D(v)) + ".")], traps: [TR(a * 10 * e + b * 10 * f, "Une puissance de 10 n'est pas un produit par l'exposant."), TR((a + b) * 10 ** e, "Les deux puissances de 10 sont différentes.")] }); }
+@@ -1111,11 +1111,11 @@ const RICHU = (() => {
+   add("angtype", 3, [B("angtype", 3, /sont obtus/, "obtus"), B("angtype", 3, /droits ou plats/, "droits-plats"), B("angtype", 3, /sont aigus/, "aigus"), bissectrice(true), B("angtype", 1, /angle plat est partagé/, "plat"), B("angtype", 2, /Quatre angles/, "tour-4")]);
+   T9.angtype = [["Types d'angles (aigu, droit, obtus, plat, rentrant)", ["aigus", "obtus", "droits-plats"]], ["Angles complémentaires, supplémentaires, autour d'un point", ["plat", "droit", "tour-4", "tour-3", "pizza"]], ["Bissectrice d'un angle, médiatrice", ["bissectrice", "bissectrice-inverse", "mediatrice-perimetre"]]];
+   C9.angtype = ["Partager un angle droit ou plat, bissectrice, types", "Tour complet, angles obtus, bissectrice", "Classer des angles, bissectrices de deux angles adjacents"];
+-  add("quadri", 1, [B("quadri", 2, /un angle est le/, "multiple"), B("quadri", 2, /de plus que son voisin/, "plus-de"), proprietes, paraCote, B("quadri", 3, /Les diagonales d'un rectangle mesurent/, "diag-long")]);
++  add("quadri", 1, [proprietes, paraCote, B("quadri", 3, /Les diagonales d'un rectangle mesurent/, "diag-long")]);
+   add("quadri", 2, [B("quadri", 2, /un angle est le/, "multiple"), B("quadri", 2, /de plus que son voisin/, "plus-de"), old("quadri", 3, ["rect-diag"]), paraCote, proprietes]);
+-  add("quadri", 3, [old("quadri", 3, ["rect-diag"]), old("quadri", 3, ["losange-diag"]), B("quadri", 3, /Les diagonales d'un rectangle mesurent/, "diag-long"), proprietes, B("quadri", 2, /de plus que son voisin/, "plus-de")]);
++  add("quadri", 3, [old("quadri", 3, ["rect-diag"]), old("quadri", 3, ["losange-diag"]), B("quadri", 2, /un angle est le/, "multiple"), B("quadri", 2, /de plus que son voisin/, "plus-de")]);
+   T9.quadri = [["Angles d'un parallélogramme", ["multiple", "plus-de"]], ["Diagonales du rectangle et du losange", ["diag-long", "rect-diag", "losange-diag"]], ["Côtés et propriétés des quadrilatères particuliers", ["proprietes", "para-cote"]]];
+-  C9.quadri = ["Angles voisins, côtés opposés, propriétés", "Angles, diagonales du rectangle, propriétés", "Diagonales du rectangle et du losange (épreuve)"];
++  C9.quadri = ["Côtés opposés, diagonales du rectangle, propriétés", "Angles voisins, diagonales du rectangle, propriétés", "Angles et diagonales du rectangle et du losange, angles voisins (épreuve)"];
+ 
+   // ======================= Chapitre 4. Arithmétique (récitations : diviseurs communs, nombres premiers, PGDC et PPMC) =======================
+   const gcd2 = (a, b) => (b ? gcd2(b, a % b) : a);
+@@ -1378,9 +1378,9 @@ const RICHU = (() => {
+   add("fracper", 3, [perQcm2, B("fracper", 3, /^(?!.*seul le).*sous forme de fraction/, "per-entier"), B("fracper", 2, /\+/, "somme-neuviemes"), B("fracper", 2, /groupe de deux chiffres/, "groupe-deux"), B("fracper", 1, /répète le groupe/, "rang-groupe")]);
+   T9.fracper = [["Écriture décimale d'une fraction (période)", ["rang-frac", "periode-long", "groupe-deux"]], ["Chiffre d'un rang donné", ["rang-groupe"]], ["Nombre périodique → fraction (tiers, neuvièmes)", ["per-entier", "somme-neuviemes", "per-qcm"]]];
+   C9.fracper = ["Période, chiffre d'un rang, tiers et neuvièmes", "Longueur de la période, sommes de neuvièmes", "Périodiques en fractions (épreuve)"];
+-  add("fractout", 1, [B("fractout", 1, /^Calcule les/, "de-nombre"), B("fractout", 1, /trajet/, "trajet"), B("fractout", 1, /minutes/, "minutes"), B("fractout", 2, /gâteau/, "gateau"), B("fractout", 3, /d'un nombre valent/, "nombre")]);
++  add("fractout", 1, [B("fractout", 1, /^Calcule les/, "de-nombre"), B("fractout", 1, /trajet/, "trajet"), B("fractout", 1, /minutes/, "minutes")]);
+   add("fractout", 2, [B("fractout", 2, /réservoir/, "reservoir-reste"), B("fractout", 2, /classe/, "garcons"), old("fractout", 2, ["erreur"]), B("fractout", 2, /gâteau/, "gateau"), B("fractout", 3, /dépensé/, "argent"), B("fractout", 1, /trajet/, "trajet")]);
+-  add("fractout", 3, [B("fractout", 3, /d'un nombre valent/, "nombre"), B("fractout", 3, /dépensé/, "argent"), B("fractout", 3, /rempli aux/, "capacite"), B("fractout", 2, /classe/, "garcons"), B("fractout", 1, /minutes/, "minutes")]);
++  add("fractout", 3, [B("fractout", 3, /d'un nombre valent/, "nombre"), B("fractout", 3, /dépensé/, "argent"), B("fractout", 3, /rempli aux/, "capacite"), B("fractout", 2, /classe/, "garcons")]);
+   T9.fractout = [["Fraction d'une quantité", ["de-nombre", "trajet", "minutes"]], ["Ce qui reste", ["gateau", "reservoir-reste", "garcons", "erreur"]], ["Retrouver le tout", ["nombre", "argent", "capacite"]]];
+   C9.fractout = ["Fraction d'un nombre, d'un trajet, d'une heure", "Ce qui reste (gâteau, réservoir, classe)", "Retrouver le tout (épreuve)"];
+ 
+@@ -1406,12 +1406,12 @@ const RICHU = (() => {
+   C9.prop = ["Prix, consommation, reconnaître la proportionnalité", "Recettes, débits, machines", "Décimaux (imprimante, tissu), situations (épreuve)"];
+   add("proptab", 1, [B("proptab", 1, /pommes/, "coef-prix"), B("proptab", 1, /Par quel nombre multiplie/, "mult-par"), B("proptab", 1, /correspond à \\\(/, "tab-1"), recoTab]);
+   add("proptab", 2, [B("proptab", 2, /Quel est le coefficient/, "coef"), B("proptab", 2, /correspond à \\\(/, "tab-2"), B("proptab", 2, /recette/, "par-personne"), recoTab]);
+-  add("proptab", 3, [B("proptab", 3, /Le tableau est un tableau/, "complete"), B("proptab", 3, /Tableau de proportionnalité :/, "complete-somme"), recoTab, B("proptab", 2, /Quel est le coefficient/, "coef")]);
++  add("proptab", 3, [B("proptab", 3, /Tableau de proportionnalité :/, "complete-somme"), recoTab, B("proptab", 2, /Quel est le coefficient/, "coef")]);
+   T9.proptab = [["Coefficient de proportionnalité", ["coef-prix", "mult-par", "coef"]], ["Compléter un tableau", ["tab-1", "tab-2", "par-personne", "complete", "complete-somme"]], ["Reconnaître et corriger un tableau", ["reco-tab"]]];
+   C9.proptab = ["Coefficient, compléter, corriger un tableau", "Coefficients décimaux, par personne", "Compléter par sommes ou rapports (épreuve)"];
+-  add("change", 1, [B("change", 1, /Pour 1 CHF, on obtient/, "chf-eur"), B("change", 1, /Un repas coûte/, "repas"), B("change", 1, /Le taux de change est/, "taux-1"), B("change", 2, /Tu as/, "tu-as"), B("change", 3, /Un jeu coûte/, "jeu")]);
++  add("change", 1, [B("change", 1, /Pour 1 CHF, on obtient/, "chf-eur"), B("change", 1, /Un repas coûte/, "repas"), B("change", 1, /Le taux de change est/, "taux-1")]);
+   add("change", 2, [B("change", 2, /Le taux de change est/, "taux-2"), B("change", 2, /Tu as/, "tu-as"), B("change", 2, /Au taux/, "billet"), B("change", 1, /Un repas coûte/, "repas"), B("change", 3, /hôtel/, "hotel")]);
+-  add("change", 3, [B("change", 3, /Un jeu coûte/, "jeu"), B("change", 3, /hôtel/, "hotel"), B("change", 3, /baskets/, "baskets"), B("change", 2, /Au taux/, "billet"), B("change", 1, /Le taux de change est/, "taux-1")]);
++  add("change", 3, [B("change", 3, /Un jeu coûte/, "jeu"), B("change", 3, /hôtel/, "hotel"), B("change", 3, /baskets/, "baskets"), B("change", 2, /Au taux/, "billet")]);
+   T9.change = [["Multiplier par le taux", ["chf-eur", "repas", "taux-1"]], ["Diviser par le taux", ["taux-2", "tu-as", "billet"]], ["Comparer des prix dans deux monnaies", ["jeu", "hotel", "baskets"]]];
+   C9.change = ["CHF ↔ EUR, repas à l'étranger", "Convertir dans l'autre sens, billets de train", "Où est-ce moins cher ? (épreuve)"];
+   add("agrand", 1, [B("agrand", 1, /photocopie/, "facteur"), B("agrand", 1, /rectangle de/, "facteur-rect"), B("agrand", 1, /photo de/, "facteur-frac"), B("agrand", 2, /agrandit une photo/, "photo"), angleK]);
+@@ -1485,7 +1485,7 @@ const RICHU = (() => {
+       "On ajoute " + M(d) + " à chaque rang : le nombre vaut " + M(d + "n") + " plus une constante. Au rang 1, " + M(d + " \\cdot 1 + " + c + " = " + t[0]) + ". Expression : " + M(d + "n + " + c) + ".", "suite-expression"); };
+   add("litelab", 1, [old("litelab", 1, ["phrase", "carre", "phrase-somme"]), old("litelab", 2, ["aire"]), old("litelab", 3, ["prix"]), () => pk2([suiteSuivant, suiteManquant, suitePas])()]);
+   add("litelab", 2, [old("litelab", 2, ["entiers"], null, noRed), old("litelab", 2, ["aire"]), old("litelab", 1, ["phrase-somme"]), old("litelab", 3, ["decoupe"]), () => pk2([suiteMult, suiteEcarts, suiteRang])()]);
+-  add("litelab", 3, [old("litelab", 3, ["pave"]), old("litelab", 3, ["prix"]), old("litelab", 3, ["decoupe"]), old("litelab", 1, ["carre"]), old("litelab", 2, ["entiers"], null, noRed), () => pk2([suiteAllum, suiteQuelRang, suiteExpr])()]);
++  add("litelab", 3, [old("litelab", 3, ["pave"]), old("litelab", 3, ["prix"]), old("litelab", 3, ["decoupe"]), () => pk2([suiteAllum, suiteQuelRang, suiteExpr])()]);
+   T9.litelab = [["Traduire une phrase en expression", ["phrase", "carre", "phrase-somme"]], ["Exprimer une grandeur d'une figure", ["aire", "pave", "decoupe"]], ["Exprimer une situation (prix, nombres consécutifs)", ["entiers", "prix"]], ["Suites de nombres : compléter, trouver la règle", ["suite-suivant", "suite-manquant", "suite-pas", "suite-mult", "suite-ecarts", "suite-rang", "suite-allumettes", "suite-quel-rang", "suite-expression"]]];
+   C9.litelab = ["Traduire une phrase, aire d'un rectangle, prix, compléter une suite", "Nombres consécutifs, figures découpées, suites multiplicatives et 10e nombre", "Volume d'un pavé, figures découpées, motifs d'allumettes (épreuve)"];
+ 
+@@ -1495,7 +1495,7 @@ const RICHU = (() => {
+     return { q: "Une translation envoie " + M("A" + P(A)) + " sur " + M("A'" + P(A2)) + ". Quelles sont les coordonnées de l'image de " + M("B" + P(Bp)) + " ? Réponds « x ; y ».", spec: { kind: "pair", values: B2 }, sol: "La translation ajoute " + M(v[0]) + " à l'abscisse et " + M(v[1]) + " à l'ordonnée (de A à A') : " + M("B'" + P(B2)) + ".",
+       guide: [GS("De combien augmente l'abscisse (de A à A') ?", v[0], M(A2[0] + " - (" + A[0] + ") = " + v[0]) + "."), GS("De combien augmente l'ordonnée ?", v[1], M(A2[1] + " - (" + A[1] + ") = " + v[1]) + "."), GS("Abscisse de B' ?", B2[0], M(B2[0]) + "."), GS("Ordonnée de B' ?", B2[1], M(B2[1]) + ".")], ctx: "trans-inverse", co: [9] }; };
+   const noRot = (q) => !/rotation/.test(String(q.q));
+-  add("symetries", 1, [B("symetries", 1, /symétrie d'axe/, "sym-ox"), old("symetries", 1, ["v27-sym-inv", "v27-sym-dist"]), B("symetries", 2, /symétrie de centre/, "sym-o"), B("symetries", 2, /translation/, "translation")]);
++  add("symetries", 1, [B("symetries", 1, /symétrie d'axe/, "sym-ox"), B("symetries", 2, /symétrie de centre/, "sym-o"), B("symetries", 2, /translation/, "translation")]);
+   add("symetries", 2, [B("symetries", 2, /symétrie de centre/, "sym-o"), B("symetries", 2, /translation/, "translation"), old("symetries", 1, ["v27-sym-dist", "v27-sym-inv"]), transInv]);
+   add("symetries", 3, [old("symetries", 3, ["v27-sym-axe-h"]), B("symetries", 3, /symétrie de centre/, "sym-c"), transInv, B("symetries", 2, /translation/, "translation")]);
+   T9.symetries = [["Symétrie axiale", ["sym-ox", "v27-sym-inv", "v27-sym-dist", "v27-sym-axe-h"]], ["Symétrie centrale", ["sym-o", "sym-c"]], ["Translation", ["translation", "trans-inverse"]]];

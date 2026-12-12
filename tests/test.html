@@ -30,7 +30,20 @@ const cases = [
   ["-(x-3)(x+3)", { kind: "expr", expr: "9-x^2", form: "product" }, "correct"], ["2 ; -5", { kind: "set", values: [-5, 2] }, "correct"],
   ["2", { kind: "set", values: [-5, 2] }, "close"], ["(2", { kind: "value", value: 2 }, "invalid"], ["aucune", { kind: "set", values: [] }, "correct"], ["2", { kind: "set", values: [] }, "wrong"], ["aucune", { kind: "set", values: [1] }, "wrong"], ["3 ; -1", { kind: "pair", values: [3, -1] }, "correct"], ["-1 ; 3", { kind: "pair", values: [3, -1] }, "close"], ["(3+√5)/2 ; (3-√5)/2", { kind: "set", values: [(3 - Math.sqrt(5)) / 2, (3 + Math.sqrt(5)) / 2] }, "correct"], ["3x", { kind: "value", value: 3 }, "invalid"],
 ];
+// 01.12 : probabilité donnée en pourcentage (spec.pctOk, Engine.finalize)
+cases.push(["86 %", { kind: "value", value: 0.86, pctOk: true }, "correct"], ["86%", { kind: "value", value: 0.86, pctOk: true }, "correct"], ["33,33 %", { kind: "value", value: 1 / 3, pctOk: true }, "correct"],
+  ["33 %", { kind: "value", value: 1 / 3, pctOk: true }, "close"], ["43 %", { kind: "value", value: 0.86, pctOk: true }, "wrong"], ["43/50", { kind: "value", value: 0.86, pctOk: true }, "correct"], ["86 %", { kind: "value", value: 0.86 }, "invalid"]);
+// 03.12 (revue n° 1) : très petites valeurs comparées relativement ; pas de « très proche » en notation scientifique
+cases.push(["6*10^-12", { kind: "value", value: 6e-14, sci: true }, "wrong"], ["6*10^-14", { kind: "value", value: 6e-14, sci: true }, "correct"], ["5*10^-6", { kind: "value", value: 1e-5, sci: true }, "wrong"], ["1*10^-5", { kind: "value", value: 1e-5, sci: true }, "correct"], ["0,00001", { kind: "value", value: 1e-5 }, "correct"], ["0,00002", { kind: "value", value: 1e-5 }, "wrong"]);
+// 04.12 (robot) : valeur exacte « p ± q√r » acceptée si la racine est simplifiée
+cases.push(["6+2√7", { kind: "value", value: 6 + 2 * Math.sqrt(7), radical: true }, "correct"], ["√2+1", { kind: "value", value: Math.sqrt(2) + 1, radical: true }, "correct"], ["5-2√6", { kind: "value", value: 5 - 2 * Math.sqrt(6), radical: true }, "correct"],
+  ["6+√28", { kind: "value", value: 6 + Math.sqrt(28), radical: true }, "form"], ["2√3-1", { kind: "value", value: 2 * Math.sqrt(3) - 1, radical: true }, "correct"]);
 // Contrôles de forme (audit 13.11)
+// 29.11 (décision de l'enseignant) : mise en évidence « pas au maximum » (2(10x + 4) pour 4(5x + 2)) = forme, pas correct
+cases.push(["2(10x+4)", { kind: "expr", expr: "4*(5*x+2)", form: "product" }, "form"], ["4(5x+2)", { kind: "expr", expr: "4*(5*x+2)", form: "product" }, "correct"],
+  ["2(x²+3x)", { kind: "expr", expr: "2*x*(x+3)", form: "product" }, "form"], ["x(2x+6)", { kind: "expr", expr: "2*x*(x+3)", form: "product" }, "form"], ["2x(x+3)", { kind: "expr", expr: "2*x*(x+3)", form: "product" }, "correct"],
+  ["-4(-5x-2)", { kind: "expr", expr: "4*(5*x+2)", form: "product" }, "correct"], ["(x+2)(2x+4)", { kind: "expr", expr: "2*(x+2)^2", form: "product" }, "form"], ["2(x+2)²", { kind: "expr", expr: "2*(x+2)^2", form: "product" }, "correct"],
+  ["(2x+4)(x-1)", { kind: "expr", expr: "(2*x+4)*(x-1)", form: "product" }, "correct"], ["3(x-2)(x+2)", { kind: "expr", expr: "3*(x-2)*(x+2)", form: "product" }, "correct"], ["(x²+x+2)(x-1)", { kind: "expr", expr: "(x^2+x+2)*(x-1)", form: "product" }, "correct"]);
 cases.push(["4,9*10^-3", { kind: "value", value: 0.0049, sci: true }, "correct"], ["0,0049", { kind: "value", value: 0.0049, sci: true }, "form"], ["49*10^-4", { kind: "value", value: 0.0049, sci: true }, "form"],
   ["6√3", { kind: "value", value: 6 * Math.sqrt(3), radical: true }, "correct"], ["√108", { kind: "value", value: 6 * Math.sqrt(3), radical: true }, "form"], ["2√27", { kind: "value", value: 6 * Math.sqrt(3), radical: true }, "form"], ["10,39", { kind: "value", value: 6 * Math.sqrt(3) }, "close"]);
 // Saisies du clavier « intervalles » (13.11)
@@ -194,7 +207,7 @@ for (const n of NOTIONS) {
   if (!L || L.length !== 3 || L.some((x) => !x)) fail("compétences manquantes : " + n.id);
   if (ORDRE.CO[n.id] === undefined && ORDRE.MATU[n.id] === undefined && ORDRE.MP[n.id] === undefined && (ORDRE.FR || {})[n.id] === undefined && (ORDRE.FR_COL || {})[n.id] === undefined) fail("notion hors de l'ordre du référentiel : " + n.id);
 }
-if (compNote({ r: [1, 1] }) !== null || compNote({ r: [1, 1, 1] }) !== 5 /* revue p5, n° 3 : 6 = niveau ≥ 2 ou 5 réponses */ || compNote({ r: [1, 1, 1], hi: true }) !== 6 || compNote({ r: [0, 0, 0] }) !== 1 || compNote({ r: [1, 0.5, 1, 0, 1] }) !== 4.5) fail("note de compétence");
+if (compNote({ r: [1, 1] }) !== null || compNote({ r: [1, 1, 1] }) !== 5 /* revue p5, n° 3 : 6 = niveau ≥ 2 ou 5 réponses */ || compNote({ r: [1, 1, 1], hi: true }) !== 5 /* 29.11 : 6 = preuves (compSix) */ || compNote({ r: [1, 1, 1], n: 3, e: [["2026-11-20", 1, 1, "a"], ["2026-11-21", 2, 1, "b"], ["2026-11-21", 2, 1, "a"]] }) !== 6 || compNote({ r: [0, 0, 0] }) !== 1 || compNote({ r: [1, 0.5, 1, 0, 1] }) !== 4.5) fail("note de compétence");
 // Ouverture des notions de l'année dans l'ordre du référentiel, sans questionnaire ; « pas encore vu en classe »
 { const t = Engine.newState({ system: "CH", grade: 9, track: "college", minutes: 5 }); Engine.initNotions(t, Object.fromEntries(Engine.catalog(t.profile).map((c) => [c.id, c.defaultStatus])));
   Engine.unlock(t, new Date("2026-09-10"));
@@ -235,15 +248,17 @@ log.push("Mathélo : " + st.elo.r + " — " + eloLabel(prof, st.elo.r));
   Engine.finishDay(b, 1, 1); Badges.check(b); if (!b.badges.premier) fail("badge premier pas");
   const ids = Engine.eligible(b), id0 = ids[0];
   for (let k = 0; k < 3; k++) Engine.record(b, id0, 1, 1, false);
-  for (let k = 0; k < 8; k++) Engine.record(b, id0, 1, 1, true);
-  Badges.check(b); for (const x of ["comp5", "expert", "pente"]) if (!b.badges[x]) fail("badge " + x + " : " + JSON.stringify(Badges.bc(b)));
+  /* 29.11 (règle de maîtrise et de la note 6) : réussites sur 2 jours et 2 formes ; hier() reporte la 1re moitié des journaux à la veille */
+  const hier = () => { const y = addDays(day(), -1), sh = (A) => (A || []).forEach((e, i) => { if (i < A.length / 2) e[0] = y; }); sh(b.notions[id0].att); Object.values(b.comps || {}).forEach((r) => sh(r.e)); };
+  for (let k = 0; k < 8; k++) Engine.record(b, id0, 1, 1, true, undefined, { q: "forme " + k, ctx: "f" + (k % 2) });
+  hier(); Badges.check(b); for (const x of ["comp5", "pente"]) if (!b.badges[x]) fail("badge " + x + " : " + JSON.stringify(Badges.bc(b)));
   for (let k = 0; k < 10; k++) Engine.record(b, id0, 2, 2, true);
-  for (let k = 0; k < 8; k++) Engine.record(b, id0, 2, 1, true);
+  for (let k = 0; k < 8; k++) Engine.record(b, id0, 2, 1, true, undefined, { q: "forme " + k, ctx: "g" + (k % 2) });
   for (let k = 0; k < 5; k++) Engine.record(b, id0, 3, 1, true);
   Badges.onLessonDown(b, id0); Engine.record(b, id0, 2, 1, true); Engine.record(b, id0, 2, 1, true);
   Badges.check(b); if (b.badges.compris) fail("ça y est trop tôt");
-  Engine.record(b, id0, 2, 1, true); Badges.check(b);
-  for (const x of ["retry", "d3", "compris", "notion"]) if (!b.badges[x]) fail("badge " + x);
+  Engine.record(b, id0, 2, 1, true); hier(); Badges.check(b);
+  for (const x of ["retry", "d3", "compris", "notion", "expert" /* 29.11 : la note 6 demande une réussite de niveau 2 ou plus */]) if (!b.badges[x]) fail("badge " + x);
   // Régularité : 5 jours la même semaine, retour après 10 jours
   const c = Engine.newState({ system: "CH", grade: 9, minutes: 5 }); Engine.autoInit(c);
   for (const d of ["2026-11-02", "2026-11-03", "2026-11-05", "2026-11-06", "2026-11-08"]) Badges.onDay(c, d);

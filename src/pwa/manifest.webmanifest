@@ -1,7 +1,7 @@
 {
   "name": "Pépite²",
   "short_name": "Pépite²",
-  "description": "Deviens une pépite en maths : chaque jour, quelques minutes de maths, à ton niveau.",
+  "description": "Deviens (carrément) une pépite en maths ! Chaque jour, quelques minutes de maths, à ton niveau.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

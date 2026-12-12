@@ -21,7 +21,7 @@
   const Qv = (q, value, sol, o = {}) => {
     const spec = Object.assign({ kind: "value", value }, o.round ? { round: o.round } : {}, o.radical ? { radical: true } : {});
     const x = { q, spec, sol, guide: o.guide, traps: keep(value, o.traps, o.round), ctx: o.ctx };
-    if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon;
+    if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; if (o.hint) x.hint = o.hint; /* 05.12 (lecteur critique ch. 2, n° 7) : indice propre à la forme */
     return x;
   };
   const GSR = (ask, value, sol) => ({ ask, spec: { kind: "value", value, radical: true }, sol });
@@ -35,6 +35,8 @@
   const RT = (a, b, la, lb, lc, names) => GF.rightTri(a, b, { la, lb, lc, ...(names ? { names } : {}) });
 
   // ===================== pyth : théorème de Pythagore =====================
+  /* 05.12 (lecteur critique ch. 2, n° 7) : dans un repère, ni triangle ni angle droit visibles : l'indice dit comment les faire apparaître. */
+  const HREP = "Trace le triangle rectangle : ses cathètes sont l'écart des abscisses et l'écart des ordonnées, et le segment cherché est l'hypoténuse.";
   const radHyp = () => { let a, b, n; do { a = R.int(1, 9); b = R.int(2, 9); n = a * a + b * b; } while (a >= b || Number.isInteger(Math.sqrt(n)) || simp(n)[0] === 1 && R.rand() < 0.5); return [a, b, n]; };
   const radCat = () => { let c, a, n; do { c = R.int(4, 12); a = R.int(1, c - 1); n = c * c - a * a; } while (Number.isInteger(Math.sqrt(n)) || simp(n)[0] === 1 && R.rand() < 0.5); return [c, a, n]; };
   const PYTH = {
@@ -73,7 +75,7 @@
       () => { let x1, y1, x2, y2, n; do { x1 = R.int(-5, 5); y1 = R.int(-5, 5); x2 = R.int(-5, 6); y2 = R.int(-5, 6); n = (x2 - x1) ** 2 + (y2 - y1) ** 2; } while (x1 === x2 || y1 === y2 || Number.isInteger(Math.sqrt(n)) && R.rand() < 0.6);
         const [k, m] = simp(n), dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1);
         return Qv("Dans un repère orthonormé (unité : 1 cm), " + M("A(" + x1 + " \\,;\\, " + y1 + ")") + " et " + M("B(" + x2 + " \\,;\\, " + y2 + ")") + ". Calcule la distance " + M("AB") + EXA + ".", k * Math.sqrt(m), "Écart horizontal " + M(dx) + ", écart vertical " + M(dy) + " : " + M("AB^2 = " + dx + "^2 + " + dy + "^2 = " + n) + ", donc " + M("AB = " + rT(k, m)) + " cm.",
-          { radical: true, canon: rC(k, m), ctx: "repere", guide: [GS("Écart horizontal entre " + M("A") + " et " + M("B") + " (différence des abscisses, positive) ?", dx, M("|" + x2 + " - " + (x1 < 0 ? "(" + x1 + ")" : x1) + "| = " + dx) + "."), GS("Écart vertical ?", dy, M(dy) + "."), GS(M("AB^2 = " + dx + "^2 + " + dy + "^2") + " = ?", n, M(n) + "."), GSR(M("AB") + " = ?", k * Math.sqrt(m), M(rT(k, m)) + ".")],
+          { radical: true, canon: rC(k, m), ctx: "repere", hint: HREP, guide: [GS("Écart horizontal entre " + M("A") + " et " + M("B") + " (différence des abscisses, positive) ?", dx, M("|" + x2 + " - " + (x1 < 0 ? "(" + x1 + ")" : x1) + "| = " + dx) + "."), GS("Écart vertical ?", dy, M(dy) + "."), GS(M("AB^2 = " + dx + "^2 + " + dy + "^2") + " = ?", n, M(n) + "."), GSR(M("AB") + " = ?", k * Math.sqrt(m), M(rT(k, m)) + ".")],
             traps: [TR(dx + dy, "On additionne les carrés des écarts, puis on prend la racine."), TR(Math.sqrt((x2 + x1) ** 2 + (y2 + y1) ** 2), "Les écarts sont des différences de coordonnées, pas des sommes.")] }); },
     ],
     3: [
@@ -147,7 +149,7 @@
       () => { let a, b, c, n; do { a = R.int(1, 6); b = R.int(2, 7); c = R.int(2, 8); n = a * a + b * b + c * c; } while (Number.isInteger(Math.sqrt(n)) || simp(n)[0] === 1 && R.rand() < 0.4);
         const [k, m] = simp(n);
         return Qv("Un pavé droit " + M("ABCDEFGH") + " a pour dimensions " + M(a) + " cm, " + M(b) + " cm et " + M(c) + " cm. Calcule la longueur de la diagonale " + M("[AG]") + EXA + ".", k * Math.sqrt(m), M("AG^2 = " + a + "^2 + " + b + "^2 + " + c + "^2 = " + n) + ", donc " + M("AG = " + rT(k, m)) + " cm.",
-          { radical: true, canon: rC(k, m), ctx: "pave-exact", fig: FIG.box(a + " cm", b + " cm", c + " cm"), guide: [GS("Diagonale de la base au carré : " + M(a + "^2 + " + b + "^2") + " = ?", a * a + b * b, M(a * a + b * b) + "."), GS(M("AG^2") + " = ?", n, M(n) + "."), GSR(M("AG") + " = ? (simplifiée)", k * Math.sqrt(m), M(rT(k, m)) + " cm.")],
+          { radical: true, canon: rC(k, m), ctx: "pave-exact", fig: FIG.box(a + " cm", b + " cm", c + " cm", { A: "A", G: "G" }) /* 05.12 (lecteur critique ch. 2, n° 9) : sommets A et G et diagonale [AG] sur la figure */, guide: [GS("Diagonale de la base au carré : " + M(a + "^2 + " + b + "^2") + " = ?", a * a + b * b, M(a * a + b * b) + "."), GS("Avec la hauteur : " + M("AG^2 = " + (a * a + b * b) + " + " + c + "^2") + " = ?", n, M(n) + "."), GSR(M("AG") + " = ? (simplifiée)", k * Math.sqrt(m), M(rT(k, m)) + " cm.")],
             traps: [TR(a + b + c, "On additionne les carrés des trois dimensions."), TR(Math.sqrt(a * a + b * b), "C'est la diagonale de la base seulement.")] }); },
       () => { const c = 35.4, h = 21.6, a = Math.sqrt(h * h + (c / 2) ** 2);
         return Qv("La pyramide du Louvre, à Paris, est une pyramide régulière à base carrée de côté " + cm(c, "m") + " et de hauteur " + cm(h, "m") + ". Calcule son apothème (hauteur d'une face triangulaire, en m, arrondie au centième).", a,
@@ -165,10 +167,13 @@
         return Qv("Un triangle a pour côtés " + M(s[0]) + " cm, " + M(s[1]) + " cm et " + M(s[2]) + " cm. Pour savoir s'il est rectangle, calcule la somme des carrés des deux plus petits côtés.", a * a + b * b, "Plus petits côtés " + M(a) + " et " + M(b) + " : " + M(a * a + " + " + b * b + " = " + (a * a + b * b)) + ". C'est égal à " + M(c + "^2") + " : le triangle est rectangle (réciproque de Pythagore).",
           { ctx: "somme", guide: [GS(M(a + "^2") + " = ?", a * a, M(a * a) + "."), GS(M(b + "^2") + " = ?", b * b, M(b * b) + "."), GS("Somme ?", a * a + b * b, M(a * a + b * b) + ", égale à " + M(c + "^2") + ".")],
             traps: [TR(a * a + c * c, "Le plus grand côté est " + M(c) + " : on additionne les carrés des deux autres."), TR(a + b, "On additionne les carrés.")] }); },
-      () => { const ts = [0, 1, 2, 3].map(() => { const t = trip(); return R.rand() < 0.5 ? t : [t[0], t[1], t[2] + pk([-1, 1])]; }), ok = ts.filter((t) => t[0] ** 2 + t[1] ** 2 === t[2] ** 2).length;
-        return Qv("Combien de ces triangles sont rectangles ? Côtés (en cm) : " + ts.map((t) => M("(" + t.join(" \\,;\\, ") + ")")).join(", "), ok, ts.map((t) => M(t[0] ** 2 + " + " + t[1] ** 2 + (t[0] ** 2 + t[1] ** 2 === t[2] ** 2 ? " = " : " \\neq ") + t[2] ** 2)).join(" ; ") + " : " + ok + " rectangle" + (ok > 1 ? "s" : "") + ".",
+      /* 01.12 (commentaire de testeur pythrec-1 : « attention avec les triplets comme 3 4 4 ») : le triangle non rectangle garde
+         trois longueurs toutes différentes (3-4-5 → 3-4-6, jamais 3-4-4 ; 5-12-13 → 5-12-14). */
+      /* 05.12 (lecteur critique ch. 2, n° 3) : réponse = un comptage (q.compte) : pas de message automatique « signe » ou « nombre de départ ». */
+      () => { const ts = [0, 1, 2, 3].map(() => { const t = trip(); if (R.rand() < 0.5) return t; const c = [t[2] - 1, t[2] + 1].filter((x) => x !== t[0] && x !== t[1] && x < t[0] + t[1]); return [t[0], t[1], pk(c)]; }), ok = ts.filter((t) => t[0] ** 2 + t[1] ** 2 === t[2] ** 2).length;
+        return Object.assign(Qv("Combien de ces triangles sont rectangles ? Côtés (en cm) : " + ts.map((t) => M("(" + t.join(" \\,;\\, ") + ")")).join(", "), ok, ts.map((t) => M(t[0] ** 2 + " + " + t[1] ** 2 + (t[0] ** 2 + t[1] ** 2 === t[2] ** 2 ? " = " : " \\neq ") + t[2] ** 2)).join(" ; ") + " : " + ok + " rectangle" + (ok > 1 ? "s" : "") + ".",
           { ctx: "compter", guide: [...ts.slice(0, 2).map((t, i) => GS("Triangle " + (i + 1) + " : " + M(t[0] + "^2 + " + t[1] + "^2") + " = ? (à comparer avec " + M(t[2] + "^2 = " + t[2] ** 2) + ")", t[0] ** 2 + t[1] ** 2, M(t[0] ** 2 + t[1] ** 2) + (t[0] ** 2 + t[1] ** 2 === t[2] ** 2 ? " : rectangle." : " : pas rectangle."))), GS("Fais de même pour les deux autres. Nombre de triangles rectangles ?", ok, ok + ".")],
-            traps: [TR(4, "Un triangle n'est rectangle que si l'égalité est exacte."), TR(ok + 1, "Vérifie chaque égalité exactement : un écart d'une unité suffit à rendre le triangle non rectangle.")] }); },
+            traps: [TR(4, "Un triangle n'est rectangle que si l'égalité est exacte."), TR(ok + 1, "Vérifie chaque égalité exactement : un écart d'une unité suffit à rendre le triangle non rectangle.")] }), { compte: true }); },
       /* 25.11 (revue : « 3, 4 et 4 cm » avec le calcul 4² − (3² + 4²) déjà écrit : trop guidé, sans plus grand côté net) :
          le plus grand côté dépasse nettement les deux autres, les côtés sont dans le désordre, et le calcul n'est pas
          écrit : l'élève repère le plus grand côté et compare son carré à la somme des deux autres. */
@@ -185,7 +190,7 @@
       () => { const [p, q, r] = trip(15), x0 = R.int(-4, 2), y0 = R.int(-4, 2);
         const A = [x0, y0], B = [x0 + p, y0], C = [x0 + p, y0 + q], ab2 = p * p, bc2 = q * q, ac2 = p * p + q * q;
         return Qv("Dans un repère, " + M("A(" + A[0] + " \\,;\\, " + A[1] + ")") + ", " + M("B(" + B[0] + " \\,;\\, " + B[1] + ")") + " et " + M("C(" + C[0] + " \\,;\\, " + C[1] + ")") + ". Calcule " + M("AC^2") + ".", ac2, "Écarts " + M(p) + " et " + M(q) + " : " + M("AC^2 = " + p + "^2 + " + q + "^2 = " + ac2) + ". Et " + M("AB^2 + BC^2 = " + ab2 + " + " + bc2 + " = " + ac2) + " : le triangle est rectangle en " + M("B") + ".",
-          { ctx: "repere", guide: [GS("Écart horizontal entre " + M("A") + " et " + M("C") + " ?", p, M(p) + "."), GS("Écart vertical ?", q, M(q) + "."), GS(M("AC^2") + " = ?", ac2, M(ac2) + ".")],
+          { ctx: "repere", hint: HREP, guide: [GS("Écart horizontal entre " + M("A") + " et " + M("C") + " ?", p, M(p) + "."), GS("Écart vertical ?", q, M(q) + "."), GS(M("AC^2") + " = ?", ac2, M(ac2) + ".")],
             traps: [TR(p + q, "On additionne les carrés des écarts."), TR(Math.sqrt(ac2), "On demande " + M("AC^2") + ", pas " + M("AC") + ".")] }); },
       () => { const [a, b, c] = trip(30), k = pk([1, 2, 3]);
         return Qv("On veut qu'un triangle de côtés " + M(a * k) + " cm, " + M(b * k) + " cm et " + M("x") + " cm soit rectangle, " + M("x") + " étant le plus grand côté. Quelle doit être la valeur de " + M("x") + " (en cm) ?", c * k, M("x^2 = " + a * k + "^2 + " + b * k + "^2 = " + (c * k) ** 2) + ", donc " + M("x = " + c * k) + " cm.",
@@ -200,9 +205,22 @@
         return Qv("Un triangle a pour côtés " + M("\\sqrt{" + n1 + "}") + " cm, " + M("\\sqrt{" + n2 + "}") + " cm et " + M(Math.sqrt(n3) % 1 ? "\\sqrt{" + n3 + "}" : Math.sqrt(n3)) + " cm. Calcule la somme des carrés des deux plus petits côtés.", n1 + n2, M("(\\sqrt{" + n1 + "})^2 + (\\sqrt{" + n2 + "})^2 = " + n1 + " + " + n2 + " = " + (n1 + n2)) + ", égal au carré du plus grand côté : rectangle.",
           { ctx: "racines", guide: [GS(M("(\\sqrt{" + n1 + "})^2") + " = ?", n1, "Le carré d'une racine redonne le nombre : " + M(n1) + "."), GS("Somme des deux carrés ?", n1 + n2, M(n1 + n2) + ".")],
             traps: [TR(Math.sqrt(n1) + Math.sqrt(n2), "On additionne les carrés : " + M("(\\sqrt{" + n1 + "})^2 = " + n1) + "."), TR(2 * n1 + 2 * n2, "Le carré de " + M("\\sqrt{" + n1 + "}") + " est " + M(n1) + ", pas " + M(2 * n1) + ".")] }); },
-      () => { const L = pk([120, 150, 200, 90]), l = pk([50, 80, 60, 40]), d = Math.sqrt(L * L + l * l), dm = rd(d, 1) + pk([2, 3, -2, -3]);
-        return Qv("Un cadre rectangulaire doit mesurer " + M(L) + " cm sur " + M(l) + " cm. Le menuisier mesure une diagonale de " + M(dm) + " cm. Quelle devrait être la diagonale d'un cadre bien d'équerre (en cm, au dixième) ?", d, M("\\sqrt{" + L + "^2 + " + l + "^2} \\approx " + N(rd(d, 0.1))) + " cm : avec " + M(dm) + " cm, les angles ne sont pas droits.",
-          { round: 0.1, ctx: "cadre", fig: GF.rect(L, l, { lw: L + " cm", lh: l + " cm", diag: "?" }), guide: [GS(M(L + "^2 + " + l + "^2") + " = ?", L * L + l * l, M(L * L + l * l) + "."), GS("Diagonale au dixième ?", d, M(N(rd(d, 0.1))) + " cm.", 0.1)], traps: [TR(dm, "C'est la mesure du menuisier ; on demande la diagonale théorique."), TR(L + l, "On additionne les carrés.")] }); },
+      /* 05.12 (lecteur critique ch. 2, n° 8 : « Quelle devrait être la diagonale d'un cadre bien d'équerre ? » était un calcul
+         direct, plus facile que le niveau 2) : vraie question de RÉCIPROQUE. Le menuisier mesure la diagonale ; l'élève compare
+         son carré à L² + l² et conclut (d'équerre, trop longue, trop courte). Pièges : diagonale entière qui « tombe juste »
+         (90 × 80 → 120 cm, mais 14'400 ≠ 14'500), écart d'un ou deux cm sur un triplet (« presque » ne suffit pas). */
+      () => { const [L, l, c] = pk([[60, 80, 100], [90, 120, 150], [120, 160, 200], [80, 150, 170], [50, 120, 130], [45, 60, 75], [105, 140, 175], [72, 96, 120]]), x = R.rand();
+        let A = L, B = l, dm = c;
+        if (x < 0.35) dm = c; else if (x < 0.7) dm = c + pk([-2, -1, 1, 2]); else { [A, B] = pk([[90, 80], [130, 50], [150, 60], [200, 80], [70, 40], [110, 60]]); dm = Math.round(Math.sqrt(A * A + B * B)); }
+        const S = A * A + B * B, D = dm * dm, k = D === S ? 1 : D > S ? 2 : 3;
+        const opts = ["oui, le cadre est d'équerre (angles droits)", "non : la diagonale est trop longue", "non : la diagonale est trop courte"];
+        const msg = ["Compare exactement les deux carrés : « presque égal » ne suffit pas, il faut l'égalité.", "Compare dans le bon sens : le carré de la diagonale mesurée est-il plus grand ou plus petit que la somme des deux autres ?", "Calcule le carré de la diagonale mesurée et la somme des carrés des deux côtés : sont-ils égaux ?"];
+        const q = Qv("Un cadre rectangulaire doit mesurer " + M(A) + " cm sur " + M(B) + " cm. Pour vérifier les angles, le menuisier mesure une diagonale : " + M(dm) + " cm. Le cadre est-il d'équerre ?" + opts.map((o, i) => "<br>(" + (i + 1) + ") " + o).join("") + "<br>Écris son numéro.", k,
+          "Réponse (" + k + ") : " + M(A + "^2 + " + B + "^2 = " + N(S)) + " et " + M(dm + "^2 = " + N(D)) + (k === 1 ? " : égalité, les angles sont droits (réciproque de Pythagore)." : " : pas d'égalité, les angles ne sont pas droits (la diagonale est trop " + (k === 2 ? "longue" : "courte") + ")."),
+          { ctx: "cadre", /* pas de figure : un rectangle dessiné affirmerait les angles droits */ hint: "Si le cadre est d'équerre, sa diagonale est l'hypoténuse : diagonale² = " + A + "² + " + B + "². Compare avec le carré de la mesure.",
+            guide: [GS(M(A + "^2 + " + B + "^2") + " = ?", S, M(N(S)) + "."), GS("Carré de la diagonale mesurée : " + M(dm + "^2") + " = ?", D, M(N(D)) + (D === S ? " : égal." : D > S ? " : plus grand." : " : plus petit.")), GS("Numéro de la bonne réponse ?", k, "(" + k + ") : " + opts[k - 1] + ".")],
+            traps: [1, 2, 3].filter((i) => i !== k).map((i) => TR(i, "(" + i + ") : " + (i === 1 ? msg[0] : k === 1 ? msg[2] : msg[1]))) });
+        return Object.assign(q, { choix: 3, shownOk: true }); },
     ],
   };
 
@@ -244,10 +262,10 @@
       () => { const [a, b, c] = trip(17), L = R.int(4, 15), Ab = a * b / 2, At = 2 * Ab + (a + b + c) * L;
         return Qv("Un prisme droit a pour base un triangle rectangle de cathètes " + M(a) + " cm et " + M(b) + " cm. Sa longueur est " + M(L) + " cm. Calcule son aire totale (en cm²).", At, "Hypoténuse : " + M(c) + " cm (Pythagore). Deux bases : " + M("2 \\cdot " + Ab + " = " + 2 * Ab) + " ; trois rectangles : " + M("(" + a + " + " + b + " + " + c + ") \\cdot " + L + " = " + (a + b + c) * L) + " ; total " + M(At) + " cm².",
           { ctx: "aireprisme", fig: FIG.prism(a + " cm", b + " cm", L + " cm", { right: true }), guide: [GS("Hypoténuse du triangle (Pythagore) ?", c, M(c) + " cm."), GS("Aire des deux triangles ?", 2 * Ab, M(2 * Ab) + " cm²."), GS("Aire des trois rectangles (périmètre × longueur) ?", (a + b + c) * L, M((a + b + c) * L) + " cm²."), GS("Aire totale ?", At, M(At) + " cm².")],
-            traps: [TR(Ab * L, "C'est le volume ; on demande l'aire totale."), TR(Ab + (a + b + c) * L, "Il y a deux bases triangulaires."), TR(2 * Ab + (a + b) * L, "N'oublie pas la face rectangulaire sur l'hypoténuse.")] }); },
+            traps: [TR(Ab * L, Ab === a + b + c ? M(Ab * L) + " : il manque les deux bases triangulaires (ou c'est le volume, égal ici à l'aire des trois rectangles)." : "C'est le volume ; on demande l'aire totale."), TR((a + b + c) * L, "Il manque les deux bases triangulaires."), TR(Ab + (a + b + c) * L, "Il y a deux bases triangulaires."), TR(2 * Ab + (a + b) * L, "N'oublie pas la face rectangulaire sur l'hypoténuse.")] }); },
       () => { const R0 = R.int(3, 8), r = R.int(1, R0 - 1), h = R.int(5, 20), k = (R0 * R0 - r * r) * h;
         return Qv("Un tuyau a la forme d'un cylindre creux : rayon extérieur " + M(R0) + " cm, rayon intérieur " + M(r) + " cm, longueur " + M(h) + " cm. Calcule le volume de matière" + PIX + ".", k * Math.PI, M("\\pi \\cdot " + R0 + "^2 \\cdot " + h + " - \\pi \\cdot " + r + "^2 \\cdot " + h + " = " + piT(R0 * R0 * h) + " - " + piT(r * r * h) + " = " + piT(k)) + " cm³.",
-          { canon: k + "π", ctx: "tuyau", guide: [GS("Volume du grand cylindre (nombre devant " + M("\\pi") + ") ?", R0 * R0 * h, M(piT(R0 * R0 * h)) + "."), GS("Volume du trou ?", r * r * h, M(piT(r * r * h)) + "."), GS("Volume de matière (avec " + M("\\pi") + ") ?", k * Math.PI, M(piT(k)) + " cm³.")],
+          { canon: k + "π", ctx: "tuyau", fig: FIG.pipeSection(R0 + " cm", r + " cm", R0, r) /* 30.11 : coupe du tuyau */, guide: [GS("Volume du grand cylindre (nombre devant " + M("\\pi") + ") ?", R0 * R0 * h, M(piT(R0 * R0 * h)) + "."), GS("Volume du trou ?", r * r * h, M(piT(r * r * h)) + "."), GS("Volume de matière (avec " + M("\\pi") + ") ?", k * Math.PI, M(piT(k)) + " cm³.")],
             traps: [TR((R0 - r) ** 2 * h * Math.PI, "On ne soustrait pas les rayons : on soustrait les volumes (" + M("R^2 - r^2") + ")."), TR(R0 * R0 * h * Math.PI, "Il faut retirer le volume du trou.")] }); },
     ],
   };
@@ -375,7 +393,7 @@
             traps: [TR((4 * r ** 3 / 3 + r * r * L) * Math.PI, "La partie cylindrique est plus courte : on retire les deux demi-boules (2 rayons)."), TR((r * r * L) * Math.PI, "Ajoute les deux demi-boules.")] }); },
       () => { const a = pk([6, 8, 10, 12]), r = pk([1, 2, 3].filter((x) => 2 * x < a)), V = a ** 3 - Math.PI * r * r * a;
         return Qv("On perce un trou cylindrique de rayon " + M(r) + " cm de part en part dans un cube d'arête " + M(a) + " cm (perpendiculairement à une face). Calcule le volume restant (en cm³, arrondi à l'unité).", V, M(a + "^3 - \\pi \\cdot " + r + "^2 \\cdot " + a + " \\approx " + a ** 3 + " - " + N(rd(Math.PI * r * r * a, 0.01)) + " \\approx " + N(rd(V, 1))) + " cm³.",
-          { round: 1, ctx: "cubetrou", fig: FIG.cubeHole(a + " cm", "r = " + r, r / a), guide: [GS("Volume du cube ?", a ** 3, M(a ** 3) + " cm³."), GS("Volume du trou (au centième) ?", Math.PI * r * r * a, M("\\pi \\cdot " + r * r + " \\cdot " + a + " \\approx " + N(rd(Math.PI * r * r * a, 0.01))) + " cm³.", 0.01), GS("Volume restant (à l'unité) ?", V, M(N(rd(V, 1))) + " cm³.", 1)],
+          { round: 1, ctx: "cubetrou", fig: FIG.cubeHole(a + " cm", "r = " + r + " cm", r / a) /* 10.12 (planche figures) : unité comme les autres cotes */, guide: [GS("Volume du cube ?", a ** 3, M(a ** 3) + " cm³."), GS("Volume du trou (au centième) ?", Math.PI * r * r * a, M("\\pi \\cdot " + r * r + " \\cdot " + a + " \\approx " + N(rd(Math.PI * r * r * a, 0.01))) + " cm³.", 0.01), GS("Volume restant (à l'unité) ?", V, M(N(rd(V, 1))) + " cm³.", 1)],
             traps: [TR(a ** 3 - Math.PI * 4 * r * r * a, "Le rayon est " + M(r) + " : l'aire du disque est " + M("\\pi \\cdot " + r * r) + "."), TR(a ** 3, "Il faut retirer le volume du trou.")] }); },
     ],
     3: [
@@ -399,10 +417,10 @@
     1: [
       () => { const a = R.int(3, 12), b = R.int(2, 8), h = R.int(2, 12); if (h === a || h === b || a === b) return null;
         return Qv("Un pavé droit a un volume de " + M(a * b * h) + " cm³ et une base de " + M(a) + " cm sur " + M(b) + " cm. Quelle est sa hauteur (en cm) ?", h, M(a * b + " \\cdot h = " + a * b * h) + ", donc " + M("h = " + a * b * h + " : " + a * b + " = " + h) + " cm.",
-          { ctx: "pave", fig: FIG.box(a + " cm", b + " cm", "h = ?"), guide: [GS("Aire de la base ?", a * b, M(a * b) + " cm²."), GS(M("h") + " = volume divisé par l'aire de la base : ?", h, M(h) + " cm.")], traps: [TR(a * b * h / a, "Divise par l'aire de la base entière, " + M(a + " \\cdot " + b) + ".")] }); },
+          { ctx: "pave", fig: FIG.box(a + " cm", b + " cm", "h = ?"), guide: [GS("Aire de la base ?", a * b, M(a * b) + " cm²."), GS(M("h") + " = volume divisé par l'aire de la base : ?", h, M(h) + " cm.")], traps: [TR(a * b * h / a, "Tu as divisé par un seul côté : dans la formule du volume, par quoi multiplie-t-on " + M("h") + " ?")] }); },
       () => { const r = R.int(2, 7), h = R.int(2, 12); if (h === r) return null;
         return Qv("Un cylindre de rayon " + M(r) + " cm a un volume de " + M(piT(r * r * h)) + " cm³. Quelle est sa hauteur (en cm) ?", h, M("\\pi \\cdot " + r + "^2 \\cdot h = " + piT(r * r * h)) + ", donc " + M("h = " + r * r * h + " : " + r * r + " = " + h) + " cm.",
-          { ctx: "cyl", fig: FIG.cylinder("r = " + r + " cm", "h = ?"), guide: [GS("Aire de la base : nombre devant " + M("\\pi") + " ?", r * r, M(piT(r * r)) + "."), GS(M("h") + " = ?", h, M(r * r * h + " : " + r * r + " = " + h) + " cm.")], traps: [TR(r * h, "L'aire de la base est " + M("\\pi r^2") + " : divise par " + M(r * r) + ".")] }); },
+          { ctx: "cyl", fig: FIG.cylinder("r = " + r + " cm", "h = ?"), guide: [GS("Aire de la base : nombre devant " + M("\\pi") + " ?", r * r, M(piT(r * r)) + "."), GS(M("h") + " = ?", h, M(r * r * h + " : " + r * r + " = " + h) + " cm.")], traps: [TR(r * h, "Tu as divisé par le rayon : dans la formule du volume, par quoi multiplie-t-on " + M("h") + " ?")] }); },
       () => { const b = R.int(3, 10), hh = 2 * R.int(1, 5), L = R.int(4, 15), Ab = b * hh / 2; if (L === b) return null;
         return Qv("Un prisme droit a pour base un triangle de base " + M(b) + " cm et de hauteur " + M(hh) + " cm. Son volume est " + M(Ab * L) + " cm³. Quelle est sa longueur (en cm) ?", L, "Aire de la base : " + M(Ab) + " cm² ; " + M("L = " + Ab * L + " : " + Ab + " = " + L) + " cm.",
           { ctx: "prisme", fig: FIG.prism(b + " cm", hh + " cm", "L = ?"), guide: [GS("Aire du triangle de base ?", Ab, M(Ab) + " cm²."), GS("Longueur ?", L, M(L) + " cm.")], traps: [TR(Ab * L / (b * hh), "L'aire du triangle se divise par 2 : " + M(Ab) + " cm².")] }); },
@@ -421,11 +439,11 @@
     3: [
       () => { const a = pk([8, 10, 12, 15]), b = pk([4, 5, 6]), V = pk([96, 120, 150, 180, 240]), h = V / (a * b); if (h > 3 || h < 0.5) return null;
         return Qv("Une piscine rectangulaire de " + M(a) + " m sur " + M(b) + " m doit contenir " + M(N(V)) + " m³ d'eau. Quelle doit être la profondeur de l'eau (en m, au centième) ?", h, M("h = " + V + " : (" + a + " \\cdot " + b + ") = " + V + " : " + a * b + " \\approx " + N(rd(h, 0.01))) + " m.",
-          { round: 0.01, ctx: "piscine", fig: FIG.box(a + " m", b + " m", "h = ?"), guide: [GS("Aire du fond ?", a * b, M(a * b) + " m²."), GS("Profondeur (au centième) ?", h, M(N(rd(h, 0.01))) + " m.", 0.01)], traps: [TR(V / a, "Divise par l'aire du fond, " + M(a + " \\cdot " + b) + ".")] }); },
+          { round: 0.01, ctx: "piscine", fig: FIG.box(a + " m", b + " m", "h = ?"), guide: [GS("Aire du fond ?", a * b, M(a * b) + " m²."), GS("Profondeur (au centième) ?", h, M(N(rd(h, 0.01))) + " m.", 0.01)], traps: [TR(V / a, "Tu as divisé par une seule dimension du fond : dans la formule du volume, par quoi multiplie-t-on la profondeur ?")] }); },
       () => { const r = pk([3, 4, 5, 6, 3.5]), L = pk([0.5, 1, 1.5, 0.75, 2]), V = L * 1000, h = V / (Math.PI * r * r);
         return Qv("Une boîte cylindrique de rayon " + cm(r) + " doit contenir " + M(N(L)) + " L. Quelle doit être sa hauteur (en cm, au dixième) ?", h, M(N(L) + "\\ \\text{L} = " + N(V)) + " cm³ ; " + M("h = \\frac{" + N(V) + "}{\\pi \\cdot " + N(r) + "^2} \\approx " + N(rd(h, 0.1))) + " cm.",
           { round: 0.1, ctx: "boite", fig: FIG.cylinder("r = " + N(r) + " cm", "h = ?"), guide: [GS("Volume en cm³ (1 L = 1000 cm³) ?", V, M(N(V)) + " cm³."), GS("Aire de la base (au centième) ?", Math.PI * r * r, M("\\pi \\cdot " + N(r) + "^2 \\approx " + N(rd(Math.PI * r * r, 0.01))) + " cm².", 0.01), GS("Hauteur (au dixième) ?", h, M(N(rd(h, 0.1))) + " cm.", 0.1)],
-            traps: [TR(L / (Math.PI * r * r), "Convertis d'abord les litres en cm³ (1 L = 1000 cm³)."), TR(V / (Math.PI * 2 * r), "L'aire de la base est " + M("\\pi r^2") + ".")] }); },
+            traps: [TR(L / (Math.PI * r * r), "Convertis d'abord les litres en cm³ (1 L = 1000 cm³)."), TR(V / (Math.PI * 2 * r), "Tu as divisé par " + M("2\\pi r") + " (le périmètre) : dans la formule du volume, par quoi multiplie-t-on " + M("h") + " ?")] }); },
       () => { const d = 2 * R.int(2, 6), r = d / 2, h = 3 * R.int(1, 5), k = r * r * h / 3; if (!Number.isInteger(k)) return null;
         return Qv("Un entonnoir en forme de cône a un diamètre de " + M(d) + " cm et contient " + M(piT(k)) + " cm³. Quelle est sa profondeur (hauteur, en cm) ?", h, "Rayon " + M(r) + " : " + M("\\frac{1}{3}\\pi \\cdot " + r * r + " \\cdot h = " + piT(k)) + ", donc " + M("h = " + k + " \\cdot 3 : " + r * r + " = " + h) + " cm.",
           { ctx: "entonnoir", fig: FIG.cone("d = " + d + " cm", "h = ?"), guide: [GS("Le rayon ?", r, M(r) + " cm."), GS(M("r^2 \\cdot h") + " vaut " + M(k + " \\cdot 3") + ". Combien ?", 3 * k, M(3 * k) + "."), GS("Hauteur ?", h, M(3 * k + " : " + r * r + " = " + h) + " cm.")],
@@ -546,10 +564,10 @@
         traps: [TRAP(+Math.sqrt(c * c + a * a).toFixed(2), "C'est le calcul de " + w + " : une cathète est plus courte que l'hypoténuse, on soustrait les carrés.")] }); });
   // « Trouve l'erreur » (24.11, chantier I, suite) : volume du cône sans le tiers.
   VCONE[2].push(() => { const r = R.int(2, 8), h = R.int(4, 15), v = (Math.PI * r * r * h) / 3, faux = Math.PI * r * r * h, base = Math.PI * r * r, w = pk(["Sam", "Lina", "Noé", "Inès", "Yanis", "Léa"]);
-    return Qv("Un cône a un rayon de " + cm(r) + " et une hauteur de " + cm(h) + ". " + w + " calcule son volume : « " + M("V = \\pi \\cdot " + r + "^2 \\cdot " + h + " \\approx " + N(Math.round(faux))) + " cm³ ». Trouve l'erreur, puis donne le bon volume (au cm³ près).", v,
+    return Qv("Un cône a un rayon de " + cm(r) + " et une hauteur de " + cm(h) + ". " + w + " calcule son volume : « " + M("V = \\pi \\cdot " + r + "^2 \\cdot " + h + " \\approx " + N(Math.round(faux))) + " cm³ ». Son résultat est faux. Trouve l'erreur, puis écris le bon volume du cône (en cm³, au cm³ près).", v, /* 05.12 (signaux : volcone 2, 75 % d'échec, réponse « 3 » = l'erreur au lieu du volume) */
       "Erreur : " + w + " a calculé le volume du <b>cylindre</b> de même base et même hauteur. Un cône (comme une pyramide) en contient le tiers : " + M("V = \\frac{\\pi \\cdot " + r + "^2 \\cdot " + h + "}{3} \\approx " + N(Math.round(v))) + " cm³.",
       { round: 1, ctx: "erreur", guide: [GS("Aire de la base " + M("\\pi \\cdot " + r + "^2") + " ≈ ? (au dixième, en cm²)", base, M("\\approx " + N(Math.round(base * 10) / 10)) + " cm².", 0.1), GS("Volume : aire de la base · hauteur, divisé par 3 ≈ ? (au cm³ près)", v, M("\\approx " + N(Math.round(v))) + " cm³.", 1)],
-        traps: [TR(faux, "C'est le résultat de " + w + " : c'est le volume du cylindre ; celui du cône est 3 fois plus petit."), TR((2 * Math.PI * r * h) / 3, "La base est un disque : son aire est " + M("\\pi r^2") + ".")] }); });
+        traps: [TR(faux, "C'est le résultat de " + w + " : c'est le volume du cylindre ; celui du cône est 3 fois plus petit."), TR((2 * Math.PI * r * h) / 3, "La base est un disque : son aire est " + M("\\pi r^2") + "."), TR(3, "On attend le bon volume du cône en cm³, pas ce que " + w + " a oublié : refais son calcul en corrigeant l'erreur.")] }); });
   const ALL = { pyth: PYTH, pythfig: PFIG, pythrec: PREC, vol: VOL, volcone: VCONE, airepyr: APYR, volcomp: VCOMP, volmanq: VMAN };
   for (const [id, lv] of Object.entries(ALL)) {
     GEN[id] = (d) => pickForm(lv[Math.min(Math.max(d, 1), 3)]);
@@ -562,8 +580,8 @@
     pythfig: "Cherche le triangle rectangle caché : diagonale d'un rectangle, hauteur d'un triangle isocèle (demi-base), diagonale d'un pavé (a² + b² + c²), hauteur d'une pyramide.",
     pythrec: "Compare le carré du plus grand côté avec la somme des carrés des deux autres : égalité → rectangle ; sinon, pas rectangle.",
     vol: "Prisme et cylindre : V = aire de la base × hauteur. 1 L = 1 dm³ = 1000 cm³, 1 cL = 10 cm³.",
-    volcone: "Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r².",
-    airepyr: "Aire latérale d'une pyramide régulière : 4 triangles de base c et de hauteur l'apothème (Pythagore avec le demi-côté).",
+    volcone: "Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r². Agrandissement de rapport k : les aires sont multipliées par k², les volumes par k³.", /* 04.12 : phrase des agrandissements (hintFit garde celle de la question) */
+    airepyr: "Aire latérale d'une pyramide régulière : 4 triangles de base c et de hauteur l'apothème (si l'apothème n'est pas donné : Pythagore avec le demi-côté).",
     volcomp: "Découpe le solide en solides simples, calcule chaque volume (garde π), puis additionne ou soustrais.",
     volmanq: "Écris la formule du volume, remplace ce que tu connais, puis isole la dimension cherchée.",
   });
@@ -577,4 +595,22 @@
     volcomp: ["Solides composés simples", "Silo, gélule, cube percé", "Glace, découpe, tente"],
     volmanq: ["Retrouver une hauteur, une longueur", "Rayon d'un cône, d'une boule ; hauteur d'une pyramide", "Problèmes avec conversions"],
   });
+})();
+/* 01.12 (/contenu, 2. Théorème de Pythagore de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e
+   (f.co = [11], f.only) ; formes dans src/riche_11c.js (PY11, paquet 11o). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["pyth", "pythfig", "pythrec"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof PY11 === "function" ? PY11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
+})();
+/* 01.12 b (/contenu, 3. 3D : espace, grandeurs et mesures de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée
+   à la 11e (f.co = [11], f.only) ; formes dans src/riche_11c.js (D311, paquet 11o). repere3d (src/ch11_rep3d.js) aussi. */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["vol", "volcone", "airepyr", "volcomp", "volmanq", "repere3d"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof D311 === "function" ? D311(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
 })();

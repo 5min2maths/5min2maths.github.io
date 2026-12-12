@@ -1,0 +1,52 @@
+diff --git a/src/riche_2c.js b/src/riche_2c.js
+index 6a4b8a7..c2b715f 100644
+--- a/src/riche_2c.js
++++ b/src/riche_2c.js
+@@ -602,12 +602,12 @@
+       return QP("Le point " + M(pt("G", G[0], G[1])) + " est le centre de gravité du triangle " + M("ABC") + ", avec " + M(pt("A", A[0], A[1])) + " et " + M(pt("B", B[0], B[1])) + ". Donne les coordonnées de " + M("C") + ". Réponds « x ; y ».", C,
+         M("x_A + x_B + x_C = 3x_G") + " : " + M("x_C = 3 \\cdot " + par(G[0]) + " - " + par(A[0]) + " - " + par(B[0]) + " = " + C[0]) + " ; de même " + M("y_C = 3 \\cdot " + par(G[1]) + " - " + par(A[1]) + " - " + par(B[1]) + " = " + C[1]) + ".",
+         { ctx: "gravite-inverse", guide: [GR(M("x_C") + " ?", C[0], M(C[0]) + "."), GR(M("y_C") + " ?", C[1], M(C[1]) + ".")], traps: [TP([G[0] - A[0] - B[0], G[1] - A[1] - B[1]], "Les coordonnées de " + M("G") + " sont des MOYENNES : multiplie par 3."), TP([2 * G[0] - A[0], 2 * G[1] - A[1]], "Ce serait le symétrique de " + M("A") + " par rapport à " + M("G") + ".")] }); } return null; };
+-  add("cart", 1, [old("cart", 1, ["cart-n1-0"]), old("cart", 1, ["cart-n2-0"]), old("cart", 1, ["v27-phare"]), old("cart", 1, ["v27-cart-inv"]), perimetre]);
+-  add("cart", 2, [old("cart", 2, ["parallelogramme"]), old("cart", 2, ["symetrique"]), old("cart", 2, ["partage"]), gravite(false), nature, distParam]);
++  add("cart", 1, [old("cart", 1, ["cart-n1-0"]), old("cart", 1, ["cart-n2-0"]), old("cart", 1, ["v27-phare"])]);
++  add("cart", 2, [old("cart", 1, ["v27-cart-inv"]), perimetre, old("cart", 2, ["parallelogramme"]), old("cart", 2, ["symetrique"]), old("cart", 2, ["partage"]), gravite(false), nature, distParam]);
+   add("cart", 3, [old("cart", 3, ["angle-droit"]), old("cart", 3, ["aire-determinant"]), old("cart", 3, ["equidistant"]), gravite(true)]);
+   T13.cart = [["Distance et milieu", ["cart-n1-0", "cart-n2-0", "v27-phare"]], ["Construire un point (milieu, symétrique, parallélogramme, partage, centre de gravité)", ["v27-cart-inv", "parallelogramme", "symetrique", "partage", "centre-gravite", "gravite-inverse"]],
+     ["Nature, périmètre et aire d'un triangle", ["perimetre", "nature", "angle-droit", "aire-determinant"]], ["Point défini par une distance (point équidistant, distance donnée)", ["distance-param", "equidistant"]]];
+-  C13L.cart = ["Distance, milieu, périmètre", "Parallélogramme, centre de gravité, nature d'un triangle, distance donnée", "Angle droit, aire, point équidistant, sommet par le centre de gravité"];
++  C13L.cart = ["Distance, milieu, distance sur une carte", "Extrémité par le milieu, périmètre, parallélogramme, centre de gravité, nature d'un triangle, distance donnée", "Angle droit, aire, point équidistant, sommet par le centre de gravité"];
+ 
+   /* ---------- droites : équations réduite et cartésienne, parallèles et perpendiculaires (2.GE.03b–c) ---------- */
+   const interAxes = () => { for (let t = 0; t < 30; t++) { const p = nz(-6, 6), q = nz(-6, 6); if (Math.abs(p) === Math.abs(q)) continue; const g = g2(p, q), a = q / g, b = p / g, c = (p * q) / g, k = pk([1, 2]);
+@@ -727,12 +727,12 @@
+       { ctx: "circ-centre", guide: [GP("Milieu de " + M("[AB]") + " ? (« x ; y »)", [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], M(pt("", (A[0] + B[0]) / 2, (A[1] + B[1]) / 2)) + " : la médiatrice y passe, perpendiculaire à " + M("(AB)") + "."), GP("Centre ? (« x ; y »)", X, M(pt("O", X[0], X[1])) + ".")],
+         traps: [TP([(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], "C'est le centre de gravité ; le centre du cercle circonscrit est sur les MÉDIATRICES.")] }); };
+   /* droitesinter est dans UPC : ses formes d'origine sont aux niveaux 2 (intersection, offres, médiatrice) et 3 (hauteur, rencontre, aire) */
+-  add("droitesinter", 1, [old("droitesinter", 2, ["deux-points-inter"]), interRed, mediane, old("droitesinter", 2, ["offres-sport"])]);
+-  add("droitesinter", 2, [interFrac, old("droitesinter", 2, ["mediatrice"]), old("droitesinter", 3, ["hauteur"]), old("droitesinter", 3, ["rencontre"])]);
++  add("droitesinter", 1, [interRed, old("droitesinter", 1, ["horizontale"]), old("droitesinter", 1, ["axe-x", "axe-y"])]);
++  add("droitesinter", 2, [old("droitesinter", 2, ["deux-points-inter"]), mediane, old("droitesinter", 2, ["offres-sport"]), interFrac, old("droitesinter", 2, ["mediatrice"]), old("droitesinter", 3, ["hauteur"]), old("droitesinter", 3, ["rencontre"])]);
+   add("droitesinter", 3, [paraParam, orthocentre, circCentre, old("droitesinter", 3, ["aire-triangle"])]);
+   T13.droitesinter = [["Intersection de deux droites (substitution, combinaison, parallèles)", ["deux-points-inter", "inter-reduites", "inter-frac", "parallele-param"]], ["Médiane, médiatrice, hauteur ; orthocentre, centre du cercle circonscrit", ["mediane", "mediatrice", "hauteur", "orthocentre", "circ-centre"]],
+     ["Problèmes (offres, rencontre, aire d'un triangle)", ["offres-sport", "rencontre", "aire-triangle"]]];
+-  C13L.droitesinter = ["Intersection, médiane, comparer deux offres", "Intersection fractionnaire, médiatrice, hauteur, rencontre", "Droites parallèles (paramètre), orthocentre, cercle circonscrit, aire"];
++  C13L.droitesinter = ["Intersection de deux droites, avec une horizontale, avec les axes", "Droite par deux points, médiane, deux offres, intersection fractionnaire, médiatrice, hauteur, rencontre", "Droites parallèles (paramètre), orthocentre, cercle circonscrit, aire"];
+ 
+   /* ---------- cercletan : cercle par conditions, cercle tangent, tangente en un point (2.GE.04c, 2.GE.05b–c, E1.4) ---------- */
+   const tanPtsHoriz = () => { const a = nz(-6, 6), b = nz(-6, 6), r = ri(2, 7);
+@@ -1742,12 +1742,12 @@
+     return QN("La droite " + eqv(A, d) + " coupe l'axe des abscisses en un point. Quelle est son abscisse ?", x,
+       "Sur l'axe des abscisses, " + M("y = 0") + " : " + M(A[1] + tm(d[1], "t", false) + " = 0") + ", " + M("t = " + fT(t)) + ". Alors " + M("x = " + A[0] + " + " + par(d[0]) + " \\cdot " + par(fT(t)) + " = " + fT(x)) + ".",
+       { ctx: "param-axe", guide: [GR(M("t") + " pour lequel " + M("y = 0") + " ?", t, M("t = " + fT(t)) + "."), GR(M("x") + " ?", x, M(fT(x)) + ".")], traps: [TR(t, "C'est la valeur du paramètre ; on demande l'abscisse " + M("x") + "."), TR(A[0], "Le point de départ n'est pas sur l'axe : cherche d'abord " + M("t") + ".")] }); };
+-  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, old("vecteurs", 2, ["vecteurs-n3-0"]), () => (R.rand(), R.rand(), pk([paramPoint, paramDeuxPoints]))()]);
+-  add("vecteurs", 2, [old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"]), () => (R.rand(), R.rand(), pk([paramT, paramReduite]))()]);
++  add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison]);
++  add("vecteurs", 2, [() => (R.rand(), R.rand(), pk([paramPoint, paramDeuxPoints]))(), old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"]), () => (R.rand(), R.rand(), pk([paramT, paramReduite]))()]);
+   add("vecteurs", 3, [old("vecteurs", 3, ["colineaire"]), old("vecteurs", 3, ["norme-combinaison"]), old("vecteurs", 3, ["angle"]), normeParam, () => (R.rand(), R.rand(), pk([paramReduite, paramAxe]))()]);
+   T13.vecteurs = [["Composantes, points, norme", ["composantes", "v27-vec-A", "v27-vec-B", "v27-vec-jeu", "vecteurs-n2-0", "norme-param"]], ["Combinaisons, colinéarité", ["combinaison", "colineaire", "norme-combinaison"]],
+     ["Produit scalaire, orthogonalité, angle", ["vecteurs-n3-0", "orthogonal-k", "angle"]], ["Équation vectorielle, paramétrique d'une droite", ["param-point", "param-t", "param-deux-points", "param-reduite", "param-axe"]]];
+-  C13L.vecteurs = ["Composantes, points, combinaison, produit scalaire, point d'une équation vectorielle", "Norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite", "Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
++  C13L.vecteurs = ["Composantes, points, combinaison", "Point d'une équation vectorielle, norme, colinéarité, orthogonalité, angle, paramètre d'un point, équation réduite", "Colinéarité, norme d'une combinaison, angle, norme donnée, intersection avec un axe"];
+ 
+   Object.assign(C2C13, { vc, combinaison, orthoK, normeParam });
+   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));

@@ -65,7 +65,7 @@
         if (min < 20) return UTEMPS[2][3]();
         return Qv(c[0] + " " + Q(v, "h") + ". Combien de minutes cela fait-il ?", min, M(N(v) + " \\cdot 60 = " + min) + " min, soit " + hmT(min) + ".",
           { ctx: c[1], guide: [GS("Une heure = 60 min. Calcule " + M(N(v) + " \\cdot 60") + ".", min, M(N(v) + " \\cdot 60 = " + min) + " min.")],
-            traps: [TRAP(60 * h + k, "La partie décimale est une fraction d'heure : " + N(r6(k / 10)).replace("{,}", ",") + " h = " + 6 * k + " min, pas " + k + " min."), TRAP(60 * h + 10 * k, "0,1 h = 6 min (un dixième de 60), pas 10 min.")] }); },
+            traps: [TRAP(60 * h + k, "La partie décimale est une fraction d'heure : " + N(r6(k / 10)).replace("{,}", ",") + " h, c'est " + N(r6(k / 10)).replace("{,}", ",") + " · 60 min, pas " + k + " min."), TRAP(60 * h + 10 * k, "0,1 h = 6 min (un dixième de 60), pas 10 min.")] }); },
     ],
     3: [
       () => { const h = R.int(1, 3), m = R.int(4, 58), s = R.int(4, 58), t = 3600 * h + 60 * m + s, c = pickBy([["Un concert est enregistré pendant", "concert"], ["Un marathonien termine en", "marathon"], ["Le film le plus long de la soirée dure", "film"]]);
@@ -194,7 +194,7 @@
       () => { const c = pickBy([[1.5, "Un escargot avance à", "mm/s", "escargot"], [3, "Une chenille avance à", "mm/s", "chenille"] /* 26.11 (vraisemblance) : un escargot fait environ 1 mm/s (et non 4) */, [5, "Un glacier de montagne avance de", "cm/jour", "glacier"]]);
         if (c[2] === "cm/jour") { const j = pickBy([30, 365, 120]), d = r6(c[0] * j / 100); return Qv(c[1] + " " + Q(c[0], "cm") + " par jour. De combien de mètres avance-t-il en " + j + " jours ?", d, M(c[0] + " \\cdot " + j + " = " + c[0] * j) + " cm = " + Q(d, "m") + ".", { ctx: c[3], guide: [GS("Combien de cm en " + j + " jours ?", c[0] * j, M(c[0] + " \\cdot " + j + " = " + c[0] * j) + " cm."), GS("En mètres ?", d, M(c[0] * j + " : 100 = " + N(d)) + " m.")], traps: [TRAP(c[0] * j, "C'est en centimètres : 1 m = 100 cm.")] }); }
         const d = r6(c[0] * 3600 / 1000);
-        return Qv(c[1] + " " + Q(c[0], c[2]) + ". Quelle distance parcourt-il en une heure (en m) ?", d, "Une heure = 3600 s : " + M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm = " + Q(d, "m") + ".",
+        return Qv(c[1] + " " + Q(c[0], c[2]) + ". Quelle distance parcourt-" + (c[3] === "chenille" ? "elle" : "il") + " en une heure (en m) ?", d, "Une heure = 3600 s : " + M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm = " + Q(d, "m") + ".",
           { ctx: c[3], guide: [GS("Combien de mm en une heure (3600 s) ?", c[0] * 3600, M(N(c[0]) + " \\cdot 3600 = " + N(c[0] * 3600)) + " mm."), GS("En mètres (1 m = 1000 mm) ?", d, M(N(c[0] * 3600) + " : 1000 = " + N(d)) + " m.")], traps: [TRAP(c[0] * 60 / 1000, "Une heure vaut 3600 secondes, pas 60."), TRAP(c[0] * 3600, "C'est en millimètres : 1 m = 1000 mm.")] }); },
     ],
     3: [
@@ -243,7 +243,9 @@
             traps: [TRAP(r6(mass * m[1]), "On cherche un volume : volume = masse ÷ masse volumique."), TRAP(r6(m[1] / mass), "C'est l'inverse : masse divisée par masse volumique.")] }); },
     ],
     2: [
-      () => { const L = R.int(7, 12), l = R.int(5, 8), h = pickBy([2.5, 3, 3.5, 4]), V = r6(L * l * h), mass = r6(1.2 * V), c = pickBy([["une salle de classe", "classe"], ["une chambre", "chambre"], ["un local de musique", "musique"]]);
+      () => { let L = R.int(7, 12), l = R.int(5, 8), h = pickBy([2.5, 3, 3.5, 4]); const c = pickBy([["une salle de classe", "classe"], ["une pièce", "chambre"], ["un local de musique", "musique"]]);
+        if (c[1] === "chambre") { L -= 3; l -= 2; h = h > 3 ? 2.5 : h; } /* 08.12 (commentaire gquot-2-7fc : « sacrée chambre ! remplacer chambre par pièce ») : une pièce d'habitation, 4 à 9 m sur 3 à 6 m, 2,5 ou 3 m de haut */
+        const V = r6(L * l * h), mass = r6(1.2 * V);
         return Qv("À 20 °C, l'air a une masse volumique de " + M("1{,}2" + u("kg/m^3")) + ". Quelle est la masse de l'air contenu dans " + c[0] + " de " + Q(L, "m") + " sur " + Q(l, "m") + " et " + Q(h, "m") + " de haut (en kg) ?", mass,
           M("V = " + L + " \\cdot " + l + " \\cdot " + N(h) + " = " + N(V)) + " m³ ; " + M("m = 1{,}2 \\cdot " + N(V) + " = " + N(mass)) + " kg. Plus qu'on ne le pense !",
           { ctx: c[1], fig: FIG.box(L + " m", l + " m", N(h).replace("{,}", ",") + " m"), guide: [GS("Volume de la pièce (en m³) ?", V, M(L + " \\cdot " + l + " \\cdot " + N(h) + " = " + N(V)) + " m³."), GS("Masse de l'air : " + M("m = \\rho \\cdot V") + " ?", mass, M("1{,}2 \\cdot " + N(V) + " = " + N(mass)) + " kg.")],
@@ -295,7 +297,7 @@
     return Qv("Un car parcourt " + Q(d, "km") + " en 1 h " + mn + " min. " + w + " écrit : « 1 h " + mn + " min " + M("= 1{,}" + mn + u("h")) + ", donc " + M("v = " + N(d) + " : 1{,}" + mn + " \\approx " + N(+wrong.toFixed(1))) + " km/h ». Trouve l'erreur, puis donne la bonne vitesse (en km/h).", v,
       "Erreur : " + mn + " min ne font pas 0," + mn + " h. " + M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60)) + u("h")) + " et " + M("v = " + N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.",
       { ctx: "erreur", guide: [GSd("Écris 1 h " + mn + " min en heures décimales.", 1 + mn / 60, M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60))) + " h."), GS("Bonne vitesse ?", v, M(N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.")],
-        traps: [TRAP(wrong, "C'est le résultat de " + w + " : une heure vaut 60 min, pas 100.")] }); });
+        traps: [TRAP(wrong, "C'est le résultat de " + w + " : il a compté 100 minutes dans une heure ; reprends la conversion." /* 11.12 : sans « 60 », qui peut être la réponse */)] }); });
   GQ[2].push(() => { const m = pickBy(MET.slice(0, 5)), V = R.int(12, 40), mass = r6(m[1] * V), w = who();
     return Qv("Un bloc " + m[0] + " de " + Q(V, "cm^3") + " pèse " + Q(mass, "g") + ". " + w + " calcule sa masse volumique : « " + M("\\rho = " + V + " : " + N(mass) + " \\approx " + N(+(V / mass).toFixed(3))) + " g/cm³ ». Trouve l'erreur, puis donne la bonne masse volumique.", m[1],
       "Erreur : " + w + " a divisé le volume par la masse. " + M("\\rho = \\frac{m}{V} = " + N(mass) + " : " + V + " = " + N(m[1])) + " g/cm³.",
@@ -318,13 +320,13 @@
   const PROBS = {
     utemps: [
       () => { const h = R.int(9, 12), m = R.int(5, 55), t = 60 * h + m;
-        return P(null, "Un avion relie Genève à une ville lointaine en " + M(h + u("h") + "\\ " + m + u("min")) + ".",
-          [["a) Durée du vol en minutes", t], ["b) Durée du vol en secondes", 60 * t], ["c) Durée du vol en heures (au centième)", t / 60, 0.01]],
+        return P(null, "Un avion relie Genève à une ville lointaine en " + M(h + u("h") + "\\ " + m + u("min")) + ". Tu peux écrire un calcul ou son résultat." /* 01.12 (commentaire utemps-4 : « on ne sait pas si calcul ou valeur exacte ») */,
+          [["a) Durée du vol en minutes", t], ["b) Durée du vol en secondes", 60 * t], ["c) Durée du vol en heures décimales, arrondie au centième (pas en h et min)", t / 60, 0.01]],
           ["1 h = 60 min, 1 min = 60 s.", "Pour les heures décimales, divise les minutes par 60."],
           "a) " + M(h + " \\cdot 60 + " + m + " = " + t) + " min. b) " + M(t + " \\cdot 60 = " + N(60 * t)) + " s. c) " + M(t + " : 60 \\approx " + N(+(t / 60).toFixed(2))) + " h."); },
       () => { const dep = 60 * R.int(20, 22) + R.int(31, 58), dur = R.int(380, 560), arr = dep + dur;
-        return P(null, "Un train de nuit part à " + horaire(dep) + " et arrive le lendemain à " + horaire(arr) + ".",
-          [["a) Minutes jusqu'à minuit", 24 * 60 - dep], ["b) Durée du voyage en minutes", dur], ["c) Durée du voyage en heures (au centième)", dur / 60, 0.01]],
+        return P(null, "Un train de nuit part à " + horaire(dep) + " et arrive le lendemain à " + horaire(arr) + ". Tu peux écrire un calcul ou son résultat.",
+          [["a) Minutes jusqu'à minuit", 24 * 60 - dep], ["b) Durée du voyage en minutes", dur], ["c) Durée du voyage en heures décimales, arrondie au centième (pas en h et min)", dur / 60, 0.01]],
           ["Compte d'abord jusqu'à minuit (24 h 00), puis de minuit à l'arrivée.", "Heures décimales : minutes ÷ 60."],
           "a) " + M(24 * 60 - dep) + " min. b) " + M((24 * 60 - dep) + " + " + (arr - 24 * 60) + " = " + dur) + " min. c) " + M(dur + " : 60 \\approx " + N(+(dur / 60).toFixed(2))) + " h."); },
       () => { const t = 3600 * R.int(1, 4) + 60 * R.int(10, 50) + R.int(5, 55), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
@@ -412,4 +414,13 @@
     vitesse: ["Calculer une vitesse, une distance ou une durée", "Calculer avec des durées en h et min", "Calculer une vitesse moyenne"],
     gquot: ["Utiliser la masse volumique", "Masse volumique avec conversions", "Utiliser un débit"],
   });
+})();
+/* 01.12 (/contenu, 4. Proportionnalité de 11e « prêt pour le test ») : une entrée VARX par niveau, réservée à la 11e
+   (f.co = [11], f.only) ; formes dans src/riche_11c.js (PR11, paquet 11o). */
+(function () {
+  if (typeof VARX === "undefined") return;
+  for (const id of ["vitesse", "ucomp", "gquot"]) for (const lv of [1, 2, 3]) {
+    const f = () => (typeof PR11 === "function" ? PR11(id, lv) : null); f.co = [11]; f.only = true;
+    VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
+  }
 })();
