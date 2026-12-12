@@ -34,6 +34,12 @@ Usage : python3 tools/diff_attr.py CH11 --maj   → tire les formes (Chromium sa
                                                   « auto » refaites, « lu » gardées), puis --verif
         python3 tools/diff_attr.py CH11 --verif → formes servies sans attributs, formes dont le niveau déclaré diffère de la
                                                   règle ; code 0 (non bloquant) sauf --strict (code 1 s'il manque des attributs)
+        python3 tools/diff_attr.py CH11 --controle → contrôle de la suite complète (12.12, tools/run_tests.sh) : une ligne
+                                                  « ok … » ou « ÉCHEC … » ; ÉCHEC seulement pour une forme de la classe SANS
+                                                  attributs ou NOUVELLEMENT divergente (absente de tools/diff_attr_connues.txt,
+                                                  divergences lues et expliquées : tools/archive/contenu_attributs11_12-12.md).
+                                                  Après un déplacement voulu ou de nouveaux attributs : --maj, lire, puis
+                                                  --connues pour réécrire la liste (et dire pourquoi dans le commit).
 """
 import html, json, re, subprocess, sys
 from pathlib import Path
@@ -41,6 +47,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent
 REG = R / "tools" / "diff_attr.json"
 PAGE = R / "tests" / "_diff_attr.html"
+CONNUES = R / "tools" / "diff_attr_connues.txt"
 
 JS = r"""
 <pre id="out">démarré</pre>
@@ -123,8 +130,21 @@ def main():
             continue
         r = regle(x)
         if r not in o["niv"]: div.append((k, sorted(o["niv"]), r, x["source"]))
-    print(f"{cl} : {len(D)} formes servies, {len(sans)} sans attributs, {len(div)} dont le niveau déclaré diffère de la règle"
+    if "--controle" not in a: print(f"{cl} : {len(D)} formes servies, {len(sans)} sans attributs, {len(div)} dont le niveau déclaré diffère de la règle"
           f" ({sum(1 for d in div if d[3] == 'lu')} lues, {sum(1 for d in div if d[3] == 'auto')} pré-remplies)")
+    if "--connues" in a:
+        autres = [l for l in (CONNUES.read_text(encoding="utf-8").splitlines() if CONNUES.exists() else []) if l and not l.startswith(cl + "|")]
+        CONNUES.write_text("\n".join(sorted(autres + [cl + "|" + d[0] for d in div])) + "\n", encoding="utf-8")
+    if "--controle" in a:
+        con = set(CONNUES.read_text(encoding="utf-8").split("\n")) if CONNUES.exists() else set()
+        nouv = [d[0] for d in div if cl + "|" + d[0] not in con]
+        if sans or nouv:
+            print("ÉCHEC " + cl + " : " + "; ".join(([f"{len(sans)} forme(s) sans attributs ({', '.join(sorted(sans)[:5])})"] if sans else [])
+                  + ([f"{len(nouv)} nouvelle(s) divergence(s) avec la règle ({', '.join(sorted(nouv)[:5])})"] if nouv else []))
+                  + " — lire la forme, attributs dans tools/diff_attr.json (source lu), puis --connues si la divergence est voulue")
+        else:
+            print(f"ok {cl} : {len(D)} formes avec attributs, {len(div)} divergences connues")
+        return
     for k in sans[:20]: print("  sans attributs :", k)
     if "--detail" in a:
         for k, niv, r, s in sorted(div): print(f"  {k} : déclaré {niv}, règle N{r} ({s})")

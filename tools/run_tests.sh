@@ -88,6 +88,10 @@ for f in $(echo "$R" | grep "ÉCHEC" | cut -d: -f1 | grep "^tests/"); do
 done
 # 26.11 : nom de l'app centralisé (constantes APP_* de src/curriculum.js), contrôle sur les sources.
 R=$(printf '%s\ntools/test_nom.py: %s' "$R" "$(python3 tools/test_nom.py)")
+# 12.12 (/contenu, attributs 11e) : attributs de difficulté des formes de 11e (tools/diff_attr.py) ; suite complète seulement.
+# Bloquant uniquement pour une forme de 11e sans attributs ou nouvellement divergente de la règle (hors
+# tools/diff_attr_connues.txt) ; les autres classes ne sont pas contrôlées (attributs encore pré-remplis).
+if [ $# -eq 0 ]; then R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH11 --controle 2>&1 9>&-)"); fi
 # 27.11 (agent ordre) : la version publiée (docs/) doit exécuter exactement les sources, dans l'ordre de build.py, pour
 # chaque classe, avant que l'app démarre (empreinte des questions, leçons et registres de la classe identique aux
 # sources ; aucun segment exécuté après le lancement). Échoue aussi si docs/ n'a pas été reconstruit après une
