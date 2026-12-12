@@ -255,10 +255,11 @@ const boldData = (html) => {
   const words = String(html).replace(/\\\(.*?\\\)/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => /[a-zà-ÿ]{2,}/i.test(w)).length;
   if (words < 8) return html;
   // Formules : un nombre seul (avec son unité) → \mathbf ; texte : nombres en <b>, hors balises et hors formules.
-  return String(html).split(/(<[^>]+>|\\\(.*?\\\))/).map((t, i) => {
+  /* 12.12 (enseignant, point B) : les nombres proposés en pastilles (.vals, engine.finalize) restent en maths, pas en gras. */
+  return String(html).split(/(<span class="vals">.*?<\/span><\/span>)/).map((blk, j) => j % 2 ? blk : blk.split(/(<[^>]+>|\\\(.*?\\\))/).map((t, i) => {
     if (i % 2) return t.replace(/^\\\((-?\d[\d{},']*(?:\\,\\%)?)((?:\\ |\\,)\\text\{[^}]*\})?\\\)$/, (m, n, u) => "\\(\\mathbf{" + n + "}" + (u || "") + "\\)");
     return t.replace(/(^|[\s(«'’])(-?\d+(?:[.,'’]\d+)*)(?=[\s).,;:!?»%]|$)/g, "$1<b>$2</b>");
-  }).join("");
+  }).join("")).join("");
 };
 
 const h = (html) => { const tr = document.getElementById("tour"); if (tr) tr.remove(); sigClose(); pageQ = null; if (typeof Upd !== "undefined" && Upd) Upd.scr = ""; app.classList.remove("has-tabs"); app.innerHTML = html; ecranSplit(); addTabs(); addFab(); const sh = document.getElementById("fabs"); if (sh) sh.hidden = true; placeFab(); typeset(app); window.scrollTo(0, 0); bindLessonFeedback(app); bindLessonOpen(app); if (typeof bindDyn !== "undefined") bindDyn(app); seanceBar(); };

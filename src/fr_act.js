@@ -1348,7 +1348,7 @@ function frDefis(G) {
     return V("Sans calculatrice : calcule " + M(N(a) + " \\times " + N(k[0])) + ".", v, "Multiplier par " + M(N(k[0])) + ", c'est diviser par " + k[1] + " : " + M(N(a) + " \\div " + k[1] + " = " + N(v)) + ".", "fois" + k[1] + "b", [], [TR(r6(a * k[1]), "Multiplier par " + D6(k[0]) + " rend le nombre plus PETIT.")]); };
   /* 07.12 (automatismes : pyramide additive, directe ou à trou) */
   const pyrAdd7 = (lv) => () => { const b = [ri(3, 19), ri(3, 19), ri(3, 19)], m = [b[0] + b[1], b[1] + b[2]], t = m[0] + m[1];
-    if (lv === 1) return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. La rangée du bas est " + b.join(" ; ") + ". Quel nombre est au sommet ?", t,
+    if (lv === 1) return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. La rangée du bas est " + b.map((x) => M(x)).join(" ; ") + ". Quel nombre est au sommet ?", t,
       "Rangée du milieu : " + M(b[0] + " + " + b[1] + " = " + m[0]) + " et " + M(b[1] + " + " + b[2] + " = " + m[1]) + " ; sommet : " + M(m[0] + " + " + m[1] + " = " + t) + ".", "pyramide",
       [GR("Les deux briques du milieu : la première ?", m[0], M(m[0]) + ".")], [TR(b[0] + b[1] + b[2], "Le nombre du milieu de la base compte deux fois."), TR(m[0] + b[2], "Il faut d'abord la rangée du milieu.")]);
     return V("Dans une pyramide de nombres, chaque brique est la somme des deux briques posées juste en dessous. Au sommet : " + t + " ; dans la rangée du bas, à gauche " + b[0] + " et à droite " + b[2] + ". Quel nombre est au milieu de la rangée du bas ?", b[1],

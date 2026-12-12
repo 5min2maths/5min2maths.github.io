@@ -1419,7 +1419,7 @@ const Engine = {
     /* 12.12 (enseignant, planche commentaires_12-12, eqverif-3 : « 11 ; 5 ; 10 ; 9 » trop serrés, même avec « ; ») : une liste de
        nombres proposés (au moins 3 formules numériques séparées par « ; ») s'affiche en pastilles bien séparées (.vals, style.css).
        Le texte reste lisible tel quel (séparateur « ; » gardé, discret). Énoncé seulement ; réponses jamais touchées. */
-    if (typeof q.q === "string" && /\\\)\s*;\s*\\\(/.test(q.q)) { const NUMF = "\\\\\\(\\s*-?\\s*(?:\\d[\\d{},.'’]*|\\\\[dt]?frac\\{-?\\d+\\}\\{\\d+\\}|-?\\\\sqrt\\{\\d+\\})\\s*\\\\\\)";
+    if (typeof q.q === "string" && /\\\)\s*;\s*\\\(/.test(q.q)) { const NUMF = "\\\\\\(\\s*-?\\s*(?:\\d[\\d{},.'’]*|\\\\[dt]?frac\\{-?\\d+\\}\\{\\d+\\}|-?\\\\sqrt\\{\\d+\\})(?:\\s*(?:\\\\,)?\\\\%)?\\s*\\\\\\)"; /* pourcentages compris (« \\(56\\,\\%\\) ») */
       const RL = new RegExp(NUMF + "(?:\\s*;\\s*" + NUMF + "){2,}", "g");
       const q2 = q.q.replace(RL, (m) => '<span class="vals">' + m.split(/\s*;\s*/).map((x) => '<span class="val">' + x + "</span>").join('<span class="vsep">;</span>') + "</span>");
       if (q2 !== q.q) q = { ...q, q: q2 }; }
