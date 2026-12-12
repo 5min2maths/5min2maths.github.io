@@ -240,13 +240,15 @@ const GF = {
   // 28.11 (audit des figures) : lACO / lBCO = angles en C de part et d'autre du rayon [OC] (sans équerre en C).
   /* 04.12 (commentaire de l'enseignant sur cercthales-1-o64 : « il ne faut pas marquer l'angle droit dans ce genre de cas ! C'est
      une propriété à connaître ») : plus d'équerre en C dans les questions ; seulement dans la leçon (right: true). */
-  diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "", right = false } = {}) {
+  diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "", right = false, lOC = "" } = {}) {
     const t = (cAng * Math.PI) / 180, g = GEO().pt("A", -1, 0).pt("B", 1, 0).pt("C", Math.cos(t), Math.sin(t)).circle([0, 0], 1, "f-soft").poly(["A", "B", "C"]);
     if (right && !lACO && !lBCO) g.right("C", "A", "B");
     g.side("A", "C", lAC).side("B", "C", lBC).side("A", "B", lAB, { inside: true });
     if (lA) g.angle("A", "B", "C", lA, { r: 24 });
     if (lB) g.angle("B", "C", "A", lB, { r: 24 });
     if (center || lACO || lBCO) g.pt("O", 0, 0).dot("O");
+    /* 12.12 (lecteur critique 11e ch. 7, n° 10) : segment [OC] demandé (« ? »), triangle donné rectangle en C (right : donnée de l'énoncé) */
+    if (lOC && !lACO && !lBCO) g.seg("O", "C", { dash: true }).side("O", "C", lOC);
     if (lACO || lBCO) g.seg("C", "O", { dash: true }).angle("C", "A", "O", lACO, { r: 14 }).angle("C", "O", "B", lBCO, { r: 20 });
     // 30.11 (lot figures 2 : « 9 cm », « ? » posés sur le contour du cercle) : étiquettes détourées (halo), lisibles sur le contour.
     return g.svg("cercle de Thalès", 300, 190, "f-halo");

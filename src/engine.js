@@ -299,13 +299,25 @@ const HINT_VAR = {
     [/^perim-carre$/, "Le côté est la racine carrée de l'aire ; le périmètre vaut 4 côtés."],
   ],
   angles: [
-    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation(?!-cercle)|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; angles co-internes supplémentaires (180°)."],
+    /* 12.12 (lecteur critique 11e ch. 7, n° 8) : un indice par forme ; « co-intérieurs » partout (comme le Retiens) */
+    [/^para-triangle$/, "h ∥ (BC) : en A, l'angle entre h et [AB] est alterne-interne avec l'angle ABC. Les trois angles en A forment un angle plat."],
+    [/^chaine-cercle$/, "OA = OB = OC (rayons) : les triangles AOB et BOC sont isocèles. L'angle au centre BOC vaut le double de l'angle inscrit BAC."],
+    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation(?!-cercle)|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; angles co-intérieurs supplémentaires (180°)."],
     [/^(plat|plat-trois|adjacent)$/, "Des angles adjacents qui forment un angle plat ont pour somme 180°."],
     [/^oppose$/, "Deux angles opposés par le sommet sont égaux."],
     [/^propriete$/, "Regarde la position des deux angles : un sommet commun ? un côté commun ? forment-ils ensemble un angle plat ?"],
     [/^tri-exterieur$/, "L'angle extérieur et l'angle intérieur voisin forment un angle plat ; la somme des angles du triangle vaut 180°."],
     [/^(iso-rayons|isocele|inscrit-base|iso-bissectrice)$/, "Deux rayons sont égaux : le triangle est isocèle, ses angles à la base sont égaux ; la somme des angles vaut 180°."],
     [/^(centre|inscrit|inscrit-obtus|meme-arc|meme-arc-tri|quadri-inscrit|chaine-cercle|chaine-diametre|equation-cercle|e91)$/, "Un angle inscrit vaut la moitié de l'angle au centre qui intercepte le même arc ; deux angles inscrits sur le même arc sont égaux."],
+  ],
+  cercthales: [ /* 12.12 (lecteur critique 11e ch. 7, n° 8) : un indice par forme */
+    [/^thales-sommet$/, "Le diamètre est l'hypoténuse : l'angle droit est au sommet en face du diamètre."],
+    [/^(cote|aire)$/, "C est sur le cercle de diamètre [AB] : angle droit en C. Pythagore, avec [AB] comme hypoténuse : BC² = AB² − AC²."],
+    [/^angle$/, "L'angle en C est droit (cercle de Thalès) : les deux autres angles ont pour somme 90°."],
+    [/^decoupe$/, "L'angle ACB est droit (cercle de Thalès) ; le rayon [OC] le coupe en deux parties."],
+    [/^sur-cercle$/, "C est sur le cercle de diamètre [AB] seulement si l'angle en C est droit : compare AC² + BC² et AB²."],
+    [/^long-cercle$/, "Pour que C soit sur le cercle, l'angle droit doit être en C : [AB] est l'hypoténuse, BC² = AB² − AC²."],
+    [/^rayon-circ$/, "Le centre du cercle circonscrit d'un triangle rectangle est le milieu de l'hypoténuse : calcule d'abord l'hypoténuse (Pythagore)."],
   ],
   volcone: [
     [/^pyr-apotheme$/, "La hauteur SO n'est pas donnée : calcule-la avec Pythagore dans le triangle SOM (OM = demi-côté), puis V = ⅓ · aire de la base · hauteur."],
@@ -2615,6 +2627,6 @@ if (typeof ACTIVE !== "undefined" && typeof window !== "undefined") { const vu =
   for (const id of ids) {
     if (typeof HINTS !== "undefined" && id in HINTS) { const h0 = HINTS[id]; Object.defineProperty(HINTS, id, { configurable: true, enumerable: true, get: () => { const t = cur(id); return t && t.hint ? t.hint : h0; }, set: (v) => { Object.defineProperty(HINTS, id, { value: v, writable: true, configurable: true, enumerable: true }); } }); }
     const L = typeof LESSONS !== "undefined" && LESSONS[id];
-    if (L) for (const k of ["regle", "exemple", "piege"]) { const v0 = L[k]; Object.defineProperty(L, k, { configurable: true, enumerable: true, get: () => { const t = cur(id); return t && t.lesson && t.lesson[k] !== undefined ? t.lesson[k] : v0; } }); }
+    if (L) for (const k of ["titre", "regle", "exemple", "piege"]) /* 12.12 : titre propre à la classe (cercthales 11e sans « tangente ») */ { const v0 = L[k]; Object.defineProperty(L, k, { configurable: true, enumerable: true, get: () => { const t = cur(id); return t && t.lesson && t.lesson[k] !== undefined ? t.lesson[k] : v0; } }); }
   }
 })();
