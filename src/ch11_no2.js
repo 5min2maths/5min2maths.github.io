@@ -445,7 +445,7 @@
    registre VARX soit le même dans toutes les classes. */
 (function () {
   if (typeof VARX === "undefined") return;
-  for (const id of ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop"]) for (const lv of [1, 2, 3]) {
+  for (const id of ["rel", "fracadd", "fracmul", "fracops", "fracconv", "puiss", "sci", "scicalc", "racprop", "rac" /* 12.12 (commentaire rac-2-tj5) */]) for (const lv of [1, 2, 3]) {
     const f = () => (typeof NO11 === "function" ? NO11(id, lv) : null); f.co = [11]; f.only = true;
     VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
   }

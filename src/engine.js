@@ -1419,7 +1419,7 @@ const Engine = {
        automatisme de 9e-10e (« 3x + 9 = 33 », « calcule 4 - 5x pour x = -4 », « 3/4 de 200 CHF ») : en 11e, le niveau 1
        tire les formes du niveau 2 (le code de la question reste reproductible : …-2-…). La 9e et la 10e ne changent pas.
        rel n'y est pas : son niveau 2 tire déjà le niveau 3 en 11e (UP2 ci-dessous). */
-    const UP11 = ["prio", "rac", "carres", /* 01.12 b : vol retiré (D311, 3D de 11e) ; 01.12 : pyth, pythfig retirés (PY11, niveaux de 11e) */
+    const UP11 = ["prio", /* 12.12 : rac retiré (NO11, niveaux de 11e ; commentaire rac-2-tj5 « Niv1 » sur l'encadrement entre deux entiers servi au niveau 2) */ "carres", /* 01.12 b : vol retiré (D311, 3D de 11e) ; 01.12 : pyth, pythfig retirés (PY11, niveaux de 11e) */
       "valnum", /* 01.12 : vitesse retiré (PR11) */ "litelab", "reduire", "monomes", "distrib", "pctvar"];
     /* 01.12 (1. Nombres et opérations de 11e « prêt pour le test », NO11 dans src/riche_11c.js) : fracadd, fracconv, fracmul,
        fracops, puiss, sci, scicalc retirés d'UP11 (formes de 11e par niveau, niveau 1 = automatisme de 11e). */

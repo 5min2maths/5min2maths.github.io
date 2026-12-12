@@ -2601,6 +2601,14 @@ function screenEvacomResult() {
   add("scicalc", 1, [old("scicalc", 1, ["prod"]), old("scicalc", 1, ["quot"]), old("scicalc", 1, ["prod-renorm"]), old("scicalc", 2, ["prodneg", "carre"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
   add("scicalc", 2, [old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"]), old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
   add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
+  /* 12.12 (commentaire rac-2-tj5, 11e : « Niv1 » sur « √33 est entre deux entiers consécutifs : donne le plus petit », servi au
+     niveau 2 ; la 11e tirait le niveau 2 pour les deux premiers niveaux, UP11) : grille de 11e. N1 = une application directe
+     (encadrer entre deux entiers, racine d'un décimal, d'une fraction, racine cubique, côté d'un carré d'aire donnée) ;
+     N2 = deux étapes (arête d'un cube, périmètre à partir de l'aire, erreur à trouver) ; N3 = problèmes (inchangé). La racine
+     d'un carré parfait seule (« √49 ») reste en 10e. */
+  add("rac", 1, [old("rac", 2, ["encadrer"]), old("rac", 1, ["racine-decimal"]), old("rac", 1, ["racine-fraction"]), old("rac", 1, ["racine-cubique"]), old("rac", 1, ["carrelage", "jardin", "terrain"])]);
+  add("rac", 2, [old("rac", 2, ["arete-de", "arete-boite", "arete-aquarium"]), old("rac", 2, ["perimetre-tapis", "perimetre-salle", "perimetre-champ"]), old("rac", 2, ["erreur"])]);
+  add("rac", 3, [old("rac", 3, ["cube-aire"]), old("rac", 3, ["deux-carres"]), old("rac", 3, ["meme-aire-rectangle", "meme-aire-terrasse"])]);
   add("racprop", 1, [old("racprop", 1, ["racine-cubique", "racine-cubique-neg"]), old("racprop", 3, ["carree-cubique"]), old("racprop", 1, ["carre-radical"]), old("racprop", 1, ["produit-entier"]), old("racprop", 2, ["simplifier", "quotient"])]);
   add("racprop", 2, [old("racprop", 2, ["extraire-grand", "simplifier"]), old("racprop", 2, ["extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand"]), old("racprop", 2, ["encadrer-cubique", "encadrer-cubique-neg"]), old("racprop", 3, ["produit-radicaux", "quotient-radicaux"]), old("racprop", 3, ["somme"])]);
   add("racprop", 3, [old("racprop", 3, ["somme-coef"]), old("racprop", 3, ["produit-radicaux", "produit-cubique"]), rationaliser, prodQuot, old("racprop", 3, ["hauteur", "diag-carre"])]);
