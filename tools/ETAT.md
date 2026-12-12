@@ -88,8 +88,10 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Branches ouvertes
 
-- `agent/app-visu9` (worktree `5min2maths-wt/app2`) : visualisations lot 9, **attend la validation de l'enseignant**.
-- `agent/app3` (worktree `5min2maths-wt/app3`) : mine « Creuser encore », attend.
+- `agent/app-visu9` (worktree `5min2maths-wt/app2`) : lot 9 VALIDÉ 12.12 sauf patates (« éléments bien dans les patates ») :
+  placement calculé + test pastille entière, à vérifier puis fusion.
+- `agent/app3` (worktree `5min2maths-wt/app3`) : mine « Creuser encore », ACTIVÉE par l'enseignant le 12.12 (master refusionné
+  6d69621 ; choix validés : ligne = début de l'énoncé, « Encore un ? » au bilan) ; tests + captures puis fusion.
 - `nuit`, `quotidien` : worktrees des routines cron (ne pas supprimer).
 
 ## À décider par l'enseignant (ouvert au 11.12)
