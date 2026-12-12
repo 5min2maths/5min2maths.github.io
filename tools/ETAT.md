@@ -52,6 +52,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    (q-angles-3-1 « O à l'intérieur du triangle ») et n° 2 (leçon cercthales : réciproque, titre sans « tangente ») ; RÉCURRENTS
    (3e signalement) à corriger dans le MOTEUR : « : » de division dans les corrigés (→ ÷) et messages automatiques hors sujet
    (« racine carrée de la bonne réponse », « règles des signes ») sur angles et longueurs ; puis n° 3–10.
+   pythfig (10e) N3 : ajouter l'étape « plan » aux anciennes formes (décidé 12.12, comme les formes neuves).
    2e Collège (enseignant 12.12) : v27-cart-inv, evidence-zeros, v27-hom-expr, robinet-vidange → N2 ; div-x2, bij-canonique,
    troisieme-angle, parallelogramme gardés au N1 (+ figure parallelogramme) — transmis à l'agent en cours.
 0 ter. /app **visualisations au centre** (enseignant, 12.12 matin, complète la décision du 11.12 soir ; commentaire 11.12 20:21) :
@@ -100,7 +101,6 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## À décider par l'enseignant (ouvert au 11.12)
 
-- pythfig (10e) : anciens N3 sans étape « plan » (seules les formes neuves l'ont) ; figure N1 → file des agents.
 - Domaine Infomaniak ; mentions légales (nom, adresse, contact) ; lettre à la direction.
 - Décisions plus anciennes encore ouvertes (poids, hors programme France, Tle) : voir le journal archivé,
   sections « À décider » ; /entretien les repasse et ne garde ici que celles qui tiennent encore.
