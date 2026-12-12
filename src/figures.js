@@ -631,9 +631,9 @@ const FIG = (() => {
     } else for (const [x, y, z, w, d, h] of boxes) {
       g += F([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], "f-shape2") + F([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], "f-shape2") + F([[x, y, z], [x + w, y, z], [x + w, y, z + h], [x, y, z + h]], "f-shape");
     }
-    if (kind === "marches") { const lab = (v) => v + U, p1 = Pr(0, 0, o.h1 / 2), pa = Pr(o.a / 2, 0, 0), pb = Pr(o.a + o.b / 2, 0, 0), p2 = Pr(o.a + o.b, 0, o.h2 / 2), pd = Pr(o.a + o.b, o.l / 2, o.h2);
+    if (kind === "marches") { const lab = (v) => v + U, p1 = Pr(0, 0, o.h1 / 2), pa = Pr(o.a / 2, 0, 0), pb = Pr(o.a + o.b / 2, 0, 0), p2 = Pr(o.a + o.b, o.l, o.h2 / 2), pd = Pr(o.a + o.b, o.l / 2, 0); /* h2 à droite de l'arête arrière, profondeur sous l'arête du bas : hors des traits */
       g += t(f1(p1[0] - 7), f1(p1[1] + 5), lab(o.h1), "f-txt", "end", 13) + t(pa[0], f1(pa[1] + 17), lab(o.a), "f-txt", "middle", 13) + t(pb[0], f1(pb[1] + 17), lab(o.b), "f-txt", "middle", 13)
-        + t(f1(p2[0] + 7), f1(p2[1] + 5), lab(o.h2), "f-txt", "start", 13) + t(f1(pd[0] + 8), f1(pd[1] - 2), lab(o.l), "f-txt", "start", 13);
+        + t(f1(p2[0] + 7), f1(p2[1] + 5), lab(o.h2), "f-txt", "start", 13) + t(f1(pd[0] + 6), f1(pd[1] + 14), lab(o.l), "f-txt", "start", 13);
       return svg(300, Math.round(y0 + 30), g, "deux pavés côte à côte, de même profondeur (deux marches)"); }
     /* cotes : arêtes verticales avant gauche (hauteur de chaque bloc), largeur dessous, profondeur à droite */
     const [bx, by, bz, bw, bd, bh] = boxes[0], lab = (v) => v + U;
