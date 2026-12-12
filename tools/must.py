@@ -5,7 +5,8 @@ Vingt-trois critères (ROADMAP, « MUST AVANT L'OUVERTURE ») ; périmètre : 11
 en indication (« au mieux »).
   1. Référentiels béton            : lignes « Je sais… » sans question (bientôt), validation de l'enseignant (tools/must_etat.json)
   2. « Je sais… » couverts, formes : part des lignes avec ≥ 9 formes (≈ 3 par niveau ; mesure de tools/jesais.py → suivi/jesais_formes.json)
-  3. Difficulté solide             : notions de l'année conformes à la grille (tools/difficulte.py, sonde v2 du 11.12, relancée si le
+  3. Difficulté solide             : DEPUIS LE 12.12 attributs relus · désaccords expliqués · planche validée (fonction attributs) ;
+                                     en second, la sonde : notions de l'année conformes à la grille (tools/difficulte.py, sonde v2 du 11.12, relancée si le
                                      rapport a plus de 20 h) ; conforme = niveaux qui montent ET majorité des tirages dans la bonne
                                      bande ET pas d'inversion grossière (détail et étalonnage dans l'en-tête de tools/difficulte.py) ;
                                      « montent » donné à part : c'est le signal le plus sûr de la sonde
@@ -41,6 +42,18 @@ def difficulte(cl):
     return (int(m.group(1)), int(m.group(2)), int(mt.group(1)) if mt else None) if m else None
 
 
+def attributs(cl):
+    """12.12 (enseignant : « change l'indicateur ») : critère 3 = attributs relus forme par forme (tools/diff_attr.json),
+    désaccords avec la règle de la grille expliqués (tools/diff_attr_connues.txt, contrôlés par la suite complète),
+    planche validée. La sonde (difficulte.py) reste affichée en second : estimation grossière, pour repérer seulement."""
+    reg = R / "tools" / "diff_attr.json"
+    A = json.loads(reg.read_text(encoding="utf-8")) if reg.exists() else {}
+    F = [v for k, v in A.items() if k.startswith(cl + "|")]
+    con = R / "tools" / "diff_attr_connues.txt"
+    n_div = sum(1 for l in (con.read_text(encoding="utf-8").splitlines() if con.exists() else []) if l.startswith(cl + "|"))
+    return (sum(1 for v in F if v.get("source") == "lu"), len(F), n_div)
+
+
 def main():
     court = "--court" in sys.argv
     E = json.loads((R / "tools" / "must_etat.json").read_text(encoding="utf-8"))
@@ -56,7 +69,7 @@ def main():
         f9 = sum(1 for x in L if x[2] >= 9)
         d = difficulte(cl)
         res.append(dict(nom=nom, cle=key, must=(key, cl, nom) in MUST, n=len(L), b=b, c=len(L0) - len(L), f9=f9, d=d,
-                        ref=E["referentiels_valides"].get(key), pl=E["planches_difficulte_validees"].get(cl),
+                        ref=E["referentiels_valides"].get(key), pl=E["planches_difficulte_validees"].get(cl), at=attributs(cl),
                         faibles=sorted(L, key=lambda x: x[2])[:5]))
     rob = (R / "suivi" / "robot" / "resume.txt")
     rob = rob.read_text(encoding="utf-8").strip() if rob.exists() else "pas de résultat"
@@ -68,10 +81,12 @@ def main():
         m = re.search(r"dont (\d+) grave", lec[-1].read_text(encoding="utf-8"))
         graves = int(m.group(1)) if m else 0
     pc = lambda a, b: f"{100 * a // max(b, 1)} %"
-    out += ["| classe | 1. référentiel (lignes sans question · validé) | 2. lignes ≥ 9 formes | 3. difficulté conforme · planche validée |",
+    out += ["| classe | 1. référentiel (lignes sans question · validé) | 2. lignes ≥ 9 formes | 3. difficulté : attributs relus · désaccords expliqués · planche validée (sonde, pour repérer) |",
             "|---|---|---|---|"]
     for r in res:
-        d = f"{r['d'][0]}/{r['d'][1]} notions ({pc(r['d'][0], r['d'][1])}) ; niveaux qui montent {r['d'][2]}/{r['d'][1]}" if r["d"] else "?"
+        sd = f"sonde {r['d'][0]}/{r['d'][1]}" if r["d"] else "sonde ?"
+        lu, tot, nd = r["at"]
+        d = (f"attributs {lu}/{tot} relus · {nd} désaccords expliqués" if tot else "attributs pas encore relus") + f" ({sd})"
         out.append(f"| {'**' + r['nom'] + '**' if r['must'] else r['nom'] + ' (au mieux)'} | {r['b']} bientôt, {r['c']} en classe · {'oui' if r['ref'] else 'non' if r['ref'] is False else '–'} | "
                    f"{r['f9']}/{r['n']} ({pc(r['f9'], r['n'])}) | {d} · {'oui' if r['pl'] else 'non' if r['pl'] is False else '–'} |")
     out += ["", f"4. Réponses : {rob} ; tests de la nuit : {tn} ; recalcul indépendant : {E['recalcul_reponses']}",
@@ -95,9 +110,10 @@ def main():
         print(f"  MUST 11.01 (J-{j}) — classes du must :")
         for r in res:
             if r["must"]:
-                d = f"{pc(r['d'][0], r['d'][1])}, niveaux qui montent {pc(r['d'][2] or 0, r['d'][1])}" if r["d"] else "?"
+                lu, tot, nd = r["at"]
+                d = f"attributs {lu}/{tot} relus, {nd} désaccords expliqués" if tot else "attributs pas encore relus"
                 print(f"    {r['nom']:4} réf. {'validé' if r['ref'] else 'à valider'} ({r['b']} bientôt) · formes ≥ 9 : {pc(r['f9'], r['n'])} · "
-                      f"difficulté conforme : {d} ({'planche validée' if r['pl'] else 'planche à valider'})")
+                      f"difficulté : {d} ({'planche validée' if r['pl'] else 'planche à valider'})")
         fr = ", ".join(f"{r['nom']} {pc(r['d'][0], r['d'][1]) if r['d'] else '?'}" for r in res if not r["must"])
         print(f"    France (au mieux), difficulté conforme : {fr}")
         print(f"    Réponses : robot {rob.split(':', 1)[-1].strip()[:90]} · Progression iPhone : {E['progression_iphone'][:10]} · "

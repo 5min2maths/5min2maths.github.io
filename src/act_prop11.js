@@ -172,7 +172,10 @@
       g += '<line x1="' + gx(0) + '" y1="' + gy(0) + '" x2="' + gx(3) + '" y2="' + gy(240) + '" class="f-line" stroke-dasharray="4 3"/>';
       g += '<line x1="' + gx(x) + '" y1="' + gy(0) + '" x2="' + gx(x) + '" y2="' + gy(D) + '" class="f-accent" stroke-width="1.5"/><line x1="' + gx(0) + '" y1="' + gy(D) + '" x2="' + gx(x) + '" y2="' + gy(D) + '" class="f-accent" stroke-width="1" stroke-dasharray="2 2"/>';
       g += '<circle cx="' + gx(x) + '" cy="' + gy(D) + '" r="5" class="f-dot"/>';
-      g += '<text x="' + Math.min(gx(x) + 8, 250) + '" y="' + (gy(D) - 8) + '" class="f-accent f-txt" font-size="13">' + dec(D) + " km</text>";
+      /* 12.12 (robot, vitesse-4) : au-dessus à droite, l'étiquette tombait sur la droite pointillée qui monte. Côté libre de
+         la droite : en dessous à droite ; à droite du graphique (plus de place), au-dessus à gauche. */
+      g += x >= 2.25 ? '<text x="' + (gx(x) - 8) + '" y="' + (gy(D) - 8) + '" class="f-accent f-txt" text-anchor="end" font-size="13">' + dec(D) + " km</text>"
+        : '<text x="' + (gx(x) + 8) + '" y="' + (gy(D) + 17) + '" class="f-accent f-txt" font-size="13">' + dec(D) + " km</text>";
       return '<svg class="fig" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="distance parcourue à 80 km/h en fonction de la durée">' + g + "</svg>";
     },
   };
