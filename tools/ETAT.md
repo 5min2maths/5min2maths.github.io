@@ -137,6 +137,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 soir (/contenu, agent/contenu, non fusionnée)** : lecteur critique 11e ch. 7 traité (O intérieur angles-3-1, Retiens
+  cercthales avec réciproque et OC = rayon, angle-chaine vrai N3, indices par forme) ; moteur : messages racine / signe seulement
+  si le contexte s'y prête, « a : b = c » en texte → ÷. 10e : N1–N3 de pyth / pythfig arrondis, exact √n au niveau 4 ; pythfig N3
+  avec plan. Retours A/B/C : défi ∛2·∛4 retiré, nombres proposés en pastilles maths (pas gras), volcomp N1 direct. À décider :
+  planche controle/contenu_12-12_soir. Rapport archive/contenu_lecteur7_12-12.md.
+
 - **12.12 (/app, agent/app, non fusionnée)** : « 0 ter » fait : séance « 👁 Visualisation » dans la rotation (visuPick, 14 jours,
   élève faible 2 questions), plein écran (séance, Rappel, 👁 des « Je sais… »), Rappel allégé, bilan à une carte (installer >
   partage ?p=1 > Plus de défi > Me tester > bonus). 102 visualisations activées, 21 écartées (planche controle/app_12-12, avis
@@ -177,4 +183,3 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   file d'envoi hors ligne (MUST 7), codes figés France (MUST 20), correctif rapide (MUST 16).
 - **11.12 (/contenu)** : grille N1–N3 en 10e (32 notions) et 2e Collège (23 notions) ; N1 mâchés en 11e ; N3 de 9e durcis ;
   sysgraph 1re. Rapports dans `tools/archive/contenu_*_11-12.md`.
-- **08.12 soir** : publication 2829974.
