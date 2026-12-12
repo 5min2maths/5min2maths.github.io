@@ -45,7 +45,10 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (un à la fois, dans cet ordre)
 
-0. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
+0. /contenu **17 commentaires non traités du 10–11.12** (erreurs visibles d'abord : vol-1 et disque-2 au-dessus du niveau 10e,
+   hist-142 réponse dans l'énoncé, eqverif-3 1re réponse souvent juste, volcone-3 rappel hors sujet, racprop-3 essai sur figure, réponses
+   décimales cur-mere / motifs, derivref-3 calcul refusé, débordements) ; puis lignes `tools/commentaires_traites.txt` et suivi.py.
+0 bis. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
    Restent en classe : constructions, perspective, tangente (11ES2.04, décision du 30.11). Système résolu graphiquement : reste @?.
@@ -94,6 +97,8 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 matin (enseignant)** : diamants de difficulté LAISSÉS affichés ; consolider la grille N1–N3 de notre côté, ajuster
+  plus tard avec l'usage. Critère de réussite = diffusion naturelle depuis quelques groupes → qualité maximale à l'ouverture.
 - **12.12 matin (session principale)** : agent/couverture FUSIONNÉE (correctif app.js « pas d'échange d'automatisme juste après la
   leçon » validé). Enseignant « tout ok » : litconv N3 garde interp-groupe / erreur / compare ; proba capture et roue-angle en
   « Combien… » validés ; liens de formes volcomp / 11GM1 validés ; lignes « en classe » exerçables → file des agents n° 0.
