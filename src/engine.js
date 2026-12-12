@@ -738,11 +738,11 @@ const FORMATS = {
   app: { label: "🧩 Applications", slots: ["app", "app", "app"], text: "Trois questions de fond." },
   mixte: { label: "⚖️ Mixte", slots: ["drill", "app", "defi"], text: "Automatisme, application, défi." },
   revision: { label: "🧠 Révision", slots: ["rev", "rev", "rev", "rev"], text: "Tes notions à revoir aujourd'hui." },
-  /* 12.12 (/app, décision de l'enseignant : « visualisations au centre », nom « 👁 Visualisation » validé) : séance du jour à part
+  /* 12.12 (/app, décision de l'enseignant : « visualisations au centre », nom « 🎬 Visualisation » validé) : séance du jour à part
      entière (filon, pépites) : une visualisation en plein écran, puis 3 questions sur sa notion (2 pour un élève en grande
      difficulté). Tirée d'office par la rotation (chooseFormat) au bon moment ; jamais sans visualisation non vue depuis
      VISU_GAP jours (Engine.visuPick) ; seulement les visualisations contrôlées en plein écran (VISU.FORMAT, src/visu.js). */
-  visu: { label: "👁 Visualisation", slots: ["app", "app", "app"], text: "Une animation, puis 3 questions." },
+  visu: { label: "🎬 Visualisation", slots: ["app", "app", "app"], text: "Une animation, puis 3 questions." },
 };
 const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 };
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
@@ -1754,7 +1754,7 @@ const Engine = {
     let best = null;
     for (const f of Object.keys(FORMATS)) {
       if (exclude.includes(f)) continue;
-      /* 12.12 (/app) : « 👁 Visualisation » seulement s'il reste une visualisation à montrer (visuPick), jamais le jour du
+      /* 12.12 (/app) : « 🎬 Visualisation » seulement s'il reste une visualisation à montrer (visuPick), jamais le jour du
          positionnement ; plus probable au début d'un chapitre « en classe » ou après un échec sur une notion qui en a une. */
       let vp = null;
       if (f === "visu" && (state.placedOn === today || !(vp = this.visuPick(state, today)))) continue;
@@ -1855,7 +1855,7 @@ const Engine = {
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
   fmtText(state, f) { if (f === "visu" && this.struggling(state)) return "Une animation, puis 2 questions."; const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
-  /* 12.12 (/app) : notion et visualisation de la séance « 👁 Visualisation ». Candidates : notions ouvertes déjà travaillées (ou du
+  /* 12.12 (/app) : notion et visualisation de la séance « 🎬 Visualisation ». Candidates : notions ouvertes déjà travaillées (ou du
      chapitre en classe, posées sans leçon) dont une visualisation contrôlée en plein écran (VISU.FORMAT) n'a pas été vue depuis
      VISU_GAP jours (state.visus : nom → dernier jour vu, toutes portes confondues) ni à la dernière séance de ce format
      (state.visuLast : visualisations partagées entre notions, ex. tuyaux = litequiv et compo). Ordre : chapitre en classe >
@@ -1878,7 +1878,7 @@ const Engine = {
     C.sort((a, b) => a.pri - b.pri || (a.vu < b.vu ? -1 : a.vu > b.vu ? 1 : this.rank(state.profile, a.id) - this.rank(state.profile, b.id)));
     return C.length ? { id: C[0].id, anim: C[0].anim, pri: C[0].pri } : null;
   },
-  // Programme de la séance « 👁 Visualisation » : la notion de la visualisation, niveaux 1, 2, 3 (1, 2 en grande difficulté), sans leçon.
+  // Programme de la séance « 🎬 Visualisation » : la notion de la visualisation, niveaux 1, 2, 3 (1, 2 en grande difficulté), sans leçon.
   visuPlan(state) {
     const p = this.visuPick(state);
     if (!p) return null;
@@ -1973,7 +1973,7 @@ const Engine = {
     // Format annoncé la veille au bilan (21.11) : promesse tenue.
     if (!state.today || state.today.date !== today) {
       state.today = { date: today, f: state.tomorrow && state.tomorrow.date === today && FORMATS[state.tomorrow.f] && !(state.tomorrow.f === "defi" && this.struggling(state)) /* revue p5, n° 5 */ ? state.tomorrow.f : this.chooseFormat(state) };
-      /* 12.12 (/app) : « 👁 Visualisation » annoncée la veille, mais plus rien à montrer aujourd'hui (vue entre-temps) : un autre format */
+      /* 12.12 (/app) : « 🎬 Visualisation » annoncée la veille, mais plus rien à montrer aujourd'hui (vue entre-temps) : un autre format */
       if (state.today.f === "visu" && !this.visuPick(state, today)) state.today.f = this.chooseFormat(state, ["visu"]);
     }
     /* revue p6, n° 15 : format tiré avant la fin du positionnement : pas de défi ce jour-là */

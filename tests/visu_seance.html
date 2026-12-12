@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="budget" content="60000">
 <link rel="stylesheet" href="../src/style.css"><body style="width:360px;margin:0;padding:0 8px;box-sizing:border-box">
 <script>
-/* 12.12 (/app, « visualisations au centre », décisions de l'enseignant (a)–(n) du 12.12) : séance « 👁 Visualisation »
+/* 12.12 (/app, « visualisations au centre », décisions de l'enseignant (a)–(n) du 12.12) : séance « 🎬 Visualisation »
    (rotation, choix de la notion, plein écran puis questions, élève faible = séance courte, format masqué sans visualisation),
-   Rappel de cours allégé (Retiens + 👁, sans « Manipule »), 👁 des lignes « Je sais… », calque plein écran, bilan à une
+   Rappel de cours allégé (Retiens + 🎬, sans « Manipule »), 🎬 des lignes « Je sais… », calque plein écran, bilan à une
    seule carte de proposition (installer > partage > Plus de défi > Me tester > bonus), « Plus de défi » (Non = plus jamais),
    lien de partage ?p=1 sans identifiant, arrivée par partage dite une seule fois dans le « open ». */
 window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
@@ -16,7 +16,7 @@ const ok = (c, m) => (c ? log : fails).push((c ? "ok " : "ÉCHEC ") + m);
 const st = (g = 11, sys = "CH") => { const s = Engine.newState({ system: sys, grade: g, track: g >= 12 ? "college" : "co", minutes: 5 }); Engine.autoInit(s); s.placed = true; s.tourDone = true; s.placedOn = addDays(day(), -10); return s; };
 const work = (s, ids) => ids.forEach((id) => Object.assign(s.notions[id], { seen: 3, ok: 2, m: 0.5, status: "encours", last: addDays(day(), -2) }));
 try {
-  ok(FORMATS.visu && FORMATS.visu.label === "👁 Visualisation", "format « 👁 Visualisation » (nom validé le 12.12)");
+  ok(FORMATS.visu && FORMATS.visu.label === "🎬 Visualisation", "format « 🎬 Visualisation » (nom validé le 12.12)");
   ok(Array.isArray(VISU.FORMAT) && VISU.FORMAT.length >= 20 && VISU.FORMAT.every((k) => VISU.TITRES[k]), "VISU.FORMAT : " + (VISU.FORMAT || []).length + " visualisations activées, toutes connues");
   /* 1. choix de la notion */
   state = st(); work(state, ["thales", "eq2", "factor"]);
@@ -57,19 +57,19 @@ try {
   { const b = app.querySelector(".vz-go").getBoundingClientRect(); ok(b.height >= 44, "« À moi » ≥ 44 px"); }
   app.querySelector(".vz-go").click();
   ok(document.getElementById("check") && /eq2|produit/i.test(String(session.plan[0])) && /2 sur 4/.test(app.querySelector(".eyebrow").textContent), "puis la 1re question (étape 2 sur 4) : " + app.querySelector(".eyebrow").textContent.trim().slice(0, 60));
-  /* 5. Rappel de cours : Retiens + 👁, sans « Manipule » */
-  const d = app.querySelector("details.lesson"); ok(d && !d.querySelector(".act-inline") && d.querySelector(".vz-open") && d.querySelector(".rule"), "Rappel de cours : Retiens + 👁, sans défi Manipule");
+  /* 5. Rappel de cours : Retiens + 🎬, sans « Manipule » */
+  const d = app.querySelector("details.lesson"); ok(d && !d.querySelector(".act-inline") && d.querySelector(".vz-open") && d.querySelector(".rule"), "Rappel de cours : Retiens + 🎬, sans défi Manipule");
   d.open = true; d.dispatchEvent(new Event("toggle")); d.querySelector(".vz-open").click();
-  const cal = document.querySelector(".vz-full"); ok(cal && cal.querySelector(".vz-box") && document.getElementById("check"), "👁 du rappel : calque plein écran, question gardée dessous");
+  const cal = document.querySelector(".vz-full"); ok(cal && cal.querySelector(".vz-box") && document.getElementById("check"), "🎬 du rappel : calque plein écran, question gardée dessous");
   cal.querySelector(".vz-close").click(); ok(!document.querySelector(".vz-full") && !document.documentElement.classList.contains("vz-on"), "Fermer : retour à la question");
-  /* table des visualisations arrivée après l'affichage (paquet de la classe) : le rappel ouvert reçoit le 👁 */
-  { const V = VISU.lesson.pyth; delete VISU.lesson.pyth; app.innerHTML = lessonDetails("pyth"); bindLessonOpen(app); const d2 = app.querySelector("details.lesson"); d2.open = true; d2.dispatchEvent(new Event("toggle")); const avant = !!d2.querySelector(".vz-open"); VISU.lesson.pyth = V; window.dispatchEvent(new Event("m2m-pack")); ok(!avant && !!d2.querySelector(".vz-open") && !d2.querySelector(".act-inline"), "rappel ouvert mis à jour (👁) quand la visualisation arrive"); }
+  /* table des visualisations arrivée après l'affichage (paquet de la classe) : le rappel ouvert reçoit le 🎬 */
+  { const V = VISU.lesson.pyth; delete VISU.lesson.pyth; app.innerHTML = lessonDetails("pyth"); bindLessonOpen(app); const d2 = app.querySelector("details.lesson"); d2.open = true; d2.dispatchEvent(new Event("toggle")); const avant = !!d2.querySelector(".vz-open"); VISU.lesson.pyth = V; window.dispatchEvent(new Event("m2m-pack")); ok(!avant && !!d2.querySelector(".vz-open") && !d2.querySelector(".act-inline"), "rappel ouvert mis à jour (🎬) quand la visualisation arrive"); }
   /* la leçon garde la visualisation dans « Visualise » */
-  state = st(); screenLesson("eq2", () => 0, true); app.querySelector("#pc button").click(); ok(app.querySelector("#s1v") && !app.querySelector("#s1v").hidden, "leçon : « 👁 Visualise » toujours là (d)");
-  /* 6. Ma progression : 👁 sur les lignes qui ont une visualisation */
-  state = st(); screenProgress(); const eyes = app.querySelectorAll(".js-row .vz-open"); ok(eyes.length >= 3, "Ma progression : " + eyes.length + " lignes « Je sais… » avec 👁");
-  eyes[0].click(); ok(document.querySelector(".vz-full .vz-box"), "👁 d'une ligne : calque plein écran"); document.querySelector(".vz-full .vz-close").click();
-  { const r = eyes[0].getBoundingClientRect(); ok(r.height >= 44 && r.width >= 44, "👁 ≥ 44 × 44 px"); }
+  state = st(); screenLesson("eq2", () => 0, true); app.querySelector("#pc button").click(); ok(app.querySelector("#s1v") && !app.querySelector("#s1v").hidden, "leçon : « 🎬 Visualise » toujours là (d)");
+  /* 6. Ma progression : 🎬 sur les lignes qui ont une visualisation */
+  state = st(); screenProgress(); const eyes = app.querySelectorAll(".js-row .vz-open"); ok(eyes.length >= 3, "Ma progression : " + eyes.length + " lignes « Je sais… » avec 🎬");
+  eyes[0].click(); ok(document.querySelector(".vz-full .vz-box"), "🎬 d'une ligne : calque plein écran"); document.querySelector(".vz-full .vz-close").click();
+  { const r = eyes[0].getBoundingClientRect(); ok(r.height >= 44 && r.width >= 44, "🎬 ≥ 44 × 44 px"); }
   /* 7. bilan : une seule carte de proposition */
   const bil = (setup) => { state = st(); setup && setup(); session = { fmt: "app", plan: ["eq2|1|app", "eq2|2|app", "eq2|3|app"], i: 3, score: 3, answered: 3, tried: 3, solvedN: 3, firstN: 3, start: Date.now() - 300000, elo0: state.elo.r, ids: new Set(["eq2"]), res: { eq2: { ok: 3, n: 3 } } }; screenSummary(); return [...app.children].filter((e) => e.matches(".prop-card, .install-card, #curbonus")); };
   UI.installed = true; uiSave();

@@ -1258,7 +1258,7 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .ecran-tablette .scratch canvas { height: 380px; }
 .ecran-ordi .scratch canvas { height: min(440px, 55vh); }
 .ecran-2col .q-l .scratch { margin-top: 12px; }
-/* 30.11 : visualisations animées (src/visu.js, « 👁 Visualise » en tête des leçons actives, liens …/#v-debit, …/#v-revol) */
+/* 30.11 : visualisations animées (src/visu.js, « 🎬 Visualise » en tête des leçons actives, liens …/#v-debit, …/#v-revol) */
 .vz-step { gap: 6px; }
 .vz-sens { margin: 0; font-weight: 700; color: var(--blue); }
 .vz-fig { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
