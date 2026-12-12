@@ -1947,7 +1947,7 @@ function screenStats(back) {
 }
 
 // ---------------- En ce moment en classe (13.11) ----------------
-const nLabel = (id) => { const n = NOTIONS.find((x) => x.id === id), p = typeof state !== "undefined" && state && state.profile; if (!n) return id; return p && p.system === "FR" && n.labelG && n.labelG[p.grade] ? n.labelG[p.grade] : p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label; }; /* 04.12 : labelG = libellé propre à une classe française */ /* 26.11 (revue p3) : libellé du collège / de la 2nde français (labelFR) */
+const nLabel = (id) => { const n = NOTIONS.find((x) => x.id === id), p = typeof state !== "undefined" && state && state.profile; if (!n) return id; const tc = p && typeof txtCO === "function" ? txtCO(p, id) : null; /* 12.12 (lecteur 11e ch. 7, n° 2) : libellé propre à la classe (TXT_CO, « Cercle de Thalès » sans tangente en 11e), comme Engine.catalog */ if (tc && tc.label) return tc.label; return p && p.system === "FR" && n.labelG && n.labelG[p.grade] ? n.labelG[p.grade] : p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label; }; /* 04.12 : labelG = libellé propre à une classe française */ /* 26.11 (revue p3) : libellé du collège / de la 2nde français (labelFR) */
 function nowCard() {
   if (!Engine.nowActive(state)) return `<div class="stack now-in"><div class="eyebrow">📚 En ce moment en classe</div>
     <p class="small">Dis-moi ce que tu étudies en classe en ce moment : tes séances s'y concentreront.</p><button class="btn-primary btn-big" id="nowpick">Choisir mon chapitre</button></div>`;

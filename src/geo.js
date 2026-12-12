@@ -243,7 +243,9 @@ const GF = {
   diam(cAng, { lA = "", lB = "", lAC = "", lBC = "", lAB = "", center = false, lACO = "", lBCO = "", right = false, lOC = "" } = {}) {
     const t = (cAng * Math.PI) / 180, g = GEO().pt("A", -1, 0).pt("B", 1, 0).pt("C", Math.cos(t), Math.sin(t)).circle([0, 0], 1, "f-soft").poly(["A", "B", "C"]);
     if (right && !lACO && !lBCO) g.right("C", "A", "B");
-    g.side("A", "C", lAC).side("B", "C", lBC).side("A", "B", lAB, { inside: true });
+    g.side("A", "C", lAC).side("B", "C", lBC);
+    if (lOC) g.side([0, 0], [1, 0], lAB); /* 12.12 : [OC] part du milieu de [AB] : la cote de [AB] va sous [OB], loin de [OC] */
+    else g.side("A", "B", lAB, { inside: true });
     if (lA) g.angle("A", "B", "C", lA, { r: 24 });
     if (lB) g.angle("B", "C", "A", lB, { r: 24 });
     if (center || lACO || lBCO) g.pt("O", 0, 0).dot("O");
