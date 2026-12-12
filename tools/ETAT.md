@@ -121,6 +121,9 @@ notion sphère : retirer les questions sur les plans (sans sphère).
   affichée ; probleme_semaine, seance, interface, ecrans, fumee verts).
 - **12.12 (session principale)** : lot 9 de visualisations FUSIONNÉ (allumettes, niveler, semblables, diagpave, patates, branche,
   membres ; patates : placement calculé, pastilles entières dans leur région, captures 5 couples). Rapport archive/app_visu9_10-12.md.
+- **12.12 (enseignant) : lecture critique élargie le week-end** : 11e ch. 8–12 le 12.12 (suivi/lectures/2026-12-12_11e_ch*.md), 1re Collège
+  ch. 1–10 le 13.12 à 8 h (cron ponctuel, une lecture à la fois) ; puis 10e et 9e quelques chapitres par jour. Tri : graves et
+  récurrents d'abord (moteur). Rotation 11e remise au ch. 1 (relecture après corrections).
 - **12.12 (enseignant)** : PAS de publication le 12.12 ; UNE seule le 13.12 au soir (tout ce qui est fusionné d'ici là).
 - **12.12 matin (enseignant)** : 🔁 Changer gardé, la rotation fait le travail (format visualisation tiré d'office). Inventaire
   des fonctions cachées : les trois (Plus de défi, Me tester au bilan, Envoyer à un copain) AJOUTÉS au lot /app.
