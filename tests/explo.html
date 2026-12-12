@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Exploration (histoire des maths, grades, carte collector) et questions curieuses.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : explo, curieux.
+     (mécanisme : tests/lot.js). Sections : explo, curieux, curieux_retours (12.12).
      Une seule section : explo.html#section=explo -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -121,6 +121,17 @@ try{
  document.body.insertAdjacentHTML("beforeend","<pre id=log>"+log.join("\n")+"</pre>");
 }catch(e){fails.push("EXC "+e.message+" "+e.stack)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
+});
+/* ======== curieux_retours (12.12) : cur-mere-pfh (Tle FR, « proposer plutôt environ une chance sur deux car c'est très proche ») ;
+   cur-romainfacade-3i (10e, « réponse sort du cadre » : une seule longue formule ne passe pas à la ligne à 360 px). ======== */
+Lot.section("curieux_retours", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); };
+try {
+  for (let sd = 1; sd <= 40; sd++) { const q = Curieux.build("mere", sd); ok(q.bet.choices[q.bet.good] === "environ une chance sur deux", "mere " + sd + " : bonne réponse du pari « " + q.bet.choices[q.bet.good] + " »"); }
+  const longue = (t) => [...String(t).matchAll(/\\\(([\s\S]*?)\\\)/g)].map((m) => m[1].replace(/\\text\{'\}/g, "'").replace(/\\[a-z]+|[{}]/g, "")).filter((f) => f.length > 34);
+  for (let sd = 1; sd <= 60; sd++) { const q = Curieux.build("romainfacade", sd); const L = longue(q.q).concat(longue(q.reveal)); ok(!L.length, "romainfacade " + sd + " : formule trop longue pour 360 px : " + L[0]); }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 20).join("\n") : "OK mere (40 tirages), romainfacade (60 tirages)";
 });
 Lot.lance();
 </script>
