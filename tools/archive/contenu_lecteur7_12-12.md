@@ -55,3 +55,21 @@ hypoténuse). Les ctx ne changent pas : difficulte_exp et suisse_ref non concern
 - Défi angles-4-1 et Devine / Manipule de la leçon angles (seulement les parallèles) : audit des défis.
 - Point 4 (lignes « en classe » exerçables, 9e) : pas fait ce soir.
 - Retour « Exact ! » des leçons : formules coupées ligne par ligne à 360 px (déjà avant, racprop) : à regarder côté /app.
+
+## Tests
+
+- Pages ciblées (27) : 4 échecs, tous expliqués et traités.
+  - `enonces` (section pi_10e) : vérifiait la décision du 28.11 (√n exact en 10e) ; elle suit maintenant celle du 12.12 :
+    aucune valeur exacte en √ de N1 à N3, exactes au niveau 4 (44 sur 160 tirages).
+  - `suisse` et `france` : références régénérées (105 notions-profils CH, 55 FR). Toutes les causes ont été vérifiées :
+    - pastilles de nombres (deccomp, diagr, divcrit, ensco, ensembles, eqverif, fracconv, relrep, rel, absval, contrex,
+      simil, ineq1, multdiv, fracrep, fracsimp, pct, reladd, automat) ;
+    - « ÷ » en texte (rotation : « 360° ÷ 12 = 30° » au lieu d'un « : » coupé) ;
+    - angles et cercthales (aussi en MP et en France, générateurs partagés : pièges et indices reformulés, « co-intérieurs »
+      au lieu de « co-internes », aucun des deux termes au programme français) ;
+    - pyth / pythfig en 10e ; volcomp en 11e.
+    Les deux défis exacts 10e prenaient la place des défis de niveau 4 de la 11e et au-delà : `PX` ne filtrait pas
+    (co sur l'objet, pas sur la fonction), d'où un `co = [10]` explicite.
+  - `plusdefi` (9e) : sur master, un seul élève simulé sur 15 n'était pas au plancher ; la retouche de contenu 9e a déplacé
+    sa trajectoire. Ajout de candidats (graines 10–12), critères et seuil +40 inchangés (9e retient irrégulier graine 10, +98).
+    **Signal pour /entretien** : en 9e, 14 élèves moyens simulés sur 15 finissent au plancher après 5 semaines.
