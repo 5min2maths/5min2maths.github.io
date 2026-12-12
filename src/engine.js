@@ -299,10 +299,10 @@ const HINT_VAR = {
     [/^perim-carre$/, "Le côté est la racine carrée de l'aire ; le périmètre vaut 4 côtés."],
   ],
   angles: [
-    /* 12.12 (lecteur critique 11e ch. 7, n° 8) : un indice par forme ; « co-intérieurs » partout (comme le Retiens) */
+    /* 12.12 (lecteur critique 11e ch. 7, n° 8) : un indice par forme ; 12.12 (enseignant) : pas de nom « co-intérieurs » (hors théorie de 11e), la situation est décrite */
     [/^para-triangle$/, "h ∥ (BC) : en A, l'angle entre h et [AB] est alterne-interne avec l'angle ABC. Les trois angles en A forment un angle plat."],
     [/^chaine-cercle$/, "OA = OB = OC (rayons) : les triangles AOB et BOC sont isocèles. L'angle au centre BOC vaut le double de l'angle inscrit BAC."],
-    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation(?!-cercle)|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; angles co-intérieurs supplémentaires (180°)."],
+    [/^(alternes|co-internes|correspondants|alternes-externes|deux-etapes|equation(?!-cercle)|paralleles-ou-non|chaine-proprietes|para-)/, "Avec deux parallèles : angles correspondants et alternes-internes égaux ; deux angles entre les parallèles, du même côté de la sécante, supplémentaires (180°)."],
     [/^(plat|plat-trois|adjacent)$/, "Des angles adjacents qui forment un angle plat ont pour somme 180°."],
     [/^oppose$/, "Deux angles opposés par le sommet sont égaux."],
     [/^propriete$/, "Regarde la position des deux angles : un sommet commun ? un côté commun ? forment-ils ensemble un angle plat ?"],

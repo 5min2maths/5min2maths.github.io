@@ -127,12 +127,12 @@
       /* 25.11 (audit de niveau 11e) : angles internes du même côté (supplémentaires) et alternes-externes (égaux). */
       () => { const a = R.int(32, 72), co = R.rand() < 0.55, [r1, r2] = co ? pk([[1, 4], [2, 3]]) : pk([[3, 1], [4, 2]]), g = rv(a, r1), v = rv(a, r2);
         return Qv("Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. Un angle mesure " + deg(g) + ". Combien mesure l'angle marqué « ? » ?", v,
-          co ? "Les deux angles sont entre les parallèles, du même côté de la sécante (angles co-intérieurs) : ils sont supplémentaires, " + M("180° - " + g + "° = " + v + "°") + "."
+          co ? "Les deux angles sont entre les parallèles, du même côté de la sécante : ils sont supplémentaires (leur somme vaut 180°), " + M("180° - " + g + "° = " + v + "°") + "."
             : "Les deux angles sont à l'extérieur des parallèles, de part et d'autre de la sécante (alternes-externes) : ils sont égaux, " + deg(v) + ".",
           { ctx: co ? "co-internes" : "alternes-externes", shownOk: !co, fig: par(a, [[0, r1, g + "°"], [1, r2, "?"]]),
             guide: co ? [GS("Les deux angles sont entre les parallèles, du même côté de la sécante. Quelle est leur somme ?", 180, "180° : ils sont supplémentaires."), GS("Mesure de « ? » ?", v, deg(v) + ".")]
               : [GS("Les deux angles sont à l'extérieur des parallèles, de part et d'autre de la sécante : alternes-externes, donc égaux. Mesure de « ? » ?", v, deg(v) + ".")],
-            traps: [TR(co ? g : 180 - g, co ? "Co-intérieurs (du même côté, entre les parallèles) : les angles ne sont pas égaux, ils sont supplémentaires (somme 180°)." : "Alternes-externes : les angles sont égaux (pas supplémentaires).")] }); },
+            traps: [TR(co ? g : 180 - g, co ? "Entre les parallèles, du même côté de la sécante : les angles ne sont pas égaux, ils sont supplémentaires (somme 180°)." : "Alternes-externes : les angles sont égaux (pas supplémentaires).")] }); },
       () => { const ins = R.int(18, 80), dir = R.rand() < 0.5;
         return dir ? Qv(OC + "L'angle inscrit " + M("\\widehat{ACB}") + " mesure " + deg(ins) + ". Combien mesure l'angle au centre " + M("\\widehat{AOB}") + " qui intercepte le même arc ?", 2 * ins, "Théorème de l'angle inscrit : l'angle au centre vaut le double de l'angle inscrit, " + M("2 \\cdot " + ins + "° = " + 2 * ins + "°") + ".",
             { ctx: "centre", fig: FIG.circleAngles("?", ins + "°"), guide: [GS("Angle au centre = 2 × angle inscrit. Calcule-le.", 2 * ins, deg(2 * ins) + ".")], traps: [TR(ins / 2, "C'est l'inverse : l'angle au CENTRE est le double de l'angle inscrit."), TR(ins, "Ils interceptent le même arc, mais l'angle au centre vaut le double.")] })
@@ -432,14 +432,14 @@
     const v = rv(a, r1), nm = pk(["Léa", "Noé", "Inès", "Yanis", "Maël"]), good = cas === "sans-para" ? 2 : cas === "co-int" ? 3 : 1;
     const opts = [["oui, la justification est correcte", good === 1, good === 2 ? "l'énoncé ne dit pas que les droites sont parallèles." : "ces deux angles ne sont pas " + nom + " : ils sont du même côté de la sécante, entre les droites."],
       ["non : rien ne dit que " + M("d_1") + " et " + M("d_2") + " sont parallèles", good === 2, "l'énoncé dit que les droites sont parallèles."],
-      ["non : ces deux angles sont supplémentaires (co-intérieurs), pas égaux", good === 3, good === 1 ? "ils sont bien " + nom + " : égaux." : "ils seraient égaux si les droites étaient parallèles ; le problème est ailleurs."]];
+      ["non : ces deux angles (entre les parallèles, du même côté de la sécante) sont supplémentaires, pas égaux", good === 3, good === 1 ? "ils sont bien " + nom + " : égaux." : "ils seraient égaux si les droites étaient parallèles ; le problème est ailleurs."]];
     const sol = good === 1 ? "Les droites sont parallèles et les angles sont " + nom + " : ils sont égaux, " + M("β = " + v + "°") + "."
       : good === 2 ? "La propriété des angles " + nom + " ne vaut que pour des droites PARALLÈLES ; ici, rien ne le dit (« ça a l'air parallèle » ne suffit pas)."
-      : "Les deux angles sont entre les parallèles, du même côté de la sécante : co-intérieurs, donc " + M("β = 180° - " + v + "° = " + (180 - v) + "°") + ".";
+      : "Les deux angles sont entre les parallèles, du même côté de la sécante : ils sont supplémentaires, donc " + M("β = 180° - " + v + "° = " + (180 - v) + "°") + ".";
     return choose((para ? "Les droites " + M("d_1") + " et " + M("d_2") + " sont parallèles. " : "Deux droites " + M("d_1") + " et " + M("d_2") + " sont coupées par une sécante. ") + nm + " écrit : « " + M("β = " + v + "°") + " (angles " + nom + ") ». Sa justification est-elle correcte ?", opts, sol,
       { ctx: "justif-vf", fig: par(a, [[0, r1, v + "°"], [1, r2, "β"]]), guide: [GS("L'énoncé dit-il que les droites sont parallèles ? (1 = oui, 2 = non)", para ? 1 : 2, para ? "Oui." : "Non : c'est pourtant nécessaire."), GS("Numéro de la bonne réponse ?", good, "(" + good + ").")] }); };
   const JREL = [["opposés par le sommet", 1], ["alternes-internes, formés par deux parallèles et une sécante", 1], ["correspondants, formés par deux parallèles et une sécante", 1],
-    ["co-intérieurs (entre deux parallèles, du même côté de la sécante)", 2], ["adjacents et forment ensemble un angle plat", 2], ["les deux angles aigus d'un triangle rectangle", 4],
+    ["entre deux parallèles, du même côté de la sécante", 2], ["adjacents et forment ensemble un angle plat", 2], ["les deux angles aigus d'un triangle rectangle", 4],
     ["l'angle inscrit " + M("α") + " et l'angle au centre " + M("β") + " interceptent le même arc", 3]];
   const justifRel = () => { const [d, g] = pk(JREL), rel = ["α = β", "α + β = 180°", "β = 2α", "α + β = 90°"];
     const why = { 1: "ces angles ont la même mesure.", 2: "ces angles sont supplémentaires (somme 180°).", 3: "l'angle au centre est le double de l'angle inscrit.", 4: "les deux angles aigus d'un triangle rectangle sont complémentaires (somme 90°)." };

@@ -53,8 +53,8 @@ const LESSONS_V2 = {
     "On répond par un couple : \\(x\\) d'abord, puis \\(y\\)."],
   /* 24.11 : la notion angles couvre les parallèles et le cercle (curriculum « Angles : parallèles, cercle », ch11_ang.js) */
   angles: ["Angles : parallèles, cercle", "Avec deux parallèles et une sécante, ou dans un cercle, certains angles sont égaux ou liés.",
-    "Deux parallèles coupées par une sécante : les angles alternes-internes (et les angles correspondants) sont égaux ; deux angles co-intérieurs sont supplémentaires, leur somme vaut 180°. Dans un cercle, l'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc. Deux angles inscrits qui interceptent le même arc sont égaux. Un angle inscrit dans un demi-cercle est droit.",
-    ["Parallèles et sécante : un angle de 70° a un alterne-interne de 70° et un co-intérieur de 110°.",
+    "Deux parallèles coupées par une sécante : les angles alternes-internes (et les angles correspondants) sont égaux ; deux angles entre les parallèles, du même côté de la sécante, sont supplémentaires : leur somme vaut 180°. Dans un cercle, l'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc. Deux angles inscrits qui interceptent le même arc sont égaux. Un angle inscrit dans un demi-cercle est droit.",
+    ["Parallèles et sécante : un angle de 70° a un alterne-interne de 70° ; l'angle entre les parallèles, du même côté de la sécante, mesure 110°.",
       "Angle inscrit de 35° : l'angle au centre qui intercepte le même arc mesure 70°.",
       "Si \\([AB]\\) est un diamètre et \\(C\\) un point du cercle, l'angle en \\(C\\) est droit. Avec \\(\\widehat{CAB} = 60°\\), on trouve \\(\\widehat{CBA} = 180° - 90° - 60° = 30°\\) (2e figure)."],
     "Vérifie que les deux angles interceptent bien le même arc."],

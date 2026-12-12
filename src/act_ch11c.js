@@ -78,12 +78,12 @@
         wins: [W(7, "Côté 7 : 7² = 49, donc √49 = 7."), W(9, "√81 = 9."), (x) => (x === 7 ? "7² = 49 < 50 < 64 = 8² : donc 7 < √50 < 8." : "")] }),
     },
     angles: {
-      predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles du même côté (co-intérieurs) sont supplémentaires : 70° + 110° = 180°." },
-      defis: ["Angle alterne-interne de 70° : sa mesure ?", "Angle co-intérieur (même côté, entre les parallèles) de 70° : sa mesure ?", "Un triangle a des angles de 48° et 75° : le troisième ?"],
+      predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles entre les parallèles, du même côté de la sécante, sont supplémentaires : 70° + 110° = 180°." },
+      defis: ["Angle alterne-interne de 70° : sa mesure ?", "Deux angles entre les parallèles, du même côté de la sécante : l'un mesure 70°, et l'autre ?", "Un triangle a des angles de 48° et 75° : le troisième ?"],
       play: hunt({ ask: true, label: "Mesure (en degrés)",
         blank: (s) => s < 2 ? svg(320, 120, L(20, 30, 300, 30) + L(20, 90, 300, 90) + L(110, 120, 210, 0, "f-accent", 2) + T(200, 26, "70°", "start"), "parallèles et sécante") : svg(320, 120, `<polygon points="40,100 280,100 150,15" class="f-shape"/>` + T(60, 95, "48°", "start") + T(262, 95, "75°", "end") + T(150, 40, "?", "middle", 13, "f-txt f-accent"), "triangle"),
         show: (x, s) => plain("tu proposes <b>" + nb(x) + "°</b>" + (s === 2 ? " ; somme : 48 + 75 + " + nb(x) + " = " + nb(123 + x) + "°" : "")),
-        wins: [W(70, "Alternes-internes et parallèles : angles égaux."), W(110, "Co-intérieurs : 70° + 110° = 180°."), W(57, "La somme des angles d'un triangle vaut 180° : 180 − 48 − 75 = 57.")] }),
+        wins: [W(70, "Alternes-internes et parallèles : angles égaux."), W(110, "Entre les parallèles, du même côté de la sécante : 70° + 110° = 180°."), W(57, "La somme des angles d'un triangle vaut 180° : 180 − 48 − 75 = 57.")] }),
     },
     cercthales: {
       predict: { q: "Le triangle ABC est inscrit dans un cercle de diamètre [AB]. L'angle en C mesure…", choices: ["90°", "60°", "ça dépend de C"], good: 0, why: "C'est le cercle de Thalès : où que soit C sur le cercle, l'angle ACB est droit." },
