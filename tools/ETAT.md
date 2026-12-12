@@ -98,6 +98,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
    ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
+0 sexies. /app (après l'agent /contenu en cours) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
+   (premier écran presque vide ou figure trop petite) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts,
+   expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres ; premier écran rempli, figure
+   lisible à 360 × 640 sans défilement, puis réactiver dans le format (tests/visu_plein.html) ; captures 360 / 1440 à montrer.
+   Planche app_12-12 : avis de la session principale validés (fréquence ~0,75/semaine gardée, séance visu + 3 questions N1–N3,
+   libellés gardés, ordre des cartes du bilan gardé).
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
