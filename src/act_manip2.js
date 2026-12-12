@@ -241,7 +241,7 @@
           g += `<line x1="${PX}" y1="${PY}" x2="${PX + Math.sin((a * Math.PI) / 180) * 26}" y2="${PY - Math.cos((a * Math.PI) / 180) * 26}" stroke="${a ? "var(--bad)" : "var(--ok)"}" stroke-width="3"/>`;
           ["L", "R"].forEach((s) => { const e = en[s], py = e.y + DROP; g += `<line x1="${e.x}" y1="${e.y}" x2="${e.x - 54}" y2="${py}" stroke="var(--ink-soft)"/><line x1="${e.x}" y1="${e.y}" x2="${e.x + 54}" y2="${py}" stroke="var(--ink-soft)"/><path d="M${e.x - 58},${py} L${e.x + 58},${py} L${e.x + 50},${py + 7} L${e.x - 50},${py + 7} Z" fill="var(--ink-soft)"/>`; });
           return g; },
-        out: (st) => { const l = weight(st, "L"), r = weight(st, "R"); return `<b>${side(st, "L")} = ${side(st, "R")}</b> · ${l === r ? '<b class="act-ok">⚖ équilibre</b>' : "la balance penche à " + (l > r ? "gauche" : "droite")}`; },
+        out: (st) => { const l = weight(st, "L"), r = weight(st, "R"); return `<b>${side(st, "L")} = ${side(st, "R")}</b> · ${l === r ? '<b class="act-ok">⚖️ équilibre</b>' : "la balance penche à " + (l > r ? "gauche" : "droite")}`; },
         hint: (st) => { const l = weight(st, "L"), r = weight(st, "R");
           if (l !== r) return "La balance penche : ce que tu enlèves d'un côté, enlève-le aussi de l'autre.";
           const xl = count(st, "L", "x"), xr = count(st, "R", "x");

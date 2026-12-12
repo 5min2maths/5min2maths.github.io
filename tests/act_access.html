@@ -4,8 +4,8 @@
 const L=[]; const q=Engine.make(state,"arith",1); renderQuestion(q,{eyebrow:"T",onDone(){},onNext(){}});
 const d=document.querySelector("details.lesson"); d.open=true; d.dispatchEvent(new Event("toggle"));
 setTimeout(()=>{ /* 12.12 (/app, décision (n) de l'enseignant) : le rappel de cours n'a plus le défi « Manipule » (il reste dans la leçon) ;
-   Retiens + bouton 👁 vers la visualisation en plein écran quand la notion en a une */
- L.push((d.querySelector(".act-inline")?"ÉCHEC Manipule encore dans le rappel":"rappel sans Manipule")+(d.querySelector(".rule")?", Retiens":" ÉCHEC sans Retiens")+(typeof VISU!=="undefined"&&VISU.lesson.arith?(d.querySelector(".vz-open")?", 👁":" ÉCHEC sans 👁"):""));
+   Retiens + bouton 🎬 vers la visualisation en plein écran quand la notion en a une */
+ L.push((d.querySelector(".act-inline")?"ÉCHEC Manipule encore dans le rappel":"rappel sans Manipule")+(d.querySelector(".rule")?", Retiens":" ÉCHEC sans Retiens")+(typeof VISU!=="undefined"&&VISU.lesson.arith?(d.querySelector(".vz-open")?", 🎬":" ÉCHEC sans 🎬"):""));
  screenComps(); /* 26.11 (décision n° 15) : plus de ligne « Leçons » dans « Mes compétences » au CO ; leçon ouverte directement */
  if(document.querySelector(".lopen,details.rles")) L.push("ÉCHEC ligne Leçons encore présente"); screenLesson("arith", screenComps, true);
  L.push("écran : "+document.querySelector(".eyebrow").textContent+" / "+document.querySelector("h2").textContent);

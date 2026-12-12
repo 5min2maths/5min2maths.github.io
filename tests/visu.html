@@ -925,7 +925,7 @@ box.innerHTML="";const VN=VISU.venn(box);
    for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)ok(Math.hypot(xs[i][0]-xs[j][0],xs[i][1]-xs[j][1])>=26,"venn : pommes superposées "+A+" "+B);}
  ok(Array.isArray(VISU.lesson.arith)&&VISU.lesson.arith.join()==="pommier,venn,euclide"&&VISU.lesson.reladd==="corde"&&VISU.lesson.rel[0]==="corde","venn/corde : leçons arith, reladd, rel");}
 // 3. Dans les leçons actives et par lien, à 360 px
-/* 04.12 (décision de l'enseignant) : « 👁 Visualise » APRÈS « Devine » : cachée et non montée avant la prédiction, puis
+/* 04.12 (décision de l'enseignant) : « 🎬 Visualise » APRÈS « Devine » : cachée et non montée avant la prédiction, puis
    affichée entre « Devine » et les défis. SL(id) : ouvre la leçon, vérifie l'état d'avant, fait la prédiction (1er choix). */
 const SL=(id,rev,opts)=>{screenLesson(id,()=>{},rev,true,opts||{});const s=document.getElementById("s1v"),vz=document.getElementById("vz");
   ok(s&&s.hidden,id+" : Visualise visible avant la prédiction");ok(vz&&!vz.__visu&&!vz.children.length,id+" : visualisation montée avant la prédiction");

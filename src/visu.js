@@ -8,7 +8,7 @@
 // ce registre (code commun) : VISU.TITRES, VISU.COURT, VISU.mount, VISU.load, et les tables VISU.lesson (leçon → visualisation,
 // rangées dans le paquet des classes concernées, comme avant). Le code des animations (VISU._h et VISU.<nom>) est dans le
 // paquet « v » (marqueur « // @paquet v » plus bas), chargé par le chargeur de segments (window.loadPack("v"), build.py) à la
-// première ouverture d'une visualisation (« 👁 Visualise » d'une leçon, lien #v-…), depuis le cache hors ligne s'il y est
+// première ouverture d'une visualisation (« 🎬 Visualise » d'une leçon, lien #v-…), depuis le cache hors ligne s'il y est
 // (service worker : tous les segments précachés). Pages de test et dist/ : fichier entier, tout est là tout de suite.
 const VISU = (() => {
   const pret = (ks) => ks.every((k) => typeof VISU[k] === "function");
@@ -75,8 +75,8 @@ const VISU = (() => {
     },
     COURT: { images: "Image et préimages", domaine: "Machine qui casse", barres: "Barres", oignon: "Oignon", horaire: "Graphe distance-temps", densite: "Masse et volume", intersection: "Points communs", parasite: "Solution parasite", trigsim: "Agrandir le triangle", echelle: "Échelle", boite: "Boîte à moustaches", cone: "Cône déroulé", carre: "Compléter le carré", parabole: "Parabole", inscrit: "Angle inscrit", diviseurs: "Rangées", paralleles: "Parallèles", toile: "Escalier", moities: "Moitiés", loupe: "Loupe", deriv: "Sécante → tangente", trains: "Deux trains", systeme: "Deux droites", mediane: "Médiane", equilibre: "Moyenne (équilibre)", batons: "Trois bâtons", coins: "Coins déchirés", enclos: "Enclos de 20 m", decoupe: "Découper", tranches: "Tranches", euclide: "Carrés (Euclide)", pliage: "Pliage", cent: "100 carrés", graduee: "Droite qui zoome", pctsucc: "Hausse puis baisse", taxi: "Taxi", pente: "Escalier", film: "Film à l'envers", roue: "Périmètre (roue)", disque: "Aire (parts)", pommier: "Pommier", prison: "Prison", venn: "Deux cercles", corde: "Tir à la corde", debit: "Débit", riemann: "Rectangles", pyrcube: "Pyramide", archimede: "Boule (Archimède)", frequence: "Fréquence", arbre: "Arbre", agrand: "Agrandir", homothetie: "Homothétie", sci: "Atome → galaxie", unites: "Unités", ombre: "Ombre au soleil" },
     /* 12.12 (/app, point (g) de l'enseignant : « 30 impeccables plutôt que 60 inégales ») : visualisations activées dans la
-       séance « 👁 Visualisation » (Engine.visuPick), contrôlées une à une en plein écran à 360 et 1440 px (tests/visu_plein.html,
-       captures tests/_shots/app/visualisation_12-12/, planche controle/app_12-12). Les autres restent dans les leçons et les 👁. */
+       séance « 🎬 Visualisation » (Engine.visuPick), contrôlées une à une en plein écran à 360 et 1440 px (tests/visu_plein.html,
+       captures tests/_shots/app/visualisation_12-12/, planche controle/app_12-12). Les autres restent dans les leçons et les 🎬. */
     FORMAT: ["idrem", "pyth", "debit", "revol", "deriv", "pyrcube", "pente", "disque", "balance", "factor", "systeme", "archimede", "frequence", "homothetie", "parabole", "cercletrig", "vecteurs", "reciproque", "expln", "distance", "limite", "limiteinf", "galton", "cloche", "riemann", "foisi", "matrice", "pommier", "prison", "corde", "venn", "rectangle4", "identites", "tuyaux", "ombre", "echelle", "unites", "restes", "paralleles", "film", "rubans", "taxi", "equilibre", "coins", "decoupe", "parts", "cent", "graduee", "pliage", "echiquier", "tranches", "enclos", "batons", "patron", "carte", "mediane", "trains", "loupe", "convexe", "toile", "produit", "equerre", "charniere", "tenues", "miroir", "decale", "gravite", "apotheme", "signe", "hauteur", "fantome", "zones", "verticale", "horizontale", "hyperbole", "reunion", "diagonales", "camembert", "hauteurs", "compas", "regleh", "pizza", "champ", "pythcercle", "lagrange", "inscrit", "diviseurs", "ensembles", "carre", "boite", "images", "domaine", "oignon", "densite", "intersection", "parasite", "allumettes", "niveler", "semblables", "patates", "branche", "membres"],
     /* écartées le 12.12 (premier écran trop vide ou figure trop petite en plein écran ; à revoir avant de les activer) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts, expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres */
   };
@@ -3145,7 +3145,7 @@ VISU._h = (() => {
     const ctl = { st, kind: "film", res };
     const boutons = () => {
       bv.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.vs > 0}">→ droite (${sg(st.v)} m/s)</button><button type="button" data-m="-1" aria-pressed="${st.vs < 0}">← gauche (${sg(-st.v)} m/s)</button>`;
-      bt.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.ts > 0}">🎞 endroit (${sg(st.t)} s)</button><button type="button" data-m="-1" aria-pressed="${st.ts < 0}">⏪ envers (${sg(-st.t)} s)</button>`;
+      bt.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.ts > 0}">🎞️ endroit (${sg(st.t)} s)</button><button type="button" data-m="-1" aria-pressed="${st.ts < 0}">⏪ envers (${sg(-st.t)} s)</button>`;
       bv.querySelectorAll("button").forEach((b) => (b.onclick = () => vitesse(+b.dataset.m)));
       bt.querySelectorAll("button").forEach((b) => (b.onclick = () => sens(+b.dataset.m)));
     };
@@ -3171,7 +3171,7 @@ VISU._h = (() => {
       g += marcheur(x, st.s * st.t * Math.PI * 2 + Math.PI / 2); // jambes écartées au départ et à l'arrivée
       // bandeau du film
       const tf = Tm() * st.s;
-      g += TC(8, 16, st.ts > 0 ? "🎞 film à l'endroit" : "⏪ film à l'envers", 12, st.ts > 0 ? "var(--ink)" : ROUGE, 800, "start");
+      g += TC(8, 16, st.ts > 0 ? "🎞️ film à l'endroit" : "⏪ film à l'envers", 12, st.ts > 0 ? "var(--ink)" : ROUGE, 800, "start");
       g += TC(312, 16, "temps " + (tf < 0 ? "−" : tf > 0 ? "+" : "") + nb(Math.abs(tf), 1) + " s", 12, "var(--ink)", 700, "end");
       g += TC(8, 34, "il regarde " + (st.vs > 0 ? "→ (il marche vers la droite)" : "← (il marche vers la gauche)"), 10.5, BLEU, 600, "start");
       svg.innerHTML = g;

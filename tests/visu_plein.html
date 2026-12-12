@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <script>
 /* 12.12 (/app, visualisations au centre, point (g) de l'enseignant) : contrôle de CHAQUE visualisation en plein écran (visuFull,
-   écran de la séance « 👁 Visualisation »), dans des cadres de 360 × 640 et 1440 × 900 (même méthode que ecrans.html).
+   écran de la séance « 🎬 Visualisation »), dans des cadres de 360 × 640 et 1440 × 900 (même méthode que ecrans.html).
    Mesures par visualisation : débordement horizontal, zones tactiles (boutons, curseurs) sous 44 px, hauteur de l'écran
    (à 1440 × 900 : figures et commandes visibles sans défiler ; à 360 : tout l'écran en 1'280 px, deux écrans de téléphone).
    Contrôle (ÉCHEC) : chaque visualisation de VISU.FORMAT (activées dans le format) passe tous les critères. Les autres sont
@@ -68,7 +68,7 @@ if (!FRAME) {
   const g0 = +P.get("g") || 11, sys0 = P.get("sys") || "CH"; /* captures : profil (France : #cap&sys=FR&g=9) */
   state = Engine.newState({ system: sys0, grade: g0, track: sys0 === "CH" && g0 >= 12 ? "college" : sys0 === "FR" ? "college" : "co", minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
   const one = (n) => {
-    visuFull(n, { page: true, eyebrow: "👁 Visualisation · étape 1 sur 4", go: "À moi : 3 questions", onGo: () => 0 });
+    visuFull(n, { page: true, eyebrow: "🎬 Visualisation · étape 1 sur 4", go: "À moi : 3 questions", onGo: () => 0 });
     window.scrollTo(0, 0);
   };
   if (P.has("cap")) { if (+P.get("w") < innerWidth) { document.documentElement.style.width = P.get("w") + "px"; document.documentElement.style.overflow = "hidden"; } try { one(P.get("v")); } catch (e) { document.body.insertAdjacentHTML("afterbegin", "<pre>EXC " + e.message + "</pre>"); } return; }

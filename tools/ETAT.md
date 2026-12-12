@@ -98,14 +98,25 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
    ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
+0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
+   juste après l'agent /contenu en cours, AVANT 0 sexies. Une classe par passage : 11e (week-end), 1re C, 2e C, 10e, 9e. Chaque forme
+   lue (3 tirages) contre la grille N1–N3 : reste / monte / descend. Cas nets appliqués, garde-fous : ≥ 3 formes par niveau (compléter
+   si besoin → MUST 2 : 11e 50/66 lignes ≥ 9 formes selon must.py, à recouper avec le 66/66 annoncé le 11.12), Jour J complet, verdicts
+   de l'enseignant intouchables (2e C 12.12, N1 mâché). Cas douteux → UNE planche par classe. Sonde avant / après (difficulte_nuit.py).
+0 sexies. /app (après l'AUDIT de la 11e) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
+   (premier écran presque vide ou figure trop petite) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts,
+   expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres ; premier écran rempli, figure
+   lisible à 360 × 640 sans défilement, puis réactiver dans le format (tests/visu_plein.html) ; captures 360 / 1440 à montrer.
+   Planche app_12-12 : avis de la session principale validés (fréquence ~0,75/semaine gardée, séance visu + 3 questions N1–N3,
+   libellés gardés, ordre des cartes du bilan gardé).
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
    Restent en classe : constructions, perspective, tangente (11ES2.04, décision du 30.11). Système résolu graphiquement : reste @?.
 1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
 2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
-3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit sur toutes les classes,
-   alerte si une notion recule (N2 ≥ N3, N1 non mâché) ; « Je sais… » chaque nuit : jesais.py --verif, aucune ligne qui perd ses
+3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit (FAIT 12.12 pour 11e, 1re C, 2e C, 10e, 9e :
+   tools/difficulte_nuit.py, cron 4h15, ligne du point ; reste : alerte par notion qui recule) ; « Je sais… » chaque nuit : jesais.py --verif, aucune ligne qui perd ses
    questions, aucune ligne sous son nombre de formes de la veille ; lecteur critique en rotation 11e → 10e → 9e → 2e Collège
    (G11 « grille de difficulté » ajoutée le 11.12) ; recalcul indépendant des réponses (MUST 4) ;
    **lenteur de « Je sais… »** (Mon butin, Jour J / Test complet — commentaire 2nde FR) : jsSpec → Referentiel.plan tire jusqu'à

@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": 450749322, "11college": -2115769878, "12college": 519923341, "13college": -1576489218, "14college": -97830198, "15college": 861785228, "12mp": -1168520296, "13mp": 1968626685, "14mp": -841961637, "15mp": 909895372}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": 450749322, "11college": -2115769878, "12college": 519923341, "13college": -1576489218, "14college": -1685291940, "15college": -1034483938, "12mp": -1168520296, "13mp": 1968626685, "14mp": -841961637, "15mp": 909895372}, per: {
   "10college|affine": -712277669,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -904,7 +904,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": 
   "14college|gquot": -542259459,
   "14college|grandmanq": 1335663086,
   "14college|graphefct": 19404981,
-  "14college|homog": 866214652,
+  "14college|homog": -556840158,
   "14college|homogrec": 555949633,
   "14college|idrem": -2042247891,
   "14college|implication": 1764643879,
@@ -1284,7 +1284,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": 
   "15college|gquot": -542259459,
   "15college|grandmanq": 1335663086,
   "15college|graphefct": 19404981,
-  "15college|homog": 866214652,
+  "15college|homog": -556840158,
   "15college|homogrec": 555949633,
   "15college|idrem": -2042247891,
   "15college|implication": 1764643879,

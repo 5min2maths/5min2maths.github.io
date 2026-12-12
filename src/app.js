@@ -916,7 +916,7 @@ const weekKey = () => { const d = new Date(); return d.getFullYear() + "-" + Mat
 const HOME_TABS = [
   // Calendrier avec le jour pointé (14.11 : l'ancien soleil à rayons rappelait, d'un coup d'œil, l'étoile de David).
   ["today", "Aujourd'hui", '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.2" r="1.8" fill="currentColor" stroke="none"/>'],
-  // Loupe avec « ? » (21.11 : l'étoile ne disait rien ; 🧩 🏔 🎯 💡 déjà pris ailleurs dans l'app).
+  // Loupe avec « ? » (21.11 : l'étoile ne disait rien ; 🧩 🏔️ 🎯 💡 déjà pris ailleurs dans l'app).
   /* 27.11 (portes d'entrée de l'app, validées par l'enseignant) : « La mine » = une pioche (la loupe « ? » passe aux Trésors cachés). */
   ["prob", "La mine", '<path d="M14.2 8.6L4.5 20.5" stroke-width="2.6"/><path d="M6.8 3.4Q16.6 1.6 21 12.6" stroke-width="2.4"/><path d="M12.4 5.6l3.6 3.2"/>'],
   ["test", "Jour J", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
@@ -926,7 +926,7 @@ const HOME_TABS = [
 // Série en jeu (21.11, amélioration UX 2 : 31 % des appareils reviennent un 2e jour) : rappel discret tant que la séance du jour n'est pas faite.
 function streakNudge() {
   const s = state.streak, today = day();
-  if (s.count && s.last === addDays(today, -2) && Engine.jokerFree(state)) return `<div class="streak-nudge small"><span>🛡</span><span><b>Joker de filon</b> : tu as manqué hier, mais ton filon de ${s.count} jours continue si tu fais ta séance aujourd'hui (un joker par semaine).</span></div>`;
+  if (s.count && s.last === addDays(today, -2) && Engine.jokerFree(state)) return `<div class="streak-nudge small"><span>🛡️</span><span><b>Joker de filon</b> : tu as manqué hier, mais ton filon de ${s.count} jours continue si tu fais ta séance aujourd'hui (un joker par semaine).</span></div>`;
   if (!s.count || s.last === today || s.last !== addDays(today, -1)) return "";
   return `<div class="streak-nudge small"><span>🔥</span><span><b>Ton filon : ${s.count} ${s.count > 1 ? "jours" : "jour"}</b> · une séance aujourd'hui et tu passes à ${s.count + 1}${s.count + 1 > (s.best || 0) ? " (record !)" : ""}</span></div>`;
 }
@@ -1532,8 +1532,8 @@ function screenProgress(openLabel) {
   /* sans chapitre « en ce moment » : le premier chapitre de l'année déjà travaillé (sinon le premier) est ouvert */
   if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
-  /* 12.12 (/app, (c)) : 👁 sur une ligne « Je sais… » dont une notion a une visualisation : plein écran (visuFull) */
-  const vzBtn = (I) => { const id = (I || []).find((x) => visuOf(x)); return id ? `<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">👁</button>` : ""; };
+  /* 12.12 (/app, (c)) : 🎬 sur une ligne « Je sais… » dont une notion a une visualisation : plein écran (visuFull) */
+  const vzBtn = (I) => { const id = (I || []).find((x) => visuOf(x)); return id ? `<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">🎬</button>` : ""; };
   const row = (r, c) => {
     if (c.spec) { /* 09.12 : « Je sais… » validé : codes officiels en petit ; « bientôt » / « en classe » en gris, sans test */
       const cod = r.codes.map((x) => `<small class="js-code" title="${x}">${x}</small>`).join(" ");
@@ -1656,7 +1656,7 @@ function bindBadges(root) {
 // Leçon active arrivée après l'affichage (24.11 : 29 leçons de 10e sont dans les paquets 11–12, chargés en arrière-plan) :
 // à l'ouverture du rappel, ou quand un paquet arrive pendant qu'il est ouvert, le rappel passe à sa version active.
 /* 12.12 (/app, (n)) : le rappel n'a plus de « Manipule » ; une table de visualisations arrivée après l'affichage (paquet de la
-   classe) ajoute le bouton 👁 (le rappel propre à la forme, rappel-ctx, est gardé). */
+   classe) ajoute le bouton 🎬 (le rappel propre à la forme, rappel-ctx, est gardé). */
 function upgradeLesson(d) {
   const id = d.dataset.id, box = d.querySelector(":scope > .stack");
   if (!box || box.querySelector(".vz-open") || !visuOf(id)) return;
@@ -1670,14 +1670,14 @@ function bindLessonOpen(root) {
 }
 // ---------------- Visualisation en plein écran (12.12, /app « visualisations au centre ») ----------------
 /* Comme dans la vidéo de présentation : on ne voit QUE la visualisation (titre, phrase, figure manipulable). Ouverte par la
-   séance « 👁 Visualisation » (page de la séance), par le 👁 du « Rappel de cours » et par le 👁 des lignes « Je sais… » de
+   séance « 🎬 Visualisation » (page de la séance), par le 🎬 du « Rappel de cours » et par le 🎬 des lignes « Je sais… » de
    « Ma progression » (calque par-dessus l'écran, qui reste intact dessous). Chaque visualisation vue est notée
    (state.visus[nom] = jour) : la séance choisit la moins récemment vue (Engine.visuPick). */
 const visuOf = (id) => { try { return typeof VISU !== "undefined" ? VISU.lesson[id] || null : null; } catch (e) { return null; } };
 function visuSeen(k) { if (!state || !k) return; const v = (state.visus = state.visus && typeof state.visus === "object" ? state.visus : {}); if (v[k] !== day()) { v[k] = day(); save(); } }
 function visuHtml(v, o) {
   const k0 = Array.isArray(v) ? v[0] : v;
-  return `${o.page ? brand : ""}<div class="eyebrow">${o.eyebrow || "👁 Visualisation"}</div><div class="card stack vz-screen lesson-card"><h2 class="vz-titre">${VISU.TITRES[k0] || ""}</h2><div class="act-step vz-step"><div class="stack vz-box"></div></div></div>
+  return `${o.page ? brand : ""}<div class="eyebrow">${o.eyebrow || "🎬 Visualisation"}</div><div class="card stack vz-screen lesson-card"><h2 class="vz-titre">${VISU.TITRES[k0] || ""}</h2><div class="act-step vz-step"><div class="stack vz-box"></div></div></div>
   ${o.go ? `<button type="button" class="btn-primary btn-big vz-go">${o.go}</button>` : `<button type="button" class="btn-sec vz-close">Fermer</button>`}`;
 }
 function visuMount(root, v) {
@@ -1703,7 +1703,7 @@ function visuFull(v, o = {}) {
   document.addEventListener("keydown", esc_);
   bg.querySelector(".vz-close").onclick = close; bg.querySelector(".vz-close").focus({ preventScroll: true });
 }
-function bindVisuOpen(root) { (root || app).querySelectorAll(".vz-open[data-vid]").forEach((b) => { if (!b.dataset.on) { b.dataset.on = 1; b.onclick = () => visuFull(visuOf(b.dataset.vid), { eyebrow: "👁 Visualisation · " + esc(nLabel(b.dataset.vid)) }); } }); }
+function bindVisuOpen(root) { (root || app).querySelectorAll(".vz-open[data-vid]").forEach((b) => { if (!b.dataset.on) { b.dataset.on = 1; b.onclick = () => visuFull(visuOf(b.dataset.vid), { eyebrow: "🎬 Visualisation · " + esc(nLabel(b.dataset.vid)) }); } }); }
 // Manipulation dans le rappel de cours (14.11) : les défis de la leçon active, lancés à l'ouverture.
 function startInlineAct(root) {
   root.querySelectorAll(".act-inline[data-act]").forEach((el) => {
@@ -1711,7 +1711,7 @@ function startInlineAct(root) {
     const A = actOf(el.dataset.act); if (!A) return;
     el.dataset.on = 1;
     const X = actPrep(A), goal = el.querySelector(".act-goal"), fb = el.querySelector(".act-fb"), h = el.querySelector(".act-h");
-    if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍" : "🖐") + "</span> " + X.titre;
+    if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍️" : "🖐️") + "</span> " + X.titre;
     const setG = (t) => { if (t.includes("\\(")) { goal.innerHTML = t; typeset(goal); } else goal.textContent = t; };
     setG(X.lab(0) + " · " + X.defis[0]);
     if (fb && goal && goal.previousElementSibling !== fb) goal.before(fb); /* 25.11 soir : retour au-dessus de la consigne, en vue */
@@ -2210,14 +2210,14 @@ const actOf = (id) => { const A = typeof ACTIVE !== "undefined" && ACTIVE[id], g
   const o2 = Object.assign({}, o, { wins: k.map((i) => o.wins[i]), show: (x, s) => o.show(x, k[s]), blank: o.blank ? (s) => o.blank(k[s]) : undefined });
   if (typeof o.label === "function") o2.label = (s) => o.label(k[s]);
   return Object.assign({}, A, { defis: k.map((i) => A.defis[i]), play: Object.assign(P.mk(o2), { o: o2, mk: P.mk }) }); };
-/* 12.12 (/app, décision de l'enseignant (n)) : rappel = true (« 📖 Rappel de cours » d'une question) : Retiens + bouton 👁 vers la
+/* 12.12 (/app, décision de l'enseignant (n)) : rappel = true (« 📖 Rappel de cours » d'une question) : Retiens + bouton 🎬 vers la
    visualisation en plein écran (visuFull), sans le défi « Manipule » de la leçon active (qui reste dans la leçon). */
 function lessonBody(id, rappel) {
   const L = lessonOf(id);
   if (!L) return "";
   const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
-  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
-  const vz = rappel && visuOf(id) ? `<button type="button" class="btn-sec vz-open" data-vid="${id}">👁 Voir la visualisation</button>` : "";
+  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐️</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
+  const vz = rappel && visuOf(id) ? `<button type="button" class="btn-sec vz-open" data-vid="${id}">🎬 Voir la visualisation</button>` : "";
   return `<p>${L.intro}</p>${act || fig}${vz}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>
   ${commentBox("💬 Un commentaire sur ce rappel ?", "Ce qui n'est pas clair, un exemple qui manque… (n'écris pas ton nom)", "lecon-" + id)}`;
@@ -2513,7 +2513,7 @@ function prepPanel(left) {
   <div class="card flat stack"><h3>En plus, quand tu veux</h3>
     <div class="tools2"><button class="btn-sec" id="prepauto">📋 ${A && A.runs.length ? "Ma grille" : "Autoévaluation"}<span class="small muted">${R0 ? okA + " juste" + (okA > 1 ? "s" : "") + " sur " + nA : "pas encore faite"}</span></button>
     ${typeof screenFull === "function" ? `<button class="btn-sec" id="prepfull">🧪 Test complet<span class="small muted">${FT ? (FT.done ? ftOk + " juste" + (ftOk > 1 ? "s" : "") + " sur " + FT.rows.length : "en pause : " + FT.i + " sur " + FT.rows.length) : "une question par compétence"}</span></button>` : ""}
-    <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺 Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`; /* 22.11 : Ma fiche */
+    <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺️ Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`; /* 22.11 : Ma fiche */
 }
 
 function freeCard() {
@@ -2549,7 +2549,7 @@ function startSession() {
   firstPlan = null;
   Engine.logFormat(state, fmt); save();
   session = { fmt, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), lessonAt: fmt === "auto" || plan.noLesson ? null : lessonAtStart(plan), noLesson: !!plan.noLesson }; /* 26.11 : pas de leçon en automatismes ; soir (n° 1) : ni en Révision / Défi du jour quand le chapitre en classe y est servi sans leçon */
-  /* 12.12 (/app) : séance « 👁 Visualisation » : la visualisation en plein écran compte comme la 1re étape (comme une leçon) */
+  /* 12.12 (/app) : séance « 🎬 Visualisation » : la visualisation en plein écran compte comme la 1re étape (comme une leçon) */
   if (plan.visu) { session.visu = plan.visu; session.lessonAt = 0; state.visuLast = plan.visu.anim; save(); }
   nextQuestion();
 }
@@ -2625,10 +2625,10 @@ function nextQuestion(redo) {
   /* 26.11 (décision de l'enseignant, n° 12) : un automatisme est toujours de niveau 1, même dans un programme gardé (reprise). */
   const level = parts[2] === "drill" ? 1 : parts[1] ? +parts[1] : undefined;
   const ns = state.notions[id];
-  /* 12.12 (/app, séance « 👁 Visualisation ») : d'abord la visualisation seule, en plein écran, puis les questions de sa notion */
+  /* 12.12 (/app, séance « 🎬 Visualisation ») : d'abord la visualisation seule, en plein écran, puis les questions de sa notion */
   if (!redo && session.visu && !session.visuDone && session.i === 0) {
     session.visuDone = true; const st = sessStep(session), nq = session.plan.length;
-    return visuFull(session.visu.anim, { page: true, eyebrow: "👁 Visualisation · étape 1 sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:0%"></i></span>`,
+    return visuFull(session.visu.anim, { page: true, eyebrow: "🎬 Visualisation · étape 1 sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:0%"></i></span>`,
       go: "À moi : " + plur(nq, "question", "questions"), onGo: () => nextQuestion() });
   }
   // Écran de leçon : seulement la première fois, et pour une notion en cours en classe ou encore fragile.
@@ -2802,7 +2802,7 @@ function nextQuestion(redo) {
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
       const fil0 = (state.streak && state.streak.count) || 0; /* 28.11 (animations, n° 4) : filon qui augmente → flamme qui grossit (bilan, en-tête) */
       if (session.dig && !redo) Engine.digNote(state, session.dig); /* 28.11 : problème creusé, fini */
-      if (!session.dig /* 28.11 : hors séance, ni filon ni séance du jour */ && Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
+      if (!session.dig /* 28.11 : hors séance, ni filon ni séance du jour */ && Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡️ Joker de filon utilisé : ton filon continue !"); save();
       if (((state.streak && state.streak.count) || 0) > fil0) { session.filonUp = true; flameChip = true; }
       return res.delta;
     },
@@ -4277,7 +4277,7 @@ function showCode() {
   const mv = /^#v-([a-z0-9]+)$/.exec(location.hash); /* 05.12 : chiffres permis (#v-rectangle4) */
   if (mv && typeof VISU !== "undefined" && VISU.TITRES[mv[1]]) {
     const backV = () => { history.replaceState(null, "", location.pathname); state && state.placed ? screenHome() : screenWelcome(); };
-    h(`${brand}<div class="eyebrow">👁 Visualise</div><div class="card stack vz-screen"><h2>${VISU.TITRES[mv[1]]}</h2><div class="act-step vz-step"><div id="vz" class="stack"></div></div></div><button type="button" class="btn-ghost" id="vzback">Retour</button>`);
+    h(`${brand}<div class="eyebrow">🎬 Visualise</div><div class="card stack vz-screen"><h2>${VISU.TITRES[mv[1]]}</h2><div class="act-step vz-step"><div id="vz" class="stack"></div></div></div><button type="button" class="btn-ghost" id="vzback">Retour</button>`);
     VISU.mount(document.getElementById("vz"), mv[1]); document.getElementById("vzback").onclick = backV; /* 04.12 : code chargé à la demande (paquet « v ») */
     return true;
   }
