@@ -69,7 +69,17 @@ def main():
     n, nouv = len(d["problemes"]), sum(1 for p in d["problemes"] if p["nouveau"])
     q = sum(s["questions"] + s["balayage"] for s in d["stats"].values())
     types = ", ".join(f"{k} {v}" for k, v in sorted(d["types"].items(), key=lambda kv: -kv[1])[:4])
-    resume = f"Robot {jour[8:10]}.{jour[5:7]} : {q} questions jouées, {n} problème{'s' if n > 1 else ''} ({nouv} nouveau{'x' if nouv > 1 else ''})" + (f" — {types}" if types else "")
+    # 12.12 (enseignant : « à terme le robot doit retourner tout clean, ou en tout cas rien de grave ») : verdict en tête.
+    # Mineur = gêne sans bloquer ni tromper l'élève ; tout le reste (écran bloqué, réponse juste refusée, figure fausse,
+    # formule ou texte cassé, erreur JS…) est grave.
+    MINEURS = ("valeur triviale", "figure : étiquette", "question répétée", "dépasse en largeur", "figure : angle mal tracé")
+    graves = [p for p in d["problemes"] if not p["type"].startswith(MINEURS)]
+    for p in d["problemes"]:
+        p["grave"] = p in graves
+    (OUT / f"rapport_{jour}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    (OUT / "dernier.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    verdict = "TOUT CLEAN" if not n else "RIEN DE GRAVE" if not graves else f"{len(graves)} GRAVE{'S' if len(graves) > 1 else ''}"
+    resume = f"Robot {jour[8:10]}.{jour[5:7]} : {verdict} — {q} questions jouées, {n} problème{'s' if n > 1 else ''} ({nouv} nouveau{'x' if nouv > 1 else ''})" + (f" — {types}" if types else "")
     nv = sum(s.get("nonverif", 0) for s in d["stats"].values())  # 24.11 : réponses approchées (forme exacte exigée), non vérifiables
     if nv:
         resume += f" · {nv} réponses exactes non vérifiées"
