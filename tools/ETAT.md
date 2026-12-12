@@ -45,6 +45,11 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (un à la fois, dans cet ordre)
 
+**AVANT LA PUBLICATION DU 13.12 (session principale)** : tests/plusdefi.html ROUGE sur master depuis la fusion agent/contenu du
+12.12 (2e +37 < +40 ; 11e fort +6 < +10, graines fixes). Sur 15 graines, master faisait déjà +6,3 en moyenne (passait grâce aux
+graines 7–9) : sonde fragile ET effet réel faible de « Plus de défi » chez un élève fort de 11e. Ne pas baisser le seuil : mesurer
+sur plus de graines, comprendre pourquoi l'option rapporte si peu (plafond de difficulté ?), corriger l'effet ou en parler à l'enseignant.
+
 0. /contenu **17 commentaires non traités du 10–11.12** (erreurs visibles d'abord : vol-1 et disque-2 au-dessus du niveau 10e,
    hist-142 réponse dans l'énoncé, eqverif-3 1re réponse souvent juste, volcone-3 rappel hors sujet, racprop-3 essai sur figure, réponses
    décimales cur-mere / motifs, derivref-3 calcul refusé, débordements) ; puis lignes `tools/commentaires_traites.txt` et suivi.py.
