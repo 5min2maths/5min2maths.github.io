@@ -119,6 +119,51 @@ setWeek(0);
   renderProblem(q, { eyebrow: "test", onDone: () => 0, onNext: () => 0 });
   ok(document.querySelector(".aid-plan") && document.querySelectorAll("details.aid").length === q.aid.parts.filter(Boolean).length, "6 : aide non affichée"); }
 
+/* ---- 8. écran de la mine et « Creuser encore » (28.11, /app mine) ---- */
+{ setWeek(0); fresh(C11, 1300); setAll(state, () => W); state.tourDone = true;
+  for (let k = 0; k < 3; k++) { setWeek(k); Engine.weeklyQuestion(state); if (k === 0) state.weeklyDone = Engine.weekId(); }
+  setWeek(3); Engine.weeklyQuestion(state); homeTab = "prob"; screenHome();
+  const T = () => app.textContent;
+  ok(document.getElementById("wp") && /\+30/.test(T()) && !app.querySelector(".dig-row") && !/Creuser encore/i.test(T()), "8 : mine avant le problème : bouton, +30, pas de liste");
+  state.weeklyDone = Engine.weekId(); screenHome();
+  const L = Engine.digMore(state, 8), rows = [...app.querySelectorAll(".dig-row")], vis = rows.filter((r) => !r.closest("details"));
+  ok(/✓ Problème de la semaine trouvé/.test(T()) && /Creuser encore/.test(T()), "8 : mine après : « trouvé » ou « Creuser encore » absent");
+  ok(rows.length === L.length && vis.length === Math.min(4, L.length) && (L.length <= 4 || app.querySelector("details.dig-more")), "8 : liste : " + rows.length + " lignes, " + vis.length + " visibles (" + L.length + ")");
+  ok(rows.every((r) => /\d parties/.test(r.textContent) && !/≈|\bmin\b/.test(r.querySelector(".dig-m").textContent) /* 12.12 : sans durée */ && r.querySelector(".dig-t").textContent.length > 10 && !/\\\(|\\[a-z]/.test(r.textContent)), "8 : ligne sans libellé ou parties, avec durée, ou TeX brut");
+  ok(rows.some((r) => /semaine du \d\d\.\d\d/.test(r.textContent)), "8 : « semaine du … » absent");
+  ok(rows.every((r) => r.getBoundingClientRect().height >= 44 || !r.offsetParent), "8 : ligne de moins de 44 px");
+  /* un appui lance le problème ; fin : digNote, pas de filon, pas de séance du jour, pas de bonus de la semaine */
+  const st0 = JSON.stringify(state.streak), h0 = JSON.stringify(state.history), f0 = state.fmtDone, wk0 = (ypSync() || {}).wk, c0 = vis[0].dataset.code;
+  vis[0].click();
+  ok(session && session.dig === c0 && /creuser encore/i.test(T()) && app.querySelectorAll(".part").length === L[0].parts, "8 : le problème creusé ne s'ouvre pas");
+  document.getElementById("idk").click();
+  ok(state.digLog && state.digLog[c0] === day(), "8 : digNote pas appelé");
+  ok(JSON.stringify(state.streak) === st0 && JSON.stringify(state.history) === h0 && state.fmtDone === f0 && (ypSync() || {}).wk === wk0, "8 : problème creusé compté comme séance, filon ou problème de la semaine");
+  document.getElementById("nx").click();
+  ok(document.getElementById("digback") && /creuser encore/i.test(T()) && /pépite/.test(T()) && !/filon :/i.test(T()), "8 : bilan d'un problème creusé");
+  const nx = app.querySelector(".dig-row"); ok(nx && nx.dataset.code !== c0, "8 : bilan : pas de « Encore un ? » (suivant)");
+  if (nx) { const c1 = nx.dataset.code; nx.click(); ok(session.dig === c1, "8 : « Encore un ? » ne lance pas le suivant"); }
+  /* plafond du jour atteint : le bilan le dit */
+  ypSync(); state.yp.d = day(); state.yp.dp = YP.cap; document.getElementById("idk").click(); document.getElementById("nx").click();
+  ok(/plafond du jour atteint/.test(T()), "8 : plafond du jour non signalé");
+  document.getElementById("digback").click(); ok(homeTab === "prob" && app.querySelector(".mine-dig"), "8 : « Retour à la mine »");
+  /* « Refaire » d'un grand problème : le même problème, d'autres valeurs (plus un niveau 4 au hasard) */
+  const wq = Engine.weeklyQuestion(state), f = (x) => x.ctx || qForm(x).slice(0, 60); let nR = 0;
+  for (const x of [wq, ...L.slice(0, 3).map((y) => Engine.digQuestion(state, y.code))]) { if (!x) continue; const a = probAgain(x);
+    if (a) { nR++; ok(a.id === x.id && f(a) === f(x) && a.q !== x.q && a.parts.length === x.parts.length && a.d === 4, "8 : « Refaire » : autre problème que le même avec d'autres valeurs (" + x.code + " → " + a.code + ")"); } }
+  ok(nR >= 2, "8 : « Refaire » : seulement " + nR + " problèmes avec une autre version");
+  session = { plan: [wq.id], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), weekly: true }; nextQuestion();
+  const q0 = app.querySelector(".qtext").textContent; document.getElementById("idk").click();
+  const rb = document.getElementById("redo"); ok(rb, "8 : pas de « Refaire » après le problème de la semaine raté");
+  if (rb) { rb.click(); ok(app.querySelector(".qtext").textContent !== q0 && app.querySelectorAll(".part").length === wq.parts.length && /nouvelles valeurs/.test(T()), "8 : « Refaire » ne redonne pas le même grand problème"); }
+  /* France : libellés du profil (nLabel), jamais d'éléments du romand */
+  setWeek(0); fresh({ system: "FR", grade: 9, track: "college" }, 1300); setAll(state, () => W); state.tourDone = true;
+  for (let k = 0; k < 2; k++) { setWeek(k); Engine.weeklyQuestion(state); } state.weeklyDone = Engine.weekId(); homeTab = "prob"; screenHome();
+  const LF = Engine.digMore(state, 8); ok(!LF.length || [...app.querySelectorAll(".dig-row b")].every((b, i) => b.textContent === nLabel(LF[i].id)), "8 : France : libellé de chapitre");
+  ok(!/\b(11e|Coll\.|romand|PER)\b/.test(app.querySelector(".home-panel").textContent), "8 : France : terme romand dans la mine");
+  log.push("8 : mine " + L.length + " à creuser, refaire " + nR + ", France " + LF.length);
+  setWeek(0); homeTab = "today"; session = null; }
+
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + fails.slice(0, 30).join("\n") : "ok problème de la semaine : " + log.join(" ; "));
 } catch (e) { document.getElementById("out").textContent = "EXC " + e.stack; }
 finally { window.Date = RD; }

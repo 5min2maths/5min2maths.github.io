@@ -992,6 +992,58 @@ function tourShow() {
   document.getElementById("tourskip").onclick = end;
   document.getElementById("tournext").onclick = () => { if (++tourK >= TOUR.length) return end(); tourShow(); };
 }
+/* 28.11 (/app mine, décision de l'enseignant) : « Creuser encore » dans la mine, une fois le problème de la semaine fait :
+   problèmes des semaines passées et grands problèmes des chapitres récents (Engine.digMore). Facultatif, hors séance (ni
+   filon, ni séance du jour), pépites ordinaires dans le plafond du jour ; le bonus +30 reste au seul problème de la semaine. */
+const DIG_SHOW = 4; /* lignes visibles ; le reste replié */
+const digWeek = (w) => { const [y, k] = String(w || "").split("-").map(Number); if (!y || !(k >= 0)) return "";
+  const d = new Date(y, 0, 1 + 7 * k); for (let i = 0; i < 6 && d.getDay() !== 1; i++) d.setDate(d.getDate() + 1);
+  return "semaine du " + String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0"); };
+/* début de l'énoncé, en texte simple (formules aplaties), pour reconnaître le problème dans la liste */
+function digTitle(code) {
+  let q = null; try { q = Engine.fromCode(code); } catch (e) { q = null; }
+  if (!q) return "";
+  const t = String(q.q).replace(/\\\((.*?)\\\)/g, (m, x) => x.replace(/\\text\{([^}]*)\}/g, "$1").replace(/\{,\}/g, ",").replace(/\\[,;: ]/g, " ").replace(/\\(?:cdot|times)/g, "×").replace(/_\{?(\d)\}?/g, (m, d) => "₀₁₂₃₄₅₆₇₈₉"[d]).replace(/\^\{?([23])\}?/g, (m, d) => (d === "2" ? "²" : "³")).replace(/\\[a-zA-Z]+/g, "").replace(/[{}_^]/g, ""))
+    .replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const s = (t.match(/^.*?[.!?:](?=\s|$)/) || [t])[0];
+  return s.length <= 90 ? s : s.slice(0, 86).replace(/\s+\S*$/, "") + " …";
+}
+/* 12.12 : pas de durée affichée sur les lignes ni sur le problème de la semaine (décision du 30.11 : trop fluctuant) */
+const digRow = (x) => `<button type="button" class="dig-row" data-code="${esc(x.code)}"><span class="dig-t">${esc(digTitle(x.code) || nLabel(x.id))}</span>
+  <span class="dig-m small"><b>${esc(nLabel(x.id))}</b> · ${x.parts} parties</span>${x.kind === "semaine" || x.done ? `<span class="dig-tags small">${x.week ? `<span class="dig-wk">${digWeek(x.week)}</span>` : ""}${x.done ? '<span class="dig-done">déjà fait ✓</span>' : ""}</span>` : ""}</button>`;
+function mineHtml(wp, wpDone) {
+  if (!wp) return `<div class="card flat stack"><div class="eyebrow">⛏️ Problème de la semaine</div><h3>Pas encore de problème pour toi</h3><p class="small muted">Les problèmes arrivent avec les notions que tu as déjà travaillées. Fais quelques séances !</p></div>`;
+  if (!wpDone) { const q = Engine.weeklyQuestion(state);
+    return `<div class="card stack mine-hero"><div class="eyebrow">⛏️ Problème de la semaine</div><h2>${nLabel(wp)}</h2>
+      <p class="muted">Un grand problème en plusieurs parties, avec des indices si tu bloques. Facultatif, et il rapporte gros.</p>
+      <div class="row mine-info">${q && q.parts ? `<span class="small muted">${q.parts.length} parties</span>` : ""}<span class="mine-bonus">+${YP.weekly} ${NUG_MINI()} pépites</span></div>
+      <button class="btn-primary btn-big" id="wp">Relever le défi</button>
+      <p class="small muted">Un nouveau problème chaque semaine.</p></div>`; }
+  const L = Engine.digMore(state, 8);
+  return `<div class="card flat mine-found"><div class="spread"><div><div class="mine-ok">✓ Problème de la semaine trouvé</div><div class="small muted">${nLabel(wp)} · un nouveau problème arrive la semaine prochaine.</div></div><button type="button" class="btn-ghost small" id="wp">Le refaire</button></div></div>
+    <div class="card stack mine-dig"><div class="eyebrow">⛏️ Creuser encore</div>
+      ${L.length ? `<p class="small muted">D'autres grands problèmes, si tu en veux encore. Facultatif : pépites habituelles.</p>
+      <div class="dig-list">${L.slice(0, DIG_SHOW).map(digRow).join("")}</div>
+      ${L.length > DIG_SHOW ? `<details class="dig-more"><summary>${L.length - DIG_SHOW > 1 ? L.length - DIG_SHOW + " autres problèmes" : "Un autre problème"}</summary><div class="dig-list">${L.slice(DIG_SHOW).map(digRow).join("")}</div></details>` : ""}`
+      : `<p class="small muted">Rien d'autre à creuser pour l'instant : de nouveaux problèmes arrivent avec tes chapitres.</p>`}</div>`;
+}
+function startDig(code) {
+  const q = Engine.digQuestion(state, code);
+  if (!q) { toast("Ce problème n'est plus disponible."); homeTab = "prob"; return screenHome(); }
+  session = { plan: [q.id], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), dig: code };
+  nextQuestion();
+}
+/* « Refaire avec d'autres valeurs » d'un grand problème (semaine ou creusé) : le même problème (même forme), d'autres
+   nombres, avec l'aide d'un élève faible ; null s'il n'y a pas d'autre version. Avant le 28.11 : un problème de niveau 4
+   au hasard, souvent court. */
+function probAgain(q0) {
+  const f = (x) => x.ctx || qForm(x).slice(0, 60), f0 = f(q0), kd = Engine.probKind(state, q0.id, q0);
+  for (let k = 0, s = 41 + Math.floor(Math.random() * 400); k < 120; k++, s += 7) {
+    let q; try { q = Engine.build(q0.id, 4, s); } catch (e) { break; }
+    if (q && q.parts && q.q !== q0.q && f(q) === f0 && (!kd || Engine.probKind(state, q0.id, q) === kd)) return Engine.weeklyAid(state, Engine.finalize(state, q0.id, q));
+  }
+  return null;
+}
 function screenHome() {
   if (!state) return screenWelcome();
   Badges.check(state);
@@ -1008,11 +1060,7 @@ function screenHome() {
         <h3>${FORMATS[fmt].label}</h3><p class="small muted">${Engine.fmtText(state, fmt)}</p></div>
       <button class="btn-primary btn-big" id="go">${done ? "Encore une séance" : "C'est parti"}</button>${nowCard()}</div>
       ${freeCard()}`,
-    prob: () => (!wp ? `<div class="card flat stack"><div class="eyebrow">⛏️ Problème de la semaine</div><h3>Pas encore de problème pour toi</h3><p class="small muted">Les problèmes arrivent avec les notions que tu as déjà travaillées. Fais quelques séances !</p></div>`
-      : `<div class="card stack"><div class="eyebrow">⛏️ Problème de la semaine${wpDone ? " · fait ✓" : ""}</div><h2>${nLabel(wp)}</h2>
-        <p class="muted">Un problème en plusieurs étapes, avec des indices si tu bloques. Facultatif, et il rapporte gros.</p>
-        <button class="btn-primary btn-big" id="wp">${wpDone ? "Le refaire" : "Relever le défi"}</button>
-        <p class="small muted">${wpDone ? "Bravo ! Un nouveau problème arrive la semaine prochaine." : "Un nouveau problème chaque semaine."}</p></div>`),
+    prob: () => mineHtml(wp, wpDone), /* 28.11 (/app mine) : « Creuser encore » une fois le problème de la semaine fait */
     // 24.11 (chantier L) : parcours évaluation bilan de 11e (src/riche_11c.js) sous l'évaluation ; retiré de Progrès le 25.11 (sujets blancs : case Évaluation seulement).
     test: () => (prep ? prepPanel(left)
       : `<div class="card stack"><div class="eyebrow">Je prépare une évaluation</div><h2>Une évaluation approche ?</h2>
@@ -1149,6 +1197,7 @@ function screenHome() {
      (positionnement fini un autre jour) ou la fin de la première séance (un jour avec essai). */
   if (!state.tourDone && (!state.placedOn || state.placedOn < day() || (state.history || []).some((x) => Engine.practiced(x)))) tourShow();
   on("wp", () => { session = { plan: [wp], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), weekly: true }; nextQuestion(); });
+  app.querySelectorAll(".dig-row").forEach((b) => (b.onclick = () => startDig(b.dataset.code))); /* 28.11 : Creuser encore, un geste */
   on("curgo", () => withX(() => openCur(() => { homeTab = "prob"; screenHome(); }, "onglet")));
   if (typeof Histoire !== "undefined") Histoire.bind(app, (k) => openHist(() => { homeTab = "prob"; screenHome(); }, k));
   on("comps", screenComps);
@@ -2501,7 +2550,7 @@ function bindScratch(S) {
 }
 // Reprise d'une séance interrompue (21.11) : la séance est gardée à chaque question ; à l'accueil, « Reprendre ».
 function sessionKeep() {
-  if (!session || session.weekly) return;
+  if (!session || session.weekly || session.dig) return; /* 28.11 : un problème creusé ne se reprend pas */
   state.resume = { date: day(), s: { ...session, ids: [...(session.ids || [])], remed: [...(session.remed || [])] } }; save();
 }
 function resumeCard() {
@@ -2538,7 +2587,7 @@ function nextQuestion(redo) {
     /* 26.11 (revue p5, n° 4 : « Nouvelle notion · étape 1 sur 2 » avant le Problème de la semaine, notion du chapitre en classe ou
        réussie 5 minutes plus tôt) : problème de la semaine, leçon seulement pour une notion jamais travaillée, hors chapitre en classe */
     /* 26.11 (revue p6, n° 2) : plus jamais de leçon avant le Problème de la semaine (notion déjà travaillée ou du chapitre). */
-    && !session.weekly;
+    && !session.weekly && !session.dig;
   if (due && !session.lessonDone && (session.lessonAt == null || session.lessonAt === session.i)) {
     state.notions[id].lessonSeen = true; session.lessonDone = true; session.lessonAt = session.i; save();
     const st = sessStep(session);
@@ -2550,10 +2599,13 @@ function nextQuestion(redo) {
   if (due && session.lessonDone && Engine.lessonFirst(state, id) && !ns.seen) { const sw = Engine.swapLesson(state, session.plan, session.i); if (sw) { session.plan[session.i] = sw; return nextQuestion(); } }
   // Juste après une nouvelle leçon (22.11, retour de l'auteur : « développer deux carrés puis réduire » dès la première
   // application, pente trop raide) : la première question sur cette notion est toujours de niveau 1.
-  const easy = !redo && !session.weekly && !forceProb && session.lessonShown === id && !session.eased;
+  const easy = !redo && !session.weekly && !session.dig && !forceProb && session.lessonShown === id && !session.eased;
   if (easy) session.eased = true;
   /* 24.11 (ergonomie) : le type de question n'est rappelé que s'il change dans la séance (« Révision · 1 sur 4 · Révision » doublait le titre). */
-  let q = redo ? Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1)) : Engine.make(state, id, session.weekly || forceProb ? 4 : easy ? 1 : level, undefined, !session.weekly && !forceProb);
+  /* 28.11 (/app mine) : problème creusé = Engine.digQuestion ; « Refaire » d'un grand problème (semaine, creusé) = le même
+     problème avec d'autres valeurs (probAgain), plus un problème de niveau 4 au hasard. */
+  const bigRedo = !!(redo && redo.parts && (session.weekly || session.dig));
+  let q = bigRedo ? probAgain(redo) : redo ? Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1)) : (session.dig && Engine.digQuestion(state, session.dig)) || Engine.make(state, id, session.weekly || session.dig || forceProb ? 4 : easy ? 1 : level, undefined, !session.weekly && !session.dig && !forceProb);
   /* 09.12 (rapport de testeur du 08.12 : « Série d'automatismes » qui servait des questions longues) : créneau d'automatisme =
      niveau 1 (level) ET question rapide (Engine.isDrill : courte, sans figure ni arrondi ni calculatrice) ; drillable ne garantit
      que 4 tirages rapides sur 8 : on retire au plus 20 fois. */
@@ -2601,7 +2653,7 @@ function nextQuestion(redo) {
     for (const lv of [level, R.d]) for (let k = 0; k < 12 && best < 1e3 && lv; k++) { let c = null; try { c = Engine.make(state, id, lv, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best && (lv === level || nb(c) <= n0)) { q = c; best = sc(c); } }
     for (let k = 0; k < 12 && best >= 1e3; k++) { let c = null; try { c = Engine.make(state, id, q.d, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best) { q = c; best = sc(c); } }
   }
-  if (redo) { for (let k = 0; k < 12 && q && q.q === redo.q; k++) q = Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1));
+  if (redo) { for (let k = 0; k < 12 && !bigRedo && q && q.q === redo.q; k++) q = Engine.make(state, id, redo.d === 4 ? 4 : Math.max(1, redo.d - 1));
     if (!q || q.q === redo.q) { toast("Pas d'autre version de ce problème pour l'instant : on continue."); session.i++; return nextQuestion(); } }
   /* 26.11 (revue d'un testeur, jour 3) : un créneau « automatisme » ne pose qu'un vrai automatisme (Engine.isDrill) ;
      sinon on retire, puis on change de notion (8 fois au plus par séance). */
@@ -2647,7 +2699,7 @@ function nextQuestion(redo) {
     sub: session.ctest ? session.ctest.label : "", /* revue p5, n° 11 : intitulé de l'objectif en texte normal sous l'en-tête */
     /* 25.11 (revue) : compteur qui compte aussi l'étape leçon ; « Nouvelle notion » (et non « Révision ») pour la question
        qui suit la leçon ou pour une notion encore jamais travaillée. */
-    eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>` /* 28.11 (animations) : data-done = largeur après la réponse (seanceBarDone) */ : ""))((session.carnet ? "À polir · " + nTxt : session.free ? SEANCE_LABEL + " · " + nTxt : session.weekly ? "⛏️ La mine · problème de la semaine" /* 27.11 */ : session.ctest ? "Me tester · " + nTxt /* 26.11 (revue p5, n° 11 : intitulé en majuscules sur 4 lignes à 360 px) : intitulé en dessous (sub) */ : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
+    eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>` /* 28.11 (animations) : data-done = largeur après la réponse (seanceBarDone) */ : ""))((session.carnet ? "À polir · " + nTxt : session.free ? SEANCE_LABEL + " · " + nTxt : session.dig ? "⛏️ La mine · creuser encore" /* 28.11 */ : session.weekly ? "⛏️ La mine · problème de la semaine" /* 27.11 */ : session.ctest ? "Me tester · " + nTxt /* 26.11 (revue p5, n° 11 : intitulé en majuscules sur 4 lignes à 360 px) : intitulé en dessous (sub) */ : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
     /* 26.11 : pas à pas réussi jusqu'au bout (étapes toutes justes) : moitié de la perte de Mathélo rendue, +1 point de
        l'année (dans le plafond du jour), et le bilan le dit. Rien si une étape est fausse, ni en « Refaire ». */
     onGuided: (delta) => {
@@ -2694,7 +2746,8 @@ function nextQuestion(redo) {
       if (res.parts) { session.parts = [(session.parts ? session.parts[0] : 0) + res.parts[0], (session.parts ? session.parts[1] : 0) + res.parts[1]]; session.nP = (session.nP || 0) + 1; } /* 26.11 soir : bilan d'un problème en parties */
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
       const fil0 = (state.streak && state.streak.count) || 0; /* 28.11 (animations, n° 4) : filon qui augmente → flamme qui grossit (bilan, en-tête) */
-      if (Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
+      if (session.dig && !redo) Engine.digNote(state, session.dig); /* 28.11 : problème creusé, fini */
+      if (!session.dig /* 28.11 : hors séance, ni filon ni séance du jour */ && Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
       if (((state.streak && state.streak.count) || 0) > fil0) { session.filonUp = true; flameChip = true; }
       return res.delta;
     },
@@ -2703,9 +2756,9 @@ function nextQuestion(redo) {
       if (wantRedo && !redo && session.replayQ && session.replayAt === session.i + 1) { session.plan[session.i + 1] = session.replayWas; session.replayQ = null; }
       if (wantRedo) return nextQuestion(q); session.i++; nextQuestion(); },
     // « Pas encore vu en classe » : pas en préparation de test (l'élève a choisi ses notions) ni pour le problème de la semaine.
-    onNotYet: session.weekly || session.prep || session.carnet ? null : () => { Engine.notYet(state, id); save(); toast("Noté : cette notion reviendra dans quelques semaines."); session.i++; nextQuestion(); },
+    onNotYet: session.weekly || session.dig || session.prep || session.carnet ? null : () => { Engine.notYet(state, id); save(); toast("Noté : cette notion reviendra dans quelques semaines."); session.i++; nextQuestion(); },
     // « Trop facile » : au plus 3 par séance, pas en préparation de test ni pour le problème de la semaine.
-    onEasy: session.weekly || session.carnet || (session.skips || 0) >= 3 ? null : () => {
+    onEasy: session.weekly || session.dig || session.carnet || (session.skips || 0) >= 3 ? null : () => {
       session.skips = (session.skips || 0) + 1;
       const r = Engine.tooEasy(state, id, q.d, kind);
       vote(q.code, "facile");
@@ -3606,7 +3659,7 @@ function vote(code, v) {
 }
 
 // Début et fin de séance (anonymes) : classe, format ; à la fin, nombre de questions, score, durée en minutes.
-const sessionInfo = () => ({ niveau: state ? statNiveau(state.profile) : "", fmt: session.carnet ? "carnet" : session.ctest ? "competence" : session.prep ? (session.prepKind ? "test-" + session.prepKind : "test") : session.weekly ? "semaine" : session.fmt || "" });
+const sessionInfo = () => ({ niveau: state ? statNiveau(state.profile) : "", fmt: session.carnet ? "carnet" : session.ctest ? "competence" : session.prep ? (session.prepKind ? "test-" + session.prepKind : "test") : session.dig ? "creuser" : session.weekly ? "semaine" : session.fmt || "" });
 /* 27.11 (agent poids, tools/poids.md) : histoires (src/histoire.js), questions curieuses (src/curieux.js) et présentations
    (src/presente.js) forment le paquet « x » de la version publiée (docs/p-x.js) : chargé en arrière-plan après le premier
    écran, ou à la première ouverture d'une de ces pages. Dans dist/ et les pages de test, tout est déjà là (xReady). */
@@ -3942,11 +3995,11 @@ function sumTitle(n, sc) {
 function screenSummary() {
   { const k = carnetSweep(); if (k && session) session.fixedN = (session.fixedN || 0) + k; } /* 29.11 (n° 3) : règle passée à une réussite pendant la séance */
   if (state) { delete state.resume; if (session && session.answered) state.firstDone = true; save(); }
-  if (session && session.answered && !session.counted) { session.counted = true; UI.sessN = (+UI.sessN || 0) + 1; uiSave(); storagePersist(); }
+  if (session && session.answered && !session.counted && !session.dig) { session.counted = true; UI.sessN = (+UI.sessN || 0) + 1; uiSave(); storagePersist(); }
   if (session && session.weekly && state) { state.weeklyDone = weekKey(); save(); }
   if (session && session.prepKind && session.answered) prepMark(session.prepKind);
   /* 27.11 (revue, n° 4) : séance du format du jour faite (pas la tâche de l'évaluation, le problème ou le carnet) */
-  if (state && session && session.answered && !session.prep && !session.weekly && !session.carnet) { state.fmtDone = day(); save(); }
+  if (state && session && session.answered && !session.prep && !session.weekly && !session.carnet && !session.dig) { state.fmtDone = day(); save(); }
   ping("session", { ...sessionInfo(), n: session.answered, score: session.score, min: Math.max(1, Math.round((Date.now() - session.start) / 6e4)) });
   Badges.check(state); save();
   minAward(); /* 06.12 : minéraux (un message bref par séance au plus) */
@@ -3954,7 +4007,7 @@ function screenSummary() {
   const n = session.answered, sc = session.score, d = state.elo.r - session.elo0;
   /* 25.11 : grade de l'année. Séance finie (3 questions au moins, sauf problème de la semaine) : +10, deux fois par jour au plus. */
   /* 30.11 (même commentaire) : séance vraiment faite = 3 questions TENTÉES au moins (pas passées) et une réussite au moins */
-  if (!session.weekly && !session.ypDone && (session.tried || 0) >= Math.min(3, session.plan.length) && (session.solvedN || 0) >= 1) { session.ypDone = true; session.ypg = (session.ypg || 0) + ypAdd(state, YP.session, "s"); save(); }
+  if (!session.weekly && !session.dig && !session.ypDone && (session.tried || 0) >= Math.min(3, session.plan.length) && (session.solvedN || 0) >= 1) { session.ypDone = true; session.ypg = (session.ypg || 0) + ypAdd(state, YP.session, "s"); save(); }
   const yg = session.ypg || 0, ypt = ypPts(), g0 = gradeOf(ypt - yg), g1 = gradeOf(ypt);
   if (g1.i > g0.i) gradeNumbers();
   const newGrade = g1.i > g0.i ? `<div class="card stack grade-up"><div class="eyebrow">Nouveau grade !</div><div class="ic-row"><button type="button" class="ic grade-ic grade-open" data-g="${g1.name}" aria-label="Voir la carte du grade ${g1.name}">${g1.ic}</button><div><h3>Tu es maintenant ${esc(g1.title)}</h3><div class="small muted">${g1.next ? "Prochain grade : " + g1.next.ic + " " + g1.next.name + ", encore " + nbFmt(g1.next.at - ypt) + " pépites." /* 28.11 : points → pépites */ : "Le plus haut grade : bravo !"}</div></div></div></div>` : "";
@@ -3985,6 +4038,24 @@ function screenSummary() {
     if (document.getElementById("carnetagain")) document.getElementById("carnetagain").onclick = () => startCarnet();
     return;
   }
+  /* 28.11 (/app mine) : bilan léger d'un problème creusé : pépites ordinaires (plafond du jour dit s'il est atteint),
+     « Creuser encore » (le suivant de la liste, un geste) et « Retour à la mine ». Ni filon ni séance du jour. */
+  if (session.dig) {
+    const P = session.parts || [0, 0], all = P[1] > 0 && P[0] === P[1], nx = Engine.digMore(state, 1)[0];
+    const title = all ? "Problème résolu !" : P[0] ? P[0] + (P[0] > 1 ? " parties justes" : " partie juste") + " sur " + P[1] : "Tu as creusé : c'est noté.";
+    const capped = ((ypSync() || {}).dp || 0) >= YP.cap;
+    const row = `<div class="spread yp-row"><span>${NUG_IC} Pépites</span><b>${yg ? `<span class="yp-n">+<span class="yp-cnt" style="--n:${yg}">${yg}</span> ${yg > 1 ? "pépites" : "pépite"}</span>` : ""}${capped ? `<span class="small muted">${yg ? "\u00a0· " : ""}plafond du jour atteint, reviens demain</span>` : g1.next ? ` <span class="small muted">\u00a0· encore ${nbFmt(g1.next.at - ypt)} avant ${g1.next.name}</span>` : ""}</b></div>`;
+    h(`${brand}<div class="eyebrow">⛏️ La mine · creuser encore</div><h2>${esc(title)}</h2>
+    <div class="card flat stack">${row}<p class="small muted">Problème facultatif : il compte dans les pépites du jour, pas dans ton filon.</p></div>
+    ${newGrade}${nivUp}${nb}
+    ${nx ? `<div class="card stack mine-dig dig-next"><div class="eyebrow">⛏️ Encore un ?</div>${digRow(nx)}</div>` : `<div class="card flat"><p class="small muted">Rien d'autre à creuser pour l'instant : de nouveaux problèmes arrivent avec tes chapitres.</p></div>`}
+    <button class="${nx ? "btn-sec" : "btn-primary btn-big"}" id="digback">Retour à la mine</button>`);
+    if (nb || newGrade || nivUp) setTimeout(bigMoment, 250); { const nu = document.getElementById("nivup"); if (nu) nu.onclick = () => { homeTab = "prog"; screenHome(); const c = document.getElementById("mon-niveau"); if (c) c.scrollIntoView({ block: "center" }); }; }
+    updBanner("bilan"); ypCount();
+    app.querySelectorAll(".dig-row").forEach((b) => (b.onclick = () => startDig(b.dataset.code)));
+    document.getElementById("digback").onclick = () => { homeTab = "prob"; session = null; screenHome(); };
+    return;
+  }
   /* 26.11 (revues : « c'était le défi du jour » après une Révision interrompue) : message selon le type de séance. */
   const shortMsg = session.stopped && session.i < session.plan.length ? "Séance interrompue : tu reprendras demain. Tu peux aussi continuer maintenant."
     : session.fmt === "defi" ? (n === 1 ? "Une seule question aujourd'hui : c'était le défi du jour. " : "C'était le défi du jour. ") + "Tu peux continuer autant que tu veux."
@@ -3999,6 +4070,7 @@ function screenSummary() {
   ${weekLine()}
   <div class="card stack">${scoreRow(n, sc)}
   ${ypRow}${session.rebuilt ? `<p class="small">🪜 Tu as reconstruit ${session.rebuilt > 1 ? session.rebuilt + " solutions" : "une solution"} pas à pas : ça compte aussi.</p>` : ""}</div>
+  ${session.weekly && Engine.digMore(state, 1).length ? '<div class="card flat stack mine-dig"><div class="eyebrow">⛏️ Creuser encore</div><p class="small muted">D\'autres grands problèmes t\'attendent dans la mine, si tu en veux encore.</p><button class="btn-sec" id="digmine">⛏️ Creuser encore</button></div>' /* 28.11 (/app mine) */ : ""}
   ${session.ctest ? (() => { const ct = session.ctest, a = ctestNote(ct), b = ct.before, k = ct.row ? jsEtat(ct.row) : null; /* 09.12 : état de la ligne « Je sais… » (Ma progression), puis la note */
     const nTxt = a === null ? (ct.row && !ct.code && !ct.row.lv ? "" : isFR() ? "Le niveau apparaît après 3 réponses." : "La note apparaît après 3 réponses.") : b === null ? (isFR() ? "Premier niveau de maîtrise." : "Première note.") : a > b ? "En progrès : " + noteTxt(b) + " → " + noteTxt(a) + "." : a < b ? "Avant : " + noteTxt(b) + ". " + (isFR() ? "Il remontera" : "Elle remontera") + " avec la pratique." : isFR() ? "Niveau stable." : "Note stable.";
     return `<div class="card flat stack"><div class="eyebrow">Je sais…</div><div class="spread"><span>${esc(ct.label)}</span>${a !== null ? `<span class="note ${noteCls(a)}">${noteTxt(a)}</span>` : ""}</div>${k ? `<div class="small">${etatHtml(k)}${ct.etat0 && ct.etat0 !== k ? ` <span class="muted">(avant : ${ETAT[ct.etat0]})</span>` : ""}</div>` : ""}${nTxt ? `<div class="small muted">${nTxt}</div>` : ""}<button id="backcomps" class="btn-big">Retour à ma progression</button></div>`; })() : ""}
@@ -4021,6 +4093,7 @@ function screenSummary() {
   if (!xReady()) window.loadPack("x").then(() => { const sl = document.getElementById("curslot"); if (sl) { sl.outerHTML = curBonus(); bindCur(); } }, () => {});
   if (document.getElementById("carnetagain")) document.getElementById("carnetagain").onclick = () => startCarnet();
   if (document.getElementById("backcomps")) { const bk = session.ctest && session.ctest.back; document.getElementById("backcomps").onclick = () => screenProgress(bk); }
+  if (document.getElementById("digmine")) document.getElementById("digmine").onclick = () => { homeTab = "prob"; session = null; screenHome(); };
 }
 
 /* 30.11 (commentaire de l'auteur : « un générateur aléatoire de questions pour parcourir plus vastement le cœur de l'app ») :
