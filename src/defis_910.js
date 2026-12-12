@@ -326,6 +326,9 @@
       parts: [{ label: "a) " + M("AB^2") + " (en cm²)", spec: { kind: "value", value: n } }, RX("b) " + M("AB") + ", en cm" + EX10, n), { label: "c) " + M("AB") + " arrondie au dixième (en cm)", spec: { kind: "value", value: Math.sqrt(n), round: 0.1 } }],
       hints: ["Pythagore : l'hypoténuse est [AB].", "La valeur exacte est " + M("\\sqrt{AB^2}") + ", sans arrondir ; l'arrondi vient seulement en c)."],
       sol: "a) " + M("AB^2 = " + a + "^2 + " + b + "^2 = " + n) + ". b) " + M("AB = \\sqrt{" + n + "}") + " cm. c) " + M("AB \\approx " + N(Math.round(Math.sqrt(n) * 10) / 10)) + " cm." }); });
+  /* 10e SEULEMENT (filtre f.co du moteur, engine.make niveau 4) : en 11e, les racines exactes s'écrivent a√b et la 11e a ses
+     propres défis de niveau 4 (sinon ces deux défis 10e prenaient leur place, empreintes suisse 11e+ du 12.12). */
+  PROBX.pythfig[PROBX.pythfig.length - 1].co = [10]; PROBX.pyth[PROBX.pyth.length - 1].co = [10];
   PX("eqverif", [10, 11], () => {
     /* 26.11 soir (agent defisch) : équation et nombres proposés, rectangle (largeur), nombre pensé */
     const cx = pk(["equation", "rectangle", "pense"]);
