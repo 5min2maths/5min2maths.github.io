@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1 (12.12).
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes (12.12).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -532,6 +532,22 @@ try {
       const ang = (Math.acos((u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w)) * 180) / Math.PI; ok(Math.abs(ang - 90) > 15, q.code + " : angle de " + ang.toFixed(0) + "° sur un triangle à main levée"); } }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== litequiv_toutes (12.12, commentaire lecon-litequiv : « sont-elles équivalentes de manière générale ») ========
+   La leçon dit « pour toutes les valeurs de x » dans sa définition, sa question « Devine », son Retiens et l'énoncé « conclure ». */
+Lot.section("litequiv_toutes", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [];
+try {
+  const T = /pour toutes les valeurs de/;
+  const L = typeof LESSONS !== "undefined" && LESSONS.litequiv, A = ACTIVE.litequiv;
+  if (!L) fails.push("pas de LESSONS.litequiv"); else if (!T.test(JSON.stringify(L))) fails.push("leçon : « pour toutes les valeurs de x » absent");
+  if (!A || !T.test(A.predict.q)) fails.push("Devine : la question ne dit pas « pour toutes les valeurs de x »");
+  if (!A || !T.test(A.retiens.regle)) fails.push("Retiens : « pour toutes les valeurs de x » absent");
+  const P = { system: "CH", grade: 11, track: "college" }; let n = 0;
+  for (let s = 1; s <= 80; s++) { const q = Engine.build("litequiv", 1, s, P); if (!q || !/conclure|un-essai/.test(q.ctx)) continue; n++; if (!T.test(q.q)) fails.push(q.code + " : « pour toutes les valeurs » absent de l'énoncé"); }
+  if (!n) fails.push("formes conclure / un-essai jamais tirées");
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + "\n" + fails.slice(0, 20).join("\n") : "OK";
 });
 Lot.lance();
 </script>
