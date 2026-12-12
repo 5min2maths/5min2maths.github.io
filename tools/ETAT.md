@@ -81,6 +81,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    téléphone, lien + une phrase) aux moments de fierté (nouveau grade, géode, Jour J réussi), jamais dans une question ; lien marqué
    `?p=1` SANS identifiant pour compter les arrivées par partage (stats anonymes existantes ; mesure de la diffusion naturelle) ;
    aucun parrainage, aucun suivi. Libellés = propositions à montrer sur captures.
+   (m) et (n) VALIDÉS par l'enseignant le 12.12.
    (m) PARCOURS 12.12 (élève faible 11e, trace) : le BILAN de séance empile déjà ~12 blocs à 360 px (filon, demain, objectif,
    réussies, semaine, notes, score, pépites, À polir, installer, bonus, encore une séance) → avant d'y ajouter (j), (k), (l) :
    UNE seule carte de proposition à la fois (priorité : installer > partage au moment de fierté > Plus de défi > Me tester >
