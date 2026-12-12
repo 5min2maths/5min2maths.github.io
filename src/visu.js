@@ -3145,7 +3145,7 @@ VISU._h = (() => {
     const ctl = { st, kind: "film", res };
     const boutons = () => {
       bv.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.vs > 0}">→ droite (${sg(st.v)} m/s)</button><button type="button" data-m="-1" aria-pressed="${st.vs < 0}">← gauche (${sg(-st.v)} m/s)</button>`;
-      bt.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.ts > 0}">🎞 endroit (${sg(st.t)} s)</button><button type="button" data-m="-1" aria-pressed="${st.ts < 0}">⏪ envers (${sg(-st.t)} s)</button>`;
+      bt.innerHTML = `<button type="button" data-m="1" aria-pressed="${st.ts > 0}">🎞️ endroit (${sg(st.t)} s)</button><button type="button" data-m="-1" aria-pressed="${st.ts < 0}">⏪ envers (${sg(-st.t)} s)</button>`;
       bv.querySelectorAll("button").forEach((b) => (b.onclick = () => vitesse(+b.dataset.m)));
       bt.querySelectorAll("button").forEach((b) => (b.onclick = () => sens(+b.dataset.m)));
     };
@@ -3171,7 +3171,7 @@ VISU._h = (() => {
       g += marcheur(x, st.s * st.t * Math.PI * 2 + Math.PI / 2); // jambes écartées au départ et à l'arrivée
       // bandeau du film
       const tf = Tm() * st.s;
-      g += TC(8, 16, st.ts > 0 ? "🎞 film à l'endroit" : "⏪ film à l'envers", 12, st.ts > 0 ? "var(--ink)" : ROUGE, 800, "start");
+      g += TC(8, 16, st.ts > 0 ? "🎞️ film à l'endroit" : "⏪ film à l'envers", 12, st.ts > 0 ? "var(--ink)" : ROUGE, 800, "start");
       g += TC(312, 16, "temps " + (tf < 0 ? "−" : tf > 0 ? "+" : "") + nb(Math.abs(tf), 1) + " s", 12, "var(--ink)", 700, "end");
       g += TC(8, 34, "il regarde " + (st.vs > 0 ? "→ (il marche vers la droite)" : "← (il marche vers la gauche)"), 10.5, BLEU, 600, "start");
       svg.innerHTML = g;

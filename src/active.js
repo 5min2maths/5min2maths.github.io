@@ -390,7 +390,7 @@ function activeLesson(id, L0, cont, review, opts = {}) {
     <div class="act-step" id="s2" hidden><div class="act-h"><span class="act-n">${short ? "+" : 2}</span> ${X.titre}</div>
       <ul class="act-done" id="adone"></ul><div id="gfb" aria-live="polite"></div><p class="act-goal" id="goal"></p><div id="play" class="stack"></div>
       <button type="button" class="btn-ghost small" id="skip">${X.mode === "guide" ? "Passer" : "Passer les défis"}</button></div>
-    ${short ? `<button type="button" class="btn-ghost small act-opt" id="tryopt" hidden>🖐 ${optLab}</button>` : ""}
+    ${short ? `<button type="button" class="btn-ghost small act-opt" id="tryopt" hidden>🖐️ ${optLab}</button>` : ""}
     <div class="act-step" id="s3" hidden><div class="act-h"><span class="act-n">${short ? 2 : 3}</span> Retiens</div>
       ${retiensHtml(L) /* 26.11 : règle d'abord, exemples et piège dépliables (app.js) */}${fb}</div>
   </div>

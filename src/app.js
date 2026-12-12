@@ -915,7 +915,7 @@ const weekKey = () => { const d = new Date(); return d.getFullYear() + "-" + Mat
 const HOME_TABS = [
   // Calendrier avec le jour pointé (14.11 : l'ancien soleil à rayons rappelait, d'un coup d'œil, l'étoile de David).
   ["today", "Aujourd'hui", '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15.2" r="1.8" fill="currentColor" stroke="none"/>'],
-  // Loupe avec « ? » (21.11 : l'étoile ne disait rien ; 🧩 🏔 🎯 💡 déjà pris ailleurs dans l'app).
+  // Loupe avec « ? » (21.11 : l'étoile ne disait rien ; 🧩 🏔️ 🎯 💡 déjà pris ailleurs dans l'app).
   /* 27.11 (portes d'entrée de l'app, validées par l'enseignant) : « La mine » = une pioche (la loupe « ? » passe aux Trésors cachés). */
   ["prob", "La mine", '<path d="M14.2 8.6L4.5 20.5" stroke-width="2.6"/><path d="M6.8 3.4Q16.6 1.6 21 12.6" stroke-width="2.4"/><path d="M12.4 5.6l3.6 3.2"/>'],
   ["test", "Jour J", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
@@ -925,7 +925,7 @@ const HOME_TABS = [
 // Série en jeu (21.11, amélioration UX 2 : 31 % des appareils reviennent un 2e jour) : rappel discret tant que la séance du jour n'est pas faite.
 function streakNudge() {
   const s = state.streak, today = day();
-  if (s.count && s.last === addDays(today, -2) && Engine.jokerFree(state)) return `<div class="streak-nudge small"><span>🛡</span><span><b>Joker de filon</b> : tu as manqué hier, mais ton filon de ${s.count} jours continue si tu fais ta séance aujourd'hui (un joker par semaine).</span></div>`;
+  if (s.count && s.last === addDays(today, -2) && Engine.jokerFree(state)) return `<div class="streak-nudge small"><span>🛡️</span><span><b>Joker de filon</b> : tu as manqué hier, mais ton filon de ${s.count} jours continue si tu fais ta séance aujourd'hui (un joker par semaine).</span></div>`;
   if (!s.count || s.last === today || s.last !== addDays(today, -1)) return "";
   return `<div class="streak-nudge small"><span>🔥</span><span><b>Ton filon : ${s.count} ${s.count > 1 ? "jours" : "jour"}</b> · une séance aujourd'hui et tu passes à ${s.count + 1}${s.count + 1 > (s.best || 0) ? " (record !)" : ""}</span></div>`;
 }
@@ -1710,7 +1710,7 @@ function startInlineAct(root) {
     const A = actOf(el.dataset.act); if (!A) return;
     el.dataset.on = 1;
     const X = actPrep(A), goal = el.querySelector(".act-goal"), fb = el.querySelector(".act-fb"), h = el.querySelector(".act-h");
-    if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍" : "🖐") + "</span> " + X.titre;
+    if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍️" : "🖐️") + "</span> " + X.titre;
     const setG = (t) => { if (t.includes("\\(")) { goal.innerHTML = t; typeset(goal); } else goal.textContent = t; };
     setG(X.lab(0) + " · " + X.defis[0]);
     if (fb && goal && goal.previousElementSibling !== fb) goal.before(fb); /* 25.11 soir : retour au-dessus de la consigne, en vue */
@@ -2215,7 +2215,7 @@ function lessonBody(id, rappel) {
   const L = lessonOf(id);
   if (!L) return "";
   const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
-  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
+  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐️</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
   const vz = rappel && visuOf(id) ? `<button type="button" class="btn-sec vz-open" data-vid="${id}">🎬 Voir la visualisation</button>` : "";
   return `<p>${L.intro}</p>${act || fig}${vz}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>
@@ -2512,7 +2512,7 @@ function prepPanel(left) {
   <div class="card flat stack"><h3>En plus, quand tu veux</h3>
     <div class="tools2"><button class="btn-sec" id="prepauto">📋 ${A && A.runs.length ? "Ma grille" : "Autoévaluation"}<span class="small muted">${R0 ? okA + " juste" + (okA > 1 ? "s" : "") + " sur " + nA : "pas encore faite"}</span></button>
     ${typeof screenFull === "function" ? `<button class="btn-sec" id="prepfull">🧪 Test complet<span class="small muted">${FT ? (FT.done ? ftOk + " juste" + (ftOk > 1 ? "s" : "") + " sur " + FT.rows.length : "en pause : " + FT.i + " sur " + FT.rows.length) : "une question par compétence"}</span></button>` : ""}
-    <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺 Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`; /* 22.11 : Ma fiche */
+    <button class="btn-sec" id="mock">📝 Sujet de préparation<span class="small muted">${mk ? (mk.n ? mk.juste + " juste" + (mk.juste > 1 ? "s" : "") + " sur " + mk.n : "fait") : "avec corrigé"}</span></button>${typeof screenFiche === "function" ? '<button class="btn-sec fiche-btn" id="prepfiche">🗺️ Ma fiche<span class="small muted">carte et règles de l\'évaluation</span></button>' : ""}</div></div>`; /* 22.11 : Ma fiche */
 }
 
 function freeCard() {
@@ -2801,7 +2801,7 @@ function nextQuestion(redo) {
       session.res = session.res || {}; const rr = (session.res[id] = session.res[id] || { n: 0, ok: 0 }); rr.n++; if (res.solved) rr.ok++;
       const fil0 = (state.streak && state.streak.count) || 0; /* 28.11 (animations, n° 4) : filon qui augmente → flamme qui grossit (bilan, en-tête) */
       if (session.dig && !redo) Engine.digNote(state, session.dig); /* 28.11 : problème creusé, fini */
-      if (!session.dig /* 28.11 : hors séance, ni filon ni séance du jour */ && Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡 Joker de filon utilisé : ton filon continue !"); save();
+      if (!session.dig /* 28.11 : hors séance, ni filon ni séance du jour */ && Engine.finishDay(state, 1, sc, !res.dontKnow || res.tries > 0 /* 08.12 : essai fait avant « Je ne sais pas » = compte */) === "joker") toast("🛡️ Joker de filon utilisé : ton filon continue !"); save();
       if (((state.streak && state.streak.count) || 0) > fil0) { session.filonUp = true; flameChip = true; }
       return res.delta;
     },

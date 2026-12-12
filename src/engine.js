@@ -94,7 +94,7 @@ const ADAPT = { win: 16, min: 8, low: 0.55, aim: 0.7, high: 0.85, down: 20, up: 
 /* 27.11 (n° 32) : malus de choix d'une notion de l'année précédente non demandée par le parcours, sans chapitre « en classe »
    (en centaines de points d'écart à la cible : 2 = 200 points). Réglé sur tests/_faibles.html (tools/archive/eleves_faibles_26-11.md). */
 const PREV_PEN = 2;
-const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "🏔 Défi", rev: "🧠 Révision", rem: "🧱 Une base à consolider" };
+const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "🏔️ Défi", rev: "🧠 Révision", rem: "🧱 Une base à consolider" };
 // Remédiation (13.11) : notions de base à reprendre quand une notion échoue deux fois de suite.
 /* 11.12 (MUST 19, chemin de rattrapage de 11C05) : litelab ← tradexpr ; parenth ← rel, reduire ; factor ← + idrem, arith (mise en
    évidence = plus grand facteur commun) ; idrem ← + monomes ((3a)²) ; demoalg ← + litelab (tradalg est une notion de 1re Collège). */
@@ -732,7 +732,7 @@ const DRILL_OK = {}; /* Engine.drillable (26.11) */
 /* Notions de problèmes à mettre en équation : jamais en série d'automatismes (Engine.isDrill ; revue p5, n° 6). */
 const NO_DRILL = ["probeq", "probeq2", "sysprob", "probrat", "decprob"];
 const FORMATS = {
-  defi: { label: "🏔 Défi du jour", slots: ["defi4"], text: "Un seul problème, prends ton temps." },
+  defi: { label: "🏔️ Défi du jour", slots: ["defi4"], text: "Un seul problème, prends ton temps." },
   /* 25.11 (séance de 5 minutes) : 6 calculs au lieu de 8. */
   auto: { label: "⚡ Série d'automatismes", slots: ["drill", "drill", "drill", "drill", "drill", "drill"], text: "6 questions rapides, enchaînées." /* 09.12 (rapport de testeur du 08.12) : ex « 6 calculs rapides » ; toutes ne sont pas des calculs (lire, reconnaître…) ; niveau 1 et automatisme (isDrill) garantis à la séance */ },
   app: { label: "🧩 Applications", slots: ["app", "app", "app"], text: "Trois questions de fond." },
@@ -1767,7 +1767,7 @@ const Engine = {
       /* 26.11 (adaptivité) : élève sous le plancher : le défi du jour (un problème de niveau 4) revient moins souvent */
       if (f === "defi" && this.underFloor(state)) sc -= 1.5;
       /* 26.11 (revue p5, n° 5 : Kevin, Mathélo 928, problème de niveau 4 en 3 parties, 6:19) : élève en grande difficulté
-         (struggling) : pas de défi du jour (ni annoncé au bilan « Demain : 🏔 Défi ») ; il revient quand l'élève remonte. */
+         (struggling) : pas de défi du jour (ni annoncé au bilan « Demain : 🏔️ Défi ») ; il revient quand l'élève remonte. */
       if (f === "defi" && this.struggling(state)) continue;
       /* 26.11 (revue p6, n° 15 : positionnement 6:52 puis défi de niveau 4 en 3 parties) : pas de défi le jour du positionnement */
       if (f === "defi" && state.placedOn === today) continue;

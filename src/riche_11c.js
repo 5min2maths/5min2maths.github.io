@@ -1001,7 +1001,7 @@ function screenEvacom(fresh) {
   <section class="mock-part"><h3>Partie 2 · 45 minutes · calculatrice autorisée</h3>${part(2)}<p class="small muted evc-end">Fin de l'épreuve.</p></section>
   <div class="stack no-print">
     <button class="btn-primary btn-big" id="corr">J'ai fini : voir le corrigé</button>
-    <div class="row"><button class="btn-primary" id="print">🖨 Imprimer / PDF</button><button class="btn-ghost" id="again">Un autre sujet</button><button class="btn-ghost" id="back">Retour</button></div>
+    <div class="row"><button class="btn-primary" id="print">🖨️ Imprimer / PDF</button><button class="btn-ghost" id="again">Un autre sujet</button><button class="btn-ghost" id="back">Retour</button></div>
   </div>`);
   document.getElementById("corr").onclick = screenEvacomCorr;
   document.getElementById("print").onclick = () => window.print();
