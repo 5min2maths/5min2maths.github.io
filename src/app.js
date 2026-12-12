@@ -2608,7 +2608,9 @@ function nextQuestion(redo) {
   if (!redo && !forceProb && kind === "drill" && !Engine.isDrill(q)) {
     const q2 = Engine.makeDrill(state, id);
     if (q2) q = q2;
-    else if ((session.drillSwap = (session.drillSwap || 0) + 1) <= 8) {
+    /* 11.12 (/contenu, test court : leçon de litinterp puis automatisme de fracadd) : jamais d'échange juste après la leçon
+       de la notion, la question qui suit une leçon porte sur cette notion. */
+    else if (session.lessonShown !== id && (session.drillSwap = (session.drillSwap || 0) + 1) <= 8) {
       const ex = new Set([...session.plan.map((e) => String(e).split("|")[0]), id]), sw = Engine.planSlots(state, ["drill"], { exclude: ex })[0];
       if (sw) { session.plan[session.i] = sw; return nextQuestion(); }
     }

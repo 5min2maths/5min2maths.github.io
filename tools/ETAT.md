@@ -91,6 +91,10 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **11.12 nuit (/contenu couverture, branche agent/couverture, non fusionnée)** : MUST 2 lignes ≥ 9 formes 11e 50 → 66/66,
+  10e 78 → 82/82, 9e 57 → 59/59 ; grandmanq N3 : 3 vrais problèmes (accord 0 → 20 %). Planche controle/couverture_11-12.
+  À décider : litconv N3 estimé N2, lignes 9e « en classe » exerçables. Rapport tools/archive/contenu_couverture_11-12.md.
+
 - **11.12 soir, PUBLIÉ** (4b46f18, étiquette pub-2026-12-11-1923, suite complète verte). Remarques de l'enseignant sur la planche
   10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
 - **11.12 soir (session principale)** : fusion de la grille N1–N3 10e + 2e Collège (08a4f87) ; plusdefi : élève « sous le
