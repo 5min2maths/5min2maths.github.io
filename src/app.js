@@ -1531,6 +1531,8 @@ function screenProgress(openLabel) {
   /* sans chapitre « en ce moment » : le premier chapitre de l'année déjà travaillé (sinon le premier) est ouvert */
   if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
+  /* 12.12 (/app, (c)) : 👁 sur une ligne « Je sais… » dont une notion a une visualisation : plein écran (visuFull) */
+  const vzBtn = (I) => { const id = (I || []).find((x) => visuOf(x)); return id ? `<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">👁</button>` : ""; };
   const row = (r, c) => {
     if (c.spec) { /* 09.12 : « Je sais… » validé : codes officiels en petit ; « bientôt » / « en classe » en gris, sans test */
       const cod = r.codes.map((x) => `<small class="js-code" title="${x}">${x}</small>`).join(" ");
@@ -1540,14 +1542,14 @@ function screenProgress(openLabel) {
       return `<div class="js-row"><div class="js-l"><span class="jl">${esc(r.label)}</span> ${cod}</div>
       <div class="js-r">${etatHtml(k)}${n !== null ? `<span class="note ${noteCls(n)}" title="${fr ? "Niveau de maîtrise" : "Note"}">${noteTxt(n)}</span>` : ""}</div>
       ${m ? `<div class="small muted js-m">${m}</div>` : ""}
-      <div class="js-t"><button type="button" class="ctest jstest" data-k="${ROWS.length - 1}" data-id="${r.id}" title="3 questions">Me tester</button></div></div>`;
+      <div class="js-t"><button type="button" class="ctest jstest" data-k="${ROWS.length - 1}" data-id="${r.id}" title="3 questions">Me tester</button>${vzBtn(I)}</div></div>`;
     }
     const I = jsIds(r).filter((id) => c.ids.includes(id)), k = jsEtat(r, I), n = jsNote(r), R = jsRef(r), m = k === "cours" || k === "auto" ? jsManque(r, I) : "";
     ROWS.push([r, c.label]);
     return `<div class="js-row"><div class="js-l"><span class="jl">${jjLabel(r)}</span>${R ? ` <small class="js-code" title="${R.code}">${R.code}</small>` : ""}</div>
       <div class="js-r">${etatHtml(k)}${n !== null ? `<span class="note ${noteCls(n)}" title="${fr ? "Niveau de maîtrise" : "Note"}">${noteTxt(n)}</span>` : ""}</div>
       ${m ? `<div class="small muted js-m">${m}</div>` : ""}
-      <div class="js-t"><button type="button" class="ctest jstest" data-k="${ROWS.length - 1}" data-id="${r.id}" title="3 questions">Me tester</button></div></div>`;
+      <div class="js-t"><button type="button" class="ctest jstest" data-k="${ROWS.length - 1}" data-id="${r.id}" title="3 questions">Me tester</button>${vzBtn(I)}</div></div>`;
   };
   const offRefs = (c) => { if (!ref || refRows || c.spec) return ""; const ids = new Set(c.ids), L = Referentiel.list(p).filter((r) => Referentiel.plan(p, r).some(([id]) => ids.has(id)));
     return L.length ? `<details class="js-off"><summary class="small">Compétences officielles du chapitre (${L.length})</summary>${L.map(refLine).join("")}</details>` : ""; };
@@ -1619,6 +1621,7 @@ function minAward() {
   session.minDone = true;
   if (session.weekly) Mineraux.onWeekly(state, weekKey());
   const fresh = Mineraux.check(state); save();
+  session.minFresh = fresh.length; /* 12.12 : moment de fierté (bilan : « Envoyer l'app à un copain ») */
   if (!fresh.length) return;
   const go = () => setTimeout(() => MinVue.toast(fresh), 900);
   if (typeof MinVue !== "undefined") go(); else if (typeof window.loadPack === "function") window.loadPack("x").then(go, () => {});
@@ -1651,15 +1654,55 @@ function bindBadges(root) {
 }
 // Leçon active arrivée après l'affichage (24.11 : 29 leçons de 10e sont dans les paquets 11–12, chargés en arrière-plan) :
 // à l'ouverture du rappel, ou quand un paquet arrive pendant qu'il est ouvert, le rappel passe à sa version active.
+/* 12.12 (/app, (n)) : le rappel n'a plus de « Manipule » ; une table de visualisations arrivée après l'affichage (paquet de la
+   classe) ajoute le bouton 👁 (le rappel propre à la forme, rappel-ctx, est gardé). */
 function upgradeLesson(d) {
   const id = d.dataset.id, box = d.querySelector(":scope > .stack");
-  if (!box || d.querySelector(".act-inline") || typeof ACTIVE === "undefined" || !ACTIVE[id]) return;
-  box.innerHTML = lessonBody(id); typeset(box); bindLessonFeedback(box); bindComment(box, "lecon-" + id); startInlineAct(box);
+  if (!box || box.querySelector(".vz-open") || !visuOf(id)) return;
+  const ctx = box.querySelector(".rappel-ctx");
+  box.innerHTML = (ctx ? ctx.outerHTML : "") + lessonBody(id, true); typeset(box); bindLessonFeedback(box); bindComment(box, "lecon-" + id); bindVisuOpen(box);
 }
 window.addEventListener("m2m-pack", () => document.querySelectorAll("details.lesson[data-id][open]").forEach(upgradeLesson));
 function bindLessonOpen(root) {
   root.querySelectorAll("details.lesson[data-id]").forEach((d) => d.addEventListener("toggle", () => { if (d.open && state) { Badges.onLesson(state, d.dataset.id); Badges.check(state); save(); } if (d.open) upgradeLesson(d); if (d.open) startInlineAct(d); }));
+  bindVisuOpen(root);
 }
+// ---------------- Visualisation en plein écran (12.12, /app « visualisations au centre ») ----------------
+/* Comme dans la vidéo de présentation : on ne voit QUE la visualisation (titre, phrase, figure manipulable). Ouverte par la
+   séance « 👁 Visualisation » (page de la séance), par le 👁 du « Rappel de cours » et par le 👁 des lignes « Je sais… » de
+   « Ma progression » (calque par-dessus l'écran, qui reste intact dessous). Chaque visualisation vue est notée
+   (state.visus[nom] = jour) : la séance choisit la moins récemment vue (Engine.visuPick). */
+const visuOf = (id) => { try { return typeof VISU !== "undefined" ? VISU.lesson[id] || null : null; } catch (e) { return null; } };
+function visuSeen(k) { if (!state || !k) return; const v = (state.visus = state.visus && typeof state.visus === "object" ? state.visus : {}); if (v[k] !== day()) { v[k] = day(); save(); } }
+function visuHtml(v, o) {
+  const k0 = Array.isArray(v) ? v[0] : v;
+  return `${o.page ? brand : ""}<div class="eyebrow">${o.eyebrow || "👁 Visualisation"}</div><div class="card stack vz-screen lesson-card"><h2 class="vz-titre">${VISU.TITRES[k0] || ""}</h2><div class="act-step vz-step"><div class="stack vz-box"></div></div></div>
+  ${o.go ? `<button type="button" class="btn-primary btn-big vz-go">${o.go}</button>` : `<button type="button" class="btn-sec vz-close">Fermer</button>`}`;
+}
+function visuMount(root, v) {
+  const box = root.querySelector(".vz-box"), t = root.querySelector(".vz-titre");
+  VISU.mount(box, v); visuSeen(Array.isArray(v) ? v[0] : v);
+  /* France : textes localisés comme dans la leçon (CHF → €, milliers, « · » → « × ») ; le calque est hors de #app (observateur propre) */
+  if (isFR()) { try { frDom(root); } catch (e) {} if (root !== app && typeof MutationObserver !== "undefined") new MutationObserver((ms) => { for (const m of ms) try { frDom(m.target); } catch (e) {} }).observe(root, { childList: true, subtree: true }); }
+  /* plusieurs visualisations (choix en tête, VISU.mount) : le titre suit celle qui est affichée */
+  box.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".vz-quel button"); if (b && b.dataset.v) { if (t) t.textContent = VISU.TITRES[b.dataset.v] || ""; visuSeen(b.dataset.v); } });
+}
+/* o.page : écran de la séance (h), o.go = libellé du bouton, o.onGo ; sinon calque (Fermer, Échap, retour au même endroit). */
+function visuFull(v, o = {}) {
+  if (!v || typeof VISU === "undefined") return;
+  if (o.page) { h(visuHtml(v, o)); visuMount(app, v); app.querySelector(".vz-go").onclick = o.onGo; window.scrollTo(0, 0); return; }
+  document.querySelectorAll(".vz-full").forEach((x) => x.remove());
+  const prev = document.activeElement, bg = document.createElement("div");
+  bg.className = "vz-full"; bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true"); bg.setAttribute("aria-label", "Visualisation");
+  bg.innerHTML = `<div class="vz-full-in stack">${visuHtml(v, o)}</div>`;
+  document.body.appendChild(bg); document.documentElement.classList.add("vz-on");
+  visuMount(bg, v);
+  const close = () => { bg.remove(); document.documentElement.classList.remove("vz-on"); document.removeEventListener("keydown", esc_); if (prev && prev.focus) prev.focus(); };
+  const esc_ = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", esc_);
+  bg.querySelector(".vz-close").onclick = close; bg.querySelector(".vz-close").focus({ preventScroll: true });
+}
+function bindVisuOpen(root) { (root || app).querySelectorAll(".vz-open[data-vid]").forEach((b) => { if (!b.dataset.on) { b.dataset.on = 1; b.onclick = () => visuFull(visuOf(b.dataset.vid), { eyebrow: "👁 Visualisation · " + esc(nLabel(b.dataset.vid)) }); } }); }
 // Manipulation dans le rappel de cours (14.11) : les défis de la leçon active, lancés à l'ouverture.
 function startInlineAct(root) {
   root.querySelectorAll(".act-inline[data-act]").forEach((el) => {
@@ -2166,12 +2209,15 @@ const actOf = (id) => { const A = typeof ACTIVE !== "undefined" && ACTIVE[id], g
   const o2 = Object.assign({}, o, { wins: k.map((i) => o.wins[i]), show: (x, s) => o.show(x, k[s]), blank: o.blank ? (s) => o.blank(k[s]) : undefined });
   if (typeof o.label === "function") o2.label = (s) => o.label(k[s]);
   return Object.assign({}, A, { defis: k.map((i) => A.defis[i]), play: Object.assign(P.mk(o2), { o: o2, mk: P.mk }) }); };
-function lessonBody(id) {
+/* 12.12 (/app, décision de l'enseignant (n)) : rappel = true (« 📖 Rappel de cours » d'une question) : Retiens + bouton 👁 vers la
+   visualisation en plein écran (visuFull), sans le défi « Manipule » de la leçon active (qui reste dans la leçon). */
+function lessonBody(id, rappel) {
   const L = lessonOf(id);
   if (!L) return "";
   const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
-  const act = activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
-  return `<p>${L.intro}</p>${act || fig}${retiensHtml(L)}
+  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
+  const vz = rappel && visuOf(id) ? `<button type="button" class="btn-sec vz-open" data-vid="${id}">👁 Voir la visualisation</button>` : "";
+  return `<p>${L.intro}</p>${act || fig}${vz}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>
   ${commentBox("💬 Un commentaire sur ce rappel ?", "Ce qui n'est pas clair, un exemple qui manque… (n'écris pas ton nom)", "lecon-" + id)}`;
 }
@@ -2202,7 +2248,7 @@ const RAPPEL_CTX = {
 const rappelCtx = (id, q) => { const sys = state && state.profile ? state.profile.system || "CH" : "CH", T = (RAPPEL_CTX[id] || []).concat((globalThis.RAPPEL_X && globalThis.RAPPEL_X[id]) || []);
   const L = q && q.ctx && T.find(([r, , s]) => r.test(q.ctx) && (!s || s === sys)); return L ? `<div class="card flat rappel-ctx">${frLocalSafe(L[1])}</div>` : ""; };
 const frLocalSafe = (t) => (typeof frLocal === "function" && state && state.profile && state.profile.system === "FR" ? frLocal(t) : t); /* milliers : \\text{'} en Suisse, espace fine en France */
-const lessonDetails = (id, q) => (LESSONS[id] ? `<details class="lesson" data-id="${id}"><summary>📖 Rappel de cours</summary><div class="stack">${rappelCtx(id, q)}${lessonBody(id)}</div></details>` : "");
+const lessonDetails = (id, q) => (LESSONS[id] ? `<details class="lesson" data-id="${id}"><summary>📖 Rappel de cours</summary><div class="stack">${rappelCtx(id, q)}${lessonBody(id, true)}</div></details>` : "");
 // review : leçon rouverte depuis « Mes compétences » (pas une nouvelle notion), retour à cet écran.
 // track = false : consultation par lien (#l-…, contrôle de l'auteur), rien n'est envoyé.
 // opts (25.11, séance de 5 minutes) : { short: défis facultatifs (Devine puis Retiens), eyebrow: étape de la séance }.
@@ -3546,6 +3592,8 @@ function ping(ev, extra = {}) {
   try {
     if (!VOTE_ENDPOINT || location.protocol !== "https:" || /claude/.test(location.hostname) || isAuthor() || location.hash === "#auteur" || /^#parent/.test(location.hash) || !statsOk()) return; /* 24.11 : rien depuis l'espace parent */
     if (ev === "open") { if (localStorage.getItem("m2m-ping") === day()) return; localStorage.setItem("m2m-ping", day()); errFlush(); /* 27.11 : journal d'erreurs */ }
+    /* 12.12 (/app, (l)) : arrivée par un lien partagé (?p=1) : dite une seule fois, avec le « open » ; aucun autre identifiant */
+    if (ev === "open" && UI.viaP === 1) { extra = { ...extra, via: "partage" }; UI.viaP = 2; uiSave(); }
     collect({ ev, dev: deviceId(), date: day(), ...extra });
   } catch (e) {}
 }
@@ -3992,6 +4040,75 @@ function sumTitle(n, sc) {
   if (sc >= n * 0.5) return txt ? "Bonne séance : " + txt + "." : "Bonne séance.";
   return txt ? "Aujourd'hui : " + txt + "." : plur(n, "question travaillée", "questions travaillées") + " : c'est en pratiquant qu'on progresse.";
 }
+/* 12.12 (/app, décision de l'enseignant (m) : le bilan empilait ~12 blocs à 360 px) : UNE seule carte de proposition à la
+   fois, par ordre de priorité : installer l'app > envoyer l'app à un copain (moment de fierté) > Plus de défi > Me tester >
+   bonus (trésor caché ou histoire). Les autres propositions du jour sont repliées sous « Autres propositions ». */
+/* (j) Plus de défi : après plusieurs séances très réussies (3 derniers jours de pratique et cette séance à 85 % au moins,
+   3 questions au moins), au plus tous les 3 jours ; « Non » : plus jamais (state.plusDefiNon) ; « Oui » = le réglage existant. */
+const PD_TAUX = 0.85;
+function plusDefiDue(n, sc) {
+  if (!state || !state.profile || state.profile.plusDefi || state.plusDefiNon || Engine.struggling(state)) return false;
+  if (state.plusDefiVu && addDays(state.plusDefiVu, 3) > day() && state.plusDefiVu !== day()) return false;
+  if (!(n >= 3 && sc / n >= PD_TAUX)) return false;
+  const H = (state.history || []).filter((x) => Engine.practiced(x)).slice(-3);
+  return H.length >= 3 && H.every((x) => x.n >= 3 && x.score / x.n >= PD_TAUX);
+}
+const plusDefiCard = () => `<div class="card flat stack prop-card pd-card" id="pdcard"><p><b>Ça a l'air facile pour toi.</b> Tu veux plus de défi ?</p><p class="small muted">Des questions un peu plus dures dans tes séances. Modifiable dans les Réglages.</p><div class="row"><button type="button" class="btn-primary" id="pdoui">Oui</button><button type="button" class="btn-sec" id="pdnon">Non</button></div></div>`;
+function bindPlusDefi() {
+  const c = document.getElementById("pdcard"); if (!c) return;
+  if (state.plusDefiVu !== day()) { state.plusDefiVu = day(); save(); }
+  document.getElementById("pdoui").onclick = () => { state.profile = { ...state.profile, plusDefi: true }; save(); c.innerHTML = '<p class="small">✓ C\'est noté : plus de défi dès ta prochaine séance (Réglages pour revenir en arrière).</p>'; };
+  document.getElementById("pdnon").onclick = () => { state.plusDefiNon = day(); save(); c.innerHTML = '<p class="small">D\'accord, on ne te le redemande plus (le choix reste dans les Réglages).</p>'; };
+}
+/* (k) Me tester : parfois (au plus tous les 3 jours), une notion de la séance presque acquise (réussie, pas encore maîtrisée) :
+   3 questions de sa ligne « Je sais… » (cherchée au toucher seulement : « Je sais… » est lent à calculer). */
+function ctestPropId() {
+  if (!state || !session || session.ctest || session.prep || Engine.struggling(state)) return null;
+  if (state.ctestPropVu && addDays(state.ctestPropVu, 3) > day() && state.ctestPropVu !== day()) return null;
+  const r = session.res || {};
+  return [...(session.ids || [])].find((id) => { const s = state.notions[id]; return r[id] && r[id].ok > 0 && s && !Engine.mastered(s) && (s.ok || 0) >= 2 && s.m >= 0.5; }) || null;
+}
+const ctestPropCard = (id) => `<div class="card flat stack prop-card ct-card"><p><b>Tu y es presque :</b> ${esc(nLab(id))}.</p><p class="small muted">3 questions pour vérifier ce que tu sais faire.</p><button type="button" class="btn-sec" id="ctprop" data-id="${id}">Me tester</button></div>`;
+function bindCtestProp() {
+  const b = document.getElementById("ctprop"); if (!b) return;
+  if (state.ctestPropVu !== day()) { state.ctestPropVu = day(); save(); }
+  b.onclick = () => {
+    const id = b.dataset.id; let row = null, lab = null;
+    try { for (const c of progChapters()) { const r = c.rows.find((x) => x.test !== false && jsIds(x).includes(id)); if (r) { row = r; lab = c.label; break; } } } catch (e) {}
+    if (row) return jsTest(row, lab);
+    jsTestPlan([[id, 1], [id, 2], [id, 3]], { label: nLab(id), cid: id, before: null });
+  };
+}
+/* (l) Envoyer l'app à un copain : seulement aux moments de fierté (nouveau grade, minéral trouvé, Jour J réussi), jamais
+   dans une question. Partage du téléphone (navigator.share), sinon lien copié. Lien marqué ?p=1, SANS aucun identifiant :
+   l'arrivée par un partage est comptée une fois dans les statistiques anonymes existantes (ping « open », champ via). */
+const shareUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "") + "?p=1";
+const SHARE_TXT = "Je m'entraîne en maths avec " + APP_NAME + " : quelques minutes par jour, gratuit et sans compte.";
+const shareCard = () => `<div class="card flat stack prop-card share-card"><p><b>Envie de partager ?</b> ${APP_NAME} peut aider un copain ou une copine aussi.</p><button type="button" class="btn-sec" id="sharego">📤 Envoyer ${APP_NAME} à un copain</button></div>`;
+function bindShare() {
+  const b = document.getElementById("sharego"); if (!b) return;
+  b.onclick = async () => {
+    const url = shareUrl();
+    if (navigator.share) { try { await navigator.share({ title: APP_NAME, text: SHARE_TXT, url }); } catch (e) {} return; }
+    try { await navigator.clipboard.writeText(SHARE_TXT + " " + url); toast("Lien copié : colle-le dans un message."); }
+    catch (e) { b.insertAdjacentHTML("afterend", `<p class="small share-url">${esc(SHARE_TXT)} <b>${esc(url)}</b></p>`); b.remove(); }
+  };
+}
+/* arrivée par un lien partagé : notée sur l'appareil (UI.viaP = 1), envoyée une seule fois avec le prochain « open » (si l'élève a
+   accepté les statistiques), puis l'adresse est nettoyée. */
+try { if (/[?&]p=1(&|$)/.test(location.search)) { if (!UI.viaP) { UI.viaP = 1; uiSave(); } history.replaceState(null, "", location.pathname + location.hash); } } catch (e) {}
+function bilanProps(o) {
+  const L = [];
+  const inst = returnCard(); if (inst) L.push(inst);
+  if (o.fier) L.push(shareCard());
+  if (plusDefiDue(o.n, o.sc)) L.push(plusDefiCard());
+  const ct = ctestPropId(); if (ct) L.push(ctestPropCard(ct));
+  L.push(xReady() ? curBonus() : '<span id="curslot" hidden></span>');
+  const vis = L.filter((x) => x && !/^<span id="curslot"/.test(x)), main = vis[0] || "";
+  const rest = L.filter((x) => x && x !== main);
+  const restVis = rest.filter((x) => !/^<span id="curslot"/.test(x));
+  return main + (restVis.length ? `<details class="card flat bil-plus"><summary class="small">Autres propositions (${restVis.length})</summary><div class="stack">${rest.join("")}</div></details>` : rest.join(""));
+}
 function screenSummary() {
   { const k = carnetSweep(); if (k && session) session.fixedN = (session.fixedN || 0) + k; } /* 29.11 (n° 3) : règle passée à une réussite pendant la séance */
   if (state) { delete state.resume; if (session && session.answered) state.firstDone = true; save(); }
@@ -4076,12 +4193,11 @@ function screenSummary() {
     return `<div class="card flat stack"><div class="eyebrow">Je sais…</div><div class="spread"><span>${esc(ct.label)}</span>${a !== null ? `<span class="note ${noteCls(a)}">${noteTxt(a)}</span>` : ""}</div>${k ? `<div class="small">${etatHtml(k)}${ct.etat0 && ct.etat0 !== k ? ` <span class="muted">(avant : ${ETAT[ct.etat0]})</span>` : ""}</div>` : ""}${nTxt ? `<div class="small muted">${nTxt}</div>` : ""}<button id="backcomps" class="btn-big">Retour à ma progression</button></div>`; })() : ""}
   ${newGrade}${nivUp}${nb}
   ${(state.carnet || []).length ? `<div class="card flat stack"><div class="spread"><span>✨ À polir</span><b>${carnetLeft(state.carnet)}</b></div><span class="small muted">${carnetWeekN() ? carnetWeekTxt() + " · " : ""}Pour polir une pépite : ${carnetRule()}.</span><button class="btn-primary" id="carnetagain">${session.carnet ? "Continuer à polir" : "✨ Polir mes pépites maintenant"}</button></div>` : session.carnet ? '<div class="card flat"><p>✨ Rien à polir : bravo !</p></div>' : ""}
-  ${returnCard()}
-  ${xReady() ? curBonus() : '<span id="curslot" hidden></span>'}
+  ${bilanProps({ n, sc, fier: !!(newGrade || session.minFresh || (session.prepKind && n >= 3 && sc / n >= 0.8)) })}
   <div class="card flat">${commentBox("Une remarque sur l'application ?", "Ce qui te plaît, ce qui te gêne, une idée… (n'écris pas ton nom)", "app")}</div>
   ${n <= 2 && shortMsg && !session.weekly && !session.carnet && !session.prep ? `<div class="card flat stack"><p class="small">${shortMsg}</p><button class="btn-sec" id="again">➕ Encore une séance</button></div>` : ""}
   <button class="btn-primary btn-big" id="home">Retour à l'accueil</button>`);
-  ecranCols(); bindComment(app, "app"); bindInstall(screenHome);
+  ecranCols(); bindComment(app, "app"); bindInstall(screenHome); bindShare(); bindPlusDefi(); bindCtestProp();
   /* 24.11 (retour testeur : « séance très courte, l'élève peut croire qu'il a fini trop vite ») */
   if (document.getElementById("again")) document.getElementById("again").onclick = () => { if (n === 1) Engine.otherFormat(state); session = null; save(); startSession(); };
   if (nb || newGrade || nivUp) setTimeout(bigMoment, 250); /* 28.11 : étincelles dorées, grands moments seulement */ { const nu = document.getElementById("nivup"); if (nu) nu.onclick = () => { homeTab = "prog"; screenHome(); const c = document.getElementById("mon-niveau"); if (c) c.scrollIntoView({ block: "center" }); }; }
