@@ -716,6 +716,18 @@ globalThis.RAPX = {
     "\\(O(0 \\,;\\, 0)\\), \\(P(3 \\,;\\, 0)\\), \\(Q(3 \\,;\\, 4)\\) : \\(9 + 16 = 25\\), rectangle en \\(P\\).");
   RAPX.ch("volcone", /^(conr-k|cyl-k|agrand-aire|agrand-inverse)$/, "agrandir ou réduire.", ["Longueurs multipliées par \\(k\\) : aires par \\(k^2\\), volumes par \\(k^3\\).", "Inversement, si le volume est multiplié par \\(m\\), les longueurs le sont par \\(\\sqrt[3]{m}\\)."],
     "longueurs \\(\\times 2\\) : aire \\(\\times 4\\), volume \\(\\times 8\\).");
+  /* 12.12 (commentaire volcone-3-fp4, 11e : « Rappel aucun rapport ; il me semble que c'était un problème réglé ») : le correctif du
+     06.12 (rappel propre à la forme) ne couvrait que les formes inventoriées ce jour-là ; les formes arrivées depuis dans volcone
+     (pyramide par l'apothème, 11.12 ; cône par la génératrice, sections) n'avaient aucun rappel propre, et le rappel de la notion
+     (cônes versés dans un cylindre) ne parle ni d'apothème ni de génératrice. Contrôle : tests/enonces.html, section rappel_mots. */
+  RAPX.ch("volcone", /^pyr-apo/, "la hauteur d'une pyramide à partir de l'apothème.", ["\\(O\\) est le centre de la base, \\(M\\) le milieu d'un côté : \\(OM\\) vaut la moitié du côté.", "Le triangle \\(SOM\\) est rectangle en \\(O\\) : \\(SO^2 = SM^2 - OM^2\\) (Pythagore). \\(SO\\) est la hauteur.", "Volume : \\(V = \\frac{A_{\\text{base}} \\cdot h}{3}\\)."],
+    "côté 20, apothème 26 : \\(OM = 10\\), \\(SO^2 = 676 - 100 = 576\\), \\(SO = 24\\).");
+  RAPX.ch("volcone", /^(generatrice|conegen|rayon-depuis-g|coupe-axiale)$/, "rayon, hauteur et génératrice d'un cône.", ["Le rayon \\(r\\), la hauteur \\(h\\) et la génératrice \\(g\\) forment un triangle rectangle (angle droit au centre de la base) : \\(g^2 = r^2 + h^2\\).", "Il manque la hauteur ou le rayon : \\(h^2 = g^2 - r^2\\) (ou \\(r^2 = g^2 - h^2\\)), puis la racine.", "Volume du cône : \\(V = \\frac{\\pi r^2 h}{3}\\)."],
+    "\\(r = 9\\), \\(h = 40\\) : \\(g^2 = 81 + 1\\text{'}600 = 1\\text{'}681\\), \\(g = 41\\).");
+  RAPX.ch("volcone", /^section-(rayon|distance)$/, "la section d'une boule par un plan.", ["La section est un disque. Le centre de la boule, le centre de ce disque et un point de son bord forment un triangle rectangle.", "\\(R^2 = d^2 + r^2\\) : \\(R\\) rayon de la boule, \\(d\\) distance du plan au centre, \\(r\\) rayon de la section."],
+    "\\(R = 26\\), \\(d = 10\\) : \\(r^2 = 676 - 100 = 576\\), \\(r = 24\\).");
+  RAPX.ch("pythfig", /^(conegen|conehaut)$/, "Pythagore dans un cône.", ["Le rayon \\(r\\), la hauteur \\(h\\) et la génératrice \\(g\\) forment un triangle rectangle (angle droit au centre de la base) : \\(g^2 = r^2 + h^2\\).", "Il manque la hauteur : \\(h^2 = g^2 - r^2\\), puis la racine."],
+    "\\(r = 9\\), \\(g = 41\\) : \\(h^2 = 1\\text{'}681 - 81 = 1\\text{'}600\\), \\(h = 40\\).");
   RAPX.ch("simil", /^hom-/, "une homothétie dans un repère.", ["De \\(C\\) vers l'image : on multiplie les écarts par \\(k\\) : \\(x' = x_C + k(x_A - x_C)\\), de même pour \\(y\\).", "\\(k \\lt 0\\) : l'image est de l'autre côté de \\(C\\)."],
     "\\(C(1 \\,;\\, 1)\\), \\(A(3 \\,;\\, 2)\\), \\(k = 2\\) : \\(A'(5 \\,;\\, 3)\\).");
   RAPX.ch("exactes", /^(demi-equi|diag-rect|cube|carre-disque)$/, "valeurs exactes dans une figure.", ["Demi-triangle équilatéral (30°–60°–90°) : le petit côté vaut la moitié de l'hypoténuse, l'autre côté le petit côté fois \\(\\sqrt{3}\\).",

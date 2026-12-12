@@ -2601,6 +2601,14 @@ function screenEvacomResult() {
   add("scicalc", 1, [old("scicalc", 1, ["prod"]), old("scicalc", 1, ["quot"]), old("scicalc", 1, ["prod-renorm"]), old("scicalc", 2, ["prodneg", "carre"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
   add("scicalc", 2, [old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"]), old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
   add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
+  /* 12.12 (commentaire rac-2-tj5, 11e : « Niv1 » sur « √33 est entre deux entiers consécutifs : donne le plus petit », servi au
+     niveau 2 ; la 11e tirait le niveau 2 pour les deux premiers niveaux, UP11) : grille de 11e. N1 = une application directe
+     (encadrer entre deux entiers, racine d'un décimal, d'une fraction, racine cubique, côté d'un carré d'aire donnée) ;
+     N2 = deux étapes (arête d'un cube, périmètre à partir de l'aire, erreur à trouver) ; N3 = problèmes (inchangé). La racine
+     d'un carré parfait seule (« √49 ») reste en 10e. */
+  add("rac", 1, [old("rac", 2, ["encadrer"]), old("rac", 1, ["racine-decimal"]), old("rac", 1, ["racine-fraction"]), old("rac", 1, ["racine-cubique"]), old("rac", 1, ["carrelage", "jardin", "terrain"])]);
+  add("rac", 2, [old("rac", 2, ["arete-de", "arete-boite", "arete-aquarium"]), old("rac", 2, ["perimetre-tapis", "perimetre-salle", "perimetre-champ"]), old("rac", 2, ["erreur"])]);
+  add("rac", 3, [old("rac", 3, ["cube-aire"]), old("rac", 3, ["deux-carres"]), old("rac", 3, ["meme-aire-rectangle", "meme-aire-terrasse"])]);
   add("racprop", 1, [old("racprop", 1, ["racine-cubique", "racine-cubique-neg"]), old("racprop", 3, ["carree-cubique"]), old("racprop", 1, ["carre-radical"]), old("racprop", 1, ["produit-entier"]), old("racprop", 2, ["simplifier", "quotient"])]);
   add("racprop", 2, [old("racprop", 2, ["extraire-grand", "simplifier"]), old("racprop", 2, ["extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand"]), old("racprop", 2, ["encadrer-cubique", "encadrer-cubique-neg"]), old("racprop", 3, ["produit-radicaux", "quotient-radicaux"]), old("racprop", 3, ["somme"])]);
   add("racprop", 3, [old("racprop", 3, ["somme-coef"]), old("racprop", 3, ["produit-radicaux", "produit-cubique"]), rationaliser, prodQuot, old("racprop", 3, ["hauteur", "diag-carre"])]);
@@ -2792,7 +2800,7 @@ function screenEvacomResult() {
         { ctx: "rac-pour-que", radical: true, canon: m === 1 ? String(k) : (k === 1 ? "" : k) + "√" + m, guide: [GS("L'angle droit est en " + M(B) + " : l'hypoténuse est le côté en face. " + M(A + C + "^2") + " = ?", sH, M("(" + L(sH) + ")^2 = " + sH) + "."), GS(M(A + B + "^2") + " = ?", p, M("(" + L(p) + ")^2 = " + p) + "."), GS(M(B + C + "^2 = " + A + C + "^2 - " + A + B + "^2") + " = ?", r, M(sH + " - " + p + " = " + r) + "."), { ask: M(B + C) + " (valeur exacte) ?", spec: { kind: "value", value: k * Math.sqrt(m), radical: true }, sol: M(rT(k, m)) + " cm." }],
           traps: [TR(Math.sqrt(sH + p), M(A + C) + " est l'hypoténuse (en face de l'angle droit en " + M(B) + ") : on soustrait."), TR(r, "C'est " + M(B + C + "^2") + " : prends la racine.")] }); }
     return null; };
-  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, old("pythrec", 1, ["somme"])]); /* 11.12 (grille ; règle des techniques sur la notion entière) : somme des carrés (méthode dite) au N1, contraposée (écart) au N2 */
+  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, old("pythrec", 1, ["somme"])]); /* 12.12 : pas de figure en pythrec N1–N2 (décision du 30.11, tests/questions.html#figs_travail_eleve) ; 11.12 (grille ; règle des techniques sur la notion entière) : somme des carrés (méthode dite) au N1, contraposée (écart) au N2 */
   add("pythrec", 2, [old("pythrec", 3, ["cadre"]), racSommet, repereRect(true), old("pythrec", 1, ["ecart"]), old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
   add("pythrec", 3, [old("pythrec", 1, ["compter"]), old("pythrec", 3, ["racines"]), old("pythrec", 3, ["menuisier"]), cadreEcart, racPourQue]); /* 11.12 : QCM (cadre, racSommet, repère demi-entier) au niveau 2 */ /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
   const T11 = {
@@ -3250,15 +3258,15 @@ function screenEvacomResult() {
   const deuxCubes = () => { const a = R.int(2, 4), b = R.int(3, 5); if (a === b) return null; const v = a ** 3 + b ** 3;
     return Qv("On empile deux cubes d'arêtes " + U(a, "cm") + " et " + U(b, "cm") + ". Quel est le volume du solide (en cm³) ?", v,
       M(a + "^3 + " + b + "^3 = " + a ** 3 + " + " + b ** 3 + " = " + v) + " cm³ : le volume d'un solide composé est la somme des volumes.",
-      { ctx: "deux-cubes", guide: [GS("Volume du cube de " + a + " cm ?", a ** 3, M(a + "^3 = " + a ** 3) + " cm³.")], traps: [TR(a * a * 6 + b * b * 6, "C'est l'aire des faces ; on demande le volume."), TR((a + b) ** 3, "On additionne les volumes, pas les arêtes."), TR(3 * a + 3 * b, a + "³ = " + a + " · " + a + " · " + a + ", pas 3 · " + a + ".")] }); };
+      { ctx: "deux-cubes", fig: FIG.solComp("cubes", { a, b }) /* 12.12 : figure (volcomp N1 sans figure) */, guide: [GS("Volume du cube de " + a + " cm ?", a ** 3, M(a + "^3 = " + a ** 3) + " cm³.")], traps: [TR(a * a * 6 + b * b * 6, "C'est l'aire des faces ; on demande le volume."), TR((a + b) ** 3, "On additionne les volumes, pas les arêtes."), TR(3 * a + 3 * b, a + "³ = " + a + " · " + a + " · " + a + ", pas 3 · " + a + ".")] }); };
   const paveCoin = () => { const L = pk([5, 6, 8, 10]), l = pk([4, 5]), h = pk([3, 4, 5]), c = 2, v = L * l * h - c ** 3;
     return Qv("Dans un pavé de " + U(L, "cm") + " sur " + U(l, "cm") + " sur " + U(h, "cm") + ", on découpe un cube de " + U(c, "cm") + " d'arête. Volume restant (en cm³) ?", v,
       M(L + " \\cdot " + l + " \\cdot " + h + " - 2^3 = " + L * l * h + " - 8 = " + v) + " cm³.",
-      { ctx: "pave-coin", guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h - 6, "Le cube retiré a un volume de " + M("2^3 = 8") + " cm³, pas 6."), TR(L * l * h + 8, "On RETIRE le cube : on soustrait son volume.")] }); };
+      { ctx: "pave-coin", fig: FIG.solComp("coin", { L, l, h, c }), guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h - 6, "Le cube retiré a un volume de " + M("2^3 = 8") + " cm³, pas 6."), TR(L * l * h + 8, "On RETIRE le cube : on soustrait son volume.")] }); };
   const coneTiers = () => { const V = pk([30, 45, 60, 90, 120, 150]);
     return Qv("Un cylindre de " + U(V, "cm³") + " est surmonté d'un cône de même base et de même hauteur. Volume du solide (en cm³) ?", V + V / 3,
       "Le cône a le tiers du volume du cylindre de même base et de même hauteur : " + M(V + " \\div 3 = " + V / 3) + " cm³. Total : " + M(V + " + " + V / 3 + " = " + (V + V / 3)) + " cm³.",
-      { ctx: "cone-tiers", guide: [GS("Volume du cône (le tiers du cylindre) ?", V / 3, M(V / 3) + " cm³.")], traps: [TR(2 * V, "Le cône n'a pas le même volume que le cylindre : il en a le tiers."), TR(V / 3, "C'est le cône seul ; le solide comprend aussi le cylindre.")] }); };
+      { ctx: "cone-tiers", fig: FIG.solComp("cylcone", { v: V }), guide: [GS("Volume du cône (le tiers du cylindre) ?", V / 3, M(V / 3) + " cm³.")], traps: [TR(2 * V, "Le cône n'a pas le même volume que le cylindre : il en a le tiers."), TR(V / 3, "C'est le cône seul ; le solide comprend aussi le cylindre.")] }); };
   const faceTri = () => { const c = pk([4, 6, 8, 10, 12]), a = R.int(5, 12);
     return Qv("Pyramide régulière à base carrée : côté de base " + U(c, "cm") + ", apothème " + U(a, "cm") + ". Aire d'une face triangulaire (en cm²) ?", c * a / 2,
       "Une face est un triangle de base " + c + " cm et de hauteur l'apothème " + a + " cm : " + M("\\frac{" + c + " \\cdot " + a + "}{2} = " + D(c * a / 2)) + " cm².",
@@ -3294,7 +3302,7 @@ function screenEvacomResult() {
   const paveCube = () => { const L = pk([5, 6, 8, 10]), l = pk([3, 4, 5]), h = pk([2, 3, 4]), c = pk([2, 3]), v = L * l * h + c ** 3;
     return Qv("Sur un pavé de " + U(L, "cm") + " sur " + U(l, "cm") + " sur " + U(h, "cm") + ", on pose un cube de " + U(c, "cm") + " d'arête. Volume du solide (en cm³) ?", v,
       M(L + " \\cdot " + l + " \\cdot " + h + " + " + c + "^3 = " + L * l * h + " + " + c ** 3 + " = " + v) + " cm³ : on additionne les volumes.",
-      { ctx: "pave-cube", guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h + 3 * c, M(c + "^3 = " + c + " \\cdot " + c + " \\cdot " + c) + ", pas " + M("3 \\cdot " + c) + "."), TR(L * l * h, "N'oublie pas le cube posé dessus.")] }); };
+      { ctx: "pave-cube", fig: FIG.solComp("pavecube", { L, l, h, c }), guide: [GS("Volume du pavé ?", L * l * h, M(L * l * h) + " cm³.")], traps: [TR(L * l * h + 3 * c, M(c + "^3 = " + c + " \\cdot " + c + " \\cdot " + c) + ", pas " + M("3 \\cdot " + c) + "."), TR(L * l * h, "N'oublie pas le cube posé dessus.")] }); };
   add("volcomp", 1, [deuxCubes, paveCoin, coneTiers, paveCube]); /* 11.12 : grille de difficulté (niveau 1 de tête) ; « N1 mâché » : pourcentage au centième (cornet) au niveau 2 seulement */
   add("volcomp", 2, [old("volcomp", 1, ["cubepyr"]), old("volcomp", 1, ["maison"]), old("volcomp", 1, ["cylcone"]), old("volcomp", 2, ["silo", "gelule"]), old("volcomp", 2, ["cubetrou"]), cornetPct(false)]);
   add("volcomp", 3, [old("volcomp", 3, ["glace", "tente"]), old("volcomp", 3, ["decoupe"]), boiteBalles(true), cornetPct(true), vaseBille, boiteBalles(false)]);

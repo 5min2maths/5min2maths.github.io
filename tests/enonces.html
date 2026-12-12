@@ -5,12 +5,12 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11.
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
 <script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/referentiel.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_couv.js"></script><script src="../src/fr_fin.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/app.js"></script><script src="../src/presente.js"></script>
-<script src="lot.js"></script>
+<script src="figcheck.js"></script><script src="lot.js"></script>
 <script>
 /* ======== revue_26_11 (ancienne page tests/revue_26_11.html) ======== */
 Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
@@ -438,6 +438,131 @@ Lot.section("divsign", { html: `<main id="app"></main><pre id="out">en cours</pr
     ["\\Delta : y = -x", false], ["t = d : v", true], ["x : 4 = 7", true], ["12 : 4 = 3", true], ["d : 4", true], ["a : b", true]];
   for (const [t, div] of cas) { const r = D(t); if (has(r, "\\div") !== div) f.push("« " + t + " » → « " + r + " »" + (div ? " (division attendue)" : " (« : » attendu)")); }
   document.getElementById("out").textContent = f.length ? "ÉCHEC divsign\n" + f.join("\n") : "ok divsign : 𝒫 / d / Δ nommés gardent « : », " + cas.filter((c) => c[1]).length + " divisions en ÷";
+});
+/* ======== pi_10e (12.12, commentaires de l'enseignant vol-1-phw « Valeur exacte, pas en 10e !!! Seulement en 11e » et
+   disque-2-t40 « Pas en 10e en fonction de π ») ========
+   En 10e (CO), aucune question de géométrie ne demande ni ne donne une valeur « en fonction de π » : arrondi (au dixième, au
+   centième) ou π = 3. Valeur exacte en racine (√n) gardée en 10e (plan de cheminement, 28.11). La 11e garde ses valeurs exactes. */
+Lot.section("pi_10e", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const P10 = { system: "CH", grade: 10, track: "college" }, st = { profile: P10 };
+  const keep = state; state = Engine.newState({ ...P10, minutes: 5 }); Engine.autoInit(state);
+  let n = 0, red = 0; const ctxs = new Set();
+  const PI_DATA = /\\\(\s*(?:\\frac\{\d+\}\{\d+\}\s*|\d+(?:\{,\}\d+)?\s*)\\pi\s*\\\)|\d\s*π|k\\pi/;
+  for (const id of ["disque", "aire3", "airelat", "vol", "voldecomp", "grandmanq"]) for (const d of [1, 2, 3, 4]) for (let s = 1; s <= 150; s++) {
+    let q; try { q = Engine.finalize(st, id, Engine.build(id, d, s, P10)); } catch (e) { fails.push(id + "-" + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q || !q.spec) continue; n++; ctxs.add(id + ":" + q.ctx); if (q.sans10) red++;
+    const T = [q.q].concat((q.parts || []).map((x) => x.label), (q.guide || []).map((g) => g.ask)).join(" ");
+    const specs = [q.spec].concat((q.parts || []).map((x) => x.spec), (q.guide || []).map((g) => g.spec)).filter(Boolean);
+    ok(!specs.some((sp) => sp.exact || sp.exactOk), q.code + " (" + q.ctx + ") demande encore une valeur exacte");
+    ok(!/exacte avec|valeur exacte|en fonction de (\\\()?\\?pi|en fonction de π|nombre devant|tape-le \(par exemple/i.test(T), q.code + " (" + q.ctx + ") consigne en π : " + T.slice(0, 120));
+    ok(!PI_DATA.test(T.replace(/Utilise \\\(\\pi = 3\\\)\./g, "")) || /formule/.test(q.ctx || ""), q.code + " (" + q.ctx + ") donnée en π : " + T.slice(0, 120));
+    ok(!/π/.test(String(q.canon || "")), q.code + " réponse affichée en π : " + q.canon);
+  }
+  ok(red > 20, "formes réécrites sans π : " + red + " (attendu > 20)");
+  ok(![...ctxs].includes("disque:a-en-pi"), "a-en-pi servi en 10e");
+  /* réponse arrondie acceptée, et la 11e garde ses valeurs exactes */
+  const q1 = Engine.finalize(st, "vol", Engine.build("vol", 1, 103, P10));
+  /* la 11e : cylindre « valeur exacte avec π » toujours là */
+  const P11 = { system: "CH", grade: 11, track: "college" }; let ex11 = 0;
+  for (let s = 1; s <= 80; s++) { const q = Engine.finalize({ profile: P11 }, "vol", Engine.build("vol", 1 + (s % 3), s, P11)); if (q && q.spec && (q.spec.exact || /π/.test(String(q.canon || "")))) ex11++; }
+  ok(ex11 > 0, "11e : plus aucune valeur exacte en π pour vol (régression)");
+  /* √n exact gardé en 10e (pythfig) */
+  let rac = 0; for (let s = 1; s <= 80; s++) { const q = Engine.finalize(st, "pythfig", Engine.build("pythfig", 2, s, P10)); if (q && q.spec && q.spec.exact) rac++; }
+  ok(rac > 0, "10e : valeur exacte √n de pythfig disparue (décision du 28.11)");
+  info.push(n + " tirages 10e, " + red + " réécrits sans π, 11e exacts " + ex11 + ", pythfig √ " + rac);
+  state = keep;
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== eqverif_melange (12.12, commentaires eqverif-1-2k6 « Séparer un peu plus 9 10 8 » et eqverif-3-uaz « Très souvent la
+   première réponse proposée… ou c'est un hasard ? ») ========
+   Mesure sur 600 tirages par niveau (11e et 10e) : position de la solution dans la liste de nombres (« Lequel… ? »), réponse des
+   « Combien de ces nombres… » (avant : 2 dans 95 % des tirages, le « 1 » était refait comme trivial), nombres séparés par « ; ». */
+Lot.section("eqverif_melange", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const num = (t) => { t = t.replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ".").trim(); return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+  for (const g of [11, 10]) {
+    const P = { system: "CH", grade: g, track: "college" }, pos = {}, cnt = {};
+    for (const lv of [1, 2, 3]) for (let s = 1; s <= 600; s++) {
+      let q; try { q = Engine.finalize({ profile: P }, "eqverif", Engine.build("eqverif", lv, s, P)); } catch (e) { fails.push("EXC " + e.message); continue; }
+      if (!q || !q.spec || q.spec.kind !== "value") continue;
+      const t = String(q.q).replace(/<[^>]+>/g, " ");
+      ok(!/\d\s{3}\S/.test(String(q.q)), q.code + " nombres séparés par des espaces seulement : " + t.slice(0, 90));
+      const m = /^Lequel de ces nombres est solution .*\?\s*(.+)$/.exec(t.trim());
+      if (m) { const L = m[1].split(/\s*;\s*/).map(num); const p = L.findIndex((v) => Math.abs(v - q.spec.value) < 1e-9) + 1; if (L.every(isFinite) && p) { const k = lv + "/" + L.length; (pos[k] = pos[k] || []).push(p); } }
+      if (/^Combien de ces nombres sont solutions/.test(t.trim())) { const k = "combien" + lv; (cnt[k] = cnt[k] || {}); cnt[k][q.spec.value] = (cnt[k][q.spec.value] || 0) + 1; }
+    }
+    for (const [k, a] of Object.entries(pos)) { const n = +k.split("/")[1]; if (a.length < 150) continue; for (let p = 1; p <= n; p++) { const f = a.filter((x) => x === p).length / a.length; ok(Math.abs(f - 1 / n) < 0.07, g + "e niveau " + k + " : solution en position " + p + " dans " + Math.round(100 * f) + " % des tirages (" + a.length + ")"); } info.push(g + "e " + k + " : " + [1, 2, 3, 4].slice(0, n).map((p) => Math.round(100 * a.filter((x) => x === p).length / a.length) + " %").join(" / ")); }
+    for (const [k, c] of Object.entries(cnt)) { const tot = Object.values(c).reduce((a, b) => a + b, 0); if (tot < 80) continue; const mx = Math.max(...Object.values(c)); ok(mx / tot < 0.7, g + "e " + k + " : la même réponse dans " + Math.round(100 * mx / tot) + " % des tirages " + JSON.stringify(c)); info.push(g + "e " + k + " " + JSON.stringify(c)); }
+  }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== figs_n1 (12.12, /contenu) ========
+   Formes de niveau 1 qui n'avaient pas de figure (commentaire aire3-1-lwk « une figure serait bienvenue » ; mission figures
+   N1 : volcomp, pythfig diag-face, triaire aire-isocele et parallélogramme). Chaque tirage de ces formes a une
+   figure ; aucune étiquette n'est la réponse ; contrôle automatique des figures (tests/figcheck.js : hors cadre,
+   superpositions, étiquette coupée par un trait). pythrec : pas de figure (décision du 30.11, questions.html#figs_travail_eleve). */
+Lot.section("figs_n1", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const CAS = [["CH", 10, "aire3", ["maison", "pelouse-bassin", "lettre-t"]], ["CH", 9, "aire3", ["maison", "lettre-t"]], ["CH", 10, "pythfig", ["diag-face"]],
+    ["CH", 11, "volcomp", ["deux-cubes", "cone-tiers", "pave-coin", "pave-cube"]], ["CH", 13, "triaire", ["parallelogramme", "aire-isocele"]]];
+  for (const [sys, g, id, ctxs] of CAS) {
+    const P = { system: sys, grade: g, track: "college" }, seen = {}; ctxs.forEach((c) => (seen[c] = 0));
+    for (let s = 1; s <= 160; s++) { let q; try { q = Engine.build(id, 1, s, P); } catch (e) { fails.push(id + " s" + s + " EXC " + e.message); continue; }
+      if (!q || !ctxs.includes(q.ctx)) continue; seen[q.ctx]++;
+      ok(!!q.fig, sys + g + " " + q.code + " (" + q.ctx + ") sans figure");
+      if (!q.fig) continue;
+      const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1].replace(/\s*(cm³|cm²|cm|m²|m)$/, "").replace(",", ".").trim());
+      if (typeof q.value === "number" && !q.choix) ok(!labs.some((l) => l !== "" && Math.abs(+l - q.value) < 1e-9), q.code + " (" + q.ctx + ") : la réponse " + q.value + " est écrite sur la figure");
+      if (s <= 40) for (const d of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + d.type + " : " + d.detail);
+    }
+    for (const c of ctxs) ok(seen[c] > 0, sys + g + " " + id + " : forme " + c + " jamais tirée au niveau 1");
+    info.push(sys + g + " " + id + " : " + ctxs.map((c) => c + " " + seen[c]).join(", "));
+  }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== litequiv_toutes (12.12, commentaire lecon-litequiv : « sont-elles équivalentes de manière générale ») ========
+   La leçon dit « pour toutes les valeurs de x » dans sa définition, sa question « Devine », son Retiens et l'énoncé « conclure ». */
+Lot.section("litequiv_toutes", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [];
+try {
+  const T = /pour toutes les valeurs de/;
+  const L = typeof LESSONS !== "undefined" && LESSONS.litequiv, A = ACTIVE.litequiv;
+  if (!L) fails.push("pas de LESSONS.litequiv"); else if (!T.test(JSON.stringify(L))) fails.push("leçon : « pour toutes les valeurs de x » absent");
+  if (!A || !T.test(A.predict.q)) fails.push("Devine : la question ne dit pas « pour toutes les valeurs de x »");
+  if (!A || !T.test(A.retiens.regle)) fails.push("Retiens : « pour toutes les valeurs de x » absent");
+  const P = { system: "CH", grade: 11, track: "college" }; let n = 0;
+  for (let s = 1; s <= 80; s++) { const q = Engine.build("litequiv", 1, s, P); if (!q || !/conclure|un-essai/.test(q.ctx)) continue; n++; if (!T.test(q.q)) fails.push(q.code + " : « pour toutes les valeurs » absent de l'énoncé"); }
+  if (!n) fails.push("formes conclure / un-essai jamais tirées");
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + "\n" + fails.slice(0, 20).join("\n") : "OK";
+});
+/* ======== rappel_mots (12.12, commentaire volcone-3-fp4 : « Rappel aucun rapport ; il me semble que c'était un problème réglé ») ========
+   Cause : le rappel propre à la forme (06.12) n'est posé que pour les formes inventoriées ; une forme ajoutée ensuite
+   (pyramide par l'apothème dans volcone) retombe sur le rappel général de la notion, qui n'en parle pas. Contrôle
+   général : en 11e et 1re (Suisse), une question qui demande une technique nommée (apothème, génératrice, section,
+   contre-exemple…) a un « Rappel de cours » (rappel propre + leçon de la notion) qui nomme cette technique. */
+Lot.section("rappel_mots", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], info = [];
+try {
+  const MOTS = [["apothème", /apoth[èe]me/i], ["génératrice", /g[ée]n[ée]ratrice/i], ["section", /\bsection\b/i]];
+  const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ");
+  for (const g of [11, 12]) {
+    const P = { system: "CH", grade: g, track: "college", minutes: 5 }, keep = state; state = Engine.newState(P); Engine.autoInit(state); let n = 0;
+    for (const c of Engine.catalog(P)) { if (!LESSONS[c.id]) continue;
+      const base = strip(JSON.stringify(LESSONS[c.id])) + " " + (typeof ACTIVE !== "undefined" && ACTIVE[c.id] ? strip(JSON.stringify(ACTIVE[c.id].retiens || "")) + strip(JSON.stringify(ACTIVE[c.id].defis || "")) : "");
+      for (const lv of [1, 2, 3]) for (let s = 1; s <= 25; s++) { let q; try { q = Engine.make(state, c.id, lv, s); } catch (e) { continue; } if (!q) continue;
+        const txt = strip(q.q); for (const [mot, re] of MOTS) { if (!re.test(txt)) continue; n++; const rap = strip(rappelCtx(c.id, q)) + " " + base;
+          if (!re.test(rap)) fails.push("CH" + g + " " + q.code + " (" + q.ctx + ") : la question parle de « " + mot + " », le Rappel de cours non"); } } }
+    info.push("CH" + g + " : " + n + " questions à technique nommée"); state = keep; }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
 Lot.lance();
 </script>

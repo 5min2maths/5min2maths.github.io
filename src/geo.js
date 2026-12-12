@@ -130,9 +130,12 @@ const GF = {
     return g.svg("parallélogramme");
   },
   // Parallélogramme dont l'angle en bas à gauche vaut deg (commentaire du 21.11 : la figure n'était pas un parallélogramme).
-  paraAngles(deg, { la = "", lb = "", b = 5, s = 3.2 } = {}) {
+  /* 12.12 (triaire N1 « parallélogramme », 2e Collège, sans figure) : lw / ls = cotes des côtés [AB] (en bas) et [AD] (penché). */
+  paraAngles(deg, { la = "", lb = "", b = 5, s = 3.2, lw = "", ls = "" } = {}) {
     const r = (deg * Math.PI) / 180, dx = s * Math.cos(r), dy = s * Math.sin(r);
     const g = GEO().pt("A", 0, 0, false).pt("B", b, 0, false).pt("C", b + dx, dy, false).pt("D", dx, dy, false).poly(["A", "B", "C", "D"]);
+    if (lw) g.side("A", "B", lw);
+    if (ls) g.side("A", "D", ls);
     if (la) g.angle("A", "B", "D", la, { r: 22 });
     if (lb) g.angle("B", "C", "A", lb, { r: 22 });
     return g.svg("parallélogramme");
@@ -186,6 +189,21 @@ const GF = {
       const x = T.X([a, 0]) + 12, y0 = T.Y([a, b]), y1 = T.Y([a, b + h]);
       return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h, "start"); });
     return g.svg("façade");
+  },
+  /* 12.12 (commentaire aire3-1-lwk, 10e : « une figure serait bienvenue » ; lettre T et pelouse sans figure) : lettre T,
+     barre a × b posée sur un pied b × c centré ; pelouse a × b avec un bassin carré c × c au milieu. Seulement les cotes
+     de l'énoncé, jamais l'aire. */
+  tee(a, b, c, labs = {}) {
+    const l = (a - b) / 2, r = (a + b) / 2;
+    const g = GEO().pt("A", l, 0, false).pt("B", r, 0, false).pt("C", r, c, false).pt("D", a, c, false).pt("E", a, c + b, false).pt("F", 0, c + b, false).pt("G", 0, c, false).pt("H", l, c, false).poly(["A", "B", "C", "D", "E", "F", "G", "H"]);
+    g.seg("H", "C", { dash: true }).side("F", "E", labs.a || "").side("G", "F", labs.b || "").side("A", "B", labs.b || "").side("B", "C", labs.c || "");
+    return g.svg("lettre T");
+  },
+  pond(a, b, c, labs = {}) {
+    const x = (a - c) / 2, y = (b - c) / 2;
+    const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("D", 0, b, false).poly(["A", "B", "C", "D"]).poly([[x, y], [x + c, y], [x + c, y + c], [x, y + c]], "f-shape2");
+    g.side("A", "B", labs.a || "").side("B", "C", labs.b || "").side([x, y + c], [x + c, y + c], labs.c || "");
+    return g.svg("pelouse et bassin");
   },
   frame(a, b, w, labs = {}) {
     const g = GEO().pt("A", 0, 0, false).pt("B", a, 0, false).pt("C", a, b, false).pt("D", 0, b, false).poly(["A", "B", "C", "D"]).poly([[w, w], [a - w, w], [a - w, b - w], [w, b - w]], "f-soft");

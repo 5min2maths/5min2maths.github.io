@@ -128,6 +128,12 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 (/contenu, agent/contenu)** : 15 commentaires du 11.12 traités (π retiré en 10e, eqverif mélangé, rac 11e et grille
+  NO11, rappels apothème / génératrice / section + contrôle question par question, tuiles x² / x / 1 colorées, histoires…) ;
+  figures N1 (aire3, volcomp, pythfig diag-face, triaire isocèle et parallélogramme ; pythrec non : règle du 30.11) ; 2e Collège : 4 formes montées
+  au N2, 4 formes directes au N1. Planche controle/commentaires_12-12. Rapport archive/contenu_commentaires_12-12.md.
+  À décider : figure pythrec N1 (contraire au 30.11), idiome sort-random (≈ 30 mélanges biaisés), √ exact gardé en 10e.
+
 - **12.12 (session principale)** : « Creuser encore » FUSIONNÉ (master refusionné dans agent/app3, 8 conflits résolus ; sans durée
   affichée ; probleme_semaine, seance, interface, ecrans, fumee verts).
 - **12.12 (session principale)** : lot 9 de visualisations FUSIONNÉ (allumettes, niveler, semblables, diagpave, patates, branche,

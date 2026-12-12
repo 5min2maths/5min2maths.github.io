@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Exploration (histoire des maths, grades, carte collector) et questions curieuses.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : explo, curieux.
+     (mécanisme : tests/lot.js). Sections : explo, curieux, curieux_retours, histoires_reponse (12.12).
      Une seule section : explo.html#section=explo -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -121,6 +121,40 @@ try{
  document.body.insertAdjacentHTML("beforeend","<pre id=log>"+log.join("\n")+"</pre>");
 }catch(e){fails.push("EXC "+e.message+" "+e.stack)}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
+});
+/* ======== curieux_retours (12.12) : cur-mere-pfh (Tle FR, « proposer plutôt environ une chance sur deux car c'est très proche ») ;
+   cur-romainfacade-3i (10e, « réponse sort du cadre » : une seule longue formule ne passe pas à la ligne à 360 px). ======== */
+Lot.section("curieux_retours", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); };
+try {
+  for (let sd = 1; sd <= 40; sd++) { const q = Curieux.build("mere", sd); ok(q.bet.choices[q.bet.good] === "environ une chance sur deux", "mere " + sd + " : bonne réponse du pari « " + q.bet.choices[q.bet.good] + " »"); }
+  const longue = (t) => [...String(t).matchAll(/\\\(([\s\S]*?)\\\)/g)].map((m) => m[1].replace(/\\text\{'\}/g, "'").replace(/\\[a-z]+|[{}]/g, "")).filter((f) => f.length > 34);
+  for (let sd = 1; sd <= 60; sd++) { const q = Curieux.build("romainfacade", sd); const L = longue(q.q).concat(longue(q.reveal)); ok(!L.length, "romainfacade " + sd + " : formule trop longue pour 360 px : " + L[0]); }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 20).join("\n") : "OK mere (40 tirages), romainfacade (60 tirages)";
+});
+/* ======== histoires_reponse (12.12, commentaire hist-142, Tle FR : « réponse dans l'énoncé !!! ») ========
+   La réponse de « À toi » (≥ 10, pour ne pas compter les petits nombres courants) ne doit pas se lire dans le récit ni sur la
+   figure dans la majorité des tirages (hist-142 billion/trillion, hist-19 1729, hist-110 284, hist-115 78,5 %, hist-185 crible jusqu'à 30). */
+Lot.section("histoires_reponse", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], info = [];
+try {
+  const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+  const norm = (t) => String(t).replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m) => "^" + [...m].map((c) => SUP[c]).join("")).replace(/<[^>]+>/g, " ").replace(/\\text\{'\}|'| |&nbsp;/g, "").replace(/\{,\}/g, ",");
+  const nums = (t) => (norm(t).match(/-?\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  let nh = 0;
+  HISTOIRE.forEach((H, k) => { if (!H || !H.ex) return; nh++; let n = 0, vu = 0, ex = "";
+    for (let i = 0; i < 30; i++) { let E; try { E = H.ex(); } catch (e) { fails.push("hist-" + k + " EXC " + e.message); break; } n++; const v = E.value;
+      if (typeof v !== "number" || Math.abs(v) < 10) continue; let f = ""; try { f = H.fig(E); } catch (e) {}
+      if (nums(H.txt).includes(v) || nums(f).includes(v)) { vu++; ex = String(E.q).replace(/<[^>]+>/g, " ").slice(0, 80) + " → " + v; } }
+    /* coïncidences relues le 12.12 : 170 (Apollo 11 → n = 11), 185 (grille 2–30 du crible), 307 (angle opposé = angle donné, c'est la
+       propriété), 326 (1000 = bornes de la question), 362 (un produit de la table dessinée) */
+    if ([170, 185, 307, 326, 362].includes(k)) return;
+    if (n && vu / n >= 0.5) fails.push("hist-" + k + " (" + H.titre.slice(0, 40) + ") : réponse dans le récit ou la figure " + vu + "/" + n + " : " + ex); });
+  if (!(HISTOIRE[142] && /Chuquet/.test(HISTOIRE[142].titre))) fails.push("hist-142 n'est plus Chuquet (contrôle à revoir)");
+  info.push(nh + " histoires, 30 tirages chacune");
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + fails.slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
 Lot.lance();
 </script>

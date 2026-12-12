@@ -682,6 +682,8 @@ const CALC_NON = [
   "trigcercle", "trigassoc", "trigrel",
   "valnum", "eq1", "eqfrac", "probeq", "eqverif", "eqspec", "structexpr", "fimg", "progcalc", "log", "logbase", "expo",
   "syslin", /* 03.12 (commentaire syslin-1-vy8 : « ne pas accepter de calcul ici ») : déterminant et solutions = la compétence */
+  "derivref", "derivregles", "derivprodquot", "derivcomp", /* 12.12 (commentaire derivref-3-2a6q6, Tle FR : « pas de calcul accepté ici ») :
+     dériver puis évaluer EST la compétence ; « -12/4 » ou « 3*2^2 » tapés ne valent pas le résultat */
 ];
 const CALC_OUI = [
   "diagr", "pct", "denombr", "stats", "statfreq", "quartiles", "statdesc", "combi", "probaxiomes", "probarbre", "condbayes",
@@ -815,7 +817,9 @@ function trivialQ(q, k) {
   const nums = (raw.replace(/\{,\}/g, ".").replace(/[\^_]\s*(\{[^}]*\}|-?\d)/g, " ").replace(/\\[a-zA-Z]+/g, " ").match(/-?\d+(?:[.,]\d+)?/g) || []).map((t) => +t.replace(",", "."));
   if (!q.shownOk && nums.includes(sp.value) && new Set(nums).size < nums.length) return "réponse dans l'énoncé, données égales";
   /* 26.11 (agent perco) : question à choix numérotés (q.choix = nombre de propositions) : « 1 » est une réponse comme une autre. */
-  if (k < 2 && !q.choix && (sp.value === 0 || Math.abs(sp.value) === 1)) return "réponse 0 ou ±1";
+  /* 12.12 (commentaire eqverif-3-uaz) : q.compte = nombre d'éléments d'une liste qui conviennent : 0 et 1 sont des réponses comme les autres
+     (sinon le tirage refait les « 1 » et la réponse devient prévisible). */
+  if (k < 2 && !q.choix && !q.compte && (sp.value === 0 || Math.abs(sp.value) === 1)) return "réponse 0 ou ±1";
   return "";
 }
 
@@ -1415,7 +1419,7 @@ const Engine = {
        automatisme de 9e-10e (« 3x + 9 = 33 », « calcule 4 - 5x pour x = -4 », « 3/4 de 200 CHF ») : en 11e, le niveau 1
        tire les formes du niveau 2 (le code de la question reste reproductible : …-2-…). La 9e et la 10e ne changent pas.
        rel n'y est pas : son niveau 2 tire déjà le niveau 3 en 11e (UP2 ci-dessous). */
-    const UP11 = ["prio", "rac", "carres", /* 01.12 b : vol retiré (D311, 3D de 11e) ; 01.12 : pyth, pythfig retirés (PY11, niveaux de 11e) */
+    const UP11 = ["prio", /* 12.12 : rac retiré (NO11, niveaux de 11e ; commentaire rac-2-tj5 « Niv1 » sur l'encadrement entre deux entiers servi au niveau 2) */ "carres", /* 01.12 b : vol retiré (D311, 3D de 11e) ; 01.12 : pyth, pythfig retirés (PY11, niveaux de 11e) */
       "valnum", /* 01.12 : vitesse retiré (PR11) */ "litelab", "reduire", "monomes", "distrib", "pctvar"];
     /* 01.12 (1. Nombres et opérations de 11e « prêt pour le test », NO11 dans src/riche_11c.js) : fracadd, fracconv, fracmul,
        fracops, puiss, sci, scicalc retirés d'UP11 (formes de 11e par niveau, niveau 1 = automatisme de 11e). */
