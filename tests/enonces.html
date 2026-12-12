@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11.
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e (12.12).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -438,6 +438,43 @@ Lot.section("divsign", { html: `<main id="app"></main><pre id="out">en cours</pr
     ["\\Delta : y = -x", false], ["t = d : v", true], ["x : 4 = 7", true], ["12 : 4 = 3", true], ["d : 4", true], ["a : b", true]];
   for (const [t, div] of cas) { const r = D(t); if (has(r, "\\div") !== div) f.push("« " + t + " » → « " + r + " »" + (div ? " (division attendue)" : " (« : » attendu)")); }
   document.getElementById("out").textContent = f.length ? "ÉCHEC divsign\n" + f.join("\n") : "ok divsign : 𝒫 / d / Δ nommés gardent « : », " + cas.filter((c) => c[1]).length + " divisions en ÷";
+});
+/* ======== pi_10e (12.12, commentaires de l'enseignant vol-1-phw « Valeur exacte, pas en 10e !!! Seulement en 11e » et
+   disque-2-t40 « Pas en 10e en fonction de π ») ========
+   En 10e (CO), aucune question de géométrie ne demande ni ne donne une valeur « en fonction de π » : arrondi (au dixième, au
+   centième) ou π = 3. Valeur exacte en racine (√n) gardée en 10e (plan de cheminement, 28.11). La 11e garde ses valeurs exactes. */
+Lot.section("pi_10e", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const P10 = { system: "CH", grade: 10, track: "college" }, st = { profile: P10 };
+  const keep = state; state = Engine.newState({ ...P10, minutes: 5 }); Engine.autoInit(state);
+  let n = 0, red = 0; const ctxs = new Set();
+  const PI_DATA = /\\\(\s*(?:\\frac\{\d+\}\{\d+\}\s*|\d+(?:\{,\}\d+)?\s*)\\pi\s*\\\)|\d\s*π|k\\pi/;
+  for (const id of ["disque", "aire3", "airelat", "vol", "voldecomp", "grandmanq"]) for (const d of [1, 2, 3, 4]) for (let s = 1; s <= 150; s++) {
+    let q; try { q = Engine.finalize(st, id, Engine.build(id, d, s, P10)); } catch (e) { fails.push(id + "-" + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q || !q.spec) continue; n++; ctxs.add(id + ":" + q.ctx); if (q.sans10) red++;
+    const T = [q.q].concat((q.parts || []).map((x) => x.label), (q.guide || []).map((g) => g.ask)).join(" ");
+    const specs = [q.spec].concat((q.parts || []).map((x) => x.spec), (q.guide || []).map((g) => g.spec)).filter(Boolean);
+    ok(!specs.some((sp) => sp.exact || sp.exactOk), q.code + " (" + q.ctx + ") demande encore une valeur exacte");
+    ok(!/exacte avec|valeur exacte|en fonction de (\\\()?\\?pi|en fonction de π|nombre devant|tape-le \(par exemple/i.test(T), q.code + " (" + q.ctx + ") consigne en π : " + T.slice(0, 120));
+    ok(!PI_DATA.test(T.replace(/Utilise \\\(\\pi = 3\\\)\./g, "")) || /formule/.test(q.ctx || ""), q.code + " (" + q.ctx + ") donnée en π : " + T.slice(0, 120));
+    ok(!/π/.test(String(q.canon || "")), q.code + " réponse affichée en π : " + q.canon);
+  }
+  ok(red > 20, "formes réécrites sans π : " + red + " (attendu > 20)");
+  ok(![...ctxs].includes("disque:a-en-pi"), "a-en-pi servi en 10e");
+  /* réponse arrondie acceptée, et la 11e garde ses valeurs exactes */
+  const q1 = Engine.finalize(st, "vol", Engine.build("vol", 1, 103, P10));
+  /* la 11e : cylindre « valeur exacte avec π » toujours là */
+  const P11 = { system: "CH", grade: 11, track: "college" }; let ex11 = 0;
+  for (let s = 1; s <= 80; s++) { const q = Engine.finalize({ profile: P11 }, "vol", Engine.build("vol", 1 + (s % 3), s, P11)); if (q && q.spec && (q.spec.exact || /π/.test(String(q.canon || "")))) ex11++; }
+  ok(ex11 > 0, "11e : plus aucune valeur exacte en π pour vol (régression)");
+  /* √n exact gardé en 10e (pythfig) */
+  let rac = 0; for (let s = 1; s <= 80; s++) { const q = Engine.finalize(st, "pythfig", Engine.build("pythfig", 2, s, P10)); if (q && q.spec && q.spec.exact) rac++; }
+  ok(rac > 0, "10e : valeur exacte √n de pythfig disparue (décision du 28.11)");
+  info.push(n + " tirages 10e, " + red + " réécrits sans π, 11e exacts " + ex11 + ", pythfig √ " + rac);
+  state = keep;
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
 Lot.lance();
 </script>
