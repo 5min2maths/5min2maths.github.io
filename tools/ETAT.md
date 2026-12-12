@@ -54,7 +54,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    (« racine carrée de la bonne réponse », « règles des signes ») sur angles et longueurs ; puis n° 3–10.
    LECTURE ÉLARGIE 11e ch. 8–12 (12.12, suivi/lectures/2026-12-12_11e_ch*.md, 49 remarques, 9 graves) : défaut SYSTÉMIQUE G6 dans
    6 chapitres sur 6 (ch. 7–12) : la leçon (Devine / Manipule / Retiens) ne prépare que la 1re forme, pas les formes ajoutées
-   depuis (couverture ≥ 9 formes par ligne) → chantier « leçons alignées sur les formes » 11e, chapitre par chapitre (Retiens =
+   depuis (couverture ≥ 9 formes par ligne) → chantier « leçons alignées sur les formes » 11e + 1re Collège (DÉCIDÉ 12.12 : juste APRÈS le lot /app), chapitre par chapitre (Retiens =
    une ligne + un exemple par type de forme, sans alourdir) ; aussi : messages de piège faux (fctlec-2-1, proba-2 : formule non
    enseignée), thales-3-1 sans figure ni position de F, indices identiques pour toutes les formes (isom).
    pythfig (10e) N3 : ajouter l'étape « plan » aux anciennes formes (décidé 12.12, comme les formes neuves).
