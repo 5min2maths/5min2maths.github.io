@@ -154,7 +154,11 @@ const GF = {
   rect(w, h, { lw = "", lh = "", diag = "" } = {}) {
     const g = GEO().pt("A", 0, 0, false).pt("B", w, 0, false).pt("C", w, h, false).pt("D", 0, h, false).poly(["A", "B", "C", "D"]).side("A", "B", lw).side("B", "C", lh);
     // 24.11 (galerie : l'étiquette était sur l'intersection des diagonales) : le long de [AC], au quart, côté [AD].
-    if (diag) g.seg("A", "C", { dash: true }).seg("B", "D", { dash: true }).raw((T) => { const l = Math.hypot(w, h); return T.txt(T.X([w * 0.3, h * 0.3]) - (h / l) * 10, T.Y([w * 0.3, h * 0.3]) - (w / l) * 10, diag, "end"); });
+    /* 12.12 (robot, pythfig 2 × 6 : « d » sur le bord gauche) : rectangle plus haut que large → étiquette côté [AB]/[BC]
+       (à droite de la diagonale, au cinquième), là où il y a de la place, loin de [BD]. */
+    if (diag) g.seg("A", "C", { dash: true }).seg("B", "D", { dash: true }).raw((T) => { const l = Math.hypot(w, h);
+      if (h > w) return T.txt(T.X([w * 0.2, h * 0.2]) + (h / l) * 7, T.Y([w * 0.2, h * 0.2]) + (w / l) * 7 + 4, diag, "start");
+      return T.txt(T.X([w * 0.3, h * 0.3]) - (h / l) * 10, T.Y([w * 0.3, h * 0.3]) - (w / l) * 10, diag, "end"); });
     return g.svg("rectangle");
   },
   // Rectangle a × b privé d'un coin c × e.

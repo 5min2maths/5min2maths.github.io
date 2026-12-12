@@ -31,7 +31,7 @@
   // ---------- constructeurs de questions ----------
   const Qx = (q, L, sol, o = {}) => { const e = typeof L === "string" ? L : plain(L);
     const x = { q, spec: Object.assign({ kind: "expr", expr: e }, o.form ? { form: o.form } : {}, o.minFactors ? { minFactors: o.minFactors } : {}), sol };
-    if (o.guide) x.guide = o.guide; if (o.ctx) x.ctx = o.ctx; if (o.fig) x.fig = o.fig;
+    if (o.guide) x.guide = o.guide; if (o.canon) x.canon = o.canon; /* 12.12 (robot) */ if (o.ctx) x.ctx = o.ctx; if (o.fig) x.fig = o.fig;
     // Un piège qui coïncide avec la bonne réponse (cas particuliers des nombres tirés) est retiré.
     let target = null; try { target = Expr.parse(e); } catch (er) {}
     x.traps = (o.traps || []).filter((tr) => { try { return !target || !Expr.equivalent(Expr.parse(tr.e), target); } catch (er) { return false; } });
@@ -839,7 +839,7 @@
       const E = M("(x - " + a + ")(" + tex(lin(b, c)) + ") " + (s ? "-" : "+") + " (x - " + a + ")^2");
       return Qx("Factorise au maximum, puis réduis chaque facteur : " + E + ".", plain(L),
         "Le facteur commun est " + M("(x - " + a + ")") + " : " + M("(x - " + a + ")[(" + tex(lin(b, c)) + ") " + (s ? "-" : "+") + " (x - " + a + ")] = (x - " + a + ")(" + tex(G) + ")") + ".",
-        { form: "product", minFactors: 2, ctx: "commun-par", guide: [GX("Quel est le facteur commun aux deux termes ?", F, M("x - " + a) + " : " + M("(x - " + a + ")^2 = (x - " + a + ")(x - " + a + ")") + "."),
+        { form: "product", minFactors: 2, canon: "(x-" + a + ")(" + plain(G) + ")", ctx: "commun-par", guide: [GX("Quel est le facteur commun aux deux termes ?", F, M("x - " + a) + " : " + M("(x - " + a + ")^2 = (x - " + a + ")(x - " + a + ")") + "."),
           GX("Écris ce qui reste dans le crochet, réduit : " + M("(" + tex(lin(b, c)) + ") " + (s ? "-" : "+") + " (x - " + a + ")") + " = ?", G, M(tex(G)) + ".", "reduced"),
           GX("La forme factorisée :", plain(L), M("(x - " + a + ")(" + tex(G) + ")") + ".", "product")],
           traps: [TX(plain(mulP(F, s ? lin(b - 1, c - a) : lin(b + 1, c + a))), s ? "Le « − » devant le carré change le signe de " + M("-" + a) + " : " + M("-(x - " + a + ") = -x + " + a) + "." : "Recopie " + M("(x - " + a + ")") + " avec son signe : " + M("+(x - " + a + ") = x - " + a) + ".")] }); };
