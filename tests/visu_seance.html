@@ -62,6 +62,8 @@ try {
   d.open = true; d.dispatchEvent(new Event("toggle")); d.querySelector(".vz-open").click();
   const cal = document.querySelector(".vz-full"); ok(cal && cal.querySelector(".vz-box") && document.getElementById("check"), "👁 du rappel : calque plein écran, question gardée dessous");
   cal.querySelector(".vz-close").click(); ok(!document.querySelector(".vz-full") && !document.documentElement.classList.contains("vz-on"), "Fermer : retour à la question");
+  /* table des visualisations arrivée après l'affichage (paquet de la classe) : le rappel ouvert reçoit le 👁 */
+  { const V = VISU.lesson.pyth; delete VISU.lesson.pyth; app.innerHTML = lessonDetails("pyth"); bindLessonOpen(app); const d2 = app.querySelector("details.lesson"); d2.open = true; d2.dispatchEvent(new Event("toggle")); const avant = !!d2.querySelector(".vz-open"); VISU.lesson.pyth = V; window.dispatchEvent(new Event("m2m-pack")); ok(!avant && !!d2.querySelector(".vz-open") && !d2.querySelector(".act-inline"), "rappel ouvert mis à jour (👁) quand la visualisation arrive"); }
   /* la leçon garde la visualisation dans « Visualise » */
   state = st(); screenLesson("eq2", () => 0, true); app.querySelector("#pc button").click(); ok(app.querySelector("#s1v") && !app.querySelector("#s1v").hidden, "leçon : « 👁 Visualise » toujours là (d)");
   /* 6. Ma progression : 👁 sur les lignes qui ont une visualisation */
