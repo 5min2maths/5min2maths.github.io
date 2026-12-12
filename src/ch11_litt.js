@@ -831,8 +831,8 @@
         { ctx: "valeur", guide: [GX("Réduis le crochet " + M("[x - (" + c + " - " + d + "x)]") + " :", lin(1 + d, -c), M((1 + d) + "x - " + c) + ".", "reduced"), GX("Réduis " + M("A") + " :", A, M("A = " + tex(A)) + ".", "reduced"),
           GS("Valeur de " + M("A") + " pour " + M("x = -" + k) + " ?", v, M(v) + ".")],
           traps: [{ v: (a - 1 - d) * k + 7 + b - c, m: "Le crochet est précédé d'un « − » : tous ses termes changent de signe, après avoir réduit l'intérieur." }, { v: -(a + 1 + d) * k + 7 + b + c, m: "Remplace " + M("x") + " par " + M("(-" + k + ")") + " : moins par moins donne plus." }] }); };
-    add11("parenth", 2, [old("parenth", 1, ["deux"]), old("parenth", 2, ["trois"]), old("parenth", 2, ["opposes"]), old("parenth", 3, ["emboite"]), old("parenth", 3, ["erreur"])]);
-    add11("parenth", 3, [old("parenth", 3, ["crochets"]), parTrou, parPerim, parVal]);
+    add11("parenth", 2, [old("parenth", 1, ["deux"]), old("parenth", 2, ["trois"]), old("parenth", 2, ["opposes"]), old("parenth", 3, ["emboite"]), old("parenth", 3, ["erreur"]), old("parenth", 3, ["crochets"])]);
+    add11("parenth", 3, [parTrou, parPerim, parVal]); /* 12.12 (audit de difficulté 11e) : crochets (réduction emboîtée, comme « emboite ») au N2 */
     // ---------- factor N3 : facteur commun parenthèse puis réduction ----------
     const facPar = () => { const a = R.int(1, 7), b = R.int(2, 5), c = nz(-7, 7), s = R.rand() < 0.5, F = lin(1, -a), G = s ? lin(b - 1, c + a) : lin(b + 1, c - a);
       if (G.length < 2 || gcd2(G[0][0], G[1][0]) !== 1) return null; const L = mulP(F, G);
@@ -1443,8 +1443,8 @@
         "On réduit les termes semblables : " + F(a + v + " + " + c + v + " = " + (a + c) + v) + ".", { ctx: "egale-red", guide: [] }); };
     add11("litecr", 3, [litPave, litVal2, litInv, litMonManq]);
     add11("litinterp", 2, [old("litinterp", 1, ["sens-prix", "sens-age"]), old("litinterp", 2, ["coef-*"]), old("litinterp", 2, ["quelle-expr-entiers", "quelle-expr-taxi"]), old("litinterp", 3, ["sens-*"]), old("litinterp", 3, ["programme-inverse"]),
-      old("litinterp", 3, ["programme"]), old("litinterp", 2, ["quelle-expr-cinema", "quelle-expr-rectangle"])]);
-    add11("litinterp", 3, [old("litinterp", 3, ["compte-justes-*"]), interpProg, interpRect, interpInv]);
+      old("litinterp", 3, ["programme"]), old("litinterp", 2, ["quelle-expr-cinema", "quelle-expr-rectangle"]), old("litinterp", 3, ["compte-justes-*"])]);
+    add11("litinterp", 3, [interpProg, interpRect, interpInv]); /* 12.12 (audit de difficulté 11e) : « combien sont justes ? » (reconnaître, sans écrire) au N2 */
     add11("litequiv", 1, [old("litequiv", 1, ["conclure"]), old("litequiv", 1, ["un-essai"]), eqDev, eqRed]);
     add11("litequiv", 2, [old("litequiv", 1, ["contre-exemple"]), old("litequiv", 2, ["intrus"]), old("litequiv", 2, ["compte-carre"]), old("litequiv", 2, ["vrai-faux"]), old("litequiv", 1, ["egale-a"]), old("litequiv", 3, ["vrai-faux-3"])]);
     add11("litequiv", 3, [old("litequiv", 3, ["compte-carre3"]), old("litequiv", 3, ["meme-valeur"]), old("litequiv", 3, ["trouve-k-*"])]);

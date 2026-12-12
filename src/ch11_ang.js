@@ -456,7 +456,7 @@
     if (id === "angles" && typeof VARX !== "undefined") {
       const byC = (l, cs) => lv[l].filter((f) => { for (let t = 0; t < 40; t++) { try { const q = f(); if (q && cs.includes(q.ctx)) return true; } catch (e) { /* tirage */ } } return false; });
       const NF = (f) => () => { const q = f(); if (q) delete q.fig; return q; };
-      const L = { 1: lv[1].concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "equation", "para-iso", "plat"]).map(NF) };
+      const L = { 1: lv[1].concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non", "equation", "plat"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "para-iso"]).map(NF) }; /* 12.12 (audit de difficulté 11e) : equation (alternes-internes) et plat = une propriété puis une équation, comme chaine-proprietes : N2 */
       for (const l of [1, 2, 3]) { if (!L[l].length) continue; const f = () => { for (let t = 0; t < 14; t++) { const q = pk(L[l])(); if (q && (l < 3 || !/marqu/.test(q.q))) { q.co = [11]; return q; } } return null; };
         f.co = [11]; f.only = true; f.lv11 = true; VARX.angles = VARX.angles || {}; VARX.angles[l] = (VARX.angles[l] || []).filter((g) => !(g.only && g.co && g.co.includes(11))).concat([f]); }
     }

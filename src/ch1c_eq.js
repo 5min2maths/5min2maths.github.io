@@ -1415,9 +1415,14 @@
           guide: [GS("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + M(opts[0][0]) + ".")] });
       q.choix = 4; q.shownOk = true; return q; };
     add11("eq2", 2, [old("eq2", 2, ["difference-carres"]), old("eq2", 2, ["trois-facteurs", "facteur-positif"]), old("eq2", 2, ["erreur", "ramener-x"]), old("eq2", 2, ["carre-nul", "construire-eq"]), old("eq2", 3, ["construire"])]);
-    add11("eq2", 3, [old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["pas-zero"]), old("eq2", 3, ["construire"])]); /* ref_co : ≥ 3 techniques par niveau */
+    add11("eq2", 3, [old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["pas-zero"])]); /* ref_co : ≥ 3 techniques par niveau ; 12.12 (audit de difficulté 11e) : construire (c = produit des solutions, une étape) au N2 seulement */
     add11("eq2disc", 1, [old("eq2disc", 1, ["delta"]), old("eq2disc", 1, ["nb-solutions"]), old("eq2disc", 1, ["delta-negatif"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
-    add11("eq2disc", 2, [old("eq2disc", 2, ["delta-nul"]), old("eq2disc", 2, ["ramener"]), old("eq2disc", 2, ["parametre-b"]), old("eq2disc", 2, ["formule-a"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
+    add11("eq2disc", 2, [old("eq2disc", 2, ["delta-nul"]), old("eq2disc", 2, ["ramener"]), old("eq2disc", 2, ["parametre-b"]), old("eq2disc", 2, ["formule-a"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"]), old("eq2disc", 3, ["autre-solution"])]);
+    /* 12.12 (audit de difficulté 11e, grille N1–N3) : au N3, plus de forme guidée en une étape — autre-solution (« factorise-la sous la
+       forme (x − 6)(x − r) ») au N2 ; eq2fact frac-coef ((x² − 78) ÷ 3 = 1 : deux opérations puis x² = k) au N2. 11e seule (add11). */
+    add11("eq2disc", 3, [old("eq2disc", 3, ["parametre-a"]), old("eq2disc", 3, ["racines-a"]), old("eq2disc", 3, ["developper"]), old("eq2disc", 3, ["racines"]), old("eq2disc", 3, ["parametre"])]);
+    add11("eq2fact", 2, [old("eq2fact", 2, ["carre-parfait"]), old("eq2fact", 2, ["evidence-frac"]), old("eq2fact", 2, ["carre-egal"]), old("eq2fact", 2, ["methode"]), old("eq2fact", 2, ["trinome"]), old("eq2fact", 2, ["ramener-zero"]), old("eq2fact", 3, ["frac-coef"])]);
+    add11("eq2fact", 3, [old("eq2fact", 3, ["carre-desordre"]), old("eq2fact", 3, ["carres-egaux"]), old("eq2fact", 3, ["facteur-num"]), old("eq2fact", 3, ["erreur"]), old("eq2fact", 3, ["facteur-commun"])]);
     /* 11.12 (grille, équations : N1 = équation donnée) : l'équation est écrite (et factorisée) dans l'énoncé, il reste à résoudre et à
        choisir la solution qui a un sens ; bordure et « pense à un nombre » (mise en équation à faire) au niveau 2. */
     const carreAire = () => { const c = pk([12, 13, 14, 15, 16, 18, 20, 25, 30]), A = c * c, o = pk([["Un terrain carré", "m"], ["Une nappe carrée", "dm"], ["Un carrelage carré", "cm"], ["Une parcelle carrée", "m"]]);
