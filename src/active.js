@@ -402,7 +402,7 @@ function activeLesson(id, L0, cont, review, opts = {}) {
      Elle n'est montée et affichée qu'une fois la prédiction faite ; l'écran défile jusqu'à elle (pas jusqu'aux défis ni
      jusqu'à « Retiens », qui s'ouvrent en dessous). */
   let vzOn = false;
-  const showVz = () => { if (!vz || vzOn) return false; vzOn = true; const s = $("s1v"); s.hidden = false; s.classList.add("pop"); VISU.mount($("vz"), vz); setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); return true; }; /* 04.12 : une ou plusieurs visualisations (volcone : pyramide, Archimède) */
+  const showVz = () => { if (!vz || vzOn) return false; vzOn = true; const s = $("s1v"); s.hidden = false; s.classList.add("pop"); VISU.mount($("vz"), vz); if (typeof visuSeen === "function") visuSeen(Array.isArray(vz) ? vz[0] : vz); /* 12.12 : vue (séance « 👁 Visualisation », Engine.visuPick) */ setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); return true; }; /* 04.12 : une ou plusieurs visualisations (volcone : pyramide, Archimède) */
   const reveal = (el, still) => { el.hidden = false; el.classList.add("pop"); if (!still) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60); };
   const finish = (still) => { $("skip").hidden = true; if ($("s3").hidden) { reveal($("s3"), still); typeset($("s3")); } $("go").hidden = false; };
   // Défi : formules \( … \) rendues (ex. fractions, 22.11), sinon texte brut.

@@ -2548,6 +2548,8 @@ function startSession() {
   firstPlan = null;
   Engine.logFormat(state, fmt); save();
   session = { fmt, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), lessonAt: fmt === "auto" || plan.noLesson ? null : lessonAtStart(plan), noLesson: !!plan.noLesson }; /* 26.11 : pas de leçon en automatismes ; soir (n° 1) : ni en Révision / Défi du jour quand le chapitre en classe y est servi sans leçon */
+  /* 12.12 (/app) : séance « 👁 Visualisation » : la visualisation en plein écran compte comme la 1re étape (comme une leçon) */
+  if (plan.visu) { session.visu = plan.visu; session.lessonAt = 0; state.visuLast = plan.visu.anim; save(); }
   nextQuestion();
 }
 /* 26.11 (revue élèves : « Nouvelle notion » sur Pythagore en 11e, Thalès en 1re, les priorités en MP 2e) : libellé réservé
@@ -2622,6 +2624,12 @@ function nextQuestion(redo) {
   /* 26.11 (décision de l'enseignant, n° 12) : un automatisme est toujours de niveau 1, même dans un programme gardé (reprise). */
   const level = parts[2] === "drill" ? 1 : parts[1] ? +parts[1] : undefined;
   const ns = state.notions[id];
+  /* 12.12 (/app, séance « 👁 Visualisation ») : d'abord la visualisation seule, en plein écran, puis les questions de sa notion */
+  if (!redo && session.visu && !session.visuDone && session.i === 0) {
+    session.visuDone = true; const st = sessStep(session), nq = session.plan.length;
+    return visuFull(session.visu.anim, { page: true, eyebrow: "👁 Visualisation · étape 1 sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:0%"></i></span>`,
+      go: "À moi : " + plur(nq, "question", "questions"), onGo: () => nextQuestion() });
+  }
   // Écran de leçon : seulement la première fois, et pour une notion en cours en classe ou encore fragile.
   // Pas dans « Me tester » (14.11, retour de l'utilisateur) : on y attend 3 questions sur la compétence choisie ;
   // le rappel de cours reste ouvrable dans chaque question.

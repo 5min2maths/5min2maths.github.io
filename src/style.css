@@ -1372,3 +1372,6 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 .bil-plus > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .bil-plus[open] > .stack { margin-top: 10px; }
 .vz-screen.lesson-card h2 { color: var(--ink); } /* titre comme dans la vidéo ; la phrase (.vz-sens) reste bleue */
+/* 12.12 : boutons des visualisations (choix « 3 », « ½ », « − 1 »…) : zone de toucher d'au moins 44 × 44 px */
+.vz-box button { min-width: 44px; min-height: 44px; }
+.vz-box select { min-height: 44px; }

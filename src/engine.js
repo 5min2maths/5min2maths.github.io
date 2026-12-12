@@ -738,8 +738,14 @@ const FORMATS = {
   app: { label: "🧩 Applications", slots: ["app", "app", "app"], text: "Trois questions de fond." },
   mixte: { label: "⚖️ Mixte", slots: ["drill", "app", "defi"], text: "Automatisme, application, défi." },
   revision: { label: "🧠 Révision", slots: ["rev", "rev", "rev", "rev"], text: "Tes notions à revoir aujourd'hui." },
+  /* 12.12 (/app, décision de l'enseignant : « visualisations au centre », nom « 👁 Visualisation » validé) : séance du jour à part
+     entière (filon, pépites) : une visualisation en plein écran, puis 3 questions sur sa notion (2 pour un élève en grande
+     difficulté). Tirée d'office par la rotation (chooseFormat) au bon moment ; jamais sans visualisation non vue depuis
+     VISU_GAP jours (Engine.visuPick) ; seulement les visualisations contrôlées en plein écran (VISU.FORMAT, src/visu.js). */
+  visu: { label: "👁 Visualisation", slots: ["app", "app", "app"], text: "Une animation à manipuler, puis 3 questions." },
 };
-const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1 };
+const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 };
+const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
 
 // ---------- Mathélo : score de type Elo ----------
 // Année HarmoS équivalente : CH 9e–11e = 9–11 ; FR 6e = 8 … 3e = 11.
@@ -1748,7 +1754,13 @@ const Engine = {
     let best = null;
     for (const f of Object.keys(FORMATS)) {
       if (exclude.includes(f)) continue;
+      /* 12.12 (/app) : « 👁 Visualisation » seulement s'il reste une visualisation à montrer (visuPick), jamais le jour du
+         positionnement ; plus probable au début d'un chapitre « en classe » ou après un échec sur une notion qui en a une. */
+      let vp = null;
+      if (f === "visu" && (state.placedOn === today || !(vp = this.visuPick(state, today)))) continue;
       let sc = WEEK[f] - log.filter((x) => x.f === f).length;
+      if (vp && vp.pri === 0 && this.nowActive(state) && addDays(state.now.since, 7) > today) sc += 1.5;
+      else if (vp && vp.pri <= 1) sc += 1;
       if (yesterday && yesterday.f === f) sc -= 3;
       if (f === "revision") sc += due >= 4 && !recentRev ? 1 : due >= 4 ? 0 : -1;
       if (f === "defi" && !this.eligible(state).some((id) => hasProb(id) && this.isRecent(state, id))) sc -= 0.5;
@@ -1842,8 +1854,39 @@ const Engine = {
     return c[k];
   },
   autoN(state) { return this.struggling(state) || this.belowClass(state) ? 4 : FORMATS.auto.slots.length; },
-  fmtText(state, f) { const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
+  fmtText(state, f) { if (f === "visu" && this.struggling(state)) return "Une animation à manipuler, puis 2 questions."; const n = f === "auto" ? this.autoN(state) : 0; return n && n < FORMATS.auto.slots.length ? n + " questions rapides, enchaînées." : FORMATS[f].text; },
+  /* 12.12 (/app) : notion et visualisation de la séance « 👁 Visualisation ». Candidates : notions ouvertes déjà travaillées (ou du
+     chapitre en classe, posées sans leçon) dont une visualisation contrôlée en plein écran (VISU.FORMAT) n'a pas été vue depuis
+     VISU_GAP jours (state.visus : nom → dernier jour vu, toutes portes confondues) ni à la dernière séance de ce format
+     (state.visuLast : visualisations partagées entre notions, ex. tuyaux = litequiv et compo). Ordre : chapitre en classe >
+     notion ratée ces 7 derniers jours > visualisation la moins récemment vue (jamais vue d'abord) > ordre du référentiel.
+     Rend { id, anim, pri } ou null (format masqué). */
+  visuPick(state, today = day()) {
+    if (typeof VISU === "undefined" || !VISU.FORMAT || !state || !state.notions) return null;
+    const vz = state.visus || {}, gap = addDays(today, -VISU_GAP), ok = new Set(VISU.FORMAT), C = [];
+    for (const id of this.eligible(state)) {
+      const s = state.notions[id], now = this.nowHas(state, id);
+      if (!s || (!now && !(s.seen > 0))) continue;
+      const fail = (s.fails || 0) >= 1 && !!s.last && s.last >= addDays(today, -7);
+      if (!now && !fail && !this.isRecent(state, id)) continue;
+      let v = null; try { v = VISU.lesson[id]; } catch (e) { v = null; }
+      const ks = (Array.isArray(v) ? v : v ? [v] : []).filter((k) => ok.has(k) && k !== state.visuLast && !(vz[k] && vz[k] > gap));
+      if (!ks.length) continue;
+      ks.sort((a, b) => ((vz[a] || "") < (vz[b] || "") ? -1 : (vz[a] || "") > (vz[b] || "") ? 1 : 0));
+      C.push({ id, anim: ks[0], pri: now ? 0 : fail ? 1 : 2, vu: vz[ks[0]] || "" });
+    }
+    C.sort((a, b) => a.pri - b.pri || (a.vu < b.vu ? -1 : a.vu > b.vu ? 1 : this.rank(state.profile, a.id) - this.rank(state.profile, b.id)));
+    return C.length ? { id: C[0].id, anim: C[0].anim, pri: C[0].pri } : null;
+  },
+  // Programme de la séance « 👁 Visualisation » : la notion de la visualisation, niveaux 1, 2, 3 (1, 2 en grande difficulté), sans leçon.
+  visuPlan(state) {
+    const p = this.visuPick(state);
+    if (!p) return null;
+    const cap = Math.max(1, Math.min(3, difficultyCap(state.profile) || 3)), L = this.struggling(state) ? [1, 2] : [1, 2, 3];
+    return Object.assign(L.map((d) => p.id + "|" + Math.min(d, cap) + "|app"), { noLesson: true, visu: p });
+  },
   planSession(state, format) {
+    if ((format || this.todayFormat(state)) === "visu") { const vp = this.visuPlan(state); if (vp) return vp; format = "app"; } /* 12.12 : sans visualisation à montrer : Applications */
     const plan = this.firstDayCap(state, this.ownYear(state, this.planSession0(state, format), format));
     /* 01.12 (décision de l'enseignant, revue des élèves Claude du 01.12, n° 5 : Défi du jour tombé sur une notion jamais vue,
        leçon puis question de niveau 1) : le Défi ne porte jamais sur une notion dont la leçon reste à voir ; une autre notion
@@ -1928,7 +1971,11 @@ const Engine = {
   todayFormat(state) {
     const today = day();
     // Format annoncé la veille au bilan (21.11) : promesse tenue.
-    if (!state.today || state.today.date !== today) state.today = { date: today, f: state.tomorrow && state.tomorrow.date === today && FORMATS[state.tomorrow.f] && !(state.tomorrow.f === "defi" && this.struggling(state)) /* revue p5, n° 5 */ ? state.tomorrow.f : this.chooseFormat(state) };
+    if (!state.today || state.today.date !== today) {
+      state.today = { date: today, f: state.tomorrow && state.tomorrow.date === today && FORMATS[state.tomorrow.f] && !(state.tomorrow.f === "defi" && this.struggling(state)) /* revue p5, n° 5 */ ? state.tomorrow.f : this.chooseFormat(state) };
+      /* 12.12 (/app) : « 👁 Visualisation » annoncée la veille, mais plus rien à montrer aujourd'hui (vue entre-temps) : un autre format */
+      if (state.today.f === "visu" && !this.visuPick(state, today)) state.today.f = this.chooseFormat(state, ["visu"]);
+    }
     /* revue p6, n° 15 : format tiré avant la fin du positionnement : pas de défi ce jour-là */
     if (state.today.f === "defi" && state.placedOn === today && !state.today.choisi) state.today.f = this.chooseFormat(state, ["defi"]); /* 01.12 (enseignant) : sauf si l'élève l'a choisi par « Changer » */
     /* 04.12 (revue n° 7, suite du 01.12 n° 5) : Défi tiré d'office alors qu'aucune notion avec un problème n'a sa leçon déjà vue
@@ -1949,7 +1996,7 @@ const Engine = {
        2–3 formats. On saute les formats refusés aujourd'hui : chaque clic donne le format suivant, tous y passent. */
     /* 01.12 (enseignant, 30.11 soir) : le Défi est proposé dans « Changer » dès le jour du positionnement, au choix (jamais
        d'office : todayFormat ne le tire pas ce jour-là) ; choisi = true le garde (todayFormat ne le remplace plus). */
-    const cur = this.todayFormat(state), order = Object.keys(FORMATS);
+    const cur = this.todayFormat(state), order = Object.keys(FORMATS).filter((f) => f !== "visu" || f === cur || this.visuPick(state)); /* 12.12 : sans visualisation à montrer, format masqué */
     state.today = { date: day(), f: order[(order.indexOf(cur) + 1) % order.length], choisi: true };
     return state.today.f;
   },

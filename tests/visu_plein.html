@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="budget" content="200000">
+<link rel="stylesheet" href="../src/style.css">
+<script>
+/* 12.12 (/app, visualisations au centre, point (g) de l'enseignant) : contrôle de CHAQUE visualisation en plein écran (visuFull,
+   écran de la séance « 👁 Visualisation »), dans des cadres de 360 × 640 et 1440 × 900 (même méthode que ecrans.html).
+   Mesures par visualisation : débordement horizontal, zones tactiles (boutons, curseurs) sous 44 px, hauteur de l'écran
+   (à 1440 × 900 : figures et commandes visibles sans défiler ; à 360 : tout l'écran en 1'280 px, deux écrans de téléphone).
+   Contrôle (ÉCHEC) : chaque visualisation de VISU.FORMAT (activées dans le format) passe tous les critères. Les autres sont
+   listées (« info ») : ce sont les candidates à corriger avant de les activer.
+   Captures : #cap&v=<nom>&w=…&h=… (une visualisation). */
+const P = new URLSearchParams(location.hash.slice(1));
+window.FRAME = P.has("cadre") || P.has("cap");
+if (FRAME) {
+  let s = 20261212; Math.random = () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { localStorage.clear(); } catch (e) {}
+  window.fetch = () => Promise.resolve(new Response("{}")); window.ensurePacks = () => Promise.resolve();
+  if (P.has("cap")) { window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" }, startup: { typeset: false } }; document.write('<link rel="stylesheet" href="../docs/vendor/fonts/fonts.css"><script src="../docs/vendor/mathjax/tex-svg.js"><\/script>'); }
+  else { window.MathJax = { typesetPromise: () => Promise.resolve() }; Element.prototype.scrollIntoView = function () {}; }
+}
+</script>
+<main id="app"></main>
+<script>if (FRAME) document.head.insertAdjacentHTML("beforeend", "<style>*, *::before, *::after { animation: none !important; transition: none !important; }</style>");</script>
+<script>if (FRAME) document.write('<script src="../src/curriculum.js"><\/script><script src="../src/ordre.js"><\/script><script src="../src/expr.js"><\/script><script src="../src/figures.js"><\/script><script src="../src/geo.js"><\/script><script src="../src/generators.js"><\/script><script src="../src/gen2.js"><\/script><script src="../src/gen3.js"><\/script><script src="../src/variantes.js"><\/script><script src="../src/defis_9.js"><\/script><script src="../src/defis_910.js"><\/script><script src="../src/defis_2c.js"><\/script><script src="../src/defis_sec2.js"><\/script><script src="../src/competences.js"><\/script><script src="../src/referentiel.js"><\/script><script src="../src/trx.js"><\/script><script src="../src/ch11_prop.js"><\/script><script src="../src/ch11_litt.js"><\/script><script src="../src/ch1c_eq.js"><\/script><script src="../src/ch1c_sys.js"><\/script><script src="../src/ch11_no.js"><\/script><script src="../src/ch11_gm.js"><\/script><script src="../src/ch11_ang.js"><\/script><script src="../src/ch11_thales.js"><\/script><script src="../src/ch11_proba.js"><\/script><script src="../src/ch1c_no.js"><\/script><script src="../src/ch1c_fct.js"><\/script><script src="../src/ch1c_alg.js"><\/script><script src="../src/ch1c_f2b.js"><\/script><script src="../src/ch11_no2.js"><\/script><script src="../src/ch1c_geo.js"><\/script><script src="../src/ch1c_trig.js"><\/script><script src="../src/ch_mp1.js"><\/script><script src="../src/ch11_fct.js"><\/script><script src="../src/ch10_no.js"><\/script><script src="../src/ch_mp2.js"><\/script><script src="../src/ch_mp3.js"><\/script><script src="../src/ch_mp4.js"><\/script><script src="../src/fr_lycee.js"><\/script><script src="../src/fr_2nde.js"><\/script><script src="../src/ch3c_ana.js"><\/script><script src="../src/ch3c_geo.js"><\/script><script src="../src/ch4c_ana.js"><\/script><script src="../src/ch4c_trous.js"><\/script><script src="../src/ch2c.js"><\/script><script src="../src/ch1c_arg.js"><\/script><script src="../src/ch1c_trous.js"><\/script><script src="../src/ch1c_argact.js"><\/script><script src="../src/ch11_rep3d.js"><\/script><script src="../src/perco.js"><\/script><script src="../src/primaire.js"><\/script><script src="../src/fr_college.js"><\/script><script src="../src/fr_1re.js"><\/script><script src="../src/fr_3e.js"><\/script><script src="../src/fr_tle.js"><\/script><script src="../src/fr_fin.js"><\/script><script src="../src/fr_trous.js"><\/script><script src="../src/fr_couv.js"><\/script><script src="../src/ref_matu.js"><\/script><script src="../src/ref_fr.js"><\/script><script src="../src/ref_co.js"><\/script><script src="../src/ref_mp.js"><\/script><script src="../src/ref_formes.js"><\/script><script src="../src/defis.js"><\/script><script src="../src/riche.js"><\/script><script src="../src/riche_11b.js"><\/script><script src="../src/riche_11c.js"><\/script><script src="../src/riche_1c.js"><\/script><script src="../src/riche_sys1c.js"><\/script><script src="../src/riche_9.js"><\/script><script src="../src/riche_10.js"><\/script><script src="../src/riche_mp2.js"><\/script><script src="../src/riche_mp1.js"><\/script><script src="../src/riche_2c.js"><\/script><script src="../src/riche_col34.js"><\/script><script src="../src/riche_mp34.js"><\/script><script src="../src/curieux.js"><\/script><script src="../src/histoire.js"><\/script><script src="../src/badges.js"><\/script><script src="../src/backup.js"><\/script><script src="../src/qr.js"><\/script><script src="../src/lessons.js"><\/script><script src="../src/lessons2.js"><\/script><script src="../src/dyn.js"><\/script><script src="../src/manip.js"><\/script><script src="../src/active.js"><\/script><script src="../src/act_prop11.js"><\/script><script src="../src/act_litt11.js"><\/script><script src="../src/act_eq1c.js"><\/script><script src="../src/act_sys1c.js"><\/script><script src="../src/act_ch11b.js"><\/script><script src="../src/act_ch11c.js"><\/script><script src="../src/act_9a.js"><\/script><script src="../src/act_9b.js"><\/script><script src="../src/act_10a.js"><\/script><script src="../src/act_10b.js"><\/script><script src="../src/act_11d.js"><\/script><script src="../src/act_1c.js"><\/script><script src="../src/act_mp2.js"><\/script><script src="../src/act_mp34.js"><\/script><script src="../src/act_2c.js"><\/script><script src="../src/act_col34.js"><\/script><script src="../src/act_col34b.js"><\/script><script src="../src/act_manip.js"><\/script><script src="../src/act_manip2.js"><\/script><script src="../src/visu.js"><\/script><script src="../src/fr_act.js"><\/script><script src="../src/sujet.js"><\/script><script src="../src/jesais.js"><\/script><script src="../src/qcm.js"><\/script><script src="../src/engine.js"><\/script><script src="../src/parents.js"><\/script><script src="../src/presente.js"><\/script><script src="../src/app.js"><\/script>');</script>
+<script>
+if (!FRAME) {
+  document.body.style.cssText = "margin:0;padding:0;background:#777";
+  const pre = document.createElement("pre"); pre.id = "out"; pre.textContent = "en cours"; document.body.appendChild(pre);
+  const T = [[360, 640], [1440, 900]], R = {}; let k = 0;
+  const next = () => {
+    if (k >= T.length) {
+      const ok = VISU_OK(R), bad = ok.filter((l) => /ÉCHEC/.test(l));
+      pre.textContent = bad.concat(ok.filter((l) => !/ÉCHEC/.test(l))).join("\n") + "\n" + (bad.length ? bad.length + " ÉCHEC(S)" : "tout ok");
+      return;
+    }
+    const [w, h] = T[k++], f = document.createElement("iframe");
+    f.style.cssText = "width:" + w + "px;height:" + h + "px;border:0;display:block";
+    f.src = "visu_plein.html#cadre&w=" + w + "&h=" + h;
+    const onm = (ev) => { if (ev.source !== f.contentWindow || typeof ev.data !== "string" || !ev.data.startsWith("vzp:")) return; removeEventListener("message", onm); R[w] = JSON.parse(ev.data.slice(4)); f.remove(); next(); };
+    addEventListener("message", onm); document.body.insertBefore(f, pre);
+  };
+  next();
+  /* verdict : une visualisation « tient » si, aux deux tailles, rien ne déborde, aucune zone tactile sous 44 px, et la hauteur est
+     dans le budget (1440 × 900 : 900 px ; 360 : 1'280 px, deux écrans de téléphone) */
+  window.VISU_OK = (R) => {
+    const out = [], names = Object.keys(R[360] || {}), on = new Set((R.fmt || R[360].__fmt) || []);
+    const verdict = {};
+    for (const n of names) {
+      if (n === "__fmt") continue;
+      const a = R[360][n], b = (R[1440] || {})[n] || {}, why = [];
+      if (a.err || b.err) why.push("erreur " + (a.err || b.err));
+      if (a.over) why.push("360 : déborde " + a.over); if (b.over) why.push("1440 : déborde " + b.over);
+      if (a.small) why.push("360 : zones tactiles < 44 px " + a.small); if (b.small) why.push("1440 : zones < 44 px " + b.small);
+      /* 360 : tout l'écran en deux écrans de téléphone au plus ; 1440 × 900 : la partie manipulable (figures et commandes) visible
+         sans défiler (le texte d'explication et « À moi » peuvent être juste en dessous) */
+      if (a.H > 1280) why.push("360 : hauteur " + a.H + " px"); if (b.M > 900) why.push("1440 : figure et commandes jusqu'à " + b.M + " px (> 900)");
+      verdict[n] = why;
+    }
+    const fmt = R[360].__fmt || [];
+    for (const n of fmt) out.push((verdict[n] && !verdict[n].length ? "ok " : "ÉCHEC ") + "format : " + n + (verdict[n] && verdict[n].length ? " — " + verdict[n].join(" ; ") : verdict[n] ? "" : " — inconnue"));
+    const good = Object.keys(verdict).filter((n) => !verdict[n].length), rest = Object.keys(verdict).filter((n) => verdict[n].length && !fmt.includes(n));
+    out.push("info : " + good.length + " / " + Object.keys(verdict).length + " visualisations passent les mesures ; " + fmt.length + " activées dans le format");
+    for (const n of rest) out.push("info à revoir : " + n + " — " + verdict[n].join(" ; "));
+    window.VERDICT = verdict;
+    return out;
+  };
+} else window.addEventListener("load", () => {
+  const W = innerWidth, H = innerHeight, res = { __fmt: (VISU.FORMAT || []).slice() };
+  state = Engine.newState({ system: "CH", grade: 11, track: "co", minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
+  const one = (n) => {
+    visuFull(n, { page: true, eyebrow: "👁 Visualisation · étape 1 sur 4", go: "À moi : 3 questions", onGo: () => 0 });
+    window.scrollTo(0, 0);
+  };
+  if (P.has("cap")) { if (+P.get("w") < innerWidth) { document.documentElement.style.width = P.get("w") + "px"; document.documentElement.style.overflow = "hidden"; } try { one(P.get("v")); } catch (e) { document.body.insertAdjacentHTML("afterbegin", "<pre>EXC " + e.message + "</pre>"); } return; }
+  for (const n of Object.keys(VISU.TITRES)) {
+    try {
+      one(n);
+      const r = { H: Math.round(document.documentElement.scrollHeight) }, over = [], small = [];
+      /* partie manipulable (figures, curseurs, boutons de la visualisation) : bas du dernier élément */
+      r.M = Math.round(Math.max(0, ...[...app.querySelectorAll(".vz-box svg, .vz-box input, .vz-box button, .vz-box select")].map((e) => e.getBoundingClientRect().bottom)));
+      for (const el of app.querySelectorAll("*")) {
+        const b = el.getBoundingClientRect(); if (!b.width) continue;
+        if (b.right > W + 1 || b.left < -1) { let p = el.parentElement, clip = false; while (p && p !== document.body) { if (getComputedStyle(p).overflowX !== "visible") { clip = true; break; } p = p.parentElement; } if (!clip && over.length < 3) over.push((el.getAttribute("class") || el.tagName) + " " + Math.round(b.left) + "→" + Math.round(b.right)); }
+      }
+      for (const el of app.querySelectorAll(".vz-box button, .vz-box input, .vz-box select")) {
+        const b = el.getBoundingClientRect(); if (!b.width || el.type === "hidden") continue;
+        const t = el.type === "checkbox" || el.type === "radio" ? (el.closest("label") || el).getBoundingClientRect() : b;
+        if (t.height < 43.5 || t.width < 43.5) small.push((el.textContent || el.type || el.tagName).trim().slice(0, 12) + " " + Math.round(t.width) + "×" + Math.round(t.height));
+      }
+      if (over.length) r.over = over.join(" | "); if (small.length) r.small = small.slice(0, 3).join(" | ") + (small.length > 3 ? " (+" + (small.length - 3) + ")" : "");
+      res[n] = r;
+    } catch (e) { res[n] = { err: String(e.message).slice(0, 80), H: 0 }; }
+  }
+  parent.postMessage("vzp:" + JSON.stringify(res), "*");
+});
+</script>
