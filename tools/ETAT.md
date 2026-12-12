@@ -54,7 +54,14 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    jamais noyée dans une question, un Retiens ou un Manipule ; puis ENTRAÎNEMENT tout de suite après, sur les écrans suivants (enseignant 12.12 : « un format du type fouille du jour à
    part entière » : séance complète, filon, pépites, compte comme la fouille du jour) ;
    (c) le même écran plein écran s'ouvre depuis le Rappel de cours et depuis le 👁 des lignes « Je sais… » de « Ma progression » ;
-   (d) la visualisation RESTE aussi dans le Retiens de la leçon. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
+   (d) la visualisation RESTE aussi dans le Retiens de la leçon.
+   VALIDÉ 12.12 (enseignant « ok ») : (e) **le format entre dans la rotation automatique** (Engine.chooseFormat, WEEK) : la
+   plupart des élèves ne touchent jamais 🔁 ; tiré d'office au bon moment (nouveau chapitre « en ce moment en classe », notion avec
+   visualisation ratée récemment, environ 1 fois par semaine sinon), annoncé la veille au bilan ; jamais si aucune visualisation
+   non vue depuis longtemps ; (f) choix de la notion : en classe > ratée récemment > visualisation la moins récemment vue (pas la même
+   animation deux séances de suite, attention aux visualisations partagées : tuyaux = progcalc + litequiv) ; (g) contrôle de CHAQUE
+   visualisation en plein écran (360 px et 1440 px), 11e et 1re Collège d'abord, n'activer que celles qui tiennent (30 impeccables
+   > 60 inégales) ; (h) nom du format : « Comprendre » ou « En images » (pas « Leçon », trop scolaire), l'enseignant choisit sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
    1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
