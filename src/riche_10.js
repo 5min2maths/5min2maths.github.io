@@ -1022,7 +1022,7 @@
   /* 12.12 (décision de l'enseignant, ETAT « 0 quinquies » a) : racines EXACTES (a√b) seulement en 11e. En 10e, aux niveaux 1–3,
      plus de réponse attendue sous forme exacte : valeur décimale arrondie au dixième (consigne claire) ; la forme exacte reste
      ACCEPTÉE si l'élève la tape (spec.round : √85 vaut 9,2195…, dans la tolérance). Les valeurs exactes avec √ sont réservées
-     au niveau 4 (défis, « niveau ++ », DEF_RAC10 plus bas). Pas à pas : l'étape « simplifie la racine » est retirée. */
+     au niveau 4 (défis, DEF_RAC10 plus bas). Pas à pas : l'étape « simplifie la racine » est retirée. */
   const RAC_T = /\s*\(valeur exacte : écris par exemple \\\((?:3)?\\sqrt\{(?:5|13)\}\\\)\)/g;
   function rac10(id, q) {
     if (!q || !q.spec || q.spec.kind !== "value" || !(q.spec.radical || q.spec.exact && /\\sqrt/.test(String(q.sol)))) return q;

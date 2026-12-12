@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": 450749322, "11college": -139792488, "12college": 1611062095, "13college": -1722797018, "14college": 2033941892, "15college": 617634886, "12mp": 1356650540, "13mp": -1805367669, "14mp": 1022113257, "15mp": -1248233894}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": -855877552, "11college": -139792488, "12college": 1611062095, "13college": -1722797018, "14college": 2033941892, "15college": 617634886, "12mp": 1356650540, "13mp": -1805367669, "14mp": 1022113257, "15mp": -1248233894}, per: {
   "10college|affine": -712277669,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -59,8 +59,8 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 894651899, "10college": 
   "10college|prop": -1555387489,
   "10college|proptab": -807013489,
   "10college|puiss": -731939960,
-  "10college|pyth": 1614831261,
-  "10college|pythfig": -1456220198,
+  "10college|pyth": -323886078,
+  "10college|pythfig": 1447180967,
   "10college|quadri": -1841111431,
   "10college|rac": 301318429,
   "10college|racenc": 804496496,
