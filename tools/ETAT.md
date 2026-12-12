@@ -90,8 +90,6 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Branches ouvertes
 
-- `agent/app-visu9` (worktree `5min2maths-wt/app2`) : lot 9 VALIDÉ 12.12 sauf patates (« éléments bien dans les patates ») :
-  placement calculé + test pastille entière, à vérifier puis fusion.
 - `agent/app3` (worktree `5min2maths-wt/app3`) : mine « Creuser encore », ACTIVÉE par l'enseignant le 12.12 (master refusionné
   6d69621 ; choix validés : ligne = début de l'énoncé, « Encore un ? » au bilan) ; tests + captures puis fusion.
 - `nuit`, `quotidien` : worktrees des routines cron (ne pas supprimer).
@@ -117,6 +115,8 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 (session principale)** : lot 9 de visualisations FUSIONNÉ (allumettes, niveler, semblables, diagpave, patates, branche,
+  membres ; patates : placement calculé, pastilles entières dans leur région, captures 5 couples). Rapport archive/app_visu9_10-12.md.
 - **12.12 (enseignant)** : PAS de publication le 12.12 ; UNE seule le 13.12 au soir (tout ce qui est fusionné d'ici là).
 - **12.12 matin (enseignant)** : 🔁 Changer gardé, la rotation fait le travail (format visualisation tiré d'office). Inventaire
   des fonctions cachées : les trois (Plus de défi, Me tester au bilan, Envoyer à un copain) AJOUTÉS au lot /app.

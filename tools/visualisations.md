@@ -351,3 +351,49 @@ points dessinés = nombre de préimages pour 23 hauteurs, 0/1/2 (parabole) et 1/
 3 fonctions × 21 x, verdict = règle, bilan avec le domaine ; barres : 3 situations × 30 n, total = formule, « juste » pour la
 seule solution, équation et équation réduite ; oignon : toute autre opération refusée à chaque étape, l'équation suit, couches
 dessinées, lettre isolée ; dansSvg, chev, 360 px ; dans la leçon après « Devine » et par lien #v-….
+
+## Lot 9 (10.12 au soir, « tu nous fais des petites visu ? ») — branche agent/app-visu9, À FUSIONNER
+Inventaire des trous (sonde non commitée `tests/_trous_visu.html`, sources dans l'ordre de build.py) : notions de 11e CO, puis 1re
+Collège, puis 10e, puis 9e sans `VISU.lesson`. Calcul littéral de 11e : litequiv (tuyaux), distrib (rectangle4), factor, idrem
+avaient déjà la leur ; manquaient valnum, reduire, parenth, litecr, litinterp, demoalg. Code : bloc « lot 9 » en fin de visu.js
+(paquet « v »), outils `VISU._h4` et `VISU._h8` (repère et courbes du lot 8). Captures :
+`5min2maths-presentation/controle/visu_10-12_lot9/index.html`.
+
+### Nouvelles (une par commit, l'élève manipule, après « Devine »)
+| Lien | Image mentale | Leçons (classes) |
+|---|---|---|
+| #v-allumettes | n carrés (ou triangles) d'allumettes ; l'élève allume chaque morceau de l'expression : « 3n » = les 3 allumettes qu'ajoute chaque carré, « + 1 » = la première ; 2e lecture 4n − (n − 1) (murs partagés comptés deux fois) | litinterp (11e CO, Collège, MP) |
+| #v-niveler | 3, 4 ou 5 entiers consécutifs en lignes de cubes : « Ranger » → lignes égales (3(n + 1), 5(n + 2)) ou 2 cubes de trop (4 consécutifs : jamais un multiple de 4) ; deux impairs = paires + un point seul, les deux seuls font une paire ; on change n APRÈS le rangement : il marche encore = la preuve | demoalg (11e CO, 1re Collège) |
+| #v-semblables | tuiles x², x, 1 : la somme et la « fusion » proposée ; x au curseur : x + 4x = 5x et 2x² + x² = 3x² gardent la même aire pour tout x ; 3x + 3 ≠ 6x et x² + 2x ≠ 3x² ne sont égales qu'en x = 1 (hasard) | reduire (10e–11e CO, Collège, MP ; 5e–3e France) |
+| #v-diagpave | pavé a × b × c à tourner (curseurs) : 1. triangle du sol (a, b, d), 2. triangle debout (d, c, D), 3. D² = a² + b² + c² (d² suffit) | pythfig (10e–11e CO, Collège ; 4e France) |
+| #v-patates | les entiers de 1 à 24 dans deux patates P et Q (propriétés au choix) : « si P, alors Q » vraie ⇔ P tout entière dans Q ; contre-exemples en rouge ; ⇄ réciproque ; contraposée = Q éteint, on regarde hors de Q | implication (1re Collège) |
+| #v-branche | √(…) = droite ; « Élever au carré » fait apparaître la branche −√ (pointillés) : la solution parasite est dessus (membre de droite négatif) ; √(x + 1) = x − 1, √(2x + 3) = x, √(x + 2) = x ÷ 2 + 1 (aucune) | eqirr (1re Collège) |
+| #v-membres | 2(x − 1) + 1 = mx + p, chaque membre une droite (curseurs m, p) : croisement = une solution ; parallèles = écart constant, 0x = p + 1, aucune ; confondues = 0x = 0, toutes | eqspec (1re Collège, MP) |
+
+Valeurs jamais celles du Devine ni des défis : pas de taxi 2,5k + 6 ni n(n + 1) (litinterp) ; pas de deux pairs consécutifs ni
+n(n + 10) + 25 (demoalg) ; pas de 3x + 2x² (Devine de reduire) ; pavé 4 × 4 × 7 au départ (pas 2 × 3 × 6, 9 × 12, 6 × 8) ; ni
+« multiple de 4 » ni « premier » (implication : contre-exemple 6 du défi ; contrex : 2) ; pas de √(x + 3) = x − 3 ni √(x + 7)
+(eqirr) ; membre de gauche 2x − 1 absent des défis d'eqspec (3x + 1 = 3x + 4, 2x + 3 = 2x + 5, 3(x + 1) = 3x + 3, 4x + 1 = x + 1).
+
+### Trous écartés (lot 9)
+- **Drill habillé ou déjà écartés** : 11e litecr (conventions d'écriture), parenth (le Manipule retourne déjà les signes au
+  toucher ; un « sac de tuiles » redirait le même geste), valnum (« la lettre est une case » : pas d'image au-delà de la
+  règle des parenthèses), scicalc, eqfrac, volcomp, volmanq, ucomp, probeq2 ; 1re polyop, factor2, eq3, bicarre, ratden, ineqfrac,
+  geocomb, tradalg ; 10e monomes, carres, eqfrac, scicalc, grandmanq, voldecomp ; 9e décimaux, ulong, utemps, prio, divcrit, pow9,
+  tradexpr, ordgr, change.
+- **Déjà couverts** : thalesrec, sysgraph, f2expr, f2trois, trinfact, trigrel, modaff, racenc (lots 4 et 5) ; contrex
+  (n² + n + 41 : la patate n'y apporterait rien, les défis sont des calculs).
+- **À brancher après vérification contre leurs défis (pas fait)** : lectgraph (#v-images), interpar (#v-intersection).
+- **Plus tard (portent le sens)** : 9e fractout (fraction d'une quantité en barres), relrep (comparer des relatifs : plus froid =
+  plus petit), numer (systèmes de numération : le compteur qui échange 10 contre 1, ou 2 contre 1), repere3d (11e : repérer un
+  point dans l'espace, coin de la pièce), affzero (1re : zéro et signe d'une fonction affine, proche de #v-signe), morceaux.
+
+### Tests
+tests/visu.html (bloc « lot 9 », L9-1 à L9-7) : allumettes comptées sur le dessin (2 motifs × 8 n, aucune superposée, groupes,
+murs partagés), lignes de cubes et reste (3 cas × 9 n, rangé ou non), deux impairs ; aires des tuiles dessinées = valeur des
+expressions (4 sommes × 11 x), égalité ⇔ semblables ou x = 1 ; pavé : coins 3D des trois côtés, d², D², 3 arêtes cachées, angles
+droits (6 pavés × 5 vues × 3 étapes) ; patates : 25 couples × 2, chaque nombre dans les bonnes ellipses, verdict = inclusion,
+contraposée ; branche : solutions après le carré, vraies / parasites, points dessinés, x de −4 à 6 ; membres : 13 × 9 droites,
+une / aucune / toutes, écart constant ; dansSvg, chev, 360 px ; leçons après « Devine » et liens #v-…
+tests/visu_fr.html : reduire (5e, 3e) et pythfig (4e) en France ; litinterp, demoalg (11e, 1re), reduire, pythfig, implication,
+eqirr, eqspec en Suisse ; litinterp, demoalg, implication, eqirr, eqspec ne sont pas des notions françaises.
