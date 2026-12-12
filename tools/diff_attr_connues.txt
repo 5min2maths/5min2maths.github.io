@@ -2,7 +2,6 @@ CH11|airepyr|patron-aire
 CH11|airepyr|patron-apo
 CH11|airepyr|patron-arete
 CH11|angles|iso-rayons
-CH11|angles|paralleles-ou-non
 CH11|cercthales|angle
 CH11|cercthales|cote
 CH11|demoalg|carre-b
@@ -18,9 +17,7 @@ CH11|eq2fact|carres-egaux
 CH11|eq2fact|evidence
 CH11|eq2fact|facteur-commun
 CH11|eq2fact|facteur-num
-CH11|eq2|carre-nul
 CH11|eq2|construire-eq
-CH11|eq2|facteur-positif
 CH11|eq2|simplifier-interdit
 CH11|eq2|trois-facteurs
 CH11|eq2|trois-mix
@@ -46,8 +43,6 @@ CH11|idrem|diff2
 CH11|idrem|racines
 CH11|litecr|ecrire-long
 CH11|litecr|lire-c3
-CH11|litecr|lire-mc2
-CH11|litecr|lire-pc2
 CH11|litequiv|compte-carre3
 CH11|litinterp|programme-red
 CH11|proba|defauts
@@ -63,7 +58,6 @@ CH11|racprop|extraire-cubique
 CH11|racprop|extraire-cubique-grand
 CH11|racprop|produit-radicaux (N3)
 CH11|racprop|simplifier (N2)
-CH11|simil|centre-grille
 CH11|simil|composee-plus
 CH11|simil|image-origine
 CH11|simil|kdepuisaire
@@ -84,7 +78,6 @@ CH11|thalesrec|etagere
 CH11|thalesrec|papillon-oui-non
 CH11|thalesrec|toit
 CH11|thales|arbre
-CH11|thales|cfg-para
 CH11|thales|decimal
 CH11|thales|equation
 CH11|thales|homme-ombre
@@ -109,13 +102,7 @@ CH11|ucomp|route
 CH11|ucomp|son-air
 CH11|ucomp|son-eau
 CH11|ucomp|t-m3-g-l
-CH11|volcomp|cone-tiers
-CH11|volcomp|glace
-CH11|volcone|cone-approx
-CH11|volcone|generatrice
 CH11|volcone|pyr
-CH11|volcone|pyrcube
 CH11|volcone|pyrrect
-CH11|volcone|revol-diametre
 CH11|volcone|section-rayon
 CH11|volcone|sphere-aire-vol

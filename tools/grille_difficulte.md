@@ -151,9 +151,16 @@ Registre hors paquet `tools/diff_attr.json`, clé `CH11|notion|ctx`, une entrée
 `qcm`, `inverse` (problème inverse), `niv` (niveaux déclarés), `source` auto (pré-rempli par la sonde) | lu (jugé).
 
 Règle (attributs → niveau), dans `tools/diff_attr.py`, fonction `regle` :
-- **N3** si etapes ≥ 3, ou etapes ≥ 2 avec (inverse, ou données à chercher et méthode à trouver) ;
-- **N1** si etapes ≤ 1, données sur la figure ou dans le texte, calcul de tête, et (méthode donnée ou données sur la figure) ;
-- **N2** sinon ; un QCM ou une figure complète ne sont jamais N3.
+- **N3** si etapes ≥ 3, ou etapes ≥ 2 avec (inverse, ou données à chercher et méthode à trouver, ou **géométrie sans figure**
+  — R6, enseignant 12.12) ;
+- **N1** si etapes ≤ 1, données sur la figure ou dans le texte, calcul de tête, et méthode donnée (dite par la consigne ou seule
+  méthode du chapitre) — R7, enseignant 12.12 : l'exception « ou données sur la figure » est supprimée ;
+- **N2** sinon ; un QCM ou une figure complète ne sont jamais N3 ; un **piège classique** (facteur qui ne s'annule pas, solution
+  double…) n'est jamais N1 — R8, enseignant 12.12.
+
+Retouches refusées 12.12 (enseignant) : R1 (nombres moins sympathiques → au moins N2) et R5 (géométrie, données dans le texte →
+au moins N2). Non tranchée : R9 (attribut « enchaînement non guidé » en algèbre). Effet de R6 + R7 + R8 : 121 → 108 divergences
+lues, aucune nouvelle (tools/archive/contenu_tri11_12-12.md).
 
 Contrôle : `python3 tools/diff_attr.py CH11 --verif` (non bloquant : liste les formes de 11e sans attributs et les niveaux
 déclarés ≠ règle ; `--strict` = code 1 s’il manque des attributs à une forme de 11e). `--maj` remet à jour les entrées « auto ».

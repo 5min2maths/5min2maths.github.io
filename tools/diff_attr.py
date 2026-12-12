@@ -12,8 +12,8 @@ Registre : tools/diff_attr.json (hors de l'app : rien dans le paquet, aucun poid
   qcm      : true si choix multiple ;
   inverse  : true si problème inverse (trouver la donnée de départ, la valeur qui…) ;
   nombres  : "simples" | "moins_sympa" (fractions, décimaux, racines, coefficient sous une puissance… ; 12.12, renseigné
-             à la lecture, PAS encore utilisé par la règle : axe « nombres moins sympathiques » de la grille, proposé) ;
-  piege    : true si piège classique (signe, facteur qui ne s'annule pas…) ; indicateur, pas utilisé par la règle ;
+             à la lecture, PAS utilisé par la règle : retouche R1 refusée par l'enseignant le 12.12) ;
+  piege    : true si piège classique (signe, facteur qui ne s'annule pas…) ; jamais N1 (R8, 12.12) ;
   par_niv  : {"1": {...}, "3": {...}} attributs propres à un niveau quand la même étiquette (ctx) sert à plusieurs niveaux
              avec des énoncés différents (TECH partagé) ; ils remplacent les attributs de base pour ce niveau ;
   source   : "auto" (pré-rempli par ce script à partir des tirages) | "lu" (attributs corrigés à la lecture, à garder) ;
@@ -26,9 +26,13 @@ figure (croquis) ; une traduction mot à mot d'une phrase courte reste « texte 
 Les entrées « lu » ne sont jamais écrasées par --maj.
 
 Règle (tools/grille_difficulte.md, section « Règle exécutable ») — niveau(attributs) :
-  N3 si etapes ≥ 3, ou etapes ≥ 2 avec (inverse, ou donnees = a_chercher et methode = a_trouver) ;
-  N1 si etapes ≤ 1, donnees ≠ a_chercher, calcul = tete et (methode = donnee ou donnees = figure) ;
-  N2 sinon. Garde-fous : un QCM n'est jamais N3 (→ 2) ; donnees = figure n'est jamais N3 (→ 2).
+  N3 si etapes ≥ 3, ou etapes ≥ 2 avec (inverse, ou donnees = a_chercher et methode = a_trouver, ou géométrie sans
+     figure — notion de GEO et donnees = a_chercher : R6, enseignant 12.12) ;
+  N1 si etapes ≤ 1, donnees ≠ a_chercher, calcul = tete et methode = donnee (R7, enseignant 12.12 : plus d'exception
+     « ou données sur la figure ») ;
+  N2 sinon. Garde-fous : un QCM n'est jamais N3 (→ 2) ; donnees = figure n'est jamais N3 (→ 2) ; un piège classique
+  (piege = true) n'est jamais N1 (→ 2 ; R8, enseignant 12.12). R1 (nombres) et R5 (géométrie, données dans le texte)
+  refusées le 12.12 ; R9 (enchaînement non guidé) non tranchée.
 
 Usage : python3 tools/diff_attr.py CH11 --maj   → tire les formes (Chromium sans interface), complète le registre (entrées
                                                   « auto » refaites, « lu » gardées), puis --verif
@@ -69,15 +73,20 @@ try{
 document.getElementById("out").textContent=JSON.stringify(out);
 </script>"""
 
-GEO = {"thales", "thalesrec", "pythrec", "pyth", "pythfig", "angles", "cercthales", "simil", "volcone", "volcomp", "volmanq", "airepyr", "vol"}
+GEO = {"thales", "thalesrec", "pythrec", "pyth", "pythfig", "angles", "cercthales", "simil", "volcone", "volcomp", "volmanq", "airepyr", "vol", "repere3d"}
 
 
-def regle(a):
+def regle(a, id_=""):
+    """Niveau selon les attributs. Retouches acceptées par l'enseignant le 12.12 : R7 (plus d'exception « ou données sur la
+    figure » pour le N1), R6 (géométrie sans figure + deux étapes → N3), R8 (piège classique → au moins N2). R1 et R5 refusées
+    (12.12), R9 non tranchée."""
     e, don, met, cal = a["etapes"], a["donnees"], a["methode"], a["calcul"]
-    if e >= 3 or (e >= 2 and (a.get("inverse") or (don == "a_chercher" and met == "a_trouver"))): n = 3
-    elif e <= 1 and don != "a_chercher" and cal == "tete" and (met == "donnee" or don == "figure"): n = 1
+    geo_sans_fig = id_ in GEO and don == "a_chercher"  # R6
+    if e >= 3 or (e >= 2 and (a.get("inverse") or (don == "a_chercher" and met == "a_trouver") or geo_sans_fig)): n = 3
+    elif e <= 1 and don != "a_chercher" and cal == "tete" and met == "donnee": n = 1  # R7
     else: n = 2
     if n == 3 and (a.get("qcm") or don == "figure"): n = 2
+    if n == 1 and a.get("piege"): n = 2  # R8
     return n
 
 
@@ -125,10 +134,10 @@ def main():
         pn = x.get("par_niv")
         if pn:  # attributs par niveau : chaque niveau servi est contrôlé avec les siens
             for d in sorted(o["niv"]):
-                r = regle({**x, **pn.get(str(d), {})})
+                r = regle({**x, **pn.get(str(d), {})}, k.split("|")[0])
                 if r != d: div.append((f"{k} (N{d})", [d], r, x["source"]))
             continue
-        r = regle(x)
+        r = regle(x, k.split("|")[0])
         if r not in o["niv"]: div.append((k, sorted(o["niv"]), r, x["source"]))
     if "--controle" not in a: print(f"{cl} : {len(D)} formes servies, {len(sans)} sans attributs, {len(div)} dont le niveau déclaré diffère de la règle"
           f" ({sum(1 for d in div if d[3] == 'lu')} lues, {sum(1 for d in div if d[3] == 'auto')} pré-remplies)")
