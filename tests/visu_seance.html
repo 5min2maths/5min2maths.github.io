@@ -1,0 +1,97 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="budget" content="60000">
+<link rel="stylesheet" href="../src/style.css"><body style="width:360px;margin:0;padding:0 8px;box-sizing:border-box">
+<script>
+/* 12.12 (/app, « visualisations au centre », décisions de l'enseignant (a)–(n) du 12.12) : séance « 👁 Visualisation »
+   (rotation, choix de la notion, plein écran puis questions, élève faible = séance courte, format masqué sans visualisation),
+   Rappel de cours allégé (Retiens + 👁, sans « Manipule »), 👁 des lignes « Je sais… », calque plein écran, bilan à une
+   seule carte de proposition (installer > partage > Plus de défi > Me tester > bonus), « Plus de défi » (Non = plus jamais),
+   lien de partage ?p=1 sans identifiant, arrivée par partage dite une seule fois dans le « open ». */
+window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
+window.SENT = []; window.fetch = (u, o) => { try { SENT.push(JSON.parse(o && o.body || "null")); } catch (e) {} return Promise.resolve(new Response("{}")); };
+window.ensurePacks = () => Promise.resolve(); window.scrollTo = () => {}; Element.prototype.scrollIntoView = function () {};
+</script>
+<main id="app"></main><script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/primaire.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/visu.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script><pre id="out">en cours</pre><script>
+const log = [], fails = [];
+const ok = (c, m) => (c ? log : fails).push((c ? "ok " : "ÉCHEC ") + m);
+const st = (g = 11, sys = "CH") => { const s = Engine.newState({ system: sys, grade: g, track: g >= 12 ? "college" : "co", minutes: 5 }); Engine.autoInit(s); s.placed = true; s.tourDone = true; s.placedOn = addDays(day(), -10); return s; };
+const work = (s, ids) => ids.forEach((id) => Object.assign(s.notions[id], { seen: 3, ok: 2, m: 0.5, status: "encours", last: addDays(day(), -2) }));
+try {
+  ok(FORMATS.visu && FORMATS.visu.label === "👁 Visualisation", "format « 👁 Visualisation » (nom validé le 12.12)");
+  ok(Array.isArray(VISU.FORMAT) && VISU.FORMAT.length >= 20 && VISU.FORMAT.every((k) => VISU.TITRES[k]), "VISU.FORMAT : " + (VISU.FORMAT || []).length + " visualisations activées, toutes connues");
+  /* 1. choix de la notion */
+  state = st(); work(state, ["thales", "eq2", "factor"]);
+  let p = Engine.visuPick(state);
+  ok(p && ["thales", "eq2", "factor"].includes(p.id) && VISU.FORMAT.includes(p.anim), "visuPick : notion travaillée avec visualisation (" + JSON.stringify(p) + ")");
+  state.notions.factor.fails = 1; state.notions.factor.last = addDays(day(), -1);
+  p = Engine.visuPick(state); ok(p && p.id === "factor" && p.pri === 1, "ratée récemment avant les autres (" + (p && p.id) + ")");
+  Engine.setNow(state, ["eq2"]); p = Engine.visuPick(state); ok(p && p.id === "eq2" && p.pri === 0, "chapitre en classe d'abord (" + (p && p.id) + ")");
+  /* vue récemment (toutes portes) : écartée ; la moins récemment vue d'abord */
+  state.visus = { produit: day() }; p = Engine.visuPick(state); ok(p && p.anim !== "produit", "visualisation vue aujourd'hui écartée (" + (p && p.anim) + ")");
+  /* jamais la même animation deux séances de suite, même partagée par deux notions */
+  state = st(); work(state, ["litequiv"]); state.visuLast = "tuyaux"; ok(!Engine.visuPick(state), "dernière séance = tuyaux : pas de nouveau tuyaux (litequiv)");
+  state.visuLast = null; state.visus = { tuyaux: addDays(day(), -3) }; ok(!Engine.visuPick(state), "tuyaux vus il y a 3 jours : pas encore (écart " + VISU_GAP + " jours)");
+  state.visus = { tuyaux: addDays(day(), -20) }; ok(Engine.visuPick(state) && Engine.visuPick(state).anim === "tuyaux", "tuyaux vus il y a 20 jours : de nouveau possibles");
+  /* 2. rotation : jamais sans visualisation ; environ une fois par semaine sinon ; plus souvent au début d'un chapitre en classe */
+  state = st(); ok(!Engine.visuPick(state), "rien de travaillé : rien à montrer");
+  let n = 0; for (let k = 0; k < 400; k++) { if (Engine.chooseFormat(state) === "visu") n++; } ok(n === 0, "sans visualisation : jamais tirée (" + n + "/400)");
+  state.formats = []; let o = state.today = null, seen = new Set(); for (let k = 0; k < 8; k++) seen.add(Engine.otherFormat(state)); ok(!seen.has("visu"), "🔁 Changer : format masqué sans visualisation (" + [...seen].join(", ") + ")");
+  state = st(); work(state, ["thales", "eq2", "factor", "sys2", "proba"]);
+  const sim = (s) => { let c = 0; const save0 = JSON.stringify(s); for (let r = 0; r < 20; r++) { const t = JSON.parse(save0); t.formats = []; for (let d = 0; d < 7; d++) { const dd = addDays(day(), d), f = Engine.chooseFormat(t, [], dd); t.formats.push({ date: dd, f }); if (f === "visu") c++; } } return c / 20; };
+  const w1 = sim(state); ok(w1 >= 0.5 && w1 <= 2, "environ une fois par semaine sans déclencheur (" + w1.toFixed(2) + " / 7 jours)");
+  seen = new Set(); state.today = null; for (let k = 0; k < 8; k++) seen.add(Engine.otherFormat(state)); ok(seen.has("visu"), "🔁 Changer la propose aussi (" + [...seen].join(", ") + ")");
+  Engine.setNow(state, ["thales"]); let c0 = 0; for (let k = 0; k < 200; k++) { state.formats = []; if (Engine.chooseFormat(state) === "visu") c0++; } ok(c0 > 60, "nouveau chapitre en classe : tirée en tête (" + c0 + "/200 premiers jours)");
+  state.placedOn = day(); let c1 = 0; for (let k = 0; k < 100; k++) if (Engine.chooseFormat(state) === "visu") c1++; ok(c1 === 0, "jamais le jour du positionnement");
+  /* 3. programme : la notion de la visualisation, 3 questions (2 pour un élève en grande difficulté), sans leçon */
+  state = st(); work(state, ["eq2"]); let plan = Engine.planSession(state, "visu");
+  ok(plan.visu && plan.length === 3 && plan.every((e) => e.startsWith(plan.visu.id + "|")) && plan.noLesson && plan.map((e) => e.split("|")[1]).join() === "1,2,3", "programme : " + plan.join(" "));
+  state.last1 = [0, 0, 0, 0, 0, 0]; state.last2 = state.last1.slice(); ok(Engine.struggling(state), "élève en grande difficulté (repère)");
+  plan = Engine.planSession(state, "visu"); ok(plan.length === 2 && /2 questions/.test(Engine.fmtText(state, "visu")), "élève faible : séance courte (" + plan.join(" ") + ", « " + Engine.fmtText(state, "visu") + " »)");
+  state = st(); plan = Engine.planSession(state, "visu"); ok(!plan.visu && plan.length >= 1, "sans visualisation : séance Applications (" + plan.join(" ") + ")");
+  /* annoncée la veille, mais vue entre-temps : autre format */
+  state = st(); work(state, ["eq2"]); state.tomorrow = { date: day(), f: "visu" }; state.visus = { produit: day() }; ok(Engine.todayFormat(state) !== "visu", "annoncée la veille puis vue : autre format (" + state.today.f + ")");
+  /* 4. la séance : plein écran seul, puis les questions */
+  state = st(); work(state, ["eq2"]); state.today = { date: day(), f: "visu" }; state.tomorrow = null; save(); startSession();
+  ok(session.visu && app.querySelector(".vz-screen .vz-box") && !app.querySelector(".answer, input.ans, #check, .lesson-card .act-step:not(.vz-step)"), "1er écran : la visualisation seule, rien d'une question");
+  ok(/étape 1 sur 4/.test(app.querySelector(".eyebrow").textContent) && /À moi : 3 questions/.test(app.querySelector(".vz-go").textContent), "étape 1 sur 4, bouton « À moi : 3 questions »");
+  ok(state.visus && state.visus[session.visu.anim] === day() && state.visuLast === session.visu.anim, "visualisation notée vue (" + session.visu.anim + ")");
+  { const b = app.querySelector(".vz-go").getBoundingClientRect(); ok(b.height >= 44, "« À moi » ≥ 44 px"); }
+  app.querySelector(".vz-go").click();
+  ok(document.getElementById("check") && /eq2|produit/i.test(String(session.plan[0])) && /2 sur 4/.test(app.querySelector(".eyebrow").textContent), "puis la 1re question (étape 2 sur 4) : " + app.querySelector(".eyebrow").textContent.trim().slice(0, 60));
+  /* 5. Rappel de cours : Retiens + 👁, sans « Manipule » */
+  const d = app.querySelector("details.lesson"); ok(d && !d.querySelector(".act-inline") && d.querySelector(".vz-open") && d.querySelector(".rule"), "Rappel de cours : Retiens + 👁, sans défi Manipule");
+  d.open = true; d.dispatchEvent(new Event("toggle")); d.querySelector(".vz-open").click();
+  const cal = document.querySelector(".vz-full"); ok(cal && cal.querySelector(".vz-box") && document.getElementById("check"), "👁 du rappel : calque plein écran, question gardée dessous");
+  cal.querySelector(".vz-close").click(); ok(!document.querySelector(".vz-full") && !document.documentElement.classList.contains("vz-on"), "Fermer : retour à la question");
+  /* table des visualisations arrivée après l'affichage (paquet de la classe) : le rappel ouvert reçoit le 👁 */
+  { const V = VISU.lesson.pyth; delete VISU.lesson.pyth; app.innerHTML = lessonDetails("pyth"); bindLessonOpen(app); const d2 = app.querySelector("details.lesson"); d2.open = true; d2.dispatchEvent(new Event("toggle")); const avant = !!d2.querySelector(".vz-open"); VISU.lesson.pyth = V; window.dispatchEvent(new Event("m2m-pack")); ok(!avant && !!d2.querySelector(".vz-open") && !d2.querySelector(".act-inline"), "rappel ouvert mis à jour (👁) quand la visualisation arrive"); }
+  /* la leçon garde la visualisation dans « Visualise » */
+  state = st(); screenLesson("eq2", () => 0, true); app.querySelector("#pc button").click(); ok(app.querySelector("#s1v") && !app.querySelector("#s1v").hidden, "leçon : « 👁 Visualise » toujours là (d)");
+  /* 6. Ma progression : 👁 sur les lignes qui ont une visualisation */
+  state = st(); screenProgress(); const eyes = app.querySelectorAll(".js-row .vz-open"); ok(eyes.length >= 3, "Ma progression : " + eyes.length + " lignes « Je sais… » avec 👁");
+  eyes[0].click(); ok(document.querySelector(".vz-full .vz-box"), "👁 d'une ligne : calque plein écran"); document.querySelector(".vz-full .vz-close").click();
+  { const r = eyes[0].getBoundingClientRect(); ok(r.height >= 44 && r.width >= 44, "👁 ≥ 44 × 44 px"); }
+  /* 7. bilan : une seule carte de proposition */
+  const bil = (setup) => { state = st(); setup && setup(); session = { fmt: "app", plan: ["eq2|1|app", "eq2|2|app", "eq2|3|app"], i: 3, score: 3, answered: 3, tried: 3, solvedN: 3, firstN: 3, start: Date.now() - 300000, elo0: state.elo.r, ids: new Set(["eq2"]), res: { eq2: { ok: 3, n: 3 } } }; screenSummary(); return [...app.children].filter((e) => e.matches(".prop-card, .install-card, #curbonus")); };
+  UI.installed = true; uiSave();
+  let top = bil(() => { state.history = [-3, -2, -1].map((k) => ({ date: addDays(day(), k), n: 4, score: 4, t: 1 })); });
+  ok(top.length === 1 && top[0].id === "pdcard", "séances très réussies : une seule carte, « Plus de défi » (" + top.map((e) => e.className || e.id).join(", ") + ")");
+  ok(app.querySelector(".bil-plus") && !app.querySelector(".bil-plus").open, "les autres propositions sont repliées");
+  document.getElementById("pdnon").click(); ok(state.plusDefiNon, "Non : noté");
+  const keep = JSON.stringify(state); top = bil(() => { Object.assign(state, JSON.parse(keep)); state.plusDefiVu = null; }); ok(!app.querySelector("#pdcard"), "après un Non : plus jamais proposé");
+  top = bil(() => { state.history = [-3, -2, -1].map((k) => ({ date: addDays(day(), k), n: 4, score: 4, t: 1 })); }); document.getElementById("pdoui").click(); ok(state.profile.plusDefi === true, "Oui : réglage Plus de défi activé");
+  top = bil(() => { Object.assign(state.notions.eq2, { seen: 4, ok: 3, m: 0.6, status: "encours" }); });
+  ok(top.length === 1 && top[0].querySelector("#ctprop"), "notion presque acquise : « Me tester » proposé (" + top.map((e) => e.className || e.id).join(", ") + ")");
+  /* moment de fierté : partage ; jamais dans une question */
+  top = bil(() => { ypSync().pts = 145; });
+  ok(top.length === 1 && top[0].querySelector("#sharego") && /Envoyer Pépite² à un copain/.test(top[0].textContent), "nouveau grade : « Envoyer " + APP_NAME + " à un copain »");
+  ok(shareUrl().endsWith("?p=1") && !/dev|app=|m2m|[?&](?!p=1$)/.test(shareUrl().split("?")[1]), "lien de partage marqué ?p=1, sans identifiant (" + shareUrl() + ")");
+  UI.installed = false; uiSave(); state.history = [-2, -1].map((k) => ({ date: addDays(day(), k), n: 4, score: 4, t: 1 }));
+  top = bil(() => { state.history = [-3, -2, -1].map((k) => ({ date: addDays(day(), k), n: 4, score: 4, t: 1 })); ypSync().pts = 145; });
+  ok(top.length === 1 && top[0].matches(".install-card") && app.querySelector(".bil-plus #sharego"), "installer d'abord, le partage replié dessous");
+  /* questions : jamais de partage */
+  renderQuestion(Engine.make(state, "eq2", 1), { eyebrow: "x", onDone: () => 0, onNext: () => 0 }); ok(!app.querySelector("#sharego"), "jamais dans une question");
+  /* 8. arrivée par partage : une seule fois, dans le « open », rien d'autre */
+  /* arrivée par partage : ping() n'envoie rien hors https (voir le code : UI.viaP, une seule fois avec « open ») */
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.concat(log).join("\n") + "\n" + (fails.length ? fails.length + " ÉCHEC(S)" : "tout ok (" + log.length + ")");
+</script>

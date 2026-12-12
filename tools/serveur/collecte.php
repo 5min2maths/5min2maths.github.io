@@ -117,7 +117,7 @@ function post(): void {
     if ($ids === '') { sortie(['ok' => false]); return; }
     ins('chapitres', [$r, s($d['niveau'] ?? '', 30), s($d['mois'] ?? '', 7), $ids]);
   } elseif ($ev === 'open' || $ev === 'session' || $ev === 'start') {
-    ins('visites', $ev === 'open' ? [$r, $ev, $dev, s($d['date'] ?? '', 10), null, null, null, null, null]
+    ins('visites', $ev === 'open' ? [$r, $ev, $dev, s($d['date'] ?? '', 10), null, (($d['via'] ?? '') === 'partage' ? 'partage' : null), null, null, null] /* 12.12 : arrivée par un lien partagé (?p=1), colonne fmt */
       : [$r, $ev, $dev, s($d['date'] ?? '', 10), s($d['niveau'] ?? '', 30), s($d['fmt'] ?? '', 12), num($d['n'] ?? null), num($d['score'] ?? null), num($d['min'] ?? null)]);
   } else {
     $code = s($d['code'] ?? '', 40); $vote = in_array($d['vote'] ?? '', ['up', 'down', 'facile'], true) ? $d['vote'] : '';

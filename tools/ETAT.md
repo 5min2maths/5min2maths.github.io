@@ -133,6 +133,12 @@ sur plus de graines, comprendre pourquoi l'option rapporte si peu (plafond de di
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 (/app, agent/app, non fusionnée)** : « 0 ter » fait : séance « 👁 Visualisation » dans la rotation (visuPick, 14 jours,
+  élève faible 2 questions), plein écran (séance, Rappel, 👁 des « Je sais… »), Rappel allégé, bilan à une carte (installer >
+  partage ?p=1 > Plus de défi > Me tester > bonus). 102 visualisations activées, 21 écartées (planche controle/app_12-12, avis
+  OK / À revoir). À faire par l'enseignant : avis sur la planche, redéployer votes.gs (arrivées par partage). Rapport
+  archive/app_visualisation_12-12.md.
+
 - **12.12 (/contenu, agent/contenu)** : 15 commentaires du 11.12 traités (π retiré en 10e, eqverif mélangé, rac 11e et grille
   NO11, rappels apothème / génératrice / section + contrôle question par question, tuiles x² / x / 1 colorées, histoires…) ;
   figures N1 (aire3, volcomp, pythfig diag-face, triaire isocèle et parallélogramme ; pythrec non : règle du 30.11) ; 2e Collège : 4 formes montées

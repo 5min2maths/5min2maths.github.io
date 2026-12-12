@@ -1358,3 +1358,20 @@ button, a, input, select, textarea, label, summary, [role="button"], [data-k], .
 .js-off-row .jl { color: var(--ink-soft); }
 .js-off-row { grid-template-columns: minmax(0, 1fr) auto; }
 .pg-rev-n { display: block; font-weight: 400; margin-top: 2px; }
+/* 12.12 (/app, visualisations au centre) : visualisation en plein écran, calque par-dessus l'écran (Rappel de cours, « Je sais… ») ;
+   même colonne que #app ; la page dessous ne défile plus. */
+html.vz-on, html.vz-on body { overflow: hidden; }
+.vz-full { position: fixed; inset: 0; z-index: 60; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.vz-full-in { max-width: 560px; margin: 0 auto; gap: 16px; }
+.ecran-tablette .vz-full-in, .ecran-ordi .vz-full-in { max-width: 720px; }
+.vz-full .vz-close { align-self: center; min-width: 160px; min-height: 44px; }
+.vz-open { align-self: flex-start; min-height: 44px; }
+.js-t:has(.vz-js) { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.js-t .vz-js { min-width: 44px; min-height: 44px; padding: 0 10px; }
+/* bilan : une carte de proposition, les autres repliées */
+.bil-plus > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.bil-plus[open] > .stack { margin-top: 10px; }
+.vz-screen.lesson-card h2 { color: var(--ink); } /* titre comme dans la vidéo ; la phrase (.vz-sens) reste bleue */
+/* 12.12 : boutons des visualisations (choix « 3 », « ½ », « − 1 »…) : zone de toucher d'au moins 44 × 44 px */
+.vz-box button { min-width: 44px; min-height: 44px; }
+.vz-box select { min-height: 44px; }

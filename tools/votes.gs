@@ -116,7 +116,7 @@ function doPost(e) {
     }
     if (d.ev === "open" || d.ev === "session" || d.ev === "start") {
       const s = (x, n) => String(x || "").slice(0, n);
-      visits_().appendRow(d.ev === "open" ? [new Date(), d.ev, dev, s(d.date, 10)]
+      visits_().appendRow(d.ev === "open" ? [new Date(), d.ev, dev, s(d.date, 10), "", d.via === "partage" ? "partage" : ""] /* 12.12 : arrivée par un lien partagé (?p=1), colonne « format » */
         : [new Date(), d.ev, dev, s(d.date, 10), s(d.niveau, 30), s(d.fmt, 12), num_(d.n), num_(d.score), num_(d.min)]);
       return out_({ ok: true });
     }
