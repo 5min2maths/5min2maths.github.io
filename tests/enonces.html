@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes (12.12).
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -548,6 +548,27 @@ try {
   if (!n) fails.push("formes conclure / un-essai jamais tirées");
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + "\n" + fails.slice(0, 20).join("\n") : "OK";
+});
+/* ======== rappel_mots (12.12, commentaire volcone-3-fp4 : « Rappel aucun rapport ; il me semble que c'était un problème réglé ») ========
+   Cause : le rappel propre à la forme (06.12) n'est posé que pour les formes inventoriées ; une forme ajoutée ensuite
+   (pyramide par l'apothème dans volcone) retombe sur le rappel général de la notion, qui n'en parle pas. Contrôle
+   général : en 11e et 1re (Suisse), une question qui demande une technique nommée (apothème, génératrice, section,
+   contre-exemple…) a un « Rappel de cours » (rappel propre + leçon de la notion) qui nomme cette technique. */
+Lot.section("rappel_mots", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], info = [];
+try {
+  const MOTS = [["apothème", /apoth[èe]me/i], ["génératrice", /g[ée]n[ée]ratrice/i], ["section", /\bsection\b/i]];
+  const strip = (h) => String(h || "").replace(/<[^>]+>/g, " ");
+  for (const g of [11, 12]) {
+    const P = { system: "CH", grade: g, track: "college", minutes: 5 }, keep = state; state = Engine.newState(P); Engine.autoInit(state); let n = 0;
+    for (const c of Engine.catalog(P)) { if (!LESSONS[c.id]) continue;
+      const base = strip(JSON.stringify(LESSONS[c.id])) + " " + (typeof ACTIVE !== "undefined" && ACTIVE[c.id] ? strip(JSON.stringify(ACTIVE[c.id].retiens || "")) + strip(JSON.stringify(ACTIVE[c.id].defis || "")) : "");
+      for (const lv of [1, 2, 3]) for (let s = 1; s <= 25; s++) { let q; try { q = Engine.make(state, c.id, lv, s); } catch (e) { continue; } if (!q) continue;
+        const txt = strip(q.q); for (const [mot, re] of MOTS) { if (!re.test(txt)) continue; n++; const rap = strip(rappelCtx(c.id, q)) + " " + base;
+          if (!re.test(rap)) fails.push("CH" + g + " " + q.code + " (" + q.ctx + ") : la question parle de « " + mot + " », le Rappel de cours non"); } } }
+    info.push("CH" + g + " : " + n + " questions à technique nommée"); state = keep; }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
 Lot.lance();
 </script>
