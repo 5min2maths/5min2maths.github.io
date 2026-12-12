@@ -96,6 +96,11 @@ sur plus de graines, comprendre pourquoi l'option rapporte si peu (plafond de di
    interactif) → Rappel = Retiens + bouton 👁 vers la visualisation plein écran, sans le défi.
 0 bis. /contenu (avec les commentaires) **figures N1 manquantes** (enseignant 12.12 « ajouter figures ») : volcomp N1 (solide composé),
    pythrec N1, pythfig N1 forme diag-face ; captures 360 px.
+0 quinquies. DÉCIDÉ 12.12 (enseignant) : (a) /contenu 10e : racines EXACTES (a√b) seulement en 11e ; en 10e, N1–N3 attendent une
+   valeur décimale (arrondie), la forme exacte reste acceptée par le calculateur ; questions à réponse exacte avec √ réservées au
+   niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
+   ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
+   plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
