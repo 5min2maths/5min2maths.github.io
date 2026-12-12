@@ -144,3 +144,18 @@ Les 11 types couvrent toutes les notions des classes suisses et françaises.
    Garder ≥ 3 formes par niveau, le niveau = plan d'études, pas de trivialité.
 3. Planche de contrôle à l'enseignant par classe (modèle : controle/difficulte_10-12/).
 4. Janvier 2027 (ouverture aux élèves) : calibrage entre notions par les taux de réussite et les temps réels.
+
+## Règle exécutable (12.12)
+Registre hors paquet `tools/diff_attr.json`, clé `CH11|notion|ctx`, une entrée par forme servie. Attributs :
+`donnees` figure | texte | a_chercher, `methode` donnee | a_trouver, `etapes` (nombre), `calcul` tete | papier,
+`qcm`, `inverse` (problème inverse), `niv` (niveaux déclarés), `source` auto (pré-rempli par la sonde) | lu (jugé).
+
+Règle (attributs → niveau), dans `tools/diff_attr.py`, fonction `regle` :
+- **N3** si etapes ≥ 3, ou etapes ≥ 2 avec (inverse, ou données à chercher et méthode à trouver) ;
+- **N1** si etapes ≤ 1, données sur la figure ou dans le texte, calcul de tête, et (méthode donnée ou données sur la figure) ;
+- **N2** sinon ; un QCM ou une figure complète ne sont jamais N3.
+
+Contrôle : `python3 tools/diff_attr.py CH11 --verif` (non bloquant : liste les formes de 11e sans attributs et les niveaux
+déclarés ≠ règle ; `--strict` = code 1 s’il manque des attributs à une forme de 11e). `--maj` remet à jour les entrées « auto ».
+Les entrées « auto » sont un pré-remplissage grossier (beaucoup de N1 mâchés y ressortent N2) : à remplacer par « lu »
+au fil des audits. Divergence connue jugée au 12.12 : pythrec|racines déclaré N2, règle N1 (racine non exacte, décision enseignant).
