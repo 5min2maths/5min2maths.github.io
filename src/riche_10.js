@@ -1019,7 +1019,26 @@
     if (JSON.stringify([q.q, q.spec, (q.guide || []).map((g) => g.ask)]) !== was) q.sans10 = true;
     return q;
   }
-  const add = (id, lv, fns) => { (A10[id] = A10[id] || {})[lv] = fns; (L10[id] = L10[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { const q = sans10(id, pk(fns)()); if (q) { q.co = [10]; return q; } } const q = GEN[id](lv); q.co = [10]; return sans10(id, q) || q; }; };
+  /* 12.12 (décision de l'enseignant, ETAT « 0 quinquies » a) : racines EXACTES (a√b) seulement en 11e. En 10e, aux niveaux 1–3,
+     plus de réponse attendue sous forme exacte : valeur décimale arrondie au dixième (consigne claire) ; la forme exacte reste
+     ACCEPTÉE si l'élève la tape (spec.round : √85 vaut 9,2195…, dans la tolérance). Les valeurs exactes avec √ sont réservées
+     au niveau 4 (défis, « niveau ++ », DEF_RAC10 plus bas). Pas à pas : l'étape « simplifie la racine » est retirée. */
+  const RAC_T = /\s*\(valeur exacte : écris par exemple \\\((?:3)?\\sqrt\{(?:5|13)\}\\\)\)/g;
+  function rac10(id, q) {
+    if (!q || !q.spec || q.spec.kind !== "value" || !(q.spec.radical || q.spec.exact && /\\sqrt/.test(String(q.sol)))) return q;
+    const u = (String(q.q).match(/\\\(\s*\d+(?:\{,\}\d+)?\s*\\\)\s*(cm|dm|mm|m)\b/) || [])[1] || "cm";
+    q.q = String(q.q).replace(RAC_T, " (en " + u + ", arrondie au dixième)");
+    if (!/dixième/.test(q.q)) q.q = q.q.replace(/\s*(\?|\.)\s*$/, "") + " (en " + u + ", arrondie au dixième)" + (/\?\s*$/.test(q.q) ? " ?" : ".");
+    const v = q.spec.value; q.spec = { kind: "value", value: v, round: 0.1 }; delete q.canon;
+    if (!/approx/.test(String(q.sol))) q.sol = String(q.sol).replace(/\s*(?:cm|dm|mm|m)?\.?\s*$/, "") + " " + M("\\approx " + D1(v)) + " " + u + ".";
+    if (q.guide) q.guide = q.guide.filter((g) => !/plus grand carré qui divise/.test(String(g.ask))).map((g) => { const sp = g.spec || {};
+      if (!(sp.radical || sp.exact)) return g;
+      return { ...g, ask: String(g.ask).replace(/\s*:\s*simplifie\.?|\s*\(simplifiée?\)|\s*simplifiée\s*\?|\s*\(simplifie la racine\)/g, "").replace(/\s*=?\s*[?.]?\s*$/, "") + " (au dixième) ?",
+        sol: String(g.sol).replace(/\s*(?:cm|dm|mm|m)?\.?\s*$/, "") + " " + M("\\approx " + D1(sp.value)) + " " + u + ".", spec: { kind: "value", value: sp.value, round: 0.1 } }; });
+    q.rac10 = true;
+    return q;
+  }
+  const add = (id, lv, fns) => { (A10[id] = A10[id] || {})[lv] = fns; (L10[id] = L10[id] || {})[lv] = () => { for (let t = 0; t < 14; t++) { const q = rac10(id, sans10(id, pk(fns)())); if (q) { q.co = [10]; return q; } } const q = GEN[id](lv); q.co = [10]; return rac10(id, sans10(id, q) || q); }; };
 
   // ===================== 10e · 2. Aires et périmètres =====================
   // ---- disque (10GM1.01–04) ----

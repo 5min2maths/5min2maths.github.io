@@ -311,6 +311,21 @@
       ["Découpe en deux pavés : chacun mesure " + L / 2 + " m sur " + l + " m.", "1 m³ = 1'000 L."],
       "a) " + M(N(L / 2) + " \\cdot " + l + " \\cdot " + N(h1) + " + " + N(L / 2) + " \\cdot " + l + " \\cdot " + N(h2) + " = " + N(r6((L / 2) * l * h1)) + " + " + N(r6((L / 2) * l * h2)) + " = " + N(r6((L / 2) * l * (h1 + h2)))) + " m³. b) " + X(r6((L / 2) * l * (h1 + h2) * 1000)) + " L. c) " + M(N(r6((L / 2) * l * (h1 + h2))) + " \\div " + t + " \\approx " + N(Math.round(((L / 2) * l * (h1 + h2) / t) * 10) / 10)) + " h."));
   });
+  /* 12.12 (décision de l'enseignant, ETAT « 0 quinquies » a) : en 10e, les racines EXACTES (a√b) ne sont plus demandées aux
+     niveaux 1–3 (valeur arrondie au dixième, src/riche_10.js rac10) ; elles restent au niveau 4 (« niveau ++ ») : ces défis. */
+  /* en 10e, une racine exacte s'écrit √n (a√b = 11e, racine10 dans src/engine.js) */
+  const RX = (label, n) => ({ label, spec: { kind: "value", value: Math.sqrt(n) } });
+  const EX10 = " (valeur exacte, par exemple " + M("\\sqrt{13}") + ")";
+  PX("pythfig", [10], () => { const s = ri(3, 9);
+    return CX("exact-carre-cube", { q: "Niveau ++ (valeurs exactes). Un carré a un côté de " + X(s) + " cm, et un cube a une arête de " + X(s) + " cm.",
+      parts: [RX("a) Diagonale du carré, en cm" + EX10, 2 * s * s), RX("b) Grande diagonale du cube, en cm" + EX10, 3 * s * s), { label: "c) Grande diagonale du cube, arrondie au dixième (en cm)", spec: { kind: "value", value: s * Math.sqrt(3), round: 0.1 } }],
+      hints: ["Diagonale du carré : " + M("d^2 = " + s + "^2 + " + s + "^2") + " ; la valeur exacte est la racine, sans l'arrondir.", "Grande diagonale du cube : diagonale d'une face, puis l'arête verticale : " + M("D^2 = d^2 + " + s + "^2") + "."],
+      sol: "a) " + M("d^2 = " + s + "^2 + " + s + "^2 = " + 2 * s * s) + ", " + M("d = \\sqrt{" + 2 * s * s + "}") + " cm. b) " + M("D^2 = " + 2 * s * s + " + " + s + "^2 = " + 3 * s * s) + ", " + M("D = \\sqrt{" + 3 * s * s + "}") + " cm. c) " + M("D \\approx " + N(Math.round(s * Math.sqrt(3) * 10) / 10)) + " cm." }); });
+  PX("pyth", [10], () => { let a, b, n; do { a = ri(2, 9); b = ri(2, 9); n = a * a + b * b; } while (a === b || Number.isInteger(Math.sqrt(n)));
+    return CX("exact-hyp", { q: "Niveau ++ (valeur exacte). Un triangle " + M("ABC") + " est rectangle en " + M("C") + ", avec " + M("AC = " + a) + " cm et " + M("BC = " + b) + " cm.",
+      parts: [{ label: "a) " + M("AB^2") + " (en cm²)", spec: { kind: "value", value: n } }, RX("b) " + M("AB") + ", en cm" + EX10, n), { label: "c) " + M("AB") + " arrondie au dixième (en cm)", spec: { kind: "value", value: Math.sqrt(n), round: 0.1 } }],
+      hints: ["Pythagore : l'hypoténuse est [AB].", "La valeur exacte est " + M("\\sqrt{AB^2}") + ", sans arrondir ; l'arrondi vient seulement en c)."],
+      sol: "a) " + M("AB^2 = " + a + "^2 + " + b + "^2 = " + n) + ". b) " + M("AB = \\sqrt{" + n + "}") + " cm. c) " + M("AB \\approx " + N(Math.round(Math.sqrt(n) * 10) / 10)) + " cm." }); });
   PX("eqverif", [10, 11], () => {
     /* 26.11 soir (agent defisch) : équation et nombres proposés, rectangle (largeur), nombre pensé */
     const cx = pk(["equation", "rectangle", "pense"]);
