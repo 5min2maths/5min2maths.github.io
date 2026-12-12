@@ -61,7 +61,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    non vue depuis longtemps ; (f) choix de la notion : en classe > ratée récemment > visualisation la moins récemment vue (pas la même
    animation deux séances de suite, attention aux visualisations partagées : tuyaux = progcalc + litequiv) ; (g) contrôle de CHAQUE
    visualisation en plein écran (360 px et 1440 px), 11e et 1re Collège d'abord, n'activer que celles qui tiennent (30 impeccables
-   > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : « Comprendre » ou « En images » (pas « Leçon », trop scolaire), l'enseignant choisit sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
+   > 60 inégales) ; (i) 🔁 Changer GARDÉ (enseignant 12.12 : « garder le bouton et faire confiance à la rotation ») ; (h) nom du format : un NOM comme les autres formats (enseignant 12.12), proposition « 👁 Visualisation » (à défaut « Leçon en images »), à confirmer sur captures. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
    1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
    VALIDÉ 12.12 (même lot /app) : (j) **« Plus de défi » proposé au bilan** (carte unique : « Ça a l'air facile pour toi. Tu veux
    plus de défi ? Oui / Non », après plusieurs séances très réussies ; plus jamais après un Non) ; (k) **« Me tester » proposé au bilan**
@@ -69,6 +69,8 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    téléphone, lien + une phrase) aux moments de fierté (nouveau grade, géode, Jour J réussi), jamais dans une question ; lien marqué
    `?p=1` SANS identifiant pour compter les arrivées par partage (stats anonymes existantes ; mesure de la diffusion naturelle) ;
    aucun parrainage, aucun suivi. Libellés = propositions à montrer sur captures.
+0 bis. /contenu (avec les commentaires) **figures N1 manquantes** (enseignant 12.12 « ajouter figures ») : volcomp N1 (solide composé),
+   pythrec N1, pythfig N1 forme diag-face ; captures 360 px.
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
    droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
    patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
@@ -96,10 +98,9 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## À décider par l'enseignant (ouvert au 11.12)
 
-- pythfig N1 (10e) : la 4e forme diag-face sans figure ; anciens N3 sans étape « plan » (seules les formes neuves l'ont).
+- pythfig (10e) : anciens N3 sans étape « plan » (seules les formes neuves l'ont) ; figure N1 → file des agents.
 - 2e Collège : 8 formes remises au N1 pour atteindre 4 formes (liste dans `archive/contenu_difficulte_10e_2c_11-12.md`) ;
   triaire N1 garde aire-isocele sans figure.
-- volcomp N1 : figure de solide composé absente ; pythrec N1 sans figure.
 - Domaine Infomaniak ; mentions légales (nom, adresse, contact) ; lettre à la direction.
 - Décisions plus anciennes encore ouvertes (poids, hors programme France, Tle) : voir le journal archivé,
   sections « À décider » ; /entretien les repasse et ne garde ici que celles qui tiennent encore.
