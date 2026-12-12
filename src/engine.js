@@ -2030,6 +2030,12 @@ const Engine = {
        parcours le demande (prevPenalty). Élève en grande difficulté ou Mathélo en forte baisse : règle levée. */
     const prevPen = !this.nowActive(state) && !this.struggling(state) && !this.eloDrop(state) ? this.prevPenalty(state) : null;
     const usedPair = new Set(), cnt = new Map(), weak4 = this.weak4(state);
+    /* 12.12 (enseignant : « ok » ; tests/plusdefi.html, élève fort de 11e : +6 Mathélo seulement avec l'option, sur 20 graines) :
+       avec « Plus de défi », l'élève fort est déjà au niveau 3 (plafond de la classe) dans ses applications et ses automatismes
+       restent au niveau 1 : l'option ne servait presque rien de plus difficile. Un créneau d'application peut alors devenir un
+       vrai problème de niveau 4 (au plus un par séance), choisi seulement si la cible de l'élève en est plus proche que du
+       niveau 3. Automatismes inchangés ; sans l'option, rien ne bouge. */
+    const pd4 = plusDefiElo(state) > 0; let pd4n = 0;
     /* 26.11 soir (revue des élèves joués, n° 2 : 5 × la même notion dans une série d'automatismes quand le chapitre en
        classe n'en offre qu'une ou deux) : une notion au plus 2 fois par séance ; un créneau « chapitre » sans notion
        possible redevient un créneau normal ; la limite ne se lève qu'à défaut de toute autre notion (free). */
@@ -2047,6 +2053,7 @@ const Engine = {
         if (kind === "drill" && !isNow && !need.includes(id) && this.repriseAncienne(state, id)) continue; /* 07.12 soir : reprise de 6e en 4e–3e */
         let levels = [1, 2, 3].filter((d) => d <= cap && (base !== "defi" || d >= 2) && (kind !== "drill" || d === 1)); /* 26.11 : automatisme = niveau 1 */
         if ((kind === "defi4" || kind === "defi") && hasProb(id) && (!weak4 || this.shortProb(state, id))) levels.push(4); /* 27.11, n° 24 */
+        else if (kind === "app" && pd4 && !pd4n && recent && hasProb(id) && (!weak4 || this.shortProb(state, id))) levels.push(4); /* 12.12 : Plus de défi au plafond */
         if (!recent) levels = this.oldLevels(state, id, levels, target);
         /* 26.11 soir (revue des élèves testeurs, n° 9 : élève forte, Révision de 4 questions de niveau 1, +12 à +15 chacune) :
            en Révision, un élève dont le Mathélo atteint le niveau 2 de la notion (et qui ne l'a pas ratée) n'a plus de niveau 1. */
@@ -2063,7 +2070,7 @@ const Engine = {
           if (this.prepActive(state) && state.prep.ids.includes(id)) sc -= 1.2;
           if (used.has(id)) sc += only ? 0.5 : 2;
           if (usedPair.has(id + "|" + d)) sc += 1;
-          if (d === 4) sc -= kind === "defi4" ? 3 : 0.3;
+          if (d === 4) sc -= kind === "defi4" ? 3 : kind === "app" ? 0 : 0.3; /* 12.12 : en application (Plus de défi), le niveau 4 seulement si la cible en est plus proche */
           if (prevPen && !rappel && !isNow && prevPen.has(id)) sc += PREV_PEN; /* 27.11 : l'année d'abord (n° 32) */
           /* 27.11 (revue, n° 8 : Jade, l'échelle 4 fois en 15 questions sur 3 jours) : notion du chapitre « en classe » posée hier ou
              avant-hier et réussie du premier coup la dernière fois (box ≥ 1) : elle cède la place à une autre notion du chapitre
@@ -2081,13 +2088,14 @@ const Engine = {
       const base = kind === "defi4" ? "defi" : kind;
       if (si < nowK && si !== rappelAt && si !== rappel2) {
         const b = choose(kind, base, false, nowIds, true);
-        if (b) { used.add(b.id); usedPair.add(b.id + "|" + b.d); cnt.set(b.id, (cnt.get(b.id) || 0) + 1); nowPart.push(b.id + "|" + b.d + "|" + base); continue; }
+        if (b) { if (b.d === 4 && kind === "app") pd4n++; used.add(b.id); usedPair.add(b.id + "|" + b.d); cnt.set(b.id, (cnt.get(b.id) || 0) + 1); nowPart.push(b.id + "|" + b.d + "|" + base); continue; }
       }
       let best = (si === rappelAt || si === rappel2) && old < maxOld ? choose(kind, base, true, need) : null;
       if (best) old++; else best = choose(kind, base, false);
       if (!best) best = choose(kind, base, true); // aucune notion de l'année disponible
       if (!best) best = choose(kind, base, false, null, false, true) || choose(kind, base, true, null, false, true);
       if (!best) continue;
+      if (best.d === 4 && kind === "app") pd4n++;
       used.add(best.id); cnt.set(best.id, (cnt.get(best.id) || 0) + 1);
       plan.push(best.id + "|" + best.d + "|" + base);
     }
