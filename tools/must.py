@@ -5,7 +5,9 @@ Vingt-trois critères (ROADMAP, « MUST AVANT L'OUVERTURE ») ; périmètre : 11
 en indication (« au mieux »).
   1. Référentiels béton            : lignes « Je sais… » sans question (bientôt), validation de l'enseignant (tools/must_etat.json)
   2. « Je sais… » couverts, formes : part des lignes avec ≥ 9 formes (≈ 3 par niveau ; mesure de tools/jesais.py → suivi/jesais_formes.json)
-  3. Difficulté solide             : DEPUIS LE 12.12 attributs relus · désaccords expliqués · planche validée (fonction attributs) ;
+  3. Difficulté solide             : DEPUIS LE 12.12 (soir) classement conforme à la grille (attributs relus, exceptions écrites)
+                                     · au moins 3 vrais N3 par notion (déclarés N3 ET classés N3 par la règle) · planche validée ;
+                                     calibrage réel en janvier (taux de réussite par niveau) ; la sonde n'est plus qu'une ALERTE ;
                                      en second, la sonde : notions de l'année conformes à la grille (tools/difficulte.py, sonde v2 du 11.12, relancée si le
                                      rapport a plus de 20 h) ; conforme = niveaux qui montent ET majorité des tirages dans la bonne
                                      bande ET pas d'inversion grossière (détail et étalonnage dans l'en-tête de tools/difficulte.py) ;
@@ -51,7 +53,19 @@ def attributs(cl):
     F = [v for k, v in A.items() if k.startswith(cl + "|")]
     con = R / "tools" / "diff_attr_connues.txt"
     n_div = sum(1 for l in (con.read_text(encoding="utf-8").splitlines() if con.exists() else []) if l.startswith(cl + "|"))
-    return (sum(1 for v in F if v.get("source") == "lu"), len(F), n_div)
+    # 12.12 soir (enseignant : « oui change l'indicateur ») : + vrais N3 = formes déclarées N3 que la règle classe N3,
+    # au moins 3 par notion ; la sonde n'est plus qu'une alerte ; calibrage réel en janvier (taux de réussite par niveau).
+    sys.path.insert(0, str(R / "tools"))
+    import diff_attr
+    n3, notions = {}, set()
+    for k, v in A.items():
+        if k.startswith(cl + "|"):
+            no = k.split("|")[1]
+            notions.add(no)
+            if 3 in v.get("niv", []) and diff_attr.regle(v, k) == 3:
+                n3[no] = n3.get(no, 0) + 1
+    manque = sorted(no for no in notions if n3.get(no, 0) < 3)
+    return (sum(1 for v in F if v.get("source") == "lu"), len(F), n_div, len(notions) - len(manque), len(notions), manque)
 
 
 def main():
@@ -81,12 +95,13 @@ def main():
         m = re.search(r"dont (\d+) grave", lec[-1].read_text(encoding="utf-8"))
         graves = int(m.group(1)) if m else 0
     pc = lambda a, b: f"{100 * a // max(b, 1)} %"
-    out += ["| classe | 1. référentiel (lignes sans question · validé) | 2. lignes ≥ 9 formes | 3. difficulté : attributs relus · désaccords expliqués · planche validée (sonde, pour repérer) |",
+    out += ["| classe | 1. référentiel (lignes sans question · validé) | 2. lignes ≥ 9 formes | 3. difficulté : classement conforme (attributs relus · exceptions écrites) · notions avec ≥ 3 vrais N3 · planche validée (sonde = alerte ; calibrage en janvier) |",
             "|---|---|---|---|"]
     for r in res:
         sd = f"sonde {r['d'][0]}/{r['d'][1]}" if r["d"] else "sonde ?"
-        lu, tot, nd = r["at"]
-        d = (f"attributs {lu}/{tot} relus · {nd} désaccords expliqués" if tot else "attributs pas encore relus") + f" ({sd})"
+        lu, tot, nd, ok3, nn, man = r["at"]
+        d = (f"attributs {lu}/{tot} relus · {nd} exceptions · vrais N3 {ok3}/{nn}" + (f" (manquent : {', '.join(man)})" if man else "")
+             if tot else "attributs pas encore relus") + f" (alerte {sd})"
         out.append(f"| {'**' + r['nom'] + '**' if r['must'] else r['nom'] + ' (au mieux)'} | {r['b']} bientôt, {r['c']} en classe · {'oui' if r['ref'] else 'non' if r['ref'] is False else '–'} | "
                    f"{r['f9']}/{r['n']} ({pc(r['f9'], r['n'])}) | {d} · {'oui' if r['pl'] else 'non' if r['pl'] is False else '–'} |")
     out += ["", f"4. Réponses : {rob} ; tests de la nuit : {tn} ; recalcul indépendant : {E['recalcul_reponses']}",
@@ -110,8 +125,8 @@ def main():
         print(f"  MUST 11.01 (J-{j}) — classes du must :")
         for r in res:
             if r["must"]:
-                lu, tot, nd = r["at"]
-                d = f"attributs {lu}/{tot} relus, {nd} désaccords expliqués" if tot else "attributs pas encore relus"
+                lu, tot, nd, ok3, nn, man = r["at"]
+                d = f"classement {lu}/{tot} relu, {nd} exceptions, vrais N3 {ok3}/{nn} notions" if tot else "attributs pas encore relus"
                 print(f"    {r['nom']:4} réf. {'validé' if r['ref'] else 'à valider'} ({r['b']} bientôt) · formes ≥ 9 : {pc(r['f9'], r['n'])} · "
                       f"difficulté : {d} ({'planche validée' if r['pl'] else 'planche à valider'})")
         fr = ", ".join(f"{r['nom']} {pc(r['d'][0], r['d'][1]) if r['d'] else '?'}" for r in res if not r["must"])
