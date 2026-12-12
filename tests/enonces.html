@@ -468,10 +468,13 @@ try {
   const P11 = { system: "CH", grade: 11, track: "college" }; let ex11 = 0;
   for (let s = 1; s <= 80; s++) { const q = Engine.finalize({ profile: P11 }, "vol", Engine.build("vol", 1 + (s % 3), s, P11)); if (q && q.spec && (q.spec.exact || /π/.test(String(q.canon || "")))) ex11++; }
   ok(ex11 > 0, "11e : plus aucune valeur exacte en π pour vol (régression)");
-  /* √n exact gardé en 10e (pythfig) */
-  let rac = 0; for (let s = 1; s <= 80; s++) { const q = Engine.finalize(st, "pythfig", Engine.build("pythfig", 2, s, P10)); if (q && q.spec && q.spec.exact) rac++; }
-  ok(rac > 0, "10e : valeur exacte √n de pythfig disparue (décision du 28.11)");
-  info.push(n + " tirages 10e, " + red + " réécrits sans π, 11e exacts " + ex11 + ", pythfig √ " + rac);
+  /* 12.12 (décision de l'enseignant, remplace celle du 28.11) : en 10e, pas de valeur exacte attendue en √ de N1 à N3
+     (arrondi au dixième, la forme exacte tapée reste acceptée) ; valeurs exactes √n seulement au niveau 4 (défis). */
+  let rac = 0, rac4 = 0; const exa = (q) => q && [q.spec].concat((q.parts || []).map((x) => x.spec), (q.guide || []).map((g) => g.spec)).some((sp) => sp && (sp.exact || sp.kind === "radical"));
+  for (const id of ["pyth", "pythfig"]) for (let s = 1; s <= 80; s++) { for (const d of [1, 2, 3]) { const q = Engine.finalize(st, id, Engine.build(id, d, s, P10)); if (exa(q)) { rac++; fails.push("10e " + q.code + " (" + q.ctx + ") attend une valeur exacte en √ au niveau " + d); } }
+    const q4 = Engine.finalize(st, id, Engine.build(id, 4, s, P10)); if (exa(q4)) rac4++; }
+  ok(rac4 > 0, "10e : plus aucune valeur exacte √n au niveau 4 (défis pyth / pythfig, décision du 12.12)");
+  info.push(n + " tirages 10e, " + red + " réécrits sans π, 11e exacts " + ex11 + ", √ exacts N1–N3 " + rac + ", niveau 4 " + rac4);
   state = keep;
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
