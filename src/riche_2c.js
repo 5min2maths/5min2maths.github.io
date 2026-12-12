@@ -801,7 +801,14 @@
         { ctx: "perp-pente", guide: [GR("Produit des pentes = " + M("-1") + ". Pente cherchée ?", v, M(fS(v)) + ".")], traps: [TR(-p, "On prend l'inverse ET l'opposé."), TR(1 / p, "Il faut aussi changer le signe.")] }); };
     G("cercle", { 1: ["1:centre-rayon", "1:point-position", rhsR2, "1:equation-c"], 2: ["1:inter-axe-x", "2:centre-dev", "2:position-droite", "2:rayon-dev", "2:param-c"], 3: ["3:inter-droite", "3:trois-points", "3:inter-dev", "3:rayon-tangent"] });
     G("droitesinter", { 1: ["1:inter-reduites", interAbs, perpPente, interVert], 2: ["1:deux-points-inter", "1:mediane", "2:inter-frac", "2:hauteur", "2:mediatrice"], 3: ["1:offres-sport", "2:rencontre", "3:aire-triangle", "3:orthocentre", "3:parallele-param", "3:circ-centre"] }, true);
-    G("cart", { 1: ["1:cart-n2-0", "1:cart-n1-0", "1:v27-phare", "1:v27-cart-inv"], 2: ["1:perimetre", natureH, "2:parallelogramme", "2:symetrique", "2:centre-gravite", "2:distance-param", "2:partage"], 3: ["3:gravite-inverse", "3:equidistant", "3:aire-determinant", "3:angle-droit"] }, true);
+    /* 12.12 (/contenu, grille de 2e, demande de l'enseignant) : « v27-cart-inv » (retrouver B depuis le milieu : à rebours) monte
+       au N2 ; le N1 garde 4 formes avec une forme vraiment directe : distance d'un point à l'origine (une formule). */
+    const distO = () => { const [p, q, h] = pk(TRIP), sx = pk([-1, 1]), sy = pk([-1, 1]), x = sx * p, y = sy * q;
+      return QN("Calcule la distance entre l'origine " + M("O(0 \\,;\\, 0)") + " et le point " + M(pt("A", x, y)) + ".", h,
+        M("OA = \\sqrt{" + par(x) + "^2 + " + par(y) + "^2} = \\sqrt{" + (p * p + q * q) + "} = " + h) + ".",
+        { ctx: "dist-origine", guide: [GR(M("OA^2 = " + par(x) + "^2 + " + par(y) + "^2") + " = ?", h * h, M(h * h) + ".")], traps: [TR(p + q, "On additionne les CARRÉS des coordonnées, puis on prend la racine."), TR(h * h, "C'est " + M("OA^2") + " : prends la racine.")] }); };
+    G("cart", { 1: ["1:cart-n2-0", "1:cart-n1-0", "1:v27-phare", distO], 2: ["1:v27-cart-inv", "1:perimetre", natureH, "2:parallelogramme", "2:symetrique", "2:centre-gravite", "2:distance-param", "2:partage"], 3: ["3:gravite-inverse", "3:equidistant", "3:aire-determinant", "3:angle-droit"] }, true);
+    { const t = T13.cart && T13.cart.find((x) => /^Distance et milieu/.test(x[0])); if (t && !t[1].includes("dist-origine")) t[1].push("dist-origine"); }
     const penteAB = () => { const x1 = ri(-6, 4), y1 = ri(-6, 6), dx = pk([1, 2, 3, 4, 5]), m = pk([2, 3, -2, -3, 0.5, -0.5, 1.5]), dy = m * dx; if (!Number.isInteger(dy)) return null;
       return QN("Quelle est la pente de la droite qui passe par " + M(pt("A", x1, y1)) + " et " + M(pt("B", x1 + dx, y1 + dy)) + " ? (fraction acceptée)", m,
         M("m = \\frac{y_B - y_A}{x_B - x_A} = \\frac{" + fT(dy) + "}{" + dx + "} = " + fS(m)) + ".",
@@ -990,7 +997,15 @@
       return QN("Soit " + M("P(x) = x^3" + tm(b, "x^2", false) + tm(c, "x", false) + tm(d, "", false)) + ". Calcule " + M("P(" + fT(a) + ")") + ".", v,
         M("P(" + fT(a) + ") = " + par(a) + "^3" + (b ? " + " + par(b) + " \\cdot " + par(a) + "^2" : "") + (c ? " + " + par(c) + " \\cdot " + par(a) : "") + (d ? " + " + par(d) : "") + " = " + fT(v)) + "." + (v ? "" : " Donc " + M(fT(a)) + " est une racine de " + M("P") + "."),
         { ctx: "valeur-P", guide: [GR(M(par(a) + "^3") + " = ?", a ** 3, M(fT(a ** 3)) + "."), GR(M("P(" + fT(a) + ")") + " = ?", v, M(fT(v)) + ".")], traps: [TR(-(a ** 3) + b * a * a + c * a + d, M(par(a) + "^3") + " : attention au signe.")] }); };
-    G("polyfact", { 1: ["1:produit-nul", zerosFact, valP, "1:evidence-zeros"], 2: ["1:bicarree-simple", "1:racine-donnee", "2:racine-evidente", "2:factor-complet", "2:bicarree", "2:bicarree-neg"], 3: ["3:racine-frac", "3:factor-deg4", "3:tricarree", "3:deg4-rationnelles"] });
+    /* 12.12 (/contenu, grille de 2e, demande de l'enseignant) : « evidence-zeros » (mise en évidence PUIS trinôme à résoudre) monte au
+       N2 ; forme directe au N1 : compléter une mise en évidence (une étape). */
+    const evSimple = () => { const a = pk([2, 3, 4, 5]), b = ri(2, 9), n = pk([1, 2]);
+      const xn = n === 1 ? "x" : "x^2", lhs = a + "x^{" + (n + 1) + "} + " + a * b + xn;
+      return QN("Complète la mise en évidence : " + M(lhs.replace("x^{2}", "x^2") + " = " + a + xn + "(x + \\square)") + ". Quel nombre remplace " + M("\\square") + " ?", b,
+        M(a * b + xn + " = " + a + xn + " \\cdot " + b) + ", donc " + M(lhs.replace("x^{2}", "x^2") + " = " + a + xn + "(x + " + b + ")") + ".",
+        { ctx: "evidence-simple", guide: [GR(M(a * b + xn) + " = " + M(a + xn) + " · ?", b, M(b) + ".")], traps: [TR(a * b, "On divise " + M(a * b + xn) + " par le facteur mis en évidence " + M(a + xn) + "."), TR(a, "C'est le facteur mis en évidence ; le nombre cherché reste dans la parenthèse.")] }); };
+    G("polyfact", { 1: ["1:produit-nul", zerosFact, valP, evSimple], 2: ["1:evidence-zeros", "1:bicarree-simple", "1:racine-donnee", "2:racine-evidente", "2:factor-complet", "2:bicarree", "2:bicarree-neg"], 3: ["3:racine-frac", "3:factor-deg4", "3:tricarree", "3:deg4-rationnelles"] });
+    { const t = T13.polyfact && T13.polyfact.find((x) => /mise en évidence/.test(x[0])); if (t && !t[1].includes("evidence-simple")) t[1].push("evidence-simple"); }
     G("polydiv", { 1: ["1:racine-test", "1:quotient-xa", "1:reste-xa", "1:div-x2"], 2: ["2:quotient-reste", "2:div-deg2-reste", "2:reste-puissance", "2:param-k"], 3: ["3:reste-deux", "3:divisible-deg2", "3:division-deg2", "3:horner-2x"] });
     for (const [id, i, c] of [["polyfact", 0, "zeros-facteurs"], ["polyfact", 0, "valeur-P"]]) if (T13[id] && T13[id][i]) T13[id][i][1].push(c); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
@@ -1275,8 +1290,22 @@
         { ctx: "melange-guide", guide: [GR("Volume total " + M(V + " + x") + " = ?", V + x, M(fT(s) + " : " + fT(q / 100) + " = " + fT(V + x)) + " L."), GR(M("x") + " = ?", x, M(x) + " L.")], traps: [TR(V + x, "C'est le volume total ; on demande l'eau ajoutée.")] }); };
     G("fracrat", { 1: ["1:evidence", "1:somme-meme-den", "1:diff-carres", "1:trinome"], 2: ["1:produit-simple", "2:deux-trinomes", "2:somme-deux", "2:oppose", "2:evidence-diff", "2:quotient-frac"], 3: ["3:difference", "3:produit", "3:carre-parfait", "3:division"] });
     G("fracetage", { 1: ["1:etage-monome", "1:continue1", "2:etage-somme", etageSimple], 2: ["1:etage-produit", "1:etage-inverse", "2:etage-quotient-b", "2:etage-quotient", "2:continue2"], 3: ["3:etage-diff", "3:continue3", "3:etage-double", "3:etage-quotient3"] });
-    G("homogrec", { 1: ["1:recip-simple", "1:v27-hom-val", "1:image-interdite", "1:v27-hom-expr"], 2: ["2:v27-hom2-interdit", "2:v27-hom2-c", "2:recip-onefrac", "2:preimage"], 3: ["3:recip-general", "3:v27-hom3-graphe", "3:v27-hom3-affiches", "3:point-fixe"] });
-    G("probrat", { 1: [robGuide, melGuide, "1:aller-retour", "1:robinet-vidange"], 2: ["1:robinets", "1:melange", "2:vitesse-moyenne-inverse", "2:travail-second", "2:concentration2", "2:courant"], 3: ["3:travail-ecart", "3:temps-gagne", "3:cycliste", "3:prix-unitaire"] });
+    /* 12.12 (/contenu, grille de 2e, demande de l'enseignant) : « v27-hom-expr » (réciproque de a/(x + b) + c : deux étapes) et
+       « robinet-vidange » (débits qui se soustraient) montent au N2 ; formes directes au N1 : valeur interdite de f (une
+       équation du premier degré) et fraction de cuve remplie en k heures. */
+    const xInterdit = () => { const c = pk([1, 1, 2, 3]), r = nz(-6, 6), d = -c * r, a = nz(-5, 5), b = ri(-9, 9); if (a * d - b * c === 0) return null;
+      const den = (c === 1 ? "x" : c + "x") + (d ? (d > 0 ? " + " : " - ") + Math.abs(d) : ""), num = (a === 1 ? "" : a === -1 ? "-" : a) + "x" + (b ? (b > 0 ? " + " : " - ") + Math.abs(b) : "");
+      return QN("Pour quelle valeur de " + M("x") + " la fonction " + M("f(x) = \\frac{" + num + "}{" + den + "}") + " n'est-elle pas définie ?", r,
+        "Le dénominateur s'annule : " + M(den + " = 0") + ", donc " + M("x = " + fT(r)) + ".",
+        { ctx: "x-interdit", guide: [GR("On résout " + M(den + " = 0") + " : " + M("x") + " = ?", r, M(fT(r)) + ".")], traps: [TR(-r, "Résous " + M(den + " = 0") + " : attention au signe."), ...(a !== c ? [TR(a / c, "C'est la valeur que " + M("f") + " n'atteint jamais ; on demande la valeur de " + M("x") + " interdite.")] : [])] }); };
+    const fracHeure = () => { const [T, k] = pk([[6, 2], [8, 2], [9, 3], [10, 4], [12, 3], [12, 4], [15, 5], [6, 4], [8, 6], [10, 6]]), v = k / T;
+      return QN("Deux robinets remplissent ensemble une cuve en " + M(T) + " h. Quelle fraction de la cuve remplissent-ils en " + M(k) + " h ? (fraction acceptée)", v,
+        "En une heure : " + M("\\frac{1}{" + T + "}") + " de la cuve ; en " + M(k) + " h : " + M("\\frac{" + k + "}{" + T + "} = \\frac{" + k / g2(k, T) + "}{" + T / g2(k, T) + "}") + ".",
+        { ctx: "fraction-heure", guide: [GR("Fraction de cuve remplie en 1 h ? (fraction acceptée)", 1 / T, M("\\frac{1}{" + T + "}") + ".")], traps: [TR(T / k, "C'est le nombre de fois " + M(k) + " h dans " + M(T) + " h ; on demande la FRACTION de cuve."), TR(1 / T, "C'est la fraction remplie en UNE heure.")] }); };
+    G("homogrec", { 1: ["1:recip-simple", "1:v27-hom-val", "1:image-interdite", xInterdit], 2: ["1:v27-hom-expr", "2:v27-hom2-interdit", "2:v27-hom2-c", "2:recip-onefrac", "2:preimage"], 3: ["3:recip-general", "3:v27-hom3-graphe", "3:v27-hom3-affiches", "3:point-fixe"] });
+    { const t = T13.homogrec && T13.homogrec.find((x) => /valeur interdite/.test(x[0])); if (t && !t[1].includes("x-interdit")) t[1].push("x-interdit"); }
+    G("probrat", { 1: [robGuide, melGuide, "1:aller-retour", fracHeure], 2: ["1:robinet-vidange", "1:robinets", "1:melange", "2:vitesse-moyenne-inverse", "2:travail-second", "2:concentration2", "2:courant"], 3: ["3:travail-ecart", "3:temps-gagne", "3:cycliste", "3:prix-unitaire"] });
+    { const t = T13.probrat && T13.probrat.find((x) => /^Travail en commun/.test(x[0])); if (t && !t[1].includes("fraction-heure")) t[1].push("fraction-heure"); }
     for (const [id, i, c] of [["fracetage", 0, "etage-simple"], ["probrat", 0, "robinets-guide"]]) if (T13[id] && T13[id][i]) T13[id][i][1].push(c);
     if (T13.probrat) T13.probrat[T13.probrat.length - 1][1].push("melange-guide"); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
