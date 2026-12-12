@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 647618108, "11college": -722812426, "12college": 1255405012, "13college": -719530453, "14college": 1148198665, "15college": -840435637, "12mp": 141328408, "13mp": -2124633993, "14mp": 1521643477, "15mp": 1681971782}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 647618108, "11college": -1873539577, "12college": 1255405012, "13college": -719530453, "14college": 1148198665, "15college": -840435637, "12mp": 141328408, "13mp": -2124633993, "14mp": 1521643477, "15mp": 1681971782}, per: {
   "10college|affine": -712277669,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -117,7 +117,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|ensco": 1764784789,
   "11college|eq1": 1222814943,
   "11college|eq2": -1280232536,
-  "11college|eq2disc": 1284476216,
+  "11college|eq2disc": 1003121604,
   "11college|eq2fact": -1702954122,
   "11college|eqfrac": 844308070,
   "11college|eqverif": 774662081,
@@ -166,7 +166,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|quadri": -1841111431,
   "11college|rac": 2053244958,
   "11college|racenc": 142834441,
-  "11college|racprop": 1747071159,
+  "11college|racprop": -844971882,
   "11college|reduire": 248643625,
   "11college|rel": -1317752770,
   "11college|reladd": -8362078,
@@ -176,11 +176,11 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|rotation": 1157574782,
   "11college|sci": -1588668068,
   "11college|scicalc": 1808584546,
-  "11college|simil": 45869798,
+  "11college|simil": -1902298617,
   "11college|solides": -308208769,
   "11college|symetries": 278110159,
   "11college|sys2": 1468738901,
-  "11college|sysprob": 1795857441,
+  "11college|sysprob": -1642890722,
   "11college|tabval": 1966600152,
   "11college|thales": 666663394,
   "11college|thalesrec": -1270863758,

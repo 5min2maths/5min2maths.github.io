@@ -1944,9 +1944,9 @@ function screenEvacomResult() {
       { ctx: "image-dist", fig, guide: [GS(M("OA' = k \\cdot OA") + " = ?", k * d, M(k + " \\cdot " + d + " = " + k * d) + " cm.")], traps: [TR(d + k, "Le rapport multiplie la distance au centre : " + M(k + " \\cdot " + d) + "."), TR(k * d - d, "C'est la distance " + M("AA'") + " ; on demande " + M("OA'") + ".")] }); };
   const sansFig = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
   add(1, [rapportDist, coteFig, rapportFig, imageDist]);
-  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur"),
+  add(2, [rapportClasse, rapportGrille, rapportPara, centreGrille, imageCentre, imageAntecedent, distanceAA, semblables, composee(2), () => composee(R.rand() < 0.5 ? 3 : 4)(), simiRapport, old(2, 1, "kdepuisaire"), old(2, 3, "erreur"),
     imageOrigine, longueurImage, proprietes, old(1, 1, "rapport"), old(2, 0, "aire"), imageTriangle]);
-  add(3, [sansFig(centreCalc), sansFig(projection), aireRetour, sansFig(simiImage), () => composee(R.rand() < 0.5 ? 3 : 4)(), old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
+  add(3, [sansFig(centreCalc), sansFig(projection), aireRetour, sansFig(simiImage), /* 12.12 (attributs 11e) : composee-plus (un facteur de plus) au N2 */ old(3, 0, "maquette"), old(3, 1, "aire-perimetre")]);
   const T11 = [
     ["Trouver le rapport d'une homothétie (valeur et signe)", ["rapport-dist", "rapport-fig", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope"]],
     ["Trouver le centre d'une homothétie", ["centre-grille", "centre-calc"]],
@@ -2609,9 +2609,9 @@ function screenEvacomResult() {
   add("rac", 1, [old("rac", 2, ["encadrer"]), old("rac", 1, ["racine-decimal"]), old("rac", 1, ["racine-fraction"]), old("rac", 1, ["racine-cubique"]), old("rac", 1, ["carrelage", "jardin", "terrain"])]);
   add("rac", 2, [old("rac", 2, ["arete-de", "arete-boite", "arete-aquarium"]), old("rac", 2, ["perimetre-tapis", "perimetre-salle", "perimetre-champ"]), old("rac", 2, ["erreur"])]);
   add("rac", 3, [old("rac", 3, ["cube-aire"]), old("rac", 3, ["deux-carres"]), old("rac", 3, ["meme-aire-rectangle", "meme-aire-terrasse"])]);
-  add("racprop", 1, [old("racprop", 1, ["racine-cubique", "racine-cubique-neg"]), old("racprop", 3, ["carree-cubique"]), old("racprop", 1, ["carre-radical"]), old("racprop", 1, ["produit-entier"]), old("racprop", 2, ["simplifier", "quotient"])]);
+  add("racprop", 1, [old("racprop", 1, ["racine-cubique", "racine-cubique-neg"]), old("racprop", 3, ["carree-cubique"]), old("racprop", 1, ["carre-radical"]), old("racprop", 1, ["produit-entier"]), old("racprop", 3, ["produit-cubique"]), old("racprop", 2, ["simplifier", "quotient"])]);
   add("racprop", 2, [old("racprop", 2, ["extraire-grand", "simplifier"]), old("racprop", 2, ["extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand"]), old("racprop", 2, ["encadrer-cubique", "encadrer-cubique-neg"]), old("racprop", 3, ["produit-radicaux", "quotient-radicaux"]), old("racprop", 3, ["somme"])]);
-  add("racprop", 3, [old("racprop", 3, ["somme-coef"]), old("racprop", 3, ["produit-radicaux", "produit-cubique"]), rationaliser, prodQuot, old("racprop", 3, ["hauteur", "diag-carre"])]);
+  add("racprop", 3, [old("racprop", 3, ["somme-coef"]), old("racprop", 3, ["produit-radicaux"]), rationaliser, prodQuot, old("racprop", 3, ["hauteur", "diag-carre"])]);
   const T11 = {
     rel: [["Additionner et soustraire des relatifs", ["addition", "moins-negatif", "moyenne", "dec-somme"]], ["Multiplier et diviser des relatifs (règle des signes)", ["produit", "division", "gauche-droite", "dec-division", "dec-division2", "dec-produit"]], ["Enchaîner les opérations (priorités, crochets, valeur d'une expression)", ["puiss-prio", "fraction-rel", "crochets", "valeur-x"]]],
     fracadd: [["Additionner et soustraire (plus petit dénominateur commun)", ["meme", "multiple", "entier", "ppcm", "negatif", "trois", "grand-ppcm", "grand-ppcm3"]], ["Trouver et corriger une erreur", ["erreur"]], ["Résoudre un problème (le reste, la fraction manquante)", ["jardin", "budget", "pied", "manquant", "manquant-neg"]], ["Parenthèses et fractions négatives", ["parmoins", "rel3"]]],

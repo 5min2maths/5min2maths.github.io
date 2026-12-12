@@ -804,9 +804,9 @@
         2: SYS2[2].concat([pick(SYS2[1], ["subst"]), pick(SYS2[1], ["cinema", "piscine"]), coupleComplet, verifFrac]),
         3: [pick(SYS2[3], ["droite"]), pick(SYS2[3], ["fracsys"]), pick(SYS2[3], ["abonnement"]), pick(SYS2[3], ["verif-param"]), verifParam2, verifContexte] }, /* 11.12 soir : formes « vérifier un couple » (11FA4.01) */
       sysprob: { 1: [guide(pick(SPROB[1], ["ages"])), guide(pick(SPROB[1], ["somme-diff"])), guide(pick(SPROB[1], ["rectangle"])), guide(pick(SPROB[1], ["tirelire"]))], /* 11.12 (grille) : système donné au N1 ; à poser soi-même au N2 */
-        2: [...byCtx(SPROB[2], "echange"), ...byCtx(SPROB[2], "melange"), isoPerim, agesFutur, pick(SPROB[1], ["billets"]), pick(SPROB[1], ["ages"]), pick(SPROB[1], ["somme-diff"]), pick(SPROB[1], ["rectangle"]), pick(SPROB[1], ["tirelire"])], 3: SPROB[3].concat(byCtx(SPROB[2], "courant"), byCtx(SPROB[2], "chiffres")) },
+        2: [...byCtx(SPROB[2], "echange"), ...byCtx(SPROB[2], "melange"), isoPerim, agesFutur, pick(SPROB[1], ["billets"]), pick(SPROB[1], ["ages"]), pick(SPROB[1], ["somme-diff"]), pick(SPROB[1], ["rectangle"]), pick(SPROB[1], ["tirelire"]), ...byCtx(SPROB[3], "fete") /* 12.12 (attributs 11e) : même problème que billets, au N2 */], 3: SPROB[3].filter((f) => !byCtx([f], "fete").length).concat(byCtx(SPROB[2], "courant"), byCtx(SPROB[2], "chiffres")) },
     };
-    if (S11.sysprob[3].length < SPROB[3].length + 2 || S11.sysprob[2].length !== 9) throw new Error("ch1c_sys 30.11 soir : formes de 11e introuvables (" + S11.sysprob[2].length + ", " + S11.sysprob[3].length + ")");
+    if (S11.sysprob[3].length < SPROB[3].length + 1 || S11.sysprob[2].length !== 10) throw new Error("ch1c_sys 30.11 soir : formes de 11e introuvables (" + S11.sysprob[2].length + ", " + S11.sysprob[3].length + ")");
     if (typeof VARX !== "undefined") for (const id in S11) for (const lv in S11[id]) {
       const L = S11[id][lv], f = () => { let q = null; for (let t = 0; t < 30 && !q; t++) q = L[Math.floor(R.rand() * L.length)](); if (q) q.co = [11]; return q; };
       f.co = [11]; f.only = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]);
