@@ -738,7 +738,7 @@ Lot.section("nickel10_ch9", { html: `<main id="app" style="width:360px"></main><
    sans la correction. Recalcul indépendant : équations relues dans l'énoncé et évaluées par Expr. */
 const out = [], fail = [], ok = (c, m) => (c ? out : fail).push((c ? "ok " : "ÉCHEC ") + m);
 const st = (g) => { const x = Engine.newState({ system: "CH", grade: g, track: "co", minutes: 5 }); Engine.autoInit(x); return x; };
-const txt = (q) => String(q.q || "").replace(/<[^>]+>/g, " ").replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ",").replace(/\\cdot/g, "*");
+const txt = (q) => String(q.q || "").replace(/&nbsp;/g, " ").replace(/<[^>]+>/g, " ").replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ",").replace(/\\cdot/g, "*"); /* 12.12 : « Combien de ces équations » une par ligne */
 const cnt = (S, id, d, n = 120) => { const c = {}; for (let k = 0; k < n; k++) { const q = Engine.make(S, id, d); c[q.ctx || "-"] = (c[q.ctx || "-"] || 0) + 1; } return c; };
 const keep = typeof state !== "undefined" ? state : null;
 const P = (s) => { try { return Expr.parse(s.replace(/,/g, ".").replace(/'/g, "")); } catch (er) { throw new Error(er.message + " « " + s + " »"); } }, E = (t, x) => Expr.evaluate(t, { x }), near = (a, b) => Math.abs(a - b) < 1e-6;
