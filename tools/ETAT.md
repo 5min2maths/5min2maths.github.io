@@ -47,10 +47,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 **AVANT LA PUBLICATION DU 13.12** : (1) planche app_12-12 vue par l'enseignant (format Visualisation, bilan, partage, fusionnés le
 12.12 dans master) ; écran Visualisation à 360 × 640 : curseur et « À moi » sous le pli (à resserrer) ; comptage des arrivées par partage :
-PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomaniak (collecte.php déjà prêt), décision du 12.12. (2) (session principale) : tests/plusdefi.html ROUGE sur master depuis la fusion agent/contenu du
-12.12 (2e +37 < +40 ; 11e fort +6 < +10, graines fixes). Sur 15 graines, master faisait déjà +6,3 en moyenne (passait grâce aux
-graines 7–9) : sonde fragile ET effet réel faible de « Plus de défi » chez un élève fort de 11e. Ne pas baisser le seuil : mesurer
-sur plus de graines, comprendre pourquoi l'option rapporte si peu (plafond de difficulté ?), corriger l'effet ou en parler à l'enseignant.
+PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomaniak (collecte.php déjà prêt), décision du 12.12. (2) plusdefi : RÉGLÉ le 12.12 (problème de niveau 4 en application avec Plus de défi au plafond, +6 → +16 sur 20 graines).
 
 0. /contenu **17 commentaires non traités du 10–11.12** (erreurs visibles d'abord : vol-1 et disque-2 au-dessus du niveau 10e,
    hist-142 réponse dans l'énoncé, eqverif-3 1re réponse souvent juste, volcone-3 rappel hors sujet, racprop-3 essai sur figure, réponses
