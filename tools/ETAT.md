@@ -151,8 +151,8 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
 - **12.12 (/contenu, AUDIT 11e, agent/contenu, non fusionnée)** : 30 notions lues forme par forme ; cas nets N3 → N2
-  (eq2disc, eq2fact, parenth, litinterp QCM, pythrec racines, volcone k², gquot, angles, ucomp) et 5 N3 neufs (fuite, pompes,
-  baignoire, lingot, cote-inverse). Sonde 9/30 → 10/30, MUST 2 66/66 (volumes.json de master périmé : relancer volumes.py).
+  (eq2disc, eq2fact, parenth, litinterp QCM, pythrec racines, volcone k², gquot, angles, ucomp) et 7 N3 neufs (fuite, pompes,
+  baignoire, lingot, cote-inverse, angles para-deux et iso-exterieur). Sonde 9/30 → 10/30, MUST 2 66/66 (volumes.json de master périmé : relancer volumes.py).
   Plus de « co-intérieurs », séries statistiques sans pastilles, défis 10e sans « Niveau ++ ». Attributs : tools/diff_attr.json
   + règle exécutable (grille). À décider : planche controle/audit_11e_12-12 (6 cas douteux). Rapport contenu_audit11_12-12.md.
 - **12.12 soir (/contenu, agent/contenu, non fusionnée)** : lecteur critique 11e ch. 7 traité (O intérieur angles-3-1, Retiens

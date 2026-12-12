@@ -456,7 +456,18 @@
     if (id === "angles" && typeof VARX !== "undefined") {
       const byC = (l, cs) => lv[l].filter((f) => { for (let t = 0; t < 40; t++) { try { const q = f(); if (q && cs.includes(q.ctx)) return true; } catch (e) { /* tirage */ } } return false; });
       const NF = (f) => () => { const q = f(); if (q) delete q.fig; return q; };
-      const L = { 1: lv[1].concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non", "equation", "plat"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "para-iso"]).map(NF) }; /* 12.12 (audit de difficulté 11e) : equation (alternes-internes) et plat = une propriété puis une équation, comme chaine-proprietes : N2 */
+      /* 12.12 (audit 11e) : deux N3 neufs sans figure (≥ 6 formes au niveau 3 ; 3 propriétés enchaînées, dont un problème inverse) */
+      const paraDeux = () => { let b, c; do { b = R.int(38, 75); c = R.int(38, 75); } while (b === c || b + c > 140 || b + c < 90);
+        return Qv("Dans le triangle " + M("ABC") + ", la droite " + M("d") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + ". Du côté de " + M("B") + ", " + M("d") + " fait un angle de " + deg(b) + " avec " + M("[AB]") + " ; du côté de " + M("C") + ", elle fait un angle de " + deg(c) + " avec " + M("[AC]") + ". Combien mesure " + M("\\widehat{BAC}") + " ?", 180 - b - c,
+          M("\\widehat{ABC} = " + b + "°") + " et " + M("\\widehat{ACB} = " + c + "°") + " (alternes-internes, " + M("d \\parallel (BC)") + ") ; " + M("\\widehat{BAC} = 180° - " + b + "° - " + c + "° = " + (180 - b - c) + "°") + " (somme des angles du triangle ; ou angle plat en " + M("A") + ").",
+          { ctx: "para-deux", guide: [GS(M("\\widehat{ABC}") + " (alternes-internes avec l'angle de " + deg(b) + ") = ?", b, deg(b) + "."), GS(M("\\widehat{ACB}") + " = ?", c, deg(c) + "."), GS("Somme des angles du triangle : " + M("\\widehat{BAC}") + " = ?", 180 - b - c, deg(180 - b - c) + ".")],
+            traps: [TR(b + c, "C'est la somme des deux angles à la base ; il reste 180° moins cette somme."), TR(180 - b, "Il faut retirer les DEUX angles reportés en B et en C.")] }); };
+      const isoExt = () => { let e; do e = R.int(96, 132); while (e === 120 || e === 135);
+        return Qv("Le triangle " + M("ABC") + " est isocèle en " + M("A") + ". On prolonge le côté " + M("[BC]") + " au-delà de " + M("C") + " jusqu'à un point " + M("D") + ". L'angle " + M("\\widehat{ACD}") + " mesure " + deg(e) + ". Combien mesure " + M("\\widehat{BAC}") + " ?", 2 * e - 180,
+          M("\\widehat{ACB} = 180° - " + e + "° = " + (180 - e) + "°") + " (angle plat en " + M("C") + ") ; " + M("\\widehat{ABC} = " + (180 - e) + "°") + " (triangle isocèle en " + M("A") + ") ; " + M("\\widehat{BAC} = 180° - 2 \\cdot " + (180 - e) + "° = " + (2 * e - 180) + "°") + " (somme des angles).",
+          { ctx: "iso-exterieur", guide: [GS(M("B") + ", " + M("C") + " et " + M("D") + " sont alignés : " + M("\\widehat{ACB}") + " = ?", 180 - e, deg(180 - e) + "."), GS("Triangle isocèle en " + M("A") + " : " + M("\\widehat{ABC}") + " = ?", 180 - e, deg(180 - e) + "."), GS(M("\\widehat{BAC}") + " = ?", 2 * e - 180, deg(2 * e - 180) + ".")],
+            traps: [TR(180 - e, "C'est l'angle ACB ; l'angle demandé est au sommet A."), TR(360 - 2 * e, "C'est la somme des deux angles à la base : il reste 180° moins cette somme.")] }); };
+      const L = { 1: lv[1].concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non", "equation", "plat"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "para-iso"]).map(NF).concat([paraDeux, isoExt]) }; /* 12.12 (audit de difficulté 11e) : equation (alternes-internes) et plat = une propriété puis une équation, comme chaine-proprietes : N2 */
       for (const l of [1, 2, 3]) { if (!L[l].length) continue; const f = () => { for (let t = 0; t < 14; t++) { const q = pk(L[l])(); if (q && (l < 3 || !/marqu/.test(q.q))) { q.co = [11]; return q; } } return null; };
         f.co = [11]; f.only = true; f.lv11 = true; VARX.angles = VARX.angles || {}; VARX.angles[l] = (VARX.angles[l] || []).filter((g) => !(g.only && g.co && g.co.includes(11))).concat([f]); }
     }
@@ -477,8 +488,8 @@
      lignes sont les compétences du référentiel, formes choisies par tools/ref_co.py FORMES). Chaque niveau en mélange au moins 3. */
   if (typeof TECH !== "undefined") Object.assign(TECH, {
     angles: [
-      ["Angles opposés par le sommet, adjacents, supplémentaires ; somme des angles d'un triangle", ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur"]],
-      ["Angles correspondants et alternes-internes (droites parallèles)", ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso"]],
+      ["Angles opposés par le sommet, adjacents, supplémentaires ; somme des angles d'un triangle", ["oppose", "adjacent", "plat-trois", "plat", "tri-exterieur", "iso-exterieur"]],
+      ["Angles correspondants et alternes-internes (droites parallèles)", ["correspondants", "alternes", "co-internes", "alternes-externes", "deux-etapes", "equation", "chaine-proprietes", "para-triangle", "para-iso", "para-deux"]],
       ["Angle inscrit et angle au centre ; triangle isocèle formé par deux rayons", ["centre", "inscrit", "meme-arc", "iso-rayons", "isocele", "inscrit-base", "inscrit-obtus", "meme-arc-tri", "quadri-inscrit", "chaine-cercle", "chaine-diametre", "equation-cercle"]],
       ["Citer la propriété utilisée, justifier (parallèles ou non ?)", ["propriete", "paralleles-ou-non", "justif-vf", "justif-relation"]],
     ],

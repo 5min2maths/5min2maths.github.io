@@ -33,7 +33,8 @@ l'année), verdict RESTE / MONTE / DESCEND. Seuls les cas nets ont été appliqu
 ## Formes neuves (N3, 11e)
 ucomp **fuite** (gouttes → litres par semaine), ucomp **pompes** (m³/h contre L/min, écart en minutes), gquot
 **baignoire** (débit net), gquot **lingot** (cm × cm × mm, masse en kg → métal), repere3d **cote-inverse** (OA donné,
-trouver z). Tous les niveaux gardent ≥ 3 formes (parenth N3 et litinterp N3 : 3 exactement).
+trouver z), angles **para-deux** (deux alternes-internes + somme) et angles **iso-exterieur** (angle extérieur → angle au
+sommet, inverse), sans figure : le N3 d'angles garde 6 formes (tests/ref_co.js). Tous les niveaux gardent ≥ 3 formes (parenth N3 et litinterp N3 : 3 exactement).
 
 ## Décisions de l'enseignant du 12.12 (commits dédiés)
 - Plus de « co-intérieurs / co-internes » dans le texte affiché (CH et FR) : la situation est décrite (« entre les
@@ -44,12 +45,17 @@ trouver z). Tous les niveaux gardent ≥ 3 formes (parenth N3 et litinterp N3 : 
 
 ## Attributs et règle exécutable
 `tools/diff_attr.json` (687 formes de 11e) + `tools/diff_attr.py` (`--maj`, `--verif`, `--strict`) ; règle dans
-`tools/grille_difficulte.md` § « Règle exécutable ». 30 formes jugées (« lu ») ; les autres sont pré-remplies par la
+`tools/grille_difficulte.md` § « Règle exécutable ». 32 formes jugées (« lu ») ; les autres sont pré-remplies par la
 sonde (« auto », grossier : 300 divergences, surtout des N1 mâchés vus N2). Divergence règle / jugement restante sur les
 formes lues : **pythrec|racines** (N2 déclaré, règle N1) — décision de l'enseignant, non forcée. Contrôle non bloquant
 (pas encore dans run_tests) ; `--strict` échoue seulement s'il manque des attributs à une forme de 11e.
 
 ## Tests et références
+Suite complète du 12.12 (2 passages) : pages en échec puis corrigées — ref_co (angles N3 à 4 formes → 2 N3 neufs ; cote-inverse sans
+technique → ajoutée ; gquot plomb-bijou jamais tiré → groupe des bijoux séparé) et enonces (contrôle des séries trop strict :
+le « 5 » de « 5 jours » est en gras, seule la série doit ne pas l'être).
+Second passage : vert sauf explo histoires_reponse (hist-339, instable, vert au repassage) ; suisse et poids repassés verts
+après régénération de suisse_ref (texte iso-exterieur corrigé : « D. L'angle… »).
 tests/difficulte_exp.js (CH11 : angles, ucomp, litinterp, pythrec, eq2disc, eq2fact, repere3d, eq2, parenth, gquot,
 volcone), tests/enonces.html (séries), tests/suisse_ref.js et tests/france_ref.js régénérés (changements voulus ;
 France : textes « co-intérieurs » seulement).

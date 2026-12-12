@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 647618108, "11college": 1147669702, "12college": 1255405012, "13college": -719530453, "14college": 1148198665, "15college": -840435637, "12mp": 141328408, "13mp": -2124633993, "14mp": 1521643477, "15mp": 1681971782}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 647618108, "11college": -722812426, "12college": 1255405012, "13college": -719530453, "14college": 1148198665, "15college": -840435637, "12mp": 141328408, "13mp": -2124633993, "14mp": 1521643477, "15mp": 1681971782}, per: {
   "10college|affine": -712277669,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -92,7 +92,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|aire3": 502569463,
   "11college|airelat": -1892078994,
   "11college|airepyr": 457292497,
-  "11college|angles": 39873991,
+  "11college|angles": 673696100,
   "11college|angtri": 621062860,
   "11college|angtype": -715191753,
   "11college|arith": 1024806370,
@@ -132,7 +132,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|fracrep": -701899059,
   "11college|fracsimp": -670145588,
   "11college|fractout": -88885324,
-  "11college|gquot": 193427106,
+  "11college|gquot": 1008518413,
   "11college|grandmanq": 1335663086,
   "11college|idrem": -1914517456,
   "11college|isom": -938198656,

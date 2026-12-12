@@ -506,7 +506,7 @@ try {
     for (let s = 1; s <= 400 && ser < 5; s++) { let a; try { a = Engine.finalize({ profile: P }, "rel", Engine.build("rel", 2, s, P)); } catch (e) { continue; }
       if (!a || a.ctx !== "moyenne") continue; ser++;
       ok(!/class="vals"/.test(a.q) && /class="serie"/.test(a.q), a.code + " : série statistique en pastilles");
-      ok(typeof boldData !== "function" || !/\\mathbf/.test(boldData(a.q)), a.code + " : série statistique en gras"); }
+      if (typeof boldData === "function") { const b = boldData(a.q), sp = (b.match(/<span class="serie">.*?<\/span>/) || [""])[0]; ok(sp && !/\\mathbf/.test(sp), a.code + " : série statistique en gras (" + sp.slice(0, 80) + ")"); } }
     ok(ser > 0, "série de températures (rel-2 moyenne) introuvable"); info.push("séries statistiques contrôlées : " + ser); }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
