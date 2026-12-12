@@ -45,7 +45,10 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (un à la fois, dans cet ordre)
 
-0. /contenu **grandmanq (10e) N3** : vrais problèmes (la sonde le juge encore trop léger après les remarques de l'enseignant du 11.12).
+0. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
+   droite / segment (9ES1.01), lecture au rapporteur (9ES1.06), rayon et diamètre (9ES2.01), hauteurs, médianes, cercles (9ES3.03–05),
+   patron du cube (9ES4.02), graduation d'un diagramme (9DO1.02) ; 11e priorités de la calculatrice (prédire l'affichage).
+   Restent en classe : constructions, perspective, tangente (11ES2.04, décision du 30.11). Système résolu graphiquement : reste @?.
 1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
 2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
 3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit sur toutes les classes,
@@ -91,6 +94,9 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 matin (session principale)** : agent/couverture FUSIONNÉE (correctif app.js « pas d'échange d'automatisme juste après la
+  leçon » validé). Enseignant « tout ok » : litconv N3 garde interp-groupe / erreur / compare ; proba capture et roue-angle en
+  « Combien… » validés ; liens de formes volcomp / 11GM1 validés ; lignes « en classe » exerçables → file des agents n° 0.
 - **11.12 nuit (/contenu couverture, branche agent/couverture, non fusionnée)** : MUST 2 lignes ≥ 9 formes 11e 50 → 66/66,
   10e 78 → 82/82, 9e 57 → 59/59 ; grandmanq N3 : 3 vrais problèmes (accord 0 → 20 %). Planche controle/couverture_11-12.
   À décider : litconv N3 estimé N2, lignes 9e « en classe » exerçables. Rapport tools/archive/contenu_couverture_11-12.md.
