@@ -501,6 +501,13 @@ try {
     for (const [k, a] of Object.entries(pos)) { const n = +k.split("/")[1]; if (a.length < 150) continue; for (let p = 1; p <= n; p++) { const f = a.filter((x) => x === p).length / a.length; ok(Math.abs(f - 1 / n) < 0.07, g + "e niveau " + k + " : solution en position " + p + " dans " + Math.round(100 * f) + " % des tirages (" + a.length + ")"); } info.push(g + "e " + k + " : " + [1, 2, 3, 4].slice(0, n).map((p) => Math.round(100 * a.filter((x) => x === p).length / a.length) + " %").join(" / ")); }
     for (const [k, c] of Object.entries(cnt)) { const tot = Object.values(c).reduce((a, b) => a + b, 0); if (tot < 80) continue; const mx = Math.max(...Object.values(c)); ok(mx / tot < 0.7, g + "e " + k + " : la même réponse dans " + Math.round(100 * mx / tot) + " % des tirages " + JSON.stringify(c)); info.push(g + "e " + k + " " + JSON.stringify(c)); }
   }
+  /* 12.12 soir (enseignant) : pastilles pour les nombres proposés (eqverif ci-dessus), jamais pour une série de données statistiques (liste « ; » en maths, sans gras) */
+  { const P = { system: "CH", grade: 10, track: "CO" }; let ser = 0;
+    for (let s = 1; s <= 400 && ser < 5; s++) { let a; try { a = Engine.finalize({ profile: P }, "rel", Engine.build("rel", 2, s, P)); } catch (e) { continue; }
+      if (!a || a.ctx !== "moyenne") continue; ser++;
+      ok(!/class="vals"/.test(a.q) && /class="serie"/.test(a.q), a.code + " : série statistique en pastilles");
+      ok(typeof boldData !== "function" || !/\\mathbf/.test(boldData(a.q)), a.code + " : série statistique en gras"); }
+    ok(ser > 0, "série de températures (rel-2 moyenne) introuvable"); info.push("séries statistiques contrôlées : " + ser); }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });

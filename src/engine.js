@@ -1421,7 +1421,10 @@ const Engine = {
        Le texte reste lisible tel quel (séparateur « ; » gardé, discret). Énoncé seulement ; réponses jamais touchées. */
     if (typeof q.q === "string" && /\\\)\s*;\s*\\\(/.test(q.q)) { const NUMF = "\\\\\\(\\s*-?\\s*(?:\\d[\\d{},.'’]*|\\\\[dt]?frac\\{-?\\d+\\}\\{\\d+\\}|-?\\\\sqrt\\{\\d+\\})(?:\\s*(?:\\\\,)?\\\\%)?\\s*\\\\\\)"; /* pourcentages compris (« \\(56\\,\\%\\) ») */
       const RL = new RegExp(NUMF + "(?:\\s*;\\s*" + NUMF + "){2,}", "g");
-      const q2 = q.q.replace(RL, (m) => '<span class="vals">' + m.split(/\s*;\s*/).map((x) => '<span class="val">' + x + "</span>").join('<span class="vsep">;</span>') + "</span>");
+      /* 12.12 (enseignant) : pastilles pour les nombres PROPOSÉS seulement ; une série de données statistiques (notes, températures,
+         mesures…) reste une liste en maths séparée par « ; », sans pastilles ni gras (span.serie, que boldData saute aussi). */
+      const txt = q.q.replace(/\\\(.*?\\\)/g, " "), stat = !/[Ll]equel|[Ll]aquelle|[Ll]esquel|ces nombres|ces valeurs|[Pp]armi|[Cc]ombien de ces|solution/.test(txt) && /moyenne|médiane|étendue|\bmode\b|série|données|\bnotes?\b|températures?|mesures?|relevés?|effectifs?|fréquences?|sondage|statisti|résultats|tailles|âges|scores?|points obtenus|précipitations|ventes|temps (de|des|réalisés)/i.test(txt);
+      const q2 = q.q.replace(RL, (m) => stat ? '<span class="serie">' + m + "</span>" : '<span class="vals">' + m.split(/\s*;\s*/).map((x) => '<span class="val">' + x + "</span>").join('<span class="vsep">;</span>') + "</span>");
       if (q2 !== q.q) q = { ...q, q: q2 }; }
     if (p && p.system === "FR" && typeof frLocal === "function") {
       const SKIP = new Set(["spec", "canon", "code", "id", "ctx", "e", "expr", "values", "value"]);

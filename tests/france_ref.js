@@ -1,8 +1,8 @@
 /* Référence de tests/france.html (non-régression France ; régénérée par python3 tools/france_ref.py, changement français VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -786762063, "7college": -615059522, "8college": 2037912396, "9college": 256386751, "10lycee": 842455270, "11lycee": 398964392, "12lycee": 407974535}, per: {
-  "10lycee|absval": -1706458994,
+window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -786762063, "7college": -615059522, "8college": 2037912396, "9college": 256386751, "10lycee": -1201123201, "11lycee": -99125183, "12lycee": 1412500000}, per: {
+  "10lycee|absval": 1144161067,
   "10lycee|affine": 1070951526,
   "10lycee|affzero": -1519865395,
   "10lycee|agrand": -102972634,
@@ -120,7 +120,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -786762063, "7college": 
   "10lycee|volcomp": 310936840,
   "10lycee|volcone": -1747611788,
   "10lycee|volpave": 1321233651,
-  "11lycee|absval": 1142501452,
+  "11lycee|absval": -301845783,
   "11lycee|affine": -1005389379,
   "11lycee|affzero": -704144707,
   "11lycee|agrand": -102972634,
@@ -277,7 +277,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -786762063, "7college": 
   "11lycee|volcomp": 310936840,
   "11lycee|volcone": -1747611788,
   "11lycee|volpave": 1321233651,
-  "12lycee|absval": 1142501452,
+  "12lycee|absval": -301845783,
   "12lycee|affine": -1005389379,
   "12lycee|affzero": 422083330,
   "12lycee|agrand": -102972634,
