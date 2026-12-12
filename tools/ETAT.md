@@ -48,6 +48,12 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 0. /contenu **17 commentaires non traités du 10–11.12** (erreurs visibles d'abord : vol-1 et disque-2 au-dessus du niveau 10e,
    hist-142 réponse dans l'énoncé, eqverif-3 1re réponse souvent juste, volcone-3 rappel hors sujet, racprop-3 essai sur figure, réponses
    décimales cur-mere / motifs, derivref-3 calcul refusé, débordements) ; puis lignes `tools/commentaires_traites.txt` et suivi.py.
+0 (suite). /contenu **lecteur critique 12.12 (11e ch. 7 Angles, suivi/lectures/2026-12-12.md)** après les commentaires : graves n° 1
+   (q-angles-3-1 « O à l'intérieur du triangle ») et n° 2 (leçon cercthales : réciproque, titre sans « tangente ») ; RÉCURRENTS
+   (3e signalement) à corriger dans le MOTEUR : « : » de division dans les corrigés (→ ÷) et messages automatiques hors sujet
+   (« racine carrée de la bonne réponse », « règles des signes ») sur angles et longueurs ; puis n° 3–10.
+   2e Collège (enseignant 12.12) : v27-cart-inv, evidence-zeros, v27-hom-expr, robinet-vidange → N2 ; div-x2, bij-canonique,
+   troisieme-angle, parallelogramme gardés au N1 (+ figure parallelogramme) — transmis à l'agent en cours.
 0 ter. /app **visualisations au centre** (enseignant, 12.12 matin, complète la décision du 11.12 soir ; commentaire 11.12 20:21) :
    (a) **format « Leçon »** dans le 🔁 Changer des séances (à côté d'Automatismes, Défi…) : visualisations des notions en cours ou
    récentes ; (b) **écran plein écran** comme dans la vidéo de présentation : on ne voit QUE la visualisation (manipulable, phrase-titre),
@@ -95,8 +101,6 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 ## À décider par l'enseignant (ouvert au 11.12)
 
 - pythfig (10e) : anciens N3 sans étape « plan » (seules les formes neuves l'ont) ; figure N1 → file des agents.
-- 2e Collège : 8 formes remises au N1 pour atteindre 4 formes (liste dans `archive/contenu_difficulte_10e_2c_11-12.md`) ;
-  triaire N1 garde aire-isocele sans figure.
 - Domaine Infomaniak ; mentions légales (nom, adresse, contact) ; lettre à la direction.
 - Décisions plus anciennes encore ouvertes (poids, hors programme France, Tle) : voir le journal archivé,
   sections « À décider » ; /entretien les repasse et ne garde ici que celles qui tiennent encore.
