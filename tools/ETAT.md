@@ -98,7 +98,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
    ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
-0 sexies. /app (après l'agent /contenu en cours) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
+0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
+   juste après l'agent /contenu en cours, AVANT 0 sexies. Une classe par passage : 11e (week-end), 1re C, 2e C, 10e, 9e. Chaque forme
+   lue (3 tirages) contre la grille N1–N3 : reste / monte / descend. Cas nets appliqués, garde-fous : ≥ 3 formes par niveau (compléter
+   si besoin → MUST 2 : 11e 50/66 lignes ≥ 9 formes selon must.py, à recouper avec le 66/66 annoncé le 11.12), Jour J complet, verdicts
+   de l'enseignant intouchables (2e C 12.12, N1 mâché). Cas douteux → UNE planche par classe. Sonde avant / après (difficulte_nuit.py).
+0 sexies. /app (après l'AUDIT de la 11e) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
    (premier écran presque vide ou figure trop petite) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts,
    expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres ; premier écran rempli, figure
    lisible à 360 × 640 sans défilement, puis réactiver dans le format (tests/visu_plein.html) ; captures 360 / 1440 à montrer.
