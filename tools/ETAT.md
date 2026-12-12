@@ -98,6 +98,8 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
    ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
+0 ENTRETIEN (court, quand un créneau se libère) : graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
+   instable, 12.12) ; kp_stable instable la nuit (3,2 px, vert de jour) ; plusdefi 9e : 14/15 moyens simulés au plancher à 5 semaines.
 0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
    juste après l'agent /contenu en cours, AVANT 0 sexies. Une classe par passage : 11e (week-end), 1re C, 2e C, 10e, 9e. Chaque forme
    lue (3 tirages) contre la grille N1–N3 : reste / monte / descend. Cas nets appliqués, garde-fous : ≥ 3 formes par niveau (compléter
