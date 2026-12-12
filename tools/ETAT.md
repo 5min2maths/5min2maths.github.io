@@ -51,7 +51,8 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 0 ter. /app **visualisations au centre** (enseignant, 12.12 matin, complète la décision du 11.12 soir ; commentaire 11.12 20:21) :
    (a) **format « Leçon »** dans le 🔁 Changer des séances (à côté d'Automatismes, Défi…) : visualisations des notions en cours ou
    récentes ; (b) **écran plein écran** comme dans la vidéo de présentation : on ne voit QUE la visualisation (manipulable, phrase-titre),
-   jamais noyée dans une question, un Retiens ou un Manipule ; la question d'ancrage éventuelle vient sur l'écran SUIVANT ;
+   jamais noyée dans une question, un Retiens ou un Manipule ; puis ENTRAÎNEMENT tout de suite après, sur les écrans suivants (enseignant 12.12 : « un format du type fouille du jour à
+   part entière » : séance complète, filon, pépites, compte comme la fouille du jour) ;
    (c) le même écran plein écran s'ouvre depuis le Rappel de cours et depuis le 👁 des lignes « Je sais… » de « Ma progression » ;
    (d) la visualisation RESTE aussi dans le Retiens de la leçon. Pas de « Revoir en image » après 2 erreurs. Captures 360 px et
    1440 px à montrer avant fusion ; liste des notions sans visualisation pour le format Leçon (que faire si aucune : format masqué).
