@@ -1,7 +1,7 @@
 /* Référence de tests/france.html (non-régression France ; régénérée par python3 tools/france_ref.py, changement français VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -534225508, "7college": 486237487, "8college": 2074958887, "9college": -187982870, "10lycee": 312127777, "11lycee": -1884725166, "12lycee": 771812145}, per: {
+window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -534225508, "7college": 162941814, "8college": 2127788890, "9college": -1865390805, "10lycee": 312127777, "11lycee": -1884725166, "12lycee": 771812145}, per: {
   "10lycee|absval": 1496791813,
   "10lycee|affine": 1070951526,
   "10lycee|affzero": -1519865395,
@@ -532,7 +532,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -534225508, "7college": 
   "7college|diagr": 729384127,
   "7college|disque": 1834376545,
   "7college|distrib": -925294849,
-  "7college|divcrit": 518555012,
+  "7college|divcrit": 1548127031,
   "7college|echelle6": 870009795,
   "7college|empil": -712660918,
   "7college|eq1": 274179051,
@@ -603,7 +603,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -534225508, "7college": 
   "8college|diagr": 865466447,
   "8college|disque": 393382486,
   "8college|distrib": -1065974457,
-  "8college|divcrit": -1532394912,
+  "8college|divcrit": 1272755527,
   "8college|echelle": 1052914511,
   "8college|echelle6": -1060354014,
   "8college|empil": 1687705846,
@@ -696,7 +696,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -534225508, "7college": 
   "9college|diagr": -483971914,
   "9college|disque": 1322706138,
   "9college|distrib": 1400204011,
-  "9college|divcrit": -1468609573,
+  "9college|divcrit": -1687324784,
   "9college|echelle": 129747195,
   "9college|echelle6": -1060354014,
   "9college|empil": 2113980424,
