@@ -23,6 +23,12 @@ const plainTeX = (s) => typeof s !== "string" || !/\{,\}|\\text\{['’]\}/.test(
 // Deux-points lisibles (16.11, demande de l'utilisateur : « on ne comprend rien avec deux points ») : un « : » qui suit
 // une formule (« \(x = 3\) : \(9 = 9\) ») ou une égalité en texte simple (« x = 3 : 9 = 9 ») se lit comme une division.
 // Il devient un retour à la ligne. Les « : » après un mot (« Résous : », « Erreur : ») restent ; dans les formules, « : » est ÷.
+/* 12.12 (lecteur critique 11e ch. 7, n° 7) : division écrite avec « : » en texte simple (« 7 : 2 = 3,5 », « 1 : 3 = 0,333… ») →
+   « ÷ », seulement si le calcul est juste (a ÷ b = c à l'arrondi écrit près) : « reste de 75 : 2 = 1 », « 50 = 50,00 » ne
+   bougent pas. Dans les formules, c'est divSign (src/app.js) qui le fait au rendu. */
+const DIV_TXT = /(\d[\d']*(?:,\d+)?)(\s?°?)[ \u00a0]:[ \u00a0](\d[\d']*(?:,\d+)?)(\s?°?)(\s*(?:=|≈)\s*)(\d[\d']*(?:,\d+)?)(…|\.\.\.)?/g;
+const divTxt = (m, a, ua, b, ub, eq, c, dots) => { const n = (x) => +x.replace(/'/g, "").replace(",", "."), B = n(b), dec = (c.split(",")[1] || "").length;
+  return B && Math.abs(n(a) / B - n(c)) <= (dots || /≈/.test(eq) ? 10 ** -dec : 1e-9) ? a + ua + " ÷ " + b + ub + eq + c + (dots || "") : m; };
 const colonBreak = (s) => {
   s = plainTeX(s);
   if (typeof s !== "string" || !/[:;?!]/.test(s)) return s;
@@ -32,7 +38,7 @@ const colonBreak = (s) => {
   let depth = 0;
   const outQ = (t, f) => { let out = "", buf = "", q = depth > 0; for (const ch of t) { if (!q && ch === "«") { out += f(buf); buf = ch; q = true; } else if (q && ch === "»") { out += buf + ch; buf = ""; q = false; } else buf += ch; } out += q ? buf : f(buf); return out; };
   for (let i = 0; i < parts.length; i += 2) {
-    let t = parts[i];
+    let t = parts[i].replace(DIV_TXT, divTxt);
     /* 26.11 (revue élèves, B10 : « Les x² ⏎ 3x² ; les x ⏎ 3x ») : entre deux formules, on ne coupe après « : » que si une
        vraie phrase (3 mots au moins) précède la formule ; sinon le « : » reste sur la ligne. */
     const phrase = i > 0 && (String(parts[i - 2] || "").split(/[.;!?]|<br>/).pop().match(/\p{L}{2,}/gu) || []).length >= 3;

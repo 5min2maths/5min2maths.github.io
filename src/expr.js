@@ -392,6 +392,14 @@ const SolSet = (() => {
 
 // Diagnostic d'une réponse fausse (13.11, élèves en difficulté) : pièges propres à la question (q.traps), puis erreurs
 // typiques reconnues sur la valeur : signe, virgule ou unité, fraction inversée, racine ou carré oublié.
+/* 12.12 : textes de la question (énoncé, corrigé, pas à pas) sans balises ni délimiteurs, pour diagnose */
+const NEG_CTX = /(?:^|[(\[{=,;:<>×·÷^≤≥*/]|\\cdot|\\times|\\div|\\le|\\ge|\\left|\s(?:de|à|et|vaut|est|égale?|entre|par|pour|soit|ou|donne|devient|obtient|a|en|sur|on|reste))\s*[-−–]\s*(?:\d|\\d?frac|\(|[a-zπ](?![\p{L}]))|négati|relatif|\\mathbb\{Z\}/u;
+/* équation ou expression à inconnue (« 3x + 9 = 33 » : −8 vient d'un terme transposé sans changer son signe) ; grandeurs signées */
+const SIGNED_CTX = /coefficient directeur|ordonnée|abscisse|coordonn|repère|températur|altitude|variation|taux|évolution|baisse|diminu|gain|perte|solde|dette|déficit|bénéfice|sous le niveau/i;
+const eqCtx = (q) => ([q.q, q.sol, ...(q.guide || []).map((g) => (g && (g.ask || "") + " " + (g.sol || "")) || "")].join(" ").match(/\\\((.*?)\\\)/gs) || []).some((m) => { const t = m.replace(/\\(?:text|mathrm)\{[^{}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " "); return /=/.test(t) && /(?:^|[^a-zA-Z])[a-z](?![a-zA-Z])\s*[+\-−]|[+\-−]\s*[\d,.]*\s*[a-z](?![a-zA-Z])/.test(t); });
+const POW_CTX = /\^|[²³]|\\sqrt|√|racine|carré|cube|puissance|\baires?\b|\bvolume|exposant/i;
+const diagCtx = (q) => [q.q, q.sol, ...(q.guide || []).map((g) => (g && (g.ask || "") + " " + (g.sol || "")) || "")].map((s) => String(s || "")).join(" ")
+  .replace(/<[^>]*>/g, " ").replace(/\\[()]/g, " ").replace(/\{,\}/g, ",");
 function diagnose(q, input) {
   const spec = q.spec;
   // Réponse en expression (calcul littéral, 15.11) : pièges { e: "expression", m } reconnus par équivalence.
@@ -430,12 +438,19 @@ function diagnose(q, input) {
   /* 05.12 (lecteur critique ch. 2, n° 3 : « −3 » → « pas le signe » pour un numéro de choix) : réponse = numéro d'un choix (q.choix)
      ou comptage (q.compte) : seuls les pièges écrits pour la question ont un sens, pas les messages de calcul génériques. */
   if (q.choix || q.compte) return null;
-  if (w !== 0 && tol(v, -w)) return "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
+  /* 12.12 (lecteur critique 11e ch. 7, n° 5, 3e signalement après le 05.12 et le 11.12 : « racine carrée de la bonne réponse »
+     pour 7 quand la réponse est l'angle 49°, « règles des signes » pour −3 quand la réponse est la longueur 3) : les messages
+     génériques ne sont émis que si leur calcul a lieu dans la question. Signe : réponse négative, ou nombre négatif / relatifs
+     dans l'énoncé, le corrigé ou le pas à pas (un « − » binaire, « 180° − 48° », n'en est pas un). Carré, cube, racine :
+     puissance, racine, aire ou volume dans ces textes. Sinon : le retour habituel « pas encore ». */
+  const ctxT = diagCtx(q), negOk = w < 0 || NEG_CTX.test(ctxT) || SIGNED_CTX.test(ctxT) || eqCtx(q), powOk = POW_CTX.test(ctxT);
+  if (w !== 0 && negOk && tol(v, -w)) return "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
   const tolK = (x, y, f) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 * f : 0, 1e-6 * Math.max(Math.abs(y), 1e-300));
   for (const k of [1, 2, 3]) if (w !== 0 && (tolK(v, w * 10 ** k, 10 ** k) || tolK(v, w / 10 ** k, 10 ** -k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
   if (w !== 0 && Math.abs(w) !== 1 && tol(v, 1 / w)) return "Tu as inversé : c'est l'inverse de la bonne réponse (numérateur et dénominateur échangés ?).";
   /* 26.11 soir (revue d'un testeur : « n'oublie pas la racine carrée » pour une boule, où c'est la racine cubique) : messages
      génériques EXACTS dans tous les cas — ils décrivent la réponse, sans deviner l'opération oubliée. */
+  if (!powOk) return null;
   if (Math.abs(w) > 1 && tol(v, w * w * w)) return "Ta réponse est le cube de la bonne réponse : il manque une dernière étape (une racine cubique ?).";
   if (Math.abs(w) > 1 && tol(v, w * w)) return "Ta réponse est le carré de la bonne réponse : il manque une dernière étape.";
   if (w > 1 && tol(v, Math.sqrt(w))) return "Ta réponse est la racine carrée de la bonne réponse : il manque une dernière étape.";
