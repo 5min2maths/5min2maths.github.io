@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e (12.12).
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange (12.12).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -473,6 +473,31 @@ try {
   ok(rac > 0, "10e : valeur exacte √n de pythfig disparue (décision du 28.11)");
   info.push(n + " tirages 10e, " + red + " réécrits sans π, 11e exacts " + ex11 + ", pythfig √ " + rac);
   state = keep;
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== eqverif_melange (12.12, commentaires eqverif-1-2k6 « Séparer un peu plus 9 10 8 » et eqverif-3-uaz « Très souvent la
+   première réponse proposée… ou c'est un hasard ? ») ========
+   Mesure sur 600 tirages par niveau (11e et 10e) : position de la solution dans la liste de nombres (« Lequel… ? »), réponse des
+   « Combien de ces nombres… » (avant : 2 dans 95 % des tirages, le « 1 » était refait comme trivial), nombres séparés par « ; ». */
+Lot.section("eqverif_melange", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const num = (t) => { t = t.replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ".").trim(); return /^-?\d+(\.\d+)?$/.test(t) ? +t : NaN; };
+  for (const g of [11, 10]) {
+    const P = { system: "CH", grade: g, track: "college" }, pos = {}, cnt = {};
+    for (const lv of [1, 2, 3]) for (let s = 1; s <= 600; s++) {
+      let q; try { q = Engine.finalize({ profile: P }, "eqverif", Engine.build("eqverif", lv, s, P)); } catch (e) { fails.push("EXC " + e.message); continue; }
+      if (!q || !q.spec || q.spec.kind !== "value") continue;
+      const t = String(q.q).replace(/<[^>]+>/g, " ");
+      ok(!/\d\s{3}\S/.test(String(q.q)), q.code + " nombres séparés par des espaces seulement : " + t.slice(0, 90));
+      const m = /^Lequel de ces nombres est solution .*\?\s*(.+)$/.exec(t.trim());
+      if (m) { const L = m[1].split(/\s*;\s*/).map(num); const p = L.findIndex((v) => Math.abs(v - q.spec.value) < 1e-9) + 1; if (L.every(isFinite) && p) { const k = lv + "/" + L.length; (pos[k] = pos[k] || []).push(p); } }
+      if (/^Combien de ces nombres sont solutions/.test(t.trim())) { const k = "combien" + lv; (cnt[k] = cnt[k] || {}); cnt[k][q.spec.value] = (cnt[k][q.spec.value] || 0) + 1; }
+    }
+    for (const [k, a] of Object.entries(pos)) { const n = +k.split("/")[1]; if (a.length < 150) continue; for (let p = 1; p <= n; p++) { const f = a.filter((x) => x === p).length / a.length; ok(Math.abs(f - 1 / n) < 0.07, g + "e niveau " + k + " : solution en position " + p + " dans " + Math.round(100 * f) + " % des tirages (" + a.length + ")"); } info.push(g + "e " + k + " : " + [1, 2, 3, 4].slice(0, n).map((p) => Math.round(100 * a.filter((x) => x === p).length / a.length) + " %").join(" / ")); }
+    for (const [k, c] of Object.entries(cnt)) { const tot = Object.values(c).reduce((a, b) => a + b, 0); if (tot < 80) continue; const mx = Math.max(...Object.values(c)); ok(mx / tot < 0.7, g + "e " + k + " : la même réponse dans " + Math.round(100 * mx / tot) + " % des tirages " + JSON.stringify(c)); info.push(g + "e " + k + " " + JSON.stringify(c)); }
+  }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });

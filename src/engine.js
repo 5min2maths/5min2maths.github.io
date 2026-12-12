@@ -815,7 +815,9 @@ function trivialQ(q, k) {
   const nums = (raw.replace(/\{,\}/g, ".").replace(/[\^_]\s*(\{[^}]*\}|-?\d)/g, " ").replace(/\\[a-zA-Z]+/g, " ").match(/-?\d+(?:[.,]\d+)?/g) || []).map((t) => +t.replace(",", "."));
   if (!q.shownOk && nums.includes(sp.value) && new Set(nums).size < nums.length) return "réponse dans l'énoncé, données égales";
   /* 26.11 (agent perco) : question à choix numérotés (q.choix = nombre de propositions) : « 1 » est une réponse comme une autre. */
-  if (k < 2 && !q.choix && (sp.value === 0 || Math.abs(sp.value) === 1)) return "réponse 0 ou ±1";
+  /* 12.12 (commentaire eqverif-3-uaz) : q.compte = nombre d'éléments d'une liste qui conviennent : 0 et 1 sont des réponses comme les autres
+     (sinon le tirage refait les « 1 » et la réponse devient prévisible). */
+  if (k < 2 && !q.choix && !q.compte && (sp.value === 0 || Math.abs(sp.value) === 1)) return "réponse 0 ou ±1";
   return "";
 }
 
