@@ -2658,13 +2658,6 @@ function screenEvacomResult() {
   const old = (id, lv, ctxs) => () => { const fs = [() => GEN[id](lv)].concat(((typeof VAR !== "undefined" && VAR[id] && VAR[id][lv]) || []).filter((f) => !f.co), ((typeof VARX !== "undefined" && VARX[id] && VARX[id][lv]) || []).filter((f) => !f.co));
     for (let t = 0; t < 40; t++) { let q = null; try { q = pk(fs)(); } catch (e) { q = null; } if (q && ctxs.includes(q.ctx)) return Object.assign(q, { co: [11] }); } return null; };
   const NOMS = [["A", "B", "C"], ["D", "E", "F"], ["R", "S", "T"], ["K", "L", "M"]];
-  /* 12.12 (/contenu, pythrec N1 sans figure) : triangle « à main levée » (angles d'environ 60°, 54° et 66°, aucun proche de 90°) :
-     la réciproque ne se lit jamais sur un dessin, la figure ne doit donc rien trahir. [haut, gauche, droite] ; côtés : ab (haut–gauche,
-     le plus court), ac (haut–droite), bc (gauche–droite, le plus long). */
-  const triML = (nm, ab, ac, bc) => { const [A, B, C] = nm || ["A", "B", "C"], show = !!nm, g = GEO().pt(A, 2.7, 4.6, show).pt(B, 0, 0, show).pt(C, 6, 0, show).poly([A, B, C]);
-    g.side(B, A, ab || "").side(A, C, ac || "").side(B, C, bc || "");
-    g.raw((T) => '<text x="' + (T.X([6, 0]) + 4).toFixed(1) + '" y="' + (T.Y([6, 4.6]) + 4).toFixed(1) + '" class="f-txt" text-anchor="end" font-size="10">(à main levée)</text>');
-    return g.svg("triangle à main levée"); };
 
   // ---------- théorème, réciproque ou contraposée ? (évaluation 1.3, Q1) ----------
   const quelTheoreme = () => { const [A, B, C] = pk(NOMS), k = R.int(0, 2), t = pk([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), u = pk([[6, 8, 11], [5, 12, 14], [7, 9, 12], [8, 10, 13]]);
@@ -2674,7 +2667,7 @@ function screenEvacomResult() {
       "Dans le triangle " + M(A + B + C) + ", " + M(A + B + " = " + u[0]) + " cm, " + M(A + C + " = " + u[1]) + " cm et " + M(B + C + " = " + u[2]) + " cm. On a calculé " + M(A + B + "^2 + " + A + C + "^2 = " + (u[0] ** 2 + u[1] ** 2)) + " et " + M(B + C + "^2 = " + u[2] ** 2) + ". On veut montrer qu'il n'est pas rectangle."][k];
     const opts = [["le théorème de Pythagore", k === 0, "le théorème sert à CALCULER un côté d'un triangle qu'on SAIT rectangle."], ["la réciproque du théorème de Pythagore", k === 1, "la réciproque sert à MONTRER qu'un triangle EST rectangle (égalité vérifiée)."], ["la contraposée du théorème de Pythagore", k === 2, "la contraposée sert à montrer qu'un triangle N'EST PAS rectangle (égalité fausse)."]];
     return choose(sit + " Quel énoncé utilises-tu ?", opts, ["on sait que le triangle est rectangle et on calcule un côté : théorème de Pythagore.", "l'égalité est vérifiée, on conclut que le triangle est rectangle : réciproque.", "l'égalité est fausse (" + (u[0] ** 2 + u[1] ** 2) + " ≠ " + u[2] ** 2 + "), on conclut qu'il n'est pas rectangle : contraposée."][k],
-      { ctx: "quel-theoreme", fig: k === 0 ? GF.rightTri(t[0], t[1], { la: t[0] + " cm", lb: t[1] + " cm", lc: "?", names: [A, B, C] }) : triML([A, B, C], (k === 1 ? t : u)[0] + " cm", (k === 1 ? t : u)[1] + " cm", (k === 1 ? t : u)[2] + " cm"), guide: [GS("Sait-on déjà que le triangle est rectangle ? (1 = oui, 0 = non)", k === 0 ? 1 : 0, k === 0 ? "Oui : on peut CALCULER un côté avec le théorème." : "Non : c'est ce qu'on veut savoir.")] }); };
+      { ctx: "quel-theoreme", guide: [GS("Sait-on déjà que le triangle est rectangle ? (1 = oui, 0 = non)", k === 0 ? 1 : 0, k === 0 ? "Oui : on peut CALCULER un côté avec le théorème." : "Non : c'est ce qu'on veut savoir.")] }); };
 
   /* 05.12 (lecteur critique ch. 2, n° 1, grave : « (1) : le plus grand carré (26) est en face de l'angle droit : rectangle en F »,
      le même message pour chaque mauvais choix, qui DONNAIT la réponse) : un message par erreur, sans nommer le sommet ni le
@@ -2787,10 +2780,10 @@ function screenEvacomResult() {
   const recDirect = () => { const yes = R.rand() < 0.5, t = yes ? pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]]) : pk([[4, 5, 6], [5, 6, 8], [6, 7, 9], [4, 6, 7], [5, 7, 9]]), s = t[0] * t[0] + t[1] * t[1], c2 = t[2] * t[2];
     return choose("Un triangle a des côtés de " + t[0] + " cm, " + t[1] + " cm et " + t[2] + " cm. Est-il rectangle ?", [["oui", yes, "Compare " + M(t[0] + "^2 + " + t[1] + "^2 = " + s) + " et " + M(t[2] + "^2 = " + c2) + " : ils sont différents."], ["non", !yes, "Compare " + M(t[0] + "^2 + " + t[1] + "^2 = " + s) + " et " + M(t[2] + "^2 = " + c2) + " : ils sont égaux."], ["on ne peut pas le savoir sans mesurer les angles", false, "Les trois longueurs suffisent : on compare la somme des carrés des deux petits côtés au carré du plus grand (réciproque de Pythagore)."]],
       M(t[0] + "^2 + " + t[1] + "^2 = " + s + (yes ? " = " : " \\neq ") + t[2] + "^2 = " + c2) + (yes ? " : le triangle est rectangle (réciproque de Pythagore)." : " : le triangle n'est pas rectangle."),
-      { ctx: "direct", fig: triML(null, t[0] + " cm", t[1] + " cm", t[2] + " cm"), guide: [GS("Somme des carrés des deux petits côtés ?", s, M(t[0] * t[0] + " + " + t[1] * t[1] + " = " + s) + ".")] }); };
+      { ctx: "direct", guide: [GS("Somme des carrés des deux petits côtés ?", s, M(t[0] * t[0] + " + " + t[1] * t[1] + " = " + s) + ".")] }); };
   const angleDroit = () => { const [A, B, C] = pk(NOMS), k = R.int(0, 2), P = [[A, B, C], [B, C, A], [C, A, B]][k], [X, Y, Z] = P, opts = [A, B, C];
     return choose("Dans le triangle " + M(A + B + C) + ", on a " + M(X + Y + "^2 + " + Y + Z + "^2 = " + X + Z + "^2") + ". En quel sommet est l'angle droit ?", opts.map((v) => [M(v), v === Y, "L'angle droit est opposé au plus grand côté " + M("[" + X + Z + "]") + "."]),
-      "Le côté " + M("[" + X + Z + "]") + " est l'hypoténuse : l'angle droit est en " + M(Y) + ", le sommet qui n'est pas sur ce côté.", { ctx: "angle-droit", fig: triML([A, B, C]) }); };
+      "Le côté " + M("[" + X + Z + "]") + " est l'hypoténuse : l'angle droit est en " + M(Y) + ", le sommet qui n'est pas sur ce côté.", { ctx: "angle-droit" }); };
   /* 11.12 (grille, décision 2 : au N3, réponse construite, pas de QCM) : réciproque à l'envers — quelle mesure rend le
      triangle rectangle, de combien un cadre s'écarte de l'équerre. Les QCM « rectangle ? en quel sommet ? » passent au N2. */
   const cadreEcart = () => { const [a, b, c] = pk([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]]), k = pk([2, 3, 4, 5, 6, 8, 10, 12]), L = a * k, W = b * k, d = c * k;
@@ -2807,10 +2800,7 @@ function screenEvacomResult() {
         { ctx: "rac-pour-que", radical: true, canon: m === 1 ? String(k) : (k === 1 ? "" : k) + "√" + m, guide: [GS("L'angle droit est en " + M(B) + " : l'hypoténuse est le côté en face. " + M(A + C + "^2") + " = ?", sH, M("(" + L(sH) + ")^2 = " + sH) + "."), GS(M(A + B + "^2") + " = ?", p, M("(" + L(p) + ")^2 = " + p) + "."), GS(M(B + C + "^2 = " + A + C + "^2 - " + A + B + "^2") + " = ?", r, M(sH + " - " + p + " = " + r) + "."), { ask: M(B + C) + " (valeur exacte) ?", spec: { kind: "value", value: k * Math.sqrt(m), radical: true }, sol: M(rT(k, m)) + " cm." }],
           traps: [TR(Math.sqrt(sH + p), M(A + C) + " est l'hypoténuse (en face de l'angle droit en " + M(B) + ") : on soustrait."), TR(r, "C'est " + M(B + C + "^2") + " : prends la racine.")] }); }
     return null; };
-  /* 12.12 : « somme » (ch11_gm, aussi servie ailleurs) reçoit sa figure ici, en 11e seulement : côtés relus dans l'énoncé, le plus long en bas. */
-  const sommeFig = () => { const q = old("pythrec", 1, ["somme"])(); if (!q) return null; const m = /pour côtés \\\((\d+)\\\) cm, \\\((\d+)\\\) cm et \\\((\d+)\\\) cm/.exec(q.q);
-    if (m && !q.fig) { const v = [+m[1], +m[2], +m[3]].sort((x, y) => x - y); q.fig = triML(null, v[0] + " cm", v[1] + " cm", v[2] + " cm"); } return q; };
-  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, sommeFig]); /* 11.12 (grille ; règle des techniques sur la notion entière) : somme des carrés (méthode dite) au N1, contraposée (écart) au N2 */
+  add("pythrec", 1, [quelTheoreme, recDirect, angleDroit, old("pythrec", 1, ["somme"])]); /* 12.12 : pas de figure en pythrec N1–N2 (décision du 30.11, tests/questions.html#figs_travail_eleve) ; 11.12 (grille ; règle des techniques sur la notion entière) : somme des carrés (méthode dite) au N1, contraposée (écart) au N2 */
   add("pythrec", 2, [old("pythrec", 3, ["cadre"]), racSommet, repereRect(true), old("pythrec", 1, ["ecart"]), old("pythrec", 2, ["decimaux"]), old("pythrec", 2, ["trouverx"]), old("pythrec", 2, ["repere"]), repereRect(false)]);
   add("pythrec", 3, [old("pythrec", 1, ["compter"]), old("pythrec", 3, ["racines"]), old("pythrec", 3, ["menuisier"]), cadreEcart, racPourQue]); /* 11.12 : QCM (cadre, racSommet, repère demi-entier) au niveau 2 */ /* 06.12 : repère à coordonnées demi-entières */ /* 05.12 (lecteur ch. 2, n° 8) : racSommet au lieu du repère du niveau 2 ; cadre = réciproque */
   const T11 = {
