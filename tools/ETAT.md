@@ -100,7 +100,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
 0 ENTRETIEN (court, quand un créneau se libère) : graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
    instable, 12.12) ; kp_stable instable la nuit (3,2 px, vert de jour) ; plusdefi 9e : 14/15 moyens simulés au plancher à 5 semaines.
-0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** — **11e FAITE 12.12** (agent/contenu, planche audit_11e_12-12 à juger ; reste 1re C, 2e C, 10e, 9e) — (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
+0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** — **11e FAITE 12.12, attributs 11e LUS 12.12** (691/691 formes « lu », contrôle branché dans la suite, planches audit_11e_12-12 et attributs_11e_12-12 à juger ; reste 1re C, 2e C, 10e, 9e : attributs à lire avant leur audit) — (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
    juste après l'agent /contenu en cours, AVANT 0 sexies. Une classe par passage : 11e (week-end), 1re C, 2e C, 10e, 9e. Chaque forme
    lue (3 tirages) contre la grille N1–N3 : reste / monte / descend. Cas nets appliqués, garde-fous : ≥ 3 formes par niveau (compléter
    si besoin → MUST 2 : 11e 50/66 lignes ≥ 9 formes selon must.py, à recouper avec le 66/66 annoncé le 11.12), Jour J complet, verdicts
@@ -150,6 +150,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **12.12 soir (/contenu, attributs 11e, agent/contenu, non fusionnée)** : 691/691 formes de 11e lues (tools/diff_attr.json,
+  2 tirages au moins) ; divergences avec la règle 301 → 124 (lecture) → 121 (4 déplacements nets : eq2disc parametre-b N3, racprop
+  produit-cubique N1, simil composee-plus N2, sysprob fete N2 ; suisse_ref et DIFF_EXP à jour). Contrôle branché (diff_attr.py --controle,
+  suite complète, bloquant pour une forme de 11e sans attributs ou nouvellement divergente). Retouches R1/R5/R6/R7/R8 proposées, non
+  appliquées. À décider : planche controle/attributs_11e_12-12 (62 cas douteux). Rapport archive/contenu_attributs11_12-12.md.
 - **12.12 (/contenu, AUDIT 11e, agent/contenu, non fusionnée)** : 30 notions lues forme par forme ; cas nets N3 → N2
   (eq2disc, eq2fact, parenth, litinterp QCM, pythrec racines, volcone k², gquot, angles, ucomp) et 7 N3 neufs (fuite, pompes,
   baignoire, lingot, cote-inverse, angles para-deux et iso-exterieur). Sonde 9/30 → 10/30, MUST 2 66/66 (volumes.json de master périmé : relancer volumes.py).
@@ -196,6 +201,3 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
 - **11.12 soir (session principale)** : fusion de la grille N1–N3 10e + 2e Collège (08a4f87) ; plusdefi : élève « sous le
   plafond » = niveau < 2,8 (2e à 2,97 sans marge), seuil +40 inchangé (d370e3d) ; ETAT réduit (journal archivé).
-- **11.12 après-midi (session principale)** : 6 commentaires auteur traités, Explorer au hasard tiré par rubrique (80/10/10),
-  « : » qui nomme une droite ou un plan n'est plus changé en ÷ (d2b31fd) ; figures 3e–4e annulées (4a7ff02) ;
-  file d'envoi hors ligne (MUST 7), codes figés France (MUST 20), correctif rapide (MUST 16).
