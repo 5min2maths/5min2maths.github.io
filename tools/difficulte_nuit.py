@@ -3,7 +3,7 @@
 résumé du matin, à côté du robot). Lance tools/difficulte.py pour les classes cibles, puis écrit
 suivi/difficulte/resume.txt : notions conformes à la grille N1–N3 par classe, et l'écart avec la nuit précédente.
 Heuristique : un « à revoir » se confirme en lisant les exemples (le juge reste l'enseignant).
-Usage : python3 tools/difficulte_nuit.py [CH11 CH12 …]   (défaut : 11e, 1re Collège, 10e, 9e)"""
+Usage : python3 tools/difficulte_nuit.py [CH11 CH12 …]   (défaut : 11e, 1re et 2e Collège, 10e, 9e ; 2e Collège ajoutée le 12.12)"""
 import datetime, json, re, subprocess, sys
 from pathlib import Path
 
@@ -13,7 +13,7 @@ NOMS = {"CH9": "9e", "CH10": "10e", "CH11": "11e", "CH12": "1re C", "CH13": "2e 
 
 
 def main():
-    classes = sys.argv[1:] or ["CH11", "CH12", "CH10", "CH9"]
+    classes = sys.argv[1:] or ["CH11", "CH12", "CH13", "CH10", "CH9"]
     prev = json.loads((D / "resume.json").read_text()) if (D / "resume.json").exists() else {}
     res, parts = {}, []
     for cl in classes:
