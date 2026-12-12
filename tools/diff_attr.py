@@ -11,8 +11,18 @@ Registre : tools/diff_attr.json (hors de l'app : rien dans le paquet, aucun poid
   calcul   : "tete" | "papier" ;
   qcm      : true si choix multiple ;
   inverse  : true si problème inverse (trouver la donnée de départ, la valeur qui…) ;
+  nombres  : "simples" | "moins_sympa" (fractions, décimaux, racines, coefficient sous une puissance… ; 12.12, renseigné
+             à la lecture, PAS encore utilisé par la règle : axe « nombres moins sympathiques » de la grille, proposé) ;
+  piege    : true si piège classique (signe, facteur qui ne s'annule pas…) ; indicateur, pas utilisé par la règle ;
+  par_niv  : {"1": {...}, "3": {...}} attributs propres à un niveau quand la même étiquette (ctx) sert à plusieurs niveaux
+             avec des énoncés différents (TECH partagé) ; ils remplacent les attributs de base pour ce niveau ;
   source   : "auto" (pré-rempli par ce script à partir des tirages) | "lu" (attributs corrigés à la lecture, à garder) ;
   note     : remarque libre (verdict de l'audit).
+Conventions de lecture (12.12, 691 formes de 11e lues) : « étapes » = règles ou techniques du chapitre enchaînées (la
+conclusion — produit nul, réduction finale, fraction — ne compte pas ; une même vérification répétée compte une fois) ;
+méthode « donnee » = dite par la consigne OU seule méthode du chapitre (formule du discriminant, favorables / possibles,
+principe multiplicatif) ; données « a_chercher » = quantité intermédiaire à construire, tableau à lire, ou géométrie SANS
+figure (croquis) ; une traduction mot à mot d'une phrase courte reste « texte ».
 Les entrées « lu » ne sont jamais écrasées par --maj.
 
 Règle (tools/grille_difficulte.md, section « Règle exécutable ») — niveau(attributs) :
@@ -105,6 +115,12 @@ def main():
     for k, o in D.items():
         x = reg.get(cl + "|" + k)
         if not x: continue
+        pn = x.get("par_niv")
+        if pn:  # attributs par niveau : chaque niveau servi est contrôlé avec les siens
+            for d in sorted(o["niv"]):
+                r = regle({**x, **pn.get(str(d), {})})
+                if r != d: div.append((f"{k} (N{d})", [d], r, x["source"]))
+            continue
         r = regle(x)
         if r not in o["niv"]: div.append((k, sorted(o["niv"]), r, x["source"]))
     print(f"{cl} : {len(D)} formes servies, {len(sans)} sans attributs, {len(div)} dont le niveau déclaré diffère de la règle"
