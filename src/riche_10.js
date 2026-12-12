@@ -2665,11 +2665,11 @@
      (l'élève fait son croquis). Formes reprises par leur ctx depuis les niveaux d'avant (« n:ctx1|ctx2 » = niveau d'origine
      et étiquettes), déplacées plutôt que réécrites ; formes neuves seulement là où un niveau n'avait pas de version conforme.
      Rapport : tools/archive/contenu_difficulte_10e_2c_11-12.md. */
-  const grille10 = (id, spec, geo) => { const S = { 1: A10[id][1].slice(), 2: A10[id][2].slice(), 3: A10[id][3].slice() };
+  const grille10 = (id, spec, geo, post3) => { const S = { 1: A10[id][1].slice(), 2: A10[id][2].slice(), 3: A10[id][3].slice() };
     const fx = (lv, cs) => () => { for (let t = 0; t < 80; t++) { let q = null; try { q = pk(S[lv])(); } catch (e) { q = null; } if (q && cs.includes(q.ctx)) return q; } return null; };
     const nf = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(voir la figure\)/g, "").replace(/\s*\(Schéma pas à l'échelle\.\)/g, ""); } return q; };
     const nq = (f) => () => { const q = f(); return q && q.choix ? null : q; };
-    for (const lv of [1, 2, 3]) { const fns = spec[lv].map((s) => { const f = typeof s === "string" ? fx(+s[0], s.slice(2).split("|")) : s; return lv === 3 ? (geo ? nf(nq(f)) : nq(f)) : f; });
+    for (const lv of [1, 2, 3]) { const fns = spec[lv].map((s) => { const f = typeof s === "string" ? fx(+s[0], s.slice(2).split("|")) : s; const g3 = lv === 3 ? (geo ? nf(nq(f)) : nq(f)) : f; return lv === 3 && post3 ? () => { const q = g3(); return q ? post3(q) : q; } : g3; });
       set(id, lv, fns); } };
   const sg10 = (c) => (c < 0 ? " - " + -c : " + " + c);
   // ---------- formes neuves (N1 mâchés, N3 à modéliser) ----------
@@ -2837,10 +2837,25 @@
         [TR(r6(lit / L), "Calcule d'abord la surface peinte (litres × m² par litre)."), TR(r6(L * h), "C'est la surface ; on demande la hauteur."), TR(r6((lit * cov) / (2 * L)), "Un rectangle : aire = longueur × hauteur (pas de division par 2).")], { unit: "m" }); }
     return null; };
   tech("grandmanq", 0, "dalles-dim", "mur-hauteur"); tech("grandmanq", 1, "cadre-perim");
+  const PLAN_PYTHFIG = {
+    "isocele-aire": "La hauteur coupe le triangle isocèle en deux triangles rectangles ; un côté égal en est l'hypoténuse.",
+    tige: "Deux triangles rectangles : d'abord celui du fond (sa diagonale), puis celui qui a la tige pour hypoténuse.",
+    "boite-diag": "Deux triangles rectangles : d'abord celui de la base (sa diagonale), puis celui qui a la grande diagonale pour hypoténuse.",
+    "pave-exact": "Deux triangles rectangles : d'abord celui de la base (sa diagonale), puis celui qui a [AG] pour hypoténuse.",
+    "trapeze-rect": "", /* l'étape dit déjà « Abaisse la hauteur… » */
+    chalet: "Le triangle rectangle formé par la demi-largeur, la hauteur du toit et un pan (hypoténuse).",
+    louvre: "", /* l'étape le dit déjà */
+    pyrhaut: "Deux triangles rectangles : d'abord celui de la base (sa diagonale), puis celui formé par la hauteur, la demi-diagonale et l'arête (hypoténuse).",
+    hexagone: "Un des six triangles équilatéraux, coupé par sa hauteur : un triangle rectangle dont le côté est l'hypoténuse.",
+    "cyl-baton": "Le triangle rectangle formé par le diamètre, la hauteur du tube et le bâton (hypoténuse).",
+  };
   // ---------- recomposition, notion par notion ----------
   grille10("pythfig", { 1: ["1:portail", "1:ecran", "1:rect", "1:diag-face"],
     2: ["1:losange-carreau|losange-vitrail|losange-panneau", "2:rect-exact", "2:carre", "2:isocele", "2:equi", "2:cyl-baton", "2:pave|cube", "2:trapeze-rect", "2:armoire", "2:poutre", "2:isocele-aire"],
-    3: ["3:isocele-aire", "3:tige", "3:trapeze-rect", "3:chalet", "3:louvre", "3:pyrhaut", "3:boite-diag", "3:pave-exact", "3:hexagone", "3:cyl-baton"] }, true);
+    3: ["3:isocele-aire", "3:tige", "3:trapeze-rect", "3:chalet", "3:louvre", "3:pyrhaut", "3:boite-diag", "3:pave-exact", "3:hexagone", "3:cyl-baton"] }, true,
+    /* 12.12 (décision de l'enseignant) : N3 = vrai problème, 1re étape = un PLAN (quel triangle rectangle d'abord ?), comme les formes neuves */
+    (q) => { const P = PLAN_PYTHFIG[q.ctx]; if (P == null || !(q.guide || []).length || /^Plan\b/.test(q.guide[0].ask)) return q;
+      return Object.assign(q, { guide: [Object.assign({}, q.guide[0], { ask: "Plan : quel triangle rectangle d'abord ? " + (P ? P + " " : "") + q.guide[0].ask })].concat(q.guide.slice(1)) }); });
   grille10("pyth", { 1: ["1:hyp", "1:cath", "1:hyp", "1:cath", "1:hyp-nom|egalite|angle-droit|hyp-propriete|quand|hyp-longueurs"],
     2: ["1:mat|cerfvolant|echelle", "2:echelle-fenetre|rando", "2:tyrolienne", "2:erreur", "2:hyp-exact", "2:cath-exact", "2:aires-carres|aires-cathete", "2:quelle-operation", "2:perimetre", "3:ecran-h", "3:toboggan|rampe", "2:rampe-sol", rt(hypUnites)],
     3: ["3:terrain", "3:echelle-glisse", "3:jogging", "3:hauteur-angle-droit", "2:tyrolienne", "2:parc", rt(hypAngles), rt(hypEgFausse)] }, true);
