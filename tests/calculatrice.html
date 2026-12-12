@@ -190,6 +190,13 @@ for (const n of NOTIONS) {
     }
   }
 }
+/* 12.12 (commentaire derivref-3-2a6q6, Tle FR : « pas de calcul accepté ici ») : dérivées, calcul tapé refusé (sans compter faux), résultat accepté */
+{ const FR12 = { system: "FR", grade: 12, track: "lycee" };
+  const q = Engine.finalize({ profile: FR12 }, "derivref", Engine.fromCode("derivref-3-2a6q6", FR12));
+  if (!q || q.spec.value !== -3) bad.push("ÉCHEC derivref-3-2a6q6 introuvable ou changé (" + (q && q.spec.value) + ")");
+  else { const r1 = checkAnswer(q.spec, "-12/4").status, r2 = checkAnswer(q.spec, "-3").status;
+    if (r1 === "correct") bad.push("ÉCHEC derivref-3-2a6q6 : « -12/4 » accepté (calcul)"); if (r2 !== "correct") bad.push("ÉCHEC derivref-3-2a6q6 : « -3 » refusé (" + r2 + ")"); }
+  for (const id of ["derivref", "derivregles", "derivprodquot", "derivcomp"]) if (calcNotion(id) !== false) bad.push("ÉCHEC " + id + " : calcul tapé encore permis"); }
 for (const id in stuck) bad.push("ÉCHEC bloqué " + id + " (" + stuck[id].length + ") : " + stuck[id].slice(0, 3).join(" | "));
 const nb = Object.keys(table).length;
 out.push(bad.length ? bad.join("\n") : "ok calculatrice : échantillon et " + nb + " notions (résultat exigé toujours écrivable) ; trigonométrie en degrés : " + window.__trigN + " réponses tirées avec les touches sin, cos, tan");

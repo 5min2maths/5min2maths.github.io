@@ -75,6 +75,14 @@ for (const id of ids) {
   }
   out.push(id + "\n" + line.join("\n"));
 }
+/* 12.12 (commentaire motifs-2-fnby0x, Tle FR : « mettre étape 100 pour éviter qu'un élève dessine ? ») : au niveau 2, l'étape
+   lointaine est au moins la 30e ; corrigé avec l'autre lecture (ce qui ne change pas + n ajouts) ; pas de « les 1 carreaux ». */
+for (const P of [{ system: "FR", grade: 12, track: "lycee" }, { system: "FR", grade: 7, track: "college" }]) for (let s = 1; s <= 200; s++) {
+  const q = Engine.build("motifs", 2, s, P); if (!q) continue; const m = /faut-il pour l'étape (\d+)/.exec(q.q);
+  if (m && +m[1] < 30) { bad++; out.push("ÉCHEC " + q.code + " étape " + m[1] + " (dessinable)"); }
+  if (m && !/Autre façon/.test(q.sol)) { bad++; out.push("ÉCHEC " + q.code + " corrigé sans l'autre lecture"); }
+  if ((q.traps || []).some((t) => /les 1 /.test(t.m))) { bad++; out.push("ÉCHEC " + q.code + " « les 1 … »"); }
+}
 out.unshift(bad ? bad + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
 </script>

@@ -682,6 +682,8 @@ const CALC_NON = [
   "trigcercle", "trigassoc", "trigrel",
   "valnum", "eq1", "eqfrac", "probeq", "eqverif", "eqspec", "structexpr", "fimg", "progcalc", "log", "logbase", "expo",
   "syslin", /* 03.12 (commentaire syslin-1-vy8 : « ne pas accepter de calcul ici ») : déterminant et solutions = la compétence */
+  "derivref", "derivregles", "derivprodquot", "derivcomp", /* 12.12 (commentaire derivref-3-2a6q6, Tle FR : « pas de calcul accepté ici ») :
+     dériver puis évaluer EST la compétence ; « -12/4 » ou « 3*2^2 » tapés ne valent pas le résultat */
 ];
 const CALC_OUI = [
   "diagr", "pct", "denombr", "stats", "statfreq", "quartiles", "statdesc", "combi", "probaxiomes", "probarbre", "condbayes",
