@@ -110,8 +110,8 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    Restent en classe : constructions, perspective, tangente (11ES2.04, décision du 30.11). Système résolu graphiquement : reste @?.
 1. /contenu **figures utiles 3e–4e Collège** + geoesp N1 remonté + sphère sans questions de plans (planche 360 px avant fusion).
 2. /contenu **11C05 complet** (MUST 9–13, 17 : leçons, pas à pas, vocabulaire de l'enseignant, Jour J couvrant tout le chapitre).
-3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit sur toutes les classes,
-   alerte si une notion recule (N2 ≥ N3, N1 non mâché) ; « Je sais… » chaque nuit : jesais.py --verif, aucune ligne qui perd ses
+3. /entretien (protocole de contrôle, enseignant 11.12 « ok pour tout ») : sonde de difficulté chaque nuit (FAIT 12.12 pour 11e, 1re C, 10e, 9e :
+   tools/difficulte_nuit.py, cron 4h15, ligne du point ; reste : alerte par notion qui recule, autres classes) ; « Je sais… » chaque nuit : jesais.py --verif, aucune ligne qui perd ses
    questions, aucune ligne sous son nombre de formes de la veille ; lecteur critique en rotation 11e → 10e → 9e → 2e Collège
    (G11 « grille de difficulté » ajoutée le 11.12) ; recalcul indépendant des réponses (MUST 4) ;
    **lenteur de « Je sais… »** (Mon butin, Jour J / Test complet — commentaire 2nde FR) : jsSpec → Referentiel.plan tire jusqu'à
