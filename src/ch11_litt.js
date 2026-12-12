@@ -984,8 +984,8 @@
     // ---------- factor N1 : la méthode est dite dans la consigne ; « trouve l'erreur » du trinôme au N2 ----------
     const dit = (f, txt) => () => { const q = f(); if (q && typeof q.q === "string") q.q = q.q.replace(/^Factorise[^:]*:\s*/, txt + " : "); return q; };
     add11("factor", 1, [dit(old("factor", 1, ["nombre"]), "Factorise en mettant le facteur commun en évidence"), dit(old("factor", 1, ["lettre"]), "Factorise en mettant le plus grand facteur commun en évidence"),
-      dit(old("factor", 1, ["diffcarres"]), "Factorise avec l'identité " + M("a^2 - b^2 = (a - b)(a + b)")), dit(old("factor", 1, ["carre"]), "Factorise ce carré parfait (de la forme " + M("(a + b)^2") + " ou " + M("(a - b)^2") + ")"), /* 12.12 (règle exécutable, tri des cas douteux) */ old("factor", 2, ["trinome-pos"]) /* forme (x + …)(x + …) donnée, nombres positifs */]);
-    add11("factor", 2, [old("factor", 2, ["parenthese"]), old("factor", 2, ["trinome"]), old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["erreur-mise"]), old("factor", 1, ["erreur-id"]),
+      dit(old("factor", 1, ["diffcarres"]), "Factorise avec l'identité " + M("a^2 - b^2 = (a - b)(a + b)")), dit(old("factor", 1, ["carre"]), "Factorise ce carré parfait (de la forme " + M("(a + b)^2") + " ou " + M("(a - b)^2") + ")")]);
+    add11("factor", 2, [old("factor", 2, ["parenthese"]), old("factor", 2, ["trinome-pos", "trinome"]) /* 12.12 (tri) : trinome-pos reste au N2 (tests/ref_co : trinôme à petits nombres positifs au N2, jamais au N1) */, old("factor", 2, ["diffcarres2", "diffcarres-inv"]), old("factor", 2, ["erreur-mise"]), old("factor", 1, ["erreur-id"]),
       old("factor", 1, ["maximal1"]), old("factor", 3, ["trinome-complete"]), old("factor", 2, ["methode"]), old("factor", 2, ["lettre2", "carre2"]), old("factor", 3, ["erreur"])]);
     add11("factor", 3, [old("factor", 3, ["trinome-max"]), old("factor", 3, ["maximal-carre"]), old("factor", 3, ["cube"]), old("factor", 3, ["binome-identite"]), facPar]);
     // ---------- demoalg N1 : compléter une preuve à un pas ; (n + 3)² − n² (identité puis mise en évidence) au N2 ----------

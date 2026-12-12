@@ -20,6 +20,7 @@ CH11|factor|cube
 CH11|factor|maximal-carre
 CH11|factor|trinome-complete
 CH11|factor|trinome-max
+CH11|factor|trinome-pos
 CH11|idrem|coef
 CH11|idrem|deuxlettres
 CH11|idrem|diff2
@@ -33,6 +34,8 @@ CH11|probeq2|bordure
 CH11|pythrec|compter
 CH11|pythrec|menuisier
 CH11|pythrec|racines
+CH11|racprop|extraire-cubique
+CH11|racprop|extraire-cubique-grand
 CH11|racprop|produit-radicaux (N3)
 CH11|racprop|simplifier (N2)
 CH11|simil|composee-plus

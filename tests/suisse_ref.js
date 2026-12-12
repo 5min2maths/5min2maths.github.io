@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 647618108, "11college": -606665667, "12college": 1255405012, "13college": -719530453, "14college": 1148198665, "15college": -840435637, "12mp": 141328408, "13mp": -2124633993, "14mp": 1521643477, "15mp": 1681971782}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 647618108, "11college": 1987714451, "12college": 1255405012, "13college": -719530453, "14college": 1148198665, "15college": -840435637, "12mp": 141328408, "13mp": -2124633993, "14mp": 1521643477, "15mp": 1681971782}, per: {
   "10college|affine": -712277669,
   "10college|agrand": -1385573142,
   "10college|aire1": 1297252902,
@@ -121,7 +121,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|eq2fact": -1702954122,
   "11college|eqfrac": 844308070,
   "11college|eqverif": 774662081,
-  "11college|factor": -362355722,
+  "11college|factor": -1417671125,
   "11college|fctlec": 1866188914,
   "11college|formule": 1702510277,
   "11college|fracadd": -430415169,
@@ -166,7 +166,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 890854338, "10college": 
   "11college|quadri": -1841111431,
   "11college|rac": 2053244958,
   "11college|racenc": 142834441,
-  "11college|racprop": -920233023,
+  "11college|racprop": -844971882,
   "11college|reduire": 248643625,
   "11college|rel": -1317752770,
   "11college|reladd": -8362078,
