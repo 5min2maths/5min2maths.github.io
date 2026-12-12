@@ -81,6 +81,11 @@ notion sphère : retirer les questions sur les plans (sans sphère).
    téléphone, lien + une phrase) aux moments de fierté (nouveau grade, géode, Jour J réussi), jamais dans une question ; lien marqué
    `?p=1` SANS identifiant pour compter les arrivées par partage (stats anonymes existantes ; mesure de la diffusion naturelle) ;
    aucun parrainage, aucun suivi. Libellés = propositions à montrer sur captures.
+   (m) PARCOURS 12.12 (élève faible 11e, trace) : le BILAN de séance empile déjà ~12 blocs à 360 px (filon, demain, objectif,
+   réussies, semaine, notes, score, pépites, À polir, installer, bonus, encore une séance) → avant d'y ajouter (j), (k), (l) :
+   UNE seule carte de proposition à la fois (priorité : installer > partage au moment de fierté > Plus de défi > Me tester >
+   bonus), le reste replié ; captures avant / après. (n) Rappel de cours : il contient tout le Manipule de la leçon (défi
+   interactif) → Rappel = Retiens + bouton 👁 vers la visualisation plein écran, sans le défi.
 0 bis. /contenu (avec les commentaires) **figures N1 manquantes** (enseignant 12.12 « ajouter figures ») : volcomp N1 (solide composé),
    pythrec N1, pythfig N1 forme diag-face ; captures 360 px.
 0 quater. /contenu **lignes « en classe » exerçables** (DÉCIDÉ 12.12, enseignant « tout ok ») : 9e calculatrice (9NO2.08), vocabulaire point /
