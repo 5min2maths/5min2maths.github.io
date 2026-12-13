@@ -1,14 +1,10 @@
 CH11|airepyr|patron-aire
 CH11|airepyr|patron-apo
 CH11|airepyr|patron-arete
-CH11|angles|iso-rayons
-CH11|cercthales|angle
-CH11|cercthales|cote
 CH11|eq2disc|delta-nul
 CH11|eq2disc|formule-entiers (N2)
 CH11|eq2disc|ramener1 (N1)
 CH11|eq2fact|carres-egaux
-CH11|eq2fact|evidence
 CH11|eq2fact|facteur-commun
 CH11|eq2fact|facteur-num
 CH11|eq2|simplifier-interdit
@@ -27,12 +23,8 @@ CH11|idrem|diff2
 CH11|idrem|racines
 CH11|litecr|ecrire-long
 CH11|litecr|lire-c3
-CH11|litinterp|programme-red
-CH11|proba|defauts
-CH11|proba|tableau-ou
 CH11|probeq2|bordure
 CH11|pythrec|compter
-CH11|pythrec|menuisier
 CH11|pythrec|racines
 CH11|racprop|extraire-cubique
 CH11|racprop|extraire-cubique-grand
@@ -44,8 +36,6 @@ CH11|simil|longueur-image
 CH11|simil|rapport
 CH11|sys2|subst
 CH11|sys2|verif-frac
-CH11|sys2|verif-param
-CH11|sysprob|ages-futur
 CH11|thalesrec|compter
 CH11|thalesrec|compter-decimaux
 CH11|thalesrec|contraposee
@@ -55,28 +45,9 @@ CH11|thalesrec|papillon-oui-non
 CH11|thalesrec|toit
 CH11|thales|arbre
 CH11|thales|decimal
-CH11|thales|equation
 CH11|thales|homme-ombre
 CH11|thales|immeuble
 CH11|thales|mat
 CH11|thales|papillon-dec
-CH11|ucomp|argent
-CH11|ucomp|colibri
-CH11|ucomp|cuivre
-CH11|ucomp|escalator
-CH11|ucomp|fer
-CH11|ucomp|marche
-CH11|ucomp|montagne
-CH11|ucomp|nage
-CH11|ucomp|oiseaux
-CH11|ucomp|or
-CH11|ucomp|parc
-CH11|ucomp|pingpong
-CH11|ucomp|pompe
-CH11|ucomp|robinet
-CH11|ucomp|route
-CH11|ucomp|son-air
-CH11|ucomp|son-eau
-CH11|ucomp|t-m3-g-l
 CH11|volcone|pyr
 CH11|volcone|pyrrect

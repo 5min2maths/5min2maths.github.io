@@ -662,6 +662,22 @@
         { ctx: "carre-desordre", guide: [GS("Ordonne et ramène à 0 (" + M("ax^2 + bx + c = 0") + "). Quel nombre peut-on mettre en évidence ?", k, M(k + "(" + T2(1, 2 * q, q * q) + ")") + "."), GSet("Reconnais un carré parfait et résous :", [-q], M("(" + L(1, q) + ")^2 = 0") + " : " + SS([-q]) + ".")],
           traps: [TS([-q, q], "C'est un carré parfait : " + M("(" + L(1, q) + ")^2 = 0") + " n'a qu'une solution."), TS([q], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
   );
+  /* 13.12 (/contenu, vrais N3 de 11e, MUST 3) : eq2fact au N3 = une phrase à mettre en équation sans aide, puis la méthode à
+     reconnaître (trinôme, A² = B²) et TOUTES les solutions ; 11e seulement (globalThis.EQ2F11N3, lu par add11 plus bas). */
+  globalThis.EQ2F11N3 = [
+    () => { let r1, r2; do { r1 = R.int(3, 11); r2 = -R.int(2, 9); } while (r1 + r2 < 2 || r1 === -r2); const p = r1 + r2, c = -r1 * r2;
+      return Qs("Le carré d'un nombre dépasse de " + M(c) + " le produit de ce nombre par " + M(p) + ". Trouve tous les nombres possibles." + ASK, [r1, r2],
+        "On note " + M("x") + " le nombre : " + M("x^2 = " + p + "x + " + c) + ", soit " + M(T2(1, -p, -c) + " = 0") + ". Deux nombres de produit " + M(-c) + " et de somme " + M(-p) + " : " + M(-r1) + " et " + M(-r2) + ", d'où " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + " : " + SS([r1, r2]) + ". Contrôle : " + M(r1 + "^2 = " + r1 * r1 + " = " + p + " \\cdot " + r1 + " + " + c) + ".",
+        { ctx: "nombre-trinome", guide: [GS("Plan : on note " + M("x") + " le nombre, on écrit l'équation, on ramène à 0 et on factorise. Après avoir ramené à 0 : " + M("x^2 - " + p + "x - \\ ? = 0") + ". Le nombre ?", c, M(T2(1, -p, -c) + " = 0") + "."),
+          GS("Deux nombres de produit " + M(-c) + " et de somme " + M(-p) + " : le plus petit ?", Math.min(-r1, -r2), M(-r1) + " et " + M(-r2) + " : " + M("(" + xm(r1) + ")(" + xm(r2) + ") = 0") + "."), GSet("Tous les nombres possibles ?", [r1, r2], SS([r1, r2]) + ".")],
+          traps: [TS([r1], "Il y a un deuxième nombre : la factorisation a deux facteurs, et un nombre négatif peut convenir (vérifie-le dans la phrase)."), TS([-r1, -r2], "Attention aux signes : " + M("x - a = 0") + " donne " + M("x = a") + "."), TS([c / p], "On ne peut pas « diviser » : ramène tout à 0 et factorise.")] }); },
+    () => { const [m, k] = pk([[4, 3], [4, 6], [4, 9], [4, 12], [9, 4], [9, 8], [9, 12], [9, 20]]), r = Math.sqrt(m), x1 = k / (r - 1), x2 = -k / (r + 1);
+      return Qs("On ajoute " + M(k) + " à un nombre. Le carré du résultat est égal à " + M(m) + " fois le carré du nombre de départ. Trouve tous les nombres de départ possibles." + ASK, [x1, x2],
+        "On note " + M("x") + " le nombre : " + M("(x + " + k + ")^2 = " + m + "x^2 = (" + r + "x)^2") + ". Deux carrés égaux : " + M("x + " + k + " = " + r + "x") + " donne " + M("x = " + tn(x1)) + " ; " + M("x + " + k + " = -" + r + "x") + " donne " + M("x = " + tn(x2)) + ". " + SS([x1, x2]) + ".",
+        { ctx: "carre-fois", guide: [GS("Plan : on note " + M("x") + " le nombre ; " + M(m + "x^2 = (" + r + "x)^2") + ", donc l'équation est « carré = carré ». Premier cas, " + M("x + " + k + " = " + r + "x") + " : " + M("x") + " = ?", x1, M("x = " + tn(x1)) + "."),
+          GS("Deuxième cas, " + M("x + " + k + " = -" + r + "x") + " : " + M("x") + " = ?", x2, M("x = " + tn(x2)) + "."), GSet("Tous les nombres possibles ?", [x1, x2], SS([x1, x2]) + ".")],
+          traps: [TS([x1], M("A^2 = B^2") + " donne " + M("A = B") + " OU " + M("A = -B") + " : il manque le cas négatif."), TS([x1, -x1], "Le second cas se résout : " + M("x + " + k + " = -" + r + "x") + ", ce n'est pas l'opposé de la première solution."), TS([k / (m - 1)], M("(x + " + k + ")^2") + " n'est pas " + M("x^2 + " + k * k) + " : c'est une identité remarquable, ou mieux, deux carrés égaux.")] }); },
+  ];
   // eq2disc : nombre de solutions dès le niveau 1, paramètre dès le niveau 2, forme non canonique (MER FA323 h) au niveau 3
   DIS[1].push(() => { const w = pk([0, 1, 2]); let a, b, c;
     if (w === 1) { const p = R.int(1, 3), t = nz(-6, 6), s = pk([1, -1]); a = s * p * p; b = 2 * s * p * t; c = s * t * t; }
@@ -1347,8 +1363,8 @@
     eq2fact: [
       ["Résoudre x² = a (et (x + a)² = b)", ["direct", "direct-plus", "direct-frac", "carre-egal", "frac-coef"]],
       ["Résoudre en mettant en évidence", ["evidence", "evidence-frac", "facteur-commun"]],
-      ["Résoudre avec une identité remarquable", ["diffcarres1", "carre-parfait", "carres-egaux", "carre-desordre"]],
-      ["Résoudre en factorisant un trinôme (somme et produit)", ["trinome-simple", "trinome", "ramener-zero", "facteur-num"]],
+      ["Résoudre avec une identité remarquable", ["diffcarres1", "carre-parfait", "carres-egaux", "carre-desordre", "carre-fois"]],
+      ["Résoudre en factorisant un trinôme (somme et produit)", ["trinome-simple", "trinome", "ramener-zero", "facteur-num", "nombre-trinome"]],
       ["Choisir la méthode, trouver l'erreur", ["methode", "erreur"]],
     ],
     eq2disc: [
@@ -1369,6 +1385,10 @@
   /* 11e : la forme « viete » (relations somme / produit) est écartée ; à sa place, la même question par factorisation. */
   globalThis.CO_X = globalThis.CO_X || { hors: {}, txt: {} };
   Object.assign((CO_X.hors[11] = CO_X.hors[11] || {}), { eq2disc: ["viete"], probeq2: ["carre-agrandi"] });
+  /* 13.12 (enseignant, planche contenu_12-12_soir, eqverif combien-x2 : « ça peut pas être niveau 3 en 11e ») : en 11e (rappel de
+     10e), la question « Combien de ces nombres… » dans une équation avec x² (tirage de base, N3 seulement) n'est plus servie ; la
+     10e garde ses niveaux (ref_co : ≥ 4 formes au N3 ; à revoir à l'AUDIT 10e). */
+  Object.assign(CO_X.hors[11], { eqverif: [(q) => !q.ctx && /Combien de ces nombres/.test(String(q.q)) && /x\^2/.test(String(q.q))] });
   /* 29.11 (décision de l'enseignant : « formule de Viète, comme les MER ») : libellé de la notion en 11e (TXT_CO.label) */
   (CO_X.txt[11] = CO_X.txt[11] || {}).eq2disc = Object.assign(CO_X.txt[11].eq2disc || {}, { label: "Équations du 2e degré (formule de Viète)" }); /* 29.11 (décision de l'enseignant) : « carré agrandi » se ramène au 1er degré : retiré en 11e, gardé en 1re Collège */
   if (typeof VARX !== "undefined") {
@@ -1423,8 +1443,11 @@
     /* 12.12 (audit de difficulté 11e, grille N1–N3) : au N3, plus de forme guidée en une étape — autre-solution (« factorise-la sous la
        forme (x − 6)(x − r) ») au N2 ; eq2fact frac-coef ((x² − 78) ÷ 3 = 1 : deux opérations puis x² = k) au N2. 11e seule (add11). */
     add11("eq2disc", 3, [old("eq2disc", 2, ["parametre-b"]) /* 12.12 (attributs 11e) : poser Δ = 0 puis m² = … , au N3 comme parametre */, old("eq2disc", 3, ["parametre-a"]), old("eq2disc", 3, ["developper"]), old("eq2disc", 3, ["racines"]), old("eq2disc", 3, ["parametre"])]);
-    add11("eq2fact", 2, [old("eq2fact", 2, ["carre-parfait"]), old("eq2fact", 2, ["evidence-frac"]), old("eq2fact", 2, ["carre-egal"]), old("eq2fact", 2, ["methode"]), old("eq2fact", 2, ["trinome"]), old("eq2fact", 2, ["ramener-zero"]), old("eq2fact", 3, ["frac-coef"])]);
-    add11("eq2fact", 3, [old("eq2fact", 3, ["carre-desordre"]), old("eq2fact", 3, ["carres-egaux"]), old("eq2fact", 3, ["facteur-num"]), old("eq2fact", 3, ["erreur"]), old("eq2fact", 3, ["facteur-commun"])]);
+    /* 13.12 (enseignant, tri 11e : eq2fact evidence N1 → N2) : ramener à 0 puis mettre en évidence, piège « diviser par x » (R8 :
+       jamais N1). Liste N1 propre à la 11e (la liste de base reste commune avec la 1re Collège). */
+    add11("eq2fact", 1, [old("eq2fact", 1, ["direct"]), old("eq2fact", 1, ["direct-plus"]), old("eq2fact", 1, ["direct-frac"]), old("eq2fact", 1, ["diffcarres1"]), old("eq2fact", 1, ["trinome-simple"])]);
+    add11("eq2fact", 2, [old("eq2fact", 1, ["evidence"]), old("eq2fact", 2, ["carre-parfait"]), old("eq2fact", 2, ["evidence-frac"]), old("eq2fact", 2, ["carre-egal"]), old("eq2fact", 2, ["methode"]), old("eq2fact", 2, ["trinome"]), old("eq2fact", 2, ["ramener-zero"]), old("eq2fact", 3, ["frac-coef"])]);
+    add11("eq2fact", 3, [old("eq2fact", 3, ["carre-desordre"]), old("eq2fact", 3, ["carres-egaux"]), old("eq2fact", 3, ["facteur-num"]), old("eq2fact", 3, ["erreur"]), old("eq2fact", 3, ["facteur-commun"]), ...(globalThis.EQ2F11N3 || []) /* 13.12 : vrais N3 (mise en équation sans aide) */]);
     /* 11.12 (grille, équations : N1 = équation donnée) : l'équation est écrite (et factorisée) dans l'énoncé, il reste à résoudre et à
        choisir la solution qui a un sens ; bordure et « pense à un nombre » (mise en équation à faire) au niveau 2. */
     const carreAire = () => { const c = pk([12, 13, 14, 15, 16, 18, 20, 25, 30]), A = c * c, o = pk([["Un terrain carré", "m"], ["Une nappe carrée", "dm"], ["Un carrelage carré", "cm"], ["Une parcelle carrée", "m"]]);

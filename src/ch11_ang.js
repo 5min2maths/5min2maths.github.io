@@ -333,6 +333,14 @@
      classes (1re Collège, MP, France) gardent leur tirage (tangentes comprises). Défis et sujet : CO_X.hors[11] (/tangent/). */
   const C11 = (f) => () => { const q = f(); if (q) q.co = [11]; return q; };
   const CT11 = {
+    /* 13.12 (enseignant, carte 5 du tri 11e : « cercthales cote au N2 seulement après un N1 de remplacement ») : N1 mâché, une
+       propriété (le diamètre du cercle circonscrit est l'hypoténuse), tout sur la figure, question d'une ligne. */
+    "diametre-circ": () => { const r = pk([2.5, 3, 3.5, 4, 4.5, 5, 6, 6.5, 7.5]), t = R.int(62, 80) /* étiquette du rayon loin de [AC] (360 px) */, rs = String(r).replace(".", "{,}");
+      return Qv("Le triangle " + M("ABC") + ", rectangle en " + M("C") + ", est inscrit dans le cercle de centre " + M("O") + ". Combien mesure l'hypoténuse " + M("[AB]") + " (en cm) ?", 2 * r,
+        "Le triangle est rectangle en " + M("C") + " : son hypoténuse " + M("[AB]") + " est un diamètre du cercle circonscrit (cercle de Thalès). " + M("AB = 2 \\cdot " + rs + " = " + String(2 * r).replace(".", "{,}")) + " cm.",
+        { ctx: "diametre-circ", fig: GF.diam(t, { center: true, right: true, lOC: rs + " cm" }),
+          guide: [GS("L'hypoténuse d'un triangle rectangle est un diamètre de son cercle circonscrit : " + M("AB = 2 \\cdot " + rs) + " = ?", 2 * r, M(String(2 * r).replace(".", "{,}")) + " cm.")],
+          traps: [TR(r, "C'est le rayon ; l'hypoténuse est un diamètre, le double du rayon."), TR(r / 2, "L'hypoténuse est un diamètre : on double le rayon.")] }); },
     // C sur le cercle de diamètre [AB] : OC = rayon (une propriété)
     milieu: () => { const [a, b, c] = pk(TRIP);
       /* 12.12 (lecteur critique n° 9 et 10) : N1 = tout sur la figure (angle droit marqué : donnée de l'énoncé, O, 13 cm, « ? » sur [OC]) ;
@@ -389,8 +397,8 @@
     const NF = (f) => () => { const q = f(); if (q) delete q.fig; return q; }; /* 11.12 : niveau 3 sans figure (croquis de l'élève) */
     const byCtx = (lv, cx) => CT[lv].filter((f) => { for (let s = 0; s < 40; s++) { try { const q = f(); if (q && q.ctx === cx) return true; } catch (e) { /* tirage */ } } return false; });
     const L11 = {
-      1: [...byCtx(1, "thales-sommet"), ...byCtx(1, "cote"), ...byCtx(2, "angle"), CT11.milieu],
-      2: [...byCtx(2, "circonscrit"), ...byCtx(3, "decoupe"), CT11["rectangle-oc"], CT11["sur-cercle"]], /* 11.12 (grille, décision 2) : QCM sur-cercle au niveau 2 */
+      1: [...byCtx(1, "thales-sommet"), CT11.milieu, CT11["diametre-circ"]], /* 13.12 (enseignant, carte 5) : angle et cote (deux propriétés enchaînées) au N2 */
+      2: [...byCtx(2, "circonscrit"), ...byCtx(3, "decoupe"), CT11["rectangle-oc"], CT11["sur-cercle"], ...byCtx(2, "angle"), ...byCtx(1, "cote")], /* 11.12 (grille, décision 2) : QCM sur-cercle au niveau 2 */
       3: [...byCtx(3, "aire").map(NF), NF(CT11["angle-chaine"]), CT11["long-cercle"], CT11["rayon-circ"]], /* 11.12 (grille) : N3 sans figure, réponses construites */
     };
     if (typeof VARX !== "undefined") for (const lv of [1, 2, 3]) { const f = C11(() => pk(L11[lv])()); f.co = [11]; f.only = true; VARX.cercthales = VARX.cercthales || {}; VARX.cercthales[lv] = (VARX.cercthales[lv] || []).concat([f]); }
@@ -467,7 +475,8 @@
           M("\\widehat{ACB} = 180° - " + e + "° = " + (180 - e) + "°") + " (angle plat en " + M("C") + ") ; " + M("\\widehat{ABC} = " + (180 - e) + "°") + " (triangle isocèle en " + M("A") + ") ; " + M("\\widehat{BAC} = 180° - 2 \\cdot " + (180 - e) + "° = " + (2 * e - 180) + "°") + " (somme des angles).",
           { ctx: "iso-exterieur", guide: [GS(M("B") + ", " + M("C") + " et " + M("D") + " sont alignés : " + M("\\widehat{ACB}") + " = ?", 180 - e, deg(180 - e) + "."), GS("Triangle isocèle en " + M("A") + " : " + M("\\widehat{ABC}") + " = ?", 180 - e, deg(180 - e) + "."), GS(M("\\widehat{BAC}") + " = ?", 2 * e - 180, deg(2 * e - 180) + ".")],
             traps: [TR(180 - e, "C'est l'angle ACB ; l'angle demandé est au sommet A."), TR(360 - 2 * e, "C'est la somme des deux angles à la base : il reste 180° moins cette somme.")] }); };
-      const L = { 1: lv[1].concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non", "equation", "plat"])), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "para-iso"]).map(NF).concat([paraDeux, isoExt]) }; /* 12.12 (audit de difficulté 11e) : equation (alternes-internes) et plat = une propriété puis une équation, comme chaine-proprietes : N2 */
+      const isoR = byC(1, ["iso-rayons"]); /* 13.12 (enseignant, carte 5 du tri 11e) : iso-rayons (isocèle puis somme des angles : deux propriétés) au N2 */
+      const L = { 1: lv[1].filter((f) => !isoR.includes(f)).concat([justifVF, justifRel]), 2: lv[2].concat(byC(3, ["chaine-proprietes", "paralleles-ou-non", "equation", "plat"]), isoR), 3: byC(3, ["chaine-cercle", "chaine-diametre", "equation-cercle", "para-iso"]).map(NF).concat([paraDeux, isoExt]) }; /* 12.12 (audit de difficulté 11e) : equation (alternes-internes) et plat = une propriété puis une équation, comme chaine-proprietes : N2 */
       for (const l of [1, 2, 3]) { if (!L[l].length) continue; const f = () => { for (let t = 0; t < 14; t++) { const q = pk(L[l])(); if (q && (l < 3 || !/marqu/.test(q.q))) { q.co = [11]; return q; } } return null; };
         f.co = [11]; f.only = true; f.lv11 = true; VARX.angles = VARX.angles || {}; VARX.angles[l] = (VARX.angles[l] || []).filter((g) => !(g.only && g.co && g.co.includes(11))).concat([f]); }
     }
@@ -497,7 +506,7 @@
       /* 30.11 soir : reconnaître (et réciproque) séparé des calculs d'angles : trois techniques par niveau en 11e sans la tangente */
       ["Cercle de Thalès : reconnaître l'angle droit, réciproque", ["thales-sommet", "milieu", "rectangle-oc", "sur-cercle"]],
       ["Cercle de Thalès : calculs d'angles", ["angle", "decoupe", "angle-chaine"]],
-      ["Cercle de Thalès et Pythagore : côtés, rayon du cercle circonscrit, aire", ["cote", "circonscrit", "aire", "long-cercle", "rayon-circ"]],
+      ["Cercle de Thalès et Pythagore : côtés, rayon du cercle circonscrit, aire", ["cote", "circonscrit", "aire", "long-cercle", "rayon-circ", "diametre-circ"]],
       ["Tangente au cercle (perpendiculaire au rayon)", ["tangente", "tangente-angle", "rayon", "deux-tangentes", "tangentes-angle"]],
     ],
   });

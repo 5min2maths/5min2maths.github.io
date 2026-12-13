@@ -423,12 +423,12 @@
         "Papillon de sommet " + M(nm[0]) + " : " + M(fr(nm, "ZV", "YW") + " = " + fr(nm, "XZ", "XY") + " = \\frac{" + xz + "}{" + xy + "} = " + k) + ", donc " + M(seg(nm, "ZV") + " = " + yw + " \\cdot " + k + " = " + zv) + " m.",
         { ctx: "etang-fig", fig: thf(nm, 1 / k, true, { XY: xy + "", XZ: xz + "", YW: yw + "", ZV: "?" }), guide: [GS("Rapport " + M(seg(nm, "XZ") + " \\div " + seg(nm, "XY")) + " ?", k, M(k) + "."), GS("Largeur ?", zv, M(zv) + " m.")], traps: [TR(r6(yw / k), seg(nm, "ZV") + " est en face du plus long côté : il est plus long que " + seg(nm, "YW") + "."), TR(yw + xz - xy, "Thalès conserve les rapports, pas les différences.")] }); };
     add11("thales", 1, [old("thales", 1, ["AE"]), old("thales", 1, ["DE"]), old("thales", 1, ["papillon"]), old("thales", 1, ["egalite"]), old("thales", 1, ["semblables"]), cfgTri, cfgCote, ombreFig, rampeFig, etangFig]);
-    add11("thales", 2, [old("thales", 1, ["immeuble", "arbre", "mat"]), old("thales", 2, ["semblables-aire"]), old("thales", 2, ["papillon-dec", "decimal"]), old("thales", 2, ["erreur"]), old("thales", 2, ["homme-ombre"]), old("thales", 2, ["DB"]), cfgPara, cfgRapport]);
+    add11("thales", 2, [old("thales", 1, ["immeuble", "arbre", "mat"]), old("thales", 2, ["semblables-aire"]), old("thales", 2, ["papillon-dec", "decimal"]), old("thales", 2, ["erreur"]), old("thales", 2, ["homme-ombre"]), old("thales", 2, ["DB"]), cfgPara, cfgRapport, old("thales", 3, ["equation"]) /* 13.12 (enseignant, carte 6 du tri 11e) : une proportion, N2 avec sa figure */]);
     add11("thalesrec", 1, [old("thalesrec", 1, ["AB"]), old("thalesrec", 1, ["papillon"]), old("thalesrec", 1, ["AC"]), old("thalesrec", 1, ["para-oui-non"])]);
     add11("thalesrec", 2, [old("thalesrec", 1, ["toit", "etagere"]), old("thalesrec", 2, ["decimaux"]), old("thalesrec", 2, ["para-somme"]), old("thalesrec", 2, ["papillon-oui-non"]), old("thalesrec", 2, ["contraposee"])]);
     /* 11.12 (grille, géométrie) : niveau 3 SANS figure (énoncés complets : l'élève fait son croquis) */
     const NF = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
-    add11("thales", 3, [NF(old("thales", 3, ["trapeze"])), NF(old("thales", 3, ["puits"])), NF(old("thales", 3, ["etang", "riviere"])), NF(old("thales", 3, ["equation"])), NF(old("thales", 3, ["papillon-somme"])), cfgTexte, cfgTrapeze, cfgPerim]);
+    add11("thales", 3, [NF(old("thales", 3, ["trapeze"])), NF(old("thales", 3, ["puits"])), NF(old("thales", 3, ["etang", "riviere"])), NF(old("thales", 3, ["papillon-somme"])), cfgTexte, cfgTrapeze, cfgPerim]);
     add11("thalesrec", 3, [old("thalesrec", 1, ["compter"]), NF(old("thalesrec", 3, ["prouver-calculer"])), NF(old("thalesrec", 3, ["EC"])), NF(old("thalesrec", 3, ["compter-decimaux"])), NF(old("thalesrec", 3, ["papillon-BC"]))]);
   }
 })();
