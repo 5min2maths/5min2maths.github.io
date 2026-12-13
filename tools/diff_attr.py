@@ -73,7 +73,8 @@ try{
 document.getElementById("out").textContent=JSON.stringify(out);
 </script>"""
 
-GEO = {"thales", "thalesrec", "pythrec", "pyth", "pythfig", "angles", "cercthales", "simil", "volcone", "volcomp", "volmanq", "airepyr", "vol", "repere3d"}
+GEO = {"thales", "thalesrec", "pythrec", "pyth", "pythfig", "angles", "cercthales", "simil", "volcone", "volcomp", "volmanq", "airepyr", "vol", "repere3d",
+       "euclide", "exactes", "geocomb", "trigo", "trigexact", "droitesrem"}  # 13.12 : géométrie de 1re Collège (R6)
 
 
 def regle(a, id_=""):
