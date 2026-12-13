@@ -1379,3 +1379,7 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 .vals { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35em .2em; vertical-align: middle; margin: .15em 0; }
 .vals .val { display: inline-block; padding: .12em .7em; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); white-space: nowrap; line-height: 1.5; }
 .vals .vsep { color: var(--ink-soft); opacity: .45; font-size: .8em; margin: 0 .1em; }
+/* 13.12 : formules proposées, une par ligne (engine.finalize, enseignant planche audit_11e_12-12) */
+.flist { display: block; margin: .35em 0 .35em .2em; }
+.flist .fli { display: block; padding: .18em 0 .18em .9em; position: relative; }
+.flist .fli::before { content: "•"; position: absolute; left: 0; color: var(--ink-soft); }

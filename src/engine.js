@@ -1426,6 +1426,26 @@ const Engine = {
       const txt = q.q.replace(/\\\(.*?\\\)/g, " "), stat = !/[Ll]equel|[Ll]aquelle|[Ll]esquel|ces nombres|ces valeurs|[Pp]armi|[Cc]ombien de ces|solution/.test(txt) && /moyenne|médiane|étendue|\bmode\b|série|données|\bnotes?\b|températures?|mesures?|relevés?|effectifs?|fréquences?|sondage|statisti|résultats|tailles|âges|scores?|points obtenus|précipitations|ventes|temps (de|des|réalisés)/i.test(txt);
       const q2 = q.q.replace(RL, (m) => stat ? '<span class="serie">' + m + "</span>" : '<span class="vals">' + m.split(/\s*;\s*/).map((x) => '<span class="val">' + x + "</span>").join('<span class="vsep">;</span>') + "</span>");
       if (q2 !== q.q) q = { ...q, q: q2 }; }
+    /* 13.12 (enseignant, planche audit_11e_12-12, carte litinterp : « quand des réponses sont données, adopter une présentation en
+       liste ? ») : au moins 3 FORMULES PROPOSÉES (expressions, affirmations, fonctions, nombres non simples) séparées par « ; », dans une
+       question qui les propose (« Parmi ces… », « Combien de ces… », « Lesquel(le)s… ») → une formule par ligne (.flist, style.css).
+       Les séries de données et les nombres simples (pastilles .vals ci-dessus) ne sont pas touchés ; énoncé seulement, réponses jamais. */
+    if (typeof q.q === "string" && /\\\)\s*;\s*\\\(/.test(q.q) && !/class="(vals|serie)"/.test(q.q)) {
+      const txt = q.q.replace(/\\\(.*?\\\)/g, " ");
+      if (/[Pp]armi (ces|les)|[Cc]ombien de ces|[Ll]esquel|[Ll]aquelle|[Ll]equel/.test(txt)) {
+        const F = "\\\\\\((?:(?!\\\\\\)).)*\\\\\\)"; /* une formule \\( … \\) sans franchir sa fin (sinon le motif avale le texte d'avant) */
+        const simple = (x) => /^\\\(\s*-?[\d{},.'’\s]+(?:°|\\,?\\%|\^\\circ)?\s*\\\)$/.test(x); /* nombre simple (angle, %) → pastilles */
+        const q2 = q.q.replace(new RegExp(F + "(?:\\s*;\\s*" + F + "){2,}", "g"), (m) => { const it = m.split(/\s*;\s*(?=\\\()/);
+          return it.every(simple) ? '<span class="vals">' + it.map((x) => '<span class="val">' + x + "</span>").join('<span class="vsep">;</span>') + "</span>"
+            : '<span class="flist">' + it.map((x) => '<span class="fli">' + x + "</span>").join("") + "</span>"; });
+        /* liste au milieu de la phrase (« Parmi les nombres <liste>, combien … ? ») : la ligne suivante commencerait par « , » →
+           « Parmi les nombres suivants, combien … ? » puis la liste */
+        const SUIV = { nombres: "suivants", valeurs: "suivantes", expressions: "suivantes", fonctions: "suivantes", égalités: "suivantes", équations: "suivantes", affirmations: "suivantes" };
+        const q3 = q2.replace(/([Pp]armi les (\S+)) (<span class="flist">(?:<span class="fli">.*?<\/span>)+<\/span>), ([^?]*\?)/, (m, a, w, L, r) => a + " " + (SUIV[w] || "suivants") + ", " + r + " " + L);
+        const q4 = q3.replace(/(<span class="flist">(?:<span class="fli">.*?<\/span>)+<\/span>)\s*\.(?=\s|$)/g, "$1"); /* point final seul sur sa ligne après la liste */
+        if (q4 !== q.q) q = { ...q, q: q4 };
+      }
+    }
     if (p && p.system === "FR" && typeof frLocal === "function") {
       const SKIP = new Set(["spec", "canon", "code", "id", "ctx", "e", "expr", "values", "value"]);
       /* copies (jamais de modification en place : une question peut partager des objets avec les tables communes) */
