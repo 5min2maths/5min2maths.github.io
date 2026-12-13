@@ -190,6 +190,23 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   généralisés : clavier, « : » des droites, systèmes centrés, pas à pas, classes visées). Pour /entretien : seance#remed est FRAGILE
   (seuil ap ≥ 0,6 n atteint de justesse, 68/106 ; rouge 1 fois sur 3) ; poids ordre rouge en suite complète si docs/ a été remis à l'état commité AVANT la suite
   (git checkout -- docs à faire APRÈS run_tests, jamais avant) : vert avec docs/ reconstruit. Recherche « géométrie N1–N2 sans figure » : 194 formes (82 N1), suivi/scans/2026-12-13_geometrie_sans_figure.tsv, tri au bilan.
+- **13.12 soir, DÉCISIONS DE L'ENSEIGNANT (« ok pour toutes tes recos », bilan suivi/bilan_2026-12-13.md)** :
+  - publication **demain soir 14.12**, si la suite complète est verte et après les captures ;
+  - **N1 = automatisme** partout ;
+  - audit 1re C :
+    - tarifs inversés au N2 seulement ;
+    - **lecture graphique au N3 = exception** à « N3 sans figure » (la figure est l'énoncé) ;
+    - factor2 « au maximum » gardé au N3 ;
+    - implication : N3 « vrai / faux à justifier » à réponse construite (passage 2) ;
+    - justif-plan au N3 ;
+    - compte double OK ;
+  - pas à pas :
+    - optim prix, R(x) écrit par l'élève (fait) ;
+    - produit en croix retiré de la consigne (fait) ;
+    - droiteparam axe (fait le 13.12) ;
+    - derivseconde, cart equidistant et milieux gardés ;
+  - figures : finir les 12 N1 FR ; N2 seulement pour les configurations complexes, après l'ouverture ;
+  - concurrence : l'enseignant teste MathAD et Mathautomatix avant l'ouverture.
 - **13.12 soir (/contenu, audit 1re Collège passage 1, agent/contenu, non fusionnée)** : 605 formes CH12 lues (632 avec les neuves),
   `--controle` CH12 dans run_tests ; divergences 250 → 188 (cas nets, 3 exceptions R1) ; 22 formes neuves → **vrais N3 14 → 32/42**,
   7 lignes à 3–5 formes → 10–11 formes, ≥ 3 par niveau (formes ≥ 9 : 70 → 80 %) ; sonde 10/42 → 13/42 ; must.py corrigé (R6).

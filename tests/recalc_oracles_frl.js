@@ -287,7 +287,7 @@
       return null;
     }
     if ((m = c.m(/on paie # € pour lancer un dé équilibré\. On gagne # € si le dé donne 6, # € s'il donne 4 ou 5, rien sinon/))) return (m[1] + 2 * m[2]) / 6 - m[0];
-    if ((m = c.m(/contient # boules rouges, # bleues et # vertes?\. On tire une boule : une rouge rapporte # €, une verte # €, une bleue rien/))) { const n = m[0] + m[1] + m[2]; return (m[0] * m[3] + m[2] * m[4]) / n; }
+    if ((m = c.m(/contient # boules rouges, # bleues et # vertes?\. On tire (?:au hasard )?une boule : une rouge rapporte # €, une verte # €, une bleue rien/))) { const n = m[0] + m[1] + m[2]; return (m[0] * m[3] + m[2] * m[4]) / n; }
     if ((m = c.m(/E\(X\) = # et V\(X\) = #\. La recette horaire, en euros, est R = #X ([+-]) #/))) { const a = m[2], b = (m[3] === "-" ? -1 : 1) * m[4]; return /Calcule V\(R\)/.test(F) ? a * a * m[1] : /Calcule E\(R\)/.test(F) ? a * m[0] + b : /σ\(R\)|\\sigma\(R\)/.test(F) ? Math.abs(a) * Math.sqrt(m[1]) : null; }
     return null;
   });
@@ -768,7 +768,7 @@
     if ((m = c.m(/après une (hausse|baisse) de # %, de combien de pourcents faut-il (baisser|diminuer|augmenter) le prix pour revenir/))) { const k = 1 + (m[0] === "hausse" ? 1 : -1) * m[1] / 100; return Math.abs(1 / k - 1) * 100; }
     if ((m = c.m(/# % [^;]*; # % d'entre (?:eux|elles) .*Quel pourcentage/))) return (m[0] * m[1]) / 100;
     if ((m = c.m(/roule à # ?km\/h de moyenne pendant (?:# ?h )?# ?min\. Quelle distance/))) { const h = m[1] === undefined ? 0 : m[1], mn = m[2]; return m[0] * (h + mn / 60); }
-    if ((m = c.m(/rouge avec la probabilité #, verte avec la probabilité #, et sinon bleue\. Quelle est la probabilité de tirer une boule (qui n'est pas verte|bleue)/))) return m[2] === "bleue" ? 1 - m[0] - m[1] : 1 - m[1];
+    if ((m = c.m(/rouge avec la probabilité #, verte avec la probabilité #, et sinon bleue\. Quelle est la probabilité de tirer (?:au hasard )?une boule (qui n'est pas verte|bleue)/))) return m[2] === "bleue" ? 1 - m[0] - m[1] : 1 - m[1];
     return null;
   });
 

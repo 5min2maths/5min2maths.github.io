@@ -446,7 +446,7 @@ const DEFX = (() => {
       () => {
         let r, v; do { r = ri(3, 8); v = ri(2, 7); } while (r === v);
         const n = r + v, Prr = (r * (r - 1)) / (n * (n - 1)), Pvv = (v * (v - 1)) / (n * (n - 1));
-        return P("Une urne contient " + M(r) + " boules rouges et " + M(v) + " vertes. On tire deux boules sans remise. On gagne si elles sont de la même couleur. (fractions acceptées)",
+        return P("Une urne contient " + M(r) + " boules rouges et " + M(v) + " vertes. On tire au hasard deux boules sans remise. On gagne si elles sont de la même couleur. (fractions acceptées)",
           [["a) P(deux rouges)", Prr], ["b) P(gagner)", Prr + Pvv], ["c) P(au moins une verte)", 1 - Prr]],
           ["Arbre à deux étages : après un premier tirage, il reste " + (n - 1) + " boules, et une de moins de la couleur tirée.", "Gagner = deux rouges OU deux vertes (on additionne). « Au moins une verte » est le contraire de « deux rouges »."],
           "a) " + M("\\frac{" + r + "}{" + n + "} \\cdot \\frac{" + (r - 1) + "}{" + (n - 1) + "} = " + frac(r * (r - 1), n * (n - 1))) + ". b) " + M(frac(r * (r - 1), n * (n - 1)) + " + " + frac(v * (v - 1), n * (n - 1)) + " = " + frac(r * (r - 1) + v * (v - 1), n * (n - 1))) + ". c) " + M("1 - " + frac(r * (r - 1), n * (n - 1)) + " = " + frac(n * (n - 1) - r * (r - 1), n * (n - 1))) + ".");
@@ -3052,7 +3052,7 @@ const DEFX = (() => {
         let G1, G2, e, EG;
         do { G1 = ri(8, 20); G2 = ri(2, 6); e = ri(3, 8); EG = (G1 + 2 * G2) / 6 - e; } while (EG === 0 || Math.abs(EG) > 3 || 6 * e - 2 * G2 <= G2);
         const fair = 6 * e - 2 * G2;
-        return P("Un jeu de fête foraine : on paie " + M(e) + " CHF, puis on lance un dé. Avec un 6, on reçoit " + M(G1) + " CHF ; avec un 4 ou un 5, " + M(G2) + " CHF ; sinon rien. " + M("G") + " = gain net (somme reçue moins la mise).",
+        return P("Un jeu de fête foraine : on paie " + M(e) + " CHF, puis on lance un dé équilibré. Avec un 6, on reçoit " + M(G1) + " CHF ; avec un 4 ou un 5, " + M(G2) + " CHF ; sinon rien. " + M("G") + " = gain net (somme reçue moins la mise).",
           [["a) " + M("P(G > 0)"), (G1 > e ? 1 / 6 : 0) + (G2 > e ? 2 / 6 : 0)], ["b) " + M("E(G)") + " (CHF, au centime)", EG, 0.01], ["c) Somme à rendre pour un 6 (au lieu de " + G1 + " CHF, le reste inchangé) pour que le jeu soit équitable (CHF)", fair] /* 01.12 (commentaire varalea-4) : « à rendre », pas « à donner » (somme reçue, pas gain net) */],
           ["G vaut " + (G1 - e) + ", " + (G2 - e) + " ou −" + e + " CHF, avec les probabilités 1/6, 2/6 et 3/6. Un gain net est positif si la somme reçue dépasse la mise.",
            "E(G) = somme des (valeur · probabilité). Équitable : E(G) = 0, soit s/6 + 2 · " + G2 + "/6 = " + e + " (s = somme rendue pour un 6)."],
