@@ -282,5 +282,5 @@ acceptent « 5·5^2 » comme réponse. Précision de l'enseignant (20 h 35) : «
 Mesure (tests/_solsigne.html, 3556 solutions, N1–N3) : 54 % entiers > 0, 36 % négatives, 11 % non entières ; sys2 1–4 %,
 sys3 0 %, eq1 0–5 % (CH), eq2/eq2fact ≈ 5 %. Décision : N1 entiers (automatisme) ; ≈ 1/4 de solutions fractionnaires ou
 décimales au N2, ≈ 1/2 au N3, pour les équations et systèmes nus (eq1, eq2, eq2fact, sys2, sys3, eqfrac) ; problèmes en
-contexte (sysprob…) : solutions vraisemblables ; 11e CO : N3 plafonné à ≈ 1/3 sauf si les sujets EVACOM disent autre chose
+contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la démarche de résolution avant ») ; 11e CO : N3 plafonné à ≈ 1/3 sauf si les sujets EVACOM disent autre chose
 (vérifier, montrer à l'enseignant). Contrôle automatique : part de non-entiers par notion × niveau (seuils ci-dessus ± 10 points).
