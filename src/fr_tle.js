@@ -377,8 +377,10 @@
       hint: "Initialisation : la propriété est vraie au premier rang. Hérédité : si elle est vraie au rang n, elle l'est au rang n + 1 (on utilise l'hypothèse). Conclusion : vraie pour tout n à partir du premier rang.",
       comps: ["Conjecturer une formule, calculer l'hérédité, terme ajouté", "Majorant, divisibilité, conjecture d'une suite arithmético-géométrique", "Rang initial, suite bornée, suite auxiliaire"],
       lesson: ["Raisonnement par récurrence", "Pour démontrer qu'une propriété \\(P(n)\\) est vraie pour tout entier \\(n \\geqslant n_0\\), on monte un escalier marche par marche.",
-        "Initialisation : on vérifie \\(P(n_0)\\). Hérédité : on suppose \\(P(n)\\) vraie pour un entier \\(n \\geqslant n_0\\) (hypothèse de récurrence) et on démontre \\(P(n + 1)\\). Conclusion : \\(P(n)\\) est vraie pour tout \\(n \\geqslant n_0\\). On conjecture souvent la propriété en calculant les premiers termes.",
-        ["\\(u_0 = 1\\), \\(u_{n+1} = u_n + 2n + 3\\) : \\(u_n = (n + 1)^2\\).", "\\(4^{n+1} - 1 = 4(4^n - 1) + 3\\) : divisible par 3 si \\(4^n - 1\\) l'est."],
-        "L'hérédité seule ne suffit pas : sans initialisation, rien n'est démontré (\\(2^n > n^3\\) n'est vraie qu'à partir de 10)."] },
+        "Initialisation : on vérifie \\(P(n_0)\\). Hérédité : on démontre que si \\(P(n)\\) est vraie pour un entier \\(n \\geqslant n_0\\) (hypothèse de récurrence), alors \\(P(n + 1)\\) est vraie. Conclusion : \\(P(n)\\) est vraie pour tout \\(n \\geqslant n_0\\). On conjecture souvent la propriété en calculant les premiers termes.",
+        /* 13.12 (commentaire de l'enseignant, lecon-recurrence : « exemples pas clairs, mieux vaut un seul exemple clair que plusieurs
+           où on s'y perd ») : un seul exemple, rédigé en trois temps */
+        ["On sait que \\(u_0 = 1\\) et \\(u_{n+1} = u_n + 2n + 3\\). Montrons que \\(u_n = (n + 1)^2\\) pour tout \\(n \\geqslant 0\\). Initialisation : \\(u_0 = 1 = (0 + 1)^2\\). Hérédité : si \\(u_n = (n + 1)^2\\), alors \\(u_{n+1} = (n + 1)^2 + 2n + 3 = n^2 + 4n + 4 = (n + 2)^2\\). Conclusion : \\(u_n = (n + 1)^2\\) pour tout \\(n \\geqslant 0\\)."],
+        "L'hérédité seule ne suffit pas : il faut initialiser au bon rang. \\(2^n > n^3\\) est fausse pour \\(n = 2\\) à \\(n = 9\\) et vraie pour tout \\(n \\geqslant 10\\) : on initialise à \\(n_0 = 10\\)." /* 13.12 : l'ancien « vraie qu'à partir de 10 » était faux (vraie aussi pour n = 0 et 1) */] },
   ]);
 })();
