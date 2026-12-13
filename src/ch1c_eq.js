@@ -858,7 +858,7 @@
       () => { const a = R.int(2, 7), b = pk([1, 3, 4, 9, 16]);
         return Qs("Résous : " + M("(x^2 - " + a * a + ")(x^2 + " + b + ") = 0") + "." + ASK, [-a, a], M("x^2 = " + a * a) + " donne " + M("\\pm " + a) + " ; " + M("x^2 = -" + b) + " est impossible.",
           { ctx: "produit", guide: [GSet("Quels facteurs peuvent s'annuler ? Solutions ?", [-a, a], SS([-a, a]) + " ; " + M("x^2 + " + b) + " est toujours positif.")],
-            traps: [TS([-Math.sqrt(b), Math.sqrt(b), -a, a], M("x^2 + " + b + " = 0") + " donne " + M("x^2 = -" + b) + ", impossible."), TS([a], "Et " + M(-a) + " ?")] }); },
+            traps: [TS([-Math.sqrt(b), Math.sqrt(b), -a, a], M("x^2 + " + b + " = 0") + " donne " + M("x^2 = -" + b) + ", impossible."), TS([a], "Il en manque une : " + M("x^2 = " + a * a) + " a deux solutions, une positive et une négative.")] }); },
       () => { const p = R.int(2, 6);
         return Qs("Résous : " + M(poly([1, 0, -2 * p * p, 0, p ** 4]) + " = 0") + "." + ASK, [-p, p], M("(x^2 - " + p * p + ")^2 = 0") + " : " + M("x^2 = " + p * p) + ", " + M("x = \\pm " + p) + ".",
           { ctx: "carre", guide: [GS("Pose " + M("X = x^2") + " : " + M("(X - \\ ?)^2 = 0") + ". Le nombre ?", p * p, M("X = " + p * p) + "."), GSet("Solutions ?", [-p, p], SS([-p, p]) + ".")],

@@ -283,6 +283,8 @@ function qcmMake(id, d, row) {
     else { try { q = Engine.build(id, d, 1 + Math.floor(Math.random() * 46655), state && state.profile); q = Engine.finalize(state, id, q); } catch (e) { continue; } }
     if (Engine.horsCO && Engine.horsCO(state, id, q)) continue; /* 25.11 : forme hors programme de la classe (9e–10e) */
     if (!q || q.parts || !q.spec || q.spec.kind !== "value" || !isFinite(q.spec.value)) continue;
+    /* 13.12 soir (N1 = automatisme : formes oui / non à 2 choix) : un QCM a au moins 3 choix ; un choix à 2 options ne sert pas */
+    if (q.choix && q.choix < 3) continue;
     const g = q.spec.value, good = qcmFmt(g, q.spec, q.q), seen = new Set([good]), wrong = [];
     const tol = Math.max(q.spec.round ? q.spec.round : 0, 1e-9 * Math.max(1, Math.abs(g)));
     const negOk = qcmNegOk(q, g);

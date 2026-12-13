@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 13.12.2026 (/contenu, audit 1re Collège passage 1 : attributs, vrais N3, 7 lignes).
+Dernière mise à jour : 13.12.2026 soir (/contenu, règle « N1 = automatisme » : contrôle, France 5e–3e, 1re Collège).
 
 ## Cap
 
@@ -181,6 +181,16 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 soir (/contenu, règle « N1 = automatisme », agent/contenu, non fusionnée)** : contrôle dans tests/difficulte.html (FR7–9, CH11–12 :
+  étapes ≥ 3, énoncé > 160 car., puis / erreur / calculatrice / arrondi ; cas connus tests/n1_auto_connus.js, seuil 0 nouveau, liste qui ne
+  fait que diminuer : 550 → 405) ; table N1_VERS_N2 (engine.js). Au N2 : 5e 46, 4e 52, 3e 75, 11e 1, 1re 55 (58 N1 à deux étapes → 3, geocomb) ;
+  nouveaux N1 : 4e 5, 3e 17 (conventions 3x / x² / 2n + 1, × ÷ de fractions, moyenne, autodnb refait), 1re 25. Restes : 405 cas, droite
+  graduée et repère (figure sans réponse, agent figures), notions sans automatisme (aire3, decprob, probeq, ucomp, gquot, modaff, trigo, volcomp). Rapport archive/contenu_n1_automatisme_13-12.md.
+  **SUITE ROUGE (7/128), RIEN COMMITÉ** : travail non commité dans le worktree contenu (+ copie ../n1_automatisme_13-12_NON_COMMITE.patch).
+  À finir demain : ref_matu (≥ 4 formes N1 en 1re : 4e forme pour contrex, transf, sysgraph, sys3, sysineq, factor2, f2expr…), separation
+  (5e FR, N1 < 4 formes ou < 3 techniques : règle du test à adapter au N1 = décision), corrige_valeur c12 (10 écarts), enonces
+  pas_a_pas_maches, questions qcm, revues_eleves retours ; TeX hors formule (morceaux-1, sys3-1) corrigé non revérifié. Puis suite complète, commit.
+  Décisions enseignant 19 h 50 respectées : tarifinv-* au N2 seulement (fait), pas de calculatrice au N1, lectgraph N3 non touché.
 - **13.12 fin d'après-midi (session principale, fusion app3 + audit 1re C + pas à pas)** : commentaires du jour traités (12, dont 5
   généralisés : clavier, « : » des droites, systèmes centrés, pas à pas, classes visées). Pour /entretien : seance#remed est FRAGILE
   (seuil ap ≥ 0,6 n atteint de justesse, 68/106 ; rouge 1 fois sur 3) ; poids ordre rouge en suite complète si docs/ a été remis à l'état commité AVANT la suite
@@ -257,3 +267,24 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 - **11.12 soir, PUBLIÉ** (4b46f18, étiquette pub-2026-12-11-1923, suite complète verte). Remarques de l'enseignant sur la planche
   10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
+
+### 13.12 soir, diagnostic des 5 pages rouges du N1 (session principale), à faire demain avant toute fusion
+- Décision de l'enseignant : ≥ 3 formes au N1 (ref_matu.js et separation.js modifiés : `d === 1 ? 3 : 4`, techniques contrôlées aux N2–N3 seulement).
+- corrige_valeur c12 (~70) : les N1 à choix numéroté de 1re (sys3, inter, ineq, ineq2, optim, f2trois, sysineq, morceaux, contrex) n'écrivent pas le numéro de la réponse dans le corrigé → ajouter « Réponse : (n) … ».
+- corrige_valeur rouge : f2trois-1 corrigé, « \ne » hors formule.
+- questions#qcm : ces 8 notions n'ont plus que 2 choix au QCM (N1 oui/non) → prendre le QCM au N2.
+- enonces pas_a_pas_maches : contrex premier-n2n1 / premier-2n1 (« Calcule la valeur pour n = 40 » donne l'astuce).
+- revues_eleves retours : bicarre-2-3 (piège « Et −7 ? » donne la solution), volcone-2-4 section-forme (indices génériques pyramide / boule / agrandissement) → indices propres.
+- VALIDÉ par l enseignant (13.12, 20 h 50) : au plus 1 forme oui/non sur 3 au N1 de chaque notion (réussite au hasard 1 sur 2) ; remplacer les autres par une forme à nombre ou à équation, et ajouter un contrôle automatique.
+- Après la règle « 3 formes au N1 » (20 h 24) : ref_matu ne garde qu'un échec, inter : forme « delta » de TECH jamais servie ; separation : 5e FR disque@2 = 5 formes mais 2 techniques seulement (N2), plus « 0 marqueurs de l'autre système » à lire.
+- 21 h 45, enseignant : oui / non = forme RARE dans toute l'app (« favorise la réponse au bol »). Au N1 ≤ 1 sur 3 par notion, ailleurs le moins possible. Remplacer par une forme qui oblige au calcul décisif (« numéro de l'équation non vérifiée, 0 si toutes le sont », valeur qui tranche). Mesurer sur TOUS les niveaux, contrôle automatique (part maximale par notion).
+- 21 h 50, enseignant : remplacements du oui / non validés ; plafond 10 % des tirages oui / non (par notion × niveau et global), contrôle automatique.
+- 21 h 55, mesure oui / non > 10 % (tests/_ouinon10.html) : 36 couples notion × classe (droites 2nde 44 %, eqverif 4e FR 42 %, proptab 5e FR 32 %, thalesrec 27 %, pythrec 20 %…). Remplacements VALIDÉS : réciproques (Pythagore, Thalès, cercle de Thalès) → deux parties, a) valeur décisive, b) conclusion ; vérifier solution / point → calcul décisif (« numéro de l'équation non vérifiée, 0 si toutes », « que vaut f(4) ? ») ; reconnaître → 3–4 choix ou valeur qui tranche.
+- 22 h 05 (session principale, non commité dans ce worktree) : corrigés des choix numérotés (« Réponse : (n) … », Engine.build), ≠ de f2trois, QCM sans choix à 2 options (qcm.js), pas à pas de contrex (l'élève cherche n), piège de bicarre, indice de volcone section-forme, inter « delta » toujours valide → corrige_valeur c12 et rouge, enonces, questions, revues_eleves VERTS. RESTE : separation 5e disque@2 (2 techniques ; old("disque", 2, ["disque-points"]) n'est pas servi en 5e, essai retiré), puis suite complète.
+- 22 h 10, enseignant : résultats entiers — pas de souci au secondaire I ; problématique au secondaire II (technique) : y viser des non-entiers ; analyses toujours séparées Sec. I / Sec. II.
+- 22 h 20, mesure résultats entiers N2–N3 séparée Sec. I / Sec. II (suivi/scans/2026-12-13_resultats_entiers_secI_secII.txt, sonde tests/_entiers.html d'app3) : Sec. II, 51 notions toujours entières. À corriger (technique) : 1re C eq1, eq2fact, eqirr, sys2, sys3, f2trois, fimg, modaff, morceaux, transf ; 2e C polydiv, polyexpr, absval, valint, homogrec ; 2nde FR fimg, ineq1, modaff, rac ; 1re FR derivregles, droitenorm, optimderiv, suitearith, inter. Entiers légitimes (laisser) : contrex, implication, ensembles, lectgraph, pythrec, sysprob, demoalg, tradalg, angles. Thèmes les plus plats : MATU M1C03 (0 %), M1C04 (3 %), M1C05 (9 %), M2C03–04 (≈ 5 %).
+- 21 h 50 : inter « delta » (1re C, N2) jamais servi même par Engine.build (200 tirages) : old("inter", 2, ["delta"]) appelle GEN.inter(2), probablement déjà remplacé par la liste composée (add) → la forme brute n'est plus atteignable. À vérifier sur master (ref_matu y passait) avant de corriger ; m pair déjà posé dans ch1c_f2b.js.
+- 22 h, enseignant : Sec. I pas « plat » non plus — fractions de temps à autre (résolution d'équations surtout ; erreur typique 9x = 17 → x = 9/17). Mesure eq1 (tests/_eq1inv.html d'app3) : 10e 6 % non entiers, 11e 10 %, 4e FR 42 %, 3e FR 15 % ; piège « fraction à l'envers » présent partout en CH, 22/50 en 4e FR, 11/18 en 3e FR. Proposé : Sec. I équations N1 entiers, N2 ≈ 1/5, N3 ≈ 1/3 ; piège « fraction à l'envers » systématique (contrôle auto) dès que la solution est fractionnaire.
+- 22 h 05, VALIDÉ Sec. I : N1 entiers, N2 ≈ 1/4 non entiers, N3 ≥ 1/3 (plus si l'exercice n'est que technique) ; piège « fraction à l'envers » systématique.
+- 22 h 15, VALIDÉ Sec. II : N1 ≈ 1/4 non entiers, N2 ≈ 1/3, N3 ≥ 1/2 (plus en technique pure) ; Sec. I inchangé (N1 entiers, N2 ≈ 1/4, N3 ≥ 1/3).
+- 22 h 30 (session principale) : inter « delta » réécrit dans riche_1c.js (interDelta : l'élève calcule Δ, conclusion au corrigé ; l'ancienne forme 0/1/2 était rejetée comme triviale, 2/200 tirages) → 24/200 au N2. Formes N1 → N2 : part proportionnelle (10 % par forme, 30 % max, engine.js). disque 5e N2 : « rayons » reste rare (2/60) car six("disque", 3) rend souvent null en 5e (ok6) et l'aire prend 2/3 des tirages → ajouter une vraie forme N2 « rayon, diamètre, corde » de 5e (à faire).

@@ -5,7 +5,7 @@
   const out = [], bad = [];
   const ok = (c, m) => { if (!c) bad.push(m); };
   /* 11.12 (enseignant, tools/grille_difficulte.md, décision structurelle 1) : LA GRILLE DE DIFFICULTÉ PASSE AVANT LA RÈGLE
-     DES TECHNIQUES. On garde ≥ 4 formes par niveau, mais « ≥ 3 techniques » se contrôle sur la NOTION ENTIÈRE (niveaux 1–3
+     DES TECHNIQUES. On garde ≥ 4 formes par niveau (≥ 3 au N1 = automatisme, décision de l'enseignant du 13.12 soir), mais « ≥ 3 techniques » se contrôle sur la NOTION ENTIÈRE (niveaux 1–3
      réunis), plus sur chaque niveau : un N1 « mâché » peut n'avoir qu'une ou deux techniques s'il n'en existe pas de version
      mâchée (passage « N1 mâché »). techLvl(clé, hit) cumule les techniques d'un niveau ; le contrôle est fait en fin de page. */
   const TECHN = {}, techLvl = (key, hit) => { const S = TECHN[key] || (TECHN[key] = new Set()); hit.forEach((k) => { if (k >= 0) S.add(k); }); };
@@ -111,7 +111,7 @@
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [12] (forme d'une autre classe)");
           techLvl(nom + " " + id, hit);
-          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+          ok(forms.size >= (d === 1 ? 3 : 4), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
       ok(!miss.length, nom + " 1re : techniques sans question au test complet : " + miss.join(", "));
@@ -134,7 +134,7 @@
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [13] (forme d'une autre classe)");
           techLvl(nom + " " + id, hit);
-          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+          ok(forms.size >= (d === 1 ? 3 : 4), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
       ok(!miss.length, nom + " 2e : techniques sans question au test complet : " + miss.join(", "));
@@ -158,7 +158,7 @@
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [14] (forme d'une autre classe)");
           techLvl(nom + " " + id, hit);
-          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+          ok(forms.size >= (d === 1 ? 3 : 4), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
       ok(!miss.length, nom + " 3e : techniques sans question au test complet : " + miss.join(", "));
@@ -186,7 +186,7 @@
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           ok(!notco, id + " " + d + " : " + notco + " questions sans co [14] (forme d'une autre classe)");
           techLvl(nom + " " + id, hit);
-          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+          ok(forms.size >= (d === 1 ? 3 : 4), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => ![...used[id]].some((u) => ctxIn([c], u))); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")");
         for (const r of jjRows(id)) { let q = null; for (let k = 0; k < 3 && !q; k++) q = jjBuild(r, [2, 3, 1]); if (!q) miss.push(r.cid); } }
       ok(!miss.length, nom + " 4e : techniques sans question au test complet : " + miss.join(", "));

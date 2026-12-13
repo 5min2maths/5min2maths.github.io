@@ -262,6 +262,31 @@ const FR3E = {}; // noms partagés entre les morceaux de ce fichier (build.py : 
     ],
   };
 
+  /* 13.12 soir (/contenu ; enseignant : « applique la règle N1 = automatisme », et autodnb « ne sert plus que des automatismes au N1 ») :
+     les quatre anciennes formes du niveau 1 (fraction + produit, puissances de 10 combinées, évolution en %, Pythagore) font deux
+     étapes : elles passent au niveau 2. Niveau 1 = automatismes de la partie 1 du DNB, une étape, de tête (rédaction maison). */
+  AD[2] = AD[2].concat(AD[1]);
+  AD[1] = [
+    () => { const t = pk([10, 20, 25, 50, 5, 15, 30, 75]), b = pk([40, 60, 80, 120, 200, 240, 300, 360]), v = (t * b) / 100; if (!Number.isInteger(v * 2)) return null;
+      return QN(SC + "calcule " + M(t + "\\,\\%") + " de " + M(b) + ".", v, M(t + "\\,\\%") + " de " + M(b) + " : " + M("\\frac{" + t + "}{100} \\times " + b + " = " + N(v)) + ".",
+        { ctx: "pourcentage", guide: [GR("Résultat ?", v, M(N(v)) + ".")], traps: [TR(b - v, "C'est ce qui reste : on demande " + t + " % de " + b + "."), TR(rnd(b / t, 6), "On multiplie par " + t + " puis on divise par 100.")] }); },
+    () => { const a = pk([2, 3, 4, 5, 6, 7, 8, 9]), b = R.int(2, 7) * pk([1, -1]), c = R.int(1, 9) * pk([1, -1]), e = a + "*x" + (a * c < 0 ? "" : "+") + a * c;
+      return QX(SC + "développe " + M(a + "(x" + sg(c) + ")") + ".", e, M(a + "(x" + sg(c) + ") = " + a + "x" + sg(a * c)) + " : on multiplie chaque terme par " + M(a) + ".",
+        { ctx: "developper-simple", guide: [GX("Développement ?", e, M(a + "x" + sg(a * c)) + ".")], traps: [TX(a + "*x" + (c < 0 ? "" : "+") + c, "Le " + a + " multiplie aussi le " + Math.abs(c) + "."), TX("x" + (a * c < 0 ? "" : "+") + a * c, "Le " + a + " multiplie aussi le x.")] }); },
+    () => { const a = pk([2, 3, 4, 5, 6, 7, 8, 9]) * pk([1, -1]), x = nz(-9, 9), c = a * x; if (Math.abs(x) === 1) return null;
+      return QN(SC + "résous l'équation " + M(N(a) + "x = " + N(c)) + ".", x, "On divise les deux membres par " + M(N(a)) + " : " + M("x = " + N(c) + " \\div " + NP(a) + " = " + N(x)) + ".",
+        { ctx: "equation-ax", guide: [GR(M("x") + " ?", x, M(N(x)) + ".")], traps: [TR(c - a, "On divise par " + a + ", on ne soustrait pas."), TR(-x, "Attention au signe : règle des signes de la division.")] }); },
+    () => { const [n, d] = pk([[12, 18], [15, 25], [14, 21], [18, 24], [16, 24], [20, 35], [21, 28], [27, 36], [24, 40], [30, 45]]), g = g2(n, d), v = n / d;
+      return QN(SC + "écris " + M("\\frac{" + n + "}{" + d + "}") + " sous forme de fraction irréductible.", v, "On divise numérateur et dénominateur par " + M(g) + " (leur plus grand diviseur commun) : " + M("\\frac{" + n + "}{" + d + "} = " + F(v)) + ".",
+        { ctx: "irreductible", guide: [GR("Fraction irréductible ?", v, M(F(v)) + ".")], traps: [] }); },
+    () => { const b = pk([2, 3, 4, 5, 6, 7, 8, 9, 11, 12]) * -1, p = pk([2, 2, 3]), v = b ** p; if (p === 3 && b < -5) return null;
+      return QN(SC + "calcule " + M("(" + b + ")^{" + p + "}") + ".", v, M("(" + b + ")^{" + p + "} = " + Array(p).fill("(" + b + ")").join(" \\times ") + " = " + N(v)) + (p === 2 ? " : un nombre négatif au carré est positif." : " : un nombre impair de facteurs négatifs donne un résultat négatif."),
+        { ctx: "puissance-negatif", guide: [GR("Résultat ?", v, M(N(v)) + ".")], traps: [TR(-v, "Règle des signes : " + p + " facteurs négatifs."), TR(b * p, "Une puissance n'est pas un produit par l'exposant.")] }); },
+    () => { const [k, w] = pk([[2, "pair"], [3, "multiple de 3"], [5, "multiple de 5"], [4, "multiple de 4"]]), faces = pk([6, 8, 10, 12]), fav = Math.floor(faces / k), v = fav / faces;
+      return QN(SC + "on lance un dé équilibré à " + faces + " faces numérotées de 1 à " + faces + ". Quelle est la probabilité d'obtenir un nombre " + w + " ? (fraction acceptée)", v,
+        "Issues favorables : " + M(fav) + " sur " + M(faces) + " : " + M("P = \\frac{" + fav + "}{" + faces + "}" + (g2(fav, faces) > 1 ? " = " + F(v) : "")) + ".",
+        { ctx: "proba-de", guide: [GR("Probabilité ?", v, M(F(v)) + ".")], traps: [TR(1 - v, "C'est la probabilité de l'évènement contraire."), TR(fav, "Une probabilité est un nombre entre 0 et 1 : favorables ÷ possibles.")] }); },
+  ];
 
   /* 26.11 soir (agent defisfr) : défis autodnb et tabvar tirés au hasard (avant : un seul énoncé figé), 4 contextes
      (tag ctx), corrigé calculé ; recalcul indépendant : tests/recalc_oracles_fr.js. */

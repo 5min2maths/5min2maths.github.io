@@ -3335,11 +3335,13 @@ function frDefis(G) {
     [["Appliquer une évolution (coefficient multiplicateur)", ["hausse", "baisse", "quotidien", "coefficient"]], ["Taux d'évolution, évolutions successives", ["taux", "successives", "erreur", "coef-taux"]], ["Retrouver la valeur de départ", ["avant-*"]]],
     ["Hausse, baisse, coefficient multiplicateur (+ 5 % = × 1,05), × 0,8 = − 20 %, prix avant une hausse simple", "Taux d'évolution, prix avant une hausse, + 30 % puis − 30 %, salaire", "Évolutions successives, prix avant une baisse, taux, salaire"]);
   /* ---------- automatismes (autodnb) ---------- */
-  own("autodnb", { 1: [old("autodnb", 1, ["fractions", "puissances"]), old("autodnb", 1, ["pythagore", "evolution"]), old("autodnb", 2, ["equation"])],
-    2: [old("autodnb", 2, ["developper", "equation"]), old("autodnb", 2, ["identite"]), old("autodnb", 2, ["proba"]), old("autodnb", 1, ["evolution"])],
+  /* 13.12 soir (/contenu, règle « N1 = automatisme ») : niveau 1 = automatismes en une étape (src/fr_3e.js) ; les anciennes formes
+     du niveau 1 (deux étapes) passent au niveau 2. */
+  own("autodnb", { 1: [old("autodnb", 1, ["pourcentage", "proba-de"]), old("autodnb", 1, ["developper-simple", "equation-ax"]), old("autodnb", 1, ["irreductible", "puissance-negatif"])],
+    2: [old("autodnb", 2, ["fractions", "puissances"]), old("autodnb", 2, ["pythagore", "evolution"]), old("autodnb", 2, ["developper", "equation"]), old("autodnb", 2, ["identite"]), old("autodnb", 2, ["proba"])],
     3: [old("autodnb", 3, ["vitesse", "evolutions"]), old("autodnb", 3, ["image"]), old("autodnb", 3, ["fractions-puissances"]), old("autodnb", 2, ["developper"])] },
-    [["Calcul numérique (fractions, puissances, a² − b²)", ["fractions", "puissances", "fractions-puissances", "identite"]], ["Calcul littéral (développer, équation, image)", ["developper", "equation", "image"]], ["Grandeurs, évolutions, probabilités, Pythagore", ["pythagore", "evolution", "evolutions", "proba", "vitesse"]]],
-    ["Fractions, puissances de 10, Pythagore, évolution, équation", "Développer, équation, 102² − 98², probabilité, évolution", "Vitesse, évolutions successives, image, fractions et puissances, développer"]);
+    [["Calcul numérique (fractions, puissances, a² − b²)", ["fractions", "puissances", "fractions-puissances", "identite", "irreductible", "puissance-negatif", "pourcentage"]], ["Calcul littéral (développer, équation, image)", ["developper", "equation", "image", "developper-simple", "equation-ax"]], ["Grandeurs, évolutions, probabilités, Pythagore", ["proba-de", "pythagore", "evolution", "evolutions", "proba", "vitesse"]]],
+    ["Pourcentage, développer k(x + a), ax = b, fraction irréductible, puissance d'un négatif, probabilité (dé)", "Fractions, puissances de 10, Pythagore, évolution, développer, équation, 102² − 98², probabilité", "Vitesse, évolutions successives, image, fractions et puissances, développer"]);
 
   Object.assign(FRCH3, { ecrireP3, quotP, rebond, decomp3, conj, engr, bouq3, irred, irredDonne, IRR, RED, laquelleIrr, parQuoi, vfIrr, racMm, bact, coefTaux, avantSimple });
   __reg(Object.keys(L3).filter((k) => !__L0.has(k)), Object.keys(T3).filter((k) => !__T0.has(k)));

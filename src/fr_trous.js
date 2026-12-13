@@ -564,3 +564,74 @@
   /* leçons actives (FRX.reg ne les enregistre pas) */
   for (const d of DEFS) if (d.act) actReg({ [d.id]: d.act });
 })();
+
+/* 13.12 soir (/contenu ; enseignant : « applique la règle N1 = automatisme ») : automatismes de niveau 1 qui manquaient en 4e et
+   3e (trous du rapport tools/archive/analyse_automatismes_fr_13-12.md, rédaction maison) : conventions du calcul littéral
+   (3 × x = 3x, x + x + x, x × x, coefficients d'un produit), nombre pair 2n et impair 2n + 1, × et ÷ de deux fractions,
+   fraction-quotient (6 × 2/3), moyenne de quelques valeurs. Une étape, méthode connue, données mâchées, de tête.
+   Branchement : VARX[id][1], réservé aux classes FR indiquées ; si la classe a déjà ses propres niveaux pour la notion
+   (entrée f.only de fr_act.js), l'entrée est « only » elle aussi (sinon elle serait écartée du tirage). */
+(function () {
+  if (typeof FRX === "undefined" || typeof VARX === "undefined") return;
+  const { pk, N, F, FS, QN, GR, TR } = FRX;
+  const g2 = (a, b) => (b ? g2(b, a % b) : Math.abs(a));
+  const fr = (n, d) => { const g = g2(n, d); n /= g; d /= g; return d === 1 ? String(n) : "\\frac{" + n + "}{" + d + "}"; };
+  const choix = (q, opts, sol, ctx) => { const o = opts.slice(); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    const k = o.findIndex((x) => x[1]) + 1;
+    const x = QN(q + o.map((x, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + x[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
+      { ctx, canon: String(k), shownOk: true, traps: o.map((x, i) => (x[1] ? null : TR(i + 1, x[2] || "Relis la convention d'écriture."))).filter(Boolean) });
+    x.choix = o.length; return x; };
+  const L = () => pk(["x", "y", "a", "t", "n"]);
+  const A = {
+    /* reduire : conventions d'écriture (4e : 3 × x s'écrit 3x ; x + x = 2x ; x × x = x²) */
+    "conv-fois": () => { const a = R.int(2, 9), x = L();
+      return choix("Avec les conventions d'écriture, comment écrit-on " + M(a + " \\times " + x) + " ?", [[M(a + x), true], [M(x + "^{" + a + "}"), false, M(x + "^{" + a + "}") + " vaut " + M(x + " \\times " + x + " \\times \\dots") + " : " + a + " facteurs " + M(x) + "."], [M(a + " + " + x), false, "C'est un produit, pas une somme."], [M(a + x + "^2"), false, "Il n'y a qu'un seul facteur " + M(x) + " : pas de carré."]],
+        "On supprime le signe × entre un nombre et une lettre : " + M(a + " \\times " + x + " = " + a + x) + ".", "conv-fois"); },
+    "somme-repetee": () => { const k = R.int(3, 5), x = L(), s = Array(k).fill(x).join(" + ");
+      return choix("Écris plus simplement " + M(s) + ".", [[M(k + x), true], [M(x + "^{" + k + "}"), false, "Une somme répétée est un produit par " + k + ", pas une puissance."], [M(x + " + " + k), false, "On ajoute " + k + " fois " + M(x) + " : c'est " + M(k + " \\times " + x) + "."], [M((k + 1) + x), false, "Compte les termes : il y en a " + k + "."]],
+        M(s + " = " + k + " \\times " + x + " = " + k + x) + " (" + k + " fois " + M(x) + ").", "somme-repetee"); },
+    "produit-repete": () => { const k = R.int(2, 4), x = L(), s = Array(k).fill(x).join(" \\times ");
+      return choix("Écris plus simplement " + M(s) + ".", [[M(x + "^{" + k + "}"), true], [M(k + x), false, M(k + x) + " vaut " + M(Array(k).fill(x).join(" + ")) + " : c'est une somme."], [M(x + " + " + k), false, "C'est un produit de " + k + " facteurs " + M(x) + "."], [M(x + "^{" + (k + 1) + "}"), false, "Compte les facteurs : il y en a " + k + "."]],
+        "Un produit de " + k + " facteurs égaux à " + M(x) + " s'écrit " + M(x + "^{" + k + "}") + ".", "produit-repete"); },
+    "coef-produit": () => { const a = R.int(2, 9), b = R.int(2, 9), x = L(); if (a === b) return null;
+      return choix("Écris plus simplement " + M(a + " \\times " + x + " \\times " + b) + ".", [[M(a * b + x), true], [M(a + b + x), false, "On multiplie les nombres, on ne les ajoute pas."], [M(a + "" + b + x), false, "Les chiffres ne se collent pas : on calcule " + M(a + " \\times " + b) + "."], [M(a * b + " + " + x), false, "C'est un produit : " + M(a * b + " \\times " + x) + "."]],
+        "On regroupe les nombres : " + M(a + " \\times " + b + " = " + a * b) + ", donc " + M(a + " \\times " + x + " \\times " + b + " = " + a * b + x) + ".", "coef-produit"); },
+    /* litelab : nombre pair 2n, impair 2n + 1, entiers consécutifs (3e, trou n° 1 du rapport) */
+    "pair": () => choix(M("n") + " désigne un nombre entier. Quelle expression désigne toujours un nombre pair ?", [[M("2n"), true], [M("n + 2"), false, "Si " + M("n") + " est impair, " + M("n + 2") + " l'est aussi."], [M("2n + 1"), false, "C'est un nombre impair : un de plus qu'un nombre pair."], [M("n^2"), false, "Si " + M("n") + " est impair, " + M("n^2") + " est impair."]],
+      "Un nombre pair est un multiple de 2 : il s'écrit " + M("2n") + ".", "pair"),
+    "impair": () => choix(M("n") + " désigne un nombre entier. Quelle expression désigne toujours un nombre impair ?", [[M("2n + 1"), true], [M("n + 1"), false, "Si " + M("n") + " est impair, " + M("n + 1") + " est pair."], [M("2n"), false, "C'est un nombre pair (multiple de 2)."], [M("3n"), false, "Si " + M("n") + " est pair, " + M("3n") + " est pair."]],
+      "Un nombre impair vaut un de plus qu'un nombre pair : il s'écrit " + M("2n + 1") + ".", "impair"),
+    "consecutif": () => { const up = R.rand() < 0.5, b = up ? "2n + 1" : "2n";
+      return choix(M("n") + " désigne un nombre entier. Quel est l'entier qui vient juste " + (up ? "après" : "avant") + " " + M(b) + " ?", up ? [[M("2n + 2"), true], [M("2n + 1 + n"), false, "Juste après : on ajoute 1."], [M("3n + 1"), false, "Juste après : on ajoute 1 au nombre, pas " + M("n") + "."], [M("2n"), false, "C'est l'entier juste avant."]] : [[M("2n - 1"), true], [M("2n + 1"), false, "C'est l'entier juste après."], [M("n - 1"), false, "On enlève 1 à " + M("2n") + ", pas à " + M("n") + "."], [M("2n - 2"), false, "Juste avant : on enlève 1, pas 2."]],
+        "Deux entiers consécutifs diffèrent de 1 : " + M(up ? "2n + 1 + 1 = 2n + 2" : "2n - 1") + ".", "consecutif"); },
+    /* fracops : × et ÷ de deux fractions, en direct (3e, liste des automatismes) */
+    "fois-direct": () => { const [a, b] = pk([[2, 3], [3, 4], [1, 2], [2, 5], [3, 5], [5, 6], [4, 7]]), [c, d] = pk([[3, 5], [5, 7], [1, 3], [3, 4], [2, 9], [7, 2]]), v = (a * c) / (b * d);
+      if (a * c === b * d) return null;
+      return QN("Calcule " + M(fr(a, b) + " \\times " + fr(c, d)) + ". Donne le résultat sous forme d'une fraction simplifiée au maximum.", v,
+        "On multiplie les numérateurs entre eux et les dénominateurs entre eux : " + M("\\frac{" + a + " \\times " + c + "}{" + b + " \\times " + d + "} = " + F(v)) + ".",
+        { ctx: "fois-direct", guide: [GR("Résultat ?", v, M(F(v)) + ".")], traps: [TR((a + c) / (b + d), "On ne fait pas d'addition : numérateur × numérateur et dénominateur × dénominateur."), TR((a * d) / (b * c), "Ça, c'est la division : pour le produit, pas d'inverse.")] }); },
+    "div-direct": () => { const [a, b] = pk([[2, 3], [3, 4], [1, 2], [3, 5], [5, 6], [4, 9]]), [c, d] = pk([[1, 3], [3, 4], [2, 5], [5, 2], [1, 6], [2, 3]]), v = (a * d) / (b * c);
+      if (a * d === b * c || (a === c && b === d)) return null;
+      return QN("Calcule " + M(fr(a, b) + " \\div " + fr(c, d)) + ". Donne le résultat sous forme d'une fraction simplifiée au maximum.", v,
+        "Diviser par " + M(fr(c, d)) + ", c'est multiplier par son inverse " + M(fr(d, c)) + " : " + M(fr(a, b) + " \\times " + fr(d, c) + " = " + F(v)) + ".",
+        { ctx: "div-direct", guide: [GR("Résultat ?", v, M(F(v)) + ".")], traps: [TR((a * c) / (b * d), "On multiplie par l'INVERSE de la deuxième fraction."), TR((b * c) / (a * d), "C'est la deuxième fraction qu'on inverse, pas la première.")] }); },
+    "entier-fraction": () => { const [a, b] = pk([[2, 3], [3, 4], [2, 5], [5, 6], [3, 7], [4, 9], [3, 8]]), k = b * R.int(2, 5), v = (k * a) / b;
+      return QN("Calcule de tête " + M(k + " \\times " + fr(a, b)) + ".", v,
+        M(k + " \\times " + fr(a, b) + " = \\frac{" + k + " \\times " + a + "}{" + b + "} = " + (k / b) + " \\times " + a + " = " + N(v)) + ".",
+        { ctx: "entier-fraction", guide: [GR("Résultat ?", v, M(N(v)) + ".")], traps: [TR((k * a) / (k * b), "On multiplie seulement le numérateur par " + k + "."), TR(k / b, "Il reste à multiplier par " + a + ".")] }); },
+    /* diagr : moyenne directe de 3 ou 4 valeurs (4e et 3e, liste des automatismes) */
+    "moyenne-directe": () => { const n = pk([3, 4]); let v; do { v = Array.from({ length: n }, () => R.int(6, 19)); } while (v.reduce((s, x) => s + x, 0) % n || new Set(v).size < n);
+      const S = v.reduce((s, x) => s + x, 0), m = S / n, c = pk(["Notes d'un élève (sur 20)", "Températures relevées (en °C)", "Nombres de points marqués", "Durées d'attente (en min)"]);
+      return QN(c + " : " + M(v.join(" ; ")) + ". Calcule la moyenne de ces " + n + " valeurs.", m,
+        "Somme : " + M(v.join(" + ") + " = " + S) + " ; moyenne : " + M(S + " \\div " + n + " = " + N(m)) + ".",
+        { ctx: "moyenne-directe", guide: [GR("Somme des valeurs ?", S, M(S) + "."), GR("Moyenne ?", m, M(N(m)) + ".")], traps: [TR(S, "Il reste à diviser la somme par le nombre de valeurs (" + n + ")."), TR(S / (n + 1), "On divise par " + n + ", le nombre de valeurs.")] }); },
+  };
+  const own = (id, g) => ((VARX[id] && VARX[id][1]) || []).some((f) => !f.autoN1 && f.only && f.fr && f.fr.includes(g));
+  const brancher = (id, grades, ctxs) => { for (const g of grades) { const f = () => { for (let t = 0; t < 20; t++) { const q = A[pk(ctxs)](); if (q) return q; } return A[ctxs[0]](); };
+    f.fr = [g]; f.co = []; /* f.co vide : jamais dans les réserves (old) des autres classes */ f.autoN1 = true; Object.defineProperty(f, "only", { get: () => own(id, g) }); VARX[id] = VARX[id] || {}; VARX[id][1] = (VARX[id][1] || []).concat([f]); } };
+  brancher("reduire", [8, 9], ["conv-fois", "somme-repetee", "produit-repete", "coef-produit"]);
+  brancher("litelab", [9], ["pair", "impair", "consecutif"]);
+  brancher("fracops", [9], ["fois-direct", "div-direct", "entier-fraction"]);
+  brancher("diagr", [8, 9], ["moyenne-directe"]);
+  globalThis.AUTO_N1_FR = A; /* pour les pages de test */
+})();

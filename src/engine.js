@@ -610,6 +610,27 @@ function sceneKey(q) { const t = q ? String(q.q || "") + " " + (q.parts || []).m
 /* scène vue dans les 7 derniers jours (hors aujourd'hui exclu : aujourd'hui compte aussi) ; note une scène servie */
 function sceneStale(state, k) { const c = state && state.ctxDay; return !!(k && c && c["s:" + k] && c["s:" + k] >= addDays(day(), -6)); }
 function sceneNote(state, k) { if (k && state) (state.ctxDay = state.ctxDay || {})["s:" + k] = day(); }
+/* 13.12 soir (/contenu ; enseignant : « applique la règle N1 = automatisme », tous les systèmes) : N1 = automatisme de l'année
+   (une seule étape, méthode connue, données mâchées ; ni contexte long, ni « trouve l'erreur, puis… », ni calculatrice, ni deux
+   techniques enchaînées). Formes (ctx) retirées du niveau 1 et servies au niveau 2 (3 tirages sur 10 du niveau 2), par système
+   (« FR ») ou par classe (« FR9 », « CH11 ») ; les autres profils gardent leur tirage. Contrôle : tests/difficulte.html (cas
+   connus : tests/n1_auto_connus.js). Rapport : tools/archive/contenu_n1_automatisme_13-12.md. */
+const N1_VERS_N2 = {
+  /* 5e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
+  FR7: { aire1: ["compose"], angtri: ["double2", "proportion"], angtype: ["aiguille-minutes", "rapporteur-erreur"], automat: ["pyramide-mult"], dec10: ["erreur"], decadd: ["budget"], decmul: ["erreur", "tapis", "tissu"], diagr: ["v27-moy-saut"], disque: ["diametre-p"], distrib: ["dev-reduire"], divcrit: ["prochain-multiple"], eq1: ["eq-pb1"], filtre6: ["deux-criteres"], fracadd: ["budget", "erreur", "trois"], fractout: ["erreur"], hauteurs5: ["angle-hauteur"], mediatrice: ["perimetre-inverse"], motifs: ["plus-grande-etape", "quelle-etape", "suite-25"], multdiv: ["div-quotient"], parenth: ["erreur5", "sans-par"], pct: ["applique2"], perim: ["erreur"], prio: ["achat", "piscine", "taxi"], proba6: ["retrouver-effectif"], progcalc: ["expression", "remonter"], prop: ["nuage-coef"], reduire: ["red-erreur"], repere: ["sym-centre"], statfreq: ["angle"], tabform5: ["deux-tarifs"], uaire: ["comparer"], ulong: ["ruban"], vitesse: ["vit-duree"], volpave: ["escalier"] },
+  /* 4e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
+  FR8: { aire1: ["cadre", "perimetre-aire"], cos4e: ["adjacent", "angle", "hypotenuse"], dec10: ["inverse"], echelle: ["pave-reduit"], empil: ["compter-grand"], eq1: ["deuxcotes", "eq-pb2", "negatif"], eqfrac: ["croix", "diviser"], fracadd: ["manquant"], fracops: ["pb-frac4"], hauteurs5: ["obtus"], monomes: ["erreur"], ordgr: ["quotient"], pct: ["ecritures", "reste"], pow9: ["cube10-volume", "erreur"], premiers: ["compter-premiers", "pb-sachets", "simplifier-premiers"], probeq: ["pb-ax"], pyth: ["cerfvolant", "erreur", "mat"], pythfig: ["diag-carre"], pythrec: ["compter", "etagere", "trouverx"], quartiles: ["med-moy", "mediane-tableau"], racenc: ["calculatrice"], ratio: ["partconnue"], reduire: ["red-erreur", "red-perim", "red-valeur"], rel: ["moyenne"], reladd: ["erreur"], repere: ["longueur-lue", "pave3d"], thales4e: ["reciproque"], tradexpr: ["diff-prod-quot", "moitie-produit", "probleme-expr"], vol: ["canette", "conserve", "verre"], volcone: ["revol-diametre"] },
+  /* 3e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
+  FR9: { affine: ["pente", "taxi", "velo"], agrand: ["aire-racine"], cos4e: ["rampe", "tapis", "toboggan"], distrib: ["coef-double-distrib", "double1", "erreur"], divcrit: ["conjonction", "engrenage"], echelle: ["erreur"], eq1: ["decimaux", "erreur", "parentheses", "pense-nombre"], eq2fact: ["direct-plus"], factor: ["erreur-mise", "maximal1", "parenthese"], fimg: ["image-poly"], fracops: ["div-entier", "parenthese", "pb-frac4", "priorite", "rebond", "somme-rel4"], litelab: ["age", "aire-restante", "magie", "phrase3", "taxi"], parenth: ["erreur"], pctvar: ["avant-hausse"], pow9: ["erreur"], premiers: ["conjonction", "pb-rectangle", "pb-sachets"], proba: ["cible", "erreur", "freq-estimer", "remise"], proba2: ["deux-chemins"], puiss: ["erreur"], pyth: ["cath-arrondi", "erreur", "hyp-arrondi", "terrain"], quartiles: ["med-moy", "mediane-trajet"], rac: ["arrondi-mm", "erreur"], reduire: ["red-valeur"], repere: ["aire-lue", "sym-centre"], sci: ["dist-km", "mg", "um"], thales4e: ["charpente"], thalesrec: ["compter", "etagere"], ucomp: ["alu", "coccinelle", "erreur", "fourmi", "paresseux", "tortue"], valnum: ["deux"], volcone: ["erreur", "generatrice"] },
+  /* CH11 : N1 déclarés dont la règle exécutable (tools/diff_attr.py) donne N2 (deux étapes ou piège), là où il reste ≥ 3 formes au N1 */
+  CH11: { eq2disc: ["ramener1"] },
+  /* CH12 : N1 déclarés dont la règle exécutable (tools/diff_attr.py) donne N2 (deux étapes ou piège), là où il reste ≥ 3 formes au N1 (les 51 autres du 13.12 attendent de nouveaux automatismes : rapport) */
+  CH12: { bicarre: ["un-x-negatif"], f2formes: ["lire-k"], ineqfrac: ["carre-num", "comparer-1"], sysgraph: ["egaliser"], transf: ["point"], trigrel: ["cos-vers-sin"] },
+};
+function n1VersN2(id, p) {
+  if (!p || p.track === "mp") return null; const a = (N1_VERS_N2[p.system] || {})[id] || [], b = (N1_VERS_N2[p.system + p.grade] || {})[id] || [];
+  return a.length || b.length ? a.concat(b) : null;
+}
 function horsCO(state, id, q) {
   const p = state && state.profile;
   /* forme réservée à certaines classes : q.co = classes CO / Collège (grade), q.mp = classes MP (25.11, src/defis_sec2.js) */
@@ -1621,21 +1642,30 @@ const Engine = {
       return { ...P, id, d: 4, seed, code, spec: { kind: "multi" }, hint: P.hints[0] }; }
     // Pas de question triviale (règle du 14.11 : la trivialité fait décrocher) : tirage refait, de façon
     // déterministe (même code → même question), jusqu'à 6 essais ; le dernier est gardé quoi qu'il arrive.
+    /* 13.12 soir (/contenu, règle « N1 = automatisme », enseignant) : tirage d une forme du niveau Lv (variantes ou générateur), en fonction pour
+       pouvoir écarter du niveau 1 les formes qui ne sont pas des automatismes et les servir au niveau 2 (table N1_VERS_N2). */
+    const tire = (Lv) => {
+        let vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][Lv]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][Lv]) || []);
+        /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js) : entrée réservée à certaines classes du CO (fonction marquée f.co) : retirée du
+           tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
+           autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
+        /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
+        /* 06.12 : entrée réservée au MA2 (f.ma2) : retirée du tirage de tout autre profil, dont MA1 et « sans choix » (leur tirage reste identique) */
+        if (vs.some((f) => f.ma2)) { const Pm = prof || (typeof state !== "undefined" && state && state.profile) || null; if (!isMA2(Pm)) vs = vs.filter((f) => !f.ma2); }
+        if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && ((f.co && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)) || (f.fr && P0.system === "FR" && f.fr.includes(P0.grade)))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
+        const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
+        return vk ? vs[vk - 1]() : GEN[id](Lv);
+    };
+    const mv = n1VersN2(id, prof || (typeof state !== "undefined" && state && state.profile) || null);
     let q, keep = null;
     for (let k = 0; k < 6; k++) {
       if (k) R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0) + k * 15485863);
       // Variantes (variantes.js) : la forme d'origine ou une forme ajoutée, au hasard.
       /* 25.11 : VARX (variantes.js, audit 9e–10e) = formes ajoutées qui survivent aux modules de chapitre (ils vident VAR[id]). */
-      let vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][level]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][level]) || []);
-      /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js) : entrée réservée à certaines classes du CO (fonction marquée f.co) : retirée du
-         tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
-         autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
-      /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
-      /* 06.12 : entrée réservée au MA2 (f.ma2) : retirée du tirage de tout autre profil, dont MA1 et « sans choix » (leur tirage reste identique) */
-      if (vs.some((f) => f.ma2)) { const Pm = prof || (typeof state !== "undefined" && state && state.profile) || null; if (!isMA2(Pm)) vs = vs.filter((f) => !f.ma2); }
-      if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && ((f.co && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)) || (f.fr && P0.system === "FR" && f.fr.includes(P0.grade)))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
-      const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
-      q = vk ? vs[vk - 1]() : GEN[id](level);
+      let q0 = null;
+      if (mv && level === 2 && R.rand() < Math.min(0.3, 0.1 * mv.length) /* 13.12 soir : part proportionnelle (une forme déplacée = 10 %, 30 % au plus) ; 30 % fixes écrasaient les autres techniques (disque 5e) */) for (let j = 0; j < 40 && !q0; j++) { const c = tire(1); if (c && mv.includes(c.ctx)) q0 = c; }
+      if (!q0) { q0 = tire(level); if (mv && level === 1) for (let j = 0; j < 40 && q0 && mv.includes(q0.ctx); j++) q0 = tire(1); }
+      q = q0;
       q.q = tidy(q.q); q.sol = tidy(q.sol);
       if (trivialQ(q, k)) continue;
       if (!answerShown(q)) { keep = null; break; }
@@ -1653,6 +1683,12 @@ const Engine = {
     if (q.spec && q.spec.kind === "value" && /notation scientifique/.test(q.q) && !/^Calcule : /.test(q.q)) {
       q.spec = { ...q.spec, sci: true };
       if (!q.canon) { const e = Math.floor(Math.log10(Math.abs(q.spec.value)) + 1e-9), a = +(q.spec.value / 10 ** e).toFixed(8); q.canon = String(a).replace(".", ",") + "*10^" + e; }
+    }
+    /* 13.12 soir (corrige_valeur c12, N1 à choix numéroté) : le corrigé d'une question à choix numéroté cite la bonne option,
+       « Réponse : (2) non. », comme les choix plus anciens (« (2) symétrie axiale »), s'il ne cite pas déjà son numéro. */
+    if (q.choix && q.spec && q.spec.kind === "value" && Number.isInteger(q.spec.value) && typeof q.sol === "string" && !new RegExp("\\(" + q.spec.value + "\\)").test(q.sol)) {
+      const lab = new RegExp("<br>\\s*\\(" + q.spec.value + "\\)\\s*(?:&nbsp;)?\\s*([\\s\\S]*?)(?:<br|$)").exec(String(q.q || "")); /* jusqu'au <br> suivant : « < » peut être dans la formule */
+      if (lab && (lab[1].match(/\\\(/g) || []).length === (lab[1].match(/\\\)/g) || []).length && !/Écris son numéro|Tape/.test(lab[1])) q.sol = q.sol.replace(/\s*$/, "") + " Réponse : (" + q.spec.value + ") " + lab[1].trim().replace(/[.;]$/, "") + ".";
     }
     return { ...q, id, d: level, seed, code, hint: plainTeX((HINT_VAR_AVANT.has(id) && hintVar(id, q)) || q.hint || hintVar(id, q) || hintFit(HINTS[id], q)) };
   },

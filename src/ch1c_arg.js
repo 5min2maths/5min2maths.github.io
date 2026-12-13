@@ -183,10 +183,11 @@
   const CE = {
     1: [
       /* conjecture « … est premier pour tout n » : plus petit contre-exemple */
-      () => { const F = pk(PRIMEF), p = pk(F.ps), f = F.f(p), n = firstFail(f, F.from); if (n === null || n < 2) return null; const v = f(n), sf = smallestFactor(v);
+      () => { const F = pk(PRIMEF), p = pk(F.ps), f = F.f(p), n = firstFail(f, F.from); if (n === null || n < 2 || n === F.from) return null; /* 13.12 : le premier essai échoue = trivial */ const v = f(n), sf = smallestFactor(v);
         return QN("Conjecture : « pour tout entier " + M("n \\ge " + F.from) + ", le nombre " + M(F.t(p)) + " est premier ». Quel est le plus petit contre-exemple " + M("n") + " ?", n,
           "On teste " + M("n = " + F.from) + ", " + M(F.from + 1) + "… : " + (n - F.from <= 7 ? [...Array(n - F.from + 1).keys()].map((i) => M(f(F.from + i))).join(", ") : [0, 1, 2].map((i) => M(f(F.from + i))).join(", ") + ", …, " + M(f(n - 1)) + " sont premiers") + ". Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + " n'est pas premier. Un seul contre-exemple suffit : la conjecture est fausse.",
-          { ctx: "premier-" + F.t(1).replace(/[^a-z0-9]/g, ""), guide: [GS("Calcule la valeur pour " + M("n = " + n) + ".", v, M(v) + "."), GS("Est-elle première ? Donne son plus petit diviseur premier.", sf, M(v + " = " + sf + " \\cdot " + v / sf) + "."), GS("Plus petit contre-exemple " + M("n") + " ?", n, M(n) + ".")],
+          { ctx: "premier-" + F.t(1).replace(/[^a-z0-9]/g, ""), guide: [GS("Commence par " + M("n = " + F.from) + " : que vaut " + M(F.t(p)) + " ?", f(F.from), M(f(F.from)) + (isP(f(F.from)) ? ", premier : on continue." : ".")), /* 13.12 soir (pas à pas mâché : l'étape donnait n) : l'élève cherche lui-même le premier n qui échoue */
+            GS("Continue avec " + M("n = " + (F.from + 1)) + ", " + M(F.from + 2) + "… jusqu'à une valeur qui n'est pas première. Plus petit contre-exemple " + M("n") + " ?", n, "Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + ", pas premier.")],
             traps: [TR(v, "On demande la valeur de n, pas celle de l'expression."), TR(n + 1, "Teste aussi les valeurs plus petites."), n - 1 >= F.from ? TR(n - 1, "Pour n = " + (n - 1) + ", on obtient " + f(n - 1) + ", qui est premier.") : null] }); },
       /* lequel est un contre-exemple */
       () => { const v = pk(["sq", "eq", "pair4"]);
