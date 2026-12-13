@@ -714,6 +714,15 @@ function calcNotion(id) {
   return n && n.theme in CALC_THEME ? CALC_THEME[n.theme] : true;
 }
 /* Pour une réponse précise : txt = consigne (énoncé + intitulé de la partie), own = déclaration "oui" | "non" éventuelle. */
+/* 13.12 soir : un résultat n'est exigé (N1–N2) que s'il s'écrit comme on l'admet (entier, décimal, fraction, a√b, aπ) ;
+   sinon (ln 8, intégrale…) l'élève doit pouvoir taper l'expression (« 3ln(2) »). Tolérance 1e-9 (valeurs stockées à 9 chiffres), dénominateurs ≤ 1000 (≤ 60 pour π et √c, c ≤ 50) : peu de faux « écrivables ». */
+function finEcrivable(v) {
+  if (typeof v !== "number" || !isFinite(v)) return false;
+  const rat = (x, D) => { for (let d = 1; d <= D; d++) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-9 * Math.max(1, Math.abs(x * d))) return true; } return false; };
+  if (rat(v, 1000) || rat(v / Math.PI, 60)) return true;
+  for (let c = 2; c <= 50; c++) { let sq = true; for (let f = 2; f * f <= c; f++) if (c % (f * f) === 0) { sq = false; break; } if (sq && rat(v / Math.sqrt(c), 60)) return true; }
+  return false;
+}
 function calcPermis(id, txt, spec, own) {
   if (own === "oui" || own === "non") return own === "oui";
   if (CALC_SANS.test(txt)) return false;
@@ -1391,7 +1400,11 @@ const Engine = {
       if (sp.frac) sp.final = true;
       if (sp.kind !== "value" || sp.sci || sp.final) return;
       /* 02.12 (log-4 : « valeur exacte avec log ») : une valeur exacte demandée avec log ou ln s'écrit avec log ou ln (« log(3000) ») : pas de « résultat seul » */
-      if (calcPermis(id, txt, sp, own) === false && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
+      /* 13.12 soir (enseignant, commentaires litconv-1 et perim-2 ; tableau des cas validé) : calculatrice permise ≠ calcul tapé accepté.
+         Le calcul tapé n'est accepté qu'aux N3 et défis (vrais problèmes : la chaîne de calculs est une réponse) et quand un arrondi
+         est demandé (spec.round : le champ sert de calculatrice, π·3² au centième) ; aux N1 (automatismes) et N2 (application
+         directe), le résultat est exigé, sauf permission explicite de la question (own === "oui"). */
+      if ((calcPermis(id, txt, sp, own) === false || (!step && own !== "oui" && !sp.round && !(q.d >= 3) && finEcrivable(sp.value))) && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
     };
     mark(q.spec, txt0, q.calcul);
     (q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));
