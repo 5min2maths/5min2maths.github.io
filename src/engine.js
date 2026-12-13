@@ -951,6 +951,23 @@ const Engine = {
 
   // Notions du programme jusqu'à l'année de l'élève. Années précédentes : vues. Année en cours : « à venir » ;
   // elles s'ouvrent dans l'ordre du référentiel (unlock), sans rien demander à l'élève.
+  /* 13.12 (auteur : « quand j'explore au hasard, à quelles classes s'adresse la question ? si plusieurs, les indiquer ») :
+     classes du MÊME système où la notion est « de l'année » (catalog → current) et où cette forme n'est pas écartée (horsCO,
+     testé sur ce tirage). Libellés de SYSTEMS ; aucune classe MP (filière à part). */
+  classesFor(id, q, profile) {
+    const sys = (profile && profile.system) || "CH", S = (typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN[sys]) || SYSTEMS[sys];
+    if (!S || (profile && profile.track === "mp")) return [];
+    const out = []; let prevHors = false; /* notion présente l'année d'avant, mais cette forme y était écartée */
+    for (const [g, lab] of S.grades) {
+      const p = sys === "FR" ? { system: "FR", grade: g, track: g >= 10 ? "lycee" : "college" } : { system: "CH", grade: g, track: "college", niv: g >= 14 ? "R" : undefined };
+      let n = null; try { n = this.catalog(p).find((c) => c.id === id); } catch (e) { n = null; }
+      const hors = !!(n && q && horsCO({ profile: p }, id, q));
+      /* forme qui n'entre qu'à partir de cette classe (HORS_FR, HORS_CO… : ex. probtot de 1re, forme de Tle) : comptée dans la première classe où elle est permise */
+      if (n && !hors && (n.current || prevHors)) out.push({ grade: g, label: lab });
+      prevHors = !!(n && hors);
+    }
+    return out;
+  },
   catalog(profile) {
     /* 25.11 soir (décision de l'enseignant : « distinguer normal et renforcé en 3e–4e ») : au Collège de Genève, 3e et 4e,
        les notions niv: "R" (MA2, niveau renforcé) ne sont proposées qu'aux élèves de MA2. Sans choix : MA1. */

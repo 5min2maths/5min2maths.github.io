@@ -4244,7 +4244,11 @@ function screenRandom(back) {
     try { q = Engine.make(state, id, d, 1 + Math.floor(Math.random() * 1e9)); } catch (e) { q = null; }
   }
   if (!q) { toast("Pas de question tirée : réessaie."); back(); return; }
-  renderQuestion(q, { eyebrow: "🎲 Au hasard · " + q.code + " · niveau " + q.d, onDone: () => 0, onNext: () => screenRandom(back) });
+  /* 13.12 (auteur : « à quelles classes s'adresse la question ? si plusieurs, les indiquer ») : Engine.classesFor ; révision = notion
+     d'une année antérieure tirée dans le catalogue de la classe du profil */
+  let pour = ""; try { const cl = Engine.classesFor(q.id, q, state.profile), own = state.profile.grade, nom = (g) => ((SYSTEMS[state.profile.system] || {}).grades || []).concat(((typeof SYSTEMS_HIDDEN !== "undefined" && SYSTEMS_HIDDEN[state.profile.system]) || {}).grades || []).find((x) => x[0] === g);
+    pour = cl.length ? " · pour : " + cl.map((c) => c.label).join(", ") + (cl.some((c) => c.grade === own) ? "" : " (révision en " + ((nom(own) || [0, "ta classe"])[1]) + ")") : " · révision (années antérieures)"; } catch (e) { pour = ""; }
+  renderQuestion(q, { eyebrow: "🎲 Au hasard · " + q.code + " · niveau " + q.d + pour, onDone: () => 0, onNext: () => screenRandom(back) });
 }
 // Consultation d'une question par son code : adresse …/#q-eq2disc-2-k3f (rien n'est enregistré).
 function showCode() {
