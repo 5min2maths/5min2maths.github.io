@@ -605,7 +605,7 @@
       () => { const v = LT(), p = R.int(2, 6), q = nz(-5, 5), r = nz(-6, 9), x = nz(-5, 6); const s = p * x + p * q - r * x; if (r === p || !s) return null;
         return QN("Les expressions " + M("A = " + p + "(" + v + sg(q) + ")") + " et " + M("B = " + mono(r, v) + sg(s)) + " ne sont pas équivalentes. Pour quelle valeur de " + M(v) + " prennent-elles pourtant la même valeur ?", x,
           M(p + v + sg(p * q) + " = " + mono(r, v) + sg(s)) + " donne " + M(mono(p - r, v) + " = " + (s - p * q)) + ", donc " + M(v + " = " + x) + ". Vérification : " + M("A = B = " + (p * (x + q))) + ".",
-          { ctx: "meme-valeur", guide: [GR("Développe " + M("A") + " : terme constant ?", p * q, M(p + " \\cdot " + q + " = " + p * q) + "."), GR("Équation " + M(mono(p - r, v) + " = " + (s - p * q)) + " : " + M(v) + " ?", x, M(v + " = " + x) + ".")],
+          { ctx: "meme-valeur", guide: [GR("Développe " + M("A") + " : terme constant ?", p * q, M(p + " \\cdot " + q + " = " + p * q) + "."), GR("Écris l'équation " + M("A = B") + ". Les " + M(v) + " regroupés à gauche, quel est leur coefficient ?", p - r, M(p + v + sg(p * q) + " = " + mono(r, v) + sg(s)) + ", " + M(mono(p - r, v) + " = " + (s - p * q)) + "."), GR(M(v) + " ?", x, M(v + " = " + x) + ".")],
             traps: [TR(r6((s - q) / (p - r)), "Développe d'abord A : " + p + " multiplie aussi " + q + "."), TR(-x, "Attention aux signes en isolant " + v + ".")] }); },
       () => { const v = LT(), a = nz(-6, 7), b = nz(-6, 7); if (a === b || a === -b) return null;
         const s = a + b, p = a * b;
