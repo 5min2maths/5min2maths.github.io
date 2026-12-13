@@ -65,7 +65,8 @@ try {
   {
     const c1 = P("CH", 12), f4 = P("FR", 8), f3 = P("FR", 9), co11 = P("CH", 11), co9 = P("CH", 9);
     const r1 = Referentiel.find(c1, "1.AL.02b"), r2 = Referentiel.find(f4, "4e.NC.03"), r3 = Referentiel.find(f3, "3e.PF.02"), r4 = Referentiel.find(co11, "11FA3.08"), r5 = Referentiel.find(P("CH", 10), "10GM2.01"); /* 30.11 : codes du référentiel cycle */
-    ok(r1 && Referentiel.forms(r1, "idrem") && Referentiel.forms(r1, "idrem").join() === "completer", "22. 1re Collège : 1.AL.02b (reconnaître une identité) ne tire que « completer » d'idrem");
+    /* 13.12 (/contenu, audit 1re) : 1.AL.02b a maintenant 3 formes d'idrem (completer, completer-carre, carre-k) ; le filtre reste testé (pas « coef ») */
+    ok(r1 && Referentiel.forms(r1, "idrem") && Referentiel.forms(r1, "idrem").includes("completer") && !Referentiel.forms(r1, "idrem").includes("coef"), "22. 1re Collège : 1.AL.02b (reconnaître une identité) ne tire que ses formes d'idrem (completer…, pas coef)");
     ok(r2 && Referentiel.forms(r2, "sci") && Referentiel.forms(r2, "sci").includes("nm") && !Referentiel.forms(r2, "sci").includes("grand"), "22. 4e FR : 4e.NC.03 (préfixes) : conversions nano… seulement");
     ok(r3 && Referentiel.forms(r3, "linfn") && Referentiel.forms(r3, "linfn").every((c) => /^pourcentage|composition/.test(c)), "22. 3e FR : 3e.PF.02 (pourcentage d'évolution) : formes « pourcentage »");
     ok(r4 && !Referentiel.plan(co11, r4).some(([id]) => id === "probeq"), "22. CO : 11FA3.08 (problème du 2e degré) ne tire pas les problèmes du 1er degré de probeq");
