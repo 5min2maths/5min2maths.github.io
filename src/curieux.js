@@ -2235,8 +2235,8 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "couloirs", fam: "paradoxe", uses: ["disque"], outil: "le périmètre du cercle : 2πr ; s'éloigner de 1,22 m du centre allonge chaque demi-tour de π × 1,22 m.",
     make() {
       const k = pk([1, 2, 3, 4, 5, 7]), v = Math.round(2 * Math.PI * 1.22 * k * 10) / 10;
-      return { titre: "Le départ décalé", q: "Sur une piste d'athlétisme, chaque couloir mesure " + M("1{,}22\\ \\text{m}") + " de large. Pour un tour complet, la piste comporte deux virages, qui forment ensemble un cercle. Le coureur du couloir " + (k + 1) + " court " + k + " couloir" + (k > 1 ? "s" : "") + " plus à l'extérieur que celui du couloir 1.",
-        bet: { q: "De combien faut-il avancer son départ pour que les deux courent la même distance ?", choices: ["De moins d'un mètre", "De plusieurs mètres", "Pas besoin, les lignes droites sont les mêmes"], good: 1 },
+      return { titre: "Le départ décalé", q: "Sur une piste d'athlétisme, chaque couloir mesure " + M("1{,}22\\ \\text{m}") + " de large. Sur un 400 m, chaque coureur fait un tour complet en restant dans son couloir. Ce tour comporte deux virages, qui forment ensemble un cercle. Le coureur du couloir " + (k + 1) + " court " + k + " couloir" + (k > 1 ? "s" : "") + " plus à l'extérieur que celui du couloir 1.",
+        /* 13.12 (commentaire de l'auteur cur-couloirs-3yh) : un tour complet dans son couloir (400 m) ; sur 800 m, les coureurs se rabattent après le premier virage */ bet: { q: "De combien faut-il avancer son départ pour que les deux courent la même distance sur ce tour ?", choices: ["De moins d'un mètre", "De plusieurs mètres", "Pas besoin, les lignes droites sont les mêmes"], good: 1 },
         calc: { label: "Avance au départ (en m, au dixième)", value: v, round: 0.1 },
         reveal: "Seuls les virages changent : le rayon augmente de " + M(N(1.22 * k) + "\\ \\text{m}") + ", donc la longueur du cercle de " + M("2\\pi \\cdot " + N(1.22 * k) + " \\approx " + N(v)) + " m. C'est pour cela que les départs du 400 m sont en escalier !" };
     } });
