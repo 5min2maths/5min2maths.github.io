@@ -354,7 +354,7 @@
             traps: [TX(addP(mulP(X1(1), lin(a, -1)), neg(X1(k, { x: 2 })), [[m, {}]]), "Le " + M("-" + k) + " multiplie aussi " + M(m) + " : " + M("-" + k + " \\cdot " + m + " = -" + k * m) + ".")] }); },
       () => { const a = R.int(1, 3), b = nz(-4, 4), c = R.int(1, 3), d = nz(-4, 4), e = nz(-5, 5), P2 = norm([[c, { x: 2 }], [d, { x: 1 }], [e, {}]]), L = mulP(lin(a, b), P2);
         return Qx("Développe et réduis : " + M("(" + tex(lin(a, b)) + ")(" + tex(P2) + ")") + ".", L, "6 produits, puis on réduit : " + M(tex(L)) + ".",
-          { ...red, ctx: "degre3", guide: [GX("Multiplie " + M(tex(lin(a, b).slice(0, 1))) + " par chaque terme de la deuxième parenthèse :", mulP(lin(a, 0), P2), M(tex(mulP(lin(a, 0), P2))) + ".", "reduced"), GX("Puis " + M(b) + " par chaque terme ; additionne et réduis :", L, M(tex(L)) + ".", "reduced")],
+          { ...red, ctx: "degre3", guide: [GX("Multiplie " + M(tex(lin(a, b).slice(0, 1))) + " par chaque terme de la deuxième parenthèse :", mulP(lin(a, 0), P2), M(tex(mulP(lin(a, 0), P2))) + ".", "reduced"), GX("Développe la partie avec " + M(b) + " et réduis l'ensemble :", L, M(tex(L)) + ".", "reduced")],
             traps: [TX(norm([[a * c, { x: 3 }], [b * e, {}]]), "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième : 6 produits.")] }); },
     ],
   };

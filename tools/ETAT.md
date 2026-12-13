@@ -186,6 +186,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   7 lignes à 3–5 formes → 10–11 formes, ≥ 3 par niveau (formes ≥ 9 : 70 → 80 %) ; sonde 10/42 → 13/42 ; must.py corrigé (R6).
   À décider : planche controle/audit_1c_13-12 (10 cartes). Passage 2 : 12 lignes à 6–8, 10 notions < 3 vrais N3, portée 11e
   en 1re. Rapport archive/contenu_audit1c_13-12.md.
+- **13.12 (/contenu n° 2, pas à pas mâchés, agent/contenu2, non fusionnée)** : ≈ 3 900 formes à pas à pas (N2–N3, défis, tous
+  profils) ; 65 vraies mâchées ou trop grosses (≈ 1,7 %) : **34 corrigées** (MP3 équations irrationnelles / rationnelles / log,
+  homogrec, eqrat, probrat, inter-calc, angles plat, volumes-egaux…), **31 en 1re Collège** (ch1c_sys/eq/arg, à faire plus tard,
+  liste dans le rapport). Contrôle `enonces.html#section=pas_a_pas_maches` (seuil 0 nouveau, 21 connus listés). À décider : optim prix,
+  derivseconde paramètre, eqratmp produit-croix, droiteparam axe. Rapport archive/contenu_mache_13-12.md.
 - **13.12 (/contenu, tri 11e suite, agent/contenu, non fusionnée)** : 9 cartes appliquées (ucomp selon la règle + 3 N3 neufs ;
   cercthales N1 neuf diametre-circ ; litinterp N3 neuf programmes-egaux ; 28 exceptions écrites avec raison dans diff_attr.json) ;
   eqverif combien-x2 écarté en 11e (CO_X.hors ; 10e inchangée : ref_co exige 4 formes au N3) ; vrais N3 factor 3, ucomp 5, eq2fact 4, pythrec 3,

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12).
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -573,6 +573,71 @@ try {
     info.push("CH" + g + " : " + n + " questions à technique nommée"); state = keep; }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== pas_a_pas_maches (13.12, /contenu, chantier « pas à pas mâchés ») ======== */
+/* Règle de l'enseignant (13.12) : une étape de pas à pas ne donne jamais l'astuce ni le résultat intermédiaire décisif
+   (« fausse réussite »), et n'enchaîne pas plusieurs opérations (14h33, sys3 : « un élève qui ne sait pas ne saura pas
+   faire plus avec l'indication »). Une étape = une décision de l'élève. Contrôle sur N2, N3 et défis (N1 = application
+   directe, permis), tous les profils (CH, MP, FR), 10 tirages par notion et niveau :
+   (A) ÉQUATION RÉDUITE AFFICHÉE : la consigne montre « c·x = r » dont la solution est la réponse de l'étape (ou de la
+       suivante), alors que r ou c n'est ni dans l'énoncé ni une réponse d'une étape précédente (rappel permis) ;
+   (B) VALEUR SUIVANTE AFFICHÉE : un nombre écrit après « = » dans la consigne est la réponse d'une étape suivante, sans
+       venir de l'énoncé ni d'une étape précédente ;
+   (C) ÉTAPE TROP GROSSE : au moins 3 verbes d'action différents, ou 2 enchaînés par « puis ».
+   SEUIL : 0 nouveau cas. Les cas connus et non corrigés sont listés dans CONNUS (clé notion|forme|critère) avec leur
+   raison ; la liste ne peut que diminuer : tout ajout doit être décidé et daté ici (jamais un seuil relevé en silence).
+   Fichiers de 1re Collège (ch1c_*.js, riche_1c.js) : chantier d'un autre agent (13.12), cas listés pour plus tard. */
+Lot.section("pas_a_pas_maches", { html: `<pre id="out">en cours</pre>` }, function () {
+const F1C = "1re Collège (ch1c_*.js), chantier d'un autre agent le 13.12 : à corriger plus tard";
+const CONNUS = {
+  "sys2|fraction|A": F1C + " (ch1c_sys.js, équation réduite donnée)", "sys2|combin|A": F1C + " (ch1c_sys.js)", "sys2|fracsys|A": F1C + " (ch1c_sys.js)",
+  "sys2|droite|A": F1C + " (ch1c_sys.js)", "sys2|droite|B": F1C + " (ch1c_sys.js)", "sys2|verif-param|A": F1C + " (ch1c_sys.js)", 
+  "sysprob|poches|A": F1C + " (ch1c_sys.js)", "sysprob|nombres|A": F1C + " (ch1c_sys.js)", 
+  "sys3|parabole|A": F1C + " (ch1c_sys.js)", "sys2|subst-isoler|A": F1C + " (ch1c_sys.js)", "sysprob|tirelire|A": F1C + " (ch1c_sys.js)",
+  "eq1|parametre|A": F1C + " (ch1c_eq.js, membre de droite donné)", "eq1|parametre|B": F1C + " (ch1c_eq.js)",
+  "eq1|carres-elimines|C": F1C + " (ch1c_eq.js, deux opérations)", "eq2|carre-ramener|C": F1C + " (ch1c_eq.js, trois opérations)", "eq2fact|frac-coef|C": F1C + " (ch1c_eq.js, deux opérations)",
+  "probeq|reduction|A": F1C + " (ch1c_eq.js ; faux positif probable : coefficient demandé à l'étape 1)", "eqfrac|deuxfractions|A": F1C + " (ch1c_eq.js ; faux positif probable : rappel des étapes 1–2)",
+  "fracconv|per1|A": "faux positif : « Donc 9x = a » rappelle l'étape 1 (10x − x = a, calculé par l'élève) ; méthode du chapitre au N2",
+  "fracconv|per2|A": "faux positif : idem (100x − x)", "fracconv|permixte|A": "faux positif : idem (100x − 10x)",
+};
+const PR = [["4C", { system: "CH", grade: 15, track: "college" }], ["2C", { system: "CH", grade: 13, track: "college" }], ["1C", { system: "CH", grade: 12, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["9e", { system: "CH", grade: 9, track: "college" }],
+  ["MP4", { system: "CH", grade: 15, track: "mp" }], ["MP1", { system: "CH", grade: 12, track: "mp" }],
+  ["Tle", { system: "FR", grade: 12, track: "college" }], ["2nde", { system: "FR", grade: 10, track: "college" }], ["3e", { system: "FR", grade: 9, track: "college" }], ["5e", { system: "FR", grade: 7, track: "college" }], ["6e", { system: "FR", grade: 6, track: "college" }]];
+const st = (x) => String(x || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+const num = (s) => +String(s).replace(/\{,\}/g, ".").replace(",", ".").replace(/[−–]/g, "-").replace(/\s/g, "");
+const NUM = "-?\\s*\\d+(?:(?:\\{,\\}|[.,])\\d+)?";
+const nums = (t) => [...String(t).replace(/\{,\}/g, ",").replace(/−/g, "-").matchAll(/-?\d+(?:,\d+)?/g)].map((m) => Math.abs(+m[0].replace(",", ".")));
+const reduite = (a, v) => { for (const m of a.replace(/−/g, "-").matchAll(new RegExp("(?:^|[^\\w^{}.,])(" + NUM + ")?\\s*(?:\\\\cdot\\s*)?([a-zA-Z])\\s*=\\s*(" + NUM + ")(?![\\d{,]|\\s*[a-zA-Z(]|\\s*\\\\(?!\\)))", "g"))) {
+    if (/[+\-−]$/.test(a.slice(0, m.index + 1).replace(/\s+$/, ""))) continue; /* membre de gauche qui n'est pas un monôme (« x^2 + bx + c = 0 ») */
+    const c = m[1] === undefined ? 1 : m[1].replace(/\s/g, "") === "-" ? -1 : num(m[1]), r = num(m[3]); if (!isFinite(c) || !isFinite(r) || !c) continue;
+    if (Math.abs(c * v - r) < 1e-6 * Math.max(1, Math.abs(r))) return { s: m[0].trim(), c, r }; } return null; };
+const eqVals = (a) => { const o = []; for (const m of a.matchAll(/\\\((.*?)\\\)/g)) for (const k of m[1].replace(/\{,\}/g, ",").replace(/−/g, "-").matchAll(/=\s*(-?\d+(?:,\d+)?)(?![\d,]|\s*[a-zA-Z(^]|\s*\\(?!\)))/g)) o.push(+k[1].replace(",", ".")); return o; };
+const VERBES = /\b(écris|pose|résous|développe|factorise|regroupe|chasse|multiplie|divise|ramène|isole|élève|calcule|simplifie|remplace|soustrais|additionne|élimine|réduis|transforme|utilise|fais|exprime|mets|cherche|trouve)\b/gi;
+const out = [], hits = {}, pas = new Set(), vus = new Set(); let n = 0;
+for (const [nm, p] of PR) { let ids; try { ids = Engine.catalog(p).filter((c) => GEN[c.id]).map((c) => c.id); } catch (e) { out.push("EXC catalogue " + nm); continue; }
+  for (const id of ids) { const kid = nm + "|" + id; if (vus.has(kid)) continue; vus.add(kid);
+    for (const d of [2, 3, 4]) for (let s = 1; s <= 10; s++) { let q; try { q = Engine.build(id, d, s * 131 + 7, p); } catch (e) { continue; } if (!q || (q.d || d) < 2) continue; n++;
+      const fk = id + "|" + (q.ctx || "?"), lst = [q.guide || [], ...(q.parts || []).map((x) => x.guide || [])];
+      if (lst.some((G) => G.length)) pas.add(fk);
+      const qn = new Set(nums(st(q.q)));
+      for (const G of lst) G.forEach((g, k) => { const a = st(g.ask);
+        const plain = a.replace(/\\\(.*?\\\)/g, " "), vb = new Set((plain.match(VERBES) || []).map((w) => w.toLowerCase()));
+        if (vb.size >= 3 || (vb.size >= 2 && /\bpuis\b/i.test(plain))) (hits[fk + "|C"] = hits[fk + "|C"] || [nm, a]);
+        if (!g.spec || g.spec.kind !== "value" || !isFinite(g.spec.value)) return; const v = +g.spec.value;
+        const prev = new Set(G.slice(0, k).filter((h) => h.spec && h.spec.kind === "value").map((h) => Math.abs(+h.spec.value)));
+        const known = (w) => Math.abs(w) === 1 || qn.has(Math.abs(w)) || prev.has(Math.abs(w));
+        const nx = G[k + 1] && G[k + 1].spec && G[k + 1].spec.kind === "value" ? +G[k + 1].spec.value : null;
+        const rd = reduite(a, v) || (nx !== null && isFinite(nx) ? reduite(a, nx) : null);
+        if (rd && !(known(rd.r) && known(rd.c))) (hits[fk + "|A"] = hits[fk + "|A"] || [nm, a]);
+        const later = G.slice(k + 1).filter((h) => h.spec && h.spec.kind === "value" && isFinite(h.spec.value)).map((h) => +h.spec.value);
+        if (eqVals(a).some((w) => !known(w) && Math.abs(w) >= 2 && later.some((l) => Math.abs(l - w) < 1e-9))) (hits[fk + "|B"] = hits[fk + "|B"] || [nm, a]);
+      }); } } }
+const nouveaux = Object.keys(hits).filter((k) => !(k in CONNUS)), gueris = Object.keys(CONNUS).filter((k) => !(k in hits));
+nouveaux.forEach((k) => out.push("ÉCHEC pas à pas mâché ou trop gros (" + k + ", " + hits[k][0] + ") : " + hits[k][1].slice(0, 160)));
+gueris.forEach((k) => out.push("info : cas connu plus relevé (" + k + ") : le retirer de CONNUS"));
+out.unshift((nouveaux.length ? "ÉCHEC " : "OK ") + n + " questions N2–N3/défi, " + pas.size + " formes à pas à pas, " + Object.keys(hits).length + " cas relevés dont " + Object.keys(CONNUS).length + " connus (seuil : 0 nouveau)");
+Object.keys(hits).filter((k) => k in CONNUS).forEach((k) => out.push("  connu " + k + " : " + CONNUS[k]));
+document.getElementById("out").textContent = out.join("\n");
 });
 Lot.lance();
 </script>

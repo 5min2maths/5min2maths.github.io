@@ -273,7 +273,7 @@
         }
         if (!ok) return null;
         return Qv(FI + M("\\frac{" + n + " + " + fT(a, b) + "}{" + fT(c, e) + "}"), qv(res), M("\\frac{" + qT(top) + "}{" + fT(c, e) + "} = " + qT(top) + " \\cdot " + fT(e, c) + " = " + qT(res)) + ".",
-          { ctx: "etagee", guide: [GS("Le numérateur : " + M(n + " + " + fT(a, b)) + " = ?", qv(top), M(qT(top)) + "."), GS("Puis on divise par " + M(fT(c, e)) + " (on multiplie par " + M(fT(e, c)) + ") : résultat ?", qv(res), M(qT(res)) + ".")],
+          { ctx: "etagee", guide: [GS("Le numérateur : " + M(n + " + " + fT(a, b)) + " = ?", qv(top), M(qT(top)) + "."), GS("Divise ce numérateur par " + M(fT(c, e)) + " : résultat ?", qv(res), "Diviser par " + M(fT(c, e)) + ", c'est multiplier par " + M(fT(e, c)) + " : " + M(qT(res)) + ".")],
             traps: [TR(qv(qm(top, [c, e])), "La grande barre est une division : on multiplie par l'inverse " + M(fT(e, c)) + "."), TR(qv(qd([n + a, b], [c, e])), M(n) + " vaut " + M(fT(n * b, b)) + " : écris-le sur " + M(b) + " avant d'additionner.")] }); },
       () => { const [a, b] = pk([[2, 5], [3, 4], [2, 3], [3, 5], [5, 8]]), [c, e] = pk([[3, 4], [1, 3], [2, 5], [1, 4], [3, 8], [2, 3]]), m = pk([200, 400, 600, 1200, 2400, 3000]), N0 = b * e * m, got = N0 / b * a, spent = got / e * c;
         if (!Number.isInteger(spent)) return null;
