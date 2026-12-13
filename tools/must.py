@@ -62,7 +62,7 @@ def attributs(cl):
         if k.startswith(cl + "|"):
             no = k.split("|")[1]
             notions.add(no)
-            if 3 in v.get("niv", []) and diff_attr.regle(v, k) == 3:
+            if 3 in v.get("niv", []) and diff_attr.regle(v, no) == 3:
                 n3[no] = n3.get(no, 0) + 1
     manque = sorted(no for no in notions if n3.get(no, 0) < 3)
     return (sum(1 for v in F if v.get("source") == "lu"), len(F), n_div, len(notions) - len(manque), len(notions), manque)
