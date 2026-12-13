@@ -102,7 +102,7 @@
           { ctx: "de-" + ev[2], guide: [GS("Combien de faces conviennent ?", f, fav.join(", ") + " : " + M(f) + "."), GS("Probabilité" + FA + " ?", f / fc, M(FS(f, fc)) + ".")],
             traps: [TR(f / 6, "Ce dé a " + fc + " faces, pas 6."), TR(1 / fc, "Plusieurs faces conviennent : compte-les toutes.")] }); },
       () => { const w = pk(["MATHEMATIQUES", "PROBABILITE", typeof Engine !== "undefined" && Engine.curProf && Engine.curProf.system === "FR" ? "FRANCE" : "GENEVE", "STATISTIQUE", "ALGEBRE", "GEOMETRIE"]) /* 08.12 (/contenu) : en France, « FRANCE » au lieu de « GENEVE » (même tirage en Suisse) */, voy = [...w].filter((c) => "AEIOUY".includes(c)).length, n = w.length;
-        return Qv("On écrit chaque lettre du mot " + w + " sur un carton, et on tire un carton au hasard. Quelle est la probabilité de tirer une voyelle ?" + FA, voy / n,
+        return Qv("On écrit chaque lettre du mot " + w + " sur un carton, et on tire un carton au hasard. Quelle est la probabilité de tirer au hasard une voyelle ?" + FA, voy / n,
           M(voy) + " voyelles sur " + M(n) + " lettres : " + M(FS(voy, n)) + ".",
           { ctx: "mot", guide: [GS("Nombre de cartons ?", n, M(n) + "."), GS("Nombre de voyelles (avec les répétitions) ?", voy, M(voy) + "."), GS("Probabilité" + FA + " ?", voy / n, M(FS(voy, n)) + ".")],
             traps: [TR(6 / 26, "On tire parmi les lettres du mot, pas parmi l'alphabet."), TR(voy / (n - voy), "Favorables sur TOUS les cas possibles.")] }); },
@@ -128,25 +128,25 @@
           { ctx: "pieces", guide: [GS("Nombre d'issues (" + M("2^" + k) + ") ?", tot, M(tot) + "."), GS("Combien d'issues ont exactement " + m + " pile ?", C, M(C) + "."), GS("Probabilité" + FA + " ?", C / tot, M(FS(C, tot)) + ".")],
             traps: [TR(1 / (k + 1), "Les nombres de piles (0 à " + k + ") ne sont pas équiprobables."), TR(1 / tot, "Plusieurs issues conviennent (la position des piles varie).")] }); },
       () => { const r = R.int(2, 5), b = R.int(2, 6), n = r + b;
-        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " bleues. On tire une boule, on la remet, puis on en tire une deuxième. Quelle est la probabilité d'obtenir deux rouges ?" + FA, (r * r) / (n * n),
+        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " bleues. On tire au hasard une boule, on la remet, puis on en tire une deuxième. Quelle est la probabilité d'obtenir deux rouges ?" + FA, (r * r) / (n * n),
           "Avec remise : " + M("\\frac{" + r + "}{" + n + "} \\cdot \\frac{" + r + "}{" + n + "} = " + FS(r * r, n * n)) + ".",
           { ctx: "remise", guide: [GS("Probabilité d'une rouge au 1er tirage" + FA + " ?", r / n, M(FS(r, n)) + "."), GS("Deux rouges (on multiplie sur l'arbre)" + FA + " ?", (r * r) / (n * n), M(FS(r * r, n * n)) + ".")],
             traps: [TR((2 * r) / n, "Sur un arbre, on multiplie les probabilités le long d'un chemin."), TR((r * (r - 1)) / (n * (n - 1)), "La boule est remise : le 2e tirage se fait avec la même urne.")] }); },
     ],
     3: [
       () => { const r = R.int(3, 6), b = R.int(2, 5), n = r + b;
-        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " vertes. On tire deux boules sans remise. Quelle est la probabilité d'obtenir deux boules rouges ?" + FA, (r * (r - 1)) / (n * (n - 1)),
+        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " vertes. On tire au hasard deux boules sans remise. Quelle est la probabilité d'obtenir deux boules rouges ?" + FA, (r * (r - 1)) / (n * (n - 1)),
           M("\\frac{" + r + "}{" + n + "} \\cdot \\frac{" + (r - 1) + "}{" + (n - 1) + "} = " + FS(r * (r - 1), n * (n - 1))) + ".",
           { ctx: "sans-remise-rr", guide: [GS("1re rouge" + FA + " ?", r / n, M(FS(r, n)) + "."), GS("2e rouge sachant la 1re rouge (il reste " + (n - 1) + " boules)" + FA + " ?", (r - 1) / (n - 1), M(FS(r - 1, n - 1)) + "."), GS("Deux rouges" + FA + " ?", (r * (r - 1)) / (n * (n - 1)), M(FS(r * (r - 1), n * (n - 1))) + ".")],
             traps: [TR((r * r) / (n * n), "Sans remise : au 2e tirage, il reste une rouge et une boule de moins."), TR((r / n) + ((r - 1) / (n - 1)), "Le long d'un chemin de l'arbre, on multiplie.")] }); },
       () => { const r = R.int(2, 6), b = R.int(2, 5), n = r + b, v = (2 * r * b) / (n * (n - 1));
-        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " vertes. On tire deux boules sans remise. Quelle est la probabilité d'obtenir une boule de chaque couleur ?" + FA, v,
+        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " vertes. On tire au hasard deux boules sans remise. Quelle est la probabilité d'obtenir une boule de chaque couleur ?" + FA, v,
           "Rouge puis verte ou verte puis rouge : " + M("2 \\cdot \\frac{" + r + " \\cdot " + b + "}{" + n + " \\cdot " + (n - 1) + "} = " + FS(2 * r * b, n * (n - 1))) + ".",
           { ctx: "sans-remise-rv", guide: [GS("Rouge puis verte" + FA + " ?", (r * b) / (n * (n - 1)), M("\\frac{" + r + "}{" + n + "} \\cdot \\frac{" + b + "}{" + (n - 1) + "} = " + FS(r * b, n * (n - 1))) + "."), GS("Verte puis rouge : même valeur. Total" + FA + " ?", v, M(FS(2 * r * b, n * (n - 1))) + ".")],
             traps: [TR((r * b) / (n * (n - 1)), "Il y a deux chemins : rouge-verte ET verte-rouge."), TR((2 * r * b) / (n * n), "Sans remise : le 2e tirage se fait parmi " + (n - 1) + " boules.")] }); },
       () => { const r = R.int(3, 6), b = R.int(2, 5), n = r + b, num = r * (r - 1) + b * (b - 1), den = n * (n - 1);
         if (r === b) return null;
-        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " bleues. On tire deux boules sans remise. Quelle est la probabilité d'obtenir deux boules de la même couleur ?" + FA, num / den,
+        return Qv("Une urne contient " + M(r) + " boules rouges et " + M(b) + " bleues. On tire au hasard deux boules sans remise. Quelle est la probabilité d'obtenir deux boules de la même couleur ?" + FA, num / den,
           "Deux rouges ou deux bleues : " + M("\\frac{" + r * (r - 1) + " + " + b * (b - 1) + "}{" + den + "} = " + FS(num, den)) + ".",
           { ctx: "meme-couleur", guide: [GS("Deux rouges" + FA + " ?", (r * (r - 1)) / den, M(FS(r * (r - 1), den)) + "."), GS("Deux bleues" + FA + " ?", (b * (b - 1)) / den, M(FS(b * (b - 1), den)) + "."), GS("Total" + FA + " ?", num / den, M(FS(num, den)) + ".")],
             traps: [TR((r * (r - 1)) / den, "N'oublie pas le cas « deux bleues »."), TR((r * r + b * b) / (n * n), "Sans remise : le dénominateur est " + n + " · " + (n - 1) + ".")] }); },
@@ -164,7 +164,7 @@
       () => P("Un club de 10 membres organise son assemblée.", [["a) Nombre de façons d'élire un président et un secrétaire", 90], ["b) Nombre de poignées de main si chacun salue tout le monde", 45], ["c) Nombre de matchs d'un tournoi aller-retour entre les membres", 90]], ["Rôles différents : l'ordre compte.", "Poignées : chaque paire une fois, on divise par 2."], "a) " + M("10 \\cdot 9 = 90") + " ; b) " + M("\\frac{10 \\cdot 9}{2} = 45") + " ; c) " + M("45 \\cdot 2 = 90") + "."),
     ],
     proba: [
-      () => P("Une urne contient 5 boules rouges et 3 vertes. On tire deux boules sans remise." + FA, [["a) P(deux rouges)", 20 / 56], ["b) P(deux vertes)", 6 / 56], ["c) P(une de chaque couleur)", 30 / 56]], ["Arbre : 5/8 puis 4/7 pour deux rouges.", "c) = 1 − a) − b)."], "a) " + M("\\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{5}{14}") + " ; b) " + M("\\frac{3}{8} \\cdot \\frac{2}{7} = \\frac{3}{28}") + " ; c) " + M("1 - \\frac{5}{14} - \\frac{3}{28} = \\frac{15}{28}") + "."),
+      () => P("Une urne contient 5 boules rouges et 3 vertes. On tire au hasard deux boules sans remise." + FA, [["a) P(deux rouges)", 20 / 56], ["b) P(deux vertes)", 6 / 56], ["c) P(une de chaque couleur)", 30 / 56]], ["Arbre : 5/8 puis 4/7 pour deux rouges.", "c) = 1 − a) − b)."], "a) " + M("\\frac{5}{8} \\cdot \\frac{4}{7} = \\frac{5}{14}") + " ; b) " + M("\\frac{3}{8} \\cdot \\frac{2}{7} = \\frac{3}{28}") + " ; c) " + M("1 - \\frac{5}{14} - \\frac{3}{28} = \\frac{15}{28}") + "."),
       () => P("On lance deux dés équilibrés et on additionne les points." + FA, [["a) P(somme = 7)", 6 / 36], ["b) P(somme ≥ 10)", 6 / 36], ["c) P(somme ≠ 7)", 30 / 36]], ["Tableau 6 × 6 : 36 issues.", "c) contraire de a)."], "a) " + M("\\frac{6}{36} = \\frac{1}{6}") + " ; b) 10 : 3, 11 : 2, 12 : 1, soit " + M("\\frac{6}{36} = \\frac{1}{6}") + " ; c) " + M("1 - \\frac{1}{6} = \\frac{5}{6}") + "."),
     ],
   };

@@ -594,7 +594,7 @@
       plus: [{ d: "\\(E(X) = 4\\). Que vaut \\(E(3X + 2)\\) ?", ans: 14, ok: "E(aX + b) = a · E(X) + b = 3 · 4 + 2 = 14 : chaque valeur est multipliée par 3 puis augmentée de 2, la moyenne aussi.", no: "Multiplie l'espérance par 3, puis ajoute 2." },
         { d: "\\(V(X) = 5\\). Que vaut \\(V(3X + 2)\\) ?", ans: 45, ok: "V(aX + b) = a² · V(X) = 9 · 5 = 45 : le facteur compte au carré, le + 2 ne disperse pas.", no: "La variance est un carré d'écarts : le facteur 3 compte au carré, et le + 2 ne change rien." },
         { d: "\\(V(X) = 6{,}25\\). Que vaut l'écart-type \\(\\sigma(X)\\) ?", ans: 2.5, ok: "σ(X) = √V(X) = √6,25 = 2,5 : l'écart-type est dans l'unité des valeurs.", no: "L'écart-type est la racine carrée de la variance." }],
-      predict: { q: "On lance un dé : sur un 6, tu gagnes 12 CHF, sinon rien. En moyenne, une partie rapporte…", choices: ["2 CHF", "6 CHF", "12 CHF"], good: 0,
+      predict: { q: "On lance un dé équilibré : sur un 6, tu gagnes 12 CHF, sinon rien. En moyenne, une partie rapporte…", choices: ["2 CHF", "6 CHF", "12 CHF"], good: 0,
         why: "12 · 1/6 + 0 · 5/6 = 2 CHF : l'espérance pondère chaque gain par sa probabilité." },
       defis: ["On paie un prix d'entrée, puis on lance deux pièces : deux piles → on reçoit 6 CHF, un seul pile → 2 CHF, aucun → rien. Règle le prix pour que le jeu soit équitable (espérance du gain net nulle).", "X prend les valeurs 1, 2 et 3 avec les probabilités 0,2 ; 0,45 et p. Règle p pour que ce soit une loi de probabilité."],
       play: slide({
@@ -615,7 +615,7 @@
       retiens: { regle: "Schéma de Bernoulli : \\(n\\) épreuves identiques et indépendantes, chacune un succès avec la probabilité \\(p\\). \\(X\\) = nombre de succès suit \\(B(n \\,;\\, p)\\) : \\(P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}\\), où \\(\\binom{n}{k}\\) compte les chemins de l'arbre avec \\(k\\) succès. \\(E(X) = np\\)." },
       predict: { q: "On lance 3 fois une pièce. Combien de chemins de l'arbre donnent exactement 2 piles ?", choices: ["3", "2", "6"], good: 0,
         why: "PPF, PFP et FPP : 3 chemins, c'est le coefficient binomial (3 ; 2). Chacun a la probabilité 0,5³, donc P(X = 2) = 3 · 0,125 = 3/8." },
-      defis: ["X suit la loi binomiale B(5 ; 0,3) : 5 épreuves, succès avec la probabilité 0,3. Sélectionne la valeur de k la plus probable.", "On lance un dé n fois. Règle n pour que P(au moins un 6) dépasse 50 %, avec n le plus petit possible."],
+      defis: ["X suit la loi binomiale B(5 ; 0,3) : 5 épreuves, succès avec la probabilité 0,3. Sélectionne la valeur de k la plus probable.", "On lance un dé équilibré n fois. Règle n pour que P(au moins un 6) dépasse 50 %, avec n le plus petit possible."],
       play: slide({
         ctl: (s) => [s ? { k: "n", lab: "Nombre de lancers n", min: 1, max: 10 } : { k: "k", lab: "Nombre de succès k", min: 0, max: 5 }],
         init: (s) => (s ? { n: 1 } : { k: 4 }),
@@ -712,15 +712,15 @@
     },
     probaxiomes: {
       retiens: { regle: "Issues équiprobables : \\(P(A) = \\frac{\\text{cas favorables}}{\\text{cas possibles}}\\). Réunion : \\(P(A \\cup B) = P(A) + P(B) - P(A \\cap B)\\).", exemple: ["Deux dés, somme 7 : 6 couples sur 36, \\(P = \\frac{1}{6}\\).", "\\(P(A \\cup B) = 0{,}5 + 0{,}4 - 0{,}2 = 0{,}7\\)"] },
-      predict: { q: "On lance deux dés et on additionne. Quelle somme est la plus probable ?", choices: ["7", "12", "elles sont toutes aussi probables"], good: 0,
+      predict: { q: "On lance deux dés équilibrés et on additionne. Quelle somme est la plus probable ?", choices: ["7", "12", "elles sont toutes aussi probables"], good: 0,
         why: "7 s'obtient de 6 façons (1 + 6, 2 + 5, …, 6 + 1) ; 12 d'une seule (6 + 6). Les 36 couples sont équiprobables, pas les sommes." },
-      defis: ["On lance deux dés. Probabilité d'obtenir une somme de 7 ? (fraction acceptée)", "\\(P(A) = 0{,}5\\), \\(P(B) = 0{,}4\\) et \\(P(A \\cap B) = 0{,}2\\). Que vaut \\(P(A \\cup B)\\) ?"],
+      defis: ["On lance deux dés équilibrés. Probabilité d'obtenir une somme de 7 ? (fraction acceptée)", "\\(P(A) = 0{,}5\\), \\(P(B) = 0{,}4\\) et \\(P(A \\cap B) = 0{,}2\\). Que vaut \\(P(A \\cup B)\\) ?"],
       play: toi(["Compte les couples (dé 1 ; dé 2) de somme 7 parmi les 36", "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"],
         [W(1 / 6, "6 couples sur 36 : (1 ; 6), (2 ; 5), (3 ; 4), (4 ; 3), (5 ; 2), (6 ; 1). P = 6/36 = 1/6."), W(0.7, "0,5 + 0,4 − 0,2 = 0,7 : l'intersection est retirée une fois.")]),
     },
     probarbre: {
       retiens: { regle: "Le long d'un chemin de l'arbre, on multiplie les probabilités. Avec remise, l'urne est la même au 2e tirage ; sans remise, il y a un objet de moins.", exemple: ["3 rouges, 2 bleues, avec remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{3}{5} = 0{,}36\\).", "Sans remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{2}{4} = 0{,}3\\)."] },
-      predict: { q: "Une urne contient 2 boules rouges et 3 bleues. On tire deux boules avec remise. La probabilité de tirer deux rouges vaut…", choices: ["2/5 · 2/5 = 0,16", "2/5 + 2/5", "2/5"], good: 0,
+      predict: { q: "Une urne contient 2 boules rouges et 3 bleues. On tire au hasard deux boules avec remise. La probabilité de tirer deux rouges vaut…", choices: ["2/5 · 2/5 = 0,16", "2/5 + 2/5", "2/5"], good: 0,
         why: "Sur l'arbre, le chemin rouge puis rouge a la probabilité 2/5 · 2/5 : le long d'un chemin, on multiplie." },
       defis: ["Urne : 3 boules rouges et 2 bleues. Deux tirages avec remise : probabilité de tirer deux rouges ?", "Même urne, deux tirages sans remise : probabilité de tirer deux rouges ?"],
       play: toi(["Avec remise, chaque tirage donne rouge avec la probabilité 3/5", "Sans remise : 3/5 au 1er tirage, puis il reste 2 rouges sur 4"],

@@ -195,7 +195,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "des", fam: "paradoxe", uses: ["proba"], outil: "les probabilités : on compte les cas favorables parmi les 36 cas également probables.",
     make() {
       const s = pk([5, 6, 8, 9, 10]), fav = 6 - Math.abs(7 - s), g = gcd(fav, 36);
-      return { titre: "La somme des deux dés", q: "On lance deux dés et on additionne les points. Ton ami parie sur " + M(s) + ", toi sur " + M(12) + ".",
+      return { titre: "La somme des deux dés", q: "On lance deux dés équilibrés et on additionne les points. Ton ami parie sur " + M(s) + ", toi sur " + M(12) + ".",
         bet: { q: "Qui a le plus de chances de gagner ?", choices: ["Toi (12)", "Ton ami (" + s + ")", "C'est pareil : toutes les sommes se valent"], good: 1 },
         calc: { label: "Probabilité d'obtenir une somme de " + s + " (fraction)", value: fav / 36 },
         reveal: "Il y a " + M("6 \\cdot 6 = 36") + " résultats également probables (dé 1, dé 2). Pour 12, un seul : (6 ; 6). Pour " + s + " : " + fav + " cas, donc " + M("\\frac{" + fav + "}{36}" + (g > 1 ? " = \\frac{" + fav / g + "}{" + 36 / g + "}" : "")) + ". La somme 7 est la plus fréquente (6 cas)." };
@@ -2705,7 +2705,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "jeude", fam: "arnaque", uses: ["proba"], outil: "la moyenne des gains (espérance) : chaque face d'un dé équilibré sort en moyenne 1 fois sur 6 ; gain moyen = (1 + 2 + … + 6) ÷ 6 = 3,5.",
     make() {
       const m = pk([4, 5]), n = pk([20, 50, 100]), v = (m - 3.5) * n;
-      return { titre: "Le stand du dé", q: "À la kermesse, un stand propose : tu mises " + m + " jetons, tu lances un dé, et tu récupères autant de jetons que le nombre affiché. « Tu peux gagner jusqu'à 6 jetons ! » Tu joues " + n + " fois.",
+      return { titre: "Le stand du dé", q: "À la kermesse, un stand propose : tu mises " + m + " jetons, tu lances un dé équilibré, et tu récupères autant de jetons que le nombre affiché. « Tu peux gagner jusqu'à 6 jetons ! » Tu joues " + n + " fois.",
         bet: { q: "En moyenne, sur toutes ces parties…", choices: ["tu gagnes des jetons", "tu en perds", "c'est équilibré"], good: 1 },
         calc: { label: "Jetons perdus en moyenne sur " + n + " parties", value: v },
         reveal: "En moyenne, un lancer rapporte " + M("\\frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3{,}5") + " jetons, pour une mise de " + m + ". Tu perds donc " + M(N(m - 3.5)) + " jeton par partie en moyenne, soit environ " + M(N(m - 3.5) + " \\cdot " + n + " = " + N(v)) + " jetons. Le stand gagne toujours à la longue : c'est le principe de tous les jeux d'argent." };
