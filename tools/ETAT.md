@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 13.12.2026 (/contenu, audit 1re Collège passage 1 : attributs, vrais N3, 7 lignes).
+Dernière mise à jour : 13.12.2026 soir (/contenu figures N1, agent/contenu2 : 38 formes N1 figurées).
 
 ## Cap
 
@@ -39,6 +39,8 @@ Ne pas toucher à itemRating ni aux gemmes sans décision. Classes de France : p
 
 **Utiles seulement** : là où l'élève doit se représenter la situation. Jamais pour l'analytique ni le produit scalaire,
 jamais viser un taux de couverture. **Contrôle de réalisation à 360 px avant toute fusion** (3D surtout).
+13.12 soir : formes N1 de géométrie sans figure (scan `suivi/scans/2026-12-13_geometrie_sans_figure.tsv`) : 38/82 figurées,
+32 sans besoin, 12 FR plus tard (rapport `tools/archive/contenu_figures_n1_13-12.md`) ; restent les 112 N2 du scan.
 La passe 3e–4e Collège du 11.12 a été **annulée** (revert 4a7ff02 : repères illisibles, figures inutiles).
 geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de pavé ni de volume de pyramide de cycle) ;
 notion sphère : retirer les questions sur les plans (sans sphère).
@@ -181,6 +183,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 soir (/contenu figures N1, agent/contenu2, non fusionnée)** : 82 formes N1 « configuration nommée sans figure » triées
+  (scan 2026-12-13) : **38 figurées** (CH 12 : 9e médiatrice, bissectrice, parallélogramme ; 10e egalite ; 11e probeq isocele ;
+  1C angle extérieur, cath-exact, hauteur-angle — FR 26 : cos4e, thales4e, hauteurs5, pyth 3e…), 32 sans besoin (QCM de cours,
+  conservation, analytique…), 12 FR pour plus tard ; jamais au N3 (sansFig). Nouvelles figures `src/geo.js` (GF.bisect, medi…).
+  À voir : planche `controle/figures_n1_13-12/` (38 formes × 3 tirages). Rapport : `tools/archive/contenu_figures_n1_13-12.md`.
 - **13.12 soir (/contenu, audit 1re Collège passage 1, agent/contenu, non fusionnée)** : 605 formes CH12 lues (632 avec les neuves),
   `--controle` CH12 dans run_tests ; divergences 250 → 188 (cas nets, 3 exceptions R1) ; 22 formes neuves → **vrais N3 14 → 32/42**,
   7 lignes à 3–5 formes → 10–11 formes, ≥ 3 par niveau (formes ≥ 9 : 70 → 80 %) ; sonde 10/42 → 13/42 ; must.py corrigé (R6).

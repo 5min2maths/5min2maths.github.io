@@ -153,7 +153,7 @@ const FRFIN = {}; // noms partagés entre les morceaux de ce fichier (build.py :
       () => { const s = dec1(6, 17); const h = rnd(s / 2, 6); if (Math.round(s * 10) % 2) return null;
         return QD(who() + " place un point " + M("M") + " sur la médiatrice du segment " + M("[AB]") + " et mesure : " + M("MA + MB = " + N(s)) + " cm. Combien mesure " + M("MB") + " (en cm) ?", h,
           M("M") + " est sur la médiatrice de " + M("[AB]") + " : " + M("MA = MB") + ". Les deux longueurs sont égales et ont pour somme " + M(N(s)) + " : " + M("MB = " + N(s) + " \\div 2 = " + N(h)) + " cm.",
-          { ctx: "somme", guide: [GD("Que vaut " + M("MA - MB") + " ?", 0, "0 : " + M("MA = MB") + "."), GD(M("MB") + " (en cm) ?", h, M(N(h)) + " cm.")],
+          { ctx: "somme", fig: medFig("M sur la médiatrice de [AB]", { M: 1 }), guide: [GD("Que vaut " + M("MA - MB") + " ?", 0, "0 : " + M("MA = MB") + "."), GD(M("MB") + " (en cm) ?", h, M(N(h)) + " cm.")],
             traps: [TD(s, "C'est la somme des deux longueurs ; elles sont égales."), TD(2 * s, "MA et MB sont égales : chacune vaut la moitié de la somme.")] }); },
     ],
     2: [
