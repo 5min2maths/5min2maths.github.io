@@ -172,7 +172,7 @@ const RECALC_FR = (() => {
   DF("bissec6", /xOy = (\d+)° et yOt = (\d+)° (?:sont adjacents|ont le même sommet O et le côté \[Oy\) en commun)/, (g, lab) => { const [a, b] = g.map(nn); return /uOy/.test(lab) ? a / 2 : /yOv/.test(lab) ? b / 2 : /uOv/.test(lab) ? a / 2 + b / 2 : null; });
   DF("bissec6", /\(angle plat xOz\)\. xOy = (\d+)°/, (g, lab) => { const a = nn(g[0]), b = 180 - a; return /yOz/.test(lab) ? b : /uOy/.test(lab) ? a / 2 : /uOv/.test(lab) ? a / 2 + b / 2 : null; });
   DF("bissec6", /l'angle Â mesure (\d+)° et l'angle B̂ mesure (\d+)°/, (g, lab) => { const [A, B] = g.map(nn), C = 180 - A - B; if (C <= 0) return NaN; return /Ĉ/.test(lab) ? C : /BAD/.test(lab) ? A / 2 : /ADB/.test(lab) ? 180 - B - A / 2 : null; });
-  DF("bissec6", /angle au centre mesure (\d+)°\. On partage/, (g, lab) => { const a = nn(g[0]); return /premier partage/.test(lab) ? a / 2 : /petit morceau à la fin/.test(lab) ? a / 4 : /toute la/.test(lab) ? 360 / (a / 4) : null; });
+  DF("bissec6", /dont l.angle mesure (\d+)° \(le sommet de l.angle est au centre\)\. On partage/, /* 13.12 : énoncé reformulé (plus d« angle au centre » en 6e) */ (g, lab) => { const a = nn(g[0]); return /premier partage/.test(lab) ? a / 2 : /petit morceau à la fin/.test(lab) ? a / 4 : /toute la/.test(lab) ? 360 / (a / 4) : null; });
 
   /* ======================= filtre6 (6e) : tableau relu dans le TeX (item.raw) ======================= */
   const rowsOf = (raw) => { const m = /\\hline([\s\S]*?)\\end\{array\}/.exec(raw); if (!m) return null; return m[1].split("\\\\").map((r) => r.split("&").map((c) => c.replace(/\\text\{([^}]*)\}/, "$1").replace(/\{,\}/g, ",").replace(/\\,/g, "").trim())).filter((r) => r.length === 5).map((r) => [r[0], ...r.slice(1).map(nn)]); };
