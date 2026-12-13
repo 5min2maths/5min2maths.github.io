@@ -270,3 +270,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 - **11.12 soir, PUBLIÉ** (4b46f18, étiquette pub-2026-12-11-1923, suite complète verte). Remarques de l'enseignant sur la planche
   10e : repere longueur-lue au N1, grandmanq r-aire au N3 seul et tri-meme-aire au N2 (c39548f) ; planche 2e Collège pas encore vue.
+
+### 13.12 soir, À FAIRE EN PREMIER le 14.12 : calcul tapé accepté (commentaires litconv-1-6map1c, perim-2-2wounk)
+Décision de l'enseignant : « il ne faut pas accepter le calcul pour une question comme ça ». Cause : spec.final n'est posé
+par Engine.finalize que si calcPermis === false (calculatrice interdite) ; « calculatrice permise » et « calcul tapé accepté »
+sont confondus. Ampleur (sonde tests/_calcacc.html, 11 profils CH/FR, 6 tirages) : 4488 questions à valeur sur 8188 (55 %)
+acceptent « 5·5^2 » comme réponse. Précision de l'enseignant (20 h 35) : « pas forcément, tout dépend de l'énoncé » → PAS de règle globale : décider selon la consigne (« Calcule », « Combien », « Quelle est la longueur » = résultat exigé ; « Écris le calcul / l'expression », valeur exacte, ordre de grandeur = calcul ou forme admise), règle par motif d'énoncé + exceptions par notion, tableau des cas montré à l'enseignant avant d'appliquer. 20 h 40 : « en réponse à un problème c'est ok de donner la chaîne de calculs » → problèmes (plusieurs étapes, typiquement N3 / problèmes en contexte) = chaîne de calculs acceptée ; application directe (perim-2 « périmètre 26, largeur 4, longueur ? », litconv-1) = résultat exigé ; automatismes (N1, « 5a² si a = 3 ») = résultat exigé, toujours. Trou vérifié (20 h 45) : format demandé « fraction irréductible » (spec.frac) sans final → 6/8 et 1/2+1/4 ACCEPTÉS (seul le décimal est refusé) ; avec final tout est bien refusé. Règle : un format demandé dans l énoncé est toujours exigé (frac ⇒ final), même si la calculatrice est permise. VALIDÉ par l enseignant (13.12, 20 h 50) : « format demandé toujours exigé ». Garder les écritures légitimes
+(notation scientifique a·10^n pour sci/scicalc, puissance si spec.pow, √, π, fractions irréductibles), tests questions + suite.

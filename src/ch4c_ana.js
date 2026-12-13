@@ -2049,7 +2049,7 @@ const CH4C = {}; // noms partagés entre les morceaux de ce fichier (build.py : 
           M("|q| < 1") + " : la série converge et " + M("S = \\frac{u_0}{1 - q} = \\frac{" + a + "}{1 - " + par(q) + "} = " + fT(S)) + ".",
           { ctx: "somme-infinie", guide: [GS(M("1 - q") + " ?", r6(1 - q), M(fT(r6(1 - q))) + "."), GS("Somme ?", S, M(fT(S)) + ".")],
             traps: [TR(a / (1 + q), "S = u₀ ÷ (1 − q)."), TR(a * q / (1 - q), "Le premier terme est " + a + " (il compte aussi)."), TR(a / q, "S = u₀ ÷ (1 − q).")] }); },
-      () => { const two = R.rand() < 0.6, ab = two ? R.int(10, 98) : R.int(1, 9); if (ab % 11 === 0 || (two && ab < 10)) return null; const pre = R.rand() < 0.4 ? R.int(1, 9) : 0, d = two ? 99 : 9, v = r6(pre / 10 + (pre ? ab / (10 * d) : ab / d));
+      () => { const two = R.rand() < 0.6, ab = two ? R.int(10, 98) : R.int(1, 9); if (ab % 11 === 0 || (two && ab < 10)) return null; const pre = R.rand() < 0.4 ? R.int(1, 9) : 0, d = two ? 99 : 9, v = pre ? (pre * d + ab) / (10 * d) : ab / d; /* 13.12 soir : valeur exacte (avant : r6, 0,222222222 au lieu de 2/9) */
         const tx = pre ? "0{,}" + pre + "\\overline{" + ab + "}" : "0{,}\\overline{" + ab + "}";
         return QN("Écris le nombre périodique " + M(tx) + " sous forme de fraction irréductible.", v,
           M(pre ? tx + " = \\frac{" + pre + "}{10} + \\frac{1}{10} \\cdot 0{,}\\overline{" + ab + "}" : tx) + " ; " + M("0{,}\\overline{" + ab + "} = \\frac{" + ab + "}{" + nb(10 ** (two ? 2 : 1)) + "} \\cdot \\frac{1}{1 - \\frac{1}{" + nb(10 ** (two ? 2 : 1)) + "}} = \\frac{" + ab + "}{" + d + "}") + (pre ? "" : "") + " ; résultat " + M(fT(v)) + ".",
