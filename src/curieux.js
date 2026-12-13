@@ -1188,7 +1188,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "rotation", fam: "fermi", uses: ["vitesse"], outil: "la vitesse : distance divisée par durée ; ici la circonférence de la planète divisée par la durée d'un tour.",
     make() {
       const [nom, c, d] = pk([["la Terre", 40075, 24], ["Mars", 21344, 24.6], ["Jupiter", 439264, 9.9]]), v = Math.round(c / d);
-      return { titre: "Assis, mais très rapide", q: "Un point de l'équateur de " + nom + " fait un tour complet en " + M(N(d) + "\\ \\text{h}") + ". La circonférence à l'équateur vaut environ " + M(N(c) + "\\ \\text{km}") + ".",
+      return { titre: "Assis, mais très rapide", q: (nom === "Jupiter" ? "Jupiter n'a pas de sol : ce sont ses nuages qui tournent. Un nuage de l'équateur de Jupiter" : "Un point de l'équateur de " + nom) + " fait un tour complet en " + M(N(d) + "\\ \\text{h}") + ". La circonférence à l'équateur vaut environ " + M(N(c) + "\\ \\text{km}") + ".",
         bet: { q: "Assis à l'équateur sur la Terre, tu tournes avec elle à environ…", choices: ["40 km/h", "1'670 km/h", "300'000 km/h"], good: 1 },
         calc: { label: "Vitesse de ce point (en km/h, à l'unité)", value: v, round: 1 },
         reveal: M("v = \\dfrac{" + N(c) + "}{" + N(d) + "} \\approx " + N(v)) + " km/h. On ne le sent pas : on ne perçoit pas une vitesse constante, seulement les changements de vitesse. Plus près des pôles, le cercle est plus petit, donc on tourne moins vite." };
