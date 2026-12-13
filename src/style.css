@@ -769,6 +769,8 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 .now-line > .btn-sec:only-child { flex-shrink: 1; min-width: 0; text-align: left; }
 
 .pasvu { margin-top: 6px; } /* 08.12 (2e série n° 4) : « pas encore vu en classe », sous l'en-tête de la question */
+.qmeta .tag-feuille { margin-left: auto; }
+.tag.tag-feuille { background: var(--blue-soft); color: var(--blue); border-color: transparent; } /* 13.12 : rappel papier-crayon des questions de niveau 3 */
 /* 09.12 : « Ma progression » (remplace la carte de cases et « Mes compétences ») : chapitres → « Je sais… » → questions ; 4 états
    en toutes lettres (contraste ≥ 4,5:1 dans les deux thèmes : couleurs des notes) */
 .etat { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
@@ -1383,3 +1385,22 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 .flist { display: block; margin: .35em 0 .35em .2em; }
 .flist .fli { display: block; padding: .18em 0 .18em .9em; position: relative; }
 .flist .fli::before { content: "•"; position: absolute; left: 0; color: var(--ink-soft); }
+/* 13.12 (enseignant : « sur un écran d'ordi, la page d'accueil ressemble à : tout en haut, vide en bas ») : sur ordinateur, l'accueil
+   reste à 6 cases (rien de plus, décision du 22.11) mais occupe l'écran : contenu descendu (l'en-tête reste en haut, marge qui
+   suit la hauteur de la fenêtre) et agrandi (bouton de séance, cases, icônes, textes). Téléphone et tablette inchangés. */
+.ecran-ordi.ecran-2col #app:has(> .hub) { max-width: 1180px; }
+.ecran-ordi.ecran-2col .hub { column-gap: 44px; }
+.ecran-ordi.ecran-2col .hub > .home-head { margin-bottom: clamp(18px, calc(50vh - 270px), 220px); }
+.ecran-ordi.ecran-2col .hub > * { margin-bottom: 20px; }
+.ecran-ordi.ecran-2col .hub .elo-band { padding: 16px 20px; }
+.ecran-ordi.ecran-2col .hub .sess-card { padding: 26px 26px 24px; gap: 18px; }
+.ecran-ordi.ecran-2col .hub .sess-go { min-height: 76px; font-size: 1.45rem; }
+.ecran-ordi.ecran-2col .hub .fmt-lab { font-size: 1.15rem; }
+.ecran-ordi.ecran-2col .hub .fmt-txt { font-size: 0.95rem; }
+.ecran-ordi.ecran-2col .hub .sess-seg button { min-height: 52px; font-size: 1rem; }
+.ecran-ordi.ecran-2col .hub > .doors { padding: 34px 22px; row-gap: 44px; }
+.ecran-ordi.ecran-2col .hub .door-sq { width: 104px; height: 104px; border-radius: 28px; }
+.ecran-ordi.ecran-2col .hub .door-sq svg { width: 54px; height: 54px; }
+.ecran-ordi.ecran-2col .hub .door b { font-size: 1.18rem; }
+.ecran-ordi.ecran-2col .hub .door small { font-size: 0.9rem; }
+.ecran-ordi.ecran-2col .hub .door-badge { left: calc(50% + 34px); }

@@ -26,7 +26,7 @@ const TRX = (function () {
     if (spec.kind !== "value") return false;
     const tol = Math.max(spec.round || 0, 1e-9), k = spec.round ? Math.round(tr.v / spec.round) : r6(tr.v);
     if (!isFinite(tr.v) || Math.abs(tr.v - spec.value) <= tol || seen.has(k)) return false; seen.add(k); return true; }); };
-  const mk = (q, spec, sol, o) => { const x = { q, spec, sol, guide: o.guide, ctx: o.ctx, traps: keepT(spec, o.traps) }; for (const k of ["fig", "canon", "calcul"]) if (o[k] !== undefined) x[k] = o[k]; return x; };
+  const mk = (q, spec, sol, o) => { const x = { q, spec, sol, guide: o.guide, ctx: o.ctx, traps: keepT(spec, o.traps) }; for (const k of ["fig", "canon", "calcul", "hint"]) /* 13.12 : + hint (indice propre à la forme, il était perdu) */ if (o[k] !== undefined) x[k] = o[k]; return x; };
   const QN = (q, value, sol, o) => mk(q, Object.assign({ kind: "value", value: r6(value) }, o.radical ? { radical: true } : {}), sol, Object.assign({ canon: fS(value) }, o));
   const QR = (q, value, round, sol, o) => mk(q, { kind: "value", value, round }, sol, Object.assign({ canon: String(rd(value, round)).replace(".", ",") }, o));
   const QX = (q, expr, sol, o) => mk(q, { kind: "expr", expr }, sol, Object.assign({ canon: expr }, o));

@@ -380,14 +380,14 @@ const DEFX = (() => {
         const a = pk([6, 12, 18, 24, 30]), hq = a / 2, Aq = a * a / 4, rq = a / 6, s3 = Math.sqrt(3);
         const ex = (k) => (k === 1 ? "" : k) + "√3";
         return Object.assign(P("Un panneau a la forme d'un triangle équilatéral de " + M(a) + " cm de côté. On y peint le plus grand disque possible (cercle inscrit, dont le centre est au tiers de la hauteur depuis la base).",
-          [["a) Hauteur du triangle (cm, valeur exacte, ex. " + ex(hq) + ")", hq * s3], ["b) Aire du triangle (cm², valeur exacte)", Aq * s3], ["c) Rayon du disque (cm, valeur exacte)", rq * s3]],
+          [["a) Hauteur du triangle (cm, valeur exacte, écrite avec √)" /* 13.12 (lecture critique 1re C ch. 10, n° 2) : l'exemple de format était la réponse */, hq * s3], ["b) Aire du triangle (cm², valeur exacte)", Aq * s3], ["c) Rayon du disque (cm, valeur exacte)", rq * s3]],
           ["La hauteur coupe le côté en deux : triangle rectangle d'angle 60°, sin 60° = √3/2 (ou Pythagore).", "Hauteur = " + a + " · √3/2. Aire = base · hauteur ÷ 2. Rayon = hauteur ÷ 3."],
           "a) " + M("h = " + a + " \\cdot \\frac{\\sqrt{3}}{2} = " + (hq === 1 ? "" : hq) + "\\sqrt{3}") + " cm. b) " + M("\\frac{" + a + " \\cdot " + hq + "\\sqrt{3}}{2} = " + Aq + "\\sqrt{3}") + " cm². c) " + M("r = \\frac{h}{3} = " + (rq === 1 ? "" : rq) + "\\sqrt{3}") + " cm."), { ctx: "panneau" });
       },
       () => { /* hexagone régulier : six triangles équilatéraux */
         const a = pk([30, 40, 50, 60, 80]), s3 = Math.sqrt(3), ap = a / 2, A = (3 * a * a) / 2;
         return Object.assign(P("Une table a la forme d'un hexagone régulier de " + M(a) + " cm de côté : elle est formée de six triangles équilatéraux qui se rejoignent au centre.",
-          [["a) Distance du centre au milieu d'un côté (apothème, cm, valeur exacte, ex. " + ap + "√3)", ap * s3], ["b) Aire de la table (cm², valeur exacte)", A * s3], ["c) Distance entre deux sommets opposés (cm)", 2 * a]],
+          [["a) Distance du centre au milieu d'un côté (apothème, cm, valeur exacte, écrite avec √)" /* 13.12 : idem, l'exemple était la réponse */, ap * s3], ["b) Aire de la table (cm², valeur exacte)", A * s3], ["c) Distance entre deux sommets opposés (cm)", 2 * a]],
           ["L'apothème est la hauteur d'un des triangles équilatéraux : côté · sin 60° = côté · √3/2.", "Aire = 6 · (côté · apothème ÷ 2). Deux sommets opposés : deux côtés bout à bout en passant par le centre."],
           "a) " + M(a + " \\cdot \\frac{\\sqrt{3}}{2} = " + ap + "\\sqrt{3}") + " cm. b) " + M("6 \\cdot \\frac{" + a + " \\cdot " + ap + "\\sqrt{3}}{2} = " + D(A) + "\\sqrt{3}") + " cm². c) " + M("2 \\cdot " + a + " = " + 2 * a) + " cm."), { ctx: "hexagone" });
       },
@@ -602,7 +602,7 @@ const DEFX = (() => {
           [["a) " + M("f(x) = a(x - h)^2 + k") + " : que vaut " + M("a") + " ?", a], ["b) " + M("f(" + x1 + ")") + " (hors du dessin)", f10],
            ["c) Solutions de " + M("f(x) = g(x)") + " (séparées par « ; »)", SET([p, q])], ["d) Solutions de " + M("f(x) " + op + " g(x)") + " (intervalle" + (a > 0 === below ? "" : "s") + ")", SOLS(ivs)]],
           ["Lis le sommet S(h ; k), puis un autre point de la parabole sur le quadrillage (par exemple un point d'intersection) : remplace ses coordonnées dans f(x) = a(x − h)² + k pour trouver a.",
-           "b) Avec l'expression trouvée, calcule f(" + x1 + "). c) Lis les abscisses des points d'intersection. d) f(x) " + (below ? "<" : ">") + " g(x) là où la parabole est " + (below ? "SOUS" : "AU-DESSUS DE") + " la droite (bornes " + (cl ? "comprises" : "exclues") + ")."],
+           "b) Avec l'expression trouvée, calcule f(" + x1 + "). c) Lis les abscisses des points d'intersection. d) f(x) " + ({ "<": "<", "\\le": "≤", ">": ">", "\\ge": "≥" }[op] || op) /* 13.12 (lecture critique 1re C ch. 4, n° 1) : le symbole de la question (« < » écrit pour « ≤ » avant) */ + " g(x) là où la parabole est " + (below ? "SOUS" : "AU-DESSUS DE") + " la droite (bornes " + (cl ? "comprises" : "exclues") + ")."],
           "Sommet " + M("S(" + h + " \\,;\\, " + k + ")") + ", point " + M("(" + xp + " \\,;\\, " + f(xp) + ")") + " : " + M(f(xp) + " = a \\cdot " + (xp - h) ** 2 + sg(k)) + ", a) " + M("a = " + D(a)) + ". b) " + M("f(" + x1 + ") = " + D(a) + " \\cdot " + (x1 - h) ** 2 + sg(k) + " = " + D(f10)) + ". c) " + M(p) + " et " + M(q) + ". d) " + M(SolSet.show(ivs, true)) + ".", fig), { ctx: cx });
       },
     ],

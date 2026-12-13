@@ -19,6 +19,10 @@ const HORS_FR = {
   nbderive: [["definition-cube", 99], ["definition-racine", 99]],
   derivref: [["exposant-*", 99] /* x^(3/2), racine cubique : exposants rationnels, hors programme FR */, ["trigo-*", 12] /* dérivées de sin, cos : Tle */],
   tangente: [["newton", 12]],
+  /* 13.12 (commentaire de l'auteur cos4e-4-1ldoml, profil Tle : « on pourrait directement calculer avec sin ici ») : « AC avec le
+     cosinus, puis BC avec Pythagore » n'a de sens qu'en 4e (cosinus seul) ; au lycée, BC = AB × sin. Gardée en 4e et en 3e (révision du chapitre de 4e : la séparation exige 3 techniques
+     aux niveaux 2 et 3), retirée à partir de la 2de. */
+  cos4e: [["deux-etapes", 8, 10]],
   asymptotes: [["oblique", 99] /* programme FR : asymptotes parallèles aux axes seulement */],
   etudefct: [["rationnelle-oblique-*", 99]],
   combi: [["groupe-jass", 99] /* jeu de cartes suisse */],

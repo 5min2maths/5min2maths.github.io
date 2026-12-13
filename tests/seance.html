@@ -480,7 +480,7 @@ try { window.scrollTo = () => {}; let charge = 0; window.loadChap = () => { char
     const own = (ch) => ch.ids.filter(nowOwn), c0 = chs.findIndex((c) => own(c).length), c1 = chs.findIndex((c, i) => i > c0 && own(c).length);
     const avant = own(chs[c0])[0], apres = own(chs[c1])[0];
     const show = (id, o) => { const q = Engine.make(state, id, 1, 3); session = o === "hors" ? null : { plan: [id], i: 0, score: 0, answered: 0, start: Date.now(), ids: new Set() };
-      renderQuestion({ ...q, id }, { eyebrow: "Séance", onDone: () => 0, onNext: () => 0, onNotYet: o === "prep" ? null : () => 0, onEasy: () => 0 }); return !!document.querySelector(".card .pasvu .tag"); };
+      renderQuestion({ ...q, id }, { eyebrow: "Séance", onDone: () => 0, onNext: () => 0, onNotYet: o === "prep" ? null : () => 0, onEasy: () => 0 }); return !!document.querySelector(".card .pasvu .tag-pasvu") /* 13.12 : .tag-pasvu (la .pasvu porte aussi « 📝 Sur ta feuille » au niveau 3) */; };
     ok(!show(apres), sys + g + " : étiquette sans chapitre en classe");
     Engine.setNow(state, [avant]);
     ok(show(apres), sys + g + " : pas d'étiquette pour « " + apres + " » (chapitre " + c1 + " > " + c0 + ")");
@@ -497,7 +497,7 @@ try { window.scrollTo = () => {}; let charge = 0; window.loadChap = () => { char
   state = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true;
   { const chs = nowChapters(), ids = chs.map((c) => c.ids.filter(nowOwn)).filter((l) => l.length); Engine.setNow(state, [ids[0][0]]); session = { plan: [], i: 0, score: 0, answered: 0, start: Date.now(), ids: new Set() };
     let pire = 0; for (const l of ids.slice(1)) for (const id of l) { const q = Engine.make(state, id, 1, 3); renderQuestion({ ...q, id }, { eyebrow: "Séance", onDone: () => 0, onNext: () => 0, onNotYet: () => 0, onEasy: () => 0 });
-      const m = document.querySelector(".card.pop"), t = document.querySelector(".card .pasvu .tag"); ok(!!t, "360 : pas d'étiquette " + id); if (!t) continue;
+      const m = document.querySelector(".card.pop"), t = document.querySelector(".card .pasvu .tag-pasvu") /* 13.12 : .tag-pasvu (la .pasvu porte aussi « 📝 Sur ta feuille » au niveau 3) */; ok(!!t, "360 : pas d'étiquette " + id); if (!t) continue;
       pire = Math.max(pire, m.scrollWidth - m.clientWidth); ok(t.getBoundingClientRect().right <= m.getBoundingClientRect().right + 1, "360 : étiquette hors de la carte de la question (" + id + ")"); }
     ok(pire <= 0, "360 : carte de la question qui déborde de " + pire + " px"); }
 } catch (e) { bad.push("EXC " + e.stack); }

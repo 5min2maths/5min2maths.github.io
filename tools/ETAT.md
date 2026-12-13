@@ -108,7 +108,13 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
    ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
-0 ENTRETIEN (court, quand un créneau se libère) : graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
+0 ENTRETIEN (court, quand un créneau se libère) : **PAGES DE TEST À LISTE DE FICHIERS INCOMPLÈTE (13.12)** : 98 pages
+   sur 115 ne chargent pas tous les fichiers de build.py (robot réparé, 15 pages globales complétées le 13.12). Restent en l'état car
+   elles échouent avec la liste complète : separation (réglé : tarte 6e, à repasser en liste complète), seance (section jumelles :
+   1 jumelle dans une séance ; remed : FR8 « même forme 46 → 94 sur 116 »), questions (qcm : 31 « 4 choix (2) » NON reproduits seuls
+   sur ~800 tirages Collège + MP → interaction entre sections de la page probable, à confirmer ; « niveau 3 avant les doublons de base :
+   js:…@undefined »). Idéal : un en-tête commun généré depuis build.py (JS) pour toutes les pages, sous-ensembles explicites seulement
+   si voulus ; tests/_flshot2.html = modèle (en-tête _fig + ligne de scripts de bot.html). graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
    instable, 12.12) ; kp_stable instable la nuit (3,2 px, vert de jour) ; plusdefi 9e : 14/15 moyens simulés au plancher à 5 semaines.
 0 TRI11. ~~/contenu cartes tri_11e_12-12 + eqverif combien-x2 + vrais N3 manquants~~ **FAIT 13.12** (agent/contenu, à fusionner ; rapport tools/archive/contenu_tri11b_13-12.md).
 0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** — **11e FAITE 12.12, attributs 11e LUS 12.12** (691/691 formes « lu », contrôle branché dans la suite, planches audit_11e_12-12 et attributs_11e_12-12 à juger ; reste 1re C, 2e C, 10e, 9e : attributs à lire avant leur audit) — (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
@@ -121,6 +127,15 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    ligne « Je sais… » (≥ 9 formes ; mesure tools/jesais.py → must.py). Au 12.12 : 1re C 19 lignes < 9 (≈ 40 formes), 2e C 46 lignes
    < 9 dont 29 < 6 (≈ 130 formes, 2 jours ; anciens élèves = public de l'ouverture). Formes neuves écrites au bon niveau, avec
    attributs. Planche ≤ 10 cartes représentatives. Ordre (13.12) : 1re C, puis 11C05 complet, puis 10e, 9e ; 2e C aux vacances.
+   LECTURES CRITIQUES 1re C (13.12, suivi/lectures/2026-12-13_1c_ch1–10.md) : erreurs d'exactitude CORRIGÉES (app3 13.12) —
+   fracper chiffre-n (reste = diviseur), sysprob chiffres3 (k = 1 : tous les nombres convenaient), factor2 diff-carres-bloc
+   (≈ la moitié des réponses non maximales) et diff-carres-binomes, eq2 simplifier-interdit (« − » non distribué au corrigé),
+   lectgraph-4-1 indice « < » pour « ≤ », trigexact-4-1 et défi table (exemple de format = réponse). FAUX SIGNAUX : réponse « "" »
+   de lectgraph-4-1 et ineqfrac-4-1 = affichage de la page de lecture (intervalles), corrigé dans _lecture.html.
+   RESTE pour le PASSAGE 2 (leçons qui ne préparent pas les formes, G6, « Grave ») : simil (homothétie, rapport négatif), euclide
+   (a² = p·c, a·b = c·h), cercthales (tangente ⟂ rayon), angtri (quadrilatère, (n − 2)·180°, extérieurs), angles (angle inscrit),
+   trigexact (tan 30°, tan 60° au Retiens), trigo (diviser, tan⁻¹), arith, ratden, ensembles, graphefct (N1/N2 = calcul de racine) ;
+   puis les « Moyen » (indices uniques par notion, niveaux plats) des 10 fichiers.
 0 sexies. /app (après l'AUDIT de la 11e) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
    (premier écran presque vide ou figure trop petite) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts,
    expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres ; premier écran rempli, figure
