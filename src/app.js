@@ -642,7 +642,10 @@ const tutoSeen = () => !!UI.tuto;
 const tutoMark = () => { UI.tuto = 1; uiSave(); };
 const tutoCards = () => {
   const fr = isFR(), cur = fr ? "€" : "fr.";
+  /* 13.12 (enseignant : « primordial de travailler avec du papier/crayon à côté ; on saisit les réponses avec le téléphone mais on
+     travaille souvent comme en classe ») : carte papier-crayon EN PREMIER (avant : dernière, « De tête ou sur papier ? », brouillon en avant) */
   return [
+    { t: "Une feuille et un crayon à côté", paper: 1, intro: "Avant de commencer, prends <b>une feuille et un crayon</b>. Avec " + APP_NAME + ", on travaille comme en classe : tu cherches, tu fais un schéma, tu poses tes calculs <b>sur papier</b>. Le téléphone sert seulement à <b>taper ta réponse</b>.", tasks: [] },
     { t: "Le pavé de l'app", intro: "Tu réponds avec le pavé de l'app, comme sur une calculatrice. Essaie :", tasks: [
       { q: "Tape <b>√36</b> : touche √, puis 3 et 6.", spec: { kind: "value", value: 6 }, need: /√|sqrt/i, needMsg: "Bonne valeur ! Mais ici, on essaie la touche √ : tape √36.", ok: "✓ L'app comprend : \\(\\sqrt{36} = 6\\)." },
       { q: "Tape <b>x² + 6x + 9</b> : touche x, puis ^ (puissance) et 2, puis + 6x + 9.", spec: { kind: "expr", expr: "x^2+6*x+9" }, need: /\^|²/, needMsg: "Utilise la touche ^ pour le carré : x ^ 2.", ok: "✓ Sous le champ, l'aperçu montre ce que l'app a compris : vérifie-le avant de valider." },
@@ -650,7 +653,6 @@ const tutoCards = () => {
     { t: "Calcul ou valeur seule ?", intro: "Deux sortes de questions. Le pavé te dit laquelle.", tasks: [
       { tag: "🧮 Ici, tu peux taper le calcul", q: `11 cahiers à 3,45 ${cur} pièce : tape le calcul \\(3{,}45 \\cdot 11\\).`, spec: { kind: "value", value: 37.95 }, need: /[*·×]/, soft: 1, needMsg: "C'est le bon prix ! Ici, tu peux aussi taper le calcul lui-même : 3,45 × 11.", ok: "✓ L'app a fait le calcul : 37,95. <b>Pavé avec ( ), × et ^</b> : le calcul tapé est accepté." },
       { tag: "🎯 Ici, on veut la valeur seule", q: "Écris \\(\\dfrac{10}{16}\\) sous forme de fraction irréductible.", spec: { kind: "value", value: 0.625, final: true, frac: true }, ok: "✓ \\(\\dfrac{5}{8}\\) : la valeur seule, et une fraction irréductible. <b>Pavé avec seulement des chiffres et « / »</b> : on attend le résultat, pas le calcul." }] },
-    { t: "De tête ou sur papier ?", intro: "Certaines questions se font de tête, d'autres demandent une feuille et un crayon <b>à côté de l'app</b>.", tasks: [] },
   ];
 };
 function screenTuto(done, from = "premier") {
@@ -660,18 +662,18 @@ function screenTuto(done, from = "premier") {
   const card = () => {
     const c = C[k], last = k === N - 1;
     const dots = `<span class="dots" aria-hidden="true">${C.map((_, i) => `<i${i <= k ? ' class="on"' : ""}></i>`).join("")}</span>`;
-    const body = last ? `<p>${c.intro}</p>
-      <div class="tuto-ex"><b>🧠 De tête</b><span>« 25 % de 80 ? » Un quart de 80 : <b>20</b>. Tu tapes directement la réponse.</span></div>
-      <div class="tuto-ex"><b>📝 Sur une feuille</b><span>« Résous \\(3(x - 2) = 2x + 5\\) » : écris les étapes sur ta feuille, puis tape seulement la solution : \\(11\\) (ou \\(x = 11\\), les deux sont acceptés).</span></div>
-      <p class="small">Pour un petit calcul en passant, sous chaque question : <b>✏️ Brouillon</b>, et tu écris avec le doigt. Essaie :</p>${scratchHtml()}`
+    const body = c.paper ? `<p>${c.intro}</p>
+      <div class="tuto-ex"><b>📝 Sur ta feuille</b><span>« Résous \\(3(x - 2) = 2x + 5\\) » : écris les étapes sur ta feuille, puis tape seulement la solution : \\(11\\). Pour un problème ou une figure, pareil : schéma et calculs sur papier.</span></div>
+      <div class="tuto-ex"><b>🧠 De tête</b><span>« 25 % de 80 ? » Un quart de 80 : <b>20</b>. Les questions courtes se font de tête : tu tapes directement la réponse.</span></div>
+      <p class="small">Pour un tout petit calcul en passant, sous chaque question : <b>✏️ Brouillon</b>, et tu écris avec le doigt. Il ne remplace pas ta feuille. Essaie :</p>${scratchHtml()}`
       : `<p>${c.intro}</p><div id="tutask"></div>`;
     h(`${brand}<div class="spread tuto-top"><div class="eyebrow">🧭 Prise en main · ${k + 1} sur ${N}</div><button type="button" class="btn-ghost small" id="tskip">Passer</button></div>
     <div class="card pop stack tuto-card"><div class="qmeta"><h2>${c.t}</h2>${dots}</div>${body}</div>
-    <div class="actions tuto-nav">${k ? '<button type="button" class="btn-ghost" id="tprev">← Retour</button>' : ""}<button type="button" class="${last ? "btn-primary btn-big" : "btn-sec"}" id="tnext">${last ? (from === "premier" ? "C'est parti ! Trouvons ton point de départ" : "J'ai compris") : "Suivant →"}</button></div>`);
+    <div class="actions tuto-nav">${k ? '<button type="button" class="btn-ghost" id="tprev">← Retour</button>' : ""}<button type="button" class="${last ? "btn-primary btn-big" : c.paper ? "btn-primary" : "btn-sec"}" id="tnext">${last ? (from === "premier" ? "C'est parti ! Trouvons ton point de départ" : "J'ai compris") : "Suivant →"}</button></div>`);
     document.getElementById("tskip").onclick = end;
     document.getElementById("tnext").onclick = () => { if (last) return end(); k++; card(); };
     if (k) document.getElementById("tprev").onclick = () => { k--; card(); };
-    if (last) { bindScratch(null); return; }
+    if (c.paper) { bindScratch(null); return; }
     let j = 0;
     const box = document.getElementById("tutask");
     const task = () => {
@@ -692,7 +694,7 @@ function screenTuto(done, from = "premier") {
         inp.disabled = true; ["kp", "tok"].forEach((x) => { const e = document.getElementById(x); if (e) e.remove(); });
         fb.insertAdjacentHTML("beforeend", `<div class="fb ok pop"><span>${T.ok}</span></div>${more ? '<div class="actions"><button type="button" class="btn-primary" id="tmore">À toi : encore une →</button></div>' : ""}`);
         typeset(fb);
-        if (!more) document.getElementById("tnext").className = "btn-primary"; /* carte finie : « Suivant » devient le bouton principal */
+        if (!more) document.getElementById("tnext").className = last ? "btn-primary btn-big" : "btn-primary"; /* carte finie : « Suivant » devient le bouton principal */
         if (more) document.getElementById("tmore").onclick = () => { j++; task(); };
         fbInView(fb);
       };
