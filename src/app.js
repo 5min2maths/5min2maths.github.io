@@ -357,7 +357,9 @@ function splitLongMath(el) {
   while (w.nextNode()) if (w.currentNode.nodeValue.includes("\\(")) nodes.push(w.currentNode);
   for (const n of nodes) {
     if (n.parentNode && n.parentNode.closest && n.parentNode.closest("textarea, input, script, mjx-container")) continue;
-    const v = n.nodeValue.replace(/\\\((.+?)\\\)/gs, (m, t) => splitEq(t) || m);
+    /* 13.12 (commentaire de l'auteur sys3-2-6fj95c : « une barre de défilement sur la question, pourquoi ? ») : un système
+       \begin{cases} écrit dans la ligne élargit la ligne au-delà de 360 px. Tout système s'affiche centré, sur sa ligne. */
+    const v = n.nodeValue.replace(/\\\((.+?)\\\)([.,](?!\d))?/gs, (m, t, p) => (/\\begin\{cases\}/.test(t) ? "\\[" + t + (p ? "\\," + p : "") + "\\]" : (splitEq(t) || m.slice(0, m.length - (p || "").length)) + (p || "")));
     if (v !== n.nodeValue) n.nodeValue = v;
   }
 }

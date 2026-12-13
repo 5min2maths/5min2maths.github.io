@@ -214,6 +214,22 @@
   const TT = (vals, m) => ({ spec: { kind: "pair", values: vals }, m });
   const row3 = (c, v) => lhs(c) + " = " + (c[0] * v[0] + c[1] * v[1] + c[2] * v[2]);
   const TRI = " Réponds « x ; y ; z ».";
+  /* 13.12 (commentaire de l'auteur sys3-2-6fj95c : « décomposer l'étape 1 ; un élève qui ne sait pas ne saura pas faire plus avec
+     l'indication : Élimine x des lignes 2 et 3 avec la ligne 1 ») : l'élimination en trois pas, sans la mâcher (règle du 13.12) :
+     l'élève choisit lui-même le multiple de la ligne 1 à retrancher, puis résout le système 2 × 2 qui reste. */
+  const gaussGuide = (m, v) => {
+    const st = [], kept = [];
+    for (const i of [1, 2]) {
+      const k = m[i][0], c = [0, m[i][1] - k * m[0][1], m[i][2] - k * m[0][2]];
+      kept.push(c);
+      if (k === 0) continue;
+      st.push(GN("Pour éliminer " + M("x") + " de la ligne " + (i + 1) + ", tu lui retranches " + M("k") + " fois la ligne 1. " + M("k") + " = ?", k,
+        M("k = " + k) + " : " + M("L_" + (i + 1) + (k > 0 ? " - " : " + ") + (Math.abs(k) === 1 ? "" : Math.abs(k)) + "L_1") + " donne " + M(row3(c, v)) + "."));
+    }
+    st.push(GN("Il reste deux équations en " + M("y") + " et " + M("z") + ". Résous ce système : " + M("z") + " = ?", v[2],
+      sys(row3(kept[0], v), row3(kept[1], v)) + " : " + M("z = " + v[2]) + "."));
+    return st;
+  };
   const SYS3 = {
     1: [
       () => { const v = [nz(-4, 5), nz(-4, 5), nz(-4, 5)], b = nz(-3, 3), c = nz(-3, 3);
@@ -234,7 +250,7 @@
       () => { const v = [nz(-4, 5), nz(-4, 5), nz(-4, 5)]; let m; const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
         do m = [[1, R.int(-2, 2), R.int(-2, 2)], [R.int(1, 3), nz(-2, 3), R.int(-2, 2)], [R.int(-2, 3), R.int(-2, 2), nz(-3, 3)]]; while (det(m) === 0);
         return QT("Résous " + sys(row3(m[0], v), row3(m[1], v), row3(m[2], v)) + "." + TRI, v, "Par élimination (méthode de Gauss) : " + M("(" + v.join(" ; ") + ")") + ". Vérifie dans les trois équations.",
-          { ctx: "gauss", guide: [GN("Élimine " + M("x") + " des lignes 2 et 3 avec la ligne 1, puis " + M("y") + " : tu obtiens " + M("z") + ". Que vaut " + M("z") + " ?", v[2], M("z = " + v[2]) + "."), GN("En remontant, " + M("y") + " = ?", v[1], M("y = " + v[1]) + "."), GN(M("x") + " = ?", v[0], M("x = " + v[0]) + "."), GT("Solution « x ; y ; z » ?", v, M("(" + v.join(" ; ") + ")") + ".")],
+          { ctx: "gauss", guide: gaussGuide(m, v).concat([GN("En remontant, " + M("y") + " = ?", v[1], M("y = " + v[1]) + "."), GN(M("x") + " = ?", v[0], M("x = " + v[0]) + " (ligne 1)."), GT("Solution « x ; y ; z » ?", v, M("(" + v.join(" ; ") + ")") + ".")]),
             traps: [TT([v[2], v[1], v[0]], "Dans l'ordre x, y, z.")] }); },
       () => { const v = [nz(-5, 5), nz(-5, 5), nz(-5, 5)];
         return QT("Résous " + sys(row3([1, 1, 0], v), row3([0, 1, 1], v), row3([1, 0, 1], v)) + " (astuce : additionne les trois équations)." + TRI, v, "En additionnant : " + M("2(x + y + z) = " + 2 * (v[0] + v[1] + v[2])) + ", donc " + M("x + y + z = " + (v[0] + v[1] + v[2])) + ". On retranche chaque ligne : " + M("z = " + v[2]) + ", " + M("x = " + v[0]) + ", " + M("y = " + v[1]) + ".",
