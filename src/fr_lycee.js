@@ -790,7 +790,9 @@
       hint: "qⁿ → 0 si −1 < q < 1 ; k/n → 0. Quotient de polynômes en n : termes de plus haut degré. Suite u(n+1) = a u(n) + b qui converge : ℓ = a ℓ + b.",
       comps: ["Suites géométriques, quotients en n", "Point fixe, somme géométrique, quotients de degré 2", "Suite auxiliaire, seuil, croissances comparées"],
       lesson: ["Limites de suites", "Une suite converge vers \\(\\ell\\) si ses termes finissent par être aussi proches de \\(\\ell\\) qu'on veut.",
-        "Si \\(-1 < q < 1\\), \\(q^n \\to 0\\) ; si \\(q > 1\\), \\(q^n \\to +\\infty\\). \\(\\frac{k}{n} \\to 0\\). Pour un quotient de polynômes en \\(n\\), on factorise par la plus haute puissance de \\(n\\). Si \\(u_{n+1} = au_n + b\\) converge, sa limite vérifie \\(\\ell = a\\ell + b\\). Somme géométrique (\\(|q| < 1\\)) : \\(u_0 + u_0q + u_0q^2 + \\dots \\to \\frac{u_0}{1 - q}\\).",
+        /* 13.12 (commentaire de l'enseignant, lecon-suitelim : « le retenir est pas bon ici, attention aux sauts de lignes, mettre des
+           si … alors … pour qu'on soit sûr de comprendre ») : une règle = une phrase « Si …, alors … », sans « ; » ni « : » qui coupent la ligne */
+        "Si \\(-1 < q < 1\\), alors \\(q^n \\to 0\\). Si \\(q > 1\\), alors \\(q^n \\to +\\infty\\). Si \\(k\\) est un nombre fixé, alors \\(\\frac{k}{n} \\to 0\\). Si la suite est un quotient de polynômes en \\(n\\), alors on factorise le numérateur et le dénominateur par la plus haute puissance de \\(n\\). Si la suite définie par \\(u_{n+1} = au_n + b\\) converge vers \\(\\ell\\), alors \\(\\ell = a\\ell + b\\). Si \\(-1 < q < 1\\), alors la somme \\(u_0 + u_0q + u_0q^2 + \\dots + u_0q^n\\) tend vers \\(\\frac{u_0}{1 - q}\\).",
         ["\\(\\lim \\frac{3n + 1}{2n - 5} = \\frac{3}{2}\\).", "\\(u_{n+1} = 0{,}5u_n + 4\\) : \\(\\ell = 0{,}5\\ell + 4\\), \\(\\ell = 8\\)."],
         "\\(\\ell = a\\ell + b\\) ne prouve pas que la suite converge : il faut le savoir d'abord (monotone et bornée, ou suite auxiliaire)."] },
     { id: "binom", theme: "no", label: "Loi binomiale", ex: "P(X = k) = \\binom{n}{k}p^k(1-p)^{n-k}", FR: [12, 6], g: BI,
