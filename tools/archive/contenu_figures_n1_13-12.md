@@ -81,3 +81,9 @@ Contrôle (sonde `tests/_figN1.html`, gitignorée) : figure sur 100 % des tirage
 - `tests/suisse_ref.js` était déjà périmée sur a96a20c (37 notions-profils 12college changées avant ce lot) ; régénérée ici
   (+ 9college|quadri, tirage de para-cote borné).
 - Figures « (pas à l'échelle) » : comportement existant de `GF.rightTri` quand une cathète est < 0,4 × l'autre.
+- Cas limite à décider : 10e angtri, niveau 3 demandé → l'engine sert parfois (8 fois sur 1 500 tirages, probablement quand le
+  pool du N3 est épuisé par l'anti-répétition) une question de code « angtri-2-… » avec d = 3 : l'angle extérieur arrive alors
+  avec sa figure. Non corrigé (cela relève de l'engine, pas du générateur).
+- Tests : test, enonces, ecrans, entete_360, recalcul, recalcul_fr, separation, ref_co, suisse, france, frcollege, catalogue → 16 pages,
+  aucun échec. galerie --suspects : 2/102 suspectes (isoBis à 80°) → corrigé, 0. Galerie complète régénérée (875 figures). Poids :
+  aucun dépassement signalé.
