@@ -419,6 +419,15 @@
           ch.map((x, i) => "(" + (i + 1) + ") " + (x[0] === "ok" ? "correct (l'implication elle-même)" : x[0] === "contra" ? "correct (contraposée)" : x[0] === "rec" ? "incorrect (réciproque)" : "incorrect (on nie sans échanger)")).join(" ; ") + "." + bilan(ans),
           { ctx: "vie-" + L.c, guide: [GSet("Une implication vraie a une contraposée vraie, mais sa réciproque peut être fausse. Raisonnements corrects ?", ans, ans.join(", ") + ".")],
             traps: [TSt(ch.map((x, i) => (x[0] === "rec" || x[0] === "inv" ? i + 1 : 0)).filter((x) => x), "Ce sont les raisonnements faux : réciproque ou négation sans échange."), TSt([1, 2, 3], "La réciproque d'une implication vraie n'est pas forcément vraie.")] }); },
+      /* démontrer par la contraposée : démonstration à trous, méthode donnée (« on pose n = 2k + 1, complète ») ; 13.12 (/contenu, audit 1re) N3 → N1 (grille, démonstration : N1 = compléter une démonstration à trous) */
+      () => { const v = pk([
+          ["si " + M("n^2") + " est pair, alors " + M("n") + " est pair", "si " + M("n") + " est impair, alors " + M("n^2") + " est impair", "n = 2k + 1", "n^2 = 2(\\ldots) + 1", "2*k^2+2*k", "(2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1", "c2"],
+          ["si " + M("n^2") + " est un multiple de 3, alors " + M("n") + " aussi", "si " + M("n") + " n'est pas un multiple de 3, alors " + M("n^2") + " non plus ; premier cas", "n = 3k + 1", "n^2 = 3(\\ldots) + 1", "3*k^2+2*k", "(3k + 1)^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1", "c3a"],
+          ["si " + M("n^2") + " est un multiple de 3, alors " + M("n") + " aussi", "si " + M("n") + " n'est pas un multiple de 3, alors " + M("n^2") + " non plus ; second cas", "n = 3k + 2", "n^2 = 3(\\ldots) + 1", "3*k^2+4*k+1", "(3k + 2)^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1", "c3b"]]);
+        return QX("Pour démontrer « " + v[0] + " », on démontre sa contraposée : « " + v[1] + " ». On pose " + M(v[2]) + " (" + M("k") + " entier). Complète : " + M(v[3]) + ".", v[4],
+          M(v[5]) + " : " + M("n^2") + " n'est pas un multiple de " + (v[6] === "c2" ? "2" : "3") + ". La contraposée est vraie, donc l'implication aussi.",
+          { ctx: "contraposee-" + v[6], guide: [GX("Développe " + M("(" + v[2].slice(4) + ")^2") + ".", v[5].split(" = ")[1].replace(/(\d)k/g, "$1*k").replace(/ /g, ""), M(v[5].split(" = ").slice(0, 2).join(" = ")) + "."), GX("Mets en évidence pour faire apparaître le « + 1 » : parenthèse ?", v[4], M(v[5]) + ".")],
+            traps: [TX(v[5].split(" = ")[1].replace(/(\d)k/g, "$1*k").replace(/ /g, "").replace(/\+1$|\+4$/, ""), "Il faut encore mettre en évidence (diviser par " + (v[6] === "c2" ? "2" : "3") + ")."), TX(v[4] + "+1", "Le « + 1 » est déjà à l'extérieur.")] }); },
     ],
     2: [
       /* combien d'énoncés vrais parmi implication, réciproque, contraposée */
@@ -465,15 +474,6 @@
           "L'énoncé est faux quand sa négation est vraie : " + v.neg + ". On compte ces entiers de 1 à " + M(N) + " : " + M(c) + ".",
           { ctx: "negation-" + v.t, guide: [GS("Écris la négation (" + (v.t === "ou" ? "« non (A ou B) » = « non A et non B »" : v.t === "et" ? "« non (A et B) » = « non A ou non B »" : "une implication est fausse quand l'hypothèse est vraie et la conclusion fausse") + "), puis compte. Combien ?", c, v.neg + " : " + M(c) + ".")],
             traps: [TR(N - c, "C'est le nombre de cas où l'énoncé est vrai."), v.t === "ou" ? TR(N - Math.floor(N / 2), "« non (pair ou multiple de 3) » = impair ET pas multiple de 3.") : v.t === "et" ? TR(N - Math.floor(N / 2), "« non (A et B) » = non A OU non B : il suffit qu'une condition manque.") : TR(v.t === "si" ? Math.floor(N / 2) : Math.floor(N / 3), "Une implication n'est fausse que si l'hypothèse est vraie et la conclusion fausse.")] }); },
-      /* démontrer par la contraposée */
-      () => { const v = pk([
-          ["si " + M("n^2") + " est pair, alors " + M("n") + " est pair", "si " + M("n") + " est impair, alors " + M("n^2") + " est impair", "n = 2k + 1", "n^2 = 2(\\ldots) + 1", "2*k^2+2*k", "(2k + 1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1", "c2"],
-          ["si " + M("n^2") + " est un multiple de 3, alors " + M("n") + " aussi", "si " + M("n") + " n'est pas un multiple de 3, alors " + M("n^2") + " non plus ; premier cas", "n = 3k + 1", "n^2 = 3(\\ldots) + 1", "3*k^2+2*k", "(3k + 1)^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1", "c3a"],
-          ["si " + M("n^2") + " est un multiple de 3, alors " + M("n") + " aussi", "si " + M("n") + " n'est pas un multiple de 3, alors " + M("n^2") + " non plus ; second cas", "n = 3k + 2", "n^2 = 3(\\ldots) + 1", "3*k^2+4*k+1", "(3k + 2)^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1", "c3b"]]);
-        return QX("Pour démontrer « " + v[0] + " », on démontre sa contraposée : « " + v[1] + " ». On pose " + M(v[2]) + " (" + M("k") + " entier). Complète : " + M(v[3]) + ".", v[4],
-          M(v[5]) + " : " + M("n^2") + " n'est pas un multiple de " + (v[6] === "c2" ? "2" : "3") + ". La contraposée est vraie, donc l'implication aussi.",
-          { ctx: "contraposee-" + v[6], guide: [GX("Développe " + M("(" + v[2].slice(4) + ")^2") + ".", v[5].split(" = ")[1].replace(/(\d)k/g, "$1*k").replace(/ /g, ""), M(v[5].split(" = ").slice(0, 2).join(" = ")) + "."), GX("Mets en évidence pour faire apparaître le « + 1 » : parenthèse ?", v[4], M(v[5]) + ".")],
-            traps: [TX(v[5].split(" = ")[1].replace(/(\d)k/g, "$1*k").replace(/ /g, "").replace(/\+1$|\+4$/, ""), "Il faut encore mettre en évidence (diviser par " + (v[6] === "c2" ? "2" : "3") + ")."), TX(v[4] + "+1", "Le « + 1 » est déjà à l'extérieur.")] }); },
     ],
   };
 
