@@ -108,7 +108,13 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    niveau 4 / Plus de défi en 10e (« niveau ++ »). (b) pythrec N1–N2 : pas de figure (règle du 30.11 gardée). (c) /entretien : les
    ~30 mélanges « sort(() => Math.random() - 0.5) » → mélange uniforme (Fisher-Yates), références régénérées. (d) Plus de défi au
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
-0 ENTRETIEN (court, quand un créneau se libère) : graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
+0 ENTRETIEN (court, quand un créneau se libère) : **PAGES DE TEST À LISTE DE FICHIERS INCOMPLÈTE (13.12)** : 98 pages
+   sur 115 ne chargent pas tous les fichiers de build.py (robot réparé, 15 pages globales complétées le 13.12). Restent en l'état car
+   elles échouent avec la liste complète : separation (réglé : tarte 6e, à repasser en liste complète), seance (section jumelles :
+   1 jumelle dans une séance ; remed : FR8 « même forme 46 → 94 sur 116 »), questions (qcm : 31 « 4 choix (2) » NON reproduits seuls
+   sur ~800 tirages Collège + MP → interaction entre sections de la page probable, à confirmer ; « niveau 3 avant les doublons de base :
+   js:…@undefined »). Idéal : un en-tête commun généré depuis build.py (JS) pour toutes les pages, sous-ensembles explicites seulement
+   si voulus ; tests/_flshot2.html = modèle (en-tête _fig + ligne de scripts de bot.html). graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
    instable, 12.12) ; kp_stable instable la nuit (3,2 px, vert de jour) ; plusdefi 9e : 14/15 moyens simulés au plancher à 5 semaines.
 0 TRI11. ~~/contenu cartes tri_11e_12-12 + eqverif combien-x2 + vrais N3 manquants~~ **FAIT 13.12** (agent/contenu, à fusionner ; rapport tools/archive/contenu_tri11b_13-12.md).
 0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** — **11e FAITE 12.12, attributs 11e LUS 12.12** (691/691 formes « lu », contrôle branché dans la suite, planches audit_11e_12-12 et attributs_11e_12-12 à juger ; reste 1re C, 2e C, 10e, 9e : attributs à lire avant leur audit) — (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
