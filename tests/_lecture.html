@@ -12,9 +12,10 @@
 setTimeout(async () => {
 const O = [], say = (s) => O.push(s), out = () => { document.getElementById("out").textContent = O.join("\n"); };
 try {
-const H = new URLSearchParams(location.hash.slice(1)), g = H.get("classe") === "Tle" ? "Tle" : +(H.get("classe") || 11), chap = +(H.get("chap") || 0);
+const H = new URLSearchParams(location.hash.slice(1)), C0 = H.get("classe") || "11", g = C0 === "Tle" ? "Tle" : /^fr\d+$/.test(C0) ? C0 : +C0, chap = +(H.get("chap") || 0);
 /* 13.12 (enseignant : France = Terminale pour le partage du 11.01) : classe=Tle → profil France, Terminale (lycée). */
-const P = g === "Tle" ? { system: "FR", grade: 12, track: "lycee", minutes: 5 } : { system: "CH", grade: g, track: "college", minutes: 5 };
+/* 13.12 soir (lecteurs de nuit sur chaque classe) : classe=fr6 … fr11 → profil France (6e = 6, …, 1re = 11). */
+const P = g === "Tle" ? { system: "FR", grade: 12, track: "lycee", minutes: 5 } : typeof g === "string" ? { system: "FR", grade: +g.slice(2), track: +g.slice(2) >= 10 ? "lycee" : "college", minutes: 5 } : { system: "CH", grade: g, track: "college", minutes: 5 };
 state = Engine.newState(P); Engine.autoInit(state); state.placed = true; state.tourDone = true;
 /* 12.12 (lecteur critique ch. 7, n° 7, 3e signalement du « : » de division) : les formules passent par divSign comme dans l'app
    (préfiltre MathJax de index.html) : le lecteur lit « 13 ÷ 2 » là où l'élève voit ÷, et non le « : » de la source. */
