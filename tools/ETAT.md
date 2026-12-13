@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 12.12.2026 (/contenu, tri 11e).
+Dernière mise à jour : 13.12.2026 (/contenu, tri 11e suite : 9 cartes, vrais N3).
 
 ## Cap
 
@@ -46,7 +46,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 ## File des agents (un à la fois, dans cet ordre)
 
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
-(1) 0 TRI11 : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
+(1) ~~0 TRI11~~ FAIT 13.12 (agent/contenu, à fusionner) : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
 niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ;
 (3) item 2 **11C05 complet** (MUST 9–13, 17, 19 : premier chapitre vu par les 11e) ; (4) 0 AUDIT 10e puis 9e ; (5) vacances :
 figures (11e et 10e d'abord, MUST 8) et 2e Collège (audit + ≈ 130 formes). Les autres items s'intercalent seulement s'ils sont courts.
@@ -106,7 +106,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    plafond : un problème de niveau 4 remplace une application (session principale, 12.12).
 0 ENTRETIEN (court, quand un créneau se libère) : graine fixe pour parcours#nickel10_ch7 (litelab N2 « ages-futur » 2/80 < 4,
    instable, 12.12) ; kp_stable instable la nuit (3,2 px, vert de jour) ; plusdefi 9e : 14/15 moyens simulés au plancher à 5 semaines.
-0 TRI11. /contenu **CARTES tri_11e_12-12 : enseignant 12.12 « suis tes recommandations » (les 9)** — à appliquer au prochain lancement, AVANT l'audit 1re C : (1) sys2 verif-param → N2 (verif-param2 reste N3) ; (2) formule N3 gardé tel quel, formules en contexte plus tard ; (3) ucomp : suivre la règle (2 facteurs → N2) PUIS écrire 3 vrais N3 ; (4) pythrec compter, thalesrec compter/compter-decimaux gardés N3 = exception (divergences connues) ; (5) iso-rayons angle et cercthales angle → N2 ; cercthales cote → N2 seulement après un N1 de remplacement ; (6) thales equation, pythrec menuisier → N2 ; (7) sysprob ages-futur, proba defauts → N3 ; probeq2 bordure, proba tableau-ou → N2 ; (8) thalesrec contraposee, racprop extraire-cubique(-grand) et les 23 de R1 gardés N2 ; (9) litinterp programme-red : écrire un vrai N3 d'abord, puis descendre au N2. Plus eq2fact evidence → N2 (filtre 11e). PUIS vrais N3 manquants (MUST 3, must.py) : factor 0, ucomp 2, eq2fact 2, pythrec 2, litinterp 2 → ≥ 3 chacun (≈ 8 problèmes). Garde-fous : ≥ 3 formes/niveau, ref_co, plusdefi, --controle, suite complète.
+0 TRI11. ~~/contenu cartes tri_11e_12-12 + eqverif combien-x2 + vrais N3 manquants~~ **FAIT 13.12** (agent/contenu, à fusionner ; rapport tools/archive/contenu_tri11b_13-12.md).
 0 AUDIT. /contenu **AUDIT GLOBAL DE DIFFICULTÉ** — **11e FAITE 12.12, attributs 11e LUS 12.12** (691/691 formes « lu », contrôle branché dans la suite, planches audit_11e_12-12 et attributs_11e_12-12 à juger ; reste 1re C, 2e C, 10e, 9e : attributs à lire avant leur audit) — (DÉCIDÉ 12.12, enseignant : « un audit global qui reclasse, avant le travail fin ») —
    juste après l'agent /contenu en cours, AVANT 0 sexies. Une classe par passage : 11e (week-end), 1re C, 2e C, 10e, 9e. Chaque forme
    lue (3 tirages) contre la grille N1–N3 : reste / monte / descend. Cas nets appliqués, garde-fous : ≥ 3 formes par niveau (compléter
@@ -162,6 +162,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 (/contenu, tri 11e suite, agent/contenu, non fusionnée)** : 9 cartes appliquées (ucomp selon la règle + 3 N3 neufs ;
+  cercthales N1 neuf diametre-circ ; litinterp N3 neuf programmes-egaux ; 28 exceptions écrites avec raison dans diff_attr.json) ;
+  eqverif combien-x2 écarté en 11e (CO_X.hors ; 10e inchangée : ref_co exige 4 formes au N3) ; vrais N3 factor 3, ucomp 5, eq2fact 4, pythrec 3,
+  litinterp 3 → **MUST 3 : 30/30 notions** ; divergences 82 → 53 ; sonde 10/30 → 13/30. Reste : 10e eqverif N3 (vérifications
+  répétées) à l'AUDIT 10e ; à décider : eqverif en 11e (rappel) maigre, N2 1 forme, N3 2. Rapport archive/contenu_tri11b_13-12.md.
 - **12.12 soir (/contenu, tri 11e, agent/contenu, non fusionnée)** : R7, R6, R8 appliquées (regle() + grille ; R1, R5 refusées,
   R9 non tranchée) : divergences 121 → 108 ; tri des 62 + 6 cas douteux : 23 formes déplacées (11e seule ; formule par opérations
   à défaire, demoalg/denombr → N1, eq2/probeq2/simil/sysprob/volcone → N3…), 2 attributs relus → 82 ; sonde 10/30,
