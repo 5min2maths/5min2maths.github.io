@@ -166,6 +166,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 (/contenu n° 2, pas à pas mâchés, agent/contenu2, non fusionnée)** : ≈ 3 900 formes à pas à pas (N2–N3, défis, tous
+  profils) ; 65 vraies mâchées ou trop grosses (≈ 1,7 %) : **34 corrigées** (MP3 équations irrationnelles / rationnelles / log,
+  homogrec, eqrat, probrat, inter-calc, angles plat, volumes-egaux…), **31 en 1re Collège** (ch1c_sys/eq/arg, à faire plus tard,
+  liste dans le rapport). Contrôle `enonces.html#section=pas_a_pas_maches` (seuil 0 nouveau, 21 connus listés). À décider : optim prix,
+  derivseconde paramètre, eqratmp produit-croix, droiteparam axe. Rapport archive/contenu_mache_13-12.md.
 - **13.12 (/contenu, tri 11e suite, agent/contenu, non fusionnée)** : 9 cartes appliquées (ucomp selon la règle + 3 N3 neufs ;
   cercthales N1 neuf diametre-circ ; litinterp N3 neuf programmes-egaux ; 28 exceptions écrites avec raison dans diff_attr.json) ;
   eqverif combien-x2 écarté en 11e (CO_X.hors ; 10e inchangée : ref_co exige 4 formes au N3) ; vrais N3 factor 3, ucomp 5, eq2fact 4, pythrec 3,
