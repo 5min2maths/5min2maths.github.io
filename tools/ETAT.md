@@ -46,7 +46,7 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 ## File des agents (un à la fois, dans cet ordre)
 
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
-(1) ~~0 TRI11~~ FAIT 13.12 : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
+(1) ~~0 TRI11~~ FAIT 13.12 (planches 11e VALIDÉES par l'enseignant 13.12 ; eqverif en rappel 11e laissé tel quel, enrichi à l'audit 10e) : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
 niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ; (2 bis) **passe « Si …, alors … »** (enseignant 13.12, commentaire
 lecon-suitelim) : Retiens et Rappels de TOUTES les classes, chaque règle conditionnelle = une phrase « Si …, alors … » (puces
 de sentences() : jamais une conclusion sans sa condition, pas de « ; » qui coupe) ; ⇒ / ⇔ réservés aux chaînes de calcul
