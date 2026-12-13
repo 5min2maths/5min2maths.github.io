@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 13.12.2026 soir (/contenu, règle « N1 = automatisme » : contrôle, France 5e–3e, 1re Collège).
+Dernière mise à jour : 13.12.2026 nuit (fusion N1 = automatisme + app3 + entretien13 niveau servi).
 
 ## Cap
 
@@ -39,6 +39,8 @@ Ne pas toucher à itemRating ni aux gemmes sans décision. Classes de France : p
 
 **Utiles seulement** : là où l'élève doit se représenter la situation. Jamais pour l'analytique ni le produit scalaire,
 jamais viser un taux de couverture. **Contrôle de réalisation à 360 px avant toute fusion** (3D surtout).
+13.12 soir : formes N1 de géométrie sans figure (scan `suivi/scans/2026-12-13_geometrie_sans_figure.tsv`) : 38/82 figurées,
+32 sans besoin, 12 FR plus tard (rapport `tools/archive/contenu_figures_n1_13-12.md`) ; restent les 112 N2 du scan.
 La passe 3e–4e Collège du 11.12 a été **annulée** (revert 4a7ff02 : repères illisibles, figures inutiles).
 geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de pavé ni de volume de pyramide de cycle) ;
 notion sphère : retirer les questions sur les plans (sans sphère).
@@ -191,10 +193,37 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   (5e FR, N1 < 4 formes ou < 3 techniques : règle du test à adapter au N1 = décision), corrige_valeur c12 (10 écarts), enonces
   pas_a_pas_maches, questions qcm, revues_eleves retours ; TeX hors formule (morceaux-1, sys3-1) corrigé non revérifié. Puis suite complète, commit.
   Décisions enseignant 19 h 50 respectées : tarifinv-* au N2 seulement (fait), pas de calculatrice au N1, lectgraph N3 non touché.
+- **13.12 soir (/entretien, niveau servi, agent/entretien13, non fusionnée)** : make descendait d'un niveau après 15 refus horsCO de suite
+  et gardait l'étiquette demandée (angtri N3 10e → angle extérieur N2 « N3 ») : **114 / 217 080 tirages (0,05 %)**, CH11–15, MP, FR 2nde–Tle
+  (eqverif N2 surtout). Corrigé dans src/engine.js : descente seulement si le niveau est vide (Engine.levelForm, mémorisé), étiquette
+  vraie sinon ; après : 0 ; codes et refs inchangés. Contrôle : tests/difficulte.html « niveau servi » (seuil 0 %, NIV_VIDE vide).
+  À décider : f.co sur les VA(…, [g]) de variantes.js (vitesse ; change les codes). Rapport : tools/archive/entretien_niveau_servi_13-12.md
 - **13.12 fin d'après-midi (session principale, fusion app3 + audit 1re C + pas à pas)** : commentaires du jour traités (12, dont 5
   généralisés : clavier, « : » des droites, systèmes centrés, pas à pas, classes visées). Pour /entretien : seance#remed est FRAGILE
   (seuil ap ≥ 0,6 n atteint de justesse, 68/106 ; rouge 1 fois sur 3) ; poids ordre rouge en suite complète si docs/ a été remis à l'état commité AVANT la suite
   (git checkout -- docs à faire APRÈS run_tests, jamais avant) : vert avec docs/ reconstruit. Recherche « géométrie N1–N2 sans figure » : 194 formes (82 N1), suivi/scans/2026-12-13_geometrie_sans_figure.tsv, tri au bilan.
+- **13.12 soir, DÉCISIONS DE L'ENSEIGNANT (« ok pour toutes tes recos », bilan suivi/bilan_2026-12-13.md)** :
+  - publication **demain soir 14.12**, si la suite complète est verte et après les captures ;
+  - **N1 = automatisme** partout ;
+  - audit 1re C :
+    - tarifs inversés au N2 seulement ;
+    - **lecture graphique au N3 = exception** à « N3 sans figure » (la figure est l'énoncé) ;
+    - factor2 « au maximum » gardé au N3 ;
+    - implication : N3 « vrai / faux à justifier » à réponse construite (passage 2) ;
+    - justif-plan au N3 ;
+    - compte double OK ;
+  - pas à pas :
+    - optim prix, R(x) écrit par l'élève (fait) ;
+    - produit en croix retiré de la consigne (fait) ;
+    - droiteparam axe (fait le 13.12) ;
+    - derivseconde, cart equidistant et milieux gardés ;
+  - figures : finir les 12 N1 FR ; N2 seulement pour les configurations complexes, après l'ouverture ;
+  - concurrence : l'enseignant teste MathAD et Mathautomatix avant l'ouverture.
+- **13.12 soir (/contenu figures N1, agent/contenu2, non fusionnée)** : 82 formes N1 « configuration nommée sans figure » triées
+  (scan 2026-12-13) : **38 figurées** (CH 12 : 9e médiatrice, bissectrice, parallélogramme ; 10e egalite ; 11e probeq isocele ;
+  1C angle extérieur, cath-exact, hauteur-angle — FR 26 : cos4e, thales4e, hauteurs5, pyth 3e…), 32 sans besoin (QCM de cours,
+  conservation, analytique…), 12 FR pour plus tard ; jamais au N3 (sansFig). Nouvelles figures `src/geo.js` (GF.bisect, medi…).
+  À voir : planche `controle/figures_n1_13-12/` (38 formes × 3 tirages). Rapport : `tools/archive/contenu_figures_n1_13-12.md`.
 - **13.12 soir (/contenu, audit 1re Collège passage 1, agent/contenu, non fusionnée)** : 605 formes CH12 lues (632 avec les neuves),
   `--controle` CH12 dans run_tests ; divergences 250 → 188 (cas nets, 3 exceptions R1) ; 22 formes neuves → **vrais N3 14 → 32/42**,
   7 lignes à 3–5 formes → 10–11 formes, ≥ 3 par niveau (formes ≥ 9 : 70 → 80 %) ; sonde 10/42 → 13/42 ; must.py corrigé (R6).

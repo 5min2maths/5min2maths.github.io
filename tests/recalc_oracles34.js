@@ -359,7 +359,7 @@
   const fact = (n) => (n <= 1 ? 1 : n * fact(n - 1));
   O("probaxiomes probarbre", (c) => {
     const t = c.txt; let m;
-    if ((m = mt(c, new RegExp(`contient ${NB} \\S+ \\S+ et ${NB} \\S+ \\S+\\. On en tire deux simultanément`)))) {
+    if ((m = mt(c, new RegExp(`contient ${NB} \\S+ \\S+ et ${NB} \\S+ \\S+\\. On en tire (?:au hasard )?deux simultanément`)))) {
       const [a, b] = m, n = a + b, T = Cn(n, 2);
       if (/de chaque couleur/.test(t)) return (a * b) / T; if (/de même couleur/.test(t)) return (Cn(a, 2) + Cn(b, 2)) / T; return null;
     }
@@ -369,7 +369,7 @@
       const [N, a, b, d] = m;
       if (/ni [^?]* ni /.test(t)) return (N - (a + b - d)) / N; if (/au moins l'un|l'un ou l'autre/.test(t)) return (a + b - d) / N; if (/un seul|exactement un/.test(t)) return (a + b - 2 * d) / N; return null;
     }
-    if (/jeu de jass de 36 cartes/.test(t) && (m = /tirer une? (?:cœur|carreau|trèfle|pique)(?: ou|,) (une carte de valeur ((?:\d+, )*\d+ ou \d+)|une figure|(?:une? (?:as|roi|valet|dame|dix|\d+)(?:, | ou )?)+) /.exec(t))) { const r = m[2] ? m[2].split(/, | ou /).length : /figure/.test(m[1]) ? 3 : (m[1].match(/une? /g) || []).length; return (9 + 3 * r) / 36; }
+    if (/jeu de jass de 36 cartes/.test(t) && (m = /tirer (?:au hasard )?une? (?:cœur|carreau|trèfle|pique)(?: ou|,) (une carte de valeur ((?:\d+, )*\d+ ou \d+)|une figure|(?:une? (?:as|roi|valet|dame|dix|\d+)(?:, | ou )?)+) /.exec(t))) { const r = m[2] ? m[2].split(/, | ou /).length : /figure/.test(m[1]) ? 3 : (m[1].match(/une? /g) || []).length; return (9 + 3 * r) / 36; }
     if ((m = /P\(A\) = (\d+(?:\{,\}\d+)?),? P\(B\) = (\d+(?:\{,\}\d+)?) et P\(A \\(cup|cap) B\) = (\d+(?:\{,\}\d+)?)/.exec(c.raw.replace(/\\\)|\\\(/g, "")))) {
       const [a, b] = [val(m[1]), val(m[2])], u = val(m[4]), I = m[3] === "cup" ? a + b - u : u, U = m[3] === "cup" ? u : a + b - u;
       if (/Calcule \\\(P\(A \\cap B\)\\\)/.test(c.raw)) return I; if (/Calcule \\\(P\(A \\cup B\)\\\)/.test(c.raw)) return U;
@@ -399,7 +399,7 @@
     if ((m = mt(c, new RegExp(`donne un 6 avec la probabilité ${NB}, à chaque lancer et indépendamment\\. Quelle est la probabilité qu'on obtienne un 6 pour la première fois au ${NB}e lancer`)))) return (1 - m[0]) ** (m[1] - 1) * m[0];
     if ((m = /U₁ contient (\d+) boules? rouges? et (\d+) bleues? ; l'urne U₂, (\d+) rouges? et (\d+) bleues?\. On lance (un dé : avec 1 ou 2|un dé : avec 1, 2 ou 3|une pièce)/.exec(t))) {
       const [r1, b1, r2, b2] = m.slice(1, 5).map(Number), p1 = /1 ou 2/.test(m[5]) ? 1 / 3 : 1 / 2, p2 = 1 - p1;
-      if (/tirer une boule rouge/.test(t)) return p1 * (r1 / (r1 + b1)) + p2 * (r2 / (r2 + b2)); if (/tirer une boule bleue/.test(t)) return p1 * (b1 / (r1 + b1)) + p2 * (b2 / (r2 + b2)); return null;
+      if (/tirer (?:au hasard )?une boule rouge/.test(t)) return p1 * (r1 / (r1 + b1)) + p2 * (r2 / (r2 + b2)); if (/tirer (?:au hasard )?une boule bleue/.test(t)) return p1 * (b1 / (r1 + b1)) + p2 * (b2 / (r2 + b2)); return null;
     }
     return null;
   });
@@ -637,11 +637,11 @@
     if ((m = mt(c, new RegExp(`passe ${NB} feux indépendants ; chacun est rouge avec la probabilité ${NB}\\. Quelle est la probabilité qu'elle rencontre au moins un feu rouge`)))) return 1 - (1 - m[1]) ** m[0];
     if ((m = mt(c, new RegExp(`avec la probabilité ${NB} à chaque tir, indépendamment\\. Il tire ${NB} fois\\. Quelle est la probabilité qu'il touche la cible au moins une fois`)))) return 1 - (1 - m[0]) ** m[1];
     if ((m = mt(c, new RegExp(`germe avec la probabilité ${NB}\\. On plante ${NB} graines \\(indépendantes\\)\\. Quelle est la probabilité qu'au moins une graine germe`)))) return 1 - (1 - m[0]) ** m[1];
-    if ((m = mt(c, new RegExp(`contient ${NB} \\S+ \\S+ et ${NB} \\S+ \\S+\\. On en tire trois, l'une après l'autre, sans remise\\. Quelle est la probabilité qu'elles soient toutes de la même couleur`)))) { const [a, b] = m, n = a + b; return (a * (a - 1) * (a - 2) + b * (b - 1) * (b - 2)) / (n * (n - 1) * (n - 2)); }
+    if ((m = mt(c, new RegExp(`contient ${NB} \\S+ \\S+ et ${NB} \\S+ \\S+\\. On en tire (?:au hasard )?trois, l'une après l'autre, sans remise\\. Quelle est la probabilité qu'elles soient toutes de la même couleur`)))) { const [a, b] = m, n = a + b; return (a * (a - 1) * (a - 2) + b * (b - 1) * (b - 2)) / (n * (n - 1) * (n - 2)); }
     if ((m = mt(c, new RegExp(`groupe de ${NB} personnes, chacune est née un mois au hasard \\(12 mois équiprobables\\)\\. Quelle est la probabilité que toutes soient nées des mois différents`)))) { let p = 1; for (let i = 0; i < m[0]; i++) p *= (12 - i) / 12; return p; }
     if ((m = mt(c, new RegExp(`Un code de ${NB} chiffres \\(de 0 à 9\\) est choisi au hasard\\. Quelle est la probabilité que tous ses symboles soient différents`)))) { let p = 1; for (let i = 0; i < m[0]; i++) p *= (10 - i) / 10; return p; }
-    if ((m = /contient (\d+) \S+ (\S+) et (\d+) \S+ (\S+)\. On en tire deux simultanément\. Quelle est la probabilité d'obtenir deux \S+ (\S+) \?/.exec(t))) { const a = +m[1], b = +m[3], w = m[5], T = Cn(a + b, 2); return w === m[2] ? Cn(a, 2) / T : w === m[4] ? Cn(b, 2) / T : null; }
-    if (/jeu de jass de 36 cartes/.test(t) && (m = /tirer une? (?:cœur|carreau|trèfle|pique) ((?:ou une? (?:as|roi|valet|dame|dix|six|sept|huit|neuf|\d+) ?)+)\?/.exec(t))) { const r = (m[1].match(/une? /g) || []).length; return (9 + 3 * r) / 36; }
+    if ((m = /contient (\d+) \S+ (\S+) et (\d+) \S+ (\S+)\. On en tire (?:au hasard )?deux simultanément\. Quelle est la probabilité d'obtenir deux \S+ (\S+) \?/.exec(t))) { const a = +m[1], b = +m[3], w = m[5], T = Cn(a + b, 2); return w === m[2] ? Cn(a, 2) / T : w === m[4] ? Cn(b, 2) / T : null; }
+    if (/jeu de jass de 36 cartes/.test(t) && (m = /tirer (?:au hasard )?une? (?:cœur|carreau|trèfle|pique) ((?:ou une? (?:as|roi|valet|dame|dix|six|sept|huit|neuf|\d+) ?)+)\?/.exec(t))) { const r = (m[1].match(/une? /g) || []).length; return (9 + 3 * r) / 36; }
     if (/On lance deux dés équilibrés/.test(t) && (m = /somme d'au moins (\d+)/.exec(t))) { let k = 0; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) if (i + j >= +m[1]) k++; return k / 36; }
     return null;
   });
@@ -916,7 +916,7 @@
     if ((m = mt(c, new RegExp(`il fait gagner ${NB} CHF avec la probabilité ${NB} \\(rien sinon\\)\\. Le gain net X vaut donc ${NB} ou ${NB}\\. Calcule l'écart-type`)))) { const [, p, a, b] = m, E = a * p + b * (1 - p); return Math.sqrt(a * a * p + b * b * (1 - p) - E * E); }
     if ((m = mt(c, new RegExp(`Une tombola vend ${NB} billets\\. Il y a un gros lot de ${NB} CHF et ${NB} lots de ${NB} CHF`)))) return (m[1] + m[2] * m[3]) / m[0];
     if ((m = /On sait que \\\(E\(X\) = ([^\\]*)\\\) et \\\(V\(X\) = ([^\\]*)\\\)\. Soit \\\(Y = ([^\\]*)\\\)\. Calcule \\\(([EV])\(Y\)\\\)/.exec(c.raw))) { const g = fn(m[3], ["X"]); if (!g) return null; const b = g(0), a = g(1) - b; return m[4] === "E" ? a * val(m[1]) + b : a * a * val(m[2]); }
-    if ((m = mt(c, new RegExp(`Une urne contient ${NB} boules (\\S+) et ${NB} \\S+\\. On en tire deux sans remise ; X est le nombre de boules \\S+ tirées\\. Calcule E\\(X\\)`)))) return (2 * m[0]) / (m[0] + m[2]);
+    if ((m = mt(c, new RegExp(`Une urne contient ${NB} boules (\\S+) et ${NB} \\S+\\. On en tire (?:au hasard )?deux sans remise ; X est le nombre de boules \\S+ tirées\\. Calcule E\\(X\\)`)))) return (2 * m[0]) / (m[0] + m[2]);
     /* statdesc */
     if ((m = /moyenne \\\(\\bar x = ([^\\]*)\\\) ; la moyenne des carrés des valeurs vaut \\\(\\overline\{x\^2\} = ([^\\]*)\\\)\. Calcule (?:sa variance|son écart-type)/.exec(c.raw))) { const V = val(m[2]) - val(m[1]) ** 2; return /variance/.test(t) ? V : Math.sqrt(V); }
     if ((m = mt(c, new RegExp(`ont pour moyenne ${NB} CHF et pour écart-type ${NB} CHF\\. Chaque salaire est augmenté de ${NB} %, puis d'une prime de ${NB} CHF\\. Quel(?:le)? est (?:la nouvelle moyenne|le nouvel écart-type)`)))) { const a = 1 + m[2] / 100; return /nouvelle moyenne/.test(t) ? a * m[0] + m[3] : a * m[1]; }
@@ -1023,7 +1023,7 @@
     if ((m = /Les événements \\\(A\\\) et \\\(B\\\) sont indépendants, avec \\\(P\(A\) = ([\d{},]+)\\\) et \\\(P\((B|A \\cup B)\) = ([\d{},]+)\\\)\. Calcule \\\(P\(([^)]*)\)\\\)/.exec(raw))) { const a = val(m[1]), v = val(m[3]); if (m[2] === "B") { if (m[4] === "A \\cup B") return a + v - a * v; if (m[4] === "A \\cap B") return a * v; return null; } if (m[4] === "B") return (v - a) / (1 - a); return null; }
     if ((m = /fabriqué dans l'usine U avec la probabilité \\\(([\d{},]+)\\\) ; sinon[^.]*\. Dans le premier cas, il est défectueux avec la probabilité \\\(([\d{},]+)\\\) ; dans le second, avec la probabilité \\\(([\d{},]+)\\\)\. Quelle est la probabilité qu'il soit défectueux/.exec(raw))) { const [a, d1_, d2_] = [m[1], m[2], m[3]].map(val); return a * d1_ + (1 - a) * d2_; }
     if ((m = /On sait que \\\(P\(([AB])\) = ([\d{},]+)\\\) et \\\(P\(A \\cap B\) = ([\d{},]+)\\\)\. Calcule \\\(P_\{?([AB])\}?\(([AB])\)\\\)/.exec(raw)) && m[1] === m[4]) return val(m[3]) / val(m[2]);
-    if ((m = mt(c, new RegExp(`Une boîte contient ${NB} boules (\\S+) et ${NB} boules \\S+\\. On en tire deux successivement, sans remise\\. Le premier tirage donne \\S+\\. Quelle est la probabilité que le second aussi`)))) { const [a, , b] = m, w = /donne (\S+)\./.exec(t)[1], k = /rouge/.test(w) === /rouge/.test(/boules (\S+) et/.exec(t)[1]) ? a : b; return (k - 1) / (a + b - 1); }
+    if ((m = mt(c, new RegExp(`Une boîte contient ${NB} boules (\\S+) et ${NB} boules \\S+\\. On en tire (?:au hasard )?deux successivement, sans remise\\. Le premier tirage donne \\S+\\. Quelle est la probabilité que le second aussi`)))) { const [a, , b] = m, w = /donne (\S+)\./.exec(t)[1], k = /rouge/.test(w) === /rouge/.test(/boules (\S+) et/.exec(t)[1]) ? a : b; return (k - 1) / (a + b - 1); }
     if ((m = /deux machines : \\\(A\\\) en fait \\\((\d+)%\\\), avec \\\((\d+)%\\\) de défauts ; \\\(B\\\) le reste, avec \\\((\d+)%\\\) de défauts\. Une pièce est défectueuse : quelle est la probabilité qu'elle vienne de \\\(([AB])\\\)/.exec(raw))) { const a = +m[1] / 100, da = +m[2] / 100, db = +m[3] / 100, PA = a * da, PB = (1 - a) * db; return m[4] === "A" ? PA / (PA + PB) : PB / (PA + PB); }
     /* tests de dépistage */
     if ((m = /\\\((\d+(?:\{,\}\d+)?)%\\\) des personnes ont (?:une maladie|un virus)\. Un test est positif chez \\\((\d+(?:\{,\}\d+)?)%\\\) des malades et (positif|négatif) chez \\\((\d+(?:\{,\}\d+)?)%\\\) des personnes saines\. Une personne a un test (positif|négatif) : quelle est la probabilité qu'elle soit malade/.exec(raw))) {
@@ -1331,7 +1331,7 @@
   });
   O("condbayes bayes", (c) => {
     const t = c.txt, raw = c.raw.replace(/\\,/g, ""); let m;
-    if ((m = mt(c, new RegExp(`Une boîte contient ${NB} \\S+ \\S+ et ${NB} \\S+ \\S+\\. On en tire deux successivement, sans remise\\. Quelle est la probabilité d'obtenir deux couleurs différentes`)))) { const [a, b] = m, n = a + b; return (2 * a * b) / (n * (n - 1)); }
+    if ((m = mt(c, new RegExp(`Une boîte contient ${NB} \\S+ \\S+ et ${NB} \\S+ \\S+\\. On en tire (?:au hasard )?deux successivement, sans remise\\. Quelle est la probabilité d'obtenir deux couleurs différentes`)))) { const [a, b] = m, n = a + b; return (2 * a * b) / (n * (n - 1)); }
     if ((m = /\\\(P\(([A-Z])\) = ([\d{},]+)\\\)\. [^.]*avec \\\(P_\{?\1\}?\(([A-Z])\) = ([\d{},]+)\\\) et \\\(P_\{\\overline\{\1\}\}\(\3\) = ([\d{},]+)\\\)\. Calcule \\\(([^\\]*(?:\\overline\{[A-Z]\}[^\\]*)?)\\\)/.exec(raw))) {
       const [, A, a0, B, g1s, g0s, q] = m, a = val(a0), g1 = val(g1s), g0 = val(g0s), PB = a * g1 + (1 - a) * g0, n = (s) => s.replace(/\s+/g, "");
       const Q = n(q); if (Q === n(`P(\\overline{${A}}\\cap${B})`)) return (1 - a) * g0; if (Q === n(`P(${A}\\cap${B})`)) return a * g1; if (Q === n(`P(${B})`)) return PB; if (Q === n(`P_{${B}}(${A})`) || Q === n(`P_${B}(${A})`)) return (a * g1) / PB; return null;

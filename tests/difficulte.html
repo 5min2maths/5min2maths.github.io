@@ -73,3 +73,47 @@
   pre.textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") + " || " : "") + prev + " ; " + (fails.length ? "" : "ok ") + "N1 = automatisme : " + nb + " cas connus (à résorber), " + n + " tirages";
 })();
 </script>
+<script>
+/* NIVEAU SERVI (13.12, /entretien ; rapport tools/archive/entretien_niveau_servi_13-12.md). Le niveau affiché (q.d) doit être le niveau
+   réel. Engine.make refait une forme hors programme de la classe (horsCO) et, après 15 refus de suite, descendait d'un niveau en gardant
+   l'étiquette demandée (angtri N3 de 10e : angle extérieur du N2 étiqueté N3, 8 tirages sur 1 500). Désormais : descente seulement si le
+   niveau n'a aucune forme du programme (Engine.levelForm), et alors étiquette du niveau servi.
+   (1) repli forcé : 20 refus de suite au N3 → la question reste au N3 (code …-3-…, q.d = 3) ;
+   (2) niveau vide forcé : tout le N3 hors programme → descente au N2, q.d = 2 (étiquette vraie) ;
+   (3) recensement des niveaux VIDES (aucune forme du programme sur 40 graines) par classe, notion du catalogue et niveau 1 à 3 : la
+       descente y est légitime et étiquetée vraie, mais l'élève qui demande ce niveau reçoit un niveau plus bas (à combler par /contenu).
+       SEUIL : aucun niveau vide nouveau ; NIV_VIDE = cas connus, liste qui ne peut que DIMINUER (un cas résolu doit en être retiré) ;
+   (4) part de tirages au niveau faux (q.d ≠ niveau réel, Engine.make sans graine, 2 tirages par notion et niveau) : SEUIL 0 %. */
+(function () {
+  const el = document.getElementById("out"), F = [], t0 = Date.now(); let n = 0, faux = 0;
+  const NIV_VIDE = [];
+  const CL = ["CH9", "CH10", "CH11", "CH12", "CH13", "CH14", "CH15", "MP12", "MP13", "MP14", "MP15", "FR6", "FR7", "FR8", "FR9", "FR10", "FR11", "FR12"];
+  const prof = (c) => { const s = c.slice(0, 2), g = +c.slice(2); return s === "MP" ? { system: "CH", grade: g, track: "mp" } : s === "FR" ? { system: "FR", grade: g, track: g >= 10 ? "lycee" : "college" } : { system: "CH", grade: g, track: "college" }; };
+  const lvOf = (q) => +String(q.code).split("-").slice(-2)[0];
+  const b0 = Engine.build;
+  try {
+    const p10 = prof("CH10"), s10 = Engine.newState(Object.assign({ minutes: 5 }, p10)); Engine.autoInit(s10);
+    /* (1) */ let k = 0; Engine.build = function (id, lv, seed) { const q = b0.apply(this, arguments); return !seed && k++ < 20 ? Object.assign({}, q, { co: [99] }) : q; };
+    let q = Engine.make(s10, "angtri", 3); Engine.build = b0;
+    if (!q || lvOf(q) !== 3 || q.d !== 3) F.push("repli forcé : angtri N3 de 10e servi au niveau " + (q && lvOf(q)) + " étiqueté " + (q && q.d) + " (attendu 3 / 3)");
+    /* (2) */ Engine._lvForm = {}; Engine.build = function (id, lv) { const q = b0.apply(this, arguments); return lv === 3 ? Object.assign({}, q, { co: [99] }) : q; };
+    q = Engine.make(s10, "angtri", 3); Engine.build = b0; Engine._lvForm = {};
+    if (!q || lvOf(q) !== 2 || q.d !== 2) F.push("niveau vide forcé : angtri servi au niveau " + (q && lvOf(q)) + " étiqueté " + (q && q.d) + " (attendu 2 / 2)");
+    /* (3) et (4) */ const vides = [];
+    for (const c of CL) { const p = prof(c), st = Engine.newState(Object.assign({ minutes: 5 }, p)); Engine.autoInit(st);
+      for (const nt of Engine.catalog(p)) { const id = nt.id;
+        for (const d of [1, 2, 3]) { if (!Engine.levelForm(st, id, d)) vides.push(c + " " + id + " N" + d);
+          for (let i = 0; i < 2; i++) { const L = []; Engine.build = function (id2, lv) { L.push(lv); return b0.apply(this, arguments); };
+            let x = null; try { x = Engine.make(st, id, d); } catch (e) { F.push(c + " " + id + "-" + d + " EXC " + e.message); } Engine.build = b0;
+            if (!x || !x.code || !L.length) continue; n++;
+            const real = lvOf(x), want = real < L[0] ? Math.max(1, d - (L[0] - real)) : d;
+            if (x.d !== want) { faux++; F.push(c + " " + x.code + " étiqueté N" + x.d + " (réel : N" + want + ")"); } } } } }
+    const nouv = vides.filter((v) => !NIV_VIDE.includes(v)), finis = NIV_VIDE.filter((v) => !vides.includes(v));
+    if (nouv.length) F.push(nouv.length + " niveau(x) vide(s) nouveau(x) : " + nouv.slice(0, 12).join(", "));
+    if (finis.length) F.push("cas résolu(s), à retirer de NIV_VIDE : " + finis.join(", "));
+    if (/#vides/.test(location.hash)) F.push("VIDES " + JSON.stringify(vides));
+  } catch (e) { Engine.build = b0; F.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+  const r = F.length ? "ÉCHEC niveau servi : " + F.slice(0, 20).join(" | ") : "ok niveau servi (" + n + " tirages, niveau faux 0 %, " + NIV_VIDE.length + " niveaux vides connus, " + Math.round((Date.now() - t0) / 1000) + " s)";
+  el.textContent = /^ÉCHEC/.test(r) && !/^ÉCHEC/.test(el.textContent) ? r + " ; " + el.textContent : el.textContent + " ; " + r;
+})();
+</script>

@@ -853,12 +853,12 @@ const RECALC = (() => {
   T(null, /dé équilibré à (\d+) faces numérotées de 1 à (\d+)\. Quelle est la probabilité d'obtenir un nombre premier/i, (n) => die(n, isPrime));
   T(null, /dé équilibré à (\d+) faces numérotées de 1 à (\d+)\. Quelle est la probabilité d'obtenir un nombre supérieur à (\d+)/i, (n, m, k) => die(n, (x) => x > k));
   T(null, /dé équilibré à (\d+) faces\. \S+ calcule la probabilité d'obtenir un nombre pair ou au moins (\d+) : [^«]*«[^»]*»\. Trouve l'erreur/i, (n, k) => die(n, (x) => x % 2 === 0 || x >= k));
-  T(null, /On écrit chaque lettre du mot ([A-ZÉÈ]+) sur un carton, et on tire un carton au hasard\. Quelle est la probabilité de tirer une voyelle/i, (w) => w.split("").filter((c) => /[AEIOUYÉÈ]/.test(c)).length / w.length, { raw: true });
-  T(null, /Une urne contient (\d+) boules rouges, (\d+) bleues et (\d+) vertes?\. On tire une boule au hasard\. Quelle est la probabilité qu'elle soit (rouge|bleue|verte)/i, (r, b, v, c) => ({ rouge: +r, bleue: +b, verte: +v })[c] / (+r + +b + +v), { raw: true });
-  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire une boule, on la remet, puis on en tire une deuxième\. Quelle est la probabilité d'obtenir deux rouges/i, (r, b) => (r / (r + b)) ** 2);
-  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire deux boules sans remise\. Quelle est la probabilité d'obtenir deux boules de la même couleur/i, (r, b) => (r * (r - 1) + b * (b - 1)) / ((r + b) * (r + b - 1)));
-  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire deux boules sans remise\. Quelle est la probabilité d'obtenir une boule de chaque couleur/i, (r, b) => (2 * r * b) / ((r + b) * (r + b - 1)));
-  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire deux boules sans remise\. Quelle est la probabilité d'obtenir deux boules rouges/i, (r, b) => (r * (r - 1)) / ((r + b) * (r + b - 1)));
+  T(null, /On écrit chaque lettre du mot ([A-ZÉÈ]+) sur un carton, et on tire (?:au hasard )?un carton au hasard\. Quelle est la probabilité de tirer (?:au hasard )?une voyelle/i, (w) => w.split("").filter((c) => /[AEIOUYÉÈ]/.test(c)).length / w.length, { raw: true });
+  T(null, /Une urne contient (\d+) boules rouges, (\d+) bleues et (\d+) vertes?\. On tire (?:au hasard )?une boule au hasard\. Quelle est la probabilité qu'elle soit (rouge|bleue|verte)/i, (r, b, v, c) => ({ rouge: +r, bleue: +b, verte: +v })[c] / (+r + +b + +v), { raw: true });
+  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire (?:au hasard )?une boule, on la remet, puis on en tire (?:au hasard )?une deuxième\. Quelle est la probabilité d'obtenir deux rouges/i, (r, b) => (r / (r + b)) ** 2);
+  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire (?:au hasard )?deux boules sans remise\. Quelle est la probabilité d'obtenir deux boules de la même couleur/i, (r, b) => (r * (r - 1) + b * (b - 1)) / ((r + b) * (r + b - 1)));
+  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire (?:au hasard )?deux boules sans remise\. Quelle est la probabilité d'obtenir une boule de chaque couleur/i, (r, b) => (2 * r * b) / ((r + b) * (r + b - 1)));
+  T(null, /Une urne contient (\d+) boules rouges et (\d+) (?:bleues|vertes)\. On tire (?:au hasard )?deux boules sans remise\. Quelle est la probabilité d'obtenir deux boules rouges/i, (r, b) => (r * (r - 1)) / ((r + b) * (r + b - 1)));
 
   /* --- notation scientifique, conversions --- */
   const UM = { km: 1e3, m: 1, dm: 0.1, cm: 0.01, mm: 1e-3, "µm": 1e-6, nm: 1e-9, t: 1e6, kg: 1e3, g: 1, mg: 1e-3, "µg": 1e-6, L: 1, dl: 0.1, cl: 0.01, ml: 1e-3, s: 1, ms: 1e-3, "µs": 1e-6, h: 3600, min: 60 };
@@ -1374,7 +1374,7 @@ const RECALC = (() => {
   DF("echelle6", /maquette .*? au 1\/(\d+)\. En réalité, il mesure ([\d ]+) m de long\. Sur la maquette, .*? mesure (\d+(?:,\d+)?) cm/, (g, lab) => { const [s, L, h] = g.map(nn), s2 = lm(lab, /au 1\/(\d+)/);
     return s2 ? (L * 100) / s2[0] : /Longueur de la maquette/.test(lab) ? (L * 100) / s : /Hauteur réelle/.test(lab) ? (h * s) / 100 : null; });
   /* proba6 (6e, fr_fin) */
-  DF("proba6", /contient (\d+) \S+ [^,]+, (\d+) \S+ [^,]+ et (\d+) \S+ .+?\. On en tire un au hasard/, (g, lab) => { const [r, b, v] = g.map(nn), T = r + b + v, t = lm(lab, /soit (\d+(?:,\d+)?)$/);
+  DF("proba6", /contient (\d+) \S+ [^,]+, (\d+) \S+ [^,]+ et (\d+) \S+ .+?\. On en tire (?:au hasard )?un au hasard/, (g, lab) => { const [r, b, v] = g.map(nn), T = r + b + v, t = lm(lab, /soit (\d+(?:,\d+)?)$/);
     return t ? T - r / t[0] : /ne pas tirer/.test(lab) ? (r + b) / T : /Probabilité de tirer/.test(lab) ? r / T : null; });
   DF("proba6", /partagée en (\d+) secteurs égaux : (\d+) rouges?, (\d+) jaunes? et les autres bleus/, (g, lab) => { const [n, r, j] = g.map(nn), t = lm(lab, /P\(rouge\) = (\d+(?:,\d+)?)/);
     return t ? t[0] * n - r : /ne pas tomber sur le bleu/.test(lab) ? (r + j) / n : /tomber sur le rouge/.test(lab) ? r / n : null; });
@@ -2392,7 +2392,7 @@ const RECALC = (() => {
     return pick(lab, { a: 100 * pD, b: (100 * pa * d1) / pD, c: (100 * (1 - pa) * (1 - d2)) / (1 - pD) }); });
   DF("condbayes", rx("# % des messages reçus sont des spams\\. Le filtre bloque # % des spams, mais aussi # %"), (g, lab) => { const [p, s, f] = g.map((t) => nn(t) / 100), pB = p * s + (1 - p) * f;
     return pick(lab, { a: 100 * pB, b: (100 * p * s) / pB, c: (100 * p * (1 - s)) / (1 - pB) }); });
-  DF("varalea", rx("on paie # CHF, puis on lance un dé\\. Avec un 6, on reçoit # CHF ; avec un 4 ou un 5, # CHF"), (g, lab) => { const [e, G1, G2] = g.map(nn);
+  DF("varalea", rx("on paie # CHF, puis on lance un dé(?: équilibré)?\\. Avec un 6, on reçoit # CHF ; avec un 4 ou un 5, # CHF"), (g, lab) => { const [e, G1, G2] = g.map(nn);
     return pick(lab, { a: (G1 > e ? 1 / 6 : 0) + (G2 > e ? 2 / 6 : 0), b: (G1 + 2 * G2) / 6 - e, c: 6 * e - 2 * G2 }); });
   DF("varalea", rx("Une tombola vend # billets à # CHF\\. Les lots : un vélo de # CHF, # bons de # CHF et # bons de # CHF"), (g, lab) => { const [N, p, L1, k2, L2, k3, L3] = g.map(nn), tot = L1 + k2 * L2 + k3 * L3;
     return pick(lab, { a: (1 + k2 + k3) / N, b: tot / N - p, c: tot / N }); });
@@ -2580,7 +2580,7 @@ const RECALC = (() => {
   T("combi", /^(\d+) \S+ posent en ligne pour une photo/i, (n) => fact(n));
   T("combi", /choisit (\d+) \S+ parmi les (\d+) /i, (k, n) => Cnk(n, k));
   T("combi", /^(\d+) \S+ disputent une finale\. Combien de podiums/i, (n) => Ank(n, 3));
-  T("combi", /tire simultanément (\d+) cartes d'un jeu de \S+ de (\d+) cartes/i, (k, n) => Cnk(n, k));
+  T("combi", /tire (?:au hasard )?simultanément (\d+) cartes d'un jeu de \S+ de (\d+) cartes/i, (k, n) => Cnk(n, k));
   T("combi", /on coche (\d+) numéros parmi (\d+)/i, (k, n) => Cnk(n, k));
   T("combi", /club de (\d+) membres élit un président, un vice-président et un caissier/i, (n) => Ank(n, 3));
   T("combi", /^(\d+) chevaux prennent le départ\. Un pari « tiercé dans l'ordre »/i, (n) => Ank(n, 3));

@@ -2051,7 +2051,7 @@
   /* =================== droitesrem =================== */
   const hauteurAngle = () => { const A = ri(35, 80), B = ri(35, 80), C = 180 - A - B; if (C <= 20) return null;
     return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{A} = " + A + "°") + " et " + M("\\widehat{B} = " + B + "°") + ". La hauteur issue de " + M("C") + " coupe " + M("[AB]") + " en " + M("H") + ". Que mesure " + M("\\widehat{ACH}") + " (en degrés) ?", 90 - A,
-      "Le triangle " + M("ACH") + " est rectangle en " + M("H") + " : " + M("\\widehat{ACH} = 90° - " + A + "° = " + (90 - A) + "°") + ".", { ctx: "hauteur-angle", guide: [GS("Angle " + M("\\widehat{AHC}") + " ?", 90, "Droit : 90°."), GS(M("\\widehat{ACH}") + " ?", 90 - A, M((90 - A) + "°") + ".")], traps: [TR(90 - B, "C'est l'angle BCH."), TR(C, "C'est l'angle C entier.")] }); };
+      "Le triangle " + M("ACH") + " est rectangle en " + M("H") + " : " + M("\\widehat{ACH} = 90° - " + A + "° = " + (90 - A) + "°") + ".", { ctx: "hauteur-angle", fig: GF.heightC(A, B, A + "°", B + "°", "?"), guide: [GS("Angle " + M("\\widehat{AHC}") + " ?", 90, "Droit : 90°."), GS(M("\\widehat{ACH}") + " ?", 90 - A, M((90 - A) + "°") + ".")], traps: [TR(90 - B, "C'est l'angle BCH."), TR(C, "C'est l'angle C entier.")] }); };
   const equiInscrit = () => { const c = 2 * ri(2, 9), v = (c * Math.sqrt(3)) / 6;
     // r = h/3 = c√3/6
     const g = g2(c, 6), num = c / g, den = 6 / g;

@@ -113,11 +113,13 @@ const GF = {
   },
   // Triangle isocèle de base b et de côtés s, hauteur en pointillé.
   // 28.11 : names = [base gauche, base droite, sommet] (noms de l'énoncé), false = sans noms.
-  isoH(b, s, { lb = "", ls = "", lh = "", names = ["A", "B", "C"] } = {}) {
+  /* 13.12 (/contenu figures N1) : noH = sans la hauteur ; ll = cote du côté gauche [nA nC]. */
+  isoH(b, s, { lb = "", ls = "", lh = "", ll = "", noH = false, names = ["A", "B", "C"] } = {}) {
     const h = Math.sqrt(Math.max(s * s - (b * b) / 4, 0.01)), [nA, nB, nC] = names || ["A", "B", "C"], sh = names !== false;
     const g = GEO().pt("A", 0, 0, false).pt("B", b, 0, false).pt("C", b / 2, h, false).pt("H", b / 2, 0, false).poly(["A", "B", "C"]);
     if (sh) g.text("A", nA, -11, 4).text("B", nB, 11, 4).text("C", nC, 0, -8);
-    g.seg("C", "H", { cls: "f-accent", dash: true }).right("H", "B", "C").side("A", "B", lb).side("B", "C", ls);
+    if (!noH) g.seg("C", "H", { cls: "f-accent", dash: true }).right("H", "B", "C");
+    g.side("A", "B", lb).side("B", "C", ls).side("A", "C", ll);
     // 28.11 (audit des figures : « h = ? » coupait le côté gauche) : à droite de la hauteur, dans le bas du triangle.
     if (lh) g.raw((T) => T.txt(T.X([b / 2, h * 0.36]) + 6, T.Y([b / 2, h * 0.36]) + 4, lh, "start"));
     return g.svg("triangle isocèle et sa hauteur");
@@ -131,13 +133,16 @@ const GF = {
   },
   // Parallélogramme dont l'angle en bas à gauche vaut deg (commentaire du 21.11 : la figure n'était pas un parallélogramme).
   /* 12.12 (triaire N1 « parallélogramme », 2e Collège, sans figure) : lw / ls = cotes des côtés [AB] (en bas) et [AD] (penché). */
-  paraAngles(deg, { la = "", lb = "", b = 5, s = 3.2, lw = "", ls = "" } = {}) {
+  /* 13.12 (/contenu figures N1) : names = noms A, B, C, D affichés ; lbc = cote de [BC] (penché, à droite) ; lc = angle en C. */
+  paraAngles(deg, { la = "", lb = "", lc = "", b = 5, s = 3.2, lw = "", ls = "", lbc = "", names = false } = {}) {
     const r = (deg * Math.PI) / 180, dx = s * Math.cos(r), dy = s * Math.sin(r);
-    const g = GEO().pt("A", 0, 0, false).pt("B", b, 0, false).pt("C", b + dx, dy, false).pt("D", dx, dy, false).poly(["A", "B", "C", "D"]);
+    const g = GEO().pt("A", 0, 0, names).pt("B", b, 0, names).pt("C", b + dx, dy, names).pt("D", dx, dy, names).poly(["A", "B", "C", "D"]);
     if (lw) g.side("A", "B", lw);
     if (ls) g.side("A", "D", ls);
+    if (lbc) g.side("B", "C", lbc);
     if (la) g.angle("A", "B", "D", la, { r: 22 });
     if (lb) g.angle("B", "C", "A", lb, { r: 22 });
+    if (lc) g.angle("C", "D", "B", lc, { r: 22 });
     return g.svg("parallélogramme");
   },
   losange(D0, d0, { lD = "", ld = "" } = {}) {
@@ -293,7 +298,7 @@ const GF = {
       if ((T.X(A) - m[0]) * n[0] + (T.Y(A) - m[1]) * n[1] > 0) n = [-n[0], -n[1]]; // n : vers [BC]
       const Gs = [T.X(G), T.Y(G)], nm = (P, Q, s) => { const u = [T.X(Q) - T.X(P), T.Y(Q) - T.Y(P)], ul = Math.hypot(...u) || 1; let v = [-u[1] / ul, u[0] / ul]; if ((Gs[0] - T.X(P)) * v[0] + (Gs[1] - T.Y(P)) * v[1] < 0) v = [-v[0], -v[1]];
         return T.txt(T.X(P) + (n[0] + v[0]) * 10, T.Y(P) + (n[1] + v[1]) * 10 + 4, s); };
-      let out = nm(D, B, "D") + nm(E, C, "E");
+      let out = nm(D, B, labs.nD || "D") + nm(E, C, labs.nE || "E"); // 13.12 : nD, nE = autres noms (M, N)
       if (labs.DE) out += T.txt(m[0] - n[0] * 9, m[1] - n[1] * 9 + 4, labs.DE, -n[0] > 0.3 ? "start" : -n[0] < -0.3 ? "end" : "middle");
       return out; });
     for (const [k2, a, b] of [["AD", "A", "D"], ["DB", "D", "B"], ["AE", "A", "E"], ["EC", "E", "C"], ["BC", "B", "C"]]) if (labs[k2]) g.side(a, b, labs[k2]);
@@ -301,6 +306,8 @@ const GF = {
     if (labs.AC) g.text([C[0] * 0.78 - 0.4, C[1] * 0.78 + 0.9], labs.AC);
     /* 01.12 (défi thalesrec 4, étagère) : « AB = … » sous [DB], du côté extérieur (labs.AB, près de B, touchait [BC]). */
     if (labs.ABout) g.text([B[0] * 0.68 - 0.55, B[1] * 0.68 - 0.85], labs.ABout);
+    // 13.12 (figures N1 thales4e : « AB = 22,5 cm » de ABout touchait [BC]) : ABleft, même place, texte aligné à droite (vers A).
+    if (labs.ABleft) g.raw((T) => { const p = [B[0] * 0.66 - 0.45, B[1] * 0.66 - 0.7]; return T.txt(T.X(p) + 18, T.Y(p) + 4, labs.ABleft, "end"); });
     return g.svg("configuration de Thalès");
   },
   // Ombres : bâton de hauteur h et ombre s ; arbre d'ombre S.
@@ -409,5 +416,86 @@ const GF = {
     /* 30.11 (audit des figures : « 1 m » coupé par le flanc du cône, fond peu profond) : hauteur du fond en cote à droite. */
     if (labs.h2) g.add([w + 0.35 * w, 0]).raw((T) => { const x = T.X([w, 0]) + 12, y0 = T.Y([w, 0]), y1 = T.Y([w, -h2]); return '<line x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + y1 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y0 + '" x2="' + (x + 4) + '" y2="' + y0 + '" class="f-line"/><line x1="' + (x - 4) + '" y1="' + y1 + '" x2="' + (x + 4) + '" y2="' + y1 + '" class="f-line"/>' + T.txt(x + 7, (y0 + y1) / 2 + 5, labs.h2, "start"); });
     return g.svg("silo : cylindre et fond conique");
+  },
+  /* ---------- 13.12 (/contenu figures N1 : configurations nommées sans figure ; jamais la réponse) ---------- */
+  // Triangle ABC, angles a en A et b en B ; [BC] prolongé au-delà de C jusqu'en D ; marks : [la, lb, lext] (angle ACD).
+  extAngle(a, b, la, lb, lext) {
+    const r = (x) => (x * Math.PI) / 180, c = 180 - a - b, BA = (3 * Math.sin(r(c))) / Math.sin(r(a)), A = [BA * Math.cos(r(b)), BA * Math.sin(r(b))];
+    const g = GEO().pt("B", 0, 0).pt("C", 3, 0).pt("A", ...A).pt("D", 4.6, 0).poly(["A", "B", "C"]).seg("C", "D");
+    if (la) g.angle("A", "B", "C", la, { r: 22 });
+    if (lb) g.angle("B", "C", "A", lb, { r: 22 });
+    if (lext) g.angle("C", "D", "A", lext, { r: 22 });
+    return g.svg("triangle et angle extérieur en C");
+  },
+  // Angle de sommet O (côtés [Ox) et [Oy)) et sa bissectrice [Oz) en pointillé ; l1 = angle xOz, l2 = angle zOy, lt = angle entier.
+  /* split (facultatif) : [Oz) ne partage pas en deux (angle xOz = split degrés) — pour comparer avec une bissectrice. */
+  bisect(total, { lt = "", l1 = "", l2 = "", names = false, split = null } = {}) {
+    const r = (x) => (x * Math.PI) / 180, m = split == null ? total / 2 : split, U = (d, k = 4) => [k * Math.cos(r(d)), k * Math.sin(r(d))];
+    const g = GEO().pt("O", 0, 0, names).add([-0.6, -0.4]).pt("X", ...U(0), false).pt("Y", ...U(total), false).pt("Z", ...U(m), false);
+    g.seg("O", "X").seg("O", "Y").seg("O", "Z", { cls: "f-accent", dash: true });
+    if (names) g.text("X", "x", 10, 4).text("Y", "y", U(total)[0] < 0 ? -10 : 8, -6).text("Z", "z", U(m)[0] < 0 ? -10 : 8, -6);
+    // Étiquettes posées à la main (13.12, captures à 360 px) : chaque moitié juste au-delà de son arc, sur sa bissectrice, avec un
+    // rayon assez grand pour que l'étiquette tienne entre les deux demi-droites (petits angles) ; l'angle entier sur un arc
+    // extérieur, son étiquette décalée vers le côté le plus large.
+    const hm = Math.min(m, total - m), r1 = Math.round(Math.max(28, Math.min(120, 19 / Math.sin(r(hm) / 2) - 14))), r2 = r1 + 40;
+    const at = (T, deg, rr, s) => T.txt(T.X([0, 0]) + rr * Math.cos(r(deg)), T.Y([0, 0]) - rr * Math.sin(r(deg)) + 5, s);
+    if (l1) g.angle("O", "X", "Z", "", { r: r1 }).raw((T) => at(T, m / 2, r1 + 14, l1));
+    if (l2) g.angle("O", "Z", "Y", "", { r: r1 }).raw((T) => at(T, (m + total) / 2, r1 + 14, l2));
+    if (lt) g.angle("O", "X", "Y", "", { r: r2 }).raw((T) => at(T, m > total / 2 ? total * 0.25 : total * 0.75, r2 + 13, lt));
+    return g.svg(split == null ? "angle et sa bissectrice" : "angle partagé par une demi-droite");
+  },
+  // Segment [AB] (longueur ab), sa médiatrice (pointillé, équerre en I) et, si ma > 0, un point M de la médiatrice relié à A et B.
+  // Labels : lAB (cote sous [AB]), lMA, lMB, lIA, lIB (au-dessus des demi-segments), I = nommer le milieu.
+  medi(ab, ma, { lAB = "", lMA = "", lMB = "", lIA = "", lIB = "", I = false } = {}) {
+    const h = ma > ab / 2 ? Math.sqrt(ma * ma - (ab * ab) / 4) : 0, L = Math.max(ab, h), top = h ? h + 0.18 * L : 0.6 * ab;
+    const g = GEO().pt("A", -ab / 2, 0).pt("B", ab / 2, 0).pt("I", 0, 0, false).add([0, top], [0, -0.05 * L]).seg("A", "B");
+    g.seg([0, -0.05 * L], [0, top], { cls: "f-accent", dash: true }).right("I", "B", [0, top]);
+    if (I) g.text("I", "I", -9, 15);
+    if (h) { g.pt("M", 0, h).seg("M", "A").seg("M", "B").side("M", "A", lMA).side("M", "B", lMB); }
+    if (lIA) g.raw((T) => T.txt(T.X([-ab / 4, 0]), T.Y([0, 0]) - 7, lIA));
+    if (lIB) g.raw((T) => T.txt(T.X([ab / 4, 0]), T.Y([0, 0]) - 7, lIB));
+    // Cote de [AB] à 30 px sous le segment (sous les noms A et B), étiquette centrée (la médiatrice s'arrête au-dessus).
+    if (lAB) g.raw((T) => { const y = T.Y([0, 0]) + 30, x0 = T.X([-ab / 2, 0]), x1 = T.X([ab / 2, 0]);
+      return '<path d="M' + x0 + "," + (y - 4) + " v8 M" + x0 + "," + y + " H" + x1 + " M" + x1 + "," + (y - 4) + ' v8" class="f-line" stroke-width="1" fill="none"/>' + T.txt((x0 + x1) / 2, y + 16, lAB); });
+    return g.svg(h ? "segment, médiatrice et point M de la médiatrice" : "segment et sa médiatrice");
+  },
+  // Triangle ABC (angles a en A, b en B), hauteur [CH] en pointillé ; la, lb = étiquettes des angles en A et B, lh = angle ACH.
+  heightC(a, b, la, lb, lh) {
+    const r = (x) => (x * Math.PI) / 180, c = 180 - a - b, AC = (4 * Math.sin(r(b))) / Math.sin(r(c)), C = [AC * Math.cos(r(a)), AC * Math.sin(r(a))];
+    const g = GEO().pt("A", 0, 0).pt("B", 4, 0).pt("C", ...C).pt("H", C[0], 0, false).poly(["A", "B", "C"]).seg("C", "H", { cls: "f-accent", dash: true }).right("H", "B", "C").text("H", "H", 0, 16);
+    g.angle("A", "B", "C", la, { r: 22 }).angle("B", "C", "A", lb, { r: 22 });
+    if (lh) g.angle("C", "A", "H", lh, { r: 34 });
+    return g.svg("triangle ABC et hauteur issue de C");
+  },
+  // Parallélogramme (rect = false) ou rectangle ABCD, diagonales [AC] et [BD] qui se coupent en O. lAC = texte sous la figure
+  // (« AC = 10 cm ») ; lAO, lOB = étiquettes des demi-diagonales [AO] et [OB] (« ? »).
+  diagQuad(rect, { lAC = "", lAO = "", lOB = "" } = {}) {
+    const b = 5, dx = rect ? 0 : 1.6, h = rect ? 2.8 : 2.6, C = [b + dx, h], O = [(b + dx) / 2, h / 2];
+    const g = GEO().pt("A", 0, 0).pt("B", b, 0).pt("C", ...C).pt("D", dx, h).pt("O", ...O, false).poly(["A", "B", "C", "D"]).seg("A", "C").seg("B", "D").dot("O").text("O", "O", 0, -9);
+    if (rect) g.right("A", "B", "D");
+    const half = (P1, lab) => g.raw((T) => { const m = [(T.X(P1) + T.X(O)) / 2, (T.Y(P1) + T.Y(O)) / 2], d = [T.X(O) - T.X(P1), T.Y(O) - T.Y(P1)], l = Math.hypot(...d) || 1, n = [d[1] / l, -d[0] / l];
+      return T.txt(m[0] + n[0] * 12, m[1] + n[1] * 12 + 4, lab); });
+    if (lAO) half([0, 0], lAO);
+    if (lOB) half([b, 0], lOB);
+    if (lAC) g.raw((T) => T.txt((T.X([0, 0]) + T.X([b + dx, 0])) / 2, T.Y([0, 0]) + 34, lAC));
+    return g.svg(rect ? "rectangle et ses diagonales" : "parallélogramme et ses diagonales");
+  },
+  // Triangle ABC de base [BC] (longueur base, en bas) et hauteur [AH] issue de A (h) en pointillé ; lb, lh = étiquettes.
+  triH(base, h, { lb = "", lh = "" } = {}) {
+    const hh = Math.max(0.35 * base, Math.min(1.1 * base, h)), x = 0.22 * base; // pied H loin du milieu de [BC] (cote)
+    const g = GEO().pt("B", 0, 0).pt("C", base, 0).pt("A", x, hh).pt("H", x, 0, false).poly(["A", "B", "C"]).seg("A", "H", { cls: "f-accent", dash: true }).right("H", "C", "A").text("H", "H", 0, 16);
+    g.side("B", "C", lb);
+    if (lh) g.raw((T) => T.txt(T.X([x, hh * 0.45]) + 7, T.Y([x, hh * 0.45]) + 4, lh, "start"));
+    if (hh !== h) g.raw((T) => '<text x="' + (T.X([base, 0])).toFixed(1) + '" y="' + (T.Y([0, hh]) + 4).toFixed(1) + '" class="f-txt" text-anchor="end" font-size="10">(pas à l\'échelle)</text>');
+    return g.svg("triangle et hauteur issue de A");
+  },
+  // Triangle ABC isocèle en A, angles à la base b (degrés), bissectrice de l'angle en A en pointillé ; lb = étiquette des
+  // angles à la base, lh = étiquette d'une des deux moitiés de l'angle en A.
+  isoBis(b, lb, lh) {
+    const t = Math.tan((b * Math.PI) / 180), g = GEO().pt("B", 0, 0).pt("C", 2, 0).pt("A", 1, t).pt("H", 1, 0, false).poly(["A", "B", "C"]).seg("A", "H", { cls: "f-accent", dash: true });
+    g.angle("B", "C", "A", lb, { r: 22 }).angle("C", "B", "A", lb, { r: 22 }).angle("A", "B", "H", lh, { r: 30 });
+    // Angles à la base > 60° : triangle haut et étroit ; figure plus haute pour que les deux étiquettes de la base ne se touchent pas
+    // (galerie --suspects : « 80° » et « 80° » superposés).
+    return g.svg("triangle isocèle et bissectrice de l'angle au sommet", 300, b > 60 ? 300 : 190);
   },
 };
