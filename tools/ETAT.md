@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 13.12.2026 (/contenu, tri 11e suite : 9 cartes, vrais N3).
+Dernière mise à jour : 13.12.2026 (/contenu, audit 1re Collège passage 1 : attributs, vrais N3, 7 lignes).
 
 ## Cap
 
@@ -166,6 +166,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 soir (/contenu, audit 1re Collège passage 1, agent/contenu, non fusionnée)** : 605 formes CH12 lues (632 avec les neuves),
+  `--controle` CH12 dans run_tests ; divergences 250 → 188 (cas nets, 3 exceptions R1) ; 22 formes neuves → **vrais N3 14 → 32/42**,
+  7 lignes à 3–5 formes → 10–11 formes, ≥ 3 par niveau (formes ≥ 9 : 70 → 80 %) ; sonde 10/42 → 13/42 ; must.py corrigé (R6).
+  À décider : planche controle/audit_1c_13-12 (10 cartes). Passage 2 : 12 lignes à 6–8, 10 notions < 3 vrais N3, portée 11e
+  en 1re. Rapport archive/contenu_audit1c_13-12.md.
 - **13.12 (/contenu, tri 11e suite, agent/contenu, non fusionnée)** : 9 cartes appliquées (ucomp selon la règle + 3 N3 neufs ;
   cercthales N1 neuf diametre-circ ; litinterp N3 neuf programmes-egaux ; 28 exceptions écrites avec raison dans diff_attr.json) ;
   eqverif combien-x2 écarté en 11e (CO_X.hors ; 10e inchangée : ref_co exige 4 formes au N3) ; vrais N3 factor 3, ucomp 5, eq2fact 4, pythrec 3,
