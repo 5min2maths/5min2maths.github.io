@@ -12,8 +12,9 @@
 setTimeout(async () => {
 const O = [], say = (s) => O.push(s), out = () => { document.getElementById("out").textContent = O.join("\n"); };
 try {
-const H = new URLSearchParams(location.hash.slice(1)), g = +(H.get("classe") || 11), chap = +(H.get("chap") || 0);
-const P = g >= 12 ? { system: "CH", grade: g, track: "college", minutes: 5 } : { system: "CH", grade: g, track: "college", minutes: 5 };
+const H = new URLSearchParams(location.hash.slice(1)), g = H.get("classe") === "Tle" ? "Tle" : +(H.get("classe") || 11), chap = +(H.get("chap") || 0);
+/* 13.12 (enseignant : France = Terminale pour le partage du 11.01) : classe=Tle → profil France, Terminale (lycée). */
+const P = g === "Tle" ? { system: "FR", grade: 12, track: "lycee", minutes: 5 } : { system: "CH", grade: g, track: "college", minutes: 5 };
 state = Engine.newState(P); Engine.autoInit(state); state.placed = true; state.tourDone = true;
 /* 12.12 (lecteur critique ch. 7, n° 7, 3e signalement du « : » de division) : les formules passent par divSign comme dans l'app
    (préfiltre MathJax de index.html) : le lecteur lit « 13 ÷ 2 » là où l'élève voit ÷, et non le « : » de la source. */
@@ -22,7 +23,7 @@ const txt = (s) => { const d = document.createElement("div"); d.innerHTML = dvs(
 const figInfo = (f) => { if (!f) return "aucune"; const d = document.createElement("div"); d.innerHTML = f; const t = [...d.querySelectorAll("text")].map((x) => x.textContent.trim()).filter(Boolean);
   const eq = [...d.querySelectorAll("polyline")].filter((p) => (p.getAttribute("fill") === "none") && (p.getAttribute("points") || "").trim().split(/\s+/).length === 3).length;
   return "étiquettes [" + t.join(" | ") + "] ; équerres (marques d'angle droit probables) : " + eq; };
-const cat = Engine.catalog(P).filter((c) => c.current), chs = Engine.themeOrder(cat, P).filter((th) => !/^\d+e · /.test(Engine.themeLabel(th, P)));
+const cat = Engine.catalog(P).filter((c) => c.current), chs = Engine.themeOrder(cat, P).filter((th) => !/^(\d+e|\d+re|2nde) · /.test(Engine.themeLabel(th, P))) /* 13.12 : rappels des classes France d'avant (« 2nde · ») exclus aussi */;
 if (!chap) { chs.forEach((th, i) => say((i + 1) + ". " + Engine.themeLabel(th, P))); out(); return; }
 const th = chs[chap - 1], ids = cat.filter((c) => c.theme === th).sort((a, b) => Engine.rank(P, a.id) - Engine.rank(P, b.id));
 say("# Dossier de lecture · classe " + g + " · " + Engine.themeLabel(th, P) + " (" + ids.length + " notions)");

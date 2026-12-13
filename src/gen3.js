@@ -930,7 +930,7 @@ FINE.push(
 const LESSON_FIGS = {
   cercletan: () => GEO().circle([0, 0], 3, "f-soft").pt("C", 0, 0).dot("C").pt("T", 3 * Math.cos(1), 3 * Math.sin(1)).seg("C", "T", { cls: "f-accent", w: 2 }).side("C", "T", "r")
     .seg([3 * Math.cos(1) - 2.6 * Math.sin(1), 3 * Math.sin(1) + 2.6 * Math.cos(1)], [3 * Math.cos(1) + 2.6 * Math.sin(1), 3 * Math.sin(1) - 2.6 * Math.cos(1)], { w: 2 }).right("T", "C", [3 * Math.cos(1) + 2.6 * Math.sin(1), 3 * Math.sin(1) - 2.6 * Math.cos(1)])
-    .text([3 * Math.cos(1) + 2.6 * Math.sin(1), 3 * Math.sin(1) - 2.6 * Math.cos(1)], "tangente", 0, 16).svg("tangente perpendiculaire au rayon"),
+    .text([3.3 * Math.cos(1) + 2.9 * Math.sin(1), 3.3 * Math.sin(1) - 2.9 * Math.cos(1)], "tangente", 0, 16) /* 13.12 robot : écartée du cercle (étiquette coupée) */.svg("tangente perpendiculaire au rayon"),
   euclide: () => GF.altitude(4, 9, { lp: "p", lq: "q", lh: "h", la: "a", lb: "b", lc: "c" }),
 };
 
