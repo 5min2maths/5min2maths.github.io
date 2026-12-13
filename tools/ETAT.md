@@ -181,6 +181,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 fin d'après-midi (session principale, fusion app3 + audit 1re C + pas à pas)** : commentaires du jour traités (12, dont 5
+  généralisés : clavier, « : » des droites, systèmes centrés, pas à pas, classes visées). Pour /entretien : seance#remed est FRAGILE
+  (seuil ap ≥ 0,6 n atteint de justesse, 68/106 ; rouge 1 fois sur 3) ; poids ordre rouge en suite complète si docs/ a été remis à l'état commité AVANT la suite
+  (git checkout -- docs à faire APRÈS run_tests, jamais avant) : vert avec docs/ reconstruit. Recherche « géométrie N1–N2 sans figure » : 194 formes (82 N1), suivi/scans/2026-12-13_geometrie_sans_figure.tsv, tri au bilan.
 - **13.12 soir (/contenu, audit 1re Collège passage 1, agent/contenu, non fusionnée)** : 605 formes CH12 lues (632 avec les neuves),
   `--controle` CH12 dans run_tests ; divergences 250 → 188 (cas nets, 3 exceptions R1) ; 22 formes neuves → **vrais N3 14 → 32/42**,
   7 lignes à 3–5 formes → 10–11 formes, ≥ 3 par niveau (formes ≥ 9 : 70 → 80 %) ; sonde 10/42 → 13/42 ; must.py corrigé (R6).
