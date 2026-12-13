@@ -97,3 +97,26 @@ ajout doit être daté et justifié dans la page. Un cas connu qui disparaît es
 - eqratmp produit-croix (MP3, N2) : produit en croix écrit en entier dans la consigne.
 - cart equidistant (2e Collège, N3) : « Développe PA² = PB² ; les x² s'éliminent » (guide fort, l'élève calcule).
 - milieux equation (FR 2nde, N3–défi) : l'équation BC = 2·IJ est écrite à l'étape 2 (rappel de l'étape 1, limite).
+
+## Phase 2 (13.12 après-midi) : 1re Collège
+
+Fichiers libérés par la session principale (branche avancée sur dafb4aa). Les **31 cas** du « reste » ont été corrigés, plus
+3 étapes trop grosses de 1re et 2 cas apparus avec 20 tirages (continuite prolongement-racine, droiteparam axe).
+Modèle suivi : sys3 « gauss » (une décision par étape : choisir le multiple, poser, résoudre).
+
+- **ch1c_sys.js** : sys2 subst (« Remplace…, puis résous » → coefficient après substitution, puis x), combin et fraction
+  (« par quel nombre multiplies-tu la 2e ? », coefficient après soustraction, puis l'inconnue), ordonner, fracsys, droite,
+  subst-isoler (isole x → expression ; coefficient ; y), verif-param ; sysprob tirelire, poches, nombres, ages-futur,
+  iso-perim : les versions « Pose un système…, puis résous-le » du matin étaient TROP GROSSES pour le contrôle ; découpées en
+  une étape « écris l'équation » (réponse = expression, ex. membre de droite 2(y + 8)) et une étape « résous » ;
+  sys3 parabole (une équation par point ; retranche ; b ; a) et cafeteria (c − j, 2g − j, remplacement → 7g, g).
+- **ch1c_eq.js** : eqirr parasite, coeff-parasite, carres-elimines, deux-carres (l'équation au carré n'est plus donnée) ;
+  eq1 carres-elimines (trop gros, découpé) et parametre ; eq2 carre-ramener (découpé) et erreur (« quelle solution la
+  division par x a-t-elle fait perdre ? ») ; eq2fact frac-coef (découpé), nombre-trinome, carre-fois (l'astuce « carré =
+  carré » n'est plus donnée : l'élève trouve (3x)², puis les cas égaux / opposés) ; eqfrac xdeuxcotes, croix3,
+  deuxfractions ; probeq restaurant, reduction.
+- **ch3c_ana.js / ch_mp4.js** : continuite prolongement-racine (« Simplifie, puis remplace »), droiteparam axe.
+- Non modifiés, jugés acceptables : tradalg trois-chiffres et impairs-somme (rappel d'une étape précédente), sysprob rectangle.
+
+Contrôle : 20 tirages par notion (≈ 99 000 questions, ≈ 4 300 formes à pas à pas) ; **cas connus : 3** (faux positifs fracconv).
+Bilan total du chantier : 65 + 5 = **70 formes corrigées**, 0 reste hors faux positifs.

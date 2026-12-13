@@ -578,7 +578,7 @@ document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.l
 /* Règle de l'enseignant (13.12) : une étape de pas à pas ne donne jamais l'astuce ni le résultat intermédiaire décisif
    (« fausse réussite »), et n'enchaîne pas plusieurs opérations (14h33, sys3 : « un élève qui ne sait pas ne saura pas
    faire plus avec l'indication »). Une étape = une décision de l'élève. Contrôle sur N2, N3 et défis (N1 = application
-   directe, permis), tous les profils (CH, MP, FR), 10 tirages par notion et niveau :
+   directe, permis), tous les profils (CH, MP, FR), 20 tirages par notion et niveau :
    (A) ÉQUATION RÉDUITE AFFICHÉE : la consigne montre « c·x = r » dont la solution est la réponse de l'étape (ou de la
        suivante), alors que r ou c n'est ni dans l'énoncé ni une réponse d'une étape précédente (rappel permis) ;
    (B) VALEUR SUIVANTE AFFICHÉE : un nombre écrit après « = » dans la consigne est la réponse d'une étape suivante, sans
@@ -586,17 +586,9 @@ document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.l
    (C) ÉTAPE TROP GROSSE : au moins 3 verbes d'action différents, ou 2 enchaînés par « puis ».
    SEUIL : 0 nouveau cas. Les cas connus et non corrigés sont listés dans CONNUS (clé notion|forme|critère) avec leur
    raison ; la liste ne peut que diminuer : tout ajout doit être décidé et daté ici (jamais un seuil relevé en silence).
-   Fichiers de 1re Collège (ch1c_*.js, riche_1c.js) : chantier d'un autre agent (13.12), cas listés pour plus tard. */
+   13.12, phase 2 : les 1re Collège (ch1c_*.js) corrigés à leur tour ; restent 3 faux positifs fracconv. */
 Lot.section("pas_a_pas_maches", { html: `<pre id="out">en cours</pre>` }, function () {
-const F1C = "1re Collège (ch1c_*.js), chantier d'un autre agent le 13.12 : à corriger plus tard";
 const CONNUS = {
-  "sys2|fraction|A": F1C + " (ch1c_sys.js, équation réduite donnée)", "sys2|combin|A": F1C + " (ch1c_sys.js)", "sys2|fracsys|A": F1C + " (ch1c_sys.js)",
-  "sys2|droite|A": F1C + " (ch1c_sys.js)", "sys2|droite|B": F1C + " (ch1c_sys.js)", "sys2|verif-param|A": F1C + " (ch1c_sys.js)", 
-  "sysprob|poches|A": F1C + " (ch1c_sys.js)", "sysprob|nombres|A": F1C + " (ch1c_sys.js)", 
-  "sys3|parabole|A": F1C + " (ch1c_sys.js)", "sys2|subst-isoler|A": F1C + " (ch1c_sys.js)", "sysprob|tirelire|A": F1C + " (ch1c_sys.js)",
-  "eq1|parametre|A": F1C + " (ch1c_eq.js, membre de droite donné)", "eq1|parametre|B": F1C + " (ch1c_eq.js)",
-  "eq1|carres-elimines|C": F1C + " (ch1c_eq.js, deux opérations)", "eq2|carre-ramener|C": F1C + " (ch1c_eq.js, trois opérations)", "eq2fact|frac-coef|C": F1C + " (ch1c_eq.js, deux opérations)",
-  "probeq|reduction|A": F1C + " (ch1c_eq.js ; faux positif probable : coefficient demandé à l'étape 1)", "eqfrac|deuxfractions|A": F1C + " (ch1c_eq.js ; faux positif probable : rappel des étapes 1–2)",
   "fracconv|per1|A": "faux positif : « Donc 9x = a » rappelle l'étape 1 (10x − x = a, calculé par l'élève) ; méthode du chapitre au N2",
   "fracconv|per2|A": "faux positif : idem (100x − x)", "fracconv|permixte|A": "faux positif : idem (100x − 10x)",
 };
@@ -616,7 +608,7 @@ const VERBES = /\b(écris|pose|résous|développe|factorise|regroupe|chasse|mult
 const out = [], hits = {}, pas = new Set(), vus = new Set(); let n = 0;
 for (const [nm, p] of PR) { let ids; try { ids = Engine.catalog(p).filter((c) => GEN[c.id]).map((c) => c.id); } catch (e) { out.push("EXC catalogue " + nm); continue; }
   for (const id of ids) { const kid = nm + "|" + id; if (vus.has(kid)) continue; vus.add(kid);
-    for (const d of [2, 3, 4]) for (let s = 1; s <= 10; s++) { let q; try { q = Engine.build(id, d, s * 131 + 7, p); } catch (e) { continue; } if (!q || (q.d || d) < 2) continue; n++;
+    for (const d of [2, 3, 4]) for (let s = 1; s <= 20; s++) { let q; try { q = Engine.build(id, d, s * 131 + 7, p); } catch (e) { continue; } if (!q || (q.d || d) < 2) continue; n++;
       const fk = id + "|" + (q.ctx || "?"), lst = [q.guide || [], ...(q.parts || []).map((x) => x.guide || [])];
       if (lst.some((G) => G.length)) pas.add(fk);
       const qn = new Set(nums(st(q.q)));
