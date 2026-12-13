@@ -535,7 +535,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
   add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 × la moyenne visée.",
     make() {
-      const c = pk([[4, 4.5, 4.5], [3.5, 4, 4.5], [5, 4.5, 5], [4.5, 5.5, 5], [3.5, 5, 4.5], [5.5, 5, 5.5]]), [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
+      const c = pk([[3.5, 4, 4.5], [3, 3.5, 4], [4, 5, 5], [5.5, 4, 5], [4.5, 3.5, 4.5], [3, 4.5, 4], [5, 3.5, 4.5]]) /* 13.12 soir (commentaire cur-notes : « un peu facile avec 4 ; 4,5 et on vise 4,5 ») : combinaisons où la note nécessaire ne se voit pas (écarts inégaux, 6 tout juste) */, [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
       return { titre: "La note qu'il te faut", q: "Tu as eu " + M(N(n1)) + " et " + M(N(n2)) + " aux deux premiers tests (même poids). Tu vises une moyenne de " + M(N(t)) + " avec le 3e test.",
         bet: { q: "Au 3e test, il te faut…", choices: ["exactement " + dc(t) + ", la note visée", "plus que " + dc(t), "moins que " + dc(t)], good: x > t ? 1 : x < t ? 2 : 0 },
         calc: { label: "Note nécessaire au 3e test", value: x },

@@ -739,6 +739,19 @@ const polyLike = (n) => {
   if (n.t === "pow") { const e = Expr.unpar(n.b); return polyLike(n.a) && e.t === "num" && Number.isInteger(e.v) && e.v >= 0; }
   return false;
 };
+/* 13.12 soir (commentaire demoalg-2 : « (n+4)² devrait pouvoir être accepté ») : « Complète : … = (…)² » ou « (…)x », « 9(…) » :
+   l'élève qui tape l'écriture entière, avec la parenthèse remplie, a juste (contrôlé dans checkAnswer : même structure,
+   puissance ou produit ; la forme développée reste refusée). spec.trou = gabarit avec « # » pour la parenthèse. */
+const trouForm = (sp, txt) => {
+  if (!sp || sp.kind !== "expr" || sp.trou || typeof Expr === "undefined") return;
+  const t = String(txt || ""); if ((t.match(/\\ldots/g) || []).length !== 1) return;
+  const m = /\\\(((?:(?!\\\)).)*?\\ldots(?:(?!\\\)).)*?)\\\)/s.exec(t); if (!m) return;
+  const side = m[1].split("=").find((x) => /\\ldots/.test(x)); if (!side) return;
+  let g = side.replace(/\\left|\\right|\\[,;!]|\\ /g, "").replace(/\\cdot/g, "*").replace(/[{}]/g, "").trim();
+  if (!/\(\\ldots\)/.test(g)) return; g = g.replace("(\\ldots)", "(#)");
+  if (g === "(#)" || /\\[a-zA-Z]/.test(g)) return;
+  try { Expr.parse(g.replace("#", sp.expr)); sp.trou = g; } catch (e) {}
+};
 const exprForm = (sp, txt) => {
   if (!sp || sp.kind !== "expr" || sp.form || typeof Expr === "undefined") return;
   const f = /factoris/i.test(txt), d = /développ|réduis|réduire|réduite|simplifi|supprime les parenthèses|^\s*calcule/i.test(txt);
@@ -1388,7 +1401,7 @@ const Engine = {
     const txt0 = String(q.q || "");
     const mark = (sp, txt, own, step) => {
       if (!sp) return;
-      if (!step) exprForm(sp, txt);
+      if (!step) { exprForm(sp, txt); trouForm(sp, txt); }
       /* 26.11 (revue p3, n° 12, A11 : 0,309016994375 accepté pour « Donne la valeur exacte ») : valeur exacte demandée, pas
          d'arrondi prévu : un décimal de calculatrice est refusé (checkAnswer, src/expr.js) ; un décimal exact reste accepté. */
       if (sp.kind === "value" && !sp.round && /valeur exacte/i.test(txt) && !/approch|arrondi/i.test(txt)) sp.exact = true;
