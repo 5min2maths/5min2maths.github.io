@@ -126,7 +126,7 @@ const TRX = (function () {
       const A = Q(n), a0 = Math.atan2(A[1] - cy, A[0] - cx), w = 9 * n.length + 2; let best = null;
       for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8); for (const d of [11, 15]) { const x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 4, b = [x - w / 2, y - 11, x + w / 2, y + 3]; if (!best && !hits(b)) best = [x, y, b]; } }
       /* 05.12 (« O » coupé par un trait, repere3d-3-jj) : place libre un peu plus loin avant le repli */
-      for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8); for (const d of [19, 23]) { const x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 4, b = [x - w / 2, y - 11, x + w / 2, y + 3]; if (!best && !hits(b)) best = [x, y, b]; } }
+      for (let i = 0; i < 16 && !best; i++) { const u = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.PI / 8); for (const d of [19, 23, 28]) { /* 13.12 : 28 px (repere3d-1 aux bornes, « P » coupé) */ const x = A[0] + d * Math.cos(u), y = A[1] + d * Math.sin(u) + 4, b = [x - w / 2, y - 11, x + w / 2, y + 3]; if (!best && !hits(b)) best = [x, y, b]; } }
       if (!best) { const x = A[0] + 11 * Math.cos(a0), y = A[1] + 11 * Math.sin(a0) + 4; best = [x, y, [x - w / 2, y - 10, x + w / 2, y]]; }
       placed.push(best[2]); g += tx(best[0], best[1], n, "middle", 13);
     }

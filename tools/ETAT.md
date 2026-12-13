@@ -46,8 +46,12 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 ## File des agents (un à la fois, dans cet ordre)
 
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
-(1) ~~0 TRI11~~ FAIT 13.12 (agent/contenu, à fusionner) : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
-niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ;
+(1) ~~0 TRI11~~ FAIT 13.12 : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
+niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ; (2 bis) **passe « Si …, alors … »** (enseignant 13.12, commentaire
+lecon-suitelim) : Retiens et Rappels de TOUTES les classes, chaque règle conditionnelle = une phrase « Si …, alors … » (puces
+de sentences() : jamais une conclusion sans sa condition, pas de « ; » qui coupe) ; ⇒ / ⇔ réservés aux chaînes de calcul
+(Collège, Terminale) ; réciproque = « exactement quand » / « si et seulement si » (Collège, Tle) ; relevé avant / après,
+réécriture une à une (passe globale : testeur avant / après) ;
 (3) item 2 **11C05 complet** (MUST 9–13, 17, 19 : premier chapitre vu par les 11e) ; (4) 0 AUDIT 10e puis 9e ; (5) vacances :
 figures (11e et 10e d'abord, MUST 8) et 2e Collège (audit + ≈ 130 formes). Les autres items s'intercalent seulement s'ils sont courts.
 

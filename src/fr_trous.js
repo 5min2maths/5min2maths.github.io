@@ -405,9 +405,9 @@
           ["La somme des angles d'un triangle vaut 180°.", "Dans le triangle ABD : B̂, BAD et ADB."],
           "a) " + M("180 - " + A + " - " + B + " = " + (180 - A - B)) + "° ; b) " + M(A + " \\div 2 = " + A / 2) + "° ; c) dans ABD : " + M("180 - " + B + " - " + A / 2 + " = " + (180 - B - A / 2)) + "°.");
       }
-      const a = pk([40, 48, 60, 72, 80, 90, 96, 120]), qui = pk(["tarte aux pommes", "pizza", "galette des rois", "quiche lorraine"]);
-      return PR(cx, "Pour un goûter, on coupe dans une " + qui + " ronde une part dont l'angle au centre mesure " + a + "°. On partage cette part en deux selon la bissectrice de son angle, puis on partage encore chaque morceau en deux selon sa bissectrice.",
-        [["a) Angle au centre d'un morceau après le premier partage (°)", a / 2], ["b) Angle au centre d'un petit morceau à la fin (°)", a / 4], ["c) Combien de petits morceaux de cette taille faudrait-il pour faire toute la " + qui.split(" ")[0] + " ?", 1440 / a]],
+      const a = pk([40, 48, 60, 72, 80, 96, 120]) /* 13.12 (tests/separation, page complète) : 90 retiré (360 ÷ 22,5 hors programme en 6e) ; « angle au centre » retiré */, qui = pk(["tarte aux pommes", "pizza", "galette des rois", "quiche lorraine"]);
+      return PR(cx, "Pour un goûter, on coupe dans une " + qui + " ronde une part dont l'angle mesure " + a + "° (le sommet de l'angle est au centre). On partage cette part en deux selon la bissectrice de son angle, puis on partage encore chaque morceau en deux selon sa bissectrice.",
+        [["a) Angle d'un morceau après le premier partage (°)", a / 2], ["b) Angle d'un petit morceau à la fin (°)", a / 4], ["c) Combien de petits morceaux de cette taille faudrait-il pour faire toute la " + qui.split(" ")[0] + " ?", 1440 / a]],
         ["La bissectrice partage un angle en deux angles égaux.", "Un tour complet mesure 360°."],
         "a) " + M(a + " \\div 2 = " + N(a / 2)) + "° ; b) " + M(N(a / 2) + " \\div 2 = " + N(a / 4)) + "° ; c) " + M("360 \\div " + N(a / 4) + " = " + 1440 / a) + ".");
     }],
