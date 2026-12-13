@@ -667,7 +667,7 @@
     if (spec.kind !== "value") return false;
     const k = spec.round ? Math.round(tr.v / spec.round) : r6(tr.v);
     if (!isFinite(tr.v) || Math.abs(tr.v - spec.value) <= tol || seen.has(k)) return false; seen.add(k); return true; }); };
-  const mk = (q, spec, sol, o) => { const x = { q: wrapM(q), spec, sol: wrapM(sol), guide: (o.guide || []).map((g) => Object.assign({}, g, { ask: wrapM(g.ask), sol: wrapM(g.sol) })), ctx: o.ctx, traps: keepT(spec, o.traps) }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; return x; };
+  const mk = (q, spec, sol, o) => { const x = { q: wrapM(q), spec, sol: wrapM(sol), guide: (o.guide || []).map((g) => Object.assign({}, g, { ask: wrapM(g.ask), sol: wrapM(g.sol) })), ctx: o.ctx, traps: keepT(spec, o.traps) }; if (o.fig) x.fig = o.fig; if (o.canon) x.canon = o.canon; if (o.hint) x.hint = o.hint; /* 13.12 : indice propre à la forme */ return x; };
   const QN = (q, value, sol, o) => mk(q, { kind: "value", value: r6(value) }, sol, o);
   const QSet = (q, vals, sol, o) => mk(q, { kind: "set", values: [...new Set(vals.map(r6))].sort((a, b) => a - b) }, sol, o);
   const QP = (q, vals, sol, o) => mk(q, { kind: "pair", values: vals.map(r6) }, sol, Object.assign({ canon: vals.map(fS).join(" ; ") }, o));
@@ -906,7 +906,13 @@
       () => { const c = ri(2, 5), a = nz(-4, 6), b = c * c - a, v = 1 / (2 * c), rt = "\\sqrt{" + P2([1, b]) + "}";
         return QN("On pose " + M("f(x) = \\frac{" + rt + " - " + c + "}{" + xm(a) + "}") + " pour " + M("x \\neq " + a) + ". Quelle valeur faut-il donner à " + M("f(" + a + ")") + " pour que " + M("f") + " soit continue en " + M(a) + " ?", v,
           "Il faut " + M("f(" + a + ") = " + lim(a) + " f(x)") + ". Quantité conjuguée : " + M("f(x) = \\frac{" + xm(a) + "}{(" + xm(a) + ")(" + rt + " + " + c + ")} = \\frac{1}{" + rt + " + " + c + "}") + ", qui tend vers " + M("\\frac{1}{" + 2 * c + "}") + ".",
-          { ctx: "prolongement-racine", guide: [G("Après multiplication par " + M(rt + " + " + c) + " et simplification, " + M("f(x) = \\frac{1}{" + rt + " + " + c + "}") + ". Valeur du dénominateur en " + M(a) + " ?", 2 * c, M(2 * c) + "."), G(M("f(" + a + ")") + " ?", v, M("\\frac{1}{" + 2 * c + "}") + ".")],
+          /* 13.12 (commentaire de l'auteur continuite-3-9f8fk0 : « le pas à pas donne l'astuce ! » ; « fausse réussite ») : le pas à pas ne
+             dit plus quoi faire (multiplier par la quantité conjuguée, simplifier) : l'élève constate la forme 0 ÷ 0, TROUVE la multiplication
+             qui fait disparaître la racine (étape jugée sur le numérateur obtenu), puis conclut. */
+          { ctx: "prolongement-racine", hint: "Remplacer x par " + a + " donne 0 ÷ 0 : il faut d'abord transformer f(x). Avec une racine, cherche par quoi multiplier le numérateur et le dénominateur pour faire disparaître la racine du numérateur.",
+            guide: [G("Remplace " + M("x") + " par " + M(a) + " : que vaut le numérateur ?", 0, M("\\sqrt{" + (a + b) + "} - " + c + " = " + c + " - " + c + " = 0") + ", et le dénominateur aussi : « 0 ÷ 0 », on ne peut pas conclure ainsi."),
+              { ask: "Multiplie le numérateur et le dénominateur par une expression qui fait disparaître la racine du numérateur. Numérateur obtenu, développé et réduit ?", spec: { kind: "expr", expr: "x" + (a < 0 ? "+" + -a : "-" + a) }, sol: "Quantité conjuguée " + M(rt + " + " + c) + " : " + M("(" + rt + " - " + c + ")(" + rt + " + " + c + ") = " + P2([1, b]) + " - " + c * c + " = " + xm(a)) + "." },
+              G("Simplifie, puis remplace " + M("x") + " par " + M(a) + " : " + M("f(" + a + ")") + " ?", v, M("f(x) = \\frac{1}{" + rt + " + " + c + "}") + " ; en " + M(a) + " : " + M("\\frac{1}{" + c + " + " + c + "} = \\frac{1}{" + 2 * c + "}") + ".")],
             traps: [TR(1 / c, "Le dénominateur tend vers " + c + " + " + c + " = " + 2 * c + "."), TR(0, "0 ÷ 0 n'est pas une valeur : utilise la quantité conjuguée."), TR(2 * c, "C'est le dénominateur : prends l'inverse.")] }); },
       () => { const x0 = pk([2, 3, -1, -2]), k = pk([-4, -3, -2, 2, 3, 4]), c = k * x0 * x0 - k * x0 - x0 * x0; if (!c) return null;
         return QN("Pour quelle valeur de " + M("k") + " la fonction " + M(cases("x^2 + kx", "x \\le " + x0, "kx^2" + sg(-c), "x > " + x0)) + " est-elle continue en " + M(x0) + " ?", k,

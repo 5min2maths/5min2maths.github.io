@@ -1760,10 +1760,11 @@
     const g = g2(c, 6), num = c / g, den = 6 / g;
     return Qv("Un triangle équilatéral a des côtés de " + M(c) + " cm. Calcule le rayon de son cercle inscrit (valeur exacte, touche √, en cm).", v,
       "Hauteur " + M("h = \\frac{" + c + "\\sqrt{3}}{2}") + " ; le centre est aussi le centre de gravité, aux deux tiers de la hauteur depuis le sommet : " + M("r = \\frac{h}{3} = \\frac{" + c + "\\sqrt{3}}{6}" + (den === 1 ? " = " + num + "\\sqrt{3}" : g > 1 ? " = \\frac{" + (num === 1 ? "" : num) + "\\sqrt{3}}{" + den + "}" : "")) + " cm.",
-      { ctx: "equi-inscrit", radical: true, guide: [GS("Hauteur (valeur exacte) ?", (c * Math.sqrt(3)) / 2, M("\\frac{" + c + "\\sqrt{3}}{2}") + "."), GS("Rayon du cercle inscrit ?", v, M("\\frac{h}{3}") + ".")], traps: [TR((c * Math.sqrt(3)) / 3, "C'est le rayon du cercle CIRCONSCRIT (deux tiers de la hauteur)."), TR((c * Math.sqrt(3)) / 2, "C'est la hauteur.")] }); };
+      { ctx: "equi-inscrit", radical: true, guide: [GS("Hauteur (valeur exacte) ?", (c * Math.sqrt(3)) / 2, M("\\frac{" + c + "\\sqrt{3}}{2}") + "."), GS("Rayon du cercle inscrit ?", v, M("r = \\frac{h}{3} = \\frac{" + c + "\\sqrt{3}}{6}") + " (le centre est aux deux tiers de la hauteur depuis le sommet).")], traps: [TR((c * Math.sqrt(3)) / 3, "C'est le rayon du cercle CIRCONSCRIT (deux tiers de la hauteur)."), TR((c * Math.sqrt(3)) / 2, "C'est la hauteur.")] }); };
   add("droitesrem", 1, O("droitesrem", 1, "circonscrit", "GM", "CG").concat([hauteurAngle]));
-  add("droitesrem", 2, O("droitesrem", 2, "mediane", "hauteur", "bissectrices").concat([equiInscrit]));
-  add("droitesrem", 3, O("droitesrem", 3, "inscrit", "mediatrice-pythagore", "orthocentre", "AIB", "isocele-G", "equilateral-R"));
+  /* 13.12 (commentaire de l'auteur droitesrem-2 : « peut-être bien du niveau 3 ») : equi-inscrit sans figure, deux étapes avec radicaux → N3 */
+  add("droitesrem", 2, O("droitesrem", 2, "mediane", "hauteur", "bissectrices"));
+  add("droitesrem", 3, O("droitesrem", 3, "inscrit", "mediatrice-pythagore", "orthocentre", "AIB", "isocele-G", "equilateral-R").concat([equiInscrit]));
   T12.droitesrem = [["Centre de gravité (aux deux tiers de la médiane)", ["GM", "CG", "mediane", "isocele-G"]], ["Cercles circonscrit et inscrit, médiatrice", ["circonscrit", "equi-inscrit", "inscrit", "mediatrice-pythagore", "equilateral-R"]], ["Angles : hauteurs, bissectrices, orthocentre", ["hauteur-angle", "hauteur", "bissectrices", "orthocentre", "AIB"]]];
   C12L.droitesrem = ["Cercle circonscrit, centre de gravité, angle d'une hauteur", "Médiane, hauteur, bissectrices, cercle inscrit de l'équilatéral", "Cercle inscrit, médiatrice, orthocentre, angle AIB, isocèle, équilatéral"];
 

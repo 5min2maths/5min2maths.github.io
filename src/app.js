@@ -290,7 +290,10 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
    de formule (𝒫 : …, d : …, d_1 : …, (d) : …, Δ : …), suivi d'une équation, reste « : ». Seulement ces noms-là : « x : 4 = 7 »
    ou « t = d : v » restent des divisions. */
 const DIV_NOM = /^(\s*\(?(?:\\mathcal\{[A-Z]\}|\\Delta|[dD](?:_\{?\w+\}?|[0-9'])?)\)?\s*) : (?=[^=]*=)/;
-window.divSign = (t) => { const m = DIV_NOM.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
+/* 13.12 (commentaire de l'auteur inter-1-5rikg5 : « e : y = −2x + 6 » rendu « ÷ ») : toute lettre qui nomme une droite ou une courbe
+   (« e : y = … », « g : x = … », d′, h₁) garde son « : » ; « x : 4 = 3 » (division) n'est pas concerné (lettre suivie de y = ou x =). */
+const DIV_NOM2 = /^(\s*\(?[a-wzA-Z](?:_\{?\w+\}?|[0-9']|\\prime)?\)?\s*) : (?=[xy]\s*=)/;
+window.divSign = (t) => { const m = DIV_NOM.exec(t) || DIV_NOM2.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
   return frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g, (m, txt) => txt || " \\div ")); };
 // Milliers par système (22.11, chantier seconde FR) : les générateurs écrivent 1\text{'}200 (usage suisse) ; pour un profil
 // français, la formule devient 1\,200 (espace fine). Sans effet tant que la France est masquée (SYSTEMS.FR commenté).
@@ -2889,7 +2892,13 @@ const exactKeys = (spec) => { const v = spec.value; if (!isFinite(v) || (!spec.r
 const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] : [], spec.pctOk || spec.pctIn ? ["%"] : []); /* 01.12 : % (probabilités) ; 09.12 : aussi pctIn */ /* 25.11 : ^ si la consigne demande une puissance */ return ["7", "8", "9", "⌫", "4", "5", "6", "-", "1", "2", "3", "/", "0", ",", ...ex, "⌨"]
   .map((k) => `<button type="button" class="${/^[\d,]$/.test(k) ? "" : "k-op"}${k === "0" && !ex.length ? " k-wide" : ""}" data-k="${esc(k)}"${keyAttr(k)}>${keyIn(k)}</button>`).join(""); };
 // Lettres du clavier (15.11) : celles de l'expression attendue (a, b, n…) remplacent x et y ; une 3e lettre prend la place de « = ».
-const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort(); } catch (e) {} if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return KEYS; const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; return k; };
+/* 13.12 (commentaire de l'auteur formule-2-ezi1mh : « sur le pad, m est en minuscule. remplacer M dans la formule ? ») : l'analyseur
+   rend les lettres en minuscules (il lit « 2M − a » comme « 2m − a ») ; une touche de lettre prend la casse de la question en cours
+   (KP_TXT, posé par renderQuestion) quand ses formules n'écrivent cette lettre qu'en majuscule (M = (a + b) ÷ 2, P = R · I²). */
+let KP_TXT = "";
+const keyCase = (v) => { if (!/^[a-z]$/.test(v)) return v; const m = (KP_TXT.match(/\\\(.*?\\\)/g) || []).join(" ").replace(/\\[a-zA-Z]+/g, " "), has = (c) => new RegExp("(^|[^A-Za-z])" + c + "(?![A-Za-z])").test(m);
+  return has(v.toUpperCase()) && !has(v) ? v.toUpperCase() : v; };
+const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort().map(keyCase); } catch (e) {} if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return KEYS; const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; if (L[3]) k[k.indexOf(";")] = L[3]; /* 13.12 : 4e lettre (Q = m·c·(f − i), pV = nRT) à la place de « ; » */ return k; };
 /* 25.11 (commentaire de l'enseignant : « comment j'écris aucune ? ») : touche ∅ sur le clavier des listes de solutions
    (kind "set", classe k-list) ; « ⌨ » y prend une seule case pour lui faire place. */
 /* 26.11 (chantier « ergonomie de la question », revue d'un testeur : clavier trop chargé) : une réponse NOMBRE dont le calcul
@@ -3072,7 +3081,7 @@ function renderProblem(q, opt) {
   const stopHtml = session && !opt.single ? sessStopHtml("pstop") : ""; /* 29.11 : sortie commune (sessStopHtml) */
   setTimeout(() => { const b = document.getElementById("pstop"); if (b) b.onclick = sessStop; }, 0);
   h(`<div class="spread">${brand}</div>${stopHtml}<div class="eyebrow">${opt.eyebrow}</div>
-  <div class="card pop"><div class="qmeta"><span class="chip">Problème · ${nLabel(notion.id)}</span><span class="dots" title="difficulté"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+  <div class="card pop"><div class="qmeta"><span class="chip">Problème · ${nLabel(notion.id)}</span><span class="tag tag-feuille" title="question à chercher sur papier">📝 Sur ta feuille</span>${"" /* 13.12 (enseignant : « oui aussi sur les défis ») */}<span class="dots" title="difficulté"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
   <div class="qtext">${boldData(q.q)}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${lessonDetails(q.id, q)}
@@ -3207,6 +3216,7 @@ function sessStop() {
 }
 // Affiche une question ; feedback Moodle : indice au 1er échec, corrigé au 2e.
 function renderQuestion(q, opt) {
+  KP_TXT = String((q && q.q) || "") + " " + ((q && q.parts) || []).map((x) => x.label || "").join(" "); /* 13.12 : casse des lettres du pavé (keyCase) */
   if (q.parts) return renderProblem(q, opt);
   const notion = NOTIONS.find((n) => n.id === q.id);
   const code = q.code;
@@ -3215,7 +3225,7 @@ function renderQuestion(q, opt) {
   ${session && !opt.single ? sessStopHtml("stop") /* 29.11 (commentaire de l'auteur sur factor-2-sel : « pas possible de stopper et de revenir à l'accueil ») : sortie dès la 1re question (« ← Accueil »), plus seulement après une réponse */ : ""}
   ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" /* 29.11 : test complet du chapitre, interruptible */}
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
-  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span>${q.d === 3 ? '<span class="tag tag-feuille" title="question à chercher sur papier">📝 Sur ta feuille</span>' : "" /* 13.12 (enseignant : papier-crayon primordial ; « oui fais le rappel 📝 sur les N3 ») : niveau 3 = vrai problème ; dans la ligne d'en-tête (une ligne de plus faisait défiler en 1024 × 768) */}${rappelDe(notion) || `<span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span>`}</div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag tag-pasvu">pas encore vu en classe</span></div>' : ""}
+  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span>${q.d >= 3 ? '<span class="tag tag-feuille" title="question à chercher sur papier">📝 Sur ta feuille</span>' : "" /* 13.12 (enseignant : papier-crayon primordial ; « oui fais le rappel 📝 sur les N3 ») : niveau 3 = vrai problème ; dans la ligne d'en-tête (une ligne de plus faisait défiler en 1024 × 768) */}${rappelDe(notion) || `<span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span>`}</div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag tag-pasvu">pas encore vu en classe</span></div>' : ""}
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${opt.single ? "" : lessonDetails(q.id, q)}
@@ -3791,7 +3801,7 @@ function screenDailyDone(kind, back, from = "") {
    stable pour une même question (choisie d'après le titre), parfois rien. */
 const CUR_MISS = ["Le calcul ci-dessous montre pourquoi.", "Regarde le calcul : c'est lui qui tranche.", "L'intuition se trompe souvent ici ; le calcul, non.", "", "Vérifie avec le calcul, puis relis l'explication.", ""];
 function curBetMiss(q) { let h = 0; const t = String((q && q.titre) || ""); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return CUR_MISS[Math.abs(h) % CUR_MISS.length]; }
-function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
+function screenCurious(q, back, from = "", nextFn) { KP_TXT = ""; /* 13.12 : pas de casse héritée de la question précédente (keyCase) */ /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
   if (!q) { toast("Pas encore de trésor caché pour toi : ils arrivent avec les notions vues en classe."); return back(); }
   if (state) { state.curSeen = [...(state.curSeen || []).filter((k) => k !== q.key), q.key].slice(-20); save(); }
   const F = CUR_FAM[q.fam] || { label: "Question curieuse", ic: "🤔" };
@@ -3867,7 +3877,7 @@ function screenCurious(q, back, from = "", nextFn) { /* 03.12 : nextFn = « suiv
 
 // ---------------- Histoire des maths (22.11) ----------------
 // Le récit, son illustration, puis « À toi » : une application directe, deux essais, puis la réponse expliquée.
-function screenHistory(k, back, nextFn) { /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
+function screenHistory(k, back, nextFn) { KP_TXT = ""; /* 13.12 : pas de casse héritée de la question précédente (keyCase) */ /* 03.12 : nextFn = « suivant » imposé (Explorer au hasard) */
   /* 27.11 (commentaire de l'auteur, hist-25 : « 26 au cube … accès sur la calculatrice ») : pavé adapté. « À toi » : résultat
      seul, sauf exercice marqué calc (puissances à calculer : le calcul n'y est pas la compétence) ; « Pour aller plus loin » et
      « Défi expert » (histStep) : pavé de calcul (puissance, racine, π). */

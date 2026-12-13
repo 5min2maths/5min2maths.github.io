@@ -385,22 +385,26 @@
     }],
     bissec6: [() => {
       const cx = pk(["adjacents", "plat", "triangle", "tarte"]);
+      /* 13.12 (commentaire de l'auteur bissec6-4-57798l : « chapeaux sur les angles ? ») : notation française des angles,
+         \\widehat{xOy} dans l'énoncé, les parties et le corrigé (les indices restent en texte simple) */
+      const W = (t) => String(t).replace(/\b(xOy|yOt|uOy|yOv|uOv|yOz|xOz|BAD|ADB)\b/g, (m) => "\\(\\widehat{" + m + "}\\)"),
+        PRh = (c, t, parts, hints, sol) => PR(c, W(t), parts.map(([l, v]) => [W(l), v]), hints, W(sol));
       if (cx === "adjacents") {
         let a, b; do { a = 2 * R.int(15, 60); b = 2 * R.int(12, 45); } while (a === b || a + b >= 180);
-        return PR(cx, "Les angles xOy = " + a + "° et yOt = " + b + "° ont le même sommet O et le côté [Oy) en commun, l'un de chaque côté de [Oy). [Ou) est la bissectrice de xOy et [Ov) celle de yOt.",
+        return PRh(cx, "Les angles xOy = " + a + "° et yOt = " + b + "° ont le même sommet O et le côté [Oy) en commun, l'un de chaque côté de [Oy). [Ou) est la bissectrice de xOy et [Ov) celle de yOt.",
           [["a) Angle uOy (°)", a / 2], ["b) Angle yOv (°)", b / 2], ["c) Angle uOv (°)", (a + b) / 2]],
           ["Chaque bissectrice partage son angle en deux angles égaux.", "uOv = uOy + yOv."], "a) " + M(a + " \\div 2 = " + a / 2) + "° ; b) " + M(b + " \\div 2 = " + b / 2) + "° ; c) " + M(a / 2 + " + " + b / 2 + " = " + (a + b) / 2) + "°.");
       }
       if (cx === "plat") {
         let a; do a = 2 * R.int(12, 78); while (a === 90);
-        return PR(cx, "Les angles xOy et yOz ont le côté [Oy) en commun, et [Ox) et [Oz) sont dans le prolongement l'une de l'autre (angle plat xOz). xOy = " + a + "°. [Ou) est la bissectrice de xOy et [Ov) celle de yOz.",
+        return PRh(cx, "Les angles xOy et yOz ont le côté [Oy) en commun, et [Ox) et [Oz) sont dans le prolongement l'une de l'autre (angle plat xOz). xOy = " + a + "°. [Ou) est la bissectrice de xOy et [Ov) celle de yOz.",
           [["a) Angle yOz (°)", 180 - a], ["b) Angle uOy (°)", a / 2], ["c) Angle uOv (°)", 90]],
           ["Un angle plat mesure 180°.", "uOv = moitié de xOy + moitié de yOz = moitié de 180°."],
           "a) " + M("180 - " + a + " = " + (180 - a)) + "° ; b) " + M(a + " \\div 2 = " + a / 2) + "° ; c) " + M(a / 2 + " + " + (180 - a) / 2 + " = 90") + "° : les deux bissectrices sont perpendiculaires.");
       }
       if (cx === "triangle") {
         let A, B; do { A = 2 * R.int(15, 50); B = R.int(25, 85); } while (A + B >= 165);
-        return PR(cx, "Dans le triangle ABC, l'angle Â mesure " + A + "° et l'angle B̂ mesure " + B + "°. La bissectrice de l'angle Â coupe le côté [BC] en D.",
+        return PRh(cx, "Dans le triangle ABC, l'angle Â mesure " + A + "° et l'angle B̂ mesure " + B + "°. La bissectrice de l'angle Â coupe le côté [BC] en D.",
           [["a) Angle Ĉ (°)", 180 - A - B], ["b) Angle BAD (°)", A / 2], ["c) Angle ADB (°)", 180 - B - A / 2]],
           ["La somme des angles d'un triangle vaut 180°.", "Dans le triangle ABD : B̂, BAD et ADB."],
           "a) " + M("180 - " + A + " - " + B + " = " + (180 - A - B)) + "° ; b) " + M(A + " \\div 2 = " + A / 2) + "° ; c) dans ABD : " + M("180 - " + B + " - " + A / 2 + " = " + (180 - B - A / 2)) + "°.");
