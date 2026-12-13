@@ -45,6 +45,12 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (un à la fois, dans cet ordre)
 
+**ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
+(1) 0 TRI11 : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
+niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ;
+(3) item 2 **11C05 complet** (MUST 9–13, 17, 19 : premier chapitre vu par les 11e) ; (4) 0 AUDIT 10e puis 9e ; (5) vacances :
+figures (11e et 10e d'abord, MUST 8) et 2e Collège (audit + ≈ 130 formes). Les autres items s'intercalent seulement s'ils sont courts.
+
 **AVANT LA PUBLICATION DU 13.12** : (1) planche app_12-12 vue par l'enseignant (format Visualisation, bilan, partage, fusionnés le
 12.12 dans master) ; écran Visualisation à 360 × 640 : curseur et « À moi » sous le pli (à resserrer) ; comptage des arrivées par partage :
 PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomaniak (collecte.php déjà prêt), décision du 12.12. (2) plusdefi : RÉGLÉ le 12.12 (problème de niveau 4 en application avec Plus de défi au plafond, +6 → +16 sur 20 graines).
@@ -110,7 +116,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    avec R6 R7 R8, R1 R5 refusées) + contrôle --controle étendu à la classe, (c) OBJECTIF DE VOLUME : ≥ 3 formes par niveau sur CHAQUE
    ligne « Je sais… » (≥ 9 formes ; mesure tools/jesais.py → must.py). Au 12.12 : 1re C 19 lignes < 9 (≈ 40 formes), 2e C 46 lignes
    < 9 dont 29 < 6 (≈ 130 formes, 2 jours ; anciens élèves = public de l'ouverture). Formes neuves écrites au bon niveau, avec
-   attributs. Planche ≤ 10 cartes représentatives. Ordre : 1re C, 2e C, 10e, 9e.
+   attributs. Planche ≤ 10 cartes représentatives. Ordre (13.12) : 1re C, puis 11C05 complet, puis 10e, 9e ; 2e C aux vacances.
 0 sexies. /app (après l'AUDIT de la 11e) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
    (premier écran presque vide ou figure trop petite) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts,
    expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres ; premier écran rempli, figure
