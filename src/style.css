@@ -769,6 +769,8 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 .now-line > .btn-sec:only-child { flex-shrink: 1; min-width: 0; text-align: left; }
 
 .pasvu { margin-top: 6px; } /* 08.12 (2e série n° 4) : « pas encore vu en classe », sous l'en-tête de la question */
+.qmeta .tag-feuille { margin-left: auto; }
+.tag.tag-feuille { background: var(--blue-soft); color: var(--blue); border-color: transparent; } /* 13.12 : rappel papier-crayon des questions de niveau 3 */
 /* 09.12 : « Ma progression » (remplace la carte de cases et « Mes compétences ») : chapitres → « Je sais… » → questions ; 4 états
    en toutes lettres (contraste ≥ 4,5:1 dans les deux thèmes : couleurs des notes) */
 .etat { display: inline-block; font-size: 0.8rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
