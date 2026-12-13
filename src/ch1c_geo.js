@@ -194,7 +194,7 @@
     2: [
       () => { const a = R.int(30, 75), b = R.int(30, 75);
         return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{A} = " + a + "°") + " et " + M("\\widehat{B} = " + b + "°") + ". On prolonge " + M("[BC]") + " au-delà de " + M("C") + ". Que mesure l'angle extérieur en " + M("C") + " (en degrés) ?", a + b, "Angle " + M("\\widehat{C} = " + (180 - a - b) + "°") + " ; extérieur " + M("180° - " + (180 - a - b) + "° = " + (a + b) + "°") + " (somme des deux autres angles).",
-          { ctx: "exterieur", guide: [GS(M("\\widehat{C}") + " ?", 180 - a - b, M(180 - a - b) + "°."), GS("Angle extérieur ?", a + b, M(a + b) + "°.")], traps: [TR(180 - a - b, "Ça, c'est l'angle intérieur C."), TR(360 - a - b, "Angle extérieur = 180° − angle intérieur.")] }); },
+          { ctx: "exterieur", fig: GF.extAngle(a, b, a + "°", b + "°", "?"), guide: [GS(M("\\widehat{C}") + " ?", 180 - a - b, M(180 - a - b) + "°."), GS("Angle extérieur ?", a + b, M(a + b) + "°.")], traps: [TR(180 - a - b, "Ça, c'est l'angle intérieur C."), TR(360 - a - b, "Angle extérieur = 180° − angle intérieur.")] }); },
       () => { const b = R.int(25, 85);
         return Qv("Un triangle isocèle a deux angles à la base de " + M(b + "°") + ". Que mesure l'angle au sommet (en degrés) ?", 180 - 2 * b, M("180° - 2 \\cdot " + b + "° = " + (180 - 2 * b) + "°") + ".",
           { ctx: "sommet", guide: [GS("Somme des angles à la base ?", 2 * b, M(2 * b) + "°."), GS("Angle au sommet ?", 180 - 2 * b, M(180 - 2 * b) + "°.")], traps: [TR(180 - b, "Il y a DEUX angles à la base de " + b + "°."), TR(b, "Les angles à la base sont égaux entre eux.")] }); },
