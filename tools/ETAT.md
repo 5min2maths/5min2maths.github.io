@@ -127,6 +127,15 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
    ligne « Je sais… » (≥ 9 formes ; mesure tools/jesais.py → must.py). Au 12.12 : 1re C 19 lignes < 9 (≈ 40 formes), 2e C 46 lignes
    < 9 dont 29 < 6 (≈ 130 formes, 2 jours ; anciens élèves = public de l'ouverture). Formes neuves écrites au bon niveau, avec
    attributs. Planche ≤ 10 cartes représentatives. Ordre (13.12) : 1re C, puis 11C05 complet, puis 10e, 9e ; 2e C aux vacances.
+   LECTURES CRITIQUES 1re C (13.12, suivi/lectures/2026-12-13_1c_ch1–10.md) : erreurs d'exactitude CORRIGÉES (app3 13.12) —
+   fracper chiffre-n (reste = diviseur), sysprob chiffres3 (k = 1 : tous les nombres convenaient), factor2 diff-carres-bloc
+   (≈ la moitié des réponses non maximales) et diff-carres-binomes, eq2 simplifier-interdit (« − » non distribué au corrigé),
+   lectgraph-4-1 indice « < » pour « ≤ », trigexact-4-1 et défi table (exemple de format = réponse). FAUX SIGNAUX : réponse « "" »
+   de lectgraph-4-1 et ineqfrac-4-1 = affichage de la page de lecture (intervalles), corrigé dans _lecture.html.
+   RESTE pour le PASSAGE 2 (leçons qui ne préparent pas les formes, G6, « Grave ») : simil (homothétie, rapport négatif), euclide
+   (a² = p·c, a·b = c·h), cercthales (tangente ⟂ rayon), angtri (quadrilatère, (n − 2)·180°, extérieurs), angles (angle inscrit),
+   trigexact (tan 30°, tan 60° au Retiens), trigo (diviser, tan⁻¹), arith, ratden, ensembles, graphefct (N1/N2 = calcul de racine) ;
+   puis les « Moyen » (indices uniques par notion, niveaux plats) des 10 fichiers.
 0 sexies. /app (après l'AUDIT de la 11e) — DÉCIDÉ 12.12 : REPRENDRE les 21 visualisations écartées du format
    (premier écran presque vide ou figure trop petite) : agrand, cone, arbre, trigsim, exactes, sci, tableau, moities, quarts,
    expolin, bayes, roue, calque, pctsucc, propor, euclide, deroule, kashi, horaire, diagpave, barres ; premier écran rempli, figure
