@@ -55,7 +55,7 @@ REF_FORMES.MATU = {
     "1.FO.12b": { optim: ["vertical", "cout", "recette", "benefice", "jet", "rect", "nombres", "verger", "prix", "produit-somme", "rect-mur"] }, /* 02.12 : formes de 1re */
     "1.FO.12d": { modaff: ["taxi", "abonnement", "location", "benefice", "bougie", "reservoir"] },
     "1.GE.01a": { angles: ["deux-etapes", "equation", "plat", "chaine-proprietes", "para-triangle", "para-iso", "paralleles-ou-non", "co-internes", "alternes-externes", "para-zigzag", "trapeze-x"] }, /* 13.12 (/contenu, audit 1re) : 4 → 11 formes */
-    "1.GE.01e": { angles: ["justif-propriete", "justif-hypothese", "justif-erreur", "trou-paralleles", "trou-cercle", "trou-thales", "justif-ordre", "justif-plan", "justif-reciproque"] }, /* 13.12 : 3 → 9 formes (+ démonstrations à trous, ordre, plan, réciproque) */ /* 10.12 (/contenu, Je sais… 1re) : justifier un calcul d'angle */
+    "1.GE.01e": { angles: ["justif-propriete", "justif-hypothese", "justif-erreur", "trou-paralleles", "trou-cercle", "trou-thales", "justif-ordre", "justif-plan", "justif-reciproque", "trou-isocele"] }, /* 13.12 : 3 → 10 formes (+ démonstrations à trous, ordre, plan, réciproque) */ /* 10.12 (/contenu, Je sais… 1re) : justifier un calcul d'angle */
     "1.GE.01c": { angles: ["centre", "inscrit", "meme-arc", "isocele", "inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "equation-cercle", "chaine-cercle", "e91"] }, /* 02.12 : formes de 1re (niveaux 1 à 3) */
     "1.GE.03a": { simil: ["perimetre", "kdepuisaire", "hom-longueur", "hom-centre", "hom-neg", "hom-kneg", "homothetie", "hom-repere", "semblables-cotes", "semblables-angles", "semblables-emboites"] }, /* 13.12 (/contenu, audit 1re) : 5 → 11 formes */
     "1.GE.03c": { simil: ["maquette", "hom-aire", "aire-perimetre", "erreur", "aire"] },
@@ -64,7 +64,7 @@ REF_FORMES.MATU = {
     "1.GE.05a": { trigo: ["tan-opp", "cos-adj", "sin-opp", "asin", "atan", "hyp", "erreur"] },
     "1.GE.05c": { trigo: ["asin", "atan"] },
     "1.GE.05e": { trigexact: ["sin30", "cos45", "sin60", "tan30", "aire-equi", "pythagore-trig"] },
-    "1.GE.06b": { trigexact: ["pente-45", "pente-30", "pente-60", "angle-pente", "denivele"], trigo: ["panneau-route", "comparer-pentes", "rampe-norme", "deux-pentes"] }, /* 13.12 : + 4 formes (trigo, calculatrice) */
+    "1.GE.06b": { trigexact: ["pente-45", "pente-30", "pente-60", "angle-pente", "denivele"], trigo: ["panneau-route", "comparer-pentes", "rampe-norme", "deux-pentes", "route"] }, /* 13.12 : + 5 formes (trigo, calculatrice ; route : angle d'une montée) */
     /* 03.12 (/contenu, commentaire de l'auteur sur « Mes compétences » : tester compétence par compétence) : lignes de 1re qui
        partageaient une notion entière avec une autre ligne (sonde tests/_partage.html) */
     "1.AL.01d": { polyop: ["cubique", "trois-facteurs", "cube", "identite-triple", "carre-moins-produit", "moins-parenthese"] },
@@ -76,7 +76,7 @@ REF_FORMES.MATU = {
     "1.GE.04d": { droitesrem: ["hauteur-angle", "mediatrice-pythagore", "isocele-G", "AIB", "orthocentre", "bissectrices", "hauteur", "equi-inscrit"] },
     "1.GE.05b": { trigo: ["tan-opp", "cos-adj", "sin-opp", "hyp", "toboggan"] },
     "1.GE.05d": { trigo: ["perimetre-trig", "acos", "asin", "atan", "erreur", "hyp"] },
-    "1.GE.06a": { trigo: ["immeuble", "deux-visees", "route", "echelle", "ombre", "toboggan", "elevation", "cerf-volant", "depression"] }, /* 13.12 (/contenu, audit 1re) : + élévation, cerf-volant, dépression */
+    "1.GE.06a": { trigo: ["immeuble", "deux-visees", "route", "echelle", "ombre", "toboggan", "elevation", "cerf-volant", "depression", "panneau-route", "rampe-norme"] }, /* 13.12 (/contenu, audit 1re) : + élévation, cerf-volant, dépression ; dénivelé le long de la route, longueur de rampe (hauteur ou distance) */
   /* ---------- Collège de Genève, 2e (REF_MATU) — 03.12 (/contenu, 2e « prête pour le test ») : niveaux = difficulté, techniques
      mélangées à chaque niveau (morceau 13o de src/riche_2c.js) : chaque objectif tire ses formes, à tous les niveaux (REF_LIENS). */
     "2.GE.03b": { droites: ["cartesienne-reduite", "inter-axes", "deux-points", "point-sur-droite", "vecteur-directeur"] },

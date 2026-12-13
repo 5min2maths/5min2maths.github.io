@@ -1003,8 +1003,15 @@
   C12L.sys3 = ["Triangulaire, en chaîne, fratrie, somme", "Gauss, cafétéria, parabole", "Gauss quelconque, basket, nombre à trois chiffres, placements, parabole"];
   add("ineq", 1, [old("ineq", 2, ["deux-membres", "erreur"]), old("ineq", 2, ["fractions"]), old("ineq", 3, ["aucune-tous"])]);
   add("ineq", 2, [old("ineq", 2, ["parentheses"]), old("ineq", 3, ["double-negatif"]), old("ineq", 3, ["offres"]), old("ineq", 2, ["erreur"])]);
-  add("ineq", 3, [ineqFrac2, old("ineq", 3, ["offres"]), old("ineq", 3, ["double-negatif"]), old("ineq", 2, ["parentheses"])]);
-  T12.ineq = [["Résoudre (coefficient négatif : le sens change)", ["deux-membres", "parentheses", "erreur"]], ["Inéquations à fractions", ["fractions", "ineq-frac2"]], ["Double inégalité, aucune ou toutes les solutions", ["double-negatif", "aucune-tous"]], ["Problèmes (comparer des offres)", ["offres"]]];
+  /* 13.12 (/contenu, audit 1re, vrais N3) : problème inverse (le sens de l'inégalité impose le signe du coefficient). */
+  const ineqParam = () => { for (let t = 0; t < 30; t++) { const k = R.int(1, 6), s = R.nz(-5, 5), A = -R.int(2, 5); // coefficient m − k = A < 0
+      const mm = k + A, rhs = A * s; if (mm === 0 || rhs === 0) continue;
+      return Qv("Pour quelle valeur de " + M("m") + " l'inéquation " + M("(m - " + k + ")x > " + rhs) + " a-t-elle pour solutions exactement les nombres " + M("x < " + s) + " ?", mm,
+        "Le sens s'inverse : le coefficient " + M("m - " + k) + " est négatif. On divise : " + M("x < \\frac{" + rhs + "}{m - " + k + "}") + ", donc " + M("\\frac{" + rhs + "}{m - " + k + "} = " + s) + ", " + M("m - " + k + " = " + A) + " et " + M("m = " + mm) + " (bien " + M("m - " + k + " < 0") + ").",
+        { ctx: "ineq-param", guide: [GS("Plan : le sens passe de « > » à « < » : le coefficient " + M("m - " + k) + " est négatif. Il vaut " + M("\\frac{" + rhs + "}{" + s + "}") + " = ?", A, M(A) + "."), GS(M("m") + " = ?", mm, M("m = " + k + sg(A) + " = " + mm) + ".")],
+          traps: [TR(k - A, "Le coefficient doit être NÉGATIF (le sens s'inverse) : m − " + k + " = " + A + "."), TR(A, "C'est m − " + k + " ; on demande m.")] }); } return null; };
+  add("ineq", 3, [ineqFrac2, old("ineq", 3, ["offres"]), old("ineq", 3, ["double-negatif"]), old("ineq", 2, ["parentheses"]), ineqParam]);
+  T12.ineq = [["Résoudre (coefficient négatif : le sens change)", ["deux-membres", "parentheses", "erreur"]], ["Inéquations à fractions", ["fractions", "ineq-frac2"]], ["Double inégalité, aucune ou toutes les solutions", ["double-negatif", "aucune-tous"]], ["Problèmes (comparer des offres)", ["offres", "ineq-param"]]];
   C12L.ineq = ["Deux membres, fraction, aucune ou tous", "Parenthèses, double inégalité, offres", "Deux fractions, offres, double inégalité"];
   T12.sysgraph = [["Lire la solution sur le graphique", ["lecture-general", "lecture", "bougies", "trois-droites", "demi-unites", "concourantes-lues"]], ["Calculer le point d'intersection", ["egaliser", "egaliser-frac", "concourantes"]], ["Parallèles ou confondues : paramètre, nombre de solutions", ["paralleles", "pente-lue-parallele", "propor", "confondues", "unique", "confondues2"]]];
   /* 11.12 (/contenu N3 c, décision de l'enseignant) : sysgraph recomposé pour la 1re Collège SEULE (liste L12, co [12] ; MP, France
@@ -1465,8 +1472,15 @@
           traps: [{ spec: { kind: "pair", values: [X, X * X + f[1] * X + f[2]] }, m: "Le milieu est sur la droite, pas sur la parabole : moyenne des ordonnées des deux points." }] }); } return null; };
   add("inter", 1, O("inter", 1, "deux-droites-graphe", "point", "deux-droites", "x2-droite"));
   add("inter", 2, O("inter", 2, "general", "point-droite", "delta").concat([interFrac]));
-  add("inter", 3, O("inter", 3, "tangente-h", "distance", "coef-a").concat([milieuInter]));
-  T12.inter = [["Deux droites", ["deux-droites", "deux-droites-graphe"]], ["Parabole et droite : abscisses des points communs", ["x2-droite", "general", "coef-a", "inter-frac", "distance"]], ["Coordonnées des points communs", ["point", "point-droite", "milieu-inter"]], ["Nombre de points communs, tangence (Δ)", ["delta", "tangente-h"]]];
+  /* 13.12 (/contenu, audit 1re, vrais N3) : l'un des points d'intersection est donné, trouver l'autre. */
+  const autrePoint = () => { for (let t = 0; t < 30; t++) { const x1 = R.nz(-4, 4), x2 = R.nz(-4, 4); if (x1 === x2 || -x1 === x2) continue; // x² = (x1 + x2)x − x1x2
+      const m = x1 + x2; if (m === 0) continue;
+      return Qv("La droite " + M("y = " + (m === 1 ? "" : m === -1 ? "-" : m) + "x + p") + " coupe la parabole " + M("y = x^2") + " au point d'abscisse " + M(x1) + ". Quelle est l'abscisse de l'autre point d'intersection ?", x2,
+        "Le point d'abscisse " + M(x1) + " est sur la parabole : " + M("y = " + x1 * x1) + ". Sur la droite : " + M(x1 * x1 + " = " + m + " \\cdot " + (x1 < 0 ? "(" + x1 + ")" : x1) + " + p") + ", donc " + M("p = " + (x1 * x1 - m * x1)) + ". " + M("x^2 = " + m + "x" + sg(x1 * x1 - m * x1)) + " : " + M("x^2" + sg(-m) + "x" + sg(-(x1 * x1 - m * x1)) + " = 0") + ", solutions " + M(x1) + " et " + M(x2) + ".",
+        { ctx: "autre-point", guide: [GS("Plan : trouver " + M("p") + " avec le point connu, puis résoudre l'équation d'intersection. " + M("p") + " = ?", x1 * x1 - m * x1, M("p = " + (x1 * x1 - m * x1)) + "."), GS("Autre abscisse ?", x2, M(x2) + " (le produit des solutions vaut " + M(-(x1 * x1 - m * x1)) + ").")],
+          traps: [TR(-x1, "La parabole est symétrique, mais la droite ne l'est pas : résous l'équation."), TR(x1, "C'est le point donné ; on demande l'autre.")] }); } return null; };
+  add("inter", 3, O("inter", 3, "tangente-h", "distance", "coef-a").concat([milieuInter, autrePoint]));
+  T12.inter = [["Deux droites", ["deux-droites", "deux-droites-graphe"]], ["Parabole et droite : abscisses des points communs", ["x2-droite", "general", "coef-a", "inter-frac", "distance"]], ["Coordonnées des points communs", ["point", "point-droite", "milieu-inter", "autre-point"]], ["Nombre de points communs, tangence (Δ)", ["delta", "tangente-h"]]];
   C12L.inter = ["Deux droites (graphe, calcul), x² et une droite, point", "Cas général, abscisses fractionnaires, point, Δ", "Tangence, distance, coefficient a, milieu des points communs"];
 
   /* =================== ineq2 : inéquations du 2e degré =================== */
@@ -1508,8 +1522,15 @@
           traps: [{ e: "(x+(" + q / p + "))*(x+(" + s / r + "))", m: "N'oublie pas le coefficient dominant " + M(cs[0]) + " devant (ou réparti dans les facteurs)." }] }); } return null; };
   add("trinfact", 1, O("trinfact", 1, "double", "zeros", "unitaire").concat([carreCoef])); /* 13.12 (/contenu, audit 1re, règle de la grille) : carre-coef (une identité) N2 → N1, evidence-trinome (mise en évidence puis trinôme) N1 → N2 */
   add("trinfact", 2, O("trinfact", 2, "zero-fraction", "reconstruire", "coef-a").concat([evidenceTrinome]));
-  add("trinfact", 3, O("trinfact", 3, "double-coef", "deux-fractions", "discriminant").concat([deuxFracZeros]));
-  T12.trinfact = [["Somme et produit (a = 1), zéros", ["unitaire", "zeros"]], ["Identités (carré parfait, différence de carrés)", ["double", "carre-coef", "double-coef", "deux-fractions"]], ["Coefficient a ≠ 1 (mise en évidence, zéros par Δ)", ["evidence-trinome", "zero-fraction", "coef-a", "deux-frac-zeros"]], ["Reconstruire un trinôme, nombre de zéros", ["reconstruire", "discriminant"]]];
+  /* 13.12 (/contenu, audit 1re, vrais N3) : retrouver le coefficient a par les zéros et un point. */
+  const zerosPoint = () => { for (let t = 0; t < 30; t++) { const z1 = R.nz(-5, 5), z2 = R.nz(-5, 5), a = R.nz(-3, 3), x0 = pk([0, 1, -1, 2].filter((u) => u !== z1 && u !== z2)); if (z1 >= z2) continue; const y0 = a * (x0 - z1) * (x0 - z2); if (y0 === 0) continue;
+      return Qv("Le trinôme " + M("f(x) = ax^2 + bx + c") + " a pour zéros " + M(z1) + " et " + M(z2) + ", et " + M("f(" + x0 + ") = " + y0) + ". Que vaut " + M("a") + " ?", a,
+        "Forme factorisée : " + M("f(x) = a(x" + sg(-z1) + ")(x" + sg(-z2) + ")") + ". En " + M("x = " + x0) + " : " + M("a \\cdot " + (x0 - z1 < 0 ? "(" + (x0 - z1) + ")" : x0 - z1) + " \\cdot " + (x0 - z2 < 0 ? "(" + (x0 - z2) + ")" : x0 - z2) + " = " + y0) + ", donc " + M("a = " + a) + ".",
+        { ctx: "zeros-point", guide: [GS("Plan : écrire f sous forme factorisée avec les zéros, puis utiliser le point. Produit " + M("(" + x0 + sg(-z1) + ")(" + x0 + sg(-z2) + ")") + " = ?", (x0 - z1) * (x0 - z2), M((x0 - z1) * (x0 - z2)) + "."), GS(M("a") + " = ?", a, M("a = \\frac{" + y0 + "}{" + (x0 - z1) * (x0 - z2) + "} = " + a) + ".")],
+          traps: [TR(-a, "Les facteurs sont (x − zéro) : attention aux signes."), TR(y0, "C'est f(" + x0 + ") ; a = f(" + x0 + ") divisé par le produit.")] }); } return null; };
+
+  add("trinfact", 3, O("trinfact", 3, "double-coef", "deux-fractions", "discriminant").concat([deuxFracZeros, zerosPoint]));
+  T12.trinfact = [["Somme et produit (a = 1), zéros", ["unitaire", "zeros"]], ["Identités (carré parfait, différence de carrés)", ["double", "carre-coef", "double-coef", "deux-fractions"]], ["Coefficient a ≠ 1 (mise en évidence, zéros par Δ)", ["evidence-trinome", "zero-fraction", "coef-a", "deux-frac-zeros"]], ["Reconstruire un trinôme, nombre de zéros", ["zeros-point", "reconstruire", "discriminant"]]];
   C12L.trinfact = ["Carré parfait, somme et produit, mise en évidence", "Zéro fractionnaire, reconstruire, a < 0, (ax + b)²", "Carré à coefficient, 4x² − 9, Δ, deux zéros fractionnaires"];
 
   /* =================== optim : optimisation =================== */
@@ -1617,8 +1638,15 @@
       { ctx: "hyperbole-param", guide: [{ ask: "Discriminant de " + M("x^2 - kx + " + c + " = 0") + " en fonction de " + M("k") + " :", spec: { kind: "expr", expr: "k^2-" + 4 * c }, sol: M("k^2 - " + 4 * c) + "." }, GS(M("k") + " > 0 = ?", K, M("k^2 = " + 4 * c) + ", " + M("k = " + K) + ".")], traps: [TR(c, "Le discriminant doit être nul : " + M("k^2 = " + 4 * c) + "."), TR(4 * c, "C'est k², pas k.")] }); };
   add("interpar", 1, O("interpar", 1, "symetriques").concat([pointSym], O("interpar", 2, "hyperbole-droite", "meme-a"))); /* 13.12 (/contenu, audit 1re) : meme-a (degré 1) N2 → N1 ; opposees, coef2 (ramener à 0 puis trinôme) N1 → N2 ; hyperbolePoint (trois étapes) N2 → N3 */
   add("interpar", 2, O("interpar", 2, "hyperbole").concat([parabolesFrac], O("interpar", 1, "opposees", "coef2")));
-  add("interpar", 3, O("interpar", 3, "canon-symetrie", "delta-paraboles", "point-paraboles").concat([hyperboleParam, hyperbolePoint]));
-  T12.interpar = [["Deux paraboles : abscisses des points communs", ["symetriques", "opposees", "coef2", "paraboles-frac", "canon-symetrie"]], ["Coordonnées d'un point commun", ["point-sym", "meme-a", "point-paraboles", "hyperbole-point"]], ["Hyperbole et droite", ["hyperbole-droite"]], ["Nombre de points communs, tangence (Δ)", ["hyperbole", "delta-paraboles", "hyperbole-param"]]];
+  /* 13.12 (/contenu, audit 1re, vrais N3) : droite et hyperbole, un point donné, trouver l'autre. */
+  const hypAutre = () => { for (let t = 0; t < 30; t++) { const k = pk([6, 8, 12, 18, 20, 24]), x1 = pk([1, 2, 3, 4, 6].filter((d) => k % d === 0)), b = R.nz(-4, 4), y1 = k / x1, a = (y1 - b) / x1;
+      if (!Number.isInteger(a) || a === 0) continue; const D = b * b + 4 * a * k, sq = Math.sqrt(D); if (!Number.isInteger(sq)) continue; const xs = [(-b - sq) / (2 * a), (-b + sq) / (2 * a)], x2 = xs.find((u) => Math.abs(u - x1) > 1e-9); if (x2 === undefined || !Number.isInteger(x2)) continue;
+      return Qv("La droite " + M("y = ax " + (b < 0 ? "- " + -b : "+ " + b)) + " coupe l'hyperbole " + M("y = \\frac{" + k + "}{x}") + " au point d'abscisse " + M(x1) + ". Quelle est l'abscisse de l'autre point d'intersection ?", x2,
+        "Point de l'hyperbole : " + M("(" + x1 + " \\,;\\, " + y1 + ")") + ". Sur la droite : " + M(y1 + " = " + x1 + "a" + sg(b)) + ", " + M("a = " + a) + ". " + M((a === 1 ? "" : a === -1 ? "-" : a) + "x" + sg(b) + " = \\frac{" + k + "}{x}") + " : " + M((a === 1 ? "" : a === -1 ? "-" : a) + "x^2" + sg(b) + "x - " + k + " = 0") + ", solutions " + M(x1) + " et " + M(x2) + ".",
+        { ctx: "hyperbole-autre", guide: [GS("Plan : trouver " + M("a") + " avec le point connu, puis résoudre l'équation d'intersection. " + M("a") + " = ?", a, M("a = " + a) + "."), GS("Autre abscisse ?", x2, M(x2) + ".")],
+          traps: [TR(-x1, "Résous l'équation : l'autre point n'est pas le symétrique."), TR(x1, "C'est le point donné ; on demande l'autre.")] }); } return null; };
+  add("interpar", 3, O("interpar", 3, "canon-symetrie", "delta-paraboles", "point-paraboles").concat([hyperboleParam, hyperbolePoint, hypAutre]));
+  T12.interpar = [["Deux paraboles : abscisses des points communs", ["symetriques", "opposees", "coef2", "paraboles-frac", "canon-symetrie"]], ["Coordonnées d'un point commun", ["point-sym", "meme-a", "point-paraboles", "hyperbole-point"]], ["Hyperbole et droite", ["hyperbole-droite", "hyperbole-autre"]], ["Nombre de points communs, tangence (Δ)", ["hyperbole", "delta-paraboles", "hyperbole-param"]]];
   C12L.interpar = ["Deux paraboles, point commun, hyperbole et droite", "Même a, Δ, abscisses fractionnaires, point commun avec une hyperbole", "Symétrie, Δ, point commun, tangente à une hyperbole"];
 
   /* =================== ineqfrac : inéquations rationnelles =================== */
@@ -1662,8 +1690,14 @@
         { ctx: "rhs-negatif", guide: [GS("Candidat obtenu en élevant au carré ?", x, M("x = " + rT(x)) + "."), GS("Valeur de " + M("x - " + m) + " pour ce candidat ?", x - m, M(rT(x - m)) + " : négatif, candidat rejeté.")], traps: [TSet([x], "Vérifie le candidat : " + M("x - " + m) + " doit être positif ou nul.")] }); } return null; };
   add("eqirr", 1, O("eqirr", 1, "coefficient", "simple", "isoler", "negatif")); /* 13.12 (/contenu, audit 1re) : parasiteDirect (au carré, trinôme, vérification) N1 → N2 */
   add("eqirr", 2, O("eqirr", 2, "carres-elimines", "deux-racines", "parasite").concat([aucuneSol, parasiteDirect]));
-  add("eqirr", 3, O("eqirr", 3, "erreur", "coeff-parasite", "isoler-parasite", "deux-carres").concat([rhsNegatif]));
-  T12.eqirr = [["Une racine n'est jamais négative", ["negatif", "aucune-sol", "rhs-negatif"]], ["Isoler la racine puis élever au carré", ["simple", "coefficient", "isoler", "carres-elimines", "deux-racines", "deux-carres"]], ["Vérifier : solutions parasites", ["parasite-direct", "parasite", "erreur", "coeff-parasite", "isoler-parasite"]]];
+  /* 13.12 (/contenu, audit 1re, vrais N3) : problème inverse (paramètre d'une équation irrationnelle). */
+  const eqirrParam = () => { for (let t = 0; t < 30; t++) { const s = R.int(2, 9), b = R.int(1, 4), r = s - b, a = r * r - s; if (r < 1 || a === 0 || Math.abs(a) > 40) continue;
+      return Qv("Pour quelle valeur de " + M("a") + " l'équation " + M("\\sqrt{x + a} = x - " + b) + " a-t-elle " + M("x = " + s) + " pour solution ?", a,
+        "On remplace " + M("x") + " par " + M(s) + " : " + M("\\sqrt{" + s + " + a} = " + s + " - " + b + " = " + r) + ". Donc " + M(s + " + a = " + r * r) + " et " + M("a = " + a) + ". (Vérification : " + M("\\sqrt{" + (s + a) + "} = " + r) + ", et " + M(r + " \\ge 0") + ".)",
+        { ctx: "param-solution", guide: [GS("Plan : remplacer " + M("x") + " par " + M(s) + ", puis élever au carré. Membre de droite pour " + M("x = " + s) + " ?", r, M(s + " - " + b + " = " + r) + "."), GS(M("a") + " = ?", a, M(r + "^2 - " + s + " = " + a) + ".")],
+          traps: [TR(r - s, "On élève au carré : " + s + " + a = " + r + "², pas " + r + "."), TR(r * r + s, "a = " + r + "² − " + s + ".")] }); } return null; };
+  add("eqirr", 3, O("eqirr", 3, "erreur", "coeff-parasite", "isoler-parasite", "deux-carres").concat([rhsNegatif, eqirrParam]));
+  T12.eqirr = [["Une racine n'est jamais négative", ["negatif", "aucune-sol", "rhs-negatif"]], ["Isoler la racine puis élever au carré", ["simple", "coefficient", "isoler", "carres-elimines", "deux-racines", "deux-carres", "param-solution"]], ["Vérifier : solutions parasites", ["parasite-direct", "parasite", "erreur", "coeff-parasite", "isoler-parasite"]]];
   C12L.eqirr = ["√(…) = nombre, isoler, nombre négatif, √(x + c) = x", "√ = expression, deux racines, solution parasite, aucune solution", "Erreur, parasites, deux racines, membre de droite négatif"];
 
   globalThis.DEG2_12 = (id, lv) => (L12[id] && L12[id][lv] ? L12[id][lv]() : null);
@@ -2103,7 +2137,10 @@
      trous (la raison est écrite, une mesure manque) ; N2 = remettre les étapes dans l'ordre ; N3 = choisir soi-même les
      propriétés, sans figure. Parallèles au N3 : point entre deux parallèles (tracer la parallèle par M, à trouver) et
      trapèze en x (angles adjacents au même côté oblique : supplémentaires, puis équation). */
-  const CHN = () => { const K = pk(["paralleles", "cercle", "thales"]);
+  const CHN = () => { const K = pk(["paralleles", "cercle", "thales", "isocele"]);
+    if (K === "isocele") { const a = 2 * ri(15, 50), b = (180 - a) / 2;
+      return { K, intro: "Le triangle " + M("ABC") + " est isocèle en " + M("A") + ", avec " + W("BAC") + " " + M("= " + a + "°") + ". Le point " + M("D") + " est sur la droite " + M("(BC)") + ", au-delà de " + M("B") + ". On cherche " + W("ABD") + ".",
+        st: [[W("ABC") + " + " + W("ACB"), 180 - a, "somme des angles du triangle " + M("ABC")], [W("ABC"), b, "triangle isocèle en " + M("A") + " : ses angles à la base sont égaux"], [W("ABD"), 180 - b, "angles adjacents supplémentaires (" + M("D") + ", " + M("B") + ", " + M("C") + " alignés)"]], blanks: [2, 3], P: ["TRI", "ISO"] }; }
     if (K === "paralleles") { const x = ri(42, 74), y = ri(36, 68); if (180 - x - y < 28) return null;
       return { K, intro: "Le triangle " + M("ABC") + " est donné ; la droite " + M("(DE)") + " passe par " + M("A") + " et est parallèle à " + M("(BC)") + " (" + M("D") + " du côté de " + M("B") + ", " + M("E") + " du côté de " + M("C") + "). " + W("DAB") + " " + M("= " + x + "°") + " et " + W("EAC") + " " + M("= " + y + "°") + ". On cherche " + W("BAC") + ".",
         st: [[W("ABC"), x, "alternes-internes avec " + W("DAB") + ", car " + M("(DE) \\parallel (BC)")], [W("ACB"), y, "alternes-internes avec " + W("EAC")], [W("BAC"), 180 - x - y, "somme des angles du triangle " + M("ABC")]], blanks: [3], P: ["AI", "TRI"] }; }
@@ -2125,7 +2162,7 @@
       "Chaque étape utilise la mesure trouvée à l'étape d'avant : " + [0, 1, 2].map((i) => "(" + (o.indexOf(i) + 1) + ") " + c.st[i][0]).join(", puis ") + ". Ordre : " + code + ".",
       { ctx: "justif-ordre", guide: [GS("Quelle étape n'utilise que les données de l'énoncé ? Son numéro ?", o.indexOf(0) + 1, "(" + (o.indexOf(0) + 1) + ") " + c.st[0][0] + "."), GS("Ordre complet (trois numéros à la suite) ?", code, String(code) + ".")],
         traps: [TR(123, "C'est l'ordre de la liste, mélangée : cherche l'étape qui n'utilise que l'énoncé.")] }), { shownOk: true }); };
-  const justifPlan = () => { const c = CHN(); if (!c || c.K === "paralleles") return null;
+  const justifPlan = () => { const c = CHN(); if (!c || c.K === "paralleles" || c.K === "isocele") return null; /* isocèle : ISO puis TRI marche aussi, ordre non unique */
     const keys = mixJ(c.P.concat(mixJ(["AI", "CO", "OS", "SUP", "ISO", "CEN", "ARC", "THA", "TAN", "QIN", "RAY", "TRI"].filter((k) => !c.P.includes(k) && k !== "ISO" && !(c.K === "thales" && k === "CEN"))).slice(0, 3))); /* leurres jamais valables : ISO vaudrait RAY ; CEN donne aussi l'angle droit (angle au centre plat) */
     const n = c.P.map((k) => keys.indexOf(k) + 1), code = n[0] * 10 + n[1], cap = (s) => s[0].toUpperCase() + s.slice(1);
     const intro = c.K === "thales" ? c.intro.replace(" On cherche " + W("BOC") + ".", " On cherche " + W("ABC") + ".") : c.K === "cercle" ? c.intro.replace(" On cherche " + W("ACB") + ".", " On cherche " + W("AOB") + ".") : c.intro;
@@ -2155,10 +2192,10 @@
         W("DAB") + " et " + W("ADC") + " sont du même côté de la sécante " + M("(AD)") + ", entre les parallèles " + M("(AB)") + " et " + M("(DC)") + " : ils sont supplémentaires. " + M("(" + lin(m, c1) + ") + (" + lin(n, c2) + ") = 180") + ", " + M((m + n) + "x = " + (m + n) * x) + ", " + M("x = " + x) + ", donc " + W("ADC") + " " + M("= " + n + " \\cdot " + x + (c2 < 0 ? " - " + -c2 : " + " + c2) + " = " + Dg + "°") + ".",
         { ctx: "trapeze-x", guide: [GS("Plan : " + W("DAB") + " et " + W("ADC") + " sont entre les parallèles, du même côté de " + M("(AD)") + ". Leur somme vaut ?", 180, M("180°") + " (angles supplémentaires)."), GS(M("x") + " = ?", x, M("x = " + x) + "."), GS(W("ADC") + " = ?", Dg, M(Dg + "°") + ".")],
           traps: [TR(x, "C'est x : on demande l'angle ADC."), TR(Number.isInteger(xe) ? n * xe + c2 : NaN, "Ces angles ne sont pas égaux : ils sont supplémentaires (somme 180°)."), TR(A, "C'est l'angle DAB.")] }); } return null; };
-  add("angles", 1, O("angles", 2, "inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "para-triangle", "deux-etapes", "tri-exterieur").concat(O("angles", 1, "co-internes", "alternes-externes"), [trou("trou-paralleles"), trou("trou-cercle"), trou("trou-thales")])); /* 13.12 : + co-internes, alternes-externes (11e, une propriété sur la figure), démonstrations à trous */
+  add("angles", 1, O("angles", 2, "inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "para-triangle", "deux-etapes", "tri-exterieur").concat(O("angles", 1, "co-internes", "alternes-externes"), [trou("trou-paralleles"), trou("trou-cercle"), trou("trou-thales"), trou("trou-isocele")])); /* 13.12 : + co-internes, alternes-externes (11e, une propriété sur la figure), démonstrations à trous */
   add("angles", 2, O("angles", 3, "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-diametre", "equation-cercle").concat([justifProp, justifHyp, justifOrdre, justifRecip]));
   add("angles", 3, O("angles", 3, "chaine-proprietes", "chaine-cercle").concat([e91, isoBiss, justifProp, justifErr, justifPlan, paraZigzag, trapezeX]));
-  T12.angles = [["Parallèles et sécante (correspondants, alternes-internes, supplémentaires)", ["deux-etapes", "para-triangle", "co-internes", "alternes-externes", "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-proprietes", "para-zigzag", "trapeze-x"]], ["Angle inscrit et angle au centre", ["inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "equation-cercle", "chaine-cercle", "e91"]], ["Triangles : somme des angles, angle extérieur, cercle de Thalès", ["tri-exterieur", "chaine-diametre", "iso-bissectrice"]], ["Justifier une étape (propriété, hypothèse, étape fausse)", ["justif-propriete", "justif-hypothese", "justif-erreur", "trou-paralleles", "trou-cercle", "trou-thales", "justif-ordre", "justif-plan", "justif-reciproque"]]];
+  T12.angles = [["Parallèles et sécante (correspondants, alternes-internes, supplémentaires)", ["deux-etapes", "para-triangle", "co-internes", "alternes-externes", "plat", "equation", "paralleles-ou-non", "para-iso", "chaine-proprietes", "para-zigzag", "trapeze-x"]], ["Angle inscrit et angle au centre", ["inscrit-base", "meme-arc-tri", "inscrit-obtus", "quadri-inscrit", "isocele", "equation-cercle", "chaine-cercle", "e91"]], ["Triangles : somme des angles, angle extérieur, cercle de Thalès", ["tri-exterieur", "chaine-diametre", "iso-bissectrice"]], ["Justifier une étape (propriété, hypothèse, étape fausse)", ["justif-propriete", "justif-hypothese", "justif-erreur", "trou-paralleles", "trou-cercle", "trou-thales", "trou-isocele", "justif-ordre", "justif-plan", "justif-reciproque"]]];
   C12L.angles = ["Angle inscrit, angle au centre, parallèles, angle extérieur, démonstration à trous", "Angles en x (plat, alternes, inscrit), parallèles ou non, diamètre, justifier une étape, remettre une démonstration dans l'ordre", "Trois propriétés enchaînées, quadrilatère inscrit (E9.1), bissectrice, étape fausse, choisir les propriétés, point entre deux parallèles, trapèze en x"];
 
   /* =================== cercthales =================== */
