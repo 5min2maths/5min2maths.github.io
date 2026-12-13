@@ -757,7 +757,17 @@ function checkAns(spec, input) {
   if (spec.kind === "expr") {
     const target = Expr.parse(spec.expr);
     if (tree.t === "list" || tree.t === "eq") return { status: "invalid", message: "Donne une seule expression." };
-    if (!Expr.equivalent(tree, target, spec.pos)) return { status: "wrong" };
+    if (!Expr.equivalent(tree, target, spec.pos)) {
+      /* 13.12 soir : gabarit « Complète : … = (…)² » (spec.trou, Engine.finalize) : l'écriture entière, parenthèse remplie, est juste
+         si elle garde la structure demandée (puissance de ±(réponse), ou produit) ; égale mais développée → forme. */
+      if (spec.trou) { try { const full = Expr.parse(spec.trou.replace("#", spec.expr)); if (Expr.equivalent(tree, full, spec.pos)) {
+        const T = Expr.unpar(tree), F = Expr.unpar(full);
+        if (F.t === "pow" && T.t === "pow" && Expr.equivalent(T.b, F.b) && (Expr.equivalent(T.a, target, spec.pos) || Expr.equivalent(T.a, Expr.parse("-(" + spec.expr + ")"), spec.pos))) return { status: "correct" };
+        if (F.t === "mul" && Expr.isProduct(tree)) return { status: "correct" };
+        if ((F.t === "add" || F.t === "sub") && T.t === F.t && Expr.equivalent(T.a, F.a) && Expr.equivalent(T.b, F.b)) return { status: "correct" };
+        return { status: "form", message: "C'est égal, mais écris la forme demandée : complète la parenthèse." }; } } catch (e) {} }
+      return { status: "wrong" };
+    }
     if (spec.form === "nodiv" && Expr.hasDiv(tree)) return { status: "form", message: "C'est égal, mais on peut encore simplifier : il ne doit plus rester de fraction." };
     if (spec.form === "onefrac" && !Expr.isOneFrac(tree)) return { status: "form", message: "C'est égal, mais écris le résultat comme une seule fraction." };
     if (spec.maxNodes && Expr.nodes(tree) > spec.maxNodes) return { status: "form", message: "C'est égal, mais la fraction n'est pas simplifiée." };

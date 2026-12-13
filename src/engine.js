@@ -735,6 +735,15 @@ function calcNotion(id) {
   return n && n.theme in CALC_THEME ? CALC_THEME[n.theme] : true;
 }
 /* Pour une réponse précise : txt = consigne (énoncé + intitulé de la partie), own = déclaration "oui" | "non" éventuelle. */
+/* 13.12 soir : un résultat n'est exigé (N1–N2) que s'il s'écrit comme on l'admet (entier, décimal, fraction, a√b, aπ) ;
+   sinon (ln 8, intégrale…) l'élève doit pouvoir taper l'expression (« 3ln(2) »). Tolérance 1e-9 (valeurs stockées à 9 chiffres), dénominateurs ≤ 1000 (≤ 60 pour π et √c, c ≤ 50) : peu de faux « écrivables ». */
+function finEcrivable(v) {
+  if (typeof v !== "number" || !isFinite(v)) return false;
+  const rat = (x, D) => { for (let d = 1; d <= D; d++) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-9 * Math.max(1, Math.abs(x * d))) return true; } return false; };
+  if (rat(v, 1000) || rat(v / Math.PI, 60)) return true;
+  for (let c = 2; c <= 50; c++) { let sq = true; for (let f = 2; f * f <= c; f++) if (c % (f * f) === 0) { sq = false; break; } if (sq && rat(v / Math.sqrt(c), 60)) return true; }
+  return false;
+}
 function calcPermis(id, txt, spec, own) {
   if (own === "oui" || own === "non") return own === "oui";
   if (CALC_SANS.test(txt)) return false;
@@ -750,6 +759,19 @@ const polyLike = (n) => {
   if (n.t === "div") return polyLike(n.a) && Expr.vars(n.b).size === 0 && !/const|fn/.test(JSON.stringify(n.b));
   if (n.t === "pow") { const e = Expr.unpar(n.b); return polyLike(n.a) && e.t === "num" && Number.isInteger(e.v) && e.v >= 0; }
   return false;
+};
+/* 13.12 soir (commentaire demoalg-2 : « (n+4)² devrait pouvoir être accepté ») : « Complète : … = (…)² » ou « (…)x », « 9(…) » :
+   l'élève qui tape l'écriture entière, avec la parenthèse remplie, a juste (contrôlé dans checkAnswer : même structure,
+   puissance ou produit ; la forme développée reste refusée). spec.trou = gabarit avec « # » pour la parenthèse. */
+const trouForm = (sp, txt) => {
+  if (!sp || sp.kind !== "expr" || sp.trou || typeof Expr === "undefined") return;
+  const t = String(txt || ""); if ((t.match(/\\ldots/g) || []).length !== 1) return;
+  const m = /\\\(((?:(?!\\\)).)*?\\ldots(?:(?!\\\)).)*?)\\\)/s.exec(t); if (!m) return;
+  const side = m[1].split("=").find((x) => /\\ldots/.test(x)); if (!side) return;
+  let g = side.replace(/\\left|\\right|\\[,;!]|\\ /g, "").replace(/\\cdot/g, "*").replace(/[{}]/g, "").trim();
+  if (!/\(\\ldots\)/.test(g)) return; g = g.replace("(\\ldots)", "(#)");
+  if (g === "(#)" || /\\[a-zA-Z]/.test(g)) return;
+  try { Expr.parse(g.replace("#", sp.expr)); sp.trou = g; } catch (e) {}
 };
 const exprForm = (sp, txt) => {
   if (!sp || sp.kind !== "expr" || sp.form || typeof Expr === "undefined") return;
@@ -1400,16 +1422,23 @@ const Engine = {
     const txt0 = String(q.q || "");
     const mark = (sp, txt, own, step) => {
       if (!sp) return;
-      if (!step) exprForm(sp, txt);
+      if (!step) { exprForm(sp, txt); trouForm(sp, txt); }
       /* 26.11 (revue p3, n° 12, A11 : 0,309016994375 accepté pour « Donne la valeur exacte ») : valeur exacte demandée, pas
          d'arrondi prévu : un décimal de calculatrice est refusé (checkAnswer, src/expr.js) ; un décimal exact reste accepté. */
       if (sp.kind === "value" && !sp.round && /valeur exacte/i.test(txt) && !/approch|arrondi/i.test(txt)) sp.exact = true;
       /* 26.11 (revue p5, n° 14 : « … sous forme de fraction irréductible » acceptait 0,9375) : fraction demandée (spec.frac) */
       /* 04.12 : formulation française (« fraction simplifiée au maximum », src/fr_act.js voc4–voc6) reconnue aussi */
       if (!step && sp.kind === "value" && !sp.round && isFinite(sp.value) && !Number.isInteger(sp.value) && /fraction irréductible|fractions? simplifiées? au maximum|simplifie au maximum la fraction|sous forme (?:de|d'une) fraction/i.test(txt)) sp.frac = true;
+      /* 13.12 soir (enseignant : « format demandé toujours exigé ») : une fraction demandée dans l'énoncé exige le résultat sous ce
+         format, calculatrice permise ou non (avant : 6/8 et 1/2 + 1/4 acceptés quand la calculatrice était permise). */
+      if (sp.frac) sp.final = true;
       if (sp.kind !== "value" || sp.sci || sp.final) return;
       /* 02.12 (log-4 : « valeur exacte avec log ») : une valeur exacte demandée avec log ou ln s'écrit avec log ou ln (« log(3000) ») : pas de « résultat seul » */
-      if (calcPermis(id, txt, sp, own) === false && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
+      /* 13.12 soir (enseignant, commentaires litconv-1 et perim-2 ; tableau des cas validé) : calculatrice permise ≠ calcul tapé accepté.
+         Le calcul tapé n'est accepté qu'aux N3 et défis (vrais problèmes : la chaîne de calculs est une réponse) et quand un arrondi
+         est demandé (spec.round : le champ sert de calculatrice, π·3² au centième) ; aux N1 (automatismes) et N2 (application
+         directe), le résultat est exigé, sauf permission explicite de la question (own === "oui"). */
+      if ((calcPermis(id, txt, sp, own) === false || (!step && own !== "oui" && !sp.round && !(q.d >= 3) && finEcrivable(sp.value))) && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
     };
     mark(q.spec, txt0, q.calcul);
     (q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));

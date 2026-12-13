@@ -535,7 +535,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
     } });
   add({ key: "notes", fam: "quotidien", uses: ["diagr"], outil: "la moyenne : la somme des notes doit valoir 3 × la moyenne visée.",
     make() {
-      const c = pk([[4, 4.5, 4.5], [3.5, 4, 4.5], [5, 4.5, 5], [4.5, 5.5, 5], [3.5, 5, 4.5], [5.5, 5, 5.5]]), [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
+      const c = pk([[3.5, 4, 4.5], [3, 3.5, 4], [4, 5, 5], [5.5, 4, 5], [4.5, 3.5, 4.5], [3, 4.5, 4], [5, 3.5, 4.5]]) /* 13.12 soir (commentaire cur-notes : « un peu facile avec 4 ; 4,5 et on vise 4,5 ») : combinaisons où la note nécessaire ne se voit pas (écarts inégaux, 6 tout juste) */, [n1, n2, t] = c, x = r6(3 * t - n1 - n2);
       return { titre: "La note qu'il te faut", q: "Tu as eu " + M(N(n1)) + " et " + M(N(n2)) + " aux deux premiers tests (même poids). Tu vises une moyenne de " + M(N(t)) + " avec le 3e test.",
         bet: { q: "Au 3e test, il te faut…", choices: ["exactement " + dc(t) + ", la note visée", "plus que " + dc(t), "moins que " + dc(t)], good: x > t ? 1 : x < t ? 2 : 0 },
         calc: { label: "Note nécessaire au 3e test", value: x },
@@ -1188,7 +1188,7 @@ const CUR_FAM = { arnaque: { label: "Vrai ou arnaque ?", ic: "🕵️" }, parado
   add({ key: "rotation", fam: "fermi", uses: ["vitesse"], outil: "la vitesse : distance divisée par durée ; ici la circonférence de la planète divisée par la durée d'un tour.",
     make() {
       const [nom, c, d] = pk([["la Terre", 40075, 24], ["Mars", 21344, 24.6], ["Jupiter", 439264, 9.9]]), v = Math.round(c / d);
-      return { titre: "Assis, mais très rapide", q: "Un point de l'équateur de " + nom + " fait un tour complet en " + M(N(d) + "\\ \\text{h}") + ". La circonférence à l'équateur vaut environ " + M(N(c) + "\\ \\text{km}") + ".",
+      return { titre: "Assis, mais très rapide", q: (nom === "Jupiter" ? "Jupiter n'a pas de sol : ce sont ses nuages qui tournent. Un nuage de l'équateur de Jupiter" : "Un point de l'équateur de " + nom) + " fait un tour complet en " + M(N(d) + "\\ \\text{h}") + ". La circonférence à l'équateur vaut environ " + M(N(c) + "\\ \\text{km}") + ".",
         bet: { q: "Assis à l'équateur sur la Terre, tu tournes avec elle à environ…", choices: ["40 km/h", "1'670 km/h", "300'000 km/h"], good: 1 },
         calc: { label: "Vitesse de ce point (en km/h, à l'unité)", value: v, round: 1 },
         reveal: M("v = \\dfrac{" + N(c) + "}{" + N(d) + "} \\approx " + N(v)) + " km/h. On ne le sent pas : on ne perçoit pas une vitesse constante, seulement les changements de vitesse. Plus près des pôles, le cercle est plus petit, donc on tourne moins vite." };
