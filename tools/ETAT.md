@@ -5,7 +5,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 `tools/archive/<agent>_<mode>_<jj-mm>.md`. Vision longue : `ROADMAP.md` (local). Critères d'ouverture : `python3 tools/must.py`.
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt).
 
-Dernière mise à jour : 13.12.2026 (/contenu, audit 1re Collège passage 1 : attributs, vrais N3, 7 lignes).
+Dernière mise à jour : 13.12.2026 (/entretien, niveau servi = niveau affiché, agent/entretien13).
 
 ## Cap
 
@@ -181,6 +181,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **13.12 soir (/entretien, niveau servi, agent/entretien13, non fusionnée)** : make descendait d'un niveau après 15 refus horsCO de suite
+  et gardait l'étiquette demandée (angtri N3 10e → angle extérieur N2 « N3 ») : **114 / 217 080 tirages (0,05 %)**, CH11–15, MP, FR 2nde–Tle
+  (eqverif N2 surtout). Corrigé dans src/engine.js : descente seulement si le niveau est vide (Engine.levelForm, mémorisé), étiquette
+  vraie sinon ; après : 0 ; codes et refs inchangés. Contrôle : tests/difficulte.html « niveau servi » (seuil 0 %, NIV_VIDE vide).
+  À décider : f.co sur les VA(…, [g]) de variantes.js (vitesse ; change les codes). Rapport : tools/archive/entretien_niveau_servi_13-12.md
 - **13.12 fin d'après-midi (session principale, fusion app3 + audit 1re C + pas à pas)** : commentaires du jour traités (12, dont 5
   généralisés : clavier, « : » des droites, systèmes centrés, pas à pas, classes visées). Pour /entretien : seance#remed est FRAGILE
   (seuil ap ≥ 0,6 n atteint de justesse, 68/106 ; rouge 1 fois sur 3) ; poids ordre rouge en suite complète si docs/ a été remis à l'état commité AVANT la suite

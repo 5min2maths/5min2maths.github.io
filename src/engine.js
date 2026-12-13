@@ -1478,7 +1478,10 @@ const Engine = {
   make(state, id, d, seed, vary) {
     let level = d || this.difficulty(state, id);
     const asked = level; /* 25.11 : niveau demandé (carnet, baisse après erreur) ; le contenu peut être remonté ci-dessous */
-    const keep = (q) => { if (q && typeof q === "object" && q.d && q.d !== 4 && asked !== 4) q.d = asked; return q; };
+    /* 13.12 (/entretien, niveau servi ; tests/difficulte.html « niveau servi ») : q.d = niveau AFFICHÉ, toujours le niveau réel. Remontée
+       voulue (UP11, UPMP, UPC… : level > asked) : étiquette du niveau demandé. Descente du repli ci-dessous (aucune forme du programme au
+       niveau : q.d < level) : étiquette du niveau réellement servi, décalée comme la remontée (avant : étiquette du niveau demandé). */
+    const keep = (q) => { if (q && typeof q === "object" && q.d && q.d !== 4 && asked !== 4) q.d = q.d < level ? Math.max(1, asked - (level - q.d)) : asked; return q; };
     /* 25.11 (audit de niveau 11e, tools/niveau_11.md ; règle de l'enseignant du 24.11 : le niveau 1 = automatismes de
        l'année, jamais ceux d'une année inférieure) : notions de 9e-10e reprises en 11e (CO). Leur niveau 1 est un
        automatisme de 9e-10e (« 3x + 9 = 33 », « calcule 4 - 5x pour x = -4 », « 3/4 de 200 CHF ») : en 11e, le niveau 1
@@ -1572,11 +1575,17 @@ const Engine = {
        de sa classe (belowClass, comme autoN) ou en grande difficulté : un problème de 2 ou 3 parties au plus (shortProb). */
     const short4 = level === 4 && this.weak4(state), long4 = (x) => short4 && !!x && x.d === 4 && Array.isArray(x.parts) && x.parts.length > 3;
     const calcs = (state.recentCalc = state.recentCalc || []);
-    let found = false, fresh1 = null, lastOk = null, lv = level;
+    let found = false, fresh1 = null, lastOk = null, lv = level, okLv = null;
     /* 25.11 : une forme hors programme de la classe (HORS_CO, 9e–10e) est refaite ; si le niveau n'a plus aucune forme
        du programme (défi d'une autre année), on descend d'un niveau. */
     for (let k = 0, t = 0; k < 16 && !found && t < 60 + 15 * (level - lv); t++) { /* 29.11 : 60 essais au niveau où l on arrive (factor : 1 forme sur 7 au programme de 5e FR) */
-      if (t && t % 15 === 0 && !lastOk && lv > 1) lv -= 1; /* 26.11 : on descend jusqu'au niveau 1 (quartiles en 4e FR : niveaux 2 et 3 hors programme) */
+      if (t && t % 15 === 0 && !lastOk && lv > 1) { /* 26.11 : on descend jusqu'au niveau 1 (quartiles en 4e FR : niveaux 2 et 3 hors programme) */
+        /* 13.12 (/entretien ; agent figures : angtri N3 de 10e servi 8 fois sur 1 500 avec l'angle extérieur du N2 étiqueté N3) : 15 refus
+           de suite ne prouvent pas que le niveau est vide (angtri N3 en 10e : 3 tirages sur 4 sont des formes de 9e, q.co = [9]). On ne
+           descend que si le niveau n'a VRAIMENT aucune forme du programme (levelForm : graines fixes, mémorisé par classe et notion). */
+        okLv = this.levelForm(state, id, lv, short4 ? long4 : null); /* défi court (short4) : la clé de mémoire le distingue */
+        if (!okLv) lv -= 1;
+      }
       q = this.build(id, lv, undefined, state && state.profile);
       if (horsCO(state, id, q) || long4(q)) continue;
       k++; lastOk = q;
@@ -1586,6 +1595,7 @@ const Engine = {
     }
     if (!found && fresh1) q = fresh1; // une seule forme possible : au moins une question jamais vue
     else if (!found && lastOk) q = lastOk;
+    else if (!found && okLv) q = okLv; /* 13.12 : aucun tirage au hasard du programme, mais le niveau en a (graine fixe) : pas de forme hors programme */
     if (vary && stale(q) && level === 4) return this.make(state, id, 3); /* vary : séance ordinaire (pas le problème de la semaine) */
     if (pKey(q)) { for (const k in cday) if (cday[k] < lim) delete cday[k]; cday[pKey(q)] = day(); }
     sceneNote(state, sceneKey(q));
@@ -1597,6 +1607,16 @@ const Engine = {
     state.recentForm[id] = [...forms, qForm(q)].slice(-2);
     state.recentCalc = [...calcs, calcFam(q) || ""].slice(-3);
     return keep(this.finalize(state, id, q));
+  },
+  /* 13.12 (/entretien, niveau servi) : une question du programme de la classe au niveau lv (graines fixes 1 à 40), ou null si le niveau n'en
+     a aucune (le repli de make descend alors d'un niveau, avec l'étiquette du niveau servi). Appelé seulement après 15 refus de suite
+     (rare), mémorisé par classe, notion et niveau : aucun coût au chargement. */
+  levelForm(state, id, lv, bad) {
+    const p = (state && state.profile) || {}, k = [p.system, p.track, p.grade, p.niv, id, lv, bad ? "court" : ""].join("|"), M = (this._lvForm = this._lvForm || {});
+    if (k in M) return M[k] ? this.build(id, lv, M[k], p) : null;
+    M[k] = 0;
+    for (let s = 1; s <= 40; s++) { let q = null; try { q = this.build(id, lv, s, p); } catch (e) { q = null; } if (q && !horsCO(state, id, q) && !(bad && bad(q))) { M[k] = s; return q; } }
+    return null;
   },
   // Question reproductible : même notion, niveau et graine → même question.
   build(id, level, seed, prof) {
