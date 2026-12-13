@@ -118,7 +118,7 @@
           { ctx: "inscrit", guide: [GS(M("a + b - c") + " ?", a + b - c, M(a + b - c) + "."), GS(M("r") + " ?", r, M(N(r)) + " cm.")], traps: [TR(c / 2, "Ça, c'est le rayon du cercle CIRCONSCRIT."), TR(a + b - c, "Divise par 2.")] }); },
       () => { const A = 2 * R.int(20, 45), B = 2 * R.int(15, 40); if (A + B >= 170) return null; const C = 180 - A - B;
         return Qv("Dans le triangle " + M("ABC") + ", " + M("\\widehat{A} = " + A + "°") + " et " + M("\\widehat{B} = " + B + "°") + ". " + M("I") + " est le centre du cercle inscrit. Que mesure " + M("\\widehat{AIB}") + " ?", 180 - A / 2 - B / 2, "Les bissectrices coupent A et B en deux : " + M("180° - " + A / 2 + "° - " + B / 2 + "° = " + (180 - A / 2 - B / 2) + "°") + " (ou " + M("90° + \\frac{" + C + "°}{2}") + ").",
-          { ctx: "AIB", guide: [GS("Moitiés de A et de B : somme ?", A / 2 + B / 2, M(A / 2 + B / 2) + "°."), GS(M("\\widehat{AIB}") + " ?", 180 - A / 2 - B / 2, M(180 - A / 2 - B / 2) + "°.")], traps: [TR(C, "Ce n'est pas l'angle C."), TR(180 - A - B, "Les bissectrices partagent A et B en deux.")] }); },
+          { ctx: "AIB", hint: "I est sur les bissectrices : dans le triangle AIB, les angles en A et en B sont les moitiés des angles du triangle." /* 13.12 : passée au N3, elle recevait l'indice générique du niveau (centre de gravité, cercle circonscrit) */, guide: [GS("Moitiés de A et de B : somme ?", A / 2 + B / 2, M(A / 2 + B / 2) + "°."), GS(M("\\widehat{AIB}") + " ?", 180 - A / 2 - B / 2, M(180 - A / 2 - B / 2) + "°.")], traps: [TR(C, "Ce n'est pas l'angle C."), TR(180 - A - B, "Les bissectrices partagent A et B en deux.")] }); },
     ],
   };
 

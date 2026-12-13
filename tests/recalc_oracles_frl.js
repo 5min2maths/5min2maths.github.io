@@ -152,7 +152,7 @@
     if ((m = c.m(/envoyé à # personnes le premier jour ; chaque jour, chaque nouveau destinataire le transfère à # personnes\. Combien au total en # jours/))) { let s = 0, t = m[0]; for (let i = 0; i < m[2]; i++) { s += t; t *= m[1]; } return s; }
     if ((m = c.m(/(?:plante|le premier jour,) # (?:arbres|personnes jouent)[^.]*?(?:puis, chaque année, # fois plus|puis chaque jour il y en a # fois plus)[^.]*\. Combien au total en # (?:ans|jours)/))) { const q = m[1] !== undefined ? m[1] : m[2]; let s = 0, t = m[0]; for (let i = 0; i < m[3]; i++) { s += t; t *= q; } return s; }
     if ((m = c.m(/u_n = (.*?)\. Calcule S = u_\{?(\d+)\}? \+ u_\{?(\d+)\}? \+ \\dots \+ u_\{?(\d+)\}?/))) { const f = fn(m[0], ["n"]); if (!f) return null; let s = 0; for (let i = m[1]; i <= m[3]; i++) s += f(i); return s; }
-    if ((m = c.m(/augmente de # % ?:? ?# € le premier mois, puis # €, etc\. Combien a-t-elle versé en tout au bout de # mois/))) { if (Math.abs(m[2] - m[1] * (1 + m[0] / 100)) > 0.005) return NaN; let s = 0, t = m[1]; for (let i = 0; i < m[3]; i++) { s += t; t *= 1 + m[0] / 100; } return s; }
+    if ((m = c.m(/augmente de # %(?: chaque mois)? ?:? ?# € le premier mois, puis # €, etc\. Combien a-t-elle versé en tout au bout de # mois/))) { if (Math.abs(m[2] - m[1] * (1 + m[0] / 100)) > 0.005) return NaN; let s = 0, t = m[1]; for (let i = 0; i < m[3]; i++) { s += t; t *= 1 + m[0] / 100; } return s; }
     if ((m = c.m(/1 grain de riz sur la 1re case, 2 sur la 2e, 4 sur la 3e, .*?le total dépasse-t-il #/))) return first((n) => 2 ** n - 1 > m[0]);
     if ((m = c.m(/1 \+ 2 \+ \\dots \+ n = #/))) { const n = first((k) => (k * (k + 1)) / 2 >= m[0]); return (n * (n + 1)) / 2 === m[0] ? n : NaN; }
     return null;
@@ -643,7 +643,8 @@
     if (R0 && /conjecture/.test(F) && c.x.spec.kind === "expr") { const g = fn(R0[2].replace(/u_n/g, "(U)"), ["U", "n"]); if (!g) return null; const u = [nb(R0[1])]; for (let n = 0; n < 8; n++) u.push(g({ U: u[n], n })); return { E: (n) => u[n], v0: "n", pts: P0 }; }
     if (R0 && /Que vaut (M|L) \?/.test(F)) { const g = fn(R0[2].replace(/u_n/g, "(U)"), ["U", "n"]); if (!g) return null; let u = nb(R0[1]); for (let i = 0; i < 3000; i++) u = g({ U: u, n: i }); const L = snap(u, 1e-8); if (/minorée/.test(F) && !(nb(R0[1]) >= L)) return NaN; if (/majorée/.test(F) && !(nb(R0[1]) <= L)) return NaN; return L; }
     if (R0 && (m = /On pose v_n = u_n ([+-]) (\d+) : \(v_n\) est géométrique de raison (-?[\d,]+)\. Que vaut v_\{?(\d+)\}?/.exec(F))) { const g = fn(R0[2].replace(/u_n/g, "(U)"), ["U", "n"]); if (!g) return null; let u = nb(R0[1]); for (let i = 0; i < +m[4]; i++) u = g({ U: u, n: i }); const v = u + (m[1] === "-" ? -1 : 1) * +m[2]; const v0 = nb(R0[1]) + (m[1] === "-" ? -1 : 1) * +m[2]; return Math.abs(v - v0 * nb(m[3]) ** +m[4]) > 1e-6 ? NaN : v; }
-    if ((m = /La propriété \\\(P\(n\) : ([\s\S]*?) (\\geqslant|>) ([\s\S]*?)\\\) est fausse pour certains petits entiers/.exec(c.raw))) {
+    /* 13.12 : énoncé « La propriété P(n) : « … » » (guillemets, formule à part) ; l'ancienne forme reste reconnue */
+    if ((m = /La propriété \\\(P\(n\)(?: : |\\\)\s*:\s*«\s*\\\()([\s\S]*?) (\\geqslant|>) ([\s\S]*?)\\\)(?:\s*»)? est fausse pour certains petits entiers/.exec(c.raw))) {
       const ev2 = (t, n) => { if (/n!/.test(t)) { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; } return fn(t, ["n"])(n); }; const P = (n) => (m[2] === ">" ? ev2(m[1], n) > ev2(m[3], n) : ev2(m[1], n) >= ev2(m[3], n));
       let n0 = NaN; for (let n = 1; n <= 60; n++) if (!P(n)) n0 = n + 1; return n0; }
     return null;

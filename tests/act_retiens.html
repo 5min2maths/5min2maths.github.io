@@ -24,7 +24,8 @@ for(const id of Object.keys(ACTIVE)){ const A=ACTIVE[id],L=LESSONS[id]; if(!L) c
     screenLesson(id,()=>{});
     const s3=document.getElementById("s3"); if(!s3){bad++;log.push(id+" : ÉCHEC pas d'étape Retiens");continue;}
     const plain=(x)=>{const d=document.createElement("div");d.innerHTML=x.replace(/\\\(.*?\\\)/g," ");return d.textContent.replace(/[\s,;:.]+/g,"").slice(0,25);};
-    const nt=(el)=>el.textContent.replace(/\\\(.*?\\\)/g," ").replace(/[\s,;:.]+/g,""), rt=nt(s3.querySelector(".rule")), tt=nt(s3.querySelector(".trap"));
+    /* 13.12 : les systèmes \begin{cases} s'affichent en \[ … \] (splitLongMath) : retirés aussi */
+    const nt=(el)=>el.textContent.replace(/\\\(.*?\\\)/g," ").replace(/\\\[[\s\S]*?\\\]/g," ").replace(/[\s,;:.]+/g,""), rt=nt(s3.querySelector(".rule")), tt=nt(s3.querySelector(".trap"));
     if(!rt.includes(plain(E.regle))||!tt.includes(plain(E.piege))||s3.querySelectorAll(".ex-list > div").length!==E.exemple.length||/undefined|NaN/.test(s3.innerHTML)){bad++;log.push(id+" : ÉCHEC Retiens propre non affiché ["+plain(E.regle)+"] dans ["+rt.slice(0,60)+"] / ["+plain(E.piege)+"] dans ["+tt.slice(0,60)+"]");}
   }catch(e){bad++;log.push(id+" : EXC "+e.message);}
 }
