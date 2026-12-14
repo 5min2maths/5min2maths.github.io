@@ -183,7 +183,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
-- **14.12 soir (/entretien, indicateurs de robustesse, agent/robustesse, non fusionnée)** : `tools/robustesse.py` (+ sonde
+- **14.12 soir (/contenu, solutions non entières, fusionnée le 14.12 soir)** : QUOTA_NE (engine.js) + 25 formes FRAC_NE
+  (ch1c_sys.js) : 11e N1 0 %, N2 22–28 %, N3 29–38 % ; 1re N1 21–29 %, N2 29–41 %, N3 49–94 % (avant : 0 % dans 19 cases sur 33).
+  Fraction à l'envers diagnostiquée partout (ensembles, couples) ; contrôle tests/difficulte.html. racinv-3 diversifié ; rac-1 non reproduit.
+  Plafonds 11 + 5 Ko, 12 + 7 Ko relevés (accord de l'enseignant, tools/poids.md). **À décider** ; 1re N3 eqfrac 94 % à plafonner ?
+  Point 2 (vrais N3 de 1re) non fait (poids). Rapport archive/contenu_niveaux_14-12.md.
+- **14.12 soir (/entretien, indicateurs de robustesse, fusionnée)** : `tools/robustesse.py` (+ sonde
   tests/robustesse_sonde.js) : (1) défauts pondérés / 1'000 questions (robot + sonde + lectures graves ; « dont auto » = robot + sonde),
   (2) règles de niveau (% conforme, 7 composantes, non entières « non mesuré » en attendant agent/niveaux). Réf. 14.12 : pondéré 64–106
   (auto 1–20), réponses fausses 0, règles 79–85 % ; LIMITE : ne voit que ce que les contrôles détectent (trous : suivi/robustesse/trous.md).

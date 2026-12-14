@@ -400,6 +400,10 @@ const eqCtx = (q) => ([q.q, q.sol, ...(q.guide || []).map((g) => (g && (g.ask ||
 const POW_CTX = /\^|[²³]|\\sqrt|√|racine|carré|cube|puissance|\baires?\b|\bvolume|exposant/i;
 const diagCtx = (q) => [q.q, q.sol, ...(q.guide || []).map((g) => (g && (g.ask || "") + " " + (g.sol || "")) || "")].map((s) => String(s || "")).join(" ")
   .replace(/<[^>]*>/g, " ").replace(/\\[()]/g, " ").replace(/\{,\}/g, ",");
+/* 14.12 (/contenu, décision de l'enseignant du 13.12) : erreur typique « 9x = 17 → x = 9/17 », reconnue pour les ensembles et les couples
+   (pour un nombre seul, le message générique « Tu as inversé » plus bas). */
+const INV_NE = "Fraction à l'envers : « a·x = b » donne x = b/a (on divise par le coefficient de x), pas a/b.";
+const invNE = (x) => (!x || Number.isInteger(x) ? x : 1 / x);
 function diagnose(q, input) {
   const spec = q.spec;
   // Réponse en expression (calcul littéral, 15.11) : pièges { e: "expression", m } reconnus par équivalence.
@@ -412,6 +416,8 @@ function diagnose(q, input) {
   // Couple, inégalité, intervalle (systèmes, 18.11) : piège { spec, m } reconnu si la réponse est juste pour cette spec.
   if (spec && ["pair", "ineq", "solset"].includes(spec.kind)) {
     for (const tr of q.traps || []) if (tr.spec) { try { if (checkAnswer(tr.spec, input).status === "correct") return tr.m; } catch (e) {} }
+    /* 14.12 (/contenu, solutions non entières, décision du 13.12) : piège « fraction à l'envers » reconnu pour tout couple / triplet */
+    if (spec.kind === "pair" && Array.isArray(spec.values) && spec.values.some((x) => x && !Number.isInteger(x))) { try { if (checkAnswer({ ...spec, values: spec.values.map(invNE) }, input).status === "correct") return INV_NE; } catch (e) {} }
     if (spec.kind !== "pair") return null;
   }
   // Ensemble de solutions (équations, 16.11) : pièges { s: [valeurs] }, { none } (« aucune »), { all } (« tous »).
@@ -427,6 +433,7 @@ function diagnose(q, input) {
       /* 07.12 nuit (testeur FR ronde 7, n° 1 : pièges TSet { spec: { kind: "set", values } } jamais déclenchés, 44 sur 292) */
       if (tr.spec && tr.spec.kind === "set" && Array.isArray(tr.spec.values) && got && same(got, tr.spec.values)) return tr.m;
     }
+    if (got && !spec.all && spec.values.some((x) => x && !Number.isInteger(x)) && got.length === spec.values.length && same(got, spec.values.map(invNE))) return INV_NE; /* 14.12 : fraction à l'envers */
     if (got && !spec.all && spec.values.length && got.length === spec.values.length && same(got.map((x) => -x), spec.values)) return "Les nombres sont bons, mais pas les signes : " + "x − a = 0 donne x = a.";
     return null;
   }

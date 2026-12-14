@@ -1299,16 +1299,16 @@
   });
   const T11 = {
     eq1: [
-      ["Résoudre en regroupant les x (nombres relatifs, solution fractionnaire)", ["deuxcotes", "negatif", "fraction"]],
-      ["Résoudre avec des parenthèses (« − » devant une parenthèse)", ["paren1", "parentheses", "moins-paren", "paren3"]],
+      ["Résoudre en regroupant les x (nombres relatifs, solution fractionnaire)", ["deuxcotes", "negatif", "fraction", "frac-deuxcotes"]],
+      ["Résoudre avec des parenthèses (« − » devant une parenthèse)", ["paren1", "parentheses", "moins-paren", "paren3", "frac-paren", "frac-paren2"]],
       ["Résoudre avec des nombres décimaux", ["decimaux", "decparen", "dec-deuxparen"]],
       ["Reconnaître aucune solution, tous les nombres, x = 0", ["cas-zero", "cas-aucune", "cas-tous", "impossible", "indeterminee", "cas-identite"]],
-      ["Résoudre quand les x² s'éliminent (identités remarquables)", ["carres1", "carres-elimines", "carres-simples", "carres-deux", "identites", "carre-mots"]],
+      ["Résoudre quand les x² s'éliminent (identités remarquables)", ["carres1", "carres-elimines", "carres-simples", "carres-deux", "identites", "carre-mots", "frac-identites"]],
       ["Trouver l'erreur dans une résolution", ["erreur", "erreur-paren"]]],
     eqfrac: [
       ["Résoudre avec une fraction", ["xsura", "numerateur", "coefficient"]],
-      ["Résoudre avec deux fractions (dénominateur commun, produit en croix)", ["deuxfractions", "croix1", "croix", "xdeuxcotes", "troupeau", "croix3"]],
-      ["Résoudre quand un « − » précède une fraction", ["moins1", "deuxnumerateurs", "sommefractions", "trois"]],
+      ["Résoudre avec deux fractions (dénominateur commun, produit en croix)", ["deuxfractions", "croix1", "croix", "xdeuxcotes", "troupeau", "croix3", "frac-croix", "frac-trois"]],
+      ["Résoudre quand un « − » précède une fraction", ["moins1", "deuxnumerateurs", "sommefractions", "trois", "frac-moins", "frac-deuxnum"]],
       ["Trouver l'erreur (multiplier chaque terme, signes)", ["erreur1", "erreur", "erreur3"]]],
     formule: [
       ["Isoler une lettre en une opération", ["vitesse", "electricite", "perimetre", "droite", "force", "pression", "moyenne", "duree"]],
@@ -1396,15 +1396,15 @@ indicesForme("formule", {
   if (typeof TECH !== "undefined") Object.assign(TECH, {
     eq2: [
       ["Résoudre une équation produit nul", ["deux-facteurs", "facteur-frac", "x-facteur", "a-moins-x"]],
-      ["Produit nul : carré, trois facteurs, facteur jamais nul", ["carre-nul1", "carre-nul", "trois-facteurs", "difference-carres", "facteur-positif", "trois-mix"]],
-      ["Ramener à 0 avant d'utiliser le produit nul", ["ramener-x", "erreur", "pas-zero", "simplifier-interdit", "carre-ramener"]],
+      ["Produit nul : carré, trois facteurs, facteur jamais nul", ["carre-nul1", "carre-nul", "trois-facteurs", "difference-carres", "facteur-positif", "trois-mix", "frac-trois"]],
+      ["Ramener à 0 avant d'utiliser le produit nul", ["ramener-x", "erreur", "pas-zero", "simplifier-interdit", "carre-ramener", "frac-ramener", "frac-facteurcommun", "frac-carrefacteur"]],
       ["Écrire une équation dont on connaît les solutions", ["construire1", "construire-eq", "construire"]],
     ],
     eq2fact: [
-      ["Résoudre x² = a (et (x + a)² = b)", ["direct", "direct-plus", "direct-frac", "carre-egal", "frac-coef"]],
+      ["Résoudre x² = a (et (x + a)² = b)", ["direct", "direct-plus", "direct-frac", "carre-egal", "frac-coef", "frac-carreegal"]],
       ["Résoudre en mettant en évidence", ["evidence", "evidence-frac", "facteur-commun"]],
-      ["Résoudre avec une identité remarquable", ["diffcarres1", "carre-parfait", "carres-egaux", "carre-desordre", "carre-fois"]],
-      ["Résoudre en factorisant un trinôme (somme et produit)", ["trinome-simple", "trinome", "ramener-zero", "facteur-num", "nombre-trinome"]],
+      ["Résoudre avec une identité remarquable", ["diffcarres1", "carre-parfait", "carres-egaux", "carre-desordre", "carre-fois", "frac-carresegaux"]],
+      ["Résoudre en factorisant un trinôme (somme et produit)", ["trinome-simple", "trinome", "ramener-zero", "facteur-num", "nombre-trinome", "frac-trinome", "frac-ramener"]],
       ["Choisir la méthode, trouver l'erreur", ["methode", "erreur"]],
     ],
     eq2disc: [
