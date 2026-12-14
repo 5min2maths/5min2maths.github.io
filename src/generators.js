@@ -20,6 +20,32 @@ const M = (t) => "\\(" + t + "\\)";
    hors \( \) : MathJax ne les traite pas et l'élève voit le TeX. Filtre unique, appliqué par colonBreak et aux problèmes. */
 const plainTeX = (s) => typeof s !== "string" || !/\{,\}|\\text\{['’]\}/.test(s) ? s
   : s.split(/(\\\(.*?\\\))/s).map((t, i) => (i % 2 ? t : t.replace(/\{,\}/g, ",").replace(/\\text\{(['’])\}/g, "$1"))).join("");
+/* 14.12 (lectures de nuit, synthèse b4 : « un seul indice par notion, hors sujet », ≈ 23 graves) : INDICE PROPRE À LA FORME, écrit dans
+   le fichier du générateur, juste après les formes de la notion : indicesForme("prio", { div: "…", "erreur@3": "…" }). Clé = ctx de
+   la forme (« ctx@niveau » pour un ctx partagé par deux niveaux différents) ; valeur = texte, ou fonction (q, profil) → texte.
+   Règle de l'enseignant : le PREMIER pas de CETTE question (quoi repérer, quelle relation), sans opération toute faite, sans
+   nombre final, sans l'astuce ; ≤ 2 phrases ; « Si …, alors … » plutôt que ⇒ ; aucune unité monétaire ni mot propre à un
+   système (même texte en France et en Suisse romande). Lu par Engine.build (src/engine.js) : indice écrit dans la question
+   (q.hint) > indicesForme > HINT_VAR > indice de la notion. Contrôle : tests/pas_a_pas.html#section=indices. */
+const HINT_FORME = {};
+/* o.des = classe suisse (CO / Collège) à partir de laquelle le bloc sert (morceau « // @paquet 11s », jamais chargé en 9e–10e : même
+   indice avec les sources complètes et avec les segments publiés, tools/poids.py ordre) ; MP et France : toujours.
+   o.seul = classe suisse (CO / Collège, hors MP) qui est la SEULE à charger le bloc (morceaux « 12o », « 13o »… : chapitres de cette classe).
+   o.sys = « CH » ou « FR » : système seul concerné (mêmes noms de formes, questions différentes d'un système à l'autre).
+   Hors de son champ, le bloc rend la main à l'indice déjà enregistré pour cette forme (bloc chargé avant), sinon à l'indice de la notion. */
+function indicesForme(id, m, o) {
+  const T = HINT_FORME[id] = HINT_FORME[id] || {}, ch = (p) => p && p.system === "CH" && p.track !== "mp";
+  const hors = !o ? null : (p) => !!p && ((o.sys && p.system !== o.sys) || (o.des && ch(p) && p.grade < o.des) || (o.seul && !(ch(p) && +p.grade === o.seul)));
+  for (const [k, v] of Object.entries(m)) {
+    const avant = T[k], f = (q, p) => (typeof v === "function" ? v(q, p) : v);
+    T[k] = !hors ? f : (q, p) => (hors(p) ? (typeof avant === "function" ? avant(q, p) : avant) : f(q, p));
+  }
+}
+function hintForme(id, q, prof) {
+  const T = HINT_FORME[id]; if (!T || !q || q.ctx == null) return null;
+  const ev = (h) => (typeof h === "function" ? h(q, prof) : h) || null;
+  return ev(T[q.ctx + "@" + q.d]) || ev(T[q.ctx]);
+}
 // Deux-points lisibles (16.11, demande de l'utilisateur : « on ne comprend rien avec deux points ») : un « : » qui suit
 // une formule (« \(x = 3\) : \(9 = 9\) ») ou une égalité en texte simple (« x = 3 : 9 = 9 ») se lit comme une division.
 // Il devient un retour à la ligne. Les « : » après un mot (« Résous : », « Erreur : ») restent ; dans les formules, « : » est ÷.

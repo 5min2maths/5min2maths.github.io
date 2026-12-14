@@ -2,7 +2,7 @@
 <title>Tests : pas_a_pas</title>
 <!-- Réponses littérales et pas à pas de la 11e et de la 1re Collège ; deux-points ambigus.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : ch11, ch1c, deuxpoints.
+     (mécanisme : tests/lot.js). Sections : ch11, ch1c, deuxpoints, indices.
      Une seule section : pas_a_pas.html#section=ch11 -->
 <!-- [ch11]  Contrôle du chantier 11e (15.11) : tests/ch11.html#utemps,ucomp,vitesse,gquot. Pour chaque notion et niveau (1–3, et 4 = problèmes) :
      pas d erreur, réponse finie, guide présent et dont la dernière étape = réponse, pièges ≠ réponse, pas de trivialité ni de réponse visible,
@@ -13,6 +13,7 @@
 <!-- [deuxpoints]  Contrôle du chantier 1re Collège · équations (16.11), copié de ch11.html : tests/ch1c.html#eq1,eqfrac. Réponses « set » (ensembles de solutions) contrôlées aussi. Pour chaque notion et niveau (1–3, et 4 = problèmes) :
      pas d erreur, réponse finie, guide présent et dont la dernière étape = réponse, pièges ≠ réponse, pas de trivialité ni de réponse visible,
      pas de « undefined » / « NaN » dans le texte ; nombre de formes et de contextes. -->
+<!-- [indices]  Indices propres à chaque forme (14.12) : pas de texte de notion, pas un seul indice par niveau, ni réponse ni valeur figée d'un autre tirage dans l'indice. -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
 <script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/perco.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/engine.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script>
@@ -203,6 +204,46 @@ for (const [ch, C] of Object.entries(RICH)) for (const kind of ["ex", "raison"])
 const ids = Object.keys(hits).sort((a, b) => hits[b].length - hits[a].length);
 out.push(ids.reduce((n, k) => n + hits[k].length, 0) + " occurrences dans " + ids.length + " sources");
 for (const k of ids) out.push(k + " (" + hits[k].length + ") : " + [...new Set(hits[k])].slice(0, 3).join("  ||  "));
+document.getElementById("out").textContent = out.join("\n");
+});
+/* ======== indices (14.12, synthèse b4 des lectures de nuit) ======== */
+Lot.section("indices", { html: `<pre id="out">en cours</pre>` }, function () {
+// Indice propre à la forme (indicesForme, src/generators.js) : pour chaque profil traité et chaque notion qui a des indices de forme,
+// niveaux 1–3 : (1) aucune forme ne reçoit le texte général de la notion, (2) pas le même indice pour toutes les formes d'un niveau,
+// (3) l'indice ne contient pas la réponse, (4) il ne cite pas un nombre ou un point absent de l'énoncé (valeur figée d'un autre tirage),
+// (5) ni une lettre (« termes en y », « facteur x ») absente de l'énoncé. Lettres schématiques entre guillemets (« si P, alors Q ») permises.
+const out = [], bad = [], N = 14;
+// Profils « complets » (classes traitées : 11e CO, 1re Collège) : tous les contrôles ; autres profils (le même nom de forme sert
+// ailleurs : 9e–10e, MP, France) : contrôles d'exactitude seulement (3), (4) et (5) lettre citée absente de l'énoncé.
+const PROFILS = [["CH 11e CO", { system: "CH", grade: 11, track: "college", minutes: 5 }, 1], ["CH 1re Collège", { system: "CH", grade: 12, track: "college", minutes: 5 }, 1],
+  ["CH 10e CO", { system: "CH", grade: 10, track: "college", minutes: 5 }], ["CH 1re MP", { system: "CH", grade: 12, track: "mp", minutes: 5 }],
+  ["FR 3e", { system: "FR", grade: 9, track: "college", minutes: 5 }], ["FR 2nde", { system: "FR", grade: 10, track: "lycee", minutes: 5 }]];
+const LET = /(?<=\b(?:en|facteur|par|avec|lettre|remplace|isole)\s)[b-z](?![\p{L}\d'’²³(])/gu;
+const txt = (s) => { const d = document.createElement("div"); d.innerHTML = String(s || "").replace(/<br\s*\/?>/gi, " "); return d.textContent.replace(/\\\(|\\\)/g, "").replace(/\s+/g, " ").trim(); };
+const RX = /(?<![\p{L}\d,'’])(?:\d+(?:,\d+)?|[A-Z]{1,3})(?![\p{L}\d'’]|,\d)/gu, CST = /^(0|1|2|3|4|10|60|90|100|180|360|1000|3600|3,6|ET|OU|NE|UN|L)$/;
+for (const [nom, P, complet] of PROFILS) {
+  const st = Engine.newState(P); Engine.autoInit(st); st.placed = true; Engine.curProf = P;
+  const ids = Engine.catalog(P).filter((c) => c.current && HINT_FORME[c.id]).map((c) => c.id); let nf = 0, nt = 0;
+  for (const id of ids) for (const d of [1, 2, 3]) { const forms = new Map();
+    for (let s = 1; s <= N; s++) { let q; try { q = Engine.build(id, d, s, P); if (!q) continue; if (Engine.horsCO(st, id, q)) continue; } catch (e) { continue; }
+      nt++; const k = String(q.ctx), h = txt(q.hint), e = txt(q.q) + " " + txt(q.fig || "") + " " + JSON.stringify(q.choices || q.options || "");
+      if (!forms.has(k)) forms.set(k, new Set()); forms.get(k).add(h);
+      if (complet && HINTS[id] && !hintForme(id, { ...q, d: d }, P) && !hintVar(id, q) && !q.hint && [txt(plainTeX(HINTS[id])), txt(plainTeX(hintFit(HINTS[id], q)))].includes(h)) bad.push(nom + " " + id + "-" + d + " [" + k + "] : indice général de la notion");
+      const v = q.spec && q.spec.kind === "value" ? q.spec.value : null;
+      if ((complet || hintForme(id, { ...q, d: d }, P)) && v != null && isFinite(v) && (Math.abs(v) >= 10 || !Number.isInteger(v))) { const sv = String(+(+v).toPrecision(10)).replace(".", ","); if (new RegExp("(^|[^0-9,])" + sv.replace(/-/g, "[-−]") + "(?![0-9]|,[0-9])").test(h)) bad.push(nom + " " + q.code + " : la réponse " + sv + " est dans l'indice"); }
+      if (hintForme(id, { ...q, d: d }, P)) { const caps = new Set((e.match(RX) || []).filter((t) => /^[A-Z]/.test(t)).join(""));
+        for (const t of (h.replace(/\d+(?:'\d{3})+/g, "").replace(/«[^»]*»/g, "").match(RX) || []).filter((t) => !CST.test(t))) if (/^\d/.test(t) ? !e.includes(t) : [...t].some((ch) => !caps.has(ch))) bad.push(nom + " " + q.code + " [" + k + "] : « " + t + " » de l'indice absent de l'énoncé");
+        const intro = new Set([...h.matchAll(/(?:[Aa]ppelle|[Pp]ose|[Nn]ote)\s+([a-z])(?:\s+et\s+([a-z]))?(?![\p{L}])/gu)].flatMap((m) => [m[1], m[2]]));
+        for (const l of h.match(LET) || []) if (!intro.has(l) && !new RegExp("(?<![\\p{L}])" + l + "|" + l + "(?![\\p{L}])", "u").test(e)) bad.push(nom + " " + q.code + " [" + k + "] : lettre « " + l + " » de l'indice absente de l'énoncé"); }
+    }
+    nf += forms.size; const all = new Set([...forms.values()].flatMap((x) => [...x]));
+    if (complet && forms.size >= 2 && all.size === 1) bad.push(nom + " " + id + "-" + d + " : un seul indice pour " + forms.size + " formes");
+  }
+  out.push(nom + " : " + ids.length + " notions à indices de forme, " + nf + " formes, " + nt + " tirages");
+}
+out.push(Object.keys(HINT_FORME).length + " notions dans HINT_FORME, " + Object.values(HINT_FORME).reduce((a, m) => a + Object.keys(m).length, 0) + " indices de forme");
+const U = [...new Set(bad)]; U.slice(0, 40).forEach((b) => out.push("ÉCHEC " + b));
+out.unshift(U.length ? U.length + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
 });
 Lot.lance();

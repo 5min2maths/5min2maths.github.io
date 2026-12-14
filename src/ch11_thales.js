@@ -432,3 +432,50 @@
     add11("thalesrec", 3, [old("thalesrec", 1, ["compter"]), NF(old("thalesrec", 3, ["prouver-calculer"])), NF(old("thalesrec", 3, ["EC"])), NF(old("thalesrec", 3, ["compter-decimaux"])), NF(old("thalesrec", 3, ["papillon-BC"]))]);
   }
 })();
+
+// @paquet 11s — 14.12 (/contenu, synthèse b4) : indices propres à chaque forme des notions de 11e et de 1re (indicesForme, src/generators.js : le premier pas de CETTE question, sans calcul tout fait ni résultat) ; « des: 11 » : servis à partir de la 11e (et en MP, en France), jamais chargés en 9e–10e (poids).
+indicesForme("thales", {
+  "cfg-triangles": "Les deux triangles de Thalès ont pour sommet commun le point d'intersection et leurs troisièmes côtés sur les deux parallèles.",
+  "cfg-cote": "Le côté correspondant est sur la même droite (ou sur la parallèle), et part du même sommet commun, dans le grand triangle.",
+  "rampe-fig": "Les poteaux verticaux sont parallèles : compare leurs distances au début de la pente.",
+  "AE": "Le petit triangle ADE et le grand ABC ont des côtés proportionnels : calcule le rapport avec deux côtés connus sur la même droite.",
+  "etang-fig": "Repère le petit et le grand triangle de même sommet : le rapport des côtés connus sur une même droite s'applique à la largeur.",
+  "papillon": "Configuration en papillon : les deux triangles ont en commun le point d'intersection ; calcule le rapport avec les deux longueurs connues sur une même droite.",
+  "egalite": "Chaque rapport met en haut un côté du petit triangle et en bas le côté correspondant du grand, toujours dans le même ordre.",
+  "ombre-fig": "Au même moment, hauteur et ombre sont proportionnelles : compare l'objet au bâton.",
+  "DE": "DE est un côté du petit triangle ; son correspondant dans le grand est BC. Calcule le rapport des côtés sur (AB).",
+  "semblables": "Angles égaux deux à deux : les côtés sont proportionnels. Repère le côté de l'autre triangle qui correspond à celui que tu connais (côtés opposés aux angles égaux).",
+  "decimal": "BC est le côté du grand triangle qui correspond à DE ; calcule le rapport avec AD et AB.",
+  "cfg-rapport": "La longueur du grand côté n'est pas donnée : le point est entre les deux extrémités, donc ajoute les deux morceaux.",
+  "cfg-para": "Thalès demande des points alignés ET des droites parallèles : l'énoncé donne-t-il le parallélisme ?",
+  "erreur": "Regarde les rapports de l'élève : DB est-il un côté d'un des deux triangles ? Compare un côté du petit à son correspondant du grand.",
+  "equation": "Écris l'égalité de deux rapports avec x, puis résous par produit en croix.",
+  "arbre": "Au même moment, hauteur et ombre sont proportionnelles : compare l'ombre de l'arbre à celle du bâton.",
+  "DB": "Calcule d'abord AB (D est entre A et B), puis le rapport des deux triangles.",
+  "semblables-aire": "Calcule le rapport des longueurs ; les aires sont multipliées par le carré de ce rapport.",
+  "mat": "Au même moment, hauteur et ombre sont proportionnelles : compare l'ombre du mât à celle du bâton.",
+  "papillon-somme": "Configuration en papillon : calcule d'abord le morceau qui manque de l'autre côté du point d'intersection, puis ajoute les deux morceaux.",
+  "trapeze": "Le trapèze a pour côtés DE, EC, CB et BD : calcule d'abord BC et AC avec le rapport des triangles.",
+  "etang": "Calcule d'abord AB, puis le rapport entre le grand et le petit triangle.",
+  "cfg-texte": "Fais un croquis : le sommet commun est le premier point cité ; calcule la longueur totale de son côté, puis le rapport grand ÷ petit.",
+  "cfg-trapeze": "Les bases parallèles et les diagonales forment un papillon de sommet O : le rapport des bases donne OC.",
+  "cfg-perimetre": "Le petit triangle est une réduction du grand : tous ses côtés, donc son périmètre, sont multipliés par le même rapport.",
+  "puits": "Fais un croquis : la ligne de visée forme deux triangles rectangles semblables (œil–bord et bord–fond du puits).",
+}, { des: 11 });
+indicesForme("thalesrec", {
+  "AC": "Pour que les droites soient parallèles, les rapports AD/AB et AE/AC doivent être égaux.",
+  "papillon": "Configuration en papillon : il faut AD/AB = AE/AC pour que les droites soient parallèles.",
+  "AB": "Pour que les droites soient parallèles, les rapports AD/AB et AE/AC doivent être égaux.",
+  "para-oui-non": "Compare les rapports des longueurs prises depuis le sommet commun, sur chaque droite : s'ils sont égaux (points dans le même ordre), alors les droites sont parallèles.",
+  "toit": "Calcule les deux rapports en décimal et compare-les.",
+  "papillon-oui-non": "Compare les rapports des longueurs prises depuis le point d'intersection, sur chaque droite : s'ils sont égaux (points dans le même ordre), alors les droites sont parallèles.",
+  "para-somme": "Une longueur donnée part du point du milieu : calcule d'abord la longueur depuis le sommet commun, puis compare les deux rapports.",
+  "contraposee": "Calcule les deux produits en croix : s'ils sont différents, alors les droites ne sont pas parallèles.",
+  "etagere": "Calcule les deux rapports en décimal et compare-les.",
+  "decimaux": "Pour que les droites soient parallèles, il faut AE/AC = AD/AB : calcule d'abord AD/AB.",
+  "EC": "Pour que les droites soient parallèles, les points doivent couper les côtés dans le même rapport : compare DB à AD.",
+  "papillon-BC": "Vérifie d'abord l'égalité des rapports, puis utilise ce rapport pour passer de DE à BC.",
+  "prouver-calculer": "Compare AD/AB et AE/AC pour prouver le parallélisme, puis utilise ce rapport pour calculer DE.",
+  "compter-decimaux": "Pour chaque cas, compare AD/AB et AE/AC (ou leurs produits en croix).",
+  "compter": "Pour chaque cas, compare AD/AB et AE/AC (ou leurs produits en croix).",
+}, { des: 11 });
