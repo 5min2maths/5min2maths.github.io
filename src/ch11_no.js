@@ -736,3 +736,89 @@
     scicalc: ["Multiplier et diviser", "Exposants négatifs, carrés, contextes", "Problèmes en plusieurs étapes"],
   });
 })();
+
+// @paquet 11s — 14.12 (/contenu, synthèse b4) : indices propres à chaque forme des notions de 11e et de 1re (indicesForme, src/generators.js : le premier pas de CETTE question, sans calcul tout fait ni résultat) ; « des: 11 » : servis à partir de la 11e (et en MP, en France), jamais chargés en 9e–10e (poids).
+indicesForme("puiss", {
+  "erreur": "Pour un produit de puissances de même base, compte les facteurs : les exposants s'additionnent-ils ou se multiplient-ils ?",
+  "dix-produit3": "Deux puissances de même exposant se multiplient en multipliant leurs bases : que vaut le produit des deux bases ?",
+}, { des: 11 });
+indicesForme("prio", {
+  "2prod": "Deux produits séparés par un « − » : calcule chacun des deux produits avant de soustraire.",
+  "achat": "Écris le prix de chaque sorte d'article (nombre d'articles fois prix unitaire), puis ajoute ce qui est acheté une seule fois.",
+  "div": "La division passe avant la soustraction : repère-la et calcule-la en premier.",
+  "pm": "La multiplication passe avant l'addition : calcule d'abord le produit.",
+  "piscine": "Écris le prix de chaque sorte d'article (nombre d'articles fois prix unitaire), puis ajoute ce qui est acheté une seule fois.",
+  "erreur": "Regarde le premier calcul de l'élève : a-t-il fait la multiplication avant la soustraction ? Si non, recommence en respectant l'ordre.",
+  "rel": "Repère le produit et calcule-le en premier, avec la règle des signes ; puis fais les additions et soustractions de gauche à droite.",
+  "paren": "La parenthèse d'abord, puis le produit, et la soustraction en dernier.",
+  "barre": "Une barre de fraction joue le rôle de parenthèses : calcule séparément le numérateur et le dénominateur, puis divise.",
+  "crochet": "Commence par la parenthèse la plus intérieure, puis le crochet, puis ce qui est à l'extérieur.",
+  "crochet3": "Commence par la parenthèse la plus intérieure (et son produit), puis le crochet ; le produit par le crochet passe avant la soustraction.",
+  "carre": "D'abord la parenthèse, puis son carré, puis le produit ; la soustraction vient en dernier.",
+  "frac": "Calcule séparément le numérateur et le dénominateur (attention aux puissances de nombres négatifs), puis divise.",
+  "puiss": "Distingue −a² (le carré porte seulement sur a) et (−a)² ; calcule chaque puissance avant d'additionner.",
+}, { des: 11 });
+indicesForme("fracadd", {
+  "ppcm": "Cherche le plus petit multiple commun des deux dénominateurs, puis écris chaque fraction avec ce dénominateur.",
+  "meme": "Les dénominateurs sont déjà égaux : on garde le dénominateur et on additionne les numérateurs.",
+  "multiple": "Un dénominateur est un multiple de l'autre : c'est lui le dénominateur commun ; transforme seulement l'autre fraction.",
+  "entier": "Écris d'abord l'entier comme une fraction qui a le même dénominateur que l'autre fraction.",
+  "trois": "Cherche un dénominateur commun aux trois fractions (le plus petit multiple commun), puis transforme chacune.",
+  "parmoins": "Calcule d'abord la parenthèse ; le « − » devant elle s'applique à tout son résultat.",
+  "grand-ppcm": "Décompose les deux dénominateurs en facteurs premiers pour trouver leur plus petit multiple commun.",
+  "negatif": "Même méthode qu'avec des positifs : dénominateur commun, puis numérateurs ; le résultat peut être négatif.",
+  "erreur": "Regarde ce que l'élève a fait des dénominateurs : a-t-il le droit de les additionner ? Refais le calcul avec un dénominateur commun.",
+  "grand-ppcm3": "Décompose les trois dénominateurs en facteurs premiers pour trouver leur plus petit multiple commun ; garde le signe de chaque fraction.",
+  "rel3": "Cherche un dénominateur commun aux trois fractions, puis additionne les numérateurs en gardant leurs signes.",
+}, { des: 11 });
+indicesForme("fracconv", {
+  "per2": "Appelle x le nombre ; la période a deux chiffres : compare 100x et x, leur différence est un entier.",
+}, { des: 11 });
+indicesForme("fracmul", {
+  "parentier": "Diviser par un entier, c'est multiplier par son inverse.",
+  "recette": "On cherche combien de fois la fraction entre dans la quantité : c'est une division.",
+  "division": "Diviser par une fraction, c'est multiplier par son inverse.",
+  "bouteilles": "On cherche combien de fois la fraction entre dans la quantité : c'est une division.",
+  "entierx": "Un entier fois une fraction : l'entier multiplie seulement le numérateur.",
+  "produit": "Multiplie les numérateurs entre eux et les dénominateurs entre eux ; simplifie avant si tu peux.",
+  "ruban": "On cherche combien de morceaux entrent dans la longueur : c'est une division par une fraction.",
+  "puiss-frac": "Simplifie d'abord la fraction, puis élève numérateur et dénominateur à la puissance.",
+  "heritage": "« Les … de » se traduit par une multiplication ; calcule d'abord la part reçue, puis la part dépensée.",
+  "erreur": "Regarde la deuxième fraction : quand on divise, que doit-on en faire avant de multiplier ?",
+  "priofrac": "La multiplication passe avant l'addition, même avec des fractions.",
+  "signes": "Trouve d'abord le signe du résultat (règle des signes), puis multiplie les fractions.",
+  "etagee": "Calcule d'abord le numérateur seul (une seule fraction), puis divise par le dénominateur.",
+  "parendiv": "La parenthèse d'abord (dénominateur commun), puis divise par la fraction : multiplie par son inverse.",
+  "etagee-prio": "Calcule d'abord la fraction étagée (diviser, c'est multiplier par l'inverse), puis le produit, puis la soustraction.",
+}, { des: 11 });
+indicesForme("sci", {
+  "petit": "Déplace la virgule pour obtenir un nombre entre 1 et 10 ; le nombre est plus petit que 1, donc l'exposant est négatif.",
+  "grand": "Déplace la virgule pour obtenir un nombre entre 1 et 10 ; compte de combien de rangs elle se déplace.",
+  "versdec": "Exposant négatif : la virgule se déplace vers la gauche d'autant de rangs.",
+  "comparer": "Compare d'abord les exposants de 10 : le plus grand exposant donne le plus grand nombre.",
+  "coeur": "Écris d'abord le nombre en chiffres (un milliard = 10⁹), puis place la virgule après le premier chiffre.",
+  "lune": "Compte les rangs dont tu déplaces la virgule pour obtenir un nombre entre 1 et 10.",
+  "virus": "Le nombre est plus petit que 1 : compte de combien de rangs la virgule doit aller vers la droite.",
+  "dist": "Écris d'abord le nombre en chiffres (un million = 10⁶), puis place la virgule après le premier chiffre.",
+  "renorm-petit": "Écris d'abord le nombre devant en notation scientifique, puis additionne les exposants de 10.",
+  "renorm": "Le nombre devant n'est pas entre 1 et 10 : écris-le lui-même en notation scientifique, puis regroupe les puissances de 10.",
+  "conv-renorm": (q) => /\^\{?3|³/.test(q.q) ? "Pour une unité de volume, la puissance de 10 du changement d'unité est élevée au cube : combien de dm³ dans 1 mm³ ?" : "Pour une unité d'aire, la puissance de 10 du changement d'unité est élevée au carré : combien de m² dans 1 km² ?",
+}, { des: 11 });
+indicesForme("scicalc", {
+  "carre": "Le carré porte sur les deux facteurs : élève le nombre devant au carré, et la puissance de 10 aussi.",
+  "prod": "Multiplie les nombres devant entre eux et les puissances de 10 entre elles.",
+  "prod-renorm": "Multiplie les nombres devant et les puissances de 10 ; si le nombre devant dépasse 10, remets-le entre 1 et 10.",
+  "quot": "Divise les nombres devant entre eux et les puissances de 10 entre elles (on soustrait les exposants).",
+  "prodneg": "Multiplie les nombres devant ; pour les puissances de 10, additionne les exposants, même négatifs.",
+  "long-produit": "Regroupe tous les nombres sans puissance de 10 d'un côté, toutes les puissances de 10 de l'autre.",
+  "billets": "Écris d'abord le nombre de billets en notation scientifique, puis multiplie par l'épaisseur d'un billet.",
+  "frac": "Traite séparément les nombres devant et les puissances de 10, au numérateur puis au dénominateur.",
+  "terrelune": "« Combien de fois plus lourde » : divise la grande masse par la petite.",
+  "abeille": "« Combien de fois plus lourd » : divise la grande masse par la petite (exposants : on soustrait).",
+  "erreur": "Regarde l'exposant de l'élève : diviser par 10 puissance un nombre négatif, est-ce soustraire ou ajouter ?",
+  "gouttes": "Nombre total = nombre par goutte fois nombre de gouttes.",
+  "fourmi": "« Combien de fois plus lourde » : divise la grande masse par la petite (exposants : on soustrait).",
+  "feuille": "Épaisseur de la rame = épaisseur d'une feuille fois nombre de feuilles.",
+  "lumiere": "On cherche une durée : distance divisée par vitesse, toutes deux en km.",
+  "sci-quotient": "Simplifie séparément A et B : nombres devant d'un côté, puissances de 10 de l'autre ; puis divise.",
+}, { des: 11 });

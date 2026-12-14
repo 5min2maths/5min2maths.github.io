@@ -856,3 +856,87 @@ const FR_CHAPITRES = {
      Algorithmique) : remplacés par les chapitres ci-dessus ; plus aucune notion ne s'y range (contrôle : libellé « undefined »). */
   for (const k of ["2AU", "2NC", "2GE", "2AN", "2SP", "2AP"]) delete THEME_LABEL.FR[k];
 })();
+/* 14.12 (/contenu, synthèse b4) : indice propre à chaque forme (indicesForme, src/generators.js) : premier pas de CETTE question, sans calcul tout fait ni résultat. */
+indicesForme("fractout", {
+  "grandeur": "Commence par une seule part : divise la quantité par le dénominateur.",
+  "heure": "Une heure, c'est 60 minutes : combien de minutes dans une seule part de l'heure ?",
+  "tiers-quart": "Le dixième (le tiers, le quart…) d'un nombre, c'est ce nombre partagé en autant de parts égales.",
+  "trou": "Quel nombre, multiplié par le facteur donné, donne le résultat ? Une division, écrite comme une fraction.",
+  "fraction-de": "Calcule d'abord une seule part (divise par le dénominateur), puis prends-en autant que le numérateur.",
+  "gateau": "Calcule d'abord la part décrite par la fraction ; les autres élèves sont ce qui reste.",
+  "non-entier": "Prendre les a/b d'un nombre, c'est le multiplier par a/b : multiplie le numérateur par ce nombre.",
+  "trou2": "Quel nombre, multiplié par le facteur donné, donne le résultat ? On l'obtient par une division, écrite en fraction.",
+  "classe": "Calcule le nombre d'élèves de chaque groupe donné par une fraction ; le dernier groupe est ce qui reste.",
+  "deux-fois": "Calcule d'abord le nombre de membres de la première partie ; la seconde fraction porte sur ce nombre, pas sur tout le club.",
+  "erreur": "Pour prendre les a/b d'une quantité, on divise par le dénominateur et on multiplie par le numérateur : l'élève a-t-il fait cela ?",
+  "nombre-cherche": "La fraction du nombre est connue : que vaut une seule part (le numérateur indique combien de parts) ?",
+}, { sys: "FR" });
+indicesForme("mediatrice", {
+  "circonscrit-concours": "Le point O est à la même distance de A, de B et de C : que peut-on en dire pour le segment [BC] ?",
+  "circonscrit-diametre": "O est le centre du cercle circonscrit : OA est un rayon.",
+  "circonscrit-somme": "O est sur les trois médiatrices : il est à la même distance des trois sommets.",
+  "droite-graduee": "La médiatrice coupe [AB] en son milieu : l'abscisse cherchée est au milieu de celles de A et de B.",
+  "isocele-angle": "M est sur la médiatrice de [AB] : MA = MB, le triangle MAB est isocèle en M ; ses angles à la base sont égaux.",
+  "cerf-volant": "Un point de la médiatrice est à la même distance de A et de B : trouve les quatre côtés.",
+  "circonscrit-perimetre": "O est à la même distance des trois sommets : OB et OC valent OA.",
+  "graduee-inverse": "Le point de la médiatrice sur la droite est le milieu de [AB] : B est aussi loin de ce milieu que A, de l'autre côté.",
+  "isocele-sommet": "M est sur la médiatrice de [AB] : MA = MB, le triangle MAB est isocèle en M ; les deux angles à la base se partagent ce qui reste de 180°.",
+  "perimetre-inverse": "M est sur la médiatrice de [AB] : MA = MB ; enlève AB du périmètre, puis partage le reste.",
+  "circonscrit-rectangle": "Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l'hypoténuse.",
+}, { sys: "FR" });
+indicesForme("prop", {
+  "fois-inverse": "Le nombre cherché est-il plus grand ou plus petit que celui qui est donné ? Choisis l'opération en conséquence.",
+  "lin-moitie": "Passe par un nombre d'objets intermédiaire : combien coûtent 2 objets ?",
+  "modele2": "Dans une situation de proportionnalité, si une grandeur double, l'autre double aussi : teste chaque situation.",
+  "pdt": "Par combien multiplie-t-on la masse ? Fais de même pour le prix.",
+  "recette": "Passe par une quantité facile : pour 1 ou 2 personnes.",
+  "relation-inverse": "Le nombre cherché est-il plus grand ou plus petit que celui qui est donné ? Défais l'opération.",
+  "robinet": "Commence par la quantité pour une personne.",
+  "fois-calcul": "Le trajet cherché est-il plus long ou plus court que le trajet connu ? Choisis l'opération en conséquence.",
+  "graphique-prop": "Une situation de proportionnalité donne des points alignés : sur quelle sorte de droite ?",
+  "nuage-coef": "Calcule l'ordonnée ÷ l'abscisse pour un point connu : c'est le coefficient.",
+  "nuage-intrus": "Calcule l'ordonnée ÷ l'abscisse pour chaque point : lequel ne donne pas le même nombre ?",
+  "pommes35": "Commence par le prix d'un kilo, ou cherche par combien la masse est divisée.",
+  "inverse": "Combien de kilos pour 1 € ? Ou : par combien multiplie-t-on le prix ?",
+  "relation-chaine": "Fais les opérations dans l'ordre de la phrase en commençant par la fin : d'abord le triple.",
+}, { sys: "FR" });
+indicesForme("symetries", {
+  "centre-milieu": "O est le milieu de [AA'] : AA' fait deux fois OA.",
+  "demi-tour-longueur": "Une symétrie conserve les longueurs.",
+  "image-axe": (q) => (/Ox|horizontal/.test(q.q) ? "Axe horizontal : l'abscisse ne change pas, l'ordonnée devient son opposée." : "Axe vertical : l'ordonnée ne change pas, l'abscisse devient son opposée."),
+  "v27-sym-dist": "A et son image sont à la même distance de l'axe, de part et d'autre : une seule coordonnée change.",
+  "v27-sym-inv": (q) => (/Ox|horizontal/.test(q.q) ? "Axe horizontal : l'abscisse ne change pas, l'ordonnée devient son opposée ; c'est vrai dans les deux sens." : "Axe vertical : l'ordonnée ne change pas, l'abscisse devient son opposée ; c'est vrai dans les deux sens."),
+  "demi-tour-angle": "Un demi-tour conserve les angles : calcule d'abord l'angle C du triangle de départ.",
+  "demi-tour-graduee": "O est le milieu de [AA'] : A' est aussi loin de O que A, de l'autre côté.",
+  "image-centre": "Regarde la transformation décrite : de combien bouge chaque coordonnée ?",
+  "demi-tour-graduee2": "O est le milieu de [AA'] : A' est aussi loin de O que A, de l'autre côté.",
+  "demi-tour-perimetre": "Le symétrique par rapport au milieu de [BC] donne un parallélogramme : ses côtés opposés ont la même longueur.",
+  "v27-sym-axe-h": "L'axe est horizontal : l'abscisse ne change pas ; A et son image sont à la même distance de l'axe, de part et d'autre.",
+}, { sys: "FR" });
+indicesForme("motifs", {
+  "ajout": "Compte les carreaux de deux étapes qui se suivent : combien en ajoute-t-on ?",
+  "comparer-motifs": "Prolonge les deux suites étape par étape (chacune avec son ajout) jusqu'à ce que A dépasse B.",
+  "etape-suivante": "Combien de carreaux ajoute-t-on d'une étape à la suivante ? Ajoute-les à la dernière étape.",
+  "suite-proche": "Combien de chaises ajoute chaque nouvelle table ? Continue la suite.",
+  "total-trois": "Compte les carreaux de chaque étape dessinée, puis additionne.",
+  "ecart": "Chaque motif ajoute le même nombre de perles : combien de motifs de plus ?",
+  "etape-lointaine": "Écris le nombre de carreaux à l'étape n : (ajout) × n + (ce qui reste).",
+  "plus-grande-etape": "Écris le nombre d'allumettes en fonction de l'étape, puis cherche la plus grande étape qui ne dépasse pas ton stock.",
+  "quelle-etape": "Écris le nombre de carreaux à l'étape n, puis cherche quelle étape donne le nombre voulu.",
+  "suite-25": "Chaque nouveau carré ajoute le même nombre d'allumettes : écris le nombre d'allumettes pour n carrés.",
+  "ecart-inverse": "Entre les deux étapes données, combien d'étapes et combien de jetons de plus ? Déduis l'ajout par étape.",
+  "etape-100": "Le fermoir compte une fois, chaque motif ajoute le même nombre de perles.",
+  "non-regulier": "Ce motif est un carré : combien de carreaux par côté à cette étape ? L'ajout n'est pas toujours le même.",
+  "suite-max": "Écris le nombre d'allumettes pour n triangles, puis cherche le plus grand n qui ne dépasse pas ton stock.",
+}, { sys: "FR" });
+indicesForme("ratio", {
+  "partage": "Combien de parts en tout ? Partage la somme en ce nombre de parts.",
+  "recette": "Le ratio dit combien de parts pour chaque ingrédient : que vaut une part ?",
+  "simplifier": "Divise les deux nombres par leur plus grand diviseur commun.",
+  "ages": "Le gain se partage dans le même ratio que les mises : écris ce ratio, puis compte les parts.",
+  "partconnue": "La quantité connue correspond à son nombre de parts : que vaut une part ?",
+  "trois": "Combien de parts en tout ? Partage la quantité, puis prends le nombre de parts voulu.",
+  "ecart": "L'écart entre les deux quantités correspond à combien de parts ?",
+  "fraction": "Combien de parts en tout ? La fraction est le nombre de parts du groupe sur ce total.",
+  "melange": "Calcule combien de « parts » de mélange permet chaque couleur : c'est celle qui manque en premier qui décide.",
+}, { sys: "FR" });
