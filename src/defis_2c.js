@@ -155,7 +155,7 @@
     const rest = (60 * Th * (t - 1)) / t;
     return PB(ctx.intro + " Seul" + ctx.e + ", " + ctx.n1 + " met " + d + " h de moins que " + ctx.n2 + " pour " + ctx.job + ". Ensemble, il leur faut " + hm(Th) + ".",
       [["a) Durée pour " + ctx.n1 + " seul" + ctx.e + ", en heures", t], ["b) Durée pour " + ctx.n2 + " seul" + ctx.e + ", en heures", t + d], ["c) " + ctx.c + " (arrondi à la minute)", Math.round(rest), 1]],
-      ["Avec x heures pour le premier : en 1 h, il fait 1/x du travail, l'autre 1/(x + " + d + "). Ensemble : 1/x + 1/(x + " + d + ") = 1/T, avec T en heures (" + T(r6(Th)) + ").", "Multiplie par le dénominateur commun : équation du 2e degré, garde la solution positive. c) Après 1 h, il reste 1 − 1/x du travail."],
+      ["Avec x heures pour le premier : en 1 h, il fait 1/x du travail, l'autre 1/(x + " + d + "). Ensemble : 1/x + 1/(x + " + d + ") = 1/T, avec T en heures (" + T(Th) /* 14.12 (sonde des décimaux tronqués) : T(r6(Th)) affichait « 2,666667 » pour 8/3 */ + ").", "Multiplie par le dénominateur commun : équation du 2e degré, garde la solution positive. c) Après 1 h, il reste 1 − 1/x du travail."],
       "Ensemble : " + hm(Th) + " = " + M(F(Th) + " \\text{ h}") + ". " + M("\\frac{1}{x} + \\frac{1}{x + " + d + "} = \\frac{1}{" + F(Th) + "}") + " donne " + M(poly([1, d - 2 * Th, -d * Th]) + " = 0") + ", a) " + M("x = " + t) + " h (l'autre solution est négative). b) " + M(t + d) + " h. c) Il reste " + M("1 - \\frac{1}{" + t + "} = " + F((t - 1) / t)) + " du travail, à " + M(F(1 / Th)) + " par heure : " + M(F((t - 1) / t) + " \\cdot " + F(Th) + " \\text{ h} " + (Number.isInteger(r6(rest)) ? "=" : "\\approx") + " " + Math.round(rest) + " \\text{ min}") + ".");
   });
   PX("probrat", () => {

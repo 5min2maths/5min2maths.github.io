@@ -509,7 +509,7 @@ const FR3E = {}; // noms partagés entre les morceaux de ce fichier (build.py : 
       hint: "M sur [AB], N sur [AC], (MN) parallèle à (BC) : AM/AB = AN/AC = MN/BC. Le petit triangle AMN est une réduction de ABC. Attention : AB = AM + MB.",
       comps: ["Écrire les rapports, calculer MN ou AN", "Avec MB ou NC, problèmes concrets", "Périmètre, équation, repérer une erreur"],
       lesson: ["Le théorème de Thalès (triangles emboîtés)", "Une parallèle à un côté d'un triangle découpe un petit triangle, réduction du grand.",
-        "Si \\(M \\in [AB]\\), \\(N \\in [AC]\\) et \\((MN) \\parallel (BC)\\), alors \\(\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}\\). On écrit les trois rapports (petit triangle en haut, grand triangle en bas), puis on garde les deux qui contiennent une seule inconnue et on fait un produit en croix.",
+        "Si \\(M \\in [AB]\\), \\(N \\in [AC]\\) et \\((MN) \\parallel (BC)\\), alors \\(\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}\\). On écrit les trois rapports (petit triangle en haut, grand triangle en bas), puis on garde le rapport dont on connaît les deux longueurs et celui qui contient l'inconnue, et on fait un produit en croix.", /* 14.12 (lecteur critique France 4e ch9) : « les deux qui contiennent une seule inconnue » était une règle fausse */
         ["\\(AM = 3\\), \\(AB = 9\\), \\(BC = 12\\) : \\(MN = 12 \\times \\frac{3}{9} = 4\\).", "\\(AM = 4\\) et \\(MB = 6\\) : \\(AB = 10\\), rapport \\(\\frac{4}{10}\\)."],
         "Les rapports comparent le petit triangle au grand : \\(\\frac{AM}{AB}\\), jamais \\(\\frac{AM}{MB}\\)."] },
     { id: "autodnb", theme: "no", label: "Automatismes du brevet (partie 1)", ex: "\\frac{2}{3} + \\frac{5}{6} \\times \\frac{3}{5}", FR: [9, 0], g: AD,

@@ -835,11 +835,11 @@ const CH4C = {}; // noms partagés entre les morceaux de ce fichier (build.py : 
             traps: [TR(Math.E, "f'(x) = 0 donne ln(" + k + "x) = 1, soit " + k + "x = e."), TR(y0, "C'est la valeur du maximum ; on demande l'abscisse."), TR(1 / k, "ln(" + k + "x) = 1 (pas 0) : " + k + "x = e.")] }); },
     ],
     3: [
-      () => { const a = pk([2, 3, 4, 5]), b = nz(-5, 5), v = a - a * Math.log(a) + b;
+      () => { const a = pk([2, 3, 4, 5]), b = nz(-5, 5), v = a - a * Math.log(a) + b, red = (a + b === 0 ? "-" : (a + b) + " - ") + a + "\\ln(" + a + ")";
         return QN("Quelle est la valeur minimale de " + M("f(x) = e^{x} - " + a + "x" + sg(b)) + " (valeur exacte) ?", v,
-          M("f'(x) = e^x - " + a) + " s'annule en " + M("x = \\ln(" + a + ")") + " (− puis +) : " + M("f(\\ln " + a + ") = " + a + " - " + a + "\\ln(" + a + ")" + sg(b)) + ".",
+          M("f'(x) = e^x - " + a) + " s'annule en " + M("x = \\ln(" + a + ")") + " (− puis +) : " + M("f(\\ln " + a + ") = " + a + " - " + a + "\\ln(" + a + ")" + sg(b) + " = " + red) + ".", /* 14.12 (lecteur critique Tle ch4 / 15 ch2) : le corrigé s'arrêtait avant la forme réduite */
           { ctx: "min-exp-param", canon: (a + b === 0 ? "-" : (a + b) + " - ") + a + "*ln(" + a + ")",
-            guide: [GX(M("f'(x)") + " ?", "exp(x) - " + a, M("e^x - " + a) + "."), GS("Abscisse du minimum ?", Math.log(a), M("\\ln(" + a + ")") + "."), GS("Valeur minimale ?", v, M(a + " - " + a + "\\ln(" + a + ")" + sg(b)) + ".")],
+            guide: [GX(M("f'(x)") + " ?", "exp(x) - " + a, M("e^x - " + a) + "."), GS("Abscisse du minimum ?", Math.log(a), M("\\ln(" + a + ")") + "."), GS("Valeur minimale ?", v, M(a + " - " + a + "\\ln(" + a + ")" + sg(b) + " = " + red) + ".")],
             traps: [TR(Math.log(a), "C'est l'abscisse ; on demande f(ln " + a + ")."), TR(a - a * Math.log(a), "N'oublie pas la constante " + b + "."), TR(1 - a * Math.log(a) + b, "\\(e^{\\ln " + a + "} = " + a + "\\).")] }); },
       () => { const n = pk([2, 3, 4]), a = pk([1, 2, 3, 6]), g = gcd(a, n), nu = a / g, de = n / g, v = -a / (n * Math.E), x0 = Math.exp(-1 / n);
         const vT = "-\\frac{" + nu + "}{" + (de === 1 ? "" : de) + "e}", vS = "-" + nu + (de === 1 ? "/e" : "/(" + de + "e)");
@@ -946,8 +946,9 @@ const CH4C = {}; // noms partagés entre les morceaux de ce fichier (build.py : 
     return QN("On cherche une solution particulière de la forme " + M("p(x) = ke^{" + mT(b, 1) + "}") + " de l'équation " + M("y' = " + cT(a) + "y" + (c < 0 ? " - " + cT(-c) : " + " + cT(c)) + "e^{" + mT(b, 1) + "}") + ". Que vaut " + M("k") + " ?", k,
       M("p' = " + cT(b) + "ke^{" + mT(b, 1) + "}") + ". En remplaçant : " + M(cT(b) + "k = " + cT(a) + "k" + sg(c)) + ", donc " + M("(" + fT(b) + sg(-a) + ")k = " + c) + " et " + M("k = " + k) + ".",
       { ctx: "ay-plus-f-exp",
-        guide: [GS("En remplaçant, " + M("(b - a)k") + " vaut le coefficient du second membre. Que vaut " + M("b - a") + " ?", b - a, M(fT(b) + sg(-a) + " = " + (b - a)) + "."), GS(M("k") + " ?", k, M("\\frac{" + c + "}{" + (b - a) + "} = " + k) + ".")],
-        traps: [TR(c / b, "La dérivée de \\(ke^{" + b + "x}\\) est \\(" + b + "ke^{" + b + "x}\\) ; il faut aussi retirer le terme " + a + "k."), TR(-k, "(b − a)k = c : attention à l'ordre de la soustraction."), TR(c, "c est le coefficient du second membre ; divise par b − a.")] }); });
+        /* 14.12 (lecteur critique Tle ch6) : « b − a » et « c » ne sont pas dans l'énoncé : on parle des nombres de l'équation */
+        guide: [GS("En remplaçant : " + M(cT(b) + "k = " + cT(a) + "k" + sg(c)) + ". On regroupe les " + M("k") + " à gauche : quel est leur coefficient ?", b - a, M(fT(b) + sg(-a) + " = " + (b - a)) + "."), GS(M("k") + " ?", k, M("\\frac{" + c + "}{" + (b - a) + "} = " + k) + ".")],
+        traps: [TR(c / b, "La dérivée de \\(ke^{" + b + "x}\\) est \\(" + b + "ke^{" + b + "x}\\) ; il faut aussi retirer le terme " + M(cT(a) + "k") + " de l'autre côté."), TR(-k, "Attention au signe en regroupant les " + M("k") + " d'un même côté."), TR(c, M(c) + " est le coefficient du second membre ; il reste à diviser par le coefficient de " + M("k") + ".")] }); });
 
   const PROBS = { /* 07.12 (/entretien, découpage) : défis des notions non françaises dans le dernier morceau (PROBSX) */
     /* 07.12 nuit (/contenu, « ^ » visibles, compensation de poids) : défis de primitives, integrale, aireint, lnexp, croissance, condbayes,
@@ -1759,7 +1760,7 @@ const CH4C = {}; // noms partagés entre les morceaux de ce fichier (build.py : 
         const al = nz(-3, 3), be = nz(-3, 3), w = [al * u[0] + be * v[0], al * u[1] + be * v[1]];
         const g = (w[0] * v2v[1] - w[1] * v2v[0]) / Dd, h = (u2[0] * w[1] - u2[1] * w[0]) / Dd; if (!Number.isInteger(g) || !Number.isInteger(h) || (g === al && h === be)) return null;
         return QP2("Le vecteur " + M("\\vec w") + " a pour composantes " + M("(" + al + " \\,;\\, " + be + ")") + " dans la base " + M("\\vec u = " + v2(u)) + ", " + M("\\vec v = " + v2(v)) + ". Donne ses composantes dans la base " + M("\\vec u' = " + v2(u2)) + ", " + M("\\vec v' = " + v2(v2v)) + ". Réponds « α' ; β' ».", [g, h],
-          "Coordonnées usuelles : " + M("\\vec w = " + v2(w)) + ". Puis " + M("\\alpha'\\vec u' + \\beta'\\vec v' = \\vec w") + " : " + M("\\beta' = " + h) + " (seconde ligne), " + M("\\alpha' = " + g) + ".",
+          "Coordonnées usuelles : " + M("\\vec w = " + v2(w)) + ". Puis " + M("\\alpha'\\vec u' + \\beta'\\vec v' = \\vec w") + " : la seconde ligne " + (ka > 0 ? "moins " : "plus ") + (Math.abs(ka) === 1 ? "la première" : M(Math.abs(ka)) + " fois la première") + " donne " + M("\\beta' = " + w[1] + " - " + par(ka) + " \\cdot " + par(w[0]) + " = " + h) + ", puis la première ligne " + M("\\alpha' = " + w[0] + " - " + par(kb) + " \\cdot " + par(h) + " = " + g) + ".", /* 14.12 (lecteur critique 15 ch3) : β' n'est pas « la seconde ligne », c'est une différence de lignes */
           { ctx: "changement-base", guide: [GP2("Coordonnées usuelles de " + M("\\vec w") + " ?", w, M(v2(w)) + "."), GP2("Composantes dans " + M("(\\vec u' \\,;\\, \\vec v')") + " ?", [g, h], M("(" + g + " \\,;\\, " + h + ")") + ".")],
             traps: [TP2(w, "Ce sont les coordonnées usuelles : il reste à les écrire dans la base (u' ; v')."), TP2([al, be], "Les composantes changent avec la base.")] }); },
     ],

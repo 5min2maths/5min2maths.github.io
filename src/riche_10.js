@@ -1464,15 +1464,21 @@
   const dixCombo = () => { const a = R.int(2, 4), b = R.int(2, 3), c = R.int(3, 9), v = -a * b + c; if (v === 0 || v === 1) return null;
     return Qv("Complète : " + M("(10^{-" + a + "})^{" + b + "} \\cdot 10^{" + c + "} = 10^{\\square}") + ". Quel est l'exposant ?", v, M("(10^{-" + a + "})^{" + b + "} = 10^{-" + a * b + "}") + " ; " + M("10^{-" + a * b + "} \\cdot 10^{" + c + "} = 10^{" + v + "}") + ".",
       { ctx: "dix-combo", guide: [GS("Exposant de " + M("(10^{-" + a + "})^{" + b + "}") + " ?", -a * b, M("-" + a + " \\cdot " + b + " = " + -a * b) + "."), GS("Exposant final ?", v, M(-a * b + " + " + c + " = " + v) + ".")], traps: [TR(-a + b + c, "Puissance d'une puissance : on MULTIPLIE les exposants."), TR(a * b + c, "Attention au signe : " + M("-" + a + " \\cdot " + b + " = " + -a * b) + ".")] }); };
+  /* 14.12 (lecteur critique 10 ch6, q-puiss-3-2) : « 4^{3} » (base·2 pour base 2) était codé faux alors que 4³ = 2⁶, et doublait
+     (base²)^{n/2}. Chaque candidat porte maintenant sa VALEUR, la vérité est calculée (valeur === N) ; doublons d'écriture retirés.
+     Messages des pièges décrits d'après les écritures réellement affichées. */
   const egalesPuiss = () => { const [base, n] = pk([[2, 6], [3, 4], [2, 8], [5, 2], [10, 4], [2, 4]]), N = base ** n; const cand = [];
-    for (let a = 1; a < n; a++) cand.push([base + "^{" + a + "} \\cdot " + base + "^{" + (n - a) + "}", true]);
-    if (n % 2 === 0) cand.push(["(" + base + "^{" + n / 2 + "})^{2}", true]); if (n % 3 === 0) cand.push(["(" + base + "^{3})^{" + n / 3 + "}", true]);
-    if (n % 2 === 0) cand.push([(base * base) + "^{" + n / 2 + "}", true]);
-    cand.push([base + " \\cdot " + n, base * n === N], [base + "^{" + (n + 1) + "} : " + base, true], [base + "^{" + (n - 2) + "} \\cdot " + base + "^{3}", false], [(base * 2) + "^{" + n / 2 + "}", false], [String(N), true], [n + "^{" + base + "}", n ** base === N]);
-    const pick = cand.filter((c) => !/\^\{0\}|\^\{1\}/.test(c[0])).sort(() => R.rand() - 0.5).slice(0, 5); const k = pick.filter((c) => c[1]).length; if (k === 0 || k === 5) return null;
+    for (let a = 1; a < n; a++) cand.push([base + "^{" + a + "} \\cdot " + base + "^{" + (n - a) + "}", base ** n]);
+    if (n % 2 === 0) cand.push(["(" + base + "^{" + n / 2 + "})^{2}", base ** n]); if (n % 3 === 0) cand.push(["(" + base + "^{3})^{" + n / 3 + "}", base ** n]);
+    if (n % 2 === 0) cand.push([(base * base) + "^{" + n / 2 + "}", (base * base) ** (n / 2)]);
+    cand.push([base + " \\cdot " + n, base * n], [base + "^{" + (n + 1) + "} : " + base, base ** n], [base + "^{" + (n - 2) + "} \\cdot " + base + "^{3}", base ** (n + 1)], [(base * 2) + "^{" + n / 2 + "}", (base * 2) ** (n / 2)], [String(N), N], [n + "^{" + base + "}", n ** base]);
+    const vus = new Set(), uniq = cand.filter((c) => !/\^\{0\}|\^\{1\}/.test(c[0]) && !vus.has(c[0]) && vus.add(c[0])).map((c) => [c[0], c[1] === N]);
+    const pick = uniq.sort(() => R.rand() - 0.5).slice(0, 5); const k = pick.filter((c) => c[1]).length; if (k === 0 || k === 5) return null;
+    const prodFaux = pick.some((c) => !c[1] && c[0] === base + " \\cdot " + n), autreBase = pick.some((c) => c[1] && c[0].startsWith(base * base + "^"));
     return Qv("Parmi ces écritures, combien sont égales à " + M(base + "^{" + n + "}") + " : " + M(pick.map((c) => c[0]).join(" \\ ;\\ ")) + " ?", k,
       M(base + "^{" + n + "} = " + N) + ". " + pick.map((c) => M(c[0]) + (c[1] ? " oui" : " non")).join(" ; ") + " : " + k + " écritures, soit " + M(k) + ".",
-      { ctx: "egales-puiss", choix: 0, traps: [TR(k + 1, "Calcule chaque écriture : " + M(base + " \\cdot " + n) + " n'est pas une puissance."), TR(k - 1, "Puissance d'une puissance : on multiplie les exposants ; produit de même base : on les additionne.")] }); };
+      { ctx: "egales-puiss", choix: 0, traps: [TR(k + 1, "Tu as compté une écriture qui n'est pas égale à " + M(base + "^{" + n + "}") + "." + (prodFaux ? " " + M(base + " \\cdot " + n) + " est un produit, pas une puissance." : " Calcule chaque écriture (ou ramène-la à la base " + base + ") avant de la compter.")),
+        TR(k - 1, "Tu as oublié une écriture égale." + (autreBase ? " Une puissance d'une autre base peut aussi convenir : " + M((base * base) + " = " + base + "^{2}") + "." : " Puissance d'une puissance : on multiplie les exposants ; produit de même base : on les additionne."))] }); };
   const puissFrac = () => { const a = R.int(1, 4), b = R.int(2, 5), n = pk([2, 3]), neg = R.rand() < 0.5; if (gcd(a, b) !== 1) return null; const s = neg && n % 2 ? -1 : 1, v = (s * a ** n) / b ** n;
     return Qv("Calcule (fraction irréductible) : " + M("\\left(" + (neg ? "-" : "") + "\\frac{" + a + "}{" + b + "}\\right)^{" + n + "}"), v, M("\\left(" + (neg ? "-" : "") + "\\frac{" + a + "}{" + b + "}\\right)^{" + n + "} = " + (s < 0 ? "-" : "") + "\\frac{" + a + "^{" + n + "}}{" + b + "^{" + n + "}} = " + F(s * a ** n, b ** n)) + (neg ? " (" + (n % 2 ? "exposant impair : négatif" : "exposant pair : positif") + ")" : "") + ".",
       { ctx: "puiss-frac", guide: [GS("Numérateur " + M(a + "^{" + n + "}") + " ?", a ** n, M(a ** n) + "."), GS("Dénominateur " + M(b + "^{" + n + "}") + " ?", b ** n, M(b ** n) + "."), GS("Résultat (avec le signe) ?", v, M(F(s * a ** n, b ** n)) + ".")], traps: [TR(-v, neg ? "Exposant " + (n % 2 ? "impair : négatif." : "pair : positif.") : "Vérifie le signe."), TR((s * a * n) / (b * n), "Puissance : on multiplie le nombre par lui-même, pas par l'exposant.")] }); };
@@ -1488,7 +1494,7 @@
     const pick = ok.sort(() => R.rand() - 0.5).slice(0, 5), k = pick.filter((c) => c[1]).length; if (k === 0 || k === 5) return null;
     return Qv("Parmi ces écritures, combien sont égales à " + M(D(v)) + " : " + M(pick.map((c) => c[0]).join(" \\ ;\\ ")) + " ?", k,
       M(D(v) + " = " + D(a) + " \\cdot 10^{-" + n + "}") + ". " + pick.map((c) => M(c[0]) + (c[1] ? " oui" : " non")).join(" ; ") + " : " + M(k) + " écritures.",
-      { ctx: "egales", traps: [TR(k - 1, "Multiplier la mantisse par 10, c'est retirer 1 à l'exposant."), TR(k + 1, "Un exposant positif donne un grand nombre.")] }); };
+      { ctx: "egales", traps: [TR(k - 1, "Tu as oublié une écriture égale : multiplier la mantisse par 10, c'est retirer 1 à l'exposant."), TR(k + 1, "Tu as compté une écriture qui n'est pas égale à " + M(D(v)) + "." + (pick.some((c) => c[0] === D(a) + " \\cdot 10^{" + n + "}") ? " Un exposant positif donne un grand nombre." : " Si la mantisse est multipliée par 10, alors l'exposant doit diminuer de 1."))] }); }; /* 14.12 : message k + 1 selon les écritures affichées (même défaut que egalesPuiss) */
   add("sci", 1, [old("sci", 1, ["grand"]), old("sci", 1, ["dist", "coeur", "pop", "lune"]), old("sci", 1, ["petit"]), old("sci", 1, ["cheveu", "virus", "bacterie"]), old("sci", 1, ["versdec"])]);
   add("sci", 2, [old("sci", 2, ["renorm"]), old("sci", 2, ["km6", "dist-km"]), old("sci", 2, ["mg", "um", "nm"]), old("sci", 2, ["comparer"]), egalesSci]);
   add("sci", 3, [old("sci", 3, ["renorm-petit"]), old("sci", 3, ["mm2", "cm2", "cm3", "dm3"]), old("sci", 3, ["km2", "km3"]), old("sci", 3, ["somme"]), egalesSci]);

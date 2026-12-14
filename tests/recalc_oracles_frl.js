@@ -575,7 +575,7 @@
       const p = sides(m[1]); if (!p) return null; const z = solve(...p, 60).filter((v) => !/\\ln/.test(m[1]) || v > 0); if (z.length !== 1) return NaN; const a = z[0];
       if (/Quel est l'entier n tel que n < \\alpha < n \+ 1/.test(F)) return Number.isInteger(a) ? NaN : Math.floor(a);
       if (/par défaut au dixième/.test(F)) return { v: a, dir: -1 };
-      if (/à 0,01 près/.test(F)) return a;
+      if (/à 0,01 près|l'arrondi de .* au centième/.test(F)) return a; /* 14.12 : énoncé tvi-3 « l'arrondi … au centième » */
       return null; }
     if ((m = /On cherche la solution \\alpha de ([\s\S]*?) = 0 par dichotomie\. On sait que f\((#)\) < 0 et f\((#)\) > 0\. On calcule f\((#)\)\. Quelle est la borne (gauche|droite)/.exec(F.replace(/#/g, "")) && null)) return null;
     if ((m = /On cherche la solution \\alpha de (.*?) = 0 par dichotomie\. On sait que f\((-?[\d,]+)\) ([<>]) 0 et f\((-?[\d,]+)\) ([<>]) 0\. On calcule f\((-?[\d,]+)\)\. Quelle est la borne (gauche|droite)/.exec(F))) {

@@ -207,6 +207,8 @@ function hintFit(h, q) {
    formes (relatifs, probabilités, critères de divisibilité…). Priorité : indice écrit dans la question > HINT_VAR > hintFit(HINTS).
    Une phrase de méthode, jamais la réponse ; les mêmes ctx servent en 9e, 10e, 11e, au Collège et en France. */
 const HINT_VAR = {
+  /* 14.12 (lecteur critique 14 ch5, q-probaxiomes-1-1) : l'indice général « Équiprobabilité : cas favorables ÷ cas possibles » menait au piège 1/6 pour un dé truqué */
+  probaxiomes: [[/^de-truque/, "Les faces ne sont pas équiprobables : appelle p la probabilité d'une face ordinaire, exprime les autres avec p, puis utilise que la somme des six probabilités vaut 1."]],
   /* 07.12 nuit (testeur FR ronde 6, n° 8 : indice général hors sujet pour ces formes) */
   eqfrac: [[/^diviser$/, "Divise les deux membres par le nombre devant la parenthèse, puis isole x."]],
   relrep: [[/^v27-rel-(gauche|alti)$/, "Sur la droite graduée, la distance entre deux nombres est le plus grand moins le plus petit ; à gauche, on soustrait."],
@@ -248,6 +250,8 @@ const HINT_VAR = {
     [/^(somme|produit)$/, "Deux dés : 36 issues équiprobables ; compte dans le tableau les cases qui conviennent."],
     [/^(pieces|deux-enfants)$/, "Fais l'arbre (2 branches à chaque étage) : toutes les issues sont équiprobables ; compte celles qui conviennent."],
     [/^(remise|urne-remise|nombres-proba)$/, "Avec remise, le 2e tirage se fait dans les mêmes conditions que le 1er : on multiplie les probabilités le long d'un chemin de l'arbre."],
+    /* 14.12 (lecteur critique 11e ch12, q-proba-2-1) : le 1er tirage est CONNU → on ne multiplie pas (l'indice général poussait dans le piège) */
+    [/^sans-remise-2e$/, "Sans remise, il reste une boule de moins au 2e tirage. Si le résultat du 1er tirage est déjà connu, on lit seulement la branche du 2e tirage qui en part."],
     [/^sans-remise/, "Sans remise, il reste une boule de moins au 2e tirage : on multiplie les probabilités le long du chemin."],
     [/^meme-couleur$/, "Plusieurs chemins réalisent l'événement : calcule chacun (produit le long du chemin), puis additionne."],
     [/^(tableau|venn|defauts)/, "Lis l'effectif (ou le pourcentage) de l'événement, puis divise par le total ; avec « ou », ne compte pas deux fois ceux qui sont dans les deux."],

@@ -8,6 +8,9 @@ const RICH = {};
 (function () {
   const r6 = (v) => Math.round(v * 1e6) / 1e6;
   const N = (v) => { let [i, f] = String(r6(v)).split("."); if (i.replace("-", "").length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return i + (f ? "{,}" + f : ""); };
+  /* 14.12 (lecteurs critiques, « 45 · 0,666667 = 30 ») : durée en heures sans écriture décimale finie → fraction exacte (NQ), puis ≈ (NQa) */
+  const NQ = (v) => { for (let d = 1; d <= 120; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) { let e = d; while (e % 2 === 0) e /= 2; while (e % 5 === 0) e /= 5; return e === 1 ? N(v) : (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; } } return N(v); };
+  const NQa = (v) => NQ(v) + (/frac/.test(NQ(v)) ? " \\approx " + N(+v.toFixed(3)) : "");
   const T = (v) => M(N(v));
   const A = (v, k) => N(+(+v).toFixed(k)); // arrondi
   const u = (s) => ("\\ \\text{" + s.replace(/\^([23])/, "}^$1\\text{") + "}").replace(/\\text\{\}$/, "");
@@ -29,7 +32,7 @@ const RICH = {};
       return X({ id: "vitesse", lv: 1, titre: "Le trajet du matin",
         q: who + " part de chez " + (["Lina", "Inès"].includes(who) ? "elle" : "lui") + " à " + hor(dep) + ". " + (["Lina", "Inès"].includes(who) ? "Elle" : "Il") + " marche " + Q(dm, "m") + " jusqu'à l'arrêt en " + marche + " min, puis prend le bus de " + hor(busDep) + ", qui " + (["Lina", "Inès"].includes(who) ? "la" : "le") + " dépose devant l'école à " + hor(busDep + busMin) + " après " + Q(km, "km") + ".",
         parts: [{ label: "Combien de temps dure le trajet en bus ? Écris-le aussi en heures (nombre décimal).", pts: 2 }, { label: "Calcule la vitesse moyenne du bus en km/h.", pts: 1 }, { label: "Calcule la vitesse de marche en km/h (au dixième).", pts: 2 }, { label: "Le bus a-t-il pu rouler à " + Math.round(vb + 15) + " km/h pendant tout le trajet ? Explique.", pts: 1 }],
-        sol: ul(["" + busMin + " min ; " + M(busMin + " : 60 = " + N(r6(busMin / 60))) + " h (1 pt + 1 pt).", M("v = " + N(km) + " : " + N(r6(busMin / 60)) + " = " + A(vb, 2)) + " km/h (1 pt).", M(N(dm) + u("m") + " = " + N(dm / 1000) + u("km")) + " et " + M(marche + u("min") + " = \\frac{" + marche + "}{60}" + u("h")) + " (1 pt) ; " + M("v \\approx " + A(vm, 1)) + " km/h (1 pt).", "Non : à " + Math.round(vb + 15) + " km/h, il aurait mis " + M(N(km) + " : " + Math.round(vb + 15) + " \\approx " + A(km / (vb + 15) * 60, 0)) + " min, moins que " + busMin + " min. Il roule parfois plus vite, parfois moins vite (arrêts, feux) : " + A(vb, 1) + " km/h est une moyenne (1 pt)."]) }); },
+        sol: ul(["" + busMin + " min ; " + M(busMin + " : 60 = " + NQa(busMin / 60)) + " h (1 pt + 1 pt).", M("v = " + N(km) + " : " + NQ(busMin / 60) + " = " + A(vb, 2)) + " km/h (1 pt).", M(N(dm) + u("m") + " = " + N(dm / 1000) + u("km")) + " et " + M(marche + u("min") + " = \\frac{" + marche + "}{60}" + u("h")) + " (1 pt) ; " + M("v \\approx " + A(vm, 1)) + " km/h (1 pt).", "Non : à " + Math.round(vb + 15) + " km/h, il aurait mis " + M(N(km) + " : " + Math.round(vb + 15) + " \\approx " + A(km / (vb + 15) * 60, 0)) + " min, moins que " + busMin + " min. Il roule parfois plus vite, parfois moins vite (arrêts, feux) : " + A(vb, 1) + " km/h est une moyenne (1 pt)."]) }); },
     // Radar (conversions, vitesse ; décision)
     () => { const lim = pk([50, 80]), d = lim === 50 ? pk([20, 25]) : pk([30, 35]), t = pk([1.2, 1.25, 1.4, 1.5]), ms = d / t, kmh = ms * 3.6, ex = kmh > lim;
       return X({ id: "ucomp", lv: 2, titre: "Contrôle radar",
@@ -89,7 +92,7 @@ const RICH = {};
       return X({ id: "vitesse", lv: 2, titre: "Trouve l'erreur",
         q: "Un car parcourt " + Q(d, "km") + " en " + h + " h " + mn + " min. " + who + " calcule : « " + h + " h " + mn + " min " + M("= " + h + "{,}" + mn + u("h")) + ", donc " + M("v = " + N(d) + " : " + h + "{,}" + mn + " \\approx " + A(wrong, 1)) + " km/h. »",
         parts: [{ label: "À quelle étape est l'erreur ? Explique-la.", pts: 1 }, { label: "Corrige le calcul.", pts: 2 }],
-        sol: ul(["Première étape : " + mn + " min ne font pas 0," + mn + " h. Une heure vaut 60 min, pas 100 (1 pt).", M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(h + mn / 60)) + u("h")) + " (1 pt) ; " + M("v = " + N(d) + " : " + N(r6(h + mn / 60)) + " = " + v) + " km/h (1 pt)."]) }); },
+        sol: ul(["Première étape : " + mn + " min ne font pas 0," + mn + " h. Une heure vaut 60 min, pas 100 (1 pt).", M(mn + " : 60 = " + NQ(mn / 60)) + ", donc " + M(NQ(h + mn / 60) + u("h")) + " (1 pt) ; " + M("v = " + N(d) + " : " + NQ(h + mn / 60) + " = " + v) + " km/h (1 pt)."]) }); },
     // Vrai ou faux, justifie
     () => { const S = pk([
         [["« " + M("36" + u("km/h") + " = 10" + u("m/s")) + " »", true, M("36 : 3{,}6 = 10") + "."], ["« " + M("2{,}5" + u("h")) + " = 2 h 50 min »", false, M("0{,}5 \\cdot 60 = 30") + " : 2,5 h = 2 h 30 min."], ["« 1 kg de plomb occupe plus de place que 1 kg de bois »", false, "Même masse ; le plomb a une masse volumique bien plus grande, donc un volume plus petit."]],

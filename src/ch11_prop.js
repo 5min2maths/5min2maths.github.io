@@ -14,6 +14,10 @@
     return (neg ? "-" : "") + i + (f ? "{,}" + f : "");
   };
   const T = (v) => M(N(v));
+  /* 14.12 (lecteurs critiques 11e ch4 et France 5e ch7, « 45 · 0,666667 = 30 km », « 96 : 1,333333 = 72 ») : une durée en heures
+     qui n'a pas d'écriture décimale finie (20 min, 40 min, 25 min…) s'écrit en fraction (\\frac{2}{3}), jamais tronquée dans un calcul. */
+  const NQ = (v) => { for (let d = 1; d <= 120; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) { let e = d; while (e % 2 === 0) e /= 2; while (e % 5 === 0) e /= 5; return e === 1 ? N(v) : (n < 0 ? "-" : "") + "\\frac{" + Math.abs(n) + "}{" + d + "}"; } } return N(v); };
+  const NQa = (v) => NQ(v) + (/frac/.test(NQ(v)) ? " \\approx " + N(+v.toFixed(2)) : ""); /* fraction exacte, puis la valeur décimale arrondie */
   const u = (s) => ("\\ \\text{" + s.replace(/\^3/, "}^3\\text{").replace(/\^2/, "}^2\\text{") + "}").replace(/\\text\{\}$/, "");
   const Q = (v, s) => M(N(v) + u(s)); // valeur + unité
   const two = (n) => (n < 10 ? "0" : "") + n;
@@ -183,7 +187,7 @@
             traps: [TRAP(r6(d / (Math.floor(min / 60) + (min % 60) / 100)), "Attention : " + hmT(min) + " n'est pas " + Math.floor(min / 60) + "," + two(min % 60) + " h. Divise les minutes par 60.")] }); },
       () => { const v = pickBy([72, 90, 84, 96, 66]), min = pickBy([25, 35, 40, 50, 55]), d = r6(v * min / 60), c = pickBy([["Une voiture roule à", "voiture"], ["Un train roule à", "train"], ["Un bus express roule à", "bus"]]);
         return Qv(c[0] + " " + Q(v, "km/h") + ". Combien de minutes lui faut-il pour parcourir " + Q(d, "km") + " ?", min,
-          M("t = \\frac{" + N(d) + "}{" + v + "} = " + N(r6(d / v))) + " h, soit " + M(N(r6(d / v)) + " \\cdot 60 = " + min) + " min. (Ou : " + v + " km/h = " + N(r6(v / 60)).replace("{,}", ",") + " km par minute.)",
+          M("t = \\frac{" + N(d) + "}{" + v + "} = " + NQ(d / v)) + " h, soit " + M(NQ(d / v) + " \\cdot 60 = " + min) + " min. (Ou : " + v + " km/h = " + N(r6(v / 60)).replace("{,}", ",") + " km par minute.)",
           { ctx: c[1], guide: [GSd("Combien de km parcourt-on en une minute ? (" + M(v + " : 60") + ")", v / 60, M(v + " : 60 = " + N(r6(v / 60))) + " km par minute."), GS("Combien de minutes pour " + Q(d, "km") + " ?", min, M(N(d) + " : " + N(r6(v / 60)) + " = " + min) + " min.")],
             traps: [TRAP(r6(d / v), "Ça, c'est la durée en heures. La question demande des minutes."), TRAP(r6(d / v * 100), "Une heure vaut 60 minutes, pas 100.")] }); },
       () => { const v = pickBy([85, 75, 95, 65]), min = pickBy([144, 108, 132, 156]), d = r6(v * min / 60), c = pickBy([["Un camion roule à", "camion"], ["Un bateau à moteur file à", "bateau"], ["Un car de touristes roule à", "car"]]);
@@ -208,8 +212,8 @@
       () => { const [m1, v1, m2, v2] = pickBy([[30, 60, 90, 100], [20, 90, 40, 60], [45, 80, 15, 120], [40, 45, 80, 90], [30, 50, 90, 110]]), d1 = v1 * m1 / 60, d2 = v2 * m2 / 60, vm = (d1 + d2) / ((m1 + m2) / 60), c = pickBy([["Un car roule", "car"], ["Une voiture roule", "voiture"], ["Un train régional roule", "train"]]);
         if (vm === (v1 + v2) / 2) return VIT[3][1]();
         return Qv(c[0] + " " + m1 + " min à " + Q(v1, "km/h") + ", puis " + (m2 >= 60 ? hmT(m2) : m2 + " min") + " à " + Q(v2, "km/h") + ". Quelle est sa vitesse moyenne sur tout le trajet (en km/h) ?", vm,
-          "Distances : " + M(v1 + " \\cdot " + N(r6(m1 / 60)) + " = " + N(d1)) + " km et " + M(v2 + " \\cdot " + N(r6(m2 / 60)) + " = " + N(d2)) + " km. Total " + M(N(d1 + d2)) + " km en " + M(N(r6((m1 + m2) / 60))) + " h : " + M("v = " + N(r6(vm))) + " km/h.",
-          { ctx: c[1], guide: [GS("Distance de la première partie (km) ?", d1, M(v1 + " \\cdot " + N(r6(m1 / 60)) + " = " + N(d1)) + " km."), GS("Distance de la deuxième partie (km) ?", d2, M(v2 + " \\cdot " + N(r6(m2 / 60)) + " = " + N(d2)) + " km."), GS("Distance totale : durée totale (en h). Vitesse moyenne ?", vm, M(N(d1 + d2) + " : " + N(r6((m1 + m2) / 60)) + " = " + N(r6(vm))) + " km/h.")],
+          "Distances : " + M(v1 + " \\cdot " + NQ(m1 / 60) + " = " + N(d1)) + " km et " + M(v2 + " \\cdot " + NQ(m2 / 60) + " = " + N(d2)) + " km. Total " + M(N(d1 + d2)) + " km en " + M(N(r6((m1 + m2) / 60))) + " h : " + M("v = " + N(r6(vm))) + " km/h.",
+          { ctx: c[1], guide: [GS("Distance de la première partie (km) ?", d1, M(v1 + " \\cdot " + NQ(m1 / 60) + " = " + N(d1)) + " km."), GS("Distance de la deuxième partie (km) ?", d2, M(v2 + " \\cdot " + NQ(m2 / 60) + " = " + N(d2)) + " km."), GS("Distance totale ÷ durée totale (en h) : vitesse moyenne ?", vm, M(N(d1 + d2) + " : " + N(r6((m1 + m2) / 60)) + " = " + N(r6(vm))) + " km/h.")],
             traps: [TRAP((v1 + v2) / 2, "On ne fait pas la moyenne des deux vitesses : les deux parties ne durent pas aussi longtemps.")] }); },
       () => { const c = pickBy([[100, 9.58, "Usain Bolt détient le record du 100 m", "bolt"], [400, 43.03, "Wayde van Niekerk détient le record du 400 m", "400m"], [200, 21.34, "Florence Griffith-Joyner détient le record du 200 m", "flojo"], [1500, 206, "Hicham El Guerrouj détient le record du 1500 m", "1500m"]]), d = c[0], t = c[1], kmh = d / t * 3.6;
         return Qv(c[2] + " en " + (t > 60 ? Math.floor(t / 60) + " min " + two(t % 60) + " s" : Q(t, "s")) + ". Quelle a été sa vitesse moyenne en km/h (au dixième) ?", kmh,
@@ -292,11 +296,11 @@
     return Qv(w + " convertit " + Q(kmh, "km/h") + " en m/s : « " + M(N(kmh) + " \\cdot 3{,}6 = " + N(r6(kmh * 3.6))) + " m/s ». Trouve l'erreur, puis donne la bonne vitesse en m/s.", ms,
       "Erreur : une vitesse en m/s est plus petite qu'en km/h ; il fallait diviser. " + M(N(kmh) + " : 3{,}6 = " + N(ms)) + " m/s.",
       { ctx: "erreur", guide: [GS("Des km/h vers les m/s, le nombre doit diminuer : on divise par 3,6. Résultat ?", ms, M(N(kmh) + " : 3{,}6 = " + N(ms)) + " m/s.")],
-        traps: [TRAP(r6(kmh * 3.6), "C'est le résultat de " + w + " : " + N(r6(kmh * 3.6)).replace("{,}", ",") + " m/s, ce serait plus de " + Math.round(kmh * 13) + " km/h !")] }); });
+        traps: [TRAP(r6(kmh * 3.6), "C'est le résultat de " + w + " : " + N(r6(kmh * 3.6)).replace("{,}", ",") + " m/s, ce serait plus de " + Math.floor(kmh * 12.96 / 10) * 10 + " km/h !") /* 14.12 (lecteur critique France 3e ch10) : 162 · 3,6 = 583,2, pas « plus de 585 » */] }); });
   VIT[3].push(() => { const mn = pickBy([15, 45, 20, 40]), v = pickBy([60, 72, 48]), d = r6(v * (1 + mn / 60)), wrong = d / (1 + mn / 100), w = who();
     return Qv("Un car parcourt " + Q(d, "km") + " en 1 h " + mn + " min. " + w + " écrit : « 1 h " + mn + " min " + M("= 1{,}" + mn + u("h")) + ", donc " + M("v = " + N(d) + " : 1{,}" + mn + " \\approx " + N(+wrong.toFixed(1))) + " km/h ». Trouve l'erreur, puis donne la bonne vitesse (en km/h).", v,
-      "Erreur : " + mn + " min ne font pas 0," + mn + " h. " + M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60)) + u("h")) + " et " + M("v = " + N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.",
-      { ctx: "erreur", guide: [GSd("Écris 1 h " + mn + " min en heures décimales.", 1 + mn / 60, M(mn + " : 60 = " + N(r6(mn / 60))) + ", donc " + M(N(r6(1 + mn / 60))) + " h."), GS("Bonne vitesse ?", v, M(N(d) + " : " + N(r6(1 + mn / 60)) + " = " + v) + " km/h.")],
+      "Erreur : " + mn + " min ne font pas 0," + mn + " h. " + M(mn + " : 60 = " + NQ(mn / 60)) + ", donc 1 h " + mn + " min = " + M(NQ(1 + mn / 60) + u("h")) + " et " + M("v = " + N(d) + " : " + NQ(1 + mn / 60) + " = " + v) + " km/h.",
+      { ctx: "erreur", guide: [GSd("Écris 1 h " + mn + " min en heures décimales.", 1 + mn / 60, M(mn + " : 60 = " + NQ(mn / 60)) + ", donc " + M(NQa(1 + mn / 60)) + " h."), GS("Bonne vitesse ?", v, M(N(d) + " : " + NQ(1 + mn / 60) + " = " + v) + " km/h.")],
         traps: [TRAP(wrong, "C'est le résultat de " + w + " : il a compté 100 minutes dans une heure ; reprends la conversion." /* 11.12 : sans « 60 », qui peut être la réponse */)] }); });
   GQ[2].push(() => { const m = pickBy(MET.slice(0, 5)), V = R.int(12, 40), mass = r6(m[1] * V), w = who();
     return Qv("Un bloc " + m[0] + " de " + Q(V, "cm^3") + " pèse " + Q(mass, "g") + ". " + w + " calcule sa masse volumique : « " + M("\\rho = " + V + " : " + N(mass) + " \\approx " + N(+(V / mass).toFixed(3))) + " g/cm³ ». Trouve l'erreur, puis donne la bonne masse volumique.", m[1],

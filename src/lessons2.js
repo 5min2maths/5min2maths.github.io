@@ -107,7 +107,7 @@ const LESSONS_V2 = {
     "On calcule \\(\\frac{AD}{AB}\\) et \\(\\frac{AE}{AC}\\). S'ils sont égaux (et les points dans le même ordre), alors \\((DE) \\parallel (BC)\\). S'ils sont différents, les droites ne sont pas parallèles.",
     ["\\(AD = 4\\), \\(AB = 10\\), \\(AE = 6\\), \\(AC = 15\\) : \\(\\frac{4}{10} = \\frac{6}{15} = 0{,}4\\), donc parallèles.",
       "\\(AD = 4\\), \\(AB = 10\\), \\(AE = 6\\), \\(AC = 14\\) : \\(0{,}4 \\ne 0{,}43\\), donc pas parallèles."],
-    "Les deux rapports doivent être construits de la même façon : petit côté sur grand côté."],
+    "Les deux rapports doivent être construits de la même façon : côté du petit triangle sur le côté correspondant du grand triangle (même sommet A)."], /* 14.12 (lecteur critique France 3e ch13) : « petit côté sur grand côté » est faux en configuration papillon */
   sysprob: ["Deux inconnues, deux équations", "Chaque information de l'énoncé donne une équation.",
     "On nomme les deux inconnues \\(x\\) et \\(y\\). On écrit une équation par information. On résout le système. On vérifie dans l'énoncé et on répond à la question posée.",
     ["Poules et lapins : 11 têtes et 30 pattes. \\(x + y = 11\\) et \\(2x + 4y = 30\\). En soustrayant deux fois la première : \\(2y = 8\\), donc 4 lapins et 7 poules."],

@@ -2070,7 +2070,7 @@ const RICHU = (() => {
   more("fractout", 2, B("fractout", 3, /rempli aux/, "capacite")); tech("fractout", 0, "trois-parts"); tech("fractout", 1, "reste-du-reste"); tech("fractout", 2, "tout-reste");
   const irr3 = () => { const g = pk([12, 14, 15, 18, 21, 24, 28, 36, 42, 45]), [a, b] = pk([[2, 3], [3, 4], [4, 7], [5, 6], [3, 8], [5, 9], [4, 9], [7, 8], [2, 7], [5, 7]]), n = g * a, d = g * b; if (d < 100) return null;
     return V("irr-3ch", "Rends la fraction " + M(F(n, d)) + " irréductible. Quel est le numérateur de la fraction obtenue ?", a,
-      "PGDC de " + n + " et " + d + " : " + M(g) + ". " + M(F(n, d) + " = " + F(n + " : " + g, d + " : " + g) + " = " + F(a, b)) + " (ou par étapes : par 2, par 3, par 7…).",
+      "PGDC de " + n + " et " + d + " : " + M(g) + ". " + M(F(n, d) + " = " + F(n + " : " + g, d + " : " + g) + " = " + F(a, b)) + " (ou par étapes : " + fct(g).flatMap(([p, e]) => Array(e).fill("par " + p)).join(", ") + ")." /* 14.12 (lecteur critique 9 ch8) : « par 7 » ne divisait pas toujours */,
       [GS("PGDC de " + n + " et " + d + " (ou plus grand diviseur commun) ?", g, M(g) + "."), GS("Numérateur irréductible ?", a, M(n + " : " + g + " = " + a) + " ; " + M(F(a, b)) + ".")],
       [TR(n / fct(g)[0][0], "Ce n'est pas encore irréductible : continue de simplifier."), TR(b, "C'est le dénominateur ; on demande le numérateur.")]); };
   const sommeT = () => { const [a, b] = pk([[3, 8], [2, 7], [4, 9], [5, 6], [3, 10], [5, 12], [7, 9], [4, 11]]), k = R.int(4, 13), s = (a + b) * k, dif = R.rand() < 0.4;
@@ -2829,7 +2829,7 @@ const RICHU = (() => {
       return CX(cx, PB("Écrire un nombre périodique (un seul chiffre qui se répète) sous forme de fraction.",
         [["a) Écris " + dg(c) + " sous forme de fraction (tape la fraction)", c / 9], ["b) Écris " + M(k + "{,}" + String(c).repeat(3) + "\\ldots") + " sous forme de fraction (tape la fraction)", (9 * k + c) / 9], ["c) Calcule " + M(k + "{,}" + String(c).repeat(3) + "\\ldots") + " − " + dg(d) + " sous forme de fraction (tape la fraction)", (9 * k + c - d) / 9]],
         [M("0{,}" + String(c).repeat(3) + "\\ldots = \\frac{" + c + "}{9}") + ".", "b) " + M(k + " = \\frac{" + 9 * k + "}{9}") + " : ajoute les deux fractions."],
-        "a) " + M("\\frac{" + c + "}{9}") + ". b) " + M(k + " + \\frac{" + c + "}{9} = \\frac{" + 9 * k + "}{9} + \\frac{" + c + "}{9} = \\frac{" + (9 * k + c) + "}{9}") + ". c) " + M("\\frac{" + (9 * k + c) + "}{9} - \\frac{" + d + "}{9} = \\frac{" + (9 * k + c - d) + "}{9}") + "."));
+        "a) " + M("\\frac{" + c + "}{9}") + ". b) " + M(k + " + \\frac{" + c + "}{9} = \\frac{" + 9 * k + "}{9} + \\frac{" + c + "}{9} = \\frac{" + (9 * k + c) + "}{9}") + ". c) " + M("\\frac{" + (9 * k + c) + "}{9} - \\frac{" + d + "}{9} = \\frac{" + (9 * k + c - d) + "}{9}" + ((9 * k + c - d) % 3 === 0 ? " = " + ((9 * k + c - d) % 9 === 0 ? (9 * k + c - d) / 9 : "\\frac{" + (9 * k + c - d) / 3 + "}{3}") : "")) + "." /* 14.12 (lecteur critique 9 ch8) : « 30/9 » laissé non simplifié */));
     }
     const c = pk([3, 6]), k = pk([1, 2]), e = pk([3, 6].filter((x) => x !== c)), g = (n) => { const q = n % 3 === 0 ? [n / 3, 3] : [n, 9]; return "\\frac{" + q[0] + "}{" + q[1] + "}"; };
     return CX(cx, PB("Simplifier : on écrit des nombres périodiques sous forme de fraction <b>irréductible</b>.",

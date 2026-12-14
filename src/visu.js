@@ -5548,7 +5548,7 @@ VISU._h = (() => {
       g += TC(C[0] + (dx > 0 ? -10 : 10), C[1] + (dy > 0 ? 14 : -8), "C", 12, "var(--ink)", 800) + TC(Math.min(Math.max(Pp[0] + (dx > 0 ? 11 : -11), 10), 310), Pp[1] + (dy > 0 ? -7 : 16), "P", 12, "var(--ink)", 800);
       svg.innerHTML = g;
       const fin = st.qs.length >= 3 && st.cb;
-      out.innerHTML = `<div>C(${nb(a)} ; ${nb(b)}), P(${nb(x, 1)} ; ${nb(y, 1)}) : x − a ≈ <b style="color:${ROUGE}">${nb(dx, 1)}</b>, y − b ≈ <b style="color:${VERT}">${nb(dy, 1)}</b></div>`
+      out.innerHTML = `<div>C(${nb(a)} ; ${nb(b)}), P(${nb(x, 2)} ; ${nb(y, 2)}) : x − a ≈ <b style="color:${ROUGE}">${nb(dx, 2)}</b>, y − b ≈ <b style="color:${VERT}">${nb(dy, 2)}</b></div>`
         + `<div>(x − a)² + (y − b)² ≈ ${nb(dx * dx, 2)} + ${nb(dy * dy, 2)} = <b class="vz-v">${nb(r * r)}</b> = ${r}²</div>`
         + `<div>Équation : <b class="vz-eq">${sq(a, "x")} + ${sq(b, "y")} = ${r * r}</b></div>`
         + (fin ? `<div class="small vz-fin"><b>Tous les points du cercle sont à la distance r du centre : (x − a)² + (y − b)² = r², c'est Pythagore.</b> Même calcul pour la distance de deux points : AB = √((x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)²).</div>`

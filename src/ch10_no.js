@@ -254,7 +254,7 @@
     return Qv(w + " écrit : « " + M(N(a) + " - (-" + b + ") + (-" + c + ") = " + N(a) + " - " + b + " - " + c + " = " + N(faux)) + " ». Trouve l'erreur, puis calcule correctement.", v,
       "Erreur : soustraire " + M("(-" + b + ")") + ", c'est ajouter son opposé " + M(b) + ". " + M(N(a) + " - (-" + b + ") + (-" + c + ") = " + N(a) + " + " + b + " - " + c + " = " + N(v)) + ".",
       { ctx: "erreur", guide: [G("Soustraire " + M("(-" + b + ")") + ", c'est ajouter " + M(b) + " : " + M(N(a) + " + " + b) + " = ?", a + b, M(N(a + b)) + "."), G("Puis ajouter " + M("(-" + c + ")") + " : " + M(par(a + b) + " - " + c) + " = ?", v, M(N(v)) + ".")],
-        traps: [TR(faux, "C'est le résultat de " + w + " : moins par moins, " + M("-(-" + b + ") = +" + b) + ".")] }); });
+        traps: [TR(faux, "C'est le résultat de " + w + " : soustraire " + M("(-" + b + ")") + ", c'est ajouter son opposé " + M(b) + ".") /* 14.12 (lecteur critique 9 ch6) : « moins par moins » est une règle de multiplication */] }); });
 
   const ALL = { ordgr: OG, decadd: DA, decmul: DM, decdiv: DD, reladd: RA };
   for (const [id, lv] of Object.entries(ALL)) {
