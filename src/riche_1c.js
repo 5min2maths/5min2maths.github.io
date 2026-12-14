@@ -1135,7 +1135,7 @@
         { ctx: "sys-param", guide: [GS("Plan : écrire l'ensemble des solutions, puis compter ses entiers. Le plus grand entier solution ?", b, M(b) + " (inclus)."), GS(M("a") + " = ?", a, M(b + " - a = " + n) + " : " + M("a = " + a) + " (" + M("a") + " est exclu).")],
           traps: [TR(a + 1, "x > a : a est exclu, les entiers vont de a + 1 à " + b + "."), TR(a - 1, "Compte les entiers de a + 1 à " + b + " : il y en a " + b + " − a.")] }); } return null; };
   const zeroParam = () => { for (let t = 0; t < 40; t++) { const z = R.nz(-4, 4), A = R.nz(-3, 3), B = R.nz(-4, 4); // f(x) = (m + A)x + Bm + 2 ; f(z) = 0 ⇔ m(z + B) = −(zA + 2)
-      if (z + B === 0) continue; const num = -(z * A + 2), mm = num / (z + B); if (!Number.isInteger(mm) || mm === 0 || mm + A === 0) continue;
+      if (z + B === 0) continue; const num = -(z * A + 2), mm = num / (z + B); if (!Number.isInteger(mm) || Math.abs(mm) <= 1 || mm + A === 0) continue; /* 14.12 (robot, affzero-3-4rh : m = 1) */
       return Qv("Pour quelle valeur de " + M("m") + " la fonction " + M("f(x) = (m" + sg(A) + ")x" + (B === 1 ? " + m" : B === -1 ? " - m" : sg(B) + "m") + " + 2") + " a-t-elle pour zéro " + M("x = " + z) + " ?", mm,
         M("f(" + z + ") = 0") + " : " + M(parN(z) + "(m" + sg(A) + ")" + (B === 1 ? " + m" : B === -1 ? " - m" : sg(B) + "m") + " + 2 = 0") + ", " + M("(" + (z + B) + ")m" + sg(z * A + 2) + " = 0") + ", donc " + M("m = " + mm) + " (et " + M("m" + sg(A) + " = " + (mm + A) + " \\ne 0") + " : f est bien affine).",
         { ctx: "zero-param", guide: [GS("Plan : un zéro annule f. On remplace " + M("x") + " par " + M(z) + " : coefficient de " + M("m") + " dans " + M("f(" + z + ")") + " ?", z + B, M(z + B) + "."), GS(M("m") + " = ?", mm, M("m = " + mm) + ".")],

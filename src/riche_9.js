@@ -65,17 +65,18 @@ const RICHU = (() => {
   // Diagramme en bâtons avec étiquettes.
   function bars(labels, values, ylab) {
     const max = Math.max(...values), n = values.length, w = 280 / n, top = Math.ceil(max / 5) * 5, H = 130;
-    let g = ln(30, 150, 315, 150) + ln(30, 150, 30, 12);
-    for (let v = 0; v <= top; v += top > 20 ? 5 : 2) { const y = 150 - (v / top) * H; g += (v ? ln(26, y, 315, y, "", "stroke=\"var(--line)\" stroke-width=\"0.6\"") : "") /* 14.12 (robot, trait masqué) : pas de grille sur l'axe */ + tx(23, y + 4, v, "f-txt", "end", 10); }
+    let g = ""; /* 14.12 (robot, trait masqué) : axes tracés APRÈS les barres, qui recouvraient l'axe horizontal */
+    for (let v = 0; v <= top; v += top > 20 ? 5 : 2) { const y = 150 - (v / top) * H; g += (v ? ln(26, y, 315, y, "f-grid", "stroke-width=\"0.6\"") : "") /* f-grid : grille derrière les barres, voulue (robot : « trait masqué ») */ /* 14.12 (robot, trait masqué) : pas de grille sur l'axe */ + tx(23, y + 4, v, "f-txt", "end", 10); }
     values.forEach((v, i) => { const hh = (v / top) * H; g += "<rect x=\"" + r6(34 + i * w + 4) + "\" y=\"" + r6(150 - hh) + "\" width=\"" + r6(w - 10) + "\" height=\"" + r6(hh) + "\" class=\"f-fill2\"/>" + tx(34 + i * w + w / 2 - 1, 166, labels[i], "f-txt", "middle", 11); });
+    g += ln(30, 150, 315, 150) + ln(30, 150, 30, 12);
     return svg(320, 176, g + (ylab ? tx(34, 10, ylab, "f-txt", "start", 10) : ""), "diagramme en bâtons");
   }
   // Diagramme circulaire : parts = [[étiquette, angle en degrés]].
   function pie(parts) {
     let a0 = -90, g = "";
     const cx = 160, cy = 95, r = 75, P = (a, rr = r) => [cx + rr * Math.cos((a * Math.PI) / 180), cy + rr * Math.sin((a * Math.PI) / 180)];
-    parts.forEach(([lab, ang], i) => { const a1 = a0 + ang, [x0, y0] = P(a0), [x1, y1] = P(a1), [lx, ly] = P(a0 + ang / 2, r * 0.62);
-      g += "<path d=\"M" + cx + " " + cy + " L" + r6(x0) + " " + r6(y0) + " A" + r + " " + r + " 0 " + (ang > 180 ? 1 : 0) + " 1 " + r6(x1) + " " + r6(y1) + " Z\" class=\"" + (i % 2 ? "f-fill2" : "f-shape2") + "\"/>" + tx(lx, ly + 4, lab, "f-txt", "middle", 11); a0 = a1; });
+    parts.forEach(([lab, ang], i) => { const a1 = a0 + ang, [x0, y0] = P(a0), [x1, y1] = P(a1), [lx, ly] = P(a0 + ang / 2, ang < 60 ? r + 16 : r * 0.62), ca = Math.cos(((a0 + ang / 2) * Math.PI) / 180), anc = ang < 60 ? (ca > 0.3 ? "start" : ca < -0.3 ? "end" : "middle") : "middle"; /* 14.12 (robot, diagr-2-w4c : « Jazz 36° » coupé par les bords d'un petit secteur) : petit secteur → étiquette dehors */
+      g += "<path d=\"M" + cx + " " + cy + " L" + r6(x0) + " " + r6(y0) + " A" + r + " " + r + " 0 " + (ang > 180 ? 1 : 0) + " 1 " + r6(x1) + " " + r6(y1) + " Z\" class=\"" + (i % 2 ? "f-fill2" : "f-shape2") + "\"/>" + tx(lx, ly + 4, lab, "f-txt", anc, 11); a0 = a1; });
     return svg(320, 190, g, "diagramme circulaire");
   }
   return { r6, N, Nk, A, T, u, Q, chf, pk, sh, g2, lcm, fr, fadd, fsub, fmul, fdiv, fv, ft, pd, X, ul, who, tab, VF, two, hm, dur, fmt, svg, tx, ln, pg, grid, bars, pie };

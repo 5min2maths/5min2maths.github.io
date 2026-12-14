@@ -109,7 +109,10 @@ function geoCheck(svg, code) {
     const mid = [(P0[0] + P1[0]) / 2, (P0[1] + P1[1]) / 2], half = dist(P0, P1) / 2, hgt = Math.sqrt(Math.max(0, r * r - half * half)), ux = (P1[0] - P0[0]) / (2 * half || 1), uy = (P1[1] - P0[1]) / (2 * half || 1);
     const onSeg = (P, [a, b]) => { const L = dist(a, b) || 1, t = ((P[0] - a[0]) * (b[0] - a[0]) + (P[1] - a[1]) * (b[1] - a[1])) / (L * L); if (t < -0.02 || t > 1.02) return false; return Math.abs(((b[0] - a[0]) * (P[1] - a[1]) - (b[1] - a[1]) * (P[0] - a[0])) / L) < 1.6; };
     const cands = [[mid[0] - uy * hgt, mid[1] + ux * hgt], [mid[0] + uy * hgt, mid[1] - ux * hgt]];
-    const V = cands.find((c) => segs.some((sg) => onSeg(c, sg)));
+    /* 14.12 (faux positif, angtype-1-3ru / 1-2o) : arc de 98° ou 118° autour d'un angle avec sa bissectrice ; le reflet du sommet
+       par rapport à la corde tombe sur la bissectrice et était pris pour le sommet. On préfère le candidat qui porte les deux côtés. */
+    const both = (c) => segs.some((sg) => onSeg(P0, sg) && onSeg(c, sg)) && segs.some((sg) => onSeg(P1, sg) && onSeg(c, sg));
+    const V = cands.find(both) || cands.find((c) => segs.some((sg) => onSeg(c, sg)));
     if (!V) { issue("figure : angle mal tracé", code, "le sommet de l'arc n'est sur aucun trait (r = " + r + ")"); return; }
     const sideOK = (P) => segs.some((sg) => onSeg(P, sg) && onSeg(V, sg));
     if (!sideOK(P0) || !sideOK(P1)) issue("figure : angle mal tracé", code, "un côté de l'angle n'est pas tracé (ou l'arc n'arrive pas dessus)");

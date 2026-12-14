@@ -1098,7 +1098,7 @@
       { ctx: "carre-demidisques", guide: [GS("Aire du carré (en cm²) ?", a * a, M(a * a) + " cm²."), GS("Rayon d'un demi-disque (en cm) ?", r, M(a + " : 2 = " + D(r)) + " cm."), GS("Aire d'un demi-disque (en cm²) ?", d1, M(D(d1)) + " cm²."), GS("Aire de la rosace (en cm²) ?", v, M(D(v)) + " cm².")],
         traps: [TR(a * a + 4 * 3 * a * a / 2, "Le rayon est la moitié du côté : " + M(D(r)) + " cm."), TR(a * a + 2 * d1, "Il y a QUATRE demi-disques."), TR(a * a + 4 * 2 * d1, "Ce sont des DEMI-disques : divise l'aire du disque par 2.")] }); };
   /* 10.12 (/contenu, « Je sais… » 10e : calculer l'aire d'un trapèze avec la formule, ligne sans question) : la formule
-     A = (B + b) · h : 2, directe (niveau 1), puis en situation (prix d'un terrain, unités mélangées, niveau 2). Étalons : MER 10e
+     A = (B + b) · h ÷ 2, directe (niveau 1), puis en situation (prix d'un terrain, unités mélangées, niveau 2). Étalons : MER 10e
      (GM68, parcelle en trapèze rectangle), champ de 10e. */
   const trapFormule = () => { for (let t = 0; t < 30; t++) { const B = R.int(7, 18), b = R.int(3, B - 3), h = R.int(3, 12), A = ((B + b) * h) / 2; if ([B, b, h].includes(A) || B + b === h) continue;
       return Qv("Calcule l'aire d'un trapèze dont les bases (côtés parallèles) mesurent " + M(B) + " cm et " + M(b) + " cm, et dont la hauteur mesure " + M(h) + " cm (en cm²).", A,
@@ -2658,7 +2658,7 @@
     return V("trap-base", "Un champ a la forme d'un trapèze d'aire " + M(D(A) + "\\ \\text{m}^2") + ". Ses côtés parallèles sont distants de " + M(h) + " m et le plus long mesure " + M(B0) + " m. Combien mesure l'autre côté parallèle (en m) ?", b,
       M("A = (B + b) \\cdot h : 2") + ", donc " + M("B + b = 2 \\cdot " + D(A) + " : " + h + " = " + (B0 + b)) + " et " + M("b = " + (B0 + b) + " - " + B0 + " = " + b) + " m.",
       [GS("Double de l'aire (m²) ?", r6(2 * A), M(D(r6(2 * A)))+ "."), GS("Somme des deux côtés parallèles (m) ?", B0 + b, M(D(r6(2 * A)) + " : " + h + " = " + (B0 + b)) + "."), GS("Petit côté parallèle (m) ?", b, M((B0 + b) + " - " + B0 + " = " + b) + ".")],
-      [TR(r6(A / h - B0), "Aire = (B + b) · h : 2 : double d'abord l'aire."), TR(B0 + b, "C'est la somme des deux côtés parallèles."), TR(r6(2 * A / h), "Enlève encore le grand côté.")]); };
+      [TR(r6(A / h - B0), "Aire = (B + b) · h ÷ 2 : double d'abord l'aire."), TR(B0 + b, "C'est la somme des deux côtés parallèles."), TR(r6(2 * A / h), "Enlève encore le grand côté.")]); };
   set("grandmanq", 3, [B("grandmanq", 3, /parallélogramme de base/, "para-meme-aire"), B("grandmanq", 3, /triangle de base/, "tri-meme-aire"), B("grandmanq", 2, /trapèze/, "trap-haut"), rectPerim(true), rAire, rt(trapBaseN3)]);
   tech("grandmanq", 1, "trap-base");
 
