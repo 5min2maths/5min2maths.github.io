@@ -621,3 +621,10 @@ Les 233 indices de forme de 1re Collège restés en attente (tools/archive/indic
 polyop, optim, morceaux, sysgraph, sysineq, implication, contrex, tradalg, ensembles, modaff, transf) coûtent ≈ 5 Ko gzip ;
 le profil « 12, tous chapitres vus » n'avait plus que 1 Ko de marge. Plafond PLAFOND_TV_KO[12] relevé de 5 Ko (tests/poids.html),
 plutôt qu'un chargement des indices à la demande (reporté après l'ouverture). Classe du MUST.
+
+## Solutions non entières (FRAC_NE) : 11 + 5 Ko, 12 + 7 Ko (14.12 soir, décision de l'enseignant)
+Règle du 13.12 (part de solutions non entières par niveau, 11e CO et 1re Collège) : 25 formes FRAC_NE (paquet 11s), quota
+dans le moteur, diagnostic de la fraction à l'envers ≈ 6–7 Ko gzip. Mesure après fusion : « 11, tous chapitres vus »
+1'481 Ko (plafond 1'477), « 12 » 1'604 Ko (plafond 1'597). Compacter ne gagnait que 1–2 Ko. L'enseignant a accepté de relever
+(« ok for raising the ceiling ») : 11 → + 5 Ko, 12 → + 7 Ko (en plus des + 5 Ko des indices de 1re). Les vrais N3 de 1re
+(≈ 8–10 Ko) ne sont PAS couverts par cette marge : nouvelle décision nécessaire.
