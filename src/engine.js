@@ -1731,6 +1731,13 @@ const Engine = {
     if (q.traps) q.traps = q.traps.map((t) => ({ ...t, m: colonBreak(t.m) }));
     if (q.hints) q.hints = q.hints.map(colonBreak);
     if (q.traps && q.spec && q.spec.kind === "value") q.traps = q.traps.filter((t) => isFinite(t.v) && Math.abs(t.v - q.spec.value) > Math.max(q.spec.round || 0, 1e-6 * (Math.abs(q.spec.value) >= 1 ? Math.abs(q.spec.value) : Math.max(Math.abs(q.spec.value), 1e-300))));
+    /* 14.12 (lectures de nuit, b6 : « pièges en double qui écrasent le message prévu », 52 cas sur 36 notions-niveaux, sonde
+       tests/_pieges.html) : deux erreurs différentes qui donnent la même valeur → on ne sait pas laquelle l'élève a faite :
+       aucun des deux messages (le retour ordinaire suit) ; même valeur et même message → un seul. */
+    if (q.traps && q.spec && q.spec.kind === "value") {
+      const tol = Math.max(q.spec.round || 0, 1e-9), same = (a, b) => Math.abs(a.v - b.v) <= tol;
+      q.traps = q.traps.filter((t, i, T) => !T.some((u, j) => j !== i && same(t, u) && u.m !== t.m) && !T.some((u, j) => j < i && same(t, u) && u.m === t.m));
+    }
     if (q.parts) q.parts = q.parts.map((p) => ({ ...p, label: colonBreak(tidy(p.label)) }));
     // Consigne de forme : « notation scientifique » contrôlée par le correcteur.
     if (q.spec && q.spec.kind === "value" && /notation scientifique/.test(q.q) && !/^Calcule : /.test(q.q)) {
