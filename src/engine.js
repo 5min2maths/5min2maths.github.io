@@ -339,7 +339,7 @@ const HINT_VAR = {
     [/^(prod|pp|quot|quot-inv|quotneg|dix|mix|expo-relatifs|base-commune|dix-produit|manquant|egales-puiss|ecrire-p3|ecrire-puiss)$/, "Même base : produit → on additionne les exposants ; quotient → on les soustrait ; puissance d'une puissance → on les multiplie."],
     [/^(negexp|fracneg|sommeneg|inverse-somme|p10dec|dixneg|ecrire-inv)$/, "Exposant négatif : a⁻ⁿ = 1 ÷ aⁿ (l'inverse) ; pour une fraction, on la retourne."],
     [/^signe$/, "Exposant impair : le signe − reste ; exposant pair : le résultat est positif."],
-    [/^(astuce|decomp|dix-mix)$/, "Regroupe les facteurs de même exposant : aⁿ · bⁿ = (a · b)ⁿ ; cherche des produits qui font 10 ou 100."],
+    [/^(astuce|decomp|dix-mix)$/, "Regroupe les facteurs de même exposant : aⁿ · bⁿ = (a · b)ⁿ ; cherche des produits qui donnent 10, ou une puissance de 10."],
     [/^lettres/, "Traite chaque lettre séparément : additionne, soustrais ou multiplie ses exposants."],
     [/^(mise-en-evidence|somme-egale)$/, "Des puissances qui s'additionnent : mets en évidence la plus petite (aⁿ + aⁿ + aⁿ = 3 · aⁿ)."],
     [/^puiss-frac$/, "(a/b)ⁿ = aⁿ / bⁿ."],
@@ -1743,7 +1743,8 @@ const Engine = {
       const lab = new RegExp("<br>\\s*\\(" + q.spec.value + "\\)\\s*(?:&nbsp;)?\\s*([\\s\\S]*?)(?:<br|$)").exec(String(q.q || "")); /* jusqu'au <br> suivant : « < » peut être dans la formule */
       if (lab && (lab[1].match(/\\\(/g) || []).length === (lab[1].match(/\\\)/g) || []).length && !/Écris son numéro|Tape/.test(lab[1])) q.sol = q.sol.replace(/\s*$/, "") + " Réponse : (" + q.spec.value + ") " + lab[1].trim().replace(/[.;]$/, "") + ".";
     }
-    return { ...q, id, d: level, seed, code, hint: plainTeX((HINT_VAR_AVANT.has(id) && hintVar(id, q)) || q.hint || hintVar(id, q) || hintFit(HINTS[id], q)) };
+    /* 14.12 (synthèse b4) : indice propre à la forme (indicesForme, écrit à côté des formes dans le fichier du générateur) avant HINT_VAR et l'indice de la notion */
+    return { ...q, id, d: level, seed, code, hint: plainTeX((HINT_VAR_AVANT.has(id) && hintVar(id, q)) || q.hint || hintForme(id, { ...q, d: level }, Engine.curProf) || hintVar(id, q) || hintFit(HINTS[id], q)) };
   },
   // 25.11 : forme hors programme pour la classe de l'élève (HORS_CO, 9e–10e) ; utilisé aussi par les sujets et les QCM.
   horsCO(state, id, q) { return horsCO(state, id, q); },

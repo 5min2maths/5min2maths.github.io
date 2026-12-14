@@ -109,3 +109,17 @@
         play: toi(["z est la dimension verticale", "OF² = 2² + 3² + 6²"], [W(2, "F(4 ; 3 ; 2) : z = 2, la hauteur du pavé."), W(7, "√(4 + 9 + 36) = √49 = 7.")]) } },
   ]);
 })();
+/* 14.12 (lectures de nuit, synthèse b4) : indice propre à chaque forme (indicesForme, src/generators.js) : le premier pas de CETTE question, sans calcul tout fait ni résultat. */
+indicesForme("repere3d", {
+  "point-arete": "Lis les coordonnées de l'extrémité de l'arête sur la figure ; P se déplace le long de l'arête : une seule coordonnée change.",
+  "centre-face": "Le centre d'une face est le milieu de sa diagonale : moyenne des coordonnées de deux sommets opposés de la face.",
+  "sommet": "Chaque coordonnée du sommet se lit en suivant les arêtes depuis O : longueur, largeur, hauteur.",
+  "volume": "Les coordonnées du sommet opposé à O donnent les trois dimensions du pavé.",
+  "milieu-arete": "Lis les coordonnées des deux extrémités de l'arête ; le milieu a pour coordonnées leurs moyennes.",
+  "diag-face": "Calcule l'écart selon chaque axe, puis utilise Pythagore (dans l'espace : somme des trois carrés).",
+  "pyramide-sommet": "Le sommet S est au-dessus du centre de la face du dessus : trouve ce centre, puis ajoute la hauteur à z.",
+  "centre": "Le centre est le milieu de [OF] : moyenne des coordonnées de O et de F.",
+  "diagonale": "Distance OF : somme des carrés des trois coordonnées de F, puis racine carrée.",
+  "cote-inverse": "Écris OA² avec les trois coordonnées : il reste une équation en z².",
+  "dist-centre": "Trouve d'abord les coordonnées du centre (milieu de [OF]), puis sa distance à O.",
+});

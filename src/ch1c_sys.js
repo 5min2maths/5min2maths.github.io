@@ -872,3 +872,47 @@
     ineq: ["Résoudre, coefficient négatif, budget", "x des deux côtés, parenthèses, fractions", "Double inégalité, comparer des offres, aucune ou tous"],
   });
 })();
+
+// @paquet 11s — 14.12 (/contenu, synthèse b4) : indices propres à chaque forme des notions de 11e et de 1re (indicesForme, src/generators.js : le premier pas de CETTE question, sans calcul tout fait ni résultat) ; « des: 11 » : servis à partir de la 11e (et en MP, en France), jamais chargés en 9e–10e (poids).
+indicesForme("sys2", {
+  "verif": "Remplace x et y par chaque couple dans les DEUX équations : un seul couple les vérifie toutes les deux.",
+  "verif-oui-non": "Remplace x et y par le couple dans chaque équation, une à la fois.",
+  "subst-x": "x est déjà isolé : remplace-le dans l'autre équation pour trouver y.",
+  "addition": "Additionne les deux équations membre à membre : une inconnue disparaît.",
+  "lecture-graphe": "La solution est le point où les deux droites se coupent : lis ses coordonnées.",
+  "verif-frac": "Remplace x et y par chaque couple dans les deux équations ; attention à l'ordre (x ; y).",
+  "fraction": "Choisis l'inconnue à éliminer, puis multiplie chaque équation pour que ses coefficients soient opposés.",
+  "verif-param": "Remplace x et y par le couple dans chaque équation : il reste une équation en a et une en m.",
+  "ordonner": "Écris d'abord chaque équation sous la forme ax + by = c (les inconnues à gauche).",
+  "special": "Compare les deux équations : l'une est-elle un multiple de l'autre ?",
+  "combin": "Choisis l'inconnue à éliminer, puis multiplie chaque équation pour que ses coefficients soient opposés.",
+  "couple-complet": "Remplace y par sa valeur dans une équation pour trouver x, puis vérifie dans l'autre.",
+  "piscine": "Appelle a et e les deux prix et écris une équation par phrase.",
+  "subst": "y est déjà isolé : remplace-le dans l'autre équation pour trouver x.",
+  "subst-isoler": "Isole d'abord l'inconnue qui n'a pas de coefficient, puis remplace-la dans l'autre équation.",
+  "erreur": "En additionnant deux équations, on additionne aussi les membres de droite.",
+  "cinema": "Appelle a et e les deux prix et écris une équation par phrase.",
+  "verif-param2": "Une des équations ne contient qu'une inconnue après avoir remplacé x : commence par elle.",
+  "abonnement": "Appelle a l'abonnement et s le prix d'une séance ; écris une équation par personne.",
+  "fracsys": "Multiplie chaque équation par le dénominateur commun de ses fractions pour les enlever.",
+  "verif-contexte": "Remplace les prix affirmés dans les deux situations et vérifie les montants.",
+  "droite": "Remplace x et y par les coordonnées de chaque point dans y = ax + b : deux équations en a et b.",
+}, { des: 11 });
+indicesForme("sysprob", {
+  "tirelire": (q) => /begin\{cases\}/.test(q.q) ? "Le système est donné : élimine une inconnue (par exemple, multiplie la première équation pour faire disparaître x)." : "Appelle x et y les nombres de pièces de chaque sorte : une équation pour le nombre de pièces, une pour la somme.",
+  "ages": (q) => /begin\{cases\}/.test(q.q) ? "Le système est donné : remplace y par son expression dans la première équation." : "Appelle x et y les deux âges : une équation pour la somme, une pour l'écart.",
+  "rectangle": (q) => /begin\{cases\}/.test(q.q) ? "Le système est donné : la deuxième équation donne L avec ℓ ; remplace-le dans la première." : "Appelle L la longueur et ℓ la largeur : une équation pour le périmètre, une pour l'écart.",
+  "somme-diff": (q) => /begin\{cases\}/.test(q.q) ? "Le système est donné : additionne les deux équations pour éliminer y." : "Appelle x et y les deux nombres : une équation pour la somme, une pour la différence.",
+  "nombres": "Appelle x et y les deux nombres et écris une équation par phrase.",
+  "melange": "Une équation pour la masse totale, une pour le prix total.",
+  "fete": "Une équation pour le nombre de boissons, une pour la somme dépensée.",
+  "billets": "Une équation pour le nombre de billets, une pour le montant total.",
+  "iso-perim": "Appelle c le côté égal et b la base : une équation pour le périmètre, une pour l'écart entre eux.",
+  "chiffres": "Appelle d le chiffre des dizaines et u celui des unités : le nombre vaut 10d + u, et le nombre permuté 10u + d.",
+  "ages-futur": "Une équation pour aujourd'hui, une pour le futur : chacun aura alors le même nombre d'années de plus.",
+  "trains": "Les distances parcourues par les deux trains s'additionnent pour faire la distance totale au moment du croisement.",
+  "echange": "Appelle p et c les deux prix : une équation par commande ; la deuxième coûte la somme rendue de moins que la première.",
+  "concentration": "Une équation pour le volume total, une pour la quantité de sucre (pourcentage fois volume).",
+  "courant": "En descendant, les vitesses du bateau et du courant s'additionnent ; en remontant, elles se soustraient.",
+  "poches": "Une équation pour l'écart entre les deux sommes, une pour la situation après le don (les deux sommes changent).",
+}, { des: 11 });
