@@ -437,11 +437,13 @@ def point():
     vieux = " — ANCIENNE" if age_h(f) > 36 else ""
     must = [(n, c) for n, c in res["classes"].items() if n != "France"]
     rf = lambda c: fmt(c["categories"]["réponse fausse"]) if c["categories"]["réponse fausse"] is not None else "n.m."
-    l1 = f"Robustesse {jour[8:10]}.{jour[5:7]}{vieux} — défauts pondérés / 1'000 q. (auto = robot + sonde ; RF = réponses fausses) : " + ", ".join(
-        f"{n} {fmt(c['taux_pondere'])} (auto {fmt(c.get('taux_auto'))}, RF {rf(c)})" for n, c in must)
+    # 14.12 soir (recommandation appliquée, enseignant absent de décision : chiffre principal = contrôles automatiques, stables ;
+    # lectures de nuit en alerte à côté ; commentaires non traités hors taux)
+    l1 = f"Robustesse {jour[8:10]}.{jour[5:7]}{vieux} — défauts auto / 1'000 q. (robot + sonde ; RF = réponses fausses ; lect. = avec lectures de nuit) : " + ", ".join(
+        f"{n} {fmt(c.get('taux_auto'))} (RF {rf(c)}, lect. {fmt(c['taux_pondere'])})" for n, c in must)
     fr = res["classes"].get("France")
     if fr:
-        l1 += f" · France {fmt(fr['taux_pondere'])}"
+        l1 += f" · France {fmt(fr.get('taux_auto'))}"
     l2 = "  Règles de niveau : " + ", ".join(f"{n} {fmt(c['regles']['score'], 0)} %" for n, c in must) + \
          " · couverture : erreurs mécaniques, figures, aides ; PAS l'exactitude indépendante (MUST 4), le niveau réel, l'ambiguïté, la pédagogie"
     return [l1, l2]
