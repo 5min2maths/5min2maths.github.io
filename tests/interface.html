@@ -295,6 +295,15 @@ try {
   renderQuestion(q, { eyebrow: "t", track: "test", onDone: () => 1, onNext: () => screenHome() });
   document.getElementById("idk").click(); document.getElementById("nx").click();
   ok(last().issue === "idk" && last().fmt === "test", "4 idk " + JSON.stringify(last()));
+  // 4 bis. 14.12 soir (commentaire de l'auteur : « ne pas rester bloqué ») : réponses illisibles répétées → au 3e refus un essai compte,
+  // au 6e la question se termine (correction affichée)
+  q = Engine.build("prio", 1, 13);
+  renderQuestion(q, { eyebrow: "t", track: "seance", onDone: () => 1, onNext: () => screenHome() });
+  for (let k = 0; k < 5; k++) { inp().value = "abc"; document.getElementById("check").click(); }
+  ok(!document.getElementById("nx"), "4b pas terminée après 5 refus de lecture");
+  inp().value = "abc"; document.getElementById("check").click();
+  ok(!!document.getElementById("nx"), "4b terminée au 6e refus de lecture (2 essais comptés)");
+  document.getElementById("nx").click();
   // 5. consultation (#q-) : rien d'envoyé
   const n = sent.length;
   renderQuestion(Engine.build("prio", 1, 11), { eyebrow: "t", onDone: () => 0, onNext: () => 0 }); screenHome();

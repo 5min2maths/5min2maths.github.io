@@ -3225,7 +3225,7 @@ function renderQuestion(q, opt) {
   if (q.parts) return renderProblem(q, opt);
   const notion = NOTIONS.find((n) => n.id === q.id);
   const code = q.code;
-  let tries = 0, finished = false, inputMode = "none";
+  let tries = 0, refus = 0, finished = false, inputMode = "none";
   h(`<div class="spread">${brand}</div>
   ${session && !opt.single ? sessStopHtml("stop") /* 29.11 (commentaire de l'auteur sur factor-2-sel : « pas possible de stopper et de revenir à l'accueil ») : sortie dès la 1re question (« ← Accueil »), plus seulement après une réponse */ : ""}
   ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" /* 29.11 : test complet du chapitre, interruptible */}
@@ -3357,6 +3357,10 @@ function renderQuestion(q, opt) {
     if (r.status === "correct") { tries++; return end(true); }
     if (r.status === "invalid" || r.status === "form") {
       if (S) S.illis = (S.illis || 0) + 1;
+      /* 14.12 soir (commentaire de l'auteur : « après plusieurs clics de Vérifier consécutifs, donner la réponse, pour ne pas rester
+         bloqué ») : un refus de forme ou de lecture ne compte pas comme essai, mais au 3e refus sur la même question il en compte un
+         (au 2e essai, la correction s'affiche comme d'habitude) : l'élève ne tourne plus en rond. */
+      if (++refus >= 3) { refus = 0; tries++; if (opt.single || tries >= 2) return end(false); }
       fb.innerHTML = `<div class="fb hint pop"><b>${r.calc ? "Le résultat, pas le calcul" : r.status === "form" ? "Presque" : "Je n'arrive pas à lire ta réponse"}</b><span>${esc(r.message || "")}</span></div>`;
       fbInView(fb); return;
     }
