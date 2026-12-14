@@ -336,3 +336,11 @@ contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la dé
 - Classes de défauts : vérité calculée (egalesPuiss/egalesSci), pyramides impossibles (5 générateurs), décimaux tronqués écrits comme exacts → fraction exacte puis ≈ (NQ/NQa ; 10 générateurs, sonde tests/_maths_periodes.html : il ne reste que des périodes en \ldots).
 - Pièges et indices réécrits selon l'erreur réelle (≈ 35), Retiens eq2fact, thalesrec et thales4e en toutes lettres ; oracle tvi de recalcul_frl étendu à « l'arrondi … au centième » (énoncé changé).
 - Suite complète : 129 pages, vertes après correction de 2 régressions (qS dans croissexp, « 1.5 » dans automat) ; suisse/france/parcours r27 relancées vertes après la fusion app3.
+- Décisions de l'enseignant (14.12) : énoncé tvi-3 « Donne l'arrondi de α au centième » VALIDÉ ; plafond de poids 9e + 5 Ko (tools/poids.md).
+
+### 14.12 midi, session principale : corrections centrales des lectures (b6, b7) — FAIT (c55ad1d)
+- « n'oublie aucun terme » seulement si la réponse = nombre recopié + 1 ou 2 autres nombres de l'énoncé (≤ 5 nombres) : 1'487 → 38 cas
+  sur réponses quelconques (sonde tests/_pieges.html, non suivie, 8'112 questions). Pièges de même valeur et messages différents
+  retirés (engine.js finalize), doublons identiques fusionnés : 52 → 1 (demoalg-2, piège en expression). « : » (b7) : fait le matin (ca1cdb6).
+- RESTE (générateurs) : pièges sans message car valeur intapable (densite-2 1,9e-174, croissexp-1, explogfn-2, suitegeom-1), progcalc-3, ratio-1.
+- En cours : agent /contenu indices par forme (b4), worktree indices, branche agent/indices.
