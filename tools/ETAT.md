@@ -183,6 +183,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **14.12 nuit (session principale)** : fusionnés dans master : agent/niveaux (solutions non entières, plafonds 11 + 5 / 12 + 7 Ko sur
+  accord de l'enseignant), agent/correctifs (commentaires du 14.12 : « L compris », cotes du pavé, listBreak, glueDots « ( » « [ » « « »
+  vérifié avec MathJax réel à 360 px). agent/pieges : pièges de même valeur FUSIONNÉS (un message, deux erreurs possibles), 167 cas → 0
+  (sonde tests/_dbl2.html, toutes classes) ; suite complète verte. Aucune publication (prévue ≈ 18–19.12 avec accord).
 - **14.12 soir (/contenu, solutions non entières, fusionnée le 14.12 soir)** : QUOTA_NE (engine.js) + 25 formes FRAC_NE
   (ch1c_sys.js) : 11e N1 0 %, N2 22–28 %, N3 29–38 % ; 1re N1 21–29 %, N2 29–41 %, N3 49–94 % (avant : 0 % dans 19 cases sur 33).
   Fraction à l'envers diagnostiquée partout (ensembles, couples) ; contrôle tests/difficulte.html. racinv-3 diversifié ; rac-1 non reproduit.
