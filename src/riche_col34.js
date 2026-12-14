@@ -1091,6 +1091,79 @@
   reg(14, { ineqpoly: { 3: [ineqDegre3] }, limites: { 3: [conjZero] }, limitinf: { 3: [conjInfini] }, derivcomp: { 2: [arcRef, arcCompose], 3: [prodComp, arcCompose, arcProduit] }, derivth: { 3: [raccord] }, probaxiomes: { 3: [machines] }, distances: { 3: [projPlan] } });
 })();
 
+// @chapitre - — 14.12 (/contenu, synthèse b4) : indices propres aux formes de 3e (indicesForme, « seul: 14 » : morceau 14o)
+/* 14.12 (/contenu, synthèse b4) : indice propre à chaque forme (indicesForme, src/generators.js) : premier pas de CETTE question, sans calcul tout fait ni résultat. */
+indicesForme("combi", {
+  "bureau": "Les trois postes sont différents, donc l'ordre compte : combien de choix pour le premier poste, puis pour le deuxième, puis pour le troisième ?",
+  "course": "Combien de choix pour la 1re place, puis pour la 2e, et ainsi de suite ?",
+  "etagere": "Combien de choix pour la 1re place, puis pour la 2e, et ainsi de suite ?",
+  "factorielle-quotient": "Écris la grande factorielle comme un produit qui contient la petite : presque tout se simplifie.",
+  "groupe-jass": "Une main ne dépend pas de l'ordre des cartes : c'est un nombre de combinaisons.",
+  "groupe-livres": "Le choix ne dépend pas de l'ordre des livres : c'est un nombre de combinaisons.",
+  "photo": "Combien de choix pour la 1re place, puis pour la 2e, et ainsi de suite ?",
+  "podium": "Les trois médailles sont différentes, donc l'ordre compte : combien de choix pour l'or, puis l'argent, puis le bronze ?",
+  "tierce": "Dans l'ordre : combien de choix pour le 1er, puis le 2e, puis le 3e ?",
+  "anagramme": "Toutes les lettres sont différentes : combien d'ordres possibles pour les placer ?",
+  "anagramme-repetition": "Compte les ordres comme si les lettres étaient toutes différentes, puis divise pour chaque lettre répétée (les échanger ne change pas le mot).",
+  "combinaisons-mains": "Une poignée de main relie deux personnes, sans ordre : combien de paires différentes ?",
+  "machines": "Chaque ami prend un vélo différent et les amis sont distincts : l'ordre compte.",
+  "puissance-cadenas": "Chaque roue est indépendante des autres : combien de possibilités par roue, et combien de roues ?",
+  "puissance-code": "Les répétitions sont permises : combien de possibilités pour chaque lettre, et combien de lettres ?",
+  "puissance-qcm": "Chaque question est indépendante : combien de réponses possibles par question, et combien de questions ?",
+  "au-moins-une": "« Au moins une » : compte tous les comités, puis enlève ceux qui n'ont aucune fille.",
+  "chiffres-distincts": "Choisis les chiffres un par un : combien de choix pour le premier (pas 0), puis pour le deuxième, puis le troisième ?",
+  "comite-exact": "Choisis séparément les filles et les garçons du comité, puis multiplie.",
+  "cote-a-cote": "Colle les deux amis en un seul « bloc » : combien d'ordres pour les blocs ? Et dans combien d'ordres le bloc peut-il être ?",
+  "poignees-inverse": "Avec n invités, le nombre de poignées de main est le nombre de paires : écris-le en fonction de n et résous.",
+}, { seul: 14 });
+indicesForme("ineqfrac", {
+  "coef-negatif": "Cherche les zéros du numérateur et du dénominateur, puis fais un tableau des signes (attention aux coefficients négatifs).",
+  "numerateur-constant": "Le numérateur a un signe fixe : seul le signe du dénominateur décide ; exclus la valeur interdite.",
+  "simple": "Cherche les zéros du numérateur et du dénominateur, puis fais un tableau des signes ; la valeur interdite est exclue.",
+  "comparer-k": "Ne multiplie pas par le dénominateur (son signe change) : ramène tout à « … ≥ 0 » en soustrayant, sur un même dénominateur.",
+  "diff-carres": "Factorise le numérateur (différence de deux carrés), puis fais un tableau des signes.",
+  "trois-facteurs": "Repère les zéros de chaque facteur, puis fais un tableau des signes avec une ligne par facteur.",
+  "cout-moyen": "Écris le coût moyen comme une fraction (coût total ÷ nombre de pièces), puis traduis la condition par une inéquation.",
+  "deux-fractions": "Ne multiplie pas en croix (le signe des dénominateurs change) : soustrais et mets au même dénominateur.",
+  "x-et-1sur-x": "Ne multiplie pas par x (son signe change) : ramène tout à « … < 0 » sur un même dénominateur.",
+}, { seul: 14 });
+indicesForme("probaxiomes", {
+  "deux-des-ecart": "Fais le tableau des couples (rouge ; bleu), tous équiprobables : compte ceux qui ont l'écart demandé.",
+  "deux-des-produit": "Fais le tableau des couples équiprobables : un produit est impair seulement si les deux dés sont impairs ; passe par le contraire.",
+  "deux-des-six": "« Au moins un » : passe par l'événement contraire (aucun 6).",
+  "deux-des-somme": "Fais le tableau des couples équiprobables : compte ceux dont la somme convient.",
+  "incompatibles": "Les deux événements ne peuvent pas se produire en même temps : la probabilité de la réunion est la somme.",
+  "intersection": "Utilise P(A ∪ B) = P(A) + P(B) − P(A ∩ B) et isole l'intersection.",
+  "jass": "Compte les cartes favorables sans compter deux fois celles qui remplissent les deux conditions.",
+  "reunion": "Utilise P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+  "a-seulement": "Trouve d'abord P(A ∩ B) ; « A mais pas B », c'est A sans la partie commune.",
+  "machines-panne": "Compte les choix possibles des deux collègues, puis ceux qui donnent l'événement demandé.",
+  "simultane-deux": "Un tirage simultané : compte les paires possibles et les paires favorables (combinaisons).",
+  "simultane-mixte": "Une perle de chaque couleur : choisis une noire et une blanche, puis divise par le nombre de paires possibles.",
+  "sondage-animaux": "Fais un diagramme (ou un tableau) : les élèves qui font les deux sont comptés dans chaque groupe.",
+  "sondage-lecture": "Fais un diagramme (ou un tableau) : les élèves qui font les deux sont comptés dans chaque groupe.",
+  "sondage-loisirs": "Fais un diagramme (ou un tableau) : les élèves qui font les deux sont comptés dans chaque groupe.",
+  "au-moins-un-as": "« Au moins un » : passe par le contraire (aucun as), avec des combinaisons.",
+  "au-moins-un-six": "« Au moins un » : passe par le contraire (aucun 6 sur tous les dés).",
+  "tous-differents-anniversaires": "Choisis les mois un par un : combien de choix pour que chaque nouveau soit différent des précédents ?",
+  "tous-differents-chiffres": "Choisis les symboles un par un : combien de choix pour que chaque nouveau soit différent des précédents ?",
+  "tous-differents-lettres": "Choisis les lettres une par une : combien de choix pour que chaque nouvelle soit différente des précédentes ?",
+}, { seul: 14 });
+indicesForme("asymptotes", {
+  "horizontale": "À l'infini, seuls comptent les termes de plus haut degré du numérateur et du dénominateur.",
+  "lecture-horizontale": "Repère la droite horizontale en pointillés que la courbe approche : lis son ordonnée.",
+  "lecture-verticale": "Repère la droite verticale en pointillés que la courbe longe : lis son abscisse.",
+  "centre": "Trouve l'asymptote verticale (zéro du dénominateur) et l'asymptote horizontale (limite à l'infini) : leur point commun.",
+  "deux-verticales": "Cherche les zéros du dénominateur ; vérifie que le numérateur ne s'y annule pas.",
+  "exp-horizontale": "Quand x tend vers +∞, que devient l'exponentielle d'exposant négatif ?",
+  "ln-verticale": "Le logarithme tend vers −∞ quand son argument tend vers 0 : où l'argument s'annule-t-il ?",
+  "trou": "Factorise numérateur et dénominateur : un facteur commun donne un « trou », pas une asymptote.",
+  "croise": "Trouve l'asymptote horizontale, puis résous f(x) = cette valeur.",
+  "exp-quotient": "En +∞, mets l'exponentielle en évidence ; en −∞, l'exponentielle tend vers 0.",
+  "limites-lues": "Une limite finie à l'infini donne une asymptote horizontale ; une limite infinie en un point donne une verticale.",
+  "parametres-asymptotes": "L'asymptote verticale donne k, l'horizontale donne a ; le point de la courbe donne ensuite b.",
+  "une-seule-verticale": "Une seule asymptote verticale : le dénominateur a un seul zéro (zéro double) ; que vaut alors son discriminant ?",
+}, { seul: 14 });
 // @paquet 15o — 03.12 (/contenu, 4e Collège « prête pour le test ») : formes de 4e par niveau (VARX f.co = [15], f.only), 4e Collège seule
 /* 03.12 (/contenu, mission « 4e Collège prête pour le test », chapitre par chapitre dans l'ordre du cours ; rapport
    tools/archive/contenu_4c_03-12.md). Même mécanisme que la 1re (« 12o »), la 2e (« 13o ») et la 3e (« 14o ») : une entrée VARX
@@ -1700,3 +1773,88 @@
         traps: [TR(q, "En " + M(q) + ", " + M("F'") + " passe de " + (mx ? "− à +" : "+ à −") + " : c'est un " + (mx ? "minimum" : "maximum") + "."), TR((p + q) / 2, "C'est l'extremum de " + M("F'") + ", pas de " + M("F") + " : cherche où " + M("F' = f") + " change de signe.")] }); };
   reg(15, { aireint: { 3: [ippAire] }, etudelnexp: { 3: [extremumExp] }, matrices: { 3: [eqMatrice] }, varalea: { 3: [gainUrne] }, integrale: { 2: [fintDerivee, fintValeur], 3: [fintCompose, fintExtremum, fintValeur] } });
 })();
+// @chapitre - — 14.12 (/contenu, synthèse b4) : indices propres aux formes de 4e (indicesForme, « seul: 15 » : morceau 15o)
+/* 14.12 (/contenu, synthèse b4) : indice propre à chaque forme (indicesForme, src/generators.js) : premier pas de CETTE question, sans calcul tout fait ni résultat. */
+indicesForme("appllin", {
+  "composantes-vers-canonique": "Les composantes dans la base donnent une combinaison des deux vecteurs de base : calcule-la coordonnée par coordonnée.",
+  "det-nul": "Noyau non réduit à zéro : la matrice n'est pas inversible, son déterminant est nul.",
+  "image": "L'image est engendrée par les colonnes de la matrice : elles sont proportionnelles, une seule suffit à donner la direction.",
+  "noyau": "Résous A·v = 0 : les deux lignes donnent la même équation, elle fixe le rapport entre les deux composantes.",
+  "composantes": "Écris w = α·u + β·v coordonnée par coordonnée : un système de deux équations.",
+  "image-appartient": "L'image est la droite dirigée par une colonne de la matrice : le vecteur doit lui être colinéaire.",
+  "parametre-noyau": "Commence par la valeur du paramètre qui annule le déterminant, puis résous « matrice × vecteur = 0 ».",
+  "changement-base": "Les composantes donnent une combinaison des vecteurs de la première base ; calcule ce vecteur, puis exprime-le dans l'autre base.",
+  "image-par-base": "Écris le vecteur comme combinaison des deux vecteurs dont l'image est connue, puis utilise la linéarité.",
+}, { seul: 15 });
+indicesForme("bases", {
+  "composantes-plan": "Écris le vecteur comme α·u + β·v coordonnée par coordonnée : un système de deux équations.",
+  "dimension": "Cherche si un des vecteurs est combinaison des autres (déterminant ou échelonnement) : combien sont indépendants ?",
+  "liee-plan": "Deux vecteurs du plan sont liés si leur déterminant est nul (coordonnées proportionnelles).",
+  "sous-espace": "Un sous-espace contient 0 et est stable par addition et par multiplication par un nombre : teste chaque ensemble.",
+  "vers-usuelle": "Calcule α·u + β·v coordonnée par coordonnée.",
+  "changement-base": "Calcule d'abord le vecteur dans la base usuelle, puis exprime-le dans la nouvelle base.",
+  "combinaison-coplanaire": "Écris w = α·u + β·v : trois équations à deux inconnues ; résous avec deux, vérifie avec la troisième.",
+  "composantes-espace": "Écris le vecteur comme combinaison des trois vecteurs de base : un système de trois équations.",
+  "liee-espace": "Trois vecteurs de l'espace sont liés si le déterminant de la matrice qu'ils forment est nul.",
+  "appartenance": "Écris le vecteur comme combinaison des vecteurs générateurs ; deux équations donnent les coefficients, la troisième donne r.",
+}, { seul: 15 });
+indicesForme("geoesp", {
+  "diag-cube": "Calcule d'abord la diagonale d'une face (Pythagore), puis la grande diagonale dans un triangle rectangle qui la contient.",
+  "diag-pave": "Calcule d'abord la diagonale de la base, puis utilise le triangle rectangle formé avec l'arête verticale.",
+  "perspective-dessin": "En perspective cavalière, seules les arêtes fuyantes sont réduites par le coefficient ; les autres restent en vraie grandeur.",
+  "perspective-reelle": "Les arêtes fuyantes du dessin sont réduites : pour retrouver la vraie longueur, fais l'opération inverse.",
+  "section-triangle": "Les côtés de la section sont des diagonales de faces : quelle sorte de triangle obtiens-tu ?",
+  "vol-pyr-apotheme": "Trouve la hauteur de la pyramide dans le triangle rectangle formé par la hauteur, l'apothème et la demi-base.",
+  "angle-arete-base": "L'angle se lit dans le triangle rectangle formé par la hauteur, l'arête et la demi-diagonale de la base.",
+  "angle-diag-base": "L'angle se lit dans le triangle rectangle formé par la diagonale, sa projection sur la base et l'arête verticale.",
+  "section-diagonale": "La section est un rectangle : un côté est une arête verticale, l'autre la diagonale de la base.",
+  "tronc-cone": "La section parallèle donne un petit cône semblable : quel est le rapport de réduction ? Les volumes sont multipliés par son cube.",
+  "angle-faces": "L'angle se lit dans le triangle rectangle formé par la hauteur, l'apothème et le segment qui joint le centre au milieu d'un côté.",
+  "section-hexagone": "La section est un hexagone régulier : la longueur de son côté est la moitié d'une diagonale de face.",
+  "section-parallele-pyr": "La section parallèle à la base est une réduction de la base : quel est le rapport des hauteurs ?",
+}, { seul: 15 });
+indicesForme("matrices", {
+  "combinaison": "Multiplie chaque matrice par son coefficient, puis additionne coefficient par coefficient.",
+  "determinant": "Déterminant d'une matrice 2 × 2 : produit de la diagonale principale moins produit de l'autre diagonale.",
+  "matrice-vecteur": "Chaque composante du résultat : une ligne de la matrice multipliée terme à terme par le vecteur, puis additionnée.",
+  "non-inversible": "Une matrice n'est pas inversible si son déterminant est nul : écris-le en fonction de m.",
+  "produit": "Coefficient (i ; j) du produit : la ligne i de A multipliée terme à terme par la colonne j de B, puis additionnée.",
+  "carre": "Multiplie la matrice par elle-même : chaque coefficient est une ligne fois une colonne.",
+  "det-produit": "Le déterminant d'un produit est le produit des déterminants.",
+  "inverse": "Pour une matrice 2 × 2 : échange les coefficients de la diagonale, change le signe des autres, puis divise par le déterminant.",
+  "puissance-cisaillement": "Calcule A², puis A³ : quelle régularité vois-tu dans le coefficient en haut à droite ?",
+  "cramer": "Calcule d'abord le déterminant du système, puis ceux obtenus en remplaçant une colonne par le second membre.",
+  "det-inverse": "Le produit d'une matrice et de son inverse est l'identité : que vaut le produit de leurs déterminants ?",
+  "det-multiple": "Multiplier une matrice 2 × 2 par un nombre multiplie chacune de ses deux lignes par ce nombre : le déterminant est multiplié par son carré.",
+  "equation-matricielle": "Isole la matrice inconnue en multipliant par l'inverse de A, du bon côté (l'ordre compte).",
+}, { seul: 15 });
+indicesForme("syslin", {
+  "cramer-x": "Calcule le déterminant du système, puis celui obtenu en remplaçant la colonne des x par le second membre.",
+  "determinant-Dx": "D_x : remplace la colonne des coefficients de x par les seconds membres, puis calcule le déterminant.",
+  "determinant-Dy": "D_y : remplace la colonne des coefficients de y par les seconds membres, puis calcule le déterminant.",
+  "det-systeme": "Le déterminant du système est celui de la matrice des coefficients de x et y.",
+  "parametre-m": "Pas de solution unique : le déterminant du système est nul ; écris-le en fonction de m.",
+  "cramer-y": "Calcule le déterminant du système, puis celui obtenu en remplaçant la colonne des y par le second membre.",
+  "det3": "Développe selon une ligne ou une colonne (choisis-en une avec des zéros), ou utilise la règle de Sarrus.",
+  "inverse": "Calcule l'inverse de la matrice 2 × 2 (déterminant d'abord), puis multiplie-le par la colonne des seconds membres.",
+  "probleme-fleurs": "Choisis deux inconnues (nombre de chaque sorte) : une équation pour le nombre total, une pour le prix total.",
+  "cramer3": "Calcule le déterminant du système 3 × 3, puis ceux obtenus en remplaçant une colonne par les seconds membres.",
+  "infinite": "Infinité de solutions : les deux équations sont proportionnelles, y compris les seconds membres.",
+  "probleme-billets": "Choisis deux inconnues (nombre de chaque sorte) : une équation pour le nombre total, une pour la recette.",
+  "probleme-plateaux": "Choisis deux inconnues (nombre de chaque sorte) : une équation pour le nombre total, une pour le prix total.",
+}, { seul: 15 });
+indicesForme("translin", {
+  "aire-image": "Une application linéaire multiplie les aires par la valeur absolue de son déterminant.",
+  "homothetie": "Une homothétie de centre O multiplie chaque coordonnée par le rapport.",
+  "image-point": "Multiplie la matrice par le vecteur des coordonnées du point.",
+  "rot-90": "Cherche l'image des deux vecteurs de base par cette rotation : ce sont les colonnes de la matrice.",
+  "rot90": "Cherche l'image des deux vecteurs de base par cette rotation : ce sont les colonnes de la matrice.",
+  "symdiag": "La symétrie d'axe y = x échange les deux vecteurs de base : que devient chaque point ?",
+  "antecedent": "Pose P = (x ; y) et écris l'égalité matrice × P = Q : un système de deux équations.",
+  "colonnes": "Les images des vecteurs de base sont les colonnes de la matrice ; puis multiplie par le point.",
+  "composition": "Appliquer f puis g, c'est multiplier par la matrice de g fois celle de f (dans cet ordre).",
+  "projection-droite": "Multiplie la matrice par le vecteur des coordonnées du point (sans oublier le facteur devant).",
+  "rotation-angle": "Matrice d'une rotation d'angle θ : cos θ et sin θ ; écris l'abscisse de l'image avec ces deux valeurs.",
+  "aire-composee": "Chaque transformation multiplie l'aire par la valeur absolue de son déterminant.",
+  "aire-parametre": "L'aire est multipliée par le déterminant : écris-le en fonction de k, puis résous.",
+}, { seul: 15 });

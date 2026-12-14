@@ -1,0 +1,74 @@
+# Indices de forme de 9e PRÊTS mais NON APPLIQUÉS (14.12, /contenu, synthèse b4) : la 9e dépasse déjà son plafond de premier
+# chargement (1134 > 1133 Ko gzip, sur c55ad1d). Format : notion|forme|indice. À placer en fin de src/riche_9.js (morceau 9s), { seul: 9 }. Pas encore passés au contrôle (tests/enonces.html, section indices).
+diagr|v27-moy-vélo|Additionne les cinq distances, puis partage le total entre les cinq jours.
+diagr|v27-moy-saut|Additionne les cinq sauts, puis partage le total entre les cinq essais.
+diagr|v27-moy-lecture|Additionne les cinq durées, puis partage le total entre les cinq soirs.
+diagr|moyenne|Additionne toutes les valeurs, puis divise par le nombre de valeurs.
+diagr|v27-moy-somme|La moyenne, c'est la somme partagée en parts égales : pour retrouver la somme, fais l'opération inverse.
+diagr|secteur-effectif|Le cercle entier (360°) représente tout l'effectif : quelle fraction du cercle occupe ce secteur ?
+diagr|barres|Lis d'abord sur l'axe vertical la hauteur de chaque barre utile ; vérifie la graduation.
+diagr|notes|Chaque note compte autant de fois qu'il y a d'élèves qui l'ont : commence par le nombre total d'élèves.
+diagr|moy-correction|Retrouve d'abord la somme des notes à partir de la moyenne ; une seule note change, de combien la somme change-t-elle ?
+diagr|moy-atteindre|Quel total faut-il avoir avec toutes les notes pour obtenir cette moyenne ? Compare avec le total déjà obtenu.
+diagr|moy-groupes|Les deux classes n'ont pas le même nombre d'élèves : calcule d'abord la somme des notes de chaque classe.
+prop|reco|Dans une situation de proportionnalité, si une grandeur double, l'autre double aussi, et 0 correspond à 0 : teste chaque situation.
+prop|pommes|Commence par le prix d'un kilo.
+prop|conso|Cherche par combien on multiplie la distance, et fais de même pour la consommation.
+prop|cahiers|Commence par le prix d'un cahier.
+prop|robinet|Ici on cherche une durée : combien de litres coulent en une minute ? Puis combien de minutes pour la quantité voulue ?
+prop|recette|Commence par la quantité pour une personne.
+prop|imprimante|Commence par le nombre de pages imprimées en une minute.
+prop|machine|Cherche par combien on multiplie la durée, et fais de même pour le nombre de pièces.
+prop|tissu|Commence par le prix d'un mètre.
+prop|prix-decimal|Commence par le prix d'un mètre (une division par un nombre décimal).
+prop|recette-max|Calcule pour combien de personnes suffit la farine, puis les œufs : c'est l'ingrédient qui manque le premier qui décide.
+prop|autonomie|Combien de fois la consommation pour 100 km tient-elle dans le réservoir ?
+solides|patron-cube-lequel|Plie chaque assemblage en pensée : deux carrés ne doivent pas venir se poser au même endroit.
+solides|cube-fil|Compte d'abord les arêtes d'un cube : 4 en haut, 4 en bas, 4 verticales.
+solides|patron-prisme|Le développement contient les deux bases et une face latérale par côté de la base.
+solides|prisme-aretes|Un prisme a deux bases et une face latérale par côté de la base.
+solides|prisme-inverse|Retrouve d'abord le nombre de côtés de la base : chaque côté donne 3 arêtes, 2 sommets et 1 face latérale.
+solides|fil-pave|Un pavé a 12 arêtes : 4 de chacune des trois longueurs.
+solides|patron-oppose|Les faces qui touchent cette face par un côté ne peuvent pas lui être opposées : élimine-les.
+solides|prisme-aretes2|Compte les arêtes des deux bases, puis les arêtes latérales (une par sommet de la base).
+solides|patron-pave-faces|Un pavé a ses faces deux à deux identiques : repère les paires de dimensions.
+solides|fil-reste|Calcule la longueur de toutes les arêtes du cube dans la même unité que le fil.
+solides|prisme-total|Chaque côté de la base donne 1 face latérale, 2 sommets et 3 arêtes ; n'oublie pas les deux bases.
+solides|prisme-sommets|Sans les deux bases, il reste les faces latérales : leur nombre est celui des côtés de la base.
+solides|patron-oppose-plier|Les faces qui touchent cette face par un côté ne peuvent pas lui être opposées : élimine-les.
+solides|patron-cube-combien|Teste chaque assemblage séparément, en le pliant en pensée : deux carrés ne doivent pas se superposer.
+change|chf-eur|Le taux donne ce qu'on obtient pour un franc : pour plusieurs francs, multiplie.
+change|taux-inverse-simple|Un euro coûte le nombre de francs indiqué : combien de fois ce prix tient-il dans la somme en francs ?
+change|compare-simple|Convertis le prix en euros en francs, puis compare les deux prix dans la même monnaie.
+change|repas|Le taux donne le prix en francs d'un euro : pour plusieurs euros, multiplie.
+change|taux-1|Le taux donne le prix en francs d'un euro : pour plusieurs euros, multiplie.
+change|hotel|Calcule le prix des nuits en France en euros, convertis-le en francs, puis compare.
+change|billet|Un euro coûte le nombre de francs indiqué : pour passer des francs aux euros, fais l'opération inverse de la multiplication.
+change|tu-as|Un euro coûte le nombre de francs indiqué : combien de fois ce prix tient-il dans ta somme ?
+change|taux-2|Un euro coûte le nombre de francs indiqué : combien de fois ce prix tient-il dans la somme en francs ?
+change|taux-cherche|Enlève d'abord les frais : seul ce qui reste a servi à acheter les euros.
+change|commission|Calcule d'abord le prix des euros en francs, puis ajoute les frais.
+change|baskets|Convertis le prix en ligne en francs, puis compare les deux prix.
+change|jeu|Convertis le prix français en francs, puis compare les deux prix.
+change|retour|Calcule d'abord combien d'euros on obtient au départ, puis combien il en reste après les dépenses.
+angtype|med-milieu|La médiatrice coupe le segment en son milieu : les deux moitiés ont la même longueur.
+angtype|med-distance|Tout point de la médiatrice d'un segment est à la même distance des deux extrémités.
+angtype|plat|Un angle plat mesure 180° : que reste-t-il pour l'autre angle ?
+angtype|aigus|Un angle aigu mesure strictement moins de 90° : examine chaque mesure.
+angtype|droit|Un angle droit mesure 90° : que reste-t-il pour l'autre angle ?
+angtype|nature|Compare la mesure à 90°, 180° et 360°.
+angtype|pizza|Les parts égales font ensemble le tour complet.
+angtype|med-propriete|Rappelle-toi la propriété de la droite citée : à quoi ses points sont-ils à égale distance ?
+angtype|mediatrice-perimetre|M est sur la médiatrice : il est à la même distance de A et de B ; trouve d'abord le côté qui manque.
+angtype|bissectrice|La bissectrice partage l'angle en deux angles égaux.
+angtype|bissectrice-inverse|La bissectrice partage l'angle en deux angles égaux : l'angle de départ en contient deux.
+angtype|droits-plats|Un angle droit mesure exactement 90°, un angle plat exactement 180° : compte ceux qui ont l'une de ces mesures.
+angtype|med-definition|La médiatrice d'un segment est définie par deux conditions : sa direction par rapport au segment et le point par lequel elle passe.
+angtype|tour-3|Les trois angles font ensemble le tour complet.
+angtype|obtus|Un angle obtus mesure strictement plus de 90° et moins de 180° : examine chaque mesure.
+angtype|tour-4|Les quatre angles font ensemble le tour complet.
+angtype|med-equidistant|Un point de la médiatrice de [AB] est à la même distance de A et de B : il faut cette propriété pour les trois paires de villages.
+angtype|rentrant|Exprime le tour complet en « angles saillants » : combien de parts en tout ?
+angtype|tour-parts|Enlève d'abord l'angle droit du tour complet ; le reste se partage en parts proportionnelles.
+angtype|bis-triangle|Calcule d'abord le troisième angle du triangle, puis sa moitié ; regarde ensuite le triangle qui contient l'angle cherché.
+angtype|horloge|Où est la grande aiguille ? La petite avance aussi : de combien de degrés par minute ?
