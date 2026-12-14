@@ -614,3 +614,10 @@ Suite complète du 14.12 sur agent/contenu (erreurs mathématiques des lecteurs 
 + fusion robot / « : ») : premier chargement 9e 1'134 Ko gzip > plafond 1'133 Ko (mesure 06.12 1'118 + marge 15), seul échec
 des 129 pages. Choix de l'enseignant : plafond 9e = 1'118 + 15 + 5 Ko (tests/poids.html, PLAFOND_KO[9]) ; l'allègement du
 premier chargement de la 9e est à confier à /entretien après l'ouverture. Les autres classes gardent leur marge commune.
+
+## Marge 1re Collège « tous chapitres vus » + 5 Ko (14.12 soir, décision de l'enseignant)
+
+Les 233 indices de forme de 1re Collège restés en attente (tools/archive/indices_1re_en_attente_14-12.txt : factor2, ineq2,
+polyop, optim, morceaux, sysgraph, sysineq, implication, contrex, tradalg, ensembles, modaff, transf) coûtent ≈ 5 Ko gzip ;
+le profil « 12, tous chapitres vus » n'avait plus que 1 Ko de marge. Plafond PLAFOND_TV_KO[12] relevé de 5 Ko (tests/poids.html),
+plutôt qu'un chargement des indices à la demande (reporté après l'ouverture). Classe du MUST.
