@@ -627,10 +627,22 @@ const N1_VERS_N2 = {
   /* 3e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
   FR9: { affine: ["pente", "taxi", "velo"], agrand: ["aire-racine"], cos4e: ["rampe", "tapis", "toboggan"], distrib: ["coef-double-distrib", "double1", "erreur"], divcrit: ["conjonction", "engrenage"], echelle: ["erreur"], eq1: ["decimaux", "erreur", "parentheses", "pense-nombre"], eq2fact: ["direct-plus"], factor: ["erreur-mise", "maximal1", "parenthese"], fimg: ["image-poly"], fracops: ["div-entier", "parenthese", "pb-frac4", "priorite", "rebond", "somme-rel4"], litelab: ["age", "aire-restante", "magie", "phrase3", "taxi"], parenth: ["erreur"], pctvar: ["avant-hausse"], pow9: ["erreur"], premiers: ["conjonction", "pb-rectangle", "pb-sachets"], proba: ["cible", "erreur", "freq-estimer", "remise"], proba2: ["deux-chemins"], puiss: ["erreur"], pyth: ["cath-arrondi", "erreur", "hyp-arrondi", "terrain"], quartiles: ["med-moy", "mediane-trajet"], rac: ["arrondi-mm", "erreur"], reduire: ["red-valeur"], repere: ["aire-lue", "sym-centre"], sci: ["dist-km", "mg", "um"], thales4e: ["charpente"], thalesrec: ["compter", "etagere"], ucomp: ["alu", "coccinelle", "erreur", "fourmi", "paresseux", "tortue"], valnum: ["deux"], volcone: ["erreur", "generatrice"] },
   /* CH11 : N1 déclarés dont la règle exécutable (tools/diff_attr.py) donne N2 (deux étapes ou piège), là où il reste ≥ 3 formes au N1 */
-  CH11: { eq2disc: ["ramener1"] },
+  CH11: { eq2disc: ["ramener1"], /* 14.12 (solutions non entières : N1 entiers en 11e) : formes à solution fractionnaire servies au N2 */ eq1: ["fraction"], eqfrac: ["coefficient", "moins1" /* 3 étapes : pas un automatisme (tests/difficulte.html) */], eq2: ["facteur-frac"], eq2fact: ["direct-frac"] },
   /* CH12 : N1 déclarés dont la règle exécutable (tools/diff_attr.py) donne N2 (deux étapes ou piège), là où il reste ≥ 3 formes au N1 (les 51 autres du 13.12 attendent de nouveaux automatismes : rapport) */
   CH12: { bicarre: ["un-x-negatif"], f2formes: ["lire-k"], ineqfrac: ["carre-num", "comparer-1"], sysgraph: ["egaliser"], transf: ["point"], trigrel: ["cos-vers-sin"] },
 };
+/* 14.12 (/contenu, décision de l'enseignant du 13.12, mémoire « solutions non entières ») : part visée de solutions NON ENTIÈRES des
+   équations et systèmes NUS (énoncé « Résous … », réponse numérique), par niveau [N1, N2, N3]. Secondaire I (11e CO) : N1 entiers,
+   N2 ≈ 1/4, N3 ≈ 1/3 (plafond de la 11e) ; secondaire II (1re Collège) : N1 ≈ 1/4, N2 ≈ 1/3, N3 ≈ 1/2. Problèmes en contexte : non
+   concernés (solutions entières permises). Contrôle : tests/saisie.html (part par notion × niveau, ± 10 points). */
+const QUOTA_NE = {
+  CH11: { eq1: [0, 0.25, 0.33], eqfrac: [0, 0.25, 0.33], eq2: [0, 0.25, 0.33], eq2fact: [0, 0.25, 0.33], sys2: [0, 0.25, 0.33] },
+  CH12: { eq1: [0.25, 0.33, -0.5], eqfrac: [0.25, 0.33, -0.5], eq2: [0.25, 0.33, -0.5], eq2fact: [0.25, 0.33, -0.5], sys2: [0.25, 0.33, -0.5], sys3: [0.25, 0.33, -0.5] }, /* −0,5 : AU MOINS 1/2 (« N3 ≥ 1/2 » : on ne retire jamais une fraction) */
+};
+function quotaNE(id, lv, p) { if (!p || p.system !== "CH" || p.track === "mp" || lv < 1 || lv > 3) return null; const t = (QUOTA_NE["CH" + p.grade] || {})[id]; return t ? t[lv - 1] : null; }
+const solVals = (q) => { const sp = q && q.spec; const v = !sp ? null : sp.kind === "value" ? [sp.value] : sp.kind === "set" || sp.kind === "pair" ? sp.values : null; return v && v.length && v.every((x) => typeof x === "number" && isFinite(x)) ? v : null; };
+function solNue(q) { return !!q && !q.choix && /^\s*Résous/.test(String(q.q || "").replace(/<[^>]*>/g, "")) && !!solVals(q); }
+function nonEntier(q) { const v = solVals(q); return !!v && v.some((x) => Math.abs(x - Math.round(x)) > 1e-9); }
 function n1VersN2(id, p) {
   if (!p || p.track === "mp") return null; const a = (N1_VERS_N2[p.system] || {})[id] || [], b = (N1_VERS_N2[p.system + p.grade] || {})[id] || [];
   return a.length || b.length ? a.concat(b) : null;
@@ -1710,14 +1722,24 @@ const Engine = {
         return vk ? vs[vk - 1]() : GEN[id](Lv);
     };
     const mv = n1VersN2(id, prof || (typeof state !== "undefined" && state && state.profile) || null);
-    let q, keep = null;
+    let q, keep = null, wantNE = null, nuNE = null;
     for (let k = 0; k < 6; k++) {
       if (k) R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0) + k * 15485863);
       // Variantes (variantes.js) : la forme d'origine ou une forme ajoutée, au hasard.
       /* 25.11 : VARX (variantes.js, audit 9e–10e) = formes ajoutées qui survivent aux modules de chapitre (ils vident VAR[id]). */
       let q0 = null;
-      if (mv && level === 2 && R.rand() < Math.min(0.3, 0.1 * mv.length) /* 13.12 soir : part proportionnelle (une forme déplacée = 10 %, 30 % au plus) ; 30 % fixes écrasaient les autres techniques (disque 5e) */) for (let j = 0; j < 40 && !q0; j++) { const c = tire(1); if (c && mv.includes(c.ctx)) q0 = c; }
-      if (!q0) { q0 = tire(level); if (mv && level === 1) for (let j = 0; j < 40 && q0 && mv.includes(q0.ctx); j++) q0 = tire(1); }
+      /* 13.12 soir : formes N1 déplacées au N2 (N1_VERS_N2) : part proportionnelle (une forme = 10 %, 30 % au plus), voir tire0 */
+      const tire0 = () => { let c = null; if (mv && level === 2 && R.rand() < Math.min(0.3, 0.1 * mv.length)) for (let j = 0; j < 40 && !c; j++) { const d = tire(1); if (d && mv.includes(d.ctx)) c = d; }
+        if (!c) { c = tire(level); if (mv && level === 1) for (let j = 0; j < 40 && c && mv.includes(c.ctx); j++) c = tire(1); } return c; };
+      if (!q0) q0 = tire0();
+      /* 14.12 (/contenu, décision de l'enseignant du 13.12 : solutions non entières) : équation ou système NU (« Résous … », solution
+         numérique) : part visée de solutions non entières par classe × notion × niveau (QUOTA_NE) ; tirage refait jusqu'à obtenir le
+         statut voulu, avec les formes fractionnaires FRAC_NE (src/ch1c_sys.js, paquet 11s) quand la notion n'en a pas assez. */
+      const pfNE = prof || (typeof state !== "undefined" && state && state.profile) || null, pNE = quotaNE(id, level, pfNE);
+      if (pNE != null && wantNE === null) wantNE = ((((+seed || 0) * 0.6180339887498949 + level * 0.137) % 1) + 1) % 1 < Math.abs(pNE); /* décidé une fois (suite de Weyl sur la graine : part exacte même sur peu de tirages) ; les reprises (trivialité, réponse visible) gardent le statut */
+      if (pNE != null && nuNE === null) nuNE = !!(q0 && solNue(q0)); /* reprises : une question NUE reste NUE */
+      if (pNE != null && nuNE && (wantNE || pNE > 0)) { const want = wantNE, pool = typeof FRAC_NE !== "undefined" && FRAC_NE[id];
+        for (let j = 0; j < 16 && q0 && !(solNue(q0) && nonEntier(q0) === want); j++) { let c = null; if (want && pool && !(j % 2)) { try { c = pool(level); if (c) c.co = [pfNE.grade]; /* forme de la classe servie (jamais « forme de 11e » en 1re) */ } catch (e) { c = null; } } q0 = c || tire0(); } }
       q = q0;
       q.q = tidy(q.q); q.sol = tidy(q.sol);
       if (trivialQ(q, k)) continue;
