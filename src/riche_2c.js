@@ -851,7 +851,7 @@
       { ctx: "div-x2", guide: [GX("Quotient " + M("Q(x)") + " ?", pS(Q), M(pT(Q)) + "."), GX("Reste ?", pS(Rr), M(pT(Rr)) + ".")], traps: [TX(pS(Q), "C'est le quotient ; le reste est ce qui reste après la soustraction.")] }); };
   const quotReste = () => { const a = pk(DIVS), Q = [nz(-3, 3), ri(-4, 4), ri(-5, 5), nz(-6, 6)], Rv = nz(-9, 9), A = padd(pmul([1, -a], Q), [Rv]);
     return QX("Divise " + M("A(x) = " + pT(A)) + " par " + M(xm(a)) + " (schéma de Horner). Donne le quotient " + M("Q(x)") + " (le reste n'est pas nul).", pS(Q),
-      "Horner avec " + M(a) + " sur " + M(A.join(" \;|\; ")) + " : " + M(Q.concat([Rv]).join(" \;|\; ")) + ". Quotient " + M("Q(x) = " + pT(Q)) + ", reste " + M(Rv) + " (" + M("= A(" + a + ")") + ").",
+      "Horner avec " + M(a) + " sur " + M(A.join(" \\;|\\; ")) + " : " + M(Q.concat([Rv]).join(" \\;|\\; ")) + ". Quotient " + M("Q(x) = " + pT(Q)) + ", reste " + M(Rv) + " (" + M("= A(" + a + ")") + ").",
       { ctx: "quotient-reste", guide: [GR("Reste (dernier nombre du schéma, " + M("= A(" + a + ")") + ") ?", Rv, M(Rv) + "."), GX("Quotient ?", pS(Q), M(pT(Q)) + ".")], traps: [TX(pS(pdiv(A, [1, a])[0]), "Diviser par " + M(xm(a)) + " : Horner avec " + M(a) + ", pas " + M(-a) + ".")] }); };
   const divDeg2Reste = () => { for (let t = 0; t < 30; t++) { const B = [1, nz(-3, 3), nz(-4, 4)], Q = [nz(-3, 3), ri(-4, 4)], Rr = [nz(-6, 6), ri(-8, 8)], A = padd(pmul(B, Q), Rr); if (A.some((c) => Math.abs(c) > 30)) continue;
       return QX("Effectue la division euclidienne de " + M("A(x) = " + pT(A)) + " par " + M("B(x) = " + pT(B)) + ". Donne le reste " + M("R(x)") + ".", pS(Rr),

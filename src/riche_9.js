@@ -66,7 +66,7 @@ const RICHU = (() => {
   function bars(labels, values, ylab) {
     const max = Math.max(...values), n = values.length, w = 280 / n, top = Math.ceil(max / 5) * 5, H = 130;
     let g = ln(30, 150, 315, 150) + ln(30, 150, 30, 12);
-    for (let v = 0; v <= top; v += top > 20 ? 5 : 2) { const y = 150 - (v / top) * H; g += ln(26, y, 315, y, "", "stroke=\"var(--line)\" stroke-width=\"0.6\"") + tx(23, y + 4, v, "f-txt", "end", 10); }
+    for (let v = 0; v <= top; v += top > 20 ? 5 : 2) { const y = 150 - (v / top) * H; g += (v ? ln(26, y, 315, y, "", "stroke=\"var(--line)\" stroke-width=\"0.6\"") : "") /* 14.12 (robot, trait masqué) : pas de grille sur l'axe */ + tx(23, y + 4, v, "f-txt", "end", 10); }
     values.forEach((v, i) => { const hh = (v / top) * H; g += "<rect x=\"" + r6(34 + i * w + 4) + "\" y=\"" + r6(150 - hh) + "\" width=\"" + r6(w - 10) + "\" height=\"" + r6(hh) + "\" class=\"f-fill2\"/>" + tx(34 + i * w + w / 2 - 1, 166, labels[i], "f-txt", "middle", 11); });
     return svg(320, 176, g + (ylab ? tx(34, 10, ylab, "f-txt", "start", 10) : ""), "diagramme en bâtons");
   }
@@ -2843,10 +2843,10 @@ const RICHU = (() => {
     /* 01.12 soir (enseignant : « magasins » écarté de la 9e, pourcentages successifs) : 3e contexte de 9e, trajets d'une classe */
     if (R.rand() < 0.5) { let f, dv, Nn; do { f = pk([[3, 8], [2, 5], [3, 10], [1, 4]]); dv = pk([0.2, 0.25, 0.3, 0.35]); Nn = pk([20, 24, 40, 60, 80]); } while (f[0] / f[1] + dv > 0.85 || (Nn * f[0]) % f[1] || !Number.isInteger(r6(Nn * dv)));
       const pa = r6((100 * f[0]) / f[1]), pv = r6(100 - pa - 100 * dv);
-      return CX("trajets", PB("Dans une école de " + M(N(Nn * 10)) + " élèves, " + M("\frac{" + f[0] + "}{" + f[1] + "}") + " des élèves viennent à pied, " + M(N(dv)) + " des élèves viennent en bus et les autres à vélo.",
+      return CX("trajets", PB("Dans une école de " + M(N(Nn * 10)) + " élèves, " + M("\\frac{" + f[0] + "}{" + f[1] + "}") + " des élèves viennent à pied, " + M(N(dv)) + " des élèves viennent en bus et les autres à vélo.",
         [["a) Pourcentage des élèves qui viennent à pied (%)", pa], ["b) Nombre d'élèves qui viennent en bus", r6(Nn * 10 * dv)], ["c) Pourcentage des élèves qui viennent à vélo (%)", pv]],
         ["Une fraction en % : divise le numérateur par le dénominateur, puis multiplie par 100.", "c) Le total fait 100 % : enlève les deux autres pourcentages."],
-        "a) " + M("\frac{" + f[0] + "}{" + f[1] + "} = " + N(f[0] / f[1]) + " = " + N(pa) + "\,\%") + ". b) " + M(N(dv) + " \cdot " + N(Nn * 10) + " = " + N(r6(Nn * 10 * dv))) + " élèves. c) " + M("100 - " + N(pa) + " - " + N(r6(100 * dv)) + " = " + N(pv)) + " %.")); }
+        "a) " + M("\\frac{" + f[0] + "}{" + f[1] + "} = " + N(f[0] / f[1]) + " = " + N(pa) + "\\,\\%") + ". b) " + M(N(dv) + " \\cdot " + N(Nn * 10) + " = " + N(r6(Nn * 10 * dv))) + " élèves. c) " + M("100 - " + N(pa) + " - " + N(r6(100 * dv)) + " = " + N(pv)) + " %.")); }
     const [n1, d1] = pk([[18, 24], [21, 28], [27, 36], [14, 20], [33, 44]]), dv = pk([0.7, 0.65, 0.8, 0.85]), p = pk([65, 72, 85, 90]), T = pk([40, 50, 60]);
     const pct = r6((100 * n1) / d1);
     return CX("test-trois", PB("Trois élèves comparent leurs résultats à un test : la première a réussi " + M("\\frac{" + n1 + "}{" + d1 + "}") + " du test, le deuxième " + M(N(dv)) + " du test et la troisième " + M(p + "\\,\\%") + ".",

@@ -88,6 +88,8 @@ for f in $(echo "$R" | grep "ÉCHEC" | cut -d: -f1 | grep "^tests/"); do
 done
 # 26.11 : nom de l'app centralisé (constantes APP_* de src/curriculum.js), contrôle sur les sources.
 R=$(printf '%s\ntools/test_nom.py: %s' "$R" "$(python3 tools/test_nom.py)")
+# 14.12 : barres obliques perdues dans les chaînes JS (« \\frac » → saut de page, « \; » → « ; »), contrôle sur les sources.
+R=$(printf '%s\ntools/test_echap.py: %s' "$R" "$(python3 tools/test_echap.py)")
 # 12.12 (/contenu, attributs 11e) : attributs de difficulté des formes de 11e (tools/diff_attr.py) ; suite complète seulement.
 # Bloquant uniquement pour une forme de 11e sans attributs ou nouvellement divergente de la règle (hors
 # tools/diff_attr_connues.txt) ; les autres classes ne sont pas contrôlées (attributs encore pré-remplis ; CH12 ajouté le 13.12).

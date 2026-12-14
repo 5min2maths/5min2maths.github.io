@@ -2227,7 +2227,7 @@ const DEFX = (() => {
       return CXP("fleche", P("Une flèche tirée à l'arc suit une trajectoire parabolique " + M("y = ax^2 + bx + c") + " (" + M("x") + " : distance horizontale, " + M("y") + " : hauteur, en m). On mesure sa hauteur : " + xs.map(([x, y]) => M(D(y) + " \\text{ m}") + " à " + x + " m").join(", ") + ".",
         [["a) Coefficient " + M("a"), a], ["b) Hauteur de départ de la flèche (m)", c], ["c) Hauteur maximale (m)", k]],
         ["Trois points donnent un système de trois équations en a, b et c. Soustrais les équations deux à deux pour éliminer c.", "b) La hauteur de départ est y(0) = c. c) Sommet en x = −b ÷ (2a)."],
-        M("a = " + D(a) + ", \; b = " + D(r6(-2 * a * h)) + ", \; c = " + D(c)) + ". a) " + M(D(a)) + ". b) " + M(D(c)) + " m. c) Sommet en " + M("x = " + h) + " : " + M(k) + " m."));
+        M("a = " + D(a) + ", \\; b = " + D(r6(-2 * a * h)) + ", \\; c = " + D(c)) + ". a) " + M(D(a)) + ". b) " + M(D(c)) + " m. c) Sommet en " + M("x = " + h) + " : " + M(k) + " m."));
     });
   /* ---------- MP 2e (et France 2nde–Tle) : statistiques ---------- */
   ADD("stats", "notes6",
@@ -2804,7 +2804,7 @@ const DEFX = (() => {
         return Object.assign(P("Avec " + M(L) + " m de clôture, on délimite " + obj + " rectangulaire le long d'un mur : la clôture ne fait que trois côtés. On note " + M("x") + " la largeur (les deux côtés perpendiculaires au mur, en m).",
           [["a) Valeur de " + M("x") + " qui rend l'aire maximale (m)", x], ["b) Longueur du côté parallèle au mur (m)", L - 2 * x], ["c) Aire maximale (m²)", A]],
           ["A(x) = x(" + L + " − 2x) pour 0 < x < " + L / 2 + ".", "A'(x) = " + L + " − 4x : il s'annule en x = " + T(x) + " (+ puis −)."],
-          M("A(x) = " + L + "x - 2x^2, \; A'(x) = " + L + " - 4x = 0 \\iff x = " + D(x)) + ". a) " + M(D(x)) + " m. b) " + M(L + " - 2 \\cdot " + D(x) + " = " + D(L - 2 * x)) + " m. c) " + M(D(x) + " \\cdot " + D(L - 2 * x) + " = " + D(A)) + " m²."), { ctx: "potager" });
+          M("A(x) = " + L + "x - 2x^2, \\; A'(x) = " + L + " - 4x = 0 \\iff x = " + D(x)) + ". a) " + M(D(x)) + " m. b) " + M(L + " - 2 \\cdot " + D(x) + " = " + D(L - 2 * x)) + " m. c) " + M(D(x) + " \\cdot " + D(L - 2 * x) + " = " + D(A)) + " m²."), { ctx: "potager" });
       },
     ]
   });
