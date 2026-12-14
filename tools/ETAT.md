@@ -183,6 +183,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **14.12 soir (/entretien, indicateurs de robustesse, agent/robustesse, non fusionnée)** : `tools/robustesse.py` (+ sonde
+  tests/robustesse_sonde.js) : (1) défauts pondérés / 1'000 questions (robot + sonde + lectures graves ; « dont auto » = robot + sonde),
+  (2) règles de niveau (% conforme, 7 composantes, non entières « non mesuré » en attendant agent/niveaux). Réf. 14.12 : pondéré 64–106
+  (auto 1–20), réponses fausses 0, règles 79–85 % ; LIMITE : ne voit que ce que les contrôles détectent (trous : suivi/robustesse/trous.md).
+  Branché : must.md § 4, point (stats_5min2maths.py), fin de tests_nuit.sh. À décider : chiffre principal (total ou auto). Rapport archive/entretien_robustesse_14-12.md.
 - **14.12 (/contenu, un indice par forme, synthèse b4, branche agent/indices, non fusionnée)** : indicesForme (generators.js), indices
   dans les fichiers des générateurs. 11e CO : indices génériques 843/1196 → 0 ; 1re Collège 1028/1205 → 250 ; + 10e, 2e–4e Collège,
   France 6e–5e ; indices faux corrigés (valeurs, lettres, contextes d'un autre tirage). Contrôle : tests/enonces.html#section=indices.

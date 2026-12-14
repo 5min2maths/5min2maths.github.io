@@ -12,7 +12,9 @@ en indication (« au mieux »).
                                      rapport a plus de 20 h) ; conforme = niveaux qui montent ET majorité des tirages dans la bonne
                                      bande ET pas d'inversion grossière (détail et étalonnage dans l'en-tête de tools/difficulte.py) ;
                                      « montent » donné à part : c'est le signal le plus sûr de la sonde
-  4. Aucune erreur de réponse      : robot de la nuit (suivi/robot/resume.txt), tests de la nuit, recalcul indépendant (à la main)
+  4. Aucune erreur de réponse      : robot de la nuit (suivi/robot/resume.txt), tests de la nuit, recalcul indépendant (à la main) ;
+                                     14.12 : ligne « Robustesse » (tools/robustesse.py --point : défauts pondérés / 1'000 questions,
+                                     règles de niveau ; dernière mesure, rien n'est relancé)
   5. Aucune progression perdue     : chantier iPhone (à la main)
   6. Messages d'erreur justes      : lectures critiques faites / chapitres, remarques graves de la dernière lecture
   7. Infomaniak                    : adresse définitive avant l'ouverture (à la main)
@@ -95,6 +97,10 @@ def main():
         m = re.search(r"dont (\d+) grave", lec[-1].read_text(encoding="utf-8"))
         graves = int(m.group(1)) if m else 0
     pc = lambda a, b: f"{100 * a // max(b, 1)} %"
+    try:  # 14.12 : indicateurs de robustesse (dernière mesure de tools/robustesse.py, rien n'est relancé)
+        robu = subprocess.run([sys.executable, str(R / "tools" / "robustesse.py"), "--point"], capture_output=True, text=True, timeout=30).stdout.strip().splitlines()
+    except Exception:
+        robu = []
     out += ["| classe | 1. référentiel (lignes sans question · validé) | 2. lignes ≥ 9 formes | 3. difficulté : classement conforme (attributs relus · exceptions écrites) · notions avec ≥ 3 vrais N3 · planche validée (sonde = alerte ; calibrage en janvier) |",
             "|---|---|---|---|"]
     for r in res:
@@ -105,6 +111,7 @@ def main():
         out.append(f"| {'**' + r['nom'] + '**' if r['must'] else r['nom'] + ' (au mieux)'} | {r['b']} bientôt, {r['c']} en classe · {'oui' if r['ref'] else 'non' if r['ref'] is False else '–'} | "
                    f"{r['f9']}/{r['n']} ({pc(r['f9'], r['n'])}) | {d} · {'oui' if r['pl'] else 'non' if r['pl'] is False else '–'} |")
     out += ["", f"4. Réponses : {rob} ; tests de la nuit : {tn} ; recalcul indépendant : {E['recalcul_reponses']}",
+            *(["   " + l.strip() for l in robu] or ["   Robustesse : pas de mesure (python3 tools/robustesse.py)"]),
             f"5. Progression : {E['progression_iphone']}",
             f"6. Messages : {len(lec)} lectures critiques (dernière : {lec[-1].stem if lec else '–'}, {graves} remarque(s) grave(s))",
             f"7. Infomaniak (adresse définitive avant l'ouverture) : {E.get('infomaniak', '?')}",
@@ -133,6 +140,7 @@ def main():
         print(f"    France (au mieux), difficulté conforme : {fr}")
         print(f"    Réponses : robot {rob.split(':', 1)[-1].strip()[:90]} · Progression iPhone : {E['progression_iphone'][:10]} · "
               f"Messages : dernière lecture {graves} grave(s)")
+        # robustesse : PAS ici en --court (déjà dans la section 5min2maths du point, Calendrier/stats_5min2maths.py) ; dans suivi/must.md, section 4
         print(f"    Infomaniak : {E.get('infomaniak', '?')[:60]} · détail suivi/must.md")
         A = {k: v for k, v in E.get("autres", {}).items() if k != "_"}
         print(f"    9–23 : {sum(1 for v in A.values() if v.startswith(('à faire', 'à vérifier')))} à faire, {sum(1 for v in A.values() if not v.startswith(('à faire', 'à vérifier')))} en partie (11C05 d'abord)")

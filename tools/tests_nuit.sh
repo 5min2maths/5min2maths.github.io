@@ -46,6 +46,10 @@ else
 fi
 echo "$L" > "$O/dernier.txt"
 echo "$L" >> "$LOG"
+# 14.12 : indicateurs de robustesse (tools/robustesse.py, sonde ≈ 1 min + sources existantes : robot de 3 h 30, lectures,
+# tests ci-dessus) → suivi/robustesse/derniere.json et historique.tsv ; lu par le point (--point). Jamais bloquant.
+mkdir -p "$R/suivi/robustesse"
+( cd "$W" && nice -n 15 timeout 900 python3 tools/robustesse.py --nuit >> "$R/suivi/robustesse/nuit.log" 2>&1 ) || true
 # Copie immédiate dans Dropbox (la synchronisation complète n'a lieu qu'à 6 h 10).
 mkdir -p /home/jj/Dropbox/Projets/5min2maths/suivi/tests_nuit && cp "$O/dernier.txt" "$LOG" /home/jj/Dropbox/Projets/5min2maths/suivi/tests_nuit/ 2>/dev/null
 exit 0
