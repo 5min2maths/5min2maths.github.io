@@ -81,7 +81,7 @@
   ];
   const TV = {
     1: [
-      () => { const a = pk([1, -1, 2, -2, 3]), b = nz(-5, 5), c = R.int(-6, 6), x1 = R.int(-3, 2), x2 = x1 + R.int(2, 4), cs = [a, b, c], y1 = pv(cs, x1), y2 = pv(cs, x2), t = (y2 - y1) / (x2 - x1);
+      () => { const a = pk([1, -1, 2, -2, 3]), b = nz(-5, 5), c = R.int(-6, 6), x1 = R.int(-3, 2), x2 = x1 + R.int(2, 4), cs = [a, b, c], y1 = pv(cs, x1), y2 = pv(cs, x2), t = (y2 - y1) / (x2 - x1); if (Math.abs(t) <= 1) return null; /* 14.12 (robot) : taux 0 ou ±1 trivial */
         return QN("Calcule le taux de variation moyen de " + ftex(cs) + " entre " + M(x1) + " et " + M(x2) + ".", t, M("\\frac{f(" + x2 + ") - f(" + x1 + ")}{" + x2 + " - " + par(x1) + "} = \\frac{" + y2 + " - " + par(y1) + "}{" + (x2 - x1) + "} = " + fT(t)) + ".",
           { ctx: "polynome", guide: [GS("Calcule " + M("f(" + x1 + ")") + ".", y1, M("f(" + x1 + ") = " + y1) + "."), GS("Calcule " + M("f(" + x2 + ")") + ".", y2, M("f(" + x2 + ") = " + y2) + "."), GS("Taux : variation de " + M("f") + " divisée par variation de " + M("x") + ". Résultat ?", t, M("\\frac{" + (y2 - y1) + "}{" + (x2 - x1) + "} = " + fT(t)) + ".")],
             traps: [TR(y2 - y1, "Il faut encore diviser par l'écart des abscisses."), TR(y2 === y1 ? NaN : (x2 - x1) / (y2 - y1), "C'est l'inverse : variation de f divisée par variation de x."), TR(-t, "Attention à l'ordre : f(x₂) − f(x₁) avec x₂ − x₁, dans le même ordre.")] }); },
@@ -1255,7 +1255,7 @@
           "À gauche : " + M("(x^2)' = 2x") + ", pente " + M(2 * a) + " ; à droite : pente " + M(m) + ". Les deux pentes diffèrent : " + M("f") + " n'est pas dérivable en " + M(a) + " (point anguleux).",
           { ctx: "demi-tangentes", guide: [G("Pente " + (left ? "de " + M("x^2" + (b ? sg(b) : "")) + " en " + M(a) : "de la droite " + M("y = " + P2([m, cc]))) + " ?", v, M(v) + ".")],
             traps: [TR(left ? m : 2 * a, "C'est l'autre côté."), TR(left ? a * a + b : ya, "C'est la valeur f(" + T(a) + ") ; on demande une pente."), TR(left ? a : cc, left ? "La dérivée de x² est 2x." : "La pente est le coefficient de x.")] }); },
-      () => { const a = ri(-4, 2), b = a + pk([2, 4, 6, 3, 5]), p = -(a + b), q = nz(-8, 8), c = (a + b) / 2;
+      () => { const a = ri(-4, 2), b = a + pk([2, 4, 6, 3, 5]), p = -(a + b), q = nz(-8, 8), c = (a + b) / 2; if (c === 0 || c === 1) return null; /* 14.12 (robot, derivth-1-kmn : c = 1) */
         return QN("Soit " + M("f(x) = x^2" + (p ? (p < 0 ? " - " + (p === -1 ? "" : fT(-p)) : " + " + (p === 1 ? "" : fT(p))) + "x" : "") + sg(q)) + " sur " + M("[" + a + " \\,;\\, " + b + "]") + ". On a " + M("f(" + a + ") = f(" + b + ")") + ". Selon le théorème de Rolle, il existe " + M("c") + " dans " + M("]" + a + " \\,;\\, " + b + "[") + " avec " + M("f'(c) = 0") + ". Donne " + M("c") + " (fraction acceptée).", c,
           M("f(" + a + ") = f(" + b + ") = " + pv([1, p, q], a)) + " ; " + M("f'(x) = 2x" + sg(p)) + " s'annule en " + M("c = " + fT(c)) + ", qui est bien entre " + M(a) + " et " + M(b) + " (le sommet de la parabole).",
           { ctx: "rolle", guide: [G(M("f(" + a + ")") + " ?", pv([1, p, q], a), M(pv([1, p, q], a)) + " (et de même " + M("f(" + b + ")") + ")."), G("Zéro de " + M("f'(x) = 2x" + sg(p)) + " ?", c, M(fT(c)) + ".")],

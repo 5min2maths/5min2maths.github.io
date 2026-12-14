@@ -148,6 +148,8 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
           for (const [xa, ya, xb, yb] of sg) { const ax0 = X(xa), ay0 = Y(ya), dx = X(xb) - ax0, dy = Y(yb) - ay0, l2 = dx * dx + dy * dy || 1, u = Math.max(0, Math.min(1, ((cx - ax0) * dx + (cy - ay0) * dy) / l2)); m = Math.min(m, Math.hypot(ax0 + u * dx - cx, ay0 + u * dy - cy)); }
           for (const [ccx, ccy, r] of o.circles || []) { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r); m = Math.min(m, Math.abs(Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry) - 1) * Math.min(rx, ry)); }
           if (y0 < 0 && y1 > 0) m = Math.min(m, Math.abs(cy - Y(0))); if (x0 < 0 && x1 > 0) m = Math.min(m, Math.abs(cx - X(0)));
+          /* 14.12 (robot, tauxvar-1-osb : « A » coupé par la parabole) : la courbe compte aussi dans le coin le plus dégagé. */
+          for (const F of fns) for (let qx = cx - 8; qx <= cx + 8; qx += 0.5) { const xv = Xi(qx); if ((F.from !== undefined && xv < F.from) || (F.to !== undefined && xv > F.to)) continue; const v = F.f(xv); if (isFinite(v)) m = Math.min(m, Math.hypot(qx - cx, Y(v) - cy)); }
           if (TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])) m = 0; return m; };
         const all = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18));
         let best = null; for (const [sx, sy] of all) for (const d of [11, 17]) { const v = gap(px + sx * d, py + sy * d); if (!best || v > best[0] + 0.5) best = [v, sx, sy, d]; }

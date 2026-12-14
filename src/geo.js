@@ -22,6 +22,14 @@ function GEO() {
            de la bissectrice, du côté où elle s'éloigne des demi-droites, au lieu d'être centrée dessus. */
         const bx = bis[0] / bl, an = String(label || "").length > 4 ? (bx > 0.3 ? "start" : bx < -0.3 ? "end" : "middle") : "middle", o2 = an === "middle" ? off : r + 6;
         let lx = x + bx * o2, ly = y + (bis[1] / bl) * o2 + 4;
+        /* 14.12 (robot, angles-2-jxn : « (3x − 3)° » coupé par la sécante dans un angle de 21°) : étiquette longue alignée sur la
+           bissectrice, éloignée du sommet jusqu'à ce que sa boîte tienne dans l'angle (sinon on garde la position de départ). */
+        if (label && an !== "middle") {
+          const wl = String(label).length * 6.5, cr = (p, q) => p[0] * q[1] - p[1] * q[0], sg = Math.sign(cr(m, n)) || 1;
+          const inside = (px, py) => { const p = [px - x, py - y]; return cr(m, p) * sg > 0 && cr(p, n) * sg > 0; };
+          const fits = (X0, Y0) => { const X1 = an === "start" ? X0 + wl : X0 - wl; return [[X0, Y0], [X1, Y0], [X0, Y0 - 11], [X1, Y0 - 11]].every(([px, py]) => inside(px, py)); };
+          if (!fits(lx, ly)) for (let d = o2 + 4; d <= r + 90; d += 4) { const cx = x + bx * d, cy = y + (bis[1] / bl) * d + 4; if (fits(cx, cy)) { lx = cx; ly = cy; break; } }
+        }
         /* 30.11 (audit des figures, tests/figcheck.js : « ? » d'un angle aigu de 20° posé sur le côté opposé) : si l'étiquette
            touche un segment de la figure, autres distances sur la bissectrice, puis légèrement de part et d'autre. */
         if (label && an === "middle") {
@@ -451,7 +459,7 @@ const GF = {
     const g = GEO().pt("A", -ab / 2, 0).pt("B", ab / 2, 0).pt("I", 0, 0, false).add([0, top], [0, -0.05 * L]).seg("A", "B");
     g.seg([0, -0.05 * L], [0, top], { cls: "f-accent", dash: true }).right("I", "B", [0, top]);
     if (I) g.text("I", "I", -9, 15);
-    if (h) { g.pt("M", 0, h).seg("M", "A").seg("M", "B").side("M", "A", lMA).side("M", "B", lMB); }
+    if (h) { g.pt("M", 0, h, false).text("M", "M", 12, -4) /* 14.12 (robot, angtype-1-ypl : « M » coupé par le pointillé de la médiatrice) */.seg("M", "A").seg("M", "B").side("M", "A", lMA).side("M", "B", lMB); }
     if (lIA) g.raw((T) => T.txt(T.X([-ab / 4, 0]), T.Y([0, 0]) - 7, lIA));
     if (lIB) g.raw((T) => T.txt(T.X([ab / 4, 0]), T.Y([0, 0]) - 7, lIB));
     // Cote de [AB] à 30 px sous le segment (sous les noms A et B), étiquette centrée (la médiatrice s'arrête au-dessus).
