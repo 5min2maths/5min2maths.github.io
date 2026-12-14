@@ -2694,7 +2694,7 @@ indicesForme("absval", {
   "inequation": "|x − a| < r : x est à une distance de a plus petite que r ; trouve les deux bornes.",
   "isoler": "Isole d'abord la valeur absolue (enlève, puis divise), puis écris les deux cas.",
   "preimage": "Résous f(x) = la valeur donnée : isole la valeur absolue, puis deux cas.",
-  "abs-inverse": "a est le milieu de l'intervalle, r la moitié de sa longueur.",
+  "abs-inverse": "a est le centre de l'intervalle, r la moitié de sa longueur.",
   "distance-sup": "Résous d'abord l'égalité (deux cas) ; « > » donne les x à l'extérieur des deux solutions.",
   "milieu": "Le nombre cherché est à la même distance de deux nombres : où se trouve-t-il ?",
   "plus-proche": "x est plus proche d'un nombre que de l'autre : le point à égale distance (le milieu) sépare les solutions.",
@@ -2876,7 +2876,7 @@ indicesForme("factor", {
   "parenthese-max": "Mets la parenthèse commune en évidence, puis regarde si le facteur restant se factorise encore.",
 }, { seul: 12 });
 indicesForme("idrem", {
-  "carre-k": "Le carré d'un binôme a pour termes extrêmes deux carrés : de quels nombres ? Le terme du milieu est leur double produit.",
+  "carre-k": "Le terme central est leur double produit.",
   "completer-carre": "Écris le premier terme comme un carré, puis lis le double produit dans le terme en x.",
   "idrem-lettres": "Développe chaque carré avec son identité remarquable ; attention au signe moins devant le deuxième.",
   "produit-identites": "Multiplie d'abord les deux premiers facteurs avec une identité remarquable : le résultat appelle à nouveau une identité.",
@@ -2962,7 +2962,7 @@ indicesForme("f2trois", {
   "f2-0-1": "Trouve d'abord a, b et c (le point d'abscisse 0 donne c), puis calcule.",
   "c-sans-0": "Écris trois équations ; soustrais-les deux à deux pour éliminer c, puis trouve a et b.",
   "expr-sans-0": "Écris trois équations ; soustrais-les deux à deux pour éliminer c, puis trouve a et b.",
-  "sommet-3pts": "Deux points ont la même ordonnée : l'axe de symétrie passe au milieu de leurs abscisses.",
+  "sommet-3pts": "Deux points ont la même ordonnée : l'axe de symétrie passe à égale distance de leurs abscisses.",
   "v27-f2-val": "Écris trois équations avec les points, trouve a, b et c, puis calcule.",
 }, { seul: 12 });
 indicesForme("inter", {
@@ -2991,15 +2991,15 @@ indicesForme("interpar", {
   "opposees": "Égale les deux expressions, ramène tout d'un côté, puis mets en évidence.",
   "paraboles-frac": "Égale les deux expressions, ramène tout d'un côté, puis résous avec le discriminant.",
   "point-sym": "Égale les deux expressions et isole x² ; garde l'abscisse positive, puis calcule son ordonnée.",
-  "canon-symetrie": "Écris les deux expressions sous forme canonique : les sommets sont l'un au-dessus de l'autre ; l'axe de symétrie est au milieu.",
+  "canon-symetrie": "Écris les deux expressions sous forme canonique : les sommets sont l'un au-dessus de l'autre ; l'axe de symétrie est à égale distance des deux points.",
   "hyperbole-autre": "Le point donné te permet de trouver a ; puis égale les deux expressions pour trouver l'autre abscisse.",
   "hyperbole-param": "Égale les expressions et multiplie par x : une équation du 2e degré ; tangente si son discriminant est nul.",
   "hyperbole-point": "Égale les deux expressions et multiplie par x ; garde la bonne abscisse, puis calcule l'ordonnée.",
   "point-paraboles": "Égale les deux expressions, ramène tout d'un côté, résous, puis calcule l'ordonnée du point demandé.",
 }, { seul: 12 });
 indicesForme("trinfact", {
-  "carre-coef": "Le premier et le dernier terme sont des carrés : le terme du milieu est-il leur double produit ?",
-  "double": "C'est un carré parfait : le terme du milieu est le double produit.",
+  "carre-coef": "Le premier et le dernier terme sont des carrés : le terme en x est-il leur double produit ?",
+  "double": "C'est un carré parfait : le terme en x est le double produit.",
   "unitaire": "Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de x.",
   "zeros": "Cherche deux nombres dont le produit est le terme constant et la somme l'opposé du coefficient de x.",
   "coef-a": "Mets d'abord −1 en évidence (ou cherche les zéros avec le discriminant), puis factorise.",
@@ -3156,7 +3156,7 @@ indicesForme("pythrec", {
 }, { seul: 12 });
 indicesForme("simil", {
   "semblables-cotes": "Range les côtés de chaque triangle dans l'ordre croissant pour les associer.",
-  "semblables-angles": "Calcule le troisième angle de chaque triangle pour associer les sommets correspondants.",
+  "semblables-angles": "Calcule le troisième angle de chaque triangle pour associer les sommets qui se correspondent.",
   "semblables-emboites": "Les triangles ADE et ACB ont l'angle en A commun et un autre angle égal : associe les sommets dans cet ordre.",
   "volume-longueur": "Si les longueurs sont multipliées par un nombre, alors les volumes sont multipliés par le cube de ce nombre.",
 }, { seul: 12 });
@@ -3184,35 +3184,35 @@ indicesForme("trigo", {
   "erreur": "Repère le côté cherché par rapport à l'angle : opposé ou adjacent ? Quel rapport l'élève aurait-il dû utiliser ?",
   "hyp": "On connaît l'opposé et on cherche l'hypoténuse : quel rapport les relie ?",
   "ombre": "Fais un croquis : l'arbre et son ombre sont les deux cathètes ; quel rapport les relie à l'angle ?",
-  "panneau-route": "La pente donne la tangente de l'angle ; trouve l'angle, puis la hauteur avec la distance parcourue (hypoténuse).",
+  "panneau-route": "La pente donne tan de l'angle ; trouve l'angle, puis la hauteur avec la distance parcourue (hypoténuse).",
   "deux-pentes": "Calcule la montée de chaque tronçon (pente × distance horizontale), puis l'angle du trajet total.",
-  "deux-visees": "Écris la hauteur de la tour avec la tangente dans chacun des deux triangles rectangles, puis égale-les.",
+  "deux-visees": "Écris la hauteur de la tour avec tan de l'angle dans chacun des deux triangles rectangles, puis égale-les.",
   "perimetre-trig": "Calcule les deux cathètes avec le sinus et le cosinus de l'angle connu, puis additionne les trois côtés.",
   "rampe-norme": "La pente maximale donne le rapport hauteur ÷ distance horizontale : déduis la distance horizontale.",
-  "route": "La montée et la distance horizontale sont les deux cathètes : utilise la tangente (mêmes unités !).",
+  "route": "La montée et la distance horizontale sont les deux cathètes : utilise tan (mêmes unités !).",
 }, { seul: 12 });
 indicesForme("trigexact", {
   "complementaire": "Deux angles complémentaires : le cosinus de l'un est le sinus de l'autre.",
   "cos45": "Les angles aigus d'un triangle rectangle isocèle mesurent 45° : utilise cos 45° avec l'hypoténuse.",
-  "pente-30": "La pente en % est la tangente de l'angle, écrite en pourcentage.",
-  "pente-45": "La pente en % est la tangente de l'angle, écrite en pourcentage.",
+  "pente-30": "La pente en % est tan de l'angle, écrite en pourcentage.",
+  "pente-45": "La pente en % est tan de l'angle, écrite en pourcentage.",
   "pente-60": "La pente en % est la tangente de l'angle, écrite en pourcentage.",
   "sin30": "On connaît l'hypoténuse et on cherche l'opposé : utilise le sinus de l'angle (valeur exacte).",
-  "angle-pente": "La pente (en décimal) est la tangente de l'angle : utilise la fonction réciproque.",
+  "angle-pente": "La pente (en décimal) est tan de l'angle : utilise la fonction réciproque.",
   "calcul-exact": "Remplace chaque rapport par sa valeur exacte, puis élève au carré avant de multiplier.",
   "pythagore-trig": "Utilise sin² + cos² = 1 ; l'angle est aigu, donc le cosinus est positif.",
   "sin60": "On connaît l'hypoténuse et on cherche l'opposé : utilise le sinus de l'angle (valeur exacte).",
   "aire-equi": "La hauteur est le côté multiplié par sin 60° ; puis aire = base × hauteur ÷ 2.",
   "denivele": "La pente (en décimal) multipliée par la distance horizontale donne la montée (mêmes unités).",
   "iso-120": "La hauteur issue du sommet coupe le triangle en deux triangles rectangles avec un angle de 60° au sommet.",
-  "tan30": "On connaît l'adjacent et on cherche l'opposé : utilise la tangente de l'angle (valeur exacte).",
-  "tan-par-cos": "Dessine un triangle rectangle qui a ce cosinus : calcule le côté opposé avec Pythagore, puis la tangente.",
+  "tan30": "On connaît l'adjacent et on cherche l'opposé : utilise tan de l'angle (valeur exacte).",
+  "tan-par-cos": "Dessine un triangle rectangle qui a ce cosinus : calcule le côté opposé avec Pythagore, puis tan.",
 }, { seul: 12 });
 indicesForme("trigrel", {
   "complement-simple": "Deux angles complémentaires : le cosinus de l'un est le sinus de l'autre.",
   "exacte": "Utilise sin² + cos² = 1 ; l'angle est aigu, donc le sinus est positif.",
   "sin-vers-cos": "Utilise sin² + cos² = 1 ; l'angle est aigu, donc le cosinus est positif.",
-  "tan-quotient": "La tangente est le quotient du sinus par le cosinus.",
+  "tan-quotient": "tan est le quotient du sinus par le cosinus.",
   "complement-calc": "Remplace cos(90° − α) par sin α, puis calcule cos α avec sin² + cos² = 1.",
   "cos-vers-sin": "Utilise sin² + cos² = 1 ; l'angle est aigu, donc le sinus est positif.",
   "decimal": "Utilise sin² + cos² = 1 : calcule d'abord le carré du sinus.",
@@ -3224,7 +3224,7 @@ indicesForme("trigrel", {
   "simplifier": "Simplifie avant de calculer : sin² + cos² vaut 1, et tan α · cos α vaut sin α.",
   "somme-sin-cos": "Élève la somme au carré : sin² + cos² = 1 donne le produit sin α · cos α ; puis sin et cos sont solutions d'une équation du 2e degré.",
   "tan-entier-cos": "Une tangente entière est un quotient opposé ÷ adjacent avec adjacent 1 : calcule l'hypoténuse avec Pythagore.",
-  "tan-entier-sin": "Une tangente entière est un quotient opposé ÷ adjacent avec adjacent 1 : calcule l'hypoténuse avec Pythagore.",
+  "tan-entier-sin": "Un tan entier est un quotient opposé ÷ adjacent avec adjacent 1 : calcule l'hypoténuse avec Pythagore.",
 }, { seul: 12 });
 indicesForme("angtri", {
   "exterieur": "L'angle extérieur et l'angle intérieur en C forment un angle plat ; ou : l'angle extérieur vaut la somme des deux autres angles.",

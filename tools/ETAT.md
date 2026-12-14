@@ -183,6 +183,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **14.12 (/contenu, un indice par forme, synthèse b4, branche agent/indices, non fusionnée)** : indicesForme (generators.js), indices
+  dans les fichiers des générateurs. 11e CO : indices génériques 843/1196 → 0 ; 1re Collège 1028/1205 → 250 ; + 10e, 2e–4e Collège,
+  France 6e–5e ; indices faux corrigés (valeurs, lettres, contextes d'un autre tirage). Contrôle : tests/enonces.html#section=indices.
+  **À décider** : plafond « 12, tous chapitres vus » à reste 1 (233 indices de 1re prêts, ≈ 5 Ko : archive/indices_1re_en_attente_14-12.txt) ;
+  9e hors plafond depuis c55ad1d (72 indices en attente). Rapport archive/contenu_indices_14-12.md.
+
 - **13.12 soir (/contenu, règle « N1 = automatisme », agent/contenu, non fusionnée)** : contrôle dans tests/difficulte.html (FR7–9, CH11–12 :
   étapes ≥ 3, énoncé > 160 car., puis / erreur / calculatrice / arrondi ; cas connus tests/n1_auto_connus.js, seuil 0 nouveau, liste qui ne
   fait que diminuer : 550 → 405) ; table N1_VERS_N2 (engine.js). Au N2 : 5e 46, 4e 52, 3e 75, 11e 1, 1re 55 (58 N1 à deux étapes → 3, geocomb) ;

@@ -641,7 +641,7 @@ indicesForme("pythfig", {
   "isocele": "La hauteur coupe la base en son milieu : tu obtiens un triangle rectangle avec la demi-base.",
   "rect-exact": "La diagonale forme un triangle rectangle avec deux côtés du rectangle ; garde la racine.",
   "carre": "La diagonale forme un triangle rectangle isocèle avec deux côtés du carré.",
-  "equi": "La hauteur coupe le côté opposé en son milieu : triangle rectangle avec un côté entier et un demi-côté.",
+  "equi": "La hauteur coupe le côté opposé en deux moitiés : triangle rectangle avec un côté entier et un demi-côté.",
   "rect": "La diagonale forme un triangle rectangle avec deux côtés du rectangle.",
   "pave": "Deux triangles rectangles : d'abord la diagonale de la base, puis la grande diagonale avec la hauteur.",
   "trapeze-haut": "Les deux hauteurs découpent la grande base : calcule la longueur qui dépasse de chaque côté, puis Pythagore.",

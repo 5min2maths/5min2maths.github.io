@@ -2066,7 +2066,7 @@ indicesForme("trigcercle", {
   "sin-exact": "Trouve l'angle de référence (aigu), puis le signe du sinus dans ce quadrant.",
   "coord-rad": "Convertis l'angle en degrés si tu préfères, puis angle de référence et signes selon le quadrant.",
   "rad-tours": "Enlève des tours complets (2π) jusqu'à tomber dans [0 ; 2π[.",
-  "tan-exact": "Trouve l'angle de référence, puis le signe de la tangente dans ce quadrant (sinus et cosinus de même signe ?).",
+  "tan-exact": "Trouve l'angle de référence, puis le signe de tan dans ce quadrant (sinus et cosinus de même signe ?).",
   "tours": "Enlève des tours complets de 360° jusqu'à tomber entre 0° et 360°.",
 }, { seul: 13 });
 indicesForme("trigeq", {

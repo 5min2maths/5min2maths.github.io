@@ -469,7 +469,7 @@ indicesForme("thalesrec", {
   "para-oui-non": "Compare les rapports des longueurs prises depuis le sommet commun, sur chaque droite : s'ils sont égaux (points dans le même ordre), alors les droites sont parallèles.",
   "toit": "Calcule les deux rapports en décimal et compare-les.",
   "papillon-oui-non": "Compare les rapports des longueurs prises depuis le point d'intersection, sur chaque droite : s'ils sont égaux (points dans le même ordre), alors les droites sont parallèles.",
-  "para-somme": "Une longueur donnée part du point du milieu : calcule d'abord la longueur depuis le sommet commun, puis compare les deux rapports.",
+  "para-somme": "Une longueur donnée part du point situé entre les deux autres : calcule d'abord la longueur depuis le sommet commun, puis compare les deux rapports.",
   "contraposee": "Calcule les deux produits en croix : s'ils sont différents, alors les droites ne sont pas parallèles.",
   "etagere": "Calcule les deux rapports en décimal et compare-les.",
   "decimaux": "Pour que les droites soient parallèles, il faut AE/AC = AD/AB : calcule d'abord AD/AB.",

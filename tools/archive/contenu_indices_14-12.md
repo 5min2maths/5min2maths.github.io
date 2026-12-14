@@ -49,6 +49,9 @@ Sources de la 1re après : question 9, indicesForme 778, HINT_VAR 168, notion 25
   et 2nde, où les mêmes noms de formes servent aussi) : (3) pas la réponse, (4) pas de nombre ou de point absent de l'énoncé,
   (5) pas de lettre absente de l'énoncé (« en y », « facteur x »…), lettres schématiques entre guillemets permises.
   Profils : 11e CO, 1re Collège, 10e CO, 2e–4e Collège, 1re MP, France 6e, 5e, 3e, 2nde.
+- tests/revues_eleves.html (section retours, table HINT_MARKERS) : 21 indices de forme reformulés (« terme du milieu » → « terme
+  central / terme en x », « la tangente » → « tan », « correspondants ») pour ne pas citer une forme absente de la question.
+- Suite complète finale : 129 pages, seul échec **poids 9e (1134 > 1133 Ko), déjà présent sur c55ad1d** (la 9e ne charge aucun indice de cette branche).
 - Références suisse et France régénérées : **tirages identiques** (empreinte sans les indices comparée avant / après sur les
   39'168 tirages suisses et les tirages France), seuls les indices changent.
 

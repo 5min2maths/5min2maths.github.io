@@ -1591,7 +1591,7 @@ indicesForme("monomes", {
 }, { des: 11 });
 indicesForme("idrem", {
   "v27-idrem-trou": "Le terme du milieu est le double produit des deux termes de la parenthèse.",
-  "diff": "(a + b)(a − b) : les termes du milieu s'annulent, il reste a² − b².",
+  "diff": "(a + b)(a − b) : les deux produits croisés s'annulent, il reste a² − b².",
   "plus": "(a + b)² donne trois termes : le carré du premier, le double produit, le carré du second.",
   "moins": "(a − b)² donne trois termes ; le double produit garde le signe « − ».",
   "erreur": "Il manque un terme dans la réponse de l'élève : (a + b)² en a trois, pense au double produit.",
