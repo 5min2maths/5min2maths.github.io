@@ -330,3 +330,9 @@ sys3 0 %, eq1 0–5 % (CH), eq2/eq2fact ≈ 5 %. Décision : N1 entiers (automat
 décimales au N2, ≈ 1/2 au N3, pour les équations et systèmes nus (eq1, eq2, eq2fact, sys2, sys3, eqfrac) ; problèmes en
 contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la démarche de résolution avant ») ; 11e CO : N3 plafonné à ≈ 1/3 sauf si les sujets EVACOM disent autre chose
 (vérifier, montrer à l'enseignant). Contrôle automatique : part de non-entiers par notion × niveau (seuils ci-dessus ± 10 points).
+
+### 14.12 matin, /contenu : erreurs mathématiques des lecteurs critiques (synthèse section a) — FAIT
+- 64 remarques : 60 corrigées dans les générateurs, 3 faux signaux (Visualise reduire, déjà affiché « aires différentes » ; homogrec, garde a ≠ −d ajoutée quand même ; a4 des classes 9/13/fr6/fr8/fr9), 1 hors champ (rendu « : » → b7). Détail : tools/archive/contenu_erreurs_maths_14-12.md.
+- Classes de défauts : vérité calculée (egalesPuiss/egalesSci), pyramides impossibles (5 générateurs), décimaux tronqués écrits comme exacts → fraction exacte puis ≈ (NQ/NQa ; 10 générateurs, sonde tests/_maths_periodes.html : il ne reste que des périodes en \ldots).
+- Pièges et indices réécrits selon l'erreur réelle (≈ 35), Retiens eq2fact, thalesrec et thales4e en toutes lettres ; oracle tvi de recalcul_frl étendu à « l'arrondi … au centième » (énoncé changé).
+- Suite complète : 129 pages, vertes après correction de 2 régressions (qS dans croissexp, « 1.5 » dans automat) ; suisse/france/parcours r27 relancées vertes après la fusion app3.
