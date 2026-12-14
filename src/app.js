@@ -293,7 +293,10 @@ const DIV_NOM = /^(\s*\(?(?:\\mathcal\{[A-Z]\}|\\Delta|[dD](?:_\{?\w+\}?|[0-9'])
 /* 13.12 (commentaire de l'auteur inter-1-5rikg5 : « e : y = −2x + 6 » rendu « ÷ ») : toute lettre qui nomme une droite ou une courbe
    (« e : y = … », « g : x = … », d′, h₁) garde son « : » ; « x : 4 = 3 » (division) n'est pas concerné (lettre suivie de y = ou x =). */
 const DIV_NOM2 = /^(\s*\(?[a-wzA-Z](?:_\{?\w+\}?|[0-9']|\\prime)?\)?\s*) : (?=[xy]\s*=)/;
-window.divSign = (t) => { const m = DIV_NOM.exec(t) || DIV_NOM2.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
+/* 14.12 (lecteurs de nuit : « f ÷ x ↦ … » en 11e et France 3e, « π ÷ 4x − 2y + z = 3 » en 3e Collège et Terminale) : un nom de
+   fonction ou de plan (lettre, \\pi, (AB)) suivi de « x ↦ » ou d'une équation en x, y, z garde son « : ». « x : 4 = 3 » reste ÷. */
+const DIV_NOM3 = /^(\s*\(?(?:\\pi|\\Pi|\\mathcal\{[A-Z]\}|[A-Z]{2}|[a-zA-Z](?:_\{?\w+\}?|[0-9']|\\prime)?)\)?\s*) : (?=\s*[a-z]\s*\\(?:long)?mapsto|[^=]*[xyz][^=]*=)/;
+window.divSign = (t) => { const m = DIV_NOM.exec(t) || DIV_NOM2.exec(t) || DIV_NOM3.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
   return frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g, (m, txt) => txt || " \\div ")); };
 // Milliers par système (22.11, chantier seconde FR) : les générateurs écrivent 1\text{'}200 (usage suisse) ; pour un profil
 // français, la formule devient 1\,200 (espace fine). Sans effet tant que la France est masquée (SYSTEMS.FR commenté).

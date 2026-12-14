@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -435,9 +435,25 @@ Lot.section("divsign", { html: `<main id="app"></main><pre id="out">en cours</pr
   const f = [], D = (t) => window.divSign(t), has = (t, s) => t.includes(s);
   const cas = [
     ["\\mathcal{P} : 6x + 2y - 3z - 38 = 0", false], ["d : y = 2x + 1", false], ["d_1 : x = 1 + t", false], ["(d) : y = 3", false],
-    ["\\Delta : y = -x", false], ["t = d : v", true], ["x : 4 = 7", true], ["12 : 4 = 3", true], ["d : 4", true], ["a : b", true]];
+    ["\\Delta : y = -x", false], ["t = d : v", true], ["x : 4 = 7", true], ["12 : 4 = 3", true], ["d : 4", true], ["a : b", true],
+    /* 14.12 (lecteurs de nuit) : noms de fonction et de plan */ ["f : x \\mapsto 2x + 1", false], ["g : x \\longmapsto x^2", false], ["\\pi : 4x - 2y + z = 3", false], ["(AB) : y = 2x", false], ["\\pi : 4", true], ["x : 2 = y", true]];
   for (const [t, div] of cas) { const r = D(t); if (has(r, "\\div") !== div) f.push("« " + t + " » → « " + r + " »" + (div ? " (division attendue)" : " (« : » attendu)")); }
   document.getElementById("out").textContent = f.length ? "ÉCHEC divsign\n" + f.join("\n") : "ok divsign : 𝒫 / d / Δ nommés gardent « : », " + cas.filter((c) => c[1]).length + " divisions en ÷";
+});
+/* ======== deux_points (14.12, lecteurs de nuit : « Aire = (D · d) ⏎ 2 », « un septième vaut 24 : ⏎ 6 », « ⏎ G change de signe ») :
+   division en texte simple écrite ÷ à la source (gen3, variantes, riche_10) ; colonBreak ne coupe pas une division et ne met pas de
+   majuscule à une lettre seule qui nomme une variable ou une fonction. ======== */
+Lot.section("deux_points", { html: `<main id="app"></main><pre id="out">en cours</pre>` }, function () {
+  const f = [], C = (s) => colonBreak(s);
+  const cas = [["Aire = (D · d) ÷ 2 : il faut d'abord doubler l'aire.", (r) => /\(D · d\) ÷ 2/.test(r)], ["On cherche le nombre entier : un septième vaut 24 ÷ 6.", (r) => /24 ÷ 6/.test(r)],
+    ["\\(g(1) = 2 > 0\\) : g change de signe.", (r) => /<br>g change/.test(r)], ["\\(x = 3\\) : l'aire vaut 9.", (r) => /<br>L'aire/.test(r)], ["\\(x = 3\\) : a vaut 2.", (r) => /<br>a vaut/.test(r)]];
+  for (const [s, ok] of cas) { const r = C(s); if (!ok(r)) f.push("« " + s + " » → « " + r + " »"); }
+  /* Sources : aucune de ces divisions ne doit revenir avec « : ». */
+  const src = [GEN.grandmanq, GEN.fractout, GEN.aire1].filter(Boolean); let n = 0;
+  for (const g of src) for (let d = 1; d <= 4; d++) for (let k = 0; k < 40; k++) { let q; try { q = g(d); } catch (e) { continue; } if (!q) continue; n++;
+    const T = [q.q, q.sol].concat((q.traps || []).map((t) => t.m), q.hints || [], (q.guide || []).flatMap((x) => [x.ask, x.sol])).join(" ").replace(/\\\([\s\S]*?\\\)/g, "§");
+    const m = T.match(/\) : 2\b|vaut \d+ : \d+|périmètre : 4/); if (m) { f.push("division en « : » : " + m[0]); break; } }
+  document.getElementById("out").textContent = f.length ? "ÉCHEC deux_points\n" + f.join("\n") : "ok deux_points : divisions en ÷, pas de majuscule aux variables (" + n + " tirages)";
 });
 /* ======== pi_10e (12.12, commentaires de l'enseignant vol-1-phw « Valeur exacte, pas en 10e !!! Seulement en 11e » et
    disque-2-t40 « Pas en 10e en fonction de π ») ========
