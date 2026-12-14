@@ -340,7 +340,8 @@ contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la dé
 
 ### 14.12 midi, session principale : corrections centrales des lectures (b6, b7) — FAIT (c55ad1d)
 - « n'oublie aucun terme » seulement si la réponse = nombre recopié + 1 ou 2 autres nombres de l'énoncé (≤ 5 nombres) : 1'487 → 38 cas
-  sur réponses quelconques (sonde tests/_pieges.html, non suivie, 8'112 questions). Pièges de même valeur et messages différents
-  retirés (engine.js finalize), doublons identiques fusionnés : 52 → 1 (demoalg-2, piège en expression). « : » (b7) : fait le matin (ca1cdb6).
+  sur réponses quelconques (sonde tests/_pieges.html, non suivie, 8'112 questions). Règle centrale « pièges de même valeur retirés »
+  ANNULÉE (bc35c3e : questions laissées sans piège, 5 pages en échec) → les 52 doublons (36 notions-niveaux, liste de la sonde :
+  sinlaw-3, triaire-1, tvi-2, arith-1, lectgraph-1, modaff-3, probtot-2…) sont à corriger générateur par générateur. « : » (b7) : fait le matin (ca1cdb6).
 - RESTE (générateurs) : pièges sans message car valeur intapable (densite-2 1,9e-174, croissexp-1, explogfn-2, suitegeom-1), progcalc-3, ratio-1.
 - En cours : agent /contenu indices par forme (b4), worktree indices, branche agent/indices.
