@@ -1749,7 +1749,7 @@ const Engine = {
     if (keep) q = keep;
     q = moneyQ(q); /* 26.11 : « 2,50 CHF » */
     if (q.guide) q.guide = q.guide.map((g) => ({ ...g, ask: colonBreak(tidy(g.ask)), sol: colonBreak(tidy(g.sol)) }));
-    q.q = colonBreak(q.q); q.sol = colonBreak(q.sol);
+    q.q = listBreak(colonBreak(q.q)); q.sol = colonBreak(q.sol);
     if (q.traps) q.traps = q.traps.map((t) => ({ ...t, m: colonBreak(t.m) }));
     if (q.hints) q.hints = q.hints.map(colonBreak);
     if (q.traps && q.spec && q.spec.kind === "value") q.traps = q.traps.filter((t) => isFinite(t.v) && Math.abs(t.v - q.spec.value) > Math.max(q.spec.round || 0, 1e-6 * (Math.abs(q.spec.value) >= 1 ? Math.abs(q.spec.value) : Math.max(Math.abs(q.spec.value), 1e-300))));

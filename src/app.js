@@ -409,10 +409,16 @@ function glueDots(el) {
     const t = c.nextSibling;
     /* 28.11 (commentaire de l'auteur, histoire du signe « = » : « Que vaut x » puis « ? » seul à la ligne) : aussi « ? ! : ) »,
        avec l'espace (insécable fine) qui les précède en français. */
-    const m = t && t.nodeType === 3 ? /^(?:[.,;)]|[\s\u00a0\u202f]?[?!:])/.exec(t.nodeValue) : null;
-    if (!m || (c.parentNode && c.parentNode.classList && c.parentNode.classList.contains("nobr"))) continue;
+    const m = t && t.nodeType === 3 ? /^(?:[.,;)\]]|[\s\u00a0\u202f]?[?!:»])/.exec(t.nodeValue) : null;
+    /* 14.12 soir (commentaire de l'auteur, reduire-3 : « ( » seule en fin de ligne, « renvoyer à la ligne AVANT la parenthèse ») :
+       « ( », « [ » ou « « » collés devant une formule restent avec elle. */
+    const p = c.previousSibling, mp = p && p.nodeType === 3 ? /(?:[([]|«[\s\u00a0\u202f]?)$/.exec(p.nodeValue) : null;
+    if ((!m && !mp) || (c.parentNode && c.parentNode.classList && c.parentNode.classList.contains("nobr"))) continue;
     const w = document.createElement("span"); w.className = "nobr"; w.style.whiteSpace = "nowrap";
-    c.parentNode.insertBefore(w, c); w.appendChild(c); w.appendChild(document.createTextNode(m[0].replace(/^[\s\u00a0]/, "\u202f"))); t.nodeValue = t.nodeValue.slice(m[0].length);
+    c.parentNode.insertBefore(w, c);
+    if (mp) { w.appendChild(document.createTextNode(mp[0].replace(/[\s\u00a0]$/, "\u202f"))); p.nodeValue = p.nodeValue.slice(0, p.nodeValue.length - mp[0].length); }
+    w.appendChild(c);
+    if (m) { w.appendChild(document.createTextNode(m[0].replace(/^[\s\u00a0]/, "\u202f"))); t.nodeValue = t.nodeValue.slice(m[0].length); }
   }
 }
 const hash = (s) => { let x = 0; for (const c of s) x = (x * 31 + c.charCodeAt(0)) >>> 0; return x.toString(36).slice(-4); };

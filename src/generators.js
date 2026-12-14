@@ -55,6 +55,17 @@ function hintForme(id, q, prof) {
 const DIV_TXT = /(\d[\d']*(?:,\d+)?)(\s?°?)[ \u00a0]:[ \u00a0](\d[\d']*(?:,\d+)?)(\s?°?)(\s*(?:=|≈)\s*)(\d[\d']*(?:,\d+)?)(…|\.\.\.)?/g;
 const divTxt = (m, a, ua, b, ub, eq, c, dots) => { const n = (x) => +x.replace(/'/g, "").replace(",", "."), B = n(b), dec = (c.split(",")[1] || "").length;
   return B && Math.abs(n(a) / B - n(c)) <= (dots || /≈/.test(eq) ? 10 ** -dec : 1e-9) ? a + ua + " ÷ " + b + ub + eq + c + (dots || "") : m; };
+/* 14.12 soir (commentaires de l'auteur, ensco-3 « revenir à la ligne pour une liste de propositions » et angtype-3 « utiliser
+   les styles étiquettes ») : dans l'ÉNONCÉ seulement (Engine, q.q), (1) une suite d'au moins 3 citations « … » séparées par
+   « ; » → une citation par ligne ; (2) hors formules et balises, au moins 3 valeurs séparées par 2 espaces ou plus
+   (« 129°   39°   90° ») → étiquettes (span.qtag), une valeur n'est jamais coupée. Sonde : 6 générateurs touchés en CH9–FR12. */
+const listBreak = (s) => {
+  if (typeof s !== "string") return s;
+  s = s.replace(/\s*(«[^«»<]*»(?:\s*;\s*«[^«»<]*»){2,})\s*/g, (m, run) => "<br>" + run.split(/\s*;\s*(?=«)/).join("<br>") + "<br>");
+  s = s.replace(/<br>([.?!])/g, "$1<br>").replace(/<br>(?:\s*<br>)+/g, "<br>").replace(/<br>\s*$/, "");
+  return s.split(/(\\\(.*?\\\)|<[^>]+>)/).map((t, i) => (i % 2 ? t : t.replace(/(?:[^\s<>]+ {2,}){2,}[^\s<>]+/g,
+    (m) => m.split(/ {2,}/).map((x) => { const p = /[.,;:?!]$/.test(x) ? x.slice(-1) : ""; return '<span class="qtag">' + (p ? x.slice(0, -1) : x) + "</span>" + p; }).join(" ")))).join("");
+};
 const colonBreak = (s) => {
   s = plainTeX(s);
   if (typeof s !== "string" || !/[:;?!]/.test(s)) return s;
