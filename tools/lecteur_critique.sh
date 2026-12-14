@@ -34,6 +34,8 @@ git -C "$R" show master:tests/_lecture.html > tests/_lecture.html 2>/dev/null ||
 DOS="$OUT/dossier_${G}_ch${CH}.txt"
 # 13.12 (enseignant : partage France du 11.01 = Terminale) : classe « Tle » = Terminale France (profil FR dans tests/_lecture.html).
 if [ "$G" = "Tle" ]; then CLASSE_TXT="ici Terminale, lycée en France, spécialité mathématiques, élèves de 17–18 ans ; programme officiel français, notation française, aucun terme ni contexte suisse"
+# 14.12 (synthèse des lectures de nuit : fr6…fr11 lus comme une 11e genevoise, « niveau trop bas » faux) : classes France.
+elif [[ "$G" =~ ^fr([0-9]+)$ ]]; then FN=${BASH_REMATCH[1]}; CLASSE_TXT="ici $(case $FN in 6) echo 6e;; 7) echo 5e;; 8) echo 4e;; 9) echo 3e;; 10) echo Seconde;; 11) echo Première;; esac), $([ $FN -ge 10 ] && echo lycée || echo collège) en France, élèves de $((FN + 5))–$((FN + 6)) ans ; programme officiel français, notation française, aucun terme ni contexte suisse"
 elif [ "$G" -ge 12 ] 2>/dev/null; then CLASSE_TXT="ici classe $G = $([ "$G" = 12 ] && echo 1re || echo $((G - 11))e) année du Collège de Genève (gymnase), élèves de 15–18 ans"
 else CLASSE_TXT="ici classe $G du CO genevois, 11e = dernière année du secondaire I, élèves de 14–15 ans"; fi
 nice timeout 600 chromium --headless --disable-gpu --no-sandbox --virtual-time-budget=300000 --dump-dom "file://$SRC/tests/_lecture.html#classe=$G&chap=$CH" 2>/dev/null \
