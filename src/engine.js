@@ -954,8 +954,9 @@ function masteryProof(att) {
 /* 14.12 : pièges de même valeur numérique fusionnés (voir finalize). */
 function fusionPieges(traps) {
   const out = [];
-  for (const t of traps) {
+  for (let t of traps) {
     if (!t || typeof t !== "object" || typeof t.v !== "number" || !isFinite(t.v)) { out.push(t); continue; }
+    if (t.v !== 0 && Math.abs(t.v) < 1e-12) t = { ...t, v: 0 }; /* 15.12 nuit : bruit de calcul (1,1e-16) ramené à 0 (derivcomp-3, translin-3) */
     const k = out.findIndex((u) => u && typeof u === "object" && typeof u.v === "number" && (u.v === t.v || Math.abs(u.v - t.v) <= 1e-9 * Math.max(Math.abs(u.v), Math.abs(t.v))));
     if (k < 0) { out.push(t); continue; }
     const m1 = String(out[k].m || "").trim(), m2 = String(t.m || "").trim();
