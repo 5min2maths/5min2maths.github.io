@@ -4,8 +4,14 @@ CH11|airepyr|patron-arete
 CH11|eq2disc|delta-nul
 CH11|eq2disc|formule-entiers (N2)
 CH11|eq2fact|carres-egaux
+CH11|eq2fact|direct-frac
 CH11|eq2fact|facteur-commun
 CH11|eq2fact|facteur-num
+CH11|eq2fact|frac-carresegaux
+CH11|eq2|facteur-frac
+CH11|eq2|frac-carrefacteur
+CH11|eq2|frac-facteurcommun
+CH11|eq2|frac-trois
 CH11|eq2|simplifier-interdit
 CH11|eq2|trois-facteurs
 CH11|eq2|trois-mix
@@ -146,6 +152,7 @@ CH12|ratden|conjugue
 CH12|ratden|largeur-exacte
 CH12|ratden|simplifier
 CH12|sys3|cafeteria
+CH12|sys3|frac-gauss
 CH12|sys3|fratrie
 CH12|sys3|gauss
 CH12|sysgraph|bougies
