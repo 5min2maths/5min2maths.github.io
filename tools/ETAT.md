@@ -183,6 +183,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **14.12 soir (/contenu, solutions non entières, branche agent/niveaux, non fusionnée)** : QUOTA_NE (engine.js) + 25 formes FRAC_NE
+  (ch1c_sys.js) : 11e N1 0 %, N2 22–28 %, N3 29–38 % ; 1re N1 21–29 %, N2 29–41 %, N3 49–94 % (avant : 0 % dans 19 cases sur 33).
+  Fraction à l'envers diagnostiquée partout (ensembles, couples) ; contrôle tests/difficulte.html. racinv-3 diversifié ; rac-1 non reproduit.
+  **À décider** : plafonds « tous chapitres vus » dépassés, 11 +4 Ko, 12 +7 Ko (non relevés) ; 1re N3 eqfrac 94 % à plafonner ?
+  Point 2 (vrais N3 de 1re) non fait (poids). Rapport archive/contenu_niveaux_14-12.md.
+
 - **14.12 (/contenu, un indice par forme, synthèse b4, branche agent/indices, non fusionnée)** : indicesForme (generators.js), indices
   dans les fichiers des générateurs. 11e CO : indices génériques 843/1196 → 0 ; 1re Collège 1028/1205 → 250 ; + 10e, 2e–4e Collège,
   France 6e–5e ; indices faux corrigés (valeurs, lettres, contextes d'un autre tirage). Contrôle : tests/enonces.html#section=indices.

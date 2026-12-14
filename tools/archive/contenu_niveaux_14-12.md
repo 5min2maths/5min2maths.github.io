@@ -81,8 +81,9 @@ france_ref --voir : 0 notion changée. suisse_ref : régénérée, changements l
 sys3 et racinv (1re).
 
 ## Reste / à décider
-1. **Poids (bloquant pour la suite)** : « 11, tous chapitres vus » 1'481 Ko > plafond 1'477 (+4) ; « 12, tous chapitres vus »
-   1'597 Ko > 1'592 (+5). Marge avant : 2 et 1 Ko. Ajout : ≈ 6 Ko gzip (FRAC_NE ≈ 4,5 Ko, moteur ≈ 1 Ko). Plafonds NON relevés.
+1. **Poids (bloquant pour la suite)** : après fusion de master fe5ae4c (indices de 1re, plafond 12 relevé de +5 Ko, reste 0) :
+   « 11, tous chapitres vus » 1'481 Ko > plafond 1'477 (+4 Ko) ; « 12, tous chapitres vus » 1'604 Ko > 1'597 (+7 Ko).
+   Ajout de ce travail : ≈ 6 à 7 Ko gzip (FRAC_NE ≈ 4,5 Ko, moteur et diagnostic ≈ 1 Ko, racinv). Plafonds NON relevés.
    Options : relever de +5 Ko (11) et +6 Ko (12), en plus des +5 Ko demandés pour les indices de 1re (recommandé : c'est
    le cœur de la décision du 13.12) ; ou compacter FRAC_NE (gain estimé 1 à 2 Ko, insuffisant) ; sans FRAC_NE, les formes
    existantes n'atteignent pas les cibles (11e eq1 N2–N3, eq2 / eq2fact / sys2 N3 ; 1re eq1, eqfrac N1, sys3 : 0 %).

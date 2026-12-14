@@ -935,7 +935,7 @@ indicesForme("sysprob", {
   const ASK = " Donne toutes les solutions, séparées par « ; » (valeurs exactes).", EX = " (valeur exacte).";
   const INV = (a, b) => "Fraction à l'envers : " + M(L(a, 0) + " = " + b) + " donne " + M("x = " + frac(b, a)) + " (on divise par le coefficient de " + M("x") + "), pas " + M(frac(a, b)) + ".";
   const inv = (v) => 1 / v, invS = (vs) => vs.map((v) => (isI(v) || v === 0 ? v : 1 / v));
-  const T = (f) => () => { for (let t = 0; t < 60; t++) { const q = f(); if (q) { q.co = [11, 12]; return q; } } return null; };
+  const T = (f) => () => { for (let t = 0; t < 60; t++) { const q = f(); if (q) { q.co = [11, 12]; return q; } /* classe exacte posée par Engine.build */ } return null; };
   const xs = (m, n) => M(L(m, 0) + " = " + n);
 
   // ---------- eq1 ----------

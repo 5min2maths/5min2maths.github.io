@@ -1735,11 +1735,11 @@ const Engine = {
       /* 14.12 (/contenu, décision de l'enseignant du 13.12 : solutions non entières) : équation ou système NU (« Résous … », solution
          numérique) : part visée de solutions non entières par classe × notion × niveau (QUOTA_NE) ; tirage refait jusqu'à obtenir le
          statut voulu, avec les formes fractionnaires FRAC_NE (src/ch1c_sys.js, paquet 11s) quand la notion n'en a pas assez. */
-      const pNE = quotaNE(id, level, prof || (typeof state !== "undefined" && state && state.profile) || null);
+      const pfNE = prof || (typeof state !== "undefined" && state && state.profile) || null, pNE = quotaNE(id, level, pfNE);
       if (pNE != null && wantNE === null) wantNE = ((((+seed || 0) * 0.6180339887498949 + level * 0.137) % 1) + 1) % 1 < Math.abs(pNE); /* décidé une fois (suite de Weyl sur la graine : part exacte même sur peu de tirages) ; les reprises (trivialité, réponse visible) gardent le statut */
       if (pNE != null && nuNE === null) nuNE = !!(q0 && solNue(q0)); /* reprises : une question NUE reste NUE */
       if (pNE != null && nuNE && (wantNE || pNE > 0)) { const want = wantNE, pool = typeof FRAC_NE !== "undefined" && FRAC_NE[id];
-        for (let j = 0; j < 16 && q0 && !(solNue(q0) && nonEntier(q0) === want); j++) { let c = null; if (want && pool && !(j % 2)) { try { c = pool(level); } catch (e) { c = null; } } q0 = c || tire0(); } }
+        for (let j = 0; j < 16 && q0 && !(solNue(q0) && nonEntier(q0) === want); j++) { let c = null; if (want && pool && !(j % 2)) { try { c = pool(level); if (c) c.co = [pfNE.grade]; /* forme de la classe servie (jamais « forme de 11e » en 1re) */ } catch (e) { c = null; } } q0 = c || tire0(); } }
       q = q0;
       q.q = tidy(q.q); q.sol = tidy(q.sol);
       if (trivialQ(q, k)) continue;
