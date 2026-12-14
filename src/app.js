@@ -3197,7 +3197,14 @@ function renderProblem(q, opt) {
     let nHint = typeof HINTS !== "undefined" && HINTS[q.id] ? plainTeX(HINTS[q.id]) : "";
     /* 26.11 (revue p5, n° 7) : profil français, indice de notion hors programme de la classe (quartiles en 4e) : version du collège ou rien */
     if (nHint && state.profile.system === "FR" && horsFRTexte(state.profile.grade, nHint)) nHint = typeof HINTS_FR_COL !== "undefined" && HINTS_FR_COL[q.id] ? plainTeX(HINTS_FR_COL[q.id]) : "";
-    let hint = tagged || (nx === q.parts.length - 1 && free.length ? free[Math.min(tries - 1, free.length - 1)] : nHint ? nHint /* 26.11 (revue p6, n° 10 : « Partie b) · » devant l'indice général de la notion, sans rapport avec b) : plus de « Partie b) » sans indice propre à la partie) */ : "Partie " + L + ") : relis bien ce qui est demandé, et fais un calcul à la fois. Les données utiles sont dans l'énoncé.");
+    /* 14.12 soir (commentaire de l'auteur, divcrit-4 : « trompé au c), j'ai eu un indice pour le b) ») : pour la dernière partie,
+       parmi les indices non marqués, celui qui partage le plus de termes avec la consigne de la partie (nombres, mots ≥ 5 lettres),
+       s'il se détache ; sinon l'ordre habituel. */
+    const mots = (t) => new Set((plainTeX(String(t)).toLowerCase().match(/\d{2,}|[a-zàâçéèêëîïôûùüœ]{5,}/g) || []));
+    const vise = (() => { if (nx !== q.parts.length - 1 || free.length < 2) return null; const P = mots(q.parts[nx].label);
+      const sc = free.map((x) => [...mots(x)].filter((w) => P.has(w)).length), m = Math.max(...sc);
+      return m > 0 && sc.filter((v) => v === m).length === 1 ? free[sc.indexOf(m)] : null; })();
+    let hint = tagged || (vise && !hintsShown.includes(vise) ? vise : nx === q.parts.length - 1 && free.length ? free[Math.min(tries - 1, free.length - 1)] : nHint ? nHint /* 26.11 (revue p6, n° 10 : « Partie b) · » devant l'indice général de la notion, sans rapport avec b) : plus de « Partie b) » sans indice propre à la partie) */ : "Partie " + L + ") : relis bien ce qui est demandé, et fais un calcul à la fois. Les données utiles sont dans l'énoncé.");
     /* 26.11 (revue p3, n° 9 : « Indice 2 · Partie a) · » identique à l'indice 1) : un indice déjà donné n'est pas renuméroté ;
        on passe à un indice de l'énoncé qui ne vise pas une autre partie, sinon on le donne comme rappel. */
     let rappel = false;
