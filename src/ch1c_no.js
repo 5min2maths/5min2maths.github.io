@@ -151,7 +151,7 @@
           { ctx: "entre-racines", guide: [GS("Premier entier après " + M("\\sqrt{" + p + "}") + " ?", lo, M(lo) + " (" + M(lo + "^2 = " + lo * lo) + ")."), GS("Dernier entier avant " + M("\\sqrt{" + q + "}") + " ?", hi, M(hi) + "."), GS("Combien ?", c, M(c) + ".")], traps: [TR(q - p - 1, "On compte les entiers entre les racines, pas entre " + p + " et " + q + "."), TR(c + 1, "Compte de " + lo + " à " + hi + " inclus.")] }); },
       () => { const k = R.int(4, 12), v = Math.ceil((k + 0.5) ** 2) - 1;
         return QN("Quel est le plus grand entier " + M("n") + " tel que " + M("\\sqrt{n} < " + k + "{,}5") + " ?", v, M("\\sqrt{n} < " + k + "{,}5 \\iff n < " + k + "{,}5^2 = " + String((k + 0.5) ** 2).replace(".", "{,}")) + " : " + M("n = " + v) + ".",
-          { ctx: "plus-grand-n", guide: [GS(M(k + "{,}5^2") + " = ?", (k + 0.5) ** 2, M(String((k + 0.5) ** 2).replace(".", "{,}")) + "."), GS("Plus grand entier en dessous ?", v, M(v) + ".")], traps: [TR(k * k, "C'est pour √n < " + k + " ; ici la borne est " + k + ",5."), TR(2 * k + 1, "On élève au carré, on ne double pas.")] }); },
+          { ctx: "plus-grand-n", guide: [GS(M(k + "{,}5^2") + " = ?", (k + 0.5) ** 2, M(String((k + 0.5) ** 2).replace(".", "{,}")) + "."), GS("Plus grand entier en dessous ?", v, M(v) + ".")], traps: [TR(k * k, k * k + " = " + k + "² : c'est la borne √n ≤ " + k + " ; ici la borne est " + k + ",5, élève-la au carré.") /* 14.12 (lecteur critique 10 ch6) : « c'est pour √n < 11 » était faux (√121 = 11) */, TR(2 * k + 1, "On élève au carré, on ne double pas.")] }); },
     ],
   };
 

@@ -207,6 +207,8 @@ function hintFit(h, q) {
    formes (relatifs, probabilités, critères de divisibilité…). Priorité : indice écrit dans la question > HINT_VAR > hintFit(HINTS).
    Une phrase de méthode, jamais la réponse ; les mêmes ctx servent en 9e, 10e, 11e, au Collège et en France. */
 const HINT_VAR = {
+  /* 14.12 (lecteur critique 14 ch5, q-probaxiomes-1-1) : l'indice général « Équiprobabilité : cas favorables ÷ cas possibles » menait au piège 1/6 pour un dé truqué */
+  probaxiomes: [[/^de-truque/, "Les faces ne sont pas équiprobables : appelle p la probabilité d'une face ordinaire, exprime les autres avec p, puis utilise que la somme des six probabilités vaut 1."]],
   /* 07.12 nuit (testeur FR ronde 6, n° 8 : indice général hors sujet pour ces formes) */
   eqfrac: [[/^diviser$/, "Divise les deux membres par le nombre devant la parenthèse, puis isole x."]],
   relrep: [[/^v27-rel-(gauche|alti)$/, "Sur la droite graduée, la distance entre deux nombres est le plus grand moins le plus petit ; à gauche, on soustrait."],
@@ -248,6 +250,8 @@ const HINT_VAR = {
     [/^(somme|produit)$/, "Deux dés : 36 issues équiprobables ; compte dans le tableau les cases qui conviennent."],
     [/^(pieces|deux-enfants)$/, "Fais l'arbre (2 branches à chaque étage) : toutes les issues sont équiprobables ; compte celles qui conviennent."],
     [/^(remise|urne-remise|nombres-proba)$/, "Avec remise, le 2e tirage se fait dans les mêmes conditions que le 1er : on multiplie les probabilités le long d'un chemin de l'arbre."],
+    /* 14.12 (lecteur critique 11e ch12, q-proba-2-1) : le 1er tirage est CONNU → on ne multiplie pas (l'indice général poussait dans le piège) */
+    [/^sans-remise-2e$/, "Sans remise, il reste une boule de moins au 2e tirage. Si le résultat du 1er tirage est déjà connu, on lit seulement la branche du 2e tirage qui en part."],
     [/^sans-remise/, "Sans remise, il reste une boule de moins au 2e tirage : on multiplie les probabilités le long du chemin."],
     [/^meme-couleur$/, "Plusieurs chemins réalisent l'événement : calcule chacun (produit le long du chemin), puis additionne."],
     [/^(tableau|venn|defauts)/, "Lis l'effectif (ou le pourcentage) de l'événement, puis divise par le total ; avec « ou », ne compte pas deux fois ceux qui sont dans les deux."],
@@ -610,6 +614,27 @@ function sceneKey(q) { const t = q ? String(q.q || "") + " " + (q.parts || []).m
 /* scène vue dans les 7 derniers jours (hors aujourd'hui exclu : aujourd'hui compte aussi) ; note une scène servie */
 function sceneStale(state, k) { const c = state && state.ctxDay; return !!(k && c && c["s:" + k] && c["s:" + k] >= addDays(day(), -6)); }
 function sceneNote(state, k) { if (k && state) (state.ctxDay = state.ctxDay || {})["s:" + k] = day(); }
+/* 13.12 soir (/contenu ; enseignant : « applique la règle N1 = automatisme », tous les systèmes) : N1 = automatisme de l'année
+   (une seule étape, méthode connue, données mâchées ; ni contexte long, ni « trouve l'erreur, puis… », ni calculatrice, ni deux
+   techniques enchaînées). Formes (ctx) retirées du niveau 1 et servies au niveau 2 (3 tirages sur 10 du niveau 2), par système
+   (« FR ») ou par classe (« FR9 », « CH11 ») ; les autres profils gardent leur tirage. Contrôle : tests/difficulte.html (cas
+   connus : tests/n1_auto_connus.js). Rapport : tools/archive/contenu_n1_automatisme_13-12.md. */
+const N1_VERS_N2 = {
+  /* 5e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
+  FR7: { aire1: ["compose"], angtri: ["double2", "proportion"], angtype: ["aiguille-minutes", "rapporteur-erreur"], automat: ["pyramide-mult"], dec10: ["erreur"], decadd: ["budget"], decmul: ["erreur", "tapis", "tissu"], diagr: ["v27-moy-saut"], disque: ["diametre-p"], distrib: ["dev-reduire"], divcrit: ["prochain-multiple"], eq1: ["eq-pb1"], filtre6: ["deux-criteres"], fracadd: ["budget", "erreur", "trois"], fractout: ["erreur"], hauteurs5: ["angle-hauteur"], mediatrice: ["perimetre-inverse"], motifs: ["plus-grande-etape", "quelle-etape", "suite-25"], multdiv: ["div-quotient"], parenth: ["erreur5", "sans-par"], pct: ["applique2"], perim: ["erreur"], prio: ["achat", "piscine", "taxi"], proba6: ["retrouver-effectif"], progcalc: ["expression", "remonter"], prop: ["nuage-coef"], reduire: ["red-erreur"], repere: ["sym-centre"], statfreq: ["angle"], tabform5: ["deux-tarifs"], uaire: ["comparer"], ulong: ["ruban"], vitesse: ["vit-duree"], volpave: ["escalier"] },
+  /* 4e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
+  FR8: { aire1: ["cadre", "perimetre-aire"], cos4e: ["adjacent", "angle", "hypotenuse"], dec10: ["inverse"], echelle: ["pave-reduit"], empil: ["compter-grand"], eq1: ["deuxcotes", "eq-pb2", "negatif"], eqfrac: ["croix", "diviser"], fracadd: ["manquant"], fracops: ["pb-frac4"], hauteurs5: ["obtus"], monomes: ["erreur"], ordgr: ["quotient"], pct: ["ecritures", "reste"], pow9: ["cube10-volume", "erreur"], premiers: ["compter-premiers", "pb-sachets", "simplifier-premiers"], probeq: ["pb-ax"], pyth: ["cerfvolant", "erreur", "mat"], pythfig: ["diag-carre"], pythrec: ["compter", "etagere", "trouverx"], quartiles: ["med-moy", "mediane-tableau"], racenc: ["calculatrice"], ratio: ["partconnue"], reduire: ["red-erreur", "red-perim", "red-valeur"], rel: ["moyenne"], reladd: ["erreur"], repere: ["longueur-lue", "pave3d"], thales4e: ["reciproque"], tradexpr: ["diff-prod-quot", "moitie-produit", "probleme-expr"], vol: ["canette", "conserve", "verre"], volcone: ["revol-diametre"] },
+  /* 3e : liste (c) du rapport tools/archive/analyse_automatismes_fr_13-12.md et marqueurs du contrôle (puis, erreur, calculatrice, arrondi) ; ≥ 3 formes gardées au N1 */
+  FR9: { affine: ["pente", "taxi", "velo"], agrand: ["aire-racine"], cos4e: ["rampe", "tapis", "toboggan"], distrib: ["coef-double-distrib", "double1", "erreur"], divcrit: ["conjonction", "engrenage"], echelle: ["erreur"], eq1: ["decimaux", "erreur", "parentheses", "pense-nombre"], eq2fact: ["direct-plus"], factor: ["erreur-mise", "maximal1", "parenthese"], fimg: ["image-poly"], fracops: ["div-entier", "parenthese", "pb-frac4", "priorite", "rebond", "somme-rel4"], litelab: ["age", "aire-restante", "magie", "phrase3", "taxi"], parenth: ["erreur"], pctvar: ["avant-hausse"], pow9: ["erreur"], premiers: ["conjonction", "pb-rectangle", "pb-sachets"], proba: ["cible", "erreur", "freq-estimer", "remise"], proba2: ["deux-chemins"], puiss: ["erreur"], pyth: ["cath-arrondi", "erreur", "hyp-arrondi", "terrain"], quartiles: ["med-moy", "mediane-trajet"], rac: ["arrondi-mm", "erreur"], reduire: ["red-valeur"], repere: ["aire-lue", "sym-centre"], sci: ["dist-km", "mg", "um"], thales4e: ["charpente"], thalesrec: ["compter", "etagere"], ucomp: ["alu", "coccinelle", "erreur", "fourmi", "paresseux", "tortue"], valnum: ["deux"], volcone: ["erreur", "generatrice"] },
+  /* CH11 : N1 déclarés dont la règle exécutable (tools/diff_attr.py) donne N2 (deux étapes ou piège), là où il reste ≥ 3 formes au N1 */
+  CH11: { eq2disc: ["ramener1"] },
+  /* CH12 : N1 déclarés dont la règle exécutable (tools/diff_attr.py) donne N2 (deux étapes ou piège), là où il reste ≥ 3 formes au N1 (les 51 autres du 13.12 attendent de nouveaux automatismes : rapport) */
+  CH12: { bicarre: ["un-x-negatif"], f2formes: ["lire-k"], ineqfrac: ["carre-num", "comparer-1"], sysgraph: ["egaliser"], transf: ["point"], trigrel: ["cos-vers-sin"] },
+};
+function n1VersN2(id, p) {
+  if (!p || p.track === "mp") return null; const a = (N1_VERS_N2[p.system] || {})[id] || [], b = (N1_VERS_N2[p.system + p.grade] || {})[id] || [];
+  return a.length || b.length ? a.concat(b) : null;
+}
 function horsCO(state, id, q) {
   const p = state && state.profile;
   /* forme réservée à certaines classes : q.co = classes CO / Collège (grade), q.mp = classes MP (25.11, src/defis_sec2.js) */
@@ -714,6 +739,15 @@ function calcNotion(id) {
   return n && n.theme in CALC_THEME ? CALC_THEME[n.theme] : true;
 }
 /* Pour une réponse précise : txt = consigne (énoncé + intitulé de la partie), own = déclaration "oui" | "non" éventuelle. */
+/* 13.12 soir : un résultat n'est exigé (N1–N2) que s'il s'écrit comme on l'admet (entier, décimal, fraction, a√b, aπ) ;
+   sinon (ln 8, intégrale…) l'élève doit pouvoir taper l'expression (« 3ln(2) »). Tolérance 1e-9 (valeurs stockées à 9 chiffres), dénominateurs ≤ 1000 (≤ 60 pour π et √c, c ≤ 50) : peu de faux « écrivables ». */
+function finEcrivable(v) {
+  if (typeof v !== "number" || !isFinite(v)) return false;
+  const rat = (x, D) => { for (let d = 1; d <= D; d++) { const n = Math.round(x * d); if (Math.abs(x * d - n) < 1e-9 * Math.max(1, Math.abs(x * d))) return true; } return false; };
+  if (rat(v, 1000) || rat(v / Math.PI, 60)) return true;
+  for (let c = 2; c <= 50; c++) { let sq = true; for (let f = 2; f * f <= c; f++) if (c % (f * f) === 0) { sq = false; break; } if (sq && rat(v / Math.sqrt(c), 60)) return true; }
+  return false;
+}
 function calcPermis(id, txt, spec, own) {
   if (own === "oui" || own === "non") return own === "oui";
   if (CALC_SANS.test(txt)) return false;
@@ -729,6 +763,19 @@ const polyLike = (n) => {
   if (n.t === "div") return polyLike(n.a) && Expr.vars(n.b).size === 0 && !/const|fn/.test(JSON.stringify(n.b));
   if (n.t === "pow") { const e = Expr.unpar(n.b); return polyLike(n.a) && e.t === "num" && Number.isInteger(e.v) && e.v >= 0; }
   return false;
+};
+/* 13.12 soir (commentaire demoalg-2 : « (n+4)² devrait pouvoir être accepté ») : « Complète : … = (…)² » ou « (…)x », « 9(…) » :
+   l'élève qui tape l'écriture entière, avec la parenthèse remplie, a juste (contrôlé dans checkAnswer : même structure,
+   puissance ou produit ; la forme développée reste refusée). spec.trou = gabarit avec « # » pour la parenthèse. */
+const trouForm = (sp, txt) => {
+  if (!sp || sp.kind !== "expr" || sp.trou || typeof Expr === "undefined") return;
+  const t = String(txt || ""); if ((t.match(/\\ldots/g) || []).length !== 1) return;
+  const m = /\\\(((?:(?!\\\)).)*?\\ldots(?:(?!\\\)).)*?)\\\)/s.exec(t); if (!m) return;
+  const side = m[1].split("=").find((x) => /\\ldots/.test(x)); if (!side) return;
+  let g = side.replace(/\\left|\\right|\\[,;!]|\\ /g, "").replace(/\\cdot/g, "*").replace(/[{}]/g, "").trim();
+  if (!/\(\\ldots\)/.test(g)) return; g = g.replace("(\\ldots)", "(#)");
+  if (g === "(#)" || /\\[a-zA-Z]/.test(g)) return;
+  try { Expr.parse(g.replace("#", sp.expr)); sp.trou = g; } catch (e) {}
 };
 const exprForm = (sp, txt) => {
   if (!sp || sp.kind !== "expr" || sp.form || typeof Expr === "undefined") return;
@@ -1379,16 +1426,23 @@ const Engine = {
     const txt0 = String(q.q || "");
     const mark = (sp, txt, own, step) => {
       if (!sp) return;
-      if (!step) exprForm(sp, txt);
+      if (!step) { exprForm(sp, txt); trouForm(sp, txt); }
       /* 26.11 (revue p3, n° 12, A11 : 0,309016994375 accepté pour « Donne la valeur exacte ») : valeur exacte demandée, pas
          d'arrondi prévu : un décimal de calculatrice est refusé (checkAnswer, src/expr.js) ; un décimal exact reste accepté. */
       if (sp.kind === "value" && !sp.round && /valeur exacte/i.test(txt) && !/approch|arrondi/i.test(txt)) sp.exact = true;
       /* 26.11 (revue p5, n° 14 : « … sous forme de fraction irréductible » acceptait 0,9375) : fraction demandée (spec.frac) */
       /* 04.12 : formulation française (« fraction simplifiée au maximum », src/fr_act.js voc4–voc6) reconnue aussi */
       if (!step && sp.kind === "value" && !sp.round && isFinite(sp.value) && !Number.isInteger(sp.value) && /fraction irréductible|fractions? simplifiées? au maximum|simplifie au maximum la fraction|sous forme (?:de|d'une) fraction/i.test(txt)) sp.frac = true;
+      /* 13.12 soir (enseignant : « format demandé toujours exigé ») : une fraction demandée dans l'énoncé exige le résultat sous ce
+         format, calculatrice permise ou non (avant : 6/8 et 1/2 + 1/4 acceptés quand la calculatrice était permise). */
+      if (sp.frac) sp.final = true;
       if (sp.kind !== "value" || sp.sci || sp.final) return;
       /* 02.12 (log-4 : « valeur exacte avec log ») : une valeur exacte demandée avec log ou ln s'écrit avec log ou ln (« log(3000) ») : pas de « résultat seul » */
-      if (calcPermis(id, txt, sp, own) === false && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
+      /* 13.12 soir (enseignant, commentaires litconv-1 et perim-2 ; tableau des cas validé) : calculatrice permise ≠ calcul tapé accepté.
+         Le calcul tapé n'est accepté qu'aux N3 et défis (vrais problèmes : la chaîne de calculs est une réponse) et quand un arrondi
+         est demandé (spec.round : le champ sert de calculatrice, π·3² au centième) ; aux N1 (automatismes) et N2 (application
+         directe), le résultat est exigé, sauf permission explicite de la question (own === "oui"). */
+      if ((calcPermis(id, txt, sp, own) === false || (!step && own !== "oui" && !sp.round && !(q.d >= 3) && finEcrivable(sp.value))) && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
     };
     mark(q.spec, txt0, q.calcul);
     (q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));
@@ -1641,21 +1695,30 @@ const Engine = {
       return { ...P, id, d: 4, seed, code, spec: { kind: "multi" }, hint: P.hints[0] }; }
     // Pas de question triviale (règle du 14.11 : la trivialité fait décrocher) : tirage refait, de façon
     // déterministe (même code → même question), jusqu'à 6 essais ; le dernier est gardé quoi qu'il arrive.
+    /* 13.12 soir (/contenu, règle « N1 = automatisme », enseignant) : tirage d une forme du niveau Lv (variantes ou générateur), en fonction pour
+       pouvoir écarter du niveau 1 les formes qui ne sont pas des automatismes et les servir au niveau 2 (table N1_VERS_N2). */
+    const tire = (Lv) => {
+        let vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][Lv]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][Lv]) || []);
+        /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js) : entrée réservée à certaines classes du CO (fonction marquée f.co) : retirée du
+           tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
+           autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
+        /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
+        /* 06.12 : entrée réservée au MA2 (f.ma2) : retirée du tirage de tout autre profil, dont MA1 et « sans choix » (leur tirage reste identique) */
+        if (vs.some((f) => f.ma2)) { const Pm = prof || (typeof state !== "undefined" && state && state.profile) || null; if (!isMA2(Pm)) vs = vs.filter((f) => !f.ma2); }
+        if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && ((f.co && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)) || (f.fr && P0.system === "FR" && f.fr.includes(P0.grade)))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
+        const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
+        return vk ? vs[vk - 1]() : GEN[id](Lv);
+    };
+    const mv = n1VersN2(id, prof || (typeof state !== "undefined" && state && state.profile) || null);
     let q, keep = null;
     for (let k = 0; k < 6; k++) {
       if (k) R.seed(seed * 7919 + level * 104729 + [...id].reduce((a, c) => a + c.charCodeAt(0), 0) + k * 15485863);
       // Variantes (variantes.js) : la forme d'origine ou une forme ajoutée, au hasard.
       /* 25.11 : VARX (variantes.js, audit 9e–10e) = formes ajoutées qui survivent aux modules de chapitre (ils vident VAR[id]). */
-      let vs = [].concat((typeof VAR !== "undefined" && VAR[id] && VAR[id][level]) || [], (typeof VARX !== "undefined" && VARX[id] && VARX[id][level]) || []);
-      /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js) : entrée réservée à certaines classes du CO (fonction marquée f.co) : retirée du
-         tirage des autres classes (leur tirage reste celui d'avant) ; f.only : pour sa classe, seules ces entrées (ni GEN ni les
-         autres). Profil : celui de la séance (make), sinon l'élève en cours (state, src/app.js). */
-      /* 03.12 soir (/contenu, 6e française « prête pour le test ») : même règle pour une classe française (fonction marquée f.fr = classes FR). */
-      /* 06.12 : entrée réservée au MA2 (f.ma2) : retirée du tirage de tout autre profil, dont MA1 et « sans choix » (leur tirage reste identique) */
-      if (vs.some((f) => f.ma2)) { const Pm = prof || (typeof state !== "undefined" && state && state.profile) || null; if (!isMA2(Pm)) vs = vs.filter((f) => !f.ma2); }
-      if (vs.some((f) => f.co || f.fr)) { const P0 = prof || (typeof state !== "undefined" && state && state.profile) || null, own = (f) => !!(P0 && ((f.co && P0.system === "CH" && P0.track !== "mp" && f.co.includes(P0.grade)) || (f.fr && P0.system === "FR" && f.fr.includes(P0.grade)))), mine = vs.filter((f) => (f.co || f.fr) && own(f)); vs = mine.some((f) => f.only) ? mine.filter((f) => f.only) : vs.filter((f) => !(f.co || f.fr) || own(f)); }
-      const only = vs.length > 0 && vs.every((f) => f.only), vk = only ? 1 + Math.floor(R.rand() * vs.length) : vs.length ? Math.floor(R.rand() * (vs.length + 1)) : 0;
-      q = vk ? vs[vk - 1]() : GEN[id](level);
+      let q0 = null;
+      if (mv && level === 2 && R.rand() < Math.min(0.3, 0.1 * mv.length) /* 13.12 soir : part proportionnelle (une forme déplacée = 10 %, 30 % au plus) ; 30 % fixes écrasaient les autres techniques (disque 5e) */) for (let j = 0; j < 40 && !q0; j++) { const c = tire(1); if (c && mv.includes(c.ctx)) q0 = c; }
+      if (!q0) { q0 = tire(level); if (mv && level === 1) for (let j = 0; j < 40 && q0 && mv.includes(q0.ctx); j++) q0 = tire(1); }
+      q = q0;
       q.q = tidy(q.q); q.sol = tidy(q.sol);
       if (trivialQ(q, k)) continue;
       if (!answerShown(q)) { keep = null; break; }
@@ -1673,6 +1736,12 @@ const Engine = {
     if (q.spec && q.spec.kind === "value" && /notation scientifique/.test(q.q) && !/^Calcule : /.test(q.q)) {
       q.spec = { ...q.spec, sci: true };
       if (!q.canon) { const e = Math.floor(Math.log10(Math.abs(q.spec.value)) + 1e-9), a = +(q.spec.value / 10 ** e).toFixed(8); q.canon = String(a).replace(".", ",") + "*10^" + e; }
+    }
+    /* 13.12 soir (corrige_valeur c12, N1 à choix numéroté) : le corrigé d'une question à choix numéroté cite la bonne option,
+       « Réponse : (2) non. », comme les choix plus anciens (« (2) symétrie axiale »), s'il ne cite pas déjà son numéro. */
+    if (q.choix && q.spec && q.spec.kind === "value" && Number.isInteger(q.spec.value) && typeof q.sol === "string" && !new RegExp("\\(" + q.spec.value + "\\)").test(q.sol)) {
+      const lab = new RegExp("<br>\\s*\\(" + q.spec.value + "\\)\\s*(?:&nbsp;)?\\s*([\\s\\S]*?)(?:<br|$)").exec(String(q.q || "")); /* jusqu'au <br> suivant : « < » peut être dans la formule */
+      if (lab && (lab[1].match(/\\\(/g) || []).length === (lab[1].match(/\\\)/g) || []).length && !/Écris son numéro|Tape/.test(lab[1])) q.sol = q.sol.replace(/\s*$/, "") + " Réponse : (" + q.spec.value + ") " + lab[1].trim().replace(/[.;]$/, "") + ".";
     }
     return { ...q, id, d: level, seed, code, hint: plainTeX((HINT_VAR_AVANT.has(id) && hintVar(id, q)) || q.hint || hintVar(id, q) || hintFit(HINTS[id], q)) };
   },

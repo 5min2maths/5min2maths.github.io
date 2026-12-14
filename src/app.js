@@ -293,7 +293,10 @@ const DIV_NOM = /^(\s*\(?(?:\\mathcal\{[A-Z]\}|\\Delta|[dD](?:_\{?\w+\}?|[0-9'])
 /* 13.12 (commentaire de l'auteur inter-1-5rikg5 : « e : y = −2x + 6 » rendu « ÷ ») : toute lettre qui nomme une droite ou une courbe
    (« e : y = … », « g : x = … », d′, h₁) garde son « : » ; « x : 4 = 3 » (division) n'est pas concerné (lettre suivie de y = ou x =). */
 const DIV_NOM2 = /^(\s*\(?[a-wzA-Z](?:_\{?\w+\}?|[0-9']|\\prime)?\)?\s*) : (?=[xy]\s*=)/;
-window.divSign = (t) => { const m = DIV_NOM.exec(t) || DIV_NOM2.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
+/* 14.12 (lecteurs de nuit : « f ÷ x ↦ … » en 11e et France 3e, « π ÷ 4x − 2y + z = 3 » en 3e Collège et Terminale) : un nom de
+   fonction ou de plan (lettre, \\pi, (AB)) suivi de « x ↦ » ou d'une équation en x, y, z garde son « : ». « x : 4 = 3 » reste ÷. */
+const DIV_NOM3 = /^(\s*\(?(?:\\pi|\\Pi|\\mathcal\{[A-Z]\}|[A-Z]{2}|[a-zA-Z](?:_\{?\w+\}?|[0-9']|\\prime)?)\)?\s*) : (?=\s*[a-z]\s*\\(?:long)?mapsto|[^=]*[xyz][^=]*=)/;
+window.divSign = (t) => { const m = DIV_NOM.exec(t) || DIV_NOM2.exec(t) || DIV_NOM3.exec(t); if (m) return m[1] + " \\mathrel{:} " + window.divSign(t.slice(m[0].length));
   return frThou(t.replace(/(\\text\{[^}]*\})|( : (?!\\;|;))/g, (m, txt) => txt || " \\div ")); };
 // Milliers par système (22.11, chantier seconde FR) : les générateurs écrivent 1\text{'}200 (usage suisse) ; pour un profil
 // français, la formule devient 1\,200 (espace fine). Sans effet tant que la France est masquée (SYSTEMS.FR commenté).
@@ -3398,7 +3401,15 @@ function diagPlus(q, v, text) {
     .replace(/\\d?frac\{[^{}]*\}\{[^{}]*\}/g, " ").replace(/\\sqrt(?:\[\d+\])?\{[^{}]*\}/g, " ").replace(/\^\{[^{}]*\}|\^-?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, " ").replace(/\d+\s*\/\s*\d+/g, " ");
   const nums = [], re = /(^|[^\d,.])([-−]?)(\d+(?:[.,]\d+)?)(?!\d)/g; let m;
   while ((m = re.exec(src))) nums.push((m[2] && !/[\p{L}\d)\]}]/u.test(m[1]) ? -1 : 1) * +m[3].replace(",", ".")); /* « −7 » unaire (après espace, « ( », « ; ») : négatif ; « x-2 » : 2 */
-  return isFinite(x) && Math.abs(x - q.spec.value) > 1e-9 && nums.some((n) => Math.abs(n - x) < 1e-9) ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de départ, pas le résultat (n'oublie aucun terme)." : null;
+  /* 14.12 (lectures de nuit, b6 : message dans 51 chapitres, souvent faux — quartiles, combinatoire, « nombre de départ » = l'inconnue) :
+     seulement si le résultat attendu est vraiment une SOMME de termes de l'énoncé, dont le nombre recopié (x + 1 ou 2 autres
+     nombres de l'énoncé = réponse) ; sinon pas de message générique (le « Pas tout à fait » ordinaire suit). Sonde tests/_pieges.html (8 graines,
+     toutes notions) : 1'487 cas sur des réponses quelconques avant, 114 avec la seule somme. */
+  const i0 = nums.findIndex((n) => Math.abs(n - x) < 1e-9);
+  if (!isFinite(x) || Math.abs(x - q.spec.value) <= 1e-9 || i0 < 0) return null;
+  const rest = nums.filter((n, i) => i !== i0), r = q.spec.value - x, eq = (u) => Math.abs(u - r) < 1e-9;
+  const somme = nums.length <= 5 && rest.some((n, i) => eq(n) || rest.some((p, j) => j > i && eq(n + p))); /* énoncé chargé (tableau, série, liste) : sommes fortuites, pas de message */
+  return somme ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de l'énoncé, pas le résultat (n'oublie aucun terme)." : null;
 }
 // « On le fait ensemble » : une sous-question à la fois ; juste ou non, on montre l'étape et on continue.
 /* 07.12 nuit : la réponse attendue (valeur) écrite dans un message ? On coupe le message avant la phrase qui la contient. */

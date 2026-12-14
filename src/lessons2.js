@@ -107,7 +107,7 @@ const LESSONS_V2 = {
     "On calcule \\(\\frac{AD}{AB}\\) et \\(\\frac{AE}{AC}\\). S'ils sont égaux (et les points dans le même ordre), alors \\((DE) \\parallel (BC)\\). S'ils sont différents, les droites ne sont pas parallèles.",
     ["\\(AD = 4\\), \\(AB = 10\\), \\(AE = 6\\), \\(AC = 15\\) : \\(\\frac{4}{10} = \\frac{6}{15} = 0{,}4\\), donc parallèles.",
       "\\(AD = 4\\), \\(AB = 10\\), \\(AE = 6\\), \\(AC = 14\\) : \\(0{,}4 \\ne 0{,}43\\), donc pas parallèles."],
-    "Les deux rapports doivent être construits de la même façon : petit côté sur grand côté."],
+    "Les deux rapports doivent être construits de la même façon : côté du petit triangle sur le côté correspondant du grand triangle (même sommet A)."], /* 14.12 (lecteur critique France 3e ch13) : « petit côté sur grand côté » est faux en configuration papillon */
   sysprob: ["Deux inconnues, deux équations", "Chaque information de l'énoncé donne une équation.",
     "On nomme les deux inconnues \\(x\\) et \\(y\\). On écrit une équation par information. On résout le système. On vérifie dans l'énoncé et on répond à la question posée.",
     ["Poules et lapins : 11 têtes et 30 pattes. \\(x + y = 11\\) et \\(2x + 4y = 30\\). En soustrayant deux fois la première : \\(2y = 8\\), donc 4 lapins et 7 poules."],
@@ -630,7 +630,7 @@ globalThis.RAPX = {
   /* 11.12 nuit (/contenu, formes des « Je sais… » de 9e) : conventions d'écriture (litelab, technique « Conventions d'écriture ») */
   RAPX.ch("litelab", /^(plus-court|puissance-qcm|sens|conv-carre|conv-parenth|erreur-ecriture)$/, "les conventions d'écriture.", ["Entre un nombre et une lettre, ou entre deux lettres, le point « · » est sous-entendu : \\(3a = 3 \\cdot a\\), \\(ab = a \\cdot b\\).", "\\(a^2 = a \\cdot a\\) (pas \\(2a\\)) et \\(a^3 = a \\cdot a \\cdot a\\).", "On écrit le nombre devant les lettres ; devant une parenthèse aussi, le « · » est sous-entendu : \\(2(a + b) = 2 \\cdot (a + b)\\)."], "\\(2 \\cdot a \\cdot 5 \\cdot a = 10a^2\\).");
   /* 10.12 (/contenu, « Je sais… » de 9e) : suites de nombres (litelab, formes suite-*) */
-  RAPX.ch("litelab", /^suite-/, "une suite de nombres.", ["Calcule les écarts entre deux nombres voisins (le suivant moins le précédent).", "Écarts égaux : on ajoute toujours le même nombre ; écarts qui changent : regarde comment ils changent, ou si l'on multiplie.", "Rang \\(n\\) : du 1<sup>er</sup> au \\(n\\)<sup>e</sup> nombre, on ajoute l'écart \\(n - 1\\) fois."], "\\(3 \;;\; 7 \;;\; 11\\) : écart 4 ; le 10<sup>e</sup> nombre vaut \\(3 + 9 \\cdot 4\\).");
+  RAPX.ch("litelab", /^suite-/, "une suite de nombres.", ["Calcule les écarts entre deux nombres voisins (le suivant moins le précédent).", "Écarts égaux : on ajoute toujours le même nombre ; écarts qui changent : regarde comment ils changent, ou si l'on multiplie.", "Rang \\(n\\) : du 1<sup>er</sup> au \\(n\\)<sup>e</sup> nombre, on ajoute l'écart \\(n - 1\\) fois."], "\\(3 \\;;\\; 7 \\;;\\; 11\\) : écart 4 ; le 10<sup>e</sup> nombre vaut \\(3 + 9 \\cdot 4\\).");
 // @paquet 11s — 06.12 soir (/contenu) : rappels de technique au vocabulaire commun (Suisse dès la 11e, France)
   /* vocabulaire commun (relu pour la France) : une entrée par système ; paquet 11s, chargé en Suisse dès la 11e et en France */
   RAPX.both("sci", /^(mg|nm|um|km6|dist-km|cm2|km2|mm2|km3|cm3|dm3|conv-renorm|conv-vitesse)$/, "convertir des unités.", ["Écris le préfixe en puissance de 10 : kilo \\(= 10^3\\), milli \\(= 10^{-3}\\), micro (µ) \\(= 10^{-6}\\), nano \\(= 10^{-9}\\).",

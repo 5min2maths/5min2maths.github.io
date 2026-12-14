@@ -317,7 +317,7 @@
     const [p, q] = pk(PQ), k = pk([12, 14, 18, 21, 24]), cnt = Math.floor(50 / q) - Math.ceil(20 / q) + 1;
     return CX(cx, PB("On veut simplifier la fraction " + M("\\frac{" + k * p + "}{" + k * q + "}") + " au maximum.",
       [["a) Numérateur de la fraction irréductible", p], ["b) Dénominateur de la fraction irréductible", q], ["c) Combien de fractions égales à celle-ci ont un dénominateur compris entre 20 et 50 (bornes comprises) ?", cnt]],
-      ["Simplifie en plusieurs fois si tu veux : par 2, par 3, par 7…", "c) Les fractions égales s'obtiennent en amplifiant : leurs dénominateurs sont les multiples de " + q + "."],
+      ["Simplifie en plusieurs fois si tu veux : " + (() => { const o = []; for (let n = k, p = 2; n > 1; p++) while (n % p === 0) { o.push("par " + p); n /= p; } return o.join(", "); })() + "." /* 14.12 (lecteur critique 9 ch8) : « par 7 » ne divisait pas toujours */, "c) Les fractions égales s'obtiennent en amplifiant : leurs dénominateurs sont les multiples de " + q + "."],
       "a) et b) " + M("\\frac{" + k * p + "}{" + k * q + "} = \\frac{" + p + "}{" + q + "}") + " (on divise par " + k + "). c) Multiples de " + q + " entre 20 et 50 : " + Array.from({ length: cnt }, (_, i) => (Math.ceil(20 / q) + i) * q).join(", ") + " : " + cnt + " fractions."));
   });
   PX("fractout", () => {
@@ -361,9 +361,11 @@
     const W = { recette: [g + " personnes", "g de farine", "œufs", "personnes", "a) Farine pour " + n2 + " personnes, en g", "b) Avec " + X((fa * n3) / g) + " g de farine, pour combien de personnes cuisine-t-on ?", "c) Œufs nécessaires pour " + n3 + " personnes", "Une recette pour " + g + " personnes demande " + X(fa) + " g de farine et " + X(oe) + " œufs."],
       sirop: [g + " litres", "ml de sirop", "citrons", "litres", "a) Sirop pour " + n2 + " litres de boisson, en ml", "b) Avec " + X((fa * n3) / g) + " ml de sirop, combien de litres de boisson prépare-t-on ?", "c) Citrons nécessaires pour " + n3 + " litres de boisson", "Pour " + g + " litres de boisson à la fête de l'école, on mélange " + X(fa) + " ml de sirop et le jus de " + X(oe) + " citrons, puis on complète avec de l'eau."],
       mur: [g + " m²", "briques", "sacs de mortier", "m²", "a) Briques pour " + n2 + " m² de mur", "b) Avec " + X((fa * n3) / g) + " briques, quelle surface de mur (en m²) peut-on monter ?", "c) Sacs de mortier nécessaires pour " + n3 + " m²", "Pour monter " + g + " m² de mur, un maçon utilise " + X(fa) + " briques et " + X(oe) + " sacs de mortier."] }[cx];
+    /* 14.12 (sonde des décimaux tronqués, « 9 · 0,333333 = 3 sacs ») : oe ÷ g sans écriture décimale finie → fraction irréductible */
+    const gq = ((a, b) => { while (b) [a, b] = [b, a % b]; return a; })(oe, g), OQ = Number.isInteger((oe / g) * 1000) ? N(oe / g) : "\\frac{" + oe / gq + "}{" + g / gq + "}";
     return CX(cx, PB(W[7], [[W[4], (fa * n2) / g], [W[5], n3], [W[6], (oe * n3) / g]],
       ["Passe par l'unité (1 " + (cx === "recette" ? "personne" : cx === "sirop" ? "litre" : "m²") + ") : divise par " + g + ", puis multiplie.", "b) Combien de fois " + N(fa / g) + " dans " + N((fa * n3) / g) + " ?"],
-      "Pour 1 " + (cx === "recette" ? "personne" : cx === "sirop" ? "litre" : "m²") + " : " + M(N(fa) + " \\div " + g + " = " + N(fa / g)) + " " + W[1] + " et " + M(oe + " \\div " + g + " = " + N(oe / g)) + " " + W[2] + ". a) " + M(n2 + " \\cdot " + N(fa / g) + " = " + N((fa * n2) / g)) + ". b) " + M(N((fa * n3) / g) + " \\div " + N(fa / g) + " = " + n3) + " " + W[3] + ". c) " + M(n3 + " \\cdot " + N(oe / g) + " = " + N(r6((oe * n3) / g))) + " " + W[2] + "."));
+      "Pour 1 " + (cx === "recette" ? "personne" : cx === "sirop" ? "litre" : "m²") + " : " + M(N(fa) + " \\div " + g + " = " + N(fa / g)) + " " + W[1] + " et " + M(oe + " \\div " + g + " = " + OQ) + " " + W[2] + ". a) " + M(n2 + " \\cdot " + N(fa / g) + " = " + N((fa * n2) / g)) + ". b) " + M(N((fa * n3) / g) + " \\div " + N(fa / g) + " = " + n3) + " " + W[3] + ". c) " + M(n3 + " \\cdot " + OQ + " = " + N(r6((oe * n3) / g))) + " " + W[2] + "."));
   });
   PX("change", () => {
     /* 26.11 soir (agent defisch) : euros, livres sterling (Londres), dollars (New York) */

@@ -57,7 +57,9 @@
         return QX("Soit " + M("n") + " un entier. On additionne " + k + " entiers consécutifs dont le " + (ref === "milieu" ? "nombre du milieu" : "plus " + ref) + " est " + M("n") + ". Écris cette somme sous forme réduite (en fonction de " + M("n") + ").", ex,
           M(terms + " = " + tex) + ".",
           { ctx: "consecutifs-" + ref, guide: [GX("Écris les " + k + " nombres et additionne-les (sans réduire).", ex, M(terms) + "."), GX("Réduis.", ex, M(tex) + ".")],
-            traps: [TX(k + "*n", "Il reste un terme constant : les écarts à n s'additionnent."), TX(k + "*n+" + (k * (k + 1)) / 2, "Le premier nombre est n + 0, pas n + 1."), c ? TX(exNeg, "Vérifie les signes : le " + (ref === "grand" ? "plus grand est n, les autres sont n − 1, n − 2…" : "plus petit est n, les autres sont n + 1, n + 2…")) : null] }); },
+            /* 14.12 (lecteur critique 12 ch3, q-tradalg-1-1) : « le premier nombre est n + 0 » s'affichait aussi quand n est celui du milieu ; et le piège
+               « kn » coïncidait avec la réponse (milieu) */
+            traps: [c ? TX(k + "*n", "Il reste un terme constant : les écarts à n s'additionnent.") : null, TX(k + "*n+" + (k * (k + 1)) / 2, ref === "petit" ? "Le premier nombre est n + 0, pas n + 1." : ref === "grand" ? "Le plus grand est n : les autres sont n − 1, n − 2…, pas n + 1, n + 2…" : "Le nombre du milieu est n : les autres se placent autour de lui (n − 1, n + 1…)."), c ? TX(exNeg, "Vérifie les signes : le " + (ref === "grand" ? "plus grand est n, les autres sont n − 1, n − 2…" : "plus petit est n, les autres sont n + 1, n + 2…")) : null] }); },
       /* chiffre des unités d'un multiple de n = 10k + c */
       () => { const c = ri(2, 9), a = pk([3, 4, 6, 7, 8, 9]), u = (a * c) % 10; if (u <= 1) return null;
         return QN("Un entier " + M("n") + " se termine par " + M(c) + " : on peut l'écrire " + M("n = 10k + " + c) + " (avec " + M("k") + " entier naturel). Par quel chiffre se termine " + M(a + "n") + " ?", u,
@@ -183,10 +185,11 @@
   const CE = {
     1: [
       /* conjecture « … est premier pour tout n » : plus petit contre-exemple */
-      () => { const F = pk(PRIMEF), p = pk(F.ps), f = F.f(p), n = firstFail(f, F.from); if (n === null || n < 2) return null; const v = f(n), sf = smallestFactor(v);
+      () => { const F = pk(PRIMEF), p = pk(F.ps), f = F.f(p), n = firstFail(f, F.from); if (n === null || n < 2 || n === F.from) return null; /* 13.12 : le premier essai échoue = trivial */ const v = f(n), sf = smallestFactor(v);
         return QN("Conjecture : « pour tout entier " + M("n \\ge " + F.from) + ", le nombre " + M(F.t(p)) + " est premier ». Quel est le plus petit contre-exemple " + M("n") + " ?", n,
           "On teste " + M("n = " + F.from) + ", " + M(F.from + 1) + "… : " + (n - F.from <= 7 ? [...Array(n - F.from + 1).keys()].map((i) => M(f(F.from + i))).join(", ") : [0, 1, 2].map((i) => M(f(F.from + i))).join(", ") + ", …, " + M(f(n - 1)) + " sont premiers") + ". Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + " n'est pas premier. Un seul contre-exemple suffit : la conjecture est fausse.",
-          { ctx: "premier-" + F.t(1).replace(/[^a-z0-9]/g, ""), guide: [GS("Calcule la valeur pour " + M("n = " + n) + ".", v, M(v) + "."), GS("Est-elle première ? Donne son plus petit diviseur premier.", sf, M(v + " = " + sf + " \\cdot " + v / sf) + "."), GS("Plus petit contre-exemple " + M("n") + " ?", n, M(n) + ".")],
+          { ctx: "premier-" + F.t(1).replace(/[^a-z0-9]/g, ""), guide: [GS("Commence par " + M("n = " + F.from) + " : que vaut " + M(F.t(p)) + " ?", f(F.from), M(f(F.from)) + (isP(f(F.from)) ? ", premier : on continue." : ".")), /* 13.12 soir (pas à pas mâché : l'étape donnait n) : l'élève cherche lui-même le premier n qui échoue */
+            GS("Continue avec " + M("n = " + (F.from + 1)) + ", " + M(F.from + 2) + "… jusqu'à une valeur qui n'est pas première. Plus petit contre-exemple " + M("n") + " ?", n, "Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + ", pas premier.")],
             traps: [TR(v, "On demande la valeur de n, pas celle de l'expression."), TR(n + 1, "Teste aussi les valeurs plus petites."), n - 1 >= F.from ? TR(n - 1, "Pour n = " + (n - 1) + ", on obtient " + f(n - 1) + ", qui est premier.") : null] }); },
       /* lequel est un contre-exemple */
       () => { const v = pk(["sq", "eq", "pair4"]);
@@ -274,13 +277,13 @@
       [/^critere-/, "Écris le calcul avec les chiffres a, b (c), regroupe les termes semblables, puis mets le nombre voulu en évidence."]]); }
   // ======================= demoalg : démontrer en algèbre (th. 5) =======================
   const DIVBANK = [
-    ["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour n = 0, on obtient 9 − 1 = 8"],
-    ["la différence des carrés de deux nombres pairs consécutifs", 4, "(2n + 2)^2 - (2n)^2 = 8n + 4 = 4(2n + 1)", "pour n = 0, on obtient 4 − 0 = 4"],
-    ["le nombre n^3 - n (n entier)", 6, "n^3 - n = (n - 1)n(n + 1)", "produit de trois entiers consécutifs ; pour n = 2, on obtient 6"],
-    ["le produit de trois entiers consécutifs", 6, "n(n + 1)(n + 2)", "un facteur pair et un multiple de 3 ; 1 · 2 · 3 = 6"],
-    ["le nombre (2n + 1)^2 - 1 (n entier)", 8, "(2n + 1)^2 - 1 = 4n(n + 1)", "n(n + 1) est pair ; pour n = 1, on obtient 8"],
-    ["le nombre n^2(n^2 - 1) (n entier)", 12, "n^2(n^2 - 1) = n \\cdot (n - 1)n(n + 1)", "multiple de 3 et de 4 ; pour n = 2, on obtient 12"],
-    ["le produit de quatre entiers consécutifs", 24, "n(n + 1)(n + 2)(n + 3)", "1 · 2 · 3 · 4 = 24"],
+    ["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour n = 0, on obtient 9 − 1 = 8", "8(n + 1) est toujours un multiple de 8"],
+    ["la différence des carrés de deux nombres pairs consécutifs", 4, "(2n + 2)^2 - (2n)^2 = 8n + 4 = 4(2n + 1)", "pour n = 0, on obtient 4 − 0 = 4", "4(2n + 1) est un multiple de 4, et 2n + 1 est impair"],
+    ["le nombre n^3 - n (n entier)", 6, "n^3 - n = (n - 1)n(n + 1)", "pour n = 2, on obtient 6", "parmi trois entiers consécutifs, il y a un nombre pair et un multiple de 3"],
+    ["le produit de trois entiers consécutifs", 6, "n(n + 1)(n + 2)", "1 · 2 · 3 = 6", "parmi trois entiers consécutifs, il y a un nombre pair et un multiple de 3"],
+    ["le nombre (2n + 1)^2 - 1 (n entier)", 8, "(2n + 1)^2 - 1 = 4n(n + 1)", "pour n = 1, on obtient 8", "n(n + 1) est pair, donc 4n(n + 1) est un multiple de 8"],
+    ["le nombre n^2(n^2 - 1) (n entier)", 12, "n^2(n^2 - 1) = n \\cdot (n - 1)n(n + 1)", "pour n = 2, on obtient 12", "(n − 1)n(n + 1) contient un multiple de 3 ; si n est pair, n² est multiple de 4, sinon n − 1 et n + 1 sont pairs : multiple de 3 et de 4"],
+    ["le produit de quatre entiers consécutifs", 24, "n(n + 1)(n + 2)(n + 3)", "1 · 2 · 3 · 4 = 24", "parmi quatre entiers consécutifs, il y a un multiple de 4, un autre nombre pair et un multiple de 3 : le produit est divisible par 4 · 2 · 3 = 24"],
   ];
   const DA = {
     1: [
@@ -329,7 +332,8 @@
       /* plus grand diviseur toujours présent */
       () => { const v = pk(DIVBANK);
         return QN("Quel est le plus grand entier qui divise toujours " + v[0].replace(/n\^3 - n|\(2n \+ 1\)\^2 - 1|n\^2\(n\^2 - 1\)/, (m) => M(m)) + " ?", v[1],
-          M(v[2]) + " ; " + v[3].replace(/(\d+) − (\d+) = (\d+)/, (m) => M(m.replace("−", "-"))) + " : le plus grand diviseur toujours présent est " + M(v[1]) + ".",
+          /* 14.12 (lecteur critique 12 ch3, q-demoalg-1-2) : le corrigé ne démontrait rien (« 1·2·3·4 = 24, donc 24 ») : justification (v[4]), puis l'exemple qui montre qu'on ne peut pas faire mieux */
+          M(v[2]) + " : " + v[4] + ". Et " + v[3].replace(/(\d+) − (\d+) = (\d+)/, (m) => M(m.replace("−", "-"))) + " : on ne peut pas faire mieux. Le plus grand diviseur toujours présent est " + M(v[1]) + ".",
           { ctx: "divbank-" + v[1] + "-" + v[0].length, guide: [GS("Calcule l'expression pour la plus petite valeur (ou les plus petits nombres) : résultat ?", v[1], v[3] + "."), GS("Démontre (" + M(v[2]) + ") : plus grand diviseur toujours présent ?", v[1], M(v[1]) + ".")],
             traps: [TR(v[1] / 2, "C'est un diviseur, mais pas le plus grand : écris l'expression sous forme factorisée."), TR(v[1] * 2, "Pour la plus petite valeur, on obtient " + v[1] + " : " + v[1] * 2 + " ne divise pas toujours.")] }); },
     ],

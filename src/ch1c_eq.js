@@ -247,7 +247,7 @@
       ["C = \\frac{5(F - 32)}{9}", "F", "9*c/5+32", "\\frac{9C}{5} + 32", [["Multiplie par 9 et divise par 5 : que vaut " + M("F - 32") + " ?", "9*c/5", "F - 32 = \\frac{9C}{5}"]], ["5*c/9+32", "Pour défaire « fois 5, divisé par 9 », on multiplie par 9 et on divise par 5."], "temperature"],
       ["M = \\frac{a + b}{2}", "b", "2*m-a", "2M - a", [["Multiplie par 2 : que vaut " + M("a + b") + " ?", "2*m", "a + b = 2M"]], ["m/2-a", "On multiplie par 2 (on ne divise pas)."], "milieu"],
       ["Q = m \\cdot c \\cdot (f - i)", "f", "q/(m*c)+i", "\\frac{Q}{mc} + i", [["Divise par " + M("m \\cdot c") + " : que vaut " + M("f - i") + " ?", "q/(m*c)", "f - i = \\frac{Q}{mc}"]], ["q/(m*c)-i", "On <b>ajoute</b> " + M("i") + " des deux côtés."], "chaleur"],
-      ["p \\cdot V = n \\cdot R \\cdot T", "T", "p*v/(n*r)", "\\frac{pV}{nR}", [], ["n*r/(p*v)", "On divise les deux membres par " + M("nR") + " : ce qui reste avec " + M("T") + " passe au dénominateur, pas l'inverse."], "gaz"],
+      ["p \\cdot V = n \\cdot R \\cdot T", "T", "p*v/(n*r)", "\\frac{pV}{nR}", [], ["n*r/(p*v)", "Tu as inversé la fraction : on divise les deux membres par " + M("nR") + ", qui passe au dénominateur ; " + M("pV") + " reste au numérateur." /* 14.12 (lecteur critique 12 ch5) : « ce qui reste avec T passe au dénominateur » était faux */], "gaz"],
     ],
     3: [
       ["A = \\pi r^2", "r", "sqrt(a/pi)", "\\sqrt{\\frac{A}{\\pi}}", [["Divise par " + M("\\pi") + " : que vaut " + M("r^2") + " ?", "a/pi", "r^2 = \\frac{A}{\\pi}"]], ["a/(2*pi)", "Le rayon est au carré : on divise par " + M("\\pi") + ", puis on prend la racine carrée."], "disque", true],
@@ -375,7 +375,7 @@
             traps: [TS([b - a], "Il y a deux cas : " + M(L(1, a) + " = " + b) + " <b>ou</b> " + M(L(1, a) + " = -" + b) + "."), TS([b * b - a], "On prend la racine carrée : " + M(L(1, a) + " = \\pm " + b) + ".")] }); },
       () => { let p, q; do { p = nz(-9, 9); q = nz(-9, 9); } while (p === q || p === -q);
         return Qs("Résous : " + M(T2(1, -(p + q), p * q) + " = 0") + "." + ASK, [p, q], "Deux nombres de somme " + M(-(p + q)) + " et de produit " + M(p * q) + " : " + M(-p) + " et " + M(-q) + ". " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + ", donc " + SS([p, q]) + ".",
-          { ctx: "trinome", guide: [GS("Factorise " + M("(x + a)(x + b)") + " : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ". Donne le plus petit.", Math.min(-p, -q), M(-p) + " et " + M(-q) + "."), GSet("Solutions de " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + " ?", [p, q], SS([p, q]) + " : les solutions sont les <b>opposés</b> des nombres trouvés.")],
+          { ctx: "trinome", guide: [GS("Factorise " + M("(x + a)(x + b)") + " : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ". Donne le plus petit.", Math.min(-p, -q), M(Math.min(-p, -q)) + " (l'autre est " + M(Math.max(-p, -q)) + ")."), /* 14.12 (lecteur critique 12 ch7) : l'étape demandait « le plus petit » et affichait les deux */ GSet("Solutions de " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + " ?", [p, q], SS([p, q]) + " : les solutions sont les <b>opposés</b> des nombres trouvés.")],
             traps: [TS([-p, -q], "Ce sont les nombres de la factorisation, pas les solutions : chaque facteur nul donne une solution de signe contraire.")] }); },
       () => { const a = nz(-9, 9);
         return Qs("Résous : " + M(T2(1, -2 * a, a * a) + " = 0") + "." + ASK, [a], M("(" + xm(a) + ")^2 = 0") + " : une seule solution, " + M("x = " + a) + ".",
@@ -413,7 +413,7 @@
      n'apparaissait qu'au niveau 2 ; niveau 1 : un trinôme à petits nombres de même signe (deux solutions entières). */
   E2F[1].push(() => { let p, q; const s = pk([1, -1]); do { p = R.int(1, 6); q = R.int(1, 6); } while (p === q || p * q === p + q); p *= s; q *= s;
     return Qs("Résous en factorisant : " + M(T2(1, -(p + q), p * q) + " = 0") + "." + ASK, [p, q], "Deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + " : " + M(-p) + " et " + M(-q) + ". " + M("(" + xm(p) + ")(" + xm(q) + ") = 0") + ", donc " + SS([p, q]) + ".",
-      { ctx: "trinome-simple", guide: [GS("Factorise : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ". Donne le plus petit.", Math.min(-p, -q), M(-p) + " et " + M(-q) + " : " + M("(" + xm(p) + ")(" + xm(q) + ")") + "."), GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [p, q], SS([p, q]) + ".")],
+      { ctx: "trinome-simple", guide: [GS("Factorise : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ". Donne le plus petit.", Math.min(-p, -q), M(Math.min(-p, -q)) + " (l'autre est " + M(Math.max(-p, -q)) + ") : " + M("(" + xm(p) + ")(" + xm(q) + ")") + "."), GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [p, q], SS([p, q]) + ".")],
         traps: [TS([-p, -q], "Ce sont les nombres de la factorisation, pas les solutions : chaque facteur nul donne une solution de signe contraire.")] }); });
 
   // ===================== eq2 : équations produit nul =====================
@@ -451,7 +451,7 @@
             traps: [TS([a, -Math.sqrt(k), Math.sqrt(k)], M("x^2 + " + k + " = 0") + " donne " + M("x^2 = -" + k) + ", impossible ; ce n'est pas " + M("x^2 - " + k) + "."), TS([-a], "Attention au signe : " + M("x - a = 0") + " donne " + M("x = a") + ", et " + M("x + a = 0") + " donne " + M("x = -a") + ".")] }); },
       () => { const k = R.int(2, 8), a = nz(-9, 9); if (Math.abs(a) === k) return EPN[2][3]();
         return Qs("Résous : " + M("(x^2 - " + k * k + ")(" + L(1, a) + ") = 0") + "." + ASK, [-k, k, -a], M("x^2 - " + k * k + " = (x - " + k + ")(x + " + k + ")") + " : trois solutions, " + SS([-k, k, -a]) + ".",
-          { ctx: "difference-carres", guide: [GS(M("x^2 - " + k * k + " = 0") + " : la solution positive ?", k, M("x = \\pm " + k) + "."), GSet("Toutes les solutions ?", [-k, k, -a], SS([-k, k, -a]) + ".")],
+          { ctx: "difference-carres", guide: [GS(M("x^2 - " + k * k + " = 0") + " : la solution positive ?", k, M("x = " + k) + " (et aussi " + M("x = -" + k) + ")."), GSet("Toutes les solutions ?", [-k, k, -a], SS([-k, k, -a]) + ".")],
             traps: [TS([k, -a], M("x^2 = " + k * k) + " a deux solutions : un nombre et son opposé.")] }); },
     ],
     3: [
@@ -858,7 +858,7 @@
       () => { const a = R.int(2, 7), b = pk([1, 3, 4, 9, 16]);
         return Qs("Résous : " + M("(x^2 - " + a * a + ")(x^2 + " + b + ") = 0") + "." + ASK, [-a, a], M("x^2 = " + a * a) + " donne " + M("\\pm " + a) + " ; " + M("x^2 = -" + b) + " est impossible.",
           { ctx: "produit", guide: [GSet("Quels facteurs peuvent s'annuler ? Solutions ?", [-a, a], SS([-a, a]) + " ; " + M("x^2 + " + b) + " est toujours positif.")],
-            traps: [TS([-Math.sqrt(b), Math.sqrt(b), -a, a], M("x^2 + " + b + " = 0") + " donne " + M("x^2 = -" + b) + ", impossible."), TS([a], "Et " + M(-a) + " ?")] }); },
+            traps: [TS([-Math.sqrt(b), Math.sqrt(b), -a, a], M("x^2 + " + b + " = 0") + " donne " + M("x^2 = -" + b) + ", impossible."), TS([a], "Il en manque une : " + M("x^2 = " + a * a) + " a deux solutions, une positive et une négative.")] }); },
       () => { const p = R.int(2, 6);
         return Qs("Résous : " + M(poly([1, 0, -2 * p * p, 0, p ** 4]) + " = 0") + "." + ASK, [-p, p], M("(x^2 - " + p * p + ")^2 = 0") + " : " + M("x^2 = " + p * p) + ", " + M("x = \\pm " + p) + ".",
           { ctx: "carre", guide: [GS("Pose " + M("X = x^2") + " : " + M("(X - \\ ?)^2 = 0") + ". Le nombre ?", p * p, M("X = " + p * p) + "."), GSet("Solutions ?", [-p, p], SS([-p, p]) + ".")],

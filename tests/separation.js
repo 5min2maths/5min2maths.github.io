@@ -75,7 +75,8 @@
   const keys = Object.keys(found), byScr = {};
   for (const k of keys) { const [pr, sc, lab] = k.split(" | "); const s = sc.startsWith("question") ? "questions" : sc; (byScr[pr + " · " + s] = byScr[pr + " · " + s] || new Set()).add(lab); }
   const detail = DETAIL;
-  /* 03.12 soir (/contenu, 6e française « prête pour le test », morceau fr6 de src/fr_act.js) : formes de 6e (q.fr = [6]) jamais
+  /* 13.12 soir (enseignant) : N1 = automatisme, ≥ 3 formes suffisent au N1 (techniques contrôlées aux N2–N3 seulement).
+  03.12 soir (/contenu, 6e française « prête pour le test », morceau fr6 de src/fr_act.js) : formes de 6e (q.fr = [6]) jamais
      servies hors de la 6e française ; en 6e, chaque notion prête : ≥ 3 techniques (TECH de 6e) et ≥ 4 formes par niveau, aucun
      résultat négatif, ni « irréductible » ; Jour J : chaque attendu de 6e rattaché (REF_FR) a sa ligne et une question. */
   const f6 = [];
@@ -89,7 +90,7 @@
           for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st6, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f6.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
             if (!(q.fr && q.fr.includes(6))) f6.push(id + "@" + d + " forme hors du morceau fr6 " + q.ctx); if (q.spec && q.spec.kind === "value" && q.spec.value < 0) f6.push(id + "@" + d + " résultat négatif");
             if (/irréductible/.test(q.q)) f6.push(id + "@" + d + " « irréductible » en 6e"); }
-          if (fm.size < 4 || tk.size < 3) f6.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (d === 1 ? fm.size < 3 : (fm.size < 4 || tk.size < 3)) f6.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const ids = Engine.catalog(st6.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const r of Referentiel.list(st6.profile, 6)) { if (!Referentiel.plan(st6.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f6.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f6.push("Jour J : pas de question " + r.code); }
       state = sv;
@@ -114,7 +115,7 @@
             if (!(q.fr && q.fr.includes(7))) f5.push(id + "@" + d + " forme hors du morceau fr5 " + q.ctx);
             if (!LOOSE.includes(id) && NEGX.test(String(q.q) + " " + String(q.sol || ""))) f5.push(id + "@" + d + " calcul de 4e avec un négatif " + q.ctx);
             if (/irréductible/.test(q.q)) f5.push(id + "@" + d + " « irréductible » en 5e"); }
-          if (fm.size < 4 || tk.size < 3) f5.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (d === 1 ? fm.size < 3 : (fm.size < 4 || tk.size < 3)) f5.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const ids = Engine.catalog(st5.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR5.includes(id)) f5.push(id + " : notion de 5e hors du morceau fr5");
       for (const r of Referentiel.list(st5.profile, 7)) { if (!Referentiel.plan(st5.profile, r).some(([i]) => ids.includes(i))) continue; const row = rows.find((x) => x.cid === "ref:" + r.code); if (!row) f5.push("Jour J : pas de ligne " + r.code); else if (!jjBuild(row, [2, 3, 1])) f5.push("Jour J : pas de question " + r.code); }
@@ -142,7 +143,7 @@
             if (H4.test(String(q.q) + " " + String(q.sol || ""))) f4.push(id + "@" + d + " hors programme de 4e " + q.ctx);
             if (id !== "quartiles" && /[ée]tendue/.test(String(q.q))) f4.push(id + "@" + d + " étendue (3e) " + q.ctx);
             if (/irréductible/.test(q.q)) f4.push(id + "@" + d + " « irréductible » en 4e"); }
-          if (fm.size < 4 || tk.size < 3) f4.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (d === 1 ? fm.size < 3 : (fm.size < 4 || tk.size < 3)) f4.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const ids = Engine.catalog(st4.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR4.includes(id)) f4.push(id + " : notion de 4e hors du morceau fr4");
       for (const id of ["cercthales", "milieux"]) if (ids.includes(id)) f4.push(id + " : notion retirée de la 4e (FR_HIDE) encore au catalogue");
@@ -174,7 +175,7 @@
             if (!(q.fr && q.fr.includes(9))) f3.push(id + "@" + d + " forme hors du morceau fr3 " + q.ctx);
             if (H3.test(String(q.q) + " " + String(q.sol || ""))) f3.push(id + "@" + d + " hors programme de 3e " + q.ctx);
             if (/simplifiée au maximum/.test(q.q)) f3.push(id + "@" + d + " « simplifiée au maximum » en 3e (irréductible)"); }
-          if (fm.size < 4 || tk.size < 3) f3.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (d === 1 ? fm.size < 3 : (fm.size < 4 || tk.size < 3)) f3.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const ids = Engine.catalog(st3.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR3.includes(id)) f3.push(id + " : notion de 3e hors du morceau fr3");
       for (const id of ["cercthales", "milieux", "ineq1", "vecgeo"]) if (ids.includes(id)) f3.push(id + " : notion retirée de la 3e (FR_HIDE) encore au catalogue");
@@ -207,7 +208,7 @@
           for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st10, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f10.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
             if (!(q.fr && q.fr.includes(10))) f10.push(id + "@" + d + " forme hors du morceau fr10 " + q.ctx);
             if (H10.test(String(q.q) + " " + String(q.sol || ""))) f10.push(id + "@" + d + " hors programme de 2nde " + q.ctx); }
-          if (fm.size < 4 || tk.size < 3) f10.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (d === 1 ? fm.size < 3 : (fm.size < 4 || tk.size < 3)) f10.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const ids = Engine.catalog(st10.profile).filter((c) => c.current).map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR10.includes(id)) f10.push(id + " : notion de 2nde hors du morceau fr10");
       for (const id of (FR_HIDE[10] || [])) if (ids.includes(id)) f10.push(id + " : notion retirée de la 2nde (FR_HIDE) encore au catalogue");
@@ -237,7 +238,7 @@
           for (let sd = 1; sd <= 40; sd++) { const q = Engine.make(st11, id, d, sd); fm.add(q.ctx); const k = hitT(T, q.ctx); if (k < 0) f11.push(id + "@" + d + " forme sans technique " + q.ctx); else tk.add(k);
             if (!(q.fr && q.fr.includes(11))) f11.push(id + "@" + d + " forme hors du morceau fr11 " + q.ctx);
             if (H11.test(String(q.q) + " " + String(q.sol || ""))) f11.push(id + "@" + d + " hors programme de 1re " + q.ctx); }
-          if (fm.size < 4 || tk.size < 3) f11.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
+          if (d === 1 ? fm.size < 3 : (fm.size < 4 || tk.size < 3)) f11.push(id + "@" + d + " : " + fm.size + " formes, " + tk.size + " techniques"); } }
       const cat = Engine.catalog(st11.profile).filter((c) => c.current), ids = cat.map((c) => c.id), rows = jjRefRows(ids) || [];
       for (const id of ids) if (!PRETFR11.includes(id)) f11.push(id + " : notion de 1re hors du morceau fr11");
       for (const id of (FR_HIDE[11] || [])) if (ids.includes(id)) f11.push(id + " : notion retirée de la 1re (FR_HIDE) encore au catalogue");

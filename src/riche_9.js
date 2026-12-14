@@ -65,17 +65,18 @@ const RICHU = (() => {
   // Diagramme en bâtons avec étiquettes.
   function bars(labels, values, ylab) {
     const max = Math.max(...values), n = values.length, w = 280 / n, top = Math.ceil(max / 5) * 5, H = 130;
-    let g = ln(30, 150, 315, 150) + ln(30, 150, 30, 12);
-    for (let v = 0; v <= top; v += top > 20 ? 5 : 2) { const y = 150 - (v / top) * H; g += ln(26, y, 315, y, "", "stroke=\"var(--line)\" stroke-width=\"0.6\"") + tx(23, y + 4, v, "f-txt", "end", 10); }
+    let g = ""; /* 14.12 (robot, trait masqué) : axes tracés APRÈS les barres, qui recouvraient l'axe horizontal */
+    for (let v = 0; v <= top; v += top > 20 ? 5 : 2) { const y = 150 - (v / top) * H; g += (v ? ln(26, y, 315, y, "f-grid", "stroke-width=\"0.6\"") : "") /* f-grid : grille derrière les barres, voulue (robot : « trait masqué ») */ /* 14.12 (robot, trait masqué) : pas de grille sur l'axe */ + tx(23, y + 4, v, "f-txt", "end", 10); }
     values.forEach((v, i) => { const hh = (v / top) * H; g += "<rect x=\"" + r6(34 + i * w + 4) + "\" y=\"" + r6(150 - hh) + "\" width=\"" + r6(w - 10) + "\" height=\"" + r6(hh) + "\" class=\"f-fill2\"/>" + tx(34 + i * w + w / 2 - 1, 166, labels[i], "f-txt", "middle", 11); });
+    g += ln(30, 150, 315, 150) + ln(30, 150, 30, 12);
     return svg(320, 176, g + (ylab ? tx(34, 10, ylab, "f-txt", "start", 10) : ""), "diagramme en bâtons");
   }
   // Diagramme circulaire : parts = [[étiquette, angle en degrés]].
   function pie(parts) {
     let a0 = -90, g = "";
     const cx = 160, cy = 95, r = 75, P = (a, rr = r) => [cx + rr * Math.cos((a * Math.PI) / 180), cy + rr * Math.sin((a * Math.PI) / 180)];
-    parts.forEach(([lab, ang], i) => { const a1 = a0 + ang, [x0, y0] = P(a0), [x1, y1] = P(a1), [lx, ly] = P(a0 + ang / 2, r * 0.62);
-      g += "<path d=\"M" + cx + " " + cy + " L" + r6(x0) + " " + r6(y0) + " A" + r + " " + r + " 0 " + (ang > 180 ? 1 : 0) + " 1 " + r6(x1) + " " + r6(y1) + " Z\" class=\"" + (i % 2 ? "f-fill2" : "f-shape2") + "\"/>" + tx(lx, ly + 4, lab, "f-txt", "middle", 11); a0 = a1; });
+    parts.forEach(([lab, ang], i) => { const a1 = a0 + ang, [x0, y0] = P(a0), [x1, y1] = P(a1), [lx, ly] = P(a0 + ang / 2, ang < 60 ? r + 16 : r * 0.62), ca = Math.cos(((a0 + ang / 2) * Math.PI) / 180), anc = ang < 60 ? (ca > 0.3 ? "start" : ca < -0.3 ? "end" : "middle") : "middle"; /* 14.12 (robot, diagr-2-w4c : « Jazz 36° » coupé par les bords d'un petit secteur) : petit secteur → étiquette dehors */
+      g += "<path d=\"M" + cx + " " + cy + " L" + r6(x0) + " " + r6(y0) + " A" + r + " " + r + " 0 " + (ang > 180 ? 1 : 0) + " 1 " + r6(x1) + " " + r6(y1) + " Z\" class=\"" + (i % 2 ? "f-fill2" : "f-shape2") + "\"/>" + tx(lx, ly + 4, lab, "f-txt", anc, 11); a0 = a1; });
     return svg(320, 190, g, "diagramme circulaire");
   }
   return { r6, N, Nk, A, T, u, Q, chf, pk, sh, g2, lcm, fr, fadd, fsub, fmul, fdiv, fv, ft, pd, X, ul, who, tab, VF, two, hm, dur, fmt, svg, tx, ln, pg, grid, bars, pie };
@@ -2070,7 +2071,7 @@ const RICHU = (() => {
   more("fractout", 2, B("fractout", 3, /rempli aux/, "capacite")); tech("fractout", 0, "trois-parts"); tech("fractout", 1, "reste-du-reste"); tech("fractout", 2, "tout-reste");
   const irr3 = () => { const g = pk([12, 14, 15, 18, 21, 24, 28, 36, 42, 45]), [a, b] = pk([[2, 3], [3, 4], [4, 7], [5, 6], [3, 8], [5, 9], [4, 9], [7, 8], [2, 7], [5, 7]]), n = g * a, d = g * b; if (d < 100) return null;
     return V("irr-3ch", "Rends la fraction " + M(F(n, d)) + " irréductible. Quel est le numérateur de la fraction obtenue ?", a,
-      "PGDC de " + n + " et " + d + " : " + M(g) + ". " + M(F(n, d) + " = " + F(n + " : " + g, d + " : " + g) + " = " + F(a, b)) + " (ou par étapes : par 2, par 3, par 7…).",
+      "PGDC de " + n + " et " + d + " : " + M(g) + ". " + M(F(n, d) + " = " + F(n + " : " + g, d + " : " + g) + " = " + F(a, b)) + " (ou par étapes : " + fct(g).flatMap(([p, e]) => Array(e).fill("par " + p)).join(", ") + ")." /* 14.12 (lecteur critique 9 ch8) : « par 7 » ne divisait pas toujours */,
       [GS("PGDC de " + n + " et " + d + " (ou plus grand diviseur commun) ?", g, M(g) + "."), GS("Numérateur irréductible ?", a, M(n + " : " + g + " = " + a) + " ; " + M(F(a, b)) + ".")],
       [TR(n / fct(g)[0][0], "Ce n'est pas encore irréductible : continue de simplifier."), TR(b, "C'est le dénominateur ; on demande le numérateur.")]); };
   const sommeT = () => { const [a, b] = pk([[3, 8], [2, 7], [4, 9], [5, 6], [3, 10], [5, 12], [7, 9], [4, 11]]), k = R.int(4, 13), s = (a + b) * k, dif = R.rand() < 0.4;
@@ -2829,7 +2830,7 @@ const RICHU = (() => {
       return CX(cx, PB("Écrire un nombre périodique (un seul chiffre qui se répète) sous forme de fraction.",
         [["a) Écris " + dg(c) + " sous forme de fraction (tape la fraction)", c / 9], ["b) Écris " + M(k + "{,}" + String(c).repeat(3) + "\\ldots") + " sous forme de fraction (tape la fraction)", (9 * k + c) / 9], ["c) Calcule " + M(k + "{,}" + String(c).repeat(3) + "\\ldots") + " − " + dg(d) + " sous forme de fraction (tape la fraction)", (9 * k + c - d) / 9]],
         [M("0{,}" + String(c).repeat(3) + "\\ldots = \\frac{" + c + "}{9}") + ".", "b) " + M(k + " = \\frac{" + 9 * k + "}{9}") + " : ajoute les deux fractions."],
-        "a) " + M("\\frac{" + c + "}{9}") + ". b) " + M(k + " + \\frac{" + c + "}{9} = \\frac{" + 9 * k + "}{9} + \\frac{" + c + "}{9} = \\frac{" + (9 * k + c) + "}{9}") + ". c) " + M("\\frac{" + (9 * k + c) + "}{9} - \\frac{" + d + "}{9} = \\frac{" + (9 * k + c - d) + "}{9}") + "."));
+        "a) " + M("\\frac{" + c + "}{9}") + ". b) " + M(k + " + \\frac{" + c + "}{9} = \\frac{" + 9 * k + "}{9} + \\frac{" + c + "}{9} = \\frac{" + (9 * k + c) + "}{9}") + ". c) " + M("\\frac{" + (9 * k + c) + "}{9} - \\frac{" + d + "}{9} = \\frac{" + (9 * k + c - d) + "}{9}" + ((9 * k + c - d) % 3 === 0 ? " = " + ((9 * k + c - d) % 9 === 0 ? (9 * k + c - d) / 9 : "\\frac{" + (9 * k + c - d) / 3 + "}{3}") : "")) + "." /* 14.12 (lecteur critique 9 ch8) : « 30/9 » laissé non simplifié */));
     }
     const c = pk([3, 6]), k = pk([1, 2]), e = pk([3, 6].filter((x) => x !== c)), g = (n) => { const q = n % 3 === 0 ? [n / 3, 3] : [n, 9]; return "\\frac{" + q[0] + "}{" + q[1] + "}"; };
     return CX(cx, PB("Simplifier : on écrit des nombres périodiques sous forme de fraction <b>irréductible</b>.",
@@ -2843,10 +2844,10 @@ const RICHU = (() => {
     /* 01.12 soir (enseignant : « magasins » écarté de la 9e, pourcentages successifs) : 3e contexte de 9e, trajets d'une classe */
     if (R.rand() < 0.5) { let f, dv, Nn; do { f = pk([[3, 8], [2, 5], [3, 10], [1, 4]]); dv = pk([0.2, 0.25, 0.3, 0.35]); Nn = pk([20, 24, 40, 60, 80]); } while (f[0] / f[1] + dv > 0.85 || (Nn * f[0]) % f[1] || !Number.isInteger(r6(Nn * dv)));
       const pa = r6((100 * f[0]) / f[1]), pv = r6(100 - pa - 100 * dv);
-      return CX("trajets", PB("Dans une école de " + M(N(Nn * 10)) + " élèves, " + M("\frac{" + f[0] + "}{" + f[1] + "}") + " des élèves viennent à pied, " + M(N(dv)) + " des élèves viennent en bus et les autres à vélo.",
+      return CX("trajets", PB("Dans une école de " + M(N(Nn * 10)) + " élèves, " + M("\\frac{" + f[0] + "}{" + f[1] + "}") + " des élèves viennent à pied, " + M(N(dv)) + " des élèves viennent en bus et les autres à vélo.",
         [["a) Pourcentage des élèves qui viennent à pied (%)", pa], ["b) Nombre d'élèves qui viennent en bus", r6(Nn * 10 * dv)], ["c) Pourcentage des élèves qui viennent à vélo (%)", pv]],
         ["Une fraction en % : divise le numérateur par le dénominateur, puis multiplie par 100.", "c) Le total fait 100 % : enlève les deux autres pourcentages."],
-        "a) " + M("\frac{" + f[0] + "}{" + f[1] + "} = " + N(f[0] / f[1]) + " = " + N(pa) + "\,\%") + ". b) " + M(N(dv) + " \cdot " + N(Nn * 10) + " = " + N(r6(Nn * 10 * dv))) + " élèves. c) " + M("100 - " + N(pa) + " - " + N(r6(100 * dv)) + " = " + N(pv)) + " %.")); }
+        "a) " + M("\\frac{" + f[0] + "}{" + f[1] + "} = " + N(f[0] / f[1]) + " = " + N(pa) + "\\,\\%") + ". b) " + M(N(dv) + " \\cdot " + N(Nn * 10) + " = " + N(r6(Nn * 10 * dv))) + " élèves. c) " + M("100 - " + N(pa) + " - " + N(r6(100 * dv)) + " = " + N(pv)) + " %.")); }
     const [n1, d1] = pk([[18, 24], [21, 28], [27, 36], [14, 20], [33, 44]]), dv = pk([0.7, 0.65, 0.8, 0.85]), p = pk([65, 72, 85, 90]), T = pk([40, 50, 60]);
     const pct = r6((100 * n1) / d1);
     return CX("test-trois", PB("Trois élèves comparent leurs résultats à un test : la première a réussi " + M("\\frac{" + n1 + "}{" + d1 + "}") + " du test, le deuxième " + M(N(dv)) + " du test et la troisième " + M(p + "\\,\\%") + ".",

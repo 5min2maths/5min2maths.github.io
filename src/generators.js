@@ -66,8 +66,11 @@ const colonBreak = (s) => {
   /* 07.12 nuit (testeur leçons FR, n° 4 : « F''(0) = 0 », « X² est une primitive », « X + 3 = x − (−3) », « I et −i ») : aussi
      les primes, une suite d'exposants ou d'arguments, un opérateur, ou « est / et / sont / vaut / ou » après la lettre seule. */
   const VAR = /^[a-zâçéèêëîïôûù](?:(?:['’″](?!\p{L}))+|[²³⁴]|\^\S+|_\S+|\([^)]*\))*\s*(?:[=<>≤≥≠+\-−·×÷]|(?:est|et|sont|vaut|ou)(?![\p{L}]))/u;
-  const up = (m, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : "<br>" + sp + c.toUpperCase();
-  return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g, up).replace(/([.!?]\s*(?:<\/[a-z]+>)?\s*)<br>(\s*)([a-zàâçéèêëîïôûù])/g, (m, pre, sp, c, o, all) => VAR.test(all.slice(o + m.length - 1)) ? m : pre + "<br>" + sp + c.toUpperCase()).replace(/\u2063/g, "");
+  /* 14.12 (lecteur Tle ch. 2 : « ⏎ G change de signe », la fonction g renommée) : toute lettre seule qui forme un mot est une
+     variable (« g change », « x augmente »), sauf les mots français d'une lettre (a, à, y). */
+  const SOLO = /^(?![aày](?![\p{L}\d]))[a-zâçéèêëîïôûù](?![\p{L}\d'’])/u, isVar = (x) => VAR.test(x) || SOLO.test(x);
+  const up = (m, sp, c, o, all) => isVar(all.slice(o + m.length - 1)) ? m : "<br>" + sp + c.toUpperCase();
+  return parts.join("").replace(/<br>\u2063(\s*)([a-zàâçéèêëîïôûù])/g, up).replace(/([.!?]\s*(?:<\/[a-z]+>)?\s*)<br>(\s*)([a-zàâçéèêëîïôûù])/g, (m, pre, sp, c, o, all) => isVar(all.slice(o + m.length - 1)) ? m : pre + "<br>" + sp + c.toUpperCase()).replace(/\u2063/g, "");
 };
 /* 26.11 (audit de vraisemblance, tests/vraisemblance.html) : un montant s'écrit avec deux décimales (« 2,50 CHF », « 0,80 € »),
    jamais « 2,5 CHF » (37 générateurs le faisaient). Appliqué aux textes des questions (Engine.build, sujets) ; jamais aux réponses. */

@@ -81,7 +81,7 @@
   ];
   const TV = {
     1: [
-      () => { const a = pk([1, -1, 2, -2, 3]), b = nz(-5, 5), c = R.int(-6, 6), x1 = R.int(-3, 2), x2 = x1 + R.int(2, 4), cs = [a, b, c], y1 = pv(cs, x1), y2 = pv(cs, x2), t = (y2 - y1) / (x2 - x1);
+      () => { const a = pk([1, -1, 2, -2, 3]), b = nz(-5, 5), c = R.int(-6, 6), x1 = R.int(-3, 2), x2 = x1 + R.int(2, 4), cs = [a, b, c], y1 = pv(cs, x1), y2 = pv(cs, x2), t = (y2 - y1) / (x2 - x1); if (Math.abs(t) <= 1) return null; /* 14.12 (robot) : taux 0 ou ±1 trivial */
         return QN("Calcule le taux de variation moyen de " + ftex(cs) + " entre " + M(x1) + " et " + M(x2) + ".", t, M("\\frac{f(" + x2 + ") - f(" + x1 + ")}{" + x2 + " - " + par(x1) + "} = \\frac{" + y2 + " - " + par(y1) + "}{" + (x2 - x1) + "} = " + fT(t)) + ".",
           { ctx: "polynome", guide: [GS("Calcule " + M("f(" + x1 + ")") + ".", y1, M("f(" + x1 + ") = " + y1) + "."), GS("Calcule " + M("f(" + x2 + ")") + ".", y2, M("f(" + x2 + ") = " + y2) + "."), GS("Taux : variation de " + M("f") + " divisée par variation de " + M("x") + ". Résultat ?", t, M("\\frac{" + (y2 - y1) + "}{" + (x2 - x1) + "} = " + fT(t)) + ".")],
             traps: [TR(y2 - y1, "Il faut encore diviser par l'écart des abscisses."), TR(y2 === y1 ? NaN : (x2 - x1) / (y2 - y1), "C'est l'inverse : variation de f divisée par variation de x."), TR(-t, "Attention à l'ordre : f(x₂) − f(x₁) avec x₂ − x₁, dans le même ordre.")] }); },
@@ -467,7 +467,7 @@
       () => { const s = pk([1, 2, 3, -1, -2, -3]), k = -3 * s * s, c = pk([1, 2]);
         return QN("Pour quelle valeur de " + M("k") + " la fonction " + M("f(x) = " + (c === 1 ? "" : c) + "x^3 + " + (c === 1 ? "" : c) + "kx") + " admet-elle un extremum local en " + M("x = " + s) + " ?", k, M("f'(x) = " + 3 * c + "x^2 + " + (c === 1 ? "" : c) + "k") + " ; " + M("f'(" + s + ") = " + 3 * c * s * s + " + " + (c === 1 ? "" : c) + "k = 0") + " donne " + M("k = " + k) + ".",
           { ctx: "parametre-extremum", guide: [GX(M("f'(x)") + " (avec " + M("k") + ") ?", 3 * c + "x^2 + " + c + "*k", M(3 * c + "x^2 + " + (c === 1 ? "" : c) + "k") + "."), GS(M("f'(" + s + ") = 0") + " : " + M("k") + " ?", k, M(k) + ".")],
-            traps: [TR(-k, "3x² + k = 0 donne k = −3x² : négatif."), TR(-s * s, "f'(x) = 3x² + k : facteur 3."), TR(-(s * s), "Le facteur 3 de 3x² compte.")] }); },
+            traps: [TR(-k, "Attention au signe : en isolant " + M("k") + " dans " + M("f'(" + s + ") = 0") + ", le terme " + M(3 * c * s * s) + " passe de l'autre côté."), TR(-s * s, "La dérivée de " + M((c === 1 ? "" : c) + "x^3") + " est " + M(3 * c + "x^2") + " : le facteur 3 compte.")] }); }, /* 14.12 (lecteur critique 14 ch3) : messages recopiés de « 3x² + k » alors que f'(x) = 6x² + 2k quand c = 2 ; doublon −s² retiré */
       () => { const s = R.int(1, 3), a = pk([1, 2]), cs = [a, 0, -2 * a * s * s, 0, 0], mn = -a * s ** 4;
         return QN("Quelle est la valeur minimale de " + ftex(cs) + " ?", mn, M("f'(x) = " + P2(dP(cs)) + " = " + 4 * a + "x(x - " + s + ")(x + " + s + ")") + " : minima en " + M("\\pm " + s) + ", maximum local en " + M(0) + ". " + M("f(" + s + ") = " + mn) + ".",
           { ctx: "degre4", guide: [GX(M("f'(x)") + " ?", tp(dP(cs)), M(P2(dP(cs))) + "."), GSet("Zéros de " + M("f'") + " ?", [-s, 0, s], M("-" + s) + ", " + M(0) + ", " + M(s) + "."), GS("Valeur minimale " + M("f(" + s + ")") + " ?", mn, M(mn) + ".")],
@@ -1255,7 +1255,7 @@
           "À gauche : " + M("(x^2)' = 2x") + ", pente " + M(2 * a) + " ; à droite : pente " + M(m) + ". Les deux pentes diffèrent : " + M("f") + " n'est pas dérivable en " + M(a) + " (point anguleux).",
           { ctx: "demi-tangentes", guide: [G("Pente " + (left ? "de " + M("x^2" + (b ? sg(b) : "")) + " en " + M(a) : "de la droite " + M("y = " + P2([m, cc]))) + " ?", v, M(v) + ".")],
             traps: [TR(left ? m : 2 * a, "C'est l'autre côté."), TR(left ? a * a + b : ya, "C'est la valeur f(" + T(a) + ") ; on demande une pente."), TR(left ? a : cc, left ? "La dérivée de x² est 2x." : "La pente est le coefficient de x.")] }); },
-      () => { const a = ri(-4, 2), b = a + pk([2, 4, 6, 3, 5]), p = -(a + b), q = nz(-8, 8), c = (a + b) / 2;
+      () => { const a = ri(-4, 2), b = a + pk([2, 4, 6, 3, 5]), p = -(a + b), q = nz(-8, 8), c = (a + b) / 2; if (c === 0 || c === 1) return null; /* 14.12 (robot, derivth-1-kmn : c = 1) */
         return QN("Soit " + M("f(x) = x^2" + (p ? (p < 0 ? " - " + (p === -1 ? "" : fT(-p)) : " + " + (p === 1 ? "" : fT(p))) + "x" : "") + sg(q)) + " sur " + M("[" + a + " \\,;\\, " + b + "]") + ". On a " + M("f(" + a + ") = f(" + b + ")") + ". Selon le théorème de Rolle, il existe " + M("c") + " dans " + M("]" + a + " \\,;\\, " + b + "[") + " avec " + M("f'(c) = 0") + ". Donne " + M("c") + " (fraction acceptée).", c,
           M("f(" + a + ") = f(" + b + ") = " + pv([1, p, q], a)) + " ; " + M("f'(x) = 2x" + sg(p)) + " s'annule en " + M("c = " + fT(c)) + ", qui est bien entre " + M(a) + " et " + M(b) + " (le sommet de la parabole).",
           { ctx: "rolle", guide: [G(M("f(" + a + ")") + " ?", pv([1, p, q], a), M(pv([1, p, q], a)) + " (et de même " + M("f(" + b + ")") + ")."), G("Zéro de " + M("f'(x) = 2x" + sg(p)) + " ?", c, M(fT(c)) + ".")],
@@ -1292,7 +1292,7 @@
             traps: [TSt([c], "Rolle garantit au moins une valeur ; ici, il y en a deux (symétriques)."), TSt([-k, k], "Ce sont les bornes, où f s'annule ; on cherche les zéros de f'."), TSt([0], "f'(0) = −" + T(k * k) + " ≠ 0.")] }); },
       () => { const radar = R.rand() < 0.5;
         if (radar) { const d = pk([12, 15, 18, 20, 24]), tmin = pk([8, 9, 10, 12]), v = (d * 60) / tmin, lim = pk([80, 100]); if (v <= lim) return null;
-          return QN("Sur l'autoroute, deux bornes de contrôle sont distantes de " + M(d + "\\text{ km}") + ". Une voiture les franchit à " + M(tmin + "\\text{ min}") + " d'intervalle. D'après le théorème des accroissements finis, à au moins un instant, son compteur indiquait exactement une vitesse : laquelle (en km/h) ?", v,
+          return QN("Sur l'autoroute, deux bornes de contrôle sont distantes de " + M(d + "\\text{ km}") + ". Une voiture les franchit à " + M(tmin + "\\text{ min}") + " d'intervalle. La vitesse y est limitée à " + M(lim + "\\text{ km/h}") + ". D'après le théorème des accroissements finis, à au moins un instant, son compteur indiquait exactement une vitesse : laquelle (en km/h) ?", v, /* 14.12 (lecteur critique 14 ch4) : la limite citée au corrigé et au piège n'était pas dans l'énoncé */
             "La position est dérivable ; entre les deux bornes, il existe un instant où la vitesse instantanée égale la vitesse moyenne : " + M("\\frac{" + d + "}{" + tmin + "} \\cdot 60 = " + D(v) + "\\text{ km/h}") + (v > lim ? ", au-dessus de la limite de " + lim + " km/h : excès de vitesse prouvé." : "."),
             { ctx: "radar-taf", guide: [G("Vitesse moyenne en km par minute ?", d / tmin, M(fT(d / tmin)) + "."), G("En km/h ?", v, M(D(v)) + ".")],
               traps: [TR(d / tmin, "Convertis en km/h : × 60."), TR(lim, "La limite n'est pas la vitesse prouvée : c'est la vitesse moyenne."), TR((d * tmin) / 60, "Vitesse = distance ÷ temps.")] }); }

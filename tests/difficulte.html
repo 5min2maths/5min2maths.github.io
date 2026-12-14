@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><meta name="budget" content="120000"><main id="app" style="display:none"></main><pre id="out">en cours</pre>
+<!doctype html><meta charset="utf-8"><meta name="budget" content="300000"><main id="app" style="display:none"></main><pre id="out">en cours</pre>
 <script>window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}</script>
 <script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/primaire.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
 <script src="difficulte_exp.js"></script>
@@ -30,6 +30,47 @@
       } }
   } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   document.getElementById("out").textContent = dump ? out.join("\n") : (fails.length ? "ÉCHEC " + fails.slice(0, 30).join(" | ") : "ok difficulté") + " : " + n + " tirages";
+})();
+</script>
+<script src="n1_auto_connus.js"></script>
+<script>
+/* 13.12 soir (/contenu, décision de l'enseignant : « applique la règle N1 = automatisme », tous les systèmes).
+   N1 = automatisme de l'année : une seule étape, méthode connue, données mâchées ; ni contexte long, ni « trouve l'erreur, puis… »,
+   ni calculatrice, ni enchaînement de deux techniques. Critères mesurés sur les tirages réels du niveau 1 (Engine.make(…, 1, graine),
+   30 graines par notion au programme de la classe) :
+     « étapes n »    : pas à pas (q.guide) de 3 étapes ou plus (une étape + le résultat = 2 au plus) ;
+     « long n »      : énoncé de plus de 160 caractères, formules comptées pour 1 et propositions de QCM (« 1) », « (1) ») retirées ;
+     « parties »     : question en plusieurs parties ;
+     « puis », « erreur », « calculatrice », « arrondi » : marqueurs dans l'énoncé (« sans calculatrice » permis).
+   Cas connus : tests/n1_auto_connus.js (clé classe|notion|forme → raison). Seuil : 0 nouveau cas ; un cas connu qui n'en est
+   plus un (forme corrigée, passée au N2 ou retirée) doit être RETIRÉ de la liste (ÉCHEC « à retirer ») : la liste ne peut que
+   diminuer, et N1_AUTO_MAX (nombre de cas) ne se relève jamais. Mode #n1dump : liste des cas observés (pour retirer ceux qui
+   sont réglés ; jamais pour en ajouter sans décision). */
+(function () {
+  const pre = document.getElementById("out"), prev = pre.textContent, fails = [], vus = {}, dump = /n1dump/.test(location.hash);
+  const CLS = ["FR7", "FR8", "FR9", "CH11", "CH12"], NS = 30, K = window.N1_AUTO_CONNUS || {};
+  const strip = (h) => String(h || "").replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const prose = (t) => t.split(/ 1\) | \(1\) /)[0].replace(/\\\([\s\S]*?\\\)/g, "§");
+  const MK = [["puis", /\bpuis\b/], ["erreur", /erreur/], ["calculatrice", /(?<![Ss]ans )calculatrice/], ["arrondi", /arrondi|au dixième|au centième|au millième/]];
+  const why = (q) => { const r = [], g = (q.guide || []).length, p = prose(strip(q.q));
+    if (g >= 3) r.push("étapes " + g); if (p.length > 160) r.push("long"); if ((q.parts || []).length >= 2) r.push("parties");
+    for (const [n, re] of MK) if (re.test(p)) r.push(n); return r; };
+  let n = 0;
+  try {
+    for (const cl of CLS) { const sys = cl.slice(0, 2), g = +cl.slice(2), prof = { system: sys, grade: g, track: "college" };
+      const st = Engine.newState(Object.assign({ minutes: 5 }, prof)); Engine.autoInit(st);
+      for (const c of Engine.catalog(prof).filter((c) => c.current && GEN[c.id])) for (let s = 1; s <= NS; s++) {
+        let q = null; try { q = Engine.make(st, c.id, 1, s); } catch (e) { fails.push(cl + " " + c.id + " EXC " + e.message); continue; }
+        if (!q) continue; n++; const k = cl + "|" + c.id + "|" + (q.ctx || "?"), w = why(q);
+        if (w.length) vus[k] = [...new Set([].concat(vus[k] || [], w.map((x) => x.replace(/ \d+$/, ""))))]; } }
+    const nouv = Object.keys(vus).filter((k) => !(k in K)), finis = Object.keys(K).filter((k) => !(k in vus));
+    if (nouv.length) fails.push("N1 non automatisme, " + nouv.length + " nouveau(x) cas : " + nouv.slice(0, 12).map((k) => k + " (" + vus[k].join(", ") + ")").join(" ; "));
+    if (finis.length) fails.push(finis.length + " cas connu(s) réglé(s), à retirer de tests/n1_auto_connus.js : " + finis.slice(0, 12).join(" ; "));
+    if (Object.keys(K).length > (window.N1_AUTO_MAX || 0)) fails.push("liste des cas connus plus longue que N1_AUTO_MAX (" + Object.keys(K).length + " > " + window.N1_AUTO_MAX + ") : elle ne peut que diminuer");
+  } catch (e) { fails.push("EXC " + e.message); }
+  const nb = Object.keys(vus).length;
+  if (dump) { pre.textContent = "N1DUMP " + JSON.stringify(Object.fromEntries(Object.keys(vus).sort().map((k) => [k, vus[k].join(", ")]))); return; }
+  pre.textContent = (fails.length ? "ÉCHEC " + fails.join(" | ") + " || " : "") + prev + " ; " + (fails.length ? "" : "ok ") + "N1 = automatisme : " + nb + " cas connus (à résorber), " + n + " tirages";
 })();
 </script>
 <script>

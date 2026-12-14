@@ -608,3 +608,9 @@ Morceaux (build.py RETIRE_0212) : commun 84 ids ; @1 10p ; @2 paquet 14 sans col
 **Poids** : 9e 1'129 → 1'082 (marge 4 → 51), 10e 1'332 → 1'289 (16 → 59), nouvel élève −48, 11e–2e et MP 1re–2e −42, France
 collège −42, lycée −21, MP 4e +6 (tout chargé, 6 segments). Plafonds inchangés.
 **Reste possible** : critère « catalogue » (la 9e garde 84 défis à cause des GEN communs de generators.js / gen2 / gen3).
+
+## Marge 9e + 5 Ko (14.12, décision de l'enseignant)
+Suite complète du 14.12 sur agent/contenu (erreurs mathématiques des lecteurs critiques, 60 corrections dans les générateurs,
++ fusion robot / « : ») : premier chargement 9e 1'134 Ko gzip > plafond 1'133 Ko (mesure 06.12 1'118 + marge 15), seul échec
+des 129 pages. Choix de l'enseignant : plafond 9e = 1'118 + 15 + 5 Ko (tests/poids.html, PLAFOND_KO[9]) ; l'allègement du
+premier chargement de la 9e est à confier à /entretien après l'ouverture. Les autres classes gardent leur marge commune.

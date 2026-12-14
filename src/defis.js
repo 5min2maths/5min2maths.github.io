@@ -38,7 +38,9 @@ const DEFX = (() => {
      décimale (523,075 · 100 = 52307,4999… en flottant). */
   const r1 = (v) => Math.round(+(v * 10).toPrecision(12)) / 10, r2c = (v) => Math.round(+(v * 100).toPrecision(12)) / 100;
 
-  const fx = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 12; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return frac(Math.round(v * d), d); return D(v); };
+  /* 14.12 (sonde des décimaux tronqués, fracops-4 « 4/5 + 0,2666666667 + 5/6 ») : au-delà de 12, un dénominateur sans écriture décimale finie (15, 18, 45…) donne aussi la fraction ; les décimaux finis restent décimaux. */
+  const fx = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 12; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return frac(Math.round(v * d), d);
+    for (let d = 13; d <= 120; d++) { let e = d; while (e % 2 === 0) e /= 2; while (e % 5 === 0) e /= 5; if (e > 1 && Math.abs(v * d - Math.round(v * d)) < 1e-9) return frac(Math.round(v * d), d); } return D(v); };
 
   const lnT = (m, h) => (m === 1 ? "" : m === -1 ? "-" : fx(m)) + "x" + (h ? (h < 0 ? " - " + fx(-h) : " + " + fx(h)) : "");
  /* mx + h réduit (27.11) */
@@ -207,7 +209,7 @@ const DEFX = (() => {
         return P("On considère " + M("E(x) = " + poly([k, -k * (r1_ + r2_), k * r1_ * r2_, 0])) + ".",
           [["a) Solutions de " + M("E(x) = 0") + " (séparées par « ; »)", SET([0, r1_, r2_])],
            ["b) Combien d'entiers " + M("x") + " de " + M("-10") + " à " + M("10") + " vérifient " + M("E(x) > 0") + " ?", pos]],
-          ["Mets " + k + "x en évidence (le signe compris), puis factorise le trinôme qui reste : deux nombres de produit " + r1_ * r2_ + " et de somme " + (r1_ + r2_) + ".",
+          ["Mets " + k + "x en évidence (le signe compris), puis factorise le trinôme qui reste : ses deux zéros ont pour produit " + r1_ * r2_ + " et pour somme " + (r1_ + r2_) + "." /* 14.12 (lecteur critique 12 ch6) : « deux nombres de produit 4 et de somme −5 » se lisait comme les nombres de (x + a)(x + b), de somme +5 : on dit « zéros » */,
            "E(x) = " + k + "x(" + xmT(r1_) + ")(" + xmT(r2_) + "). Pour b) : tableau de signes, sans oublier le signe de " + k + " devant."],
           M("E(x) = " + k + "x(" + poly([1, -(r1_ + r2_), r1_ * r2_]) + ") = " + k + "x(" + xm(r1_) + ")(" + xm(r2_) + ")") + ". a) " + M("x \\in \\{" + [0, r1_, r2_].sort((u, v) => u - v).join(" ; ") + "\\}") + ". b) Tableau de signes (" + (k > 0 ? "coefficient positif : " + M("E(x) > 0") + " entre les deux plus petites solutions et à droite de la plus grande" : "coefficient négatif : " + M("E(x) > 0") + " à gauche de la plus petite solution et entre les deux plus grandes") + ") : " + M(pos) + " entiers.");
       },
@@ -246,7 +248,7 @@ const DEFX = (() => {
         return P("On lance une balle vers le haut depuis le sol. Sa hauteur vaut " + M("h(t) = " + v + "t - 5t^2") + " (m, " + M("t") + " en s).",
           [["a) Durée du vol, jusqu'au retour au sol (s)", t1 + t2], ["b) Instants où la balle est à " + H1 + " m (séparés par « ; »)", SET([t1, t2])], ["c) Hauteur maximale (m)", hm]],
           ["Sol : h(t) = 0, factorise t(" + v + " − 5t). Pour b) : " + v + "t − 5t² = " + H1 + ", ramène tout d'un côté et divise par 5.",
-           "t² − " + (t1 + t2) + "t + " + t1 * t2 + " = 0 : deux nombres de produit " + t1 * t2 + " et de somme " + (t1 + t2) + ". La hauteur est maximale au milieu des deux instants."],
+           "t² − " + (t1 + t2) + "t + " + t1 * t2 + " = 0 : deux solutions de produit " + t1 * t2 + " et de somme " + (t1 + t2) + ". La hauteur est maximale au milieu des deux instants."],
           "a) " + M("t(" + v + " - 5t) = 0") + " : " + M("t = " + (t1 + t2)) + " s. b) " + M("t^2 - " + (t1 + t2) + "t + " + t1 * t2 + " = (t - " + t1 + ")(t - " + t2 + ") = 0") + " : " + M(t1) + " s (en montant) et " + M(t2) + " s (en descendant). c) Au milieu, " + M("t = " + D(s)) + " s : " + M("h = " + D(hm)) + " m.");
       },
     ],
@@ -330,7 +332,7 @@ const DEFX = (() => {
       () => { /* rectangle de périmètre donné, aire au moins A */
         let r1_, r2_; do { r1_ = ri(2, 9); r2_ = ri(r1_ + 3, 20); } while (false);
         const S = r1_ + r2_, A = r1_ * r2_;
-        return P("Un rectangle a un périmètre de " + M(2 * S) + " m. On note " + M("x") + " sa longueur (en m). On veut une aire d'au moins " + M(A) + " m².",
+        return P("Un rectangle a un périmètre de " + M(2 * S) + " m. On note " + M("x") + " la longueur d'un de ses côtés (en m). On veut une aire d'au moins " + M(A) + " m².",
           [["a) Plus petite valeur possible de x (m)", r1_], ["b) Plus grande valeur possible de x (m)", r2_], ["c) Aire maximale possible (m²)", (S / 2) ** 2]],
           ["L'autre côté mesure " + S + " − x, donc x(" + S + " − x) ≥ " + A + ".", "x² − " + S + "x + " + A + " ≤ 0 : factorise, puis signe (la parabole est sous l'axe entre ses zéros). L'aire est maximale pour un carré."],
           M("x(" + S + " - x) \\geq " + A + " \\iff x^2 - " + S + "x + " + A + " \\leq 0 \\iff (x - " + r1_ + ")(x - " + r2_ + ") \\leq 0") + " : " + M("x \\in [" + r1_ + " ; " + r2_ + "]") + ". c) Carré de côté " + M(D(S / 2)) + " : " + M(D((S / 2) ** 2)) + " m².");
@@ -2094,7 +2096,7 @@ const DEFX = (() => {
       let k, p, q, m; do { k = pk([2, 3, 4, 5]); p = R.nz(-6, 4); q = ri(p + 2, 9); m = R.nz(-8, 8); } while (q === 0 || p + q === 0 || m === p || m === q);
       return CXP("signe", P("On considère " + M("P(x) = " + k + "x^2" + sgn(-k * (p + q)) + "x" + sgn(k * p * q)) + ".",
         [["a) Somme des zéros de " + M("P"), p + q], ["b) Combien d'entiers " + M("x") + " vérifient " + M("P(x) < 0") + " ?", q - p - 1], ["c) " + M("P(" + m + ")"), k * (m - p) * (m - q)]],
-        ["Mets " + k + " en évidence, puis factorise : deux nombres de produit " + p * q + " et de somme " + (p + q) + ".", "k > 0 : P(x) est négatif seulement ENTRE ses zéros (exclus)."],
+        ["Mets " + k + " en évidence, puis factorise : les deux zéros ont pour produit " + p * q + " et pour somme " + (p + q) + ".", "k > 0 : P(x) est négatif seulement ENTRE ses zéros (exclus)."],
         M("P(x) = " + k + "(x" + sgn(-p) + ")(x" + sgn(-q) + ")") + ". a) " + M(p + " + " + pr(q) + " = " + (p + q)) + ". b) Entre " + M(p) + " et " + M(q) + " exclus : " + M(q - p - 1) + ". c) " + M(k + " \\cdot " + pr(m - p) + " \\cdot " + pr(m - q) + " = " + k * (m - p) * (m - q)) + "."));
     });
   ADD("modaff", "piscine",
@@ -2227,7 +2229,7 @@ const DEFX = (() => {
       return CXP("fleche", P("Une flèche tirée à l'arc suit une trajectoire parabolique " + M("y = ax^2 + bx + c") + " (" + M("x") + " : distance horizontale, " + M("y") + " : hauteur, en m). On mesure sa hauteur : " + xs.map(([x, y]) => M(D(y) + " \\text{ m}") + " à " + x + " m").join(", ") + ".",
         [["a) Coefficient " + M("a"), a], ["b) Hauteur de départ de la flèche (m)", c], ["c) Hauteur maximale (m)", k]],
         ["Trois points donnent un système de trois équations en a, b et c. Soustrais les équations deux à deux pour éliminer c.", "b) La hauteur de départ est y(0) = c. c) Sommet en x = −b ÷ (2a)."],
-        M("a = " + D(a) + ", \; b = " + D(r6(-2 * a * h)) + ", \; c = " + D(c)) + ". a) " + M(D(a)) + ". b) " + M(D(c)) + " m. c) Sommet en " + M("x = " + h) + " : " + M(k) + " m."));
+        M("a = " + D(a) + ", \\; b = " + D(r6(-2 * a * h)) + ", \\; c = " + D(c)) + ". a) " + M(D(a)) + ". b) " + M(D(c)) + " m. c) Sommet en " + M("x = " + h) + " : " + M(k) + " m."));
     });
   /* ---------- MP 2e (et France 2nde–Tle) : statistiques ---------- */
   ADD("stats", "notes6",
@@ -2804,7 +2806,7 @@ const DEFX = (() => {
         return Object.assign(P("Avec " + M(L) + " m de clôture, on délimite " + obj + " rectangulaire le long d'un mur : la clôture ne fait que trois côtés. On note " + M("x") + " la largeur (les deux côtés perpendiculaires au mur, en m).",
           [["a) Valeur de " + M("x") + " qui rend l'aire maximale (m)", x], ["b) Longueur du côté parallèle au mur (m)", L - 2 * x], ["c) Aire maximale (m²)", A]],
           ["A(x) = x(" + L + " − 2x) pour 0 < x < " + L / 2 + ".", "A'(x) = " + L + " − 4x : il s'annule en x = " + T(x) + " (+ puis −)."],
-          M("A(x) = " + L + "x - 2x^2, \; A'(x) = " + L + " - 4x = 0 \\iff x = " + D(x)) + ". a) " + M(D(x)) + " m. b) " + M(L + " - 2 \\cdot " + D(x) + " = " + D(L - 2 * x)) + " m. c) " + M(D(x) + " \\cdot " + D(L - 2 * x) + " = " + D(A)) + " m²."), { ctx: "potager" });
+          M("A(x) = " + L + "x - 2x^2, \\; A'(x) = " + L + " - 4x = 0 \\iff x = " + D(x)) + ". a) " + M(D(x)) + " m. b) " + M(L + " - 2 \\cdot " + D(x) + " = " + D(L - 2 * x)) + " m. c) " + M(D(x) + " \\cdot " + D(L - 2 * x) + " = " + D(A)) + " m²."), { ctx: "potager" });
       },
     ]
   });
