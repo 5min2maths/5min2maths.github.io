@@ -26,7 +26,7 @@ Deux indicateurs SÉPARÉS par classe du MUST (11e, 10e, 9e, 1re Collège, 2e Co
    Source absente ou périmée → « non mesuré », jamais comptée zéro.
 
 2. RÈGLES DE NIVEAU (% conforme, moyenne simple des composantes mesurées ; ne mélange pas « cassé » et « pas au bon niveau ») :
-     (1) grille N1–N3 : notions conformes selon la sonde de difficulté (suivi/difficulte/, tools/difficulte_nuit.py) ;
+     (1) classement N1–N3 relu à la main, exceptions écrites (tools/must.py, critère 3) ; la sonde de difficulté (suivi/difficulte/) n'est qu'une alerte affichée hors score (14.12 soir) ;
      (2) N1 = automatisme : part des formes de N1 sans marqueur (mêmes critères que tests/difficulte.html, mesurés par la sonde
          sur toutes les classes) ;
      (3) ≥ 3 vrais N3 par notion (tools/must.py, critère 3 ; seulement si les attributs de la classe sont relus) ;
@@ -220,6 +220,22 @@ def difficulte(cles):
     return (ok, tot, max(dates)) if tot else None
 
 
+def classement_relu(cles):
+    """14.12 soir (enseignant : « pour le niveau, c'était pas réglé en 11e ? ») : la conformité du classement N1–N3 = attributs
+    relus à la main (exceptions écrites, tools/must.py critère 3), pas la sonde heuristique (simple alerte, calibrage en janvier)."""
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import must
+        ok = tot = 0
+        for k in cles:
+            lu, n, nd, ok3, nn, man = must.attributs(k)
+            if n:
+                ok += lu; tot += n
+        return (ok, tot) if tot else (0, 1)  # classe pas encore relue : 0 % (« à relire »), pas « non mesuré »
+    except Exception:
+        return None
+
+
 def vrais_n3(cles):
     try:
         sys.path.insert(0, str(ROOT / "tools"))
@@ -297,7 +313,8 @@ def mesurer(relancer_sonde=True, reseau=True, n=30):
         # règles de niveau
         comp = {}
         d = difficulte(kd)
-        comp["grille N1–N3 (sonde de difficulté)"] = (d[0], d[1]) if d else None
+        comp["classement N1–N3 relu (exceptions écrites)"] = classement_relu(kd)
+        alerte = (d[0], d[1]) if d else None  # sonde heuristique : alerte affichée, hors score
         sx = [S["classes"][k] for k in ks if S and not S.get("perime") and k in S.get("classes", {}) and not S["classes"][k].get("erreur")]
         tot = lambda a, b: (sum(x[a] for x in sx), sum(x[b] for x in sx)) if sx and sum(x[b] for x in sx) else None
         n1 = tot("n1_non_auto", "n1_formes")
@@ -311,7 +328,7 @@ def mesurer(relancer_sonde=True, reseau=True, n=30):
         pcs = [100 * a / b for a, b in (v for v in comp.values() if v)]
         res["classes"][nom] = {"taux_pondere": pond, "taux_auto": auto, "categories": cats, "sources": src, "mesures": nmes, "exemples": ex,
                                "commentaires_non_traites": (C.get(nom, 0) if C is not None else None),
-                               "regles": {"score": round(sum(pcs) / len(pcs), 1) if pcs else None, "composantes": comp}}
+                               "regles": {"score": round(sum(pcs) / len(pcs), 1) if pcs else None, "composantes": comp, "alerte_sonde": alerte}}
     if C is not None and C.get("autre"):
         res["commentaires_autres"] = C["autre"]
     return res
@@ -397,8 +414,10 @@ def tableau(res):
     o.append("classe".ljust(12) + "score  " + " | ".join(noms))
     for nom, c in res["classes"].items():
         g = c["regles"]
-        cel = [("n.m." if v is None else f"{v[0]}/{v[1]} ({round(100 * v[0] / v[1])} %)") for v in g["composantes"].values()]
+        cel = [("n.m." if v is None else "à relire (0 %)" if tuple(v) == (0, 1) else f"{v[0]}/{v[1]} ({round(100 * v[0] / v[1])} %)") for v in g["composantes"].values()]
         o.append(nom.ljust(12) + (fmt(g["score"], 0) + " %" if g["score"] is not None else "n.m.").ljust(7) + " | ".join(cel))
+    o.append("Alerte (sonde heuristique de difficulté, hors score, à lire seulement) : " + ", ".join(
+        f"{nom} {c['regles']['alerte_sonde'][0]}/{c['regles']['alerte_sonde'][1]}" for nom, c in res["classes"].items() if c["regles"].get("alerte_sonde")))
     ex = {c: e for nom, x in res["classes"].items() for c, e in x["exemples"].items()}
     if ex:
         o += ["", "Exemples de la sonde (à vérifier avant de corriger) :"]
