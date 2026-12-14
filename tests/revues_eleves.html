@@ -45,6 +45,14 @@ Lot.section("revue26", { html: `<main id="app" style="width:360px"></main><pre i
     document.getElementById("p0").value = "0,99"; document.getElementById("check").click();
     ok(!/relis bien ce qui est demandé/.test(txt(document.getElementById("fb"))), "q-proba-4-4jp : plus d'indice générique (" + txt(document.getElementById("fb")).slice(0, 90) + ")");
 
+    /* 1 bis. 14.12 soir (commentaire de l'auteur, divcrit-4) : a) et b) justes, c) fausse, indices non marqués → l'indice qui parle de c) */
+    { const P2 = { id: "divcrit", d: 4, code: "t2", q: "On cherche les nombres 7 4 ■ ■.", parts: [{ label: "a) Combien de ces nombres sont divisibles par 45 ?", spec: { kind: "value", value: 2 } }, { label: "b) Le plus grand d'entre eux", spec: { kind: "value", value: 7470 } }, { label: "c) Combien sont divisibles par 36 ?", spec: { kind: "value", value: 3 } }],
+        hints: ["45 = 5 · 9 : le nombre doit finir par 0 ou 5 ET la somme de ses chiffres doit être un multiple de 9.", "36 = 4 · 9 : les deux derniers chiffres forment un multiple de 4, et la somme des chiffres est un multiple de 9."], sol: "s" };
+      renderProblem(P2, { eyebrow: "t", onDone: () => 0, onNext() {} });
+      document.getElementById("p0").value = "2"; document.getElementById("p1").value = "7470"; document.getElementById("p2").value = "5"; document.getElementById("check").click();
+      const f2 = txt(document.getElementById("fb"));
+      ok(/36 = 4/.test(f2) && !/45 = 5/.test(f2), "défi : partie c) fausse → indice de c) (" + f2.slice(0, 110) + ")"); }
+
     /* 2. Indices valables pour toutes les formes */
     const h1 = Engine.fromCode("decdiv-1-ond").hint;
     ok(!/^Diviser par un décimal/.test(h1) && /entiers/.test(h1), "decdiv-1-ond (÷ un entier) : indice général (" + h1.slice(0, 60) + ")");
