@@ -939,6 +939,20 @@ function masteryProof(att) {
     && !A.slice(-MASTER.last).some((x) => x[2] === 0);
 }
 
+/* 14.12 : pièges de même valeur numérique fusionnés (voir finalize). */
+function fusionPieges(traps) {
+  const out = [];
+  for (const t of traps) {
+    if (!t || typeof t !== "object" || typeof t.v !== "number" || !isFinite(t.v)) { out.push(t); continue; }
+    const k = out.findIndex((u) => u && typeof u === "object" && typeof u.v === "number" && (u.v === t.v || Math.abs(u.v - t.v) <= 1e-9 * Math.max(Math.abs(u.v), Math.abs(t.v))));
+    if (k < 0) { out.push(t); continue; }
+    const m1 = String(out[k].m || "").trim(), m2 = String(t.m || "").trim();
+    if (!m2 || m2 === m1 || out[k].fusion) continue;
+    out[k] = { ...out[k], fusion: true, m: !m1 ? m2 : "Deux erreurs mènent à ce résultat. " + m1 + (/[.!?]$/.test(m1.replace(/<[^>]+>|\\\)/g, "")) ? "" : ".") + "<br>Ou bien : " + m2 };
+  }
+  return out;
+}
+
 /* 07.12 nuit : décimaux de calculatrice des corrigés (« = 58,3333333333 » → « ≈ 58,33 »), voir finalize */
 /* 07.12 (testeur Suisse, non-régression, n° 2 : « 10^{-6} ≈ 0,000001 ») : une suite de zéros n'est pas une période */
 const longPeriodic = (f) => { const g = f.slice(0, -1); return /([1-9])\1\1$/.test(g) || /(\d\d)\1$/.test(g) && !/00$/.test(g) || /(\d\d\d)\1$/.test(f) && !/000$/.test(f) || "142857142857".includes(f.slice(0, 6)); };
@@ -1527,6 +1541,7 @@ const Engine = {
     /* 08.12 (2e série n° 3) : unité attendue lue dans le corrigé final (après €), comparée à l'unité tapée (checkAnswer) */
     const un = (sp, t, a) => { const k = !sp || sp.unit ? 0 : unitOf(t, sp, a); if (k) sp.unit = k; };
     un(q.spec, q.sol, q.q); (q.parts || []).forEach((x) => un(x.spec, q.sol, x.label)); (q.guide || []).forEach((g) => un(g.spec, g.sol, g.ask));
+    if (q.traps) q.traps = fusionPieges(q.traps); /* 14.12 : aussi ici, pour les questions qui ne passent pas par build (ex. stats-1 FR, note manquante) */
     return q;
   },
   make(state, id, d, seed, vary) {
@@ -1731,6 +1746,12 @@ const Engine = {
     if (q.traps) q.traps = q.traps.map((t) => ({ ...t, m: colonBreak(t.m) }));
     if (q.hints) q.hints = q.hints.map(colonBreak);
     if (q.traps && q.spec && q.spec.kind === "value") q.traps = q.traps.filter((t) => isFinite(t.v) && Math.abs(t.v - q.spec.value) > Math.max(q.spec.round || 0, 1e-6 * (Math.abs(q.spec.value) >= 1 ? Math.abs(q.spec.value) : Math.max(Math.abs(q.spec.value), 1e-300))));
+    /* 14.12 (pièges en double, indicateur de robustesse) : deux pièges qui donnent la MÊME valeur avec deux messages différents
+       (167 cas sur toutes les classes, presque tous des coïncidences du tirage : deux erreurs différentes mènent au même nombre).
+       Le diagnostic ne montrait que le premier, parfois le mauvais : on les fusionne en un seul piège qui nomme les deux erreurs
+       possibles ; un message répété à l'identique est simplement retiré. */
+    if (q.traps) q.traps = fusionPieges(q.traps);
+    if (q.guide) q.guide = q.guide.map((g) => (g && g.traps ? { ...g, traps: fusionPieges(g.traps) } : g));
     if (q.parts) q.parts = q.parts.map((p) => ({ ...p, label: colonBreak(tidy(p.label)) }));
     // Consigne de forme : « notation scientifique » contrôlée par le correcteur.
     if (q.spec && q.spec.kind === "value" && /notation scientifique/.test(q.q) && !/^Calcule : /.test(q.q)) {
