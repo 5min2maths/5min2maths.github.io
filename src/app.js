@@ -3401,7 +3401,15 @@ function diagPlus(q, v, text) {
     .replace(/\\d?frac\{[^{}]*\}\{[^{}]*\}/g, " ").replace(/\\sqrt(?:\[\d+\])?\{[^{}]*\}/g, " ").replace(/\^\{[^{}]*\}|\^-?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, " ").replace(/\d+\s*\/\s*\d+/g, " ");
   const nums = [], re = /(^|[^\d,.])([-−]?)(\d+(?:[.,]\d+)?)(?!\d)/g; let m;
   while ((m = re.exec(src))) nums.push((m[2] && !/[\p{L}\d)\]}]/u.test(m[1]) ? -1 : 1) * +m[3].replace(",", ".")); /* « −7 » unaire (après espace, « ( », « ; ») : négatif ; « x-2 » : 2 */
-  return isFinite(x) && Math.abs(x - q.spec.value) > 1e-9 && nums.some((n) => Math.abs(n - x) < 1e-9) ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de départ, pas le résultat (n'oublie aucun terme)." : null;
+  /* 14.12 (lectures de nuit, b6 : message dans 51 chapitres, souvent faux — quartiles, combinatoire, « nombre de départ » = l'inconnue) :
+     seulement si le résultat attendu est vraiment une SOMME de termes de l'énoncé, dont le nombre recopié (x + 1 ou 2 autres
+     nombres de l'énoncé = réponse) ; sinon pas de message générique (le « Pas tout à fait » ordinaire suit). Sonde tests/_pieges.html (8 graines,
+     toutes notions) : 1'487 cas sur des réponses quelconques avant, 114 avec la seule somme. */
+  const i0 = nums.findIndex((n) => Math.abs(n - x) < 1e-9);
+  if (!isFinite(x) || Math.abs(x - q.spec.value) <= 1e-9 || i0 < 0) return null;
+  const rest = nums.filter((n, i) => i !== i0), r = q.spec.value - x, eq = (u) => Math.abs(u - r) < 1e-9;
+  const somme = nums.length <= 5 && rest.some((n, i) => eq(n) || rest.some((p, j) => j > i && eq(n + p))); /* énoncé chargé (tableau, série, liste) : sommes fortuites, pas de message */
+  return somme ? "Il manque une partie du calcul : " + String(x).replace(".", ",") + " est un des nombres de l'énoncé, pas le résultat (n'oublie aucun terme)." : null;
 }
 // « On le fait ensemble » : une sous-question à la fois ; juste ou non, on montre l'étape et on continue.
 /* 07.12 nuit : la réponse attendue (valeur) écrite dans un message ? On coupe le message avant la phrase qui la contient. */
