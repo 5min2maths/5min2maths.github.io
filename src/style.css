@@ -1404,3 +1404,6 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 .ecran-ordi.ecran-2col .hub .door b { font-size: 1.18rem; }
 .ecran-ordi.ecran-2col .hub .door small { font-size: 0.9rem; }
 .ecran-ordi.ecran-2col .hub .door-badge { left: calc(50% + 34px); }
+
+/* 14.12 soir : valeurs d'une liste dans un énoncé (listBreak, src/generators.js) : étiquettes, jamais coupées */
+.qtext .qtag { display: inline-block; white-space: nowrap; padding: 0 8px; margin: 2px 1px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper, #fff); }

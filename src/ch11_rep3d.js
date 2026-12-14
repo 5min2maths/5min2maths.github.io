@@ -14,7 +14,9 @@
     pts.x = tr([a + 2, 0, 0]); pts.y = tr([0, b + 2, 0]); pts.z = tr([0, 0, c + 1.6]);
     for (const [k, v] of Object.entries(o.more || {})) pts[k] = tr(v);
     const edges = [["O", "x"], ["O", "y"], ["O", "z"], ["A", "B"], ["B", "C"], ["D", "E"], ["E", "F"], ["F", "G"], ["G", "D"], ["A", "E"], ["B", "F"], ["C", "G"]];
-    const marks = o.noDims ? [] : [["O", "A", String(a), -10, 4], ["O", "C", String(b), 0, 14], ["O", "D", String(c), -10, 0]];
+    /* 14.12 soir (commentaire de l'auteur, repere3d-1 : « 2 4 5 sur la figure, positionnement pas clair ») : cotes sur les arêtes
+       EXTÉRIEURES visibles (profondeur sur [CB] à droite, largeur sous [AB] devant, hauteur à gauche de [AE]), plus à l'intérieur des faces */
+    const marks = o.noDims ? [] : [["C", "B", String(a), 10, 6], ["A", "B", String(b), 0, 14], ["A", "E", String(c), -10, 0]];
     /* 05.12 (« O » et « F » superposés, repere3d-3-9z : pavé long et bas, F se projetait sur O) : fuyante choisie pour que
        deux sommets ne tombent jamais au même endroit du dessin */
     const sep = (k) => { const R2 = Object.values(pts).map((p) => [p[0] + k * p[1], p[2] + k * p[1]]); let m = Infinity; for (let i = 0; i < R2.length; i++) for (let j = i + 1; j < R2.length; j++) m = Math.min(m, Math.hypot(R2[i][0] - R2[j][0], R2[i][1] - R2[j][1])); return m; };
