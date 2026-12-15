@@ -837,7 +837,7 @@ const FORMATS = {
 };
 /* 15.12 (enseignant) : « ⚖️ Mixte » (automatisme, application, défi) = séance par défaut ; les autres formats plus rares
    (répartition sur 4 semaines simulées : tools/archive/app_commentaires_15-12.md). Avant : { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 }. */
-const WEEK = { mixte: 5, defi: 1, auto: 1, app: 1, revision: 1, visu: 1 };
+const WEEK = { mixte: 5, defi: 1, auto: 1, app: 1, revision: 1, visu: 2 }; /* 16.12 : visu 1 → 2 (avec Mixte à 5, la Visualisation tombait à ≈ 0,3–0,6 fois par semaine ; règle : environ une fois par semaine, tests/visu_seance.html) */
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
 
 // ---------- Mathélo : score de type Elo ----------

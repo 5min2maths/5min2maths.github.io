@@ -237,10 +237,13 @@ sec("stop", () => {
 
 // ---------- 12. Visite guidée : pas juste après le positionnement (rapport de testeur du 08.12) ----------
 sec("tour", () => {
-  fresh(PROFS[0][1], { placed: true, placedOn: today, history: [] }); screenHome(); if (document.getElementById("tour")) fail("visite guidée juste après le positionnement");
-  fresh(PROFS[0][1], { placed: true, placedOn: today, history: [{ date: today, n: 3, score: 2, t: 1 }] }); screenHome(); if (!document.getElementById("tour")) fail("visite guidée absente après la première séance");
-  fresh(PROFS[0][1], { placed: true, placedOn: addDays(today, -1), history: [] }); screenHome(); if (!document.getElementById("tour")) fail("visite guidée absente à l'ouverture suivante");
-  fresh(PROFS[0][1], { placed: true, placedOn: addDays(today, -1), tourDone: true }); screenHome(); if (document.getElementById("tour")) fail("visite guidée déjà vue, remontrée");
+  /* 16.12 : depuis le 15.12, quitter l'écran avec la visite affichée la compte comme vue (h(), src/app.js) : on retire la visite
+     restée à l'écran d'un cas avant le cas suivant (sinon le profil neuf suivant la reçoit déjà « vue ») */
+  const fr = (...a) => { const t = document.getElementById("tour"); if (t) t.remove(); return fresh(...a); };
+  fr(PROFS[0][1], { placed: true, placedOn: today, history: [] }); screenHome(); if (document.getElementById("tour")) fail("visite guidée juste après le positionnement");
+  fr(PROFS[0][1], { placed: true, placedOn: today, history: [{ date: today, n: 3, score: 2, t: 1 }] }); screenHome(); if (!document.getElementById("tour")) fail("visite guidée absente après la première séance");
+  fr(PROFS[0][1], { placed: true, placedOn: addDays(today, -1), history: [] }); screenHome(); if (!document.getElementById("tour")) fail("visite guidée absente à l'ouverture suivante");
+  fr(PROFS[0][1], { placed: true, placedOn: addDays(today, -1), tourDone: true }); screenHome(); if (document.getElementById("tour")) fail("visite guidée déjà vue, remontrée");
 });
 
 // ---------- 13. « de un », « de une » : élision à la source (rapport de testeur du 08.12 : « la section de un cône ») ----------
