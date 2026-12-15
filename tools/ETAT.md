@@ -63,7 +63,7 @@ Bilan du soir 15.12 (options recommandées CONFIRMÉES par l enseignant) : plafo
 (e) PRÉSENTATIONS PARENTS ET ENSEIGNANTS (enseignant, 15.12 soir : « il faudra insister sur tous ces angles ») : y expliquer le squelette
 (5 moments, échafaudage qui se retire) et ses appuis (recherche : entrelacement, exemple résolu, effet de rappel ; Singapour : modèle en barres ;
 réflexion : première ligne fausse, Qui a raison ?), gratuit et sans pression ; SEULEMENT ce qui est réalisé et fusionné (jamais de promesse).
-AGENTS : 2 en parallèle (15.12 soir : « 2 agents dès qu'un a fini ») ; le premier des 3 de ce soir qui finit n'est pas remplacé ; ensuite on relance pour en garder 2.
+AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possible ») ; les 3 en cours finissent sans remplacement, puis 1 seul (fusion + rapport avant le suivant).
 /contenu ensuite : ENTRELACEMENT (Révision, Jour J) puis pistes asiatiques, exemple résolu jumeau, estimation (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
 
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
