@@ -53,7 +53,7 @@ puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit
 la cause (lien écrit à la main), formes « première ligne fausse » et « Qui a raison ? » ; Pépite² gratuite et sans pression (aucune
 rétention par culpabilité ni par l'argent : pas de série à perdre, de gel, de duel, d'énergie).
 
-**DÉCIDÉ LE 15.12 SOIR (squelette `suivi/squelette_pedagogique_2026-12-15.md` = filtre pour RESSERRER ; date d'ouverture indicative, qualité d'abord)** :
+**DÉCIDÉ LE 15.12 SOIR (squelette `suivi/squelette_pedagogique_2026-12-15.md` = filtre pour RESSERRER ; LA DATE S ADAPTE AU CONTENU : qualité et objectifs tenus avant tout)** :
 leçons : manipulation seulement dans la leçon, rappel = théorie, « 📖 leçon complète » en calque (branche agent/lecons) ; /app EN TÊTE après sa tâche :
 (a) badges fondus dans les minéraux = cristal qui pousse facette par facette (petits badges = premières facettes, badges de thème = géodes, jamais perdu) ;
 (b) une seule carte « Ma semaine » (fondre Ta semaine dernière, Mon niveau) ; (c) « Leçon » en tête de séance / « Rappel » dans la question ; (d) format Mixte par défaut.
