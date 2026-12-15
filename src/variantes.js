@@ -1424,7 +1424,7 @@ VA("domaine", 2,
 
   // --- 10e : echelle (longueurs) ---
   VA("echelle", 2, [10],
-    () => { const E = R.pick([25000, 50000, 20000, 100000]), c = R.pick([3.4, 4.6, 7.2, 5.8, 9.5, 12.4]), v = r6((c * E) / 100000);
+    () => { const E = R.pick([25000, 50000, 20000, 200000]) /* 15.12 : plus de 1 : 100'000 (réponse = nombre de l'énoncé) */, c = R.pick([3.4, 4.6, 7.2, 5.8, 9.5, 12.4]), v = r6((c * E) / 100000);
       return QV("Sur une carte au " + M("1\\,:\\," + mille(E)) + ", un lac mesure " + M(dec(c)) + " cm de long. Quelle est sa longueur réelle, en km ?", v, M(dec(c) + " \\cdot " + mille(E) + " = " + mille(r6(c * E))) + " cm = " + M(dec(v)) + " km.",
         { ctx: "carte-reel", guide: [GS("Longueur réelle en cm ?", r6(c * E), M(mille(r6(c * E))) + " cm."), GS("En km (1 km = 100'000 cm) ?", v, M(dec(v)) + " km.")], traps: [TRAP(r6((c * E) / 1000), "1 km = 100'000 cm, pas 1'000 cm."), TRAP(r6((c * E) / 100), "Ça, ce sont des mètres.")] }); },
     () => { const E = R.pick([25000, 50000, 20000, 40000]), c = R.pick([4, 6, 8, 12, 14, 18]), km = r6((c * E) / 100000);
@@ -1671,7 +1671,8 @@ VA("domaine", 2,
           traps: TR([{ v: E / (c * n - a * m), s, m: M(a + "x \\cdot (-" + m + ") = -" + a * m + "x") + " : le signe « − » reste." }, { v: -s, s, m: "Attention au signe en divisant par " + M(D) + "." }]) }); },
   );
   // --- eqverif, niveau 2 ---
-  VA("eqverif", 2, [10],
+  /* 15.12 (/contenu niveau 10e) : aussi en 11e (rappel, N2 à une seule forme) ; verif-combien aussi au N3 de la 11e (plus bas) */
+  VA("eqverif", 2, [10, 11],
     () => { const m = R.int(2, 6), n = R.int(2, 7), L = [R.pick([-5, -3, -2]), 0, R.pick([1.5, 2.5]), R.pick([4, 6, 10])];
       return QV("Combien des nombres " + L.map((v) => M(dec(v))).join(" ; ") + " sont solutions de l'équation " + M(m + "(x - " + n + ") + x = " + (m + 1) + "x - " + m * n) + " ?", 4,
         "En développant, " + M(m + "x - " + m * n + " + x = " + (m + 1) + "x - " + m * n) + " : les deux membres sont égaux pour tout " + M("x") + ". Les 4 nombres sont solutions.",
@@ -1690,6 +1691,15 @@ VA("domaine", 2,
           traps: [TRAP(4 - nb, "Tu as compté celles qui ne sont <b>pas</b> vérifiées."), TRAP(4, "Pour chaque équation, calcule les <b>deux</b> membres.")].filter((x) => x.v !== nb && x.v > 0) }), { shownOk: true }); },
   );
   function x0s(a, t) { return a + " \\cdot (" + t + ")"; }
+  { const f = VARX.eqverif[2][VARX.eqverif[2].length - 1]; VARX.eqverif[3] = (VARX.eqverif[3] || []).concat([Object.assign(() => { const q = f(); if (q) q.co = [11]; return q; }, { co: [11] })]); } /* f.co : hors du tirage des autres classes (tirages inchangés en 10e et en France) */
+  /* 15.12 : N3 de la 11e (rappel), problème inverse avec une solution fractionnaire (verif-trouve du N2, en plus dur) */
+  { const g = () => { let m, k, al, ga, b; do { m = R.pick([2, 3, 4, 5]); k = R.nz(-7, 7); al = R.int(1, 4); ga = R.int(1, 4); b = R.nz(-9, 9); } while (al === ga || k % m === 0 || (m === 4 && k % 2 === 0) || al * k + b === 0 || al * k + b === ga * k);
+    const a = m * al, c = m * ga, L = al * k + b, d = L - ga * k, t = (k < 0 ? "-" : "") + "\\frac{" + Math.abs(k) + "}{" + m + "}", P = (n) => n + " \\cdot \\left(" + t + "\\right)";
+    return QV("Le nombre " + M(t) + " est solution de l'équation " + M(a + "x" + (b < 0 ? " - " + -b : " + " + b) + " = " + c + "x + d") + ". Que vaut " + M("d") + " ?", d,
+      M(P(a) + (b < 0 ? " - " + -b : " + " + b) + " = " + L) + " et " + M(P(c) + " = " + ga * k) + ", donc " + M("d = " + L + " - " + pa(ga * k) + " = " + d) + ".",
+      { ctx: "verif-frac", guide: [GS("Membre de gauche pour " + M("x = " + t) + " ?", L, M(P(a) + (b < 0 ? " - " + -b : " + " + b) + " = " + L) + "."), GS(M(P(c)) + " = ?", ga * k, M(ga * k) + "."), GS("Donc " + M("d") + " = ?", d, M("d = " + L + " - " + pa(ga * k) + " = " + d) + ".")],
+        traps: TR([{ v: L + ga * k, s: d, m: "On retire " + M(P(c)) + " du membre de gauche." }, { v: L, s: d, m: "C'est le membre de gauche ; il reste à retirer " + M(P(c)) + "." }]) }); };
+    VARX.eqverif[3].push(Object.assign(() => { const q = g(); if (q) q.co = [11]; return q; }, { co: [11] })); }
   // --- probeq, niveau 2 ---
   VA("probeq", 2, [10],
     () => { const C = R.pick([["ferme", "Dans une ferme, il y a des poules et des lapins : on compte %n têtes et %T pattes. Combien y a-t-il de poules ?", "poules", "lapins", 2, 4, 14, 30], ["tirelire", "Une tirelire contient %n pièces, des pièces de 2 CHF et des pièces de 5 CHF, pour un total de %T CHF. Combien y a-t-il de pièces de 2 CHF ?", "pièces de 2 CHF", "pièces de 5 CHF", 2, 5, 18, 36], ["entrees", "Un spectacle a accueilli %n spectateurs : des enfants à 15 CHF et des adultes à 25 CHF. La recette est de %T CHF. Combien y avait-il d'enfants ?", "enfants", "adultes", 15, 25, 40, 120]]);
