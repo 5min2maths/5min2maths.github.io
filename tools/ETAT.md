@@ -53,6 +53,12 @@ puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit
 la cause (lien écrit à la main), formes « première ligne fausse » et « Qui a raison ? » ; Pépite² gratuite et sans pression (aucune
 rétention par culpabilité ni par l'argent : pas de série à perdre, de gel, de duel, d'énergie).
 
+**DÉCIDÉ LE 15.12 SOIR (squelette `suivi/squelette_pedagogique_2026-12-15.md` = filtre pour RESSERRER ; date d'ouverture indicative, qualité d'abord)** :
+leçons : manipulation seulement dans la leçon, rappel = théorie, « 📖 leçon complète » en calque (branche agent/lecons) ; /app EN TÊTE après sa tâche :
+(a) badges fondus dans les minéraux = cristal qui pousse facette par facette (petits badges = premières facettes, badges de thème = géodes, jamais perdu) ;
+(b) une seule carte « Ma semaine » (fondre Ta semaine dernière, Mon niveau) ; (c) « Leçon » en tête de séance / « Rappel » dans la question ; (d) format Mixte par défaut.
+/contenu ensuite : pistes asiatiques (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
+
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
 (1) ~~0 TRI11~~ FAIT 13.12 (planches 11e VALIDÉES par l'enseignant 13.12 ; eqverif en rappel 11e laissé tel quel, enrichi à l'audit 10e) : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
 niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ; (2 bis) **passe « Si …, alors … »** (enseignant 13.12, commentaire
