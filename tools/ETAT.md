@@ -208,6 +208,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 nuit (/entretien poids, agent/entretien, PRÊT À FUSIONNER, build.py seul) : ordre JS regroupé par classes, VÉRIFIÉ : 41 cas
+  (chaque classe, + x + v, tout le code) = mêmes valeurs finales de toutes les clés ; riche_11b.js laissé en place (ordre de RICH,
+  départage de richChapter) ; suite 129 pages OK. −5,5 à −8,3 Ko gzip par classe : 9e 1'140 → 1'135 (plafond 1'138), 11e tous
+  chapitres vus 1'497 → 1'489 (1'496), les deux échecs de master résorbés. À DÉCIDER : plafonds (aucun touché ; garder recommandé),
+  registres écrasés ≈ 25–60 Ko gzip par classe (tools/archive/entretien_poids_16-12.md).
 - 15.12 nuit : branche **agent/lancement** (worktree 5min2maths-wt/lancement) = PLANCHE de la page parents pour l'OUVERTURE (méthode
   en 5 étapes, pratiques venues d'ailleurs : barres, cause de l'erreur, entrelacement, Qui a raison ?, exemple résolu, estimation) ;
   NE PAS FUSIONNER avant que ces fonctions soient réalisées (capture : suivi/planche_parents_lancement_2026-12-15.png). Touche sin
