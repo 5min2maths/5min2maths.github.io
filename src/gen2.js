@@ -134,8 +134,12 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
         || (y0 < 0 && y1 > 0 && Math.abs(cy - Y(0)) < 9) || (x0 < 0 && x1 > 0 && Math.abs(cx - X(0)) < 9)
         || TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])
         || (o.circles || []).some(([ccx, ccy, r]) => { const rx = X(ccx + r) - X(ccx), ry = Y(ccy) - Y(ccy + r), e = Math.hypot((cx - X(ccx)) / rx, (cy - Y(ccy)) / ry); return Math.abs(e - 1) * Math.min(rx, ry) < 10; });
-      let ok = cand.find(([sx, sy]) => !busy(px + sx * 11, py + sy * 11)), far = 0;
-      if (!ok) { ok = cand.find(([sx, sy]) => !busy(px + sx * 17, py + sy * 17)); if (ok) far = 6; } // coins proches pris : un cran plus loin
+      /* 15.12 (robot : « (−1 ; 1) » de la leçon inter coupé par la droite) : on teste toute la LARGEUR de l'étiquette, pas seulement
+         son coin (une étiquette longue s'étend vers l'extérieur du point et pouvait chevaucher une courbe plus loin). */
+      const wL = String(s).replace(/<[^>]+>/g, "").length * 6.3;
+      const busyL = (sx, sy, f) => { if (busy(px + sx * (11 + f), py + sy * (11 + f))) return true; const cy = sy < 0 ? py - 11 - f : py + 12 + f; for (let k = 6; k <= wL; k += 7) if (busy(px + sx * (7 + f + k), cy)) return true; return false; };
+      let ok = cand.find(([sx, sy]) => !busyL(sx, sy, 0)), far = 0;
+      if (!ok) { ok = cand.find(([sx, sy]) => !busyL(sx, sy, 6)); if (ok) far = 6; } // coins proches pris : un cran plus loin
       // 30.11 : coins pris (point au bord du cadre, sur un cercle et un segment) : au-dessus, en dessous, à gauche, à droite.
       const ax = [[0, -1, px, py - 10, "middle"], [0, 1, px, py + 18, "middle"], [-1, 0, px - 9, py + 4, "end"], [1, 0, px + 9, py + 4, "start"]].find(([sx, sy, tx0, ty0, an]) => ty0 > 12 && ty0 < H - 2 && (an !== "start" || px < W - 24) && (an !== "end" || px > 24) && !busy(px + sx * 12, py + sy * 12));
       if (ax && !ok) { g += t(ax[2], ax[3], s, "f-txt", ax[4], 12); return; }
@@ -152,8 +156,10 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
           for (const F of fns) for (let qx = cx - 8; qx <= cx + 8; qx += 0.5) { const xv = Xi(qx); if ((F.from !== undefined && xv < F.from) || (F.to !== undefined && xv > F.to)) continue; const v = F.f(xv); if (isFinite(v)) m = Math.min(m, Math.hypot(qx - cx, Y(v) - cy)); }
           if (TB.some((q) => cx + 5 > q[0] && cx - 5 < q[2] && cy + 6 > q[1] && cy - 6 < q[3])) m = 0; return m; };
         const all = [[1, -1], [-1, -1], [1, 1], [-1, 1]].filter(([sx, sy]) => (sx > 0 ? px < W - 24 : px > 24) && (sy < 0 ? py > 18 : py < H - 18));
-        let best = null; for (const [sx, sy] of all) for (const d of [11, 17]) { const v = gap(px + sx * d, py + sy * d); if (!best || v > best[0] + 0.5) best = [v, sx, sy, d]; }
-        if (best && best[0] > gap(px + o2[0] * 11, py + o2[1] * 11)) { o2 = [best[1], best[2]]; far = best[3] > 11 ? 6 : 0; }
+        /* 15.12 : dégagement mesuré sur toute la largeur de l'étiquette (busyL ci-dessus) */
+        const gapL = (sx, sy, d) => { let m = gap(px + sx * d, py + sy * d); const cy = sy < 0 ? py - d : py + d + 1; for (let k = 6; k <= wL; k += 7) m = Math.min(m, gap(px + sx * (d - 4 + k), cy)); return m; };
+        let best = null; for (const [sx, sy] of all) for (const d of [11, 17]) { const v = gapL(sx, sy, d); if (!best || v > best[0] + 0.5) best = [v, sx, sy, d]; }
+        if (best && best[0] > gapL(o2[0], o2[1], 11)) { o2 = [best[1], best[2]]; far = best[3] > 11 ? 6 : 0; }
       }
       g += t(px + o2[0] * (7 + far), o2[1] < 0 ? py - 7 - far : py + 16 + far, s, "f-txt", o2[0] > 0 ? "start" : "end", 12);
     });
@@ -254,6 +260,18 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
     const lt = lab; // valeur seulement si on la donne (sinon la figure révélerait la réponse)
     g += '<circle cx="' + cx + '" cy="' + cy + '" r="3" class="f-dot"/>' + (lt ? t(cx + 40 * Math.cos(am), cy + 40 * Math.sin(am) + 5, lt, "f-accent f-txt", "middle", 13) : "");
     return svg(300, 180, g, "polygone régulier");
+  };
+  /* 15.12 (commentaire de l'auteur sur polyreg-2 : « faut une figure pour ce genre de question », somme des angles intérieurs d'un
+     polygone à n côtés) : polygone convexe NON régulier (la règle vaut pour tout polygone), un arc à chaque sommet = les angles dont on
+     additionne les mesures. Ni triangles ni valeur (le découpage en n − 2 triangles est le pas à pas : la figure ne fait pas le travail). */
+  FIG.polyAngles = function (n) {
+    const cx = 150, cy = 92, pts = Array.from({ length: n }, (_, i) => { const a = (2 * Math.PI * (i + 0.18 * Math.sin(2 * i + 1))) / n - Math.PI / 2, r = 76 * (1 + 0.09 * Math.sin(3 * i + 1)); return [cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.95]; });
+    let g = P(pts.map((q) => q.map((x) => +x.toFixed(1))));
+    const ar = n > 9 ? 11 : 14;
+    for (let i = 0; i < n; i++) { const v = pts[i], u = pts[(i + n - 1) % n], w = pts[(i + 1) % n], a0 = Math.atan2(u[1] - v[1], u[0] - v[0]); let da = Math.atan2(w[1] - v[1], w[0] - v[0]) - a0;
+      while (da > Math.PI) da -= 2 * Math.PI; while (da <= -Math.PI) da += 2 * Math.PI;
+      g += '<polyline points="' + Array.from({ length: 9 }, (_, k) => [v[0] + ar * Math.cos(a0 + (da * k) / 8), v[1] + ar * Math.sin(a0 + (da * k) / 8)].map((x) => x.toFixed(1)).join(",")).join(" ") + '" fill="none" class="f-accent" stroke-width="2.2"/>'; }
+    return svg(300, 185, g, "polygone à " + n + " côtés, ses " + n + " angles intérieurs marqués");
   };
   // Deux triangles semblables (le petit et le grand), étiquettes de côtés [base, côté droit, côté gauche].
   // 24.11 (galerie : côté 3 aussi long que le côté 7) : forme tirée des trois côtés du petit quand ils sont donnés,

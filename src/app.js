@@ -1727,7 +1727,7 @@ function startInlineAct(root) {
     const A = actOf(el.dataset.act); if (!A) return;
     el.dataset.on = 1;
     const X = actPrep(A), goal = el.querySelector(".act-goal"), fb = el.querySelector(".act-fb"), h = el.querySelector(".act-h");
-    if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "guide" ? "✍️" : "🖐️") + "</span> " + X.titre;
+    if (h) h.innerHTML = '<span class="act-n">' + (X.mode === "manip" ? "🖐️" : "✍️") + "</span> " + X.titre; /* 15.12 : la main seulement s'il y a un geste */
     const setG = (t) => { if (t.includes("\\(")) { goal.innerHTML = t; typeset(goal); } else goal.textContent = t; };
     setG(X.lab(0) + " · " + X.defis[0]);
     if (fb && goal && goal.previousElementSibling !== fb) goal.before(fb); /* 25.11 soir : retour au-dessus de la consigne, en vue */
@@ -2232,7 +2232,7 @@ function lessonBody(id, rappel) {
   const L = lessonOf(id);
   if (!L) return "";
   const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
-  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">🖐️</span> Manipule</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
+  const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">✍️</span> À toi</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
   const vz = rappel && visuOf(id) ? `<button type="button" class="btn-sec vz-open" data-vid="${id}">🎬 Voir la visualisation</button>` : "";
   return `<p>${L.intro}</p>${act || fig}${vz}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>

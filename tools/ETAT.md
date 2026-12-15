@@ -183,6 +183,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **15.12 /contenu (agent/contenu, non fusionné)** : commentaires du 14.12 — QUOTA_FCT (réponses non entières dans 7 notions de
+  fonctions de 1re, même forme régénérée, planchers testés), rac-1 non reproduit, FIG.polyAngles (polyreg N2), « Manipule » = geste
+  partout (hunt en saisie, icônes, contrôle actives). Lecture 11e ch. 3 n° 1, 2, 5, 7 (aireprisme-inv retirée : poids 11e à 0 Ko de marge) ; n° 3, 4, 6, 8, 9 restent.
+  Robot : 2 GRAVES, 2 triviales, étiquettes coupées (FIG.plot, GEO). **À décider** : 5 points (dont 0,5 Ko pour la 11e), tools/archive/contenu_correctifs_15-12.md.
+
 - **14.12 nuit (session principale)** : fusionnés dans master : agent/niveaux (solutions non entières, plafonds 11 + 5 / 12 + 7 Ko sur
   accord de l'enseignant), agent/correctifs (commentaires du 14.12 : « L compris », cotes du pavé, listBreak, glueDots « ( » « [ » « « »
   vérifié avec MathJax réel à 360 px). agent/pieges : pièges de même valeur FUSIONNÉS (un message, deux erreurs possibles), 167 cas → 0

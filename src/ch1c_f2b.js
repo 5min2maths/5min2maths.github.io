@@ -130,7 +130,12 @@
           { ctx: "point", guide: [GSet("Abscisses des intersections ?", [p, q], M(p) + " et " + M(q) + "."), GP("Point d'abscisse positive ?", [q, q * q], M("(" + q + " ; " + q * q + ")") + ".")], traps: [TP([p, p * p], "On demande le point d'abscisse positive."), TP([q, q], "L'ordonnée est f(" + q + ") = " + q * q + ".")] }); },
     ],
     2: [
-      () => { const p = nz(-4, 3), q = p + R.int(1, 5), m = nz(-3, 3), c = R.int(-5, 5), B = m - (p + q), k = c - p * q;
+      () => { /* 15.12 (commentaire de l'auteur sur racinv-3 : valeurs entières à diversifier) : une fois sur deux, f(x) = 2x² + … et une abscisse
+           fractionnaire ((x − p)(2x − n) = 0) */
+        if (R.rand() < 0.5) { const p = nz(-4, 3); let n; do n = nz(-9, 9); while (n % 2 === 0); const r = n / 2, m = nz(-3, 3), c = R.int(-5, 5), B = m - (2 * p + n), k = c - p * n, D = [2, -(2 * p + n), p * n];
+          return QSet("Détermine les abscisses des points d'intersection de " + M("f(x) = " + P2([2, B, c])) + " et " + M("g(x) = " + P2([m, k])) + " (valeurs exactes).", [p, r], M("f(x) = g(x) \\iff " + P2(D) + " = 0 \\iff (" + P2([1, -p]) + ")(" + P2([2, -n]) + ") = 0") + " : " + M("x = " + p) + " ou " + M("x = " + fT(r)) + ".",
+            { ctx: "general", guide: [GX(M("f(x) - g(x)"), P2(D), M(P2(D)) + "."), GSet("Solutions ?", [p, r], M(p) + " et " + M(fT(r)) + ".")], traps: [TSet([-p, -r], "Attention aux signes."), TSet([p, 2 / n], "Fraction à l'envers : " + M(P2([2, -n]) + " = 0") + " donne " + M("x = " + fT(r)) + ".")] }); }
+        const p = nz(-4, 3), q = p + R.int(1, 5), m = nz(-3, 3), c = R.int(-5, 5), B = m - (p + q), k = c - p * q;
         return QSet("Détermine les abscisses des points d'intersection de " + M("f(x) = " + P2([1, B, c])) + " et " + M("g(x) = " + P2([m, k])) + ".", [p, q], M("f(x) = g(x) \\iff " + P2([1, -(p + q), p * q]) + " = 0") + " : " + M("x = " + p) + " ou " + M("x = " + q) + ".",
           { ctx: "general", guide: [GX(M("f(x) - g(x)"), P2([1, -(p + q), p * q]), M(P2([1, -(p + q), p * q])) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes."), TSet([p, q, 0], "Il n'y a que deux solutions.")] }); },
       () => { const m = pk([-4, -2, 2, 4]) /* 13.12 soir : m pair, sinon k non entier une fois sur deux et la forme « delta » se raréfie au N2 */, c = R.int(-4, 4), D = R.int(0, 2), dl = D === 0 ? -pk([4, 8, 12]) : D === 1 ? 0 : pk([4, 8, 16, 20]), k = c - (m * m - dl) / 4 * 0; const kk = c + (dl - m * m) / 4 * -1;
@@ -143,9 +148,9 @@
           { ctx: "point-droite", guide: [GSet("Abscisses ?", [p, q], M(p) + " et " + M(q) + "."), GS("Ordonnée (" + M("g(" + q + ")") + ") ?", y, M(y) + "."), GP("Point ?", [q, y], M("(" + q + " ; " + y + ")") + ".")], traps: [TP([p, m * p + k], "Le plus à droite = la plus grande abscisse."), TP([q, q * q + B * q + c + 1], "Calcule l'ordonnée avec f ou g (même valeur).")] }); },
     ],
     3: [
-      () => { const b = 2 * nz(-4, 4), c = R.int(-3, 6), v = c - b * b / 4;
-        return QN("Pour quelle valeur de " + M("k") + " la droite " + M("y = k") + " est-elle tangente à la parabole " + M("f(x) = " + P2([1, b, c])) + " (un seul point commun) ?", v, "La droite horizontale tangente passe par le sommet : " + M("x_S = " + -b / 2) + ", " + M("k = f(" + -b / 2 + ") = " + v) + ".",
-          { ctx: "tangente-h", guide: [GS("Abscisse du sommet ?", -b / 2, M(-b / 2) + "."), GS(M("k") + " ?", v, M(v) + ".")], traps: [TR(c, "Ça, c'est f(0) ; la tangente horizontale passe par le sommet."), TR(-b / 2, "On demande k, l'ordonnée du sommet.")] }); },
+      () => { const fr = R.rand() < 0.5 /* 15.12 : b impair une fois sur deux (sommet en x = 3/2, k fractionnaire) */, b = fr ? 2 * nz(-3, 3) + 1 : 2 * nz(-4, 4), c = R.int(-3, 6), v = c - b * b / 4;
+        return QN("Pour quelle valeur de " + M("k") + " la droite " + M("y = k") + " est-elle tangente à la parabole " + M("f(x) = " + P2([1, b, c])) + " (un seul point commun) ?" + (fr ? " (fraction acceptée)" : ""), v, "La droite horizontale tangente passe par le sommet : " + M("x_S = " + fT(-b / 2)) + ", " + M("k = f\\left(" + fT(-b / 2) + "\\right) = " + fT(v)) + ".",
+          { ctx: "tangente-h", guide: [GS("Abscisse du sommet ?", -b / 2, M(fT(-b / 2)) + "."), GS(M("k") + " ?", v, M(fT(v)) + ".")], traps: [TR(c, "Ça, c'est f(0) ; la tangente horizontale passe par le sommet."), TR(-b / 2, "On demande k, l'ordonnée du sommet.")] }); },
       () => { const a = pk([2, 3, -2]), p = nz(-3, 2), q = p + R.int(1, 4), m = nz(-3, 3), k = R.int(-4, 4), D = [a, -a * (p + q), a * p * q], fc = padd(D, [m, k]);
         return QSet("Détermine les abscisses des points d'intersection de " + M("f(x) = " + P2(fc)) + " et " + M("g(x) = " + P2([m, k])) + ".", [p, q], M("f(x) - g(x) = " + P2(D) + " = " + a + "(" + xm(p) + ")(" + xm(q) + ")") + " : " + M(p) + " et " + M(q) + ".",
           { ctx: "coef-a", guide: [GX(M("f(x) - g(x)"), P2(D), M(P2(D)) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Attention aux signes."), TSet([a * p, a * q], "Divise d'abord par " + a + ".")] }); },
@@ -172,7 +177,7 @@
       () => { const m = nz(-5, 5), n = Math.abs(m) < 2 ? 0 : Math.abs(m) === 2 ? 1 : 2;
         return QN("Combien de points d'intersection l'hyperbole " + M("y = \\frac{1}{x}") + " et la droite " + M("y = -x" + sg(m)) + " ont-elles ?", n, M("\\frac{1}{x} = -x" + sg(m) + " \\iff x^2 " + (m < 0 ? "+ " + -m : "- " + m) + "x + 1 = 0") + ", " + M("\\Delta = " + (m * m - 4)) + " : " + (n === 0 ? M("0") + " point : aucun." : n === 1 ? M("1") + " seul point (droite tangente)." : M("2") + " points."),
           { ctx: "hyperbole", guide: [GS(M("\\Delta") + " ?", m * m - 4, M(m * m - 4) + "."), GS("Nombre de points ?", n, M(n) + ".")], traps: [TR(n === 2 ? 0 : 2, "Signe de Δ : > 0 → 2, = 0 → 1, < 0 → 0.")] }); },
-      () => { const p = nz(-3, 3), b2 = R.int(-3, 3), c2 = R.int(-4, 4), d = nz(-3, 3), b1 = b2 + d, c1 = c2 - d * p;
+      () => { const p = pk([-3, -2, -1, 2, 3]) /* 15.12 (robot, valeur triviale : abscisse 1) */, b2 = R.int(-3, 3), c2 = R.int(-4, 4), d = nz(-3, 3), b1 = b2 + d, c1 = c2 - d * p;
         return QN("Les paraboles " + M("f(x) = " + P2([1, b1, c1])) + " et " + M("g(x) = " + P2([1, b2, c2])) + " se coupent en un seul point. Quelle est son abscisse ?", p, "Les termes en " + M("x^2") + " s'annulent : " + M(P2([d, -d * p]) + " = 0 \\iff x = " + p) + ".",
           { ctx: "meme-a", guide: [GX(M("f(x) - g(x)") + " (de degré 1)", P2([d, -d * p]), M(P2([d, -d * p])) + "."), GS(M("x") + " ?", p, M(p) + ".")], traps: [TR(-p, "Résous " + P2([d, -d * p]) + " = 0 : attention au signe."), TR(d * p, "Divise par " + d + ".")] }); },
       () => { let p, q; do { p = nz(-5, 5); q = nz(-5, 5); } while (p === q || p + q === 0); const k = p * q, m = -(p + q);

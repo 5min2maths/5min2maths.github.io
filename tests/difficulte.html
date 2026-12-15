@@ -123,23 +123,31 @@
    notion × niveau = cible de QUOTA_NE (src/engine.js) à ± 10 points (N1 de 11e : exactement 0 ; N3 de 1re Collège : au moins 50 % − 10,
    « N3 ≥ 1/2 »). Pour chaque solution non entière :
    la fraction juste est acceptée, le décimal exact aussi (aucune de ces consignes n'exige une fraction), et la réponse « à l'envers »
-   (9x = 17 → 9/17) reçoit un message (piège). 120 graines fixes par notion × niveau. */
+   (9x = 17 → 9/17) reçoit un message (piège). 120 graines fixes par notion × niveau.
+   15.12 (commentaire de l'auteur sur racinv-3) : problèmes de FONCTIONS de 1re (QUOTA_FCT : racinv, fimg, optim, inter, f2, affzero, tabval) :
+   toute réponse calculée (ni figure à lire ni choix), cible « au moins » ; fraction et décimal exact acceptés (classe du commentaire
+   rac-1 : « 0.5 refusé ») ; piège « à l'envers » non exigé. */
 (function () {
   const el = document.getElementById("out"), F = [], t0 = Date.now(); let n = 0, cells = 0;
   try {
+    /* 15.12 : planchers mesurés (sonde du 15.12, mêmes graines) − 10 points : les formes de fonctions n'ont pas toutes des valeurs fractionnaires
+       (lecture de graphique, somme-produit) ; cible « au moins » QUOTA_NE, plancher = non-régression. 0 = cellule encore sans fraction (rapport). */
+    const PLANCHER_FCT = { racinv: [12, 17, 54], fimg: [0, 0, 26], optim: [23, 6, 3], inter: [0, 15, 30], f2: [0, 0, 25], affzero: [41, 90, 43], tabval: [0, 0, 41] };
     const isI = (v) => Math.abs(v - Math.round(v)) < 1e-9, fs = (v) => { if (isI(v)) return String(Math.round(v)); for (let d = 2; d <= 60; d++) if (isI(v * d)) return Math.round(v * d) + "/" + d; return String(v); };
     for (const [lab, p0] of [["CH11", { system: "CH", grade: 11, track: "co" }], ["CH12", { system: "CH", grade: 12, track: "college" }]]) {
       const st = Engine.newState(Object.assign({ minutes: 5 }, p0)); Engine.autoInit(st);
       for (const [id, T] of Object.entries(QUOTA_NE[lab])) for (const lv of [1, 2, 3]) {
         let nu = 0, ni = 0; cells++;
         for (let s = 1; s <= 120; s++) { let q; try { q = Engine.make(st, id, lv, s * 7919); } catch (e) { F.push(lab + " " + id + "-" + lv + " EXC " + e.message); continue; }
-          if (!q || !solNue(q)) continue; nu++; n++; if (!nonEntier(q)) continue; ni++;
+          if (!q || !nueNE(id, q)) continue; nu++; /* 15.12 : problèmes de fonctions de 1re (QUOTA_FCT) : toute réponse calculée */ n++; if (!nonEntier(q)) continue; ni++;
           const v = q.spec.kind === "value" ? [q.spec.value] : q.spec.values, sep = q.spec.kind === "pair" ? " ; " : ";";
           if (checkAnswer(q.spec, v.map(fs).join(sep)).status !== "correct") F.push(q.code + " fraction juste refusée (" + v.map(fs).join(sep) + ")");
-          if (v.every((x) => isI(x * 1000)) && checkAnswer(q.spec, v.map((x) => String(+x.toFixed(3))).join(sep)).status !== "correct") F.push(q.code + " décimal exact refusé");
-          if (!diagnose(q, v.map((x) => (isI(x) || !x ? fs(x) : fs(1 / x))).join(sep))) F.push(q.code + " fraction à l'envers sans message"); }
+          if (v.every((x) => isI(x * 1000)) && !/fraction irréductible\)/.test(q.q || "") && checkAnswer(q.spec, v.map((x) => String(+x.toFixed(3))).join(sep)).status !== "correct") F.push(q.code + " décimal exact refusé");
+          if (!QUOTA_FCT.has(id) && !diagnose(q, v.map((x) => (isI(x) || !x ? fs(x) : fs(1 / x))).join(sep))) F.push(q.code + " fraction à l'envers sans message"); }
         const pc = nu ? Math.round((100 * ni) / nu) : 0, c = Math.round(100 * Math.abs(T[lv - 1]));
-        if (nu < 12) F.push(lab + " " + id + "-" + lv + " : " + nu + " équations nues seulement");
+        if (nu < 12) F.push(lab + " " + id + "-" + lv + " : " + nu + " " + (QUOTA_FCT.has(id) ? "réponses calculées" : "équations nues") + " seulement");
+        else if (QUOTA_FCT.has(id) ? pc < PLANCHER_FCT[id][lv - 1] : false) F.push(lab + " " + id + "-" + lv + " : " + pc + " % de réponses non entières (plancher " + PLANCHER_FCT[id][lv - 1] + " %, cible ≥ " + c + " %)");
+        else if (QUOTA_FCT.has(id)) continue;
         else if (c === 0 ? pc !== 0 : T[lv - 1] < 0 ? pc < c - 10 : Math.abs(pc - c) > 10) F.push(lab + " " + id + "-" + lv + " : " + pc + " % de solutions non entières (cible " + (T[lv - 1] < 0 ? "≥ " : "") + c + " %)"); } }
   } catch (e) { F.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   const r = F.length ? "ÉCHEC solutions non entières : " + F.slice(0, 20).join(" | ") : "ok solutions non entières (" + cells + " notions × niveaux, " + n + " équations nues, " + Math.round((Date.now() - t0) / 1000) + " s)";

@@ -639,8 +639,16 @@ const QUOTA_NE = {
   CH11: { eq1: [0, 0.25, 0.33], eqfrac: [0, 0.25, 0.33], eq2: [0, 0.25, 0.33], eq2fact: [0, 0.25, 0.33], sys2: [0, 0.25, 0.33] },
   CH12: { eq1: [0.25, 0.33, -0.5], eqfrac: [0.25, 0.33, -0.5], eq2: [0.25, 0.33, -0.5], eq2fact: [0.25, 0.33, -0.5], sys2: [0.25, 0.33, -0.5], sys3: [0.25, 0.33, -0.5] }, /* −0,5 : AU MOINS 1/2 (« N3 ≥ 1/2 » : on ne retire jamais une fraction) */
 };
+/* 15.12 (commentaire de l'auteur sur racinv-3, 1re : « sur les problèmes de fonctions, on est souvent sur des valeurs entières à diversifier ») :
+   problèmes de FONCTIONS de 1re (image, préimage, intersections, extremum, zéros) : même règle Sec. II (N1 ≈ 1/4, N2 ≈ 1/3, N3 ≥ 1/2), mais
+   « au moins » partout (valeurs négatives : on ne retire jamais une fraction) et sur toute réponse CALCULÉE (pas de figure à lire, pas de
+   choix numéroté), plus seulement « Résous … ». Avant : fimg 0 % aux trois niveaux, optim 0 % aux N1–N2, inter 10 % (sonde du 15.12). */
+const QUOTA_FCT = new Set(["racinv", "fimg", "optim", "inter", "f2", "affzero", "tabval"]);
+QUOTA_NE.CH12 = Object.assign(Object.fromEntries([...QUOTA_FCT].map((id) => [id, [-0.25, -0.33, -0.5]])), QUOTA_NE.CH12);
 function quotaNE(id, lv, p) { if (!p || p.system !== "CH" || p.track === "mp" || lv < 1 || lv > 3) return null; const t = (QUOTA_NE["CH" + p.grade] || {})[id]; return t ? t[lv - 1] : null; }
 const solVals = (q) => { const sp = q && q.spec; const v = !sp ? null : sp.kind === "value" ? [sp.value] : sp.kind === "set" || sp.kind === "pair" ? sp.values : null; return v && v.length && v.every((x) => typeof x === "number" && isFinite(x)) ? v : null; };
+function solCalc(q) { return !!q && !q.choix && !q.fig && !!solVals(q); }
+function nueNE(id, q) { return QUOTA_FCT.has(id) ? solCalc(q) : solNue(q); }
 function solNue(q) { return !!q && !q.choix && /^\s*Résous/.test(String(q.q || "").replace(/<[^>]*>/g, "")) && !!solVals(q); }
 function nonEntier(q) { const v = solVals(q); return !!v && v.some((x) => Math.abs(x - Math.round(x)) > 1e-9); }
 function n1VersN2(id, p) {
@@ -1468,7 +1476,7 @@ const Engine = {
          Le calcul tapé n'est accepté qu'aux N3 et défis (vrais problèmes : la chaîne de calculs est une réponse) et quand un arrondi
          est demandé (spec.round : le champ sert de calculatrice, π·3² au centième) ; aux N1 (automatismes) et N2 (application
          directe), le résultat est exigé, sauf permission explicite de la question (own === "oui"). */
-      if ((calcPermis(id, txt, sp, own) === false || (!step && own !== "oui" && !sp.round && !(q.d >= 3) && finEcrivable(sp.value))) && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt))) { sp.final = true; if (CALC_POW.test(txt)) sp.pow = true; }
+      if ((calcPermis(id, txt, sp, own) === false || (!step && own !== "oui" && !sp.round && !(q.d >= 3) && finEcrivable(sp.value))) && !(/valeur exacte/i.test(txt) && /\\(?:ln|log)\b/.test(txt)) && !(/valeur exacte/i.test(txt) && !step && sp === q.spec && /e\^|\bln\(|\blog\(/.test(String(q.canon || "")))) { sp.final = true; /* 15.12 (robot, intparties-1 : « 3*e^4 + 1 » refusé) : valeur exacte qui s'écrit avec e^… (canon), pas « résultat seul » */ if (CALC_POW.test(txt)) sp.pow = true; }
     };
     mark(q.spec, txt0, q.calcul);
     (q.parts || []).forEach((x) => mark(x.spec, txt0 + " " + (x.label || ""), x.calcul || q.calcul));
@@ -1752,9 +1760,12 @@ const Engine = {
          statut voulu, avec les formes fractionnaires FRAC_NE (src/ch1c_sys.js, paquet 11s) quand la notion n'en a pas assez. */
       const pfNE = prof || (typeof state !== "undefined" && state && state.profile) || null, pNE = quotaNE(id, level, pfNE);
       if (pNE != null && wantNE === null) wantNE = ((((+seed || 0) * 0.6180339887498949 + level * 0.137) % 1) + 1) % 1 < Math.abs(pNE); /* décidé une fois (suite de Weyl sur la graine : part exacte même sur peu de tirages) ; les reprises (trivialité, réponse visible) gardent le statut */
-      if (pNE != null && nuNE === null) nuNE = !!(q0 && solNue(q0)); /* reprises : une question NUE reste NUE */
-      if (pNE != null && nuNE && (wantNE || pNE > 0)) { const want = wantNE, pool = typeof FRAC_NE !== "undefined" && FRAC_NE[id];
-        for (let j = 0; j < 16 && q0 && !(solNue(q0) && nonEntier(q0) === want); j++) { let c = null; if (want && pool && !(j % 2)) { try { c = pool(level); if (c) c.co = [pfNE.grade]; /* forme de la classe servie (jamais « forme de 11e » en 1re) */ } catch (e) { c = null; } } q0 = c || tire0(); } }
+      if (pNE != null && nuNE === null) nuNE = !!(q0 && nueNE(id, q0)); /* reprises : une question NUE reste NUE */
+      /* 15.12 : problèmes de fonctions (QUOTA_FCT) : on retire la MÊME forme (même ctx) avec d'autres valeurs, sinon on garde le tirage :
+         la répartition des formes ne bouge pas (sinon la seule forme fractionnaire d'un niveau prenait 60 % des tirages). */
+      if (pNE != null && nuNE && wantNE && QUOTA_FCT.has(id) && !nonEntier(q0)) { for (let j = 0; j < 24; j++) { let c = null; try { c = tire0(); } catch (e) { c = null; } if (c && c.ctx === q0.ctx && nueNE(id, c) && nonEntier(c)) { q0 = c; break; } } }
+      else if (pNE != null && nuNE && (wantNE || pNE > 0)) { const want = wantNE, pool = typeof FRAC_NE !== "undefined" && FRAC_NE[id];
+        for (let j = 0; j < 16 && q0 && !(nueNE(id, q0) && nonEntier(q0) === want); j++) { let c = null; if (want && pool && !(j % 2)) { try { c = pool(level); if (c) c.co = [pfNE.grade]; /* forme de la classe servie (jamais « forme de 11e » en 1re) */ } catch (e) { c = null; } } q0 = c || tire0(); } }
       q = q0;
       q.q = tidy(q.q); q.sol = tidy(q.sol);
       if (trivialQ(q, k)) continue;

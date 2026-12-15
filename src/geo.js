@@ -2,13 +2,13 @@
 // l'échelle automatique. Étiquettes de côtés placées vers l'extérieur de la figure ; « ? » en couleur d'accent.
 // Une figure illustre ou aide à démarrer : elle ne donne jamais la réponse (contrôle dans tests/test.html).
 function GEO() {
-  const pts = [], back = [], ops = [], SG = [], LB = [], ARC = []; // SG, LB, ARC (30.11) : segments tracés, pour placer les étiquettes d'angle hors des traits
+  const pts = [], back = [], ops = [], SG = [], LB = [], ARC = [], PL = []; // PL (15.12) : sommets de chaque polygone // SG, LB, ARC (30.11) : segments tracés, pour placer les étiquettes d'angle hors des traits
   const P = (p) => (Array.isArray(p) ? p : g.p[p]);
   const g = {
     p: {},
     pt(name, x, y, show = true) { g.p[name] = [x, y]; pts.push([x, y]); if (show) ops.push((T) => T.name(name, [x, y])); return g; },
     add(...ps) { ps.forEach((p) => pts.push(P(p))); return g; },
-    poly(names, cls = "f-shape") { const ps = names.map(P); ps.forEach((p, i) => SG.push([p, ps[(i + 1) % ps.length]])); ps.forEach((p) => pts.push(p)); back.push((T) => '<polygon points="' + ps.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="' + cls + '"/>'); return g; },
+    poly(names, cls = "f-shape") { const ps = names.map(P); PL.push(ps); ps.forEach((p, i) => SG.push([p, ps[(i + 1) % ps.length]])); ps.forEach((p) => pts.push(p)); back.push((T) => '<polygon points="' + ps.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="' + cls + '"/>'); return g; },
     seg(a, b, o = {}) { const A = P(a), B = P(b); SG.push([A, B]); ops.push((T) => '<line x1="' + T.X(A) + '" y1="' + T.Y(A) + '" x2="' + T.X(B) + '" y2="' + T.Y(B) + '" class="' + (o.cls || "f-line") + '"' + (o.dash ? ' stroke-dasharray="5 4"' : "") + (o.w ? ' stroke-width="' + o.w + '"' : "") + "/>"); return g; },
     side(a, b, label, o = {}) { if (o.draw) g.seg(a, b, o); const A = P(a), B = P(b); ops.push((T) => T.lab([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], label, A, B, o.inside)); return g; },
     right(v, a, b) { const V = P(v), A = P(a), B = P(b); ops.push((T) => { const u = T.dir(V, A, 10), w = T.dir(V, B, 10), x = T.X(V), y = T.Y(V); return '<path d="M' + (x + u[0]) + "," + (y + u[1]) + " L" + (x + u[0] + w[0]) + "," + (y + u[1] + w[1]) + " L" + (x + w[0]) + "," + (y + w[1]) + '" class="f-line" fill="none"/>'; }); return g; },
@@ -60,7 +60,10 @@ function GEO() {
         Y: (p) => +(H - m - (p[1] - y0) * s).toFixed(1),
         dir(V, A, len) { const dx = (A[0] - V[0]) * s, dy = -(A[1] - V[1]) * s, l = Math.hypot(dx, dy) || 1; return [(dx / l) * len, (dy / l) * len]; },
         txt: (x, y, str, anchor = "middle") => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" class="' + (/\?/.test(str) ? "f-accent f-txt" : "f-txt") + '" text-anchor="' + anchor + '" font-size="13">' + String(str).replace(/\{,\}/g, ",") + "</text>",
-        name: (nm, p) => { const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1; return T.txt(T.X(p) + (dx / l) * 13, T.Y(p) - (dy / l) * 13 + 4, nm); },
+        /* 15.12 (robot, simil-2 : « B » d'un triangle très obtus posé sur sa base) : avec plusieurs polygones (deux triangles
+           semblables), le nom part du centre de SON polygone, pas du centre de toute la figure (qui tombe entre les deux). */
+        name: (nm, p) => { const own = PL.length > 1 && PL.find((Q) => Q.some((q) => q[0] === p[0] && q[1] === p[1])), ox0 = own ? own.reduce((t, q) => t + q[0], 0) / own.length : cx, oy0 = own ? own.reduce((t, q) => t + q[1], 0) / own.length : cy;
+          const dx = p[0] - ox0, dy = p[1] - oy0, l = Math.hypot(dx, dy) || 1; return T.txt(T.X(p) + (dx / l) * 13, T.Y(p) - (dy / l) * 13 + 4, nm); },
         lab(mid, str, A, B, inside) {
           if (!str) return "";
           let nx = -(B[1] - A[1]), ny = B[0] - A[0];
