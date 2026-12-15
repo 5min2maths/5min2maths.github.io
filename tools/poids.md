@@ -634,7 +634,7 @@ Après fusion des correctifs du 14.12 (listBreak, glueDots, style .qtag) et de l
 « 12, tous chapitres vus » 1'605 Ko pour un plafond de 1'604 (+ 1 Ko). Relevé de + 2 Ko en l'absence de l'enseignant (règle :
 option recommandée, notée et signalée). À confirmer ou à annuler (retirer le « + 2 » de tests/poids.html et compacter).
 
-## 11 + 14 Ko (15.12, relevé en l'absence de l'enseignant, À CONFIRMER)
+## 11 + 14 Ko (15.12, relevé en l absence de l enseignant, CONFIRMÉ le 15.12 soir)
 Après fusion de 11C05 complet (vrais N3, pas à pas, leçons de 11e : ≈ + 9,5 Ko, malgré le morceau « 11o » qui allège 9e, 1re, MP
 et France), des indices de forme utemps (10e, chargés en rappel : + 0,4) et de la lecture critique 11e ch. 3 (+ 1,0) :
 « 11, tous chapitres vus » 1'493,49 Ko pour un plafond de 1'482. Relevé de + 14 Ko (→ 1'496) : contenu fusionné + 0,5 Ko pour
