@@ -595,10 +595,38 @@ const FR_NEW = [
   }
   PROB_EXTRA.progcalc = PCPROB;
   PROB_EXTRA.ratio = RATPROB;
+  /* 15.12 (session principale ; sonde robustesse « aide inutile » automat-2-b : l'indice unique de la notion contenait la réponse de
+     « 25 × 28 astucieusement » et parlait de décompositions pour les yohakus et les pyramides) : un indice par forme, sans nombre
+     de réponse ; France seulement. */
+  if (typeof indicesForme === "function") { const H = (L, h) => Object.fromEntries(L.map((c) => [c, h]));
+    const yS = "Commence par une ligne ou une colonne où il ne manque qu'un nombre : c'est le total moins ce qui est déjà écrit.";
+    const yP = "Commence par une ligne ou une colonne où il ne manque qu'un nombre : divise le produit par ce qui est déjà écrit (attention aux signes).";
+    indicesForme("automat", Object.assign(
+      { "astuce": "Regroupe les facteurs pour faire apparaître un nombre rond (dix, cent, mille), puis finis le calcul.",
+        "astuce-5": "Multiplier par cinq, c'est multiplier par dix puis prendre la moitié.",
+        "baisse": "Calcule d'abord la baisse (le pourcentage du prix), puis enlève-la du prix de départ.",
+        "hausse": "Calcule d'abord la hausse (le pourcentage du prix), puis ajoute-la au prix de départ.",
+        "difcarres": "Les deux facteurs sont de part et d'autre d'un même nombre rond : (a + b)(a − b) = a² − b².",
+        "distrib100": "Décompose le facteur proche de cent : cent fois l'autre facteur, plus le petit écart fois l'autre facteur.",
+        "division": "Cherche dans la table du diviseur le nombre qui donne le dividende.",
+        "duree": "Une heure fait soixante minutes : prends cette fraction de soixante.",
+        "fois2": "Ce facteur décimal vaut un demi : prends la moitié.",
+        "fois4": "Ce facteur décimal vaut un quart : prends la moitié de la moitié.",
+        "fracdec": "Amplifie la fraction pour avoir dix, cent ou mille au dénominateur, puis écris le nombre décimal.",
+        "fracpct": "Amplifie la fraction pour avoir cent au dénominateur : le numérateur est le pourcentage.",
+        "pourcent": "Pars d'un pourcentage simple (la moitié, le quart, le dixième) et combine-les.",
+        "pyramide-mult": "Chaque brique est le produit des deux briques du dessous ; pour une brique cachée, divise celle du dessus par sa voisine.",
+        "quotient": "Le nombre qui, multiplié par le second nombre, donne le premier, c'est la fraction « premier nombre sur second nombre »." },
+      H(["complement", "complement-1"], "Compte ce qui manque : d'abord jusqu'au nombre rond suivant, puis le reste."),
+      H(["fois10", "fois10b", "fois100b"], "Ce facteur vaut un dixième (ou un centième) : divise par dix (ou par cent), la virgule se décale vers la gauche."),
+      H(["pyramide", "pyramide-trou"], "Chaque brique est la somme des deux briques du dessous ; pour une brique cachée, cherche ce qu'il faut ajouter à sa voisine."),
+      H(["table", "trou"], "Récite la table du nombre donné ; pour un trou, cherche le facteur qui manque."),
+      H(["yohaku-somme", "yohaku-decimaux", "yohaku-relatifs", "yohaku-fractions", "yohaku-expressions"], yS),
+      H(["yohaku-produit", "yohaku-produit-relatifs"], yP)), { sys: "FR" }); }
   Object.assign(HINTS_EXTRA, {
     structexpr: "Le dernier calcul effectué donne la nature de l'expression : une addition ou une soustraction → somme (de termes), une multiplication → produit (de facteurs). L'opposé change le signe de chaque terme.",
     motifs: "Compte ce qu'on ajoute d'une étape à la suivante, et ce qui ne change pas. Étape n : (ajout) × n + (ce qui reste).",
-    automat: "Pense aux décompositions : × 0,5 = ÷ 2 ; 25 % = le quart ; 25 × 4 = 100 ; 102 × 7 = 700 + 14.",
+    automat: "Cherche le calcul le plus simple : moitié, quart, dixième, nombre rond, puis finis le calcul.", /* 15.12 : sans exemple chiffré (« 102 × 7 = 700 + 14 » donnait la réponse de « 25 × 28 ») */
     ratio: "Ratio a ∶ b : on partage en a + b parts égales. Une part = total ÷ (a + b) ; la première personne reçoit a parts, la seconde b parts.",
     milieux: "Le segment qui joint les milieux de deux côtés est parallèle au troisième côté et mesure sa moitié. Une parallèle à un côté passant par un milieu coupe le troisième côté en son milieu.",
     progcalc: "Applique les étapes dans l'ordre, chacune au résultat de la précédente. Avec x : mets des parenthèses, puis développe. Pour remonter, défais les étapes de la dernière à la première.",
