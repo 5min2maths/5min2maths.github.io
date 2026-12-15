@@ -186,8 +186,8 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - **14.12 nuit (session principale)** : fusionnés dans master : agent/niveaux (solutions non entières, plafonds 11 + 5 / 12 + 7 Ko sur
   accord de l'enseignant), agent/correctifs (commentaires du 14.12 : « L compris », cotes du pavé, listBreak, glueDots « ( » « [ » « « »
   vérifié avec MathJax réel à 360 px). agent/pieges : pièges de même valeur FUSIONNÉS (un message, deux erreurs possibles), 167 cas → 0
-  (sonde tests/_dbl2.html, toutes classes) ; suite complète verte, fusionné. **À décider** : plafond 12 + 2 Ko relevé en l absence
-  de l enseignant (tools/poids.md), à confirmer ou annuler. Pièges intapables (fracops-3 ≈ 10^18, fractout-2) corrigés, fusionné.
+  (sonde tests/_dbl2.html, toutes classes) ; suite complète verte, fusionné. Plafond 12 + 2 Ko relevé en l absence
+  de l enseignant (tools/poids.md), CONFIRMÉ par l enseignant le 15.12. Pièges intapables (fracops-3 ≈ 10^18, fractout-2) corrigés, fusionné.
   Aucune publication (prévue ≈ 18–19.12 avec accord).
 - **14.12 soir (/contenu, solutions non entières, fusionnée le 14.12 soir)** : QUOTA_NE (engine.js) + 25 formes FRAC_NE
   (ch1c_sys.js) : 11e N1 0 %, N2 22–28 %, N3 29–38 % ; 1re N1 21–29 %, N2 29–41 %, N3 49–94 % (avant : 0 % dans 19 cases sur 33).

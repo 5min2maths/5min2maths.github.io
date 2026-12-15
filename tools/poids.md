@@ -629,7 +629,7 @@ dans le moteur, diagnostic de la fraction à l'envers ≈ 6–7 Ko gzip. Mesure 
 (« ok for raising the ceiling ») : 11 → + 5 Ko, 12 → + 7 Ko (en plus des + 5 Ko des indices de 1re). Les vrais N3 de 1re
 (≈ 8–10 Ko) ne sont PAS couverts par cette marge : nouvelle décision nécessaire.
 
-## 12 + 2 Ko (15.12 nuit, À CONFIRMER par l'enseignant)
+## 12 + 2 Ko (15.12 nuit, CONFIRMÉ par l'enseignant le 15.12)
 Après fusion des correctifs du 14.12 (listBreak, glueDots, style .qtag) et de la fusion des pièges en double (fusionPieges) :
 « 12, tous chapitres vus » 1'605 Ko pour un plafond de 1'604 (+ 1 Ko). Relevé de + 2 Ko en l'absence de l'enseignant (règle :
 option recommandée, notée et signalée). À confirmer ou à annuler (retirer le « + 2 » de tests/poids.html et compacter).
