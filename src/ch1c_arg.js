@@ -274,7 +274,7 @@
       [/^divbank-/, "Calcule l'expression pour les plus petites valeurs, puis écris-la sous forme d'un produit pour voir les facteurs toujours présents."],
       [/^prog-(carres|constant)$/, "Écris le programme avec une lettre pour le nombre de départ, développe et réduis : la lettre doit disparaître."],
       [/^carre-produit$/, "Développe et réduis, puis reconnais une identité remarquable : a² + 2ab + b² = (a + b)²."],
-      [/^critere-/, "Écris le calcul avec les chiffres a, b (c), regroupe les termes semblables, puis mets le nombre voulu en évidence."]]); }
+      [/^critere-/, "Écris le calcul avec les chiffres, regroupe les termes semblables, puis mets le nombre voulu en évidence."]]); }
   // ======================= demoalg : démontrer en algèbre (th. 5) =======================
   const DIVBANK = [
     ["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour n = 0, on obtient 9 − 1 = 8", "8(n + 1) est toujours un multiple de 8"],
@@ -328,7 +328,7 @@
         return QN(Sq ? "Pour quelle valeur de " + M("b") + " l'expression " + M("(n - " + a + ")(n + " + a + ") + b") + " est-elle égale à " + M("n^2") + " pour tout entier " + M("n") + " ?" : "On constate : " + M((a + 2) + " \\cdot " + (3 * a + 2)) + " + ? = " + M((2 * a + 2) + "^2") + ". En général, " + M("(n - " + a + ")(n + " + a + ") + b = n^2") + " pour tout " + M("n") + ". Que vaut " + M("b") + " ?", a * a,
           M("(n - " + a + ")(n + " + a + ") = n^2 - " + a * a) + " : il faut ajouter " + M("b = " + a * a) + ". (Le produit de l'entier situé " + a + " avant " + M("n") + " par celui situé " + a + " après, augmenté de " + M(a * a) + ", est le carré de " + M("n") + ".)",
           { ctx: Sq ? "carre-b" : "carre-exemple", guide: [GS("Développe : " + M("(n - " + a + ")(n + " + a + ") = n^2 - c") + ". Que vaut " + M("c") + " ?", a * a, M("c = " + a * a) + " : " + M("(n - " + a + ")(n + " + a + ") = n^2 - " + a * a) + "."), GS(M("b") + " = ?", a * a, M(a * a) + ".")],
-            traps: [TR(2 * a, "(n − a)(n + a) = n² − a² : c'est a², pas 2a."), TR(-a * a, "On ajoute b pour compenser le « − " + a * a + " »."), TR(a, "Il faut le carré de " + a + ".")] }); },
+            traps: [TR(2 * a, "On ajoute le CARRÉ de " + a + ", pas son double : " + M("(n - " + a + ")(n + " + a + ") = n^2 - " + a + "^2") + "."), /* 15.12 (lecture du 14.12, n° 5) : « c'est a², pas 2a » alors que l'énoncé n'a pas de a */ TR(-a * a, "On ajoute b pour compenser le « − " + a * a + " »."), TR(a, "Il faut le carré de " + a + ".")] }); },
       /* plus grand diviseur toujours présent */
       () => { const v = pk(DIVBANK);
         return QN("Quel est le plus grand entier qui divise toujours " + v[0].replace(/n\^3 - n|\(2n \+ 1\)\^2 - 1|n\^2\(n\^2 - 1\)/, (m) => M(m)) + " ?", v[1],
@@ -343,7 +343,7 @@
         if (v === "carres") { const a = ri(2, 9);
           return QN("Programme : « Choisis un nombre " + M("x \\neq 0") + ". Calcule le carré de " + M("x + " + a) + ", soustrais le carré de " + M("x - " + a) + ", puis divise par " + M("x") + ". » Démontre que le résultat ne dépend pas de " + M("x") + ". Quel est-il ?", 4 * a,
             M("\\frac{(x + " + a + ")^2 - (x - " + a + ")^2}{x} = \\frac{" + 4 * a + "x}{x} = " + 4 * a) + ".",
-            { ctx: "prog-carres", guide: [GS("Développe et réduis " + M("(x + " + a + ")^2 - (x - " + a + ")^2") + " : on obtient " + M("c \\cdot x") + ". Que vaut " + M("c") + " ?", 4 * a, M("c = " + 4 * a) + " (on obtient " + M(4 * a + "x") + ")."), GS("Divisé par " + M("x") + " ?", 4 * a, M(4 * a) + ".")],
+            { ctx: "prog-carres", guide: [GX("Plan : écrire le résultat avec " + M("x") + ", réduire, puis diviser. Développe " + M("(x + " + a + ")^2") + " :", "x^2+" + 2 * a + "*x+" + a * a, M("x^2 + " + 2 * a + "x + " + a * a) + "."), GX("Développe " + M("(x - " + a + ")^2") + " :", "x^2-" + 2 * a + "*x+" + a * a, M("x^2 - " + 2 * a + "x + " + a * a) + "."), GX("Soustrais (avec des parenthèses) et réduis :", 4 * a + "*x", M("x^2 + " + 2 * a + "x + " + a * a + " - (x^2 - " + 2 * a + "x + " + a * a + ") = " + 4 * a + "x") + "."), GS("Divisé par " + M("x") + " ?", 4 * a, M(4 * a) + ".")], /* 15.12 (lecture du 14.12, n° 7) : « on obtient c · x » faisait tomber 4a du ciel */
               traps: [TR(2 * a, "Les deux doubles produits ne s'annulent pas : soustraire un terme négatif, c'est l'ajouter."), TR(2 * a * a, "Les carrés " + a * a + " s'annulent.")] }); }
         const a = ri(3, 30), b = pk([2, 3, 4, 5]), c = pk([2, 5, 10, 3, 4].filter((z) => (a * b) % z === 0 && z !== b)); if (!c) return null; const res = (a * b) / c; if ([a, b, c, 0, 1].includes(res)) return null;
         return QN("Programme : « Choisis un nombre. Ajoute " + M(a) + ". Multiplie par " + M(b) + ". Soustrais " + M(b) + " fois le nombre de départ. Divise par " + M(c) + ". » Démontre que le résultat est toujours le même. Quel est-il ?", res,
@@ -502,7 +502,7 @@
     demoalg: [
       () => { const k = pk([5, 7]), h = (k - 1) / 2, n = ri(8, 40), S = k * n + (k * (k - 1)) / 2;
         return P(k + " entiers consécutifs ont pour somme " + S + ". On note n le plus petit.", [["a) Coefficient de n dans la somme", k], ["b) Terme constant de la somme", (k * (k - 1)) / 2], ["c) Le plus petit nombre", n], ["d) Le nombre du milieu", n + h]],
-          ["Somme = " + k + "n + " + (k * (k - 1)) / 2 + " = " + k + "(n + " + h + ").", "Le nombre du milieu est la somme divisée par " + k + "."], "a) " + M(k) + " ; b) " + M((k * (k - 1)) / 2) + " ; c) " + M(n) + " ; d) " + M(S + " ÷ " + k + " = " + (n + h)) + "."); },
+          ["Écris les " + k + " entiers avec n (n, n + 1, …), puis additionne et réduis : a) et b) se lisent sur la somme réduite.", "Le nombre du milieu est la somme divisée par " + k + "."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M(k) + " ; b) " + M((k * (k - 1)) / 2) + " ; c) " + M(n) + " ; d) " + M(S + " ÷ " + k + " = " + (n + h)) + "."); },
       () => { const a = ri(2, 6), n = ri(5, 30);
         return P("On étudie E = (n + " + a + ")² − (n − " + a + ")² pour n entier.", [["a) E pour n = " + n, 4 * a * n], ["b) Coefficient c tel que E = c · n", 4 * a], ["c) Plus grand entier qui divise toujours E", 4 * a]],
           ["Développe : les carrés de n et de " + a + " s'annulent.", "Pour n = 1, E = " + 4 * a + "."], "a) " + M(4 * a + " \\cdot " + n + " = " + 4 * a * n) + " ; b) " + M(4 * a) + " ; c) " + M(4 * a) + "."); },

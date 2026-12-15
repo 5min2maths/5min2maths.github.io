@@ -183,6 +183,14 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **15.12 (/contenu 11C05 complet, agent/contenu2, à fusionner)** : lecture du 14.12 traitée (graves 1 et 2, n° 3–10) : « un essai »
+  sans contradiction ; faux N3 descendus au N2, 20 vrais N3 neufs (freinage, trapèze, pyramide, allées, boîte, 515² − 485²…) avec
+  plan ; pas à pas complétés, pièges qui ne donnent plus la réponse ; leçons : un défi court + une ligne de Retiens par forme non
+  préparée (11e). Jour J 11/11 lignes, PREREQ vérifié. engine.js : valnum, litelab, reduire, distrib sortis d'UP11 (N1 de 11e enfin servis) ;
+  niveaux de 11e dans un morceau « 11o » (9e, 1re, MP, FR plus légers). Suite verte SAUF poids 11e tous chapitres 1491 > 1482 Ko
+  (plafond NON relevé). À DÉCIDER : plafond 11e ; 515² − 485² au N3 (règle : N2) ; leçons de 5–7 défis.
+  Planche tests/_shots/contenu/11c05/, rapport tools/archive/contenu_11c05_15-12.md, MUST 9–13, 17, 19 dans tools/must_etat.json.
+
 - **14.12 nuit (session principale)** : fusionnés dans master : agent/niveaux (solutions non entières, plafonds 11 + 5 / 12 + 7 Ko sur
   accord de l'enseignant), agent/correctifs (commentaires du 14.12 : « L compris », cotes du pavé, listBreak, glueDots « ( » « [ » « « »
   vérifié avec MathJax réel à 360 px). agent/pieges : pièges de même valeur FUSIONNÉS (un message, deux erreurs possibles), 167 cas → 0

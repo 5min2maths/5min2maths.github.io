@@ -161,7 +161,7 @@ for (const [c, id] of Object.entries(LINK)) if (!(REF_CO.q[c] || []).some((s) =>
     const props = q.q.split(/<br><b>\d+\)<\/b>&nbsp; /).slice(1).map((x) => x.replace(/<br>Tape.*$/, "")); if (new Set(props).size !== props.length) fail(q.code + " deux propositions identiques"); }
   /* expressions équivalentes : les propositions « équivalentes » de compte-carre le sont vraiment (contrôle numérique) */
   for (const d of [2, 3]) for (let s = 1; s <= 200; s++) { const q = Engine.build("litequiv", d, s); if (!/^compte-carre/.test(q.ctx)) continue;
-    const m = q.q.match(/égales à \\\((.*?)\\\) pour/), list = q.q.split("? ")[1].split(/\\\)\s*;\s*\\\(/).map((x) => x.replace(/^\s*\\\(|\\\)\s*$/g, "")); /* « ; » : espace insécable possible */
+    const m = q.q.match(/égales à \\\((.*?)\\\) pour/), list = q.q.split(/\?\s*(?:<br>• )?/)[1].split(/\\\)\s*(?:;|<br>•)\s*\\\(/).map((x) => x.replace(/^\s*\\\(|\\\)\s*$/g, "")); /* 15.12 : une expression par ligne (« <br>• ») */ /* « ; » : espace insécable possible */
     const T = Expr.parse(m[1].replace(/\^\{?(\d)\}?/g, "^$1")); let n = 0; for (const e of list) { try { if (Expr.equivalent(Expr.parse(e.replace(/\^\{?(\d)\}?/g, "^$1")), T)) n++; } catch (er) { fail(q.code + " expression illisible " + e); } }
     if (n !== q.spec.value) fail(q.code + " compte " + q.spec.value + " mais " + n + " expressions équivalentes : " + list.join(" ; ")); }
   /* 10.12 (lecture critique ch. 5, n° 2, grave) : intrus N2 : l'intrus n'est pas équivalent à la forme développée des autres,
