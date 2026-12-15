@@ -306,7 +306,7 @@ const RECALC = (() => {
       L.push([a, b, -c0]);
     }
     const D = L[0][0] * L[1][1] - L[0][1] * L[1][0];
-    if (Math.abs(D) < 1e-12) return { pair: null };
+    if (Math.abs(D) < 1e-12) return { pair: null, degen: true }; /* 15.12 : signalé plus bas (couple unique attendu) */
     return { pair: [(L[0][2] * L[1][1] - L[0][1] * L[1][2]) / D, (L[0][0] * L[1][2] - L[0][2] * L[1][0]) / D] };
   } });
   /* « Résous : inéquation » (une ou deux inégalités, une inconnue) : appartenance point par point à l'ensemble attendu */
@@ -2647,6 +2647,7 @@ const RECALC = (() => {
           else out.push({ rule: g.name, msg: cmpValue(x, sp, { v: res.set[0] }, x.txt) });
         } else continue;
       } else if ("pair" in res) {
+        if (res.degen) { out.push({ rule: g.name, msg: "système de déterminant nul (infinité ou aucune solution) alors qu'un couple unique est attendu (15.12, sys2-2-12)" }); continue; }
         if (!res.pair) continue;
         out.push({ rule: g.name, msg: res.pair.every((v, i) => sameSet([sp.values[i]], [v])) ? null : "attendu (" + sp.values.map(fmt).join(" ; ") + "), Cramer (" + res.pair.map(fmt).join(" ; ") + ")" });
       } else if ("ineq" in res) {
