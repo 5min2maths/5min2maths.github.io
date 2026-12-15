@@ -266,6 +266,16 @@ try {
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok découpage des chapitres : " + log.join(" | ");
 });
+/* 15.12 (grands thèmes) : les chapitres sont regroupés par thème, donc dans l'ordre affiché ; chaque chapitre de la maquette
+   une fois et une seule, ses lignes dans l'ordre de la maquette (révision en bas). */
+function jsWant(k, nb) {
+  const M = JESAIS[k], byL = new Map(M.map((c) => [chNu(c[0]), c[1].map((l) => nb(l[1]))]));
+  const shown = [...app.querySelectorAll(".pg-ch .pg-h b")].map((b) => b.textContent);
+  const year = M.filter((c) => !c[2]).map((c) => chNu(c[0])), rev = M.filter((c) => c[2]).map((c) => chNu(c[0]));
+  const order = shown.filter((t) => year.includes(t)).concat(rev);
+  if (order.length !== M.length || new Set(order).size !== M.length) return ["chapitres affichés ≠ maquette : " + shown.join(" | ")];
+  return order.flatMap((t) => byL.get(t));
+}
 Lot.section("progression", { html: `<main id="app"></main><pre id="out">en cours</pre>`, attente: 90000 }, function () {
 /* 09.12 (décision de l'enseignant : « même moi je m'y perds » ; agent /app, « Ma progression ») : UNE structure partout,
    chapitres → « Je sais… » → questions.
@@ -300,8 +310,7 @@ try {
     ok(!rev.length || !!app.querySelector("details.pg-rev:not([open])"), nom + " : révision repliée en bas");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     /* 1. toutes les lignes de la maquette, dans l'ordre */
-    const want = JESAIS[S.key].filter((c) => !c[2]).concat(JESAIS[S.key].filter((c) => c[2])).flatMap((c) => c[1].map((l) => l[1].replace(/[\s\u00a0\u202f]+/g, " ")));
-    const nb = (x) => x.replace(/[\s\u00a0\u202f]+/g, " "), got = [...app.querySelectorAll(".pg-ch .js-row .jl")].map((e) => nb(e.textContent)); /* espaces fines insécables posées par l'affichage */
+    const nb = (x) => x.replace(/[\s\u00a0\u202f]+/g, " "), want = jsWant(S.key, nb), got = [...app.querySelectorAll(".pg-ch .js-row .jl")].map((e) => nb(e.textContent)); /* espaces fines insécables posées par l'affichage */
     ok(JSON.stringify(got) === JSON.stringify(want), nom + " : lignes affichées ≠ maquette (" + got.length + " / " + want.length + ") : " + JSON.stringify([want.find((w, i) => got[i] !== w), got[want.findIndex((w, i) => got[i] !== w)]]));
     /* 2. états, gris */
     const et = [...app.querySelectorAll(".etat")].map((e) => e.textContent);
@@ -374,7 +383,7 @@ try {
     state = Engine.newState({ ...pr, minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
     const S = jsSpec(); ok(S && S.key === k, k + " : maquette " + (S && S.key)); if (!S) continue;
     screenProgress(); app.querySelectorAll("details").forEach((d) => (d.open = true));
-    const want = JESAIS[k].filter((c) => !c[2]).concat(JESAIS[k].filter((c) => c[2])).flatMap((c) => c[1].map((l) => nb(l[1])));
+    const want = jsWant(k, nb);
     const got = [...app.querySelectorAll(".pg-ch .js-row .jl")].map((e) => nb(e.textContent));
     ok(JSON.stringify(got) === JSON.stringify(want), k + " : lignes ≠ maquette (" + got.length + " / " + want.length + ")");
     const SL = S.chs.filter((c) => !c.rev).map((c) => c.label), NL = nowChapters().filter((c) => !chOlder(c)).map((c) => c.label);
