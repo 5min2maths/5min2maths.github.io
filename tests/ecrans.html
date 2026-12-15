@@ -85,7 +85,7 @@ if (!FRAME) {
     accueilvisu: () => { newSt(); Object.assign(state.notions.eq2, { seen: 3, ok: 2, m: 0.5, status: "encours" }); state.today = { date: day(), f: "visu" }; save(); homeTab = "today"; screenHome(); },
     seancevisu: () => { newSt(); Object.assign(state.notions.eq2, { seen: 3, ok: 2, m: 0.5, status: "encours" }); state.today = { date: day(), f: "visu" }; save(); startSession(); },
     progvisu: () => { newSt(); screenProgress(); },
-    vzcalque: () => { CAP.rappel(); setTimeout(() => { const b = document.querySelector(".vz-open"); if (b) b.click(); }, 200); },
+    vzcalque: () => { CAP.rappel(); setTimeout(() => { const b = document.querySelector("details.lesson .lc-open"); if (b) b.click(); }, 200); },
   };
   Object.assign(SCR, P.has("cap") ? CAP : {});
   const show = (k) => { reseed(); session = null; document.querySelectorAll("#tour, .collector-bg").forEach((t) => t.remove()); SCR[k](); document.querySelectorAll("#tour, .collector-bg").forEach((t) => t.remove()); window.scrollTo(0, 0); };
