@@ -201,6 +201,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 15.12 nuit (session principale) : FUSIONNÉS agent/lecons (manipulation seulement dans la leçon, rappel = théorie, leçon complète en
+  calque lessonFull, 📖 dans À polir et au retour d'erreur) et agent/correctifs (10 commentaires du 15.12, tests adaptés) ; commentaires
+  cochés, suivi.py relancé. À FAIRE /entretien : tests/seance.html#section=remed est ALÉATOIRE (même forme 58 à 72 sur 106, seuil 64) :
+  graines fixes ou seuil sur la moyenne de plusieurs tirages.
 
 - **15.12 soir (/contenu, lecture 11e ch. 3 suite, agent/contenu, non fusionnée)** : n° 3 (repere3d : milieu d'arête N1, centre de face
   et OF N2, N3 neuf diag-volume), n° 4 (entonnoir au N2, N3 neuf verre-cone), n° 6 (défi court + ligne de Retiens : vol, volcone, airepyr,
