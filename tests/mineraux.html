@@ -123,6 +123,8 @@ addEventListener("load", () => setTimeout(async function () {
       const fx = (id) => MinVue.facets(s, Mineraux.L.find((x) => x.id === id), Mineraux.ctx(s));
       const F1 = fx("fluorite"); ok(F1[0].on && F1[1].on && !F1[2].on && F1[F1.length - 1].k === "fin" && !F1[F1.length - 1].on, "H : badges Premier pas et Filon de 3 jours = 2 premières facettes de la fluorite (" + F1.map((f) => +f.on).join("") + ")");
       ok(fx("calcite")[0].on, "H : Première compétence = 1re facette de la calcite");
+      /* 15.12 (décision de l'enseignant, règle du 06.12 v3) : aucune facette qu'une erreur volontaire ferait gagner */
+      ok(!Object.values(MinVue.FAC).flat().some(([k]) => /^b:(retry|pente)$/.test(k)), "H : facette simulable par une erreur (réussite au 2e essai, compétence remontée)");
       const mm = Engine.mastered; Engine.mastered = (x) => !!(x && x.mx); try { Object.keys(s.notions).slice(0, 5).forEach((id) => (s.notions[id].mx = 1)); ok(fx("calcite").find((f) => f.k === "mx:5").on, "H : 5 notions maîtrisées = facette");
         Object.keys(s.notions).slice(0, 5).forEach((id) => (s.notions[id].mx = 0)); ok(MinVue.facets(s, Mineraux.L.find((x) => x.id === "calcite"), Mineraux.ctx(s)).find((f) => f.k === "mx:5").on, "H : facette gagnée jamais perdue (notions retombées)"); } finally { Engine.mastered = mm; }
       Mineraux.of(s).got.pyrite = "2026-12-05"; ok(fx("pyrite").every((f) => f.on), "H : minéral trouvé = toutes ses facettes");

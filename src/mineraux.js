@@ -117,7 +117,9 @@ const MinVue = {
     fluorite: [["b:premier", "Première séance"], ["b:serie3", "Filon de 3 jours"], ["b:semaine", "5 jours dans une même semaine"], ["best:7", "Filon de 7 jours"]],
     calcite: [["b:comp5", (fr) => (fr ? "Une compétence bien maîtrisée" : "Une compétence à 5")], ["b:notion", "Une notion maîtrisée"], ["mx:5", "5 notions maîtrisées"], ["b:expert", (fr) => (fr ? "Une compétence parfaitement maîtrisée" : "Une compétence à 6")], ["mx:10", "10 notions maîtrisées"]],
     quartz: [["b:lecteur", "10 rappels de cours ouverts"], ["b:compris", "Comprendre après « pas compris » (3 réussites de suite)"], ["ret:1", "1 notion retenue 4 semaines"], ["ret:3", "3 notions retenues 4 semaines"]],
-    pyrite: [["b:retry", "10 réussites au deuxième essai"], ["b:d3", "5 difficultés 3 du premier coup"], ["b:pente", (fr) => (fr ? "Remonter une compétence très fragile" : "Remonter une compétence de 3 à 5")], ["wk:1", "1 problème de la semaine fini"], ["wk:3", "3 problèmes de la semaine finis"]],
+    /* 15.12 (décision de l'enseignant, règle du 06.12 v3 : rien de simulable par une erreur volontaire) : « réussites au deuxième
+       essai » et « Remonter une compétence » retirées de la Pyrite ; du travail positif à la place */
+    pyrite: [["b:d3", "5 difficultés 3 du premier coup"], ["wk:1", "1 problème de la semaine fini"], ["wk:2", "2 problèmes de la semaine finis"], ["wk:3", "3 problèmes de la semaine finis"]],
     turquoise: [["b:testeur", "Donner un avis (👍 / 👎 ou commentaire)"], ["cur:10", "10 trésors cachés"], ["cur:20", "20 trésors cachés"], ["cur:30", "30 trésors cachés"]],
     azurite: [["b:mois", "4 semaines pleines"], ["b:rentree", "Reprendre après une pause de 10 jours"], ["w3:5", "5 semaines à 3 jours"], ["b:s50", "50 jours d'entraînement"]],
   },

@@ -421,6 +421,8 @@ try {
     const year = progChapters().filter((c) => !c.older), TH = chThemes(year);
     ok(!!TH && TH.length >= 3, nom + " : pas de grands thèmes");
     if (!TH) continue;
+    /* 15.12 (décision de l'enseignant) : en 4e France, le chapitre de Pythagore est rangé sous Espace et géométrie */
+    if (nom === "4e FR") { const tp = TH.find((t) => t.chs.some((c) => /Pythagore/.test(c.label))); ok(!!tp && tp.name === "Espace et géométrie", "4e FR : Pythagore rangé sous " + (tp ? tp.name : "aucun thème")); }
     screenProgress();
     const ths = [...app.querySelectorAll(".pg-th")], names = ths.map((d) => d.querySelector(":scope > summary .pg-h b").textContent);
     ok(JSON.stringify(names) === JSON.stringify(TH.map((t) => t.name)), nom + " : thèmes affichés ≠ chThemes");

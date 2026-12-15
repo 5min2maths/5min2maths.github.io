@@ -1536,6 +1536,10 @@ function chTheme(c, p, S) {
   }
   if (/^Automatismes/.test(c.label)) return "Automatismes";
   const best = Object.keys(vote).sort((a, b) => vote[b] - vote[a])[0]; /* ordre d'insertion à égalité : le premier code */
+  /* 15.12 (décision de l'enseignant) : en France, un chapitre qui porte le nom d'un théorème de géométrie (4e « Théorème de
+     Pythagore » : 5 codes NC des racines carrées, 2 codes EG) est rangé sous Espace et géométrie, comme dans le programme du cycle 4 */
+  const EG = p.system === "FR" && typeof FR_DOMAINS !== "undefined" ? FR_DOMAINS.EG : null;
+  if (EG && vote[EG] && /Pythagore|Thalès/.test(c.label)) return EG;
   if (best && best !== "Automatismes") return best;
   /* sans code (ou automatismes seulement : 2nde « Triangles : Pythagore, Thalès… ») : thème majoritaire de ses notions */
   const th = {}; (c.ids || []).forEach((id) => { const n = NOTIONS.find((x) => x.id === id); if (n && n.theme) th[n.theme] = (th[n.theme] || 0) + 1; });
