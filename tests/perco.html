@@ -112,7 +112,7 @@ for (const [g, id, d, re, want] of [[9, "isom", 2, /nom4/, false], [10, "isom", 
   const st10 = Engine.newState(prof(10)); Engine.autoInit(st10); let a10 = 0; for (let k = 0; k < 80; k++) if (/affine/.test(Engine.make(st10, "fctlec", 2).q)) a10++;
   if (!a10) fail("fctlec en 10e : jamais de proposition « affine »"); }
 // Placement : classe, chapitre ; ni France ni MP.
-const PL = { isom: [9, "11. Transformations du plan"], ensco: [9, "8. Écriture fractionnaire (dans Q+)"], numer: [9, "1. Écritures décimale et fractionnaire décimale"], fctlec: [9, "12. Diagrammes"], litconv: [10, "7. Calcul littéral"], litecr: [11, "5. Calcul littéral"], litinterp: [11, "5. Calcul littéral"], litequiv: [11, "5. Calcul littéral"] };
+const PL = { isom: [9, "11. Transformations du plan"], ensco: [9, "8. Écriture fractionnaire"] /* 15.12 : « (dans Q+) » retiré (commentaire de l auteur) */, numer: [9, "1. Écritures décimale et fractionnaire décimale"], fctlec: [9, "12. Diagrammes"], litconv: [10, "7. Calcul littéral"], litecr: [11, "5. Calcul littéral"], litinterp: [11, "5. Calcul littéral"], litequiv: [11, "5. Calcul littéral"] };
 for (const [id, [g, chap]] of Object.entries(PL)) {
   const n = NOTIONS.find((x) => x.id === id); if (!n) { fail(id + " absente"); continue; }
   const c = Engine.catalog(prof(g)).find((x) => x.id === id); if (!c || !c.current) fail(id + " pas « de l'année » en " + g + "e");

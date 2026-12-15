@@ -181,16 +181,12 @@
         ok(TECH.eq1 && TECH.eq1.some((x) => /littérales/.test(x[0])) && !TECH.eq1.some((x) => x[1].includes("verif")), "Collège 1re : techniques d'eq1 de 1re (pas celles de la 11e)");
         for (let s = 1; s <= 60; s++) { const qq = Engine.build("eq1", 2, s); ok(!(qq.co || []).includes(11), "Collège 1re : forme de 11e servie (" + qq.ctx + ")"); }
         state = st0; }
-      state.prep = null; state.notions.eq1.status = "encours"; screenPrep();
-      { const card6 = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && /Équations/.test(h.textContent); }), b6 = card6 ? [...card6.querySelectorAll(".all-sub")] : [];
-        ok(b6.length === S6.length, "écran Jour J : Équations, " + S6.length + " boutons « Tout cocher » (" + b6.length + ")");
-        if (b6[0]) { card6.querySelectorAll(".check input").forEach((x) => (x.checked = false)); b6[0].click(); const on = [...card6.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "eq1,eqfrac,formule,probeq", "Tout cocher Équations 1 : " + on.join()); } }
-      /* l'écran : deux sous-groupes « Tout cocher » ; cocher CL2 coche idrem, factor, demoalg et seulement eux */
-      state.prep = null; state.notions.factor.status = "encours"; screenPrep();
-      const card = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && /Calcul littéral/.test(h.textContent); }); /* 29.11 : la carte du chapitre (h3), pas le bloc replié qui contient plusieurs chapitres */
-      const bs = card ? [...card.querySelectorAll(".all-sub")] : [];
-      ok(bs.length === 2, "écran Jour J : 2 boutons « Tout cocher » (" + bs.length + ")");
-      if (bs[1]) { bs[1].click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === "idrem,factor,demoalg", "Tout cocher CL2 : " + on.join()); }
+      /* 15.12 (commentaire de l'auteur : « ne pas distinguer calcul littéral 1 et 2 ») : plus de sous-groupes « Tout cocher » dans
+         « Je prépare une évaluation » ; chaque chapitre est une seule liste (Équations, Calcul littéral) */
+      for (const [nid, re] of [["eq1", /Équations/], ["factor", /Calcul littéral/]]) {
+        state.prep = null; state.notions[nid].status = "encours"; screenPrep();
+        const card = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && re.test(h.textContent); });
+        ok(card && !card.querySelector(".all-sub") && card.querySelectorAll(".check input").length >= 3, "écran Jour J : " + re.source + " en une seule liste, sans sous-groupe (" + (card ? card.querySelectorAll(".all-sub").length : "pas de carte") + ")"); }
     }
     /* 29.11 (lot B, « Équations 2 de 11e prêt pour le test ») : « 6. Équations », sous-groupe « Équations 2 » (2e degré).
        (a) 33-EQ3 et 33-EQ6 ont leurs notions au chapitre ; (b) sous-groupe « Équations 2 » = eq2, eq2fact, eq2disc, probeq2,
@@ -217,10 +213,10 @@
       for (let s = 1; s <= 300; s++) { const qq = Engine.make(state, "eq2disc", 3); if (qq.ctx === "viete") { ok(false, "eq2disc 3 : forme viete servie en 11e (" + qq.code + ")"); break; } }
       out.push("Équations 2 : " + E2.map((id) => id + " " + TECH[id].length).join(", ") + " techniques");
       state.prep = null; for (const id of E2) state.notions[id].status = "encours"; screenPrep();
-      const card = [...app.querySelectorAll(".card")].filter((c) => /Équations 2/.test(c.textContent) && c.querySelector(".all-sub")).pop();
-      const sub = card ? [...card.querySelectorAll(".prep-sub")].find((x) => /Équations 2/.test(x.textContent)) : null, bt = sub && sub.querySelector(".all-sub");
-      ok(!!bt, "écran Jour J : sous-groupe « Équations 2 » avec « Tout cocher »");
-      if (bt) { card.querySelectorAll(".check input").forEach((x) => (x.checked = false)); bt.click(); const on = [...card.querySelectorAll(".check input:checked")].map((x) => x.value); ok(on.join() === E2.join(), "Tout cocher Équations 2 : " + on.join()); }
+      /* 15.12 (commentaire de l'auteur) : plus de sous-groupe « Équations 2 » : les notions du 2e degré sont dans la liste du chapitre */
+      { const card = [...app.querySelectorAll(".card")].find((c) => { const h = c.querySelector(":scope > .spread > h3"); return h && /Équations/.test(h.textContent); });
+        const vals = card ? [...card.querySelectorAll(".check input")].map((x) => x.value) : [];
+        ok(card && !card.querySelector(".all-sub") && E2.every((id) => vals.includes(id)), "écran Jour J : notions du 2e degré dans la liste « Équations », sans sous-groupe (" + vals.join(" ") + ")"); }
     }
     /* 30.11 (/contenu, « 7. Angles de 11e prêt pour le test ») : (a) 11ES2.01 à 11ES2.06 rattachées aux notions du chapitre 7 ;
        (b) le test complet du Jour J (lignes du référentiel) a une question de 11e pour CHAQUE compétence, de ses formes (FORMES) ;

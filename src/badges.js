@@ -64,7 +64,7 @@ const Badges = {
       { id: "notion", fam: "mai", icon: "🎯", name: "Notion maîtrisée", crit: fr ? "Toutes les compétences d'une notion bien maîtrisées." : "Toutes les compétences d'une notion à 5 ou plus.",
         prog: (s) => Object.keys(s.notions).map((id) => this.notionProgress(s, id)).reduce((a, p) => (p[1] && p[0] / p[1] > a[0] / a[1] ? p : a), [0, 3]) },
       { id: "expert", fam: "mai", icon: "💎", name: "Expert", crit: fr ? "Une compétence parfaitement maîtrisée." : "Une compétence atteint la note 6.", prog: (s) => [this.notes(s).some((n) => n >= 6) ? 1 : 0, 1] },
-      ...themes.map((th) => ({ id: "th-" + th, fam: "mai", icon: this.themeIcon(Engine.themeLabel(th, state && state.profile)), name: Engine.themeLabel(th, state && state.profile),
+      ...themes.map((th) => ({ id: "th-" + th, fam: "mai", icon: this.themeIcon(Engine.themeLabel(th, state && state.profile)), name: Engine.themeLabel(th, state && state.profile).replace(/(^|· )\d+\.\s*/, "$1") /* 15.12 (commentaire de l'auteur : « ne pas numéroter les badges ») */,
         crit: th.includes(".") ? "Toutes les notions ouvertes de ce chapitre maîtrisées." : "Toutes les notions ouvertes de ce thème cette année maîtrisées (au moins 2 notions).",
         // Au moins 2 notions, sauf pour un chapitre qui n'en compte qu'une (ex. Ensembles).
         prog: (s) => {

@@ -233,7 +233,8 @@ Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><p
     ok(vis > 0 && vis < all && app.querySelector("details.prep-more:not([open])"), "« Je prépare une évaluation » : " + vis + " notions visibles sur " + all + ", le reste replié");
     /* 12. positionnement annoncé honnêtement */
     state = null; draft = { system: "CH", grade: 11, track: "college", minutes: 5 }; screenLevel();
-    ok(/environ 5 minutes/.test(app.textContent) && !/2 à 3 minutes/.test(app.textContent), "positionnement annoncé « environ 5 minutes »");
+    /* 15.12 (enseignant : « sans promesse de durée, pour parents et élèves ») : plus aucune durée annoncée au positionnement */
+    ok(!/\d+\s*(à\s*\d+\s*)?min/.test(app.textContent), "positionnement sans promesse de durée");
   } catch (e) { fail.push("EXC " + e.message + " " + (e.stack || "").split("\n").slice(0, 3).join(" ")); }
 
   document.getElementById("out").textContent = fail.concat(out).join("\n") + "\n" + (fail.length ? fail.length + " ÉCHEC(S)" : "tout ok");
