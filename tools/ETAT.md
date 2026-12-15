@@ -201,6 +201,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 15.12 nuit : branche **agent/lancement** (worktree 5min2maths-wt/lancement) = PLANCHE de la page parents pour l'OUVERTURE (méthode
+  en 5 étapes, pratiques venues d'ailleurs : barres, cause de l'erreur, entrelacement, Qui a raison ?, exemple résolu, estimation) ;
+  NE PAS FUSIONNER avant que ces fonctions soient réalisées (capture : suivi/planche_parents_lancement_2026-12-15.png). Touche sin
+  des expressions (primitives-1-kc1) prête sur agent/correctifs.
 - 15.12 nuit (session principale) : FUSIONNÉS agent/lecons (manipulation seulement dans la leçon, rappel = théorie, leçon complète en
   calque lessonFull, 📖 dans À polir et au retour d'erreur) et agent/correctifs (10 commentaires du 15.12, tests adaptés) ; commentaires
   cochés, suivi.py relancé. À FAIRE /entretien : tests/seance.html#section=remed est ALÉATOIRE (même forme 58 à 72 sur 106, seuil 64) :
