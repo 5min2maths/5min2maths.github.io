@@ -66,6 +66,7 @@ réflexion : première ligne fausse, Qui a raison ?), gratuit et sans pression ;
 CURSEURS (enseignant, 15.12 ~22 h, leçon vitesse moyenne : « c'est ce qu'on voit pourtant ») : 62 visualisations sur 132 ont un curseur, 25 des boutons +/− (src/visu.js) ;
 /contenu : classer chacune (curseur = la notion elle-même, ex. le temps qui s'écoule → garder ; curseur qui fait tâtonner → glisser sur la figure), 9e–11e d'abord, horaire (vitesse) en premier.
 /entretien poids arrêté 15.12 soir : agent/entretien 2efcccce (ordre de build.py, −9,6 Ko par classe) NON VÉRIFIÉ, ne pas fusionner avant sonde ancien/nouvel ordre + suite ; propositions (registres écrasés, un fichier par classe) à décider : tools/archive/entretien_poids_15-12.md (worktree).
+/app arrêté 15.12 soir, file faite : agent/app2 (thèmes, nLabelP, (c) Leçon, (b) Ma semaine, (d) Mixte 52 %, (a) cristal/géodes) ; suite complète lancée le soir, fusion APRÈS suite verte + poids 11e (1'495/1'496, risque avec /contenu) ; 6 décisions pour l enseignant : wt/app2/tools/archive/app_commentaires_15-12.md.
 AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possible ») ; les 3 en cours finissent sans remplacement, puis 1 seul (fusion + rapport avant le suivant).
 /contenu ensuite : ENTRELACEMENT (Révision, Jour J) puis pistes asiatiques, exemple résolu jumeau, estimation (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
 
