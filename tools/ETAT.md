@@ -45,7 +45,7 @@ La passe 3e–4e Collège du 11.12 a été **annulée** (revert 4a7ff02 : repèr
 geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de pavé ni de volume de pyramide de cycle) ;
 notion sphère : retirer les questions sur les plans (sans sphère).
 
-## File des agents (2 en parallèle depuis le 15.12 soir, dans cet ordre)
+## File des agents (1 à la fois depuis le 15.12 ~22 h, dans cet ordre)
 
 **CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
 puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit dans cet ordre. 15.12 aussi : 3 idées reprises
@@ -63,6 +63,8 @@ Bilan du soir 15.12 (options recommandées CONFIRMÉES par l enseignant) : plafo
 (e) PRÉSENTATIONS PARENTS ET ENSEIGNANTS (enseignant, 15.12 soir : « il faudra insister sur tous ces angles ») : y expliquer le squelette
 (5 moments, échafaudage qui se retire) et ses appuis (recherche : entrelacement, exemple résolu, effet de rappel ; Singapour : modèle en barres ;
 réflexion : première ligne fausse, Qui a raison ?), gratuit et sans pression ; SEULEMENT ce qui est réalisé et fusionné (jamais de promesse).
+CURSEURS (enseignant, 15.12 ~22 h, leçon vitesse moyenne : « c'est ce qu'on voit pourtant ») : 62 visualisations sur 132 ont un curseur, 25 des boutons +/− (src/visu.js) ;
+/contenu : classer chacune (curseur = la notion elle-même, ex. le temps qui s'écoule → garder ; curseur qui fait tâtonner → glisser sur la figure), 9e–11e d'abord, horaire (vitesse) en premier.
 AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possible ») ; les 3 en cours finissent sans remplacement, puis 1 seul (fusion + rapport avant le suivant).
 /contenu ensuite : ENTRELACEMENT (Révision, Jour J) puis pistes asiatiques, exemple résolu jumeau, estimation (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
 
