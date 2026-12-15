@@ -452,10 +452,11 @@ function demoPoolFor(grade) {
   const near = all.filter((x) => x[2] >= grade - 1);
   return (near.length ? near : all).map(([id, lv]) => [id, lv]);
 }
+const demoProfile = () => (demoSys() === "FR" ? { system: "FR", grade: demoGrade || 6 } : { system: "CH", grade: Math.min(demoGrade || 9, 11) }); /* 15.12 : aussi pour le libellé (nLabelP) */
 function demoQuestion() {
   let pool = demoPoolFor(demoGrade).filter(([id]) => !demoSkip.includes(id));
   if (!pool.length) { demoSkip = []; pool = demoPoolFor(demoGrade); }
-  const prof = { profile: demoSys() === "FR" ? { system: "FR", grade: demoGrade || 6 } : { system: "CH", grade: Math.min(demoGrade || 9, 11) } };
+  const prof = { profile: demoProfile() };
   for (let k = 0; k < 40; k++) {
     const [id, maxLv] = pool[Math.floor(Math.random() * pool.length)];
     let q; try { q = Engine.build(id, maxLv > 1 && Math.random() < 0.4 ? 2 : 1, 1 + Math.floor(Math.random() * 46655), prof.profile); } catch (e) { continue; } /* 02.12 : avec le profil (formes de la classe) */
@@ -473,7 +474,7 @@ function screenWelcome() {
   <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app en 1 minute</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
   ${SYSTEMS.FR && !(state && state.profile) ? `<div class="seg small" id="dsys">${[["CH", FLAG("CH") + "Suisse"], ["FR", FLAG("FR") + "France"]].map(([k, l]) => `<button aria-pressed="${demoSys() === k}" data-s="${k}">${l}</button>`).join("")}</div>` : "" /* 03.12 : choix du système (Suisse par défaut) */}
   <div class="stack"><span class="small muted">Je suis en :</span><div class="seg" id="dgrade">${DEMO_GRADES[demoSys()].map(([g, l]) => `<button aria-pressed="${g === demoGrade}" data-v="${g}">${l}</button>`).join("")}</div></div>
-  <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? n.label : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
+  <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? nLabelP(demoProfile(), n.id) : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
   <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   <div class="answer"><input class="ans" id="dans" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="dprev"></div>${keypadHtml(q.spec.kind === "value" && !q.spec.sci && (Math.abs(q.spec.value) >= 1e-3 || q.spec.value === 0) && Math.abs(q.spec.value) < 1e7 ? { ...q.spec, final: true } : q.spec)}<div class="actions"><button class="btn-primary" id="dok">Vérifier</button></div></div>
@@ -1495,7 +1496,54 @@ const jsRef = (r) => (r.cid.startsWith("ref:") && typeof Referentiel !== "undefi
 const jsNote = (r) => { if (r.ref) return r.test ? Referentiel.note(state, r.ref) : null; /* 09.12 : « Je sais… » validé (codes et notions réunis) */ const R = jsRef(r); return R ? Referentiel.note(state, R) : r.lv ? compNote((state.comps || {})[r.cid]) : null; };
 const etatHtml = (k) => `<span class="etat etat-${k}">${ETAT[k]}</span>`;
 /* Chapitre d'une autre année (« 10e · … », « 4e · … ») : replié à part, comme dans « En ce moment » (screenNow). */
+/* 15.12 (auteur : « enlever la numérotation des chapitres, puisqu'on adopte un rangement par grands thèmes ») : titres de
+   chapitre affichés sans numéro (« 8. … », « 10e · 3. … ») ; les libellés internes (tri, tests) gardent le leur. */
+const chNu = (s) => String(s).replace(/(^|· )\d+\.\s*/, "$1");
 const chOlder = (c) => /^(CO )?\d+e · |^(2nde|1re|Tle|Collège) · /.test(c.label);
+/* 15.12 (commentaire de l'auteur : « Ma progression » et « Ça ressemble à quoi en classe » rangés par GRANDS THÈMES, puis les
+   chapitres repliés dedans). Thème d'un chapitre de l'année = domaine majoritaire des codes officiels de ses « Je sais… »
+   (maquette jsSpec ; égalité : le premier code) :
+   - CO 9e–11e : domaines du plan d'études romand, par le préfixe du code (9NO…, 10GM…, 11FA…, ES, DO) ;
+   - Collège : thèmes du référentiel (REF_MATU), « Algèbre » et « Fonctions » réunis (« Degrés 0 et 1 » et « Degré 2 » mêlent
+     les deux codes) ; chapitre sans code (1re : Nombres, Ensembles, Argumenter) : « Nombres et raisonnement » ;
+   - France : domaines du programme (REF_FR : Nombres et calculs, Organisation et gestion de données, fonctions…) ; les
+     automatismes ne votent pas (sauf chapitre fait seulement d'automatismes : thème « Automatismes ») ;
+   - MP, et toute classe de moins de 8 chapitres (Collège 3e–4e) : pas de regroupement (un thème par chapitre : la liste reste).
+   Chapitre sans code ailleurs : thème de ses notions (domaines du PER au CO). */
+const CO_DOM = { NO: "Nombres et opérations", GM: "Grandeurs et mesures", FA: "Fonctions et algèbre", ES: "Espace", DO: "Données et probabilités" };
+function chTheme(c, p, S) {
+  p = p || state.profile; S = S === undefined ? jsSpec(p) : S;
+  const sc = S && S.chs.find((x) => x.label === c.label && !x.rev), codes = sc ? sc.rows.flatMap((r) => r.codes || []) : [];
+  const co = p.system === "CH" && p.track !== "mp" && p.grade <= 11, vote = {};
+  for (const k of codes) {
+    let t = null;
+    if (co) { const m = /^\d+(NO|GM|FA|ES|DO)\d/.exec(k); t = m ? CO_DOM[m[1]] : null; }
+    else { const r = typeof Referentiel !== "undefined" ? Referentiel.find(p, k) : null; t = r && r.theme ? String(r.theme) : null; }
+    if (t && p.system === "CH" && /^(Algèbre|Fonctions)$/.test(t)) t = "Algèbre et fonctions";
+    if (t) vote[t] = (vote[t] || 0) + (t === "Automatismes" ? 0.001 : 1);
+  }
+  if (/^Automatismes/.test(c.label)) return "Automatismes";
+  const best = Object.keys(vote).sort((a, b) => vote[b] - vote[a])[0]; /* ordre d'insertion à égalité : le premier code */
+  if (best && best !== "Automatismes") return best;
+  /* sans code (ou automatismes seulement : 2nde « Triangles : Pythagore, Thalès… ») : thème majoritaire de ses notions */
+  const th = {}; (c.ids || []).forEach((id) => { const n = NOTIONS.find((x) => x.id === id); if (n && n.theme) th[n.theme] = (th[n.theme] || 0) + 1; });
+  const t0 = Object.keys(th).sort((a, b) => th[b] - th[a])[0], geo = t0 === "es" || t0 === "gm";
+  if (p.system === "CH" && p.grade >= 12) return geo ? "Géométrie" : "Nombres et raisonnement";
+  if (p.system === "FR") return p.grade >= 10 ? (geo ? "Géométrie" : "Nombres et calculs") : typeof FR_DOMAINS !== "undefined" ? FR_DOMAINS[{ gm: "GM", es: "EG" }[t0] || "NC"] : "Nombres et calculs";
+  return (t0 && FREE_THEMES[t0]) || CO_DOM.NO;
+}
+/* Grands thèmes d'une liste de chapitres de l'année : [{ name, chs }] (ordre : CO = ordre du plan d'études ; ailleurs, ordre
+   d'apparition du premier chapitre). null = pas de regroupement (MP, moins de 8 chapitres, un seul thème). */
+function chThemes(chs, p) {
+  p = p || state.profile;
+  if (!chs.length || (p.system === "CH" && p.track === "mp") || chs.length < 8) return null;
+  const S = jsSpec(p), G = new Map();
+  for (const c of chs) { const t = chTheme(c, p, S); if (!G.has(t)) G.set(t, []); G.get(t).push(c); }
+  if (G.size < 2 || G.size >= chs.length) return null;
+  const L = [...G.entries()].map(([name, l]) => ({ name, chs: l })), CO = Object.values(CO_DOM);
+  if (p.system === "CH" && p.grade <= 11) L.sort((a, b) => (CO.indexOf(a.name) + 1 || 99) - (CO.indexOf(b.name) + 1 || 99));
+  return L;
+}
 /* Chapitres de « Ma progression » : { label, ids, rows, older, now }. Années précédentes : reprises (chOlder) puis notions des
    années précédentes qui ne sont plus au programme (par chapitre de leur année). */
 function progChapters() {
@@ -1544,7 +1592,7 @@ const refLine = (r) => {
 function screenProgress(openLabel) {
   if (!Chap.ok(null)) return Chap.need(null, () => screenProgress(openLabel)); /* 08.12 : chapitres à la demande */
   const p = state.profile, ref = refOn(), fr = isFR(), chs = progChapters(), year = chs.filter((c) => !c.older), olds = chs.filter((c) => c.older);
-  const tY = progCount(year), refRows = ref && !!jjRefRows([]); /* lignes = référentiel (CO, France) */
+  const tY = progCount(year), refRows = ref && !!jjRefRows([]), THM = jsSpec() ? chThemes(year, p) : null; /* lignes = référentiel (CO, France) ; 15.12 : grands thèmes (null : liste) */
   /* sans chapitre « en ce moment » : le premier chapitre de l'année déjà travaillé (sinon le premier) est ouvert */
   if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
@@ -1570,8 +1618,9 @@ function screenProgress(openLabel) {
   };
   const offRefs = (c) => { if (!ref || refRows || c.spec) return ""; const ids = new Set(c.ids), L = Referentiel.list(p).filter((r) => Referentiel.plan(p, r).some(([id]) => ids.has(id)));
     return L.length ? `<details class="js-off"><summary class="small">Compétences officielles du chapitre (${L.length})</summary>${L.map(refLine).join("")}</details>` : ""; };
-  const chap = (c, i) => { const t = progCount([c]);
-    return `<details class="card flat pg-ch"${c.label === openLabel || (openLabel === undefined && c.now) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(c.label)}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
+  const chOpen = (c) => c.label === openLabel || (openLabel === undefined && c.now);
+  const chap = (c, i, seul) => { const t = progCount([c]);
+    return `<details class="card flat pg-ch${seul ? " pg-seul" : ""}"${seul || chOpen(c) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(chNu(c.label))}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
       <div class="pg-in"><div class="eyebrow js-head">Je sais…</div>${c.rows.length ? c.rows.map((r) => row(r, c)).join("") : '<p class="small muted">Rien à tester ici : ce chapitre se travaille en classe.</p>'}${offRefs(c)}
       ${c.older || (c.spec && !c.rows.some((r) => r.test)) || !c.ids.length ? "" : `<button type="button" class="btn-sec pg-prep" data-i="${i}">📅 Préparer mon évaluation</button>`}</div></details>`; };
   /* compétences de l'année qu'aucun chapitre ne reprend (constructions, démonstrations… ou notions hors des chapitres) */
@@ -1583,7 +1632,9 @@ function screenProgress(openLabel) {
   <div class="card flat stack pg-top"><div class="spread"><span>${(ref ? Referentiel.yearLabel(p, Referentiel.year(p)) + (Referentiel.track(p) ? " · " + Referentiel.track(p) : "") : classTag(p)) || "Cette année"}</span><b>${tY.cons} / ${tY.n} consolidés cette année</b></div>${progBar(tY)}
     <p class="small pg-legend">${legend}</p>
     <details class="pg-how"><summary class="small">Comment ça marche ?</summary><p class="small muted">Chaque chapitre de ton année, et pour chacun ce que tu sais faire (« Je sais… »). <b>Automatisme acquis</b> : réussi du premier coup au niveau 1, sur 2 jours. <b>Consolidé</b> : 3 réussites du premier coup, sur 2 jours au moins, dont une au niveau 2. ${fr ? "En petit à droite, ton niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne), dès 3 réponses : il suit tes 8 dernières réponses." : "En petit à droite, ta note de 1 à 6, dès 3 réponses : elle suit tes 8 dernières réponses. " + SIX_TXT + "."}</p></details></div>
-  ${year.map((c) => chap(c, chs.indexOf(c))).join("")}
+  ${THM ? THM.map((T) => { const t = progCount(T.chs), op = T.chs.some(chOpen), nw = T.chs.some((c) => c.now); /* 15.12 : grands thèmes, repliés sauf celui du chapitre en cours */
+    return `<details class="card flat pg-th"${op ? " open" : ""}><summary><span class="pg-h"><b>${esc(T.name)}</b>${nw ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${T.chs.length > 1 ? T.chs.length + " chapitres · " : ""}${progSum(t)}</span></span></summary>
+      <div class="pg-thin">${T.chs.length === 1 ? chap(T.chs[0], chs.indexOf(T.chs[0]), true) /* thème d'un seul chapitre : chapitre ouvert dans le thème (un geste) */ : T.chs.map((c) => chap(c, chs.indexOf(c))).join("")}</div></details>`; }).join("") : year.map((c) => chap(c, chs.indexOf(c))).join("")}
   ${others.length ? `<details class="card flat pg-others"><summary class="small"><b>${fr ? "Autres attendus du programme" : "Autres compétences du programme"}</b> (${others.length})</summary><p class="small muted">${fr ? "Travaillés en classe (constructions, démonstrations, programmation…) ou hors des chapitres de l'app." : "Travaillées en classe (démonstrations, constructions, représentations…) ou hors des chapitres de l'app."}</p>${others.map(refLine).join("")}</details>` : ""}
   ${olds.length ? `<details class="olds pg-olds${olds[0].rev ? " pg-rev" : ""}"${olds.some((c) => c.now || c.label === openLabel) ? " open" : ""}><summary>${olds[0].rev ? `Révision : ce que tu as appris avant (${olds.reduce((a, c) => a + c.rows.length, 0)} « Je sais… »)<span class="small muted pg-rev-n">Pas compté dans ton année.</span>` : `Chapitres des années précédentes (${olds.length})`}</summary>${olds.map((c) => chap(c, chs.indexOf(c))).join("")}</details>` : ""}
   ${badgesSection()}
@@ -1964,7 +2015,7 @@ function screenStats(back) {
 }
 
 // ---------------- En ce moment en classe (13.11) ----------------
-const nLabel = (id) => { const n = NOTIONS.find((x) => x.id === id), p = typeof state !== "undefined" && state && state.profile; if (!n) return id; const tc = p && typeof txtCO === "function" ? txtCO(p, id) : null; /* 12.12 (lecteur 11e ch. 7, n° 2) : libellé propre à la classe (TXT_CO, « Cercle de Thalès » sans tangente en 11e), comme Engine.catalog */ if (tc && tc.label) return tc.label; return p && p.system === "FR" && n.labelG && n.labelG[p.grade] ? n.labelG[p.grade] : p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label; }; /* 04.12 : labelG = libellé propre à une classe française */ /* 26.11 (revue p3) : libellé du collège / de la 2nde français (labelFR) */
+const nLabel = (id) => nLabelP(typeof state !== "undefined" && state && state.profile, id); /* 15.12 : règle unique (nLabelP, src/engine.js) : libellé propre à la classe (TXT_CO, 12.12), labelG / labelFR (France, 26.11 et 04.12), sinon le libellé général */
 function nowCard() {
   if (!Engine.nowActive(state)) return `<div class="stack now-in"><div class="eyebrow">📚 En ce moment en classe</div>
     <p class="small">Dis-moi ce que tu étudies en classe en ce moment : tes séances s'y concentreront.</p><button class="btn-primary btn-big" id="nowpick">Choisir mon chapitre</button></div>`;
@@ -2070,14 +2121,18 @@ function screenNow() {
   const act = Engine.nowActive(state) ? new Set(state.now.ids) : null;
   const isCur = (c) => act && c.ids.some((id) => act.has(id));
   h(`${brand}<h2>Ça ressemble à <span class="mark">quoi</span> en classe ?</h2>
-  <p class="muted">Touche ton chapitre en classe : chaque carte montre un exemple d'exercice. Ce sont les mêmes chapitres que dans « Ma progression ».</p>
+  <p class="muted">${chThemes(chs.filter((c) => !chOlder(c))) ? "Ouvre le grand thème, puis touche ton chapitre en classe" : "Touche ton chapitre en classe"} : chaque carte montre un exemple d'exercice. Ce sont les mêmes chapitres que dans « Ma progression ».</p>
   <p class="small muted">Pas sûr ? Regarde ton cahier ou ta dernière fiche d'exercices.</p>
   ${((card) => { /* 26.11 soir (revue des élèves joués, n° 14 : 11e, 15 chapitres dont 3 de 10e, ≈ 50 s de défilement) : chapitres
      d'une autre année repliés (ouverts si le chapitre actuel en fait partie) */
     const older = chOlder, L = chs.map((c, i) => [c, i]), A = L.filter(([c]) => !older(c)), B = L.filter(([c]) => older(c));
-    if (!A.length || !B.length) return L.map(card).join("");
-    return A.map(card).join("") + `<details class="now-older"${B.some(([c]) => isCur(c)) ? " open" : ""}><summary class="btn-ghost small">Chapitres des années précédentes (${B.length})</summary>${B.map(card).join("")}</details>`;
-  })(([c, i]) => `<button type="button" class="card now-card-pick${isCur(c) ? " now-was" : ""}" data-i="${i}"><b>${esc(c.label)}</b>${isCur(c) ? '<span class="small muted">Ton chapitre actuel</span>' : ""}${nowSample(c)}</button>`)}
+    /* 15.12 (commentaire de l'auteur) : chapitres de l'année rangés par grands thèmes, comme « Ma progression » (chThemes) ;
+       thèmes repliés, sauf celui du chapitre actuel */
+    const TH = chThemes(A.map(([c]) => c)), AA = !TH ? A.map(card).join("") : TH.map((T) => { const cur = T.chs.some(isCur), LL = A.filter(([c]) => T.chs.includes(c));
+      return `<details class="card flat pg-th now-th"${cur ? " open" : ""}><summary><span class="pg-h"><b>${esc(T.name)}</b>${cur ? '<span class="small pg-now">ton chapitre actuel</span>' : ""}</span>${LL.length > 1 || chNu(LL[0][0].label) !== T.name ? `<span class="small muted">${LL.map(([c]) => esc(chNu(c.label))).join(" · ")}</span>` : ""}</summary><div class="pg-thin">${LL.map(card).join("")}</div></details>`; }).join("");
+    if (!A.length || !B.length) return AA + B.map(card).join("");
+    return AA + `<details class="now-older"${B.some(([c]) => isCur(c)) ? " open" : ""}><summary class="btn-ghost small">Chapitres des années précédentes (${B.length})</summary>${B.map(card).join("")}</details>`;
+  })(([c, i]) => `<button type="button" class="card now-card-pick${isCur(c) ? " now-was" : ""}" data-i="${i}"><b>${esc(chNu(c.label))}</b>${isCur(c) ? '<span class="small muted">Ton chapitre actuel</span>' : ""}${nowSample(c)}</button>`)}
   <div class="row"><button class="btn-ghost" id="back">Annuler</button>${act ? '<button class="btn-ghost" id="none">Rien de particulier en ce moment</button>' : ""}</div>`);
   app.querySelectorAll(".now-card-pick").forEach((b) => (b.onclick = () => { const ch = chs[+b.dataset.i]; return ch.ids.length > 1 ? screenNowRefine(ch) : nowChoose(ch); }));
   document.getElementById("back").onclick = screenHome;

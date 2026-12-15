@@ -59,6 +59,8 @@ function pzBind(root) {
 /* 25.11 (revue) : « Sec. II », comme l’app (écran d’accueil, « Je suis en : »), au lieu de « Collège / MP ». */
 const pzGrades = (id) => `<div class="seg pz-grades" id="${id}">${(PZ.fr() ? [[6, "6e"], [7, "5e"], [8, "4e"], [9, "3e"], [10, "2nde"], [11, "1re"], [12, "Tle"]] : [[9, "9e"], [10, "10e"], [11, "11e"], [12, "Sec. II<small class=\"seg-sub\">Collège, MP</small>"]]).map(([g, l]) => `<button type="button" aria-pressed="${g === PZ.grade}" data-v="${g}">${l}</button>`).join("")}</div>`;
 
+/* 15.12 : libellé de la notion pour la classe montrée (nLabelP : libellé propre à la classe, comme en séance) */
+const pzLab = (id) => nLabelP(PZ.fr() ? { system: "FR", grade: PZ.grade || state.profile.grade, track: "college" } : { system: "CH", grade: Math.min(PZ.grade || 9, 11), track: "college" }, id);
 function pzQuestion() {
   if (PZ.fr()) return pzQuestionFR();
   const keep = demoGrade; demoGrade = PZ.grade || null;
@@ -70,7 +72,7 @@ function pzQuestion() {
 function pzTry(box) {
   const q = pzQuestion(), n = NOTIONS.find((x) => x.id === q.id), fine = window.matchMedia("(pointer: fine)").matches;
   const spec = q.spec.kind === "value" && !q.spec.sci && (Math.abs(q.spec.value) >= 1e-3 || q.spec.value === 0) && Math.abs(q.spec.value) < 1e7 ? { ...q.spec, final: true } : q.spec;
-  box.innerHTML = `<div class="card tilt pz-q"><div class="qmeta"><span class="chip">${n ? esc(n.label) : "Question"}</span><button type="button" class="btn-ghost small" id="pzother">Une autre ↻</button></div>
+  box.innerHTML = `<div class="card tilt pz-q"><div class="qmeta"><span class="chip">${n ? esc(pzLab(n.id)) : "Question"}</span><button type="button" class="btn-ghost small" id="pzother">Une autre ↻</button></div>
     <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
     <div class="answer"><input class="ans" id="pzans" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
     <div class="preview" id="pzprev"></div>${keypadHtml(spec)}<div class="actions"><button class="btn-primary" id="pzok">Vérifier</button></div></div>
@@ -181,7 +183,7 @@ function screenDecouvrir() {
 function pzSolve(box) {
   const q = pzQuestion(), n = NOTIONS.find((x) => x.id === q.id), G = (q.guide || []).filter((g) => g && g.ask);
   const trap = q.traps && q.traps[0] && q.traps[0].m ? q.traps[0].m : "";
-  box.innerHTML = `<div class="card stack par-pb pz-q"><div class="qmeta"><span class="chip">${n ? esc(n.label) : "Problème"}</span><button type="button" class="btn-ghost small" id="pzother2">Un autre ↻</button></div>
+  box.innerHTML = `<div class="card stack par-pb pz-q"><div class="qmeta"><span class="chip">${n ? esc(pzLab(n.id)) : "Problème"}</span><button type="button" class="btn-ghost small" id="pzother2">Un autre ↻</button></div>
     <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
     ${Parents.ask(q, null, "votre enfant")}
     ${G.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si votre enfant bloque.</span><div id="pzhints" class="stack"></div><button type="button" class="btn-sec small" id="pzhint">Dévoiler l'indice 1 / ${G.length}</button></div>` : ""}

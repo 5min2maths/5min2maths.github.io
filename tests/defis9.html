@@ -80,7 +80,7 @@ try {
     ok([...cards].every((c) => c.querySelector(".now-sample .qtext")), g + tr + " : chaque carte a un exercice typique");
     ok(!app.querySelector(".now-was"), g + tr + " : aucun chapitre mis en avant au premier choix");
     ok(!over(app).length, g + tr + " : rien ne dépasse (cartes) " + over(app).slice(0, 3));
-    const last = chs.length - 1; cards[last].click();
+    const last = chs.length - 1; app.querySelector('.now-card-pick[data-i="' + last + '"]').click(); /* 15.12 : cartes rangées par grands thèmes (ordre du DOM ≠ ordre des chapitres) : par data-i */
     /* 06.12 : un chapitre de plusieurs notions ouvre l'écran facultatif « affiner » (exercices types) ; « Tout le chapitre » = choix d'avant */
     if (chs[last].ids.length > 1) {
       ok(document.getElementById("nowall"), g + tr + " : écran affiner, bouton « Tout le chapitre »");
@@ -95,7 +95,7 @@ try {
     ok(app.querySelectorAll(".now-was").length === 1 && +app.querySelector(".now-was").dataset.i === last, g + tr + " : chapitre actuel signalé");
     const big = chs.findIndex((c) => c.ids.length >= 3);
     if (big >= 0) {
-      app.querySelectorAll(".now-card-pick")[big].click();
+      app.querySelector('.now-card-pick[data-i="' + big + '"]').click();
       const subs = [...app.querySelectorAll(".now-sub")];
       ok(document.getElementById("nowsave").disabled, g + tr + " : « C'est ça » inactif sans choix");
       subs[0].click(); subs[1].click();
@@ -103,7 +103,7 @@ try {
       const want = [subs[0].dataset.id, subs[1].dataset.id];
       document.getElementById("nowsave").click();
       ok(state.now.ids.length === 2 && want.every((id) => state.now.ids.includes(id)), g + tr + " : affiner retient les deux sous-thèmes " + state.now.ids);
-      screenNow(); app.querySelectorAll(".now-card-pick")[big].click();
+      screenNow(); app.querySelector('.now-card-pick[data-i="' + big + '"]').click();
       ok(app.querySelectorAll(".now-sub.on").length === 2, g + tr + " : sous-thèmes retenus présélectionnés au retour");
     }
   }

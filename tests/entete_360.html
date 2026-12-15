@@ -47,8 +47,8 @@ if (window === top) {
     document.head.insertAdjacentHTML("beforeend", "<style>*, *::before, *::after { animation: none !important; }</style>"); /* animation « pop » figée à 0,96 dans le temps virtuel */
     for (const prof of [{ system: "CH", grade: 11, track: "college", minutes: 5 }, { system: "FR", grade: 8, track: "college", minutes: 5 }]) {
       state = Engine.newState(prof); Engine.autoInit(state); state.placed = true; save(); screenProgress(); document.querySelectorAll("#tour").forEach((t) => t.remove());
-      app.querySelectorAll(".pg-ch, .pg-olds").forEach((d) => (d.open = true));
-      const T = [...app.querySelectorAll(".pg-ch > summary, .jstest, .pg-prep")], petites = [];
+      app.querySelectorAll(".pg-th, .pg-ch, .pg-olds").forEach((d) => (d.open = true)); /* 15.12 : grands thèmes (.pg-th) */
+      const T = [...app.querySelectorAll(".pg-th > summary, .pg-ch > summary, .jstest, .pg-prep")], petites = [];
       const on = (el, x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === el || el.contains(t)); };
       for (const el of T.slice(0, 60)) { window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 300); /* scrollIntoView est neutralisé sur cette page */ const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
         if (![[0, -21], [0, 21], [-21, 0], [21, 0]].every(([dx, dy]) => on(el, cx + dx, cy + dy))) petites.push((el.className || el.tagName) + " " + Math.round(r.width) + "×" + Math.round(r.height)); }

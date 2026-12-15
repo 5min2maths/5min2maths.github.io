@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Chapitre « En ce moment en classe » servi en priorité ; revue des élèves joués du 26.11, 4e passage.
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : chapitre_classe, p4_26_11, decoupage (09.12), progression (09.12, Ma progression), jesais (09.12, 17 maquettes « Je sais… »).
+     (mécanisme : tests/lot.js). Sections : chapitre_classe, p4_26_11, decoupage (09.12), progression (09.12, Ma progression), jesais (09.12, 17 maquettes « Je sais… »), themes (15.12, grands thèmes), libelles (15.12, libellés propres à la classe).
      Une seule section : chapitre_classe.html#section=chapitre_classe -->
 <body><main id="app"></main>
 <script>window.MathJax = { typesetPromise: () => Promise.resolve() }; try { localStorage.clear(); } catch (e) {}
@@ -292,8 +292,11 @@ try {
     ok(JSON.stringify(year.map((c) => c.label)) === JSON.stringify(SL), nom + " : chapitres de l'année ≠ maquette");
     ok(NL.every((l) => SL.includes(l)) && JSON.stringify(SL.filter((l) => NL.includes(l))) === JSON.stringify(NL), nom + " : chapitres de « En ce moment » absents ou dans un autre ordre : " + NL.filter((l) => !SL.includes(l)));
     screenProgress();
+    /* 15.12 (grands thèmes) : chapitre visible = ouvert dans un thème ouvert (ou hors thème) ; titres sans numéro (chNu) */
+    const vis = (d) => d.open && (!d.closest(".pg-th") || d.closest(".pg-th").open);
     const top = [...app.querySelectorAll(".pg-ch")].filter((d) => !d.closest(".pg-olds"));
-    ok(top.filter((d) => d.open).length === 1 && top.find((d) => d.open).querySelector(".pg-h b").textContent === c0.label, nom + " : seul le chapitre en ce moment est ouvert");
+    ok(top.filter(vis).length === 1 && top.find(vis).querySelector(".pg-h b").textContent === chNu(c0.label), nom + " : seul le chapitre en ce moment est ouvert");
+    ok(app.querySelectorAll(".pg-th[open]").length <= 1, nom + " : un seul grand thème ouvert");
     ok(!rev.length || !!app.querySelector("details.pg-rev:not([open])"), nom + " : révision repliée en bas");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     /* 1. toutes les lignes de la maquette, dans l'ordre */
@@ -342,7 +345,7 @@ try {
       Object.assign(s1, { seen: 4, m: 0.9, att: [[addDays(day(), -3), 1, 1], [addDays(day(), -2), 2, 1], [addDays(day(), -1), 2, 1]] });
       ok(nEtat(s1) === "cons", nom + " : préparation consolidée");
       Engine.recordTest(state, id1, 1, 0, Engine.make(state, id1, 1)); ok(nEtat(s1) === "cours", nom + " : échec au test rapide, toujours « consolidé »");
-      screenProgress(ch.label); ok(!!app.querySelector(".pg-ch[open]") && app.querySelector(".pg-ch[open] .pg-h b").textContent === ch.label, nom + " : retour sur le chapitre");
+      screenProgress(ch.label); { const v = [...app.querySelectorAll(".pg-ch[open]")].find((d) => !d.closest(".pg-th") || d.closest(".pg-th").open); /* 15.12 : grands thèmes */ ok(!!v && v.querySelector(".pg-h b").textContent === chNu(ch.label), nom + " : retour sur le chapitre"); }
       log.push(nom + " " + year.length + " chap., " + t.n + " « Je sais… » (+ " + S.rows.filter((r) => r.rev).length + " révision, " + off.length + " gris), Jour J « " + ch.label + " » " + A.all.length + " lignes");
     }
   }
@@ -387,6 +390,94 @@ try {
   }
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok « Je sais… » des 17 maquettes : " + log.join(" | ");
+});
+/* ======== themes (15.12) ======== */
+Lot.section("themes", { html: `<main id="app"></main><pre id="out">en cours</pre>`, attente: 90000 }, function () {
+/* 15.12 (commentaire de l'auteur : « Ma progression » et « Ça ressemble à quoi en classe » rangés par GRANDS THÈMES, comme les
+   « Je sais… », chapitres en sous-menus repliables ; agent /app). Pour 9e, 10e, 11e CO, 1re Collège, 4e et 2nde France :
+   1. Ma progression : chaque chapitre de l'année est dans exactement un thème (.pg-th), thèmes dans l'ordre du plan au CO ;
+      un seul thème ouvert, celui du chapitre en cours ; aucun titre de chapitre numéroté ;
+   2. CO : les thèmes sont des domaines du plan d'études romand (5 noms) ;
+   3. « Ça ressemble à quoi en classe » : mêmes thèmes, mêmes chapitres dans chacun, un seul thème ouvert (celui du chapitre actuel) ;
+      sans chapitre en cours : tous repliés ;
+   4. MP 1re et Collège 3e : liste simple (pas de thème). */
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, log = [];
+try {
+  const CO = ["Nombres et opérations", "Grandeurs et mesures", "Fonctions et algèbre", "Espace", "Données et probabilités"];
+  const P = [["9e", { system: "CH", grade: 9, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }],
+    ["1re Collège", { system: "CH", grade: 12, track: "college" }], ["4e FR", { system: "FR", grade: 8, track: "college" }], ["2nde FR", { system: "FR", grade: 10, track: "college" }]];
+  for (const [nom, pr] of P) {
+    state = Engine.newState({ ...pr, minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true;
+    const NC = nowChapters().filter((c) => !chOlder(c)), c0 = NC[Math.min(4, NC.length - 1)]; Engine.setNow(state, c0.ids.slice(0, 2)); save();
+    const year = progChapters().filter((c) => !c.older), TH = chThemes(year);
+    ok(!!TH && TH.length >= 3, nom + " : pas de grands thèmes");
+    if (!TH) continue;
+    screenProgress();
+    const ths = [...app.querySelectorAll(".pg-th")], names = ths.map((d) => d.querySelector(":scope > summary .pg-h b").textContent);
+    ok(JSON.stringify(names) === JSON.stringify(TH.map((t) => t.name)), nom + " : thèmes affichés ≠ chThemes");
+    if (pr.system === "CH" && pr.grade <= 11) ok(names.every((n) => CO.includes(n)) && JSON.stringify(names) === JSON.stringify(CO.filter((n) => names.includes(n))), nom + " : thèmes hors des domaines du PER ou dans le désordre : " + names.join(" | "));
+    const inTh = ths.flatMap((d) => [...d.querySelectorAll(".pg-ch .pg-h b")].map((b) => b.textContent));
+    ok(inTh.length === year.length && year.every((c) => inTh.includes(chNu(c.label))), nom + " : chapitres de l'année hors des thèmes (" + inTh.length + " / " + year.length + ")");
+    ok(![...app.querySelectorAll(".pg-ch .pg-h b")].some((b) => /^\d+\.\s/.test(b.textContent)), nom + " : titre de chapitre numéroté");
+    const open = ths.filter((d) => d.open);
+    ok(open.length === 1 && [...open[0].querySelectorAll(".pg-ch .pg-h b")].some((b) => b.textContent === chNu(c0.label)), nom + " : seul le thème du chapitre en cours est ouvert");
+    /* en classe */
+    screenNow();
+    const nth = [...app.querySelectorAll(".now-th")], nn = nth.map((d) => d.querySelector(":scope > summary .pg-h b").textContent);
+    /* chapitres de la maquette sans chapitre dans l'app (Algorithmique et programmation, FR) : seulement dans Ma progression */
+    const NL = new Set(NC.map((c) => c.label)), TN = TH.map((t) => ({ name: t.name, chs: t.chs.filter((c) => NL.has(c.label)) })).filter((t) => t.chs.length);
+    ok(JSON.stringify(nn) === JSON.stringify(TN.map((t) => t.name)), nom + " : en classe, thèmes ≠ Ma progression : " + nn.join(" | "));
+    ok(nth.every((d, k) => TN[k] && JSON.stringify([...d.querySelectorAll(".now-card-pick")].map((b) => NC[+b.dataset.i] && NC[+b.dataset.i].label)) === JSON.stringify(TN[k].chs.map((c) => c.label))), nom + " : en classe, chapitres d'un thème ≠ Ma progression");
+    ok(nth.filter((d) => d.open).length === 1 && !!nth.find((d) => d.open).querySelector(".now-was"), nom + " : en classe, seul le thème du chapitre actuel est ouvert");
+    Engine.setNow(state, []); save(); screenNow();
+    ok(!app.querySelector(".now-th[open]"), nom + " : en classe sans chapitre en cours : thèmes repliés");
+    log.push(nom + " " + TH.length + " thèmes / " + year.length + " chap.");
+  }
+  for (const [nom, pr] of [["MP 1re", { system: "CH", grade: 12, track: "mp" }], ["Collège 3e MA1", { system: "CH", grade: 14, track: "college", niv: "N" }]]) {
+    state = Engine.newState({ ...pr, minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true; save();
+    screenProgress(); ok(!app.querySelector(".pg-th") && app.querySelectorAll(".pg-ch").length >= 3, nom + " : liste attendue (sans grands thèmes)");
+    screenNow(); ok(!app.querySelector(".now-th"), nom + " : en classe, liste attendue");
+  }
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok grands thèmes : " + log.join(" | ");
+});
+/* ======== libelles (15.12) ======== */
+Lot.section("libelles", { html: `<main id="app"></main><pre id="out">en cours</pre>`, attente: 120000 }, function () {
+/* 15.12 (commentaire de l'auteur : « Se repérer dans le plan » sur une question de fonctions de 11e, à l'étiquette et au bilan
+   « Excellente séance ») : pour chaque classe et chaque notion qui a un libellé propre à la classe (TXT_CO), aucun écran ne montre
+   le libellé général : nLabel, catalogue, Problèmes à creuser, page parents, étiquette de la question, bilan de séance. */
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, log = [];
+try {
+  let n = 0;
+  for (const g of Object.keys(TXT_CO).map(Number)) {
+    const prof = { system: "CH", grade: g, track: "college", niv: g >= 14 ? "N" : undefined };
+    state = Engine.newState({ ...prof, minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true; UI.tuto = 1;
+    Object.values(state.notions).forEach((s) => (s.lessonSeen = true)); save();
+    const cat = Engine.catalog(state.profile);
+    for (const id of Object.keys(TXT_CO[g])) {
+      const tc = TXT_CO[g][id], N0 = NOTIONS.find((x) => x.id === id);
+      if (!tc || !tc.label || !N0 || tc.label === N0.label || !state.notions[id] || typeof GEN === "undefined" || !GEN[id]) continue;
+      n++;
+      const gen = N0.label, tag = g + "e " + id + " (« " + gen + " » → « " + tc.label + " »)";
+      ok(nLabel(id) === tc.label, tag + " : nLabel");
+      ok((cat.find((c) => c.id === id) || {}).label === tc.label, tag + " : catalogue");
+      ok(Parents.label(id) === tc.label, tag + " : page parents");
+      session = { fmt: "app", plan: [id + "|1|app"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
+      try { nextQuestion(); } catch (e) { ok(false, tag + " : question EXC " + e.message); continue; }
+      const chip = [...app.querySelectorAll(".qmeta .chip")].map((e) => e.textContent).join(" ");
+      ok(!chip.includes(gen) && chip.includes(tc.label), tag + " : étiquette de la question « " + chip + " »");
+      const idk = document.getElementById("idk"); if (idk) idk.click();
+      for (let k = 0; k < 4 && !/séance/i.test(app.querySelector("h2, h1") ? app.querySelector("h2, h1").textContent : ""); k++) { const nx = document.getElementById("nx"); if (!nx) break; nx.click(); }
+      const t = app.textContent;
+      ok(!t.includes(gen), tag + " : bilan de séance montre le libellé général");
+    }
+    const D = Engine.digMore ? Engine.digMore(state, 40, { force: true }) : [];
+    D.forEach((x) => { const tc = TXT_CO[g][x.id]; if (tc && tc.label) ok(x.label === tc.label, g + "e " + x.id + " : Problèmes à creuser « " + x.label + " »"); });
+  }
+  ok(n >= 5, "notions à libellé propre testées : " + n);
+  log.push(n + " notions à libellé propre (classes " + Object.keys(TXT_CO).join(", ") + ")");
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+document.getElementById("out").textContent = fails.length ? "ÉCHEC " + fails.length + " · " + fails.slice(0, 20).join("\n") : "ok libellés propres à la classe : " + log.join(" | ");
 });
 Lot.lance();
 </script>
