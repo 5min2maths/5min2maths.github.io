@@ -315,8 +315,8 @@
             traps: [TR(4 * r ** 3 / 3 * Math.PI, "C'est le volume de la boule ; l'aire est " + M("4\\pi r^2") + "."), TR(r * r * Math.PI, "C'est l'aire d'un disque ; la sphère vaut 4 disques.")] }); },
       () => { const x = pk([["le rayon d'une boule", 2, 3, "boule"], ["le rayon d'une boule", 3, 3, "boule3"], ["le rayon de la base d'un cône (même hauteur)", 2, 2, "conr"], ["la hauteur d'un cône (même base)", 3, 1, "coneh"], ["l'arête d'un cube", 2, 3, "cube"], ["le rayon d'un cylindre (même hauteur)", 3, 2, "cyl"], ["toutes les dimensions d'une pyramide", 2, 3, "pyr"]]), f = x[1] ** x[2];
         return Qv("On multiplie " + x[0] + " par " + M(x[1]) + ". Par combien son volume est-il multiplié ?", f, "Le volume dépend de cette longueur " + (x[2] === 1 ? "au premier degré" : x[2] === 2 ? "au carré" : "au cube") + " : " + M(x[1] + (x[2] > 1 ? "^" + x[2] : "") + " = " + f) + ".",
-          { ctx: x[3], guide: [GS("Dans la formule, cette longueur apparaît avec quel exposant ? (" + (x[3].startsWith("boule") || x[3] === "cube" || x[3] === "pyr" ? M("r^3") + ", " + M("a^3") + "…" : M("r^2") + " ou " + M("h") + ")") + ")", x[2], "Exposant " + M(x[2]) + "."), GS("Facteur : " + M(x[1] + (x[2] > 1 ? "^" + x[2] : "")) + " = ?", f, M(f) + ".")],
-            traps: [TR(x[1], "Le volume ne suit pas la longueur : la longueur est " + (x[2] === 2 ? "au carré" : "au cube") + " dans la formule."), TR(x[1] * x[2], "C'est une puissance : " + M(x[1] + "^" + x[2]) + ", pas " + M(x[1] + " \\cdot " + x[2]) + ".")] }); },
+          { ctx: x[3], guide: [GS("Dans la formule, cette longueur apparaît avec quel exposant ? (" + (x[3].startsWith("boule") || x[3] === "cube" || x[3] === "pyr" ? M("r^3") + ", " + M("a^3") + "…" : M("r^2") + " ou " + M("h")) + ")", x[2], /* 15.12 (lecture n° 10) : parenthèse en trop */ "Exposant " + M(x[2]) + "."), GS("Facteur : " + M(x[1] + (x[2] > 1 ? "^" + x[2] : "")) + " = ?", f, M(f) + ".")],
+            traps: [TR(x[1], "Dans la formule du volume, cette longueur a-t-elle un exposant ?") /* 15.12 (lecture critique 11e ch. 3, n° 7) : le message ne donne plus l'exposant */, TR(x[1] * x[2], "C'est une puissance : " + M(x[1] + "^" + x[2]) + ", pas " + M(x[1] + " \\cdot " + x[2]) + ".")] }); },
     ],
   };
 
@@ -325,7 +325,7 @@
     1: [
       () => { const c = R.int(4, 12), a = R.int(5, 15); if (a === c) return null;
         return Qv("Une pyramide régulière à base carrée a un côté de base de " + M(c) + " cm et un apothème de " + M(a) + " cm. Calcule son aire latérale (en cm²).", 2 * c * a, "Quatre triangles : " + M("4 \\cdot \\frac{" + c + " \\cdot " + a + "}{2} = " + 2 * c * a) + " cm².",
-          { ctx: "lat", fig: FIG.pyramid(c + " cm", "", { apo: a + " cm" }), guide: [GS("Aire d'une face triangulaire : " + M("\\frac{" + c + " \\cdot " + a + "}{2}") + " = ?", c * a / 2, M(c * a / 2) + " cm²."), GS("Quatre faces ?", 2 * c * a, M(2 * c * a) + " cm².")],
+          { ctx: "lat", fig: FIG.pyramid(c + " cm", "", { apo: a + " cm" }), guide: [GS("Aire d'une face triangulaire : " + M("\\frac{" + c + " \\cdot " + a + "}{2}") + " = ?", c * a / 2, M(N(c * a / 2)) + " cm²."), GS("Quatre faces ?", 2 * c * a, M(2 * c * a) + " cm².")],
             traps: [TR(c * a / 2, "C'est une seule face ; il y en a quatre."), TR(4 * c * a, "L'aire d'un triangle se divise par 2.")] }); },
       () => { const c = R.int(4, 12), a = R.int(5, 15); if (a === c) return null;
         return Qv("Une pyramide régulière à base carrée a un côté de base de " + M(c) + " cm et un apothème de " + M(a) + " cm. Calcule son aire totale (en cm²).", c * c + 2 * c * a, "Base : " + M(c * c) + " cm² ; faces : " + M(2 * c * a) + " cm² ; total " + M(c * c + 2 * c * a) + " cm².",
@@ -333,7 +333,7 @@
             traps: [TR(2 * c * a, "C'est l'aire latérale : ajoute la base."), TR(c * c + c * a / 2, "Il y a quatre faces triangulaires.")] }); },
       () => { const c = R.int(4, 16), a = R.int(5, 15), x = pk([["une tente en forme de pyramide", "tente"], ["le toit d'une tour, en forme de pyramide", "toit"]]); if (a === c || 2 * a <= c) return null; /* 14.12 : apothème > demi-côté, sinon la pyramide n'existe pas */
         return Qv("On veut recouvrir de toile les quatre faces " + (x[0].startsWith("le ") ? "du " + x[0].slice(3) : "d'" + x[0]) + " (base carrée de " + M(c) + " dm, apothème " + M(a) + " dm). Quelle surface de toile faut-il (en dm²) ?", 2 * c * a, M("4 \\cdot \\frac{" + c + " \\cdot " + a + "}{2} = " + 2 * c * a) + " dm² (sans le sol).",
-          { ctx: x[1], fig: FIG.pyramid(c + " dm", "", { apo: a + " dm" }), guide: [GS("Une face ?", c * a / 2, M(c * a / 2) + " dm²."), GS("Quatre faces ?", 2 * c * a, M(2 * c * a) + " dm².")], traps: [TR(c * c + 2 * c * a, "Le sol n'est pas recouvert de toile.")] }); },
+          { ctx: x[1], fig: FIG.pyramid(c + " dm", "", { apo: a + " dm" }), guide: [GS("Une face ?", c * a / 2, M(N(c * a / 2)) + " dm²."), GS("Quatre faces ?", 2 * c * a, M(2 * c * a) + " dm².")], traps: [TR(c * c + 2 * c * a, "Le sol n'est pas recouvert de toile.")] }); },
     ],
     2: [
       () => { const [c2, h, a] = pk([[3, 4, 5], [5, 12, 13], [8, 6, 10], [6, 8, 10], [9, 12, 15], [12, 5, 13], [4, 3, 5], [8, 15, 17]]), c = 2 * c2;
@@ -431,7 +431,7 @@
           { ctx: "cone", fig: FIG.cone("r = ?", "h = " + h + " cm"), guide: [GS(M("\\frac{1}{3} \\cdot r^2 \\cdot " + h + " = " + r * r * h / 3) + " : combien vaut " + M("r^2") + " ?", r * r, M(r * r * h / 3 + " \\cdot 3 : " + h + " = " + r * r) + "."), GS(M("r") + " = ?", r, M(r) + " cm.")], traps: [TR(r * r, "C'est " + M("r^2") + " : prends la racine."), TR(Math.sqrt(r * r / 3), "N'oublie pas de multiplier par 3 (le cône vaut le tiers du cylindre).")] }); },
       () => { const c = R.int(3, 10), h = R.int(2, 15), V = c * c * h; if (V % 3 || h === c) return null;
         return Qv("Une pyramide à base carrée de côté " + M(c) + " cm a un volume de " + M(V / 3) + " cm³. Quelle est sa hauteur (en cm) ?", h, M("\\frac{1}{3} \\cdot " + c * c + " \\cdot h = " + V / 3) + ", donc " + M("h = " + V / 3 + " \\cdot 3 : " + c * c + " = " + h) + " cm.",
-          { ctx: "pyr", fig: FIG.pyramid(c + " cm", "h = ?"), guide: [GS("Aire de la base ?", c * c, M(c * c) + " cm²."), GS("Volume × 3 ?", V, M(V) + "."), GS("Hauteur ?", h, M(V + " : " + c * c + " = " + h) + " cm.")], traps: [TR(V / 3 / (c * c), "Une pyramide : " + M("h = \\frac{3V}{A_{\\text{base}}}") + ", n'oublie pas le facteur 3.")] }); },
+          { ctx: "pyr", fig: FIG.pyramid(c + " cm", "h = ?"), guide: [GS("Aire de la base ?", c * c, M(c * c) + " cm²."), GS("Volume × 3 ?", V, M(V) + "."), GS("Hauteur ?", h, M(V + " : " + c * c + " = " + h) + " cm.")], traps: [TR(V / 3 / (c * c), "As-tu divisé par 3 au lieu de multiplier par 3 ?") /* 15.12 (lecture n° 7) : sans la formule toute faite */] }); },
       () => { const r = pk([3, 6, 9]), k = 4 * r ** 3 / 3;
         return Qv("Une boule a un volume de " + M(piT(k)) + " cm³. Quel est son rayon (en cm) ?", r, M("\\frac{4}{3}\\pi r^3 = " + piT(k)) + ", donc " + M("r^3 = " + k + " \\cdot \\frac{3}{4} = " + r ** 3) + " et " + M("r = " + r) + " cm.",
           { ctx: "boule", fig: FIG.sphere("r = ?"), guide: [GS("Combien vaut " + M("r^3") + " ? (" + M(k + " \\cdot 3 : 4") + ")", r ** 3, M(r ** 3) + "."), GS(M("r") + " = ? (racine cubique)", r, M(r + "^3 = " + r ** 3) + ", donc " + M("r = " + r) + " cm.")], traps: [TR(r ** 3, "C'est " + M("r^3") + " : cherche le nombre dont le cube vaut " + M(r ** 3) + "."), TR(Math.sqrt(r ** 3), "C'est un cube : racine cubique, pas carrée.")] }); },
@@ -677,7 +677,7 @@ indicesForme("volcomp", {
   "gelule": "Les deux demi-boules forment une boule entière ; la longueur du cylindre est la longueur totale moins un diamètre.",
   "cubetrou": "Volume restant = volume du cube moins volume du cylindre (sa hauteur est l'arête du cube).",
   "cylcone": "Volume du cylindre plus volume du cône (le tiers d'un cylindre de même base et même hauteur).",
-  "cornet-pct": "Calcule le volume du cône et celui de la demi-boule (rayon = moitié du diamètre), puis la part de la demi-boule dans le total.",
+  "cornet-pct": "Calcule le volume du cône et celui de la demi-boule (rayon = moitié du diamètre), puis la part de la partie demandée dans le total (son volume divisé par le volume total, × 100).", /* 15.12 (lecture critique 11e ch. 3, n° 1) : la même forme demande le cône OU la demi-boule */
   "cone-tiers": "Un cône de même base et même hauteur qu'un cylindre a le tiers de son volume.",
   "silo": "Volume du cylindre plus volume d'une demi-boule de même rayon.",
   "maison": "Volume du pavé plus volume du prisme du toit (aire du triangle fois longueur).",

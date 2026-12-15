@@ -37,7 +37,10 @@
   const nb = (v) => String(+(+v).toFixed(4)).replace(".", ",").replace("-", "−");
   const svg = (w, h, g, lab) => `<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
   // o et mk gardés sur la fonction : actPrep (active.js) peut ne garder que 2 questions (22.11).
-  const hunt = (o) => Object.assign(hunt0(o), { o, mk: hunt0 });
+  /* 15.12 (commentaire de l'auteur sur volcone-1 : « Manipule n'est pas bon ici, on ne manipule pas » ; règle du 22.11) : ici la réponse
+     est TAPÉE (actAnswerHtml) : ask posé pour que actPrep choisisse « Essaie sur la figure » (figure qui réagit) ou « À toi », jamais
+     « Manipule » (sysprob, sys3, sysgraph, affzero l'affichaient). */
+  const hunt = (o) => { const o2 = Object.assign({ ask: true }, o); return Object.assign(hunt0(o2), { o: o2, mk: hunt0 }); };
   const hunt0 = (o) => (box, onWin) => {
     let x = null, step = 0;
     const draw = () => {

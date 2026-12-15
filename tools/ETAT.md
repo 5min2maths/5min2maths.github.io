@@ -183,6 +183,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **15.12 /contenu (agent/contenu, fusionné)** : commentaires du 14.12 — QUOTA_FCT (réponses non entières dans 7 notions de
+  fonctions de 1re, même forme régénérée, planchers testés), rac-1 non reproduit, FIG.polyAngles (polyreg N2), « Manipule » = geste
+  partout (hunt en saisie, icônes, contrôle actives). Lecture 11e ch. 3 n° 1, 2, 5, 7 (aireprisme-inv retirée : poids 11e à 0 Ko de marge) ; n° 3, 4, 6, 8, 9 restent.
+  Robot : 2 GRAVES, 2 triviales, étiquettes coupées (FIG.plot, GEO). **À décider** : 5 points (dont 0,5 Ko pour la 11e), tools/archive/contenu_correctifs_15-12.md.
 - **15.12 matin (session principale, recalcul indépendant)** : sympy sur 2'520 tirages 11e (11C05 + équations, systèmes) : 11C05 0 désaccord ;
   défaut trouvé et corrigé : sys2 « ordonner » avait 6/96 systèmes de déterminant nul (infinité de solutions, couple refusé) ;
   oracle des systèmes (tests/recalc_oracles.js) : déterminant nul signalé, contre-épreuve OK ; toutes les pages recalcul vertes. Fusionné.

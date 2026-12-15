@@ -177,6 +177,11 @@ Lot.section("figs_extremes", { html: `<div id="app"></div><pre id="out"></pre>` 
   for (const [name, f] of FigCheck.sweeps()) look(f(), name);
   // Les deux figures signalées par l'auteur (non-régression).
   for (const c of ["volcone-2-lx6", "trigcercle-2-zgf"]) { const q = Engine.fromCode(c); if (!q || !q.fig) bad.push(c + " : plus de figure"); else look(q.fig, c); }
+  /* 15.12 (robot : « (−1 ; 1) » de la figure de la leçon inter coupé par la droite, 15 signalements ; « B » de simil-2 posé sur la base d'un
+     triangle très obtus) : étiquettes jamais coupées par un trait, dans TOUTES les figures de leçons et les paires de triangles semblables
+     (placement par toute la largeur de l'étiquette, FIG.plot ; nom d'un sommet depuis le centre de SON polygone, GEO). */
+  if (typeof LESSON_FIGS !== "undefined") for (const id in LESSON_FIGS) { let f = ""; try { f = LESSON_FIGS[id](); } catch (e) {} if (f) for (const p of FigCheck.checkHTML(f)) if (p.type === "étiquette coupée par un trait") bad.push("lecon-" + id + " " + p.type + " : " + p.detail); }
+  for (const lv of [2, 3]) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.build("simil", lv, s); } catch (e) { continue; } const f = q && figOf(q); if (f && /deux triangles/.test(f)) for (const p of FigCheck.checkHTML(f)) if (p.type === "étiquette coupée par un trait") bad.push(q.code + " " + p.type + " : " + p.detail); }
   const seen = new Set(), list = bad.filter((x) => { const k = x.replace(/^\S+/, ""); if (seen.has(k)) return false; seen.add(k); return true; });
   document.body.insertAdjacentHTML("beforeend", "<pre id=out>" + (list.length ? "ÉCHEC " + list.length + " défauts dans la famille solides / angles\n" + list.slice(0, 30).join("\n") : "ok " + n + " figures dessinées (tirages ordinaires, aux bornes, balayage) : famille solides / angles sans défaut") +
     "\nAutres figures (hors famille, à traiter) : " + (Object.entries(other).map(([k, v]) => v + " " + k).join(", ") || "aucun défaut") + "</pre>");

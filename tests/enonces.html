@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -491,6 +491,34 @@ try {
     const q4 = Engine.finalize(st, id, Engine.build(id, 4, s, P10)); if (exa(q4)) rac4++; }
   ok(rac4 > 0, "10e : plus aucune valeur exacte √n au niveau 4 (défis pyth / pythfig, décision du 12.12)");
   info.push(n + " tirages 10e, " + red + " réécrits sans π, 11e exacts " + ex11 + ", √ exacts N1–N3 " + rac + ", niveau 4 " + rac4);
+  state = keep;
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== lecture_11_3d (15.12, lecture critique 11e ch. 3 « 3D », suivi/lectures du 15.12) ========
+   n° 1 : indice de cornet-pct qui parlait de la demi-boule quand on demande le cône ; n° 2 : vol N3 = le N2 « aire totale du prisme »
+   avec d'autres nombres → retirée du N3 (forme inverse écrite puis retirée pour le poids, voir le rapport) ; n° 5 : patron-hauteur / aire-volume
+   d'airepyr sans le triplet 6-4-5 du Retiens ; n° 7 : messages de piège qui donnaient la réponse ou la formule (cercles → ellipses,
+   h = 3V / A, « au carré / au cube », « ici d = … ») ; n° 10 : 27,5 écrit avec un point (airepyr), parenthèse en trop (volcone). */
+Lot.section("lecture_11_3d", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const P11 = { system: "CH", grade: 11, track: "college" }, st = { profile: P11 };
+  const keep = state; state = Engine.newState({ ...P11, minutes: 5 }); Engine.autoInit(state);
+  const txt = (q) => [q.q, q.hint, q.sol].concat((q.guide || []).map((g) => g.ask + " " + g.sol), (q.traps || []).map((t) => t.m)).join(" ");
+  let cor = 0;
+  for (const [id, lvs] of [["vol", [1, 2, 3]], ["volcone", [1, 2, 3]], ["airepyr", [1, 2, 3]], ["volcomp", [1, 2, 3]], ["volmanq", [1, 2, 3]]]) for (const d of lvs) for (let s = 1; s <= 120; s++) {
+    let q; try { q = Engine.finalize(st, id, Engine.make(state, id, d, s)); } catch (e) { fails.push(id + "-" + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q) continue; const T = txt(q);
+    if (q.ctx === "cornet-pct") { cor++; ok(!/part de la demi-boule dans le total/.test(String(q.hint)), q.code + " : indice « part de la demi-boule » (n° 1)"); }
+    if (id === "vol" && d === 3) ok(q.ctx !== "aireprisme", q.code + " : aire totale du prisme (forme du N2) servie au N3 (n° 2)");
+    if (q.ctx === "patron-hauteur") ok(q.spec.value !== 4, q.code + " : triplet 6-4-5 du Retiens (n° 5)");
+    for (const t of q.traps || []) ok(!/des ellipses|\\frac\{3V\}|est au carré dans la formule|est au cube dans la formule|ici d = /.test(String(t.m)), q.code + " : piège qui donne la réponse : " + String(t.m).slice(0, 90));
+    ok(!/\d\.\d/.test(T.replace(/<[^>]+>/g, "").replace(/\\[a-zA-Z]+/g, "")), q.code + " : nombre écrit avec un point : " + T.replace(/<[^>]+>/g, "").match(/.{0,30}\d\.\d.{0,20}/));
+    for (const g of q.guide || []) ok(!/\\\)\)\)/.test(String(g.ask)), q.code + " : parenthèse en trop (n° 10) : " + String(g.ask).slice(-60));
+  }
+  ok(cor >= 1, "cornet-pct jamais tiré (contrôle n° 1 inopérant)");
+  info.push("cornet-pct " + cor);
   state = keep;
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");

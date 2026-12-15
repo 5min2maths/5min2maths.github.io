@@ -379,7 +379,7 @@ function actRetiens(A, L) {
 function activeLesson(id, L0, cont, review, opts = {}) {
   const A0 = typeof actOf === "function" ? actOf(id) : ACTIVE[id], P = A0.predict, X = actPrep(A0), A = Object.assign({}, A0, { defis: X.defis, play: X.play }), L = actRetiens(A0, L0);
   const tail = lessonBody(id), fb = tail.slice(tail.indexOf('<div class="lfb"'));
-  const short = !!opts.short && !review, optLab = X.mode === "guide" ? "S'entraîner : " + X.defis.length + " question" + (X.defis.length > 1 ? "s" : "") + " (facultatif)" : "Essayer sur la figure (facultatif)";
+  const short = !!opts.short && !review, optLab = X.mode === "guide" ? "S'entraîner : " + X.defis.length + " question" + (X.defis.length > 1 ? "s" : "") + " (facultatif)" : X.mode === "manip" ? "Manipuler (facultatif)" : "Essayer sur la figure (facultatif)"; /* 15.12 : main 🖐️ et « Manipuler » seulement s'il y a un geste */
   const vz = typeof VISU !== "undefined" && VISU.lesson[id]; /* 30.11 : « 🎬 Visualise » (débit → intégrale, rotation → volume) */
   const inSess = !review && typeof session !== "undefined" && session && session.plan && session.i < session.plan.length && typeof sessStopHtml === "function"; /* 29.11 : sortie de séance (app.js, sessStop) */
   h(`${brand}${inSess ? sessStopHtml("lstop") : ""}<div class="eyebrow">${review ? "Leçon · à toi de jouer" : opts.eyebrow || "Nouvelle notion · à toi de jouer"}</div>
@@ -390,7 +390,7 @@ function activeLesson(id, L0, cont, review, opts = {}) {
     <div class="act-step" id="s2" hidden><div class="act-h"><span class="act-n">${short ? "+" : 2}</span> ${X.titre}</div>
       <ul class="act-done" id="adone"></ul><div id="gfb" aria-live="polite"></div><p class="act-goal" id="goal"></p><div id="play" class="stack"></div>
       <button type="button" class="btn-ghost small" id="skip">${X.mode === "guide" ? "Passer" : "Passer les défis"}</button></div>
-    ${short ? `<button type="button" class="btn-ghost small act-opt" id="tryopt" hidden>🖐️ ${optLab}</button>` : ""}
+    ${short ? `<button type="button" class="btn-ghost small act-opt" id="tryopt" hidden>${X.mode === "manip" ? "🖐️" : "✏️"} ${optLab}</button>` : ""}
     <div class="act-step" id="s3" hidden><div class="act-h"><span class="act-n">${short ? 2 : 3}</span> Retiens</div>
       ${retiensHtml(L) /* 26.11 : règle d'abord, exemples et piège dépliables (app.js) */}${fb}</div>
   </div>

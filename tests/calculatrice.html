@@ -206,6 +206,13 @@ for (const n of NOTIONS) {
   else { const r1 = checkAnswer(q.spec, "-12/4").status, r2 = checkAnswer(q.spec, "-3").status;
     if (r1 === "correct") bad.push("ÉCHEC derivref-3-2a6q6 : « -12/4 » accepté (calcul)"); if (r2 !== "correct") bad.push("ÉCHEC derivref-3-2a6q6 : « -3 » refusé (" + r2 + ")"); }
   for (const id of ["derivref", "derivregles", "derivprodquot", "derivcomp"]) if (calcNotion(id) !== false) bad.push("ÉCHEC " + id + " : calcul tapé encore permis"); }
+/* 15.12 (robot, 2 GRAVES « réponse juste refusée ») : intparties-1 (Tle FR) « 3*e^4 + 1 » refusé (résultat exigé alors que la valeur exacte
+   s'écrit avec e) ; trigfn-2 periode-rad (2e) : corrigé et réponse « 2π/4 » non simplifiés, refusés. La réponse du corrigé (canon) est acceptée. */
+{ const cas = [["intparties", { system: "FR", grade: 12, track: "lycee" }, /x-exp|exp/], ["trigfn", { system: "CH", grade: 13, track: "college" }, /periode-rad/]];
+  for (const [id, pf, re] of cas) { let n = 0; for (const lv of [1, 2, 3]) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.finalize({ profile: pf }, id, Engine.build(id, lv, s, pf)); } catch (e) { continue; }
+    if (!q || !q.canon || !re.test(q.ctx || "") || !q.spec || q.spec.kind !== "value") continue; n++; const r = checkAnswer(q.spec, String(q.canon)).status;
+    if (r !== "correct") { bad.push("ÉCHEC " + q.code + " : réponse du corrigé « " + q.canon + " » refusée (" + r + ")"); break; } }
+    if (!n) bad.push("ÉCHEC " + id + " : aucune question " + re + " tirée (contrôle du 15.12 à revoir)"); } }
 for (const id in stuck) bad.push("ÉCHEC bloqué " + id + " (" + stuck[id].length + ") : " + stuck[id].slice(0, 3).join(" | "));
 const nb = Object.keys(table).length;
 out.push(bad.length ? bad.join("\n") : "ok calculatrice : échantillon et " + nb + " notions (résultat exigé toujours écrivable) ; trigonométrie en degrés : " + window.__trigN + " réponses tirées avec les touches sin, cos, tan");

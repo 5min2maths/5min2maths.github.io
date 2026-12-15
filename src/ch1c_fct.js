@@ -65,15 +65,22 @@
           { ctx: "lire-preimages", fig: PL([{ f }], { hlines: [k] }), guide: [GS("Abscisse du point d'intersection de gauche ?", x1, M(x1) + "."), GSet("Solutions ?", [x1, x2], M(x1) + " et " + M(x2) + ".")], traps: [TSet([x1], "La droite coupe la courbe deux fois."), TSet([p, q], "Ça, ce sont les zéros (f(x) = 0) ; on cherche f(x) = " + k + ".")] }); },
     ],
     3: [
-      () => { const p = nz(-5, 4), q = p + R.int(1, 6), y = nz(-8, 8), b = -(p + q), c = p * q + y;
+      () => { /* 15.12 (commentaire de l'auteur sur racinv-3 : « sur les problèmes de fonctions, valeurs entières à diversifier ») :
+           une fois sur deux, coefficient a = 2 ou 3 et une préimage fractionnaire (2x² − 5x − 3 : 3 et −1/2) */
+        if (R.rand() < 0.5) { const a = pk([2, 3]), p = nz(-4, 4); let n; do n = nz(-9, 9); while (n % a === 0); const r = n / a, y = nz(-8, 8), b = -(a * p + n), c0 = p * n, c = c0 + y;
+          const ex = a + "*x^2" + (b ? (b < 0 ? "-" : "+") + Math.abs(b) + "*x" : "") + (c0 ? (c0 < 0 ? "-" : "+") + Math.abs(c0) : "");
+          return QSet("Soit " + M("f(x) = " + tri(a, b, c)) + ". Détermine les préimages de " + M(y) + " (valeurs exactes).", [p, r], M(tri(a, b, c) + " = " + y + " \\iff " + tri(a, b, c0) + " = 0 \\iff (" + xm(p) + ")(" + a + "x" + sg(-n) + ") = 0") + " : " + M("x = " + p) + " ou " + M("x = " + fT(r)) + ".",
+            { ctx: "preimage-tri", guide: [GX("Ramène à « … = 0 » : expression ?", ex, M(tri(a, b, c0) + " = 0") + "."), GSet("Solutions ?", [p, r], M(p) + " et " + M(fT(r)) + ".")], traps: [TSet([-p, -r], "Les zéros de (x − p)(ax − n) sont p et n ÷ a : attention aux signes."), TSet([p, a / n], "Fraction à l'envers : " + M(a + "x" + sg(-n) + " = 0") + " donne " + M("x = " + fT(r)) + ", pas " + M(fT(a / n)) + ".")] }); }
+        const p = nz(-5, 4), q = p + R.int(1, 6), y = nz(-8, 8), b = -(p + q), c = p * q + y;
         return QSet("Soit " + M("f(x) = " + tri(1, b, c)) + ". Détermine les préimages de " + M(y) + ".", [p, q], M(tri(1, b, c) + " = " + y + " \\iff " + tri(1, b, p * q) + " = 0 \\iff (" + xm(p) + ")(" + xm(q) + ") = 0") + " : " + M("x = " + p) + " ou " + M("x = " + q) + ".",
           { ctx: "preimage-tri", guide: [GX("Ramène à « … = 0 » : expression ?", "x^2" + (b < 0 ? "-" + -b : "+" + b) + "*x" + (p * q < 0 ? "-" + -p * q : "+" + p * q), M(tri(1, b, p * q) + " = 0") + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")], traps: [TSet([-p, -q], "Les zéros de (x − p)(x − q) sont p et q : attention aux signes.")] }); },
       () => { const a = nz(-3, 3), b = nz(-5, 5), x = R.int(-3, 4), fx = a * x + b, v = a * fx + b; if (a === 1 || Math.abs(v) > 60) return null;
         return QN("Soit " + M("f(x) = " + lin(a, b)) + ". Calcule " + M("f(f(" + x + "))") + ".", v, M("f(" + x + ") = " + fx) + ", puis " + M("f(" + fx + ") = " + a + " \\cdot " + par(fx) + sg(b) + " = " + v) + ".",
           { ctx: "compose", guide: [GS("D'abord " + M("f(" + x + ")") + " ?", fx, M(fx) + "."), GS("Puis " + M("f(" + fx + ")") + " ?", v, M(v) + ".")], traps: [TR(fx, "Il faut appliquer f deux fois."), TR(fx * fx, "f(f(x)) n'est pas f(x)².")] }); },
-      () => { const a = nz(-4, 5), x = pk([2, 3, -2, -1]), y = a * x * x, r = pk([1, 4, -3, 5].filter((t) => t !== x));
-        return QN("Soit " + M("f(x) = ax^2") + " avec " + M("f(" + x + ") = " + y) + ". Calcule " + M("f(" + r + ")") + ".", a * r * r, M(a + " \\cdot " + par(x) + "^2 = " + y) + " donne " + M("a = " + a) + " ; " + M("f(" + r + ") = " + a + " \\cdot " + par(r) + "^2 = " + a * r * r) + ".",
-          { ctx: "parametre", guide: [GS("Valeur de " + M("a") + " ?", a, M(y + " : " + par(x * x) + " = " + a) + "."), GS(M("f(" + r + ")") + " ?", a * r * r, M(a * r * r) + ".")], traps: [TR(y / x, "f(" + x + ") = a · " + x + "², donc a = " + y + " ÷ " + x * x + "."), TR(-a * r * r, "Un carré est positif : (" + r + ")² = " + r * r + ".")] }); },
+      () => { /* 15.12 (même commentaire) : une fois sur deux, a = k/2 (f(2) = 6 donne a = 3/2) et f(r) non entière */
+        const half = R.rand() < 0.5, a = half ? pk([-5, -3, -1, 1, 3, 5, 7]) / 2 : nz(-4, 5), x = half ? pk([2, -2]) : pk([2, 3, -2, -1]), y = a * x * x, r = half ? pk([1, 3, -3, 5]) : pk([1, 4, -3, 5].filter((t) => t !== x));
+        return QN("Soit " + M("f(x) = ax^2") + " avec " + M("f(" + x + ") = " + y) + ". Calcule " + M("f(" + r + ")") + (half ? " (fraction acceptée)" : "") + ".", a * r * r, M("a \\cdot " + par(x) + "^2 = " + y) + " donne " + M("a = " + fT(a)) + " ; " + M("f(" + r + ") = " + fT(a) + " \\cdot " + par(r) + "^2 = " + fT(a * r * r)) + ".",
+          { ctx: "parametre", guide: [GS("Valeur de " + M("a") + " ?", a, M(y + " : " + par(x * x) + " = " + fT(a)) + "."), GS(M("f(" + r + ")") + " ?", a * r * r, M(fT(a * r * r)) + ".")], traps: [TR(y / x, "f(" + x + ") = a · " + x + "², donc a = " + y + " ÷ " + x * x + "."), TR(-a * r * r, "Un carré est positif : (" + r + ")² = " + r * r + ".")] }); },
     ],
   };
 
