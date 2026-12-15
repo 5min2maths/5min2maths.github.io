@@ -45,7 +45,7 @@ La passe 3e–4e Collège du 11.12 a été **annulée** (revert 4a7ff02 : repèr
 geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de pavé ni de volume de pyramide de cycle) ;
 notion sphère : retirer les questions sur les plans (sans sphère).
 
-## File des agents (un à la fois, dans cet ordre)
+## File des agents (2 en parallèle depuis le 15.12 soir, dans cet ordre)
 
 **CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
 puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit dans cet ordre. 15.12 aussi : 3 idées reprises
