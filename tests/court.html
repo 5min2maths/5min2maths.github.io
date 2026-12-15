@@ -28,7 +28,7 @@ function play(label, start) {
     const card = app.querySelector(".lesson-card");
     if (card) {
       L++; const eb = app.querySelector(".eyebrow").textContent;
-      ok(/^(Nouvelle notion|Rappel de cours) [·×] étape \d+ sur \d+/.test(eb), label + " : libellé de leçon « " + eb + " »");
+      ok(/^(Nouvelle notion|Leçon) [·×] étape \d+ sur \d+/.test(eb), label + " : libellé de leçon « " + eb + " »"); /* 15.12 : « Leçon » (plus « Rappel de cours ») en tête de séance */
       ok(!/Révision/.test(eb), label + " : « Révision » sur une leçon");
       total = +eb.match(/sur (\d+)/)[1];
       lessonIds.push(session.plan[session.i].split("|")[0]);

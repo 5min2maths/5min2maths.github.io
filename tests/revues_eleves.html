@@ -159,7 +159,7 @@ try {
   Engine.placementResult(state, pid, true, 2);
   ok(!Engine.lessonDue(state, pid) && !newNotion(pid), "4. " + pid + " réussie au positionnement : pas de leçon due, pas « Nouvelle notion »");
   session = { fmt: "mixte", plan: [pid + "|1|app"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), pinged: true, lessonAt: lessonAtStart([pid + "|1|app"]) }; nextQuestion();
-  ok(!/Nouvelle notion|Rappel de cours/.test((document.querySelector(".eyebrow") || {}).textContent || "") && document.getElementById("check"), "4. séance suivante : la question directement, sans leçon");
+  ok(!/Nouvelle notion|Leçon|Rappel de cours/.test((document.querySelector(".eyebrow") || {}).textContent || "") && document.getElementById("check"), "4. séance suivante : la question directement, sans leçon");
   const pid2 = Object.keys(state.notions).find((id) => id !== pid && LESSONS[id] && GEN[id] && ["vu", "encours"].includes(state.notions[id].status));
   Object.assign(state.notions[pid2], { status: "encours", seen: 0, lessonSeen: false, placed: true, m: 0.75, box: 2 });
   Engine.migrate(state);

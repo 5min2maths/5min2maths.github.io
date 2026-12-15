@@ -2718,7 +2718,7 @@ function nextQuestion(redo) {
     state.notions[id].lessonSeen = true; session.lessonDone = true; session.lessonAt = session.i; save();
     const st = sessStep(session);
     return screenLesson(id, () => { session.lessonShown = id; nextQuestion(); }, false, true, { short: true,
-      eyebrow: (newNotion(id) ? "Nouvelle notion" : "Rappel de cours") + " · étape " + (session.lessonAt + 1) + " sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((session.lessonAt / st.total) * 100)}%"></i></span>` });
+      eyebrow: (newNotion(id) ? "Nouvelle notion" : "Leçon" /* 15.12 (enseignant) : « Leçon » en tête de séance ; « Rappel de cours » est réservé au rappel dans une question */) + " · étape " + (session.lessonAt + 1) + " sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((session.lessonAt / st.total) * 100)}%"></i></span>` });
   }
   /* 26.11 : une 2e notion à leçon n'est plus retirée (le total changeait : « 2 sur 3 » puis fin) ; elle est remplacée par
      une notion déjà travaillée (Engine.swapLesson), sinon posée au niveau 1 sans leçon. */
