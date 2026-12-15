@@ -406,6 +406,16 @@
   }
   // Libellé : la vitesse a sa propre notion ; gquot = masse volumique et débit (11FA1.03–05).
   { const n = NOTIONS.find((x) => x.id === "gquot"); if (n) Object.assign(n, { label: "Masse volumique et débit", ex: "\\rho = \\frac{m}{V}, \\; \\text{débit} = \\frac{V}{t}" }); }
+  /* 15.12 (session principale ; sonde robustesse « aide inutile » utemps-2-h, et lectures « un indice unique par notion ») : un indice par
+     famille de formes, SANS nombre (aucune coïncidence avec la réponse) ; Suisse seulement (formes France distinctes). */
+  if (typeof indicesForme === "function") { const H = (L, h) => Object.fromEntries(L.map((c) => [c, h]));
+    indicesForme("utemps", Object.assign(
+      H(["duree-entre", "train-h", "car-h", "avion-h", "nuit", "retard", "cuisson-fin"], "Va d'abord jusqu'à l'heure pile, puis compte les heures entières, puis les minutes qui restent."),
+      H(["train", "cuisine", "playlist", "match", "trajet-s"], "Additionne les minutes entre elles (et les secondes entre elles) ; chaque paquet de 60 fait une unité de plus."),
+      H(["jeu", "car", "rando", "film", "video", "course", "musique", "film-s", "concert-s", "marathon-s"], "Chaque heure vaut 60 minutes et chaque minute 60 secondes : convertis la plus grande unité, puis ajoute le reste."),
+      H(["conv", "batterie", "gps", "appli", "erreur"], "Les chiffres après la virgule sont une fraction d'heure, pas des minutes : multiplie cette partie par 60."),
+      H(["conv-s", "trajet", "natation", "concert", "serie-dec", "geneve-dec", "rando-dec"], "Pour passer en heures (ou en minutes) décimales, divise les minutes (ou les secondes) par 60, puis ajoute les unités entières."),
+      H(["hms"], "Divise par 60 : le quotient donne les minutes, le reste les secondes ; recommence avec les minutes pour les heures.")), { sys: "CH" }); }
   Object.assign(HINTS_EXTRA, {
     utemps: "Le temps se compte par 60 : 1 h = 60 min, 1 min = 60 s. 1,5 h = 1 h 30 min, pas 1 h 50.",
     ucomp: "Convertis chaque unité séparément : combien de mètres en une heure ? puis en une seconde ? (km/h → m/s : divise par 3,6.)",
