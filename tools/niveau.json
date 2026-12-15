@@ -440,8 +440,8 @@
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -486,8 +486,8 @@
     "classe": "10e",
     "plan": "10C06 · Puissances et racines",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -638,8 +638,8 @@
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -2276,8 +2276,8 @@
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -2694,15 +2694,15 @@
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    },
    "9e": {
     "classe": "9e",
     "plan": "9C04 · niveaux de 9e (src/riche_9.js, paquet 9s)",
     "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+    "audit": "16.12.2026",
+    "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)"
    }
   }
  },
@@ -2718,15 +2718,15 @@
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    },
    "9e": {
     "classe": "9e",
     "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
     "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+    "audit": "16.12.2026",
+    "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)"
    }
   }
  },
@@ -2769,22 +2769,22 @@
   "classe": "9e",
   "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)"
  },
  "ordgr": {
   "classe": "9e",
   "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e ; N3 sans forme de N1, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C01 · Nombres relatifs et révision des décimaux",
     "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "UP10 : niveau 1 → 2"
    }
   }
@@ -2793,15 +2793,15 @@
   "classe": "9e",
   "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C01 · Nombres relatifs et révision des décimaux",
     "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "UP10 : niveaux 1–2 → 3 (révision)"
    }
   }
@@ -2827,15 +2827,15 @@
   "classe": "9e",
   "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C01 · Nombres relatifs et révision des décimaux",
     "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "UP10 : niveau 1 → 2"
    }
   }
@@ -2844,15 +2844,15 @@
   "classe": "9e",
   "plan": "9C01 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C01 · Nombres relatifs et révision des décimaux",
     "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "UP10 : niveau 1 → 2"
    }
   }
@@ -2935,43 +2935,43 @@
   "classe": "9e",
   "plan": "9C04 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)"
  },
  "perim": {
   "classe": "9e",
   "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e ; N3 sans forme de N1, archive/contenu_niveau9_16-12.md)"
  },
  "aire1": {
   "classe": "9e",
   "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e ; N3 sans forme de N1, archive/contenu_niveau9_16-12.md)"
  },
  "aire2": {
   "classe": "9e",
   "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)"
  },
  "aire3": {
   "classe": "9e",
   "plan": "9C05 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C02 · Aires et périmètres",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -2986,15 +2986,15 @@
   "classe": "9e",
   "plan": "9C06 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C01 · Nombres relatifs et révision des décimaux",
     "etalon": "tools/niveau_910.md § 2, chapitre 1 (10e) ; § 3 (28.11)",
-    "audit": "28.11.2026",
-    "verdict": "remonté",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "UP10 : niveaux 1–2 → 3 ; N3 « regrouper » corrigé"
    }
   }
@@ -3003,15 +3003,15 @@
   "classe": "9e",
   "plan": "9C07 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C04 · 3D : espace, grandeurs et mesures",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -3026,15 +3026,15 @@
   "classe": "9e",
   "plan": "9C08 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C03 · Écriture fractionnaire et arithmétique",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
    }
   }
  },
@@ -3099,15 +3099,15 @@
   "classe": "9e",
   "plan": "9C09 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)",
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e ; N3 sans forme de N1, archive/contenu_niveau9_16-12.md)",
   "par_classe": {
    "10e": {
     "classe": "10e",
     "plan": "10C13 · Transformations du plan",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "agrandissements LC/LS"
    }
   }
@@ -3116,8 +3116,8 @@
   "classe": "9e",
   "plan": "9C11 · niveaux de 9e (src/riche_9.js, paquet 9s)",
   "etalon": "tools/niveau_910.md § 2 (9e) ; tools/archive/contenu_9e_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 f : prêt pour le test, niveaux de 9e = difficulté, techniques mélangées ; épreuves de 9e de collègues, MER 9e)"
+  "audit": "16.12.2026",
+  "verdict": "au niveau (16.12 : indices propres à chaque forme en 9e, archive/contenu_niveau9_16-12.md)"
  },
  "diagr": {
   "classe": "9e",
@@ -3130,8 +3130,8 @@
     "classe": "10e",
     "plan": "10C14 · Diagrammes",
     "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
-    "audit": "01.12.2026",
-    "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+    "audit": "15.12.2026",
+    "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
     "remarque": "angle d'un secteur"
    }
   }
@@ -3140,50 +3140,50 @@
   "classe": "10e",
   "plan": "10C02 · Aires et périmètres",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "grandmanq": {
   "classe": "10e",
   "plan": "10C02 · Aires et périmètres",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "airelat": {
   "classe": "10e",
   "plan": "10C04 · 3D : espace, grandeurs et mesures",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "voldecomp": {
   "classe": "10e",
   "plan": "10C04 · 3D : espace, grandeurs et mesures",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch2-6_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 c : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS v0)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "eqverif": {
   "classe": "10e",
   "plan": "10C09 · Équations",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch7-9_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 d : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; évaluation commune 10e LS / LC v0)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "echelle": {
   "classe": "10e",
   "plan": "10C10 · Proportionnalité",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "pente": {
   "classe": "10e",
   "plan": "10C10 · Proportionnalité",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "polyreg": {
   "classe": "10e",
@@ -3196,8 +3196,8 @@
   "classe": "10e",
   "plan": "10C13 · Transformations du plan",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)"
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)"
  },
  "numer": {
   "classe": "9e",
@@ -3227,8 +3227,8 @@
   "classe": "10e",
   "plan": "10C11 · Fonctions",
   "etalon": "tools/niveau_910.md § 2 (10e) ; tools/archive/contenu_10e_ch10-14_01-12.md",
-  "audit": "01.12.2026",
-  "verdict": "au niveau (01.12 e : prêt pour le test, niveaux de 10e = difficulté, techniques mélangées ; MER 10e)",
+  "audit": "15.12.2026",
+  "verdict": "au niveau (15.12 : indices propres à chaque forme ; niveaux plats corrigés, archive/contenu_niveau10_15-12.md)",
   "remarque": "lecture de graphiques",
   "par_classe": {
    "11e": {
