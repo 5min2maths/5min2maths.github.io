@@ -183,6 +183,9 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **15.12 matin (session principale, recalcul indépendant)** : sympy sur 2'520 tirages 11e (11C05 + équations, systèmes) : 11C05 0 désaccord ;
+  défaut trouvé et corrigé : sys2 « ordonner » avait 6/96 systèmes de déterminant nul (infinité de solutions, couple refusé) ;
+  oracle des systèmes (tests/recalc_oracles.js) : déterminant nul signalé, contre-épreuve OK ; toutes les pages recalcul vertes. Fusionné.
 - **14.12 nuit (session principale)** : fusionnés dans master : agent/niveaux (solutions non entières, plafonds 11 + 5 / 12 + 7 Ko sur
   accord de l'enseignant), agent/correctifs (commentaires du 14.12 : « L compris », cotes du pavé, listBreak, glueDots « ( » « [ » « « »
   vérifié avec MathJax réel à 360 px). agent/pieges : pièges de même valeur FUSIONNÉS (un message, deux erreurs possibles), 167 cas → 0
