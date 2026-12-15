@@ -38,7 +38,7 @@ const Parents = {
     else L.push(`<li>« Quelle règle s'applique ici ? »${regle ? ` <span class="muted">(pour vous : ${esc(regle)})</span>` : ""}</li>`);
     return `<div class="par-step"><b>1. Commencez par lui demander</b><ul class="plain par-list small">${L.join("")}</ul></div>`;
   },
-  label(id) { const n = typeof NOTIONS !== "undefined" && NOTIONS.find((x) => x.id === id); return (n && n.label) || ""; },
+  label(id) { const n = typeof NOTIONS !== "undefined" && NOTIONS.find((x) => x.id === id); return n ? nLabelP(typeof state !== "undefined" && state ? state.profile : null, id) : ""; }, /* 15.12 : libellé de la classe de l'enfant (nLabelP) */
   /* Question du carnet, telle que l'enfant l'a vue (même exigence qu'en séance au CO, comme showCode). */
   problem(code) {
     let q = null;

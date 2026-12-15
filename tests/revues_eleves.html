@@ -159,7 +159,7 @@ try {
   Engine.placementResult(state, pid, true, 2);
   ok(!Engine.lessonDue(state, pid) && !newNotion(pid), "4. " + pid + " réussie au positionnement : pas de leçon due, pas « Nouvelle notion »");
   session = { fmt: "mixte", plan: [pid + "|1|app"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), pinged: true, lessonAt: lessonAtStart([pid + "|1|app"]) }; nextQuestion();
-  ok(!/Nouvelle notion|Rappel de cours/.test((document.querySelector(".eyebrow") || {}).textContent || "") && document.getElementById("check"), "4. séance suivante : la question directement, sans leçon");
+  ok(!/Nouvelle notion|Leçon|Rappel de cours/.test((document.querySelector(".eyebrow") || {}).textContent || "") && document.getElementById("check"), "4. séance suivante : la question directement, sans leçon");
   const pid2 = Object.keys(state.notions).find((id) => id !== pid && LESSONS[id] && GEN[id] && ["vu", "encours"].includes(state.notions[id].status));
   Object.assign(state.notions[pid2], { status: "encours", seen: 0, lessonSeen: false, placed: true, m: 0.75, box: 2 });
   Engine.migrate(state);
@@ -370,8 +370,8 @@ try {
   /* ---- 11. « Mes compétences » MP : badges repliés après les objectifs ; « Me tester » compact ---- */
   {
     fresh({ system: "CH", grade: 13, track: "mp" }); screenCompsRef();
-    const det = app.querySelector("details.bdg-sec"), first = app.querySelector(".rcomp");
-    ok(det && !det.open && first && (first.compareDocumentPosition(det) & Node.DOCUMENT_POSITION_FOLLOWING), "badges non repliés ou avant les objectifs");
+    /* 15.12 : « Mes badges » fondus dans les minéraux (vitrine de Mon butin) : plus de section de badges ici */
+    ok(!app.querySelector("details.bdg-sec") && app.querySelector(".rcomp"), "badges encore affichés dans Ma progression");
     const b = app.querySelector(".rtest[data-code='S3.FA.01']"); b.click();
     const eb = app.querySelector(".eyebrow").textContent;
     ok(!/fonction affine/.test(eb) && /Me tester/.test(eb) && /fonction affine/.test((app.querySelector(".eb-sub") || {}).textContent || ""), "en-tête de « Me tester » : " + eb);

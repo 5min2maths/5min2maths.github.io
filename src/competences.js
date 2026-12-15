@@ -204,7 +204,7 @@ function compOf(id, d) {
 }
 // Compétences distinctes d'une notion : [{ cid, label }].
 function compsOf(id) {
-  const L = COMPS[id] || [NOTIONS.find((n) => n.id === id).label];
+  const L = COMPS[id] || [typeof nLabelP === "function" ? nLabelP(typeof state !== "undefined" && state ? state.profile : null, id) : NOTIONS.find((n) => n.id === id).label]; /* 15.12 : libellé de la classe */
   return L.map((label, i) => ({ cid: id + ":" + i, label, i })).filter((c) => L.indexOf(c.label) === c.i);
 }
 // Note sur l'échelle suisse (1 à 6, demi-points) à partir des 8 dernières réponses ; null avant 3 réponses.

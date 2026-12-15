@@ -162,7 +162,9 @@ ok(gradeOf(0).name==="Prospecteur"/* 09.12 : ex-Pousse */&&gradeOf(1100).name===
 // 4. bilan de la semaine (simulé un lundi)
 const dd=new Date(day()+"T12:00:00"),dow=(dd.getDay()+6)%7,mon=addDays(day(),-dow);
 state.history=[{date:addDays(mon,-6),n:5,score:4},{date:addDays(mon,-4),n:3,score:2},{date:addDays(mon,-2),n:4,score:4}];state.elo.log=[[addDays(mon,-8),1200],[addDays(mon,-2),1240]];delete state.recapSeen;
-const card=weekRecapCard();if(dow<=2){ok(/3<\/b> jours de pratique/.test(card)&&/12<\/b> questions/.test(card)/* 26.11 : plus de Mathélo dans le bilan de la semaine (caché par défaut) */&&!/Mathélo/.test(card),"4 bilan : "+card.replace(/<[^>]+>/g," ").slice(0,140));}else ok(card==="","4 rien après mercredi");
+/* 15.12 (une seule carte « Ma semaine ») : la semaine dernière est une ligne de « Ma semaine », toute la semaine ; plus rien sur l'accueil */
+const lw=lastWeek(),card=weekCard();ok(lw&&lw.days===3&&lw.n===12&&/Semaine dernière/.test(card)&&/3 jours · 12 questions/.test(card),"4 bilan : "+card.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,200));
+homeTab="today";screenHome();ok(!/Ta semaine dernière|Semaine dernière/.test(app.textContent),"4 rien sur l'accueil");
 // 6. données en gras
 ok(/\\mathbf\{4\}/.test(boldData("Un magasin vend \\(4\\) cahiers pour \\(32\\) CHF : combien coûtent \\(6\\) cahiers dans ce magasin ?")),"6 gras en contexte");
 ok(!/mathbf/.test(boldData("Calcule : \\(4 + 3 \\cdot 2\\)")),"6 pas de gras dans un calcul nu");
@@ -440,7 +442,9 @@ try {
   session = { fmt: "revision", plan: [ids[0] + "|1|rev", ids[0] + "|1|rev", ids[0] + "|1|rev"], i: 3, score: 2, answered: 3, start: Date.now() - 300000, elo0: state.elo.r, ids: new Set([ids[0]]), ypg: ypAdd(state, 9), filonUp: true };
   state.streak = { count: 4, best: 5, last: day() }; state.badgesNew = [Badges.list(state)[0].id]; document.querySelectorAll(".burst").forEach((e) => e.remove()); screenSummary();
   // 28.11 : grand moment (badge) : étincelles dorées ✦ depuis la carte, décoratives ; rien en mouvement réduit
-  ok(app.querySelector(".bdg-new"), "badge : carte « Nouveau badge »");
+  ok(!app.querySelector(".bdg-new"), "badge : plus de carte « Nouveau badge » (15.12 : badges fondus dans les minéraux)");
+  /* 15.12 : plus de carte de badge ; le grand moment reste celui du grade (carte .grade-up) */
+  app.insertAdjacentHTML("afterbegin", '<div class="card grade-up" style="height:80px">grade</div>'); scrollTo(0, 0);
   bigMoment(); const bu = document.querySelector(".burst");
   ok(bu && bu.getAttribute("aria-hidden") === "true" && bu.children.length >= 10 && [...bu.children].every((x) => x.textContent === "✦"), "grand moment : étincelles ✦");
   document.querySelectorAll(".burst").forEach((e) => e.remove()); burst(); ok(!document.querySelector(".burst"), "burst() sans carte : rien");

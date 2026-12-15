@@ -452,10 +452,11 @@ function demoPoolFor(grade) {
   const near = all.filter((x) => x[2] >= grade - 1);
   return (near.length ? near : all).map(([id, lv]) => [id, lv]);
 }
+const demoProfile = () => (demoSys() === "FR" ? { system: "FR", grade: demoGrade || 6 } : { system: "CH", grade: Math.min(demoGrade || 9, 11) }); /* 15.12 : aussi pour le libellé (nLabelP) */
 function demoQuestion() {
   let pool = demoPoolFor(demoGrade).filter(([id]) => !demoSkip.includes(id));
   if (!pool.length) { demoSkip = []; pool = demoPoolFor(demoGrade); }
-  const prof = { profile: demoSys() === "FR" ? { system: "FR", grade: demoGrade || 6 } : { system: "CH", grade: Math.min(demoGrade || 9, 11) } };
+  const prof = { profile: demoProfile() };
   for (let k = 0; k < 40; k++) {
     const [id, maxLv] = pool[Math.floor(Math.random() * pool.length)];
     let q; try { q = Engine.build(id, maxLv > 1 && Math.random() < 0.4 ? 2 : 1, 1 + Math.floor(Math.random() * 46655), prof.profile); } catch (e) { continue; } /* 02.12 : avec le profil (formes de la classe) */
@@ -473,7 +474,7 @@ function screenWelcome() {
   <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
   ${SYSTEMS.FR && !(state && state.profile) ? `<div class="seg small" id="dsys">${[["CH", FLAG("CH") + "Suisse"], ["FR", FLAG("FR") + "France"]].map(([k, l]) => `<button aria-pressed="${demoSys() === k}" data-s="${k}">${l}</button>`).join("")}</div>` : "" /* 03.12 : choix du système (Suisse par défaut) */}
   <div class="stack"><span class="small muted">Je suis en :</span><div class="seg" id="dgrade">${DEMO_GRADES[demoSys()].map(([g, l]) => `<button aria-pressed="${g === demoGrade}" data-v="${g}">${l}</button>`).join("")}</div></div>
-  <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? n.label : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
+  <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? nLabelP(demoProfile(), n.id) : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
   <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   <div class="answer"><input class="ans" id="dans" inputmode="${fine ? "text" : "none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
   <div class="preview" id="dprev"></div>${keypadHtml(q.spec.kind === "value" && !q.spec.sci && (Math.abs(q.spec.value) >= 1e-3 || q.spec.value === 0) && Math.abs(q.spec.value) < 1e7 ? { ...q.spec, final: true } : q.spec)}<div class="actions"><button class="btn-primary" id="dok">Vérifier</button></div></div>
@@ -553,7 +554,7 @@ function chgWarn() {
   if (!cl) return "";
   const pts = ypPts();
   return `<div class="card flat chg-warn" role="note"><b>${pays ? "Changer de pays" : "Changer de classe"} : ta progression repart de zéro.</b>
-    <p class="small">« Je sais… » (Ma progression), filon, pépites à polir, badges et niveau recommencent.${pts ? ` Tes ${nbFmt(pts)} pépites de ${esc(classTag(p))} sont mises de côté : elles reviennent si tu reprends cette classe cette année.` : ""} Tes minéraux, tes réglages et tes notes de compétences sont gardés.</p></div>`;
+    <p class="small">« Je sais… » (Ma progression), filon, pépites à polir, facettes des minéraux et niveau recommencent.${pts ? ` Tes ${nbFmt(pts)} pépites de ${esc(classTag(p))} sont mises de côté : elles reviennent si tu reprends cette classe cette année.` : ""} Tes minéraux, tes réglages et tes notes de compétences sont gardés.</p></div>`;
 }
 function screenLevel() {
   /* 25.11 soir : profil France sur un appareil sans l'aperçu activé (SYSTEMS.FR masqué) : le système de l'élève reste disponible. */
@@ -766,7 +767,9 @@ function niveauOf(st) {
   const r = st.elo.r, gap = r - ref, mot = NIVEAUX.filter(([at]) => gap >= at).pop()[1];
   return { r, mot, i: NIVEAUX.findIndex(([, m]) => m === mot), ref, titre: /^au /.test(mot) ? "A" + mot.slice(1) : "Niveau " + mot /* « Au niveau attendu », « Niveau solide » */, pct: Math.max(4, Math.min(100, Math.round(((gap + 450) / 750) * 100))) };
 }
-function niveauCard() {
+/* 15.12 : « Mon niveau » devient la fin de la carte « Ma semaine » (weekCard) : niveauBody = son contenu, sans carte. */
+function niveauCard() { return `<div class="card flat stack niv-card" id="mon-niveau">${niveauBody()}</div>`; }
+function niveauBody() {
   const e = state.elo, nv = niveauOf(state), log = e.log || [], today = day();
   const at = (d) => { const L = log.filter((x) => x[0] <= d); return L.length ? L[L.length - 1][1] : null; };
   /* une valeur par semaine, 8 semaines au plus (la courbe ne suit pas chaque séance) */
@@ -781,11 +784,11 @@ function niveauCard() {
   }
   const prov = Engine.isProvisional(state) ? ` <span class="badge">se précise</span>` : "";
   /* 28.11 (enseignant : Mathélo trop discret, « en fin de phrase en gris ») : ligne à part, nombre surligné en jaune */
-  return `<div class="card flat stack niv-card" id="mon-niveau"><div class="eyebrow">📈 Mon niveau</div><h3>${esc(nv.titre)}${prov}</h3>
+  return `<div class="eyebrow">📈 Mon niveau</div><h3>${esc(nv.titre)}${prov}</h3>
     <p class="niv-elo">Ton Mathélo actuel : <span class="mark">${e.r}</span></p>
     <span class="pbar niv-bar" role="img" aria-label="${esc(nv.titre)}"><i style="width:${nv.pct}%"></i></span>
     <p class="small">${evo}</p>${spark}
-    <p class="small muted">Ton niveau suit tes réponses : il monte et descend, c'est normal. Ton grade, lui, monte avec tes pépites, qui ne se perdent jamais.</p></div>`;
+    <p class="small muted">Ton niveau suit tes réponses : il monte et descend, c'est normal. Ton grade, lui, monte avec tes pépites, qui ne se perdent jamais.</p>`;
 }
 // Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : l'échelle de ⛏️ Prospecteur (🌱 Pousse avant le 09.12, décision de l'enseignant du 08.12) à 🌟 Légende se
 // parcourt PAR CLASSE et RECOMMENCE CHAQUE ANNÉE (rentrée au 15 août, ou changement de classe). On monte avec des points
@@ -963,7 +966,17 @@ function eloHintCard() {
   return `<div class="card flat stack elo-hint"><p class="small"><b>📈 Mathélo</b> = ton niveau. Ton <b>grade</b>, lui, monte avec tes pépites de l'année (séances, réussites) : tu es ${g.ic} ${g.name}${g.next ? `, le prochain est ${g.next.ic} ${g.next.name}` : ""}.</p>
     <div class="row"><button class="btn-ghost small" id="elohok">Compris</button><button class="btn-ghost small" id="elohmore">Voir tous les grades</button></div></div>`;
 }
+/* 15.12 (enseignant : « une seule carte Ma semaine », même information à trois endroits) : la semaine dernière (jours,
+   questions, régularité) est une ligne de « Ma semaine » (Mon butin), toute la semaine ; plus de carte sur l'accueil. */
+function lastWeek() {
+  const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7, mon = addDays(day(), -dow), from = addDays(mon, -7), to = addDays(mon, -1);
+  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && Engine.practiced(x));
+  if (!H.length) return null;
+  const n = H.reduce((a, x) => a + x.n, 0);
+  return { days: H.length, n, msg: H.length >= 5 ? "Superbe régularité, continue comme ça !" : H.length >= 3 ? "Bonne régularité. Essaie d'ajouter un jour cette semaine." : "Chaque jour compte : vise 3 jours cette semaine." };
+}
 // Bilan de la semaine passée (21.11) : du lundi au mercredi, une fois par semaine, si l'élève a pratiqué.
+// 15.12 : plus affiché (repris dans « Ma semaine », weekCard) ; gardé pour mémoire, inutilisé.
 function weekRecapCard() {
   const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7; // 0 = lundi
   if (dow > 2 || state.recapSeen === weekKey()) return "";
@@ -1069,10 +1082,10 @@ function screenHome() {
   const s = state.streak, alive = s.last === today || s.last === addDays(today, -1) || (s.last === addDays(today, -2) && Engine.jokerFree(state)), wp = Engine.weeklyProblem(state), fmt = Engine.todayFormat(state);
   const wpDone = wp && state.weeklyDone === weekKey(), prep = Engine.prepActive(state);
   const left = prep ? Math.round((new Date(state.prep.date) - new Date(today)) / 864e5) : null;
-  const dots = { prob: !!wp && !wpDone, test: prep && left <= 3, prog: (state.badgesNew || []).length > 0 };
+  const dots = { prob: !!wp && !wpDone, test: prep && left <= 3, prog: false /* 15.12 : plus de badges annoncés */ };
   save();
   const panels = {
-    today: () => `${resumeCard()}${weekRecapCard()}${backupCard()}${streakNudge()}${prepTodayCard()}${carnetCard(false)}<div class="card stack mode-school"><div class="eyebrow">🎒 Mode scolaire · au rythme de ton cours en classe${done ? " · séance faite, tu peux en refaire une" : ""}</div>
+    today: () => `${resumeCard()}${backupCard()}${streakNudge()}${prepTodayCard()}${carnetCard(false)}<div class="card stack mode-school"><div class="eyebrow">🎒 Mode scolaire · au rythme de ton cours en classe${done ? " · séance faite, tu peux en refaire une" : ""}</div>
       <div class="fmt-box stack"><div class="spread"><span class="eyebrow">Aujourd'hui</span><button class="btn-ghost small" id="other">🔁 Changer de format</button></div>
         <h3>${FORMATS[fmt].label}</h3><p class="small muted">${Engine.fmtText(state, fmt)}</p></div>
       <button class="btn-primary btn-big" id="go">${done ? "Encore une séance" : "C'est parti"}</button>${nowCard()}</div>
@@ -1088,7 +1101,7 @@ function screenHome() {
   // 22.11 : accueil à cases (maquette design/maquette_accueil.html) ; chaque case ouvre une page « ← Accueil ».
   panels.carnet = () => carnetCard(true) || `<div class="card flat stack"><div class="eyebrow">✨ À polir</div><p class="small muted">Rien à polir : bravo ! Chaque question ratée devient une pépite brute, rangée ici : réussis-la plus tard et elle est polie.</p>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}</div>`;
   // 22.11 : « Ma fiche » (src/fiche.js) : une fiche par chapitre derrière Progrès. Retirée le 23.11 (branche archive/fiche) : inactif sans fiche.js.
-  panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${minCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${progCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
+  panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${newBadgesCard()}${minCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${progCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
   if (!panels[homeTab]) homeTab = "today";
   if (homeTab !== "today" && homeTab !== "carnet" && !Chap.ok(null)) return Chap.need(null, screenHome); /* 08.12 : La mine, Jour J, Mon butin (compétences) : tous les chapitres de la classe */
   const fc = flameChip; flameChip = false; /* 28.11 (animations, n° 4) : la flamme de l'en-tête grossit une fois après la hausse du filon */
@@ -1116,7 +1129,7 @@ function screenHome() {
     const prepNow0 = prep && !paused && !(state.prep.log || {})[today] && prepKind() !== "mock";
     const banner = [resumeCard(), prepNow0 ? prepTodayCard() : "", joker ? nudge : ""].find((x) => x) || "";
     const ios = iosStoreCard(); /* 26.11 : stockage sur iPhone, à la place du rappel de sauvegarde (une seule carte) */
-    const below = [prepNow0 ? "" : prepTodayCard(), weekRecapCard(), ios || backupCard(), joker ? "" : nudge, eloHintCard()].join("");
+    const below = [prepNow0 ? "" : prepTodayCard(), ios || backupCard(), /* 15.12 : bilan de la semaine dernière → « Ma semaine » (Mon butin) */ joker ? "" : nudge, eloHintCard()].join("");
     /* Série perdue (26.11, même revue) : une phrase dans la carte de séance, le jour du retour seulement. */
     const lostK = s.count >= 1 && !alive && s.last ? s.last : null; /* 26.11 soir (revue d'un testeur : « 0 j » sans un mot après une absence) : dès 1 jour */
     if (lostK && (!state.lostSeen || state.lostSeen.k !== lostK)) { state.lostSeen = { k: lostK, d: today }; save(); }
@@ -1436,7 +1449,7 @@ function screenSettings() {
   document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages"); /* 29.11 : prise en main rejouable */
   document.getElementById("level").onclick = () => { draft = { ...state.profile, keepSys: true }; screenLevel(); };
   document.getElementById("r1").onclick = () => {
-    document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, badges, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
+    document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, minéraux, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
     document.getElementById("r2").onclick = () => { Store.clear(); try { localStorage.removeItem("m2m-device"); localStorage.removeItem("m2m-ping"); localStorage.removeItem(ERRLOG_KEY); } catch (e) {} state = null; uiApply(); screenWelcome(); };
     document.getElementById("r3").onclick = screenSettings;
   };
@@ -1499,6 +1512,54 @@ const etatHtml = (k) => `<span class="etat etat-${k}">${ETAT[k]}</span>`;
    chapitre affichés sans numéro (« 8. … », « 10e · 3. … ») ; les libellés internes (tri, tests) gardent le leur. */
 const chNu = (s) => String(s).replace(/(^|· )\d+\.\s*/, "$1");
 const chOlder = (c) => /^(CO )?\d+e · |^(2nde|1re|Tle|Collège) · /.test(c.label);
+/* 15.12 (commentaire de l'auteur : « Ma progression » et « Ça ressemble à quoi en classe » rangés par GRANDS THÈMES, puis les
+   chapitres repliés dedans). Thème d'un chapitre de l'année = domaine majoritaire des codes officiels de ses « Je sais… »
+   (maquette jsSpec ; égalité : le premier code) :
+   - CO 9e–11e : domaines du plan d'études romand, par le préfixe du code (9NO…, 10GM…, 11FA…, ES, DO) ;
+   - Collège : thèmes du référentiel (REF_MATU), « Algèbre » et « Fonctions » réunis (« Degrés 0 et 1 » et « Degré 2 » mêlent
+     les deux codes) ; chapitre sans code (1re : Nombres, Ensembles, Argumenter) : « Nombres et raisonnement » ;
+   - France : domaines du programme (REF_FR : Nombres et calculs, Organisation et gestion de données, fonctions…) ; les
+     automatismes ne votent pas (sauf chapitre fait seulement d'automatismes : thème « Automatismes ») ;
+   - MP, et toute classe de moins de 8 chapitres (Collège 3e–4e) : pas de regroupement (un thème par chapitre : la liste reste).
+   Chapitre sans code ailleurs : thème de ses notions (domaines du PER au CO). */
+const CO_DOM = { NO: "Nombres et opérations", GM: "Grandeurs et mesures", FA: "Fonctions et algèbre", ES: "Espace", DO: "Données et probabilités" };
+function chTheme(c, p, S) {
+  p = p || state.profile; S = S === undefined ? jsSpec(p) : S;
+  const sc = S && S.chs.find((x) => x.label === c.label && !x.rev), codes = sc ? sc.rows.flatMap((r) => r.codes || []) : [];
+  const co = p.system === "CH" && p.track !== "mp" && p.grade <= 11, vote = {};
+  for (const k of codes) {
+    let t = null;
+    if (co) { const m = /^\d+(NO|GM|FA|ES|DO)\d/.exec(k); t = m ? CO_DOM[m[1]] : null; }
+    else { const r = typeof Referentiel !== "undefined" ? Referentiel.find(p, k) : null; t = r && r.theme ? String(r.theme) : null; }
+    if (t && p.system === "CH" && /^(Algèbre|Fonctions)$/.test(t)) t = "Algèbre et fonctions";
+    if (t) vote[t] = (vote[t] || 0) + (t === "Automatismes" ? 0.001 : 1);
+  }
+  if (/^Automatismes/.test(c.label)) return "Automatismes";
+  const best = Object.keys(vote).sort((a, b) => vote[b] - vote[a])[0]; /* ordre d'insertion à égalité : le premier code */
+  /* 15.12 (décision de l'enseignant) : en France, un chapitre qui porte le nom d'un théorème de géométrie (4e « Théorème de
+     Pythagore » : 5 codes NC des racines carrées, 2 codes EG) est rangé sous Espace et géométrie, comme dans le programme du cycle 4 */
+  const EG = p.system === "FR" && typeof FR_DOMAINS !== "undefined" ? FR_DOMAINS.EG : null;
+  if (EG && vote[EG] && /Pythagore|Thalès/.test(c.label)) return EG;
+  if (best && best !== "Automatismes") return best;
+  /* sans code (ou automatismes seulement : 2nde « Triangles : Pythagore, Thalès… ») : thème majoritaire de ses notions */
+  const th = {}; (c.ids || []).forEach((id) => { const n = NOTIONS.find((x) => x.id === id); if (n && n.theme) th[n.theme] = (th[n.theme] || 0) + 1; });
+  const t0 = Object.keys(th).sort((a, b) => th[b] - th[a])[0], geo = t0 === "es" || t0 === "gm";
+  if (p.system === "CH" && p.grade >= 12) return geo ? "Géométrie" : "Nombres et raisonnement";
+  if (p.system === "FR") return p.grade >= 10 ? (geo ? "Géométrie" : "Nombres et calculs") : typeof FR_DOMAINS !== "undefined" ? FR_DOMAINS[{ gm: "GM", es: "EG" }[t0] || "NC"] : "Nombres et calculs";
+  return (t0 && FREE_THEMES[t0]) || CO_DOM.NO;
+}
+/* Grands thèmes d'une liste de chapitres de l'année : [{ name, chs }] (ordre : CO = ordre du plan d'études ; ailleurs, ordre
+   d'apparition du premier chapitre). null = pas de regroupement (MP, moins de 8 chapitres, un seul thème). */
+function chThemes(chs, p) {
+  p = p || state.profile;
+  if (!chs.length || (p.system === "CH" && p.track === "mp") || chs.length < 8) return null;
+  const S = jsSpec(p), G = new Map();
+  for (const c of chs) { const t = chTheme(c, p, S); if (!G.has(t)) G.set(t, []); G.get(t).push(c); }
+  if (G.size < 2 || G.size >= chs.length) return null;
+  const L = [...G.entries()].map(([name, l]) => ({ name, chs: l })), CO = Object.values(CO_DOM);
+  if (p.system === "CH" && p.grade <= 11) L.sort((a, b) => (CO.indexOf(a.name) + 1 || 99) - (CO.indexOf(b.name) + 1 || 99));
+  return L;
+}
 /* Chapitres de « Ma progression » : { label, ids, rows, older, now }. Années précédentes : reprises (chOlder) puis notions des
    années précédentes qui ne sont plus au programme (par chapitre de leur année). */
 function progChapters() {
@@ -1547,7 +1608,7 @@ const refLine = (r) => {
 function screenProgress(openLabel) {
   if (!Chap.ok(null)) return Chap.need(null, () => screenProgress(openLabel)); /* 08.12 : chapitres à la demande */
   const p = state.profile, ref = refOn(), fr = isFR(), chs = progChapters(), year = chs.filter((c) => !c.older), olds = chs.filter((c) => c.older);
-  const tY = progCount(year), refRows = ref && !!jjRefRows([]); /* lignes = référentiel (CO, France) */
+  const tY = progCount(year), refRows = ref && !!jjRefRows([]), THM = jsSpec() ? chThemes(year, p) : null; /* lignes = référentiel (CO, France) ; 15.12 : grands thèmes (null : liste) */
   /* sans chapitre « en ce moment » : le premier chapitre de l'année déjà travaillé (sinon le premier) est ouvert */
   if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
@@ -1573,8 +1634,9 @@ function screenProgress(openLabel) {
   };
   const offRefs = (c) => { if (!ref || refRows || c.spec) return ""; const ids = new Set(c.ids), L = Referentiel.list(p).filter((r) => Referentiel.plan(p, r).some(([id]) => ids.has(id)));
     return L.length ? `<details class="js-off"><summary class="small">Compétences officielles du chapitre (${L.length})</summary>${L.map(refLine).join("")}</details>` : ""; };
-  const chap = (c, i) => { const t = progCount([c]);
-    return `<details class="card flat pg-ch"${c.label === openLabel || (openLabel === undefined && c.now) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(chNu(c.label))}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
+  const chOpen = (c) => c.label === openLabel || (openLabel === undefined && c.now);
+  const chap = (c, i, seul) => { const t = progCount([c]);
+    return `<details class="card flat pg-ch${seul ? " pg-seul" : ""}"${seul || chOpen(c) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(chNu(c.label))}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
       <div class="pg-in"><div class="eyebrow js-head">Je sais…</div>${c.rows.length ? c.rows.map((r) => row(r, c)).join("") : '<p class="small muted">Rien à tester ici : ce chapitre se travaille en classe.</p>'}${offRefs(c)}
       ${c.older || (c.spec && !c.rows.some((r) => r.test)) || !c.ids.length ? "" : `<button type="button" class="btn-sec pg-prep" data-i="${i}">📅 Préparer mon évaluation</button>`}</div></details>`; };
   /* compétences de l'année qu'aucun chapitre ne reprend (constructions, démonstrations… ou notions hors des chapitres) */
@@ -1586,12 +1648,13 @@ function screenProgress(openLabel) {
   <div class="card flat stack pg-top"><div class="spread"><span>${(ref ? Referentiel.yearLabel(p, Referentiel.year(p)) + (Referentiel.track(p) ? " · " + Referentiel.track(p) : "") : classTag(p)) || "Cette année"}</span><b>${tY.cons} / ${tY.n} consolidés cette année</b></div>${progBar(tY)}
     <p class="small pg-legend">${legend}</p>
     <details class="pg-how"><summary class="small">Comment ça marche ?</summary><p class="small muted">Chaque chapitre de ton année, et pour chacun ce que tu sais faire (« Je sais… »). <b>Automatisme acquis</b> : réussi du premier coup au niveau 1, sur 2 jours. <b>Consolidé</b> : 3 réussites du premier coup, sur 2 jours au moins, dont une au niveau 2. ${fr ? "En petit à droite, ton niveau de maîtrise (insuffisante, fragile, satisfaisante, très bonne), dès 3 réponses : il suit tes 8 dernières réponses." : "En petit à droite, ta note de 1 à 6, dès 3 réponses : elle suit tes 8 dernières réponses. " + SIX_TXT + "."}</p></details></div>
-  ${year.map((c) => chap(c, chs.indexOf(c))).join("")}
+  ${THM ? THM.map((T) => { const t = progCount(T.chs), op = T.chs.some(chOpen), nw = T.chs.some((c) => c.now); /* 15.12 : grands thèmes, repliés sauf celui du chapitre en cours */
+    return `<details class="card flat pg-th"${op ? " open" : ""}><summary><span class="pg-h"><b>${esc(T.name)}</b>${nw ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${T.chs.length > 1 ? T.chs.length + " chapitres · " : ""}${progSum(t)}</span></span></summary>
+      <div class="pg-thin">${T.chs.length === 1 ? chap(T.chs[0], chs.indexOf(T.chs[0]), true) /* thème d'un seul chapitre : chapitre ouvert dans le thème (un geste) */ : T.chs.map((c) => chap(c, chs.indexOf(c))).join("")}</div></details>`; }).join("") : year.map((c) => chap(c, chs.indexOf(c))).join("")}
   ${others.length ? `<details class="card flat pg-others"><summary class="small"><b>${fr ? "Autres attendus du programme" : "Autres compétences du programme"}</b> (${others.length})</summary><p class="small muted">${fr ? "Travaillés en classe (constructions, démonstrations, programmation…) ou hors des chapitres de l'app." : "Travaillées en classe (démonstrations, constructions, représentations…) ou hors des chapitres de l'app."}</p>${others.map(refLine).join("")}</details>` : ""}
   ${olds.length ? `<details class="olds pg-olds${olds[0].rev ? " pg-rev" : ""}"${olds.some((c) => c.now || c.label === openLabel) ? " open" : ""}><summary>${olds[0].rev ? `Révision : ce que tu as appris avant (${olds.reduce((a, c) => a + c.rows.length, 0)} « Je sais… »)<span class="small muted pg-rev-n">Pas compté dans ton année.</span>` : `Chapitres des années précédentes (${olds.length})`}</summary>${olds.map((c) => chap(c, chs.indexOf(c))).join("")}</details>` : ""}
-  ${badgesSection()}
-  <button class="btn-primary btn-big" id="back">Retour</button>`);
-  ecranCols(); bindBadges(app);
+  <button class="btn-primary btn-big" id="back">Retour</button>`); /* 15.12 : « Mes badges » fondus dans les minéraux (facettes, géodes : vitrine de Mon butin) */
+  ecranCols();
   app.querySelectorAll(".jstest").forEach((b) => (b.onclick = () => jsTest(...ROWS[+b.dataset.k])));
   app.querySelectorAll(".rtest").forEach((b) => (b.onclick = () => { const r = Referentiel.find(p, b.dataset.code), ps = Referentiel.plan(p, r); if (ps.length) jsTestPlan(ps, { label: r.label, code: r.code, cid: Referentiel.cids(r)[0], before: Referentiel.note(state, r), forms: r.forms || null }); }));
   app.querySelectorAll(".pg-prep").forEach((b) => (b.onclick = () => prepChapter(chs[+b.dataset.i])));
@@ -1642,13 +1705,20 @@ function minAward() {
   if (session.weekly) Mineraux.onWeekly(state, weekKey());
   const fresh = Mineraux.check(state); save();
   session.minFresh = fresh.length; /* 12.12 : moment de fierté (bilan : « Envoyer l'app à un copain ») */
+  /* 15.12 : facettes gagnées notées en fin de séance (jamais perdues ; silencieuses : visibles dans la vitrine) */
+  const fac = () => { try { Badges.check(state); const c = Mineraux.ctx(state); Mineraux.L.forEach((x) => MinVue.facets(state, x, c)); save(); } catch (e) {} };
+  if (typeof MinVue !== "undefined") fac(); else if (typeof window.loadPack === "function") window.loadPack("x").then(fac, () => {});
   if (!fresh.length) return;
   const go = () => setTimeout(() => MinVue.toast(fresh), 900);
   if (typeof MinVue !== "undefined") go(); else if (typeof window.loadPack === "function") window.loadPack("x").then(go, () => {});
 }
 
 // ---------------- Badges ----------------
-function newBadgesCard() {
+/* 15.12 (enseignant : badges fondus dans les minéraux, « cristal qui pousse ») : plus de carte « Nouveau badge » ni de point sur
+   Mon butin ; les badges restent calculés (Badges.check, state.badges) : ce sont les premières facettes des minéraux communs
+   et les cristaux des géodes (src/mineraux.js, MinVue.facets / geodes). Aucune notification à chaque facette. */
+function newBadgesCard() { if ((state.badgesNew || []).length) { state.badgesNew = []; save(); } return ""; }
+function newBadgesCardAvant() {
   const ids = (state.badgesNew || []).filter((id, i, a) => a.indexOf(id) === i), L = Badges.list(state);
   if (!ids.length) return "";
   state.badgesNew = []; save();
@@ -1793,7 +1863,7 @@ function screenPrivacy(back) {
   <p class="muted">Pas de compte, pas de nom, pas d'adresse e-mail. Ta progression reste sur ton appareil.</p>
   <div class="card flat"><b>Ton choix :</b> ${statsAsked() ? (statsOk() ? "tu aides à améliorer l'app (statistiques anonymes envoyées)." : "rien n'est envoyé (sauf les commentaires 💬 que tu écris toi-même).") : "pas encore choisi : rien n'est envoyé tant que tu n'as pas dit oui."} Modifiable dans les Réglages.</div>
   <div class="card flat stack"><b>Ce qui reste sur ton appareil</b>
-  <ul class="plain"><li>Ta progression : tes pépites et ton grade, tes « Je sais… » et ${isFR() ? "tes niveaux de maîtrise" : "tes notes"}, tes badges, ton Mathélo, l'historique de tes réponses.</li>
+  <ul class="plain"><li>Ta progression : tes pépites et ton grade, tes « Je sais… » et ${isFR() ? "tes niveaux de maîtrise" : "tes notes"}, tes minéraux, ton Mathélo, l'historique de tes réponses.</li>
   <li>Un journal des 3 dernières erreurs techniques de l'app (message court, endroit dans le code, version, jour ; rien sur toi) : il ne part avec les statistiques que si tu as dit oui.</li>
   <li>Rien de tout cela n'est envoyé (sauf ce qui est décrit ci-dessous, question par question, sans rien qui te désigne). Le code de sauvegarde, lui aussi, n'est envoyé nulle part : c'est toi qui le gardes.</li></ul></div>
   <div class="card flat stack"><b>Ce qui est envoyé, de façon anonyme</b>
@@ -1836,7 +1906,7 @@ function screenLegal(back) {
   ${sec("2. À quoi servent les données ?", `<p>Uniquement à améliorer l'app pendant sa phase de test : compter combien de personnes l'utilisent, repérer les questions mal posées, trop difficiles ou mal corrigées, ajuster la durée des séances, réparer les erreurs techniques, proposer les notions dans l'ordre où elles se font en classe.</p>
   <p class="small muted">Pas de publicité, pas de revente, pas d'évaluation des élèves : les données ne servent pas à noter ni à juger qui que ce soit.</p>`)}
   ${sec("3. Quelles données ?", `<p><b>Jamais demandé :</b> nom, prénom, adresse e-mail, numéro de téléphone, école, compte. Il n'y a pas d'inscription.</p>
-  <p><b>Gardé seulement sur l'appareil</b> (stockage local du navigateur) : la progression (pépites et grades, « Je sais… » et notes, badges, Mathélo, historique des réponses), les réglages d'affichage, et un identifiant tiré au hasard, propre à l'appareil.</p>
+  <p><b>Gardé seulement sur l'appareil</b> (stockage local du navigateur) : la progression (pépites et grades, « Je sais… » et notes, minéraux, Mathélo, historique des réponses), les réglages d'affichage, et un identifiant tiré au hasard, propre à l'appareil.</p>
   <p><b>Envoyé vers un tableau tenu par l'éditeur</b> (Google Sheets), avec cet identifiant :</p>
   <ul class="plain"><li>l'ouverture de l'app (au plus une fois par jour), le début et la fin de chaque séance, avec la date, la classe (par exemple « ${exClasse()} »), le format, le nombre de questions, le score et la durée ;</li>
   <li>pour chaque question ou rappel de cours : son code, le résultat (trouvé ou non, du premier coup ou non, quitté), le temps passé, l'aide utilisée et la première réponse fausse (un nombre ou un calcul ; des mots sont remplacés par « [texte] ») ;</li>
@@ -1877,7 +1947,7 @@ async function screenBackup() {
   if (!code) { h(`${brand}<div class="card flat"><p>Impossible de créer le code sur ce navigateur.</p></div><button class="btn-primary btn-big" id="back">Retour</button>`); document.getElementById("back").onclick = screenHome; return; }
   const url = Backup.url(code), qr = url.length <= 2000 ? QR.svg(url) : "";
   h(`${brand}<h2>Sauvegarder <span class="mark">ma progression</span></h2>
-  <p class="muted">Ce code contient toute ta progression : pépites et grade, « Je sais… » et notes, badges, Mathélo. Rien n'est envoyé sur Internet. Garde-le pour changer de téléphone ou continuer sur un ordinateur.</p>
+  <p class="muted">Ce code contient toute ta progression : pépites et grade, « Je sais… » et notes, minéraux, Mathélo. Rien n'est envoyé sur Internet. Garde-le pour changer de téléphone ou continuer sur un ordinateur.</p>
   ${qr ? `<div class="card flat stack center"><b>Sur un autre appareil</b><span class="small muted">Scanne ce QR code avec l'appareil photo : l'app s'ouvre et propose de reprendre ta progression.</span><div class="qrwrap">${qr}</div></div>` : ""}
   <div class="card flat stack"><b>Ou garde le code</b><span class="small muted">Envoie-le-toi (message, mail) ou colle-le dans tes notes. Le code d'aujourd'hui remplace les anciens.</span>
   <textarea class="code-box" readonly rows="4">${code}</textarea>
@@ -1908,8 +1978,8 @@ function screenRestore(code) {
     const box = document.getElementById("prev");
     let s;
     try { s = await Backup.decode(document.getElementById("code").value); } catch (e) { box.innerHTML = '<div class="card flat"><b>Code illisible.</b><p class="small muted">Vérifie qu\'il est complet (copie-le en entier).</p></div>'; return; }
-    const nb = Object.keys(s.badges || {}).length, days = s.bc ? s.bc.days : s.history.length;
-    box.innerHTML = `<div class="card flat stack"><b>Progression trouvée</b><span>${SYSTEMS[s.profile.system].label} · ${gradeName(s.profile)} ${s.yp && s.yp.pts ? ` · ${NUG_IC} ${nbFmt(s.yp.pts)} pépite${s.yp.pts > 1 ? "s" : ""}` : ""} · Mathélo ${s.elo.r} · ${days} jour${days > 1 ? "s" : ""} d'entraînement · ${nb} badge${nb > 1 ? "s" : ""}</span>
+    const nb = Object.keys((s.mineraux && s.mineraux.got) || {}).length, days /* 15.12 : minéraux (les badges sont des facettes) */ = s.bc ? s.bc.days : s.history.length;
+    box.innerHTML = `<div class="card flat stack"><b>Progression trouvée</b><span>${SYSTEMS[s.profile.system].label} · ${gradeName(s.profile)} ${s.yp && s.yp.pts ? ` · ${NUG_IC} ${nbFmt(s.yp.pts)} pépite${s.yp.pts > 1 ? "s" : ""}` : ""} · Mathélo ${s.elo.r} · ${days} jour${days > 1 ? "s" : ""} d'entraînement · ${nb} minéra${nb > 1 ? "ux" : "l"}</span>
     ${state && state.placed ? '<span class="small">Elle remplacera la progression de cet appareil.</span>' : ""}<button class="btn-primary" id="ok">Reprendre cette progression</button></div>`;
     document.getElementById("check").style.display = "none";
     document.getElementById("ok").onclick = () => { if (!s.a11y && state && state.a11y) s.a11y = state.a11y; state = s; save(); uiApply(); history.replaceState(null, "", location.pathname); toast("Progression reprise."); screenHome(); };
@@ -1994,7 +2064,7 @@ function screenStats(back) {
 }
 
 // ---------------- En ce moment en classe (13.11) ----------------
-const nLabel = (id) => { const n = NOTIONS.find((x) => x.id === id), p = typeof state !== "undefined" && state && state.profile; if (!n) return id; const tc = p && typeof txtCO === "function" ? txtCO(p, id) : null; /* 12.12 (lecteur 11e ch. 7, n° 2) : libellé propre à la classe (TXT_CO, « Cercle de Thalès » sans tangente en 11e), comme Engine.catalog */ if (tc && tc.label) return tc.label; return p && p.system === "FR" && n.labelG && n.labelG[p.grade] ? n.labelG[p.grade] : p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label; }; /* 04.12 : labelG = libellé propre à une classe française */ /* 26.11 (revue p3) : libellé du collège / de la 2nde français (labelFR) */
+const nLabel = (id) => nLabelP(typeof state !== "undefined" && state && state.profile, id); /* 15.12 : règle unique (nLabelP, src/engine.js) : libellé propre à la classe (TXT_CO, 12.12), labelG / labelFR (France, 26.11 et 04.12), sinon le libellé général */
 function nowCard() {
   if (!Engine.nowActive(state)) return `<div class="stack now-in"><div class="eyebrow">📚 En ce moment en classe</div>
     <p class="small">Dis-moi ce que tu étudies en classe en ce moment : tes séances s'y concentreront.</p><button class="btn-primary btn-big" id="nowpick">Choisir mon chapitre</button></div>`;
@@ -2100,13 +2170,17 @@ function screenNow() {
   const act = Engine.nowActive(state) ? new Set(state.now.ids) : null;
   const isCur = (c) => act && c.ids.some((id) => act.has(id));
   h(`${brand}<h2>Ça ressemble à <span class="mark">quoi</span> en classe ?</h2>
-  <p class="muted">Touche ton chapitre en classe : chaque carte montre un exemple d'exercice. Ce sont les mêmes chapitres que dans « Ma progression ».</p>
+  <p class="muted">${chThemes(chs.filter((c) => !chOlder(c))) ? "Ouvre le grand thème, puis touche ton chapitre en classe" : "Touche ton chapitre en classe"} : chaque carte montre un exemple d'exercice. Ce sont les mêmes chapitres que dans « Ma progression ».</p>
   <p class="small muted">Pas sûr ? Regarde ton cahier ou ta dernière fiche d'exercices.</p>
   ${((card) => { /* 26.11 soir (revue des élèves joués, n° 14 : 11e, 15 chapitres dont 3 de 10e, ≈ 50 s de défilement) : chapitres
      d'une autre année repliés (ouverts si le chapitre actuel en fait partie) */
     const older = chOlder, L = chs.map((c, i) => [c, i]), A = L.filter(([c]) => !older(c)), B = L.filter(([c]) => older(c));
-    if (!A.length || !B.length) return L.map(card).join("");
-    return A.map(card).join("") + `<details class="now-older"${B.some(([c]) => isCur(c)) ? " open" : ""}><summary class="btn-ghost small">Chapitres des années précédentes (${B.length})</summary>${B.map(card).join("")}</details>`;
+    /* 15.12 (commentaire de l'auteur) : chapitres de l'année rangés par grands thèmes, comme « Ma progression » (chThemes) ;
+       thèmes repliés, sauf celui du chapitre actuel */
+    const TH = chThemes(A.map(([c]) => c)), AA = !TH ? A.map(card).join("") : TH.map((T) => { const cur = T.chs.some(isCur), LL = A.filter(([c]) => T.chs.includes(c));
+      return `<details class="card flat pg-th now-th"${cur ? " open" : ""}><summary><span class="pg-h"><b>${esc(T.name)}</b>${cur ? '<span class="small pg-now">ton chapitre actuel</span>' : ""}</span>${LL.length > 1 || chNu(LL[0][0].label) !== T.name ? `<span class="small muted">${LL.map(([c]) => esc(chNu(c.label))).join(" · ")}</span>` : ""}</summary><div class="pg-thin">${LL.map(card).join("")}</div></details>`; }).join("");
+    if (!A.length || !B.length) return AA + B.map(card).join("");
+    return AA + `<details class="now-older"${B.some(([c]) => isCur(c)) ? " open" : ""}><summary class="btn-ghost small">Chapitres des années précédentes (${B.length})</summary>${B.map(card).join("")}</details>`;
   })(([c, i]) => `<button type="button" class="card now-card-pick${isCur(c) ? " now-was" : ""}" data-i="${i}"><b>${esc(chNu(c.label))}</b>${isCur(c) ? '<span class="small muted">Ton chapitre actuel</span>' : ""}${nowSample(c)}</button>`)}
   <div class="row"><button class="btn-ghost" id="back">Annuler</button>${act ? '<button class="btn-ghost" id="none">Rien de particulier en ce moment</button>' : ""}</div>`);
   app.querySelectorAll(".now-card-pick").forEach((b) => (b.onclick = () => { const ch = chs[+b.dataset.i]; return ch.ids.length > 1 ? screenNowRefine(ch) : nowChoose(ch); }));
@@ -2698,7 +2772,7 @@ function nextQuestion(redo) {
     state.notions[id].lessonSeen = true; session.lessonDone = true; session.lessonAt = session.i; save();
     const st = sessStep(session);
     return screenLesson(id, () => { session.lessonShown = id; nextQuestion(); }, false, true, { short: true,
-      eyebrow: (newNotion(id) ? "Nouvelle notion" : "Rappel de cours") + " · étape " + (session.lessonAt + 1) + " sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((session.lessonAt / st.total) * 100)}%"></i></span>` });
+      eyebrow: (newNotion(id) ? "Nouvelle notion" : "Leçon" /* 15.12 (enseignant) : « Leçon » en tête de séance ; « Rappel de cours » est réservé au rappel dans une question */) + " · étape " + (session.lessonAt + 1) + " sur " + st.total + `<span class="pbar" aria-hidden="true"><i style="width:${Math.round((session.lessonAt / st.total) * 100)}%"></i></span>` });
   }
   /* 26.11 : une 2e notion à leçon n'est plus retirée (le total changeait : « 2 sur 3 » puis fin) ; elle est remplacée par
      une notion déjà travaillée (Engine.swapLesson), sinon posée au niveau 1 sans leçon. */
@@ -4083,8 +4157,13 @@ function weekCard() {
   const first = w.first.length ? `<div class="small">🆕 ${isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note", "premières notes")}</div>` : "";
   const fixed = w.fixed ? `<div class="small">✨ ${plur(w.fixed, "pépite polie", "pépites polies")} (erreurs réussies à nouveau)</div>` : "";
   const calm = !ups && !cons && !auto && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une courte séance suffit pour reprendre."}</p>` : "";
+  /* 15.12 (enseignant : une seule carte) : la semaine dernière (ex-carte « 📅 Ta semaine dernière » de l'accueil) et « Mon niveau »
+     (ex-carte séparée de Mon butin) sont dans « Ma semaine » ; id « mon-niveau » gardé (lien « Ton niveau monte ! » du bilan). */
+  const lw = typeof state !== "undefined" && state && state.history ? lastWeek() : null;
+  const prev = lw ? `<div class="week-prev"><div class="week-days"><span>📅 Semaine dernière</span><b>${lw.days} jour${lw.days > 1 ? "s" : ""} · ${lw.n} question${lw.n > 1 ? "s" : ""}</b></div><p class="small muted">${lw.msg}</p></div>` : "";
+  const niv = state && state.elo && state.profile ? `<div class="week-niv stack" id="mon-niveau">${niveauBody()}</div>` : "";
   return `<div class="card stack week-card"><div class="spread"><span class="eyebrow">📈 Ma semaine</span><span class="small muted">7 derniers jours</span></div>
-    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
+    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}${prev}${niv}</div>`;
 }
 
 // Bilan par notion (21.11, amélioration UX 6) : ce qui est acquis aujourd'hui, ce qui reviendra, au lieu d'une simple liste.

@@ -99,16 +99,68 @@ const MinVue = {
   },
   // silhouette : toute couleur propre du dessin ramenée à l'un des trois gris, selon sa clarté
   gris(t) { return t.replace(/#[0-9a-f]{6}/gi, (c) => { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), l = 0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2]; return this.GRIS[l < 110 ? 0 : l < 190 ? 1 : 2]; }); },
-  svg(id, on, px = 60) {
-    const C = on ? this.PAL[id] || this.GRIS : this.GRIS, G = on ? ["#8d8478", "#a89e90"] : ["#c3c7cc", "#d3d6da"];
-    return `<svg class="min-ic${on ? "" : " off"}" viewBox="0 0 100 100" width="${px}" height="${px}" aria-hidden="true">${this.gangue(G)}<g${on ? "" : ' opacity=".75"'}>${on ? this.forme(id, C) : this.gris(this.forme(id, C))}</g></svg>`;
+  /* 15.12 : fr = part du cristal déjà formée (0 à 1, facettes gagnées / facettes) : la pierre grise se colore de bas en haut,
+     comme un cristal qui pousse ; on = minéral complet. */
+  svg(id, on, px = 60, fr = 0) {
+    const C = on ? this.PAL[id] || this.GRIS : this.GRIS, G = on || fr > 0 ? ["#8d8478", "#a89e90"] : ["#c3c7cc", "#d3d6da"];
+    const grow = !on && fr > 0 ? (() => { const k = "mc" + id + Math.round(fr * 100), y = (90 - 62 * fr).toFixed(1); return `<clipPath id="${k}"><rect x="0" y="${y}" width="100" height="${(100 - +y).toFixed(1)}"/></clipPath><g clip-path="url(#${k})">${this.forme(id, this.PAL[id] || this.GRIS)}</g>`; })() : "";
+    return `<svg class="min-ic${on ? "" : " off"}${grow ? " grow" : ""}" viewBox="0 0 100 100" width="${px}" height="${px}" aria-hidden="true">${this.gangue(G)}<g${on ? "" : ' opacity=".75"'}>${on ? this.forme(id, C) : this.gris(this.forme(id, C))}</g>${grow}</svg>`;
+  },
+  /* ---- 15.12 (décision de l'enseignant) : les badges fondus dans les minéraux, « cristal qui pousse » ----
+     Chaque minéral se forme facette par facette ; chaque facette = un vrai pas. La DERNIÈRE facette est la règle du minéral
+     (inchangée : le minéral est trouvé quand elle l'est). Les petits badges deviennent les premières facettes des minéraux
+     communs (b:<badge> : gagnée si le badge l'est, state.badges, jamais retiré) ; ailleurs, des paliers de la même mesure (records
+     et cumuls : ils ne baissent pas). Une facette gagnée est notée (state.mineraux.fac, date) et ne se perd JAMAIS. Pas de
+     hasard, pas de monnaie, pas de message à chaque facette (le message bref reste réservé au minéral complet).
+     Les badges de chapitre (th-*) deviennent les cristaux des GÉODES : une géode par grand thème (chThemes, src/app.js). */
+  FAC: {
+    fluorite: [["b:premier", "Première séance"], ["b:serie3", "Filon de 3 jours"], ["b:semaine", "5 jours dans une même semaine"], ["best:7", "Filon de 7 jours"]],
+    calcite: [["b:comp5", (fr) => (fr ? "Une compétence bien maîtrisée" : "Une compétence à 5")], ["b:notion", "Une notion maîtrisée"], ["mx:5", "5 notions maîtrisées"], ["b:expert", (fr) => (fr ? "Une compétence parfaitement maîtrisée" : "Une compétence à 6")], ["mx:10", "10 notions maîtrisées"]],
+    quartz: [["b:lecteur", "10 rappels de cours ouverts"], ["b:compris", "Comprendre après « pas compris » (3 réussites de suite)"], ["ret:1", "1 notion retenue 4 semaines"], ["ret:3", "3 notions retenues 4 semaines"]],
+    /* 15.12 (décision de l'enseignant, règle du 06.12 v3 : rien de simulable par une erreur volontaire) : « réussites au deuxième
+       essai » et « Remonter une compétence » retirées de la Pyrite ; du travail positif à la place */
+    pyrite: [["b:d3", "5 difficultés 3 du premier coup"], ["wk:1", "1 problème de la semaine fini"], ["wk:2", "2 problèmes de la semaine finis"], ["wk:3", "3 problèmes de la semaine finis"]],
+    turquoise: [["b:testeur", "Donner un avis (👍 / 👎 ou commentaire)"], ["cur:10", "10 trésors cachés"], ["cur:20", "20 trésors cachés"], ["cur:30", "30 trésors cachés"]],
+    azurite: [["b:mois", "4 semaines pleines"], ["b:rentree", "Reprendre après une pause de 10 jours"], ["w3:5", "5 semaines à 3 jours"], ["b:s50", "50 jours d'entraînement"]],
+  },
+  /* facettes d'un minéral : [{ k, label, on }] ; la dernière = la règle du minéral. Les gagnées sont notées (jamais retirées). */
+  facets(state, x, c) {
+    this.noms(); c = c || Mineraux.ctx(state);
+    const m = Mineraux.of(state), F = (m.fac = m.fac && typeof m.fac === "object" && !Array.isArray(m.fac) ? m.fac : {}), mine = (F[x.id] = F[x.id] && typeof F[x.id] === "object" ? F[x.id] : {});
+    const fr = !!(state.profile && state.profile.system === "FR"), B = state.badges || {}, [a, t] = x.f(c);
+    let defs = this.FAC[x.id];
+    if (!defs) { const st = [...new Set([Math.round(t / 4), Math.round(t / 2), Math.round((3 * t) / 4)])].filter((v) => v > 0 && v < t); defs = st.map((v) => ["n:" + v, v + " / " + t]); }
+    const L = defs.map(([k, lab]) => { const [kind, v] = k.split(":"), ok = kind === "b" ? !!B[v] : kind === "n" ? a >= +v : (+c[kind] || 0) >= +v; return { k, label: typeof lab === "function" ? lab(fr) : lab, ok }; });
+    L.push({ k: "fin", label: x.court, ok: a >= t });
+    const done = !!m.got[x.id];
+    for (const f of L) { if ((f.ok || done) && !mine[f.k]) mine[f.k] = day(); f.on = !!mine[f.k]; }
+    return L;
+  },
+  /* Géodes (une par grand thème de l'année) : cristaux = chapitres dont toutes les notions ouvertes sont maîtrisées (ancien
+     badge de chapitre th-*, gardé dans state.badges : rien de perdu). Géode ouverte quand tous ses chapitres sont cristallisés. */
+  geodes(state) {
+    const p = state.profile; if (!p || typeof Badges === "undefined" || typeof Engine === "undefined") return [];
+    const B = state.badges || {}, cur = Engine.catalog(p).filter((c) => c.current), byLab = {};
+    for (const th of Engine.themeOrder(cur, p)) byLab[Engine.themeLabel(th, p)] = th;
+    const chs = (typeof progChapters === "function" ? progChapters().filter((c) => !c.older).map((c) => c.label) : Object.keys(byLab)).filter((l) => byLab[l]);
+    const T = typeof chThemes === "function" ? chThemes(chs.map((label) => ({ label, ids: [] }))) : null;
+    const G = T ? T.map((t) => ({ name: t.name, chs: t.chs.map((c) => c.label) })) : chs.map((l) => ({ name: typeof chNu === "function" ? chNu(l) : l, chs: [l] }));
+    return G.map((g) => { const L = g.chs.map((l) => ({ label: typeof chNu === "function" ? chNu(l) : l, on: !!B["th-" + byLab[l]], d: B["th-" + byLab[l]] || null })); return { name: g.name, chs: L, k: L.filter((x) => x.on).length }; });
+  },
+  geodeSvg(k, n, px = 64) { /* coupe de géode : roche, cavité sombre, cristaux qui se colorent un à un (k / n) */
+    const open = n && k >= n, fr = n ? k / n : 0, col = ["#7d5bd0", "#b597f0", "#e6dbff"], N = 9;
+    const sp = [...Array(N)].map((_, i) => { const a = Math.PI + (i / (N - 1)) * Math.PI, on = i < Math.round(fr * N), bx = 50 + 25 * Math.cos(a), by = 64 + 18 * Math.sin(a), tx = 50 + 10 * Math.cos(a), ty = 64 + 6 * Math.sin(a), w = 5;
+      return `<polygon points="${(bx - w * Math.sin(a)).toFixed(1)},${(by + w * Math.cos(a)).toFixed(1)} ${(bx + w * Math.sin(a)).toFixed(1)},${(by - w * Math.cos(a)).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}" fill="${on ? col[i % 3] : "#7b7470"}"/>`; }).join("");
+    return `<svg class="geo-ic${open ? " open" : ""}" viewBox="0 0 100 100" width="${px}" height="${px}" aria-hidden="true"><path d="M12 66 Q14 34 50 30 Q86 34 88 66 Z" fill="${fr > 0 ? "#8d8478" : "#a9adb4"}"/><path d="M20 66 Q22 42 50 39 Q78 42 80 66 Z" fill="#4a403a"/>${sp}<path d="M8 66 H92 Q90 80 50 82 Q10 80 8 66 Z" fill="${fr > 0 ? "#a89e90" : "#c3c7cc"}"/></svg>`;
   },
   css: `.min-sec summary{list-style:none;cursor:pointer}.min-sec summary::-webkit-details-marker{display:none}.min-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .min{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:4px 2px 6px;min-height:44px;min-width:44px;background:var(--min-bg,#f4f1ec);border:1.5px solid transparent;border-radius:12px;color:var(--ink);font:inherit;cursor:pointer;box-shadow:none}
 .min[aria-pressed="true"]{border-color:#7a6a55}.min-n{font-weight:700;font-size:.8125rem;line-height:1.15}.min.off .min-n{color:var(--ink-soft)}.min-r{font-size:.6875rem;letter-spacing:1px;color:#8a7a62}.min.off .min-r{color:var(--ink-soft)}
 .min-c{line-height:1.2;font-size:.75rem}.min-info{min-height:2.6em;border-top:1px dashed var(--line);padding-top:8px}.min-mini{display:flex;gap:2px;align-items:center}
 .min-toast{display:flex;align-items:center;gap:8px;text-align:left}.min-toast svg{flex:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .min{--min-bg:#2b2925}}:root[data-theme="dark"] .min{--min-bg:#2b2925}`,
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .min{--min-bg:#2b2925}}:root[data-theme="dark"] .min{--min-bg:#2b2925}
+.min-f{font-size:.625rem;letter-spacing:1px;color:#8a7a62;line-height:1}.min.off .min-f{color:var(--ink-soft)}.min.pousse .min-n{color:var(--ink)}
+.geo-h{margin-top:10px}.geo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.geo{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:4px 2px 6px;min-height:44px;min-width:44px;background:var(--min-bg,#f4f1ec);border:1.5px solid transparent;border-radius:12px;color:var(--ink);font:inherit;cursor:pointer}.geo[aria-pressed="true"]{border-color:#7a6a55}.geo .min-n{font-size:.75rem}`,
   style() { if (!document.getElementById("min-css")) { const s = document.createElement("style"); s.id = "min-css"; s.textContent = this.css; document.head.appendChild(s); } },
   stars: (r) => "★".repeat(r),
   // Vitrine (Mon butin) : repliée ; le résumé montre le compte et les trois derniers minéraux gagnés.
@@ -117,18 +169,22 @@ const MinVue = {
     const m = Mineraux.of(state), got = m.got, c = Mineraux.ctx(state), L = Mineraux.L, k = L.filter((x) => got[x.id]).length;
     const last = L.filter((x) => got[x.id]).sort((a, b) => (got[b.id] > got[a.id] ? 1 : got[b.id] < got[a.id] ? -1 : 0)).slice(0, 3);
     const cell = (x) => {
-      const on = !!got[x.id], p = Mineraux.prog(state, x, c), rg = Mineraux.regle(x, state);
-      const info = on ? `${x.nom} (${MIN_RARE[x.r].toLowerCase()}) : trouvé le ${ddmm(got[x.id])}. ${rg}` : `${x.nom} (${MIN_RARE[x.r].toLowerCase()}) : ${rg}${p[1] > 1 ? ` Où tu en es : ${p[0]} / ${p[1]}.` : ""}`;
-      return `<button type="button" class="min${on ? "" : " off"}" data-id="${x.id}" data-info="${esc(info)}" aria-label="${esc(info)}">${this.svg(x.id, on, 56)}<span class="min-n">${x.nom}</span><span class="min-r" aria-hidden="true">${this.stars(x.r)}</span><span class="small muted min-c">${on ? ddmm(got[x.id]) : esc(x.court)}</span>${!on && p[1] > 1 ? `<span class="small muted min-c">${p[0]} / ${p[1]}</span>` : ""}</button>`;
+      const on = !!got[x.id], p = Mineraux.prog(state, x, c), rg = Mineraux.regle(x, state), F = this.facets(state, x, c), fk = F.filter((f) => f.on).length;
+      /* 15.12 : facettes (◆ gagnée, ◇ à venir) ; au toucher : la liste des facettes, la dernière = la règle du minéral */
+      const fl = F.map((f) => (f.on ? "✓ " : "○ ") + f.label).join(" · ");
+      const info = on ? `${x.nom} (${MIN_RARE[x.r].toLowerCase()}) : trouvé le ${ddmm(got[x.id])}. ${rg}` : `${x.nom} (${MIN_RARE[x.r].toLowerCase()}) : ${rg} Facettes (${fk} sur ${F.length}) : ${fl}.${p[1] > 1 ? ` Où tu en es : ${p[0]} / ${p[1]}.` : ""}`;
+      return `<button type="button" class="min${on ? "" : " off"}${!on && fk ? " pousse" : ""}" data-id="${x.id}" data-info="${esc(info)}" aria-label="${esc(info)}">${this.svg(x.id, on, 56, on ? 1 : fk / F.length)}<span class="min-n">${x.nom}</span><span class="min-f" aria-hidden="true">${F.map((f) => (f.on || on ? "◆" : "◇")).join("")}</span><span class="small muted min-c">${on ? ddmm(got[x.id]) : esc(x.court)}</span>${!on && p[1] > 1 ? `<span class="small muted min-c">${p[0]} / ${p[1]}</span>` : ""}</button>`;
     };
+    const GE = this.geodes(state), geo = GE.length ? `<div class="eyebrow geo-h">Mes géodes</div><p class="small muted">Une géode par grand thème : chaque chapitre dont toutes les notions ouvertes sont maîtrisées y fait pousser un cristal. Tous ses chapitres : la géode s'ouvre.</p>
+  <div class="geo-grid">${GE.map((g) => `<button type="button" class="geo${g.k >= g.chs.length ? " open" : ""}" data-info="${esc(g.name + " : " + g.chs.map((x) => (x.on ? "✓ " : "○ ") + x.label).join(" · ") + ".")}">${this.geodeSvg(g.k, g.chs.length, 56)}<span class="min-n">${esc(g.name)}</span><span class="small muted min-c">${g.k} / ${g.chs.length} chapitre${g.chs.length > 1 ? "s" : ""}</span></button>`).join("")}</div>` : "";
     return `<details class="card flat stack min-sec"${open ? " open" : ""}><summary class="spread"><h3>🪨 Ma vitrine de minéraux</h3><span class="min-mini">${last.map((x) => this.svg(x.id, true, 28)).join("")}<b>${k} / ${L.length}</b></span></summary>
-  <p class="small muted">${k ? "Des pierres rares, trouvées par ton travail régulier. Une pierre trouvée reste dans ta vitrine pour toujours." : "Les minéraux récompensent le travail régulier : le premier demande quelques semaines. Sous chaque pierre, sa règle et où tu en es ; rien de ce que tu fais ne se perd."}</p>
-  <div class="min-grid">${L.map(cell).join("")}</div>
+  <p class="small muted">${k ? "Des pierres rares, trouvées par ton travail régulier. Une pierre trouvée reste dans ta vitrine pour toujours." : "Les minéraux récompensent le travail régulier : le premier demande quelques semaines. Sous chaque pierre, sa règle et où tu en es ; rien de ce que tu fais ne se perd."} Chaque pierre se forme facette par facette (◆) : une facette gagnée ne se perd jamais.</p>
+  <div class="min-grid">${L.map(cell).join("")}</div>${geo}
   <p class="small muted min-info" aria-live="polite">Touche une pierre pour savoir comment la trouver.</p></details>`;
   },
   bind(root) {
     const info = root.querySelector(".min-info");
-    root.querySelectorAll(".min[data-info]").forEach((x) => (x.onclick = () => { info.textContent = x.dataset.info; root.querySelectorAll(".min").forEach((y) => y.setAttribute("aria-pressed", y === x)); }));
+    root.querySelectorAll(".min[data-info], .geo[data-info]").forEach((x) => (x.onclick = () => { info.textContent = x.dataset.info; root.querySelectorAll(".min, .geo").forEach((y) => y.setAttribute("aria-pressed", y === x)); }));
   },
   // Message bref, jamais bloquant : un seul par séance (tous les minéraux de la séance dans le même message).
   toast(ids) {
@@ -220,6 +276,6 @@ const Mineraux = {
   onCur(state, key) { const n = this.of(state).n, L = (n.curK = Array.isArray(n.curK) ? n.curK : []); if (key != null && !L.includes(String(key))) L.push(String(key)); }, // trésors DIFFÉRENTS
   onWeekly(state, wk) { const n = this.of(state).n; if (n.wkL !== wk) { n.wk = (+n.wk || 0) + 1; n.wkL = wk; } },
   // Sauvegarde par code (backup.js) : [minéraux gagnés en jours relatifs, compteurs]
-  pack(s, off) { const m = s.mineraux; if (!m || !m.got) return null; const g = Object.fromEntries(Object.entries(m.got).map(([k, d]) => [k, off(d)])); return Object.keys(g).length || Object.keys(m.n || {}).length ? [g, m.n || {}] : null; },
-  unpack(s, a, on) { if (!Array.isArray(a) || !a[0] || typeof a[0] !== "object") return; s.mineraux = { got: Object.fromEntries(Object.entries(a[0]).map(([k, d]) => [k, on(d)])), n: a[1] && typeof a[1] === "object" ? { ...a[1] } : {} }; },
+  pack(s, off) { const m = s.mineraux; if (!m || !m.got) return null; const g = Object.fromEntries(Object.entries(m.got).map(([k, d]) => [k, off(d)])); const F = m.fac && typeof m.fac === "object" ? Object.fromEntries(Object.entries(m.fac).map(([k, o]) => [k, Object.fromEntries(Object.entries(o || {}).map(([f, d]) => [f, off(d)]))])) : null; /* 15.12 : facettes */ return Object.keys(g).length || Object.keys(m.n || {}).length || (F && Object.keys(F).length) ? (F && Object.keys(F).length ? [g, m.n || {}, F] : [g, m.n || {}]) : null; },
+  unpack(s, a, on) { if (!Array.isArray(a) || !a[0] || typeof a[0] !== "object") return; s.mineraux = { got: Object.fromEntries(Object.entries(a[0]).map(([k, d]) => [k, on(d)])), n: a[1] && typeof a[1] === "object" ? { ...a[1] } : {} }; if (a[2] && typeof a[2] === "object") s.mineraux.fac = Object.fromEntries(Object.entries(a[2]).map(([k, o]) => [k, Object.fromEntries(Object.entries(o || {}).map(([f, d]) => [f, on(d)]))])); },
 };

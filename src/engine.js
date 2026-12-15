@@ -575,6 +575,18 @@ const TXT_CO = {
    src/ch11_litt.js pour la 11e) : fusionnés ici pour rester hors du code commun. */
 if (typeof CO_X !== "undefined") for (const [K, T] of [["hors", HORS_CO], ["txt", TXT_CO]]) for (const g in CO_X[K] || {}) T[g] = Object.assign(T[g] || {}, CO_X[K][g]);
 function txtCO(profile, id) { const p = profile; return p && p.system === "CH" && p.track !== "mp" && TXT_CO[p.grade] && TXT_CO[p.grade][id] || null; }
+/* 15.12 (commentaire de l'auteur : « Se repérer dans le plan » sur une question de fonctions de 11e) : LE libellé d'une notion pour
+   une classe, à lire partout où un écran nomme une notion (Engine.catalog, nLabel d'app.js, Problèmes à creuser, Ma semaine,
+   page parents, démonstrations) : libellé propre à la classe (TXT_CO : « Points et courbes d'une fonction » en 11e), puis
+   libellé d'une classe française (labelG, labelFR), puis le libellé général. Jamais NOTIONS[…].label directement dans un écran
+   (contrôle : tests/chapitre_classe.html#section=libelles). */
+function nLabelP(profile, id) {
+  const n = typeof NOTIONS !== "undefined" ? NOTIONS.find((x) => x.id === id) : null, p = profile;
+  if (!n) return id;
+  const tc = p ? txtCO(p, id) : null;
+  if (tc && tc.label) return tc.label;
+  return p && p.system === "FR" && n.labelG && n.labelG[p.grade] ? n.labelG[p.grade] : p && p.system === "FR" && n.labelFR && p.grade < n.labelFR[0] ? n.labelFR[1] : n.label;
+}
 /* 26.11 (revue élèves p3, n° 1, grave : 2nde FR servie avec l'équation du cercle circonscrit, un « cercle déguisé », la
    perpendiculaire par les pentes — banque de la 2e du Collège suisse) : contenus hors programme d'une classe française,
    repérés dans le TEXTE de la question ou de l'exercice (énoncé, parties, corrigé), quelle que soit la notion :
@@ -823,7 +835,9 @@ const FORMATS = {
      VISU_GAP jours (Engine.visuPick) ; seulement les visualisations contrôlées en plein écran (VISU.FORMAT, src/visu.js). */
   visu: { label: "🎬 Visualisation", slots: ["app", "app", "app"], text: "Une animation, puis 3 questions." },
 };
-const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 };
+/* 15.12 (enseignant) : « ⚖️ Mixte » (automatisme, application, défi) = séance par défaut ; les autres formats plus rares
+   (répartition sur 4 semaines simulées : tools/archive/app_commentaires_15-12.md). Avant : { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 }. */
+const WEEK = { mixte: 5, defi: 1, auto: 1, app: 1, revision: 1, visu: 1 };
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
 
 // ---------- Mathélo : score de type Elo ----------
@@ -1073,7 +1087,7 @@ const Engine = {
       const tc = txtCO(profile, n.id), ex = tc && tc.ex ? tc.ex : n.ex;
       /* 26.11 : libellé du collège français (fr_couv.js) ; 29.11 : libellé propre à la classe (TXT_CO, « Prouver en algèbre » en 11e) */
       /* 04.12 : labelG = libellé propre à une classe française ; FR_HIDE (filtre ci-dessus, morceau fr4 de fr_act.js) = notions retirées d'une classe française */
-      const label = tc && tc.label ? tc.label : profile.system === "FR" && n.labelG && n.labelG[profile.grade] ? n.labelG[profile.grade] : profile.system === "FR" && n.labelFR && profile.grade < n.labelFR[0] ? n.labelFR[1] : n.label;
+      const label = nLabelP(profile, n.id); /* 15.12 : même règle partout (nLabelP) */
       return { ...n, label, ex, theme: this.themeKey(profile, n.id), defaultStatus: g < profile.grade ? "vu" : "avenir", current: g === profile.grade || again, again };
     });
   },
@@ -1232,7 +1246,7 @@ const Engine = {
     if (!ref) return out;
     // Activité dans la fenêtre avant le premier instantané (state d'avant le 24.11) : on dit « depuis le … ».
     if (H.some((x) => x.date < ref.d)) out.since = ref.d;
-    const lab = (cid) => { const [id, i] = cid.split(":"), L = COMPS[id]; return (L && L[+i]) || (NOTIONS.find((x) => x.id === id) || {}).label || id; };
+    const lab = (cid) => { const [id, i] = cid.split(":"), L = COMPS[id]; return (L && L[+i]) || nLabelP(state && state.profile, id); }; /* 15.12 : libellé de la classe */
     for (const [cid, rec] of Object.entries(state.comps || {})) {
       const a = compNote(rec);
       if (a === null) continue;
@@ -1966,9 +1980,9 @@ const Engine = {
       let vp = null;
       if (f === "visu" && (state.placedOn === today || !(vp = this.visuPick(state, today)))) continue;
       let sc = WEEK[f] - log.filter((x) => x.f === f).length;
-      if (vp && vp.pri === 0 && this.nowActive(state) && addDays(state.now.since, 7) > today) sc += 1.5;
+      if (vp && vp.pri === 0 && this.nowActive(state) && addDays(state.now.since, 7) > today) sc += 4.2; /* 15.12 : 1,5 → 4,2 avec Mixte à 5 (début de chapitre : visualisation souvent en tête, comme avant) */
       else if (vp && vp.pri <= 1) sc += 1;
-      if (yesterday && yesterday.f === f) sc -= 3;
+      if (yesterday && yesterday.f === f) sc -= f === "mixte" ? 1 : 3; /* 15.12 : Mixte (par défaut) peut revenir le lendemain */
       if (f === "revision") sc += due >= 4 && !recentRev ? 1 : due >= 4 ? 0 : -1;
       if (f === "defi" && !this.eligible(state).some((id) => hasProb(id) && this.isRecent(state, id))) sc -= 0.5;
       /* 26.11 (adaptivité) : élève sous le plancher : le défi du jour (un problème de niveau 4) revient moins souvent */
@@ -2751,7 +2765,7 @@ const Engine = {
     if (!state || !(opt && opt.force) && !this.digOpen(state)) return [];
     const H = this.weeklySync(state), week = this.weekId(), cur = state.weeklyPick && state.weeklyPick.week === week ? state.weeklyPick.code : null;
     const log = state.digLog || {}, lim = addDays(day(), -14), recentDug = (c) => !!(log[c] && log[c] >= lim);
-    const lab = (id) => { const x = NOTIONS.find((k) => k.id === id); return x ? x.label : id; };
+    const lab = (id) => nLabelP(state && state.profile, id); /* 15.12 : libellé de la classe (TXT_CO) */
     const item = (code, kind, extra) => { let q = null; try { q = this.fromCode(code, state && state.profile); } catch (e) { q = null; } if (!q || !this.probKind(state, q.id, q)) return null;
       return { code, id: q.id, kind, label: lab(q.id), parts: q.parts.length, minutes: this.probMinutes(q), ...(extra || {}) }; };
     const out = [], seen = new Set(cur ? [cur] : []), push = (x) => { if (x && !seen.has(x.code) && !recentDug(x.code)) { seen.add(x.code); out.push(x); } };

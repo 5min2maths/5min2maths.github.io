@@ -430,7 +430,11 @@ Lot.section("filon", { html: `<main id="app"></main><pre id="out"></pre>`, body:
 const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
 try { window.scrollTo = () => {}; window.confirm = () => true;
   const hier = addDays(day(), -1), fil = () => state.streak.count;
-  const go = () => { homeTab = "today"; screenHome(); document.getElementById("go").click(); return (document.querySelector(".eyebrow") || {}).textContent || ""; };
+  /* 15.12 (format Mixte par défaut) : une séance peut s'ouvrir sur une leçon (« Nouvelle notion » / « Leçon ») : on la passe
+     (« J'ai compris, à moi ») jusqu'à la première question */
+  const go = () => { homeTab = "today"; screenHome(); document.getElementById("go").click();
+    for (let k = 0; k < 8 && !document.getElementById("idk") && /Nouvelle notion|Leçon/.test((document.querySelector(".eyebrow") || {}).textContent || "") && document.getElementById("go"); k++) document.getElementById("go").click();
+    return (document.querySelector(".eyebrow") || {}).textContent || ""; };
   const stop = () => { const b = document.querySelector(".sess-stop"); if (b && b.onclick) b.click(); else if (b) sessStop(); }; /* problème : bouton lié par setTimeout(0) (renderProblem) */
   /* un essai faux mais lisible (sinon la saisie n'est pas comptée comme un essai), puis « Je ne sais pas » : l'essai compte */
   const essai = () => { for (const v of ["987654", "987654 ; 987655", "(987654 ; 987655)", "(987654 ; 987655 ; 987656)", "x > 987654", "987654x"]) { const a = document.getElementById("ans");

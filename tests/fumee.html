@@ -42,7 +42,7 @@ if (FRAME) addEventListener("load", async () => {
   const PROFS = [["11e", { system: "CH", grade: 11, track: "college" }], ["4e France", { system: "FR", grade: 8, track: "college" }]];
   const ECR = {
     accueil: () => { homeTab = "today"; screenHome(); },
-    "séance (1re question)": () => { startSession(); if (!session || !app.querySelector("input, button.opt, .keypad, .lesson, [data-lesson], .choice, .opts button")) throw new Error("ni question ni leçon à l'écran"); },
+    "séance (1re question)": () => { startSession(); if (!session || !app.querySelector("input, button.opt, .keypad, .lesson, .lesson-card, [data-lesson], .choice, .opts button, #go") /* 15.12 : Mixte par défaut, la séance peut s'ouvrir sur une leçon */) throw new Error("ni question ni leçon à l'écran"); },
     bilan: () => { const id = ids()[0]; session = { fmt: "revision", plan: [id + "|1|rev", id + "|1|rev", id + "|1|rev"], i: 3, score: 2, answered: 3, start: Date.now() - 300000, elo0: state.elo.r - 10, ids: new Set([id]) }; screenSummary(); },
     "À polir (carnet)": () => { const L = ids(); for (const id of L.slice(0, 3)) { const q = Engine.make(state, id, 2); carnetAdd(id, 2, q.code); } save(); homeTab = "carnet"; screenHome(); if (!app.querySelector(".carnet-card")) throw new Error("page À polir sans ses pépites"); startCarnet(); if (!session || !session.carnet) throw new Error("séance À polir non lancée"); },
     Réglages: () => { screenSettings(); },

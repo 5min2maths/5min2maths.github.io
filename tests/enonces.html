@@ -138,7 +138,7 @@ Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><p
     L11.forEach((id) => Object.assign(state.notions[id], { status: "encours", seen: 0, lessonSeen: false, m: 0.3 }));
     session = { fmt: "mixte", plan: L11.map((id) => id + "|1|app"), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), pinged: true }; session.lessonAt = lessonAtStart(session.plan);
     nextQuestion(); const tot = [];
-    for (let k = 0; k < 10; k++) { const t = eb(), m = /(\d+) sur (\d+)/.exec(t); if (m) tot.push(+m[2]); if (document.getElementById("go") && /cours/i.test(t)) { document.getElementById("go").click(); continue; } if (!document.getElementById("idk")) break; skipQ(); }
+    for (let k = 0; k < 10; k++) { const t = eb(), m = /(\d+) sur (\d+)/.exec(t); if (m) tot.push(+m[2]); if (document.getElementById("go") && /cours|Leçon|Nouvelle notion/i.test(t)) /* 15.12 : « Leçon » en tête de séance */ { document.getElementById("go").click(); continue; } if (!document.getElementById("idk")) break; skipQ(); }
     ok(tot.length >= 3 && tot.every((x) => x === tot[0]), "séance : total « n sur N » stable (" + tot.join(",") + ")");
     /* 5. Mon évaluation : révision ciblée de 4 questions, sans problème, sans leçon */
     fresh({ system: "CH", grade: 11, track: "college", minutes: 5 });
