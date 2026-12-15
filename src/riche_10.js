@@ -828,6 +828,11 @@
       { ctx: "arrondir-dec", guide: [GS("Troncature " + lab + " (on coupe sans arrondir) ?", r6(Math.floor(x * 10 ** p) / 10 ** p), M(D(r6(Math.floor(x * 10 ** p) / 10 ** p))) + "."), GS("Arrondi " + lab + " ?", v, M(vT) + ".")],
         traps: [TR(r6(Math.floor(x * 10 ** p) / 10 ** p), "Regarde le chiffre suivant : 5 ou plus, on arrondit au-dessus."), TR(r6(Math.ceil(x * 10 ** p) / 10 ** p), "Regarde le chiffre suivant : moins de 5, on garde le chiffre."), TR(r6(Math.round(x * 10 ** (p + 1)) / 10 ** (p + 1)), "Vérifie le rang : " + lab + "."), TR(r6(Math.round(x * 10 ** Math.max(0, p - 1)) / 10 ** Math.max(0, p - 1)), "Vérifie le rang : " + lab + ".")] }); };
 
+  /* 16.12 (/contenu niveau 10e) : decadd N1, automatisme « somme qui tombe juste » (complément à l'unité, de tête). */
+  const sommeRonde = () => { const a = r6(R.int(11, 79) / 10), b = r6(Math.ceil(a) + R.int(0, 3) - a), c = r6(R.int(11, 49) / 10), s = r6(a + b + c);
+    if (Number.isInteger(b) || b < 0.3 || Number.isInteger(c)) return null;
+    return Qv("Calcule de tête : " + M(D(a) + " + " + D(c) + " + " + D(b)) + ".", s, "On regroupe " + M(D(a) + " + " + D(b) + " = " + r6(a + b)) + ", puis on ajoute " + M(D(c)) + " : " + M(D(s)) + ".",
+      { ctx: "somme-ronde", guide: [GS(M(D(a) + " + " + D(b)) + " = ?", r6(a + b), M(r6(a + b)) + "."), GS("Total ?", s, M(D(s)) + ".")], traps: [TR(r6(s - 1), "Les dixièmes réunis font une unité de plus."), TR(r6(s + 0.1), "Aligne les virgules.")] }); };
   // ===================== niveaux =====================
   const C10 = (f) => () => { const q = f(); if (q) q.co = [10]; return q; };
   const L10 = {};
@@ -842,7 +847,7 @@
   add("prio", 1, [old("prio", 1, ["div", "pm"]), old("prio", 1, ["2prod"]), old("prio", 1, ["taxi", "achat", "piscine"]), old("prio", 2, ["paren", "crochet"])]);
   add("prio", 2, [old("prio", 2, ["barre"]), old("prio", 2, ["erreur"]), old("prio", 2, ["rel"]), old("prio", 3, ["carre-pos"]), old("prio", 2, ["crochet"])]);
   add("prio", 3, [old("prio", 3, ["frac", "crochet3"]), old("prio", 3, ["carre", "puiss"]), old("prio", 3, ["quotient-carre", "puiss-dec"]), evalPrio("rel-puiss")]);
-  add("decadd", 1, [old("decadd", 1, ["calcul"]), old("decadd", 1, ["complete"]), old("decadd", 1, ["monnaie"]), old("decadd", 3, ["parenthese"])]);
+  add("decadd", 1, [old("decadd", 1, ["calcul"]), old("decadd", 1, ["complete"]), old("decadd", 1, ["monnaie"]), sommeRonde]); /* 15.12 (/contenu niveau 10e) : parenthese (deux opérations) retirée du N1, gardée aux N2–N3 */
   add("decadd", 2, [old("decadd", 2, ["calcul"]), old("decadd", 2, ["colis", "ruban", "bouteille"]), old("decadd", 2, ["ecart-lancer", "ecart-course", "ecart-saut"]), old("decadd", 3, ["enchainement"]), old("decadd", 3, ["parenthese"])]);
   add("decadd", 3, [old("decadd", 3, ["temperature"]), old("decadd", 3, ["budget"]), old("decadd", 3, ["enchainement"]), old("decadd", 3, ["parenthese"])]);
   add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"]), old("decmul", 2, ["aire"])]);
@@ -853,7 +858,7 @@
   add("decdiv", 3, [old("decdiv", 3, ["calcul"], "dec"), old("decdiv", 3, ["prixkilo"]), old("decdiv", 3, ["inverse"]), old("decdiv", 2, ["complete"])]);
   add("ordgr", 1, [old("ordgr", 1, ["arrondir"]), old("ordgr", 1, ["somme", "difference"]), old("ordgr", 1, ["achats"]), old("ordgr", 2, ["produit"])]);
   add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), old("ordgr", 1, ["achats"]), arrondirDec(false)]);
-  add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]), old("ordgr", 1, ["somme", "difference"]), arrondirDec(true)]);
+  add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]), arrondirDec(true)]); /* 15.12 : somme / difference du N1 retirées du N3 (niveau plat) */
   // ===================== 10–11.12 nuit (/contenu formes) : formes nouvelles des « Je sais… » 10NO1.03–05 =====================
   /* Critère 2 du must (≥ 9 formes par ligne) : autres manières de poser la compétence, niveaux de la grille du 10.12. */
   const more = (id, lv, ...f) => A10a[id][lv].push(...f);
@@ -915,7 +920,7 @@
     rel: [["Additionner et soustraire des relatifs", ["addition", "moins-negatif", "suite"]], ["Multiplier et diviser (règle des signes, plusieurs facteurs)", ["produit", "division", "gauche-droite", "prod-signes", "signe-produit", "regle-signes", "div-manquant", "nb-negatifs"]], ["Puissances de relatifs (−3² ou (−3)²)", ["puiss-sans-par", "puiss-par", "puiss-comp"]], ["Enchaîner les opérations (priorités, crochets, valeur d'une expression)", ["priorite", "crochets", "fraction-rel", "valeur-x", "eval-prio"]], ["Problèmes (températures, altitudes, moyenne)", ["temperature", "plongeur", "denivele", "ecart-temp", "moyenne", "variation", "partage-dette"]]],
     reladd: [["Additionner des relatifs (entiers, décimaux)", ["signes-contraires", "meme-signe", "somme-dec", "droite", "add-signe", "add-manquant", "add-vf", "pyramide"]], ["Soustraire (ajouter l'opposé), écriture simplifiée", ["moins-negatif", "erreur", "simplifiee", "regrouper", "opposes", "moins-positif", "ecriture-qcm", "sub-manquant", "parentheses-moins"]], ["Problèmes (comptes, altitudes, températures)", ["compte", "ascenseur", "ecart-altitude", "ecart-temperature", "temperature", "plongeur", "solde", "depart"]]],
     prio: [["La multiplication et la division avant l'addition", ["div", "pm", "2prod"]], ["Parenthèses, crochets, barre de fraction", ["paren", "crochet", "barre", "crochet3", "frac"]], ["Puissances dans un calcul", ["carre", "puiss", "carre-pos", "quotient-carre", "puiss-dec"]], ["Traduire une situation, trouver l'erreur", ["taxi", "achat", "piscine", "erreur"]], ["Priorités avec des relatifs", ["rel", "rel-puiss"]]],
-    decadd: [["Additionner, soustraire (aligner les virgules)", ["calcul", "complete", "enchainement"]], ["Parenthèses", ["parenthese"]], ["Problèmes (monnaie, écarts, budget)", ["monnaie", "colis", "ruban", "bouteille", "ecart-lancer", "ecart-course", "ecart-saut", "temperature", "budget"]]],
+    decadd: [["Additionner, soustraire (aligner les virgules)", ["calcul", "complete", "enchainement", "somme-ronde"]], ["Parenthèses", ["parenthese"]], ["Problèmes (monnaie, écarts, budget)", ["monnaie", "colis", "ruban", "bouteille", "ecart-lancer", "ecart-course", "ecart-saut", "temperature", "budget"]]],
     decmul: [["Multiplier des décimaux (placer la virgule)", ["calcul", "puissance10", "petit", "erreur"]], ["Aires (rectangle, carré)", ["aire", "tapis", "carre"]], ["Prix (quantité · prix unitaire)", ["achat", "fromage", "tissu", "grammes"]]],
     decdiv: [["Diviser par un entier, par 10, 100, 0,1…", ["calcul-ent", "puissance10", "inverse"]], ["Diviser par un décimal (rendre le diviseur entier)", ["calcul", "calcul-dec", "complete"]], ["Problèmes (partage, contenants, prix au kilo)", ["facture", "dépense", "cadeau", "sachets", "barre", "verres", "prixkilo"]]],
     ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]]] };
@@ -1088,10 +1093,10 @@
       { ctx: "fenetre-perim", guide: [GS("Le bas et les deux côtés (en cm) ?", Lr + 2 * H, M(Lr + " + 2 \\cdot " + H + " = " + (Lr + 2 * H)) + " cm."), GS("Le demi-cercle " + M("\\pi \\cdot d : 2") + " (en cm) ?", arc, M("3 \\cdot " + Lr + " : 2 = " + arc) + " cm."), GS("Périmètre (en cm) ?", v, M(v) + " cm.")],
         traps: [TR(2 * Lr + 2 * H + arc, "Le haut du rectangle n'est pas sur le contour : il est remplacé par le demi-cercle."), TR(Lr + 2 * H + 3 * Lr, "C'est un DEMI-cercle : " + M("\\pi \\cdot d : 2") + ".")] }); };
   const perimQuart = () => { const a = pk([4, 6, 8, 10, 12, 20]), arc = (3 * a) / 2, v = 2 * a + arc;
-    return Qv(PI3 + " La figure montre un carré de " + M(a) + " cm de côté dont on a retiré un quart de disque centré en un sommet (rayon " + M(a) + " cm). Calcule le périmètre de la surface grisée (en cm).", v,
+    return Qv(PI3 + " D'une plaque carrée de " + M(a) + " cm de côté, on découpe un quart de disque centré en un sommet, de rayon " + M(a) + " cm. Calcule le périmètre de la plaque restante (en cm).", v, /* 15.12 (/contenu niveau 10e) : N3 de géométrie sans figure (croquis de l'élève) */
       "Contour : deux côtés du carré (" + M("2 \\cdot " + a + " = " + 2 * a) + " cm) et l'arc de quart de cercle (" + M("2 \\cdot 3 \\cdot " + a + " : 4 = " + D(arc)) + " cm) ; " + M("P = " + 2 * a + " + " + D(arc) + " = " + D(v)) + " cm.",
-      { ctx: "perim-quart", fig: FIG.quarterSquare(a + " cm"), guide: [GS("Côtés du carré sur le contour (en cm) ?", 2 * a, M("2 \\cdot " + a + " = " + 2 * a) + " cm."), GS("Arc de quart de cercle (en cm) ?", arc, M("6 \\cdot " + a + " : 4 = " + D(arc)) + " cm."), GS("Périmètre (en cm) ?", v, M(D(v)) + " cm.")],
-        traps: [TR(4 * a, "Le contour de la surface grisée n'est pas celui du carré : deux côtés sont remplacés par l'arc."), TR(2 * a + 6 * a, "Un QUART de cercle : divise le périmètre par 4."), TR(4 * a + arc, "Seuls deux côtés du carré bordent la surface grisée.")] }); };
+      { ctx: "perim-quart", guide: [GS("Côtés du carré sur le contour (en cm) ?", 2 * a, M("2 \\cdot " + a + " = " + 2 * a) + " cm."), GS("Arc de quart de cercle (en cm) ?", arc, M("6 \\cdot " + a + " : 4 = " + D(arc)) + " cm."), GS("Périmètre (en cm) ?", v, M(D(v)) + " cm.")],
+        traps: [TR(4 * a, "Le contour de la plaque restante n'est pas celui du carré : deux côtés sont remplacés par l'arc."), TR(2 * a + 6 * a, "Un QUART de cercle : divise le périmètre par 4."), TR(4 * a + arc, "Seuls deux côtés du carré bordent la plaque restante.")] }); };
   const carreDemi = () => { const a = pk([2, 4, 6, 8, 10]), r = a / 2, d1 = (3 * r * r) / 2, v = a * a + 4 * d1;
     return Qv(PI3 + " Une rosace est formée d'un carré de " + M(a) + " cm de côté et de quatre demi-disques construits vers l'extérieur sur ses côtés (diamètre = côté du carré). Calcule l'aire de la rosace (en cm²).", v,
       "Carré : " + M(a + "^2 = " + a * a) + " cm² ; un demi-disque de rayon " + M(D(r)) + " cm : " + M("3 \\cdot " + D(r) + "^2 : 2 = " + D(d1)) + " cm² ; " + M("A = " + a * a + " + 4 \\cdot " + D(d1) + " = " + D(v)) + " cm².",
@@ -1119,7 +1124,7 @@
           traps: [TR(((B + b) * h) / 2, "C'est l'aire en cm² : 1 m² = 10'000 cm²."), TR(((Bm + b) * h) / 2, "Mets toutes les longueurs dans la même unité avant de calculer."), TR(2 * A, "Divise par 2 : " + M("\\frac{(B + b) \\cdot h}{2}") + ".")] }); } return null; };
   add("aire3", 1, [B("aire3", 1, /accolé/, "accoles"), B("aire3", 1, /surmonté d'un triangle/, "maison"), B("aire3", 1, /lettre T/, "lettre-t"), B("aire3", 3, /bassin carré/, "pelouse-bassin"), quartPi3, trapFormule]);
   add("aire3", 2, [(() => { const td = B("aire3", 2, /trapèze rectangle/, "trapeze-decoupe"); return () => { R.rand(); R.rand(); return pk([td, trapSituation])(); }; })() /* 10.12 : trapèzes (découpe, prix, unités) dans une seule entrée, pour ne pas diluer les autres formes de 10e (tests/parcours.html niv10) */, B("aire3", 2, /guirlande/, "fanions"), B("aire3", 2, /façade/, "facade"), B("aire3", 3, /cadre/, "cadre"), old("aire3", 2, ["quart-disque"]), old("aire3", 2, ["demi-disque-fenetre"]), fenetrePerim]);
-  add("aire3", 3, [B("aire3", 3, /chemin/, "chemin"), old("aire3", 3, ["stade-perim"]), old("aire3", 3, ["stade-aire"]), perimQuart, carreDemi, quartPi3]);
+  add("aire3", 3, [B("aire3", 3, /chemin/, "chemin"), old("aire3", 3, ["stade-perim"]), old("aire3", 3, ["stade-aire"]), perimQuart, carreDemi]); /* 15.12 : quart-pi3 (forme du N1, avec figure) retiré du N3 */
   T10.aire3 = [["Aire d'un trapèze (formule, situations)", ["trapeze-formule", "trapeze-prix", "trapeze-unites"]], ["Additionner des aires (figures accolées)", ["accoles", "maison", "lettre-t", "fanions", "facade", "trapeze-decoupe"]], ["Soustraire des aires (cadre, chemin, bassin)", ["cadre", "chemin", "pelouse-bassin"]],
     ["Aires avec des parties de disque", ["quart-disque", "demi-disque-fenetre", "stade-aire", "quart-pi3", "carre-demidisques"]], ["Périmètres par décomposition", ["stade-perim", "fenetre-perim", "perim-quart"]]];
   C10L.aire3 = ["Figures accolées, bassin, quart de disque, aire d'un trapèze", "Découper, cadre, fenêtre, quart de disque, trapèze en situation", "Chemin, stade, rosace, contours"];
@@ -1168,7 +1173,7 @@
       { ctx: "decomp-pgdc", guide: [GS("Facteurs communs avec le plus petit exposant : produit ?", g, M(fac(g) + " = " + g) + ".")], traps: [TR(m, "Ça, c'est le PPMC (plus grands exposants)."), TR(Math.min(A, Bn), "Le PGDC divise les deux nombres : prends seulement les facteurs communs.")] }); };
   add("premiers", 1, [B("premiers", 1, /Combien y a-t-il de nombres premiers/, "compte-premiers"), B("premiers", 1, /strictement supérieur/, "premier-sup"), B("premiers", 1, /strictement inférieur/, "premier-inf"), B("premiers", 2, /plus petit facteur premier/, "petit-facteur"), B("premiers", 3, /Quel nombre a pour décomposition/, "recompose"), decompSimp("decomp-simp", false)]);
   add("premiers", 2, [B("premiers", 2, /plus grand facteur premier/, "grand-facteur"), B("premiers", 2, /exposant de/, "exposant"), B("premiers", 2, /plus petit facteur premier/, "petit-facteur"), decompSimp("decomp-simp", false), decompPg(false), B("premiers", 1, /strictement supérieur/, "premier-sup")]);
-  add("premiers", 3, [B("premiers", 3, /premiers différents/, "nb-distincts"), B("premiers", 3, /Combien de facteurs le produit/, "nb-facteurs"), carreDecomp, decompPg(true), decompSimp("decomp-simp", true), B("premiers", 1, /strictement inférieur/, "premier-inf")]);
+  add("premiers", 3, [B("premiers", 3, /premiers différents/, "nb-distincts"), B("premiers", 3, /Combien de facteurs le produit/, "nb-facteurs"), carreDecomp, decompPg(true), decompSimp("decomp-simp", true)]); /* 15.12 : premier-inf (forme du N1) retirée du N3 */
   T10.premiers = [["Reconnaître les nombres premiers", ["compte-premiers", "premier-sup", "premier-inf"]], ["Décomposer en produit de facteurs premiers", ["petit-facteur", "grand-facteur", "exposant", "nb-distincts", "recompose", "nb-facteurs"]],
     ["Utiliser la décomposition (simplifier, PGDC, PPMC, carré parfait)", ["decomp-simp", "decomp-pgdc", "decomp-ppmc", "carre-decomp"]]];
   C10L.premiers = ["Nombres premiers, décomposer, simplifier", "Facteurs, exposants, PGDC par décomposition", "Carré parfait, PPMC, fractions plus grandes"];
@@ -1194,9 +1199,9 @@
       "Négatifs d'abord (le plus grand en valeur absolue est le plus petit), puis positifs : " + M(L.map((x) => x[1]).join(" < ")) + ". En " + k + "e position : " + M(ans[1]) + ".",
       { ctx: "ranger-mixte", guide: [GS("Le plus petit nombre de la liste ?", L[0][0], M(L[0][1]) + "."), GS("Le nombre en " + k + "e position ?", ans[0], M(ans[1]) + ".")],
         traps: [TR(L[L.length - k][0], "Ordre CROISSANT : du plus petit au plus grand ; chez les négatifs, " + M("-\\frac{3}{4} < -\\frac{1}{2}") + "."), TR(-ans[0], "Attention au signe.")] }); };
-  add("fracrep", 1, [B("fracrep", 2, /plus proche de 1/, "proche-un"), B("fracrep", 2, /de ces deux fractions/, "compare"), old("fracrep", 2, ["neg-compare"]), B("fracrep", 3, /comprise entre deux entiers/, "encadrer"), old("fracrep", 2, ["neg-ranger"])]);
+  add("fracrep", 1, [B("fracrep", 2, /plus proche de 1/, "proche-un"), B("fracrep", 2, /de ces deux fractions/, "compare"), /* 15.12 : neg-compare au N2 seulement (même forme aux trois niveaux) */ B("fracrep", 3, /comprise entre deux entiers/, "encadrer"), old("fracrep", 2, ["neg-ranger"])]);
   add("fracrep", 2, [old("fracrep", 2, ["neg-compare"]), old("fracrep", 2, ["neg-ranger"]), rangerMixte, old("fracrep", 3, ["neg-encadrer"]), B("fracrep", 3, /Combien de nombres entiers/, "compter")]);
-  add("fracrep", 3, [rangerMixte, old("fracrep", 3, ["neg-compter"]), old("fracrep", 3, ["neg-encadrer"]), B("fracrep", 3, /Combien de nombres entiers/, "compter"), old("fracrep", 2, ["neg-compare"])]);
+  add("fracrep", 3, [rangerMixte, old("fracrep", 3, ["neg-compter"]), old("fracrep", 3, ["neg-encadrer"]), B("fracrep", 3, /Combien de nombres entiers/, "compter")]);
   T10.fracrep = [["Comparer deux fractions", ["proche-un", "compare", "neg-compare"]], ["Ranger fractions et décimaux (positifs et négatifs)", ["neg-ranger", "ranger-mixte"]], ["Encadrer entre deux entiers, compter les entiers", ["encadrer", "compter", "neg-encadrer", "neg-compter"]]];
   C10L.fracrep = ["Comparer, encadrer, ranger", "Négatifs, fractions et décimaux mêlés", "Ranger, compter les entiers"];
   // ---- fracsimp (10NO2.04) ----
@@ -1209,13 +1214,13 @@
       { ctx: "egales", traps: [TR(it.length, "Simplifie chaque fraction : certaines ne sont pas égales."), TR(n - 1, "Vérifie chaque fraction en la simplifiant.")] }); };
   add("fracsimp", 1, [B("fracsimp", 1, /amplifié/, "amplif"), B("fracsimp", 1, /Complète/, "complete"), B("fracsimp", 2, /Par quel nombre faut-il simplifier/, "simp-par"), egales]);
   add("fracsimp", 2, [B("fracsimp", 1, /Complète/, "complete"), B("fracsimp", 2, /Rends la fraction/, "irr-den"), B("fracsimp", 2, /Par quel nombre faut-il simplifier/, "simp-par"), egales, B("fracsimp", 3, /^Écris .*fraction irréductible/, "dec-frac")]);
-  add("fracsimp", 3, [B("fracsimp", 3, /Rends la fraction/, "irr-grand"), decompSimp("decomp", true), B("fracsimp", 3, /^Écris .*fraction irréductible/, "dec-frac"), egales, B("fracsimp", 1, /Complète/, "complete")]);
+  add("fracsimp", 3, [B("fracsimp", 3, /Rends la fraction/, "irr-grand"), decompSimp("decomp", true), B("fracsimp", 3, /^Écris .*fraction irréductible/, "dec-frac"), egales]); /* 15.12 : complete (forme du N1) retirée du N3 */
   T10.fracsimp = [["Amplifier, compléter une égalité", ["amplif", "complete"]], ["Simplifier, rendre irréductible (aussi par décomposition)", ["simp-par", "irr-den", "irr-grand", "decomp"]], ["Reconnaître des fractions égales, décimal → fraction", ["egales", "dec-frac"]]];
   C10L.fracsimp = ["Amplifier, simplifier, fractions égales", "Irréductible, décimal → fraction", "Grandes fractions, décomposition"];
   // ---- fracconv (10NO2.05, périodiques 10NO2.10) ----
   add("fracconv", 1, [old("fracconv", 1, ["f2d", "d2f"]), old("fracconv", 1, ["p2d"]), old("fracconv", 1, ["test", "sport", "billes"]), old("fracconv", 2, ["compare"])]);
   add("fracconv", 2, [old("fracconv", 2, ["p2f", "f2p"]), old("fracconv", 2, ["per1"]), old("fracconv", 2, ["compare"]), old("fracconv", 1, ["d2f"])]);
-  add("fracconv", 3, [old("fracconv", 3, ["soldes", "pdefrac"]), old("fracconv", 3, ["per2", "permixte"]), old("fracconv", 2, ["compare"]), old("fracconv", 2, ["f2p"])]);
+  add("fracconv", 3, [old("fracconv", 3, ["soldes", "pdefrac"]), old("fracconv", 3, ["per2", "permixte"]), old("fracconv", 2, ["f2p"])]); /* 15.12 : compare (forme du N1) retirée du N3 */
   T10.fracconv = [["Fraction ↔ nombre décimal", ["f2d", "d2f"]], ["Pourcentages (↔ fraction, décimal ; proportion en %)", ["p2d", "p2f", "f2p", "test", "sport", "billes", "pdefrac", "soldes"]], ["Comparer des écritures différentes", ["compare"]], ["Nombre périodique → fraction", ["per1", "per2", "permixte"]]];
   C10L.fracconv = ["Fraction, décimal, pourcentage, comparer", "Fraction ↔ %, périodique simple", "Périodiques, % de fraction, soldes"];
   // ---- fracper (10NO2.10) ----
@@ -1227,7 +1232,7 @@
       { ctx: "per-mixte2", guide: [GS(M("1000x - 10x") + " = ?", N, M("990x = " + N) + "."), GS(M("x") + " (fraction irréductible) ?", v, M(F(N, 990)) + ".")], traps: [TR((a * 100 + bc) / 999, "Le " + a + " ne se répète pas : multiplie par 1000 et par 10, puis soustrais."), TR((a * 100 + bc) / 990, "Soustrais la partie qui ne se répète pas : " + M((a * 100 + bc) + " - " + a) + ".")] }); };
   add("fracper", 1, [B("fracper", 1, /répète le groupe/, "rang-groupe"), B("fracper", 1, /Dans l'écriture décimale de .*chiffre après/, "rang-frac"), B("fracper", 1, /quel chiffre se répète/, "chiffre-rep"), B("fracper", 2, /Combien de chiffres contient la période/, "periode-long"), B("fracper", 3, /^(?!.*seul le).*sous forme de fraction/, "per-entier")]);
   add("fracper", 2, [B("fracper", 2, /Combien de chiffres contient la période/, "periode-long"), B("fracper", 2, /\+/, "somme-neuviemes"), B("fracper", 2, /groupe de deux chiffres/, "groupe-deux"), B("fracper", 1, /Dans l'écriture décimale de .*chiffre après/, "rang-frac"), perDeux(false)]);
-  add("fracper", 3, [B("fracper", 3, /seul le/, "per-mixte"), perDeux(false), perDeux(true), B("fracper", 2, /groupe de deux chiffres/, "groupe-deux"), B("fracper", 1, /Dans l'écriture décimale de .*chiffre après/, "rang-frac")]);
+  add("fracper", 3, [B("fracper", 3, /seul le/, "per-mixte"), perDeux(false), perDeux(true), B("fracper", 2, /groupe de deux chiffres/, "groupe-deux")]); /* 15.12 : rang-frac (forme du N1) retirée du N3 */
   T10.fracper = [["Lire une écriture périodique (chiffre de rang n)", ["rang-groupe", "rang-frac", "chiffre-rep"]], ["Période de l'écriture décimale d'une fraction", ["periode-long", "somme-neuviemes", "groupe-deux"]], ["Nombre périodique → fraction", ["per-entier", "per-mixte", "per-deux", "per-mixte2"]]];
   C10L.fracper = ["Période, chiffre de rang n, 1,222… → fraction", "Longueur de la période, 0,(ab) → fraction", "Périodiques mixtes → fraction"];
   // ---- fractout : problèmes de fractions (10NO2.12) ----
@@ -2241,7 +2246,7 @@
   const solVF = () => { const [t, v, e] = pk(SVF); return QC("Vrai ou faux : « " + t + " »", v ? [["Vrai", ""], ["Faux", e]] : [["Faux", ""], ["Vrai", e]], (v ? "Vrai. " : "Faux. ") + e, "solide-vf"); };
   const pyrBase = () => { const n = pk([3, 4, 5, 6, 8]), nom = { 3: "triangulaire", 4: "carrée", 5: "pentagonale", 6: "hexagonale", 8: "octogonale" }[n], w = pk(["arêtes", "sommets"]), v = w === "arêtes" ? 2 * n : n + 1;
     return V("pyr-base", "Une pyramide a une base " + nom + ". Combien a-t-elle " + (w === "arêtes" ? "d'arêtes" : "de sommets") + " ?", v, w === "arêtes" ? M(n) + " arêtes sur la base et " + M(n) + " arêtes qui montent au sommet : " + M(2 * n) + "." : M(n) + " sommets sur la base et le sommet principal : " + M(n + 1) + ".", [GS("Combien de côtés a la base ?", n, M(n) + "."), GS(w + " ?", v, M(v) + ".")], [TR(w === "arêtes" ? n : n, "Compte aussi " + (w === "arêtes" ? "les arêtes latérales." : "le sommet principal.")), TR(w === "arêtes" ? 3 * n : 2 * n, "C'est un prisme qui aurait ce nombre.")]); };
-  more("solides", 1, nomSolide, solVF); more("solides", 2, patronCyl, pyrBase, solVF); more("solides", 3, pyrBase);
+  more("solides", 1, nomSolide, solVF); more("solides", 2, patronCyl, pyrBase, solVF); /* 15.12 (/contenu niveau 10e) : pyr-base (compter les arêtes d'une pyramide à base donnée) retirée du N3 : niveau 1–2 */
   // ---------- volumes de prismes et de cylindres (10GM2.01, 10GM2.04) ----------
   const fVol = () => QC("Comment calcule-t-on le volume d'un prisme droit ?", [["aire de la base · hauteur", ""], ["périmètre de la base · hauteur", "Ça, c'est l'aire latérale."], ["aire de la base · hauteur : 3", "Ça, c'est une pyramide."], ["somme des longueurs des arêtes", "Ça donne une longueur, pas un volume."]], "Volume d'un prisme droit (ou d'un cylindre) : " + M("V = A_{base} \\cdot h") + ".", "formule-vol");
   const baseH = () => { const A = pk([12, 15, 18, 24, 35, 40, 45]), h = R.int(3, 12), v = A * h;
@@ -2538,17 +2543,17 @@
     return QC("Les points " + pts.map(([x, y]) => M("(" + x + "\\,;\\," + D(y) + ")")).join(", ") + " représentent-ils une situation de proportionnalité ?", prop ? [["oui", ""], ["non", "Les quotients y : x sont tous égaux à " + D(k) + "."]] : [["non", ""], ["oui", "Les quotients y : x ne sont pas égaux : " + pts.map(([x, y]) => D(r6(y / x))).join(" ; ") + "."]], "Quotients " + M("y : x") + " : " + pts.map(([x, y]) => M(D(r6(y / x)))).join(" ; ") + (prop ? " : tous égaux, c'est proportionnel." : " : pas tous égaux, ce n'est pas proportionnel (la droite ne passe pas par l'origine)."), "reco-points"); };
   const coefPt = () => { const x = pk([2, 4, 5, 8]), k = pk([1.5, 2.5, 3, 0.5, 1.25]), y = r6(k * x); if (y % 0.5) return null;
     return V("coef-point", "Une droite passe par l'origine et par le point " + M("(" + x + "\\,;\\," + D(y) + ")") + ". Quel est le coefficient de proportionnalité ?", k, M(D(y) + " : " + x + " = " + D(k)) + ".", [GS("Coefficient ?", k, M(D(k)) + ".")], [TR(r6(x / y), "Le quotient est à l'envers : y : x."), TR(y, "C'est l'ordonnée du point.")]); };
-  more("fctlec", 1, recoCrit, coefPt); more("fctlec", 2, recoPts, coefPt); more("fctlec", 3, recoPts);
+  more("fctlec", 1, recoCrit, coefPt); more("fctlec", 2, recoPts, coefPt); /* 15.12 : QCM reco-points retiré du N3 (déjà aux N1–N2) */
   /* fréquences : formes rares au tirage de mesure (30 tirages par niveau) remises une fois de plus, ou à un autre niveau */
   more("rotation", 2, old("rotation", 2, ["eolienne"])); more("litconv", 1, ecrSomme, interpFig, old("litconv", 1, ["interp-struct"])); more("litconv", 2, interpPrix); more("litconv", 3, ecrSomme, courtSig);
   more("eq1", 1, old("eq1", 1, ["negatif"])); more("eq1", 2, qcmSol);
-  more("diagr", 1, horaire, old("diagr", 1, ["v27-moy-vélo", "v27-moy-saut"])); more("diagr", 2, tabDouble, diagSeuil, reglesB, gradu, angFrac); more("diagr", 3, horaire, circTotal, diagVF, barresEff, classes, barresErr, reglesB);
+  more("diagr", 1, horaire, old("diagr", 1, ["v27-moy-vélo", "v27-moy-saut"])); more("diagr", 2, tabDouble, diagSeuil, reglesB, gradu, angFrac); more("diagr", 3, circTotal, barresEff, classes, barresErr); /* 15.12 (/contenu niveau 10e) : horaire (N1) et QCM diag-vf, regles-barres retirés du N3 */
   const interpMots = () => { const a = R.int(2, 5), b = R.int(2, 9), nm = { 2: "le double", 3: "le triple", 4: "le quadruple", 5: "le quintuple" }[a];
     return QC("Quelle phrase décrit " + M(a + "(x + " + b + ")") + " ?", [[nm + " de la somme de " + M("x") + " et de " + M(b), ""], ["la somme " + nm.replace("le ", "du ") + " de " + M("x") + " et de " + M(b), "Ce serait " + M(a + "x + " + b) + " : ici, la parenthèse est calculée d'abord."], [nm + " de " + M("x") + ", augmenté de " + M(a * b), "C'est égal (" + M(a + "x + " + a * b) + "), mais la phrase ne décrit pas l'écriture donnée."], ["la somme de " + M("x") + " et de " + M(a * b), "Le facteur " + a + " porte sur toute la parenthèse."]], M(a + "(x + " + b + ")") + " : on calcule d'abord la somme " + M("x + " + b) + ", puis on la multiplie par " + a + ".", "interp-mots"); };
   const contreQcm = () => { const k = pk([2, 3]), [e1, e2, ok, bad] = k === 2 ? ["2x", "x^2", 3, [0, 2]] : ["3x", "x^2", 2, [0, 3]];
     return QC("Pour quelle valeur de " + M("x") + " les expressions " + M(e1) + " et " + M(e2) + " prennent-elles des valeurs différentes ?", [[M("x = " + ok), ""]].concat(bad.map((b) => [M("x = " + b), "Pour x = " + b + " : " + k * b + " et " + b * b + ", égales."])), "Pour " + M("x = " + ok) + " : " + M(k + " \\cdot " + ok + " = " + k * ok) + " et " + M(ok + "^2 = " + ok * ok) + " : différentes, ce qui prouve que les expressions ne sont pas équivalentes.", "contre-ex-qcm"); };
   more("litconv", 1, interpMots, intrus); more("litconv", 2, interpMots, contreQcm); more("litconv", 3, eqVF, contreQcm);
-  more("diagr", 1, B("diagr", 1, /Calcule la moyenne/, "moyenne")); more("diagr", 3, degParEl, angFrac, sommeAng, semiCirc);
+  more("diagr", 1, B("diagr", 1, /Calcule la moyenne/, "moyenne")); more("diagr", 3, degParEl, semiCirc); /* 15.12 : angle-fraction (N1) et QCM somme-angles retirés du N3 */
   more("disque", 2, fPerim); more("disque", 3, tours); more("vol", 2, baseH); more("vol", 3, prismeH); more("airelat", 2, latCube); more("airelat", 3, latH); more("fracadd", 2, fracH);
   const piste = () => { const r = pk([30, 35, 36, 40]), L = pk([80, 85, 100]), demi = 3 * r, v = 2 * L + 2 * demi;
     return V("arc-piste", PI3 + " Une piste d'athlétisme est formée de deux lignes droites de " + M(L) + " m et de deux virages en demi-cercle de " + M(r) + " m de rayon. Quelle est la longueur d'un tour (en m) ?", v, "Un virage : " + M("\\frac{2 \\cdot 3 \\cdot " + r + "}{2} = " + demi) + " m ; tour : " + M("2 \\cdot " + L + " + 2 \\cdot " + demi + " = " + v) + " m.", [GS("Longueur d'un virage ?", demi, M(demi) + " m."), GS("Tour complet ?", v, M(v) + " m.")], [TR(2 * L + 2 * 6 * r, "Un virage n'est qu'un DEMI-cercle."), TR(2 * L + demi, "Il y a deux virages.")]); };
@@ -3148,3 +3153,286 @@ indicesForme("tabval", {
   "prolonger": "Lis deux points de la droite pour trouver la pente et l'ordonnée à l'origine ; écris f(x), puis calcule.",
   "trouver-a": "Remplace x et f(x) par les coordonnées du point : il reste une équation en a.",
 }, { seul: 10 });
+/* 15.12 (/contenu niveau 10e) : 20 notions de 10e qui donnaient le même indice à toutes leurs formes → un indice par forme
+   (premier pas de CETTE question, sans nombre ni lettre absents de l'énoncé, jamais la réponse). Paquet 10s : 10e seule. */
+(function () {
+  const H = (L, h) => Object.fromEntries(L.split(" ").map((c) => [c, h])), I = (id, ...m) => indicesForme(id, Object.assign({}, ...m), { seul: 10 });
+  const RECT = "Calcule l'aire de chaque rectangle, puis additionne.", DISQ = "Aire du secteur = (angle ÷ 360°) × aire du disque.";
+  I("agrand", H("facteur-rect facteur", "Divise une longueur de l'image par la longueur de départ qui lui correspond."),
+    H("photo reduit segment", "Trouve le rapport avec la paire connue (image ÷ départ), puis applique-le à l'autre longueur."), {
+    "facteur-frac": "Réduction : écris image ÷ départ sous forme de fraction, puis simplifie.",
+    angle: "Un agrandissement change les longueurs, pas les angles.",
+    photocopieuse: "Calcule nouveau côté ÷ ancien côté, puis écris ce rapport en pour cent.",
+    "perim-moitie": "Divise chaque dimension par deux, puis calcule le périmètre.",
+    perimetre: "Le périmètre est multiplié par le même nombre que chaque longueur.",
+    triangle: "Le plus long côté de l'image vient du plus long côté de départ.",
+    retour: "Quelle part du côté reste-t-il après la réduction ? Pour revenir, divise par cette part.",
+    frac: "Multiplier par une fraction : divise par le dénominateur, puis multiplie par le numérateur." });
+  I("aire3", H("accoles lettre-t", RECT), H("maison facade", "Aire du rectangle, plus aire du triangle (base × hauteur ÷ 2)."),
+    H("quart-pi3 quart-disque", "Aire du carré, moins l'aire du quart de disque (aire du disque ÷ 4)."),
+    H("trapeze-formule trapeze-prix", "Aire du trapèze = (somme des bases) × hauteur ÷ 2."),
+    H("stade-perim", "Les deux demi-cercles forment un cercle entier ; ajoute les lignes droites."),
+    H("stade-aire", "Les deux demi-disques forment un disque entier ; ajoute le rectangle."), {
+    "pelouse-bassin": "Aire du grand rectangle, moins l'aire du bassin.",
+    "demi-disque-fenetre": "Rectangle plus demi-disque ; le rayon est la moitié du diamètre.",
+    "trapeze-decoupe": "Rectangle sur la petite base, plus triangle dont la base est l'écart entre les deux bases.",
+    fanions: "Aire d'un fanion (base × hauteur ÷ 2), puis multiplie par le nombre de fanions.",
+    cadre: "Aire extérieure moins aire intérieure ; dedans, chaque dimension perd deux fois la bordure.",
+    "fenetre-perim": "Le joint suit trois côtés du rectangle et le demi-cercle, pas le côté du haut.",
+    "trapeze-unites": "Mets d'abord les trois longueurs en mètres.",
+    chemin: "Grand rectangle (jardin et chemin des deux côtés), moins le jardin.",
+    "carre-demidisques": "Quatre demi-disques font deux disques entiers ; ajoute le carré.",
+    "perim-quart": "Le contour : les deux côtés restants du carré, plus le quart de cercle." });
+  const LAT = "Déroulée, la surface latérale est un rectangle : périmètre de la base × hauteur.";
+  I("airelat", H("cyl-lat cyl-lat-pi3 etiquette", LAT), H("formule-cyl lat-formule", "Déroule la surface latérale : quel rectangle obtiens-tu ?"),
+    H("peinture murs", "Périmètre de la pièce × hauteur, puis enlève ce qui n'est pas peint."), {
+    "prisme-tri": "Additionne les côtés de la base, puis multiplie par la hauteur.",
+    "pave-tot": "Six faces, identiques deux à deux : calcule trois aires, puis double.",
+    "lat-cube": "Quatre faces carrées identiques.",
+    crayon: "Périmètre de l'hexagone × longueur, dans la même unité.",
+    "cyl-lat-d": "Le rayon est la moitié du diamètre ; puis périmètre × hauteur.",
+    "cyl-tot": "Aire latérale, plus deux disques.",
+    "cyl-tot-d": "Rayon = moitié du diamètre ; aire latérale, plus deux disques.",
+    rouleau: "Un tour peint un rectangle : périmètre × largeur ; multiplie par les tours, puis convertis.",
+    "cyl-lat-h": "Aire latérale = périmètre × hauteur : divise par le périmètre.",
+    "lat-h": "Calcule le périmètre de la base, puis divise l'aire latérale par ce périmètre.",
+    "prisme-tot": "Aire latérale, plus deux triangles ; le triangle rectangle a pour base et hauteur les côtés de l'angle droit.",
+    emballage: "Trois rectangles, plus deux triangles (base × hauteur ÷ 2).",
+    pot: "Sans couvercle : aire latérale, plus un seul disque." });
+  I("decadd", H("colis bouteille ruban", "Ce qui reste = départ − ce qu'on enlève ; aligne les virgules."),
+    H("ecart-lancer ecart-saut ecart-course", "Écart = le plus grand moins le plus petit ; aligne les virgules."), {
+    complete: "Le nombre manquant est une différence : soustrais.", "somme-ronde": "Cherche deux nombres dont les parties décimales font une unité.",
+    parenthese: "Calcule d'abord la parenthèse, puis soustrais.",
+    monnaie: "Rendu = somme donnée − prix ; complète par des zéros.",
+    calcul: "Écris les nombres l'un sous l'autre, virgule sous virgule.",
+    enchainement: "Additionne d'abord ce qu'on enlève, puis soustrais ce total.",
+    temperature: "Une hausse s'ajoute, une baisse se soustrait, dans l'ordre.",
+    budget: "Additionne les prix, puis soustrais ce total de la somme de départ." });
+  I("decdiv", H("dépense cadeau facture", "Divise le total par le nombre de personnes ; continue après la virgule."),
+    H("calcul calcul-dec", "Multiplie les deux nombres par dix, cent… pour rendre le diviseur entier."),
+    H("verres barre sachets", "Combien de fois la petite quantité tient-elle dans la grande ?"), {
+    puissance10: "Diviser par dix, cent, mille : la virgule recule d'autant de rangs que de zéros.",
+    "calcul-ent": "Divise comme avec des entiers ; place la virgule en abaissant les dixièmes.",
+    inverse: "Diviser par ce nombre, c'est multiplier par son inverse : combien de fois tient-il dans 1 ?",
+    complete: "Facteur manquant = produit ÷ facteur connu.",
+    prixkilo: "Prix d'un kilo = prix payé ÷ masse en kg." });
+  I("decmul", H("tissu fromage achat", "Prix total = prix à l'unité × quantité."), H("aire tapis", "Aire = longueur × largeur ; compte les décimales des deux facteurs."), {
+    puissance10: "Fois dix, cent… : la virgule avance ; fois un dixième, un centième… : elle recule.",
+    calcul: "Multiplie sans la virgule, puis remets les décimales du facteur décimal.",
+    erreur: "Compte les décimales des deux facteurs : le produit en a autant.",
+    petit: "Le produit a autant de décimales que les deux facteurs réunis ; ajoute des zéros devant si besoin.",
+    grammes: "Convertis les grammes en kilo (÷ 1000), puis multiplie par le prix au kilo.",
+    carre: "Aire du carré = côté × côté ; compte les décimales." });
+  I("disque", H("pi3-perim c-rayon", "Périmètre = 2 × π × rayon."), H("formule-secteur formule-arc", "Un secteur est une fraction du disque : angle ÷ 360°."),
+    H("arc arc-pi3", "Longueur de l'arc = (angle ÷ 360°) × périmètre du cercle."), H("sect-pi3 arroseur secteur", DISQ),
+    H("rayon-aire rayon", "Remonte la formule : divise par π (et par 2 pour un périmètre)."), H("secteur-angle arc-angle", "Quelle fraction du tour complet représente-t-il ? Multiplie-la par 360°."), {
+    "c-diam": "Périmètre = π × diamètre.",
+    roue: "Un tour = le périmètre de la roue.",
+    "a-rayon": "Aire = π × rayon × rayon.",
+    "formule-perim": "Le tour d'un cercle fait un peu plus de trois diamètres.",
+    "formule-aire": "Une aire est en unités carrées : la formule contient le rayon au carré.",
+    "sect-quart": "Un quart de disque : aire du disque ÷ 4.",
+    "arc-quart": "Un quart de cercle : périmètre ÷ 4.",
+    "a-diam": "Rayon = moitié du diamètre ; puis π × rayon².",
+    erreur: "Dans la formule de l'aire, met-on le diamètre ou le rayon ?",
+    "a-double": "Dans la formule de l'aire, le rayon est au carré.",
+    parts: "Aire de la pizza (rayon = moitié du diamètre), puis partage en parts égales.",
+    "demi-disque": "Rayon = moitié du diamètre ; puis aire du disque ÷ 2.",
+    "arc-rayon": "Retrouve le périmètre du cercle entier, puis divise par 2π.",
+    "c-inverse": "Périmètre = π × diamètre : divise par π.",
+    "sect-part": "Quelle fraction du tour fait l'angle ? Prends la même fraction de l'aire.",
+    "a-perim": "Retrouve d'abord le rayon à partir du périmètre, puis l'aire.",
+    "arc-fraction": "Quelle fraction de 360° fait l'angle ? Prends la même fraction du périmètre.",
+    "arc-horloge": "Quelle fraction du tour fait la pointe ? Le rayon est la longueur de l'aiguille.",
+    "demi-cercle": "Demi-cercle : la moitié de π × diamètre.",
+    coins: "Le disque a pour diamètre le côté du carré : aire du carré moins aire du disque.",
+    "roue-dist": "Un tour = périmètre de la roue ; multiplie par les tours, puis convertis.",
+    "arc-piste": "Les deux virages forment un cercle entier ; ajoute les lignes droites.",
+    "perim-secteur": "Contour = arc + deux rayons.",
+    "demi-disque-perim": "Contour = demi-cercle + diamètre.",
+    "a-prix": "Aire de la nappe (rayon = moitié du diamètre), puis multiplie par le prix au m².",
+    "sect-reste": "Quelle fraction du disque reste-t-il après la découpe ?",
+    couronne: "Aire du grand disque moins aire du petit.",
+    tours: "Un tour = périmètre de la roue ; mets la distance dans la même unité, puis divise.",
+    "sect-rayon": "Le secteur est une fraction du disque : retrouve l'aire du disque entier, puis le rayon." });
+  I("eqverif", H("lequel lequel-rel", "Essaie chaque nombre : lequel rend les deux membres égaux ?"), {
+    "verif-oui-non": "Calcule chaque membre avec ce nombre : les deux résultats sont-ils égaux ?",
+    "membre-gauche": "Remplace x par le nombre dans le membre de gauche seulement.",
+    "verif-combien": "Pour chaque équation, calcule les deux membres avec cette valeur.",
+    "v27-ver-seul": "Pour chaque nombre, calcule les deux membres ; le carré d'abord.",
+    "combien-x2": "Teste chaque nombre dans les deux membres ; une équation avec x² peut avoir deux solutions.",
+    "verif-trouve": "Remplace x par le nombre : il reste une équation simple à résoudre.",
+    "verif-tous": "Développe le membre de gauche, puis compare-le au membre de droite.",
+    "v27-ver-p": "Remplace x par le nombre : il reste une équation en p." });
+  I("fracrep", H("compter neg-compter", "Encadre chaque fraction par deux entiers, puis compte les entiers entre elles."),
+    H("neg-ranger ranger-mixte", "Les négatifs d'abord ; pour comparer, écris tout en décimal ou au même dénominateur."), {
+    encadrer: "Fais la division entière : le quotient est l'entier juste en dessous.",
+    "neg-encadrer": "Encadre la fraction positive, puis change les signes : l'ordre s'inverse.",
+    "proche-un": "Calcule ce qui manque à chaque fraction pour faire 1, puis compare ces écarts.",
+    "neg-compare": "Entre deux négatifs, le plus grand est le plus proche de zéro.",
+    compare: "Mets les deux fractions au même dénominateur." });
+  I("fracsimp", H("simp-par simp-pgdc", "Cherche le plus grand diviseur commun du numérateur et du dénominateur."),
+    H("irr-den irr-grand", "Divise les deux termes par un diviseur commun, et recommence tant que c'est possible."), {
+    complete: "Par quel nombre passe-t-on d'un terme connu à l'autre ? Fais pareil pour l'autre terme.",
+    "irr-qcm": "Pour chaque fraction, cherche un diviseur commun aux deux termes.",
+    amplif: "Divise un terme de la nouvelle fraction par le terme correspondant de départ.",
+    egales: "Simplifie chaque fraction, ou compare les produits en croix.",
+    "dec-frac": "Écris le décimal en dixièmes, centièmes ou millièmes, puis simplifie.",
+    decomp: "Décompose les deux nombres, puis barre les facteurs communs." });
+  I("grandmanq", {
+    "rect-larg": "Aire = longueur × largeur : divise l'aire par la longueur.",
+    "losange-diag": "Aire = produit des diagonales ÷ 2 : double l'aire, puis divise.",
+    "carre-cote": "Quel nombre multiplié par lui-même donne l'aire ?",
+    "tri-haut": "Aire = base × hauteur ÷ 2 : double l'aire, puis divise par la base.",
+    "r-perim": "Périmètre = 2 × π × rayon : divise par 2 × π.",
+    "tri-meme-aire": "Calcule l'aire du rectangle : c'est aussi celle du triangle.",
+    "trap-haut": "Double l'aire, puis divise par la somme des bases.",
+    "para-base": "Aire = base × hauteur : divise l'aire par la hauteur.",
+    "rect-double": "Longueur = deux largeurs : l'aire vaut deux fois le carré de la largeur.",
+    "rect-perim": "Le demi-périmètre vaut longueur + largeur.",
+    "cadre-perim": "Trouve la longueur du tableau, puis ajoute le cadre des deux côtés.",
+    "r-aire": "Divise l'aire par π : tu obtiens le carré du rayon.",
+    "trap-base": "Double l'aire et divise par la hauteur : tu obtiens la somme des deux bases.",
+    "dalles-dim": "Aire = nombre de dalles × aire d'une dalle (en m²) ; divise par la longueur.",
+    "mur-hauteur": "Quelle surface a-t-on peinte ? Divise-la par la longueur du mur.",
+    "para-meme-aire": "Le parallélogramme a l'aire du carré : divise-la par la base.",
+    "rect-perim-aire": "Le demi-périmètre donne longueur + largeur : trouve la largeur, puis l'aire." });
+  const ARR = "Regarde le chiffre juste à droite du rang demandé : de cinq à neuf, on arrondit vers le haut.";
+  I("ordgr", H("arrondir arrondir-dec", ARR), {
+    produit: "Arrondis chaque facteur comme demandé, puis multiplie de tête.",
+    somme: "Arrondis chaque terme comme demandé, puis additionne de tête.",
+    difference: "Arrondis chaque terme comme demandé, puis soustrais de tête.",
+    quotient: "Arrondis les deux nombres comme demandé, puis divise de tête.",
+    achats: "Arrondis chaque prix comme demandé, puis additionne.",
+    verifier: "Calcule l'ordre de grandeur de tête, puis compare-le au résultat trouvé.",
+    essence: "Arrondis le prix et le volume comme demandé, puis multiplie.",
+    "fois-decimal": "Multiplier par un quart, c'est diviser par 4.",
+    partage: "Arrondis la somme, puis divise par le nombre de projets." });
+  I("pct", H("college calc lait", "Calcule 1 % de la quantité, puis multiplie par le pourcentage."),
+    H("baisse reduction pct-reste", "Calcule la baisse, puis soustrais-la du prix de départ."),
+    H("hausse-depart club-depart", "Le départ vaut cent pour cent ; après la hausse, combien ? Divise par ce coefficient."), {
+    "part-pct": "Écris la part en fraction, puis trouve la fraction égale sur cent.",
+    "pct-fraction": "Pour cent veut dire « sur 100 » : écris la fraction sur 100, puis simplifie.",
+    "complement-pct": "Le tout fait 100 % : soustrais.",
+    "pct-comparer": "Écris chaque part sur cent, puis compare.",
+    erreur: "De quoi le pourcentage est-il pris : de la petite somme ou du prix total ?",
+    "pct-de-pct": "Écris la fraction en pour cent, puis prends le pourcentage de cette part.",
+    "baisse-depart": "Le départ vaut cent pour cent ; après la baisse, combien en reste-t-il ? Divise par ce coefficient." });
+  const PH = "Distance horizontale = dénivelé ÷ pente (en centièmes).";
+  I("pente", H("toboggan pente-route droite", "Pente = montée ÷ distance horizontale, écrite en pour cent."),
+    H("denivele chemin", "Dénivelé = distance horizontale × pente (en centièmes)."), H("rampe horiz-simple gravir", PH), {
+    descente: "Convertis la distance en mètres, puis prends le pourcentage.",
+    comparer: "Calcule la pente de chaque chemin, puis garde la plus grande.",
+    "erreur-km": "Un kilomètre fait 1000 m : prends le pourcentage de 1000 m.",
+    altitude: "Calcule la montée avec la pente, puis ajoute l'altitude de départ.",
+    "route-km": PH.slice(0, -1) + " ; convertis à la fin.",
+    "carte-echelle": "Dénivelé ÷ pente donne la distance réelle ; compare-la à la longueur sur la carte.",
+    "pente-carte": "Trouve la distance réelle avec l'échelle, puis pente = dénivelé ÷ distance." });
+  I("premiers", H("premier-sup premier-inf", "Teste les nombres un à un : ont-ils un diviseur autre que 1 et eux-mêmes ?"),
+    H("decomp-simp", "Décompose les deux nombres, puis barre les facteurs communs."), {
+    "compte-premiers": "Écris les nombres de l'intervalle, barre les pairs et les multiples de 3, puis teste le reste.",
+    "petit-facteur": "Essaie de diviser par les nombres premiers dans l'ordre : 2, 3, puis les suivants.",
+    recompose: "Calcule chaque puissance, puis multiplie.",
+    "decomp-pgdc": "Garde les facteurs communs, chacun avec son plus petit exposant.",
+    "decomp-ppmc": "Prends tous les facteurs, chacun avec son plus grand exposant.",
+    "grand-facteur": "Divise par les nombres premiers dans l'ordre ; le dernier facteur obtenu est le plus grand.",
+    exposant: "Divise par 2 autant de fois que possible : compte les divisions.",
+    "nb-distincts": "Décompose, puis compte les facteurs premiers différents.",
+    "nb-facteurs": "Décompose, puis compte tous les facteurs, répétitions comprises.",
+    "carre-decomp": "Dans un carré parfait, chaque exposant est pair : quels facteurs manquent ?" });
+  const ENC = "Encadre le nombre sous la racine par deux carrés parfaits consécutifs.", CAR = "Compare les carrés : élève chaque nombre au carré.";
+  I("racenc", H("encadre-haut encadre-bas cote-carre", ENC), H("rac-vs-entier comparer ranger ranger-mixte ranger-eval", CAR),
+    H("n-max-ent plus-grand-n compte-n", "Élève au carré : la racine est plus petite exactement quand le nombre est plus petit que ce carré."), {
+    "rac-entier": "Lequel a sous la racine un carré parfait ?",
+    proche: ENC.slice(0, -1) + ", puis regarde duquel il est le plus près.",
+    "rac-estimer": ENC.slice(0, -1) + ", puis regarde duquel il est le plus près.",
+    "entre-racines": "Encadre chaque racine par deux entiers, puis compte.",
+    "rac-somme": "Calcule chaque racine séparément, puis la racine de la somme.",
+    dixieme: "Essaie des nombres à un chiffre après la virgule : leurs carrés encadrent-ils le nombre ?",
+    "rac-decimal": "Quel nombre multiplié par lui-même donne ce décimal ? Est-il plus grand ou plus petit ?" });
+  const ECR = "Moins un négatif devient plus ; plus un négatif devient moins.", ECA = "Écart = le plus grand moins le plus petit.";
+  I("reladd", H("ecriture-qcm simplifiee", ECR), H("ecart-altitude ecart-temperature", ECA), H("opposes regrouper", "Regroupe les nombres opposés : leur somme est nulle."), {
+    droite: "Vers la gauche, on soustrait.",
+    "somme-dec": "Additionne les positifs, puis les négatifs, puis fais la différence.",
+    "signes-contraires": "Signes contraires : différence des distances à zéro, signe du plus éloigné.",
+    "meme-signe": "Même signe : additionne les distances à zéro et garde le signe.",
+    "add-signe": "Lequel des deux est le plus loin de zéro ? Il donne le signe.",
+    compte: "Déposer, c'est ajouter au solde.",
+    ascenseur: "Monter, c'est ajouter au niveau de départ.",
+    "moins-negatif": "Soustraire un négatif, c'est ajouter son opposé.",
+    "moins-positif": "Le résultat est-il positif ou négatif ? Compare les deux nombres.",
+    "add-manquant": "Nombre manquant = résultat − nombre connu.",
+    "sub-manquant": "Combien faut-il enlever au premier nombre pour arriver au résultat ?",
+    erreur: "Vérifie le signe de chaque parenthèse quand on l'enlève.",
+    temperature: "Baisser, c'est soustraire.",
+    pyramide: "Calcule la rangée du milieu, case par case, avant le sommet.",
+    plongeur: "Descendre, c'est ajouter un nombre négatif.",
+    "add-vf": "Essaie avec un exemple.",
+    depart: "Fais le chemin à l'envers : les gains deviennent des pertes.",
+    solde: "Additionne tous les dépôts, puis tous les retraits.",
+    "parentheses-moins": "Calcule chaque parenthèse, puis tiens compte du signe devant." });
+  const SOM = "Les sommets partagent le tour complet (360°) en parts égales.", DEMI = "Le centre est le milieu du segment qui joint le point à son image.";
+  I("rotation", H("polygone etoile", SOM), H("aiguille minutes", "En 60 minutes, la grande aiguille fait 360° : combien par minute ?"),
+    H("demi-tour-centre v27-rot-demi centre-demi-tour", DEMI), H("rot90 v27-rot-horaire", "Fais un croquis : un quart de tour échange les coordonnées et change un signe."),
+    H("identifier erreur-sens", "Place le point et son image sur un croquis, puis compare les coordonnées."),
+    H("eolienne polygone-sommets grande-roue", "Angle entre deux voisins = 360° ÷ leur nombre ; puis compte les pas."), {
+    "rot-proprietes": "Une rotation déplace la figure sans la déformer.",
+    "rot-180-sym": "Un demi-tour autour d'un point : quelle symétrie est-ce ?",
+    "rot-mesures": "Une rotation garde les longueurs ; l'angle point, centre, image est l'angle de la rotation.",
+    petite: "En douze heures, la petite aiguille fait un tour : combien par heure ?",
+    rot180: "Demi-tour autour de l'origine : chaque coordonnée change de signe.",
+    "rot-tours": "Additionne les angles ; au-delà de 360°, enlève un tour.",
+    "aiguille-inverse": "La grande aiguille tourne de six degrés par minute.",
+    "rot-sens": "Un tour complet fait 360° : que reste-t-il ?",
+    "carre-sommets": "Combien de quarts de tour pour passer du sommet connu au sommet cherché ?",
+    "rot90-centre": "Fais tourner le déplacement du centre vers le point, puis ajoute-le au centre." });
+  I("solides", {
+    "solide-vf": "Fais un croquis, puis compte la base, les faces latérales et les sommets.",
+    "prisme-aretes": "Prisme : deux bases, plus une face latérale par côté de la base.",
+    "prisme-aretes2": "Prisme : les arêtes des deux bases, plus une arête latérale par sommet de base.",
+    "cube-fil": "Un cube a douze arêtes de même longueur.",
+    "pyr-faces": "Pyramide : une base, plus une face latérale par côté de la base.",
+    "pyr-aretes": "Pyramide : les côtés de la base, plus une arête vers la pointe par sommet de base.",
+    "pyr-sommets": "Pyramide : les sommets de la base, plus la pointe.",
+    "nom-solide": "Bases planes ou pointe ? Faces plates ou surface courbe ?",
+    "prisme-pyr": "Le prisme a deux bases ; la pyramide a une base et une pointe.",
+    "fil-pave": "Un pavé a quatre arêtes de chaque dimension.",
+    "patron-cylindre": "Imagine la boîte ouverte : le dessus, le dessous et le tour déroulé.",
+    "pyr-base": "Dessine la pyramide : base triangulaire, puis ce qui va vers la pointe.",
+    "pyr-inverse-faces": "Une pyramide a deux fois plus d'arêtes que la base n'a de côtés.",
+    "pyr-inverse-aretes": "Retire la pointe : les autres sommets sont ceux de la base.",
+    "prisme-sommets": "Retire les deux bases : il reste une face latérale par côté de la base." });
+  const L1 = "Calcule le volume en dm³ ou en m³, puis convertis : 1 dm³ = 1 L.";
+  I("voldecomp", H("bassin citerne", L1), H("accoles piscine-l", "Volume de chaque pavé, puis additionne."), {
+    coin: "Volume du pavé, moins le volume du cube enlevé.",
+    "cuve-frac": "Prends la fraction de la capacité : ÷ dénominateur, × numérateur.",
+    "aquarium-frac": "Volume en cm³, puis la fraction, puis convertis en litres.",
+    rangement: "Combien de cubes tiennent dans chaque dimension ? Multiplie les trois nombres.",
+    cubes: "Volume d'un cube, puis multiplie par le nombre de cubes.",
+    robinet: "Volume du bac en litres, puis divise par le débit.",
+    trou: "Volume du bloc moins volume du trou ; travaille en dm.",
+    pluie: "Utilise la règle entre parenthèses : hauteur de pluie × aire du toit.",
+    escalier: "Convertis les hauteurs en dm, puis additionne les volumes des pavés.",
+    maison: "Volume du pavé, plus le toit : aire du triangle × longueur.",
+    "boite-aux-lettres": "Volume du pavé, plus la moitié d'un cylindre couché.",
+    "cyl-creux": "Volume du grand cylindre, moins celui du trou.",
+    "hauteur-eau": "Convertis le volume en cm³, puis divise par l'aire du fond.",
+    perce: "Volume du cube, moins le cylindre percé (longueur = arête).",
+    "verres-cyl": "Volume de la carafe en cL, puis combien de verres complets ?",
+    vidange: "Volume en litres (1 m³ = 1000 L), puis divise par le débit." });
+})();
+
+/* 16.12 (/contenu figures 10e) : figure pour les formes de N1 les plus tirées qui n'en avaient pas (grille : au N1, tout sur la
+   figure) ; cotes = nombres de l'énoncé, l'inconnue en « ? », jamais la réponse. Profil de 10e seulement, N2 et N3 inchangés. */
+(function () {
+  if (typeof VARX === "undefined" || typeof FIG === "undefined" || typeof GF === "undefined") return;
+  const p10 = () => { const p = (typeof Engine !== "undefined" && Engine.curProf) || (typeof state !== "undefined" && state && state.profile); return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
+  const nb = (q) => (String(q.q).replace(/\{,\}/g, ".").match(/\d+(?:\.\d+)?/g) || []).map(Number), L = (v, q) => String(v).replace(".", ",") + (/cm/.test(q.q) ? " cm" : " m"),
+    box = (q, n) => FIG.box(L(n[1], q), L(n[2], q), L(n[3], q)), cote = () => GF.rect(1, 1, { lw: "c = ?" });
+  const F = { voldecomp: { coin: (q, n) => FIG.solComp("coin", { L: n[0], l: n[1], h: n[2], c: n[3] }), rangement: box },
+    vol: { "cyl-base-h": (q, n) => FIG.cylinder("", L(n[1], q)), "cubes-unite": box },
+    grandmanq: { "r-perim": () => FIG.disk("r = ?"), "carre-cote": cote }, racenc: { "cote-carre": cote },
+    disque: { "c-diam": (q, n) => FIG.disk("d = " + L(n[0], q)) }, airelat: { "lat-cube": (q, n) => FIG.cube(L(n[n.length - 1], q)) },
+    decmul: { aire: (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) }) } };
+  for (const id in F) { const a = VARX[id] && VARX[id][1]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nb(q)); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
+})();

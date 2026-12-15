@@ -215,11 +215,17 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   cochés, suivi.py relancé. À FAIRE /entretien : tests/seance.html#section=remed est ALÉATOIRE (même forme 58 à 72 sur 106, seuil 64) :
   graines fixes ou seuil sur la moyenne de plusieurs tirages.
 
-- **15.12 nuit (/app, commentaires + file du soir, agent/app2 = agent/app3 + 5 commits, non fusionnée)** : Ma progression et « En
+- **15.12 nuit (/app, commentaires + file du soir, agent/app2 = agent/app3 + 5 commits, fusionnée le 16.12)** : Ma progression et « En
   classe » par grands thèmes (titres sans numéro, libellé propre à la classe partout, contrôles themes/libelles) ; « Leçon » en tête de
   séance ; une seule carte « Ma semaine » ; Mixte par défaut (11 % → 52 % sur 4 semaines simulées) ; badges fondus dans les minéraux
   (facettes jamais perdues, géodes par grand thème dans la vitrine). Poids 11e 1'495 Ko (plafond 1'496 : attention en fusionnant avec /contenu).
   **À décider** : 7 points, rapport tools/archive/app_commentaires_15-12.md, captures tests/_shots/app/commentaires_15-12/.
+- **15–16.12 nuit (/contenu niveau 10e puis 9e, agent/contenu, fusionnée le 16.12)** : 10e : ≈ 290 indices de forme pour 20 notions (morceau
+  10s), 11 niveaux plats corrigés, echelle 1 : 100'000 trivial retiré, eqverif 11e N2 1 → 4 et N3 2 → 4 (verif-frac neuve), vol N3
+  aireprisme-inv remise. 9e : indices de forme pour 17 notions sur 39 (morceau 9s), 4 niveaux plats corrigés. Poids 10e 1'336,13 → 1'343,15,
+  11e tous chapitres 1'493,49 → 1'494,19, 9e 1'130,94 → 1'136,49. **À décider** : 22 notions de 9e à l'indice général (poids), QCM au N3
+  (10e : ensco, fctlec, isom ; 9e : prio, prop…). Rapports tools/archive/contenu_niveau10_15-12.md et contenu_niveau9_16-12.md. Figures de N1 : 14 formes en 9e, 10 en 10e
+  (contenu_figures910_16-12.md ; 9e à 1'137,56, 10e à 1'343,78) ; 11e non faite (poids).
 - **15.12 soir (/contenu, lecture 11e ch. 3 suite, agent/contenu, non fusionnée)** : n° 3 (repere3d : milieu d'arête N1, centre de face
   et OF N2, N3 neuf diag-volume), n° 4 (entonnoir au N2, N3 neuf verre-cone), n° 6 (défi court + ligne de Retiens : vol, volcone, airepyr,
   volmanq, repere3d ; Devine de 11e), n° 8 (pas à pas airepyr arete), n° 9 (« Une distance est toujours positive. », expr.js), n° 10 fini.

@@ -749,7 +749,7 @@ try {
   const F = [["eq1", 2, ["moins-paren", "carres-simples"]], ["eq1", 3, ["dec-deuxparen", "carres-deux", "impossible", "indeterminee"]], ["eqverif", 2, ["verif-tous", "verif-trouve", "verif-combien"]], ["probeq", 2, ["ferme", "tirelire", "entrees", "angles", "angles-rect"]], /* 01.12 e (10e ch. 9 « prêt pour le test ») : angles-rect (un angle aigu triple de l'autre) passe au niveau 1, volontairement */ ["probeq", 3, ["ages-capitaine", "billets"]], ["eqfrac", 3, ["troupeau"]], ["probeq", 4, ["coffre"]], ["eqfrac", 4, ["partage"]]];
   for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 240), c11 = cnt(S11, id, d, 60);
     /* 29.11 (Équations 1 de 11e, src/ch1c_eq.js paquet 11) : des formes de 10e sont reprises en 11e (même ctx, q.co = [11]) */
-    const R11 = ["moins-paren", "impossible", "indeterminee", "carres-simples", "decparen", "paren3", "dec-deuxparen", "carres-deux", "ferme", "tirelire", "entrees", "angles", "angles-rect", "ages-capitaine", "billets", "troupeau"];
+    const R11 = ["moins-paren", "impossible", "indeterminee", "carres-simples", "decparen", "paren3", "dec-deuxparen", "carres-deux", "ferme", "tirelire", "entrees", "angles", "angles-rect", "ages-capitaine", "billets", "troupeau", /* 15.12 (/contenu niveau 10e) : eqverif N2 ouvert à la 11e (rappel) */ "verif-tous", "verif-trouve", "verif-combien"];
     ok(cs.every((k) => c[k] >= 2) && cs.every((k) => !c11[k] || R11.includes(k)), id + " " + d + " : formes de 10e tirées en 10e, en 11e seulement celles reprises " + JSON.stringify(c)); }
   const bad = [];
   for (let s = 1; s <= 200; s++) try {
