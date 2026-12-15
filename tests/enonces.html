@@ -499,7 +499,9 @@ document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.l
    n° 1 : indice de cornet-pct qui parlait de la demi-boule quand on demande le cône ; n° 2 : vol N3 = le N2 « aire totale du prisme »
    avec d'autres nombres → retirée du N3 (forme inverse écrite puis retirée pour le poids, voir le rapport) ; n° 5 : patron-hauteur / aire-volume
    d'airepyr sans le triplet 6-4-5 du Retiens ; n° 7 : messages de piège qui donnaient la réponse ou la formule (cercles → ellipses,
-   h = 3V / A, « au carré / au cube », « ici d = … ») ; n° 10 : 27,5 écrit avec un point (airepyr), parenthèse en trop (volcone). */
+   h = 3V / A, « au carré / au cube », « ici d = … ») ; n° 10 : 27,5 écrit avec un point (airepyr), parenthèse en trop (volcone).
+   15.12 (suite) : n° 3 (repere3d : niveaux échangés, N3 diag-volume), n° 4 (volmanq : entonnoir au N2, verre conique au N3), n° 6 (leçons :
+   défi court + ligne de Retiens), n° 8 (airepyr arete : aire latérale et base), n° 9 (« une distance est toujours positive »), n° 10 (échelle, vase). */
 Lot.section("lecture_11_3d", { html: `<pre id="out">en cours</pre>` }, function () {
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
 try {
@@ -519,7 +521,33 @@ try {
   }
   ok(cor >= 1, "cornet-pct jamais tiré (contrôle n° 1 inopérant)");
   info.push("cornet-pct " + cor);
-  state = keep;
+  /* 15.12 (/contenu, suite de la lecture) : n° 3, 4, 8, 9, 10 (formes), puis n° 6 (leçons) */
+  const vus = {}, vu = (k) => (vus[k] = (vus[k] || 0) + 1);
+  for (const [id, d] of [["repere3d", 1], ["repere3d", 2], ["repere3d", 3], ["volmanq", 2], ["volmanq", 3], ["airepyr", 3], ["vol", 3], ["volcomp", 3]]) for (let s = 1; s <= 160; s++) {
+    let q; try { q = Engine.finalize(st, id, Engine.make(state, id, d, s)); } catch (e) { fails.push(id + "-" + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q) continue; const k = id + "-" + d + ":" + q.ctx; vu(k);
+    /* n° 3 : centre d'une face au N2, milieu d'une arête au N1 (milieu entier), OF depuis F au N2 ; au N3 la hauteur se tire du volume */
+    if (id === "repere3d") { ok(!(d === 1 && q.ctx === "centre-face") && !(d === 2 && q.ctx === "milieu-arete") && !(d === 3 && q.ctx === "diagonale"), q.code + " : forme " + q.ctx + " au niveau " + d + " (n° 3)");
+      if (q.ctx === "milieu-arete") ok(q.spec.values.every(Number.isInteger), q.code + " : milieu non entier au N1 " + q.spec.values);
+      /* n° 9 : « −d » sur une distance → « toujours positive », jamais « règles des signes » */
+      if (/^(diagonale|diag-face|diag-volume|dist-centre)$/.test(q.ctx)) ok(diagPlus(q, String(-q.spec.value)) === "Une distance est toujours positive.", q.code + " (" + q.ctx + ") : message pour −" + q.spec.value + " : " + diagPlus(q, String(-q.spec.value)));
+      if (q.ctx === "cote-inverse") ok(!/règles des signes/.test(diagPlus(q, String(-q.spec.value)) || ""), q.code + " : « règles des signes » pour z négatif"); }
+    /* n° 4 : l'entonnoir au N2, le verre conique (cL, diamètre) au N3 */
+    if (id === "volmanq") { ok(!(d === 3 && q.ctx === "entonnoir"), q.code + " : entonnoir au N3 (n° 4)"); if (q.ctx === "verre-cone") ok(q.spec.value >= 5 && q.spec.value <= 15 && !q.fig, q.code + " : verre de " + q.spec.value + " cm ou avec figure"); }
+    /* n° 8 : aire latérale et base dans le pas à pas et le corrigé */
+    if (q.ctx === "arete") { const c2 = q.guide.map((g) => g.spec && g.spec.value); ok(q.guide.length === 5 && c2.includes(q.spec.value - c2[3]) && c2.includes(c2[3]), q.code + " : pas à pas sans aire latérale ni base " + c2);
+      ok(q.guide.every((g) => (q.sol.match(/\d+/g) || []).includes(String(g.spec.value)) || !Number.isInteger(g.spec.value) || g.spec.value === q.guide[0].spec.value), q.code + " : corrigé qui saute un résultat du pas à pas"); }
+    /* n° 10 : échelle dans une formule (pas de retour à la ligne), une seule question pour le vase */
+    if (q.ctx === "persp-aire") ok(q.guide.some((g) => /1 \\,:\\, \d/.test(g.sol)), q.code + " : échelle écrite en texte simple");
+    if (q.ctx === "vase-bille") ok(!/déborde-t-elle/.test(q.q), q.code + " : deux questions pour une réponse");
+  }
+  for (const k of ["repere3d-1:milieu-arete", "repere3d-2:centre-face", "repere3d-2:diagonale", "repere3d-3:diag-volume", "volmanq-2:entonnoir", "volmanq-3:verre-cone", "airepyr-3:arete", "vol-3:persp-aire", "volcomp-3:vase-bille"]) ok(vus[k] > 0, k + " jamais tiré (contrôle inopérant)");
+  info.push(["repere3d-3:diag-volume", "volmanq-3:verre-cone", "airepyr-3:arete"].map((k) => k + " " + vus[k]).join(", "));
+  /* n° 6 : un défi court et une ligne de Retiens par forme non préparée (11e) */
+  const R6 = (id) => { const A = ACTIVE[id], r = typeof A.retiens === "function" ? A.retiens({}) : A.retiens; return { plus: (A.plus || []).map((x) => x.d + " " + x.ans).join(" | "), ret: JSON.stringify(r || {}), pred: A.predict.q }; };
+  for (const [id, plus, ret] of [["vol", /aire totale.* 132 \|.* 100$/, /périmètre de la base × longueur.*ellipse/], ["volcone", /rayon d'un cône par 3.* 9/, /Aires × k²/], ["airepyr", /apothème.* 8$/, /arête² = apothème² \+ demi-côté²/], ["volmanq", /Cône de hauteur 4.* 3/, /V × 3 avant de diviser/], ["repere3d", /face du dessus\. 2 \|.*distance.* 13$/, /écarts en/]]) {
+    const L = R6(id); ok(plus.test(L.plus), id + " : défi court manquant : " + L.plus.slice(-160)); ok(ret.test(L.ret), id + " : ligne de Retiens manquante"); }
+  ok(!/Combien de nombres/.test(R6("repere3d").pred), "repere3d : Devine de 9e (n° 6)");
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });

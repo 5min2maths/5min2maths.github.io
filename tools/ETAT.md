@@ -183,6 +183,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **15.12 soir (/contenu, lecture 11e ch. 3 suite, agent/contenu, non fusionnée)** : n° 3 (repere3d : milieu d'arête N1, centre de face
+  et OF N2, N3 neuf diag-volume), n° 4 (entonnoir au N2, N3 neuf verre-cone), n° 6 (défi court + ligne de Retiens : vol, volcone, airepyr,
+  volmanq, repere3d ; Devine de 11e), n° 8 (pas à pas airepyr arete), n° 9 (« Une distance est toujours positive. », expr.js), n° 10 fini.
+  Poids 11e tous chapitres 1'492,49 → 1'493,49 Ko (+ 1,00, piscine morte retirée). **À décider** : 0,5 Ko pour aireprisme-inv (non remise).
+  Rapport tools/archive/contenu_lecture3d_15-12.md, captures tests/_shots/contenu/lecture3d/.
 - **15.12 (/contenu 11C05 complet, agent/contenu2, fusionné le 15.12)** : lecture du 14.12 traitée (graves 1 et 2, n° 3–10) : « un essai »
   sans contradiction ; faux N3 descendus au N2, 20 vrais N3 neufs (freinage, trapèze, pyramide, allées, boîte, 515² − 485²…) avec
   plan ; pas à pas complétés, pièges qui ne donnent plus la réponse ; leçons : un défi court + une ligne de Retiens par forme non
