@@ -28,12 +28,14 @@
          déclare sans valeur de preuve, et ne préparait ni « compléter 2(…) », ni le carré parfait : les deux questions
          de la leçon (format court) reprennent ces gestes (Retiens limité à ce que présentent les questions). */
       retiens: { regle: "Pour démontrer « pour tout entier » : écrire les nombres avec une lettre, développer et réduire, puis reconnaître la forme voulue (\\(2 \\cdot\\) un entier, \\(3 \\cdot\\) un entier, un carré…).",
-        exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\(2n + (2n + 2) = 4n + 2 = 2(2n + 1)\\) : la somme de deux pairs consécutifs est le double d'un entier.", "\\(n(n + 10) + 25 = n^2 + 10n + 25 = (n + 5)^2\\) : toujours un carré."],
+        exemple: ["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.", "\\(2n + (2n + 2) = 4n + 2 = 2(2n + 1)\\) : la somme de deux pairs consécutifs est le double d'un entier.", "\\(n(n + 10) + 25 = n^2 + 10n + 25 = (n + 5)^2\\) : toujours un carré.", "\\(\\frac{(x + 8)^2 - (x - 8)^2}{x} = \\frac{32x}{x} = 32\\) : le résultat ne dépend pas de \\(x\\)."],
         piege: "Un exemple illustre, il ne démontre pas ; la forme \\(3(n + 1)\\), elle, vaut pour tous les \\(n\\)." },
       predict: { q: "La somme de trois entiers consécutifs est toujours…", choices: ["un multiple de 3", "un nombre pair", "un multiple de 6"], good: 0,
         why: "\\(n + (n + 1) + (n + 2) = 3(n + 1)\\). Elle n'est pas toujours paire : \\(1 + 2 + 3 = 6\\), mais \\(2 + 3 + 4 = 9\\)." },
       defis: ["Deux pairs consécutifs : \\(2n + (2n + 2) = 2(2n + c)\\). Tape \\(c\\).", "\\(n(n + 10) + 25 = (n + c)^2\\) pour tout \\(n\\). Tape \\(c\\)."],
-      play: toi(["Réduis d'abord : 4n + 2. Puis mets 2 en évidence.", "Développe : n² + 10n + 25. Quel carré a pour double produit 10n ?"], [W(1, "4n + 2 = 2(2n + 1) : la parenthèse est un entier, la somme est paire."), W(5, "n² + 10n + 25 = (n + 5)² : le double produit 2 · 5 · n = 10n, le dernier terme 5² = 25.")]) },
+      play: toi(["Réduis d'abord : 4n + 2. Puis mets 2 en évidence.", "Développe : n² + 10n + 25. Quel carré a pour double produit 10n ?"], [W(1, "4n + 2 = 2(2n + 1) : la parenthèse est un entier, la somme est paire."), W(5, "n² + 10n + 25 = (n + 5)² : le double produit 2 · 5 · n = 10n, le dernier terme 5² = 25.")]),
+      /* 15.12 (lecture du 14.12, n° 9 : « le résultat ne dépend pas de x ») */
+      plus: [{ d: "Pour \\(x \\neq 0\\), le résultat de \\(\\frac{(x + 8)^2 - (x - 8)^2}{x}\\) ne dépend pas de \\(x\\). Tape-le.", ans: 32, ok: "(x² + 16x + 64) − (x² − 16x + 64) = 32x, et 32x ÷ x = 32 pour tout x ≠ 0.", no: "Développe les deux carrés et soustrais : les x² et les 64 s'annulent. Puis divise par x." }] },
     implication: {
       retiens: { regle: "« Si P, alors Q ». Réciproque : « si Q, alors P » (elle peut être fausse). Contraposée : « si non Q, alors non P » (elle dit la même chose que l'implication).",
         exemple: ["« Si \\(n\\) est multiple de 4, alors \\(n\\) est pair » : vrai. Réciproque « si \\(n\\) est pair, alors multiple de 4 » : fausse (6).", "Contraposée : « si \\(n\\) est impair, alors \\(n\\) n'est pas multiple de 4 » : vraie."],
