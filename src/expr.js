@@ -703,7 +703,9 @@ function checkAns(spec, input) {
       // Forme exigée par la consigne (audit 13.11) : notation scientifique, racine simplifiée a√b.
       const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
       if (spec.sci) {
-        const m = raw.match(/^(-?\d+(?:\.\d+)?)\*10\^\(?(-?\d+)\)?$/), a = m ? Math.abs(+m[1]) : 0;
+        /* 15.12 (commentaire de l'auteur sur scicalc-1 : « 4.2*10 » refusé, seul 4.2*10^1 accepté) : a · 10 = a · 10¹, accepté */
+        const raw1 = raw.replace(/^(-?\d+(?:\.\d+)?)\*10$/, "$1*10^1");
+        const m = raw1.match(/^(-?\d+(?:\.\d+)?)\*10\^\(?(-?\d+)\)?$/), a = m ? Math.abs(+m[1]) : 0;
         /* 04.12 (commentaire de l'enseignant sur sci-1-x9r : « le calculateur donne la valeur décimale ») : un calcul recopié de
            l'énoncé (0,00205*10^-1) n'est pas une réponse : on ne dit pas « la valeur est juste », on demande le résultat. */
         const calcul = !m && !/^-?\d+(\.\d+)?$/.test(raw) && !/^10\^\(?-?\d+\)?$/.test(raw);

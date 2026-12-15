@@ -46,6 +46,8 @@ cases.push(["2(10x+4)", { kind: "expr", expr: "4*(5*x+2)", form: "product" }, "f
   ["(2x+4)(x-1)", { kind: "expr", expr: "(2*x+4)*(x-1)", form: "product" }, "correct"], ["3(x-2)(x+2)", { kind: "expr", expr: "3*(x-2)*(x+2)", form: "product" }, "correct"], ["(x²+x+2)(x-1)", { kind: "expr", expr: "(x^2+x+2)*(x-1)", form: "product" }, "correct"]);
 cases.push(["4,9*10^-3", { kind: "value", value: 0.0049, sci: true }, "correct"], ["0,0049", { kind: "value", value: 0.0049, sci: true }, "form"], ["49*10^-4", { kind: "value", value: 0.0049, sci: true }, "form"],
   ["6√3", { kind: "value", value: 6 * Math.sqrt(3), radical: true }, "correct"], ["√108", { kind: "value", value: 6 * Math.sqrt(3), radical: true }, "form"], ["2√27", { kind: "value", value: 6 * Math.sqrt(3), radical: true }, "form"], ["10,39", { kind: "value", value: 6 * Math.sqrt(3) }, "close"]);
+/* 15.12 (commentaire de l'auteur sur scicalc-1) : a · 10 = a · 10¹ accepté ; 42*10 reste « form » (a ≥ 10) */
+cases.push(["4.2*10", { kind: "value", value: 42, sci: true }, "correct"], ["4,2 · 10", { kind: "value", value: 42, sci: true }, "correct"], ["0.42*10", { kind: "value", value: 4.2, sci: true }, "form"], ["42*10", { kind: "value", value: 420, sci: true }, "form"]);
 // Saisies du clavier « intervalles » (13.11)
 const S2 = { kind: "solset", ivs: [[-Infinity, false, 2, false], [2, false, Infinity, false]] }, S3 = { kind: "solset", ivs: [[-Infinity, false, 2, true], [5, true, Infinity, false]] };
 cases.push(["ℝ \\ {2}", S2, "correct"], ["x ≠ 2", S2, "correct"], ["]-∞ ; 2[ ∪ ]2 ; +∞[", S2, "correct"], ["]-∞ ; 2] ∪ [5 ; ∞[", S3, "correct"], ["x ≤ 2 ∪ x ≥ 5", S3, "correct"],

@@ -262,7 +262,7 @@ const boldData = (html) => {
   }).join("")).join("");
 };
 
-const h = (html) => { const tr = document.getElementById("tour"); if (tr) tr.remove(); sigClose(); pageQ = null; if (typeof Upd !== "undefined" && Upd) Upd.scr = ""; app.classList.remove("has-tabs"); app.innerHTML = html; ecranSplit(); addTabs(); addFab(); const sh = document.getElementById("fabs"); if (sh) sh.hidden = true; placeFab(); typeset(app); window.scrollTo(0, 0); bindLessonFeedback(app); bindLessonOpen(app); if (typeof bindDyn !== "undefined") bindDyn(app); seanceBar(); };
+const h = (html) => { const tr = document.getElementById("tour"); if (tr) { tr.remove(); if (!state.tourDone) { state.tourDone = true; save(); } /* 15.12 (commentaire de l'auteur : la visite guidée revenait après un trésor caché) : quitter l'accueil pendant la visite la compte comme vue */ } sigClose(); pageQ = null; if (typeof Upd !== "undefined" && Upd) Upd.scr = ""; app.classList.remove("has-tabs"); app.innerHTML = html; ecranSplit(); addTabs(); addFab(); const sh = document.getElementById("fabs"); if (sh) sh.hidden = true; placeFab(); typeset(app); window.scrollTo(0, 0); bindLessonFeedback(app); bindLessonOpen(app); if (typeof bindDyn !== "undefined") bindDyn(app); seanceBar(); };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // Textes de l'app (indices, erreurs typiques) : échappés, sauf <b>, <i>, <br> (16.11 : les balises s'affichaient telles quelles).
 const escT = (s) => esc(s).replace(/&lt;(\/?)(b|i|br)&gt;/g, "<$1$2>");
@@ -469,8 +469,8 @@ function screenWelcome() {
   h(`${brand}
   <div class="stack"><h1>${APP_TAGLINE_FUN_HTML}</h1>
   <p class="small muted app-spoken">${APP_NAME} se dit <i>${APP_SPOKEN}</i></p> <!-- 27.11 : nom dit, discret, au premier lancement -->
-  <p class="muted"><b>Chaque jour, environ 5 minutes, à ton niveau.</b> Une question du jour choisie pour toi, une figure, une correction immédiate. Ton grade monte avec ton travail. Pas de compte, pas de nom : ta progression reste sur ton téléphone ; rien n'est envoyé sans ton accord, seulement des statistiques anonymes si tu dis oui (<a href="#" id="envoie-lien">ce que l'app envoie</a>).</p></div>
-  <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app en 1 minute</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
+  <p class="muted"><b>Un peu chaque jour, à ton niveau.</b> Une question du jour choisie pour toi, une figure, une correction immédiate. Ton grade monte avec ton travail. Pas de compte, pas de nom : ta progression reste sur ton téléphone ; rien n'est envoyé sans ton accord, seulement des statistiques anonymes si tu dis oui (<a href="#" id="envoie-lien">ce que l'app envoie</a>).</p></div>
+  <div class="row welcome-pz"><a class="btn-sec small" href="#decouvrir">▶ Découvrir l'app</a><a class="btn-ghost small" href="#parents">👪 Je suis parent</a></div> <!-- 25.11 soir (revue d'un testeur : présentations introuvables pour un nouveau visiteur) -->
   ${SYSTEMS.FR && !(state && state.profile) ? `<div class="seg small" id="dsys">${[["CH", FLAG("CH") + "Suisse"], ["FR", FLAG("FR") + "France"]].map(([k, l]) => `<button aria-pressed="${demoSys() === k}" data-s="${k}">${l}</button>`).join("")}</div>` : "" /* 03.12 : choix du système (Suisse par défaut) */}
   <div class="stack"><span class="small muted">Je suis en :</span><div class="seg" id="dgrade">${DEMO_GRADES[demoSys()].map(([g, l]) => `<button aria-pressed="${g === demoGrade}" data-v="${g}">${l}</button>`).join("")}</div></div>
   <div class="card tilt" id="demo"><div class="qmeta"><span class="chip">Essaie · ${n ? n.label : "exemple"}</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
@@ -577,7 +577,7 @@ function screenLevel() {
   ${sec2 ? `<h3>Ta voie</h3><p class="small muted">Important : choisis ton école, le programme n'est pas le même.</p><div class="seg track-seg" id="track"><button aria-pressed="${draft.track === "college"}" data-v="college">Collège (maturité gymnasiale)</button><button aria-pressed="${draft.track === "mp"}" data-v="mp">Maturité professionnelle (CFPT, école professionnelle…)</button></div><p class="small" id="trackerr" style="color:var(--bad, #c0392b)"></p>` : ""}
   ${sec2 && draft.track === "college" && draft.grade >= 12 ? `<h3>Ton niveau de maths</h3><div class="seg track-seg" id="niv"><button aria-pressed="${draft.niv === "N"}" data-v="N">MA1 · niveau normal</button><button aria-pressed="${draft.niv === "R"}" data-v="R">MA2 · niveau avancé</button></div><p class="small" id="niverr" style="color:var(--bad, #c0392b)"></p>` : ""}</div>
   <p class="small muted">Chaque jour, l'app te propose un programme différent (un défi, une série d'automatismes, des applications…), équilibré sur la semaine. Pas de chrono : l'important, c'est de venir chaque jour.</p>
-  <p class="small muted">Ensuite : au plus 5 questions pour trouver ton point de départ (environ 5 minutes). Tu peux t'arrêter, tu reprendras au même endroit.</p>
+  <p class="small muted">Ensuite : au plus 5 questions pour trouver ton point de départ. Tu peux t'arrêter, tu reprendras au même endroit.</p>
   ${chgWarn()}
   <button class="btn-primary btn-big" id="next">Continuer</button>${(draft.keepSys || draft.sysAsked) && Object.keys(SYSTEMS).length > 1 ? '<button class="btn-ghost small" id="chgpays">Changer de pays</button>' : ""}`);
   const bind = (id, key, num) => app.querySelectorAll("#" + id + " button").forEach((b) => (b.onclick = () => { draft[key] = num ? +b.dataset.v : b.dataset.v; screenLevel(); }));
@@ -1486,7 +1486,7 @@ function jsManque(r, ids) {
   if (!S.length) return "";
   const g = S.map((s) => Engine.masteryGap(s)).sort((a, b) => b.ok - a.ok || b.days - a.days)[0];
   if (g.ok) return (g.ok === 1 ? "encore 1 réussite" : "encore " + g.ok + " réussites") + " du premier coup";
-  if (g.days) return "encore 1 réussite, un autre jour";
+  if (g.days) return "réussis-le encore un autre jour (pour vérifier que c'est retenu)"; /* 15.12 (commentaire de l'auteur : « encore 1 réussite, un autre jour » pas clair) */
   if (g.hi) return "encore 1 réussite au niveau 2";
   if (!g.clean) return "encore 1 réussite pour effacer l'erreur récente";
   return "encore 1 réussite";
@@ -1495,6 +1495,9 @@ const jsRef = (r) => (r.cid.startsWith("ref:") && typeof Referentiel !== "undefi
 const jsNote = (r) => { if (r.ref) return r.test ? Referentiel.note(state, r.ref) : null; /* 09.12 : « Je sais… » validé (codes et notions réunis) */ const R = jsRef(r); return R ? Referentiel.note(state, R) : r.lv ? compNote((state.comps || {})[r.cid]) : null; };
 const etatHtml = (k) => `<span class="etat etat-${k}">${ETAT[k]}</span>`;
 /* Chapitre d'une autre année (« 10e · … », « 4e · … ») : replié à part, comme dans « En ce moment » (screenNow). */
+/* 15.12 (auteur : « enlever la numérotation des chapitres, puisqu'on adopte un rangement par grands thèmes ») : titres de
+   chapitre affichés sans numéro (« 8. … », « 10e · 3. … ») ; les libellés internes (tri, tests) gardent le leur. */
+const chNu = (s) => String(s).replace(/(^|· )\d+\.\s*/, "$1");
 const chOlder = (c) => /^(CO )?\d+e · |^(2nde|1re|Tle|Collège) · /.test(c.label);
 /* Chapitres de « Ma progression » : { label, ids, rows, older, now }. Années précédentes : reprises (chOlder) puis notions des
    années précédentes qui ne sont plus au programme (par chapitre de leur année). */
@@ -1531,7 +1534,7 @@ function progCard() {
   const chs = progChapters(), year = chs.filter((c) => !c.older), t = progCount(year), cur = chs.find((c) => c.now && !c.older), tc = cur && progCount([cur]);
   return `<div class="card stack prog-card"><div class="spread"><div class="eyebrow">📈 Ma progression</div><b>${t.cons} / ${t.n}</b></div>
   <p class="small muted">« Je sais… » consolidés cette année${t.auto ? ` · ${t.auto} en automatisme acquis` : ""}</p>${progBar(t)}
-  ${cur ? `<p class="small">En ce moment : <b>${esc(cur.label)}</b> · ${progSum(tc)}</p>` : ""}
+  ${cur ? `<p class="small">En ce moment : <b>${esc(chNu(cur.label))}</b> · ${progSum(tc)}</p>` : ""}
   <button class="btn-primary" id="comps">Voir ma progression</button></div>`;
 }
 /* Ligne du référentiel officiel sans ligne « Je sais… » propre (Collège, MP : sous le chapitre ; partout : « Autres ») */
@@ -1571,7 +1574,7 @@ function screenProgress(openLabel) {
   const offRefs = (c) => { if (!ref || refRows || c.spec) return ""; const ids = new Set(c.ids), L = Referentiel.list(p).filter((r) => Referentiel.plan(p, r).some(([id]) => ids.has(id)));
     return L.length ? `<details class="js-off"><summary class="small">Compétences officielles du chapitre (${L.length})</summary>${L.map(refLine).join("")}</details>` : ""; };
   const chap = (c, i) => { const t = progCount([c]);
-    return `<details class="card flat pg-ch"${c.label === openLabel || (openLabel === undefined && c.now) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(c.label)}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
+    return `<details class="card flat pg-ch"${c.label === openLabel || (openLabel === undefined && c.now) ? " open" : ""} data-i="${i}"><summary><span class="pg-h"><b>${esc(chNu(c.label))}</b>${c.now ? '<span class="small pg-now">en ce moment</span>' : ""}</span><span class="pg-s">${progBar(t)}<span class="small muted">${progSum(t)}</span></span></summary>
       <div class="pg-in"><div class="eyebrow js-head">Je sais…</div>${c.rows.length ? c.rows.map((r) => row(r, c)).join("") : '<p class="small muted">Rien à tester ici : ce chapitre se travaille en classe.</p>'}${offRefs(c)}
       ${c.older || (c.spec && !c.rows.some((r) => r.test)) || !c.ids.length ? "" : `<button type="button" class="btn-sec pg-prep" data-i="${i}">📅 Préparer mon évaluation</button>`}</div></details>`; };
   /* compétences de l'année qu'aucun chapitre ne reprend (constructions, démonstrations… ou notions hors des chapitres) */
@@ -1600,7 +1603,7 @@ const ctxOk = (F, c) => (typeof ctxIn === "function" ? ctxIn(F, c) : F.includes(
 /* « Me tester » d'une ligne « Je sais… » : 3 questions de la ligne (référentiel : couples notion-niveau et formes ; technique :
    formes de la technique ; savoir-faire : niveaux qui portent le même libellé). */
 function jsTestPlan(ps, ct) {
-  const order = ps.slice().sort(() => Math.random() - 0.5), pick = [0, 1, 2].map((k) => order[k % order.length]);
+  const order = ps.slice().sort(() => Math.random() - 0.5), pick = [0, 1, 2].map((k) => order[k % order.length]).sort((u, v) => (u[1] || 1) - (v[1] || 1)); /* 15.12 (commentaire de l'auteur) : « Me tester » du plus facile au plus difficile */
   session = { plan: pick.map(([id, d]) => id + "|" + d), i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true, ctest: ct };
   nextQuestion();
 }
@@ -2077,7 +2080,7 @@ function screenNow() {
     const older = chOlder, L = chs.map((c, i) => [c, i]), A = L.filter(([c]) => !older(c)), B = L.filter(([c]) => older(c));
     if (!A.length || !B.length) return L.map(card).join("");
     return A.map(card).join("") + `<details class="now-older"${B.some(([c]) => isCur(c)) ? " open" : ""}><summary class="btn-ghost small">Chapitres des années précédentes (${B.length})</summary>${B.map(card).join("")}</details>`;
-  })(([c, i]) => `<button type="button" class="card now-card-pick${isCur(c) ? " now-was" : ""}" data-i="${i}"><b>${esc(c.label)}</b>${isCur(c) ? '<span class="small muted">Ton chapitre actuel</span>' : ""}${nowSample(c)}</button>`)}
+  })(([c, i]) => `<button type="button" class="card now-card-pick${isCur(c) ? " now-was" : ""}" data-i="${i}"><b>${esc(chNu(c.label))}</b>${isCur(c) ? '<span class="small muted">Ton chapitre actuel</span>' : ""}${nowSample(c)}</button>`)}
   <div class="row"><button class="btn-ghost" id="back">Annuler</button>${act ? '<button class="btn-ghost" id="none">Rien de particulier en ce moment</button>' : ""}</div>`);
   app.querySelectorAll(".now-card-pick").forEach((b) => (b.onclick = () => { const ch = chs[+b.dataset.i]; return ch.ids.length > 1 ? screenNowRefine(ch) : nowChoose(ch); }));
   document.getElementById("back").onclick = screenHome;
@@ -2088,11 +2091,11 @@ function screenNowList() {
   if (!Chap.ok(null)) return Chap.need(null, screenNowList);
   const p = state.profile, cur = Engine.catalog(p).filter((c) => c.current && state.notions[c.id]);
   const chosen = new Set(Engine.nowActive(state) ? state.now.ids : []);
-  const box = (c) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${c.label}</span></label>`;
+  const box = (c) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${chNu(c.label)}</span></label>`;
   const groups = Engine.themeOrder(cur, state.profile).map((th) => [th, cur.filter((c) => c.theme === th).sort((a, b) => Engine.rank(p, a.id) - Engine.rank(p, b.id))]).filter(([, l]) => l.length);
   h(`${brand}<h2>En ce moment <span class="mark">en classe</span></h2>
   <p class="muted">Choisis 1 à 5 parties de chapitre que tu travailles en classe en ce moment. Tes séances s'y concentreront, avec le rappel de cours la première fois.</p>
-  ${groups.map(([th, l]) => `<div class="card flat"><h3>${Engine.themeLabel(th, state.profile)}</h3><div class="checks">${l.map(box).join("")}</div></div>`).join("")}
+  ${groups.map(([th, l]) => `<div class="card flat"><h3>${chNu(Engine.themeLabel(th, state.profile))}</h3><div class="checks">${l.map(box).join("")}</div></div>`).join("")}
   <p class="small muted" id="nerr"></p>
   <button class="btn-primary btn-big save-sticky" id="save">C'est ça</button>
   <div class="row"><button class="btn-ghost" id="back">Annuler</button>${chosen.size ? '<button class="btn-ghost" id="none">Rien de particulier en ce moment</button>' : ""}</div>`);
@@ -2132,7 +2135,9 @@ function screenPrep(pre) {
   // On ne demande que les notions de l'année : celles des années précédentes sont vues, sans poser la question.
   const groups = {};
   /* 26.11 (revue p4, n° 1) : dans chaque chapitre, les notions de la classe de l'élève d'abord (le sujet de préparation suit cet ordre) */
-  Engine.themeOrder(cat.filter((c) => c.current), state.profile).forEach((th) => { const l = cat.filter((c) => c.current && c.theme === th); if (l.length) groups[th] = [...l.filter((c) => nowOwn(c.id)), ...l.filter((c) => !nowOwn(c.id))]; });
+  /* 15.12 (commentaire de l'auteur : « un chapitre de 10e ne peut pas être en soi le champ d'une évaluation de 11e ») : seuls les chapitres de
+     l'année de l'élève sont proposés ; les notions des années précédentes reviennent en rappel dans la préparation, si besoin. */
+  Engine.themeOrder(cat.filter((c) => c.current), state.profile).filter((th) => !chOlder({ label: Engine.themeLabel(th, state.profile) })).forEach((th) => { const l = cat.filter((c) => c.current && c.theme === th); if (l.length) groups[th] = [...l.filter((c) => nowOwn(c.id)), ...l.filter((c) => !nowOwn(c.id))]; });
   const date = state.prep && Engine.prepActive(state) ? state.prep.date : addDays(day(), 7);
   /* 26.11 (revue élèves : 50 à 80 notions à parcourir pour en cocher trois) : par défaut, le chapitre travaillé en classe
      et les chapitres récents (notion en cours, déjà travaillée ou cochée) ; les autres chapitres de l'année sont repliés. */
@@ -2153,12 +2158,12 @@ function screenPrep(pre) {
   /* 29.11 (mission Jour J, décision de l'enseignant) : un chapitre qui se teste en plusieurs fois (JJ_SUB, défini dans le
      paquet de la classe : « Calcul littéral 1 » et « 2 » en 11e) est présenté en sous-groupes, chacun avec « Tout cocher »,
      dans l'ordre du cours ; les autres notions du chapitre (années précédentes) suivent. */
-  const subs = (th) => (typeof JJ_SUB !== "undefined" && JJ_SUB[th]) || null;
+  const subs = (th) => null; /* 15.12 (commentaire de l'auteur : « ne pas distinguer calcul littéral 1 et 2 ») : plus de sous-groupes JJ_SUB ici */
   const chk = (c, thL) => `<label class="check"><input type="checkbox" value="${c.id}" ${chosen.has(c.id) ? "checked" : ""}> <span>${prepLab(c, thL)}</span></label>`;
   const grp = ([th, list]) => { const thL = Engine.themeLabel(th, state.profile), S = subs(th);
     if (S) { const inS = new Set(S.flatMap((s) => s.ids)), rest = list.filter((c) => !inS.has(c.id));
-      return `<div class="card flat"><div class="spread"><h3>${thL}</h3><button type="button" class="btn-ghost small all-ch">Tout le chapitre</button></div>${S.map((s) => { const L = s.ids.map((id) => list.find((c) => c.id === id)).filter(Boolean); return L.length ? `<div class="prep-sub"><div class="spread"><span><b>${esc(s.label)}</b>${s.sub ? ` <span class="small muted">${esc(s.sub)}</span>` : ""}</span><button type="button" class="btn-ghost small all-sub">${L.every((c) => chosen.has(c.id)) ? "Tout décocher" : "Tout cocher"}</button></div><div class="checks">${L.map((c) => chk(c, thL)).join("")}</div></div>` : ""; }).join("")}${rest.length ? `<div class="checks">${rest.map((c) => chk(c, thL)).join("")}</div>` : ""}</div>`; }
-    return `<div class="card flat"><div class="spread"><h3>${thL}</h3>${list.length > 1 ? '<button type="button" class="btn-ghost small all-ch">Tout le chapitre</button>' : ""}</div><div class="checks">${list.map((c) => chk(c, thL)).join("")}</div></div>`; };
+      return `<div class="card flat"><div class="spread"><h3>${chNu(thL)}</h3><button type="button" class="btn-ghost small all-ch">Tout le chapitre</button></div>${S.map((s) => { const L = s.ids.map((id) => list.find((c) => c.id === id)).filter(Boolean); return L.length ? `<div class="prep-sub"><div class="spread"><span><b>${esc(s.label)}</b>${s.sub ? ` <span class="small muted">${esc(s.sub)}</span>` : ""}</span><button type="button" class="btn-ghost small all-sub">${L.every((c) => chosen.has(c.id)) ? "Tout décocher" : "Tout cocher"}</button></div><div class="checks">${L.map((c) => chk(c, thL)).join("")}</div></div>` : ""; }).join("")}${rest.length ? `<div class="checks">${rest.map((c) => chk(c, thL)).join("")}</div>` : ""}</div>`; }
+    return `<div class="card flat"><div class="spread"><h3>${chNu(thL)}</h3>${list.length > 1 ? '<button type="button" class="btn-ghost small all-ch">Tout le chapitre</button>' : ""}</div><div class="checks">${list.map((c) => chk(c, thL)).join("")}</div></div>`; };
   h(`${brand}<h2>Je prépare <span class="mark">une évaluation</span></h2>
   <p class="muted">Choisis le chapitre de ton évaluation (ou les parties qu'elle couvre) et sa date. Jusqu'à ce jour-là, tes séances porteront surtout dessus ; la grille du Jour J reprend les « Je sais… » du chapitre.</p>
   <div class="card flat stack"><label for="pdate"><h3>Date de l'évaluation</h3></label><input type="date" id="pdate" value="${date}" min="${day()}" class="datein"></div>
@@ -4042,7 +4047,7 @@ function weekCard() {
   const auto = (w.auto || []).length ? `<div><b>Automatisme acquis cette semaine : ${w.auto.length}</b><ul class="week-list">${w.auto.slice(0, MAX).map((id) => `<li><span>⚙️ ${esc(nLab(id))}</span></li>`).join("")}${more(w.auto.length)}</ul></div>` : "";
   const first = w.first.length ? `<div class="small">🆕 ${isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note", "premières notes")}</div>` : "";
   const fixed = w.fixed ? `<div class="small">✨ ${plur(w.fixed, "pépite polie", "pépites polies")} (erreurs réussies à nouveau)</div>` : "";
-  const calm = !ups && !cons && !auto && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une séance de quelques minutes suffit pour reprendre."}</p>` : "";
+  const calm = !ups && !cons && !auto && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une courte séance suffit pour reprendre."}</p>` : "";
   return `<div class="card stack week-card"><div class="spread"><span class="eyebrow">📈 Ma semaine</span><span class="small muted">7 derniers jours</span></div>
     <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
 }
@@ -4134,7 +4139,7 @@ function bindCtestProp() {
    dans une question. Partage du téléphone (navigator.share), sinon lien copié. Lien marqué ?p=1, SANS aucun identifiant :
    l'arrivée par un partage est comptée une fois dans les statistiques anonymes existantes (ping « open », champ via). */
 const shareUrl = () => location.origin + location.pathname.replace(/[^/]*$/, "") + "?p=1";
-const SHARE_TXT = "Je m'entraîne en maths avec " + APP_NAME + " : quelques minutes par jour, gratuit et sans compte.";
+const SHARE_TXT = "Je m'entraîne en maths avec " + APP_NAME + " : un peu chaque jour, gratuit et sans compte.";
 const shareCard = () => `<div class="card flat stack prop-card share-card"><p><b>Envie de partager ?</b> ${APP_NAME} peut aider un copain ou une copine aussi.</p><button type="button" class="btn-sec" id="sharego">📤 Envoyer ${APP_NAME} à un copain</button></div>`;
 function bindShare() {
   const b = document.getElementById("sharego"); if (!b) return;

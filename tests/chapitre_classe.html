@@ -293,7 +293,7 @@ try {
     ok(NL.every((l) => SL.includes(l)) && JSON.stringify(SL.filter((l) => NL.includes(l))) === JSON.stringify(NL), nom + " : chapitres de « En ce moment » absents ou dans un autre ordre : " + NL.filter((l) => !SL.includes(l)));
     screenProgress();
     const top = [...app.querySelectorAll(".pg-ch")].filter((d) => !d.closest(".pg-olds"));
-    ok(top.filter((d) => d.open).length === 1 && top.find((d) => d.open).querySelector(".pg-h b").textContent === c0.label, nom + " : seul le chapitre en ce moment est ouvert");
+    ok(top.filter((d) => d.open).length === 1 && top.find((d) => d.open).querySelector(".pg-h b").textContent === chNu(c0.label) /* 15.12 : titres affichés sans numéro */, nom + " : seul le chapitre en ce moment est ouvert");
     ok(!rev.length || !!app.querySelector("details.pg-rev:not([open])"), nom + " : révision repliée en bas");
     app.querySelectorAll("details").forEach((d) => (d.open = true));
     /* 1. toutes les lignes de la maquette, dans l'ordre */
@@ -342,7 +342,7 @@ try {
       Object.assign(s1, { seen: 4, m: 0.9, att: [[addDays(day(), -3), 1, 1], [addDays(day(), -2), 2, 1], [addDays(day(), -1), 2, 1]] });
       ok(nEtat(s1) === "cons", nom + " : préparation consolidée");
       Engine.recordTest(state, id1, 1, 0, Engine.make(state, id1, 1)); ok(nEtat(s1) === "cours", nom + " : échec au test rapide, toujours « consolidé »");
-      screenProgress(ch.label); ok(!!app.querySelector(".pg-ch[open]") && app.querySelector(".pg-ch[open] .pg-h b").textContent === ch.label, nom + " : retour sur le chapitre");
+      screenProgress(ch.label); ok(!!app.querySelector(".pg-ch[open]") && app.querySelector(".pg-ch[open] .pg-h b").textContent === chNu(ch.label), nom + " : retour sur le chapitre");
       log.push(nom + " " + year.length + " chap., " + t.n + " « Je sais… » (+ " + S.rows.filter((r) => r.rev).length + " révision, " + off.length + " gris), Jour J « " + ch.label + " » " + A.all.length + " lignes");
     }
   }
