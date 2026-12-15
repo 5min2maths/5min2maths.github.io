@@ -60,3 +60,78 @@ chapitre en classe ». Chapitres des années précédentes : repliés à part, c
 3. France 4e : Pythagore sous Nombres et calculs (codes) : forcer Espace et géométrie ?
 4. Fusion : conflits probables avec les modifications non commitées du worktree `correctifs` (mêmes lignes : titre des
    chapitres de Ma progression et des cartes « en classe ») ; garder la version de cette branche (elle contient chNu).
+
+# File de nuit (décisions de l'enseignant du 15.12 au soir) — branche agent/app2
+
+Un commit par point, au-dessus du commit des grands thèmes (07b5ae49, branche agent/app3).
+
+## (c) « Leçon » en tête de séance — d879fe2f
+
+Le bandeau de la leçon de début de séance dit « Nouvelle notion » (première rencontre) ou « Leçon » ; « Rappel de cours »
+reste réservé au rappel ouvert depuis une question. tests/court.html et tests/revues_eleves.html adaptés.
+
+## (b) Une seule carte « Ma semaine » — 79eff289
+
+« Ma semaine » (Mon butin) contient : jours actifs et hausses de la semaine, puis la ligne « 📅 Semaine dernière »
+(N jours · M questions + message de régularité, toute la semaine), puis « 📈 Mon niveau » (titre, Mathélo, courbe,
+explication ; id `mon-niveau` gardé pour le lien « Ton niveau monte ! » du bilan). Plus de carte « Ta semaine dernière »
+sur l'accueil ni de carte « Mon niveau » séparée. Rien de perdu (même contenu). Test : tests/interface.html section 4.
+
+## (d) Format Mixte par défaut — fc81e4a1
+
+src/engine.js : WEEK = { mixte 5, défi 1, auto 1, appli 1, révision 1, visu 1 } (avant : mixte 1, défi/auto/appli/
+révision 2… selon la table d'avant, commentée) ; pénalité « même format que la veille » réduite à 1 pour Mixte (3 sinon).
+Mesure : 4 classes (9e, 11e, 1re Collège, 4e FR) × 5 graines × 28 jours = 560 séances simulées.
+
+| Format | Avant | Après |
+|---|---|---|
+| ⚖️ Mixte | 11 % | **52 %** |
+| Défi | 24 % | 8 % |
+| Automatismes | 23 % | 8 % |
+| Révision | 21 % | 16 % |
+| Application | 11 % | 8 % |
+| Visualisation | 11 % | 8 % |
+
+(Essai intermédiaire mixte 4 : 43 %.) Conséquence : une séance d'un nouvel élève s'ouvre souvent sur une leçon ;
+tests/seance.html#filon passe désormais la leçon avant la première question.
+Ajustements liés : bonus « 🎬 Visualisation » au début d'un chapitre en classe porté de 1,5 à 4,2 (sinon Mixte l'écrasait :
+la visualisation du nouveau chapitre reste souvent en tête la première semaine, comme décidé le 12.12) ; tests/test.html
+(Mixte 5 à 10 jours sur 14, au moins 4 formats, seul Mixte peut revenir le lendemain), tests/fumee.html et
+tests/enonces.html (séance qui s'ouvre sur une « Leçon »).
+
+## (a) Badges fondus dans les minéraux — 8eabe564
+
+- Chaque minéral se forme **facette par facette** (◆ gagnée, ◇ à venir, sous la pierre ; la pierre « pousse » depuis le
+  bas, en couleur, à mesure des facettes). La dernière facette = la règle du minéral (pierre trouvée).
+- Petits badges → premières facettes des minéraux communs : Fluorite (Premier pas, Filon de 3 jours, Semaine, puis
+  record de filon 7), Calcite (5 compétences, notion, 5 puis 10 notions maîtrisées, Expert), Quartz (Lecteur, Compris,
+  notions retenues 1 puis 3), Pyrite (Réessayer, Difficulté 3, Remonter la pente, problèmes de la semaine 1 puis 3),
+  Turquoise (Testeur, trésors 10/20/30), Azurite (Mois, Rentrée, 5 semaines à 3 jours, 50 séances). Autres minéraux :
+  facettes au quart, à la moitié, aux trois quarts de leur compteur.
+- **Jamais perdue** : facette notée avec sa date dans `state.mineraux.fac` et jamais retirée ; filon = meilleur record.
+  Sauvegardes existantes : au chargement, les badges déjà gagnés allument leurs facettes (test H de tests/mineraux.html,
+  y compris par le code de sauvegarde). Clés m2m-* inchangées.
+- Badges de thème → **géodes** : « Mes géodes » dans la vitrine, une par grand thème (mêmes thèmes que Ma progression) ;
+  un cristal par chapitre dont toutes les notions ouvertes sont maîtrisées ; tous ses chapitres → la géode s'ouvre.
+- Plus de section « Mes badges » dans Ma progression, plus de carte « Nouveau badge » ni de point sur Mon butin ;
+  aucune notification de facette (silencieux, visible dans la vitrine), ni hasard ni monnaie.
+- Textes : « badges » → « minéraux » (réglages, confidentialité, mentions, sauvegarde, restauration).
+- Poids : 11e tous chapitres 1'495 Ko gzip (plafond 1'496) ; le gros du code est dans le paquet x (vitrine).
+
+## Planche 360 px (tests/_shots/app/commentaires_15-12/, worktree app2)
+
+apres_sem_11e_360.png (Ma semaine fusionnée), apres_vit_11e_360.png (vitrine : facettes + Mes géodes),
+apres_vitrine_11e.png, apres_vitrine_11e_geodes.png.
+
+## À décider (file de nuit)
+
+5. Carte de la mine : pas encore dans l'app (seulement la maquette v5) ; les géodes sont dans la vitrine en attendant.
+6. Facettes « Remonter la pente » (Pyrite) et « Réessayer » : récompensent une erreur suivie d'une réussite ; conflit
+   possible avec la règle du 06.12 (« rien ne récompense l'erreur volontaire ») : garder ou remplacer ?
+7. Mixte à 52 % : la cible convient-elle (réglage WEEK.mixte : 4 → 43 %, 5 → 52 %) ?
+
+## (e) Présentations parents / enseignants
+
+Commencé puis RETIRÉ sur demande du coordinateur (la session principale le fait elle-même) : aucun commit sur
+src/presente.js ni src/parents.js dans cette file. Attention : le commit des grands thèmes (07b5ae49) touche déjà ces deux
+fichiers (libellé propre à la classe : `pzLab` dans presente.js, `Parents.label` dans parents.js, une ligne chacun).
