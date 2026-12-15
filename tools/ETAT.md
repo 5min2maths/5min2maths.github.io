@@ -47,6 +47,12 @@ notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (un à la fois, dans cet ordre)
 
+**CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
+puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit dans cet ordre. 15.12 aussi : 3 idées reprises
+(suivi/inspiration_apps_2026-12-15.md) : modèle en barres (N2–N3, pilote fractout, pct, probeq), piège fréquent → question éclair sur
+la cause (lien écrit à la main), formes « première ligne fausse » et « Qui a raison ? » ; Pépite² gratuite et sans pression (aucune
+rétention par culpabilité ni par l'argent : pas de série à perdre, de gel, de duel, d'énergie).
+
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
 (1) ~~0 TRI11~~ FAIT 13.12 (planches 11e VALIDÉES par l'enseignant 13.12 ; eqverif en rappel 11e laissé tel quel, enrichi à l'audit 10e) : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
 niveau 3 en 11e ») + vrais N3 manquants 11e (13.12 matin) ; (2) 0 AUDIT 1re Collège (classement, attributs, ≈ 40 formes) ; (2 bis) **passe « Si …, alors … »** (enseignant 13.12, commentaire
