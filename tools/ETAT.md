@@ -54,7 +54,7 @@ lecon-suitelim) : Retiens et Rappels de TOUTES les classes, chaque règle condit
 de sentences() : jamais une conclusion sans sa condition, pas de « ; » qui coupe) ; ⇒ / ⇔ réservés aux chaînes de calcul
 (Collège, Terminale) ; réciproque = « exactement quand » / « si et seulement si » (Collège, Tle) ; relevé avant / après,
 réécriture une à une (passe globale : testeur avant / après) ;
-(3) item 2 **11C05 complet** (MUST 9–13, 17, 19 : premier chapitre vu par les 11e) ; (4) 0 AUDIT 10e puis 9e ; (5) vacances :
+(3) item 2 ~~**11C05 complet**~~ FUSIONNÉ 15.12 (plafond 11e à décider) ; (4) 0 AUDIT 10e puis 9e (15.12 : 20 notions de 10e à indice unique pour toutes les formes : agrand, aire3, airelat, decadd, decdiv, decmul, disque, eqverif, fracrep, fracsimp, grandmanq, ordgr, pct, pente, premiers, racenc, reladd, rotation, solides, voldecomp → indicesForme ; 0 en 11e et 1re C) ; (5) vacances :
 figures (11e et 10e d'abord, MUST 8) et 2e Collège (audit + ≈ 130 formes). Les autres items s'intercalent seulement s'ils sont courts.
 
 **AVANT LA PUBLICATION DU 13.12** : (1) planche app_12-12 vue par l'enseignant (format Visualisation, bilan, partage, fusionnés le
