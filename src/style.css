@@ -489,6 +489,7 @@ details.solfull summary { cursor: pointer; color: var(--blue); font-size: 0.9em;
 .carnet-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .carnet-list li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
 .carnet-list .dots { margin-left: 6px; }
+.carnet-list li.cp-li { padding: 0; gap: 0; } .carnet-list .cp-li .cp-row { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; } .carnet-list .cp-lc { min-width: 44px; min-height: 44px; margin-right: 4px; } /* 15.12 soir : 📖 revoir la leçon */
 .carnet-list .cp-row { cursor: pointer; } .carnet-list .cp-row:active { background: var(--soft, #eef3ff); } .carnet-list .cp-go { font-size: 1.05rem; } /* 02.12 : toucher une ligne polit cette pépite */
 .prep-days { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
 .prep-days li { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); text-align: left; }
@@ -1407,3 +1408,7 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 
 /* 14.12 soir : valeurs d'une liste dans un énoncé (listBreak, src/generators.js) : étiquettes, jamais coupées */
 .qtext .qtag { display: inline-block; white-space: nowrap; padding: 0 8px; margin: 2px 1px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper, #fff); }
+
+/* 15.12 soir : lien vers la leçon complète dans le retour d'erreur et dans le rappel */
+.fb .lc-open { align-self: flex-start; margin-top: 4px; }
+.lc-full .lc-top { align-self: flex-start; min-height: 44px; }

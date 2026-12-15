@@ -1675,7 +1675,7 @@ function bindBadges(root) {
    classe) ajoute le bouton 🎬 (le rappel propre à la forme, rappel-ctx, est gardé). */
 function upgradeLesson(d) {
   const id = d.dataset.id, box = d.querySelector(":scope > .stack");
-  if (!box || box.querySelector(".vz-open") || !visuOf(id)) return;
+  if (!box || box.querySelector(".lc-open") || !lessonPlus(id)) return; /* 15.12 soir : lien vers la leçon complète */
   const ctx = box.querySelector(".rappel-ctx");
   box.innerHTML = (ctx ? ctx.outerHTML : "") + lessonBody(id, true); typeset(box); bindLessonFeedback(box); bindComment(box, "lecon-" + id); bindVisuOpen(box);
 }
@@ -1720,6 +1720,33 @@ function visuFull(v, o = {}) {
   bg.querySelector(".vz-close").onclick = close; bg.querySelector(".vz-close").focus({ preventScroll: true });
 }
 function bindVisuOpen(root) { (root || app).querySelectorAll(".vz-open[data-vid]").forEach((b) => { if (!b.dataset.on) { b.dataset.on = 1; b.onclick = () => visuFull(visuOf(b.dataset.vid), { eyebrow: "🎬 Visualisation · " + esc(nLabel(b.dataset.vid)) }); } }); }
+// ---------------- Leçon complète en calque (15.12 soir) ----------------
+/* Décision de l'enseignant du 15.12 (« les blocs Manipule en rappel au milieu d'un exercice : on s'y perd ») : la manipulation
+   n'a lieu que dans la leçon ; dans une question, le rappel ne donne que la théorie ; si l'élève bloque (réponse fausse) ou
+   veut revoir (À polir), un lien ouvre la leçon complète (défis, visualisation) en calque par-dessus l'écran, qui reste
+   intact dessous (réponse tapée, indices) ; « ← Retour à ma question » ferme le calque. */
+const lessonPlus = (id) => { try { return !!lessonOf(id) && (activeOf(id) || !!visuOf(id)); } catch (e) { return false; } };
+const lcLink = (id, t, cls) => { try { return lessonOf(id) ? `<button type="button" class="${cls || "btn-ghost small"} lc-open" data-lid="${id}">${t || "📖 Revoir la leçon complète"}</button>` : ""; } catch (e) { return ""; } };
+function lessonFull(id) {
+  const L = lessonOf(id);
+  if (!L) return;
+  document.querySelectorAll(".vz-full").forEach((x) => x.remove());
+  const prev = document.activeElement, bg = document.createElement("div"), v = visuOf(id); /* leçon complète : la visualisation (si elle existe), puis la manipulation, puis le Retiens */
+  const back = document.getElementById("check") ? "← Retour à ma question" : "← Retour";
+  bg.className = "vz-full lc-full"; bg.setAttribute("role", "dialog"); bg.setAttribute("aria-modal", "true"); bg.setAttribute("aria-label", "Leçon");
+  bg.innerHTML = `<div class="vz-full-in stack"><button type="button" class="btn-ghost small lc-close lc-top">${back}</button><div class="eyebrow">📖 Leçon · ${esc(nLabel(id))}</div><div class="card stack lesson-card"><h2>${L.titre || ""}</h2>${v ? lessonBody(id).replace("</p>", '</p><div class="stack vz-box"></div>') : lessonBody(id)}</div><button type="button" class="btn-primary lc-close">${back}</button></div>`;
+  document.body.appendChild(bg); document.documentElement.classList.add("vz-on");
+  if (v) { try { VISU.mount(bg.querySelector(".vz-box"), v); visuSeen(Array.isArray(v) ? v[0] : v); } catch (e) {} }
+  if (isFR()) { try { frDom(bg); } catch (e) {} if (typeof MutationObserver !== "undefined") new MutationObserver((ms) => { for (const m of ms) try { frDom(m.target); } catch (e) {} }).observe(bg, { childList: true, subtree: true }); }
+  typeset(bg); startInlineAct(bg); bindLessonFeedback(bg); bindComment(bg, "lecon-" + id);
+  if (state) { Badges.onLesson(state, id); save(); }
+  const close = () => { bg.remove(); document.documentElement.classList.remove("vz-on"); document.removeEventListener("keydown", esc_); if (prev && prev.focus) prev.focus({ preventScroll: true }); };
+  const esc_ = (e) => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", esc_);
+  bg.querySelectorAll(".lc-close").forEach((x) => (x.onclick = close)); bg.querySelector(".lc-close").focus({ preventScroll: true }); /* retour en haut ET en bas (leçons longues) */
+}
+document.addEventListener("click", (e) => { const b = e.target && e.target.closest && e.target.closest(".lc-open[data-lid]"); if (b) { e.preventDefault(); e.stopPropagation(); lessonFull(b.dataset.lid); } });
+
 // Manipulation dans le rappel de cours (14.11) : les défis de la leçon active, lancés à l'ouverture.
 function startInlineAct(root) {
   root.querySelectorAll(".act-inline[data-act]").forEach((el) => {
@@ -2226,6 +2253,7 @@ const actOf = (id) => { const A = typeof ACTIVE !== "undefined" && ACTIVE[id], g
   const o2 = Object.assign({}, o, { wins: k.map((i) => o.wins[i]), show: (x, s) => o.show(x, k[s]), blank: o.blank ? (s) => o.blank(k[s]) : undefined });
   if (typeof o.label === "function") o2.label = (s) => o.label(k[s]);
   return Object.assign({}, A, { defis: k.map((i) => A.defis[i]), play: Object.assign(P.mk(o2), { o: o2, mk: P.mk }) }); };
+/* 15.12 soir : le bouton 🎬 du rappel est remplacé par « 📖 Voir la leçon complète » (lessonFull). */
 /* 12.12 (/app, décision de l'enseignant (n)) : rappel = true (« 📖 Rappel de cours » d'une question) : Retiens + bouton 🎬 vers la
    visualisation en plein écran (visuFull), sans le défi « Manipule » de la leçon active (qui reste dans la leçon). */
 function lessonBody(id, rappel) {
@@ -2233,7 +2261,9 @@ function lessonBody(id, rappel) {
   if (!L) return "";
   const fig = typeof LESSON_FIGS !== "undefined" && LESSON_FIGS[id] && !frNoAct(id) ? `<div class="figwrap">${LESSON_FIGS[id]()}</div>` : "";
   const act = !rappel && activeOf(id) ? `<div class="act-inline stack" data-act="${id}"><div class="act-h"><span class="act-n">✍️</span> À toi</div><p class="act-goal"></p><div class="act-box stack"></div><div class="act-fb"></div></div>` : "";
-  const vz = rappel && visuOf(id) ? `<button type="button" class="btn-sec vz-open" data-vid="${id}">🎬 Voir la visualisation</button>` : "";
+  /* 15.12 soir (décision de l'enseignant) : dans le rappel d'une question, plus de 🎬 (une autre activité au milieu de la question) ;
+     un lien vers la leçon complète, en calque, si elle a plus que le rappel (défis ou visualisation). */
+  const vz = rappel && lessonPlus(id) ? lcLink(id, "📖 Voir la leçon complète", "btn-sec") : "";
   return `<p>${L.intro}</p>${act || fig}${vz}${retiensHtml(L)}
   <div class="lfb" data-id="${id}"><span class="small muted">Ce rappel est…</span><button class="small" data-v="up">👍 clair</button><button class="small" data-v="down">🤔 pas compris</button><span class="small muted lfb-msg"></span></div>
   ${commentBox("💬 Un commentaire sur ce rappel ?", "Ce qui n'est pas clair, un exemple qui manque… (n'écris pas ton nom)", "lecon-" + id)}`;
@@ -2398,7 +2428,7 @@ function carnetCard(full) {
   const c = state.carnet || [];
   if (!c.length) return full ? `<div class="card flat stack"><div class="eyebrow">✨ À polir</div><p class="small muted">Rien à polir : bravo ! Chaque question ratée devient une pépite brute, rangée ici : réussis-la plus tard et elle est polie.</p>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}</div>` : "";
   /* 02.12 (auteur : « donner la possibilité de sélectionner quelle pépite polir ») : toucher la ligne de la notion la polit (startCarnet(null, index)) */
-  const rows = full ? `<ul class="carnet-list">${c.slice().reverse().map((x, j) => `<li role="button" tabindex="0" class="cp-row" data-cp="${c.length - 1 - j}" aria-label="Polir cette pépite : ${esc(nLab(x.id))}"><span>${nLab(x.id)} <span class="dots small">${[1, 2, 3].map((k) => `<i class="${k <= x.d ? "on" : ""}"></i>`).join("")}</span></span><span class="small muted">${x.ok && carnetNeed() > 1 ? "✓ 1 sur 2" : "à refaire"}</span><span class="cp-go" aria-hidden="true">✨</span></li>`).join("")}</ul>` : "";
+  const rows = full ? `<ul class="carnet-list">${c.slice().reverse().map((x, j) => `<li class="cp-li"><div role="button" tabindex="0" class="cp-row" data-cp="${c.length - 1 - j}" aria-label="Polir cette pépite : ${esc(nLab(x.id))}"><span>${nLab(x.id)} <span class="dots small">${[1, 2, 3].map((k) => `<i class="${k <= x.d ? "on" : ""}"></i>`).join("")}</span></span><span class="small muted">${x.ok && carnetNeed() > 1 ? "✓ 1 sur 2" : "à refaire"}</span><span class="cp-go" aria-hidden="true">✨</span></div>${lcLink(x.id, "📖", "btn-ghost small cp-lc").replace('class="btn-ghost', 'aria-label="Revoir la leçon : ' + esc(nLab(x.id)) + '" class="btn-ghost')}</li>`).join("")}</ul>` /* 15.12 soir : 📖 = revoir la leçon avant de polir, au choix */ : "";
   return `<div class="card stack carnet-card"><div class="eyebrow">✨ À polir</div><h3>${c.length} pépite${c.length > 1 ? "s" : ""} à polir</h3>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}${c.some((x) => x.ok > 0) && carnetNeed() > 1 ? `<p class="small">${esc(carnetLeft(c).replace(/^\d+ à polir, (dont )?/, "").replace(/^./, (m) => m.toUpperCase()))}.</p>` : ""}
     <p class="small muted">Refais-les avec d'autres nombres : ${carnetNeed() === 1 ? "une réussite du premier coup, ici ou dans tes séances, et elle est polie" : "deux réussites de suite du premier coup, et elle est polie"}.</p>${rows}
     <button class="btn-primary" id="carnetgo">✨ Polir mes pépites (${Math.min(carnetMax(), c.length)} question${Math.min(carnetMax(), c.length) > 1 ? "s" : ""})</button></div>`;
@@ -3218,7 +3248,7 @@ function renderProblem(q, opt) {
       if (alt) hint = alt; else rappel = true; }
     if (!rappel) hintsShown.push(hint);
     const hNum = hintsShown.length;
-    fb.innerHTML = `<div class="fb hint pop"><b>${ok.some(Boolean) ? "En partie juste. Continue !" : "Pas encore."}</b><span><b>${rappel ? "Rappel de l'indice" : "Indice " + hNum}</b> · ${escT(hint)}</span></div>`; fbInView(fb, 120);
+    fb.innerHTML = `<div class="fb hint pop"><b>${ok.some(Boolean) ? "En partie juste. Continue !" : "Pas encore."}</b><span><b>${rappel ? "Rappel de l'indice" : "Indice " + hNum}</b> · ${escT(hint)}</span>${lcLink(q.id) /* 15.12 soir */}</div>`; fbInView(fb, 120);
   };
   document.getElementById("check").onclick = check;
   document.getElementById("idk").onclick = () => { if (!finished) end(true); };
@@ -3389,7 +3419,7 @@ function renderQuestion(q, opt) {
     /* 07.12 nuit (testeur FR ronde 6, n° 6 : « Vérifie : 28 × 0,5 = 14 », « Un carré a 4 axes », « √64 = 8 » au 1er essai) : avant le
        2e essai, le diagnostic s'arrête avant la phrase qui écrit la réponse attendue ; le message complet reste pour la fin. */
     const diag1 = diag && hideAns(diag, q.spec);
-    fb.innerHTML = `<div class="fb hint pop"><b>${r.status === "close" ? "Presque !" : "Pas encore. Réessaie !"}</b><span>${escT(diag1 || r.message || "")}</span><span><b>Indice</b> · ${escT(q.hint)}</span></div>`;
+    fb.innerHTML = `<div class="fb hint pop"><b>${r.status === "close" ? "Presque !" : "Pas encore. Réessaie !"}</b><span>${escT(diag1 || r.message || "")}</span><span><b>Indice</b> · ${escT(q.hint)}</span>${lcLink(q.id) /* 15.12 soir : si l'élève bloque, la leçon complète en calque */}</div>`;
     typeset(fb);
     inp.select(); fbInView(fb);
   };
