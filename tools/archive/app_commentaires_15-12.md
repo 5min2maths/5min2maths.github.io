@@ -135,3 +135,9 @@ apres_vitrine_11e.png, apres_vitrine_11e_geodes.png.
 Commencé puis RETIRÉ sur demande du coordinateur (la session principale le fait elle-même) : aucun commit sur
 src/presente.js ni src/parents.js dans cette file. Attention : le commit des grands thèmes (07b5ae49) touche déjà ces deux
 fichiers (libellé propre à la classe : `pzLab` dans presente.js, `Parents.label` dans parents.js, une ligne chacun).
+
+## État à l'arrêt (15.12, 22 h 25, arrêt demandé par l'enseignant)
+
+- FAIT et commité sur agent/app2 : grands thèmes + libellés (07b5ae49), (c) Leçon, (b) Ma semaine, (d) Mixte, (a) cristal / géodes ; (e) retiré (session principale).
+- Suite complète du 21 h 55 : 5 pages en échec (fumee, enonces, test, visu_seance : effets du Mixte et de « Leçon » ; separation : (e), retiré) ; toutes corrigées et revérifiées page par page ; 2e suite complète interrompue par l'arrêt : à relancer avant fusion.
+- Reste de la file : rien ; décisions 1 à 7 ci-dessus pour l'enseignant ; poids 11e 1'495 Ko (plafond 1'496, attention avec /contenu).
