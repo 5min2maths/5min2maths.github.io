@@ -61,7 +61,7 @@ window.N1_AUTO_CONNUS = {
   "CH11|racprop|carre-radical": "étapes",
   "CH11|racprop|carree-cubique": "étapes",
   "CH11|rac|racine-fraction": "étapes",
-  "CH11|repere3d|centre-face": "long",
+  "CH11|repere3d|milieu-arete": "étapes, long", /* 15.12 (lecture n° 3) : remplace centre-face au N1, même nature que point-arete */
   "CH11|repere3d|point-arete": "étapes, long",
   "CH11|repere3d|sommet": "étapes, long",
   "CH11|repere|ordonnee-point": "étapes",

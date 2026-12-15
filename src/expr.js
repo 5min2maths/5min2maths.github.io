@@ -452,7 +452,8 @@ function diagnose(q, input) {
      puissance, racine, aire ou volume dans ces textes. Sinon : le retour habituel « pas encore ». */
   const ctxT = diagCtx(q), sansTxt = !ctxT.trim(), /* question sans texte (appel direct, tests) : contexte inconnu, messages gardés */
     negOk = sansTxt || w < 0 || NEG_CTX.test(ctxT) || SIGNED_CTX.test(ctxT) || eqCtx(q), powOk = sansTxt || POW_CTX.test(ctxT);
-  if (w !== 0 && negOk && tol(v, -w)) return "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
+  /* 15.12 (lecture critique 11e ch. 3, n° 9 : « règles des signes » pour −3 quand on demande la distance OF, repère de l'espace) */
+  if (w !== 0 && negOk && tol(v, -w)) return w > 0 && /(calcule la|à quelle) distance/i.test(q.q) ? "Une distance est toujours positive." : "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
   const tolK = (x, y, f) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 * f : 0, 1e-6 * Math.max(Math.abs(y), 1e-300));
   for (const k of [1, 2, 3]) if (w !== 0 && (tolK(v, w * 10 ** k, 10 ** k) || tolK(v, w / 10 ** k, 10 ** -k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
   if (w !== 0 && Math.abs(w) !== 1 && tol(v, 1 / w)) return "Tu as inversé : c'est l'inverse de la bonne réponse (numérateur et dénominateur échangés ?).";

@@ -345,8 +345,8 @@
           { ctx: "lath", fig: FIG.pyramid(c + " cm", "h = " + h, { apo: "a" }), guide: [GS("Apothème (Pythagore avec le demi-côté) ?", a, M(a) + " cm."), GS("Aire latérale ?", 2 * c * a, M(2 * c * a) + " cm².")],
             traps: [TR(2 * c * h, "Les faces ont pour hauteur l'apothème, pas la hauteur de la pyramide.")] }); },
       () => { const [c2, a, s] = pk([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15]]), c = 2 * c2; /* 14.12 (lecteur critique 11e ch3) : [4, 3, 5] retiré — apothème 3 < demi-côté 4, pyramide impossible */
-        return Qv("Une pyramide régulière à base carrée a des arêtes latérales de " + M(s) + " cm et un côté de base de " + M(c) + " cm. Calcule son aire totale (en cm²).", c * c + 2 * c * a, "Apothème (dans une face) : " + M("\\sqrt{" + s + "^2 - " + c2 + "^2} = " + a) + " cm ; total : " + M(c * c + " + " + 2 * c * a + " = " + (c * c + 2 * c * a)) + " cm².",
-          { ctx: "arete", fig: FIG.pyramid(c + " cm", "", { edge: s + " cm", apo: "a" }), guide: [GS("Dans une face, l'apothème coupe la base en deux : " + M(s + "^2 - " + c2 + "^2") + " = ?", a * a, M(a * a) + "."), GS("Apothème ?", a, M(a) + " cm."), GS("Aire totale ?", c * c + 2 * c * a, M(c * c + 2 * c * a) + " cm².")],
+        return Qv("Une pyramide régulière à base carrée a des arêtes latérales de " + M(s) + " cm et un côté de base de " + M(c) + " cm. Calcule son aire totale (en cm²).", c * c + 2 * c * a, "Apothème (dans une face) : " + M("\\sqrt{" + s + "^2 - " + c2 + "^2} = " + a) + " cm ; aire latérale " + M("4 \\cdot \\frac{" + c + " \\cdot " + a + "}{2} = " + 2 * c * a) + " cm², base " + M(c + "^2 = " + c * c) + " cm² ; total : " + M(c * c + " + " + 2 * c * a + " = " + (c * c + 2 * c * a)) + " cm².",
+          { ctx: "arete", fig: FIG.pyramid(c + " cm", "", { edge: s + " cm", apo: "a" }), guide: [GS("Dans une face, l'apothème coupe la base en deux : " + M(s + "^2 - " + c2 + "^2") + " = ?", a * a, M(a * a) + "."), GS("Apothème ?", a, M(a) + " cm."), GS("Aire latérale (4 faces) ?", 2 * c * a, M(2 * c * a) + " cm²."), GS("Base " + M(c + "^2") + " ?", c * c, M(c * c) + " cm²."), GS("Aire totale ?", c * c + 2 * c * a, M(c * c + 2 * c * a) + " cm².")], /* 15.12 (lecture n° 8) */
             traps: [TR(c * c + 2 * c * s, "L'arête n'est pas l'apothème : calcule l'apothème avec Pythagore."), TR(2 * c * a, "N'oublie pas la base.")] }); },
     ],
     3: [
@@ -437,9 +437,7 @@
           { ctx: "boule", fig: FIG.sphere("r = ?"), guide: [GS("Combien vaut " + M("r^3") + " ? (" + M(k + " \\cdot 3 : 4") + ")", r ** 3, M(r ** 3) + "."), GS(M("r") + " = ? (racine cubique)", r, M(r + "^3 = " + r ** 3) + ", donc " + M("r = " + r) + " cm.")], traps: [TR(r ** 3, "C'est " + M("r^3") + " : cherche le nombre dont le cube vaut " + M(r ** 3) + "."), TR(Math.sqrt(r ** 3), "C'est un cube : racine cubique, pas carrée.")] }); },
     ],
     3: [
-      () => { const a = pk([8, 10, 12, 15]), b = pk([4, 5, 6]), V = pk([96, 120, 150, 180, 240]), h = V / (a * b); if (h > 3 || h < 0.5) return null;
-        return Qv("Une piscine rectangulaire de " + M(a) + " m sur " + M(b) + " m doit contenir " + M(N(V)) + " m³ d'eau. Quelle doit être la profondeur de l'eau (en m, au centième) ?", h, M("h = " + V + " : (" + a + " \\cdot " + b + ") = " + V + " : " + a * b + " \\approx " + N(rd(h, 0.01))) + " m.",
-          { round: 0.01, ctx: "piscine", fig: FIG.box(a + " m", b + " m", "h = ?"), guide: [GS("Aire du fond ?", a * b, M(a * b) + " m²."), GS("Profondeur (au centième) ?", h, M(N(rd(h, 0.01))) + " m.", 0.01)], traps: [TR(V / a, "Tu as divisé par une seule dimension du fond : dans la formule du volume, par quoi multiplie-t-on la profondeur ?")] }); },
+      /* 15.12 : « piscine » (même calcul que le pavé du N1) retirée : plus servie en 11e depuis le 06.12 (poids) */
       () => { const r = pk([3, 4, 5, 6, 3.5]), L = pk([0.5, 1, 1.5, 0.75, 2]), V = L * 1000, h = V / (Math.PI * r * r);
         return Qv("Une boîte cylindrique de rayon " + cm(r) + " doit contenir " + M(N(L)) + " L. Quelle doit être sa hauteur (en cm, au dixième) ?", h, M(N(L) + "\\ \\text{L} = " + N(V)) + " cm³ ; " + M("h = \\frac{" + N(V) + "}{\\pi \\cdot " + N(r) + "^2} \\approx " + N(rd(h, 0.1))) + " cm.",
           { round: 0.1, ctx: "boite", fig: FIG.cylinder("r = " + N(r) + " cm", "h = ?"), guide: [GS("Volume en cm³ (1 L = 1000 cm³) ?", V, M(N(V)) + " cm³."), GS("Aire de la base (au centième) ?", Math.PI * r * r, M("\\pi \\cdot " + N(r) + "^2 \\approx " + N(rd(Math.PI * r * r, 0.01))) + " cm².", 0.01), GS("Hauteur (au dixième) ?", h, M(N(rd(h, 0.1))) + " cm.", 0.1)],
@@ -700,6 +698,7 @@ indicesForme("volmanq", {
   "isoler-r": "Isole d'abord r² (divise par π h), puis prends la racine carrée.",
   "cuve-eau": "Convertis d'abord le volume d'eau en m³ (1 m³ = 1000 L), puis divise par l'aire de la base.",
   "entonnoir": "On donne le diamètre : prends le rayon, puis écris la formule du volume du cône et isole la hauteur.",
+  "verre-cone": "Convertis la contenance en cm³ et prends le rayon, puis isole la hauteur dans la formule du cône.",
   "globe": "Calcule le volume de la boule et celui du cylindre (rayon = moitié du diamètre), puis compare-les ou additionne-les selon la question.",
   "cone-cyl-egal": "Le volume de sable ne change pas : calcule le volume du cône, puis cherche la hauteur du cylindre de même volume.",
 }, { des: 11 });

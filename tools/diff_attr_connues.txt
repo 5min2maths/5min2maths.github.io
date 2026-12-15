@@ -34,6 +34,7 @@ CH11|racprop|extraire-cubique
 CH11|racprop|extraire-cubique-grand
 CH11|racprop|produit-radicaux (N3)
 CH11|racprop|simplifier (N2)
+CH11|repere3d|centre-face
 CH11|simil|composee-plus
 CH11|simil|image-origine
 CH11|simil|longueur-image
@@ -55,6 +56,7 @@ CH11|thales|mat
 CH11|thales|papillon-dec
 CH11|volcone|pyr
 CH11|volcone|pyrrect
+CH11|volmanq|entonnoir
 CH12|absval|distance-sup
 CH12|absval|milieu
 CH12|affzero|develop
