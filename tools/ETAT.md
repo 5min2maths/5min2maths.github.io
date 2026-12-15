@@ -60,6 +60,10 @@ leçons : manipulation seulement dans la leçon, rappel = théorie, « 📖 leç
 Bilan du soir 15.12 (options recommandées CONFIRMÉES par l enseignant) : plafond 11e +14 Ko confirmé ; aireprisme-inv +0,5 Ko oui ;
 515² − 485² N3 gardé ; leçons 11e ≤ 5 défis ; −(2x + 8) retiré du N2 ; boutons +/− ≠ geste ; polyreg triangulation N1 → N2 ; non entiers selon 13.12 ;
 « distance toujours positive » toutes classes ; verre conique N3 : autre contexte ; réponses TeX équivalentes acceptées ; touche sin 4e : vacances.
+(e) PRÉSENTATIONS PARENTS ET ENSEIGNANTS (enseignant, 15.12 soir : « il faudra insister sur tous ces angles ») : y expliquer le squelette
+(5 moments, échafaudage qui se retire) et ses appuis (recherche : entrelacement, exemple résolu, effet de rappel ; Singapour : modèle en barres ;
+réflexion : première ligne fausse, Qui a raison ?), gratuit et sans pression ; SEULEMENT ce qui est réalisé et fusionné (jamais de promesse).
+AGENTS : 2 en parallèle (15.12 soir : « 2 agents dès qu'un a fini ») ; le premier des 3 de ce soir qui finit n'est pas remplacé ; ensuite on relance pour en garder 2.
 /contenu ensuite : ENTRELACEMENT (Révision, Jour J) puis pistes asiatiques, exemple résolu jumeau, estimation (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
 
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
