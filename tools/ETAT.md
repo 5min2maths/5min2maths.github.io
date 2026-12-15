@@ -60,7 +60,7 @@ leçons : manipulation seulement dans la leçon, rappel = théorie, « 📖 leç
 Bilan du soir 15.12 (options recommandées CONFIRMÉES par l enseignant) : plafond 11e +14 Ko confirmé ; aireprisme-inv +0,5 Ko oui ;
 515² − 485² N3 gardé ; leçons 11e ≤ 5 défis ; −(2x + 8) retiré du N2 ; boutons +/− ≠ geste ; polyreg triangulation N1 → N2 ; non entiers selon 13.12 ;
 « distance toujours positive » toutes classes ; verre conique N3 : autre contexte ; réponses TeX équivalentes acceptées ; touche sin 4e : vacances.
-/contenu ensuite : pistes asiatiques (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
+/contenu ensuite : ENTRELACEMENT (Révision, Jour J) puis pistes asiatiques, exemple résolu jumeau, estimation (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
 
 **ORDRE DÉCIDÉ LE 13.12 (enseignant « oui réordonne la file », priorité MUST)** — prime sur la numérotation ci-dessous :
 (1) ~~0 TRI11~~ FAIT 13.12 (planches 11e VALIDÉES par l'enseignant 13.12 ; eqverif en rappel 11e laissé tel quel, enrichi à l'audit 10e) : 9 cartes + eqverif combien-x2 hors N3 en 11e (planche contenu_12-12_soir : OK, commentaire « ça peut pas être
