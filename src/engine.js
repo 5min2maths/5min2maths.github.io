@@ -1486,6 +1486,10 @@ const Engine = {
     /* 01.12 (commentaire de l'auteur croissance-4 : « Ajouter ln à la calculatrice ») : question qui passe par ln ou e^…
        (énoncé ou corrigé) et calcul permis : touches « ln » et « eˣ » au clavier de calcul (keysFor, src/app.js). */
     if (/\\ln\b|e\^\{|\\exp\b/.test(txt0 + " " + String(q.sol || ""))) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && ((sp.kind === "value" && !sp.final && !sp.sci) || sp.kind === "expr")) sp.lnKeys = true; }); /* 02.12 (commentaire de l'auteur lnexp-1 : « pas de touche e ») : aussi les réponses en expression (dérivées, primitives) */
+    /* 15.12 (commentaire de l'auteur primitives-1-kc1 : « pas de touche sin sur le pad ») : réponse en EXPRESSION qui contient
+       sin, cos ou tan (primitives, dérivées) : touches sin, cos, tan au pavé (keysFor, src/app.js), en radians (pas trigKeys,
+       qui lit des degrés). */
+    [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "expr" && /\b(sin|cos|tan)\b/.test(String(sp.expr || ""))) sp.fnTrig = true; });
     /* 01.12 (commentaire de l'auteur proba-1 : « accepter pourcentage, mettre touche pourcentage » ; décision du 30.11 : réponses
        en % acceptées en probabilités) : probabilité attendue entre 0 et 1 → « 86 % » accepté (checkAnswer) et touche « % » au pavé. */
     if (/^(proba|probaxiomes|probarbre|condbayes|binomiale)$/.test(id)) [q.spec, ...(q.parts || []).map((x) => x.spec)].forEach((sp) => { if (sp && sp.kind === "value" && !sp.frac && isFinite(sp.value) && sp.value > 0 && sp.value < 1) sp.pctOk = true; });
