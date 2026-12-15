@@ -1134,8 +1134,8 @@ html.ecran-ordi { scrollbar-gutter: stable; }
 .two-counts b { color: var(--ink); }
 .yp-gems, .yp-row .yp-n { color: var(--gold-ink); background: var(--gold-soft); padding: 0 4px; border-radius: 4px; font-weight: 700; }
 /* 28.11 (décision pépites seul score) : carte « Mon niveau » de Mon butin ; jauge bleue (pas d'or : le niveau n'est pas un score) */
-.niv-card h3 { margin: 0; }
-.niv-card .spark { width: 100%; height: 48px; }
+.niv-card h3, .week-niv h3 { margin: 0; }
+.niv-card .spark, .week-niv .spark { width: 100%; height: 48px; }
 .niv-num { white-space: nowrap; font-size: max(0.75rem, 12px); }
 .all-ch { min-height: 44px; padding: 0 6px; } /* 28.11 : zone tactile */
 
@@ -1421,3 +1421,9 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 
 /* 14.12 soir : valeurs d'une liste dans un énoncé (listBreak, src/generators.js) : étiquettes, jamais coupées */
 .qtext .qtag { display: inline-block; white-space: nowrap; padding: 0 8px; margin: 2px 1px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper, #fff); }
+
+/* 15.12 : « Ma semaine » regroupe la semaine dernière et « Mon niveau » (traits de séparation) */
+.week-card .week-prev, .week-card .week-niv { border-top: 1px dashed var(--line); padding-top: 12px; }
+.week-card .week-niv .eyebrow { margin: 0; }
+.week-card .week-prev .week-days { flex-wrap: wrap; gap: 0 8px; }
+.week-card .week-prev .week-days > * { white-space: nowrap; }

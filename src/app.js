@@ -767,7 +767,9 @@ function niveauOf(st) {
   const r = st.elo.r, gap = r - ref, mot = NIVEAUX.filter(([at]) => gap >= at).pop()[1];
   return { r, mot, i: NIVEAUX.findIndex(([, m]) => m === mot), ref, titre: /^au /.test(mot) ? "A" + mot.slice(1) : "Niveau " + mot /* « Au niveau attendu », « Niveau solide » */, pct: Math.max(4, Math.min(100, Math.round(((gap + 450) / 750) * 100))) };
 }
-function niveauCard() {
+/* 15.12 : « Mon niveau » devient la fin de la carte « Ma semaine » (weekCard) : niveauBody = son contenu, sans carte. */
+function niveauCard() { return `<div class="card flat stack niv-card" id="mon-niveau">${niveauBody()}</div>`; }
+function niveauBody() {
   const e = state.elo, nv = niveauOf(state), log = e.log || [], today = day();
   const at = (d) => { const L = log.filter((x) => x[0] <= d); return L.length ? L[L.length - 1][1] : null; };
   /* une valeur par semaine, 8 semaines au plus (la courbe ne suit pas chaque séance) */
@@ -782,11 +784,11 @@ function niveauCard() {
   }
   const prov = Engine.isProvisional(state) ? ` <span class="badge">se précise</span>` : "";
   /* 28.11 (enseignant : Mathélo trop discret, « en fin de phrase en gris ») : ligne à part, nombre surligné en jaune */
-  return `<div class="card flat stack niv-card" id="mon-niveau"><div class="eyebrow">📈 Mon niveau</div><h3>${esc(nv.titre)}${prov}</h3>
+  return `<div class="eyebrow">📈 Mon niveau</div><h3>${esc(nv.titre)}${prov}</h3>
     <p class="niv-elo">Ton Mathélo actuel : <span class="mark">${e.r}</span></p>
     <span class="pbar niv-bar" role="img" aria-label="${esc(nv.titre)}"><i style="width:${nv.pct}%"></i></span>
     <p class="small">${evo}</p>${spark}
-    <p class="small muted">Ton niveau suit tes réponses : il monte et descend, c'est normal. Ton grade, lui, monte avec tes pépites, qui ne se perdent jamais.</p></div>`;
+    <p class="small muted">Ton niveau suit tes réponses : il monte et descend, c'est normal. Ton grade, lui, monte avec tes pépites, qui ne se perdent jamais.</p>`;
 }
 // Grades de l'année (25.11, décision de l'enseignant « Progrès de l'année ») : l'échelle de ⛏️ Prospecteur (🌱 Pousse avant le 09.12, décision de l'enseignant du 08.12) à 🌟 Légende se
 // parcourt PAR CLASSE et RECOMMENCE CHAQUE ANNÉE (rentrée au 15 août, ou changement de classe). On monte avec des points
@@ -964,7 +966,17 @@ function eloHintCard() {
   return `<div class="card flat stack elo-hint"><p class="small"><b>📈 Mathélo</b> = ton niveau. Ton <b>grade</b>, lui, monte avec tes pépites de l'année (séances, réussites) : tu es ${g.ic} ${g.name}${g.next ? `, le prochain est ${g.next.ic} ${g.next.name}` : ""}.</p>
     <div class="row"><button class="btn-ghost small" id="elohok">Compris</button><button class="btn-ghost small" id="elohmore">Voir tous les grades</button></div></div>`;
 }
+/* 15.12 (enseignant : « une seule carte Ma semaine », même information à trois endroits) : la semaine dernière (jours,
+   questions, régularité) est une ligne de « Ma semaine » (Mon butin), toute la semaine ; plus de carte sur l'accueil. */
+function lastWeek() {
+  const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7, mon = addDays(day(), -dow), from = addDays(mon, -7), to = addDays(mon, -1);
+  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && Engine.practiced(x));
+  if (!H.length) return null;
+  const n = H.reduce((a, x) => a + x.n, 0);
+  return { days: H.length, n, msg: H.length >= 5 ? "Superbe régularité, continue comme ça !" : H.length >= 3 ? "Bonne régularité. Essaie d'ajouter un jour cette semaine." : "Chaque jour compte : vise 3 jours cette semaine." };
+}
 // Bilan de la semaine passée (21.11) : du lundi au mercredi, une fois par semaine, si l'élève a pratiqué.
+// 15.12 : plus affiché (repris dans « Ma semaine », weekCard) ; gardé pour mémoire, inutilisé.
 function weekRecapCard() {
   const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7; // 0 = lundi
   if (dow > 2 || state.recapSeen === weekKey()) return "";
@@ -1073,7 +1085,7 @@ function screenHome() {
   const dots = { prob: !!wp && !wpDone, test: prep && left <= 3, prog: (state.badgesNew || []).length > 0 };
   save();
   const panels = {
-    today: () => `${resumeCard()}${weekRecapCard()}${backupCard()}${streakNudge()}${prepTodayCard()}${carnetCard(false)}<div class="card stack mode-school"><div class="eyebrow">🎒 Mode scolaire · au rythme de ton cours en classe${done ? " · séance faite, tu peux en refaire une" : ""}</div>
+    today: () => `${resumeCard()}${backupCard()}${streakNudge()}${prepTodayCard()}${carnetCard(false)}<div class="card stack mode-school"><div class="eyebrow">🎒 Mode scolaire · au rythme de ton cours en classe${done ? " · séance faite, tu peux en refaire une" : ""}</div>
       <div class="fmt-box stack"><div class="spread"><span class="eyebrow">Aujourd'hui</span><button class="btn-ghost small" id="other">🔁 Changer de format</button></div>
         <h3>${FORMATS[fmt].label}</h3><p class="small muted">${Engine.fmtText(state, fmt)}</p></div>
       <button class="btn-primary btn-big" id="go">${done ? "Encore une séance" : "C'est parti"}</button>${nowCard()}</div>
@@ -1089,7 +1101,7 @@ function screenHome() {
   // 22.11 : accueil à cases (maquette design/maquette_accueil.html) ; chaque case ouvre une page « ← Accueil ».
   panels.carnet = () => carnetCard(true) || `<div class="card flat stack"><div class="eyebrow">✨ À polir</div><p class="small muted">Rien à polir : bravo ! Chaque question ratée devient une pépite brute, rangée ici : réussis-la plus tard et elle est polie.</p>${carnetWeekN() ? `<p class="small carnet-week">${carnetWeekTxt()}</p>` : ""}</div>`;
   // 22.11 : « Ma fiche » (src/fiche.js) : une fiche par chapitre derrière Progrès. Retirée le 23.11 (branche archive/fiche) : inactif sans fiche.js.
-  panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${niveauCard()}${newBadgesCard()}${minCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${progCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
+  panels.prog = () => `${weekCard()}<div class="card flat stack grades-go"><button type="button" class="btn-sec" id="gradesgo">🏅 Mes grades</button></div>${newBadgesCard()}${minCard()}${typeof ficheProgCard === "function" ? ficheProgCard() : ""}${progCard()}${typeof parentCard === "function" ? parentCard() : ""}`; /* 24.11 : espace parent (src/parents.js) */
   if (!panels[homeTab]) homeTab = "today";
   if (homeTab !== "today" && homeTab !== "carnet" && !Chap.ok(null)) return Chap.need(null, screenHome); /* 08.12 : La mine, Jour J, Mon butin (compétences) : tous les chapitres de la classe */
   const fc = flameChip; flameChip = false; /* 28.11 (animations, n° 4) : la flamme de l'en-tête grossit une fois après la hausse du filon */
@@ -1117,7 +1129,7 @@ function screenHome() {
     const prepNow0 = prep && !paused && !(state.prep.log || {})[today] && prepKind() !== "mock";
     const banner = [resumeCard(), prepNow0 ? prepTodayCard() : "", joker ? nudge : ""].find((x) => x) || "";
     const ios = iosStoreCard(); /* 26.11 : stockage sur iPhone, à la place du rappel de sauvegarde (une seule carte) */
-    const below = [prepNow0 ? "" : prepTodayCard(), weekRecapCard(), ios || backupCard(), joker ? "" : nudge, eloHintCard()].join("");
+    const below = [prepNow0 ? "" : prepTodayCard(), ios || backupCard(), /* 15.12 : bilan de la semaine dernière → « Ma semaine » (Mon butin) */ joker ? "" : nudge, eloHintCard()].join("");
     /* Série perdue (26.11, même revue) : une phrase dans la carte de séance, le jour du retour seulement. */
     const lostK = s.count >= 1 && !alive && s.last ? s.last : null; /* 26.11 soir (revue d'un testeur : « 0 j » sans un mot après une absence) : dès 1 jour */
     if (lostK && (!state.lostSeen || state.lostSeen.k !== lostK)) { state.lostSeen = { k: lostK, d: today }; save(); }
@@ -4098,8 +4110,13 @@ function weekCard() {
   const first = w.first.length ? `<div class="small">🆕 ${isFR() ? plur(w.first.length, "premier niveau de maîtrise", "premiers niveaux de maîtrise") : plur(w.first.length, "première note", "premières notes")}</div>` : "";
   const fixed = w.fixed ? `<div class="small">✨ ${plur(w.fixed, "pépite polie", "pépites polies")} (erreurs réussies à nouveau)</div>` : "";
   const calm = !ups && !cons && !auto && !first && !fixed ? `<p class="small muted">${w.days ? (isFR() ? "Pas encore de niveau de maîtrise en hausse : les niveaux bougent au fil des réponses, chaque séance compte." : "Pas encore de note en hausse : les notes bougent au fil des réponses, chaque séance compte.") : "Pas encore de séance ces 7 derniers jours : une séance de quelques minutes suffit pour reprendre."}</p>` : "";
+  /* 15.12 (enseignant : une seule carte) : la semaine dernière (ex-carte « 📅 Ta semaine dernière » de l'accueil) et « Mon niveau »
+     (ex-carte séparée de Mon butin) sont dans « Ma semaine » ; id « mon-niveau » gardé (lien « Ton niveau monte ! » du bilan). */
+  const lw = typeof state !== "undefined" && state && state.history ? lastWeek() : null;
+  const prev = lw ? `<div class="week-prev"><div class="week-days"><span>📅 Semaine dernière</span><b>${lw.days} jour${lw.days > 1 ? "s" : ""} · ${lw.n} question${lw.n > 1 ? "s" : ""}</b></div><p class="small muted">${lw.msg}</p></div>` : "";
+  const niv = state && state.elo && state.profile ? `<div class="week-niv stack" id="mon-niveau">${niveauBody()}</div>` : "";
   return `<div class="card stack week-card"><div class="spread"><span class="eyebrow">📈 Ma semaine</span><span class="small muted">7 derniers jours</span></div>
-    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}</div>`;
+    <div class="week-days"><span>Jours actifs</span><b>${w.days} / 7</b></div>${ups}${cons}${auto}${first}${fixed}${calm}${w.since ? `<p class="small muted">Notes comparées depuis le ${ddmm(w.since)}, début du suivi.</p>` : ""}${prev}${niv}</div>`;
 }
 
 // Bilan par notion (21.11, amélioration UX 6) : ce qui est acquis aujourd'hui, ce qui reviendra, au lieu d'une simple liste.
