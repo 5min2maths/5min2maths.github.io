@@ -835,7 +835,9 @@ const FORMATS = {
      VISU_GAP jours (Engine.visuPick) ; seulement les visualisations contrôlées en plein écran (VISU.FORMAT, src/visu.js). */
   visu: { label: "🎬 Visualisation", slots: ["app", "app", "app"], text: "Une animation, puis 3 questions." },
 };
-const WEEK = { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 };
+/* 15.12 (enseignant) : « ⚖️ Mixte » (automatisme, application, défi) = séance par défaut ; les autres formats plus rares
+   (répartition sur 4 semaines simulées : tools/archive/app_commentaires_15-12.md). Avant : { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 }. */
+const WEEK = { mixte: 5, defi: 1, auto: 1, app: 1, revision: 1, visu: 1 };
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
 
 // ---------- Mathélo : score de type Elo ----------
@@ -1974,9 +1976,9 @@ const Engine = {
       let vp = null;
       if (f === "visu" && (state.placedOn === today || !(vp = this.visuPick(state, today)))) continue;
       let sc = WEEK[f] - log.filter((x) => x.f === f).length;
-      if (vp && vp.pri === 0 && this.nowActive(state) && addDays(state.now.since, 7) > today) sc += 1.5;
+      if (vp && vp.pri === 0 && this.nowActive(state) && addDays(state.now.since, 7) > today) sc += 4.2; /* 15.12 : 1,5 → 4,2 avec Mixte à 5 (début de chapitre : visualisation souvent en tête, comme avant) */
       else if (vp && vp.pri <= 1) sc += 1;
-      if (yesterday && yesterday.f === f) sc -= 3;
+      if (yesterday && yesterday.f === f) sc -= f === "mixte" ? 1 : 3; /* 15.12 : Mixte (par défaut) peut revenir le lendemain */
       if (f === "revision") sc += due >= 4 && !recentRev ? 1 : due >= 4 ? 0 : -1;
       if (f === "defi" && !this.eligible(state).some((id) => hasProb(id) && this.isRecent(state, id))) sc -= 0.5;
       /* 26.11 (adaptivité) : élève sous le plancher : le défi du jour (un problème de niveau 4) revient moins souvent */
