@@ -370,8 +370,8 @@ try {
   /* ---- 11. « Mes compétences » MP : badges repliés après les objectifs ; « Me tester » compact ---- */
   {
     fresh({ system: "CH", grade: 13, track: "mp" }); screenCompsRef();
-    const det = app.querySelector("details.bdg-sec"), first = app.querySelector(".rcomp");
-    ok(det && !det.open && first && (first.compareDocumentPosition(det) & Node.DOCUMENT_POSITION_FOLLOWING), "badges non repliés ou avant les objectifs");
+    /* 15.12 : « Mes badges » fondus dans les minéraux (vitrine de Mon butin) : plus de section de badges ici */
+    ok(!app.querySelector("details.bdg-sec") && app.querySelector(".rcomp"), "badges encore affichés dans Ma progression");
     const b = app.querySelector(".rtest[data-code='S3.FA.01']"); b.click();
     const eb = app.querySelector(".eyebrow").textContent;
     ok(!/fonction affine/.test(eb) && /Me tester/.test(eb) && /fonction affine/.test((app.querySelector(".eb-sub") || {}).textContent || ""), "en-tête de « Me tester » : " + eb);

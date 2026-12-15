@@ -554,7 +554,7 @@ function chgWarn() {
   if (!cl) return "";
   const pts = ypPts();
   return `<div class="card flat chg-warn" role="note"><b>${pays ? "Changer de pays" : "Changer de classe"} : ta progression repart de zéro.</b>
-    <p class="small">« Je sais… » (Ma progression), filon, pépites à polir, badges et niveau recommencent.${pts ? ` Tes ${nbFmt(pts)} pépites de ${esc(classTag(p))} sont mises de côté : elles reviennent si tu reprends cette classe cette année.` : ""} Tes minéraux, tes réglages et tes notes de compétences sont gardés.</p></div>`;
+    <p class="small">« Je sais… » (Ma progression), filon, pépites à polir, facettes des minéraux et niveau recommencent.${pts ? ` Tes ${nbFmt(pts)} pépites de ${esc(classTag(p))} sont mises de côté : elles reviennent si tu reprends cette classe cette année.` : ""} Tes minéraux, tes réglages et tes notes de compétences sont gardés.</p></div>`;
 }
 function screenLevel() {
   /* 25.11 soir : profil France sur un appareil sans l'aperçu activé (SYSTEMS.FR masqué) : le système de l'élève reste disponible. */
@@ -1082,7 +1082,7 @@ function screenHome() {
   const s = state.streak, alive = s.last === today || s.last === addDays(today, -1) || (s.last === addDays(today, -2) && Engine.jokerFree(state)), wp = Engine.weeklyProblem(state), fmt = Engine.todayFormat(state);
   const wpDone = wp && state.weeklyDone === weekKey(), prep = Engine.prepActive(state);
   const left = prep ? Math.round((new Date(state.prep.date) - new Date(today)) / 864e5) : null;
-  const dots = { prob: !!wp && !wpDone, test: prep && left <= 3, prog: (state.badgesNew || []).length > 0 };
+  const dots = { prob: !!wp && !wpDone, test: prep && left <= 3, prog: false /* 15.12 : plus de badges annoncés */ };
   save();
   const panels = {
     today: () => `${resumeCard()}${backupCard()}${streakNudge()}${prepTodayCard()}${carnetCard(false)}<div class="card stack mode-school"><div class="eyebrow">🎒 Mode scolaire · au rythme de ton cours en classe${done ? " · séance faite, tu peux en refaire une" : ""}</div>
@@ -1449,7 +1449,7 @@ function screenSettings() {
   document.getElementById("tuto").onclick = () => screenTuto(screenSettings, "reglages"); /* 29.11 : prise en main rejouable */
   document.getElementById("level").onclick = () => { draft = { ...state.profile, keepSys: true }; screenLevel(); };
   document.getElementById("r1").onclick = () => {
-    document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, badges, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
+    document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, minéraux, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
     document.getElementById("r2").onclick = () => { Store.clear(); try { localStorage.removeItem("m2m-device"); localStorage.removeItem("m2m-ping"); localStorage.removeItem(ERRLOG_KEY); } catch (e) {} state = null; uiApply(); screenWelcome(); };
     document.getElementById("r3").onclick = screenSettings;
   };
@@ -1649,9 +1649,8 @@ function screenProgress(openLabel) {
       <div class="pg-thin">${T.chs.length === 1 ? chap(T.chs[0], chs.indexOf(T.chs[0]), true) /* thème d'un seul chapitre : chapitre ouvert dans le thème (un geste) */ : T.chs.map((c) => chap(c, chs.indexOf(c))).join("")}</div></details>`; }).join("") : year.map((c) => chap(c, chs.indexOf(c))).join("")}
   ${others.length ? `<details class="card flat pg-others"><summary class="small"><b>${fr ? "Autres attendus du programme" : "Autres compétences du programme"}</b> (${others.length})</summary><p class="small muted">${fr ? "Travaillés en classe (constructions, démonstrations, programmation…) ou hors des chapitres de l'app." : "Travaillées en classe (démonstrations, constructions, représentations…) ou hors des chapitres de l'app."}</p>${others.map(refLine).join("")}</details>` : ""}
   ${olds.length ? `<details class="olds pg-olds${olds[0].rev ? " pg-rev" : ""}"${olds.some((c) => c.now || c.label === openLabel) ? " open" : ""}><summary>${olds[0].rev ? `Révision : ce que tu as appris avant (${olds.reduce((a, c) => a + c.rows.length, 0)} « Je sais… »)<span class="small muted pg-rev-n">Pas compté dans ton année.</span>` : `Chapitres des années précédentes (${olds.length})`}</summary>${olds.map((c) => chap(c, chs.indexOf(c))).join("")}</details>` : ""}
-  ${badgesSection()}
-  <button class="btn-primary btn-big" id="back">Retour</button>`);
-  ecranCols(); bindBadges(app);
+  <button class="btn-primary btn-big" id="back">Retour</button>`); /* 15.12 : « Mes badges » fondus dans les minéraux (facettes, géodes : vitrine de Mon butin) */
+  ecranCols();
   app.querySelectorAll(".jstest").forEach((b) => (b.onclick = () => jsTest(...ROWS[+b.dataset.k])));
   app.querySelectorAll(".rtest").forEach((b) => (b.onclick = () => { const r = Referentiel.find(p, b.dataset.code), ps = Referentiel.plan(p, r); if (ps.length) jsTestPlan(ps, { label: r.label, code: r.code, cid: Referentiel.cids(r)[0], before: Referentiel.note(state, r), forms: r.forms || null }); }));
   app.querySelectorAll(".pg-prep").forEach((b) => (b.onclick = () => prepChapter(chs[+b.dataset.i])));
@@ -1702,13 +1701,20 @@ function minAward() {
   if (session.weekly) Mineraux.onWeekly(state, weekKey());
   const fresh = Mineraux.check(state); save();
   session.minFresh = fresh.length; /* 12.12 : moment de fierté (bilan : « Envoyer l'app à un copain ») */
+  /* 15.12 : facettes gagnées notées en fin de séance (jamais perdues ; silencieuses : visibles dans la vitrine) */
+  const fac = () => { try { Badges.check(state); const c = Mineraux.ctx(state); Mineraux.L.forEach((x) => MinVue.facets(state, x, c)); save(); } catch (e) {} };
+  if (typeof MinVue !== "undefined") fac(); else if (typeof window.loadPack === "function") window.loadPack("x").then(fac, () => {});
   if (!fresh.length) return;
   const go = () => setTimeout(() => MinVue.toast(fresh), 900);
   if (typeof MinVue !== "undefined") go(); else if (typeof window.loadPack === "function") window.loadPack("x").then(go, () => {});
 }
 
 // ---------------- Badges ----------------
-function newBadgesCard() {
+/* 15.12 (enseignant : badges fondus dans les minéraux, « cristal qui pousse ») : plus de carte « Nouveau badge » ni de point sur
+   Mon butin ; les badges restent calculés (Badges.check, state.badges) : ce sont les premières facettes des minéraux communs
+   et les cristaux des géodes (src/mineraux.js, MinVue.facets / geodes). Aucune notification à chaque facette. */
+function newBadgesCard() { if ((state.badgesNew || []).length) { state.badgesNew = []; save(); } return ""; }
+function newBadgesCardAvant() {
   const ids = (state.badgesNew || []).filter((id, i, a) => a.indexOf(id) === i), L = Badges.list(state);
   if (!ids.length) return "";
   state.badgesNew = []; save();
@@ -1826,7 +1832,7 @@ function screenPrivacy(back) {
   <p class="muted">Pas de compte, pas de nom, pas d'adresse e-mail. Ta progression reste sur ton appareil.</p>
   <div class="card flat"><b>Ton choix :</b> ${statsAsked() ? (statsOk() ? "tu aides à améliorer l'app (statistiques anonymes envoyées)." : "rien n'est envoyé (sauf les commentaires 💬 que tu écris toi-même).") : "pas encore choisi : rien n'est envoyé tant que tu n'as pas dit oui."} Modifiable dans les Réglages.</div>
   <div class="card flat stack"><b>Ce qui reste sur ton appareil</b>
-  <ul class="plain"><li>Ta progression : tes pépites et ton grade, tes « Je sais… » et ${isFR() ? "tes niveaux de maîtrise" : "tes notes"}, tes badges, ton Mathélo, l'historique de tes réponses.</li>
+  <ul class="plain"><li>Ta progression : tes pépites et ton grade, tes « Je sais… » et ${isFR() ? "tes niveaux de maîtrise" : "tes notes"}, tes minéraux, ton Mathélo, l'historique de tes réponses.</li>
   <li>Un journal des 3 dernières erreurs techniques de l'app (message court, endroit dans le code, version, jour ; rien sur toi) : il ne part avec les statistiques que si tu as dit oui.</li>
   <li>Rien de tout cela n'est envoyé (sauf ce qui est décrit ci-dessous, question par question, sans rien qui te désigne). Le code de sauvegarde, lui aussi, n'est envoyé nulle part : c'est toi qui le gardes.</li></ul></div>
   <div class="card flat stack"><b>Ce qui est envoyé, de façon anonyme</b>
@@ -1869,7 +1875,7 @@ function screenLegal(back) {
   ${sec("2. À quoi servent les données ?", `<p>Uniquement à améliorer l'app pendant sa phase de test : compter combien de personnes l'utilisent, repérer les questions mal posées, trop difficiles ou mal corrigées, ajuster la durée des séances, réparer les erreurs techniques, proposer les notions dans l'ordre où elles se font en classe.</p>
   <p class="small muted">Pas de publicité, pas de revente, pas d'évaluation des élèves : les données ne servent pas à noter ni à juger qui que ce soit.</p>`)}
   ${sec("3. Quelles données ?", `<p><b>Jamais demandé :</b> nom, prénom, adresse e-mail, numéro de téléphone, école, compte. Il n'y a pas d'inscription.</p>
-  <p><b>Gardé seulement sur l'appareil</b> (stockage local du navigateur) : la progression (pépites et grades, « Je sais… » et notes, badges, Mathélo, historique des réponses), les réglages d'affichage, et un identifiant tiré au hasard, propre à l'appareil.</p>
+  <p><b>Gardé seulement sur l'appareil</b> (stockage local du navigateur) : la progression (pépites et grades, « Je sais… » et notes, minéraux, Mathélo, historique des réponses), les réglages d'affichage, et un identifiant tiré au hasard, propre à l'appareil.</p>
   <p><b>Envoyé vers un tableau tenu par l'éditeur</b> (Google Sheets), avec cet identifiant :</p>
   <ul class="plain"><li>l'ouverture de l'app (au plus une fois par jour), le début et la fin de chaque séance, avec la date, la classe (par exemple « ${exClasse()} »), le format, le nombre de questions, le score et la durée ;</li>
   <li>pour chaque question ou rappel de cours : son code, le résultat (trouvé ou non, du premier coup ou non, quitté), le temps passé, l'aide utilisée et la première réponse fausse (un nombre ou un calcul ; des mots sont remplacés par « [texte] ») ;</li>
@@ -1910,7 +1916,7 @@ async function screenBackup() {
   if (!code) { h(`${brand}<div class="card flat"><p>Impossible de créer le code sur ce navigateur.</p></div><button class="btn-primary btn-big" id="back">Retour</button>`); document.getElementById("back").onclick = screenHome; return; }
   const url = Backup.url(code), qr = url.length <= 2000 ? QR.svg(url) : "";
   h(`${brand}<h2>Sauvegarder <span class="mark">ma progression</span></h2>
-  <p class="muted">Ce code contient toute ta progression : pépites et grade, « Je sais… » et notes, badges, Mathélo. Rien n'est envoyé sur Internet. Garde-le pour changer de téléphone ou continuer sur un ordinateur.</p>
+  <p class="muted">Ce code contient toute ta progression : pépites et grade, « Je sais… » et notes, minéraux, Mathélo. Rien n'est envoyé sur Internet. Garde-le pour changer de téléphone ou continuer sur un ordinateur.</p>
   ${qr ? `<div class="card flat stack center"><b>Sur un autre appareil</b><span class="small muted">Scanne ce QR code avec l'appareil photo : l'app s'ouvre et propose de reprendre ta progression.</span><div class="qrwrap">${qr}</div></div>` : ""}
   <div class="card flat stack"><b>Ou garde le code</b><span class="small muted">Envoie-le-toi (message, mail) ou colle-le dans tes notes. Le code d'aujourd'hui remplace les anciens.</span>
   <textarea class="code-box" readonly rows="4">${code}</textarea>
@@ -1941,8 +1947,8 @@ function screenRestore(code) {
     const box = document.getElementById("prev");
     let s;
     try { s = await Backup.decode(document.getElementById("code").value); } catch (e) { box.innerHTML = '<div class="card flat"><b>Code illisible.</b><p class="small muted">Vérifie qu\'il est complet (copie-le en entier).</p></div>'; return; }
-    const nb = Object.keys(s.badges || {}).length, days = s.bc ? s.bc.days : s.history.length;
-    box.innerHTML = `<div class="card flat stack"><b>Progression trouvée</b><span>${SYSTEMS[s.profile.system].label} · ${gradeName(s.profile)} ${s.yp && s.yp.pts ? ` · ${NUG_IC} ${nbFmt(s.yp.pts)} pépite${s.yp.pts > 1 ? "s" : ""}` : ""} · Mathélo ${s.elo.r} · ${days} jour${days > 1 ? "s" : ""} d'entraînement · ${nb} badge${nb > 1 ? "s" : ""}</span>
+    const nb = Object.keys((s.mineraux && s.mineraux.got) || {}).length, days /* 15.12 : minéraux (les badges sont des facettes) */ = s.bc ? s.bc.days : s.history.length;
+    box.innerHTML = `<div class="card flat stack"><b>Progression trouvée</b><span>${SYSTEMS[s.profile.system].label} · ${gradeName(s.profile)} ${s.yp && s.yp.pts ? ` · ${NUG_IC} ${nbFmt(s.yp.pts)} pépite${s.yp.pts > 1 ? "s" : ""}` : ""} · Mathélo ${s.elo.r} · ${days} jour${days > 1 ? "s" : ""} d'entraînement · ${nb} minéra${nb > 1 ? "ux" : "l"}</span>
     ${state && state.placed ? '<span class="small">Elle remplacera la progression de cet appareil.</span>' : ""}<button class="btn-primary" id="ok">Reprendre cette progression</button></div>`;
     document.getElementById("check").style.display = "none";
     document.getElementById("ok").onclick = () => { if (!s.a11y && state && state.a11y) s.a11y = state.a11y; state = s; save(); uiApply(); history.replaceState(null, "", location.pathname); toast("Progression reprise."); screenHome(); };
