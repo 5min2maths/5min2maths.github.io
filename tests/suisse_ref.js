@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1776979405, "10college": 2056309890, "11college": -314632760, "12college": 327738245, "13college": 725660526, "14college": 947950570, "15college": 785161029, "12mp": -1903765819, "13mp": -982622533, "14mp": -859352963, "15mp": 1994990553}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1776979405, "10college": -977162446, "11college": -314632760, "12college": 327738245, "13college": 725660526, "14college": 947950570, "15college": 785161029, "12mp": -1903765819, "13mp": -982622533, "14mp": -859352963, "15mp": 1994990553}, per: {
   "10college|affine": 681372230,
   "10college|agrand": -1385573142,
   "10college|aire1": 632955164,
@@ -34,11 +34,11 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1776979405, "10college"
   "10college|fracadd": -628315539,
   "10college|fracconv": 1281340421,
   "10college|fracmul": 1396052515,
-  "10college|fracops": 374198986,
+  "10college|fracops": -1394982515,
   "10college|fracper": -958716493,
   "10college|fracrep": 902480025,
   "10college|fracsimp": -265931734,
-  "10college|fractout": -1792165307,
+  "10college|fractout": 1317322654,
   "10college|grandmanq": 1293241004,
   "10college|isom": -982029407,
   "10college|litconv": -2066145761,
