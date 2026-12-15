@@ -3421,3 +3421,18 @@ indicesForme("tabval", {
     "verres-cyl": "Volume de la carafe en cL, puis combien de verres complets ?",
     vidange: "Volume en litres (1 m³ = 1000 L), puis divise par le débit." });
 })();
+
+/* 16.12 (/contenu figures 10e) : figure pour les formes de N1 les plus tirées qui n'en avaient pas (grille : au N1, tout sur la
+   figure) ; cotes = nombres de l'énoncé, l'inconnue en « ? », jamais la réponse. Profil de 10e seulement, N2 et N3 inchangés. */
+(function () {
+  if (typeof VARX === "undefined" || typeof FIG === "undefined" || typeof GF === "undefined") return;
+  const p10 = () => { const p = (typeof Engine !== "undefined" && Engine.curProf) || (typeof state !== "undefined" && state && state.profile); return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
+  const nb = (q) => (String(q.q).replace(/\{,\}/g, ".").match(/\d+(?:\.\d+)?/g) || []).map(Number), L = (v, q) => String(v).replace(".", ",") + (/cm/.test(q.q) ? " cm" : " m"),
+    box = (q, n) => FIG.box(L(n[1], q), L(n[2], q), L(n[3], q)), cote = () => GF.rect(1, 1, { lw: "c = ?" });
+  const F = { voldecomp: { coin: (q, n) => FIG.solComp("coin", { L: n[0], l: n[1], h: n[2], c: n[3] }), rangement: box },
+    vol: { "cyl-base-h": (q, n) => FIG.cylinder("", L(n[1], q)), "cubes-unite": box },
+    grandmanq: { "r-perim": () => FIG.disk("r = ?"), "carre-cote": cote }, racenc: { "cote-carre": cote },
+    disque: { "c-diam": (q, n) => FIG.disk("d = " + L(n[0], q)) }, airelat: { "lat-cube": (q, n) => FIG.cube(L(n[n.length - 1], q)) },
+    decmul: { aire: (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) }) } };
+  for (const id in F) { const a = VARX[id] && VARX[id][1]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nb(q)); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
+})();

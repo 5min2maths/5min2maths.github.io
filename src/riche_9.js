@@ -2731,6 +2731,23 @@ const RICHU = (() => {
     PL9(rt(renduInv), "Par quoi commencer ?", ["diviser le rendu par la quantité", "la dépense : billet − rendu", "ajouter le pain au rendu"], 2),
     PL9(rt(epargne), "Plan ?", ["prix : épargne par semaine", "arrondir au plus proche", "somme qui manque : épargne par semaine, arrondi vers le haut"], 3)]);
 
+  /* 16.12 (/contenu figures 9e) : figure pour les formes de N1 de géométrie les plus tirées qui n'en avaient pas (grille : au
+     N1, tout sur la figure) ; cotes = nombres de l'énoncé, l'inconnue en « ? », jamais la réponse. N2 et N3 inchangés. */
+  { const nb = (q) => (String(q.q).replace(/\{,\}/g, ".").match(/\d+(?:\.\d+)?/g) || []).map(Number), L = (v, q) => String(v).replace(".", ",") + (/cm/.test(q.q) ? " cm" : " m"), dg = (a) => (a * Math.PI) / 180,
+      iso = (ap, lc, la, lb) => { ap = Math.max(ap, 76); /* schéma : sommet trop pointu illisible */ const s = Math.sin(dg(ap / 2)); return GEO().pt("A", -s, 0, false).pt("B", s, 0, false).pt("C", 0, Math.cos(dg(ap / 2)), false).poly(["A", "B", "C"]).angle("C", "A", "B", lc, { r: 22 }).angle("A", "B", "C", la, { r: 26 }).angle("B", "C", "A", lb, { r: 15 }).svg("triangle isocèle"); },
+      tri = (q, n) => FIG.triangleFig(L(n[0], q), L(n[1], q)),
+      F = { aire1: { "tri-rect": (q, n) => GF.rightTri(n[0], n[1], { la: L(n[0], q), lb: L(n[1], q), names: false }), "tri-hauteur": (q, n) => FIG.triangleFig(L(n[1], q), "h = ?"), erreur: tri,
+          "tri-moitie": (q, n) => GEO().pt("A", 0, 0, false).pt("B", n[0], 0, false).pt("C", n[0], n[1], false).pt("D", 0, n[1], false).poly(["A", "B", "C", "D"]).seg("A", "C").side("A", "B", L(n[0], q)).side("B", "C", L(n[1], q)).svg("rectangle et une diagonale") },
+        aire2: { "para-hauteur": (q, n) => GF.para(n[1], n[1] * 0.5, { lb: L(n[1], q), lh: "h = ?" }),
+          "tri-piege": (q, n) => { const [b, s, h] = n, x = Math.sqrt(s * s - h * h); return x < b ? GEO().pt("A", 0, 0, false).pt("B", b, 0, false).pt("C", x, h, false).pt("H", x, 0, false).poly(["A", "B", "C"]).seg("C", "H", { cls: "f-accent", dash: true }).right("H", "B", "C").side("A", "B", L(b, q)).side("A", "C", L(s, q)).side("C", "H", L(h, q), { inside: true }).svg("triangle et sa hauteur") : null; } },
+        angtri: { isocele: (q, n) => iso(n[0], n[0] + "°", "?", ""), sommet: (q, n) => iso(180 - 2 * n[0], "?", n[0] + "°", ""), "rect-aigu": (q, n) => GF.rightTri(4 * Math.tan(dg(n[0])), 4, { angA: n[0] + "°", names: false }) },
+        angtype: { droit: (q, n) => GEO().pt("O", 0, 0, false).pt("A", 3, 0, false).pt("B", 0, 3, false).pt("C", 3 * Math.cos(dg(n[0])), 3 * Math.sin(dg(n[0])), false).seg("O", "A").seg("O", "B").seg("O", "C").right("O", "A", "B").angle("O", "A", "C", n[0] + "°", { r: 34 }).angle("O", "C", "B", "?", { r: 52 }).svg("angle droit partagé en deux") },
+        volpave: { "pave-hauteur": (q, n) => FIG.box(L(n[1], q), L(n[2], q), "h = ?") },
+        perim: { erreur: (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) }),
+          colle: (q, n) => { const g = GEO(); for (let i = 0; i < n[0]; i++) g.pt("a" + i, i, 0, false).pt("b" + i, i + 1, 0, false).pt("c" + i, i + 1, 1, false).pt("d" + i, i, 1, false).poly(["a" + i, "b" + i, "c" + i, "d" + i]); return g.side("a0", "b0", L(n[1], q)).svg("carrés collés en ligne"); } },
+        aire3: { "trapeze-decoupe": (q, n) => GEO().pt("A", 0, 0, false).pt("B", n[0], 0, false).pt("C", n[1], n[2], false).pt("D", 0, n[2], false).pt("K", n[1], 0, false).poly(["A", "B", "C", "D"]).seg("C", "K", { dash: true }).right("A", "B", "D").side("A", "B", L(n[0], q)).side("D", "C", L(n[1], q)).side("A", "D", L(n[2], q)).svg("trapèze rectangle") } };
+    for (const id in F) if (L9[id] && L9[id][1]) { const g0 = L9[id][1]; L9[id][1] = () => { const q = g0(); const f = q && !q.fig && F[id][q.ctx]; if (f) { try { const s = f(q, nb(q)); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; } }
+
   // ===================== enregistrement =====================
   for (const id of Object.keys(L9)) for (const lv of [1, 2, 3]) if (L9[id][lv]) { const f = () => L9[id][lv](); f.co = [9]; f.only = true; f.d9 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
   const prof9 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 9); };

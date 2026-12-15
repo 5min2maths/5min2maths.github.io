@@ -183,6 +183,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 
+- **15–16.12 nuit (/contenu niveau 10e puis 9e, agent/contenu, non fusionnée)** : 10e : ≈ 290 indices de forme pour 20 notions (morceau
+  10s), 11 niveaux plats corrigés, echelle 1 : 100'000 trivial retiré, eqverif 11e N2 1 → 4 et N3 2 → 4 (verif-frac neuve), vol N3
+  aireprisme-inv remise. 9e : indices de forme pour 17 notions sur 39 (morceau 9s), 4 niveaux plats corrigés. Poids 10e 1'336,13 → 1'343,15,
+  11e tous chapitres 1'493,49 → 1'494,19, 9e 1'130,94 → 1'136,49. **À décider** : 22 notions de 9e à l'indice général (poids), QCM au N3
+  (10e : ensco, fctlec, isom ; 9e : prio, prop…). Rapports tools/archive/contenu_niveau10_15-12.md et contenu_niveau9_16-12.md. Figures de N1 : 14 formes en 9e, 10 en 10e
+  (contenu_figures910_16-12.md ; 9e à 1'137,56, 10e à 1'343,78) ; 11e non faite (poids).
 - **15.12 soir (/contenu, lecture 11e ch. 3 suite, agent/contenu, non fusionnée)** : n° 3 (repere3d : milieu d'arête N1, centre de face
   et OF N2, N3 neuf diag-volume), n° 4 (entonnoir au N2, N3 neuf verre-cone), n° 6 (défi court + ligne de Retiens : vol, volcone, airepyr,
   volmanq, repere3d ; Devine de 11e), n° 8 (pas à pas airepyr arete), n° 9 (« Une distance est toujours positive. », expr.js), n° 10 fini.
