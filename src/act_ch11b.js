@@ -112,7 +112,15 @@
     return g; };
 
   Object.assign(ACTIVE, {
-    fracadd: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    fracadd: {
+      predict: { q: "Combien font 1/3 + 1/4 ?", choices: ["2/7", "7/12", "2/12"], good: 1, why: "Un tiers et un quart ne sont pas des parts de même taille : on les découpe en douzièmes, 4/12 + 3/12 = 7/12. Additionner les dénominateurs donnerait 2/7, moins qu'un tiers seul !" },
+      defis: ["Trouve le plus petit dénominateur commun de 1/4 et 1/6.", "Même chose pour 2/3 et 3/5.", "Et pour 3/8 et 5/12."],
+      play: hunt({ ask: true, label: "Dénominateur commun", start: 2, min: 2, max: 60,
+        show: (x, s) => { const [a, b, c, d] = [[1, 4, 1, 6], [2, 3, 3, 5], [3, 8, 5, 12]][s], okb = x % b === 0, okd = x % d === 0;
+          return svg(320, 70, bar(a, b, okb ? x : 0, 8, "f-fill") + bar(c, d, okd ? x : 0, 40, "f-fill2"), "deux barres de fraction") +
+            `<div class="act-out">${a}/${b} ${okb ? "= <b>" + (a * x) / b + "/" + x + "</b>" : ": " + x + " n'est pas un multiple de " + b}<br>${c}/${d} ${okd ? "= <b>" + (c * x) / d + "/" + x + "</b>" : ": " + x + " n'est pas un multiple de " + d}${okb && okd ? "<br>Somme : " + ((a * x) / b + (c * x) / d) + "/" + x + " = <b>" + fr((a * x) / b + (c * x) / d, x) + "</b>" : ""}</div>`; },
+        wins: [W(12, "12 : 3/12 + 2/12 = 5/12. 24 marcherait aussi, mais 12 est le plus petit."), W(15, "15 : 10/15 + 9/15 = 19/15."), W(24, "24 : 9/24 + 10/24 = 19/24. Inutile d'aller jusqu'à 8 · 12 = 96.")] }),
+    },
     fracmul: {
       /* 24.11 : la division fait partie de la notion (« multiplier, diviser ») : deux défis courts */
       plus: [{ d: "Calcule \\(\\frac{3}{4} \\div \\frac{1}{8}\\) : combien de huitièmes dans trois quarts ?", ans: 6, ok: "Diviser par 1/8, c'est multiplier par 8 (son inverse) : 3/4 · 8 = 24/4 = 6. Il y a 6 huitièmes dans 3/4.", no: "3/4 = 6/8 : compte les huitièmes." },
@@ -127,7 +135,14 @@
           return svg(320, 140, g, "carré découpé") + `<div class="act-out">${r}/${e} de ${a}/${b} = ${r * a}/${e * b}${r ? " = <b>" + fr(r * a, e * b) + "</b>" : ""} du carré<br><span class="small muted">colonnes coloriées : ${a}/${b} ; cases doublement coloriées : ${r * a} sur ${e * b}</span></div>`; },
         wins: [W(2, "2/3 · 3/4 = 6/12 = 1/2 : numérateurs entre eux, dénominateurs entre eux."), W(1, "1/2 · 4/5 = 4/10 = 2/5."), W(3, "3/4 · 2/5 = 6/20 = 3/10.")] }),
     },
-    fracconv: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    fracconv: {
+      predict: { q: "3/4 s'écrit en nombre décimal…", choices: ["0,34", "0,75", "3,4"], good: 1, why: "3/4, c'est 3 ÷ 4 = 0,75, soit 75 %. La barre de fraction n'est pas une virgule." },
+      defis: ["Trouve le pourcentage égal à 3/4.", "Trouve le pourcentage égal à 1/5.", "Trouve le pourcentage qui s'écrit 7/20."],
+      play: hunt({ ask: true, label: "Pourcentage", start: 50, min: 0, max: 100, step: 5,
+        show: (x) => { let g = ""; for (let k = 0; k < 100; k++) g += `<rect x="${60 + (k % 10) * 20}" y="${4 + Math.floor(k / 10) * 13}" width="19" height="12" class="${k < x ? "f-fill" : "f-soft"}"/>`;
+          return svg(320, 136, g, x + " cases sur 100") + `<div class="act-out">${x} % = ${x}/100 = <b>${fr(x, 100)}</b> = ${nb(x / 100)}</div>`; },
+        wins: [W(75, "75 % = 75/100 = 3/4 = 0,75."), W(20, "20 % = 20/100 = 1/5 = 0,2."), W(35, "35 % = 35/100 = 7/20 = 0,35 (on simplifie par 5).")] }),
+    },
     puiss: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Chaque fois que l'exposant baisse de 1, on divise par \\(a\\). Ainsi \\(a^0 = 1\\) et \\(a^{-n} = \\frac{1}{a^n}\\). Même base : \\(a^m \\cdot a^n = a^{m + n}\\), \\(a^m \\div a^n = a^{m - n}\\) et \\((a^m)^n = a^{m \\cdot n}\\). Même exposant : \\(a^n \\cdot b^n = (a \\cdot b)^n\\).", exemple: ["\\(2^3 = 8\\), \\(2^2 = 4\\), \\(2^1 = 2\\), \\(2^0 = 1\\)", "\\(2^{-1} = \\frac{1}{2}\\), \\(2^{-3} = \\frac{1}{8}\\)", "\\(2^5 \\cdot 2^3 = 2^8\\), \\(7^9 \\div 7^4 = 7^5\\), \\((5^3)^4 = 5^{12}\\)", "\\(2^6 \\cdot 5^6 = (2 \\cdot 5)^6 = 10^6\\)"], piege: "\\(-3^2 = -9\\) : le carré ne porte que sur 3. Mais \\((-3)^2 = 9\\)." },
@@ -170,7 +185,18 @@
         note: "Calcule d'abord avec les nombres, puis avec les exposants ; remets le nombre devant entre 1 et 10.",
         wins: [W(9, "6 · 10⁹ : 3 · 2 = 6 et 4 + 5 = 9."), W(4, "4 ÷ 8 = 0,5 et 3 − (−2) = 5 : 0,5 · 10⁵ = 5 · 10⁴."), W(9, "5 · 4 = 20 et 6 + 2 = 8 : 20 · 10⁸ = 2 · 10⁹.")] }),
     },
-    pyth: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    pyth: {
+      predict: { q: "Un triangle rectangle a des cathètes de 6 cm et 8 cm. Son hypoténuse mesure…", choices: ["14 cm", "10 cm", "48 cm"], good: 1, why: "6² + 8² = 36 + 64 = 100, et √100 = 10. On additionne les carrés, pas les côtés." },
+      defis: ["Cathètes 6 et 8 : calcule l'hypoténuse.", "Cathètes 5 et 12 : calcule l'hypoténuse.", "Hypoténuse 15 et cathète 9 : calcule l'autre cathète."],
+      play: hunt({ ask: true, label: "Longueur", start: 7, min: 1, max: 20,
+        show: (x, s) => { const [a, b, unk] = [[8, 6, "c"], [12, 5, "c"], [9, x, "b"]][s], k = 11, A = [40, 185], B = [40 + a * k, 185];
+          const C = [40, 185 - Math.min(unk === "b" ? x : b, 16) * k], hyp = unk === "c" ? x : 15, real = Math.hypot(B[0] - C[0], B[1] - C[1]) / k, ang = Math.atan2(B[1] - C[1], B[0] - C[0]), tip = [C[0] + Math.cos(ang) * hyp * k, C[1] + Math.sin(ang) * hyp * k];
+          const g = `<polyline points="${B.join(",")} ${A.join(",")} ${C.join(",")}" class="f-line" fill="none" stroke-width="2"/><rect x="40" y="173" width="12" height="12" class="f-line" fill="none"/><line x1="${C[0]}" y1="${C[1]}" x2="${tip[0].toFixed(1)}" y2="${tip[1].toFixed(1)}" class="f-accent" stroke-width="3"/>`;
+          const lhs = unk === "c" ? a * a + b * b : 81 + x * x, rhs = hyp * hyp;
+          return svg(320, 195, g, "triangle rectangle") + `<div class="act-out">${unk === "c" ? a + "² + " + b + "² = " + lhs + " ; " + x + "² = " + rhs : "9² + " + x + "² = " + lhs + " ; 15² = 225"} → ${ok(lhs === rhs, unk === "c" ? rhs < lhs : lhs < rhs)}</div>`; },
+        note: "Le trait coloré doit fermer exactement le triangle.",
+        wins: [W(10, "6² + 8² = 100 = 10² : l'hypoténuse mesure 10."), W(13, "5² + 12² = 169 = 13²."), W(12, "15² − 9² = 225 − 81 = 144 = 12² : pour une cathète, on soustrait.")] }),
+    },
     pythfig: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       /* 05.12 (lecteur critique ch. 2, n° 6 : leçon et Retiens qu'en additions, alors que la moitié des questions soustrait) :
@@ -199,7 +225,15 @@
           return `<div class="act-out">${txt} → ${l === r ? '<b class="act-ok">égalité : rectangle</b>' : "pas d'égalité : pas rectangle"}</div>`; },
         wins: [W(10, "6, 8, 10 : rectangle (le double de 3, 4, 5)."), W(24, "7² + 24² = 625 = 25²."), W(29, "20² + 21² = 841 = 29².")] }),
     },
-    vol: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    vol: {
+      predict: { q: "Combien de cubes de 1 cm³ faut-il pour remplir un pavé de 4 cm × 3 cm × 2 cm ?", choices: ["9", "24", "14"], good: 1, why: "Une couche de 4 · 3 = 12 cubes, et 2 couches : 24 cm³. Volume = aire de la base × hauteur." },
+      defis: ["Base 4 × 3 : combien de couches pour 36 cm³ ?", "Base 5 × 2 : combien de couches pour 70 cm³ ?", "Prisme de base triangulaire d'aire 6 cm² : quelle longueur pour 48 cm³ ?"],
+      play: hunt({ ask: true, label: "Couches (hauteur en cm)", start: 1, min: 1, max: 12,
+        show: (x, s) => { const [base, lab, t] = [[12, "4 × 3", 36], [10, "5 × 2", 70], [6, "triangle de 6 cm²", 48]][s]; let g = "";
+          for (let k = 0; k < x; k++) g += `<rect x="${60 + k * 3}" y="${118 - k * 9}" width="160" height="9" class="${k % 2 ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.6"/>`;
+          return svg(320, 132, g, x + " couches") + `<div class="act-out">base ${lab} = ${base} cm² ; ${base} · ${x} = <b>${base * x} cm³</b> (cible ${t}) → ${ok(base * x === t, base * x < t)}</div>`; },
+        wins: [W(3, "12 · 3 = 36 cm³."), W(7, "10 · 7 = 70 cm³."), W(8, "6 · 8 = 48 cm³ : même règle pour un prisme, aire de la base × longueur.")] }),
+    },
     volcone: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pyramide et cône : \\(V = \\frac{1}{3} \\cdot A_{\\text{base}} \\cdot h\\) : il en faut 3 pour remplir le prisme (ou le cylindre) de même base et de même hauteur. Deux fois moins haut : deux fois moins de volume. Boule de rayon \\(r\\) : \\(V = \\frac{4}{3}\\pi r^3\\) ; aire de la sphère : \\(4\\pi r^2\\). Toutes les longueurs multipliées par \\(k\\) : le volume est multiplié par \\(k^3\\).", exemple: ["Pyramide base 6 × 6, hauteur 5 : \\(\\frac{36 \\cdot 5}{3} = 60\\).", "Cône \\(r = 3\\), \\(h = 4\\) : \\(\\frac{9\\pi \\cdot 4}{3} = 12\\pi\\).", "Cônes deux fois moins hauts : 6 pour remplir le cylindre.", "Boule de rayon 3 : \\(V = \\frac{4}{3}\\pi \\cdot 27 = 36\\pi\\).", "Apothème 17, demi-côté 8 : hauteur \\(\\sqrt{17^2 - 8^2} = 15\\).", "Aires × k², volumes × k³ ; rayon seul × 3 : volume × 9."], piege: "N'oublie pas le facteur \\(\\frac{1}{3}\\) (et \\(\\frac{4}{3}\\) pour la boule)." },

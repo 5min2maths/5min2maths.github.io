@@ -52,7 +52,14 @@
   const plain = (html) => `<div class="act-out">${html}</div>`;
 
   Object.assign(ACTIVE, {
-    rel: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    rel: {
+      predict: { q: "Combien font (−5) − (−8) ?", choices: ["−13", "3", "−3"], good: 1, why: "Soustraire −8, c'est ajouter 8 : −5 + 8 = 3. Sur la droite, on part de −5 et on avance de 8." },
+      defis: ["Calcule (−5) − (−8).", "Calcule −7 + 4.", "Calcule (−3) · (−4)."],
+      play: hunt({ ask: true, label: "Résultat",
+        blank: (s) => line([-5, -7, -3][s], null),
+        show: (x, s) => line([-5, -7, -3][s], x) + plain(["−5 − (−8) = −5 + 8", "−7 + 4 : signes contraires, 7 − 4 = 3, signe de −7", "(−3) · (−4) : même signe → positif, 3 · 4"][s] + " → tu proposes <b>" + nb(x) + "</b>"),
+        wins: [W(3, "Soustraire un négatif, c'est ajouter son opposé : −5 + 8 = 3."), W(-3, "On recule de 7 puis on avance de 4 : on arrive à −3."), W(12, "Moins fois moins donne plus : (−3) · (−4) = 12.")] }),
+    },
     fracops: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "On détermine le signe, puis on calcule. Un nombre pair de signes − donne un résultat positif, un nombre impair un résultat négatif. Multiplier : numérateurs entre eux, dénominateurs entre eux. Diviser : multiplier par l'inverse.", exemple: ["\\(\\left(-\\frac{3}{4}\\right) \\cdot 8 = -6\\)", "\\(\\left(-\\frac{6}{5}\\right) : \\left(-\\frac{3}{10}\\right) = \\frac{6}{5} \\cdot \\frac{10}{3} = 4\\)"], piege: "Trois facteurs négatifs donnent un résultat négatif : \\(\\left(-\\frac{2}{3}\\right) \\cdot \\left(-\\frac{3}{4}\\right) \\cdot \\left(-\\frac{1}{2}\\right) = -\\frac{1}{4}\\)." },
@@ -63,9 +70,30 @@
         wins: [W(-6, "−24/4 = −6 : négatif fois positif donne négatif."), W(0, "La multiplication passe avant : 1/2 − 1/2 = 0."), W(4, "Diviser, c'est multiplier par l'inverse : (−6/5) · (−10/3) = 60/15 = 4, positif.")] }),
     },
     /* rac : 16.12 (/contenu curseurs), ancienne version à boutons − / + retirée : la leçon est celle de act_11d.js (carré et cube qu'on tire au doigt), qui l'écrasait. */
-    angles: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
-    cercthales: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
-    thales: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    angles: {
+      predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles entre les parallèles, du même côté de la sécante, sont supplémentaires : 70° + 110° = 180°." },
+      defis: ["Angle alterne-interne de 70° : sa mesure ?", "Deux angles entre les parallèles, du même côté de la sécante : l'un mesure 70°, et l'autre ?", "Un triangle a des angles de 48° et 75° : le troisième ?"],
+      play: hunt({ ask: true, label: "Mesure (en degrés)",
+        blank: (s) => s < 2 ? svg(320, 120, L(20, 30, 300, 30) + L(20, 90, 300, 90) + L(110, 120, 210, 0, "f-accent", 2) + T(200, 26, "70°", "start"), "parallèles et sécante") : svg(320, 120, `<polygon points="40,100 280,100 150,15" class="f-shape"/>` + T(60, 95, "48°", "start") + T(262, 95, "75°", "end") + T(150, 40, "?", "middle", 13, "f-txt f-accent"), "triangle"),
+        show: (x, s) => plain("tu proposes <b>" + nb(x) + "°</b>" + (s === 2 ? " ; somme : 48 + 75 + " + nb(x) + " = " + nb(123 + x) + "°" : "")),
+        wins: [W(70, "Alternes-internes et parallèles : angles égaux."), W(110, "Entre les parallèles, du même côté de la sécante : 70° + 110° = 180°."), W(57, "La somme des angles d'un triangle vaut 180° : 180 − 48 − 75 = 57.")] }),
+    },
+    cercthales: {
+      predict: { q: "Le triangle ABC est inscrit dans un cercle de diamètre [AB]. L'angle en C mesure…", choices: ["90°", "60°", "ça dépend de C"], good: 0, why: "C'est le cercle de Thalès : où que soit C sur le cercle, l'angle ACB est droit." },
+      defis: ["L'angle en A mesure 35° : combien mesure l'angle en B ?", "Diamètre AB = 10, AC = 6 : calcule BC.", "Un angle au centre mesure 100° : l'angle inscrit qui intercepte le même arc ?"],
+      play: hunt({ ask: true, label: "Ta réponse",
+        blank: () => svg(320, 150, `<circle cx="160" cy="80" r="62" class="f-soft" stroke="var(--ink)"/><polygon points="98,80 222,80 130,25" class="f-shape"/>` + T(90, 84, "A", "end") + T(230, 84, "B", "start") + T(126, 18, "C"), "cercle de Thalès"),
+        show: (x, s) => plain(["90 + 35 + " + nb(x) + " = " + nb(125 + x) + "°", "6² + " + nb(x) + "² = " + nb(36 + x * x) + " (il faut 10² = 100)", "angle inscrit = moitié de l'angle au centre ; tu proposes " + nb(x) + "°"][s]),
+        wins: [W(55, "Angle droit en C : 180 − 90 − 35 = 55°."), W(8, "Pythagore dans le triangle rectangle en C : 36 + 64 = 100."), W(50, "L'angle inscrit vaut la moitié de l'angle au centre : 50°.")] }),
+    },
+    thales: {
+      predict: { q: "(DE) ∥ (BC), AD = 2, AB = 6, BC = 9. Combien mesure DE ?", choices: ["3", "5", "4,5"], good: 0, why: "Le grand triangle est 3 fois plus grand (6 ÷ 2 = 3) : DE = 9 ÷ 3 = 3. On compare des rapports, pas des différences." },
+      defis: ["AD = 2, AB = 6, BC = 9 : calcule DE.", "Même figure, AC = 12 : calcule AE.", "Un bâton de 2 m a une ombre de 3 m ; l'ombre d'un arbre mesure 15 m. Hauteur de l'arbre ?"],
+      play: hunt({ ask: true, label: "Longueur",
+        blank: (s) => s < 2 ? thal(1 / 3, s === 0 ? { AD: "2", DB: "4", BC: "9", DE: "?" } : { AD: "2", DB: "4", AE: "?", EC: "AC = 12" }) : plain("bâton 2 m ↔ ombre 3 m ; arbre ? ↔ ombre 15 m"),
+        show: (x, s) => (s < 2 ? thal(1 / 3, s === 0 ? { AD: "2", DB: "4", BC: "9", DE: nb(x) } : { AD: "2", DB: "4", AE: nb(x), EC: "AC = 12" }) : "") + plain(["DE/BC = " + nb(x) + "/9 ; AD/AB = 2/6", "AE/AC = " + nb(x) + "/12 ; AD/AB = 2/6", "hauteur/ombre : " + nb(x) + "/15 ; bâton : 2/3"][s]),
+        wins: [W(3, "2/6 = 3/9 : DE = 3."), W(4, "AE = 12 ÷ 3 = 4."), W(10, "Ombre 5 fois plus longue (15 ÷ 3) : arbre 5 fois plus haut, 10 m.")] }),
+    },
     thalesrec: {
       predict: { q: "AD = 3, AB = 9, AE = 4, AC = 12. Les droites (DE) et (BC) sont-elles parallèles ?", choices: ["Oui", "Non"], good: 0, why: "AD/AB = 3/9 = 1/3 et AE/AC = 4/12 = 1/3 : les rapports sont égaux, donc (DE) ∥ (BC) (réciproque de Thalès)." },
       defis: ["AD = 4, AB = 10, AE = 6 : quelle longueur AC rend (DE) ∥ (BC) ?", "AD = 5, AB = 15, AC = 21 : quelle longueur AE ?", "AD = 6, AC = 20, AE = 8 : quelle longueur AB ?"],
@@ -90,7 +118,14 @@
         show: (x, s) => tab([-1, 0, 1, 4], s, x),
         wins: [W(5, "2 · 4 − 3 = 5."), W(-3, "2 · 0 − 3 = −3 : c'est l'ordonnée à l'origine."), W(5, "2x − 3 = 7 ⇔ 2x = 10 ⇔ x = 5 (on remonte le calcul).")] }),
     },
-    simil: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    simil: {
+      predict: { q: "On double tous les côtés d'un carré. Son aire est multipliée par…", choices: ["2", "4", "8"], good: 1, why: "Longueurs × 2, donc aire × 2 · 2 = 4 : on voit 4 copies du petit carré dans le grand." },
+      defis: ["Trouve le rapport k qui multiplie l'aire par 9.", "Puis l'aire par 16.", "Pour un cube, quel rapport multiplie le volume par 8 ?"],
+      play: hunt({ label: "Rapport k", start: 1, min: 1, max: 5,
+        show: (x, s) => { const u = 22; let g = ""; for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${40 + i * u}" y="${8 + j * u}" width="${u}" height="${u}" class="${i || j ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.6"/>`;
+          return svg(320, 124, g, "agrandissement de rapport " + x) + plain("k = " + x + " → longueurs × " + x + ", aire × " + x + "² = <b>" + x * x + "</b>, volume × " + x + "³ = <b>" + x ** 3 + "</b>"); },
+        wins: [W(3, "k = 3 : aire × 9 (k²)."), W(4, "k = 4 : aire × 16."), (x) => (x === 2 ? "k = 2 : volume × 2³ = 8 (k³)." : "")] }),
+    },
     denombr: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Si on choisit d'abord parmi \\(a\\) possibilités, puis parmi \\(b\\), il y a \\(a \\cdot b\\) possibilités (c'est un arbre) : on multiplie, on n'additionne pas.", exemple: ["3 t-shirts et 4 pantalons : \\(3 \\cdot 4 = 12\\) tenues.", "6 personnes : \\(\\frac{6 \\cdot 5}{2} = 15\\) poignées de main."] },
@@ -100,7 +135,14 @@
         show: (x, s) => plain(["arbre : 3 branches, puis 4 sur chacune", "or : 5 choix, argent : 4, bronze : 3", "chacun serre 5 mains ; chaque poignée est comptée deux fois"][s] + " ; tu proposes <b>" + nb(x) + "</b>"),
         wins: [W(12, "3 · 4 = 12."), W(60, "5 · 4 · 3 = 60 : sans répétition."), W(15, "6 · 5 ÷ 2 = 15.")] }),
     },
-    proba: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+    proba: {
+      predict: { q: "On lance deux dés équilibrés et on additionne. Quelle somme sort le plus souvent ?", choices: ["12", "7", "elles ont toutes la même chance"], good: 1, why: "7 s'obtient de 6 façons (1+6, 2+5, …, 6+1) sur 36, 12 d'une seule (6+6) : les sommes ne sont pas équiprobables." },
+      defis: ["Combien d'issues pour deux dés ?", "De combien de façons obtient-on 7 ?", "Et 10 ?"],
+      play: hunt({ ask: true, label: "Nombre",
+        blank: (s) => grid(s === 1 ? 7 : s === 2 ? 10 : 0),
+        show: (x, s) => grid(s === 1 ? 7 : s === 2 ? 10 : 0) + plain(s ? "cases coloriées : la somme vaut " + (s === 1 ? 7 : 10) + " ; tu proposes <b>" + nb(x) + "</b>" : "tableau 6 × 6 ; tu proposes <b>" + nb(x) + "</b>"),
+        wins: [W(36, "6 · 6 = 36 issues."), W(6, "6 façons sur 36 : P(7) = 6/36 = 1/6."), W(3, "4+6, 5+5, 6+4 : 3 façons, P(10) = 3/36 = 1/12.")] }),
+    },
     carres: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Élever au carré, c'est multiplier un nombre par lui-même. Carrés à connaître : \\(11^2 = 121\\), \\(12^2 = 144\\), \\(13^2 = 169\\), \\(14^2 = 196\\), \\(15^2 = 225\\). Sous une racine, on calcule d'abord ce qui est dessous. Cube : \\(a^3 = a \\cdot a \\cdot a\\), et la racine cubique le défait.", exemple: ["\\(\\sqrt{144} = 12\\)", "\\(0{,}3^2 = 0{,}09\\)", "\\(14^2 = 196 < 200 < 225 = 15^2\\)", "\\(\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10\\), pas \\(6 + 8\\)", "\\(\\sqrt[3]{64} = 4\\) car \\(4 \\cdot 4 \\cdot 4 = 64\\)"] },
