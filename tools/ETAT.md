@@ -224,6 +224,14 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 soir (/contenu vrais N3 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : 13 problèmes neufs (plan, 3 étapes, pièges
+  nommés, indice) → echelle, fracmul, grandmanq, polyreg, puiss, reduire, sci, tabval à 3 vrais N3 (avant 0–2). sci N3 = problèmes
+  seulement, calculs nus au N2 (10e ; en 11e renorm-petit/somme/aires sortis du N3, commentaire sci-3-az1pj9) ; carres N1 plafonné
+  (≤ 13², ≤ 169). 10e : 1'341 Ko (reste 7). À DÉCIDER : 2 points, tools/archive/contenu_n3_10e_16-12.md.
+- 16.12 soir (/contenu correctifs, agent/contenu, PRÊT À FUSIONNER) : lectures 11e ch. 4 et 9e ch. 1 soldées (ucomp, gquot, pièges
+  arrondis reconnus, 9e decadd/decdiv/numer/decarr), robot x = 1, « de le / à le » 9 → 0 (617'000 tirages), remédiation jamais vers
+  une notion à venir (sim : 2 → 0). Arrondi exigé (spec.arr) : rac-calc refuse √3 et l'aperçu ≈, 4 formes. À DÉCIDER : 4 points,
+  tools/archive/contenu_correctifs_16-12.md.
 - 16.12 (/contenu difficulté 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 12 → 15/34 ; N3 refaits en vrais
   problèmes (carres, rac, monomes, reduire, scicalc, puiss, vol, airelat, eqverif ; 17 formes neuves avec plan, pièges et indice),
   calculs nus et cas d'une étape descendus au N2 (rotation étoile, cube-mono, égales, cylindre). Pas à pas 8,7 → 5,2 % de tirages
