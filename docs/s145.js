@@ -1,86 +1,143 @@
 
 (function(){
-if(typeof C34C15==="undefined")return;
-const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT,lnQuotient,deuxMesures,polyExp,gaussMax,verifPrim,xyPrime,eqMat,cisaillement,par0,projDroite,sevQ,__reg}=C34C15;
-const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
+
+
+const sinAx=()=>{const a=pk([2,3,4,5,6]),b=pk([2,3,4,5,7]);if(a===b)return null;const v=a/ b;
+return QN("Calcule "+M(lim(0)+" \\frac{\\sin("+a+"x)}{"+b+"x}")+".",v,
+M("\\frac{\\sin("+a+"x)}{"+b+"x} = \\frac{"+a+"}{"+b+"} \\cdot \\frac{\\sin("+a+"x)}{"+a+"x}")+" et "+M(lim(0)+" \\frac{\\sin u}{u} = 1")+" (avec "+M("u = "+a+"x")+") : la limite vaut "+M(fT(v))+".",
+{ctx:"sin-ax-bx",guide:[GR("On écrit "+M("\\frac{\\sin("+a+"x)}{"+b+"x} = k \\cdot \\frac{\\sin("+a+"x)}{"+a+"x}")+". Que vaut "+M("k")+" ?",v,M("k = \\frac{"+a+"}{"+b+"}")+"."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR(1/ b,"Il manque le facteur "+a+" : fais apparaître sin("+a+"x) ÷ ("+a+"x)."),TR(b/ a,"C'est l'inverse."),TR(1,"sin(u)/u tend vers 1 seulement si le dénominateur est exactement u = "+a+"x.")]});};
+const tanAx=()=>{const a=pk([2,3,4,5]),b=pk([3,4,5,6,7]);if(a===b||g2(a,b)===Math.min(a,b)&&a%b===0)return null;const v=a/ b;
+return QN("Calcule "+M(lim(0)+" \\frac{\\tan("+a+"x)}{"+b+"x}")+".",v,
+M("\\tan("+a+"x) = \\frac{\\sin("+a+"x)}{\\cos("+a+"x)}")+" : "+M("\\frac{\\tan("+a+"x)}{"+b+"x} = \\frac{"+a+"}{"+b+"} \\cdot \\frac{\\sin("+a+"x)}{"+a+"x} \\cdot \\frac{1}{\\cos("+a+"x)}")+" ; les deux derniers facteurs tendent vers 1 : limite "+M(fT(v))+".",
+{ctx:"tan-ax-bx",guide:[GR("Limite de "+M("\\frac{1}{\\cos("+a+"x)}")+" en 0 ?",1,M("\\cos 0 = 1")+"."),GR("Limite ?",v,M("\\frac{"+a+"}{"+b+"}")+".")],
+traps:[TR(1/ b,"Fais apparaître sin("+a+"x) ÷ ("+a+"x) : il reste le facteur "+a+" ÷ "+b+"."),TR(b/ a,"C'est l'inverse.")]});};
+
+const cubique=()=>{for(let t=0;t<40;t++){const a=pk([2,3,-2,1,-1]),p=pk([1,2]),q=nz(-4,4),r=nz(-5,5),u=pk([1,2]),w=nz(-6,6);
+const N2=[p,q,r],D1=[u,w],num=[p,q-a*p,r-a*q,-a*r],dn=[u,w-a*u,-a*w],Nv=pv(N2,a),Dv=pv(D1,a);if(!Dv||!Nv||Math.abs(Nv)===Math.abs(Dv)||pv(N2,-w/ u)===0)continue;const v=Nv/ Dv;
+if(Number.isInteger(r6(v))&&Math.abs(v)>12)continue;
+return QN("Calcule "+M(lim(a)+" \\frac{"+P2(num)+"}{"+P2(dn)+"}")+".",v,
+"En "+M(a)+", le numérateur et le dénominateur s'annulent (forme "+M("\\frac{0}{0}")+") : ils sont divisibles par "+M("("+xm(a)+")")+". "+M(P2(num)+" = ("+xm(a)+")("+P2(N2)+")")+" et "+M(P2(dn)+" = ("+xm(a)+")("+P2(D1)+")")+". On simplifie : "+M("\\frac{"+P2(N2)+"}{"+P2(D1)+"}")+" tend vers "+M("\\frac{"+Nv+"}{"+Dv+"} = "+fT(v))+".",
+{ctx:"cubique",guide:[GR("Après division par "+M("("+xm(a)+")")+", le numérateur devient "+M(P2(N2))+". Sa valeur en "+M(a)+" ?",Nv,M(Nv)+"."),GR("Le dénominateur devient "+M(P2(D1))+". Sa valeur en "+M(a)+" ?",Dv,M(Dv)+"."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR(0,"0 ÷ 0 n'est pas un résultat : divise par (x − "+fT(a)+") (Horner)."),TR(Dv/ Nv,"Numérateur divisé par dénominateur."),TR(p/ u,"Ce serait une limite à l'infini.")]});}return null;};
+
+const conjCarre=()=>{const c=pk([1,2,3,4]),k=pk([1,2,3,4,5,8,9]),v=k/(2*c);if(Number.isInteger(v)&&v>2)return null;const rt="\\sqrt{"+(c*c)+(k===1?" - x^2":" - "+k+"x^2")+"}";
+return QN("Calcule "+M(lim(0)+" \\frac{"+c+" - "+rt+"}{x^2}")+".",v,
+"Forme "+M("\\frac{0}{0}")+". On multiplie par la quantité conjuguée "+M(c+" + "+rt)+" : le numérateur devient "+M(c*c+" - ("+c*c+(k===1?" - x^2":" - "+k+"x^2")+") = "+(k===1?"":k)+"x^2")+", d'où "+M("\\frac{"+k+"}{"+c+" + "+rt+"}")+", qui tend vers "+M("\\frac{"+k+"}{"+2*c+"} = "+fT(v))+".",
+{ctx:"conj-carre",guide:[GR("Après multiplication par la quantité conjuguée, le numérateur vaut "+M("kx^2")+". Que vaut "+M("k")+" ?",k,M(k)+"."),GR("Le dénominateur "+M(c+" + "+rt)+" tend vers ?",2*c,M(2*c)+"."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR(0,"0 ÷ 0 n'est pas un résultat : multiplie par la quantité conjuguée."),TR(k/ c,"Le dénominateur tend vers "+c+" + "+c+" = "+2*c+"."),TR(-v,"Le numérateur devient "+c*c+" − ("+c*c+" − "+k+"x²) = +"+k+"x².")]});};
+const sinFact=()=>{const a=pk([2,3,4,5,6]),b=pk([2,3,4,5,-2,-3]);if(Math.abs(a)===Math.abs(b))return null;const v=a/ b;
+return QN("Calcule "+M(lim(0)+" \\frac{\\sin("+a+"x)}{x^2"+sg(b)+"x}")+".",v,
+M("x^2"+sg(b)+"x = x("+xm(-b)+")")+" : "+M("\\frac{\\sin("+a+"x)}{x("+xm(-b)+")} = \\frac{\\sin("+a+"x)}{x} \\cdot \\frac{1}{"+xm(-b)+"}")+". "+M(lim(0)+" \\frac{\\sin("+a+"x)}{x} = "+a)+" et "+M("\\frac{1}{"+xm(-b)+"} \\to \\frac{1}{"+b+"}")+" : limite "+M(fT(v))+".",
+{ctx:"sin-factorise",guide:[GR("Limite de "+M("\\frac{\\sin("+a+"x)}{x}")+" en 0 ?",a,M(a)+" (car "+M("\\frac{\\sin("+a+"x)}{x} = "+a+" \\cdot \\frac{\\sin("+a+"x)}{"+a+"x}")+")."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR(1/ b,"sin("+a+"x) ÷ x tend vers "+a+", pas vers 1."),TR(a,"Il reste le facteur 1 ÷ (x "+(b<0?"− "+-b:"+ "+b)+"), qui tend vers 1 ÷ "+fT(b)+"."),TR(b/ a,"C'est l'inverse.")]});};
+add("limites",1,[old("limites",1,["lecture-gauche","lecture-droite"]),old("limites",1,["polynome"]),old("limites",1,["rationnelle-directe"]),sinAx]);
+add("limites",2,[old("limites",2,["factorisation"]),old("limites",2,["deux-factorisations"]),old("limites",2,["cube"]),cubique,tanAx,old("limites",3,["conjuguee"])]);
+add("limites",3,[old("limites",3,["conjuguee"]),conjCarre,old("limites",3,["fractions-etagees"]),old("limites",3,["parametre"]),sinFact]);
+T14.limites=[["Lire une limite sur un graphique",["lecture-gauche","lecture-droite"]],["Limite par substitution",["polynome","rationnelle-directe"]],["Forme 0/0 : factoriser et simplifier",["factorisation","deux-factorisations","cube","cubique","fractions-etagees","parametre"]],
+["Forme 0/0 : quantité conjuguée",["conjuguee","conj-carre"]],["Limites trigonométriques (sin u / u → 1)",["sin-ax-bx","tan-ax-bx","sin-factorise"]]];
+C14L.limites=["Lire une limite, limite par substitution, sin(ax)/(bx)","Forme 0/0 : factorisation (Horner), conjuguée, tan(ax)/(bx)","Conjuguée, fractions étagées, paramètre, sin(ax)/(x² + bx)"];
+
+
+const desordre=()=>{const a=pk([2,3,4,5,-2,-3]),d=pk([2,3,5,6,-4]),b=nz(-6,6),e=nz(-9,9),c=nz(-7,7),v=a/ d;if(Math.abs(v)===1||Number.isInteger(r6(v))&&Math.abs(v)>3)return null;const inf=pk(["+\\infty","-\\infty"]);
+const num=fT(c)+(b<0?" - ":" + ")+(Math.abs(b)===1?"":Math.abs(b))+"x"+(a<0?" - ":" + ")+Math.abs(a)+"x^2",dn=fT(e)+(d<0?" - ":" + ")+Math.abs(d)+"x^2";
+return QN("Calcule "+M(lim(inf)+" \\frac{"+num+"}{"+dn+"}")+".",v,
+"Les termes de plus haut degré sont "+M(fT(a)+"x^2")+" et "+M(fT(d)+"x^2")+" (ils ne sont pas écrits en premier) : la limite vaut "+M("\\frac{"+a+"}{"+d+"} = "+fT(v))+".",
+{ctx:"degres-desordre",guide:[GR("Coefficient du terme de plus haut degré du numérateur ?",a,M(fT(a)+"x^2")+"."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR(c/ e,"Ce sont les termes constants : à l'infini, ce sont les termes en x² qui comptent."),TR(d/ a,"Numérateur divisé par dénominateur."),b&&TR(b/ d,"Le terme dominant du numérateur est en x², pas en x.")]});};
+const racinePlus=()=>{const a=pk([2,3,4,5]),c=pk([2,3,4,6,8,-2,-3]),b=nz(-9,9),d=nz(-7,7),v=a/ c;if(Math.abs(v)===1)return null;
+return QN("Calcule "+M(lim("+\\infty")+" \\frac{\\sqrt{"+P2([a*a,b,0])+"}}{"+P2([c,d])+"}")+".",v,
+"Pour "+M("x > 0")+" : "+M("\\sqrt{"+P2([a*a,b,0])+"} = x\\sqrt{"+a*a+(b<0?" - ":" + ")+"\\frac{"+Math.abs(b)+"}{x}}")+" (car "+M("\\sqrt{x^2} = x")+") ; on divise par "+M("x")+" : la limite vaut "+M("\\frac{\\sqrt{"+a*a+"}}{"+c+"} = "+fT(v))+".",
+{ctx:"racine-plus-infini",guide:[GR(M("\\sqrt{"+P2([a*a,b,0])+"}")+" se comporte comme "+M("kx")+" pour "+M("x")+" très grand. Que vaut "+M("k")+" ?",a,M("\\sqrt{"+a*a+"} = "+a)+"."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR((a*a)/ c,"La racine de "+a*a+"x² est "+a+"x."),TR(-v,"Pour x > 0, √(x²) = x : pas de changement de signe ici."),TR(c/ a,"C'est l'inverse.")]});};
+const deuxRacines=()=>{const a=nz(-8,8),b=nz(-8,8);if(a===b||Math.abs(a-b)<2)return null;const v=(a-b)/ 2;
+return QN("Calcule "+M(lim("+\\infty")+" \\left(\\sqrt{"+P2([1,a,0])+"} - \\sqrt{"+P2([1,b,0])+"}\\right)")+".",v,
+"Forme "+M("\\infty - \\infty")+" : on multiplie et on divise par la somme des racines. Le numérateur devient "+M("("+P2([1,a,0])+") - ("+P2([1,b,0])+") = "+P2([a-b,0]))+" ; le dénominateur se comporte comme "+M("2x")+" : la limite vaut "+M("\\frac{"+(a-b)+"}{2} = "+fT(v))+".",
+{ctx:"deux-racines",guide:[GR("Après multiplication par la quantité conjuguée, le numérateur vaut "+M("kx")+". Que vaut "+M("k")+" ?",a-b,M(a-b)+"."),GR("Le dénominateur se comporte comme "+M("mx")+". Que vaut "+M("m")+" ?",2,M("x + x = 2x")+"."),GR("Limite ?",v,M(fT(v))+".")],
+traps:[TR(0,"∞ − ∞ n'est pas 0 : multiplie par la quantité conjuguée."),TR(a-b,"Le dénominateur √… + √… se comporte comme 2x : divise par 2."),TR((b-a)/ 2,"Attention à l'ordre de la soustraction.")]});};
+add("limitinf",1,[old("limitinf",1,["degres-egaux"]),desordre,old("limitinf",1,["tableau-valeurs"]),old("limitinf",1,["concentration","abonnes","parachutiste"])]);
+add("limitinf",2,[old("limitinf",2,["carre"]),old("limitinf",2,["produit"]),old("limitinf",2,["difference"]),racinePlus]);
+add("limitinf",3,[old("limitinf",3,["conjuguee-infini"]),deuxRacines,old("limitinf",3,["racine-moins-infini"]),old("limitinf",3,["parametre-infini"]),old("limitinf",2,["difference"])]);
+T14.limitinf=[["Termes de plus haut degré (quotient de polynômes)",["degres-egaux","degres-desordre","carre","produit","parametre-infini"]],["Lire une limite dans un tableau de valeurs",["tableau-valeurs"]],["Valeur limite d'un modèle",["concentration","abonnes","parachutiste"]],
+["Réduire au même dénominateur",["difference"]],["Racines à l'infini (√(x²) = |x|, quantité conjuguée)",["racine-plus-infini","conjuguee-infini","deux-racines","racine-moins-infini"]]];
+C14L.limitinf=["Limite d'un quotient à l'infini, valeur limite d'un modèle","Quotients développés, différence de fractions, racine à l'infini","Quantité conjuguée à l'infini, √(x²) = |x|, paramètre"];
+
+
+const ahForme=()=>{const k=nz(-6,6),c=nz(-9,9),a=nz(-5,5);if(Math.abs(k)===1||k===a)return null;const askV=R.rand()<0.5;
+const f="f(x) = "+fT(k)+(c<0?" - ":" + ")+"\\frac{"+Math.abs(c)+"}{"+xm(a)+"}";
+return QP("Donne les équations des asymptotes de "+M(f)+" : verticale "+M("x = p")+" et horizontale "+M("y = q")+". Réponds « p ; q ».",[a,k],
+M("\\frac{"+Math.abs(c)+"}{"+xm(a)+"}")+" n'est pas défini en "+M(a)+" et tend vers 0 à l'infini : asymptote verticale "+M("x = "+a)+", asymptote horizontale "+M("y = "+k)+".",
+{ctx:"ah-forme-k",guide:[GR("Valeur interdite (asymptote verticale) ?",a,M(a)+"."),GR("Limite de "+M("f")+" à l'infini ?",k,M(k)+".")],traps:[TP([-a,k],"x − ("+fT(a)+") s'annule en x = "+fT(a)+"."),TP([k,a],"Verticale d'abord, horizontale ensuite."),TP([a,c],"Le terme en fraction tend vers 0 : il reste "+fT(k)+".")]});};
+const ahTrinomes=()=>{for(let t=0;t<30;t++){const a=pk([2,3,4,-2,-3]),d=pk([1,2,4,-1]),b=nz(-6,6),c=nz(-9,9),e=nz(-6,6),f=nz(-9,9);if(e*e-4*d*f>=0&&R.rand()<0.5)continue;const v=a/ d;if(Math.abs(v)===1||!Number.isInteger(r6(2*v)))continue;
+return QN("La fonction "+M("f(x) = \\frac{"+P2([a,b,c])+"}{"+P2([d,e,f])+"}")+" a une asymptote horizontale "+M("y = k")+". Que vaut "+M("k")+" ?",v,
+"Numérateur et dénominateur sont de degré 2 : "+M(lim("\\pm\\infty")+" f(x) = \\frac{"+a+"}{"+d+"} = "+fT(v))+". Asymptote "+M("y = "+fT(v))+".",
+{ctx:"ah-trinomes",guide:[GR("Rapport des coefficients de "+M("x^2")+" ?",v,M(fT(v))+".")],traps:[TR(c/ f,"C'est f(0) : à l'infini, ce sont les termes en x² qui comptent."),TR(d/ a,"Numérateur divisé par dénominateur."),TR(0,"Les degrés sont égaux : l'asymptote n'est pas y = 0.")]});}return null;};
+const positionAH=()=>{const k=nz(-5,5),c=nz(-8,8),a=nz(-5,5),plus=R.rand()<0.5;const dessus=plus?c>0:c<0;
+return choose("Soit "+M("f(x) = "+fT(k)+(c<0?" - ":" + ")+"\\frac{"+Math.abs(c)+"}{"+xm(a)+"}")+". Quand "+M("x \\to "+(plus?"+\\infty":"-\\infty"))+", où est la courbe de "+M("f")+" par rapport à son asymptote horizontale "+M("y = "+k)+" ?",
+[["au-dessus de l'asymptote",dessus,"Étudie le signe de "+M("f(x) - "+par(k))+" pour "+M("x")+" très "+(plus?"grand":"petit")+"."],["en dessous de l'asymptote",!dessus,"Étudie le signe de "+M("f(x) - "+par(k))+" pour "+M("x")+" très "+(plus?"grand":"petit")+"."]],
+M("f(x) - "+par(k)+" = \\frac{"+c+"}{"+xm(a)+"}")+" ; pour "+M("x")+" très "+(plus?"grand":"petit (négatif)")+", "+M(xm(a))+" est "+(plus?"positif":"négatif")+", donc "+M("f(x) - "+par(k))+" est "+(dessus?"positif : la courbe est au-dessus":"négatif : la courbe est en dessous")+".",
+{ctx:"position-ah",guide:[GR("Signe de "+M("f(x) - "+par(k))+" (tape 1 si positif, −1 si négatif) ?",dessus?1:-1,dessus?"Positif.":"Négatif.")]});};
+
+const construire=()=>{for(let t=0;t<30;t++){const p=nz(-5,5),q=nz(-5,5),x0=ri(-4,4);if(x0===p)continue;const y0=ri(-6,6),a=q,b=y0*(x0-p)-q*x0;if(!b||a*-p===b)continue;
+return QP("La fonction "+M("f(x) = \\frac{ax + b}{"+xm(p)+"}")+" a pour asymptote horizontale "+M("y = "+q)+" et sa courbe passe par "+M("("+x0+" \\,;\\, "+y0+")")+". Donne "+M("a")+" et "+M("b")+". Réponds « a ; b ».",[a,b],
+"Asymptote horizontale : "+M(lim("\\infty")+" f(x) = a")+", donc "+M("a = "+a)+". Point : "+M("\\frac{"+a+" \\cdot "+par(x0)+" + b}{"+x0+" - "+par(p)+"} = "+y0)+", "+M(a*x0+" + b = "+y0*(x0-p))+", "+M("b = "+b)+".",
+{ctx:"construire-ab",guide:[GR(M("a")+" (asymptote horizontale) ?",a,M(a)+"."),GR(M("b")+" ?",b,M(b)+".")],traps:[TP([a,y0-a*x0],"Le dénominateur vaut "+(x0-p)+" au point donné : multiplie par lui."),TP([p,b],"L'asymptote verticale x = "+fT(p)+" vient du dénominateur ; a vient de l'asymptote horizontale.")]});}return null;};
+
+const trouPoint=()=>{for(let t=0;t<30;t++){const a=nz(-4,4),c=nz(-5,5),b=nz(-5,5);if(c===a||b===a||b===c)continue;const y=(a-b)/(a-c);
+return QP("La courbe de "+M("f(x) = \\frac{"+P2([1,-(a+b),a*b])+"}{"+P2([1,-(a+c),a*c])+"}")+" a une asymptote verticale et un « trou » (point manquant). Donne les coordonnées du trou. Réponds « x ; y ».",[a,y],
+M(P2([1,-(a+b),a*b])+" = ("+xm(a)+")("+xm(b)+")")+" et "+M(P2([1,-(a+c),a*c])+" = ("+xm(a)+")("+xm(c)+")")+" : pour "+M("x \\neq "+a)+", "+M("f(x) = \\frac{"+xm(b)+"}{"+xm(c)+"}")+". En "+M("x = "+c)+", asymptote verticale ; en "+M("x = "+a)+", un trou à la hauteur "+M("\\frac{"+(a-b)+"}{"+(a-c)+"} = "+fT(y))+".",
+{ctx:"trou-point",guide:[GR("Abscisse du trou (facteur commun) ?",a,M(a)+"."),GR("Hauteur du trou ?",y,M(fT(y))+".")],traps:[TP([c,y],"En x = "+fT(c)+", c'est l'asymptote verticale (le facteur ne se simplifie pas)."),TP([a,0],"Simplifie d'abord, puis remplace x par "+fT(a)+".")]});}return null;};
+
+
+const obliqueParam=()=>{for(let t=0;t<30;t++){const a=pk([1,2,3,-1,-2]),p=nz(-4,4),q=nz(-6,6),c=nz(-6,6),b=q-a*p;if(!b||a*p*p+b*p+c===0)continue;
+return QN("Pour quelle valeur de "+M("b")+" la droite "+M("y = "+(a===1?"":a===-1?"-":a)+"x"+sg(q))+" est-elle asymptote oblique de "+M("f(x) = \\frac{"+(a===1?"":a===-1?"-":a)+"x^2 + bx"+sg(c)+"}{"+xm(p)+"}")+" ?",b,
+"Division de "+M(fT(a)+"x^2 + bx")+" par "+M(xm(p))+" : quotient "+M(fT(a)+"x + (b"+sg(a*p)+")")+". L'asymptote oblique est "+M("y = "+fT(a)+"x + (b"+sg(a*p)+")")+" : "+M("b"+sg(a*p)+" = "+q)+", donc "+M("b = "+b)+".",
+{ctx:"oblique-parametre",guide:[GR("Ordonnée à l'origine de l'asymptote quand "+M("b = 0")+" (quotient de "+M(fT(a)+"x^2")+" par "+M(xm(p))+") ?",a*p,M(fT(a)+"x^2 = ("+xm(p)+")("+fT(a)+"x"+sg(a*p)+") + "+par(a*p*p))+" : "+M(a*p)+"."),GR(M("b")+" ?",b,M(q+" - "+par(a*p)+" = "+b)+".")],
+traps:[TR(q+a*p,"On résout b + "+par(a*p)+" = "+q+" : b = "+q+" − "+par(a*p)+"."),TR(q,"Le dénominateur décale l'ordonnée à l'origine : divise vraiment."),TR(q-p,"Le terme "+par(a*p)+" vient de "+fT(a)+" · "+par(p)+" : multiplie par le coefficient de x².")]});}return null;};
+const obliquePos=()=>{for(let t=0;t<30;t++){const a=pk([1,2,-1]),q=nz(-5,5),p=nz(-4,4),r=nz(-6,6),plus=R.rand()<0.5,dessus=plus?r>0:r<0,B=q-a*p,C=r-q*p;if(!B||!C)continue;
+return choose("Soit "+M("f(x) = \\frac{"+P2([a,B,C])+"}{"+xm(p)+"}")+", d'asymptote oblique "+M("y = "+P2([a,q]))+". Quand "+M("x \\to "+(plus?"+\\infty":"-\\infty"))+", où est la courbe de "+M("f")+" par rapport à cette asymptote ?",
+[["au-dessus de l'asymptote",dessus,"Étudie le signe du reste "+M("\\frac{"+r+"}{"+xm(p)+"}")+"."],["en dessous de l'asymptote",!dessus,"Étudie le signe du reste "+M("\\frac{"+r+"}{"+xm(p)+"}")+"."]],
+M("f(x) = "+P2([a,q])+" + \\frac{"+r+"}{"+xm(p)+"}")+" ; pour "+M("x")+" très "+(plus?"grand, ":"petit (négatif), ")+M(xm(p))+" est "+(plus?"positif":"négatif")+" : "+M("f(x) - ("+P2([a,q])+")")+" est "+(dessus?"positif, la courbe est au-dessus.":"négatif, la courbe est en dessous."),
+{ctx:"oblique-position",guide:[GR("Reste de la division de "+M(P2([a,B,C]))+" par "+M(xm(p))+" ?",r,M(P2([a,B,C])+" = ("+xm(p)+")("+P2([a,q])+") "+(r<0?"- "+-r:"+ "+r))+".")]});}return null;};
+add("asymptotes",1,[old("asymptotes",1,["verticale"]),old("asymptotes",1,["horizontale"]),old("asymptotes",1,["lecture-verticale","lecture-horizontale"]),ahForme]);
+add("asymptotes",2,[old("asymptotes",2,["deux-verticales"]),old("asymptotes",2,["trou"]),old("asymptotes",2,["centre"]),ahTrinomes,positionAH]);
+add("asymptotes",3,[old("asymptotes",3,["croise"]),old("asymptotes",3,["oblique"]),old("asymptotes",3,["une-seule-verticale"]),construire,trouPoint,obliqueParam,obliquePos]);
+T14.asymptotes=[["Asymptote verticale (valeurs interdites, trou)",["verticale","deux-verticales","trou","trou-point","une-seule-verticale"]],["Asymptote horizontale ou oblique",["horizontale","ah-forme-k","ah-trinomes","centre","oblique","oblique-parametre","oblique-position"]],
+["Lecture graphique et position relative",["lecture-verticale","lecture-horizontale","position-ah","croise"]],["Construire une fonction à partir de ses asymptotes",["construire-ab"]]];
+C14L.asymptotes=["Asymptotes verticale et horizontale d'une fonction simple","Plusieurs asymptotes, trou, centre, position relative","Intersection avec l'asymptote, paramètre, trou, construire une fonction"];
 
 
 
-const stylos=()=>{const parts=pk([[40,30,20,10],[35,30,25,10],[50,20,20,10],[30,30,25,15]]),taux=[pk([1,2]),pk([2,3]),pk([1,4]),pk([5,6,8])],cols=["rouges","bleus","noirs","verts"];
-const pD=parts.reduce((s,p,i)=>s+(p/ 100)*(taux[i]/ 100),0),v=((parts[3]/ 100)*(taux[3]/ 100))/ pD;
-return QR("Une usine fabrique des stylos : "+parts.map((p,i)=>M(p+" \\%")+" de "+cols[i]+" (dont "+M(taux[i]+" \\%")+" défectueux)").join(", ")+". On prend un stylo défectueux au hasard. Quelle est la probabilité qu'il soit vert (arrondi au millième) ?",v,0.001,
-M("P(D) = "+parts.map((p,i)=>"0{,}"+String(p).padStart(2,"0")+" \\cdot 0{,}"+String(taux[i]).padStart(2,"0")).join(" + ")+" = "+nb2(+pD.toFixed(5)))+" (probabilités totales). Bayes : "+M("P(V \\mid D) = \\frac{P(V)P(D \\mid V)}{P(D)} = \\frac{"+nb2(+((parts[3]*taux[3])/ 10000).toFixed(5))+"}{"+nb2(+pD.toFixed(5))+"} \\approx "+nb2(+v.toFixed(3)))+".",
-{ctx:"stylos",guide:[GR(M("P(D)")+" (probabilités totales, au dix-millième) ?",pD,M(nb2(+pD.toFixed(4)))+".",0.0001),GR(M("P(V \\cap D)")+" ?",(parts[3]*taux[3])/ 10000,M(nb2((parts[3]*taux[3])/ 10000))),GR(M("P(V \\mid D)")+" (au millième) ?",v,M(nb2(+v.toFixed(3)))+".",0.001)],
-traps:[TR(taux[3]/ 100,"C'est P(D | V) ; on demande P(V | D) : Bayes."),TR((parts[3]*taux[3])/ 10000,"C'est P(V ∩ D) ; divise par P(D)."),TR(parts[3]/ 100,"C'est P(V) avant de savoir que le stylo est défectueux.")]});};
-add("condbayes",1,[old("condbayes",1,["arbre-contraire","arbre-produit"]),old("condbayes",1,["tableau-*"]),old("condbayes",1,["independance-*"]),old("condbayes",2,["probas-totales-*"])]);
-add("condbayes",2,[old("condbayes",2,["probas-totales-*"]),old("condbayes",2,["definition","definition-b"]),old("condbayes",2,["urne-*"]),old("condbayes",3,["independance-inconnue"]),old("condbayes",3,["test-*"])]);
-add("condbayes",3,[old("condbayes",3,["machines-*"]),old("condbayes",3,["test-*"]),old("condbayes",3,["independance-inconnue"]),stylos,old("condbayes",2,["urne-deux"])]);
-T15.condbayes=[["Probabilité conditionnelle (arbre, tableau, définition, tirages)",["arbre-contraire","arbre-produit","tableau-*","definition","definition-b","urne-*"]],["Événements indépendants",["independance-*"]],
-["Probabilités totales",["probas-totales-*"]],["Théorème de Bayes",["test-*","machines-*","stylos"]]];
-C15L.condbayes=["Arbre, tableau, indépendance, probabilités totales","Probabilités totales, définition, tirages sans remise, indépendance, test","Bayes (machines, tests, stylos de 4 couleurs), indépendance, tirages"];
+const ouiNon=()=>{const x0=nz(-3,3),m=nz(-3,3),p=pk([1,-1]),yes=R.rand()<0.5,q=nz(-4,4),c=p*x0*x0+q,d=yes?c-m*x0:c-m*x0+nz(-3,3);
+const f=cases([[P2([p,0,q]),"x < "+x0],[P2([m,d]),"x \\ge "+x0]]);
+return choose("La fonction "+M(f)+" est-elle continue en "+M("x = "+x0)+" ?",[["oui",yes,"Compare la limite à gauche et f("+x0+")."],["non",!yes,"Compare la limite à gauche et f("+x0+")."]],
+"Limite à gauche : "+M(P2([p,0,q])+" \\to "+c)+" ; "+M("f("+x0+") = "+m+" \\cdot "+par(x0)+sg(d)+" = "+(m*x0+d))+(yes?" : égales, f est continue en "+M(x0)+".":" : différentes, f n'est pas continue en "+M(x0)+"."),
+{ctx:"continue-oui-non",guide:[GR("Limite à gauche en "+M(x0)+" ?",c,M(c)+"."),GR(M("f("+x0+")")+" ?",m*x0+d,M(m*x0+d)+".")]});};
 
+const discont=()=>{for(let t=0;t<30;t++){const x1=ri(-3,0),x2=ri(1,4),m=nz(-3,3),b=ri(-4,4),q=nz(-3,3),s=pk([1,2]);
+const at1=R.rand()<0.5,c1=x1*x1+q,d1=m*x1+b,l2=m*x2+b,e2=at1?l2-s*x2:l2-s*x2+nz(-3,3);
+const q2=at1?q+nz(-3,3):q;const cc1=x1*x1+q2;if((cc1===d1)===at1)continue;
+const f=cases([[P2([1,0,q2]),"x < "+x1],[P2([m,b]),x1+" \\le x \\le "+x2],[P2([s,e2]),"x > "+x2]]);const x=at1?x1:x2;
+return QN("En quelle abscisse la fonction "+M(f)+" n'est-elle pas continue ?",x,
+"En "+M(x1)+" : à gauche "+M(cc1)+", "+M("f("+x1+") = "+d1)+(at1?" (différents)":" (égaux)")+". En "+M(x2)+" : "+M("f("+x2+") = "+l2)+", à droite "+M(s*x2+e2)+(at1?" (égaux)":" (différents)")+". Discontinuité en "+M(x)+".",
+{ctx:"discontinuite",guide:[GR("Limite à gauche en "+M(x1)+" ?",cc1,M(cc1)+"."),GR(M("f("+x1+")")+" ?",d1,M(d1)+"."),GR("Limite à droite en "+M(x2)+" ?",s*x2+e2,M(s*x2+e2)+".")],traps:[TR(at1?x2:x1,"Compare de part et d'autre de chaque raccord.")]});}return null;};
 
+const prolongParam=()=>{const a=nz(-4,4),m=nz(-4,4);if(m===2)return null;const k=2*a-m*a;if(!k)return null;
+const f=cases([["\\frac{"+P2([1,0,-a*a])+"}{"+xm(a)+"}","x < "+a],[P2([m,0])+" + k","x \\ge "+a]]);
+return QN("Pour quelle valeur de "+M("k")+" la fonction "+M(f)+" est-elle continue en "+M(a)+" ?",k,
+"À gauche : "+M("\\frac{"+P2([1,0,-a*a])+"}{"+xm(a)+"} = "+xm(-a))+" (pour "+M("x \\neq "+a)+"), qui tend vers "+M(2*a)+". Continuité : "+M(m+" \\cdot "+par(a)+" + k = "+2*a)+", donc "+M("k = "+k)+".",
+{ctx:"prolong-param",guide:[GR("Limite à gauche en "+M(a)+" (simplifie d'abord) ?",2*a,M(xm(-a)+" \\to "+2*a)+"."),GR(M("k")+" ?",k,M(k)+".")],traps:[TR(-m*a,"La limite à gauche n'est pas 0 : simplifie la fraction (forme 0/0)."),TR(2*a+m*a,"Isole k : on soustrait "+fT(m*a)+".")]});};
+add("continuite",1,[old("continuite",1,["affine-morceaux"]),old("continuite",1,["lecture-saut"]),old("continuite",1,["lecture-hauteur"]),old("continuite",1,["prolongement"])]);
+add("continuite",2,[old("continuite",2,["parabole-droite"]),old("continuite",2,["parametre-deux-cotes"]),old("continuite",2,["tarif-*"]),ouiNon,prolongParam]);
+add("continuite",3,[old("continuite",3,["trois-morceaux"]),old("continuite",3,["prolongement-racine"]),old("continuite",3,["parametre-carres"]),discont]);
+T14.continuite=[["Lire une discontinuité sur un graphique",["lecture-saut","lecture-hauteur"]],["Paramètre qui rend une fonction continue",["affine-morceaux","parabole-droite","parametre-deux-cotes","trois-morceaux","parametre-carres","tarif-*"]],
+["Prolongement par continuité (forme 0/0)",["prolongement","prolongement-racine","prolong-param"]],["Vérifier la continuité d'une fonction par morceaux",["continue-oui-non","discontinuite"]]];
+C14L.continuite=["Lire une discontinuité, paramètre, prolongement","Fonction par morceaux continue ou non, tarif","Trois morceaux, deux paramètres, prolongement d'une racine"];
 
-const miseEquitable=()=>{const G1=pk([18,36,72]),G2=pk([9,12,18,36]);const v=(G1+5*G2)/ 36;if(G2>=G1)return null;
-return QN("On lance deux dés équilibrés. Avec un double six, on gagne "+M(G1+" \\text{ CHF}")+" ; avec un autre double, "+M(G2+" \\text{ CHF}")+" ; sinon rien. Quelle mise (en CHF) rend le jeu équitable ?",v,
-"Gain moyen : "+M("E = "+G1+" \\cdot \\frac{1}{36} + "+G2+" \\cdot \\frac{5}{36} = \\frac{"+(G1+5*G2)+"}{36} = "+fT(v))+" CHF. Le jeu est équitable si la mise vaut l'espérance de gain : "+M(fT(v))+" CHF.",
-{ctx:"mise-equitable",guide:[GR("Probabilité d'un double autre que le double six ?",5/ 36,M("\\frac{5}{36}")+"."),GR("Espérance de gain (sans la mise) ?",v,M(fT(v))+".")],
-traps:[TR((G1+6*G2)/ 36,"Le double six est déjà compté à part : il reste 5 autres doubles."),TR((G1+G2)/ 36,"Il y a 5 doubles (hors double six), chacun de probabilité 1/36."),TR((G1+G2)/ 2,"Pondère chaque gain par sa probabilité.")]});};
-add("varalea",1,[old("varalea",1,["esperance"]),old("varalea",1,["jeu-de"]),old("varalea",1,["loi-manquante"]),old("varalea",3,["transformation-E"])]);
-add("varalea",2,[old("varalea",2,["ecart-type-ticket","variance"]),old("varalea",2,["jeu-equitable"]),old("varalea",3,["transformation-E"]),old("varalea",3,["transformation-V","transformation-s"])]);
-add("varalea",3,[old("varalea",3,["urne-esperance"]),old("varalea",3,["valeur-inconnue"]),miseEquitable,old("varalea",3,["transformation-V","transformation-s"])]);
-T15.varalea=[["Loi de probabilité (compléter, établir)",["loi-manquante","jeu-de","valeur-inconnue"]],["Espérance ; jeu équitable",["esperance","jeu-equitable","urne-esperance","mise-equitable"]],["Variance, écart-type",["variance","ecart-type-ticket"]],["Transformation aX + b",["transformation-*"]]];
-C15L.varalea=["Espérance, loi d'un jeu de dé, loi à compléter, E(aX + b)","Variance, écart-type, jeu équitable, E(aX + b), V(aX + b)","Espérance d'un tirage, valeur inconnue, mise équitable, V(aX + b)"];
-
-
-
-const sommeDes=()=>{const[s,c]=pk([[10,3],[11,2],[9,4],[7,6],[4,3]]),n=pk([5,6,8]),k=c>=4?pk([2,3]):2,p=c/ 36,v=Cb(n,k)*p**k*(1-p)**(n-k);
-return QR("On lance "+M(n)+" fois deux dés équilibrés. Quelle est la probabilité d'obtenir exactement "+M(k)+" fois une somme égale à "+M(s)+" (arrondi au millième) ?",v,0.001,
-"Une somme "+s+" : "+c+" cas sur 36, "+M("p = \\frac{"+c+"}{36}")+". "+M("X \\sim B("+n+" \\,;\\, p)")+" et "+M("P(X = "+k+") = \\binom{"+n+"}{"+k+"}p^{"+k+"}(1 - p)^{"+(n-k)+"} = "+Cb(n,k)+" \\cdot \\left(\\frac{"+c+"}{36}\\right)^{"+k+"}\\left(\\frac{"+(36-c)+"}{36}\\right)^{"+(n-k)+"} \\approx "+nb2(+v.toFixed(3)))+".",
-{ctx:"somme-des",guide:[GR("Nombre de cas (sur 36) qui donnent une somme "+s+" ?",c,M(c)+"."),GR(M("\\binom{"+n+"}{"+k+"}")+" ?",Cb(n,k),M(Cb(n,k))+"."),GR(M("P(X = "+k+")")+" (au millième) ?",v,M(nb2(+v.toFixed(3)))+".",0.001)],
-traps:[TR(p**k*(1-p)**(n-k),"Il manque le nombre de façons de placer les "+k+" succès : C("+n+" ; "+k+") = "+Cb(n,k)+"."),TR(Cb(n,k)*p**k,"Les "+(n-k)+" autres lancers doivent être des échecs : facteur \\((1 − p)^{"+(n-k)+"}\\)."),TR(Cb(n,k)*(1/ 11)**k*(10/ 11)**(n-k),"Les 11 sommes ne sont pas équiprobables : compte les cas sur 36.")]});};
-add("binomiale",1,[old("binomiale",1,["loi-*"]),old("binomiale",1,["au-moins-un-*"]),old("binomiale",1,["esperance-*"]),old("binomiale",2,["coefficient-*"])]);
-add("binomiale",2,[old("binomiale",2,["au-plus-un","au-moins-deux"]),old("binomiale",2,["coefficient-*"]),old("binomiale",2,["ecart-type","variance"]),sommeDes,old("binomiale",3,["qcm-hasard"])]);
-add("binomiale",3,[old("binomiale",3,["retrouver-p","retrouver-n"]),old("binomiale",3,["taille-minimale"]),old("binomiale",3,["qcm-hasard"]),sommeDes,old("binomiale",2,["au-moins-deux"])]);
-T15.binomiale=[["Loi binomiale : P(X = k)",["loi-*","coefficient-*","somme-des"]],["« Au moins », « au plus »",["au-moins-un-*","au-plus-un","au-moins-deux","qcm-hasard"]],["Espérance, variance, écart-type",["esperance-*","ecart-type","variance"]],["Retrouver n ou p ; taille minimale",["retrouver-p","retrouver-n","taille-minimale"]]];
-C15L.binomiale=["P(X = k), au moins un, espérance, coefficient binomial","Au plus un, au moins deux, écart-type, somme de deux dés, QCM au hasard","Retrouver n ou p, taille minimale, QCM au hasard, somme de deux dés, au moins deux"];
-
-
-add("normale",1,[old("normale",1,["intervalle-centre-*"]),old("normale",1,["demi-intervalle","queue"]),old("normale",2,["effectif"]),old("normale",2,["centrer-reduire"])]);
-add("normale",2,[old("normale",2,["effectif"]),old("normale",2,["trouver-sigma"]),old("normale",2,["centrer-reduire"]),old("normale",2,["intervalle-asymetrique"])]);
-add("normale",3,[old("normale",3,["conditionnelle","union-queues"]),old("normale",3,["trouver-mu"]),old("normale",3,["seuil"]),old("normale",2,["trouver-sigma"]),old("normale",2,["effectif"])]);
-T15.normale=[["Intervalles usuels (68-95-99,7)",["intervalle-centre-*","demi-intervalle","queue"]],["Centrer et réduire (table)",["centrer-reduire","intervalle-asymetrique","conditionnelle","union-queues","seuil"]],["Retrouver μ ou σ",["trouver-mu","trouver-sigma"]],["Effectif attendu",["effectif"]]];
-C15L.normale=["Intervalles centrés, demi-intervalle, queue, effectif, valeur centrée réduite","Effectif, retrouver σ, centrer-réduire, intervalle non centré","Conditionnelle, union de queues, retrouver μ, seuil, retrouver σ, effectif"];
-
-
-add("statdesc",1,[old("statdesc",1,["moyenne-classes"]),old("statdesc",1,["ecart-type-*"]),old("statdesc",1,["konig-*"]),old("statdesc",2,["affine-m-*"])]);
-add("statdesc",2,[old("statdesc",2,["effectif-inconnu"]),old("statdesc",2,["mediane-classes"]),old("statdesc",2,["affine-s-*","affine-m-*"]),old("statdesc",3,["centree-reduite"])]);
-add("statdesc",3,[old("statdesc",2,["affine-s-*"]),old("statdesc",3,["deux-groupes"]),old("statdesc",3,["ajout-valeur"]),old("statdesc",3,["centree-reduite"]),old("statdesc",2,["mediane-classes"])]);
-T15.statdesc=[["Moyenne et médiane d'une série en classes",["moyenne-classes","mediane-classes","effectif-inconnu"]],["Écart-type ; formule de König",["ecart-type-*","konig-*"]],["Transformation affine des données",["affine-*"]],["Comparer, regrouper, valeur centrée réduite",["deux-groupes","ajout-valeur","centree-reduite"]]];
-C15L.statdesc=["Moyenne d'une série en classes, écart-type, König, moyenne après transformation","Effectif inconnu, médiane interpolée, transformation affine, valeur centrée réduite","Écart-type après transformation, deux groupes, ajout d'une valeur, valeur centrée réduite, médiane interpolée"];
-
-
-add("bayes",1,[old("bayes",1,["arbre-*"]),old("bayes",1,["tableau-*"]),old("bayes",1,["formule"]),old("bayes",2,["effectifs"])]);
-add("bayes",2,[old("bayes",2,["faux-negatif"]),old("bayes",2,["effectifs"]),old("bayes",2,["trois-causes-*"]),old("bayes",1,["arbre-*"]),stylos]);
-add("bayes",3,[old("bayes",3,["prevalence"]),old("bayes",3,["inconnue"]),old("bayes",3,["deux-tests"]),old("bayes",2,["trois-causes-*"])]);
-T15.bayes=[["Bayes avec un arbre",["arbre-*"]],["Bayes avec un tableau d'effectifs",["tableau-*","effectifs"]],["Formule de Bayes ; probabilité inconnue",["formule","inconnue"]],["Plusieurs causes",["trois-causes-*","stylos"]],["Tests diagnostiques (faux négatifs, prévalence, deux tests)",["faux-negatif","prevalence","deux-tests"]]];
-C15L.bayes=["Bayes avec un arbre, un tableau, la formule, des effectifs","Faux négatifs, effectifs, trois causes, quatre causes (stylos)","Prévalence, probabilité inconnue, deux tests, trois causes"];
-
-
-add("densite",1,[old("densite",1,["constante-*"]),old("densite",1,["uniforme-*"]),old("densite",2,["proba-lineaire"]),old("densite",2,["exponentielle-*"])]);
-add("densite",2,[old("densite",2,["exponentielle-*"]),old("densite",2,["proba-lineaire","esperance-lineaire"]),old("densite",2,["mediane"]),old("densite",1,["constante-carre"])]);
-add("densite",3,[old("densite",3,["densite-parabole"]),old("densite",3,["variance-uniforme"]),old("densite",3,["sans-memoire-*"]),old("densite",3,["exponentielle-mediane-*"])]);
-T15.densite=[["Constante d'une densité",["constante-*"]],["Loi uniforme",["uniforme-*","variance-uniforme"]],["Probabilité, espérance, médiane avec une densité",["proba-lineaire","esperance-lineaire","mediane","densite-parabole"]],["Loi exponentielle",["exponentielle-*","sans-memoire-*"]]];
-C15L.densite=["Constante, loi uniforme, probabilité, loi exponentielle","Loi exponentielle, probabilité et espérance, médiane, constante","Densité parabolique, variance d'une loi uniforme, absence de mémoire, médiane exponentielle"];
-
-
-add("approxnorm",1,[old("approxnorm",1,["correction-z"]),old("approxnorm",1,["parametres-sigma"]),old("approxnorm",1,["regle-68-95"]),old("approxnorm",2,["proba-inf"])]);
-add("approxnorm",2,[old("approxnorm",2,["proba-sup"]),old("approxnorm",2,["proba-stricte"]),old("approxnorm",3,["proba-intervalle"]),old("approxnorm",1,["correction-z"]),old("approxnorm",1,["regle-68-95"])]);
-add("approxnorm",3,[old("approxnorm",3,["surreservation"]),old("approxnorm",3,["proba-intervalle"]),old("approxnorm",3,["seuil"]),old("approxnorm",2,["proba-stricte"]),old("approxnorm",1,["correction-z"])]);
-T15.approxnorm=[["Paramètres μ et σ ; règle 68-95-99,7",["parametres-sigma","regle-68-95"]],["Valeur centrée réduite avec correction de continuité",["correction-z"]],["Probabilités P(X ≤ k), P(X ≥ k), P(a ≤ X ≤ b)",["proba-inf","proba-sup","proba-stricte","proba-intervalle"]],["Problèmes (surréservation, seuil)",["surreservation","seuil"]]];
-C15L.approxnorm=["Valeur centrée réduite, σ, règle 68-95-99,7, P(X ≤ k)","P(X ≥ k), inégalité stricte, intervalle, correction de continuité","Surréservation, intervalle, seuil, inégalité stricte"];
-
-Object.assign(C34C15,{stylos,miseEquitable,sommeDes});
-__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
+Object.assign(C34C14,{sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
 })();
 

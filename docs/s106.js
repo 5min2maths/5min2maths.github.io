@@ -1,342 +1,524 @@
 
-
-
-
-
-
-
-
-
-
-
 (function(){
-if(typeof VARX==="undefined"||typeof solsetSpec==="undefined"||typeof signSet==="undefined")return;
+if(typeof VARX==="undefined")return;
 const pk=(a)=>a[Math.floor(R.rand()*a.length)];
-const ri=(a,b)=>R.int(a,b);
-const nz=(a,b)=>R.nz(a,b);
-const g2=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
-const par=(v)=>(v<0?"("+v+")":String(v));
-const rT=(v)=>ratT(v);
-const ASK=" Donne toutes les solutions, séparées par « ; » (∅ ou « aucune » s'il n'y en a pas).";
-const uniq=(vs)=>{const m=new Map();for(const v of vs){const k=Math.round(v*1e9);if(!m.has(k))m.set(k,v);}return[...m.values()].sort((a,b)=>a-b);};
-const setT=(vs)=>(vs.length?M("S = \\{"+uniq(vs).map(rT).join(" \\,;\\, ")+"\\}"):M("S = \\emptyset"));
+const r6=(v)=>Math.round(v*1e6)/ 1e6;
+const D=(v)=>{const s=r6(v)<0?"-":"";let[i,f]=String(Math.abs(r6(v))).split(".");if(i.length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return s+i+(f?"{,}"+f:"");};
+const U=(v,u)=>M(D(v)+"\\ \\text{"+u+"}");
+const Fx=(v,n)=>{const t=Math.abs(v).toFixed(n).split(".");if(t[0].length>=4)t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return(v<0&&+Math.abs(v).toFixed(n)?"-":"")+t[0]+(t[1]?"{,}"+t[1]:"");};
+const A2=(v)=>Fx(v,2),A1=(v)=>Fx(v,1);
+const piT=(k)=>(r6(k)===1?"":D(k))+"\\pi",piC=(k)=>String(r6(k)).replace(".",",")+"π";
+const PIX=" Donne la valeur exacte (avec "+M("\\pi")+", par exemple "+M("12\\pi")+").";
 const TR=(v,m)=>({v,m});
-const keep=(value,traps)=>(traps||[]).filter((t)=>t&&(t.spec||t.e||(isFinite(t.v)&&Math.abs(t.v-value)>1e-9)));
-const Qv=(q,value,sol,o={})=>({q,spec:Object.assign({kind:"value",value},o.round?{round:o.round}:{}),sol,guide:o.guide,traps:keep(value,o.traps),ctx:o.ctx,co:[12],fig:o.fig});
-const QSet=(q,vals,sol,o={})=>({q:q+(o.noask?"":ASK),spec:{kind:"set",values:uniq(vals)},sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,co:[12],fig:o.fig});
-const QS=(q,ivs,sol,o={})=>({q,spec:solsetSpec(ivs),sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,co:[12],canon:SolSet.show(ivs,false)});
-const QP=(q,vals,sol,o={})=>({q,spec:{kind:"pair",values:vals},sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,co:[12],canon:vals.map(rT).join(" ; ")});
-const QX=(q,expr,sol,o={})=>({q,spec:Object.assign({kind:"expr",expr},o.form?{form:o.form}:{}),sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,co:[12],canon:o.canon||expr});
-const GSet=(ask,vals,sol)=>({ask,spec:{kind:"set",values:uniq(vals)},sol});
-const GX=(ask,expr,sol,form)=>({ask,spec:Object.assign({kind:"expr",expr},form?{form}:{}),sol});
-const TSet=(vals,m)=>({spec:{kind:"set",values:uniq(vals)},m});
-const pE=(cs)=>cs.map((c,i)=>"("+c+")"+(cs.length-1-i?"*x"+(cs.length-1-i>1?"^"+(cs.length-1-i):""):"")).join("+");
-const mul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>(r[i+j]+=a*b)));return r;};
-const old=(id,lv,ctxs)=>()=>{const fs=[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co),((typeof VARX!=="undefined"&&VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.co));
-const hit=(c)=>ctxs.some((x)=>(x.endsWith("*")?String(c||"").startsWith(x.slice(0,-1)):x===c));
-for(let t=0;t<80;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&hit(q.ctx))return Object.assign(q,{co:[12]});}return null;};
-const L12={},T12={},C12L={};
-const add=(id,lv,fns)=>{(L12[id]=L12[id]||{})[lv]=()=>{for(let t=0;t<14;t++){let q=null;try{q=pk(fns)();}catch(e){q=null;}if(q){q.co=[12];return q;}}return GEN[id](lv);};};
-
-const O=(id,lv,...ctxs)=>ctxs.map((c)=>old(id,lv,[c]));
+const keep=(value,traps,round)=>{const seen=new Set();return(traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>Math.max(round||0,1e-9*Math.max(1,Math.abs(value)))&&!seen.has(r6(t.v))&&seen.add(r6(t.v)));};
+const Qv=(q,value,sol,o={})=>{const x={q,spec:Object.assign({kind:"value",value},o.round?{round:o.round}:{}),sol,guide:o.guide,traps:keep(value,o.traps,o.round),ctx:o.ctx,co:[11]};if(o.fig)x.fig=o.fig;if(o.canon)x.canon=o.canon;if(o.hint)x.hint=o.hint;return x;};
+const QPi=(q,k,sol,o)=>Qv(q+PIX,k*Math.PI,sol,Object.assign({canon:piC(k)},o));
+const mix=(a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const choose=(q,opts,sol,o)=>{const k=opts.findIndex((x)=>x[1])+1;
+return Object.assign(Qv(q+opts.map((x,i)=>"<br>("+(i+1)+") "+x[0]).join("")+"<br>Écris son numéro.",k,"Réponse ("+k+") : "+sol,
+{ctx:o.ctx,fig:o.fig,guide:o.guide&&o.guide.length?o.guide:[GS("Numéro de la bonne réponse ?",k,"("+k+") : "+opts[k-1][0]+".")],traps:opts.map((x,i)=>(x[1]?null:TR(i+1,"("+(i+1)+") : "+x[2]))).filter(Boolean)}),{choix:opts.length,shownOk:true});};
+const old=(id,lv,ctxs,tag)=>()=>{const fs=[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co),((typeof VARX!=="undefined"&&VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.co));
+for(let t=0;t<40;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&ctxs.includes(q.ctx))return Object.assign(q,{co:[11]},tag?{ctx:q.ctx+"-"+tag}:{});}return null;};
+const fg=(f,...a)=>(typeof FIG!=="undefined"&&FIG[f]?FIG[f](...a):undefined);
 
 
-const quotientNul=()=>{for(let t=0;t<40;t++){const r=ri(2,6),p=ri(2,4),q=nz(-5,5),s=pk([-1,1])*r;if(g2(p,q)!==1||Math.abs(Math.abs(q/ p)-r)<1e-9)continue;
 
-const all=uniq([r,-r,-q/ p]),S=all.filter((x)=>Math.abs(x- -s)>1e-9);
-return QSet("Résous : "+M("\\frac{(x^2 - "+r*r+")("+lin(p,q)+")}{"+xm(-s)+"} = 0")+".",S,
-"Un quotient est nul si son numérateur est nul ET son dénominateur non nul. Numérateur : "+M("(x - "+r+")(x + "+r+")("+lin(p,q)+") = 0")+", d'où "+M("x = "+r)+", "+M("x = -"+r)+", "+M("x = "+rT(-q/ p))+" ; mais "+M("x = "+-s)+" annule le dénominateur : on le rejette. "+setT(S)+".",
-{ctx:"quotient-nul",guide:[GSet("Zéros du numérateur ?",all,setT(all)+"."),GS("Valeur interdite (dénominateur nul) ?",-s,M("x = "+-s)+"."),GSet("Solutions ?",S,setT(S)+".")],traps:[TSet(all,"La valeur "+-s+" annule le dénominateur : elle est interdite.")]});}return null;};
-const carreFacteur=()=>{for(let t=0;t<40;t++){const a=ri(1,3),b=nz(-5,5),c=ri(1,3),d=nz(-6,6);if(a===c||g2(a,b)!==1)continue;
-
-const x1=-b/ a,x2=(d-b)/(a-c);if(Math.abs(x1-x2)<1e-9||!Number.isInteger(x2*2))continue;const S=[x1,x2];
-return QSet("Résous : "+M("("+lin(a,b)+")^2 = ("+lin(a,b)+")("+lin(c,d)+")")+".",S,
-"Tout d'un côté, puis facteur commun "+M("("+lin(a,b)+")")+" : "+M("("+lin(a,b)+")\\left[("+lin(a,b)+") - ("+lin(c,d)+")\\right] = ("+lin(a,b)+")("+lin(a-c,b-d)+") = 0")+". "+setT(S)+".",
-{ctx:"carre-facteur",guide:[GX("Second facteur, réduit, après la mise en évidence de "+M("("+lin(a,b)+")"),pE([a-c,b-d]),M(lin(a-c,b-d))+"."),GSet("Solutions ?",S,setT(S)+".")],
-traps:[TSet([x2],"On ne divise pas par "+M("("+lin(a,b)+")")+" : il peut être nul, et on perd la solution "+M("x = "+rT(x1))+".")]});}return null;};
-const construireFrac=()=>{for(let t=0;t<40;t++){const[p,q]=[nz(-5,5),ri(2,4)],[u,v]=[nz(-5,5),ri(2,5)];if(g2(p,q)!==1||g2(u,v)!==1||q===v&&p===u)continue;
-
-const A=q*v,B=-(q*u+p*v),C=p*u;if(!B)continue;
-return QP("Trouve "+M("b")+" et "+M("c")+" pour que l'équation "+M(A+"x^2 + bx + c = 0")+" ait pour solutions "+M(rT(p/ q))+" et "+M(rT(u/ v))+". Réponds « b ; c ».",[B,C],
-M("x = "+rT(p/ q))+" vient du facteur "+M("("+lin(q,-p)+")")+", "+M("x = "+rT(u/ v))+" de "+M("("+lin(v,-u)+")")+" : "+M("("+lin(q,-p)+")("+lin(v,-u)+") = "+poly([A,B,C]))+", donc "+M("b = "+B)+" et "+M("c = "+C)+".",
-{ctx:"construire-frac",guide:[GX("Facteur du 1er degré à coefficients entiers qui s'annule en "+M(rT(p/ q)),q+"*x-("+p+")",M(lin(q,-p))+"."),GS(M("c")+" (produit des termes constants) ?",C,M(par(-p)+" \\cdot "+par(-u)+" = "+C)+"."),{ask:"Réponse « b ; c » ?",spec:{kind:"pair",values:[B,C]},sol:M(B+" ; "+C)+"."}],
-traps:[{spec:{kind:"pair",values:[-B,C]},m:"Le facteur qui s'annule en "+rT(p/ q)+" est "+lin(q,-p)+" : attention au signe."}]});}return null;};
-add("eq2",1,O("eq2",2,"carre-nul","trois-facteurs","facteur-positif","difference-carres","ramener-x","erreur","construire-eq"));
-add("eq2",2,O("eq2",3,"carre-ramener","pas-zero","trois-mix","construire").concat(O("eq2",2,"erreur")));
-add("eq2",3,[old("eq2",3,["simplifier-interdit"]),quotientNul,carreFacteur,construireFrac]);
-T12.eq2=[["Produit nul : facteurs du 1er degré, quotient nul",["carre-nul","trois-facteurs","quotient-nul"]],["Facteurs du 2e degré (différence de carrés, facteur sans zéro)",["facteur-positif","difference-carres","trois-mix"]],["Ramener à un produit nul (tout d'un côté, facteur commun)",["ramener-x","erreur","carre-ramener","pas-zero","simplifier-interdit","carre-facteur"]],["Construire une équation à partir de ses solutions",["construire-eq","construire","construire-frac"]]];
-C12L.eq2=["Produit nul, facteurs du 2e degré, ramener à 0, construire","Ramener à 0, produit ≠ 0, trois facteurs, construire","Facteur commun, quotient nul, solutions fractionnaires"];
+const CONV1=[["m^3","L",1000,[0.036,0.25,1.2,0.0075,2.4,0.048]],["cL","cm^3",10,[2.5,33,75,0.8,1.5]],["dm^3","cL",100,[2.5,0.75,1.2,0.36]],["m^3","dm^3",1000,[1.2,0.045,3.75,0.6]],["L","cm^3",1000,[0.6,1.25,0.075,2.4]]];
+const CONV2=[["mL","m^3",1e-6,[4500,750,12000,250,36000]],["hL","dm^3",100,[0.02,0.35,1.5,0.008,2.75]],["cm^3","m^3",1e-6,[45000,3500,820000,1200]],["dL","m^3",1e-4,[35,4,125,2.5]],["m^3","cL",1e5,[0.0045,0.012,0.0008]]];
+const LIT={"m^3":1000,"dm^3":1,"cm^3":0.001,L:1,dL:0.1,cL:0.01,mL:0.001,hL:100};
+const uT=(u)=>("\\text{"+u.replace("^3","}^3\\text{")+"}").replace(/\\text\{\}$/,"");
+const convCap=(hard)=>()=>{const[a,b,f,vs]=pk(hard?CONV2:CONV1),v=pk(vs),w=r6(v*f),L=r6(v*LIT[a]);
+if(w<1e-5||w>1e6)return null;
+const via=a!=="L"&&b!=="L"&&a!=="dm^3"&&b!=="dm^3";
+return Qv("Complète la conversion : "+M(D(v)+"\\ "+uT(a)+" = \\ ?\\ "+uT(b)),w,
+"On passe par "+M("1\\ \\text{dm}^3 = 1\\ \\text{L}")+" : "+M(D(v)+"\\ "+uT(a)+(a==="L"?"":" = "+D(L)+"\\ \\text{L}")+(b==="L"?"":" = "+D(w)+"\\ "+uT(b)))+". ("+M("1\\ \\text{m}^3 = 1\\text{'}000\\ \\text{L}")+", "+M("1\\ \\text{L} = 100\\ \\text{cL} = 1\\text{'}000\\ \\text{mL} = 1\\text{'}000\\ \\text{cm}^3")+".)",
+{ctx:hard?"conv-cap2":"conv-cap",guide:(via||hard?[GS("D'abord en litres (= dm³) : "+M(D(v)+"\\ "+uT(a))+" = ? L",L,M(D(L))+" L.")]:[]).concat([GS("Résultat en "+M(uT(b))+" ?",w,M(D(w))+".")]),
+traps:[TR(r6(w*10),"Les unités de volume vont de 1'000 en 1'000 (m³, dm³, cm³) et les contenances de 10 en 10 (L, dL, cL, mL) : vérifie le facteur."),TR(r6(w/ 10),"Vérifie le facteur : 1 dm³ = 1 L, 1 cm³ = 1 mL."),TR(r6(w*1000),"Vérifie le sens : vers une unité plus grande, le nombre devient plus petit."),TR(r6(w/ 1000),"Vérifie le sens : vers une unité plus petite, le nombre devient plus grand.")]});};
+const bouteilles=()=>{const V=pk([0.6,0.45,1.2,0.36,0.9]),[b,bl]=pk([[0.75,"75 cL"],[1.5,"1,5 L"],[0.33,"33 cL"],[0.5,"50 cL"]]),L=r6(V*1000),n=Math.floor(L/ b+1e-9),cont=pk(["Une citerne","Un tonneau","Une cuve"]);
+if(Math.abs(L/ b-Math.round(L/ b))<1e-9&&R.rand()<0.5)return null;
+return Qv(cont+" contient "+U(V,"m³")+" d'eau. Combien de bouteilles de "+bl+" peut-on remplir entièrement ?",n,
+M(D(V)+"\\ \\text{m}^3 = "+D(L)+"\\ \\text{L}")+" ; "+M(D(L)+" : "+D(b)+" \\approx "+D(Math.round(L/ b*100)/ 100))+" : "+n+" bouteilles pleines (on arrondit vers le bas).",
+{ctx:"conv-bouteilles",guide:[GS("Volume en litres ?",L,M(D(L))+" L."),GS("Une bouteille contient combien de litres ?",b,M(D(b))+" L."),GS("Nombre de bouteilles pleines ?",n,M(n)+".")],
+traps:[TR(Math.floor(V*100/ b),"1 m³ = 1'000 L (et non 100)."),TR(Math.ceil(L/ b-1e-9),"La dernière bouteille ne serait pas pleine : on arrondit vers le bas."),TR(Math.floor(V/ b),"Convertis d'abord les m³ en litres.")]});};
 
 
-add("eq2disc",1,O("eq2disc",1,"formule-entiers","ramener1","nb-solutions","delta","delta-negatif"));
-add("eq2disc",2,O("eq2disc",2,"ramener","parametre-b","formule-a","delta-nul"));
-add("eq2disc",3,O("eq2disc",3,"autre-solution","racines","parametre","developper","racines-a","parametre-a","viete"));
-T12.eq2disc=[["Formule de Viète (Δ > 0)",["formule-entiers","ramener1","ramener","formule-a","developper"]],["Discriminant : nombre de solutions",["nb-solutions","delta"]],["Δ ≤ 0 : aucune ou une seule solution",["delta-negatif","delta-nul"]],["Solutions avec racines",["racines","racines-a"]],["Paramètre pour une solution unique",["parametre-b","parametre","parametre-a"]],["Somme et produit des solutions",["autre-solution","viete"]]];
-C12L.eq2disc=["Formule, discriminant, nombre de solutions","Ramener à 0, a ≠ 1, Δ = 0, paramètre b","Racines, paramètre, développer, somme et produit"];
-add("eq2fact",1,O("eq2fact",1,"direct-plus","evidence","trinome-simple","direct-frac","diffcarres1","direct"));
-add("eq2fact",2,O("eq2fact",2,"ramener-zero","methode","carre-parfait","trinome","evidence-frac","carre-egal"));
-add("eq2fact",3,O("eq2fact",3,"carre-desordre","frac-coef","erreur","carres-egaux","facteur-num","facteur-commun"));
-T12.eq2fact=[["x² = k, (x + a)² = k",["direct-plus","direct-frac","direct","carre-egal","frac-coef"]],["Mise en évidence",["evidence","evidence-frac","facteur-commun"]],["Identités (différence de carrés, carré parfait)",["diffcarres1","carre-parfait","carre-desordre","carres-egaux"]],["Trinôme (somme et produit)",["trinome-simple","trinome","ramener-zero","facteur-num"]],["Choisir la méthode, trouver l'erreur",["methode","erreur"]]];
-C12L.eq2fact=["x² = k, mise en évidence, différence de carrés, trinôme","Ramener à 0, carré parfait, (x + a)² = k, méthode","Désordre, fractions, carrés égaux, facteur commun, erreur"];
-add("probeq2",1,O("probeq2",1,"bordure","consecutifs","pense-nombre","chute","nombres","carre-agrandi","rectangle"));
-add("probeq2",2,O("probeq2",2,"aire-perimetre","pythagore","trois-carres","somme-produit","balle","cartes","cadre"));
-add("probeq2",3,O("probeq2",3,"car-prix","jardin","carre-double","inverse","velo","boite","balle-formule"));
-T12.probeq2=[["Problèmes de nombres",["consecutifs","pense-nombre","nombres","trois-carres","somme-produit","cartes","inverse"]],["Problèmes de géométrie (aires, Pythagore)",["bordure","carre-agrandi","rectangle","aire-perimetre","pythagore","cadre","jardin","carre-double","boite"]],["Mouvement (chute, lancer)",["chute","balle","balle-formule"]],["Partages et vitesses (équation à fractions)",["car-prix","velo"]]];
-C12L.probeq2=["Nombres, bordure, chute, rectangle","Aire et périmètre, Pythagore, balle, poignées de main","Partage, allées, vitesse, boîte, inverse"];
-add("eq3",1,O("eq3",1,"evidence","x2-evidence","produit","ramener"));
-add("eq3",2,O("eq3",2,"x2-ramener","carre-parfait","trinome","facteur-positif"));
-add("eq3",3,O("eq3",3,"erreur","racines","facteur-num","groupements"));
-T12.eq3=[["Mettre x en évidence",["evidence","x2-evidence","facteur-positif","facteur-num"]],["Ramener à 0 avant de factoriser (ne pas diviser par x)",["ramener","x2-ramener","erreur"]],["Produit de facteurs",["produit","racines"]],["Mise en évidence puis trinôme ou identité",["carre-parfait","trinome"]],["Groupements",["groupements"]]];
-C12L.eq3=["Mise en évidence, ramener à 0, produit","x³ = kx², carré parfait, trinôme, facteur sans zéro","Erreur (division par x), racines, facteur numérique, groupements"];
-add("f2",1,O("f2",1,"sommet-canon","zeros-lus","sommet-lu","ordonnee"));
-add("f2",2,O("f2",1,"zeros").concat(O("f2",2,"equation-a","sommet-dev","axe-sym","min","max","canonique-lue")));
-add("f2",3,O("f2",3,"sommet-frac","a-sommet-point","tangent-axe","zeros-sommet","a-zeros-f0"));
-T12.f2=[["Zéros (calcul ou lecture)",["zeros-lus","zeros","equation-a","zeros-sommet"]],["Sommet et axe de symétrie",["sommet-canon","sommet-lu","sommet-dev","axe-sym","sommet-frac"]],["Extremum, ordonnée à l'origine, contact avec l'axe",["ordonnee","min","max","tangent-axe"]],["Retrouver l'expression sur un graphique",["canonique-lue","a-sommet-point","a-zeros-f0"]]];
-C12L.f2=["Sommet, zéros lus, ordonnée à l'origine","Zéros calculés, sommet par la formule, axe, extremum, expression lue","Sommet fractionnaire, a par un point, tangence, zéros"];
+
+const prismeTri=()=>{const[a,b]=pk([[5,4],[6,8],[3,7],[9,4],[7.5,4],[12,5]]),L=pk([10,12,15,8,20]),Ab=(a*b)/ 2,V=Ab*L;
+return Qv("Un prisme droit a pour base un triangle rectangle dont les côtés de l'angle droit mesurent "+U(a,"cm")+" et "+U(b,"cm")+". Sa hauteur (longueur du prisme) est de "+U(L,"cm")+". Calcule son volume (en cm³).",V,
+M("A_{\\text{base}} = \\frac{"+D(a)+" \\cdot "+D(b)+"}{2} = "+D(Ab))+" cm² ; "+M("V = A_{\\text{base}} \\cdot h = "+D(Ab)+" \\cdot "+L+" = "+D(V))+" cm³.",
+{ctx:"prisme-tri",fig:fg("prism",D(a).replace("{,}",",")+" cm",D(b).replace("{,}",",")+" cm",L+" cm",{right:true}),guide:[GS("Aire de la base (triangle rectangle) ?",Ab,M(D(Ab))+" cm²."),GS("Volume ?",V,M(D(V))+" cm³.")],
+traps:[TR(a*b*L,"La base est un triangle : son aire est la moitié du rectangle, "+M("\\frac{a \\cdot b}{2}")+"."),TR(V/ 3,"Un prisme ne se divise pas par 3 (c'est la pyramide).")]});};
+const aireprismeInv=()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]]),L=pk([7,9,11,12,14,18,25]),B2=a*b,R=(a+b+c)*L,At=B2+R,p=a+b+c;
+return Qv(pk(["Une boîte de chocolats","Un présentoir","Un serre-livres"])+" a la forme d'un prisme droit à base triangle rectangle de cathètes "+U(a,"cm")+" et "+U(b,"cm")+". Son aire totale est de "+U(At,"cm²")+". Quelle est la longueur du prisme (en cm) ?",L,
+"Hypoténuse "+M(c)+" cm ; deux bases : "+M(B2)+" cm² ; rectangles : "+M(At+" - "+B2+" = "+R)+" cm², donc "+M("L = "+R+" : "+p+" = "+L)+" cm.",
+{ctx:"aireprisme-inv",guide:[GS("Hypoténuse (Pythagore) ?",c,M(c)+" cm."),GS("Aire des deux bases ?",B2,M(B2)+" cm²."),GS("Aire des trois rectangles ?",R,M(R)+" cm²."),GS("Longueur ?",L,M(R+" : "+p+" = "+L)+" cm.")],
+traps:[TR(At/ p,"As-tu retiré les deux bases ?"),TR((At-B2/ 2)/ p,"Combien le prisme a-t-il de bases ?"),TR(R/(a+b),"As-tu compté le rectangle sur l'hypoténuse ?")]});};
+const cylDiam=()=>{const d=pk([10,8,6,12,14,4]),h=pk([7,5,9,11,10,3]),r=d/ 2,k=r*r*h;
+return QPi("Un cylindre a un diamètre de "+U(d,"cm")+" et une hauteur de "+U(h,"cm")+". Calcule son volume.",k,
+"Rayon "+M(r)+" cm (et non "+d+") : "+M("V = \\pi r^2 h = \\pi \\cdot "+r+"^2 \\cdot "+h+" = "+piT(k))+" cm³ "+M("\\approx "+A2(k*Math.PI))+" cm³.",
+{ctx:"cyl-diam",fig:fg("cylinder","d = "+d,"h = "+h),guide:[GS("Le rayon ?",r,M(d+" : 2 = "+r)+" cm."),GS("Nombre devant "+M("\\pi")+" : "+M(r+"^2 \\cdot "+h)+" = ?",k,M(D(k))+"."),GS("Volume exact ?",k*Math.PI,M(piT(k))+" cm³.")],
+traps:[TR(d*d*h*Math.PI,"Tu as pris le diamètre comme rayon : le rayon vaut "+r+" cm."),TR(k*Math.PI/ 3,"Un cylindre ne se divise pas par 3 (c'est le cône)."),TR(2*r*h*Math.PI,"C'est l'aire latérale ; le volume est "+M("\\pi r^2 h")+".")]});};
+const cylDec=()=>{const d=pk([7.4,9.6,5.2,13,6.8,11]),h=pk([12.5,8.2,15,10.4,6.5]),r=d/ 2,V=Math.PI*r*r*h,obj=pk(["Un pot de crème","Une boîte de thé","Un vase","Une tirelire"]);
+return Qv(obj+" cylindrique a un diamètre intérieur de "+U(d,"cm")+" et une hauteur intérieure de "+U(h,"cm")+". Calcule son volume (en cm³, arrondi au centième).",V,
+"Rayon "+M(D(r))+" cm ; "+M("V = \\pi \\cdot "+D(r)+"^2 \\cdot "+D(h)+" \\approx "+A2(V))+" cm³.",
+{ctx:"cyl-dec",round:0.01,fig:fg("cylinder","d = "+D(d).replace("{,}",","),"h = "+D(h).replace("{,}",",")),guide:[GS("Le rayon ?",r,M(D(r))+" cm."),GS("Aire de la base (cm², au centième) ?",Math.PI*r*r,M("\\pi \\cdot "+D(r)+"^2 \\approx "+A2(Math.PI*r*r))+" cm².",0.01),GS("Volume (au centième) ?",V,M("\\approx "+A2(V))+" cm³.",0.01)],
+traps:[TR(4*V,"Tu as pris le diamètre comme rayon."),TR(V/ 3,"Un cylindre ne se divise pas par 3.")]});};
+
+const patronCyl=()=>{const r=pk([3,4,5,2.5,3.5,6]),h=pk([10,8,12,15,9]),obj=pk(["d'une boîte de conserve","d'un pot à crayons","d'une boîte de thé"]),L=2*Math.PI*r;
+if(R.rand()<0.5)return Qv("On découpe la surface latérale "+obj+" cylindrique (rayon "+U(r,"cm")+", hauteur "+U(h,"cm")+") et on l'étale : on obtient un rectangle. Quelle est la longueur de ce rectangle (en cm, au dixième) ?",L,
+"La longueur du rectangle fait le tour du disque : c'est le périmètre du cercle, "+M("2\\pi r = 2\\pi \\cdot "+D(r)+" \\approx "+A1(L))+" cm ; sa largeur est la hauteur, "+M(h)+" cm.",
+{ctx:"patron-cyl",round:0.1,fig:fg("cylinder","r = "+D(r).replace("{,}",","),"h = "+h),guide:[GS("Le rectangle s'enroule autour du disque : sa longueur est le périmètre du cercle. "+M("2\\pi r")+" ≈ ? (au dixième)",L,M("\\approx "+A1(L))+" cm.",0.1)],
+traps:[TR(Math.PI*r*r,"C'est l'aire du disque ; la longueur du rectangle est le périmètre "+M("2\\pi r")+"."),TR(Math.PI*r,"Le périmètre d'un cercle est "+M("2\\pi r")+" (ou "+M("\\pi d")+")."),TR(h,"La hauteur est la largeur du rectangle.")]});
+const Ll=Math.round(L*10)/ 10,rr=Ll/(2*Math.PI);
+return Qv("Le patron d'un cylindre est formé d'un rectangle de "+U(Ll,"cm")+" sur "+U(h,"cm")+" et de deux disques. La longueur "+D(Ll).replace("{,}",",")+" cm fait le tour d'un disque. Calcule le rayon des disques (en cm, au dixième).",rr,
+"Le tour du disque est son périmètre : "+M("2\\pi r = "+D(Ll))+", donc "+M("r = \\frac{"+D(Ll)+"}{2\\pi} \\approx "+A1(rr))+" cm.",
+{ctx:"patron-cyl-inv",round:0.1,guide:[GS("Quelle longueur du rectangle s'enroule autour du disque : 1 pour "+D(Ll).replace("{,}",",")+" cm, 2 pour "+h+" cm ?",1,"La longueur "+M(D(Ll))+" cm = le périmètre du disque."),GS("Rayon : "+M(D(Ll)+" : (2\\pi)")+" ≈ ? (au dixième)",rr,M("\\approx "+A1(rr))+" cm.",0.1)],
+traps:[TR(Ll/ Math.PI,"C'est le diamètre : "+M("\\pi d = "+D(Ll))+" ; le rayon est la moitié."),TR(Math.sqrt(Ll/ Math.PI),"Le périmètre est "+M("2\\pi r")+" (pas l'aire "+M("\\pi r^2")+")."),TR(h/(2*Math.PI),"C'est la longueur "+D(Ll).replace("{,}",",")+" cm qui fait le tour du disque.")]});};
+const PERSP=[
+["En perspective, comment dessine-t-on les deux bases (disques) d'un cylindre posé debout ?",[["Par deux ellipses",true,""],["Par deux cercles",false,"Regarde une assiette posée sur la table, un peu de biais : paraît-elle encore ronde ?"],["Par deux rectangles",false,"Le rectangle est la surface latérale du patron, pas une base."]],"vus de biais, les disques des bases paraissent aplatis : on les dessine par des ellipses."],
+["Dans le dessin en perspective d'un cylindre posé debout, quelle partie trace-t-on en pointillé ?",[["La moitié arrière de l'ellipse du bas",true,""],["La moitié avant de l'ellipse du haut",false,"La base du haut se voit entièrement."],["Les deux segments verticaux",false,"Les deux côtés (génératrices du contour) se voient."]],"la moitié arrière de la base du bas est cachée par le cylindre : on la trace en pointillé."],
+["Le patron (développement) d'un cylindre est formé…",[["d'un rectangle et de deux disques",true,""],["de deux rectangles et d'un disque",false,"Il y a deux bases (deux disques) et une seule surface latérale."],["d'un triangle et d'un disque",false,"Un triangle (secteur) et un disque, c'est plutôt le patron d'un cône."]],"la surface latérale déroulée est un rectangle (sa longueur = le périmètre de la base), et il y a deux bases."],
+["Dans le patron d'un cylindre de rayon "+M("r")+" et de hauteur "+M("h")+", le rectangle mesure…",[[M("2\\pi r")+" sur "+M("h"),true,""],[M("\\pi r^2")+" sur "+M("h"),false,M("\\pi r^2")+" est une aire, pas une longueur."],[M("r")+" sur "+M("h"),false,"La longueur du rectangle fait tout le tour du disque."]],"la longueur du rectangle fait le tour de la base : le périmètre "+M("2\\pi r")+" ; sa largeur est la hauteur "+M("h")+"."]];
+const perspCyl=()=>{const[q,opts,sol]=pk(PERSP),i=PERSP.findIndex((x)=>x[0]===q);return Object.assign(choose(q,mix(opts),sol,{ctx:i<2?"persp-cyl":"patron-cyl-mc"}),{});};
 
 
-const sommetAf=()=>{for(let t=0;t<30;t++){const h=nz(-4,4),k=nz(-6,6),a=pk([-3,-2,-1,2,3]),u=h+nz(-3,3),v=a*(u-h)**2+k;
-return Qv("Une parabole a pour sommet "+M("S("+h+" \\,;\\, "+k+")")+" et pour coefficient dominant "+M("a = "+a)+". Calcule "+M("f("+u+")")+".",v,
-"Forme canonique : "+M("f(x) = "+(a===-1?"-":a)+"("+xm(h)+")^2"+sg(k))+" ; "+M("f("+u+") = "+a+" \\cdot "+par(u-h)+"^2"+sg(k)+" = "+v)+".",
-{ctx:"sommet-a-f",guide:[{ask:"Forme canonique "+M("f(x) = a(x - h)^2 + k")+" :",spec:{kind:"expr",expr:a+"*(x-("+h+"))^2+("+k+")"},sol:M((a===-1?"-":a)+"("+xm(h)+")^2"+sg(k))+"."},GS(M("f("+u+")")+" = ?",v,M(v)+".")],
-traps:[TR(a*(u+h)**2+k,"Sommet "+M("S("+h+" ; "+k+")")+" : on écrit "+M("(x - "+par(h)+")^2")+".")]});}return null;};
-const zerosFrac=()=>{for(let t=0;t<30;t++){const p=nz(-5,5),q=2,r=nz(-5,5),a=pk([2,4,-2,6]);if(g2(p,q)!==1||a%q)continue;
-const cs=mul([a/ q],mul([q,-p],[1,-r]));if(cs.some((c)=>!Number.isInteger(c))||Math.abs(p/ q-r)<1e-9)continue;
-return QX("Une fonction du 2e degré a pour zéros "+M(rT(p/ q))+" et "+M(r)+", et pour coefficient dominant "+M(a)+". Donne son expression développée.",pE(cs),
-"Forme factorisée : "+M("f(x) = "+a+"\\left(x - "+(p<0?"\\left("+rT(p/ q)+"\\right)":rT(p/ q))+"\\right)("+xm(r)+") = "+a/ q+"("+lin(q,-p)+")("+xm(r)+") = "+poly(cs))+".",
-{ctx:"zeros-frac",form:"expanded",canon:poly(cs),guide:[GX("Produit "+M("("+lin(q,-p)+")("+xm(r)+")")+" développé",pE(mul([q,-p],[1,-r])),M(poly(mul([q,-p],[1,-r])))+"."),GX("Expression développée de "+M("f(x)"),pE(cs),M(poly(cs))+".","expanded")],
-traps:[{e:pE(mul([a],mul([q,-p],[1,-r]))),m:"Le facteur "+M("x - "+rT(p/ q))+" vaut "+M("\\frac{1}{"+q+"}("+lin(q,-p)+")")+" : il reste "+M(a+" : "+q+" = "+a/ q)+" devant."}]});}return null;};
-const sommetZero=()=>{for(let t=0;t<30;t++){const h=nz(-4,4),d=ri(1,4),a=pk([-2,-1,1,2,3]),k=-a*d*d,z=h+pk([-1,1])*d;const cs=[a,-2*a*h,a*h*h+k];
-return QX("Une parabole a pour sommet "+M("S("+h+" \\,;\\, "+k+")")+" et coupe l'axe des "+M("x")+" en "+M(z)+". Donne l'expression développée de "+M("f(x)")+".",pE(cs),
-M("f(x) = a("+xm(h)+")^2"+sg(k))+" et "+M("f("+z+") = 0")+" : "+M("a \\cdot "+par(z-h)+"^2"+sg(k)+" = 0")+", "+M("a = "+a)+". Donc "+M("f(x) = "+poly(cs))+" (l'autre zéro est "+M(2*h-z)+", symétrique par rapport à l'axe).",
-{ctx:"sommet-zero",form:"expanded",canon:poly(cs),guide:[GS(M("a")+" (utilise "+M("f("+z+") = 0")+") ?",a,M(d*d+"a"+sg(k)+" = 0")+", "+M("a = "+a)+"."),GX("Expression développée",pE(cs),M(poly(cs))+".","expanded")],
-traps:[{e:pE([-a,2*a*h,-a*h*h+k]),m:"Vérifie le signe de "+M("a")+" : le sommet est "+(k<0?"sous":"au-dessus de")+" l'axe et la parabole le coupe, donc elle est tournée vers le "+(k<0?"haut":"bas")+"."}]});}return null;};
-add("f2expr",1,[old("f2expr",1,["sommet-a"]),sommetAf,old("f2expr",1,["zeros-a"]),old("f2expr",1,["zeros-ordonnee"])]);
-add("f2expr",2,[old("f2expr",2,["sommet-point"]),old("f2expr",2,["zeros-point"]),old("f2expr",2,["graph-sommet"]),zerosFrac]);
-add("f2expr",3,[old("f2expr",3,["trois-points"]),old("f2expr",3,["axe-point"]),old("f2expr",3,["zeros-extremum"]),sommetZero]);
-T12.f2expr=[["Expression à partir du sommet (forme canonique)",["sommet-a","sommet-a-f","graph-sommet"]],["Expression à partir des zéros (forme factorisée)",["zeros-a","zeros-frac","zeros-extremum"]],["Trouver a grâce à un point",["zeros-ordonnee","sommet-point","zeros-point","sommet-zero"]],["Trois points, axe de symétrie (système)",["trois-points","axe-point"]]];
-C12L.f2expr=["Sommet et a, zéros et a, zéros et ordonnée","Sommet et point, zéros et point, sommet lu, zéro fractionnaire","Trois points, axe et point, zéros et extremum, sommet et zéro"];
 
 
-const interFrac=()=>{for(let t=0;t<40;t++){const a=pk([2,3]),p=nz(-4,4),r=nz(-4,4),q=a;if(g2(p,q)!==1)continue;
-const D=mul([q,-p],[1,-r]),m=nz(-4,4),c=ri(-5,5),f=[D[0],D[1]+m,D[2]+c];
-return QSet("Détermine les abscisses des points d'intersection de "+M("f(x) = "+poly(f))+" et "+M("g(x) = "+poly([m,c]))+" (valeurs exactes).",[p/ q,r],
-M("f(x) = g(x) \\iff "+poly(D)+" = 0")+" ; "+M("\\Delta = "+(D[1]**2-4*D[0]*D[2]))+" : "+setT([p/ q,r])+".",{ctx:"inter-frac",noask:true,
-guide:[GX("Équation ramenée à 0 : membre de gauche réduit",pE(D),M(poly(D)+" = 0")+"."),GSet("Abscisses ?",[p/ q,r],setT([p/ q,r])+".")],traps:[TSet([-p/ q,-r],"Vérifie les signes dans la formule : "+M("x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}")+".")]});}return null;};
-const milieuInter=()=>{for(let t=0;t<40;t++){const p=nz(-5,5),r=nz(-5,5),m=nz(-3,3),c=ri(-6,6);if(p===r)continue;const D=[1,-(p+r),p*r],f=[1,D[1]+m,D[2]+c],X=(p+r)/ 2,Y=m*X+c;
-return QP("La parabole "+M("y = "+poly(f))+" et la droite "+M("y = "+poly([m,c]))+" se coupent en deux points "+M("A")+" et "+M("B")+". Donne les coordonnées du milieu du segment "+M("[AB]")+". Réponds « x ; y ».",[X,Y],
-M(poly(f)+" = "+poly([m,c])+" \\iff "+poly(D)+" = 0")+", d'où "+M("x = "+p)+" et "+M("x = "+r)+". Points "+M("("+p+" \\,;\\, "+(m*p+c)+")")+" et "+M("("+r+" \\,;\\, "+(m*r+c)+")")+" ; milieu "+M("\\left("+rT(X)+" \\,;\\, "+rT(Y)+"\\right)")+".",
-{ctx:"milieu-inter",guide:[GSet("Abscisses des points communs ?",[p,r],setT([p,r])+"."),GS("Abscisse du milieu ?",X,M("\\frac{"+p+" + "+par(r)+"}{2} = "+rT(X))+"."),GS("Ordonnée du milieu (sur la droite) ?",Y,M(rT(Y))+".")],
-traps:[{spec:{kind:"pair",values:[X,X*X+f[1]*X+f[2]]},m:"Le milieu est sur la droite, pas sur la parabole : moyenne des ordonnées des deux points."}]});}return null;};
-add("inter",1,O("inter",1,"deux-droites-graphe","point","deux-droites","x2-droite"));
-add("inter",2,O("inter",2,"general","point-droite","delta").concat([interFrac]));
-add("inter",3,O("inter",3,"tangente-h","distance","coef-a").concat([milieuInter]));
-T12.inter=[["Deux droites",["deux-droites","deux-droites-graphe"]],["Parabole et droite : abscisses des points communs",["x2-droite","general","coef-a","inter-frac","distance"]],["Coordonnées des points communs",["point","point-droite","milieu-inter"]],["Nombre de points communs, tangence (Δ)",["delta","tangente-h"]]];
-C12L.inter=["Deux droites (graphe, calcul), x² et une droite, point","Cas général, abscisses fractionnaires, point, Δ","Tangence, distance, coefficient a, milieu des points communs"];
+const perspSegments=()=>{const k=pk([0,1,2]);
+const Q=[["Pour dessiner en perspective un cylindre posé debout, combien de segments (traits droits) trace-t-on ?",2,"les deux segments verticaux du contour, à gauche et à droite, qui relient les deux ellipses ; le reste est formé de deux ellipses.",[[4,"Il n'y a pas d'arêtes comme sur un pavé : seulement les deux traits du contour."],[1,"Le contour a un trait à gauche ET un à droite."]]],
+["Pour dessiner en perspective un cylindre posé debout, combien d'ellipses trace-t-on (même en partie en pointillé) ?",2,"une ellipse pour chaque base (le haut et le bas) ; celle du bas a sa moitié arrière en pointillé.",[[1,"Il y a deux bases : le haut ET le bas."],[3,"Un cylindre n'a que deux bases."]]],
+["Dans le dessin en perspective d'un cylindre posé debout, combien de demi-ellipses trace-t-on en pointillé ?",1,"seule la moitié arrière de l'ellipse du bas est cachée ; la base du haut se voit entièrement.",[[2,"La base du haut se voit entièrement : seule la moitié arrière du bas est cachée."],[0,"La moitié arrière de la base du bas est cachée par le cylindre."]]]][k];
+return Qv(Q[0],Q[1],Q[2].charAt(0).toUpperCase()+Q[2].slice(1)+" Il y en a "+M(Q[1])+".",{ctx:"persp-segments",guide:[GS("Imagine le dessin : un cylindre debout, vu un peu de dessus. Combien ?",Q[1],Q[2].charAt(0).toUpperCase()+Q[2].slice(1))],traps:Q[3].map(([v,m])=>TR(v,m))});};
+const perspDiam=()=>{const r=pk([2,2.5,3,3.5,4]),h=pk([5,6,7,8]);
+return Qv("Ce cylindre a un rayon de "+U(r,"cm")+" et une hauteur de "+U(h,"cm")+". On le dessine en perspective, en vraie grandeur. Combien mesure, sur le dessin, la largeur des ellipses (leur grand axe) ?",2*r,
+"Le grand axe de l'ellipse représente le diamètre de la base, en vraie grandeur : "+M("2 \\cdot "+D(r)+" = "+D(2*r))+" cm.",
+{ctx:"persp-diametre",fig:fg("cylinder","r = "+D(r).replace("{,}",",")+" cm","h = "+h+" cm"),guide:[GS("Le grand axe de l'ellipse = le diamètre de la base. "+M("2 \\cdot "+D(r))+" = ?",2*r,M(D(2*r))+" cm.")],
+traps:[TR(r,"C'est le rayon ; la largeur de l'ellipse est le diamètre."),TR(h,"C'est la hauteur (les segments verticaux)."),TR(r6(Math.PI*2*r),"C'est le périmètre du cercle ; sur le dessin, on mesure le diamètre.")]});};
+const perspEchelle=()=>{const k=pk([2,3,4,5]),d=k*pk([3,4,5,6]),h=k*pk([5,6,7,8,9]),obj=pk(["une boîte de thé","un pot de fleurs","une poubelle","un tambour"]),ask=R.rand()<0.5;
+const v=ask?h/ k:d/ k;
+return Qv("On dessine en perspective "+obj+" cylindrique de diamètre "+U(d,"cm")+" et de hauteur "+U(h,"cm")+", à l'échelle "+M("1 \\,:\\, "+k)+". Combien mesurent, sur le dessin, "+(ask?"les segments verticaux du contour":"le grand axe des ellipses")+" (en cm) ?",v,
+(ask?"Les segments verticaux représentent la hauteur : "+M(h+" \\div "+k+" = "+D(v)):"Le grand axe des ellipses représente le diamètre : "+M(d+" \\div "+k+" = "+D(v)))+" cm.",
+{ctx:"persp-echelle",fig:fg("cylinder","",""),guide:[GS("Quelle mesure réelle représente "+(ask?"un segment vertical":"le grand axe")+" ? (en cm)",ask?h:d,(ask?"La hauteur : "+h:"Le diamètre : "+d)+" cm."),GS("Sur le dessin, à l'échelle 1 : "+k+" (en cm) ?",v,M((ask?h:d)+" \\div "+k+" = "+D(v))+" cm.")],
+traps:[TR(ask?d/ k:h/ k,ask?"Ça, c'est le grand axe (le diamètre) ; les segments verticaux représentent la hauteur.":"Ça, ce sont les segments verticaux ; le grand axe représente le diamètre."),TR((ask?h:d)*k,"À l'échelle 1 : "+k+", le dessin est "+k+" fois plus PETIT."),ask?null:TR(d/ k/ 2,"Le grand axe représente le diamètre entier, pas le rayon.")].filter(Boolean)});};
+const perspReel=()=>{const[obj,k,G,S]=pk([["d'une tour ronde",2,[3,4,5],[6,8,10]],["d'un château d'eau",5,[2,2.4,3],[4,5,6]],["d'un phare",2.5,[2,2.4,3.2],[8,10,12]],["d'une colonne de temple",0.5,[2,2.4,3],[12,14,16]]]),ga=pk(G),sv=pk(S),ask=R.rand()<0.5,v=r6((ask?ga:sv)*k);
+return Qv("Le dessin en perspective "+obj+" (de forme cylindrique) est à l'échelle "+M("1 \\,:\\, "+(k*100))+". Sur le dessin, le grand axe des ellipses mesure "+U(ga,"cm")+" et les segments verticaux du contour "+U(sv,"cm")+". "+(ask?"Quel est le diamètre réel":"Quelle est la hauteur réelle")+", en m ?",v,
+(ask?"Le grand axe représente le diamètre : "+M(D(ga)+" \\cdot "+k*100+" = "+D(ga*k*100)):"Les segments verticaux représentent la hauteur : "+M(D(sv)+" \\cdot "+k*100+" = "+D(sv*k*100)))+" cm, soit "+M(D(v))+" m.",
+{ctx:"persp-reel",fig:fg("cylinder","",""),guide:[GS("Quelle mesure du dessin représente "+(ask?"le diamètre":"la hauteur")+" (en cm) ?",ask?ga:sv,(ask?"Le grand axe : "+M(D(ga)):"Les segments verticaux : "+M(D(sv)))+" cm."),GS("Mesure réelle en cm ?",v*100,M(D(ask?ga:sv)+" \\cdot "+k*100+" = "+D(v*100))+" cm."),GS("En m ?",v,M(D(v))+" m.")],
+traps:[TR((ask?sv:ga)*k,ask?"Ça, c'est la hauteur ; le diamètre est représenté par le grand axe.":"Ça, c'est le diamètre ; la hauteur est représentée par les segments verticaux."),TR(v*100,"Convertis en mètres : 100 cm = 1 m."),ask?TR(v/ 2,"Le grand axe représente le diamètre entier."):null].filter(Boolean)});};
+const perspVF=()=>{const T=[["Le grand axe des ellipses représente le diamètre de la base.",true],["Les deux segments du contour ont la longueur de la hauteur (à l'échelle).",true],["La moitié arrière de l'ellipse du bas se dessine en pointillé.",true]],
+F=[["Les bases se dessinent par des cercles, comme vues de dessus.","regarde une assiette posée sur la table, un peu de biais : paraît-elle encore ronde ?"],["L'ellipse du haut se dessine à moitié en pointillé.","la base du haut se voit entièrement."],["Le petit axe des ellipses représente le diamètre de la base.","c'est le grand axe (la largeur) qui représente le diamètre ; le petit axe est raccourci par la perspective."],["Les segments du contour se dessinent en pointillé.","ils se voient : trait plein."]];
+const good=pk(T),bad=mix(F).slice(0,2),opts=mix([[good[0],true,""]].concat(bad.map((b)=>[b[0],false,b[1]])));
+return choose("Dessin en perspective d'un cylindre posé debout : laquelle de ces affirmations est vraie ?",opts,good[0].charAt(0).toLowerCase()+good[0].slice(1),{ctx:"persp-vf",fig:fg("cylinder","","")});};
+const perspReservoir=()=>{for(let t=0;t<40;t++){const k=pk([20,25,40,50]),ga=pk([3,4,4.5,5,6]),sv=pk([5,6,7,7.5,8]),d=ga*k,h=sv*k,V=Math.PI*(d/ 2)**2*h/ 1000,obj=pk(["une citerne","une cuve à vin","un réservoir d'eau de pluie","une cuve à mazout"]);
+if(d>300||h>400||d<80)continue;
+return Qv("Sur un plan, "+obj+" cylindrique posé"+(/^un /.test(obj)?"":"e")+" debout est dessiné"+(/^un /.test(obj)?"":"e")+" en perspective à l'échelle "+M("1 \\,:\\, "+k)+". Sur le dessin, le grand axe des ellipses mesure "+U(ga,"cm")+" et les segments verticaux du contour "+U(sv,"cm")+". Calcule sa contenance réelle, en litres (à l'unité).",V,
+"Plan : du dessin aux mesures réelles, puis le volume. Diamètre réel "+M(D(ga)+" \\cdot "+k+" = "+D(d))+" cm, rayon "+M(D(d/ 2))+" cm ; hauteur réelle "+M(D(sv)+" \\cdot "+k+" = "+D(h))+" cm. "+M("V = \\pi \\cdot "+D(d/ 2)+"^2 \\cdot "+D(h)+" \\approx "+D(Math.round(V*1000)))+" cm³ "+M("\\approx "+D(Math.round(V)))+" L (1 L = 1 dm³ = 1'000 cm³).",
+{ctx:"persp-reservoir",round:1,guide:[GS("Plan : quelle mesure réelle représente le grand axe ? Diamètre réel (en cm) ?",d,M(D(ga)+" \\cdot "+k+" = "+D(d))+" cm."),GS("Hauteur réelle (en cm) ?",h,M(D(sv)+" \\cdot "+k+" = "+D(h))+" cm."),GS("Volume en cm³ (à l'unité) ?",V*1000,M("\\pi \\cdot "+D(d/ 2)+"^2 \\cdot "+D(h)+" \\approx "+D(Math.round(V*1000)))+".",1),GS("En litres (à l'unité) ?",V,M("\\approx "+D(Math.round(V)))+" L.",1)],
+traps:[TR(Math.PI*d*d*h/ 1000,"Le grand axe est le diamètre : le rayon en est la moitié."),TR(V*1000,"1 L = 1'000 cm³ : divise par 1'000."),TR(Math.PI*(ga/ 2)**2*sv/ 1000,"Ce sont les mesures du dessin : multiplie-les d'abord par "+k+".")]});}
+return null;};
+const perspCompare=()=>{for(let t=0;t<40;t++){const a1=pk([2,3,4]),h1=pk([4,6,8,12]),m=pk([2,3]),a2=a1*m,h2v=h1*pk([0.5,0.25,0.75,1.5]),r=m*m*h2v/ h1;
+if(!Number.isInteger(h2v)||h2v<2||!Number.isInteger(r*2)||r===1)continue;
+return Qv("Deux boîtes cylindriques A et B sont dessinées en perspective à la même échelle. Sur le dessin, A a des ellipses de grand axe "+U(a1,"cm")+" et des segments verticaux de "+U(h1,"cm")+" ; B a des ellipses de grand axe "+U(a2,"cm")+" et des segments verticaux de "+U(h2v,"cm")+". Combien de fois le volume réel de B est-il plus grand que celui de A ?",r,
+"Plan : le grand axe représente le diamètre et les segments la hauteur, avec la même échelle pour les deux. Diamètre de B = "+m+" fois celui de A, donc aire de la base × "+M(m+"^2 = "+m*m)+" ; hauteur × "+M(h2v+" \\div "+h1+" = "+D(h2v/ h1))+". Volume × "+M(m*m+" \\cdot "+D(h2v/ h1)+" = "+D(r))+".",
+{ctx:"persp-compare",guide:[GS("Plan : le grand axe représente quel élément ? Le diamètre de B est combien de fois celui de A ?",m,M(a2+" \\div "+a1+" = "+m)+"."),GS("L'aire de la base de B est combien de fois celle de A ?",m*m,M(m+"^2 = "+m*m)+" (l'aire varie comme le carré du diamètre)."),GS("La hauteur de B est combien de fois celle de A (nombre décimal) ?",h2v/ h1,M(h2v+" \\div "+h1+" = "+D(h2v/ h1))+"."),GS("Le volume ?",r,M(m*m+" \\cdot "+D(h2v/ h1)+" = "+D(r))+".")],
+traps:[TR(m*h2v/ h1,"Le diamètre double (ou triple) : l'aire de la base est multipliée par le CARRÉ."),TR(m*m,"La hauteur de B n'est pas celle de A."),TR(1/ r,"C'est l'inverse : B par rapport à A.")]});}
+return null;};
+const perspAire=()=>{for(let t=0;t<40;t++){const ga=pk([3,4,5,6]),sv=pk([6,8,9,10,12]),dr=pk([0.9,1.2,1.5,1.8,2]),k=dr*100/ ga,h=sv*k/ 100,A=Math.PI*dr*h;
+if(!Number.isInteger(k)||!Number.isInteger(r6(h*10)))continue;
+return Qv("Sur le dessin en perspective d'une colonne d'affichage cylindrique, le grand axe des ellipses mesure "+U(ga,"cm")+" et représente un diamètre réel de "+U(dr,"m")+". Les segments verticaux du contour mesurent "+U(sv,"cm")+" sur le dessin. Quelle surface d'affiches (la surface latérale) la colonne offre-t-elle, en m² (au dixième) ?",A,
+"Plan : trouver l'échelle, puis la hauteur réelle, puis l'aire latérale. Échelle : "+M(D(dr)+" \\text{ m} = "+D(dr*100)+" \\text{ cm}")+" pour "+ga+" cm, soit "+M("1 \\,:\\, "+k)+". Hauteur réelle "+M(sv+" \\cdot "+k+" = "+D(h*100))+" cm = "+D(h)+" m. Aire latérale "+M("\\pi \\cdot d \\cdot h = \\pi \\cdot "+D(dr)+" \\cdot "+D(h)+" \\approx "+A1(A))+" m².",
+{ctx:"persp-aire",round:0.1,guide:[GS("Plan : quelle est l'échelle ? Le dessin est combien de fois plus petit ?",k,M(D(dr*100)+" \\div "+ga+" = "+k)+" : échelle "+M("1 \\,:\\, "+k)+"."),GS("Hauteur réelle de la colonne (en m) ?",h,M(sv+" \\cdot "+k+" = "+D(h*100))+" cm = "+D(h)+" m."),GS("Aire latérale "+M("\\pi d h")+" (en m², au dixième) ?",A,M("\\approx "+A1(A))+" m².",0.1)],
+traps:[TR(Math.PI*(dr/ 2)**2*h,"Ça, c'est le volume ; on veut la surface latérale "+M("\\pi d h")+"."),TR(2*Math.PI*dr*h,M("2\\pi")+" va-t-il avec le diamètre ou avec le rayon ?"),TR(Math.PI*dr*sv,"Les "+sv+" cm sont mesurés sur le dessin : calcule d'abord la hauteur réelle.")]});}
+return null;};
+
+const PYRT=[[8,15,17],[5,12,13],[6,8,10],[8,6,10],[9,12,15],[12,9,15],[12,16,20],[7,24,25],[20,21,29],[16,12,20]];
+const pyrApo=(big)=>()=>{const T=PYRT.filter((t)=>(big?t[2]>=17:t[2]<=20)),[s,h,a]=pk(T),c=2*s,V=(c*c*h)/ 3,u=c>=30?"m":"cm",ex=Number.isInteger(r6(V));
+return Qv("La pyramide "+M("SABCD")+" est régulière, à base carrée : "+M("AB = "+c)+" "+u+". "+M("O")+" est le centre de la base, "+M("M")+" le milieu de "+M("[AB]")+", et l'apothème mesure "+M("SM = "+a)+" "+u+". Calcule le volume de la pyramide (en "+u+"³"+(ex?"":", au centième")+").",V,
+M("OM = "+c+" : 2 = "+s)+" ; dans le triangle "+M("SOM")+" rectangle en "+M("O")+" : "+M("SO^2 = SM^2 - OM^2 = "+a*a+" - "+s*s+" = "+h*h)+", "+M("SO = "+h)+" "+u+". "+M("V = \\frac{A_{\\text{base}} \\cdot h}{3} = \\frac{"+c+"^2 \\cdot "+h+"}{3} = "+D(V))+" "+u+"³.",
+{ctx:"pyr-apotheme",round:ex?undefined:0.01,fig:fg("pyramid",c+" "+u,"",{apo:a+" "+u,letters:true}),guide:[GS(M("OM")+" (demi-côté) ?",s,M(s)+" "+u+"."),GS(M("SO^2 = SM^2 - OM^2")+" = ?",h*h,M(a*a+" - "+s*s+" = "+h*h)+"."),GS("Hauteur "+M("SO")+" ?",h,M(h)+" "+u+"."),GS("Volume ?",V,M(D(V))+" "+u+"³.")],
+traps:[TR((c*c*a)/ 3,"L'apothème "+M("SM")+" n'est pas la hauteur : la hauteur "+M("SO")+" se calcule avec Pythagore."),TR(c*c*h,"Une pyramide : on divise par 3."),TR((c*c*Math.sqrt(a*a-c*c))/ 3,"Dans le triangle "+M("SOM")+", "+M("OM")+" est la moitié du côté.")]});};
+const coneApprox=()=>{const d=pk([9,7,11,13,5]),h=pk([7.5,6,12,8.4,10]),r=d/ 2,V=(Math.PI*r*r*h)/ 3,obj=pk(["Un entonnoir","Un chapeau pointu","Un tas de sable","Un cornet en papier"]);
+return Qv(obj+" a la forme d'un cône de diamètre "+U(d,"cm")+" et de hauteur "+U(h,"cm")+". Calcule son volume (en cm³, arrondi au centième).",V,
+"Rayon "+M(D(r))+" cm ; "+M("V = \\frac{\\pi \\cdot "+D(r)+"^2 \\cdot "+D(h)+"}{3} \\approx "+A2(V))+" cm³.",
+{ctx:"cone-approx",round:0.01,fig:fg("cone","d = "+d,"h = "+D(h).replace("{,}",",")),guide:[GS("Le rayon ?",r,M(D(r))+" cm."),GS("Aire de la base (au centième) ?",Math.PI*r*r,M("\\approx "+A2(Math.PI*r*r))+" cm².",0.01),GS("Volume (au centième) ?",V,M("\\approx "+A2(V))+" cm³.",0.01)],
+traps:[TR(3*V,"Un cône : on divise par 3."),TR(4*V,"Tu as pris le diamètre comme rayon.")]});};
+const bouleDiam=()=>{const d=pk([3,9,15,21,6,12,18]),r=d/ 2,k=r6((4*r*r*r)/ 3),obj=pk(["Une boule de pétanque","Une bille","Un ballon","Une boule de Noël"]);
+if((obj==="Une bille"&&d>3)||(obj==="Un ballon"&&d<15)||(obj==="Une boule de pétanque"&&(d<6||d>9))||(obj==="Une boule de Noël"&&(d<6||d>12)))return null;
+return QPi(obj+" a un diamètre de "+U(d,"cm")+". Calcule son volume.",k,
+"Rayon "+M(D(r))+" cm (et non "+d+") : "+M("V = \\frac{4}{3}\\pi r^3 = \\frac{4}{3}\\pi \\cdot "+D(r)+"^3 = "+piT(k))+" cm³ "+M("\\approx "+A2(k*Math.PI))+" cm³.",
+{ctx:"boule-diam",fig:fg("sphere","d = "+d+" cm"),guide:[GS("Le rayon ?",r,M(D(r))+" cm."),GS(M(D(r)+"^3")+" = ?",r6(r**3),M(D(r6(r**3)))+"."),GS("Nombre devant "+M("\\pi")+" : "+M("\\frac{4}{3} \\cdot "+D(r6(r**3)))+" = ?",k,M(D(k))+"."),GS("Volume exact ?",k*Math.PI,M(piT(k))+" cm³.")],
+traps:[TR(8*k*Math.PI,"Tu as pris le diamètre comme rayon."),TR(4*r*r*Math.PI,M("4\\pi r^2")+" est l'aire de la sphère ; le volume est "+M("\\frac{4}{3}\\pi r^3")+"."),TR(4*r**3*Math.PI,"N'oublie pas de diviser par 3.")]});};
+
+const sphereAireVol=(approx)=>()=>{
+if(!approx){const r=pk([3,6,9,1.5,4.5]),A=4*r*r,k=r6((4*r**3)/ 3);
+return QPi("Une sphère a une aire de "+M(piT(A)+"\\ \\text{cm}^2")+". Calcule le volume de la boule.",k,
+M("4\\pi r^2 = "+piT(A))+" donne "+M("r^2 = "+D(A)+" : 4 = "+D(r*r))+", "+M("r = "+D(r))+" cm ; "+M("V = \\frac{4}{3}\\pi \\cdot "+D(r)+"^3 = "+piT(k))+" cm³.",
+{ctx:"sphere-aire-vol",guide:[GS(M("r^2")+" = ? ("+M("4\\pi r^2 = "+piT(A))+")",r*r,M(D(A)+" : 4 = "+D(r*r))+"."),GS("Rayon ?",r,M(D(r))+" cm."),GS("Volume exact ?",k*Math.PI,M(piT(k))+" cm³.")],
+traps:[TR(A*Math.PI*4/ 3,"Il faut d'abord retrouver le rayon à partir de l'aire."),TR(((4*(A/ 4)**3)/ 3)*Math.PI,"Prends la racine carrée : "+M("r^2 = "+D(r*r))+" donne "+M("r = "+D(r))+".")]});}
+const[u,r]=pk([["mm",Math.sqrt(3)],["cm",2.3],["cm",4.1],["m",1.6],["cm",7.2],["mm",2.7]]),A=Math.round(4*Math.PI*r*r*10)/ 10,rr=Math.sqrt(A/(4*Math.PI)),V=(4/ 3)*Math.PI*rr**3;
+return Qv("Une sphère a une aire de "+M(D(A)+"\\ \\text{"+u+"}^2")+". Calcule le volume de la boule (en "+u+"³, arrondi au dixième).",V,
+M("r^2 = "+D(A)+" : (4\\pi) \\approx "+A2(rr*rr))+", "+M("r \\approx "+A2(rr))+" "+u+" (garder la valeur non arrondie) ; "+M("V = \\frac{4}{3}\\pi r^3 \\approx "+A1(V))+" "+u+"³.",
+{ctx:"sphere-aire-vol2",round:0.1,guide:[GS(M("r^2 = A : (4\\pi)")+" ≈ ? (au centième)",rr*rr,M("\\approx "+A2(rr*rr))+".",0.01),GS("Rayon (au centième) ?",rr,M("\\approx "+A2(rr))+" "+u+".",0.01),GS("Volume (au dixième) ?",V,M("\\approx "+A1(V))+" "+u+"³.",0.1)],
+traps:[TR((4/ 3)*Math.PI*(A/(4*Math.PI))**3,"Il faut la racine carrée : "+M("r = \\sqrt{A : (4\\pi)}")+"."),TR((4/ 3)*Math.PI*A**3,"Retrouve d'abord le rayon à partir de l'aire.")]});};
+
+const agrandAire=()=>{const k=pk([2,3,4,5,0.5,10]),sol=pk(["d'un pavé droit","d'un cube","d'une pyramide","d'un cylindre"]),red=k<1,f=r6(k*k);
+return Qv("On multiplie toutes les longueurs "+sol+" par "+M(D(k))+(red?" (réduction de moitié)":"")+". Par combien son aire totale est-elle multipliée ?",f,
+"Une aire est un produit de deux longueurs : elle est multipliée par "+M(D(k)+"^2 = "+D(f))+" (le volume, lui, par "+M(D(k)+"^3 = "+D(r6(k**3)))+").",
+{ctx:"agrand-aire",guide:[GS("Une aire contient combien de longueurs multipliées (exposant) ?",2,"Deux : l'aire est en unités²."),GS("Facteur "+M(D(k)+"^2")+" ?",f,M(D(f))+".")],
+traps:[TR(k,"L'aire ne suit pas les longueurs : elle est multipliée par "+M("k^2")+"."),TR(r6(k**3),M("k^3")+" vaut pour le volume ; pour une aire, "+M("k^2")+"."),TR(2*k,M("k^2")+" n'est pas "+M("2k")+".")]});};
+const agrandInv=()=>{const[k,e,sol,g]=pk([[3,3,"le volume d'une boule est multiplié","son rayon a-t-il été multiplié"],[2,3,"le volume d'un cube est multiplié","son arête a-t-elle été multipliée"],[4,2,"l'aire d'une sphère est multipliée","son rayon a-t-il été multiplié"],[5,3,"le volume d'une pyramide est multiplié","sa hauteur a-t-elle été multipliée"],[3,2,"l'aire totale d'un cube est multipliée","son arête a-t-elle été multipliée"],[4,3,"le volume d'une maquette est multiplié","chaque longueur a-t-elle été multipliée"]]),f=k**e;
+return Qv("Lors d'un agrandissement, "+sol+" par "+M(f)+". Par combien "+g+" ?",k,
+(e===3?"Un volume est multiplié par "+M("k^3")+" : "+M("k^3 = "+f)+", donc "+M("k = \\sqrt[3]{"+f+"} = "+k):"Une aire est multipliée par "+M("k^2")+" : "+M("k^2 = "+f)+", donc "+M("k = \\sqrt{"+f+"} = "+k))+".",
+{ctx:"agrand-inverse",guide:[GS("Exposant de "+M("k")+" pour "+(e===3?"un volume":"une aire")+" ?",e,M(e)+"."),GS(M("k")+" = ?",k,M(k)+".")],
+traps:[TR(f,"C'est le facteur "+(e===3?"du volume":"de l'aire")+" ; les longueurs sont multipliées par "+M(e===3?"\\sqrt[3]{"+f+"}":"\\sqrt{"+f+"}")+"."),TR(f/ e,"On ne divise pas par l'exposant : on prend la racine "+(e===3?"cubique":"carrée")+"."),TR(r6(Math.sqrt(f)),e===3?"Un volume : racine CUBIQUE.":"")]});};
 
 
-const OPS=["<","<=",">",">="];
-const trinomeSimple=()=>{for(let t=0;t<30;t++){const p=nz(-6,6),q=nz(-6,6),op=pk(OPS);if(p>=q)continue;const f=(x)=>(x-p)*(x-q),ivs=signSet(f,[p,q],[],op);
-return QS("Résous "+M(poly([1,-(p+q),p*q])+" "+OPT[op]+" 0")+".",ivs,"Zéros "+M(p)+" et "+M(q)+" (somme "+M(p+q)+", produit "+M(p*q)+") ; "+M("a = 1 > 0")+" : négatif entre les zéros, positif à l'extérieur. "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"trinome-simple",guide:[GSet("Zéros du trinôme ?",[p,q],setT([p,q])+"."),{ask:"Ensemble des solutions ?",spec:solsetSpec(ivs),sol:M("S = "+SolSet.show(ivs))+"."}],traps:[{spec:solsetSpec(signSet((x)=>-f(x),[p,q],[],op)),m:"Avec "+M("a > 0")+", le trinôme est NÉGATIF entre ses zéros."}]});}return null;};
-const produitSigne=()=>{for(let t=0;t<30;t++){const k=pk([-2,-3,2,3]),r=nz(-4,4),op=pk(OPS);
-
-const f=(x)=>k*(1-2*x)*(x-r)**2,ivs=signSet(f,[0.5,r],[],op);if(r===0)continue;
-return QS("Résous "+M(k+"(1 - 2x)("+xm(r)+")^2 "+OPT[op]+" 0")+".",ivs,
-"Zéros "+M("\\frac{1}{2}")+" et "+M(r)+" (double : "+M("("+xm(r)+")^2 \\ge 0")+" ne change pas de signe). Tableau de signes de "+M(k)+", "+M("1 - 2x")+" et "+M("("+xm(r)+")^2")+" : "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"produit-signe",guide:[GSet("Zéros ?",[0.5,r],setT([0.5,r])+"."),{ask:"Ensemble des solutions ?",spec:solsetSpec(ivs),sol:M("S = "+SolSet.show(ivs))+"."}],
-traps:[{spec:solsetSpec(signSet((x)=>k*(1-2*x),[0.5],[],op)),m:"Le carré "+M("("+xm(r)+")^2")+" s'annule en "+r+" : ce point compte (inclus pour ≤ ou ≥, exclu pour < ou >)."}]});}return null;};
-const toujoursVrai=()=>{const c=pk([1,4,9,16,25]),s=Math.sqrt(c),a=pk([1,-1]),ivs=[[-2*s,false,2*s,false]];
-return QS("Pour quelles valeurs de "+M("k")+" l'inéquation "+M((a<0?"-x^2 + kx - "+c+" < 0":"x^2 + kx + "+c+" > 0"))+" est-elle vraie pour TOUT nombre réel "+M("x")+" ? Donne un intervalle.",ivs,
-"Le trinôme garde le signe de "+M("a")+" partout si et seulement si "+M("\\Delta < 0")+" : "+M("\\Delta = k^2 - "+4*c+" < 0 \\iff -"+2*s+" < k < "+2*s)+". "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"toujours-vrai",guide:[{ask:"Discriminant en fonction de "+M("k")+" :",spec:{kind:"expr",expr:"k^2-"+4*c},sol:M("\\Delta = k^2 - "+4*c)+"."},GS("Plus grande valeur de "+M("k")+" (exclue) ?",2*s,M("k^2 < "+4*c+" \\iff |k| < "+2*s)+".")],
-traps:[{spec:solsetSpec([[-2*s,true,2*s,true]]),m:"Si "+M("\\Delta = 0")+", le trinôme s'annule en un point : l'inégalité stricte n'est plus vraie pour tout x."}]});};
-add("ineq2",1,O("ineq2",1,"diff-carres","carre-borne","produit").concat([trinomeSimple]));
-add("ineq2",2,O("ineq2",2,"erreur","coef-a","carre-parfait","delta-negatif"));
-add("ineq2",3,O("ineq2",3,"compte-entiers","rectangle","f-g").concat([produitSigne,toujoursVrai]));
-T12.ineq2=[["Produit de facteurs : tableau de signes",["produit","compte-entiers","produit-signe"]],["x² comparé à un nombre, différence de carrés",["diff-carres","carre-borne","erreur"]],["Trinôme : zéros et signe de a",["trinome-simple","coef-a","rectangle","f-g"]],["Δ ≤ 0 : signe constant",["carre-parfait","delta-negatif","toujours-vrai"]]];
-C12L.ineq2=["Différence de carrés, x² < k, produit, trinôme simple","Erreur, coefficient a, carré parfait, Δ < 0","Entiers, rectangle, f ≥ g, −2(1 − 2x)(x − 3)², vrai pour tout x"];
-
-
-const evidenceTrinome=()=>{for(let t=0;t<30;t++){const k=pk([2,3,-2,5]),p=nz(-6,6),q=nz(-6,6);if(p===q||p===-q)continue;const cs=[k,-k*(p+q),k*p*q],E=k+"*(x-("+p+"))*(x-("+q+"))";
-return QX("Factorise : "+M(poly(cs))+".",E,"Mise en évidence de "+M(k)+" : "+M(k+"("+poly([1,-(p+q),p*q])+")")+" ; somme "+M(p+q)+", produit "+M(p*q)+" : "+M(k+"("+xm(p)+")("+xm(q)+")")+".",
-{ctx:"evidence-trinome",form:"product",canon:k+"("+xm(p)+")("+xm(q)+")",guide:[GX("Trinôme après la mise en évidence de "+M(k),pE([1,-(p+q),p*q]),M(poly([1,-(p+q),p*q]))+"."),GX("Factorisation complète",E,M(k+"("+xm(p)+")("+xm(q)+")")+".","product")],
-traps:[{e:k+"*("+pE([1,-(p+q),p*q])+")",m:"Le trinôme entre parenthèses se factorise encore (somme et produit)."}]});}return null;};
-const carreCoef=()=>{for(let t=0;t<30;t++){const a=ri(2,5),b=nz(-7,7);if(g2(a,b)!==1)continue;const cs=[a*a,2*a*b,b*b],E="("+a+"*x+("+b+"))^2";
-return QX("Factorise : "+M(poly(cs))+".",E,M(a*a+"x^2 = ("+a+"x)^2")+", "+M(b*b+" = "+Math.abs(b)+"^2")+" et "+M(Math.abs(2*a*b)+"x = 2 \\cdot "+a+"x \\cdot "+Math.abs(b))+" : carré parfait "+M("("+lin(a,b)+")^2")+".",
-{ctx:"carre-coef",form:"product",canon:"("+lin(a,b)+")^2",guide:[GS("Le trinôme est un carré parfait "+M("(ax + b)^2")+" avec "+M("a > 0")+" : "+M("a")+" = ?",a,M(a*a+"x^2 = ("+a+"x)^2")+"."),GX("Factorisation",E,M("("+lin(a,b)+")^2")+".","product")],
-traps:[{e:"("+a+"*x+("+-b+"))^2",m:"Le signe du terme en x donne le signe dans la parenthèse."}]});}return null;};
-const deuxFracZeros=()=>{for(let t=0;t<40;t++){const p=ri(2,3),q=nz(-5,5),r=ri(2,4),s=nz(-5,5);if(g2(p,q)!==1||g2(r,s)!==1||p===r&&q===s)continue;
-const cs=mul([p,q],[r,s]);if(g2(g2(cs[0],cs[1]),cs[2])!==1)continue;const E="("+p+"*x+("+q+"))*("+r+"*x+("+s+"))";
-return QX("Factorise : "+M(poly(cs))+" (tu peux chercher ses zéros avec la formule).",E,M("\\Delta = "+(cs[1]**2-4*cs[0]*cs[2]))+", zéros "+M(rT(-q/ p))+" et "+M(rT(-s/ r))+" : "+M(poly(cs)+" = "+cs[0]+"\\left(x - "+(q>0?"\\left("+rT(-q/ p)+"\\right)":rT(-q/ p))+"\\right)\\left(x - "+(s>0?"\\left("+rT(-s/ r)+"\\right)":rT(-s/ r))+"\\right) = ("+lin(p,q)+")("+lin(r,s)+")")+".",
-{ctx:"deux-frac-zeros",form:"product",canon:"("+lin(p,q)+")("+lin(r,s)+")",guide:[GSet("Zéros du trinôme ?",[-q/ p,-s/ r],setT([-q/ p,-s/ r])+"."),GX("Factorisation à coefficients entiers",E,M("("+lin(p,q)+")("+lin(r,s)+")")+".","product")],
-traps:[{e:"(x+("+q/ p+"))*(x+("+s/ r+"))",m:"N'oublie pas le coefficient dominant "+M(cs[0])+" devant (ou réparti dans les facteurs)."}]});}return null;};
-add("trinfact",1,O("trinfact",1,"double","zeros","unitaire").concat([evidenceTrinome]));
-add("trinfact",2,O("trinfact",2,"zero-fraction","reconstruire","coef-a").concat([carreCoef]));
-add("trinfact",3,O("trinfact",3,"double-coef","deux-fractions","discriminant").concat([deuxFracZeros]));
-T12.trinfact=[["Somme et produit (a = 1), zéros",["unitaire","zeros"]],["Identités (carré parfait, différence de carrés)",["double","carre-coef","double-coef","deux-fractions"]],["Coefficient a ≠ 1 (mise en évidence, zéros par Δ)",["evidence-trinome","zero-fraction","coef-a","deux-frac-zeros"]],["Reconstruire un trinôme, nombre de zéros",["reconstruire","discriminant"]]];
-C12L.trinfact=["Carré parfait, somme et produit, mise en évidence","Zéro fractionnaire, reconstruire, a < 0, (ax + b)²","Carré à coefficient, 4x² − 9, Δ, deux zéros fractionnaires"];
+const PYA=[[3,4,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[12,9,15],[8,15,17],[15,8,17],[20,21,29]];
+const aireVol=(full)=>()=>{const[s,h,a]=pk(PYA.filter((t)=>!(t[0]===3&&t[1]===4))),c=2*s,u=c>=30?"m":"cm",At=c*c+2*c*a,Af=At-c*c,f1=Af/ 4,V=(c*c*h)/ 3;
+const q="Une pyramide régulière à base carrée a un côté de base "+M("AB = "+c)+" "+u+" et une aire totale de "+M(D(At)+"\\ \\text{"+u+"}^2")+". "+M("S")+" est le sommet, "+M("O")+" le centre de la base et "+M("M")+" le milieu de "+M("[AB]")+". ";
+const g0=[GS("Aire des quatre faces (aire totale − base) ?",Af,M(D(At)+" - "+D(c*c)+" = "+D(Af))+" "+u+"²."),GS("Aire d'une face ?",f1,M(D(Af)+" : 4 = "+D(f1))+" "+u+"²."),GS("Apothème "+M("a")+" ("+M(D(f1)+" = \\frac{"+c+" \\cdot a}{2}")+") ?",a,M("a = 2 \\cdot "+D(f1)+" : "+c+" = "+a)+" "+u+".")];
+if(!full)return Qv(q+"Calcule l'apothème de la pyramide (en "+u+").",a,
+"Faces : "+M(D(At)+" - "+D(c*c)+" = "+D(Af))+" ; une face : "+M(D(f1))+" = "+M("\\frac{"+c+" \\cdot a}{2}")+", donc "+M("a = "+a)+" "+u+".",
+{ctx:"aire-apotheme",fig:fg("pyramid",c+" "+u,""),guide:g0,traps:[TR(At/(4*c),"Retire d'abord l'aire de la base, puis une face = base · hauteur ÷ 2."),TR(Af/(4*c),"L'aire d'un triangle est base · hauteur ÷ 2 : multiplie par 2."),TR(Af/ c,"Il y a 4 faces.")]});
+return Qv(q+"Calcule le volume de la pyramide (en "+u+"³).",V,
+"Faces : "+M(D(Af))+" ; une face "+M(D(f1))+", apothème "+M("a = "+a)+" ; "+M("OM = "+s)+", "+M("h^2 = "+a+"^2 - "+s+"^2 = "+h*h)+", "+M("h = "+h)+" ; "+M("V = \\frac{"+D(c*c)+" \\cdot "+h+"}{3} = "+D(V))+" "+u+"³.",
+{ctx:"aire-volume",fig:fg("pyramid",c+" "+u,""),guide:g0.concat([GS("Hauteur "+M("h")+" (Pythagore avec "+M("OM = "+s)+") ?",h,M("\\sqrt{"+a*a+" - "+s*s+"} = "+h)+" "+u+"."),GS("Volume ?",V,M(D(V))+" "+u+"³.")]),
+traps:[TR((c*c*a)/ 3,"L'apothème n'est pas la hauteur : Pythagore dans le triangle "+M("SOM")+"."),TR(c*c*h,"Une pyramide : on divise par 3."),TR((At*h)/ 3,"La base est le carré ("+D(c*c).replace(/\\text\{'\}/g,"'")+"), pas l'aire totale.")]});};
+const PATT=[[3,4,5],[5,12,13],[8,15,17],[6,8,10],[9,12,15]];
+const patronPyr=(aire)=>()=>{const[s,a,e]=pk(PATT),c=2*s,Ap=c*c+2*c*a,obj=pk(["Pour fabriquer une pyramide régulière en carton, on dessine son patron","Le patron d'un emballage en forme de pyramide régulière","Le patron d'une lanterne en papier (pyramide régulière)"]);
+const q=obj+" : un carré de "+U(c,"cm")+" de côté et quatre triangles isocèles dont les côtés égaux (arêtes latérales) mesurent "+U(e,"cm")+". ";
+if(!aire)return Qv(q+"Calcule la hauteur d'un triangle du patron (l'apothème, en cm).",a,
+"Dans un triangle du patron, la hauteur tombe au milieu de la base : triangle rectangle de côtés "+M(s)+" (demi-base) et "+M("a")+", d'hypoténuse "+M(e)+" : "+M("a = \\sqrt{"+e+"^2 - "+s+"^2} = "+a)+" cm.",
+{ctx:"patron-apo",guide:[GS("Demi-base du triangle ?",s,M(c+" : 2 = "+s)+" cm."),GS(M("a^2 = "+e+"^2 - "+s+"^2")+" = ?",a*a,M(a*a)+"."),GS("Apothème ?",a,M(a)+" cm.")],
+traps:[TR(Math.sqrt(e*e-c*c),"La hauteur d'un triangle isocèle coupe la base en son milieu : prends la demi-base "+s+"."),TR(Math.sqrt(e*e+s*s),"L'arête latérale est l'hypoténuse : on soustrait les carrés.")]});
+return Qv(q+"Calcule l'aire totale du patron (en cm²).",Ap,
+"Apothème : "+M("\\sqrt{"+e+"^2 - "+s+"^2} = "+a)+" cm ; patron : "+M(c+"^2 + 4 \\cdot \\frac{"+c+" \\cdot "+a+"}{2} = "+c*c+" + "+2*c*a+" = "+D(Ap))+" cm².",
+{ctx:"patron-aire",guide:[GS("Apothème (hauteur d'un triangle) ?",a,M("\\sqrt{"+e*e+" - "+s*s+"} = "+a)+" cm."),GS("Aire des quatre triangles ?",2*c*a,M("4 \\cdot \\frac{"+c+" \\cdot "+a+"}{2} = "+2*c*a)+" cm²."),GS("Aire du patron (avec le carré) ?",Ap,M(D(Ap))+" cm².")],
+traps:[TR(c*c+2*c*e,"La hauteur d'un triangle n'est pas l'arête latérale : calcule l'apothème (Pythagore)."),TR(2*c*a,"N'oublie pas le carré de la base."),TR(c*c+4*c*a,"Aire d'un triangle : base · hauteur ÷ 2.")]});};
 
 
-const abscisse=()=>{const a=pk([-3,-2,-1,1,2,3]),h=nz(-6,6),b=-2*a*h,c=ri(-9,9),mx=a<0;
-return Qv("Pour quelle valeur de "+M("x")+" la fonction "+M("f(x) = "+poly([a,b,c]))+" atteint-elle son "+(mx?"maximum":"minimum")+" ?",h,M("x = -\\frac{b}{2a} = -\\frac{"+b+"}{"+2*a+"} = "+h)+" (abscisse du sommet ; "+M("a "+(mx?"< 0":"> 0"))+" : "+(mx?"maximum":"minimum")+").",
-{ctx:"abscisse",guide:[GS(M("-\\frac{b}{2a}")+" = ?",h,M(h)+".")],traps:[TR(-h,M("x = -\\frac{b}{2a}")+" : attention au signe."),TR(a*h*h+b*h+c,"C'est la valeur de l'extremum ; on demande où il est atteint.")]});};
-const valeurExt=()=>{const a=pk([-3,-2,-1,1,2,3]),h=nz(-5,5),k=ri(-9,12),b=-2*a*h,c=a*h*h+k,mx=a<0;
-return Qv("Quelle est la valeur "+(mx?"maximale":"minimale")+" de "+M("f(x) = "+poly([a,b,c]))+" ?",k,"Sommet en "+M("x = -\\frac{b}{2a} = "+h)+" ; "+M("f("+h+") = "+k)+". C'est un "+(mx?"maximum":"minimum")+" car "+M("a "+(mx?"< 0":"> 0"))+".",
-{ctx:"valeur-ext",guide:[GS("Abscisse du sommet ?",h,M(h)+"."),GS("Valeur "+(mx?"maximale":"minimale")+" ?",k,M("f("+h+") = "+k)+".")],traps:[TR(h,"C'est l'abscisse du sommet ; on demande la valeur f("+h+")."),TR(c,"C'est f(0), pas l'extremum.")]});};
-const hauteurMax=()=>{const v=pk([10,20,30,40]),h0=pk([0,1,2,5]),tm=v/ 10,H=h0+v*tm-5*tm*tm;
-return Qv("On lance une balle vers le haut. Sa hauteur (en m) après "+M("t")+" secondes est "+M("h(t) = -5t^2 + "+v+"t"+(h0?" + "+h0:""))+". Quelle hauteur maximale atteint-elle (en m) ?",H,
-"Sommet en "+M("t = -\\frac{"+v+"}{2 \\cdot (-5)} = "+nb(tm))+" s ; "+M("h("+nb(tm)+") = "+nb(H))+" m.",{ctx:"hauteur-max",guide:[GS("Instant du maximum (en s) ?",tm,M("t = "+nb(tm))+"."),GS("Hauteur maximale (en m) ?",H,M(nb(H))+".")],traps:[TR(tm,"C'est l'instant du maximum, pas la hauteur.")]});};
-const produitSomme=()=>{const S=2*ri(6,30);
-return Qv("Deux nombres ont pour somme "+M(S)+". Quel est le plus grand produit possible de ces deux nombres ?",(S/ 2)**2,"Si l'un vaut "+M("x")+", l'autre vaut "+M(S+" - x")+" : "+M("P(x) = x("+S+" - x) = -x^2 + "+S+"x")+", maximal au sommet "+M("x = "+S/ 2)+" : "+M("P = "+S/ 2+" \\cdot "+S/ 2+" = "+nb((S/ 2)**2))+".",
-{ctx:"produit-somme",guide:[{ask:"Produit "+M("P(x)")+" si l'un des nombres vaut "+M("x")+" :",spec:{kind:"expr",expr:"x*("+S+"-x)"},sol:M("x("+S+" - x)")+"."},GS("Valeur de "+M("x")+" au sommet ?",S/ 2,M(S/ 2)+"."),GS("Produit maximal ?",(S/ 2)**2,M(nb((S/ 2)**2))+".")],traps:[TR(S/ 2,"C'est la valeur de chaque nombre, pas le produit.")]});};
-const rectMur=()=>{const L=4*ri(6,30),x=L/ 4,A=x*(L-2*x);
-return Qv("On veut clôturer un enclos rectangulaire le long d'un mur (pas de clôture côté mur) avec "+M(L)+" m de grillage. On note "+M("x")+" la largeur (les deux côtés perpendiculaires au mur). Quelle largeur "+M("x")+" (en m) donne l'aire maximale ?",x,
-"Côté parallèle au mur : "+M(L+" - 2x")+" ; aire "+M("A(x) = x("+L+" - 2x) = -2x^2 + "+L+"x")+", maximale en "+M("x = -\\frac{"+L+"}{2 \\cdot (-2)} = "+x)+" m (aire "+M(nb(A))+" m²).",{ctx:"rect-mur",
-guide:[{ask:"Aire "+M("A(x)")+" :",spec:{kind:"expr",expr:"x*("+L+"-2x)"},sol:M("x("+L+" - 2x)")+"."},GS("Largeur optimale (en m) ?",x,M(x)+".")],traps:[TR(L/ 4*2,"Avec un mur, l'autre côté vaut "+L+" − 2x : la largeur optimale est le quart du grillage."),TR(A,"C'est l'aire maximale ; on demande la largeur.")]});};
-const canonParam=()=>{for(let t=0;t<20;t++){const a=pk([-3,-2,-1]),h=nz(-4,4),k=ri(-6,12),b=-2*a*h,c=a*h*h+k;
-return QP("La fonction "+M("f(x) = "+(a===-1?"-":a)+"x^2 + bx + c")+" atteint son maximum "+M(k)+" en "+M("x = "+h)+". Trouve "+M("b")+" et "+M("c")+". Réponds « b ; c ».",[b,c],
-M("f(x) = "+(a===-1?"-":a)+"("+xm(h)+")^2"+sg(k)+" = "+poly([a,b,c]))+" : "+M("b = "+b)+", "+M("c = "+c)+".",{ctx:"canon-param",
-guide:[GS(M("b")+" (avec "+M("-\\frac{b}{2a} = "+h)+") ?",b,M("b = -2a \\cdot "+par(h)+" = "+b)+"."),{ask:"Réponse « b ; c » ?",spec:{kind:"pair",values:[b,c]},sol:M(b+" ; "+c)+"."}],
-traps:[{spec:{kind:"pair",values:[-b,c]},m:M("-\\frac{b}{2a} = "+h)+" avec "+M("a = "+a)+" : "+M("b = "+b)+"."}]});}return null;};
-const valeurFrac=()=>{for(let t=0;t<30;t++){const a=pk([1,2,3,-1,-2,-3]),b=nz(-7,7),c=ri(-6,6);if(b%(2*a)===0)continue;const h=-b/(2*a),k=c-(b*b)/(4*a),mx=a<0;
-return Qv("Quelle est la valeur "+(mx?"maximale":"minimale")+" de "+M("f(x) = "+poly([a,b,c]))+" ? (fraction acceptée)",k,
-"Sommet en "+M("x = -\\frac{"+b+"}{"+2*a+"} = "+rT(h))+" ; "+M("f\\left("+rT(h)+"\\right) = "+rT(k))+" (ou "+M("k = -\\frac{\\Delta}{4a} = "+rT(k))+").",{ctx:"valeur-frac",
-guide:[GS("Abscisse du sommet ?",h,M(rT(h))+"."),GS("Extremum ?",k,M(rT(k))+".")],traps:[TR(h,"C'est l'abscisse du sommet ; on demande la valeur.")]});}return null;};
-add("optim",1,[abscisse,valeurExt,hauteurMax,produitSomme]);
-add("optim",2,O("optim",2,"vertical","cout","recette","benefice","jet").concat([rectMur]));
-add("optim",3,O("optim",3,"rect","nombres","verger","prix").concat([canonParam,valeurFrac]));
-T12.optim=[["Où l'extremum est atteint (abscisse du sommet)",["abscisse","cout","recette","benefice","canon-param"]],["Valeur de l'extremum",["valeur-ext","hauteur-max","vertical","jet","valeur-frac"]],["Modéliser puis optimiser",["produit-somme","rect-mur","rect","nombres","verger","prix"]]];
-C12L.optim=["Abscisse et valeur de l'extremum, hauteur, produit maximal","Hauteur, coût, recette, bénéfice, jet, enclos contre un mur","Enclos, produit minimal, rendement, prix, paramètres, extremum fractionnaire"];
+const bouleFormule=()=>{const vol=R.rand()<0.6,F=[["\\frac{4}{3}\\pi r^3","volume"],["4\\pi r^2","aire"],["\\pi r^2 h","cyl"],["\\frac{1}{3}\\pi r^2 h","cone"],["\\frac{4}{3}\\pi r^2","faux"]];
+const good=vol?"volume":"aire",sel=mix(F.filter((f)=>f[1]!==(vol?"aire":"volume")).filter((f)=>f[1]!==good)).slice(0,2).concat([F.find((f)=>f[1]===(vol?"aire":"volume")),F.find((f)=>f[1]===good)]);
+const why={volume:"c'est le volume de la boule (r au cube : des cm³).",aire:"c'est l'aire de la sphère (r au carré : des cm²).",cyl:"c'est le volume d'un cylindre.",cone:"c'est le volume d'un cône.",faux:"un volume s'écrit avec "+M("r^3")+" (trois longueurs multipliées)."};
+return choose("Quelle formule donne "+(vol?"le volume d'une boule":"l'aire d'une sphère")+" de rayon "+M("r")+" ?",mix(sel).map((f)=>[M(f[0]),f[1]===good,why[f[1]]]),
+M(F.find((f)=>f[1]===good)[0])+" : "+why[good],{ctx:"boule-formule"});};
+const billesFonte=()=>{for(let t=0;t<30;t++){const[obj,V0,vs]=pk([["un cube de plomb de "+U(6,"cm")+" d'arête",216,"6^3"],["un cube de laiton de "+U(5,"cm")+" d'arête",125,"5^3"],["un lingot de verre (pavé de "+M("10 \\times 4 \\times 3")+" cm)",120,"10 \\cdot 4 \\cdot 3"],["une barre d'acier (pavé de "+M("12 \\times 3 \\times 2")+" cm)",72,"12 \\cdot 3 \\cdot 2"]]),r=pk([0.5,0.6,0.8,0.75]),vb=(4/ 3)*Math.PI*r**3,n=Math.floor(V0/ vb);
+if(n<20||V0/ vb-n<0.05||V0/ vb-n>0.95)continue;
+return Qv("On fond "+obj+" pour fabriquer des billes de rayon "+U(r,"cm")+", sans perte de matière. Combien de billes complètes peut-on fabriquer ?",n,
+"Plan : volume de matière, volume d'une bille, puis division. Matière : "+M(vs+" = "+V0)+" cm³ ; une bille : "+M("\\frac{4}{3}\\pi \\cdot "+D(r)+"^3 \\approx "+A2(vb))+" cm³ ; "+M(V0+" \\div "+A2(vb)+" \\approx "+A1(V0/ vb))+" : "+M(n)+" billes complètes (on arrondit vers le bas).",
+{ctx:"billes-fonte",guide:[GS("Plan : volume de matière (cm³) ?",V0,M(V0)+" cm³."),GS("Volume d'une bille (au centième) ?",vb,M("\\approx "+A2(vb))+" cm³.",0.01),GS("Nombre de billes complètes ?",n,M(A1(V0/ vb))+" : "+M(n)+".")],
+traps:[TR(n+1,"On ne peut pas fabriquer une bille incomplète : on arrondit vers le bas."),TR(Math.floor(V0/(4*Math.PI*r*r)),M("4\\pi r^2")+" est l'aire ; le volume d'une bille est "+M("\\frac{4}{3}\\pi r^3")+"."),TR(Math.floor(V0/((4/ 3)*Math.PI*(2*r)**3)),"Le rayon est "+D(r).replace("{,}",",")+" cm, pas le diamètre.")]});}
+return null;};
+const domePeinture=()=>{for(let t=0;t<30;t++){const[obj,r,u]=pk([["Le dôme d'un observatoire a la forme d'une demi-sphère de rayon",pk([4,5,6]),"m"],["Un igloo de jardin (demi-sphère) a un rayon de",pk([1.5,2,2.5]),"m"],["Le toit d'un kiosque est une demi-sphère de rayon",pk([3,3.5,4.5]),"m"]]),cov=pk([8,10,12]),pot=pk([2.5,5]),A=2*Math.PI*r*r,L=A/ cov,n=Math.ceil(L/ pot);
+if(n<2||L/ pot-Math.floor(L/ pot)<0.1)continue;
+return Qv(obj+" "+U(r,u)+". On peint sa surface extérieure (sans le sol) ; un litre de peinture couvre "+U(cov,"m²")+" et la peinture se vend en pots de "+U(pot,"L")+". Combien de pots faut-il acheter ?",n,
+"Plan : aire de la demi-sphère, litres, puis pots. Aire : "+M("\\frac{4\\pi r^2}{2} = 2\\pi \\cdot "+D(r)+"^2 \\approx "+A2(A))+" m² ; litres : "+M(A2(A)+" \\div "+cov+" \\approx "+A2(L))+" L ; pots : "+M(A2(L)+" \\div "+D(pot)+" \\approx "+A2(L/ pot))+", donc "+M(n)+" pots (on arrondit vers le haut).",
+{ctx:"dome-peinture",guide:[GS("Plan : aire de la demi-sphère (m², au centième) ?",A,M("2\\pi r^2 \\approx "+A2(A))+" m².",0.01),GS("Litres de peinture (au centième) ?",L,M("\\approx "+A2(L))+" L.",0.01),GS("Nombre de pots ?",n,M(n)+" (un pot entamé s'achète entier).")],
+traps:[TR(Math.ceil(2*L/ pot),"C'est une DEMI-sphère : l'aire est "+M("2\\pi r^2")+", pas "+M("4\\pi r^2")+"."),TR(Math.floor(L/ pot),"Il faut assez de peinture : on arrondit vers le haut."),TR(Math.ceil((2/ 3)*Math.PI*r**3/ cov/ pot),"On peint une surface : c'est l'aire, pas le volume.")]});}
+return null;};
+const BASES=[["triangulaire",3],["carrée",4],["pentagonale",5],["hexagonale",6],["octogonale",8]];
+const patronPyrFaces=()=>{const[b,n]=pk(BASES),obj=pk(["une pyramide","une lampe en papier en forme de pyramide","une boîte-cadeau en forme de pyramide"]);
+return Qv("On dessine le patron d'"+obj+" à base "+b+". Combien de polygones (base comprise) ce patron compte-t-il ?",n+1,
+"Une pyramide à base "+b+" a une base à "+n+" côtés et une face triangulaire par côté de la base : "+M(n+" + 1 = "+(n+1))+" polygones ("+n+" triangles"+(n===3?", plus la base, elle aussi un triangle":" et la base")+").",
+{ctx:"patron-pyr-faces",guide:[GS("Nombre de côtés de la base ?",n,M(n)+"."),GS("Nombre de triangles autour de la base ?",n,"Un par côté : "+M(n)+"."),GS("Nombre de polygones du patron ?",n+1,M(n+1)+".")],
+traps:[TR(n,"N'oublie pas la base."),TR(2*n,"Une seule base pour une pyramide (deux pour un prisme)."),TR(n+2,"Un prisme a deux bases ; une pyramide, une seule.")]});};
+const patronPyrArete=()=>{const[s,a,e]=pk(PATT),c=2*s;
+return Qv("Pour dessiner le patron d'une pyramide régulière à base carrée de côté "+U(c,"cm")+", on veut des triangles isocèles de hauteur (apothème) "+U(a,"cm")+". Quelle longueur faut-il donner à leurs côtés égaux (les arêtes latérales, en cm) ?",e,
+"La hauteur d'un triangle isocèle tombe au milieu de la base : triangle rectangle de côtés "+M(s)+" (demi-base) et "+M(a)+" (apothème), dont l'arête est l'hypoténuse : "+M("\\sqrt{"+s+"^2 + "+a+"^2} = \\sqrt{"+(s*s+a*a)+"} = "+e)+" cm.",
+{ctx:"patron-arete",guide:[GS("Demi-base ?",s,M(c+" \\div 2 = "+s)+" cm."),GS("Carré de l'arête ("+M(s+"^2 + "+a+"^2")+") ?",e*e,M(e*e)+"."),GS("Arête latérale ?",e,M(e)+" cm.")],
+traps:[TR(Math.sqrt(c*c+a*a),"Prends la DEMI-base : la hauteur coupe la base en son milieu."),TR(Math.sqrt(a*a-s*s),"L'arête est l'hypoténuse : on additionne les carrés."),TR(s+a,"Pythagore : on additionne les CARRÉS.")]});};
+const patronHauteur=()=>{const[s,h,a]=pk(PYA.filter((t)=>t[2]<=17&&!(t[0]===3&&t[1]===4))),c=2*s,obj=pk(["une lanterne en papier","un presse-papier en carton","une boîte-cadeau"]);
+return Qv("Pour fabriquer "+obj+" en forme de pyramide régulière, on découpe un patron : un carré de "+U(c,"cm")+" de côté et quatre triangles isocèles d'apothème "+U(a,"cm")+". Une fois le patron plié, quelle sera la hauteur de la pyramide (en cm) ?",h,
+"Plan : la hauteur, l'apothème et la demi-base forment un triangle rectangle dans la pyramide montée. Demi-base "+M(s)+" cm ; "+M("h = \\sqrt{"+a+"^2 - "+s+"^2} = \\sqrt{"+(a*a-s*s)+"} = "+h)+" cm.",
+{ctx:"patron-hauteur",guide:[GS("Plan : distance du centre de la base au milieu d'un côté ?",s,M(c+" \\div 2 = "+s)+" cm."),GS(M("h^2 = a^2 - "+s+"^2")+" = ?",h*h,M(a*a+" - "+s*s+" = "+h*h)+"."),GS("Hauteur ?",h,M(h)+" cm.")],
+traps:[TR(a,"L'apothème est sur une face inclinée : la hauteur est plus courte (Pythagore)."),TR(Math.sqrt(a*a-c*c),"Du centre de la base au milieu d'un côté, il y a la DEMI-base."),TR(Math.sqrt(a*a+s*s),"L'apothème est l'hypoténuse : on soustrait les carrés.")]});};
+const patronFeuille=()=>{const[nm,L,l]=pk([["une feuille A4",29.7,21],["une feuille A5",21,14.8],["un carton",40,30],["une plaque de métal",60,25]]),tour=R.rand()<0.5,C=tour?L:l,H=tour?l:L,r=C/(2*Math.PI),V=Math.PI*r*r*H;
+return Qv("On roule "+nm+" ("+M(D(L)+" \\times "+D(l))+" cm) pour former la surface latérale d'un cylindre, sans recouvrement : le côté de "+U(C,"cm")+" fait le tour. Calcule le volume du cylindre obtenu (en cm³, à l'unité).",V,
+"Plan : le côté qui fait le tour est le périmètre du disque, l'autre est la hauteur. "+M("2\\pi r = "+D(C))+" donne "+M("r = "+D(C)+" \\div (2\\pi) \\approx "+A2(r))+" cm ; "+M("V = \\pi r^2 \\cdot "+D(H)+" \\approx "+Fx(V,0))+" cm³.",
+{ctx:"patron-feuille",round:1,guide:[GS("Plan : rayon du disque ("+M("2\\pi r = "+D(C))+"), au centième ?",r,M("\\approx "+A2(r))+" cm.",0.01),GS("Hauteur du cylindre ?",H,M(D(H))+" cm (l'autre côté)."),GS("Volume (à l'unité) ?",V,M("\\approx "+Fx(V,0))+" cm³.",1)],
+traps:[TR(Math.PI*(C/ 2)**2*H,"Le côté qui fait le tour est le PÉRIMÈTRE du disque, pas son diamètre."),TR(Math.PI*(C/ Math.PI)**2*H,M("C = 2\\pi r")+", donc divise aussi par 2."),TR(Math.PI*(H/(2*Math.PI))**2*C,"Le côté de "+D(C).replace("{,}",",")+" cm fait le tour ; l'autre est la hauteur.")]});};
 
 
-const unXneg=()=>{for(let t=0;t<20;t++){const p=ri(2,7),n=ri(1,9);if(p*p===n)continue;
-return QSet("Résous : "+M(poly([1,0,-(p*p-n),0,-p*p*n])+" = 0")+".",[p,-p],
-"On pose "+M("X = x^2")+" : "+M("X^2"+sg(-(p*p-n))+"X - "+p*p*n+" = (X - "+p*p+")(X + "+n+") = 0")+". "+M("X = "+p*p)+" donne "+M("x = \\pm "+p)+" ; "+M("X = -"+n)+" est impossible (un carré n'est pas négatif). "+setT([p,-p])+".",
-{ctx:"un-x-negatif",guide:[GSet("Valeurs de "+M("X = x^2")+" ?",[p*p,-n],M("X = "+p*p+" \\text{ ou } X = -"+n)+"."),GSet("Solutions en "+M("x")+" ?",[p,-p],setT([p,-p])+".")],traps:[TSet([p*p,-n],"Ce sont les valeurs de X = x² : il faut revenir à x."),TSet([p,-p,Math.sqrt(n),-Math.sqrt(n)],M("x^2 = -"+n)+" n'a pas de solution réelle.")]});}return null;};
-const evidenceBicarre=()=>{for(let t=0;t<20;t++){const p=ri(1,3),q=ri(p+1,5);const cs=[1,0,-(p*p+q*q),0,p*p*q*q,0];
-return QSet("Résous : "+M(poly(cs)+" = 0")+".",[0,p,-p,q,-q],"Mise en évidence de "+M("x")+" : "+M("x("+poly([1,0,-(p*p+q*q),0,p*p*q*q])+") = 0")+" ; bicarrée : "+M("X = x^2")+", "+M("(X - "+p*p+")(X - "+q*q+") = 0")+". "+setT([0,p,-p,q,-q])+".",
-{ctx:"evidence-bicarre",guide:[GSet("Valeurs de "+M("X = x^2")+" dans la parenthèse ?",[p*p,q*q],M("X = "+p*p+" \\text{ ou } "+q*q)+"."),GSet("Toutes les solutions ?",[0,p,-p,q,-q],setT([0,p,-p,q,-q])+".")],traps:[TSet([p,-p,q,-q],"Le facteur "+M("x")+" donne aussi la solution 0.")]});}return null;};
-add("bicarre",1,O("bicarre",1,"evidence","quatre","puissance4").concat([unXneg]));
-add("bicarre",2,O("bicarre",2,"produit","aucune","un-negatif","carre"));
-add("bicarre",3,O("bicarre",3,"erreur","fractions","racines","substitution").concat([evidenceBicarre]));
-T12.bicarre=[["x⁴ = k, mise en évidence",["puissance4","evidence","un-negatif","evidence-bicarre"]],["Changement de variable X = x²",["quatre","carre","fractions","racines","substitution"]],["Écarter les X négatifs",["un-x-negatif","produit","aucune","erreur"]]];
-C12L.bicarre=["x⁴ = k, mise en évidence, X = x², X < 0","Produit, aucune solution, x⁴ − 16, carré parfait","Erreur, fractions, racines, substitution, x⁵"];
+
+const vaseBille=()=>{const D0=pk([10,12,8,14]),H=pk([10,12,15,9]),d=pk([6,8,7,5].filter((x)=>x<D0-1)),R0=D0/ 2,r=d/ 2;
+const Vv=Math.PI*R0*R0*H,Vb=(4/ 3)*Math.PI*r**3;const eau=Math.floor((Vv-Vb-pk([40,60,90,120]))/ 50)*50;if(eau<0.35*Vv)return null;
+const reste=Vv-eau-Vb,L=eau/ 1000;if(reste<20)return null;
+return Qv("Un vase cylindrique de diamètre "+U(D0,"cm")+" et de hauteur "+U(H,"cm")+" contient "+U(L,"L")+" d'eau. On y plonge une bille de diamètre "+U(d,"cm")+", qui coule au fond. Quelle place reste libre dans le vase (en cm³, au centième) ?",reste,
+"Vase : "+M("\\pi \\cdot "+R0+"^2 \\cdot "+H+" \\approx "+A2(Vv))+" cm³ ; bille : "+M("\\frac{4}{3}\\pi \\cdot "+D(r)+"^3 \\approx "+A2(Vb))+" cm³ ; eau : "+M(D(L)+"\\ \\text{L} = "+D(eau))+" cm³. Eau + bille "+M("\\approx "+A2(eau+Vb))+" cm³ ; "+M(A2(Vv)+" - "+A2(eau+Vb)+" \\approx "+A2(reste))+" cm³ de place libre : l'eau <b>ne déborde pas</b>.",
+{ctx:"vase-bille",round:0.01,fig:fg("cylinder","d = "+D0,"h = "+H),guide:[GS("Volume du vase (cm³, au centième) ? Rayon "+R0+" cm.",Vv,M("\\approx "+A2(Vv))+" cm³.",0.01),GS("Volume de la bille (cm³, au centième) ? Rayon "+D(r).replace("{,}",",")+" cm.",Vb,M("\\approx "+A2(Vb))+" cm³.",0.01),GS("Volume de l'eau en cm³ ?",eau,M(D(L)+"\\ \\text{L} = "+D(eau))+" cm³ (1 L = 1'000 cm³)."),GS("Place libre : vase − (eau + bille) ?",reste,M("\\approx "+A2(reste))+" cm³ : il reste de la place, l'eau ne déborde pas.",0.01)],
+traps:[TR(Math.PI*D0*D0*H-eau-Vb,"Le rayon du vase est "+R0+" cm (la moitié du diamètre)."),TR(Vv-eau-8*Vb,"Le rayon de la bille est "+D(r).replace("{,}",",")+" cm."),TR(Vv-L-Vb,"Convertis l'eau en cm³ : 1 L = 1'000 cm³."),TR(Vv-eau,"N'oublie pas la bille : elle prend aussi de la place."),TR(-reste,"Place libre = volume du vase MOINS (eau + bille).")]});};
+const fq=(n,d)=>{const g=(x,y)=>(y?g(y,x%y):x),k=g(n,d);n/=k;d/=k;return d===1?String(n):"\\frac{"+n+"}{"+d+"}";};
+const piF=(n,d)=>(n===d?"":fq(n,d))+"\\pi";
+const cornetPct=(cone)=>()=>{const r=pk([2,3]),h=pk([8,9,10,11,12]),nc=r*r*h,nb=2*r**3,kc=nc/ 3,kb=nb/ 3,tot=(nc+nb)/ 3,p=(100*(cone?nc:nb))/(nc+nb);
+return Qv("Un cornet de glace est formé d'un cône de diamètre "+U(2*r,"cm")+" et de hauteur "+U(h,"cm")+", surmonté d'une demi-boule de glace de même diamètre. Quel pourcentage du volume total "+(cone?"le cône":"la demi-boule")+" représente-t-"+(cone?"il":"elle")+" ? (en %, arrondi au centième)",p,
+"Rayon "+M(r)+" cm. Cône : "+M("\\frac{\\pi \\cdot "+r+"^2 \\cdot "+h+"}{3} = "+piF(nc,3))+" ; demi-boule : "+M("\\frac{1}{2} \\cdot \\frac{4}{3}\\pi \\cdot "+r+"^3 = "+piF(nb,3))+" ; total "+M(piF(nc+nb,3))+" cm³ "+M("\\approx "+A2(tot*Math.PI))+" cm³ ; "+M("\\frac{"+piF(cone?nc:nb,3)+"}{"+piF(nc+nb,3)+"} \\cdot 100 \\approx "+A2(p))+" %.",
+{ctx:"cornet-pct",round:0.01,fig:fg("iceCone","r = "+r,"h = "+h,r,h),guide:[GS("Volume du cône (nombre devant π, valeur exacte) ?",kc,M(piF(nc,3))+"."),GS("Volume de la demi-boule (nombre devant π) ?",kb,M(piF(nb,3))+"."),GS("Pourcentage (au centième) ?",p,M("\\approx "+A2(p))+" %.",0.01)],
+traps:[TR(100-p,"C'est la part "+(cone?"de la demi-boule":"du cône")+"."),TR((100*(cone?nc:2*nb))/(nc+2*nb),"Une DEMI-boule : la moitié de "+M("\\frac{4}{3}\\pi r^3")+"."),TR((100*(cone?4*nc:nb))/(4*nc+nb),"Tu as pris le diamètre comme rayon pour le cône.")]});};
 
 
-const factZeros=()=>{const a=pk([-3,-2,2,3,-1]),p=nz(-6,6),q=nz(-6,6);if(p===q)return null;
-return QSet("Quels sont les zéros de "+M("f(x) = "+(a===-1?"-":a)+"("+xm(p)+")("+xm(q)+")")+" ?",[p,q],"Forme factorisée : "+M("f(x) = 0 \\iff x = "+p+" \\text{ ou } x = "+q)+". "+setT([p,q])+".",
-{ctx:"fact-zeros",noask:true,guide:[GSet("Zéros ?",[p,q],setT([p,q])+".")],traps:[TSet([-p,-q],"Le facteur "+M(xm(p))+" s'annule en "+p+", pas en "+-p+".")]});};
-const canonImage=()=>{for(let t=0;t<20;t++){const a=pk([-3,-2,2,3]),h=nz(-5,5),k=ri(-8,8),d=ri(1,4),y=a*d*d+k;
-return QSet("Résous "+M((a===-1?"-":a)+"("+xm(h)+")^2"+sg(k)+" = "+y)+" (sans développer).",[h-d,h+d],
-M("("+xm(h)+")^2 = \\frac{"+y+sg(-k)+"}{"+a+"} = "+d*d)+", donc "+M(xm(h)+" = \\pm "+d)+". "+setT([h-d,h+d])+".",
-{ctx:"canon-image",guide:[GS(M("("+xm(h)+")^2")+" = ?",d*d,M(d*d)+"."),GSet("Solutions ?",[h-d,h+d],setT([h-d,h+d])+".")],traps:[TSet([h+d],"Un carré égal à "+d*d+" : deux possibilités, "+M("\\pm "+d)+"."),TSet([-h-d,-h+d],M("x - "+par(h)+" = \\pm "+d)+" : on ajoute "+h+".")]});}return null;};
-const canonFrac=()=>{for(let t=0;t<20;t++){const b=pk([1,3,5,-1,-3,-5,7]),c=ri(-6,6),k=c-(b*b)/ 4;
-return Qv("On écrit "+M(poly([1,b,c]))+" sous la forme "+M("(x - h)^2 + k")+". Que vaut "+M("k")+" ? (fraction acceptée)",k,
-M(poly([1,b,c])+" = \\left(x "+(b<0?"-":"+")+" \\frac{"+Math.abs(b)+"}{2}\\right)^2 - \\frac{"+b*b+"}{4}"+sg(c)+" = \\left(x "+(b<0?"-":"+")+" \\frac{"+Math.abs(b)+"}{2}\\right)^2 "+(k<0?"- "+rT(-k):"+ "+rT(k)))+", donc "+M("k = "+rT(k))+".",
-{ctx:"canon-frac",guide:[GS(M("h")+" = ?",-b/ 2,M("h = "+rT(-b/ 2))+"."),GS(M("k")+" = ?",k,M("k = "+rT(k))+".")],traps:[TR(c+(b*b)/ 4,"En complétant le carré, on SOUSTRAIT "+M("\\left(\\frac{"+Math.abs(b)+"}{2}\\right)^2")+"."),TR(c,"c n'est pas k : il faut compléter le carré.")]});}return null;};
-const canonOrd=()=>{const a=pk([-3,-2,2,3,-1]),h=nz(-5,5),k=nz(-8,8),v=a*h*h+k;
-return Qv("Quelle est l'ordonnée à l'origine de la parabole "+M("f(x) = "+(a===-1?"-":a)+"("+xm(h)+")^2"+sg(k))+" ?",v,M("f(0) = "+a+" \\cdot "+par(-h)+"^2"+sg(k)+" = "+v)+".",
-{ctx:"canon-ordonnee",guide:[GS(M("f(0)")+" = ?",v,M(v)+".")],traps:[TR(k,"C'est l'ordonnée du sommet ; l'ordonnée à l'origine est f(0)."),TR(a*h+k,"Le carré porte sur "+M(par(-h))+" : "+M(par(-h)+"^2 = "+h*h)+".")]});};
-add("f2formes",1,O("f2formes",1,"canon-dev","lire-k").concat([factZeros,canonOrd]));
-add("f2formes",2,O("f2formes",2,"dev-k-a","fact-k","fact-sommet").concat([canonImage]));
-add("f2formes",3,O("f2formes",3,"canon-couple","canon-zeros","fact-dev").concat([canonFrac]));
-T12.f2formes=[["Exploiter la forme canonique (développer, f(0), résoudre)",["canon-dev","canon-ordonnee","canon-image","canon-zeros"]],["Compléter le carré (développée → canonique)",["lire-k","dev-k-a","canon-couple","canon-frac"]],["Forme factorisée (zéros, sommet, développer)",["fact-zeros","fact-k","fact-sommet","fact-dev"]]];
-C12L.f2formes=["Développer, lire k, f(0), zéros de la forme factorisée","Compléter le carré avec a, factorisée → canonique, sommet, résoudre","Couple (h ; k), zéros, développer, k fractionnaire"];
+const boiteBalles=(pct)=>()=>{const n=pk([3,4,2]),[obj,r]=pk([["balles de tennis",3.3],["balles de tennis",3.2],["balles de ping-pong",2],["balles de golf",2.1],["balles de jonglage",3.5]]);
+const pave=R.rand()<0.5,e=pk([0,0,1,1.5,2,2.5]),H=r6(2*n*r+e),Ab=pave?4*r*r:Math.PI*r*r,Vc=Ab*H,Vb=n*(4/ 3)*Math.PI*r**3,air=Vc-Vb;
+const forme=pave?"Une boîte en forme de pavé à base carrée de côté "+U(r6(2*r),"cm"):"Une boîte cylindrique de rayon "+U(r,"cm");
+const haut=e?" et de hauteur "+U(H,"cm")+" contient "+n+" "+obj+" de rayon "+U(r,"cm")+", empilées (il reste de la place au-dessus).":" contient exactement "+n+" "+obj+" de rayon "+U(r,"cm")+", empilées : la boîte a "+(pave?"pour côté le diamètre des balles":"le même rayon que les balles")+" et une hauteur de "+n+" diamètres.";
+const vB=pave?M(D(r6(2*r))+"^2 \\cdot "+D(H)+" \\approx "+A2(Vc)):M("\\pi \\cdot "+D(r)+"^2 \\cdot "+D(H)+" \\approx "+A2(Vc));
+const vBal=M(n+" \\cdot \\frac{4}{3}\\pi \\cdot "+D(r)+"^3 \\approx "+A2(Vb));
+const gH=GS("Hauteur de la boîte ?",H,e?M(D(H))+" cm (donnée).":M(n+" \\cdot "+D(r6(2*r)))+" = "+M(D(H))+" cm."),gV=GS("Volume de la boîte (cm³, au centième) ?"+(pave?" C'est un pavé.":""),Vc,M("\\approx "+A2(Vc))+" cm³.",0.01);
+const tH=e?null:TR(Ab*n*r-Vb,"La hauteur de la boîte est "+n+" DIAMÈTRES ("+D(H).replace("{,}",",")+" cm).");
+const tF=TR(pave?Math.PI*r*r*H-Vb:4*r*r*H-Vb,pave?"La boîte est un pavé : base "+D(r6(2*r)).replace("{,}",",")+" · "+D(r6(2*r)).replace("{,}",",")+", pas un disque.":"La boîte est un cylindre : base "+M("\\pi r^2")+".");
+if(pct){const p=(100*Vb)/ Vc,fin=!e&&!pave?" (toujours "+M("\\frac{2}{3}")+" pour un cylindre ajusté !)":!e?" (toujours "+M("\\frac{\\pi}{6}")+" pour un pavé ajusté)":"";
+return Qv(forme+haut+" Quel pourcentage du volume de la boîte les balles occupent-elles ? (en %, arrondi au centième)",p,
+"Boîte : "+vB+" cm³ ; balles : "+vBal+" cm³ ; "+M("\\frac{"+A2(Vb)+"}{"+A2(Vc)+"} \\cdot 100 \\approx "+A2(p))+" %"+fin+".",
+{ctx:"balles-pct",round:0.01,guide:[...(e?[]:[gH]),gV,GS("Volume des balles (au centième) ?",Vb,M("\\approx "+A2(Vb))+" cm³.",0.01),GS("Pourcentage ?",p,M("\\approx "+A2(p))+" %.",0.01)],
+traps:[TR(100-p,"C'est la part de l'air ; on demande celle des balles."),tH&&TR((100*Vb)/(Ab*n*r),"La hauteur de la boîte est "+n+" DIAMÈTRES."),TR(pave?(100*Vb)/(Math.PI*r*r*H):(100*Vb)/(4*r*r*H),"Regarde la forme de la boîte ("+(pave?"pavé":"cylindre")+")."),!(!e&&!pave)&&TR(200/ 3,"2/3, c'est seulement pour un cylindre ajusté aux balles : calcule les volumes.")]});}
+return Qv(forme+haut+" Calcule le volume d'air qui reste dans la boîte (en cm³, arrondi au centième).",air,
+"Boîte : "+vB+" cm³ ; balles : "+vBal+" cm³ ; air "+M("\\approx "+A2(air))+" cm³.",
+{ctx:"boite-balles",round:0.01,guide:[...(e?[]:[gH]),gV,GS("Volume des "+n+" balles (au centième) ?",Vb,M("\\approx "+A2(Vb))+" cm³.",0.01),GS("Volume d'air ?",air,M("\\approx "+A2(air))+" cm³.",0.01)],
+traps:[TR(Vc-Vb/ n,"Il y a "+n+" balles."),tH,tF,TR(Vb,"C'est le volume des balles ; on demande l'air qui reste.")]});};
 
 
-const troisB=()=>{for(let t=0;t<20;t++){const a=nz(-3,3),b=nz(-5,5),c=ri(-6,6),ys=[-1,0,1].map((x)=>a*x*x+b*x+c);
-return Qv("Une parabole "+M("f(x) = ax^2 + bx + c")+" passe par "+M("(-1 \\,;\\, "+ys[0]+")")+", "+M("(0 \\,;\\, "+ys[1]+")")+" et "+M("(1 \\,;\\, "+ys[2]+")")+". Que vaut "+M("b")+" ?",b,
-M("f(1) - f(-1) = (a + b + c) - (a - b + c) = 2b")+" : "+M("2b = "+ys[2]+" - "+par(ys[0])+" = "+2*b)+", "+M("b = "+b)+".",{ctx:"b-0-1",
-guide:[GS(M("f(1) - f(-1)")+" = ?",2*b,M(ys[2]+" - "+par(ys[0])+" = "+2*b)+"."),GS(M("b")+" = ?",b,M(b)+".")],traps:[TR(2*b,M("f(1) - f(-1) = 2b")+" : divise par 2."),TR(a,"C'est a.")]});}return null;};
-const chiffreAffaires=()=>{const a=pk([-2,-1,1,2])*5,b=ri(4,12)*5,c=ri(20,80)*5,ys=[0,1,2].map((x)=>a*x*x+b*x+c),x4=4,v=a*16+b*4+c;
-return Qv("Le nombre d'abonnés d'un club suit une évolution du 2e degré : "+M(ys[0])+" la 1re année ("+M("x = 0")+"), "+M(ys[1])+" la 2e ("+M("x = 1")+"), "+M(ys[2])+" la 3e ("+M("x = 2")+"). Si l'évolution continue, combien d'abonnés y aura-t-il en "+M("x = "+x4)+" ?",v,
-M("c = "+c)+" ; "+M("a + b = "+(a+b))+" et "+M("4a + 2b = "+(4*a+2*b))+" : "+M("a = "+a+", b = "+b)+". "+M("f("+x4+") = "+a+" \\cdot 16 + "+b+" \\cdot 4 + "+c+" = "+v)+".",
-{ctx:"abonnes",guide:[GS(M("c")+" = ?",c,M("c = f(0) = "+c)+"."),GS(M("a")+" = ?",a,M("a = "+a)+"."),GS(M("f("+x4+")")+" = ?",v,M(v)+".")],traps:[TR(ys[2]+2*(ys[2]-ys[1]),"L'évolution n'est pas linéaire : les écarts changent d'une année à l'autre.")]});};
-const troisC=()=>{for(let t=0;t<20;t++){const a=nz(-3,3),b=nz(-5,5),c=nz(-6,6),X=pk([[1,2,3],[-2,-1,1],[1,3,4]]),ys=X.map((x)=>a*x*x+b*x+c);
-return Qv("Une parabole "+M("f(x) = ax^2 + bx + c")+" passe par "+X.map((x,i)=>M("("+x+" \\,;\\, "+ys[i]+")")).join(", ")+". Que vaut "+M("c")+" (son ordonnée à l'origine) ?",c,
-"Système "+M("\\begin{cases} "+X.map((x,i)=>(x*x===1?"":x*x)+"a "+(x<0?"- "+(x===-1?"":-x):"+ "+(x===1?"":x))+"b + c = "+ys[i]).join(" \\\\ ")+" \\end{cases}")+" : "+M("a = "+a+", b = "+b+", c = "+c)+".",
-{ctx:"c-sans-0",guide:[GS(M("a")+" = ?",a,M(a)+"."),GS(M("b")+" = ?",b,M(b)+"."),GS(M("c")+" = ?",c,M(c)+".")],traps:[TR(ys[0],"Aucun des points n'a pour abscisse 0 : il faut résoudre le système.")]});}return null;};
-add("f2trois",1,O("f2trois",1,"a-0-1","expr-0-1","f2-0-1").concat([troisB]));
-add("f2trois",2,O("f2trois",2,"b-0-2","expr-0-2","balle").concat([chiffreAffaires]));
-add("f2trois",3,O("f2trois",3,"expr-sans-0","v27-f2-val","sommet-3pts").concat([troisC]));
-T12.f2trois=[["Calculer un coefficient (système)",["a-0-1","b-0-1","b-0-2","c-sans-0"]],["Expression complète",["expr-0-1","expr-0-2","expr-sans-0"]],["Utiliser l'expression trouvée (image, sommet, modèle)",["f2-0-1","balle","abonnes","v27-f2-val","sommet-3pts"]]];
-C12L.f2trois=["Abscisses 0, 1, −1 : a, b, expression, image","Abscisses 0, 1, 2 : b, expression, balle, abonnés","Sans abscisse 0 : c, expression, image, sommet"];
+const ISO1=[["h","V = \\pi r^2 h","du cylindre",[["h = \\frac{V}{\\pi r^2}",true,""],["h = V \\cdot \\pi r^2",false,"Pour isoler h, on DIVISE par "+M("\\pi r^2")+"."],["h = \\frac{\\pi r^2}{V}",false,"C'est l'inverse : "+M("V")+" doit être au numérateur."]],"on divise les deux membres par "+M("\\pi r^2")+"."],
+["h","V = \\frac{A_{\\text{base}} \\cdot h}{3}","de la pyramide",[["h = \\frac{3V}{A_{\\text{base}}}",true,""],["h = \\frac{V}{3A_{\\text{base}}}",false,"On multiplie par 3 (on ne divise pas) : "+M("3V = A_{\\text{base}} \\cdot h")+"."],["h = 3V \\cdot A_{\\text{base}}",false,"Puis on divise par "+M("A_{\\text{base}}")+"."]],"on multiplie par 3, puis on divise par l'aire de la base."],
+["h","V = \\frac{\\pi r^2 h}{3}","du cône",[["h = \\frac{3V}{\\pi r^2}",true,""],["h = \\frac{V}{3\\pi r^2}",false,"On multiplie par 3 : "+M("3V = \\pi r^2 h")+"."],["h = \\sqrt{\\frac{3V}{\\pi}}",false,"On cherche h (au premier degré) : pas de racine."]],"on multiplie par 3, puis on divise par "+M("\\pi r^2")+"."]];
+const ISO2=[["r","V = \\frac{\\pi r^2 h}{3}","du cône",[["r = \\sqrt{\\frac{3V}{\\pi h}}",true,""],["r = \\frac{3V}{\\pi h}",false,"Tu as isolé "+M("r^2")+", pas "+M("r")+"."],["r = \\sqrt{\\frac{V}{3\\pi h}}",false,"On multiplie par 3 (on ne divise pas) : "+M("3V = \\pi r^2 h")+"."],["r = \\sqrt[3]{\\frac{3V}{\\pi h}}",false,M("r")+" est au carré : racine CARRÉE."]],"on multiplie par 3, on divise par "+M("\\pi h")+" (on obtient "+M("r^2")+"), puis on prend la racine carrée."],
+["r","V = \\frac{4}{3}\\pi r^3","de la boule",[["r = \\sqrt[3]{\\frac{3V}{4\\pi}}",true,""],["r = \\sqrt{\\frac{3V}{4\\pi}}",false,M("r")+" est au cube : racine CUBIQUE."],["r = \\sqrt[3]{\\frac{4V}{3\\pi}}",false,"Par quoi faut-il diviser "+M("3V")+" ?"],["r = \\frac{3V}{4\\pi}",false,"Tu as isolé "+M("r^3")+", pas "+M("r")+"."]],"on multiplie par 3, on divise par "+M("4\\pi")+" (on obtient "+M("r^3")+"), puis racine cubique."],
+["r","V = \\pi r^2 h","du cylindre",[["r = \\sqrt{\\frac{V}{\\pi h}}",true,""],["r = \\frac{V}{\\pi h}",false,"Tu as isolé "+M("r^2")+", pas "+M("r")+"."],["r = \\sqrt{V \\cdot \\pi h}",false,"On DIVISE par "+M("\\pi h")+"."]],"on divise par "+M("\\pi h")+", puis racine carrée."]];
+const isoler=(hard)=>()=>{const[x,f,sol,opts,why]=pk(hard?ISO2:ISO1);
+return choose("Dans la formule du volume "+sol+", "+M(f)+", on isole "+M(x)+". Quelle expression est juste ?",mix(opts.map((o)=>[M(o[0]),o[1],o[2]])),why,{ctx:hard?"isoler-r":"isoler",
+guide:[GS("Dans la formule, "+M(x)+" a quel exposant ?",x==="h"?1:/r\^3/.test(f)?3:2,x==="h"?"1 : pas de racine à prendre.":/r\^3/.test(f)?"3 : il faudra une racine cubique.":"2 : il faudra une racine carrée.")]});};
+const cuveEau=()=>{const r=pk([2,1.5,2.5,1.2,3]),h=pk([3,2.4,1.85,2.6,1.5,0.95]),L=Math.round(Math.PI*r*r*h*1000),m3=L/ 1000,hh=m3/(Math.PI*r*r);
+if(hh>4||hh<0.3)return null;
+return Qv("Une cuve a la forme d'un cylindre de rayon "+U(r,"m")+". On y verse "+M(D(L)+"\\ \\text{L}")+" d'eau. À quelle hauteur l'eau arrive-t-elle ? (en m, arrondi au centimètre)",hh,
+M(D(L)+"\\ \\text{L} = "+D(m3)+"\\ \\text{m}^3")+" ; base "+M("\\pi \\cdot "+D(r)+"^2 \\approx "+A2(Math.PI*r*r))+" m² ; "+M("h = \\frac{"+D(m3)+"}{\\pi \\cdot "+D(r)+"^2} \\approx "+A2(hh))+" m.",
+{ctx:"cuve-eau",round:0.01,fig:fg("cylinder","r = "+D(r).replace("{,}",",")+" m","h = ?"),guide:[GS("Volume d'eau en m³ ?",m3,M(D(L)+"\\ \\text{L} = "+D(m3))+" m³ (1 m³ = 1'000 L)."),GS("Aire de la base (m², au centième) ?",Math.PI*r*r,M("\\approx "+A2(Math.PI*r*r))+" m².",0.01),GS("Hauteur (m, au centième) ?",hh,M("\\approx "+A2(hh))+" m.",0.01)],
+traps:[TR(L/(Math.PI*r*r),"Convertis les litres en m³ (1 m³ = 1'000 L)."),TR(m3/(Math.PI*4*r*r),"Le rayon est "+D(r).replace("{,}",",")+" m (pas le diamètre)."),TR((3*m3)/(Math.PI*r*r),"Une cuve cylindrique : pas de division par 3.")]});};
+const globe=()=>{const[Dg,H,k,m,nom]=pk([[23,23,9.8,9,"Le gros globe de cristal (Coupe du monde de ski)"],[20,16,8,6,"Un trophée"],[18,12,12.5,4,"Une lampe décorative"],[25,20,6.5,11,"Une sculpture de jardin"]]),R0=Dg/ 2,Vb=(4/ 3)*Math.PI*R0**3,Vc=Vb/ k,r=Math.sqrt(Vc/(Math.PI*H)),d=2*r;
+return Qv(nom+" est formé d'un support cylindrique de "+U(H,"cm")+" de hauteur, surmonté d'une boule de "+U(Dg,"cm")+" de diamètre. Il pèse "+U(m,"kg")+". Le volume de la boule est environ "+D(k).replace("{,}",",")+" fois plus grand que celui du support. Détermine le diamètre du support cylindrique (en cm, arrondi au dixième).",d,
+"Boule : "+M("r = "+D(R0))+", "+M("V = \\frac{4}{3}\\pi \\cdot "+D(R0)+"^3 \\approx "+A1(Vb))+" cm³ ; support : "+M(A1(Vb)+" : "+D(k)+" \\approx "+A1(Vc))+" cm³ ; "+M("\\pi r^2 \\cdot "+H+" \\approx "+A1(Vc))+" donne "+M("r \\approx "+A2(r))+" cm, diamètre "+M("\\approx "+A1(d))+" cm (la masse ne sert pas).",
+{ctx:"globe",round:0.1,guide:[GS("Volume de la boule (cm³, au dixième) ?",Vb,M("\\approx "+A1(Vb))+" cm³.",0.1),GS("Volume du support (au dixième) ?",Vc,M("\\approx "+A1(Vc))+" cm³.",0.1),GS("Rayon du support (au centième) ?",r,M("r = \\sqrt{"+A1(Vc)+" : (\\pi \\cdot "+H+")} \\approx "+A2(r))+" cm.",0.01),GS("Diamètre (au dixième) ?",d,M("\\approx "+A1(d))+" cm.",0.1)],
+traps:[TR(r,"On demande le diamètre : le double du rayon."),TR(2*Math.sqrt((Vb*k)/(Math.PI*H)),"Le support est "+D(k).replace("{,}",",")+" fois PLUS PETIT : on divise."),TR(2*Math.sqrt(((4/ 3)*Math.PI*Dg**3/ k)/(Math.PI*H)),"Le rayon de la boule est "+D(R0).replace("{,}",",")+" cm.")]});};
 
 
-const pointSym=()=>{const k=ri(2,6),c=ri(-6,6),d=2*k*k;
-return QP("Les paraboles "+M("f(x) = x^2"+sg(c))+" et "+M("g(x) = -x^2"+sg(c+d))+" se coupent en deux points. Donne les coordonnées de celui d'abscisse positive. Réponds « x ; y ».",[k,k*k+c],
-M("x^2"+sg(c)+" = -x^2"+sg(c+d)+" \\iff 2x^2 = "+d+" \\iff x = \\pm "+k)+" ; "+M("f("+k+") = "+(k*k+c))+".",{ctx:"point-sym",
-guide:[GS("Abscisse positive ?",k,M("x^2 = "+k*k)+", "+M("x = "+k)+"."),GS("Ordonnée ?",k*k+c,M("f("+k+") = "+(k*k+c))+".")],traps:[{spec:{kind:"pair",values:[k,-(k*k)+c+d+2*k*k]},m:"Calcule l'ordonnée avec f ou g : les deux donnent "+(k*k+c)+"."}]});};
-const hyperbolePoint=()=>{for(let t=0;t<30;t++){const p=ri(1,5),q=-ri(1,5);if(p===-q)continue;const k=p*q,m=-(p+q);
-return QP("Les graphes de "+M("f(x) = \\frac{"+-k+"}{x}")+" et "+M("g(x) = "+poly([1,m]))+" se coupent en deux points. Donne les coordonnées de celui d'abscisse positive. Réponds « x ; y ».",[p,p+m],
-M("\\frac{"+-k+"}{x} = "+poly([1,m]))+" ; on multiplie par "+M("x \\neq 0")+" : "+M(poly([1,m,k])+" = 0")+", "+M("("+xm(p)+")("+xm(q)+") = 0")+". Abscisse positive "+M(p)+", ordonnée "+M("g("+p+") = "+(p+m))+".",{ctx:"hyperbole-point",
-guide:[GX("Équation du 2e degré obtenue (membre de gauche, = 0)",pE([1,m,k]),M(poly([1,m,k])+" = 0")+"."),GS("Abscisse positive ?",p,M(p)+"."),GS("Ordonnée ?",p+m,M(-k+" : "+p+" = "+(p+m))+".")],traps:[{spec:{kind:"pair",values:[p,-(p+m)]},m:"Calcule l'ordonnée avec f ou g."}]});}return null;};
-const parabolesFrac=()=>{for(let t=0;t<40;t++){const q=pk([2,3]),p=nz(-5,5),r=nz(-4,4);if(g2(p,q)!==1)continue;const D=mul([q,-p],[1,-r]),b2=nz(-4,4),c2=ri(-5,5),f=[D[0]+1,D[1]+b2,D[2]+c2];
-return QSet("Détermine les abscisses des points d'intersection des paraboles "+M("f(x) = "+poly(f))+" et "+M("g(x) = "+poly([1,b2,c2]))+" (valeurs exactes).",[p/ q,r],
-M("f(x) - g(x) = "+poly(D)+" = 0")+" : "+setT([p/ q,r])+".",{ctx:"paraboles-frac",noask:true,
-guide:[GX(M("f(x) - g(x)")+" réduit",pE(D),M(poly(D))+"."),GSet("Abscisses ?",[p/ q,r],setT([p/ q,r])+".")],traps:[TSet([-p/ q,-r],"Attention aux signes dans la formule de Viète.")]});}return null;};
-const hyperboleParam=()=>{const c=pk([1,4,9]),s=Math.sqrt(c),K=2*s;
-return Qv("Pour quelle valeur positive de "+M("k")+" la droite "+M("y = -x + k")+" est-elle tangente à l'hyperbole "+M("y = \\frac{"+c+"}{x}")+" (un seul point commun) ?",K,
-M("\\frac{"+c+"}{x} = -x + k \\iff x^2 - kx + "+c+" = 0")+" ; un seul point commun si "+M("\\Delta = k^2 - "+4*c+" = 0")+", "+M("k = "+K)+" (point de contact "+M("("+s+" \\,;\\, "+s+")")+").",
-{ctx:"hyperbole-param",guide:[{ask:"Discriminant de "+M("x^2 - kx + "+c+" = 0")+" en fonction de "+M("k")+" :",spec:{kind:"expr",expr:"k^2-"+4*c},sol:M("k^2 - "+4*c)+"."},GS(M("k")+" > 0 = ?",K,M("k^2 = "+4*c)+", "+M("k = "+K)+".")],traps:[TR(c,"Le discriminant doit être nul : "+M("k^2 = "+4*c)+"."),TR(4*c,"C'est k², pas k.")]});};
-add("interpar",1,O("interpar",1,"symetriques","opposees","coef2").concat([pointSym],O("interpar",2,"hyperbole-droite")));
-add("interpar",2,O("interpar",2,"meme-a","hyperbole").concat([parabolesFrac,hyperbolePoint]));
-add("interpar",3,O("interpar",3,"canon-symetrie","delta-paraboles","point-paraboles").concat([hyperboleParam]));
-T12.interpar=[["Deux paraboles : abscisses des points communs",["symetriques","opposees","coef2","paraboles-frac","canon-symetrie"]],["Coordonnées d'un point commun",["point-sym","meme-a","point-paraboles","hyperbole-point"]],["Hyperbole et droite",["hyperbole-droite"]],["Nombre de points communs, tangence (Δ)",["hyperbole","delta-paraboles","hyperbole-param"]]];
-C12L.interpar=["Deux paraboles, point commun, hyperbole et droite","Même a, Δ, abscisses fractionnaires, point commun avec une hyperbole","Symétrie, Δ, point commun, tangente à une hyperbole"];
+const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
+const L11={};
 
 
-const carreNum=()=>{for(let t=0;t<30;t++){const p=nz(-5,5),q=nz(-5,5),op=pk(OPS);if(p===-q)continue;const f=(x)=>(x-p)**2/(x+q),ivs=signSet(f,[p],[-q],op);
-return QS("Résous "+M("\\frac{("+xm(p)+")^2}{"+xm(-q)+"} "+OPT[op]+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
-"Le carré est positif, nul seulement en "+M(p)+" ; le signe est celui de "+M(xm(-q))+" (valeur interdite "+M(-q)+"). "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"carre-num",guide:[GS("Valeur interdite ?",-q,M(-q)+"."),{ask:"Ensemble des solutions ?",spec:solsetSpec(ivs),sol:M("S = "+SolSet.show(ivs))+"."}],traps:[{spec:solsetSpec(signSet((x)=>1/(x+q),[],[-q],op)),m:"Le numérateur s'annule en "+p+" : ce point compte selon le signe (≤, ≥ : inclus ; <, > : exclu)."}]});}return null;};
-const comparer1=()=>{for(let t=0;t<30;t++){const a=nz(-6,6),b=nz(-6,6),op=pk(OPS);if(a===b)continue;
-const f=(x)=>(a-b)/(x+b),ivs=signSet(f,[],[-b],op);
-return QS("Résous "+M("\\frac{"+poly([1,a])+"}{"+poly([1,b])+"} "+OPT[op]+" 1")+". Donne l'ensemble des solutions (intervalles).",ivs,
-"On compare à 0 : "+M("\\frac{"+poly([1,a])+"}{"+poly([1,b])+"} - 1 = \\frac{"+(a-b)+"}{"+poly([1,b])+"}")+" ; le signe est celui de "+M(a-b)+" divisé par "+M(poly([1,b]))+". "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"comparer-1",guide:[GS("Numérateur de "+M("\\frac{"+poly([1,a])+"}{"+poly([1,b])+"} - 1")+" (nombre) ?",a-b,M(a-b)+"."),{ask:"Ensemble des solutions ?",spec:solsetSpec(ivs),sol:M("S = "+SolSet.show(ivs))+"."}],
-traps:[{spec:solsetSpec(signSet((x)=>(b-a)/(x+b),[],[-b],op)),m:"Numérateur : "+M("("+poly([1,a])+") - ("+poly([1,b])+") = "+(a-b))+" ; attention au signe."}]});}return null;};
-const quotFrac=()=>{for(let t=0;t<30;t++){const p=pk([2,3,4]),q=nz(-7,7),r=nz(-5,5),op=pk(OPS);if(g2(p,q)!==1||Math.abs(q/ p-r)<1e-9)continue;
-const f=(x)=>(p*x-q)/(r-x),ivs=signSet(f,[q/ p],[r],op);
-return QS("Résous "+M("\\frac{"+poly([p,-q])+"}{"+r+" - x} "+OPT[op]+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
-"Zéro du numérateur "+M(rT(q/ p))+", valeur interdite "+M(r)+" ; attention, "+M(r+" - x")+" est positif À GAUCHE de "+M(r)+". "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"quot-frac",guide:[GS("Zéro du numérateur ?",q/ p,M(rT(q/ p))+"."),{ask:"Ensemble des solutions ?",spec:solsetSpec(ivs),sol:M("S = "+SolSet.show(ivs))+"."}],traps:[{spec:solsetSpec(signSet((x)=>(p*x-q)/(x-r),[q/ p],[r],op)),m:M(r+" - x")+" est négatif pour x > "+r+" : son signe est l'inverse de celui de x − "+r+"."}]});}return null;};
-const trinomeQuot=()=>{for(let t=0;t<30;t++){const p=nz(-4,4),q=nz(-4,4),s=ri(1,4),op=pk(OPS);if(p===q||[p,q].some((z)=>Math.abs(z)===s))continue;
-const f=(x)=>((x-p)*(x-q))/(x*x-s*s),ivs=signSet(f,[p,q],[-s,s],op);
-return QS("Résous "+M("\\frac{"+poly([1,-(p+q),p*q])+"}{x^2 - "+s*s+"} "+OPT[op]+" 0")+". Donne l'ensemble des solutions (intervalles).",ivs,
-"Numérateur "+M("("+xm(p)+")("+xm(q)+")")+", dénominateur "+M("(x - "+s+")(x + "+s+")")+" (valeurs interdites "+M("\\pm "+s)+"). Tableau de signes à quatre facteurs : "+M("S = "+SolSet.show(ivs))+".",
-{ctx:"trinome-quot",guide:[GSet("Zéros du numérateur ?",[p,q],setT([p,q])+"."),GSet("Valeurs interdites ?",[-s,s],M("\\pm "+s)+"."),{ask:"Ensemble des solutions ?",spec:solsetSpec(ivs),sol:M("S = "+SolSet.show(ivs))+"."}],
-traps:[{spec:solsetSpec(signSet(f,[p,q,-s,s],[],op)),m:"Les valeurs ±"+s+" annulent le dénominateur : toujours exclues."}]});}return null;};
-add("ineqfrac",1,O("ineqfrac",1,"coef-negatif","numerateur-constant","simple").concat([carreNum,comparer1]));
-add("ineqfrac",2,O("ineqfrac",2,"comparer-k","trois-facteurs","diff-carres").concat([quotFrac]));
-add("ineqfrac",3,O("ineqfrac",3,"deux-fractions","cout-moyen","x-et-1sur-x").concat([trinomeQuot]));
-T12.ineqfrac=[["Quotient de facteurs du 1er degré (tableau de signes)",["coef-negatif","numerateur-constant","simple","quot-frac"]],["Plusieurs facteurs, carré, trinôme",["carre-num","trois-facteurs","diff-carres","trinome-quot"]],["Se ramener à 0 (comparer à un nombre, deux fractions)",["comparer-1","comparer-k","deux-fractions","x-et-1sur-x"]],["Problème",["cout-moyen"]]];
-C12L.ineqfrac=["Quotient simple, numérateur constant, carré, comparer à 1","Comparer à k, trois facteurs, différence de carrés, (px − q)/(r − x)","Deux fractions, coût moyen, x < 9/x, trinôme sur x² − k"];
+
+const SANS3=["vol","volcone","airepyr","volcomp","volmanq"];
+const nofig=(f)=>()=>{const q=f();if(q){delete q.fig;q.q=String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/,"");}return q;};
+const add=(id,lv,fns)=>{if(lv===3&&SANS3.includes(id))fns=fns.map(nofig);(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return GEN[id](lv);});};
+globalThis.D311=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
 
 
-const parasiteDirect=()=>{for(let t=0;t<20;t++){const r=ri(2,6),s=ri(1,r-1),c=r*s,k=r-s;
-return QSet("Résous : "+M("\\sqrt{"+(k===1?"":k)+"x + "+c+"} = x")+".",[r],"On élève au carré : "+M("x^2 = "+(k===1?"":k)+"x + "+c)+", "+M("(x - "+r+")(x + "+s+") = 0")+". Vérification : "+M("x = -"+s)+" est rejeté (une racine carrée n'est pas négative). "+setT([r])+".",
-{ctx:"parasite-direct",guide:[GSet("Solutions de l'équation élevée au carré ?",[r,-s],setT([r,-s])+"."),GSet("Solutions après vérification ?",[r],setT([r])+".")],traps:[TSet([r,-s],"Vérifie chaque candidat dans l'équation de départ : "+M("\\sqrt{\\ldots} = x")+" impose "+M("x \\ge 0")+".")]});}return null;};
-const aucuneSol=()=>{const a=ri(1,9),b=ri(3,9),c=ri(1,b-1);
-return QSet("Résous : "+M("\\sqrt{x - "+a+"} + "+b+" = "+c)+".",[],M("\\sqrt{x - "+a+"} = "+(c-b))+" : une racine carrée n'est jamais négative, donc aucune solution. "+M("S = \\emptyset")+".",
-{ctx:"aucune-sol",guide:[GS("Que vaut "+M("\\sqrt{x - "+a+"}")+" après avoir isolé la racine ?",c-b,M(c-b)+" : négatif, impossible.")],traps:[TSet([a+(c-b)**2],"En élevant au carré, on obtient "+(a+(c-b)**2)+", mais une racine ne vaut jamais "+(c-b)+".")]});};
-const rhsNegatif=()=>{for(let t=0;t<30;t++){const m=ri(3,8),a=ri(1,4);
-const x=(m*m-a)/(2*m);if(x>=m)continue;
-return QSet("Résous : "+M("\\sqrt{x^2 + "+a+"} = x - "+m)+".",[],"Au carré : "+M("x^2 + "+a+" = x^2 - "+2*m+"x + "+m*m)+", "+M("x = "+rT(x))+". Mais alors "+M("x - "+m+" = "+rT(x-m)+" < 0")+" : une racine ne peut pas valoir un nombre négatif. "+M("S = \\emptyset")+".",
-{ctx:"rhs-negatif",guide:[GS("Candidat obtenu en élevant au carré ?",x,M("x = "+rT(x))+"."),GS("Valeur de "+M("x - "+m)+" pour ce candidat ?",x-m,M(rT(x-m))+" : négatif, candidat rejeté.")],traps:[TSet([x],"Vérifie le candidat : "+M("x - "+m)+" doit être positif ou nul.")]});}return null;};
-add("eqirr",1,O("eqirr",1,"coefficient","simple","isoler","negatif").concat([parasiteDirect]));
-add("eqirr",2,O("eqirr",2,"carres-elimines","deux-racines","parasite").concat([aucuneSol]));
-add("eqirr",3,O("eqirr",3,"erreur","coeff-parasite","isoler-parasite","deux-carres").concat([rhsNegatif]));
-T12.eqirr=[["Une racine n'est jamais négative",["negatif","aucune-sol","rhs-negatif"]],["Isoler la racine puis élever au carré",["simple","coefficient","isoler","carres-elimines","deux-racines","deux-carres"]],["Vérifier : solutions parasites",["parasite-direct","parasite","erreur","coeff-parasite","isoler-parasite"]]];
-C12L.eqirr=["√(…) = nombre, isoler, nombre négatif, √(x + c) = x","√ = expression, deux racines, solution parasite, aucune solution","Erreur, parasites, deux racines, membre de droite négatif"];
+const cylFig=()=>{const r=R.int(2,5),h=R.int(2,6),k=r*r*h;
+return QPi("Calcule le volume de ce cylindre (longueurs en cm).",k,M("V = \\pi r^2 h = \\pi \\cdot "+r+"^2 \\cdot "+h+" = "+k+"\\pi")+" cm³.",
+{ctx:"cyl-fig",fig:fg("cylinder","r = "+r,"h = "+h),guide:[GS("Aire de la base "+M("\\pi r^2")+" : le nombre devant "+M("\\pi")+" ?",r*r,M(r+"^2 = "+r*r)+"."),GS("Volume (avec "+M("\\pi")+") ?",k*Math.PI,M(k+"\\pi")+" cm³.")],
+traps:[TR(2*r*h*Math.PI,M("\\pi r^2")+" : le rayon est au carré, pas multiplié par 2."),TR((k/ 3)*Math.PI,"Un cylindre n'est pas un cône : pas de division par 3.")]});};
+const prismeBase=()=>{const A=pk([6,8,12,15,20,25,30]),h=R.int(3,9);
+return Qv("Un prisme droit a une base d'aire "+U(A,"cm²")+" et une hauteur de "+U(h,"cm")+". Calcule son volume (en cm³).",A*h,M("V = A_{\\text{base}} \\cdot h = "+A+" \\cdot "+h+" = "+A*h)+" cm³.",
+{ctx:"prisme-base",guide:[GS("Aire de la base · hauteur = ?",A*h,M(A*h)+" cm³.")],traps:[TR((A*h)/ 3,"Un prisme n'est pas une pyramide : pas de division par 3."),TR(A+h,"On multiplie l'aire de la base par la hauteur.")]});};
+add("vol",1,[convCap(false),perspCyl,cylFig,prismeBase,perspSegments,perspDiam]);
+add("vol",2,[convCap(true),old("vol",2,["trapeze"]),cylDiam,patronCyl,perspEchelle,perspVF,perspReel,old("vol",3,["aireprisme"]),old("vol",2,["aquarium","bac"]),prismeTri,old("vol",2,["canette","verre","conserve"])]);
+add("vol",3,[old("vol",3,["tuyau"]),cylDec,patronFeuille,old("vol",3,["airecyl"]),aireprismeInv,bouteilles,perspReservoir,perspCompare,perspAire]);
 
-globalThis.DEG2_12=(id,lv)=>(L12[id]&&L12[id][lv]?L12[id][lv]():null);
-globalThis.PRET12=(globalThis.PRET12||[]).concat(Object.keys(L12));
-for(const id of Object.keys(L12))for(const lv of[1,2,3]){const f=()=>DEG2_12(id,lv);f.co=[12];f.only=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);}
-const prof12=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===12);};
-const getter=(O2,id,v12)=>{if(!O2)return;const d0=Object.getOwnPropertyDescriptor(O2,id),prev=()=>(d0?(d0.get?d0.get.call(O2):d0.value):undefined);
-Object.defineProperty(O2,id,{configurable:true,enumerable:true,get:()=>(prof12()?v12:prev()),set:(v)=>Object.defineProperty(O2,id,{value:v,writable:true,configurable:true,enumerable:true})});};
-for(const id of Object.keys(T12)){if(typeof TECH!=="undefined")getter(TECH,id,T12[id]);if(typeof COMPS!=="undefined"&&C12L[id])getter(COMPS,id,C12L[id]);}
+
+const deuxCubes=()=>{const a=R.int(2,4),b=R.int(3,5);if(a===b)return null;const v=a**3+b**3;
+return Qv("On empile deux cubes d'arêtes "+U(a,"cm")+" et "+U(b,"cm")+". Quel est le volume du solide (en cm³) ?",v,
+M(a+"^3 + "+b+"^3 = "+a**3+" + "+b**3+" = "+v)+" cm³ : le volume d'un solide composé est la somme des volumes.",
+{ctx:"deux-cubes",fig:FIG.solComp("cubes",{a,b}),guide:[GS("Volume du cube de "+a+" cm ?",a**3,M(a+"^3 = "+a**3)+" cm³.")],traps:[TR(a*a*6+b*b*6,"C'est l'aire des faces ; on demande le volume."),TR((a+b)**3,"On additionne les volumes, pas les arêtes."),TR(3*a+3*b,a+"³ = "+a+" · "+a+" · "+a+", pas 3 · "+a+".")]});};
+const paveCoin=()=>{const L=pk([5,6,8,10]),l=pk([4,5]),h=pk([3,4,5]),c=2,v=L*l*h-c**3;
+return Qv("Dans un pavé de "+U(L,"cm")+" sur "+U(l,"cm")+" sur "+U(h,"cm")+", on découpe un cube de "+U(c,"cm")+" d'arête. Volume restant (en cm³) ?",v,
+M(L+" \\cdot "+l+" \\cdot "+h+" - 2^3 = "+L*l*h+" - 8 = "+v)+" cm³.",
+{ctx:"pave-coin",fig:FIG.solComp("coin",{L,l,h,c}),guide:[GS("Volume du pavé ?",L*l*h,M(L*l*h)+" cm³.")],traps:[TR(L*l*h-6,"Le cube retiré a un volume de "+M("2^3 = 8")+" cm³, pas 6."),TR(L*l*h+8,"On RETIRE le cube : on soustrait son volume.")]});};
+const coneTiers=()=>{const V=pk([30,45,60,90,120,150]);
+return Qv("Un cylindre de "+U(V,"cm³")+" est surmonté d'un cône de même base et de même hauteur. Volume du solide (en cm³) ?",V+V/ 3,
+"Le cône a le tiers du volume du cylindre de même base et de même hauteur : "+M(V+" \\div 3 = "+V/ 3)+" cm³. Total : "+M(V+" + "+V/ 3+" = "+(V+V/ 3))+" cm³.",
+{ctx:"cone-tiers",fig:FIG.solComp("cylcone",{v:V}),guide:[GS("Volume du cône (le tiers du cylindre) ?",V/ 3,M(V/ 3)+" cm³.")],traps:[TR(2*V,"Le cône n'a pas le même volume que le cylindre : il en a le tiers."),TR(V/ 3,"C'est le cône seul ; le solide comprend aussi le cylindre.")]});};
+const faceTri=()=>{const c=pk([4,6,8,10,12]),a=R.int(5,12);
+return Qv("Pyramide régulière à base carrée : côté de base "+U(c,"cm")+", apothème "+U(a,"cm")+". Aire d'une face triangulaire (en cm²) ?",c*a/ 2,
+"Une face est un triangle de base "+c+" cm et de hauteur l'apothème "+a+" cm : "+M("\\frac{"+c+" \\cdot "+a+"}{2} = "+D(c*a/ 2))+" cm².",
+{ctx:"face",guide:[GS("Base · hauteur (sans diviser) ?",c*a,M(c+" \\cdot "+a+" = "+c*a)+".")],traps:[TR(c*a,"Aire d'un triangle : on divise par 2."),TR(2*c*a,"On demande UNE face, pas les quatre.")]});};
+const baseDonnee=()=>{const w=pk(["prisme","cylindre"]),A=pk([12,15,20,24]),h=R.int(3,9);if(A*h>100)return null;
+return Qv("Un "+(w==="prisme"?"prisme droit":"récipient cylindrique")+" a une base d'aire "+U(A,"cm²")+" et un volume de "+U(A*h,"cm³")+". Quelle est sa hauteur (en cm) ?",h,
+"Volume = aire de la base · hauteur, donc hauteur = "+M(A*h+" \\div "+A+" = "+h)+" cm.",
+{ctx:"base-donnee",guide:[GS("Hauteur = volume ÷ aire de la base = ?",h,M(h)+" cm.")],traps:[TR(A*h*A,"On divise le volume par l'aire de la base."),TR(3*h,"Ce n'est pas une pyramide : pas de tiers ici.")]});};
+
+
+
+
+const surFig=(f,re,txt)=>()=>{const q=f();if(!q||!q.fig||!re.test(q.q))return null;q.q=q.q.replace(re,txt);return q;};
+const pyrBase=()=>{const[A,h]=pk([[12,5],[15,4],[18,5],[20,6],[24,5],[30,4],[36,5],[27,4],[21,4],[12,7]]),V=(A*h)/ 3;
+return Qv("Une pyramide a une base d'aire "+U(A,"cm²")+" et une hauteur de "+U(h,"cm")+". Calcule son volume (en cm³).",V,M("V = \\frac{A_{\\text{base}} \\cdot h}{3} = \\frac{"+A+" \\cdot "+h+"}{3} = "+V)+" cm³.",
+{ctx:"pyr-base",guide:[GS(M("A_{\\text{base}} \\cdot h")+" = ?",A*h,M(A+" \\cdot "+h+" = "+A*h)+"."),GS("Divisé par 3 : volume ?",V,M(V)+" cm³.")],traps:[TR(A*h,"Pour une pyramide, on divise par 3."),TR((A*h)/ 2,"C'est le tiers (pyramide), pas la moitié.")]});};
+add("volcone",1,[surFig(old("volcone",1,["cone"]),/^Calcule le volume d'un cône de rayon .*? cm et de hauteur .*? cm/,"Longueurs en cm. Calcule le volume de ce cône"),
+surFig(old("volcone",3,["sphere"]),/^Calcule l'aire d'une sphère de rayon .*? cm/,"Rayon en cm. Calcule l'aire de cette sphère"),
+surFig(old("volcone",1,["boule"]),/^Calcule le volume d'une boule de rayon .*? cm/,"Rayon en cm. Calcule le volume de cette boule"),pyrBase,bouleFormule]);
+add("volcone",2,[old("volcone",1,["pyr"]),old("volcone",1,["revolution"]),old("volcone",1,["sphere-boule"]),old("volcone",1,["revol-diametre"]),pyrApo(false),old("volcone",2,["cornet","erreur"]),old("volcone",2,["demiboule"]),bouleDiam,old("volcone",2,["section-forme","section-rayon","generatrice"]),agrandAire,old("volcone",2,["pyrrect","pyrcube"]),old("volcone",3,["conr","cyl"],"k")]);
+add("volcone",3,[billesFonte,domePeinture,sphereAireVol(true),sphereAireVol(false),old("volcone",3,["conegen","rayon-depuis-g"]),coneApprox,agrandInv,pyrApo(true),old("volcone",3,["coupe-axiale","section-distance"])]);
+
+
+const faceFig=()=>{const c=pk([4,6,8,10,12]),a=R.int(5,12);
+return Qv("Cette face d'une pyramide est un triangle (longueurs en cm). Calcule son aire (en cm²).",(c*a)/ 2,M("\\frac{"+c+" \\cdot "+a+"}{2} = "+D((c*a)/ 2))+" cm².",
+{ctx:"face-fig",fig:fg("triangleFig",c+" cm",a+" cm"),guide:[GS("Base · hauteur, divisé par 2 ?",(c*a)/ 2,M(D((c*a)/ 2))+" cm².")],traps:[TR(c*a,"Aire d'un triangle : on divise par 2."),TR(c+a,"On multiplie la base par la hauteur.")]});};
+const totLat=()=>{const c=R.int(3,8),a=R.int(4,12),Al=2*c*a,At=c*c+Al;
+return Qv("Une pyramide à base carrée de "+U(c,"cm")+" de côté a une aire latérale de "+U(Al,"cm²")+". Calcule son aire totale (en cm²).",At,M("A_{\\text{tot}} = A_{\\text{base}} + A_{\\text{lat}} = "+c+"^2 + "+Al+" = "+c*c+" + "+Al+" = "+At)+" cm².",
+{ctx:"tot-lat",guide:[GS("Aire de la base ("+M(c+"^2")+") ?",c*c,M(c*c)+" cm²."),GS("Aire totale ?",At,M(At)+" cm².")],traps:[TR(Al+4*c,"La base est un carré : son aire est "+M(c+"^2")+", pas son périmètre."),TR(Al,"L'aire totale comprend aussi la base.")]});};
+add("airepyr",1,[faceTri,faceFig,old("airepyr",1,["lat"]),totLat,patronPyrFaces]);
+add("airepyr",2,[patronPyrArete,old("airepyr",1,["toit","tente"]),old("airepyr",1,["tot"]),patronPyr(false),old("airepyr",2,["lath"]),patronPyr(true),old("airepyr",2,["apo"])]);
+add("airepyr",3,[patronHauteur,aireVol(true),aireVol(false),old("airepyr",3,["louvre"]),old("airepyr",3,["ardoises"]),old("airepyr",3,["boite"]),old("airepyr",2,["arete"])]);
+const paveCube=()=>{const L=pk([5,6,8,10]),l=pk([3,4,5]),h=pk([2,3,4]),c=pk([2,3]),v=L*l*h+c**3;
+return Qv("Sur un pavé de "+U(L,"cm")+" sur "+U(l,"cm")+" sur "+U(h,"cm")+", on pose un cube de "+U(c,"cm")+" d'arête. Volume du solide (en cm³) ?",v,
+M(L+" \\cdot "+l+" \\cdot "+h+" + "+c+"^3 = "+L*l*h+" + "+c**3+" = "+v)+" cm³ : on additionne les volumes.",
+{ctx:"pave-cube",fig:FIG.solComp("pavecube",{L,l,h,c}),guide:[GS("Volume du pavé ?",L*l*h,M(L*l*h)+" cm³.")],traps:[TR(L*l*h+3*c,M(c+"^3 = "+c+" \\cdot "+c+" \\cdot "+c)+", pas "+M("3 \\cdot "+c)+"."),TR(L*l*h,"N'oublie pas le cube posé dessus.")]});};
+
+
+const marches=()=>{const a=pk([4,5,6]),b=pk([3,4,5]),l=pk([2,3,4]),h1=pk([4,5,6]),h2=pk([2,3]),v=a*l*h1+b*l*h2;
+return Qv("Ce bloc en béton est formé de deux pavés côte à côte, de même profondeur (longueurs en cm). Quel est son volume (en cm³) ?",v,
+M(a+" \\cdot "+l+" \\cdot "+h1+" + "+b+" \\cdot "+l+" \\cdot "+h2+" = "+a*l*h1+" + "+b*l*h2+" = "+v)+" cm³ : on additionne les volumes des deux pavés.",
+{ctx:"marches",fig:FIG.solComp("marches",{a,b,l,h1,h2}),guide:[GS("Volume du grand pavé ("+M(a+" \\cdot "+l+" \\cdot "+h1)+") ?",a*l*h1,M(a*l*h1)+" cm³."),GS("Volume du petit pavé ?",b*l*h2,M(b*l*h2)+" cm³."),GS("Volume du bloc ?",v,M(v)+" cm³.")],
+traps:[TR((a+b)*l*h1,"Les deux pavés n'ont pas la même hauteur : calcule chaque volume."),TR(a*l*h1,"N'oublie pas le petit pavé."),TR(2*(a*l+a*h1+l*h1)+2*(b*l+b*h2+l*h2),"C'est une aire ; on demande le volume.")]});};
+add("volcomp",1,[deuxCubes,paveCoin,marches,paveCube]);
+add("volcomp",2,[coneTiers,old("volcomp",1,["cubepyr"]),old("volcomp",1,["maison"]),old("volcomp",1,["cylcone"]),old("volcomp",2,["silo","gelule"]),old("volcomp",2,["cubetrou"]),cornetPct(false)]);
+add("volcomp",3,[old("volcomp",3,["glace","tente"]),old("volcomp",3,["decoupe"]),boiteBalles(true),cornetPct(true),vaseBille,boiteBalles(false)]);
+add("volmanq",1,[baseDonnee,old("volmanq",1,["pave"]),old("volmanq",1,["cyl"]),isoler(false)]);
+add("volmanq",2,[old("volmanq",1,["prisme"]),isoler(false),isoler(true),old("volmanq",2,["cone"]),old("volmanq",2,["boule"]),old("volmanq",3,["boite"]),old("volmanq",2,["pyr"]),old("volmanq",3,["entonnoir"])]);
+
+const coneCylEgal=()=>{const r=pk([3,4,5,6]),hc=pk([2,2.5,3,4,5]),sens=R.rand()<0.5,hk=3*hc;
+const q=sens?"Un cylindre de rayon "+U(r,"cm")+" et de hauteur "+U(hc,"cm")+" est rempli d'eau. On verse toute cette eau dans un cône (pointe en bas) de même rayon, qui se remplit exactement. Quelle est la hauteur du cône (en cm) ?"
+:"Un cône de rayon "+U(r,"cm")+" et de hauteur "+U(hk,"cm")+" est rempli de sable. On verse tout ce sable dans un cylindre de même rayon. À quelle hauteur le sable arrive-t-il (en cm) ?";
+const v=sens?hk:hc;
+return Qv(q,v,"Mêmes volumes et même base : "+M("\\pi r^2 \\cdot h_{\\text{cyl}} = \\frac{1}{3}\\pi r^2 \\cdot h_{\\text{cône}}")+", donc "+M("h_{\\text{cône}} = 3 \\cdot h_{\\text{cyl}}")+" : "+(sens?M("3 \\cdot "+D(hc)+" = "+D(hk)):M(D(hk)+" \\div 3 = "+D(hc)))+" cm.",
+{ctx:"cone-cyl-egal",guide:[GS("Volume du "+(sens?"cylindre":"cône")+" en fonction de "+M("\\pi")+" : combien de fois "+M("\\pi")+" ?",sens?r*r*hc:r*r*hk/ 3,M(sens?D(r)+"^2 \\cdot "+D(hc):"\\frac{1}{3} \\cdot "+D(r)+"^2 \\cdot "+D(hk)+" = "+D(r*r*hk/ 3))+"."),
+GS("Hauteur cherchée (cm) ?",v,M(sens?"h = 3 \\cdot "+D(hc)+" = "+D(hk):"h = "+D(hk)+" \\div 3 = "+D(hc))+" cm.")],
+traps:[TR(sens?hc:hk,"Le cône a le tiers du volume d'un cylindre de même base et même hauteur : les hauteurs ne sont pas égales."),TR(sens?hc/ 3:hk*3,"Dans quel sens ? Le cône doit être 3 fois plus haut que le cylindre pour contenir autant.")]});};
+
+const verreCone=()=>{const d=pk([6,7,8,9,10]),C=pk([10,12,15,18,20,25]),r=d/ 2,V=10*C,h=3*V/(Math.PI*r*r);if(h<5||h>15)return null;
+return Qv("Un verre en forme de cône a un diamètre de "+U(d,"cm")+". Quelle doit être sa profondeur (hauteur, en cm, au dixième) pour qu'il contienne "+U(C,"cL")+" ?",h,
+M(C+"\\ \\text{cL} = "+V)+" cm³, rayon "+M(D(r))+" : "+M("h = \\frac{3 \\cdot "+V+"}{\\pi \\cdot "+D(r)+"^2} \\approx "+A1(h))+" cm.",
+{ctx:"verre-cone",round:0.1,guide:[GS("Plan : convertir, le rayon, puis isoler "+M("h")+". Volume en cm³ ?",V,M(V)+" cm³ (1 cL = 10 cm³)."),GS("Hauteur (au dixième) ?",h,M("\\approx "+A1(h))+" cm.",0.1)],
+traps:[TR(h/ 3,"N'oublie pas le facteur 3 du cône."),TR(h/ 4,"On a donné le diamètre : le rayon en est la moitié."),TR(h/ 10,"1 cL = 10 cm³.")]});};
+add("volmanq",3,[coneCylEgal,cuveEau,verreCone,globe]);
+
+
+
+
+const extremite3d=()=>{if(typeof REP3D==="undefined"||typeof TRX==="undefined")return null;const{fig,dims,T3}=REP3D,{QP,GP,TP}=TRX,r6=(v)=>Math.round(v*1e6)/ 1e6;const[a,b,c]=dims();
+
+const F3=pk([["du dessus","z = "+c,[a/ 2,b/ 2,c],"x",0,a],["avant","x = "+a,[a,b/ 2,c/ 2],"y",1,b],["de droite","y = "+b,[a/ 2,b,c/ 2],"z",2,c]]);
+const[fn,fl,K,ar,ax,L]=F3,t=R.int(1,L-1),pv=[0,0,0];pv[ax]=t;
+const q=K.map((k,i)=>r6(2*k-pv[i]));
+const tr=[[K,"Ça, c'est le centre K, le milieu de [PQ] ; Q est de l'autre côté de K, aussi loin que P."],[K.map((k,i)=>r6(k+pv[i])),"Q n'est pas la somme : K est la moyenne de P et de Q, donc \\(x_Q = 2 · x_K − x_P\\)."],[K.map((k)=>r6(2*k)),"Tu as doublé K, mais il faut encore enlever les coordonnées de P : \\(x_Q = 2 · x_K − x_P\\)."],[K.map((k,i)=>r6((k+pv[i])/ 2)),"Ça, c'est le milieu de [PK] ; on cherche le point Q dont K est le milieu."]]
+.filter(([v])=>v.some((x,i)=>x!==q[i]));
+return QP("Dans un repère de l'espace, un pavé droit a pour sommets "+M("O"+T3([0,0,0]))+" et, à l'opposé, "+M("F"+T3([a,b,c]))+" ; ses arêtes sont parallèles aux axes. "+M("K")+" est le centre de la face "+fn+" du pavé (dans le plan "+M(fl)+") et "+M("P")+" est le point de l'axe des "+M(ar)+" situé à "+M(t)+" unité"+(t>1?"s":"")+" de "+M("O")+", sur une arête du pavé. Le point "+M("Q")+" est tel que "+M("K")+" soit le milieu de "+M("[PQ]")+". Donne les coordonnées de "+M("Q")+" (« x ; y ; z »).",q,
+"Centre de la face : "+M("K"+T3(K))+" (moyenne des coordonnées de deux sommets opposés de la face) ; "+M("P"+T3(pv))+". "+M("K")+" est la moyenne de "+M("P")+" et de "+M("Q")+", donc chaque coordonnée de "+M("Q")+" vaut "+M("2 \\cdot K - P")+" : "+M("Q"+T3(q))+" (hors du pavé).",
+{ctx:"extremite",
+hint:"Q est de l'autre côté de K, à la même distance que P : pour chaque coordonnée, 2 fois celle de K moins celle de P.",
+guide:[GP("Coordonnées du centre "+M("K")+" de la face "+fn+" (plan "+M(fl)+") ?",K,M(T3(K))+"."),GP("Coordonnées de "+M("P")+" ?",pv,M(T3(pv))+"."),GP(M("Q = 2 \\cdot K - P")+", coordonnée par coordonnée ?",q,M(T3(q))+".")],
+traps:tr.map(([v,m])=>TP(v,m))});};
+const distCentre=()=>{const[a,b,c,d]=pk([[2,3,6,7],[1,4,8,9],[2,6,9,11],[4,4,7,9],[6,6,7,11],[2,10,11,15],[4,8,8,12],[3,4,12,13]]),sh=R.rand()<0.5?[a,b,c]:[c,a,b];
+const[x,y,z]=sh,T=(v)=>"("+v.map(D).join(" \\,;\\, ")+")";
+return Qv("Dans un repère de l'espace, un pavé droit a pour sommets "+M("O(0 \\,;\\, 0 \\,;\\, 0)")+" et, à l'opposé, "+M("F"+T(sh))+" ; ses arêtes sont parallèles aux axes. À quelle distance de "+M("O")+" se trouve le centre "+M("M")+" du pavé ?",d/ 2,
+"Le centre est le milieu de "+M("[OF]")+" : "+M("M"+T(sh.map((v)=>v/ 2)))+". "+M("OM = \\sqrt{"+sh.map((v)=>(Number.isInteger(v/ 2)?D(v/ 2):"("+D(v/ 2)+")")+"^2").join(" + ")+"} = "+D(d/ 2))+" (la moitié de "+M("OF = \\sqrt{"+x*x+" + "+y*y+" + "+z*z+"} = "+d)+").",
+{ctx:"dist-centre",guide:[GS("Le centre "+M("M")+" est le milieu de la grande diagonale "+M("[OF]")+". Longueur "+M("OF")+" ?",d,M("\\sqrt{"+x+"^2 + "+y+"^2 + "+z+"^2} = \\sqrt{"+(d*d)+"} = "+d)+"."),GS("Distance "+M("OM")+" ?",d/ 2,M(d+" \\div 2 = "+D(d/ 2))+".")],
+traps:[TR(d,"C'est la diagonale entière "+M("OF")+" : le centre est au milieu."),TR(x/ 2+y/ 2+z/ 2,"On n'additionne pas les coordonnées : distance = racine de la somme des carrés.")]});};
+add("repere3d",1,[old("repere3d",1,["sommet"]),old("repere3d",1,["point-arete"]),old("repere3d",1,["volume"]),old("repere3d",2,["milieu-arete"])]);
+add("repere3d",2,[old("repere3d",2,["centre"]),old("repere3d",2,["centre-face"]),old("repere3d",3,["pyramide-sommet"]),old("repere3d",3,["diag-face"]),old("repere3d",3,["diagonale"])]);
+
+
+const coteInv=()=>{const[a,b,c,d]=pk([[1,2,2,3],[2,3,6,7],[1,4,8,9],[4,4,7,9],[2,6,9,11],[6,6,7,11],[3,4,12,13],[2,5,14,15],[8,9,12,17]]),[x,y]=R.rand()<0.5?[a,b]:[b,a];
+return Qv("Dans un repère de l'espace, le point "+M("A("+x+" \\,;\\, "+y+" \\,;\\, z)")+", avec "+M("z > 0")+", est à une distance "+M(d)+" de l'origine "+M("O")+". Que vaut "+M("z")+" ?",c,
+M("OA^2 = "+x+"^2 + "+y+"^2 + z^2 = "+d+"^2")+", donc "+M("z^2 = "+d*d+" - "+x*x+" - "+y*y+" = "+c*c)+" et "+M("z = "+c)+" (positif).",
+{ctx:"cote-inverse",guide:[GS("Plan : écris "+M("OA^2")+" avec les coordonnées. Que vaut "+M("z^2")+" ? ("+M("OA^2 = x^2 + y^2 + z^2")+")",c*c,M(d+"^2 - "+x+"^2 - "+y+"^2 = "+c*c)+"."),GS(M("z")+" = ?",c,M("\\sqrt{"+c*c+"} = "+c)+".")],
+traps:[TR(-c,"L'énoncé dit "+M("z > 0")+"."),TR(d-x-y,"On travaille avec les CARRÉS des longueurs : "+M("OA^2 = x^2 + y^2 + z^2")+"."),TR(c*c,"C'est "+M("z^2")+" : prends la racine carrée."),TR(Math.sqrt(d*d+x*x+y*y),"On retranche "+M(x+"^2")+" et "+M(y+"^2")+" de "+M(d+"^2")+".")]});};
+
+const diagVol=()=>{const[p,q,r,d]=pk([[2,3,6,7],[2,6,9,11],[4,4,7,9],[3,4,12,13],[2,10,11,15],[4,8,8,12],[8,9,12,17]]),[a,b,c]=pk([[p,q,r],[q,r,p],[r,p,q]]),V=a*b*c;
+return Qv("Dans un repère de l'espace, un pavé droit a pour sommets "+M("O(0 \\,;\\, 0 \\,;\\, 0)")+" et, à l'opposé, "+M("F")+" ; ses arêtes sont parallèles aux axes. Sa base mesure "+U(a,"cm")+" sur "+U(b,"cm")+" et son volume vaut "+U(V,"cm³")+". Calcule la distance "+M("OF")+".",d,
+"Hauteur "+M(V+" : "+a*b+" = "+c)+", puis "+M("OF = \\sqrt{"+a+"^2 + "+b+"^2 + "+c+"^2} = "+d)+".",
+{ctx:"diag-volume",guide:[GS("Plan : la hauteur, puis "+M("OF")+". Hauteur ?",c,M(V+" : "+a*b+" = "+c)+"."),GS(M("OF")+" ?",d,M("\\sqrt{"+a+"^2 + "+b+"^2 + "+c+"^2} = "+d)+".")],
+traps:[TR(c,"C'est la hauteur."),TR(Math.hypot(a,b),"C'est la diagonale de la base."),TR(d*d,"C'est "+M("OF^2")+"."),TR(a+b+c,"On n'additionne pas les longueurs.")]});};
+add("repere3d",3,[extremite3d,diagVol,coteInv,distCentre]);
+
+
+
+
+
+
+const HINT_VOL11=[
+[/^(airecyl|aireprisme)$/,"Aire totale = les deux bases + la surface latérale (déroulée : un rectangle de longueur le périmètre de la base, de largeur la longueur du prisme ou la hauteur du cylindre)."],
+[/^patron-cyl(-inv)?$/,"La longueur du rectangle qui fait le tour du disque est son périmètre, 2πr."],
+[/^conv-cap2?$/,"1 m³ = 1'000 dm³ = 1'000 L ; 1 dm³ = 1 L ; 1 cm³ = 1 mL."]];
+
+const is11=(p)=>!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===11);
+(globalThis.HINT_VAR_X=globalThis.HINT_VAR_X||{}).vol=HINT_VOL11.map(([r,h])=>[r,h,is11]);
+const T11={
+vol:[["Convertir volumes et contenances (1 dm³ = 1 L)",["conv-cap","conv-cap2","conv-bouteilles"]],["Volume d'un prisme droit (base rectangle, triangle, trapèze)",["prisme-base","aquarium","bac","trapeze","prisme-tri"]],["Volume d'un cylindre (le rayon, pas le diamètre ; exact puis approché)",["cyl-fig","canette","verre","conserve","cyl-diam","cyl-dec","tuyau"]],["Développement, perspective et aire totale (prisme, cylindre)",["persp-cyl","patron-cyl-mc","patron-cyl","patron-cyl-inv","aireprisme","aireprisme-inv","airecyl","persp-segments","persp-diametre","persp-echelle","persp-vf","persp-reel","persp-reservoir","persp-compare","persp-aire","patron-feuille"]]],
+volcone:[["Reconnaître et décrire le cône et la sphère (révolution, sections)",["sphere-boule","revolution","revol-diametre","section-forme","section-rayon","section-distance","coupe-axiale"]],["Volume d'une pyramide (hauteur avec Pythagore)",["pyr-base","pyr","pyrrect","pyrcube","pyr-apotheme"]],["Volume d'un cône (rayon, génératrice)",["cone","cornet","erreur","conegen","generatrice","rayon-depuis-g","cone-approx"]],["Boule et sphère : volume, aire, de l'aire au volume",["boule","demiboule","sphere","boule-diam","sphere-aire-vol","sphere-aire-vol2","boule-formule","billes-fonte","dome-peinture"]],["Agrandissement et réduction (×k, ×k², ×k³)",["conr-k","cyl-k","agrand-aire","agrand-inverse"]]],
+airepyr:[["Aire latérale (apothème donné)",["face","face-fig","lat","toit","tente"]],["Aire totale et patron (base + quatre triangles)",["tot-lat","tot","patron-apo","patron-aire","patron-pyr-faces","patron-arete","patron-hauteur"]],["Apothème avec Pythagore (hauteur ou arête)",["apo","lath","arete"]],["De l'aire totale à l'apothème, à la hauteur, au volume",["aire-apotheme","aire-volume"]],["Problèmes (toile, ardoises, Louvre, coût)",["louvre","ardoises","boite"]]],
+volcomp:[["Additionner des volumes (solide surmonté, assemblé)",["pave-cube","deux-cubes","marches","cone-tiers","cubepyr","maison","cylcone","silo","gelule","glace","tente"]],["Soustraire des volumes (trou, découpe, place libre)",["pave-coin","cubetrou","decoupe","boite-balles"]],["Comparer : débordement, pourcentage d'un volume",["vase-bille","cornet-pct","balles-pct"]]],
+volmanq:[["Hauteur d'un prisme ou d'un cylindre (volume ÷ aire de la base)",["base-donnee","pave","cyl","prisme","boite","cuve-eau"]],["Rayon ou hauteur d'une pyramide, d'un cône, d'une boule",["pyr","cone","boule","entonnoir","verre-cone","globe","cone-cyl-egal"]],["Isoler une variable dans une formule de volume",["isoler","isoler-r"]]],
+repere3d:[["Lire les coordonnées d'un point (sommet, point d'une arête)",["sommet","point-arete","pyramide-sommet"]],["Milieu d'une arête, centre d'une face, centre du pavé, autre extrémité",["milieu-arete","centre-face","centre","extremite"]],["Longueurs, diagonales et volume à partir des coordonnées",["volume","diagonale","diag-face","diag-volume","dist-centre","cote-inverse"]]]};
+const C11L={
+vol:["Conversions, prisme, cylindre, perspective","Contenances, cylindre par le diamètre, patron, aire totale","Cylindre au centième, aires totales, bouteilles"],
+volcone:["Cône, aire de la sphère, solides de révolution","Pyramide (aussi par l'apothème), boule (aussi par le diamètre), agrandissement","De l'aire au volume, cône au centième, ×k³"],
+airepyr:["Aire d'une face, aire latérale, aire totale, apothème","Aire latérale et totale, patron, apothème par Pythagore","De l'aire totale au volume, problèmes"],
+volcomp:["Deux volumes simples à additionner ou soustraire, part d'un volume en %","Solides composés, cube percé, silo, gélule, cornet","Glace, découpe, vase et bille, place libre, pourcentages d'un volume"],
+volmanq:["Hauteur d'un pavé, d'un cylindre, d'une pyramide (aire de la base donnée) ; isoler h","Hauteur d'un prisme ; isoler h ; rayon d'un cône, d'une boule ; entonnoir","Cuve, verre conique, globe, cône et cylindre"],
+repere3d:["Coordonnées d'un sommet, d'un point, milieu d'une arête, volume","Centres, sommet d'une pyramide, distances","Distances dans l'espace, autre extrémité d'un segment"]};
+const prof11=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===11);};
+const getter=(O,id,v11)=>{if(!O)return;const v0=O[id];Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof11()?v11:v0),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
+for(const id of Object.keys(T11)){if(typeof TECH!=="undefined")getter(TECH,id,T11[id]);if(typeof COMPS!=="undefined")getter(COMPS,id,C11L[id]);}
 })();
+
+indicesForme("vol",{
+"persp-cyl":"En perspective, un cercle vu de biais paraît aplati : pense à la forme qu'il prend.",
+"cyl-fig":"Volume d'un cylindre = aire du disque de base fois hauteur : lis le rayon et la hauteur sur la figure.",
+"persp-diametre":"Sur le dessin, le grand axe de l'ellipse garde la vraie largeur de la base : laquelle ?",
+"persp-segments":"Un cylindre debout a deux bases ; demande-toi comment chacune se dessine.",
+"patron-cyl-mc":"Déroule la surface latérale du cylindre : quelle figure obtiens-tu ? Et combien de bases faut-il ajouter ?",
+"prisme-base":"L'aire de la base est déjà donnée : volume d'un prisme droit = aire de la base fois hauteur.",
+"trapeze":"La base est un trapèze : calcule d'abord son aire, puis multiplie par la profondeur du prisme.",
+"persp-reel":"Repère quelle mesure du dessin correspond à la hauteur, puis utilise l'échelle pour revenir à la vraie grandeur.",
+"cyl-diam":"On donne le diamètre : la formule du volume utilise le rayon.",
+"verre":"Calcule le volume en cm³, puis convertis : 1 L = 1 dm³ = 1000 cm³.",
+"persp-echelle":"Le grand axe représente le diamètre réel : divise la vraie mesure selon l'échelle.",
+"aquarium":"Calcule le volume du pavé en cm³, puis convertis en litres (1 L = 1000 cm³).",
+"persp-vf":"Le grand axe de l'ellipse n'est pas déformé par la perspective : que représente-t-il ?",
+"canette":"Calcule le volume en cm³, puis convertis : 1 L = 1 dm³ = 1000 cm³.",
+"conserve":"Calcule le volume en cm³, puis convertis : 1 L = 1 dm³ = 1000 cm³.",
+"persp-aire":"Retrouve d'abord le rapport entre le dessin et la réalité grâce au diamètre, puis la vraie hauteur ; l'affiche couvre la surface latérale.",
+"persp-compare":"Même échelle : compare les vrais rayons et hauteurs à partir des mesures du dessin, puis les volumes.",
+"tuyau":"Volume de matière = volume du grand cylindre moins volume du cylindre creux.",
+"cyl-dec":"On donne le diamètre : prends-en la moitié pour le rayon, puis aire de base fois hauteur.",
+"patron-feuille":"Le côté qui fait le tour devient le périmètre du disque de base : il permet de trouver le rayon.",
+"conv-bouteilles":"Mets le volume de la citerne et celui d'une bouteille dans la même unité, puis cherche combien de fois l'un entre dans l'autre.",
+"persp-reservoir":"Retrouve les vraies dimensions avec l'échelle, calcule le volume, puis convertis en litres.",
+"aireprisme-inv":"Aire totale = deux bases + trois rectangles : retire d'abord les bases.",
+},{seul:11});
+indicesForme("volcone",{
+"boule-formule":"Une aire s'exprime avec un carré, un volume avec un cube : élimine d'abord les formules de volume.",
+"pyr-base":"Volume d'une pyramide = aire de la base fois hauteur, divisé par 3.",
+"billes-fonte":"Calcule le volume de matière du lingot et celui d'une bille ; combien de billes complètes peut-on faire ?",
+"dome-peinture":"La surface peinte est la moitié de l'aire d'une sphère ; déduis-en les litres, puis les pots (arrondis au-dessus).",
+},{seul:11});
+indicesForme("airepyr",{
+"tot-lat":"Aire totale = aire latérale plus aire de la base.",
+"lat":"L'aire latérale est formée de quatre triangles : base = côté du carré, hauteur = apothème.",
+"patron-pyr-faces":"Le patron contient la base et une face triangulaire par côté de la base.",
+"face-fig":"Aire d'un triangle = base fois hauteur, divisé par 2 : lis la base et la hauteur sur la figure.",
+"face":"Une face est un triangle : sa base est le côté du carré et sa hauteur l'apothème.",
+"patron-arete":"Dans une face, l'apothème coupe la base en son milieu : triangle rectangle avec le demi-côté ; l'arête est l'hypoténuse.",
+"lath":"L'apothème n'est pas donné : il est l'hypoténuse d'un triangle rectangle formé par la hauteur et le demi-côté.",
+"tot":"Aire totale = quatre faces triangulaires plus la base carrée.",
+"patron-apo":"Dans une face, l'apothème coupe la base en son milieu : triangle rectangle avec le demi-côté et l'arête.",
+"toit":"La toile recouvre quatre faces triangulaires (base = côté, hauteur = apothème), pas la base.",
+"tente":"La toile recouvre quatre faces triangulaires (base = côté, hauteur = apothème), pas le sol.",
+"patron-aire":"Calcule d'abord l'apothème d'une face (triangle rectangle avec le demi-côté et l'arête), puis l'aire du patron.",
+"apo":"L'apothème est l'hypoténuse d'un triangle rectangle formé par la hauteur et le demi-côté de la base.",
+"arete":"Calcule d'abord l'apothème : dans une face, triangle rectangle avec l'arête et le demi-côté.",
+"patron-hauteur":"La hauteur de la pyramide, le demi-côté de la base et l'apothème forment un triangle rectangle.",
+"aire-volume":"De l'aire totale, déduis l'aire d'une face, puis l'apothème SM ; la hauteur SO vient du triangle rectangle SOM.",
+"aire-apotheme":"Enlève l'aire de la base de l'aire totale : il reste quatre faces triangulaires de base AB.",
+"louvre":"Calcule d'abord l'apothème avec la hauteur et le demi-côté (triangle rectangle), puis l'aire des quatre faces.",
+"ardoises":"Calcule d'abord l'apothème (triangle rectangle avec la hauteur et le demi-côté), puis l'aire des quatre pans.",
+"boite":"Aire totale = quatre faces plus la base ; convertis en m² avant de multiplier par le prix.",
+},{seul:11});
 

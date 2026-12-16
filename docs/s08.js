@@ -317,7 +317,7 @@ return CX(cx,PB("Dans un sondage, "+X(k*p)+" des "+X(k*q)+" "+qui+" interrogés 
 const[p,q]=pk(PQ),k=pk([12,14,18,21,24]),cnt=Math.floor(50/ q)-Math.ceil(20/ q)+1;
 return CX(cx,PB("On veut simplifier la fraction "+M("\\frac{"+k*p+"}{"+k*q+"}")+" au maximum.",
 [["a) Numérateur de la fraction irréductible",p],["b) Dénominateur de la fraction irréductible",q],["c) Combien de fractions égales à celle-ci ont un dénominateur compris entre 20 et 50 (bornes comprises) ?",cnt]],
-["Simplifie en plusieurs fois si tu veux : par 2, par 3, par 7…","c) Les fractions égales s'obtiennent en amplifiant : leurs dénominateurs sont les multiples de "+q+"."],
+["Simplifie en plusieurs fois si tu veux : "+(()=>{const o=[];for(let n=k,p=2;n>1;p++)while(n%p===0){o.push("par "+p);n/=p;}return o.join(", ");})()+".","c) Les fractions égales s'obtiennent en amplifiant : leurs dénominateurs sont les multiples de "+q+"."],
 "a) et b) "+M("\\frac{"+k*p+"}{"+k*q+"} = \\frac{"+p+"}{"+q+"}")+" (on divise par "+k+"). c) Multiples de "+q+" entre 20 et 50 : "+Array.from({length:cnt},(_,i)=>(Math.ceil(20/ q)+i)*q).join(", ")+" : "+cnt+" fractions."));
 });
 PX("fractout",()=>{
@@ -361,9 +361,11 @@ let g,fa,oe,n2,n3;do{g=pk(T.g);fa=pk(Array.isArray(T.fa)?T.fa:T.fa[g]);oe=pk(T.o
 const W={recette:[g+" personnes","g de farine","œufs","personnes","a) Farine pour "+n2+" personnes, en g","b) Avec "+X((fa*n3)/ g)+" g de farine, pour combien de personnes cuisine-t-on ?","c) Œufs nécessaires pour "+n3+" personnes","Une recette pour "+g+" personnes demande "+X(fa)+" g de farine et "+X(oe)+" œufs."],
 sirop:[g+" litres","ml de sirop","citrons","litres","a) Sirop pour "+n2+" litres de boisson, en ml","b) Avec "+X((fa*n3)/ g)+" ml de sirop, combien de litres de boisson prépare-t-on ?","c) Citrons nécessaires pour "+n3+" litres de boisson","Pour "+g+" litres de boisson à la fête de l'école, on mélange "+X(fa)+" ml de sirop et le jus de "+X(oe)+" citrons, puis on complète avec de l'eau."],
 mur:[g+" m²","briques","sacs de mortier","m²","a) Briques pour "+n2+" m² de mur","b) Avec "+X((fa*n3)/ g)+" briques, quelle surface de mur (en m²) peut-on monter ?","c) Sacs de mortier nécessaires pour "+n3+" m²","Pour monter "+g+" m² de mur, un maçon utilise "+X(fa)+" briques et "+X(oe)+" sacs de mortier."]}[cx];
+
+const gq=((a,b)=>{while(b)[a,b]=[b,a%b];return a;})(oe,g),OQ=Number.isInteger((oe/ g)*1000)?N(oe/ g):"\\frac{"+oe/ gq+"}{"+g/ gq+"}";
 return CX(cx,PB(W[7],[[W[4],(fa*n2)/ g],[W[5],n3],[W[6],(oe*n3)/ g]],
 ["Passe par l'unité (1 "+(cx==="recette"?"personne":cx==="sirop"?"litre":"m²")+") : divise par "+g+", puis multiplie.","b) Combien de fois "+N(fa/ g)+" dans "+N((fa*n3)/ g)+" ?"],
-"Pour 1 "+(cx==="recette"?"personne":cx==="sirop"?"litre":"m²")+" : "+M(N(fa)+" \\div "+g+" = "+N(fa/ g))+" "+W[1]+" et "+M(oe+" \\div "+g+" = "+N(oe/ g))+" "+W[2]+". a) "+M(n2+" \\cdot "+N(fa/ g)+" = "+N((fa*n2)/ g))+". b) "+M(N((fa*n3)/ g)+" \\div "+N(fa/ g)+" = "+n3)+" "+W[3]+". c) "+M(n3+" \\cdot "+N(oe/ g)+" = "+N(r6((oe*n3)/ g)))+" "+W[2]+"."));
+"Pour 1 "+(cx==="recette"?"personne":cx==="sirop"?"litre":"m²")+" : "+M(N(fa)+" \\div "+g+" = "+N(fa/ g))+" "+W[1]+" et "+M(oe+" \\div "+g+" = "+OQ)+" "+W[2]+". a) "+M(n2+" \\cdot "+N(fa/ g)+" = "+N((fa*n2)/ g))+". b) "+M(N((fa*n3)/ g)+" \\div "+N(fa/ g)+" = "+n3)+" "+W[3]+". c) "+M(n3+" \\cdot "+OQ+" = "+N(r6((oe*n3)/ g)))+" "+W[2]+"."));
 });
 PX("change",()=>{
 
@@ -709,6 +711,24 @@ return CX(cx,PB("Une piscine a la forme d'un pavé de "+L+" m sur "+l+" m. Sur l
 ["Découpe en deux pavés : chacun mesure "+L/ 2+" m sur "+l+" m.","1 m³ = 1'000 L."],
 "a) "+M(N(L/ 2)+" \\cdot "+l+" \\cdot "+N(h1)+" + "+N(L/ 2)+" \\cdot "+l+" \\cdot "+N(h2)+" = "+N(r6((L/ 2)*l*h1))+" + "+N(r6((L/ 2)*l*h2))+" = "+N(r6((L/ 2)*l*(h1+h2))))+" m³. b) "+X(r6((L/ 2)*l*(h1+h2)*1000))+" L. c) "+M(N(r6((L/ 2)*l*(h1+h2)))+" \\div "+t+" \\approx "+N(Math.round(((L/ 2)*l*(h1+h2)/ t)*10)/ 10))+" h."));
 });
+
+
+
+const RX=(label,n)=>({label,spec:{kind:"value",value:Math.sqrt(n)}});
+const EX10=" (valeur exacte, par exemple "+M("\\sqrt{13}")+")";
+PX("pythfig",[10],()=>{const s=ri(3,9);
+return CX("exact-carre-cube",{q:"Un carré a un côté de "+X(s)+" cm, et un cube a une arête de "+X(s)+" cm. Calcule leurs diagonales (valeur exacte).",
+parts:[RX("a) Diagonale du carré, en cm"+EX10,2*s*s),RX("b) Grande diagonale du cube, en cm"+EX10,3*s*s),{label:"c) Grande diagonale du cube, arrondie au dixième (en cm)",spec:{kind:"value",value:s*Math.sqrt(3),round:0.1}}],
+hints:["Diagonale du carré : "+M("d^2 = "+s+"^2 + "+s+"^2")+" ; la valeur exacte est la racine, sans l'arrondir.","Grande diagonale du cube : diagonale d'une face, puis l'arête verticale : "+M("D^2 = d^2 + "+s+"^2")+"."],
+sol:"a) "+M("d^2 = "+s+"^2 + "+s+"^2 = "+2*s*s)+", "+M("d = \\sqrt{"+2*s*s+"}")+" cm. b) "+M("D^2 = "+2*s*s+" + "+s+"^2 = "+3*s*s)+", "+M("D = \\sqrt{"+3*s*s+"}")+" cm. c) "+M("D \\approx "+N(Math.round(s*Math.sqrt(3)*10)/ 10))+" cm."});});
+PX("pyth",[10],()=>{let a,b,n;do{a=ri(2,9);b=ri(2,9);n=a*a+b*b;}while(a===b||Number.isInteger(Math.sqrt(n)));
+return CX("exact-hyp",{q:"Un triangle "+M("ABC")+" est rectangle en "+M("C")+", avec "+M("AC = "+a)+" cm et "+M("BC = "+b)+" cm. Calcule "+M("AB")+" (valeur exacte).",
+parts:[{label:"a) "+M("AB^2")+" (en cm²)",spec:{kind:"value",value:n}},RX("b) "+M("AB")+", en cm"+EX10,n),{label:"c) "+M("AB")+" arrondie au dixième (en cm)",spec:{kind:"value",value:Math.sqrt(n),round:0.1}}],
+hints:["Pythagore : l'hypoténuse est [AB].","La valeur exacte est "+M("\\sqrt{AB^2}")+", sans arrondir ; l'arrondi vient seulement en c)."],
+sol:"a) "+M("AB^2 = "+a+"^2 + "+b+"^2 = "+n)+". b) "+M("AB = \\sqrt{"+n+"}")+" cm. c) "+M("AB \\approx "+N(Math.round(Math.sqrt(n)*10)/ 10))+" cm."});});
+
+
+PROBX.pythfig[PROBX.pythfig.length-1].co=[10];PROBX.pyth[PROBX.pyth.length-1].co=[10];
 PX("eqverif",[10,11],()=>{
 
 const cx=pk(["equation","rectangle","pense"]);

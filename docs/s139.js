@@ -1,88 +1,105 @@
 
 (function(){
-if(typeof C34C14==="undefined")return;
-const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff,VF_DER,vraiFaux,tanHoriz,fact,Ar,Cb,nbT,factQuot,machines,anaRep,incompatibles,defectueuses,deuxEtapes,dixAuMoins,__reg}=C34C14;
-const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
-
-const v3=(a)=>"\\begin{pmatrix} "+a.map(fT).join(" \\\\ ")+" \\end{pmatrix}";
-const p3=(n,a)=>n+"("+a.map(fT).join(" \\,;\\, ")+")";
-const partage=()=>{for(let t=0;t<30;t++){const A=[ri(-5,5),ri(-5,5),ri(-5,5)],k=pk([2,3,4]),u=[nz(-3,3),ri(-3,3),nz(-3,3)],B=A.map((x,i)=>x+k*u[i]),j=ri(1,k-1),Pt=A.map((x,i)=>x+j*u[i]);
-if(B.some((x)=>Math.abs(x)>12))continue;
-return QP("Soit "+M(p3("A",A))+" et "+M(p3("B",B))+". Donne les coordonnées du point "+M("P")+" tel que "+M("\\vec{AP} = \\frac{"+j+"}{"+k+"}\\,\\vec{AB}")+". Réponds « x ; y ; z ».",Pt,
-M("\\vec{AB} = "+v3(B.map((x,i)=>x-A[i])))+" ; "+M("\\frac{"+j+"}{"+k+"}\\vec{AB} = "+v3(u.map((x)=>j*x)))+" ; "+M("P = A + \\frac{"+j+"}{"+k+"}\\vec{AB} = "+p3("",Pt))+".",
-{ctx:"partage",guide:[GP(M("\\vec{AB}")+" ? (« x ; y ; z »)",B.map((x,i)=>x-A[i]),M(v3(B.map((x,i)=>x-A[i])))+"."),GP(M("P")+" ? (« x ; y ; z »)",Pt,M(p3("P",Pt))+".")],
-traps:[TP(u.map((x)=>j*x),"C'est le vecteur AP : ajoute les coordonnées de A."),TP(B.map((x,i)=>x-j*u[i]),"On part de A, pas de B.")]});}return null;};
-const alignesK=()=>{for(let t=0;t<30;t++){const A=[ri(-4,4),ri(-4,4),ri(-4,4)],u=[nz(-3,3),nz(-3,3),nz(-3,3)],s=pk([2,3,-1,-2]),C=A.map((x,i)=>x+s*u[i]),B=A.map((x,i)=>x+u[i]),k=C[2];
-return QN("Pour quelle valeur de "+M("k")+" les points "+M(p3("A",A))+", "+M(p3("B",B))+" et "+M("C("+fT(C[0])+" \\,;\\, "+fT(C[1])+" \\,;\\, k)")+" sont-ils alignés ?",k,
-M("\\vec{AB} = "+v3(u))+" ; "+M("\\vec{AC}")+" doit être colinéaire : sa 1re composante "+M(C[0]-A[0])+" donne le facteur "+M(s)+", d'où "+M(xm(A[2],"k")+" = "+s+" \\cdot "+par(u[2]))+", "+M("k = "+k)+".",
-{ctx:"alignes-parametre",guide:[GR("Facteur "+M("\\lambda")+" tel que "+M("\\vec{AC} = \\lambda \\vec{AB}")+" (1re composante) ?",s,M(s)+"."),GR(M("k")+" ?",k,M(k)+".")],traps:[TR(s*u[2],"C'est la 3e composante de AC : ajoute celle de A."),TR(A[2]+u[2],"C'est la cote de B.")]});}return null;};
-const gauches=()=>{for(let t=0;t<30;t++){const kind=ri(0,2),A=[ri(-3,3),ri(-3,3),ri(-3,3)],u=[nz(-2,2),nz(-2,2),nz(-2,2)];
-let v,B;if(kind===0){v=u.map((x)=>2*x);B=[A[0]+ri(1,3),A[1],A[2]+ri(1,2)];}else{v=[nz(-2,2),nz(-2,2),nz(-2,2)];if(v[0]*u[1]===v[1]*u[0]&&v[1]*u[2]===v[2]*u[1])continue;
-if(kind===1){const s=ri(1,2),r=ri(-2,2);const I=A.map((x,i)=>x+s*u[i]);B=I.map((x,i)=>x-r*v[i]);}else B=[A[0]+1,A[1]-1,A[2]+2];}
-const w=B.map((x,i)=>x-A[i]),det=u[0]*(v[1]*w[2]-v[2]*w[1])-u[1]*(v[0]*w[2]-v[2]*w[0])+u[2]*(v[0]*w[1]-v[1]*w[0]);
-const par0=v[0]*u[1]===v[1]*u[0]&&v[1]*u[2]===v[2]*u[1]&&v[0]*u[2]===v[2]*u[0];
-const real=par0?(w[0]*u[1]===w[1]*u[0]&&w[1]*u[2]===w[2]*u[1]?3:0):det===0?1:2;if(real===3||real!==kind)continue;
-const dr=(P,d,l)=>M(l+" : \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = "+v3(P)+" + "+(l==="d"?"t":"s")+v3(d));
-return choose("Quelle est la position relative des droites "+dr(A,u,"d")+" et "+dr(B,v,"g")+" ?",[["parallèles (distinctes)",real===0,"Les vecteurs directeurs sont-ils colinéaires ?"],["sécantes",real===1,"Cherche un point commun (système en t et s)."],["gauches (ni parallèles ni sécantes)",real===2,"Vecteurs directeurs non colinéaires : cherche un point commun."]],
-real===0?"Vecteurs directeurs colinéaires et le point "+M(p3("",B))+" n'est pas sur "+M("d")+" : parallèles distinctes.":"Vecteurs directeurs non colinéaires ; le système "+M("A + t\\vec{u} = B + s\\vec{v}")+(real===1?" a une solution : sécantes.":" n'a pas de solution : gauches."),
-{ctx:"position-droites"});}return null;};
-add("vect3d",1,[old("vect3d",1,["composantes"]),old("vect3d",1,["milieu"]),old("vect3d",1,["combinaison"]),old("vect3d",2,["norme"])]);
-add("vect3d",2,[old("vect3d",2,["norme"]),old("vect3d",2,["parallelogramme"]),old("vect3d",2,["chasles"]),old("vect3d",3,["centre-gravite"])]);
-add("vect3d",3,[old("vect3d",3,["symetrique"]),old("vect3d",3,["norme-inconnue"]),old("vect3d",3,["centre-gravite"]),partage]);
-T14.vect3d=[["Composantes, milieu, symétrique, centre de gravité",["composantes","milieu","symetrique","centre-gravite"]],["Combinaisons, relation de Chasles, parallélogramme, partage",["combinaison","chasles","parallelogramme","partage"]],["Norme",["norme","norme-inconnue"]]];
-C14L.vect3d=["Composantes, milieu, combinaison, norme","Norme, parallélogramme, Chasles, centre de gravité","Symétrique, norme inconnue, centre de gravité, point de partage"];
-add("colin",1,[old("colin",1,["colin-m"]),old("colin",1,["facteur"]),old("colin",1,["alignes"]),old("colin",2,["coplanaires"])]);
-add("colin",2,[old("colin",2,["alignes-deux"]),old("colin",2,["decomposition"]),old("colin",2,["coplanaires"]),old("colin",3,["colin-parametre"])]);
-add("colin",3,[old("colin",3,["colin-parametre"]),old("colin",3,["coplanaires-x"]),old("colin",3,["laser"]),alignesK]);
-T14.colin=[["Vecteurs colinéaires (facteur, paramètre)",["colin-m","facteur","colin-parametre"]],["Points alignés",["alignes","alignes-deux","laser","alignes-parametre"]],["Coplanarité, décomposition",["coplanaires","decomposition","coplanaires-x"]]];
-C14L.colin=["Colinéarité, facteur, points alignés, coplanarité","Alignement, décomposition, coplanarité, paramètre","Paramètre, coplanarité, laser, alignement avec paramètre"];
-add("droite3d",1,[old("droite3d",1,["point-t"]),old("droite3d",1,["parametre"]),old("droite3d",1,["equation-AB"]),old("droite3d",2,["parallele"])]);
-add("droite3d",2,[old("droite3d",2,["plan-coord"]),old("droite3d",2,["coordonnee-manquante"]),old("droite3d",2,["parallele"]),old("droite3d",3,["parametre-direction"])]);
-add("droite3d",3,[old("droite3d",3,["intersection"]),old("droite3d",3,["avion"]),old("droite3d",3,["parametre-direction"]),old("droite3d",2,["plan-coord"])]);
-T14.droite3d=[["Points d'une droite (paramètre, coordonnée manquante, trace)",["point-t","coordonnee-manquante","plan-coord"]],["Représentation paramétrique",["parametre","equation-AB","parametre-direction"]],["Droites parallèles ou sécantes",["parallele","intersection","avion"]]];
-C14L.droite3d=["Point d'une droite, représentation paramétrique, parallèle","Trace, coordonnée manquante, parallèle, direction","Intersection, trajectoire d'avion, direction, trace"];
-add("plans",1,[old("plans",1,["point-st"]),old("plans",1,["point-plan-m"]),old("plans",1,["trace-axe"]),old("plans",2,["parallele"])]);
-add("plans",2,[old("plans",2,["parallele"]),old("plans",2,["param-appartenance"]),old("plans",2,["trace-plan"]),old("plans",3,["trois-points"])]);
-add("plans",3,[old("plans",3,["trois-points"]),old("plans",3,["param-cartesienne"]),old("plans",3,["toit"]),old("plans",2,["trace-plan"]),old("plans",2,["param-appartenance"])]);
-T14.plans=[["Points d'un plan",["point-st","point-plan-m","param-appartenance"]],["Équation cartésienne (trois points, parallèle, paramétrique → cartésienne)",["parallele","trois-points","param-cartesienne","toit"]],["Traces sur les axes et les plans de coordonnées",["trace-axe","trace-plan"]]];
-C14L.plans=["Point d'un plan, trace sur un axe, plan parallèle","Plan parallèle, appartenance, traces, plan par trois points","Plan par trois points, paramétrique → cartésienne, toit, traces"];
-add("posrel",1,[old("posrel",1,["droite-plan"]),old("posrel",1,["parallele-m"]),old("posrel",1,["plans-paralleles"]),old("posrel",2,["secantes-m"])]);
-add("posrel",2,[old("posrel",2,["deux-plans"]),old("posrel",2,["droite-contenue"]),old("posrel",2,["secantes-m"]),gauches]);
-add("posrel",3,[old("posrel",3,["trois-plans"]),old("posrel",3,["droite-AB-plan"]),old("posrel",3,["ombre"]),gauches]);
-T14.posrel=[["Droite et plan",["droite-plan","parallele-m","droite-contenue","droite-AB-plan","ombre"]],["Deux ou trois plans",["plans-paralleles","deux-plans","trois-plans"]],["Deux droites (parallèles, sécantes, gauches)",["secantes-m","position-droites"]]];
-C14L.posrel=["Droite et plan, plans parallèles, droites sécantes","Deux plans, droite contenue, droites gauches ou sécantes","Trois plans, droite AB et plan, ombre, position de deux droites"];
-add("pscal3d",1,[old("pscal3d",1,["calcul"]),old("pscal3d",1,["orthogonal-m"]),old("pscal3d",1,["angle"]),old("pscal3d",2,["projection-longueur"])]);
-add("pscal3d",2,[old("pscal3d",2,["angle-triangle"]),old("pscal3d",2,["projection-longueur"]),old("pscal3d",2,["rectangle-m"]),old("pscal3d",3,["projection-vecteur"])]);
-add("pscal3d",3,[old("pscal3d",3,["projection-vecteur"]),old("pscal3d",3,["pied-droite"]),old("pscal3d",3,["pave-*"]),old("pscal3d",2,["angle-triangle"]),old("pscal3d",2,["rectangle-m"])]);
-T14.pscal3d=[["Calcul du produit scalaire, orthogonalité",["calcul","orthogonal-m","rectangle-m"]],["Angle entre deux vecteurs",["angle","angle-triangle","pave-*"]],["Projection orthogonale",["projection-longueur","projection-vecteur","pied-droite"]]];
-C14L.pscal3d=["Produit scalaire, orthogonalité, angle, projection","Angle d'un triangle, projection, triangle rectangle","Projection d'un vecteur, pied de la perpendiculaire, pavé, angle"];
-add("distances",1,[old("distances",1,["point-plan"]),old("distances",1,["plans-paralleles"]),old("distances",1,["aire-rectangle"]),old("distances",2,["point-droite"])]);
-add("distances",2,[old("distances",2,["point-droite"]),old("distances",2,["aire-formule"]),old("distances",2,["droite-plan"]),old("distances",3,["pyramide"])]);
-add("distances",3,[old("distances",3,["pyramide"]),old("distances",3,["distance-donnee"]),old("distances",3,["cable"]),old("distances",2,["aire-formule"])]);
-T14.distances=[["Distance d'un point à un plan (plans parallèles, droite parallèle)",["point-plan","plans-paralleles","droite-plan","distance-donnee"]],["Distance d'un point à une droite",["point-droite","cable"]],["Aires et volumes",["aire-rectangle","aire-formule","pyramide"]]];
-C14L.distances=["Distance point-plan, plans parallèles, aire, point-droite","Point-droite, aire d'un triangle, droite-plan, pyramide","Pyramide, distance donnée, câble, aire"];
+if(typeof C2C13==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,QS,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TP,g2,pt,par,tm,lin,red,exS,cerT,devT,TRIP,choose,L13,T13,C13L,C13,add,pool,old,oldT,perimetre,nature,distParam,TSt,gravite,interAxes,deuxPoints,vectDirCart,perpCart,concours,cr,equationC,posPoint,interAxeX,centreDev,paramC,posDroite,interDev,troisPoints,tangentAxe,interRed,interFrac,mediane,paraParam,triInt,orthocentre,circCentre,tanPtsHoriz,REPS,centreAxe,tanEquation,tanOblique,deuxAxes,pmul,prod,padd,ptrim,pval,pT,pS,pdiv,xm,plusP,xmS,DIVS,racineTest,divX2,quotReste,divDeg2Reste,restePuiss,resteDeux,horner2x,zerosT,evidenceZeros,produitNul,bicSimple,factComplet,deg4Rat,tricarree,factDeg4,comportement,signeIntervalle,zerosPointVal,deuxConditions,boite,OPS,OPT,NEG,ssT,evidence2,diffCarres,produit4,QF,fr,lnT,lnS,produitSimple,sommeMemeDen,quotientFrac,sommeDeux,xKsurX,memeDen,deg2Simple,etrangere,SS,GSSv,TSv,comparerSimple,domaineRacine,quotientTrinomes,hom,zeroHomog,den0,formeRedK,axesHomog,centreHomog,formeRed,ahParam,interDroiteH,paramAsym,formeAsym,paramInterdite,sommeTrinome,quotientFractions,paramAucune,etageInverse,etageProduit,continue1,etageQuotient,continue2,etageDouble,continue3,PR,vidange,allerRetour,melange,courant,concentration2,moyInverse,travailEcart,prixUnitaire,tempsGagne,imageInterdite,pointFixe,recipGeneral,QR,pw,puissNeg,coefPuiss,lectureFn,baseFraction,comparerExp,deuxBases,sommePuiss,changeVar,tauxDeuxAns,demiVieInv,demiSeuil,demiVieCalc,chf,comparerPlac,puissSimple,racineVersPuiss,xPuiss,produitRacines2,puissFracBase,calculMixte,quotientRacines4,lg,logFraction,logRacine,propSimple,eqDef,logBaseInv,exprimer,eqLogSimple,eqLog,eqExpLog,calcLog2,inverseLog,exacteInv,baseRacine,produitChaine,calcBaseFrac,equationBase,sommeBases,exacteComp,cubeSimple,pointSym,recipAffFrac,racineVal,verifRecip,compoRecip,recipPoints,recipInter,sansAbs,absCarre,absSommeEq,absDeux,contParam2,troisMorceaux,domaineSimple,compoFracVal,compoEq,compoParam,injChoix,imageIntervalle,restreindreNeg,preimageNeg,restreindreNegFrac,decOrdre,decTrois,decFFrac,decMax,DG,sn,cs,dg,cosExact,angleExact,ambigu,angleObtus,deuxVisees,medianeCos,coteAire,aireIsocele,losange,aireTroisCotes,__reg}=C2C13;
+const __L0=new Set(Object.keys(L13)),__T0=new Set(Object.keys(T13));
 
 
-const normal2D=()=>{for(let t=0;t<30;t++){const A=[nz(-6,6),nz(-6,6)],d=[2*nz(-4,4),2*nz(-4,4)],B=[A[0]+d[0],A[1]+d[1]],g=g2(d[0],d[1])*(d[0]<0?-1:1),n=[d[0]/ g,d[1]/ g];if(Math.abs(n[0])===Math.abs(n[1]))continue;
-const med=R.rand()<0.5,C=[nz(-6,6),nz(-6,6)],P=med?[A[0]+d[0]/ 2,A[1]+d[1]/ 2]:C,c=-(n[0]*P[0]+n[1]*P[1]);if(!c||(!med&&(C[0]-A[0])*d[1]===(C[1]-A[1])*d[0]))continue;
-const eq=M(P2([n[0],0])+(n[1]<0?" - ":" + ")+(Math.abs(n[1])===1?"":Math.abs(n[1]))+"y + c = 0"),pt=(X,Y)=>"("+X+" \\,;\\, "+Y+")";
-return QN((med?"Dans le plan, la médiatrice de "+M("[AB]")+", avec "+M("A"+pt(...A))+" et "+M("B"+pt(...B)):"Dans le triangle "+M("A"+pt(...A))+", "+M("B"+pt(...B))+", "+M("C"+pt(...C))+", la hauteur issue de "+M("C"))+" a une équation de la forme "+eq+". Que vaut "+M("c")+" ?",c,
-"Elle est perpendiculaire à "+M("(AB)")+" : "+M("\\overrightarrow{AB} = "+pt(...d))+" est un vecteur normal, comme "+M(pt(...n))+". Elle passe par "+(med?"le milieu "+M("M"+pt(...P))+" de "+M("[AB]"):M("C"+pt(...C)))+" : "+M(n[0]+" \\cdot "+par(P[0])+" + "+par(n[1])+" \\cdot "+par(P[1])+" + c = 0")+", donc "+M("c = "+c)+".",
-{ctx:med?"mediatrice-plan":"hauteur-plan",guide:(med?[GP("Milieu "+M("M")+" de "+M("[AB]")+" ? Réponds « x ; y ».",P,M(pt(...P))+".")]:[GP("Composantes de "+M("\\overrightarrow{AB}")+" ? Réponds « x ; y ».",d,M(pt(...d))+".")]).concat([GR(M("c")+" ?",c,M(c)+".")]),
-traps:[TR(-c,"Signe : "+M("c = -("+n[0]+"x_0 + "+par(n[1])+"y_0)")+"."),med?TR(-(n[0]*A[0]+n[1]*A[1]),"La médiatrice passe par le MILIEU de [AB], pas par A."):TR(-(n[0]*A[0]+n[1]*A[1]),"La hauteur issue de C passe par C, pas par A.")]});}return null;};
-add("sphere",1,[old("sphere",1,["plan-normal"]),old("sphere",1,["sphere-centre"]),old("sphere",1,["rayon-point"]),old("sphere",2,["plan-tangent"])]);
-add("sphere",2,[old("sphere",2,["plan-mediateur"]),old("sphere",2,["sphere-developpee"]),old("sphere",2,["plan-tangent"]),old("sphere",3,["cercle-section"]),normal2D]);
-add("sphere",3,[old("sphere",3,["cercle-section"]),old("sphere",3,["sphere-tangente"]),old("sphere",3,["droite-sphere"]),old("sphere",2,["sphere-developpee"])]);
-T14.sphere=[["Plan normal, plan médiateur ; médiatrice et hauteur dans le plan",["plan-normal","plan-mediateur","mediatrice-plan","hauteur-plan"]],["Équation d'une sphère (centre, rayon)",["sphere-centre","rayon-point","sphere-developpee"]],["Plan tangent, sphère tangente",["plan-tangent","sphere-tangente"]],["Intersections (cercle de section, droite et sphère)",["cercle-section","droite-sphere"]]];
-C14L.sphere=["Plan normal, sphère (centre, rayon), plan tangent","Plan médiateur, équation développée, plan tangent, section","Cercle de section, sphère tangente, droite et sphère"];
-add("pvect",1,[old("pvect",1,["produit-vectoriel"]),old("pvect",1,["aire-parallelogramme"]),old("pvect",1,["produit-mixte"]),old("pvect",2,["aire-triangle"])]);
-add("pvect",2,[old("pvect",2,["aire-triangle"]),old("pvect",2,["volume-parallelepipede","volume-tetraedre"]),old("pvect",2,["plan-normal"]),old("pvect",3,["distance-point-droite"])]);
-add("pvect",3,[old("pvect",3,["distance-point-droite"]),old("pvect",3,["droites-gauches"]),old("pvect",3,["coplanaires-m"]),old("pvect",2,["volume-parallelepipede","volume-tetraedre"])]);
-T14.pvect=[["Produit vectoriel, vecteur normal",["produit-vectoriel","plan-normal"]],["Aires et volumes",["aire-parallelogramme","aire-triangle","volume-parallelepipede","volume-tetraedre"]],["Produit mixte, coplanarité",["produit-mixte","coplanaires-m"]],["Distances (point-droite, droites gauches)",["distance-point-droite","droites-gauches"]]];
-C14L.pvect=["Produit vectoriel, aire, produit mixte","Aire d'un triangle, volume, vecteur normal, distance","Distance point-droite, droites gauches, coplanarité, volume"];
+const amplitudeNeg=()=>{const a=pk([2,3,4,5]),b=pk([2,3]),d=nz(-4,4),f=pk(["sin","cos"]);
+return QN("Quelle est la valeur maximale de "+M("f(x) = -"+a+"\\"+f+"("+b+"x)"+tm(d,"",false))+" ?",a+d,
+M("\\"+f+"("+b+"x)")+" varie entre "+M("-1")+" et "+M("1")+" ; "+M("-"+a+"\\"+f+"("+b+"x)")+" entre "+M(-a)+" et "+M(a)+" : maximum "+M(a+tm(d,"",false)+" = "+(a+d))+".",
+{ctx:"amplitude-neg",guide:[GR("Amplitude ?",a,M(a)+".")],traps:[TR(d-a,"Le signe « − » échange maximum et minimum, mais l'amplitude reste "+M(a)+"."),TR(-a+d+2*a,"Maximum = d + amplitude.")]});};
+const zeroRad=()=>{const[c,k]=pk([[3,2],[6,2],[4,2],[3,3],[6,3],[2,3]]),sh=Math.PI/ c,x0=sh/ k;
+const n=1,den=c*k;
+return QN("Quel est le plus petit zéro strictement positif de "+M("f(x) = \\sin\\left("+k+"x - "+fr("\\pi",c)+"\\right)")+" (x en radians) ? (valeur exacte, avec "+M("\\pi")+")",x0,
+M("\\sin u = 0")+" pour "+M("u = m\\pi")+" ; "+M(k+"x - "+fr("\\pi",c)+" = 0")+" donne "+M("x = "+fr("\\pi",den))+" (plus petit positif).",{ctx:"zero-rad",canon:"π/"+den,guide:[GR("Valeur de "+M(k+"x")+" (avec π) ?",sh,M(fr("\\pi",c))+".")],traps:[TR(sh,"Divise encore par "+M(k)+"."),TR(-sh/ k,"Erreur de signe en isolant "+M("x")+" : le terme "+M("-"+fr("\\pi",c))+" passe de l'autre côté avec un « + ».")]});};
+const periodeParam=()=>{const[b,P,Pt]=pk([[0.5,4*Math.PI,"4\\pi"],[0.25,8*Math.PI,"8\\pi"],[3,(2*Math.PI)/ 3,fr("2\\pi",3)],[4,Math.PI/ 2,fr("\\pi",2)],[1/ 3,6*Math.PI,"6\\pi"]]),a=pk([2,3,-2]);
+return QN("Pour quelle valeur de "+M("b > 0")+" la fonction "+M("f(x) = "+a+"\\sin(bx)")+" (x en radians) a-t-elle pour période "+M(Pt)+" ? (fraction acceptée)",b,
+"La période de "+M("\\sin(bx)")+" est "+M(fr("2\\pi","b"))+" : "+M(fr("2\\pi","b")+" = "+Pt)+", "+M("b = "+fT(b))+".",{ctx:"periode-param",guide:[GR(M("b")+" ?",b,M(fT(b))+".")],traps:[TR(1/ b,M("b = "+fr("2\\pi","\\text{période}"))+", pas l'inverse."),TR(Math.abs(a),"L'amplitude ne change pas la période.")]});};
+add("trigfn",1,[old("trigfn",1,["amplitude"]),old("trigfn",1,["extremum"]),old("trigfn",1,["position-min","position-max"]),old("trigfn",2,["periode-deg"])]);
+add("trigfn",2,[old("trigfn",2,["periode-rad"]),old("trigfn",2,["image"]),amplitudeNeg,zeroRad]);
+add("trigfn",3,[old("trigfn",3,["max-min-d","max-min-a"]),old("trigfn",3,["zeros"]),old("trigfn",3,["min-cos","max-sin"]),periodeParam]);
+T13.trigfn=[["Amplitude, extremums, axe d'équilibre",["amplitude","extremum","amplitude-neg","max-min-d","max-min-a"]],["Période (degrés, radians)",["periode-deg","periode-rad","periode-param"]],
+["Position des extremums, zéros, image",["position-min","position-max","image","zero-rad","zeros","min-cos","max-sin"]]];
+C13L.trigfn=["Amplitude, extremum, position du maximum, période en degrés","Période en radians, image, maximum avec a < 0, zéro en radians","a et d par max et min, nombre de zéros, premier extremum, b par la période"];
 
-Object.assign(C34C14,{v3,p3,partage,alignesK,gauches,normal2D});
-__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
+
+const EX={30:[["\\frac{\\sqrt{3}}{2}",Math.sqrt(3)/ 2],["\\frac{1}{2}",0.5]],45:[["\\frac{\\sqrt{2}}{2}",Math.SQRT1_2],["\\frac{\\sqrt{2}}{2}",Math.SQRT1_2]],60:[["\\frac{1}{2}",0.5],["\\frac{\\sqrt{3}}{2}",Math.sqrt(3)/ 2]]};
+const exactSimple=()=>{const a=pk([30,60]),f=pk(["cos","sin"]),v=f==="cos"?Math.cos(a*DG):Math.sin(a*DG);
+return QN("Donne la valeur exacte de "+M("\\"+f+" "+a+"°")+".",v,M("\\"+f+" "+a+"° = "+(Math.abs(v-0.5)<1e-9?fr(1,2):fr("\\sqrt{3}",2)))+" (triangle équilatéral coupé en deux).",{ctx:"exact-simple",canon:Math.abs(v-0.5)<1e-9?"1/2":"√3/2",guide:[GR("Valeur ?",v,M(Math.abs(v-0.5)<1e-9?fr(1,2):fr("\\sqrt{3}",2))+".")],traps:[TR(Math.abs(v-0.5)<1e-9?Math.sqrt(3)/ 2:0.5,"Sinus et cosinus de "+M("30°")+" et "+M("60°")+" sont échangés.")]});};
+const coordAxe=()=>{const a=pk([90,180,270,360,-90]),P=[Math.round(Math.cos(a*DG)),Math.round(Math.sin(a*DG))];
+return QP("Donne les coordonnées du point du cercle trigonométrique associé à l'angle "+M(a+"°")+". Réponds « x ; y ».",P,"Le point est "+M("(\\cos("+a+"°) \\,;\\, \\sin("+a+"°)) = ("+P[0]+" \\,;\\, "+P[1]+")")+" : sur un axe, à une distance 1 de l'origine.",
+{ctx:"coord-axe",guide:[GR(M("\\cos "+a+"°")+" ?",P[0],M(P[0])+".")],traps:[TP([P[1],P[0]],"x = cos, y = sin.")]});};
+const arc=()=>{const r=pk([3,4,5,6,8,10]),[tT,tv]=pk([[fr("\\pi",3),Math.PI/ 3],[fr("2\\pi",3),(2*Math.PI)/ 3],[fr("3\\pi",4),(3*Math.PI)/ 4],[fr("5\\pi",6),(5*Math.PI)/ 6],["1{,}5",1.5],["2",2]]),L=r*tv;
+return QR("Calcule la longueur d'un arc de cercle de rayon "+M(r)+" cm et d'angle au centre "+M(tT)+" rad (en cm, au centième).",L,0.01,"En radians, "+M("L = r\\theta = "+r+" \\cdot "+tT+" \\approx "+nb(Math.round(L*100)/ 100))+" cm.",
+{ctx:"arc",guide:[GR("Longueur (au centième) ?",L,M(nb(Math.round(L*100)/ 100))+".",0.01)],traps:[TR((L*Math.PI)/ 180,"L'angle est déjà en radians : "+M("L = r\\theta")+".")]});};
+const radTours=()=>{const[n,d]=pk([[17,6],[13,4],[11,3],[19,6],[9,4],[-5,6],[-7,4]]),v=((((n/ d)%2)+2)%2),num=Math.round(v*d);
+return QN("Quel angle de "+M("[0 \\,;\\, 2\\pi[")+" a le même point sur le cercle trigonométrique que "+M(fr((n<0?"-":"")+Math.abs(n)+"\\pi",d))+" ? (valeur exacte, avec "+M("\\pi")+")",v*Math.PI,
+"On "+(n>0?"retire":"ajoute")+" des tours de "+M("2\\pi = "+fr(2*d+"\\pi",d))+" : "+M(fr(num+"\\pi",d))+".",{ctx:"rad-tours",canon:num+"π/"+d,guide:[GR("Valeur (avec π) ?",v*Math.PI,M(fr(num+"\\pi",d))+".")],traps:[TR(((n/ d)*Math.PI)%Math.PI,"Un tour vaut "+M("2\\pi")+", pas "+M("\\pi")+".")]});};
+add("trigcercle",1,[old("trigcercle",1,["deg-rad","rad-deg"]),old("trigcercle",1,["quadrant"]),exactSimple,coordAxe]);
+add("trigcercle",2,[old("trigcercle",2,["angle-cos","angle-sin"]),old("trigcercle",2,["coordonnees"]),old("trigcercle",2,["sin-exact","cos-exact"]),arc]);
+add("trigcercle",3,[old("trigcercle",3,["tours"]),old("trigcercle",3,["coord-rad"]),old("trigcercle",3,["tan-exact"]),radTours]);
+T13.trigcercle=[["Degrés et radians, quadrants, tours, longueur d'arc",["deg-rad","rad-deg","quadrant","arc","tours","rad-tours"]],["Valeurs exactes (sin, cos, tan)",["exact-simple","sin-exact","cos-exact","tan-exact"]],
+["Coordonnées d'un point du cercle, angle depuis sin ou cos",["coord-axe","coordonnees","angle-cos","angle-sin","coord-rad"]]];
+C13L.trigcercle=["Conversions, quadrant, sin et cos de 30° et 60°, points sur les axes","Angle depuis sin ou cos, coordonnées, valeurs exactes, longueur d'arc","Tours, coordonnées en radians, tangente, angle ramené à [0 ; 2π["];
+
+
+const sinXPlus=()=>{const c=pk([10,20,30,40,50,60]),f=pk(["sin","cos"]),v=f==="sin"?90:0,x=(((v-c)%360)+360)%360;
+return QSet("Résous "+M("\\"+f+"(x + "+c+"°) = 1")+" pour "+M("0° \\le x < 360°")+". (en degrés)",[x],M("\\"+f+" u = 1")+" pour "+M("u = "+v+"° + k \\cdot 360°")+" : "+M("x + "+c+"° = "+(v||360)+"°")+", "+M("x = "+x+"°")+".",
+{ctx:"sin-x-plus",guide:[GR("Angle "+M("u = x + "+c+"°")+" tel que "+M("\\"+f+" u = 1")+", avec "+M(c+"° \\le u < "+(360+c)+"°")+" ?",v||360,M((v||360)+"°")+(v?".":" (0° est hors de cet intervalle)."))],traps:[TSt([v+c],"On SOUSTRAIT "+M(c+"°")+" pour isoler "+M("x")+".")]});};
+const cosIntervalle=()=>{const[k,r,f]=pk([["\\frac{1}{2}",60,"cos"],["\\frac{\\sqrt{2}}{2}",45,"cos"],["\\frac{\\sqrt{3}}{2}",30,"cos"],["\\frac{1}{2}",30,"sin"],["\\frac{\\sqrt{2}}{2}",45,"sin"]]),sols=f==="cos"?[r,-r,360-r,r-360]:[r,180-r,r-360,-180-r];
+return QSet("Résous "+M("\\"+f+" x = "+k)+" pour "+M("-360° \\le x < 360°")+". (en degrés)",sols,
+"Angle de référence "+M(r+"°")+" ; sur un tour "+M("[0° \\,;\\, 360°[")+" : "+M(zerosT(sols.filter((v)=>v>=0)))+" ; on retire un tour pour l'autre : "+M(zerosT(sols.filter((v)=>v<0)))+". En tout "+M(zerosT(sols))+".",
+{ctx:"cos-intervalle",guide:[GSet("Solutions dans "+M("[0° \\,;\\, 360°[")+" ?",sols.filter((v)=>v>=0),M(zerosT(sols.filter((v)=>v>=0)))+".")],traps:[TSt(sols.filter((v)=>v>=0),"L'intervalle contient DEUX tours : il y a quatre solutions.")]});};
+add("trigeq",1,[old("trigeq",1,["cos-pos","sin-pos"]),old("trigeq",1,["valeurs-cles"]),old("trigeq",2,["isoler-sin","isoler-cos"]),sinXPlus]);
+add("trigeq",2,[old("trigeq",2,["tan"]),old("trigeq",2,["2cos+1","2sin+1"]),old("trigeq",1,["cos-neg","sin-neg"]),old("trigeq",3,["sin=cos"])]);
+add("trigeq",3,[old("trigeq",3,["sin-kx"]),old("trigeq",3,["sin-egal-sin"]),old("trigeq",3,["carre"]),old("trigeq",3,["isoler2-sin","isoler2-cos"]),cosIntervalle]);
+T13.trigeq=[["sin x = k, cos x = k (valeurs clés, intervalle de deux tours)",["cos-pos","sin-pos","valeurs-cles","cos-neg","sin-neg","cos-intervalle"]],["Isoler la fonction, tangente",["isoler-sin","isoler-cos","tan","2cos+1","2sin+1","isoler2-sin","isoler2-cos"]],
+["sin(x + c), sin(kx), sin A = sin B, sin x = cos x, carré",["sin-x-plus","sin=cos","sin-kx","sin-egal-sin","carre"]]];
+C13L.trigeq=["Valeurs clés, isoler, sin(x + c) = 1","Tangente, 2 sin x + 1 = 0, cos et sin négatifs, sin x = cos x","sin(kx), sin A = sin B, carré, deux tours"];
+
+
+const complSimple=()=>{const v=pk([0.2,0.3,0.6,0.75,0.8]),f=pk(["sin","cos"]),g=f==="sin"?"cos":"sin";
+return QN("On sait que "+M("\\"+f+"\\alpha = "+nb(v))+". Que vaut "+M("\\"+g+"(90° - \\alpha)")+" ?",v,"Angles complémentaires : "+M("\\"+g+"(90° - \\alpha) = \\"+f+"\\alpha = "+nb(v))+".",
+{ctx:"compl-simple",guide:[GR("Valeur ?",v,M(nb(v))+".")],traps:[TR(-v,"Pas de changement de signe : "+M("90° - \\alpha")+" est aussi un angle aigu si "+M("\\alpha")+" l'est."),TR(Math.sqrt(1-v*v),"Avec "+M("90° - \\alpha")+", sinus et cosinus s'échangent.")]});};
+const assocDeux=()=>{const[s,c]=pk([[0.6,0.8],[0.8,0.6],[0.28,0.96],[0.96,0.28]]),w=pk(["cos180","cos-180+","sin360"]);
+const V=w==="cos180"?-c:w==="cos-180+"?-c:-s,E=w==="cos180"?"\\cos(180° - \\alpha)":w==="cos-180+"?"\\cos(180° + \\alpha)":"\\sin(360° - \\alpha)";
+return QN("L'angle "+M("\\alpha")+" est aigu et "+M("\\sin\\alpha = "+nb(s))+". Calcule "+M(E)+".",V,
+M("\\cos\\alpha = \\sqrt{1 - "+nb(s)+"^2} = "+nb(c))+" (angle aigu) ; "+M(E+" = "+(w==="sin360"?"-\\sin\\alpha":"-\\cos\\alpha")+" = "+nb(V))+".",
+{ctx:"assoc-deux",guide:[GR(M("\\cos\\alpha")+" ?",c,M(nb(c))+".")],traps:[TR(-V,"Attention au signe de l'angle associé."),TR(w==="sin360"?-c:-s,"Associé de "+M("\\alpha")+" : "+(w==="sin360"?"on garde le sinus.":"on garde le cosinus."))]});};
+const assocRad=()=>{const v=pk([0.2,0.3,0.4,0.6]),V=v+v+v;
+return QN("On sait que "+M("\\sin x = "+nb(v))+" (x en radians). Calcule "+M("\\sin(\\pi - x) + \\cos\\left("+fr("\\pi",2)+" - x\\right) - \\sin(-x)")+".",V,
+M("\\sin(\\pi - x) = \\sin x")+", "+M("\\cos\\left("+fr("\\pi",2)+" - x\\right) = \\sin x")+", "+M("\\sin(-x) = -\\sin x")+" : "+M("3\\sin x = "+nb(V))+".",
+{ctx:"assoc-rad",guide:[GR(M("\\cos\\left("+fr("\\pi",2)+" - x\\right)")+" ?",v,M(nb(v))+".")],traps:[TR(v,M("-\\sin(-x) = +\\sin x")+"."),TR(-v,"Trois termes valent "+M("\\sin x")+".")]});};
+add("trigassoc",1,[old("trigassoc",1,["reference"]),old("trigassoc",1,["assoc-sin180-alpha","assoc-cos180-alpha","assoc-sin180+alpha","assoc-sin-alpha","assoc-cos-alpha","assoc-cos360-alpha"]),old("trigassoc",1,["pythagore"]),complSimple]);
+add("trigassoc",2,[old("trigassoc",2,["complementaire"]),old("trigassoc",2,["tan"]),old("trigassoc",2,["obtus"]),assocDeux]);
+add("trigassoc",3,[old("trigassoc",3,["quadrant-1","quadrant-4"]),old("trigassoc",3,["expression"]),old("trigassoc",3,["combinaison"]),assocRad]);
+T13.trigassoc=[["Angles associés (−α, 180° ± α, 360° − α, π − x)",["reference","assoc-sin180-alpha","assoc-cos180-alpha","assoc-sin180+alpha","assoc-sin-alpha","assoc-cos-alpha","assoc-cos360-alpha","assoc-deux","assoc-rad"]],
+["Relations fondamentales (sin² + cos² = 1, tangente, quadrant)",["pythagore","tan","obtus","quadrant-1","quadrant-4","expression"]],["Angles complémentaires, combinaisons",["compl-simple","complementaire","combinaison"]]];
+C13L.trigassoc=["Angle de référence, angles associés, Pythagore, complémentaire","90° + α, tangente, angle obtus, associé et Pythagore","Quadrant donné, sin² − cos², combinaison, radians"];
+
+
+const tripleSin=()=>{const[k,r,kT]=pk([["\\frac{1}{2}",30,"1/2"],["\\frac{\\sqrt{2}}{2}",45,"√2/2"],["\\frac{\\sqrt{3}}{2}",60,"√3/2"]]),sols=[r,180-r,360+r,540-r].map((u)=>u/ 3).filter((x)=>x<180);
+return QSet("Résous "+M("\\sin(3x) = "+k)+" pour "+M("0° \\le x < 180°")+". (en degrés)",sols,
+"On pose "+M("u = 3x")+", avec "+M("0° \\le u < 540°")+" : "+M("u = "+r+"°, "+(180-r)+"°, "+(360+r)+"°")+(540-r<540?" ou "+M((540-r)+"°"):"")+" ; puis "+M("x = "+fr("u",3))+" : "+M(zerosT(sols))+".",
+{ctx:"triple-sin",guide:[GSet("Valeurs de "+M("u")+" dans "+M("[0° \\,;\\, 540°[")+" ?",[r,180-r,360+r,540-r],M(zerosT([r,180-r,360+r,540-r]))+".")],traps:[TSt([r/ 3,(180-r)/ 3],"Avec "+M("3x")+", l'angle "+M("u")+" fait un tour et demi : il y a plus de solutions.")]});};
+const valeurModele=()=>{const d=pk([4,5,6,8,10]),a=pk([1,2,3]),w=pk([30,15]),t=pk(w===30?[1,5,7,11]:[2,10,14,22]),v=d+a*sn(w*t);
+return QN("La hauteur d'eau d'un port (en m) est "+M("h(t) = "+d+" + "+(a===1?"":a)+"\\sin("+w+"t)")+" (t en heures, angle en degrés). Calcule "+M("h("+t+")")+".",v,
+M("h("+t+") = "+d+" + "+(a===1?"":a+" \\cdot ")+"\\sin("+w*t+"°) = "+d+" + "+(a===1?"":a+" \\cdot ")+(sn(w*t)<0?"\\left("+fT(sn(w*t))+"\\right)":fT(sn(w*t)))+" = "+nb(v))+" m.",
+{ctx:"valeur-modele",guide:[GR(M("\\sin("+w*t+"°)")+" ?",sn(w*t),M(fT(sn(w*t)))+".")],traps:[TR(d+a*Math.sin(w*t),"L'angle est en degrés."),TR(d+a,M("\\sin("+w*t+"°)")+" ne vaut pas 1.")]});};
+add("trigeq2",1,[old("trigeq2",1,["double-sin","double-cos"]),old("trigeq2",1,["modele-max-bassin","modele-min-serre","modele-max-serre","modele-min-bassin"]),old("trigeq2",1,["periode-min","periode-h"]),valeurModele]);
+add("trigeq2",2,[tripleSin,old("trigeq2",2,["sinusoide-d","sinusoide-a"]),old("trigeq2",2,["port-hauteur"]),old("trigeq2",2,["port-heure"])]);
+add("trigeq2",3,[old("trigeq2",3,["cos-bx-0"]),old("trigeq2",3,["roue-max","roue-min"]),old("trigeq2",3,["port-equation"])]);
+T13.trigeq2=[["Équations sin(bx) = k, cos(bx) = k",["double-sin","double-cos","triple-sin","cos-bx-0"]],["Modèle : amplitude, axe, période",["modele-max-bassin","modele-min-serre","modele-max-serre","modele-min-bassin","periode-min","periode-h","sinusoide-d","sinusoide-a","roue-max","roue-min"]],
+["Modèle : valeur, instant (marée, grande roue)",["valeur-modele","port-hauteur","port-heure","port-equation"]]];
+C13L.trigeq2=["sin(2x) = k, maximum d'un modèle, période, valeur du modèle","sin(3x) = k, a et d d'une sinusoïde, hauteur et heure de marée","cos(bx) = 0, grande roue, équation du port"];
+
+Object.assign(C2C13,{amplitudeNeg,zeroRad,periodeParam,EX,exactSimple,coordAxe,arc,radTours,sinXPlus,cosIntervalle,complSimple,assocDeux,assocRad,tripleSin,valeurModele});
+
+{const G=globalThis.C2C13.grille13;
+G("trigassoc",{1:["1:compl-simple","1:assoc-cos-alpha|assoc-sin-alpha|assoc-sin180+alpha|assoc-sin180-alpha|assoc-cos180-alpha|assoc-cos360-alpha","2:complementaire"],2:["1:reference","1:pythagore","2:obtus","2:assoc-deux","2:tan"],3:["3:combinaison","3:assoc-rad","3:expression","3:quadrant-1|quadrant-4"]});
+G("trigeq",{1:["1:valeurs-cles","1:isoler-cos","1:isoler-sin","1:sin-pos|cos-pos"],2:["1:sin-x-plus","3:isoler2-cos|isoler2-sin","2:sin=cos","2:2sin+1","2:tan","2:sin-neg","2:cos-neg","2:2cos+1"],3:["3:sin-kx","3:sin-egal-sin","3:cos-intervalle","3:carre"]});
+G("trigeq2",{1:["1:periode-h|periode-min","1:valeur-modele","1:modele-max-serre|modele-max-bassin","1:modele-min-serre|modele-min-bassin"],2:["1:double-sin|double-cos","2:port-hauteur","2:triple-sin","2:sinusoide-a","2:port-heure","2:sinusoide-d"],3:["3:port-equation","3:cos-bx-0","3:roue-min","3:roue-max"]});}
+__reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
-
 

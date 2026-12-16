@@ -1,642 +1,971 @@
 
-(function(S){
-const{pk,nz,rnd,g2,N,NP,F,FS,sg,X,co,mk,QN,QR,QX,QS,GR,GX,TR,TX,TS,P,reg,D,QD,QF,GD,TD,dec1,who,cm,deg,sv,tx,ln,dot,pg,AX,grille,graduee,FIGS,regFig,shapeFig,SA,medFig,MD,EC,wheel,PR,cubesFig,vueFig,heights,sumH,faceV,sideV,top,NOTE,EM,PX,ang,pw,lw,fr,em,smooth,PROBS,CD,plot2,lr,PC,GSet2,IM,SI}=S;
 
 
 
 
-if(typeof VARX!=="undefined"){
-const progT=(steps)=>"<b>Programme</b><br>• Choisir un nombre.<br>"+steps.map((t)=>"• "+t).join("<br>");
-VARX.progcalc=VARX.progcalc||{};
-VARX.progcalc[3]=(VARX.progcalc[3]||[]).concat([
-()=>{const a=R.int(2,9),b=R.int(2,6),v=a*b;
-return QN(progT(["Ajouter "+a+".","Multiplier le résultat par "+b+".","Soustraire "+b+" fois le nombre de départ."])+"<br>Prouve que le résultat est toujours le même, quel que soit le nombre choisi : quel est ce résultat ?",v,
-"Avec "+M("x")+" au départ : "+M(b+"(x + "+a+") - "+b+"x = "+b+"x + "+v+" - "+b+"x = "+v)+". Le résultat vaut toujours "+M(v)+".",
-{ctx:"prouver-constant",guide:[GX("Résultat en fonction de "+M("x")+", avant de réduire ?",b+"*(x+"+a+")-"+b+"*x",M(b+"(x + "+a+") - "+b+"x")+"."),GR("Résultat réduit ?",v,M(v)+".")],
-traps:[TR(a,"Développe "+b+"(x + "+a+") : le "+b+" multiplie aussi le "+a+"."),TR(v+b,"On soustrait "+b+"x : les x disparaissent.")]});},
-()=>{const k=R.int(2,9),b=R.int(2,7),c=k*b;
-return QN(progT(["Ajouter un nombre "+M("k")+".","Multiplier le résultat par "+b+"."])+"<br>En partant de "+M("x")+", on obtient "+M(b+"x + "+c)+". Que vaut "+M("k")+" ?",k,
-M(b+"(x + k) = "+b+"x + "+b+"k")+" ; il faut "+M(b+"k = "+c)+", donc "+M("k = "+k)+".",
-{ctx:"retrouver-etape",guide:[GR("Que vaut "+M(b+"k")+" ?",c,M(c)+" (terme constant de "+M(b+"x + "+c)+")."),GR(M("k")+" ?",k,M(c+" \\div "+b+" = "+k)+".")],
-traps:[TR(c,"C'est "+b+"k ; divise par "+b+"."),TR(c-b,"On multiplie après avoir ajouté k : "+b+"(x + k) = "+b+"x + "+b+"k.")]});},
-]);
+
+
+
+
+
+
+const FR_COLLEGE={
+
+aire1:[6,[7,8]],angtri:[6,[7]],angtype:[6,[7]],dec10:[6,[7,8]],decadd:[6,[7]],decarr:[6],deccomp:[6],
+decdiv:[6,[7]],decmul:[6,[7]],decprob:[6,[7]],decread:[6],disque:[6,[7]],fracadd:[6,[7,8,9]],fracconv:[6,[7,8]],
+fracrep:[6,[7,8]],fracsimp:[6,[7,8,9]],fractout:[6,[7,8]],multdiv:[6,[7]],ordgr:[6,[8]],pct:[6,[7,8,9]],
+perim:[6,[7]],prop:[6,[7,8,9]],proptab:[6,[7]],uaire:[6,[7]],ulong:[6,[7]],utemps:[6],volpave:[6,[7]],
+
+aire2:[7],aire3:[7],angles:[7],diagr:[7,[8,9]],distrib:[7,[8,9]],divcrit:[7,[9]],eq1:[7,[8,9]],eqverif:[7,[8]],
+factor:[7,[8,9]],litelab:[7,[8,9]],parenth:[7,[9]],pow9:[7,[8,9]],prio:[7],proba:[7,[8,9]],probeq:[7,[8,9]],
+quadri:[7,[8]],reduire:[7,[8,9]],reladd:[7,[8]],relrep:[7,[8,9]],repere:[7,[8,9]],statfreq:[7,[8,9]],
+symetries:[7,[8]],tradexpr:[7,[8]],uvol:[7],valnum:[7,[8,9]],vitesse:[7],vol:[7,[8]],
+
+agrand:[8,[9]],carres:[8],cercthales:[8,[9]],echelle:[8,[9]],eqfrac:[8],fracmul:[8],fracops:[8,[9]],
+lectgraph:[8,[9]],monomes:[8],premiers:[8,[9]],puiss:[8,[9]],pyth:[8,[9]],pythfig:[8],pythrec:[8],quartiles:[8,[9]],
+racenc:[8],rel:[8],sci:[8,[9]],solides:[8,[9]],ucomp:[8,[9]],volcone:[8,[9]],
+
+affine:[9],eq2:[9],eq2fact:[9],fimg:[9],gquot:[9],idrem:[9],modaff:[9],pctvar:[9],rac:[9],rotation:[9],scicalc:[9],
+simil:[9],tabval:[9],thales:[9],thalesrec:[9],trigo:[9],volcomp:[9],
+
+motifs:[6,[7]],automat:[6,[7,8,9]],structexpr:[7,[8,9]],progcalc:[7,[8,9]],ratio:[8,[9]],milieux:[8,[9]],
+};
+
+
+
+
+
+
+
+const FR_MASK=["change","pente","polyreg","grandmanq","airelat","voldecomp","airepyr","volmanq","fracper","racprop",
+"probeq2","sysprob","sysgraph","euclide","denombr","arith",
+"vabs","droitesrem","fracrat","vecteurs"];
+
+
+const FR_PROGRESSION={
+6:["automat","decread","deccomp","decarr","decadd","angtype","multdiv","decmul","dec10","perim","fracrep","fracsimp","ulong",
+"fractout","disque","decdiv","motifs","prop","aire1","fracconv","fracadd","uaire","proptab","utemps","ordgr","decprob",
+"pct","volpave","angtri"],
+7:["prio","relrep","reladd","structexpr","tradexpr","progcalc","litelab","valnum","divcrit","angles","quadri","repere","symetries",
+"eqverif","distrib","reduire","parenth","factor","aire2","aire3","uvol","vol","pow9","eq1","probeq","statfreq","diagr",
+"proba","vitesse"],
+8:["rel","fracmul","fracops","puiss","sci","carres","racenc","pyth","pythrec","pythfig","cercthales","premiers",
+"monomes","eqfrac","milieux","echelle","agrand","ratio","solides","volcone","ucomp","quartiles","lectgraph"],
+9:["idrem","eq2","eq2fact","rac","scicalc","thales","thalesrec","trigo","tabval","fimg","affine","modaff","pctvar",
+"gquot","volcomp","rotation","simil"],
+};
+
+ORDRE.FR_COL={};
+[6,7,8,9].flatMap((g)=>FR_PROGRESSION[g]).forEach((id,i)=>{ORDRE.FR_COL[id]=i;});
+
+
+
+function applyFrCollege(){
+for(const n of NOTIONS){
+const t=FR_COLLEGE[n.id];
+
+
+if(t){n.FR=[t[0]];n.againFR=[...new Set([...(t[1]||[]),...(n.againFR||[]).filter((g)=>g>=10)])];continue;}
+
+if(n.FR&&n.FR[0]<=9)n.FR=null;
+}
 }
 
 
-if(typeof FR_PROGRESSION!=="undefined"){
-const ins=(g,id,ref)=>{const L=FR_PROGRESSION[g];if(L.includes(id))return;const i=L.indexOf(ref);L.splice(i<0?L.length:i+1,0,id);};
-ins(6,"symax","angtype");ins(6,"mediatrice","symax");ins(6,"echelle6","proptab");ins(6,"proba6","pct");
-ins(7,"empil","vol");
-}
 
 
 
-
-
-const sum=(a)=>a.reduce((x,y)=>x+y,0);
-const tabN=(vals,effs)=>M("\\begin{array}{c|"+"c".repeat(vals.length)+"} \\text{note} & "+vals.map(N).join(" & ")+" \\\\ \\hline \\text{effectif} & "+effs.join(" & ")+" \\end{array}");
-const NT={
-pond:()=>{const vals=pk([[8,10,12,14,16],[9,11,13,15,17],[6,8,10,12,14,16]]),effs=vals.map(()=>R.int(1,6)),n=sum(effs),s=sum(vals.map((v,i)=>v*effs[i])),m=rnd(s/ n,9);if(Math.abs(m*100-Math.round(m*100))>1e-6)return null;
-return QD("Notes d'un contrôle (sur 20) : "+tabN(vals,effs)+". Calcule la moyenne de la classe (au centième).",m,"Moyenne pondérée : "+M("\\frac{"+vals.map((v,i)=>v+" \\times "+effs[i]).join(" + ")+"}{"+n+"} = \\frac{"+s+"}{"+n+"} = "+N(m))+" sur 20.",
-{ctx:"ponderee-20",guide:[GR("Somme des notes × effectifs ?",s,M(s)+"."),GR("Effectif total ?",n,M(n)+"."),GD("Moyenne ?",m,M(N(m))+".")],traps:[TD(sum(vals)/ vals.length,"Chaque note compte autant de fois que son effectif (moyenne pondérée)."),TD(s/ vals.length,"On divise par l'effectif total, pas par le nombre de notes différentes.")]});},
-manque:()=>{const n=pk([3,4,5]),xs=Array.from({length:n},()=>R.int(7,18)),t=pk([12,13,14,15]),x=t*(n+1)-sum(xs);if(x<4||x>20||xs.includes(x))return null;const w=who();
-return QN(w+" a eu "+xs.map((v)=>M(v)).join(", ")+" sur 20 à ses premiers contrôles. Quelle note lui faut-il au prochain contrôle (même coefficient) pour avoir exactement "+M(t)+" de moyenne ?",x,
-"Avec "+M(n+1)+" notes de moyenne "+M(t)+", la somme doit valoir "+M((n+1)+" \\times "+t+" = "+t*(n+1))+" ; on a déjà "+M(sum(xs))+" : il faut "+M(t*(n+1)+" - "+sum(xs)+" = "+x)+".",
-{ctx:"note-manquante-20",guide:[GR("Somme nécessaire ?",t*(n+1),M(t*(n+1))+"."),GR("Somme actuelle ?",sum(xs),M(sum(xs))+"."),GR("Note nécessaire ?",x,M(x)+".")],traps:[TR(t,"Il faut compenser les notes précédentes."),TR(t*n-sum(xs)>0?t*n-sum(xs):x+3,"Il y aura "+(n+1)+" notes en tout.")]});},
-mode:()=>{const vals=pk([[8,10,12,14,16],[9,11,13,15,17],[10,11,12,13,14]]),effs=vals.map(()=>R.int(1,8)),mx=Math.max(...effs);if(effs.filter((e)=>e===mx).length>1)return null;const md=vals[effs.indexOf(mx)];
-return Object.assign(QN("Notes d'un contrôle (sur 20) : "+tabN(vals,effs)+". Quel est le mode de cette série ?",md,"Le mode est la valeur la plus fréquente : "+M(md)+" (effectif "+mx+").",
-{ctx:"mode-20",guide:[GR("Plus grand effectif ?",mx,M(mx)+"."),GR("Note correspondante (le mode) ?",md,M(md)+".")],traps:[TR(mx,"Le mode est la NOTE la plus fréquente, pas son effectif."),TR(Math.max(...vals),"Le mode n'est pas la plus grande note.")]}),{shownOk:true});},
-cumul:()=>{const vals=[8,10,12,14,16],effs=vals.map(()=>R.int(2,9)),k=R.int(2,3),c=sum(effs.slice(0,k));
-return QN("Notes d'un contrôle (sur 20) : "+tabN(vals,effs)+". Combien d'élèves ont une note inférieure ou égale à "+M(vals[k-1])+" (effectif cumulé) ?",c,M(effs.slice(0,k).join(" + ")+" = "+c)+".",
-{ctx:"cumul-20",guide:[GR("Combien de notes du tableau sont inférieures ou égales à "+M(vals[k-1])+" ?",k,vals.slice(0,k).join(", ")+"."),GR("Effectif cumulé ?",c,M(c)+".")],traps:[TR(effs[k-1],"On additionne les effectifs de toutes les notes jusqu'à "+vals[k-1]+"."),TR(c+effs[k],"« Inférieure ou égale à "+vals[k-1]+" » : la note "+vals[k]+" n'est pas comprise.")]});},
-equation:()=>{const n=R.int(3,5);let xs,t,x;for(let k=0;k<40;k++){xs=Array.from({length:n},()=>R.int(8,17));t=pk([12,13,14]);x=t*(n+2)-sum(xs);if(x%2===0&&x/ 2>=6&&x/ 2<=20)break;x=null;}if(!x)return null;const v=x/ 2;
-return QN("Un élève a obtenu "+xs.map((u)=>M(u)).join(", ")+" sur 20. Le prochain devoir compte double. Quelle note doit-il y obtenir pour avoir exactement "+M(t)+" de moyenne ?",v,
-"Le devoir compte comme deux notes : "+M("\\frac{"+sum(xs)+" + 2x}{"+(n+2)+"} = "+t)+", donc "+M(sum(xs)+" + 2x = "+t*(n+2))+" et "+M("x = "+v)+".",
-{ctx:"coefficient-20",guide:[GR("Somme visée ("+(n+2)+" notes) ?",t*(n+2),M(t*(n+2))+"."),GR(M("2x")+" ?",x,M(x)+"."),GR(M("x")+" ?",v,M(v)+".")],traps:[TR(x,"C'est 2x : divise par 2."),TR(t*(n+1)-sum(xs),"Le devoir compte double : "+(n+2)+" notes en tout.")]});},
-};
-
-const NDEF=()=>{let xs,S,t,x;
-for(let k=0;k<300;k++){xs=[0,0,0,0,0].map(()=>R.int(7,17));S=sum(xs);t=R.int(11,15);x=(7*t-S)/ 2;if(Number.isInteger(x)&&x>=10&&x<=19&&t*5>S&&new Set(xs).size>=4)break;}
-const who=pk(["Yanis","Léa","Inès","Tom","Mia","Noé"]),so=xs.slice().sort((a,b)=>a-b),mo=S/ 5;
-return P("Les notes "+(/^[AEIOUÉÈ]/.test(who)?"d'":"de ")+who+" (sur 20) : "+xs.join(" ; ")+". Le prochain devoir compte double.",[["a) Moyenne actuelle",mo],["b) Médiane actuelle",so[2]],["c) Note à obtenir au devoir double pour finir avec "+t+" de moyenne",x]],
-["Un devoir qui compte double compte comme deux notes : 7 notes en tout.","Somme visée : 7 × "+t+" = "+7*t+" ; "+S+" + 2x = "+7*t+"."],
-"a) "+M("\\frac{"+S+"}{5} = "+N(mo))+" ; b) série triée "+so.join(", ")+" : médiane "+M(so[2])+" ; c) "+M(S+" + 2x = "+7*t)+", "+M("x = "+x)+".");};
-const NMAP={statfreq:["mode","cumul"],stats:["pond","manque","mode"],diagr:["pond","pond"],probeq:["manque","equation"],eq1:["manque"],ineq:["manque"]};
-window.FR_NOTES=function(id,q){
-if(!q||!NMAP[id])return null;
-const t=String(q.q||"")+" "+(q.parts||[]).map((x)=>x.label||"").join(" ");
-if(!/\b[Nn]otes?\b/.test(t)||/sur 20|[Oo]n note|la note en parts/.test(t))return null;
-R.seed((q.seed||1)*7919+4243);
-let r=null;
-if(q.d===4||q.parts){const p=NDEF();r={...p,spec:{kind:"multi"},hint:p.hints[0]};}
-else for(let k=0;k<30&&!r;k++)r=NT[pk(NMAP[id])]();
-if(!r)return null;
-const cb=typeof colonBreak==="function"?colonBreak:(x)=>x;
-r.q=cb(r.q);r.sol=cb(r.sol);if(r.guide)r.guide=r.guide.map((g)=>({...g,ask:cb(g.ask),sol:cb(g.sol)}));
-return Object.assign(r,{id,d:q.d,seed:q.seed,code:q.code,hint:r.hint||q.hint});
-};
-})(FRFIN);
-
-
-
-
-
-
-
+const FR_NEW=[
+{id:"progcalc",theme:"fa",label:"Programmes de calcul",ex:"x \\to x + 3 \\to 2(x + 3) \\to 2x + 1"},
+{id:"ratio",theme:"fa",label:"Ratios et partage proportionnel",ex:"120 \\text{ € selon } 2\\,:\\,3 \\to 48 \\text{ € et } 72 \\text{ €}"},
+{id:"milieux",theme:"es",label:"Droite des milieux",ex:"IJ = \\frac{1}{2}\\,BC"},
+{id:"structexpr",theme:"fa",label:"Somme ou produit ? Termes, facteurs, opposé",ex:"5(x + 4) \\text{ est un produit}"},
+{id:"motifs",theme:"fa",label:"Suites de motifs",ex:"\\text{étape } n : 3n + 1 \\text{ allumettes}"},
+{id:"automat",theme:"no",label:"Automatismes de calcul mental",ex:"25\\,\\% \\text{ de } 36 = 9"},
+];
 (function(){
-if(typeof FRX==="undefined"||typeof TRX==="undefined")return;
-const{pk,nz,rnd,N,F,FS,X,QN,QR,QSet,GR,GSet,TR,P,reg}=FRX;
-const{W,toi,actReg}=TRX;
-const D=(v)=>String(rnd(v,6)).replace(".",",");
-const dec=(a,b)=>R.int(Math.round(a*10),Math.round(b*10))/ 10;
-const cm=(v)=>M(N(v)+"\\text{ cm}"),dg=(v)=>M(N(v)+"°");
-const TSt=(s,m)=>({s,m});
-const shuffle=(a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const r6=(v)=>+(+v).toFixed(6);
+
+const N=(v)=>{let[i,f]=String(r6(v)).split(".");const sg=i.startsWith("-")?"-":"";i=i.replace("-","");if(i.length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\,");return sg+i+(f?"{,}"+f:"");};
+const P=(v)=>(v<0?"("+N(v)+")":N(v));
+const keep=(value,traps)=>{const seen=new Set();return(traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>1e-9&&!seen.has(r6(t.v))&&seen.add(r6(t.v)));};
+const p15=(v)=>+(+v).toPrecision(15);
+const Qv=(q,value,sol,o={})=>{const x={q,spec:{kind:"value",value:p15(value)},sol,guide:o.guide,traps:keep(p15(value),o.traps),ctx:o.ctx};if(o.fig)x.fig=o.fig;if(o.hint)x.hint=o.hint;return x;};
+const G=(ask,value,sol)=>GS(ask,p15(value),sol);
+const TR=(v,m)=>TRAP(r6(v),m);
+const Qx=(q,e,sol,o={})=>{const x={q,spec:Object.assign({kind:"expr",expr:e},o.form?{form:o.form}:{}),sol,guide:o.guide,ctx:o.ctx};
+let target=null;try{target=Expr.parse(e);}catch(er){}
+x.traps=(o.traps||[]).filter((tr)=>{try{return!target||!Expr.equivalent(Expr.parse(tr.e),target);}catch(er){return false;}});
+if(o.fig)x.fig=o.fig;return x;};
+const GX=(ask,e,sol,form)=>({ask,spec:Object.assign({kind:"expr",expr:e},form?{form}:{}),sol});
+const TX=(e,m)=>({e,m});
+const GSet=(ask,vals,sol)=>({ask,spec:{kind:"set",values:vals},sol});
+const Pb=(q,parts,hints,sol,fig)=>({fig,q,parts:parts.map(([label,value])=>({label,spec:{kind:"value",value:p15(value)}})),hints,sol});
+const who=()=>pk(["Léa","Hugo","Chloé","Nathan","Manon","Louis","Camille","Jules","Inès","Gabriel"]);
+const ville=()=>pk(["Lyon","Lille","Nantes","Toulouse","Bordeaux","Strasbourg","Rennes","Marseille","Montpellier","Dijon"]);
+
+const pol=(c,v="x")=>poly([c[2]||0,c[1]||0,c[0]||0].filter((t,i,a)=>i===2||a.slice(0,i+1).some((u)=>u!==0)),v);
 
 
 
-
-
-
-const fsvg=(w,h,g,lab)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const ft=(x,y,s,a="middle",cls="f-txt",sz=15)=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const fl=(x1,y1,x2,y2,cls="f-line",w=2,dash)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" class="${cls}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}/>`;
-const fd=(x,y)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="3.5" class="f-dot"/>`;
-const CX=150,CY=100,RR=74,onC=(deg,k=1)=>[CX+k*RR*Math.cos((deg*Math.PI)/ 180),CY-k*RR*Math.sin((deg*Math.PI)/ 180)];
-const lab=(deg,s)=>{const[x,y]=onC(deg,1.17);return ft(x,y+5,s,Math.cos((deg*Math.PI)/ 180)>0.35?"start":Math.cos((deg*Math.PI)/ 180)<-0.35?"end":"middle");};
-
-const labO=(dirs)=>{const t=dirs.map((d)=>((d%360)+360)%360).sort((x,y)=>x-y);let best=0,at=225;t.forEach((d,i)=>{const nx=i+1<t.length?t[i+1]:t[0]+360;if(nx-d>best){best=nx-d;at=(d+nx)/ 2;}});
-const r=(at*Math.PI)/ 180;return ft(CX+17*Math.cos(r),CY-17*Math.sin(r)+5,"O");};
-const cercleFig=(segs,extra="",label="cercle de centre O",dirs=[])=>fsvg(300,200,`<circle cx="${CX}" cy="${CY}" r="${RR}" class="f-line" stroke-width="2"/>`+segs+fd(CX,CY)+(dirs.length?labO(dirs):ft(CX-6,CY+18,"O","end"))+extra,label);
-const ecart=(as,m)=>as.every((x,i)=>as.every((y,j)=>i===j||Math.abs((((x-y)%360)+540)%360-180)>=m));
-const QC=(q,opts,sol,ctx,guide)=>{const k=opts.findIndex((o)=>o[1])+1;
-return Object.assign(QN(q+opts.map((o,i)=>"<br><b>"+(i+1)+")</b>&nbsp; "+o[0]).join("")+"<br>Tape le numéro de la bonne proposition.",k,sol+" C'est la proposition "+k+".",
-{ctx,guide:(guide||[]).concat([GR("Numéro de la bonne proposition ?",k,"La proposition "+k+" : "+String(opts[k-1][0]).replace(/<[^>]+>/g,"")+".")]),shownOk:true,traps:opts.map((o,i)=>(o[1]?null:TR(i+1,o[2]||"Relis les définitions."))).filter(Boolean)}),{choix:opts.length});};
-
-const vocabFig=()=>{const L=shuffle(["A","B","C","D","E","F","M","N"]).slice(0,5),a0=R.int(0,359),c1=a0+R.int(40,80),c2=c1+R.int(70,95),e0=a0+180+R.int(40,80);
-if(!ecart([a0,a0+180,c1,c2,e0],34))return null;
-const[A,B,C,D,E]=L,P=(d)=>onC(d),segs=fl(...P(a0),...P(a0+180))+fl(...P(c1),...P(c2))+fl(CX,CY,...P(e0))+[a0,a0+180,c1,c2,e0].map((d)=>fd(...P(d))).join("");
-const labs=lab(a0,A)+lab(a0+180,B)+lab(c1,C)+lab(c2,D)+lab(e0,E);
-const roles=[["["+A+B+"]","un diamètre","Il joint deux points du cercle en passant par le centre O : c'est un diamètre."],["["+C+D+"]","une corde","Il joint deux points du cercle sans passer par le centre : c'est une corde."],["[O"+E+"]","un rayon","Il joint le centre O à un point du cercle : c'est un rayon."]],[seg,good,why]=pk(roles);
-const opts=[["un rayon",good==="un rayon","Un rayon part du centre O."],["un diamètre",good==="un diamètre","Un diamètre passe par le centre O."],["une corde",good==="une corde","Une corde joint deux points du cercle."]];
-return Object.assign(QC("Sur la figure, O est le centre du cercle. Le segment "+M(seg)+" est :",opts,why,"vocab-figure",
-[GR("Le segment "+M(seg)+" a-t-il une extrémité au centre O ? (1 = oui, 0 = non)",seg.includes("O")?1:0,seg.includes("O")?"Oui.":"Non."),GR("Ses deux extrémités sont-elles sur le cercle ? (1 = oui, 0 = non)",seg.includes("O")?0:1,seg.includes("O")?"Non, une seule.":"Oui.")]),
-{fig:cercleFig(segs,labs,"cercle de centre O avec trois segments",[a0,a0+180,e0])});};
-const VF_VRAI=["Un diamètre est une corde qui passe par le centre.","Tous les rayons d'un même cercle ont la même longueur.","Le diamètre d'un cercle mesure le double de son rayon.","Le centre d'un cercle est le milieu de chacun de ses diamètres.","Un point du cercle est à une distance du centre égale au rayon."];
-const VF_FAUX=[["Une corde passe toujours par le centre du cercle.","Seul le diamètre est une corde qui passe par le centre."],["Le rayon d'un cercle mesure le double de son diamètre.","C'est l'inverse : le diamètre est le double du rayon."],["Un point situé à moins d'un rayon du centre est sur le cercle.","Il est à l'intérieur : dans le disque, pas sur le cercle."],["Un rayon joint deux points du cercle.","Un rayon joint le centre à un point du cercle."],["Une corde peut être plus longue qu'un diamètre.","Le diamètre est la plus longue des cordes."]];
-const vocabVF=()=>{const vrai=R.rand()<0.6,opts=vrai?[[pk(VF_VRAI),true]].concat(shuffle(VF_FAUX.slice()).slice(0,2).map(([t,m])=>[t,false,m])):[[pk(VF_FAUX)[0],true]].concat(shuffle(VF_VRAI.slice()).slice(0,2).map((t)=>[t,false,"Cette phrase est vraie : relis la consigne."])),sh=shuffle(opts.slice()),good=sh.find((o)=>o[1])[0];
-const why=vrai?"Vrai : « "+good+" » Les deux autres sont fausses.":"« "+good+" » est faux : "+VF_FAUX.find((f)=>f[0]===good)[1];
-return QC("Laquelle de ces phrases est "+(vrai?"vraie":"fausse")+" ?",sh,why,vrai?"vocab-vrai":"vocab-faux",[GR("Combien de phrases sont "+(vrai?"vraies":"fausses")+" parmi les trois ?",1,"Une seule.")]);};
-
-const lireFig=()=>{const r=pk([2,2.5,3,3.5,4,4.5,5,6,7.5]),a0=R.int(0,40)-20,m0=a0+R.int(100,150),toD=R.rand()<0.5,P=(d)=>onC(d);
-const segs=fl(...P(a0),...P(a0+180))+fl(CX,CY,...P(m0),"f-accent",2,"5 4")+[a0,a0+180,m0].map((d)=>fd(...P(d))).join("");
-const rad=(d)=>(d*Math.PI)/ 180,[mx,my]=onC(m0,0.5);
-const cu=Math.cos(rad(m0-90)),anc=cu>0.3?"start":cu<-0.3?"end":"middle";
-const cote=toD?ft(mx+10*cu,my-10*Math.sin(rad(m0-90))+5,D(r)+" cm",anc,"f-accent f-txt f-halo-t",14)
-:ft(CX,CY+RR+20,"AB = "+D(2*r)+" cm","middle","f-txt",14);
-const fig=cercleFig(segs,lab(a0,"A")+lab(a0+180,"B")+lab(m0,"M")+cote,"cercle de centre O, diamètre [AB] et point M du cercle",[a0,a0+180,m0]);
-return Object.assign(toD?QN("Sur la figure, [AB] est un diamètre du cercle de centre O et M est un point du cercle. Lis la figure : quelle est la longueur "+M("AB")+" (en cm) ?",2*r,
-M("[OM]")+" est un rayon : "+M("r = "+N(r))+" cm. Le diamètre mesure deux rayons : "+M("AB = 2 \\times "+N(r)+" = "+N(2*r))+" cm.",
-{ctx:"lire-figure",guide:[GR("Longueur d'un rayon (en cm) ?",r,M(N(r))+" cm (c'est OM)."),GR(M("AB")+" ?",2*r,M(N(2*r))+" cm.")],traps:[TR(r,"C'est le rayon OM ; [AB] passe par le centre : deux rayons."),TR(r/ 2,"Le diamètre est le double du rayon, pas la moitié.")]})
-:QN("Sur la figure, [AB] est un diamètre du cercle de centre O et M est un point du cercle. Lis la figure : quelle est la longueur "+M("OM")+" (en cm) ?",r,
-M("M")+" est sur le cercle, donc "+M("OM")+" est un rayon. Le rayon est la moitié du diamètre : "+M("OM = "+N(2*r)+" \\div 2 = "+N(r))+" cm.",
-{ctx:"lire-figure",guide:[GR("Longueur du diamètre (en cm) ?",2*r,M(N(2*r))+" cm."),GR(M("OM")+" ?",r,M(N(r))+" cm.")],traps:[TR(2*r,"C'est le diamètre ; OM est un rayon."),TR(4*r,"Le rayon est la moitié du diamètre.")]}),{fig});};
-
-const cordeMax=()=>{const r=pk([2,2.5,3,3.5,4,4.5,5,6]),k=R.int(0,2),L=k===0?rnd(2*r-pk([0.5,1,1.5]),6):k===1?2*r:rnd(2*r+pk([0.5,1,2]),6),ok=L<=2*r;
-return QC("Dans un cercle de rayon "+cm(r)+", peut-on tracer une corde de "+cm(L)+" ?",[["oui",ok,"Compare la corde au diamètre, la plus longue des cordes."],["non",!ok,"Compare la corde au diamètre, la plus longue des cordes."]],
-"Le diamètre mesure "+M("2 \\times "+N(r)+" = "+N(2*r))+" cm et c'est la plus longue des cordes. "+(k===1?"Une corde de "+cm(L)+" est donc un diamètre : oui.":ok?cm(L)+" est moins que "+cm(2*r)+" : oui.":cm(L)+" est plus que "+cm(2*r)+" : non, impossible."),"corde-max",
-[GR("Longueur du diamètre (en cm) ?",2*r,M(N(2*r))+" cm.")]);};
-
-const balles=()=>{const[obj,un,r]=pk([["balles de tennis","balle",3.3],["balles de ping-pong","balle",2],["boules de pétanque","boule",3.7],["billes","bille",0.8],["oranges","orange",4]]),k=R.int(3,6),lg=R.rand()<0.7,v=rnd(lg?2*r*k:2*r,6);
-const W0=lg?270:210,d=W0/ k,x0=lg?15:12,y0=70-d/ 2;
-let g=`<rect x="${x0}" y="${y0.toFixed(1)}" width="${W0}" height="${d.toFixed(1)}" class="f-line" stroke-width="2" fill="none"/>`;
-for(let i=0;i<k;i++)g+=`<circle cx="${(x0+d/ 2+i*d).toFixed(1)}" cy="70" r="${(d/ 2-1).toFixed(1)}" class="f-shape"/>`;
-const fig=fsvg(300,Math.round(y0+d+34),g+(lg?ft(150,y0+d+24,"longueur ?","middle","f-accent f-txt",14):ft(x0+W0+8,75,"largeur ?","start","f-accent f-txt",14)),k+" "+obj+" alignées dans une boîte");
-return Object.assign(QN("Une boîte rectangulaire contient "+k+" "+obj+" de rayon "+cm(r)+", alignées : elles se touchent et touchent les bords de la boîte. Quelle est la "+(lg?"longueur":"largeur")+" intérieure de la boîte (en cm) ?",v,
-"Chaque "+un+" occupe un diamètre : "+M("2 \\times "+N(r)+" = "+N(2*r))+" cm. "+(lg?"Longueur : "+M(k+" \\times "+N(2*r)+" = "+N(v))+" cm.":"Largeur : un seul diamètre, "+M(N(v))+" cm."),
-{ctx:"balles-alignees",guide:[GR("Diamètre d'une "+un+" (en cm) ?",2*r,M(N(2*r))+" cm."),GR((lg?"Longueur":"Largeur")+" de la boîte (en cm) ?",v,M(N(v))+" cm.")],
-traps:lg?[TR(rnd(k*r,6),"Chaque "+un+" occupe un diamètre, pas un rayon."),TR(rnd(2*r,6),"C'est la largeur ; la longueur compte les "+k+" diamètres.")]:[TR(r,"La largeur est un diamètre, pas un rayon."),TR(rnd(2*r*k,6),"C'est la longueur.")]}),{fig});};
-const CE={
+const S={
+add:(k)=>({t:"Ajouter "+N(k)+".",f:(v)=>v+k,p:(c)=>[c[0]+k,c[1],c[2]],tx:(e)=>e+" + "+N(k),op:"+ "+k}),
+sub:(k)=>({t:"Soustraire "+N(k)+".",f:(v)=>v-k,p:(c)=>[c[0]-k,c[1],c[2]],tx:(e)=>e+" - "+N(k),op:"− "+k}),
+mul:(k)=>({t:"Multiplier par "+N(k)+".",f:(v)=>v*k,p:(c)=>c.map((u)=>u*k),tx:(e)=>N(k)+"("+e+")",op:"× "+k}),
+sq:()=>({t:"Élever le résultat au carré.",f:(v)=>v*v,p:(c)=>[c[0]*c[0],2*c[0]*c[1],c[1]*c[1]],tx:(e)=>"("+e+")^2",op:"²"}),
+addX:()=>({t:"Ajouter le nombre de départ.",f:(v,x0)=>v+x0,p:(c)=>[c[0],c[1]+1,c[2]],tx:(e)=>e+" + x",op:"+ départ"}),
+subX2:()=>({t:"Soustraire le carré du nombre de départ.",f:(v,x0)=>v-x0*x0,p:(c)=>[c[0],c[1],c[2]-1],tx:(e)=>e+" - x^2",op:"− départ²"}),
+};
+const prog=(steps,name)=>"<b>"+(name||"Programme")+"</b><br>• Choisir un nombre.<br>"+steps.map((s)=>"• "+s.t).join("<br>");
+const run=(steps,x0)=>{const out=[];let v=x0;for(const s of steps){v=s.f(v,x0);out.push(v);}return out;};
+const runP=(steps)=>steps.reduce((c,s)=>s.p(c),[0,1,0]);
+const stepGuide=(steps,x0)=>{const vs=run(steps,x0);return steps.map((s,i)=>G("« "+s.t.replace(/\.$/,"")+" » : résultat ?",vs[i],M((i?N(vs[i-1]):N(x0))+"\\ \\to\\ "+N(vs[i]))+"."));};
+const PC={
 1:[
-()=>{const d=dec(3,15),toR=R.rand()<0.6;
-return toR?QN("Le segment "+M("[AB]")+" est un diamètre du cercle de centre "+M("O")+", et "+M("AB = ")+cm(d)+". Quelle est la distance "+M("OA")+" (en cm) ?",rnd(d/ 2,6),
-"Le centre "+M("O")+" est le milieu du diamètre : "+M("OA = "+N(d)+" \\div 2 = "+N(rnd(d/ 2,6)))+" cm. C'est le rayon : tous les points du cercle sont à cette distance de "+M("O")+".",
-{ctx:"diametre-rayon",guide:[GR("Rayon = diamètre ÷ 2 ?",rnd(d/ 2,6),M(N(rnd(d/ 2,6)))+" cm.")],traps:[TR(d,"C'est le diamètre ; O est au milieu de [AB]."),TR(rnd(d*2,6),"Le rayon est la moitié du diamètre, pas le double.")]})
-:QN("Tous les points d'un cercle de centre "+M("O")+" sont à "+cm(d)+" de "+M("O")+". Quelle est la longueur d'un diamètre de ce cercle (en cm) ?",rnd(d*2,6),
-"Un diamètre passe par le centre : il mesure deux rayons, "+M("2 \\times "+N(d)+" = "+N(rnd(2*d,6)))+" cm.",
-{ctx:"diametre-rayon",guide:[GR("Diamètre = 2 × rayon ?",rnd(2*d,6),M(N(rnd(2*d,6)))+" cm.")],traps:[TR(rnd(d/ 2,6),"Le diamètre est le double du rayon."),TR(d,"C'est le rayon.")]});},
-()=>{const o=R.int(5,14);let r;do r=R.int(2,o-1);while(2*r===o);const v=[o-r,o+r];
-return QSet("Sur une droite graduée, le point "+M("O")+" a pour abscisse "+M(o)+". Quelles sont les abscisses des points de la droite situés à "+M(r)+" unités de "+M("O")+" ? (sépare par « ; »)",v,
-"Il y en a deux, un de chaque côté de "+M("O")+" : "+M(o+" - "+r+" = "+(o-r))+" et "+M(o+" + "+r+" = "+(o+r))+". Ce sont les points où le cercle de centre "+M("O")+" et de rayon "+M(r)+" coupe la droite.",
-{ctx:"graduee-distance",guide:[GR("Abscisse du point à gauche de "+M("O")+" ?",o-r,M(o-r)+"."),GSet("Les deux abscisses ?",v,M((o-r)+" \\,;\\, "+(o+r))+".")],
-traps:[TSt([o+r],"Il y a aussi un point de l'autre côté de O."),TSt([r],"On compte la distance à partir de O, pas à partir de 0."),TSt([o-r],"Il y a aussi un point à droite de O.")]});},
-()=>{const r=R.int(3,8);let ds,v;do{ds=Array.from({length:5},()=>(R.rand()<0.25?r:dec(1,2*r)));v=ds.filter((d)=>d<=r).length;}while(v<2||v>4||!ds.includes(r));
-const nm=["A","B","C","D","E"];
-return QN("Le disque de centre "+M("O")+" et de rayon "+cm(r)+" est formé de tous les points situés à "+cm(r)+" ou moins de "+M("O")+". On donne "+ds.map((d,i)=>M("O"+nm[i]+" = "+N(d))+" cm").join(", ")+". Combien de ces cinq points sont dans le disque ?",v,
-"On garde les points dont la distance à "+M("O")+" est inférieure ou égale à "+M(r)+" : "+nm.filter((_,i)=>ds[i]<=r).join(", ")+(ds.includes(r)?" (un point à exactement "+r+" cm est sur le cercle, donc dans le disque)":"")+" : "+v+".",
-{ctx:"disque-ensemble",guide:[GR("Combien de points sont à moins de "+cm(r)+" (strictement) ?",ds.filter((d)=>d<r).length,M(ds.filter((d)=>d<r).length)+"."),GR("Avec ceux qui sont sur le cercle ?",v,M(v)+".")],
-traps:[TR(ds.filter((d)=>d<r).length,"Les points à exactement "+r+" cm sont sur le cercle : ils font partie du disque."),TR(5-v,"Ce sont les points hors du disque.")]});},
-vocabFig,vocabVF,
+()=>{const a=R.int(2,9),b=R.int(2,6),c=R.int(2,19),x0=R.int(3,12),st=[S.add(a),S.mul(b),S.sub(c)],v=run(st,x0)[2];
+return Qv(prog(st)+"<br>On choisit "+M(N(x0))+". Quel résultat obtient-on ?",v,M("("+x0+" + "+a+") \\times "+b+" - "+c+" = "+(x0+a)+" \\times "+b+" - "+c+" = "+N(v))+".",
+{ctx:"appliquer",guide:stepGuide(st,x0),traps:[TR(x0+a*b-c,"On multiplie le résultat de l'étape précédente, "+(x0+a)+", pas seulement "+a+" : il faut des parenthèses."),TR((x0+a)*b+c,"La dernière étape soustrait "+c+".")]});},
+()=>{const b=R.int(2,5),a=R.int(3,12),c=R.int(2,4),x0=-R.int(2,9),st=[S.mul(b),S.add(a),S.mul(c)],vs=run(st,x0),v=vs[2];
+if(vs[1]===0)return null;
+return Qv(prog(st)+"<br>On choisit "+M(N(x0))+". Quel résultat obtient-on ?",v,M("("+P(x0)+" \\times "+b+" + "+a+") \\times "+c+" = "+P(vs[1])+" \\times "+c+" = "+N(v))+".",
+{ctx:"negatif",guide:stepGuide(st,x0),traps:[TR((-x0*b+a)*c,"Le nombre de départ est négatif : "+P(x0)+" × "+b+" = "+N(x0*b)+"."),TR(x0*b+a*c,"On multiplie tout le résultat "+P(vs[1])+" par "+c+".")]});},
+()=>{const b=R.int(2,6),a=R.int(2,15),x0=R.int(4,15),st=[S.mul(b),S.sub(a),S.addX()],vs=run(st,x0),v=vs[2];
+return Qv(prog(st)+"<br>On choisit "+M(N(x0))+". Quel résultat obtient-on ?",v,M(x0+" \\times "+b+" - "+a+" + "+x0+" = "+N(v))+" : la dernière étape rajoute le nombre de départ, "+M(N(x0))+".",
+{ctx:"depart",guide:stepGuide(st,x0),traps:[TR(vs[1],"Il reste la dernière étape : ajouter le nombre de départ."),TR(vs[1]*2,"On ajoute le nombre de départ ("+x0+"), pas le résultat obtenu.")]});},
+()=>{const a=R.int(2,7),x0=R.int(2,9),st=[S.add(a),S.sq()],v=run(st,x0)[1];
+return Qv(prog(st)+"<br>On choisit "+M(N(x0))+". Quel résultat obtient-on ?",v,M("("+x0+" + "+a+")^2 = "+(x0+a)+"^2 = "+v)+".",
+{ctx:"carre",guide:stepGuide(st,x0),traps:[TR(x0*x0+a*a,"On élève au carré le résultat, "+(x0+a)+", pas chaque nombre séparément."),TR(2*(x0+a),"Élever au carré, c'est multiplier par lui-même, pas par 2.")]});},
 ],
 2:[
-()=>{const L=dec(6,15),r=dec(2,L-1.5),v=rnd(L-r,6);
-return QN("Le cercle de centre "+M("A")+" et de rayon "+cm(r)+" coupe le segment "+M("[AB]")+" au point "+M("M")+", et "+M("AB = ")+cm(L)+". Calcule "+M("MB")+" (en cm).",v,
-M("M")+" est sur le cercle, donc "+M("AM = "+N(r))+" cm (le rayon). "+M("MB = AB - AM = "+N(L)+" - "+N(r)+" = "+N(v))+" cm.",
-{ctx:"segment-cercle",guide:[GR(M("AM")+" ?",r,M(N(r))+" cm, le rayon."),GR(M("MB")+" ?",v,M(N(v))+" cm.")],traps:[TR(rnd(L+r,6),"M est entre A et B : on soustrait."),TR(r,"C'est AM ; on demande MB.")]});},
-()=>{const r=dec(2.5,9),c=dec(1.5,2*r-0.5),v=rnd(2*r+c,6);
-return QN("Les points "+M("A")+" et "+M("B")+" sont sur le cercle de centre "+M("O")+" et de rayon "+cm(r)+", avec "+M("AB = ")+cm(c)+". Calcule le périmètre du triangle "+M("OAB")+" (en cm).",v,
-M("OA = OB = "+N(r))+" cm (deux rayons) : le triangle est isocèle en "+M("O")+". Périmètre : "+M(N(r)+" + "+N(r)+" + "+N(c)+" = "+N(v))+" cm.",
-{ctx:"triangle-rayons",guide:[GR(M("OA + OB")+" ?",rnd(2*r,6),M(N(rnd(2*r,6)))+" cm."),GR("Périmètre ?",v,M(N(v))+" cm.")],traps:[TR(rnd(r+c,6),"OA et OB sont deux rayons : compte-les tous les deux."),TR(rnd(4*r+c,6),"Ce sont des rayons, pas des diamètres.")]});},
-()=>{const a=R.int(1,6),T=a+R.int(2,6),b=T+R.int(2,6),r1=T-a,r2=b-T;
-return QN("Sur une droite graduée, "+M("A")+" a pour abscisse "+M(a)+" et "+M("B")+" a pour abscisse "+M(b)+". Un trésor est caché sur la droite, à "+M(r1)+" unités de "+M("A")+" et à "+M(r2)+" unités de "+M("B")+". Quelle est son abscisse ?",T,
-"À "+M(r1)+" de "+M("A")+" : "+M(a-r1)+" ou "+M(a+r1)+". À "+M(r2)+" de "+M("B")+" : "+M(b-r2)+" ou "+M(b+r2)+". Le seul point commun est "+M(T)+".",
-{ctx:"tresor",guide:[GSet("Points à "+M(r1)+" unités de "+M("A")+" ?",[a-r1,a+r1],M((a-r1)+" \\,;\\, "+(a+r1))+"."),GR("Lequel est aussi à "+M(r2)+" unités de "+M("B")+" ?",T,M(T)+".")],
-traps:[TR(a-r1,"Ce point est bien à "+r1+" de A, mais pas à "+r2+" de B."),TR(b+r2,"Ce point est à "+r2+" de B, mais pas à "+r1+" de A."),TR(r1+r2,"On cherche une abscisse : pars de A (ou de B).")]});},
-lireFig,cordeMax,
+()=>{const b=R.int(2,5),a=R.int(2,9),c=R.int(2,4),x0=R.int(2,12),st=[S.mul(b),S.add(a),S.mul(c)],vs=run(st,x0),Rv=vs[2];
+return Qv(prog(st)+"<br>"+who()+" obtient "+M(N(Rv))+". Quel nombre a été choisi au départ ?",x0,"On remonte le programme avec les opérations inverses : "+M(N(Rv)+" \\div "+c+" = "+N(vs[1]))+", "+M(N(vs[1])+" - "+a+" = "+N(vs[0]))+", "+M(N(vs[0])+" \\div "+b+" = "+N(x0))+".",
+{ctx:"remonter",guide:[G("Avant « Multiplier par "+c+" », on avait ?",vs[1],M(N(Rv)+" \\div "+c+" = "+N(vs[1]))+"."),G("Avant « Ajouter "+a+" » ?",vs[0],M(N(vs[1])+" - "+a+" = "+N(vs[0]))+"."),G("Nombre de départ ?",x0,M(N(vs[0])+" \\div "+b+" = "+N(x0))+".")],
+traps:[TR(((Rv-a)/ b)/ c,"On défait les étapes dans l'ordre inverse : d'abord la dernière (÷ "+c+")."),TR(run(st,Rv)[2],"On ne réapplique pas le programme : on le remonte avec les opérations inverses.")]});},
+()=>{const a=R.int(2,9),b=R.int(2,6),c=R.int(2,20),st=[S.add(a),S.mul(b),S.sub(c)],cf=runP(st);
+if(cf[0]===0)return null;
+const e=pol(cf);
+return Qx(prog(st)+"<br>On choisit le nombre "+M("x")+". Écris le résultat en fonction de "+M("x")+", sous forme réduite.",e,M(b+"(x + "+a+") - "+c+" = "+b+"x + "+a*b+" - "+c+" = "+e)+".",
+{ctx:"expression",form:"reduced",guide:[GX("Après « Ajouter "+a+" » :","x+"+a,M("x + "+a)+"."),GX("Après « Multiplier par "+b+" » (avec des parenthèses) :",b+"*(x+"+a+")",M(b+"(x + "+a+")")+"."),GX("Après « Soustraire "+c+" », réduit :",e,M(e)+".","reduced")],
+traps:[TX("x+"+(a*b-c),"On multiplie toute la somme x + "+a+" par "+b+", donc aussi x."),TX(b+"x+"+(a-c),"Développe : "+b+" × "+a+" = "+a*b+".")]});},
+()=>{const b=R.int(2,5),a=R.int(2,12),x0=R.int(2,11),st=[S.mul(b),S.sub(a),S.addX()],Rv=run(st,x0)[2],cf=runP(st),e=pol(cf);
+return Qv(prog(st)+"<br>Quel nombre faut-il choisir au départ pour obtenir "+M(N(Rv))+" ?",x0,"Avec "+M("x")+" au départ, le programme donne "+M(b+"x - "+a+" + x = "+e)+". On résout "+M(e+" = "+N(Rv))+" : "+M((b+1)+"x = "+N(Rv+a))+", "+M("x = "+N(x0))+".",
+{ctx:"equation",guide:[GX("Écris le résultat en fonction de "+M("x")+" (réduit).",e,M(e)+"."),G("Résous "+M(e+" = "+N(Rv))+". Que vaut "+M("x")+" ?",x0,M((b+1)+"x = "+N(Rv+a))+" donc "+M("x = "+N(x0))+".")],
+traps:[TR((Rv+a)/ b,"Le nombre de départ est ajouté à la fin : il y a "+(b+1)+"x en tout, pas "+b+"x."),TR(Rv-a,"Mets le programme en équation : "+e+" = "+Rv+".")]});},
 ],
 3:[
-()=>{const d=R.int(6,12),r=R.int(Math.ceil(d/ 2),d-1),s=R.int(d-r+1,d),quad=R.rand()<0.5,v=quad?2*(r+s):d+r+s;
-return QN("Les cercles de centre "+M("A")+", de rayon "+cm(r)+", et de centre "+M("B")+", de rayon "+cm(s)+", se coupent en deux points "+M("M")+" et "+M("N")+", avec "+M("AB = ")+cm(d)+". Calcule le périmètre "+(quad?"du quadrilatère "+M("AMBN"):"du triangle "+M("AMB"))+" (en cm).",v,
-M("M")+" est sur les deux cercles : "+M("AM = "+r)+" cm et "+M("BM = "+s)+" cm"+(quad?" ; de même "+M("AN = "+r)+" cm et "+M("BN = "+s)+" cm. Périmètre : "+M("2 \\times "+r+" + 2 \\times "+s+" = "+v):". Périmètre : "+M(d+" + "+r+" + "+s+" = "+v))+" cm.",
-{ctx:"deux-cercles",guide:[GR(M("AM")+" ?",r,M(r)+" cm (rayon du cercle de centre A)."),GR(M("BM")+" ?",s,M(s)+" cm."),GR("Périmètre ?",v,M(v)+" cm.")],
-traps:[TR(quad?d+r+s:2*(r+s),quad?"Le quadrilatère AMBN a quatre côtés : AM, MB, BN, NA ([AB] est une diagonale).":"Le triangle AMB a pour côtés AB, AM et BM."),TR(quad?2*d:r+s,"Utilise les rayons : M et N sont sur les deux cercles.")]});},
-()=>{const L=R.int(3,12),two=R.rand()<0.5,d=R.int(2*L+3,2*L+15),L2=R.int(2,L),v=two?d-L-L2:2*L;
-return two?QN("Deux chèvres sont attachées à deux piquets distants de "+M(d)+" m, par des cordes de "+(L===L2?M(L)+" m chacune":M(L)+" m et "+M(L2)+" m")+". Quelle est la plus petite distance possible entre les deux chèvres (en m) ?",v,
-"Chaque chèvre reste dans un disque. Au plus près, elles sont sur le segment qui joint les piquets, chacune au bout de sa corde : "+M(d+" - "+L+" - "+L2+" = "+v)+" m.",
-{ctx:"chevres",guide:[GR("Longueurs des deux cordes ensemble ?",L+L2,M(L+L2)+" m."),GR("Distance minimale ?",v,M(v)+" m.")],traps:[TR(d-L,"Les deux chèvres s'approchent : retire les deux cordes."),TR(d+L+L2,"C'est la plus grande distance possible.")]})
-:QN("Une chèvre est attachée à un piquet par une corde de "+M(L)+" m : elle broute dans un disque. Quelle est la plus grande distance possible entre deux points où elle broute (en m) ?",v,
-"Les deux points les plus éloignés du disque sont aux extrémités d'un diamètre : "+M("2 \\times "+L+" = "+v)+" m.",
-{ctx:"chevre-diametre",guide:[GR("Rayon du disque ?",L,M(L)+" m."),GR("Plus grande distance (un diamètre) ?",v,M(v)+" m.")],traps:[TR(L,"C'est la distance au piquet ; deux points opposés sont à deux rayons l'un de l'autre."),TR(L*L,"On cherche une longueur, pas une aire.")]});},
-()=>{const r1=R.int(2,6),r2=r1+R.int(3,8),large=R.rand()<0.5,v=large?r2-r1+1:r2-r1-1;
-return QN("On considère les points situés "+(large?"à au moins "+cm(r1)+" et au plus "+cm(r2):"à plus de "+cm(r1)+" et à moins de "+cm(r2))+" d'un point "+M("O")+" (une couronne). Sur une demi-droite graduée d'origine "+M("O")+" (en cm), combien de points d'abscisse entière sont dans cette couronne ?",v,
-(large?"Les abscisses vont de "+M(r1)+" à "+M(r2)+", bornes comprises":"Les abscisses sont strictement entre "+M(r1)+" et "+M(r2))+" : de "+M(large?r1:r1+1)+" à "+M(large?r2:r2-1)+", soit "+M(v)+" points.",
-{ctx:"couronne",guide:[GR("Plus petite abscisse entière qui convient ?",large?r1:r1+1,M(large?r1:r1+1)+"."),GR("Nombre de points ?",v,M(v)+".")],traps:[TR(r2-r1,"Compte un par un : "+(large?"les deux bornes sont comprises.":"les bornes sont exclues.")),TR(large?r2-r1-1:r2-r1+1,large?"« Au moins » et « au plus » : les bornes sont comprises.":"« Plus de » et « moins de » : les bornes sont exclues.")]});},
-balles,
+()=>{const a=R.int(2,9),sg=pk([1,-1]),st=[sg>0?S.add(a):S.sub(a),S.sq(),S.subX2()],cf=runP(st),e=pol(cf),dv=sg>0?"x^2 + "+2*a+"x + "+a*a:"x^2 - "+2*a+"x + "+a*a;
+return Qx(prog(st)+"<br>Montre que le résultat est une expression du premier degré : écris-le en fonction du nombre de départ "+M("x")+", sous forme réduite.",e,M("(x "+(sg>0?"+ ":"- ")+a+")^2 - x^2 = "+dv+" - x^2 = "+e)+".",
+{ctx:"prouver-carre",form:"reduced",guide:[GX("Après les deux premières étapes : écris le carré.","(x"+(sg>0?"+":"-")+a+")^2",M("(x "+(sg>0?"+ ":"- ")+a+")^2")+"."),GX("Développe ce carré (identité remarquable).",dv.replace(/ /g,""),M(dv)+"."),GX("Soustrais "+M("x^2")+" et réduis.",e,M(e)+".","reduced")],
+traps:[TX(String(a*a),"N'oublie pas le double produit : (x "+(sg>0?"+":"−")+" "+a+")² = x² "+(sg>0?"+":"−")+" "+2*a+"x + "+a*a+"."),TX((sg>0?"":"-")+2*a+"x-"+a*a,"Le carré "+a+"² = "+a*a+" est positif.")]});},
+()=>{const k=R.int(2,5),m=R.int(2,9),stA=[S.mul(k),S.add(k*m),S.mul(2)],stB=[S.add(m),S.mul(2*k)],e=pol(runP(stA));
+return Qx(prog(stA,"Programme A")+"<br>"+prog(stB,"Programme B")+"<br>Prouve que les deux programmes donnent toujours le même résultat : écris ce résultat en fonction du nombre de départ "+M("x")+", sous forme réduite.",e,
+"A : "+M("2("+k+"x + "+k*m+") = "+e)+". B : "+M(2*k+"(x + "+m+") = "+e)+". Même expression : même résultat pour tout nombre de départ.",
+{ctx:"prouver-egal",form:"reduced",guide:[GX("Programme A, en fonction de "+M("x")+" (réduit) :",e,M("2("+k+"x + "+k*m+") = "+e)+".","reduced"),GX("Programme B, en fonction de "+M("x")+" (réduit) :",e,M(2*k+"(x + "+m+") = "+e)+" : c'est la même expression.","reduced")],
+traps:[TX(2*k+"x+"+m,"Développe 2k(x + m) : chaque terme est multiplié."),TX(k+"x+"+2*k*m,"Dans A, la dernière étape multiplie tout le résultat par 2.")]});},
+()=>{const a=R.int(2,6),t=R.int(a+1,12),Rv=t*t-a*a,st=[S.add(a)];
+const txt="<b>Programme</b><br>• Choisir un nombre.<br>• Lui ajouter "+a+".<br>• Multiplier le résultat par le nombre de départ diminué de "+a+".";
+return{q:txt+"<br>Quels nombres de départ donnent "+M(N(Rv))+" ? (sépare les solutions par « ; »)",spec:{kind:"set",values:[-t,t]},ctx:"produit",
+sol:"Avec "+M("x")+" : "+M("(x + "+a+")(x - "+a+") = x^2 - "+a*a)+". On résout "+M("x^2 - "+a*a+" = "+N(Rv))+" : "+M("x^2 = "+t*t)+", donc "+M("x = "+t)+" ou "+M("x = -"+t)+".",
+guide:[GX("Écris le résultat en fonction de "+M("x")+", développé et réduit.","x^2-"+a*a,M("(x + "+a+")(x - "+a+") = x^2 - "+a*a)+"."),G("Que vaut alors "+M("x^2")+" ?",t*t,M("x^2 = "+N(Rv)+" + "+a*a+" = "+t*t)+"."),GSet("Quels nombres ont pour carré "+t*t+" ?",[-t,t],M(t)+" et "+M("-"+t)+".")],
+traps:[TR(t,"Deux nombres ont pour carré "+t*t+", à savoir "+t+" et −"+t+"."),TR(Math.sqrt(Rv),"Calcule d'abord le résultat en fonction de x : x² − "+a*a+".")]};},
 ],
 };
 
 
-const AG=(n)=>M("\\widehat{"+n+"}");
-const BI={
+const PCPROB=[()=>{
+const mn=(v)=>N(v).replace(/^-/,"−");
+const cx=pk(["deux-programmes","retrouver","carre"]);
+if(cx==="deux-programmes"){
+let a,b,c,e,xs,d,x0;do{a=R.int(2,6);b=R.int(2,4);c=R.int(1,9);e=b+R.int(1,3);xs=R.int(2,9);d=(b-e)*xs+a*b-c;x0=R.int(2,7);}while(!d||x0===xs);
+const stA=[S.add(a),S.mul(b),S.sub(c)],stB=[S.mul(e),d>=0?S.add(d):S.sub(-d)];
+return Object.assign(Pb(prog(stA,"Programme A")+"<br>"+prog(stB,"Programme B"),[["a) Résultat du programme A avec "+x0,run(stA,x0)[2]],["b) Résultat du programme B avec "+x0,run(stB,x0)[1]],["c) Nombre de départ qui donne le même résultat avec A et B",xs]],
+["Avec x : A donne "+b+"(x + "+a+") − "+c+".","Écris aussi B avec x, puis résous l'égalité des deux expressions."],
+"a) "+M("("+x0+" + "+a+") \\times "+b+" - "+c+" = "+run(stA,x0)[2])+" ; b) "+M(x0+" \\times "+e+(d>=0?" + "+d:" - "+-d)+" = "+run(stB,x0)[1])+" ; c) "+M(pol(runP(stA))+" = "+pol(runP(stB)))+" donne "+M("x = "+xs)+"."),{ctx:cx});
+}
+if(cx==="retrouver"){
+const b=R.int(2,5),a=R.int(2,9),c=R.int(2,4),st=[S.mul(b),S.add(a),S.mul(c)],x1=R.int(3,9);let x2,x3;do{x2=R.int(4,15);x3=-R.int(2,8);}while(x2===x1||b*x3+a===0);
+const f=(x)=>run(st,x)[2],nom=pk(["Léa","Hugo","Chloé","Nathan","Manon","Louis"]);
+return Object.assign(Pb(nom+" propose un tour de magie : « Choisis un nombre et applique mon programme ; annonce-moi le résultat et je retrouve ton nombre. »<br>"+prog(st),[["a) Résultat avec "+x1,f(x1)],["b) Un ami annonce "+mn(f(x2))+". Quel était son nombre ?",x2],["c) Une amie annonce "+mn(f(x3))+". Quel était son nombre ?",x3]],
+["Pour remonter le programme, on fait les opérations inverses dans l'ordre inverse.","Inverse de « multiplier par "+c+" » : diviser par "+c+" ; inverse de « ajouter "+a+" » : soustraire "+a+"."],
+"a) "+M("("+x1+" \\times "+b+" + "+a+") \\times "+c+" = "+f(x1))+" ; b) "+M("("+N(f(x2))+" \\div "+c+" - "+a+") \\div "+b+" = "+x2)+" ; c) "+M("("+N(f(x3))+" \\div "+c+" - "+a+") \\div "+b+" = "+N(x3))+"."),{ctx:cx});
+}
+const a=R.int(2,7),st=[S.add(a),S.sq(),S.subX2()],x1=R.int(2,9),x2=-R.int(2,9);let x3;do x3=R.int(3,15);while(x3===x1);
+const f=(x)=>run(st,x)[2];
+return Object.assign(Pb(prog(st),[["a) Résultat avec "+x1,f(x1)],["b) Résultat avec "+mn(x2),f(x2)],["c) Le résultat est "+mn(f(x3))+". Quel était le nombre de départ ?",x3]],
+["Avec x : "+M("(x + "+a+")^2 - x^2")+" ; développe.",M("(x + "+a+")^2 = x^2 + "+2*a+"x + "+a*a)+"."],
+"a) "+M("("+x1+" + "+a+")^2 - "+x1+"^2 = "+(x1+a)**2+" - "+x1*x1+" = "+f(x1))+" ; b) "+M("("+N(x2)+" + "+a+")^2 - ("+N(x2)+")^2 = "+(x2+a)**2+" - "+x2*x2+" = "+N(f(x2)))+" ; c) le résultat vaut "+M(2*a+"x + "+a*a)+" : "+M(2*a+"x + "+a*a+" = "+f(x3))+" donne "+M("x = "+x3)+"."),{ctx:cx});
+}];
+
+
+const RT=(a,b,c)=>M(a+"\\,:\\,"+b+(c?"\\,:\\,"+c:""));
+const RAT={
 1:[
-()=>{const a=2*R.int(16,80),v=a/ 2;
-return QN("L'angle "+AG("xOy")+" mesure "+dg(a)+". La demi-droite "+M("[Oz)")+" est sa bissectrice. Combien mesure "+AG("xOz")+" (en degrés) ?",v,
-"La bissectrice partage l'angle en deux angles de même mesure : "+M(N(a)+" \\div 2 = "+N(v))+"°.",
-{ctx:"moitie",guide:[GR(AG("xOz")+" ?",v,M(N(v))+"°.")],traps:[TR(a,"C'est l'angle entier ; la bissectrice le coupe en deux."),TR(180-a,"La bissectrice partage l'angle xOy lui-même en deux.")]});},
-()=>{const b=R.int(14,85),v=2*b;
-return QN("La demi-droite "+M("[Oz)")+" est la bissectrice de l'angle "+AG("xOy")+", et "+AG("zOy")+" mesure "+dg(b)+". Combien mesure "+AG("xOy")+" (en degrés) ?",v,
-AG("xOz")+" et "+AG("zOy")+" sont égaux : "+M("2 \\times "+b+" = "+v)+"°.",
-{ctx:"double",guide:[GR(AG("xOz")+" ?",b,M(b)+"°."),GR(AG("xOy")+" ?",v,M(v)+"°.")],traps:[TR(b/ 2,"zOy est déjà la moitié : on double."),TR(b,"C'est seulement la moitié de l'angle.")]});},
-()=>{const a=2*R.int(20,75);let b;do b=R.int(10,a-10);while(Math.abs(b-a/ 2)<2);const v=Math.abs(b-a/ 2);
-return QN("La demi-droite "+M("[Ot)")+" partage l'angle "+AG("xOy")+" de "+dg(a)+" en "+AG("xOt")+" = "+dg(b)+" et "+AG("tOy")+" = "+dg(a-b)+". De combien de degrés faut-il la tourner pour qu'elle devienne la bissectrice ?",v,
-"La bissectrice ferait "+M(N(a)+" \\div 2 = "+N(a/ 2))+"° avec "+M("[Ox)")+" ; "+M("[Ot)")+" en fait "+M(b)+" : il faut la tourner de "+M(N(v))+"°.",
-{ctx:"ecart-bissectrice",guide:[GR("Angle entre "+M("[Ox)")+" et la bissectrice ?",a/ 2,M(N(a/ 2))+"°."),GR("Écart ?",v,M(N(v))+"°.")],traps:[TR(Math.abs(a-2*b),"C'est la différence entre les deux angles ; tourner [Ot) en change deux à la fois : prends la moitié."),TR(a/ 2,"On demande de combien tourner, pas la mesure de la moitié.")]});},
+()=>{const[a,b]=pk([[2,3],[3,5],[1,4],[3,4],[2,5],[5,7],[4,5],[1,3],[3,7]]),u=R.int(4,30),S0=u*(a+b),p1=who(),p2=who(),two=R.rand()<0.5,v=(two?b:a)*u;
+if(p1===p2)return null;
+return Qv(p1+" et "+p2+" se partagent "+M(N(S0))+" € selon le ratio "+RT(a,b)+" ("+p1+" d'abord). Combien reçoit "+(two?p2:p1)+" (en €) ?",v,
+"Il y a "+M(a+" + "+b+" = "+(a+b))+" parts ; une part vaut "+M(N(S0)+" \\div "+(a+b)+" = "+N(u))+" € ; "+(two?p2:p1)+" reçoit "+M((two?b:a)+" \\times "+N(u)+" = "+N(v))+" €.",
+{ctx:"partage",guide:[G("Combien de parts en tout ?",a+b,M(a+" + "+b+" = "+(a+b))+"."),G("Valeur d'une part (en €) ?",u,M(N(S0)+" \\div "+(a+b)+" = "+N(u))+" €."),G("Part de "+(two?p2:p1)+" (en €) ?",v,M((two?b:a)+" \\times "+N(u)+" = "+N(v))+" €.")],
+traps:[TR(S0/ 2,"Le partage n'est pas égal : il suit le ratio "+a+" ∶ "+b+"."),TR(u,"C'est la valeur d'une part ; "+(two?p2:p1)+" en reçoit "+(two?b:a)+"."),TR((two?a:b)*u,"C'est la part de "+(two?p1:p2)+".")]});},
+()=>{const[a,b]=pk([[2,3],[3,4],[1,2],[3,5],[2,7],[4,5],[5,6],[1,3]]),k=R.int(2,9),c=pk([["filles","garçons","Dans un club de basket de "+ville()+", il y a"],["romans","BD","Au CDI, on compte"],["chats","chiens","Dans un refuge de "+ville()+", il y a"],["adultes","enfants","Dans un car pour "+ville()+", il y a"]]);
+return{q:c[2]+" "+M(a*k)+" "+c[0]+" et "+M(b*k)+" "+c[1]+". Écris le ratio "+c[0]+" : "+c[1]+" sous forme irréductible. Réponds « a ; b ».",spec:{kind:"pair",values:[a,b],ratio:true},ctx:"simplifier",
+sol:"On divise les deux nombres par "+k+" : "+RT(a*k,b*k)+" = "+RT(a,b)+".",
+guide:[G("Par quel plus grand nombre peut-on diviser "+(a*k)+" et "+(b*k)+" ?",k,M(a*k+" = "+k+" \\times "+a)+" et "+M(b*k+" = "+k+" \\times "+b)+"."),{ask:"Ratio irréductible ? Réponds « a ; b ».",spec:{kind:"pair",values:[a,b],ratio:true},sol:RT(a,b)+"."}],
+traps:[TR(a/ b,"Un ratio s'écrit avec deux nombres : réponds « "+a+" ; "+b+" ».")]};},
+()=>{const c=pk([["une vinaigrette","d'huile","de vinaigre","cL",3,1],["un mortier","de sable","de ciment","seaux",4,1],["un sirop dilué","d'eau","de sirop","cL",7,1],["une peinture verte","de jaune","de bleu","L",2,3],["un cocktail de fruits","de jus d'orange","de jus d'ananas","cL",3,2]]),[,x,y,un,a,b]=c,k=R.int(2,12),rev=R.rand()<0.5;
+const given=rev?a*k:b*k,v=rev?b*k:a*k;
+return Qv("Pour "+c[0]+", les quantités "+x+" et "+y+" sont dans le ratio "+RT(a,b)+". On utilise "+M(given)+" "+un+" "+(rev?x:y)+". Combien de "+un+" "+(rev?y:x)+" faut-il ?",v,
+"Une part vaut "+M(given+" \\div "+(rev?a:b)+" = "+k)+" "+un+" ; il faut "+M((rev?b:a)+" \\times "+k+" = "+v)+" "+un+".",
+{ctx:"recette",guide:[G("Valeur d'une part ("+un+") ?",k,M(given+" \\div "+(rev?a:b)+" = "+k)+"."),G("Quantité cherchée ("+un+") ?",v,M((rev?b:a)+" \\times "+k+" = "+v)+".")],
+traps:[TR(rev?given*a/ b:given*b/ a,"Le ratio est "+a+" ∶ "+b+" dans l'ordre « "+x.replace(/^d(e |')/,"")+" : "+y.replace(/^d(e |')/,"")+" »."),TR(given+Math.abs(a-b),"Ce n'est pas une différence fixe : on multiplie chaque part par le même nombre.")]});},
 ],
 2:[
-()=>{const a=2*R.int(20,80),v=180-a/ 2;
-return QN("L'angle "+AG("xOy")+" mesure "+dg(a)+" ; "+M("[Oz)")+" est sa bissectrice et "+M("[Ot)")+" est la demi-droite opposée à "+M("[Ox)")+" ("+AG("xOt")+" est un angle plat). Combien mesure "+AG("zOt")+" (en degrés) ?",v,
-AG("xOz")+" = "+M(N(a)+" \\div 2 = "+N(a/ 2))+"° ; "+AG("xOt")+" = 180° : "+AG("zOt")+" = "+M("180 - "+N(a/ 2)+" = "+N(v))+"°.",
-{ctx:"angle-plat",guide:[GR(AG("xOz")+" ?",a/ 2,M(N(a/ 2))+"°."),GR(AG("zOt")+" ?",v,M(N(v))+"°.")],traps:[TR(180-a,"C'est l'angle yOt ; on mesure à partir de la bissectrice [Oz)."),TR(a/ 2,"C'est xOz ; zOt complète jusqu'à l'angle plat.")]});},
-()=>{let B,C;do{B=R.int(30,90);C=R.int(25,90);}while((180-B-C)%2||180-B-C<20);const A=180-B-C,v=A/ 2;
-return QN("Dans le triangle "+M("ABC")+", "+AG("ABC")+" = "+dg(B)+" et "+AG("ACB")+" = "+dg(C)+". La bissectrice de l'angle "+AG("BAC")+" coupe "+M("[BC]")+" en "+M("D")+". Combien mesure "+AG("BAD")+" (en degrés) ?",v,
-"Somme des angles : "+AG("BAC")+" = "+M("180 - "+B+" - "+C+" = "+A)+"°. La bissectrice le coupe en deux : "+M(A+" \\div 2 = "+v)+"°.",
-{ctx:"triangle",guide:[GR(AG("BAC")+" ?",A,M(A)+"°."),GR(AG("BAD")+" ?",v,M(v)+"°.")],traps:[TR(A,"C'est l'angle entier BAC ; la bissectrice le partage en deux."),TR((B+C)/ 2,"Calcule d'abord l'angle en A (somme des angles = 180°).")]});},
-()=>{const b=R.int(30,80),v=90-b;
-return QN("Le triangle "+M("ABC")+" est isocèle en "+M("A")+" et ses angles à la base mesurent "+dg(b)+". On trace la bissectrice de l'angle "+AG("BAC")+". Quelle est la mesure de chacun des deux angles qu'elle forme en "+M("A")+" (en degrés) ?",v,
-AG("BAC")+" = "+M("180 - 2 \\times "+b+" = "+(180-2*b))+"° ; sa bissectrice donne deux angles de "+M(N(v))+"°. (Dans un triangle isocèle, elle est aussi l'axe de symétrie.)",
-{ctx:"isocele",guide:[GR(AG("BAC")+" ?",180-2*b,M(180-2*b)+"°."),GR("Chaque moitié ?",v,M(N(v))+"°.")],traps:[TR(180-2*b,"C'est l'angle entier en A ; la bissectrice le coupe en deux."),TR(b/ 2,"C'est l'angle au sommet A qu'on partage, pas un angle de la base.")]});},
+()=>{const t=pk([[1,2,3],[2,3,5],[1,3,4],[2,3,4],[3,4,5],[1,2,5],[2,5,7]]),su=t[0]+t[1]+t[2],u=R.int(3,25)*2,Mt=su*u,i=R.int(0,2),nm=["premier","deuxième","troisième"][i];
+const c=pk([["Une coopérative de Bretagne partage","kg de pommes","entre trois épiceries"],["Un producteur de la Drôme répartit","kg d'abricots","entre trois marchés"],["Une boulangerie de "+ville()+" partage","kg de farine","entre trois fournées"]]);
+return Qv(c[0]+" "+M(N(Mt))+" "+c[1]+" "+c[2]+" selon le ratio "+RT(t[0],t[1],t[2])+". Quelle masse reçoit le "+nm+" (en kg) ?",t[i]*u,
+M(t[0]+" + "+t[1]+" + "+t[2]+" = "+su)+" parts ; une part : "+M(N(Mt)+" \\div "+su+" = "+N(u))+" kg ; le "+nm+" reçoit "+M(t[i]+" \\times "+N(u)+" = "+N(t[i]*u))+" kg.",
+{ctx:"trois",guide:[G("Nombre total de parts ?",su,M(t[0]+" + "+t[1]+" + "+t[2]+" = "+su)+"."),G("Une part (kg) ?",u,M(N(Mt)+" \\div "+su+" = "+N(u))+"."),G("Masse du "+nm+" (kg) ?",t[i]*u,M(t[i]+" \\times "+N(u)+" = "+N(t[i]*u))+".")],
+traps:[TR(Mt/ 3,"Le partage suit le ratio, il n'est pas égal."),TR(Mt*t[i]/ 10,"On divise par le nombre total de parts ("+su+"), pas par 10.")]});},
+()=>{const[a,b]=pk([[2,3],[3,5],[4,7],[3,4],[5,8],[2,5]]),u=R.int(3,15),tot=R.rand()<0.5,c=pk([["garçons","filles","Dans un collège de "+ville()+", le ratio garçons : filles est"],["élèves demi-pensionnaires","élèves externes","Dans une classe, le ratio demi-pensionnaires : externes est"],["billes rouges","billes bleues","Dans un sac, le ratio rouges : bleues est"]]),v=tot?(a+b)*u:b*u;
+return Qv(c[2]+" "+RT(a,b)+". Il y a "+M(a*u)+" "+c[0]+". "+(tot?"Combien y en a-t-il en tout ?":"Combien y a-t-il de "+c[1]+" ?"),v,
+M(a*u+" \\div "+a+" = "+u)+" par part ; "+(tot?M((a+b)+" \\times "+u+" = "+v)+" en tout.":M(b+" \\times "+u+" = "+v)+" "+c[1]+"."),
+{ctx:"partconnue",guide:[G("Combien vaut une part ?",u,M(a*u+" \\div "+a+" = "+u)+"."),G(tot?"Effectif total ?":"Nombre de "+c[1]+" ?",v,(tot?M((a+b)+" \\times "+u):M(b+" \\times "+u))+" "+M("= "+v)+".")],
+traps:[TR(a*u+b,"Le ratio n'ajoute pas "+b+" : chaque part vaut "+u+"."),TR(tot?b*u:(a+b)*u,tot?"Ajoute aussi les "+c[0]+".":"On demande seulement les "+c[1]+".")]});},
+()=>{const g=R.int(2,6),[a,b]=pk([[2,3],[3,4],[3,5],[4,5],[5,6]]),x=a*g,y=b*g,u=R.int(3,20)*5,S0=(a+b)*u,old=R.rand()<0.5;
+const c=pk([["Deux sœurs de "+x+" et "+y+" ans se partagent "+M(N(S0))+" € proportionnellement à leur âge.","la plus âgée","la plus jeune"],["Deux amis ont payé "+x+" € et "+y+" € un billet de loterie qui gagne "+M(N(S0))+" €. Ils partagent le gain proportionnellement à leur mise.","celui qui a payé "+y+" €","celui qui a payé "+x+" €"]]);
+const v=(old?b:a)*u;
+return Qv(c[0]+" Combien reçoit "+(old?c[1]:c[2])+" (en €) ?",v,"Ratio "+RT(x,y)+" = "+RT(a,b)+" ; "+(a+b)+" parts de "+M(N(S0)+" \\div "+(a+b)+" = "+N(u))+" € ; part : "+M((old?b:a)+" \\times "+N(u)+" = "+N(v))+" €.",
+{ctx:"ages",guide:[G("Ratio simplifié "+x+" ∶ "+y+" = "+a+" ∶ … ?",b,RT(x,y)+" = "+RT(a,b)+" (on divise par "+g+")."),G("Valeur d'une part (en €) ?",u,M(N(S0)+" \\div "+(a+b)+" = "+N(u))+" €."),G("Part demandée (en €) ?",v,M((old?b:a)+" \\times "+N(u)+" = "+N(v))+" €.")],
+traps:[TR(S0/ 2,"Le partage est proportionnel, pas égal."),TR((old?a:b)*u,"C'est l'autre part.")]});},
 ],
 3:[
-()=>{let a,b;do{a=2*R.int(15,60);b=2*R.int(15,60);}while(a+b>=178||(a+b)%2);const v=(a+b)/ 2;
-return QN("Les angles "+AG("xOy")+" = "+dg(a)+" et "+AG("yOt")+" = "+dg(b)+" ont le même sommet "+M("O")+" et le côté "+M("[Oy)")+" en commun, de part et d'autre de ce côté. "+M("[Ou)")+" est la bissectrice de "+AG("xOy")+" et "+M("[Ov)")+" celle de "+AG("yOt")+". Combien mesure "+AG("uOv")+" (en degrés) ?",v,
-AG("uOy")+" = "+M(N(a/ 2))+"° et "+AG("yOv")+" = "+M(N(b/ 2))+"° : "+AG("uOv")+" = "+M(N(a/ 2)+" + "+N(b/ 2)+" = "+N(v))+"°, la moitié de "+AG("xOt")+".",
-{ctx:"deux-bissectrices",guide:[GR(AG("uOy")+" ?",a/ 2,M(N(a/ 2))+"°."),GR(AG("yOv")+" ?",b/ 2,M(N(b/ 2))+"°."),GR(AG("uOv")+" ?",v,M(N(v))+"°.")],traps:[TR(a+b,"Chaque bissectrice ne garde que la moitié de son angle."),TR(Math.abs(a-b)/ 2,"Les deux moitiés sont de part et d'autre de [Oy) : on les additionne.")]});},
-()=>{const b=R.int(25,80);let c;do c=R.int(5,b-5);while(c===b-c);const v=2*b-c;
-return QN("Dans l'angle "+AG("xOy")+", on trace la bissectrice "+M("[Oz)")+" ; "+AG("zOy")+" = "+dg(b)+". Une demi-droite "+M("[Ot)")+" est entre "+M("[Ox)")+" et "+M("[Oz)")+", avec "+AG("xOt")+" = "+dg(c)+". Combien mesure "+AG("tOy")+" (en degrés) ?",v,
-AG("xOy")+" = "+M("2 \\times "+b+" = "+2*b)+"° ; "+AG("tOy")+" = "+M(2*b+" - "+c+" = "+v)+"°.",
-{ctx:"trois-demi-droites",guide:[GR(AG("xOy")+" ?",2*b,M(2*b)+"°."),GR(AG("tOy")+" ?",v,M(v)+"°.")],traps:[TR(b-c,"C'est l'angle tOz ; ajoute encore zOy."),TR(b+c,"[Ot) est entre [Ox) et [Oz) : tOy = xOy − xOt.")]});},
-()=>{const a=4*R.int(8,40),v=(3*a)/ 4;
-return QN("L'angle "+AG("xOy")+" mesure "+dg(a)+". On trace sa bissectrice "+M("[Oz)")+", puis la bissectrice "+M("[Ow)")+" de l'angle "+AG("xOz")+". Combien mesure "+AG("wOy")+" (en degrés) ?",v,
-AG("xOz")+" = "+M(N(a/ 2))+"°, "+AG("xOw")+" = "+M(N(a/ 4))+"° ; "+AG("wOy")+" = "+M(N(a)+" - "+N(a/ 4)+" = "+N(v))+"°.",
-{ctx:"bissectrice-de-bissectrice",guide:[GR(AG("xOz")+" ?",a/ 2,M(N(a/ 2))+"°."),GR(AG("xOw")+" ?",a/ 4,M(N(a/ 4))+"°."),GR(AG("wOy")+" ?",v,M(N(v))+"°.")],traps:[TR(a/ 4,"C'est xOw ; on demande wOy."),TR(a/ 2,"[Ow) n'est pas la bissectrice de xOy, mais celle de xOz.")]});},
+()=>{const[a,b]=pk([[3,5],[4,7],[2,5],[5,8],[3,8],[5,9]]),u=R.int(4,30),d=(b-a)*u,S0=(a+b)*u;
+return Qv("Une somme est partagée selon le ratio "+RT(a,b)+". La plus grande part dépasse la plus petite de "+M(N(d))+" €. Quelle est la somme partagée (en €) ?",S0,
+"L'écart correspond à "+M(b+" - "+a+" = "+(b-a))+" parts, donc une part vaut "+M(N(d)+" \\div "+(b-a)+" = "+N(u))+" € ; la somme est "+M((a+b)+" \\times "+N(u)+" = "+N(S0))+" €.",
+{ctx:"ecart",guide:[G("L'écart correspond à combien de parts ?",b-a,M(b+" - "+a+" = "+(b-a))+"."),G("Valeur d'une part (en €) ?",u,M(N(d)+" \\div "+(b-a)+" = "+N(u))+" €."),G("Somme partagée (en €) ?",S0,M((a+b)+" \\times "+N(u)+" = "+N(S0))+" €.")],
+traps:[TR(d*(a+b),"Divise d'abord l'écart par le nombre de parts d'écart ("+(b-a)+")."),TR(b*u,"C'est seulement la plus grande part.")]});},
+()=>{const[a,b]=pk([[2,3],[1,4],[3,5],[3,7],[1,3],[5,7],[2,7]]),c=pk([["garçons","filles","Dans une classe"],["élèves qui mangent à la cantine","élèves qui rentrent chez eux","Dans un collège de "+ville()],["voitures électriques","voitures thermiques","Sur un parking de "+ville()]]),pct=100%(a+b)===0&&R.rand()<0.5,v=pct?100*b/(a+b):b/(a+b);
+return Qv(c[2]+", le ratio "+c[0]+" : "+c[1]+" est "+RT(a,b)+". "+(pct?"Quel pourcentage du total représentent les "+c[1]+" ?":"Quelle fraction du total représentent les "+c[1]+" ? (fraction)"),v,
+"Sur "+M(a+" + "+b+" = "+(a+b))+" parts, "+b+" sont des "+c[1]+" : "+M("\\frac{"+b+"}{"+(a+b)+"}")+(pct?" "+M("= "+N(v)+"\\,\\%"):"")+".",
+{ctx:"fraction",guide:[G("Nombre total de parts ?",a+b,M(a+" + "+b+" = "+(a+b))+"."),G(pct?"Pourcentage ?":"Fraction du total ?",v,M("\\frac{"+b+"}{"+(a+b)+"}")+(pct?" = "+N(v)+" %":"")+".")],
+traps:[TR(pct?100*b/ a:b/ a,"Le ratio compare les deux groupes ; ici on compare au total ("+(a+b)+" parts)."),TR(pct?100*a/(a+b):a/(a+b),"C'est la part des "+c[0]+".")]});},
+()=>{const[a,b]=pk([[2,3],[1,2],[3,4],[2,5],[3,2]]),uj=R.int(2,8),ub=uj+pk([-2,-1,1,2,3]);if(ub<1||ub===uj)return null;
+const J=a*uj,B=b*ub,m=Math.min(uj,ub),v=(a+b)*m;
+return Qv("Pour obtenir du vert, on mélange du jaune et du bleu dans le ratio "+RT(a,b)+". On dispose de "+M(J)+" L de jaune et de "+M(B)+" L de bleu. Quelle quantité maximale de vert peut-on préparer (en L) ?",v,
+"Le jaune permet "+M(J+" \\div "+a+" = "+uj)+" lots, le bleu "+M(B+" \\div "+b+" = "+ub)+" lots : on peut en faire "+m+", soit "+M((a+b)+" \\times "+m+" = "+v)+" L.",
+{ctx:"melange",guide:[G("Nombre de « parts » possibles avec le jaune ("+J+" ÷ "+a+") ?",uj,M(uj)+"."),G("Avec le bleu ("+B+" ÷ "+b+") ?",ub,M(ub)+"."),G("Quantité maximale de vert (L) ?",v,"On est limité à "+m+" : "+M((a+b)+" \\times "+m+" = "+v)+" L.")],
+traps:[TR(J+B,"On ne peut pas tout utiliser : il faut respecter le ratio "+a+" ∶ "+b+"."),TR((a+b)*Math.max(uj,ub),"La couleur qui manque le plus limite la quantité.")]});},
+],
+};
+const RATPROB=[()=>{
+const cx=pk(["associees","patisserie","beton","cagnotte"]);
+if(cx==="associees"){
+const t=pk([[2,3,5],[1,2,3],[3,4,5],[2,3,4],[1,3,4],[2,5,6]]),k=R.int(2,6)*1000,su=t[0]+t[1]+t[2],u=R.int(2,9)*50,B=su*u;
+return Object.assign(Pb("Trois associées d'une entreprise de "+ville()+" ont apporté "+M(N(t[0]*k))+" €, "+M(N(t[1]*k))+" € et "+M(N(t[2]*k))+" €. Elles partagent un bénéfice de "+M(N(B))+" € proportionnellement à leurs apports.",
+[["a) Part de la première (€)",t[0]*u],["b) Part de la deuxième (€)",t[1]*u],["c) Part de la troisième (€)",t[2]*u]],
+["Simplifie le ratio des apports : "+t.join(" ∶ ")+".","Une part vaut "+N(B).replace("\\,"," ")+" ÷ "+su+"."],
+"Ratio "+RT(t[0],t[1],t[2])+", "+su+" parts de "+M(N(u))+" € : "+M(N(t[0]*u))+" €, "+M(N(t[1]*u))+" € et "+M(N(t[2]*u))+" €."),{ctx:cx});
+}
+if(cx==="patisserie"){
+const[pate,ing,t]=pk([["une pâte sablée",["farine","beurre","sucre"],[4,2,1]],["une pâte brisée",["farine","beurre","eau"],[4,2,1]],["un crumble",["farine","beurre","sucre"],[3,2,2]],["une pâte à cookies",["farine","beurre","sucre"],[5,3,2]]]),su=t[0]+t[1]+t[2],u=10*R.int(6,20),Tm=su*u;
+return Object.assign(Pb("Pour "+pate+", un pâtissier de "+ville()+" mélange "+ing.join(", ").replace(/, ([^,]*)$/," et $1")+" au ratio "+RT(t[0],t[1],t[2])+" (en masse). Il prépare "+M(N(Tm))+" g de pâte.",
+[["a) Masse de "+ing[0]+" (g)",t[0]*u],["b) Masse de "+ing[1]+" (g)",t[1]*u],["c) Masse de "+ing[2]+" (g)",t[2]*u]],
+["Le ratio "+t.join(" ∶ ")+" fait "+su+" parts en tout.","Une part pèse "+Tm+" ÷ "+su+" g."],
+su+" parts de "+M(N(Tm)+" \\div "+su+" = "+u)+" g : "+ing.map((x,i)=>x+" "+M(t[i]+" \\times "+u+" = "+t[i]*u)+" g").join(", ")+"."),{ctx:cx});
+}
+if(cx==="beton"){
+const t=pk([[1,2,3],[1,2,4],[1,3,5],[2,3,5]]),su=t[0]+t[1]+t[2],u=10*R.int(5,40),Tm=su*u;
+return Object.assign(Pb("Pour couler une dalle de terrasse, un maçon de "+ville()+" mélange ciment, sable et gravier au ratio "+RT(t[0],t[1],t[2])+" (en masse). Il lui faut "+M(N(Tm))+" kg de mélange sec.",
+[["a) Masse de ciment (kg)",t[0]*u],["b) Masse de sable (kg)",t[1]*u],["c) Masse de gravier (kg)",t[2]*u]],
+["Additionne les nombres du ratio : "+su+" parts.","Une part pèse "+Tm+" ÷ "+su+" kg."],
+su+" parts de "+M(N(Tm)+" \\div "+su+" = "+u)+" kg : ciment "+M(N(t[0]*u))+" kg, sable "+M(N(t[1]*u))+" kg, gravier "+M(N(t[2]*u))+" kg."),{ctx:cx});
+}
+const m=pk([[2,3,5],[1,2,2],[3,3,4],[2,4,6],[1,4,5]]),su=m[0]+m[1]+m[2],u=R.int(3,40)*10,G=su*u,noms=pk([["Inès","Tom","Lina"],["Jules","Maël","Sarah"],["Emma","Noah","Jade"]]);
+return Object.assign(Pb(noms[0]+", "+noms[1]+" et "+noms[2]+" ont acheté ensemble un ticket de tombola de la fête de leur village, en payant "+m[0]+" €, "+m[1]+" € et "+m[2]+" €. Le ticket gagne un bon d'achat de "+M(N(G))+" €, partagé proportionnellement aux mises.",
+[["a) Part de "+noms[0]+" (€)",m[0]*u],["b) Part de "+noms[2]+" (€)",m[2]*u],["c) Écart entre la plus grande et la plus petite part (€)",(Math.max(...m)-Math.min(...m))*u]],
+["Ratio des mises : "+m.join(" ∶ ")+", soit "+su+" parts.","Une part vaut "+G+" ÷ "+su+" €."],
+su+" parts de "+M(N(G)+" \\div "+su+" = "+u)+" € : "+noms[0]+" "+M(N(m[0]*u))+" €, "+noms[1]+" "+M(N(m[1]*u))+" €, "+noms[2]+" "+M(N(m[2]*u))+" € ; écart "+M(N((Math.max(...m)-Math.min(...m))*u))+" €."),{ctx:cx});
+}];
+
+
+
+const TRI=[["A","B","C","I","J","K"],["E","F","G","M","N","P"],["R","S","T","K","L","U"]];
+const triFig=(L,o={})=>{
+const X={A:[150+(o.dx||0),18],B:[28,182],C:[300,172]},mid=(p,q)=>[(p[0]+q[0])/ 2,(p[1]+q[1])/ 2];
+X.I=mid(X.A,X.B);X.J=mid(X.A,X.C);X.K=mid(X.B,X.C);
+const seg=(p,q,cls="f-line",extra="")=>'<line x1="'+X[p][0]+'" y1="'+X[p][1]+'" x2="'+X[q][0]+'" y2="'+X[q][1]+'" class="'+cls+'"'+extra+"/>";
+const tick=(p,q,n)=>{const m=mid(X[p],X[q]),dx=X[q][0]-X[p][0],dy=X[q][1]-X[p][1],l=Math.hypot(dx,dy),ux=-dy/ l,uy=dx/ l,tx=dx/ l,ty=dy/ l;let g="";
+for(let k=0;k<n;k++){const off=(k-(n-1)/ 2)*4;g+='<line x1="'+(m[0]+tx*off-ux*6)+'" y1="'+(m[1]+ty*off-uy*6)+'" x2="'+(m[0]+tx*off+ux*6)+'" y2="'+(m[1]+ty*off+uy*6)+'" class="f-accent" stroke-width="1.6"/>';}return g;};
+const lab=(t,x,y)=>'<text x="'+x+'" y="'+y+'" class="f-txt" font-size="15" text-anchor="middle">'+t+"</text>";
+const vlab=(p,q,t,side=1,at=0.5)=>{const m=[X[p][0]+(X[q][0]-X[p][0])*at,X[p][1]+(X[q][1]-X[p][1])*at],dx=X[q][0]-X[p][0],dy=X[q][1]-X[p][1],l=Math.hypot(dx,dy),o=(16+14*Math.abs(dy/ l))*side;return'<text x="'+(m[0]-dy/ l*o)+'" y="'+(m[1]+dx/ l*o+5)+'" class="'+(/\?/.test(t)?"f-accent f-txt":"f-txt")+'" font-size="14" text-anchor="middle">'+t+"</text>";};
+let g='<polygon points="'+["A","B","C"].map((p)=>X[p].join(",")).join(" ")+'" class="f-shape"/>';
+(o.segs||[]).forEach(([p,q,dash])=>(g+=seg(p,q,"f-blue",dash?' stroke-dasharray="5 4" stroke-width="1.8"':' stroke-width="2"')));
+(o.ticks||[]).forEach(([p,q,n])=>(g+=tick(p,q,n)));
+(o.pts||[]).forEach((p)=>(g+='<circle cx="'+X[p][0]+'" cy="'+X[p][1]+'" r="3" class="f-dot"/>'));
+const off={A:[0,-4],B:[-12,14],C:[12,12],I:[-14,0],J:[14,0],K:[0,22]};
+["A","B","C",...(o.pts||[])].forEach((p)=>(g+=lab(L["ABCIJK".indexOf(p)],X[p][0]+off[p][0],X[p][1]+off[p][1])));
+(o.vals||[]).forEach(([p,q,t,side,at])=>(g+=vlab(p,q,t,side,at)));
+return'<svg class="fig" viewBox="0 0 330 '+(o.pts&&o.pts.includes("K")?214:204)+'" role="img" aria-label="triangle et milieux">'+g+"</svg>";
+};
+const sq=(a,b)=>"["+a+b+"]",dr=(a,b)=>"("+a+b+")";
+const MI={
+1:[
+()=>{const L=pk(TRI),[A,B,C,I,J]=L,bc=R.int(5,30)+pk([0,0,0.4,0.6]),v=bc/ 2;
+return Qv(M(I)+" et "+M(J)+" sont les milieux des côtés "+M(sq(A,B))+" et "+M(sq(A,C))+" du triangle "+M(A+B+C)+", et "+M(B+C+" = "+N(bc))+" cm. Calcule "+M(I+J)+" (en cm).",v,
+"La droite des milieux : le segment qui joint les milieux de deux côtés mesure la moitié du troisième côté. "+M(I+J+" = "+N(bc)+" \\div 2 = "+N(v))+" cm.",
+{ctx:"moitie",fig:triFig(L,{pts:["I","J"],segs:[["I","J"]],ticks:[["A","I",1],["I","B",1],["A","J",2],["J","C",2]],vals:[["B","C",N(bc).replace("{,}",",")+" cm",1]]}),
+guide:[G(M(I+J)+" est-il la moitié ou le double de "+M(B+C)+" ? Coefficient (nombre par lequel on multiplie "+M(B+C)+") :",0.5,"La moitié : "+M(I+J+" = \\frac{1}{2}\\,"+B+C)+"."),G(M(I+J)+" (en cm) ?",v,M(N(bc)+" \\div 2 = "+N(v))+".")],
+traps:[TR(2*bc,"Le segment des milieux est plus court : c'est la moitié."),TR(bc,"Le segment des milieux mesure la moitié du troisième côté.")]});},
+()=>{const L=pk(TRI),[A,B,C,I,J]=L,ij=R.int(3,19)+pk([0,0,0.5,0.25]),v=2*ij;
+return Qv("Dans le triangle "+M(A+B+C)+", "+M(I)+" est le milieu de "+M(sq(A,B))+" et "+M(J)+" celui de "+M(sq(A,C))+". On mesure "+M(I+J+" = "+N(ij))+" cm. Quelle est la longueur "+M(B+C)+" (en cm) ?",v,
+M(I+J+" = \\frac{1}{2}\\,"+B+C)+", donc "+M(B+C+" = 2 \\times "+N(ij)+" = "+N(v))+" cm.",
+{ctx:"double",fig:triFig(L,{pts:["I","J"],segs:[["I","J"]],ticks:[["A","I",1],["I","B",1],["A","J",2],["J","C",2]],vals:[["I","J",N(ij).replace("{,}",",")+" cm",-1]]}),
+guide:[G("Par combien multiplie-t-on "+M(I+J)+" pour obtenir "+M(B+C)+" ?",2,M(B+C+" = 2 \\times "+I+J)+"."),G(M(B+C)+" (en cm) ?",v,M("2 \\times "+N(ij)+" = "+N(v))+".")],
+traps:[TR(ij/ 2,I+J+" est la moitié de "+B+C+" : "+B+C+" est donc le double."),TR(ij+2,"On multiplie par 2, on n'ajoute pas 2.")]});},
+()=>{const L=pk(TRI),[A,B,C,I,J,K]=L,a=R.int(6,20),b=R.int(6,20),c=R.int(Math.abs(a-b)+2,a+b-2),P0=a+b+c,v=P0/ 2;
+return Qv(M(I)+", "+M(J)+" et "+M(K)+" sont les milieux des côtés "+M(sq(A,B))+", "+M(sq(A,C))+" et "+M(sq(B,C))+" du triangle "+M(A+B+C)+", avec "+M(A+B+" = "+a)+" cm, "+M(A+C+" = "+b)+" cm et "+M(B+C+" = "+c)+" cm. Quel est le périmètre du triangle "+M(I+J+K)+" (en cm) ?",v,
+"Chaque côté de "+M(I+J+K)+" mesure la moitié d'un côté de "+M(A+B+C)+" : le périmètre est la moitié de "+M(a+" + "+b+" + "+c+" = "+P0)+", soit "+M(N(v))+" cm.",
+{ctx:"perimetre",fig:triFig(L,{pts:["I","J","K"],segs:[["I","J"],["J","K"],["K","I"]],ticks:[["A","I",1],["I","B",1],["A","J",2],["J","C",2],["B","K",3],["K","C",3]]}),
+guide:[G("Périmètre de "+M(A+B+C)+" (cm) ?",P0,M(a+" + "+b+" + "+c+" = "+P0)+"."),G("Périmètre de "+M(I+J+K)+" (cm) ?",v,"La moitié : "+M(N(v))+".")],
+traps:[TR(P0,"Chaque côté du petit triangle est la moitié d'un côté du grand."),TR(P0/ 4,"Les longueurs sont divisées par 2 (ce sont les aires qui sont divisées par 4).")]});},
+],
+2:[
+()=>{const L=pk(TRI),[A,B,C,I,J]=L,ac=R.int(6,30)+pk([0,0,0.4]),v=ac/ 2;
+return Qv("Dans le triangle "+M(A+B+C)+", "+M(I)+" est le milieu de "+M(sq(A,B))+". La parallèle à "+M(dr(B,C))+" passant par "+M(I)+" coupe "+M(sq(A,C))+" en "+M(J)+". On sait que "+M(A+C+" = "+N(ac))+" cm. Calcule "+M(A+J)+" (en cm).",v,
+"Une droite qui passe par le milieu d'un côté et qui est parallèle à un deuxième côté coupe le troisième côté en son milieu : "+M(J)+" est le milieu de "+M(sq(A,C))+", donc "+M(A+J+" = "+N(ac)+" \\div 2 = "+N(v))+" cm.",
+{ctx:"parallele",fig:triFig(L,{pts:["I","J"],segs:[["I","J",true]],ticks:[["A","I",1],["I","B",1]],vals:[["A","C",N(ac).replace("{,}",",")+" cm",-1,0.3]]}),
+guide:[G("D'après le théorème, "+M(J)+" est le milieu de "+M(sq(A,C))+". Quelle fraction de "+M(A+C)+" vaut "+M(A+J)+" ? (décimal)",0.5,"La moitié."),G(M(A+J)+" (en cm) ?",v,M(N(ac)+" \\div 2 = "+N(v))+".")],
+traps:[TR(ac,M(J)+" est le milieu : "+A+J+" est la moitié de "+A+C+"."),TR(2*ac,"On prend la moitié, pas le double.")]});},
+()=>{const L=pk(TRI),[A,B,C,I,J]=L,bc=R.int(8,30),v=bc/ 2;
+return Qv("Dans le triangle "+M(A+B+C)+", la droite passant par le milieu "+M(I)+" de "+M(sq(A,B))+" et parallèle à "+M(dr(B,C))+" coupe "+M(sq(A,C))+" en "+M(J)+". Sachant que "+M(B+C+" = "+bc)+" cm, calcule "+M(I+J)+" (en cm).",v,
+"D'abord, "+M(J)+" est le milieu de "+M(sq(A,C))+" (parallèle passant par un milieu). Puis "+M(I+J+" = \\frac{1}{2}\\,"+B+C+" = "+N(v))+" cm.",
+{ctx:"deuxtheoremes",fig:triFig(L,{pts:["I","J"],segs:[["I","J",true]],ticks:[["A","I",1],["I","B",1]],vals:[["B","C",bc+" cm",1]]}),
+guide:[G("Combien de milieux de côtés a-t-on maintenant ("+M(I)+" et "+M(J)+") ?",2,M(J)+" est aussi un milieu, d'après le premier théorème."),G(M(I+J)+" (en cm) ?",v,M(bc+" \\div 2 = "+N(v))+".")],
+traps:[TR(bc,"Le segment qui joint deux milieux mesure la moitié du troisième côté."),TR(2*bc,"La moitié, pas le double.")]});},
+()=>{const p=R.int(6,24),q=R.int(6,24),v=p+q,Q=pk([["A","B","C","D","I","J","K","L"],["E","F","G","H","M","N","P","R"]]);
+const X={A:[40,40],B:[250,22],C:[300,170],D:[70,190]},mid=(a,b)=>[(X[a][0]+X[b][0])/ 2,(X[a][1]+X[b][1])/ 2],Mi=[mid("A","B"),mid("B","C"),mid("C","D"),mid("D","A")];
+let g='<polygon points="'+["A","B","C","D"].map((k)=>X[k].join(",")).join(" ")+'" class="f-shape"/>'+'<line x1="40" y1="40" x2="300" y2="170" class="f-line" stroke-dasharray="5 4"/><line x1="250" y1="22" x2="70" y2="190" class="f-line" stroke-dasharray="5 4"/>';
+g+='<polygon points="'+Mi.map((m)=>m.join(",")).join(" ")+'" fill="none" class="f-blue" stroke-width="2"/>';
+const off=[[-12,-8],[14,2],[6,18],[-16,4]],vo=[[-12,-6],[14,-4],[14,14],[-14,14]];
+["A","B","C","D"].forEach((k,i)=>(g+='<text x="'+(X[k][0]+vo[i][0])+'" y="'+(X[k][1]+vo[i][1])+'" class="f-txt" font-size="15" text-anchor="middle">'+Q[i]+"</text>"));
+Mi.forEach((m,i)=>(g+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="3" class="f-dot"/><text x="'+(m[0]+off[i][0])+'" y="'+(m[1]+off[i][1])+'" class="f-txt" font-size="15" text-anchor="middle">'+Q[4+i]+"</text>"));
+const fig='<svg class="fig" viewBox="0 0 330 214" role="img" aria-label="quadrilatère, ses diagonales et les milieux de ses côtés">'+g+"</svg>";
+const[qa,qb,qc,qd,qi,qj,qk,ql]=Q;
+return Qv(M(qi)+", "+M(qj)+", "+M(qk)+", "+M(ql)+" sont les milieux des côtés "+M(sq(qa,qb))+", "+M(sq(qb,qc))+", "+M(sq(qc,qd))+", "+M(sq(qd,qa))+" du quadrilatère "+M(qa+qb+qc+qd)+". Ses diagonales mesurent "+M(qa+qc+" = "+p)+" cm et "+M(qb+qd+" = "+q)+" cm. Quel est le périmètre de "+M(qi+qj+qk+ql)+" (en cm) ?",v,
+"Dans le triangle "+M(qa+qb+qc)+", "+M(qi+qj+" = \\frac{1}{2}\\,"+qa+qc)+" ; de même "+M(qk+ql+" = \\frac{1}{2}\\,"+qa+qc)+", et "+M(qj+qk+" = "+ql+qi+" = \\frac{1}{2}\\,"+qb+qd)+". Périmètre : "+M(qa+qc+" + "+qb+qd+" = "+v)+" cm.",
+{ctx:"quadrilatere",fig,guide:[G(M(qi+qj)+" (dans le triangle "+M(qa+qb+qc)+") en cm ?",p/ 2,M("\\frac{1}{2} \\times "+p+" = "+N(p/ 2))+"."),G(M(qj+qk)+" (dans le triangle "+M(qb+qc+qd)+") en cm ?",q/ 2,M(N(q/ 2))+"."),G("Périmètre de "+M(qi+qj+qk+ql)+" (cm) ?",v,M("2 \\times "+N(p/ 2)+" + 2 \\times "+N(q/ 2)+" = "+v)+".")],
+traps:[TR(v/ 2,"Il y a deux segments égaux à la moitié de chaque diagonale."),TR(2*v,"Chaque côté de "+qi+qj+qk+ql+" est la moitié d'une diagonale.")]});},
+],
+3:[
+()=>{const L=pk(TRI),[A,B,C,I,J]=L,x=R.int(2,9),p=R.int(2,5),q=R.int(1,9),d=pk([1,2,3,-1]),r=2*p+d,s=2*(p*x+q)-r*x;
+if(r<=0||s===0)return null;
+const bcT=r+"x "+(s>0?"+ "+s:"- "+-s);
+return Qv("Dans le triangle "+M(A+B+C)+", "+M(I)+" et "+M(J)+" sont les milieux de "+M(sq(A,B))+" et "+M(sq(A,C))+". On a "+M(I+J+" = "+p+"x + "+q)+" et "+M(B+C+" = "+bcT)+" (en cm). Trouve "+M("x")+".",x,
+M(B+C+" = 2\\,"+I+J)+" donne "+M(bcT+" = 2("+p+"x + "+q+") = "+2*p+"x + "+2*q)+", donc "+M((r-2*p)+"x = "+(2*q-s))+" et "+M("x = "+x)+".",
+{ctx:"equation",fig:triFig(L,{pts:["I","J"],segs:[["I","J"]],ticks:[["A","I",1],["I","B",1],["A","J",2],["J","C",2]]}),
+guide:[{ask:"Écris "+M("2 \\times "+I+J)+" en fonction de "+M("x")+" (développé).",spec:{kind:"expr",expr:2*p+"x+"+2*q},sol:M(2*p+"x + "+2*q)+"."},G("Résous "+M(bcT+" = "+2*p+"x + "+2*q)+" : "+M("x")+" = ?",x,M("x = "+x)+".")],
+traps:[TR((2*q-s)/(r-2*p)===x?(q-s)/(r-p):-x,"Utilise "+B+C+" = 2 "+I+J+", pas "+B+C+" = "+I+J+"."),TR((q-s)/(r-p),"La relation est "+B+C+" = 2 × "+I+J+".")]});},
+()=>{const L=pk(TRI),[A,B,C,I,J]=L,S0=R.int(3,40)+pk([0,0,0.5]),up=R.rand()<0.5,v=up?4*S0:S0/ 4,big=up?S0:4*S0;
+return Qv("Dans le triangle "+M(A+B+C)+", "+M(I)+" et "+M(J)+" sont les milieux de "+M(sq(A,B))+" et "+M(sq(A,C))+". "+(up?"Le triangle "+M(A+I+J)+" a une aire de "+M(N(S0))+" cm². Quelle est l'aire du triangle "+M(A+B+C)+" (en cm²) ?":"Le triangle "+M(A+B+C)+" a une aire de "+M(N(big))+" cm². Quelle est l'aire du triangle "+M(A+I+J)+" (en cm²) ?"),v,
+M(A+I+J)+" est une réduction de "+M(A+B+C)+" de rapport "+M("\\frac{1}{2}")+" (côtés deux fois plus courts, "+M(dr(I,J)+" \\parallel "+dr(B,C))+") ; les aires sont multipliées par "+M("\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}")+". "+(up?M(N(S0)+" \\times 4 = "+N(v)):M(N(big)+" \\div 4 = "+N(v)))+" cm².",
+{ctx:"aire",fig:triFig(L,{pts:["I","J"],segs:[["I","J"]],ticks:[["A","I",1],["I","B",1],["A","J",2],["J","C",2]]}),
+guide:[G("Rapport de réduction des longueurs (de "+M(A+B+C)+" à "+M(A+I+J)+") ?",0.5,M("\\frac{1}{2}")+"."),G("Par quel nombre les aires sont-elles divisées ?",4,M("2^2 = 4")+"."),G("Aire demandée (cm²) ?",v,M(N(v))+" cm².")],
+traps:[TR(up?2*S0:big/ 2,"Les longueurs sont divisées par 2 ; les aires, par 2² = 4."),TR(up?S0+4:big-4,"On multiplie ou on divise par 4.")]});},
+()=>{const L=pk(TRI),[A,B,C,I,J,K]=L,a=R.int(6,24),c=R.int(6,24),b=R.int(Math.abs(a-c)+2,a+c-2),v=a+c;
+return Qv("Dans le triangle "+M(A+B+C)+", "+M(I)+", "+M(J)+", "+M(K)+" sont les milieux de "+M(sq(A,B))+", "+M(sq(A,C))+" et "+M(sq(B,C))+". "+M(A+B+" = "+a)+" cm, "+M(A+C+" = "+b)+" cm, "+M(B+C+" = "+c)+" cm. Quel est le périmètre du parallélogramme "+M(B+I+J+K)+" (en cm) ?",v,
+M(B+I+" = "+N(a/ 2))+", "+M(I+J+" = \\frac{1}{2}\\,"+B+C+" = "+N(c/ 2))+", "+M(J+K+" = \\frac{1}{2}\\,"+A+B+" = "+N(a/ 2))+", "+M(K+B+" = "+N(c/ 2))+" : périmètre "+M(N(v))+" cm.",
+{ctx:"parallelogramme",fig:triFig(L,{pts:["I","J","K"],segs:[["I","J"],["J","K"]],ticks:[["A","I",1],["I","B",1],["A","J",2],["J","C",2],["B","K",3],["K","C",3]]}),
+guide:[G(M(B+I)+" et "+M(J+K)+" (en cm) ?",a/ 2,M(N(a/ 2))+" : moitiés de "+M(A+B)+"."),G(M(I+J)+" et "+M(B+K)+" (en cm) ?",c/ 2,M(N(c/ 2))+" : moitiés de "+M(B+C)+"."),G("Périmètre (cm) ?",v,M("2 \\times "+N(a/ 2)+" + 2 \\times "+N(c/ 2)+" = "+v)+".")],
+traps:[TR((a+b+c)/ 2,"C'est le périmètre du triangle des milieux ; ici le quadrilatère a deux côtés sur "+B+I+" et "+B+K+"."),TR(2*(a+c),"Chaque côté du parallélogramme est une moitié de côté du triangle.")]});},
 ],
 };
 
 
-const SORTIES=["Musée","Zoo","Cinéma","Piscine","Château","Parc","Ferme","Théâtre","Port","Cirque","Jardin","Grotte"];
-const table=()=>{const names=shuffle(SORTIES.slice()).slice(0,6);return names.map((n)=>({n,p:R.int(4,30),d:pk([1,1.5,2,2.5,3,3.5,4]),k:R.int(5,60),e:R.int(2,5)}));};
-const tabT=(rows)=>M("\\begin{array}{l|c|c|c|c} \\text{Sortie} & \\text{Prix (€)} & \\text{Durée (h)} & \\text{Dist. (km)} & \\text{Note} \\\\ \\hline "+rows.map((r)=>"\\text{"+r.n+"} & "+r.p+" & "+N(r.d)+" & "+r.k+" & "+r.e).join(" \\\\ ")+" \\end{array}");
-const INTRO="Une classe compare des sorties (note des élèves sur 5) :<br>";
-const ok2=(c,n=6)=>c>=2&&c<=n-1;
-const FI={
+const sgn=(n)=>(n<0?" - "+Math.abs(n):" + "+n);
+const mono=(c,v,first)=>{const a=Math.abs(c),s0=c<0?(first?"-":" - "):first?"":" + ";return s0+(v?(a===1?"":a)+v:a);};
+const sumT=(T)=>T.map(([c,v],i)=>mono(c,v,i===0)).join("");
+const SE={
 1:[
-()=>{let rows,s,v;do{rows=table();s=pk([10,12,15,20]);v=rows.filter((r)=>r.p<s).length;}while(!ok2(v));
-return QN(INTRO+tabT(rows)+"<br>Combien de sorties coûtent moins de "+M(s)+" € ?",v,"On garde les prix inférieurs à "+M(s)+" : "+rows.filter((r)=>r.p<s).map((r)=>r.n+" ("+r.p+" €)").join(", ")+", soit "+M(v)+".",
-{shownOk:true,ctx:"un-critere",guide:[GR("Nombre de sorties à moins de "+M(s)+" € ?",v,M(v)+".")],traps:[TR(6-v,"Ce sont celles qui coûtent "+s+" € ou plus."),TR(rows.filter((r)=>r.p<=s).length,"« Moins de "+s+" € » : une sortie à "+s+" € exactement ne compte pas.")]});},
-()=>{let rows,t,L,v;do{rows=table();t=pk([2,2.5,3]);L=rows.filter((r)=>r.d<t);v=L.length?Math.min(...L.map((r)=>r.p)):0;}while(L.length<2||L.length>5||v===Math.min(...rows.map((r)=>r.p)));
-return QN(INTRO+tabT(rows)+"<br>Parmi les sorties qui durent moins de "+M(N(t))+" h, quel est le prix de la moins chère (en €) ?",v,
-"Sorties de moins de "+M(N(t))+" h : "+L.map((r)=>r.n+" ("+r.p+" €)").join(", ")+". La moins chère coûte "+M(v)+" €.",
-{shownOk:true,ctx:"min-sous-critere",guide:[GR("Combien de sorties durent moins de "+M(N(t))+" h ?",L.length,M(L.length)+"."),GR("Prix de la moins chère parmi elles ?",v,M(v)+" €.")],traps:[TR(Math.min(...rows.map((r)=>r.p)),"C'est la moins chère de toutes ; il faut d'abord garder celles de moins de "+D(t)+" h."),TR(Math.max(...L.map((r)=>r.p)),"C'est la plus chère du groupe.")]});},
-()=>{let rows,s,t,v;do{rows=table();s=pk([15,20,25]);t=pk([2,2.5,3]);v=rows.filter((r)=>r.p<=s&&r.d>=t).length;}while(!ok2(v,5));
-return QN(INTRO+tabT(rows)+"<br>Combien de sorties coûtent au plus "+M(s)+" € <b>et</b> durent au moins "+M(N(t))+" h ?",v,
-"Les deux conditions à la fois : "+rows.filter((r)=>r.p<=s&&r.d>=t).map((r)=>r.n).join(", ")+", soit "+M(v)+".",
-{shownOk:true,ctx:"deux-criteres",guide:[GR("Combien coûtent au plus "+M(s)+" € ?",rows.filter((r)=>r.p<=s).length,M(rows.filter((r)=>r.p<=s).length)+"."),GR("Parmi elles, combien durent au moins "+M(N(t))+" h ?",v,M(v)+".")],traps:[TR(rows.filter((r)=>r.p<=s||r.d>=t).length,"« Et » : il faut les deux conditions en même temps."),TR(rows.filter((r)=>r.p<=s).length,"Il faut aussi vérifier la durée.")]});},
+()=>{const vs=["","x","x^2","y","x",""],k=R.int(3,5),T=[];for(let i=0;i<k;i++)T.push([R.nz(-9,9)||2,pk(vs)]);if(T.every(([c])=>Math.abs(c)===1))return null;
+const e=sumT(T),sep=k-1;
+return Qv("Combien de termes compte la somme "+M("E = "+e)+" ?",k,"Les termes sont séparés par les signes + et − : "+T.map(([c,v])=>M(mono(c,v,true))).join(", ")+". Il y en a "+k+".",
+{ctx:"compter",guide:[G("Combien de signes + ou − séparent deux termes ?",sep,M(sep)+" (un signe devant le premier terme ne sépare rien)."),G("Nombre de termes ?",k,M(sep+" + 1 = "+k)+".")],
+traps:[TR(sep,"Il y a un terme de plus que de signes qui les séparent."),TR(T.filter(([,v])=>v).length,"Les nombres seuls sont aussi des termes.")]});},
+()=>{const a=R.nz(-9,9),b=R.nz(-12,12);if(Math.abs(a)===1)return null;
+const e=mono(a,"x",true)+sgn(b),res=mono(-a,"x",true)+sgn(-b);
+return Qx("Écris l'opposé de "+M(e)+", sans parenthèses.",res.replace(/ /g,""),"L'opposé change le signe de chaque terme : "+M("-("+e+") = "+res)+".",
+{ctx:"oppose",form:"reduced",guide:[GX("Écris l'opposé avec des parenthèses :","-("+e.replace(/ /g,"")+")",M("-("+e+")")+"."),GX("Supprime les parenthèses (change chaque signe) :",res.replace(/ /g,""),M(res)+".","reduced")],
+traps:[TX((mono(-a,"x",true)+sgn(b)).replace(/ /g,""),"Le signe de chaque terme change, y compris celui de "+b+"."),TX(e.replace(/ /g,""),"L'opposé de A est −A : tous les signes changent.")]});},
+()=>{const T=[[R.nz(-9,9),""],[R.nz(-9,9),"x"],[R.nz(-6,6),"x^2"]];for(let i=2;i>0;i--){const j=R.int(0,i);[T[i],T[j]]=[T[j],T[i]];}
+if(T.some(([c])=>Math.abs(c)===1))return null;
+const e=sumT(T),cst=R.rand()<0.5,v=T.find(([,w])=>w===(cst?"":"x"))[0],other=T.find(([,w])=>w===(cst?"x":"x^2"))[0];
+return Qv("Dans la somme "+M("E = "+e)+", quel est "+(cst?"le terme constant (avec son signe)":"le coefficient de "+M("x")+" (avec son signe)")+" ?",v,
+"Les termes de "+M("E")+" sont "+T.map(([c,w])=>M(mono(c,w,true))).join(", ")+". "+(cst?"Le terme constant (sans lettre) est ":"Le terme en "+M("x")+" est "+M(mono(v,"x",true))+" : son coefficient est ")+M(v)+".",
+{ctx:cst?"constante":"coefficient",guide:[G("Combien de termes compte E ?",3,"Trois termes."),G(cst?"Terme sans lettre (avec son signe) ?":"Coefficient du terme en x (avec son signe) ?",v,M(v)+".")],
+traps:[TR(-v,"Le signe qui précède le terme fait partie du terme."),TR(other,cst?"Le terme constant ne contient pas de lettre.":"On cherche le terme en x, pas en x².")]});},
 ],
 2:[
-()=>{let rows,k,e,v;do{rows=table();k=pk([15,20,25]);e=pk([4,5]);v=rows.filter((r)=>r.k<k||r.e>=e).length;}while(!ok2(v)||v===rows.filter((r)=>r.k<k).length);
-return QN(INTRO+tabT(rows)+"<br>Combien de sorties sont à moins de "+M(k)+" km <b>ou</b> ont une note d'au moins "+M(e)+" ? (une sortie qui vérifie les deux compte une fois)",v,
-"« Ou » : au moins une des deux conditions. "+rows.filter((r)=>r.k<k||r.e>=e).map((r)=>r.n).join(", ")+" : "+M(v)+".",
-{shownOk:true,ctx:"ou",guide:[GR("Combien sont à moins de "+M(k)+" km ?",rows.filter((r)=>r.k<k).length,M(rows.filter((r)=>r.k<k).length)+"."),GR("Total avec celles qui ont une note d'au moins "+M(e)+" (sans compter deux fois) ?",v,M(v)+".")],traps:[TR(rows.filter((r)=>r.k<k&&r.e>=e).length,"« Ou » : une seule des deux conditions suffit."),TR(rows.filter((r)=>r.k<k).length+rows.filter((r)=>r.e>=e).length,"Une sortie qui vérifie les deux ne compte qu'une fois.")]});},
-()=>{let rows,k,L,best;do{rows=table();k=pk([20,25,30]);L=rows.filter((r)=>r.k<=k);best=L.length?Math.max(...L.map((r)=>r.e)):0;}while(L.length<2||L.filter((r)=>r.e===best).length!==1);
-const w=L.find((r)=>r.e===best),v=w.p;
-return QN(INTRO+tabT(rows)+"<br>La classe choisit, parmi les sorties à "+M(k)+" km au plus, celle qui a la meilleure note. Combien coûte-t-elle (en €) ?",v,
-"À "+M(k)+" km au plus : "+L.map((r)=>r.n+" (note "+r.e+")").join(", ")+". La meilleure note est "+M(best)+" : "+w.n+", "+M(v)+" €.",
-{shownOk:true,ctx:"choix",guide:[GR("Meilleure note parmi les sorties à "+M(k)+" km au plus ?",best,M(best)+"."),GR("Prix de cette sortie ?",v,M(v)+" €.")],traps:[TR(Math.min(...L.map((r)=>r.p)),"On choisit la meilleure note, pas le prix le plus bas."),TR(best,"On demande le prix de la sortie choisie.")]});},
-()=>{let rows,t,L,v;do{rows=table();t=pk([2,2.5,3]);L=rows.filter((r)=>r.d>t);v=L.reduce((s,r)=>s+r.p,0);}while(!ok2(L.length));
-return QN(INTRO+tabT(rows)+"<br>Combien coûtent en tout les sorties qui durent plus de "+M(N(t))+" h (en €) ?",v,
-"Plus de "+M(N(t))+" h : "+L.map((r)=>r.n+" ("+r.p+" €)").join(", ")+". Total : "+M(L.map((r)=>r.p).join(" + ")+" = "+v)+" €.",
-{shownOk:true,ctx:"total",guide:[GR("Combien de sorties durent plus de "+M(N(t))+" h ?",L.length,M(L.length)+"."),GR("Total des prix ?",v,M(v)+" €.")],traps:[TR(rows.filter((r)=>r.d>=t).reduce((s,r)=>s+r.p,0),"« Plus de "+D(t)+" h » : une durée de "+D(t)+" h exactement ne compte pas."),TR(rows.reduce((s,r)=>s+r.p,0),"On n'additionne que les sorties qui vérifient le critère.")]});},
+()=>{const k=R.int(2,9),a=R.nz(-9,9),b=R.nz(-9,9),first=R.rand()<0.5;if(Math.abs(b)===1)return null;
+const t1=k+"(x"+sgn(a)+")",t2=mono(b,"x",true),E=t1+(b<0?" - "+Math.abs(b)+"x":" + "+b+"x"),ans=first?k+"*(x"+sgn(a).replace(/ /g,"")+")":b+"x";
+return Qx("L'expression "+M("A = "+E)+" est une somme de deux termes. Donne une expression réduite de son "+(first?"premier":"second")+" terme"+(first?"":" (avec son signe)")+".",ans,"Le dernier calcul est l'addition : les deux termes sont "+M(t1)+" et "+M(t2)+"."+(first?" Réduit : "+M(t1+" = "+mono(k,"x",true)+sgn(k*a))+".":""),
+{ctx:"terme",guide:[G("Combien de termes compte A ?",2,"Deux : "+M(t1)+" et "+M(t2)+"."),GX("Terme demandé :",ans,M(first?t1:t2)+".")],
+traps:[TX("x"+sgn(a).replace(/ /g,""),"x "+(a<0?"−":"+")+" "+Math.abs(a)+" est à l'intérieur d'un facteur : le premier terme est "+k+"(x "+(a<0?"−":"+")+" "+Math.abs(a)+")."),TX(first?b+"x":k+"*(x"+sgn(a).replace(/ /g,"")+")","C'est l'autre terme.")]});},
+()=>{const p0=R.int(2,7),q=R.nz(-9,9),r=R.nz(-9,9),first=R.rand()<0.5,f1=p0+"x"+sgn(q),f2="x"+sgn(r),ans=(first?f1:f2).replace(/ /g,"");
+return Qx("L'expression "+M("B = ("+f1+")("+f2+")")+" est un produit. Écris son "+(first?"premier":"second")+" facteur.",ans,"Le dernier calcul est la multiplication : les facteurs sont "+M(f1)+" et "+M(f2)+".",
+{ctx:"facteur",guide:[G("Combien de facteurs compte B ?",2,"Deux : "+M("("+f1+")")+" et "+M("("+f2+")")+"."),GX("Facteur demandé :",ans,M(first?f1:f2)+".")],
+traps:[TX((first?f2:f1).replace(/ /g,""),"C'est l'autre facteur."),TX(p0+"x","Un facteur est tout le contenu d'une parenthèse.")]});},
+()=>{const a=R.nz(-5,5),b=R.nz(-9,9),c=R.nz(-12,12);if(Math.abs(b)===1)return null;
+const e=mono(a,"x^2",true)+mono(b,"x")+sgn(c),res=mono(-a,"x^2",true)+mono(-b,"x")+sgn(-c);
+return Qx("Écris l'opposé de "+M(e)+", sans parenthèses.",res.replace(/ /g,""),M("-("+e+") = "+res)+" : chaque terme change de signe.",
+{ctx:"oppose3",form:"reduced",guide:[GX("Écris l'opposé avec des parenthèses :","-("+e.replace(/ /g,"")+")",M("-("+e+")")+"."),GX("Change le signe de chaque terme :",res.replace(/ /g,""),M(res)+".","reduced")],
+traps:[TX((mono(-a,"x^2",true)+mono(b,"x")+sgn(c)).replace(/ /g,""),"Tous les termes changent de signe, pas seulement le premier."),TX((mono(-a,"x^2",true)+mono(-b,"x")+sgn(c)).replace(/ /g,""),"N'oublie pas le terme constant.")]});},
 ],
 3:[
-()=>{let rows,s,k,e,v;do{rows=table();s=pk([15,20,25]);k=pk([20,30,40]);e=pk([3,4]);v=rows.filter((r)=>r.p<=s&&r.k<=k&&r.e>=e).length;}while(v<2);
-return QN(INTRO+tabT(rows)+"<br>Combien de sorties coûtent au plus "+M(s)+" €, sont à "+M(k)+" km au plus <b>et</b> ont une note d'au moins "+M(e)+" ?",v,
-"On filtre trois fois : "+rows.filter((r)=>r.p<=s&&r.k<=k&&r.e>=e).map((r)=>r.n).join(", ")+" : "+M(v)+".",
-{shownOk:true,ctx:"trois-criteres",guide:[GR("Après le premier critère (prix), combien en reste-t-il ?",rows.filter((r)=>r.p<=s).length,M(rows.filter((r)=>r.p<=s).length)+"."),GR("Après les deux premiers (prix, distance) ?",rows.filter((r)=>r.p<=s&&r.k<=k).length,M(rows.filter((r)=>r.p<=s&&r.k<=k).length)+"."),GR("Avec les trois ?",v,M(v)+".")],
-traps:[TR(rows.filter((r)=>r.p<=s&&r.k<=k).length,"Il reste à vérifier la note."),TR(rows.filter((r)=>r.p<=s||r.k<=k||r.e>=e).length,"Les trois conditions doivent être vraies en même temps.")]});},
-()=>{let rows,B,t,L,v;do{rows=table();t=pk([2,2.5]);B=pk([30,40,50]);L=rows.filter((r)=>r.d>=t).map((r)=>r.p).sort((a,b)=>a-b);v=0;let s=0;for(const p of L)if(s+p<=B){s+=p;v++;}}while(v<2||v===L.length);
-return QN(INTRO+tabT(rows)+"<br>Avec un budget de "+M(B)+" €, combien de sorties différentes durant au moins "+M(N(t))+" h peut-on faire au maximum ?",v,
-"Sorties d'au moins "+M(N(t))+" h, de la moins chère à la plus chère : "+M(L.join(" ; "))+" €. On en prend le plus possible en commençant par les moins chères : "+M(v)+" ("+M(L.slice(0,v).join(" + ")+" = "+L.slice(0,v).reduce((a,b)=>a+b,0))+" € ; une de plus dépasserait "+M(B)+" €).",
-{shownOk:true,ctx:"budget",guide:[GR("Combien de sorties durent au moins "+M(N(t))+" h ?",L.length,M(L.length)+"."),GR("Nombre maximal dans le budget ?",v,M(v)+".")],traps:[TR(L.length,"Toutes ne tiennent pas dans le budget de "+B+" € : additionne les prix."),TR(v-1,"Commence par les moins chères : une de plus rentre.")]});},
-()=>{let rows,k,L,v;do{rows=table();k=pk([20,30,40]);L=rows.filter((r)=>r.k<k);v=L.length?Math.max(...L.map((r)=>r.p))-Math.min(...L.map((r)=>r.p)):0;}while(L.length<3||v<2);
-return QN(INTRO+tabT(rows)+"<br>Parmi les sorties à moins de "+M(k)+" km, quel est l'écart de prix entre la plus chère et la moins chère (en €) ?",v,
-"Moins de "+M(k)+" km : "+L.map((r)=>r.n+" ("+r.p+" €)").join(", ")+". Écart : "+M(Math.max(...L.map((r)=>r.p))+" - "+Math.min(...L.map((r)=>r.p))+" = "+v)+" €.",
-{shownOk:true,ctx:"ecart",guide:[GR("Prix le plus élevé parmi elles ?",Math.max(...L.map((r)=>r.p)),M(Math.max(...L.map((r)=>r.p)))+" €."),GR("Écart ?",v,M(v)+" €.")],traps:[TR(Math.max(...rows.map((r)=>r.p))-Math.min(...rows.map((r)=>r.p)),"On ne garde que les sorties à moins de "+k+" km."),TR(Math.max(...L.map((r)=>r.p)),"C'est le prix le plus élevé ; retire le plus bas.")]});},
+()=>{const a=R.int(2,9),b=R.int(2,9),c=pk([
+["la somme du produit de "+a+" par x et du carré de x","le produit de "+a+" par x",a+"x",a+"x+x^2",a+"x^2",a+"x + x^2"],
+["le produit de la somme de x et de "+a+" par la différence de x et de "+b,"la somme de x et de "+a,"x+"+a,"(x+"+a+")*(x-"+b+")","x+"+a+"*(x-"+b+")","(x + "+a+")(x - "+b+")"],
+["le carré de la somme de x et de "+a,"la somme de x et de "+a,"x+"+a,"(x+"+a+")^2","x^2+"+a*a,"(x + "+a+")^2"],
+["la différence entre le triple de x et le carré de la somme de x et de "+a,"le carré de la somme de x et de "+a,"(x+"+a+")^2","3x-(x+"+a+")^2","3x-x^2+"+a*a,"3x - (x + "+a+")^2"],
+["la somme de "+a+" et du produit de "+b+" par x","le produit de "+b+" par x",b+"x",a+"+"+b+"x",(a+b)+"x",a+" + "+b+"x"]]);
+const ph=c[0].replace(/ x( |$)/g," \\(x\\)$1"),sub=c[1].replace(/ x( |$)/g," \\(x\\)$1");
+return Qx("Écris l'expression : « "+ph+" ».",c[3],M(c[5])+". Le début de la phrase donne le dernier calcul.",
+{ctx:"phrase",guide:[GX("Écris d'abord « "+sub+" ».",c[2],M(c[2].replace("*",""))+"."),GX("Puis l'expression complète :",c[3],M(c[5])+".")],traps:[TX(c[4],"Le début de la phrase dit quel calcul est fait en dernier : respecte les parenthèses.")]});},
+()=>{const a=R.nz(-9,9),b=R.int(2,6),c=R.nz(-9,9),d=R.int(2,6),e=R.nz(-9,9),k=R.int(2,9),two=R.rand()<0.5,f="x"+sgn(-a);
+const E=two?"("+f+")("+b+"x"+sgn(c)+") + ("+f+")("+d+"x"+sgn(e)+")":k+"("+f+") - ("+f+")^2";
+return Qx("Dans "+M("E = "+E)+", quel est le facteur commun aux deux termes ?",f.replace(/ /g,""),"Les deux termes contiennent le facteur "+M("("+f+")")+" : c'est lui qu'on met en facteur pour factoriser "+M("E")+".",
+{ctx:two?"commun2":"commun-carre",guide:[G("Combien de termes compte E ?",2,"Deux termes, séparés par le signe central."),GX("Facteur présent dans les deux termes :",f.replace(/ /g,""),M(f)+".")],
+traps:[TX(two?b+"x"+sgn(c).replace(/ /g,""):String(k),"Ce facteur n'apparaît que dans un des deux termes."),TX(two?"x":"("+f.replace(/ /g,"")+")^2",two?"Le facteur commun est toute la parenthèse.":"(x "+(a<0?"+":"−")+" …)² = (…)(…) : le facteur commun est la parenthèse, une seule fois.")]});},
+()=>{const k=R.int(2,9),a=R.nz(-9,9),m=R.int(2,5),t=pk([-3,-2,2,3,4]),u1=k*(t+a),u2=m*t*t,v=u1-u2;
+if(t+a===0)return null;
+return Qv("On considère "+M("E = "+k+"(x"+sgn(a)+") - "+m+"x^2")+". Calcule chacun des deux termes pour "+M("x = "+t)+", puis "+M("E")+".",v,
+"Premier terme : "+M(k+" \\times ("+t+sgn(a)+") = "+k+" \\times "+P(t+a)+" = "+u1)+". Second : "+M(m+" \\times "+P(t)+"^2 = "+u2)+". "+M("E = "+u1+" - "+P(u2)+" = "+v)+".",
+{ctx:"valeur",guide:[G("Premier terme pour "+M("x = "+t)+" ?",u1,M(k+" \\times "+P(t+a)+" = "+u1)+"."),G("Second terme (sans son signe) ?",u2,M(m+" \\times "+P(t)+"^2 = "+m+" \\times "+t*t+" = "+u2)+"."),G("Valeur de E ?",v,M(u1+" - "+P(u2)+" = "+v)+".")],
+traps:[TR(k*t+a-u2,"Le facteur "+k+" multiplie toute la parenthèse."),TR(u1-(m*t)**2,"Seul x est au carré : "+m+" × "+P(t)+"², pas ("+m+" × "+P(t)+")²."),TR(u1+u2,"Un carré est positif, mais on le soustrait.")]});},
 ],
 };
 
 
-
-const FORM=[
-()=>{const a=pk([2.5,3,4,6]),b=R.int(2,9);return["le prix à payer (en €) pour "+M("n")+" places, frais de réservation compris","\\text{prix} = "+N(a)+" \\times n + "+b,(n)=>a*n+b,"n","€",(n)=>a*(n+b),"On multiplie d'abord, puis on ajoute "+b+"."];},
-()=>{const b=R.int(4,9);return["le périmètre (en cm) d'un rectangle de largeur "+M("x")+" cm","\\text{périmètre} = 2 \\times (x + "+b+")",(x)=>2*(x+b),"x","cm",(x)=>2*x+b,"Les parenthèses d'abord : x + "+b+", puis × 2."];},
-()=>{const t0=R.int(15,25),r=pk([2,3]);return["la température (en °C) à l'intérieur d'un congélateur, "+M("t")+" heures après sa mise en marche","\\text{température} = "+t0+" - "+r+" \\times t",(t)=>t0-r*t,"t","°C",(t)=>(t0-r)*t,"La multiplication "+r+" × t passe avant la soustraction."];},
-()=>{const c=R.int(1,5);return["l'aire (en cm²) d'une figure formée d'un carré de côté "+M("x")+" cm et d'un rectangle de "+c+" cm²","\\text{aire} = x \\times x + "+c,(x)=>x*x+c,"x","cm²",(x)=>2*x+c,"x × x, c'est x fois x (le carré), pas 2 fois x."];},
+const PAT=[
+{nm:"carreaux",k:"L",f:(n)=>{const c=[];for(let j=0;j<=n;j++)c.push([0,j]);for(let i=1;i<=n;i++)c.push([i,n]);return c;},a:2,b:1},
+{nm:"carreaux",k:"croix",f:(n)=>{const c=[[n,n]];for(let k=1;k<=n;k++)c.push([n-k,n],[n+k,n],[n,n-k],[n,n+k]);return c;},a:4,b:1},
+{nm:"carreaux",k:"T",f:(n)=>{const c=[];for(let i=0;i<=2*n;i++)c.push([i,0]);for(let j=1;j<=n;j++)c.push([n,j]);return c;},a:3,b:1},
+{nm:"carreaux",k:"cadre",f:(n)=>{const c=[],s0=n+2;for(let i=0;i<s0;i++)for(let j=0;j<s0;j++)if(i===0||j===0||i===s0-1||j===s0-1)c.push([i,j]);return c;},a:4,b:4},
+{nm:"carreaux",k:"pont",f:(n)=>{const c=[[0,0],[1,0],[2,0]];for(let j=1;j<=n;j++)c.push([0,j],[2,j]);return c;},a:2,b:3},
+{nm:"allumettes",k:"carrés",st:"sq",a:3,b:1},
+{nm:"allumettes",k:"triangles",st:"tri",a:2,b:1},
 ];
-
-
-const subF=(f,x,xv,v)=>{const rhs=f.split(" = ").slice(1).join(" = ");return M(rhs.replace(new RegExp("(?<![a-zA-Z\\\\])"+x+"(?![a-zA-Z])","g"),String(xv))+" = "+N(v));};
-const TF={
-1:[
-()=>{const[g,f,h,x,,w,wm]=pk(FORM)(),xv=R.int(3,12),v=rnd(h(xv),6);
-return QN("La formule "+M(f)+" donne "+g+". Calcule cette grandeur pour "+M(x+" = "+xv)+".",v,
-"On remplace "+M(x)+" par "+M(xv)+" et on calcule en respectant les priorités : "+subF(f,x,xv,v)+".",
-{ctx:"formule-valeur",guide:[GR("Résultat pour "+M(x+" = "+xv)+" ?",v,M(N(v))+".")],traps:[TR(rnd(w(xv),6),wm),TR(rnd(h(xv+1),6),"Remplace "+x+" par "+xv+" exactement.")]});},
-()=>{const[g,f,h,x,,w,wm]=pk(FORM)(),xs=[1,2,3,R.int(5,10)],ys=xs.map((t)=>rnd(h(t),6)),k=R.int(0,3),v=ys[k];
-return QN("La formule "+M(f)+" donne "+g+". Complète le tableau de valeurs : quel nombre remplace « ? »<br>"+M("\\begin{array}{c|cccc} "+x+" & "+xs.join(" & ")+" \\\\ \\hline \\text{valeur} & "+ys.map((y,i)=>(i===k?"?":N(y))).join(" & ")+" \\end{array}"),v,
-"Pour "+M(x+" = "+xs[k])+", la formule donne "+M(N(v))+".",
-{ctx:"tableau-formule",guide:[GR("Valeur pour "+M(x+" = "+xs[k])+" ?",v,M(N(v))+".")],traps:[TR(rnd(w(xs[k]),6),wm),TR(rnd(h(xs[k]+1),6),"Prends la valeur de "+x+" de la colonne du « ? ».")]});},
-()=>{const pas=pk([1,2]),xs=[1,2,3,4,5,6].map((t)=>t*pas),mult=R.int(3,9),add=R.int(0,9),ys=xs.map((t)=>mult*t+add),k=R.int(1,5),y=ys[k],v=xs[k];
-return QN("Le tableau donne la masse (en g) d'un sac selon le nombre "+M("n")+" de billes qu'il contient :<br>"+M("\\begin{array}{c|cccccc} n & "+xs.join(" & ")+" \\\\ \\hline \\text{masse (g)} & "+ys.join(" & ")+" \\end{array}")+"<br>Combien de billes contient un sac de "+M(y)+" g ?",v,
-"On cherche "+M(y)+" dans la ligne des masses, puis on lit le nombre de billes au-dessus : "+M(v)+".",
-{ctx:"lecture-inverse",guide:[GR("Nombre de billes au-dessus de "+M(y)+" g ?",v,M(v)+".")],traps:[TR(y,"C'est la masse ; on lit le nombre de billes, dans la première ligne."),TR(xs[k-1],"Regarde la colonne de "+y+" g exactement.")]});},
-],
-2:[
-()=>{const[g,f,h,x,,w,wm]=pk(FORM.slice(1))(),xv=R.int(3,9),v=rnd(h(xv),6);
-return QN("La formule "+M(f)+" donne "+g+". Calcule-la pour "+M(x+" = "+xv)+" (attention aux priorités).",v,
-"On remplace "+M(x)+" par "+M(xv)+", puis "+(/\(/.test(f)?"les parenthèses d'abord":"la multiplication d'abord")+" : "+subF(f,x,xv,v)+".",
-{ctx:"deux-etapes",guide:[GR("Résultat ?",v,M(N(v))+".")],traps:[TR(rnd(w(xv),6),wm),TR(rnd(h(xv+1),6),"Remplace "+x+" par "+xv+" exactement.")]});},
-()=>{const a=R.int(2,9),b=R.int(2,15),xs=[1,2,3,4],ys=xs.map((t)=>a*t+b);
-return QN("Ce tableau a été fait avec la formule "+M("y = "+a+" \\times x + \\ldots")+" :<br>"+M("\\begin{array}{c|cccc} x & 1 & 2 & 3 & 4 \\\\ \\hline y & "+ys.join(" & ")+" \\end{array}")+"<br>Quel nombre manque dans la formule ?",b,
-"Pour "+M("x = 1")+" : "+M(a+" \\times 1 = "+a)+" et "+M("y = "+ys[0])+" : il manque "+M(ys[0]+" - "+a+" = "+b)+". Vérification avec "+M("x = 2")+" : "+M(a+" \\times 2 + "+b+" = "+ys[1])+".",
-{ctx:"retrouver-nombre",guide:[GR(M(a+" \\times 1")+" ?",a,M(a)+"."),GR("Nombre manquant ?",b,M(b)+".")],traps:[TR(ys[0],"C'est y pour x = 1 ; retire "+a+" × 1."),TR(ys[1]-ys[0],"C'est l'écart entre deux valeurs (le "+a+" de la formule).")]});},
-()=>{const a=pk([0.5,1,2]),b=R.int(-2,4),xs0=[-4,-2,0,2,4],k=pk([-3,-1,1,3,5].filter((t)=>a*t+b===Math.round(a*t+b)&&Math.abs(a*t+b)<=8)),v=a*k+b,f=(t)=>a*t+b;
-if(k===undefined||v===0)return null;
-return QN("Le graphique montre comment une grandeur "+M("y")+" dépend d'une grandeur "+M("x")+". Lis la valeur de "+M("y")+" pour "+M("x = "+N(k))+".",v,
-"On part de "+M(N(k))+" sur l'axe horizontal, on monte (ou on descend) jusqu'à la droite, puis on lit sur l'axe vertical : "+M(N(v))+".",
-{ctx:"graphique-lecture",fig:FIG.plot([{f}],xs0.map((t)=>[t,f(t),""]).filter((p)=>Math.abs(p[1])<=8),{numbers:true,xr:[-6,6],yr:[-6,8],maxH:300,label:"graphique"}),
-guide:[GR("Valeur lue de "+M("y")+" ?",v,M(N(v))+".")],traps:[TR(k,"C'est la valeur de x ; on lit y sur l'axe vertical."),TR(rnd(v+a*2,6),"Pars bien de x = "+D(k)+".")]});},
-],
-3:[
-()=>{const pa=pk([2,3,4]),pb=pa+pk([1,2,3]),fix=(pb-pa)*R.int(3,9),v=fix/(pb-pa);
-return QN("Une piscine propose deux tarifs : tarif A, "+M(fix)+" € d'abonnement puis "+M(pa)+" € par entrée ; tarif B, "+M(pb)+" € par entrée sans abonnement. Pour combien d'entrées les deux tarifs coûtent-ils la même somme ?",v,
-"Tarif A : "+M(fix+" + "+pa+" \\times n")+" ; tarif B : "+M(pb+" \\times n")+". Chaque entrée coûte "+M(pb-pa)+" € de plus en B ; l'abonnement est rattrapé après "+M(fix+" \\div "+(pb-pa)+" = "+v)+" entrées ("+M(pb*v)+" € des deux côtés).",
-{ctx:"deux-tarifs",guide:[GR("Écart de prix par entrée ?",pb-pa,M(pb-pa)+" €."),GR("Nombre d'entrées ?",v,M(v)+".")],traps:[TR(fix/ pa,"L'abonnement se rattrape avec l'écart par entrée ("+(pb-pa)+" €)."),TR(fix/ pb,"Compare les deux tarifs : divise par l'écart "+(pb-pa)+" €.")]});},
-()=>{const h=R.int(-2,2),m=pk([1,2,3]),k=R.int(-3,1),f=(t)=>(t-h)**2+k,y=m*m+k,v=[h-m,h+m];
-if(y===h+m||y===h-m)return null;
-return QSet("Le graphique montre comment une grandeur "+M("y")+" dépend de "+M("x")+". Pour quelles valeurs de "+M("x")+" la grandeur "+M("y")+" vaut-elle "+M(y)+" ? (sépare par « ; »)",v,
-"On trace la droite horizontale à la hauteur "+M(y)+" : elle coupe la courbe en deux points, d'abscisses "+M(h-m)+" et "+M(h+m)+".",
-{ctx:"graphique-valeurs",fig:FIG.plot([{f},{f:()=>y,cls:"f-line",dash:true}],[],{numbers:true,xr:[-6,6],yr:[Math.min(-2,k-1),9],maxH:300,label:"courbe"}),
-guide:[GR("En combien de points la droite "+M("y = "+y)+" coupe-t-elle la courbe ?",2,"En deux points."),GSet("Valeurs de "+M("x")+" ?",v,M((h-m)+" \\,;\\, "+(h+m))+".")],
-traps:[TSt([h+m],"Il y a un second point, de l'autre côté."),TSt([y],"On cherche des valeurs de x (axe horizontal).")]});},
-()=>{const a=pk([1.5,2.5,3,4]),b=R.int(2,12),x1=R.int(2,6),x2=x1+R.int(2,6),v=rnd(a*(x2-x1),6);
-return QN("Avec la formule "+M("\\text{coût} = "+N(a)+" \\times n + "+b)+" (en €), de combien le coût augmente-t-il quand "+M("n")+" passe de "+M(x1)+" à "+M(x2)+" (en €) ?",v,
-"Coût pour "+M(x1)+" : "+M(N(rnd(a*x1+b,6)))+" € ; pour "+M(x2)+" : "+M(N(rnd(a*x2+b,6)))+" €. Augmentation : "+M(N(v))+" € ("+M(N(a)+" \\times "+(x2-x1))+" : le "+M(b)+" ne change pas).",
-{ctx:"variation",guide:[GR("Coût pour "+M("n = "+x1)+" ?",rnd(a*x1+b,6),M(N(rnd(a*x1+b,6)))+" €."),GR("Coût pour "+M("n = "+x2)+" ?",rnd(a*x2+b,6),M(N(rnd(a*x2+b,6)))+" €."),GR("Augmentation ?",v,M(N(v))+" €.")],traps:[TR(rnd(a*x2+b,6),"C'est le coût pour "+x2+" ; on demande l'augmentation."),TR(rnd(v+b,6),"Les "+b+" € fixes sont payés dans les deux cas : ils ne comptent pas dans l'augmentation.")]});},
-],
-};
-
-
-const HA={
-1:[
-()=>{const b=dec(3,14),h=dec(2,10),v=rnd((b*h)/ 2,6);
-return QN("Dans le triangle "+M("ABC")+", "+M("BC = ")+cm(b)+" et la hauteur issue de "+M("A")+" mesure "+cm(h)+". Calcule l'aire du triangle (en cm²).",v,
-M("\\mathcal{A} = \\text{base} \\times \\text{hauteur} \\div 2 = "+N(b)+" \\times "+N(h)+" \\div 2 = "+N(v))+" cm².",
-{ctx:"aire",guide:[GR(M(N(b)+" \\times "+N(h))+" ?",rnd(b*h,6),M(N(rnd(b*h,6)))),GR("Aire ?",v,M(N(v))+" cm².")],traps:[TR(rnd(b*h,6),"N'oublie pas de diviser par 2."),TR(rnd(b+h,6),"L'aire est un produit, pas une somme.")]});},
-()=>{const b=R.int(4,16),h=R.int(3,12),A=(b*h)/ 2;
-return QN("Un triangle a une aire de "+M(N(A))+" cm². Le côté "+M("[BC]")+" mesure "+cm(b)+". Quelle est la hauteur relative à ce côté (en cm) ?",h,
-M("\\text{base} \\times \\text{hauteur} = 2 \\times "+N(A)+" = "+b*h)+", donc "+M("\\text{hauteur} = "+b*h+" \\div "+b+" = "+h)+" cm.",
-{ctx:"hauteur-depuis-aire",guide:[GR(M("2 \\times \\text{aire}")+" ?",b*h,M(b*h)+"."),GR("Hauteur ?",h,M(h)+" cm.")],traps:[TR(rnd(A/ b,6),"Aire = base × hauteur ÷ 2 : multiplie d'abord l'aire par 2."),TR(rnd(2*A*b,6),"On divise par la base.")]});},
-()=>{const a=R.int(3,14),b=R.int(3,14),v=(a*b)/ 2;
-return QN("Le triangle "+M("ABC")+" est rectangle en "+M("A")+", avec "+M("AB = ")+cm(a)+" et "+M("AC = ")+cm(b)+". Calcule son aire (en cm²).",v,
-"Dans un triangle rectangle, chaque côté de l'angle droit est une hauteur relative à l'autre : "+M("\\mathcal{A} = "+a+" \\times "+b+" \\div 2 = "+N(v))+" cm².",
-{ctx:"rectangle-hauteurs",guide:[GR("Hauteur relative à "+M("[AC]")+" ?",a,M("AB = "+a)+" cm."),GR("Aire ?",v,M(N(v))+" cm².")],traps:[TR(a*b,"N'oublie pas de diviser par 2."),TR(rnd((a+b)/ 2,6),"Base × hauteur : on multiplie.")]});},
-],
-2:[
-()=>{
-const[c,hc,a,v]=pk([[6,4,5,4.8],[12,8,10,9.6],[18,12,15,14.4],[14,24,25,13.44],[14,12,15,11.2],[15,5.6,20,4.2],[15,5.6,7,12],[10,16.8,21,8],[21,8,10,16.8]]),A=rnd((c*hc)/ 2,6);
-return QN("Dans le triangle "+M("ABC")+", "+M("AB = ")+cm(c)+" et la hauteur issue de "+M("C")+" mesure "+cm(hc)+". De plus "+M("BC = ")+cm(a)+". Quelle est la longueur de la hauteur issue de "+M("A")+" (en cm) ?",v,
-"L'aire se calcule avec n'importe quelle base et sa hauteur : "+M(N(c)+" \\times "+N(hc)+" \\div 2 = "+N(A))+" cm². Avec la base "+M("[BC]")+" : "+M("\\text{hauteur} = 2 \\times "+N(A)+" \\div "+a+" = "+N(v))+" cm.",
-{ctx:"deux-hauteurs",guide:[GR("Aire du triangle ?",A,M(N(A))+" cm²."),GR("Hauteur issue de "+M("A")+" ?",v,M(N(v))+" cm.")],traps:[TR(hc,"Chaque hauteur dépend de son côté : l'aire est la même, pas la hauteur."),TR(rnd(A/ a,6),"Aire = base × hauteur ÷ 2 : hauteur = 2 × aire ÷ base.")]});},
-()=>{const B=R.int(25,80),v=90-B;
-return QN("Dans le triangle "+M("ABC")+", "+AG("ABC")+" = "+dg(B)+". La hauteur issue de "+M("A")+" coupe "+M("[BC]")+" en "+M("H")+". Combien mesure "+AG("BAH")+" (en degrés) ?",v,
-"La hauteur est perpendiculaire à "+M("(BC)")+" : le triangle "+M("ABH")+" est rectangle en "+M("H")+". "+AG("BAH")+" = "+M("180 - 90 - "+B+" = "+v)+"°.",
-{ctx:"angle-hauteur",guide:[GR("Angle "+AG("AHB")+" ?",90,"90° : la hauteur est perpendiculaire au côté."),GR(AG("BAH")+" ?",v,M(v)+"°.")],traps:[TR(180-B,"Le triangle ABH a aussi un angle droit en H."),TR(B,"Ce n'est pas l'angle en B.")]});},
-()=>{const b=R.int(3,10),h=R.int(3,9),out=R.int(1,4),v=(b*h)/ 2;
-return QN("Le triangle "+M("ABC")+" a un angle obtus en "+M("B")+", et la hauteur issue de "+M("A")+" tombe sur le prolongement de "+M("[BC]")+", en "+M("H")+", à "+cm(out)+" de "+M("B")+". On a "+M("BC = ")+cm(b)+" et "+M("AH = ")+cm(h)+". Calcule l'aire du triangle "+M("ABC")+" (en cm²).",v,
-"La formule reste la même, avec la base "+M("[BC]")+" et la hauteur "+M("[AH]")+" (à l'extérieur du triangle) : "+M(b+" \\times "+h+" \\div 2 = "+N(v))+" cm². La distance "+M("BH")+" ne sert pas.",
-{ctx:"obtus",guide:[GR("Base ?",b,M(b)+" cm."),GR("Aire ?",v,M(N(v))+" cm².")],traps:[TR(((b+out)*h)/ 2,"C'est l'aire du triangle AHC ; la base de ABC est [BC] seulement."),TR(b*h,"N'oublie pas de diviser par 2.")]});},
-],
-3:[
-()=>{const[a,b,c]=pk([[6,8,10],[3,4,5],[5,12,13],[9,12,15],[8,15,17],[12,16,20]]),v=(a*b)/ c;const gd=((u,w)=>{while(w)[u,w]=[w,u%w];return u;})(a*b,c),vT=Math.abs(v*1e4-Math.round(v*1e4))<1e-6?N(v):"\\frac{"+(a*b)/ gd+"}{"+c/ gd+"} \\approx "+N(Math.round(v*100)/ 100);
-return QN("Le triangle "+M("ABC")+" est rectangle en "+M("A")+", avec "+M("AB = ")+cm(a)+", "+M("AC = ")+cm(b)+" et "+M("BC = ")+cm(c)+". Calcule la hauteur issue de "+M("A")+" (en cm).",v,
-"Aire avec les côtés de l'angle droit : "+M(a+" \\times "+b+" \\div 2 = "+N((a*b)/ 2))+" cm². Avec la base "+M("[BC]")+" : "+M("\\text{hauteur} = 2 \\times "+N((a*b)/ 2)+" \\div "+c+" = "+vT)+" cm.",
-{ctx:"hauteur-hypotenuse",guide:[GR("Aire ?",(a*b)/ 2,M(N((a*b)/ 2))+" cm²."),GR("Hauteur issue de "+M("A")+" ?",v,M(vT)+" cm.")],traps:[TR(rnd((a+b)/ 2,6),"Calcule l'aire de deux façons."),TR(rnd((a*b)/ 2/ c,6),"Hauteur = 2 × aire ÷ base.")]});},
-()=>{const C=R.int(30,80),B=R.int(30,80);if(B+C>=170)return null;const v=90-C;
-return QN("Le triangle "+M("ABC")+" a ses trois angles aigus : "+AG("ABC")+" = "+dg(B)+" et "+AG("ACB")+" = "+dg(C)+". Ses trois hauteurs se coupent en un même point "+M("H")+" (l'orthocentre). La hauteur issue de "+M("B")+" coupe "+M("[AC]")+" en "+M("K")+". Combien mesure "+AG("HBC")+" (en degrés) ?",v,
-M("H")+" est sur la hauteur "+M("[BK]")+", perpendiculaire à "+M("(AC)")+". Dans le triangle "+M("BKC")+" rectangle en "+M("K")+" : "+AG("KBC")+" = "+M("180 - 90 - "+C+" = "+v)+"°, et "+AG("HBC")+" = "+AG("KBC")+".",
-{ctx:"orthocentre",guide:[GR("Angle "+AG("BKC")+" ?",90,"90°."),GR(AG("HBC")+" ?",v,M(v)+"°.")],traps:[TR(90-B,"La hauteur issue de B est perpendiculaire à (AC) : utilise l'angle en C."),TR(180-B-C,"C'est l'angle en A.")]});},
-()=>{const m=R.int(3,9),h=R.int(4,12),v=(m*h)/ 2;
-return QN("Le triangle "+M("ABC")+" est isocèle en "+M("A")+", avec "+M("BC = ")+cm(2*m)+" et la hauteur "+M("AH = ")+cm(h)+" ("+M("H")+" sur "+M("[BC]")+"). Dans un triangle isocèle, cette hauteur coupe la base en son milieu. Calcule l'aire du triangle "+M("ABH")+" (en cm²).",v,
-M("H")+" est le milieu de "+M("[BC]")+" : "+M("BH = "+m)+" cm. "+M("ABH")+" est rectangle en "+M("H")+" : "+M(m+" \\times "+h+" \\div 2 = "+N(v))+" cm², la moitié de l'aire de "+M("ABC")+".",
-{ctx:"isocele-moitie",guide:[GR(M("BH")+" ?",m,M(m)+" cm."),GR("Aire de "+M("ABH")+" ?",v,M(N(v))+" cm².")],traps:[TR(m*h,"C'est l'aire de ABC tout entier ; ABH en est la moitié."),TR((m*h)/ 4,"BH = "+m+" : l'aire de ABH vaut BH × AH ÷ 2.")]});},
-],
-};
-
-
-
-const PR=(ctx,q,parts,hints,sol)=>({ctx,q,hints,sol,parts:parts.map(([label,value,round])=>({label,spec:Object.assign({kind:"value",value:rnd(value)},round?{round}:{})}))});
-const rdv=(v,s)=>rnd(Math.round(rnd(v/ s,9))*s,9);
-const nett=(v,s)=>Math.abs((Math.abs(rnd(v/ s,9))%1)-0.5)>0.02;
-const eqa=(v)=>(Number.isInteger(rnd(v*10,6))?" = "+N(rnd(v,4)):" \\approx "+N(rdv(v,0.1)));
-const TRIP=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20],[7,24,25],[15,20,25],[10,24,26]];
-const PROBS={
-cercle6:[()=>{
-const cx=pk(["deux-cercles","chevre","piste","antenne"]);
-if(cx==="deux-cercles"){
-let r,s,d;do{r=R.int(3,8);s=R.int(3,8);d=R.int(Math.abs(r-s)+1,r+s-1);}while(d<3);
-const meme=r===s;
-return PR(cx,"Le cercle de centre A a pour rayon "+r+" cm, le cercle de centre B a pour rayon "+s+" cm, et AB = "+d+" cm. Les deux cercles se coupent en M et N.",
-[["a) Longueur AM (cm)",r],["b) Périmètre du triangle AMB (cm)",d+r+s],["c) Périmètre du quadrilatère AMBN (cm)",2*(r+s)]],
-["M est sur les deux cercles : AM est un rayon du premier, BM un rayon du second.","AMBN a quatre côtés : AM, MB, BN et NA ([AB] est une diagonale)."],
-"a) "+r+" cm (rayon) ; b) "+M(d+" + "+r+" + "+s+" = "+(d+r+s))+" cm ; c) "+M(r+" + "+s+" + "+s+" + "+r+" = "+2*(r+s))+" cm"+(meme?" (c'est un losange)":"")+".");
-}
-if(cx==="chevre"){
-const r=R.int(3,9),dd=r+R.int(2,8),x=R.int(1,4),[animal,ferme]=pk([["chèvre","Dans une ferme du Périgord"],["chèvre","Dans un pré des Vosges"],["brebis","Dans un alpage de Savoie"],["chèvre","Dans un jardin de Provence"]]);
-return PR(cx,ferme+", une "+animal+" est attachée à un piquet P par une corde de "+r+" m : elle peut brouter tous les points situés à "+r+" m ou moins de P (un disque). Un pommier est à "+dd+" m du piquet.",
-[["a) Diamètre de la zone où elle peut brouter (m)",2*r],["b) Distance entre le pommier et le bord de cette zone (m)",dd-r],["c) On rallonge la corde de "+x+" m. Nouveau diamètre de la zone (m)",2*(r+x)]],
-["La zone broutée est un disque de centre P et de rayon "+r+" m.","Le bord de la zone le plus proche du pommier est sur le segment [P pommier], à "+r+" m de P."],
-"a) "+M("2 \\times "+r+" = "+2*r)+" m ; b) "+M(dd+" - "+r+" = "+(dd-r))+" m ; c) rayon "+(r+x)+" m, diamètre "+M(2*(r+x))+" m.");
-}
-if(cx==="piste"){
-let a,r1,r2;do{a=R.int(3,15);r1=R.int(2,9);r2=R.int(2,9);}while(r1===r2||a<=r1);
-const T0=a+r1,b=T0+r2,lieu=pk(["le long du canal du Midi","au bord de la Loire","sur l'ancienne voie ferrée du Morvan","le long du lac d'Annecy"]);
-return PR(cx,"Une piste cyclable rectiligne "+lieu+" est graduée en kilomètres. La borne A est au km "+a+" et la borne B au km "+b+". Une fontaine est sur la piste, à "+r1+" km de A et à "+r2+" km de B.",
-[["a) Distance AB (km)",b-a],["b) Au kilomètre combien se trouve la fontaine ?",T0],["c) Un autre point de la piste est aussi à "+r1+" km de A : à quel kilomètre ?",a-r1]],
-["Sur une droite, deux points sont à "+r1+" km de A : un de chaque côté.","Cherche celui qui est aussi à "+r2+" km de B."],
-"a) "+M(b+" - "+a+" = "+(b-a))+" km ; b) à "+r1+" km de A : km "+(a-r1)+" ou km "+T0+" ; à "+r2+" km de B : km "+T0+" ou km "+(b+r2)+". La fontaine est au km "+T0+" ; c) km "+M(a+" - "+r1+" = "+(a-r1))+".");
-}
-const r=R.int(8,20);let ds;do{ds=[r,...Array.from({length:4},()=>R.int(2*r-2*r+3,r+9)+pk([0,0.5]))];}while(new Set(ds).size<5||ds.filter((x)=>x<=r).length<2||ds.filter((x)=>x<=r).length>4);
-ds=ds.sort(()=>R.rand()-0.5);const nom=["Saint-Jean","Lavaur","Montfort","Beaulieu","Villeneuve"],cov=ds.filter((x)=>x<=r).length,mx=Math.max(...ds);
-return PR(cx,"Une antenne relais couvre tous les points situés à "+r+" km ou moins d'elle (un disque). Voici les distances de cinq villages à l'antenne : "+ds.map((x,i)=>nom[i]+" "+D(x)+" km").join(", ")+".",
-[["a) Nombre de villages couverts",cov],["b) De combien de km faut-il augmenter la portée pour couvrir les cinq villages ?",mx-r],["c) Diamètre de la zone couverte (km)",2*r]],
-["Un village est couvert si sa distance à l'antenne est inférieure ou égale à "+r+" km.","Un village à exactement "+r+" km est sur le cercle : il est couvert."],
-"a) Villages à "+r+" km au plus : "+ds.filter((x)=>x<=r).map(D).join(" ; ")+", soit "+cov+" villages ; b) le plus loin est à "+D(mx)+" km : "+M(N(mx)+" - "+r+" = "+N(rnd(mx-r)))+" km ; c) "+M("2 \\times "+r+" = "+2*r)+" km.");
-}],
-bissec6:[()=>{
-const cx=pk(["adjacents","plat","triangle","tarte"]);
-if(cx==="adjacents"){
-let a,b;do{a=2*R.int(15,60);b=2*R.int(12,45);}while(a===b||a+b>=180);
-return PR(cx,"Les angles xOy = "+a+"° et yOt = "+b+"° ont le même sommet O et le côté [Oy) en commun, l'un de chaque côté de [Oy). [Ou) est la bissectrice de xOy et [Ov) celle de yOt.",
-[["a) Angle uOy (°)",a/ 2],["b) Angle yOv (°)",b/ 2],["c) Angle uOv (°)",(a+b)/ 2]],
-["Chaque bissectrice partage son angle en deux angles égaux.","uOv = uOy + yOv."],"a) "+M(a+" \\div 2 = "+a/ 2)+"° ; b) "+M(b+" \\div 2 = "+b/ 2)+"° ; c) "+M(a/ 2+" + "+b/ 2+" = "+(a+b)/ 2)+"°.");
-}
-if(cx==="plat"){
-let a;do a=2*R.int(12,78);while(a===90);
-return PR(cx,"Les angles xOy et yOz ont le côté [Oy) en commun, et [Ox) et [Oz) sont dans le prolongement l'une de l'autre (angle plat xOz). xOy = "+a+"°. [Ou) est la bissectrice de xOy et [Ov) celle de yOz.",
-[["a) Angle yOz (°)",180-a],["b) Angle uOy (°)",a/ 2],["c) Angle uOv (°)",90]],
-["Un angle plat mesure 180°.","uOv = moitié de xOy + moitié de yOz = moitié de 180°."],
-"a) "+M("180 - "+a+" = "+(180-a))+"° ; b) "+M(a+" \\div 2 = "+a/ 2)+"° ; c) "+M(a/ 2+" + "+(180-a)/ 2+" = 90")+"° : les deux bissectrices sont perpendiculaires.");
-}
-if(cx==="triangle"){
-let A,B;do{A=2*R.int(15,50);B=R.int(25,85);}while(A+B>=165);
-return PR(cx,"Dans le triangle ABC, l'angle Â mesure "+A+"° et l'angle B̂ mesure "+B+"°. La bissectrice de l'angle Â coupe le côté [BC] en D.",
-[["a) Angle Ĉ (°)",180-A-B],["b) Angle BAD (°)",A/ 2],["c) Angle ADB (°)",180-B-A/ 2]],
-["La somme des angles d'un triangle vaut 180°.","Dans le triangle ABD : B̂, BAD et ADB."],
-"a) "+M("180 - "+A+" - "+B+" = "+(180-A-B))+"° ; b) "+M(A+" \\div 2 = "+A/ 2)+"° ; c) dans ABD : "+M("180 - "+B+" - "+A/ 2+" = "+(180-B-A/ 2))+"°.");
-}
-const a=pk([40,48,60,72,80,90,96,120]),qui=pk(["tarte aux pommes","pizza","galette des rois","quiche lorraine"]);
-return PR(cx,"Pour un goûter, on coupe dans une "+qui+" ronde une part dont l'angle au centre mesure "+a+"°. On partage cette part en deux selon la bissectrice de son angle, puis on partage encore chaque morceau en deux selon sa bissectrice.",
-[["a) Angle au centre d'un morceau après le premier partage (°)",a/ 2],["b) Angle au centre d'un petit morceau à la fin (°)",a/ 4],["c) Combien de petits morceaux de cette taille faudrait-il pour faire toute la "+qui.split(" ")[0]+" ?",1440/ a]],
-["La bissectrice partage un angle en deux angles égaux.","Un tour complet mesure 360°."],
-"a) "+M(a+" \\div 2 = "+N(a/ 2))+"° ; b) "+M(N(a/ 2)+" \\div 2 = "+N(a/ 4))+"° ; c) "+M("360 \\div "+N(a/ 4)+" = "+1440/ a)+".");
-}],
-filtre6:[()=>{
-const cx=pk(["sorties","smartphones","campings"]),sh=(a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-const tab=(H,rows)=>M("\\begin{array}{l|c|c|c|c} "+H.map((h)=>"\\text{"+h+"}").join(" & ")+" \\\\ \\hline "+rows.map((r)=>"\\text{"+r[0]+"} & "+r.slice(1).map(N).join(" & ")).join(" \\\\ ")+" \\end{array}");
-if(cx==="sorties"){
-let rows,s,L;do{rows=sh(SORTIES.slice()).slice(0,6).map((n)=>[n,R.int(4,30),pk([1,1.5,2,2.5,3,3.5,4]),R.int(5,60),R.int(2,5)]);s=pk([12,15,18,20,25]);L=rows.filter((r)=>r[1]<=s);}while(L.length<2||L.length>5);
-const best=Math.max(...L.map((r)=>r[4])),tot=rows.reduce((t,r)=>t+r[1],0);
-return PR(cx,INTRO+tab(["Sortie","Prix (€)","Durée (h)","Dist. (km)","Note"],rows),
-[["a) Nombre de sorties à "+s+" € au plus",L.length],["b) Meilleure note parmi les sorties à "+s+" € au plus",best],["c) Prix total de toutes les sorties du tableau (€)",tot]],
-["Filtre d'abord par le prix (« au plus "+s+" € » : le prix de "+s+" € est compris).","Additionne tous les prix pour c)."],"a) "+L.map((r)=>r[0]+" ("+r[1]+" €)").join(", ")+", soit "+L.length+" ; b) "+best+" ; c) "+tot+" €.");
-}
-if(cx==="smartphones"){
-const MOD=["Alto","Brio","Cosmo","Delta","Éclat","Furio","Gamma","Hélio"];
-let rows,s,h,L;do{rows=sh(MOD.slice()).slice(0,6).map((n)=>[n,10*R.int(15,80),R.int(14,40),pk([64,128,256]),R.int(2,5)]);s=10*R.int(35,60);h=R.int(20,30);L=rows.filter((r)=>r[1]<s&&r[2]>=h);}while(L.length<1||L.length>4);
-const four=rows.filter((r)=>r[4]>=4);if(!four.length)rows[0][4]=4;
-const F4=rows.filter((r)=>r[4]>=4),cheap=Math.min(...F4.map((r)=>r[1])),ec=Math.max(...rows.map((r)=>r[1]))-Math.min(...rows.map((r)=>r[1]));
-return PR(cx,"Un site compare six smartphones (note des clients sur 5) :<br>"+tab(["Modèle","Prix (€)","Autonomie (h)","Mémoire (Go)","Note"],rows),
-[["a) Nombre de modèles à moins de "+s+" € ET avec au moins "+h+" h d'autonomie",L.length],["b) Prix du moins cher des modèles notés 4 ou plus (€)",cheap],["c) Écart de prix entre le plus cher et le moins cher des six (€)",ec]],
-["Deux critères à la fois : un modèle doit vérifier les deux.","« Moins de "+s+" € » : le prix de "+s+" € est exclu ; « au moins "+h+" h » : la durée de "+h+" h est comprise."],"a) "+(L.map((r)=>r[0]).join(", ")||"aucun")+", soit "+L.length+" ; b) notés 4 ou plus : "+F4.map((r)=>r[0]+" ("+r[1]+" €)").join(", ")+", donc "+cheap+" € ; c) "+ec+" €.");
-}
-const CAMP=["Les Pins","La Dune","Le Phare","Les Mouettes","L'Estuaire","La Pinède","Les Oyats","Le Moulin"],cote=pk(["en Vendée","dans les Landes","en Bretagne","en Charente-Maritime"]);
-let rows,d,L;do{rows=sh(CAMP.slice()).slice(0,6).map((n)=>[n,R.int(14,45),pk([0.2,0.5,0.8,1,1.5,2,3,4]),R.int(40,250),R.int(2,5)]);d=pk([0.5,1,1.5,2]);L=rows.filter((r)=>r[2]<=d);}while(L.length<2||L.length>5);
-const cheap=Math.min(...L.map((r)=>r[1])),n=R.int(3,7);
-return PR(cx,"Une famille compare six campings "+cote+" (prix d'un emplacement pour une nuit, note des clients sur 5) :<br>"+tab(["Camping","Prix (€)","Plage (km)","Places","Note"],rows),
-[["a) Nombre de campings à "+D(d)+" km de la plage au plus",L.length],["b) Prix d'une nuit dans le moins cher des campings à "+D(d)+" km de la plage au plus (€)",cheap],["c) Prix de "+n+" nuits dans ce camping, le moins cher à "+D(d)+" km de la plage au plus (€)",n*cheap]],
-["« Au plus "+D(d)+" km » : la distance de "+D(d)+" km est comprise.","Parmi les campings retenus, cherche le plus petit prix."],"a) "+L.map((r)=>r[0]+" ("+D(r[2])+" km)").join(", ")+", soit "+L.length+" ; b) "+cheap+" € ; c) "+M(n+" \\times "+cheap+" = "+n*cheap)+" €.");
-}],
-tabform5:[()=>{
-const cx=pk(["club","location","congelateur","bougie"]);
-if(cx==="club"||cx==="location"){
-const club=cx==="club",a=club?R.int(3,9):pk([1.5,2,2.5,3,3.5,4]),b=club?R.int(5,25):pk([2,3,4,5,6]),n1=R.int(2,6),n2=R.int(8,12),n3=R.int(13,24);
-const[qui,var1,unit]=club?pk([["Un club d'escalade de Grenoble facture ses séances","séances","n"],["L'école de musique de Rouen facture ses cours","cours","n"],["La piscine municipale de Nantes facture ses entrées avec une carte","entrées","n"]]):pk([["Pour louer un vélo électrique à La Rochelle, on paie","heures","t"],["Pour louer un kayak sur l'Ardèche, on paie","heures","t"],["Pour louer un paddle sur le lac d'Annecy, on paie","heures","t"]]);
-const E2=(v)=>(Number.isInteger(v)?D(v):v.toFixed(2).replace(".",","));
-const f=(n)=>rnd(a*n+b);
-return PR(cx,qui+" : "+M("\\text{prix} = "+N(a)+" \\times "+unit+" + "+b)+" (en €) pour "+M(unit)+" "+var1+".",
-[["a) Prix pour "+n1+" "+var1+" (€)",f(n1)],["b) Prix pour "+n2+" "+var1+" (€)",f(n2)],["c) Nombre de "+var1+" pour un prix de "+E2(f(n3))+" €",n3]],
-["Remplace "+unit+" par "+n1+", puis par "+n2+".","c) Retire "+b+", puis divise par "+D(a)+"."],
-"a) "+M(N(a)+" \\times "+n1+" + "+b+" = "+N(f(n1)))+" ; b) "+M(N(a)+" \\times "+n2+" + "+b+" = "+N(f(n2)))+" ; c) "+M("("+N(f(n3))+" - "+b+") \\div "+N(a)+" = "+n3)+".");
-}
-if(cx==="congelateur"){
-const r=pk([2,3]),T0=pk([18,20,22]),t1=R.int(2,5),t2=t1+R.int(2,4);let t3;do t3=R.int(t2+1,Math.floor((T0+21)/ r));while(T0-r*t3>-6);
-const f=(t)=>T0-r*t;
-return PR(cx,"On met en marche un congélateur. "+M("t")+" heures après, la température à l'intérieur est "+M("T = "+T0+" - "+r+" \\times t")+" (en °C), jusqu'à ce qu'il atteigne sa température de réglage.",
-[["a) Température après "+t1+" h (°C)",f(t1)],["b) Température après "+t2+" h (°C)",f(t2)],["c) Au bout de combien d'heures la température est-elle de "+D(f(t3)).replace("-","−")+" °C ?",t3]],
-["Remplace t par "+t1+".","c) La température baisse de "+r+" °C par heure : de "+T0+" °C à "+D(f(t3)).replace("-","−")+" °C, elle baisse de "+(T0-f(t3))+" °C."],
-"a) "+M(T0+" - "+r+" \\times "+t1+" = "+f(t1))+" °C ; b) "+M(T0+" - "+r+" \\times "+t2+" = "+N(f(t2)))+" °C ; c) "+M("("+T0+" - ("+N(f(t3))+")) \\div "+r+" = "+t3)+" h.");
-}
-let h0,c;do{h0=pk([12,15,18,20,24,25,30]);c=pk([0.5,1,1.5,2,2.5]);}while(!Number.isInteger(h0/ c)||h0/ c<6||h0/ c>40);
-const tot=h0/ c,t1=R.int(1,Math.floor(tot/ 3)),t2=R.int(Math.ceil(tot/ 3)+1,tot-1),f=(t)=>rnd(h0-c*t),obj=pk(["Une bougie","Un cierge","Une bougie parfumée"]);
-return PR(cx,obj+" allumé"+(obj==="Un cierge"?"":"e")+" mesure "+M("h = "+h0+" - "+N(c)+" \\times t")+" cm de haut, "+M("t")+" heures après avoir été allumé"+(obj==="Un cierge"?"":"e")+".",
-[["a) Hauteur après "+t1+" h (cm)",f(t1)],["b) Hauteur après "+t2+" h (cm)",f(t2)],["c) Au bout de combien d'heures est-"+(obj==="Un cierge"?"il":"elle")+" entièrement consumé"+(obj==="Un cierge"?"":"e")+" (h = 0) ?",tot]],
-["Remplace t par "+t1+", puis par "+t2+".","c) Elle perd "+D(c)+" cm par heure : combien d'heures pour perdre "+h0+" cm ?"],
-"a) "+M(h0+" - "+N(c)+" \\times "+t1+" = "+N(f(t1)))+" cm ; b) "+M(h0+" - "+N(c)+" \\times "+t2+" = "+N(f(t2)))+" cm ; c) "+M(h0+" \\div "+N(c)+" = "+tot)+" h.");
-}],
-hauteurs5:[()=>{
-const cx=pk(["rectangle","terrain","pignon","voile"]);
-if(cx==="rectangle"||cx==="voile"){
-let a,b,c,k=1;do{[a,b,c]=pk(TRIP);if(R.rand()<0.5)[a,b]=[b,a];k=cx==="voile"?pk([0.5,1]):1;}while((!nett((a*b)/ c,0.1)&&!Number.isInteger((a*b*10)/ c))||c>26||(cx==="voile"&&(c*k>9||Math.min(a,b)*k<1.5)));
-const Ar=(a*b)/ 2,hA=(a*b)/ c,fromB=R.rand()<0.5,p=pk([12,15,18,20,25]);
-if(cx==="rectangle")return PR(cx,"Le triangle ABC est rectangle en A, avec AB = "+a+" cm, AC = "+b+" cm et BC = "+c+" cm.",
-[["a) Aire du triangle (cm²)",Ar],["b) Longueur de la hauteur issue de A (cm, au dixième)",hA,0.1],["c) Longueur de la hauteur issue de "+(fromB?"B":"C")+" (cm)",fromB?a:b]],
-["Les deux côtés de l'angle droit sont aussi des hauteurs : aire = AB × AC ÷ 2.","Hauteur issue de A (relative à [BC]) = 2 × aire ÷ BC."],
-"a) "+M(a+" \\times "+b+" \\div 2 = "+N(Ar))+" cm² ; b) "+M("2 \\times "+N(Ar)+" \\div "+c+" = "+N(rnd(hA,4))+(Number.isInteger(hA*10)?"":" \\approx "+N(rdv(hA,0.1))))+" cm ; c) la hauteur issue de "+(fromB?"B est [BA] : "+a:"C est [CA] : "+b)+" cm.");
-const[m,bo,hy]=[a*k,b*k,c*k],ARv=(m*bo)/ 2,hv=(m*bo)/ hy;
-return PR(cx,"La voile d'un dériveur, sur le lac de Serre-Ponçon, a la forme d'un triangle ABC rectangle en A : le côté le long du mât, [AB], mesure "+D(m)+" m, le côté le long de la bôme, [AC], mesure "+D(bo)+" m, et [BC] mesure "+D(hy)+" m.",
-[["a) Aire de la voile (m²)",ARv],["b) Longueur de la hauteur issue de A (m, au dixième)",hv,0.1],["c) Prix de la toile à "+p+" € le m² (€)",ARv*p]],
-["Dans un triangle rectangle, les côtés de l'angle droit sont des hauteurs.","Hauteur issue de A : 2 × aire ÷ BC."],
-"a) "+M(N(m)+" \\times "+N(bo)+" \\div 2 = "+N(ARv))+" m² ; b) "+M("2 \\times "+N(ARv)+" \\div "+N(hy)+eqa(hv))+" m ; c) "+M(N(ARv)+" \\times "+p+" = "+N(rnd(ARv*p)))+" €.");
-}
-if(cx==="terrain"){
-let bh,h,c,b;do{[bh,h,c]=pk(TRIP);if(R.rand()<0.5)[bh,h]=[bh,h].reverse();b=bh+R.int(2,20);}while(c>26||b===c||!nett((b*h)/ c,0.1));
-const Ar=(b*h)/ 2,hC=(b*h)/ c,p=pk([2,3,4,5]),lieu=pk(["à Angers","près de Toulouse","en Normandie","dans la Drôme"]);
-return PR(cx,"Un terrain triangulaire ABC "+lieu+" a un côté [BC] de "+b+" m. La hauteur issue de A mesure "+h+" m et le côté [AB] mesure "+c+" m.",
-[["a) Aire du terrain (m²)",Ar],["b) Longueur de la hauteur issue de C, relative au côté [AB] (m, au dixième)",hC,0.1],["c) Prix du gazon pour tout le terrain, à "+p+" € le m² (€)",Ar*p]],
-["Aire = base × hauteur ÷ 2, avec la hauteur relative à cette base.","L'aire ne change pas si on prend [AB] comme base : hauteur = 2 × aire ÷ AB."],
-"a) "+M(b+" \\times "+h+" \\div 2 = "+N(Ar))+" m² ; b) "+M("2 \\times "+N(Ar)+" \\div "+c+eqa(hC))+" m ; c) "+M(N(Ar)+" \\times "+p+" = "+N(rnd(Ar*p)))+" €.");
-}
-const[hb,h,s]=pk([[3,4,5],[4,3,5],[6,2.5,6.5],[4.5,6,7.5],[6,4.5,7.5],[2.4,3.2,4],[3.2,2.4,4],[2.5,6,6.5]]),b=2*hb,Ar=(b*h)/ 2,hB=(b*h)/ s;
-return PR(cx,"Le pignon d'une maison "+pk(["normande","alsacienne","savoyarde","bretonne"])+" est un triangle isocèle ABC : la base [BC] mesure "+D(b)+" m, AB = AC = "+D(s)+" m, et la hauteur issue de A mesure "+D(h)+" m.",
-[["a) Aire du pignon (m²)",Ar],["b) Longueur de la hauteur issue de B, relative au côté [AC] (m, au dixième)",hB,0.1],["c) Aire à peindre pour les deux pignons de la maison (m²)",2*Ar]],
-["Aire = base × hauteur ÷ 2.","Avec [AC] comme base : hauteur issue de B = 2 × aire ÷ AC."],
-"a) "+M(N(b)+" \\times "+N(h)+" \\div 2 = "+N(Ar))+" m² ; b) "+M("2 \\times "+N(Ar)+" \\div "+N(s)+(Number.isInteger(hB*10)?" = "+N(rnd(hB,4)):" \\approx "+N(rdv(hB,0.1))))+" m ; c) "+M("2 \\times "+N(Ar)+" = "+N(2*Ar))+" m².");
-}],
-};
-
-const DEFS=[
-{id:"cercle6",theme:"es",label:"Cercle, disque et distance à un point",ex:"M \\in \\mathcal{C} \\iff OM = r",FR:[6],againFR:[7],g:CE,probs:PROBS.cercle6,
-hint:"Le cercle de centre O et de rayon r est formé de tous les points situés à r de O ; le disque, de tous les points situés à r ou moins de O. Un rayon joint le centre à un point du cercle ; une corde joint deux points du cercle ; un diamètre est une corde qui passe par le centre : diamètre = 2 × rayon, et c'est la plus longue des cordes. Sur une droite graduée, deux points sont à une distance donnée d'un point O : un de chaque côté.",
-comps:["Vocabulaire (centre, rayon, diamètre, corde), diamètre = 2 × rayon, points à une distance donnée, disque","Lire une figure, corde et diamètre, segment, triangle isocèle, trésor sur une droite","Deux cercles, balles alignées, chèvres, couronne"],
-lesson:["Cercle et disque","Un cercle, c'est tous les points à la même distance de son centre.",
-"Le cercle de centre \\(O\\) et de rayon \\(r\\) est l'ensemble des points \\(M\\) tels que \\(OM = r\\). Le disque de centre \\(O\\) et de rayon \\(r\\) est l'ensemble des points \\(M\\) tels que \\(OM \\leqslant r\\) (le cercle et son intérieur). Un rayon joint le centre à un point du cercle ; une corde joint deux points du cercle ; un diamètre est une corde qui passe par le centre : il mesure \\(2r\\), et c'est la plus longue des cordes. Pour trouver un point situé à une distance donnée de deux points \\(A\\) et \\(B\\), on cherche l'intersection de deux cercles.",
-["Rayon 4 cm : un point à 3,5 cm de \\(O\\) est dans le disque, un point à 4 cm est sur le cercle.","Diamètre 9 cm : rayon 4,5 cm ; une corde de ce cercle mesure au plus 9 cm.","Sur une droite graduée, les points à 3 unités de 8 sont 5 et 11."],
-"Une corde ne passe pas forcément par le centre ; seul le diamètre, la plus longue des cordes, y passe."],
-act:{retiens:{regle:"Cercle de centre \\(O\\), rayon \\(r\\) : tous les points à \\(r\\) de \\(O\\). Disque : tous les points à \\(r\\) ou moins de \\(O\\).",exemple:["Sur une droite graduée, les points à 3 unités de 8 sont 5 et 11.","Diamètre d'un cercle de rayon 4,5 cm : 9 cm."],piege:"Il y a deux points à une distance donnée de \\(O\\) sur une droite : un de chaque côté."},
-predict:{q:"Sur une droite graduée, combien de points sont à 4 unités du point d'abscisse 6 ?",choices:["2","1","une infinité"],good:0,why:"Un à gauche (2) et un à droite (10). Dans le plan, il y en aurait une infinité : tout un cercle."},
-defis:["Tape l'abscisse du point situé à 3 unités à gauche du point d'abscisse 8.","Un cercle a un rayon de 4,5 cm. Tape la longueur de son diamètre (en cm)."],
-play:toi(["À gauche de 8, on retire 3","Diamètre = 2 × rayon"],[W(5,"8 − 3 = 5 (et à droite : 8 + 3 = 11)."),W(9,"2 × 4,5 = 9 cm.")])}},
-{id:"bissec6",theme:"es",label:"Bissectrice d'un angle",ex:"\\widehat{xOz} = \\widehat{zOy} = \\frac{\\widehat{xOy}}{2}",FR:[6],againFR:[7],g:BI,probs:PROBS.bissec6,
-hint:"La bissectrice d'un angle est la demi-droite qui le partage en deux angles de même mesure : chacun vaut la moitié de l'angle. Dans un triangle, la somme des angles vaut 180° ; un angle plat vaut 180°.",
-comps:["Moitié, double, écart à la bissectrice","Angle plat, triangle, triangle isocèle","Deux bissectrices, trois demi-droites, bissectrice d'une bissectrice"],
-lesson:["Bissectrice d'un angle","La bissectrice coupe un angle en deux angles égaux.",
-"La bissectrice de l'angle \\(\\widehat{xOy}\\) est la demi-droite \\([Oz)\\), d'origine \\(O\\), telle que \\(\\widehat{xOz} = \\widehat{zOy}\\). Chacun de ces deux angles mesure la moitié de \\(\\widehat{xOy}\\). On la reconnaît sur une figure codée (deux angles marqués du même signe) ou en mesurant au rapporteur. C'est aussi l'axe de symétrie de l'angle.",
-["\\(\\widehat{xOy} = 74°\\) : \\(\\widehat{xOz} = 37°\\).","\\(\\widehat{zOy} = 28°\\) et \\([Oz)\\) bissectrice : \\(\\widehat{xOy} = 56°\\)."],
-"La bissectrice partage l'angle, pas le segment opposé dans un triangle : elle ne passe pas forcément par le milieu du côté."],
-act:{retiens:{regle:"\\([Oz)\\) est la bissectrice de \\(\\widehat{xOy}\\) si \\(\\widehat{xOz} = \\widehat{zOy}\\) : chacun vaut la moitié de \\(\\widehat{xOy}\\).",exemple:["\\(\\widehat{xOy} = 74°\\) : \\(\\widehat{xOz} = 37°\\).","Bissectrices de deux angles adjacents de 60° et 40° : elles font \\(30 + 20 = 50°\\)."],piege:"La moitié de l'angle, pas la moitié de 180°."},
-predict:{q:"La bissectrice d'un angle de 70° forme avec chaque côté un angle de…",choices:["35°","70°","90°"],good:0,why:"Elle partage l'angle en deux angles égaux : 70 ÷ 2 = 35°."},
-defis:["L'angle xOy mesure 74°. Tape la mesure de l'angle entre [Ox) et la bissectrice.","Deux angles côte à côte, de 60° et 40°, avec un côté commun : tape l'angle entre leurs bissectrices."],
-play:toi(["La moitié de 74°","La moitié de 60° plus la moitié de 40°"],[W(37,"74 ÷ 2 = 37°."),W(50,"30° + 20° = 50°, la moitié de 100°.")])}},
-{id:"filtre6",theme:"no",label:"Filtrer les données d'un tableau",ex:"\\text{prix} \\leqslant 20\\text{ € et durée} \\geqslant 2\\text{ h}",FR:[6],againFR:[7],g:FI,probs:PROBS.filtre6,
-hint:"Lis le critère mot à mot : « moins de 20 » exclut 20, « au plus 20 » l'inclut. « Et » : les deux conditions à la fois ; « ou » : au moins une. Filtre une colonne après l'autre, en barrant les lignes qui ne conviennent pas.",
-comps:["Un critère, deux critères avec « et »","Critère avec « ou », choix, total","Trois critères, budget, écart"],
-lesson:["Filtrer un tableau","Pour faire un choix, on garde seulement les lignes qui vérifient le critère.",
-"On lit le critère colonne par colonne. « Moins de 20 € » : strictement inférieur à 20 ; « au plus 20 € » : 20 compris ; « au moins 2 h » : 2 h compris. Avec « et », une ligne doit vérifier toutes les conditions ; avec « ou », une seule suffit. On peut ensuite compter les lignes gardées, chercher la plus petite ou la plus grande valeur, ou additionner.",
-["Prix 12, 25, 18, 30 € : trois sorties ne dépassent pas 25 € (« au plus 25 € »).","Moins de 25 € : seulement deux (12 et 18)."],
-"« Moins de » exclut la valeur limite ; « au plus » l'inclut."],
-act:{retiens:{regle:"On garde les lignes qui vérifient le critère, puis on compte, on compare ou on additionne. « Et » : toutes les conditions ; « ou » : au moins une.",exemple:["Prix 12, 25, 18, 30 € : « au plus 25 € » → 3 sorties.","« Moins de 25 € » → 2 sorties."],piege:"« Moins de 25 » n'inclut pas 25."},
-predict:{q:"Prix : 12 €, 25 €, 18 €, 30 €. Combien de sorties coûtent moins de 25 € ?",choices:["2","3","1"],good:0,why:"12 et 18 seulement : 25 n'est pas « moins de 25 »."},
-defis:["Prix : 12 €, 25 €, 18 €, 30 €. Tape le nombre de sorties qui coûtent au plus 25 €.","Durées : 1 h, 3 h, 2 h, 4 h (dans le même ordre). Tape le prix de la moins chère des sorties d'au moins 3 h."],
-play:toi(["« Au plus 25 » : 25 compris","Au moins 3 h : la 2e (25 €) et la 4e (30 €)"],[W(3,"12, 25 et 18 : trois sorties."),W(25,"Parmi 25 € et 30 €, la moins chère coûte 25 €.")])}},
-{id:"tabform5",theme:"fa",label:"Tableaux de valeurs et graphiques",ex:"\\text{prix} = 3 \\times n + 5",FR:[7],againFR:[8],g:TF,probs:PROBS.tabform5,
-hint:"Pour compléter un tableau, on remplace la lettre par chaque valeur dans la formule, en respectant les priorités. Pour lire un graphique : on part de la valeur sur l'axe horizontal, on va jusqu'à la courbe, puis on lit sur l'axe vertical (ou l'inverse).",
-comps:["Calculer avec une formule, compléter et lire un tableau","Priorités, retrouver un nombre, lire un graphique","Comparer deux tarifs, lire des valeurs sur une courbe, variation"],
-lesson:["Tableaux de valeurs","Une formule relie deux grandeurs : un tableau ou un graphique montre plusieurs valeurs d'un coup.",
-"Quand une grandeur dépend d'une autre (le prix dépend du nombre de places), une formule permet de la calculer : on remplace la lettre par un nombre. Un tableau de valeurs rassemble plusieurs résultats ; on peut le lire dans les deux sens. Un graphique représente ces valeurs par des points : la grandeur de départ sur l'axe horizontal, la grandeur calculée sur l'axe vertical.",
-["\\(\\text{prix} = 3 \\times n + 5\\) : pour \\(n = 4\\), \\(3 \\times 4 + 5 = 17\\).","Pour \\(n = 10\\) : \\(35\\)."],
-"Priorités : dans \\(3 \\times n + 5\\), on multiplie avant d'ajouter."],
-act:{retiens:{regle:"On remplace la lettre par la valeur, puis on calcule en respectant les priorités.",exemple:["\\(\\text{prix} = 3 \\times n + 5\\), \\(n = 4\\) : \\(17\\).","Prix de 29 € : \\((29 - 5) \\div 3 = 8\\) places."],piege:"\\(3 \\times 4 + 5 = 17\\), pas \\(3 \\times 9\\)."},
-predict:{q:"Avec prix = 4 × n + 3, combien coûtent 5 places ?",choices:["23 €","35 €","20 €"],good:0,why:"On multiplie d'abord : 4 × 5 = 20, puis on ajoute 3 : 23 €."},
-defis:["prix = 3 × n + 5. Tape le prix pour n = 4.","Pour quel nombre de places le prix vaut-il 29 € ?"],
-play:toi(["3 × 4, puis + 5","29 − 5 = 24, puis ÷ 3"],[W(17,"3 × 4 + 5 = 17 €."),W(8,"(29 − 5) ÷ 3 = 8 places.")])}},
-{id:"hauteurs5",theme:"es",label:"Hauteurs d'un triangle",ex:"\\mathcal{A} = \\frac{\\text{base} \\times \\text{hauteur}}{2}",FR:[7],againFR:[8],g:HA,probs:PROBS.hauteurs5,
-hint:"Une hauteur part d'un sommet et coupe perpendiculairement le côté opposé (ou son prolongement). Aire = base × hauteur ÷ 2, avec n'importe quel côté comme base et la hauteur qui lui correspond. Les trois hauteurs se coupent en un même point, l'orthocentre.",
-comps:["Aire avec une hauteur, retrouver une hauteur, triangle rectangle","Deux hauteurs, angle avec une hauteur, triangle obtus","Hauteur relative à l'hypoténuse, orthocentre, triangle isocèle"],
-lesson:["Hauteurs d'un triangle","Une hauteur tombe perpendiculairement d'un sommet sur le côté opposé.",
-"La hauteur issue de \\(A\\) est la droite qui passe par \\(A\\) et qui est perpendiculaire à \\((BC)\\) ; on appelle aussi hauteur la longueur \\(AH\\), où \\(H\\) est son pied. L'aire du triangle vaut \\(\\text{base} \\times \\text{hauteur} \\div 2\\) pour chacun des trois côtés : la même aire, donc une hauteur plus courte pour un côté plus long. Dans un triangle rectangle, les deux côtés de l'angle droit sont des hauteurs. Dans un triangle obtus, deux hauteurs tombent à l'extérieur. Les trois hauteurs sont concourantes en l'orthocentre.",
-["\\(BC = 8\\) cm, \\(AH = 5\\) cm : aire \\(8 \\times 5 \\div 2 = 20\\) cm².","Aire 20 cm², \\(AB = 10\\) cm : hauteur issue de \\(C\\) : \\(2 \\times 20 \\div 10 = 4\\) cm."],
-"Chaque hauteur va avec son côté : on ne multiplie pas \\(AB\\) par la hauteur issue de \\(A\\)."],
-act:{retiens:{regle:"Aire = base × hauteur ÷ 2, pour n'importe quel côté et la hauteur qui lui correspond ; donc hauteur = 2 × aire ÷ base.",exemple:["\\(BC = 8\\), \\(AH = 5\\) : aire 20.","Même triangle, \\(AB = 10\\) : hauteur issue de \\(C\\) = \\(2 \\times 20 \\div 10 = 4\\)."],piege:"Une hauteur est perpendiculaire au côté : ce n'est pas un côté du triangle (sauf dans un triangle rectangle)."},
-predict:{q:"Un triangle a pour base 6 cm et pour hauteur 7 cm. Son aire est…",choices:["21 cm²","42 cm²","13 cm²"],good:0,why:"6 × 7 = 42 serait l'aire du rectangle ; le triangle en est la moitié : 21 cm²."},
-defis:["BC = 8 cm et la hauteur issue de A mesure 5 cm. Tape l'aire (en cm²).","Dans ce même triangle, AB = 10 cm. Tape la hauteur issue de C (en cm)."],
-play:toi(["8 × 5 ÷ 2","2 × aire ÷ 10"],[W(20,"8 × 5 ÷ 2 = 20 cm²."),W(4,"2 × 20 ÷ 10 = 4 cm : la même aire avec une autre base.")])}},
+const QPAT=[
+{k:"carré",f:(n)=>{const c=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)c.push([i,j]);return c;},v:(n)=>n*n,s:(n)=>"À l'étape "+n+", le carré a "+n+" carreaux de côté : "+M(n+" \\times "+n+" = "+n*n)+" carreaux.",g:(n)=>[G("À l'étape "+n+", combien de carreaux par côté ?",n,M(n)+"."),G("Nombre de carreaux ?",n*n,M(n+" \\times "+n+" = "+n*n)+".")]},
+{k:"rectangle",f:(n)=>{const c=[];for(let i=0;i<=n;i++)for(let j=0;j<n;j++)c.push([i,j]);return c;},v:(n)=>n*(n+1),s:(n)=>"À l'étape "+n+", le rectangle a "+n+" lignes de "+(n+1)+" carreaux : "+M(n+" \\times "+(n+1)+" = "+n*(n+1))+" carreaux.",g:(n)=>[G("Nombre de lignes à l'étape "+n+" ?",n,M(n)+"."),G("Nombre de carreaux par ligne ?",n+1,M(n+1)+"."),G("Nombre de carreaux ?",n*(n+1),M(n+" \\times "+(n+1)+" = "+n*(n+1))+".")]},
+{k:"escalier",f:(n)=>{const c=[];for(let j=0;j<n;j++)for(let i=0;i<=j;i++)c.push([i,j]);return c;},v:(n)=>(n*(n+1))/ 2,s:(n)=>"À l'étape "+n+", l'escalier a des marches de 1, 2, …, "+n+" carreaux : "+M("1 + 2 + \\dots + "+n+" = "+(n*(n+1))/ 2)+" carreaux.",g:(n)=>[G("Combien de carreaux sur la dernière marche (en bas) à l'étape "+n+" ?",n,M(n)+"."),G("Total "+M("1 + 2 + \\dots + "+n)+" ?",(n*(n+1))/ 2,M("1 + 2 + \\dots + "+n+" = "+(n*(n+1))/ 2)+".")]},
 ];
-reg(DEFS);
+const patFig=(P0,steps=[1,2,3])=>{
+let g="",x=6;
+const parts=steps.map((n)=>{
+if(P0.st){const w=P0.st==="sq"?n:(n+1)/ 2;return{n,w:w+0.4,h:1};}
+const c=P0.f(n),w=Math.max(...c.map((p)=>p[0]))+1,h=Math.max(...c.map((p)=>p[1]))+1;return{n,c,w,h};
+});
+const totW=parts.reduce((t,p)=>t+p.w,0),sz=Math.min(22,Math.floor((318-14*steps.length)/ totW)),H=Math.max(...parts.map((p)=>p.h))*sz;
 
-if(typeof TECH!=="undefined")TECH.cercle6=[["Rayon, diamètre, corde : vocabulaire, diamètre = 2 × rayon, lecture d'une figure",["diametre-rayon","vocab-figure","vocab-vrai","vocab-faux","corde-max","lire-figure"]],
-["Points à une distance donnée du centre : cercle et disque",["graduee-distance","disque-ensemble","segment-cercle","triangle-rayons","tresor","couronne"]],
-["Deux cercles, balles alignées, chèvres : distances et diamètres",["deux-cercles","balles-alignees","chevres","chevre-diametre"]]];
 
-for(const d of DEFS)if(d.act)actReg({[d.id]:d.act});
+parts.forEach((p)=>{const lw=7.6*("Étape "+p.n).length+4;p.pad=Math.max(0,lw-p.w*sz);});
+for(const p of parts){
+x+=p.pad/ 2;
+const y0=8+H-p.h*sz;
+if(P0.st==="sq"){const L=(x1,y1,x2,y2)=>(g+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="f-accent" stroke-width="3" stroke-linecap="round"/>');
+for(let k=0;k<p.n;k++){L(x+k*sz,y0,x+(k+1)*sz,y0);L(x+k*sz,y0+sz,x+(k+1)*sz,y0+sz);L(x+k*sz,y0,x+k*sz,y0+sz);}L(x+p.n*sz,y0,x+p.n*sz,y0+sz);}
+else if(P0.st==="tri"){const V=[];for(let k=0;k<p.n+2;k++)V.push([x+(k*sz)/ 2,k%2?y0:y0+sz]);
+const L=(a,b)=>(g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" class="f-accent" stroke-width="3" stroke-linecap="round"/>');
+for(let k=0;k+1<V.length;k++)L(V[k],V[k+1]);for(let k=0;k+2<V.length;k++)L(V[k],V[k+2]);}
+else p.c.forEach(([i,j])=>(g+='<rect x="'+(x+i*sz)+'" y="'+(y0+j*sz)+'" width="'+sz+'" height="'+sz+'" class="f-fill2"/>'));
+g+='<text x="'+(x+(p.w*sz)/ 2)+'" y="'+(H+28)+'" class="f-txt" font-size="13" text-anchor="middle">Étape '+p.n+"</text>";
+x+=p.w*sz+14+p.pad/ 2;
+}
+return'<svg class="fig" viewBox="0 0 '+Math.max(330,Math.ceil(x-8))+" "+(H+36)+'" role="img" aria-label="motif aux étapes '+steps.join(", ")+'">'+g+"</svg>";
+};
+const cnt=(P0,n)=>P0.a*n+P0.b;
+const intro=(P0)=>"Voici les trois premières étapes d'un motif "+de(P0.nm)+". ";
+const de=(w)=>(/^[aeiouéè]/.test(w)?"d'":"de ")+w;
+const MO={
+1:[
+()=>{const P0=pk(PAT),n=4,v=cnt(P0,n);
+return Qv(intro(P0)+"Combien "+de(P0.nm)+" faut-il pour l'étape "+n+" ?",v,"À chaque étape on ajoute "+P0.a+" "+P0.nm+" : étape 3 → "+cnt(P0,3)+", étape 4 → "+M(cnt(P0,3)+" + "+P0.a+" = "+v)+".",
+{ctx:P0.k,fig:patFig(P0),guide:[G("Combien "+de(P0.nm)+" ajoute-t-on d'une étape à la suivante ?",P0.a,M(cnt(P0,2)+" - "+cnt(P0,1)+" = "+P0.a)+"."),G("Nombre à l'étape 3 ?",cnt(P0,3),M(cnt(P0,3))+"."),G("Nombre à l'étape 4 ?",v,M(cnt(P0,3)+" + "+P0.a+" = "+v)+".")],
+traps:[TR(cnt(P0,3),"C'est l'étape 3 ; on demande la suivante."),TR(P0.a*n,"Attention à ce qui ne change pas : l'étape 1 compte "+cnt(P0,1)+", pas "+P0.a+"."),TR(cnt(P0,1)*n,"Le motif ne double pas : on ajoute "+P0.a+" à chaque étape.")]});},
+()=>{const P0=pk(PAT),v=P0.a;
+return Qv(intro(P0)+"Combien "+de(P0.nm)+" ajoute-t-on d'une étape à la suivante ?",v,"Étape 1 : "+cnt(P0,1)+", étape 2 : "+cnt(P0,2)+", étape 3 : "+cnt(P0,3)+". On ajoute "+v+" à chaque fois.",
+{ctx:P0.k,fig:patFig(P0),guide:[G("Nombre à l'étape 1 ?",cnt(P0,1),M(cnt(P0,1))+"."),G("Nombre à l'étape 2 ?",cnt(P0,2),M(cnt(P0,2))+"."),G("Différence ?",v,M(cnt(P0,2)+" - "+cnt(P0,1)+" = "+v)+".")],
+traps:[TR(cnt(P0,2),"On demande ce qu'on ajoute, pas le total de l'étape 2."),TR(cnt(P0,1),"Compare deux étapes qui se suivent.")]});},
+()=>{const P0=pk(PAT),v=cnt(P0,1)+cnt(P0,2)+cnt(P0,3);
+return Qv(intro(P0)+"Combien "+de(P0.nm)+" faut-il en tout pour construire les trois étapes dessinées ?",v,M(cnt(P0,1)+" + "+cnt(P0,2)+" + "+cnt(P0,3)+" = "+v)+".",
+{ctx:P0.k,fig:patFig(P0),guide:[G("Étape 1 ?",cnt(P0,1),M(cnt(P0,1))+"."),G("Étape 2 ?",cnt(P0,2),M(cnt(P0,2))+"."),G("Étape 3 ?",cnt(P0,3),M(cnt(P0,3))+"."),G("Total ?",v,M(v)+".")],
+traps:[TR(cnt(P0,3),"On demande le total des trois étapes."),TR(3*cnt(P0,1),"Les étapes n'ont pas toutes le même nombre de "+P0.nm+".")]});},
+],
+2:[
+
+
+()=>{const P0=pk(PAT),n=pk([30,50,100]),v=cnt(P0,n);
+return Qv(intro(P0)+"Combien "+de(P0.nm)+" faut-il pour l'étape "+n+" ?",v,"L'étape 1 compte "+cnt(P0,1)+" ; on ajoute "+P0.a+" à chaque étape, "+(n-1)+" fois : "+M(cnt(P0,1)+" + "+(n-1)+" \\times "+P0.a+" = "+v)+". Autre façon : "+P0.b+" "+(P0.b===1?P0.nm.replace(/x$|s$/,""):P0.nm)+" qui ne "+(P0.b===1?"change":"changent")+" pas, plus "+n+" fois "+P0.a+" : "+M(P0.b+" + "+n+" \\times "+P0.a+" = "+v)+".",
+{ctx:P0.k,fig:patFig(P0),guide:[G("Ajout à chaque étape ?",P0.a,M(P0.a)+"."),G("Nombre à l'étape 1 ?",cnt(P0,1),M(cnt(P0,1))+"."),G("Étape "+n+" : étape 1 + "+(n-1)+" ajouts ?",v,M(cnt(P0,1)+" + "+(n-1)+" \\times "+P0.a+" = "+v)+".")],
+traps:[TR(cnt(P0,1)*n,"Le motif n'est pas proportionnel : on n'a pas "+n+" fois l'étape 1."),TR(P0.a*n,P0.b===1?"Il manque "+(P0.nm==="allumettes"?"l'allumette":"le carreau")+" de départ.":"Il manque les "+P0.b+" "+P0.nm+" de départ."),TR(cnt(P0,1)+n*P0.a,"De l'étape 1 à l'étape "+n+", il y a "+(n-1)+" ajouts.")]});},
+()=>{const P0=pk(PAT),k=R.int(8,25),Nn=cnt(P0,k);
+return Qv(intro(P0)+"Quelle étape utilise exactement "+M(Nn)+" "+P0.nm+" ?",k,M(Nn+" - "+cnt(P0,1)+" = "+(Nn-cnt(P0,1)))+", et "+M((Nn-cnt(P0,1))+" \\div "+P0.a+" = "+(k-1))+" ajouts après l'étape 1 : c'est l'étape "+k+".",
+{ctx:P0.k,fig:patFig(P0),guide:[G("Nombre à l'étape 1 ?",cnt(P0,1),M(cnt(P0,1))+"."),G("Combien d'ajouts de "+P0.a+" après l'étape 1 ?",k-1,M("("+Nn+" - "+cnt(P0,1)+") \\div "+P0.a+" = "+(k-1))+"."),G("Numéro de l'étape ?",k,M((k-1)+" + 1 = "+k)+".")],
+traps:[TR(Nn/ P0.a,"Retire d'abord ce qui ne change pas ("+P0.b+")."),TR(k-1,"Après "+(k-1)+" ajouts depuis l'étape 1, on est à l'étape "+k+".")]});},
+()=>{const P0=pk(PAT),k=R.int(6,20),X=cnt(P0,k)+R.int(1,P0.a-1||1);if(P0.a===1||X>=cnt(P0,k+1))return null;
+return Qv(intro(P0)+who()+" dispose de "+M(X)+" "+P0.nm+". Quelle est la plus grande étape du motif qu'on peut construire (une seule figure) ?",k,"L'étape "+k+" utilise "+cnt(P0,k)+" "+P0.nm+", l'étape "+(k+1)+" en utiliserait "+cnt(P0,k+1)+" : trop. Réponse : étape "+k+".",
+{ctx:P0.k,fig:patFig(P0),guide:[G("Nombre à l'étape 1 ?",cnt(P0,1),M(cnt(P0,1))+"."),G("Combien d'ajouts complets de "+P0.a+" possibles avec le reste ?",k-1,M("("+X+" - "+cnt(P0,1)+") \\div "+P0.a)+" → "+(k-1)+" ajouts complets."),G("Plus grande étape ?",k,M(k)+".")],
+traps:[TR(k+1,"L'étape "+(k+1)+" demande "+cnt(P0,k+1)+" "+P0.nm+" : il n'y en a pas assez."),TR(Math.floor(X/ P0.a),"Retire d'abord ce qui ne change pas ("+P0.b+").")]});},
+],
+3:[
+()=>{const P0=pk(PAT),e=P0.a+"n+"+P0.b;
+return Qx(intro(P0)+"Écris le nombre "+de(P0.nm)+" à l'étape "+M("n")+" en fonction de "+M("n")+".",e,"On ajoute "+P0.a+" à chaque étape, et l'étape 1 compte "+cnt(P0,1)+" = "+P0.a+" + "+P0.b+" : "+M(P0.a+"n + "+P0.b)+".",
+{ctx:P0.k,form:"reduced",fig:patFig(P0),guide:[G("Ajout à chaque étape (coefficient de n) ?",P0.a,M(P0.a)+"."),G("Étape 1 moins l'ajout (ce qui ne change pas) ?",P0.b,M(cnt(P0,1)+" - "+P0.a+" = "+P0.b)+"."),GX("Formule :",e,M(P0.a+"n + "+P0.b)+".","reduced")],
+traps:[TX(cnt(P0,1)+"n","Vérifie avec l'étape 2 : "+cnt(P0,1)+" × 2 ne donne pas "+cnt(P0,2)+"."),TX(P0.a+"n+"+cnt(P0,1),"Vérifie avec l'étape 1 : on doit trouver "+cnt(P0,1)+"."),TX(P0.a+"n",P0.b===1?"Il manque "+(P0.nm==="allumettes"?"l'allumette":"le carreau")+" qui ne change pas.":"Il manque les "+P0.b+" "+P0.nm+" qui ne changent pas.")]});},
+()=>{const P0=pk(PAT),n=pk([50,100,200]),v=cnt(P0,n);
+return Qv(intro(P0)+"Combien "+de(P0.nm)+" faudrait-il pour l'étape "+n+" ?",v,"À l'étape "+M("n")+" : "+M(P0.a+"n + "+P0.b)+" ; pour "+M("n = "+n)+" : "+M(P0.a+" \\times "+n+" + "+P0.b+" = "+v)+".",
+{ctx:P0.k,fig:patFig(P0),guide:[{ask:"Formule à l'étape "+M("n")+" ?",spec:{kind:"expr",expr:P0.a+"n+"+P0.b},sol:M(P0.a+"n + "+P0.b)+"."},G("Étape "+n+" ?",v,M(P0.a+" \\times "+n+" + "+P0.b+" = "+v)+".")],
+traps:[TR(cnt(P0,1)*n,"Le motif n'est pas proportionnel."),TR(P0.a*n,"Ajoute les "+P0.b+" "+P0.nm+" qui ne changent pas.")]});},
+()=>{const Q0=pk(QPAT),n=R.int(6,10),v=Q0.v(n),lin=Q0.v(3)+(n-3)*(Q0.v(3)-Q0.v(2));
+return Qv("Voici les trois premières étapes d'un motif de carreaux en "+Q0.k+". Combien de carreaux à l'étape "+n+" ?",v,"Ce motif ne grandit pas de façon régulière : on décrit sa forme. "+Q0.s(n),
+{ctx:"q"+Q0.k,fig:patFig(Q0,[1,2,3]),guide:Q0.g(n),traps:[TR(lin,"L'ajout n'est pas le même à chaque étape : décris plutôt la forme de l'étape "+n+"."),TR(Q0.v(3)*n/ 3,"Le motif n'est pas proportionnel.")]});},
+],
+};
+
+
+const SC="Sans calculatrice : ";
+const AU={
+1:[
+()=>{const a=R.int(3,9),b=R.int(6,9),v=a*b;
+return Qv(SC+"calcule "+M(a+" \\times "+b)+".",v,M(a+" \\times "+b+" = "+v)+".",{ctx:"table",guide:[G(M(a+" \\times "+(b-1))+" = ?",a*(b-1),M(a*(b-1))+"."),G("Ajoute "+a+" : "+M(a+" \\times "+b)+" = ?",v,M(a*(b-1)+" + "+a+" = "+v)+".")],traps:[TR(v-a,"C'est "+a+" × "+(b-1)+"."),TR(v+a,"C'est "+a+" × "+(b+1)+"."),TR(a+b,"On multiplie.")]});},
+()=>{const a=R.int(3,9),b=R.int(3,9),n=a*b;
+return Qv(SC+"complète "+M(a+" \\times \\ldots = "+n)+".",b,M(a+" \\times "+b+" = "+n)+", donc il manque "+M(b)+" (c'est "+M(n+" \\div "+a)+").",{ctx:"trou",guide:[G("Il manque "+M(n+" \\div "+a)+" = ?",b,M(b)+".")],traps:[TR(n-a,"On cherche un facteur : on divise "+n+" par "+a+"."),TR(n*a,"On divise, on ne multiplie pas.")]});},
+()=>{const big=pk([100,1000]),a=big===100?R.int(12,88):R.int(120,880);if(a%10===0)return null;const v=big-a;
+return Qv(SC+"combien faut-il ajouter à "+M(N(a))+" pour obtenir "+M(N(big))+" ?",v,M(N(a)+" + "+N(v)+" = "+N(big))+".",{ctx:"complement",guide:[G("Jusqu'à la dizaine suivante : combien ajouter à "+M(N(a))+" ?",10-(a%10),M(N(a)+" + "+(10-(a%10))+" = "+N(a+10-(a%10)))+"."),G("Puis jusqu'à "+M(N(big))+" ? Total ajouté :",v,M(N(v))+".")],traps:[TR(v+10,"Attention à la retenue : calcule "+M(N(a)+" + "+N(v+10))+", ça ne fait pas "+M(N(big))+"."),TR(big-a-10<0?v+1:v-10,"Vérifie par une addition.")]});},
+()=>{const a=R.int(3,9),b=R.int(4,12),n=a*b;
+return Qv(SC+"calcule "+M(n+" \\div "+a)+".",b,M(a+" \\times "+b+" = "+n)+", donc "+M(n+" \\div "+a+" = "+b)+".",{ctx:"division",guide:[G("Dans la table de "+a+", quel nombre multiplié par "+a+" donne "+n+" ?",b,M(a+" \\times "+b+" = "+n)+".")],traps:[TR(n-a,"Diviser, ce n'est pas soustraire."),TR(b+1,"Vérifie : "+a+" × "+(b+1)+" = "+a*(b+1)+".")]});},
+],
+2:[
+()=>{const[n0,d]=pk([[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[7,20],[3,20],[9,25],[1,20]]),k=d===8?125:100/ d,v=n0/ d;
+const x={q:SC+"écris "+M("\\frac{"+n0+"}{"+d+"}")+" sous forme décimale.",spec:{kind:"value",value:r6(v),plain:true},ctx:"fracdec",
+sol:M("\\frac{"+n0+"}{"+d+"} = \\frac{"+n0*k+"}{"+d*k+"} = "+N(v))+".",
+guide:[G("Écris la fraction avec le dénominateur "+d*k+" : numérateur ?",n0*k,M("\\frac{"+n0+" \\times "+k+"}{"+d+" \\times "+k+"} = \\frac{"+n0*k+"}{"+d*k+"}")+"."),G("Écriture décimale ?",v,M(N(v))+".")],
+traps:keep(r6(v),[TR(d/ n0,"C'est l'inverse : on divise "+n0+" par "+d+"."),TR(+("0."+n0+d),"Ce n'est pas « 0, numérateur dénominateur » : divise "+n0+" par "+d+"."),TR(n0/ 10,"Le dénominateur est "+d+", pas 10.")])};
+return x;},
+()=>{const p0=pk([10,20,25,50,75,5,15,30]),c=p0%25===0?R.int(2,30)*4:R.int(2,40)*20,v=(p0*c)/ 100,base=p0%25===0?c/ 4:c/ 10;
+return Qv(SC+"calcule "+M(p0+"\\,\\%")+" de "+M(N(c))+".",v,
+(p0%25===0?M("25\\,\\%")+" de "+N(c)+" = "+M(N(c)+" \\div 4 = "+N(base)):M("10\\,\\%")+" de "+N(c)+" = "+M(N(c)+" \\div 10 = "+N(base)))+(p0===25||p0===10?".":" ; "+M(p0+"\\,\\% = "+(p0%25===0?p0/ 25+" \\times 25\\,\\%":N(p0/ 10)+" \\times 10\\,\\%"))+", donc "+M(p0+"\\,\\%")+" de "+N(c)+" = "+M((p0%25===0?p0/ 25:N(p0/ 10))+" \\times "+N(base)+" = "+N(v))+"."),
+{ctx:"pourcent",guide:[G(p0%25===0?"25 % de "+N(c).replace("\\,"," ")+" (le quart) ?":"10 % de "+N(c).replace("\\,"," ")+" (le dixième) ?",base,M(N(base))+".")].concat(p0===25||p0===10?[]:[G(p0+" % de "+N(c).replace("\\,"," ")+" ?",v,M(N(v))+".")]),
+traps:[TR(c-p0,"Un pourcentage n'est pas une soustraction."),TR(c*p0/ 10,p0+" % = "+p0+" ÷ 100 : divise par 100, pas par 10.")]});},
+()=>{const f=pk([[0.5,2,"diviser par 2"],[0.25,4,"diviser par 4"],[0.1,10,"diviser par 10"]]),a=f[1]===10?R.int(12,99):R.int(6,60)*f[1],v=a*f[0];
+return Qv(SC+"calcule "+M(a+" \\times "+N(f[0]))+".",v,"Multiplier par "+M(N(f[0]))+", c'est "+f[2]+" : "+M(a+" \\div "+f[1]+" = "+N(v))+".",
+{ctx:"fois"+f[1],guide:[G("Multiplier par "+N(f[0]).replace("{,}",",")+", c'est diviser par ?",f[1],M(N(f[0])+" = \\frac{1}{"+f[1]+"}")+"."),G("Résultat ?",v,M(a+" \\div "+f[1]+" = "+N(v))+".")],
+traps:[TR(a*f[1],"Multiplier par un nombre plus petit que 1 rend le résultat plus petit."),TR(a+f[0],"C'est une multiplication.")]});},
+()=>{const d=pk([3,6,7,9,11]),n0=R.int(2,d-1);if(gcd(n0,d)!==1)return null;const v=n0/ d;
+return Qv("Quel nombre, multiplié par "+M(d)+", donne "+M(n0)+" ? (écris-le en fraction)",v,"C'est le quotient de "+n0+" par "+d+" : "+M("\\frac{"+n0+"}{"+d+"}")+", car "+M(d+" \\times \\frac{"+n0+"}{"+d+"} = "+n0)+".",
+{ctx:"quotient",guide:[G("Le nombre cherché est le quotient "+M(n0+" \\div "+d)+", écrit en fraction :",v,M("\\frac{"+n0+"}{"+d+"}")+".")],traps:[TR(d/ n0,"C'est l'inverse : le numérateur est "+n0+"."),TR(n0*d,"On cherche un facteur : on divise."),TR(n0-d,"On cherche un facteur, pas une différence.")]});},
+],
+3:[
+()=>{const[n0,d]=pk([[3,20],[7,25],[9,50],[3,4],[11,20],[2,5],[13,50],[17,25]]),k=100/ d,v=n0*k;
+return Qv(SC+"écris "+M("\\frac{"+n0+"}{"+d+"}")+" en pourcentage.",v,M("\\frac{"+n0+"}{"+d+"} = \\frac{"+v+"}{100} = "+v+"\\,\\%")+".",
+{ctx:"fracpct",guide:[G("Par quel nombre multiplier "+d+" pour obtenir 100 ?",k,M(d+" \\times "+k+" = 100")+"."),G("Pourcentage ?",v,M(n0+" \\times "+k+" = "+v)+" : "+M(v+"\\,\\%")+".")],traps:[TR(n0*d,"On amplifie la fraction pour obtenir le dénominateur 100."),TR(r6(n0/ d),"C'est l'écriture décimale ; en pourcentage, on multiplie par 100.")]});},
+()=>{const c=pk([[25,4],[50,2],[125,8]]),m=R.int(3,12)*c[1]+(c[0]===125?0:0),v=c[0]*m;
+if(m%10===0)return null;
+return Qv(SC+"calcule "+M(c[0]+" \\times "+m)+" astucieusement.",v,M(c[0]+" \\times "+m+" = "+c[0]+" \\times "+c[1]+" \\times "+m/ c[1]+" = "+c[0]*c[1]+" \\times "+m/ c[1]+" = "+N(v))+".",
+{ctx:"astuce",guide:[G(M(c[0]+" \\times "+c[1])+" = ?",c[0]*c[1],M(c[0]*c[1])+"."),G(M(m+" \\div "+c[1])+" = ?",m/ c[1],M(m/ c[1])+"."),G("Résultat ?",v,M(c[0]*c[1]+" \\times "+m/ c[1]+" = "+N(v))+".")],
+traps:[TR(v/ 10,"Ordre de grandeur : "+m+" fois "+c[0]+", c'est bien plus que "+M(N(v/ 10))+"."),TR(c[0]*c[1]+m/ c[1],"Tu as additionné "+c[0]*c[1]+" et "+m/ c[1]+" : il faut les multiplier.")]});},
+()=>{const t=pk(["pres100","pres10"]);
+if(t==="pres100"){const sg2=pk([1,-1]),k=R.int(2,4),b=R.int(3,9),a=100+sg2*k,v=a*b;
+return Qv(SC+"calcule "+M(a+" \\times "+b)+".",v,M(a+" \\times "+b+" = 100 \\times "+b+(sg2>0?" + ":" - ")+k+" \\times "+b+" = "+100*b+(sg2>0?" + ":" - ")+k*b+" = "+v)+".",
+{ctx:"distrib100",guide:[G(M("100 \\times "+b)+" = ?",100*b,M(100*b)+"."),G(M(k+" \\times "+b)+" = ?",k*b,M(k*b)+"."),G("Résultat ?",v,M(100*b+(sg2>0?" + ":" - ")+k*b+" = "+v)+".")],traps:[TR(100*b+sg2*k,"Le "+k+" est aussi multiplié par "+b+"."),TR(100*b-sg2*k*b,"Vérifie le signe : "+a+" est "+(sg2>0?"plus grand":"plus petit")+" que 100.")]});}
+const m=pk([20,30,40,50]),k=R.int(1,2),a=m+k,b=m-k,v=a*b;
+return Qv(SC+"calcule "+M(a+" \\times "+b)+".",v,M(a+" \\times "+b+" = ("+m+" + "+k+")("+m+" - "+k+") = "+m*m+" - "+k*k+" = "+v)+".",
+{ctx:"difcarres",guide:[G(M(m+"^2")+" = ?",m*m,M(m*m)+"."),G(M(k+"^2")+" = ?",k*k,M(k*k)+"."),G("Résultat ?",v,M(m*m+" - "+k*k+" = "+v)+".")],traps:[TR(m*m,"Il faut retirer "+k*k+" : ("+m+" + "+k+")("+m+" − "+k+") = "+m+"² − "+k+"²."),TR(m*m+k*k,"On soustrait "+k+"².")]});},
+()=>{const p0=pk([10,20,25,50,5]),up=R.rand()<0.5,c=p0===25?R.int(2,30)*4:R.int(2,40)*20,d=(p0*c)/ 100,v=up?c+d:c-d;
+return Qv(SC+"un article à "+M(N(c))+" € "+(up?"augmente":"baisse")+" de "+M(p0+"\\,\\%")+". Quel est son nouveau prix (en €) ?",v,M(p0+"\\,\\%")+" de "+N(c)+" = "+M(N(d))+" € ; nouveau prix : "+M(N(c)+(up?" + ":" - ")+N(d)+" = "+N(v))+" €.",
+{ctx:up?"hausse":"baisse",guide:[G(p0+" % de "+N(c).replace("\\,"," ")+" (€) ?",d,M(N(d))+" €."),G("Nouveau prix (€) ?",v,M(N(c)+(up?" + ":" - ")+N(d)+" = "+N(v))+" €.")],
+traps:[TR(up?c+p0:c-p0,"On ajoute ou retire "+p0+" % du prix, pas "+p0+" €."),TR(d,"C'est le montant de la "+(up?"hausse":"baisse")+" ; on demande le nouveau prix.")]});},
+],
+};
+
+const ALL={progcalc:PC,ratio:RAT,milieux:MI,structexpr:SE,motifs:MO,automat:AU};
+for(const[id,lv]of Object.entries(ALL)){
+GEN[id]=(d)=>pickForm(lv[Math.min(Math.max(d,1),3)]);
+if(typeof VAR!=="undefined")VAR[id]={};
+}
+PROB_EXTRA.progcalc=PCPROB;
+PROB_EXTRA.ratio=RATPROB;
+
+
+
+if(typeof indicesForme==="function"){const H=(L,h)=>Object.fromEntries(L.map((c)=>[c,h]));
+const yS="Commence par une ligne ou une colonne où il ne manque qu'un nombre : c'est le total moins ce qui est déjà écrit.";
+const yP="Commence par une ligne ou une colonne où il ne manque qu'un nombre : divise le produit par ce qui est déjà écrit (attention aux signes).";
+indicesForme("automat",Object.assign(
+{"astuce":"Regroupe les facteurs pour faire apparaître un nombre rond (dix, cent, mille), puis finis le calcul.",
+"astuce-5":"Multiplier par cinq, c'est multiplier par dix puis prendre la moitié.",
+"baisse":"Calcule d'abord la baisse (le pourcentage du prix), puis enlève-la du prix de départ.",
+"hausse":"Calcule d'abord la hausse (le pourcentage du prix), puis ajoute-la au prix de départ.",
+"difcarres":"Les deux facteurs sont de part et d'autre d'un même nombre rond : (a + b)(a − b) = a² − b².",
+"distrib100":"Décompose le facteur proche de cent : cent fois l'autre facteur, plus le petit écart fois l'autre facteur.",
+"division":"Cherche dans la table du diviseur le nombre qui donne le dividende.",
+"duree":"Une heure fait soixante minutes : prends cette fraction de soixante.",
+"fois2":"Ce facteur décimal vaut un demi : prends la moitié.",
+"fois4":"Ce facteur décimal vaut un quart : prends la moitié de la moitié.",
+"fracdec":"Amplifie la fraction pour avoir dix, cent ou mille au dénominateur, puis écris le nombre décimal.",
+"fracpct":"Amplifie la fraction pour avoir cent au dénominateur : le numérateur est le pourcentage.",
+"pourcent":"Pars d'un pourcentage simple (la moitié, le quart, le dixième) et combine-les.",
+"pyramide-mult":"Chaque brique est le produit des deux briques du dessous ; pour une brique cachée, divise celle du dessus par sa voisine.",
+"quotient":"Le nombre qui, multiplié par le second nombre, donne le premier, c'est la fraction « premier nombre sur second nombre »."},
+H(["complement","complement-1"],"Compte ce qui manque : d'abord jusqu'au nombre rond suivant, puis le reste."),
+H(["fois10","fois10b","fois100b"],"Ce facteur vaut un dixième (ou un centième) : divise par dix (ou par cent), la virgule se décale vers la gauche."),
+H(["pyramide","pyramide-trou"],"Chaque brique est la somme des deux briques du dessous ; pour une brique cachée, cherche ce qu'il faut ajouter à sa voisine."),
+H(["table","trou"],"Récite la table du nombre donné ; pour un trou, cherche le facteur qui manque."),
+H(["yohaku-somme","yohaku-decimaux","yohaku-relatifs","yohaku-fractions","yohaku-expressions"],yS),
+H(["yohaku-produit","yohaku-produit-relatifs"],yP)),{sys:"FR"});}
+Object.assign(HINTS_EXTRA,{
+structexpr:"Le dernier calcul effectué donne la nature de l'expression : une addition ou une soustraction → somme (de termes), une multiplication → produit (de facteurs). L'opposé change le signe de chaque terme.",
+motifs:"Compte ce qu'on ajoute d'une étape à la suivante, et ce qui ne change pas. Étape n : (ajout) × n + (ce qui reste).",
+automat:"Cherche le calcul le plus simple : moitié, quart, dixième, nombre rond, puis finis le calcul.",
+ratio:"Ratio a ∶ b : on partage en a + b parts égales. Une part = total ÷ (a + b) ; la première personne reçoit a parts, la seconde b parts.",
+milieux:"Le segment qui joint les milieux de deux côtés est parallèle au troisième côté et mesure sa moitié. Une parallèle à un côté passant par un milieu coupe le troisième côté en son milieu.",
+progcalc:"Applique les étapes dans l'ordre, chacune au résultat de la précédente. Avec x : mets des parenthèses, puis développe. Pour remonter, défais les étapes de la dernière à la première.",
+});
+Object.assign(LESSONS_EXTRA,{
+structexpr:["Somme ou produit ?","La nature d'une expression est donnée par le dernier calcul qu'on effectue en respectant les priorités.",
+"Si le dernier calcul est une addition ou une soustraction, l'expression est une somme ; ses morceaux sont des termes. Si c'est une multiplication, c'est un produit ; ses morceaux sont des facteurs. L'opposé d'une expression change le signe de chacun de ses termes : \\(-(a + b - c) = -a - b + c\\).",
+["\\(3x + 2\\) est une somme de deux termes ; \\(5(x + 4)\\) est un produit de deux facteurs, \\(5\\) et \\(x + 4\\).","L'opposé de \\(2x - 7\\) est \\(-2x + 7\\)."],
+"\\(5(x + 4) - 3\\) est une somme (le dernier calcul est la soustraction), même s'il contient un produit."],
+motifs:["Suites de motifs","Un motif qui grandit toujours de la même quantité se décrit par une formule simple.",
+"On repère ce qu'on ajoute d'une étape à la suivante (l'ajout) et ce qui ne bouge pas. À l'étape \\(n\\), il y a \\(\\text{ajout} \\times n + \\text{reste}\\). On vérifie la formule sur l'étape 1 et l'étape 2. Si l'ajout change à chaque étape (carrés, escaliers), on décrit plutôt la forme de l'étape.",
+["Carrés d'allumettes en ligne : 4, 7, 10… On ajoute 3, il reste 1 : étape \\(n\\) : \\(3n + 1\\) ; étape 10 : 31.","Pour 61 allumettes : \\(3n + 1 = 61\\), donc \\(n = 20\\)."],
+"Le motif n'est pas proportionnel : l'étape 10 n'est pas 10 fois l'étape 1."],
+automat:["Automatismes de calcul mental","Quelques faits connus par cœur et quelques astuces suffisent pour calculer vite et sans calculatrice.",
+"Tables de multiplication ; \\(\\frac{1}{4} = 0{,}25\\), \\(\\frac{1}{5} = 0{,}2\\), \\(\\frac{1}{8} = 0{,}125\\) ; 10 % = le dixième, 25 % = le quart, 50 % = la moitié ; multiplier par 0,5, c'est diviser par 2 ; \\(25 \\times 4 = 100\\) et \\(125 \\times 8 = 1\\,000\\). Le nombre qui, multiplié par 7, donne 3 est \\(\\frac{3}{7}\\). Grille Yohaku : au bout de chaque ligne et en bas de chaque colonne, la somme (ou le produit) de ses cases ; on commence par une ligne ou une colonne où il ne manque qu'un nombre.",
+["\\(25 \\times 36 = 25 \\times 4 \\times 9 = 900\\).","\\(102 \\times 7 = 700 + 14 = 714\\) ; 15 % de 60 : 10 % = 6, 5 % = 3, donc 9."],
+"Multiplier par un nombre plus petit que 1 (comme 0,5) rend le résultat plus petit."],
+ratio:["Ratios et partage proportionnel","Partager selon le ratio \\(2\\,:\\,3\\), c'est faire 2 + 3 = 5 parts égales ; l'un en prend 2, l'autre 3.",
+"Pour partager une quantité selon \\(a\\,:\\,b\\) : on compte \\(a + b\\) parts, on calcule une part (quantité ÷ \\((a + b)\\)), puis on multiplie par \\(a\\) et par \\(b\\). Un ratio se simplifie comme une fraction : \\(12\\,:\\,18 = 2\\,:\\,3\\). Partager proportionnellement à des âges ou à des mises, c'est partager selon leur ratio.",
+["Partager 120 € selon \\(2\\,:\\,3\\) : 5 parts de 24 €, soit 48 € et 72 €.","Ratio garçons : filles = \\(2\\,:\\,3\\) : les filles représentent \\(\\frac{3}{5}\\) de la classe."],
+"Le ratio \\(2\\,:\\,3\\) ne veut pas dire « 2 sur 3 » : il y a 5 parts en tout, donc la première personne a \\(\\frac{2}{5}\\) du total."],
+milieux:["Droite des milieux","Dans un triangle, relier les milieux de deux côtés donne un segment parallèle au troisième côté, deux fois plus court.",
+"Si \\(I\\) et \\(J\\) sont les milieux de \\([AB]\\) et \\([AC]\\) : \\((IJ) \\parallel (BC)\\) et \\(IJ = \\frac{1}{2}\\,BC\\). Réciproquement, la parallèle à \\((BC)\\) passant par le milieu \\(I\\) de \\([AB]\\) coupe \\([AC]\\) en son milieu.",
+["\\(BC = 9\\) cm, \\(I\\) et \\(J\\) milieux de \\([AB]\\) et \\([AC]\\) : \\(IJ = 4{,}5\\) cm.","Triangle de périmètre 30 cm : le triangle formé par les trois milieux a un périmètre de 15 cm."],
+"Le segment des milieux est parallèle au côté qu'il ne touche pas, pas à un côté qui contient l'un des milieux."],
+progcalc:["Programmes de calcul","Un programme de calcul est une suite d'opérations faites l'une après l'autre sur un nombre choisi.",
+"Chaque étape s'applique au résultat de l'étape précédente. En partant de \\(x\\), on obtient une expression : on met des parenthèses, puis on développe et on réduit. Pour retrouver le nombre de départ, on remonte le programme avec les opérations inverses (de la dernière étape à la première), ou on résout une équation.",
+["Ajouter 3, multiplier par 2, soustraire 5. Avec 4 : \\(4 + 3 = 7\\), \\(7 \\times 2 = 14\\), \\(14 - 5 = 9\\).","Avec \\(x\\) : \\(2(x + 3) - 5 = 2x + 6 - 5 = 2x + 1\\). Pour obtenir 21 : \\(2x + 1 = 21\\), donc \\(x = 10\\)."],
+"« Ajouter 3 puis multiplier par 2 » donne \\(2(x + 3)\\), pas \\(x + 3 \\times 2\\) : on multiplie tout le résultat."],
+});
+if(typeof COMPS!=="undefined")Object.assign(COMPS,{
+structexpr:["Reconnaître termes, coefficients et opposé","Repérer termes et facteurs d'une expression","Lire la structure : phrase, facteur commun, calcul"],
+motifs:["Poursuivre un motif évolutif","Trouver une étape lointaine ou un numéro d'étape","Écrire la formule d'un motif"],
+automat:["Tables, divisions et compléments","Fractions, pourcentages, nombre quotient","Astuces de calcul et évolutions"],
+ratio:["Partager selon un ratio","Utiliser une part connue, partage proportionnel","Écart, fraction du total, mélange limité"],
+milieux:["Calculer avec le segment des milieux","Utiliser la parallèle passant par un milieu","Combiner : équation, aires, parallélogramme"],
+progcalc:["Appliquer un programme de calcul à un nombre","Remonter un programme, l'écrire avec x","Prouver un résultat avec le calcul littéral"],
+});
+
+for(const f of FR_NEW)if(GEN[f.id]&&!NOTIONS.some((n)=>n.id===f.id))NOTIONS.push({...f,CH:null,MP:null,FR:null});
 })();
+
+
+applyFrCollege();
+
+
+
+
+globalThis.REF_FR_COURT={
+"6e.NC.01":"La valeur d'un chiffre selon son rang","6e.NC.02":"Unités, dizaines… dixièmes, centièmes, millièmes",
+"6e.NC.03":"Les grands nombres entiers","6e.NC.05":"Ce qu'est un pourcentage",
+"6e.NC.06":"Virgule, fraction, nombre mixte, pourcentage","6e.NC.07":"Placer un décimal sur une demi-droite graduée",
+"6e.NC.08":"Lire un décimal sur une demi-droite graduée","6e.NC.09":"Comparer deux décimaux","6e.NC.10":"Ranger des décimaux",
+"6e.NC.11":"Arrondir à l'unité, au dixième, au centième","6e.NC.12":"Arrondir un nombre non décimal",
+"6e.NC.13":"Encadrer, intercaler un décimal","6e.NC.14":"Additionner, soustraire des décimaux",
+"6e.NC.15":"Multiplier par 0,1 ; 0,01 ; 0,001","6e.NC.16":"Diviser par 10, 100, 1 000","6e.NC.17":"Le sens du produit de deux décimaux",
+"6e.NC.18":"Multiplier deux décimaux","6e.NC.19":"Contrôler avec un ordre de grandeur","6e.NC.20":"Problèmes de multiplication",
+"6e.NC.21":"Diviser un décimal par un entier < 10","6e.NC.22":"Problèmes de division décimale","6e.NC.23":"La division euclidienne",
+"6e.NC.24":"Problèmes de division euclidienne","6e.NC.25":"Une fraction est une division","6e.NC.26":"Le quotient de a par b",
+"6e.NC.27":"Égalités à trous (× ?)","6e.NC.28":"Placer une fraction sur une demi-droite","6e.NC.30":"Fraction : entier, décimal ou non",
+"6e.NC.31":"Prendre une fraction d'un nombre","6e.NC.32":"Fractions égales","6e.NC.33":"Comparer, encadrer des fractions",
+"6e.NC.34":"Ranger des fractions","6e.NC.35":"Additionner, soustraire des fractions","6e.NC.36":"Fraction × entier",
+"6e.NC.37":"Problèmes de fractions","6e.NC.39":"Le sens d'un pourcentage","6e.NC.40":"Une proportion en pourcentage",
+"6e.NC.41":"Appliquer un pourcentage","6e.NC.42":"Problèmes avec un schéma en barres","6e.NC.43":"Motifs qui grandissent",
+"6e.DP.04":"Filtrer un tableau","6e.DP.05":"Une probabilité, entre 0 et 1","6e.DP.06":"Calculer une probabilité simple",
+"6e.DP.07":"Fréquence et probabilité","6e.PF.01":"Ce qu'est la proportionnalité","6e.PF.02":"Proportionnel ou non ?",
+"6e.PF.03":"Problèmes de proportionnalité","6e.PF.04":"Tableau de proportionnalité","6e.PF.05":"Les échelles",
+"6e.GM.01":"Périmètre du disque et diamètre","6e.GM.02":"Formule du périmètre du disque",
+"6e.GM.04":"Périmètre d'une figure composée","6e.GM.05":"Problèmes de longueurs","6e.GM.06":"Convertir des aires",
+"6e.GM.07":"Formule de l'aire d'un carré, d'un rectangle","6e.GM.08":"Aire d'un carré, d'un rectangle","6e.GM.09":"Le centimètre cube",
+"6e.GM.11":"Calculer un volume","6e.GM.12":"Calculer avec des horaires et des durées",
+"6e.GM.13":"Problèmes d'horaires et de durées","6e.EG.01":"Distance entre deux points",
+"6e.EG.02":"Le milieu d'un segment","6e.EG.03":"Cercle, disque, rayon, diamètre, corde","6e.EG.04":"Cercle et disque, à distance d'un point",
+"6e.EG.05":"Problèmes de distance à un point","6e.EG.06":"La médiatrice d'un segment","6e.EG.07":"Propriété de la médiatrice",
+"6e.EG.08":"Problèmes avec la médiatrice","6e.EG.11":"La bissectrice d'un angle",
+"6e.EG.12":"Utiliser la bissectrice","6e.EG.14":"Angles des triangles particuliers","6e.EG.15":"Somme des angles d'un triangle",
+"6e.EG.16":"Calculer un angle d'un triangle","6e.EG.17":"Les médiatrices d'un triangle","6e.EG.19":"Le symétrique d'un point",
+"6e.EG.18":"Le cercle circonscrit à un triangle","6e.EG.20":"Propriétés de la symétrie axiale","6e.EG.21":"Assemblages de cubes",
+};
+
+
+
+
+
+const FR_RICH_MIN={geo9E2:7,geo9R1:7,dec9E2:7,dec9R1:7,frac9E1:7,frac9R0:7,frac9E3:8,frac10E1:8,frac10E2:8,frac10R1:8,
+transf9E1:8,transf9E2:8,transf9E3:8,transf9R1:8,rel10E1:8,diagrE1:8,diagrR0:8,prop9E3:9,prop10E3:9,transf10E1:9,transf10E3:9,transf10R0:9};
+const FR_RICH_W=[[/\bCHF\b/g,"€"],[/arrondissant chaque prix au franc/g,"arrondissant chaque prix à l'euro"],[/Justifie \(PPMC\)\./g,"Justifie (plus petit multiple commun)."],
+[/\b([Ll])e rabais\b/g,"$1a remise"],[/\bun rabais\b/g,"une remise"],[/\bRabais\b/g,"Remise"],[/\brabais\b/g,"remise"],[/\bcourse d'école\b/g,"sortie scolaire"]];
+function frRichQ(q){
+const t=(s)=>(typeof s==="string"?FR_QWORDS.concat(FR_RICH_W).reduce((a,[re,by])=>a.replace(re,by),s):s);
+return q&&typeof q==="object"?{...q,titre:t(q.titre),q:t(q.q),sol:t(q.sol),parts:Array.isArray(q.parts)?q.parts.map((p)=>({...p,label:t(p.label)})):q.parts}:q;
+}
+const FR_RICH_EX=(()=>{
+const r6=(v)=>Math.round(v*1e6)/ 1e6,sum=(a)=>a.reduce((x,y)=>x+y,0);
+return{
+
+rel10E0:()=>{const{X,ul,N,A,pk,u}=RICHH,T0=pk([6,9,12]),a1=pk([1700,2200,2700]),[mt,S]=pk([["du mont Blanc",4806],["du mont Maudit",4465],["de la Barre des Écrins",4102],["de l'Aiguille Verte",4122]]),
+t1=r6(T0-(0.6*(a1-1000))/ 100),tS=r6(T0-(0.6*(S-1000))/ 100),z=1000+(T0/ 0.6)*100;
+return X({id:"rel",lv:1,titre:"Il fait plus froid en altitude",
+q:"À Chamonix (altitude "+N(1000)+" m), il fait "+M(N(T0)+u("°C"))+". En montagne, la température baisse d'environ "+M("0{,}6"+u("°C"))+" chaque fois qu'on monte de 100 m. Le téléphérique le plus proche a coûté "+pk([12,25,40])+" millions d'euros.",
+parts:[{label:"Quelle température fait-il à "+N(a1)+" m d'altitude ?",pts:2},{label:"Quelle température fait-il au sommet "+mt+" ("+N(S)+" m) ? Arrondis au dixième.",pts:2},{label:"À quelle altitude fait-il 0 °C ?",pts:1},{label:"Quel est l'écart de température entre Chamonix et le sommet ?",pts:1}],
+sol:ul(["On monte de "+N(a1-1000)+" m : "+M(T0+" - "+N((a1-1000)/ 100)+" \\times 0{,}6 = "+N(t1))+" °C.",M(T0+" - "+N((S-1000)/ 100)+" \\times 0{,}6 \\approx "+A(tS,1))+" °C.","Il faut perdre "+T0+" °C : "+M(T0+" : 0{,}6 = "+N(T0/ 0.6))+" fois 100 m, donc "+M(N(1000)+" + "+N(z-1000)+" = "+N(z))+" m. Le prix du téléphérique ne sert à rien.",M(T0+" - ("+A(tS,1)+") = "+A(T0-tS,1))+" °C."]),
+chk:[[tS<0&&t1!==0,"signes"]],vals:[t1,tS,z,T0-tS]});},
+
+prop10E1:()=>{const{X,ul,N,pk,u}=RICHH,E=(v)=>M(N(v)+u("€")),P=pk([240,380,520]),ttc=r6(P*1.2),s=pk([15,20,30]),sold=r6(P*(1-s/ 100)),Qn=pk([150,200,250]),orig=Qn/ 1.25,dbl=r6(P*0.96);
+return X({id:"pctvar",lv:2,titre:"Prix et pourcentages",q:"Un vélo coûte "+E(P)+" hors taxes (HT). La TVA est de "+M("20\\,\\%")+".",
+parts:[{label:"Quel est son prix TTC (toutes taxes comprises) ? Par quel nombre multiplie-t-on ?",pts:2},{label:"En solde, le prix HT baisse de "+s+" %. Quel est le nouveau prix HT ?",pts:1},{label:"Après une hausse de 25 %, un casque coûte "+E(Qn)+". Quel était son prix avant la hausse ?",pts:2},{label:"Le prix HT du vélo augmente de 20 %, puis baisse de 20 %. Revient-il à "+E(P)+" ? Calcule.",pts:1}],
+sol:ul([M(P+" \\times 1{,}2 = "+N(ttc))+" € (100 % + 20 % = 120 %).",M(P+" \\times "+N(1-s/ 100)+" = "+N(sold))+" €.",M(Qn+" : 1{,}25 = "+N(orig))+" € (et non "+Qn+" − 25 %, car les 25 % portaient sur l'ancien prix).",M(P+" \\times 1{,}2 \\times 0{,}8 = "+P+" \\times 0{,}96 = "+N(dbl))+" € : non, il a baissé de 4 %."]),
+chk:[[Math.abs(orig*1.25-Qn)<1e-9,"inverse"],[dbl<P,"baisse"]],vals:[ttc,sold,orig,dbl]});},
+
+diagrE1:()=>{const{X,ul,tab,N,A}=RICHH,notes=[6,8,10,12,14,16,18];let e;do e=notes.map(()=>R.int(0,6));while(sum(e)<16||sum(e)>26||e[0]+e[1]===0||e.slice(2).every((x)=>!x));
+const n=sum(e),S=sum(notes.map((x,i)=>x*e[i])),ok=sum(e.slice(2)),list=[];notes.forEach((x,i)=>{for(let k=0;k<e[i];k++)list.push(x);});const med=n%2?list[(n-1)/ 2]:(list[n/ 2-1]+list[n/ 2])/ 2;
+return X({id:"diagr",lv:2,titre:"Les notes du contrôle",q:"Voici les notes (sur 20) d'une classe à un contrôle."+tab(["note",...notes.map(String)],[["effectif",...e.map(String)]]),
+parts:[{label:"Combien d'élèves ont passé le contrôle ?",pts:1},{label:"Calcule la moyenne de la classe (au centième).",pts:2},{label:"Quel pourcentage des élèves a obtenu au moins 10 ? (au dixième)",pts:1},{label:"Quelle est la médiane ? Explique comment tu la trouves.",pts:2}],
+sol:ul([M(e.join(" + ")+" = "+n)+" élèves.",M("\\frac{"+notes.map((x,i)=>(e[i]?e[i]+" \\times "+x:"")).filter(Boolean).join(" + ")+"}{"+n+"} = \\frac{"+S+"}{"+n+"} \\approx "+A(S/ n,2))+".",M("\\frac{"+ok+"}{"+n+"} \\approx "+A((ok/ n)*100,1)+"\\,\\%")+".","On range les "+n+" notes : "+(n%2?"la "+(n+1)/ 2+"e":"la moyenne de la "+n/ 2+"e et de la "+(n/ 2+1)+"e")+" est "+M(N(med))+" (autant d'élèves au-dessus qu'en dessous)."]),
+chk:[[ok>0&&ok<n,"pourcentage"]],vals:[n,S/ n,(ok/ n)*100,med]});},
+diagrE3:()=>{const{X,ul,A,pk,who}=RICHH;let t,goal,need;do{t=[R.int(8,15),R.int(8,16),R.int(9,16),R.int(7,15)];goal=pk([12,14]);need=5*goal-sum(t);}while(new Set(t).size<3||need<6||need>21);
+const s=sum(t),w=who();
+return X({id:"diagr",lv:2,titre:"La moyenne à atteindre",q:w.n+" a obtenu ces notes (sur 20) aux quatre premiers contrôles du trimestre : "+t.join(" ; ")+". Il y aura un cinquième contrôle, et la moyenne se calcule sur les cinq notes.",
+parts:[{label:"Calcule sa moyenne actuelle (au centième).",pts:1},{label:"Quelle note doit-"+w.il+" obtenir au 5e contrôle pour avoir exactement "+goal+" de moyenne ? Est-ce possible (notes de 0 à 20) ?",pts:2},{label:"Quelle moyenne aurait-"+w.il+" avec un 20 au 5e contrôle ?",pts:1}],
+sol:ul([M("("+t.join(" + ")+") : 4 = "+s+" : 4 \\approx "+A(s/ 4,2))+".","Il faut une somme de "+M("5 \\times "+goal+" = "+5*goal)+" : "+M(5*goal+" - "+s+" = "+need)+". "+(need<=20?"C'est possible.":"Impossible : il faudrait plus de 20."),M("("+s+" + 20) : 5 = "+A((s+20)/ 5,2))+"."]),
+chk:[[(s+need)/ 5===goal,"inverse"]],vals:[s/ 4,need,(s+20)/ 5]});},
+diagrR1:()=>{const{X,ul,tab,A,pk,who}=RICHH,v=[10,12,14,16];let e;do e=[pk([2,3]),pk([5,6]),pk([7,8]),pk([2,4])];while(Math.abs(sum(v.map((x,i)=>x*e[i]))/ sum(e)-13)<0.005);
+const n=sum(e),S=sum(v.map((x,i)=>x*e[i])),w=who();
+return X({id:"diagr",lv:2,titre:"Trouve l'erreur",q:"Notes (sur 20) d'un groupe :"+tab(["note",...v.map(String)],[["effectif",...e.map(String)]])+w.n+" calcule la moyenne : "+M("(10 + 12 + 14 + 16) : 4 = 13")+".",
+parts:[{label:"Quelle est son erreur ?",pts:1},{label:"Calcule la vraie moyenne (au centième).",pts:1}],
+sol:ul([w.Il+" n'a pas tenu compte des effectifs : chaque note compte autant de fois qu'elle a été obtenue.",M("\\frac{"+v.map((x,i)=>e[i]+" \\times "+x).join(" + ")+"}{"+n+"} = \\frac{"+S+"}{"+n+"} \\approx "+A(S/ n,2))+"."]),
+chk:[[Math.abs(S/ n-13)>0.004,"différent"]],vals:[S/ n]});},
+};
+})();
+function frRichEx(ch,kind,k,f){
+const p=typeof state!=="undefined"&&state&&state.profile,key=ch+(kind==="raison"?"R":"E")+k;
+if(!p||p.system!=="FR")return f;
+if(p.grade<(FR_RICH_MIN[key]||0))return null;
+const o=FR_RICH_EX[key]||f;
+return()=>frRichQ(o());
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+const FR_CHAPITRES={
+6:[
+["C6DEC","Nombres décimaux",["decread","deccomp","decarr"]],
+["C6CAL","Calculer avec les décimaux",["automat","decadd","decmul","dec10","decdiv","ordgr","decprob"]],
+["C6ARI","Multiples et diviseurs",["multdiv"]],
+["C6FRA","Fractions",["fracrep","fracsimp","fractout","fracadd","fracconv"]],
+["C6PRO","Proportionnalité et pourcentages",["prop","proptab","echelle6","pct"]],
+["C6MOT","Suites de motifs",["motifs"]],
+["C6DON","Données et probabilités",["filtre6","proba6"]],
+["C6MES","Longueurs, masses et durées",["ulong","utemps"]],
+["C6AIR","Périmètres, aires et volumes",["perim","aire1","uaire","disque","volpave"]],
+["C6ANG","Angles",["angtype","angtri","bissec6"]],
+["C6SYM","Symétrie axiale et médiatrice",["symax","mediatrice"]],
+["C6CER","Cercle",["cercle6"]],
+],
+7:[
+["C5PRI","Priorités opératoires",["prio","structexpr","tradexpr","pow9"]],
+["C5REL","Nombres relatifs et repérage",["relrep","reladd","repere"]],
+["C5DIV","Divisibilité",["multdiv","divcrit"]],
+["C5FRA","Fractions",["fracrep","fracsimp","fractout","fracadd"]],
+["C5LIT","Calcul littéral",["progcalc","litelab","valnum","distrib","reduire","parenth","factor"]],
+["C5EQ","Équations",["eqverif","eq1","probeq"]],
+["C5PRO","Proportionnalité",["prop","proptab","pct","vitesse"]],
+["C5GRA","Tableaux de valeurs et graphiques",["tabform5"]],
+["C5STA","Statistiques",["statfreq","diagr"]],
+["C5PRB","Probabilités",["proba6","proba"]],
+["C5ANG","Angles et parallélisme",["angtype","angtri","angles"]],
+["C5TRI","Triangles : hauteurs et médiatrices",["mediatrice","hauteurs5"]],
+["C5QUA","Parallélogrammes",["quadri"]],
+["C5SYM","Symétries",["symax","symetries"]],
+["C5AIR","Périmètres et aires",["perim","aire1","disque","aire2","aire3"]],
+["C5VOL","Solides et volumes",["volpave","uvol","vol","empil"]],
+],
+8:[
+["C4REL","Nombres relatifs",["rel"]],
+["C4FRA","Fractions",["fracmul","fracops"]],
+["C4PUI","Puissances",["puiss","sci"]],
+["C4PRE","Nombres premiers",["premiers"]],
+["C4LIT","Calcul littéral",["distrib","reduire","monomes"]],
+["C4EQ","Équations",["eq1","eqfrac","probeq"]],
+["C4PYT","Théorème de Pythagore",["carres","racenc","pyth","pythrec","pythfig","cercthales"]],
+["C4COS","Cosinus",["cos4e"]],
+["C4THA","Triangles emboîtés et proportionnalité",["thales4e","milieux"]],
+["C4PRO","Proportionnalité et ratios",["prop","ratio"]],
+["C4AGR","Échelles, agrandissements et réductions",["echelle","agrand"]],
+["C4GRA","Lire et interpréter des graphiques",["lectgraph"]],
+["C4STA","Statistiques",["statfreq","diagr","quartiles"]],
+["C4PRB","Probabilités",["proba"]],
+["C4TRA","Translations et symétries",["symetries"]],
+["C4REP","Se repérer dans le plan et l'espace",["repere"]],
+["C4SOL","Solides et volumes",["solides","volcone"]],
+["C4UNI","Grandeurs composées",["ucomp"]],
+],
+9:[
+["C3AUT","Automatismes du brevet",["autodnb"]],
+["C3ARI","Arithmétique",["divcrit","premiers"]],
+["C3PUI","Puissances et notation scientifique",["puiss","scicalc"]],
+["C3RAC","Racines carrées",["rac"]],
+["C3LIT","Calcul littéral et identités remarquables",["distrib","reduire","factor","idrem"]],
+["C3EQ","Équations",["eq1","probeq","eq2","eq2fact","ineq1"]],
+["C3FON","Notion de fonction",["lectgraph","tabval","fimg"]],
+["C3AFF","Fonctions affines et linéaires",["affine","linfn","modaff"]],
+["C3PCT","Pourcentages et évolutions",["pctvar"]],
+["C3GQ","Grandeurs composées",["ucomp","gquot"]],
+["C3STA","Statistiques",["statfreq","diagr","quartiles"]],
+["C3PRB","Probabilités",["proba","proba2"]],
+["C3THA","Théorème de Thalès",["thales","thalesrec"]],
+["C3TRI","Trigonométrie",["trigo"]],
+["C3TRA","Rotations et homothéties",["rotation","simil","vecgeo"]],
+["C3ESP","Espace : solides, sections et volumes",["repere","volcone","volcomp"]],
+],
+10:[
+["2NB","Nombres et intervalles",["ensembles","decarr","ordgr"]],
+["2AR","Multiples, diviseurs, nombres premiers",["multdiv"]],
+["2CN","Fractions, puissances, racines",["fracops","puiss","rac"]],
+["2CL","Calcul littéral",["valnum","parenth","distrib","idrem","factor","formule"]],
+["2EQ","Équations et inéquations",["eq1","eq2fact","compdiff","ineq1","ineq","tabsignes"]],
+["2VE","Vecteurs et repérage",["vect3e","cart"]],
+["2DR","Droites et systèmes",["droites","droitesinter"]],
+["2TR","Triangles : Pythagore, Thalès, trigonométrie",["pyth","thales","trigo"]],
+["2FG","Fonctions : généralités",["fimg","lectgraph","tabvar"]],
+["2FR","Fonctions de référence",["fref","racinv","absval"]],
+["2FA","Fonctions affines",["affine","modaff","affzero"]],
+["2EV","Proportions et évolutions",["fracconv","pct","tauxevol","ucomp"]],
+["2ST","Statistiques",["statfreq","stats","quartiles"]],
+["2PR","Probabilités",["proba","probaxiomes","probcond"]],
+["2AL","Algorithmique et programmation",["algopy"]],
+],
+
+
+11:[
+["1AC","Automatismes (épreuve anticipée) : calculs",["autoea","distrib","idrem","factor","eq2","eq2fact","tauxevol"]],
+["1AF","Automatismes (épreuve anticipée) : fonctions et données",["droites","lectgraph","affzero","tabvar","stats","quartiles","probcond"]],
+],
+};
+(function(){
+if(typeof THEME_LABEL==="undefined")return;
+THEME_LABEL.FR=THEME_LABEL.FR||{};
+const G=(globalThis.FR_THEME_G=globalThis.FR_THEME_G||{});
+for(const[g,L]of Object.entries(FR_CHAPITRES)){
+const m=(G[g]=Object.assign({},G[g]||{}));
+for(const[k,lab,ids]of L){THEME_LABEL.FR[k]=lab;for(const id of ids)m[id]=k;}
+}
+
+
+for(const k of["2AU","2NC","2GE","2AN","2SP","2AP"])delete THEME_LABEL.FR[k];
+})();
+
+indicesForme("fractout",{
+"grandeur":"Commence par une seule part : divise la quantité par le dénominateur.",
+"heure":"Une heure, c'est 60 minutes : combien de minutes dans une seule part de l'heure ?",
+"tiers-quart":"Le dixième (le tiers, le quart…) d'un nombre, c'est ce nombre partagé en autant de parts égales.",
+"trou":"Quel nombre, multiplié par le facteur donné, donne le résultat ? Une division, écrite comme une fraction.",
+"fraction-de":"Calcule d'abord une seule part (divise par le dénominateur), puis prends-en autant que le numérateur.",
+"gateau":"Calcule d'abord la part décrite par la fraction ; les autres élèves sont ce qui reste.",
+"non-entier":"Prendre les a/b d'un nombre, c'est le multiplier par a/b : multiplie le numérateur par ce nombre.",
+"trou2":"Quel nombre, multiplié par le facteur donné, donne le résultat ? On l'obtient par une division, écrite en fraction.",
+"classe":"Calcule le nombre d'élèves de chaque groupe donné par une fraction ; le dernier groupe est ce qui reste.",
+"deux-fois":"Calcule d'abord le nombre de membres de la première partie ; la seconde fraction porte sur ce nombre, pas sur tout le club.",
+"erreur":"Pour prendre les a/b d'une quantité, on divise par le dénominateur et on multiplie par le numérateur : l'élève a-t-il fait cela ?",
+"nombre-cherche":"La fraction du nombre est connue : que vaut une seule part (le numérateur indique combien de parts) ?",
+},{sys:"FR"});
+indicesForme("mediatrice",{
+"circonscrit-concours":"Le point O est à la même distance de A, de B et de C : que peut-on en dire pour le segment [BC] ?",
+"circonscrit-diametre":"O est le centre du cercle circonscrit : OA est un rayon.",
+"circonscrit-somme":"O est sur les trois médiatrices : il est à la même distance des trois sommets.",
+"droite-graduee":"La médiatrice coupe [AB] en son milieu : l'abscisse cherchée est au milieu de celles de A et de B.",
+"isocele-angle":"M est sur la médiatrice de [AB] : MA = MB, le triangle MAB est isocèle en M ; ses angles à la base sont égaux.",
+"cerf-volant":"Un point de la médiatrice est à la même distance de A et de B : trouve les quatre côtés.",
+"circonscrit-perimetre":"O est à la même distance des trois sommets : OB et OC valent OA.",
+"graduee-inverse":"Le point de la médiatrice sur la droite est le milieu de [AB] : B est aussi loin de ce milieu que A, de l'autre côté.",
+"isocele-sommet":"M est sur la médiatrice de [AB] : MA = MB, le triangle MAB est isocèle en M ; les deux angles à la base se partagent ce qui reste de 180°.",
+"perimetre-inverse":"M est sur la médiatrice de [AB] : MA = MB ; enlève AB du périmètre, puis partage le reste.",
+"circonscrit-rectangle":"Dans un triangle rectangle, le centre du cercle circonscrit est le milieu de l'hypoténuse.",
+},{sys:"FR"});
+indicesForme("prop",{
+"fois-inverse":"Le nombre cherché est-il plus grand ou plus petit que celui qui est donné ? Choisis l'opération en conséquence.",
+"lin-moitie":"Passe par un nombre d'objets intermédiaire : combien coûtent 2 objets ?",
+"modele2":"Dans une situation de proportionnalité, si une grandeur double, l'autre double aussi : teste chaque situation.",
+"pdt":"Par combien multiplie-t-on la masse ? Fais de même pour le prix.",
+"recette":"Passe par une quantité facile : pour 1 ou 2 personnes.",
+"relation-inverse":"Le nombre cherché est-il plus grand ou plus petit que celui qui est donné ? Défais l'opération.",
+"robinet":"Commence par la quantité pour une personne.",
+"fois-calcul":"Le trajet cherché est-il plus long ou plus court que le trajet connu ? Choisis l'opération en conséquence.",
+"graphique-prop":"Une situation de proportionnalité donne des points alignés : sur quelle sorte de droite ?",
+"nuage-coef":"Calcule l'ordonnée ÷ l'abscisse pour un point connu : c'est le coefficient.",
+"nuage-intrus":"Calcule l'ordonnée ÷ l'abscisse pour chaque point : lequel ne donne pas le même nombre ?",
+"pommes35":"Commence par le prix d'un kilo, ou cherche par combien la masse est divisée.",
+"inverse":"Combien de kilos pour 1 € ? Ou : par combien multiplie-t-on le prix ?",
+"relation-chaine":"Fais les opérations dans l'ordre de la phrase en commençant par la fin : d'abord le triple.",
+},{sys:"FR"});
+indicesForme("symetries",{
+"centre-milieu":"O est le milieu de [AA'] : AA' fait deux fois OA.",
+"demi-tour-longueur":"Une symétrie conserve les longueurs.",
+"image-axe":(q)=>(/Ox|horizontal/.test(q.q)?"Axe horizontal : l'abscisse ne change pas, l'ordonnée devient son opposée.":"Axe vertical : l'ordonnée ne change pas, l'abscisse devient son opposée."),
+"v27-sym-dist":"A et son image sont à la même distance de l'axe, de part et d'autre : une seule coordonnée change.",
+"v27-sym-inv":(q)=>(/Ox|horizontal/.test(q.q)?"Axe horizontal : l'abscisse ne change pas, l'ordonnée devient son opposée ; c'est vrai dans les deux sens.":"Axe vertical : l'ordonnée ne change pas, l'abscisse devient son opposée ; c'est vrai dans les deux sens."),
+"demi-tour-angle":"Un demi-tour conserve les angles : calcule d'abord l'angle C du triangle de départ.",
+"demi-tour-graduee":"O est le milieu de [AA'] : A' est aussi loin de O que A, de l'autre côté.",
+"image-centre":"Regarde la transformation décrite : de combien bouge chaque coordonnée ?",
+"demi-tour-graduee2":"O est le milieu de [AA'] : A' est aussi loin de O que A, de l'autre côté.",
+"demi-tour-perimetre":"Le symétrique par rapport au milieu de [BC] donne un parallélogramme : ses côtés opposés ont la même longueur.",
+"v27-sym-axe-h":"L'axe est horizontal : l'abscisse ne change pas ; A et son image sont à la même distance de l'axe, de part et d'autre.",
+},{sys:"FR"});
+indicesForme("motifs",{
+"ajout":"Compte les carreaux de deux étapes qui se suivent : combien en ajoute-t-on ?",
+"comparer-motifs":"Prolonge les deux suites étape par étape (chacune avec son ajout) jusqu'à ce que A dépasse B.",
+"etape-suivante":"Combien de carreaux ajoute-t-on d'une étape à la suivante ? Ajoute-les à la dernière étape.",
+"suite-proche":"Combien de chaises ajoute chaque nouvelle table ? Continue la suite.",
+"total-trois":"Compte les carreaux de chaque étape dessinée, puis additionne.",
+"ecart":"Chaque motif ajoute le même nombre de perles : combien de motifs de plus ?",
+"etape-lointaine":"Écris le nombre de carreaux à l'étape n : (ajout) × n + (ce qui reste).",
+"plus-grande-etape":"Écris le nombre d'allumettes en fonction de l'étape, puis cherche la plus grande étape qui ne dépasse pas ton stock.",
+"quelle-etape":"Écris le nombre de carreaux à l'étape n, puis cherche quelle étape donne le nombre voulu.",
+"suite-25":"Chaque nouveau carré ajoute le même nombre d'allumettes : écris le nombre d'allumettes pour n carrés.",
+"ecart-inverse":"Entre les deux étapes données, combien d'étapes et combien de jetons de plus ? Déduis l'ajout par étape.",
+"etape-100":"Le fermoir compte une fois, chaque motif ajoute le même nombre de perles.",
+"non-regulier":"Ce motif est un carré : combien de carreaux par côté à cette étape ? L'ajout n'est pas toujours le même.",
+"suite-max":"Écris le nombre d'allumettes pour n triangles, puis cherche le plus grand n qui ne dépasse pas ton stock.",
+},{sys:"FR"});
+indicesForme("ratio",{
+"partage":"Combien de parts en tout ? Partage la somme en ce nombre de parts.",
+"recette":"Le ratio dit combien de parts pour chaque ingrédient : que vaut une part ?",
+"simplifier":"Divise les deux nombres par leur plus grand diviseur commun.",
+"ages":"Le gain se partage dans le même ratio que les mises : écris ce ratio, puis compte les parts.",
+"partconnue":"La quantité connue correspond à son nombre de parts : que vaut une part ?",
+"trois":"Combien de parts en tout ? Partage la quantité, puis prends le nombre de parts voulu.",
+"ecart":"L'écart entre les deux quantités correspond à combien de parts ?",
+"fraction":"Combien de parts en tout ? La fraction est le nombre de parts du groupe sur ce total.",
+"melange":"Calcule combien de « parts » de mélange permet chaque couleur : c'est celle qui manque en premier qui décide.",
+},{sys:"FR"});
 

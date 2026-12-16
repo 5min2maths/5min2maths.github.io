@@ -1,67 +1,76 @@
 
+(function(){
+if(typeof C34C15==="undefined")return;
+const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT,lnQuotient,deuxMesures,polyExp,gaussMax,verifPrim,xyPrime,__reg}=C34C15;
+const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
 
 
-RAPX.ch("racprop",/^(simplifier|extraire-grand)$/,"extraire une racine carrée (forme a√b).",["Cherche le <b>plus grand carré parfait</b> qui divise le nombre : essaie 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144… (ou décompose en facteurs premiers et groupe-les par deux).","Écris le nombre comme ce carré × le reste, puis sors la racine du carré devant : \\(\\sqrt{k^2 \\cdot b} = k\\sqrt{b}\\).","Vérifie que le reste \\(b\\) ne contient plus de carré parfait (sinon recommence)."],"\\(\\sqrt{637} = \\sqrt{49 \\cdot 13} = 7\\sqrt{13}\\).");
-RAPX.ch("racprop",/^extraire-cubique/,"extraire une racine cubique.",["Cherche le plus grand <b>cube parfait</b> qui divise le nombre : 8, 27, 64, 125, 216, 343, 512, 729, 1'000…","Écris le nombre comme ce cube × le reste, puis sors la racine cubique du cube : \\(\\sqrt[3]{k^3 \\cdot b} = k\\sqrt[3]{b}\\).","Nombre négatif : la racine cubique d'un négatif est négative, le signe sort aussi."],"\\(\\sqrt[3]{-1\\text{'}029} = \\sqrt[3]{-343 \\cdot 3} = -7\\sqrt[3]{3}\\).");
-RAPX.ch("racprop",/^racine-cubique/,"calculer une racine cubique.",["Cherche le nombre qui, multiplié <b>trois fois</b> par lui-même, donne le nombre sous la racine.","Pense aux cubes connus : \\(2^3 = 8\\), \\(3^3 = 27\\), \\(4^3 = 64\\), \\(5^3 = 125\\), \\(10^3 = 1\\text{'}000\\).","Sous la racine, un négatif donne un résultat négatif."],"\\(\\sqrt[3]{-2\\text{'}744} = -14\\), car \\((-14)^3 = -2\\text{'}744\\).");
-RAPX.ch("racprop",/^quotient/,"diviser des racines.",["Regroupe sous une seule racine : \\(\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}\\) ; les nombres devant les racines se divisent entre eux.","Calcule la division sous la racine.","Extrais ensuite la racine si possible (carré parfait, ou forme \\(a\\sqrt{b}\\))."],"\\(\\frac{\\sqrt{147}}{\\sqrt{3}} = \\sqrt{49} = 7\\).");
-RAPX.ch("racprop",/^produit/,"multiplier des racines.",["Regroupe sous une seule racine : \\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\) (de même pour les racines cubiques) ; les nombres devant se multiplient entre eux.","Avant de multiplier de grands nombres, simplifie chaque racine (sors les carrés parfaits).","Extrais la racine du résultat (forme \\(a\\sqrt{b}\\))."],"\\(\\sqrt{6} \\cdot \\sqrt{15} = \\sqrt{90} = \\sqrt{9 \\cdot 10} = 3\\sqrt{10}\\).");
-RAPX.ch("racprop",/^carre-radical$/,"le carré d'une racine.",["\\(\\left(\\sqrt{b}\\right)^2 = b\\) : le carré « annule » la racine.","Avec un nombre devant : \\(\\left(a\\sqrt{b}\\right)^2 = a^2 \\cdot b\\) (on élève <b>les deux</b> facteurs au carré)."],"\\(\\left(2\\sqrt{11}\\right)^2 = 4 \\cdot 11 = 44\\).");
-RAPX.ch("racprop",/^somme/,"additionner des racines.",["On n'additionne pas sous la racine : \\(\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b}\\).","Extrais chaque racine (forme \\(a\\sqrt{b}\\)) : il apparaît souvent la même racine partout.","Additionne les nombres devant les racines <b>semblables</b>, comme \\(2x + 5x = 7x\\)."],"\\(\\sqrt{44} + \\sqrt{99} = 2\\sqrt{11} + 3\\sqrt{11} = 5\\sqrt{11}\\).");
-RAPX.ch("racprop",/^carree-cubique$/,"racine carrée et racine cubique ensemble.",["Calcule chaque racine séparément : la carrée (nombre × lui-même), la cubique (nombre × lui-même × lui-même).","Puis fais l'opération demandée."],"\\(\\sqrt{400} + \\sqrt[3]{-1\\text{'}000} = 20 - 10 = 10\\).");
-RAPX.ch("racprop",/^(diag-carre|hauteur|carre|cube|triangle)$/,"une longueur exacte.",["Écris le calcul (Pythagore, aire, diagonale…) en gardant les racines : pas de valeur arrondie.","Sous la racine, calcule le nombre, puis <b>extrais</b> : cherche le plus grand carré parfait qui le divise.","Donne la réponse sous la forme \\(a\\sqrt{b}\\), avec \\(b\\) le plus petit possible."],"\\(\\sqrt{2^2 + 6^2} = \\sqrt{40} = \\sqrt{4 \\cdot 10} = 2\\sqrt{10}\\).");
-RAPX.ch("fracadd",/^(jardin|budget|pied|manquant|manquant-neg)$/,"la part qui reste.",["Le tout vaut 1 : additionne d'abord les fractions connues (même dénominateur).","La part qui reste vaut 1 moins cette somme."],
-"\\(\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\\), il reste \\(1 - \\frac{5}{6} = \\frac{1}{6}\\).");
-RAPX.ch("fracmul",/^(priofrac|parendiv)$/,"respecter les priorités.",["Parenthèses d'abord.","Puis les multiplications et les divisions, de gauche à droite.","Enfin les additions et les soustractions."],
-"\\(\\frac{1}{2} + \\frac{1}{3} \\cdot \\frac{3}{4}\\) : on calcule d'abord \\(\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}\\), puis \\(\\frac{1}{2} + \\frac{1}{4}\\).");
-RAPX.ch("sci",/^(produit|somme|quotient|calc-carre)$/,"calculer en notation scientifique.",["Produit ou quotient : les nombres devant ensemble, les puissances de 10 ensemble (on additionne ou on soustrait les exposants).",
-"Somme : on écrit d'abord les deux nombres avec le même exposant.","On remet le nombre devant entre 1 et 10."],"\\((2 \\cdot 10^3) \\cdot (4 \\cdot 10^5) = 8 \\cdot 10^8\\).");
-RAPX.ch("arith",/^(div-eucl|pralines|reste-kn)$/,"la division euclidienne.",["On écrit \\(a = b \\cdot q + r\\), avec un reste \\(0 \\le r \\lt b\\).","Le quotient \\(q\\) est la partie entière de \\(a : b\\) ; le reste vaut \\(r = a - b \\cdot q\\)."],
-"\\(47 = 6 \\cdot 7 + 5\\) : quotient 7, reste 5.");
-RAPX.ch("arith",/^irred/,"rendre une fraction irréductible.",["Cherche le PGDC du numérateur et du dénominateur (décomposition en facteurs premiers).","Divise les deux par ce PGDC."],"\\(\\frac{18}{24}\\) : PGDC 6, donc \\(\\frac{3}{4}\\).");
-RAPX.ch("vitesse",/-(ar|2t)$/,"la vitesse moyenne sur plusieurs trajets.",["Calcule la durée (\\(t = d : v\\)) ou la distance (\\(d = v \\cdot t\\)) de chaque partie.","Vitesse moyenne = distance totale divisée par la durée totale (ce n'est pas la moyenne des vitesses)."],
-"60 km à 60 km/h (1 h), puis 60 km à 30 km/h (2 h) : 120 km en 3 h, soit 40 km/h.");
-RAPX.ch("reduire",/^fractions/,"réduire des fractions littérales.",["Écris les fractions avec le même dénominateur (le plus petit multiple commun).","Additionne les numérateurs, puis réduis."],
-"\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}\\).");
-RAPX.ch("eq1",/^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/,"aucune solution, ou tous les nombres ?",["Regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
-"Si les \\(x\\) disparaissent : une égalité fausse (\\(1 = 3\\)) donne « aucune » solution ; une égalité vraie (\\(0 = 0\\)) donne « tous » les nombres.","Sinon, c'est une équation ordinaire (\\(x = 0\\) est une vraie solution)."],
-"\\(2x + 1 = 2x + 3\\) donne \\(1 = 3\\) : aucune solution.");
-RAPX.ch("eq1",/^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/,"des \\(x^2\\) qui s'éliminent.",["Développe chaque membre (identités remarquables comprises).","Les \\(x^2\\) des deux côtés s'annulent : il reste une équation du premier degré."],
-"\\(x(x + 2) = x^2 + 6\\) devient \\(x^2 + 2x = x^2 + 6\\), puis \\(2x = 6\\).");
-RAPX.ch("eq1",/^(moins-paren|parentheses|paren3)$/,"des parenthèses.",["Développe d'abord ; un « − » devant une parenthèse change le signe de chaque terme.","Puis regroupe les \\(x\\) d'un côté et les nombres de l'autre."],"\\(5 - (x - 3) = 5 - x + 3\\).");
-RAPX.ch("ineq",/^(fractions|ineq-frac2)$/,"une inéquation avec des fractions.",["Multiplie les deux membres par le dénominateur commun (positif : le sens ne change pas).","Puis isole \\(x\\) comme d'habitude (diviser par un négatif retourne le sens)."],
-"\\(\\frac{x}{2} - 1 \\lt \\frac{x}{3}\\) : on multiplie par 6, \\(3x - 6 \\lt 2x\\).");
-RAPX.ch("sysineq",/^double/,"une double inégalité.",["Fais la même opération sur les trois membres à la fois.","Diviser par un nombre négatif retourne les deux signes."],"\\(-1 \\le 2x + 1 \\lt 7\\) : \\(-2 \\le 2x \\lt 6\\), puis \\(-1 \\le x \\lt 3\\).");
-RAPX.ch("ineq2",/^(produit|compte-entiers|produit-signe)$/,"le tableau de signes d'un produit.",["Trouve le zéro de chaque facteur et place-les dans l'ordre.","Note le signe de chaque facteur dans chaque intervalle, puis la règle des signes donne celui du produit.",
-"Garde les intervalles qui conviennent (bornes comprises pour ≤ et ≥)."],"\\((x - 1)(x + 3)\\) : zéros \\(-3\\) et \\(1\\) ; le produit est négatif entre les deux.");
-RAPX.ch("trinfact",/^(double|carre-coef|double-coef|deux-fractions)$/,"factoriser avec une identité.",["Repère deux carrés : \\(a^2\\) et \\(b^2\\).","Vérifie le double produit \\(2ab\\) : \\(a^2 + 2ab + b^2 = (a + b)^2\\) ; une différence de carrés donne \\((a - b)(a + b)\\)."],
-"\\(x^2 + 10x + 25 = (x + 5)^2\\), car \\(2 \\cdot x \\cdot 5 = 10x\\).");
-RAPX.ch("absval",/^(image|calcul|preimage)$/,"calculer avec des valeurs absolues.",["\\(|a|\\) est la distance de \\(a\\) à 0 : \\(|-7| = 7\\), \\(|7| = 7\\).","Calcule d'abord ce qui est à l'intérieur des barres.","Préimages de \\(k > 0\\) par \\(|x|\\) : \\(k\\) et \\(-k\\)."],
-"\\(|3 - 10| = |-7| = 7\\).");
-RAPX.ch("ensembles",/^venn/,"un diagramme de Venn.",["Commence par le centre : ceux qui sont dans les deux.","Puis chaque partie seule : le total du groupe moins le centre.","Ceux qui ne sont dans aucun : le total moins tout le reste."],
-"20 font du foot, 15 du tennis, 5 les deux : 15 foot seulement, 10 tennis seulement.");
-RAPX.ch("affine",/^(coef-expr|type-fonction|trace-pente)$/,"lire la pente dans l'expression.",["Écris \\(f(x) = ax + b\\) : la pente est le coefficient de \\(x\\) (avec son signe), \\(b\\) le terme constant.","\\(b = 0\\) : linéaire ; \\(a = 0\\) : constante."],
-"\\(f(x) = 5 - 2x\\) : pente \\(-2\\), ordonnée à l'origine 5.");
-RAPX.ch("affine",/^(antecedent|f-sup-g-droites)$/,"préimage, comparaison.",["Préimage de \\(k\\) : résous \\(ax + b = k\\).","Comparer \\(f(x)\\) et \\(g(x)\\) : résous l'inéquation \\(f(x) \\le g(x)\\) comme une équation, en retournant le sens si tu divises par un négatif."],
-"\\(f(x) = 2x + 1\\), préimage de 7 : \\(2x + 1 = 7\\).");
-RAPX.ch("tabval",/^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/,"retrouver l'expression.",["Linéaire : \\(f(x) = a \\cdot x\\), avec \\(a = f(x) : x\\) (le même quotient dans tout le tableau).","Affine : \\(a\\) = différence des images divisée par la différence des \\(x\\) ; \\(b = f(0)\\)."],
-"\\(f(4) = 10\\) pour une fonction linéaire : \\(a = 10 : 4 = 2{,}5\\).");
-RAPX.ch("tabval",/^(antecedent|deux-antecedents|antecedent-hors)$/,"chercher une préimage.",["Une préimage de \\(k\\) est un nombre \\(x\\) tel que \\(f(x) = k\\) : résous cette équation (ou cherche \\(k\\) parmi les images).","Il peut y en avoir une, plusieurs ou aucune."],
-"\\(f(x) = 3x - 1\\), préimage de 8 : \\(3x - 1 = 8\\).");
-RAPX.ch("fctlec",/^type-(graphe|tableau)$/,"reconnaître le type d'une fonction.",["Graphique : droite par l'origine = linéaire ; autre droite = affine ; droite horizontale = constante ; parabole = quadratique.",
-"Tableau : quotient \\(f(x) : x\\) constant = linéaire ; images qui augmentent toujours de la même quantité (pas constant) = affine."],"");
-RAPX.ch("fimg",/^(ordonnee-origine|zeros-calcul|axes-triangle)$/,"zéros et ordonnée à l'origine.",["Ordonnée à l'origine : \\(f(0)\\).","Zéros : les solutions de \\(f(x) = 0\\) (un produit est nul si l'un des facteurs est nul).",
-"Les points sur les axes sont \\((0 \\,;\\, f(0))\\) et \\((\\text{zéro} \\,;\\, 0)\\)."],"\\(f(x) = (x - 2)(x + 5)\\) : \\(f(0) = -10\\).");
-RAPX.ch("pythrec",/^(repere|repere-rect2?|sommet-droit|repere-k)$/,"un triangle rectangle dans un repère ?",["Calcule le carré de chaque côté : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\).","Réciproque de Pythagore : le plus grand carré est-il la somme des deux autres ?","L'angle droit est en face du plus grand côté."],
-"\\(O(0 \\,;\\, 0)\\), \\(P(3 \\,;\\, 0)\\), \\(Q(3 \\,;\\, 4)\\) : \\(9 + 16 = 25\\), rectangle en \\(P\\).");
-RAPX.ch("volcone",/^(conr-k|cyl-k|agrand-aire|agrand-inverse)$/,"agrandir ou réduire.",["Longueurs multipliées par \\(k\\) : aires par \\(k^2\\), volumes par \\(k^3\\).","Inversement, si le volume est multiplié par \\(m\\), les longueurs le sont par \\(\\sqrt[3]{m}\\)."],
-"longueurs \\(\\times 2\\) : aire \\(\\times 4\\), volume \\(\\times 8\\).");
-RAPX.ch("simil",/^hom-/,"une homothétie dans un repère.",["De \\(C\\) vers l'image : on multiplie les écarts par \\(k\\) : \\(x' = x_C + k(x_A - x_C)\\), de même pour \\(y\\).","\\(k \\lt 0\\) : l'image est de l'autre côté de \\(C\\)."],
-"\\(C(1 \\,;\\, 1)\\), \\(A(3 \\,;\\, 2)\\), \\(k = 2\\) : \\(A'(5 \\,;\\, 3)\\).");
-RAPX.ch("exactes",/^(demi-equi|diag-rect|cube|carre-disque)$/,"valeurs exactes dans une figure.",["Demi-triangle équilatéral (30°–60°–90°) : le petit côté vaut la moitié de l'hypoténuse, l'autre côté le petit côté fois \\(\\sqrt{3}\\).",
-"Rectangle : Pythagore ; cube d'arête \\(a\\) : diagonale \\(a\\sqrt{3}\\).","Carré de côté \\(c\\) : cercle inscrit de rayon \\(\\frac{c}{2}\\), cercle circonscrit de rayon \\(\\frac{c\\sqrt{2}}{2}\\)."],"");
-RAPX.ch("trigrel",/^(complement-simple|complement-calc|simplifier|complementaire)$/,"angles complémentaires, simplifier.",["Les deux angles aigus d'un triangle rectangle sont complémentaires : \\(\\sin(90° - \\alpha) = \\cos \\alpha\\) et \\(\\cos(90° - \\alpha) = \\sin \\alpha\\).",
-"Pour simplifier : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\) et \\(\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}\\)."],"");
 
-RAPX.ch("angles",/^justif-/,"justifier une étape.",["Une égalité d'angles se justifie par une propriété précise (angles alternes-internes avec des droites PARALLÈLES, angle inscrit, triangle isocèle…), jamais par « ça se voit ».","Vérifie que l'hypothèse de la propriété est donnée dans l'énoncé (droites parallèles, longueurs égales, diamètre…).","Dans une chaîne de calculs, contrôle chaque étape : la première étape sans justification valable est l'erreur."],"angles alternes-internes égaux seulement si les droites sont parallèles.");
+const eqMat=()=>{for(let t=0;t<40;t++){const A=[[nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3)]],d=det(A);if(Math.abs(d)!==1&&Math.abs(d)!==2)continue;
+const X=[[nz(-4,4),ri(-4,4)],[ri(-4,4),nz(-4,4)]],B=mul(A,X),inv=[[A[1][1]/ d,-A[0][1]/ d],[-A[1][0]/ d,A[0][0]/ d]],wrong=mul(B,inv);
+if(wrong[0][0]===X[0][0]&&wrong[0][1]===X[0][1])continue;
+return QP("Avec "+M("A = "+mX(A))+" et "+M("B = "+mX(B))+", trouve la matrice "+M("X")+" telle que "+M("A \\cdot X = B")+". Donne sa première ligne, « a ; b ».",X[0],
+M("\\det A = "+d)+" : "+M("A^{-1} = "+mX(inv))+". On multiplie à GAUCHE par "+M("A^{-1}")+" : "+M("X = A^{-1}B = "+mX(X))+".",
+{ctx:"equation-matricielle",guide:[GR(M("\\det A")+" ?",d,M(d)+"."),GP("Première ligne de "+M("A^{-1}")+" ?",inv[0],M("("+fT(inv[0][0])+" \\,;\\, "+fT(inv[0][1])+")")+"."),GP("Première ligne de "+M("X = A^{-1}B")+" ?",X[0],M("("+X[0][0]+" \\,;\\, "+X[0][1]+")")+".")],
+traps:[TP(wrong[0],"Le produit n'est pas commutatif : X = A⁻¹B (A⁻¹ à gauche), pas BA⁻¹."),TP(mul(A,B)[0],"On multiplie par l'INVERSE de A."),TP([B[0][0]/ A[0][0],B[0][1]/ A[0][1]],"On ne divise pas une matrice terme à terme.")]});}return null;};
+
+const cisaillement=()=>{const a=pk([1,1,2,-1]),k=nz(-4,4),n=pk([3,4,5]);if(a===2&&n===5)return null;const v=n*a**(n-1)*k;
+return QN("Soit "+M("A = "+mX([[a,k],[0,a]]))+". Calcule "+M("A^{"+n+"}")+" et donne son coefficient en haut à droite.",v,
+M("A^2 = "+mX([[a*a,2*a*k],[0,a*a]]))+", "+M("A^3 = "+mX([[a**3,3*a*a*k],[0,a**3]]))+"… Par récurrence, "+M("A^{n} = "+"\\begin{pmatrix} a^{n} & n\\,a^{n-1}k \\\\ 0 & a^{n} \\end{pmatrix}")+" : ici "+M(n+" \\cdot "+par0(a**(n-1))+" \\cdot "+par0(k)+" = "+v)+".",
+{ctx:"puissance-cisaillement",guide:[GR("Coefficient en haut à droite de "+M("A^2")+" ?",2*a*k,M(2*a*k)+"."),GR("Coefficient en haut à droite de "+M("A^3")+" ?",3*a*a*k,M(3*a*a*k)+"."),GR("Et pour "+M("A^{"+n+"}")+" ?",v,M(v)+".")],
+traps:[TR(k**n,"On ne met pas chaque coefficient à la puissance : calcule A², A³…"),TR(n*k,a===1?"":"Le coefficient diagonal "+a+" intervient aussi : \\(n·a^{n−1}·k\\)."),TR(a**n*k,"Calcule A² puis A³ : le coefficient en haut à droite vaut \\(n·a^{n−1}·k\\).")].filter((x)=>x.m)});};
+const par0=(v)=>(v<0?"("+v+")":String(v));
+add("matrices",1,[old("matrices",1,["matrice-vecteur"]),old("matrices",1,["combinaison"]),old("matrices",1,["determinant"]),old("matrices",2,["produit"]),old("matrices",2,["non-inversible"])]);
+add("matrices",2,[old("matrices",2,["inverse"]),old("matrices",2,["non-inversible"]),old("matrices",3,["carre"]),old("matrices",3,["det-produit"]),cisaillement]);
+add("matrices",3,[old("matrices",3,["det-multiple","det-inverse"]),old("matrices",3,["cramer"]),eqMat,cisaillement]);
+T15.matrices=[["Opérations (combinaison, produit, puissances, matrice × vecteur)",["matrice-vecteur","combinaison","produit","carre","puissance-cisaillement"]],["Déterminant et ses propriétés",["determinant","det-produit","det-multiple","det-inverse"]],
+["Inverse ; équation A·X = B",["inverse","non-inversible","equation-matricielle"]],["Système par Cramer",["cramer"]]];
+C15L.matrices=["Matrice × vecteur, combinaison, déterminant, produit, inversibilité","Inverse, inversibilité, A², det(AB), puissances d'un cisaillement","det(kA), det(A⁻¹), Cramer, A·X = B, puissances d'un cisaillement"];
+
+
+
+const projDroite=()=>{for(let t=0;t<60;t++){const m=pk([1,2,3,-1,-2]),x=nz(-8,8),y=nz(-8,8),s=x+m*y,D=1+m*m;if(s%D!==0||s===0)continue;const u=s/ D,img=[u,m*u];if(img[0]===x&&img[1]===y)continue;
+const dT="y = "+(m===1?"":m===-1?"-":m)+"x";
+return QP("La projection orthogonale sur la droite "+M(dT)+" a pour matrice "+M("\\frac{1}{"+D+"}"+mX([[1,m],[m,m*m]]))+". Donne l'image du point "+M("P("+x+" \\,;\\, "+y+")")+". Réponds « x ; y ».",img,
+M("\\frac{1}{"+D+"}\\begin{pmatrix} "+x+sg(m*y)+" \\\\ "+(m*x)+sg(m*m*y)+" \\end{pmatrix} = \\frac{1}{"+D+"}\\begin{pmatrix} "+s+" \\\\ "+m*s+" \\end{pmatrix} = \\begin{pmatrix} "+u+" \\\\ "+m*u+" \\end{pmatrix}")+". Vérification : le point est sur "+M(dT)+".",
+{ctx:"projection-droite",guide:[GR("Première composante avant division par "+M(D)+" ?",s,M(s)+"."),GP("Image ?",img,M("("+u+" \\,;\\, "+m*u+")")+".")],
+traps:[TP([s,m*s],"N'oublie pas le facteur 1/"+D+"."),TP([2*u-x,2*m*u-y],"C'est l'image par la symétrie d'axe "+dT+" ; on demande la projection.")]});}return null;};
+add("translin",1,[old("translin",1,["image-point"]),old("translin",1,["symdiag","homothetie"]),old("translin",1,["rot90","rot-90"]),old("translin",1,["aire-image"])]);
+add("translin",2,[old("translin",2,["antecedent"]),old("translin",2,["colonnes"]),old("translin",2,["composition"]),old("translin",3,["rotation-angle"]),projDroite]);
+add("translin",3,[old("translin",3,["aire-composee"]),old("translin",3,["aire-parametre"]),old("translin",3,["rotation-angle"]),projDroite,old("translin",2,["antecedent"])]);
+T15.translin=[["Matrices des transformations usuelles (rotations, symétries, projections)",["symdiag","homothetie","rot90","rot-90","rotation-angle","projection-droite"]],["Image, antécédent, matrice par les images",["image-point","antecedent","colonnes"]],
+["Composition de transformations",["composition","aire-composee"]],["Déterminant et aires",["aire-image","aire-parametre"]]];
+C15L.translin=["Image d'un point, symétrie, homothétie, rotation d'un quart de tour, aire image","Antécédent, matrice par les images, composition, rotation d'angle quelconque, projection","Aire après composition, paramètre, rotation, projection sur une droite, antécédent"];
+
+
+add("appllin",1,[old("appllin",1,["noyau"]),old("appllin",1,["det-nul"]),old("appllin",1,["composantes-vers-canonique"]),old("appllin",2,["image"])]);
+add("appllin",2,[old("appllin",2,["image"]),old("appllin",2,["image-appartient"]),old("appllin",2,["composantes"]),old("appllin",3,["parametre-noyau"])]);
+add("appllin",3,[old("appllin",3,["image-par-base"]),old("appllin",3,["parametre-noyau"]),old("appllin",3,["changement-base"]),old("appllin",2,["image-appartient"])]);
+T15.appllin=[["Noyau ; matrice non inversible",["noyau","det-nul","parametre-noyau"]],["Image d'une application linéaire",["image","image-appartient"]],["Composantes dans une base ; image par une base",["composantes-vers-canonique","composantes","changement-base","image-par-base"]]];
+C15L.appllin=["Noyau, paramètre pour un noyau non nul, composantes, image","Image, appartenance à l'image, composantes, paramètre et noyau","Image par une base, paramètre et noyau, changement de base, appartenance"];
+
+
+add("syslin",1,[old("syslin",1,["det-systeme"]),old("syslin",1,["determinant-Dx","determinant-Dy"]),old("syslin",1,["cramer-x","cramer-y"]),old("syslin",2,["parametre-m"])]);
+add("syslin",2,[old("syslin",2,["det3"]),old("syslin",2,["parametre-m"]),old("syslin",2,["inverse"]),old("syslin",1,["cramer-x","cramer-y"]),old("syslin",3,["probleme-*"])]);
+add("syslin",3,[old("syslin",3,["cramer3"]),old("syslin",3,["infinite"]),old("syslin",3,["probleme-*"]),old("syslin",2,["det3"])]);
+T15.syslin=[["Forme matricielle ; déterminants D, Dₓ, D_y",["det-systeme","determinant-Dx","determinant-Dy"]],["Règle de Cramer (2 × 2, 3 × 3) ; inverse",["cramer-x","cramer-y","cramer3","inverse"]],
+["Système avec paramètre",["parametre-m","infinite"]],["Déterminant 3 × 3",["det3"]],["Problème à mettre en système",["probleme-*"]]];
+C15L.syslin=["Forme matricielle, Dₓ, D_y, Cramer, paramètre","Déterminant 3 × 3, paramètre, inverse, Cramer, problème","Cramer 3 × 3, infinité de solutions, problème, déterminant 3 × 3"];
+
+
+
+const sevQ=()=>{const k=nz(-4,4),c=nz(-5,5),ok=pk([["\\{(x \\,;\\, y) : y = "+fT(k)+"x\\}","droite par l'origine"],["\\{(x \\,;\\, y) : "+(k<0?"x - "+-k:"x + "+k)+"y = 0\\}","droite par l'origine"],["\\{(t \\,;\\, "+fT(k)+"t) : t \\in \\mathbb{R}\\}","droite par l'origine"]]);
+const opts=[["\\("+ok[0]+"\\)",true],["\\(\\{(x \\,;\\, y) : y = "+fT(k)+"x "+(c<0?"- "+-c:"+ "+c)+"\\}\\)",false,"Ne contient pas le vecteur nul (0 ; 0) : pas un sous-espace."],["\\(\\{(x \\,;\\, y) : xy = 0\\}\\)",false,"Réunion de deux droites : (1 ; 0) + (0 ; 1) = (1 ; 1) n'y est plus (pas stable par addition)."],["\\(\\{(x \\,;\\, y) : x \\geq 0\\}\\)",false,"Pas stable par multiplication par −1 : (1 ; 0) y est, (−1 ; 0) non."]];
+for(let i=opts.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+return choose("Lequel de ces ensembles est un sous-espace vectoriel de "+M("\\mathbb{R}^2")+" ?",opts,"Un sous-espace contient le vecteur nul et est stable par addition et par multiplication par un réel : seule la "+ok[1]+" convient.",
+{ctx:"sous-espace",guide:[GR("Combien de ces ensembles contiennent le vecteur nul (0 ; 0) ?",3,"Tous sauf la droite qui ne passe pas par l'origine : 3.")]});};
+add("bases",1,[old("bases",1,["composantes-plan"]),old("bases",1,["vers-usuelle"]),old("bases",1,["liee-plan"]),sok(old("bases",3,["dimension"])),sevQ]);
+add("bases",2,[old("bases",2,["composantes-espace"]),old("bases",2,["combinaison-coplanaire"]),old("bases",2,["liee-espace"]),old("bases",3,["changement-base"])]);
+add("bases",3,[old("bases",3,["changement-base"]),old("bases",3,["appartenance"]),sok(old("bases",3,["dimension"])),old("bases",2,["combinaison-coplanaire"])]);
+T15.bases=[["Composantes dans une base",["composantes-plan","vers-usuelle","composantes-espace"]],["Famille liée ou libre, coplanarité",["liee-plan","liee-espace","combinaison-coplanaire"]],["Sous-espace, sous-espace engendré, dimension",["sous-espace","appartenance","dimension"]],["Changement de base",["changement-base"]]];
+C15L.bases=["Composantes dans une base du plan, retour aux coordonnées, famille liée, dimension","Composantes dans l'espace, coplanarité, famille liée, changement de base","Changement de base, appartenance à un sous-espace, dimension, coplanarité"];
+
+Object.assign(C34C15,{eqMat,cisaillement,par0,projDroite,sevQ});
+__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
+})();
 

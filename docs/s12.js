@@ -204,7 +204,7 @@ return id+":"+i;
 }
 
 function compsOf(id){
-const L=COMPS[id]||[NOTIONS.find((n)=>n.id===id).label];
+const L=COMPS[id]||[typeof nLabelP==="function"?nLabelP(typeof state!=="undefined"&&state?state.profile:null,id):NOTIONS.find((n)=>n.id===id).label];
 return L.map((label,i)=>({cid:id+":"+i,label,i})).filter((c)=>L.indexOf(c.label)===c.i);
 }
 
@@ -343,9 +343,12 @@ const cids=(r)=>[...new Set(pairs(r).map(([id,d])=>compOf(id,d)))];
 
 const formsC={};
 if(typeof window!=="undefined")window.addEventListener("m2m-chap",()=>{for(const k in formsC)delete formsC[k];});
-const formsAt=(p,id,d)=>{
-const k=[p.system,p.grade,p.track,p.niv,id,d].join("|");
-if(!formsC[k]){const st={profile:p},cs=new Set();for(let s=1;s<=30;s++){try{const q=Engine.make(st,id,d,s);if(q&&q.ctx)cs.add(q.ctx);}catch(e){break;}}formsC[k]=[...cs];}
+
+
+
+const fitsAt=(p,id,d,want)=>{
+const k=[p.system,p.grade,p.track,p.niv,id,d,want.join(",")].join("|");
+if(!(k in formsC)){const st={profile:p};let ok=false;for(let s=1;s<=30&&!ok;s++){try{const q=Engine.make(st,id,d,s);if(q&&q.ctx&&want.includes(q.ctx))ok=true;}catch(e){break;}}formsC[k]=ok;}
 return formsC[k];
 };
 return{
@@ -397,7 +400,7 @@ plan(p,r){
 const ok=new Set(Engine.catalog(p).map((c)=>c.id)),gen=(id)=>typeof GEN==="undefined"||GEN[id];
 
 
-const fit=([id,d])=>!r.forms||!r.forms[id]||formsAt(p,id,d).some((c)=>r.forms[id].includes(c));
+const fit=([id,d])=>!r.forms||!r.forms[id]||fitsAt(p,id,d,r.forms[id]);
 let ps=pairs(r).filter(([id])=>ok.has(id)&&gen(id)).filter(fit);
 if(!ps.length){const k=sysOf(p);ps=pairs(r).filter(([id])=>gen(id)&&(SYS[k].catalogOnly?catOk(k,id):NOTIONS.some((n)=>n.id===id))).filter(fit);}
 return ps;
@@ -439,7 +442,7 @@ if(seen.has(c)||checkAnswer(spec,c).status==="correct"||checkAnswer(tr.spec,c).s
 if(spec.kind!=="value")return false;
 const tol=Math.max(spec.round||0,1e-9),k=spec.round?Math.round(tr.v/ spec.round):r6(tr.v);
 if(!isFinite(tr.v)||Math.abs(tr.v-spec.value)<=tol||seen.has(k))return false;seen.add(k);return true;});};
-const mk=(q,spec,sol,o)=>{const x={q,spec,sol,guide:o.guide,ctx:o.ctx,traps:keepT(spec,o.traps)};for(const k of["fig","canon","calcul"])if(o[k]!==undefined)x[k]=o[k];return x;};
+const mk=(q,spec,sol,o)=>{const x={q,spec,sol,guide:o.guide,ctx:o.ctx,traps:keepT(spec,o.traps)};for(const k of["fig","canon","calcul","hint"])if(o[k]!==undefined)x[k]=o[k];return x;};
 const QN=(q,value,sol,o)=>mk(q,Object.assign({kind:"value",value:r6(value)},o.radical?{radical:true}:{}),sol,Object.assign({canon:fS(value)},o));
 const QR=(q,value,round,sol,o)=>mk(q,{kind:"value",value,round},sol,Object.assign({canon:String(rd(value,round)).replace(".",",")},o));
 const QX=(q,expr,sol,o)=>mk(q,{kind:"expr",expr},sol,Object.assign({canon:expr},o));
@@ -539,7 +542,7 @@ for(const n of o.labels||Object.keys(P0)){
 const A=Q(n),a0=Math.atan2(A[1]-cy,A[0]-cx),w=9*n.length+2;let best=null;
 for(let i=0;i<16&&!best;i++){const u=a0+(i%2?1:-1)*Math.ceil(i/ 2)*(Math.PI/ 8);for(const d of[11,15]){const x=A[0]+d*Math.cos(u),y=A[1]+d*Math.sin(u)+4,b=[x-w/ 2,y-11,x+w/ 2,y+3];if(!best&&!hits(b))best=[x,y,b];}}
 
-for(let i=0;i<16&&!best;i++){const u=a0+(i%2?1:-1)*Math.ceil(i/ 2)*(Math.PI/ 8);for(const d of[19,23]){const x=A[0]+d*Math.cos(u),y=A[1]+d*Math.sin(u)+4,b=[x-w/ 2,y-11,x+w/ 2,y+3];if(!best&&!hits(b))best=[x,y,b];}}
+for(let i=0;i<16&&!best;i++){const u=a0+(i%2?1:-1)*Math.ceil(i/ 2)*(Math.PI/ 8);for(const d of[19,23,28]){const x=A[0]+d*Math.cos(u),y=A[1]+d*Math.sin(u)+4,b=[x-w/ 2,y-11,x+w/ 2,y+3];if(!best&&!hits(b))best=[x,y,b];}}
 if(!best){const x=A[0]+11*Math.cos(a0),y=A[1]+11*Math.sin(a0)+4;best=[x,y,[x-w/ 2,y-10,x+w/ 2,y]];}
 placed.push(best[2]);g+=tx(best[0],best[1],n,"middle",13);
 }

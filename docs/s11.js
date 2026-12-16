@@ -217,7 +217,7 @@ return PB("Au même moment, un panneau de "+X(p)+" m de haut a une ombre de "+X(
 PX("proba",C11,"urne",()=>{
 let r,v;do{r=ri(3,7);v=ri(2,6);}while(r===v);
 const n=r+v,d=n*(n-1),RR=r*(r-1),G=RR+v*(v-1);
-return PB("Une urne contient "+M(r)+" boules rouges et "+M(v)+" boules vertes, indiscernables au toucher. On tire une boule, on la garde, puis on en tire une deuxième. On gagne si les deux boules ont la même couleur. (fractions acceptées)",
+return PB("Une urne contient "+M(r)+" boules rouges et "+M(v)+" boules vertes, indiscernables au toucher. On tire au hasard une boule, on la garde, puis on en tire une deuxième. On gagne si les deux boules ont la même couleur. (fractions acceptées)",
 [["a) Probabilité de tirer deux boules rouges",RR/ d],["b) Probabilité de gagner",G/ d],["c) Probabilité d'avoir au moins une boule verte",1-RR/ d],["d) On rejoue, mais en remettant la première boule dans l'urne avant le deuxième tirage. Probabilité de gagner",(r*r+v*v)/(n*n)]],
 ["a) Arbre à deux étages : après une rouge, il reste "+(n-1)+" boules, dont une rouge de moins ; multiplie le long de la branche.","b) Même couleur : deux rouges OU deux vertes ; additionne les deux branches.","c) Le contraire de « au moins une verte » est « deux rouges ».","d) Avec remise, le deuxième tirage se fait dans l'urne complète : le deuxième étage de l'arbre a les mêmes probabilités que le premier."],
 "a) "+M("\\frac{"+r+"}{"+n+"} \\cdot \\frac{"+(r-1)+"}{"+(n-1)+"} = "+fr(RR,d))+". b) "+M("\\frac{"+RR+" + "+v*(v-1)+"}{"+d+"} = "+fr(G,d))+". c) "+M("1 - "+fr(RR,d)+" = "+fr(d-RR,d))+". d) "+M("\\frac{"+r+"}{"+n+"} \\cdot \\frac{"+r+"}{"+n+"} + \\frac{"+v+"}{"+n+"} \\cdot \\frac{"+v+"}{"+n+"} = "+fr(r*r+v*v,n*n))+" : un peu plus qu'au b).");

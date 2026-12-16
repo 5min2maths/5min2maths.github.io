@@ -1,135 +1,139 @@
 
 (function(){
-if(typeof FRCH12==="undefined")return;
-const{r6,fS,QN,QR,QX,QSet,QP,GR,pk,ri,TR,N,NP,sg,sh,rt,L12,T12,C12,prof12,fx,C12q,HORS12,ST12,horsFR12,okId,FN12,add,pool,hit,old,gen,V,VF,VR,VS,VP,choose,own,limRefInf,limRefSomme,limTaux,limTaux0,limComparaison,asParam,coutMoyen,GP,TP,P3,V3c,dot3,add3,plE,cmpT,parD,NNORM,rpt,FT,hid,rvec,colin3,__reg}=FRCH12;
-const __L0=new Set(Object.keys(L12)),__T0=new Set(Object.keys(T12));
-const plNormalLu=()=>{const n=rvec(),d=R.nz(-9,9);if(n.some((x)=>Math.abs(x)===Math.abs(d)))return null;
-const k=pk([1,2,-1,3]),good=n.map((x)=>k*x),wrong=[[n[0],n[1],d],[n[1],n[2],n[0]],n.map((x,i)=>(i===0?-x:x))];
-if(wrong.some((w)=>colin3(w,n)||w.every((x)=>!x))||new Set(wrong.map(String)).size<3)return null;
-const opts=sh([[M(V3c(good)),true],[M(V3c(wrong[0])),false,"Les coordonnées d'un vecteur normal sont les coefficients de x, y et z ; le terme constant n'en fait pas partie."],[M(V3c(wrong[1])),false,"Respecte l'ordre : coefficient de x, puis de y, puis de z."],[M(V3c(wrong[2])),false,"Attention au signe de chaque coefficient."]]);
-return choose("Le plan "+M("\\mathcal{P}")+" a pour équation "+M(plE(n,d))+". Lequel de ces vecteurs est normal à "+M("\\mathcal{P}")+" ?",opts,
-"Le plan d'équation "+M("ax + by + cz + d = 0")+" a pour vecteur normal "+M("\\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix}")+" : ici "+M(V3c(n))+". Tout vecteur colinéaire non nul convient"+(k===1?"":" : "+M(V3c(good)+" = "+N(k)+" \\times "+V3c(n)))+".","normal-lu",
-[GR("Coefficient de "+M("z")+" dans l'équation (troisième coordonnée d'un vecteur normal) ?",n[2],M(N(n[2]))+".")]);};
+if(typeof FRCH10==="undefined")return;
+const{r6,fS,QN,QR,QX,QSet,QS,GR,pk,ri,TR,gcd,lcm,N,NP,D,Fr,FrS,U,PC,sh,fac,sg,L10,T10,C10,prof10,C10q,HORS10,ST10,horsFR10,okId,FN10,add,pool,hit,old,gen,V,VF,VR,VX,VS,choose,own,ctxOf,frCmp,irred10,sci10,ogSci,VRAI,vrais,P10,nOf,SCIT,ogErr,OGQ,near,ogQuot,TAILLE,ogRatio,FERMI,ogFermi,ogCtrl,SPEED1,DEBIT,MASSE,sansCH,opDiff,ecrMult,divFrac,axFrac,aSurX,PHYS,phys10,vnQuot,vnRac,vnPi,SCIF,vnSci,GRP,pcPartie,pcProp,pcTout,MIX,pcMix,PAR,pairImpair,consec,partage10,periodique10,PREUVE,mdPreuve,PRI,isPr,mdPremier,mdCarre,enc10,arr10,cs10,csn10,balayage,racProd,racSimpl,racAbs,FF,appartient10,coord10,reconnaitre10,sens10,cube10,valInterdite10,lireTab10,optim10,nature10,deuxPts10,penteLue10,paraSec10,aligne10,CL,clTab,classesMoy,classeMed,freq10,FUS,cap,freqFus,pInt,pContraire,pSomme,pCard,__reg}=FRCH10;
+const __L0=new Set(Object.keys(L10)),__T0=new Set(Object.keys(T10));
 
-const plOrthoDroite=()=>{const u=rvec(),B=rpt(),A=rpt(),d=-dot3(u,A);if(!d||Math.abs(d)>40||!hid(d,[...u,...B,...A]))return null;
-return V("La droite "+M("\\Delta")+" a pour représentation paramétrique "+M(parD(B,u))+" ("+M("t \\in \\mathbb{R}")+"). Le plan "+M("\\mathcal{P}")+" passe par "+M("A"+P3(A))+" et est orthogonal à "+M("\\Delta")+". Une équation de "+M("\\mathcal{P}")+" s'écrit "+M(plE(u,0).replace(" = 0","")+" + d = 0")+". Que vaut "+M("d")+" ?",d,
-"Un vecteur directeur de "+M("\\Delta")+" (coefficients de "+M("t")+") est normal à "+M("\\mathcal{P}")+" : "+M("\\vec{n}"+V3c(u))+". "+M("A \\in \\mathcal{P}")+" : "+M(u.map((c,i)=>NP(c)+" \\times "+NP(A[i])).join(" + ")+" + d = 0")+", donc "+M("d = "+N(d))+".","orthogonal-droite",
-[GP("Vecteur directeur de "+M("\\Delta")+" (coefficients de t), réponds « a ; b ; c » ?",u,M(V3c(u))+"."),GR(M(u.map((c,i)=>NP(c)+" \\times "+NP(A[i])).join(" + "))+" = ?",-d,M(N(-d))+"."),GR(M("d")+" ?",d,M("d = "+N(d))+".")],
-[TR(-d,"d est l'opposé de \\(a·x_A + b·y_A + c·z_A\\)."),TR(-dot3(u,B),"Le plan passe par A, pas par le point de la droite."),TR(dot3(u,A),"\\(a·x_A + b·y_A + c·z_A + d = 0\\) : d change de signe.")]);};
-
-const plPerp=()=>{const n1=rvec(),j=ri(0,2),oth=[0,1,2].filter((i)=>i!==j);if(!n1[j])return null;
-const n2=[0,0,0];oth.forEach((i)=>(n2[i]=R.nz(-4,4)));const s=n1[oth[0]]*n2[oth[0]]+n1[oth[1]]*n2[oth[1]],m=-s/ n1[j];if(!Number.isInteger(m)||!m||Math.abs(m)>12||!s)return null;n2[j]=m;
-const d1=R.nz(-8,8),d2=R.nz(-8,8),L=["x","y","z"];if(!hid(m,[...n1,...oth.map((i)=>n2[i]),d1,d2]))return null;
-let e2="";[0,1,2].forEach((i)=>{const t=i===j?"m"+L[i]:(Math.abs(n2[i])===1?"":N(Math.abs(n2[i])))+L[i];e2+=i===j?(e2?" + ":"")+t:e2?(n2[i]<0?" - ":" + ")+t:(n2[i]<0?"-":"")+t;});e2+=(d2<0?" - ":" + ")+N(Math.abs(d2))+" = 0";
-const n2t="\\begin{pmatrix} "+[0,1,2].map((i)=>(i===j?"m":N(n2[i]))).join(" \\\\ ")+" \\end{pmatrix}",cj=n1[j]===1?" + m":n1[j]===-1?" - m":(n1[j]<0?" - ":" + ")+N(Math.abs(n1[j]))+"m";
-return V("Les plans "+M("\\mathcal{P}_1 : "+plE(n1,d1))+" et "+M("\\mathcal{P}_2 : "+e2)+" sont perpendiculaires. Que vaut "+M("m")+" ?",m,
-"Deux plans sont perpendiculaires quand leurs vecteurs normaux sont orthogonaux : "+M("\\vec{n_1}"+V3c(n1))+", "+M("\\vec{n_2}"+n2t)+". "+M("\\vec{n_1} \\cdot \\vec{n_2} = "+N(s)+cj+" = 0")+", donc "+M("m = "+N(m))+".","plans-perpendiculaires",
-[GR("Partie connue de "+M("\\vec{n_1} \\cdot \\vec{n_2}")+" (sans le terme en m) ?",s,M(N(s))+"."),GR(M("m")+" ?",m,M("m = "+N(m))+".")],
-[TR(-m,"Attention au signe : "+N(n1[j])+"m = "+N(-s)+"."),TR(s,"Il reste à isoler m : le produit scalaire des vecteurs normaux doit être nul.")]);};
-
-const plMediateur=()=>{const A=rpt(),w=rvec().map((x)=>2*x),B=add3(A,w,1),I=add3(A,w,0.5),d=-dot3(w,I);if(B.some((x)=>Math.abs(x)>9)||!d||!hid(d,[...A,...B,...w]))return null;
-const ctx=pk([["",""],["Deux antennes sont placées en "," (unités en km). Les points de l'espace à égale distance des deux antennes forment un plan. "]]);
-return V((ctx[0]?ctx[0]+M("A"+P3(A))+" et "+M("B"+P3(B))+ctx[1]:"Soient "+M("A"+P3(A))+" et "+M("B"+P3(B))+". ")+"Le plan médiateur de "+M("[AB]")+" admet une équation de la forme "+M(plE(w,0).replace(" = 0","")+" + d = 0")+". Que vaut "+M("d")+" ?",d,
-"Le plan médiateur de "+M("[AB]")+" passe par le milieu "+M("I"+P3(I))+" et a pour vecteur normal "+M("\\overrightarrow{AB}"+V3c(w))+". "+M("I")+" vérifie l'équation : "+M(w.map((c,i)=>NP(c)+" \\times "+NP(I[i])).join(" + ")+" + d = 0")+", donc "+M("d = "+N(d))+".",ctx[0]?"mediateur-antennes":"mediateur",
-[GP("Coordonnées du milieu "+M("I")+" de "+M("[AB]")+" (« x ; y ; z ») ?",I,M(P3(I))+"."),GR(M("d")+" ?",d,M("d = "+N(d))+".")],
-[TR(-dot3(w,A),"Le plan médiateur passe par le milieu de [AB], pas par A."),TR(-dot3(w,B),"Le plan médiateur passe par le milieu de [AB], pas par B."),TR(-d,"d est l'opposé de \\(a·x_I + b·y_I + c·z_I\\).")]);};
-
-const prSetup0=()=>{const[a,b,c,nn]=pk(NNORM),e=pk([1,-1]),p=sh([0,1,2]),n=p.map((i)=>e*[a,b,c][i]),H=rpt(),t=pk([-2,-1,1,2]),A=add3(H,n,-t),d=-dot3(n,H);
-if(A.some((x)=>Math.abs(x)>14)||!d)return null;return{n,nn,H,t,A,d};};
-const prS=()=>{for(let k=0;k<80;k++){const S=prSetup0();if(S)return S;}return null;};
-const prDonne=()=>{const S=prS();if(!S)return null;const{n,nn,H,t,A,d}=S,L=Math.abs(t)*nn;if(!hid(L,[...A,...H,...n,d]))return null;
-return V("Le point "+M("H"+P3(H))+" est le projeté orthogonal du point "+M("A"+P3(A))+" sur le plan "+M("\\mathcal{P} : "+plE(n,d))+". Quelle est la distance du point "+M("A")+" au plan "+M("\\mathcal{P}")+" ?",L,
-"La distance de "+M("A")+" au plan est la distance "+M("AH")+" (le projeté orthogonal est le point du plan le plus proche de A) : "+M("\\overrightarrow{AH}"+V3c(n.map((x)=>t*x)))+", "+M("AH = \\sqrt{"+n.map((x)=>NP(t*x)+"^2").join(" + ")+"} = \\sqrt{"+L*L+"} = "+L)+".","projete-donne",
-[GP("Coordonnées de "+M("\\overrightarrow{AH}")+" (« a ; b ; c ») ?",n.map((x)=>t*x),M(V3c(n.map((x)=>t*x)))+"."),GR(M("AH")+" ?",L,M(L)+".")],
-[TR(L*L,"N'oublie pas la racine carrée."),TR(Math.sqrt(dot3(A,A)),"C'est la distance OA ; on cherche AH."),TR(Math.abs(t*(n[0]+n[1]+n[2])),"La norme d'un vecteur est √(a² + b² + c²), pas la somme des coordonnées.")]);};
-const prT=()=>{const[a0,b0,c0]=pk(NNORM.filter((x)=>x[3]===3)),e=pk([1,-1]),p=sh([0,1,2]),n=p.map((i)=>e*[a0,b0,c0][i]),nn=3,A=rpt(),t=pk([-5,-4,-2,-1,1,2,4,5])/ 3,s=-9*t,d=s-dot3(n,A);
-if(!d||Math.abs(d)>40)return null;
-return VF("Soit le plan "+M("\\mathcal{P} : "+plE(n,d))+" et le point "+M("A"+P3(A))+". La droite passant par "+M("A")+" et orthogonale à "+M("\\mathcal{P}")+" a pour représentation paramétrique "+M(parD(A,n))+". Pour quelle valeur de "+M("t")+" coupe-t-elle le plan "+M("\\mathcal{P}")+" ? (fraction acceptée)",t,
-"On remplace "+M("x, y, z")+" dans l'équation de "+M("\\mathcal{P}")+" : "+M(N(s)+(nn*nn===1?" + t":" + "+nn*nn+"t")+" = 0")+" (car "+M(n.map((x)=>NP(x)+"^2").join(" + ")+" = "+nn*nn)+"), donc "+M("t = "+FT(t))+".","projete-t",
-[GR("Coefficient de "+M("t")+" après remplacement ("+M("a^2 + b^2 + c^2")+") ?",nn*nn,M(nn*nn)+"."),GR("Terme constant après remplacement (on remplace A dans le membre de gauche) ?",s,M(N(s))+"."),GR(M("t")+" ?",t,M("t = "+FT(t))+".")],
-[TR(-t,"Attention au signe : "+nn*nn+"t = "+N(-s)+"."),TR(r6(-s/ nn),"Le coefficient de t est a² + b² + c² = "+nn*nn+", pas la norme."),TR(-s,"Divise par le coefficient de t.")]);};
-const prH=()=>{const S=prS();if(!S)return null;const{n,nn,H,t,A,d}=S,s=dot3(n,A)+d;
-return VP("Détermine les coordonnées du projeté orthogonal "+M("H")+" du point "+M("A"+P3(A))+" sur le plan "+M("\\mathcal{P} : "+plE(n,d))+". Réponds « x ; y ; z ».",H,
-"La droite orthogonale à "+M("\\mathcal{P}")+" passant par "+M("A")+" est dirigée par "+M("\\vec{n}"+V3c(n))+" : "+M(parD(A,n))+". Dans l'équation de "+M("\\mathcal{P}")+" : "+M(N(s)+" + "+nn*nn+"t = 0")+", "+M("t = "+N(t))+", d'où "+M("H"+P3(H))+".","projete-H",
-[GP("Vecteur normal "+M("\\vec{n}")+" de "+M("\\mathcal{P}")+" (« a ; b ; c ») ?",n,M(V3c(n))+"."),GR("Valeur de "+M("t")+" pour laquelle "+M("A + t\\vec{n}")+" est dans "+M("\\mathcal{P}")+" ?",t,M("t = "+N(t))+"."),GP(M("H")+" (« x ; y ; z ») ?",H,M(P3(H))+".")],
-[TP(add3(A,n,-t),"Le signe de t compte : vérifie que H est bien dans le plan."),TP(add3(A,n,1),"t n'est pas forcément 1 : on le trouve en remplaçant dans l'équation du plan.")]);};
-const prDist=()=>{const S=prS();if(!S)return null;const{n,nn,H,t,A,d}=S,s=dot3(n,A)+d,L=Math.abs(t)*nn;if(!hid(L,[...A,...n,d]))return null;
-const ctx=pk([["","plan"],["Un drone est au point "+M("A"+P3(A))+" (unités en m) au-dessus d'une pente modélisée par le plan "+M("\\mathcal{P} : "+plE(n,d))+". ","drone"],["Une lampe est fixée au point "+M("A"+P3(A))+" (unités en dm) face à un panneau incliné contenu dans le plan "+M("\\mathcal{P} : "+plE(n,d))+". ","lampe"]]);
-return V((ctx[0]||"Soit le point "+M("A"+P3(A))+" et le plan "+M("\\mathcal{P} : "+plE(n,d))+". ")+"En passant par le projeté orthogonal "+M("H")+" de "+M("A")+" sur "+M("\\mathcal{P}")+", calcule la distance "+(ctx[0]?"entre "+M("A")+" et le plan":"du point "+M("A")+" au plan "+M("\\mathcal{P}"))+".",L,
-"Droite orthogonale au plan passant par "+M("A")+" : "+M(parD(A,n))+". Dans l'équation : "+M(N(s)+" + "+nn*nn+"t = 0")+", "+M("t = "+N(t))+", "+M("H"+P3(H))+". "+M("AH = |t| \\times \\|\\vec{n}\\| = "+Math.abs(t)+" \\times "+nn+" = "+L)+".","projete-distance-"+ctx[1],
-[GR("Valeur de "+M("t")+" pour laquelle "+M("A + t\\vec{n}")+" est dans "+M("\\mathcal{P}")+" ?",t,M("t = "+N(t))+"."),GP("Projeté "+M("H")+" (« x ; y ; z ») ?",H,M(P3(H))+"."),GR("Distance "+M("AH")+" ?",L,M(L)+".")],
-[TR(L*L,"N'oublie pas la racine carrée : AH² = "+L*L+"."),TR(Math.abs(t),"La distance est |t| × ‖n‖, pas |t| seul."),TR(Math.abs(s),"Il faut d'abord trouver H (valeur de t), puis calculer AH.")]);};
-
-const prTetra=()=>{const S=prS();if(!S)return null;const{n,nn,H,t,A,d}=S,L=Math.abs(t)*nn,B=3*ri(2,8),V0=(B*L)/ 3,s=dot3(n,A)+d;if(!hid(V0,[...A,...n,d,B]))return null;
-return V("Le triangle "+M("BCD")+" est contenu dans le plan "+M("\\mathcal{P} : "+plE(n,d))+" et a pour aire "+M(B)+". On donne "+M("A"+P3(A))+". Calcule le volume du tétraèdre "+M("ABCD")+" (la hauteur issue de A est AH, avec H le projeté orthogonal de A sur "+M("\\mathcal{P}")+").",V0,
-"Droite passant par "+M("A")+" de vecteur directeur "+M("\\vec{n}"+V3c(n))+" : dans l'équation de "+M("\\mathcal{P}")+", "+M(N(s)+" + "+nn*nn+"t = 0")+", "+M("t = "+N(t))+", "+M("H"+P3(H))+", "+M("AH = "+L)+". "+M("V = \\frac{1}{3} \\times "+B+" \\times "+L+" = "+N(V0))+".","tetraedre-projete",
-[GR("Valeur de "+M("t")+" (projeté) ?",t,M("t = "+N(t))+"."),GR("Hauteur "+M("AH")+" ?",L,M(L)+"."),GR("Volume ?",V0,M(N(V0))+".")],
-[TR(B*L,"Volume d'un tétraèdre (pyramide) : aire de la base × hauteur ÷ 3."),TR((B*L)/ 2,"On divise par 3, pas par 2."),TR((B*L*L)/ 3,"La hauteur est AH = "+L+", pas AH².")]);};
+if(typeof PROBX!=="undefined"&&typeof FIG!=="undefined")(function(){
+const G=10,{ri:ri2,pk:pk2,N:N2,X,NP:NP2,SET,PB,PX}=frDefis(G);
+const lin=(a,b)=>(a===1?"":a===-1?"-":a)+"x"+(b?(b<0?" - "+-b:" + "+b):"");
 
 
-(function(){const DF=frDefis(12);
-DF.PX("distances",()=>{const S=prS();if(!S)return null;const{n,nn,H,t,A,d}=S,s0=dot3(n,A)+d,L=Math.abs(t)*nn;
-const C=pk([["Une antenne est fixée au point "+M("A"+P3(A))+" (unités en m) au-dessus d'un toit plat incliné contenu dans le plan "+M("\\mathcal{P} : "+plE(n,d))+".","antenne","longueur du plus court câble reliant A au toit (m)"],
-["Dans un repère orthonormé, on donne le point "+M("A"+P3(A))+" et le plan "+M("\\mathcal{P} : "+plE(n,d))+".","repere","rayon de la sphère de centre A tangente au plan "+M("\\mathcal{P}")],
-["Une caméra est au point "+M("A"+P3(A))+" (unités en m) face à un mur incliné contenu dans le plan "+M("\\mathcal{P} : "+plE(n,d))+".","camera","distance entre la caméra et le mur (m)"]]);
-return DF.PB("projete-"+C[1],C[0]+" On note "+M("H")+" le projeté orthogonal de "+M("A")+" sur "+M("\\mathcal{P}")+".",
-[["a) Valeur de "+M("t")+" pour laquelle le point "+M("A + t\\vec{n}")+" est dans "+M("\\mathcal{P}")+" ("+M("\\vec{n}")+" vecteur normal lu sur l'équation)",t],["b) Cote (z) du point "+M("H"),H[2]],["c) "+C[2][0].toUpperCase()+C[2].slice(1),L]],
-["La droite passant par A et orthogonale au plan a pour vecteur directeur un vecteur normal du plan : on remplace \\(x = x_A + a t\\), \\(y = y_A + b t\\), \\(z = z_A + c t\\) dans l'équation.","La distance cherchée est AH = |t| × ‖n‖."],
-"a) "+M("\\vec{n}"+V3c(n))+" ; "+M(N(s0)+" + "+nn*nn+"t = 0")+", "+M("t = "+N(t))+". b) "+M("H"+P3(H))+", cote "+M(N(H[2]))+". c) "+M("AH = |t| \\times \\|\\vec{n}\\| = "+Math.abs(t)+" \\times "+nn+" = "+L)+".");
+const ETOILE=[["Proxima du Centaure",4.0,13],["Sirius",8.1,13],["Véga",2.4,14],["Arcturus",3.5,14]];
+PX("ordgr",()=>{const[e,m,x]=pk2(ETOILE),AL=3e5*365*86400,d=m*Math.pow(10,x),an=Math.round((d/ AL)*10)/ 10;
+return PB("annee-lumiere10","La lumière parcourt environ "+M("3 \\times 10^{5}")+" km par seconde. L'étoile "+e+" est à environ "+M(N2(m)+" \\times 10^{"+x+"}")+" km de la Terre.",
+[["a) Nombre de secondes dans une année de 365 jours",365*86400],["b) Distance parcourue par la lumière en un an (km) : écris-la "+M("a \\times 10^{n}")+" avec "+M("1 \\le a < 10")+", tape "+M("n"),12],["c) Combien d'années la lumière de "+e+" met-elle à nous parvenir ? (au dixième, calculatrice permise)",an,0.1]],
+["a) 365 × 24 × 3 600. b) 3 × 10⁵ × 3,15 × 10⁷ : additionne les exposants.","c) Divise la distance de l'étoile par la distance parcourue en un an."],
+"a) "+M("365 \\times 86\\,400 = 31\\,536\\,000")+" s. b) "+M("3 \\times 10^{5} \\times 3{,}1536 \\times 10^{7} \\approx 9{,}46 \\times 10^{12}")+" km : "+M("n = 12")+". c) "+M("\\dfrac{"+N2(m)+" \\times 10^{"+x+"}}{9{,}46 \\times 10^{12}} \\approx "+N2(an))+" ans.");
+});
+PX("ordgr",()=>{const P=pk2([[1.2,5],[2.5,5],[5,5],[8,5]]),h=P[0]*Math.pow(10,P[1]),l=pk2([140,150,160]),jour=h*l,an=(jour/ 1000)*365,pis=an/ 2500,nOf2=(v)=>Math.floor(Math.log10(v)+1e-9);
+return PB("eau-ville10","Une ville compte environ "+M(N2(P[0])+" \\times 10^{"+P[1]+"}")+" habitants ; chaque habitant utilise en moyenne "+l+" L d'eau par jour. Pour chaque question, écris le résultat "+M("a \\times 10^{n}")+" avec "+M("1 \\le a < 10")+" et tape "+M("n")+".",
+[["a) Volume d'eau utilisé par la ville en un jour (L)",nOf2(jour)],["b) Volume utilisé en un an (365 jours), en m³ (1 m³ = 1 000 L)",nOf2(an)],["c) Une piscine olympique contient 2 500 m³. Combien de piscines olympiques la ville remplirait-elle en un an ?",nOf2(pis)]],
+["a) Multiplie le nombre d'habitants par "+l+".","b) Divise par 1 000, puis multiplie par 365. c) Divise par 2 500 = 2,5 × 10³."],
+"a) "+M(N2(P[0])+" \\times 10^{"+P[1]+"} \\times "+l+" \\approx "+N2(Number((jour/ Math.pow(10,nOf2(jour))).toPrecision(3)))+" \\times 10^{"+nOf2(jour)+"}")+" L. b) "+M("\\approx "+N2(Number((an/ Math.pow(10,nOf2(an))).toPrecision(3)))+" \\times 10^{"+nOf2(an)+"}")+" m³. c) "+M("\\approx "+N2(Number((pis/ Math.pow(10,nOf2(pis))).toPrecision(3)))+" \\times 10^{"+nOf2(pis)+"}")+" piscines.");
+});
+PX("valnum",()=>{const kmh=pk2([216,252,288,324]),v=kmh/ 3.6,E=0.5*4e5*v*v,n=Math.floor(Math.log10(E)+1e-9);
+return PB("tgv-energie10","Une rame de TGV a une masse d'environ "+M("m = 4 \\times 10^{5}")+" kg et roule à "+kmh+" km/h. Son énergie cinétique est "+M("E = \\frac{1}{2} m v^2")+" (E en J, v en m/s).",
+[["a) Vitesse en m/s",v],["b) Énergie cinétique : écris-la "+M("a \\times 10^{n}")+" avec "+M("1 \\le a < 10")+", tape "+M("n"),n],["c) Par combien l'énergie est-elle multipliée si la vitesse double ?",4]],
+["a) Divise par 3,6.","b) "+M("\\frac{1}{2} \\times 4 \\times 10^{5} = 2 \\times 10^{5}")+". c) La vitesse est au carré."],
+"a) "+M(kmh+" \\div 3{,}6 = "+v)+" m/s. b) "+M("E = 2 \\times 10^{5} \\times "+v+"^2 = "+N2(E/ Math.pow(10,n))+" \\times 10^{"+n+"}")+" J. c) "+M("(2v)^2 = 4v^2")+" : l'énergie est multipliée par 4.");
+});
+PX("valnum",()=>{const a=pk2([1,2,3]),b=pk2([2,3,5,7]),c=a*a-b,X=a+" - \\sqrt{"+b+"}";
+return PB("racine-solution10","On pose "+M("x = "+X)+" et "+M("E = x^2 - "+2*a+"x"+(c<0?" - "+-c:" + "+c))+".",
+[["a) "+M("x^2 = p - q\\sqrt{"+b+"}")+" : que vaut "+M("p")+" ?",a*a+b],["b) Que vaut "+M("q")+" ?",2*a],["c) Valeur exacte de "+M("E"),0]],
+["a) Identité "+M("(u - v)^2 = u^2 - 2uv + v^2")+".","c) Remplace "+M("x^2")+" et "+M(2*a+"x")+" : les radicaux s'éliminent. Que peut-on dire de "+M("x")+" ?"],
+"a) "+M("("+X+")^2 = "+a*a+" - "+2*a+"\\sqrt{"+b+"} + "+b+" = "+(a*a+b)+" - "+2*a+"\\sqrt{"+b+"}")+". c) "+M("E = "+(a*a+b)+" - "+2*a+"\\sqrt{"+b+"} - "+2*a*a+" + "+2*a+"\\sqrt{"+b+"}"+(c<0?" - "+-c:" + "+c)+" = 0")+" : "+M(X)+" est solution de l'équation "+M("E = 0")+".");
+});
+PX("fimg",()=>{
+const a=ri2(1,5),b=R.nz(-6,6),c=ri2(2,3),d=R.nz(-5,5);if(b===0||d===0||c*(-b)===-d*1)return null;
+const f=(x)=>(x-a)*(c*x+d),A=c,B=d-a*c,C0=-a*d;
+if(B===0)return null;const z2=-d/ c,y=C0;
+return PB("formes10","On considère "+M("f(x) = (x - "+a+")("+lin(c,d)+")")+".",
+[["a) Développe "+M("f(x)")+" : coefficient de "+M("x"),B],["b) Antécédents de 0 par "+M("f")+" (sépare par « ; », fraction acceptée)",SET([a,z2])],["c) Image de 0 par "+M("f"),C0],["d) Antécédents de "+M(y)+" par "+M("f")+" (sépare par « ; », fraction acceptée)",SET([0,-B/ A])]],
+["b) Utilise la forme factorisée : un produit est nul si l'un de ses facteurs est nul.","d) Utilise la forme développée : "+A+"x² + "+B+"x + "+C0+" = "+C0+" donne "+A+"x² + "+B+"x = 0, puis factorise par x."],
+"a) "+M("f(x) = "+A+"x^2"+(B<0?" - "+-B:" + "+B)+"x"+(C0<0?" - "+-C0:" + "+C0))+" : "+X(B)+". b) "+M("x - "+a+" = 0")+" ou "+M(lin(c,d)+" = 0")+" : "+M(a)+" et "+M(z2===Math.round(z2)?String(z2):(z2<0?"-":"")+"\\frac{"+Math.abs(d)+"}{"+c+"}")+". c) "+M("f(0) = "+C0)+". d) "+M(A+"x^2"+(B<0?" - "+-B:" + "+B)+"x = 0 \\iff x("+lin(A,B)+") = 0")+" : 0 et "+M(Number.isInteger(-B/ A)?String(-B/ A):(-B/ A<0?"-":"")+"\\frac{"+Math.abs(B)/ gcd(Math.abs(B),A)+"}{"+A/ gcd(Math.abs(B),A)+"}")+".");
+});
+PX("fimg",()=>{
+const k=R.nz(-5,5),cc=R.nz(-6,6),x1=R.nz(-3,3);if(k===0)return null;
+const f=(x)=>x*x+cc,g=(x)=>k*x+cc;
+return PB("intersection10","On considère "+M("f(x) = x^2"+(cc<0?" - "+-cc:" + "+cc))+" et "+M("g(x) = "+lin(k,cc))+", de courbes "+M("\\mathcal{C}_f")+" et "+M("\\mathcal{C}_g")+".",
+[["a) Ordonnée du point de "+M("\\mathcal{C}_f")+" d'abscisse "+M(x1),f(x1)],["b) Le point "+M("A("+x1+" \\,;\\, "+g(x1)+")")+" est-il sur "+M("\\mathcal{C}_f")+" ? Tape 1 pour oui, 0 pour non.",f(x1)===g(x1)?1:0],["c) Abscisses des points d'intersection de "+M("\\mathcal{C}_f")+" et "+M("\\mathcal{C}_g")+" (sépare par « ; »)",SET([0,k])]],
+["a) Calcule f("+x1+"). b) Compare f("+x1+") avec l'ordonnée de A.","c) Résous f(x) = g(x) : x² = "+k+"x, puis factorise par x."],
+"a) "+M("f("+x1+") = "+f(x1))+". b) "+(f(x1)===g(x1)?"Oui : "+M("f("+x1+") = "+g(x1))+".":"Non : "+M("f("+x1+") = "+f(x1)+" \\neq "+g(x1))+".")+" c) "+M("x^2"+(cc<0?" - "+-cc:" + "+cc)+" = "+lin(k,cc)+" \\iff x(x"+(k<0?" + "+-k:" - "+k)+") = 0")+" : 0 et "+M(k)+".");
+});
+PX("lectgraph",()=>{
+const a=pk2([1,-1]),h=ri2(-2,2),kk=a>0?ri2(-4,-1):ri2(1,4),f=(x)=>a*(x-h)**2+kk;
+const m=R.nz(-2,2),p0=ri2(-3,3),g=(x)=>m*x+p0,ints=[];for(let x=-6;x<=6;x++)if(f(x)===g(x))ints.push(x);
+if(ints.length!==2||ints.some((x)=>Math.abs(g(x))>5))return null;const[p,q]=ints,x1=pk2([h-1,h+1,h+2].filter((x)=>Math.abs(f(x))<=5));if(x1===undefined)return null;
+const op=pk2(["\\le","\\ge"]),below=op==="\\le",ivs=(a>0)===below?[[p,true,q,true]]:[[-Infinity,false,p,true],[q,true,Infinity,false]];
+return PB("lecture-ineq10","Le graphique montre la courbe d'une fonction "+M("f")+" et la droite d'une fonction affine "+M("g")+". Les points utiles sont sur le quadrillage.",
+[["a) Lis "+M("f("+x1+")"),f(x1)],["b) Lis "+M("g(0)")+", puis donne le coefficient directeur de "+M("g")+" : tape le coefficient directeur.",m],["c) Solutions de "+M("f(x) = g(x)")+" (sépare par « ; »)",SET([p,q])],["d) Solutions de "+M("f(x) "+op+" g(x)")+" (intervalle ou réunion d'intervalles)",{kind:"solset",ivs}]],
+["a) Pars de "+x1+" sur l'axe des abscisses jusqu'à la courbe. b) La droite passe par (0 ; "+p0+") ; quand x augmente de 1, de combien varie y ?","c) Abscisses des points d'intersection. d) f(x) "+(below?"≤":"≥")+" g(x) là où la courbe est "+(below?"sous":"au-dessus de")+" la droite (bornes comprises)."],
+"a) "+M("f("+x1+") = "+f(x1))+". b) "+M("g(0) = "+p0)+", coefficient directeur "+M(m)+". c) "+M(p)+" et "+M(q)+". d) "+M(SolSet.show(ivs,true))+".",
+FIG.plot([{f},{f:g}],[],{numbers:true,xr:[-6,6],yr:[-6,6],label:"courbe et droite"}));
 });
 })();
-own("vect3d",{1:[old("vect3d",1,["milieu"]),old("vect3d",1,["composantes"]),old("vect3d",1,["combinaison"])],
-2:[old("vect3d",2,["parallelogramme"]),old("vect3d",2,["norme"]),old("vect3d",2,["chasles"])],
-3:[old("vect3d",3,["norme-inconnue"]),old("vect3d",3,["centre-gravite"]),old("vect3d",3,["symetrique"])]},
-[["Coordonnées d'un vecteur, d'un milieu",["milieu","composantes","symetrique"]],["Combinaison linéaire, relation de Chasles",["combinaison","chasles","parallelogramme","centre-gravite"]],["Norme d'un vecteur",["norme","norme-inconnue"]]],
-["Coordonnées d'un vecteur, d'un milieu ; Combinaison linéaire, relation de Chasles","Combinaison linéaire, relation de Chasles ; Norme d'un vecteur","Norme d'un vecteur ; Combinaison linéaire, relation de Chasles ; Coordonnées d'un vecteur, d'un milieu"]);
-own("colin",{1:[old("colin",1,["facteur"]),old("colin",1,["colin-m"]),old("colin",1,["alignes"])],
-2:[old("colin",2,["decomposition"]),old("colin",2,["alignes-deux"]),old("colin",2,["coplanaires"])],
-3:[old("colin",3,["laser"]),old("colin",3,["coplanaires-x"]),old("colin",3,["colin-parametre"])]},
-[["Vecteurs colinéaires",["facteur","colin-m","colin-parametre"]],["Points alignés",["alignes","alignes-deux","laser"]],["Coplanarité, décomposition",["decomposition","coplanaires","coplanaires-x"]]],
-["Vecteurs colinéaires ; Points alignés","Coplanarité, décomposition ; Points alignés","Points alignés ; Coplanarité, décomposition ; Vecteurs colinéaires"]);
-own("droite3d",{1:[old("droite3d",1,["parametre"]),old("droite3d",1,["point-t"]),old("droite3d",1,["equation-AB"])],
-2:[old("droite3d",2,["parallele"]),old("droite3d",2,["coordonnee-manquante"]),old("droite3d",2,["plan-coord"])],
-3:[old("droite3d",3,["intersection"]),old("droite3d",3,["avion"]),old("droite3d",3,["parametre-direction"])]},
-[["Représentation paramétrique d'une droite",["parametre","equation-AB","parametre-direction"]],["Point d'une droite (paramètre t)",["point-t","coordonnee-manquante","avion"]],["Droites parallèles, intersection avec un plan de coordonnées",["parallele","plan-coord","intersection"]]],
-["Représentation paramétrique d'une droite ; Point d'une droite (paramètre t)","Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t)","Droites parallèles, intersection avec un plan de coordonnées ; Point d'une droite (paramètre t) ; Représentation paramétrique d'une droite"]);
-own("plans",{1:[old("plans",1,["point-plan-m"]),rt(plNormalLu),old("plans",1,["trace-axe"])],
-2:[old("plans",2,["trace-plan"]),old("plans",2,["parallele"]),rt(plOrthoDroite),rt(plPerp)],
-3:[old("plans",3,["toit"]),rt(plMediateur),old("plans",3,["trois-points"])]},
-[["Point d'un plan, vecteur normal",["point-plan-m","normal-lu"]],["Traces d'un plan, plan parallèle ou perpendiculaire",["trace-axe","trace-plan","parallele","plans-perpendiculaires"]],["Équation cartésienne d'un plan (point et vecteur normal)",["toit","orthogonal-droite","mediateur","mediateur-antennes","trois-points"]]],
-["Point d'un plan, vecteur normal ; Traces d'un plan, plan parallèle ou perpendiculaire","Équation cartésienne d'un plan (point et vecteur normal) ; Traces d'un plan, plan parallèle ou perpendiculaire","Équation cartésienne d'un plan (point et vecteur normal)"]);
 
 
 
-const posOrthoM=()=>{const n=rvec(),k=pk([2,-2,3,-3,-1]),u=n.map((x)=>k*x),nz=[0,1,2].filter((i)=>n[i]);
-if(nz.length<2)return null;const j=pk(nz),i=pk(nz.filter((x)=>x!==j)),m=u[j],B=rpt(),d=R.nz(-9,9),L=["x","y","z"];
-if(!hid(m,[...n,d,...B,...u.filter((_,x)=>x!==j)])||Math.abs(m)>16)return null;
-const cm=(a)=>(a?N(a)+" + mt":"mt"),rows=[0,1,2].map((x)=>L[x]+" = "+(x===j?cm(B[x]):cmpT(B[x],u[x],"t")));
-const ut="\\begin{pmatrix} "+[0,1,2].map((x)=>(x===j?"m":N(u[x]))).join(" \\\\ ")+" \\end{pmatrix}";
-return V("La droite "+M("\\Delta")+" a pour représentation paramétrique "+M("\\begin{cases} "+rows.join(" \\\\ ")+" \\end{cases}")+" ("+M("t \\in \\mathbb{R}")+") et le plan "+M("\\mathcal{P}")+" a pour équation "+M(plE(n,d))+". Pour quelle valeur de "+M("m")+" la droite "+M("\\Delta")+" est-elle orthogonale à "+M("\\mathcal{P}")+" ?",m,
-M("\\Delta \\perp \\mathcal{P}")+" quand un vecteur directeur "+M("\\vec{u}"+ut)+" est colinéaire au vecteur normal "+M("\\vec{n}"+V3c(n))+" : "+M("\\vec{u} = k\\,\\vec{n}")+". La coordonnée en "+M(L[i])+" donne "+M("k = \\frac{"+N(u[i])+"}{"+N(n[i])+"} = "+N(k))+", donc "+M("m = "+N(k)+" \\times "+NP(n[j])+" = "+N(m))+".","droite-orthogonale-m",
-[GR("Coefficient "+M("k")+" tel que "+M("\\vec{u} = k\\,\\vec{n}")+" (lu sur la coordonnée en "+M(L[i])+") ?",k,M("k = "+N(k))+"."),GR(M("m")+" ?",m,M("m = "+N(k)+" \\times "+NP(n[j])+" = "+N(m))+".")],
-[TR(n[j],"Il ne suffit pas de recopier la coordonnée de n : u = k·n, avec k = "+k+"."),TR(-m,"Attention au signe de k."),TR(n[j]?-dot3(u.map((x,y)=>(y===j?0:x)),n)/ n[j]:NaN,"Orthogonale au plan : u colinéaire à n, pas orthogonal à n (n · u = 0 donne une droite parallèle au plan).")]);};
-if(typeof LESSON_FR_G!=="undefined")LESSON_FR_G.posrel=[{g:[12],L:LFR("Positions relatives","Se couper, être parallèles, être contenu, être orthogonaux.",
-"Droite \\(\\Delta\\) de vecteur directeur \\(\\vec{u}\\) passant par \\(A\\), plan \\(\\mathcal{P}\\) de vecteur normal \\(\\vec{n}\\) : on remplace \\(x\\), \\(y\\), \\(z\\) de la représentation paramétrique dans l'équation du plan et on résout en \\(t\\). Si \\(\\vec{n} \\cdot \\vec{u} \\neq 0\\), la droite coupe le plan en un point ; si \\(\\vec{n} \\cdot \\vec{u} = 0\\), elle est parallèle au plan, et contenue dedans si \\(A\\) y est. Si \\(\\vec{u}\\) est colinéaire à \\(\\vec{n}\\), la droite est orthogonale au plan. Deux plans sont parallèles si leurs vecteurs normaux sont colinéaires ; sinon ils se coupent selon une droite.",
-["\\(x = 1 + t\\), \\(y = 2t\\), \\(z = 3 - t\\) et \\(x + y + z - 7 = 0\\) : \\(4 + 2t = 7\\), \\(t = \\frac{3}{2}\\).","\\(\\vec{u}\\begin{pmatrix} 2 \\\\ -4 \\\\ 6 \\end{pmatrix}\\) et \\(\\mathcal{P} : x - 2y + 3z + 1 = 0\\) : \\(\\vec{u} = 2\\,\\vec{n}\\), la droite est orthogonale au plan."],
-"Parallèle au plan : \\(\\vec{u}\\) orthogonal à \\(\\vec{n}\\) ; orthogonale au plan : \\(\\vec{u}\\) colinéaire à \\(\\vec{n}\\).")}];
-own("posrel",{1:[old("posrel",1,["plans-paralleles"]),old("posrel",1,["droite-plan"]),old("posrel",1,["parallele-m"])],
-2:[old("posrel",2,["deux-plans"]),old("posrel",2,["droite-contenue"]),old("posrel",2,["secantes-m"])],
-3:[old("posrel",3,["ombre"]),old("posrel",3,["droite-AB-plan"]),rt(posOrthoM)]},
-[["Plans parallèles ou sécants",["plans-paralleles","deux-plans"]],["Droite et plan : intersection",["droite-plan","droite-AB-plan","ombre"]],["Parallélisme, orthogonalité, droite contenue, paramètre",["parallele-m","droite-contenue","secantes-m","droite-orthogonale-m"]]],
-["Plans parallèles ou sécants ; Droite et plan : intersection ; Parallélisme, orthogonalité, droite contenue, paramètre","Plans parallèles ou sécants ; Parallélisme, orthogonalité, droite contenue, paramètre","Droite et plan : intersection ; Parallélisme, orthogonalité, droite contenue, paramètre"]);
-own("pscal3d",{1:[old("pscal3d",1,["calcul"]),old("pscal3d",1,["orthogonal-m"]),old("pscal3d",1,["angle"])],
-2:[old("pscal3d",2,["rectangle-m"]),old("pscal3d",2,["angle-triangle"]),old("pscal3d",2,["projection-longueur"])],
-3:[old("pscal3d",3,["pied-droite"]),old("pscal3d",3,["pave-arete"]),old("pscal3d",3,["projection-vecteur"]),old("pscal3d",3,["pave-base"]),old("pscal3d",3,["pave-face"])]},
-[["Produit scalaire en coordonnées",["calcul","projection-longueur","projection-vecteur"]],["Orthogonalité",["orthogonal-m","rectangle-m","pied-droite"]],["Angles dans l'espace",["angle","angle-triangle"]],["Produit scalaire dans un pavé",["pave-arete","pave-base","pave-face"]]],
-["Produit scalaire en coordonnées ; Orthogonalité ; Angles dans l'espace","Orthogonalité ; Angles dans l'espace ; Produit scalaire en coordonnées","Orthogonalité ; Produit scalaire dans un pavé ; Produit scalaire en coordonnées"]);
-own("distances",{1:[prDonne,old("distances",1,["aire-rectangle"]),prT],
-2:[old("distances",2,["point-droite"]),old("distances",2,["aire-formule"]),prH],
-3:[prTetra,prDist,old("distances",3,["cable"])]},
-[["Projeté orthogonal d'un point sur un plan, distance",["projete-donne","projete-t","projete-H","projete-distance-plan","projete-distance-drone","projete-distance-lampe"]],["Distance d'un point à une droite",["point-droite","cable"]],["Aires et volumes",["aire-rectangle","aire-formule","tetraedre-projete"]]],
-["Projeté orthogonal d'un point sur un plan, distance ; Aires et volumes","Projeté orthogonal d'un point sur un plan, distance ; Distance d'un point à une droite ; Aires et volumes","Aires et volumes ; Projeté orthogonal d'un point sur un plan, distance ; Distance d'un point à une droite"]);
-Object.assign(FRCH12,{plNormalLu,plOrthoDroite,plPerp,plMediateur,prSetup0,prS,prDonne,prT,prH,prDist,prTetra,posOrthoM});
-__reg(Object.keys(L12).filter((k)=>!__L0.has(k)),Object.keys(T12).filter((k)=>!__T0.has(k)));
+const plus10=(id,lv,fns,tech)=>{const L=FN10[id]&&FN10[id][lv];if(!L)return;L.push(...fns);
+const T=(T10[id]=T10[id]||[]),g=T.find((x)=>x[0]===tech[0]);if(g)tech[1].forEach((c)=>g[1].includes(c)||g[1].push(c));else T.push([tech[0],tech[1].slice()]);
+if(C10[id]&&typeof C10[id][lv-1]==="string"&&!C10[id][lv-1].includes(tech[0]))C10[id][lv-1]+=" ; "+tech[0];};
+const rt10=(f)=>()=>{for(let k=0;k<60;k++){const q=f();if(q)return q;}return null;};
+const PF=[[2,3],[2,5],[3,5],[2,7],[3,7],[5,7],[2,11],[3,11]];
+const irrDec=()=>{const[p,q]=pk(PF),r=pk([3,5,7,11,13].filter((x)=>x!==p&&x!==q)),e=[ri(1,3),ri(1,2),ri(0,2),ri(1,2)];
+const num=Math.pow(p,e[0])*Math.pow(q,e[1])*(e[2]?Math.pow(r,e[2]):1),den=Math.pow(p,e[3])*Math.pow(q,ri(1,2))*(e[2]?1:r);
+if(num>3000||den>3000||gcd(num,den)===1)return null;
+const pw=(b,k)=>(k===1?String(b):b+"^{"+k+"}"),D=(n)=>{const o=[];for(const b of[2,3,5,7,11,13]){let k=0,m=n;while(m%b===0){m/=b;k++;}if(k)o.push(pw(b,k));}return o.join(" \\times ");};
+const g=gcd(num,den);
+return VF("On donne "+M(num+" = "+D(num))+" et "+M(den+" = "+D(den))+". Écris "+M(Fr(num,den))+" sous forme irréductible.",num/ den,
+"On simplifie par les facteurs communs ("+M(D(g))+", soit "+M(g)+") : "+M(Fr(num,den)+" = "+Fr(D(num),D(den))+" = "+FrS(num,den))+".","irreductible-decomp",
+[GR("Produit des facteurs communs ?",g,M(D(g)+" = "+g)+".")],[]);};
+const irrQ=()=>{const ok=(()=>{for(let t=0;t<50;t++){const a=ri(7,60),b=ri(7,90);if(a!==b&&gcd(a,b)===1&&a%2+b%2>=1)return[a,b];}return[13,21];})();
+const bad=[3,7,11].map((k)=>{const a=k*ri(2,9),b=k*ri(3,12);return a===b||gcd(a,b)===1?null:[a,b];}).filter(Boolean);
+if(bad.length<3)return null;
+const opts=sh([[M(Fr(ok[0],ok[1])),true,""],...bad.map(([a,b])=>[M(Fr(a,b)),false,"Numérateur et dénominateur sont tous deux divisibles par "+gcd(a,b)+" : "+M(Fr(a,b)+" = "+FrS(a,b))+"."])]);
+return choose("Laquelle de ces fractions est irréductible ?",opts,M(Fr(ok[0],ok[1]))+" : "+M(ok[0])+" et "+M(ok[1])+" n'ont aucun diviseur commun autre que 1. Les autres se simplifient.","irreductible-qcm");};
+plus10("fracops",1,[rt10(irrDec),rt10(irrQ)],["Forme irréductible (décompositions, reconnaître)",["irreductible-decomp","irreductible-qcm"]]);
+plus10("fracops",2,[rt10(irrDec)],["Forme irréductible (décompositions, reconnaître)",["irreductible-decomp"]]);
+const encQ=()=>{const[n,d]=pk([[22,7],[10,3],[17,6],[25,7],[11,9],[29,11],[40,13],[5,12]]),k=pk([1,2]),st=Math.pow(10,-k),lo=r6(Math.floor((n/ d)/ st)*st);
+return V("Donne l'encadrement de "+M(Fr(n,d))+" par deux décimaux consécutifs d'amplitude "+M(N(st))+" : "+M("a \\lt "+Fr(n,d)+" \\lt a + "+N(st))+". Que vaut "+M("a")+" ?",lo,
+M(Fr(n,d)+" \\approx "+N(r6(Math.floor((n/ d)*1e5)/ 1e5)))+"… donc "+M(N(lo)+" \\lt "+Fr(n,d)+" \\lt "+N(r6(lo+st)))+" : "+M("a = "+N(lo))+" (troncature, pas arrondi).","encadrement-quotient",
+[GR("Valeur approchée de "+M(Fr(n,d))+" à "+M("10^{-4}")+" près ?",r6(Math.floor((n/ d)*1e4)/ 1e4),M(N(r6(Math.floor((n/ d)*1e4)/ 1e4)))+".")],[TR(r6(Math.round((n/ d)/ st)*st),"On veut a < "+n+"/"+d+" : on tronque, on n'arrondit pas."),TR(r6(lo+st),"C'est la borne supérieure a + "+N(st)+".")]);};
+const encR=()=>{const n=pk([2,3,5,6,7,8,10,11,13,15,17,19]),k=pk([1,2]),st=Math.pow(10,-k),lo=r6(Math.floor(Math.sqrt(n)/ st)*st);
+return V("Donne l'encadrement de "+M("\\sqrt{"+n+"}")+" par deux décimaux consécutifs d'amplitude "+M(N(st))+" : "+M("a \\lt \\sqrt{"+n+"} \\lt a + "+N(st))+". Que vaut "+M("a")+" ? (vérifie en élevant au carré)",lo,
+M(N(lo)+"^2 = "+N(r6(lo*lo))+" \\lt "+n)+" et "+M(N(r6(lo+st))+"^2 = "+N(r6((lo+st)*(lo+st)))+" \\gt "+n)+" : "+M(N(lo)+" \\lt \\sqrt{"+n+"} \\lt "+N(r6(lo+st)))+", donc "+M("a = "+N(lo))+".","encadrement-racine",
+[GR("Carré de "+M(N(lo))+" ?",r6(lo*lo),M(N(r6(lo*lo)))+".")],[TR(r6(Math.round(Math.sqrt(n)/ st)*st),"Encadrement : a est la troncature (a² < "+n+"), pas l'arrondi."),TR(r6(lo+st),"C'est la borne supérieure.")]);};
+plus10("decarr",1,[rt10(encQ)],["Encadrer un quotient, une racine carrée (amplitude donnée)",["encadrement-quotient"]]);
+plus10("decarr",2,[rt10(encR),rt10(encQ)],["Encadrer un quotient, une racine carrée (amplitude donnée)",["encadrement-racine","encadrement-quotient"]]);
+const drInter=()=>{const x=ri(-5,6),y=ri(-6,6);let m1,m2;do{m1=pk([1,-1])*ri(1,4);m2=pk([1,-1])*ri(1,4);}while(m1===m2);const p1=y-m1*x,p2=y-m2*x;
+const eq=(m,p)=>"y = "+(m===1?"":m===-1?"-":m)+"x"+(p?sg(p):"");
+if(!p1||!p2||[Math.abs(m1),Math.abs(m2),Math.abs(p1),Math.abs(p2)].includes(Math.abs(x)))return null;
+return V("Les droites "+M("d_1 : "+eq(m1,p1))+" et "+M("d_2 : "+eq(m2,p2))+" sont sécantes. Quelle est l'abscisse de leur point d'intersection ?",x,
+"Les coefficients directeurs sont différents ("+M(m1)+" et "+M(m2)+") : les droites sont sécantes. On résout "+M((m1===1?"":m1===-1?"-":m1)+"x"+(p1?sg(p1):"")+" = "+(m2===1?"":m2===-1?"-":m2)+"x"+(p2?sg(p2):""))+" : "+M((m1-m2)+"x = "+(p2-p1))+", "+M("x = "+x)+" (et "+M("y = "+y)+").","secantes-intersection",
+[GR("Coefficient de "+M("x")+" après regroupement ("+M((m1)+" - "+NP(m2))+") ?",m1-m2,M(m1-m2)+".")],[TR(y,"C'est l'ordonnée ; on demande l'abscisse x."),TR(-x,"Attention au signe en divisant.")]);};
+const drParQ=()=>{const a=pk([1,2,3,-1,-2]),b=pk([1,2,3,-1,-3]),k=pk([2,3,-1,-2]),par=R.rand()<0.5,a2=par?k*a:k*a+pk([1,-1]),b2=k*b,c1=ri(1,9)*pk([1,-1]),c2=ri(1,9)*pk([1,-1]);
+if(!par&&a2*b===a*b2)return null;if(par&&c2===k*c1)return null;
+const eq=(u,v,w)=>(u===1?"":u===-1?"-":u)+"x"+(v<0?" - "+(v===-1?"":-v):" + "+(v===1?"":v))+"y"+sg(w)+" = 0";
+const opts=[["parallèles (et distinctes)",par],["sécantes",!par]];
+return choose("Les droites "+M("d_1 : "+eq(a,b,c1))+" et "+M("d_2 : "+eq(a2,b2,c2))+" sont-elles parallèles ou sécantes ?",opts.map((o)=>[o[0],o[1],"Compare les vecteurs directeurs (−b ; a) : colinéaires ↔ parallèles."]),
+"Vecteurs directeurs "+M("\\vec{u}("+-b+" \\,;\\, "+a+")")+" et "+M("\\vec{v}("+-b2+" \\,;\\, "+a2+")")+" : "+M(NP(-b)+" \\times "+NP(a2)+" - "+NP(a)+" \\times "+NP(-b2)+" = "+(-b*a2+a*b2))+(par?" : ils sont colinéaires, les droites sont parallèles (et distinctes).":" ≠ 0 : ils ne sont pas colinéaires, les droites sont sécantes."),"parallele-qcm");};
+plus10("droites",1,[rt10(drParQ)],["Droites parallèles ou sécantes ; point d'intersection",["parallele-qcm"]]);
+plus10("droites",2,[rt10(drInter),rt10(drParQ)],["Droites parallèles ou sécantes ; point d'intersection",["secantes-intersection","parallele-qcm"]]);
+const tabPct=()=>{const[G,A,B]=pk([["élèves","filles","demi-pensionnaires"],["salariés","cadres","télétravailleurs"],["clients","adhérents","acheteurs en ligne"],["joueurs","juniors","licenciés"]]),n=pk([200,400,500,800,250]),nA=n*pk([0.4,0.45,0.6,0.55,0.36]),p=pk([20,25,30,40,60,75,80]),nAB=r6(nA*p/ 100);
+if(!Number.isInteger(nA)||!Number.isInteger(nAB))return null;const nB=nAB+ri(10,Math.max(11,(n-nA)/ 2)),nnAB=r6(n-nA-(nB-nAB));
+if(nnAB<=0)return null;
+return V("Parmi "+M(n)+" "+G+", "+M(nA)+" sont des "+A+" ; "+M(p+"\\,\\%")+" des "+A+" sont des "+B+", et il y a "+M(nB)+" "+B+" en tout. Complète le tableau croisé : combien de "+G+" ne sont ni des "+A+" ni des "+B+" ?",nnAB,
+A.charAt(0).toUpperCase()+A.slice(1)+" et "+B+" : "+M(p+"\\,\\% \\times "+nA+" = "+nAB)+". "+B.charAt(0).toUpperCase()+B.slice(1)+" qui ne sont pas des "+A+" : "+M(nB+" - "+nAB+" = "+(nB-nAB))+". Ni l'un ni l'autre : "+M(n+" - "+nA+" - "+(nB-nAB)+" = "+nnAB)+".","tableau-completer-pct",
+[GR("Combien de "+A+" sont des "+B+" ?",nAB,M(nAB)+"."),GR("Combien de "+B+" ne sont pas des "+A+" ?",nB-nAB,M(nB-nAB)+".")],[TR(n-nA,"Il faut encore retirer les "+B+" qui ne sont pas des "+A+"."),TR(r6(n-nA-nB),"Seuls les "+B+" qui ne sont pas des "+A+" sont à retirer, pas tous.")]);};
+plus10("probcond",2,[rt10(tabPct)],["Compléter un tableau croisé à partir de pourcentages",["tableau-completer-pct"]]);
+plus10("probcond",3,[rt10(tabPct)],["Compléter un tableau croisé à partir de pourcentages",["tableau-completer-pct"]]);
+const AR=()=>{const[A,B]=pk([["le client vient le matin","il achète un gâteau"],["la pièce vient de la machine A","elle est défectueuse"],["l'élève est interne","il fait du sport"],["le jour est pluvieux","le train est en retard"]]),pA=pk([0.2,0.3,0.4,0.6,0.25,0.35]),pB=pk([0.1,0.15,0.2,0.4,0.7,0.05]);
+return{A,B,pA,pB,txt:"On note "+M("A")+" l'événement « "+A+" » et "+M("B")+" l'événement « "+B+" ». Dans l'arbre pondéré, la branche de la racine vers "+M("A")+" porte "+M(N(pA))+" et la branche de "+M("A")+" vers "+M("B")+" porte "+M(N(pB))+"."};};
+const arBranche=()=>{const{pA,pB,txt}=AR(),t=ri(0,1),v=r6(t?1-pA:1-pB),L=t?"P(\\overline{A})":"P_A(\\overline{B})";
+return V(txt+" Quelle probabilité porte la branche "+(t?"de la racine vers "+M("\\overline{A}"):"de "+M("A")+" vers "+M("\\overline{B}"))+" ?",v,
+"Les branches issues d'un même nœud ont une somme égale à 1 : "+M(L+" = 1 - "+N(t?pA:pB)+" = "+N(v))+".","arbre-branche",
+[GR("Somme des probabilités des branches issues d'un même nœud ?",1,M("1")+".")],[TR(r6(1-(t?pB:pA)),"Regarde la bonne branche : celle qui part du même nœud."),TR(r6(pA*pB),"C'est le produit le long d'un chemin, pas une branche.")]);};
+const arRetr=()=>{const{A,B,pA,pB}=AR(),pAB=r6(pA*pB);
+return V("On note "+M("A")+" l'événement « "+A+" » et "+M("B")+" l'événement « "+B+" ». On sait que "+M("P(A) = "+N(pA))+" et "+M("P(A \\cap B) = "+N(pAB))+". Quelle probabilité porte, dans l'arbre pondéré, la branche de "+M("A")+" vers "+M("B")+" ?",pB,
+"La probabilité d'un chemin est le produit des branches : "+M("P(A \\cap B) = P(A) \\times P_A(B)")+", donc "+M("P_A(B) = \\frac{"+N(pAB)+"}{"+N(pA)+"} = "+N(pB))+".","arbre-retrouver",
+[GR("Quelle opération relie "+M("P(A)")+", la branche cherchée et "+M("P(A \\cap B)")+" ? (tape 1 pour produit, 2 pour somme)",1,"Un produit, le long du chemin.")],[TR(r6(pA*pAB),"On divise P(A ∩ B) par P(A), on ne multiplie pas."),TR(r6(pA-pAB),"La branche n'est pas une différence : \\(P(A ∩ B) = P(A) × P_A(B)\\).")]);};
+const arLect=()=>{const{pB,txt}=AR();
+const opts=sh([[M("P_A(B)")+", la probabilité de "+M("B")+" sachant "+M("A"),true,""],[M("P(B)")+", la probabilité de "+M("B"),false,"Une branche de second niveau porte une probabilité conditionnelle : on est déjà dans A."],[M("P(A \\cap B)")+", la probabilité de "+M("A")+" et "+M("B"),false,"Ça, c'est le produit des deux branches du chemin."],[M("P_B(A)")+", la probabilité de "+M("A")+" sachant "+M("B"),false,"La branche part de A : elle donne B sachant A, pas l'inverse."]]);
+return choose(txt+" Que représente le nombre "+M(N(pB))+" ?",opts,"Une branche qui part de "+M("A")+" porte une probabilité conditionnelle : "+M("P_A(B) = "+N(pB))+", probabilité de "+M("B")+" sachant "+M("A")+".","arbre-lecture-qcm");};
+plus10("probcond",1,[rt10(arBranche),rt10(arLect)],["Lire et compléter un arbre pondéré ; retrouver une branche",["arbre-branche","arbre-lecture-qcm"]]);
+plus10("probcond",2,[rt10(arRetr),rt10(arBranche)],["Lire et compléter un arbre pondéré ; retrouver une branche",["arbre-retrouver","arbre-branche"]]);
+Object.assign(FRCH10,{plus10,rt10,PF,irrDec,irrQ,encQ,encR,drInter,drParQ,tabPct,AR,arBranche,arRetr,arLect});
+__reg(Object.keys(L10).filter((k)=>!__L0.has(k)),Object.keys(T10).filter((k)=>!__T0.has(k)));
 })();
 

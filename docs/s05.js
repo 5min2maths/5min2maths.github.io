@@ -147,7 +147,7 @@ traps:xw!==x0?[TRAP(xw,"Développe toute la parenthèse : "+M(dec(p)+" \\cdot "+
 
 
 VA("echelle",2,[10],
-()=>{const E=R.pick([25000,50000,20000,100000]),c=R.pick([3.4,4.6,7.2,5.8,9.5,12.4]),v=r6((c*E)/ 100000);
+()=>{const E=R.pick([25000,50000,20000,200000]),c=R.pick([3.4,4.6,7.2,5.8,9.5,12.4]),v=r6((c*E)/ 100000);
 return QV("Sur une carte au "+M("1\\,:\\,"+mille(E))+", un lac mesure "+M(dec(c))+" cm de long. Quelle est sa longueur réelle, en km ?",v,M(dec(c)+" \\cdot "+mille(E)+" = "+mille(r6(c*E)))+" cm = "+M(dec(v))+" km.",
 {ctx:"carte-reel",guide:[GS("Longueur réelle en cm ?",r6(c*E),M(mille(r6(c*E)))+" cm."),GS("En km (1 km = 100'000 cm) ?",v,M(dec(v))+" km.")],traps:[TRAP(r6((c*E)/ 1000),"1 km = 100'000 cm, pas 1'000 cm."),TRAP(r6((c*E)/ 100),"Ça, ce sont des mètres.")]});},
 ()=>{const E=R.pick([25000,50000,20000,40000]),c=R.pick([4,6,8,12,14,18]),km=r6((c*E)/ 100000);
@@ -360,7 +360,7 @@ VA("eq1",2,[10],
 const B=k*m-r,C=k*n-t;
 return QV("Résous : "+M(xb(p,q)+" = "+k+"("+xb(m,n)+") - ("+xb(r,t)+")")+".",s,
 "On développe le membre de droite : "+M(xb(k*m,k*n)+" - "+xb(r,t))+" (le « − » change les deux signes) "+M("= "+xb(B,C))+". Puis "+M(xb(A,0)+" = "+C+" - "+pa(q)+" = "+A*s)+", donc "+M("x = "+s)+".",
-{ctx:"moins-paren",guide:[GS("Développe "+M(k+"("+xb(m,n)+") - ("+xb(r,t)+")")+" : quel est le nombre seul ?",C,M(k*n+" - "+t+" = "+C)+" : le « − » devant la parenthèse change aussi le signe de "+t+"."),GS("Et le coefficient de "+M("x")+" ?",B,M(k*m+" - "+r+" = "+B)+"."),GS("Regroupe les "+M("x")+" à gauche, les nombres à droite : "+M(xb(A,0)+" = \\ ?"),A*s,M(C+" - "+pa(q)+" = "+A*s)+"."),GS(M("x = \\ ?"),s,M("x = "+s)+".")],
+{ctx:"moins-paren",guide:[GS("Développe "+M(k+"("+xb(m,n)+") - ("+xb(r,t)+")")+" : quel est le nombre seul ?",C,M(k*n+" - "+t+" = "+C)+" : le « − » devant la parenthèse change aussi le signe de "+t+"."),GS("Et le coefficient de "+M("x")+" ?",B,M(k*m+" - "+r+" = "+B)+"."),GS("Regroupe les "+M("x")+" à gauche, les nombres à droite. Coefficient de "+M("x")+" ?",A,M(p+" - "+pa(B)+" = "+A)+"."),GS(M("x = \\ ?"),s,M(xb(A,0)+" = "+C+" - "+pa(q)+" = "+A*s)+", donc "+M("x = "+s)+".")],
 traps:TR([{v:(k*n+t-q)/ A,s,m:"Le « − » devant "+M("("+xb(r,t)+")")+" change le signe de <b>chaque</b> terme : "+M("-("+xb(r,t)+") = "+xb(-r,-t))+"."},{v:(n-t-q)/ A,s,m:"Le facteur "+k+" multiplie aussi le "+n+" : "+M(k+"("+xb(m,n)+") = "+xb(k*m,k*n))+"."},{v:(C-q)/(p-k*m-r),s,m:M("-("+xb(r,t)+")")+" donne "+M(cx(-r,"x"))+" : le coefficient de "+M("x")+" à droite est "+M(B)+"."}])});},
 ()=>{const imp=R.rand()<0.5,k=R.int(2,5),m=R.int(1,6),e=R.int(2,5),f=R.int(2,6),n=k*m+R.pick([-3,-2,2,3,5]);
 if(imp)return QSet("Résous : "+M(k+"(x + "+m+") - x = "+xb(k-1,n))+"."+ASKS,false,
@@ -394,7 +394,8 @@ M(a*b+"x^2 - "+a*m+"x = "+c*d+"x^2 + "+c*n+"x"+(E<0?" - "+-E:" + "+E))+" ; les "
 traps:TR([{v:E/(c*n-a*m),s,m:M(a+"x \\cdot (-"+m+") = -"+a*m+"x")+" : le signe « − » reste."},{v:-s,s,m:"Attention au signe en divisant par "+M(D)+"."}])});},
 );
 
-VA("eqverif",2,[10],
+
+VA("eqverif",2,[10,11],
 ()=>{const m=R.int(2,6),n=R.int(2,7),L=[R.pick([-5,-3,-2]),0,R.pick([1.5,2.5]),R.pick([4,6,10])];
 return QV("Combien des nombres "+L.map((v)=>M(dec(v))).join(" ; ")+" sont solutions de l'équation "+M(m+"(x - "+n+") + x = "+(m+1)+"x - "+m*n)+" ?",4,
 "En développant, "+M(m+"x - "+m*n+" + x = "+(m+1)+"x - "+m*n)+" : les deux membres sont égaux pour tout "+M("x")+". Les 4 nombres sont solutions.",
@@ -407,12 +408,21 @@ return QV("Le nombre "+M(t)+" est solution de l'équation "+M(xb(k,e)+" = x + c"
 traps:TR([{v:k*t+e+t,s:c,m:"Soustraire "+M("("+t+")")+", c'est ajouter "+-t+"."},{v:-k*t+e-t,s:c,m:M(k+" \\cdot ("+t+") = "+k*t)+" : le produit est négatif."},{v:k*t+e,s:c,m:"C'est le membre de gauche ; il faut encore retirer "+M("x = "+t)+"."}])});},
 ()=>{let t,E,nb;do{t=R.pick([-4,-3,-2,2,3,5]);E=[0,1,2,3].map(()=>{let a,c;do{a=R.int(2,7);c=R.int(-4,5);}while(a===c||c===0);const b=R.int(-9,9),sat=R.rand()<0.5,d=(a-c)*t+b+(sat?0:R.pick([-3,-2,2,3]));return{a,b,c,d,sat};});nb=E.filter((x)=>x.sat).length;}while(nb<1||nb>3);
 const tx=(x)=>M(xb(x.a,x.b)+" = "+xb(x.c,x.d)),gl=(x)=>x.a*t+x.b,dr=(x)=>x.c*t+x.d;
-return Object.assign(QV("Combien de ces équations ont pour solution "+M("x = "+t)+" ? "+E.map((x,i)=>String.fromCharCode(97+i)+") "+tx(x)).join(" ; "),nb,
+return Object.assign(QV("Combien de ces équations ont pour solution "+M("x = "+t)+" ?"+E.map((x,i)=>"<br><b>"+String.fromCharCode(97+i)+")</b>&nbsp; "+tx(x)).join(""),nb,
 E.map((x,i)=>String.fromCharCode(97+i)+") "+M(gl(x))+" et "+M(dr(x))+(x.sat?" : oui":" : non")).join(" ; ")+". Réponse : "+nb+".",
-{ctx:"verif-combien",guide:[GS("Équation a) : membre de gauche pour "+M("x = "+t)+" ?",gl(E[0]),M(x0s(E[0].a,t)+(E[0].b<0?" - "+-E[0].b:" + "+E[0].b)+" = "+gl(E[0]))+"."),GS("Équation a) : membre de droite ?",dr(E[0]),M(dr(E[0]))+(E[0].sat?" : égal, oui.":" : différent, non.")),GS("Fais de même pour les autres. Combien d'équations sont vérifiées ?",nb,nb+".")],
+{ctx:"verif-combien",compte:true,guide:[GS("Équation a) : membre de gauche pour "+M("x = "+t)+" ?",gl(E[0]),M(x0s(E[0].a,t)+(E[0].b<0?" - "+-E[0].b:" + "+E[0].b)+" = "+gl(E[0]))+"."),GS("Équation a) : membre de droite ?",dr(E[0]),M(dr(E[0]))+(E[0].sat?" : égal, oui.":" : différent, non.")),GS("Fais de même pour les autres. Combien d'équations sont vérifiées ?",nb,nb+".")],
 traps:[TRAP(4-nb,"Tu as compté celles qui ne sont <b>pas</b> vérifiées."),TRAP(4,"Pour chaque équation, calcule les <b>deux</b> membres.")].filter((x)=>x.v!==nb&&x.v>0)}),{shownOk:true});},
 );
 function x0s(a,t){return a+" \\cdot ("+t+")";}
+{const f=VARX.eqverif[2][VARX.eqverif[2].length-1];VARX.eqverif[3]=(VARX.eqverif[3]||[]).concat([Object.assign(()=>{const q=f();if(q)q.co=[11];return q;},{co:[11]})]);}
+
+{const g=()=>{let m,k,al,ga,b;do{m=R.pick([2,3,4,5]);k=R.nz(-7,7);al=R.int(1,4);ga=R.int(1,4);b=R.nz(-9,9);}while(al===ga||k%m===0||(m===4&&k%2===0)||al*k+b===0||al*k+b===ga*k);
+const a=m*al,c=m*ga,L=al*k+b,d=L-ga*k,t=(k<0?"-":"")+"\\frac{"+Math.abs(k)+"}{"+m+"}",P=(n)=>n+" \\cdot \\left("+t+"\\right)";
+return QV("Le nombre "+M(t)+" est solution de l'équation "+M(a+"x"+(b<0?" - "+-b:" + "+b)+" = "+c+"x + d")+". Que vaut "+M("d")+" ?",d,
+M(P(a)+(b<0?" - "+-b:" + "+b)+" = "+L)+" et "+M(P(c)+" = "+ga*k)+", donc "+M("d = "+L+" - "+pa(ga*k)+" = "+d)+".",
+{ctx:"verif-frac",guide:[GS("Membre de gauche pour "+M("x = "+t)+" ?",L,M(P(a)+(b<0?" - "+-b:" + "+b)+" = "+L)+"."),GS(M(P(c))+" = ?",ga*k,M(ga*k)+"."),GS("Donc "+M("d")+" = ?",d,M("d = "+L+" - "+pa(ga*k)+" = "+d)+".")],
+traps:TR([{v:L+ga*k,s:d,m:"On retire "+M(P(c))+" du membre de gauche."},{v:L,s:d,m:"C'est le membre de gauche ; il reste à retirer "+M(P(c))+"."}])});};
+VARX.eqverif[3].push(Object.assign(()=>{const q=g();if(q)q.co=[11];return q;},{co:[11]}));}
 
 VA("probeq",2,[10],
 ()=>{const C=R.pick([["ferme","Dans une ferme, il y a des poules et des lapins : on compte %n têtes et %T pattes. Combien y a-t-il de poules ?","poules","lapins",2,4,14,30],["tirelire","Une tirelire contient %n pièces, des pièces de 2 CHF et des pièces de 5 CHF, pour un total de %T CHF. Combien y a-t-il de pièces de 2 CHF ?","pièces de 2 CHF","pièces de 5 CHF",2,5,18,36],["entrees","Un spectacle a accueilli %n spectateurs : des enfants à 15 CHF et des adultes à 25 CHF. La recette est de %T CHF. Combien y avait-il d'enfants ?","enfants","adultes",15,25,40,120]]);
@@ -438,13 +448,13 @@ VA("probeq",3,[10],
 const w=R.pick([["Un père","son fils","du fils","du père"],["Une mère","sa fille","de la fille","de la mère"]]),fr=half?"à la moitié":"au tiers",d=half?2:3;
 return QV(w[0]+" a "+F+" ans et "+w[1]+" "+S+" ans. Dans combien d'années l'âge "+w[2]+" sera-t-il égal "+fr+" de l'âge "+w[3]+" ?",x,
 M("\\frac{"+F+" + x}{"+d+"} = "+S+" + x")+", "+M(F+" + x = "+d*S+" + "+d+"x")+(d>2?", "+M((d-1)+"x = "+(F-d*S)):"")+", "+M("x = "+x)+" : dans "+x+" ans ("+(F+x)+" ans et "+(S+x)+" ans).",
-{ctx:"ages-capitaine",guide:[GS("Dans "+M("x")+" ans, l'équation est "+M("\\frac{"+F+" + x}{"+d+"} = "+S+" + x")+". On multiplie les deux membres par "+d+" : coefficient de "+M("x")+" à droite ?",d,M(d+"("+S+" + x) = "+d*S+" + "+d+"x")+"."),GS("Regroupe : "+M((d-1)+"x = \\ ?"),F-d*S,M(F+" - "+d*S+" = "+(F-d*S))+"."),GS(M("x = \\ ?"),x,M("x = "+x)+".")],
+{ctx:"ages-capitaine",guide:[GS("Note "+M("x")+" le nombre d'années et écris l'équation entre les deux âges dans "+M("x")+" ans. Sans dénominateur, quel est le coefficient de "+M("x")+" à droite ?",d,M("\\frac{"+F+" + x}{"+d+"} = "+S+" + x")+", donc "+M(F+" + x = "+d*S+" + "+d+"x")+"."),GS("Résous : "+M("x = \\ ?"),x,M((d-1)+"x = "+F+" - "+d*S+" = "+(F-d*S))+", donc "+M("x = "+x)+".")],
 traps:TR([{v:F/ d-S,s:x,m:"Dans "+M("x")+" ans, le parent aussi a vieilli : on ajoute "+M("x")+" aux <b>deux</b> âges."},{v:F-d*S,s:x,m:"En multipliant par "+d+", "+M(d+"("+S+" + x) = "+d*S+" + "+d+"x")+" : il reste "+M((d-1)+"x")+"."}])});},
 ()=>{let a,b,p,r2;do{a=R.pick([2,3,4]);b=a+R.pick([2,3]);p=R.pick([12.5,14.5,15.5,17.5,18.5]);r2=R.pick([6,8,9.5,11]);}while(r2>=p);
 const r1=r6(r2+(b-a)*p),[w,P1,P2]=R.pick([["Vincent et Joël","Le premier","le second"],["Léa et Inès","La première","la seconde"],["Sam et Tom","Le premier","le second"]]);
 return QV(w+" ont la même somme d'argent. "+P1+" achète "+a+" billets pour un match et il lui reste "+M(chf(r1))+" CHF ; "+P2+" en achète "+b+", au même prix, et il lui reste "+M(chf(r2))+" CHF. Combien coûte un billet (en CHF) ?",p,
 M(a+"x + "+dec(r1)+" = "+b+"x + "+dec(r2))+", "+M(dec(r6(r1-r2))+" = "+(b-a)+"x")+", "+M("x = "+dec(p))+" CHF.",
-{ctx:"billets",guide:[GS("Avec "+M("x")+" le prix d'un billet : "+M(a+"x + "+dec(r1)+" = "+b+"x + "+dec(r2))+". Combien de "+M("x")+" de plus à droite ?",b-a,M((b-a)+"x")+"."),GS("Nombres : "+M(dec(r1)+" - "+dec(r2))+" = ?",r6(r1-r2),M(dec(r6(r1-r2)))+"."),GS(M("x = \\ ?"),p,M(dec(r6(r1-r2))+" : "+(b-a)+" = "+dec(p))+".")],
+{ctx:"billets",guide:[GS("Note "+M("x")+" le prix d'un billet et écris l'égalité des deux sommes de départ. Combien de "+M("x")+" de plus à droite ?",b-a,M(a+"x + "+dec(r1)+" = "+b+"x + "+dec(r2))+" : "+M((b-a)+"x")+" de plus."),GS("Nombres : "+M(dec(r1)+" - "+dec(r2))+" = ?",r6(r1-r2),M(dec(r6(r1-r2)))+"."),GS(M("x = \\ ?"),p,M(dec(r6(r1-r2))+" : "+(b-a)+" = "+dec(p))+".")],
 traps:TR([{v:r6((r1+r2)/(b-a)),s:p,m:"On soustrait "+M(dec(r2))+" des deux membres : "+M(dec(r1)+" - "+dec(r2))+"."},{v:r6((r1-r2)/(a+b)),s:p,m:"On soustrait "+M(a+"x")+" des deux membres : il reste "+M((b-a)+"x")+"."}])});},
 );
 
@@ -453,7 +463,7 @@ VA("eqfrac",2,[10],
 const[who0,obj]=R.pick([["Un berger","moutons"],["Une apicultrice","ruches"],["Un collectionneur","timbres"]]);
 return QV(who0+" dit : « Ajoutez "+k+" "+obj+" "+ta+" de mes "+obj+", et vous obtiendrez "+tb+" de mes "+obj+". » Combien a-t-"+(who0.startsWith("Une")?"elle":"il")+" de "+obj+" ?",x,
 M("\\frac{x}{"+p+"} + "+k+" = \\frac{x}{"+q+"}")+" ; on multiplie chaque terme par "+Lc+" : "+M(cx(Lc/ p,"x")+" + "+Lc*k+" = "+cx(Lc/ q,"x"))+", "+M("x = "+x)+".",
-{ctx:"troupeau",guide:[GS("L'équation est "+M("\\frac{x}{"+p+"} + "+k+" = \\frac{x}{"+q+"}")+". Par quel nombre multiplier chaque terme pour supprimer les fractions (le plus petit) ?",Lc,M(Lc)+" est un multiple de "+p+" et de "+q+"."),GS("Après la multiplication par "+M(Lc)+", combien de "+M("x")+" y a-t-il à droite ?",Lc/ q,M(cx(Lc/ q,"x"))+" (et "+M(cx(Lc/ p,"x"))+" à gauche)."),GS(M("x = \\ ?"),x,M(cx(Lc/ p,"x")+" + "+Lc*k+" = "+cx(Lc/ q,"x"))+" (on multiplie aussi le nombre seul), donc "+M("x = "+x)+".")],
+{ctx:"troupeau",guide:[GS("Note "+M("x")+" le nombre de "+obj+" et écris l'équation. Par quel nombre multiplier chaque terme pour supprimer les fractions (le plus petit) ?",Lc,M("\\frac{x}{"+p+"} + "+k+" = \\frac{x}{"+q+"}")+" ; "+M(Lc)+" est un multiple de "+p+" et de "+q+"."),GS("Après la multiplication par "+M(Lc)+", combien de "+M("x")+" y a-t-il à droite ?",Lc/ q,M(cx(Lc/ q,"x"))+" (et "+M(cx(Lc/ p,"x"))+" à gauche)."),GS(M("x = \\ ?"),x,M(cx(Lc/ p,"x")+" + "+Lc*k+" = "+cx(Lc/ q,"x"))+" (on multiplie aussi le nombre seul), donc "+M("x = "+x)+".")],
 traps:TR([{v:k/(Lc/ q-Lc/ p),s:x,m:"Le nombre "+k+" doit aussi être multiplié par "+Lc+"."},{v:x/ p,s:x,m:"C'est "+ta.replace("au ","le ")+" ; on demande le nombre total."}])});},
 );
 

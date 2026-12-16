@@ -1,4 +1,8 @@
 
+(function(){
+if(typeof FRCH11==="undefined")return;
+const{r6,fS,QN,QR,QX,QSet,QP,GR,pk,ri,TR,N,NP,sg,sh,L11,T11,C11,prof11,fx,C11q,HORS11,ST11,horsFR11,okId,FN11,add,pool,hit,old,gen,V,VF,VR,VS,VP,choose,own,nbCommuns,invVal,racVal,xnNeg,expKt,D0,modVal,bx,cRed,ab,lin2,cDev,cRayon,cCentre,cEq,cPasse,cDevR,cDevC,cDiam,TRIP,cInter,cNature,cPos,BERN,bern,PTOT1,PTOT1c,PTOT2,PTOT2t,PTOT3,plus,rt,opt,mon,poly,pX,redSom,supMoins,valExpr,arbreLu,derQcm,tauxH,tanQcm,natUV2,__reg}=FRCH11;
+const __L0=new Set(Object.keys(L11)),__T0=new Set(Object.keys(T11));
 
 
 
@@ -8,437 +12,210 @@
 
 
 
-const PZ={
-url(){return location.origin+location.pathname;},
-qr(u){try{return typeof QR!=="undefined"?QR.svg(u):"";}catch(e){return"";}},
-grade:null,
-on:false,
+{
+const F=FRX.F,SC="Sans calculatrice : ",PC=(t)=>M(N(t)+"\\,\\%"),fr=(n,d)=>F(n/ d),lcm=(a,b)=>(a*b)/ FRX.g2(a,b);
+const Fq=(n,d)=>"\\frac{"+n+"}{"+d+"}";
+const Fi=(v)=>{const d=FRX.den(v);if(d<=1)return N(v);const n=Math.round(v*d);return(n<0?"-":"")+Fq(Math.abs(n),d);};
+const lc=(t)=>t.charAt(0).toLowerCase()+t.slice(1);
+const pw=(b,e)=>b+"^{"+e+"}";
+const okDen=(v,mx)=>{const d=FRX.den(v);return d>1&&d<=mx;};
+const AE={
+1:[
 
-fr(){return!!(typeof state!=="undefined"&&state&&state.profile&&state.profile.system==="FR");},
+rt(()=>{const D=[2,3,4,5,6,8,10,12],b=pk(D),d=pk(D),a=ri(1,2*b-1),c=ri(1,2*d-1),op=pk(["+","-","÷"]);if(FRX.g2(a,b)!==1||FRX.g2(c,d)!==1||a===b||c===d)return null;
+const v=op==="+"?a/ b+c/ d:op==="-"?a/ b-c/ d:(a/ b)/(c/ d);if(!okDen(v,60)||Math.abs(v)<1e-9)return null;const L=lcm(b,d);
+const tex=Fq(a,b)+(op==="÷"?" \\div ":" "+op+" ")+Fq(c,d);
+const traps=op==="÷"?[TR((a*c)/(b*d),"Diviser par une fraction, c'est multiplier par son inverse : on retourne la deuxième fraction."),TR((b*c)/(a*d),"C'est la deuxième fraction qu'on retourne, pas la première.")]
+:[b!==d?TR(op==="+"?(a+c)/(b+d):(a-c)/(b-d),"On n'ajoute pas les dénominateurs : on réduit d'abord au même dénominateur."):null,TR(op==="+"?(a+c)/(b*d):(a-c)/(b*d),"Au même dénominateur, il faut aussi multiplier les numérateurs.")].filter(Boolean);
+return VF(SC+"calcule "+M(tex)+". Donne le résultat sous forme de fraction irréductible.",v,
+(()=>{const nu=op==="÷"?a*d:op==="+"?a*(L/ b)+c*(L/ d):a*(L/ b)-c*(L/ d),de=op==="÷"?b*c:L,red=FRX.g2(Math.abs(nu),de)>1;
+return M((op==="÷"?Fq(a,b)+" \\times "+Fq(d,c):Fq(a*(L/ b),L)+" "+op+" "+Fq(c*(L/ d),L))+" = "+(nu<0?"-":"")+Fq(Math.abs(nu),de)+(red?" = "+Fi(v):""))+(red?" (on simplifie).":".");})(),
+"ea-fraction",op==="÷"?[GR("Inverse de "+M(Fq(c,d))+" : son dénominateur ?",c,M(Fq(d,c))+".")]:[GR("Plus petit dénominateur commun ?",L,M(L)+".")],traps);}),
+
+rt(()=>{const b=pk([10,10,2,3,5]),p=R.nz(-5,7),q=R.nz(-6,6),r=R.nz(-4,5),n=p+q-r;if([0,1].includes(n)||(p>0&&q>0&&r>0)||[p,q,r].includes(n))return null;
+return V(SC+M("\\frac{"+pw(b,p)+" \\times "+pw(b,q)+"}{"+pw(b,r)+"} = "+b+"^{n}")+". Quelle est la valeur de "+M("n")+" ?",n,
+"Même base : on ajoute les exposants du produit, puis on soustrait celui du dénominateur : "+M(p+" + "+NP(q)+" - "+NP(r)+" = "+n)+".","ea-puissance",
+[GR("Exposant du numérateur "+M(pw(b,p)+" \\times "+pw(b,q))+" ?",p+q,M(b+"^{"+(p+q)+"}")+".")],
+[TR(p*q-r,"Pour un produit de puissances de même base, on ADDITIONNE les exposants."),TR(p+q+r,"Diviser par "+M(pw(b,r))+" : on SOUSTRAIT son exposant."),TR(p-q-r,"Attention au signe de l'exposant "+q+".")]);}),
+
+rt(()=>{const[t,mul]=pk([[15,20],[35,20],[45,20],[12,25],[24,25],[65,20],[8,25],[75,4]]),T=mul*ri(12,90),v=(T*t)/ 100;if(!Number.isInteger(v))return null;
+const cx=pk([["Un lycée compte","élèves ;","sont demi-pensionnaires","demi-pensionnaires"],["Une salle de concert a vendu","billets ;","sont des billets à tarif réduit","billets à tarif réduit"],["Une commune compte","foyers ;","sont équipés de panneaux solaires","foyers équipés"]]);
+return V(SC+lc(cx[0])+" "+M(N(T))+" "+cx[1]+" "+PC(t)+" d'entre eux "+cx[2]+". Combien de "+cx[3]+" cela représente-t-il ?",v,
+PC(t)+" de "+M(N(T))+" : "+M(N(T)+" \\times \\frac{"+t+"}{100} = "+N(v))+".","ea-proportion",
+[GR("Combien font "+PC(10)+" de "+M(N(T))+" ?",T/ 10,M(N(T/ 10))+".")],
+[TR(T-v,"C'est le reste ; on demande les "+PC(t)+"."),TR(T*t/ 10,"Diviser par 100, pas par 10."),TR(T+v,"On calcule "+PC(t)+" du total, sans l'ajouter.")]);}),
+
+rt(()=>{const t=pk([3,4,7,8,12,15,18,22,35,40]),up=R.rand()<0.5,k=r6(1+(up?t:-t)/ 100),dir=R.rand()<0.6;
+if(dir)return V(SC+(up?"augmenter":"diminuer")+" une quantité de "+PC(t)+" revient à la multiplier par quel nombre ?",k,(up?M("1 + \\frac{"+t+"}{100} = "+N(k)):M("1 - \\frac{"+t+"}{100} = "+N(k)))+".","ea-coef",
+[GR("Que vaut "+M("\\frac{"+t+"}{100}")+" ?",t/ 100,M(N(t/ 100))+".")],
+[TR(t/ 100,"Ce nombre donne la "+(up?"hausse":"baisse")+" seule ; on garde la quantité de départ : "+M("1 "+(up?"+":"-")+" "+N(t/ 100))+"."),TR(r6(1+(up?-t:t)/ 100),up?"Augmenter : on ajoute à 1.":"Diminuer : on retranche de 1."),TR(r6(1+(up?t:-t)/ 10),"Un pourcentage se divise par 100.")]);
+return V(SC+"multiplier un prix par "+M(N(k))+" revient à "+(up?"l'augmenter":"le diminuer")+" de combien de pourcents ?",t,M(N(k)+(up?" = 1 + ":" = 1 - ")+N(t/ 100))+" : "+(up?"hausse":"baisse")+" de "+PC(t)+".","ea-coef",
+[GR("Écart entre "+M(N(k))+" et 1 ?",t/ 100,M(N(t/ 100))+".")],
+[TR(r6(k*100),"Le coefficient "+N(k).replace("{,}",",")+" correspond à "+(up?"une hausse":"une baisse")+" de "+t+" %, pas à "+r6(k*100)+" %."),TR(t/ 100,"On demande un pourcentage : multiplie par 100.")]);}),
+
+rt(()=>{const c=ri(0,4);
+if(c===0){const v=pk([18,36,54,72,90,108,126]);return V(SC+"convertis "+M(v+"\\text{ km/h}")+" en m/s.",v/ 3.6,M(v+"\\text{ km/h} = \\frac{"+N(v*1000)+"\\text{ m}}{3\\,600\\text{ s}} = "+N(v/ 3.6)+"\\text{ m/s}")+".","ea-conversion",
+[GR("Combien de mètres en "+M(v+"\\text{ km}")+" ?",v*1000,M(N(v*1000))+" m.")],[TR(v*3.6,"Des km/h aux m/s, on divise par 3,6."),TR(v/ 60,"Une heure dure 3 600 s, pas 60 s."),TR(v*1000/ 60,"Une heure dure 3 600 s.")]);}
+if(c===1){const v=pk([5,12,15,25,30,35]);return V(SC+"convertis "+M(v+"\\text{ m/s}")+" en km/h.",r6(v*3.6),M(v+"\\text{ m/s} = "+v+" \\times 3{,}6\\text{ km/h} = "+N(r6(v*3.6))+"\\text{ km/h}")+".","ea-conversion",
+[GR("Combien de mètres en une heure (3 600 s) ?",v*3600,M(N(v*3600))+" m.")],[TR(r6(v/ 3.6),"Des m/s aux km/h, on multiplie par 3,6."),TR(v*60,"Une heure dure 3 600 s : "+M(v+" \\times 3\\,600")+" m.")]);}
+if(c===2){const a=pk([250,1500,2500,4200,750,12500]);return V(SC+"convertis "+M(N(a)+"\\text{ cm}^2")+" en m².",r6(a/ 10000),"1 m² = 100 cm × 100 cm = 10 000 cm² : "+M(N(a)+" \\div 10\\,000 = "+N(r6(a/ 10000)))+" m².","ea-conversion",
+[GR("Combien de cm² dans 1 m² ?",10000,M("10\\,000")+".")],[TR(r6(a/ 100),"1 m = 100 cm, mais 1 m² = 10 000 cm²."),TR(r6(a/ 1000),"1 m² = 10 000 cm².")]);}
+if(c===3){const l=pk([0.75,1.5,2.5,0.33,1.2,0.25]);return V(SC+"convertis "+M(N(l)+"\\text{ L}")+" en cm³.",r6(l*1000),"1 L = 1 dm³ = 1 000 cm³ : "+M(N(l)+" \\times 1\\,000 = "+N(r6(l*1000)))+" cm³.","ea-conversion",
+[GR("Combien de cm³ dans 1 L ?",1000,M("1\\,000")+".")],[TR(r6(l*100),"1 L = 1 dm³ = 1 000 cm³ (et non 100)."),TR(r6(l*10),"1 L = 1 000 cm³.")]);}
+const[m,h]=pk([[45,0.75],[12,0.2],[36,0.6],[15,0.25],[48,0.8],[54,0.9],[6,0.1]]),H=ri(1,3);
+return V(SC+"écris "+M(H+"\\text{ h }"+m+"\\text{ min}")+" en heures, sous forme décimale.",r6(H+h),M(m+"\\text{ min} = \\frac{"+m+"}{60}\\text{ h} = "+N(h)+"\\text{ h}")+", donc "+M(N(r6(H+h))+"\\text{ h}")+".","ea-conversion",
+[GR("Combien d'heures font "+M(m+"\\text{ min}")+" ?",h,M(N(h))+" h.")],[TR(r6(H+m/ 100),"Une heure fait 60 min, pas 100 : "+m+" min = "+N(h).replace("{,}",",")+" h.")]);}),
+
+rt(()=>{if(R.rand()<0.5){const r=ri(2,9),b=ri(2,9),v=ri(1,6),n=r+b+v,col=pk([["rouges",r],["bleues",b],["vertes",v]]);
+return VF(SC+"une urne contient "+r+" boules rouges, "+b+" bleues et "+v+" vertes, indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité qu'elle ne soit pas "+col[0].slice(0,-1)+" ?",(n-col[1])/ n,
+"Il y a "+n+" boules dont "+col[1]+" "+col[0]+" : "+M("1 - "+Fq(col[1],n)+" = "+Fi((n-col[1])/ n))+".","ea-proba",
+[GR("Nombre total de boules ?",n,M(n)+".")],[TR(col[1]/ n,"C'est la probabilité qu'elle soit "+col[0].slice(0,-1)+" ; on demande l'événement contraire."),TR(n-col[1],"Une probabilité est un nombre entre 0 et 1 : on divise par le nombre total de boules.")]);}
+const f=pk([6,8,10,12,20]),ev=pk([["un multiple de 3",(k)=>k%3===0],["un nombre premier",(k)=>k>1&&[2,3,5,7,11,13,17,19].includes(k)],["un diviseur de "+f,(k)=>f%k===0],["un nombre supérieur ou égal à 5",(k)=>k>=5]]);
+const nf=Array.from({length:f},(_,i)=>i+1).filter(ev[1]).length;if(nf<2||nf===f)return null;
+return VF(SC+"on lance un dé équilibré à "+f+" faces numérotées de 1 à "+f+". Quelle est la probabilité d'obtenir "+ev[0]+" ?",nf/ f,
+"Issues favorables : "+Array.from({length:f},(_,i)=>i+1).filter(ev[1]).join(", ")+", soit "+nf+" sur "+f+" : "+M(Fq(nf,f)+(FRX.g2(nf,f)>1?" = "+Fi(nf/ f):""))+".","ea-proba",
+[GR("Nombre d'issues favorables ?",nf,M(nf)+".")],[TR(nf,"Une probabilité est un nombre entre 0 et 1 : on divise par "+f+"."),TR((f-nf)/ f,"C'est la probabilité du contraire.")]);}),
+],
+2:[
+
+rt(()=>{const[a,na]=pk([[0.49,0.5],[0.51,0.5],[0.26,0.25],[19.8,20],[51.2,50],[0.098,0.1],[9.97,10],[3.02,3]]),[b,nb2]=pk([[2013,2000],[398,400],[61.4,60],[8012,8000],[1196,1200],[41.7,40]]),e=r6(na*nb2);
+const L=sh([opt(true,M(N(e))),opt(false,M(N(r6(e*10))),"Trop grand : vérifie l'ordre de grandeur de chaque facteur."),opt(false,M(N(r6(e/ 10))),"Trop petit : "+N(a).replace("{,}",",")+" ≈ "+N(na).replace("{,}",",")+"."),opt(false,M(N(r6(e*100))),"Beaucoup trop grand.")]);
+return choose(SC+"un ordre de grandeur de "+M(N(a)+" \\times "+N(b))+" est :",L,M(N(a)+" \\approx "+N(na))+" et "+M(N(b)+" \\approx "+N(nb2))+", donc le produit vaut environ "+M(N(na)+" \\times "+N(nb2)+" = "+N(e))+".","ea-ordre",
+[GR("Arrondi simple de "+M(N(b))+" ?",nb2,M(N(nb2))+".")]);}),
+
+rt(()=>{const t1=pk([10,20,25,30,40,50]),t2=pk([10,20,25,30,40,50]),s1=pk([1,-1]),s2=pk([1,-1]);if(s1===s2&&R.rand()<0.5)return null;const g=r6(((1+(s1*t1)/ 100)*(1+(s2*t2)/ 100)-1)*100);if(g===0||g===s1*t1+s2*t2)return null;
+const w=(s,t)=>(s>0?"augmente":"baisse")+" de "+PC(t);
+return V(SC+"un prix "+w(s1,t1)+", puis "+w(s2,t2)+". Quel est le taux d'évolution global, en % (négatif pour une baisse) ?",g,
+"Coefficients : "+M(N(r6(1+(s1*t1)/ 100))+" \\times "+N(r6(1+(s2*t2)/ 100))+" = "+N(r6(1+g/ 100)))+", soit "+(g>0?"+":"")+N(g).replace("{,}",",")+" %.","ea-evol2",
+[GR("Produit des deux coefficients multiplicateurs ?",r6(1+g/ 100),M(N(r6(1+g/ 100)))+".")],
+[TR(s1*t1+s2*t2,"Les pourcentages ne s'additionnent pas : on multiplie les coefficients."),TR(r6(1+g/ 100),"C'est le coefficient global ; le taux est ce coefficient moins 1, en %.")]);}),
+
+rt(()=>{const t=pk([15,20,25,30,35,40,45,60,75,12,24]),T=ri(4,40)*(100/ FRX.g2(100,t)),v=(T*t)/ 100;if(!Number.isInteger(v)||T>2000||v<6||v===t)return null;
+const cx=pk([["Dans un club de sport, ","adhérents ont moins de 18 ans","Combien le club compte-t-il d'adhérents ?"],["Dans un lycée, ","élèves viennent à vélo","Combien le lycée compte-t-il d'élèves ?"],["Lors d'un sondage, ","personnes ont répondu « oui »","Combien de personnes ont été interrogées ?"]]);
+return V(SC+lc(cx[0])+M(N(v))+" "+cx[1]+", soit "+PC(t)+" du total. "+cx[2],T,
+"Si "+PC(t)+" du total valent "+M(N(v))+", alors le total vaut "+M(N(v)+" \\div "+N(t/ 100)+" = "+N(T))+" (ou "+M(N(v)+" \\times \\frac{100}{"+t+"}")+").","ea-partie-tout",
+[GR("Combien font "+PC(1)+" du total ?",v/ t,M(N(r6(v/ t)))+".")],
+[TR(r6((v*t)/ 100),"On ne calcule pas "+t+" % de "+v+" : "+v+" est déjà "+t+" % du total."),TR(r6(v+(v*t)/ 100),"Le total est plus grand que la partie : on divise par "+N(t/ 100).replace("{,}",",")+".")]);}),
+
+rt(()=>{const a=R.nz(-7,9),c=R.nz(-6,6),b=R.nz(-12,12),d=ri(-12,12);if(a===c||b===d)return null;const v=(d-b)/(a-c);if(!okDen(v,9)&&!Number.isInteger(v))return null;if([0,1].includes(v))return null;
+const lhs=poly(0,a,b),rhs=poly(0,c,d);
+return VF(SC+"résous "+M(lhs+" = "+rhs)+". Donne la solution (fraction acceptée).",v,
+M(poly(0,a,0)+(c<0?" + "+poly(0,-c,0):" - "+poly(0,c,0))+" = "+N(d)+(b<0?" + "+N(-b):" - "+N(b)))+", soit "+M(poly(0,a-c,0)+" = "+N(d-b))+" et "+M("x = "+Fi(v))+".","ea-equation",
+[GR("Après regroupement, coefficient de "+M("x")+" ?",a-c,M(N(a-c))+".")],
+[TR((d+b)/(a-c),"En passant "+M(N(b))+" de l'autre côté, on change son signe."),TR((d-b)/(a+c),"En passant "+M(N(c)+"x")+" de l'autre côté, on change son signe."),TR((a-c)/(d-b),"On divise par le coefficient de x, pas l'inverse.")]);}),
+
+rt(()=>{const c=ri(0,3);
+if(c===0){const d=pk([150,240,180,300,90]),t=pk([1.25,1.5,2.5,0.75]),v=r6(d/ t);if(!Number.isInteger(v))return null;return V(SC+"la vitesse moyenne est "+M("v = \\frac{d}{t}")+". Un train parcourt "+M(d+"\\text{ km}")+" en "+M(N(t)+"\\text{ h}")+". Calcule "+M("v")+" (en km/h).",v,M("v = \\frac{"+d+"}{"+N(t)+"} = "+N(v))+" km/h.","ea-formule",
+[GR("Valeur de "+M("d")+" ?",d,M(d)+" km.")],[TR(r6(d*t),"Une vitesse est un quotient : "+M("d \\div t")+"."),TR(r6(t/ d),"C'est "+M("d \\div t")+", pas "+M("t \\div d")+".")]);}
+if(c===1){const U=230,I=pk([2,4,5,8,10]);return V(SC+"en électricité, "+M("P = U \\times I")+". Un appareil de puissance "+M(N(U*I)+"\\text{ W}")+" est branché sous "+M(U+"\\text{ V}")+". Calcule l'intensité "+M("I")+" (en A).",I,M("I = \\frac{P}{U} = \\frac{"+N(U*I)+"}{230} = "+I)+" A.","ea-formule",
+[GR("On isole "+M("I")+" : par quoi divise-t-on "+M("P")+" ?",U,M("U = 230")+".")],[TR(U*I*U,"On isole I : on divise P par U."),TR(r6(U/(U*I)),"C'est P ÷ U, pas U ÷ P.")]);}
+if(c===2){const m=pk([2,4,6,800,1200]),v=m>=800?pk([10,20,30]):pk([3,4,5,6]),E=(m*v*v)/ 2;return V(SC+"l'énergie cinétique est "+M("E = \\frac{1}{2} m v^2")+". Calcule "+M("E")+" (en J) pour "+M("m = "+N(m)+"\\text{ kg}")+" et "+M("v = "+v+"\\text{ m/s}")+".",E,
+M("E = \\frac{1}{2} \\times "+N(m)+" \\times "+v+"^2 = \\frac{1}{2} \\times "+N(m)+" \\times "+v*v+" = "+N(E))+" J.","ea-formule",
+[GR("Que vaut "+M(v+"^2")+" ?",v*v,M(v*v)+".")],[TR((m*v)/ 2,"La vitesse est au carré."),TR(m*v*v,"N'oublie pas le facteur 1/2."),TR(((m*v)/ 2)**2,"Seule la vitesse est au carré.")]);}
+const m=pk([540,270,1350,810]),V0=pk([200,100,500,300]),rho=r6(m/ V0);if(!Number.isInteger(rho*10))return null;
+return V(SC+"la masse volumique est "+M("\\rho = \\frac{m}{V}")+". Un objet de "+M(N(m)+"\\text{ g}")+" a un volume de "+M(N(V0)+"\\text{ cm}^3")+". Calcule "+M("\\rho")+" (en g/cm³).",rho,M("\\rho = \\frac{"+N(m)+"}{"+N(V0)+"} = "+N(rho))+" g/cm³.","ea-formule",
+[GR("Valeur de "+M("V")+" (cm³) ?",V0,M(N(V0))+".")],[TR(r6(V0/ m),"C'est la masse divisée par le volume."),TR(m*V0,"On divise, on ne multiplie pas.")]);}),
+
+rt(()=>{const a=R.nz(-3,3),b=R.nz(-6,6),c=R.nz(-9,9),x=R.nz(-4,4),y=a*x*x+b*x+c;if(x===1||Math.abs(y)>60||y===0)return null;
+return V(SC+"le point "+M("A("+N(x)+" \\,;\\, y)")+" appartient à la courbe d'équation "+M("y = "+poly(a,b,c))+". Quelle est son ordonnée "+M("y")+" ?",y,
+"On remplace "+M("x")+" par "+M(NP(x))+" : "+M(N(a)+" \\times "+NP(x)+"^2 "+(b<0?"- "+N(-b):"+ "+N(b))+" \\times "+NP(x)+(c<0?" - "+N(-c):" + "+N(c))+" = "+N(y))+".","ea-courbe",
+[GR("Que vaut "+M(NP(x)+"^2")+" ?",x*x,M(x*x)+".")],
+[x<0?TR(-a*x*x+b*x+c,"Le carré d'un nombre négatif est positif : "+M(NP(x)+"^2 = "+x*x)+"."):null,TR(a*2*x+b*x+c,"x² est x × x, pas 2x.")].filter(Boolean));}),
+
+rt(()=>{const a=pk([1,-1]),h=ri(-2,2),k=ri(-3,3),f=(x)=>a*(x-h)**2+k,dd=pk([1,2]),cval=f(h+dd);if(Math.abs(cval)>5)return null;
+const fig=FIG.plot([{f,from:-6,to:6}],[],{numbers:true,xr:[-6,6],yr:[-6,6],label:"courbe de f"});
+if(R.rand()<0.5){const x1=pk([h-2,h-1,h+1,h+2].filter((x)=>Math.abs(f(x))<=5&&x!==0&&f(x)!==0&&f(x)!==x));if(x1===undefined)return null;
+return Object.assign(V("On a tracé la courbe d'une fonction "+M("f")+" ; les points utiles sont sur le quadrillage. Lis l'image de "+M(N(x1))+" par "+M("f")+".",f(x1),
+"On part de "+M(N(x1))+" sur l'axe des abscisses, on va jusqu'à la courbe et on lit l'ordonnée : "+M("f("+N(x1)+") = "+N(f(x1)))+".","ea-lecture",
+[GR("Abscisse de départ, sur l'axe horizontal ?",x1,M(N(x1))+".")],[TR(x1,"L'image se lit sur l'axe des ordonnées (vertical).")]),{fig});}
+return Object.assign(V("On a tracé la courbe d'une fonction "+M("f")+" ; les points utiles sont sur le quadrillage. L'équation "+M("f(x) = "+N(cval))+" a deux solutions : quelle est la plus grande ?",h+dd,
+"On trace la droite horizontale d'ordonnée "+M(N(cval))+" : elle coupe la courbe aux points d'abscisses "+M(N(h-dd))+" et "+M(N(h+dd))+". La plus grande : "+M(N(h+dd))+".","ea-lecture",
+[GR("La plus petite solution ?",h-dd,M(N(h-dd))+".")],[TR(h-dd,"C'est la plus petite des deux solutions."),TR(cval,"Les solutions se lisent sur l'axe des abscisses (horizontal).")]),{fig});}),
+
+rt(()=>{const n=ri(3,4),V0=Array.from({length:n},()=>ri(6,19)),C=Array.from({length:n},()=>ri(1,4)),S=V0.reduce((s,v,i)=>s+v*C[i],0),W=C.reduce((s,c)=>s+c,0),m=S/ W;if(!Number.isInteger(m*10)||C.every((c)=>c===C[0]))return null;
+const tm=V0.reduce((s,v)=>s+v,0)/ n;
+return V(SC+"un élève a obtenu les notes "+V0.map((v,i)=>M(v)+" (coefficient "+C[i]+")").join(", ")+". Quelle est sa moyenne ?",r6(m),
+M("\\frac{"+V0.map((v,i)=>v+" \\times "+C[i]).join(" + ")+"}{"+C.join(" + ")+"} = \\frac{"+S+"}{"+W+"} = "+N(r6(m)))+".","ea-moyenne",
+[GR("Somme des produits note × coefficient ?",S,M(S)+"."),GR("Somme des coefficients ?",W,M(W)+".")],
+[Math.abs(tm-m)>0.05?TR(r6(tm),"C'est la moyenne sans les coefficients ; chaque note compte autant de fois que son coefficient."):null,TR(r6(S/ n),"On divise par la somme des coefficients ("+W+"), pas par le nombre de notes.")].filter(Boolean));}),
+],
+3:[
+
+rt(()=>{const a=pk([2,3,4,5,6,8,1.5,2.5]),b=pk([2,3,4,5,6,8,1.2,2.5]),p=R.nz(-9,9),q=R.nz(-9,9),div=R.rand()<0.4,m0=div?a/ b:a*b,e0=div?p-q:p+q;if(!Number.isInteger(r6(m0*100))||m0<0.1)return null;
+const sh10=m0>=10?1:m0<1?-1:0,n=e0+sh10,man=r6(m0/ 10**sh10);if(sh10===0||[0,1].includes(n))return null;
+const tex=div?"\\frac{"+N(a)+" \\times 10^{"+p+"}}{"+N(b)+" \\times 10^{"+q+"}}":"("+N(a)+" \\times 10^{"+p+"}) \\times ("+N(b)+" \\times 10^{"+q+"})";
+return V(SC+"l'écriture scientifique de "+M(tex)+" est "+M(N(man)+" \\times 10^{n}")+". Quelle est la valeur de "+M("n")+" ?",n,
+M(tex+" = "+N(r6(m0))+" \\times 10^{"+e0+"} = "+N(man)+" \\times 10^{"+n+"}")+" : "+(sh10>0?"la mantisse "+N(r6(m0)).replace("{,}",",")+" dépasse 10, on gagne 1 à l'exposant.":"la mantisse "+N(r6(m0)).replace("{,}",",")+" est inférieure à 1, on perd 1 à l'exposant."),
+"ea-sci",[GR("Exposant avant d'ajuster la mantisse ?",e0,M(e0)+".")],
+[TR(e0,"La mantisse doit être entre 1 et 10 : "+N(r6(m0)).replace("{,}",",")+(sh10>0?" = "+N(man).replace("{,}",",")+" × 10.":" = "+N(man).replace("{,}",",")+" × 0,1.")),TR(div?p+q:p*q,div?"Pour un quotient, on SOUSTRAIT les exposants.":"Pour un produit, on ADDITIONNE les exposants."),TR(e0-sh10,"Dans quel sens ajuster ? "+(sh10>0?"24 × 10ⁿ = 2,4 × 10ⁿ⁺¹.":"0,4 × 10ⁿ = 4 × 10ⁿ⁻¹."))]);}),
+
+rt(()=>{const b=pk([2,3,5]),p=ri(2,7),q=R.nz(-4,3),r=ri(3,9),n=p+q-r;if(n>=0||n<-4||b**-n>130)return null;const v=b**n;
+return VF(SC+"donne la valeur de "+M("\\frac{"+pw(b,p)+" \\times "+pw(b,q)+"}{"+pw(b,r)+"}")+" sous forme de fraction.",v,
+M("\\frac{"+pw(b,p)+" \\times "+pw(b,q)+"}{"+pw(b,r)+"} = "+b+"^{"+p+" + "+NP(q)+" - "+r+"} = "+b+"^{"+n+"} = \\frac{1}{"+b**-n+"}")+".","ea-puiss3",
+[GR("Exposant final "+M("n")+" ("+M(b+"^{n}")+") ?",n,M(n)+".")],
+[TR(-(b**-n),"Un exposant négatif ne rend pas le nombre négatif : "+M(b+"^{"+n+"} = \\frac{1}{"+b**-n+"}")+"."),TR(b*n,"Une puissance n'est pas un produit : "+M(b+"^{"+n+"}")+" ≠ "+b+" × ("+n+")."),TR(b**-n,M(b+"^{"+n+"}")+" est l'inverse de "+M(b+"^{"+-n+"}")+".")]);}),
+
+rt(()=>{const[h,bs]=pk([[25,20],[60,37.5],[100,50]]);const up=R.rand()<0.5,t=up?h:bs,w=up?bs:h;
+return V(SC+(up?"après une hausse":"après une baisse")+" de "+PC(t)+", de combien de pourcents faut-il "+(up?"diminuer":"augmenter")+" le prix pour revenir au prix de départ ?",w,
+"Coefficient "+M(N(r6(1+(up?t:-t)/ 100)))+" ; son inverse : "+M("\\frac{1}{"+N(r6(1+(up?t:-t)/ 100))+"} = "+N(r6(1+(up?-w:w)/ 100)))+", soit "+(up?"une baisse":"une hausse")+" de "+PC(w)+".","ea-reciproque",
+[GR("Coefficient multiplicateur de l'évolution réciproque ?",r6(1+(up?-w:w)/ 100),"L'inverse de "+M(N(r6(1+(up?t:-t)/ 100)))+".")],
+[TR(t,"Une "+(up?"baisse":"hausse")+" de "+t+" % ne compense pas : elle s'applique à un prix "+(up?"plus grand":"plus petit")+"."),TR(r6(1+(up?-w:w)/ 100),"C'est le coefficient ; on demande le pourcentage.")]);}),
+
+rt(()=>{const p1=pk([20,25,40,50,60,75,80]),p2=pk([10,20,25,30,40,50,60]),v=(p1*p2)/ 100;if(!Number.isInteger(v*2)||p1===p2)return null;
+const cx=pk([["Dans une entreprise, ","des salariés sont des femmes","d'entre elles travaillent à temps partiel","des salariés sont des femmes à temps partiel"],["Dans un lycée, ","des élèves sont en 1re","d'entre eux ont choisi la spécialité mathématiques","des élèves du lycée sont en 1re avec la spécialité mathématiques"],["Dans une ville, ","des habitants ont un vélo","d'entre eux l'utilisent pour aller travailler","des habitants vont travailler à vélo"]]);
+return V(SC+lc(cx[0])+PC(p1)+" "+cx[1]+" ; "+PC(p2)+" "+cx[2]+". Quel pourcentage "+cx[3]+" ?",v,
+"Proportion de proportion : on multiplie, "+M(N(p1/ 100)+" \\times "+N(p2/ 100)+" = "+N(r6(v/ 100)))+", soit "+PC(v)+".","ea-propprop",
+[GR("Écriture décimale de "+PC(p1)+" ?",p1/ 100,M(N(p1/ 100))+".")],
+[TR(p1+p2,"On n'additionne pas : c'est "+p2+" % de "+p1+" %."),TR(p2,"C'est la proportion parmi le sous-groupe seulement."),TR(r6(v/ 100),"On demande un pourcentage : multiplie par 100.")]);}),
+
+rt(()=>{const v=pk([12,15,18,20,24,30,36,45,60,72,90]),[mn,hf]=pk([[15,0.25],[20,1/ 3],[30,0.5],[40,2/ 3],[45,0.75],[12,0.2],[36,0.6]]),H=ri(0,2),t=H+hf,d=r6(v*t);if(!Number.isInteger(r6(d*10))||(H===0&&mn<20))return null;
+const who=v<=20?pk(["Une cycliste","Un cycliste"]):v<=45?pk(["Un bus","Un cyclomoteur"]):pk(["Une voiture","Un car"]);
+return V(SC+who.toLowerCase()+" roule à "+M(v+"\\text{ km/h}")+" de moyenne pendant "+(H?M(H+"\\text{ h }"+mn+"\\text{ min}"):M(mn+"\\text{ min}"))+". Quelle distance parcourt-"+(/^Une/.test(who)?"elle":"il")+" (en km) ?",d,
+M(mn+"\\text{ min} = "+F(hf)+"\\text{ h}")+", donc "+M("d = "+v+" \\times "+(H?"\\left("+H+" + "+F(hf)+"\\right)":F(hf))+" = "+N(d))+" km.","ea-vitesse",
+[GR("Durée en heures (fraction acceptée) ?",r6(t),M(F(t))+" h.")],
+[TR(r6(v*(H+mn/ 100)),"Une heure fait 60 minutes : "+mn+" min ≠ 0,"+mn+" h."),TR(r6(v*(H*60+mn)),"La vitesse est en km/h : convertis la durée en heures.")]);}),
+
+rt(()=>{const pr=ri(10,45)/ 100,pv=ri(10,40)/ 100,pb=r6(1-pr-pv);if(pb<=0.05||pb===pr||pb===pv)return null;const two=R.rand()<0.5;
+if(two)return V(SC+"dans une urne, on tire une boule au hasard ; elle est rouge avec la probabilité "+M(N(pr))+", verte avec la probabilité "+M(N(pv))+", et sinon bleue. Quelle est la probabilité de tirer au hasard une boule qui n'est pas verte ?",r6(1-pv),
+"Événement contraire : "+M("1 - "+N(pv)+" = "+N(r6(1-pv)))+" (c'est aussi "+M(N(pr)+" + "+N(pb))+").","ea-proba2",
+[GR("Probabilité de tirer au hasard une boule bleue ?",pb,M("1 - "+N(pr)+" - "+N(pv)+" = "+N(pb))+".")],[TR(pv,"C'est la probabilité de tirer au hasard une verte ; on veut le contraire."),TR(pb,"Les rouges aussi ne sont pas vertes.")]);
+return V(SC+"dans une urne, on tire une boule au hasard ; elle est rouge avec la probabilité "+M(N(pr))+", verte avec la probabilité "+M(N(pv))+", et sinon bleue. Quelle est la probabilité de tirer au hasard une boule bleue ?",pb,
+"La somme des probabilités des issues vaut 1 : "+M("1 - "+N(pr)+" - "+N(pv)+" = "+N(pb))+".","ea-proba2",
+[GR("Probabilité de tirer au hasard une rouge ou une verte ?",r6(pr+pv),M(N(pr)+" + "+N(pv)+" = "+N(r6(pr+pv)))+".")],[TR(r6(pr+pv),"C'est la probabilité de « rouge ou verte » ; il reste à prendre le contraire."),TR(r6(1-pr*pv),"Les issues s'ajoutent, elles ne se multiplient pas.")]);}),
+],
 };
 
-function presentRoute(){
-if(location.hash==="#decouvrir"){screenDecouvrir();return true;}
-if(location.hash==="#parents"){screenParents();return true;}
-if(location.hash==="#enseignants"){screenEnseignants();return true;}
-return false;
+const AEP=[()=>{const p=pk([20,25,40]),T=ri(6,30)*20,k=pk([[45,0.75],[30,0.5],[12,0.2]]),v=pk([60,90,120]),n=pk([8,10,12,20]),m=ri(2,n-3);
+const P0=(q,parts,hints,sol)=>Object.assign(FRX.P(q,parts,hints,sol),{ctx:"ea-serie"});
+return P0("Série express d'automatismes, sans calculatrice. Un article coûte "+T+" € ; un trajet de "+k[0]+" min se fait à "+v+" km/h ; une urne contient "+n+" boules dont "+m+" gagnantes.",
+[["a) Prix de l'article après une baisse de "+p+" % (en €)",r6(T*(1-p/ 100))],["b) Longueur du trajet (en km)",r6(v*k[1])],["c) Probabilité de tirer au hasard une boule perdante (fraction acceptée)",(n-m)/ n]],
+["a) Baisser de "+p+" %, c'est multiplier par "+String(r6(1-p/ 100)).replace(".",",")+". b) "+k[0]+" min = "+String(k[1]).replace(".",",")+" h.","c) Événement contraire : 1 − "+m+"/"+n+"."],
+"a) "+M(T+" \\times "+N(r6(1-p/ 100))+" = "+N(r6(T*(1-p/ 100))))+" € ; b) "+M(v+" \\times "+N(k[1])+" = "+N(r6(v*k[1])))+" km ; c) "+M("1 - "+Fq(m,n)+" = "+Fi((n-m)/ n))+".");}];
+FRX.reg([{id:"autoea",theme:"no",label:"Automatismes de l'épreuve anticipée",ex:"\\frac{2}{3} \\div \\frac{4}{9} = \\frac{3}{2}",FR:[11,0],g:AE,
+hint:"Sans calculatrice. Fractions : même dénominateur pour + et −, diviser = multiplier par l'inverse. Puissances : on ajoute les exposants d'un produit. Évolution de t % : coefficient 1 ± t/100, deux évolutions : on multiplie. 1 h = 60 min = 3 600 s.",
+comps:["Fractions, puissances, proportions, coefficients, conversions, probabilités","Ordre de grandeur, évolutions successives, le tout d'une partie, équations, formules, courbes","Écriture scientifique, évolution réciproque, proportion de proportion, vitesse, probabilités"],
+lesson:["Automatismes de l'épreuve anticipée","L'épreuve anticipée de 1re commence par des automatismes sans calculatrice : ceux de seconde, entretenus en 1re.",
+"Fractions : \\(\\frac{a}{b} + \\frac{c}{d}\\) se calcule au même dénominateur ; \\(\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}\\). Puissances : \\(a^m \\times a^n = a^{m + n}\\), \\(\\frac{a^m}{a^n} = a^{m - n}\\), \\(a^{-n} = \\frac{1}{a^n}\\). Proportion : partie \\(=\\) proportion \\(\\times\\) tout ; proportion d'une proportion : on multiplie. Évolution de \\(t\\,\\%\\) : on multiplie par \\(1 + \\frac{t}{100}\\) (hausse) ou \\(1 - \\frac{t}{100}\\) (baisse) ; deux évolutions : on multiplie les coefficients ; évolution réciproque : coefficient inverse. Conversions : \\(1\\text{ m/s} = 3{,}6\\text{ km/h}\\), \\(1\\text{ m}^2 = 10\\,000\\text{ cm}^2\\), \\(1\\text{ L} = 1\\,000\\text{ cm}^3\\), \\(45\\text{ min} = 0{,}75\\text{ h}\\). Probabilités : \\(P(\\bar{A}) = 1 - P(A)\\) ; en équiprobabilité, issues favorables sur issues possibles.",
+["\\(+20\\,\\%\\) puis \\(-20\\,\\%\\) : \\(1{,}2 \\times 0{,}8 = 0{,}96\\), soit \\(-4\\,\\%\\).","\\((3 \\times 10^{5}) \\times (4 \\times 10^{-8}) = 12 \\times 10^{-3} = 1{,}2 \\times 10^{-2}\\).","\\(60\\,\\%\\) des salariés sont des femmes, \\(30\\,\\%\\) d'entre elles à temps partiel : \\(0{,}6 \\times 0{,}3 = 0{,}18\\), soit \\(18\\,\\%\\)."],
+"Les pourcentages successifs ne s'additionnent pas, et une baisse de 20 % ne compense pas une hausse de 20 %."],
+probs:AEP}]);
+
+if(typeof LESSONS!=="undefined"&&typeof L_==="function"&&LESSONS_EXTRA.autoea)LESSONS.autoea=L_(...LESSONS_EXTRA.autoea);
+own("autoea",AE,
+[["Calcul numérique : fractions, puissances, ordres de grandeur",["ea-fraction","ea-puissance","ea-ordre","ea-sci","ea-puiss3"]],["Proportions, pourcentages et évolutions",["ea-proportion","ea-coef","ea-evol2","ea-partie-tout","ea-reciproque","ea-propprop"]],
+["Conversions, formules et équations",["ea-conversion","ea-formule","ea-equation","ea-vitesse"]],["Courbes, lecture graphique, statistiques et probabilités",["ea-proba","ea-courbe","ea-lecture","ea-moyenne","ea-proba2"]]],
+["Fractions, puissances, proportions, coefficients multiplicateurs, conversions, probabilités","Ordre de grandeur, évolutions successives, le tout d'une partie, équations, formules, courbes, moyenne","Écriture scientifique, puissances, évolution réciproque, proportion de proportion, vitesse, probabilités"]);
+
+
+if(typeof REF_FR!=="undefined"){
+const AU={"2nde.AU.02":["ea-fraction"],"2nde.AU.03":["ea-puissance","ea-puiss3","ea-sci"],"2nde.AU.05":["ea-ordre"],"2nde.AU.07":["ea-conversion","ea-vitesse"],"2nde.AU.10":["ea-equation"],"2nde.AU.12":["ea-formule"],
+"2nde.AU.13":["ea-proportion","ea-propprop"],"2nde.AU.14":["ea-partie-tout"],"2nde.AU.15":["ea-coef","ea-evol2"],"2nde.AU.16":["ea-lecture"],"2nde.AU.17":["ea-courbe"],"2nde.AU.25":["ea-moyenne"],"2nde.AU.28":["ea-proba","ea-proba2"],"2nde.AU.29":["ea-proba2"],"2nde.AU.30":["ea-proba"],
+"1re.AU.03":["ea-evol2"],"1re.AU.04":["ea-reciproque"]};
+REF_FR.f=REF_FR.f||{};
+for(const[c,fs]of Object.entries(AU)){if(!REF_FR.c.some((r)=>r[0]===c))continue;REF_FR.q[c]=(REF_FR.q[c]||[]).filter((x)=>x!=="autoea").concat(["autoea"]);REF_FR.f[c]=Object.assign({},REF_FR.f[c]||{},{autoea:fs});}
 }
-
-const pzExit=()=>{pzStop();history.replaceState(null,"",location.pathname);state&&state.placed?screenHome():screenWelcome();};
-
-function pzStop(){PZ.on=false;document.body.classList.remove("pz-on");}
-window.addEventListener("hashchange",()=>{if(!/^#(decouvrir|parents|enseignants)$/.test(location.hash))pzStop();});
-
-
-function pzBind(root){
-const secs=()=>Array.from(root.querySelectorAll(".pz-s"));
-const cur=()=>{const y=window.scrollY+window.innerHeight*0.35;let k=0;secs().forEach((s,i)=>{if(s.offsetTop<=y)k=i;});return k;};
-const goto=(k)=>{const S=secs();k=Math.max(0,Math.min(S.length-1,k));S[k].scrollIntoView({behavior:"smooth",block:"start"});};
-root.querySelectorAll(".pz-play").forEach((b)=>(b.onclick=()=>{
-PZ.on=!PZ.on;document.body.classList.toggle("pz-on",PZ.on);
-root.querySelectorAll(".pz-play").forEach((x)=>(x.textContent=PZ.on?"■ Quitter la présentation":"▶ Présenter"));
-if(PZ.on){goto(0);if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
-else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
-}));
-root.querySelectorAll(".pz-next").forEach((b)=>(b.onclick=()=>goto(cur()+1)));
-document.onkeydown=(e)=>{
-if(!PZ.on||!/^#(decouvrir|parents|enseignants)$/.test(location.hash))return;
-if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;
-if(["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();goto(cur()+1);}
-else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){e.preventDefault();goto(cur()-1);}
-else if(e.key==="Escape"){PZ.on=false;document.body.classList.remove("pz-on");root.querySelectorAll(".pz-play").forEach((x)=>(x.textContent="▶ Présenter"));}
-};
-root.querySelectorAll(".pz-exit").forEach((b)=>(b.onclick=pzExit));
-root.querySelectorAll(".pz-anim").forEach((el)=>el.classList.add("pz-wait"));
-if("IntersectionObserver"in window){
-const io=new IntersectionObserver((es)=>es.forEach((en)=>{if(en.isIntersecting){en.target.classList.remove("pz-wait");io.unobserve(en.target);}}),{threshold:0.25});
-root.querySelectorAll(".pz-anim").forEach((el)=>io.observe(el));
-}else root.querySelectorAll(".pz-anim").forEach((el)=>el.classList.remove("pz-wait"));
+ORDRE.FR=ORDRE.FR||{};ORDRE_THEME.FR=ORDRE_THEME.FR||{};ORDRE.FR.autoea=999;ORDRE_THEME.FR.autoea="2AU";
 }
-
-
-const pzGrades=(id)=>`<div class="seg pz-grades" id="${id}">${(PZ.fr()?[[6,"6e"],[7,"5e"],[8,"4e"],[9,"3e"],[10,"2nde"],[11,"1re"],[12,"Tle"]]:[[9,"9e"],[10,"10e"],[11,"11e"],[12,"Sec. II<small class=\"seg-sub\">Collège, MP</small>"]]).map(([g,l])=>`<button type="button" aria-pressed="${g===PZ.grade}" data-v="${g}">${l}</button>`).join("")}</div>`;
-
-function pzQuestion(){
-if(PZ.fr())return pzQuestionFR();
-const keep=demoGrade;demoGrade=PZ.grade||null;
-let q;try{q=demoQuestion();}finally{demoGrade=keep;}
-return q;
-}
-
-
-function pzTry(box){
-const q=pzQuestion(),n=NOTIONS.find((x)=>x.id===q.id),fine=window.matchMedia("(pointer: fine)").matches;
-const spec=q.spec.kind==="value"&&!q.spec.sci&&(Math.abs(q.spec.value)>=1e-3||q.spec.value===0)&&Math.abs(q.spec.value)<1e7?{...q.spec,final:true}:q.spec;
-box.innerHTML=`<div class="card tilt pz-q"><div class="qmeta"><span class="chip">${n?esc(n.label):"Question"}</span><button type="button" class="btn-ghost small" id="pzother">Une autre ↻</button></div>
-    <div class="qtext">${q.q}</div>${q.fig?`<div class="figwrap">${q.fig}</div>`:""}
-    <div class="answer"><input class="ans" id="pzans" inputmode="${fine?"text":"none"}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse…" aria-label="Ta réponse">
-    <div class="preview" id="pzprev"></div>${keypadHtml(spec)}<div class="actions"><button class="btn-primary" id="pzok">Vérifier</button></div></div>
-    <div id="pzfb"></div></div>`;
-typeset(box);
-const inp=document.getElementById("pzans"),prev=document.getElementById("pzprev"),fb=document.getElementById("pzfb");
-const show=()=>previewOf(inp,prev,q.spec);
-inp.oninput=show;bindKeypad(()=>inp,show);
-const close=()=>{inp.disabled=true;const kp=box.querySelector("#kp");if(kp)kp.remove();const ok=document.getElementById("pzok");if(ok)ok.remove();prev.remove();};
-const go=()=>{
-const v=inp.value.trim();if(!v)return;
-const r=checkAnswer(q.spec,v);
-if(r.status==="correct"){close();fb.innerHTML=`<div class="fb ok pop">✓ Juste ! Demain, une question un peu plus loin.</div><details class="par-fold"><summary>Voir la correction</summary><div class="sol">${q.sol}</div></details>`;typeset(fb);return;}
-if(r.status==="invalid"||r.status==="form"){fb.innerHTML=`<div class="fb hint pop">${escT(r.message||"Écris un nombre.")}</div>`;typeset(fb);return;}
-const d=diagnose(q,v);
-fb.innerHTML=`<div class="fb hint pop">${d?escT(d):r.status==="close"?escT(r.message||"Presque !"):"Pas tout à fait."}</div>
-      <div class="actions"><button class="btn-primary" id="pzg">On le fait ensemble</button><button class="btn-ghost" id="pzs">Voir la solution</button></div><div id="pzgb"></div>`;
-typeset(fb);
-document.getElementById("pzs").onclick=()=>{close();fb.innerHTML=`<div class="sol">${q.sol}</div>`;typeset(fb);};
-document.getElementById("pzg").onclick=()=>{close();fb.querySelector(".actions").remove();runGuide(q,document.getElementById("pzgb"),()=>{});};
-};
-document.getElementById("pzok").onclick=go;
-inp.onkeydown=(e)=>{if(e.key==="Enter")go();};
-document.getElementById("pzother").onclick=()=>pzTry(box);
-}
-
-
-function pzQuestionFR(){
-const g=PZ.grade||state.profile.grade,st=Engine.newState({system:"FR",grade:g,track:"college",minutes:5});
-Engine.autoInit(st);
-const pool=Object.keys(st.notions).filter((id)=>["vu","encours"].includes(st.notions[id].status)&&GEN[id]);
-for(let k=0;k<40&&pool.length;k++){
-const id=pool[Math.floor(Math.random()*pool.length)];
-let q;try{q=Engine.build(id,1,1+Math.floor(Math.random()*46655),st.profile);}catch(e){continue;}
-if(q&&q.spec&&q.spec.kind==="value"&&!q.parts&&q.guide&&q.guide.length)return Engine.finalize(st,id,q);
-}
-return Engine.finalize(st,"prio",Engine.build("prio",1,7));
-}
-
-const pzInstall=(who)=>{
-const u=PZ.url(),qr=PZ.qr(u);
-return`<div class="pz-install">${qr?`<div class="pz-qr" aria-label="QR code de l'application">${qr}</div>`:""}
-    <div class="stack"><p class="pz-url"><b>${esc(u.replace(/^https?:\/\//,""))}</b></p>
-    <ol class="small pz-steps"><li>Ouvrir le lien ${who==="parent"?"sur le téléphone de votre enfant":who==="prof"?"sur votre téléphone":"sur ton téléphone"} (ou scanner le QR code).</li>
-    <li><b>Android</b> : menu ⋮ → « Ajouter à l'écran d'accueil ». <b>iPhone</b> : bouton Partager → « Sur l'écran d'accueil ».</li>
-    <li>${who==="parent"?"Choisir ensemble sa classe et le chapitre en cours : c'est prêt.":who==="prof"?"Choisir une classe : vous voyez exactement ce que voient vos élèves.":"Choisis ta classe et le chapitre en cours : c'est parti."}</li></ol></div></div>`;
-};
-
-function screenDecouvrir(){
-h(`<div class="pz" id="pz" data-noloc>
-  <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
-
-  <section class="pz-s pz-hero">
-    <div class="eyebrow">${PZ.fr()?"Pour les élèves · de la 6e à la terminale":"Pour les élèves · 9e à 4e, Collège et MP"}</div>
-    <h1 class="pz-big">${APP_TAGLINE_HTML}</h1>
-    <p class="muted"><b>Environ 5 minutes par jour, juste à ton niveau.</b> Une question choisie pour toi, une correction tout de suite, et l'app t'aide étape par étape quand tu bloques.</p>
-    <div class="pz-chips pz-anim"><span>📱 sur ton téléphone</span><span>🙈 sans compte, sans nom</span><span>🆓 gratuit, sans pub</span><span>📚 ${PZ.fr()?"programmes officiels":"plan d'études genevois"}</span></div>
-    <button type="button" class="btn-primary pz-next">Essayer tout de suite ↓</button>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🎯 À toi</div><h2>Une vraie question, maintenant</h2>
-    <p class="small muted">Choisis ta classe. Réponds, ou demande « On le fait ensemble ».</p>
-    ${pzGrades("pzg1")}
-    <div id="pztry"></div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">⚙️ Comment ça marche</div><h2>L'app s'adapte à toi</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🎯 ${SEANCE_LABEL_TU}</b><p class="small">Ni trop facile, ni impossible : les questions suivent ton niveau. Chaque réussite te rapporte des <b>pépites</b> : ton travail de l'année, elles ne se perdent jamais. Ton niveau, lui, se lit en mots dans Mon butin.</p></div>
-      <div class="card flat"><b>🪜 Pas à pas</b><p class="small">Une erreur ? L'app repère le piège (« tu as pris l'angle extérieur ? ») et te guide, une étape à la fois.</p></div>
-      <div class="card flat"><b>✨ À polir</b><p class="small">Chaque question ratée devient une pépite brute qui attend sa revanche : réussis-la du premier coup, elle est polie (deux fois de suite si tu es à l'aise).</p></div>
-      <div class="card flat"><b>📝 Jour J</b><p class="small">Prépare ton évaluation : donne la date et le chapitre : chaque jour, juste ce qu'il faut réviser, plus un sujet de préparation corrigé.</p></div>
-      <div class="card flat"><b>📈 Ma progression</b><p class="small">Chaque chapitre de ton année et tes « Je sais… » : à découvrir, en cours, automatisme acquis, consolidé. Les mêmes que dans la grille de Jour J.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔥 Et pour aller plus loin</div><h2>Pas seulement des exercices</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>⛏️ La mine</b><p class="small">Le grand problème de la semaine : un vrai défi en plusieurs étapes, avec des indices si tu bloques.</p></div>
-      <div class="card flat"><b>🔍 Trésors cachés</b><p class="small">Parie d'abord, calcule ensuite : les maths cachées dans la vie de tous les jours.</p></div>
-      <div class="card flat"><b>📜 Chercheurs d'or</b><p class="small">L'histoire des maths : Zénon, Kepler, Marie Curie, John Snow… et un défi expert pour les plus motivés.</p></div>
-      <div class="card flat"><b>🔥 Ton filon</b><p class="small">Un jour, deux jours, dix jours d'affilée : une courte séance suffit pour rester sur un bon filon.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔒 Ta vie privée</div><h2>Ta progression reste chez toi</h2>
-    <ul class="plain pz-list pz-anim"><li>✅ Pas de compte, pas de nom, pas d'adresse mail.</li><li>✅ Tout est enregistré sur ton téléphone ; un code de sauvegarde pour changer d'appareil.</li>
-    <li>✅ Des statistiques anonymes seulement si tu es d'accord.</li><li>✅ Tes parents ne voient ta semaine que si <b>toi</b> tu leur envoies (et tu vois exactement ce qu'ils verront).</li></ul>
-  </section>
-
-  <section class="pz-s pz-end">
-    <div class="eyebrow">📲 Installe-la</div><h2>30 secondes, et c'est parti</h2>
-    ${pzInstall("eleve")}
-    <button type="button" class="btn-primary btn-big pz-exit">Commencer</button>
-  </section>
-  </div>`);
-const root=document.getElementById("pz"),box=document.getElementById("pztry");
-pzBind(root);
-root.querySelectorAll("#pzg1 button").forEach((b)=>(b.onclick=()=>{PZ.grade=+b.dataset.v;root.querySelectorAll("#pzg1 button").forEach((x)=>x.setAttribute("aria-pressed",x===b));pzTry(box);}));
-pzTry(box);
-}
-
-
-function pzSolve(box){
-const q=pzQuestion(),n=NOTIONS.find((x)=>x.id===q.id),G=(q.guide||[]).filter((g)=>g&&g.ask);
-const trap=q.traps&&q.traps[0]&&q.traps[0].m?q.traps[0].m:"";
-box.innerHTML=`<div class="card stack par-pb pz-q"><div class="qmeta"><span class="chip">${n?esc(n.label):"Problème"}</span><button type="button" class="btn-ghost small" id="pzother2">Un autre ↻</button></div>
-    <div class="qtext">${q.q}</div>${q.fig?`<div class="figwrap">${q.fig}</div>`:""}
-    ${Parents.ask(q,null,"votre enfant")}
-    ${G.length?`<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si votre enfant bloque.</span><div id="pzhints" class="stack"></div><button type="button" class="btn-sec small" id="pzhint">Dévoiler l'indice 1 / ${G.length}</button></div>`:""}
-    ${trap?`<div class="par-diag"><b>🔎 Un piège fréquent</b><div class="small">${escT(trap)}</div></div>`:""}
-    <details class="par-fold par-sol"><summary>🔑 La solution complète (pour vous)</summary><div class="sol">${q.sol}</div></details></div>`;
-typeset(box);
-let k=0;
-const bt=document.getElementById("pzhint");
-if(bt)bt.onclick=()=>{
-const g=G[k++],d=document.createElement("div");
-d.className="pz-hint pop small";
-d.innerHTML=`<div>${g.ask}</div>${g.sol?`<details class="par-fold"><summary class="small">Réponse de cette étape</summary><div class="small">${g.sol}</div></details>`:""}`;
-document.getElementById("pzhints").appendChild(d);typeset(d);
-if(k>=G.length)bt.remove();else bt.textContent=`Dévoiler l'indice ${k+1} / ${G.length}`;
-};
-document.getElementById("pzother2").onclick=()=>pzSolve(box);
-}
-
-function screenParents(){
-const JR=["L","M","M","J","V","S","D"],ON=[1,1,0,1,0,1,0];
-h(`<div class="pz" id="pz" data-noloc>
-  <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
-
-  <section class="pz-s pz-hero">
-    <div class="eyebrow">👪 Je suis parent</div>
-    <h1 class="pz-big">Accompagner son enfant en maths,<br><span class="mark">2 minutes</span> par semaine.</h1>
-    <p class="muted">Votre enfant s'entraîne environ 5 minutes par jour, à son niveau, sur le programme de sa classe. Vous, vous l'encouragez, et vous pouvez résoudre un problème avec lui, même sans être fort en maths.</p>
-    <div class="pz-chips pz-anim"><span>🤝 accompagner, pas surveiller</span><span>🆓 gratuit, sans compte</span><span>📚 ${PZ.fr()?"programmes officiels, de la 6e à la terminale":"plan d'études genevois, 9e → 4e, Collège et MP"}</span></div>
-    <button type="button" class="btn-primary pz-next">Voir comment ↓</button>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">📱 Côté enfant</div><h2>Environ 5 minutes par jour, juste à son niveau</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🎯 Adapté</b><p class="small">Chaque question est choisie selon ses réussites : ni trop facile, ni décourageante.</p></div>
-      <div class="card flat"><b>🏫 Relié à la classe</b><p class="small">Il indique le chapitre en cours et la date de sa prochaine évaluation : l'app le prépare jour après jour.</p></div>
-      <div class="card flat"><b>🪜 Jamais seul face à l'erreur</b><p class="small">L'app repère l'erreur et le guide étape par étape, sans donner la réponse d'emblée.</p></div>
-      <div class="card flat"><b>✨ Il revient sur ses erreurs</b><p class="small">Ses questions ratées deviennent des pépites « à polir » : il les retente avec d'autres nombres jusqu'à les réussir.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">📅 Côté parent</div><h2>Sa semaine, en un coup d'œil</h2>
-    <p class="small muted">Quand votre enfant vous envoie son lien (WhatsApp, SMS), vous voyez :</p>
-    <div class="card stack par-week pz-anim"><div class="eyebrow">📅 Exemple</div>
-      <div class="par-days">${JR.map((d,i)=>`<span class="${ON[i]?"on":""}">${d}</span>`).join("")}</div>
-      <p><b>4 jours de pratique sur 7.</b> Belle régularité !</p>
-      <p class="par-gems">${typeof NUG_IC==="string"?NUG_IC:""} Cette semaine, votre enfant a trouvé <b>38 pépites</b> et en a poli <b>2</b>.</p>
-      <div><b>Ce qui a été travaillé</b><ul class="plain par-list small"><li>• Équations du 1er degré</li><li>• Théorème de Pythagore</li></ul></div>
-      <div class="par-fete"><span>🏅</span><div><b>À fêter</b><div class="small">Une erreur corrigée : une pépite polie !</div></div></div></div>
-    <p class="small"><b>Ce que vous ne verrez pas</b> : ni notes, ni niveau, ni heures de connexion, ni liste de fautes. L'effort et les progrès, c'est tout.</p>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🤝 Résoudre ensemble</div><h2>Un problème qui lui a résisté ? Faites-le à deux.</h2>
-    <p class="small muted">Pas besoin de vous souvenir du cours : l'app vous donne les questions à poser, les indices un par un, le piège fréquent, et la solution pour vous seul. Essayez :</p>
-    ${pzGrades("pzg2")}
-    <div id="pzsolve"></div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">💡 Pour l'accompagner</div><h2>Trois gestes qui comptent</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>👏 Valoriser l'effort</b><p class="small">« Tu t'es entraîné 4 jours cette semaine, bravo » plutôt que « combien tu as eu ? ».</p></div>
-      <div class="card flat"><b>🗣️ Le laisser expliquer</b><p class="small">C'est en expliquant qu'on comprend. Faites l'élève, il fait le prof.</p></div>
-      <div class="card flat"><b>🤐 Ne pas donner la réponse</b><p class="small">Un indice, une question, puis on attend. La réponse trouvée seul vaut dix réponses données.</p></div>
-      <div class="card flat"><b>🎲 Un moment partagé</b><p class="small">Chaque semaine, un trésor caché (une question curieuse) à parier en famille et une histoire des maths à raconter.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🚀 Mise en route</div><h2>Trois étapes, une seule fois</h2>
-    <ol class="pz-list pz-anim"><li><b>Installez l'app sur son téléphone</b> (QR code ci-dessous).</li>
-    <li><b>Choisissez ensemble</b> sa classe, le chapitre en cours et la date de la prochaine évaluation.</li>
-    <li><b>Chaque semaine</b>, il vous envoie son lien : dans l'app, Mon butin → « 👪 Envoyer à mes parents ». Il voit exactement ce que vous verrez.</li></ol>
-    <p class="small muted">Plusieurs enfants ? Leurs liens se rangent côte à côte, sur votre téléphone seulement.</p>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔒 Confidentialité</div><h2>Rien ne quitte son téléphone sans lui</h2>
-    <ul class="plain pz-list pz-anim"><li>✅ Pas de compte, pas de nom, pas d'adresse mail, pas de publicité.</li><li>✅ La progression est enregistrée sur l'appareil ; le lien qu'il vous envoie est une « photo » de sa semaine, lue sur votre téléphone sans passer par un serveur.</li>
-    <li>✅ Des statistiques anonymes d'utilisation seulement avec son accord.</li></ul>
-  </section>
-
-  <section class="pz-s pz-end">
-    <div class="eyebrow">📲 Pour commencer</div><h2>L'app, sur le téléphone de votre enfant</h2>
-    ${pzInstall("parent")}
-    <div class="actions"><button type="button" class="btn-sec" id="pzgot">J'ai reçu un lien de mon enfant</button><button type="button" class="btn-ghost pz-exit">Retour à l'app</button></div>
-  </section>
-  </div>`);
-const root=document.getElementById("pz"),box=document.getElementById("pzsolve");
-pzBind(root);
-root.querySelectorAll("#pzg2 button").forEach((b)=>(b.onclick=()=>{PZ.grade=+b.dataset.v;root.querySelectorAll("#pzg2 button").forEach((x)=>x.setAttribute("aria-pressed",x===b));pzSolve(box);}));
-document.getElementById("pzgot").onclick=()=>{pzStop();location.hash="#parent";};
-pzSolve(box);
-}
-
-
-
-function pzCoverage(){
-
-
-const CH=(g,t,niv)=>({system:"CH",grade:g,track:t,...(niv?{niv}:{})});
-const P=PZ.fr()?[[6,"6e"],[7,"5e"],[8,"4e"],[9,"3e"],[10,"2nde"],[11,"1re"],[12,"Terminale"]].map(([g,l])=>[l,{system:"FR",grade:g,track:"college"}])
-:[["9e",CH(9,"college")],["10e",CH(10,"college")],["11e",CH(11,"college")],["1re Collège",CH(12,"college")],["2e Collège",CH(13,"college")],
-["3e Coll. MA1",CH(14,"college","N")],["3e Coll. MA2",CH(14,"college","R")],["4e Coll. MA1",CH(15,"college","N")],["4e Coll. MA2",CH(15,"college","R")],
-["MP 1re",CH(12,"mp")],["MP 2e",CH(13,"mp")],["MP 3e",CH(14,"mp")],["MP 4e",CH(15,"mp")]];
-
-const total=(p)=>{
-const ref=Engine.refOf(p),L=(typeof THEME_LABEL!=="undefined"&&THEME_LABEL[ref])||{};
-const pre=ref==="CO"?p.grade+"C":ref==="MATU"?"M"+(p.grade-11)+"C":ref==="FR"?{6:"C6",7:"C5",8:"C4",9:"C3",10:"2",11:"1",12:"T"}[p.grade]:null;
-
-const ma1=ref==="MATU"&&p.grade>=14&&p.niv!=="R",OT=typeof ORDRE_THEME!=="undefined"?ORDRE_THEME:{};
-const inPlan=(k)=>!ma1||NOTIONS.some((n)=>n.niv!=="R"&&["MATU","MATU_ALT","MATU_REP"].some((m)=>(OT[m]||{})[n.id]===k));
-return pre?Object.keys(L).filter((k)=>k.startsWith(pre)&&(pre!=="2"||k!=="2AU")&&inPlan(k)).length:0;
-};
-return P.map(([l,p])=>{
-let nw=0,rep=0,ch=0,tot=0;
-try{
-const c=Engine.catalog(p).filter((x)=>x.current),isNew=(x)=>(placeOf(x,p)||[0])[0]===p.grade;
-nw=c.filter(isNew).length;rep=c.length-nw;tot=total(p);
-const ref=Engine.refOf(p),pre=ref==="CO"?"CO."+p.grade+"C":ref==="MATU"?"MATU.M"+(p.grade-11)+"C":ref==="FR"?"FR."+{6:"C6",7:"C5",8:"C4",9:"C3",10:"2",11:"1",12:"T"}[p.grade]:null;
-ch=new Set(c.map((x)=>x.theme).filter((k)=>(pre?k.startsWith(pre):true))).size;
-}catch(e){}
-return[l,nw,rep,ch,tot];
-}).filter(([,n,r])=>n+r>0);
-}
-function pzLoop(){
-const N=[["🎯","Question","à son niveau"],["✍️","Réponse","résultat, pas le calcul"],["🔎","Diagnostic","le piège repéré"],["🪜","Pas à pas","une étape à la fois"],["✨","À polir","revient plus tard"]];
-const R=112,cx=170,cy=150;
-const pos=N.map((_,i)=>{const a=-Math.PI/ 2+(i*2*Math.PI)/ N.length;return[cx+R*Math.cos(a),cy+R*Math.sin(a)];});
-const arcs=pos.map(([x,y],i)=>{const[x2,y2]=pos[(i+1)%N.length],mx=(x+x2)/ 2,my=(y+y2)/ 2,k=1.18;return`<path d="M${x.toFixed(0)} ${y.toFixed(0)} Q${(cx+(mx-cx)*k).toFixed(0)} ${(cy+(my-cy)*k).toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}" class="pz-loop-arc"/>`;}).join("");
-const nodes=pos.map(([x,y],i)=>`<g class="pz-loop-n" style="--d:${i*0.15}s"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="33"/><text x="${x.toFixed(0)}" y="${(y-6).toFixed(0)}" text-anchor="middle" font-size="18">${N[i][0]}</text><text x="${x.toFixed(0)}" y="${(y+14).toFixed(0)}" text-anchor="middle" font-size="11" font-weight="700">${N[i][1]}</text></g>`).join("");
-const legend=N.map((n)=>`<li><b>${n[0]} ${n[1]}</b> : ${n[2]}</li>`).join("");
-return`<div class="pz-loop pz-anim"><svg viewBox="0 0 340 300" role="img" aria-label="Boucle d'une séance : question, réponse, diagnostic, pas à pas, pépites à polir">${arcs}${nodes}<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="13" font-weight="800" class="pz-loop-c">5 minutes</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" class="pz-loop-c">chaque jour</text></svg><ul class="plain small pz-loop-l">${legend}</ul></div>`;
-}
-
-function pzCount(root){
-const run=(el)=>{const to=+el.dataset.to,t0=performance.now(),D=900;const f=(t)=>{const k=Math.min(1,(t-t0)/ D);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString("fr-CH");if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
-const els=root.querySelectorAll(".pz-num[data-to]");
-if(!("IntersectionObserver"in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach((e)=>(e.textContent=(+e.dataset.to).toLocaleString("fr-CH")));return;}
-const io=new IntersectionObserver((es)=>es.forEach((en)=>{if(en.isIntersecting){run(en.target);io.unobserve(en.target);}}),{threshold:0.4});
-els.forEach((e)=>io.observe(e));
-}
-const PZ_COV_PROFILES_FR=[6,7,8,9,10,11,12].map((g)=>({system:"FR",grade:g,track:"college"}));
-const PZ_COV_PROFILES=[9,10,11,12,13,14,15].map((g)=>({system:"CH",grade:g,track:"college",niv:"R"})).concat([12,13,14,15].map((g)=>({system:"CH",grade:g,track:"mp"})));
-const pzCovHtml=(cov)=>{const maxN=Math.max(1,...cov.map(([,n,r])=>n+r));return cov.map(([l,n,r,ch,tot])=>`<div class="pz-cov-r"><span>${esc(l)}</span><span class="pz-cov-b"><i style="width:${Math.round((n/ maxN)*100)}%"></i><i class="rep" style="width:${Math.round((r/ maxN)*100)}%"></i></span><span class="small">${n}${r?" + "+r:""} · ${ch}${tot?" / "+tot:""} chap.</span></div>`).join("")+
-`<p class="small muted pz-cov-leg"><span class="pz-sw"></span> nouvelles notions de l'année · <span class="pz-sw rep"></span> reprises des années précédentes · chapitres du plan couverts${PZ.fr()?"":" (MA1 : niveau normal, MA2 : renforcé)"}</p>`;};
-const pzNotionCount=()=>{
-if(!PZ.fr())return NOTIONS.filter((n)=>n.CH||n.MP).length;
-const ids=new Set();PZ_COV_PROFILES_FR.forEach((p)=>{try{Engine.catalog(p).filter((c)=>c.current).forEach((c)=>ids.add(c.id));}catch(e){}});return ids.size;
-};
-function screenEnseignants(){
-const cov=pzCoverage(),nNotions=pzNotionCount(),nClasses=PZ.fr()?7:11;
-h(`<div class="pz" id="pz" data-noloc>
-  <div class="spread pz-bar">${brand}<span class="row" style="gap:6px"><button type="button" class="btn-sec small pz-play">▶ Présenter</button><button type="button" class="btn-ghost small pz-exit" aria-label="Quitter">✕</button></span></div>
-
-  <section class="pz-s pz-hero">
-    <div class="eyebrow">👩‍🏫 ${PZ.fr()?"Pour les enseignantes et enseignants · collège et lycée":"Pour les enseignantes et enseignants · secondaire I et II"}</div>
-    <h1 class="pz-big">Un entraînement quotidien,<br><span class="mark">aligné sur votre programme</span>,<br>que vos élèves font vraiment.</h1>
-    <p class="muted">Environ 5 minutes par jour sur le téléphone : des questions au niveau de chaque élève, une correction immédiate et une aide pas à pas. Pour vous, aucune préparation ni correction, et aucune donnée d'élève à gérer.</p>
-    <div class="pz-nums pz-anim"><div><span class="pz-num" id="pznn" data-to="${nNotions}">${nNotions}</span><small>notions</small></div><div><span class="pz-num" data-to="${nClasses}">${nClasses}</span><small>${PZ.fr()?"classes, de la 6e à la terminale":"classes, de la 9e à la 4e (CO, Collège, MP)"}</small></div><div><span class="pz-num" data-to="0">0</span><small>compte à créer</small></div></div>
-    <button type="button" class="btn-primary pz-next">Découvrir ↓</button>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🧠 Les principes</div><h2>Ce que la recherche recommande, en 5 minutes</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🔁 Récupérer en mémoire</b><p class="small">Répondre à une question fixe mieux que relire. Chaque séance est faite de questions, pas de lecture.</p></div>
-      <div class="card flat"><b>📆 Espacer</b><p class="small">Une notion revient plusieurs jours plus tard, au moment où elle risque de s'oublier. Les notions des années précédentes reviennent quand c'est utile.</p></div>
-      <div class="card flat"><b>🔀 Alterner</b><p class="small">Les notions sont mélangées dans une séance : l'élève doit reconnaître la méthode, pas seulement l'appliquer.</p></div>
-      <div class="card flat"><b>⚡ Corriger tout de suite</b><p class="small">La correction est immédiate et ciblée : l'app repère l'erreur typique et la nomme.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔄 Une séance</div><h2>La boucle d'une séance</h2>
-    ${pzLoop()}
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🎯 Démonstration</div><h2>Essayez comme un élève</h2>
-    <p class="small muted">Choisissez une classe et répondez. Faites exprès une erreur classique pour voir le diagnostic, puis « On le fait ensemble ».</p>
-    ${pzGrades("pzg3")}
-    <div id="pztry"></div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">📚 Votre programme</div><h2>${PZ.fr()?"Les programmes, classe par classe":"Le plan d'études, classe par classe"}</h2>
-    <p class="small muted">${PZ.fr()?"Programmes officiels : cycle 3 (2025), cycle 4 (2026 en 5e ; 2019 en 4e et 3e), lycée (2026). Notions travaillées dans l'année :":"Plan d'études romand (CO), plans du Collège de Genève et de la maturité professionnelle. Notions travaillées dans l'année :"}</p>
-    <div class="pz-cov pz-anim" id="pzcov">${pzCovHtml(cov)}</div>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>🏫 « En ce moment en classe »</b><p class="small">L'élève reconnaît son chapitre à un exercice typique : environ 2 questions sur 3 portent alors dessus.</p></div>
-      <div class="card flat"><b>📝 « Jour J »</b><p class="small">Il donne la date et le chapitre de votre évaluation : révision jour après jour, puis un sujet de préparation corrigé, avec la grille « Je sais… » (avant / test rapide / après).</p></div>
-      <div class="card flat"><b>📈 « Ma progression »</b><p class="small">Les chapitres de l'année, et pour chacun les « Je sais… » ${PZ.fr()?"du programme":"du plan d'études"} avec leur état : à découvrir, en cours, automatisme acquis, consolidé.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🪜 Différenciation</div><h2>Chaque élève à son niveau, sans rien régler</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>📈 Quatre niveaux par notion</b><p class="small">De l'automatisme au défi. Le niveau de l'élève (son Mathélo) suit ses réponses, et les questions aussi.</p></div>
-      <div class="card flat"><b>🧩 Élève en difficulté</b><p class="small">Le diagnostic, puis le pas à pas, le rappel de cours et une leçon active à manipuler. Il retente avec d'autres nombres.</p></div>
-      <div class="card flat"><b>🚀 Élève rapide</b><p class="small">Des défis de niveau 4, le grand problème de la semaine (« La mine »), les maths cachées (« Trésors cachés ») et l'histoire des maths (« Chercheurs d'or »).</p></div>
-      <div class="card flat"><b>🧮 Le résultat, pas le calcul</b><p class="small">Quand c'est le calcul qu'on évalue, l'élève tape le résultat sur un clavier sans opérations : la calculatrice ne fait pas le travail à sa place.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">✅ Qualité</div><h2>Des questions vérifiées, jamais deux fois les mêmes</h2>
-    <ul class="plain pz-list pz-anim"><li>🎲 <b>Valeurs tirées au hasard</b> dans des plages choisies : jamais de cas trivial (0, 1, réponse déjà dans l'énoncé).</li>
-    <li>📏 <b>Niveau calé sur les vraies évaluations</b> de chaque classe, notion par notion.</li>
-    <li>🤖 <b>Des tests automatiques</b> avant chaque mise à jour, et un élève-robot qui parcourt toutes les classes : textes, figures, réponses acceptées, affichage sur téléphone.</li>
-    <li>👍 <b>Les élèves jugent</b> : un pouce et un commentaire sur chaque question, lus et traités.</li></ul>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🔒 Données</div><h2>Rien à déclarer, rien à gérer</h2>
-    <ul class="plain pz-list pz-anim"><li>✅ Ni compte, ni nom, ni adresse mail. La progression reste sur le téléphone de l'élève.</li>
-    <li>✅ Des statistiques anonymes d'usage, seulement avec l'accord de l'élève, qu'il peut couper.</li>
-    <li>✅ Pas de publicité, pas de service tiers. Les polices et les formules sont servies par le site de l'app.</li>
-    <li>✅ Les parents ne voient la semaine de l'enfant que s'il la leur envoie.</li></ul>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🧭 Honnêtement</div><h2>Ce que l'app ne fait pas</h2>
-    <div class="pz-grid pz-anim">
-      <div class="card flat"><b>Remplacer le cours</b><p class="small">Elle entraîne ce qui a été vu en classe ; elle n'introduit pas une notion à votre place.</p></div>
-      <div class="card flat"><b>Noter vos élèves</b><p class="small">Pas de note ni de classement. Les pépites (le travail de l'année, elles ne se perdent jamais) sont le seul score de l'élève ; son niveau est dit en mots (« en bonne voie », « solide »…) dans Mon butin. Pas une évaluation.</p></div>
-      <div class="card flat"><b>Suivre une classe</b><p class="small">Il n'y a pas de tableau de bord enseignant : sans compte, aucune donnée nominative ne remonte.</p></div>
-      <div class="card flat"><b>Tout évaluer</b><p class="small">Constructions, raisonnements rédigés et démonstrations restent l'affaire de la classe.</p></div>
-    </div>
-  </section>
-
-  <section class="pz-s">
-    <div class="eyebrow">🚀 En classe</div><h2>Lancer l'app avec une classe</h2>
-    <ol class="pz-list pz-anim"><li><b>Présentez-la</b> avec la page élèves, projetable avec son QR code : <a href="#decouvrir">…/#decouvrir</a>.</li>
-    <li><b>Installez-la ensemble</b> en 5 minutes : classe, chapitre en cours, date de la prochaine évaluation.</li>
-    <li><b>Rappelez-la</b> au début d'un chapitre et une semaine avant chaque évaluation.</li>
-    <li><b>Informez les familles</b> avec la page parents : <a href="#parents">…/#parents</a>.</li></ol>
-  </section>
-
-  <section class="pz-s pz-end">
-    <div class="eyebrow">📲 Pour l'essayer</div><h2>Ouvrez-la sur votre téléphone</h2>
-    ${pzInstall("prof")}
-    <div class="actions"><button type="button" class="btn-primary pz-exit">Essayer l'app</button></div>
-  </section>
-  </div>`);
-const root=document.getElementById("pz"),box=document.getElementById("pztry");
-pzBind(root);pzCount(root);
-
-if(typeof window.ensurePacks==="function")(PZ.fr()?PZ_COV_PROFILES_FR:PZ_COV_PROFILES).reduce((pr,p)=>pr.then(()=>window.ensurePacks(p)).catch(()=>{}),Promise.resolve()).then(()=>{
-if(location.hash!=="#enseignants")return;
-const el=document.getElementById("pzcov");if(el)el.innerHTML=pzCovHtml(pzCoverage());
-const nn=document.getElementById("pznn");if(nn){nn.dataset.to=pzNotionCount();nn.textContent=(+nn.dataset.to).toLocaleString("fr-CH");}
-});
-root.querySelectorAll("#pzg3 button").forEach((b)=>(b.onclick=()=>{PZ.grade=+b.dataset.v;root.querySelectorAll("#pzg3 button").forEach((x)=>x.setAttribute("aria-pressed",x===b));pzTry(box);}));
-pzTry(box);
-}
+__reg(Object.keys(L11).filter((k)=>!__L0.has(k)),Object.keys(T11).filter((k)=>!__T0.has(k)));
+})();
 

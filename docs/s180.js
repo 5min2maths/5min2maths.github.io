@@ -2,346 +2,352 @@
 
 
 
+
+
+
 (function(){
-if(typeof ACTIVE==="undefined")return;
-const nb=(v)=>String(+(+v).toFixed(4)).replace(".",",").replace("-","−");
+
+
+const nb=(v)=>{const s=String(+(+v).toFixed(4));const[i,d]=s.replace("-","").split(".");return(v<0?"−":"")+i.replace(/\B(?=(\d{3})+(?!\d))/g,"'")+(d?","+d:"");};
+const ok=(good,low)=>(good?'<b class="act-ok">✓ juste</b>':low?"trop petit":"trop grand");
 const svg=(w,h,g,lab)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
-const T=(x,y,s,a="middle",sz=12,cls="f-txt")=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
-const L=(x1,y1,x2,y2,cls="f-line",w=1.6,dash)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" class="${cls}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}/>`;
-const Pg=(pts,cls,ex="")=>`<polygon points="${pts.map((p)=>p.map((v)=>(+v).toFixed(1)).join(",")).join(" ")}" class="${cls}"${ex}/>`;
-const dot=(x,y,cls="f-dot",r=5)=>`<circle cx="${(+x).toFixed(1)}" cy="${(+y).toFixed(1)}" r="${r}" class="${cls}"/>`;
-const plain=(h)=>`<div class="act-out">${h}</div>`;
+const T=(x,y,s,a="middle",sz=12,cls="f-txt")=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L=(x1,y1,x2,y2,cls="f-line",w=1.6,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash?` stroke-dasharray="${dash}"`:""}/>`;
+const plain=(html)=>`<div class="act-out">${html}</div>`;
+const Q=(x)=>(x===null||x===undefined?"?":nb(x));
+const QC=(x)=>(x===null||x===undefined?"f-txt f-accent":"f-txt");
 
 
-let UID=0;
-const graph=(o)=>{
-const W=320,m=8,H=o.H||220,[x0,x1]=o.xr,[y0,y1]=o.yr,X=(v)=>m+((v-x0)/(x1-x0))*(W-2*m),Y=(v)=>H-m-((v-y0)/(y1-y0))*(H-2*m),id="fra"+ ++UID;
-let g="",c="";
-for(let v=Math.ceil(x0/ o.gx)*o.gx;v<=x1+1e-9;v+=o.gx)g+=L(X(v),Y(y0),X(v),Y(y1),"f-grid",0.7);
-for(let v=Math.ceil(y0/ o.gy)*o.gy;v<=y1+1e-9;v+=o.gy)g+=L(X(x0),Y(v),X(x1),Y(v),"f-grid",0.7);
-const ya=Math.min(Math.max(0,y0),y1),xa=Math.min(Math.max(0,x0),x1);
-g+=L(X(x0),Y(ya),X(x1),Y(ya),"f-line",1.2)+L(X(xa),Y(y0),X(xa),Y(y1),"f-line",1.2);
-for(let v=Math.ceil(x0/ o.lx)*o.lx;v<=x1+1e-9;v+=o.lx)if(Math.abs(v)>1e-9)g+=T(X(v),Math.min(Y(ya)+13,H-2),nb(+v.toFixed(4)),"middle",10,"f-txt f-tick");
-for(let v=Math.ceil(y0/ o.ly)*o.ly;v<=y1+1e-9;v+=o.ly)if(Math.abs(v)>1e-9)g+=T(Math.max(X(xa)-4,22),Y(v)+3.5,nb(+v.toFixed(4)),"end",10,"f-txt f-tick");
-for(const[P,cls,op]of o.polys||[])c+=`<polygon points="${P.map(([x,y])=>X(x).toFixed(1)+","+Y(Math.max(y0,Math.min(y1,y))).toFixed(1)).join(" ")}" class="${cls||"f-fill2"}" style="stroke:none;opacity:${op||0.6}"/>`;
-for(const F of o.fns||[]){let d="",pen=false;const a=Math.max(x0,F.from??x0),b=Math.min(x1,F.to??x1);
-for(let i=0;i<=240;i++){const x=a+((b-a)*i)/ 240,y=F.f(x);if(!isFinite(y)||y<y0-2*(y1-y0)||y>y1+2*(y1-y0)){pen=false;continue;}d+=(pen?"L":"M")+X(x).toFixed(1)+","+Y(y).toFixed(1)+" ";pen=true;}
-c+=`<path d="${d}" class="${F.cls||"f-blue"}" fill="none" stroke-width="2.4"/>`;}
-for(const[xa2,ya2,xb,yb,cls,w,dash]of o.segs||[])c+=L(X(xa2),Y(ya2),X(xb),Y(yb),cls||"f-line",w||2,dash);
-let p="";for(const[x,y,lab,cls]of o.pts||[]){p+=dot(X(x),Y(y),cls||"f-dot",4.5);if(lab)p+=T(X(x)+8,Y(y)-7,lab,"start",12);}
-return svg(W,H,`<defs><clipPath id="${id}"><rect x="${m}" y="${m}" width="${W-2*m}" height="${H-2*m}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${c}</g>${p}`,o.lab||"repère");
+const hunt=(o)=>Object.assign(hunt0(o),{o,mk:hunt0});
+const hunt0=(o)=>(box,onWin)=>{
+let x=null,step=0;
+const draw=()=>{
+const s=Math.min(step,o.wins.length-1),fig=x===null?(o.blank?o.blank(s):""):o.show(x,s);
+const lab=typeof o.label==="function"?o.label(s):o.label||"Ta réponse";
+box.innerHTML=fig+actAnswerHtml(lab)+(o.note?`<div class="small muted">${o.note}</div>`:"");
+const inp=box.querySelector(".act-in");
+const go=()=>{
+const raw=String(inp.value).replace(/π|pi/gi,"").replace(/['’\s]/g,"").replace(/,/g,".").replace("−","-");
+const v=Number(raw.replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/,(m,u,w)=>String(u/ w)));
+if(raw===""||!isFinite(v)){$hint(box,"Tape un nombre.");return;}
+x=v;draw();if(!check())$hint(box,o.miss||"Pas encore : regarde la figure, puis recalcule.");
 };
-
-
-const slide=(o)=>(box,onWin)=>{
-let step=0,st=null,done=false;
-const start=()=>{
-st=Object.assign({},o.init(step));
-const cs=o.ctl(step);
-box.innerHTML=`<div class="s2c-fig"></div>`+cs.map((c)=>`<label class="dyn-ctl"><span class="small">${c.lab} : <b class="s2c-v" data-k="${c.k}"></b></span><input type="range" data-k="${c.k}" min="${c.min}" max="${c.max}" step="${c.step||1}" value="${st[c.k]}" aria-label="${c.lab}"></label>`).join("")+
-`<div class="act-out s2c-out" aria-live="polite"></div><div class="small muted">${(typeof o.note==="function"?o.note(step):o.note)||"Fais glisser "+(cs.length>1?"les curseurs":"le curseur")+" : on vérifie quand tu lâches."}</div>`;
-box.querySelectorAll('input[type="range"]').forEach((inp)=>{
-inp.oninput=()=>{if(done)return;st[inp.dataset.k]=+inp.value;refresh();};
-inp.onchange=()=>{if(done)return;st[inp.dataset.k]=+inp.value;refresh();check();};
-});
-refresh();
+actAnswerBind(box,go);
 };
-const refresh=()=>{
-box.querySelector(".s2c-fig").innerHTML=o.fig(st,step);
-box.querySelectorAll(".s2c-v").forEach((b)=>(b.textContent=o.fmt?o.fmt(b.dataset.k,st[b.dataset.k],step):nb(st[b.dataset.k])));
-box.querySelector(".s2c-out").innerHTML=o.out(st,step);
+const check=()=>{if(step>=o.wins.length)return false;const m=o.wins[step](x);if(m){onWin(step,m);step++;x=null;draw();return true;}return false;};
+draw();
 };
-const check=()=>{
-if(done)return;
-const mm=o.goal[step](st);
-if(!mm){const t=o.miss&&o.miss(st,step);if(t)$hint(box,t);else{const el=box.querySelector(".act-hint");if(el)el.textContent="";}return;}
-onWin(step,mm);step++;
-if(step<o.goal.length)start();else done=true;
-};
-start();
-};
-const near=(a,b,t=1e-9)=>Math.abs(a-b)<=t;
+const W=(target,msg)=>(x)=>(Math.abs(x-target)<1e-9?msg:"");
+
+const box3=(x,y,w,h,dx,dy,cls="f-fill2")=>`<polygon points="${x},${y-h} ${x+w},${y-h} ${x+w+dx},${y-h+dy} ${x+dx},${y-h+dy}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
++`<polygon points="${x+w},${y} ${x+w+dx},${y+dy} ${x+w+dx},${y-h+dy} ${x+w},${y-h}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
++`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" class="${cls}" stroke="var(--ink)" stroke-width="1.2"/>`;
+
+const P=(cx,cy,r,a)=>[+(cx+r*Math.cos((a*Math.PI)/ 180)).toFixed(1),+(cy-r*Math.sin((a*Math.PI)/ 180)).toFixed(1)];
 
 
 
-const grid=(o)=>{const s=22,W=o.cols*s+24,H=o.rows*s+24,gx=(x)=>12+x*s,gy=(y)=>12+(o.rows-y)*s;let g="";
-for(let i=0;i<=o.cols;i++)g+=L(gx(i),gy(0),gx(i),gy(o.rows),"f-grid",0.9);
-for(let j=0;j<=o.rows;j++)g+=L(gx(0),gy(j),gx(o.cols),gy(j),"f-grid",0.9);
-if(o.v!==undefined)g+=L(gx(o.v),gy(0)+6,gx(o.v),gy(o.rows)-6,"f-accent",2.4,"7 4")+T(gx(o.v)+5,gy(o.rows)+3,"(d)","start",12,"f-accent f-txt");
-if(o.h!==undefined)g+=L(gx(0)-6,gy(o.h),gx(o.cols)+6,gy(o.h),"f-accent",2.4,"7 4")+T(gx(o.cols)-3,gy(o.h)-5,"(d)","end",12,"f-accent f-txt");
-for(const[a,b]of o.segs||[])g+=L(gx(a[0]),gy(a[1]),gx(b[0]),gy(b[1]),"f-line",1.2,"3 3");
-for(const[x,y,nm,cls]of o.pts)g+=dot(gx(x),gy(y),cls)+T(gx(x)+7,gy(y)-7,nm,"start",13);
-return svg(W,H,g,o.lab||"quadrillage");};
+const roue=()=>{const r=26,cx=40,cy=56,u=Math.PI*2*r;let g=L(10,cy+r,315,cy+r);
+g+=`<circle cx="${cx}" cy="${cy}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="2"/>`+L(cx-r,cy,cx+r,cy,"f-accent",2)+T(cx,cy-6,"70 cm","middle",11);
+g+=`<circle cx="${cx+u}" cy="${cy}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+g+=`<path d="M${cx},${cy+r+12} H${cx+u}" class="f-accent" stroke-width="2" fill="none"/>`+L(cx,cy+r+7,cx,cy+r+17,"f-accent",2)+L(cx+u,cy+r+7,cx+u,cy+r+17,"f-accent",2)+T(cx+u/ 2,cy+r+28,"1 tour = ?","middle",12,"f-txt f-accent");
+return svg(320,118,g,"roue de 70 cm de diamètre qui fait un tour");};
 
-const cubes=(h)=>{const nx=h.length,ny=h[0].length,s=28,k=0.42*s,P=(x,y,z)=>[x*s+y*k,-z*s-y*k],Hm=4;
-const[a]=P(0,0,0),[b]=P(nx,ny,0),top=P(0,ny,Hm)[1],ox=(320-(b-a))/ 2-a,oy=10-top,Q=(x,y,z)=>{const[u,v]=P(x,y,z);return[ox+u,oy+v];};
-let g="";
-for(let y=ny-1;y>=0;y--)for(let x=0;x<nx;x++)for(let z=0;z<h[x][y];z++){
-g+=Pg([Q(x,y,z),Q(x+1,y,z),Q(x+1,y,z+1),Q(x,y,z+1)],"f-shape",' stroke-width="1.3"');
-g+=Pg([Q(x,y,z+1),Q(x+1,y,z+1),Q(x+1,y+1,z+1),Q(x,y+1,z+1)],"f-shape2",' stroke-width="1.3"');
-g+=Pg([Q(x+1,y,z),Q(x+1,y+1,z),Q(x+1,y+1,z+1),Q(x+1,y,z+1)],"f-shape",' style="fill:var(--blue);fill-opacity:.5" stroke-width="1.3"');}
-return svg(320,Math.round(oy+6),g,"empilement de cubes");};
-const faceView=(f)=>{const s=20;let g="";f.forEach((z,x)=>{for(let k=0;k<z;k++)g+=`<rect x="${110+x*s}" y="${8+(3-k)*s}" width="${s}" height="${s}" class="f-shape2"/>`;});return svg(320,100,g+T(100,70,"vue de face","end",11),"vue de face à obtenir");};
+const disc=(s)=>{const cx=160,cy=78,R=62;let g="";
+if(s===0)g=`<circle cx="${cx}" cy="${cy}" r="${R}" class="f-soft" stroke="var(--ink)" stroke-width="2.4"/>`+L(cx,cy,cx+R,cy,"f-accent",2)+T(cx+R/ 2,cy-6,"6 cm")+`<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`;
+else if(s===1)g=`<circle cx="${cx}" cy="${cy}" r="${R}" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`+L(cx-R,cy,cx+R,cy,"f-accent",2)+T(cx,cy-6,"30 cm")+`<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`;
+else{const cy2=120,R2=92,[ax,ay]=P(cx,cy2,R2,30),[bx,by]=P(cx,cy2,R2,150),[lx,ly]=P(cx,cy2,R2/ 2,30);
+g=`<path d="M${cx-R2},${cy2} A${R2} ${R2} 0 0 1 ${cx+R2},${cy2}" class="f-line" fill="none" stroke-dasharray="4 3" stroke-width="1"/>`
++`<path d="M${cx},${cy2} L${ax},${ay} A${R2} ${R2} 0 0 0 ${bx},${by} Z" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`
++`<path d="M${P(cx,cy2,18,30)} A18 18 0 0 0 ${P(cx,cy2,18,150)}" class="f-accent" fill="none" stroke-width="1.6"/>`+T(cx,cy2-24,"120°","middle",11)
++T(lx+8,ly+12,"9 m","start")+`<circle cx="${cx}" cy="${cy2}" r="3" class="f-dot"/>`+T(cx,cy2+15,"arroseur","middle",10);}
+return svg(320,s===2?142:156,g,["cercle de rayon 6 cm","pizza de 30 cm de diamètre","secteur de 120° et de rayon 9 m"][s]);};
+
+const triDev=()=>svg(320,130,`<polygon points="60,110 260,110 110,20" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`+L(110,20,110,110,"f-accent",2,"5 4")+`<rect x="110" y="100" width="10" height="10" fill="none" class="f-line" stroke-width="1"/>`
++T(160,126,"8 cm")+T(116,72,"h = ?","start",12,"f-txt f-accent")+T(178,102,"aire 24 cm²","middle",11),"triangle d'aire 24 cm² et de base 8 cm");
+
+const dimFig=(s,x)=>{let g;
+if(s===0)g=`<rect x="40" y="30" width="240" height="84" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`+T(160,22,"longueur = "+Q(x)+" m","middle",12,QC(x))+T(32,76,"7 m","end")+T(160,78,"aire 84 m²");
+else if(s===1)g=`<polygon points="120,10 120,130 220,130" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`+L(120,10,120,130,"f-accent",2)+T(112,74,"h = "+Q(x)+" m","end",12,QC(x))+T(170,146,"base 5 m")+T(150,112,"15 m²","start",11);
+else g=`<polygon points="40,120 280,120 230,30 70,30" class="f-fill2" stroke="var(--ink)" stroke-width="1.6"/>`+L(100,30,100,120,"f-accent",2,"5 4")+T(160,22,"b = 7 cm")+T(160,138,"B = 11 cm")+T(108,80,"h = "+Q(x)+" cm","start",12,QC(x))+T(200,104,"aire 45 cm²","middle",11);
+return svg(320,150,g,["potager rectangulaire","voile triangulaire","trapèze"][s]);};
+
+const piece=()=>svg(320,140,box3(70,125,150,90,70,-40,"f-fill2")+T(145,138,"5 m")+T(270,118,"4 m","start")+T(62,84,"3 m","end")+T(145,84,"4 murs à peindre","middle",11),"pièce de 5 m sur 4 m, haute de 3 m");
+
+
+const latFig=(s)=>{let g="";
+if(s===0){const A=[14,104],B=[50,104],C=[32,73],d=[64,-40],m=(p)=>[p[0]+d[0],p[1]+d[1]];
+g+=`<polygon points="${m(A)} ${m(B)} ${m(C)}" class="f-line" fill="none" stroke-width="1" stroke-dasharray="3 3"/>`+L(...A,...m(A),"f-line",1,"3 3")
++`<polygon points="${C} ${m(C)} ${m(B)} ${B}" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/><polygon points="${A} ${B} ${C}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`+L(...C,...m(C),"f-line",1.2)
++T(32,120,"4 cm","middle",10)+T(88,92,"20 cm","start",10);
+for(let k=0;k<3;k++)g+=`<rect x="${140+k*46}" y="12" width="46" height="110" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/>`+T(163+k*46,136,"4 cm","middle",10);
+g+=T(284,70,"20 cm","start",10)+T(110,128,"déplié →","middle",11);return svg(320,142,g,"boîte en prisme et ses trois faces latérales dépliées");}
+const y0=s===2?44:28;
+g+=`<path d="M36,${y0} V${y0+80} A26 7 0 0 0 88,${y0+80} V${y0}" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/><ellipse cx="62" cy="${y0}" rx="26" ry="7" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`+L(62,y0,88,y0,"f-accent",1.6)+T(75,y0-10,"4 cm","middle",10)+T(30,y0+44,"11 cm","end",10);
+g+=`<rect x="112" y="${y0}" width="196" height="80" class="f-fill2" stroke="var(--ink)" stroke-width="1.4"/>`+T(210,y0+44,"étiquette déroulée","middle",11)+T(116,y0+44,"11 cm","start",10)+T(210,y0+96,"longueur = périmètre du disque","middle",10);
+if(s===2)g+=`<circle cx="210" cy="22" r="17" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/><circle cx="210" cy="164" r="17" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`+T(234,26,"fond","start",10)+T(234,168,"couvercle","start",10);
+return svg(320,s===2?186:132,g,s===2?"cylindre déplié avec ses deux disques":"cylindre et son étiquette déroulée");};
+
+const aquarium=()=>svg(320,140,box3(80,128,140,100,56,-24,"f-soft")+`<rect x="80" y="44" width="140" height="84" class="f-fill2" fill-opacity=".7"/>`+`<rect x="80" y="28" width="140" height="100" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`
++T(150,140,"50 cm","middle",11)+T(256,114,"30 cm","start",11)+T(72,82,"40 cm","end",11),"aquarium de 50 cm sur 30 cm sur 40 cm");
+
+const volFig=(s)=>{let g="";
+if(s===0){const k=14,y=128,dx=40,dy=-20;g+=box3(40,y,5*k,3*k,dx,dy)+box3(40+5*k,y,5*k,5*k,dx,dy,"f-fill")+box3(40+10*k,y,5*k,2*k,dx,dy);
+g+=T(40+2.5*k,y-1.5*k+4,"3 dm","middle",10)+T(40+7.5*k,y-2.5*k+4,"5 dm","middle",10,"f-on")+T(40+12.5*k,y-k+4,"2 dm","middle",10)+T(40+7.5*k,y+14,"5 dm chacun","middle",10)+T(40+15*k+dx/ 2+6,y+dy/ 2,"4 dm","start",10);
+return svg(320,146,g,"podium de trois pavés");}
+if(s===1){const x=50,y=130,w=120,h=54,t=36,dx=110,dy=-38;
+g+=`<polygon points="${x+w/ 2},${y-h-t} ${x+w/ 2+dx},${y-h-t+dy} ${x+w+dx},${y-h+dy} ${x+w},${y-h}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
++`<polygon points="${x+w},${y} ${x+w+dx},${y+dy} ${x+w+dx},${y-h+dy} ${x+w},${y-h}" class="f-soft" stroke="var(--ink)" stroke-width="1.2"/>`
++`<polygon points="${x},${y} ${x+w},${y} ${x+w},${y-h} ${x+w/ 2},${y-h-t} ${x},${y-h}" class="f-fill2" stroke="var(--ink)" stroke-width="1.2"/>`+L(x,y-h,x+w,y-h,"f-line",1,"4 3")+L(x+w/ 2,y-h,x+w/ 2,y-h-t,"f-accent",1.6,"4 3");
+g+=T(x+w/ 2,y+14,"6 m","middle",11)+T(x-6,y-h/ 2+4,"3 m","end",11)+T(x+w/ 2+5,y-h-t/ 2+6,"2 m","start",11)+T(x+w+dx/ 2+8,y+dy/ 2+8,"10 m","start",11);
+return svg(320,150,g,"maison : pavé surmonté d'un toit en prisme");}
+g+=box3(40,110,200,50,50,-30,"f-soft")+`<rect x="40" y="76" width="200" height="34" class="f-fill2"/>`+`<rect x="40" y="60" width="200" height="50" fill="none" stroke="var(--ink)" stroke-width="1.4"/>`
++T(140,124,"8 m","middle",11)+T(270,96,"4 m","start",11)+T(34,97,"1,5 m","end",11)+T(140,96,"eau","middle",11);
+return svg(320,132,g,"piscine de 8 m sur 4 m remplie sur 1,5 m");};
 
 Object.assign(ACTIVE,{
-
-symax:{
-retiens:{regle:"Le symétrique \\(A'\\) de \\(A\\) par rapport à \\((d)\\) est sur la perpendiculaire à \\((d)\\) passant par \\(A\\), à la même distance de \\((d)\\), de l'autre côté : \\((d)\\) est la médiatrice de \\([AA']\\).",
-exemple:["Axe vertical : \\(A\\) à 3 carreaux à gauche de \\((d)\\), \\(A'\\) à 3 carreaux à droite, sur la même ligne.","Axe horizontal : \\(A\\) à 2 carreaux au-dessus, \\(A'\\) à 2 carreaux au-dessous, sur la même colonne."],
-piege:"On ne fait pas glisser le point le long de l'axe : \\(A'\\) reste sur la perpendiculaire à \\((d)\\)."},
-predict:{q:"A est à 3 carreaux à gauche d'un axe de symétrie (d), vertical. Où est son symétrique A' ?",choices:["3 carreaux à droite de (d), même ligne","6 carreaux à droite de (d)","3 carreaux au-dessous de A"],good:0,
-why:"On plie le long de (d) : A vient se poser à la même distance de l'axe, de l'autre côté, sur la même ligne."},
-defis:["Place A', le symétrique de A par rapport à l'axe de symétrie (d), vertical.","Même chose avec un axe de symétrie horizontal."],
-play:slide({
-ctl:()=>[{k:"x",lab:"Colonne de A'",min:0,max:12},{k:"y",lab:"Ligne de A'",min:0,max:8}],
-init:(s)=>(s?{x:4,y:4}:{x:6,y:2}),
-fig:(st,s)=>grid(s?{cols:12,rows:8,h:3,pts:[[8,6,"A"],[st.x,st.y,"A'","f-fill"]],segs:[[[8,6],[st.x,st.y]]],lab:"point A, axe horizontal et point A'"}:{cols:12,rows:8,v:5,pts:[[2,5,"A"],[st.x,st.y,"A'","f-fill"]],segs:[[[2,5],[st.x,st.y]]],lab:"point A, axe vertical et point A'"}),
-out:(st,s)=>s?"A est à <b>3</b> carreaux au-dessus de (d). A' est à "+nb(Math.abs(st.y-3))+" carreau(x) "+(st.y>=3?"au-dessus":"au-dessous")+(st.x===8?", sur la même colonne.":", pas sur la même colonne que A.")
-:"A est à <b>3</b> carreaux à gauche de (d). A' est à "+nb(Math.abs(st.x-5))+" carreau(x) "+(st.x>=5?"à droite":"à gauche")+(st.y===5?", sur la même ligne.":", pas sur la même ligne que A."),
-goal:[(st)=>(st.x===8&&st.y===5?"A' est à 3 carreaux à droite de (d), sur la même ligne que A : (d) coupe [AA'] en son milieu, à angle droit.":""),
-(st)=>(st.x===8&&st.y===0?"A' est à 3 carreaux au-dessous de (d), sur la même colonne que A.":"")],
-miss:(st,s)=>(s?(st.x!==8?"A' doit rester sur la colonne de A (perpendiculaire à l'axe).":"Même distance à l'axe que A, de l'autre côté."):(st.y!==5?"A' doit rester sur la ligne de A (perpendiculaire à l'axe).":"Même distance à l'axe que A, de l'autre côté.")),
-}),
+disque:{
+predict:{q:"Une roue de vélo a un diamètre de 70 cm. Quand elle fait un tour complet, le vélo avance d'environ…",fig:roue(),choices:["70 cm","2,2 m","1,4 m"],good:1,
+why:"Le vélo avance de la longueur du cercle : un peu plus de 3 fois le diamètre. Ce nombre, c'est π ≈ 3,14 : π · 70 ≈ 220 cm, soit 2,2 m."},
+defis:["Un cercle a un rayon de 6 cm. Son périmètre vaut … π cm. Tape le nombre devant π.","L'aire d'un disque vaut π · r². Une pizza a 30 cm de diamètre : son aire vaut … π cm².","Un arroseur tourne de 120° et arrose jusqu'à 9 m. Aire arrosée : … π m² ?"],
+play:hunt({ask:true,label:"Nombre devant π",
+blank:(s)=>disc(s),
+show:(x,s)=>disc(s)+plain(["Longueur du cercle : π · diamètre = π · (2 · 6)","Rayon : 30 ÷ 2 = 15 cm ; aire : π · 15²","120° sur 360° : c'est "+"1/3 du disque ; disque entier : π · 9² = 81π"][s]+"<br>tu proposes <b>"+nb(x)+"π</b> → "+ok(Math.abs(x-[12,225,27][s])<1e-9,x<[12,225,27][s])),
+miss:"Pas encore : relis le calcul sous la figure.",
+wins:[W(12,"Périmètre : π · 12 = 2 · π · 6 = 12π cm ≈ 37,7 cm."),W(225,"r = 15 cm : π · 15² = 225π cm² ≈ 706,9 cm². Avec le diamètre (π · 30²), on aurait 4 fois trop !"),W(27,"120/360 = 1/3 : 81π ÷ 3 = 27π m² ≈ 84,8 m².")]}),
 },
-
-mediatrice:{
-retiens:{regle:"Un point \\(M\\) est sur la médiatrice de \\([AB]\\) exactement quand \\(MA = MB\\). La médiatrice est la perpendiculaire à \\([AB]\\) en son milieu.",
-exemple:["\\(A\\) en 2, \\(B\\) en 8 : les points à égale distance de \\(A\\) et de \\(B\\) sont sur la droite verticale qui passe par 5.","\\(A\\) en 1, \\(B\\) en 7 : médiatrice en 4."],
-piege:"Le point doit être à égale distance des deux extrémités, à n'importe quelle hauteur : la médiatrice est une droite, pas un seul point."},
-predict:{q:"A est en 2 et B en 8 sur une droite graduée. Les points à égale distance de A et de B sont…",choices:["sur la perpendiculaire en 5","seulement le point 5","sur la droite (AB)"],good:0,
-why:"Tous les points de la perpendiculaire à [AB] en son milieu (5) sont à égale distance de A et de B : c'est la médiatrice."},
-defis:["Déplace M (à 4 unités au-dessus de l'axe) pour que MA = MB.","Même chose avec A en 1, B en 7 et M à 3 unités au-dessus."],
-play:slide({
-ctl:()=>[{k:"x",lab:"Abscisse de M",min:0,max:10,step:0.5}],
-init:(s)=>({x:s?6:2}),
-fig:(st,s)=>{const A=s?1:2,B=s?7:8,h=s?3:4;return graph({xr:[-0.5,10.5],yr:[-1,5],gx:1,gy:1,lx:1,ly:1,H:200,segs:[[A,0,B,0,"f-line",3],[A,0,st.x,h,"f-blue",2],[B,0,st.x,h,"f-blue",2]],pts:[[A,0,"A"],[B,0,"B"],[st.x,h,"M","f-fill"]],lab:"segment AB et point M"});},
-out:(st,s)=>{const A=s?1:2,B=s?7:8,h=s?3:4,ma=Math.hypot(st.x-A,h),mb=Math.hypot(st.x-B,h);return"MA ≈ <b>"+nb(+ma.toFixed(2))+"</b> · MB ≈ <b>"+nb(+mb.toFixed(2))+"</b>"+(near(ma,mb)?" : égales":"");},
-goal:[(st)=>(st.x===5?"MA = MB = √(3² + 4²) = 5 : M est sur la perpendiculaire à [AB] en son milieu (5), la médiatrice.":""),
-(st)=>(st.x===4?"M est au-dessus du milieu 4 de [AB] : MA = MB. Quelle que soit la hauteur, la médiatrice passe par le milieu.":"")],
-miss:(st)=>"Rapproche M du point de l'axe qui est à mi-chemin entre A et B.",
-}),
+grandmanq:{
+predict:{q:"Un triangle a une aire de 24 cm² et une base de 8 cm. Sa hauteur mesure…",fig:triDev(),choices:["3 cm","6 cm","16 cm"],good:1,
+why:"Aire = base · hauteur ÷ 2, donc 8 · h ÷ 2 = 24. On défait le calcul : 8 · h = 48, puis h = 48 ÷ 8 = 6 cm. 24 ÷ 8 = 3 oublie le ÷ 2."},
+defis:["Un potager rectangulaire de 84 m² est large de 7 m. Quelle est sa longueur (en m) ?","Une voile triangulaire a une aire de 15 m² et une base de 5 m. Sa hauteur (en m) ?","Aire d'un trapèze : (B + b) · h ÷ 2. Aire 45 cm², bases 11 cm et 7 cm. Hauteur (en cm) ?"],
+play:hunt({ask:true,label:"Longueur cherchée",
+blank:(s)=>dimFig(s,null),
+show:(x,s)=>dimFig(s,x)+plain(["7 · "+nb(x)+" = <b>"+nb(7*x)+" m²</b> (cible 84) → "+ok(7*x===84,7*x<84),
+"5 · "+nb(x)+" ÷ 2 = <b>"+nb((5*x)/ 2)+" m²</b> (cible 15) → "+ok(5*x===30,5*x<30),
+"(11 + 7) · "+nb(x)+" ÷ 2 = 9 · "+nb(x)+" = <b>"+nb(9*x)+" cm²</b> (cible 45) → "+ok(9*x===45,9*x<45)][s]),
+wins:[W(12,"7 · ℓ = 84, donc ℓ = 84 ÷ 7 = 12 m."),W(6,"5 · h ÷ 2 = 15 : on double d'abord (5 · h = 30), puis h = 30 ÷ 5 = 6 m."),W(5,"(11 + 7) ÷ 2 = 9 : 9 · h = 45, donc h = 5 cm.")]}),
 },
-
-echelle6:{
-retiens:{regle:"Échelle \\(\\frac{1}{n}\\) : 1 cm sur le plan représente \\(n\\) cm en réalité. Longueur sur le plan = longueur réelle ÷ \\(n\\), dans la même unité.",
-exemple:["Mur de 6 m = 600 cm, dessiné par 3 cm : \\(600 \\div 3 = 200\\), échelle \\(\\frac{1}{200}\\).","Carte au \\(\\frac{1}{25\\,000}\\) : 2 km = 200 000 cm, sur la carte \\(200\\,000 \\div 25\\,000 = 8\\) cm."],
-piege:"Convertis avant de diviser : 6 m ÷ 3 cm ne donne pas l'échelle, 600 cm ÷ 3 cm oui."},
-predict:{q:"Sur un plan au 1/100, un mur de 4 m mesure…",choices:["4 cm","40 cm","400 cm"],good:0,
-why:"4 m = 400 cm ; au 1/100, on divise par 100 : 4 cm sur le plan."},
-defis:["Choisis l'échelle pour qu'un mur de 6 m mesure 3 cm sur le plan.","Carte au 1/25 000 : règle la longueur sur la carte pour représenter 2 km."],
-play:slide({
-ctl:(s)=>[s?{k:"c",lab:"Longueur sur la carte (cm)",min:1,max:12,step:0.5}:{k:"n",lab:"Échelle 1/n, n",min:50,max:500,step:50}],
-init:(s)=>(s?{c:3}:{n:100}),
-fig:(st,s)=>{const cmv=s?st.c:600/ st.n,px=Math.min(300,cmv*25);return svg(320,70,L(10,30,10+px,30,"f-accent",5)+L(10,22,10,38)+L(10+px,22,10+px,38)+T(10,58,"0","middle",11)+T(10+Math.min(px,290),58,nb(+cmv.toFixed(2))+" cm","middle",11),"segment dessiné sur le plan");},
-out:(st,s)=>s?nb(st.c)+" cm × 25 000 = "+nb(st.c*25000)+" cm = <b>"+nb(st.c*0.25)+" km</b> en réalité":"6 m = 600 cm ; au 1/"+st.n+" : 600 ÷ "+st.n+" = <b>"+nb(+(600/ st.n).toFixed(2))+" cm</b> sur le plan",
-goal:[(st)=>(st.n===200?"Au 1/200 : 600 cm ÷ 200 = 3 cm. On divise la longueur réelle par la longueur du plan, en cm : 600 ÷ 3 = 200.":""),(st)=>(st.c===8?"8 cm × 25 000 = 200 000 cm = 2 km (1 km = 100 000 cm).":"")],
-miss:(st,s)=>(s?"2 km = 200 000 cm ; divise par 25 000.":"Plus n est grand, plus le dessin est petit."),
-}),
+airelat:{
+predict:{q:"On repeint les 4 murs d'une pièce de 5 m sur 4 m, haute de 3 m (ni le sol ni le plafond). Surface à peindre ?",fig:piece(),choices:["60 m²","54 m²","27 m²"],good:1,
+why:"On « déplie » les 4 murs : un long rectangle de 5 + 4 + 5 + 4 = 18 m sur 3 m, soit 54 m². 60, c'est 5 · 4 · 3 : le volume (en m³) ; 27 oublie deux murs."},
+defis:["Une boîte de chocolats est un prisme : base en triangle équilatéral de 4 cm, longueur 20 cm. Aire latérale (en cm²) ?","Boîte de conserve : rayon 4 cm, hauteur 11 cm. Aire de l'étiquette : … π cm² ?","Même boîte, avec le fond et le couvercle : aire totale … π cm² ?"],
+play:hunt({ask:true,label:(s)=>(s?"Nombre devant π":"Aire latérale (cm²)"),
+blank:(s)=>latFig(s),
+show:(x,s)=>{const t=[240,88,120][s];return latFig(s)+plain(["3 rectangles de 4 cm sur 20 cm : périmètre de la base · longueur = (4 + 4 + 4) · 20","Périmètre du disque : 2 · π · 4 = 8π ; aire de l'étiquette : 8π · 11","Étiquette 88π, plus 2 disques de π · 4² chacun"][s]+"<br>tu proposes <b>"+nb(x)+(s?"π":"")+"</b> → "+ok(Math.abs(x-t)<1e-9,x<t));},
+miss:"Pas encore : relis le calcul sous la figure.",
+wins:[W(240,"12 · 20 = 240 cm² : aire latérale = périmètre de la base · hauteur du prisme."),W(88,"2 · π · 4 · 11 = 88π cm² ≈ 276,5 cm²."),W(120,"88π + 2 · 16π = 120π cm² ≈ 377 cm². Aire totale = aire latérale + 2 bases.")]}),
 },
-
-proba6:{
-retiens:{regle:"Quand toutes les issues ont la même chance : \\(P = \\frac{\\text{issues favorables}}{\\text{issues possibles}}\\). Ajouter des boules rouges change les deux nombres.",
-exemple:["2 rouges et 6 bleues : \\(P(\\text{rouge}) = \\frac{2}{8} = \\frac{1}{4}\\).","9 rouges et 6 bleues : \\(P(\\text{rouge}) = \\frac{9}{15} = 0{,}6\\)."],
-piege:"On divise par le nombre total de boules, pas par le nombre de boules bleues."},
-predict:{q:"Un sac contient 2 boules rouges et 6 bleues. La probabilité de tirer une rouge est…",choices:["1/4","1/3","2/6"],good:0,
-why:"8 boules en tout, dont 2 rouges : 2/8 = 1/4. (2/6 compare les rouges aux bleues, pas au total.)"},
-defis:["Le sac contient 6 boules bleues. Mets des rouges pour que P(rouge) = 1/4.","Maintenant pour que P(rouge) = 0,6."],
-play:slide({
-ctl:()=>[{k:"r",lab:"Boules rouges",min:0,max:12}],
-init:(s)=>({r:s?3:0}),
-fig:(st)=>FIG.urn({rouges:st.r,bleues:6}),
-out:(st)=>"P(rouge) = "+st.r+"/"+(st.r+6)+" ≈ <b>"+nb(+(st.r/(st.r+6)).toFixed(3))+"</b>",
-goal:[(st)=>(st.r===2?"2 rouges sur 8 boules : 2/8 = 1/4.":""),(st)=>(st.r===9?"9 rouges sur 15 boules : 9/15 = 3/5 = 0,6.":"")],
-miss:(st,s)=>(s?"0,6 = 3/5 : il faut 3 rouges pour 2 bleues.":"1/4 : une boule sur quatre est rouge."),
-}),
-},
-
-
-empil:{
-retiens:{regle:"Vue de face : dans chaque colonne, autant de carrés que la pile la plus haute. Nombre de cubes : on additionne les hauteurs de toutes les piles.",
-exemple:["Piles de derrière 3, 1, 2 devant des piles de 1 : vue de face 3, 1, 2.","Avec 3 cubes devant et 9 derrière : 12 cubes, quelle que soit la façon de répartir les 9."],
-piege:"Sur la vue de face, les piles de devant et de derrière ne s'additionnent pas : on voit la plus haute."},
-predict:{q:"Une pile de 3 cubes est derrière une pile de 1 cube. Sur la vue de face, cette colonne montre…",choices:["3 carrés","4 carrés","1 carré"],good:0,
-why:"De face, on voit la pile la plus haute (3) ; la pile de devant cache le bas de celle de derrière."},
-defis:["Règle les piles de derrière pour obtenir la vue de face dessinée (3, 1, 2).","Obtiens un empilement de 12 cubes en tout."],
-play:slide({
-ctl:()=>[{k:"a",lab:"Pile de gauche (derrière)",min:1,max:4},{k:"b",lab:"Pile du milieu (derrière)",min:1,max:4},{k:"c",lab:"Pile de droite (derrière)",min:1,max:4}],
-init:(s)=>(s?{a:2,b:2,c:2}:{a:1,b:2,c:4}),
-fig:(st,s)=>cubes([[1,st.a],[1,st.b],[1,st.c]])+(s?"":faceView([3,1,2])),
-out:(st)=>"Vue de face : "+[st.a,st.b,st.c].join(", ")+" · nombre de cubes : 3 + "+st.a+" + "+st.b+" + "+st.c+" = <b>"+(3+st.a+st.b+st.c)+"</b>",
-goal:[(st)=>(st.a===3&&st.b===1&&st.c===2?"Les piles de derrière (3, 1, 2) dépassent celles de devant (1) : la vue de face montre 3, 1 et 2 carrés.":""),
-(st)=>(st.a+st.b+st.c===9?"3 cubes devant + "+(st.a+st.b+st.c)+" derrière = 12 cubes (on compte aussi les cubes cachés en bas).":"")],
-miss:(st,s)=>(s?"Compte aussi les 3 cubes de la rangée de devant.":"Chaque colonne de la vue de face montre la pile la plus haute."),
-note:(s)=>"Fais glisser les curseurs : on vérifie quand tu lâches.",
-}),
-},
-
-
-compdiff:{
-retiens:{regle:"Pour comparer \\(A\\) et \\(B\\), on étudie le signe de \\(A - B\\). Si \\(A\\) et \\(B\\) sont positifs, on peut comparer \\(\\frac{A}{B}\\) à 1.",
-exemple:["\\(A = x^2 + 9\\), \\(B = 6x\\) : \\(A - B = (x - 3)^2 \\geqslant 0\\), égal à 0 seulement pour \\(x = 3\\).","\\(\\frac{2^{10}}{1\\,000} = 1{,}024 > 1\\) : \\(2^{10} > 1\\,000\\), alors que \\(2^9 = 512\\)."],
-piege:"Un quotient se compare à 1 (pas à 0), et seulement pour des nombres positifs."},
-predict:{q:"On compare A = x² + 9 et B = 6x. Que se passe-t-il quand x change ?",choices:["A est toujours supérieur ou égal à B","B dépasse A quand x est grand","Ça dépend de la valeur de x"],good:0,
-why:"x² + 9 − 6x = (x − 3)², un carré : jamais négatif. Donc x² + 9 ≥ 6x pour tout x."},
-defis:["A = x² + 9 et B = 6x. Trouve x qui rend A − B le plus petit possible.","Trouve le plus petit entier n tel que 2ⁿ ÷ 1 000 > 1."],
-play:slide({
-ctl:(s)=>[s?{k:"n",lab:"n",min:1,max:14}:{k:"x",lab:"x",min:-2,max:8,step:0.5}],
-init:(s)=>(s?{n:4}:{x:0}),
-fig:(st,s)=>s?graph({xr:[0,15],yr:[0,2.2],gx:1,gy:0.2,lx:2,ly:0.4,H:170,segs:[[0,1,15,1,"f-accent",2,"6 4"],[st.n,0,st.n,Math.min(2.2,2**st.n/ 1000),"f-blue",6]],lab:"quotient 2 puissance n sur 1000"})
-:graph({xr:[-2.5,8.5],yr:[-5,90],gx:1,gy:10,lx:2,ly:20,H:200,fns:[{f:(x)=>x*x+9,cls:"f-blue"},{f:(x)=>6*x,cls:"f-accent"}],segs:[[st.x,6*st.x,st.x,st.x*st.x+9,"f-line",3]],lab:"courbes de A et B"}),
-out:(st,s)=>s?"2^"+st.n+" = "+(2**st.n)+" ; quotient 2^"+st.n+" ÷ 1 000 = <b>"+nb(2**st.n/ 1000)+"</b>"+(2**st.n>1000?" > 1":" < 1"):"A = "+nb(st.x*st.x+9)+" · B = "+nb(6*st.x)+" · A − B = <b>"+nb(st.x*st.x+9-6*st.x)+"</b>",
-goal:[(st)=>(st.x===3?"A − B = (x − 3)² vaut 0 en x = 3 et reste positif ailleurs : A ≥ B pour tout x.":""),(st)=>(st.n===10?"2¹⁰ = 1 024 : le quotient 1,024 dépasse 1 (pour n = 9, 0,512 < 1).":"")],
-miss:(st,s)=>(s?(2**st.n>1000?"Le quotient dépasse 1, mais cherche le plus petit n.":"Le quotient est encore inférieur à 1."):"Le segment mesure A − B : rends-le le plus court possible."),
-}),
-},
-
-
-posrelc:{
-retiens:{regle:"On étudie le signe de \\(d(x) = f(x) - g(x)\\) : \\(d(x) > 0\\), \\(C_f\\) au-dessus ; \\(d(x) = 0\\), point commun ; \\(d(x) < 0\\), au-dessous.",
-exemple:["\\(f(x) = x^2\\), \\(g(x) = x + 2\\) : \\(d(x) = (x - 2)(x + 1)\\), points communs en \\(-1\\) et 2.","Entre \\(-1\\) et 2, \\(d(x) < 0\\) : la parabole est sous la droite ; l'écart est le plus grand en \\(x = \\frac{1}{2}\\)."],
-piege:"On compare \\(f(x)\\) et \\(g(x)\\) pour un même \\(x\\) : c'est le signe de la différence qui compte."},
-predict:{q:"f(x) = x² et g(x) = x + 2. En x = 0, la parabole est…",choices:["sous la droite","sur la droite","au-dessus de la droite"],good:0,
-why:"f(0) = 0 et g(0) = 2 : d(0) = −2 < 0, la parabole est au-dessous."},
-defis:["Déplace x jusqu'au point commun d'abscisse positive.","Trouve x où la parabole est le plus loin sous la droite."],
-play:slide({
-ctl:()=>[{k:"x",lab:"x",min:-3,max:4,step:0.5}],
-init:(s)=>({x:s?-2:0}),
-fig:(st)=>graph({xr:[-3.3,4.3],yr:[-2,10],gx:1,gy:1,lx:1,ly:2,H:220,fns:[{f:(x)=>x*x,cls:"f-blue"},{f:(x)=>x+2,cls:"f-accent"}],segs:[[st.x,st.x*st.x,st.x,st.x+2,"f-line",3]],pts:[[st.x,st.x*st.x,"","f-dot"]],lab:"parabole et droite"}),
-out:(st)=>{const d=st.x*st.x-st.x-2;return"f(x) = "+nb(st.x*st.x)+" · g(x) = "+nb(st.x+2)+" · d(x) = f(x) − g(x) = <b>"+nb(d)+"</b> : "+(d>0?"C_f au-dessus":d<0?"C_f au-dessous":"point commun");},
-goal:[(st)=>(st.x===2?"d(2) = 4 − 4 = 0 : point commun. d(x) = (x − 2)(x + 1) s'annule aussi en −1.":""),(st)=>(st.x===0.5?"d(0,5) = −2,25 : c'est le minimum de d (sommet en x = 1/2), le plus grand écart sous la droite.":"")],
-miss:(st,s)=>(s?"Cherche le x où d(x) est le plus négatif.":"Le segment doit disparaître (d(x) = 0), avec x > 0."),
-}),
-},
-
-
-intmaj:{
-retiens:{regle:"Pour une fonction décroissante sur \\([a \\,;\\, b]\\), les rectangles de hauteur la valeur à droite sont sous la courbe, ceux de hauteur la valeur à gauche au-dessus : ils encadrent l'intégrale. Avec \\(n\\) rectangles, l'écart vaut \\(\\frac{(b - a)(f(a) - f(b))}{n}\\).",
-exemple:["\\(\\int_1^2 \\frac{dx}{x}\\) avec 5 rectangles : écart \\(\\frac{1 \\times 0{,}5}{5} = 0{,}1\\).","Avec 9 rectangles : écart \\(\\frac{0{,}5}{9} \\approx 0{,}056\\)."],
-piege:"Plus on prend de rectangles, plus l'encadrement est précis : l'écart est divisé par \\(n\\)."},
-predict:{q:"On encadre ∫₁² dx/x avec des rectangles. Si on double leur nombre, l'écart entre le minorant et le majorant…",choices:["est divisé par 2","ne change pas","est divisé par 4"],good:0,
-why:"Pour une fonction monotone, l'écart vaut (b − a)(f(a) − f(b)) ÷ n : il est divisé par 2 quand n double."},
-defis:["Choisis le plus petit nombre de rectangles pour un écart au plus égal à 0,1.","Et pour un écart inférieur à 0,06."],
-play:slide({
-ctl:()=>[{k:"n",lab:"Nombre de rectangles",min:1,max:12}],
-init:(s)=>({n:s?2:1}),
-fig:(st)=>{const n=st.n,h=1/ n,polys=[];for(let k=0;k<n;k++){const a=1+k*h,b=a+h;polys.push([[[a,0],[b,0],[b,1/ a],[a,1/ a]],"f-soft",0.8],[[[a,0],[b,0],[b,1/ b],[a,1/ b]],"f-fill2",0.9]);}
-return graph({xr:[0.8,2.2],yr:[-0.1,1.15],gx:0.1,gy:0.1,lx:0.2,ly:0.2,H:210,polys,fns:[{f:(x)=>1/ x,from:0.85,cls:"f-blue"}],lab:"rectangles sous et sur la courbe de 1/x"});},
-out:(st)=>{const n=st.n;let lo=0,up=0;for(let k=0;k<n;k++){up+=1/(n+k);lo+=1/(n+k+1);}return"minorant ≈ "+nb(+lo.toFixed(4))+" · majorant ≈ "+nb(+up.toFixed(4))+" · écart = 0,5 ÷ "+n+" ≈ <b>"+nb(+(0.5/ n).toFixed(4))+"</b>";},
-goal:[(st)=>(st.n===5?"Écart 0,5 ÷ 5 = 0,1 : 0,646 ≤ ln 2 ≤ 0,746.":""),(st)=>(st.n===9?"Écart 0,5 ÷ 9 ≈ 0,056 < 0,06 (avec 8 : 0,0625, trop grand).":"")],
-miss:(st,s)=>(0.5/ st.n<=(s?0.06:0.1)?"L'écart convient, mais cherche le plus petit nombre de rectangles.":"Écart encore trop grand : ajoute des rectangles."),
-}),
-},
-
-suiteint:{
-retiens:{regle:"\\(I_n = \\int_0^1 x^n\\,dx = \\frac{1}{n + 1}\\). Sur \\([0 \\,;\\, 1]\\), \\(x^{n+1} \\leqslant x^n\\) : la suite décroît, et tend vers 0.",
-exemple:["\\(I_4 = \\frac{1}{5} = 0{,}2\\).","\\(I_n < 0{,}1 \\iff n + 1 > 10 \\iff n \\geqslant 10\\)."],
-piege:"\\(I_9 = \\frac{1}{10} = 0{,}1\\) n'est pas strictement inférieur à 0,1."},
-predict:{q:"Sur [0 ; 1], quand n augmente, l'aire sous la courbe de xⁿ…",choices:["diminue","augmente","reste la même"],good:0,
-why:"Pour 0 ≤ x ≤ 1, x^(n+1) = x · xⁿ ≤ xⁿ : la courbe descend, l'aire diminue (elle vaut 1/(n + 1))."},
-defis:["Trouve n pour que l'aire Iₙ vaille 0,2.","Trouve le plus petit n tel que Iₙ < 0,1."],
-play:slide({
-ctl:()=>[{k:"n",lab:"n",min:0,max:14}],
-init:(s)=>({n:s?3:1}),
-fig:(st)=>{const n=st.n,P=[[0,0]];for(let i=0;i<=60;i++)P.push([i/ 60,(i/ 60)**n]);P.push([1,0]);
-return graph({xr:[-0.1,1.15],yr:[-0.1,1.15],gx:0.1,gy:0.1,lx:0.2,ly:0.2,H:230,polys:[[P,"f-fill2",0.8]],fns:[{f:(x)=>x**n,from:0,to:1,cls:"f-blue"}],lab:"aire sous x puissance n entre 0 et 1"});},
-out:(st)=>"Iₙ = 1/(n + 1) = 1/"+(st.n+1)+" ≈ <b>"+nb(+(1/(st.n+1)).toFixed(4))+"</b>",
-goal:[(st)=>(st.n===4?"I₄ = 1/5 = 0,2.":""),(st)=>(st.n===10?"I₁₀ = 1/11 ≈ 0,091 < 0,1 ; I₉ = 0,1 exactement, pas strictement inférieur.":"")],
-miss:(st,s)=>(s?(1/(st.n+1)<0.1?"C'est inférieur à 0,1, mais cherche le plus petit n.":"Iₙ est encore au moins égal à 0,1."):"Iₙ = 1/(n + 1) : pour 0,2 = 1/5, que vaut n + 1 ?"),
-}),
+voldecomp:{
+predict:{q:"Un aquarium mesure 50 cm × 30 cm × 40 cm. Plein, il contient…",fig:aquarium(),choices:["60 L","600 L","6 L"],good:0,
+why:"En dm : 5 · 3 · 4 = 60 dm³, et 1 dm³ = 1 L, donc 60 L. En cm : 60'000 cm³ ÷ 1000 = 60 L (1 L = 1000 cm³)."},
+defis:["Un podium est fait de 3 pavés de base 5 dm × 4 dm, hauts de 3, 5 et 2 dm. Volume total (en dm³) ?","Maison : pavé de 10 m × 6 m × 3 m, toit en prisme (triangle de base 6 m, haut de 2 m). Volume (en m³) ?","Une piscine de 8 m × 4 m est remplie sur 1,5 m. Combien de litres d'eau ?"],
+play:hunt({ask:true,label:(s)=>["Volume (dm³)","Volume (m³)","Contenance (L)"][s],
+blank:(s)=>volFig(s),
+show:(x,s)=>{const t=[200,240,48000][s];return volFig(s)+plain(["Chaque marche : 5 · 4 · hauteur ; on additionne les 3 pavés","Pavé 10 · 6 · 3 ; toit : aire du triangle (6 · 2 ÷ 2) · 10","8 · 4 · 1,5 = 48 m³ ; 1 m³ = 1000 L"][s]+"<br>tu proposes <b>"+nb(x)+["",""," L"][s]+"</b> → "+ok(Math.abs(x-t)<1e-9,x<t));},
+miss:"Pas encore : relis le calcul sous la figure.",
+wins:[W(200,"20 · 3 + 20 · 5 + 20 · 2 = 60 + 100 + 40 = 200 dm³ (= 20 · 10, même base)."),W(240,"180 m³ + 60 m³ = 240 m³. Le toit n'est pas un pavé : on divise par 2."),W(48000,"48 m³ = 48'000 L.")]}),
 },
 });
 })();
 
 
-const LFR=(titre,intro,regle,exemple,piege)=>({titre,intro,regle,exemple,piege});
-const LESSON_FR_G={
 
 
-disque:[{g:[6],act:{defis:[0]},L:LFR("Cercle et disque","Le nombre \\(\\pi \\approx 3{,}14\\) relie le diamètre d'un cercle à son périmètre.",
-"Le diamètre mesure deux rayons : \\(d = 2 \\times r\\). Périmètre du cercle : \\(\\pi \\times d\\), soit \\(2 \\times \\pi \\times r\\). Le périmètre est proportionnel au diamètre. Un point est sur le cercle s'il est exactement à la distance \\(r\\) du centre ; il est dans le disque si sa distance au centre est inférieure ou égale à \\(r\\).",
-["Rayon \\(5\\) cm : diamètre \\(10\\) cm, périmètre \\(\\approx 3{,}14 \\times 10 = 31{,}4\\) cm.","Une roue de \\(60\\) cm de diamètre avance d'environ \\(188{,}4\\) cm en un tour."],
-"Ne pas confondre rayon et diamètre : le diamètre est le double du rayon.")},
-{g:[7,8],act:{defis:[0,1]},L:LFR("Cercle et disque","Le nombre \\(\\pi \\approx 3{,}14\\) relie le rayon au périmètre et à l'aire.",
-"Périmètre du cercle : \\(2 \\times \\pi \\times r\\) (ou \\(\\pi \\times d\\)). Aire du disque : \\(\\pi \\times r^2\\). Pour un demi-disque, on prend la moitié ; pour un quart de disque, le quart.",
-["Rayon \\(3\\) cm : périmètre \\(6\\pi \\approx 18{,}84\\) cm, aire \\(9\\pi \\approx 28{,}26\\) cm².","Demi-disque de rayon \\(4\\) cm : aire \\(\\frac{16\\pi}{2} = 8\\pi \\approx 25{,}12\\) cm²."],
-"Si on donne le diamètre, on le divise par 2 pour avoir le rayon ; \\(r^2 = r \\times r\\), pas \\(2 \\times r\\).")}],
-angles:[{g:[7],L:LFR("Angles et parallélisme","Deux droites coupées par une sécante forment des paires d'angles.",
-"Deux angles opposés par le sommet ont la même mesure. Si deux droites parallèles sont coupées par une sécante, les angles alternes-internes ont la même mesure, et les angles correspondants aussi. Réciproquement, si deux angles alternes-internes (ou correspondants) ont la même mesure, les deux droites sont parallèles.",
-["Deux parallèles et une sécante : un angle de \\(65°\\) ; son alterne-interne mesure aussi \\(65°\\), l'angle voisin sur la même droite \\(180° - 65° = 115°\\).","Angles correspondants de \\(72°\\) et \\(70°\\) : les deux droites ne sont pas parallèles."],
-"Les angles alternes-internes n'ont la même mesure que si les droites sont parallèles.")}],
-lectgraph:[{g:[8],L:LFR("Lire et interpréter un graphique","Un graphique montre comment une grandeur varie en fonction d'une autre (souvent le temps).",
-"Pour lire une valeur : on part de l'axe des abscisses, on va jusqu'à la courbe, puis on lit l'ordonnée. Pour retrouver un instant : on part de l'axe des ordonnées, on va jusqu'à la courbe, puis on lit l'abscisse ; il peut y avoir plusieurs réponses. Un palier : la grandeur ne change pas. Des points alignés avec l'origine : situation de proportionnalité.",
-["Au bout de 3 h, la randonneuse est à 6 km du gîte : on part de 3 sur l'axe des abscisses et on lit 6 sur l'axe des ordonnées.","Elle est à 4 km du gîte à 2 h (aller) et à 7 h (retour) : deux réponses."],
-"Ne pas confondre les deux axes : l'instant se lit en abscisse, la grandeur en ordonnée.")},
-{g:[9],act:true,L:LFR("Lire un graphique : images, antécédents","La courbe d'une fonction \\(f\\) est formée des points de coordonnées \\((x \\,;\\, f(x))\\).",
-"Image de \\(a\\) : on part de \\(a\\) sur l'axe des abscisses, on va jusqu'à la courbe et on lit l'ordonnée, \\(f(a)\\). Antécédents de \\(b\\) : on trace la droite horizontale d'ordonnée \\(b\\) et on lit les abscisses des points où elle coupe la courbe. Un nombre a une seule image, mais il peut avoir aucun, un ou plusieurs antécédents.",
-["La courbe passe par \\((2 \\,;\\, 5)\\) : l'image de 2 est 5, et 2 est un antécédent de 5.","La courbe coupe l'axe des abscisses en \\(-1\\) et \\(3\\) : les antécédents de 0 sont \\(-1\\) et \\(3\\)."],
-"L'image se lit sur l'axe des ordonnées, les antécédents sur l'axe des abscisses.")}],
-affine:[{g:[9],L:LFR("Fonctions affines","Une fonction affine s'écrit \\(f(x) = ax + b\\) ; sa représentation graphique est une droite.",
-"\\(a\\) est le coefficient directeur : quand \\(x\\) augmente de 1, \\(f(x)\\) augmente de \\(a\\). \\(b\\) est l'ordonnée à l'origine : \\(b = f(0)\\). Avec deux points : \\(a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}\\). Si \\(b = 0\\), la fonction est linéaire : c'est une situation de proportionnalité.",
-["\\(f(1) = 5\\) et \\(f(3) = 9\\) : \\(a = \\frac{9 - 5}{3 - 1} = 2\\), puis \\(b = 5 - 2 \\times 1 = 3\\), donc \\(f(x) = 2x + 3\\).","Taxi : 6 € de prise en charge et 3 € par km : \\(f(x) = 3x + 6\\)."],
-"Dans le calcul de \\(a\\), différence des images et différence des \\(x\\) dans le même ordre.")}],
-pyth:[{g:[8,9],act:true,L:LFR("Le théorème de Pythagore","Dans un triangle rectangle, l'hypoténuse est le côté opposé à l'angle droit ; c'est le plus long.",
-"Si le triangle \\(ABC\\) est rectangle en \\(A\\), alors \\(BC^2 = AB^2 + AC^2\\). Pour l'hypoténuse : on additionne les carrés des deux côtés de l'angle droit, puis on prend la racine carrée. Pour un côté de l'angle droit : on soustrait.",
-["Côtés de l'angle droit 6 et 8 : \\(BC^2 = 36 + 64 = 100\\), \\(BC = 10\\).","Hypoténuse 13, un côté de l'angle droit 5 : \\(AB^2 = 169 - 25 = 144\\), \\(AB = 12\\).","Côtés de l'angle droit 2 et 4 : \\(BC^2 = 20\\), \\(BC = \\sqrt{20} \\approx 4{,}5\\)."],
-"On additionne les carrés, pas les longueurs : \\(6 + 8 \\neq 10\\).")}],
+
+
+
+
+(function(){
+
+const nb=(v)=>String(+(+v).toFixed(4)).replace(".",",").replace("-","−");
+
+const mil=(v)=>{const s=String(+(+v).toFixed(4)).split(".");return(s[0].replace("-","−").replace(/\B(?=(\d{3})+(?!\d))/g,"'"))+(s[1]?","+s[1]:"");};
+const par=(v)=>(v<0?"("+nb(v)+")":nb(v));
+const svg=(w,h,g,lab)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}">${g}</svg>`;
+const T=(x,y,s,a="middle",sz=12,cls="f-txt")=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${a}" font-size="${sz}">${s}</text>`;
+const L=(x1,y1,x2,y2,cls="f-line",w=1.6,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}" stroke-width="${w}"${dash?' stroke-dasharray="5 4"':""}/>`;
+const plain=(html)=>`<div class="act-out">${html}</div>`;
+const W=(target,msg)=>(x)=>(Math.abs(x-target)<1e-9?msg:"");
+
+const hunt=(o)=>Object.assign(hunt0(o),{o,mk:hunt0});
+const hunt0=(o)=>(box,onWin)=>{
+let x=o.ask?null:o.start,step=0;
+const draw=()=>{
+const s=Math.min(step,o.wins.length-1),fig=x===null?(o.blank?o.blank(s):""):o.show(x,s);
+const ctl=o.ask?(actAnswerHtml(o.label||"Ta réponse"))
+:actStepper(o.label||"x",nb(x),"x");
+box.innerHTML=fig+ctl+(o.note?`<div class="small muted">${o.note}</div>`:"");
+if(o.ask){
+const inp=box.querySelector(".act-in");if(x!==null)inp.value=nb(x).replace("−","-");const go=()=>{const v=Number(String(inp.value).replace(/,/g,".").replace("−","-").replace(/\s/g,"").replace(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/,(s,u,w)=>String(u/ w)));if(inp.value.trim()===""||!isFinite(v)){$hint(box,"Tape un nombre.");return;}x=v;draw();if(!check())$hint(box,o.miss||(box.querySelector("svg.fig")?"Pas encore : regarde la figure, puis recalcule.":"Pas encore : relis les calculs affichés, puis recalcule."));};
+actAnswerBind(box,go);
+}else box.querySelectorAll('[data-st="x"]').forEach((b)=>(b.onclick=()=>{x=Math.max(o.min,Math.min(o.max,+(x+ +b.dataset.d*(o.step||1)).toFixed(6)));draw();check();}));
+};
+const check=()=>{if(step>=o.wins.length)return false;const m=o.wins[step](x);if(m){onWin(step,m);step++;if(o.ask)x=null;draw();return true;}return false;};
+draw();
 };
 
 
 
+const EQ=[
+{g:(x)=>2*x+5,d:()=>17,tg:(x)=>"2 · "+par(x)+" + 5",td:()=>"17",lg:"2x + 5",ld:"17"},
+{g:(x)=>5*x+7,d:(x)=>2*x-2,tg:(x)=>"5 · "+par(x)+" + 7",td:(x)=>"2 · "+par(x)+" − 2",lg:"5x + 7",ld:"2x − 2"},
+{g:(x)=>x*x+6,d:(x)=>5*x,tg:(x)=>par(x)+"² + 6",td:(x)=>"5 · "+par(x),lg:"x² + 6",ld:"5x"},
+];
+const balance=(x,s)=>{
+const e=EQ[s],a=e.g(x),b=e.d(x),th=(Math.max(-14,Math.min(14,(a-b)*1.5))*Math.PI)/ 180;
+const cx=160,cy=42,r=112,xl=cx-r*Math.cos(th),yl=cy+r*Math.sin(th),xr=cx+r*Math.cos(th),yr=cy-r*Math.sin(th);
+const pan=(px,py,val,cls)=>L(px,py,px-30,py+34,"f-line",1)+L(px,py,px+30,py+34,"f-line",1)+`<rect x="${px-38}" y="${py+34}" width="76" height="20" rx="4" class="${cls}"/>`+T(px,py+49,val,"middle",13,"f-txt");
+let g=`<polygon points="${cx-16},150 ${cx+16},150 ${cx},${cy}" class="f-shape2"/>`+L(xl,yl,xr,yr,"f-line",3)+`<circle cx="${cx}" cy="${cy}" r="4" class="f-dot"/>`;
+g+=pan(xl,yl,nb(a),"f-fill2")+pan(xr,yr,nb(b),"f-fill2");
+g+=T(cx-100,166,e.lg,"middle",12,"f-txt")+T(cx+100,166,e.ld,"middle",12,"f-txt");
+const eq=Math.abs(a-b)<1e-9;
+return svg(320,172,g,"balance : "+e.lg+" et "+e.ld)+plain("x = <b>"+nb(x)+"</b> : à gauche "+e.tg(x)+" = <b>"+nb(a)+"</b> ; à droite "+(s?e.td(x)+" = ":"")+"<b>"+nb(b)+"</b>"+(eq?' <b class="act-ok">✓ égalité</b>':" → "+"pas égaux ("+(a>b?"gauche":"droite")+" plus grand)"));
+};
 
 
-
-if(typeof HORS_FR!=="undefined")(function(){
-const d4=(f)=>(q)=>q.d===4&&!q.fr&&f(q),cx=(...c)=>d4((q)=>c.includes(q.ctx));
-const txt=(q)=>[q.q,q.sol,...(q.parts||[]).map((x)=>x.label)].map((t)=>String(t||"")).join(" ");
-const add=(id,rules)=>{HORS_FR[id]=(HORS_FR[id]||[]).concat(rules);};
-add("limites",[["polynome",0,12],["rationnelle-directe",0,12]]);
-add("angtri",[[cx("polygone"),10]]);
-add("decdiv",[[d4(()=>true),7]]);
-add("fracconv",[[cx("magasins"),9],[cx("periodique"),9]]);
-add("automat",[[cx("baisse"),7],[cx("difcarres"),9]]);
-add("motifs",[[cx("T","cadre"),7]]);
-add("valnum",[[cx("chute","fahrenheit","freinage"),8]]);
-add("tradexpr",[[cx("programme","phrases"),8]]);
-add("reduire",[[d4(()=>true),8]]);
-add("eq1",[[d4(()=>true),8]]);add("probeq",[[d4(()=>true),8]]);
-add("parenth",[[d4(()=>true),8]]);
-add("repere",[[cx("milieu","passerelle","rendez-vous"),10]]);
-add("proba",[[d4(()=>true),9]]);
-add("angles",[[d4(()=>true),10]]);
-add("progcalc",[[cx("carre"),9],[cx("deux-programmes"),8]]);
-add("structexpr",[[cx("commun-carre","commun2"),9],[cx("valeur"),8]]);
-add("distrib",[[cx("double","double1","double2"),9]]);
-add("puiss",[[d4((q)=>/(?:^|[^0-9])[2-9]\^\{-\d/.test(txt(q))),9]]);
-add("quartiles",[[d4((q)=>/[ée]tendue/.test(txt(q))),9]]);
-
-
-
-
-
-
-
-add("plans",[["troispoints",0,12]]);
-add("posrel",[["trois-plans",0,12]]);
-add("tangente",[[(q)=>/arctan/.test(txt(q)),0,11]]);
-add("limites",[["cube",0,12]]);add("asymptotes",[[(q)=>/oblique/i.test(txt(q)+" "+String(q.ctx||"")),0,12]]);add("probaxiomes",[["tous-differents-*",12],["simultane-*",12]]);
-add("droites",[[cx("perpendiculaire"),11]]);add("probcond",[[cx("usine","lycee","depistage"),11]]);add("eq2fact",[[cx("lancer"),11]]);
-})();
-
-
-
-
-function frDefis(G){
-const ri=R.int,pk=R.pick,r6=(v)=>Math.round(v*1e6)/ 1e6;
-const N=(v)=>{const s=String(r6(v)),neg=s.startsWith("-"),[i,f]=s.replace("-","").split(".");return(neg?"-":"")+(+i>=1000?i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\,"):i)+(f?"{,}"+f:"");};
-const X=(v)=>M(N(v)),NP=(v)=>(v<0?"("+N(v)+")":N(v));
-const SET=(vs)=>({kind:"set",values:[...new Set(vs)].sort((a,b)=>a-b)});
-const PB=(ctx,q,parts,hints,sol,fig)=>({ctx,fr:[G],q,hints,sol,fig,parts:parts.map(([label,v,rd])=>({label,spec:v&&typeof v==="object"?v:Object.assign({kind:"value",value:v},rd?{round:rd}:{})}))});
-
-const PX=(id,f)=>{const g=()=>{let q=null;for(let k=0;k<300&&!q;k++)q=f();return q;};g.fr=[G];g.only=true;(PROBX[id]=PROBX[id]||[]).push(g);};
-const lin=(ys)=>(x)=>{const i=Math.max(0,Math.min(ys.length-2,Math.floor(x)));return ys[i]+(ys[i+1]-ys[i])*(x-i);};
-return{ri,pk,r6,N,X,NP,SET,PB,PX,lin};
+const plan=(s,ans)=>{
+let g="";
+if(s===0){
+g+=`<rect x="40" y="20" width="240" height="110" class="f-soft" stroke="var(--ink)" stroke-width="2"/>`+L(150,20,150,130,"f-line",2)+L(40,80,150,80,"f-line",2);
+g+=L(40,20,280,20,"f-accent",4)+T(160,14,"7 cm sur le plan","middle",11,"f-txt f-accent")+T(160,150,"échelle 1 : 200"+(ans===undefined?"":" · en vrai : "+ans),"middle",11);
+return svg(320,158,g,"plan d'un appartement");
+}
+if(s===1){
+g+=`<rect x="20" y="10" width="280" height="120" rx="6" class="f-soft"/>`+`<path d="M22,126 C100,104 190,132 298,108" class="f-blue" fill="none" stroke-width="2"/>`;
+g+=`<circle cx="60" cy="96" r="5" class="f-dot"/>`+T(60,114,"village","middle",11)+`<circle cx="260" cy="50" r="5" class="f-dot"/>`+T(260,38,"ferme","middle",11);
+g+=L(60,96,260,50,"f-accent",1.6,true)+T(150,62,ans===undefined?"? cm":ans,"middle",12,"f-txt f-accent");
+g+=T(160,148,"carte au 1 : 25'000 · en vrai : 3 km à vol d'oiseau","middle",11);
+return svg(320,156,g,"carte avec deux villages");
 }
 
+const u=32;g+=`<rect x="${160-2*u}" y="18" width="${4*u}" height="${3*u}" class="f-fill2"/>`;
+g+=T(160,12,"4 cm","middle",11)+T(160+2*u+6,18+1.5*u+4,"3 cm","start",11)+T(160,18+1.5*u+4,ans===undefined?"aire réelle ?":ans,"middle",12,"f-txt f-accent");
+g+=T(160,140,"plan au 1 : 100","middle",11);
+return svg(320,150,g,"plan d'une pièce");
+};
+
+
+
+const ramp=(labs,p,q)=>{
+const x0=20,y0=96,w=240,k=3;
+const yt=y0-Math.min(84,(w*p*k)/ 100);
+let g=`<polygon points="${x0},${y0} ${x0+w},${y0} ${x0+w},${yt}" class="f-shape"/>`;
+if(q!==null&&isFinite(q)&&q>=0){const yq=y0-Math.min(90,(w*q*k)/ 100);g+=L(x0,y0,x0+w,yq,"f-accent",2.4,true);}
+g+=T(x0+w/ 2,y0+16,labs.h,"middle",12)+T(x0+w+5,(y0+yt)/ 2+4,labs.v,"start",12,/\?/.test(labs.v)?"f-txt f-accent":"f-txt")+T(x0+w/ 2-20,(y0+yt)/ 2-8,labs.p,"middle",12,/\?/.test(labs.p)?"f-txt f-accent":"f-txt");
+return svg(320,120,g,"profil d'une route")+`<div class="small muted">Hauteurs exagérées (× 3) pour mieux voir la montée.${q!==null?" En pointillé : ta proposition.":""}</div>`;
+};
+
+
+const poly=(n,labC,labI)=>{
+const cx=160,cy=80,r=66,P=[];for(let i=0;i<n;i++){const a=-Math.PI/ 2-Math.PI/ n+(2*Math.PI*i)/ n;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
+let g=`<polygon points="${P.map((p)=>p.map((v)=>v.toFixed(1)).join(",")).join(" ")}" class="f-shape"/>`;
+
+const i0=Math.floor(n/ 2),Q1=P[i0-1<0?n-1:i0-1],Q2=P[i0];
+g+=L(cx,cy,Q1[0],Q1[1],"f-line",1.2)+L(cx,cy,Q2[0],Q2[1],"f-line",1.2)+`<circle cx="${cx}" cy="${cy}" r="3" class="f-dot"/>`+T(cx-8,cy-6,"O","end",11);
+if(labC){const m=[(Q1[0]+Q2[0])/ 2,(Q1[1]+Q2[1])/ 2];g+=T(cx+(m[0]-cx)*0.42,cy+(m[1]-cy)*0.42+4,labC,"middle",12,/\?/.test(labC)?"f-txt f-accent":"f-txt f-blue");}
+if(labI){
+const j=(i0+Math.ceil(n/ 2))%n,V=P[j],U=P[(j+n-1)%n],Z=P[(j+1)%n],rr=16;
+const e1=[V[0]+((U[0]-V[0])*rr)/ Math.hypot(U[0]-V[0],U[1]-V[1]),V[1]+((U[1]-V[1])*rr)/ Math.hypot(U[0]-V[0],U[1]-V[1])],e2=[V[0]+((Z[0]-V[0])*rr)/ Math.hypot(Z[0]-V[0],Z[1]-V[1]),V[1]+((Z[1]-V[1])*rr)/ Math.hypot(Z[0]-V[0],Z[1]-V[1])];
+g+=`<path d="M${e1[0].toFixed(1)},${e1[1].toFixed(1)} A${rr},${rr} 0 0 1 ${e2[0].toFixed(1)},${e2[1].toFixed(1)}" class="f-accent" fill="none" stroke-width="1.6"/>`;
+g+=T(V[0]+(cx-V[0])*0.42,V[1]+(cy-V[1])*0.42+4,labI,"middle",12,/\?/.test(labI)?"f-txt f-accent":"f-txt f-blue");
+}
+return svg(320,160,g,"polygone régulier à "+n+" côtés");
+};
+const NOMS={3:"triangle équilatéral",4:"carré",5:"pentagone",6:"hexagone",7:"heptagone",8:"octogone",9:"ennéagone",10:"décagone",12:"dodécagone"};
+
+
+const ROT=(pts,a,cx,cy)=>{const c=Math.cos((a*Math.PI)/ 180),s=Math.sin((a*Math.PI)/ 180);return pts.map(([x,y])=>[cx+x*c-y*s,cy-(x*s+y*c)]);};
+const FLAG=[[34,8],[34,56],[70,46],[34,36]];
+const flag=(a,cls,dash)=>{const p=ROT(FLAG,a,160,84);return`<polygon points="${p.map((q)=>q.map((v)=>v.toFixed(1)).join(",")).join(" ")}" class="${cls}"${dash?' stroke-dasharray="5 4" fill="none" stroke="var(--margin)" stroke-width="1.6"':' stroke="var(--ink)" stroke-width="1.4"'}/>`;};
+
+
+const rot=(x,s)=>{
+if(s<2){
+const tgt=s===0?90:-60,P0=ROT([FLAG[1]],0,160,84)[0],Px=ROT([FLAG[1]],x,160,84)[0];
+return`<circle cx="160" cy="84" r="58" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>`+flag(0,"f-soft")+flag(tgt,"",true)+flag(x,"f-fill2")
++L(160,84,P0[0],P0[1],"f-line",0.8,true)+L(160,84,Px[0],Px[1],"f-blue",1.2)+`<circle cx="160" cy="84" r="3.5" class="f-dot"/>`+T(150,100,"O","end",12);
+}
+
+let g=`<circle cx="160" cy="84" r="70" class="f-soft" stroke="var(--ink)" stroke-width="1.4"/>`;
+for(let h=1;h<=12;h++){const a=(90-30*h)*Math.PI/ 180;g+=L(160+62*Math.cos(a),84-62*Math.sin(a),160+70*Math.cos(a),84-70*Math.sin(a),"f-line",1.2)+T(160+52*Math.cos(a),84-52*Math.sin(a)+4,h,"middle",10);}
+const hand=(a,cls,dash)=>{const t=((90+a)*Math.PI)/ 180;return L(160,84,160+48*Math.cos(t),84-48*Math.sin(t),cls,dash?1.6:3,dash);};
+return g+hand(-120,"f-accent",true)+hand(x,"f-line")+`<circle cx="160" cy="84" r="4" class="f-dot"/>`;
+};
+const tipRot=(a,s)=>{if(s<2)return ROT([FLAG[1]],a,160,84)[0];const t=((90+a)*Math.PI)/ 180;return[160+48*Math.cos(t),84-48*Math.sin(t)];};
+
+Object.assign(ACTIVE,{
+eqverif:{
+predict:{q:"Le nombre 3 est-il solution de l'équation 4x − 5 = x + 4 ?",choices:["Oui","Non"],good:0,why:"On remplace x par 3 dans chaque membre, séparément : à gauche 4 · 3 − 5 = 7, à droite 3 + 4 = 7. Les deux membres sont égaux : 3 est solution."},
+defis:["Teste des valeurs de x jusqu'à équilibrer la balance 2x + 5 = 17.","Équilibre 5x + 7 = 2x − 2 : cette fois, les deux plateaux changent.","x² + 6 = 5x a deux solutions : trouve l'une d'elles."],
+play:hunt({label:"x",start:1,min:-10,max:10,
+show:(x,s)=>balance(x,s),
+wins:[W(6,"x = 6 : 2 · 6 + 5 = 17. Les deux membres sont égaux : 6 est solution."),W(-3,"x = −3 : à gauche 5 · (−3) + 7 = −8, à droite 2 · (−3) − 2 = −8. Une solution peut être négative."),
+(x)=>(x===2||x===3?"x = "+x+" : "+x+"² + 6 = "+(x*x+6)+" et 5 · "+x+" = "+5*x+". L'autre solution est "+(5-x)+" ("+(5-x)+"² + 6 = "+((5-x)**2+6)+" = 5 · "+(5-x)+").":"")]}),
+},
+echelle:{
+
+retiens:{regle:"Échelle \\(1\\,:\\,200\\) : 1 cm sur le plan représente 200 cm en réalité. On multiplie, puis on convertit les unités (100 cm = 1 m, 100'000 cm = 1 km).",exemple:["Échelle \\(1\\,:\\,200\\), 7 cm sur le plan : \\(7 \\cdot 200 = 1\\text{'}400\\) cm, soit 14 m.","3 km au \\(1\\,:\\,25\\text{'}000\\) : \\(300\\text{'}000 : 25\\text{'}000 = 12\\) cm.","Pièce de 4 cm sur 3 cm au \\(1\\,:\\,100\\) : 4 m sur 3 m, aire 12 m²."],piege:"Le piège, c'est la conversion des unités : \\(100\\text{'}000\\) cm = 1 km."},
+predict:{q:"Sur une carte au 1 : 25'000, deux points sont à 4 cm l'un de l'autre. En vrai, ils sont à…",choices:["1 km","100 m","10 km"],good:0,why:"1 cm sur la carte = 25'000 cm en vrai. 4 · 25'000 = 100'000 cm = 1'000 m = 1 km. Le piège, c'est la conversion des unités."},
+defis:["Sur ce plan au 1 : 200, le mur du haut mesure 7 cm. Sa longueur réelle, en m ?","Le village et la ferme sont à 3 km l'un de l'autre. Distance sur la carte au 1 : 25'000, en cm ?","Sur ce plan au 1 : 100, la pièce mesure 4 cm sur 3 cm. Son aire réelle, en m² ?"],
+play:hunt({ask:true,label:"Ta réponse",
+blank:(s)=>plan(s),
+show:(x,s)=>[
+()=>plan(0,nb(x)+" m")+plain("Tu proposes "+nb(x)+" m = "+mil(x*100)+" cm. Sur le plan : "+mil(x*100)+" ÷ 200 = <b>"+nb(x/ 2)+" cm</b> (il faut 7 cm)."),
+()=>plan(1,nb(x)+" cm")+plain("Tu proposes "+nb(x)+" cm sur la carte : en vrai "+nb(x)+" · 25'000 = "+mil(x*25000)+" cm = <b>"+nb(x/ 4)+" km</b> (il faut 3 km)."),
+()=>plan(2,nb(x)+" m²")+plain("Tu proposes <b>"+nb(x)+" m²</b>."+(Math.abs(x-0.12)<1e-9||Math.abs(x-1200)<1e-9?" Attention : 12 cm² × 100 ne suffit pas. Convertis d'abord chaque côté en vrai, puis calcule l'aire.":" Convertis chaque côté en vrai (en m), puis calcule l'aire.")),
+][s](),
+wins:[W(14,"7 · 200 = 1'400 cm = 14 m."),W(12,"3 km = 300'000 cm ; 300'000 ÷ 25'000 = 12 cm."),W(12,"En vrai : 4 m sur 3 m, donc 12 m². Sur le plan, 12 cm² : les longueurs sont × 100, l'aire est × 100² = 10'000 (120'000 cm² = 12 m²).")]}),
+},
+pente:{
+predict:{q:"Un panneau indique une pente de 100 %. La route est…",choices:["verticale","inclinée à 45°","impossible à construire"],good:1,why:"100 % : on monte de 100 m pour 100 m à l'horizontale. Dénivelé = distance horizontale : c'est la diagonale d'un carré, un angle de 45°."},
+defis:["La route monte de 18 m pour 300 m à l'horizontale. Sa pente, en % ?","Une route a une pente de 12 %. Sur 250 m à l'horizontale, de combien de mètres monte-t-elle ?","Une rampe d'accès a une pente de 6 % et monte de 0,9 m. Sa longueur horizontale, en m ?"],
+play:hunt({ask:true,label:"Ta réponse",
+blank:(s)=>ramp([{h:"300 m",v:"18 m",p:"pente ?"},{h:"250 m",v:"? m",p:"12 %"},{h:"? m",v:"0,9 m",p:"6 %"}][s],[6,12,6][s],null),
+show:(x,s)=>[
+()=>ramp({h:"300 m",v:"18 m",p:nb(x)+" %"},6,x)+plain("Avec "+nb(x)+" %, on monterait de "+nb(x/ 100)+" · 300 = <b>"+nb(3*x)+" m</b> (la route monte de 18 m)."),
+()=>ramp({h:"250 m",v:nb(x)+" m",p:"12 %"},12,(x/ 250)*100)+plain("Ta montée : "+nb(x)+" ÷ 250 = "+nb(x/ 250)+" = <b>"+nb((x/ 250)*100)+" %</b> (il faut 12 %)."),
+()=>x>0?ramp({h:nb(x)+" m",v:"0,9 m",p:"6 %"},6,90/ x)+plain("Ta rampe : 0,9 ÷ "+nb(x)+" = "+nb(0.9/ x)+" = <b>"+nb(90/ x)+" %</b> (il faut 6 %)."):plain("Une longueur est positive."),
+][s](),
+wins:[W(6,"18 ÷ 300 = 0,06 = 6 % : 6 m de montée pour 100 m à l'horizontale."),W(30,"12 % = 0,12 ; 0,12 · 250 = 30 m."),W(15,"0,9 ÷ 0,06 = 15 m : une pente faible demande une longue rampe.")]}),
+},
+polyreg:{
+
+retiens:{piege:"L'angle au centre et l'angle intérieur ne sont pas le même angle : 72° et 108° pour le pentagone régulier."},
+predict:{q:"Chaque angle d'un hexagone régulier mesure…",choices:["60°","120°","135°"],good:1,why:"Du centre, l'hexagone se découpe en 6 triangles équilatéraux (angles de 60°). À chaque sommet, deux angles de 60° se rejoignent : 120°."},
+defis:["Pentagone régulier : mesure de l'angle au centre ?","Même pentagone : mesure de chaque angle intérieur ?","Chaque angle intérieur d'un polygone régulier mesure 140°. Combien a-t-il de côtés ?"],
+play:hunt({ask:true,label:"Ta réponse",
+blank:(s)=>s===0?poly(5,"?",""):s===1?poly(5,"72°","?"):plain("Angle intérieur : 140°. Nombre de côtés ?"),
+show:(x,s)=>[
+()=>poly(5,nb(x)+"°","")+plain("5 angles au centre font un tour : 5 · "+nb(x)+"° = <b>"+nb(5*x)+"°</b> (un tour : 360°)."),
+()=>poly(5,"72°",nb(x)+"°")+plain("Le triangle au centre est isocèle : ses angles à la base valent la moitié de l'angle intérieur. 72° + "+nb(x/ 2)+"° + "+nb(x/ 2)+"° = <b>"+nb(72+x)+"°</b> (il faut 180°)."),
+()=>Number.isInteger(x)&&x>=3&&x<=24?poly(x,nb(360/ x)+"°",nb(180-360/ x)+"°")+plain((NOMS[x]?NOMS[x]+" : ":"")+x+" côtés → angle au centre 360° ÷ "+x+" = "+nb(+(360/ x).toFixed(2))+"°, angle intérieur <b>"+nb(+(180-360/ x).toFixed(2))+"°</b> (il faut 140°)."):plain("Un polygone a un nombre entier de côtés, au moins 3."),
+][s](),
+wins:[W(72,"360° ÷ 5 = 72°."),W(108,"180° − 72° = 108° : les deux angles à la base (54° chacun) forment l'angle intérieur."),W(9,"Angle au centre : 180° − 140° = 40°, et 360° ÷ 40° = 9 côtés (un ennéagone).")]}),
+},
+rotation:{
+predict:{q:"On fait tourner une figure autour d'un point. Son image est…",choices:["plus petite","identique : même forme, même taille","retournée, comme dans un miroir"],good:1,why:"Une rotation conserve les longueurs et les angles, et ne retourne pas la figure (contrairement à une symétrie axiale) : on la fait seulement tourner."},
+defis:["Fais tourner le drapeau autour de O pour le poser sur le drapeau pointillé.","Pose-le sur le nouveau pointillé en tournant dans le sens des aiguilles d'une montre.","La grande aiguille va du 12 au 4. Fais-la tourner : quel angle ?"],
+play:(()=>{
+const deg=(p)=>(Math.atan2(84-p.y,p.x-160)*180)/ Math.PI;
+const o={W:320,H:168,aria:"rotation de centre O : tourner en tirant la pointe",
+note:"Tire le point rouge autour de O (ou flèches du clavier, 30° par appui). α > 0 : sens inverse des aiguilles d'une montre ↺ · α < 0 : sens des aiguilles ↻.",
+init:()=>({a:0,c:0,q:null}),
+handles:(st,s)=>{const P=tipRot(st.a,s);return[{x:P[0],y:P[1],label:"angle "+st.a+" degrés",role:"slider",color:"var(--margin)"}];},
+
+move:(st,k,p)=>{const d=deg(p);if(st.q!==null){let e=d-st.q;e-=360*Math.round(e/ 360);st.c+=e;}st.q=d;st.a=MANIP.clamp(Math.round(st.c/ 30)*30,-330,330);},
+drop:(st)=>{st.c=st.a;st.q=null;},
+nudge:(st,k,dx,dy)=>{st.a=st.c=MANIP.clamp(st.a+30*(dx||dy),-330,330);},
+draw:(st,s)=>rot(st.a,s),
+out:(st,s)=>(s<2?"Rotation de centre O, d'angle α = <b>":"La grande aiguille a tourné de α = <b>")+(st.a>0?"+":"")+nb(st.a)+"°</b>",
+hint:(st,s)=>(s===1&&st.a===300?"Même position que le pointillé, mais en tournant dans l'autre sens : cherche l'angle négatif.":s===2&&st.a===120?"120°, oui, mais une aiguille tourne dans le sens des aiguilles d'une montre : l'angle est négatif.":""),
+goal:[(st)=>(st.a===90?"α = +90° : un quart de tour dans le sens inverse des aiguilles d'une montre. Le drapeau garde sa forme et sa taille.":""),
+(st)=>(st.a===-60?"α = −60° : on tourne dans le sens des aiguilles d'une montre, l'angle est négatif.":""),
+(st)=>(st.a===-120?"D'un nombre au suivant : 360° ÷ 12 = 30°. Du 12 au 4 : 4 · 30° = 120°, dans le sens des aiguilles, donc α = −120°.":"")],
+ask:[{q:"Deux rotations de +90° de même centre, l'une après l'autre : de combien de degrés a-t-on tourné en tout ?",ans:180,ok:"90° + 90° = 180° : un demi-tour.",no:"Les angles de deux rotations de même centre s'additionnent."},null,
+{q:"Et du 12 au 2 : quel angle α (avec son signe) ?",ans:-60,ok:"2 · 30° = 60°, dans le sens des aiguilles : α = −60°.",no:"30° par nombre ; sens des aiguilles d'une montre : angle négatif."}]};
+let f;return(box,onWin)=>(f=f||manipLesson(o))(box,onWin);
+})(),
+},
+});
+})();
 

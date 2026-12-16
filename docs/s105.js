@@ -1,200 +1,267 @@
 
-
-
-
-
-
-
-
-
 (function(){
 if(typeof VARX==="undefined")return;
 const pk=(a)=>a[Math.floor(R.rand()*a.length)];
-const ri=(a,b)=>R.int(a,b);
-const sg=(v)=>(v<0?" - "+-v:" + "+v);
-
-const pT=(cs,v="x")=>{const n=cs.length-1;let s="";cs.forEach((c,i)=>{if(!c)return;const e=n-i,a=Math.abs(c),m=e===0?String(a):(a===1?"":a)+v+(e>1?"^{"+e+"}":"");s+=s?(c<0?" - ":" + ")+m:(c<0?"-":"")+m;});return s||"0";};
-const pE=(cs,v="x")=>{const n=cs.length-1,t=[];cs.forEach((c,i)=>{if(!c)return;const e=n-i;t.push("("+c+")"+(e?"*"+v+(e>1?"^"+e:""):""));});return t.join("+")||"0";};
-const mul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>(r[i+j]+=a*b)));return r;};
-const addP=(p,q)=>{const n=Math.max(p.length,q.length),P=Array(n-p.length).fill(0).concat(p),Q=Array(n-q.length).fill(0).concat(q);return P.map((a,i)=>a+Q[i]);};
-const trim=(p)=>{while(p.length>1&&p[0]===0)p=p.slice(1);return p;};
-const bT=(a,b,v="x")=>"("+pT([a,b],v)+")";
-const QX=(q,expr,sol,o={})=>({q,spec:Object.assign({kind:"expr",expr,form:o.form||"reduced"},o.minFactors?{minFactors:o.minFactors}:{}),sol,guide:o.guide,traps:o.traps||[],ctx:o.ctx,co:[12],canon:o.canon});
-const Qv=(q,value,sol,o={})=>({q,spec:{kind:"value",value},sol,guide:o.guide,traps:(o.traps||[]).filter((t)=>Math.abs(t.v-value)>1e-9),ctx:o.ctx,co:[12]});
-const GX=(ask,expr,sol,form)=>({ask,spec:{kind:"expr",expr,form:form||"reduced"},sol});
-const old=(id,lv,ctxs)=>()=>{const fs=[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co),((typeof VARX!=="undefined"&&VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.co));
-const hit=(c)=>ctxs.some((x)=>(x.endsWith("*")?String(c||"").startsWith(x.slice(0,-1)):x===c));
-for(let t=0;t<80;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&hit(q.ctx))return Object.assign(q,{co:[12]});}return null;};
-const L12={},T12={},C12L={};
-const add=(id,lv,fns)=>{(L12[id]=L12[id]||{})[lv]=()=>{for(let t=0;t<14;t++){let q=null;try{q=pk(fns)();}catch(e){q=null;}if(q){q.co=[12];return q;}}return GEN[id](lv);};};
+const r6=(v)=>Math.round(v*1e6)/ 1e6;
+const D=(v)=>{const s=r6(v)<0?"-":"";let[i,f]=String(Math.abs(r6(v))).split(".");if(i.length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return s+i+(f?"{,}"+f:"");};
+const U=(v,u)=>M(D(v)+"\\ \\text{"+u+"}");
+const TR=(v,m)=>({v,m});
+const keep=(value,traps)=>{const seen=new Set();return(traps||[]).filter((t)=>t&&isFinite(t.v)&&Math.abs(t.v-value)>1e-9&&!seen.has(r6(t.v))&&seen.add(r6(t.v)));};
+const Qv=(q,value,sol,o={})=>{const x={q,spec:Object.assign({kind:"value",value},o.round?{round:o.round}:{}),sol,guide:o.guide,traps:keep(value,o.traps),ctx:o.ctx,co:[11]};if(o.fig)x.fig=o.fig;if(o.hint)x.hint=o.hint;return x;};
+const choose=(q,opts,sol,o)=>{const k=opts.findIndex((x)=>x[1])+1;
+return Object.assign(Qv(q+opts.map((x,i)=>"<br>("+(i+1)+") "+x[0]).join("")+"<br>Écris son numéro.",k,"Réponse ("+k+") : "+sol,
+{ctx:o.ctx,guide:(o.guide||[]).concat([GS("Numéro de la bonne réponse ?",k,"("+k+") : "+opts[k-1][0]+".")]),traps:opts.map((x,i)=>(x[1]?null:TR(i+1,"("+(i+1)+") : "+x[2]))).filter(Boolean)}),{choix:opts.length,shownOk:true});};
+const mix=(a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const old=(id,lv,ctxs,tag)=>()=>{const fs=[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co),((typeof VARX!=="undefined"&&VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.co));
+for(let t=0;t<40;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&ctxs.includes(q.ctx))return Object.assign(q,{co:[11]},tag?{ctx:q.ctx+"-"+tag}:{});}return null;};
+const hm=(h)=>{const t=Math.round(h*60);return Math.floor(t/ 60)+" h "+(t%60)+" min";};
 
 
-const crochets3=()=>{for(let t=0;t<30;t++){const a=ri(2,6),b=ri(2,5),c=ri(2,9),d=ri(2,5),e=ri(2,4),f=ri(2,6),kx=a-(b+d-1-e),k0=-(e*f-c);if(!kx||!k0)continue;
-return QX("Réduis : "+M(a+"x - \\left["+b+"x - ("+c+" - "+d+"x) - \\left(x - "+e+"("+f+" - x)\\right)\\right]"),pE([kx,k0]),
-"De l'intérieur vers l'extérieur : "+M("x - "+e+"("+f+" - x) = "+pT([1+e,-e*f]))+" ; crochet "+M(b+"x - "+c+" + "+d+"x - ("+pT([1+e,-e*f])+") = "+pT([b+d-1-e,e*f-c]))+" ; "+M(a+"x - ("+pT([b+d-1-e,e*f-c])+") = "+pT([kx,k0]))+".",
-{ctx:"crochets3",canon:pT([kx,k0]),guide:[GX("Parenthèse intérieure "+M("x - "+e+"("+f+" - x)"),pE([1+e,-e*f]),M(pT([1+e,-e*f]))+"."),GX("Crochet réduit",pE([b+d-1-e,e*f-c]),M(pT([b+d-1-e,e*f-c]))+"."),GX("Résultat",pE([kx,k0]),M(pT([kx,k0]))+".")],
-traps:[{e:pE([a-(b-d-1-e),-(e*f+c)]),m:"Un « − » devant une parenthèse change TOUS les signes à l'intérieur."}]});}return null;};
-const monomeQuot2=()=>{for(let t=0;t<40;t++){const p=ri(2,6),m=ri(1,3),n=ri(1,2),q=pk([-3,-2,2,3]),r=ri(1,2),s=1,dd=pk([2,3,4,6]),u=ri(1,3),w=ri(1,2);
-const C=(p*q*q)/ dd,A=m+2*r-u,B=n+2*s-w;if(!Number.isInteger(C)||A<1||B<1||Math.abs(C)===1)continue;
-const mono=(c,x,y)=>(c===1?"":c===-1?"-":c)+"a"+(x>1?"^{"+x+"}":"")+(y?"b"+(y>1?"^{"+y+"}":""):""),monoE=(c,x,y)=>c+"*a^"+x+(y?"*b^"+y:"");
-return QX("Simplifie ("+M("a")+" et "+M("b")+" non nuls) : "+M("\\frac{"+mono(p,m,n)+" \\cdot ("+mono(q,r,s)+")^2}{"+mono(dd,u,w)+"}"),monoE(C,A,B),
-M("("+mono(q,r,s)+")^2 = "+mono(q*q,2*r,2*s))+" ; numérateur "+M(mono(p*q*q,m+2*r,n+2*s))+" ; on divise : "+M(mono(C,A,B))+".",
-{ctx:"monome-quot2",canon:mono(C,A,B),guide:[GX("Carré "+M("("+mono(q,r,s)+")^2"),monoE(q*q,2*r,2*s),M(mono(q*q,2*r,2*s))+"."),GX("Résultat",monoE(C,A,B),M(mono(C,A,B))+".")],
-traps:[{e:monoE((p*q*2)/ dd,A,B),m:"Le carré porte aussi sur le coefficient : "+M(q+"^2 = "+q*q)+"."}]});}return null;};
-const epreuveDev=()=>{for(let t=0;t<30;t++){const a=ri(2,4),b=R.nz(-3,3),c=ri(1,4),d=ri(2,4),k=pk([2,3,-2]),e=R.nz(-4,4);
-const P1=mul([a,b],[-d,c]),P2=mul([k],mul([1,e],[1,e])),S=trim(addP(P1,P2));if(S.some((x)=>Math.abs(x)>60)||S.length<2)continue;
-return QX("Développe et réduis : "+M(bT(a,b)+"("+c+" - "+d+"x) "+(k<0?"- "+-k:"+ "+k)+"("+pT([1,e])+")^2"),pE(S),
-M(bT(a,b)+"("+c+" - "+d+"x) = "+pT(P1))+" ; "+M((k<0?"-"+-k:k)+"("+pT([1,e])+")^2 = "+k+"("+pT([1,2*e,e*e])+") = "+pT(P2))+" ; somme : "+M(pT(S))+".",
-{ctx:"epreuve-dev",canon:pT(S),guide:[GX("Premier produit",pE(P1),M(pT(P1))+"."),GX("Deuxième terme",pE(P2),M(pT(P2))+"."),GX("Somme réduite",pE(S),M(pT(S))+".")],
-traps:[{e:pE(trim(addP(P1,[k,0,k*e*e]))),m:"Le carré d'une somme a un double produit : "+M("(x"+sg(e)+")^2 = x^2"+sg(2*e)+"x + "+e*e)+"."}]});}return null;};
-const produitIdentites=()=>{const a=ri(1,4),v=pk(["x","a","y"]),A4=a**4;
-return QX("Développe et réduis : "+M("("+v+" - "+a+")("+v+" + "+a+")("+v+"^2 + "+a*a+")"),"("+v+")^4-"+A4,
-M("("+v+" - "+a+")("+v+" + "+a+") = "+v+"^2 - "+a*a)+", puis "+M("("+v+"^2 - "+a*a+")("+v+"^2 + "+a*a+") = "+v+"^4 - "+A4)+".",
-{ctx:"produit-identites",canon:v+"^4 - "+A4,guide:[GX("Produit des deux premiers facteurs",v+"^2-"+a*a,M(v+"^2 - "+a*a)+"."),GX("Résultat",v+"^4-"+A4,M(v+"^4 - "+A4)+".")],traps:[{e:v+"^4+"+A4,m:"C'est encore une identité (a − b)(a + b) = a² − b² : le signe est « − »."}]});};
-const idremLettres=()=>{const p=ri(2,5),q=ri(1,4),[u,w]=pk([["a","b"],["x","y"],["m","n"]]),k=4*p*q;
-return QX("Développe et réduis : "+M("("+p+u+" + "+(q===1?"":q)+w+")^2 - ("+p+u+" - "+(q===1?"":q)+w+")^2"),k+"*"+u+"*"+w,
-M(p*p+u+"^2 + "+2*p*q+u+w+" + "+(q*q===1?"":q*q)+w+"^2 - ("+p*p+u+"^2 - "+2*p*q+u+w+" + "+(q*q===1?"":q*q)+w+"^2) = "+k+u+w)+".",
-{ctx:"idrem-lettres",canon:k+u+w,guide:[GX("Développe "+M("("+p+u+" + "+(q===1?"":q)+w+")^2"),p*p+"*"+u+"^2+"+2*p*q+"*"+u+"*"+w+"+"+q*q+"*"+w+"^2",M(p*p+u+"^2 + "+2*p*q+u+w+" + "+(q*q===1?"":q*q)+w+"^2")+"."),GX("Résultat",k+"*"+u+"*"+w,M(k+u+w)+".")],
-traps:[{e:"0",m:"Les doubles produits ne s'annulent pas : ils sont de signes contraires, on les SOUSTRAIT."}]});};
-const identiteTriple=()=>{const p=ri(2,4),q=ri(1,3),v=pk(["a","x"]),A=p**4,B=q**4;
-return QX("Développe et réduis : "+M("("+p+v+" + "+q+")("+p*p+v+"^2 + "+q*q+")("+p+v+" - "+q+")"),A+"*"+v+"^4-"+B,
-"On regroupe les facteurs conjugués : "+M("("+p+v+" + "+q+")("+p+v+" - "+q+") = "+p*p+v+"^2 - "+q*q)+", puis "+M("("+p*p+v+"^2 - "+q*q+")("+p*p+v+"^2 + "+q*q+") = "+A+v+"^4 - "+B)+".",
-{ctx:"identite-triple",canon:A+v+"^4 - "+B,guide:[GX("Produit des facteurs conjugués",p*p+"*"+v+"^2-"+q*q,M(p*p+v+"^2 - "+q*q)+"."),GX("Résultat",A+"*"+v+"^4-"+B,M(A+v+"^4 - "+B)+".")],traps:[{e:A+"*"+v+"^4+"+B,m:"Différence de deux carrés : le signe est « − »."}]});};
-const parentheseMax=()=>{for(let t=0;t<40;t++){const a=ri(1,3),b=R.nz(-4,4),r1=R.nz(-6,6),r2=R.nz(-6,6);if(r1===r2||r1===-r2)continue;
-const s=-(r1+r2),pr=r1*r2,p=s-a,qq=pr-b;if(!p||!qq)continue;const tri=[1,p,qq];
-const E="("+a+"*x+("+b+"))*(x-("+r1+"))*(x-("+r2+"))";
-return QX("Factorise au maximum : "+M(bT(a,b)+"^2 + "+bT(a,b)+"("+pT(tri)+")"),E,
-"Facteur commun "+M(bT(a,b))+" : "+M(bT(a,b)+"\\left["+bT(a,b)+" + "+pT(tri)+"\\right] = "+bT(a,b)+"("+pT([1,s,pr])+")")+" ; somme "+M(s)+", produit "+M(pr)+" : "+M(bT(a,b)+bT(1,-r1)+bT(1,-r2))+".",
-{ctx:"parenthese-max",form:"product",minFactors:3,canon:bT(a,b)+bT(1,-r1)+bT(1,-r2),guide:[GX("Après la mise en évidence de "+M(bT(a,b))+", deuxième facteur réduit",pE([1,s,pr]),M(pT([1,s,pr]))+"."),GX("Factorisation complète",E,M(bT(a,b)+bT(1,-r1)+bT(1,-r2))+".","product")],
-traps:[{e:"("+a+"*x+("+b+"))*("+pE([1,s,pr])+")",m:"Le trinôme se factorise encore (somme et produit)."}]});}return null;};
-const evidenceCarre=()=>{for(let t=0;t<30;t++){const k=ri(2,4),a=ri(1,3),b=R.nz(-3,3),P=mul([k,0],mul([a,b],[a,b]));if(a>1&&b%a===0||a>1&&a%Math.abs(b)===0&&Math.abs(b)>1)continue;
-return QX("Factorise au maximum : "+M(pT(P)),k+"*x*("+a+"*x+("+b+"))^2","Mise en évidence de "+M(k+"x")+" : "+M(k+"x("+pT([a*a,2*a*b,b*b])+")")+", puis carré parfait : "+M(k+"x"+bT(a,b)+"^2")+".",
-{ctx:"evidence-carre",form:"product",minFactors:2,canon:k+"x"+bT(a,b)+"^2",guide:[GX("Facteur commun",k+"*x",M(k+"x")+".","product"),GX("Factorisation complète",k+"*x*("+a+"*x+("+b+"))^2",M(k+"x"+bT(a,b)+"^2")+".","product")],
-traps:[{e:k+"*x*("+pE([a*a,2*a*b,b*b])+")",m:"La parenthèse est un carré parfait : elle se factorise encore."}]});}return null;};
-const diffCarresBinomes=()=>{for(let t=0;t<30;t++){const a=ri(1,3),b=R.nz(-6,6),c=ri(1,4),d=R.nz(-5,5);if(a===c||b===d)continue;
-const f1=[a-c,b-d],f2=[a+c,b+d];if(!f1[0]||!f2[1]||f1.every((x)=>x%2===0))continue;const E="("+pE(f1)+")*("+pE(f2)+")";
-return QX("Factorise : "+M(bT(a,b)+"^2 - "+bT(c,d)+"^2")+". Réduis chaque facteur.",E,
-M("A^2 - B^2 = (A - B)(A + B)")+" : "+M("\\left["+bT(a,b)+" - "+bT(c,d)+"\\right]\\left["+bT(a,b)+" + "+bT(c,d)+"\\right] = ("+pT(f1)+")("+pT(f2)+")")+".",
-{ctx:"diff-carres-binomes",form:"product",canon:"("+pT(f1)+")("+pT(f2)+")",guide:[GX("Premier facteur "+M("A - B")+" réduit",pE(f1),M(pT(f1))+"."),GX("Factorisation",E,M("("+pT(f1)+")("+pT(f2)+")")+".","product")],
-traps:[{e:"("+pE([a-c,b+d])+")*("+pE(f2)+")",m:"Dans "+M("A - B")+", le « − » porte sur toute la parenthèse "+M(bT(c,d))+"."}]});}return null;};
+const FORM=[["la distance \\(d\\) en fonction de la vitesse \\(v\\) et du temps \\(t\\)",["d = v \\cdot t","d = \\frac{v}{t}","d = \\frac{t}{v}"],0,"distance = vitesse · temps (km/h · h = km)"],
+["le temps \\(t\\) en fonction de la distance \\(d\\) et de la vitesse \\(v\\)",["t = d \\cdot v","t = \\frac{d}{v}","t = \\frac{v}{d}"],1,"temps = distance ÷ vitesse (km ÷ km/h = h)"],
+["le volume \\(V\\) en fonction de la masse \\(m\\) et de la masse volumique \\(\\rho\\)",["V = m \\cdot \\rho","V = \\frac{\\rho}{m}","V = \\frac{m}{\\rho}"],2,"volume = masse ÷ masse volumique (g ÷ g/cm³ = cm³)"],
+["la masse \\(m\\) en fonction du volume \\(V\\) et de la masse volumique \\(\\rho\\)",["m = \\rho \\cdot V","m = \\frac{V}{\\rho}","m = \\frac{\\rho}{V}"],0,"masse = masse volumique · volume"],
+["le débit \\(D\\) en fonction du volume \\(V\\) et du temps \\(t\\)",["D = V \\cdot t","D = \\frac{V}{t}","D = \\frac{t}{V}"],1,"débit = volume ÷ temps (L/min)"],
+["le temps \\(t\\) en fonction du volume \\(V\\) et du débit \\(D\\)",["t = V \\cdot D","t = \\frac{D}{V}","t = \\frac{V}{D}"],2,"temps = volume ÷ débit (L ÷ L/min = min)"]];
+const quelleFormule=()=>{const[txt,opts,k,why]=pk(FORM);const o=mix(opts.map((f,i)=>[M(f),i===k,"regarde les unités : "+why+"."]));
+return choose("Quelle formule donne "+txt+" ?",o,why+".",{ctx:"quelle-formule",guide:[GS("Le résultat s'obtient-il par un produit (1) ou par un quotient (2) ?",k===0?1:2,why+".")]});};
 
+const uniteMV=()=>{const good=pk(["\\text{t/m}^3","\\text{mg/dL}","\\text{g/L}","\\text{kg/dm}^3","\\text{g/cm}^3"]),bad=mix(["\\text{kg/m}^2","\\text{dm}^3\\text{/g}","\\text{g}^3\\text{/L}","\\text{m}^3\\text{/h}","\\text{km/h}"]).slice(0,3);
+const o=mix([[M(good),true,""]].concat(bad.map((b)=>[M(b),false,M(b)+" n'est pas une masse divisée par un volume."])));
+return choose("Laquelle de ces unités est une unité de masse volumique ?",o,M(good)+" : une masse divisée par un volume.",{ctx:"unite-mv"});};
 
-const gg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
-const Fr=(n,d)=>{if(d<0){n=-n;d=-d;}const g=gg(n,d)||1;return[n/ g,d/ g];};
-const frT=(f,lead)=>{const a=Math.abs(f[0]),t=f[1]===1?(a===1?"":String(a)):"\\frac{"+a+"}{"+f[1]+"}";return(f[0]<0?(lead?"-":" - "):lead?"":" + ")+t;};
-const frE=(f)=>"("+f[0]+"/"+f[1]+")";
-const lettresFrac=()=>{for(let t=0;t<40;t++){const ds=pk([[2,3,6],[3,4,12],[2,5,10],[4,6,12],[3,6,2]]),c=[R.nz(-5,5),R.nz(-5,5),R.nz(-5,5),R.nz(-5,5)],d=[ds[0],ds[1],ds[2],ds[0]];
-const t1=Fr(c[0],d[0]),t2=Fr(c[1],d[1]),t3=Fr(c[2],d[2]),t4=Fr(c[3],d[3]);if([t1,t2,t3,t4].some((x)=>x[1]===1))continue;
-const A=Fr(t1[0]*t3[1]+t3[0]*t1[1],t1[1]*t3[1]),B=Fr(t2[0]*t4[1]+t4[0]*t2[1],t2[1]*t4[1]);if(!A[0]||!B[0]||A[1]===1&&B[1]===1)continue;
-const E=frE(A)+"*a^2*b+"+frE(B)+"*a*b^2",T=frT(A,true)+"a^{2}b"+frT(B)+"ab^{2}";
-return QX("Réduis : "+M(frT(t1,true)+"a^2b"+frT(t2)+"ab^2"+frT(t3)+"a^2b"+frT(t4)+"ab^2"),E,"On regroupe les termes semblables : "+M("\\left("+frT(t1,true)+frT(t3)+"\\right)a^2b + \\left("+frT(t2,true)+frT(t4)+"\\right)ab^2 = "+T)+" ("+M("a^2b")+" et "+M("ab^2")+" ne sont pas semblables).",
-{ctx:"lettres-frac",canon:T,guide:[GS("Coefficient de "+M("a^2b")+" ?",A[0]/ A[1],M(frT(t1,true)+frT(t3)+" = "+frT(A,true).replace(/^-?$/,(m)=>m+"1"))+"."),GS("Coefficient de "+M("ab^2")+" ?",B[0]/ B[1],M(frT(t2,true)+frT(t4)+" = "+frT(B,true).replace(/^-?$/,(m)=>m+"1"))+"."),GX("Résultat réduit",E,M(T)+".")],
-traps:[{e:"("+(A[0]*B[1]+B[0]*A[1])+"/"+A[1]*B[1]+")*a^2*b",m:M("a^2b")+" et "+M("ab^2")+" ne sont pas semblables : on ne les additionne pas."}]});}return null;};
-const reduireValeur=()=>{for(let t=0;t<40;t++){const p=R.nz(-4,4),q=R.nz(-4,4),r=R.nz(-4,4),u=R.nz(-4,4),w=R.nz(-4,4),a=R.nz(-3,3),b=R.nz(-3,3);
-const k2=p+r,k1=q+u;if(!k2||!k1||w===0)continue;const v=k2*a*a*b+k1*a*b*b+w*a*b;if(Math.abs(v)>200||a===b)continue;
-const mono=(c,m,first)=>(c<0?(first?"-":" - "):first?"":" + ")+(Math.abs(c)===1?"":Math.abs(c))+m;
-const ex=mono(p,"a^2b",true)+mono(q,"ab^2")+mono(w,"ab")+mono(r,"ba^2")+mono(u,"b^2a"),red=mono(k2,"a^2b",true)+mono(k1,"ab^2")+mono(w,"ab");
-return Qv("Réduis "+M("E = "+ex)+", puis calcule "+M("E")+" pour "+M("a = "+a)+" et "+M("b = "+b)+".",v,
-M("ba^2 = a^2b")+" et "+M("b^2a = ab^2")+" : "+M("E = "+red)+". Pour "+M("a = "+a+", b = "+b)+" : "+M(k2+" \\cdot "+a*a+" \\cdot "+(b<0?"("+b+")":b)+" + "+(k1<0?"("+k1+")":k1)+" \\cdot "+(a<0?"("+a+")":a)+" \\cdot "+b*b+" + "+(w<0?"("+w+")":w)+" \\cdot "+(a<0?"("+a+")":a)+" \\cdot "+(b<0?"("+b+")":b)+" = "+v)+".",
-{ctx:"reduire-valeur",guide:[GX("Forme réduite de "+M("E"),k2+"*a^2*b+("+k1+")*a*b^2+("+w+")*a*b",M(red)+"."),GS("Valeur pour "+M("a = "+a+", b = "+b)+" ?",v,M(v)+".")],
-traps:[{v:-k2*a*a*b+k1*a*b*b+w*a*b,m:"Le carré d'un nombre négatif est positif : "+M("("+-Math.abs(a)+")^2 = "+a*a)+"."}].filter((x)=>x.v!==v)});}return null;};
-const opposeFrac=()=>{for(let t=0;t<40;t++){const[d1,d2]=pk([[2,3],[3,4],[2,5],[4,6],[3,6]]),a1=R.nz(-5,5),b1=R.nz(-5,5),a2=R.nz(-5,5),b2=R.nz(-5,5);
-const x1=Fr(a1,d1),c1=Fr(b1,d2),x2=Fr(a2,d2),c2=Fr(b2,d1);if([x1,c1,x2,c2].some((f)=>f[1]===1))continue;
-const X=Fr(-x1[0]*x2[1]-x2[0]*x1[1],x1[1]*x2[1]),C=Fr(-c1[0]*c2[1]-c2[0]*c1[1],c1[1]*c2[1]);if(!X[0]||!C[0])continue;
-const E=frE(X)+"*x+"+frE(C),T=frT(X,true)+"x"+(C[0]<0?" - ":" + ")+(C[1]===1?Math.abs(C[0]):"\\frac{"+Math.abs(C[0])+"}{"+C[1]+"}");
-const par=(u,v)=>"\\left("+frT(u,true)+"x"+(v[0]<0?" - ":" + ")+"\\frac{"+Math.abs(v[0])+"}{"+v[1]+"}\\right)";
-return QX("Réduis : "+M("-"+par(x1,c1)+" - "+par(x2,c2)),E,"Un « − » devant une parenthèse change tous les signes : on regroupe les "+M("x")+" (dénominateur commun "+M(x1[1]*x2[1]/ gg(x1[1],x2[1]))+") et les constantes : "+M(T)+".",
-{ctx:"oppose-frac",canon:T,guide:[GS("Coefficient de "+M("x")+" ?",X[0]/ X[1],M(frT(Fr(-x1[0],x1[1]),true)+frT(Fr(-x2[0],x2[1]))+" = "+frT(X,true).replace(/^-?$/,(m)=>m+"1"))+"."),GS("Terme constant ?",C[0]/ C[1],M(frT(Fr(-c1[0],c1[1]),true)+frT(Fr(-c2[0],c2[1]))+" = "+(C[1]===1?C[0]:(C[0]<0?"-":"")+"\\frac{"+Math.abs(C[0])+"}{"+C[1]+"}"))+"."),GX("Résultat réduit",E,M(T)+".")],
-traps:[{e:frE(X)+"*x+"+frE(Fr(c1[0]*c2[1]-c2[0]*c1[1],c1[1]*c2[1])),m:"Le « − » devant la première parenthèse change AUSSI le signe de la constante."}]});}return null;};
-const crochetsAB=()=>{for(let t=0;t<40;t++){const p=ri(2,6),q=ri(2,5),r=ri(2,4),s2=ri(2,5),u=ri(2,4);
+const circuit=()=>{const L=pk([1,1.2,0.8,1.5]),d=pk([0.5,0.4,0.6]),n=pk([30,40,50,60]),v=pk([120,150,160,180]),tour=2*L+Math.PI*d,tot=n*tour,h=tot/ v,mins=Math.round(h*60);
+return Qv("Un circuit est formé de deux lignes droites parallèles de "+U(L,"km")+" et de deux virages en demi-cercle de diamètre "+U(d,"km")+". Un pilote fait "+n+" tours à la vitesse moyenne de "+U(v,"km/h")+". Combien de temps lui faut-il, en minutes (arrondi à la minute) ?",mins,
+"Un tour : "+M("2 \\cdot "+D(L)+" + \\pi \\cdot "+D(d)+" \\approx "+D(+tour.toFixed(3)))+" km ; "+n+" tours : "+M("\\approx "+D(+tot.toFixed(2)))+" km ; "+M("t = \\frac{d}{v} \\approx "+D(+h.toFixed(4)))+" h ≈ "+mins+" min ("+hm(h)+").",
+{ctx:"circuit",fig:FIG.stadium?FIG.stadium(L,d):undefined,guide:[GS("Longueur d'un tour (deux droites + un cercle entier de diamètre "+D(d)+" km), en km au millième ?",+tour.toFixed(3),M("2 \\cdot "+D(L)+" + \\pi \\cdot "+D(d)+" \\approx "+D(+tour.toFixed(3)))+" km.",0.002),GS("Distance totale (km, au centième) ?",+tot.toFixed(2),M(D(+tot.toFixed(2)))+" km.",0.05),GS("Durée en minutes ?",mins,M(mins)+" min.")],
+traps:[TR(Math.round((n*(2*L+2*Math.PI*d))/ v*60),"Deux demi-cercles font UN cercle : périmètre π · d."),TR(Math.round(h*100),"Les heures décimales ne sont pas des minutes : multiplie par 60.")]});};
 
-const inA=-1-s2-u,inB=q+r+1;const A=p-inA,B=-inB;if(!A||!B)continue;
-const E=A+"*a+("+B+")*b",T=pT([A,0]).replace("x","a")+(B<0?" - "+(B===-1?"":-B):" + "+B)+"b";
-return QX("Réduis : "+M(p+"a - \\left["+q+"b - (a - "+r+"b) - \\left["+s2+"a - (b - "+u+"a)\\right]\\right]"),E,
-"De l'intérieur vers l'extérieur : "+M(s2+"a - (b - "+u+"a) = "+(s2+u)+"a - b")+" ; grand crochet "+M(q+"b - a + "+r+"b - "+(s2+u)+"a + b = "+inA+"a + "+inB+"b")+" ; enfin "+M(p+"a - ("+inA+"a + "+inB+"b) = "+T)+".",
-{ctx:"crochets-ab",canon:T,guide:[GX("Crochet intérieur "+M(s2+"a - (b - "+u+"a)"),(s2+u)+"*a-b",M((s2+u)+"a - b")+"."),GX("Grand crochet réduit",inA+"*a+"+inB+"*b",M(inA+"a + "+inB+"b")+"."),GX("Résultat",E,M(T)+".")],
-traps:[{e:(p+inA)+"*a+("+inB+")*b",m:"Le « − » devant le grand crochet change TOUS ses signes."}]});}return null;};
-const erreurEtape=()=>{for(let t=0;t<40;t++){const a=ri(2,6),b=ri(2,7),c=ri(2,5),d=ri(1,6),k=ri(1,3);
+const lumiere=()=>{const dk=pk([2.25,0.78,1.5,3.6,2.7,1.2]),s=(dk*1e8)/ 3e5,mn=Math.floor(s/ 60),sec=Math.round(s-60*mn);
+return Qv("La lumière parcourt "+M("300\\text{'}000")+" km/s. Ce jour-là, la Terre et Mars sont à environ "+M(D(dk)+" \\cdot 10^8")+" km. Combien de temps la lumière met-elle pour aller de l'une à l'autre ? Donne le nombre de secondes (au total).",Math.round(s),
+M("t = \\frac{"+D(dk)+" \\cdot 10^8}{3 \\cdot 10^5} = "+D(Math.round(s))+"")+" s, soit "+mn+" min "+sec+" s.",
+{ctx:"lumiere-mars",guide:[GS("Durée en minutes (au centième) ?",+(s/ 60).toFixed(2),M("\\approx "+D(+(s/ 60).toFixed(2)))+" min, soit "+mn+" min "+sec+" s.",0.01),GS("Durée totale en secondes ?",Math.round(s),M(D(Math.round(s)))+" s.")],
+traps:[TR(Math.round(s/ 60),"On demande les secondes au total."),TR(Math.round(dk*1e8*3e5),"On divise la distance par la vitesse.")]});};
 
-if(a===c||d===b)continue;const wrong=k,s1=wrong===1?a+"x - ["+b+" - "+c+"x - "+d+"]":a+"x - ["+b+" - "+c+"x + "+d+"]";
-const s2=wrong===1?a+"x - "+b+" + "+c+"x + "+d:wrong===2?a+"x - "+b+" - "+c+"x - "+d:a+"x - "+b+" + "+c+"x - "+d;
-const s3=wrong===1?pT([a+c,d-b]):pT([a-c,-b-d]);
-const lines=["\\text{Étape 1 : } "+s1.replace(/\[/g,"\\left[").replace(/\]/g,"\\right]"),"\\text{Étape 2 : } "+s2,"\\text{Étape 3 : } "+s3];
-const Rx=(a+c)+"*x-"+(b+d),RT=(a+c)+"x - "+(b+d);
-return{q:"Léo réduit "+M(a+"x - \\left["+b+" - ("+c+"x - "+d+")\\right]")+" :<br>"+lines.map((l)=>M(l)).join("<br>")+"<br>Quelle étape contient la PREMIÈRE erreur ? Écris son numéro (1, 2 ou 3).",
-spec:{kind:"value",value:wrong},sol:"Étape "+wrong+" : "+["« −("+c+"x − "+d+") » donne "+M("-"+c+"x + "+d)+".","le « − » devant le crochet change tous les signes : "+M(a+"x - "+b+" + "+c+"x - "+d)+".","on regroupe : "+M(a+"x + "+c+"x = "+(a+c)+"x")+" et "+M("-"+b+" - "+d+" = "+-(b+d))+"."][wrong-1]+" Résultat correct : "+M(RT)+".",
-guide:[GX("Réduis toi-même "+M(a+"x - \\left["+b+" - ("+c+"x - "+d+")\\right]"),Rx,M(RT)+"."),GS("Première étape fausse ?",wrong,"Étape "+wrong+".")],traps:[],ctx:"erreur-etape",co:[12],shownOk:true,choix:3};}return null;};
+const dmmin=()=>{const v=pk([27500,12500,4500,37500,20000,7500]),kmh=(v/ 1e4)*60;
+return Qv("Convertis "+U(v,"dm/min")+" en km/h.",kmh,M(D(v)+"\\ \\text{dm/min} = "+D(v/ 1e4)+"\\ \\text{km/min} = "+D(v/ 1e4)+" \\cdot 60 = "+D(kmh))+" km/h.",
+{ctx:"dm-min",guide:[GS("Combien de km par minute ? (1 km = 10'000 dm)",v/ 1e4,M(D(v/ 1e4))+" km/min."),GS("Par heure ?",kmh,M(D(kmh))+" km/h.")],
+traps:[TR((v/ 1e3)*60,"1 km = 10'000 dm (et non 1'000)."),TR(v/ 1e4/ 60,"En une heure on va 60 fois plus loin qu'en une minute : multiplie par 60.")]});};
+const tm3gl=()=>{const v=pk([5.3,2.7,0.92,7.8,1.03,11.3]);
+return Qv("Convertis "+U(v,"t/m³")+" en g/L.",v*1000,M("1\\ \\text{t/m}^3 = \\frac{1\\text{'}000\\text{'}000\\ \\text{g}}{1\\text{'}000\\ \\text{L}} = 1\\text{'}000\\ \\text{g/L}")+" (ou : t/m³ = kg/dm³ = kg/L), donc "+M(D(v)+"\\ \\text{t/m}^3 = "+D(v*1000))+" g/L.",
+{ctx:"t-m3-g-l",guide:[GS("1 t/m³ vaut combien de kg/L ?",1,"1 t = 1'000 kg et 1 m³ = 1'000 L : 1 kg/L."),GS("Et en g/L ?",v*1000,M(D(v*1000))+" g/L.")],
+traps:[TR(v,"1 kg/L = 1'000 g/L."),TR(v*1e6,"1 m³ = 1'000 L : divise aussi le volume.")]});};
 
-add("reduire",1,[old("reduire",2,["x2","desordre"]),old("reduire",2,["decimaux"]),old("reduire",2,["xy"]),old("reduire",3,["fractions"])]);
-add("reduire",2,[old("reduire",3,["erreur"]),old("reduire",3,["a2b"]),old("reduire",3,["fractions"]),old("reduire",2,["xy"])]);
-add("reduire",3,[old("reduire",3,["fractions-binomes"]),lettresFrac,reduireValeur,crochets3]);
-T12.reduire=[["Réduire et ordonner (une lettre, décimaux)",["x2","desordre","decimaux","erreur","crochets3"]],["Plusieurs lettres",["xy","a2b","lettres-frac","reduire-valeur"]],["Fractions (une seule fraction)",["fractions","fractions-binomes"]]];
-C12L.reduire=["Réduire, ordonner, deux lettres, fractions","Erreur, a²b, fractions","Une seule fraction, coefficients fractionnaires, réduire puis calculer, crochets"];
-add("monomes",1,[old("monomes",2,["deuxlettres","carre"]),old("monomes",3,["quotient"]),old("monomes",2,["erreur"])]);
-add("monomes",2,[old("monomes",2,["erreur"]),old("monomes",2,["trois"]),old("monomes",3,["manquant"]),old("monomes",3,["racine"]),old("monomes",3,["quotient"])]);
-add("monomes",3,[monomeQuot2,old("monomes",3,["racine"]),old("monomes",2,["trois"]),old("monomes",3,["manquant"])]);
-T12.monomes=[["Produits et puissances de monômes",["deuxlettres","carre","trois"]],["Quotients, monôme manquant",["quotient","manquant","monome-quot2"]],["Racine carrée d'un monôme",["racine"]],["Trouver l'erreur",["erreur"]]];
-C12L.monomes=["Produits, carrés, quotient, erreur","Trois facteurs, monôme manquant, racine","Quotient d'un produit avec carré, racine"];
-add("parenth",1,[old("parenth",2,["oppose","opposes"]),old("parenth",2,["trois"]),old("parenth",3,["erreur"])]);
-add("parenth",2,[old("parenth",3,["crochets","emboite"]),old("parenth",2,["opposes"]),old("parenth",3,["erreur"])]);
-add("parenth",3,[crochets3,crochetsAB,opposeFrac,erreurEtape]);
-T12.parenth=[["Opposé d'une parenthèse",["oppose","opposes","oppose-frac"]],["Plusieurs parenthèses, crochets imbriqués",["trois","crochets","emboite","crochets3","crochets-ab"]],["Trouver l'erreur",["erreur","erreur-etape"]]];
-C12L.parenth=["Opposés, trois parenthèses, erreur","Crochets, parenthèses emboîtées","Crochets à trois étages (une ou deux lettres), opposés à fractions, étape fausse"];
-add("distrib",1,[old("distrib",2,["trinome","erreur"]),old("distrib",2,["double","double2"]),old("distrib",2,["deuxsimples"])]);
-add("distrib",2,[old("distrib",2,["erreur"]),old("distrib",3,["dec-deux","troisdev"]),old("distrib",3,["deuxlettres"]),old("distrib",3,["difference"])]);
-add("distrib",3,[old("distrib",3,["degre3"]),old("distrib",3,["deuxdev"]),old("distrib",3,["difference"]),epreuveDev]);
-T12.distrib=[["Simple distributivité",["trinome","erreur"]],["Double distributivité",["double","double2"]],["Développer et réduire une somme de produits",["deuxsimples","dec-deux","troisdev","deuxdev","epreuve-dev"]],["Plusieurs lettres, degré 3",["deuxlettres","degre3"]],["Différence de deux produits",["difference"]]];
-C12L.distrib=["Simple et double distributivité, deux produits","Décimaux, trois produits, deux lettres, différence","Degré 3, produit et carré (épreuve), différence"];
-add("idrem",1,[old("idrem",2,["diff2","coef"]),old("idrem",2,["erreur"]),old("idrem",3,["completer"])]);
+const boisT=()=>{const[m,V]=pk([[7.2,9],[5.4,6],[3.6,5],[6.3,9],[4.8,8]]),rho=(m*1000)/ V;
+return Qv(U(m,"t")+" de bois occupent "+U(V,"m³")+". Calcule la masse volumique de ce bois en kg/m³.",rho,M("\\rho = \\frac{"+D(m*1000)+"\\ \\text{kg}}{"+D(V)+"\\ \\text{m}^3} = "+D(rho))+" kg/m³.",
+{ctx:"bois-t",guide:[GS("Masse en kg ?",m*1000,M(D(m*1000))+" kg."),GS("Masse volumique (kg/m³) ?",rho,M(D(rho))+" kg/m³.")],
+traps:[TR(m/ V,"Convertis d'abord les tonnes en kg."),TR(V/(m*1000),"Masse volumique = masse ÷ volume.")]});};
+const huileML=()=>{const[rho,g]=pk([[900,585],[800,360],[920,690],[750,300],[1250,500]]),mL=(g/ rho)*1000;
+return Qv("Une huile a une masse volumique de "+U(rho,"kg/m³")+". Quel volume (en mL) occupent "+U(g,"g")+" de cette huile ?",mL,M(D(rho)+"\\ \\text{kg/m}^3 = "+D(rho/ 1000)+"\\ \\text{g/cm}^3")+" ; "+M("V = \\frac{"+g+"}{"+D(rho/ 1000)+"} = "+D(mL))+" cm³ = "+D(mL)+" mL.",
+{ctx:"huile-ml",guide:[GS("Masse volumique en g/cm³ ?",rho/ 1000,M(D(rho/ 1000))+" g/cm³."),GS("Volume en cm³ (= mL) ?",mL,M(D(mL))+" mL.")],
+traps:[TR(g*rho/ 1000,"Volume = masse ÷ masse volumique."),TR(g/ rho,"Convertis la masse volumique en g/cm³ (1 cm³ = 1 mL).")]});};
+const poutre=()=>{const L=pk([4,3,5,2.5]),b=pk([20,15,25]),h=pk([15,12,10]),rho=pk([0.7,0.6,0.8,0.5]),Vc=L*100*b*h,kg=(Vc*rho)/ 1000;
+return Qv("Une poutre en bois a la forme d'un pavé droit de "+U(L,"m")+" × "+U(b,"cm")+" × "+U(h,"cm")+". La masse volumique de ce bois est de "+U(rho,"g/cm³")+". Calcule la masse de la poutre en kg.",kg,
+"Volume : "+M(D(L*100)+" \\cdot "+b+" \\cdot "+h+" = "+D(Vc))+" cm³ ; masse "+M(D(Vc)+" \\cdot "+D(rho)+" = "+D(Vc*rho))+" g = "+D(kg)+" kg.",
+{ctx:"poutre",guide:[GS("Volume en cm³ ("+D(L)+" m = "+D(L*100)+" cm) ?",Vc,M(D(Vc))+" cm³."),GS("Masse en g ?",Vc*rho,M(D(Vc*rho))+" g."),GS("En kg ?",kg,M(D(kg))+" kg.")],
+traps:[TR((L*b*h*rho)/ 1000,"Mets toutes les longueurs dans la même unité : "+D(L)+" m = "+D(L*100)+" cm."),TR(Vc*rho,"La masse est demandée en kg : divise par 1'000.")]});};
+const seau=()=>{const[V,s]=pk([[18,45],[12,30],[10,40],[15,60],[8,20]]),q=V/ s,m3h=(q*3600)/ 1000,P=pk([36,24,45,18]),hP=P/ m3h;
+return Qv("Un robinet remplit un seau de "+U(V,"L")+" en "+U(s,"s")+". Calcule son débit en m³/h, puis le temps (en heures) qu'il faut pour remplir une piscine de "+U(P,"m³")+". Donne ce temps.",hP,
+"Débit "+M(D(V)+" : "+s+" = "+D(q))+" L/s = "+M(D(q)+" \\cdot 3\\text{'}600 = "+D(q*3600))+" L/h = "+D(m3h)+" m³/h ; "+M("t = \\frac{"+P+"}{"+D(m3h)+"} = "+D(+hP.toFixed(4)))+" h.",
+{ctx:"seau-debit",round:Number.isInteger(r6(hP*100))?undefined:0.01,guide:[GS("Débit en L/s ?",q,M(D(q))+" L/s."),GS("Débit en m³/h ?",m3h,M(D(m3h))+" m³/h."),GS("Temps en heures (au centième si besoin) ?",+hP.toFixed(2),M(D(+hP.toFixed(2)))+" h.",0.01)],
+traps:[TR(P/ q,"Mets le débit et le volume dans les mêmes unités (m³ et m³/h)."),TR(P*m3h,"Temps = volume ÷ débit.")]});};
 
 
 
-const completerCarre=()=>{for(let t=0;t<30;t++){const a=ri(2,5),b=pk([1,3,5,7]),v=pk(["x","y"]);if(b%a===0)continue;
-const c=(b*b)/ 4;
-return Qv("Quel nombre "+M("c")+" faut-il ajouter à "+M(a*a+v+"^2 + "+a*b+v)+" pour obtenir le carré d'un binôme ? (fraction acceptée)",c,
-M(a*a+v+"^2 = ("+a+v+")^2")+" et "+M(a*b+v+" = 2 \\cdot "+a+v+" \\cdot \\frac{"+b+"}{2}")+" : "+M("c = \\left(\\frac{"+b+"}{2}\\right)^2 = \\frac{"+b*b+"}{4}")+", car "+M(a*a+v+"^2 + "+a*b+v+" + \\frac{"+b*b+"}{4} = \\left("+a+v+" + \\frac{"+b+"}{2}\\right)^2")+".",
-{ctx:"completer-carre",guide:[GS("Le binôme est "+M("("+a+v+" + m)")+". Que vaut "+M("m")+" (le double produit "+M("2 \\cdot "+a+v+" \\cdot m")+" doit valoir "+M(a*b+v)+") ?",b/ 2,M("m = \\frac{"+b+"}{2}")+"."),GS(M("c = m^2")+" = ?",c,M("\\frac{"+b*b+"}{4}")+".")],
-traps:[{v:b*b,m:"Le double produit vaut "+M("2 \\cdot "+a+v+" \\cdot m")+" : "+M("m = \\frac{"+b+"}{2}")+", pas "+b+"."},{v:(a*b/ 2)**2,m:"On divise le coefficient de "+M(v)+" par "+M("2 \\cdot "+a)+", pas seulement par 2."}]});}return null;};
-add("idrem",2,[old("idrem",2,["deuxlettres"]),old("idrem",3,["mental","racines"]),old("idrem",3,["diffcarres"]),old("idrem",2,["erreur"]),old("idrem",3,["completer"])]);
-add("idrem",3,[old("idrem",3,["racines"]),produitIdentites,idremLettres,completerCarre]);
-T12.idrem=[["Développer (a ± b)² et (a + b)(a − b)",["diff2","coef","deuxlettres","produit-identites"]],["Calcul mental, racines",["mental","racines"]],["Différence de carrés développée, compléter",["diffcarres","completer","idrem-lettres","completer-carre"]],["Trouver l'erreur",["erreur"]]];
-C12L.idrem=["Carrés, conjugués, compléter, erreur","Deux lettres, calcul mental, racines, différence","Racines, (x − a)(x + a)(x² + a²), (pa + q)² − (pa − q)²"];
-add("polyop",1,[old("polyop",1,["moins-parenthese","double-distrib"]),old("polyop",1,["identite-carre","identite-diff"]),old("polyop",2,["difference-carres"])]);
-add("polyop",2,[old("polyop",2,["cubique"]),old("polyop",2,["erreur"]),old("polyop",2,["carre-moins-produit","difference-carres"])]);
-add("polyop",3,[old("polyop",3,["trois-facteurs"]),old("polyop",3,["cube","identite-x2"]),identiteTriple,old("polyop",2,["erreur"])]);
-T12.polyop=[["Distributivité (simple, double, degré 3)",["moins-parenthese","double-distrib","cubique"]],["Identités remarquables",["identite-carre","identite-diff","identite-x2","cube","identite-triple"]],["Développer et réduire une combinaison",["difference-carres","carre-moins-produit","trois-facteurs"]],["Trouver l'erreur",["erreur"]]];
-C12L.polyop=["Distributivité, identités, différence de carrés","Degré 3, carré moins produit, erreur","Trois facteurs, cubes, (2a + 1)(4a² + 1)(2a − 1)"];
-add("factor",1,[old("factor",2,["lettre2","parenthese"]),old("factor",2,["diffcarres2","diffcarres-inv"]),old("factor",2,["carre2"]),old("factor",2,["trinome-pos","trinome"]),old("factor",2,["methode","erreur-mise"])]);
-add("factor",2,[old("factor",3,["trinome-complete"]),old("factor",3,["maximal","maximal-carre"]),old("factor",3,["erreur"]),old("factor",2,["parenthese"])]);
-add("factor",3,[old("factor",3,["trinome-max"]),old("factor",3,["cube","binome-identite"]),parentheseMax,old("factor",3,["erreur"])]);
-T12.factor=[["Mettre en évidence un facteur commun (monôme, parenthèse)",["lettre2","parenthese","parenthese-max"]],["Factoriser une différence de deux carrés",["diffcarres2","diffcarres-inv"]],["Reconnaître et factoriser un carré parfait",["carre2"]],["Factoriser un trinôme x² + sx + p (somme et produit)",["trinome-pos","trinome","trinome-complete"]],["Factoriser au maximum (plusieurs étapes)",["maximal","maximal-carre","trinome-max","cube","binome-identite"]],["Choisir la méthode, trouver l'erreur",["methode","erreur-mise","erreur"]]];
-C12L.factor=["Facteur commun, identités, trinôme, quelle méthode ?","Compléter un trinôme, factoriser au maximum, erreur","Trinôme après mise en évidence, cubes, (A)² − B², parenthèse commune"];
-add("factor2",1,[old("factor2",1,["mise-en-evidence"]),old("factor2",1,["diff-carres","carre-parfait"]),old("factor2",2,["somme-produit"])]);
-add("factor2",2,[old("factor2",2,["diff-carres-bloc"]),old("factor2",2,["evidence-puis-diff"]),old("factor2",2,["somme-produit"]),evidenceCarre]);
+
+const fuite=()=>{const s=pk([2,3,4,6]),g=20,j=7,n=(j*86400)/ s,mL=n/ g,L=mL/ 1000;
+return Qv("Un robinet mal fermé laisse tomber une goutte toutes les "+M(s)+" secondes. Il faut "+M(g)+" gouttes pour faire "+U(1,"mL")+". Combien de litres d'eau perd-on ainsi en une semaine ?",L,
+"En une semaine : "+M("7 \\cdot 24 \\cdot 3\\text{'}600 = 604\\text{'}800")+" s, donc "+M("604\\text{'}800 \\div "+s+" = "+D(n))+" gouttes ; "+M(D(n)+" \\div "+g+" = "+D(mL))+" mL = "+D(L)+" L.",
+{ctx:"fuite",guide:[GS("Plan : on compte les secondes d'une semaine, puis les gouttes, puis les mL. Combien de secondes dans une semaine ?",604800,M("7 \\cdot 24 \\cdot 3\\text{'}600 = 604\\text{'}800")+" s."),GS("Nombre de gouttes ?",n,M("604\\text{'}800 \\div "+s+" = "+D(n))+"."),GS("Volume en mL ?",mL,M(D(n)+" \\div "+g+" = "+D(mL))+" mL."),GS("En litres ?",L,M(D(L))+" L.")],
+traps:[TR(mL,"Ce sont des millilitres : 1 L = 1'000 mL."),TR(L/ 7,"C'est la perte d'UNE journée ; on demande une semaine."),TR((n*g)/ 1000,"20 gouttes font 1 mL : on divise le nombre de gouttes par 20.")]});};
+const pompes=()=>{const[a,ra]=pk([[1.8,30],[2.4,40],[3,50],[3.6,60]]),rb=pk([24,45,48,75,90].filter((x)=>x!==ra)),V=3600,ta=V/ ra,tb=V/ rb,d=Math.abs(ta-tb);
+return Qv("Pour vider une cave inondée de "+U(3.6,"m³")+" d'eau, on peut louer la pompe A, qui débite "+U(a,"m³/h")+", ou la pompe B, qui débite "+U(rb,"L/min")+". De combien de minutes la pompe la plus rapide termine-t-elle avant l'autre ?",d,
+"Pompe A : "+M(D(a)+"\\ \\text{m}^3\\text{/h} = "+D(a*1000)+"\\ \\text{L} \\div 60\\ \\text{min} = "+ra)+" L/min. Durées : A "+M("3\\text{'}600 \\div "+ra+" = "+D(ta))+" min, B "+M("3\\text{'}600 \\div "+rb+" = "+D(tb))+" min ; écart "+M(D(d))+" min.",
+{ctx:"pompes",guide:[GS("Plan : mêmes unités pour les deux pompes. Débit de la pompe A en L/min ?",ra,M(D(a*1000)+" \\div 60 = "+ra)+" L/min."),GS("Volume de la cave en L ?",V,M("3{,}6\\ \\text{m}^3 = 3\\text{'}600")+" L."),GS("Durée de la pompe A (min) ?",ta,M(D(ta))+" min."),GS("Durée de la pompe B (min) ?",tb,M(D(tb))+" min."),GS("Écart (min) ?",d,M(D(d))+" min.")],
+traps:[TR(Math.abs(3.6/ a-tb),"La durée de la pompe A se calcule en heures avec les m³ : convertis-la en minutes."),TR(Math.abs(ra-rb),"C'est l'écart des débits ; on demande l'écart des durées.")]});};
+
+
+const tunnel=()=>{for(let t=0;t<40;t++){const vk=pk([54,72,90,108]),v=vk/ 3.6,Lt=pk([150,200,250,300,400]),s=R.int(40,150),Lu=v*s-Lt;
+if(!Number.isInteger(r6(Lu))||Lu%100||Lu<800||Lu>3000)continue;
+return Qv("Un train de "+U(Lt,"m")+" de long roule à "+U(vk,"km/h")+" et traverse un tunnel de "+U(Lu/ 1000,"km")+". Combien de secondes s'écoulent entre le moment où l'avant de la locomotive entre dans le tunnel et celui où le dernier wagon en sort ?",s,
+"Vitesse : "+M(vk+" \\div 3{,}6 = "+D(v))+" m/s. Pour que le dernier wagon sorte, l'avant du train parcourt le tunnel ET la longueur du train : "+M(D(Lu)+" + "+Lt+" = "+D(Lu+Lt))+" m. Durée : "+M(D(Lu+Lt)+" \\div "+D(v)+" = "+s)+" s.",
+{ctx:"tunnel",guide:[GS("Plan : vitesse en m/s, puis distance parcourue par l'avant du train, puis durée. Vitesse en m/s ?",v,M(vk+" \\div 3{,}6 = "+D(v))+" m/s."),
+GS("Distance parcourue par l'avant du train jusqu'à ce que le dernier wagon sorte (en m) ?",Lu+Lt,"Le tunnel plus la longueur du train : "+M(D(Lu)+" + "+Lt+" = "+D(Lu+Lt))+" m."),GS("Durée (s) ?",s,M(D(Lu+Lt)+" \\div "+D(v)+" = "+s)+" s.")],
+traps:[TR(r6(Lu/ v),"C'est le moment où la locomotive sort ; le dernier wagon est encore "+Lt+" m derrière : ajoute la longueur du train."),TR(r6((Lu+Lt)/ vk),"La vitesse est en km/h et la distance en m : convertis la vitesse en m/s (÷ 3,6)."),TR(r6((Lu-Lt)/ v),"Le train doit parcourir le tunnel PLUS sa longueur, pas moins.")]});}return null;};
+const benne=()=>{for(let t=0;t<40;t++){const[nom,rho]=pk([["du sable",1.6],["du gravier",1.8],["de la terre",1.5],["du sable mouillé",2]]),[a,b]=pk([[4,2.5],[4.5,2],[5,2.4],[3.6,2.5],[4,2.2]]),A=r6(a*b),h=5*R.int(6,16),M0=r6((rho*A*h)/ 100);
+if(!Number.isInteger(r6(M0*10))||M0<5||M0>20)continue;const V=r6(M0/ rho);
+return Qv("La benne d'un camion a un fond rectangulaire de "+U(a,"m")+" sur "+U(b,"m")+". Le camion peut transporter au plus "+U(M0,"t")+". On y charge "+nom+", de masse volumique "+U(rho,"g/cm³")+", en une couche d'épaisseur régulière. Jusqu'à quelle hauteur (en cm) peut-on remplir la benne sans dépasser la charge permise ?",h,
+M(D(rho)+"\\ \\text{g/cm}^3 = "+D(rho*1000)+"\\ \\text{kg/m}^3 = "+D(rho)+"\\ \\text{t/m}^3")+". Volume permis : "+M(D(M0)+" \\div "+D(rho)+" = "+D(V))+" m³. Aire du fond : "+M(D(a)+" \\cdot "+D(b)+" = "+D(A))+" m². Hauteur : "+M(D(V)+" \\div "+D(A)+" = "+D(h/ 100))+" m, soit "+h+" cm.",
+{ctx:"benne",hint:"1 g/cm³ = 1 t/m³. Volume = masse ÷ masse volumique ; puis hauteur = volume ÷ aire du fond (en m, puis en cm).",guide:[GS("Plan : masse volumique en t/m³, puis volume permis, puis hauteur. Combien de tonnes pèse 1 m³ de ce chargement ?",rho,M(D(rho)+"\\ \\text{g/cm}^3 = "+D(rho*1000)+"\\ \\text{kg/m}^3 = "+D(rho))+" t/m³."),
+GS("Volume permis (m³) ?",V,M(D(M0)+" \\div "+D(rho)+" = "+D(V))+" m³."),GS("Aire du fond de la benne (m²) ?",A,M(D(a)+" \\cdot "+D(b)+" = "+D(A))+" m²."),GS("Hauteur (cm) ?",h,M(D(V)+" \\div "+D(A)+" = "+D(h/ 100))+" m = "+h+" cm.")],
+traps:[TR(r6(h/ 100),"C'est la hauteur en mètres ; on la demande en cm."),TR(r6((M0*rho)/ A*100),"Volume = masse ÷ masse volumique, pas masse · masse volumique."),TR(r6(M0/ A*100),"Il faut d'abord passer de la masse au volume, avec la masse volumique.")]});}return null;};
+const coeur=()=>{for(let t=0;t<40;t++){const b=pk([60,64,70,72,75,80]),e=pk([70,75,80]),Lh=r6((b*e*60)/ 1000),h=R.int(12,40),VL=r6(Lh*h),V=r6(VL/ 1000);
+if(!Number.isInteger(r6(V*10))||V<3||V>15)continue;const mlmin=b*e;
+return Qv("Au repos, le cœur d'un adulte bat "+M(b)+" fois par minute et envoie "+U(e,"mL")+" de sang à chaque battement. Combien d'heures lui faut-il pour pomper autant de sang que le contenu d'une citerne de "+U(V,"m³")+" ?",h,
+"Débit : "+M(b+" \\cdot "+e+" = "+D(mlmin))+" mL/min = "+D(mlmin/ 1000)+" L/min, soit "+M(D(mlmin/ 1000)+" \\cdot 60 = "+D(Lh))+" L/h. Citerne : "+M(D(V)+"\\ \\text{m}^3 = "+D(VL))+" L. Durée : "+M(D(VL)+" \\div "+D(Lh)+" = "+h)+" h.",
+{ctx:"coeur",hint:"Débit d'une minute = battements × volume d'un battement ; passe en L/h (÷ 1'000, × 60), mets la citerne en litres (1 m³ = 1'000 L), puis divise.",guide:[GS("Plan : débit du cœur en L/h, volume de la citerne en L, puis durée. Débit en mL/min ?",mlmin,M(b+" \\cdot "+e+" = "+D(mlmin))+" mL/min."),
+GS("Débit en L/h ?",Lh,M(D(mlmin/ 1000)+"\\ \\text{L/min} \\cdot 60 = "+D(Lh))+" L/h."),GS("Volume de la citerne en L ?",VL,M(D(V)+"\\ \\text{m}^3 = "+D(VL))+" L."),GS("Durée (h) ?",h,M(D(VL)+" \\div "+D(Lh)+" = "+h)+" h.")],
+traps:[TR(r6(VL/(mlmin/ 1000)),"C'est la durée en minutes : divise par 60 pour l'avoir en heures."),TR(r6(V/ Lh),"Mets le volume en litres (1 m³ = 1'000 L) avant de diviser."),TR(r6((VL*1000)/(b*e*60*1000)),"Le débit est en mL : 1 L = 1'000 mL.")]});}return null;};
+const baignoire=()=>{const d=pk([12,15,18]),f=pk([2,3]),k=R.int(9,14),V=(d-f)*k;
+return Qv("Une baignoire de "+U(V,"L")+" se remplit avec un robinet qui débite "+U(d,"L/min")+", mais la bonde mal fermée laisse s'écouler "+U(f,"L/min")+". Combien de minutes faut-il pour remplir la baignoire ?",k,
+"Chaque minute, il reste "+M(d+" - "+f+" = "+(d-f))+" L dans la baignoire ; "+M(V+" \\div "+(d-f)+" = "+k)+" min.",
+{ctx:"baignoire",guide:[GS("Plan : quel volume reste réellement dans la baignoire chaque minute (en L) ?",d-f,M(d+" - "+f+" = "+(d-f))+" L/min."),GS("Durée (min) ?",k,M(V+" \\div "+(d-f)+" = "+k)+" min.")],
+traps:[TR(V/ d,"La bonde fuit : seuls "+(d-f)+" L restent chaque minute."),TR(V/(d+f),"La fuite enlève de l'eau : on soustrait les débits.")]});};
+const lingot=()=>{const[nom,rho]=pk([["de l'aluminium",2.7],["du fer",7.9],["du cuivre",8.9],["de l'argent",10.5],["du plomb",11.3]]),a=pk([8,10,12]),b=pk([4,5,6]),e=pk([20,25,30]),V=(a*b*e)/ 10,kg=r6((rho*V)/ 1000);
+return Qv("Un lingot métallique a la forme d'un pavé droit de "+U(a,"cm")+" sur "+U(b,"cm")+" et "+U(e,"mm")+" d'épaisseur. Il pèse "+U(kg,"kg")+". Calcule sa masse volumique (en g/cm³), puis trouve le métal dans ce tableau : aluminium 2,7 ; fer 7,9 ; cuivre 8,9 ; argent 10,5 ; plomb 11,3 (en g/cm³). Donne la masse volumique.",rho,
+"Volume : "+M(a+" \\cdot "+b+" \\cdot "+D(e/ 10)+" = "+D(V))+" cm³ ("+e+" mm = "+D(e/ 10)+" cm) ; masse "+M(D(kg)+"\\ \\text{kg} = "+D(r6(kg*1000)))+" g ; "+M("\\rho = "+D(r6(kg*1000))+" \\div "+D(V)+" = "+D(rho))+" g/cm³ : c'est "+nom+".",
+{ctx:"lingot",guide:[GS("Plan : volume en cm³, masse en g, puis masse ÷ volume. Volume du lingot (cm³) ?",V,M(a+" \\cdot "+b+" \\cdot "+D(e/ 10)+" = "+D(V))+" cm³."),GS("Masse en g ?",r6(kg*1000),M(D(r6(kg*1000)))+" g."),GS("Masse volumique (g/cm³) ?",rho,M(D(rho))+" g/cm³ : c'est "+nom+".")],
+traps:[TR(r6((kg*1000)/(a*b*e)),"L'épaisseur est en mm : "+e+" mm = "+D(e/ 10)+" cm."),TR(r6(kg/ V),"La masse est en kg : convertis-la en g.")]});};
+
+
+const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
+const L11={};
+const add=(id,lv,fns)=>{(L11[id]=L11[id]||{})[lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return GEN[id](lv);});};
+globalThis.PR11=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
+add("vitesse",1,[old("vitesse",1,["voiture","train"]),old("vitesse",1,["oiseau","avion"]),old("vitesse",1,["orage","rando"]),quelleFormule]);
+add("vitesse",2,[old("vitesse",2,["car","aviron","velo"]),old("vitesse",2,["voiture","train","bus","bateau"]),old("vitesse",2,["glacier","escargot","chenille"]),old("vitesse",2,["estim-tgv","estim-car","estim-voiture","estim-camion"]),old("vitesse",3,["erreur"]),old("vitesse",3,["400m","bolt","flojo","1500m"]),old("vitesse",3,["orage","montagne"]),circuit,lumiere]);
+add("vitesse",3,[old("vitesse",3,["voiture","moto","velo"],"ar"),old("vitesse",3,["train","car"],"2t"),circuit,lumiere,old("vitesse",3,["400m","bolt","flojo","1500m"])]);
 
 
 
-const grpSomme=()=>{for(let t=0;t<30;t++){const a=ri(2,3),b=R.nz(-5,5),c=pk([2,3,4,5,9]);if(gg(a,b)!==1)continue;
-const P=mul([a,b],[1,0,c]),E="("+pE([a,b])+")*(x^2+"+c+")",F=bT(a,b)+"(x^2 + "+c+")";
-return QX("Factorise au maximum : "+M(pT(P))+".",E,"Groupements : "+M("x^2"+bT(a,b)+" + "+c+bT(a,b)+" = "+F)+". "+M("x^2 + "+c)+" est une SOMME (toujours positive) : elle ne se factorise pas.",
-{ctx:"groupement-somme",form:"product",minFactors:2,canon:F,guide:[GX("Facteur commun de "+M(pT([P[0],P[1],0,0]))+" ?","x^2",M("x^2")+"."),GX("Factorisation complète",E,M(F)+".","product")],
-traps:[{e:"("+pE([a,b])+")*(x^2-"+c+")",m:"Vérifie le signe : "+M(pT([a*c,b*c]))+" = "+M("+"+c+bT(a,b))+"."}].concat(c===4||c===9?[{e:"("+pE([a,b])+")*(x-"+Math.sqrt(c)+")*(x+"+Math.sqrt(c)+")",m:M("x^2 + "+c)+" n'est pas une différence de carrés."}]:[])});}return null;};
-const grpIdentite=()=>{for(let t=0;t<30;t++){const a=ri(2,7),k=R.nz(-6,6);if(Math.abs(k)===a||a+k===0||k===-2*a)continue;
-const E="(x-"+a+")*("+pE([1,a+k])+")",F="(x - "+a+")"+bT(1,a+k),kx=pT([k,0]),kc=-k*a;
-return QX("Factorise : "+M("x^2 - "+a*a+(k<0?" - ":" + ")+Math.abs(k)+"x"+(kc<0?" - ":" + ")+Math.abs(kc))+" (regroupe les termes deux par deux).",E,
-M("x^2 - "+a*a+" = (x - "+a+")(x + "+a+")")+" et "+M(kx+(kc<0?" - ":" + ")+Math.abs(kc)+" = "+(k===1?"":k===-1?"-":k)+"(x - "+a+")")+", donc "+M(F)+".",
-{ctx:"groupement-identite",form:"product",minFactors:2,canon:F,guide:[GX("Factorise "+M("x^2 - "+a*a),"(x-"+a+")*(x+"+a+")",M("(x - "+a+")(x + "+a+")")+".","product"),GX("Factorisation complète",E,M(F)+".","product")],
-traps:[{e:"(x-"+a+")*(x+"+a+")*("+k+")",m:"Mets "+M("(x - "+a+")")+" en évidence dans la somme des deux groupes."},{e:"(x-"+a+")*("+pE([1,a-k])+")",m:"Le facteur "+M(k)+" s'ajoute à "+M("x + "+a)+" avec son signe."}]});}return null;};
-add("factor2",3,[old("factor2",3,["groupement"]),old("factor2",3,["non-unitaire"]),old("factor2",3,["x4"]),diffCarresBinomes,grpSomme,grpIdentite]);
-T12.factor2=[["Mise en évidence (puis identité)",["mise-en-evidence","evidence-puis-diff","evidence-carre"]],["Identités (différence de carrés, carré parfait)",["diff-carres","carre-parfait","diff-carres-bloc","x4","diff-carres-binomes"]],["Trinômes (somme-produit, coefficient non unitaire)",["somme-produit","non-unitaire"]],["Groupements",["groupement","groupement-somme","groupement-identite"]]];
-C12L.factor2=["Facteur commun, identités, somme-produit","(A)² − c², évidence puis identité, 27x³ + 36x² + 12x","Groupements (identité, somme x² + c), trinôme non unitaire, x⁴ − 1, (ax + b)² − (cx + d)²"];
+add("ucomp",1,[old("ucomp",1,["cheval","vent","sprint","tram","ski","drone","guepard","oiseau","tgv","velo"]),old("ucomp",2,["glace","granit","chene","mer"]),uniteMV,old("ucomp",3,["son-air","son-eau","colibri","pingpong"]),old("ucomp",2,["fer","or","argent","cuivre"])]);
+add("ucomp",2,[old("ucomp",1,["nage","marche","escalator"]),old("ucomp",2,["robinet","pompe"]),old("ucomp",2,["erreur"]),old("ucomp",2,["paresseux","coccinelle","fourmi"]),old("ucomp",3,["lavage","cascade","cave","jardin"]),dmmin,tm3gl,old("ucomp",3,["montagne","oiseaux","route","parc"])]);
+add("ucomp",3,[fuite,pompes,tunnel,benne,coeur]);
 
-globalThis.LIT12=(id,lv)=>(L12[id]&&L12[id][lv]?L12[id][lv]():null);
-globalThis.PRET12=(globalThis.PRET12||[]).concat(Object.keys(L12));
-for(const id of Object.keys(L12))for(const lv of[1,2,3]){const f=()=>LIT12(id,lv);f.co=[12];f.only=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);}
-const prof12=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===12);};
-const getter=(O,id,v12)=>{if(!O)return;const d0=Object.getOwnPropertyDescriptor(O,id),prev=()=>(d0?(d0.get?d0.get.call(O):d0.value):undefined);
-Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof12()?v12:prev()),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
-for(const id of Object.keys(T12)){if(typeof TECH!=="undefined")getter(TECH,id,T12[id]);if(typeof COMPS!=="undefined"&&C12L[id])getter(COMPS,id,C12L[id]);}
+
+const debitSimple=()=>{const d=pk([6,8,12,15,20,25]),t=R.int(3,9),inv=R.rand()<0.5,w=pk([["Un robinet","remplit un bac"],["Une pompe","remplit une cuve"],["Un tuyau d'arrosage","remplit un bassin"]]);
+if(inv)return Qv(w[0]+" "+w[1]+" de "+U(d*t,"L")+" en "+U(t,"min")+". Quel est son débit (en L/min) ?",d,"Débit = volume ÷ durée : "+M(d*t+" \\div "+t+" = "+d)+" L/min.",
+{ctx:"debit-simple",guide:[GS("Litres par minute : "+M(d*t+" \\div "+t)+" = ?",d,M(d)+" L/min.")],traps:[TR(d*t*t,"Débit = volume ÷ durée, pas volume · durée.")]});
+return Qv(w[0]+" a un débit de "+U(d,"L/min")+". Combien de litres coulent en "+U(t,"min")+" ?",d*t,"Volume = débit · durée : "+M(d+" \\cdot "+t+" = "+d*t)+" L.",
+{ctx:"debit-simple",guide:[GS("Volume = débit · durée = ?",d*t,M(d*t)+" L.")],traps:[TR(d/ t,"Volume = débit · durée : on multiplie.")]});};
+const masseDix=()=>{const[nom,rho,u]=pk([["fer",7.9,"g/cm³"],["aluminium",2.7,"g/cm³"],["cuivre",8.9,"g/cm³"],["argent",10.5,"g/cm³"],["verre",2.5,"g/cm³"]]),V=pk([10,100]),inv=R.rand()<0.5;
+if(inv)return Qv("Un objet en "+nom+" a un volume de "+U(V,"cm³")+" et une masse de "+U(rho*V,"g")+". Quelle est sa masse volumique (en g/cm³) ?",rho,"Masse volumique = masse ÷ volume : "+M(D(rho*V)+" \\div "+V+" = "+D(rho))+" g/cm³.",
+{ctx:"rho-dix",guide:[GS("Masse d'un cm³ : "+M(D(rho*V)+" \\div "+V)+" = ?",rho,M(D(rho))+" g/cm³.")],traps:[TR(rho*V*V,"Masse volumique = masse ÷ volume.")]});
+return Qv("Le "+nom+" a une masse volumique de "+U(rho,u)+". Quelle est la masse d'un objet en "+nom+" de "+U(V,"cm³")+" (en g) ?",rho*V,"Masse = masse volumique · volume : "+M(D(rho)+" \\cdot "+V+" = "+D(rho*V))+" g.",
+{ctx:"masse-dix",guide:[GS("Masse = "+M(D(rho)+" \\cdot "+V)+" = ?",rho*V,M(D(rho*V))+" g.")],traps:[TR(rho/ V,"Masse = masse volumique · volume : on multiplie.")]});};
+add("gquot",1,[debitSimple,masseDix,masseDix,old("gquot",1,["essence","huile","miel","lait"])]);
+add("gquot",2,[old("gquot",1,["verre","argent","plomb","cuivre"]),old("gquot",1,["cuivre-obj","fer-obj","plomb-obj","or-obj","alu-obj","argent-obj"]),old("gquot",1,["alu-obj","or-obj"]),old("gquot",3,["douche","cuisine","jardin"]),old("gquot",2,["erreur"]),old("gquot",2,["sable","neige","sapin","pierre"]),old("gquot",2,["classe","chambre","musique"]),old("gquot",2,["plomb-bijou","verre-bijou"]),old("gquot",2,["or-bijou","cuivre-bijou"]),old("gquot",3,["arrosoir","fontaine","bouteille"]),huileML,boisT,old("gquot",3,["cuve","aquarium","piscine"])]);
+add("gquot",3,[poutre,seau,old("gquot",2,["estim-air"]),baignoire,lingot]);
+const T11={
+vitesse:[["Calculer une vitesse moyenne",["oiseau","avion","rando","car","aviron","velo","400m","bolt","flojo","1500m"]],["Calculer une distance ou une durée",["voiture","train","bus","bateau","glacier","escargot","chenille","orage","montagne","circuit","lumiere-mars"]],["Vitesse moyenne sur plusieurs trajets",["voiture-ar","moto-ar","velo-ar","train-2t","car-2t"]],["Estimer, choisir la formule, trouver l'erreur",["estim-tgv","estim-car","estim-voiture","estim-camion","quelle-formule","erreur"]]],
+ucomp:[["Convertir une vitesse (km/h, m/s, m/min, dm/min)",["cheval","vent","nage","marche","sprint","tram","escalator","ski","drone","guepard","oiseau","tgv","velo","paresseux","coccinelle","fourmi","montagne","oiseaux","route","parc","tunnel","son-air","son-eau","colibri","pingpong","dm-min"]],["Convertir une masse volumique (g/cm³, kg/m³, t/m³, g/L)",["glace","granit","chene","mer","fer","or","argent","cuivre","t-m3-g-l","unite-mv","benne"]],["Convertir un débit (L/min, m³/h)",["robinet","pompe","lavage","cascade","cave","jardin","pompes","fuite","coeur"]],["Trouver l'erreur",["erreur"]]],
+gquot:[["Calculer une masse volumique",["rho-dix","verre","argent","plomb","cuivre","sable","neige","sapin","pierre","bois-t","lingot"]],["Calculer une masse ou un volume",["masse-dix","essence","huile","miel","lait","cuivre-obj","fer-obj","plomb-obj","or-obj","alu-obj","argent-obj","classe","chambre","musique","plomb-bijou","verre-bijou","or-bijou","cuivre-bijou","estim-air","huile-ml","poutre"]],["Débit, volume, durée",["debit-simple","douche","cuisine","jardin","arrosoir","fontaine","bouteille","cuve","aquarium","piscine","seau-debit","baignoire"]],["Trouver l'erreur",["erreur"]]]};
+const C11L={
+vitesse:["Vitesse, distance, durée ; quelle formule ?","Records, circuit, lumière, erreur à trouver","Vitesse moyenne sur plusieurs trajets, problèmes"],
+ucomp:["km/h ↔ m/s, son, métaux, masse volumique : un facteur","Deux facteurs : m/min → km/h, débits, t/m³ → g/L, comparer des vitesses","Problèmes : fuite d'eau, deux pompes, train dans un tunnel, benne de camion, débit du cœur"],
+gquot:["Masse volumique (liquides), masse, débit (calcul de tête)","Masse volumique et volume en décimaux, débit en min et s, grands volumes, bijoux","Poutre, robinet et piscine, baignoire qui fuit, lingot"]};
+const prof11=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===11);};
+const getter=(O,id,v11)=>{if(!O)return;const v0=O[id];Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof11()?v11:v0),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
+for(const id of Object.keys(T11)){if(typeof TECH!=="undefined")getter(TECH,id,T11[id]);if(typeof COMPS!=="undefined")getter(COMPS,id,C11L[id]);}
 })();
+
+
+
+
+
+
+
+
+
+indicesForme("vitesse",{
+"oiseau":"On connaît la vitesse et la durée : la distance est la vitesse fois la durée (les unités vont ensemble).",
+"train":"On connaît la vitesse et la durée : la distance est la vitesse fois la durée.",
+"orage":"Le son parcourt la distance pendant la durée entendue : distance = vitesse fois durée.",
+"voiture":"On cherche une durée : combien de fois la distance d'une heure entre-t-elle dans la distance totale ?",
+"avion":"On cherche une durée : combien de fois la distance d'une heure entre-t-elle dans la distance totale ?",
+"quelle-formule":"Pense aux unités : un volume divisé par un débit (volume par minute) donne des minutes.",
+"rando":"On cherche une durée : combien de fois la distance d'une heure entre-t-elle dans la distance totale ?",
+"erreur":"Regarde la conversion de la durée : les minutes ne sont pas des centièmes d'heure.",
+"lumiere-mars":"On cherche une durée : distance divisée par vitesse, avec la distance et la vitesse dans la même unité (km et km/s).",
+"aviron":"Convertis d'abord la durée en heures décimales (60 minutes dans une heure), puis divise la distance par la durée.",
+"car":"Convertis d'abord les minutes en heures décimales, puis divise la distance par la durée.",
+"montagne":"Le son parcourt la distance pendant la durée comptée : calcule la distance en mètres, puis convertis en km.",
+"estim-tgv":"Arrondis la distance et la durée à des nombres simples, puis divise.",
+"estim-camion":"Arrondis la distance et la durée à des nombres simples, puis divise.",
+"1500m":"Convertis la durée en secondes, calcule la vitesse en m/s, puis passe aux km/h (1 m/s = 3,6 km/h).",
+"flojo":"Calcule d'abord la vitesse en m/s, puis passe aux km/h : 1 m/s = 3,6 km/h.",
+"escargot":"Une heure compte 3600 secondes : calcule la distance en mm, puis convertis en m.",
+"circuit":"Calcule d'abord la longueur d'un tour (deux droites et deux demi-cercles), puis la distance totale.",
+"bolt":"Calcule d'abord la vitesse en m/s, puis passe aux km/h : 1 m/s = 3,6 km/h.",
+"400m":"Calcule d'abord la vitesse en m/s, puis passe aux km/h : 1 m/s = 3,6 km/h.",
+},{seul:11});
+indicesForme("gquot",{
+"rho-dix":"Masse volumique = masse d'un cm³ : divise la masse par le volume.",
+"lait":"La masse volumique donne la masse d'un litre : multiplie par le nombre de litres.",
+"debit-simple":(q)=>/Combien de litres/.test(q.q)?"Le débit donne le volume écoulé en une minute : multiplie-le par le nombre de minutes.":"Débit = volume écoulé en une minute : divise le volume par la durée.",
+"huile":"La masse volumique donne la masse d'un litre : multiplie par le nombre de litres.",
+"masse-dix":"La masse volumique donne la masse d'un cm³ : multiplie par le nombre de cm³.",
+"miel":"La masse volumique donne la masse d'un litre : multiplie par le nombre de litres.",
+"essence":"La masse volumique donne la masse d'un litre : multiplie par le nombre de litres.",
+"musique":"Calcule d'abord le volume de la pièce en m³ ; la masse volumique donne la masse d'un m³.",
+"fer-obj":"Chaque cm³ a une masse connue : combien de cm³ faut-il pour atteindre la masse de la pièce ?",
+"neige":"Convertis d'abord la masse en kg, puis divise par le volume en m³.",
+"aquarium":"Convertis le volume en litres (1 m³ = 1000 L), puis divise par le débit.",
+"alu-obj":"Chaque cm³ a une masse connue : combien de cm³ faut-il pour atteindre la masse de la pièce ?",
+"chambre":"Calcule d'abord le volume de la pièce en m³ ; la masse volumique donne la masse d'un m³.",
+"plomb-bijou":"Mets la masse volumique dans les unités de la question (g/cm³), puis cherche le volume.",
+"arrosoir":"Calcule le débit par seconde, puis passe à la minute (60 secondes).",
+"classe":"Calcule d'abord le volume de la salle en m³ ; la masse volumique donne la masse d'un m³.",
+"cuivre-obj":"Chaque cm³ a une masse connue : combien de cm³ faut-il pour atteindre la masse de la pièce ?",
+"piscine":"Convertis le volume en litres (1 m³ = 1000 L), puis divise par le débit.",
+"argent":"Masse volumique = masse d'un cm³ : divise la masse par le volume.",
+"cuivre-bijou":"Mets la masse volumique dans les unités de la question (g/cm³), puis cherche le volume.",
+"verre-bijou":"Mets la masse volumique dans les unités de la question (g/cm³), puis cherche le volume.",
+"plomb":"Masse volumique = masse d'un cm³ : divise la masse par le volume.",
+"bouteille":"Calcule le débit par seconde, puis passe à la minute (60 secondes).",
+"jardin":"Écris la durée en minutes décimales (30 s = une demi-minute), puis utilise le débit.",
+"erreur":"Regarde l'ordre de la division : la masse volumique est la masse d'UN cm³.",
+"cuivre":"Masse volumique = masse d'un cm³ : divise la masse par le volume.",
+"huile-ml":"Mets la masse volumique en g/cm³ (1 cm³ = 1 mL), puis cherche le volume.",
+"bois-t":"Convertis d'abord la masse en kg (1 t = 1000 kg), puis divise par le volume.",
+"sapin":"Convertis d'abord la masse en kg (1 t = 1000 kg), puis divise par le volume.",
+"douche":"Écris la durée en minutes décimales (30 s = une demi-minute), puis utilise le débit.",
+"estim-air":"Arrondis les dimensions à des nombres simples, calcule le volume, puis multiplie par la masse d'un m³.",
+"baignoire":"Calcule le volume qui reste réellement dans la baignoire chaque minute (ce qui entre moins ce qui sort).",
+"lingot":"Mets toutes les dimensions en cm et la masse en g, puis calcule la masse d'un cm³.",
+"poutre":"Mets toutes les dimensions en cm pour calculer le volume en cm³, puis multiplie par la masse d'un cm³.",
+"seau-debit":"Calcule le débit en L/s, puis convertis : 1 m³ = 1000 L et 1 h = 3600 s.",
+},{seul:11});
+indicesForme("ucomp",{
+"argent":"1 m³ = 1'000'000 cm³ et 1 kg = 1000 g : passe d'abord à la masse d'un m³ en g, puis en kg.",
+"mer":"1 m³ = 1'000'000 cm³ : écris la masse d'un m³ en g, puis divise pour un cm³.",
+"tgv":"Combien de mètres en une heure ? Puis en une seconde (une heure = 3600 s) ?",
+"unite-mv":"Une masse volumique est une masse divisée par un volume.",
+"cheval":"Combien de mètres en une heure ? Puis en une seconde (une heure = 3600 s) ?",
+"sprint":"Combien de mètres en une heure (3600 s) ? Puis convertis en km.",
+"pingpong":"Une minute = 60 secondes : en une seconde, on parcourt 60 fois moins.",
+"son-air":"Une minute = 60 secondes : en une seconde, on parcourt 60 fois moins.",
+"chene":"1 m³ = 1'000'000 cm³ : écris la masse d'un m³ en g, puis divise pour un cm³.",
+"fer":"1 m³ = 1'000'000 cm³ et 1 kg = 1000 g : passe d'abord à la masse d'un m³ en g, puis en kg.",
+"son-eau":"Une minute = 60 secondes : en une seconde, on parcourt 60 fois moins.",
+"colibri":"Une minute = 60 secondes : en une seconde, on parcourt 60 fois moins.",
+"glace":"1 m³ = 1'000'000 cm³ : écris la masse d'un m³ en g, puis divise pour un cm³.",
+"vent":"Combien de mètres en une heure (3600 s) ? Puis convertis en km.",
+"or":"1 m³ = 1'000'000 cm³ et 1 kg = 1000 g : passe d'abord à la masse d'un m³ en g, puis en kg.",
+"guepard":"Combien de mètres en une heure ? Puis en une seconde (une heure = 3600 s) ?",
+"velo":"Combien de mètres en une heure ? Puis en une seconde (une heure = 3600 s) ?",
+"nage":"Combien de mètres en une heure (60 minutes) ? Puis convertis en km.",
+"t-m3-g-l":"1 t = 1'000'000 g et 1 m³ = 1000 L : convertis la masse et le volume séparément.",
+"pompe":"Combien de litres en une heure (60 minutes) ? Puis convertis en m³ (1 m³ = 1000 L).",
+"cascade":"Convertis d'abord en litres par heure (1 m³ = 1000 L), puis divise par 60 pour une minute.",
+"route":"Pour comparer, mets les deux vitesses dans la même unité : combien de mètres en une heure, à 1 m/s ?",
+"robinet":"Combien de litres en une heure (60 minutes) ? Puis convertis en m³ (1 m³ = 1000 L).",
+"dm-min":"Convertis la distance en km (1 km = 10'000 dm), puis passe de la minute à l'heure.",
+"coccinelle":"Combien de cm en une heure (3600 s) ? Puis convertis en km (1 km = 100'000 cm).",
+"cave":"Convertis d'abord en litres par heure (1 m³ = 1000 L), puis divise par 60 pour une minute.",
+"erreur":"Des km/h vers les m/s, le nombre doit-il augmenter ou diminuer ? On parcourt moins de mètres en une seconde qu'en une heure.",
+"oiseaux":"Pour comparer, mets les deux vitesses dans la même unité : combien de mètres en une heure, à 1 m/s ?",
+"paresseux":"Combien de cm en une heure (3600 s) ? Puis convertis en km (1 km = 100'000 cm).",
+"montagne":"Pour comparer, mets les deux vitesses dans la même unité : combien de mètres en une heure, à 1 m/s ?",
+"fourmi":"Combien de cm en une heure (3600 s) ? Puis convertis en km (1 km = 100'000 cm).",
+"jardin":"Convertis d'abord en litres par heure (1 m³ = 1000 L), puis divise par 60 pour une minute.",
+"marche":"Combien de mètres en une heure (60 minutes) ? Puis convertis en km.",
+"fuite":"Compte les secondes d'une semaine, puis le nombre de gouttes, puis les mL et les litres.",
+"pompes":"Mets les deux débits dans la même unité, calcule la durée de chaque pompe, puis la différence.",
+"tunnel":"Le train doit parcourir la longueur du tunnel PLUS sa propre longueur ; convertis la vitesse en m/s.",
+},{seul:11});
 

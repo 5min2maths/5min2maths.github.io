@@ -1,90 +1,89 @@
 
-
-
-
 (function(){
-if(typeof VARX==="undefined"||typeof solsetSpec==="undefined"||typeof signSet==="undefined")return;
-const pk=(a)=>a[Math.floor(R.rand()*a.length)],ri=(a,b)=>R.int(a,b),nz=(a,b)=>R.nz(a,b);
-const g2=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
-const r9=(v)=>Math.round(v*1e9)/ 1e9,rT=(v)=>ratT(v),sg=(b)=>(b>0?" + "+b:b<0?" - "+-b:"");
-const Cn=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=(r*(n-i))/(i+1);return Math.round(r);};
-const TR=(v,m)=>({v,m}),TP=(vals,m)=>({spec:{kind:"pair",values:vals.map(r9)},m});
-const Qv=(q,value,sol,o)=>({q,spec:Object.assign({kind:"value",value},o.round?{round:o.round}:{}),sol,guide:o.guide,traps:(o.traps||[]).filter((t)=>isFinite(t.v)&&Math.abs(t.v-value)>(o.round||1e-9)),ctx:o.ctx});
-const QPv=(q,vals,sol,o)=>({q,spec:{kind:"pair",values:vals.map(r9)},sol,guide:o.guide,canon:vals.map(rT).join(" ; ").replace(/\\frac\{(\d+)\}\{(\d+)\}/g,"$1/$2"),traps:(o.traps||[]).filter((t)=>t.spec.values.some((x,i)=>Math.abs(x-r9(vals[i]))>1e-9)),ctx:o.ctx});
-const GS=(ask,v,sol,round)=>({ask,spec:Object.assign({kind:"value",value:v},round?{round}:{}),sol});
-const GP=(ask,vals,sol)=>({ask,spec:{kind:"pair",values:vals.map(r9)},sol});
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff,VF_DER,vraiFaux,tanHoriz,fact,Ar,Cb,nbT,factQuot,machines,anaRep,incompatibles,defectueuses,deuxEtapes,dixAuMoins,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
+
+const v3=(a)=>"\\begin{pmatrix} "+a.map(fT).join(" \\\\ ")+" \\end{pmatrix}";
+const p3=(n,a)=>n+"("+a.map(fT).join(" \\,;\\, ")+")";
+const partage=()=>{for(let t=0;t<30;t++){const A=[ri(-5,5),ri(-5,5),ri(-5,5)],k=pk([2,3,4]),u=[nz(-3,3),ri(-3,3),nz(-3,3)],B=A.map((x,i)=>x+k*u[i]),j=ri(1,k-1),Pt=A.map((x,i)=>x+j*u[i]);
+if(B.some((x)=>Math.abs(x)>12))continue;
+return QP("Soit "+M(p3("A",A))+" et "+M(p3("B",B))+". Donne les coordonnées du point "+M("P")+" tel que "+M("\\vec{AP} = \\frac{"+j+"}{"+k+"}\\,\\vec{AB}")+". Réponds « x ; y ; z ».",Pt,
+M("\\vec{AB} = "+v3(B.map((x,i)=>x-A[i])))+" ; "+M("\\frac{"+j+"}{"+k+"}\\vec{AB} = "+v3(u.map((x)=>j*x)))+" ; "+M("P = A + \\frac{"+j+"}{"+k+"}\\vec{AB} = "+p3("",Pt))+".",
+{ctx:"partage",guide:[GP(M("\\vec{AB}")+" ? (« x ; y ; z »)",B.map((x,i)=>x-A[i]),M(v3(B.map((x,i)=>x-A[i])))+"."),GP(M("P")+" ? (« x ; y ; z »)",Pt,M(p3("P",Pt))+".")],
+traps:[TP(u.map((x)=>j*x),"C'est le vecteur AP : ajoute les coordonnées de A."),TP(B.map((x,i)=>x-j*u[i]),"On part de A, pas de B.")]});}return null;};
+const alignesK=()=>{for(let t=0;t<30;t++){const A=[ri(-4,4),ri(-4,4),ri(-4,4)],u=[nz(-3,3),nz(-3,3),nz(-3,3)],s=pk([2,3,-1,-2]),C=A.map((x,i)=>x+s*u[i]),B=A.map((x,i)=>x+u[i]),k=C[2];
+return QN("Pour quelle valeur de "+M("k")+" les points "+M(p3("A",A))+", "+M(p3("B",B))+" et "+M("C("+fT(C[0])+" \\,;\\, "+fT(C[1])+" \\,;\\, k)")+" sont-ils alignés ?",k,
+M("\\vec{AB} = "+v3(u))+" ; "+M("\\vec{AC}")+" doit être colinéaire : sa 1re composante "+M(C[0]-A[0])+" donne le facteur "+M(s)+", d'où "+M(xm(A[2],"k")+" = "+s+" \\cdot "+par(u[2]))+", "+M("k = "+k)+".",
+{ctx:"alignes-parametre",guide:[GR("Facteur "+M("\\lambda")+" tel que "+M("\\vec{AC} = \\lambda \\vec{AB}")+" (1re composante) ?",s,M(s)+"."),GR(M("k")+" ?",k,M(k)+".")],traps:[TR(s*u[2],"C'est la 3e composante de AC : ajoute celle de A."),TR(A[2]+u[2],"C'est la cote de B.")]});}return null;};
+const gauches=()=>{for(let t=0;t<30;t++){const kind=ri(0,2),A=[ri(-3,3),ri(-3,3),ri(-3,3)],u=[nz(-2,2),nz(-2,2),nz(-2,2)];
+let v,B;if(kind===0){v=u.map((x)=>2*x);B=[A[0]+ri(1,3),A[1],A[2]+ri(1,2)];}else{v=[nz(-2,2),nz(-2,2),nz(-2,2)];if(v[0]*u[1]===v[1]*u[0]&&v[1]*u[2]===v[2]*u[1])continue;
+if(kind===1){const s=ri(1,2),r=ri(-2,2);const I=A.map((x,i)=>x+s*u[i]);B=I.map((x,i)=>x-r*v[i]);}else B=[A[0]+1,A[1]-1,A[2]+2];}
+const w=B.map((x,i)=>x-A[i]),det=u[0]*(v[1]*w[2]-v[2]*w[1])-u[1]*(v[0]*w[2]-v[2]*w[0])+u[2]*(v[0]*w[1]-v[1]*w[0]);
+const par0=v[0]*u[1]===v[1]*u[0]&&v[1]*u[2]===v[2]*u[1]&&v[0]*u[2]===v[2]*u[0];
+const real=par0?(w[0]*u[1]===w[1]*u[0]&&w[1]*u[2]===w[2]*u[1]?3:0):det===0?1:2;if(real===3||real!==kind)continue;
+const dr=(P,d,l)=>M(l+" : \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = "+v3(P)+" + "+(l==="d"?"t":"s")+v3(d));
+return choose("Quelle est la position relative des droites "+dr(A,u,"d")+" et "+dr(B,v,"g")+" ?",
+[["parallèles (distinctes)",real===0,"Les vecteurs directeurs sont-ils colinéaires ?"],["sécantes",real===1,par0?"Les vecteurs directeurs sont colinéaires : les droites ne peuvent pas se couper en un seul point.":"Cherche un point commun (système en t et s)."],["gauches (ni parallèles ni sécantes)",real===2,par0?"Les vecteurs directeurs sont colinéaires : les droites sont parallèles (ou confondues), donc pas gauches.":"Vecteurs directeurs non colinéaires : cherche un point commun."]],
+real===0?"Vecteurs directeurs colinéaires et le point "+M(p3("",B))+" n'est pas sur "+M("d")+" : parallèles distinctes.":"Vecteurs directeurs non colinéaires ; le système "+M("A + t\\vec{u} = B + s\\vec{v}")+(real===1?" a une solution : sécantes.":" n'a pas de solution : gauches."),
+{ctx:"position-droites"});}return null;};
+add("vect3d",1,[old("vect3d",1,["composantes"]),old("vect3d",1,["milieu"]),old("vect3d",1,["combinaison"]),old("vect3d",2,["norme"])]);
+add("vect3d",2,[old("vect3d",2,["norme"]),old("vect3d",2,["parallelogramme"]),old("vect3d",2,["chasles"]),old("vect3d",3,["centre-gravite"])]);
+add("vect3d",3,[old("vect3d",3,["symetrique"]),old("vect3d",3,["norme-inconnue"]),old("vect3d",3,["centre-gravite"]),partage]);
+T14.vect3d=[["Composantes, milieu, symétrique, centre de gravité",["composantes","milieu","symetrique","centre-gravite"]],["Combinaisons, relation de Chasles, parallélogramme, partage",["combinaison","chasles","parallelogramme","partage"]],["Norme",["norme","norme-inconnue"]]];
+C14L.vect3d=["Composantes, milieu, combinaison, norme","Norme, parallélogramme, Chasles, centre de gravité","Symétrique, norme inconnue, centre de gravité, point de partage"];
+add("colin",1,[old("colin",1,["colin-m"]),old("colin",1,["facteur"]),old("colin",1,["alignes"]),old("colin",2,["coplanaires"])]);
+add("colin",2,[old("colin",2,["alignes-deux"]),old("colin",2,["decomposition"]),old("colin",2,["coplanaires"]),old("colin",3,["colin-parametre"])]);
+add("colin",3,[old("colin",3,["colin-parametre"]),old("colin",3,["coplanaires-x"]),old("colin",3,["laser"]),alignesK]);
+T14.colin=[["Vecteurs colinéaires (facteur, paramètre)",["colin-m","facteur","colin-parametre"]],["Points alignés",["alignes","alignes-deux","laser","alignes-parametre"]],["Coplanarité, décomposition",["coplanaires","decomposition","coplanaires-x"]]];
+C14L.colin=["Colinéarité, facteur, points alignés, coplanarité","Alignement, décomposition, coplanarité, paramètre","Paramètre, coplanarité, laser, alignement avec paramètre"];
+add("droite3d",1,[old("droite3d",1,["point-t"]),old("droite3d",1,["parametre"]),old("droite3d",1,["equation-AB"]),old("droite3d",2,["parallele"])]);
+add("droite3d",2,[old("droite3d",2,["plan-coord"]),old("droite3d",2,["coordonnee-manquante"]),old("droite3d",2,["parallele"]),old("droite3d",3,["parametre-direction"])]);
+add("droite3d",3,[old("droite3d",3,["intersection"]),old("droite3d",3,["avion"]),old("droite3d",3,["parametre-direction"]),old("droite3d",2,["plan-coord"])]);
+T14.droite3d=[["Points d'une droite (paramètre, coordonnée manquante, trace)",["point-t","coordonnee-manquante","plan-coord"]],["Représentation paramétrique",["parametre","equation-AB","parametre-direction"]],["Droites parallèles ou sécantes",["parallele","intersection","avion"]]];
+C14L.droite3d=["Point d'une droite, représentation paramétrique, parallèle","Trace, coordonnée manquante, parallèle, direction","Intersection, trajectoire d'avion, direction, trace"];
+add("plans",1,[old("plans",1,["point-st"]),old("plans",1,["point-plan-m"]),old("plans",1,["trace-axe"]),old("plans",2,["parallele"])]);
+add("plans",2,[old("plans",2,["parallele"]),old("plans",2,["param-appartenance"]),old("plans",2,["trace-plan"]),old("plans",3,["trois-points"])]);
+add("plans",3,[old("plans",3,["trois-points"]),old("plans",3,["param-cartesienne"]),old("plans",3,["toit"]),old("plans",2,["trace-plan"]),old("plans",2,["param-appartenance"])]);
+T14.plans=[["Points d'un plan",["point-st","point-plan-m","param-appartenance"]],["Équation cartésienne (trois points, parallèle, paramétrique → cartésienne)",["parallele","trois-points","param-cartesienne","toit"]],["Traces sur les axes et les plans de coordonnées",["trace-axe","trace-plan"]]];
+C14L.plans=["Point d'un plan, trace sur un axe, plan parallèle","Plan parallèle, appartenance, traces, plan par trois points","Plan par trois points, paramétrique → cartésienne, toit, traces"];
+add("posrel",1,[old("posrel",1,["droite-plan"]),old("posrel",1,["parallele-m"]),old("posrel",1,["plans-paralleles"]),old("posrel",2,["secantes-m"])]);
+add("posrel",2,[old("posrel",2,["deux-plans"]),old("posrel",2,["droite-contenue"]),old("posrel",2,["secantes-m"]),gauches]);
+add("posrel",3,[old("posrel",3,["trois-plans"]),old("posrel",3,["droite-AB-plan"]),old("posrel",3,["ombre"]),gauches]);
+T14.posrel=[["Droite et plan",["droite-plan","parallele-m","droite-contenue","droite-AB-plan","ombre"]],["Deux ou trois plans",["plans-paralleles","deux-plans","trois-plans"]],["Deux droites (parallèles, sécantes, gauches)",["secantes-m","position-droites"]]];
+C14L.posrel=["Droite et plan, plans parallèles, droites sécantes","Deux plans, droite contenue, droites gauches ou sécantes","Trois plans, droite AB et plan, ombre, position de deux droites"];
+add("pscal3d",1,[old("pscal3d",1,["calcul"]),old("pscal3d",1,["orthogonal-m"]),old("pscal3d",1,["angle"]),old("pscal3d",2,["projection-longueur"])]);
+add("pscal3d",2,[old("pscal3d",2,["angle-triangle"]),old("pscal3d",2,["projection-longueur"]),old("pscal3d",2,["rectangle-m"]),old("pscal3d",3,["projection-vecteur"])]);
+add("pscal3d",3,[old("pscal3d",3,["projection-vecteur"]),old("pscal3d",3,["pied-droite"]),old("pscal3d",3,["pave-*"]),old("pscal3d",2,["angle-triangle"]),old("pscal3d",2,["rectangle-m"])]);
+T14.pscal3d=[["Calcul du produit scalaire, orthogonalité",["calcul","orthogonal-m","rectangle-m"]],["Angle entre deux vecteurs",["angle","angle-triangle","pave-*"]],["Projection orthogonale",["projection-longueur","projection-vecteur","pied-droite"]]];
+C14L.pscal3d=["Produit scalaire, orthogonalité, angle, projection","Angle d'un triangle, projection, triangle rectangle","Projection d'un vecteur, pied de la perpendiculaire, pavé, angle"];
+add("distances",1,[old("distances",1,["point-plan"]),old("distances",1,["plans-paralleles"]),old("distances",1,["aire-rectangle"]),old("distances",2,["point-droite"])]);
+add("distances",2,[old("distances",2,["point-droite"]),old("distances",2,["aire-formule"]),old("distances",2,["droite-plan"]),old("distances",3,["pyramide"])]);
+add("distances",3,[old("distances",3,["pyramide"]),old("distances",3,["distance-donnee"]),old("distances",3,["cable"]),old("distances",2,["aire-formule"])]);
+T14.distances=[["Distance d'un point à un plan (plans parallèles, droite parallèle)",["point-plan","plans-paralleles","droite-plan","distance-donnee"]],["Distance d'un point à une droite",["point-droite","cable"]],["Aires et volumes",["aire-rectangle","aire-formule","pyramide"]]];
+C14L.distances=["Distance point-plan, plans parallèles, aire, point-droite","Point-droite, aire d'un triangle, droite-plan, pyramide","Pyramide, distance donnée, câble, aire"];
 
 
-const reg=(G,MA2)=>{for(const[id,lvs]of Object.entries(MA2))for(const[lv,fns]of Object.entries(lvs)){
-VARX[id]=VARX[id]||{};const base=(VARX[id][lv]||[]).find((f)=>f.co&&f.co.includes(G)&&f.only);
-const f=()=>{if(base&&R.rand()<0.5)return base();for(let t=0;t<14;t++){let q=null;try{q=pk(fns)();}catch(e){q=null;}if(q)return Object.assign(q,{co:[G],ma2:true});}return base?base():GEN[id](+lv);};
-f.co=[G];f.ma2=true;if(base)f.only=true;VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);}
-globalThis.MA2_FORMES=Object.assign(globalThis.MA2_FORMES||{},{[G]:Object.keys(MA2)});};
+const normal2D=()=>{for(let t=0;t<30;t++){const A=[nz(-6,6),nz(-6,6)],d=[2*nz(-4,4),2*nz(-4,4)],B=[A[0]+d[0],A[1]+d[1]],g=g2(d[0],d[1])*(d[0]<0?-1:1),n=[d[0]/ g,d[1]/ g];if(Math.abs(n[0])===Math.abs(n[1]))continue;
+const med=R.rand()<0.5,C=[nz(-6,6),nz(-6,6)],P=med?[A[0]+d[0]/ 2,A[1]+d[1]/ 2]:C,c=-(n[0]*P[0]+n[1]*P[1]);if(!c||(!med&&(C[0]-A[0])*d[1]===(C[1]-A[1])*d[0]))continue;
+const eq=M(P2([n[0],0])+(n[1]<0?" - ":" + ")+(Math.abs(n[1])===1?"":Math.abs(n[1]))+"y + c = 0"),pt=(X,Y)=>"("+X+" \\,;\\, "+Y+")";
+return QN((med?"Dans le plan, la médiatrice de "+M("[AB]")+", avec "+M("A"+pt(...A))+" et "+M("B"+pt(...B)):"Dans le triangle "+M("A"+pt(...A))+", "+M("B"+pt(...B))+", "+M("C"+pt(...C))+", la hauteur issue de "+M("C"))+" a une équation de la forme "+eq+". Que vaut "+M("c")+" ?",c,
+"Elle est perpendiculaire à "+M("(AB)")+" : "+M("\\overrightarrow{AB} = "+pt(...d))+" est un vecteur normal, comme "+M(pt(...n))+". Elle passe par "+(med?"le milieu "+M("M"+pt(...P))+" de "+M("[AB]"):M("C"+pt(...C)))+" : "+M(n[0]+" \\cdot "+par(P[0])+" + "+par(n[1])+" \\cdot "+par(P[1])+" + c = 0")+", donc "+M("c = "+c)+".",
+{ctx:med?"mediatrice-plan":"hauteur-plan",guide:(med?[GP("Milieu "+M("M")+" de "+M("[AB]")+" ? Réponds « x ; y ».",P,M(pt(...P))+".")]:[GP("Composantes de "+M("\\overrightarrow{AB}")+" ? Réponds « x ; y ».",d,M(pt(...d))+".")]).concat([GR(M("c")+" ?",c,M(c)+".")]),
+traps:[TR(-c,"Signe : "+M("c = -("+n[0]+"x_0 + "+par(n[1])+"y_0)")+"."),med?TR(-(n[0]*A[0]+n[1]*A[1]),"La médiatrice passe par le MILIEU de [AB], pas par A."):TR(-(n[0]*A[0]+n[1]*A[1]),"La hauteur issue de C passe par C, pas par A.")]});}return null;};
+add("sphere",1,[old("sphere",1,["plan-normal"]),old("sphere",1,["sphere-centre"]),old("sphere",1,["rayon-point"]),old("sphere",2,["plan-tangent"])]);
+add("sphere",2,[old("sphere",2,["plan-mediateur"]),old("sphere",2,["sphere-developpee"]),old("sphere",2,["plan-tangent"]),old("sphere",3,["cercle-section"]),normal2D]);
+add("sphere",3,[old("sphere",3,["cercle-section"]),old("sphere",3,["sphere-tangente"]),old("sphere",3,["droite-sphere"]),old("sphere",2,["sphere-developpee"])]);
+T14.sphere=[["Plan normal, plan médiateur ; médiatrice et hauteur dans le plan",["plan-normal","plan-mediateur","mediatrice-plan","hauteur-plan"]],["Équation d'une sphère (centre, rayon)",["sphere-centre","rayon-point","sphere-developpee"]],["Plan tangent, sphère tangente",["plan-tangent","sphere-tangente"]],["Intersections (cercle de section, droite et sphère)",["cercle-section","droite-sphere"]]];
+C14L.sphere=["Plan normal, sphère (centre, rayon), plan tangent","Plan médiateur, équation développée, plan tangent, section","Cercle de section, sphère tangente, droite et sphère"];
+add("pvect",1,[old("pvect",1,["produit-vectoriel"]),old("pvect",1,["aire-parallelogramme"]),old("pvect",1,["produit-mixte"]),old("pvect",2,["aire-triangle"])]);
+add("pvect",2,[old("pvect",2,["aire-triangle"]),old("pvect",2,["volume-parallelepipede","volume-tetraedre"]),old("pvect",2,["plan-normal"]),old("pvect",3,["distance-point-droite"])]);
+add("pvect",3,[old("pvect",3,["distance-point-droite"]),old("pvect",3,["droites-gauches"]),old("pvect",3,["coplanaires-m"]),old("pvect",2,["volume-parallelepipede","volume-tetraedre"])]);
+T14.pvect=[["Produit vectoriel, vecteur normal",["produit-vectoriel","plan-normal"]],["Aires et volumes",["aire-parallelogramme","aire-triangle","volume-parallelepipede","volume-tetraedre"]],["Produit mixte, coplanarité",["produit-mixte","coplanaires-m"]],["Distances (point-droite, droites gauches)",["distance-point-droite","droites-gauches"]]];
+C14L.pvect=["Produit vectoriel, aire, produit mixte","Aire d'un triangle, volume, vecteur normal, distance","Distance point-droite, droites gauches, coplanarité, volume"];
 
-const dec2=(v)=>(Math.round(v*100)/ 100).toFixed(2).replace(".","{,}");
-const ippAire=()=>{const t=pk([0,1,2]);
-if(t===0){const n=pk([1,2]),E=Math.exp(n+1),v=(n*E+1)/((n+1)*(n+1)),xn=n===1?"x":"x^2",e1="e^{"+(n+1)+"}";
-return Qv("Calcule l'aire du domaine compris entre la courbe de "+M("f(x) = "+xn+" \\ln x")+", l'axe "+M("Ox")+" et les droites "+M("x = 1")+" et "+M("x = e")+" (arrondie au centième).",v,
-"Par parties, "+M("u = \\ln x")+", "+M("v' = "+xn)+" : "+M("\\int "+xn+" \\ln x \\, dx = \\frac{x^{"+(n+1)+"}}{"+(n+1)+"} \\ln x - \\frac{x^{"+(n+1)+"}}{"+(n+1)*(n+1)+"}")+". Entre 1 et "+M("e")+" ("+M("f \\ge 0")+") : "+M("\\frac{"+(n===1?"":n)+e1+" + 1}{"+(n+1)*(n+1)+"} \\approx "+dec2(v))+".",
-{ctx:"sous-courbe",round:0.01,guide:[GS("Valeur de la primitive en "+M("x = e")+" (au centième) ?",(n*E)/((n+1)*(n+1)),M("\\frac{"+e1+"}{"+(n+1)+"} - \\frac{"+e1+"}{"+(n+1)*(n+1)+"} \\approx "+dec2((n*E)/((n+1)*(n+1))))+".",0.01),GS("Valeur de la primitive en "+M("x = 1")+" ?",-1/((n+1)*(n+1)),M("\\ln 1 = 0")+", il reste "+M("-\\frac{1}{"+(n+1)*(n+1)+"}")+"."),GS("Aire (au centième) ?",v,M("\\approx "+dec2(v))+".",0.01)],
-traps:[TR(E/(n+1),"Tu as oublié le terme "+M("-\\int u'v")+" de l'intégration par parties."),TR((n*E)/((n+1)*(n+1)),"N'oublie pas la valeur en "+M("x = 1")+" : "+M("-\\frac{1}{"+(n+1)*(n+1)+"}")+", qu'on soustrait.")]});}
-if(t===1){const a=pk([1,2,3,4]),ea=Math.exp(-a),v=1-(a+1)*ea;
-return Qv("Calcule l'aire du domaine compris entre la courbe de "+M("f(x) = x \\, e^{-x}")+", l'axe "+M("Ox")+" et la droite "+M("x = "+a)+" (arrondie au centième).",v,
-"Par parties, "+M("u = x")+", "+M("v' = e^{-x}")+" : "+M("\\int x e^{-x} dx = -x e^{-x} - e^{-x} = -(x + 1)e^{-x}")+". Entre 0 et "+a+" : "+M("1 - "+(a+1)+"e^{-"+a+"} \\approx "+dec2(v))+".",
-{ctx:"sous-courbe",round:0.01,guide:[GS("Valeur de la primitive "+M("-(x + 1)e^{-x}")+" en "+M("x = 0")+" ?",-1,M("-(0 + 1) e^0 = -1")+"."),GS("Aire (au centième) ?",v,M("-"+(a+1)+"e^{-"+a+"} - (-1) \\approx "+dec2(v))+".",0.01)],
-traps:[TR(-(a-1)*ea+1,"Erreur de signe : la primitive de "+M("e^{-x}")+" est "+M("-e^{-x}")+", donc "+M("-\\int u'v = -\\int (-e^{-x}) dx")+" donne "+M("-e^{-x}")+"."),TR((a*a/ 2)*ea,"On n'intègre pas un produit facteur par facteur : il faut intégrer par parties.")]});}
-const b=pk([2,3,4,5]),v=b*Math.log(b)-b+1;
-return Qv("Calcule l'aire du domaine compris entre la courbe de "+M("f(x) = \\ln x")+", l'axe "+M("Ox")+" et la droite "+M("x = "+b)+" (arrondie au centième).",v,
-"La courbe coupe l'axe en "+M("x = 1")+". Par parties, "+M("u = \\ln x")+", "+M("v' = 1")+" : "+M("\\int \\ln x \\, dx = x \\ln x - x")+". Entre 1 et "+b+" : "+M(b+"\\ln "+b+" - "+b+" + 1 \\approx "+dec2(v))+".",
-{ctx:"sous-courbe",round:0.01,guide:[GS("Borne inférieure du domaine (là où la courbe coupe l'axe) ?",1,M("\\ln x = 0")+" pour "+M("x = 1")+"."),GS("Aire (au centième) ?",v,M("\\left[x \\ln x - x\\right]_1^{"+b+"} \\approx "+dec2(v))+".",0.01)],
-traps:[TR(b*Math.log(b),"La primitive de "+M("\\ln x")+" est "+M("x \\ln x - x")+" : il manque le "+M("-x")+"."),TR(b*Math.log(b)-b,"N'oublie pas la valeur en "+M("x = 1")+" : "+M("1 \\ln 1 - 1 = -1")+", qu'on soustrait.")]});};
-
-const extremumExp=()=>{for(let t=0;t<30;t++){const p=nz(-3,3),k=pk([-1,-2,-0.5]),xm=r9(p-2/ k);if(!xm||Math.abs(xm)===Math.abs(p))continue;
-const ek=k===-1?"e^{-x}":k===-2?"e^{-2x}":"e^{-\\frac{x}{2}}",kk=k===-0.5?"\\frac{1}{2}":k===-1?"":String(-k),xp=p>0?"x - "+p:"x + "+-p;
-return Qv("Soit "+M("f(x) = ("+xp+")^2 \\, "+ek)+". En quelle abscisse "+M("f")+" a-t-elle un maximum local ?",xm,
-M("f'(x) = 2("+xp+")"+ek+" - "+kk+"("+xp+")^2"+ek+" = ("+xp+")"+ek+"\\left(2 - "+kk+"("+xp+")\\right)")+". Zéros "+M(p)+" (minimum, "+M("f = 0")+") et "+M(rT(xm))+" : "+M("f'")+" passe de + à − en "+M(rT(xm))+", maximum local.",
-{ctx:"extremums-poly-exp",guide:[GS("Zéro de "+M("f'")+" où "+M("f")+" vaut 0 ?",p,M(p)+" : c'est un minimum ("+M("f \\ge 0")+")."),GS("Autre zéro de "+M("f'")+" ?",xm,M("2 - "+kk+"("+xp+") = 0")+" : "+M(rT(xm))+".")],
-traps:[TR(p,"En "+M(p)+", "+M("f = 0")+" : c'est le minimum (un carré fois une exponentielle est ≥ 0)."),TR(r9(p+2/ k),"Dérivée de "+M(ek)+" : "+M("-"+kk+" \\, "+ek)+" ; vérifie le signe."),TR(r9(p-2*k),"Résous "+M("2 - "+kk+"("+xp+") = 0")+" : on divise par "+M(kk)+".")]});}return null;};
-
-const eqMatrice=()=>{for(let t=0;t<40;t++){const A=pk([[[2,1],[1,1]],[[3,2],[1,1]],[[1,2],[1,3]],[[2,3],[1,2]],[[3,1],[2,1]],[[1,1],[1,2]]]),X=[[nz(-3,3),ri(-3,3)],[ri(-3,3),nz(-3,3)]];
-const mul=(P,Q)=>[[P[0][0]*Q[0][0]+P[0][1]*Q[1][0],P[0][0]*Q[0][1]+P[0][1]*Q[1][1]],[P[1][0]*Q[0][0]+P[1][1]*Q[1][0],P[1][0]*Q[0][1]+P[1][1]*Q[1][1]]];
-const Ai=[[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]],B=mul(A,X),W=mul(B,Ai),mt=(P)=>"\\begin{pmatrix} "+P[0].join(" & ")+" \\\\ "+P[1].join(" & ")+" \\end{pmatrix}",fl=(P)=>P[0].concat(P[1]);
-if(fl(W).every((x,i)=>x===fl(X)[i]))continue;
-return QPv("Soit "+M("A = "+mt(A))+" et "+M("B = "+mt(B))+". Trouve la matrice "+M("X")+" telle que "+M("A \\cdot X = B")+" (réponds « a ; b ; c ; d », ligne par ligne).",fl(X),
-M("\\det A = 1")+", "+M("A^{-1} = "+mt(Ai))+" ; "+M("X = A^{-1} \\cdot B = "+mt(X))+" (à gauche : l'ordre compte).",
-{ctx:"equation-matricielle",guide:[GS(M("\\det A")+" ?",1,M(A[0][0]*A[1][1]+" - "+A[0][1]*A[1][0]+" = 1")+"."),GP(M("A^{-1}")+" (« a ; b ; c ; d ») ?",fl(Ai),M(mt(Ai))+"."),GP(M("X = A^{-1}B")+" ?",fl(X),M(mt(X))+".")],
-traps:[TP(fl(W),"C'est "+M("B \\cdot A^{-1}")+" : on multiplie "+M("A \\cdot X = B")+" par "+M("A^{-1}")+" à GAUCHE, "+M("X = A^{-1}B")+"."),TP(fl(mul(A,B)),"On multiplie par l'inverse "+M("A^{-1}")+", pas par "+M("A")+".")]});}return null;};
-
-const gainUrne=()=>{for(let t=0;t<40;t++){const r=ri(2,5),b=ri(2,5),n=r+b,N=Cn(n,2),G2=pk([10,12,15,20]),G1=pk([2,3,4,5]),m=pk([3,4,5,6]);
-const P2=Cn(r,2)/ N,P1=(r*b)/ N,v=G2*P2+G1*P1-m;if(Math.abs(v)<0.05||Math.round(v*N)!==r9(v*N))continue;
-return Qv("Une urne contient "+M(r)+" boules rouges et "+M(b)+" blanches. On paie "+M(m)+" CHF pour tirer deux boules sans remise ; on reçoit "+M(G2)+" CHF si les deux sont rouges, "+M(G1)+" CHF si une seule est rouge, rien sinon. Espérance du gain net (en CHF, valeur exacte) ?",v,
-M("P(2R) = \\frac{"+Cn(r,2)+"}{"+N+"}")+", "+M("P(1R) = \\frac{"+r*b+"}{"+N+"}")+" ; "+M("E = "+G2+" \\cdot \\frac{"+Cn(r,2)+"}{"+N+"} + "+G1+" \\cdot \\frac{"+r*b+"}{"+N+"} - "+m+" = "+rT(v))+" CHF.",
-{ctx:"esperance",guide:[GS("Nombre de paires de boules ("+M("C("+n+" ; 2)")+") ?",N,M(N)+"."),GS(M("P")+"(deux rouges) ?",P2,M("\\frac{"+Cn(r,2)+"}{"+N+"}")+"."),GS(M("P")+"(une seule rouge) ?",P1,M("\\frac{"+r*b+"}{"+N+"}")+"."),GS("Espérance du gain net ?",v,M(rT(v))+" CHF.")],
-traps:[TR(v+m,"Gain NET : retranche la mise de "+m+" CHF."),TR(G2*(r/ n)**2+G1*((2*r*b)/(n*n))-m,"Tirage SANS remise : la deuxième boule se tire parmi "+M(n-1)+"."),TR(G2*P2+G1*(P1/ 2)-m,"Une seule rouge : rouge puis blanche OU blanche puis rouge, "+M(r*b)+" paires.")]});}return null;};
-
-
-const pT4=(cs,v="t")=>{const d=cs.length-1;let s="";cs.forEach((c,i)=>{const e=d-i;if(!c)return;const a=Math.abs(c),co=a===1&&e?"":String(a);s+=(s?(c<0?" - ":" + "):c<0?"-":"")+co+(e?v+(e>1?"^"+e:""):"");});return s||"0";};
-const ev4=(cs,x)=>cs.reduce((a,c)=>a*x+c,0);
-const fintDerivee=()=>{const cs=[nz(-3,3),nz(-5,5),nz(-6,6)],a=ri(-2,2),x0=ri(-3,3),v=ev4(cs,x0);if(x0===a||!v)return null;
-return Qv("On pose "+M("F(x) = \\int_{"+a+"}^{x} ("+pT4(cs)+")\\,dt")+". Calcule "+M("F'("+x0+")")+".",v,
-"Théorème fondamental : "+M("F'(x) = "+pT4(cs,"x"))+" (inutile de calculer l'intégrale). "+M("F'("+x0+") = "+v)+".",
-{ctx:"fint-derivee",guide:[GS("Théorème fondamental : "+M("F'(x)")+" est la fonction sous l'intégrale, évaluée en "+M("x")+". Coefficient de "+M("x^2")+" dans "+M("F'(x)")+" ?",cs[0],M(cs[0])+"."),GS("Valeur de "+M("F'("+x0+")")+" ?",v,M(v)+".")],
-traps:[TR(v-ev4(cs,a),"On n'enlève pas "+M("f("+a+")")+" : "+M("F'(x) = f(x)")+"."),TR(r9(cs[0]*x0**3/ 3+cs[1]*x0*x0/ 2+cs[2]*x0-(cs[0]*a**3/ 3+cs[1]*a*a/ 2+cs[2]*a)),"C'est "+M("F("+x0+")")+" ; on demande la DÉRIVÉE "+M("F'("+x0+")")+".")]});};
-const fintValeur=()=>{const p=nz(-3,3)*3,q=nz(-4,4)*2,r=nz(-5,5),a=pk([0,1]),x0=pk([2,3,-1]),Pr=(x)=>(p/ 3)*x**3+(q/ 2)*x*x+r*x,v=r9(Pr(x0)-Pr(a));if(!v||x0===a)return null;
-return Qv("On pose "+M("F(x) = \\int_{"+a+"}^{x} ("+pT4([p,q,r])+")\\,dt")+". Calcule "+M("F("+x0+")")+".",v,
-"Une primitive : "+M("P(t) = "+pT4([p/ 3,q/ 2,r,0])+"")+". "+M("F("+x0+") = P("+x0+") - P("+a+") = "+r9(Pr(x0))+(Pr(a)<0?" + "+r9(-Pr(a)):" - "+r9(Pr(a)))+" = "+v)+".",
-{ctx:"fint-valeur",guide:[GS(M("P("+x0+")")+" ?",r9(Pr(x0)),M(r9(Pr(x0)))+"."),GS(M("P("+a+")")+" ?",r9(Pr(a)),M(r9(Pr(a)))+"."),GS(M("F("+x0+")")+" ?",v,M(v)+".")],
-traps:[TR(p*x0*x0+q*x0+r,"C'est "+M("F'("+x0+") = f("+x0+")")+" ; on demande "+M("F("+x0+")")+"."),TR(r9(Pr(x0)),"Retranche la primitive à la borne "+M(a)+"."),TR(-v,"Borne du haut moins borne du bas.")]});};
-const fintCompose=()=>{const cs=[nz(-3,3),nz(-4,4)],x0=pk([1,2,-1,-2]),u=x0*x0,f=ev4(cs,u),v=2*x0*f;if(!f)return null;
-return Qv("On pose "+M("G(x) = \\int_{0}^{x^2} ("+pT4(cs)+")\\,dt")+". Calcule "+M("G'("+x0+")")+".",v,
-M("G(x) = F(x^2)")+" avec "+M("F'(u) = "+pT4(cs,"u"))+" : dérivée d'une composée, "+M("G'(x) = 2x \\cdot f(x^2)")+". "+M("G'("+x0+") = 2 \\cdot "+(x0<0?"("+x0+")":x0)+" \\cdot f("+u+") = "+2*x0+" \\cdot "+(f<0?"("+f+")":f)+" = "+v)+".",
-{ctx:"fint-composee",guide:[GS(M("f(x^2)")+" en "+M("x = "+x0)+", soit "+M("f("+u+")")+" ?",f,M(f)+"."),GS("Dérivée intérieure "+M("2x")+" en "+M(x0)+" ?",2*x0,M(2*x0)+"."),GS(M("G'("+x0+")")+" ?",v,M(v)+".")],
-traps:[TR(f,"Borne composée : multiplie par la dérivée de "+M("x^2")+", soit "+M("2x")+"."),TR(ev4(cs,x0),"On évalue "+M("f")+" en "+M("x^2 = "+u)+", pas en "+M(x0)+"."),TR(2*x0*ev4(cs,x0),"La fonction sous l'intégrale est évaluée en "+M("x^2")+".")]});};
-const fintExtremum=()=>{const p=ri(-4,3),q=p+ri(1,5),mx=R.rand()<0.5,k=mx?1:-1,cs=[k,-k*(p+q),k*p*q];
-return Qv("On pose "+M("F(x) = \\int_{0}^{x} ("+pT4(cs)+")\\,dt")+". En quelle valeur de "+M("x")+" la fonction "+M("F")+" admet-elle un "+(mx?"maximum":"minimum")+" local ?",p,
-M("F'(x) = "+pT4(cs,"x")+" = "+(k<0?"-":"")+"(x"+sg(-p)+")(x"+sg(-q)+")")+". "+(mx?"Coefficient dominant positif : "+M("F'")+" est positive avant "+M(p)+", négative entre "+M(p)+" et "+M(q)+" : maximum local en "+M("x = "+p)+".":"Coefficient dominant négatif : "+M("F'")+" est négative avant "+M(p)+", positive entre "+M(p)+" et "+M(q)+" : minimum local en "+M("x = "+p)+"."),
-{ctx:"fint-extremum",guide:[GS("Plus petite racine de "+M("F'(x)")+" ?",p,M(p)+"."),GS("Signe de "+M("F'")+" juste avant (1 pour +, −1 pour −) ?",k,k>0?"Positif.":"Négatif."),GS((mx?"Maximum":"Minimum")+" local en ?",p,M("x = "+p)+".")],
-traps:[TR(q,"En "+M(q)+", "+M("F'")+" passe de "+(mx?"− à +":"+ à −")+" : c'est un "+(mx?"minimum":"maximum")+"."),TR((p+q)/ 2,"C'est l'extremum de "+M("F'")+", pas de "+M("F")+" : cherche où "+M("F' = f")+" change de signe.")]});};
-reg(15,{aireint:{3:[ippAire]},etudelnexp:{3:[extremumExp]},matrices:{3:[eqMatrice]},varalea:{3:[gainUrne]},integrale:{2:[fintDerivee,fintValeur],3:[fintCompose,fintExtremum,fintValeur]}});
+Object.assign(C34C14,{v3,p3,partage,alignesK,gauches,normal2D});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
 })();
+
 

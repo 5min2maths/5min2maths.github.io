@@ -1,337 +1,323 @@
 
 
 
-const REF_MATU={
-niv:["MA1+MA2","MA2","MA1"],
-th:["Algèbre","Fonctions","Géométrie","Analyse","Géométrie vectorielle","Probabilités et statistiques","Nombres complexes","Algèbre linéaire"],
-no:["Polynômes","Équations","Généralités sur les fonctions","Fonctions du 1er et du 2e degré","Racine carrée et inverse","Résolution de problèmes","Angles","Théorèmes fondamentaux","Droites remarquables du triangle","Trigonométrie dans le triangle rectangle","Fractions rationnelles","Inéquations","Composition","Bijection et réciproque","Fonctions polynomiales","Valeur absolue","Fonctions homographiques","Fonctions trigonométriques","Exponentielle et logarithme","Trigonométrie dans un triangle quelconque","Géométrie cartésienne","Limites, continuité","Dérivée","Étude de fonctions","Vecteurs du plan et de l'espace","Droites et plans","Produit scalaire","Produit vectoriel","Analyse combinatoire","Épreuve aléatoire","Primitive","Intégrale","Logarithme et exponentielle","Équations différentielles","Suites et séries (prolongement)","Corps des complexes","Formes","Transformations linéaires du plan","Applications linéaires","Espaces vectoriels","Géométrie dans l'espace","Statistique descriptive","Probabilité conditionnelle","Variable aléatoire"],
-c:[
-["1.AL.01a",0,0,0,"Reconnaître un monôme et un polynôme (coefficient, degré) et réduire des termes semblables"],
-["1.AL.01b",0,0,0,"Additionner et soustraire des polynômes (suppression de parenthèses)"],
-["1.AL.01c",0,0,0,"Multiplier un monôme par un polynôme et deux polynômes entre eux (distributivité)"],
-["1.AL.01d",0,0,0,"Développer, réduire et ordonner une expression combinant plusieurs opérations"],
-["1.AL.02a",0,0,0,"Développer (a + b)², (a − b)² et (a + b)(a − b)"],
-["1.AL.02b",0,0,0,"Reconnaître une identité remarquable dans une expression développée"],
-["1.AL.02c",0,0,0,"Utiliser les identités remarquables dans un calcul (expressions à plusieurs lettres, calcul mental)"],
-["1.AL.03a",0,0,0,"Factoriser par mise en évidence (facteur commun : nombre, monôme ou parenthèse)"],
-["1.AL.03b",0,0,0,"Factoriser à l'aide des identités remarquables (différence de deux carrés, carré parfait)"],
-["1.AL.03c",0,0,0,"Factoriser un trinôme x² + sx + p (somme et produit)"],
-["1.AL.03d",0,0,0,"Factoriser par groupements"],
-["1.AL.03e",0,0,0,"Factoriser complètement en combinant plusieurs procédés"],
-["1.AL.04a",0,0,1,"Résoudre une équation du type ax + b = cx + d"],
-["1.AL.04b",0,0,1,"Résoudre une équation du premier degré avec parenthèses ou coefficients fractionnaires"],
-["1.AL.04c",0,0,1,"Reconnaître une équation impossible ou indéterminée"],
-["1.AL.04d",0,0,1,"Transformer une formule (isoler une variable)"],
-["1.AL.04e",0,0,1,"Mettre un problème en équation du premier degré, le résoudre et interpréter la solution"],
-["1.AL.05a",0,0,1,"Résoudre les équations incomplètes x² = a et ax² + bx = 0"],
-["1.AL.05b",0,0,1,"Résoudre une équation du second degré par factorisation (produit nul)"],
-["1.AL.05c",0,0,1,"Résoudre une équation du second degré avec la formule (discriminant) et discuter le nombre de solutions"],
-["1.AL.05d",0,0,1,"Factoriser un trinôme du second degré à l'aide de ses zéros"],
-["1.AL.05e",0,0,1,"Mettre un problème en équation du second degré, le résoudre et écarter les solutions impossibles"],
-["1.AL.06a",0,0,1,"Résoudre une équation de degré 3 ou plus par mise en évidence, puis produit nul"],
-["1.AL.06b",0,0,1,"Résoudre une équation de degré supérieur par groupements ou identités remarquables"],
-["1.AL.06c",0,0,1,"Résoudre une équation bicarrée par changement de variable"],
-["1.AL.07a",0,0,1,"Résoudre un système de deux équations à deux inconnues par substitution"],
-["1.AL.07b",0,0,1,"Résoudre un système de deux équations à deux inconnues par combinaison linéaire"],
-["1.AL.07c",0,0,1,"Interpréter graphiquement un système 2 × 2 (solution unique, aucune solution, infinité de solutions)"],
-["1.AL.07d",0,0,1,"Résoudre un système de trois équations à trois inconnues (élimination)"],
-["1.AL.07e",0,0,1,"Mettre un problème en système d'équations et le résoudre"],
-["1.FO.01a",0,1,2,"Déterminer le domaine de définition d'une fonction comportant un quotient"],
-["1.FO.01b",0,1,2,"Déterminer le domaine de définition d'une fonction comportant une racine carrée"],
-["1.FO.01c",0,1,2,"Déterminer le domaine de définition d'une fonction combinant quotient et racine, et l'écrire avec des intervalles"],
-["1.FO.02a",0,1,2,"Connaître le vocabulaire et les notations des fonctions (ensemble de départ, d'arrivée, image, graphe)"],
-["1.FO.02b",0,1,2,"Établir un tableau de valeurs et tracer le graphe d'une fonction point par point"],
-["1.FO.02c",0,1,2,"Reconnaître si une courbe est le graphe d'une fonction"],
-["1.FO.03a",0,1,2,"Calculer l'image d'un nombre par une fonction"],
-["1.FO.03b",0,1,2,"Déterminer les préimages d'un nombre (résoudre f(x) = b)"],
-["1.FO.03c",0,1,2,"Déterminer les zéros et l'ordonnée à l'origine d'une fonction"],
-["1.FO.04a",0,1,2,"Lire sur un graphique l'image et les préimages d'un nombre"],
-["1.FO.04b",0,1,2,"Lire sur un graphique les zéros et le signe d'une fonction"],
-["1.FO.04c",0,1,2,"Lire sur un graphique les intervalles de croissance et de décroissance et les extrema (tableau de variations)"],
-["1.FO.04d",0,1,2,"Résoudre graphiquement f(x) = k et f(x) < k"],
-["1.FO.05a",0,1,3,"Reconnaître une fonction constante, linéaire ou affine et son sens de variation"],
-["1.FO.05b",0,1,3,"Calculer et interpréter la pente et l'ordonnée à l'origine"],
-["1.FO.05c",0,1,3,"Tracer la droite représentant une fonction du premier degré à partir de son expression"],
-["1.FO.05d",0,1,3,"Calculer le zéro d'une fonction du premier degré et étudier son signe"],
-["1.FO.06a",0,1,3,"Déterminer l'expression d'une fonction du premier degré à partir de son graphique (pente, ordonnée à l'origine)"],
-["1.FO.06b",0,1,3,"Déterminer l'expression d'une fonction du premier degré à partir de deux points, ou d'un point et de la pente"],
-["1.FO.06c",0,1,3,"Reconnaître des droites parallèles à leur pente"],
-["1.FO.07a",0,1,3,"Déterminer l'ordonnée à l'origine et les zéros d'une fonction du deuxième degré"],
-["1.FO.07b",0,1,3,"Déterminer le sommet et l'axe de symétrie d'une parabole"],
-["1.FO.07c",0,1,3,"Passer d'une forme à l'autre (développée, factorisée, canonique)"],
-["1.FO.07d",0,1,3,"Esquisser une parabole (orientation, éléments caractéristiques, tableau de variations)"],
-["1.FO.08a",0,1,3,"Déterminer l'expression d'une fonction du deuxième degré à partir de ses zéros et d'un point"],
-["1.FO.08b",0,1,3,"Déterminer l'expression d'une fonction du deuxième degré à partir de son sommet et d'un point"],
-["1.FO.08c",0,1,3,"Déterminer l'expression d'une fonction du deuxième degré à partir de trois points (système)"],
-["1.FO.09a",0,1,3,"Déterminer l'intersection de deux droites, algébriquement et graphiquement"],
-["1.FO.09b",0,1,3,"Déterminer l'intersection d'une droite et d'une parabole (nombre de points selon le discriminant)"],
-["1.FO.09c",0,1,3,"Déterminer l'intersection de deux paraboles"],
-["1.FO.09d",0,1,3,"Comparer deux fonctions : résoudre f(x) ≤ g(x) à l'aide des graphes et des points d'intersection"],
-["1.FO.10a",0,1,4,"Représenter la fonction racine carrée (domaine, tableau de valeurs, allure)"],
-["1.FO.10b",0,1,4,"Représenter la fonction inverse (domaine, branches, asymptotes)"],
-["1.FO.10c",0,1,4,"Calculer des images et des préimages par les fonctions racine carrée et inverse"],
-["1.FO.11a",0,1,4,"Résoudre une équation du type √x = ax + b et vérifier les solutions"],
-["1.FO.11b",0,1,4,"Résoudre une équation du type 1/x = ax + b (se ramener au second degré)"],
-["1.FO.11c",0,1,4,"Interpréter graphiquement le nombre de solutions"],
-["1.FO.12a",0,1,5,"Modéliser une situation par une fonction du premier degré (tarifs, comparaison d'offres)"],
-["1.FO.12b",0,1,5,"Modéliser une situation par une fonction du deuxième degré (aire, trajectoire, recette)"],
-["1.FO.12c",0,1,5,"Résoudre un problème d'optimisation à l'aide du sommet d'une parabole"],
-["1.FO.12d",0,1,5,"Interpréter le résultat dans le contexte (domaine, unités, vraisemblance)"],
-["1.GE.01a",0,2,6,"Utiliser les angles opposés par le sommet, correspondants et alternes-internes"],
-["1.GE.01b",0,2,6,"Utiliser la somme des angles d'un triangle et d'un polygone"],
-["1.GE.01c",0,2,6,"Utiliser le théorème de l'angle inscrit et de l'angle au centre"],
-["1.GE.01d",0,2,6,"Utiliser le cercle de Thalès et la perpendicularité de la tangente et du rayon"],
-["1.GE.01e",0,2,6,"Justifier un calcul d'angle par un raisonnement déductif"],
-["1.GE.02a",0,2,7,"Énoncer le théorème de Pythagore et sa réciproque"],
-["1.GE.02b",0,2,7,"Énoncer les théorèmes d'Euclide et de la hauteur"],
-["1.GE.02c",0,2,7,"Maîtriser une démonstration du théorème de Pythagore"],
-["1.GE.02d",0,2,7,"Maîtriser une démonstration des théorèmes d'Euclide et de la hauteur (triangles semblables)"],
-["1.GE.03a",0,2,7,"Reconnaître des triangles semblables et déterminer le rapport de similitude"],
-["1.GE.03b",0,2,7,"Calculer une longueur avec le théorème de Thalès"],
-["1.GE.03c",0,2,7,"Utiliser les rapports d'aires et de volumes de figures semblables (k², k³)"],
-["1.GE.03d",0,2,7,"Calculer une longueur avec le théorème de Pythagore et utiliser sa réciproque"],
-["1.GE.03e",0,2,7,"Calculer une longueur avec les théorèmes d'Euclide et de la hauteur"],
-["1.GE.03f",0,2,7,"Résoudre un problème combinant plusieurs théorèmes"],
-["1.GE.04a",0,2,8,"Connaître les définitions de la médiatrice, de la bissectrice, de la médiane et de la hauteur, et les construire"],
-["1.GE.04b",0,2,8,"Connaître les points de concours (centres des cercles circonscrit et inscrit, centre de gravité, orthocentre)"],
-["1.GE.04c",0,2,8,"Utiliser les propriétés des droites remarquables (équidistance, centre de gravité aux deux tiers)"],
-["1.GE.04d",0,2,8,"Utiliser les droites remarquables dans un problème ou une démonstration"],
-["1.GE.05a",0,2,9,"Connaître les définitions du sinus, du cosinus et de la tangente d'un angle aigu"],
-["1.GE.05b",0,2,9,"Calculer un côté d'un triangle rectangle avec un rapport trigonométrique"],
-["1.GE.05c",0,2,9,"Calculer un angle d'un triangle rectangle (fonctions inverses de la calculatrice)"],
-["1.GE.05d",0,2,9,"Résoudre complètement un triangle rectangle"],
-["1.GE.05e",0,2,9,"Connaître les valeurs exactes des rapports trigonométriques de 30°, 45° et 60°"],
-["1.GE.06a",0,2,9,"Résoudre un problème de hauteur ou de distance (angle d'élévation, angle de dépression)"],
-["1.GE.06b",0,2,9,"Relier pente et angle d'inclinaison"],
-["1.GE.06c",0,2,9,"Résoudre un problème dans une figure plane ou dans l'espace en y repérant des triangles rectangles"],
-["2.AL.01a",0,0,0,"Effectuer la division euclidienne de deux polynômes (quotient et reste)"],
-["2.AL.01b",0,0,0,"Diviser un polynôme par (x − a) avec le schéma de Horner"],
-["2.AL.01c",0,0,0,"Utiliser le théorème du reste : P(a) = 0 si et seulement si (x − a) divise P"],
-["2.AL.01d",0,0,0,"Factoriser un polynôme à l'aide d'une racine évidente"],
-["2.AL.01e",0,0,0,"Factoriser complètement un polynôme de degré 3 ou 4"],
-["2.AL.02a",0,0,10,"Déterminer les valeurs interdites d'une fraction rationnelle"],
-["2.AL.02b",0,0,10,"Simplifier une fraction rationnelle"],
-["2.AL.02c",0,0,10,"Multiplier et diviser des fractions rationnelles"],
-["2.AL.02d",0,0,10,"Additionner et soustraire des fractions rationnelles (dénominateur commun)"],
-["2.AL.02e",0,0,10,"Simplifier une expression à étages"],
-["2.AL.03a",0,0,10,"Poser les conditions d'existence et résoudre une équation rationnelle simple (proportion)"],
-["2.AL.03b",0,0,10,"Résoudre une équation rationnelle par réduction au même dénominateur et écarter les solutions interdites"],
-["2.AL.03c",0,0,10,"Résoudre un problème menant à une équation rationnelle"],
-["2.AL.04a",0,0,11,"Résoudre une inéquation du premier degré et écrire l'ensemble des solutions avec des intervalles"],
-["2.AL.04b",0,0,11,"Étudier le signe d'un binôme et d'un trinôme"],
-["2.AL.04c",0,0,11,"Résoudre une inéquation à l'aide du tableau des signes d'un produit"],
-["2.AL.04d",0,0,11,"Résoudre une inéquation rationnelle (tableau des signes d'un quotient)"],
-["2.AL.04e",0,0,11,"Résoudre graphiquement une inéquation"],
-["2.FO.01a",0,1,12,"Calculer l'image d'un nombre par une composée"],
-["2.FO.01b",0,1,12,"Déterminer l'expression et le domaine d'une composée"],
-["2.FO.01c",0,1,12,"Décomposer une fonction en fonctions élémentaires"],
-["2.FO.02a",0,1,13,"Reconnaître une fonction injective, surjective ou bijective (graphiquement et par calcul)"],
-["2.FO.02b",0,1,13,"Restreindre le domaine et l'ensemble d'arrivée pour obtenir une bijection"],
-["2.FO.03a",0,1,13,"Calculer l'expression de la réciproque d'une bijection"],
-["2.FO.03b",0,1,13,"Représenter une fonction et sa réciproque dans le même repère (symétrie d'axe y = x)"],
-["2.FO.03c",0,1,13,"Vérifier que deux fonctions sont réciproques l'une de l'autre par composition"],
-["2.FO.04a",0,1,14,"Déterminer les zéros d'une fonction polynomiale par factorisation"],
-["2.FO.04b",0,1,14,"Dresser le tableau des signes d'une fonction polynomiale"],
-["2.FO.04c",0,1,14,"Esquisser le graphe (degré, coefficient dominant, multiplicité des zéros, ordonnée à l'origine)"],
-["2.FO.04d",0,1,14,"Retrouver l'expression d'une fonction polynomiale à partir de son graphe (zéros et un point)"],
-["2.FO.05a",0,1,15,"Connaître la définition de la valeur absolue et résoudre |ax + b| = c"],
-["2.FO.05b",0,1,15,"Résoudre une inéquation du type |ax + b| < c ou |ax + b| > c"],
-["2.FO.05c",0,1,15,"Écrire une fonction contenant des valeurs absolues sans valeur absolue (par morceaux) et la représenter"],
-["2.FO.06a",0,1,16,"Déterminer le domaine, le zéro et l'ordonnée à l'origine d'une fonction homographique"],
-["2.FO.06b",0,1,16,"Déterminer les asymptotes verticale et horizontale d'une fonction homographique"],
-["2.FO.06c",0,1,16,"Représenter une fonction homographique (hyperbole)"],
-["2.FO.06d",0,1,16,"Calculer la réciproque d'une fonction homographique"],
-["2.FO.07a",0,1,17,"Connaître le radian, convertir degrés et radians, calculer une longueur d'arc"],
-["2.FO.07b",0,1,17,"Définir sinus, cosinus et tangente à partir du cercle trigonométrique"],
-["2.FO.07c",0,1,17,"Connaître les valeurs exactes pour les angles remarquables"],
-["2.FO.07d",0,1,17,"Utiliser les propriétés des angles associés (−x, π − x, π + x, π/2 − x)"],
-["2.FO.07e",0,1,17,"Utiliser les relations fondamentales (sin² x + cos² x = 1, tan x = sin x / cos x)"],
-["2.FO.08a",0,1,17,"Résoudre sin x = c, cos x = c et tan x = c et donner toutes les solutions"],
-["2.FO.08b",0,1,17,"Déterminer les solutions d'une équation trigonométrique dans un intervalle donné"],
-["2.FO.08c",0,1,17,"Résoudre une équation du type sin(ax + b) = c"],
-["2.FO.09a",0,1,17,"Représenter les fonctions sinus, cosinus et tangente (période, parité, zéros)"],
-["2.FO.09b",0,1,17,"Déterminer l'amplitude, la période et le déphasage de a·sin(bx + c) + d et la représenter"],
-["2.FO.09c",0,1,17,"Retrouver l'expression d'une fonction trigonométrique à partir de son graphe"],
-["2.FO.10a",0,1,18,"Utiliser les propriétés des puissances à exposants entiers et rationnels"],
-["2.FO.10b",0,1,18,"Connaître la fonction exponentielle de base a (graphe, croissance, asymptote)"],
-["2.FO.10c",0,1,18,"Définir le logarithme comme réciproque de l'exponentielle et calculer des logarithmes simples"],
-["2.FO.10d",0,1,18,"Démontrer et utiliser les propriétés du logarithme (produit, quotient, puissance)"],
-["2.FO.10e",0,1,18,"Utiliser la formule de changement de base"],
-["2.FO.11a",0,1,18,"Résoudre une équation exponentielle en se ramenant à la même base"],
-["2.FO.11b",0,1,18,"Résoudre une équation exponentielle à l'aide du logarithme"],
-["2.FO.11c",0,1,18,"Résoudre une équation logarithmique simple (conditions d'existence)"],
-["2.FO.12a",0,1,5,"Modéliser une croissance ou une décroissance exponentielle (intérêts composés, population, demi-vie)"],
-["2.FO.12b",0,1,5,"Modéliser un phénomène périodique par une fonction trigonométrique"],
-["2.FO.12c",0,1,5,"Modéliser une situation par une fonction polynomiale ou rationnelle et interpréter le résultat"],
-["2.GE.01a",0,2,19,"Énoncer les théorèmes du sinus et du cosinus"],
-["2.GE.01b",0,2,19,"Maîtriser une démonstration du théorème du sinus"],
-["2.GE.01c",0,2,19,"Maîtriser une démonstration du théorème du cosinus"],
-["2.GE.02a",0,2,19,"Calculer un côté ou un angle avec le théorème du sinus (y compris le cas ambigu)"],
-["2.GE.02b",0,2,19,"Calculer un côté ou un angle avec le théorème du cosinus"],
-["2.GE.02c",0,2,19,"Résoudre complètement un triangle quelconque"],
-["2.GE.02d",0,2,19,"Calculer l'aire d'un triangle avec le sinus (demi-produit de deux côtés par le sinus de l'angle compris)"],
-["2.GE.02e",0,2,19,"Résoudre un problème (distance inaccessible, navigation, topographie)"],
-["2.GE.03a",0,2,20,"Calculer la distance entre deux points et les coordonnées du milieu d'un segment"],
-["2.GE.03b",0,2,20,"Établir l'équation d'une droite (formes explicite et cartésienne) à partir de deux points, ou d'un point et de la pente"],
-["2.GE.03c",0,2,20,"Utiliser les conditions de parallélisme et de perpendicularité"],
-["2.GE.03d",0,2,20,"Déterminer l'intersection de deux droites"],
-["2.GE.03e",0,2,20,"Établir l'équation d'une médiatrice, d'une hauteur ou d'une médiane d'un triangle"],
-["2.GE.04a",0,2,20,"Établir l'équation d'un cercle à partir de son centre et de son rayon"],
-["2.GE.04b",0,2,20,"Retrouver le centre et le rayon d'un cercle à partir de son équation développée (compléter les carrés)"],
-["2.GE.04c",0,2,20,"Établir l'équation d'un cercle à partir de conditions (diamètre, trois points) et situer un point par rapport au cercle"],
-["2.GE.05a",0,2,20,"Déterminer les points d'intersection d'une droite et d'un cercle"],
-["2.GE.05b",0,2,20,"Étudier la position relative d'une droite et d'un cercle (sécante, tangente, extérieure)"],
-["2.GE.05c",0,2,20,"Établir l'équation de la tangente à un cercle en un de ses points"],
-["3.AN.01a",0,3,21,"Déterminer une limite par lecture graphique ou par calcul direct"],
-["3.AN.01b",0,3,21,"Lever une indétermination du type 0/0 (factorisation, expression conjuguée)"],
-["3.AN.01c",0,3,21,"Calculer la limite à l'infini d'une fonction polynomiale ou rationnelle"],
-["3.AN.01d",0,3,21,"Déterminer les asymptotes verticales et horizontales d'une fonction"],
-["3.AN.01e",1,3,21,"Déterminer une asymptote oblique"],
-["3.AN.02a",0,3,21,"Reconnaître graphiquement si une fonction est continue en un point"],
-["3.AN.02b",0,3,21,"Étudier la continuité d'une fonction définie par morceaux (limites à gauche et à droite)"],
-["3.AN.03a",0,3,22,"Calculer un taux de variation moyen et l'interpréter comme pente d'une sécante"],
-["3.AN.03b",0,3,22,"Interpréter le nombre dérivé comme pente de la tangente"],
-["3.AN.03c",0,3,22,"Établir l'équation de la tangente en un point"],
-["3.AN.03d",0,3,22,"Utiliser l'approximation du premier ordre (approximation affine)"],
-["3.AN.04a",0,3,22,"Calculer un nombre dérivé comme limite du taux d'accroissement"],
-["3.AN.04b",0,3,22,"Établir à partir de la définition les dérivées de x^n, √x et 1/x"],
-["3.AN.04c",0,3,22,"Connaître les dérivées des fonctions élémentaires (puissances, sinus, cosinus)"],
-["3.AN.05a",0,3,22,"Dériver une somme et le produit d'une fonction par une constante"],
-["3.AN.05b",0,3,22,"Dériver un produit"],
-["3.AN.05c",0,3,22,"Dériver un quotient"],
-["3.AN.05d",0,3,22,"Dériver une fonction composée"],
-["3.AN.05e",1,3,22,"Démontrer les règles de dérivation et dériver une puissance de fonction"],
-["3.AN.06a",0,3,23,"Savoir qu'une fonction dérivable est continue et que la réciproque est fausse (contre-exemple |x|)"],
-["3.AN.06b",0,3,23,"Reconnaître les points où une fonction n'est pas dérivable (point anguleux, tangente verticale)"],
-["3.AN.07a",0,3,23,"Dresser le tableau de variations d'une fonction à partir du signe de sa dérivée"],
-["3.AN.07b",0,3,23,"Déterminer les extrema locaux d'une fonction"],
-["3.AN.07c",0,3,23,"Étudier une fonction polynomiale (zéros, variations, graphe)"],
-["3.AN.07d",0,3,23,"Étudier une fonction rationnelle (domaine, asymptotes, variations, graphe)"],
-["3.AN.08a",1,3,23,"Étudier la concavité et la convexité avec le signe de la dérivée seconde"],
-["3.AN.08b",1,3,23,"Déterminer les points d'inflexion"],
-["3.AN.09a",0,3,23,"Énoncer et interpréter graphiquement les théorèmes de Rolle et des accroissements finis (Lagrange)"],
-["3.AN.09b",0,3,23,"Connaître la démonstration du théorème de l'extremum (dérivée nulle en un extremum local)"],
-["3.AN.09c",0,3,23,"Connaître la démonstration des théorèmes de Rolle et de Lagrange"],
-["3.AN.10a",0,3,23,"Modéliser un problème d'optimisation par une fonction d'une variable"],
-["3.AN.10b",0,3,23,"Déterminer l'extremum cherché et le justifier (variations, bords du domaine)"],
-["3.AN.10c",0,3,23,"Résoudre un problème d'optimisation géométrique ou économique"],
-["3.GV.01a",0,4,24,"Connaître la définition d'un vecteur (représentants, composantes) dans le plan et dans l'espace"],
-["3.GV.01b",0,4,24,"Additionner, soustraire des vecteurs et les multiplier par un nombre (géométriquement et par composantes)"],
-["3.GV.01c",0,4,24,"Calculer les composantes du vecteur AB, sa norme et les coordonnées d'un milieu"],
-["3.GV.01d",0,4,24,"Utiliser la relation de Chasles et les combinaisons linéaires"],
-["3.GV.02a",1,4,24,"Reconnaître des vecteurs colinéaires (critère, alignement de points, parallélisme)"],
-["3.GV.02b",1,4,24,"Reconnaître des vecteurs coplanaires"],
-["3.GV.03a",0,4,25,"Établir les équations paramétriques d'une droite (plan et espace)"],
-["3.GV.03b",0,4,25,"Établir l'équation cartésienne d'une droite du plan"],
-["3.GV.03c",0,4,25,"Établir les équations paramétriques et cartésienne d'un plan"],
-["3.GV.03d",0,4,25,"Étudier les positions relatives et déterminer les intersections (droites, droite et plan, plans)"],
-["3.GV.03e",0,4,25,"Déterminer les traces d'une droite ou d'un plan"],
-["3.GV.04a",0,4,26,"Calculer un produit scalaire (composantes, forme géométrique) et utiliser ses propriétés"],
-["3.GV.04b",0,4,26,"Utiliser le produit scalaire pour établir une orthogonalité"],
-["3.GV.04c",0,4,26,"Calculer une longueur et un angle (entre vecteurs, entre droites)"],
-["3.GV.04d",0,4,26,"Calculer une projection orthogonale et une distance (point-droite, point-plan)"],
-["3.GV.04e",0,4,26,"Calculer l'aire d'un triangle ou d'un parallélogramme"],
-["3.GV.05a",0,4,26,"Utiliser un vecteur normal pour établir l'équation d'une droite du plan ou d'un plan de l'espace"],
-["3.GV.05b",0,4,26,"Établir l'équation d'une hauteur, d'une médiatrice ou d'un plan médiateur"],
-["3.GV.05c",0,4,26,"Établir l'équation d'un cercle ou d'une sphère"],
-["3.GV.05d",0,4,26,"Établir l'équation de la tangente à un cercle ou du plan tangent à une sphère"],
-["3.GV.06a",1,4,27,"Calculer un produit vectoriel et utiliser ses propriétés"],
-["3.GV.06b",1,4,27,"Utiliser le produit vectoriel pour une aire ou un vecteur normal"],
-["3.GV.06c",1,4,27,"Calculer un volume avec le produit mixte"],
-["3.GV.06d",1,4,27,"Calculer des distances dans l'espace (point-droite, droites gauches)"],
-["3.PS.01a",0,5,28,"Dénombrer avec le principe multiplicatif et des arbres"],
-["3.PS.01b",0,5,28,"Dénombrer des permutations (factorielle, permutations avec répétition)"],
-["3.PS.01c",0,5,28,"Dénombrer des arrangements (avec et sans répétition)"],
-["3.PS.01d",0,5,28,"Dénombrer des combinaisons, utiliser les coefficients binomiaux et le triangle de Pascal"],
-["3.PS.01e",0,5,28,"Choisir le modèle de dénombrement adapté à un problème"],
-["3.PS.02a",0,5,29,"Utiliser le vocabulaire des probabilités (issue, univers, événement, événement contraire, incompatibles)"],
-["3.PS.02b",0,5,29,"Calculer une probabilité en situation d'équiprobabilité"],
-["3.PS.02c",0,5,29,"Utiliser les axiomes et les théorèmes qui en découlent (événement contraire, réunion)"],
-["3.PS.02d",0,5,29,"Calculer des probabilités pour des expériences successives (arbres, tableaux)"],
-["3.PS.02e",1,5,29,"Démontrer les théorèmes qui découlent des axiomes"],
-["4.AN.01a",0,3,30,"Connaître la définition d'une primitive et vérifier une primitive par dérivation"],
-["4.AN.01b",0,3,30,"Connaître les primitives des fonctions élémentaires"],
-["4.AN.01c",0,3,30,"Utiliser la linéarité et déterminer la primitive qui vérifie une condition initiale"],
-["4.AN.02a",0,3,31,"Interpréter l'intégrale comme une aire algébrique (sommes de Riemann)"],
-["4.AN.02b",0,3,31,"Utiliser les propriétés de l'intégrale (linéarité, relation de Chasles, positivité)"],
-["4.AN.02c",0,3,31,"Calculer et interpréter la valeur moyenne d'une fonction (théorème de la moyenne)"],
-["4.AN.03a",0,3,31,"Calculer une intégrale définie à l'aide d'une primitive (théorème fondamental)"],
-["4.AN.03b",0,3,31,"Démontrer le théorème fondamental du calcul intégral"],
-["4.AN.04a",1,3,31,"Intégrer par parties"],
-["4.AN.04b",1,3,31,"Intégrer par substitution simple"],
-["4.AN.05a",0,3,31,"Calculer l'aire entre une courbe et l'axe des abscisses (changements de signe)"],
-["4.AN.05b",0,3,31,"Calculer l'aire entre deux courbes"],
-["4.AN.05c",0,3,31,"Calculer le volume d'un corps de révolution"],
-["4.AN.06a",0,3,32,"Connaître la définition intégrale du logarithme naturel et ses propriétés"],
-["4.AN.06b",0,3,32,"Définir l'exponentielle comme réciproque du logarithme (nombre e, propriétés)"],
-["4.AN.06c",0,3,32,"Dériver et intégrer des fonctions contenant ln et exp"],
-["4.AN.06d",0,3,32,"Étudier une fonction contenant ln ou exp (limites, croissances comparées, graphe)"],
-["4.AN.07a",0,3,32,"Établir et utiliser un modèle exponentiel N(t) = N(0)·e^(kt)"],
-["4.AN.07b",0,3,32,"Calculer un temps de doublement ou une demi-vie"],
-["4.AN.07c",0,3,32,"Interpréter d'autres modèles de croissance et de décroissance (croissance limitée, refroidissement)"],
-["4.AN.08a",1,3,33,"Vérifier qu'une fonction est solution d'une équation différentielle"],
-["4.AN.08b",1,3,33,"Résoudre une équation différentielle du 1er ordre à variables séparables (solution générale)"],
-["4.AN.08c",1,3,33,"Déterminer la solution particulière qui vérifie une condition initiale"],
-["4.AN.09a",1,3,33,"Mettre un problème en équation différentielle (croissance, refroidissement, mélange)"],
-["4.AN.09b",1,3,33,"Résoudre le problème et interpréter la solution"],
-["4.AN.10a",1,3,34,"Utiliser les suites arithmétiques (terme général, somme)"],
-["4.AN.10b",1,3,34,"Utiliser les suites géométriques (terme général, somme)"],
-["4.AN.10c",1,3,34,"Déterminer la limite d'une suite et la somme d'une série géométrique convergente"],
-["4.AN.10d",1,3,34,"Résoudre un problème (intérêts, annuités)"],
-["4.AN.11a",1,3,34,"Utiliser des critères de convergence d'une série"],
-["4.AN.11b",1,3,34,"Déterminer le rayon de convergence d'une série entière"],
-["4.AN.11c",1,3,34,"Établir le développement de Taylor ou de Mac-Laurin d'une fonction usuelle"],
-["4.NC.01a",1,6,35,"Connaître la forme algébrique d'un nombre complexe (partie réelle, partie imaginaire, conjugué)"],
-["4.NC.01b",1,6,35,"Additionner et multiplier des nombres complexes, calculer les puissances de i"],
-["4.NC.01c",1,6,35,"Diviser des nombres complexes (inverse, conjugué)"],
-["4.NC.02a",1,6,36,"Déterminer le module et un argument d'un nombre complexe et le représenter dans le plan"],
-["4.NC.02b",1,6,36,"Passer de la forme algébrique à la forme trigonométrique et inversement"],
-["4.NC.02c",1,6,36,"Utiliser la forme exponentielle"],
-["4.NC.02d",1,6,36,"Multiplier, diviser et élever à une puissance sous forme trigonométrique (formule de Moivre)"],
-["4.NC.03a",1,6,36,"Représenter un nombre complexe par son affixe et interpréter |z − a| comme une distance"],
-["4.NC.03b",1,6,36,"Représenter les points tels que |z − a| = r ou |z − a| = |z − b|"],
-["4.NC.03c",1,6,36,"Représenter les points dont l'argument satisfait une condition"],
-["4.NC.04a",1,6,1,"Résoudre az² + bz + c = 0 dans les nombres complexes"],
-["4.NC.04b",1,6,1,"Déterminer les racines n-ièmes d'un nombre complexe (z^n = a) et les représenter"],
-["4.NC.04c",1,6,1,"Démontrer la formule de Moivre"],
-["4.GV.01a",0,7,37,"Déterminer la matrice d'une transformation linéaire du plan (images des vecteurs de base)"],
-["4.GV.01b",0,7,37,"Connaître les matrices des rotations, symétries, projections et homothéties"],
-["4.GV.01c",0,7,37,"Composer des transformations (produit de matrices)"],
-["4.GV.01d",0,7,37,"Déterminer l'image d'une figure et interpréter le déterminant (rapport d'aires)"],
-["4.GV.02a",0,7,38,"Reconnaître une application linéaire et lui associer sa matrice"],
-["4.GV.02b",0,7,38,"Additionner et multiplier des matrices"],
-["4.GV.02c",0,7,38,"Calculer un déterminant et l'inverse d'une matrice"],
-["4.GV.02d",0,7,38,"Déterminer le noyau et l'image d'une application linéaire"],
-["4.GV.02e",0,7,38,"Résoudre un système linéaire avec les matrices"],
-["4.GV.02f",1,7,38,"Démontrer les théorèmes sur les applications linéaires"],
-["4.GV.03a",0,7,39,"Reconnaître un espace vectoriel et un sous-espace vectoriel"],
-["4.GV.03b",0,7,39,"Reconnaître une combinaison linéaire et une famille libre ou liée"],
-["4.GV.03c",0,7,39,"Reconnaître une famille génératrice, une base, et déterminer la dimension"],
-["4.GV.03d",0,7,39,"Déterminer les composantes d'un vecteur dans une base"],
-["4.GV.04a",0,4,40,"Représenter un solide en perspective et en connaître les propriétés"],
-["4.GV.04b",0,4,40,"Déterminer une section plane d'un solide"],
-["4.GV.04c",0,4,40,"Calculer des angles et des diagonales dans un solide"],
-["4.GV.04d",0,4,40,"Calculer des aires et des volumes de solides"],
-["4.PS.01a",0,5,41,"Organiser et représenter une série statistique (effectifs, fréquences, diagrammes, histogramme)"],
-["4.PS.01b",0,5,41,"Calculer le mode, la médiane et la moyenne"],
-["4.PS.01c",0,5,41,"Calculer des indicateurs de dispersion (étendue, quartiles, écart-type) et construire une boîte à moustaches"],
-["4.PS.01d",0,5,41,"Interpréter et comparer des séries statistiques"],
-["4.PS.02a",0,5,42,"Calculer une probabilité conditionnelle (arbre, tableau)"],
-["4.PS.02b",0,5,42,"Utiliser la formule des probabilités totales"],
-["4.PS.02c",0,5,42,"Reconnaître deux événements indépendants"],
-["4.PS.02d",0,5,42,"Utiliser le théorème de Bayes"],
-["4.PS.02e",1,5,42,"Démontrer le théorème de Bayes"],
-["4.PS.03a",0,5,43,"Définir une variable aléatoire discrète et établir sa loi de probabilité"],
-["4.PS.03b",0,5,43,"Calculer l'espérance, la variance et l'écart-type d'une variable aléatoire"],
-["4.PS.03c",0,5,43,"Reconnaître un schéma de Bernoulli et calculer des probabilités avec la loi binomiale"],
-["4.PS.03d",0,5,43,"Utiliser l'espérance et la variance de la loi binomiale"],
-["4.PS.03e",1,5,43,"Utiliser une variable aléatoire continue (densité de probabilité)"],
-["4.PS.04a",0,5,43,"Connaître la loi normale (courbe de Gauss, moyenne, écart-type)"],
-["4.PS.04b",0,5,43,"Centrer et réduire une variable et calculer une probabilité avec la table ou la calculatrice"],
-["4.PS.04c",0,5,43,"Utiliser les intervalles usuels (68 %, 95 %, 99,7 %)"],
-["4.PS.04d",1,5,43,"Approcher une loi binomiale par une loi normale"]
-],
 
-q:{"1.AL.01a":["reduire","monomes"],"1.AL.01b":["polyop","parenth"],"1.AL.01c":["distrib","polyop@1"],"1.AL.01d":["polyop"],"1.AL.02a":["idrem","polyop@2"],"1.AL.02b":["idrem"],"1.AL.02c":["polyop"],"1.AL.03a":["factor@1"],"1.AL.03b":["factor@23","factor2"],"1.AL.03c":["factor@3"],"1.AL.03d":["factor2@3"],"1.AL.03e":["factor2"],"1.AL.04a":["eq1"],"1.AL.04b":["eqfrac"],"1.AL.04c":["eqspec"],"1.AL.04d":["formule"],"1.AL.04e":["probeq"],"1.AL.05a":["eq2fact"],"1.AL.05b":["eq2"],"1.AL.05c":["eq2disc"],"1.AL.05d":["trinfact"],"1.AL.05e":["probeq2"],"1.AL.06a":["eq3"],"1.AL.06b":["eq3"],"1.AL.06c":["bicarre"],"1.AL.07a":["sys2"],"1.AL.07b":["sys2"],"1.AL.07c":["sysgraph"],"1.AL.07d":["sys3"],"1.AL.07e":["sysprob"],"1.FO.01a":["domaine"],"1.FO.01b":["domaine"],"1.FO.01c":["domaine"],"1.FO.02b":["tabval"],"1.FO.02c":["graphefct"],"1.FO.03a":["fimg@12"],"1.FO.03b":["fimg@3"],"1.FO.03c":["fimg@123"],"1.FO.04a":["fimg@12"],"1.FO.04b":["lectgraph"],"1.FO.04c":["lectgraph"],"1.FO.04d":["lectgraph"],"1.FO.05a":["affine"],"1.FO.05b":["affine@2"],"1.FO.05c":["affine"],"1.FO.05d":["affzero"],"1.FO.06a":["affine"],"1.FO.06b":["affine"],"1.FO.06c":["droites"],"1.FO.07a":["f2@1"],"1.FO.07b":["f2@23"],"1.FO.07c":["f2formes"],"1.FO.08a":["f2expr@1"],"1.FO.08b":["f2expr@2"],"1.FO.08c":["f2trois"],"1.FO.09a":["inter@1"],"1.FO.09b":["inter@123"],"1.FO.09c":["interpar"],"1.FO.09d":["ineq2@3"],"1.FO.10c":["racinv@1"],"1.FO.11a":["racinv@2"],"1.FO.11b":["racinv@3"],"1.FO.11c":["interpar"],"1.FO.12a":["modaff"],"1.FO.12b":["optim"],"1.FO.12c":["optim"],"1.FO.12d":["modaff"],"1.GE.01a":["angles@123"],"1.GE.01b":["angtri"],"1.GE.01c":["angles@23"],"1.GE.01d":["cercthales"],"1.GE.01e":["angles@23"],"1.GE.03a":["simil@1"],"1.GE.03b":["thales"],"1.GE.03c":["simil@23"],"1.GE.03d":["pyth","pythfig","pythrec"],"1.GE.03e":["euclide"],"1.GE.03f":["geocomb"],"1.GE.04b":["droitesrem"],"1.GE.04c":["droitesrem"],"1.GE.04d":["droitesrem"],"1.GE.05a":["trigo"],"1.GE.05b":["trigo@1"],"1.GE.05c":["trigo@2"],"1.GE.05d":["trigo"],"1.GE.05e":["trigexact"],"1.GE.06a":["trigo@3"],"1.GE.06b":["trigexact"],"1.GE.06c":["geocomb"],"2.AL.01a":["polydiv"],"2.AL.01b":["polydiv@2"],"2.AL.01c":["polydiv@13"],"2.AL.01d":["polyfact@12"],"2.AL.01e":["polyfact@3"],"2.AL.02a":["valint"],"2.AL.02b":["fracrat@13"],"2.AL.02c":["fracrat@3"],"2.AL.02d":["fracrat@2"],"2.AL.02e":["fracetage"],"2.AL.03a":["eqrat@12"],"2.AL.03b":["eqrat@3"],"2.AL.03c":["probrat"],"2.AL.04a":["ineq","sysineq"],"2.AL.04b":["ineq2@12","ineqpoly"],"2.AL.04c":["ineq","ineqpoly"],"2.AL.04d":["ineq","ineqfrac"],"2.AL.04e":["ineqgraph"],"2.FO.01a":["compo"],"2.FO.01b":["compo"],"2.FO.01c":["decomp"],"2.FO.02a":["bijection"],"2.FO.02b":["bijection"],"2.FO.03a":["recip@13"],"2.FO.03c":["recip@2"],"2.FO.04a":["polyfact"],"2.FO.04b":["ineq","ineqpoly"],"2.FO.04d":["polyexpr"],"2.FO.05a":["absval"],"2.FO.05b":["absval"],"2.FO.05c":["morceaux"],"2.FO.06a":["homog"],"2.FO.06b":["homog@12"],"2.FO.06d":["homogrec"],"2.FO.07a":["trigcercle@1"],"2.FO.07b":["trigcercle@3"],"2.FO.07c":["trigcercle@2"],"2.FO.07d":["trigassoc"],"2.FO.07e":["trigassoc","trigrel"],"2.FO.08a":["trigeq"],"2.FO.08b":["trigeq"],"2.FO.08c":["trigeq2"],"2.FO.09b":["trigfn"],"2.FO.09c":["trigeq2"],"2.FO.10a":["expo","expfrac"],"2.FO.10b":["expo"],"2.FO.10c":["log@1"],"2.FO.10d":["log@3"],"2.FO.10e":["logbase"],"2.FO.11a":["expo@12"],"2.FO.11b":["log@2"],"2.FO.11c":["log"],"2.FO.12a":["modexp"],"2.FO.12b":["trigeq2"],"2.FO.12c":["polyexpr"],"2.GE.02a":["sinlaw@1"],"2.GE.02b":["sinlaw@23"],"2.GE.02c":["sinlaw@3"],"2.GE.02d":["triaire"],"2.GE.02e":["triaire"],"2.GE.03a":["cart"],"2.GE.03b":["droites@1"],"2.GE.03c":["droites@2"],"2.GE.03d":["droitesinter"],"2.GE.03e":["droitesinter"],"2.GE.04a":["cercle"],"2.GE.04b":["cercle@12"],"2.GE.04c":["cercletan"],"2.GE.05a":["cercle@3"],"2.GE.05b":["cercletan"],"2.GE.05c":["cercletan"],"3.AN.01a":["limites"],"3.AN.01b":["limites"],"3.AN.01c":["limitinf"],"3.AN.01d":["asymptotes"],"3.AN.01e":["asymptotes"],"3.AN.02a":["continuite"],"3.AN.02b":["continuite"],"3.AN.03a":["tauxvar"],"3.AN.03b":["nbderive"],"3.AN.03c":["tangente"],"3.AN.03d":["tangente"],"3.AN.04a":["nbderive"],"3.AN.04b":["derivref"],"3.AN.04c":["derivref"],"3.AN.05a":["derivregles"],"3.AN.05b":["derivprodquot"],"3.AN.05c":["derivprodquot"],"3.AN.05d":["derivcomp"],"3.AN.05e":["derivcomp"],"3.AN.06a":["derivth"],"3.AN.06b":["derivth"],"3.AN.07a":["variations"],"3.AN.07b":["variations"],"3.AN.07c":["etudefct"],"3.AN.07d":["etudefct"],"3.AN.08a":["derivseconde"],"3.AN.08b":["derivseconde"],"3.AN.09a":["derivth"],"3.AN.10a":["optimderiv"],"3.AN.10b":["optimderiv"],"3.AN.10c":["optimderiv"],"3.GV.01a":["vect3d"],"3.GV.01b":["vect3d"],"3.GV.01c":["vect3d"],"3.GV.01d":["vect3d"],"3.GV.02a":["colin"],"3.GV.02b":["colin"],"3.GV.03a":["droite3d"],"3.GV.03b":["droite3d"],"3.GV.03c":["plans"],"3.GV.03d":["posrel"],"3.GV.03e":["plans"],"3.GV.04a":["pscal3d"],"3.GV.04b":["pscal3d"],"3.GV.04c":["pscal3d"],"3.GV.04d":["distances"],"3.GV.04e":["distances"],"3.GV.05a":["sphere"],"3.GV.05b":["sphere"],"3.GV.05c":["sphere"],"3.GV.05d":["sphere"],"3.GV.06a":["pvect"],"3.GV.06b":["pvect"],"3.GV.06c":["pvect"],"3.GV.06d":["pvect"],"3.PS.01a":["combi"],"3.PS.01b":["combi"],"3.PS.01c":["combi"],"3.PS.01d":["combi"],"3.PS.01e":["combi"],"3.PS.02a":["probaxiomes"],"3.PS.02b":["probaxiomes"],"3.PS.02c":["probaxiomes"],"3.PS.02d":["probarbre"],"4.AN.01a":["primitives"],"4.AN.01b":["primitives"],"4.AN.01c":["primitives"],"4.AN.02a":["integrale"],"4.AN.02b":["integrale"],"4.AN.02c":["integrale"],"4.AN.03a":["integrale"],"4.AN.04a":["intparties"],"4.AN.04b":["intsubst"],"4.AN.05a":["aireint"],"4.AN.05b":["aireint"],"4.AN.05c":["volrev"],"4.AN.06a":["lnexp"],"4.AN.06b":["lnexp"],"4.AN.06c":["lnexp"],"4.AN.06d":["lnexp","etudelnexp"],"4.AN.07a":["croissance"],"4.AN.07b":["croissance"],"4.AN.07c":["croissance"],"4.AN.08a":["eqdiff"],"4.AN.08b":["eqdiff"],"4.AN.08c":["eqdiff"],"4.AN.09a":["eqdiff"],"4.AN.09b":["eqdiff"],"4.AN.10a":["suitegeom"],"4.AN.10b":["suitegeom"],"4.AN.10c":["suitegeom"],"4.AN.10d":["serie"],"4.AN.11a":["serie"],"4.AN.11b":["serie"],"4.AN.11c":["serie"],"4.NC.01a":["cplxalg"],"4.NC.01b":["cplxalg"],"4.NC.01c":["cplxalg"],"4.NC.02a":["cplxtrig"],"4.NC.02b":["cplxtrig"],"4.NC.02c":["cplxtrig"],"4.NC.02d":["cplxtrig"],"4.NC.03a":["cplxeq"],"4.NC.03b":["cplxeq"],"4.NC.03c":["cplxeq"],"4.NC.04a":["cplxeq"],"4.NC.04b":["cplxeq"],"4.NC.04c":["cplxeq"],"4.GV.01a":["translin"],"4.GV.01b":["translin"],"4.GV.01c":["translin"],"4.GV.01d":["translin"],"4.GV.02a":["appllin"],"4.GV.02b":["matrices"],"4.GV.02c":["matrices"],"4.GV.02d":["appllin"],"4.GV.02e":["matrices","syslin"],"4.GV.03a":["bases"],"4.GV.03b":["bases"],"4.GV.03c":["bases"],"4.GV.03d":["bases"],"4.GV.04a":["geoesp"],"4.GV.04b":["geoesp"],"4.GV.04c":["geoesp"],"4.GV.04d":["geoesp"],"4.PS.01a":["statdesc"],"4.PS.01b":["statdesc"],"4.PS.01c":["statdesc"],"4.PS.01d":["statdesc"],"4.PS.02a":["condbayes"],"4.PS.02b":["condbayes"],"4.PS.02c":["condbayes"],"4.PS.02d":["bayes"],"4.PS.03a":["varalea"],"4.PS.03b":["varalea"],"4.PS.03c":["binomiale"],"4.PS.03d":["binomiale"],"4.PS.03e":["densite"],"4.PS.04a":["normale"],"4.PS.04b":["normale"],"4.PS.04c":["normale"],"4.PS.04d":["approxnorm"]},
+
+
+const FR3E={};
+(function(S){
+const{pk,nz,rnd,g2,den,N,NP,F,FS,sg,X,co,lin,linE,QN,QR,QX,QS,QSet,QP,GR,GX,GP,TR,TX,TS,P,reg}=FRX;
+const deg=(r)=>(r*180)/ Math.PI,rad=(d)=>(d*Math.PI)/ 180;
+const cm=(v)=>M(N(v)+"\\ \\text{cm}"),m_=(v)=>M(N(v)+"\\ \\text{m}");
+const EUR=(v)=>M(N(v)+"\\ \\text{€}");
+
+
+const LF={
+1:[
+()=>{const a=pk([1.5,2.5,3,4,-2,-3,0.4,0.6,1.2]),x=pk([2,4,5,6,8,10]),y=rnd(a*x);
+return QN("La fonction linéaire "+M("f")+" vérifie "+M("f("+x+") = "+N(y))+". Quel est son coefficient "+M("a")+" ("+M("f(x) = ax")+") ?",a,
+M("f(x) = ax")+" et "+M("f("+x+") = "+N(y))+" : "+M(x+"a = "+N(y))+", donc "+M("a = \\frac{"+N(y)+"}{"+x+"} = "+N(a))+".",
+{ctx:"coef",guide:[GX("Écris "+M("f("+x+")")+" avec la lettre "+M("a")+".",x+"*a",M(x+"a")+"."),GR(M("a")+" ?",a,M(N(a))+".")],
+traps:[TR(rnd(y*x),"On divise l'image par "+x+", on ne multiplie pas."),TR(rnd(x/ y,6),"a = f(x) ÷ x : l'image au numérateur."),TR(rnd(y-x),"Une fonction linéaire multiplie : a = f(x) ÷ x.")]});},
+()=>{const a=pk([1.2,0.8,1.5,2.5,-1.5,0.25,0.75,-0.4]),x=pk([12,20,24,30,35,40,-8,-16]),v=rnd(a*x);
+return QN("Soit la fonction linéaire "+M("f : x \\mapsto "+N(a)+"x")+". Calcule l'image de "+M(N(x))+".",v,
+M("f("+N(x)+") = "+N(a)+X+NP(x)+" = "+N(v))+".",
+{ctx:"image",guide:[GR(M("f("+N(x)+") = "+N(a)+X+NP(x))+" = ?",v,M(N(v))+".")],
+traps:[TR(rnd(x/ a,6),"L'image : on multiplie par "+N(a).replace("{,}",",")+"."),TR(rnd(a+x),"f(x) = ax est un produit.")]});},
+()=>{const a=pk([0.8,1.25,1.5,2.5,0.6,4,-3,0.75]),x=pk([12,20,24,30,40,48,60]),y=rnd(a*x);
+return QN("Soit la fonction linéaire "+M("f(x) = "+N(a)+"x")+". Quel est l'antécédent de "+M(N(y))+" par "+M("f")+" ?",x,
+"On résout "+M(N(a)+"x = "+N(y))+" : "+M("x = \\frac{"+N(y)+"}{"+N(a)+"} = "+N(x))+".",
+{ctx:"antecedent",guide:[GX("Quelle équation faut-il résoudre ? Écris son membre de gauche.",a+"*x",M(N(a)+"x = "+N(y))+"."),GR(M("x")+" ?",x,M(N(x))+".")],
+traps:[TR(rnd(a*y),"C'est l'image de "+N(y).replace("{,}",",")+" : on cherche le nombre qui a pour image "+N(y).replace("{,}",",")+"."),TR(rnd(a/ y,6),"x = "+N(y).replace("{,}",",")+" ÷ "+N(a).replace("{,}",",")+".")]});},
+],
+2:[
+()=>{const t=pk([5,12,15,18,20,25,30,35,40]),up=R.rand()<0.5,k=rnd(up?1+t/ 100:1-t/ 100),x=pk([40,60,80,120,150,250]),v=rnd(k*x);
+const c=pk([["Un prix","€","soldes"],["Une facture d'électricité","€","facture"],["La population d'un village","habitants","population"]]);
+return QN(c[0]+" "+(up?"augmente":"baisse")+" de "+M(t+"\\,\\%")+". On note "+M("f(x)")+" la nouvelle valeur quand la valeur de départ est "+M("x")+" ; la fonction "+M("f")+" est linéaire. Quel est son coefficient ?",k,
+(up?"Augmenter":"Baisser")+" de "+M(t+"\\,\\%")+", c'est multiplier par "+M("1 "+(up?"+":"-")+" \\frac{"+t+"}{100} = "+N(k))+" : "+M("f(x) = "+N(k)+"x")+". Par exemple "+M("f("+x+") = "+N(v))+".",
+{ctx:"pourcentage-"+c[2],guide:[GR(M(t+"\\,\\%")+" en écriture décimale ?",t/ 100,M(N(t/ 100))+"."),GR("Coefficient ?",k,M(N(k))+".")],
+traps:[TR(rnd(t/ 100),"C'est la variation seule : on garde aussi la valeur de départ (1 "+(up?"+":"−")+" …)."),TR(rnd(up?1-t/ 100:1+t/ 100),up?"Une hausse : 1 + t/100.":"Une baisse : 1 − t/100."),TR(t,"Le coefficient est un nombre décimal, pas un pourcentage.")]});},
+()=>{const a=nz(-4,4)*pk([1,0.5,1.5]),xA=pk([2,4,6,-2,-4]),yA=rnd(a*xA),x=pk([5,7,9,10,-3,-5]),v=rnd(a*x);if(!a||x===xA)return null;
+return QN("La droite qui représente la fonction linéaire "+M("f")+" passe par le point "+M("A("+N(xA)+" \\,;\\, "+N(yA)+")")+". Calcule "+M("f("+N(x)+")")+".",v,
+"La droite passe par l'origine et par "+M("A")+" : "+M("a = \\frac{"+N(yA)+"}{"+N(xA)+"} = "+N(a))+", puis "+M("f("+N(x)+") = "+N(a)+X+NP(x)+" = "+N(v))+".",
+{ctx:"point",guide:[GR("Coefficient "+M("a")+" ?",a,M(N(a))+"."),GR(M("f("+N(x)+")")+" ?",v,M(N(v))+".")],
+traps:[TR(rnd((xA/ yA)*x,6),"a = ordonnée ÷ abscisse de A."),TR(rnd(yA+x-xA),"Une fonction linéaire est proportionnelle : on multiplie, on n'ajoute pas.")]});},
+()=>{const c=pk([["Le prix du fromage à la coupe est proportionnel à sa masse","kg","€","fromage"],["La distance parcourue par un TGV à vitesse constante est proportionnelle à la durée","h","km","tgv"],["La masse d'un câble est proportionnelle à sa longueur","m","kg","cable"]]);
+const a=pk({fromage:[18,24,32],tgv:[240,280,320],cable:[2.5,4.5,12]}[c[3]]),x1=pk([0.5,1.5,2.5,0.75]),x2=pk([1.25,3.5,4,0.4]),y1=rnd(a*x1),v=rnd(a*x2);if(x1===x2)return null;
+return QN(c[0]+" : "+M(N(x1)+"\\ \\text{"+c[1]+"}")+" correspondent à "+M(N(y1)+"\\ \\text{"+c[2]+"}")+". Avec la fonction linéaire "+M("f(x) = ax")+", calcule ce qui correspond à "+M(N(x2)+"\\ \\text{"+c[1]+"}")+".",v,
+M("a = \\frac{"+N(y1)+"}{"+N(x1)+"} = "+N(a))+" (en "+c[2]+" par "+c[1]+") et "+M("f("+N(x2)+") = "+N(a)+X+N(x2)+" = "+N(v))+" "+c[2]+".",
+{ctx:"contexte-"+c[3],guide:[GR("Coefficient "+M("a")+" ?",a,M(N(a))+"."),GR(M("f("+N(x2)+")")+" ?",v,M(N(v))+".")],
+traps:[TR(rnd(y1*x2),"On passe d'abord par 1 "+c[1]+" : a = "+N(y1).replace("{,}",",")+" ÷ "+N(x1).replace("{,}",",")+"."),TR(rnd(y1+x2-x1),"C'est proportionnel : on multiplie par a.")]});},
+],
+3:[
+()=>{const a=nz(-5,6)*pk([1,1.5]),p=R.int(2,5),q=R.int(3,7),r=R.int(6,11),s=rnd(a*(p+q));if(!a||p===q)return null;
+return QN("Pour une fonction linéaire "+M("f")+", on sait que "+M("f("+p+") + f("+q+") = "+N(s))+". Calcule "+M("f("+r+")")+".",rnd(a*r),
+M("f("+p+") + f("+q+") = "+p+"a + "+q+"a = "+(p+q)+"a = "+N(s))+" : "+M("a = "+N(a))+". Donc "+M("f("+r+") = "+N(rnd(a*r)))+". (Ou : "+M("f("+p+") + f("+q+") = f("+(p+q)+")")+", propriété de linéarité.)",
+{ctx:"somme-images",guide:[GR(M("f("+p+") + f("+q+")")+" = combien de fois "+M("a")+" ?",p+q,M(p+q)+"."),GR(M("a")+" ?",a,M(N(a))+"."),GR(M("f("+r+")")+" ?",rnd(a*r),M(N(rnd(a*r)))+".")],
+traps:[TR(rnd((s/ 2/ p)*r,6),"f("+p+") et f("+q+") ne sont pas égales : écris-les avec a."),TR(rnd(s/(p+q)),"C'est a ; il reste à calculer f("+r+").")]});},
+()=>{const t1=pk([10,20,25,30,50]),t2=pk([10,20,25,40]),up1=R.rand()<0.6,up2=R.rand()<0.4,k=rnd((1+(up1?1:-1)*t1/ 100)*(1+(up2?1:-1)*t2/ 100));
+if(Math.abs(k-1)<1e-9)return null;
+return QN("Un article "+(up1?"augmente":"baisse")+" de "+M(t1+"\\,\\%")+", puis "+(up2?"augmente":"baisse")+" de "+M(t2+"\\,\\%")+". Le prix final est "+M("f(x) = kx")+" où "+M("x")+" est le prix de départ. Que vaut "+M("k")+" ?",k,
+"On compose deux fonctions linéaires : "+M("k = "+N(rnd(1+(up1?1:-1)*t1/ 100))+X+N(rnd(1+(up2?1:-1)*t2/ 100))+" = "+N(k))+" (évolution globale de "+M(N(rnd((k-1)*100))+"\\,\\%")+").",
+{ctx:"composition",guide:[GR("Premier coefficient ?",rnd(1+(up1?1:-1)*t1/ 100),M(N(rnd(1+(up1?1:-1)*t1/ 100)))+"."),GR("Second coefficient ?",rnd(1+(up2?1:-1)*t2/ 100),M(N(rnd(1+(up2?1:-1)*t2/ 100)))+"."),GR(M("k")+" ?",k,M(N(k))+".")],
+traps:[TR(rnd(1+((up1?1:-1)*t1+(up2?1:-1)*t2)/ 100),"Les pourcentages ne s'ajoutent pas : on multiplie les coefficients."),TR(rnd(((up1?1:-1)*t1/ 100)*((up2?1:-1)*t2/ 100)),"On multiplie les coefficients 1 ± t/100, pas les taux.")]});},
+()=>{const a=pk([1.5,2,2.5,3,0.5]),b=pk([2,3,4])*pk([1,-1]),c=pk([4,6,8,10,12,-6]),x=rnd(c/(a-b),6);if(a===b||!Number.isInteger(x*2))return null;
+return QN("Soit la fonction linéaire "+M("f(x) = "+N(a)+"x")+" et la fonction affine "+M("g(x) = "+lin(b,c))+". Pour quelle valeur de "+M("x")+" a-t-on "+M("f(x) = g(x)")+" ?",x,
+M(N(a)+"x = "+lin(b,c))+" : "+M(N(rnd(a-b))+"x = "+N(c))+", "+M("x = "+N(x))+". Les deux droites se coupent au point d'abscisse "+M(N(x))+".",
+{ctx:"intersection",guide:[GX("Après avoir regroupé les "+M("x")+" à gauche : "+M("(\\dots)x = "+N(c))+". Que vaut le coefficient ?",String(rnd(a-b)),M(N(rnd(a-b)))+"."),GR(M("x")+" ?",x,M(N(x))+".")],
+traps:[TR(rnd(c/(a+b),6),"En passant "+N(b).replace("{,}",",")+"x à gauche, on change son signe."),TR(rnd(-c/(a-b),6),"Attention au signe de "+c+".")]});},
+],
 };
+
+
+const CS={
+1:[
+()=>{const h=pk([5,6,7,8,9,10,12,15]),a=R.int(20,70),v=h*Math.cos(rad(a));
+return QR("Le triangle "+M("ABC")+" est rectangle en "+M("B")+", avec "+M("AC = "+h)+" cm et "+M("\\widehat{BAC} = "+a+"°")+". Calcule "+M("AB")+" (au dixième de cm).",v,0.1,
+M("[AB]")+" est le côté adjacent à "+M("\\widehat{A}")+" et "+M("[AC]")+" l'hypoténuse : "+M("\\cos \\widehat{A} = \\frac{AB}{AC}")+", donc "+M("AB = "+h+X+"\\cos "+a+"° \\approx "+N(rnd(v,1)))+" cm.",
+{ctx:"adjacent",fig:GF.rightTri(h*Math.sin(rad(a)),h*Math.cos(rad(a)),{lb:"?",lc:h+" cm",angA:a+"°",names:["B","C","A"]}),guide:[GR("Valeur approchée de "+M("\\cos "+a+"°")+" (au millième) ?",Math.cos(rad(a)),M("\\approx "+N(rnd(Math.cos(rad(a)),3)))+".",0.001),GR(M("AB")+" ?",v,M("\\approx "+N(rnd(v,1)))+" cm.",0.1)],
+traps:[TR(rnd(h/ Math.cos(rad(a)),1),"AB = AC × cos A : on multiplie (AC est l'hypoténuse)."),TR(rnd(h*Math.sin(rad(a)),1),"Le cosinus utilise le côté adjacent, pas l'opposé.")]});},
+()=>{const adj=pk([4,5,6,7,8,9,12]),a=R.int(25,65),v=adj/ Math.cos(rad(a));
+return QR("Le triangle "+M("EFG")+" est rectangle en "+M("F")+", avec "+M("EF = "+adj)+" cm et "+M("\\widehat{FEG} = "+a+"°")+". Calcule l'hypoténuse "+M("EG")+" (au dixième de cm).",v,0.1,
+M("\\cos \\widehat{E} = \\frac{EF}{EG}")+", donc "+M("EG = \\frac{EF}{\\cos "+a+"°} = \\frac{"+adj+"}{\\cos "+a+"°} \\approx "+N(rnd(v,1)))+" cm.",
+{ctx:"hypotenuse",fig:GF.rightTri(adj*Math.tan(rad(a)),adj,{lb:adj+" cm",lc:"?",angA:a+"°",names:["F","G","E"]}),guide:[GX("Écris "+M("\\cos \\widehat{E}")+" comme un quotient de longueurs : numérateur ? (tape EF ou EG)","EF",M("\\frac{EF}{EG}")+" : adjacent sur hypoténuse."),GR(M("EG")+" ?",v,M("\\approx "+N(rnd(v,1)))+" cm.",0.1)],
+traps:[TR(rnd(adj*Math.cos(rad(a)),1),"L'hypoténuse est le plus grand côté : on divise par cos A."),TR(rnd(adj/ Math.sin(rad(a)),1),"Cosinus, pas sinus.")]});},
+()=>{const[p,q]=pk([[3,5],[4,5],[5,13],[12,13],[8,17],[15,17],[7,25],[6,10]]),v=p/ q;
+return QN("Le triangle "+M("RST")+" est rectangle en "+M("S")+", avec "+M("RS = "+p)+" cm et "+M("RT = "+q)+" cm. Donne la valeur exacte de "+M("\\cos \\widehat{SRT}")+" (fraction ou décimal).",v,
+M("[RS]")+" est adjacent à l'angle "+M("\\widehat{R}")+" et "+M("[RT]")+" est l'hypoténuse : "+M("\\cos \\widehat{R} = \\frac{RS}{RT} = \\frac{"+p+"}{"+q+"}"+(FS(v).includes("/")&&FS(v)!==p+"/"+q?" = "+F(v):""))+".",
+{ctx:"rapport",fig:GF.rightTri(Math.sqrt(q*q-p*p),p,{lb:p+" cm",lc:q+" cm",names:["S","T","R"]}),guide:[GR("Longueur de l'hypoténuse ?",q,M("RT = "+q)+" (en face de l'angle droit)."),GR(M("\\cos \\widehat{SRT}")+" ?",v,M(F(v))+".")],
+traps:[TR(q/ p,"Cosinus = adjacent ÷ hypoténuse : il est inférieur à 1."),TR(rnd(Math.sqrt(q*q-p*p)/ q),"C'est le côté adjacent RS qui compte, pas ST.")]});},
+],
+2:[
+()=>{const[adj,h]=pk([[4,7],[5,8],[6,9],[3,8],[7,10],[9,12],[5,11]]),v=deg(Math.acos(adj/ h));
+return QR("Le triangle "+M("KLM")+" est rectangle en "+M("L")+", avec "+M("KL = "+adj)+" cm et "+M("KM = "+h)+" cm. Calcule "+M("\\widehat{LKM}")+" (au degré près).",v,1,
+M("\\cos \\widehat{K} = \\frac{KL}{KM} = \\frac{"+adj+"}{"+h+"}")+" ; à la calculatrice, "+M("\\widehat{K} = \\arccos\\left(\\frac{"+adj+"}{"+h+"}\\right) \\approx "+Math.round(v)+"°")+".",
+{ctx:"angle",fig:GF.rightTri(Math.sqrt(h*h-adj*adj),adj,{lb:adj+" cm",lc:h+" cm",angA:"?",names:["L","M","K"]}),guide:[GR(M("\\cos \\widehat{K}")+" (au millième) ?",adj/ h,M("\\frac{"+adj+"}{"+h+"} \\approx "+N(rnd(adj/ h,3)))+".",0.001),GR("Angle (touche arccos ou cos⁻¹) ?",v,M("\\approx "+Math.round(v)+"°")+".",1)],
+traps:[TR(Math.round(deg(Math.asin(adj/ h))),"C'est l'arcsinus : avec l'adjacent et l'hypoténuse, on utilise arccos."),TR(Math.round(90-v),"C'est l'autre angle aigu.")]});},
+()=>{const L=pk([3,4,4.5,5,6]),a=R.int(60,80),v=L*Math.cos(rad(a));
+return QR("Une échelle de "+m_(L)+" est appuyée contre un mur vertical. Elle fait un angle de "+M(a+"°")+" avec le sol horizontal. À quelle distance du mur se trouve son pied (au centimètre près, en m) ?",v,0.01,
+"Le mur, le sol et l'échelle forment un triangle rectangle ; l'échelle est l'hypoténuse et la distance au mur est adjacente à l'angle au sol : "+M("d = "+N(L)+X+"\\cos "+a+"° \\approx "+N(rnd(v,2)))+" m.",
+{ctx:"echelle",guide:[GR("Longueur de l'hypoténuse (en m) ?",L,m_(L)+" : l'échelle."),GR("Distance (au cm) ?",v,M("\\approx "+N(rnd(v,2)))+" m.",0.01)],
+traps:[TR(rnd(L*Math.sin(rad(a)),2),"C'est la hauteur atteinte sur le mur : la distance au mur est adjacente à l'angle au sol."),TR(rnd(L/ Math.cos(rad(a)),2),"L'échelle est l'hypoténuse : on multiplie par cos.")]});},
+()=>{const c=pk([["Un toboggan aquatique","toboggan"],["Une rampe d'accès pour fauteuil roulant","rampe"],["Un tapis roulant de gare","tapis"]]),d=pk([6,8,10,12,15]),a=pk([5,8,10,12,15,20]),v=d/ Math.cos(rad(a));
+return QR(c[0]+" couvre une distance horizontale de "+m_(d)+" et fait un angle de "+M(a+"°")+" avec l'horizontale. Quelle est sa longueur (au centimètre près, en m) ?",v,0.01,
+"La longueur est l'hypoténuse, la distance horizontale le côté adjacent : "+M("L = \\frac{"+d+"}{\\cos "+a+"°} \\approx "+N(rnd(v,2)))+" m.",
+{ctx:c[1],guide:[GR(M("\\cos "+a+"°")+" (au millième) ?",Math.cos(rad(a)),M("\\approx "+N(rnd(Math.cos(rad(a)),3)))+".",0.001),GR("Longueur (au cm) ?",v,M("\\approx "+N(rnd(v,2)))+" m.",0.01)],
+traps:[TR(rnd(d*Math.cos(rad(a)),2),"La longueur est plus grande que la distance horizontale : on divise par cos."),TR(d,"La pente allonge la longueur.")]});},
+],
+3:[
+()=>{const h=pk([10,12,13,15,17,20]),a=R.int(30,60),adj=h*Math.cos(rad(a)),opp=Math.sqrt(h*h-adj*adj);
+return QR("Le triangle "+M("ABC")+" est rectangle en "+M("C")+", avec "+M("AB = "+h)+" cm et "+M("\\widehat{BAC} = "+a+"°")+". Calcule "+M("AC")+" avec le cosinus, puis "+M("BC")+" avec le théorème de Pythagore. Donne "+M("BC")+" au dixième de cm.",opp,0.1,
+M("AC = "+h+X+"\\cos "+a+"° \\approx "+N(rnd(adj,2)))+" cm ; "+M("BC = \\sqrt{AB^2 - AC^2} \\approx "+N(rnd(opp,1)))+" cm.",
+{ctx:"deux-etapes",guide:[GR(M("AC")+" (au centième) ?",adj,M("\\approx "+N(rnd(adj,2)))+" cm.",0.01),GR(M("BC")+" (au dixième) ?",opp,M("\\approx "+N(rnd(opp,1)))+" cm.",0.1)],
+traps:[TR(rnd(adj,1),"C'est AC ; on demande BC (Pythagore ensuite)."),TR(rnd(Math.sqrt(h*h+adj*adj),1),"AB est l'hypoténuse : BC² = AB² − AC².")]});},
+()=>{const b=pk([6,8,10,12]),s=pk([5,6,7,8,9,10]).valueOf(),side=Math.max(s,b/ 2+1),v=deg(Math.acos(b/ 2/ side));
+return QR("Le triangle "+M("ABC")+" est isocèle en "+M("A")+", avec "+M("AB = AC = "+side)+" cm et "+M("BC = "+b)+" cm. Calcule l'angle "+M("\\widehat{ABC}")+" au degré près (trace la hauteur issue de "+M("A")+").",v,1,
+"La hauteur issue de "+M("A")+" coupe "+M("[BC]")+" en son milieu "+M("H")+" : "+M("BH = "+N(b/ 2))+". Dans le triangle "+M("ABH")+" rectangle en "+M("H")+" : "+M("\\cos \\widehat{B} = \\frac{BH}{AB} = \\frac{"+N(b/ 2)+"}{"+side+"}")+", "+M("\\widehat{B} \\approx "+Math.round(v)+"°")+".",
+{ctx:"isocele",guide:[GR(M("BH")+" ?",b/ 2,M(N(b/ 2))+" cm (milieu de [BC])."),GR(M("\\widehat{ABC}")+" ?",v,M("\\approx "+Math.round(v)+"°")+".",1)],
+traps:[TR(Math.round(deg(Math.acos(Math.min(1,b/ side)))),"La hauteur partage [BC] en deux : BH = "+b/ 2+"."),TR(Math.round(180-2*v),"C'est l'angle au sommet A.")]});},
+()=>{const h=pk([8,10,12,15]),a=R.int(25,65),v=h*Math.cos(rad(a)),w=h*Math.sin(rad(a)),nm=pk(["Lina","Yanis","Inès","Noé"]);
+return QR("Dans le triangle "+M("PQR")+" rectangle en "+M("Q")+", "+M("PR = "+h)+" cm et "+M("\\widehat{QPR} = "+a+"°")+". "+nm+" écrit : « "+M("\\cos \\widehat{P} = \\frac{QR}{PR}")+", donc "+M("QR = "+h+X+"\\cos "+a+"°")+" ». Trouve l'erreur, puis calcule "+M("PQ")+" au dixième de cm.",v,0.1,
+"Le côté adjacent à "+M("\\widehat{P}")+" est "+M("[PQ]")+", pas "+M("[QR]")+" (opposé) : "+M("\\cos \\widehat{P} = \\frac{PQ}{PR}")+", "+M("PQ = "+h+X+"\\cos "+a+"° \\approx "+N(rnd(v,1)))+" cm.",
+{ctx:"erreur",guide:[GX("Quel côté est adjacent à l'angle "+M("\\widehat{P}")+" ? (tape PQ ou QR)","PQ",M("[PQ]")+" : il touche P et n'est pas l'hypoténuse."),GR(M("PQ")+" ?",v,M("\\approx "+N(rnd(v,1)))+" cm.",0.1)],
+traps:[TR(rnd(w,1),"C'est QR (le côté opposé)."),TR(rnd(h/ Math.cos(rad(a)),1),"PQ = PR × cos P.")]});},
+],
+};
+
+
+
+
+const tri=()=>{for(;;){const k=pk([[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[1,4]]),q=k[0]/ k[1],u=pk([1,1.5,2,2.5,3]),t={q,k,AB:rnd(k[1]*u*pk([2,3,4])),AC:rnd(k[1]*u*pk([2,3,5])),BC:rnd(k[1]*pk([2,3,4,5]))};
+if(t.BC<t.AB+t.AC&&t.AB<t.AC+t.BC&&t.AC<t.AB+t.BC)return t;}};
+const cfg="Dans le triangle "+M("ABC")+", "+M("M \\in [AB]")+", "+M("N \\in [AC]")+" et "+M("(MN) \\parallel (BC)")+". ";
+const TH={
+1:[
+()=>{const t=tri(),AM=rnd(t.q*t.AB),v=rnd(t.q*t.BC);
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+" cm, "+M("AB = "+N(t.AB))+" cm et "+M("BC = "+N(t.BC))+" cm. Calcule "+M("MN")+".",v,
+"D'après le théorème de Thalès, "+M("\\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}")+". Donc "+M("MN = BC"+X+"\\frac{AM}{AB} = "+N(t.BC)+X+"\\frac{"+N(AM)+"}{"+N(t.AB)+"} = "+N(v))+" cm.",
+{ctx:"MN",fig:GF.thales(t.q,{nD:"M",nE:"N",AD:N(AM).replace("{,}",",")+" cm",ABleft:"AB = "+N(t.AB).replace("{,}",",")+" cm",BC:N(t.BC).replace("{,}",",")+" cm",DE:"?"}),guide:[GR("Rapport "+M("\\frac{AM}{AB}")+" ?",t.q,M(F(t.q))+"."),GR(M("MN")+" ?",v,M(N(v))+" cm.")],
+traps:[TR(rnd(t.BC/ t.q),"Le petit triangle est une réduction : MN < BC."),TR(rnd(t.BC*(1-t.q)),"Le rapport est AM/AB, pas MB/AB.")]});},
+()=>{const t=tri(),AM=rnd(t.q*t.AB),v=rnd(t.q*t.AC);
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+" cm, "+M("AB = "+N(t.AB))+" cm et "+M("AC = "+N(t.AC))+" cm. Calcule "+M("AN")+".",v,
+M("\\frac{AN}{AC} = \\frac{AM}{AB}")+" (Thalès), donc "+M("AN = "+N(t.AC)+X+"\\frac{"+N(AM)+"}{"+N(t.AB)+"} = "+N(v))+" cm.",
+{ctx:"AN",fig:GF.thales(t.q,{nD:"M",nE:"N",AD:N(AM).replace("{,}",",")+" cm",ABleft:"AB = "+N(t.AB).replace("{,}",",")+" cm",AC:"AC = "+N(t.AC).replace("{,}",",")+" cm",AE:"?"}),guide:[GR(M("\\frac{AM}{AB}")+" ?",t.q,M(F(t.q))+"."),GR(M("AN")+" ?",v,M(N(v))+" cm.")],
+traps:[TR(rnd(t.AC/ t.q),"AN est plus petit que AC."),TR(rnd(t.AC-v),"C'est NC = AC − AN : on demande AN.")]});},
+()=>{const t=tri(),AM=rnd(t.q*t.AB);
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+" cm et "+M("AB = "+N(t.AB))+" cm. Par quel nombre faut-il multiplier les longueurs du triangle "+M("ABC")+" pour obtenir celles du triangle "+M("AMN")+" (fraction acceptée) ?",t.q,
+"Le triangle "+M("AMN")+" est une réduction de "+M("ABC")+" de rapport "+M("\\frac{AM}{AB} = \\frac{"+N(AM)+"}{"+N(t.AB)+"} = "+F(t.q))+".",
+{ctx:"rapport",fig:GF.thales(t.q,{nD:"M",nE:"N",AD:N(AM).replace("{,}",",")+" cm",ABleft:"AB = "+N(t.AB).replace("{,}",",")+" cm"}),guide:[GR(M("\\frac{AM}{AB}")+" ?",t.q,M(F(t.q))+".")],
+traps:[TR(rnd(1/ t.q,6),"On passe du grand au petit triangle : le rapport est inférieur à 1."),TR(rnd(1-t.q,6),"Le rapport est AM/AB.")]});},
+],
+2:[
+()=>{const t=tri(),AM=rnd(t.q*t.AB),MB=rnd(t.AB-AM),v=rnd(t.q*t.BC);
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+" cm, "+M("MB = "+N(MB))+" cm et "+M("BC = "+N(t.BC))+" cm. Calcule "+M("MN")+".",v,
+M("AB = AM + MB = "+N(t.AB))+" cm ; "+M("MN = BC"+X+"\\frac{AM}{AB} = "+N(t.BC)+X+"\\frac{"+N(AM)+"}{"+N(t.AB)+"} = "+N(v))+" cm.",
+{ctx:"MB",fig:GF.thales(t.q,{nD:"M",nE:"N",AD:N(AM).replace("{,}",",")+" cm",DB:N(MB).replace("{,}",",")+" cm",BC:N(t.BC).replace("{,}",",")+" cm",DE:"?"}),guide:[GR(M("AB")+" ?",t.AB,M(N(t.AB))+" cm."),GR(M("MN")+" ?",v,M(N(v))+" cm.")],
+traps:[TR(rnd(t.BC*AM/ MB),"Le rapport de Thalès est AM/AB, pas AM/MB."),TR(rnd(t.BC*MB/ t.AB),"C'est MB/AB : prends AM/AB.")]});},
+()=>{const t=tri(),AM=rnd(t.q*t.AB),AN=rnd(t.q*t.AC),v=rnd(t.AC-AN);
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+" cm, "+M("AB = "+N(t.AB))+" cm et "+M("AN = "+N(AN))+" cm. Calcule "+M("NC")+".",v,
+M("\\frac{AN}{AC} = \\frac{AM}{AB}")+" donne "+M("AC = AN"+X+"\\frac{AB}{AM} = "+N(t.AC))+" cm, puis "+M("NC = AC - AN = "+N(v))+" cm.",
+{ctx:"NC",fig:GF.thales(t.q,{nD:"M",nE:"N",AD:N(AM).replace("{,}",",")+" cm",ABleft:"AB = "+N(t.AB).replace("{,}",",")+" cm",AE:N(AN).replace("{,}",",")+" cm",EC:"?"}),guide:[GR(M("AC")+" ?",t.AC,M(N(t.AC))+" cm."),GR(M("NC")+" ?",v,M(N(v))+" cm.")],
+traps:[TR(t.AC,"C'est AC ; on demande NC = AC − AN."),TR(rnd(AN*t.q),"AC = AN × AB / AM (le grand côté est au dénominateur du rapport).")]});},
+()=>{const c=pk([["Sur la charpente d'un toit, une entretoise horizontale","entretoise","charpente"],["Sur une échelle double, une barre de sécurité horizontale","barre","echelle-double"],["Dans un chevalet de peintre, une traverse","traverse","chevalet"]]);
+const base=pk([1.2,1.5,1.8,2,2.4]),L=pk([2,2.5,3]),d=pk([0.5,0.8,1,1.2]),v=rnd((base*d)/ L,4);if(d>=L)return null;
+return QR(c[0]+" relie deux montants de "+m_(L)+" de long, à "+m_(d)+" du sommet, parallèlement au sol. Les pieds des montants sont écartés de "+m_(base)+". Quelle est la longueur de "+(/^[aeioué]/.test(c[1])?"l'":"la ")+c[1]+" (au centimètre près, en m) ?",v,0.01,
+"Triangles emboîtés au sommet, côtés parallèles : "+M("\\frac{\\ell}{"+N(base)+"} = \\frac{"+N(d)+"}{"+N(L)+"}")+", donc "+M("\\ell = "+N(base)+X+"\\frac{"+N(d)+"}{"+N(L)+"} \\approx "+N(rnd(v,2)))+" m.",
+{ctx:c[2],guide:[GR("Rapport de réduction "+M("\\frac{"+N(d)+"}{"+N(L)+"}")+" ?",d/ L,M(F(d/ L))+"."),GR("Longueur (au cm) ?",v,M("\\approx "+N(rnd(v,2)))+" m.",0.01)],
+traps:[TR(rnd(base*(L-d)/ L,2),"La distance au sommet est "+N(d).replace("{,}",",")+" m : le rapport est "+N(d).replace("{,}",",")+"/"+N(L).replace("{,}",",")+"."),TR(rnd(base*L/ d,2),"La traverse est plus courte que l'écart au sol.")]});},
+],
+3:[
+()=>{const t=tri(),AM=rnd(t.q*t.AB),AN=rnd(t.q*t.AC),MN=rnd(t.q*t.BC),v=rnd(MN+(t.AC-AN)+t.BC+(t.AB-AM));
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+", "+M("AB = "+N(t.AB))+", "+M("AN = "+N(AN))+" et "+M("MN = "+N(MN))+" (en cm). Calcule le périmètre du trapèze "+M("MNCB")+".",v,
+"Rapport "+M("\\frac{AM}{AB} = "+F(t.q))+" : "+M("BC = \\frac{MN}{"+F(t.q)+"} = "+N(t.BC))+", "+M("AC = "+N(t.AC))+". Périmètre "+M("= MN + NC + CB + BM = "+N(MN)+" + "+N(rnd(t.AC-AN))+" + "+N(t.BC)+" + "+N(rnd(t.AB-AM))+" = "+N(v))+" cm.",
+{ctx:"perimetre",guide:[GR(M("BC")+" ?",t.BC,M(N(t.BC))+" cm."),GR(M("NC")+" ?",rnd(t.AC-AN),M(N(rnd(t.AC-AN)))+" cm."),GR("Périmètre ?",v,M(N(v))+" cm.")],
+traps:[TR(rnd(t.AB+t.AC+t.BC),"C'est le périmètre de ABC ; le trapèze est MNCB."),TR(rnd(MN+t.AC+t.BC+t.AB),"NC = AC − AN et BM = AB − AM.")]});},
+()=>{const k=pk([2,3,4]),x=pk([2,3,4,5,6]),MB=rnd(x*(k-1)),AN=pk([3,4,5,6]),NC=rnd(AN*(k-1));
+return QN(cfg+"On sait que "+M("AM = x")+", "+M("MB = "+N(MB))+", "+M("AN = "+N(AN))+" et "+M("NC = "+N(NC))+" (en cm). Que vaut "+M("x")+" ?",x,
+M("\\frac{AM}{AB} = \\frac{AN}{AC}")+" : "+M("\\frac{x}{x + "+N(MB)+"} = \\frac{"+N(AN)+"}{"+N(AN+NC)+"}")+". Produit en croix : "+M(N(AN+NC)+"x = "+N(AN)+"x + "+N(AN*MB))+", "+M("x = "+N(x))+".",
+{ctx:"equation",guide:[GR("Rapport "+M("\\frac{AN}{AC}")+" ?",AN/(AN+NC),M("\\frac{"+AN+"}{"+(AN+NC)+"} = "+F(AN/(AN+NC)))+"."),GR(M("x")+" ?",x,M(N(x))+".")],
+traps:[TR(rnd(MB*AN/(AN+NC)),"AB = x + "+MB+" : x est aussi dans AB."),TR(rnd(MB*(AN+NC)/ AN),"Écris AM/AB = AN/AC avec AM = x et AB = x + "+MB+".")]});},
+()=>{const t=tri(),AM=rnd(t.q*t.AB),MB=rnd(t.AB-AM),v=rnd(t.q*t.BC),wrong=rnd((AM/ MB)*t.BC),nm=pk(["Lina","Sam","Inès","Noé"]);
+if(Math.abs(wrong-v)<1e-9)return null;
+return QN(cfg+"On sait que "+M("AM = "+N(AM))+", "+M("MB = "+N(MB))+" et "+M("BC = "+N(t.BC))+" (en cm). "+nm+" écrit : « "+M("\\frac{AM}{MB} = \\frac{MN}{BC}")+", donc "+M("MN = "+N(wrong))+" ». Trouve l'erreur, puis calcule "+M("MN")+".",v,
+"Les rapports de Thalès comparent le petit triangle "+M("AMN")+" au grand "+M("ABC")+" : "+M("\\frac{AM}{AB}")+", pas "+M("\\frac{AM}{MB}")+". "+M("MN = "+N(t.BC)+X+"\\frac{"+N(AM)+"}{"+N(t.AB)+"} = "+N(v))+" cm.",
+{ctx:"erreur",guide:[GR(M("AB")+" ?",t.AB,M(N(t.AB))+" cm."),GR(M("MN")+" ?",v,M(N(v))+" cm.")],
+traps:[TR(wrong,"C'est l'erreur de "+nm+" : le rapport est AM/AB.")]});},
+],
+};
+
+
+const SC="Sans calculatrice : ";
+const fr=(n,d)=>{const g=g2(n,d)||1;n/=g;d/=g;return d===1?N(n):(n<0?"-":"")+"\\frac{"+Math.abs(n)+"}{"+d+"}";};
+const AD={
+1:[
+()=>{const[a,b]=pk([[2,3],[3,4],[1,6],[5,6],[3,8],[2,5]]),[c,d]=pk([[5,6],[1,4],[2,9],[3,10],[1,12]]),[e,f]=pk([[3,5],[2,3],[4,3],[6,5],[3,2]]),v=a/ b+(c/ d)*(e/ f);
+{const dv=FRX.den(v);if(!dv||dv>60)return null;}
+return QN(SC+"calcule "+M(fr(a,b)+" + "+fr(c,d)+X+fr(e,f))+". Donne le résultat sous forme de fraction irréductible.",v,
+"La multiplication d'abord : "+M(fr(c,d)+X+fr(e,f)+" = "+F((c*e)/(d*f)))+", puis "+M(fr(a,b)+" + "+F((c*e)/(d*f))+" = "+F(v))+".",
+{ctx:"fractions",guide:[GR("Produit "+M(fr(c,d)+X+fr(e,f))+" ?",(c*e)/(d*f),M(F((c*e)/(d*f)))+"."),GR("Résultat ?",v,M(F(v))+".")],
+traps:[TR((a/ b+c/ d)*(e/ f),"La multiplication est prioritaire sur l'addition."),TR((a+c)/(b+d)*(e/ f)+0,"On n'additionne pas les dénominateurs.")]});},
+()=>{const a=pk([2,3,4,5,6,8]),b=pk([2,3,4,5,1.5,2.5]),p=R.int(3,7),q=-R.int(1,5),v=rnd(a*b*10**(p+q));
+return QN(SC+"donne l'écriture décimale de "+M(N(a)+" \\times 10^{"+p+"} \\times "+N(b)+" \\times 10^{"+q+"}")+".",v,
+M(N(a)+X+N(b)+" = "+N(rnd(a*b)))+" et "+M("10^{"+p+"} \\times 10^{"+q+"} = 10^{"+(p+q)+"}")+" : "+M(N(rnd(a*b))+" \\times 10^{"+(p+q)+"} = "+N(v))+".",
+{ctx:"puissances",guide:[GR(M("10^{"+p+"} \\times 10^{"+q+"} = 10^{n}")+" : "+M("n")+" ?",p+q,M(p+q)+" (on ajoute les exposants)."),GR("Écriture décimale ?",v,M(N(v))+".")],
+traps:[TR(rnd(a*b*10**(p*q)),"\\(10^p \\times 10^q = 10^{p+q}\\) : on ajoute les exposants."),TR(rnd((a+b)*10**(p+q)),"On multiplie "+a+" par "+N(b).replace("{,}",",")+".")]});},
+()=>{const x=pk([40,60,80,120,150,200,250]),t=pk([5,10,15,20,25,30]),up=R.rand()<0.6,v=rnd(x*(1+(up?1:-1)*t/ 100)),c=pk(["Un vélo","Un forfait de téléphone","Un billet de concert","Une paire de chaussures"]);
+return QN(SC+c.toLowerCase()+" coûte "+EUR(x)+". Son prix "+(up?"augmente":"baisse")+" de "+M(t+"\\,\\%")+". Quel est son nouveau prix (en €) ?",v,
+M(t+"\\,\\%")+" de "+M(x)+" : "+M(N(rnd((x*t)/ 100)))+". Nouveau prix : "+M(x+(up?" + ":" - ")+N(rnd((x*t)/ 100))+" = "+N(v))+" € (ou "+M(x+X+N(rnd(1+(up?1:-1)*t/ 100))+")")+".",
+{ctx:"evolution",guide:[GR(M(t+"\\,\\%")+" de "+M(x)+" ?",rnd((x*t)/ 100),M(N(rnd((x*t)/ 100)))+"."),GR("Nouveau prix ?",v,EUR(v)+".")],
+traps:[TR(rnd((x*t)/ 100),"C'est la "+(up?"hausse":"baisse")+" : il reste à l'"+(up?"ajouter":"enlever")+"."),TR(x+(up?t:-t),"Un pourcentage s'applique au prix : "+t+" % de "+x+".")]});},
+()=>{const[a,b,c]=pk([[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]]),hyp=R.rand()<0.6;
+return QN(SC+"le triangle "+M("ABC")+" est rectangle en "+M("A")+", "+(hyp?M("AB = "+a)+" cm et "+M("AC = "+b)+" cm. Calcule "+M("BC"):M("AB = "+a)+" cm et "+M("BC = "+c)+" cm. Calcule "+M("AC"))+" (en cm).",hyp?c:b,
+"Pythagore : "+(hyp?M("BC^2 = "+a+"^2 + "+b+"^2 = "+(a*a+b*b))+", "+M("BC = "+c):M("AC^2 = "+c+"^2 - "+a+"^2 = "+(c*c-a*a))+", "+M("AC = "+b))+" cm.",
+{ctx:"pythagore",fig:GF.rightTri(a,b,{la:a+" cm",lb:hyp?b+" cm":"?",lc:hyp?"?":c+" cm",names:["A","B","C"]}),guide:[GR((hyp?M("BC^2"):M("AC^2"))+" ?",hyp?c*c:b*b,M(hyp?c*c:b*b)+"."),GR("Longueur ?",hyp?c:b,M(hyp?c:b)+" cm.")],
+traps:[TR(hyp?a+b:c-a,"Pythagore porte sur les carrés des longueurs."),TR(hyp?Math.round(Math.sqrt(Math.abs(b*b-a*a))*100)/ 100:Math.round(Math.sqrt(c*c+a*a)*100)/ 100,"L'hypoténuse est le côté opposé à l'angle droit : "+(hyp?"BC.":"BC est connu."))]});},
+],
+2:[
+()=>{const a=pk([2,3,5]),b=nz(-7,7),e=(a*a)+"*x^2"+(b<0?"-":"+")+Math.abs(2*a*b)+"*x+"+b*b;
+return QX(SC+"développe et réduis "+M("("+lin(a,b)+")^2")+".",e,M("("+lin(a,b)+")^2 = "+N(a*a)+"x^2"+sg(2*a*b)+"x + "+N(b*b))+" (identité "+M(b>0?"(u + v)^2 = u^2 + 2uv + v^2":"(u - v)^2 = u^2 - 2uv + v^2")+").",
+{ctx:"developper",guide:[GR("Coefficient de "+M("x^2")+" ?",a*a,M(N(a*a))+"."),GR("Coefficient de "+M("x")+" (double produit) ?",2*a*b,M(N(2*a*b))+"."),GX("Résultat ?",e,M(N(a*a)+"x^2"+sg(2*a*b)+"x + "+N(b*b))+".")],
+traps:[TX((a*a)+"*x^2+"+b*b,"N'oublie pas le double produit 2uv."),TX(a+"*x^2+"+(2*a*b)+"*x+"+b*b,"("+a+"x)² = "+a*a+"x²."),TX((a*a)+"*x^2+"+(a*b)+"*x+"+b*b,"Le double produit vaut 2 × "+a+"x × "+b+".")]});},
+()=>{const m=pk([50,100,200,30,70]),d=pk([1,2,3]),v=4*m*d;
+return QN(SC+"calcule "+M((m+d)+"^2 - "+(m-d)+"^2")+".",v,
+M("a^2 - b^2 = (a - b)(a + b)")+" : "+M("("+(m+d)+" - "+(m-d)+")("+(m+d)+" + "+(m-d)+") = "+2*d+X+2*m+" = "+N(v))+".",
+{ctx:"identite",guide:[GR(M((m+d)+" - "+(m-d))+" ?",2*d,M(2*d)+"."),GR(M((m+d)+" + "+(m-d))+" ?",2*m,M(2*m)+"."),GR("Résultat ?",v,M(N(v))+".")],
+traps:[TR((2*d)**2,"a² − b² n'est pas (a − b)²."),TR(2*d,"a² − b² = (a − b)(a + b) : il manque le facteur a + b.")]});},
+()=>{const r=R.int(2,7),b=R.int(2,7),g=R.int(1,6),n=r+b+g,which=pk([["ne soit pas bleue",r+g],["soit rouge ou verte",r+g],["ne soit pas rouge",b+g]]),v=which[1]/ n;
+return QN(SC+"un sac contient "+r+" boules rouges, "+b+" bleues et "+g+" vertes, indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité qu'elle "+which[0]+" ? (fraction irréductible)",v,
+"Il y a "+M(n)+" boules en tout, dont "+M(which[1])+" favorables : "+M("P = \\frac{"+which[1]+"}{"+n+"}"+(FS(v)!==which[1]+"/"+n?" = "+F(v):""))+".",
+{ctx:"proba",guide:[GR("Nombre total de boules ?",n,M(n)+"."),GR("Probabilité ?",v,M(F(v))+".")],
+traps:[TR(1-v,"C'est la probabilité de l'évènement contraire."),TR(which[1]/(n-which[1]),"On divise par le nombre total de boules.")]});},
+()=>{const a=pk([3,4,5,6]),b=pk([2,3,4]),c=pk([1,2]),x=nz(-5,8),d=a*(x-b)-c*x;if(a===c)return null;
+return QN(SC+"résous l'équation "+M(N(a)+"(x - "+b+") = "+(c===1?"":c)+"x"+sg(d))+".",x,
+M(N(a)+"x - "+a*b+" = "+(c===1?"":c)+"x"+sg(d))+", "+M(N(a-c)+"x = "+N(d+a*b))+", "+M("x = "+N(x))+".",
+{ctx:"equation",guide:[GX("Développe le membre de gauche.",a+"*x-"+a*b,M(N(a)+"x - "+a*b)+"."),GR(M("x")+" ?",x,M(N(x))+".")],
+traps:[TR((d+b)/(a-c),"Le "+a+" multiplie aussi le "+b+"."),TR((d+a*b)/(a+c),"En passant "+c+"x à gauche, on le soustrait.")]});},
+],
+3:[
+()=>{const[a,b]=pk([[2,3],[3,4],[3,2],[4,5],[5,3]]),[c,d]=pk([[9,4],[16,9],[4,9],[25,16],[9,25]]),[e,f]=pk([[1,2],[1,3],[5,6],[3,4]]),v=(a*a)/(b*b)*(c/ d)-e/ f;
+{const dv=FRX.den(v);if(!dv||dv>40||Math.abs(v)<1e-9)return null;}
+return QN(SC+"calcule "+M("\\left("+fr(a,b)+"\\right)^2"+X+fr(c,d)+" - "+fr(e,f))+". Donne le résultat sous forme de fraction irréductible.",v,
+M("\\left("+fr(a,b)+"\\right)^2 = "+fr(a*a,b*b))+", "+M(fr(a*a,b*b)+X+fr(c,d)+" = "+F((a*a*c)/(b*b*d)))+", puis "+M(F((a*a*c)/(b*b*d))+" - "+fr(e,f)+" = "+F(v))+".",
+{ctx:"fractions-puissances",guide:[GR(M("\\left("+fr(a,b)+"\\right)^2")+" ?",(a*a)/(b*b),M(fr(a*a,b*b))+"."),GR("Produit ?",(a*a*c)/(b*b*d),M(F((a*a*c)/(b*b*d)))+"."),GR("Résultat ?",v,M(F(v))+".")],
+traps:[TR((2*a)/ b*(c/ d)-e/ f,"Le carré n'est pas le double : (a/b)² = a²/b²."),TR((a*a)/(b*b)*(c/ d-e/ f),"Puissance, puis multiplication, puis soustraction.")]});},
+()=>{const t1=pk([10,20,25,50]),t2=pk([10,20,30,40]),d1=pk([1,-1]),d2=pk([1,1,-1]),k=(1+(d1*t1)/ 100)*(1+(d2*t2)/ 100),v=rnd((k-1)*100,6);
+if(Math.abs(v)<1e-9||!Number.isInteger(v*2))return null;
+return QN(SC+"un prix "+(d1>0?"augmente":"baisse")+" de "+M(t1+"\\,\\%")+" puis "+(d2>0?"augmente":"baisse")+" de "+M(t2+"\\,\\%")+". Quel est le taux d'évolution global, en % ? (négatif pour une baisse)",v,
+"Coefficients : "+M(N(rnd(1+(d1*t1)/ 100))+X+N(rnd(1+(d2*t2)/ 100))+" = "+N(rnd(k)))+", soit une évolution de "+M(N(v)+"\\,\\%")+".",
+{ctx:"evolutions",guide:[GR("Coefficient global ?",rnd(k),M(N(rnd(k)))+"."),GR("Taux global (%) ?",v,M(N(v))+".")],
+traps:[TR(d1*t1+d2*t2,"Les pourcentages ne s'ajoutent pas : on multiplie les coefficients."),TR(rnd(k),"Le coefficient "+N(rnd(k)).replace("{,}",",")+" correspond à "+N(v).replace("{,}",",")+" %.")]});},
+()=>{
+const[c,D]=pk([["Une coureuse de trail",[[3,15],[6,30],[9,45],[6,36],[8,48],[3,12]]],["Un cycliste",[[6,15],[12,30],[18,45],[10,24],[12,36],[16,48]]],
+["Un bus",[[15,36],[18,24],[24,36],[30,45],[10,15]]],["Un TER",[[45,36],[90,72],[60,45],[30,24],[24,15]]]]),[dist,mins]=pk(D),v=dist/(mins/ 60);
+return QN(SC+c.toLowerCase()+" parcourt "+M(dist+"\\ \\text{km}")+" en "+M(mins+"\\ \\text{min}")+". Quelle est sa vitesse moyenne en km/h ?",v,
+M(mins+"\\ \\text{min} = \\frac{"+mins+"}{60}\\ \\text{h} = "+N(mins/ 60)+"\\ \\text{h}")+" ; "+M("v = \\frac{"+dist+"}{"+N(mins/ 60)+"} = "+N(v))+" km/h.",
+{ctx:"vitesse",guide:[GR("Durée en heures ?",mins/ 60,M(N(mins/ 60))+" h."),GR("Vitesse (km/h) ?",v,M(N(v))+" km/h.")],
+traps:[TR(rnd(dist/ mins,6),"La durée doit être en heures."),TR(rnd(dist/(mins/ 100),6),"1 h = 60 min, pas 100 min.")]});},
+()=>{const a=pk([1,2,-1,3]),b=nz(-5,5),x=pk([-2,-3,-4,-5,3,4]),v=a*x*x+b*x;if(!v)return null;
+return QN(SC+"soit "+M("f(x) = "+(a===1?"":a===-1?"-":a)+"x^2"+sg(b)+"x")+". Calcule l'image de "+M(N(x))+" par "+M("f")+".",v,
+M("f("+N(x)+") = "+(a===1?"":a===-1?"-":a+X)+NP(x)+"^2"+sg(b)+X+NP(x)+" = "+(a===1?"":a===-1?"-":a+X)+x*x+sg(b*x)+" = "+N(v))+".",
+{ctx:"image",guide:[GR(M(NP(x)+"^2")+" ?",x*x,M(x*x)+" (un carré est positif)."),GR(M("f("+N(x)+")")+" ?",v,M(N(v))+".")],
+traps:[TR(-a*x*x+b*x,M(NP(x)+"^2 = "+x*x)+", le carré d'un nombre négatif est positif (attention, "+M(N(x)+"^2 = "+-x*x)+")."),TR(a*2*x+b*x,"x² n'est pas 2x.")]});},
+],
+};
+
+
+
+
+AD[2]=AD[2].concat(AD[1]);
+AD[1]=[
+()=>{const t=pk([10,20,25,50,5,15,30,75]),b=pk([40,60,80,120,200,240,300,360]),v=(t*b)/ 100;if(!Number.isInteger(v*2))return null;
+return QN(SC+"calcule "+M(t+"\\,\\%")+" de "+M(b)+".",v,M(t+"\\,\\%")+" de "+M(b)+" : "+M("\\frac{"+t+"}{100} \\times "+b+" = "+N(v))+".",
+{ctx:"pourcentage",guide:[GR("Résultat ?",v,M(N(v))+".")],traps:[TR(b-v,"C'est ce qui reste : on demande "+t+" % de "+b+"."),TR(rnd(b/ t,6),"On multiplie par "+t+" puis on divise par 100.")]});},
+()=>{const a=pk([2,3,4,5,6,7,8,9]),b=R.int(2,7)*pk([1,-1]),c=R.int(1,9)*pk([1,-1]),e=a+"*x"+(a*c<0?"":"+")+a*c;
+return QX(SC+"développe "+M(a+"(x"+sg(c)+")")+".",e,M(a+"(x"+sg(c)+") = "+a+"x"+sg(a*c))+" : on multiplie chaque terme par "+M(a)+".",
+{ctx:"developper-simple",guide:[GX("Développement ?",e,M(a+"x"+sg(a*c))+".")],traps:[TX(a+"*x"+(c<0?"":"+")+c,"Le "+a+" multiplie aussi le "+Math.abs(c)+"."),TX("x"+(a*c<0?"":"+")+a*c,"Le "+a+" multiplie aussi le x.")]});},
+()=>{const a=pk([2,3,4,5,6,7,8,9])*pk([1,-1]),x=nz(-9,9),c=a*x;if(Math.abs(x)===1)return null;
+return QN(SC+"résous l'équation "+M(N(a)+"x = "+N(c))+".",x,"On divise les deux membres par "+M(N(a))+" : "+M("x = "+N(c)+" \\div "+NP(a)+" = "+N(x))+".",
+{ctx:"equation-ax",guide:[GR(M("x")+" ?",x,M(N(x))+".")],traps:[TR(c-a,"On divise par "+a+", on ne soustrait pas."),TR(-x,"Attention au signe : règle des signes de la division.")]});},
+()=>{const[n,d]=pk([[12,18],[15,25],[14,21],[18,24],[16,24],[20,35],[21,28],[27,36],[24,40],[30,45]]),g=g2(n,d),v=n/ d;
+return QN(SC+"écris "+M("\\frac{"+n+"}{"+d+"}")+" sous forme de fraction irréductible.",v,"On divise numérateur et dénominateur par "+M(g)+" (leur plus grand diviseur commun) : "+M("\\frac{"+n+"}{"+d+"} = "+F(v))+".",
+{ctx:"irreductible",guide:[GR("Fraction irréductible ?",v,M(F(v))+".")],traps:[]});},
+()=>{const b=pk([2,3,4,5,6,7,8,9,11,12])*-1,p=pk([2,2,3]),v=b**p;if(p===3&&b<-5)return null;
+return QN(SC+"calcule "+M("("+b+")^{"+p+"}")+".",v,M("("+b+")^{"+p+"} = "+Array(p).fill("("+b+")").join(" \\times ")+" = "+N(v))+(p===2?" : un nombre négatif au carré est positif.":" : un nombre impair de facteurs négatifs donne un résultat négatif."),
+{ctx:"puissance-negatif",guide:[GR("Résultat ?",v,M(N(v))+".")],traps:[TR(-v,"Règle des signes : "+p+" facteurs négatifs."),TR(b*p,"Une puissance n'est pas un produit par l'exposant.")]});},
+()=>{const[k,w]=pk([[2,"pair"],[3,"multiple de 3"],[5,"multiple de 5"],[4,"multiple de 4"]]),faces=pk([6,8,10,12]),fav=Math.floor(faces/ k),v=fav/ faces;
+return QN(SC+"on lance un dé équilibré à "+faces+" faces numérotées de 1 à "+faces+". Quelle est la probabilité d'obtenir un nombre "+w+" ? (fraction acceptée)",v,
+"Issues favorables : "+M(fav)+" sur "+M(faces)+" : "+M("P = \\frac{"+fav+"}{"+faces+"}"+(g2(fav,faces)>1?" = "+F(v):""))+".",
+{ctx:"proba-de",guide:[GR("Probabilité ?",v,M(F(v))+".")],traps:[TR(1-v,"C'est la probabilité de l'évènement contraire."),TR(fav,"Une probabilité est un nombre entre 0 et 1 : favorables ÷ possibles.")]});},
+];
+
+
+
+const PR=(ctx,q,parts,hints,sol)=>({ctx,q,hints,sol,parts:parts.map(([label,value,round])=>({label,spec:Object.assign({kind:"value",value:rnd(value)},round?{round}:{})}))});
+const T=(v)=>N(v).replace(/\\,/g," ").replace("{,}",",").replace(/^-/,"−");
+const ADP=[()=>{
+const cx=pk(["calcul","puissances","mesures","equation"]),parts=[],sol=[];
+if(cx==="calcul"){
+let a,b,c,d,e,f,v;do{b=pk([3,4,5,6]);a=R.int(1,b-1);c=R.int(1,5);d=pk([2,3,4,5]);e=R.int(1,5);f=pk([2,3,4,5,6]);v=a/ b-(c*e)/(d*f);}while(g2(a,b)!==1||g2(c,d)!==1||g2(e,f)!==1||c===d||e===f||Math.abs(v)<1e-9||den(v)>36);
+const P0=pk([20,40,60,80,120]),t=pk([5,10,15,20,25,30]),obj=pk(["Un pull","Une place de concert","Un abonnement de téléphone","Un sac à dos"]),m=pk([20,30,40,50,60,100]),k=R.int(1,4);
+parts.push(["a) "+a+"/"+b+" − "+c+"/"+d+" × "+e+"/"+f+" (fraction irréductible ou décimal)",v],["b) "+obj+" à "+P0+" € augmente de "+t+" %. Nouveau prix (€)",(P0*(100+t))/ 100],["c) "+(m+k)+"² − "+(m-k)+"²",4*m*k]);
+sol.push("a) La multiplication d'abord : "+M("\\frac{"+a+"}{"+b+"} - \\frac{"+c*e+"}{"+d*f+"} = "+F(v)),"b) "+M(P0+" \\times "+N(rnd(1+t/ 100))+" = "+N(rnd((P0*(100+t))/ 100)))+" €","c) "+M("("+(m+k)+" - "+(m-k)+")("+(m+k)+" + "+(m-k)+") = "+2*k+" \\times "+2*m+" = "+4*m*k));
+}else if(cx==="puissances"){
+let p,q,r;do{p=R.int(-4,9);q=R.int(-6,6);r=R.int(-4,8);}while(!p||!q||!r||p+q-r===0);
+const[cont,o1,o2,o3,un]=pk([["Un sac contient","billes rouges","billes vertes","billes jaunes","une"],["Une urne contient","boules bleues","boules blanches","boules noires","une"],["Une boîte contient","crayons rouges","crayons verts","crayons bleus","un"]]),x=R.int(2,7),y=R.int(2,7),z=R.int(2,6),tt=pk([5,15,25,30,75]),NN=20*R.int(2,12);
+parts.push(["a) "+M("10^{"+p+"} \\times 10^{"+q+"} \\div 10^{"+r+"}")+" s'écrit "+M("10^n")+" : valeur de "+M("n"),p+q-r],["b) "+cont+" "+x+" "+o1+", "+y+" "+o2+" et "+z+" "+o3+". On en tire "+un+" au hasard. P("+o2.split(" ")[0].replace(/s$/,"")+" "+o2.split(" ")[1].replace(/s$/,"")+") (fraction acceptée)",y/(x+y+z)],["c) "+tt+" % de "+NN,(tt*NN)/ 100]);
+sol.push("a) "+M("10^{"+p+" + "+NP(q)+" - "+NP(r)+"} = 10^{"+(p+q-r)+"}"),"b) "+M("\\frac{"+y+"}{"+(x+y+z)+"}"+(g2(y,x+y+z)>1?" = "+F(y/(x+y+z)):"")),"c) "+M(NN+" \\times "+N(tt/ 100)+" = "+N((tt*NN)/ 100)));
+}else if(cx==="mesures"){
+const[a0,b0,c0]=pk([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20]]),[tr,vs]=pk([["Un TGV",[240,270,300,320]],["Un TER",[90,120,150]],["Un Intercités",[120,150,180]]]),v=pk(vs),mn=pk([15,20,30,40,45]),dk=(v*mn)/ 60,r=R.int(3,12);
+parts.push(["a) Un triangle est rectangle ; les côtés de l'angle droit mesurent "+a0+" cm et "+b0+" cm. Hypoténuse (cm)",c0],["b) "+tr+" parcourt "+T(dk)+" km en "+mn+" min. Vitesse moyenne (km/h)",v],["c) Un disque a pour rayon "+r+" cm ; son aire s'écrit k × π cm². Valeur de k",r*r]);
+sol.push("a) "+M("\\sqrt{"+a0+"^2 + "+b0+"^2} = \\sqrt{"+c0*c0+"} = "+c0),"b) en 1 h = 60 min : "+M(N(dk)+" \\div "+mn+" \\times 60 = "+v)+" km/h","c) "+M("\\pi \\times "+r+"^2 = "+r*r+"\\pi"));
+}else{
+let a,b,c,d,xs;do{a=R.int(2,9);c=R.int(-5,9);xs=R.int(-6,8);b=R.int(-12,12);d=(a-c)*xs+b;}while(a===c||!c||!b||!xs||Math.abs(d)>30);
+let t1,t2;do{t1=pk([10,20,25,30,50]);t2=pk([10,20,25,30,40]);}while((100+t1)*(100-t2)===10000);
+const g=((100+t1)*(100-t2)-10000)/ 100,ka=pk([2,3,-2,5]),kb=R.int(-9,9),x0=-R.int(2,5),im=ka*x0*x0+kb;
+const lin2=(p,q)=>(p===1?"":p===-1?"−":T(p))+"x"+(q?(q<0?" − "+T(-q):" + "+T(q)):"");
+parts.push(["a) Solution de "+lin2(a,b)+" = "+lin2(c,d),xs],["b) Un prix augmente de "+t1+" %, puis baisse de "+t2+" %. Taux d'évolution global (en %, négatif pour une baisse)",g],["c) Image de "+T(x0)+" par la fonction f(x) = "+(ka===1?"":T(ka))+"x²"+(kb?(kb<0?" − "+T(-kb):" + "+T(kb)):""),im]);
+sol.push("a) "+M(N(a-c)+"x = "+N(d-b))+", "+M("x = "+xs),"b) "+M(N(rnd(1+t1/ 100))+" \\times "+N(rnd(1-t2/ 100))+" = "+N(rnd(1+g/ 100)))+" : "+M(N(g)+"\\,\\%"),"c) "+M(N(ka)+" \\times "+NP(x0)+"^2"+sg(kb)+" = "+N(ka)+" \\times "+x0*x0+sg(kb)+" = "+N(im))+" (le carré d'un négatif est positif)");
+}
+return PR(cx,"Partie 1 du brevet (automatismes), sans calculatrice.",parts,["Priorités : puissances, puis × et ÷, puis + et −.",cx==="calcul"?"a² − b² = (a − b)(a + b).":cx==="puissances"?"\\(10^p \\times 10^q = 10^{p + q}\\) et \\(10^p \\div 10^q = 10^{p - q}\\).":cx==="mesures"?"Pythagore : hypoténuse² = somme des carrés des deux autres côtés.":"Deux évolutions successives : on multiplie les coefficients."],sol.join(" ; ")+".");
+}];
+Object.assign(S,{pk,nz,rnd,g2,den,N,NP,F,FS,sg,X,co,lin,linE,QN,QR,QX,QS,QSet,QP,GR,GX,GP,TR,TX,TS,P,reg,deg,rad,cm,m_,EUR,LF,CS,tri,cfg,TH,SC,fr,AD,PR,T,ADP});
+})(FR3E);
 
