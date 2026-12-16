@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -745,6 +745,150 @@ out.push(Object.keys(HINT_FORME).length + " notions dans HINT_FORME, " + Object.
 const U = [...new Set(bad)]; U.slice(0, 40).forEach((b) => out.push("ÉCHEC " + b));
 out.unshift(U.length ? U.length + " échec(s)" : "OK");
 document.getElementById("out").textContent = out.join("\n");
+});
+/* ======== barres (16.12, /contenu pilote 2 : modèle en barres, src/reflexion.js, PILOTE2) ========
+   Cahier suivi/pistes_asie_cahier_2026-12-15.md (validé par l'enseignant). fractout 9e–10e, pct 10e, probeq 10e, romand seulement.
+   Réponses recalculées SANS le générateur : N1 = lecture de la figure dessinée (parts, parts colorées ou barrées, accolades et
+   leurs étiquettes, bloc en plus) → valeur d'une part → valeur du « ? » ; N2 et N3 = lecture de l'énoncé (fractions, %, nombres,
+   mots « le double », « le tiers »…) et formule propre à chaque forme ; N2 : la figure vierge correspond à l'énoncé (nombre de parts,
+   « ? » sur la bonne quantité). Règles : N1 sans nombre dans le texte, N2 sans nombre sur la figure, N3 sans figure et « Fais le
+   schéma au brouillon » ; 1re étape « Combien vaut une part » = valeur recalculée ; jamais la réponse ni la valeur d'une part sur la
+   figure ; réponse entière, positive, non triviale, pas dans l'énoncé ; ≥ 3 formes par notion et par niveau ; étiquettes de figure
+   (FigCheck) ; rendu 360 px (question et correction) ; part servie par Engine.build (9e–12e, France). */
+Lot.section("barres", { html: `<div id="app"></div><pre id="out">en cours</pre>`, body: "width:360px" }, function () {
+const fails = [], info = [], CAT = {}, F = (m) => { const k = m.replace(/ s\d+/, "").replace(/[-\d,.]+/g, "#").slice(0, 60); CAT[k] = (CAT[k] || 0) + 1; if (CAT[k] <= 2) fails.push(m); };
+const keep = typeof state !== "undefined" ? state : null;
+try {
+  Element.prototype.scrollIntoView = function () {};
+  state = Engine.newState({ system: "CH", grade: 10, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true; state.tourDone = true; session = null;
+  const ok = (sp, inp) => { try { return checkAnswer(sp, inp).status === "correct"; } catch (e) { return false; } };
+  const plain = (t) => String(t || "").replace(/<[^>]+>/g, " ").replace(/\\frac\{(\d+)\}\{(\d+)\}/g, "$1/$2").replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ",").replace(/(\d)'(\d)/g, "$1$2");
+  const NUM = (t) => (t.replace(/\d+\/\d+/g, " ").match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  const FRS = (t) => [...t.matchAll(/(\d+)\/(\d+)/g)].map((m) => [+m[1], +m[2]]);
+  const MOT = { "le double": 2, "le triple": 3, "le quadruple": 4, "deux fois": 2, "trois fois": 3, "quatre fois": 4, "cinq fois": 5, "six fois": 6, "sept fois": 7 };
+  const mot = (t, re) => { const m = t.match(re); return m ? MOT[m[1]] : NaN; };
+  const FW = { "la moitié": 1 / 2, "le tiers": 1 / 3, "les deux tiers": 2 / 3, "le quart": 1 / 4, "les trois quarts": 3 / 4 };
+  const fw = (t) => { for (const k in FW) if (new RegExp("puis " + k + " ").test(t)) return FW[k]; return NaN; };
+  /* --- N2 / N3 : réponse et valeur d'une part, depuis l'énoncé --- */
+  const SOL = {
+    "barres-reste-tout": (t) => { const [[a, b]] = FRS(t), [v] = NUM(t), u = v / (b - a); return [b * u, u]; },
+    "barres-reste-partie": (t) => { const [[a, b]] = FRS(t), [v] = NUM(t), u = v / (b - a); return [a * u, u]; },
+    "barres-ecart": (t) => { const [[a, b]] = FRS(t), [d] = NUM(t), u = d / (2 * a - b); return [b * u, u]; },
+    "barres-compare": (t) => { const [[a, b]] = FRS(t), [T] = NUM(t), u = T / (a + b); return [b * u, u]; },
+    "barres-equilibre": (t) => { const [[a, b]] = FRS(t), [k] = NUM(t), u = k / (2 * a - b); return [b * u, u]; },
+    "barres-reste-reste": (t) => { const fs = FRS(t), n = fs[0][1], f2 = fs[1] ? fs[1][0] / fs[1][1] : /la moitié/.test(t) ? 0.5 : NaN, [v] = NUM(t), T = v / ((1 - 1 / n) * (1 - f2)); return [T, T / n]; },
+    "barres-pct-baisse-depart": (t) => { const [p, v] = NUM(t), T = v / (1 - p / 100); return [T, T * p / 100]; },
+    "barres-pct-hausse-depart": (t) => { const [p, v] = NUM(t), T = v / (1 + p / 100); return [T, T * p / 100]; },
+    "barres-pct-reduc-final": (t) => { const [p, r] = NUM(t), T = r * 100 / p; return [T - r, T / 10]; },
+    "barres-pct-plus-ensemble": (t) => { const [p, T] = NUM(t), B = T / (2 + p / 100); return [T - B, B * p / 100]; },
+    "barres-pct-ecart": (t, g1) => { const [P, d] = NUM(t), T = d * 100 / (2 * P - 100), un = NUM(plain(g1))[0]; return [T, T * un / 100]; },
+    "barres-pct-reste-reste": (t) => { const [p, v] = NUM(t), T = v / ((1 - p / 100) * (1 - fw(t))); return [T, T * p / 100]; },
+    "barres-plus-k": (t) => { const [k, T] = NUM(t), m = mot(t, /que (le double|le triple|le quadruple) de/), A = (T - k) / (m + 1); return [T - A, A]; },
+    "barres-fois-ecart": (t) => { const [d] = NUM(t), m = mot(t, /a (le double|le triple|le quadruple) du/), A = d / (m - 1); return [m * A, A]; },
+    "barres-trois-ecarts": (t) => { const [d1, d2, T] = NUM(t), A = (T - d1 - d2) / 3; return [A + d2, A]; },
+    "barres-transfert": (t) => { const m = mot(t, /a (\S+ fois) plus de/), n = mot(t, /en a alors (\S+ fois) plus/), [k] = NUM(t), u = k * (n + 1) / (m - n); return [m * u, u]; },
+    "barres-trois-relations": (t) => { const [T, d] = NUM(t), u = (T - d) / 4; if (2 * u === u + d) return [NaN, u]; return [Math.max(2 * u, u + d), u]; },
+    "barres-moins-k": (t) => { const [k, T] = NUM(t), m = mot(t, /que (le double|le triple|le quadruple) de/), A = (T + k) / (m + 1); return [T - A, A]; },
+  };
+  /* --- lecture de la figure dessinée --- */
+  const box = document.createElement("div"); box.style.cssText = "width:340px;position:absolute;left:0;top:0;visibility:hidden"; document.body.appendChild(box);
+  const lire = (fig) => { box.innerHTML = fig; const svg = box.querySelector("svg"), bb = (e) => e.getBBox();
+    const R0 = [...svg.querySelectorAll("rect")].map((e) => ({ e, x: +e.getAttribute("x"), y: +e.getAttribute("y"), w: +e.getAttribute("width"), h: +e.getAttribute("height"), cls: e.getAttribute("class"), ex: e.getAttribute("stroke-dasharray") === "2 2" }));
+    const ys = [...new Set(R0.map((r) => r.y))].sort((a, b) => a - b), rows = ys.map((y) => { const rs = R0.filter((r) => r.y === y); return { y, h: rs[0].h, parts: rs.filter((r) => !r.ex), ex: rs.filter((r) => r.ex) }; });
+    const inRect = (b) => R0.some((r) => b.x + b.width / 2 > r.x && b.x + b.width / 2 < r.x + r.w && b.y + b.height / 2 > r.y && b.y + b.height / 2 < r.y + r.h);
+    const T = [...svg.querySelectorAll("text")].map((e) => ({ s: e.textContent, b: bb(e) })), free = T.filter((t) => !inRect(t.b)), inner = T.filter((t) => inRect(t.b));
+    rows.forEach((r) => { r.exv = r.ex.map((x) => { const t = inner.find((z) => z.b.x + z.b.width / 2 > x.x && z.b.x + z.b.width / 2 < x.x + x.w && Math.abs(z.b.y + z.b.height / 2 - (r.y + r.h / 2)) < r.h); return t ? +t.s.replace(/'/g, "") : null; }); });
+    const br = [...svg.querySelectorAll("path")].map((e) => bb(e)).map((b) => { const vert = b.height > b.width;
+      if (vert) { const lab = free.filter((t) => t.b.x >= b.x + b.width - 1 && Math.abs(t.b.y + t.b.height / 2 - (b.y + b.height / 2)) < 12).sort((p, q) => p.b.x - q.b.x)[0];
+        return { all: true, lab: lab ? lab.s : "", cnt: rows.reduce((a, r) => a + r.parts.length, 0), ext: rows.flatMap((r) => r.exv), cover: rows.flatMap((r) => r.parts.concat(r.ex)) }; }
+      const cy = b.y + b.height / 2, r = rows.find((r) => Math.abs(cy - r.y) < 14 && cy < r.y) || rows.find((r) => Math.abs(cy - (r.y + r.h)) < 14 && cy > r.y + r.h), up = r && cy < r.y;
+      if (!r) return { bad: "accolade sans barre" };
+      const cov = r.parts.concat(r.ex).filter((z) => z.x + z.w / 2 > b.x && z.x + z.w / 2 < b.x + b.width);
+      const lab = free.filter((t) => { const ty = t.b.y + t.b.height / 2; return (up ? ty < b.y && b.y - ty < 26 : ty > b.y + b.height && ty - (b.y + b.height) < 26) && t.b.x < b.x + b.width + 4 && t.b.x + t.b.width > b.x - 4; })
+        .sort((p, q) => Math.abs(p.b.x + p.b.width / 2 - (b.x + b.width / 2)) - Math.abs(q.b.x + q.b.width / 2 - (b.x + b.width / 2)))[0];
+      return { lab: lab ? lab.s : "", cnt: cov.filter((z) => !z.ex).length, ext: cov.filter((z) => z.ex).map((z) => r.exv[r.ex.indexOf(z)]), cover: cov, row: r }; });
+    return { svg, rows, br, T, inner }; };
+  const valLab = (s) => { const t = s.replace(/'/g, "").replace(/−/g, "-"), m = t.match(/(\d+(?:,\d+)?)\s*(?:[^\d%]*)$/); return /\?/.test(t) ? "?" : m ? +m[1].replace(",", ".") : null; };
+  const pctLab = (s) => { const m = s.match(/(\d+)\s*%/); return m ? +m[1] : null; };
+  const N1 = (q, c) => { const L = lire(q.fig); let u = null, tgt = null;
+    if (L.br.some((z) => z.bad)) return F(c + " accolade sans barre");
+    for (const z of L.br) { if (z.lab === "") continue; const v = valLab(z.lab);
+      if (z.row && pctLab(z.lab) != null && pctLab(z.lab) !== Math.round(z.cnt * 100 / z.row.parts.length)) F(c + " cote fausse : « " + z.lab + " » sur " + z.cnt + " parts de " + z.row.parts.length);
+      if (v === "?") { tgt = z; continue; } if (v == null) { F(c + " étiquette illisible « " + z.lab + " »"); continue; }
+      if (z.ext.some((e) => e == null)) { F(c + " bloc en plus sans valeur"); continue; }
+      const uu = (v - z.ext.reduce((a, e) => a + e, 0)) / z.cnt; if (u == null) u = uu; else if (Math.abs(u - uu) > 1e-9) F(c + " deux cotes incompatibles"); }
+    L.inner.filter((t) => /%/.test(t.s)).forEach((t) => { const r = L.rows[0], cut = r.parts.filter((z) => z.cls === "f-soft").length; if (Math.abs(pctLab(t.s)) !== Math.round(cut * 100 / r.parts.length)) F(c + " pourcentage barré faux « " + t.s + " »"); });
+    if (!tgt) return F(c + " pas de « ? » sur la figure");
+    if (u == null) return F(c + " aucune cote lisible");
+    const ans = tgt.cnt * u + tgt.ext.reduce((a, e) => a + e, 0);
+    if (Math.abs(ans - q.spec.value) > 1e-9) F(c + " réponse lue sur la figure " + ans + " ≠ annoncée " + q.spec.value);
+    if (Math.abs(u - q.guide[0].spec.value) > 1e-9) F(c + " une part lue sur la figure " + u + " ≠ étape " + q.guide[0].spec.value);
+    return L; };
+  const N2fig = (q, c, ans, u) => { const L = lire(q.fig), t = plain(q.q), tg = L.br.filter((z) => z.lab === "?");
+    if (L.T.some((x) => /\d/.test(x.s))) F(c + " nombre sur la figure vierge : " + L.T.map((x) => x.s).join(" "));
+    if (tg.length !== 1) return F(c + " " + tg.length + " « ? » sur la figure");
+    const z = tg[0], res = ans - z.cnt * u;
+    if (/^barres-(plus-k|trois-ecarts)$/.test(q.ctx)) { if (!(res > 0) !== !z.ext.length) F(c + " « ? » de la figure ≠ quantité demandée"); }
+    else if (Math.abs(res) > 1e-9 || z.ext.length) F(c + " « ? » couvre " + z.cnt + " parts : " + z.cnt * u + " ≠ " + ans);
+    const r0 = L.rows[0], fs = FRS(t);
+    if (/^barres-(reste-tout|reste-partie|ecart)$/.test(q.ctx) && (r0.parts.length !== fs[0][1] || r0.parts.filter((p) => p.cls === "f-fill").length !== fs[0][0])) F(c + " figure ≠ fraction de l'énoncé");
+    if (/pct-(baisse|hausse)-depart/.test(q.ctx) && r0.parts.length !== 100 / NUM(t)[0]) F(c + " nombre de parts ≠ pourcentage");
+    if (/pct-reduc-final/.test(q.ctx) && r0.parts.filter((p) => p.cls === "f-soft").length * 10 !== NUM(t)[0]) F(c + " parts barrées ≠ pourcentage");
+    return L; };
+  const commun = (q, c, lv) => { const t = [q.q, q.sol, ...q.guide.flatMap((g) => [g.ask, g.sol]), ...(q.traps || []).map((x) => x.m)].join(" | ");
+    if (/undefined|NaN|Infinity|\[object/.test(t)) F(c + " texte : " + t.slice(0, 100));
+    if (/\b(de|que) (Elio|Inès|Alice)\b/.test(t)) F(c + " élision manquante");
+    if (trivialQ(q, 0)) F(c + " triviale : " + trivialQ(q, 0)); if (answerShown(q)) F(c + " réponse dans l'énoncé");
+    if (Engine.mixHint(q)) F(c + " indice de méthode dans l'énoncé"); if (q.choix) F(c + " QCM");
+    if (!Number.isInteger(q.spec.value) || q.spec.value < 2) F(c + " réponse " + q.spec.value);
+    if (!ok(q.spec, String(q.spec.value))) F(c + " réponse refusée"); q.guide.forEach((g, k) => { if (!ok(g.spec, String(g.spec.value).replace(".", ","))) F(c + " étape " + (k + 1) + " refuse sa réponse"); });
+    if (q.guide.length !== 2 || q.guide[1].spec.value !== q.spec.value) F(c + " guide : 2 étapes, la dernière = réponse");
+    if (!/Combien vaut une part/.test(q.guide[0].ask)) F(c + " 1re étape ≠ « Combien vaut une part ? »");
+    if ((lv === 3) !== /^Fais le schéma au brouillon/.test(q.guide[0].ask)) F(c + " « Fais le schéma au brouillon » " + (lv === 3 ? "absent au N3" : "hors du N3"));
+    if (/\\div|\\cdot|÷|×/.test(plain(q.guide[0].ask))) F(c + " calcul dans l'étape (le pas décisif revient à l'élève)");
+    (q.traps || []).forEach((x) => { if (Math.abs(x.v - q.spec.value) < 1e-9) F(c + " piège = réponse"); if (new RegExp("(^|[^\\d,])" + q.spec.value + "([^\\d,]|$)").test(x.m.replace(/'/g, ""))) F(c + " un message de piège donne la réponse"); });
+    if (lv === 1 && /\d/.test(plain(q.q))) F(c + " N1 : nombre dans le texte (tout doit être sur le schéma)");
+    if (lv < 3 && !q.fig) F(c + " N" + lv + " sans schéma"); if (lv === 3 && q.fig) F(c + " N3 avec schéma");
+    if (q.fig) { const fn = (plain(q.fig).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", ".")); if (fn.includes(q.spec.value)) F(c + " réponse sur la figure"); if (fn.includes(q.guide[0].spec.value)) F(c + " valeur d'une part sur la figure");
+      for (const p of FigCheck.checkHTML(q.fig)) F(c + " figure : " + p.type + " (" + p.detail + ")"); } };
+  const rendu = (q, id, lv, c) => { const qq = Object.assign({}, q, { id, d: lv, seed: 1, code: id + "-" + lv + "-p2", hint: q.hint || HINTS[id] });
+    renderQuestion(qq, { eyebrow: "test", single: true, track: "test", onDone() {}, onNext() {}, onNotYet() {} });
+    const app = document.getElementById("app"), chk = (w) => { const right = app.getBoundingClientRect().right + 1; if (app.scrollWidth > app.clientWidth + 1) F(c + " " + w + " défile en largeur");
+      app.querySelectorAll(".figwrap svg, .qtext").forEach((el) => { const r = el.getBoundingClientRect(); if (r.width && r.right > right) F(c + " " + w + " déborde de " + Math.round(r.right - right) + " px"); }); };
+    chk("question"); const idk = document.getElementById("idk"); if (idk) { idk.click(); chk("correction"); } };
+  const N = 300; let nq = 0;
+  for (const id in PILOTE2) for (const lv of [1, 2, 3]) { const L = PILOTE2[id][lv];
+    if (L.length < 3) F(id + " N" + lv + " : " + L.length + " formes (≥ 3)");
+    L.forEach((f, i) => { const ctxs = new Set(), forme = new Set(); let cx = "";
+      for (let s = 1; s <= N; s++) { R.seed(s * 7919 + i * 31 + lv); const q = f(), c = id + " N" + lv + " " + q.ctx + " s" + s; nq++; cx = q.ctx;
+        commun(q, c, lv); forme.add(plain(q.q).replace(/\d+/g, "#").replace(/\b(Lina|Mia|Zoé|Inès|Léa|Nina|Alice|Noé|Sam|Tom|Yanis|Elio|Hugo|Luca)\b/g, "N").slice(0, 50));
+        if (lv === 1) N1(q, c);
+        else { const S = SOL[q.ctx]; if (!S) { F(c + " forme sans solveur indépendant"); continue; }
+          const [ans, u] = S(plain(q.q), q.guide[0].ask);
+          if (!(Math.abs(ans - q.spec.value) < 1e-9)) F(c + " réponse recalculée " + ans + " ≠ " + q.spec.value + " · " + plain(q.q).slice(0, 90));
+          if (!(Math.abs(u - q.guide[0].spec.value) < 1e-9)) F(c + " une part recalculée " + u + " ≠ " + q.guide[0].spec.value);
+          if (Math.abs(u - Math.round(u)) > 1e-6) F(c + " une part non entière " + u);
+          if (lv === 2) N2fig(q, c, ans, u); }
+        if (/élèves/.test(q.q) && lv === 1 && q.spec.value > 30) F(c + " classe de " + q.spec.value + " élèves");
+        if (s <= 2) rendu(q, id, lv, c);
+        if (s === 1) info.push("  " + id + " N" + lv + " " + q.ctx + " · " + plain(q.q).replace(/\s+/g, " ").slice(0, 110) + " → " + q.spec.value);
+      }
+      info.push("    " + cx + " : " + forme.size + " écritures");
+      if (forme.size < 2) F(id + " N" + lv + " " + cx + " : " + forme.size + " écriture(s)"); }); }
+  /* --- par le moteur : part servie, classes, système --- */
+  const part = [];
+  for (const [id, gs] of [["fractout", [9, 10]], ["pct", [10]], ["probeq", [10]]]) for (const lv of [1, 2, 3]) {
+    for (const g of [9, 10, 11, 12]) { let n = 0; for (let s = 1; s <= 300; s++) { const q = Engine.build(id, lv, s, { system: "CH", grade: g, track: "college" }); if (/^barres-/.test(q.ctx)) n++; }
+      if (gs.includes(g) ? n < 300 * 0.12 || n > 300 * 0.4 : n > 0) F(id + "-" + lv + " servi en " + g + "e : " + n + "/300"); if (gs.includes(g)) part.push(id + lv + "/" + g + "e " + Math.round(n / 3) + " %"); }
+    for (const g of [9, 10]) { for (let s = 1; s <= 150; s++) { const q = Engine.build(id, lv, s, { system: "FR", grade: g }); if (/^barres-/.test(q.ctx)) { F(id + "-" + lv + " servi en France (" + g + ")"); break; } }
+      for (let s = 1; s <= 150; s++) { const q = Engine.build(id, lv, s, { system: "CH", grade: 12, track: "mp" }); if (/^barres-/.test(q.ctx)) { F(id + "-" + lv + " servi en MP"); break; } } }
+  }
+  info.push("  part servie : " + part.join(" · "));
+  box.remove();
+  info.unshift(nq + " questions (" + N + " tirages par forme), réponses recalculées sans le générateur");
+} catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); } finally { state = keep; }
+const cat = Object.entries(CAT).filter(([k, v]) => v > 2).map(([k, v]) => v + " × " + k);
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + Object.values(CAT).reduce((a, b) => a + b, 0) + "\n" + fails.slice(0, 30).join("\n") + (cat.length ? "\n" + cat.join("\n") : "") : "ok pilote 2 (modèle en barres)") + "\n" + info.join("\n");
 });
 Lot.lance();
 </script>
