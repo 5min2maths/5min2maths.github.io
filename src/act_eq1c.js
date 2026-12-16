@@ -203,25 +203,32 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pour \\(ax^2 + bx + c = 0\\), on calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions. Si \\(\\Delta = 0\\) : une solution. Si \\(\\Delta < 0\\) : aucune solution réelle (la parabole ne touche pas l'axe des x). Si \\(\\Delta \\ge 0\\), les solutions sont \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\).", exemple: ["\\(x^2 - 4x + c = 0\\) : \\(\\Delta = 16 - 4c\\).", "\\(c = 4\\) : \\(\\Delta = 0\\), une solution ; \\(c > 4\\) : aucune ; \\(c < 0\\) : deux.", "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\), \\(x = \\frac{4 \\pm 8}{2}\\), donc \\(x = 6\\) ou \\(x = -2\\)."], piege: "Dans \\(\\Delta = b^2 - 4ac\\), \\(b^2\\) est toujours positif : avec \\(b = -4\\), \\(b^2 = 16\\)." },
       predict: { q: "x² − 4x + c = 0. Si c devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des x. Δ = 16 − 4c devient négatif dès que c > 4." },
-      defis: ["Choisis c pour que l'équation ait exactement une solution.", "Choisis c pour qu'elle n'en ait aucune.", "Choisis c négatif : combien de solutions ?"],
-      play(box, onWin) {
-        let c = 1, step = 0;
-        const draw = () => {
-          const D = 16 - 4 * c, n = D > 0 ? 2 : D === 0 ? 1 : 0, W = 300, H = 150, gx = (x) => 150 + (x - 2) * 34, gy = (y) => 110 - y * 9;
-          let p = ""; for (let x = -2; x <= 6.01; x += 0.1) p += (p ? " L" : "M") + gx(x).toFixed(1) + "," + Math.max(-20, gy(x * x - 4 * x + c)).toFixed(1);
-          const sols = D > 0 ? [2 - Math.sqrt(D) / 2, 2 + Math.sqrt(D) / 2] : D === 0 ? [2] : [];
-          box.innerHTML = actStepper("c", c, "c") + `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="parabole"><line x1="0" y1="${gy(0)}" x2="${W}" y2="${gy(0)}" class="f-line"/><path d="${p}" class="f-line" fill="none" stroke-width="2"/>${sols.map((s) => `<circle cx="${gx(s)}" cy="${gy(0)}" r="5" class="f-dot"/>`).join("")}</svg>
-            <div class="act-out">Δ = 16 − 4 · ${nb(c)} = <b>${nb(D)}</b><br>Nombre de solutions : <b>${n}</b>${sols.length ? "<br>x ≈ " + sols.map((s) => nb(+s.toFixed(2))).join(" ; x ≈ ") : ""}</div>`;
-          actBindStepper(box, "c", () => c, (v) => { c = v; draw(); check(); }, -8, 10);
-        };
-        const check = () => {
-          const D = 16 - 4 * c;
-          if (step === 0 && D === 0) { onWin(0, "c = 4 : Δ = 0, la parabole touche l'axe en x = 2 ; x² − 4x + 4 = (x − 2)²."); step = 1; }
-          else if (step === 1 && D < 0) { onWin(1, "c = " + c + " : Δ < 0, la parabole ne coupe pas l'axe : aucune solution réelle."); step = 2; }
-          else if (step === 2 && c < 0) { onWin(2, "Si c < 0, −4c > 0 donc Δ > 0 : toujours deux solutions."); step = 3; }
-        };
-        draw();
-      },
+      /* 16.12 (/contenu curseurs ; « pas de curseur +/− qui fait tâtonner ») : c n'est plus réglé par − / + : on glisse la
+         parabole y = x² − 4x + c vers le haut ou le bas par son sommet (c décale la courbe) ; on voit Δ et les points
+         communs avec l'axe changer ensemble. */
+      defis: ["Glisse la parabole pour que l'équation ait exactement une solution.", "Glisse-la pour qu'elle n'en ait aucune.", "Place-la avec c négatif : combien de solutions ?"],
+      play: (() => {
+        const gx = (x) => 160 + (x - 2) * 34, gy = (y) => 90 - y * 7;
+        const o = { W: 320, H: 182, aria: "parabole y = x² − 4x + c à glisser par son sommet",
+          note: "Glisse le sommet de la parabole vers le haut ou le bas (ou flèches du clavier) : c change de 1 à chaque cran.",
+          init: (s, p) => ({ c: p ? p.c : 1 }),
+          handles: (st) => [{ x: gx(2), y: gy(st.c - 4), label: "sommet, c = " + st.c, role: "slider", color: "var(--margin)" }],
+          move: (st, k, p) => { st.c = MANIP.clamp(Math.round((90 - p.y) / 7 + 4), -8, 10); },
+          nudge: (st, k, dx, dy) => { st.c = MANIP.clamp(st.c + dy + dx, -8, 10); },
+          draw: (st) => { const c = st.c, D = 16 - 4 * c; let p = "";
+            for (let x = -2.6; x <= 6.61; x += 0.1) p += (p ? " L" : "M") + gx(x).toFixed(1) + "," + MANIP.clamp(gy(x * x - 4 * x + c), -10, 192).toFixed(1);
+            const sols = D > 0 ? [2 - Math.sqrt(D) / 2, 2 + Math.sqrt(D) / 2] : D === 0 ? [2] : [];
+            return `<line x1="0" y1="${gy(0)}" x2="320" y2="${gy(0)}" stroke="var(--ink)" stroke-width="1.3"/><text x="314" y="${gy(0) - 5}" text-anchor="end" class="f-txt" font-size="11">x</text><path d="${p}" fill="none" stroke="var(--blue)" stroke-width="2.4"/>`
+              + sols.map((x) => `<circle cx="${gx(x).toFixed(1)}" cy="${gy(0)}" r="5.5" fill="var(--ok)" stroke="var(--paper)" stroke-width="1.5"/>`).join("")
+              + `<text x="8" y="16" class="f-txt" font-size="13" font-weight="700">y = x² − 4x ${c < 0 ? "− " + -c : "+ " + c}</text>`; },
+          out: (st) => { const D = 16 - 4 * st.c, n = D > 0 ? 2 : D === 0 ? 1 : 0; return `Δ = 16 − 4 · ${nb(st.c)} = <b>${nb(D)}</b> · nombre de solutions : <b>${n}</b>`; },
+          goal: [(st) => (st.c === 4 ? "c = 4 : Δ = 0, la parabole touche l'axe en x = 2 ; x² − 4x + 4 = (x − 2)²." : ""),
+            (st) => (16 - 4 * st.c < 0 ? "c = " + st.c + " : Δ < 0, la parabole ne coupe pas l'axe : aucune solution réelle." : ""),
+            (st) => (st.c < 0 ? "Si c < 0, −4c > 0 donc Δ > 0 : toujours deux solutions." : "")],
+          ask: [{ q: "x² − 6x + c = 0 : quelle valeur de c donne exactement une solution ?", ans: 9, ok: "Δ = 36 − 4c = 0 pour c = 9 : x² − 6x + 9 = (x − 3)².", no: "Δ = b² − 4ac = 36 − 4c doit valoir 0." }, null,
+            { q: "Calcule Δ pour x² − 4x − 5 = 0.", ans: 36, ok: "Δ = 16 − 4 · (−5) = 16 + 20 = 36 > 0 : deux solutions (5 et −1).", no: "Δ = b² − 4ac avec a = 1, b = −4, c = −5 : attention, −4 · (−5) = +20." }] };
+        let f; return (box, onWin) => (f = f || manipLesson(o))(box, onWin);
+      })(),
     },
     probeq2: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
@@ -231,8 +238,26 @@
         exemple: ["Aire 40 : \\(x(x + 3) = 40\\), donc \\(x^2 + 3x - 40 = 0\\), soit \\((x - 5)(x + 8) = 0\\) : \\(x = 5\\) ou \\(x = -8\\). Une largeur est positive : \\(x = 5\\), le rectangle mesure 5 sur 8.", "Aire 70 : \\(x^2 + 3x - 70 = 0\\), soit \\((x - 7)(x + 10) = 0\\) : on garde \\(x = 7\\) (rectangle 7 sur 10) et on écarte \\(-10\\)."] },
       predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "5 · 8 = 40. L'équation x(x + 3) = 40 a aussi la solution −8, qu'on écarte : une largeur est positive." },
       defis: ["Trouve la largeur pour une aire de 40.", "Trouve la largeur pour une aire de 70.", "Et pour une aire de 28 ?"],
-      play: hunt({ start: 2, min: 1, max: 12, label: "largeur x", show: (x) => `<svg class="fig" viewBox="0 0 320 ${Math.round(20 + x * 9)}" role="img" aria-label="rectangle"><rect x="10" y="10" width="${(x + 3) * 18}" height="${x * 9}" class="f-shape"/></svg><div class="act-out">Largeur ${nb(x)}, longueur ${nb(x + 3)}<br>Aire : ${nb(x)} · ${nb(x + 3)} = <b>${nb(x * (x + 3))}</b></div>`,
-        wins: [(x) => (x * (x + 3) === 40 ? "x = 5 : 5 · 8 = 40. L'équation x(x + 3) = 40 s'écrit x² + 3x − 40 = 0, soit (x − 5)(x + 8) = 0 : x = 5 ou x = −8, et une largeur négative est écartée." : null), (x) => (x * (x + 3) === 70 ? "x = 7 : 7 · 10 = 70. Équation : x² + 3x − 70 = 0, soit (x − 7)(x + 10) = 0 ; on écarte −10." : null), (x) => (x * (x + 3) === 28 ? "x = 4 : x² + 3x − 28 = 0, soit (x − 4)(x + 7) = 0 ; on écarte −7." : null)] }),
+      /* 16.12 (/contenu curseurs) : la largeur n'est plus réglée par − / + : on tire le coin du rectangle (longueur = largeur + 3),
+         son aire se lit en dessous ; puis une question « à toi » tapée (la solution écartée, un autre rectangle). */
+      play: (() => {
+        const K = 18, H0 = 9, R = (x) => [10 + (x + 3) * K, 22 + x * H0];
+        const o = { W: 320, H: 142, aria: "rectangle de largeur x et de longueur x + 3",
+          note: "Tire le coin rouge du rectangle (ou flèches du clavier) : la longueur reste la largeur + 3.",
+          init: () => ({ x: 2 }),
+          handles: (st) => { const [hx, hy] = R(st.x); return [{ x: hx, y: hy, label: "largeur " + st.x, role: "slider", color: "var(--margin)" }]; },
+          move: (st, k, p) => { st.x = MANIP.clamp(Math.round(((p.x - 10) / K - 3 + (p.y - 22) / H0) / 2), 1, 12); },
+          nudge: (st, k, dx, dy) => { st.x = MANIP.clamp(st.x + dx - dy, 1, 12); },
+          draw: (st) => { const [hx, hy] = R(st.x); return `<rect x="10" y="22" width="${hx - 10}" height="${hy - 22}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.6"/>`
+            + `<text x="${(10 + hx) / 2}" y="16" text-anchor="middle" class="f-txt" font-size="12">x + 3 = ${st.x + 3}</text>` + (hy - 22 >= 14 ? `<text x="${hx + 6}" y="${(22 + hy) / 2 + 4}" class="f-txt" font-size="12">x = ${st.x}</text>` : ""); },
+          out: (st) => `Largeur ${st.x}, longueur ${st.x + 3} · aire : ${st.x} · ${st.x + 3} = <b>${st.x * (st.x + 3)}</b>`,
+          goal: [(st) => (st.x === 5 ? "x = 5 : 5 · 8 = 40. L'équation x(x + 3) = 40 s'écrit x² + 3x − 40 = 0, soit (x − 5)(x + 8) = 0." : ""),
+            (st) => (st.x === 7 ? "x = 7 : 7 · 10 = 70. Équation : x² + 3x − 70 = 0, soit (x − 7)(x + 10) = 0 ; on écarte −10." : ""),
+            (st) => (st.x === 4 ? "x = 4 : x² + 3x − 28 = 0, soit (x − 4)(x + 7) = 0 ; on écarte −7." : "")],
+          ask: [{ q: "L'équation x² + 3x − 40 = 0 a une autre solution, qu'on écarte. Laquelle ?", ans: -8, ok: "(x − 5)(x + 8) = 0 : x = −8, impossible pour une largeur (une longueur est positive).", no: "(x − 5)(x + 8) = 0 : annule le second facteur." }, null,
+            { q: "Un autre rectangle : longueur = largeur + 2, aire 35. Sa largeur ?", ans: 5, ok: "x(x + 2) = 35 : x² + 2x − 35 = 0, (x − 5)(x + 7) = 0 ; on garde 5 (rectangle 5 sur 7).", no: "Écris x(x + 2) = 35, ramène à « … = 0 » et factorise." }] };
+        let f; return (box, onWin) => (f = f || manipLesson(o))(box, onWin);
+      })(),
     },
     eq3: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */

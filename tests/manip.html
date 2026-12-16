@@ -100,6 +100,17 @@ const LES={
     drag(0,X(0.75),Y(60)); ex.push(/0,75 h, c'est juste/.test(hint())?"aide durée ok":"AIDE:"+hint());
     drag(0,X(0.75),Y(90)); answer(150); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
     ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : discriminant = parabole glissée par son sommet (c) ; problème du 2e degré = coin du rectangle tiré (avant : − / +)
+  eq2disc(){ const ex=[], Y=(c)=>90-(c-4)*7;
+    drag(0,160,Y(4)); answer(8); ex.push(/36 − 4c/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(9); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().c));
+    drag(0,160,Y(6)); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().c));
+    drag(0,160,Y(-2)); answer(36); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().c));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  probeq2(){ const ex=[], R=(x)=>[10+(x+3)*18,22+x*9];
+    drag(0,...R(5)); answer(8); ex.push(/second facteur/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(-8); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().x));
+    drag(0,...R(6)); key(0,"ArrowRight"); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().x));
+    drag(0,...R(4)); answer(5); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().x));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
   // 16.12 (/contenu curseurs) : unités composées = barre à double échelle (m/s en haut, km/h en bas) tirée au doigt (avant : boutons − / +)
   ucomp(){ const ex=[], X=(v)=>20+v*6.2;
     drag(0,X(36),50); ex.push(/échelle du bas/.test(hint())?"piège ok":"PIÈGE:"+hint()); drag(0,X(10),50); answer(54); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().v));
