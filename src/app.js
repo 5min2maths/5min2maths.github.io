@@ -1613,7 +1613,7 @@ function screenProgress(openLabel) {
   if (openLabel === undefined && !chs.some((c) => c.now)) { const w = year.find((c) => c.ids.some((id) => state.notions[id] && state.notions[id].seen > 0)) || year[0]; if (w) openLabel = w.label; }
   const ROWS = []; /* lignes affichées, pour « Me tester » */
   /* 12.12 (/app, (c)) : 🎬 sur une ligne « Je sais… » dont une notion a une visualisation : plein écran (visuFull) */
-  const vzBtn = (I) => { const id = (I || []).find((x) => visuOf(x)); return id ? `<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">🎬</button>` : ""; };
+  const vzBtn = (I) => { const L = (I || []).filter((x) => visuOf(x)), id = L.find((x) => [].concat(visuOf(x)).includes("prison")) || L[0]; /* 16.12 : la notion des racines avant celle du pommier */ return id ? `<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">🎬</button>` : ""; };
   const row = (r, c) => {
     if (c.spec) { /* 09.12 : « Je sais… » validé : codes officiels en petit ; « bientôt » / « en classe » en gris, sans test */
       const cod = r.codes.map((x) => `<small class="js-code" title="${x}">${x}</small>`).join(" ");
@@ -1792,7 +1792,11 @@ function visuFull(v, o = {}) {
   document.addEventListener("keydown", esc_);
   bg.querySelector(".vz-close").onclick = close; bg.querySelector(".vz-close").focus({ preventScroll: true });
 }
-function bindVisuOpen(root) { (root || app).querySelectorAll(".vz-open[data-vid]").forEach((b) => { if (!b.dataset.on) { b.dataset.on = 1; b.onclick = () => visuFull(visuOf(b.dataset.vid), { eyebrow: "🎬 Visualisation · " + esc(nLabel(b.dataset.vid)) }); } }); }
+/* 16.12 (commentaire de l'auteur, Visualisation · Racines : propriétés : « dans le Je sais, renvoyer par défaut la prison plutôt
+   que le pommier, sinon ça peut prêter à confusion ») : depuis une ligne « Je sais… » (vz-js), la prison d'abord (le pommier reste
+   proposé à côté) ; dans la leçon, l'ordre du 05.12 (pommier puis prison) ne change pas. */
+const vzJsFirst = (b, v) => (b.classList.contains("vz-js") && Array.isArray(v) && v.includes("prison") ? ["prison", ...v.filter((x) => x !== "prison")] : v);
+function bindVisuOpen(root) { (root || app).querySelectorAll(".vz-open[data-vid]").forEach((b) => { if (!b.dataset.on) { b.dataset.on = 1; b.onclick = () => visuFull(vzJsFirst(b, visuOf(b.dataset.vid)), { eyebrow: "🎬 Visualisation · " + esc(nLabel(b.dataset.vid)) }); } }); }
 // ---------------- Leçon complète en calque (15.12 soir) ----------------
 /* Décision de l'enseignant du 15.12 (« les blocs Manipule en rappel au milieu d'un exercice : on s'y perd ») : la manipulation
    n'a lieu que dans la leçon ; dans une question, le rappel ne donne que la théorie ; si l'élève bloque (réponse fausse) ou

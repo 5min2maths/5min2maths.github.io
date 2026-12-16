@@ -102,13 +102,26 @@ const Referentiel = (() => {
   const cids = (r) => [...new Set(pairs(r).map(([id, d]) => compOf(id, d)))];
   /* Formes (ctx) tirées pour (notion, niveau) par un profil : 30 graines, en cache (le niveau peut être relevé par Engine.make). */
   const formsC = {};
-  if (typeof window !== "undefined") window.addEventListener("m2m-chap", () => { for (const k in formsC) delete formsC[k]; }); /* 08.12 : chapitre chargé à la demande, formes à recalculer */
+  /* 16.12 (commentaire de l'auteur, page-ma-progression : « met un peu de temps à se charger ») : 1er affichage de Ma progression
+     = 2,7 à 4,3 s de calcul en 11e (machine de bureau), presque tout ici (fitsAt). Le résultat ne dépend que de la version de
+     l'app : il est gardé sur l'appareil (clé p2-formes-<BUILD>, hors des clés m2m-*, jamais sauvegardé ni envoyé), seulement pour
+     les entrées calculées avec TOUS les chapitres de la classe chargés ; les autres versions sont effacées. Sources et tests
+     (BUILD = "dev") : rien n'est gardé. */
+  const FKEY = () => (typeof BUILD !== "undefined" && BUILD !== "dev" ? "p2-formes-" + BUILD : null), KEEP = {};
+  let kLoaded = false, kTimer = null;
+  const kLoad = () => { if (kLoaded) return; kLoaded = true; const k = FKEY(); if (!k) return;
+    try { Object.assign(KEEP, JSON.parse(localStorage.getItem(k) || "{}")); Object.assign(formsC, KEEP);
+      for (let i = localStorage.length - 1; i >= 0; i--) { const x = localStorage.key(i); if (x && x.startsWith("p2-formes-") && x !== k) localStorage.removeItem(x); } } catch (e) {} };
+  const kSave = () => { const k = FKEY(); if (!k || kTimer) return; kTimer = setTimeout(() => { kTimer = null; try { localStorage.setItem(k, JSON.stringify(KEEP)); } catch (e) {} }, 1500); };
+  const allChap = () => typeof window === "undefined" || typeof window.chapOk !== "function" || window.chapOk(null);
+  if (typeof window !== "undefined") window.addEventListener("m2m-chap", () => { for (const k in formsC) delete formsC[k]; Object.assign(formsC, KEEP); }); /* 08.12 : chapitre chargé à la demande, formes à recalculer (16.12 : sauf celles calculées avec tous les chapitres) */
   /* 11.12 soir (enseignant : « Mon butin met du temps à se charger ») : on ne tire plus les 30 questions de chaque (notion, niveau)
      pour lister ses formes : on s'arrête à la première forme voulue (mêmes graines 1–30, même ordre, donc même réponse).
      Avant : 1,7 s en 11e au premier « Mon butin » de la session (machine de bureau ; bien plus sur téléphone). */
   const fitsAt = (p, id, d, want) => {
     const k = [p.system, p.grade, p.track, p.niv, id, d, want.join(",")].join("|");
-    if (!(k in formsC)) { const st = { profile: p }; let ok = false; for (let s = 1; s <= 30 && !ok; s++) { try { const q = Engine.make(st, id, d, s); if (q && q.ctx && want.includes(q.ctx)) ok = true; } catch (e) { break; } } formsC[k] = ok; }
+    kLoad();
+    if (!(k in formsC)) { const st = { profile: p }; let ok = false; for (let s = 1; s <= 30 && !ok; s++) { try { const q = Engine.make(st, id, d, s); if (q && q.ctx && want.includes(q.ctx)) ok = true; } catch (e) { break; } } formsC[k] = ok; if (allChap()) { KEEP[k] = ok; kSave(); } }
     return formsC[k];
   };
   return {

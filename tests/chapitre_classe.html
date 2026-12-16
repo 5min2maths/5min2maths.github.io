@@ -87,7 +87,7 @@ try {
   for (const [nom, pr] of P1) {
     fresh(pr);
     for (const ch of nowChapters()) {
-      const own = ch.ids.filter((id) => yr(id) === pr.grade), ids = nowPickIds(ch), got = ids.filter((id) => yr(id) === pr.grade).length;
+      const cls = (id) => yr(id) === pr.grade || nowOwn(id) /* 16.12 : ownCH (distrib en 11e = double distributivité) compte comme notion de la classe */, own = ch.ids.filter(cls), ids = nowPickIds(ch), got = ids.filter(cls).length;
       if (!own.length) continue; n1++;
       ok(got === Math.min(5, own.length), nom + " · " + ch.label + " : " + got + " notions de la classe sur " + Math.min(5, own.length) + " possibles (" + ids.join(", ") + ")");
     }
