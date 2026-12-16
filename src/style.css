@@ -331,6 +331,7 @@ details.solfull summary { cursor: pointer; color: var(--blue); font-size: 0.9em;
 /* Leçons actives (14.11) : devine, manipule, retiens */
 .act-step { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px; }
 .act-step[hidden] { display: none; } /* 21.11 : display:grid annulait hidden (étapes 2 et 3 visibles avant le pari) */
+.stack[hidden], .act-goal[hidden], .act-box[hidden] { display: none; } /* 16.12 : zone de jeu masquée entre deux défis (bouton « Défi suivant ») */
 .act-step:first-of-type { border-top: none; padding-top: 0; }
 .act-h { display: flex; align-items: center; gap: 8px; font-weight: 700; }
 .act-n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: var(--on-blue); font-size: 0.85rem; }
@@ -612,6 +613,8 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 .act-done { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .act-done:empty { display: none; }
 .act-done li { font-size: 0.85rem; color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--ok); }
+.act-wait { opacity: 0.55; transition: opacity 0.2s; } /* 16.12 : figure figée entre deux défis (bouton « Défi suivant ») */
+.act-next { margin-top: 8px; width: 100%; }
 .act-goal { border-radius: 8px; padding: 4px 6px; margin-left: -6px; margin-right: -6px; }
 .act-goal.act-new { animation: actnew 1.6s ease; }
 @keyframes actnew { 0% { background: var(--fluo); color: var(--fluo-ink); transform: scale(1.02); } 60% { background: var(--blue-soft); } 100% { background: transparent; transform: none; } }

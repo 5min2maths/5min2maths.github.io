@@ -1831,9 +1831,17 @@ function startInlineAct(root) {
     const setG = (t) => { if (t.includes("\\(")) { goal.innerHTML = t; typeset(goal); } else goal.textContent = t; };
     setG(X.lab(0) + " · " + X.defis[0]);
     if (fb && goal && goal.previousElementSibling !== fb) goal.before(fb); /* 25.11 soir : retour au-dessus de la consigne, en vue */
-    X.play(el.querySelector(".act-box"), (k, msg) => {
-      fb.innerHTML = `<div class="fb ok">✓ ${msg}</div>`;
-      if (k + 1 < X.defis.length) setG(X.lab(k + 1) + " · " + X.defis[k + 1]); else goal.textContent = X.fin;
+    /* 16.12 (enseignant : « une question en écrase une autre, c'est un problème général ») : comme dans la leçon active
+       (active.js), jamais de consigne remplacée sur place : message de réussite à la place de la consigne, zone de jeu
+       masquée, puis UN bouton « Défi suivant → » qui fait apparaître la consigne suivante. */
+    const box = el.querySelector(".act-box");
+    X.play(box, (k, msg) => {
+      goal.hidden = true;
+      const more = k + 1 < X.defis.length;
+      fb.innerHTML = `<div class="fb ok">✓ ${msg}</div>${more ? `<button type="button" class="btn-primary act-next">${X.lab(k + 1)} →</button>` : ""}`;
+      if (!more) return;
+      box.hidden = true;
+      fb.querySelector(".act-next").onclick = () => { fb.innerHTML = ""; box.hidden = false; goal.hidden = false; setG(X.lab(k + 1) + " · " + X.defis[k + 1]); goal.classList.remove("act-new"); void goal.offsetWidth; goal.classList.add("act-new"); };
     });
   });
 }

@@ -334,21 +334,21 @@ function actPlus(A, X) {
     X.play(sub, (k, msg) => {
       onWin(k, msg);
       /* fin des défis de la leçon : sa zone de réponse disparaît, la question ajoutée prend le relais */
-      if (k === n0 - 1) { box.classList.add("act-plus-on"); sub.querySelectorAll(".act-ans").forEach((e) => e.remove()); ask(0); }
+      if (k === n0 - 1) { box.classList.add("act-plus-on"); sub.hidden = true; /* 16.12 : la figure de la leçon disparaît, la question ajoutée est seule (1 zone, 1 action) */ ask(0); }
     });
   };
   const guide = X.mode === "guide";
   return Object.assign({}, X, { defis: X.defis.concat(Q.map((q) => q.d)), play,
     titre: guide ? "À toi : " + N + " questions" : X.titre,
-    lab: (k) => (guide ? "Question " + (k + 1) + " sur " + N : "Défi " + (k + 1)) });
+    lab: (k) => (guide ? "Question " + (k + 1) + " sur " + N : "Défi " + (k + 1) + " sur " + N) });
 }
 
 function actPrep0(A) {
   const P = A.play, o = P && P.o;
-  if (!o || !o.ask) return { mode: "manip", titre: "Manipule", defis: A.defis, play: P, lab: (k) => "Défi " + (k + 1), fin: "Défis réussis !" };
+  if (!o || !o.ask) return { mode: "manip", titre: "Manipule", defis: A.defis, play: P, lab: (k) => "Défi " + (k + 1) + " sur " + A.defis.length, fin: "Défis réussis !" };
   let fig = !!o.blank;
   if (!fig) try { fig = /<svg/.test(o.show(1, 0)); } catch (e) {}
-  if (fig || A.mode === "figure") return { mode: "figure", titre: "Essaie sur la figure", defis: A.defis, play: P, lab: (k) => "Défi " + (k + 1), fin: "Défis réussis !" };
+  if (fig || A.mode === "figure") return { mode: "figure", titre: "Essaie sur la figure", defis: A.defis, play: P, lab: (k) => "Défi " + (k + 1) + " sur " + A.defis.length, fin: "Défis réussis !" };
   const n = A.defis.length;
   // La dernière question dépend parfois de la précédente (« Et… », « Même… ») : on garde alors les deux premières.
   // A.garde : indices imposés (calcul enchaîné, question qui reprend la précédente).
@@ -388,7 +388,7 @@ function activeLesson(id, L0, cont, review, opts = {}) {
       <div class="seg" id="pc">${predOrder(P.choices.length).map((i) => `<button type="button" data-i="${i}">${P.choices[i]}</button>`).join("")}</div><div id="pfb" aria-live="polite"></div></div>
     ${vz ? `<div class="act-step vz-step" id="s1v" hidden><div class="act-h">🎬 Visualise</div><div id="vz" class="stack"></div></div>` : "" /* 30.11 : visualisation animée (src/visu.js) ; 04.12 : APRÈS « Devine » */}
     <div class="act-step" id="s2" hidden><div class="act-h"><span class="act-n">${short ? "+" : 2}</span> ${X.titre}</div>
-      <ul class="act-done" id="adone"></ul><div id="gfb" aria-live="polite"></div><p class="act-goal" id="goal"></p><div id="play" class="stack"></div>
+      <p class="act-goal" id="goal"></p><div id="gfb" aria-live="polite"></div><div id="play" class="stack"></div>
       <button type="button" class="btn-ghost small" id="skip">${X.mode === "guide" ? "Passer" : "Passer les défis"}</button></div>
     ${short ? `<button type="button" class="btn-ghost small act-opt" id="tryopt" hidden>${X.mode === "manip" ? "🖐️" : "✏️"} ${optLab}</button>` : ""}
     <div class="act-step" id="s3" hidden><div class="act-h"><span class="act-n">${short ? 2 : 3}</span> Retiens</div>
@@ -425,17 +425,21 @@ function activeLesson(id, L0, cont, review, opts = {}) {
   function play(still) {
     setGoal(X.lab(0) + goalSep() + A.defis[0]);
     reveal($("s2"), still);
-    A.play($("play"), (k, msg) => {
+    /* 16.12 (enseignant : « les défis qui se superposent, on ne s'y retrouve pas ; 1 zone, 1 action ») : plus de défis
+       barrés empilés ni de « nouvelle consigne juste en dessous ». Une seule zone : la consigne du défi en cours, puis, une
+       fois réussi, le message à sa place avec UN bouton « Défi suivant → » ; la zone de jeu est masquée jusqu'au clic,
+       pour que le défi suivant ne se valide pas sans que sa consigne ait été lue (raison de l'affichage du 22.11). */
+    const pl = $("play"), g = $("goal");
+    A.play(pl, (k, msg) => {
       const more = k + 1 < A.defis.length;
-      $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}${more ? `<div class="act-suite">➜ ${X.lab(k + 1)} : nouvelle consigne juste en dessous ↓</div>` : ""}</div>`; if (String(msg).includes("\\(")) typeset($("gfb")); /* 03.12 (commentaire lecon-racprop : « même dans le texte en vert les racines ne sont pas complètes ») : formules du message de réussite */
       if (typeof sig !== "undefined" && sig && sig.ev === "lecon") sigAide(sig, "f");
-      // 25.11 soir (revue d'un testeur : « ✓ 2,75 convient… » s'affichait sous la figure, hors de vue) : le retour est placé
-      // au-dessus de la consigne (#gfb avant #goal), là où l'élève regarde quand l'écran revient sur la consigne.
-      // 22.11 (retour de l'auteur : la consigne suivante remplaçait l'ancienne sans qu'on le voie) : le défi réussi
-      // reste affiché, barré, au-dessus ; la nouvelle consigne clignote et revient à l'écran.
-      const g = $("goal"); $("adone").insertAdjacentHTML("beforeend", `<li>✓ ${g.innerHTML}</li>`);
-      if (more) { setGoal(X.lab(k + 1) + goalSep() + A.defis[k + 1]); g.classList.remove("act-new"); void g.offsetWidth; g.classList.add("act-new"); setTimeout(() => $("gfb").scrollIntoView({ behavior: "smooth", block: "nearest" }), 60); }
-      else { $("goal").textContent = X.fin; burst(); finish(); }
+      g.hidden = true;
+      $("gfb").innerHTML = `<div class="fb ok">✓ ${colonBreak(msg)}</div>${more ? `<button type="button" class="btn-primary act-next" id="anext">${X.lab(k + 1)} →</button>` : ""}`; if (String(msg).includes("\\(")) typeset($("gfb")); /* 03.12 : formules du message de réussite */
+      if (more) {
+        pl.hidden = true; /* rien d'autre à l'écran que le message et le bouton */
+        $("anext").onclick = () => { $("gfb").innerHTML = ""; pl.hidden = false; g.hidden = false; setGoal(X.lab(k + 1) + goalSep() + A.defis[k + 1]); g.classList.remove("act-new"); void g.offsetWidth; g.classList.add("act-new"); setTimeout(() => g.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60); };
+        setTimeout(() => $("gfb").scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+      } else { pl.classList.add("act-wait"); burst(); finish(); }
     });
   }
   $("skip").onclick = () => { if (typeof sig !== "undefined" && sig && sig.ev === "lecon") sigAide(sig, "P"); finish(); };
