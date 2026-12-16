@@ -220,6 +220,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu difficulté 11e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 14 → 17/30 (ucomp, eq2, racprop
+  conformes ; formule N3 1,0 → 1,6 ; reprise après redémarrage : racprop N3, concentration moitié-moitié, bug « Tu as inversé »
+  sur les estimations dans expr.js). N1 ucomp mâché (équivalence donnée), sysprob N1 = choisir le système ; vrais N3 neufs : écho, rattrapage, salle et
+  piscine inverses, 4 formules en contexte ; reclassements (estim-air, trois-mix, denombr sans répétition) ; pièges qui nomment
+  l'erreur ; graves 1–2 de la lecture du 16.12 traités. 61 fausses alertes de la sonde notées (diff_attr « sonde »). 11e tous
+  chapitres +5 Ko (reste ≈ 14). À DÉCIDER : 6 points dont les pièges partagés avec la France (patch prêt, tools/archive/contenu_difficulte11_16-12.md) ; planche controle/difficulte_11e_16-12/.
 - 16.12 (/entretien poids, agent/entretien, PRÊT À FUSIONNER) : définitions écrasées partout retirées de src/ (sonde étiquetée,
   105 scénarios de chargement réels) : 66 GEN/LESSONS/PROB… (clé gardée à 0 pour l'ordre) + 141 V()/V34() de variantes.js.
   Équivalence : état final de tous les globaux + 71'758 tirages identiques (seul l'ordre des clés de VAR change, jamais parcouru) ;
