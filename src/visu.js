@@ -6293,7 +6293,7 @@ VISU._h = (() => {
 // d'abord ; tools/visualisations.md, lot 8). Mêmes règles : l'élève MANIPULE ; une phrase-titre ; aucune règle CSS ; jamais les
 // valeurs du Devine ni des défis de la leçon ; textes par profil (« antécédent » en France, « préimage » en Suisse).
 (() => {
-  const { nb } = VISU._h;
+  const { nb, ctlHtml, anime } = VISU._h;
   const { cl, range, modes, segOn, presse, TC, poignees, poig, OR, BLEU, ROUGE, VERT } = VISU._h4;
   const fr = () => typeof state !== "undefined" && !!state && !!state.profile && state.profile.system === "FR";
   const seg = (p, q, col, w, dash, cls = "") => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"${cls ? ` class="${cls}"` : ""} style="stroke:${col};stroke-width:${w};stroke-linecap:round${dash ? `;stroke-dasharray:${dash}` : ""}"/>`;
@@ -6562,19 +6562,20 @@ VISU._h = (() => {
   Object.assign(VISU, { oignon });
 
   // ---------- L8-5. Vitesse : le graphe distance-temps (vitesse : 10e CO, 4e France) ----------
-  // Une route de 0 à 160 km ; un bus à 40 km/h (repère) et un scooter dont l'élève règle la vitesse (20 à 80 km/h, pas de 5).
-  // Le temps avance (curseur ou ▶) : les deux graphes se tracent ; plus raide = plus rapide ; vitesse = distance ÷ durée.
-  // Option « pause de 30 min à 1 h » : la vitesse moyenne est la pente de la corde (origine → arrivée), pas la moyenne des vitesses.
-  // Jamais 150 km en 2 h 30, 80 km/h et 100 km, 90 km (défis) ni 60 / 40 aller-retour (Devine).
+  // Une route de 0 à 160 km ; un bus à 40 km/h et un scooter à 50 km/h. Le temps avance (▶ ou curseur : le temps qui s'écoule) :
+  // les deux graphes se tracent ; plus raide = plus rapide ; vitesse = distance ÷ durée.
+  // Option « pause de 30 min à 1 h » : la vitesse moyenne est la pente de la corde (origine → arrivée), pas la vitesse en roulant.
+  // 16.12 (/contenu curseurs) : plus de curseur de vitesse (réglage qui faisait tâtonner ; la manipulation de la leçon est le
+  // point d'arrivée glissé sur le graphe) ; seul reste le temps qui s'écoule. Jamais 60, 80 ni 120 km/h (défis).
   const horaire = (box) => {
     const TM = 3, X = (t) => 44 + t * 86, Y = (d) => 200 - d * 0.95, Ro = (d) => 22 + d * 1.7;
-    const st = { v: 55, t: 0, pause: false, vs: new Set(), pz: 0 };
+    const st = { v: 50, t: 0, pause: false, vu: false, pz: 0 };
     box.innerHTML = `<p class="vz-sens">La vitesse se lit sur le graphe distance-temps : c'est la pente. Plus c'est raide, plus ça va vite.</p>
       <svg class="fig vz-fig" viewBox="0 0 320 244" role="img" aria-label="route avec un bus et un scooter, graphe distance-temps" style="touch-action:none"></svg>
-      ${range("vz-v", "Vitesse du scooter (km/h)", 20, 80, 5, st.v)}${range("vz-t", "Temps écoulé (h)", 0, TM, 0.25, st.t)}
+      ${ctlHtml({ lab: "Temps écoulé (h)", min: 0, max: TM, step: 0.25, val: 0 })}
       <div class="seg" style="justify-content:center"><button type="button" class="btn-ghost small vz-pause" aria-pressed="false">☕ Pause de 30 min à 1 h</button></div>
       <div class="vz-out" aria-live="polite"></div>`;
-    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), iv = box.querySelector(".vz-v input"), it = box.querySelector(".vz-t input"), bp = box.querySelector(".vz-pause");
+    const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), it = box.querySelector(".vz-ctl input"), bp = box.querySelector(".vz-pause");
     // distance du scooter à l'instant t (pause de 1 h à 1,5 h si demandée), bornée à 160 km
     const dS = (t) => Math.min(160, st.v * (st.pause ? (t <= 1 ? t : t <= 1.5 ? 1 : t - 0.5) : t)), dB = (t) => Math.min(160, 40 * t);
     const ctl = { st, kind: "horaire", dS, dB };
@@ -6592,20 +6593,19 @@ VISU._h = (() => {
       if (st.pause && t >= 1.5) g += seg([X(0), Y(0)], [X(t), Y(dS(t))], ROUGE, 1.8, "5 4", "vz-corde");
       svg.innerHTML = g;
       const d = dS(t), vm = t > 0 ? d / t : 0;
-      const fin = st.vs.size >= 3 && st.pz > 0;
+      const fin = st.vu && st.pz > 0;
       out.innerHTML = `<div>Après ${nb(t, 2)} h : scooter <b style="color:${BLEU}">${nb(d, 2)} km</b> ; bus <b style="color:${ORF0}">${nb(dB(t), 2)} km</b> (40 km/h)</div>`
         + (t > 0 ? `<div>vitesse moyenne du scooter = distance ÷ durée = ${nb(d, 2)} ÷ ${nb(t, 2)} = <b class="vz-v">${nb(vm, 2)} km/h</b>${st.pause && t > 1 ? ` <span class="small">(pause comprise ; en roulant : ${st.v} km/h)</span>` : ""}</div>` : "")
         + (st.pause && t >= 1.5 ? `<div class="small">Le palier plat, c'est la pause : la distance n'avance pas. La vitesse moyenne est la pente du pointillé rouge (départ → maintenant), plus faible que ${st.v} km/h.</div>` : "")
         + (fin ? `<div class="small vz-fin"><b>Sur un graphe distance-temps, la vitesse est la pente : distance parcourue ÷ durée. Une pause fait un palier ; la vitesse moyenne se calcule sur le trajet entier, pauses comprises.</b></div>`
-          : `<div class="small muted">${st.vs.size < 3 ? "Essaie plusieurs vitesses et fais avancer le temps : quand le scooter double-t-il le bus ?" : "Active la pause, puis fais avancer le temps au-delà de 1 h 30."}</div>`);
-      if (+iv.value !== st.v) iv.value = st.v; if (+it.value !== st.t) it.value = st.t;
+          : `<div class="small muted">${!st.vu ? "Fais avancer le temps (▶) : quelle droite monte le plus vite ?" : "Active la pause, puis fais avancer le temps au-delà de 1 h 30 : le bus rattrape-t-il le scooter ?"}</div>`);
+      if (+it.value !== st.t) it.value = st.t;
       bp.setAttribute("aria-pressed", String(st.pause));
     };
-    const setV = (v) => { st.v = cl(Math.round(+v / 5) * 5, 20, 80); st.vs.add(st.v); draw(); };
-    const setT = (v) => { st.t = cl(Math.round(+v * 4) / 4, 0, TM); if (st.pause && st.t >= 1.5) st.pz++; draw(); };
+    const setT = (v) => { st.t = cl(Math.round(+v * 4) / 4, 0, TM); if (st.pause && st.t >= 1.5) st.pz++; if (st.t === TM) st.vu = true; draw(); };
     const pause = (on) => { st.pause = on === undefined ? !st.pause : !!on; draw(); };
-    iv.addEventListener("input", () => setV(iv.value)); it.addEventListener("input", () => setT(it.value)); bp.onclick = () => pause();
-    Object.assign(ctl, { setV, setT, pause }); draw(); box.__visu = ctl; return ctl;
+    anime(box, { min: 0, max: TM, pas: 0.25, dur: 6 }, () => st.t, setT); bp.onclick = () => pause();
+    Object.assign(ctl, { setT, pause }); draw(); box.__visu = ctl; return ctl;
   };
   Object.assign(VISU, { horaire });
 

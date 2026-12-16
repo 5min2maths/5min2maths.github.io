@@ -91,6 +91,15 @@ const LES={
     for(let j=0;j<20;j++) key(0,"ArrowUp"); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().h));
     drag(0,24+11*k2,196-0.9*k2*5); ex.push(/raide/.test(hint())?"aide ok":"AIDE:"+hint());
     drag(0,24+15*k2,196-0.9*k2*5); answer(45); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().L)); return ex; },
+  // 16.12 (/contenu curseurs) : vitesse = point d'arrivée glissé sur le graphe distance-temps (avant : boutons − / + de la vitesse et de la durée)
+  vitesse(){ const ex=[], X=(t)=>44+t*88, Y=(d)=>232-d*0.8, rd=()=>!!document.querySelector("svg.manip2 rect[y='5']");
+    drag(0,X(2.5),Y(120)); ex.push(/monte jusqu'à 150/.test(hint())?"aide ok":"AIDE:"+hint()); ex.push(rd()?"route ok":"ROUTE ABSENTE");
+    drag(0,X(2.5),Y(150)); answer(50); ex.push(/durée en heures/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(60); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(2),Y(160)); ex.push(/continue jusqu'à 100/.test(hint())?"aide droite ok":"AIDE:"+hint());
+    for(let j=0;j<3;j++) key(0,"ArrowLeft"); for(let j=0;j<6;j++) key(0,"ArrowDown"); answer(105); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(0.75),Y(60)); ex.push(/0,75 h, c'est juste/.test(hint())?"aide durée ok":"AIDE:"+hint());
+    drag(0,X(0.75),Y(90)); answer(150); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
 };
 function area(useTap,ans){ const ex=[]; for(let s=0;s<3;s++){ const n=S().cells.length, src={x2:0,x:1,"1":2};
     if(s===0){ // mauvaise tuile d'abord
