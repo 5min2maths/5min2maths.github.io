@@ -82,6 +82,28 @@ const VISU = (() => {
   };
 })();
 
+// 16.12 (/app, commentaire de l'enseignant : multiplications de relatifs après le tir à la corde) : après une séance « 🎬 Visualisation »,
+// les questions portent sur ce que l'animation montre. « visu|notion » → formes admises (ctx ; « x* » = préfixe ; « ~mot » = mot de
+// l'énoncé) ; « - a b » = toutes sauf a, b ; "" = aucune (visualisation pas proposée en séance pour cette notion). Paire absente =
+// l'animation couvre toute la notion. Inventaire des 139 paires : tools/archive/app_commentaires_16-12.md. Lu par Engine.visuFit.
+VISU.SUITE = { "equilibre|diagr": "~moyenne moy-* notes", "coins|angtri": "~°", "batons|angtri": "",
+  "pommier|premiers": "recompose decomp-* carre-decomp carre-parfait petit-facteur grand-facteur* nb-facteurs nb-distincts exposant simplifier-premiers ~décompos",
+  "diviseurs|premiers": "premier-* compte-premiers compter-premiers est-premier lequel-premier petit-facteur", "restes|fracconv": "per* f2d f2d3",
+  "unites|sci": "cm2 cm3 dm3 km2 km3 km6 mm2 conv-*", "enclos|perim": "meme-perim", "decoupe|aire1": "tri-* hauteur-hyp", "enclos|aire1": "",
+  "patron|volpave": "cube-aire pave-aire cube-arete boite-ouverte", "diagonales|quadri": "nature nature-quadri* diag-long para-diag proprietes rect-diag* vrai-faux losange-diag",
+  "pliage|symetries": "sym-ox v27-sym-* axe-repere image-axe", "corde|rel": "addition dec-rel dec-somme moins-negatif plongeur temperature denivele ecart-temp suite",
+  "film|rel": "division dec-division* dec-produit prod-signes produit regle-signes signe-produit div-manquant partage-dette variation nb-negatifs puiss-par puiss-comp",
+  "archimede|vol": "", "rubans|fracmul": "division escargot erreur eval-div bouteilles ruban parendiv inverse",
+  "cent|pct": "- hausse-depart baisse-depart club-depart barres-pct-hausse-depart barres-pct-baisse-depart",
+  "disque|disque": "a-* sect-* formule-secteur rayon-aire parts demi-disque couronne secteur-angle arroseur chevre", "frequence|proba": "freq-* frequence frequence-attendue estimer-composition de-*",
+  "densite|gquot": "~masse", "paralleles|angles": "adjacent alternes* co-internes correspondants deux-etapes justif-* oppose para-* paralleles-ou-non plat* propriete chaine-proprietes equation",
+  "inscrit|angles": "inscrit* meme-arc* quadri-inscrit iso-rayons isocele equation-cercle chaine-cercle chaine-diametre trou-cercle", "tenues|denombr": "- poignees tournoi tournoi-ar diagonales",
+  "pyrcube|volcone": "pyr pyr-base pyrrect pyrcube pyr-apotheme cone cornet conegen cone-approx conr-k", "archimede|volcone": "boule boule-* sphere sphere-* demiboule billes-fonte cone cyl-k",
+  "hyperbole|racinv": "inv-* image-inv preimage-inv", "gravite|droitesrem": "CG GM mediane isocele-G", "reunion|probaxiomes": "reunion intersection a-seulement incompatibles sondage-* jass",
+  "lagrange|derivth": "rolle* lagrange-* tangente-horizontale-delta radar-taf majoration", "equilibre|varalea": "esperance jeu-* loi-manquante transformation-E mise-equitable urne-esperance valeur-inconnue",
+  "equilibre|statdesc": "moyenne-classes affine-m-* ajout-valeur deux-groupes effectif-inconnu", "camembert|statfreq": "angle angle-vers-*", "equilibre|stats": "moyenne ponderee decalage-moyenne valeur-manquante classes-moy",
+  "mediane|stats": "mediane-* classe-mediane", "carre|f2formes": "canon-* sommet-canon canonique-lue sommet-frac" };
+
 // @paquet 11 — leçons du CO et au-delà (01.12) : identités remarquables, Pythagore
 Object.assign(VISU.lesson, { idrem: "identites", pyth: "pyth" });
 // 05.12 (mission du 05.12, tools/visualisations.md n° 37 à 41) : paquet « 11 » (toutes les classes, France comprise) :
@@ -845,7 +867,10 @@ VISU._h = (() => {
     const vC = (d) => d ** 3 / 3, vB = (d) => (d * d * (3 - d)) / 3; // volumes (en πr³) jusqu'à la profondeur d (en r)
     const inv = (f, v, max) => { let a = 0, b = max; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (f(c) < v) a = c; else b = c; } return (a + b) / 2; };
     const st = { p: calme() ? 400 : 0 };
-    box.innerHTML = `<p class="vz-sens">Même rayon r, même hauteur r : on compare les volumes en versant de l'eau.</p>
+    /* 16.12 (enseignant, commentaire page-archimede-cone-demi-boule-cylindre : « hauteur = r, pas évident pour les élèves, ça peut
+       induire une mauvaise mémoire de la formule du cône et du cylindre ») : cas particulier h = r dit à l'écran (titre, figure, bilan),
+       formules générales en encadré ; jamais « cône = ⅓ πr³ » seul. */
+    box.innerHTML = `<p class="vz-sens">Même rayon r et, cas particulier, une hauteur h égale au rayon : h&nbsp;=&nbsp;r. On compare les volumes en versant de l'eau.</p>
       <svg class="fig vz-fig" viewBox="0 0 320 170" role="img" aria-label="cône, cylindre et demi-boule de même rayon et même hauteur ; on verse de l'eau"></svg>
       ${ctlHtml({ lab: "Étapes", min: 0, max: 400, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
@@ -871,7 +896,7 @@ VISU._h = (() => {
       if (dB > 1e-4) { const s = Math.sqrt(Math.max(0, 1 - (1 - dB) ** 2)) * R, ys = yb - dB * R; g += `<path d="M${(x - s).toFixed(1)} ${ys.toFixed(1)} A${R} ${R} 0 0 0 ${(x + s).toFixed(1)} ${ys.toFixed(1)} A${s.toFixed(1)} ${(s * ry).toFixed(1)} 0 0 1 ${(x - s).toFixed(1)} ${ys.toFixed(1)} Z" class="vz-eau vz-niv" data-c="bol" data-d="${dB.toFixed(6)}"/>` + ell(x, ys, s, "vz-eau"); }
       g += `<path d="M${x - R} ${yt} A${R} ${R} 0 0 0 ${x + R} ${yt}" class="f-line" stroke-width="2" fill="none"/>` + ell(x, yt, R, "f-line", ' fill="none" stroke-width="2"');
       // rayon et hauteur r
-      g += L(C.cyl, yt, C.cyl + R, yt, "f-blue", 1.4) + T(C.cyl + R / 2, yt - 4, "r", "middle", 12, "f-txt f-blue") + L(C.cyl - R - 6, yt, C.cyl - R - 6, yb, "f-blue", 1.4) + T(C.cyl - R - 9, (yt + yb) / 2 + 4, "r", "end", 12, "f-txt f-blue");
+      g += L(C.cyl, yt, C.cyl + R, yt, "f-blue", 1.4) + T(C.cyl + R / 2, yt - 4, "r", "middle", 12, "f-txt f-blue") + L(C.cyl - R - 6, yt, C.cyl - R - 6, yb, "f-blue", 1.4) + T(C.cyl - R - 9, yb - 4, "h = r", "end", 12, "f-txt f-blue vz-hr");
       g += L(C.cone, yt, C.cone + R, yt, "f-blue", 1.2) + L(C.bol, yt, C.bol + R, yt, "f-blue", 1.2) + T(C.bol, yt + R / 2 + 2, "r", "middle", 11, "f-txt f-blue") + L(C.bol, yt, C.bol, yb, "f-blue", 1.2, "3 3");
       // filet d'eau versé dans le cylindre
       if (V.verse) { const sx = V.verse === "cone" ? C.cone + R * 0.6 : C.bol - R * 0.6, ex = C.cyl + (V.verse === "cone" ? -12 : 12); g += `<path d="M${sx} ${yt - 4} Q${(sx + ex) / 2} 14 ${ex} ${yt - 8} V${(yb - V.cyl * R).toFixed(1)}" class="vz-verse" fill="none"/>`; }
@@ -880,8 +905,9 @@ VISU._h = (() => {
       const f = (s) => p >= 100 * (s - 1) + 80;
       const E = ["① on remplit le cône", "② on le verse dans le cylindre : il le remplit <b>au tiers</b>", "③ on remplit la demi-boule", "④ on la verse dans le cylindre : elle remplit <b>les deux tiers</b> qui restaient"];
       const k = [1, 2, 3, 4].filter(f).length;
-      out.innerHTML = (k ? E.slice(0, k).map((t) => `<div class="small">${t}</div>`).join("") : `<div class="small muted">trois récipients vides, de même rayon r et de même hauteur r</div>`)
-        + (k >= 4 ? `<div>cylindre : πr² × r = <b>πr³</b> ; cône : <b>⅓ πr³</b> ; demi-boule : <b>⅔ πr³</b> (rapports 1 : 2 : 3)</div><div><b class="vz-v">Boule = 2 × ⅔ πr³ = ⁴⁄₃ πr³</b></div>` : "");
+      out.innerHTML = (k ? E.slice(0, k).map((t) => `<div class="small">${t}</div>`).join("") : `<div class="small muted">trois récipients vides, de même rayon r ; ici, la hauteur vaut aussi r (h = r)</div>`)
+        + (k >= 4 ? `<div>Ici h&nbsp;=&nbsp;r : cylindre πr²&nbsp;·&nbsp;h = <b>πr³</b> ; cône ⅓&nbsp;πr²&nbsp;·&nbsp;h = <b>⅓&nbsp;πr³</b> ; demi-boule : <b>⅔ πr³</b> (rapports 1 : 2 : 3)</div><div><b class="vz-v">Boule = 2 × ⅔ πr³ = ⁴⁄₃ πr³</b></div>`
+          + `<div class="vz-formules" style="margin-top:.5em;padding:.45em .65em;border:2px solid var(--gold-deep);border-radius:10px">⚠️ <b>À retenir, pour toute hauteur h</b> : cylindre <b>V&nbsp;=&nbsp;πr²h</b>, cône <b>V&nbsp;=&nbsp;⅓&nbsp;πr²h</b>. Les « πr³ » ci-dessus ne valent que parce qu'ici h&nbsp;=&nbsp;r. La boule, elle, n'a pas de hauteur à choisir : <b>V = ⁴⁄₃ πr³</b>.</div>` : "");
       if (+rg.value !== p) rg.value = p;
     };
     const set = (v) => { st.p = Math.max(0, Math.min(400, Math.round(+v))); draw(); };
@@ -2337,11 +2363,14 @@ VISU._h = (() => {
       const calc = `${par(st.a)} ${st.op} ${par(st.b)}`, nb = Math.abs(st.b), coul = (v) => (v > 0 ? "verte" : "rouge") + (Math.abs(v) > 1 ? "s" : "");
       const cz = (v) => `<b style="color:${v > 0 ? VERT : ROUGE}">${par(v)}</b>`, calcC = `${cz(st.a)} ${st.op} ${cz(st.b)}`;
       const eq = st.op === "−" && st.change ? `${calcC} = ${cz(st.a)} + ${cz(-st.b)}` : calcC;
-      let t = `<div>${eq}${st.tire ? ` = <b class="vz-v">${sg(r)}</b>` : ""}</div>`;
+      /* 16.12 (enseignant, commentaire page-relatifs-le-tir-a-la-corde : « faire apparaître le résultat final à droite en plus gros, par
+         exemple +2 en vert ») : résultat signé, deux fois plus grand, vert s'il est positif, rouge s'il est négatif, encre pour 0. */
+      const resC = r > 0 ? VERT : r < 0 ? ROUGE : "var(--ink)";
+      let t = `<div class="vz-res-l" style="display:flex;align-items:center;flex-wrap:wrap;column-gap:.35em">${eq}${st.tire ? ` = <b class="vz-v vz-res" style="font-size:2em;line-height:1.1;font-weight:800;color:${resC}">${r > 0 ? "+" + r : sg(r)}</b>` : ""}</div>`;
       if (!st.tire && st.op === "+") t += `<div class="small muted">${Math.abs(st.a)} force${Math.abs(st.a) > 1 ? "s" : ""} ${coul(st.a)} au départ ; arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or). Qui gagne ? Tire !</div>`;
       else if (!st.tire && !st.change) t += `<div class="small muted">Arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or)… mais c'est une <b>soustraction</b> : soustraire, c'est faire changer de camp.</div>`;
       else if (!st.tire) t += `<div class="small">Elles ont changé de camp : ${nb} ${coul(-st.b)}. Soustraire ${par(st.b)}, c'est ajouter ${par(-st.b)}. Maintenant, tire !</div>`;
-      else t += `<div class="small vz-fin">${np ? `Chaque verte annule une rouge (${np} paire${np > 1 ? "s" : ""} grise${np > 1 ? "s" : ""}). ` : "Personne en face : les forces s'ajoutent. "}${r === 0 ? "Personne ne reste : le noeud ne bouge pas, résultat 0." : `Il reste ${Math.abs(r)} force${Math.abs(r) > 1 ? "s" : ""} ${coul(r)} : le noeud part ${r > 0 ? "à droite" : "à gauche"}, résultat <b>${sg(r)}</b>.`}</div>`;
+      else t += `<div class="small vz-fin">${np ? `Chaque verte annule une rouge (${np} paire${np > 1 ? "s" : ""} grise${np > 1 ? "s" : ""}). ` : "Personne en face : les forces s'ajoutent. "}${r === 0 ? "Personne ne reste : le noeud ne bouge pas, résultat 0." : `Il reste ${Math.abs(r)} force${Math.abs(r) > 1 ? "s" : ""} ${coul(r)} : le noeud part ${r > 0 ? "à droite" : "à gauche"}, résultat <b>${r > 0 ? "+" + r : sg(r)}</b>.`}</div>`;
       out.innerHTML = t;
     };
     const camp = () => { if (st.op !== "−" || st.change || st.tire) return false; st.change = true; draw(); return true; };
@@ -3176,7 +3205,8 @@ VISU._h = (() => {
       g += TC(8, 34, "il regarde " + (st.vs > 0 ? "→ (il marche vers la droite)" : "← (il marche vers la gauche)"), 10.5, BLEU, 600, "start");
       svg.innerHTML = g;
       // texte
-      let t = `<div>position = vitesse · temps = ${par(V())} · ${par(Tm())}${fin ? ` = <b class="vz-v">${sg(res())}</b> m` : " = ?"}</div>`;
+      /* 16.12 : comme le tir à la corde (commentaire de l'enseignant), résultat final grand et coloré (vert positif, rouge négatif) */
+      let t = `<div>position = vitesse · temps = ${par(V())} · ${par(Tm())}${fin ? ` = <b class="vz-v vz-res" style="font-size:2em;line-height:1.1;font-weight:800;color:${res() > 0 ? "#2e9a4a" : res() < 0 ? "#d6322e" : "var(--ink)"}">${sg(res())}</b> m` : " = ?"}</div>`;
       if (!fin) t += `<div class="small muted">${st.s > 0 ? "le film tourne…" : "Choisis la marche et le sens du film, puis projette : où le verra-t-on ?"}</div>`;
       else {
         const nr = (st.vs < 0) + (st.ts < 0);

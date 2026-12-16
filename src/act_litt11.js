@@ -60,9 +60,9 @@
         let n = 2, step = 0; const seen = new Set();
         // Une machine à la fois (retour de l'utilisateur, 15.11) : A seule, puis B seule, puis les deux et l'écart.
         const draw = () => {
-          const A = 3 * n + 5, B = 3 * (n + 5);
-          const mA = `<div class="act-out"><b>Machine A</b> <span class="small muted">(× 3, puis + 5)</span><br>3 · ${nb(n)} + 5 = <b>${nb(A)}</b></div>`;
-          const mB = `<div class="act-out"><b>Machine B</b> <span class="small muted">(+ 5, puis × 3)</span><br>(${nb(n)} + 5) · 3 = <b>${nb(B)}</b></div>`;
+          const A = 3 * n + 5, B = 3 * (n + 5), sv = `<span class="sub-val">${nb(n)}</span>`; /* 16.12 : nombre mis à la place de n en surbrillance (comme valnum) */
+          const mA = `<div class="act-out"><b>Machine A</b> <span class="small muted">(× 3, puis + 5)</span><br>3 · ${sv} + 5 = <b>${nb(A)}</b></div>`;
+          const mB = `<div class="act-out"><b>Machine B</b> <span class="small muted">(+ 5, puis × 3)</span><br>(${sv} + 5) · 3 = <b>${nb(B)}</b></div>`;
           const body = step === 0 ? mA + '<div class="small muted">La machine A s\'écrit 3n + 5.</div>'
             : step === 1 ? mB + '<div class="small muted">Nouvelle machine : on ajoute 5 <b>d\'abord</b>. Elle s\'écrit 3(n + 5).</div>'
             : mA + mB + `<div class="act-out">B − A = ${nb(B)} − ${nb(A)} = <b>${nb(B - A)}</b></div><div class="small muted">Essais : ${seen.size} sur 3</div>`;
@@ -94,7 +94,9 @@
         let k = 2, step = 0; const x = () => k / 2;
         const draw = () => {
           const v = 2 * x() * x() - 3 * x();
-          box.innerHTML = actStepper("x", nb(x()), "x") + `<div class="act-out">2 · (${nb(x())})² − 3 · (${nb(x())}) = 2 · ${nb(x() * x())} ${-3 * x() < 0 ? "−" : "+"} ${nb(Math.abs(3 * x()))} = <b>${nb(v)}</b></div>`;
+          /* 16.12 (enseignant, commentaire lecon-valnum) : la valeur mise à la place de x en surbrillance (rouge sur jaune, .sub-val) */
+          const sv = `<span class="sub-val">${nb(x())}</span>`;
+          box.innerHTML = actStepper("x", nb(x()), "x") + `<div class="act-out">2 · (${sv})² − 3 · (${sv}) = 2 · ${nb(x() * x())} ${-3 * x() < 0 ? "−" : "+"} ${nb(Math.abs(3 * x()))} = <b>${nb(v)}</b></div>`;
           box.querySelectorAll('[data-st="x"]').forEach((b) => (b.onclick = () => { k = Math.max(-8, Math.min(8, k + +b.dataset.d)); draw(); check(); }));
           $hint(box, "Chaque clic change x de 0,5.");
         };

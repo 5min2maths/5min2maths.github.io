@@ -158,6 +158,10 @@ if (!FRAME) {
       if (two) ok(map && first && map.getBoundingClientRect().left > first.getBoundingClientRect().right, "Progrès : carte « Ma progression » dans la colonne de droite");
       { const b = document.querySelector(".prog-card #comps"), r = b.getBoundingClientRect(); ok(r.height >= 44, "bouton « Voir ma progression » ≥ 44 px (" + Math.round(r.height) + ")"); }
       if (P.get("cls") === "ordi") ok(getComputedStyle(H5).scrollbarGutter === "stable", "ordinateur : place de la barre de défilement réservée (en-tête sans décalage)");
+      /* 16.12 (enseignant, commentaire page-accueil : « revenir à la disposition précédente "en haut" ») : sur ordinateur, l'accueil
+         commence juste sous l'en-tête (plus de marge qui le centrait verticalement, 13.12) */
+      if (P.get("cls") === "ordi") { newSt(); homeTab = "today"; screenHome(); const hh = document.querySelector(".hub > .home-head"), nx = hh && hh.nextElementSibling, gap = hh && nx ? nx.getBoundingClientRect().top - hh.getBoundingClientRect().bottom : -1;
+        ok(gap >= 0 && gap <= 40, "ordinateur : accueil en haut, juste sous l'en-tête (écart " + Math.round(gap) + " px)"); }
     }
     /* mesures du 27.11 avant les affichages (master 2618068, mêmes tirages et même date) : info seulement, car tout
        changement de contenu les modifie ; le contrôle qui compte est la comparaison « sans classe d'écran » ci-dessus. */

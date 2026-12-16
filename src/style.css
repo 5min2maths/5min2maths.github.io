@@ -1408,7 +1408,8 @@ html.vz-on, html.vz-on body { overflow: hidden; }
    suit la hauteur de la fenêtre) et agrandi (bouton de séance, cases, icônes, textes). Téléphone et tablette inchangés. */
 .ecran-ordi.ecran-2col #app:has(> .hub) { max-width: 1180px; }
 .ecran-ordi.ecran-2col .hub { column-gap: 44px; }
-.ecran-ordi.ecran-2col .hub > .home-head { margin-bottom: clamp(18px, calc(50vh - 270px), 220px); }
+/* 16.12 (enseignant, commentaire page-accueil : « sur ordi on a centré l'accueil, revenir à la disposition précédente "en haut" ») :
+   plus de marge qui descendait le contenu vers le milieu de l'écran ; les tailles agrandies du 13.12 restent. */
 .ecran-ordi.ecran-2col .hub > * { margin-bottom: 20px; }
 .ecran-ordi.ecran-2col .hub .elo-band { padding: 16px 20px; }
 .ecran-ordi.ecran-2col .hub .sess-card { padding: 26px 26px 24px; gap: 18px; }
@@ -1434,3 +1435,6 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 .week-card .week-niv .eyebrow { margin: 0; }
 .week-card .week-prev .week-days { flex-wrap: wrap; gap: 0 8px; }
 .week-card .week-prev .week-days > * { white-space: nowrap; }
+/* 16.12 (enseignant, commentaire lecon-valnum : « mettre la valeur substituée en surbrillance, rouge sur fond jaune ») : valeur mise à la
+   place de la lettre dans les leçons de substitution (valnum, eqverif, litelab). Rouge foncé sur jaune : contraste 7,6:1, même en sombre. */
+.sub-val { color: #b3000c; background: #ffe866; border-radius: 4px; padding: 0 .18em; font-weight: 800; -webkit-box-decoration-break: clone; box-decoration-break: clone; }

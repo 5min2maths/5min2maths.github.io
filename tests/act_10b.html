@@ -14,4 +14,6 @@ const run=(id)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scrollIntoView=
   log.push(id+" : "+(document.getElementById("s3").hidden||bad?"ÉCHEC "+(bad?"(NaN/undefined) ":""):"OK")+" · "+msgs.join(" | "));
   }catch(e){log.push(id+" ERR "+e.stack)} };
 /* 16.12 (/contenu curseurs) : rotation = drapeau tourné au doigt (manipLesson) : testé dans tests/manip.html */ for(const id of ["eqverif","echelle","pente","polyreg"]) run(id);
+/* 16.12 (enseignant, commentaire lecon-valnum) : eqverif, la valeur mise à la place de x en surbrillance (.sub-val, rouge sur jaune) */
+{screenLesson("eqverif",()=>{});click('#pc button[data-i="'+ACTIVE.eqverif.predict.good+'"]');const sv=document.querySelector(".sub-val"),cs=sv&&getComputedStyle(sv);log.push("eqverif : valeur substituée "+(sv&&cs.color==="rgb(179, 0, 12)"&&cs.backgroundColor==="rgb(255, 232, 102)"?"OK en surbrillance":"ÉCHEC pas en surbrillance"));}
 document.getElementById("log").hidden=false; document.getElementById("log").textContent=log.join("\n");</script>

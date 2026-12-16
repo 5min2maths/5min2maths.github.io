@@ -222,6 +222,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/app commentaires de l'enseignant, agent/app2, 5 commits, PRÊT À FUSIONNER) : séance 🎬 Visualisation = questions sur ce que
+  montre l'animation (VISU.SUITE : 33 paires partielles sur 139, 3 retirées ; visuFit/visuLevels ; rel en 11e seulement si ratée ou en
+  classe ; dernier contrôle après entrelacement / Refaire ; 169 séances simulées, 0 hors sujet) ; tir à la corde et film : résultat signé
+  grand et coloré ; accueil ordinateur de nouveau en haut ; Archimède h = r + formules générales ; valeur substituée rouge sur jaune (5 leçons).
+  À décider : relire VISU.SUITE, généraliser le résultat coloré, tailles d'accueil du 13.12 : tools/archive/app_commentaires_16-12.md.
 - 16.12 (/contenu difficulté 11e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 14 → 17/30 (ucomp, eq2, racprop
   conformes ; formule N3 1,0 → 1,6 ; reprise après redémarrage : racprop N3, concentration moitié-moitié, bug « Tu as inversé »
   sur les estimations dans expr.js). N1 ucomp mâché (équivalence donnée), sysprob N1 = choisir le système ; vrais N3 neufs : écho, rattrapage, salle et

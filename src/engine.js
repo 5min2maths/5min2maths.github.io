@@ -2125,8 +2125,14 @@ const Engine = {
       if (!s || (!now && !(s.seen > 0))) continue;
       const fail = (s.fails || 0) >= 1 && !!s.last && s.last >= addDays(today, -7);
       if (!now && !fail && !this.isRecent(state, id)) continue;
+      /* 16.12 (enseignant : « on reçoit des questions mélangées d'autres thèmes », tir à la corde servi en 11e sur rel) : une notion
+         d'une année antérieure (reprise : rel, prio… en 10e–11e) n'a sa visualisation que si le parcours la demande (chapitre en
+         classe ou ratée récemment), jamais parce qu'elle a été travaillée récemment. */
+      const nn = NOTIONS.find((x) => x.id === id), pl = nn && placeOf(nn, state.profile);
+      if (!now && !fail && pl && pl[0] < state.profile.grade) continue;
       let v = null; try { v = VISU.lesson[id]; } catch (e) { v = null; }
-      const ks = (Array.isArray(v) ? v : v ? [v] : []).filter((k) => ok.has(k) && k !== state.visuLast && !(vz[k] && vz[k] > gap));
+      /* 16.12 : et seulement une visualisation dont la notion a des questions sur ce qu'elle montre (VISU.SUITE, visuLevels) */
+      const ks = (Array.isArray(v) ? v : v ? [v] : []).filter((k) => ok.has(k) && k !== state.visuLast && !(vz[k] && vz[k] > gap) && this.visuLevels(state, id, k).length);
       if (!ks.length) continue;
       ks.sort((a, b) => ((vz[a] || "") < (vz[b] || "") ? -1 : (vz[a] || "") > (vz[b] || "") ? 1 : 0));
       C.push({ id, anim: ks[0], pri: now ? 0 : fail ? 1 : 2, vu: vz[ks[0]] || "" });
@@ -2134,12 +2140,36 @@ const Engine = {
     C.sort((a, b) => a.pri - b.pri || (a.vu < b.vu ? -1 : a.vu > b.vu ? 1 : this.rank(state.profile, a.id) - this.rank(state.profile, b.id)));
     return C.length ? { id: C[0].id, anim: C[0].anim, pri: C[0].pri } : null;
   },
+  /* 16.12 (/app, commentaire de l'enseignant : produits de relatifs après le tir à la corde) : la question q porte-t-elle sur ce que
+     montre la visualisation anim ? Table VISU.SUITE (src/visu.js) ; paire absente : toute la notion. */
+  visuFit(anim, id, q) {
+    const r = typeof VISU !== "undefined" && VISU.SUITE ? VISU.SUITE[anim + "|" + id] : null;
+    if (r == null || !q) return true;
+    const w = r.split(" ").filter(Boolean), neg = w[0] === "-", c = q.ctx || "", t = String(q.q || "").toLowerCase();
+    const hit = (neg ? w.slice(1) : w).some((x) => (x[0] === "~" ? t.includes(x.slice(1)) : x.endsWith("*") ? !!c && c.startsWith(x.slice(0, -1)) : c === x));
+    return w.length > 0 && hit !== neg;
+  },
+  /* niveaux 1–3 de la notion qui ont au moins une question conforme à la visualisation (graines fixes 1 à 40, programme de la classe),
+     mémorisés par classe : [] = visualisation pas proposée en séance pour cette notion. */
+  visuLevels(state, id, anim) {
+    const p = (state && state.profile) || {}, k = [p.system, p.track, p.grade, p.niv, id, anim].join("|"), M = (this._vLv = this._vLv || {});
+    if (k in M) return M[k];
+    const r = typeof VISU !== "undefined" && VISU.SUITE ? VISU.SUITE[anim + "|" + id] : null;
+    if (r == null) return (M[k] = [1, 2, 3]);
+    const L = [];
+    if (r) for (const lv of [1, 2, 3]) for (let s = 1; s <= 40; s++) { let q = null; try { q = this.build(id, lv, s, p); } catch (e) { q = null; } if (q && !horsCO(state, id, q) && this.visuFit(anim, id, q)) { L.push(lv); break; } }
+    return (M[k] = L);
+  },
   // Programme de la séance « 🎬 Visualisation » : la notion de la visualisation, niveaux 1, 2, 3 (1, 2 en grande difficulté), sans leçon.
+  /* 16.12 : seulement les niveaux qui ont des questions sur ce que montre l'animation (visuLevels) ; un seul niveau : deux questions. */
   visuPlan(state) {
     const p = this.visuPick(state);
     if (!p) return null;
-    const cap = Math.max(1, Math.min(3, difficultyCap(state.profile) || 3)), L = this.struggling(state) ? [1, 2] : [1, 2, 3];
-    return Object.assign(L.map((d) => p.id + "|" + Math.min(d, cap) + "|app"), { noLesson: true, visu: p });
+    const cap = Math.max(1, Math.min(3, difficultyCap(state.profile) || 3));
+    let L = [...new Set(this.visuLevels(state, p.id, p.anim).map((d) => Math.min(d, cap)))];
+    if (this.struggling(state)) L = L.slice(0, 2);
+    if (L.length === 1) L = [L[0], L[0]];
+    return Object.assign(L.map((d) => p.id + "|" + d + "|app"), { noLesson: true, visu: p });
   },
   planSession(state, format) {
     if ((format || this.todayFormat(state)) === "visu") { const vp = this.visuPlan(state); if (vp) return vp; format = "app"; } /* 12.12 : sans visualisation à montrer : Applications */
