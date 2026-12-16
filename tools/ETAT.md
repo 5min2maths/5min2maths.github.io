@@ -219,6 +219,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/entretien poids, agent/entretien, PRÊT À FUSIONNER) : définitions écrasées partout retirées de src/ (sonde étiquetée,
+  105 scénarios de chargement réels) : 66 GEN/LESSONS/PROB… (clé gardée à 0 pour l'ordre) + 141 V()/V34() de variantes.js.
+  Équivalence : état final de tous les globaux + 71'758 tirages identiques (seul l'ordre des clés de VAR change, jamais parcouru) ;
+  témoin négatif détecté ; suite verte (remed connu). −10,7 à −32,8 Ko gzip : 9e reste 16, 11e tous chapitres 19, 10e 24. Plafonds intacts.
+  À DÉCIDER : 19 leçons actives mortes gardées car testées par act_9b/act_10b/actives (tools/archive/entretien_ecrasees_16-12.md).
 - 16.12 (/contenu pilote 3, agent/contenu, PRÊT À CONTRÔLER) : cause de l'erreur. CAUSES (engine.js) : les 10 pièges du cahier notent
   leur cause (motif du message, CO 9e–11e, cause au programme) ; correction : « Ça vient de : … » + 📖 Leçon du prérequis ; À polir :
   question éclair « 🔎 D'où venait ton erreur » juste avant la pépite (prérequis vu, 1 par séance, 1 fois par erreur, séance pas plus
