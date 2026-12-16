@@ -1623,7 +1623,7 @@ const DEFX = (() => {
       const S = r2c(t[0] + t[1] + t[2] + t[3]), rec = r2c(S - ri(80, 300) / 100), mx = Math.max(...t), mn = Math.min(...t);
       return CXP("relais", P("Au relais 4 × 100 m, les quatre coureurs de la classe réalisent " + t.map((x) => M(D(x) + " \\text{ s}")).join(", ") + ". Le record de l'école est de " + M(D(rec) + " \\text{ s}") + ".",
         [["a) Temps total de l'équipe (s)", S], ["b) Écart avec le record de l'école (s)", r2c(S - rec)], ["c) Avance du coureur le plus rapide sur le plus lent (s)", r2c(mx - mn)]],
-        ["Aligne les virgules ; complète par des 0 si besoin.", "b) et c) Une soustraction : le plus grand temps moins le plus petit."],
+        ["Aligne les virgules ; complète par des 0 si besoin.", "b) Temps total moins record. c) Temps le plus lent moins temps le plus rapide."] /* 16.12 (lecture 9e ch. 1, moyen 5 : b) n'est pas « plus grand − plus petit ») */,
         "a) " + M(t.map(D).join(" + ") + " = " + D(S)) + " s. b) " + M(D(S) + " - " + D(rec) + " = " + D(r2c(S - rec))) + " s. c) " + M(D(mx) + " - " + D(mn) + " = " + D(r2c(mx - mn))) + " s."));
     },
     () => { /* randonnée en étapes */

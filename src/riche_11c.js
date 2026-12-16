@@ -2284,9 +2284,9 @@ indicesForme("fctlec", {
   const freqPct = () => { for (let t = 0; t < 30; t++) { const n = pk([50, 200, 400, 500]), C = pk([["Une roue de loterie a quatre couleurs. On l'a fait tourner", ["rouge", "bleu", "vert", "jaune"], "le rouge", 0], ["Un sac contient des jetons de quatre couleurs. On a tiré un jeton (et on l'a remis)", ["blanc", "noir", "gris", "orange"], "le noir", 1], ["Une punaise peut tomber de trois façons. On l'a lancée", ["pointe en l'air", "sur le côté", "sur la tête"], "« sur le côté »", 1]]);
       const L = C[1].length, eff = Array.from({ length: L }, () => R.int(2, 9)), s = eff.reduce((a, b) => a + b, 0); if (n % s) continue;
       const E = eff.map((v) => v * n / s), i = C[3], f = E[i] * 100 / n; if (!Number.isInteger(f) || E.some((v, j) => j !== i && v === E[i])) continue;
-      return Qv(C[0] + " " + M(n) + " fois ; voici les résultats." + tab(["résultat"].concat(C[1]), [["effectif"].concat(E)]) + "Quelle est la fréquence d'apparition de " + C[2] + ", en % ?", f,
+      return Qv(C[0] + " " + M(n) + " fois ; voici les résultats." + tab(["résultat"].concat(C[1]), [["effectif"].concat(E)]) + "Quelle est la fréquence d'apparition " + deArt(C[2]) + ", en % ?", f,
         "Fréquence = effectif ÷ nombre d'essais : " + M(E[i] + " \\div " + n + " = " + dT(E[i] / n)) + ", soit " + M(f) + " %.",
-        { ctx: "freq-pct", guide: [GS("Fréquence de " + C[2] + " en nombre décimal (" + M(E[i] + " \\div " + n) + ") ?", E[i] / n, M(dT(E[i] / n)) + "."), GS("En % ?", f, M(f) + " %.")],
+        { ctx: "freq-pct", guide: [GS("Fréquence " + deArt(C[2]) + " en nombre décimal (" + M(E[i] + " \\div " + n) + ") ?", E[i] / n, M(dT(E[i] / n)) + "."), GS("En % ?", f, M(f) + " %.")],
           traps: [TR(E[i], "C'est l'effectif ; on divise par le nombre d'essais (" + n + ")."), TR(r6(E[i] / n), "Écris-la en % : multiplie par 100."), TR(r6(100 / L), "C'est la fréquence si tous les résultats sortaient autant ; lis le tableau.")] }); }
     return null; };
   const freqProche = () => { const C = pk([["On lance une pièce équilibrée", "pile", "0,5", ["0,8", "0,3"], 0.5], ["On lance un dé équilibré", "un 6", "0,17", ["0,4", "0,05"], 1 / 6], ["On fait tourner une roue partagée en quatre secteurs égaux, dont un seul est rouge,", "le rouge", "0,25", ["0,6", "0,1"], 0.25]]), n0 = pk([10, 12, 20]), fl = pk(C[3]);
@@ -2699,7 +2699,7 @@ indicesForme("denombr", {
   add("puiss", 3, [expoBase, dixMix, prodDix3, old("puiss", 3, ["sommeneg", "fracneg"])]); /* 05.12 : 2ⁿ · 5ⁿ reste au niveau 2 */
   add("sci", 1, [old("sci", 1, ["grand"]), old("sci", 1, ["petit"]), old("sci", 1, ["versdec"]), old("sci", 1, ["dist", "cheveu", "virus", "pop", "bacterie", "lune", "coeur"]), old("sci", 2, ["comparer"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
   add("sci", 2, [old("sci", 2, ["renorm"]), old("sci", 2, ["mg", "nm", "um"]), old("sci", 2, ["km6", "dist-km"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["cm2", "km2", "mm2"]), old("sci", 3, ["somme"])]);
-  add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["somme"]), old("sci", 3, ["km3", "cm3", "dm3"]), old("sci", 3, ["cm2", "km2", "mm2"])]); /* 06.12 (ref_co) : renorm-petit (facteur < 1, exposant à diminuer) rétabli à côté de conv-renorm : 3 techniques au niveau 3 */
+  add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["km3", "cm3", "dm3"])]); /* 16.12 soir (commentaire de l enseignant sci-3-az1pj9, renorm-petit « pas niveau 3, 2 au max ») : renormaliser, additionner, convertir une aire = calculs nus, déjà au N2 ; N3 = conversions de volume (cube de la puissance) et conversion + renormalisation */ /* 06.12 (ref_co) : renorm-petit (facteur < 1, exposant à diminuer) rétabli à côté de conv-renorm : 3 techniques au niveau 3 */
   add("scicalc", 1, [old("scicalc", 1, ["prod"]), old("scicalc", 1, ["quot"]), old("scicalc", 1, ["prod-renorm"]), old("scicalc", 2, ["prodneg", "carre"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
   add("scicalc", 2, [old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"]), old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
   add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
@@ -2991,7 +2991,7 @@ indicesForme("denombr", {
   const huileML = () => { const [rho, g] = pk([[900, 585], [800, 360], [920, 690], [750, 300], [1250, 500]]), mL = (g / rho) * 1000;
     return Qv("Une huile a une masse volumique de " + U(rho, "kg/m³") + ". Quel volume (en mL) occupent " + U(g, "g") + " de cette huile ?", mL, M(D(rho) + "\\ \\text{kg/m}^3 = " + D(rho / 1000) + "\\ \\text{g/cm}^3") + " ; " + M("V = \\frac{" + g + "}{" + D(rho / 1000) + "} = " + D(mL)) + " cm³ = " + D(mL) + " mL.",
       { ctx: "huile-ml", guide: [GS("Masse volumique en g/cm³ ?", rho / 1000, M(D(rho / 1000)) + " g/cm³."), GS("Volume en cm³ (= mL) ?", mL, M(D(mL)) + " mL.")],
-        traps: [TR(g * rho / 1000, "Volume = masse ÷ masse volumique."), TR(g / rho, "Convertis la masse volumique en g/cm³ (1 cm³ = 1 mL).")] }); };
+        traps: [TR(g * rho / 1000, "Tu as multiplié : ce volume d'huile pèserait bien plus que " + g + " g."), TR(g / rho, "Convertis la masse volumique en g/cm³ (1 cm³ = 1 mL).")] }); };
   const poutre = () => { const L = pk([4, 3, 5, 2.5]), b = pk([20, 15, 25]), h = pk([15, 12, 10]), rho = pk([0.7, 0.6, 0.8, 0.5]), Vc = L * 100 * b * h, kg = (Vc * rho) / 1000;
     return Qv("Une poutre en bois a la forme d'un pavé droit de " + U(L, "m") + " × " + U(b, "cm") + " × " + U(h, "cm") + ". La masse volumique de ce bois est de " + U(rho, "g/cm³") + ". Calcule la masse de la poutre en kg.", kg,
       "Volume : " + M(D(L * 100) + " \\cdot " + b + " \\cdot " + h + " = " + D(Vc)) + " cm³ ; masse " + M(D(Vc) + " \\cdot " + D(rho) + " = " + D(Vc * rho)) + " g = " + D(kg) + " kg.",
@@ -3043,7 +3043,7 @@ indicesForme("denombr", {
     return Qv("Une baignoire de " + U(V, "L") + " se remplit avec un robinet qui débite " + U(d, "L/min") + ", mais la bonde mal fermée laisse s'écouler " + U(f, "L/min") + ". Combien de minutes faut-il pour remplir la baignoire ?", k,
       "Chaque minute, il reste " + M(d + " - " + f + " = " + (d - f)) + " L dans la baignoire ; " + M(V + " \\div " + (d - f) + " = " + k) + " min.",
       { ctx: "baignoire", guide: [GS("Plan : quel volume reste réellement dans la baignoire chaque minute (en L) ?", d - f, M(d + " - " + f + " = " + (d - f)) + " L/min."), GS("Durée (min) ?", k, M(V + " \\div " + (d - f) + " = " + k) + " min.")],
-        traps: [TR(V / d, "Tu as oublié la fuite de la bonde."), TR(V / (d + f), "La fuite enlève de l'eau : on soustrait les débits.")] }); };
+        traps: [TR(V / d, "Tu as oublié la fuite de la bonde."), TR(V / (d + f), "Tu as ajouté la fuite : elle enlève de l'eau, elle n'en apporte pas.")] }); };
   const lingot = () => { const [nom, rho] = pk([["de l'aluminium", 2.7], ["du fer", 7.9], ["du cuivre", 8.9], ["de l'argent", 10.5], ["du plomb", 11.3]]), a = pk([8, 10, 12]), b = pk([4, 5, 6]), e = pk([20, 25, 30]), V = (a * b * e) / 10, kg = r6((rho * V) / 1000);
     return Qv("Un lingot métallique a la forme d'un pavé droit de " + U(a, "cm") + " sur " + U(b, "cm") + " et " + U(e, "mm") + " d'épaisseur. Il pèse " + U(kg, "kg") + ". Calcule sa masse volumique (en g/cm³), puis trouve le métal dans ce tableau : aluminium 2,7 ; fer 7,9 ; cuivre 8,9 ; argent 10,5 ; plomb 11,3 (en g/cm³). Donne la masse volumique.", rho,
       "Volume : " + M(a + " \\cdot " + b + " \\cdot " + D(e / 10) + " = " + D(V)) + " cm³ (" + e + " mm = " + D(e / 10) + " cm) ; masse " + M(D(kg) + "\\ \\text{kg} = " + D(r6(kg * 1000))) + " g ; " + M("\\rho = " + D(r6(kg * 1000)) + " \\div " + D(V) + " = " + D(rho)) + " g/cm³ : c'est " + nom + ".",
@@ -3222,6 +3222,8 @@ indicesForme("ucomp", {
   "son-eau": "Une minute = 60 secondes : en une seconde, on parcourt 60 fois moins.",
   "colibri": "Une minute = 60 secondes : en une seconde, on parcourt 60 fois moins.",
   "glace": "1 m³ = 1'000'000 cm³ : écris la masse d'un m³ en g, puis divise pour un cm³.",
+  "granit": "1 m³ = 1'000'000 cm³ : écris la masse d'un m³ en g, puis divise pour un cm³.", /* 16.12 (lecture 11e ch. 4, faible 10) : indice de vitesse servi au granit et au béton */
+  "beton": "1 m³ = 1'000'000 cm³ : écris la masse d'un m³ en g, puis divise pour un cm³.",
   "vent": "Combien de mètres en une heure (3600 s) ? Puis convertis en km.",
   "or": "1 m³ = 1'000'000 cm³ et 1 kg = 1000 g : passe d'abord à la masse d'un m³ en g, puis en kg.",
   "guepard": "Combien de mètres en une heure ? Puis en une seconde (une heure = 3600 s) ?",

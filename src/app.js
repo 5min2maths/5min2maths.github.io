@@ -3115,7 +3115,7 @@ function previewHtml(v, spec) {
   const t = Expr.parse(spec && spec.kind === "set" ? setInput(v) : v, spec && spec.trigKeys ? { deg: true } : undefined), val = Expr.vars(t).size || t.t === "list" ? "" : Expr.evaluate(t);
   /* 25.11 soir (revue d'un testeur) : pas de « ≈ 20 » sous un simple nombre. */
   const plain = /^-?\d+([.,]\d+)?$/.test(v.replace(/\s|'/g, ""));
-  return "\\(" + Expr.tex(t) + "\\)" + (val !== "" && isFinite(val) && !plain && !(spec && (spec.final || spec.sci)) ? `<span class="val">≈ ${String(+val.toPrecision(8)).replace(".", ",")}</span>` : "");
+  return "\\(" + Expr.tex(t) + "\\)" + (val !== "" && isFinite(val) && !plain && !(spec && (spec.final || spec.sci || spec.arr)) /* 16.12 : arrondi exigé (spec.arr) : l'aperçu ne donne pas la réponse */ ? `<span class="val">≈ ${String(+val.toPrecision(8)).replace(".", ",")}</span>` : "");
 }
 function previewOf(inp, prev, spec) {
   const v = inp.value.trim();

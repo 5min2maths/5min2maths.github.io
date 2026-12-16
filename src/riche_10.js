@@ -2997,6 +2997,104 @@
       "Plan : aire, côté du carré, puis les deux périmètres. Aire : " + M(a + " \\cdot " + b + " = " + D(a * b)) + " m² ; côté du carré " + M("\\sqrt{" + D(a * b) + "} = " + c) + " m ; périmètres " + M("2 \\cdot (" + a + " + " + b + ") = " + Pr) + " m et " + M("4 \\cdot " + c + " = " + Pc) + " m ; différence " + M(Pr + " - " + Pc + " = " + (Pr - Pc)) + " m.",
       [GS("Plan : aire commune (en m²) ?", a * b, M(a + " \\cdot " + b + " = " + D(a * b)) + "."), GS("Côté du champ carré (en m) ?", c, M("\\sqrt{" + D(a * b) + "} = " + c) + "."), GS("Périmètre du rectangle (en m) ?", Pr, M("2 \\cdot (" + a + " + " + b + ") = " + Pr) + "."), GS("Combien de mètres de moins ?", Pr - Pc, M(Pr + " - " + Pc + " = " + (Pr - Pc)) + ".")],
       [TR(Pc, "C'est le périmètre du carré ; on demande la différence avec le rectangle."), TR(Pr, "C'est le périmètre du rectangle ; on demande la différence."), TR(a + b - 2 * c, "Un périmètre compte chaque côté : il y a deux longueurs et deux largeurs.")]); };
+  // ---------- 16.12 soir (/contenu, vrais N3 10e : critère 3 du MUST, ≥ 3 par notion) : problèmes à plusieurs étapes, 1re étape = un plan ----------
+  const Hn = (q, h) => { if (q) q.hint = h; return q; };
+  const hmn = (t) => (t >= 60 ? Math.floor(t / 60) + " h" + (t % 60 ? " " + (t % 60) + " min" : "") : t + " min");
+  /* echelle (sans aire : hors 10e, HORS_CO) : place libre le long d'un mur dessiné sur un plan ; durée d'un sentier lu sur une carte */
+  const planMeubles = () => { const n = pk([20, 50]), L = pk([4, 4.5, 5, 5.5, 6]), a = r6((L * 100) / n), m1 = pk([1.2, 1.6, 1.8]), m2 = pk([1.4, 2, 2.1]), tot = r6(m1 + m2), r = r6(L - tot); if (r < 0.4) return null;
+    return Hn(V("plan-meubles", "Sur un plan à l'échelle " + M("1\\,:\\," + n) + ", le long mur d'une chambre mesure " + M(D(a)) + " cm. On y place, l'une à côté de l'autre, une armoire de " + M(D(m1)) + " m et un lit de " + M(D(m2)) + " m de long. Quelle longueur de mur reste libre (en m) ?", r,
+      "Plan : longueur réelle du mur, place prise par les meubles, puis la différence. " + M(D(a) + " \\cdot " + n + " = " + D(L * 100)) + " cm = " + M(D(L)) + " m ; meubles " + M(D(m1) + " + " + D(m2) + " = " + D(tot)) + " m ; libre " + M(D(L) + " - " + D(tot) + " = " + D(r)) + " m.",
+      [GS("Longueur réelle du mur (en m) ?", L, M(D(a) + " \\cdot " + n + " = " + D(L * 100)) + " cm = " + M(D(L)) + " m."), GS("Place prise par les deux meubles (en m) ?", tot, M(D(m1) + " + " + D(m2) + " = " + D(tot)) + " m."), GS("Longueur libre (en m) ?", r, M(D(L) + " - " + D(tot) + " = " + D(r)) + " m.")],
+      [TR(r6(a - tot), "Tu as mélangé le plan (en cm) et la réalité (en m) : passe d'abord le mur à sa vraie longueur."), TR(r6(L * 100 - tot), "La longueur réelle du mur est en cm : convertis-la en m avant de soustraire."), TR(L, "C'est la longueur du mur ; retire la place des meubles.")]),
+      "Passe d'abord le mur du plan à la réalité, en mètres."); };
+  const carteTemps = () => { const c = pk([12, 14, 16, 18, 20, 24]), v = pk([3, 4, 5, 6]), km = c / 4, mn = (km / v) * 60; if (!Number.isInteger(mn)) return null;
+    return Hn(V("carte-temps", "Sur une carte à l'échelle " + M("1\\,:\\," + D(25000)) + ", un sentier mesure " + M(c) + " cm. Une randonneuse marche à " + M(v) + " km/h. Combien de minutes lui faut-il pour le parcourir ?", mn,
+      "Plan : longueur réelle, en km, puis la durée. " + M(c + " \\cdot " + D(25000) + " = " + D(c * 25000)) + " cm = " + M(D(km)) + " km ; " + M(D(km) + " \\div " + v + " = " + D(r6(km / v))) + " h, soit " + M(mn) + " min.",
+      [GS("Longueur réelle du sentier (en cm) ?", c * 25000, M(c + " \\cdot " + D(25000) + " = " + D(c * 25000)) + " cm."), GS("En km ?", km, M(D(km)) + " km (1 km = 100'000 cm)."), GS("Durée (en min) ?", mn, M(D(km) + " \\div " + v + " = " + D(r6(km / v))) + " h = " + M(mn) + " min.")],
+      [TR(r6(km / v), "C'est la durée en heures ; on la demande en minutes."), TR(r6((c / v) * 60), "Tu as utilisé la longueur sur la carte : passe d'abord à la longueur réelle."), TR(r6(km * v * 60), "Durée = distance ÷ vitesse.")]),
+      "Quelle est la longueur réelle du sentier, en km ? La durée vient ensuite."); };
+  /* fracmul : capacité d'un réservoir (fraction d'une fraction, puis problème inverse) */
+  const reservoir = () => { const [fn, fd] = pk([[3, 4], [2, 3], [4, 5], [5, 6]]), [un, ud] = pk([[1, 3], [2, 5], [1, 4], [3, 8]]), C = fd * ud * R.int(1, 4) * (fd * ud < 20 ? 2 : 1), used = (C * fn * un) / (fd * ud), rest = (C * fn) / fd - used;
+    if (!Number.isInteger(rest) || C > 400) return null;
+    const fu = (fn * un) / (fd * ud), fr = (fn * (ud - un)) / (fd * ud);
+    return Hn(V("reservoir", "Un réservoir est rempli aux " + M(F(fn, fd)) + " de sa capacité. On utilise les " + M(F(un, ud)) + " de l'eau qu'il contient. Il reste alors " + M(rest) + " L. Quelle est la capacité du réservoir (en L) ?", C,
+      "Plan : fraction de la capacité utilisée, fraction qui reste, puis la capacité. Utilisé : " + M(F(fn, fd) + " \\cdot " + F(un, ud) + " = " + F(fn * un, fd * ud)) + " ; reste : " + M(F(fn, fd) + " - " + F(fn * un, fd * ud) + " = " + F(fn * (ud - un), fd * ud)) + " de la capacité ; capacité " + M(rest + " \\div " + F(fn * (ud - un), fd * ud) + " = " + C) + " L.",
+      [GS("Quelle fraction de la capacité utilise-t-on ?", fu, M(F(fn, fd) + " \\cdot " + F(un, ud) + " = " + F(fn * un, fd * ud)) + "."), GS("Quelle fraction de la capacité reste-t-il ?", fr, M(F(fn, fd) + " - " + F(fn * un, fd * ud) + " = " + F(fn * (ud - un), fd * ud)) + "."), GS("Capacité (en L) ?", C, M(rest + " \\div " + F(fn * (ud - un), fd * ud) + " = " + C) + " L.")],
+      [TR(r6(rest + used), "C'est l'eau qu'il y avait avant d'en utiliser ; le réservoir n'était rempli qu'aux " + fn + "/" + fd + " : ce n'est pas la capacité."), TR(r6((rest * fd) / fn), "Une partie de l'eau a été utilisée : il ne reste pas les " + fn + "/" + fd + " de la capacité.")]),
+      "Quelle fraction de la capacité utilise-t-on ? Puis quelle fraction reste-t-il ?"); };
+  /* grandmanq : clôture d'un jardin (largeur à retrouver, périmètre, ouverture) */
+  const jardinClot = () => { const L = pk([10, 12, 14, 15, 16, 18]), l = R.int(5, L - 3), p = pk([1, 1.5, 2, 3]), A = L * l, P = 2 * (L + l), c = r6(P - p);
+    return Hn(V("jardin-cloture", "Un jardin rectangulaire a une longueur de " + M(L) + " m et une aire de " + M(A) + " m². On l'entoure d'une clôture, en laissant une ouverture de " + M(D(p)) + " m pour le portail. Quelle longueur de clôture faut-il (en m) ?", c,
+      "Plan : largeur, périmètre, puis on retire l'ouverture. Largeur " + M(A + " \\div " + L + " = " + l) + " m ; périmètre " + M("2 \\cdot (" + L + " + " + l + ") = " + P) + " m ; clôture " + M(P + " - " + D(p) + " = " + D(c)) + " m.",
+      [GS("Largeur du jardin (en m) ?", l, M(A + " \\div " + L + " = " + l) + " m."), GS("Périmètre du jardin (en m) ?", P, M("2 \\cdot (" + L + " + " + l + ") = " + P) + " m."), GS("Longueur de clôture (en m) ?", c, M(P + " - " + D(p) + " = " + D(c)) + " m.")],
+      [TR(P, "N'oublie pas de retirer l'ouverture du portail."), TR(r6(L + l - p), "Le périmètre compte deux longueurs et deux largeurs."), TR(r6(A - p), "Une aire n'est pas une longueur : trouve d'abord la largeur.")]),
+      "Il manque une dimension du jardin : trouve-la avec l'aire."); };
+  /* polyreg : périmètre d'un bassin à partir de son angle intérieur (inverse : angle au centre, nombre de côtés) */
+  const bassinPoly = () => { const [n, ai] = pk([[5, 108], [6, 120], [8, 135], [9, 140], [10, 144], [12, 150]]), s = pk([0.8, 1.2, 1.5, 2.5, 3]), P = r6(n * s), ac = 180 - ai;
+    return Hn(V("bassin-poly", "Un bassin a la forme d'un polygone régulier dont chaque angle intérieur mesure " + M(ai + "°") + ". Chacun de ses côtés mesure " + M(D(s)) + " m. Quel est le périmètre du bassin (en m) ?", P,
+      "Plan : angle au centre, nombre de côtés, puis le périmètre. Angle au centre " + M("180° - " + ai + "° = " + ac + "°") + " ; " + M("360° \\div " + ac + "° = " + n) + " côtés ; périmètre " + M(n + " \\cdot " + D(s) + " = " + D(P)) + " m.",
+      [GS("Angle au centre (en °) ?", ac, M("180° - " + ai + "° = " + ac + "°") + "."), GS("Nombre de côtés ?", n, M("360° \\div " + ac + "° = " + n) + "."), GS("Périmètre (en m) ?", P, M(n + " \\cdot " + D(s) + " = " + D(P)) + " m.")],
+      [TR(r6(ac * s), "L'angle au centre n'est pas le nombre de côtés : combien de fois tient-il dans 360° ?"), TR(r6((360 / ai) * s), "On divise 360° par l'angle au CENTRE (180° − angle intérieur), pas par l'angle intérieur."), TR(n, "C'est le nombre de côtés ; on demande le périmètre.")]),
+      "Angle intérieur et angle au centre d'un polygone régulier se complètent à 180° : commence par l'angle au centre."); };
+  /* puiss : colonie de bactéries qui double (nombre de doublements, puis init · 2^n) */
+  const bacteries = () => { const per = pk([15, 20, 30]), n = R.int(5, 10), init = pk([3, 5, 6]), v = init * 2 ** n, T = per * n;
+    return Hn(V("bacteries", "Une colonie de " + M(init) + " bactéries double toutes les " + M(per) + " minutes. Combien de bactéries y a-t-il au bout de " + hmn(T) + " ?", v,
+      "Plan : nombre de doublements, puis la puissance de 2. " + M(T + " \\div " + per + " = " + n) + " doublements ; " + M(init + " \\cdot 2^{" + n + "} = " + init + " \\cdot " + D(2 ** n) + " = " + D(v)) + ".",
+      [GS("Combien de doublements en " + hmn(T) + " ?", n, M(T + " \\div " + per + " = " + n) + "."), GS("Combien vaut " + M("2^{" + n + "}") + " ?", 2 ** n, M(D(2 ** n)) + "."), GS("Nombre de bactéries ?", v, M(init + " \\cdot " + D(2 ** n) + " = " + D(v)) + ".")],
+      [TR(init * 2 * n, "Doubler " + n + " fois, c'est multiplier par 2 · 2 · … · 2 = 2^" + n + ", pas par 2 · " + n + "."), TR((2 * init) ** n, "Seul le 2 est à la puissance : " + init + " · 2^" + n + ", pas (" + init + " · 2)^" + n + "."), TR(2 ** n, "N'oublie pas les " + init + " bactéries du départ.")]),
+      "Compte d'abord combien de fois la colonie double pendant cette durée."); };
+  /* reduire : avoirs de trois enfants (écrire chaque expression, puis réduire la somme) */
+  const freres = () => { const k = pk([2, 3]), b = R.int(3, 9), c = R.int(1, b - 1), C1 = b - c, C2 = 2 * b - c, K = 2 * k + 1; if (!C1 || !C2) return null;
+    const ex = (a, z) => a + "*x" + (z < 0 ? "-" + -z : "+" + z), tx = (a, z) => (a === 1 ? "" : a) + "x" + sg10(z);
+    return Hn(QE("Léo a " + M("x") + " francs. Noé a " + M(b) + " francs de plus que " + (k === 2 ? "le double" : "le triple") + " de Léo. Mia a " + M(c) + " francs de moins que Noé. Exprime, réduite, la somme d'argent des trois enfants.", ex(K, C2),
+      "Plan : l'avoir de chacun, puis la somme. Noé : " + M(tx(k, b)) + " ; Mia : " + M(tx(k, b) + " - " + c + " = " + tx(k, C1)) + " ; somme : " + M("x + (" + tx(k, b) + ") + (" + tx(k, C1) + ") = " + tx(K, C2)) + ".",
+      { ctx: "freres", guide: [tGX("Avoir de Noé :", ex(k, b), M(tx(k, b)) + ".", "reduced"), tGX("Avoir de Mia, réduit :", ex(k, C1), M(tx(k, b) + " - " + c + " = " + tx(k, C1)) + ".", "reduced"), tGX("Somme des trois, réduite :", ex(K, C2), M(tx(K, C2)) + ".", "reduced")],
+        traps: [tTX(ex(K, 2 * b + c), "Mia a " + c + " francs de MOINS que Noé : on soustrait."), tTX(ex(2 * k, C2), "N'oublie pas l'argent de Léo (x)."), tTX(ex(k + 2, C2), (k === 2 ? "Le double" : "Le triple") + " de Léo, c'est " + k + "x.")] }),
+      "Écris d'abord l'avoir de Noé avec x, puis celui de Mia."); };
+  /* sci : épaisseur d'une feuille, pousse d'un cheveu, plus grande de trois mesures (convertir, puis écrire en notation scientifique) */
+  const feuille = () => { const [n, e] = pk([[500, 4], [500, 6], [500, 7], [250, 3], [200, 3], [400, 6]]), cm = r12(e / n), m = r12(cm / 100), [mm, ee] = nrm(m);
+    return Hn(Vsci("feuille", "Une rame de " + M(n) + " feuilles de papier est épaisse de " + M(e) + " cm. Quelle est l'épaisseur d'une feuille, en mètres ? Réponds en notation scientifique.", m,
+      "Plan : une feuille en cm, en m, puis la notation scientifique. " + M(e + " \\div " + n + " = " + D(cm)) + " cm = " + M(D(m)) + " m = " + M(Sc(mm, ee)) + " m.",
+      [GS("Épaisseur d'une feuille (en cm) ?", cm, M(e + " \\div " + n + " = " + D(cm)) + " cm."), GS("En mètres (nombre décimal) ?", m, M(D(cm) + " \\div 100 = " + D(m)) + " m."), GSci("En notation scientifique ?", m, M(Sc(mm, ee)) + " m.")],
+      [TR(cm, "C'est l'épaisseur en cm ; on la demande en mètres."), TR(r12((e * n) / 100), "On partage l'épaisseur entre les feuilles : on divise."), TR(r12(cm / 1000), "1 m = 100 cm (pas 1'000).")]),
+      "Partage d'abord l'épaisseur de la rame entre ses feuilles."); };
+  const cheveu = () => { const [p, j] = pk([[0.4, 365], [0.3, 30], [0.5, 30], [0.4, 30], [0.35, 100], [0.5, 365]]), mmv = r6(p * j), m = r12(mmv / 1000), [mm, ee] = nrm(m);
+    return Hn(Vsci("cheveu-pousse", "Un cheveu pousse d'environ " + M(D(p)) + " mm par jour. De combien pousse-t-il en " + M(j) + " jours ? Réponds en mètres, en notation scientifique.", m,
+      "Plan : pousse en mm, en m, puis la notation scientifique. " + M(D(p) + " \\cdot " + j + " = " + D(mmv)) + " mm = " + M(D(m)) + " m = " + M(Sc(mm, ee)) + " m.",
+      [GS("Pousse en " + j + " jours (en mm) ?", mmv, M(D(p) + " \\cdot " + j + " = " + D(mmv)) + " mm."), GS("En mètres (nombre décimal) ?", m, M(D(mmv) + " \\div 1000 = " + D(m)) + " m."), GSci("En notation scientifique ?", m, M(Sc(mm, ee)) + " m.")],
+      [TR(mmv, "C'est la pousse en mm ; on la demande en mètres."), TR(r12(mmv / 100), "1 m = 1'000 mm (pas 100)."), TR(r12(p / 1000), "C'est la pousse d'UN jour ; multiplie par le nombre de jours.")]),
+      "Calcule d'abord la pousse totale en mm, puis convertis."); };
+  const plusGrand = () => { const ms = [2, 3, 4, 5, 6, 7].sort(() => R.rand() - 0.5).slice(0, 3), [ma, mb, mc] = ms, vb = r12(mb * 1e-4), vc = r12(mc * 1e-4), va = r12(ma * 1e-4), mx = Math.max(ma, mb, mc), v = r12(mx * 1e-4);
+    return Hn(Vsci("plus-grand", "Trois fils ont pour épaisseurs " + M("a = " + Sc(ma, -4) + "\\ \\text{m}") + ", " + M("b = " + D(mb / 10) + "\\ \\text{mm}") + " et " + M("c = " + Sc(mc, -2) + "\\ \\text{cm}") + ". Quelle est la plus grande ? Donne-la en mètres, en notation scientifique.", v,
+      "Plan : tout en mètres, puis comparer. " + M("b = " + D(mb / 10) + "\\ \\text{mm} = " + Sc(mb, -4)) + " m ; " + M("c = " + Sc(mc, -2) + "\\ \\text{cm} = " + Sc(mc, -4)) + " m ; la plus grande : " + M(Sc(mx, -4)) + " m.",
+      [GSci("Tout en mètres. b en m ?", vb, M(Sc(mb, -4)) + " m (1 mm = " + M("10^{-3}") + " m)."), GSci("c en m ?", vc, M(Sc(mc, -4)) + " m (1 cm = " + M("10^{-2}") + " m)."), GSci("La plus grande, en m ?", v, M(Sc(mx, -4)) + " m.")],
+      [...[va, vb, vc].filter((x) => x !== v).map((x) => TR(x, "Ce n'est pas la plus grande : compare les trois en mètres.")), TR(r12(mb / 10), "b est en mm : convertis-la en m."), TR(r12(mc * 1e-2), "c est en cm : convertis-la en m.")]),
+      "Pour comparer, écris les trois épaisseurs dans la même unité : le mètre."); };
+  const coeurAn = () => { const b = pk([60, 65, 70, 75, 80]), h = b * 60, j = h * 24, an = j * 365, [mm, ee] = nrm(an);
+    return Hn(Vsci("coeur-annee", "Au repos, un cœur bat environ " + M(b) + " fois par minute. Combien de battements fait-il en une année de " + M(365) + " jours ? Réponds en notation scientifique.", an,
+      "Plan : par heure, par jour, puis par année. " + M(b + " \\cdot 60 = " + D(h)) + " ; " + M(D(h) + " \\cdot 24 = " + D(j)) + " ; " + M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".",
+      [GS("Battements en une heure ?", h, M(b + " \\cdot 60 = " + D(h)) + "."), GS("En un jour ?", j, M(D(h) + " \\cdot 24 = " + D(j)) + "."), GSci("En une année, en notation scientifique ?", an, M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".")],
+      [TR(b * 24 * 365, "Il y a 60 minutes dans une heure : multiplie aussi par 60."), TR(j, "C'est le nombre de battements en un jour ; on demande une année."), TR(h * 365, "Il y a 24 heures dans un jour : multiplie aussi par 24.")]),
+      "Compte d'abord les battements en une heure, puis en un jour."); };
+  /* tabval : deux offres (écart par heure, écart de départ, durée) ; deux carrés (aire x², problème inverse) ; deux chutes (d = 5t²) */
+  const offresKayak = () => { const a = pk([4, 5, 6]), d = pk([2, 3]), h = R.int(3, 8), base = r6(d * h), b = r6(a + d);
+    return Hn(V("kayak", "Location de kayak. Offre A : " + M(D(base)) + " fr. de base, puis " + M(a) + " fr. par heure. Offre B : " + M(D(b)) + " fr. par heure, sans base. Pour quelle durée (en heures) les deux offres coûtent-elles la même chose ?", h,
+      "Plan : B coûte " + M(D(d)) + " fr. de plus par heure ; A part avec " + M(D(base)) + " fr. d'avance ; l'écart est rattrapé après " + M(D(base) + " \\div " + D(d) + " = " + h) + " h (contrôle : " + M(D(base) + " + " + a + " \\cdot " + h + " = " + D(r6(b * h))) + " fr. des deux côtés).",
+      [GS("De combien l'offre B coûte-t-elle de plus que A, par heure (fr.) ?", d, M(D(b) + " - " + a + " = " + D(d)) + "."), GS("Écart de prix au départ, pour 0 h (fr.) ?", base, M(D(base)) + " (la base de A)."), GS("Après combien d'heures l'écart est-il rattrapé ?", h, M(D(base) + " \\div " + D(d) + " = " + h) + " h.")],
+      [TR(r6(base / a), "Divise l'écart de départ par la DIFFÉRENCE des prix horaires, pas par le prix horaire de A."), TR(r6(base / b), "Divise l'écart de départ par la DIFFÉRENCE des prix horaires."), TR(r6(b * h), "C'est le prix commun ; on demande la durée.")]),
+      "Fais un tableau de valeurs des deux prix pour 0 h, 1 h, 2 h… : de combien l'écart change-t-il chaque heure ?"); };
+  const deuxCarres = () => { const k = pk([2, 3]), x = R.int(2, 7), D0 = (k * k - 1) * x * x;
+    return Hn(V("deux-carres", "L'aire d'un carré de côté " + M("x") + " (en m) est " + M("f(x) = x^2") + ". Un deuxième carré a un côté " + (k === 2 ? "deux" : "trois") + " fois plus long. Son aire dépasse celle du premier de " + M(D0) + " m². Quel est le côté du premier carré (en m) ?", x,
+      "Plan : l'aire du grand carré est " + M("(" + k + "x)^2 = " + k * k + "x^2") + " ; l'écart vaut " + M(k * k - 1 + "x^2 = " + D0) + ", donc " + M("x^2 = " + x * x) + " et " + M("x = " + x) + " m.",
+      [GS("L'aire du grand carré vaut combien de fois " + M("x^2") + " ?", k * k, M("(" + k + "x)^2 = " + k * k + "x^2") + "."), GS("Donc " + M(k * k - 1 + "x^2 = " + D0) + " : " + M("x^2") + " = ?", x * x, M(D0 + " \\div " + (k * k - 1) + " = " + x * x) + "."), GS("Côté " + M("x") + " (en m) ?", x, M("\\sqrt{" + x * x + "} = " + x) + ".")],
+      [TR(x * x, "C'est x² ; on demande le côté x."), TR(r6(D0 / (k - 1)), "Si le côté est multiplié par " + k + ", l'aire est multipliée par " + k * k + ", pas par " + k + "."), TR(k * x, "C'est le côté du grand carré.")]),
+      "Écris l'aire du grand carré avec x : son côté vaut " + k + "x."); };
+  const chuteDeux = () => { const t1 = pk([3, 4, 5]), t2 = R.int(1, t1 - 1), d1 = 5 * t1 * t1, d2 = 5 * t2 * t2, df = d1 - d2;
+    return Hn(V("chute-deux", "Un caillou lâché sans vitesse tombe de " + M("d = 5t^2") + " mètres en " + M("t") + " secondes. Lâché du haut d'un pont, il touche l'eau au bout de " + M(t1) + " s. On le lâche ensuite d'une fenêtre de la pile du pont, " + M(df) + " m plus bas. Au bout de combien de secondes touche-t-il l'eau ?", t2,
+      "Plan : hauteur du pont, hauteur de la fenêtre, puis la durée. Pont : " + M("5 \\cdot " + t1 + "^2 = " + d1) + " m ; fenêtre : " + M(d1 + " - " + df + " = " + d2) + " m ; " + M("5t^2 = " + d2) + ", " + M("t^2 = " + t2 * t2) + ", " + M("t = " + t2) + " s.",
+      [GS("Hauteur du pont au-dessus de l'eau (en m) ?", d1, M("5 \\cdot " + t1 + "^2 = " + d1) + " m."), GS("Hauteur de la fenêtre au-dessus de l'eau (en m) ?", d2, M(d1 + " - " + df + " = " + d2) + " m."), GS("Durée de la chute (en s) ?", t2, M("5t^2 = " + d2) + ", " + M("t^2 = " + t2 * t2) + ", " + M("t = " + t2) + ".")],
+      [TR(t2 * t2, "C'est t² ; prends encore la racine."), TR(r6(Math.sqrt(df / 5)), "C'est la durée pour tomber de " + df + " m ; la fenêtre est à " + d2 + " m de l'eau."), TR(r6((t1 * d2) / d1), "Le temps n'est pas proportionnel à la hauteur : passe par d = 5t².")]),
+      "La hauteur du pont se calcule avec la durée de la première chute."); };
   // ---------- recomposition, notion par notion ----------
   grille10("pythfig", { 1: ["1:portail", "1:ecran", "1:rect", "1:diag-face"],
     2: ["1:losange-carreau|losange-vitrail|losange-panneau", "2:rect-exact", "2:carre", "2:isocele", "2:equi", "2:cyl-baton", "2:pave|cube", "2:trapeze-rect", "2:armoire", "2:poutre", "2:isocele-aire"],
@@ -3009,13 +3107,13 @@
     3: ["3:terrain", "3:echelle-glisse", "3:jogging", "3:hauteur-angle-droit", "2:tyrolienne", "2:parc", rt(hypAngles), rt(hypEgFausse)] }, true);
   grille10("grandmanq", { 1: ["1:tri-haut", "1:rect-larg", "1:carre-cote", "1:r-perim", "2:losange-diag"],
     2: ["1:rect-double", "2:trap-haut", "2:para-base", "2:rect-perim", "3:tri-meme-aire"],
-    3: ["3:r-aire", "3:rect-perim-aire", "3:para-meme-aire", "3:trap-base", rt(gmDalles), rt(gmCadre), rt(gmMur)] }, true); /* 11.12 soir (enseignant) : N2 et N3 se valaient, r-aire (racine) au N3 seulement, tri-meme-aire au N2 */
+    3: ["3:r-aire", "3:rect-perim-aire", "3:para-meme-aire", "3:trap-base", rt(gmDalles), rt(gmCadre), rt(gmMur), rt(jardinClot)] }, true); /* 11.12 soir (enseignant) : N2 et N3 se valaient, r-aire (racine) au N3 seulement, tri-meme-aire au N2 */
   grille10("airelat", { 1: ["1:prisme-tri", "1:pave-tot", "1:cyl-lat-pi3", "1:lat-cube", "1:lat-formule|formule-cyl"],
     2: ["1:crayon", "1:cyl-lat", "2:peinture|murs", "2:etiquette", "2:cyl-lat-d", "2:prisme-tot", "2:rouleau", "2:cyl-lat-h", "3:cyl-tot", "3:cyl-tot-d"],
     3: ["3:pot", "3:lat-h", "3:emballage", rt(cylTotH), rt(mursPots)] }, true); /* 16.12 (lecture 10e ch. 4) : diamètre → rayon, murs et prisme refaisaient le N2 → N2 ; N3 inverse et chantier ; aire latérale au dixième (π, calculatrice) → N2 */
   grille10("polyreg", { 1: ["1:centre", "1:rapporteur", "1:roue", "1:carre-inscrit|hexagone-compas", "1:construire"],
     2: ["1:centre-nom", "1:interieur", "2:deduction", "2:somme", "2:carre-diagonale", "2:triangle-un-sur-deux", "2:hexagone-diametre|hexagone-perimetre", "2:possible", "2:n-centre"],
-    3: ["3:aire-apotheme", "3:pavage", "3:n-somme", "3:n-interieur", "3:deduction"] }, true);
+    3: ["3:aire-apotheme", "3:pavage", "3:n-somme", "3:n-interieur", "3:deduction", rt(bassinPoly)] }, true);
   grille10("disque", { 1: ["1:pi3-perim", rt(pi3Aire), "1:sect-quart|arc-quart", "1:formule-aire|formule-perim|formule-arc|formule-secteur"], /* 16.12 : N1 de tête (π = 3) ; au centième = calculatrice → N2 (grille, décision 3) */
     2: ["1:c-rayon|a-rayon|c-diam", "1:roue", "1:demi-cercle", "1:rayon", "1:arc-fraction|sect-part", "2:demi-disque", "2:arc-horloge", "2:coins", "2:a-diam", "2:arroseur", "2:rayon-aire", "2:arc|secteur", "2:c-inverse", "2:parts", "2:arc-rayon", "2:a-perim", "3:sect-pi3|arc-pi3", "2:roue-dist", "2:erreur", "2:a-double"],
     3: ["3:a-prix", "3:tours", "3:secteur-angle", "3:sect-rayon", "3:arc-piste", "3:perim-secteur", "3:arc-angle", "3:sect-reste", "3:couronne", "3:demi-disque-perim"] }, true);
@@ -3033,7 +3131,7 @@
     3: ["3:prisme-h", "3:tuyau", "3:cyl-litres", "3:cyl-h", "3:cyl-r", rt(tenteH)] }, true); /* 16.12 (lecture 10e ch. 4, grave 1) : tente, trapèze et prisme rectangle refaisaient le N2 → N2 ; N3 tente à l'envers ; cylindre au dixième (calculatrice) → N2 */
   grille10("echelle", { 1: ["1:agrandi", rt(planCm), rt(reelPlan), rt(echLue)],
     2: ["1:plan-mur", "1:reel-carte", "1:trouver-n1", "2:erreur", "2:trouver-n", "2:carte-reel", "2:reel-maquette|maquette-reel"],
-    3: ["3:maquette-n", "3:deux-cartes", "3:echelle-agrandi", "3:plan"] });
+    3: ["3:maquette-n", "3:deux-cartes", "3:echelle-agrandi", "3:plan", rt(planMeubles), rt(carteTemps)] });
   tech("echelle", 0, "plan-cm"); tech("echelle", 1, "plan-reel-cm"); tech("echelle", 2, "echelle-lue");
   grille10("pente", { 1: ["1:droite", "1:toboggan", "1:pente-route", "1:denivele"],
     2: ["1:horiz-simple", "2:chemin", "2:rampe", "2:erreur-km", "2:gravir", "2:descente", "2:comparer"],
@@ -3057,14 +3155,14 @@
     2: ["2:compte-n", "2:rac-estimer", "2:ranger", "2:rac-somme", "2:dixieme", "2:entre-racines", "2:ranger-mixte", "2:ranger-eval", "2:rac-decimal"],
     3: ["3:compte-n", "3:entre-racines", "3:plus-grand-n", "3:dixieme", "3:ranger-eval"] });
   grille10("sci", { 1: ["1:grand", "1:versdec", "1:petit", "1:lune|cheveu|dist|pop|bacterie|coeur|virus"],
-    2: ["2:comparer", "2:renorm", "2:km6|dist-km", "2:nm|um|mg", "2:egales", "3:renorm-petit", "3:somme"],
-    3: ["3:km3|km2", "3:dm3|cm3|mm2|cm2"] }); /* 16.12 (lecture 10e ch. 6) : « combien d'écritures égales » = même forme qu'au N2, N2 seulement */
+    2: ["2:comparer", "2:renorm", "2:km6|dist-km", "2:nm|um|mg", "2:egales", "3:renorm-petit", "3:somme", "3:km3|km2", "3:dm3|cm3|mm2|cm2"],
+    3: [rt(feuille), rt(cheveu), rt(plusGrand), rt(coeurAn)] }); /* 16.12 soir (enseignant, sci-3 renorm-petit « pas niveau 3, 2 au max ») : calculs nus (renormaliser, convertir une unité) = N2 ; N3 = problèmes (convertir, puis notation scientifique) */ /* 16.12 (lecture 10e ch. 6) : « combien d'écritures égales » = même forme qu'au N2, N2 seulement */
   grille10("scicalc", { 1: ["1:prod", "1:quot", "1:ordi|dechets|abeilles|fibre"],
     2: ["1:prod-renorm", "2:quot-renorm", "2:prodneg", "2:erreur", "2:feuille|gouttes|sable|globules", "3:carre", "3:lumiere|riz", "3:abeille|terrelune|fourmi"],
     3: ["3:frac", "3:billets", rt(sang), rt(lumMin)] }); /* 16.12 (lecture 10e ch. 6) : une division (combien de fois plus lourd, durée en s) = N2 ; N3 = deux étapes dont une conversion */
   grille10("fracmul", { 1: ["1:division", "1:entierx", "1:produit", "1:sentier|cantine|velo"],
     2: ["2:signes", "2:parentier", "2:eval-div", "2:erreur", "2:ruban|bouteilles|recette", "3:escargot"],
-    3: ["3:parendiv", "3:heritage", "3:priofrac", "3:etagee"] });
+    3: ["3:parendiv", "3:heritage", "3:priofrac", "3:etagee", rt(reservoir)] });
   grille10("eq1", { 1: ["1:simple", "1:negatif", "1:deuxcotes", "1:qcm-solution", "1:equiv-etape"],
     2: ["1:fraction", "1:balance", "1:paren-droite", "2:pense-nombre", "2:coef-decimal|decimaux", "2:parentheses|moins-paren", "2:carres-simples", "2:erreur", "2:balance-2", "3:coef-fraction"],
     3: ["3:parametre", "3:perimetre", "3:tarifs", "3:paren3|decparen", "3:dec-deuxparen|carres-deux", "3:indeterminee|impossible"] });
@@ -3085,7 +3183,7 @@
   tech("distrib", 2, "aire-L", "prog-dev");
   grille10("reduire", { 1: ["1:lin", rt(abPos), rt(x2Pos), rt(troisPos)],
     2: ["1:ab", "1:x2", "1:trois", "2:desordre", "2:xy", "2:decimaux", "2:prod-reduire", "3:erreur", "3:a2b", "3:deg-haut", "3:fractions"],
-    3: [rt(perimRed), rt(redTrou), rt(perimDiff), rt(progRed)] }); /* 16.12 (lecture 10e ch. 7, grave 3) : réductions plus longues = N2 ; N3 = écrire l'expression (texte, figure), puis réduire */
+    3: [rt(perimRed), rt(redTrou), rt(perimDiff), rt(progRed), rt(freres)] }); /* 16.12 (lecture 10e ch. 7, grave 3) : réductions plus longues = N2 ; N3 = écrire l'expression (texte, figure), puis réduire */
   tech("reduire", 0, "trois-pos", "perim-red", "red-trou"); tech("reduire", 1, "x2-pos"); tech("reduire", 2, "ab-pos");
   grille10("monomes", { 1: ["1:simple", "1:exposants", "1:vocab-partie|vocab-coef|vocab-degre"],
     2: ["1:carre", "1:signe", "2:eval-trois", "2:trois", "2:vocab-semblables", "2:erreur", "2:deuxlettres", "2:vocab-degre-produit", rt(monoVol), rt(cubeMono)],
@@ -3097,16 +3195,17 @@
   tech("litconv", 1, "equiv-trou");
   grille10("tabval", { 1: ["1:lire-image", "1:affine", "1:carre", "1:ax2", "1:point-graphe|forme-graphe"],
     2: ["1:lire-antecedent", "1:tableau", "2:tableau-lu", "2:sens-parabole", "2:location", "2:ax2-neg", "2:second-degre", "2:deux-antecedents", "2:antecedent", "3:produit"],
-    3: ["3:antecedent-hors", "3:chute", "3:prolonger", "3:ax2-ante", "3:trouver-a"] });
+    3: ["3:antecedent-hors", "3:chute", "3:prolonger", "3:ax2-ante", "3:trouver-a", rt(offresKayak), rt(deuxCarres), rt(chuteDeux)] });
   grille10("affine", { 1: ["1:b-lu", "1:image-lue", "1:image", "1:type"],
     2: ["1:taxi|velo", "2:expression-lue", "2:antecedent", "2:pente-fraction", "2:graphe", "2:tracer"],
     3: ["3:temperature", "3:forfaits", "3:deux-points", "3:expression-fraction"] });
 
   // ---------- 16.12 (/contenu difficulté 10e) : suite de la recomposition (notions hors grille10) ----------
-  { const p3 = A10.puiss[3]; set("puiss", 3, [p3[0], p3[1], p3[2], p3[4], rt(baseChg)]); } /* lecture 10e ch. 6 : « calcule astucieusement 4² · 25² » refaisait le N2 ; N3 = changer de base */
+  { const p3 = A10.puiss[3]; set("puiss", 3, [p3[0], p3[1], p3[2], p3[4], rt(baseChg), rt(bacteries)]); } /* lecture 10e ch. 6 : « calcule astucieusement 4² · 25² » refaisait le N2 ; N3 = changer de base */
   tech("rac", 2, "rac-poteaux", "rac-perim");
   tech("carres", 2, "carre-reste", "cube-reste"); tech("monomes", 2, "mono-hauteur", "cube-mono", "boite-cubes"); tech("reduire", 0, "perim-diff", "prog-red");
   tech("scicalc", 0, "sang"); tech("scicalc", 1, "lumiere-min"); tech("puiss", 0, "base-change"); tech("vol", 2, "tente-h");
+  tech("echelle", 0, "plan-meubles", "carte-temps"); tech("fracmul", 2, "reservoir"); tech("grandmanq", 0, "jardin-cloture"); tech("polyreg", 2, "bassin-poly"); tech("puiss", 0, "bacteries"); tech("reduire", 0, "freres"); tech("sci", 0, "coeur-annee"); tech("sci", 1, "feuille", "cheveu-pousse", "plus-grand"); tech("tabval", 2, "kayak", "deux-carres", "chute-deux");
   tech("airelat", 2, "cyl-tot-h"); tech("airelat", 0, "murs-pots"); tech("disque", 1, "pi3-aire"); tech("eqverif", 1, "param-lin", "meme-solution");
 
   // ===================== installation =====================

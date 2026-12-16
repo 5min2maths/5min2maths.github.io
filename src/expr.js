@@ -443,6 +443,14 @@ function diagnose(q, input) {
   if (!isFinite(v)) return null;
   const w = spec.value, tol = (x, y) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 : 0, 1e-6 * (Math.abs(y) >= 1 ? Math.abs(y) : Math.max(Math.abs(y), 1e-300))); // relative : très petits nombres (17.11)
   { let best = null; for (const tr of q.traps || []) if (tr.v !== undefined && tol(v, tr.v) && (!best || Math.abs(v - tr.v) < Math.abs(v - best.v))) best = tr; if (best) return hit(best); }
+  /* 16.12 (lectures critiques 15.12 c10 et 16.12 11e ch. 4, faible 10, 2e signalement : pièges « 0,833333 », « 8,571428571 »
+     inatteignables) : un piège à décimales infinies est reconnu quand l'élève l'écrit arrondi ou tronqué à 2 décimales ou plus
+     (« 0,83 », « 8,57 », « 8,571 »). Seulement si le piège a plus de décimales que la réponse tapée ; change des messages, jamais un statut. */
+  { const k = ((String(input).trim().match(/[.,](\d+)$/) || [])[1] || "").length;
+    if (k >= 2) { const u = 10 ** -k; let best = null;
+      for (const tr of q.traps || []) { if (tr.v === undefined || !isFinite(tr.v) || Math.abs(tr.v - Math.round(tr.v / u) * u) <= 1e-9 * Math.max(1, Math.abs(tr.v))) continue;
+        const d = Math.abs(v - tr.v); if ((d <= u / 2 + 1e-12 || (Math.abs(v) <= Math.abs(tr.v) && d < u)) && (!best || d < Math.abs(v - best.v))) best = tr; }
+      if (best) return hit(best); } }
   /* 05.12 (lecteur critique ch. 2, n° 3 : « −3 » → « pas le signe » pour un numéro de choix) : réponse = numéro d'un choix (q.choix)
      ou comptage (q.compte) : seuls les pièges écrits pour la question ont un sens, pas les messages de calcul génériques. */
   if (q.choix || q.compte) return null;
@@ -693,6 +701,12 @@ function checkAns(spec, input) {
     const v = Expr.evaluate(tree);
     if (!isFinite(v)) return { status: "invalid", message: "Ce calcul n'a pas de valeur (division par zéro ?)." };
     if (spec.round) {
+      /* 16.12 (enseignant, planche 10e, rac-calc : « À la calculatrice, donne √3 arrondi au centième » : √3 tapé était accepté et
+         l'aperçu affichait ≈ 1,7320508) : spec.arr (Engine.finalize) = l'arrondi est la compétence : un calcul ou une valeur non
+         arrondie est redemandé sans compter faux. */
+      if (spec.arr) { const raw = String(input).replace(/[\s'’]/g, "").replace(/,/g, "."), k = Math.max(0, Math.round(-Math.log10(spec.round)));
+        if (!/^-?\d+(\.\d+)?$/.test(raw)) return { status: "form", calc: true, message: "Donne l'arrondi en chiffres (un nombre décimal), pas le calcul." };
+        if ((raw.split(".")[1] || "").length > k) return { status: "form", message: "Arrondis : garde " + (k === 0 ? "aucun chiffre" : k === 1 ? "un chiffre" : k + " chiffres") + " après la virgule." }; }
       if (Math.abs(v - spec.value) <= spec.round / 2 + 1e-9) return { status: "correct" };
       /* 26.11 soir (revue des élèves joués, n° 4 : « à 20 kg près », 150,975 au lieu de 237 traité comme un arrondi raté,
          « (au près) ») : pour une graduation d'au moins 1, « presque » = à une graduation près ; libellé avec le pas. */
