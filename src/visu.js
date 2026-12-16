@@ -867,7 +867,10 @@ VISU._h = (() => {
     const vC = (d) => d ** 3 / 3, vB = (d) => (d * d * (3 - d)) / 3; // volumes (en πr³) jusqu'à la profondeur d (en r)
     const inv = (f, v, max) => { let a = 0, b = max; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (f(c) < v) a = c; else b = c; } return (a + b) / 2; };
     const st = { p: calme() ? 400 : 0 };
-    box.innerHTML = `<p class="vz-sens">Même rayon r, même hauteur r : on compare les volumes en versant de l'eau.</p>
+    /* 16.12 (enseignant, commentaire page-archimede-cone-demi-boule-cylindre : « hauteur = r, pas évident pour les élèves, ça peut
+       induire une mauvaise mémoire de la formule du cône et du cylindre ») : cas particulier h = r dit à l'écran (titre, figure, bilan),
+       formules générales en encadré ; jamais « cône = ⅓ πr³ » seul. */
+    box.innerHTML = `<p class="vz-sens">Même rayon r et, cas particulier, une hauteur h égale au rayon : h&nbsp;=&nbsp;r. On compare les volumes en versant de l'eau.</p>
       <svg class="fig vz-fig" viewBox="0 0 320 170" role="img" aria-label="cône, cylindre et demi-boule de même rayon et même hauteur ; on verse de l'eau"></svg>
       ${ctlHtml({ lab: "Étapes", min: 0, max: 400, step: 1, val: st.p })}<div class="vz-out" aria-live="off"></div>`;
     const svg = box.querySelector("svg"), out = box.querySelector(".vz-out"), rg = box.querySelector(".vz-ctl input");
@@ -893,7 +896,7 @@ VISU._h = (() => {
       if (dB > 1e-4) { const s = Math.sqrt(Math.max(0, 1 - (1 - dB) ** 2)) * R, ys = yb - dB * R; g += `<path d="M${(x - s).toFixed(1)} ${ys.toFixed(1)} A${R} ${R} 0 0 0 ${(x + s).toFixed(1)} ${ys.toFixed(1)} A${s.toFixed(1)} ${(s * ry).toFixed(1)} 0 0 1 ${(x - s).toFixed(1)} ${ys.toFixed(1)} Z" class="vz-eau vz-niv" data-c="bol" data-d="${dB.toFixed(6)}"/>` + ell(x, ys, s, "vz-eau"); }
       g += `<path d="M${x - R} ${yt} A${R} ${R} 0 0 0 ${x + R} ${yt}" class="f-line" stroke-width="2" fill="none"/>` + ell(x, yt, R, "f-line", ' fill="none" stroke-width="2"');
       // rayon et hauteur r
-      g += L(C.cyl, yt, C.cyl + R, yt, "f-blue", 1.4) + T(C.cyl + R / 2, yt - 4, "r", "middle", 12, "f-txt f-blue") + L(C.cyl - R - 6, yt, C.cyl - R - 6, yb, "f-blue", 1.4) + T(C.cyl - R - 9, (yt + yb) / 2 + 4, "r", "end", 12, "f-txt f-blue");
+      g += L(C.cyl, yt, C.cyl + R, yt, "f-blue", 1.4) + T(C.cyl + R / 2, yt - 4, "r", "middle", 12, "f-txt f-blue") + L(C.cyl - R - 6, yt, C.cyl - R - 6, yb, "f-blue", 1.4) + T(C.cyl - R - 9, yb - 4, "h = r", "end", 12, "f-txt f-blue vz-hr");
       g += L(C.cone, yt, C.cone + R, yt, "f-blue", 1.2) + L(C.bol, yt, C.bol + R, yt, "f-blue", 1.2) + T(C.bol, yt + R / 2 + 2, "r", "middle", 11, "f-txt f-blue") + L(C.bol, yt, C.bol, yb, "f-blue", 1.2, "3 3");
       // filet d'eau versé dans le cylindre
       if (V.verse) { const sx = V.verse === "cone" ? C.cone + R * 0.6 : C.bol - R * 0.6, ex = C.cyl + (V.verse === "cone" ? -12 : 12); g += `<path d="M${sx} ${yt - 4} Q${(sx + ex) / 2} 14 ${ex} ${yt - 8} V${(yb - V.cyl * R).toFixed(1)}" class="vz-verse" fill="none"/>`; }
@@ -902,8 +905,9 @@ VISU._h = (() => {
       const f = (s) => p >= 100 * (s - 1) + 80;
       const E = ["① on remplit le cône", "② on le verse dans le cylindre : il le remplit <b>au tiers</b>", "③ on remplit la demi-boule", "④ on la verse dans le cylindre : elle remplit <b>les deux tiers</b> qui restaient"];
       const k = [1, 2, 3, 4].filter(f).length;
-      out.innerHTML = (k ? E.slice(0, k).map((t) => `<div class="small">${t}</div>`).join("") : `<div class="small muted">trois récipients vides, de même rayon r et de même hauteur r</div>`)
-        + (k >= 4 ? `<div>cylindre : πr² × r = <b>πr³</b> ; cône : <b>⅓ πr³</b> ; demi-boule : <b>⅔ πr³</b> (rapports 1 : 2 : 3)</div><div><b class="vz-v">Boule = 2 × ⅔ πr³ = ⁴⁄₃ πr³</b></div>` : "");
+      out.innerHTML = (k ? E.slice(0, k).map((t) => `<div class="small">${t}</div>`).join("") : `<div class="small muted">trois récipients vides, de même rayon r ; ici, la hauteur vaut aussi r (h = r)</div>`)
+        + (k >= 4 ? `<div>Ici h&nbsp;=&nbsp;r : cylindre πr²&nbsp;·&nbsp;h = <b>πr³</b> ; cône ⅓&nbsp;πr²&nbsp;·&nbsp;h = <b>⅓&nbsp;πr³</b> ; demi-boule : <b>⅔ πr³</b> (rapports 1 : 2 : 3)</div><div><b class="vz-v">Boule = 2 × ⅔ πr³ = ⁴⁄₃ πr³</b></div>`
+          + `<div class="vz-formules" style="margin-top:.5em;padding:.45em .65em;border:2px solid var(--gold-deep);border-radius:10px">⚠️ <b>À retenir, pour toute hauteur h</b> : cylindre <b>V&nbsp;=&nbsp;πr²h</b>, cône <b>V&nbsp;=&nbsp;⅓&nbsp;πr²h</b>. Les « πr³ » ci-dessus ne valent que parce qu'ici h&nbsp;=&nbsp;r. La boule, elle, n'a pas de hauteur à choisir : <b>V = ⁴⁄₃ πr³</b>.</div>` : "");
       if (+rg.value !== p) rg.value = p;
     };
     const set = (v) => { st.p = Math.max(0, Math.min(400, Math.round(+v))); draw(); };
