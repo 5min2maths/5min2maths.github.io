@@ -9,6 +9,7 @@ Dernière mise à jour : 13.12.2026 nuit (fusion N1 = automatisme + app3 + entre
 
 - **16.12 (enseignant) : notions reprises d'une année antérieure : PAS de départ forcé au niveau 3** ; l'élève monte les niveaux naturellement (un élève de 11e qui ne maîtrise pas une compétence de 10e doit pouvoir la reprendre à la base). Moteur inchangé.
 
+- **16.12 (enseignant) : prochaine publication VENDREDI 18.12** (rien avant ; master continue d'avancer, tests verts à chaque fusion).
 ## Cap
 
 - **Ouverture le lundi 11.01.2027** : 11e (calcul littéral 11C05 en janvier), anciens élèves de 1re–2e Collège, bouche à oreille ;
