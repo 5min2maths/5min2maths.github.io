@@ -224,6 +224,12 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 nuit (/contenu vrais N3 9e, agent/contenu2, PRÊT À FUSIONNER après contrôle) : MUST 3, 9e vrais N3 37 → 49/49 notions
+  (agrand, aire1, aire3, fctlec, fracconv, fracper, fracsimp, isom, multdiv, premiers, solides, tradexpr) ; 13 formes neuves avec plan,
+  pièges et indice ; géométrie N3 sans figure (aire3, isom axe), pas à pas mâchés corrigés (cadre, chemin) ; QCM et 2 chiffres de période
+  hors du N3. Remarques enseignant 16.12 : prio N3 = problèmes seulement (cinema, partage-gateau, rendu-monnaie, sortie-classe),
+  calculs nus → N2 ; fctlec 11e antecedents-lus → N1. Sonde 12 → 13/49 (alerte). 9e : 1'138,48 Ko (plafond 1'138, reste ≈ 0). France : 0. À DÉCIDER : 3 points (graphiques fctlec,
+  poids 9e, N3 propres), tools/archive/contenu_n3_9e_16-12.md ; planche controle/n3_9e_16-12/.
 - 16.12 (/contenu difficulté 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 12 → 15/34 ; N3 refaits en vrais
   problèmes (carres, rac, monomes, reduire, scicalc, puiss, vol, airelat, eqverif ; 17 formes neuves avec plan, pièges et indice),
   calculs nus et cas d'une étape descendus au N2 (rotation étoile, cube-mono, égales, cylindre). Pas à pas 8,7 → 5,2 % de tirages
