@@ -148,6 +148,8 @@ const moneyQ = (q) => {
 // Étape guidée (« on le fait ensemble ») : consigne, valeur attendue, explication ; et piège typique { v, m }.
 const GS = (ask, value, sol, round) => ({ ask, spec: Object.assign({ kind: "value", value }, round ? { round } : {}), sol });
 const TRAP = (v, m) => ({ v, m });
+/* 16.12 (/contenu, balayage « de le / à le » sur 617'000 tirages) : article contracté devant un nom inséré (« du père », « au Soleil ») */
+const deArt = (x) => (/^le /.test(x) ? "du " + x.slice(3) : /^les /.test(x) ? "des " + x.slice(4) : "de " + x), aArt = (x) => (/^le /.test(x) ? "au " + x.slice(3) : /^les /.test(x) ? "aux " + x.slice(4) : "à " + x);
 // Étape guidée dont la réponse s'écrit avec une racine (a√b exigé).
 const GSR = (ask, value, sol) => ({ ask, spec: { kind: "value", value, radical: true }, sol });
 // Pas à pas du PGDC (lot 1, 14.11) : un diviseur commun divise aussi la différence.

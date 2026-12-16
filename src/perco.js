@@ -327,7 +327,8 @@
       () => { const n = R.int(1102, 9898), dg = String(n).split("").map(Number), s = dg.reduce((a, b) => a + b, 0); if (s < 10) return null;
         return QN("En égyptien, un bâton vaut 1, une anse 10, une corde enroulée 100 et une fleur de lotus 1000. Combien de symboles faut-il au minimum pour écrire " + M(nb(n)) + " ?" /* 07.12 soir : énoncé raccourci (automatisme, isDrill) */, s,
           M(dg[0]) + " fleurs de lotus, " + M(dg[1]) + " cordes, " + M(dg[2]) + " anses et " + M(dg[3]) + " bâtons : " + M(dg.join(" + ") + " = " + s) + " symboles.",
-          { ctx: "egypte", guide: [GR("Combien de fleurs de lotus (milliers) ?", dg[0], M(dg[0]) + "."), GR("Nombre total de symboles ?", s, M(s) + ".")],
+          { ctx: "egypte", hint: "Un symbole par unité de chaque rang : compte les fleurs (milliers), les cordes (centaines), les anses (dizaines) et les bâtons.", /* 16.12 (lecture 9e ch. 1, moyens 4 et 8 : indice « additionne les valeurs », 6, 7 et 4 tombés du ciel) */
+            guide: [GR("Combien de fleurs de lotus (milliers) ?", dg[0], M(dg[0]) + "."), GR("Et les cordes, les anses, les bâtons ? Nombre total de symboles ?", s, M(dg[1]) + " cordes, " + M(dg[2]) + " anses, " + M(dg[3]) + " bâtons : " + M(dg.join(" + ") + " = " + s) + ".")],
             traps: [TR(4, "C'est le nombre de sortes de symboles ; on compte chaque symbole répété."), TR(n, "On demande le nombre de symboles, pas le nombre lui-même.")] }); },
       () => { const m = R.int(1, 9), c = R.rand() < 0.5 ? 0 : R.int(1, 9), d = R.int(1, 9), u = R.rand() < 0.4 ? 0 : R.int(1, 9), n = 1000 * m + 100 * c + 10 * d + u;
         const part = [[m, "fleur de lotus", "fleurs de lotus"], [c, "corde enroulée", "cordes enroulées"], [d, "anse", "anses"], [u, "bâton", "bâtons"]].filter((x) => x[0]).map((x) => x[0] + " " + (x[0] > 1 ? x[2] : x[1]));

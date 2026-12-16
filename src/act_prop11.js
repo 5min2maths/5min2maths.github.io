@@ -35,8 +35,10 @@
       /* 05.12 (/contenu, audit du 04.12 : leçon partielle) : les questions de 11e portent aussi sur les débits et les masses volumiques) */
       plus: [{ d: "Un robinet a un débit de 12 L/min. Exprime ce débit en \\(\\text{m}^3\\text{/h}\\) (\\(1\\ \\text{m}^3 = 1'000\\ \\text{L}\\)).", ans: 0.72, ok: "En une heure : 12 · 60 = 720 L ; 720 L = 0,72 m³. Débit : 0,72 m³/h.", no: "D'abord le temps : en une heure, 60 fois plus de litres. Puis le volume : divise par 1000 pour des m³." },
         { d: "La glace a une masse volumique de \\(920\\ \\text{kg/m}^3\\). Exprime-la en \\(\\text{g/cm}^3\\).", ans: 0.92, ok: "920 kg = 920'000 g, et 1 m³ = 1'000'000 cm³ : 920'000 ÷ 1'000'000 = 0,92 g/cm³.", no: "Convertis séparément : les kg en g (× 1000), le m³ en cm³ (1 m³ = 1'000'000 cm³), puis divise." }],
-      predict: { q: "Un guépard court à 30 m/s. Va-t-il plus vite qu'une voiture à 100 km/h ?", choices: ["Oui", "Non"], good: 0,
-        why: "En une heure (3600 s), il parcourrait 30 · 3600 = 108'000 m = 108 km : 30 m/s = 108 km/h, plus que 100 km/h." },
+      /* 16.12 (lecture critique 11e ch. 4, grave 2 : le Devine ne préparait que m/s ↔ km/h, alors que les N1–N3 portent sur
+         les masses volumiques et les débits) : Devine sur 1 g/cm³ → kg/m³ (chaque unité séparément) ; la barre reste pour la vitesse. */
+      predict: { q: "1 cm³ d'eau pèse 1 g. Combien pèse 1 m³ d'eau ?", choices: ["1 kg", "100 kg", "1'000 kg"], good: 2,
+        why: "1 m³ = 1'000'000 cm³ : 1'000'000 g = 1'000 kg. Donc 1 g/cm³ = 1'000 kg/m³ : on convertit la masse ET le volume, chacun séparément." },
       defis: ["Trouve la vitesse en m/s qui fait exactement 36 km/h.", "Une voiture roule à 90 km/h : combien de m/s ?", "Quelle est la plus petite vitesse en m/s (nombre entier) qui dépasse 100 km/h ?"],
       /* 16.12 (/contenu curseurs) : plus de boutons − / + : on tire le bout d'une barre à double échelle (m/s en haut, km/h en
          bas, × 3,6) ; puis une question « à toi » tapée. Les repères km/h (50, 100, 150) ne donnent aucune réponse de défi. */

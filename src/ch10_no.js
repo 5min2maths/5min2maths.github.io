@@ -188,7 +188,7 @@
           { ctx: "prixkilo", guide: [G("Prix d'un kilo = " + M(C(tot) + " \\div " + N(m)) + ". Multiplie les deux par 10 : " + M(N(r6(tot * 10)) + " \\div " + N(m * 10)) + " = ?", pk2, M(C(pk2)) + " CHF.")], traps: [TR(r6(tot * m), "On divise le prix par la masse."), TR(r6(m / tot), "Prix ÷ masse, pas masse ÷ prix.")] }); },
       () => { const a = dec(1, 50, pk([1, 2])), d = pk([0.1, 0.01, 0.5, 0.25]), v = r6(a / d);
         return Qv("Calcule : " + M(N(a) + " \\div " + N(d)), v, "Diviser par " + N(d) + ", c'est multiplier par " + N(1 / d) + " : " + M(N(a) + " \\cdot " + N(1 / d) + " = " + N(v)) + ".",
-          { ctx: "inverse", guide: [G("Diviser par " + M(N(d)) + " revient à multiplier par quel nombre ?", 1 / d, M(N(1 / d)) + " (car " + N(d) + " · " + N(1 / d) + " = 1)."), G("Résultat ?", v, M(N(v)) + ".")], traps: [TR(r6(a * d), "Diviser par un nombre plus petit que 1 agrandit le nombre."), TR(r6(a / d / 10), "Diviser par " + N(d) + " = multiplier par " + N(1 / d) + ".")] }); },
+          { ctx: "inverse", guide: [G("Diviser par " + M(N(d)) + " revient à multiplier par quel nombre ?", 1 / d, M(N(1 / d)) + " (car " + N(d) + " · " + N(1 / d) + " = 1)."), G("Résultat ?", v, M(N(v)) + ".")], traps: [TR(r6(a * d), "Diviser par un nombre plus petit que 1 agrandit le nombre."), TR(r6(a / d / 10), (r6(a / d / 10) === r6(a) ? "Tu as gardé le nombre de départ" : "Ce n'est pas le bon facteur") + " : combien de fois " + N(d) + " tient-il dans 1 ?") /* 16.12 (lecture 9e ch. 1, moyen 6 : le message donnait la règle) */] }); },
     ],
   };
 

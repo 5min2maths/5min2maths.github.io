@@ -443,6 +443,14 @@ function diagnose(q, input) {
   if (!isFinite(v)) return null;
   const w = spec.value, tol = (x, y) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 : 0, 1e-6 * (Math.abs(y) >= 1 ? Math.abs(y) : Math.max(Math.abs(y), 1e-300))); // relative : très petits nombres (17.11)
   { let best = null; for (const tr of q.traps || []) if (tr.v !== undefined && tol(v, tr.v) && (!best || Math.abs(v - tr.v) < Math.abs(v - best.v))) best = tr; if (best) return hit(best); }
+  /* 16.12 (lectures critiques 15.12 c10 et 16.12 11e ch. 4, faible 10, 2e signalement : pièges « 0,833333 », « 8,571428571 »
+     inatteignables) : un piège à décimales infinies est reconnu quand l'élève l'écrit arrondi ou tronqué à 2 décimales ou plus
+     (« 0,83 », « 8,57 », « 8,571 »). Seulement si le piège a plus de décimales que la réponse tapée ; change des messages, jamais un statut. */
+  { const k = ((String(input).trim().match(/[.,](\d+)$/) || [])[1] || "").length;
+    if (k >= 2) { const u = 10 ** -k; let best = null;
+      for (const tr of q.traps || []) { if (tr.v === undefined || !isFinite(tr.v) || Math.abs(tr.v - Math.round(tr.v / u) * u) <= 1e-9 * Math.max(1, Math.abs(tr.v))) continue;
+        const d = Math.abs(v - tr.v); if ((d <= u / 2 + 1e-12 || (Math.abs(v) <= Math.abs(tr.v) && d < u)) && (!best || d < Math.abs(v - best.v))) best = tr; }
+      if (best) return hit(best); } }
   /* 05.12 (lecteur critique ch. 2, n° 3 : « −3 » → « pas le signe » pour un numéro de choix) : réponse = numéro d'un choix (q.choix)
      ou comptage (q.compte) : seuls les pièges écrits pour la question ont un sens, pas les messages de calcul génériques. */
   if (q.choix || q.compte) return null;

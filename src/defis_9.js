@@ -28,7 +28,7 @@
       const n = r6(10 * d + u + t / 10 + m / 1000), ce = Math.floor(m / 10), r = Math.round(10 * d * 100 + u * 100 + t * 10 + m / 10) / 100;
       return CX(cx, PB("Un nombre est formé de " + X(d) + " dizaines, " + X(u) + " unités, " + X(t) + " dixièmes et " + X(m) + " millièmes.",
         [["a) Écris ce nombre.", n], ["b) Quel est son chiffre des centièmes ?", ce], ["c) Arrondis-le au centième.", r]],
-        ["Place chaque morceau dans un tableau de numération : " + m + " millièmes, c'est " + ce + " centièmes et " + (m % 10) + " millièmes.", "c) Regarde le chiffre des millièmes : 5 ou plus, on arrondit vers le haut."],
+        ["Place chaque morceau dans un tableau de numération : " + m + " millièmes, c'est " + ce + " centièmes et " + (m % 10) + (m % 10 > 1 ? " millièmes." : " millième."), "c) Regarde le chiffre des millièmes : 5 ou plus, on arrondit vers le haut."],
         "a) " + M(10 * d + " + " + u + " + " + N(t / 10) + " + " + N(m / 1000) + " = " + N(n)) + ". b) " + ce + ". c) " + X(r) + " (chiffre des millièmes : " + (m % 10) + ")."));
     }
     if (cx === "chrono") {

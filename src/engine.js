@@ -2643,7 +2643,9 @@ const Engine = {
   remediation(state, id) {
     const s = state.notions[id];
     if (!s || (s.fails || 0) < 2) return null;
-    const cands = (PREREQ[id] || []).filter((p) => state.notions[p] && GEN[p]);
+    /* 16.12 (/contenu, défaut signalé par l'entrelacement : « base à consolider » en Révision sur fracops, fracmul encore à venir
+       en 10e) : seulement une base déjà vue (vu, en cours) ; sinon pas de remédiation (fails gardé, l'allègement prend le relais). */
+    const cands = (PREREQ[id] || []).filter((p) => state.notions[p] && GEN[p] && ["vu", "encours"].includes(state.notions[p].status));
     if (!cands.length) return null;
     s.fails = 0;
     return cands.sort((a, b) => state.notions[a].m - state.notions[b].m)[0];

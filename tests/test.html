@@ -315,6 +315,11 @@ log.push("Mathélo : " + st.elo.r + " — " + eloLabel(prof, st.elo.r));
   Engine.record(r, "eq1", 1, 2, false); if (Engine.remediation(r, "eq1")) fail("remédiation trop tôt");
   Engine.record(r, "eq1", 1, 2, false); const rp = Engine.remediation(r, "eq1");
   if (!["rel", "valnum"].includes(rp)) fail("remédiation eq1 : " + rp);
+  /* 16.12 (entrelacement, défaut n° 5 : « base à consolider » sur une notion de l'année encore à venir) : la remédiation ne sert
+     jamais une notion que l'élève n'a pas encore vue (statut avenir / nonvu), en 9e, 10e et 11e. */
+  for (const g of [9, 10, 11]) { const rr = Engine.newState({ system: "CH", grade: g, track: "college", minutes: 5 }); Engine.autoInit(rr);
+    for (const id of Object.keys(PREREQ)) { if (!rr.notions[id]) continue; const f0 = rr.notions[id].fails; rr.notions[id].fails = 2; const pr = Engine.remediation(rr, id); rr.notions[id].fails = f0;
+      if (pr && !["vu", "encours"].includes(rr.notions[pr].status)) fail("remédiation vers une notion à venir (" + g + "e) : " + id + " → " + pr); } }
   log.push("pas à pas : " + ng + " questions guidées sur l'échantillon ; remédiation eq1 → " + rp); }
 
 document.getElementById("out").textContent = "en cours (sauvegarde)";
