@@ -897,16 +897,18 @@ box.innerHTML="";const CO=VISU.corde(box);
 {const out=()=>box.querySelector(".vz-out").textContent;
  ok(CO.st.a===6&&CO.st.b===-4&&box.querySelectorAll("svg .vz-vert").length===6&&box.querySelectorAll("svg .vz-rouge").length===4,"corde : 6 + (−4) = 6 vertes, 4 rouges");
  ok(box.querySelector(".vz-tire")&&!box.querySelector(".vz-camp"),"corde : addition → Tirer directement");
- ok(CO.tire()&&box.querySelectorAll("svg .vz-annule").length===8&&box.querySelector(".vz-v").textContent==="2","corde : 4 paires annulées, résultat 2 ("+out()+")");
+ ok(CO.tire()&&box.querySelectorAll("svg .vz-annule").length===8&&box.querySelector(".vz-v").textContent==="+2","corde : 4 paires annulées, résultat +2 ("+out()+")");
+ /* 16.12 (enseignant : « résultat final à droite en plus gros, +2 en vert ») : signé, grand, vert / rouge / encre pour 0 */
+ {const v=box.querySelector(".vz-res"),cs=getComputedStyle(v),fs=parseFloat(cs.fontSize),f0=parseFloat(getComputedStyle(box.querySelector(".vz-res-l")).fontSize);ok(fs>=1.8*f0&&cs.color==="rgb(46, 154, 74)","corde : résultat positif grand ("+fs+" px pour "+f0+") et vert ("+cs.color+")");}
  ok(+box.querySelector("svg .vz-noeud").dataset.x>160,"corde : le noeud part à droite");dans360("corde tirée");
  CO.charge(2,"−",-3);ok(!CO.tire()&&box.querySelector(".vz-camp"),"corde : soustraction → changer de camp avant de tirer");
  ok(box.querySelectorAll("svg .vz-rouge").length===3,"corde : 3 rouges arrivent");CO.camp();
  ok(box.querySelectorAll("svg .vz-rouge").length===0&&box.querySelectorAll("svg .vz-vert").length===5&&out().includes("2 − (−3) = 2 + 3"),"corde : elles deviennent vertes, 2 − (−3) = 2 + 3");
- CO.tire();ok(box.querySelector(".vz-v").textContent==="5"&&/Personne en face/.test(out()),"corde : 2 − (−3) = 5");
- CO.charge(-5,"−",3);CO.camp();CO.tire();ok(box.querySelector(".vz-v").textContent==="−8"&&+box.querySelector("svg .vz-noeud").dataset.x<160,"corde : (−5) − 3 = −8, à gauche");
- CO.charge(3,"+",-3);CO.tire();ok(box.querySelector(".vz-v").textContent==="0"&&/ne bouge pas/.test(out()),"corde : 3 + (−3) = 0");
+ CO.tire();ok(box.querySelector(".vz-v").textContent==="+5"&&/Personne en face/.test(out()),"corde : 2 − (−3) = 5");
+ CO.charge(-5,"−",3);CO.camp();CO.tire();ok(box.querySelector(".vz-v").textContent==="−8"&&getComputedStyle(box.querySelector(".vz-res")).color==="rgb(214, 50, 46)"&&+box.querySelector("svg .vz-noeud").dataset.x<160,"corde : (−5) − 3 = −8 en rouge, à gauche");
+ CO.charge(3,"+",-3);CO.tire();ok(box.querySelector(".vz-v").textContent==="0"&&!/rgb\((46, 154, 74|214, 50, 46)\)/.test(getComputedStyle(box.querySelector(".vz-res")).color)&&/ne bouge pas/.test(out()),"corde : 3 + (−3) = 0, ni vert ni rouge");
  for(let i=0;i<40;i++){CO.hasard();const{a,op,b}=CO.st;ok(!CO.INTERDITS.includes(a+op+b),"corde : hasard = calcul d'un défi "+a+op+b);ok(a&&b,"corde : hasard sans 0");
-   if(op==="−")CO.camp();CO.tire();ok(CO.res()===(op==="+"?a+b:a-b)&&box.querySelector(".vz-v").textContent===String(CO.res()).replace("-","−"),"corde : résultat "+a+op+b);
+   if(op==="−")CO.camp();CO.tire();ok(CO.res()===(op==="+"?a+b:a-b)&&box.querySelector(".vz-v").textContent===(CO.res()>0?"+":"")+String(CO.res()).replace("-","−"),"corde : résultat "+a+op+b);
    const xs=[...box.querySelectorAll("svg .vz-force circle")].map((c)=>+c.getAttribute("cx"));ok(Math.min(...xs)>=8&&Math.max(...xs)<=312,"corde : forces hors du cadre "+a+op+b);}
  for(const[a,o,b]of CO.CORDE)ok(!CO.INTERDITS.includes(a+o+b),"corde : préréglage = défi");}
 box.innerHTML="";const VN=VISU.venn(box);

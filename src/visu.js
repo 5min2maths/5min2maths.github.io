@@ -2359,11 +2359,14 @@ VISU._h = (() => {
       const calc = `${par(st.a)} ${st.op} ${par(st.b)}`, nb = Math.abs(st.b), coul = (v) => (v > 0 ? "verte" : "rouge") + (Math.abs(v) > 1 ? "s" : "");
       const cz = (v) => `<b style="color:${v > 0 ? VERT : ROUGE}">${par(v)}</b>`, calcC = `${cz(st.a)} ${st.op} ${cz(st.b)}`;
       const eq = st.op === "−" && st.change ? `${calcC} = ${cz(st.a)} + ${cz(-st.b)}` : calcC;
-      let t = `<div>${eq}${st.tire ? ` = <b class="vz-v">${sg(r)}</b>` : ""}</div>`;
+      /* 16.12 (enseignant, commentaire page-relatifs-le-tir-a-la-corde : « faire apparaître le résultat final à droite en plus gros, par
+         exemple +2 en vert ») : résultat signé, deux fois plus grand, vert s'il est positif, rouge s'il est négatif, encre pour 0. */
+      const resC = r > 0 ? VERT : r < 0 ? ROUGE : "var(--ink)";
+      let t = `<div class="vz-res-l" style="display:flex;align-items:center;flex-wrap:wrap;column-gap:.35em">${eq}${st.tire ? ` = <b class="vz-v vz-res" style="font-size:2em;line-height:1.1;font-weight:800;color:${resC}">${r > 0 ? "+" + r : sg(r)}</b>` : ""}</div>`;
       if (!st.tire && st.op === "+") t += `<div class="small muted">${Math.abs(st.a)} force${Math.abs(st.a) > 1 ? "s" : ""} ${coul(st.a)} au départ ; arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or). Qui gagne ? Tire !</div>`;
       else if (!st.tire && !st.change) t += `<div class="small muted">Arrivent ${nb} force${nb > 1 ? "s" : ""} ${coul(st.b)} (cerclées d'or)… mais c'est une <b>soustraction</b> : soustraire, c'est faire changer de camp.</div>`;
       else if (!st.tire) t += `<div class="small">Elles ont changé de camp : ${nb} ${coul(-st.b)}. Soustraire ${par(st.b)}, c'est ajouter ${par(-st.b)}. Maintenant, tire !</div>`;
-      else t += `<div class="small vz-fin">${np ? `Chaque verte annule une rouge (${np} paire${np > 1 ? "s" : ""} grise${np > 1 ? "s" : ""}). ` : "Personne en face : les forces s'ajoutent. "}${r === 0 ? "Personne ne reste : le noeud ne bouge pas, résultat 0." : `Il reste ${Math.abs(r)} force${Math.abs(r) > 1 ? "s" : ""} ${coul(r)} : le noeud part ${r > 0 ? "à droite" : "à gauche"}, résultat <b>${sg(r)}</b>.`}</div>`;
+      else t += `<div class="small vz-fin">${np ? `Chaque verte annule une rouge (${np} paire${np > 1 ? "s" : ""} grise${np > 1 ? "s" : ""}). ` : "Personne en face : les forces s'ajoutent. "}${r === 0 ? "Personne ne reste : le noeud ne bouge pas, résultat 0." : `Il reste ${Math.abs(r)} force${Math.abs(r) > 1 ? "s" : ""} ${coul(r)} : le noeud part ${r > 0 ? "à droite" : "à gauche"}, résultat <b>${r > 0 ? "+" + r : sg(r)}</b>.`}</div>`;
       out.innerHTML = t;
     };
     const camp = () => { if (st.op !== "−" || st.change || st.tire) return false; st.change = true; draw(); return true; };
@@ -3198,7 +3201,8 @@ VISU._h = (() => {
       g += TC(8, 34, "il regarde " + (st.vs > 0 ? "→ (il marche vers la droite)" : "← (il marche vers la gauche)"), 10.5, BLEU, 600, "start");
       svg.innerHTML = g;
       // texte
-      let t = `<div>position = vitesse · temps = ${par(V())} · ${par(Tm())}${fin ? ` = <b class="vz-v">${sg(res())}</b> m` : " = ?"}</div>`;
+      /* 16.12 : comme le tir à la corde (commentaire de l'enseignant), résultat final grand et coloré (vert positif, rouge négatif) */
+      let t = `<div>position = vitesse · temps = ${par(V())} · ${par(Tm())}${fin ? ` = <b class="vz-v vz-res" style="font-size:2em;line-height:1.1;font-weight:800;color:${res() > 0 ? "#2e9a4a" : res() < 0 ? "#d6322e" : "var(--ink)"}">${sg(res())}</b> m` : " = ?"}</div>`;
       if (!fin) t += `<div class="small muted">${st.s > 0 ? "le film tourne…" : "Choisis la marche et le sens du film, puis projette : où le verra-t-on ?"}</div>`;
       else {
         const nr = (st.vs < 0) + (st.ts < 0);
