@@ -210,6 +210,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu entrelacement, agent/contenu, PRÊT À CONTRÔLER) : 14 familles à confusion (MIX_F) ; Révision du jour : bonus de
+  famille borné (jamais au-dessus de la cible), jamais 2 fois de suite la même notion ; Jour J (Révision ciblée, J−1) : ordre alterné,
+  test de < 4 notions → une voisine déjà vue hors test (N2 max) ; sans indice de méthode, pastille « 🧠 Révision » jusqu'à la réponse.
+  Suisse seulement. Simulation : famille 25–36 → 35–64 % (moyens, forts), faibles inchangés ; poids 0 Ko ; suite 129 pages OK.
+  À DÉCIDER : variante forte (×2–5, faibles −1 à −4 pts), voisine hors test, corrigés sans nom de méthode (tools/archive/contenu_entrelacement_16-12.md).
 - 16.12 (/contenu curseurs, agent/contenu, PRÊT À CONTRÔLER) : inventaire 9e–11e des curseurs et +/− (106 notions : Manipule
   17 B / 2 C, visualisations 54 A / 1 B / 6 C) ; 7 leçons refaites en geste sur la figure + « à toi » tapé : vitesse (point
   d'arrivée sur le graphe distance-temps), monomes, rac, ucomp, eq2disc, probeq2, rotation ; horaire sans curseur de vitesse ;
