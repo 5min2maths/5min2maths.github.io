@@ -211,6 +211,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu pilote 1, agent/contenu, PRÊT À CONTRÔLER) : src/reflexion.js (chapitres à la demande, CH seulement) ;
+  « Trouve la première ligne fausse » 10e–11e (eq1 N2–N3, distrib N2–N3, reduire N2, idrem N2 11e ; N3 = ligne puis bonne
+  solution) ; « Qui a raison ? » N2 (fracadd 9e, eq1 et pctvar 10e). Part ≈ 12 %, contrôles par lecture indépendante dans
+  tests/trouve_erreur.html (tout bon), suisse_ref régénérée. Poids : 1er chargement inchangé, 11e tous chapitres 1'493 (reste 3).
+  À DÉCIDER : N3 sans QCM, Qui a raison N2 seulement, marge 11e (tools/archive/contenu_pilote1_16-12.md).
 - 16.12 (/contenu entrelacement, agent/contenu, PRÊT À CONTRÔLER) : 14 familles à confusion (MIX_F) ; Révision du jour : bonus de
   famille borné (jamais au-dessus de la cible), jamais 2 fois de suite la même notion ; Jour J (Révision ciblée, J−1) : ordre alterné,
   test de < 4 notions → une voisine déjà vue hors test (N2 max) ; sans indice de méthode, pastille « 🧠 Révision » jusqu'à la réponse.
