@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Séance : programme adaptatif (profils simulés), progression visible, carnet d'erreurs, Me tester, sujet de préparation, exercices riches 11e, EVACOM, variété des formats. Section free_vue : aperçu de l'accueil (#section=free_vue&id=prog).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : free, progression, carnet, revue29, ctest, sujet, riche11c, evacom, variete, free_vue, filon.
+     (mécanisme : tests/lot.js). Sections : free, progression, carnet, revue29, ctest, sujet, riche11c, evacom, variete, free_vue, filon, entrelacement.
      Une seule section : seance.html#section=free -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -536,6 +536,69 @@ try { window.scrollTo = () => {}; const RQ = renderQuestion; let got = null; ren
   renderQuestion = RQ;
 } catch (e) { bad.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok question rejouée : même forme, nombres plus simples") + "\n" + out.join("\n");
+});
+/* ======== entrelacement (16.12, agent /contenu, décision de l'enseignant du 15.12 « entrelacement en premier ») ======== */
+/* Pratique entrelacée (MIX_F, Engine.planSlots en Révision, Engine.planPrep, Engine.mixOrder, Engine.mixHint) : familles à
+   confusion non vides par classe (9e, 10e, 11e, 1re Collège), jamais une notion non vue, jamais deux questions de suite sur la
+   même notion, part minimale de questions d'une famille à confusion ; Jour J : voisine hors du test déjà vue, niveau 2 au plus ;
+   pas d'indice de méthode en entrelacé ; étiquette « 🧠 Révision » jusqu'à la réponse, puis la notion (méthode nommée).
+   Mesure du 16.12 (tests/_entrel_mesure.html, hors suite) : tools/archive/contenu_entrelacement_16-12.md. */
+Lot.section("entrelacement", { html: `<main id="app"></main><pre id="out"></pre>`, body: "width:360px;margin:0" }, function () {
+const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
+try { window.scrollTo = () => {};
+  const idOf = (e) => String(e).split("|")[0];
+  for (const [cl, g, minF, minFam] of [["9e", 9, 6, 0.5], ["10e", 10, 8, 0.5], ["11e", 11, 8, 0.35], ["1re", 12, 6, 0.5]]) { /* 16.12 : 71–78 %, 66 %, 49–52 %, 74 % ; avant l entrelacement, simulation : 5–36 % */
+    const prof = { system: "CH", grade: g, track: "college", minutes: 5 };
+    state = Engine.newState(prof); Engine.autoInit(state); state.placed = true;
+    const cur = Engine.catalog(prof).filter((c) => c.current && state.notions[c.id]).map((c) => c.id);
+    const fams = MIX_F.map((f) => f.filter((id) => cur.includes(id))).filter((f) => f.length >= 2);
+    ok(fams.length >= minF, cl + " : " + fams.length + " familles à confusion seulement (au moins " + minF + ")");
+    for (const id of MIX_F.flat()) ok(MIX_F.flat().filter((x) => x === id).length === 1, "notion dans deux familles : " + id);
+    /* élève synthétique : 60 % des notions de l'année vues (fragiles, à revoir), le reste pas encore abordé */
+    const ranked = [...cur].sort((a, b) => Engine.rank(prof, a) - Engine.rank(prof, b)), vus = new Set(ranked.slice(0, Math.ceil(ranked.length * 0.6)));
+    for (const id of Object.keys(state.notions)) { const s = state.notions[id]; if (vus.has(id)) Object.assign(s, { seen: 3, m: 0.4, status: "vu", lessonSeen: true, due: day() }); else if (cur.includes(id)) Object.assign(s, { seen: 0, status: "avenir" }); }
+    let q = 0, fam = 0, same = 0, nonvu = 0;
+    for (let r = 0; r < 120; r++) {
+      const p = Engine.planSession(state, "revision").map(idOf), set = new Set(p);
+      p.forEach((id, i) => { q++; if (i && id === p[i - 1] && set.size > 1) same++; if (!Engine.vuMix(state, id)) nonvu++; if ([...set].some((y) => mixFam(id, y))) fam++; });
+    }
+    ok(!nonvu, cl + " Révision : " + nonvu + " questions sur une notion pas encore vue");
+    ok(!same, cl + " Révision : " + same + " fois deux questions de suite sur la même notion");
+    ok(fam / q >= minFam, cl + " Révision : part de questions d'une famille à confusion " + Math.round((100 * fam) / q) + " % (au moins " + Math.round(100 * minFam) + " %)");
+    /* Jour J (Révision ciblée) : chapitre de moins de 4 notions vues → une voisine déjà vue hors du test, niveau 2 au plus */
+    const chs = {}; Engine.catalog(prof).filter((c) => c.current && vus.has(c.id)).forEach((c) => (chs[c.theme] = chs[c.theme] || []).push(c.id));
+    let intrus = 0;
+    for (const ids of Object.values(chs)) {
+      state.prep = { ids, date: addDays(day(), 5), log: {} };
+      for (let r = 0; r < 6; r++) {
+        const p = Engine.planPrep(state), pid = p.map(idOf);
+        ok(p.length === 4, cl + " Jour J : " + p.length + " questions");
+        const maxN = Math.max(...pid.map((x) => pid.filter((y) => y === x).length)); /* évitable seulement si aucune notion n'occupe plus de la moitié des places */
+        pid.forEach((id, i) => { if (i && id === pid[i - 1] && maxN * 2 <= pid.length) bad.push(cl + " Jour J : même notion deux fois de suite " + pid.join(",")); });
+        for (const e of p.filter((e) => !ids.includes(idOf(e)))) { intrus++; ok(ids.length < 4 && Engine.vuMix(state, idOf(e)) && ids.some((t) => mixFam(t, idOf(e))) && +e.split("|")[1] <= 2, cl + " Jour J : voisine hors test invalide " + e + " (test " + ids.join(",") + ")"); }
+      }
+    }
+    state.prep = null;
+    out.push(cl + " : " + fams.length + " familles (" + fams.map((f) => f.join("/")).join(" ; ").slice(0, 160) + "…), Révision famille " + Math.round((100 * fam) / q) + " %, Jour J voisines " + intrus);
+  }
+  /* pas d'indice de méthode en entrelacé ; étiquette sobre jusqu'à la réponse */
+  ok(Engine.mixHint({ q: "Résous par substitution : \\(x = 2y\\)" }) && Engine.mixHint({ q: "À l'aide du théorème de Pythagore, calcule \\(BC\\)." }) && !Engine.mixHint({ q: "Peut-on utiliser le théorème de Thalès pour calculer \\(BC\\) ?" }) && !Engine.mixHint({ q: "Calcule \\(BC\\)." }), "mixHint : détection");
+  state = Engine.newState({ system: "CH", grade: 11, track: "college", minutes: 5 }); Engine.autoInit(state); state.placed = true; Object.values(state.notions).forEach((n) => Object.assign(n, { lessonSeen: true, seen: 3, ex: 3, status: "vu" })); /* sans exemple résolu automatique (élève en grande difficulté : gardé, échafaudage) */
+  let hint = 0, chip = 0, apres = 0, hors = 0;
+  for (const [id, d] of [["sys2", 1], ["eq2fact", 1], ["idrem", 2], ["sys2", 2]]) for (let r = 0; r < 8; r++) {
+    Object.assign(state.notions[id], { ex: 3, fails: 0 });
+    session = { fmt: "revision", plan: [id + "|" + d + "|rev"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
+    nextQuestion(); const t = document.querySelector(".qtext"), c = document.getElementById("qchip");
+    if (!t || Engine.mixHint({ q: t.innerHTML })) hint++;
+    if (!c || c.textContent !== "🧠 Révision") chip++;
+    const ik = document.getElementById("idk"); if (!ik) { bad.push("pas de bouton idk : " + id + " " + document.getElementById("app").textContent.slice(0, 200)); continue; } ik.click(); if (!c || c.innerHTML !== nLabel(id)) apres++;
+  }
+  Object.assign(state.notions.sys2, { ex: 3, fails: 0 });
+  session = { fmt: "app", plan: ["sys2|1|app"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() }; nextQuestion();
+  if ((document.getElementById("qchip") || {}).innerHTML !== nLabel("sys2")) hors++;
+  ok(!hint, hint + " énoncés avec indice de méthode en Révision (sur 32)"); ok(!chip, chip + " étiquettes qui nomment la notion avant la réponse"); ok(!apres, apres + " étiquettes sans la notion après la réponse"); ok(!hors, "étiquette « Révision » hors entrelacement : " + (document.getElementById("qchip") || {}).innerHTML);
+} catch (e) { bad.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok entrelacement : familles par classe, notions vues seulement, alternance, part de familles, Jour J, sans indice de méthode") + "\n" + out.join("\n");
 });
 Lot.lance();
 </script>
