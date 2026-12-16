@@ -1248,10 +1248,37 @@
     ["V = \\pi r^2 h", "r", "sqrt(v/(pi*h))", "\\sqrt{\\frac{V}{\\pi h}}", [["Divise par " + M("\\pi h") + " : que vaut " + M("r^2") + " ?", "v/(pi*h)", "r^2 = \\frac{V}{\\pi h}"]], ["v/(2*pi*h)", "Le rayon est au carré : on divise par " + M("\\pi h") + ", puis on prend la racine carrée."], "cylindre", true]]), choix(3)]); /* 11.12 (grille, décision 2) : le QCM « quelle formule ? » du N3 passe au N2 */
   /* 12.12 (règle exécutable, enseignant : R6–R8 ; tri des cas douteux) : étapes = opérations à défaire. Deux opérations
      (cone, pythagore, puissance, sphere, cylindre-aire, moyenne3, isocele) → N2 ; trois (temperature) → N3 ; une (gaz) → N1. 11e seule. */
+  /* 16.12 (/contenu difficulté 11e, sonde : N3 = N2 sans contexte) : vrais N3 = une formule de physique ou de géométrie dans
+     son contexte ; l'élève isole lui-même la grandeur demandée (problème inverse), puis calcule. Calculatrice permise (N3). */
+  const thd = (v) => { const [i, f] = String(+(+v).toFixed(6)).split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}") + (f ? "{,}" + f : ""); };
+  const fx = (v, k) => v.toFixed(k).replace(".", "{,}");
+  const rnd = (q, r) => { if (q) q.spec.round = r; return q; };
+  const fProb = [
+    () => { const m = pk([54, 63, 72, 81, 90]), I = pk([20, 22.5, 24, 25]), t = Math.sqrt(m / I);
+      return rnd(Qv("L'indice de masse corporelle vaut " + M("I = \\frac{m}{t^2}") + ", où " + M("m") + " est la masse en kg et " + M("t") + " la taille en m. Une personne de " + M(m) + " kg a un indice de " + M(thd(I)) + ". Quelle est sa taille (en m, au centième) ?", t,
+        M("t^2 = \\frac{m}{I} = \\frac{" + m + "}{" + thd(I) + "} = " + thd(+(m / I).toFixed(4))) + ", donc " + M("t = \\sqrt{" + thd(+(m / I).toFixed(4)) + "} \\approx " + fx(t, 2)) + " m.",
+        { ctx: "prob-imc", guide: [GS("Plan : isole " + M("t^2") + ", puis prends la racine. Que vaut " + M("t^2") + " (au centième) ?", m / I, M("t^2 = \\frac{m}{I} \\approx " + thd(+(m / I).toFixed(2))) + ".", 0.01), GS("Taille (m, au centième) ?", t, M("t \\approx " + fx(t, 2)) + " m.", 0.01)],
+          traps: [{ v: m / I, m: "C'est " + M("t^2") + " : il reste à prendre la racine carrée." }, { v: Math.sqrt(m * I), m: "On divise la masse par l'indice : " + M("t^2 = \\frac{m}{I}") + "." }] }), 0.01); },
+    () => { const h = pk([9, 10, 12, 15]), V = pk([150, 200, 250, 300]), r = Math.sqrt((3 * V) / (Math.PI * h));
+      return rnd(Qv("Le volume d'un cône vaut " + M("V = \\frac{\\pi r^2 h}{3}") + ". Un verre en forme de cône, de " + M(h) + " cm de profondeur, contient " + M(V) + " cm³ quand il est plein. Quel est le rayon de son ouverture (en cm, au dixième) ?", r,
+        M("r^2 = \\frac{3V}{\\pi h} = \\frac{" + 3 * V + "}{" + h + "\\pi} \\approx " + thd(+(r * r).toFixed(2))) + ", donc " + M("r \\approx " + fx(r, 1)) + " cm.",
+        { ctx: "prob-cone", guide: [GS("Plan : isole " + M("r^2") + " dans la formule, puis prends la racine. Que vaut " + M("r^2") + " (au centième) ?", r * r, M("r^2 = \\frac{3V}{\\pi h} \\approx " + thd(+(r * r).toFixed(2))) + ".", 0.01), GS("Rayon (cm, au dixième) ?", r, M("r \\approx " + fx(r, 1)) + " cm.", 0.1)],
+          traps: [{ v: r * r, m: "C'est " + M("r^2") + " : il reste la racine carrée." }, { v: Math.sqrt(V / (Math.PI * h)), m: "Tu as oublié le « divisé par 3 » de la formule." }] }), 0.1); },
+    () => { const d = pk([30, 45, 60, 70, 90, 125, 150]), t = Math.sqrt(d / 5), nom = pk(["d'un pont", "du haut d'une falaise", "d'une tour"]);
+      return rnd(Qv("On lâche une pierre " + nom + " de " + M(d) + " m de haut. Sans frottement de l'air, la distance parcourue après " + M("t") + " secondes vaut " + M("d = 5t^2") + " (en m). Au bout de combien de secondes touche-t-elle le sol (au dixième) ?", t,
+        M("t^2 = \\frac{d}{5} = \\frac{" + d + "}{5} = " + d / 5) + ", donc " + M("t = \\sqrt{" + d / 5 + "} \\approx " + fx(t, 1)) + " s.",
+        { ctx: "prob-chute", guide: [GS("Plan : isole " + M("t^2") + ", puis prends la racine. Que vaut " + M("t^2") + " ?", d / 5, M("t^2 = \\frac{" + d + "}{5} = " + d / 5) + "."), GS("Durée (s, au dixième) ?", t, M("t \\approx " + fx(t, 1)) + " s.", 0.1)],
+          traps: [{ v: d / 5, m: "C'est " + M("t^2") + " : il reste la racine carrée." }, { v: d / 10, m: "Le 5 multiplie " + M("t^2") + " : ce n'est pas la moitié de " + M("t") + " qu'on cherche." }, { v: Math.sqrt(d * 5), m: "Pour défaire « fois 5 », on divise par 5." }] }), 0.1); },
+    () => { const C = pk([180, 200, 220, 37, 25, -10, 160]), F = (9 * C) / 5 + 32, w = C === 37 ? "Un thermomètre médical indique" : C === 25 ? "Un jour d'été, il fait" : C === -10 ? "Un matin d'hiver à la montagne, il fait" : "Une recette demande un four à";
+      return Qv("Pour passer des degrés Fahrenheit aux degrés Celsius, on utilise " + M("C = \\frac{5(F - 32)}{9}") + ". " + w + " " + M(C) + " °C. Combien de degrés Fahrenheit est-ce ?", F,
+        M("F = \\frac{9C}{5} + 32 = \\frac{9 \\cdot " + (C < 0 ? "(" + C + ")" : C) + "}{5} + 32 = " + thd(F)) + " °F.",
+        { ctx: "prob-fahrenheit", guide: [GS("Plan : isole " + M("F") + " (défais « divisé par 9 », « fois 5 », « moins 32 »). Que vaut " + M("F - 32") + " ?", (9 * C) / 5, M("F - 32 = \\frac{9C}{5} = " + thd((9 * C) / 5)) + "."), GS("Degrés Fahrenheit ?", F, M("F = " + thd(F)) + " °F.")],
+          traps: [{ v: (5 * (C - 32)) / 9, m: "Tu as appliqué la formule telle quelle, avec " + C + " à la place de " + M("F") + " : ici on connaît " + M("C") + "." }, { v: (9 * C) / 5, m: "C'est " + M("F - 32") + " : il reste à ajouter 32." }, { v: (9 * (C + 32)) / 5, m: "On défait dans l'ordre inverse : le « moins 32 » se défait en dernier." }] }); },
+  ];
   add("formule", 3, [...[1, 6].map((i) => FO[3][i]), FO[2][4], ...FX([
     ["A = \\frac{(B + c) \\cdot h}{2}", "c", "2*a/h-b", "\\frac{2A}{h} - B", [["Multiplie par 2 et divise par " + M("h") + " : que vaut " + M("B + c") + " ?", "2*a/h", "B + c = \\frac{2A}{h}"]], ["2*a/(h-b)", "On divise d'abord par " + M("h") + ", puis on soustrait " + M("B") + " : " + M("c = \\frac{2A}{h} - B") + "."], "trapeze-c"],
     ["V = \\frac{\\pi r^2 h}{3}", "r", "sqrt(3*v/(pi*h))", "\\sqrt{\\frac{3V}{\\pi h}}", [["Multiplie par 3 et divise par " + M("\\pi h") + " : que vaut " + M("r^2") + " ?", "3*v/(pi*h)", "r^2 = \\frac{3V}{\\pi h}"]], ["3*v/(pi*h)", "C'est " + M("r^2") + " : il reste à prendre la racine carrée."], "cone-r", true],
-    ["V = \\frac{4\\pi r^3}{3}", "r", "(3*v/(4*pi))^(1/3)", "\\sqrt[3]{\\frac{3V}{4\\pi}}", [["Multiplie par 3 et divise par " + M("4\\pi") + " : que vaut " + M("r^3") + " ?", "3*v/(4*pi)", "r^3 = \\frac{3V}{4\\pi}"]], ["sqrt(3*v/(4*pi))", "Le rayon est au <b>cube</b> : on prend la racine cubique, pas la racine carrée."], "boule", true, " ; la racine cubique de A s'écrit (A)^(1/3)"]])]);
+    ["V = \\frac{4\\pi r^3}{3}", "r", "(3*v/(4*pi))^(1/3)", "\\sqrt[3]{\\frac{3V}{4\\pi}}", [["Multiplie par 3 et divise par " + M("4\\pi") + " : que vaut " + M("r^3") + " ?", "3*v/(4*pi)", "r^3 = \\frac{3V}{4\\pi}"]], ["sqrt(3*v/(4*pi))", "Le rayon est au <b>cube</b> : on prend la racine cubique, pas la racine carrée."], "boule", true, " ; la racine cubique de A s'écrit (A)^(1/3)"]]), ...fProb]); /* 16.12 : + 4 problèmes en contexte (fProb) */
 
   // ===================== probeq =====================
   const PQ = F.probeq;
@@ -1312,8 +1339,8 @@
       ["Trouver l'erreur (multiplier chaque terme, signes)", ["erreur1", "erreur", "erreur3"]]],
     formule: [
       ["Isoler une lettre en une opération", ["vitesse", "electricite", "perimetre", "droite", "force", "pression", "moyenne", "duree"]],
-      ["Isoler une lettre en deux opérations ou plus", ["isocele", "triangle", "rectangle", "acceleration", "temperature", "milieu", "chaleur", "gaz", "trapeze-c", "cylindre-aire", "moyenne3"]],
-      ["Isoler une lettre au carré ou au cube (racine)", ["carre", "disque", "cylindre", "cinetique", "cone", "pythagore", "puissance", "chute", "sphere", "cone-r", "boule"]],
+      ["Isoler une lettre en deux opérations ou plus", ["isocele", "triangle", "rectangle", "acceleration", "temperature", "milieu", "chaleur", "gaz", "trapeze-c", "cylindre-aire", "moyenne3", "prob-fahrenheit"]],
+      ["Isoler une lettre au carré ou au cube (racine)", ["carre", "disque", "cylindre", "cinetique", "cone", "pythagore", "puissance", "chute", "sphere", "cone-r", "boule", "prob-imc", "prob-cone", "prob-chute"]],
       ["Choisir la bonne formule, trouver l'erreur", ["choix-triangle", "choix-pave", "choix-rectangle", "choix-disque", "choix-cone", "choix-boule", "erreur"]]],
     probeq: [
       ["Mettre en équation : nombres (consécutifs, nombre cherché)", ["consecutifs", "calculatrices", "suite"]],
@@ -1373,6 +1400,10 @@ indicesForme("formule", {
   "choix-cone": "Défais d'abord la division par 3, puis divise par ce qui multiplie h.",
   "chute": "Isole d'abord t² (multiplie par 2, divise par g), puis prends la racine carrée.",
   "trapeze-c": "Isole d'abord la parenthèse (multiplie par 2, divise par h), puis enlève B.",
+  "prob-imc": "Repère la grandeur inconnue dans la formule, isole-la (elle est au carré), puis remplace par les nombres.",
+  "prob-cone": "Repère la grandeur inconnue dans la formule, isole-la (elle est au carré), puis remplace par les nombres.",
+  "prob-chute": "Repère la grandeur inconnue dans la formule, isole-la (elle est au carré), puis remplace par les nombres.",
+  "prob-fahrenheit": "On connaît C et on cherche F : isole F en défaisant les opérations dans l'ordre inverse.",
   "cone-r": "Isole d'abord r² (multiplie par 3, divise par ce qui le multiplie), puis prends la racine carrée.",
   "cinetique": "Isole d'abord v² (multiplie par 2, divise par m), puis prends la racine carrée.",
   "temperature": "Isole d'abord la parenthèse (multiplie par 9, divise par 5), puis ajoute 32.",
@@ -1476,8 +1507,8 @@ indicesForme("formule", {
         "On traduit chaque morceau de la phrase : " + M(opts[0][0]) + ". C'est la proposition " + k + ".", { ctx: "mise-en-eq", traps: ord.map((i, j) => (i ? TRAP(j + 1, opts[i][1]) : null)).filter(Boolean),
           guide: [GS("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + M(opts[0][0]) + ".")] });
       q.choix = 4; q.shownOk = true; return q; };
-    add11("eq2", 2, [old("eq2", 2, ["difference-carres"]), old("eq2", 2, ["trois-facteurs", "facteur-positif"]), old("eq2", 2, ["erreur", "ramener-x"]), old("eq2", 2, ["carre-nul"]), old("eq2", 3, ["construire"])]);
-    add11("eq2", 3, [old("eq2", 2, ["construire-eq"]) /* 12.12 (règle exécutable, tri des cas douteux) */ /* problème inverse : produit puis développer */, old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["trois-mix"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["pas-zero"])]); /* ref_co : ≥ 3 techniques par niveau ; 12.12 (audit de difficulté 11e) : construire (c = produit des solutions, une étape) au N2 seulement */
+    add11("eq2", 2, [old("eq2", 2, ["difference-carres"]), old("eq2", 2, ["trois-facteurs", "facteur-positif"]), old("eq2", 2, ["erreur", "ramener-x"]), old("eq2", 2, ["carre-nul"]), old("eq2", 3, ["construire"]), old("eq2", 3, ["trois-mix"]) /* 16.12 (difficulté 11e) : trois facteurs = le N2 trois-facteurs + un facteur jamais nul (deux étapes, aucune modélisation) */]);
+    add11("eq2", 3, [old("eq2", 2, ["construire-eq"]) /* 12.12 (règle exécutable, tri des cas douteux) */ /* problème inverse : produit puis développer */, old("eq2", 3, ["carre-ramener"]), old("eq2", 3, ["simplifier-interdit"]), old("eq2", 3, ["pas-zero"])]); /* ref_co : ≥ 3 techniques par niveau ; 12.12 (audit de difficulté 11e) : construire (c = produit des solutions, une étape) au N2 seulement */
     add11("eq2disc", 1, [old("eq2disc", 1, ["delta"]), old("eq2disc", 1, ["nb-solutions"]), old("eq2disc", 1, ["delta-negatif"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"])]);
     add11("eq2disc", 2, [old("eq2disc", 2, ["delta-nul"]), old("eq2disc", 2, ["ramener"]), old("eq2disc", 2, ["formule-a"]), old("eq2disc", 1, ["formule-entiers"]), old("eq2disc", 1, ["ramener1"]), old("eq2disc", 3, ["autre-solution"]), old("eq2disc", 3, ["racines-a"]) /* 12.12 (règle exécutable, tri des cas douteux) */ /* formule, racine non simplifiable : comme formule-a */]);
     /* 12.12 (audit de difficulté 11e, grille N1–N3) : au N3, plus de forme guidée en une étape — autre-solution (« factorise-la sous la

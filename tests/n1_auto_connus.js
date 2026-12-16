@@ -9,10 +9,6 @@ window.N1_AUTO_CONNUS = {
   "CH11|airepyr|patron-pyr-faces": "étapes",
   "CH11|carres|decimal": "étapes",
   "CH11|denombr|des-compte": "long",
-  "CH11|denombr|election": "étapes",
-  "CH11|denombr|file": "étapes",
-  "CH11|denombr|livres": "étapes",
-  "CH11|denombr|relais": "étapes",
   "CH11|denombr|sequences": "long",
   "CH11|eq1|decimaux": "étapes",
   "CH11|eq1|deuxcotes": "étapes",
@@ -82,12 +78,7 @@ window.N1_AUTO_CONNUS = {
   "CH11|sys2|lecture-graphe": "étapes",
   "CH11|sysprob|ages": "long, puis",
   "CH11|sysprob|rectangle": "étapes, long, puis",
-  "CH11|sysprob|somme-diff": "long",
-  "CH11|sysprob|tirelire": "étapes, long, puis",
   "CH11|tabval|image-quad": "étapes",
-  "CH11|ucomp|argent": "étapes",
-  "CH11|ucomp|fer": "étapes",
-  "CH11|ucomp|or": "étapes",
   "CH11|volcomp|marches": "étapes",
   "CH11|volcone|boule": "étapes",
   "CH11|vol|persp-diametre": "long",
@@ -401,4 +392,4 @@ window.N1_AUTO_CONNUS = {
   "FR9|volcone|pyrcube": "long",
   "FR9|volcone|revol-diametre": "long",
 };
-window.N1_AUTO_MAX = 396;
+window.N1_AUTO_MAX = 387;

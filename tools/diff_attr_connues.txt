@@ -14,7 +14,6 @@ CH11|eq2|frac-facteurcommun
 CH11|eq2|frac-trois
 CH11|eq2|simplifier-interdit
 CH11|eq2|trois-facteurs
-CH11|eq2|trois-mix
 CH11|factor|commun-par
 CH11|factor|cube
 CH11|factor|maximal-carre
@@ -32,8 +31,6 @@ CH11|pythrec|compter
 CH11|pythrec|racines
 CH11|racprop|extraire-cubique
 CH11|racprop|extraire-cubique-grand
-CH11|racprop|produit-radicaux (N3)
-CH11|racprop|simplifier (N2)
 CH11|repere3d|centre-face
 CH11|simil|composee-plus
 CH11|simil|image-origine

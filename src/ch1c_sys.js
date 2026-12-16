@@ -144,7 +144,7 @@
     ],
     3: [
       () => { const c1 = pk([20, 30, 40]), c2 = pk([60, 70, 80]), V = pk([10, 20, 40]), x = R.int(1, V - 1), cm = (c1 * x + c2 * (V - x)) / V;
-        if (!Number.isInteger(cm) || c1 === c2) return null;
+        if (!Number.isInteger(cm) || c1 === c2 || 2 * x === V) return null; /* 16.12 : moitié-moitié exclu (réponse = le piège « moyenne ») */
         return QP("On mélange une solution de sirop à " + c1 + " % de sucre et une autre à " + c2 + " %, pour obtenir " + V + " L à " + cm + " %. Combien de litres de chaque solution ? Réponds « à " + c1 + " % ; à " + c2 + " % ».", [x, V - x],
           sys("x + y = " + V, "0{,}" + String(c1).slice(0, 1) + "x + 0{,}" + String(c2).slice(0, 1) + "y = " + N((cm * V) / 100)) + " : " + M("x = " + x) + " L et " + M("y = " + (V - x)) + " L.",
           { ctx: "concentration", guide: [GN("Quantité de sucre dans le mélange final (en L) ?", (cm * V) / 100, M(cm + "\\,\\% \\cdot " + V + " = " + N((cm * V) / 100)) + " L."), GN("Litres de la solution à " + c1 + " % ?", x, M("x = " + x) + " (en résolvant " + M("x + y = " + V) + ")."), GP("Réponse ?", [x, V - x], x + " L et " + (V - x) + " L.")],
@@ -762,6 +762,20 @@
       "Réponse (" + k + ") : 1re équation " + M(subT([a, b], x, y) + " = " + v1) + (ok1 ? " (juste)" : ", pas " + R1) + " ; 2e équation " + M(subT([c, e], x, y) + " = " + v2) + (ok2 ? " (juste)" : ", pas " + R2) + ".",
       { ctx: "verif-oui-non", guide: [GN("Remplace " + M("x = " + x) + " et " + M("y = " + y) + " dans la 1re équation. Que vaut le membre de gauche ?", v1, M(subT([a, b], x, y) + " = " + v1) + (ok1 ? " : c'est juste." : ", pas " + R1 + ".")), GN("Et dans la 2e équation ?", v2, M(subT([c, e], x, y) + " = " + v2) + (ok2 ? " : c'est juste." : ", pas " + R2 + "."))],
         traps: [k !== 1 ? { v: 1, m: "Un couple est solution du système seulement s'il vérifie les DEUX équations." } : { v: 2, m: "Recalcule : les deux équations sont vérifiées." }, k === 2 ? { v: 3, m: "Une des deux équations est vérifiée." } : k === 3 ? { v: 2, m: "Recalcule la 1re équation : " + M(v1) + ", pas " + R1 + "." } : null].filter(Boolean) }); };
+  /* 16.12 (/contenu difficulté 11e) : N1 de sysprob = l'automatisme de la mise en équation (choisir le système qui traduit
+     l'énoncé, inconnues nommées) ; les systèmes donnés à résoudre (plusieurs étapes, grands nombres) restent au N2. */
+  const traduire = () => { const T = pk([
+      () => { const n = R.int(20, 60), b = R.int(5, n - 5), s = 2 * (n - b) + 5 * b; return ["trad-tirelire", "Dans ma tirelire, il y a " + n + " pièces, toutes de 2 fr. ou de 5 fr., pour une somme de " + s + " fr. On note " + M("x") + " le nombre de pièces de 2 fr. et " + M("y") + " celui de 5 fr.",
+        [[sys("x + y = " + n, "2x + 5y = " + s), ""], [sys("x + y = " + s, "2x + 5y = " + n), "Le nombre de pièces et la somme sont échangés."], [sys("x + y = " + n, "5x + 2y = " + s), "Le 2 et le 5 vont avec les mauvaises inconnues : " + M("x") + " compte les pièces de 2 fr."]]]; },
+      () => { const a = R.int(11, 16), d = R.int(2, 7), w = who(); return ["trad-ages", w + " et sa sœur ont ensemble " + (2 * a + d) + " ans. La sœur a " + d + " ans de plus que " + w + ". On note " + M("x") + " l'âge de " + w + " et " + M("y") + " celui de sa sœur.",
+        [[sys("x + y = " + (2 * a + d), "y = x + " + d), ""], [sys("x + y = " + (2 * a + d), "x = y + " + d), "C'est la sœur qui est la plus âgée."], [sys("x + y = " + (2 * a + d), "y = " + d + "x"), "« " + d + " ans de plus » n'est pas « " + d + " fois plus »."]]]; },
+      () => { const L = R.int(9, 20), l = R.int(3, L - 2), p = 2 * (L + l), d = L - l; return ["trad-rectangle", "Un rectangle a un périmètre de " + p + " cm. Sa longueur dépasse sa largeur de " + d + " cm. On note " + M("L") + " la longueur et " + M("\\ell") + " la largeur.",
+        [[sys("2L + 2\\ell = " + p, "L - \\ell = " + d), ""], [sys("L + \\ell = " + p, "L - \\ell = " + d), "Le périmètre compte deux longueurs et deux largeurs."], [sys("2L + 2\\ell = " + p, "L = " + d + "\\ell"), "« dépasse de " + d + " cm » n'est pas « " + d + " fois plus »."]]]; },
+      () => { const x = pk([12, 14, 15, 16, 18]), y = pk([8, 9, 10, 11]), a = R.int(2, 4), b = R.int(1, a - 1), c = R.int(1, 2), e = R.int(3, 5), s1 = a * x + b * y, s2 = c * x + e * y; if (s1 === s2) return null; return ["trad-cinema", "Au cinéma, " + a + " billets adulte et " + b + " enfant" + (b > 1 ? "s" : "") + " : " + s1 + " fr. ; " + c + " adulte" + (c > 1 ? "s" : "") + " et " + e + " enfants : " + s2 + " fr. Prix d'un billet : " + M("x") + " (adulte), " + M("y") + " (enfant).", /* 16.12 : énoncé < 160 caractères (N1 = automatisme) */
+        [[sys(lhs([a, b]) + " = " + s1, lhs([c, e]) + " = " + s2), ""], [sys(lhs([b, a]) + " = " + s1, lhs([e, c]) + " = " + s2), "Les nombres de billets adulte vont devant " + M("x") + "."], [sys(lhs([a, b]) + " = " + s2, lhs([c, e]) + " = " + s1), "Les deux prix payés sont échangés."]]]; }]);
+    const r = T(); if (!r) return null; const [ctx, txt, O] = r, ord = [0, 1, 2].sort(() => R.rand() - 0.5), k = ord.indexOf(0) + 1;
+    return CH(txt + " Quel système traduit l'énoncé ?" + ord.map((i, j) => "<br>(" + (j + 1) + ") " + O[i][0]).join(""), k, 3, "Réponse (" + k + ") : " + O[0][0] + ".",
+      { ctx, guide: [GN("Numéro du système qui traduit l'énoncé ?", k, "(" + k + ") : " + O[0][0] + ".")], traps: ord.map((i, j) => (i ? { v: j + 1, m: O[i][1] } : null)).filter(Boolean) }); };
   const coupleComplet = () => { for (let t = 0; t < 40; t++) { const x = nz(-6, 7), y = nz(-5, 6), a = pk([2, 3, 4, 5, -2, -3]), b = nz(-5, 6), c = nz(-4, 5), e = nz(-4, 5); if (a * e - b * c === 0 || Math.abs(x) === Math.abs(y) || Math.abs(b) === 1) continue;
       const r1 = a * x + b * y, r2 = c * x + e * y;
       return QN("Le système " + sys(lhs([a, b]) + " = " + r1, lhs([c, e]) + " = " + r2) + " a une solution dans laquelle " + M("y = " + y) + ". Trouve " + M("x") + ", puis contrôle dans la 2e équation.", x,
@@ -802,7 +816,7 @@
   const agesFutur = () => { const [m, n] = pk([[3, 2], [4, 2], [4, 3], [5, 3], [5, 2]]), y = R.int(4, 14), k = ((m - n) * y) / (n - 1), x = m * y; if (!Number.isInteger(k) || k < 2 || k > 24 || x < 20 || x > 60) return null;
     const [A, B] = pk([["une mère", "sa fille"], ["un père", "son fils"], ["une grand-mère", "sa petite-fille"], ["un oncle", "son neveu"]]), mot = (v) => ({ 2: "deux", 3: "trois", 4: "quatre", 5: "cinq" })[v];
     return QP("Aujourd'hui, " + A + " a " + mot(m) + " fois l'âge de " + B + ". Dans " + k + " ans, " + (/^une /.test(A) ? "elle" : "il") + " aura " + mot(n) + " fois l'âge de " + B + ". Quels sont leurs âges aujourd'hui ? Réponds « âge de l'adulte ; âge de l'enfant ».", [x, y],
-      sys("x = " + m + "y", "x + " + k + " = " + n + "(y + " + k + ")") + " : " + M(m + "y + " + k + " = " + n + "y + " + n * k) + ", " + M((m - n === 1 ? "" : m - n) + "y = " + (n - 1) * k) + ", " + M("y = " + y) + " ; " + M("x = " + x) + ". Contrôle : dans " + k + " ans, " + (x + k) + " = " + n + " · " + (y + k) + ".",
+      sys("x = " + m + "y", "x + " + k + " = " + n + "(y + " + k + ")") + " : " + M(m + "y + " + k + " = " + n + "y + " + n * k) + ", " + (m - n === 1 ? "" : M((m - n) + "y = " + (n - 1) * k) + ", ") + M("y = " + y) + " ; " /* 16.12 : « y = 10, y = 10 » quand m − n = 1 */ + M("x = " + x) + ". Contrôle : dans " + k + " ans, " + (x + k) + " = " + n + " · " + (y + k) + ".",
       { ctx: "ages-futur", co: [11], guide: [GX("Note " + M("x") + " l'âge de l'adulte et " + M("y") + " celui de l'enfant. Écris l'équation dans " + k + " ans : son membre de droite, en fonction de " + M("y") + " ?", n + "*(y+" + k + ")", M("x + " + k + " = " + n + "(y + " + k + ")") + "."), GN("Avec l'équation d'aujourd'hui, résous le système. Que vaut " + M("y") + " ?", y, sys("x = " + m + "y", "x + " + k + " = " + n + "(y + " + k + ")") + " ; en remplaçant " + M("x") + " : " + (m - n === 1 ? "" : M((m - n) + "y = " + (n - 1) * k) + ", ") + M("y = " + y) + ".") /* 13.12 (enseignant : « pas à pas qui mâchent le travail », « fausse réussite ») : l'étape ne pose plus le système ni la substitution à la place de l'élève ; ils sont dans le corrigé de l'étape */, GP("Réponse « adulte ; enfant » ?", [x, y], pairT([x, y]) + ".")],
         traps: [TP([y, x], "Dans l'ordre demandé : l'âge de l'adulte d'abord."), TP([n * (y + k) , y + k], "Ce sont les âges dans " + k + " ans ; on demande les âges d'aujourd'hui.")] }); };
   {
@@ -820,7 +834,7 @@
       sys2: { 1: [pick(SYS2[1], ["verif"]), pick(SYS2[1], ["subst-x"]), pick(SYS2[1], ["addition"]), lectureGraphe, verifOuiNon],
         2: SYS2[2].concat([pick(SYS2[1], ["subst"]), pick(SYS2[1], ["cinema", "piscine"]), coupleComplet, verifFrac, pick(SYS2[3], ["verif-param"]) /* 13.12 (enseignant, carte 1) : deux substitutions indépendantes d'un pas, N2 ; verif-param2 reste N3 */]),
         3: [pick(SYS2[3], ["droite"]), pick(SYS2[3], ["fracsys"]), pick(SYS2[3], ["abonnement"]), verifParam2, verifContexte] }, /* 11.12 soir : formes « vérifier un couple » (11FA4.01) */
-      sysprob: { 1: [guide(pick(SPROB[1], ["ages"])), guide(pick(SPROB[1], ["somme-diff"])), guide(pick(SPROB[1], ["rectangle"])), guide(pick(SPROB[1], ["tirelire"]))], /* 11.12 (grille) : système donné au N1 ; à poser soi-même au N2 */
+      sysprob: { 1: [traduire, traduire, guide(pick(SPROB[1], ["ages"])), guide(pick(SPROB[1], ["rectangle"]))], /* 11.12 (grille) : système donné au N1 ; à poser soi-même au N2 ; 16.12 (difficulté 11e) : + traduire (choisir le système), somme-diff (relatifs) et tirelire (grands nombres) au N2 seulement */
         2: [...byCtx(SPROB[2], "melange"), ...byCtx(SPROB[3], "nombres") /* 12.12 (règle exécutable, tri des cas douteux) : traduction directe, comme somme-diff */, isoPerim, pick(SPROB[1], ["billets"]), pick(SPROB[1], ["ages"]), pick(SPROB[1], ["somme-diff"]), pick(SPROB[1], ["rectangle"]), pick(SPROB[1], ["tirelire"]), ...byCtx(SPROB[3], "fete") /* 12.12 (attributs 11e) : même problème que billets, au N2 */], 3: SPROB[3].filter((f) => !byCtx([f], "fete").length && !byCtx([f], "nombres").length).concat(byCtx(SPROB[2], "courant"), byCtx(SPROB[2], "chiffres"), byCtx(SPROB[2], "echange") /* 12.12 (tri) : 2e total à déduire, trois étapes */, [agesFutur] /* 13.12 (enseignant, carte 7) : deux relations à construire (dans n ans), N3 */) },
     };
     if (S11.sysprob[3].length < SPROB[3].length + 1 || S11.sysprob[2].length !== 9) throw new Error("ch1c_sys 30.11 soir : formes de 11e introuvables (" + S11.sysprob[2].length + ", " + S11.sysprob[3].length + ")");
@@ -857,9 +871,9 @@
       ["Résoudre par combinaison (addition, multiplication)", ["addition", "combin", "fraction", "ordonner", "erreur", "fracsys", "abonnement", "frac-combin", "frac-desordre"]],
     ],
     sysprob: [
-      ["Nombres et géométrie (somme, différence, chiffres, rectangle, triangle)", ["somme-diff", "rectangle", "chiffres", "nombres", "iso-perim"]],
-      ["Quantités et prix (billets, pièces, mélanges, achats)", ["billets", "tirelire", "melange", "echange", "concentration", "fete"]],
-      ["Situations qui changent (âges, argent donné, vitesses)", ["ages", "courant", "trains", "poches", "ages-futur"]],
+      ["Nombres et géométrie (somme, différence, chiffres, rectangle, triangle)", ["somme-diff", "rectangle", "chiffres", "nombres", "iso-perim", "trad-rectangle"]],
+      ["Quantités et prix (billets, pièces, mélanges, achats)", ["billets", "tirelire", "melange", "echange", "concentration", "fete", "trad-tirelire", "trad-cinema"]],
+      ["Situations qui changent (âges, argent donné, vitesses)", ["ages", "courant", "trains", "poches", "ages-futur", "trad-ages"]],
     ],
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
@@ -916,6 +930,10 @@ indicesForme("sysprob", {
   "concentration": "Une équation pour le volume total, une pour la quantité de sucre (pourcentage fois volume).",
   "courant": "En descendant, les vitesses du bateau et du courant s'additionnent ; en remontant, elles se soustraient.",
   "poches": "Une équation pour l'écart entre les deux sommes, une pour la situation après le don (les deux sommes changent).",
+  "trad-tirelire": "Traduis chaque phrase : une équation pour le nombre de pièces, une pour la somme d'argent.",
+  "trad-cinema": "Traduis chaque achat : le nombre de billets adulte va devant le prix adulte.",
+  "trad-ages": "Traduis chaque phrase : une équation pour la somme des âges, une pour l'écart. Qui est le plus âgé ?",
+  "trad-rectangle": "Traduis chaque phrase : le périmètre compte combien de longueurs et de largeurs ?",
 }, { des: 11 });
 
 // @paquet 11s — 14.12 (/contenu, décision de l'enseignant du 13.12 : solutions non entières) : formes NUES à solution fractionnaire
