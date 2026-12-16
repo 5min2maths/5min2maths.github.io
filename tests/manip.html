@@ -100,6 +100,13 @@ const LES={
     drag(0,X(0.75),Y(60)); ex.push(/0,75 h, c'est juste/.test(hint())?"aide durée ok":"AIDE:"+hint());
     drag(0,X(0.75),Y(90)); answer(150); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
     ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : monômes = rangées de facteurs x dont on tire le bout (avant : boutons − / + de m et n)
+  monomes(){ const ex=[], X=(v)=>40+v*34+6, Y=[32,94];
+    drag(0,X(3),Y[0]); drag(1,X(4),Y[1]); answer(7); ex.push(/Compte les facteurs/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(8); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(3),Y[0]); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(5),Y[0]); drag(1,X(3),Y[1]); ex.push(/deux rangées égales/.test(hint())?"aide ok":"AIDE:"+hint());
+    drag(0,X(4),Y[0]); key(1,"ArrowRight"); answer(6); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
 };
 function area(useTap,ans){ const ex=[]; for(let s=0;s<3;s++){ const n=S().cells.length, src={x2:0,x:1,"1":2};
     if(s===0){ // mauvaise tuile d'abord
