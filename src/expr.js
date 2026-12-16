@@ -605,7 +605,7 @@ const AnsShow = (() => {
   function html(sp) {
     if (!sp) return "";
     switch (sp.kind) {
-      case "value": return isFinite(sp.value) ? M(numTex(sp.value, sp.round)) : "";
+      case "value": return isFinite(sp.value) ? M(sp.zeros ? milliers(+sp.value.toFixed(sp.zeros)).replace(/(\{,\}\d*)?$/, (m) => "{,}" + ((m || "").slice(3) + "0".repeat(sp.zeros)).slice(0, sp.zeros)) : numTex(sp.value, sp.round)) : ""; /* 16.12 : zeros = chiffres après la virgule exigés (arrondi au centième : 30,40) */
       case "expr": { const t = sp.expr ? texOf(sp.expr) : null; return t ? M(t) : ""; }
       case "set":
         if (sp.all) return "tous les nombres";
@@ -707,6 +707,9 @@ function checkAns(spec, input) {
     if (same) {
       // Forme exigée par la consigne (audit 13.11) : notation scientifique, racine simplifiée a√b.
       const raw = String(input).replace(/\s+/g, "").replace(/[·×]/g, "*").replace(/,/g, ".");
+      /* 16.12 (/contenu difficulté 9e ; lecture critique 9e ch. 1, grave 2) : arrondi à un rang (spec.zeros = nombre de chiffres
+         après la virgule) : « 30,4 » pour un arrondi au centième est redemandé (« 30,40 »), sans compter faux. */
+      if (spec.zeros && /^-?\d+(\.\d*)?$/.test(raw) && ((raw.split(".")[1] || "").length < spec.zeros)) return { status: "form", message: "La valeur est juste ; " + (spec.zeros === 1 ? "au dixième, on écrit un chiffre" : spec.zeros === 2 ? "au centième, on écrit deux chiffres" : "au millième, on écrit trois chiffres") + " après la virgule, même si c'est un 0 : " + (+spec.value).toFixed(spec.zeros).replace(".", ",") + "." };
       if (spec.sci) {
         /* 15.12 (commentaire de l'auteur sur scicalc-1 : « 4.2*10 » refusé, seul 4.2*10^1 accepté) : a · 10 = a · 10¹, accepté */
         const raw1 = raw.replace(/^(-?\d+(?:\.\d+)?)\*10$/, "$1*10^1");
