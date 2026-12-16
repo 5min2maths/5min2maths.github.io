@@ -1107,7 +1107,6 @@
   };
 
   // ======================= probaxiomes : équiprobabilité, contraire, réunion (3.PS.02a–c) =======================
-  const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
   const PA = {
     1: [
       /* 25.11 (audit niveau 3e) : urne « multiple de k / nombre premier », « 1 − 0,08 » et somme de deux dés = niveau 9e–11e.

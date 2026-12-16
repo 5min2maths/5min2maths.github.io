@@ -42,7 +42,6 @@
   const Y = " Écris « y = … ».";
   const who = () => pk(["Lina", "Noé", "Inès", "Yanis", "Mia", "Sam", "Léa", "Tom"]);
   const PL = (fns, pts, o = {}) => FIG.plot(fns, pts || [], Object.assign({ numbers: true, xr: [-6, 6], yr: [-6, 6] }, o));
-  const slopes = [2, -2, 3, -3, 1, -1, 0.5, -0.5];
 
   // ===================== A1. droites : pente, équation, parallèles et perpendiculaires =====================
   const DR = {

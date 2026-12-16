@@ -158,7 +158,6 @@ function mockNew(level) {
   state.mock = { date: day(), ids: state.prep.ids.slice(), level, items: mockDistinct(mockPlan(state.prep.ids, level)), done: null };
   save();
 }
-const ptsTxt = (p) => p + " pt" + (p > 1 ? "s" : "");
 
 function screenMock() {
   if (!Engine.prepActive(state)) return screenHome();

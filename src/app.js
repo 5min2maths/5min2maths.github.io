@@ -189,7 +189,6 @@ function bootState(s, store = true) {
 let state = bootState(Store.load());
 const save = () => Store.save(state);
 // Barre d'onglets du bas (19.11 : visible partout, même pendant une activité, pour pouvoir interrompre).
-const navTabs = (cur, dots = {}) => `<nav class="tabs" aria-label="Sections"><div class="tabs-inner" role="tablist">${HOME_TABS.map(([id, label, ic]) => `<button class="tab" role="tab" data-tab="${id}" aria-selected="${id === cur}"><span class="tab-ic"><svg viewBox="0 0 24 24">${ic}</svg>${dots[id] && id !== cur ? '<i class="tab-dot"></i>' : ""}</span>${label}</button>`).join("")}</div></nav>`;
 // Accueil à cases (22.11) : plus de barre d'onglets. Hors de l'accueil, le bouton retour du téléphone et le nom de
 // l'app ramènent à l'accueil (confirmation si une activité est en cours).
 const homeBusy = () => typeof session !== "undefined" && session && session.i < session.plan.length && session.answered > 0;
@@ -765,7 +764,6 @@ function niveauOf(st) {
   return { r, mot, i: NIVEAUX.findIndex(([, m]) => m === mot), ref, titre: /^au /.test(mot) ? "A" + mot.slice(1) : "Niveau " + mot /* « Au niveau attendu », « Niveau solide » */, pct: Math.max(4, Math.min(100, Math.round(((gap + 450) / 750) * 100))) };
 }
 /* 15.12 : « Mon niveau » devient la fin de la carte « Ma semaine » (weekCard) : niveauBody = son contenu, sans carte. */
-function niveauCard() { return `<div class="card flat stack niv-card" id="mon-niveau">${niveauBody()}</div>`; }
 function niveauBody() {
   const e = state.elo, nv = niveauOf(state), log = e.log || [], today = day();
   const at = (d) => { const L = log.filter((x) => x[0] <= d); return L.length ? L[L.length - 1][1] : null; };
@@ -971,22 +969,6 @@ function lastWeek() {
   if (!H.length) return null;
   const n = H.reduce((a, x) => a + x.n, 0);
   return { days: H.length, n, msg: H.length >= 5 ? "Superbe régularité, continue comme ça !" : H.length >= 3 ? "Bonne régularité. Essaie d'ajouter un jour cette semaine." : "Chaque jour compte : vise 3 jours cette semaine." };
-}
-// Bilan de la semaine passée (21.11) : du lundi au mercredi, une fois par semaine, si l'élève a pratiqué.
-// 15.12 : plus affiché (repris dans « Ma semaine », weekCard) ; gardé pour mémoire, inutilisé.
-function weekRecapCard() {
-  const now = new Date(day() + "T12:00:00"), dow = (now.getDay() + 6) % 7; // 0 = lundi
-  if (dow > 2 || state.recapSeen === weekKey()) return "";
-  const mon = addDays(day(), -dow), from = addDays(mon, -7), to = addDays(mon, -1);
-  const H = (state.history || []).filter((x) => x.date >= from && x.date <= to && Engine.practiced(x)); /* 09.12 : jours avec essai */
-  if (!H.length) return "";
-  const n = H.reduce((a, x) => a + x.n, 0), log = (state.elo && state.elo.log) || [];
-  const at = (d) => { const L = log.filter((x) => x[0] <= d); return L.length ? L[L.length - 1][1] : null; };
-  const r1 = at(to), r0 = at(addDays(from, -1)) ?? (log.find((x) => x[0] >= from) || [])[1], dr = r1 !== null && r0 != null ? r1 - r0 : null;
-  return `<div class="card flat stack recap-card"><div class="eyebrow">📅 Ta semaine dernière</div>
-    <p><b>${H.length}</b> jour${H.length > 1 ? "s" : ""} de pratique · <b>${n}</b> question${n > 1 ? "s" : ""}</p>
-    <p class="small muted">${H.length >= 5 ? "Superbe régularité, continue comme ça !" : H.length >= 3 ? "Bonne régularité. Essaie d'ajouter un jour cette semaine." : "Chaque jour compte : vise 3 jours cette semaine."}</p>
-    <button class="btn-ghost small" id="recapok">OK</button></div>`;
 }
 // Visite guidée (21.11) : au premier accueil, une bulle par onglet.
 // Visite guidée (21.11 ; 22.11 : adaptée à l'accueil à cases) : 3 bulles sur l'accueil, l'élément concerné surligné.
@@ -1463,7 +1445,6 @@ const noteCls = (n) => (n === null ? "none" : isFR() ? ["low", "frag", "ok", "go
 /* 30.11 soir (décision de l'enseignant) : plus de mention « MSN 3x » sous les compétences (r.per n'est plus affiché) */
 const sixHint = (n) => (n === 5 && !isFR() && typeof SIX_TXT !== "undefined" ? `<small class="rper muted">${SIX_TXT}</small>` : "");
 const noteTxt = (n) => (n === null ? (isFR() ? "pas encore" : "pas testé") : isFR() ? LSU[lsuK(n)] : String(n).replace(".", ","));
-const avgTxt = (a) => (a === null ? "" : isFR() ? " · maîtrise " + LSU[lsuK(a)].toLowerCase() : " · moyenne " + String(Math.round(a * 10) / 10).replace(".", ","));
 /* 25.11 : note d'un « Me tester » : compétence officielle (code, Collège) ou savoir-faire d'une notion (cid). */
 const ctestNote = (ct) => { if (ct.row && ct.row.ref) return Referentiel.note(state, ct.row.ref); /* 09.12 : « Je sais… » validé */ const r = ct.code && typeof Referentiel !== "undefined" ? Referentiel.find(state.profile, ct.code) : null; return r ? Referentiel.note(state, r) : compNote((state.comps || {})[ct.cid]); };
 const refOn = () => typeof Referentiel !== "undefined" && !!Referentiel.of(state.profile);
@@ -1715,30 +1696,6 @@ function minAward() {
    Mon butin ; les badges restent calculés (Badges.check, state.badges) : ce sont les premières facettes des minéraux communs
    et les cristaux des géodes (src/mineraux.js, MinVue.facets / geodes). Aucune notification à chaque facette. */
 function newBadgesCard() { if ((state.badgesNew || []).length) { state.badgesNew = []; save(); } return ""; }
-function newBadgesCardAvant() {
-  const ids = (state.badgesNew || []).filter((id, i, a) => a.indexOf(id) === i), L = Badges.list(state);
-  if (!ids.length) return "";
-  state.badgesNew = []; save();
-  const xs = ids.map((id) => L.find((x) => x.id === id)).filter(Boolean);
-  return `<div class="card pop stack bdg-new"><div class="eyebrow">${xs.length > 1 ? "Nouveaux badges" : "Nouveau badge"} !</div>
-  ${xs.map((x) => `<div class="bdg-row">${Badges.icon(x, true, 64)}<div><b>${x.name}</b><div class="small muted">${x.crit}</div></div></div>`).join("")}</div>`;
-}
-function badgesSection() {
-  const got = state.badges || {}, b = Badges.bc(state), L = Badges.list(state);
-  const fmt = (d) => ddmm(d);
-  /* 26.11 (revue p5, n° 11 : 19–21 badges, 1,5 écran à 360 px, avant le premier objectif) : badges repliés, après les compétences */
-  return `<details class="card flat stack bdg-sec bdg-fold"><summary class="spread"><h3>🏅 Mes badges</h3><b>${Object.keys(got).length} / ${L.length}</b></summary>
-  ${Object.entries(BADGE_FAM).map(([f, label]) => `<div class="eyebrow">${label}</div><div class="bdg-grid">${L.filter((x) => x.fam === f).map((x) => {
-    const on = !!got[x.id], p = x.prog(state, b);
-    const info = on ? "Gagné le " + fmt(got[x.id]) + ". " + x.crit : x.crit + (p[1] > 1 ? ` Où tu en es : ${p[0]} / ${p[1]}.` : "");
-    return `<button type="button" class="bdg${on ? "" : " off"}" data-info="${esc(x.name + " · " + info)}">${Badges.icon(x, on, 48)}<span class="bdg-n">${x.name}</span><span class="small muted">${on ? fmt(got[x.id]) : p[1] > 1 ? p[0] + " / " + p[1] : "à gagner"}</span></button>`;
-  }).join("")}</div>`).join("")}
-  <p class="small muted bdg-info" aria-live="polite">Touche un badge pour savoir comment le gagner.</p></details>`;
-}
-function bindBadges(root) {
-  const info = root.querySelector(".bdg-info");
-  root.querySelectorAll(".bdg[data-info]").forEach((x) => (x.onclick = () => { info.textContent = x.dataset.info; root.querySelectorAll(".bdg").forEach((y) => y.setAttribute("aria-pressed", y === x)); }));
-}
 // Leçon active arrivée après l'affichage (24.11 : 29 leçons de 10e sont dans les paquets 11–12, chargés en arrière-plan) :
 // à l'ouverture du rappel, ou quand un paquet arrive pendant qu'il est ouvert, le rappel passe à sa version active.
 /* 12.12 (/app, (n)) : le rappel n'a plus de « Manipule » ; une table de visualisations arrivée après l'affichage (paquet de la
