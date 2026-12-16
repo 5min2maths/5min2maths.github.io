@@ -223,6 +223,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu difficulté 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 12 → 15/34 ; N3 refaits en vrais
+  problèmes (carres, rac, monomes, reduire, scicalc, puiss, vol, airelat, eqverif ; 17 formes neuves avec plan, pièges et indice),
+  calculs nus et cas d'une étape descendus au N2 (rotation étoile, cube-mono, égales, cylindre). Pas à pas 8,7 → 5,2 % de tirages
+  sans ; pièges rel qui donnaient la réponse, « : » cassés. 10e : 1'336 Ko (reste 12). France : 0 changement. À DÉCIDER : 3 points,
+  tools/archive/contenu_difficulte10_16-12.md ; planche controle/difficulte_10e_16-12/.
 - 16.12 (/contenu difficulté 9e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 10 → 12/49 ; N3 refaits en vrais
   problèmes (pow9, ordgr, decarr, decmul, decdiv, prio, decread, prop ; calculs nus et QCM hors du N3), pas à pas 11,6 → 8,7 % de
   tirages sans (ulong, uaire, fracsimp, prop à 0 %), pièges qui ne donnent plus la réponse, « ÷ » au lieu de « : » cassé, « du salon ».
