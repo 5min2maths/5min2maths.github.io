@@ -457,13 +457,17 @@ function diagnose(q, input) {
   if (w !== 0 && negOk && tol(v, -w)) return w > 0 && /(calcule la|à quelle) distance/i.test(q.q) ? "Une distance est toujours positive." : "Le nombre est bon, mais pas le signe : vérifie les règles des signes.";
   const tolK = (x, y, f) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 * f : 0, 1e-6 * Math.max(Math.abs(y), 1e-300));
   for (const k of [1, 2, 3]) if (w !== 0 && (tolK(v, w * 10 ** k, 10 ** k) || tolK(v, w / 10 ** k, 10 ** -k))) return "Les chiffres sont bons, mais pas la virgule (ou l'unité) : vérifie la conversion ou le rang.";
-  if (w !== 0 && Math.abs(w) !== 1 && tol(v, 1 / w)) return "Tu as inversé : c'est l'inverse de la bonne réponse (numérateur et dénominateur échangés ?).";
+  /* 16.12 (lecture critique 11e ch. 4, n° 3 : « Tu as inversé » pour 7 comme pour −3 sur une estimation à 20 près) : avec une
+     tolérance d'arrondi large, la cible générique (1/w, w², √w…) tombe dans la fenêtre de n'importe quelle petite réponse.
+     Les messages génériques ne valent que si la tolérance reste petite devant la cible (moins du quart). */
+  const tolG = (x, y) => tol(x, y) && (!spec.round || spec.round * 0.6 < Math.abs(y) * 0.25);
+  if (w !== 0 && Math.abs(w) !== 1 && tolG(v, 1 / w)) return "Tu as inversé : c'est l'inverse de la bonne réponse (numérateur et dénominateur échangés ?).";
   /* 26.11 soir (revue d'un testeur : « n'oublie pas la racine carrée » pour une boule, où c'est la racine cubique) : messages
      génériques EXACTS dans tous les cas — ils décrivent la réponse, sans deviner l'opération oubliée. */
   if (!powOk) return null;
-  if (Math.abs(w) > 1 && tol(v, w * w * w)) return "Ta réponse est le cube de la bonne réponse : il manque une dernière étape (une racine cubique ?).";
-  if (Math.abs(w) > 1 && tol(v, w * w)) return "Ta réponse est le carré de la bonne réponse : il manque une dernière étape.";
-  if (w > 1 && tol(v, Math.sqrt(w))) return "Ta réponse est la racine carrée de la bonne réponse : il manque une dernière étape.";
+  if (Math.abs(w) > 1 && tolG(v, w * w * w)) return "Ta réponse est le cube de la bonne réponse : il manque une dernière étape (une racine cubique ?).";
+  if (Math.abs(w) > 1 && tolG(v, w * w)) return "Ta réponse est le carré de la bonne réponse : il manque une dernière étape.";
+  if (w > 1 && tolG(v, Math.sqrt(w))) return "Ta réponse est la racine carrée de la bonne réponse : il manque une dernière étape.";
   return null;
 }
 
