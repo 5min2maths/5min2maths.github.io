@@ -209,6 +209,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu curseurs, agent/contenu, PRÊT À CONTRÔLER) : inventaire 9e–11e des curseurs et +/− (106 notions : Manipule
+  17 B / 2 C, visualisations 54 A / 1 B / 6 C) ; 7 leçons refaites en geste sur la figure + « à toi » tapé : vitesse (point
+  d'arrivée sur le graphe distance-temps), monomes, rac, ucomp, eq2disc, probeq2, rotation ; horaire sans curseur de vitesse ;
+  code écrasé retiré. Poids : 9e −1,3 Ko, autres −0,2 Ko (aucun plafond touché) ; arrêt faute de marge. Suite complète 129 pages OK.
+  À DÉCIDER : 6 questions + 10 leçons B restantes (tools/archive/contenu_curseurs_16-12.md).
 - 16.12 nuit (/entretien poids, agent/entretien, PRÊT À FUSIONNER, build.py seul) : ordre JS regroupé par classes, VÉRIFIÉ : 41 cas
   (chaque classe, + x + v, tout le code) = mêmes valeurs finales de toutes les clés ; riche_11b.js laissé en place (ordre de RICH,
   départage de richChapter) ; suite 129 pages OK. −5,5 à −8,3 Ko gzip par classe : 9e 1'140 → 1'135 (plafond 1'138), 11e tous
