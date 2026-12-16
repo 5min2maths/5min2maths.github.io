@@ -845,7 +845,7 @@ const WEEK = { mixte: 5, defi: 1, auto: 1, app: 1, revision: 1, visu: 2 }; /* 16
    une notion voisine déjà vue hors du test (niveau 2 au plus, jamais pour l'élève en grande difficulté). Sans indice de
    méthode (mixHint, app.js) ; étiquette « 🧠 Révision » jusqu'à la réponse. Contrôles : tests/seance.html. */
 const MIX_F = "eq1 eqfrac eq2 eq2fact eq2disc sys2 bicarre eq3 eqspec eqirr formule|probeq probeq2 sysprob|ineq ineq2 ineqfrac sysineq|distrib factor factor2 idrem reduire parenth monomes polyop|pyth pythfig pythrec thales thalesrec trigo simil cercthales euclide|aire1 aire2 aire3 perim disque grandmanq volpave vol voldecomp airelat volcone volcomp volmanq airepyr|ulong uaire uvol ucomp|prop proptab pct pctvar fractout echelle change agrand vitesse gquot|decadd decmul decdiv|reladd rel prio|fracadd fracmul fracops|puiss pow9 sci scicalc rac racprop carres|arith multdiv premiers divcrit|angtype angtri angles quadri".split("|").map((f) => f.split(" "));
-const MIX_B = 1; /* bonus de tirage d'une notion de la même famille (planSlots, Révision) */
+const MIX_B = 0.8; /* bonus de tirage d'une notion de la même famille (planSlots, Révision) */
 const mixFam = (a, b) => a !== b && MIX_F.some((f) => f.includes(a) && f.includes(b));
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
 
@@ -2240,7 +2240,7 @@ const Engine = {
   // Remplit des créneaux : pour chacun, la notion ET le niveau les plus proches de la cible fixée par le Mathélo.
   planSlots(state, slots, opts = {}) {
     const today = day(), elo = state.elo.r + (state.tadj || 0) /* 26.11 : cible propre à l'élève */ + plusDefiElo(state) /* 06.12 */, cap = difficultyCap(state.profile), used = new Set(), plan = [], ex = opts.exclude || new Set();
-    const under = slots.length >= 3 && this.underFloor(state), maxOld = slots.includes("rev") || under ? 2 : 1, mix = slots.length > 1 && slots.every((k) => k === "rev"); /* 16.12 : entrelacement */
+    const under = slots.length >= 3 && this.underFloor(state), maxOld = slots.includes("rev") || under ? 2 : 1, mix = slots.length > 1 && slots.every((k) => k === "rev") && state.profile.system === "CH"; /* 16.12 : entrelacement (Suisse seulement pour l'instant) */
     let old = 0;
     // Créneau « Rappel » : une notion ancienne, jamais triviale. Une séance sur trois environ ;
     // en révision, chaque fois qu'une notion ancienne est fragile. Sans candidate valable : créneau normal.
@@ -2299,7 +2299,7 @@ const Engine = {
           if (s.status === "encours") sc -= 0.4;
           if (this.prepActive(state) && state.prep.ids.includes(id)) sc -= 1.2;
           if (used.has(id)) sc += only ? 0.5 : 2;
-          else if (mix && (d < 3 || !mixLow) && this.vuMix(state, id) && [...used].some((u) => mixFam(u, id))) sc -= MIX_B; /* 16.12 : famille à confusion (élève faible : niveaux 1–2 seulement) */
+          else if (mix && itemRating(state.profile, id, d) <= target + (mixLow ? 50 : 200) && (!mixLow || (s.seen > 0 && s.m >= 0.45)) && this.vuMix(state, id) && [...used].some((u) => mixFam(u, id))) sc -= MIX_B; /* 16.12 : famille à confusion, jamais plus difficile que la cible (+100 ; élève faible : pas au-dessus, notion travaillée et pas ratée) */
           if (usedPair.has(id + "|" + d)) sc += 1;
           if (d === 4) sc -= kind === "defi4" ? 3 : kind === "app" ? 0 : 0.3; /* 12.12 : en application (Plus de défi), le niveau 4 seulement si la cible en est plus proche */
           if (prevPen && !rappel && !isNow && prevPen.has(id)) sc += PREV_PEN; /* 27.11 : l'année d'abord (n° 32) */
@@ -2627,9 +2627,9 @@ const Engine = {
     const plan = [];
     for (let i = 0; order.length && plan.length < 4; i++) { const id = order[i % order.length]; plan.push(id + "|" + Math.min(3, Math.max(this.difficulty(state, id, true /* 06.12 : préparation du test hors « Plus de défi » */), this.minLevel(state, id)))); }
     /* 16.12 (entrelacement) : moins de 4 notions au test : la dernière répétition cède la place à une notion voisine déjà vue hors du test */
-    const nb = this.struggling(state) || ids.length >= 4 || plan.length < 4 ? null : this.eligible(state).filter((id) => !ids.includes(id) && this.vuMix(state, id) && ids.some((t) => mixFam(t, id))).sort((a, b) => state.notions[a].m - state.notions[b].m + Math.random() * 0.4 - 0.2)[0];
+    const ch = state.profile.system === "CH", nb = !ch || this.struggling(state) || ids.length >= 4 || plan.length < 4 ? null : this.eligible(state).filter((id) => !ids.includes(id) && this.vuMix(state, id) && ids.some((t) => mixFam(t, id))).sort((a, b) => state.notions[a].m - state.notions[b].m + Math.random() * 0.4 - 0.2)[0];
     if (nb) plan[3] = nb + "|" + Math.min(2, Math.max(this.difficulty(state, nb, true), this.minLevel(state, nb)));
-    return this.mixOrder(plan);
+    return ch ? this.mixOrder(plan) : plan;
   },
 
   /* ================= Problème de la semaine et « Creuser encore » (28.11, décision de l'enseignant) =================

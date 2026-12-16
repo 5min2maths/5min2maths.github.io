@@ -2579,7 +2579,7 @@ function prepMark(kind) {
   (state.prep.log = state.prep.log || {})[day()] = kind; save();
 }
 /* 16.12 (entrelacement, Engine.mixOrder) : Révision du jour, Révision ciblée et dernier tour du Jour J */
-const mixOn = () => !!session && !session.ctest && (session.fmt === "revision" || session.prepKind === "revision" || session.prepKind === "tour");
+const mixOn = () => !!session && !session.ctest && state.profile.system === "CH" && (session.fmt === "revision" || session.prepKind === "revision" || session.prepKind === "tour");
 function startPrepTask(kind) {
   if (!Chap.ok(null)) return Chap.need(null, () => startPrepTask(kind));
   const ids = state.prep.ids.filter((id) => state.notions[id]);
@@ -2590,7 +2590,7 @@ function startPrepTask(kind) {
   let plan;
   if (kind === "revision") { const c = carnetPlan(2, ids); plan = c.concat(Engine.planPrep(state).slice(c.length)); } // erreurs du carnet sur le test en tête (ex-« dernier tour »)
   else if (kind === "tour") plan = tourPlan().plan;
-  if (kind === "revision" || kind === "tour") plan = Engine.mixOrder(plan);
+  if ((kind === "revision" || kind === "tour") && state.profile.system === "CH") plan = Engine.mixOrder(plan);
   else plan = [...ids].sort((a, b) => state.notions[b].m - state.notions[a].m).slice(0, 3).map((id) => id + "|1");
   session = { plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true, prepKind: kind };
   nextQuestion();

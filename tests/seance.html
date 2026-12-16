@@ -542,12 +542,12 @@ document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice
    confusion non vides par classe (9e, 10e, 11e, 1re Collège), jamais une notion non vue, jamais deux questions de suite sur la
    même notion, part minimale de questions d'une famille à confusion ; Jour J : voisine hors du test déjà vue, niveau 2 au plus ;
    pas d'indice de méthode en entrelacé ; étiquette « 🧠 Révision » jusqu'à la réponse, puis la notion (méthode nommée).
-   Mesure du 16.12 (tests/_entrel_mesure.html, hors suite) : tools/archive/contenu_entrelacement_16-12.md. */
+   Suisse seulement (France : rien ne change). Mesure du 16.12 (tests/_entrel_mesure.html, hors suite) : tools/archive/contenu_entrelacement_16-12.md. */
 Lot.section("entrelacement", { html: `<main id="app"></main><pre id="out"></pre>`, body: "width:360px;margin:0" }, function () {
 const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
 try { window.scrollTo = () => {};
   const idOf = (e) => String(e).split("|")[0];
-  for (const [cl, g, minF, minFam] of [["9e", 9, 6, 0.5], ["10e", 10, 8, 0.5], ["11e", 11, 8, 0.35], ["1re", 12, 6, 0.5]]) { /* 16.12 : 71–78 %, 66 %, 49–52 %, 74 % ; avant l entrelacement, simulation : 5–36 % */
+  for (const [cl, g, minF, minFam] of [["9e", 9, 6, 0.5], ["10e", 10, 8, 0.5], ["11e", 11, 8, 0.35], ["1re", 12, 6, 0.5]]) { /* 16.12 : 77 / 71 / 53 / 76 % ; sans le bonus de famille (MIX_B = 0) : 17 / 8 / 5 / 24 % */
     const prof = { system: "CH", grade: g, track: "college", minutes: 5 };
     state = Engine.newState(prof); Engine.autoInit(state); state.placed = true;
     const cur = Engine.catalog(prof).filter((c) => c.current && state.notions[c.id]).map((c) => c.id);
@@ -596,7 +596,12 @@ try { window.scrollTo = () => {};
   Object.assign(state.notions.sys2, { ex: 3, fails: 0 });
   session = { fmt: "app", plan: ["sys2|1|app"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() }; nextQuestion();
   if ((document.getElementById("qchip") || {}).innerHTML !== nLabel("sys2")) hors++;
-  ok(!hint, hint + " énoncés avec indice de méthode en Révision (sur 32)"); ok(!chip, chip + " étiquettes qui nomment la notion avant la réponse"); ok(!apres, apres + " étiquettes sans la notion après la réponse"); ok(!hors, "étiquette « Révision » hors entrelacement : " + (document.getElementById("qchip") || {}).innerHTML);
+  /* France : pas encore d'entrelacement (séparation complète France / romand, à mesurer d'abord) */
+  state = Engine.newState({ system: "FR", grade: 9, minutes: 5 }); Engine.autoInit(state); state.placed = true; Object.values(state.notions).forEach((n) => Object.assign(n, { lessonSeen: true, seen: 3, ex: 3, status: "vu" }));
+  { const fid = Object.keys(state.notions).find((x) => GEN[x] && MIX_F.flat().includes(x)); session = { fmt: "revision", plan: [fid + "|2|rev"], i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() }; nextQuestion();
+    if ((document.getElementById("qchip") || {}).innerHTML !== nLabel(fid)) hors++;
+    state.prep = { ids: [fid], date: addDays(day(), 5), log: {} }; if (Engine.planPrep(state).some((e) => idOf(e) !== fid)) hors++; state.prep = null; }
+  ok(!hint, hint + " énoncés avec indice de méthode en Révision (sur 32)"); ok(!chip, chip + " étiquettes qui nomment la notion avant la réponse"); ok(!apres, apres + " étiquettes sans la notion après la réponse"); ok(!hors, "entrelacement hors Révision / Jour J ou en France : " + (document.getElementById("qchip") || {}).innerHTML);
 } catch (e) { bad.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok entrelacement : familles par classe, notions vues seulement, alternance, part de familles, Jour J, sans indice de méthode") + "\n" + out.join("\n");
 });
