@@ -18,6 +18,8 @@ Dernière mise à jour : 13.12.2026 nuit (fusion N1 = automatisme + app3 + entre
 
 ## MUST (23 critères, `tools/must.py`, état à la main dans `tools/must_etat.json`)
 
+**RÈGLE DU 16.12 (enseignant : « il faut faire des progrès sur le MUST chaque jour »)** : chaque jour au moins un critère MUST avance, nommé et mesuré ; instantané `tools/must.py --court` → `suivi/must/AAAA-MM-JJ.txt` en début de session, comparé à la veille dans le point du matin ; tout agent lancé dit quel critère il fait avancer ; un jour sans progrès MUST est signalé.
+
 - **Faits** : 5 (trois premières séances : code), 16 (correctif rapide : `tools/correctif_rapide.md`), 18, 20 (codes figés
   des deux côtés : `tools/suisse_ref.py`, `tools/france_ref.py`), 23 (aucun contenu recopié).
 - **Presque** : 19 (chemin de rattrapage 11C05).
