@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1706134969, "10college": 1331244216, "11college": -335215657, "12college": -569013145, "13college": -586518556, "14college": 2046175608, "15college": -1534283309, "12mp": -1829894962, "13mp": 211631740, "14mp": 1385509438, "15mp": -140755686}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college": 1635626661, "11college": -335215657, "12college": -569013145, "13college": -586518556, "14college": 2046175608, "15college": -1534283309, "12mp": -1829894962, "13mp": 211631740, "14mp": 1385509438, "15mp": -140755686}, per: {
   "10college|affine": 681372230,
   "10college|agrand": -452448668,
   "10college|aire1": 632955164,
@@ -38,7 +38,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1706134969, "10college":
   "10college|fracper": 1732220760,
   "10college|fracrep": -2015627750,
   "10college|fracsimp": -810564810,
-  "10college|fractout": 1317322654,
+  "10college|fractout": 860600134,
   "10college|grandmanq": -882954961,
   "10college|isom": -982029407,
   "10college|litconv": -2066145761,
@@ -47,7 +47,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1706134969, "10college":
   "10college|multdiv": 388543435,
   "10college|numer": 367265779,
   "10college|ordgr": 1280850538,
-  "10college|pct": -1651904767,
+  "10college|pct": 313144906,
   "10college|pctvar": -852508624,
   "10college|pente": 169058795,
   "10college|perim": -2036999220,
@@ -55,7 +55,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1706134969, "10college":
   "10college|pow9": 975252612,
   "10college|premiers": -337466085,
   "10college|prio": 142238674,
-  "10college|probeq": -57888356,
+  "10college|probeq": -302346236,
   "10college|prop": -1555387489,
   "10college|proptab": -807013489,
   "10college|puiss": 1478313631,
@@ -1610,7 +1610,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1706134969, "10college":
   "9college|fracper": -348370427,
   "9college|fracrep": -586367086,
   "9college|fracsimp": -3822677,
-  "9college|fractout": -720679089,
+  "9college|fractout": -2111270535,
   "9college|isom": -401838995,
   "9college|litelab": 485815410,
   "9college|multdiv": -1847599971,

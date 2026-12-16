@@ -212,6 +212,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu pilote 2, agent/contenu, PRÊT À CONTRÔLER) : modèle en barres, fin de src/reflexion.js (paquet cos, chapitre
+  fractout pct probeq, retiré de la 11e) ; GF.barres (dans le chapitre, pas figures.js : poids) ; 27 formes, 3 par notion × niveau
+  (fractout 9e–10e, pct 10e, probeq 10e SEULEMENT), part 0,25 ; N1 tout sur le schéma, N2 schéma vierge, N3 sans schéma ; 1re étape
+  « Combien vaut une part ? ». Contrôle tests/enonces.html#section=barres (réponses relues sur la figure / l'énoncé, 8'100 q.) ;
+  1er chargement inchangé partout, 9e/10e tous chapitres +9 Ko. À DÉCIDER : 7 points (tools/archive/contenu_pilote2_16-12.md).
 - 16.12 (/contenu pilote 1, agent/contenu, PRÊT À CONTRÔLER) : src/reflexion.js (chapitres à la demande, CH seulement) ;
   « Trouve la première ligne fausse » 10e–11e (eq1 N2–N3, distrib N2–N3, reduire N2, idrem N2 11e ; N3 = ligne puis bonne
   solution) ; « Qui a raison ? » N2 (fracadd 9e, eq1 et pctvar 10e). Part ≈ 12 %, contrôles par lecture indépendante dans

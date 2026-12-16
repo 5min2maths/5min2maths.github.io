@@ -224,6 +224,8 @@ RETIRE_0212 = {  # mesures du 02.12 (empreinte de chaque classe sans le morceau,
     "act_mp34.js@1": ["FRc", "FRl"],    # 08.12 (chapitres à la demande 2) : leçons actives MP 3e (chapitre), comme le fichier
     "act_mp34.js@2": ["FRc", "FRl"],    # leçons actives MP 4e (chapitre)   # banques de la MP 2e (paquet mp, chapitre RICH_mp) : jamais en France (track « mp »)
     "reflexion.js@4": ["12", "13", "14", "15", "12mp", "13mp", "14mp", "15mp", "FRc", "FRl"],  # 16.12 (/contenu, pilote 1) : formes de réflexion de 10e–11e (paquet 10p, chapitre à la demande) : 10e et 11e seulement
+    "reflexion.js@7": ["11"],  # 16.12 (/contenu, pilote 2) : modèle en barres (paquet cos, chapitre à la demande fractout pct probeq) : 9e–10e seulement
+    "reflexion.js@8": ["11"],  #   (11e : plafond « tous chapitres » à 3 Ko ; morceau @7 = la ligne de marque seule)
     "variantes.js@3": ["9", "10", "11", "12", "13mp", "FRc", "FRl"],
     "variantes.js@4": ["12", "13mp", "FRc", "FRl"],
     "lessons2.js@3": ["FRc", "FRl"],  # 06.12 soir (/contenu) : rappels de technique suisses de 11e–1re (RAPPEL_X) : pas en France
