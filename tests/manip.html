@@ -106,7 +106,7 @@ const LES={
     drag(0,160,Y(6)); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().c));
     drag(0,160,Y(-2)); answer(36); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().c));
     ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
-  probeq2(){ const ex=[], R=(x)=>[10+(x+3)*18,22+x*9];
+  probeq2(){ const ex=[], R=(x)=>[42+(x+3)*18,22+x*18];
     drag(0,...R(5)); answer(8); ex.push(/second facteur/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(-8); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().x));
     drag(0,...R(6)); key(0,"ArrowRight"); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().x));
     drag(0,...R(4)); answer(5); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().x));

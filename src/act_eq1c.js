@@ -220,7 +220,7 @@
             const sols = D > 0 ? [2 - Math.sqrt(D) / 2, 2 + Math.sqrt(D) / 2] : D === 0 ? [2] : [];
             return `<line x1="0" y1="${gy(0)}" x2="320" y2="${gy(0)}" stroke="var(--ink)" stroke-width="1.3"/><text x="314" y="${gy(0) - 5}" text-anchor="end" class="f-txt" font-size="11">x</text><path d="${p}" fill="none" stroke="var(--blue)" stroke-width="2.4"/>`
               + sols.map((x) => `<circle cx="${gx(x).toFixed(1)}" cy="${gy(0)}" r="5.5" fill="var(--ok)" stroke="var(--paper)" stroke-width="1.5"/>`).join("")
-              + `<text x="8" y="16" class="f-txt" font-size="13" font-weight="700">y = x² − 4x ${c < 0 ? "− " + -c : "+ " + c}</text>`; },
+              + `<text x="8" y="176" class="f-txt" font-size="13" font-weight="700">y = x² − 4x ${c < 0 ? "− " + -c : "+ " + c}</text>`; },
           out: (st) => { const D = 16 - 4 * st.c, n = D > 0 ? 2 : D === 0 ? 1 : 0; return `Δ = 16 − 4 · ${nb(st.c)} = <b>${nb(D)}</b> · nombre de solutions : <b>${n}</b>`; },
           goal: [(st) => (st.c === 4 ? "c = 4 : Δ = 0, la parabole touche l'axe en x = 2 ; x² − 4x + 4 = (x − 2)²." : ""),
             (st) => (16 - 4 * st.c < 0 ? "c = " + st.c + " : Δ < 0, la parabole ne coupe pas l'axe : aucune solution réelle." : ""),
@@ -241,15 +241,15 @@
       /* 16.12 (/contenu curseurs) : la largeur n'est plus réglée par − / + : on tire le coin du rectangle (longueur = largeur + 3),
          son aire se lit en dessous ; puis une question « à toi » tapée (la solution écartée, un autre rectangle). */
       play: (() => {
-        const K = 18, H0 = 9, R = (x) => [10 + (x + 3) * K, 22 + x * H0];
-        const o = { W: 320, H: 142, aria: "rectangle de largeur x et de longueur x + 3",
+        const K = 18, R = (x) => [42 + (x + 3) * K, 22 + x * K];
+        const o = { W: 320, H: 190, aria: "rectangle de largeur x et de longueur x + 3",
           note: "Tire le coin rouge du rectangle (ou flèches du clavier) : la longueur reste la largeur + 3.",
           init: () => ({ x: 2 }),
           handles: (st) => { const [hx, hy] = R(st.x); return [{ x: hx, y: hy, label: "largeur " + st.x, role: "slider", color: "var(--margin)" }]; },
-          move: (st, k, p) => { st.x = MANIP.clamp(Math.round(((p.x - 10) / K - 3 + (p.y - 22) / H0) / 2), 1, 12); },
-          nudge: (st, k, dx, dy) => { st.x = MANIP.clamp(st.x + dx - dy, 1, 12); },
-          draw: (st) => { const [hx, hy] = R(st.x); return `<rect x="10" y="22" width="${hx - 10}" height="${hy - 22}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.6"/>`
-            + `<text x="${(10 + hx) / 2}" y="16" text-anchor="middle" class="f-txt" font-size="12">x + 3 = ${st.x + 3}</text>` + (hy - 22 >= 14 ? `<text x="${hx + 6}" y="${(22 + hy) / 2 + 4}" class="f-txt" font-size="12">x = ${st.x}</text>` : ""); },
+          move: (st, k, p) => { st.x = MANIP.clamp(Math.round(((p.x - 42) / K - 3 + (p.y - 22) / K) / 2), 1, 9); },
+          nudge: (st, k, dx, dy) => { st.x = MANIP.clamp(st.x + dx - dy, 1, 9); },
+          draw: (st) => { const [hx, hy] = R(st.x); return `<rect x="42" y="22" width="${hx - 42}" height="${hy - 22}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.6"/>`
+            + `<text x="${(42 + hx) / 2}" y="16" text-anchor="middle" class="f-txt" font-size="12">x + 3 = ${st.x + 3}</text><text x="36" y="${(22 + hy) / 2 + 4}" text-anchor="end" class="f-txt" font-size="11">x = ${st.x}</text>`; },
           out: (st) => `Largeur ${st.x}, longueur ${st.x + 3} · aire : ${st.x} · ${st.x + 3} = <b>${st.x * (st.x + 3)}</b>`,
           goal: [(st) => (st.x === 5 ? "x = 5 : 5 · 8 = 40. L'équation x(x + 3) = 40 s'écrit x² + 3x − 40 = 0, soit (x − 5)(x + 8) = 0." : ""),
             (st) => (st.x === 7 ? "x = 7 : 7 · 10 = 70. Équation : x² + 3x − 70 = 0, soit (x − 7)(x + 10) = 0 ; on écarte −10." : ""),
