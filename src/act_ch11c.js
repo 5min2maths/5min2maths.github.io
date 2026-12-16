@@ -69,14 +69,7 @@
         show: (x, s) => plain(["(−3/4) · 8 = −(3 · 8)/4 = −24/4", "3/4 · 2/3 d'abord (priorité) = 6/12 = 1/2, puis 1/2 − 1/2", "(−6/5) · (−10/3) (on multiplie par l'inverse) = 60/15"][s] + "<br>tu proposes <b>" + nb(x) + "</b>"),
         wins: [W(-6, "−24/4 = −6 : négatif fois positif donne négatif."), W(0, "La multiplication passe avant : 1/2 − 1/2 = 0."), W(4, "Diviser, c'est multiplier par l'inverse : (−6/5) · (−10/3) = 60/15 = 4, positif.")] }),
     },
-    rac: {
-      predict: { q: "Combien vaut √(9 + 16) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine : √25 = 5. Ce n'est pas √9 + √16 = 3 + 4 = 7 !" },
-      defis: ["Agrandis le carré jusqu'à une aire de 49.", "Puis jusqu'à une aire de 81.", "Trouve le plus grand côté entier dont l'aire reste sous 50 (√50 est entre … et …)."],
-      play: hunt({ label: "Côté", start: 1, min: 1, max: 10,
-        show: (x, s) => { const u = 13; let g = ""; for (let i = 0; i < x; i++) for (let j = 0; j < x; j++) g += `<rect x="${30 + i * u}" y="${5 + j * u}" width="${u}" height="${u}" class="${x * x > 50 && s === 2 ? "f-fill2" : "f-fill"}" stroke="var(--ink)" stroke-width="0.4"/>`;
-          return svg(320, 140, g, "carré de côté " + x) + plain("côté " + x + " → aire " + x + "² = <b>" + x * x + "</b>" + (s === 2 ? (x * x < 50 ? " (sous 50)" : " (dépasse 50)") : "")); },
-        wins: [W(7, "Côté 7 : 7² = 49, donc √49 = 7."), W(9, "√81 = 9."), (x) => (x === 7 ? "7² = 49 < 50 < 64 = 8² : donc 7 < √50 < 8." : "")] }),
-    },
+    /* rac : 16.12 (/contenu curseurs), ancienne version à boutons − / + retirée : la leçon est celle de act_11d.js (carré et cube qu'on tire au doigt), qui l'écrasait. */
     angles: {
       predict: { q: "Deux droites parallèles sont coupées par une sécante ; un angle mesure 70°. L'angle alterne-interne mesure…", choices: ["70°", "110°", "20°"], good: 0, why: "Avec des parallèles, les angles alternes-internes sont égaux : 70°. Les angles entre les parallèles, du même côté de la sécante, sont supplémentaires : 70° + 110° = 180°." },
       defis: ["Angle alterne-interne de 70° : sa mesure ?", "Deux angles entre les parallèles, du même côté de la sécante : l'un mesure 70°, et l'autre ?", "Un triangle a des angles de 48° et 75° : le troisième ?"],

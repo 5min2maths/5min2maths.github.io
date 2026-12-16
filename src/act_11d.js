@@ -31,13 +31,14 @@
   const R = (x, y, w, h, cls, sw = 0.8) => `<rect x="${+x.toFixed(1)}" y="${+y.toFixed(1)}" width="${+w.toFixed(1)}" height="${+h.toFixed(1)}" class="${cls}" stroke="var(--ink)" stroke-width="${sw}"/>`;
 
   // ---------- rac : carré, cube ----------
-  // 24.11 (galerie : carré de départ minuscule, perdu en haut) : cadre du plus grand carré (côté 8) en pointillé, le carré
-  // grandit depuis son coin inférieur gauche.
-  const square = (n, cls) => { const u = 14, x0 = 104, yb = 117; let g = `<rect x="${x0}" y="${yb - 8 * u}" width="${8 * u}" height="${8 * u}" fill="none" stroke="var(--ink-soft)" stroke-dasharray="3 3"/>`;
-    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) g += `<rect x="${x0 + i * u}" y="${yb - (j + 1) * u}" width="${u}" height="${u}" class="${cls}" stroke="var(--ink)" stroke-width="0.4"/>`;
-    return svg(320, 122, g, "carré de côté " + n); };
-  // Cube d'arête n en perspective cavalière, faces visibles quadrillées en cubes unités.
-  const cube = (n, cls) => { const u = 11, dx = 5.5, dy = -4.4, x0 = Math.round(160 - (n * (u + dx)) / 2), y0 = Math.round(66 + (n * (u - dy)) / 2), a = n * u, top = y0 - a;
+  // 16.12 (/contenu curseurs) : carré et cube grandissent depuis le coin inférieur gauche (X0, YB) ; on tire leur coin
+  // supérieur droit (manipLesson). Cadre du plus grand carré (côté 8) en pointillé. Cube en perspective cavalière, faces
+  // visibles quadrillées en cubes unités.
+  const X0 = 100, YB = 142, UQ = 15, UC = 11;
+  const square = (n, cls) => { let g = `<rect x="${X0}" y="${YB - 8 * UQ}" width="${8 * UQ}" height="${8 * UQ}" fill="none" stroke="var(--ink-soft)" stroke-dasharray="3 3"/>`;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) g += `<rect x="${X0 + i * UQ}" y="${YB - (j + 1) * UQ}" width="${UQ}" height="${UQ}" class="${cls}" stroke="var(--ink)" stroke-width="0.4"/>`;
+    return g; };
+  const cube = (n, cls) => { const u = UC, dx = 5.5, dy = -4.4, x0 = X0, y0 = YB, a = n * u, top = y0 - a;
     const P = (pts) => pts.map((p) => p.map((v) => +v.toFixed(1)).join(",")).join(" ");
     const ln = (x1, y1, x2, y2) => `<line x1="${+x1.toFixed(1)}" y1="${+y1.toFixed(1)}" x2="${+x2.toFixed(1)}" y2="${+y2.toFixed(1)}" stroke="var(--ink)" stroke-width="0.4"/>`;
     let g = `<polygon points="${P([[x0, top], [x0 + a, top], [x0 + a + n * dx, top + n * dy], [x0 + n * dx, top + n * dy]])}" class="${cls}" opacity="0.55" stroke="var(--ink)" stroke-width="0.8"/>`
@@ -46,7 +47,7 @@
     for (let i = 1; i < n; i++) g += ln(x0 + i * u, top, x0 + i * u, y0) + ln(x0, top + i * u, x0 + a, top + i * u) // face avant
       + ln(x0 + i * u, top, x0 + i * u + n * dx, top + n * dy) + ln(x0 + i * dx, top + i * dy, x0 + a + i * dx, top + i * dy) // dessus
       + ln(x0 + a + i * dx, y0 + i * dy, x0 + a + i * dx, top + i * dy) + ln(x0 + a, top + i * u, x0 + a + n * dx, top + i * u + n * dy); // côté
-    return svg(320, 132, g, "cube d'arête " + n); };
+    return g; };
 
   // ---------- racprop : figures ----------
   // Défi 1 : carré d'aire 2 (à gauche), carré d'aire 8 (au-dessus), rectangle √2 × √8 entre les deux.
@@ -84,15 +85,31 @@
     return svg(320, 90, g, "droite graduée de −130 à 0, avec −100 marqué"); };
 
   Object.assign(ACTIVE, {
+    /* 16.12 (/contenu curseurs ; « pas de curseur +/− qui fait tâtonner ») : le côté n'est plus réglé par − / + : on tire le coin
+       du carré (ou du cube), qui grandit sous le doigt ; puis une question « à toi » tapée. */
     rac: {
       predict: { q: "Combien vaut \\(\\sqrt{9 + 16}\\) ?", choices: ["7", "5", "25"], good: 1, why: "On calcule d'abord sous la racine : \\(\\sqrt{25} = 5\\). Ce n'est pas \\(\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7\\) !" }, /* 03.12 : racines en formules */
-      defis: ["Agrandis le carré jusqu'à une aire de 49.", "Maintenant c'est un cube : agrandis-le jusqu'à un volume de 125.", "Retour au carré : quel est le plus grand côté entier dont l'aire reste sous 50 ?"],
-      play: hunt({ label: "Côté", start: 2, min: 1, max: 8,
-        show: (x, s) => s === 1 ? cube(x, "f-fill") + plain("arête " + x + " → volume " + x + "³ = " + x + " · " + x + " · " + x + " = <b>" + x ** 3 + "</b>")
-          : square(x, s === 2 && x * x > 50 ? "f-fill2" : "f-fill") + plain("côté " + x + " → aire " + x + "² = <b>" + x * x + "</b>" + (s === 2 ? (x * x < 50 ? " (sous 50)" : " (dépasse 50)") : "")),
-        wins: [W(7, "Côté 7 : \\(7^2 = 49\\), donc \\(\\sqrt{49} = 7\\). La racine carrée donne le côté du carré."),
-          W(5, "Arête 5 : \\(5 \\cdot 5 \\cdot 5 = 125\\), donc \\(\\sqrt[3]{125} = 5\\). La racine cubique donne l'arête du cube."),
-          W(7, "\\(7^2 = 49 < 50 < 64 = 8^2\\), donc \\(\\sqrt{50}\\) est entre 7 et 8.")] }),
+      defis: ["Tire le coin du carré jusqu'à une aire de 49.", "Maintenant c'est un cube : tire son coin jusqu'à un volume de 125.", "Retour au carré : quel est le plus grand côté entier dont l'aire reste sous 50 ?"],
+      play: (() => {
+        const u = (s) => (s === 1 ? UC : UQ);
+        const o = { W: 320, H: 150, aria: "carré ou cube qui grandit",
+          note: (st, s) => "Tire le coin rouge du " + (s === 1 ? "cube" : "carré") + " (ou flèches du clavier).",
+          init: (s) => ({ n: s === 1 ? 2 : 3 }),
+          handles: (st, s) => [{ x: X0 + st.n * u(s), y: YB - st.n * u(s), label: (s === 1 ? "arête " : "côté ") + st.n, role: "slider", color: "var(--margin)" }],
+          move: (st, k, p, s) => { st.n = MANIP.clamp(Math.round((p.x - X0 + YB - p.y) / (2 * u(s))), 1, 8); },
+          nudge: (st, k, dx, dy) => { st.n = MANIP.clamp(st.n + dx + dy, 1, 8); },
+          draw: (st, s) => (s === 1 ? cube(st.n, "f-fill") : square(st.n, s === 2 && st.n * st.n > 50 ? "f-fill2" : "f-fill")),
+          out: (st, s) => { const n = st.n; return s === 1 ? "arête " + n + " → volume " + n + "³ = " + n + " · " + n + " · " + n + " = <b>" + n ** 3 + "</b>"
+            : "côté " + n + " → aire " + n + "² = <b>" + n * n + "</b>" + (s === 2 ? (n * n < 50 ? " (sous 50)" : " (dépasse 50)") : ""); },
+          hint: (st, s) => (s === 2 ? (st.n * st.n > 50 ? "Trop grand : l'aire dépasse 50." : "L'aire reste sous 50 : peux-tu agrandir encore ?") : ""),
+          goal: [(st) => (st.n === 7 ? "Côté 7 : 7² = 49, donc √49 = 7. La racine carrée donne le côté du carré." : ""),
+            (st) => (st.n === 5 ? "Arête 5 : 5 · 5 · 5 = 125, donc ∛125 = 5. La racine cubique donne l'arête du cube." : ""),
+            (st) => (st.n === 7 ? "7² = 49 < 50 < 64 = 8², donc √50 est entre 7 et 8." : "")],
+          ask: [{ q: "Un carré a une aire de 81. Combien mesure son côté ?", ans: 9, ok: "9 · 9 = 81, donc √81 = 9.", no: "Cherche le nombre qui, multiplié par lui-même, donne 81." },
+            { q: "Un cube a un volume de 64. Combien mesure son arête ?", ans: 4, ok: "4 · 4 · 4 = 64, donc ∛64 = 4.", no: "Cherche le nombre qui, multiplié trois fois par lui-même, donne 64." },
+            { q: "√30 est entre deux entiers consécutifs. Tape le plus petit.", ans: 5, ok: "5² = 25 < 30 < 36 = 6² : √30 est entre 5 et 6.", no: "Cherche les carrés parfaits autour de 30." }] };
+        let f; return (box, onWin) => (f = f || manipLesson(o))(box, onWin);
+      })(),
     },
     racprop: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
