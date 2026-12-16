@@ -1583,8 +1583,9 @@ function screenEvacomResult() {
   add("affine", 1, [coefExpr, typeFonction, tracePente, penteLue, penteSens, interpChoix, ordLue, exprChoix]); /* 11.12 (grille) : expression à partir de f(0) et f(3) (changement de registre) au N2 */
   add("affine", 2, [f0Donne, deuxPoints(false), exprGraphe(false), interpreter, situationTableau]);
   add("affine", 3, [deuxPoints(true), exprGraphe(true), situation2pts, tarifsEgal, vidange, exprGraphePb]);
-  add("fctlec", 1, [imageLue, imageDroite, typeGraphe, interLue]); /* 11.12 (grille) : N1 lecture d'une image ; antécédents au N2 ; QCM du N3 au N2 ; N3 comparer deux fonctions */
-  add("fctlec", 2, [nbAntecedents, eqKLue, situationLecture, antecedentsLus, typeTableau]);
+  const antLu1 = () => { const q = antecedentsLus(); if (q) q.guide = [q.guide[0], q.guide[2]]; return q; }; /* 16.12 (enseignant, fctlec-2-e0o18e : « niv 1 plutôt, question directe avec graphe ») : pré-images lues = N1 */
+  add("fctlec", 1, [imageLue, imageDroite, typeGraphe, interLue, antLu1]); /* 11.12 (grille) : N1 lecture d'une image ; antécédents au N2 ; QCM du N3 au N2 ; N3 comparer deux fonctions */
+  add("fctlec", 2, [nbAntecedents, eqKLue, situationLecture, typeTableau]);
   add("fctlec", 3, [eqGraphVerif, tarifs3, volumesEgaux, memeImage]);
   const T11 = {
     repere: [
