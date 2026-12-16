@@ -2112,7 +2112,7 @@ function nowSample(ch) {
 /* 26.11 (revue des élèves joués p4, n° 1, grave : chapitres français = thèmes de cycle, 16 notions de la 6e à la 3e ; les 5
    premières ouvertes étaient les plus anciennes, un élève de 3e recevait prop, pct, statfreq…) : notions de la classe de
    l'élève d'abord (placeOf), celles des années précédentes seulement s'il en manque. Même règle au Collège et en MP. */
-const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!(pl && pl[0] === state.profile.grade); };
+const nowOwn = (id) => { const n = NOTIONS.find((x) => x.id === id), pl = n && placeOf(n, state.profile); return !!(pl && pl[0] === state.profile.grade) || !!(n && state.profile.system === "CH" && (n.ownCH || []).includes(state.profile.grade)); }; /* 16.12 : ownCH = reprise qui apporte du nouveau dans cette classe (distrib en 11e) */
 /* 08.12 (décision de l'enseignant, 2e série n° 4) : notion du programme de la classe (nowOwn) dont le chapitre vient APRÈS le
    chapitre en classe (state.now) : « pas encore vu en classe » dans la séance. Ce n'est pas une notion hors programme. Catalogue
    et registres du socle seulement : aucun chapitre à charger (chapitres à la demande), aucune attente. */
@@ -2147,7 +2147,7 @@ function screenNowRefine(ch, fromList) {
   const card = (id) => { const smp = nowSampleId(id); return smp ? `<button type="button" class="card now-card-pick now-sub${sel.has(id) ? " on" : ""}" data-id="${id}" aria-pressed="${sel.has(id)}" aria-label="Je sais… ${esc(jsOf(id))}"><span class="small muted js-head">Je sais…</span><b class="now-js">${jsOf(id)}</b>${smp}</button>` : ""; };
   /* tout le chapitre visible (notions de la classe d'abord) : en 11e, « Nombres et opérations » reprend surtout des notions
      placées en 9e–10e, les replier n'en laissait voir qu'une (capture du 06.12) */
-  const A = [...own, ...older].map(card).join(""), B = "";
+  const A = [...older, ...own].map(card).join(""), B = ""; /* 16.12 (commentaire page-et-en-ce-moment-plutot-quoi) : compétences antérieures en tête, puis celles de la classe */
   h(`${brand}<h2>Et en ce moment, <span class="mark">plutôt quoi</span>&nbsp;?</h2>
   <p class="muted">${esc(ch.label.replace(/^\d+\.\s*/, ""))}</p>
   <button class="btn-primary btn-big" id="nowall">Tout le chapitre</button>

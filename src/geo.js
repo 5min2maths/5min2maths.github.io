@@ -162,9 +162,19 @@ const GF = {
     const big = Math.max(D0, d0), sm = Math.min(D0, d0), fix = sm < 0.4 * big, sm1 = fix ? 0.4 * big : sm, D = D0 >= d0 ? big : sm1, d = D0 >= d0 ? sm1 : big;
     const g = GEO().pt("A", 0, 0, false).pt("B", D / 2, -d / 2, false).pt("C", D, 0, false).pt("E", D / 2, d / 2, false).poly(["A", "B", "C", "E"]);
     g.seg("A", "C", { dash: true }).seg("B", "E", { dash: true }).right([D / 2, 0], "C", "E");
-    // 28.11 (audit des figures : étiquettes sur les diagonales) : lD au-dessus de la grande diagonale, ld à droite de la petite.
-    g.text([D * 0.3, 0], lD, 0, -5).raw((T) => T.txt(T.X([D / 2, d * 0.2]) + 6, T.Y([D / 2, d * 0.2]) + 4, ld, "start"));
-    if (fix) g.raw((T) => '<text x="' + T.X([D, -d / 2]).toFixed(1) + '" y="' + (T.Y([D, -d / 2]) + 4).toFixed(1) + '" class="f-txt" text-anchor="end" font-size="10">(pas à l\'échelle)</text>');
+    /* 16.12 (commentaire aire2-2-efi : « pas clair si 6 et 3 mesurent les diagonales ou les demi-diagonales ; préférer des
+       flèches extérieures qui enferment le rectangle ») : cotes EXTÉRIEURES à double flèche, sur toute la longueur de chaque
+       diagonale : lD sous le losange (de A à C), ld à droite (de B à E), avec lignes de rappel fines. */
+    const m = 0.16 * Math.max(D, d), yH = -(d / 2 + m), xV = D + m; /* y vers le haut (GEO) : cote horizontale sous le losange */
+    if (lD) g.add([0, yH - m * 0.9]);
+    if (ld) g.add([xV + m * 2.2, 0]);
+    const cote = (T, x1, y1, x2, y2) => { const X1 = T.X([x1, y1]), Y1 = T.Y([x1, y1]), X2 = T.X([x2, y2]), Y2 = T.Y([x2, y2]), L = Math.hypot(X2 - X1, Y2 - Y1) || 1, ux = (X2 - X1) / L, uy = (Y2 - Y1) / L, a = 7, b = 3.5;
+      const head = (X, Y, sx) => '<path d="M' + X.toFixed(1) + "," + Y.toFixed(1) + " L" + (X + sx * (a * ux) - b * uy).toFixed(1) + "," + (Y + sx * (a * uy) + b * ux).toFixed(1) + " L" + (X + sx * (a * ux) + b * uy).toFixed(1) + "," + (Y + sx * (a * uy) - b * ux).toFixed(1) + ' Z" class="f-line" fill="currentColor"/>';
+      return '<line x1="' + X1.toFixed(1) + '" y1="' + Y1.toFixed(1) + '" x2="' + X2.toFixed(1) + '" y2="' + Y2.toFixed(1) + '" class="f-line"/>' + head(X1, Y1, 1) + head(X2, Y2, -1); };
+    const rappel = (T, a, b) => '<line x1="' + T.X(a).toFixed(1) + '" y1="' + T.Y(a).toFixed(1) + '" x2="' + T.X(b).toFixed(1) + '" y2="' + T.Y(b).toFixed(1) + '" class="f-line" stroke-width="0.6" stroke-dasharray="2 3"/>';
+    if (lD) g.raw((T) => rappel(T, [0, -m * 0.08], [0, yH - m * 0.25]) + rappel(T, [D, -m * 0.08], [D, yH - m * 0.25]) + cote(T, 0, yH, D, yH) + T.txt(T.X([D / 2, yH]), T.Y([D / 2, yH]) + 17, lD));
+    if (ld) g.raw((T) => rappel(T, [D / 2 + m * 0.08, -d / 2], [xV + m * 0.25, -d / 2]) + rappel(T, [D / 2 + m * 0.08, d / 2], [xV + m * 0.25, d / 2]) + cote(T, xV, -d / 2, xV, d / 2) + T.txt(T.X([xV, 0]) + 8, T.Y([xV, 0]) + 4, ld, "start"));
+    if (fix) g.raw((T) => '<text x="' + T.X([0, d / 2]).toFixed(1) + '" y="' + (T.Y([0, d / 2]) - 2).toFixed(1) + '" class="f-txt" text-anchor="start" font-size="10">(pas à l\'échelle)</text>' /* 16.12 : en haut à gauche, hors des cotes extérieures */);
     return g.svg("losange");
   },
   rect(w, h, { lw = "", lh = "", diag = "" } = {}) {
