@@ -1450,7 +1450,7 @@ function screenSettings() {
   document.getElementById("level").onclick = () => { draft = { ...state.profile, keepSys: true }; screenLevel(); };
   document.getElementById("r1").onclick = () => {
     document.getElementById("reset").innerHTML = '<span class="small">Effacer ta progression (pépites, grades, minéraux, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
-    document.getElementById("r2").onclick = () => { Store.clear(); try { localStorage.removeItem("m2m-device"); localStorage.removeItem("m2m-ping"); localStorage.removeItem(ERRLOG_KEY); } catch (e) {} state = null; uiApply(); screenWelcome(); };
+    document.getElementById("r2").onclick = () => { Store.clear(); try { localStorage.removeItem("m2m-device"); localStorage.removeItem("m2m-ping"); localStorage.removeItem(ERRLOG_KEY); localStorage.removeItem("m2m-stats"); /* 16.12 (enseignant : « repartir complètement de 0 ») : nouvel identifiant = la question des statistiques est reposée ; m2m-auteur, m2m-france, m2m-theme restent */ } catch (e) {} /* 16.12 (commentaire de l'auteur sur racprop-1 : « j'ai tout effacé, je n'ai pas eu de parcours qui explique la calculatrice ou mentionne le papier/crayon ») : les marques du parcours rangées dans m2m-ui (prise en main vue, séances, sauvegarde, carte des statistiques) repartent à zéro ; les préférences de l'appareil (taille, vibrations, police, installation) restent */ ["tuto", "sessN", "lastBackup", "backupLater", "statsSeen", "statsLater"].forEach((k) => delete UI[k]); uiSave(); state = null; uiApply(); screenWelcome(); };
     document.getElementById("r3").onclick = screenSettings;
   };
 }
