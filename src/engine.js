@@ -98,6 +98,12 @@ const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "�
 // Remédiation (13.11) : notions de base à reprendre quand une notion échoue deux fois de suite.
 /* 11.12 (MUST 19, chemin de rattrapage de 11C05) : litelab ← tradexpr ; parenth ← rel, reduire ; factor ← + idrem, arith (mise en
    évidence = plus grand facteur commun) ; idrem ← + monomes ((3a)²) ; demoalg ← + litelab (tradalg est une notion de 1re Collège). */
+/* 16.12 : une formule de l'énoncé (\\( … \\), hors simple nombre) dont la valeur est la réponse à l'arrondi près (spec.arr, finalize) */
+const arrExpr = (txt, sp) => [...String(txt).matchAll(/\\\((.*?)\\\)/gs)].some((m) => m[1].split(/=|\\approx|<|>/).some((t) => {
+  let e = t.replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ".").replace(/\\left|\\right|\\[,;! ]/g, "").replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "/").replace(/\\pi/g, "pi");
+  for (let k = 0; k < 4; k++) e = e.replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)").replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\^\{([^{}]*)\}/g, "^($1)");
+  e = e.trim(); if (!e || /^[-\d.\s]+$/.test(e) || /\\/.test(e)) return false;
+  try { const x = Expr.parse(e); if (Expr.vars(x).size) return false; const v = Expr.evaluate(x); return isFinite(v) && Math.abs(v - sp.value) <= sp.round * 0.6 && Math.abs(v - sp.value) > 1e-12; } catch (er) { return false; } }));
 const PREREQ = { eq1: ["rel", "valnum"], eq2: ["factor", "eq1"], eq2disc: ["eq2fact", "rel"], eq2fact: ["factor"], fracadd: ["fracsimp", "arith"], fracmul: ["fracsimp"],
   fracops: ["fracadd", "fracmul", "rel"], pyth: ["carres", "rac"], pythfig: ["pyth"], pythrec: ["pyth"], thales: ["prop"], affine: ["valnum", "rel"], factor: ["distrib", "idrem", "arith"],
   idrem: ["distrib", "monomes"], sys2: ["eq1"], trigo: ["prop"], pct: ["prop"], pctvar: ["pct"], ineq: ["eq1"], domaine: ["eq1"], f2: ["eq2"], probeq: ["eq1"], eqfrac: ["fracadd", "eq1"],
@@ -1519,6 +1525,9 @@ const Engine = {
       /* 13.12 soir (enseignant : « format demandé toujours exigé ») : une fraction demandée dans l'énoncé exige le résultat sous ce
          format, calculatrice permise ou non (avant : 6/8 et 1/2 + 1/4 acceptés quand la calculatrice était permise). */
       if (sp.frac) sp.final = true;
+      /* 16.12 (enseignant, planche 10e, rac-calc) : arrondi demandé d'une expression écrite dans l'énoncé (« donne √3 arrondi au
+         centième ») : taper l'expression donnerait la réponse (aperçu ≈, réponse acceptée) : sp.arr = arrondi en chiffres exigé. */
+      if ((!step || /sans calculatrice/i.test(txt)) && sp.kind === "value" && sp.round && /arrondi|calculatrice|valeur approchée/i.test(txt) && arrExpr(txt, sp)) sp.arr = true;
       if (sp.kind !== "value" || sp.sci || sp.final) return;
       /* 02.12 (log-4 : « valeur exacte avec log ») : une valeur exacte demandée avec log ou ln s'écrit avec log ou ln (« log(3000) ») : pas de « résultat seul » */
       /* 13.12 soir (enseignant, commentaires litconv-1 et perim-2 ; tableau des cas validé) : calculatrice permise ≠ calcul tapé accepté.

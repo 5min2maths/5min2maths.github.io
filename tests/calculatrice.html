@@ -223,6 +223,14 @@ for (const n of NOTIONS) {
     if (!q || !q.canon || !re.test(q.ctx || "") || !q.spec || q.spec.kind !== "value") continue; n++; const r = checkAnswer(q.spec, String(q.canon)).status;
     if (r !== "correct") { bad.push("ÉCHEC " + q.code + " : réponse du corrigé « " + q.canon + " » refusée (" + r + ")"); break; } }
     if (!n) bad.push("ÉCHEC " + id + " : aucune question " + re + " tirée (contrôle du 15.12 à revoir)"); } }
+/* 16.12 (enseignant, planche 10e, rac-calc « À la calculatrice, donne √3 arrondi au centième ») : arrondi d'une formule de l'énoncé
+   (spec.arr) : la formule tapée n'est pas acceptée (redemandée), la valeur non arrondie non plus, l'aperçu ne montre pas « ≈ ». */
+{ const P10 = { system: "CH", grade: 10, track: "college" }; let q = null;
+  for (let s = 1; s < 400 && !q; s++) { const x = Engine.build("rac", 2, s, P10); if (x && x.ctx === "rac-calc") q = Engine.finalize({ profile: P10 }, "rac", x); }
+  if (!q || !q.spec.arr) bad.push("ÉCHEC rac-calc : spec.arr absent");
+  else { const n = q.q.match(/sqrt\{(\d+)\}/)[1], r1 = checkAnswer(q.spec, "√" + n).status, r2 = checkAnswer(q.spec, String(Math.sqrt(+n)).replace(".", ",")).status, r3 = checkAnswer(q.spec, q.spec.value.toFixed(2).replace(".", ",")).status;
+    if (r1 !== "form" || r2 !== "form" || r3 !== "correct") bad.push("ÉCHEC rac-calc : √" + n + " → " + r1 + ", valeur non arrondie → " + r2 + ", arrondi → " + r3);
+    if (/≈/.test(previewHtml("√" + n, q.spec))) bad.push("ÉCHEC rac-calc : l'aperçu donne la valeur"); } }
 for (const id in stuck) bad.push("ÉCHEC bloqué " + id + " (" + stuck[id].length + ") : " + stuck[id].slice(0, 3).join(" | "));
 const nb = Object.keys(table).length;
 out.push(bad.length ? bad.join("\n") : "ok calculatrice : échantillon et " + nb + " notions (résultat exigé toujours écrivable) ; trigonométrie en degrés : " + window.__trigN + " réponses tirées avec les touches sin, cos, tan");

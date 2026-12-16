@@ -701,6 +701,12 @@ function checkAns(spec, input) {
     const v = Expr.evaluate(tree);
     if (!isFinite(v)) return { status: "invalid", message: "Ce calcul n'a pas de valeur (division par zéro ?)." };
     if (spec.round) {
+      /* 16.12 (enseignant, planche 10e, rac-calc : « À la calculatrice, donne √3 arrondi au centième » : √3 tapé était accepté et
+         l'aperçu affichait ≈ 1,7320508) : spec.arr (Engine.finalize) = l'arrondi est la compétence : un calcul ou une valeur non
+         arrondie est redemandé sans compter faux. */
+      if (spec.arr) { const raw = String(input).replace(/[\s'’]/g, "").replace(/,/g, "."), k = Math.max(0, Math.round(-Math.log10(spec.round)));
+        if (!/^-?\d+(\.\d+)?$/.test(raw)) return { status: "form", calc: true, message: "Donne l'arrondi en chiffres (un nombre décimal), pas le calcul." };
+        if ((raw.split(".")[1] || "").length > k) return { status: "form", message: "Arrondis : garde " + (k === 0 ? "aucun chiffre" : k === 1 ? "un chiffre" : k + " chiffres") + " après la virgule." }; }
       if (Math.abs(v - spec.value) <= spec.round / 2 + 1e-9) return { status: "correct" };
       /* 26.11 soir (revue des élèves joués, n° 4 : « à 20 kg près », 150,975 au lieu de 237 traité comme un arrondi raté,
          « (au près) ») : pour une graduation d'au moins 1, « presque » = à une graduation près ; libellé avec le pas. */
