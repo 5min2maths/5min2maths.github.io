@@ -8,7 +8,7 @@
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}
 window.__errs=[];window.addEventListener("error",(e)=>window.__errs.push((e.filename||"").split("/").pop()+":"+e.lineno+" "+e.message));</script>
-<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
+<script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/competences.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/sujet.js"></script><script src="../src/jesais.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/app.js"></script>
 <script src="lot.js"></script>
 <script>
 /* ======== manip (ancienne page tests/manip.html) ======== */
@@ -91,6 +91,56 @@ const LES={
     for(let j=0;j<20;j++) key(0,"ArrowUp"); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().h));
     drag(0,24+11*k2,196-0.9*k2*5); ex.push(/raide/.test(hint())?"aide ok":"AIDE:"+hint());
     drag(0,24+15*k2,196-0.9*k2*5); answer(45); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().L)); return ex; },
+  // 16.12 (/contenu curseurs) : vitesse = point d'arrivée glissé sur le graphe distance-temps (avant : boutons − / + de la vitesse et de la durée)
+  vitesse(){ const ex=[], X=(t)=>44+t*88, Y=(d)=>232-d*0.8, rd=()=>!!document.querySelector("svg.manip2 rect[y='5']");
+    drag(0,X(2.5),Y(120)); ex.push(/monte jusqu'à 150/.test(hint())?"aide ok":"AIDE:"+hint()); ex.push(rd()?"route ok":"ROUTE ABSENTE");
+    drag(0,X(2.5),Y(150)); answer(50); ex.push(/durée en heures/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(60); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(2),Y(160)); ex.push(/continue jusqu'à 100/.test(hint())?"aide droite ok":"AIDE:"+hint());
+    for(let j=0;j<3;j++) key(0,"ArrowLeft"); for(let j=0;j<6;j++) key(0,"ArrowDown"); answer(105); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(0.75),Y(60)); ex.push(/0,75 h, c'est juste/.test(hint())?"aide durée ok":"AIDE:"+hint());
+    drag(0,X(0.75),Y(90)); answer(150); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : rotation = on tourne la pointe du drapeau (puis l'aiguille) autour de O ; l'angle cumulé garde le sens (avant : − / +)
+  rotation(){ const ex=[], P=(a,r)=>[160+r*Math.cos(a*Math.PI/180),84-r*Math.sin(a*Math.PI/180)], g=(k)=>B().querySelector('.mh[data-k="'+k+'"]');
+    const turn=(from,to,r)=>{ const svg=B().querySelector("svg.manip2"), m=svg.getScreenCTM(), Q=(x,y)=>{const p=svg.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(m);return [q.x,q.y];};
+      const t=g(0).transform.baseVal.consolidate(), [x0,y0]=Q(t.matrix.e,t.matrix.f), ev=(ty,x,y)=>g(0).dispatchEvent(new PointerEvent(ty,{bubbles:true,clientX:x,clientY:y,pointerId:1,isPrimary:true,pointerType:"mouse"}));
+      ev("pointerdown",x0,y0); const n=Math.max(4,Math.ceil(Math.abs(to-from)/10)); for(let i=1;i<=n;i++){ const [x,y]=Q(...P(from+(to-from)*i/n,r)); ev("pointermove",x,y);} const [x,y]=Q(...P(to,r)); ev("pointerup",x,y); };
+    const f0=Math.atan2(56,34)*180/Math.PI, r0=Math.hypot(34,56);
+    turn(f0,f0+90,r0); answer(90); ex.push(/s'additionnent/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(180); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().a));
+    turn(f0,f0+300,r0); ex.push(/angle négatif/.test(hint())?"sens ok (+300 ≠ −60)":"SENS:"+S().a+" "+hint()); turn(f0+300,f0+240,r0); ex.push(S().a===240?"":"CUMUL:"+S().a);
+    for(let j=0;j<10;j++) key(0,"ArrowLeft"); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().a));
+    turn(90,90-120,48); answer(-60); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().a));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex.filter(Boolean); },
+  // 16.12 (/contenu curseurs) : discriminant = parabole glissée par son sommet (c) ; problème du 2e degré = coin du rectangle tiré (avant : − / +)
+  eq2disc(){ const ex=[], Y=(c)=>90-(c-4)*7;
+    drag(0,160,Y(4)); answer(8); ex.push(/36 − 4c/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(9); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().c));
+    drag(0,160,Y(6)); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().c));
+    drag(0,160,Y(-2)); answer(36); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().c));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  probeq2(){ const ex=[], R=(x)=>[42+(x+3)*18,22+x*18];
+    drag(0,...R(5)); answer(8); ex.push(/second facteur/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(-8); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().x));
+    drag(0,...R(6)); key(0,"ArrowRight"); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().x));
+    drag(0,...R(4)); answer(5); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().x));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : unités composées = barre à double échelle (m/s en haut, km/h en bas) tirée au doigt (avant : boutons − / +)
+  ucomp(){ const ex=[], X=(v)=>20+v*6.2;
+    drag(0,X(36),50); ex.push(/échelle du bas/.test(hint())?"piège ok":"PIÈGE:"+hint()); drag(0,X(10),50); answer(54); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().v));
+    drag(0,X(24),50); key(0,"ArrowRight"); answer(20); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().v));
+    drag(0,X(30),50); ex.push(/plus petit/.test(hint())?"aide ok":"AIDE:"+hint()); drag(0,X(28),50); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().v));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : racines = carré puis cube qu'on tire par le coin (avant : boutons − / + du côté)
+  rac(){ const ex=[], Q=(n)=>[100+n*15,142-n*15], C=(n)=>[100+n*11,142-n*11];
+    drag(0,...Q(7)); answer(8); ex.push(/multiplié par lui-même/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(9); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,...C(4)); key(0,"ArrowUp"); answer(4); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,...Q(8)); ex.push(/dépasse 50/.test(hint())?"aide ok":"AIDE:"+hint()); drag(0,...Q(7)); answer(5); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : monômes = rangées de facteurs x dont on tire le bout (avant : boutons − / + de m et n)
+  monomes(){ const ex=[], X=(v)=>40+v*34+6, Y=[32,94];
+    drag(0,X(3),Y[0]); drag(1,X(4),Y[1]); answer(7); ex.push(/Compte les facteurs/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(8); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(3),Y[0]); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+JSON.stringify(S())));
+    drag(0,X(5),Y[0]); drag(1,X(3),Y[1]); ex.push(/deux rangées égales/.test(hint())?"aide ok":"AIDE:"+hint());
+    drag(0,X(4),Y[0]); key(1,"ArrowRight"); answer(6); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
 };
 function area(useTap,ans){ const ex=[]; for(let s=0;s<3;s++){ const n=S().cells.length, src={x2:0,x:1,"1":2};
     if(s===0){ // mauvaise tuile d'abord

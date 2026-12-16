@@ -73,9 +73,9 @@ for (const [ch, C] of Object.entries(RICH)) for (const kind of ["ex", "raison"])
   out.push("riche " + kind + k + " · " + [...pts].join("/") + " pts · " + sample);
 });
 for (const [nm, ids0] of [["prop", ["utemps", "ucomp", "vitesse", "gquot"]], ["litt", ["litelab", "valnum", "reduire", "monomes", "parenth", "distrib", "idrem", "factor"]], ["no", ["prio", "fracadd", "fracmul", "fracconv", "puiss", "sci", "scicalc"]], ["pyth", ["pyth", "pythfig", "pythrec"]], ["3d", ["vol", "volcone", "airepyr", "volcomp", "volmanq"]]]) for (const lv of ["facile", "standard", "exigeant"]) { const seen = new Set(); for (let i = 0; i < 20; i++) { const pl = mockPlan(ids0, lv); seen.add(pl.filter((x) => x.rich).map((x) => x.kind + x.k).join(",")); if (pl.filter((x) => x.part === "B").length !== 3) fail("plan " + lv + " sans 3 exercices"); } out.push("plan " + nm + " " + lv + " : " + seen.size + " sujets différents sur 20"); }
-// Figure à manipuler du rappel « vitesse » (dyn) : toutes les positions du curseur.
-if (typeof DYN === "undefined" || !DYN.vitesse) fail("DYN.vitesse absent"); else for (let x = 0; x <= 3; x += 0.25) { const s = DYN.vitesse.render(x) + DYN.vitesse.label(x); if (/NaN|undefined/.test(s)) fail("dyn vitesse " + x); }
-if (!LESSON_FIGS.vitesse || !/data-dyn="vitesse"/.test(LESSON_FIGS.vitesse())) fail("LESSON_FIGS.vitesse sans curseur");
+// 16.12 (/contenu curseurs) : plus de figure à curseur dans le rappel « vitesse » (rappel = théorie seule, 15.12 ; le geste est dans la leçon).
+if (typeof DYN !== "undefined" && DYN.vitesse) fail("DYN.vitesse revenu (curseur dans le rappel)");
+if (typeof LESSON_FIGS !== "undefined" && LESSON_FIGS.vitesse) fail("LESSON_FIGS.vitesse revenu (curseur dans le rappel)");
 /* 10.12 (lecture critique ch. 5 de 11e, n° 1, grave) : reduire N3 « fractions » : le dénominateur commun annoncé comme
    « le plus petit » est le ppmc des dénominateurs (4 et 6 → 12, pas 24), et le corrigé l'utilise. */
 if (ids.includes("reduire")) { const ppmc = (a, b) => { const g = (x, y) => (y ? g(y, x % y) : x); return (a * b) / g(a, b); }; let nf = 0;

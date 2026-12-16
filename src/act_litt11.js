@@ -107,59 +107,32 @@
         draw();
       },
     },
-    // ---- Réduire : tuiles ----
-    reduire: {
-      predict: { q: "3x + 2x² se réduit en…", choices: ["5x³", "5x²", "on ne peut pas réduire"], good: 2, why: "x et x² ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
-      defis: ["Compte les tuiles : écris 3x + 5 − x + 2 − 4 sous forme réduite.", "Même chose : 2x² + 3x − x² + x − 6.", "Et : −x² + 4x + 3x² − 7x + 1."],
-      play(box, onWin) {
-        const E = [[[3, "x"], [5, ""], [-1, "x"], [2, ""], [-4, ""]], [[2, "x²"], [3, "x"], [-1, "x²"], [1, "x"], [-6, ""]], [[-1, "x²"], [4, "x"], [3, "x²"], [-7, "x"], [1, ""]]];
-        let step = 0, c2 = 0, c1 = 0, c0 = 0;
-        const want = () => { const s = { "x²": 0, x: 0, "": 0 }; E[step].forEach(([c, l]) => (s[l] += c)); return s; };
-        const draw = () => {
-          if (step >= E.length) return;
-          let g = "", x0 = 6;
-          E[step].forEach(([c, l]) => { for (let i = 0; i < Math.abs(c); i++) { const w = l === "x²" ? 30 : l === "x" ? 30 : 12, h = l === "x²" ? 30 : 12, y = l === "x²" ? 8 : l === "x" ? 26 : 26; g += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" class="' + (c < 0 ? "f-soft" : "f-fill") + '" stroke="var(--ink)" stroke-width="1"' + (c < 0 ? ' stroke-dasharray="3 2"' : "") + "/>"; x0 += w + 3; } x0 += 8; });
-          box.innerHTML = `<div class="act-out">${poly(E[step])}</div>
-            <svg class="fig" viewBox="0 0 ${Math.max(320, x0)} 46" role="img" aria-label="tuiles">${g}</svg>
-            <div class="small muted">Grand carré = x², barre = x, petit carré = 1 ; en pointillé : à retirer.</div>
-            ${actStepper("x²", c2, "c2")}${actStepper("x", c1, "c1")}${actStepper("nombre", c0, "c0")}
-            <div class="act-out">Ta réponse : <b>${poly([[c2, "x²"], [c1, "x"], [c0, ""]])}</b></div>`;
-          actBindStepper(box, "c2", () => c2, (v) => { c2 = v; draw(); check(); }, -9, 9);
-          actBindStepper(box, "c1", () => c1, (v) => { c1 = v; draw(); check(); }, -9, 9);
-          actBindStepper(box, "c0", () => c0, (v) => { c0 = v; draw(); check(); }, -9, 9);
-        };
-        const check = () => {
-          const w = want();
-          if (c2 === w["x²"] && c1 === w.x && c0 === w[""]) {
-            onWin(step, poly(E[step]) + " = " + poly([[c2, "x²"], [c1, "x"], [c0, ""]]) + " : on a regroupé les tuiles de même forme.");
-            step++; c2 = c1 = c0 = 0; draw();
-          }
-        };
-        draw();
-      },
-    },
-    // ---- Monômes : empiler les facteurs x ----
+    // ---- Monômes : tirer les rangées de facteurs x ----
+    /* 16.12 (/contenu curseurs ; « pas de curseur +/− qui fait tâtonner ») : les boutons − / + de m et n sont remplacés par un
+       geste sur la figure : on tire le bout de chaque rangée de facteurs x ; puis une question « à toi » tapée. */
     monomes: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pour multiplier des puissances d'une même lettre, on additionne les exposants : \\(x^m \\cdot x^n = x^{m + n}\\), car on compte les facteurs \\(x\\).", exemple: ["\\(x^2 \\cdot x^3 = (x \\cdot x) \\cdot (x \\cdot x \\cdot x) = x^5\\).", "\\(x^3 \\cdot x^4 = x^7\\).", "\\(x^4 \\cdot x^4 = x^8\\)."] },
       predict: { q: "x² · x³ = ?", choices: ["x⁶", "x⁵", "2x⁵"], good: 1, why: "x² · x³ = (x · x) · (x · x · x) : cinq facteurs x, donc x⁵. On additionne les exposants." },
       defis: ["Obtiens x⁷ avec xᵐ · xⁿ, où m = 3.", "Obtiens x⁵ avec m = n + 1.", "Obtiens x⁸ avec m = n."],
-      play(box, onWin) {
-        let m = 2, n = 2, step = 0;
-        const draw = () => {
-          const xs = (k, cls) => Array.from({ length: k }, () => `<span class="act-prime ${cls}" style="min-width:30px;height:30px">x</span>`).join("");
-          box.innerHTML = actStepper("m", m, "m") + actStepper("n", n, "n") + `<div class="act-lamps">${xs(m, "")}<b style="align-self:center">·</b>${xs(n, "")}</div>
-            <div class="act-out">x${sup(m)} · x${sup(n)} = x${sup(m + n)} &nbsp;(${m} + ${n} = ${m + n} facteurs x)</div>`;
-          actBindStepper(box, "m", () => m, (v) => { m = v; draw(); check(); }, 1, 8);
-          actBindStepper(box, "n", () => n, (v) => { n = v; draw(); check(); }, 1, 8);
-        };
-        const check = () => {
-          if (step === 0 && m === 3 && m + n === 7) { onWin(0, "x³ · x⁴ = x⁷ : 3 + 4 = 7."); step = 1; }
-          else if (step === 1 && m === n + 1 && m + n === 5) { onWin(1, "x³ · x² = x⁵."); step = 2; }
-          else if (step === 2 && m === n && m + n === 8) { onWin(2, "x⁴ · x⁴ = x⁸, c'est aussi (x⁴)²."); step = 3; }
-        };
-        draw();
-      },
+      play: (() => {
+        const X0 = 40, U = 34, YR = [32, 94];
+        const o = { W: 320, H: 122, aria: "deux rangées de facteurs x",
+          note: "Tire le bout de chaque rangée (ou flèches du clavier) : chaque case est un facteur x.",
+          init: () => ({ m: 2, n: 2 }),
+          handles: (st) => [st.m, st.n].map((v, k) => ({ x: X0 + v * U + 6, y: YR[k], label: (k ? "n = " : "m = ") + v, role: "slider", svg: '<rect x="-5" y="-20" width="10" height="40" rx="5" fill="var(--margin)" stroke="var(--paper)" stroke-width="2"/>', hit: { x: -26, y: -28, w: 52, h: 56 } })),
+          move: (st, k, p) => { st[k ? "n" : "m"] = MANIP.clamp(Math.round((p.x - 6 - X0) / U), 1, 8); },
+          nudge: (st, k, dx, dy) => { const c = k ? "n" : "m"; st[c] = MANIP.clamp(st[c] + dx + dy, 1, 8); },
+          draw: (st) => { let g = ""; [st.m, st.n].forEach((v, k) => { const y = YR[k]; g += `<text x="${X0 - 6}" y="${y + 6}" text-anchor="end" class="f-txt" font-size="16" font-weight="700">x${sup(v)}</text>`;
+            for (let i = 0; i < v; i++) g += `<rect x="${X0 + i * U + 2}" y="${y - 15}" width="${U - 4}" height="30" rx="5" fill="var(--blue-soft)" stroke="var(--blue)"/><text x="${X0 + i * U + U / 2}" y="${y + 5}" text-anchor="middle" class="f-txt" font-size="15" font-weight="700">x</text>`; });
+            return g; },
+          out: (st) => `x${sup(st.m)} · x${sup(st.n)} = x${sup(st.m + st.n)} &nbsp;(${st.m} + ${st.n} = ${st.m + st.n} facteurs x)`,
+          hint: (st, s) => (s === 0 ? (st.m !== 3 ? "m = 3 : la première rangée a 3 facteurs x." : "Il faut 7 facteurs x en tout.") : s === 1 ? (st.m + st.n === 5 ? "5 facteurs, oui ; mais m = n + 1 : une case de plus en haut." : "Il faut 5 facteurs x en tout.") : st.m + st.n === 8 ? "8 facteurs, oui ; mais m = n : deux rangées égales." : "Il faut 8 facteurs x en tout."),
+          goal: [(st) => (st.m === 3 && st.n === 4 ? "x³ · x⁴ = x⁷ : 3 + 4 = 7 facteurs x." : ""), (st) => (st.m === 3 && st.n === 2 ? "x³ · x² = x⁵." : ""), (st) => (st.m === 4 && st.n === 4 ? "x⁴ · x⁴ = x⁸, c'est aussi (x⁴)²." : "")],
+          ask: [{ q: "x² · x⁶ = xᵏ. Tape k.", ans: 8, ok: "2 + 6 = 8 facteurs x : x⁸.", no: "Compte les facteurs x : 2 dans x², 6 dans x⁶." }, null,
+            { q: "x⁵ · x = xᵏ. Tape k.", ans: 6, ok: "x, c'est x¹ : 5 + 1 = 6, donc x⁶.", no: "x tout seul est un facteur x : x = x¹." }] };
+        let f; return (box, onWin) => (f = f || manipLesson(o))(box, onWin);
+      })(),
     },
     // ---- Parenthèses : retourner les signes ----
     parenth: {
@@ -192,93 +165,7 @@
         draw();
       },
     },
-    // ---- Développer : le rectangle découpé ----
-    distrib: {
-      predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-      defis: ["Règle le rectangle pour obtenir 6x + 15.", "Obtiens 12x + 8 avec une largeur de 4.", "Obtiens 10x + 10."],
-      play(box, onWin) {
-        let k = 2, a = 1, b = 3, step = 0;
-        const draw = () => {
-          const W1 = 40 + a * 30, W2 = 12 + b * 10, H = 20 + k * 12, x0 = 30;
-          let g = '<rect x="' + x0 + '" y="10" width="' + W1 + '" height="' + H + '" class="f-fill" opacity="0.5" stroke="var(--ink)"/><rect x="' + (x0 + W1) + '" y="10" width="' + W2 + '" height="' + H + '" class="f-soft" stroke="var(--ink)"/>';
-          g += '<text x="' + (x0 + W1 / 2) + '" y="' + (16 + H / 2) + '" class="f-txt" text-anchor="middle" font-size="13">' + k * a + 'x</text><text x="' + (x0 + W1 + W2 / 2) + '" y="' + (16 + H / 2) + '" class="f-txt" text-anchor="middle" font-size="13">' + k * b + "</text>";
-          g += '<text x="' + (x0 + W1 / 2) + '" y="' + (H + 26) + '" class="f-txt" text-anchor="middle" font-size="12">' + (a === 1 ? "" : a) + 'x</text><text x="' + (x0 + W1 + W2 / 2) + '" y="' + (H + 26) + '" class="f-txt" text-anchor="middle" font-size="12">' + b + '</text><text x="' + (x0 - 8) + '" y="' + (14 + H / 2) + '" class="f-txt" text-anchor="end" font-size="12">' + k + "</text>";
-          box.innerHTML = `<svg class="fig" viewBox="0 0 ${Math.max(320, x0 + W1 + W2 + 10)} ${H + 34}" role="img" aria-label="rectangle">${g}</svg>
-            ${actStepper("largeur", k, "k")}${actStepper("coefficient de x", a, "a")}${actStepper("nombre", b, "b")}
-            <div class="act-out">${k}(${a === 1 ? "" : a}x + ${b}) = <b>${k * a}x + ${k * b}</b></div>`;
-          actBindStepper(box, "k", () => k, (v) => { k = v; draw(); check(); }, 1, 6);
-          actBindStepper(box, "a", () => a, (v) => { a = v; draw(); check(); }, 1, 5);
-          actBindStepper(box, "b", () => b, (v) => { b = v; draw(); check(); }, 1, 9);
-        };
-        const check = () => {
-          if (step === 0 && k * a === 6 && k * b === 15) { onWin(0, k + "(" + (a === 1 ? "" : a) + "x + " + b + ") = 6x + 15 : chaque morceau du rectangle est un produit."); step = 1; }
-          else if (step === 1 && k === 4 && k * a === 12 && k * b === 8) { onWin(1, "4(3x + 2) = 12x + 8."); step = 2; }
-          else if (step === 2 && k * a === 10 && k * b === 10) { onWin(2, k + "(" + (a === 1 ? "" : a) + "x + " + b + ") = 10x + 10. Il y a plusieurs réponses : 5(2x + 2), 2(5x + 5)…"); step = 3; }
-        };
-        draw();
-      },
-    },
-    // ---- Identités : le carré (x + a)² ----
-    idrem: {
-      predict: { q: "(x + 3)² = ?", choices: ["x² + 9", "x² + 6x + 9", "x² + 3x + 9"], good: 1, why: "(x + 3)² = (x + 3)(x + 3) : 4 morceaux, x², 3x, 3x et 9. Le terme du milieu est le double produit 6x." },
-      defis: ["Règle a pour obtenir x² + 10x + 25.", "Trouve a pour que le double produit soit 14x.", "Trouve a pour que le dernier terme soit 36."],
-      play(box, onWin) {
-        let a = 2, step = 0;
-        const draw = () => {
-          const X = 90, A = 14 * a, o = 20;
-          let g = '<rect x="' + o + '" y="' + o + '" width="' + X + '" height="' + X + '" class="f-fill" opacity="0.55" stroke="var(--ink)"/>';
-          g += '<rect x="' + (o + X) + '" y="' + o + '" width="' + A + '" height="' + X + '" class="f-soft" stroke="var(--ink)"/><rect x="' + o + '" y="' + (o + X) + '" width="' + X + '" height="' + A + '" class="f-soft" stroke="var(--ink)"/>';
-          g += '<rect x="' + (o + X) + '" y="' + (o + X) + '" width="' + A + '" height="' + A + '" class="f-fill" stroke="var(--ink)"/>';
-          g += '<text x="' + (o + X / 2) + '" y="' + (o + X / 2 + 5) + '" class="f-txt" text-anchor="middle" font-size="14">x²</text>';
-          g += '<text x="' + (o + X + A / 2) + '" y="' + (o + X / 2 + 5) + '" class="f-txt" text-anchor="middle" font-size="11">' + a + 'x</text><text x="' + (o + X / 2) + '" y="' + (o + X + A / 2 + 4) + '" class="f-txt" text-anchor="middle" font-size="11">' + a + "x</text>";
-          g += '<text x="' + (o + X / 2) + '" y="14" class="f-txt" text-anchor="middle" font-size="12">x</text><text x="' + (o + X + A / 2) + '" y="14" class="f-txt" text-anchor="middle" font-size="12">' + a + "</text>";
-          box.innerHTML = `<svg class="fig" viewBox="0 0 320 ${o + X + A + 10}" role="img" aria-label="carré de côté x + ${a}">${g}</svg>
-            ${actStepper("a", a, "a")}<div class="act-out">(x + ${a})² = x² + ${a}x + ${a}x + ${a * a} = <b>x² + ${2 * a}x + ${a * a}</b></div>`;
-          actBindStepper(box, "a", () => a, (v) => { a = v; draw(); check(); }, 1, 9);
-        };
-        const check = () => {
-          if (step === 0 && a === 5) { onWin(0, "(x + 5)² = x² + 10x + 25 : deux rectangles de 5x."); step = 1; }
-          else if (step === 1 && a === 7) { onWin(1, "2 · 7 = 14 : le double produit est 2 · x · 7."); step = 2; }
-          else if (step === 2 && a === 6) { onWin(2, "6² = 36 : le dernier terme est le carré de a."); step = 3; }
-        };
-        draw();
-      },
-    },
-    // ---- Factoriser : le rectangle à l'envers ----
-    factor: {
-      predict: { q: "Factoriser 10x + 15, c'est l'écrire…", choices: ["comme un produit", "comme une somme plus courte"], good: 0, why: "Factoriser = écrire un produit : 10x + 15 = 5(2x + 3). C'est l'inverse de développer." },
-      defis: ["Factorise 6x + 9 : choisis la largeur du rectangle.", "Factorise 10x − 15.", "Factorise 12x + 18 au maximum."],
-      play(box, onWin) {
-        const E = [[6, 9], [10, -15], [12, 18]];
-        let k = 2, step = 0;
-        const draw = () => {
-          if (step >= E.length) return;
-          const [p, q] = E[step], okDiv = p % k === 0 && q % k === 0;
-          // Le rectangle dessiné (commentaires testeurs des 15 et 16.11 : « on ne voit pas le rectangle ») : largeur k, longueur partagée en deux.
-          const L1 = Math.abs(p) / k, L2 = Math.abs(q) / k, W = 300, sc = Math.min(22, 230 / (L1 * 2 + L2 + 0.001)), hk = Math.min(90, 14 * k), w1 = okDiv ? 2 * L1 * sc : 150, w2 = okDiv ? L2 * sc : 70, x0 = 40, y0 = 14;
-          const svg = `<svg class="fig" viewBox="0 0 ${W} ${hk + 48}" role="img" aria-label="rectangle de largeur ${k}">
-            <rect x="${x0}" y="${y0}" width="${w1}" height="${hk}" class="f-soft" stroke="var(--ink)" stroke-width="1.5"/>
-            <rect x="${x0 + w1}" y="${y0}" width="${w2}" height="${hk}" class="f-soft" stroke="var(--ink)" stroke-width="1.5"${q < 0 ? ' stroke-dasharray="4 3"' : ""}/>
-            <text x="${x0 + w1 / 2}" y="${y0 + hk / 2 + 5}" class="f-txt" text-anchor="middle" font-size="14">${okDiv ? p + "x" : "?"}</text>
-            <text x="${x0 + w1 + w2 / 2}" y="${y0 + hk / 2 + 5}" class="f-txt" text-anchor="middle" font-size="14">${okDiv ? (q < 0 ? "−" + Math.abs(q) : q) : "?"}</text>
-            <text x="${x0 - 8}" y="${y0 + hk / 2 + 5}" class="f-accent f-txt" text-anchor="end" font-size="15" font-weight="700">${k}</text>
-            <text x="${x0 + w1 / 2}" y="${y0 + hk + 22}" class="f-txt" text-anchor="middle" font-size="13">${okDiv ? (L1 === 1 ? "" : L1) + "x" : "?"}</text>
-            <text x="${x0 + w1 + w2 / 2}" y="${y0 + hk + 22}" class="f-txt" text-anchor="middle" font-size="13">${okDiv ? (q < 0 ? "−" : "") + L2 : "?"}</text></svg>`;
-          box.innerHTML = `<div class="act-out">Aire : <b>${poly([[p, "x"], [q, ""]])}</b></div><div class="small muted">On range l'aire dans un rectangle de largeur ${k} : que mesure sa longueur ?${q < 0 ? " (partie en pointillé : aire à retirer)" : ""}</div>${svg}${actStepper("largeur (facteur)", k, "k")}
-            <div class="act-out">${okDiv ? `${p}x ${q < 0 ? "−" : "+"} ${Math.abs(q)} = <b>${k}(${poly([[p / k, "x"], [q / k, ""]])})</b>` : `${k} ne divise pas ${p} et ${Math.abs(q)} : pas de rectangle entier.`}</div>
-            <button type="button" class="btn-primary small" id="actok">C'est factorisé</button>`;
-          actBindStepper(box, "k", () => k, (v) => { k = v; draw(); }, 1, 12);
-          box.querySelector("#actok").onclick = check;
-        };
-        const g = (a, b) => (b ? g(b, a % b) : Math.abs(a));
-        const check = () => {
-          const [p, q] = E[step], G = g(p, q);
-          if (p % k || q % k || k === 1) { $hint(box, "Choisis un facteur qui divise les deux nombres (et pas 1)."); return; }
-          if (k !== G) { $hint(box, k + "(" + poly([[p / k, "x"], [q / k, ""]]) + ") est factorisé, mais pas au maximum : il reste un facteur commun dans la parenthèse."); return; }
-          onWin(step, p + "x " + (q < 0 ? "−" : "+") + " " + Math.abs(q) + " = " + G + "(" + poly([[p / G, "x"], [q / G, ""]]) + ") : " + G + " est le plus grand facteur commun."); step++; k = 2; draw();
-        };
-        draw();
-      },
-    },
+    /* reduire, distrib, idrem, factor : 16.12 (/contenu curseurs), anciennes versions à boutons − / + retirées : les leçons sont
+       celles de act_manip2.js (tuiles et rectangles à glisser, 23.11), qui les écrasaient. */
   });
 })();
