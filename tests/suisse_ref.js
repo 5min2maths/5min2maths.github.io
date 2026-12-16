@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college": 633555283, "11college": 531094891, "12college": 896319434, "13college": 1960645703, "14college": -1750586789, "15college": 1199877174, "12mp": 642902449, "13mp": 1477855, "14mp": -608581983, "15mp": -1545345027}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college": 633555283, "11college": -1972779227, "12college": 795458238, "13college": 519179067, "14college": 798519119, "15college": -726840534, "12mp": 642902449, "13mp": 1477855, "14mp": -608581983, "15mp": -1545345027}, per: {
   "10college|affine": 681372230,
   "10college|agrand": -452448668,
   "10college|aire1": 632955164,
@@ -139,7 +139,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college"
   "11college|litconv": -1727005240,
   "11college|litecr": 363469662,
   "11college|litelab": 1636979327,
-  "11college|litequiv": 1120592100,
+  "11college|litequiv": -1554067178,
   "11college|litinterp": 1185468982,
   "11college|monomes": 566499004,
   "11college|multdiv": 388543435,
@@ -279,7 +279,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college"
   "12college|litconv": -1727005240,
   "12college|litecr": 2048985288,
   "12college|litelab": 605061189,
-  "12college|litequiv": 1711624301,
+  "12college|litequiv": -424428895,
   "12college|litinterp": 673951757,
   "12college|modaff": 1435508685,
   "12college|monomes": -192191452,
@@ -575,7 +575,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college"
   "13college|litconv": -1727005240,
   "13college|litecr": 2048985288,
   "13college|litelab": 605061189,
-  "13college|litequiv": 1711624301,
+  "13college|litequiv": -424428895,
   "13college|litinterp": 673951757,
   "13college|log": -315586395,
   "13college|logbase": 10365392,
@@ -922,7 +922,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college"
   "14college|litconv": -1727005240,
   "14college|litecr": 2048985288,
   "14college|litelab": 605061189,
-  "14college|litequiv": 1711624301,
+  "14college|litequiv": -424428895,
   "14college|litinterp": 673951757,
   "14college|log": -403356522,
   "14college|logbase": -833165455,
@@ -1303,7 +1303,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1904844941, "10college"
   "15college|litconv": -1727005240,
   "15college|litecr": 2048985288,
   "15college|litelab": 605061189,
-  "15college|litequiv": 1711624301,
+  "15college|litequiv": -424428895,
   "15college|litinterp": 673951757,
   "15college|lnexp": 1230682555,
   "15college|log": -403356522,

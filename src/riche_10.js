@@ -865,7 +865,7 @@
   const shf = (a) => a.map((v) => [R.rand(), v]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   const QC = (q, opts, sol, ctx) => { const ord = shf(opts.map((_, i) => i)), k = ord.indexOf(0) + 1;
     const x = TRX.QN(q + ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
-      { ctx, guide: [TRX.GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + ".")], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
+      { ctx, guide: [TRX.GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + (/[.!?…]\s*$/.test(String(opts[0][0]).replace(/<[^>]+>/g, "")) ? "" : "."))], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
     x.choix = opts.length; x.shownOk = true; x.co = [10]; return x; };
   const V = (ctx, q, v, sol, g, tr) => Qv(q, v, sol, { ctx, guide: g, traps: tr });
   const addSigne = () => { const a = -R.int(21, 89), b = R.int(11, 89); if (Math.abs(a) === b) return null; const s = a + b, [x, y] = R.rand() < 0.5 ? [a, b] : [b, a];
@@ -1573,7 +1573,7 @@
   /* choix numérotés (comme perco.js) : opts = [[proposition, explication si choisie à tort]…], la bonne en premier */
   const QC = (q, opts, sol, ctx) => { const ord = shf(opts.map((_, i) => i)), k = ord.indexOf(0) + 1;
     const x = tQN(q + ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + opts[i][0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
-      { ctx, guide: [tGR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + ".")], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
+      { ctx, guide: [tGR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[0][0] + (/[.!?…]\s*$/.test(String(opts[0][0]).replace(/<[^>]+>/g, "")) ? "" : "."))], traps: ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean) });
     x.choix = opts.length; x.shownOk = true; x.co = [10]; return x; };
   /* monôme : c et puissances { x: 2, y: 1 } → TeX (−6x^{2}y) et correcteur (-6*x^2*y) */
   const mono = (c, P, tex) => { const ks = Object.keys(P).sort().filter((k) => P[k]); const L = ks.map((k) => k + (P[k] > 1 ? (tex ? "^{" + P[k] + "}" : "^" + P[k]) : ""));

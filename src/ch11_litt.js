@@ -1138,7 +1138,7 @@
     const traps = ord.map((i, j) => (i ? TR(j + 1, opts[i][1]) : null)).filter(Boolean);
     /* 15.12 (lecture du 14.12, n° 6) : o.quoi = ce qu'on cherche (« l'égalité fausse ») ; avant, « Tape le numéro de la bonne proposition » contredisait « Laquelle est fausse ? » */
     const quoi = o.quoi || "la bonne proposition", oo = Object.assign({}, o); delete oo.quoi;
-    const guide = (o.guide || []).concat([GR("Numéro de " + quoi + " ?", k, "La proposition " + k + " : " + opts[0][0] + ".")]);
+    const guide = (o.guide || []).concat([GR("Numéro de " + quoi + " ?", k, "La proposition " + k + " : " + opts[0][0] + (/[.!?…]\s*$/.test(String(opts[0][0]).replace(/<[^>]+>/g, "")) ? "" : ".") /* 16.12 : pas de double point (« ne prouve rien.. ») */)]);
     const x = QN(q + list + "<br>Tape le numéro de " + quoi + ".", k, sol + " C'est la proposition " + k + ".", Object.assign(oo, { guide, traps }));
     x.choix = opts.length; x.shownOk = true;
     return x;
@@ -1408,7 +1408,7 @@
         /* 15.12 (lecture critique 11e ch5 du 14.12, grave n° 1) : « Que peut-on conclure ? » avec le choix « pas équivalentes »
            déclaré faux alors que le piège donnait le contre-exemple → la question porte sur CET essai ; les messages ne donnent plus
            de valeurs (l'élève ne peut pas en déduire une autre conclusion). */
-        const opts = same ? [["Non : un essai qui donne la même valeur ne prouve rien.", ""], ["Oui : A et B sont équivalentes.", "Un essai réussi ne prouve rien : il faudrait la même valeur pour TOUTES les valeurs de " + F("x") + "."], ["Oui : A et B ne sont pas équivalentes.", "Cet essai donne deux valeurs égales : il ne montre aucune différence. Pour montrer « pas équivalentes », il faut une valeur qui donne deux résultats différents."]]
+        const opts = same ? [["Non : un essai qui donne la même valeur ne permet pas de conclure.", ""], ["Oui : cet essai prouve que A et B sont équivalentes.", "Un essai réussi ne prouve rien : il faudrait la même valeur pour TOUTES les valeurs de " + F("x") + "."], ["Oui : cet essai prouve que A et B ne sont pas équivalentes.", "Cet essai donne deux valeurs égales : il ne montre aucune différence. Pour montrer « pas équivalentes », il faut une valeur qui donne deux résultats différents."]]
           : [["A et B ne sont pas équivalentes : un seul contre-exemple suffit.", ""], ["On ne peut pas conclure : il faut essayer d'autres valeurs.", "Deux expressions équivalentes ont la même valeur pour TOUS les " + F("x") + " : une seule valeur qui donne deux résultats différents suffit."], ["A et B sont équivalentes.", "Pour " + F("x = " + t) + ", elles ne donnent pas la même valeur : elles ne peuvent pas être équivalentes."]];
         return QC(intro, opts, same ? "On ne peut rien conclure de cet essai : deux expressions qui ne sont pas équivalentes peuvent donner la même valeur pour un " + F("x") + ". Pour trancher, on développe, ou on essaie d'autres valeurs. (Ici, un deuxième essai, " + F("x = " + (S[2] + 1)) + ", donne " + F("A = " + S[3](S[2] + 1)) + " et " + F("B = " + S[4](S[2] + 1)) + " : c'est ce deuxième essai qui montre qu'elles ne sont pas équivalentes.)" /* 14.12 (lecteur critique 11e ch5) : le corrigé concluait « pas équivalentes » pour la réponse « Rien pour l'instant » */ : "Deux valeurs différentes pour un même " + F("x") + " : c'est un contre-exemple, A et B ne sont pas équivalentes.",
           { ctx: same ? "un-essai" : "conclure" }); },

@@ -32,7 +32,7 @@
   const ecart = (as, m) => as.every((x, i) => as.every((y, j) => i === j || Math.abs((((x - y) % 360) + 540) % 360 - 180) >= m));
   const QC = (q, opts, sol, ctx, guide) => { const k = opts.findIndex((o) => o[1]) + 1;
     return Object.assign(QN(q + opts.map((o, i) => "<br><b>" + (i + 1) + ")</b>&nbsp; " + o[0]).join("") + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".",
-      { ctx, guide: (guide || []).concat([GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + String(opts[k - 1][0]).replace(/<[^>]+>/g, "") + ".")]), shownOk: true, traps: opts.map((o, i) => (o[1] ? null : TR(i + 1, o[2] || "Relis les définitions."))).filter(Boolean) }), { choix: opts.length }); };
+      { ctx, guide: (guide || []).concat([GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + String(opts[k - 1][0]).replace(/<[^>]+>/g, "") + (/[.!?…]\s*$/.test(String(opts[k - 1][0]).replace(/<[^>]+>/g, "")) ? "" : "."))]), shownOk: true, traps: opts.map((o, i) => (o[1] ? null : TR(i + 1, o[2] || "Relis les définitions."))).filter(Boolean) }), { choix: opts.length }); };
   /* nommer un segment tracé : rayon, diamètre ou corde (lettres tirées au hasard : la position ne donne pas la réponse) */
   const vocabFig = () => { const L = shuffle(["A", "B", "C", "D", "E", "F", "M", "N"]).slice(0, 5), a0 = R.int(0, 359), c1 = a0 + R.int(40, 80), c2 = c1 + R.int(70, 95), e0 = a0 + 180 + R.int(40, 80);
     if (!ecart([a0, a0 + 180, c1, c2, e0], 34)) return null; /* points bien séparés ; corde loin du centre (arc ≤ 95°) */

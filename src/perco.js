@@ -29,7 +29,7 @@
     const good = o.good || 0, ord = o.fixed ? opts.map((_, i) => i) : shuf(opts.map((_, i) => i)), k = ord.indexOf(good) + 1;
     const list = ord.map((i, j) => "<br><b>" + (j + 1) + ")</b>&nbsp; " + opts[i][0]).join("");
     const traps = ord.map((i, j) => (i !== good ? TR(j + 1, opts[i][1]) : null)).filter(Boolean);
-    const guide = (o.guide || []).concat([GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[good][0] + ".")]);
+    const guide = (o.guide || []).concat([GR("Numéro de la bonne proposition ?", k, "La proposition " + k + " : " + opts[good][0] + (/[.!?…]\s*$/.test(String(opts[good][0]).replace(/<[^>]+>/g, "")) ? "" : "."))]);
     const x = QN(q + list + "<br>Tape le numéro de la bonne proposition.", k, sol + " C'est la proposition " + k + ".", Object.assign({}, o, { guide, traps }));
     x.choix = opts.length; x.shownOk = true; if (o.co) x.co = o.co;
     return x;
