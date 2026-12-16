@@ -107,23 +107,21 @@
   const ROT = (pts, a, cx, cy) => { const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180); return pts.map(([x, y]) => [cx + x * c - y * s, cy - (x * s + y * c)]); };
   const FLAG = [[34, 8], [34, 56], [70, 46], [34, 36]]; // mât et fanion (repère mathématique, O à l'origine)
   const flag = (a, cls, dash) => { const p = ROT(FLAG, a, 160, 84); return `<polygon points="${p.map((q) => q.map((v) => v.toFixed(1)).join(",")).join(" ")}" class="${cls}"${dash ? ' stroke-dasharray="5 4" fill="none" stroke="var(--margin)" stroke-width="1.6"' : ' stroke="var(--ink)" stroke-width="1.4"'}/>`; };
+  /* 16.12 (/contenu curseurs) : figure de la rotation, couche SVG pour manipLesson (le drapeau, puis l'horloge) ; l'angle n'est
+     plus réglé par − / + : on tourne le drapeau (ou l'aiguille) en tirant sa pointe autour de O. */
   const rot = (x, s) => {
-    const sens = '<div class="small muted">α &gt; 0 : sens inverse des aiguilles d\'une montre ↺ · α &lt; 0 : sens des aiguilles ↻</div>';
-    const ang = (x > 0 ? "+" : "") + nb(x) + "°";
     if (s < 2) {
       const tgt = s === 0 ? 90 : -60, P0 = ROT([FLAG[1]], 0, 160, 84)[0], Px = ROT([FLAG[1]], x, 160, 84)[0];
-      let g = `<circle cx="160" cy="84" r="58" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>` + flag(0, "f-soft") + flag(tgt, "", true) + flag(x, "f-fill2");
-      g += L(160, 84, P0[0], P0[1], "f-line", 0.8, true) + L(160, 84, Px[0], Px[1], "f-blue", 1.2) + `<circle cx="160" cy="84" r="3.5" class="f-dot"/>` + T(150, 100, "O", "end", 12);
-      const note = s === 1 && Math.abs(x - 300) < 1e-9 ? "<br>Même position que le pointillé, mais en tournant dans l'autre sens : cherche l'angle négatif." : "";
-      return svg(320, 168, g, "drapeau tourné de " + ang) + plain("Rotation de centre O, d'angle α = <b>" + ang + "</b>" + note) + sens;
+      return `<circle cx="160" cy="84" r="58" fill="none" stroke="var(--line)" stroke-dasharray="2 4"/>` + flag(0, "f-soft") + flag(tgt, "", true) + flag(x, "f-fill2")
+        + L(160, 84, P0[0], P0[1], "f-line", 0.8, true) + L(160, 84, Px[0], Px[1], "f-blue", 1.2) + `<circle cx="160" cy="84" r="3.5" class="f-dot"/>` + T(150, 100, "O", "end", 12);
     }
     // horloge : la grande aiguille part du 12 ; cible : le 4
     let g = `<circle cx="160" cy="84" r="70" class="f-soft" stroke="var(--ink)" stroke-width="1.4"/>`;
     for (let h = 1; h <= 12; h++) { const a = (90 - 30 * h) * Math.PI / 180; g += L(160 + 62 * Math.cos(a), 84 - 62 * Math.sin(a), 160 + 70 * Math.cos(a), 84 - 70 * Math.sin(a), "f-line", 1.2) + T(160 + 52 * Math.cos(a), 84 - 52 * Math.sin(a) + 4, h, "middle", 10); }
     const hand = (a, cls, dash) => { const t = ((90 + a) * Math.PI) / 180; return L(160, 84, 160 + 48 * Math.cos(t), 84 - 48 * Math.sin(t), cls, dash ? 1.6 : 3, dash); };
-    g += hand(-120, "f-accent", true) + hand(x, "f-line") + `<circle cx="160" cy="84" r="4" class="f-dot"/>`;
-    return svg(320, 168, g, "horloge, aiguille tournée de " + ang) + plain("La grande aiguille a tourné de α = <b>" + ang + "</b>") + sens;
+    return g + hand(-120, "f-accent", true) + hand(x, "f-line") + `<circle cx="160" cy="84" r="4" class="f-dot"/>`;
   };
+  const tipRot = (a, s) => { if (s < 2) return ROT([FLAG[1]], a, 160, 84)[0]; const t = ((90 + a) * Math.PI) / 180; return [160 + 48 * Math.cos(t), 84 - 48 * Math.sin(t)]; };
 
   Object.assign(ACTIVE, {
     eqverif: {
@@ -177,9 +175,26 @@
     rotation: {
       predict: { q: "On fait tourner une figure autour d'un point. Son image est…", choices: ["plus petite", "identique : même forme, même taille", "retournée, comme dans un miroir"], good: 1, why: "Une rotation conserve les longueurs et les angles, et ne retourne pas la figure (contrairement à une symétrie axiale) : on la fait seulement tourner." },
       defis: ["Fais tourner le drapeau autour de O pour le poser sur le drapeau pointillé.", "Pose-le sur le nouveau pointillé en tournant dans le sens des aiguilles d'une montre.", "La grande aiguille va du 12 au 4. Fais-la tourner : quel angle ?"],
-      play: hunt({ label: "Angle α (°)", start: 0, min: -330, max: 330, step: 30,
-        show: (x, s) => rot(x, s),
-        wins: [W(90, "α = +90° : un quart de tour dans le sens inverse des aiguilles d'une montre. Le drapeau garde sa forme et sa taille."), W(-60, "α = −60° : on tourne dans le sens des aiguilles d'une montre, l'angle est négatif."), W(-120, "D'un nombre au suivant : 360° ÷ 12 = 30°. Du 12 au 4 : 4 · 30° = 120°, dans le sens des aiguilles, donc α = −120°.")] }),
+      play: (() => {
+        const deg = (p) => (Math.atan2(84 - p.y, p.x - 160) * 180) / Math.PI;
+        const o = { W: 320, H: 168, aria: "rotation de centre O : tourner en tirant la pointe",
+          note: "Tire le point rouge autour de O (ou flèches du clavier, 30° par appui). α > 0 : sens inverse des aiguilles d'une montre ↺ · α < 0 : sens des aiguilles ↻.",
+          init: () => ({ a: 0, c: 0, q: null }),
+          handles: (st, s) => { const P = tipRot(st.a, s); return [{ x: P[0], y: P[1], label: "angle " + st.a + " degrés", role: "slider", color: "var(--margin)" }]; },
+          /* angle cumulé pendant le geste (le sens compte : −60° n'est pas +300°), aimanté à 30° */
+          move: (st, k, p) => { const d = deg(p); if (st.q !== null) { let e = d - st.q; e -= 360 * Math.round(e / 360); st.c += e; } st.q = d; st.a = MANIP.clamp(Math.round(st.c / 30) * 30, -330, 330); },
+          drop: (st) => { st.c = st.a; st.q = null; },
+          nudge: (st, k, dx, dy) => { st.a = st.c = MANIP.clamp(st.a + 30 * (dx || dy), -330, 330); },
+          draw: (st, s) => rot(st.a, s),
+          out: (st, s) => (s < 2 ? "Rotation de centre O, d'angle α = <b>" : "La grande aiguille a tourné de α = <b>") + (st.a > 0 ? "+" : "") + nb(st.a) + "°</b>",
+          hint: (st, s) => (s === 1 && st.a === 300 ? "Même position que le pointillé, mais en tournant dans l'autre sens : cherche l'angle négatif." : s === 2 && st.a === 120 ? "120°, oui, mais une aiguille tourne dans le sens des aiguilles d'une montre : l'angle est négatif." : ""),
+          goal: [(st) => (st.a === 90 ? "α = +90° : un quart de tour dans le sens inverse des aiguilles d'une montre. Le drapeau garde sa forme et sa taille." : ""),
+            (st) => (st.a === -60 ? "α = −60° : on tourne dans le sens des aiguilles d'une montre, l'angle est négatif." : ""),
+            (st) => (st.a === -120 ? "D'un nombre au suivant : 360° ÷ 12 = 30°. Du 12 au 4 : 4 · 30° = 120°, dans le sens des aiguilles, donc α = −120°." : "")],
+          ask: [{ q: "Deux rotations de +90° de même centre, l'une après l'autre : de combien de degrés a-t-on tourné en tout ?", ans: 180, ok: "90° + 90° = 180° : un demi-tour.", no: "Les angles de deux rotations de même centre s'additionnent." }, null,
+            { q: "Et du 12 au 2 : quel angle α (avec son signe) ?", ans: -60, ok: "2 · 30° = 60°, dans le sens des aiguilles : α = −60°.", no: "30° par nombre ; sens des aiguilles d'une montre : angle négatif." }] };
+        let f; return (box, onWin) => (f = f || manipLesson(o))(box, onWin);
+      })(),
     },
   });
 })();
