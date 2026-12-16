@@ -94,7 +94,7 @@ const ADAPT = { win: 16, min: 8, low: 0.55, aim: 0.7, high: 0.85, down: 20, up: 
 /* 27.11 (n° 32) : malus de choix d'une notion de l'année précédente non demandée par le parcours, sans chapitre « en classe »
    (en centaines de points d'écart à la cible : 2 = 200 points). Réglé sur tests/_faibles.html (tools/archive/eleves_faibles_26-11.md). */
 const PREV_PEN = 2;
-const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "🏔️ Défi", rev: "🧠 Révision", rem: "🧱 Une base à consolider" };
+const KIND_LABEL = { drill: "⚡ Automatisme", app: "🧩 Application", defi: "🏔️ Défi", rev: "🧠 Révision", rem: "🧱 Une base à consolider", cause: "🔎 D'où venait ton erreur" };
 // Remédiation (13.11) : notions de base à reprendre quand une notion échoue deux fois de suite.
 /* 11.12 (MUST 19, chemin de rattrapage de 11C05) : litelab ← tradexpr ; parenth ← rel, reduire ; factor ← + idrem, arith (mise en
    évidence = plus grand facteur commun) ; idrem ← + monomes ((3a)²) ; demoalg ← + litelab (tradalg est une notion de 1re Collège). */
@@ -982,6 +982,31 @@ function masteryProof(att) {
     && !A.slice(-MASTER.last).some((x) => x[2] === 0);
 }
 
+/* 16.12 (/contenu, pilote 3 « cause de l'erreur », cahier suivi/pistes_asie_cahier_2026-12-15.md validé le 15.12 soir) : un piège reconnu
+   note sa cause : cause = notion de la leçon, ck = clé ci-dessous. [notions où il apparaît, motif du message, cause, « Ça vient de : … »,
+   question éclair (notion niveau 1, forme)], servie plus tard dans À polir. CO romand 9e–11e, cause au programme de la classe. */
+const CAUSES = {
+  signes: [/^(puiss|carres|valnum)$/, /pair de facteurs négatifs|^Exposant (im)?pair :|(carré|cube) d'un nombre négatif est|\(-\d+\)\^\{?\d+\}? = \d+,? \(?positif/, "rel", "la règle des signes (puissance d'un nombre négatif)", "rel", /puiss-par/],
+  oppose: [/^(distrib|reduire|eq1)$/, /^Le « [−-] » (devant (\(|la parenthèse|la base|la seconde|l'aire|le \d+e carré)|change le signe de TOUS|s'applique à tout)/, "reladd", "l'opposé d'une somme, \\(-(a - b) = -a + b\\)", "reladd", /moins-negatif|ecriture-qcm/],
+  transpo: [/^eq1$/, /^Le nombre -?[\d,.]+ change de membre/, "reladd", "l'opposé (un terme qui change de membre change de signe)", "reladd", /moins-negatif|moins-positif/],
+  distrib: [/^(distrib|eq1)$/, /^(Le facteur|Le \d+|On) multiplie (tous|TOUS|chaque terme|toute)/, "distrib", "la distributivité (le facteur multiplie chaque terme)", "distrib"],
+  fracden: [/^frac(add|ops)$/, /^On n'(additionne|opère)( jamais| pas)( sur)? (pas )?les dénominateurs|^On ne soustrait pas les dénominateurs|^Dénominateur commun d'abord|^C'est le résultat d.{1,12}: on met les fractions au même dénominateur/, "fracadd", "l'addition de fractions (dénominateur commun d'abord)", "fracadd"],
+  expo: [/^(puiss|carres|valnum)$/, /\^\{?-?\d+\}? n'est pas [\d{},]+ (\\cdot|·)|, c'est [\d{},]+ (\\cdot|·) [\d{},]+, pas|par (lui|elle)-même, pas par|\^\{?\d\}? = [a\d{},]+ (\\cdot|·) [a\d{},]+, pas|\^\{?\d\}? veut dire|^Le carré de [\d{},]+ n'est pas/, "puiss", "le sens de l'exposant, \\(x^2 = x \\cdot x\\) et non \\(2x\\)", "puiss", /signe/],
+  coef: [/^pctvar$/, /pourcentages ne s'additionnent|additionner les pourcentages|ne portent pas sur le même|ne redonne pas le prix de départ|portait sur l'ancien|pas la variation inverse|sur le NOUVEAU prix/, "pct", "le coefficient multiplicateur (+20 % puis −20 %, c'est \\(\\times 1{,}2 \\times 0{,}8\\))", "pctvar", /coef/],
+  hypo: [/^pyth(fig)?$/, /est l'hypot[ée]nuse|\(l'hypot[ée]nuse\)|l'hypot[ée]nuse du mauvais|plus (courte|long) que l'hypot|HYPOTÉNUSE \(côté|c'est une cathète|extrémité de l'hypot|hypot[ée]nuse est le plus long|au contraire le plus long|^Ici on cherche une cathète/, "pyth", "l'hypoténuse, le côté opposé à l'angle droit", "pyth", /hyp-nom|egalite|angle-droit|hyp-longueurs/],
+  uaire: [/^uaire$/, /^Pour les aires, on (multiplie|divise) par \d+ à chaque rang|^Deux rangs|facteur des longueurs|\(et non \d+\)/, "uaire", "les unités d'aire, \\(1\\ \\text{m}^2 = 100\\ \\text{dm}^2\\)", "uaire", /conv-rang|egal-qcm/],
+  divrel: [/^eq1$/, /signe.{0,20}divis\w* par \(?-\d|divise par -\d+, ce qui change le signe/, "rel", "la division des relatifs, \\((-15) : (-5) = 3\\)", "rel", /division/],
+};
+function causePieges(id, P, traps) {
+  if (!P || P.system !== "CH" || P.track === "mp" || P.grade > 11) return traps;
+  return traps.map((t) => {
+    const m = t && typeof t === "object" && !t.cause && String(t.m || "").replace(/<[^>]*>|\\[()]/g, "");
+    const k = m && !/fait une erreur|ne trouvent pas/.test(m) && Object.keys(CAUSES).find((x) => CAUSES[x][0].test(id) && CAUSES[x][1].test(m));
+    const n = k && NOTIONS.find((x) => x.id === CAUSES[k][2]), pl = n && placeOf(n, P);
+    return pl && pl[0] <= P.grade ? { ...t, cause: CAUSES[k][2], ck: k } : t;
+  });
+}
+
 /* 14.12 : pièges de même valeur numérique fusionnés (voir finalize). */
 function fusionPieges(traps) {
   const out = [];
@@ -991,6 +1016,7 @@ function fusionPieges(traps) {
     if (k < 0) { out.push(t); continue; }
     const m1 = String(out[k].m || "").trim(), m2 = String(t.m || "").trim();
     if (!m2 || m2 === m1 || out[k].fusion) continue;
+    if (out[k].ck !== t.ck) { out[k] = { ...out[k] }; delete out[k].cause; delete out[k].ck; } /* 16.12 : deux erreurs possibles, cause incertaine */
     out[k] = { ...out[k], fusion: true, m: !m1 ? m2 : "Deux erreurs mènent à ce résultat. " + m1 + (/[.!?]$/.test(m1.replace(/<[^>]+>|\\\)/g, "")) ? "" : ".") + "<br>Ou bien : " + m2 };
   }
   return out;
@@ -1810,7 +1836,7 @@ const Engine = {
        (167 cas sur toutes les classes, presque tous des coïncidences du tirage : deux erreurs différentes mènent au même nombre).
        Le diagnostic ne montrait que le premier, parfois le mauvais : on les fusionne en un seul piège qui nomme les deux erreurs
        possibles ; un message répété à l'identique est simplement retiré. */
-    if (q.traps) q.traps = fusionPieges(q.traps);
+    if (q.traps) q.traps = fusionPieges(causePieges(id, prof || (typeof state !== "undefined" && state && state.profile) || null, q.traps));
     if (q.guide) q.guide = q.guide.map((g) => (g && g.traps ? { ...g, traps: fusionPieges(g.traps) } : g));
     if (q.parts) q.parts = q.parts.map((p) => ({ ...p, label: colonBreak(tidy(p.label)) }));
     // Consigne de forme : « notation scientifique » contrôlée par le correcteur.

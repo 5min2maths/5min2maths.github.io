@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="../src/style.css">
 <!-- Séance : programme adaptatif (profils simulés), progression visible, carnet d'erreurs, Me tester, sujet de préparation, exercices riches 11e, EVACOM, variété des formats. Section free_vue : aperçu de l'accueil (#section=free_vue&id=prog).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : free, progression, carnet, revue29, ctest, sujet, riche11c, evacom, variete, free_vue, filon, entrelacement.
+     (mécanisme : tests/lot.js). Sections : free, progression, carnet, cause (16.12, pilote 3 : cause de l'erreur, question éclair dans À polir), revue29, ctest, sujet, riche11c, evacom, variete, free_vue, filon, entrelacement.
      Une seule section : seance.html#section=free -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){}</script>
@@ -170,6 +170,72 @@ for(const code of ["fracops-3-u3h","vol-3-630","eq2disc-1-hbc"]){
   ok(!autres,"À polir "+code+" : "+autres+" fois une autre forme que « "+e.ctx+" »");
 }
 }catch(e){fails.push("EXC "+e.message+" "+e.stack)}
+document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
+});
+/* ======== cause (16.12, /contenu pilote 3 : cause de l'erreur, cahier suivi/pistes_asie_cahier_2026-12-15.md) ======== */
+Lot.section("cause", { html: `<div id="app"></div><pre id="out"></pre>`, body: "width:360px" }, function () {
+/* Piège reconnu (CAUSES, src/engine.js) : la correction dit « Ça vient de : … » avec le lien vers la leçon du prérequis, jamais pour une
+   réponse juste ni pour une autre erreur ; l'erreur rangée dans À polir garde sa cause (ck) ; la question éclair « D'où venait ton
+   erreur » vient dans À polir, juste avant la pépite, une fois, seulement si le prérequis est déjà vu ; jamais au milieu de la question
+   ni dans une séance ordinaire ; sans effet sur À polir. Reconnaissance exacte sur des milliers de tirages : enonces.html#section=causes. */
+Engine.EX_MAX = 0;
+const fails=[], ok=(c,m)=>{if(!c)fails.push(m)}, keep=state, mk0=Engine.make;
+const _rq=renderQuestion; renderQuestion=function(q,opt){window.__q=q;return _rq(q,opt)};
+const fmt=(v)=>String(+(+v).toFixed(10)).replace(".",",");
+const type=(v)=>{document.getElementById("ans").value=v;document.getElementById("check").click();};
+try{
+state=Engine.newState({system:"CH",grade:10,track:"college",minutes:5});Engine.autoInit(state);state.placed=true;state.tourDone=true;
+for(const id in state.notions)state.notions[id].lessonSeen=true;
+/* une question d'équation avec un piège « division des relatifs » et un piège sans cause */
+let Q=null;for(let s=1;s<=400&&!Q;s++){const q=Engine.make(state,"eq1",1,s);if(q&&q.spec.kind==="value"&&(q.traps||[]).some(t=>t.ck==="divrel")&&(q.traps||[]).some(t=>!t.ck&&isFinite(t.v)))Q=q;}
+ok(!!Q,"question eq1 avec piège divrel introuvable");
+if(Q){
+ const tr=Q.traps.find(t=>t.ck==="divrel"), t0=Q.traps.find(t=>!t.ck&&isFinite(t.v));
+ const run=(answers)=>{session={fmt:"",plan:["eq1|1"],i:0,score:0,answered:0,start:Date.now(),elo0:state.elo.r,ids:new Set(),pinged:true};
+   Engine.make=(st,id,d,...r)=>id==="eq1"?JSON.parse(JSON.stringify(Q)):mk0.call(Engine,st,id,d,...r);
+   try{nextQuestion();}finally{Engine.make=mk0;} answers.forEach(type);};
+ /* 1. piège reconnu → « Ça vient de » + leçon du prérequis */
+ state.carnet=[];run([fmt(tr.v),fmt(tr.v)]);
+ const dg=app.querySelector(".fb .diag");
+ ok(dg&&/Ça vient de : la division des relatifs/.test(dg.textContent),"1 « Ça vient de » absent : "+(dg?dg.textContent:"pas de diagnostic"));
+ ok(dg&&dg.querySelector('.lc-open[data-lid="rel"]'),"1 lien vers la leçon du prérequis (rel) absent");
+ ok(!/D'où venait/.test(app.textContent),"1 question éclair au milieu de la question");
+ ok((state.carnet||[]).length===1&&state.carnet[0].ck==="divrel"&&!state.carnet[0].cq,"1 cause rangée dans À polir "+JSON.stringify(state.carnet));
+ ok(session.plan.every(e=>!/\|cause/.test(e)),"1 question éclair ajoutée à la séance ordinaire "+session.plan.join());
+ /* 2. autre piège (sans cause), réponse quelconque, réponse juste : jamais de cause */
+ for(const [lab,a] of [["piège sans cause",[fmt(t0.v),fmt(t0.v)]],["autre erreur",["123456789","123456788"]],["réponse juste",[fmt(Q.spec.value)]],["juste au 2e essai",[fmt(tr.v),fmt(Q.spec.value)]]]){
+   state.carnet=[];run(a);ok(!/Ça vient de/.test(app.textContent),"2 "+lab+" : cause affichée");
+   ok(!(state.carnet||[]).some(x=>x.ck),"2 "+lab+" : cause rangée "+JSON.stringify(state.carnet));}
+ /* 3. le piège puis une autre erreur : la cause suit la dernière réponse */
+ state.carnet=[];run([fmt(tr.v),"123456789"]);ok(!/Ça vient de/.test(app.textContent)&&!(state.carnet[0]||{}).ck,"3 cause d'un essai précédent affichée");
+ /* 4. À polir : question éclair sur le prérequis, juste avant la pépite, étiquetée, sans « Rappel » */
+ state.carnet=[{id:"eq1",d:2,code:Q.code,date:day(),ok:0,m:"x",ck:"divrel"}];
+ const rel=state.notions.rel; rel.seen=0; rel.status="nonvu";
+ startCarnet();ok(!session.plan.some(e=>/\|cause/.test(e)),"4 prérequis jamais vu : question éclair servie "+session.plan.join());
+ rel.seen=3; rel.status="vu";
+ startCarnet();ok(session.plan[0]==="rel|1|cause|divrel"&&/^eq1\|2\|carnet/.test(session.plan[1])&&session.plan.length===2,"4 plan À polir "+session.plan.join());
+ const eb=(app.querySelector(".eyebrow")||{}).textContent||"";
+ ok(/À polir · 1 sur 2/.test(eb)&&/D'où venait ton erreur/.test(eb)&&!/Rappel/.test(eb),"4 en-tête : "+eb);
+ ok(window.__q&&/^rel-/.test(window.__q.code)&&/division/.test(window.__q.ctx||""),"4 question éclair : division des relatifs attendue, servi "+(window.__q&&window.__q.code+" "+window.__q.ctx));
+ type("123456789");type("123456788");
+ ok(state.carnet.length===1&&state.carnet[0].id==="eq1"&&state.carnet[0].ok===0&&state.carnet[0].cq===1,"4 question éclair sans effet sur À polir, marquée faite "+JSON.stringify(state.carnet));
+ ok(!(state.carnet||[]).some(x=>x.id==="rel"),"4 question éclair ratée rangée dans À polir");
+ document.getElementById("nx").click();ok(/^eq1-/.test((window.__q||{}).code||""),"4 la pépite suit la question éclair "+(window.__q||{}).code);
+ /* 5. une fois par erreur ; une nouvelle erreur avec cause la remet */
+ startCarnet();ok(!session.plan.some(e=>/\|cause/.test(e)),"5 question éclair redonnée "+session.plan.join());
+ carnetAdd("eq1",2,Q.code,"y","1","transpo");ok(!state.carnet[0].cq&&state.carnet[0].ck==="transpo","5 nouvelle cause "+JSON.stringify(state.carnet));
+ startCarnet();ok(session.plan[0]==="reladd|1|cause|transpo","5 nouvelle question éclair "+session.plan.join());
+ /* 6. séance À polir pleine : même nombre de questions ; pépite choisie : 2 questions */
+ state.carnet=[1,2,3,4,5].map(k=>({id:k===3?"eq1":"prio",d:k===3?2:1+(k%3),code:k===3?Q.code:"",date:day(),ok:0,ck:k===3?"divrel":undefined})).filter((x,i,a)=>a.findIndex(y=>y.id===x.id&&y.d===x.d)===i);
+ startCarnet();const n0=Math.min(5,state.carnet.length);ok(session.plan.length===n0&&session.plan.some(e=>e==="rel|1|cause|divrel")&&session.plan.indexOf("rel|1|cause|divrel")+1===session.plan.findIndex(e=>/^eq1\|2\|carnet/.test(e)),"6 séance pleine "+session.plan.join());
+ /* 7. cause = la notion elle-même au niveau 1 : pas de question éclair */
+ state.carnet=[{id:"uaire",d:1,code:"",date:day(),ok:0,ck:"uaire"}];state.notions.uaire.seen=2;startCarnet();ok(session.plan.length===1,"7 uaire N1 : "+session.plan.join());
+ state.carnet=[{id:"uaire",d:2,code:"",date:day(),ok:0,ck:"uaire"}];startCarnet();ok(session.plan[0]==="uaire|1|cause|uaire","7 uaire N2 : "+session.plan.join());
+ /* 8. clé inconnue (version future ou ancienne) : ignorée */
+ state.carnet=[{id:"eq1",d:2,code:"",date:day(),ok:0,ck:"zzz"}];startCarnet();ok(session.plan.length===1,"8 clé inconnue "+session.plan.join());
+}
+}catch(e){fails.push("EXC "+e.message+" "+e.stack)}
+finally{Engine.make=mk0;renderQuestion=_rq;state=keep;session=null;}
 document.body.insertAdjacentHTML("beforeend","<pre id=out>"+(fails.length?"ÉCHEC\n"+fails.join("\n"):"OK")+"</pre>");
 });
 /* ======== revue29 (29.11, /app : revue des élèves Claude du 29.11, n° 1–3) ======== */
