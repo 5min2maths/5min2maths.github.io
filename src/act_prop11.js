@@ -38,28 +38,28 @@
       predict: { q: "Un guépard court à 30 m/s. Va-t-il plus vite qu'une voiture à 100 km/h ?", choices: ["Oui", "Non"], good: 0,
         why: "En une heure (3600 s), il parcourrait 30 · 3600 = 108'000 m = 108 km : 30 m/s = 108 km/h, plus que 100 km/h." },
       defis: ["Trouve la vitesse en m/s qui fait exactement 36 km/h.", "Une voiture roule à 90 km/h : combien de m/s ?", "Quelle est la plus petite vitesse en m/s (nombre entier) qui dépasse 100 km/h ?"],
-      play(box, onWin) {
-        let v = 5, step = 0;
-        const draw = () => {
-          const kmh = +(v * 3.6).toFixed(1), x0 = 20, w = 280, cap = 150;
-          let g = '<text x="' + x0 + '" y="16" class="f-txt" font-size="12">en 1 seconde : ' + v + " m</text>";
-          g += '<rect x="' + x0 + '" y="22" width="' + ((w * v) / 50).toFixed(1) + '" height="14" rx="4" class="f-fill"/>';
-          g += '<text x="' + x0 + '" y="58" class="f-txt" font-size="12">en 1 heure : ' + (v * 3600).toLocaleString("fr-CH").replace(/\s/g, "'") + " m = " + String(kmh).replace(".", ",") + " km</text>";
-          g += '<rect x="' + x0 + '" y="64" width="' + Math.min(w, (w * kmh) / cap).toFixed(1) + '" height="14" rx="4" class="f-fill" opacity="0.55"/>';
-          g += '<line x1="' + (x0 + (w * 100) / cap) + '" y1="60" x2="' + (x0 + (w * 100) / cap) + '" y2="84" class="f-line" stroke-dasharray="3 3"/><text x="' + (x0 + (w * 100) / cap) + '" y="96" class="f-txt" text-anchor="middle" font-size="10">100 km/h</text>';
-          box.innerHTML = `<svg class="fig" viewBox="0 0 ${svgW} 100" role="img" aria-label="${v} mètres par seconde">${g}</svg>
-            ${actStepper("Vitesse (m/s)", v, "v")}
-            <div class="act-out"><b>${v} m/s</b> = ${v} · 3600 m par heure = <b>${String(kmh).replace(".", ",")} km/h</b></div>`;
-          actBindStepper(box, "v", () => v, (x) => { v = x; draw(); check(); }, 1, 45);
-        };
-        const check = () => {
-          if (step === 0 && v === 10) { onWin(0, "10 m/s : 36'000 m en une heure, soit 36 km/h. C'est le « × 3,6 »."); step = 1; }
-          else if (step === 1 && v === 25) { onWin(1, "90 km/h = 90 ÷ 3,6 = 25 m/s. Des km/h vers les m/s, on divise par 3,6."); step = 2; }
-          else if (step === 2 && v === 28) { onWin(2, "27 m/s = 97,2 km/h, mais 28 m/s = 100,8 km/h : c'est 28 m/s."); step = 3; }
-          else if (step === 2 && v > 28) $hint(box, v + " m/s = " + String(+(v * 3.6).toFixed(1)).replace(".", ",") + " km/h dépasse bien 100 km/h… mais y a-t-il plus petit ?");
-        };
-        draw();
-      },
+      /* 16.12 (/contenu curseurs) : plus de boutons − / + : on tire le bout d'une barre à double échelle (m/s en haut, km/h en
+         bas, × 3,6) ; puis une question « à toi » tapée. Les repères km/h (50, 100, 150) ne donnent aucune réponse de défi. */
+      play: (() => {
+        const X = (v) => 20 + v * 6.2;
+        const o = { W: 320, H: 98, aria: "barre à double échelle : mètres par seconde et kilomètres par heure",
+          note: "Tire le bout rouge de la barre (ou flèches du clavier, 1 m/s par appui). En haut les m/s, en bas les km/h.",
+          init: () => ({ v: 5 }),
+          handles: (st) => [{ x: X(st.v), y: 50, label: st.v + " mètres par seconde", role: "slider", svg: '<rect x="-7" y="-22" width="14" height="44" rx="7" fill="var(--margin)" stroke="var(--paper)" stroke-width="2"/>', hit: { x: -22, y: -30, w: 44, h: 60 } }],
+          move: (st, k, p) => { st.v = MANIP.clamp(Math.round((p.x - 20) / 6.2), 1, 45); },
+          nudge: (st, k, dx, dy) => { st.v = MANIP.clamp(st.v + dx + dy, 1, 45); },
+          draw: (st) => { let g = `<rect x="20" y="36" width="${45 * 6.2}" height="28" rx="6" fill="var(--grid)" stroke="var(--ink)" stroke-width="1.2"/><rect x="20" y="36" width="${(st.v * 6.2).toFixed(1)}" height="28" rx="6" fill="var(--blue)"/>`;
+            for (let v = 0; v <= 45; v += 5) g += `<line x1="${X(v)}" y1="${v % 10 ? 28 : 24}" x2="${X(v)}" y2="36" stroke="var(--ink)"/>` + (v % 10 ? "" : `<text x="${X(v)}" y="18" text-anchor="middle" class="f-txt" font-size="10">${v} m/s</text>`);
+            for (let k = 0; k <= 150; k += 10) g += `<line x1="${X(k / 3.6).toFixed(1)}" y1="64" x2="${X(k / 3.6).toFixed(1)}" y2="${k % 50 ? 70 : 76}" stroke="var(--warn)"/>` + (k % 50 ? "" : `<text x="${X(k / 3.6).toFixed(1)}" y="90" text-anchor="middle" class="f-txt" font-size="10" style="fill:var(--warn)">${k} km/h</text>`);
+            return g; },
+          out: (st) => `<b>${st.v} m/s</b> = ${st.v} · 3600 m par heure = <b>${dec(st.v * 3.6, 1)} km/h</b>`,
+          hint: (st, s) => (s < 2 && st.v === [36, 90][s] ? st.v + " m/s, c'est " + dec(st.v * 3.6, 1) + " km/h : lis l'échelle du bas (en orange)." : s === 2 && st.v > 28 ? st.v + " m/s = " + dec(st.v * 3.6, 1) + " km/h dépasse bien 100 km/h… mais y a-t-il plus petit ?" : ""),
+          goal: [(st) => (st.v === 10 ? "10 m/s : 36'000 m en une heure, soit 36 km/h. C'est le « × 3,6 »." : ""), (st) => (st.v === 25 ? "90 km/h = 90 ÷ 3,6 = 25 m/s. Des km/h vers les m/s, on divise par 3,6." : ""),
+            (st) => (st.v === 28 ? "27 m/s = 97,2 km/h, mais 28 m/s = 100,8 km/h : c'est 28 m/s." : "")],
+          ask: [{ q: "Un cycliste roule à 15 m/s. Combien de km/h ?", ans: 54, ok: "15 · 3,6 = 54 km/h.", no: "Des m/s vers les km/h, on multiplie par 3,6." },
+            { q: "Une voiture roule à 72 km/h. Combien de m/s ?", ans: 20, ok: "72 ÷ 3,6 = 20 m/s.", no: "Des km/h vers les m/s, on divise par 3,6." }, null] };
+        let f; return (box, onWin) => (f = f || manipLesson(o))(box, onWin);
+      })(),
     },
 
     // ---- Vitesse : le point d'arrivée sur le graphe distance-temps ----

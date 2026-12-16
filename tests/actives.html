@@ -76,8 +76,7 @@ const run=(id,pred,steps)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scro
   log.push("   retiens : "+document.querySelector('#s3 .rule').textContent.slice(0,90)+" … piège : "+document.querySelector('#s3 .trap').textContent.slice(0,60));
   }catch(e){log.push(id+" ERR "+e.stack)} };
 // utemps : 16.12 (/contenu curseurs), ancienne barre à boutons − / + de act_prop11.js retirée (écrasée dans l'app par act_manip2.js) : testé dans tests/manip.html
-// ucomp : départ 5 m/s → 10, 25, 28
-run("ucomp",0,[()=>st("v",1,5),()=>st("v",1,15),()=>st("v",1,3)]);
+// ucomp : 16.12 (/contenu curseurs), boutons − / + remplacés par la barre à double échelle tirée au doigt : testé dans tests/manip.html (vrais gestes, questions ajoutées comprises)
 // vitesse : 16.12 (/contenu curseurs), boutons − / + remplacés par le point d'arrivée glissé : testé dans tests/manip.html (vrais gestes)
 // gquot : or 3 → 6 ; aluminium 7 ; glace 50
 run("gquot",2,[()=>st("V",1,3),()=>{click('.act-mat button[data-i="2"]');st("V",1,1);},()=>{click('.act-mat button[data-i="3"]');st("V",1,43);}]);

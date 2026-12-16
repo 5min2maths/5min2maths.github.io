@@ -100,6 +100,12 @@ const LES={
     drag(0,X(0.75),Y(60)); ex.push(/0,75 h, c'est juste/.test(hint())?"aide durée ok":"AIDE:"+hint());
     drag(0,X(0.75),Y(90)); answer(150); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+JSON.stringify(S())));
     ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
+  // 16.12 (/contenu curseurs) : unités composées = barre à double échelle (m/s en haut, km/h en bas) tirée au doigt (avant : boutons − / +)
+  ucomp(){ const ex=[], X=(v)=>20+v*6.2;
+    drag(0,X(36),50); ex.push(/échelle du bas/.test(hint())?"piège ok":"PIÈGE:"+hint()); drag(0,X(10),50); answer(54); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+S().v));
+    drag(0,X(24),50); key(0,"ArrowRight"); answer(20); ex.push("défi 2"+(step()>1?" ✓":" ✗ "+S().v));
+    drag(0,X(30),50); ex.push(/plus petit/.test(hint())?"aide ok":"AIDE:"+hint()); drag(0,X(28),50); ex.push("défi 3"+(step()>2?" ✓":" ✗ "+S().v));
+    ex.push(B().querySelectorAll("input[type=range],[data-st]").length?"CURSEUR ENCORE LÀ":"sans curseur"); return ex; },
   // 16.12 (/contenu curseurs) : racines = carré puis cube qu'on tire par le coin (avant : boutons − / + du côté)
   rac(){ const ex=[], Q=(n)=>[100+n*15,142-n*15], C=(n)=>[100+n*11,142-n*11];
     drag(0,...Q(7)); answer(8); ex.push(/multiplié par lui-même/.test(hint())?"réponse fausse refusée":"REFUS ABSENT:"+hint()); answer(9); ex.push("défi 1"+(step()>0?" ✓":" ✗ "+JSON.stringify(S())));
