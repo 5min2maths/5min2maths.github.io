@@ -226,7 +226,8 @@ for (const n of NOTIONS) {
 /* 16.12 (enseignant, planche 10e, rac-calc « À la calculatrice, donne √3 arrondi au centième ») : arrondi d'une formule de l'énoncé
    (spec.arr) : la formule tapée n'est pas acceptée (redemandée), la valeur non arrondie non plus, l'aperçu ne montre pas « ≈ ». */
 { const P10 = { system: "CH", grade: 10, track: "college" }; let q = null;
-  for (let s = 1; s < 400 && !q; s++) { const x = Engine.build("rac", 2, s, P10); if (x && x.ctx === "rac-calc") q = Engine.finalize({ profile: P10 }, "rac", x); }
+  /* énoncé de la forme rac-calc (src/ch10_no.js) : cette page ne charge pas tout le paquet 10e (la forme n'y est pas tirée) */
+  q = Engine.finalize({ profile: P10 }, "rac", V("À la calculatrice, donne \\(\\sqrt{3}\\) arrondi au centième.", 1.73, { round: 0.01 }));
   if (!q || !q.spec.arr) bad.push("ÉCHEC rac-calc : spec.arr absent");
   else { const n = q.q.match(/sqrt\{(\d+)\}/)[1], r1 = checkAnswer(q.spec, "√" + n).status, r2 = checkAnswer(q.spec, String(Math.sqrt(+n)).replace(".", ",")).status, r3 = checkAnswer(q.spec, q.spec.value.toFixed(2).replace(".", ",")).status;
     if (r1 !== "form" || r2 !== "form" || r3 !== "correct") bad.push("ÉCHEC rac-calc : √" + n + " → " + r1 + ", valeur non arrondie → " + r2 + ", arrondi → " + r3);

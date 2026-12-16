@@ -630,6 +630,7 @@
 "CH10|sci|cm2": {"niv": [2], "donnees": "texte", "methode": "donnee", "etapes": 2, "calcul": "tete", "qcm": false, "inverse": false, "source": "auto"},
 "CH10|sci|cm3": {"niv": [2], "donnees": "texte", "methode": "donnee", "etapes": 2, "calcul": "tete", "qcm": false, "inverse": false, "source": "auto"},
 "CH10|sci|coeur": {"niv": [1], "donnees": "texte", "methode": "a_trouver", "etapes": 3, "calcul": "papier", "qcm": false, "inverse": false, "source": "auto"},
+"CH10|sci|coeur-annee": {"niv": [3], "donnees": "a_chercher", "methode": "a_trouver", "etapes": 3, "calcul": "papier", "qcm": false, "inverse": false, "source": "lu", "piege": false, "note": "16.12 soir (/contenu, vrais N3 10e) : par heure → par jour → par année, notation sci."},
 "CH10|sci|comparer": {"niv": [2], "donnees": "texte", "methode": "a_trouver", "etapes": 2, "calcul": "tete", "qcm": false, "inverse": false, "source": "auto"},
 "CH10|sci|dist": {"niv": [1], "donnees": "texte", "methode": "a_trouver", "etapes": 3, "calcul": "papier", "qcm": false, "inverse": false, "source": "auto"},
 "CH10|sci|dist-km": {"niv": [2], "donnees": "texte", "methode": "donnee", "etapes": 2, "calcul": "tete", "qcm": false, "inverse": false, "source": "auto"},

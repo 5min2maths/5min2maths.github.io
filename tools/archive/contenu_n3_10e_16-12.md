@@ -12,11 +12,11 @@ Critère 3 du MUST : chaque notion doit avoir au moins 3 « vrais N3 ». Un vrai
 | polyreg | 2 | 3 | bassin-poly |
 | puiss | 2 | 3 | bacteries |
 | reduire | 2 | 3 | freres |
-| sci | 0 | 3 | feuille, cheveu-pousse, plus-grand |
+| sci | 0 | 4 | feuille, cheveu-pousse, plus-grand, coeur-annee |
 | tabval | 0 | 3 | kayak, deux-carres, chute-deux |
 | carres | 6 | 6 | (aucune ; N1 plafonné, voir plus bas) |
 
-Les 13 nouvelles entrées sont marquées « lu » dans le registre, avec une note.
+Les 14 nouvelles entrées sont marquées « lu » dans le registre, avec une note. Le N3 de sci en a 4, parce que `tests/ref_co.js` exige au moins 4 formes par niveau dans un chapitre « prêt ».
 
 Chaque forme est un problème en trois étapes :
 - la correction commence par « Plan : … » ;
@@ -25,6 +25,8 @@ Chaque forme est un problème en trois étapes :
 - chaque forme a son indice (`q.hint`).
 
 Les formes sont enregistrées par `tech()` pour le Jour J. Le code est dans `src/riche_10.js`, dans le bloc « 16.12 soir », avant la recomposition.
+
+Tests mis à jour : `tests/difficulte_exp.js` (formes prévues par niveau) et `tests/calculatrice.html`. Le test rac-calc construit maintenant l'énoncé lui-même, car cette page ne charge pas le paquet 10e.
 
 Toutes les grandeurs restent vraisemblables :
 - épaisseur d'une feuille de 0,08 à 0,15 mm ;
@@ -42,12 +44,12 @@ Toutes les grandeurs restent vraisemblables :
 - CA[1] est partagé avec la 11e et avec le N1 de carres en France : le plafond y vaut aussi, ce qui est voulu.
 
 **sci-3 renorm-petit** (« pas niveau 3, 2 au max »)
-- Le N3 de sci ne contient plus que les 3 problèmes ci-dessus.
+- Le N3 de sci ne contient plus que les 4 problèmes ci-dessus.
 - renorm-petit, la somme et les conversions d'unités d'aire et de volume (km³, km², dm³, cm³, mm², cm²) passent au N2. Ce sont des calculs nus, de la même classe de défaut.
 - Le code sci-3-az1pj9 vient de la grille de la **11e**, où sci est une reprise (`src/riche_11c.js`). En 10e, le même code donne km3. `Engine.fromCode`, profils 10e et 11e, le confirme.
   - En 11e, le N3 de sci devient : conv-renorm (conversion d'unité, puis renormaliser) et les conversions de volume (km³, cm³, dm³).
   - renorm-petit, la somme et les conversions d'aire restent au N2, où elles figuraient déjà.
-- En 10e, 400 tirages au N3 de sci ne servent plus que feuille, cheveu-pousse et plus-grand.
+- En 10e, 400 tirages au N3 de sci ne servent plus que les 4 problèmes.
 
 ## Classe de défaut « N1 plus dur que N2 » (balayage 10e)
 

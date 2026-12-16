@@ -3070,6 +3070,12 @@
       [GSci("Tout en mètres. b en m ?", vb, M(Sc(mb, -4)) + " m (1 mm = " + M("10^{-3}") + " m)."), GSci("c en m ?", vc, M(Sc(mc, -4)) + " m (1 cm = " + M("10^{-2}") + " m)."), GSci("La plus grande, en m ?", v, M(Sc(mx, -4)) + " m.")],
       [...[va, vb, vc].filter((x) => x !== v).map((x) => TR(x, "Ce n'est pas la plus grande : compare les trois en mètres.")), TR(r12(mb / 10), "b est en mm : convertis-la en m."), TR(r12(mc * 1e-2), "c est en cm : convertis-la en m.")]),
       "Pour comparer, écris les trois épaisseurs dans la même unité : le mètre."); };
+  const coeurAn = () => { const b = pk([60, 65, 70, 75, 80]), h = b * 60, j = h * 24, an = j * 365, [mm, ee] = nrm(an);
+    return Hn(Vsci("coeur-annee", "Au repos, un cœur bat environ " + M(b) + " fois par minute. Combien de battements fait-il en une année de " + M(365) + " jours ? Réponds en notation scientifique.", an,
+      "Plan : par heure, par jour, puis par année. " + M(b + " \\cdot 60 = " + D(h)) + " ; " + M(D(h) + " \\cdot 24 = " + D(j)) + " ; " + M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".",
+      [GS("Battements en une heure ?", h, M(b + " \\cdot 60 = " + D(h)) + "."), GS("En un jour ?", j, M(D(h) + " \\cdot 24 = " + D(j)) + "."), GSci("En une année, en notation scientifique ?", an, M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".")],
+      [TR(b * 24 * 365, "Il y a 60 minutes dans une heure : multiplie aussi par 60."), TR(j, "C'est le nombre de battements en un jour ; on demande une année."), TR(h * 365, "Il y a 24 heures dans un jour : multiplie aussi par 24.")]),
+      "Compte d'abord les battements en une heure, puis en un jour."); };
   /* tabval : deux offres (écart par heure, écart de départ, durée) ; deux carrés (aire x², problème inverse) ; deux chutes (d = 5t²) */
   const offresKayak = () => { const a = pk([4, 5, 6]), d = pk([2, 3]), h = R.int(3, 8), base = r6(d * h), b = r6(a + d);
     return Hn(V("kayak", "Location de kayak. Offre A : " + M(D(base)) + " fr. de base, puis " + M(a) + " fr. par heure. Offre B : " + M(D(b)) + " fr. par heure, sans base. Pour quelle durée (en heures) les deux offres coûtent-elles la même chose ?", h,
@@ -3150,7 +3156,7 @@
     3: ["3:compte-n", "3:entre-racines", "3:plus-grand-n", "3:dixieme", "3:ranger-eval"] });
   grille10("sci", { 1: ["1:grand", "1:versdec", "1:petit", "1:lune|cheveu|dist|pop|bacterie|coeur|virus"],
     2: ["2:comparer", "2:renorm", "2:km6|dist-km", "2:nm|um|mg", "2:egales", "3:renorm-petit", "3:somme", "3:km3|km2", "3:dm3|cm3|mm2|cm2"],
-    3: [rt(feuille), rt(cheveu), rt(plusGrand)] }); /* 16.12 soir (enseignant, sci-3 renorm-petit « pas niveau 3, 2 au max ») : calculs nus (renormaliser, convertir une unité) = N2 ; N3 = problèmes (convertir, puis notation scientifique) */ /* 16.12 (lecture 10e ch. 6) : « combien d'écritures égales » = même forme qu'au N2, N2 seulement */
+    3: [rt(feuille), rt(cheveu), rt(plusGrand), rt(coeurAn)] }); /* 16.12 soir (enseignant, sci-3 renorm-petit « pas niveau 3, 2 au max ») : calculs nus (renormaliser, convertir une unité) = N2 ; N3 = problèmes (convertir, puis notation scientifique) */ /* 16.12 (lecture 10e ch. 6) : « combien d'écritures égales » = même forme qu'au N2, N2 seulement */
   grille10("scicalc", { 1: ["1:prod", "1:quot", "1:ordi|dechets|abeilles|fibre"],
     2: ["1:prod-renorm", "2:quot-renorm", "2:prodneg", "2:erreur", "2:feuille|gouttes|sable|globules", "3:carre", "3:lumiere|riz", "3:abeille|terrelune|fourmi"],
     3: ["3:frac", "3:billets", rt(sang), rt(lumMin)] }); /* 16.12 (lecture 10e ch. 6) : une division (combien de fois plus lourd, durée en s) = N2 ; N3 = deux étapes dont une conversion */
@@ -3199,7 +3205,7 @@
   tech("rac", 2, "rac-poteaux", "rac-perim");
   tech("carres", 2, "carre-reste", "cube-reste"); tech("monomes", 2, "mono-hauteur", "cube-mono", "boite-cubes"); tech("reduire", 0, "perim-diff", "prog-red");
   tech("scicalc", 0, "sang"); tech("scicalc", 1, "lumiere-min"); tech("puiss", 0, "base-change"); tech("vol", 2, "tente-h");
-  tech("echelle", 0, "plan-meubles", "carte-temps"); tech("fracmul", 2, "reservoir"); tech("grandmanq", 0, "jardin-cloture"); tech("polyreg", 2, "bassin-poly"); tech("puiss", 0, "bacteries"); tech("reduire", 0, "freres"); tech("sci", 1, "feuille", "cheveu-pousse", "plus-grand"); tech("tabval", 2, "kayak", "deux-carres", "chute-deux");
+  tech("echelle", 0, "plan-meubles", "carte-temps"); tech("fracmul", 2, "reservoir"); tech("grandmanq", 0, "jardin-cloture"); tech("polyreg", 2, "bassin-poly"); tech("puiss", 0, "bacteries"); tech("reduire", 0, "freres"); tech("sci", 0, "coeur-annee"); tech("sci", 1, "feuille", "cheveu-pousse", "plus-grand"); tech("tabval", 2, "kayak", "deux-carres", "chute-deux");
   tech("airelat", 2, "cyl-tot-h"); tech("airelat", 0, "murs-pots"); tech("disque", 1, "pi3-aire"); tech("eqverif", 1, "param-lin", "meme-solution");
 
   // ===================== installation =====================

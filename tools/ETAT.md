@@ -224,7 +224,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
-- 16.12 soir (/contenu vrais N3 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : 13 problèmes neufs (plan, 3 étapes, pièges
+- 16.12 soir (/contenu vrais N3 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : 14 problèmes neufs (plan, 3 étapes, pièges
   nommés, indice) → echelle, fracmul, grandmanq, polyreg, puiss, reduire, sci, tabval à 3 vrais N3 (avant 0–2). sci N3 = problèmes
   seulement, calculs nus au N2 (10e ; en 11e renorm-petit/somme/aires sortis du N3, commentaire sci-3-az1pj9) ; carres N1 plafonné
   (≤ 13², ≤ 169). 10e : 1'341 Ko (reste 7). À DÉCIDER : 2 points, tools/archive/contenu_n3_10e_16-12.md.
