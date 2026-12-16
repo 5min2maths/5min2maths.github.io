@@ -2886,6 +2886,17 @@ function nextQuestion(redo) {
       if (c && !lessonEcho(id, c)) { q = c; break; }
     }
   }
+  /* 16.12 (enseignant : multiplications de relatifs après le tir à la corde) : séance « 🎬 Visualisation » : niveau parmi ceux qui ont
+     des questions sur ce que montre l'animation (Engine.visuLevels), puis une forme conforme (Engine.visuFit), au hasard puis par graine.
+     Dernier contrôle, après tous les remplacements (entrelacement, « Refaire », automatisme…). */
+  if (session.visu && session.visu.id === id && q && !(redo && redo.parts)) { /* « Refaire » compris */
+    const va = session.visu.anim, Lv = Engine.visuLevels(state, id, va);
+    if (!Engine.visuFit(va, id, q) && Lv.length) {
+      const lv = Lv.includes(q.d) ? q.d : Lv.reduce((a, b) => (Math.abs(b - (q.d || 1)) < Math.abs(a - (q.d || 1)) ? b : a));
+      for (let k = 0; k < 40 && !Engine.visuFit(va, id, q); k++) q = Engine.make(state, id, lv);
+      for (let s = 1; s <= 40 && !Engine.visuFit(va, id, q); s++) { const q2 = Engine.make(state, id, lv, s); if (Engine.visuFit(va, id, q2)) q = q2; }
+    }
+  }
   q.kind = kind;
   const ST = sessStep(session), nTxt = ST.pos + " sur " + ST.total;
   /* 04.12 (revue des élèves Claude, n° 6 : « Nouvelle notion · 2 sur 4 » → « 🧠 Révision · 2 sur 4 · nouvelles valeurs » pour
@@ -2934,14 +2945,14 @@ function nextQuestion(redo) {
       if (!replay && !session.weekly && !session.prep && !session.carnet && sc < 0.5) {
         session.remed = session.remed || new Set();
         /* 26.11 : la notion de base prend la place de la question suivante (le total « n sur N » ne change pas) */
-        const p = !session.remed.has(id) && session.i + 1 < session.plan.length && Engine.remediation(state, id);
+        const p = !session.remed.has(id) && !session.visu /* 16.12 : la séance Visualisation reste sur sa notion */ && session.i + 1 < session.plan.length && Engine.remediation(state, id);
         if (p) { session.remed.add(id); session.plan[session.i + 1] = p + "|1|rem"; }
       }
       /* 26.11 (adaptivité, tools/archive/adaptivite_26-11.md) : deux échecs de suite dans la séance → la question suivante est plus
          facile (Engine.easeNext), jamais plus dure ; le total « n sur N » ne change pas. Décision de l'enseignant (26.11,
          n° 2) : une question allégée par séance au plus (session.easeUsed). */
       if (!redo) session.failRun = res.solved && res.tries === 1 ? 0 : (session.failRun || 0) + 1;
-      if (!redo && !replay && !session.easeUsed && !session.weekly && !session.prep && !session.carnet && !session.ctest && session.failRun >= 2 && session.i + 1 < session.plan.length) { const e2 = Engine.easeNext(state, session.plan, session.i, id, q.d); if (e2) { session.plan[session.i + 1] = e2; session.easeUsed = true; } }
+      if (!redo && !replay && !session.easeUsed && !session.weekly && !session.prep && !session.carnet && !session.ctest && session.failRun >= 2 && session.i + 1 < session.plan.length) { const e2 = Engine.easeNext(state, session.plan, session.i, id, q.d); if (e2 && !(session.visu && e2.split("|")[0] !== session.visu.id)) { session.plan[session.i + 1] = e2; session.easeUsed = true; } }
       /* 25.11 soir (revue d'un testeur) : « Refaire » ne rapporte plus de Mathélo (on pouvait monter son score en répétant) ;
          « Je ne sais pas » compte à 40 % (−38 décourageait d'avouer qu'on ne sait pas, plus que le gain d'une bonne réponse). */
       const w = redo ? 0 : res.dontKnow ? 0.4 : 1; /* 40 % validé par l'enseignant le 25.11 */

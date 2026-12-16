@@ -102,6 +102,48 @@ try {
   renderQuestion(Engine.make(state, "eq2", 1), { eyebrow: "x", onDone: () => 0, onNext: () => 0 }); ok(!app.querySelector("#sharego"), "jamais dans une question");
   /* 8. arrivée par partage : une seule fois, dans le « open », rien d'autre */
   /* arrivée par partage : ping() n'envoie rien hors https (voir le code : UI.viaP, une seule fois avec « open ») */
+  /* 9. 16.12 (enseignant : « des multiplications de relatifs après le tir à la corde », « on reçoit des questions mélangées d'autres
+     thèmes ») : après l'animation, les questions portent sur ce qu'elle montre (VISU.SUITE, Engine.visuFit / visuLevels) ; une notion
+     reprise d'une année antérieure n'a sa visualisation que si le parcours la demande. Séances simulées jusqu'au bout. */
+  { const add = { ctx: "moins-negatif", q: "Calcule : 3 - (-4)" }, mul = { ctx: "prod-signes", q: "Calcule : (+2) · (-3)" };
+    ok(Engine.visuFit("corde", "rel", add) && !Engine.visuFit("corde", "rel", mul) && Engine.visuFit("film", "rel", mul) && !Engine.visuFit("film", "rel", add), "rel : tir à la corde = additions, film à l'envers = produits");
+    ok(Engine.visuFit("pyth", "pyth", mul), "paire absente de la table : toute la notion");
+    const bad = Object.keys(VISU.SUITE).filter((k) => { const [a, id] = k.split("|"); return !VISU.FORMAT.includes(a) || !NOTIONS.some((n) => n.id === id); });
+    ok(!bad.length, "VISU.SUITE : visualisations du format et notions connues (" + (bad.join(", ") || Object.keys(VISU.SUITE).length + " paires") + ")"); }
+  /* rel en 11e : notion de 9e reprise → pas de tir à la corde parce qu'elle est récente ; ratée récemment → oui, avec des additions */
+  state = st(11); work(state, ["rel"]); let pr = Engine.visuPick(state);
+  ok(!pr || pr.id !== "rel", "11e, rel travaillée récemment (reprise de 9e) : pas de visualisation de rel (" + JSON.stringify(pr) + ")");
+  state.notions.rel.fails = 1; state.notions.rel.last = addDays(day(), -1); pr = Engine.visuPick(state);
+  ok(pr && pr.id === "rel" && pr.pri === 1, "11e, rel ratée hier : visualisation de rel (" + JSON.stringify(pr) + ")");
+  const _rq = renderQuestion; let seenQ = [];
+  renderQuestion = function (q, o) { window.__q = q; window.__o = o; seenQ.push(q); return _rq(q, o); };
+  const R0 = Math.random; let sd = 7; const rnd = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  let nSess = 0, nQ = 0; const horsSujet = [], parAnim = {}, autre = [];
+  for (const [sys, g] of [["CH", 9], ["CH", 10], ["CH", 11], ["FR", 8]]) {
+    const base = st(g, sys), ids = Engine.eligible(base).filter((id) => { let v; try { state = base; v = VISU.lesson[id]; } catch (e) { v = null; } return (Array.isArray(v) ? v : [v]).some((k) => VISU.FORMAT.includes(k)); });
+    for (let run = 0; run < 14; run++) {
+      state = st(g, sys); const pick = ids.filter((id, i) => (i + run) % 3 === 0 || run % 4 === 0);
+      work(state, pick); if (run % 2) pick.forEach((id) => { state.notions[id].fails = 1; state.notions[id].last = addDays(day(), -1); });
+      if (run % 5 === 4) { state.last1 = [0, 0, 0, 0, 0, 0]; state.last2 = state.last1.slice(); }
+      for (let rep = 0; rep < 4; rep++) {
+        state.today = { date: day(), f: "visu" }; state.tomorrow = null; state.visuLast = null; save();
+        seenQ = []; startSession(); if (!session || !session.visu) break;
+        nSess++; const vz = session.visu; (parAnim[vz.anim + "|" + vz.id] = (parAnim[vz.anim + "|" + vz.id] || 0) + 1);
+        app.querySelector(".vz-go") && app.querySelector(".vz-go").click();
+        for (let k = 0; k < 12 && window.__o && seenQ.length && session && session.visu === vz; k++) {
+          const n0 = seenQ.length, x = rnd(), o = window.__o;
+          if (x < 0.15 && o.onEasy) o.onEasy(); else { o.onDone({ solved: x > 0.55, tries: x > 0.55 ? 1 : 2, dontKnow: false }); o.onNext(x > 0.9); }
+          if (seenQ.length === n0) break;
+        }
+        for (const q of seenQ) { nQ++; if (q.id !== vz.id) autre.push(vz.anim + "→" + q.id); else if (!Engine.visuFit(vz.anim, q.id, q)) horsSujet.push(vz.anim + "|" + q.id + ":" + (q.ctx || String(q.q).slice(0, 30)) + " N" + q.d + " " + sys + g); }
+        state.visus = state.visus || {}; for (const k of Object.keys(state.visus)) state.visus[k] = day();
+      }
+    }
+  }
+  renderQuestion = _rq;
+  ok(nSess >= 40 && nQ >= 80, "séances Visualisation simulées jusqu'au bout (9e, 10e, 11e, 4e France ; réussites, échecs, « Refaire », « Trop facile ») : " + nSess + " séances, " + nQ + " questions, " + Object.keys(parAnim).length + " paires visu|notion");
+  ok(!autre.length, "aucune question d'une autre notion que celle de l'animation (" + (autre.slice(0, 6).join(", ") || "0") + ")");
+  ok(!horsSujet.length, "aucune question hors de ce que montre l'animation (" + (horsSujet.slice(0, 6).join(", ") || "0") + ")");
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
 document.getElementById("out").textContent = fails.concat(log).join("\n") + "\n" + (fails.length ? fails.length + " ÉCHEC(S)" : "tout ok (" + log.length + ")");
 </script>

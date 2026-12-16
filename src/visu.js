@@ -82,6 +82,28 @@ const VISU = (() => {
   };
 })();
 
+// 16.12 (/app, commentaire de l'enseignant : multiplications de relatifs après le tir à la corde) : après une séance « 🎬 Visualisation »,
+// les questions portent sur ce que l'animation montre. « visu|notion » → formes admises (ctx ; « x* » = préfixe ; « ~mot » = mot de
+// l'énoncé) ; « - a b » = toutes sauf a, b ; "" = aucune (visualisation pas proposée en séance pour cette notion). Paire absente =
+// l'animation couvre toute la notion. Inventaire des 139 paires : tools/archive/app_commentaires_16-12.md. Lu par Engine.visuFit.
+VISU.SUITE = { "equilibre|diagr": "~moyenne moy-* notes", "coins|angtri": "~°", "batons|angtri": "",
+  "pommier|premiers": "recompose decomp-* carre-decomp carre-parfait petit-facteur grand-facteur* nb-facteurs nb-distincts exposant simplifier-premiers ~décompos",
+  "diviseurs|premiers": "premier-* compte-premiers compter-premiers est-premier lequel-premier petit-facteur", "restes|fracconv": "per* f2d f2d3",
+  "unites|sci": "cm2 cm3 dm3 km2 km3 km6 mm2 conv-*", "enclos|perim": "meme-perim", "decoupe|aire1": "tri-* hauteur-hyp", "enclos|aire1": "",
+  "patron|volpave": "cube-aire pave-aire cube-arete boite-ouverte", "diagonales|quadri": "nature nature-quadri* diag-long para-diag proprietes rect-diag* vrai-faux losange-diag",
+  "pliage|symetries": "sym-ox v27-sym-* axe-repere image-axe", "corde|rel": "addition dec-rel dec-somme moins-negatif plongeur temperature denivele ecart-temp suite",
+  "film|rel": "division dec-division* dec-produit prod-signes produit regle-signes signe-produit div-manquant partage-dette variation nb-negatifs puiss-par puiss-comp",
+  "archimede|vol": "", "rubans|fracmul": "division escargot erreur eval-div bouteilles ruban parendiv inverse",
+  "cent|pct": "- hausse-depart baisse-depart club-depart barres-pct-hausse-depart barres-pct-baisse-depart",
+  "disque|disque": "a-* sect-* formule-secteur rayon-aire parts demi-disque couronne secteur-angle arroseur chevre", "frequence|proba": "freq-* frequence frequence-attendue estimer-composition de-*",
+  "densite|gquot": "~masse", "paralleles|angles": "adjacent alternes* co-internes correspondants deux-etapes justif-* oppose para-* paralleles-ou-non plat* propriete chaine-proprietes equation",
+  "inscrit|angles": "inscrit* meme-arc* quadri-inscrit iso-rayons isocele equation-cercle chaine-cercle chaine-diametre trou-cercle", "tenues|denombr": "- poignees tournoi tournoi-ar diagonales",
+  "pyrcube|volcone": "pyr pyr-base pyrrect pyrcube pyr-apotheme cone cornet conegen cone-approx conr-k", "archimede|volcone": "boule boule-* sphere sphere-* demiboule billes-fonte cone cyl-k",
+  "hyperbole|racinv": "inv-* image-inv preimage-inv", "gravite|droitesrem": "CG GM mediane isocele-G", "reunion|probaxiomes": "reunion intersection a-seulement incompatibles sondage-* jass",
+  "lagrange|derivth": "rolle* lagrange-* tangente-horizontale-delta radar-taf majoration", "equilibre|varalea": "esperance jeu-* loi-manquante transformation-E mise-equitable urne-esperance valeur-inconnue",
+  "equilibre|statdesc": "moyenne-classes affine-m-* ajout-valeur deux-groupes effectif-inconnu", "camembert|statfreq": "angle angle-vers-*", "equilibre|stats": "moyenne ponderee decalage-moyenne valeur-manquante classes-moy",
+  "mediane|stats": "mediane-* classe-mediane", "carre|f2formes": "canon-* sommet-canon canonique-lue sommet-frac" };
+
 // @paquet 11 — leçons du CO et au-delà (01.12) : identités remarquables, Pythagore
 Object.assign(VISU.lesson, { idrem: "identites", pyth: "pyth" });
 // 05.12 (mission du 05.12, tools/visualisations.md n° 37 à 41) : paquet « 11 » (toutes les classes, France comprise) :
