@@ -74,6 +74,7 @@ DÉCISIONS /app (enseignant, 15.12 nuit : « ok pour tes reco ») : 1 noms Coll�
 16.12 matin : leçons à curseur FUSIONNÉES (vitesse, monomes, rac, ucomp, eq2disc, probeq2, rotation ; code mort retiré) ; B restantes bloquées par le poids ; 6 questions : wt/contenu/tools/archive/contenu_curseurs_16-12.md. /contenu entrelacement lancé seul.
 16.12 nuit : entrelacement FUSIONNÉ (Révision + Jour J, Suisse, bonus borné ; seance#entrelacement ok, poids identiques ; remed instable connu, 3/3 ok seul) ; 7 décisions : tools/archive/contenu_entrelacement_16-12.md. /contenu pilote 1 lancé seul.
 16.12 matin : pilote 1 FUSIONNÉ (src/reflexion.js, 1a 10e–11e, 1b 9e–10e, CH seulement ; suite 129 ok ; 11e tous chapitres reste 3 Ko : tout ajout 11e doit libérer de la place) ; 7 décisions : tools/archive/contenu_pilote1_16-12.md. /contenu pilote 2 (modèle en barres) lancé seul.
+16.12 : pilote 2 FUSIONNÉ (GF.barres dans reflexion.js à la demande, fractout 9e–10e, pct 10e, probeq 10e seulement ; captures contrôlées ; suite 129 ok) ; 7 décisions : tools/archive/contenu_pilote2_16-12.md. /contenu pilote 3 (cause de l'erreur dans À polir) lancé seul.
 AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possible ») ; les 3 en cours finissent sans remplacement, puis 1 seul (fusion + rapport avant le suivant).
 /contenu ensuite : ENTRELACEMENT (Révision, Jour J) puis pistes asiatiques, exemple résolu jumeau, estimation (`suivi/pistes_asie_cahier_2026-12-15.md`) ; cause de l'erreur → question sur le prérequis dans À POLIR, jamais au milieu.
 
