@@ -22,7 +22,7 @@ const fresh = (p = PROFS[0][1], o = {}) => { try { localStorage.clear(); } catch
   state = Engine.newState(p); Engine.autoInit(state); Object.assign(state, o); session = null; homeTab = "today"; save(); return state; };
 const txt = () => app.textContent.replace(/\s+/g, " ");
 
-// ---------- 1. « Ton point de départ » : pas de barres, phrase vraie, notions de la première séance (décision 7 du 08.12) ----------
+// ---------- 1. « Ton point de départ » : pas de barres, phrase vraie (décision 7 du 08.12) ; plus de notions annoncées (16.12) ----------
 sec("pdep", () => {
   for (const [nom, p] of PROFS) {
     fresh(p); const plan = Engine.placementPlan(state);
@@ -39,12 +39,9 @@ sec("pdep", () => {
       if (app.querySelector(".bars, .bar")) fail(nom + " : barres par thème encore là");
       if (!re.test(t)) fail(nom + " " + JSON.stringify(R) + " : phrase « " + (app.querySelector(".placement-cheer") || {}).textContent + " »");
       if (R.includes(null) && /solides bases/.test(t)) fail(nom + " : « solides bases » après un « Je ne sais pas »");
-      const li = [...app.querySelectorAll(".pdep-list li")].map((x) => x.textContent);
-      const nd = new Set(((firstPlan && firstPlan.plan) || []).filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0])).size; /* 2–3 si la séance en a autant (9e : parfois une seule notion ouverte) */
-      if (li.length !== Math.min(3, nd) || !li.length) fail(nom + " : " + li.length + " notion(s) nommée(s) pour " + nd + " notion(s) dans la première séance");
-      // la séance servie commence par ces notions
-      const fp = firstPlan && firstPlan.plan.map((e) => { const l = nLabel(String(e).split("|")[0]); return p.system === "FR" ? frLocal(l) : l; }); /* écran passé par frLocal (h) en France */
-      if (!fp || li.some((l) => !fp.includes(l))) fail(nom + " : notions annoncées absentes de la séance prévue : " + li.join(" / ") + " ≠ " + (fp || []).join(" / ") + " [" + (firstPlan ? firstPlan.plan.join(",") : "") + "]");
+      /* 16.12 (enseignant : texte de la première séance pas forcément exact, donc superflu) : plus de carte « Ta première séance » ; bouton « Commencer » */
+      if (app.querySelector(".pdep-list, .pdep-first") || /Ta première séance/.test(t)) fail(nom + " : carte « Ta première séance » encore là");
+      if (!/^Commencer$/.test(((document.getElementById("go") || {}).textContent || "").trim())) fail(nom + " : bouton « Commencer » absent");
       const keep = firstPlan && firstPlan.plan; session = null; const ns = window.nextQuestion; window.nextQuestion = () => {}; try { startSession(); } finally { window.nextQuestion = ns; }
       if (!session || session.plan !== keep) fail(nom + " : la séance servie n'est pas celle annoncée");
     }

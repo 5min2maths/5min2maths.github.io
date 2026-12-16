@@ -743,14 +743,11 @@ function screenPlacementDone(pr) {
   if (!pr || !pr.n) { const P = Object.values(state.notions).filter((s) => s.placed); pr = { n: P.length, ok: P.filter((s) => s.m >= 0.75).length, dk: P.filter((s) => s.m < 0.25).length }; }
   const fmt = Engine.todayFormat(state), plan = Engine.planSession(state, fmt);
   firstPlan = { d: day(), fmt, plan, st: state }; /* st : seulement pour cet élève (pas après une restauration ou un autre profil) */
-  const ids = [...new Set(plan.filter((e) => !String(e).startsWith("PROB:")).map((e) => String(e).split("|")[0]))];
-  const noms = ids.filter((id) => NOTIONS.some((x) => x.id === id)).map(nLabel).slice(0, 3); /* libellé de la classe (France : labelG, labelFR) */
   h(`${brand}<h2>Ton <span class="mark">point de départ</span></h2>
   <p class="placement-cheer">${esc(placementSentence(pr))}</p>
-  ${noms.length ? `<div class="card flat pdep-first"><h3>Ta première séance</h3><p class="small muted">${noms.length > 1 ? "Elle commence par ces notions :" : "Elle commence par cette notion :"}</p><ul class="pdep-list">${noms.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-  <p class="small muted">Ton niveau se précise au fil des séances ; ta progression chapitre par chapitre est dans 🏅 Mon butin.</p></div>` : ""}
+  ${"" /* 16.12 (enseignant : « le texte lié à ma première séance n'est pas forcément exact, donc superflu ») : plus de carte « Ta première séance » (notions annoncées fausses dès que l'élève choisit En ce moment en classe, précise son chapitre ou revient un autre jour) */}
   <div class="card flat"><p class="small muted">Les notions de ton année s'ajoutent au fur et à mesure, dans l'ordre du programme. Si une question porte sur quelque chose que tu n'as pas encore vu en classe, touche « Pas encore vu en classe » : elle reviendra plus tard, sans pénalité.</p></div>
-  <button class="btn-primary btn-big" id="go">Voir ma première séance</button>`);
+  <button class="btn-primary btn-big" id="go">Commencer</button>`);
   document.getElementById("go").onclick = screenHome;
 }
 
