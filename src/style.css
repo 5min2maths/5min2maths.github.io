@@ -1435,3 +1435,6 @@ html.vz-on, html.vz-on body { overflow: hidden; }
 .week-card .week-niv .eyebrow { margin: 0; }
 .week-card .week-prev .week-days { flex-wrap: wrap; gap: 0 8px; }
 .week-card .week-prev .week-days > * { white-space: nowrap; }
+/* 16.12 (enseignant, commentaire lecon-valnum : « mettre la valeur substituée en surbrillance, rouge sur fond jaune ») : valeur mise à la
+   place de la lettre dans les leçons de substitution (valnum, eqverif, litelab). Rouge foncé sur jaune : contraste 7,6:1, même en sombre. */
+.sub-val { color: #b3000c; background: #ffe866; border-radius: 4px; padding: 0 .18em; font-weight: 800; -webkit-box-decoration-break: clone; box-decoration-break: clone; }

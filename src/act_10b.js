@@ -36,10 +36,12 @@
 
   // ---------- eqverif : balance à deux plateaux ----------
   // Membre de gauche et membre de droite pour la valeur x ; le plateau le plus lourd descend.
+  /* 16.12 (enseignant, commentaire lecon-valnum, même mise en évidence) : la valeur mise à la place de x en surbrillance (.sub-val) */
+  const sv = (x) => '<span class="sub-val">' + par(x) + "</span>";
   const EQ = [
-    { g: (x) => 2 * x + 5, d: () => 17, tg: (x) => "2 · " + par(x) + " + 5", td: () => "17", lg: "2x + 5", ld: "17" },
-    { g: (x) => 5 * x + 7, d: (x) => 2 * x - 2, tg: (x) => "5 · " + par(x) + " + 7", td: (x) => "2 · " + par(x) + " − 2", lg: "5x + 7", ld: "2x − 2" },
-    { g: (x) => x * x + 6, d: (x) => 5 * x, tg: (x) => par(x) + "² + 6", td: (x) => "5 · " + par(x), lg: "x² + 6", ld: "5x" },
+    { g: (x) => 2 * x + 5, d: () => 17, tg: (x) => "2 · " + sv(x) + " + 5", td: () => "17", lg: "2x + 5", ld: "17" },
+    { g: (x) => 5 * x + 7, d: (x) => 2 * x - 2, tg: (x) => "5 · " + sv(x) + " + 7", td: (x) => "2 · " + sv(x) + " − 2", lg: "5x + 7", ld: "2x − 2" },
+    { g: (x) => x * x + 6, d: (x) => 5 * x, tg: (x) => sv(x) + "² + 6", td: (x) => "5 · " + sv(x), lg: "x² + 6", ld: "5x" },
   ];
   const balance = (x, s) => {
     const e = EQ[s], a = e.g(x), b = e.d(x), th = (Math.max(-14, Math.min(14, (a - b) * 1.5)) * Math.PI) / 180;
