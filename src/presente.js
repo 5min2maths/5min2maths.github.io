@@ -179,15 +179,18 @@ function screenDecouvrir() {
   pzTry(box);
 }
 
+const trapLine = (t) => { /* 16.12 (enseignant : « Ça, ce sont les élèves qui ne viennent pas en bus » incompris sur la page parents) : le message de piège réagit à UNE réponse ; on la montre avec lui */
+  const v = t && t.v, f = typeof v === "number" && isFinite(v) ? String(+v.toFixed(6)).replace(".", ",").replace(/^(-?\d+)/, (m) => m.replace(/\B(?=(\d{3})+(?!\d))/g, "'")) : typeof v === "string" && v.length <= 24 ? v.replace(/\*/g, "·") : "";
+  return f ? `Si votre enfant répond <b>${escT(f)}</b>, l'app lui dit : « ${escT(t.m)} »` : escT(t.m); };
 // « Résoudre ensemble » en direct : un vrai problème, les questions à poser, les indices un par un, la solution repliée.
 function pzSolve(box) {
   const q = pzQuestion(), n = NOTIONS.find((x) => x.id === q.id), G = (q.guide || []).filter((g) => g && g.ask);
-  const trap = q.traps && q.traps[0] && q.traps[0].m ? q.traps[0].m : "";
+  const trap = q.traps && q.traps[0] && q.traps[0].m ? trapLine(q.traps[0]) : "";
   box.innerHTML = `<div class="card stack par-pb pz-q"><div class="qmeta"><span class="chip">${n ? esc(pzLab(n.id)) : "Problème"}</span><button type="button" class="btn-ghost small" id="pzother2">Un autre ↻</button></div>
     <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
     ${Parents.ask(q, null, "votre enfant")}
     ${G.length ? `<div class="par-step"><b>2. Des indices, un à la fois</b><span class="small muted">Dévoilez une étape seulement si votre enfant bloque.</span><div id="pzhints" class="stack"></div><button type="button" class="btn-sec small" id="pzhint">Dévoiler l'indice 1 / ${G.length}</button></div>` : ""}
-    ${trap ? `<div class="par-diag"><b>🔎 Un piège fréquent</b><div class="small">${escT(trap)}</div></div>` : ""}
+    ${trap ? `<div class="par-diag"><b>🔎 Un piège fréquent</b><div class="small">${trap}</div></div>` : ""}
     <details class="par-fold par-sol"><summary>🔑 La solution complète (pour vous)</summary><div class="sol">${q.sol}</div></details></div>`;
   typeset(box);
   let k = 0;

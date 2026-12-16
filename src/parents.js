@@ -195,10 +195,13 @@ async function screenParentView(id, opt = {}) {
      sa réponse si on la connaît (« Comment as-tu trouvé … ? »), puis UNE question selon le genre : problème en situation,
      figure, ou calcul (avec le nom de la règle pour le parent). */
   const askHtml = (p) => Parents.ask(p.q, p.x, N);
+  const trapLine = (t) => { /* 16.12 (enseignant : « Ça, ce sont les élèves qui ne viennent pas en bus » incompris sur la page parents) : le message de piège réagit à UNE réponse ; on la montre avec lui */
+    const v = t && t.v, f = typeof v === "number" && isFinite(v) ? String(+v.toFixed(6)).replace(".", ",").replace(/^(-?\d+)/, (m) => m.replace(/\B(?=(\d{3})+(?!\d))/g, "'")) : typeof v === "string" && v.length <= 24 ? v.replace(/\*/g, "·") : "";
+    return f ? `Si votre enfant répond <b>${escT(f)}</b>, l'app lui dit : « ${escT(t.m)} »` : escT(t.m); };
   const pbHtml = (p, i) => {
     const q = p.q, x = p.x, lab = Parents.label(q.id);
     const steps = STEPS[i];
-    const trap = x.m ? `<div class="par-diag"><b>🔎 Ce que l'app a repéré</b><div class="small">${escT(x.m)}</div></div>` : (q.traps && q.traps[0] && q.traps[0].m ? `<div class="par-diag"><b>🔎 Un piège fréquent ici</b><div class="small">${escT(q.traps[0].m)}</div></div>` : "");
+    const trap = x.m ? `<div class="par-diag"><b>🔎 Ce que l'app a repéré</b><div class="small">${escT(x.m)}</div></div>` : (q.traps && q.traps[0] && q.traps[0].m ? `<div class="par-diag"><b>🔎 Un piège fréquent ici</b><div class="small">${trapLine(q.traps[0])}</div></div>` : "");
     return `<details class="card flat stack par-pb" ${i === 0 ? "open" : ""}><summary><b>Problème ${i + 1}</b>${lab ? ` · <span class="small">${esc(lab)}</span>` : ""}</summary>
       <div class="qtext">${q.q}</div>${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
       ${q.parts ? `<ol class="small">${q.parts.map((pp) => `<li>${pp.label}</li>`).join("")}</ol>` : ""}
