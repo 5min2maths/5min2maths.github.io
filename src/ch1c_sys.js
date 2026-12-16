@@ -121,7 +121,7 @@
             traps: [TP([n20, n10], "Dans l'ordre demandé : les billets de 10 d'abord.")] }); },
       () => { const L = R.int(8, 20), l = R.int(3, L - 2), p = 2 * (L + l), dd = L - l;
         return QP("Un rectangle a un périmètre de " + p + " cm. Sa longueur dépasse sa largeur de " + dd + " cm. Donne sa longueur, puis sa largeur (en cm). Réponds « longueur ; largeur ».", [L, l], sys("2L + 2\\ell = " + p, "L - \\ell = " + dd) + " : " + M("L + \\ell = " + (L + l)) + ", donc " + M("L = " + L) + ", " + M("\\ell = " + l) + ".",
-          { ctx: "rectangle", guide: [GN("Le demi-périmètre " + M("L + \\ell") + " vaut ?", L + l, M(p + " : 2 = " + (L + l)) + "."), GN("Avec " + M("L - \\ell = " + dd) + ", en additionnant : " + M("2L") + " = ?", 2 * L, M(2 * L) + ", donc " + M("L = " + L) + "."), GP("Réponse « longueur ; largeur » ?", [L, l], L + " cm et " + l + " cm.")],
+          { ctx: "rectangle", guide: [/* 16.12 (commentaire de l'auteur sur sysprob-1 : « étape 1 sur 3 inutile, déjà donné dans le problème ») : plus d'étape « demi-périmètre » séparée */ GN("Le demi-périmètre donne " + M("L + \\ell = " + (L + l)) + ". Additionne avec " + M("L - \\ell = " + dd) + " : " + M("2L") + " = ?", 2 * L, M("(L + \\ell) + (L - \\ell) = " + (L + l) + " + " + dd + " = " + 2 * L) + ", donc " + M("L = " + L) + "."), GP("Réponse « longueur ; largeur » ?", [L, l], L + " cm et " + l + " cm.")],
             traps: [TP([(p + dd) / 2, (p - dd) / 2], "Le périmètre compte deux longueurs et deux largeurs : divise d'abord par 2.")] }); },
     ],
     2: [

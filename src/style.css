@@ -149,7 +149,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   font-family: var(--font-mono); font-size: 1.15rem; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line);
   background: var(--paper); color: var(--ink); width: 100%;
 }
-.preview { min-height: 2.2em; padding: 6px 12px; border-radius: 10px; background: var(--paper); border: 1px dashed var(--line); display: flex; align-items: center; gap: 10px; overflow-x: auto; }
+.preview { min-height: 2.2em; padding: 6px 12px; border-radius: 10px; background: var(--paper); border: 1px dashed var(--line); display: flex; align-items: center; gap: 10px; overflow-x: auto; overflow-y: hidden; /* 16.12 (commentaire puiss-3 : barre de défilement verticale à côté d un calcul haut) */ }
 .preview .val { font-family: var(--font-mono); color: var(--ink-soft); font-size: 0.9rem; white-space: nowrap; }
 .preview .err { color: var(--ink-soft); font-size: 0.85rem; }
 .keypad { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
@@ -201,7 +201,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 /* Liste des notions (entrée) */
 .notion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .notion:last-child { border-bottom: none; }
-.notion .ex { font-size: 0.9rem; color: var(--ink-soft); overflow-x: auto; }
+.notion .ex { font-size: 0.9rem; color: var(--ink-soft); overflow-x: auto; overflow-y: hidden; }
 .tri { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; width: max-content; }
 .tri button { border: none; border-radius: 0; padding: 5px 10px; font-size: 0.82rem; background: transparent; }
 .tri button + button { border-left: 1px solid var(--line); }
@@ -247,7 +247,7 @@ h1 { font-size: clamp(2rem, 7vw, 2.6rem); }
 .rule li { line-height: 1.45; }
 .trap { background: var(--bad-soft); color: var(--ink); border-radius: 10px; padding: 10px 12px; }
 .trap b { color: var(--bad); }
-.ex-list { display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 3px solid var(--fluo); overflow-x: auto; }
+.ex-list { display: flex; flex-direction: column; gap: 6px; padding-left: 12px; border-left: 3px solid var(--fluo); overflow-x: auto; overflow-y: hidden; }
 details.lesson { border: 1px dashed var(--line); border-radius: 10px; padding: 6px 12px; font-size: 0.95rem; }
 details.lesson summary { cursor: pointer; color: var(--blue); font-weight: 700; padding: 4px 0; }
 details.lesson[open] { background: var(--paper); }
@@ -806,7 +806,7 @@ a.btn.btn-primary { background: var(--blue); border-color: var(--blue); color: v
 .pg-thin > .now-card-pick { padding: 12px 0 12px 6px; margin: 0; }
 .pg-thin > .card::before { display: none; }
 .card.now-th { padding: 2px 10px 2px 12px; }
-.pg-thin .now-sample { overflow-x: auto; }
+.pg-thin .now-sample { overflow-x: auto; overflow-y: hidden; }
 .pg-thin > .now-card-pick.now-was { border-left: 3px solid var(--blue); }
 .pg-s { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
 .pg-in { padding-bottom: 12px; display: grid; gap: 0; }

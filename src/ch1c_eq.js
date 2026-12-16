@@ -640,16 +640,18 @@
       { ctx: "diffcarres1", guide: [{ ask: "Factorise " + M("x^2 - " + k * k) + " :", spec: { kind: "expr", expr: "(x-" + k + ")*(x+" + k + ")", form: "product" }, sol: M("x^2 - " + k + "^2 = (x - " + k + ")(x + " + k + ")") + "." }, GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?", [-k, k], SS([-k, k]) + ".")],
         traps: [TS([k], "Il manque une solution : le facteur " + M("x + " + k) + " peut aussi être nul."), TS([-k * k, k * k], "Ce sont des carrés, pas les solutions : " + M(k * k) + " est un carré parfait, factorise avec " + M("a^2 - b^2 = (a - b)(a + b)") + ".")] }); });
   E2F[2].push(() => {
-    const k = R.int(3, 11), a = R.int(2, 6), b = nz(-9, 9); let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q || p === -q);
+    const k = R.int(3, 11), a = R.int(2, 6), b = nz(-9, 9), sa = R.int(2, 5); let r; do { r = R.int(1, 9); } while (r % sa === 0 || (sa === 4 && r % 2 === 0) || (sa === 2 && r === 1) ); let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q || p === -q);
     const T = { evidence: [M(T2(a, b, 0) + " = 0"), "en mettant " + M("x") + " en évidence", "deux termes qui contiennent tous les deux " + M("x") + ", et 0 de l'autre côté : " + M("x(" + L(a, b) + ") = 0")],
       carre: [M("x^2 = " + k * k), "en prenant la racine carrée", "pas de terme en " + M("x") + " : " + M("x = \\pm " + k)],
-      trinome: [M(T2(1, -(p + q), p * q) + " = 0"), "en factorisant un trinôme (somme et produit)", "trois termes : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ", " + M("(" + xm(p) + ")(" + xm(q) + ") = 0")] };
-    const order = SHUF(["evidence", "carre", "trinome"]), want = pk(order), idx = order.indexOf(want) + 1;
-    const q0 = Qv("Voici trois équations : (1) " + T[order[0]][0] + " ; (2) " + T[order[1]][0] + " ; (3) " + T[order[2]][0] + ". Laquelle se résout le plus directement " + T[want][1] + " ? Donne son numéro.", idx,
+      trinome: [M(T2(1, -(p + q), p * q) + " = 0"), "en factorisant un trinôme (somme et produit)", "trois termes : deux nombres de produit " + M(p * q) + " et de somme " + M(-(p + q)) + ", " + M("(" + xm(p) + ")(" + xm(q) + ") = 0")],
+      /* 16.12 (commentaire de l'auteur eq2fact-2 : « liste de propositions… on peut parler d'identité remarquable ») : 4e méthode, équations en liste */
+      ident: [M(T2(sa * sa, -2 * sa * r, r * r) + " = 0"), "avec une identité remarquable", "un carré parfait : " + M(T2(sa * sa, -2 * sa * r, r * r) + " = (" + sa + "x - " + r + ")^2") + " (le coefficient de " + M("x^2") + " n'est pas 1 : somme et produit ne marche pas directement)"] };
+    const order = SHUF(["evidence", "carre", "trinome", "ident"]), want = pk(order), idx = order.indexOf(want) + 1;
+    const q0 = Qv("Voici quatre équations :" + order.map((w, i) => "<br>(" + (i + 1) + ") " + T[w][0]).join("") + "<br>Laquelle se résout le plus directement " + T[want][1] + " ? Donne son numéro.", idx,
       "(" + idx + ") : " + T[want][2] + ". " + order.map((w, i) => w === want ? "" : "(" + (i + 1) + ") se résout " + T[w][1] + ".").filter(Boolean).join(" "),
-      { ctx: "methode", guide: [GS("Regarde la forme : deux termes avec " + M("x") + " (mise en évidence), pas de terme en " + M("x") + " (racine carrée) ou un trinôme complet (somme et produit). Numéro ?", idx, "(" + idx + ").")],
+      { ctx: "methode", guide: [GS("Regarde la forme : deux termes avec " + M("x") + " (mise en évidence), pas de terme en " + M("x") + " (racine carrée), un carré parfait " + M("a^2 - 2ab + b^2") + " (identité remarquable) ou un autre trinôme (somme et produit). Numéro ?", idx, "(" + idx + ").")],
         traps: order.map((w, i) => w === want ? null : TV(i + 1, "L'équation (" + (i + 1) + ") se résout " + T[w][1] + " : " + T[w][2] + ".")).filter(Boolean) });
-    q0.choix = 3; q0.shownOk = true; return q0; }); /* numéro ou nombre de solutions : un choix, pas une donnée recopiée */
+    q0.choix = 4; q0.shownOk = true; return q0; }); /* numéro ou nombre de solutions : un choix, pas une donnée recopiée */
   E2F[3].push(
     () => { let s, m, n, k; do { s = R.int(3, 12); m = R.int(2, 5); n = R.int(1, 9); k = s * s - m * n; } while (k <= 0);
       const nk = Math.sqrt(n + k);

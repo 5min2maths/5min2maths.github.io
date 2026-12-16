@@ -1,7 +1,7 @@
 /* Référence de tests/france.html (non-régression France ; régénérée par python3 tools/france_ref.py, changement français VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1973284205, "7college": -1266627275, "8college": 2063252889, "9college": -1201986894, "10lycee": 971897914, "11lycee": -1642862526, "12lycee": 1570820623}, per: {
+window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1973284205, "7college": -1266627275, "8college": 2063252889, "9college": 1466616422, "10lycee": -607409618, "11lycee": -1792583511, "12lycee": -2000390152}, per: {
   "10lycee|absval": 1144161067,
   "10lycee|affine": 662019707,
   "10lycee|affzero": -1519865395,
@@ -41,7 +41,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1973284205, "7college":
   "10lycee|ensembles": -1574714405,
   "10lycee|eq1": 1333061245,
   "10lycee|eq2": -1527100186,
-  "10lycee|eq2fact": -108160020,
+  "10lycee|eq2fact": 1279690316,
   "10lycee|eqfrac": 1295691973,
   "10lycee|eqverif": 240802599,
   "10lycee|factor": -2004194007,
@@ -167,7 +167,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1973284205, "7college":
   "11lycee|eq1": -1113550848,
   "11lycee|eq2": -1708792984,
   "11lycee|eq2disc": 715418185,
-  "11lycee|eq2fact": 819324212,
+  "11lycee|eq2fact": -865034985,
   "11lycee|eqfrac": 1295691973,
   "11lycee|eqverif": 240802599,
   "11lycee|expderiv": -1160542180,
@@ -337,7 +337,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1973284205, "7college":
   "12lycee|eq1": -1113550848,
   "12lycee|eq2": -1808495420,
   "12lycee|eq2disc": 132438695,
-  "12lycee|eq2fact": -1823931162,
+  "12lycee|eq2fact": 1028597511,
   "12lycee|eqdiff": -2140237005,
   "12lycee|eqfrac": 1295691973,
   "12lycee|eqverif": 240802599,
@@ -702,7 +702,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": -1973284205, "7college":
   "9college|empil": 2113980424,
   "9college|eq1": -1481246731,
   "9college|eq2": -1858998360,
-  "9college|eq2fact": 1595999210,
+  "9college|eq2fact": 1220011270,
   "9college|eqfrac": -1867023071,
   "9college|eqverif": -231759783,
   "9college|factor": 1026810648,

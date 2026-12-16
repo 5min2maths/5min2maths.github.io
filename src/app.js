@@ -3057,7 +3057,10 @@ const numKeys = (spec) => { const ex = exactKeys(spec).concat(spec.pow ? ["^"] :
 let KP_TXT = "";
 const keyCase = (v) => { if (!/^[a-z]$/.test(v)) return v; const m = (KP_TXT.match(/\\\(.*?\\\)/g) || []).join(" ").replace(/\\[a-zA-Z]+/g, " "), has = (c) => new RegExp("(^|[^A-Za-z])" + c + "(?![A-Za-z])").test(m);
   return has(v.toUpperCase()) && !has(v) ? v.toUpperCase() : v; };
-const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort().map(keyCase); } catch (e) {} if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return KEYS; const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; if (L[3]) k[k.indexOf(";")] = L[3]; /* 13.12 : 4e lettre (Q = m·c·(f − i), pV = nRT) à la place de « ; » */ return k; };
+/* 16.12 (commentaire de l'auteur formule-2 : « on peut pas écrire t ») : « exprime t en fonction… (Écris par exemple « t = … ») » :
+   la lettre isolée n'est pas dans la réponse (d/v), donc pas sur le pavé. Elle est ajoutée (place de « ; », « = » gardé). */
+const keyTarget = () => { const m = KP_TXT.match(/Écris par exemple « ?\\?\(?\s*([A-Za-z])\s*\\?\)?\s*= …/) || KP_TXT.match(/[Ee]xprime \\\(([A-Za-z])\\\) en fonction/); return m ? keyCase(m[1]) : null; };
+const keyLetters = (spec) => { let L = []; try { if (spec && spec.kind === "expr") L = [...Expr.vars(Expr.parse(spec.expr))].sort().map(keyCase); } catch (e) {} const T = spec && spec.kind === "expr" ? keyTarget() : null, addT = (k) => { if (T && !k.includes(T) && !L[3]) k[k.indexOf(";")] = T; return k; }; if (!L.length || (L.length <= 2 && L.every((v) => v === "x" || v === "y"))) return addT(KEYS.slice()); const k = KEYS.slice(); k[k.indexOf("x")] = L[0]; k[k.indexOf("y")] = L[1] || (L[0] === "x" ? "y" : "x"); if (L[2]) k[k.indexOf("=")] = L[2]; if (L[3]) k[k.indexOf(";")] = L[3]; /* 13.12 : 4e lettre (Q = m·c·(f − i), pV = nRT) à la place de « ; » */ return addT(k); };
 /* 25.11 (commentaire de l'enseignant : « comment j'écris aucune ? ») : touche ∅ sur le clavier des listes de solutions
    (kind "set", classe k-list) ; « ⌨ » y prend une seule case pour lui faire place. */
 /* 26.11 (chantier « ergonomie de la question », revue d'un testeur : clavier trop chargé) : une réponse NOMBRE dont le calcul
@@ -4427,7 +4430,9 @@ function screenSummary() {
    au hasard, à la suite ; règle de la calculatrice de la classe (Engine.finalize) ; rien n'est enregistré (ni maîtrise ni stats). */
 function screenRandom(back) {
   if (!Chap.ok(null)) return Chap.need(null, () => screenRandom(back));
-  const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id]);
+  /* 16.12 (commentaire de l'auteur multdiv-4 : « c'est noté 9e, révision en 11e, pas en 10e… ? ») : comme le parcours (Engine.isRecent),
+     seulement la classe du profil, l'année d'avant et les reprises : plus de notion de 9e tirée en 11e */
+  const ids = Engine.catalog(state.profile).map((n) => n.id).filter((id) => GEN[id] && Engine.isRecent(state, id));
   if (!ids.length) { toast("Aucune notion pour cette classe."); back(); return; }
   /* 01.12 (commentaire de l'auteur monomes-4 : « piocher au hasard dans toutes les rubriques, dont curieux et histoire ») :
      chaque élément a la même chance : notion, trésor caché (CURIEUX du système du profil) ou récit (HISTOIRE). */
