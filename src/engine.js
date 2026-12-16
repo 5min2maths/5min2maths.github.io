@@ -838,6 +838,15 @@ const FORMATS = {
 /* 15.12 (enseignant) : « ⚖️ Mixte » (automatisme, application, défi) = séance par défaut ; les autres formats plus rares
    (répartition sur 4 semaines simulées : tools/archive/app_commentaires_15-12.md). Avant : { defi: 2, auto: 2, app: 1, mixte: 1, revision: 1, visu: 1 }. */
 const WEEK = { mixte: 5, defi: 1, auto: 1, app: 1, revision: 1, visu: 2 }; /* 16.12 : visu 1 → 2 (avec Mixte à 5, la Visualisation tombait à ≈ 0,3–0,6 fois par semaine ; règle : environ une fois par semaine, tests/visu_seance.html) */
+/* 16.12 (/contenu, décision de l'enseignant du 15.12 « entrelacement en premier » ; Rohrer et al., 2020) : PRATIQUE ENTRELACÉE
+   dans Révision et Jour J (Révision ciblée, dernier tour). Familles à confusion : notions proches dont l'élève doit CHOISIR la
+   méthode. Règle de tirage (planSlots, planPrep, mixOrder) : une notion déjà vue (travaillée, ou vue / en cours en classe) d'une
+   famille déjà tirée passe d'abord ; deux questions de suite jamais sur la même notion ; Jour J : au lieu de répéter une notion,
+   une notion voisine déjà vue hors du test (niveau 2 au plus, jamais pour l'élève en grande difficulté). Sans indice de
+   méthode (mixHint, app.js) ; étiquette « 🧠 Révision » jusqu'à la réponse. Contrôles : tests/seance.html. */
+const MIX_F = "eq1 eqfrac eq2 eq2fact eq2disc sys2 bicarre eq3 eqspec eqirr formule|probeq probeq2 sysprob|ineq ineq2 ineqfrac sysineq|distrib factor factor2 idrem reduire parenth monomes polyop|pyth pythfig pythrec thales thalesrec trigo simil cercthales euclide|aire1 aire2 aire3 perim disque grandmanq volpave vol voldecomp airelat volcone volcomp volmanq airepyr|ulong uaire uvol ucomp|prop proptab pct pctvar fractout echelle change agrand vitesse gquot|decadd decmul decdiv|reladd rel prio|fracadd fracmul fracops|puiss pow9 sci scicalc rac racprop carres|arith multdiv premiers divcrit|angtype angtri angles quadri".split("|").map((f) => f.split(" "));
+const MIX_B = 0.8; /* bonus de tirage d'une notion de la même famille (planSlots, Révision) */
+const mixFam = (a, b) => a !== b && MIX_F.some((f) => f.includes(a) && f.includes(b));
 const VISU_GAP = 14; /* jours : une visualisation vue (séance, leçon, rappel, « Je sais… ») ne revient pas en séance avant */
 
 // ---------- Mathélo : score de type Elo ----------
@@ -2231,7 +2240,7 @@ const Engine = {
   // Remplit des créneaux : pour chacun, la notion ET le niveau les plus proches de la cible fixée par le Mathélo.
   planSlots(state, slots, opts = {}) {
     const today = day(), elo = state.elo.r + (state.tadj || 0) /* 26.11 : cible propre à l'élève */ + plusDefiElo(state) /* 06.12 */, cap = difficultyCap(state.profile), used = new Set(), plan = [], ex = opts.exclude || new Set();
-    const under = slots.length >= 3 && this.underFloor(state), maxOld = slots.includes("rev") || under ? 2 : 1;
+    const under = slots.length >= 3 && this.underFloor(state), maxOld = slots.includes("rev") || under ? 2 : 1, mix = slots.length > 1 && slots.every((k) => k === "rev") && state.profile.system === "CH"; /* 16.12 : entrelacement (Suisse seulement pour l'instant) */
     let old = 0;
     // Créneau « Rappel » : une notion ancienne, jamais triviale. Une séance sur trois environ ;
     // en révision, chaque fois qu'une notion ancienne est fragile. Sans candidate valable : créneau normal.
@@ -2250,7 +2259,7 @@ const Engine = {
        notions de l'année déjà ouvertes passent d'abord ; une notion de l'année précédente ne revient en tête que si le
        parcours le demande (prevPenalty). Élève en grande difficulté ou Mathélo en forte baisse : règle levée. */
     const prevPen = !this.nowActive(state) && !this.struggling(state) && !this.eloDrop(state) ? this.prevPenalty(state) : null;
-    const usedPair = new Set(), cnt = new Map(), weak4 = this.weak4(state);
+    const usedPair = new Set(), cnt = new Map(), weak4 = this.weak4(state), mixLow = mix && (under || weak4 || this.struggling(state));
     /* 12.12 (enseignant : « ok » ; tests/plusdefi.html, élève fort de 11e : +6 Mathélo seulement avec l'option, sur 20 graines) :
        avec « Plus de défi », l'élève fort est déjà au niveau 3 (plafond de la classe) dans ses applications et ses automatismes
        restent au niveau 1 : l'option ne servait presque rien de plus difficile. Un créneau d'application peut alors devenir un
@@ -2290,6 +2299,7 @@ const Engine = {
           if (s.status === "encours") sc -= 0.4;
           if (this.prepActive(state) && state.prep.ids.includes(id)) sc -= 1.2;
           if (used.has(id)) sc += only ? 0.5 : 2;
+          else if (mix && itemRating(state.profile, id, d) <= target + (mixLow ? 50 : 200) && (!mixLow || (s.seen > 0 && s.m >= 0.45)) && this.vuMix(state, id) && [...used].some((u) => mixFam(u, id))) sc -= MIX_B; /* 16.12 : famille à confusion, jamais plus difficile que la cible (+100 ; élève faible : pas au-dessus, notion travaillée et pas ratée) */
           if (usedPair.has(id + "|" + d)) sc += 1;
           if (d === 4) sc -= kind === "defi4" ? 3 : kind === "app" ? 0 : 0.3; /* 12.12 : en application (Plus de défi), le niveau 4 seulement si la cible en est plus proche */
           if (prevPen && !rappel && !isNow && prevPen.has(id)) sc += PREV_PEN; /* 27.11 : l'année d'abord (n° 32) */
@@ -2321,8 +2331,19 @@ const Engine = {
       plan.push(best.id + "|" + best.d + "|" + base);
     }
     // Le chapitre du moment d'abord, du plus simple au plus difficile.
-    return [...nowPart.sort((x, y) => +x.split("|")[1] - +y.split("|")[1]), ...plan];
+    const all = [...nowPart.sort((x, y) => +x.split("|")[1] - +y.split("|")[1]), ...plan];
+    return mix ? this.mixOrder(all) : all;
   },
+  /* 16.12 (entrelacement) : notion déjà vue par l'élève (travaillée, ou vue / en cours en classe) ; ordre sans deux questions de
+     suite sur la même notion (le plus proche possible de l'ordre reçu) ; énoncé qui donne la méthode (« Résous par substitution »,
+     « à l'aide du théorème de Pythagore ») : retiré en entrelacé. */
+  vuMix(state, id) { const s = state.notions[id]; return !!s && (s.seen > 0 || s.status === "vu" || s.status === "encours"); },
+  mixOrder(plan) {
+    const r = [...plan], out = [], idOf = (e) => String(e).split("|")[0];
+    while (r.length) { const i = out.length ? r.findIndex((e) => idOf(e) !== idOf(out[out.length - 1])) : 0; out.push(r.splice(Math.max(0, i), 1)[0]); }
+    return out;
+  },
+  mixHint(q) { return /(?:r[ée]sous|calcule)[^.?:]{0,30}?(?:en factorisant|en développant|par (?:combinaison|substitution|factorisation)|avec une identité remarquable)|(?:à l'aide|en utilisant|grâce à|d'après|utilise) (?:du |de la |de l'|le |la |l')?(?:théorème|réciproque|formule|identité|Pythagore|Thalès|trigonom)/i.test(String((q && q.q) || "").replace(/<[^>]*>/g, " ")); },
 
   // « Trop facile » : l'élève passe la question. Demi-victoire au Mathélo (sans répondre, on ne compte pas plein),
   // la notion monte, et son niveau visé est relevé (décalage par notion, qui retombe si l'élève échoue ensuite).
@@ -2605,7 +2626,10 @@ const Engine = {
     const order = [...ids].sort((a, b) => state.notions[a].m - state.notions[b].m);
     const plan = [];
     for (let i = 0; order.length && plan.length < 4; i++) { const id = order[i % order.length]; plan.push(id + "|" + Math.min(3, Math.max(this.difficulty(state, id, true /* 06.12 : préparation du test hors « Plus de défi » */), this.minLevel(state, id)))); }
-    return plan;
+    /* 16.12 (entrelacement) : moins de 4 notions au test : la dernière répétition cède la place à une notion voisine déjà vue hors du test */
+    const ch = state.profile.system === "CH", nb = !ch || this.struggling(state) || ids.length >= 4 || plan.length < 4 ? null : this.eligible(state).filter((id) => !ids.includes(id) && this.vuMix(state, id) && ids.some((t) => mixFam(t, id))).sort((a, b) => state.notions[a].m - state.notions[b].m + Math.random() * 0.4 - 0.2)[0];
+    if (nb) plan[3] = nb + "|" + Math.min(2, Math.max(this.difficulty(state, nb, true), this.minLevel(state, nb)));
+    return ch ? this.mixOrder(plan) : plan;
   },
 
   /* ================= Problème de la semaine et « Creuser encore » (28.11, décision de l'enseignant) =================

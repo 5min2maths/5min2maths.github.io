@@ -2578,6 +2578,8 @@ function prepMark(kind) {
   if (prepKind() !== kind) return;
   (state.prep.log = state.prep.log || {})[day()] = kind; save();
 }
+/* 16.12 (entrelacement, Engine.mixOrder) : Révision du jour, Révision ciblée et dernier tour du Jour J */
+const mixOn = () => !!session && !session.ctest && state.profile.system === "CH" && (session.fmt === "revision" || session.prepKind === "revision" || session.prepKind === "tour");
 function startPrepTask(kind) {
   if (!Chap.ok(null)) return Chap.need(null, () => startPrepTask(kind));
   const ids = state.prep.ids.filter((id) => state.notions[id]);
@@ -2588,6 +2590,7 @@ function startPrepTask(kind) {
   let plan;
   if (kind === "revision") { const c = carnetPlan(2, ids); plan = c.concat(Engine.planPrep(state).slice(c.length)); } // erreurs du carnet sur le test en tête (ex-« dernier tour »)
   else if (kind === "tour") plan = tourPlan().plan;
+  if ((kind === "revision" || kind === "tour") && state.profile.system === "CH") plan = Engine.mixOrder(plan);
   else plan = [...ids].sort((a, b) => state.notions[b].m - state.notions[a].m).slice(0, 3).map((id) => id + "|1");
   session = { plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set(), prep: true, prepKind: kind };
   nextQuestion();
@@ -2809,6 +2812,7 @@ function nextQuestion(redo) {
   /* 25.11 : pas les nombres de la leçon. 27.11 (test instable, réciproque de Pythagore : peu de triplets au niveau 1) : toute
      question de la notion qui suit sa leçon dans la séance, et 40 essais au lieu de 12. */
   if (!redo && session.lessonShown === id) { const lv = q && q.d ? q.d : easy ? 1 : level; for (let k = 0; k < 40 && q && lessonEcho(id, q); k++) q = Engine.make(state, id, lv); }
+  if (!redo && mixOn()) for (let k = 0; k < 30 && q && Engine.mixHint(q); k++) q = Engine.make(state, id, q.d); /* 16.12 : entrelacement, pas d'indice de méthode */
   /* 25.11 soir (revue d'un testeur : « Refaire avec d'autres valeurs » redonnait le même problème, valeurs fixes) :
      on retire tant que l'énoncé est identique ; sans autre version, on passe à la suite. */
   /* 26.11 soir (revue des élèves joués, n° 16 : « Une plus facile » après un problème de fractions de chansons donnait « la somme
@@ -2876,6 +2880,7 @@ function nextQuestion(redo) {
     /* Élève en grande difficulté (Engine.struggling) : pas de reprise non plus (Kevin, Révision de 4 devenue 6 questions, 9:25) ;
        le pas à pas reste, et l'erreur va au carnet. */
     noRedo: !!redo || session.fmt === "auto" || Engine.struggling(state),
+    mix: mixOn(), /* 16.12 : étiquette « 🧠 Révision » jusqu'à la réponse */
     sub: session.ctest ? session.ctest.label : "", /* revue p5, n° 11 : intitulé de l'objectif en texte normal sous l'en-tête */
     /* 25.11 (revue) : compteur qui compte aussi l'étape leçon ; « Nouvelle notion » (et non « Révision ») pour la question
        qui suit la leçon ou pour une notion encore jamais travaillée. */
@@ -3357,7 +3362,7 @@ function renderQuestion(q, opt) {
   ${session && !opt.single ? sessStopHtml("stop") /* 29.11 (commentaire de l'auteur sur factor-2-sel : « pas possible de stopper et de revenir à l'accueil ») : sortie dès la 1re question (« ← Accueil »), plus seulement après une réponse */ : ""}
   ${opt.pause ? '<button type="button" class="btn-ghost small" id="qpause">Faire une pause (je reprendrai plus tard)</button>' : "" /* 29.11 : test complet du chapitre, interruptible */}
   <div class="eyebrow">${opt.eyebrow}</div>${opt.sub ? `<p class="small eb-sub">${esc(opt.sub)}</p>` : ""}
-  <div class="card pop"><div class="qmeta"><span class="chip">${nLabel(notion.id)}</span>${q.d >= 3 ? '<span class="tag tag-feuille" title="question à chercher sur papier">📝 Sur ta feuille</span>' : "" /* 13.12 (enseignant : papier-crayon primordial ; « oui fais le rappel 📝 sur les N3 ») : niveau 3 = vrai problème ; dans la ligne d'en-tête (une ligne de plus faisait défiler en 1024 × 768) */}${rappelDe(notion) || `<span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span>`}</div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag tag-pasvu">pas encore vu en classe</span></div>' : ""}
+  <div class="card pop"><div class="qmeta"><span class="chip" id="qchip">${opt.mix ? "🧠 Révision" : nLabel(notion.id)}</span>${q.d >= 3 ? '<span class="tag tag-feuille" title="question à chercher sur papier">📝 Sur ta feuille</span>' : "" /* 13.12 (enseignant : papier-crayon primordial ; « oui fais le rappel 📝 sur les N3 ») : niveau 3 = vrai problème ; dans la ligne d'en-tête (une ligne de plus faisait défiler en 1024 × 768) */}${rappelDe(notion) || `<span class="dots" title="difficulté">${[1, 2, 3].map((k) => `<i class="${k <= q.d ? "on" : ""}"></i>`).join("")}</span>`}</div>${session && opt.onNotYet && pasVu(notion.id) ? '<div class="pasvu"><span class="tag tag-pasvu">pas encore vu en classe</span></div>' : ""}
   <div class="qtext">${boldData(q.q)}</div>${exactNote(q.spec, q.q) ? `<p class="small muted exact-note">${exactNote(q.spec, q.q)}</p>` : ""}${q.fig ? `<div class="figwrap">${q.fig}</div>` : ""}
   ${scratchHtml()}
   ${opt.single ? "" : lessonDetails(q.id, q)}
@@ -3410,6 +3415,7 @@ function renderQuestion(q, opt) {
   let lastDiag = null, lastAns = null; // 22.11 : lastAns pour le carnet
   const end = (solved, dontKnow) => {
     finished = true;
+    if (opt.mix) document.getElementById("qchip").innerHTML = nLabel(notion.id); /* 16.12 : la méthode nommée après la réponse */
     inp.disabled = true;
     app.querySelectorAll("#kp button, #check, #idk, #notyet").forEach((b) => (b.disabled = true));
     { const xb = document.getElementById("exbtn"); if (xb) xb.remove(); } /* 30.11 : plus d'exemple une fois la question finie */
