@@ -223,6 +223,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu difficulté 9e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 10 → 12/49 ; N3 refaits en vrais
+  problèmes (pow9, ordgr, decarr, decmul, decdiv, prio, decread, prop ; calculs nus et QCM hors du N3), pas à pas 11,6 → 8,7 % de
+  tirages sans (ulong, uaire, fracsimp, prop à 0 %), pièges qui ne donnent plus la réponse, « ÷ » au lieu de « : » cassé, « du salon ».
+  « 30,40 » au centième : valeur juste redemandée, pas comptée fausse (expr.js, spec.zeros). 9e : 1'133 Ko (reste 5). France : 3 textes
+  partagés seulement. À DÉCIDER : 3 points, tools/archive/contenu_difficulte9_16-12.md ; planche controle/difficulte_9e_16-12/.
 - 16.12 (/app commentaires de l'enseignant, agent/app2, 5 commits, PRÊT À FUSIONNER) : séance 🎬 Visualisation = questions sur ce que
   montre l'animation (VISU.SUITE : 33 paires partielles sur 139, 3 retirées ; visuFit/visuLevels ; rel en 11e seulement si ratée ou en
   classe ; dernier contrôle après entrelacement / Refaire ; 169 séances simulées, 0 hors sujet) ; tir à la corde et film : résultat signé

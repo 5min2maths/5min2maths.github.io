@@ -628,7 +628,7 @@ VA("domaine", 2,
     return QV(w + " écrit : « " + M(a + " \\cdot " + b + "^2 = " + a * b + "^2 = " + f) + " ». Trouve l'erreur, puis calcule correctement " + M(a + " \\cdot " + b + "^2") + ".", v,
       "Erreur : la puissance passe <b>avant</b> la multiplication ; l'exposant 2 ne porte que sur " + M(b) + ". " + M(a + " \\cdot " + b + "^2 = " + a + " \\cdot " + b * b + " = " + v) + ".",
       { ctx: "erreur", guide: [GS("D'abord la puissance : " + M(b + "^2") + " = ?", b * b, M(b * b) + "."), GS("Puis " + M(a + " \\cdot " + b * b) + " = ?", v, M(v) + ".")],
-        traps: [TRAP(f, "C'est le résultat de " + w + " : il a multiplié avant d'élever au carré ; ce serait " + M("(" + a + " \\cdot " + b + ")^2") + ".")] }); });
+        traps: [TRAP(f, "C'est le résultat de " + w + " : la multiplication a été faite avant le carré ; ce serait " + M("(" + a + " \\cdot " + b + ")^2") + ".")] }); });
   // aire1 : aire du triangle sans la division par 2.
   VA("aire1", 2, () => clean(() => { const b = R.int(4, 15), h = R.int(3, 12), v = r6((b * h) / 2), w = who(), c = R.pick(["d'un triangle", "d'une voile triangulaire", "d'un fanion triangulaire"]);
     return QV("La base " + c + " mesure " + M(b) + " cm et la hauteur correspondante " + M(h) + " cm. " + w + " calcule l'aire : « " + M(b + " \\cdot " + h + " = " + b * h) + " cm² ». Trouve l'erreur, puis donne l'aire (en cm²).", v,
