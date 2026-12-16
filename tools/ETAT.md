@@ -224,6 +224,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit : fusions FAITES (commentaires du soir bec28528, N3 9e f605f48b, correctifs + N3 10e 15656eb3) ; MUST 3 vrais N3 9e 49/49, 10e 34/34 ; suite 129 pages : seul échec POIDS 9e 1'139/1'138 (plafond NON relevé, publication bloquée tant que rouge). Lancés : /entretien (code mort, définitions écrasées) et /contenu (N1 > N2 : pythrec, gquot, rampe, 10e rac/decmul/decdiv/ordgr/vitesse/pctvar/pente ; sci 11e).
 - 16.12 nuit (/contenu vrais N3 9e, agent/contenu2, FUSIONNÉ) : MUST 3, 9e vrais N3 37 → 49/49 notions
   (agrand, aire1, aire3, fctlec, fracconv, fracper, fracsimp, isom, multdiv, premiers, solides, tradexpr) ; 13 formes neuves avec plan,
   pièges et indice ; géométrie N3 sans figure (aire3, isom axe), pas à pas mâchés corrigés (cadre, chemin) ; QCM et 2 chiffres de période
