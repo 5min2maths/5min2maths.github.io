@@ -304,15 +304,6 @@
     },
 
     // ---------- 12. Diagrammes ----------
-    diagr: {
-      predict: { q: "Trois notes : 6 ; 6 ; 3. Quelle est la moyenne ?", choices: ["4,5", "5", "6"], good: 1,
-        why: "(6 + 6 + 3) ÷ 3 = 15 ÷ 3 = 5. Le 6 compte deux fois : ce n'est pas (6 + 3) ÷ 2 = 4,5." },
-      defis: ["Points marqués par une joueuse de basket en 4 matchs : calcule sa moyenne par match.", "Notes d'un test : 3 élèves ont 4, 5 élèves ont 5 et 2 élèves ont 6. Quelle est la moyenne de la classe ?", "Sur 24 élèves, 9 viennent à vélo. Quel angle (en degrés) mesure le secteur « vélo » du diagramme circulaire ?"],
-      play: hunt({ ask: true, label: "Ta réponse",
-        blank: (s) => [bars(["match 1", "match 2", "match 3", "match 4"], [12, 18, 9, 21], "points", ""), bars(["4", "5", "6"], [3, 5, 2], "élèves", "note"), pie(0, "24 élèves : secteur « vélo » ?")][s],
-        show: (x, s) => [bars(["match 1", "match 2", "match 3", "match 4"], [12, 18, 9, 21], "points", "") + plain("tu proposes <b>" + nb(x) + "</b> · total des points ÷ nombre de matchs"), bars(["4", "5", "6"], [3, 5, 2], "élèves", "note") + plain("tu proposes <b>" + nb(x) + "</b> · somme de toutes les notes ÷ nombre d'élèves"), pie(x, "secteur de " + nb(x) + "° · le cercle entier : 360°")][s],
-        miss: (x, s) => (s === 1 && x === 5 ? "(4 + 5 + 6) ÷ 3 = 5 oublie les effectifs : 3 notes de 4, 5 notes de 5, 2 notes de 6." : s === 1 && Math.abs(x - 49 / 3) < 0.01 ? "On divise par le nombre d'élèves (10), pas par le nombre de notes différentes (3)." : s === 2 && x === 9 ? "9 élèves sur 24 : quelle part des 360° ?" : ""),
-        wins: [W(15, "12 + 18 + 9 + 21 = 60 points ; 60 ÷ 4 = 15 points par match."), W(4.9, "3 · 4 + 5 · 5 + 2 · 6 = 49 ; 49 ÷ 10 élèves = 4,9."), W(135, "9/24 de 360° : 360 ÷ 24 = 15° par élève, 9 · 15 = 135°.")] }),
-    },
+    diagr: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
   });
 })();

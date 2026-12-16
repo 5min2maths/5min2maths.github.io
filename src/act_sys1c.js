@@ -64,14 +64,7 @@
     return svg(320, 220, `<clipPath id="pcs"><rect x="16" y="10" width="288" height="200"/></clipPath><g clip-path="url(#pcs)">${g}</g>`, "repère"); };
 
   Object.assign(ACTIVE, {
-    sys2: {
-      predict: { q: "x + y = 8 et x − y = 2. Que vaut x ?", choices: ["5", "4", "3"], good: 0, why: "En additionnant les deux équations, les y disparaissent : 2x = 10, donc x = 5 (et y = 3). 4 et 4 font bien 8, mais 4 − 4 ne fait pas 2." },
-      defis: ["y = −x + 10 et y = x − 2 : quelle valeur de x rend les deux y égaux ?", "y = 2x + 1 et y = −x + 7 : trouve x.", "y = x + 3 et y = −2x − 3 : trouve x."],
-      play: hunt({ label: "x =",
-        show: (x, s) => { const F = [[(t) => -t + 10, (t) => t - 2], [(t) => 2 * t + 1, (t) => -t + 7], [(t) => t + 3, (t) => -2 * t - 3]][s];
-          return plot(F, x) + (x === null ? `<div class="small muted">Les deux droites représentent les deux équations. Calcule x par substitution ou par combinaison.</div>` : `<div class="act-out">En x = ${nb(x)} : 1re droite y = ${nb(F[0](x))}, 2e droite y = ${nb(F[1](x))} → ${Math.abs(F[0](x) - F[1](x)) < 1e-9 ? '<b class="act-ok">même point : c\'est la solution</b>' : "écart " + nb(Math.abs(F[0](x) - F[1](x)))}</div>`); },
-        wins: [W(6, "−x + 10 = x − 2, 2x = 12, x = 6 ; y = 4. Solution (6 ; 4)."), W(2, "2x + 1 = −x + 7, 3x = 6, x = 2 ; y = 5. Solution (2 ; 5)."), W(-2, "x + 3 = −2x − 3, 3x = −6, x = −2 ; y = 1. Solution (−2 ; 1).")] }),
-    },
+    sys2: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
     sysprob: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["10 têtes et 28 pattes : si tout était des poules, 20 pattes ; il en manque 8, soit 4 lapins.", "35 têtes et 94 pattes : \\(p + \\ell = 35\\), \\(2p + 4\\ell = 94\\), donc 12 lapins et 23 poules."] },
@@ -105,15 +98,7 @@
         show: (v, s) => `<div class="act-out" style="text-align:left">${["x + y + z = 9<br>y + z = 7<br>z = 3", "x + y + z = 9<br>y + z = 7 (donc y = 4)<br>z = 3", "x + y = 7<br>y + z = 9<br>x + z = 8"][s]}</div>` + (v === null ? "" : `<div class="act-out">${[v === 4 ? "✓ y = 7 − 3 = 4" : "Avec z = 3 : y + 3 = 7…", v === 2 ? "✓ x = 9 − 4 − 3 = 2" : "x + 4 + 3 = 9…", v === 12 ? "✓ 2(x + y + z) = 24, donc 12" : "La somme des trois lignes vaut 24 = 2(x + y + z)…"][s]}</div>`),
         wins: [W(4, "z = 3, donc y = 7 − 3 = 4."), W(2, "x = 9 − 4 − 3 = 2 : solution (2 ; 4 ; 3)."), W(12, "2(x + y + z) = 24, donc x + y + z = 12 ; puis z = 12 − 7 = 5, x = 3, y = 4.")] }),
     },
-    affine: {
-      predict: { q: "f(x) = 2x + 3. Que vaut f(0) ?", choices: ["2", "3", "5"], good: 1, why: "f(0) = 2 · 0 + 3 = 3 : c'est l'ordonnée à l'origine b, là où la droite coupe l'axe vertical." },
-      defis: ["Pente de la droite qui passe par (0 ; 1) et (2 ; 5) ?", "Ordonnée à l'origine de la droite de pente 3 passant par (1 ; 1) ?", "Pente de la droite qui passe par (−2 ; 4) et (2 ; 2) ?"],
-      play: hunt({ label: "Ta réponse :",
-        show: (v, s) => { const P = [[[0, 1], [2, 5]], [[1, 1]], [[-2, 4], [2, 2]]][s], f = v === null ? null : [(t) => v * t + 1, (t) => 3 * t + v, (t) => v * (t + 2) + 4][s];
-          const ok = v !== null && [v === 2, v === -2, v === -0.5][s];
-          return plot(f ? [f] : [], null, { pts: P }) + (v === null ? `<div class="small muted">${["Pente = (différence des y) ÷ (différence des x).", "b = y − a · x avec le point donné.", "Attention : la droite descend."][s]}</div>` : `<div class="act-out">${ok ? '<b class="act-ok">La droite passe par les points.</b>' : "La droite ne passe pas par tous les points."}</div>`); },
-        wins: [W(2, "a = (5 − 1) ÷ (2 − 0) = 2."), W(-2, "b = 1 − 3 · 1 = −2 : f(x) = 3x − 2."), W(-0.5, "a = (2 − 4) ÷ (2 − (−2)) = −2 ÷ 4 = −0,5 : la droite descend.")] }),
-    },
+    affine: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
     affzero: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse." },
@@ -124,17 +109,6 @@
           return plot([f], v) + (v === null ? `<div class="small muted">Le zéro est l'abscisse où la droite coupe l'axe horizontal.</div>` : `<div class="act-out">f(${nb(v)}) = <b>${nb(f(v))}</b> → ${Math.abs(f(v)) < 1e-9 ? '<b class="act-ok">zéro !</b>' : f(v) > 0 ? "positif" : "négatif"}</div>`); },
         wins: [W(3, "2x = 6, x = 3. Avant 3, f est négative ; après, positive (pente positive)."), W(4, "−3x = −12, x = 4. Pente négative : f est positive avant 4."), W(-4, "0,5x = −2, x = −4.")] }),
     },
-    sysineq: {
-      predict: { q: "x > 2 et x ≤ 5. Le nombre 5 est-il solution ?", choices: ["Oui", "Non"], good: 0, why: "5 > 2 et 5 ≤ 5 : les deux conditions sont vraies. S = ]2 ; 5], crochet fermé en 5." },
-      defis: ["x > 2 et x ≤ 5 : le plus grand entier solution ?", "2x − 1 > 3 et x + 4 ≤ 9 : le plus petit entier solution ?", "−2x > 4 et x > −5 : le plus grand entier solution ?"],
-      play: hunt({ label: "Entier :",
-        show: (v, s) => { const [lo, li, hi, hc] = [[2, false, 5, true], [2, false, 5, true], [-5, false, -2, false]][s], X = (t) => 160 + t * 20;
-          let g = `<line x1="10" y1="40" x2="310" y2="40" class="f-line"/>`; for (let k = -7; k <= 7; k++) g += `<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="45" class="f-line"/><text x="${X(k)}" y="60" class="f-txt" text-anchor="middle" font-size="10">${k}</text>`;
-          g += `<line x1="${X(lo)}" y1="40" x2="${X(hi)}" y2="40" class="f-accent" stroke-width="5"/><text x="${X(lo)}" y="30" class="f-txt" text-anchor="middle">${li ? "[" : "]"}</text><text x="${X(hi)}" y="30" class="f-txt" text-anchor="middle">${hc ? "]" : "["}</text>`;
-          const inside = v !== null && (v > lo || (li && v === lo)) && (v < hi || (hc && v === hi));
-          if (v !== null && Math.abs(v) <= 7) g += `<circle cx="${X(v)}" cy="40" r="6" class="${inside ? "f-dot" : "f-soft"}" stroke="var(--ink)"/>`;
-          return (v === null ? `<div class="small muted">${["Lis directement les deux conditions.", "Résous chaque ligne : 2x > 4 et x ≤ 5.", "−2x > 4 : on divise par −2, le sens change."][s]}</div>` : svg(320, 70, g, "droite graduée") + `<div class="act-out">${nb(v)} ${inside ? "vérifie les deux conditions" : "ne vérifie pas les deux conditions"}</div>`); },
-        wins: [W(5, "5 est compris (≤) : S = ]2 ; 5]."), W(3, "x > 2 et x ≤ 5 : le plus petit entier est 3 (2 est exclu)."), W(-3, "−2x > 4 donne x < −2 ; avec x > −5 : S = ]−5 ; −2[, le plus grand entier est −3.")] }),
-    },
+    sysineq: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
   });
 })();

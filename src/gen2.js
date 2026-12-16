@@ -325,35 +325,9 @@ const solsetSpec = (ivs) => ({ kind: "solset", ivs });
 // ---------- Générateurs ----------
 Object.assign(GEN, {
   // ===== CO 9e =====
-  decim(d) {
-    if (d === 1) {
-      const n0 = R.int(1000, 99999); if (n0 % 10 === 0 || n0 % 100 < 10) return GEN.decim(1);
-      const v = n0 / 1000, k = R.pick([1, 2]), r = Math.round(v * 10 ** k) / 10 ** k;
-      return { q: "Arrondis " + M(dec(v)) + " au " + (k === 1 ? "dixième" : "centième") + ".", spec: { kind: "value", value: r }, sol: "On regarde le chiffre suivant : " + M(dec(v) + " \\approx " + dec(r)) + "." };
-    }
-    if (d === 2) {
-      const a = R.int(11, 99) / 10, b = R.int(11, 49) / 10, op = R.pick(["\\cdot", ":"]);
-      if (op === ":") { const q = R.int(11, 99) / 10; return { q: "Calcule sans calculatrice : " + M(dec(q * b) + " : " + dec(b)) + ".", spec: { kind: "value", value: q }, sol: M(dec(q * b) + " : " + dec(b) + " = " + dec(q)) + " (on peut multiplier les deux nombres par 10)." }; }
-      return { q: "Calcule sans calculatrice : " + M(dec(a) + " \\cdot " + dec(b)) + ".", spec: { kind: "value", value: +(a * b).toFixed(4) }, sol: M(Math.round(a * 10) + " \\cdot " + Math.round(b * 10) + " = " + Math.round(a * 10) * Math.round(b * 10)) + ", puis 2 chiffres après la virgule : " + M(dec(+(a * b).toFixed(4))) + "." };
-    }
-    const n1 = R.int(2, 5), p1 = R.int(115, 395) / 100, n2 = R.int(2, 4), p2 = R.int(45, 180) / 100, tot = +(n1 * p1 + n2 * p2).toFixed(2), billet = tot < 20 ? 20 : 50;
-    return { q: "Tu achètes " + M(n1) + " cahiers à " + M(dec(p1)) + " CHF et " + M(n2) + " stylos à " + M(dec(p2)) + " CHF. Tu paies avec un billet de " + M(billet) + " CHF. Combien te rend-on (en CHF) ?", spec: { kind: "value", value: +(billet - tot).toFixed(2) }, sol: M(n1 + " \\cdot " + dec(p1) + " + " + n2 + " \\cdot " + dec(p2) + " = " + dec(tot)) + " ; " + M(billet + " - " + dec(tot) + " = " + dec(+(billet - tot).toFixed(2))) + " CHF." };
-  },
+  decim: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
 
-  unites(d) {
-    if (d === 1) {
-      const c = R.pick([["km", "m", 1000], ["m", "cm", 100], ["kg", "g", 1000], ["m", "mm", 1000], ["t", "kg", 1000], ["cm", "mm", 10]]), v = R.int(12, 950) / 100, rev = R.rand() < 0.5;
-      if (rev) return { q: "Convertis " + M(dec(v * c[2]) + "\\ \\text{" + c[1] + "}") + " en " + c[0] + ".", spec: { kind: "value", value: v }, sol: M(dec(v * c[2]) + " : " + c[2] + " = " + dec(v)) + " " + c[0] + "." };
-      return { q: "Convertis " + M(dec(v) + "\\ \\text{" + c[0] + "}") + " en " + c[1] + ".", spec: { kind: "value", value: +(v * c[2]).toFixed(6) }, sol: M("1\\ \\text{" + c[0] + "} = " + c[2] + "\\ \\text{" + c[1] + "}") + " : " + M(dec(v) + " \\cdot " + c[2] + " = " + nb(v * c[2])) + "." };
-    }
-    if (d === 2) {
-      const c = R.pick([["m^2", "cm^2", 10000], ["dm^2", "cm^2", 100], ["km^2", "m^2", 1000000], ["ha", "m^2", 10000], ["m^2", "dm^2", 100]]), v = R.int(2, 95) / 10;
-      return { q: "Convertis " + M(dec(v) + "\\ \\text{" + c[0].replace("^2", "") + "}" + (c[0].includes("^2") ? "^2" : "")) + " en " + M("\\text{" + c[1].replace("^2", "") + "}^2") + ".", spec: { kind: "value", value: +(v * c[2]).toFixed(6) }, sol: M("1\\ \\text{" + c[0].replace("^2", "") + "}" + (c[0].includes("^2") ? "^2" : "") + " = " + nb(c[2]) + "\\ \\text{" + c[1].replace("^2", "") + "}^2") + " : " + M(dec(v) + " \\cdot " + nb(c[2]) + " = " + nb(v * c[2])) + "." };
-    }
-    const c = R.pick([["m^3", "L", 1000], ["dm^3", "mL", 1000], ["cm^3", "L", 0.001], ["L", "cm^3", 1000], ["hL", "L", 100], ["m^3", "dm^3", 1000]]), v = c[2] < 1 ? 50 * R.int(3, 60) : R.int(2, 95) / 10;
-    const U = (u) => (u.includes("^3") ? "\\text{" + u.replace("^3", "") + "}^3" : "\\text{" + u + "}");
-    return { q: "Convertis " + M(dec(v) + "\\ " + U(c[0])) + " en " + M(U(c[1])) + ".", spec: { kind: "value", value: +(v * c[2]).toFixed(6) }, sol: "Rappel : " + M("1\\ \\text{dm}^3 = 1\\ \\text{L}") + ". " + M(nb(v) + "\\ " + U(c[0]) + " = " + nb(v * c[2]) + "\\ " + U(c[1])) + "." };
-  },
+  unites: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
 
   angtri(d) {
     if (d === 1) {
@@ -404,25 +378,6 @@ Object.assign(GEN, {
     return { guide: [GS("Nombre d'élèves ?", n, M(eff.join(" + ") + " = " + n) + "."), GS("Somme pondérée (chaque note · son effectif) ?", s, M(notes.map((v, i) => dec(v) + " \\cdot " + eff[i]).join(" + ") + " = " + dec(s)) + "."), GS("Moyenne au centième ?", m, M(dec(s) + " : " + n + " \\approx " + dec(m.toFixed(2))) + ".", 0.01)], q: "Notes d'un test : " + notes.map((v, i) => M(dec(v)) + " (" + eff[i] + " élève" + (eff[i] > 1 ? "s" : "") + ")").join(", ") + ". Calcule la moyenne de la classe, au centième.", spec: { kind: "value", value: m, round: 0.01 }, traps: [TRAP(5, "Tu as fait la moyenne des 5 notes sans tenir compte du nombre d'élèves : chaque note compte autant de fois que son effectif."), TRAP(s / 5, "Tu as divisé par 5 (le nombre de notes différentes). Il faut diviser par le nombre d'élèves : " + n + ".")], sol: "Somme pondérée " + M(dec(s)) + " pour " + M(n) + " élèves : " + M(dec(s) + " : " + n + " \\approx " + dec(m.toFixed(2))) + "." };
   },
 
-  aires(d) {
-    if (d === 1) {
-      const b = R.int(3, 15), h = 2 * R.int(2, 8);
-      if (R.rand() < 0.5) return { fig: FIG.triangleFig(b + " cm", h + " cm"), q: "Calcule l'aire d'un triangle de base " + M(b) + " cm et de hauteur " + M(h) + " cm (en cm²).", spec: { kind: "value", value: (b * h) / 2 }, sol: M("\\frac{" + b + " \\cdot " + h + "}{2} = " + (b * h) / 2) + " cm²." };
-      const L = R.int(4, 15), l = R.int(2, 9);
-      return { fig: FIG.rectFig(L, l, L + " cm", l + " cm"), q: "Calcule le périmètre d'un rectangle de " + M(L) + " cm sur " + M(l) + " cm (en cm).", spec: { kind: "value", value: 2 * (L + l) }, sol: M("2 \\cdot (" + L + " + " + l + ") = " + 2 * (L + l)) + " cm." };
-    }
-    if (d === 2) {
-      const B = R.int(6, 14), b = R.int(2, B - 2), h = 2 * R.int(2, 6);
-      if (R.rand() < 0.5) return { fig: FIG.trapezoid(B + " cm", b + " cm", h + " cm"), q: "Calcule l'aire d'un trapèze de bases " + M(B) + " cm et " + M(b) + " cm, de hauteur " + M(h) + " cm (en cm²).", spec: { kind: "value", value: ((B + b) * h) / 2 }, sol: M("\\frac{(" + B + " + " + b + ") \\cdot " + h + "}{2} = " + ((B + b) * h) / 2) + " cm²." };
-      const d1 = 2 * R.int(2, 8), d2 = R.int(3, 12);
-      return { q: "Calcule l'aire d'un losange dont les diagonales mesurent " + M(d1) + " cm et " + M(d2) + " cm (en cm²).", spec: { kind: "value", value: (d1 * d2) / 2 }, sol: "Le losange se découpe en 4 triangles rectangles : " + M("\\frac{" + d1 + " \\cdot " + d2 + "}{2} = " + (d1 * d2) / 2) + " cm²." };
-    }
-    const A = 2 * R.int(6, 40), b = R.pick([4, 6, 8, 10, 12]);
-    if (R.rand() < 0.5) return { fig: FIG.triangleFig(b + " cm", "h = ?"), q: "Un triangle a une aire de " + M(A) + " cm² et une base de " + M(b) + " cm. Calcule la hauteur correspondante (en cm).", spec: { kind: "value", value: (2 * A) / b }, sol: M("h = \\frac{2A}{b} = \\frac{" + 2 * A + "}{" + b + "} = " + ratT((2 * A) / b)) + " cm." };
-    const L = R.int(6, 14), l = R.int(4, 9), c = R.int(2, Math.min(l, 5) - 1 || 2);
-    if (c >= l || c >= L) return GEN.aires(3);
-    return { fig: FIG.rectFig(L, l, L + " cm", l + " cm"), q: "Dans un rectangle de " + M(L) + " cm sur " + M(l) + " cm, on découpe un carré de côté " + M(c) + " cm dans un coin. Quelle est l'aire de la figure restante (en cm²) ?", spec: { kind: "value", value: L * l - c * c }, sol: M(L + " \\cdot " + l + " - " + c + "^2 = " + (L * l - c * c)) + " cm²." };
-  },
 
   vitesse(d) {
     if (d === 1) {
@@ -1005,8 +960,8 @@ const HINTS_EXTRA = {
 
 // ---------- Mini-leçons des nouvelles notions ----------
 const LESSONS_EXTRA = {
-  decim: ["Les nombres décimaux", "Chaque chiffre a un rang : dixièmes, centièmes, millièmes.", "Pour arrondir, on regarde le chiffre suivant : de 0 à 4 on garde, de 5 à 9 on augmente de 1. Pour multiplier, on calcule sans virgule puis on replace autant de décimales qu'au total.", ["\\(3{,}476 \\approx 3{,}48\\) au centième", "\\(2{,}3 \\cdot 1{,}4 = 3{,}22\\) (\\(23 \\cdot 14 = 322\\), deux décimales)"], "\\(0{,}5 \\cdot 0{,}5 = 0{,}25\\) : multiplier par un nombre plus petit que 1 diminue."],
-  unites: ["Les unités de mesure", "Changer d'unité, c'est multiplier ou diviser par une puissance de 10.", "Longueurs : ×10 par rang. Aires : ×100 par rang. Volumes : ×1000 par rang. Capacités : \\(1\\ \\text{dm}^3 = 1\\ \\text{L}\\).", ["\\(2{,}5\\ \\text{km} = 2500\\ \\text{m}\\)", "\\(3\\ \\text{m}^2 = 30\\,000\\ \\text{cm}^2\\)", "\\(1{,}2\\ \\text{m}^3 = 1200\\ \\text{L}\\)"], "\\(1\\ \\text{m}^2\\) ne vaut pas \\(100\\ \\text{cm}^2\\) mais \\(10\\,000\\ \\text{cm}^2\\)."],
+  decim: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
+  unites: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
   angtri: ["Angles des figures", "Dans une figure, les angles ne sont pas libres.", "Triangle : somme \\(180°\\). Quadrilatère : somme \\(360°\\). Triangle isocèle : deux angles à la base égaux.", ["Angles \\(50°\\) et \\(60°\\) : le troisième vaut \\(70°\\)", "Isocèle, sommet \\(40°\\) : bases \\(\\frac{180 - 40}{2} = 70°\\)"], "Dans un triangle isocèle, repère d'abord le sommet principal."],
   arith: ["Diviseurs, PGDC, PPMC", "Tout entier se décompose en produit de facteurs premiers.", "PGDC : produit des facteurs communs. PPMC : produit de tous les facteurs, au plus grand exposant. \\(\\text{PGDC} \\cdot \\text{PPMC} = a \\cdot b\\).", ["\\(24 = 2^3 \\cdot 3\\), \\(36 = 2^2 \\cdot 3^2\\) : PGDC \\(= 12\\), PPMC \\(= 72\\)"], "« Se retrouver en même temps » → PPMC ; « partager en parts égales » → PGDC."],
   diagr: ["Diagrammes et moyennes", "Un diagramme résume des données.", "Moyenne : somme des valeurs divisée par l'effectif. Diagramme circulaire : angle \\(= \\frac{\\text{effectif}}{\\text{total}} \\cdot 360°\\).", ["Notes 4, 5, 6 : moyenne \\(\\frac{15}{3} = 5\\)", "6 élèves sur 24 : secteur de \\(90°\\)"], "Dans une moyenne pondérée, chaque valeur compte autant de fois que son effectif."],

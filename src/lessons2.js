@@ -394,7 +394,7 @@ const LESSONS_V2 = {
 // Figures des rappels réécrits (sans valeurs numériques de question).
 const LESSON_FIGS_V2 = {
   // 9e–10e
-  prio: () => FIG.prioSteps([["20 − 2 · ", "3²", "", "puissance"], ["20 − ", "2 · 9", "", "multiplication"], ["", "20 − 18", "", "soustraction"]], "2"),
+  prio: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,
   angtri: () => FIG.triAngles(["α", "β", "γ"]),
   diagr: () => FIG.sector("", 90, "90°"),
   rel: () => FIG.numberLine(-2, [5]),
