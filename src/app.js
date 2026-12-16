@@ -2417,11 +2417,11 @@ const carnetWeekTxt = () => { const n = carnetWeekN(); return n ? `✨ ${n} poli
    n'entre pas au carnet (elle resterait visible une fois l'élève revenu au niveau de sa classe, où ces notions ne sont plus
    servies) ; la notion revient d'elle-même tant que l'élève en a besoin (PRIM.inject). */
 const isPrimId = (id) => typeof PRIM !== "undefined" && PRIM.isPrim(id);
-function carnetAdd(id, d, code, m, a) {
+function carnetAdd(id, d, code, m, a, ck) {
   if (!state || !id || !d || d > 3 || isPrimId(id)) return false;
   const c = (state.carnet = state.carnet || []), e = c.find((x) => x.id === id && x.d === d);
   if (e) { e.ok = 0; e.code = code; e.date = day(); } else c.push({ id, d, code, date: day(), ok: 0 });
-  { const x = c.find((y) => y.id === id && y.d === d); if (m) { x.m = String(m).slice(0, 300); x.a = a ? String(a).slice(0, 60) : undefined; } else { delete x.m; delete x.a; } } // 22.11
+  { const x = c.find((y) => y.id === id && y.d === d); if (m) { x.m = String(m).slice(0, 300); x.a = a ? String(a).slice(0, 60) : undefined; } else { delete x.m; delete x.a; } if (x.ck !== ck) { delete x.cq; if (ck) x.ck = ck; else delete x.ck; } } // 22.11 ; 16.12 : ck, cause (pilote 3)
   state.carnet = c.slice(-CARNET_MAX);
   return true;
 }
@@ -2486,11 +2486,23 @@ function carnetJumelle(code, id, d, fallback) {
 /* 27.11 (revue, n° 7 : Lucie, « Effacer mes erreurs (5 questions) » en 7:05 après une séance de 5:06) : élève en grande
    difficulté (Engine.struggling) : 3 questions au plus ; sinon 5. */
 const carnetMax = () => (state && Engine.struggling(state) ? 3 : 5);
+/* 16.12 (pilote 3, décision du 15.12 soir : « une question = une tâche ») : pépite dont la cause est reconnue (ck) : une question éclair sur
+   le prérequis, « D'où venait ton erreur », juste avant elle ; une par séance, une fois par erreur, prérequis déjà vu (remobilisation). */
+function carnetCause(plan, n) {
+  for (let i = 0; i < plan.length; i++) {
+    const [id, d] = plan[i].split("|"), x = (state.carnet || []).find((y) => y.id === id && y.d === +d), K = x && !x.cq && CAUSES[x.ck];
+    if (!K || (K[4] === id && +d < 2) || !Engine.vuMix(state, K[4])) continue;
+    const p = plan.slice(); p.splice(i, 0, K[4] + "|1|cause|" + x.ck);
+    if (p.length > n) p.splice(i + 2 === p.length ? i - 1 : p.length - 1, 1);
+    return p;
+  }
+  return plan;
+}
 function startCarnet(only, pick) {
   { const ids = (state.carnet || []).map((x) => x.id); if (!Chap.ok(ids)) return Chap.need(ids, () => startCarnet(only, pick)); } /* 08.12 : chapitres des erreurs à polir */
   const x = pick != null ? (state.carnet || [])[pick] : null; /* lu avant le ménage (carnetSweep peut décaler les indices) */
   carnetSweep(); /* 29.11 (n° 3) */
-  const plan = x ? [x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : "")] /* 02.12 : une pépite choisie */ : carnetPlan(carnetMax(), only);
+  const plan = carnetCause(x ? [x.id + "|" + x.d + "|carnet" + (x.code ? "|" + x.code : "")] /* 02.12 : une pépite choisie */ : carnetPlan(carnetMax(), only), x ? 2 : carnetMax());
   if (!plan.length) return screenHome();
   session = { carnet: true, plan, i: 0, score: 0, answered: 0, start: Date.now(), elo0: state.elo.r, ids: new Set() };
   nextQuestion();
@@ -2795,6 +2807,7 @@ function nextQuestion(redo) {
   if (!redo && kind === "drill") for (let k = 0; k < 20 && q && !Engine.isDrill(q); k++) q = Engine.make(state, id, 1, undefined, true);
   /* 26.11 (revue p5, n° 2) : « Me tester » d'un objectif : seulement les formes de la notion rattachées à CET objectif */
   if (!redo && kind === "carnet" && parts[3]) q = carnetJumelle(parts[3], id, level || q.d, q); /* 30.11 : même forme, autres nombres */
+  if (!redo && kind === "cause") { const re = (CAUSES[parts[3]] || [])[5]; for (let k = 0; k < 40 && re && q && !re.test(q.ctx || ""); k++) q = Engine.make(state, id, 1); } /* 16.12 (pilote 3) : la forme qui travaille la cause */
   if (!redo && session.ctest && session.ctest.forms && session.ctest.forms[id]) { const F = session.ctest.forms[id]; for (let k = 0; k < 60 && q && !ctxOk(F, q.ctx); k++) q = Engine.make(state, id, level); }
   /* 26.11 (revue p6, n° 12 : « Me tester » 9e, deux fois le même parallélogramme, « le triple » puis « le quadruple de son
      voisin ») : une forme au plus une fois par test (ctx, sinon l'énoncé sans ses nombres ni son multiple). */
@@ -2884,7 +2897,7 @@ function nextQuestion(redo) {
     sub: session.ctest ? session.ctest.label : "", /* revue p5, n° 11 : intitulé de l'objectif en texte normal sous l'en-tête */
     /* 25.11 (revue) : compteur qui compte aussi l'étape leçon ; « Nouvelle notion » (et non « Révision ») pour la question
        qui suit la leçon ou pour une notion encore jamais travaillée. */
-    eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>` /* 28.11 (animations) : data-done = largeur après la réponse (seanceBarDone) */ : ""))((session.carnet ? "À polir · " + nTxt : session.free ? SEANCE_LABEL + " · " + nTxt : session.dig ? "⛏️ La mine · creuser encore" /* 28.11 */ : session.weekly ? "⛏️ La mine · problème de la semaine" /* 27.11 */ : session.ctest ? "Me tester · " + nTxt /* 26.11 (revue p5, n° 11 : intitulé en majuscules sur 4 lignes à 360 px) : intitulé en dessous (sub) */ : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
+    eyebrow: ((s) => s + (ST.total > 1 && !session.weekly ? `<span class="pbar" aria-hidden="true" data-done="${Math.round((Math.min(ST.pos, ST.total) / ST.total) * 100)}"><i style="width:${Math.round((Math.min(ST.pos - 1, ST.total) / ST.total) * 100)}%"></i></span>` /* 28.11 (animations) : data-done = largeur après la réponse (seanceBarDone) */ : ""))((session.carnet ? "À polir · " + nTxt : session.free ? SEANCE_LABEL + " · " + nTxt : session.dig ? "⛏️ La mine · creuser encore" /* 28.11 */ : session.weekly ? "⛏️ La mine · problème de la semaine" /* 27.11 */ : session.ctest ? "Me tester · " + nTxt /* 26.11 (revue p5, n° 11 : intitulé en majuscules sur 4 lignes à 360 px) : intitulé en dessous (sub) */ : session.prep ? "Révision de l'évaluation · " + nTxt : ST.total === 1 ? (fmtLab || "Question du jour") : (fmtLab ? fmtLab + " · " : "") + nTxt) + (kind && KIND_LABEL[kind] && !(session.fmt && FORMATS[session.fmt] && FORMATS[session.fmt].slots.every((x) => x.replace(/\d+$/, "") === kind)) ? " · " + KIND_LABEL[kind] : "") + (ns && !session.prep && kind !== "cause" && !Engine.isRecent(state, id) ? " · 🔙 Rappel" : "") + (redo || (session.replayQ && session.replayAt === session.i) ? " · nouvelles valeurs" : "")),
     /* 26.11 : pas à pas réussi jusqu'au bout (étapes toutes justes) : moitié de la perte de Mathélo rendue, +1 point de
        l'année (dans le plafond du jour), et le bilan le dit. Rien si une étape est fausse, ni en « Refaire ». */
     onGuided: (delta) => {
@@ -2896,8 +2909,9 @@ function nextQuestion(redo) {
     onDone: (res) => {
       const sc = Engine.record(state, id, q.d, res.tries, res.solved, res.partial, q); /* 29.11 : q = forme de la question (règle de maîtrise) */
       // Carnet d'erreurs (20.11) : séance « carnet » → progression ; ailleurs, une question ratée y entre.
-      if ((session.carnet || kind === "carnet") && !redo) { const r = carnetResult(id, q.d, res.solved && res.tries === 1); if (r === "efface") { session.fixedN = (session.fixedN || 0) + 1; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet); toast("✨ Polie ! Une pépite de plus ✓", 2200, "shine"); } else if (r === "encore") toast("✨ 1 réussite sur 2 : encore une, du premier coup, et elle est polie.", 4000); else if (r === "rate") toast("✨ Pas encore polie : il faut " + carnetRule() + ".", 4000); } /* 28.11 : messages du carnet d'erreurs → « À polir » */
-      else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans) && (session.carnetNew = [...(session.carnetNew || []), id])) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
+      if (kind === "cause") { if (!redo) (state.carnet || []).forEach((x) => { if (x.ck === parts[3]) x.cq = 1; }); } /* 16.12 (pilote 3) : question éclair, sans effet sur À polir */
+      else if ((session.carnet || kind === "carnet") && !redo) { const r = carnetResult(id, q.d, res.solved && res.tries === 1); if (r === "efface") { session.fixedN = (session.fixedN || 0) + 1; session.ypg = (session.ypg || 0) + ypAdd(state, YP.carnet); toast("✨ Polie ! Une pépite de plus ✓", 2200, "shine"); } else if (r === "encore") toast("✨ 1 réussite sur 2 : encore une, du premier coup, et elle est polie.", 4000); else if (r === "rate") toast("✨ Pas encore polie : il faut " + carnetRule() + ".", 4000); } /* 28.11 : messages du carnet d'erreurs → « À polir » */
+      else if (!res.solved && !q.parts && !session.weekly && carnetAdd(id, q.d, q.code, res.diag, res.ans, res.ck) && (session.carnetNew = [...(session.carnetNew || []), id])) toast("✨ Pépite brute : rangée dans « À polir », tu pourras la refaire.");
       /* 27.11 (n° 28) : élève en grande difficulté : une réussite du premier coup en séance efface les erreurs de la notion */
       /* 04.12 (revue des élèves Claude, n° 3 : pépite « polie » par la question rejouée juste après l'erreur, puis ratée de
          nouveau) : ni la reprise (« nouvelles valeurs ») ni la question rejouée, ni une erreur rangée pendant cette séance. */
@@ -3412,7 +3426,7 @@ function renderQuestion(q, opt) {
   const stopBtn = document.getElementById("stop");
   if (stopBtn) stopBtn.onclick = sessStop; /* 26.11 : séance interrompue (bilan adapté) ; 29.11 : sans réponse, retour à l'accueil */
 
-  let lastDiag = null, lastAns = null; // 22.11 : lastAns pour le carnet
+  let lastDiag = null, lastAns = null, lastCk = null; // 22.11 : lastAns pour le carnet ; 16.12 : lastCk, cause de l'erreur (pilote 3)
   const end = (solved, dontKnow) => {
     finished = true;
     if (opt.mix) document.getElementById("qchip").innerHTML = nLabel(notion.id); /* 16.12 : la méthode nommée après la réponse */
@@ -3423,7 +3437,7 @@ function renderQuestion(q, opt) {
     ["kp", "prev"].forEach((x) => { const el = document.getElementById(x); if (el) el.style.display = "none"; });
     buzz(solved);
     setTimeout(() => { const f = document.getElementById("fb"); if (f && f.getBoundingClientRect().top > innerHeight * 0.75) f.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
-    const res = { solved, tries, dontKnow, diag: solved ? null : lastDiag, ans: solved ? null : lastAns }; // 22.11 : diag et réponse pour le carnet (Ma fiche)
+    const res = { solved, tries, dontKnow, diag: solved ? null : lastDiag, ans: solved ? null : lastAns, ck: solved ? null : lastCk }; // 22.11 : diag et réponse pour le carnet (Ma fiche)
     if (S) { S.issue = solved ? (tries === 1 ? "ok1" : "ok2") : dontKnow ? "idk" : "faux"; S.essais = tries; S.sec = sigSec(S); }
     const yp0 = ypPts(); /* 28.11 (animations, n° 1) : pépites gagnées par cette question → pépite qui s'envole */
     const delta = opt.onDone(res);
@@ -3444,7 +3458,7 @@ function renderQuestion(q, opt) {
     // Sans guide interactif : correction dévoilée étape par étape (étape 0, 14.11).
     const solSteps = !solved && !guided && splitSol(q.sol);
     fb.innerHTML = `<div class="fb ${solved ? "ok" : dontKnow ? "idk" : "bad"} pop"><div class="spread"><b>${solved ? (tries === 1 ? pick(PRAISE) : "Juste au deuxième essai.") : dontKnow ? "Voici la méthode." : "Pas cette fois."}</b>${d}</div>
-      ${!solved && lastDiag ? `<div class="diag">🔎 ${escT(lastDiag) /* 26.11 soir (n° 3) : <br> de colonBreak affichés en clair avec esc */}</div>` : ""}
+      ${!solved && lastDiag ? `<div class="diag">🔎 ${escT(lastDiag) /* 26.11 soir (n° 3) : <br> de colonBreak affichés en clair avec esc */}${lastCk ? `<div class="small">Ça vient de : ${esc(CAUSES[lastCk][3])} ${lcLink(CAUSES[lastCk][2], "📖 Leçon")}</div>` : "" /* 16.12 (pilote 3) */}</div>` : ""}
       ${guided ? `<button class="btn-primary" id="guide">🪜 On le fait ensemble, pas à pas</button><div id="gsteps" class="stack"></div><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : solSteps ? `<div id="ssteps" class="stack"></div><button class="btn-primary" id="solstep">Voir l'étape suivante</button><details class="solfull"><summary>Voir directement la correction</summary><div class="sol">${q.sol}</div></details>` : `<div class="sol">${q.sol}</div>`}</div>
       ${avisHtml(code, "Cette question était…", "Bonne question", "Question à revoir")}`;
     /* 26.11 : « Continuer » dans la barre fixe, à la place de « Vérifier » ; « Refaire » à la place de « Je ne sais pas ». */
@@ -3502,7 +3516,7 @@ function renderQuestion(q, opt) {
     const ny = document.getElementById("notyet"); if (ny) ny.remove();
     qmoreTidy();
     const diag = r.status === "wrong" || (r.status === "close" && q.spec.kind === "set") ? diagnose(q, v) : null;
-    lastDiag = diag; if (diag) lastAns = v;
+    lastDiag = diag; if (diag) lastAns = v; lastCk = (diag && diagnose.t && CAUSES[diagnose.t.ck] && diagnose.t.ck) || null;
     if (S && !S.rep1) { S.rep1 = sigRep(v); S.diag = diag ? 1 : 0; }
     if (opt.single || tries >= 2) return end(false);
     buzz(false);

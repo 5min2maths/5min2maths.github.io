@@ -213,6 +213,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 16.12 (/contenu pilote 3, agent/contenu, PRÊT À CONTRÔLER) : cause de l'erreur. CAUSES (engine.js) : les 10 pièges du cahier notent
+  leur cause (motif du message, CO 9e–11e, cause au programme) ; correction : « Ça vient de : … » + 📖 Leçon du prérequis ; À polir :
+  question éclair « 🔎 D'où venait ton erreur » juste avant la pépite (prérequis vu, 1 par séance, 1 fois par erreur, séance pas plus
+  longue). Contrôles enonces.html#section=causes (8'640 q., 88'906 réponses simulées, 0 cause fausse, valeurs recalculées 1'421/1'421) et
+  seance.html#section=cause. Poids +1–2 Ko partout, 11e tous chapitres reste 1 Ko. À DÉCIDER : 7 points (tools/archive/contenu_pilote3_16-12.md).
 - 16.12 (/contenu pilote 2, agent/contenu, PRÊT À CONTRÔLER) : modèle en barres, fin de src/reflexion.js (paquet cos, chapitre
   fractout pct probeq, retiré de la 11e) ; GF.barres (dans le chapitre, pas figures.js : poids) ; 27 formes, 3 par notion × niveau
   (fractout 9e–10e, pct 10e, probeq 10e SEULEMENT), part 0,25 ; N1 tout sur le schéma, N2 schéma vierge, N3 sans schéma ; 1re étape

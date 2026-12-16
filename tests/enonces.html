@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -889,6 +889,98 @@ try {
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); } finally { state = keep; }
 const cat = Object.entries(CAT).filter(([k, v]) => v > 2).map(([k, v]) => v + " × " + k);
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + Object.values(CAT).reduce((a, b) => a + b, 0) + "\n" + fails.slice(0, 30).join("\n") + (cat.length ? "\n" + cat.join("\n") : "") : "ok pilote 2 (modèle en barres)") + "\n" + info.join("\n");
+});
+/* ======== causes (16.12, /contenu pilote 3 : cause de l'erreur ; ici car il faut toutes les sources, comme « barres » ; parcours À polir : seance.html#section=cause) ======== */
+Lot.section("causes", { html: `<pre id="out">en cours</pre>` }, function () {
+/* 16.12 (/contenu, pilote 3, cause de l'erreur) : les pièges reconnus notent leur cause (CAUSES, Engine.build). Contrôles par tirages
+   (CO 9e–11e, niveaux 1–3) et réponses simulées : réponse juste → aucune cause ; réponse = piège → la cause de CE piège (aucune si le
+   piège n'en a pas) ; autres réponses fausses (écarts, signe, ×10, ×2, autres nombres) → aucune cause, sauf si elles valent un piège
+   qui en a une ; valeur du piège recalculée sans le générateur (erreur décrite par la cause) quand la forme le permet ; aucun piège
+   étiqueté hors du CO 9e–11e (1re Collège, MP, France) ni dans une notion qui n'est pas la sienne. */
+function causesSection(N) {
+  const fails = [], info = [], CAT = {}, F = (m) => { const k = m.replace(/[-\d,.]+/g, "#").slice(0, 70); CAT[k] = (CAT[k] || 0) + 1; if (CAT[k] <= 2) fails.push(m); };
+  const keep = typeof state !== "undefined" ? state : null;
+  const IDS = ["puiss", "carres", "valnum", "distrib", "reduire", "eq1", "fracadd", "fracops", "pctvar", "pyth", "pythfig", "uaire"];
+  const fmt = (v) => String(+(+v).toFixed(10)).replace(".", ",");
+  const ansOf = (t) => (t.e ? t.e : t.s ? t.s.map(fmt).join(" ; ") : t.v !== undefined ? fmt(t.v) : null);
+  const plain = (t) => String(t || "").replace(/<[^>]+>/g, " ").replace(/\\\(|\\\)/g, "").replace(/\{,\}/g, ",").replace(/(\d)(?:\\text\{'\}|')(\d)/g, "$1$2").replace(/\\,/g, " ");
+  const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)) + 1e-9;
+  const nums = (t) => (plain(t).replace(/\\frac\{[^}]*\}\{[^}]*\}/g, " ").match(/-?\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  /* recalcul de la valeur du piège (erreur décrite par la cause) ; null = forme non recalculable (message lu à la main) */
+  const lin = (q) => { const m = plain(q.q).match(/Résous\s*:\s*([^=]+)=\s*([^.(]+?)(?:\s*\(valeur exacte\))?\.?\s*$/); if (!m) return null;
+    const P = (s) => Expr.parse(s.replace(/\\cdot/g, "*").replace(/,/g, ".").trim()); let L, R; try { L = P(m[1]); R = P(m[2]); } catch (e) { return null; }
+    const vs = [...new Set([...Expr.vars(L), ...Expr.vars(R)])]; if (vs.length !== 1) return null; const x = vs[0], ev = (n, t) => Expr.evaluate(n, { [x]: t });
+    const f = (n) => [ev(n, 1) - ev(n, 0), ev(n, 0)], [a, b] = f(L), [c, d] = f(R);
+    if (!isFinite(a + b + c + d) || [2, 3].some((t) => !near(ev(L, t), a * t + b) || !near(ev(R, t), c * t + d))) return null;
+    return { a, b, c, d }; };
+  const recalc = (ck, id, q, t) => {
+    const v = t.v, T = plain(q.q), w = q.spec && q.spec.value;
+    if (v === undefined) return null;
+    if (ck === "divrel") return near(v, -w) ? 1 : 0;
+    if (ck === "transpo") { const E = lin(q); if (!E) return null; return near(v, (E.d + E.b) / (E.a - E.c)) || near(v, -(E.d + E.b) / (E.a - E.c)) || near(v, (E.d - E.b) / (E.a + E.c)) ? 1 : 0; }
+    if (ck === "uaire") { const m = T.match(/Convertis\s+([\d.,]+)/); if (!m) return null; const X = +m[1].replace(",", "."); return near(Math.log10(v / X), Math.log10(w / X) / 2) ? 1 : 0; }
+    if (ck === "expo") {
+      let m = T.match(/Calcule(?: de tête)?\s*:\s*(\(?-?)(\d+(?:,\d+)?)\)?\^\{?(-?\d+)\}?\s*$/); if (m) { const a = +m[2].replace(",", "."), n = +m[3]; return near(Math.abs(v), Math.abs(a * n)) ? 1 : 0; }
+      m = T.match(/Calcule(?: astucieusement)?\s*:\s*(\d+)\^\{(\d+)\} \\cdot (\d+)\^\{\2\}/); if (m) return near(v, +m[1] * +m[3] * +m[2]) ? 1 : 0;
+      m = T.match(/Calcule\s+(.+?)\s+pour\s+(.+?)\.?\s*$/); if (m) { const env = {}; for (const z of m[2].matchAll(/([a-z])\s*=\s*(-?[\d,]+)/g)) env[z[1]] = +z[2].replace(",", ".");
+        let e = m[1].replace(/\\cdot/g, "*").replace(/,/g, ".").replace(/\\left|\\right/g, ""); const e2 = e.replace(/(\([^()]*\)|[a-z0-9.]+)\^\{?(\d)\}?/g, "($1*$2)");
+        try { return near(v, Expr.evaluate(Expr.parse(e2), env)) ? 1 : 0; } catch (err) { return null; } }
+      return null; }
+    if (ck === "fracden") { const F2 = [...String(q.q).matchAll(/(-?)\\frac\{(\d+)\}\{(\d+)\}/g)].map((z) => [(z[1] ? -1 : 1) * +z[2], +z[3]]); if (F2.length !== 2) return null;
+      const [[a, b], [c, d]] = F2, C = [(a + c) / (b + d), (a - c) / (b - d), (a - c) / (b + d)]; for (const x of C.slice()) C.push(1 - x, 60 * x, -x); return C.some((x) => near(v, x)) ? 1 : 0; }
+    if (ck === "hypo") { const L = nums(q.q).filter((x) => x > 0 && x < 1e4); for (const p of L) for (const r of L) if (p !== r || L.length === 2) for (const k of [1, 2, 0.5, 4]) { if (near(v, k * Math.sqrt(p * p + r * r)) || near(v, k * Math.sqrt(Math.abs(p * p - r * r)))) return 1; } return null; }
+    if (ck === "coef") { const P = (T.match(/\d+(?:,\d+)?(?=\s*\\?,?\s*%)/g) || []).map((x) => +x.replace(",", ".") / 100), A = nums(q.q).filter((x) => x >= 10); const C = [];
+      if (P.length >= 2) C.push(100 * (P[0] - P[1]), 100 * (P[0] + P[1]), -100 * (P[0] - P[1])); for (const a of A) { C.push(a); for (const p of P) C.push(a * (1 + p), a * (1 - p), 100 * p); if (P.length >= 2) C.push(a / (1 + P[0] - P[1]), a / (1 - P[0] + P[1])); }
+      for (const p of P) C.push(100 * p); return C.some((x) => near(v, x) || Math.abs(v - x) < 0.01) ? 1 : null; }
+    return null; };
+  let nQ = 0, nT = 0, nCk = 0, nSim = 0, nShow = 0, nRec = 0, nRecOk = 0; const byCk = {}, msgs = {}, unrec = {};
+  const setP = (p) => { state = Engine.newState({ ...p, minutes: 5 }); Engine.autoInit(state); state.placed = true; };
+  const diagCk = (q, a) => { let m = null; try { m = diagnose(q, a); } catch (e) { m = null; } return m && diagnose.t ? diagnose.t.ck || null : null; };
+  for (const g of [9, 10, 11]) {
+    setP({ system: "CH", grade: g, track: "college" });
+    for (const id of IDS) for (const lv of [1, 2, 3]) for (let s = 1; s <= N; s++) {
+      let q; try { q = Engine.make(state, id, lv, s * 7 + lv * 1009 + g); } catch (e) { F("EXC " + id + " " + g + "e N" + lv + " : " + e.message); break; }
+      if (!q || !q.spec || q.parts) continue; nQ++;
+      const T = q.traps || [];
+      for (const t of T) {
+        nT++; if (!t || !t.ck) continue; nCk++;
+        const K = CAUSES[t.ck];
+        if (!K) { F("clé inconnue " + t.ck + " " + q.code); continue; }
+        if (!K[0].test(id)) F("cause dans une autre notion " + t.ck + " " + id);
+        if (t.cause !== K[2]) F("cause ≠ table " + q.code);
+        const n = NOTIONS.find((x) => x.id === K[2]); if (!n || placeOf(n, state.profile)[0] > g) F("cause hors programme " + t.ck + " " + g + "e");
+        if (t.fusion) F("piège fusionné avec cause " + q.code);
+        byCk[t.ck] = (byCk[t.ck] || 0) + 1;
+        const mk = t.ck + " | " + id + " | " + (q.ctx || "-") + " | " + plain(t.m).replace(/-?\d+(?:,\d+)?/g, "#").slice(0, 110); msgs[mk] = (msgs[mk] || 0) + 1;
+        const r = recalc(t.ck, id, q, t); if (r !== null) { nRec++; if (r) nRecOk++; else F("valeur du piège ≠ erreur « " + t.ck + " » : " + q.code + " v=" + t.v + " (réponse " + (q.spec.value !== undefined ? q.spec.value : q.spec.expr) + ") : " + plain(q.q).slice(0, 90)); }
+        else unrec[t.ck + " " + id + " " + (q.ctx || "-")] = 1;
+      }
+      /* réponses simulées */
+      const good = q.spec.kind === "value" ? fmt(q.spec.value) : q.spec.kind === "expr" ? q.spec.expr : q.spec.kind === "set" && q.spec.values ? q.spec.values.map(fmt).join(" ; ") : null;
+      if (good !== null) { nSim++; if (diagCk(q, good)) F("réponse juste → cause affichée " + q.code + " " + good); }
+      for (const t of T) { const a = ansOf(t); if (a === null) continue; nSim++;
+        const ck = diagCk(q, a); if (ck) nShow++;
+        if (ck !== (t.ck || null)) { /* même valeur qu'un autre piège : la cause doit être celle du piège reconnu, qui vaut cette réponse */
+          const tr = diagnose.t; if (!(tr && ansOf(tr) !== null && tr.ck === ck)) F("piège → cause fausse " + q.code + " réponse " + a + " : attendu " + (t.ck || "aucune") + ", affiché " + (ck || "aucune")); } }
+      if (q.spec.kind === "value" && isFinite(q.spec.value)) { const w = q.spec.value, TV = T.filter((t) => t && t.v !== undefined);
+        for (const x of [w + 1, w - 1, -w, 2 * w, w * 10, w / 10, w + 0.5, Math.round(w * 3) + 7, 0]) { if (near(x, w)) continue; nSim++;
+          const ck = diagCk(q, fmt(x)); if (ck && !TV.some((t) => t.ck === ck && Math.abs(t.v - x) <= Math.max(q.spec.round ? q.spec.round * 0.6 : 0, 1e-6 * Math.max(1, Math.abs(t.v))))) F("autre erreur → cause " + ck + " " + q.code + " réponse " + fmt(x)); } }
+    }
+  }
+  /* aucune cause hors du CO 9e–11e */
+  let hors = 0, nH = 0;
+  for (const p of [{ system: "CH", grade: 12, track: "college" }, { system: "CH", grade: 12, track: "mp" }, { system: "FR", grade: 8, track: "college" }, { system: "FR", grade: 9, track: "college" }]) {
+    setP(p); for (const id of IDS) for (const lv of [1, 2, 3]) for (let s = 1; s <= 25; s++) { let q; try { q = Engine.make(state, id, lv, s * 13 + lv); } catch (e) { continue; } if (!q) continue; nH++; if ((q.traps || []).some((t) => t && (t.ck || t.cause))) hors++; } }
+  if (hors) F("pièges étiquetés hors CO 9e–11e : " + hors + " questions");
+  state = keep;
+  for (const k of Object.keys(CAUSES)) if (!byCk[k]) F("cause jamais reconnue : " + k);
+  info.push(nQ + " questions (CO 9e–11e, 12 notions, N1–N3), " + nT + " pièges, " + nCk + " avec cause ; " + nSim + " réponses simulées, " + nShow + " causes affichées ; " + nH + " questions hors CO sans cause");
+  info.push("valeur du piège recalculée : " + nRecOk + "/" + nRec + " (" + Object.keys(unrec).length + " formes lues à la main)");
+  info.push("par cause : " + Object.entries(byCk).map(([k, v]) => k + " " + v).join(", "));
+  return { fails, info, msgs, unrec };
+}
+const r = causesSection(+Lot.param("n") || 80);
+document.getElementById("out").textContent = (r.fails.length ? "ÉCHEC " + r.fails.length + "\n" + r.fails.join("\n") : "ok causes") + "\n" + r.info.join("\n");
 });
 Lot.lance();
 </script>

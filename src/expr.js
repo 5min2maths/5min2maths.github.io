@@ -405,17 +405,18 @@ const diagCtx = (q) => [q.q, q.sol, ...(q.guide || []).map((g) => (g && (g.ask |
 const INV_NE = "Fraction à l'envers : « a·x = b » donne x = b/a (on divise par le coefficient de x), pas a/b.";
 const invNE = (x) => (!x || Number.isInteger(x) ? x : 1 / x);
 function diagnose(q, input) {
-  const spec = q.spec;
+  const spec = q.spec, hit = (tr) => ((diagnose.t = tr), tr.m); /* 16.12 (pilote 3) : piège reconnu (cause de l'erreur, diagnose.t) */
+  diagnose.t = null;
   // Réponse en expression (calcul littéral, 15.11) : pièges { e: "expression", m } reconnus par équivalence.
   if (spec && spec.kind === "expr") {
     let g; try { g = Expr.parse(String(input)); } catch (e) { return null; }
-    for (const tr of q.traps || []) if (tr.e) { try { if (Expr.equivalent(g, Expr.parse(tr.e))) return tr.m; } catch (e) {} }
+    for (const tr of q.traps || []) if (tr.e) { try { if (Expr.equivalent(g, Expr.parse(tr.e))) return hit(tr); } catch (e) {} }
     try { if (Expr.equivalent(g, Expr.parse("-(" + spec.expr + ")"))) return "Tous les signes sont inversés : vérifie le signe devant la parenthèse (un « − » change tous les signes)."; } catch (e) {}
     return null;
   }
   // Couple, inégalité, intervalle (systèmes, 18.11) : piège { spec, m } reconnu si la réponse est juste pour cette spec.
   if (spec && ["pair", "ineq", "solset"].includes(spec.kind)) {
-    for (const tr of q.traps || []) if (tr.spec) { try { if (checkAnswer(tr.spec, input).status === "correct") return tr.m; } catch (e) {} }
+    for (const tr of q.traps || []) if (tr.spec) { try { if (checkAnswer(tr.spec, input).status === "correct") return hit(tr); } catch (e) {} }
     /* 14.12 (/contenu, solutions non entières, décision du 13.12) : piège « fraction à l'envers » reconnu pour tout couple / triplet */
     if (spec.kind === "pair" && Array.isArray(spec.values) && spec.values.some((x) => x && !Number.isInteger(x))) { try { if (checkAnswer({ ...spec, values: spec.values.map(invNE) }, input).status === "correct") return INV_NE; } catch (e) {} }
     if (spec.kind !== "pair") return null;
@@ -427,11 +428,11 @@ function diagnose(q, input) {
     if (!none && !all) { try { const t = Expr.parse(raw); const items = t.t === "list" ? t.items : [t]; if (items.some((i) => Expr.vars(i).size)) return null; got = items.map((i) => Expr.evaluate(i)); } catch (e) { return null; } }
     const same = (A, B) => A.every((x) => B.some((y) => Expr.sameValue(x, y))) && B.every((y) => A.some((x) => Expr.sameValue(x, y)));
     for (const tr of q.traps || []) {
-      if (tr.none && none) return tr.m;
-      if (tr.all && all) return tr.m;
-      if (tr.s && got && same(got, tr.s)) return tr.m;
+      if (tr.none && none) return hit(tr);
+      if (tr.all && all) return hit(tr);
+      if (tr.s && got && same(got, tr.s)) return hit(tr);
       /* 07.12 nuit (testeur FR ronde 7, n° 1 : pièges TSet { spec: { kind: "set", values } } jamais déclenchés, 44 sur 292) */
-      if (tr.spec && tr.spec.kind === "set" && Array.isArray(tr.spec.values) && got && same(got, tr.spec.values)) return tr.m;
+      if (tr.spec && tr.spec.kind === "set" && Array.isArray(tr.spec.values) && got && same(got, tr.spec.values)) return hit(tr);
     }
     if (got && !spec.all && spec.values.some((x) => x && !Number.isInteger(x)) && got.length === spec.values.length && same(got, spec.values.map(invNE))) return INV_NE; /* 14.12 : fraction à l'envers */
     if (got && !spec.all && spec.values.length && got.length === spec.values.length && same(got.map((x) => -x), spec.values)) return "Les nombres sont bons, mais pas les signes : " + "x − a = 0 donne x = a.";
@@ -441,7 +442,7 @@ function diagnose(q, input) {
   let v; try { const t = Expr.parse(input); if (Expr.vars(t).size) return null; v = Expr.evaluate(t); } catch (e) { return null; }
   if (!isFinite(v)) return null;
   const w = spec.value, tol = (x, y) => Math.abs(x - y) <= Math.max(spec.round ? spec.round * 0.6 : 0, 1e-6 * (Math.abs(y) >= 1 ? Math.abs(y) : Math.max(Math.abs(y), 1e-300))); // relative : très petits nombres (17.11)
-  { let best = null; for (const tr of q.traps || []) if (tr.v !== undefined && tol(v, tr.v) && (!best || Math.abs(v - tr.v) < Math.abs(v - best.v))) best = tr; if (best) return best.m; }
+  { let best = null; for (const tr of q.traps || []) if (tr.v !== undefined && tol(v, tr.v) && (!best || Math.abs(v - tr.v) < Math.abs(v - best.v))) best = tr; if (best) return hit(best); }
   /* 05.12 (lecteur critique ch. 2, n° 3 : « −3 » → « pas le signe » pour un numéro de choix) : réponse = numéro d'un choix (q.choix)
      ou comptage (q.compte) : seuls les pièges écrits pour la question ont un sens, pas les messages de calcul génériques. */
   if (q.choix || q.compte) return null;
