@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -700086761, "10college": -799375081, "11college": 2072427637, "12college": -970067230, "13college": -375693080, "14college": -1865221787, "15college": -797067200, "12mp": 1173863431, "13mp": 1194301109, "14mp": 813399159, "15mp": -2036415789}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -700086761, "10college": -799375081, "11college": 2072427637, "12college": -970067230, "13college": -1847253160, "14college": -1865221787, "15college": -797067200, "12mp": 1173863431, "13mp": 1194301109, "14mp": 813399159, "15mp": -2036415789}, per: {
   "10college|affine": 681372230,
   "10college|agrand": -452448668,
   "10college|aire1": 632955164,
@@ -495,7 +495,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -700086761, "10college":
   "13college|carres": -26285959,
   "13college|cart": -983344293,
   "13college|cercle": -1330390251,
-  "13college|cercletan": -988659138,
+  "13college|cercletan": 1315122066,
   "13college|cercthales": 82811191,
   "13college|change": 2126452150,
   "13college|compo": -1237710067,
