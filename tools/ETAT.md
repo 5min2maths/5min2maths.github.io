@@ -224,6 +224,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit (/entretien poids, agent/entretien, PRÊT À FUSIONNER) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip
+  par classe : 49 leçons LESSONS_EXTRA (gen2.js, FINE de gen3.js) remplacées partout par LESSONS_V2 + 16 déclarations jamais référencées
+  (app.js…). 9e 1'139,5 → 1'131,6 (plafond 1'138), 10e reste 14, 11e tous vus reste 18. Empreinte des sources identique (18 profils),
+  suisse_ref / france_ref 0 changement, suite 129 pages verte. À DÉCIDER : anciennes versions servies au seul visiteur (question d'essai
+  de l'accueil, ≈ 12–15 Ko gzip), 19 leçons actives mortes (≈ 6 Ko) : tools/archive/entretien_poids_17-12.md.
 - 17.12 nuit : fusions FAITES (commentaires du soir bec28528, N3 9e f605f48b, correctifs + N3 10e 15656eb3) ; MUST 3 vrais N3 9e 49/49, 10e 34/34 ; suite 129 pages : seul échec POIDS 9e 1'139/1'138 (plafond NON relevé, publication bloquée tant que rouge). Lancés : /entretien (code mort, définitions écrasées) et /contenu (N1 > N2 : pythrec, gquot, rampe, 10e rac/decmul/decdiv/ordgr/vitesse/pctvar/pente ; sci 11e).
 - 16.12 nuit (/contenu vrais N3 9e, agent/contenu2, FUSIONNÉ) : MUST 3, 9e vrais N3 37 → 49/49 notions
   (agrand, aire1, aire3, fctlec, fracconv, fracper, fracsimp, isom, multdiv, premiers, solides, tradexpr) ; 13 formes neuves avec plan,
