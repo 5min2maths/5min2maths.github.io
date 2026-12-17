@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1907744542, "10college": 687538722, "11college": 596707862, "12college": 149395510, "13college": 136370134, "14college": 678715875, "15college": 263063742, "12mp": -834442334, "13mp": 1529000984, "14mp": 641195994, "15mp": -1560363850}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": -1148300847, "10college": 687538722, "11college": 596707862, "12college": 149395510, "13college": 136370134, "14college": 678715875, "15college": 263063742, "12mp": -834442334, "13mp": 1529000984, "14mp": 641195994, "15mp": -1560363850}, per: {
   "10college|affine": 681372230,
   "10college|agrand": -1374329039,
   "10college|aire1": 648178301,
@@ -1596,7 +1596,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1907744542, "10college":
   "9college|dec10": 1339419427,
   "9college|decadd": -1854416443,
   "9college|decarr": -462780910,
-  "9college|deccomp": 432777021,
+  "9college|deccomp": -2084109061,
   "9college|decdiv": 868735230,
   "9college|decmul": -1459051401,
   "9college|decprob": 300168265,
@@ -1605,7 +1605,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1907744542, "10college":
   "9college|divcrit": -490491737,
   "9college|ensco": -837375351,
   "9college|fctlec": -1601058383,
-  "9college|fracadd": 815598164,
+  "9college|fracadd": -990674119,
   "9college|fracconv": -428074939,
   "9college|fracper": 1569315029,
   "9college|fracrep": 253647313,
