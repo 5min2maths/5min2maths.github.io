@@ -1,0 +1,50 @@
+# /entretien — seance#remed rendu déterministe (17.12.2026)
+
+## Problème
+`tests/seance.html#section=remed` utilisait `Math.random` (tirages « avant » et recherche de la forme dans `nextQuestion`,
+src/app.js ≈ l. 2812–2817). Sur une même version, « même forme » (11e) variait de 58 à 77 sur 106 ; seuil 0,6 × n = 63,6
+⇒ échec environ une fois sur deux.
+
+## Correction (tests seulement, src/ intact)
+- Pendant la section, `Math.random` est remplacé par un générateur graîné (mulberry32) et rendu dans un `finally`
+  (avec `renderQuestion`).
+- 4 graines FIXES par profil (`20261217 + classe + g × 7919`, g = 0…3), résultats cumulés : on mesure la valeur
+  moyenne et non un seul tirage. Avec une seule graine, l'écart selon la graine restait de ± 8 sur 106 (58 à 77
+  sur 12 graines) : choisir « une graine qui passe » serait revenu à baisser le seuil en douce.
+- Seuils inchangés (n > 15, ap ≥ 3 av, ap ≥ 0,6 n, simple ≥ simpleAv, simple ≥ 0,9 n), appliqués aux totaux.
+- Durée de la section : ≈ 12 s seule (4 fois plus de tirages).
+
+## Valeurs (identiques sur 3 passages)
+| Profil | n | même forme avant → après | seuil 0,6 n | pas plus de chiffres |
+|---|---|---|---|---|
+| CH 11e | 424 | 36 → 269 (0,634) | 254,4 | 297 → 417 |
+| FR 4e | 104 | 8 → 63 (0,606) | 62,4 | 84 → 104 |
+
+Le test passe, mais la marge est mince (FR 4e : une question). Distribution sur 12 graines (page de diagnostic hors suite,
+sans les tirages « avant ») : 11e 58–77 / 106 (moyenne 0,64) ; 4e FR 15–21 / 26 (moyenne 0,68). Mesure du 08.12 : 78/106
+et 19/26 : la remédiation rejoue en moyenne MOINS souvent la même forme qu'au 08.12.
+
+## Diagnostic : pourquoi la même forme est moins souvent rejouée
+1. **Toutes les formes manquées n'existent qu'au niveau 2** : pour chaque cas raté (≈ 60 couples notion / graine en 11e,
+   19 en 4e FR), la forme de la question ratée apparaît 0 fois sur 300 tirages au niveau 1. La recherche au niveau 1
+   (12 tirages) ne peut donc jamais réussir ; seule la recherche au niveau de la question ratée (12 tirages, avec
+   « pas plus de chiffres ») peut la retrouver.
+2. **Formes plus nombreuses au niveau 2** depuis le 08.12 (enrichissement de la variété : gquot 34 formes, ucomp 27,
+   vitesse 23, simil 19, formule 18…) : chaque forme est plus rare (fréquence 2 à 10 % : ucomp « granit » 10/300,
+   « oiseaux » 7/300, gquot 5–6/300, sys2 « fraction » 7/300, vol « aquarium » 8/300). Avec 12 tirages et p = 5 %,
+   la forme n'est retrouvée qu'une fois sur deux ; avec p = 2 %, une fois sur cinq.
+3. Notions les plus touchées (ratées 12/12 graines) : 11e affine « expr-graphe », volcone « conr-k », formule « cone » et
+   « milieu », eq2disc « autre-solution », pythrec « racines », ucomp, demoalg ; 4e FR puiss « astuce », ucomp.
+   Ce n'est pas une régression de la nuit (cf. ETAT 17.12) : c'est la dilution des formes par l'enrichissement.
+
+## Proposition (NON appliquée, décision de l'enseignant / agent /app)
+Dans `nextQuestion` (src/app.js, bloc « 08.12 … MÊME contexte d'abord ») : quand la forme n'a pas été trouvée au niveau
+inférieur, chercher au niveau de la question ratée avec **plus de tirages** (40 à 60 au lieu de 12 ; tirages à graine,
+coût négligeable : Engine.make ≈ 0,1 ms) : p = 5 % → 87 à 95 % de réussite au lieu de 46 %. Variante plus propre :
+une option de `Engine.make` qui force la forme (ctx) quand le générateur la connaît, puis seulement les nombres les plus
+simples. Après le changement, la section remed (graines fixes) donnera la nouvelle valeur ; mettre à jour la mesure du
+commentaire de la section.
+
+## Contrôles
+- remed seule : 3 passages identiques (ci-dessus).
+- seance.html entière : 5 passages (résultat dans le journal de ETAT).
