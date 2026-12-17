@@ -107,7 +107,6 @@ CH10|rotation|centre-demi-tour
 CH10|rotation|polygone-sommets
 CH10|rotation|v27-rot-demi
 CH10|scicalc|carre
-CH10|scicalc|dechets
 CH10|scicalc|feuille
 CH10|scicalc|frac
 CH10|scicalc|gouttes
