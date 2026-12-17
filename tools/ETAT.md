@@ -224,6 +224,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit : agent/entretien FUSIONNÉ (b27fb261, code mort −7,8 Ko/classe ; 9e 1'131,6/1'138) ; refs 0 changement (1632 + 780), poids et pages clés vertes → POIDS DÉBLOQUÉ pour la publication du 18.12. /contenu N1 en cours.
 - 17.12 nuit (/entretien poids, agent/entretien, PRÊT À FUSIONNER) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip
   par classe : 49 leçons LESSONS_EXTRA (gen2.js, FINE de gen3.js) remplacées partout par LESSONS_V2 + 16 déclarations jamais référencées
   (app.js…). 9e 1'139,5 → 1'131,6 (plafond 1'138), 10e reste 14, 11e tous vus reste 18. Empreinte des sources identique (18 profils),
