@@ -297,7 +297,7 @@
       () => { const k = R.int(11, 13); /* 16.12 : N1 plafonné à 13² (enseignant) */
         return Qv("Calcule de tête : " + M(k + "^2"), k * k, M(k + "^2 = " + k + " \\cdot " + k + " = " + k + " \\cdot 10 + " + k + " \\cdot " + (k - 10) + " = " + 10 * k + " + " + k * (k - 10) + " = " + k * k) + ".",
           { ctx: "carre", guide: [GS(M(k + " \\cdot 10") + " = ?", 10 * k, M(10 * k) + "."), GS(M(k + " \\cdot " + (k - 10)) + " = ?", k * (k - 10), M(k * (k - 10)) + "."), GS(M(k + "^2") + " = ?", k * k, M(10 * k + " + " + k * (k - 10) + " = " + k * k) + ".")],
-            traps: [TR(2 * k, M(k + "^2") + ", c'est " + k + " · " + k + ", pas " + k + " · 2."), TR(100 + (k - 10) ** 2, "(10 + " + (k - 10) + ")² n'est pas 10² + " + (k - 10) + "² : il manque le double produit.")] }); },
+            traps: [TR(2 * k, M(k + "^2") + ", c'est " + k + " · " + k + ", pas " + k + " · 2."), TR(100 + (k - 10) ** 2, M("(10 + " + (k - 10) + ")^2") + " n'est pas " + M("10^2 + " + (k - 10) + "^2") + " : il manque le double produit.")] }); },
       () => { const k = pk([2, 3, 4, 5, 10]); /* 16.12 : 6³ = 216 retiré du N1 */
         return Qv("Calcule : " + M("\\sqrt[3]{" + TH(k ** 3) + "}"), k, M(k + "^3 = " + k + " \\cdot " + k + " \\cdot " + k + " = " + TH(k ** 3)) + ", donc " + M("\\sqrt[3]{" + TH(k ** 3) + "} = " + k) + ".",
           { ctx: "cube", guide: [GS("Quel est le cube de " + M(k) + " (" + M(k + " \\cdot " + k + " \\cdot " + k) + ") ?", k ** 3, M(TH(k ** 3)) + "."), GS(M("\\sqrt[3]{" + TH(k ** 3) + "}") + " = ?", k, M(k) + ".")],
@@ -428,7 +428,7 @@
     rac: "La racine carrée de a est le nombre positif dont le carré vaut a : √49 = 7. Pour l'encadrer, cherche les carrés parfaits voisins : 7² = 49 < 55 < 64 = 8². La racine cubique de a est le nombre dont le cube vaut a : ∛125 = 5.",
     racprop: "√(a · b) = √a · √b et √(a ÷ b) = √a ÷ √b ; sors les carrés parfaits : √72 = √(36 · 2) = 6√2. On additionne seulement des racines semblables : 2√3 + 5√3 = 7√3. Mais √(a + b) ≠ √a + √b. Racine cubique : ∛(−8) = −2, ∛1080 = ∛(216 · 5) = 6∛5.",
     carres: "Carrés à connaître par cœur, de 1² à 20². La racine carrée « défait » le carré. La racine cubique « défait » le cube. Attention : √(a + b) n'est pas √a + √b.", /* 04.12 : phrases séparées (hintFit) */
-    pctvar: "+t % : multiplier par 1 + t/100 ; −t % : par 1 − t/100. Pour revenir au départ, on divise. Variations successives : on multiplie les coefficients.",
+    pctvar: "\\(+t\\,\\%\\) : multiplier par \\(1 + \\frac{t}{100}\\) ; \\(-t\\,\\%\\) : par \\(1 - \\frac{t}{100}\\). Pour revenir au départ, on divise. Variations successives : on multiplie les coefficients.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     rel: ["Additionner, soustraire, multiplier", "Priorités, puissances, écarts", "Expressions, moyennes, enchaînements"],

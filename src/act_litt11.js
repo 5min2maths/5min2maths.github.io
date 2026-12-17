@@ -54,8 +54,8 @@
         /* 15.12 (lecture du 14.12, n° 8 : entiers qui précèdent n et somme en contexte, niveaux 2 et 3) */
         { d: "Soit \\(n\\) un entier. Le produit des deux entiers qui précèdent \\(n\\) se développe en \\(n^2 - 3n + c\\). Tape \\(c\\).", ans: 2, ok: "Les deux entiers avant n : n − 1 et n − 2. (n − 1)(n − 2) = n² − 2n − n + 2 = n² − 3n + 2.", no: "Les deux entiers qui précèdent n s'écrivent n − 1 et n − 2 : développe leur produit (quatre produits)." },
         { d: "Une entrée à la piscine coûte \\(4a + 3\\) CHF (\\(a\\) : nombre de leçons). Cinq entrées identiques coûtent \\(20a + b\\) CHF. Tape \\(b\\).", ans: 15, ok: "5(4a + 3) = 20a + 15 : chaque entrée a sa part fixe de 3 CHF.", no: "Multiplie TOUTE l'entrée par 5 : 5(4a + 3)." }] : undefined; }, /* 11e et au-delà */
-      predict: { q: "« Le triple de la somme de x et 5 » s'écrit…", choices: ["3x + 5", "3(x + 5)"], good: 1, why: "La phrase commence par « le triple de… » : c'est l'opération qu'on fait en dernier. On calcule d'abord la somme x + 5, puis on la triple. Il faut des parenthèses." },
-      defis: ["Voici la machine A : « × 3, puis + 5 ». Trouve le nombre qui donne 20.", "Voici la machine B : « + 5, puis × 3 ». Trouve le nombre qui donne 30.", "Compare les deux machines : essaie trois nombres. Que vaut toujours B − A ?"],
+      predict: { q: "« Le triple de la somme de x et 5 » s'écrit…", choices: ["\\(3x + 5\\)", "\\(3(x + 5)\\)"], good: 1, why: "La phrase commence par « le triple de… » : c'est l'opération qu'on fait en dernier. On calcule d'abord la somme \\(x + 5\\), puis on la triple. Il faut des parenthèses." },
+      defis: ["Voici la machine A : « × 3, puis + 5 ». Trouve le nombre qui donne 20.", "Voici la machine B : « + 5, puis × 3 ». Trouve le nombre qui donne 30.", "Compare les deux machines : essaie trois nombres. Que vaut toujours \\(B - A\\) ?"],
       play(box, onWin) {
         let n = 2, step = 0; const seen = new Set();
         // Une machine à la fois (retour de l'utilisateur, 15.11) : A seule, puis B seule, puis les deux et l'écart.
@@ -88,8 +88,8 @@
         /* 15.12 (lecture du 14.12, n° 8 : ax + b à partir de deux valeurs, formule à l'envers, niveau 3) */
         { d: "Une expression \\(ax + b\\) vaut 7 pour \\(x = 1\\) et 13 pour \\(x = 3\\). Tape \\(a\\).", ans: 3, ok: "x augmente de 2 et la valeur de 13 − 7 = 6 : a = 6 ÷ 2 = 3 (et b = 7 − 3 = 4).", no: "De combien x augmente-t-il ? Et la valeur ? Divise l'un par l'autre." },
         { d: "Distance de freinage : \\(d = \\left(\\frac{v}{10}\\right)^2\\) (\\(d\\) en m, \\(v\\) en km/h). Pour \\(d = 49\\) m, tape \\(v\\).", ans: 70, ok: "(v ÷ 10)² = 49, donc v ÷ 10 = 7 et v = 70 km/h.", no: "Quel nombre positif a pour carré 49 ? C'est v ÷ 10." }] : undefined; },
-      predict: { q: "Combien vaut x² pour x = −3 ?", choices: ["−9", "9", "−6"], good: 1, why: "(−3)² = (−3) · (−3) = 9 : le carré d'un nombre négatif est positif." },
-      defis: ["Trouve un nombre x qui donne 9 pour 2x² − 3x.", "Trouve un nombre négatif x qui donne 14.", "Trouve un nombre x non nul qui donne 0."],
+      predict: { q: "Combien vaut \\(x^2\\) pour \\(x = -3\\) ?", choices: ["−9", "9", "−6"], good: 1, why: "\\((-3)^2 = (-3) \\cdot (-3) = 9\\) : le carré d'un nombre négatif est positif." },
+      defis: ["Trouve un nombre \\(x\\) qui donne 9 pour \\(2x^2 - 3x\\).", "Trouve un nombre négatif \\(x\\) qui donne 14.", "Trouve un nombre \\(x\\) non nul qui donne 0."],
       play(box, onWin) {
         let k = 2, step = 0; const x = () => k / 2;
         const draw = () => {
@@ -115,8 +115,8 @@
     monomes: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pour multiplier des puissances d'une même lettre, on additionne les exposants : \\(x^m \\cdot x^n = x^{m + n}\\), car on compte les facteurs \\(x\\).", exemple: ["\\(x^2 \\cdot x^3 = (x \\cdot x) \\cdot (x \\cdot x \\cdot x) = x^5\\).", "\\(x^3 \\cdot x^4 = x^7\\).", "\\(x^4 \\cdot x^4 = x^8\\)."] },
-      predict: { q: "x² · x³ = ?", choices: ["x⁶", "x⁵", "2x⁵"], good: 1, why: "x² · x³ = (x · x) · (x · x · x) : cinq facteurs x, donc x⁵. On additionne les exposants." },
-      defis: ["Obtiens x⁷ avec xᵐ · xⁿ, où m = 3.", "Obtiens x⁵ avec m = n + 1.", "Obtiens x⁸ avec m = n."],
+      predict: { q: "\\(x^2 \\cdot x^3\\) = ?", choices: ["\\(x^6\\)", "\\(x^5\\)", "\\(2x^5\\)"], good: 1, why: "\\(x^2 \\cdot x^3 = (x \\cdot x) \\cdot (x \\cdot x \\cdot x)\\) : cinq facteurs \\(x\\), donc \\(x^5\\). On additionne les exposants." },
+      defis: ["Obtiens \\(x^7\\) avec \\(x^m \\cdot x^n\\), où \\(m = 3\\).", "Obtiens \\(x^5\\) avec \\(m = n + 1\\).", "Obtiens \\(x^8\\) avec \\(m = n\\)."],
       play: (() => {
         const X0 = 40, U = 34, YR = [32, 94];
         const o = { W: 320, H: 122, aria: "deux rangées de facteurs x",

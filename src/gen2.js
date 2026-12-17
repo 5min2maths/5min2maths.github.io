@@ -932,7 +932,7 @@ const HINTS_EXTRA = {
   diagr: "Moyenne = somme des valeurs (chacune comptée autant de fois que son effectif) divisée par l'effectif total.",
   disque: "Périmètre : 2πr. Aire : πr². Pour un secteur, multiplie par angle/360.",
   vol: "Prisme et cylindre : aire de la base × hauteur.",
-  polyreg: "Angle au centre : 360°/n. Angle intérieur : 180° − angle au centre.",
+  polyreg: "Angle au centre : \\(\\frac{360°}{n}\\). Angle intérieur : 180° − angle au centre.",
   volcone: "Pyramide et cône : un tiers de l'aire de la base × hauteur. Boule : 4/3 · πr³.",
   gquot: "Écris la formule (v = d/t, ρ = m/V, débit = V/t) et vérifie les unités avant de calculer.",
   formule: "Fais comme pour une équation : la lettre cherchée est l'inconnue, les autres sont des nombres.",

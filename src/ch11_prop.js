@@ -369,7 +369,7 @@
       () => { const t1 = pickBy([1.3, 1.2, 1.4]), mn = 8, s = pickBy([20, 10, 30]), T = 60 * mn + s;
         return P(null, "La lumière va à environ " + M("300\\text{'}000" + u("km/s")) + ".",
           [["a) Elle met " + N(t1).replace("{,}", ",") + " s d'un satellite à la Terre : distance (km)", 300000 * t1], ["b) Elle met " + mn + " min " + s + " s pour venir du Soleil : durée en secondes", T], ["c) Distance Terre–Soleil (km)", 300000 * T]],
-          ["d = v · t, avec t en secondes.", "8 min = 480 s."],
+          ["\\(d = v \\cdot t\\), avec \\(t\\) en secondes.", "8 min = 480 s."],
           "a) " + M("300\\text{'}000 \\cdot " + N(t1) + " = " + N(300000 * t1)) + " km. b) " + M(mn + " \\cdot 60 + " + s + " = " + T) + " s. c) " + M("300\\text{'}000 \\cdot " + T + " = " + N(300000 * T)) + " km (environ 150 millions de km)."); },
       () => { const v = 100 / 9.58, d = 42195, t = d / v;
         return P(null, "Usain Bolt a couru le 100 m en " + M("9{,}58" + u("s")) + ". Un marathon mesure " + M("42\\text{'}195" + u("m")) + ".",
@@ -419,7 +419,7 @@
   Object.assign(HINTS_EXTRA, {
     utemps: "Le temps se compte par 60 : 1 h = 60 min, 1 min = 60 s. 1,5 h = 1 h 30 min, pas 1 h 50.",
     ucomp: "Convertis chaque unité séparément : combien de mètres en une heure ? puis en une seconde ? (km/h → m/s : divise par 3,6.)",
-    vitesse: "v = d ÷ t, d = v · t, t = d ÷ v. Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
+    vitesse: "\\(v = d \\div t\\), \\(d = v \\cdot t\\), \\(t = d \\div v\\). Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
     gquot: "Masse volumique : ρ = m ÷ V (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {

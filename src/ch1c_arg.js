@@ -108,7 +108,7 @@
           ["deux entiers dont l'un dépasse l'autre de 3", "(n + 3)^2 - n^2", "6*n+9", "9", "(n + 3)^2 - n^2 = n^2 + 6n + 9 - n^2 = 6n + 9"]]);
         return QX("Soit " + M("n") + " un entier. Écris sous forme réduite la différence des carrés de " + v[0] + " (le grand au carré moins le petit au carré) : " + M(v[1]) + ".", v[2], M(v[4]) + ".",
           { ctx: "diff-carres", guide: [GX("Développe et réduis " + M(v[1]) + ".", v[2], M(v[4]) + ".")],
-            traps: [TX(v[3], "(a + b)² ≠ a² + b² : il manque le double produit."), TX("-(" + v[2] + ")", "Le grand au carré moins le petit au carré : attention à l'ordre.")] }); },
+            traps: [TX(v[3], "\\((a + b)^2 \\ne a^2 + b^2\\) : il manque le double produit."), TX("-(" + v[2] + ")", "Le grand au carré moins le petit au carré : attention à l'ordre.")] }); },
       /* nombre qui laisse un reste */
       () => { const d = pk([4, 5, 6, 7, 9]), r = ri(2, d - 1), k0 = ri(3, 12);
         return QN("Un entier naturel laisse un reste " + M(r) + " quand on le divise par " + M(d) + " : il s'écrit " + M(d + "k + " + r) + ". Quel est le reste de la division de son double par " + M(d) + " ?", (2 * r) % d,

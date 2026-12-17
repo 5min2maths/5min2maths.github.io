@@ -75,7 +75,7 @@
     3: [
       () => { const [B, b, l, h] = pk([[14, 8, 5, 4], [20, 10, 13, 12], [16, 4, 10, 8], [22, 10, 10, 8]]), A = ((B + b) * h) / 2;
         return Qv("Un trapèze isocèle a des bases de " + M(B) + " cm et " + M(b) + " cm, et des côtés obliques de " + M(l) + " cm. Calcule son aire (en cm²).", A, "Débord de chaque côté " + M("\\frac{" + B + " - " + b + "}{2} = " + (B - b) / 2) + " ; hauteur " + M("\\sqrt{" + l + "^2 - " + (B - b) / 2 + "^2} = " + h) + " ; aire " + M("\\frac{(" + B + " + " + b + ") \\cdot " + h + "}{2} = " + A) + " cm².",
-          { ctx: "trapeze", fig: GF.trapIso(B, b, h, { lB: B + " cm", lb: b + " cm", ll: l + " cm", lh: "h" }), guide: [GS("Débord de chaque côté ?", (B - b) / 2, M((B - b) / 2) + " cm."), GS("Hauteur ?", h, M(h) + " cm."), GS("Aire ?", A, M(A) + " cm².")], traps: [TR((B + b) * h, "Aire d'un trapèze : (B + b) · h ÷ 2."), TR(((B + b) * l) / 2, "Il faut la hauteur, pas le côté oblique.")] }); },
+          { ctx: "trapeze", fig: GF.trapIso(B, b, h, { lB: B + " cm", lb: b + " cm", ll: l + " cm", lh: "h" }), guide: [GS("Débord de chaque côté ?", (B - b) / 2, M((B - b) / 2) + " cm."), GS("Hauteur ?", h, M(h) + " cm."), GS("Aire ?", A, M(A) + " cm².")], traps: [TR((B + b) * h, "Aire d'un trapèze : \\(\\frac{(B + b) \\cdot h}{2}\\)."), TR(((B + b) * l) / 2, "Il faut la hauteur, pas le côté oblique.")] }); },
       () => { const [r, h, g, obj] = pk([[3, 4, 5, "Un entonnoir"], [5, 12, 13, "Un chapeau pointu de fête"], [6, 8, 10, "Un abat-jour"], [8, 15, 17, "Un chapeau pointu de fête"]]); /* 26.11 (vraisemblance) : un cornet de glace de 16 cm de diamètre ou de 4 cm de haut n'existe pas */
         return Qv(obj + " (cône) a un rayon de " + M(r) + " cm et une hauteur de " + M(h) + " cm. Calcule son aire latérale " + M("\\pi r g") + " (valeur exacte avec π, en cm²).", Math.PI * r * g, "Génératrice " + M("g = \\sqrt{" + r + "^2 + " + h + "^2} = " + g) + " ; aire " + M("\\pi \\cdot " + r + " \\cdot " + g + " = " + r * g + "\\pi") + " cm².",
           { ctx: "cone", fig: FIG.cone("r = " + r, "h = " + h), guide: [GS("Génératrice " + M("g") + " ?", g, M(g) + " cm."), GS("Aire latérale (touche π) ?", Math.PI * r * g, M(r * g + "\\pi") + " cm².")], traps: [TR(Math.PI * r * h, "On utilise la génératrice g, pas la hauteur."), TR(Math.PI * r * r, "Ça, c'est l'aire de la base.")] }); },
@@ -205,7 +205,7 @@
     3: [
       () => { const n = pk([5, 6, 8, 9, 10, 12]), v = ((n - 2) * 180) / n;
         return Qv("Que mesure chaque angle d'un polygone régulier à " + M(n) + " côtés (en degrés) ?", v, "Somme des angles " + M("(" + n + " - 2) \\cdot 180° = " + (n - 2) * 180 + "°") + " ; chacun " + M((n - 2) * 180 + " : " + n + " = " + N(v) + "°") + ".",
-          { ctx: "polygone", guide: [GS("Somme des angles (" + M("(n - 2) \\cdot 180") + ") ?", (n - 2) * 180, M((n - 2) * 180) + "°."), GS("Chaque angle ?", v, M(N(v)) + "°.")], traps: [TR(360 / n, "Ça, c'est l'angle au centre (ou extérieur), pas l'angle intérieur."), TR(180 - 360 / n === v ? (n * 180) / n : (n * 180) / n, "La somme vaut (n − 2) · 180°.")] }); },
+          { ctx: "polygone", guide: [GS("Somme des angles (" + M("(n - 2) \\cdot 180") + ") ?", (n - 2) * 180, M((n - 2) * 180) + "°."), GS("Chaque angle ?", v, M(N(v)) + "°.")], traps: [TR(360 / n, "Ça, c'est l'angle au centre (ou extérieur), pas l'angle intérieur."), TR(180 - 360 / n === v ? (n * 180) / n : (n * 180) / n, "La somme vaut \\((n - 2) \\cdot 180°\\).")] }); },
       () => { const [p, q, r] = pk([[1, 2, 3], [2, 3, 4], [1, 3, 5], [2, 3, 5], [3, 4, 5]]), k = 180 / (p + q + r); if (!Number.isInteger(k)) return null;
         return Qv("Les angles d'un triangle sont proportionnels à " + M(p) + ", " + M(q) + " et " + M(r) + ". Que mesure le plus grand (en degrés) ?", r * k, M(p + " + " + q + " + " + r + " = " + (p + q + r)) + " parts ; une part " + M("180° : " + (p + q + r) + " = " + k + "°") + " ; le plus grand " + M(r + " \\cdot " + k + " = " + r * k + "°") + ".",
           { ctx: "proportion", guide: [GS("Une part (en degrés) ?", k, M(k) + "°."), GS("Plus grand angle ?", r * k, M(r * k) + "°.")], traps: [TR(r * 10, "Il faut d'abord trouver la valeur d'une part."), TR(k, "Ça, c'est une part ; le plus grand vaut " + r + " parts.")] }); },
@@ -228,7 +228,7 @@
     geocomb: "Cherche le triangle rectangle caché (hauteur d'un isocèle, demi-diagonales, débord d'un trapèze), puis Pythagore.",
     droitesrem: "Centre de gravité : aux 2/3 de chaque médiane depuis le sommet. Triangle rectangle : le centre du cercle circonscrit est le milieu de l'hypoténuse.",
     exactes: "Carré de côté a : diagonale a√2. Équilatéral de côté a : hauteur a√3/2. Garde les racines, ne passe pas aux décimaux.",
-    angtri: "Triangle : 180°. Quadrilatère : 360°. Polygone à n côtés : (n − 2) · 180°. Isocèle : angles à la base égaux.",
+    angtri: "Triangle : 180°. Quadrilatère : 360°. Polygone à \\(n\\) côtés : \\((n - 2) \\cdot 180°\\). Isocèle : angles à la base égaux.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     euclide: ["Hauteur, cathète, projection", "Hauteur par l'aire, segment, hypoténuse", "Aire, périmètre, écart"],

@@ -61,8 +61,8 @@
       get plus() { return g11() ? [{ d: "\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{kx}{6}\\). Tape \\(k\\).", ans: 5, ok: "x/2 = 3x/6 et x/3 = 2x/6 : on additionne les numérateurs, 3x + 2x = 5x.", no: "Écris d'abord les deux fractions sur 6 : x/2 = ?x/6." },
         /* 15.12 (lecture du 14.12, n° 8 : « quel polynôme ajouter », niveau 3) */
         { d: "Quel polynôme faut-il ajouter à \\(3x^2 - 2x\\) pour obtenir \\(5x^2 + x\\) ? Il s'écrit \\(2x^2 + bx\\) : tape \\(b\\).", ans: 3, ok: "Ce qu'on veut moins ce qu'on a : 5x² + x − (3x² − 2x) = 5x² + x − 3x² + 2x = 2x² + 3x.", no: "Calcule (5x² + x) − (3x² − 2x) : le « − » change les signes de la deuxième parenthèse." }] : undefined; },
-      predict: { q: "3x + 2x² se réduit en…", choices: ["5x³", "5x²", "on ne peut pas réduire"], good: 2, why: "x et x² ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
-      defis: ["Range les tuiles de 3x + 4 − x − 2 dans les bacs : chaque tuile avec celles de même forme.", "Range celles de 2x² + 3x − x² − x − 3.", "Et celles de −x² + 2x + 2x² − 3x + 1."],
+      predict: { q: "\\(3x + 2x^2\\) se réduit en…", choices: ["\\(5x^3\\)", "\\(5x^2\\)", "on ne peut pas réduire"], good: 2, why: "\\(x\\) et \\(x^2\\) ne sont pas semblables (comme des carrés et des barres de tailles différentes) : on ne peut pas les additionner." },
+      defis: ["Range les tuiles de \\(3x + 4 - x - 2\\) dans les bacs : chaque tuile avec celles de même forme.", "Range celles de \\(2x^2 + 3x - x^2 - x - 3\\).", "Et celles de \\(-x^2 + 2x + 2x^2 - 3x + 1\\)."],
       play: manipLesson({ W: 320, H: 276, aria: "tuiles algébriques à ranger dans trois bacs",
         note: "Glisse chaque tuile dans le bac de sa forme (ou touche une tuile, puis un bac). Une tuile rouge et une bleue de même forme s'annulent.",
         init: (step) => { const h = homes(E[step].e); return { tiles: h.tiles.map((U) => Object.assign(U, { x: U.hx, y: U.hy, bin: -1, gone: false })), labs: h.labs, sel: -1, msg: "" }; },
@@ -128,8 +128,8 @@
     const o10 = {
       retiens: { regle: "Le facteur devant la parenthèse multiplie chaque terme de la parenthèse : \\(k(a + b) = ka + kb\\). Dans le rectangle, chaque case est un produit : l'aire totale est la somme des cases.",
         exemple: ["\\(3(x + 2) = 3x + 6\\).", "\\(2(2x + 1) = 4x + 2\\).", "\\(2x(x + 3) = 2x^2 + 6x\\)."], piege: "\\(3(x + 2)\\) n'est pas \\(3x + 2\\) : le 3 multiplie aussi le 2 (six unités dans le rectangle)." },
-      predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, whyNo: { 0: "Tu n'as multiplié que le premier terme.", 2: "Tu as additionné le 3 au lieu de multiplier : 3(…) est un produit." }, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-      defis: ["Remplis le rectangle 3 sur (x + 2) avec des tuiles : quelle est son aire ?", "Remplis le rectangle 2 sur (2x + 1).", "Remplis le rectangle 2x sur (x + 3)."],
+      predict: { q: "\\(3(2x + 5)\\) = ?", choices: ["\\(6x + 5\\)", "\\(6x + 15\\)", "\\(5x + 8\\)"], good: 1, whyNo: { 0: "Tu n'as multiplié que le premier terme.", 2: "Tu as additionné le 3 au lieu de multiplier : 3(…) est un produit." }, why: "Le 3 multiplie les deux termes : \\(3 \\cdot 2x = 6x\\) et \\(3 \\cdot 5 = 15\\). Comme l'aire d'un rectangle coupé en deux." },
+      defis: ["Remplis le rectangle 3 sur \\((x + 2)\\) avec des tuiles : quelle est son aire ?", "Remplis le rectangle 2 sur \\((2x + 1)\\).", "Remplis le rectangle \\(2x\\) sur \\((x + 3)\\)."],
       play: mk(D10, [null, { q: "Sans la figure : −2(4x − 3) = −8x + … Tape le nombre qui manque.", ans: 6, ok: "−2 · (−3) = +6 : moins par moins donne plus, −2(4x − 3) = −8x + 6.", no: "Le −2 multiplie aussi le −3 : −2 · (−3) = ?" }, null]),
     };
     const o11 = {
@@ -137,8 +137,8 @@
       get retiens() { return { exemple: ["\\(3(x + 2) = 3x + 6\\).", "\\((x + 2)(x + 3) = x^2 + 3x + 2x + 6 = x^2 + 5x + 6\\).", "\\(2x(x + 3) = 2x^2 + 6x\\)."].concat(g11() ? ["Un « − » devant un produit : on développe le produit entre parenthèses, puis on change tous les signes : \\(x^2 - (x + 2)(x - 3)\\) \\(= x^2 - (x^2 - x - 6) = x + 6\\)."] : []), piege: "Dans \\((x + 2)(x + 3)\\), il y a 4 produits (4 morceaux du rectangle) : n'oublie pas les produits « croisés »." }; },
       /* 15.12 (lecture du 14.12, n° 9 : « − » devant un produit) : 11e et au-delà */
       get plus() { return g11() ? [{ d: "Développe et réduis \\(x^2 - (x + 2)(x - 3)\\). Le résultat s'écrit \\(x + b\\) : tape \\(b\\).", ans: 6, ok: "(x + 2)(x − 3) = x² − x − 6, puis x² − (x² − x − 6) = x + 6.", no: "Développe d'abord le produit et garde-le entre parenthèses ; le « − » devant change ensuite tous ses signes." }] : undefined; },
-      predict: { q: "3(2x + 5) = ?", choices: ["6x + 5", "6x + 15", "5x + 8"], good: 1, whyNo: { 0: "Tu n'as multiplié que le premier terme.", 2: "Tu as additionné le 3 au lieu de multiplier : 3(…) est un produit." }, why: "Le 3 multiplie les deux termes : 3 · 2x = 6x et 3 · 5 = 15. Comme l'aire d'un rectangle coupé en deux." },
-      defis: ["Remplis le rectangle 3 sur (x + 2) avec des tuiles : quelle est son aire ?", "Remplis le rectangle (x + 2) sur (x + 3).", "Remplis le rectangle 2x sur (x + 3)."],
+      predict: { q: "\\(3(2x + 5)\\) = ?", choices: ["\\(6x + 5\\)", "\\(6x + 15\\)", "\\(5x + 8\\)"], good: 1, whyNo: { 0: "Tu n'as multiplié que le premier terme.", 2: "Tu as additionné le 3 au lieu de multiplier : 3(…) est un produit." }, why: "Le 3 multiplie les deux termes : \\(3 \\cdot 2x = 6x\\) et \\(3 \\cdot 5 = 15\\). Comme l'aire d'un rectangle coupé en deux." },
+      defis: ["Remplis le rectangle 3 sur \\((x + 2)\\) avec des tuiles : quelle est son aire ?", "Remplis le rectangle \\((x + 2)\\) sur \\((x + 3)\\).", "Remplis le rectangle \\(2x\\) sur \\((x + 3)\\)."],
       play: mk(D1, [null, { q: "Développe (x + 4)(x + 1) et réduis : tape le coefficient de x.", ans: 5, ok: "(x + 4)(x + 1) = x² + x + 4x + 4 = x² + 5x + 4.", no: "Quatre produits : x · x, x · 1, 4 · x et 4 · 1 ; puis regroupe les x." }, null]),
     };
     const co10 = () => typeof state !== "undefined" && state && state.profile && state.profile.system === "CH" && state.profile.track !== "mp" && state.profile.grade === 10;
@@ -229,8 +229,8 @@
     set("eq1", {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["\\(2x + 3 = 11\\), \\(2x = 8\\), \\(x = 4\\).", "\\(3x + 2 = x + 8\\), \\(2x = 6\\), \\(x = 3\\). Contrôle : \\(11 = 11\\).", "\\(4x + 1 = 2x + 7\\), \\(2x = 6\\), \\(x = 3\\)."] },
-      predict: { q: "Dans 3x + 5 = 20, on « fait passer » le 5 de l'autre côté. Que fait-on vraiment ?", choices: ["On soustrait 5 des deux côtés", "On efface le 5", "On divise par 5"], good: 0, why: "Une équation est une balance : on retire 5 des deux plateaux, 3x = 15. Le 5 ne « saute » pas : il est soustrait des deux côtés." },
-      defis: ["La balance montre 2x + 3 = 11. Enlève des objets, sans la déséquilibrer, jusqu'à ce qu'un sac x reste seul : combien pèse-t-il ?", "Même jeu avec 3x + 2 = x + 8.", "Et avec 4x + 1 = 2x + 7."],
+      predict: { q: "Dans \\(3x + 5 = 20\\), on « fait passer » le 5 de l'autre côté. Que fait-on vraiment ?", choices: ["On soustrait 5 des deux côtés", "On efface le 5", "On divise par 5"], good: 0, why: "Une équation est une balance : on retire 5 des deux plateaux, \\(3x = 15\\). Le 5 ne « saute » pas : il est soustrait des deux côtés." },
+      defis: ["La balance montre \\(2x + 3 = 11\\). Enlève des objets, sans la déséquilibrer, jusqu'à ce qu'un sac \\(x\\) reste seul : combien pèse-t-il ?", "Même jeu avec \\(3x + 2 = x + 8\\).", "Et avec \\(4x + 1 = 2x + 7\\)."],
       play: manipLesson({ W: 320, H: 250, aria: "balance à deux plateaux",
         note: "Glisse un objet hors du plateau (ou touche-le) pour l'enlever ; remets-le de la même façon. Chaque sac contient le même poids inconnu x.",
         init: (step) => { const [a, b, c, d, X] = E[step], items = []; const add = (n, t, s) => { for (let i = 0; i < n; i++) items.push({ t, side: s, off: false }); };
@@ -324,7 +324,7 @@
     set("rel", {
       /* 24.11 : la notion rel est « multiplier, diviser, priorités » (l'addition seule est reladd) : trois défis courts */
       plus: [{ d: "Calcule \\((-1) \\cdot 2 \\cdot (-3) \\cdot (-5)\\).", ans: -30, ok: "Trois facteurs négatifs (un nombre impair) : le produit est négatif. 1 · 2 · 3 · 5 = 30, donc −30.", no: "Compte les facteurs négatifs : pair → positif, impair → négatif." } /* 05.12 (lecteur critique, n° 5) : produit de plusieurs facteurs, puissance d'un négatif */,
-        { d: "Calcule \\((-2)^3\\).", ans: -8, ok: "(−2)³ = (−2) · (−2) · (−2) : trois facteurs négatifs, donc −8. Exposant pair : positif ; impair : négatif.", no: "Écris les trois facteurs (−2), puis compte les signes −." },
+        { d: "Calcule \\((-2)^3\\).", ans: -8, ok: "\\((-2)^3 = (-2) \\cdot (-2) \\cdot (-2)\\) : trois facteurs négatifs, donc −8. Exposant pair : positif ; impair : négatif.", no: "Écris les trois facteurs (−2), puis compte les signes −." },
         { d: "Calcule \\((-48) \\div 6\\).", ans: -8, ok: "Signes contraires : le quotient est négatif. (−48) ÷ 6 = −8.", no: "Un négatif divisé par un positif : le quotient est négatif." },
         { d: "Calcule \\((-2) \\cdot 5 - (-3) \\cdot 4\\).", ans: 2, ok: "D'abord les produits : (−2) · 5 = −10 et (−3) · 4 = −12. Puis −10 − (−12) = −10 + 12 = 2.", no: "Calcule d'abord les deux produits, puis la soustraction." }],
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
@@ -547,7 +547,7 @@
     const arrowSvg = (a) => `<circle r="12" fill="var(--margin)" stroke="var(--paper)" stroke-width="2.5"/><path d="M-6,0 L6,0 M-6,0 L-3,-3 M-6,0 L-3,3 M6,0 L3,-3 M6,0 L3,3" stroke="#fff" stroke-width="1.8" fill="none" transform="rotate(${a})"/>`;
     set("vol", {
       /* 24.11 : prisme et cylindre (notion « Volumes : prisme droit et cylindre »), en défis courts */
-      get plus() { return [{ d: "Cylindre de rayon 2 cm et de hauteur 5 cm : \\(V = A_{\\text{base}} \\cdot h = k\\pi\\ \\text{cm}^3\\). Tape \\(k\\).", ans: 20, ok: "La base est un disque d'aire π · 2² = 4π cm² ; 4π · 5 = 20π cm³, environ 62,8 cm³.", no: "Aire du disque : π · r², puis multiplie par la hauteur." },
+      get plus() { return [{ d: "Cylindre de rayon 2 cm et de hauteur 5 cm : \\(V = A_{\\text{base}} \\cdot h = k\\pi\\ \\text{cm}^3\\). Tape \\(k\\).", ans: 20, ok: "La base est un disque d'aire \\(\\pi \\cdot 2^2 = 4\\pi\\ \\text{cm}^2\\) ; \\(4\\pi \\cdot 5 = 20\\pi\\ \\text{cm}^3\\), environ 62,8 cm³.", no: "Aire du disque : \\(\\pi \\cdot r^2\\), puis multiplie par la hauteur." },
         { d: "Prisme droit : sa base est un triangle de base 6 cm et de hauteur 4 cm, et il est long de 10 cm. Volume, en cm³ ?", ans: 120, ok: "Aire de la base : 6 · 4 ÷ 2 = 12 cm² ; 12 · 10 = 120 cm³. Toujours aire de la base × hauteur.", no: "Aire du triangle : base · hauteur ÷ 2, puis multiplie par 10." },
         /* 05.12 (/contenu, audit du 04.12 : leçon partielle) : les questions de 11e demandent souvent des litres) */
         { d: "Un aquarium a la forme d'un pavé de 50 cm × 40 cm × 30 cm. Combien de litres d'eau contient-il quand il est plein ? (\\(1\\ \\text{L} = 1\\ \\text{dm}^3 = 1\\text{'}000\\ \\text{cm}^3\\))", ans: 60, ok: "50 · 40 · 30 = 60'000 cm³ ; 60'000 ÷ 1000 = 60 dm³, soit 60 L.", no: "Calcule d'abord le volume en cm³, puis divise par 1000 : 1 L = 1000 cm³." }].concat(g11() ? V11 : []); },

@@ -110,7 +110,7 @@
     disque: {
       predict: { q: "Une roue de vélo a un diamètre de 70 cm. Quand elle fait un tour complet, le vélo avance d'environ…", fig: roue(), choices: ["70 cm", "2,2 m", "1,4 m"], good: 1,
         why: "Le vélo avance de la longueur du cercle : un peu plus de 3 fois le diamètre. Ce nombre, c'est π ≈ 3,14 : π · 70 ≈ 220 cm, soit 2,2 m." },
-      defis: ["Utilise π = 3. Un cercle a un rayon de 6 cm. Son périmètre (en cm) ?", "Utilise π = 3. L'aire d'un disque vaut π · r². Une pizza a 30 cm de diamètre : son aire (en cm²) ?", "Utilise π = 3. Un arroseur tourne de 120° et arrose jusqu'à 9 m. Aire arrosée (en m²) ?"],
+      defis: ["Utilise π = 3. Un cercle a un rayon de 6 cm. Son périmètre (en cm) ?", "Utilise π = 3. L'aire d'un disque vaut \\(\\pi \\cdot r^2\\). Une pizza a 30 cm de diamètre : son aire (en cm²) ?", "Utilise π = 3. Un arroseur tourne de 120° et arrose jusqu'à 9 m. Aire arrosée (en m²) ?"],
       play: hunt({ ask: true, label: "Ta réponse (π = 3)",
         blank: (s) => disc(s),
         show: (x, s) => disc(s) + plain(["Longueur du cercle : π · diamètre, avec π = 3", "Le rayon est la moitié du diamètre ; aire : π · r², avec π = 3", "120° sur 360° : quelle fraction du disque ?"][s] + "<br>tu proposes <b>" + nb(x) + "</b> → " + ok(Math.abs(x - [36, 675, 81][s]) < 1e-9, x < [36, 675, 81][s])),
@@ -119,8 +119,8 @@
     },
     grandmanq: {
       predict: { q: "Un triangle a une aire de 24 cm² et une base de 8 cm. Sa hauteur mesure…", fig: triDev(), choices: ["3 cm", "6 cm", "16 cm"], good: 1,
-        why: "Aire = base · hauteur ÷ 2, donc 8 · h ÷ 2 = 24. On défait le calcul : 8 · h = 48, puis h = 48 ÷ 8 = 6 cm. 24 ÷ 8 = 3 oublie le ÷ 2." },
-      defis: ["Un potager rectangulaire de 84 m² est large de 7 m. Quelle est sa longueur (en m) ?", "Une voile triangulaire a une aire de 15 m² et une base de 5 m. Sa hauteur (en m) ?", "Aire d'un trapèze : (B + b) · h ÷ 2. Aire 45 cm², bases 11 cm et 7 cm. Hauteur (en cm) ?"],
+        why: "Aire = base · hauteur ÷ 2, donc \\(8 \\cdot h \\div 2 = 24\\). On défait le calcul : \\(8 \\cdot h = 48\\), puis \\(h = 48 \\div 8 = 6\\) cm. \\(24 \\div 8 = 3\\) oublie le \\(\\div 2\\)." },
+      defis: ["Un potager rectangulaire de 84 m² est large de 7 m. Quelle est sa longueur (en m) ?", "Une voile triangulaire a une aire de 15 m² et une base de 5 m. Sa hauteur (en m) ?", "Aire d'un trapèze : \\(\\frac{(B + b) \\cdot h}{2}\\). Aire 45 cm², bases 11 cm et 7 cm. Hauteur (en cm) ?"],
       play: hunt({ ask: true, label: "Longueur cherchée",
         blank: (s) => dimFig(s, null),
         show: (x, s) => dimFig(s, x) + plain(["7 · " + nb(x) + " = <b>" + nb(7 * x) + " m²</b> (cible 84) → " + ok(7 * x === 84, 7 * x < 84),

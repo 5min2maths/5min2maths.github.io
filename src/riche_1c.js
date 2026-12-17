@@ -2166,7 +2166,7 @@
   /* =================== angtri =================== */
   const polySomme = () => { const n = ri(5, 14), S = (n - 2) * 180;
     return Qv("La somme des angles intérieurs d'un polygone (convexe) vaut " + M(D(S) + "°") + ". Combien a-t-il de côtés ?", n, M("(n - 2) \\cdot 180° = " + D(S) + "°") + ", donc " + M("n - 2 = " + (n - 2)) + " et " + M("n = " + n) + ".",
-      { ctx: "polygone-somme", guide: [GS(M("n - 2") + " = ?", n - 2, M(D(S) + " : 180 = " + (n - 2)) + "."), GS(M("n") + " = ?", n, M(n) + ".")], traps: [TR(n - 2, "C'est n − 2 : ajoute 2."), TR(S / 180, "La somme vaut (n − 2) · 180°, pas n · 180°.")] }); };
+      { ctx: "polygone-somme", guide: [GS(M("n - 2") + " = ?", n - 2, M(D(S) + " : 180 = " + (n - 2)) + "."), GS(M("n") + " = ?", n, M(n) + ".")], traps: [TR(n - 2, "C'est \\(n - 2\\) : ajoute 2."), TR(S / 180, "La somme vaut \\((n - 2) \\cdot 180°\\), pas \\(n \\cdot 180°\\).")] }); };
   const polyRapport = () => { const k = pk([2, 3, 4, 5, 8]), ext = 180 / (k + 1), n = 360 / ext; if (!Number.isInteger(n)) return null;
     return Qv("Dans un polygone régulier, chaque angle intérieur vaut " + M(k) + " fois l'angle extérieur. Combien le polygone a-t-il de côtés ?", n,
       "Intérieur + extérieur " + M("= 180°") + " : " + M((k + 1) + " \\cdot e = 180°") + ", " + M("e = " + D(ext) + "°") + " ; la somme des angles extérieurs vaut " + M("360°") + " : " + M("n = 360 : " + D(ext) + " = " + n) + ".",

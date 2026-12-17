@@ -66,7 +66,7 @@
       () => { const c = pk([["le nombre entier qui suit n", "n+1", "n + 1", "n*1"], ["le nombre pair qui suit 2n", "2*n+2", "2n + 2", "2*n+1"], ["la somme de trois nombres entiers consécutifs, le plus petit étant n", "3*n+3", "n + (n + 1) + (n + 2) = 3n + 3", "3*n"], ["le nombre impair qui suit 2n + 1", "2*n+3", "2n + 3", "2*n+2"], ["le produit d'un nombre entier n et de son successeur", "n*(n+1)", "n(n + 1)", "n+n+1"]]);
         const som = /^la somme/.test(c[0]); /* 03.12 (commentaire litelab-2-xgl) : au niveau 2, la somme est demandée sous forme réduite (calcul non accepté) */
         return Qx("Avec " + M("n") + " un nombre entier, écris " + (som ? "sous forme réduite " : "") + c[0].replace(/ (n|2n|2n \+ 1)( |$)/g, " \\($1\\)$2") + ".", c[1], M(c[2]) + ".",
-          { ...(som ? red : {}), ctx: "entiers", guide: [GX("Écris l'expression (essaie avec n = 5 pour vérifier).", c[1], M(c[2]) + ".")], traps: [TX(c[3], "Essaie avec n = 5 : ton expression ne donne pas le bon nombre.")] }); },
+          { ...(som ? red : {}), ctx: "entiers", guide: [GX("Écris l'expression (essaie avec " + M("n = 5") + " pour vérifier).", c[1], M(c[2]) + ".")], traps: [TX(c[3], "Essaie avec " + M("n = 5") + " : ton expression ne donne pas le bon nombre.")] }); },
       () => { const k = R.int(2, 9), w = pk(["x", "a"]), P = norm([[4, { [w]: 1 }], [2 * k, {}]]);
         return Qx("Un rectangle a une largeur " + M(w) + " et une longueur " + M(w + " + " + k) + ". Écris son périmètre sous forme réduite.", P, M("2 \\cdot " + w + " + 2(" + w + " + " + k + ") = " + tex(P)) + ".",
           { ...red, ctx: "perim", fig: FIG.rectFig(9, 5, w + " + " + k, w), guide: [GX("Additionne les quatre côtés : " + M(w + " + " + w + " + (" + w + " + " + k + ") + (" + w + " + " + k + ")") + ". Réduis.", P, M(tex(P)) + ".", "reduced")],
@@ -574,8 +574,8 @@
   const Pb = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
   const PROBS = {
     litelab: [() => { const k = R.int(2, 6), x = R.int(3, 8), P = 4 * k + 2 * k; const per = 4 * R.int(k + 2, 12) + 2 * k, xs = (per - 2 * k) / 4;
-      return Pb("Un rectangle a une largeur de " + M("x") + " cm et une longueur de " + M("(x + " + k + ")") + " cm.", /* 15.12 (lecture du 14.12, n° 6) : « x + 3 cm » se lisait x + (3 cm) */ [["a) Périmètre pour x = " + x + " (cm)", 4 * x + 2 * k], ["b) Aire pour x = " + x + " (cm²)", x * (x + k)], ["c) Valeur de x pour un périmètre de " + per + " cm", xs]],
-        ["Périmètre : 4x + " + 2 * k + " ; aire : x(x + " + k + ").", "c) Résous 4x + " + 2 * k + " = " + per + "."], "a) " + M("4 \\cdot " + x + " + " + 2 * k + " = " + (4 * x + 2 * k)) + " cm. b) " + M(x + " \\cdot " + (x + k) + " = " + x * (x + k)) + " cm². c) Périmètre " + M("2x + 2(x + " + k + ") = 4x + " + 2 * k) + ", donc " + M("4x + " + 2 * k + " = " + per) + " ; on enlève " + M(2 * k) + " des deux côtés : " + M("4x = " + (per - 2 * k)) + " ; on divise par 4 : " + M("x = " + xs) + "."); /* 24.11 : étapes détaillées (retour testeur) */ }],
+      return Pb("Un rectangle a une largeur de " + M("x") + " cm et une longueur de " + M("(x + " + k + ")") + " cm.", /* 15.12 (lecture du 14.12, n° 6) : « x + 3 cm » se lisait x + (3 cm) */ [["a) Périmètre pour " + M("x = " + x) + " (cm)", 4 * x + 2 * k], ["b) Aire pour " + M("x = " + x) + " (cm²)", x * (x + k)], ["c) Valeur de " + M("x") + " pour un périmètre de " + per + " cm", xs]],
+        ["Périmètre : " + M("4x + " + 2 * k) + " ; aire : " + M("x(x + " + k + ")") + ".", "c) Résous " + M("4x + " + 2 * k + " = " + per) + "."], "a) " + M("4 \\cdot " + x + " + " + 2 * k + " = " + (4 * x + 2 * k)) + " cm. b) " + M(x + " \\cdot " + (x + k) + " = " + x * (x + k)) + " cm². c) Périmètre " + M("2x + 2(x + " + k + ") = 4x + " + 2 * k) + ", donc " + M("4x + " + 2 * k + " = " + per) + " ; on enlève " + M(2 * k) + " des deux côtés : " + M("4x = " + (per - 2 * k)) + " ; on divise par 4 : " + M("x = " + xs) + "."); /* 24.11 : étapes détaillées (retour testeur) */ }],
     valnum: [() => { const v1 = pk([40, 50, 60]), v2 = 2 * v1;
       return Pb("La distance de freinage d'une voiture (en m) est environ " + M("d = \\frac{v^2}{200}") + ", avec " + M("v") + " en km/h.", [["a) d pour v = " + v1 + " km/h (m)", v1 * v1 / 200], ["b) d pour v = " + v2 + " km/h (m)", v2 * v2 / 200], ["c) Si la vitesse double, la distance est multipliée par…", 4]],
         ["Remplace v par sa valeur, calcule le carré, divise par 200.", "Compare les deux distances."], "a) " + M("\\frac{" + v1 * v1 + "}{200} = " + dec(v1 * v1 / 200)) + " m. b) " + M(dec(v2 * v2 / 200)) + " m. c) 4 : la distance dépend du carré de la vitesse."); }],
@@ -590,8 +590,8 @@
       return Pb("On considère " + M("E = " + a + "x - (2x - " + b + ") - (x + " + c + ")") + ".", [["a) Coefficient de x dans E réduite", k], ["b) Terme constant de E réduite", cst], ["c) Valeur de E pour x = " + x, k * x + cst]],
         ["Chaque « − » devant une parenthèse change les signes à l'intérieur.", "E = " + k + "x " + (cst < 0 ? "− " + -cst : "+ " + cst) + "."], "a) " + M(a + "x - 2x + " + b + " - x - " + c + " = " + tex(lin(k, cst))) + " : " + k + ". b) " + cst + ". c) " + M(k + " \\cdot " + x + (cst < 0 ? " - " + -cst : " + " + cst) + " = " + (k * x + cst)) + "."); }],
     distrib: [() => { const a = R.int(2, 6), b = R.int(1, 5), x = R.int(2, 6);
-      return Pb("Dans un rectangle de " + M("(x + " + a + ")") + " sur " + M("(x + " + b + ")") + ", on retire un carré de côté " + M("x") + ".", [["a) Coefficient de x dans l'aire restante", a + b], ["b) Terme constant", a * b], ["c) Aire restante pour x = " + x, (a + b) * x + a * b]],
-        ["Aire du rectangle : (x + " + a + ")(x + " + b + ") ; retire x².", "Développe (x + " + a + ")(x + " + b + ") (quatre produits), puis retire x² : les deux réponses se lisent sur ce qui reste."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M("(x + " + a + ")(x + " + b + ") - x^2 = x^2 + " + (a + b) + "x + " + a * b + " - x^2 = " + (a + b) + "x + " + a * b) + " : le coefficient de " + M("x") + " est " + (a + b) + ". b) " + a * b + ". c) " /* 17.12 (lecture critique 11e ch. 5, n° 6 : corrigé « … − x² : 6 » cassé) */ + M((a + b) + " \\cdot " + x + " + " + a * b + " = " + ((a + b) * x + a * b)) + "."); }],
+      return Pb("Dans un rectangle de " + M("(x + " + a + ")") + " sur " + M("(x + " + b + ")") + ", on retire un carré de côté " + M("x") + ".", [["a) Coefficient de x dans l'aire restante", a + b], ["b) Terme constant", a * b], ["c) Aire restante pour " + M("x = " + x), (a + b) * x + a * b]],
+        ["Aire du rectangle : " + M("(x + " + a + ")(x + " + b + ")") + " ; retire " + M("x^2") + ".", "Développe " + M("(x + " + a + ")(x + " + b + ")") + " (quatre produits), puis retire " + M("x^2") + " : les deux réponses se lisent sur ce qui reste."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M("(x + " + a + ")(x + " + b + ") - x^2 = x^2 + " + (a + b) + "x + " + a * b + " - x^2 = " + (a + b) + "x + " + a * b) + " : le coefficient de " + M("x") + " est " + (a + b) + ". b) " + a * b + ". c) " /* 17.12 (lecture critique 11e ch. 5, n° 6 : corrigé « … − x² : 6 » cassé) */ + M((a + b) + " \\cdot " + x + " + " + a * b + " = " + ((a + b) * x + a * b)) + "."); }],
     idrem: [() => { const n = R.int(10, 40), m = R.int(20, 60);
       return Pb("On remarque que " + M("(n + 1)^2 - n^2 = 2n + 1") + ".", [["a) Calcule (n + 1)² − n² pour n = " + n, 2 * n + 1], ["b) Calcule mentalement 101² − 100²", 201], ["c) Pour quel n a-t-on (n + 1)² − n² = " + (2 * m + 1) + " ?", m]],
         ["Développe (n + 1)² = n² + 2n + 1.", "c) Résous 2n + 1 = " + (2 * m + 1) + "."], "a) " + M("2 \\cdot " + n + " + 1 = " + (2 * n + 1)) + ". b) " + M("2 \\cdot 100 + 1 = 201") + ". c) " + M("n = " + m) + "."); }],
@@ -647,7 +647,7 @@
     PROBS.litelab.push(
       () => { const k = R.int(2, 7), x = R.int(3, 9); let xs; do { xs = R.int(4, 15); } while (xs === x);
         return CXQ("triangle", Pb("Un triangle isocèle a une base de " + M("x") + " cm, et ses deux autres côtés mesurent chacun " + M("x + " + k) + " cm.",
-          [["a) Périmètre pour x = " + x + " (cm)", 3 * x + 2 * k], ["b) Valeur de x pour un périmètre de " + (3 * xs + 2 * k) + " cm", xs], ["c) Longueur d'un des côtés égaux quand le périmètre vaut " + (3 * xs + 2 * k) + " cm (cm)", xs + k]],
+          [["a) Périmètre pour " + M("x = " + x) + " (cm)", 3 * x + 2 * k], ["b) Valeur de " + M("x") + " pour un périmètre de " + (3 * xs + 2 * k) + " cm", xs], ["c) Longueur d'un des côtés égaux quand le périmètre vaut " + (3 * xs + 2 * k) + " cm (cm)", xs + k]],
           ["Périmètre : x + 2(x + " + k + ") = 3x + " + 2 * k + ".", "b) Résous 3x + " + 2 * k + " = " + (3 * xs + 2 * k) + "."],
           "a) " + M("3 \\cdot " + x + " + " + 2 * k + " = " + (3 * x + 2 * k)) + " cm. b) " + M("3x + " + 2 * k + " = " + (3 * xs + 2 * k)) + " ; " + M("3x = " + 3 * xs) + " ; " + M("x = " + xs) + ". c) " + M(xs + " + " + k + " = " + (xs + k)) + " cm.")); },
       () => { const k = R.int(2, 5), x = R.int(8, 14), nm = pk([["Tom", "sa sœur"], ["Lina", "son frère"], ["Noé", "sa sœur"]]); let xs; do { xs = R.int(8, 15); } while (xs === x);
@@ -746,7 +746,7 @@
     litelab: "Le début de la phrase donne l'opération faite en dernier : « le double de la somme… » → 2(… + …) ; « la somme du double… » → 2… + ….",
     valnum: "Remplace la lettre par sa valeur entre parenthèses, puis respecte les priorités : puissances, puis · et ÷, puis + et −.",
     reduire: "On additionne seulement les termes semblables : même lettre, même exposant.", /* 30.11 (revue, q-reduire-4-tim) : la phrase sur x² ne collait pas aux variantes du 1er degré */
-    monomes: "Multiplie les coefficients ; pour chaque lettre, additionne les exposants (x = x¹).",
+    monomes: "Multiplie les coefficients ; pour chaque lettre, additionne les exposants (\\(x = x^1\\)).",
     parenth: "Un « − » devant une parenthèse change le signe de chaque terme à l'intérieur.",
     distrib: "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième, puis on réduit.",
     idrem: "(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².",
@@ -760,7 +760,7 @@
       [/^carre$/, "Le début de la phrase donne l'opération faite en dernier : « le carré de la somme » → on additionne, puis on élève au carré ; « la somme des carrés » → on élève chaque nombre au carré, puis on additionne."],
       [/^aire$/, "Aire d'un rectangle = longueur · largeur ; la longueur est toute la somme : mets-la entre parenthèses."],
       [/^perim$/, "Périmètre = somme des quatre côtés (deux longueurs et deux largeurs) ; écris-la, puis réduis."],
-      [/^entiers$/, "Deux entiers consécutifs : n et n + 1 ; deux nombres pairs consécutifs : 2n et 2n + 2. Vérifie ton expression avec n = 5."],
+      [/^entiers$/, "Deux entiers consécutifs : \\(n\\) et \\(n + 1\\) ; deux nombres pairs consécutifs : \\(2n\\) et \\(2n + 2\\). Vérifie ton expression avec \\(n = 5\\)."],
       [/^magie$/, "Écris chaque étape avec n, dans l'ordre ; quand on multiplie un résultat, il va entre parenthèses. Puis développe et réduis."],
       [/^decoupe$/, "Aire restante = aire de la grande figure − aire du carré découpé."],
       [/^age$/, "Écris l'âge de chacun avec x, puis additionne les deux âges et réduis."],
@@ -772,7 +772,7 @@
       [/^sens-cercle3?$/, "r est le rayon : 2r est le diamètre, 2πr la longueur du cercle, πr² l'aire du disque ; une fraction de ces nombres en donne une partie."],
       [/^sens-cube3?$/, "a est l'arête : quelle figure a une aire « côté × côté », quel solide un volume « côté × côté × côté » ? Compte ensuite combien de ces morceaux l'expression additionne."],
       [/^sens-cyl3$/, "πr² est l'aire d'un disque de base ; multiplié par h, c'est le volume ; 2πr est le tour de la base, et 2πrh l'aire latérale."],
-      [/^sens-entiers$/, "n est un entier quelconque : 2n est pair, 2n + 1 impair, n + 1 le suivant. Essaie avec n = 5 et lis le nombre obtenu."],
+      [/^sens-entiers$/, "\\(n\\) est un entier quelconque : \\(2n\\) est pair, \\(2n + 1\\) impair, \\(n + 1\\) le suivant. Essaie avec \\(n = 5\\) et lis le nombre obtenu."],
       [/^quelle-expr-/, "Essaie chaque proposition avec un nombre simple et compare avec ce que dit l'énoncé ; attention aux parenthèses."],
       [/^coef-/, "Dans P = a · (nombre d'unités) + b, chaque unité de plus ajoute a ; la part fixe b ne change pas. Calcule l'écart d'unités, puis multiplie par a."],
       [/^programme$/, "Suis le programme étape par étape avec n ; quand on multiplie le résultat d'une étape, il va entre parenthèses."],
@@ -782,7 +782,7 @@
       [/^v27-dist-moins$/, "Un « − » devant la parenthèse multiplie chaque terme par −1 : tous les signes à l'intérieur changent."],
       [/^(simple|negatif|lettre|sortie)$/, "Le facteur devant la parenthèse multiplie CHAQUE terme de la parenthèse, avec son signe."],
       [/^v27-dist-aire$/, "Aire d'un rectangle = largeur · longueur : la largeur multiplie chaque terme de la longueur."],
-      [/^trinome$/, "Le monôme devant multiplie chacun des trois termes de la parenthèse ; pour les lettres, additionne les exposants (x · x² = x³)."],
+      [/^trinome$/, "Le monôme devant multiplie chacun des trois termes de la parenthèse ; pour les lettres, additionne les exposants (\\(x \\cdot x^2 = x^3\\))."],
       [/^erreur$/, "Refais chaque produit avec son signe : le facteur devant la parenthèse multiplie aussi le deuxième terme, et (−) · (−) donne (+)."],
       [/^degre3$/, "Chaque terme de la première parenthèse multiplie chacun des trois termes de la seconde (6 produits), puis regroupe les termes semblables."],
       [/^(difference|deuxdev)$/, "Développe chaque produit séparément ; le « − » devant le second produit change le signe de TOUS ses termes : garde-le entre parenthèses."]]); }
