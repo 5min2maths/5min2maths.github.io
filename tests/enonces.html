@@ -1342,11 +1342,13 @@ const PROF = [["9e", { system: "CH", grade: 9, track: "college" }], ["10e", { sy
   ["1re C", { system: "CH", grade: 12, track: "college" }], ["2e C", { system: "CH", grade: 13, track: "college" }],
   ["FR 6e", { system: "FR", grade: 6 }], ["FR 5e", { system: "FR", grade: 7 }], ["FR 4e", { system: "FR", grade: 8 }], ["FR 3e", { system: "FR", grade: 9 }],
   ["FR 2nde", { system: "FR", grade: 10 }], ["FR 1re", { system: "FR", grade: 11 }], ["FR Tle", { system: "FR", grade: 12 }]];
-const NETTES = new Set(["9e", "10e", "11e"]);
+const NETTES = new Set(["9e", "10e", "11e", "1re C"]);
 const EXC_BM = { /* clé → raison (écriture simple voulue) */
   "scicalc|N4|sang|énoncé|puissance ^": "touche du clavier : « tape la puissance de 10, ex. « 10^3 » » montre ce qu'il faut taper",
   "formule|N3|boule|énoncé|fraction": "consigne de saisie : « la racine cubique de A s'écrit (A)^(1/3) » montre ce qu'il faut taper",
   "formule|N3|boule|énoncé|puissance ^": "même consigne de saisie (A)^(1/3)",
+  "affine|N2|f-sup-g-droites|énoncé|calcul en clair": "consigne de saisie : « Réponds par une inégalité, par exemple « x > 2 » » montre ce qu'il faut taper",
+  "ineq|N3|parentheses|énoncé|calcul en clair": "consigne de saisie : « Réponds par exemple « x > 4 », « x <= -3 » » montre ce qu'il faut taper",
 };
 const seule = Lot.param("c"), out = [], echecs = [], vus = new Set();
 for (const [nm, P] of PROF) {

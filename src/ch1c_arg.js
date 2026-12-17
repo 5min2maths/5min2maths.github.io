@@ -59,7 +59,7 @@
           { ctx: "consecutifs-" + ref, guide: [GX("Écris les " + k + " nombres et additionne-les (sans réduire).", ex, M(terms) + "."), GX("Réduis.", ex, M(tex) + ".")],
             /* 14.12 (lecteur critique 12 ch3, q-tradalg-1-1) : « le premier nombre est n + 0 » s'affichait aussi quand n est celui du milieu ; et le piège
                « kn » coïncidait avec la réponse (milieu) */
-            traps: [c ? TX(k + "*n", "Il reste un terme constant : les écarts à n s'additionnent.") : null, TX(k + "*n+" + (k * (k + 1)) / 2, ref === "petit" ? "Le premier nombre est n + 0, pas n + 1." : ref === "grand" ? "Le plus grand est n : les autres sont n − 1, n − 2…, pas n + 1, n + 2…" : "Le nombre du milieu est n : les autres se placent autour de lui (n − 1, n + 1…)."), c ? TX(exNeg, "Vérifie les signes : le " + (ref === "grand" ? "plus grand est n, les autres sont n − 1, n − 2…" : "plus petit est n, les autres sont n + 1, n + 2…")) : null] }); },
+            traps: [c ? TX(k + "*n", "Il reste un terme constant : les écarts à n s'additionnent.") : null, TX(k + "*n+" + (k * (k + 1)) / 2, ref === "petit" ? "Le premier nombre est \\(n + 0\\), pas \\(n + 1\\)." : ref === "grand" ? "Le plus grand est \\(n\\) : les autres sont \\(n - 1\\), \\(n - 2\\)…, pas \\(n + 1\\), \\(n + 2\\)…" : "Le nombre du milieu est \\(n\\) : les autres se placent autour de lui (\\(n - 1\\), \\(n + 1\\)…)."), c ? TX(exNeg, "Vérifie les signes : le " + (ref === "grand" ? "plus grand est \\(n\\), les autres sont \\(n - 1\\), \\(n - 2\\)…" : "plus petit est \\(n\\), les autres sont \\(n + 1\\), \\(n + 2\\)…")) : null] }); },
       /* chiffre des unités d'un multiple de n = 10k + c */
       () => { const c = ri(2, 9), a = pk([3, 4, 6, 7, 8, 9]), u = (a * c) % 10; if (u <= 1) return null;
         return QN("Un entier " + M("n") + " se termine par " + M(c) + " : on peut l'écrire " + M("n = 10k + " + c) + " (avec " + M("k") + " entier naturel). Par quel chiffre se termine " + M(a + "n") + " ?", u,
@@ -123,7 +123,7 @@
         return QN("La somme de " + k + " nombres impairs consécutifs vaut " + M(S) + ". Quel est le plus petit de ces nombres ? (Pose " + M("2n + 1") + " pour le plus petit.)", first,
           M([...Array(k).keys()].map((i) => "(2n + " + (2 * i + 1) + ")").filter((t, i) => k < 5 || i < 2 || i === k - 1).map((t, i) => (k >= 5 && i === 2 ? "\\ldots + " + t : t)).join(" + ") + " = " + 2 * k + "n + " + k * k + " = " + S) + " donne " + M("n = " + n) + " ; le plus petit vaut " + M(first) + ".",
           { ctx: "impairs-somme", guide: [GS("Somme réduite des " + k + " nombres : " + M(2 * k + "n + \\ldots") + ". Quel est le terme constant ?", k * k, M(2 * k + "n + " + k * k) + "."), GS("Résous " + M(2 * k + "n + " + k * k + " = " + S) + " : " + M("n") + " = ?", n, M("n = " + n) + "."), GS("Le plus petit nombre " + M("2n + 1") + " ?", first, M(first) + ".")],
-            traps: [TR(n, "n n'est pas le nombre cherché : le plus petit impair est 2n + 1."), TR(S / k, "C'est le nombre du milieu (la moyenne), pas le plus petit."), TR(first + 2 * (k - 1), "C'est le plus grand.")] }); },
+            traps: [TR(n, "\\(n\\) n'est pas le nombre cherché : le plus petit impair est \\(2n + 1\\)."), TR(S / k, "C'est le nombre du milieu (la moyenne), pas le plus petit."), TR(first + 2 * (k - 1), "C'est le plus grand.")] }); },
       /* nombres de trois chiffres multiples de 5 de somme des chiffres donnée (Sésamath ex. 3) */
       () => { const s = ri(12, 22), L = []; for (let x = 100; x <= 995; x += 5) if (String(x).split("").reduce((a, c) => a + +c, 0) === s) L.push(x); if (L.length < 3) return null;
         return QN("Combien de nombres entiers de trois chiffres sont des multiples de 5 et ont une somme des chiffres égale à " + M(s) + " ?", L.length,
@@ -158,25 +158,25 @@
     { t: () => "2^n + 1", f: () => (n) => 2 ** n + 1, ps: [0], from: 1 },
   ];
   const STATS = [ /* [énoncé, vrai ?, justification ou contre-exemple] */
-    ["la somme de trois entiers consécutifs est un multiple de 3", true, "n + (n + 1) + (n + 2) = 3(n + 1)"],
-    ["la somme de cinq entiers consécutifs est un multiple de 5", true, "5n + 10 = 5(n + 2)"],
+    ["la somme de trois entiers consécutifs est un multiple de 3", true, "\\(n + (n + 1) + (n + 2) = 3(n + 1)\\)"],
+    ["la somme de cinq entiers consécutifs est un multiple de 5", true, "\\(5n + 10 = 5(n + 2)\\)"],
     ["le produit de deux entiers consécutifs est pair", true, "l'un des deux est pair"],
     ["le produit de trois entiers consécutifs est un multiple de 6", true, "un des trois est pair, un est multiple de 3"],
-    ["le carré d'un nombre pair est un multiple de 4", true, "(2k)² = 4k²"],
-    ["la somme de deux nombres impairs consécutifs est un multiple de 4", true, "(2k + 1) + (2k + 3) = 4(k + 1)"],
-    ["la différence des carrés de deux impairs consécutifs est un multiple de 8", true, "(2k + 3)² − (2k + 1)² = 8(k + 1)"],
-    ["(2n + 1)² − 1 est un multiple de 8", true, "4n(n + 1), et n(n + 1) est pair"],
-    ["le produit de deux nombres impairs est impair", true, "(2k + 1)(2m + 1) = 2(2km + k + m) + 1"],
-    ["la somme de quatre entiers consécutifs est un multiple de 4", false, "1 + 2 + 3 + 4 = 10"],
-    ["n² + 1 est impair", false, "n = 1 : 1 + 1 = 2"],
-    ["n + 5 se termine par 5", false, "n = 1 : 6"],
-    ["6n + 3 est un nombre premier", false, "n = 1 : 9"],
-    ["5n + 2 est un multiple de 3", false, "n = 0 : 2"],
+    ["le carré d'un nombre pair est un multiple de 4", true, "\\((2k)^2 = 4k^2\\)"],
+    ["la somme de deux nombres impairs consécutifs est un multiple de 4", true, "\\((2k + 1) + (2k + 3) = 4(k + 1)\\)"],
+    ["la différence des carrés de deux impairs consécutifs est un multiple de 8", true, "\\((2k + 3)^2 - (2k + 1)^2 = 8(k + 1)\\)"],
+    ["\\((2n + 1)^2 - 1\\) est un multiple de 8", true, "\\(4n(n + 1)\\), et \\(n(n + 1)\\) est pair"],
+    ["le produit de deux nombres impairs est impair", true, "\\((2k + 1)(2m + 1) = 2(2km + k + m) + 1\\)"],
+    ["la somme de quatre entiers consécutifs est un multiple de 4", false, "\\(1 + 2 + 3 + 4 = 10\\)"],
+    ["\\(n^2 + 1\\) est impair", false, "\\(n = 1\\) : \\(1 + 1 = 2\\)"],
+    ["\\(n + 5\\) se termine par 5", false, "\\(n = 1\\) : 6"],
+    ["\\(6n + 3\\) est un nombre premier", false, "\\(n = 1\\) : 9"],
+    ["\\(5n + 2\\) est un multiple de 3", false, "\\(n = 0\\) : 2"],
     ["un multiple de 9 et de 12 est un multiple de 108", false, "36"],
-    ["la somme d'un nombre pair et d'un nombre premier impair est un nombre premier", false, "4 + 5 = 9"],
-    ["2n + 3 est un multiple de 3", false, "n = 1 : 5"],
-    ["tout nombre pair s'écrit 4k (k entier)", false, "6"],
-    ["n² − n est impair", false, "n = 2 : 2"],
+    ["la somme d'un nombre pair et d'un nombre premier impair est un nombre premier", false, "\\(4 + 5 = 9\\)"],
+    ["\\(2n + 3\\) est un multiple de 3", false, "\\(n = 1\\) : 5"],
+    ["tout nombre pair s'écrit \\(4k\\) (\\(k\\) entier)", false, "6"],
+    ["\\(n^2 - n\\) est impair", false, "\\(n = 2\\) : 2"],
   ];
   const PRIMEP = [ /* « si p est premier, alors f(p) est premier » */
     ["2p + 1", (p) => 2 * p + 1], ["2p - 1", (p) => 2 * p - 1], ["2p + 3", (p) => 2 * p + 3], ["6p + 1", (p) => 6 * p + 1], ["p^2 + 2", (p) => p * p + 2], ["4p + 3", (p) => 4 * p + 3], ["4p + 1", (p) => 4 * p + 1],
@@ -257,7 +257,7 @@
         if (v === "cx") return QS("Conjecture : « pour tout réel " + M("x") + ", " + M("x^2 \\ge " + c + "x") + " ». Donne l'ensemble de tous les contre-exemples (intervalle).", [[0, false, c, false]],
           M("x^2 - " + c + "x = x(x - " + c + ") < 0") + " exactement pour " + M("0 < x < " + c) + " : contre-exemples " + M("]0 \\,;\\, " + c + "[") + ".",
           { ctx: "ce-cx", guide: [GX("Factorise " + M("x^2 - " + c + "x") + ".", "x*(x-" + c + ")", M("x(x - " + c + ")") + "."), GSS("Où est-il strictement négatif ?", [[0, false, c, false]], M("]0 \\,;\\, " + c + "[") + ".")],
-            traps: [TS([[0, true, c, true]], "En 0 et en " + c + ", il y a égalité : x² ≥ " + c + "x est vrai."), TS([[-INF, false, 0, false], [c, false, INF, false]], "Ce sont les x pour lesquels la conjecture est vraie (strictement).")] });
+            traps: [TS([[0, true, c, true]], "En 0 et en " + c + ", il y a égalité : " + M("x^2 \\ge " + c + "x") + " est vrai."), TS([[-INF, false, 0, false], [c, false, INF, false]], "Ce sont les " + M("x") + " pour lesquels la conjecture est vraie (strictement).")] });
         return QS("Conjecture : « pour tout réel " + M("x") + ", " + M(c + "x \\ge x^2") + " ». Donne l'ensemble de tous les contre-exemples (intervalles).", [[-INF, false, 0, false], [c, false, INF, false]],
           M(c + "x - x^2 = x(" + c + " - x) < 0") + " pour " + M("x < 0") + " ou " + M("x > " + c) + " : contre-exemples " + M("]-\\infty \\,;\\, 0[ \\cup ]" + c + " \\,;\\, +\\infty[") + ".",
           { ctx: "ce-cxx", guide: [GX("Factorise " + M(c + "x - x^2") + ".", "x*(" + c + "-x)", M("x(" + c + " - x)") + "."), GSS("Où est-il strictement négatif ?", [[-INF, false, 0, false], [c, false, INF, false]], M("x < 0") + " ou " + M("x > " + c) + ".")],
@@ -277,13 +277,13 @@
       [/^critere-/, "Écris le calcul avec les chiffres, regroupe les termes semblables, puis mets le nombre voulu en évidence."]]); }
   // ======================= demoalg : démontrer en algèbre (th. 5) =======================
   const DIVBANK = [
-    ["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour n = 0, on obtient 9 − 1 = 8", "8(n + 1) est toujours un multiple de 8"],
-    ["la différence des carrés de deux nombres pairs consécutifs", 4, "(2n + 2)^2 - (2n)^2 = 8n + 4 = 4(2n + 1)", "pour n = 0, on obtient 4 − 0 = 4", "4(2n + 1) est un multiple de 4, et 2n + 1 est impair"],
-    ["le nombre n^3 - n (n entier)", 6, "n^3 - n = (n - 1)n(n + 1)", "pour n = 2, on obtient 6", "parmi trois entiers consécutifs, il y a un nombre pair et un multiple de 3"],
-    ["le produit de trois entiers consécutifs", 6, "n(n + 1)(n + 2)", "1 · 2 · 3 = 6", "parmi trois entiers consécutifs, il y a un nombre pair et un multiple de 3"],
-    ["le nombre (2n + 1)^2 - 1 (n entier)", 8, "(2n + 1)^2 - 1 = 4n(n + 1)", "pour n = 1, on obtient 8", "n(n + 1) est pair, donc 4n(n + 1) est un multiple de 8"],
-    ["le nombre n^2(n^2 - 1) (n entier)", 12, "n^2(n^2 - 1) = n \\cdot (n - 1)n(n + 1)", "pour n = 2, on obtient 12", "(n − 1)n(n + 1) contient un multiple de 3 ; si n est pair, n² est multiple de 4, sinon n − 1 et n + 1 sont pairs : multiple de 3 et de 4"],
-    ["le produit de quatre entiers consécutifs", 24, "n(n + 1)(n + 2)(n + 3)", "1 · 2 · 3 · 4 = 24", "parmi quatre entiers consécutifs, il y a un multiple de 4, un autre nombre pair et un multiple de 3 : le produit est divisible par 4 · 2 · 3 = 24"],
+    ["la différence des carrés de deux nombres impairs consécutifs", 8, "(2n + 3)^2 - (2n + 1)^2 = 8n + 8 = 8(n + 1)", "pour \\(n = 0\\), on obtient \\(9 - 1 = 8\\)", "\\(8(n + 1)\\) est toujours un multiple de 8"],
+    ["la différence des carrés de deux nombres pairs consécutifs", 4, "(2n + 2)^2 - (2n)^2 = 8n + 4 = 4(2n + 1)", "pour \\(n = 0\\), on obtient \\(4 - 0 = 4\\)", "\\(4(2n + 1)\\) est un multiple de 4, et \\(2n + 1\\) est impair"],
+    ["le nombre n^3 - n (n entier)", 6, "n^3 - n = (n - 1)n(n + 1)", "pour \\(n = 2\\), on obtient 6", "parmi trois entiers consécutifs, il y a un nombre pair et un multiple de 3"],
+    ["le produit de trois entiers consécutifs", 6, "n(n + 1)(n + 2)", "\\(1 \\cdot 2 \\cdot 3 = 6\\)", "parmi trois entiers consécutifs, il y a un nombre pair et un multiple de 3"],
+    ["le nombre (2n + 1)^2 - 1 (n entier)", 8, "(2n + 1)^2 - 1 = 4n(n + 1)", "pour \\(n = 1\\), on obtient 8", "\\(n(n + 1)\\) est pair, donc \\(4n(n + 1)\\) est un multiple de 8"],
+    ["le nombre n^2(n^2 - 1) (n entier)", 12, "n^2(n^2 - 1) = n \\cdot (n - 1)n(n + 1)", "pour \\(n = 2\\), on obtient 12", "\\((n - 1)n(n + 1)\\) contient un multiple de 3 ; si \\(n\\) est pair, \\(n^2\\) est multiple de 4, sinon \\(n - 1\\) et \\(n + 1\\) sont pairs : multiple de 3 et de 4"],
+    ["le produit de quatre entiers consécutifs", 24, "n(n + 1)(n + 2)(n + 3)", "\\(1 \\cdot 2 \\cdot 3 \\cdot 4 = 24\\)", "parmi quatre entiers consécutifs, il y a un multiple de 4, un autre nombre pair et un multiple de 3 : le produit est divisible par \\(4 \\cdot 2 \\cdot 3 = 24\\)"],
   ];
   const DA = {
     1: [
@@ -355,7 +355,7 @@
         if (v === "9") return QX("Critère de divisibilité par 9 : on écrit un nombre de trois chiffres " + M("N = 100a + 10b + c") + ". Complète : " + M("N - (a + b + c) = 9\\,(\\ldots)") + ".", "11*a+b",
           M("N - (a + b + c) = 99a + 9b = 9(11a + b)") + " : " + M("N") + " et la somme de ses chiffres ont le même reste dans la division par 9 (et par 3).",
           { ctx: "critere-9", guide: [GX("Calcule " + M("N - (a + b + c)") + " réduit.", "99*a+9*b", M("99a + 9b") + "."), GX("Mets 9 en évidence.", "11*a+b", M("9(11a + b)") + ".")],
-            traps: [TX("11*a+b+c", "Le c s'annule : 100a + 10b + c − a − b − c."), TX("99*a+9*b", "Il faut mettre 9 en évidence.")] });
+            traps: [TX("11*a+b+c", "Le \\(c\\) s'annule : \\(100a + 10b + c - a - b - c\\)."), TX("99*a+9*b", "Il faut mettre 9 en évidence.")] });
         if (v === "11") return QX("Démontre : « un nombre de deux chiffres plus son renversé est un multiple de 11 ». Avec " + M("10a + b") + " et " + M("10b + a") + ", complète : " + M("(10a + b) + (10b + a) = 11\\,(\\ldots)") + ".", "a+b",
           M("11a + 11b = 11(a + b)") + ".", { ctx: "critere-11", guide: [GX("Somme réduite ?", "11*a+11*b", M("11a + 11b") + "."), GX("Mets 11 en évidence.", "a+b", M("11(a + b)") + ".")], traps: [TX("11*a+11*b", "Il faut mettre 11 en évidence."), TX("10*a+b", "Additionne les deux nombres.")] });
         return QX("Critère de divisibilité par 7 : on écrit " + M("N = 10k + m") + " (" + M("k") + " dizaines, " + M("m") + " unités) et on suppose " + M("k + 5m = 7p") + ". Alors " + M("k = 7p - 5m") + ". Complète : " + M("N = 7\\,(\\ldots)") + ".", "10*p-7*m",
@@ -485,8 +485,8 @@
   const PROBS = {
     tradalg: [
       () => { const n = ri(6, 40), S = 6 * n + 9;
-        return P("Trois nombres impairs consécutifs ont pour somme " + S + ". On note 2n + 1 le plus petit.", [["a) Coefficient de n dans la somme réduite", 6], ["b) Terme constant de la somme réduite", 9], ["c) Le plus petit des trois nombres", 2 * n + 1], ["d) Le plus grand des trois nombres", 2 * n + 5]],
-          ["(2n + 1) + (2n + 3) + (2n + 5) = 6n + 9.", "6n + 9 = " + S + " donne n = " + n + "."], "a) et b) " + M("6n + 9") + " ; c) " + M("n = " + n) + ", le plus petit vaut " + M(2 * n + 1) + " ; d) " + M(2 * n + 5) + "."); },
+        return P("Trois nombres impairs consécutifs ont pour somme " + S + ". On note " + M("2n + 1") + " le plus petit.", [["a) Coefficient de " + M("n") + " dans la somme réduite", 6], ["b) Terme constant de la somme réduite", 9], ["c) Le plus petit des trois nombres", 2 * n + 1], ["d) Le plus grand des trois nombres", 2 * n + 5]],
+          ["\\((2n + 1) + (2n + 3) + (2n + 5) = 6n + 9\\).", M("6n + 9 = " + S) + " donne " + M("n = " + n) + "."], "a) et b) " + M("6n + 9") + " ; c) " + M("n = " + n) + ", le plus petit vaut " + M(2 * n + 1) + " ; d) " + M(2 * n + 5) + "."); },
       () => { const d = pk([6, 7, 8, 9]), r = ri(2, d - 2), q = ri(5, 15), N = d * q + r;
         return P("Un entier N laisse un reste " + r + " dans la division par " + d + " : N = " + d + "k + " + r + ". Exemple : N = " + N + ".", [["a) Quotient k pour N = " + N, q], ["b) Reste de N + 1 dans la division par " + d, r + 1], ["c) Reste de 3N dans la division par " + d, (3 * r) % d], ["d) Reste de N² dans la division par " + d, (r * r) % d]],
           ["N + 1 = " + d + "k + " + (r + 1) + ".", "3N = " + 3 * d + "k + " + 3 * r + " ; N² = " + d + "(…) + " + r * r + "."], "a) " + M(N + " = " + d + " \\cdot " + q + " + " + r) + " ; b) " + M(d + "k + " + (r + 1)) + " : reste " + M(r + 1) + " ; c) reste de " + M(3 * r) + " : " + M((3 * r) % d) + " ; d) reste de " + M(r * r) + " : " + M((r * r) % d) + "."); },
@@ -509,11 +509,11 @@
     ],
     implication: [
       () => { const b = pk([3, 4, 6]), a = b * pk([2, 3]), N = ri(40, 90);
-        return P("Soit n un entier ≥ 1 et l'implication « si n est un multiple de " + a + ", alors n est un multiple de " + b + " ».", [["a) Combien sont vraies parmi l'implication, sa réciproque et sa contraposée ?", 2], ["b) Plus petit contre-exemple n > 0 à la réciproque", b], ["c) Combien de contre-exemples à la réciproque de 1 à " + N + " ?", Math.floor(N / b) - Math.floor(N / a)]],
+        return P("Soit " + M("n") + " un entier " + M("\\ge 1") + " et l'implication « si " + M("n") + " est un multiple de " + a + ", alors " + M("n") + " est un multiple de " + b + " ».", [["a) Combien sont vraies parmi l'implication, sa réciproque et sa contraposée ?", 2], ["b) Plus petit contre-exemple " + M("n > 0") + " à la réciproque", b], ["c) Combien de contre-exemples à la réciproque de 1 à " + N + " ?", Math.floor(N / b) - Math.floor(N / a)]],
           ["L'implication et sa contraposée sont vraies ensemble.", "Contre-exemples à la réciproque : multiples de " + b + " qui ne sont pas multiples de " + a + "."], "a) 2 (la réciproque est fausse) ; b) " + M(b) + " ; c) " + M(Math.floor(N / b) + " - " + Math.floor(N / a) + " = " + (Math.floor(N / b) - Math.floor(N / a))) + "."); },
       () => { const N = ri(30, 70); let c1 = 0, c2 = 0; for (let n = 1; n <= N; n++) { if (n % 2 === 0 && n % 4 !== 0) c1++; if (n % 4 === 0) c2++; }
         return P("Pour n de 1 à " + N + ", on étudie l'implication « si n est pair, alors n est un multiple de 4 ».", [["a) Nombre de n pour lesquels l'hypothèse est vraie", Math.floor(N / 2)], ["b) Nombre de n pour lesquels l'implication est fausse", c1], ["c) Combien de n vérifient l'hypothèse de la réciproque (multiples de 4) ?", c2]],
-          ["Elle est fausse quand n est pair et pas multiple de 4.", "Réciproque : si n est multiple de 4, alors n est pair."], "a) " + M(Math.floor(N / 2)) + " ; b) " + M(c1) + " (n = 2, 6, 10…) ; c) " + M(c2) + " (les multiples de 4)."); },
+          ["Elle est fausse quand " + M("n") + " est pair et pas multiple de 4.", "Réciproque : si " + M("n") + " est multiple de 4, alors " + M("n") + " est pair."], "a) " + M(Math.floor(N / 2)) + " ; b) " + M(c1) + " (" + M("n = 2, 6, 10\\ldots") + ") ; c) " + M(c2) + " (les multiples de 4)."); },
     ],
   };
 

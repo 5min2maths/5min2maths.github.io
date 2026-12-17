@@ -810,8 +810,8 @@
       for (let i = 0; i <= 60; i++) { const x = a + ((b - a) * i) / 60, y = (x - h) ** 2 + k; if (y >= YB - 0.5) P.push(X(x).toFixed(1) + "," + Y(y).toFixed(1)); }
       return `<polyline points="${P.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${dash ? ' stroke-dasharray="7 5"' : ""}/>`; };
     set("f2formes", {
-      predict: { q: "(x − 2)² + 3 a pour sommet…", choices: ["(2 ; 3)", "(−2 ; 3)", "(3 ; 2)"], good: 0, why: "Forme canonique a(x − h)² + k : sommet (h ; k) = (2 ; 3)." },
-      defis: ["Tire le sommet de la parabole bleue pour la poser exactement sur la parabole pointillée y = x² − 8x + 20.", "Même chose avec y = x² + 6x + 5.", "Place le sommet pour que la parabole coupe l'axe des x en 1 et en 5."],
+      predict: { q: "\\((x - 2)^2 + 3\\) a pour sommet…", choices: ["(2 ; 3)", "(−2 ; 3)", "(3 ; 2)"], good: 0, why: "Forme canonique \\(a(x - h)^2 + k\\) : sommet \\((h\\,;\\,k) = (2\\,;\\,3)\\)." },
+      defis: ["Tire le sommet de la parabole bleue pour la poser exactement sur la parabole pointillée \\(y = x^2 - 8x + 20\\).", "Même chose avec \\(y = x^2 + 6x + 5\\).", "Place le sommet pour que la parabole coupe l'axe des \\(x\\) en 1 et en 5."],
       play: manipLesson({ W: 320, H: 226, aria: "parabole dont on déplace le sommet",
         note: "Glisse le sommet S (ou flèches du clavier) : toute la parabole se déplace sans changer de forme. Sous la figure, les deux écritures de la même fonction.",
         init: (s) => ({ S: [[0, 0], [1, 2], [0, -2]][s] }),
@@ -835,7 +835,7 @@
         goal: [(st) => (st.S[0] === 4 && st.S[1] === 4 ? "Les deux paraboles coïncident : x² − 8x + 20 = (x − 4)² + 4. Sommet (4 ; 4) : h = 8 ÷ 2 et k = 20 − 4²." : ""),
           (st) => (st.S[0] === -3 && st.S[1] === -4 ? "x² + 6x + 5 = (x + 3)² − 4 : sommet (−3 ; −4). Avec h = −3, (x − h)² s'écrit (x + 3)²." : ""),
           (st) => (st.S[0] === 3 && st.S[1] === -4 ? "(x − 3)² − 4 = x² − 6x + 5 = (x − 1)(x − 5) : le sommet est au milieu des zéros (x = 3), et f(3) = −4." : "")],
-        ask: [{ q: "Sans la figure : x² − 10x + 27 = (x − h)² + k. Tape k.", ans: 2, ok: "h = 10 ÷ 2 = 5 ; (x − 5)² = x² − 10x + 25, donc k = 27 − 25 = 2.", no: "h est la moitié de 10 ; développe (x − h)² et compare sa constante à 27." },
+        ask: [{ q: "Sans la figure : \\(x^2 - 10x + 27 = (x - h)^2 + k\\). Tape \\(k\\).", ans: 2, ok: "\\(h = 10 \\div 2 = 5\\) ; \\((x - 5)^2 = x^2 - 10x + 25\\), donc \\(k = 27 - 25 = 2\\).", no: "\\(h\\) est la moitié de 10 ; développe \\((x - h)^2\\) et compare sa constante à 27." },
           { q: "Développe (x + 2)² − 7 : tape la constante.", ans: -3, ok: "(x + 2)² = x² + 4x + 4 ; 4 − 7 = −3.", no: "(x + 2)² = x² + 4x + 4 : il reste à enlever 7." },
           { q: "La parabole y = (x − 2)² − 9 coupe l'axe des x en −1 et en… ?", ans: 5, ok: "Les zéros sont symétriques autour de x = 2 : 2 − 3 = −1 et 2 + 3 = 5.", no: "Le sommet est au milieu des zéros : −1 est à 3 unités à gauche de 2." }] }),
     });

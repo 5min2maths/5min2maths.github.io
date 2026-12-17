@@ -98,7 +98,7 @@
         return QP("Trouve " + M("a") + " et " + M("b") + " pour que la droite " + M("y = ax + b") + " passe par " + M("A(" + x1 + " \\,;\\, " + y1 + ")") + " et " + M("B(" + x2 + " \\,;\\, " + y2 + ")") + ". Réponds « a ; b ».", [a, b],
           "Système " + sys(caT(x1) + "b = " + y1, caT(x2) + "b = " + y2) + " ; on soustrait : " + M((x2 - x1 === 1 ? "" : x2 - x1) + "a = " + (y2 - y1)) + ", " + M("a = " + fT(a)) + ", puis " + M("b = " + fT(b)) + ".",
           { ctx: "droite", guide: [GN("Écris " + M("y = ax + b") + " pour chacun des deux points et élimine " + M("b") + " : que vaut le membre de droite ?", y2 - y1, sys(caT(x1) + "b = " + y1, caT(x2) + "b = " + y2) + " ; on soustrait : " + M((x2 - x1 === 1 ? "" : x2 - x1) + "a = " + (y2 - y1)) + "."), GN("Que vaut " + M("a") + " ?", a, M("a = " + fT(a)) + ".") /* 13.12 (enseignant : « pas à pas qui mâchent le travail », « fausse réussite ») : l'étape ne pose plus le système ni la substitution à la place de l'élève ; ils sont dans le corrigé de l'étape */, GN("Puis " + M("b = " + y1 + " - " + pT(a) + " \\cdot " + pT(x1)) + " = ?", b, M("b = " + fT(b)) + "."), GP("Réponse « a ; b » ?", [a, b], M("y = " + lin(a, b)) + ".")],
-            traps: [TP([b, a], "a (la pente) d'abord, puis b."), TP([(x2 - x1) / (y2 - y1), b], "La pente est (différence des y) ÷ (différence des x).")] }); },
+            traps: [TP([b, a], "\\(a\\) (la pente) d'abord, puis \\(b\\)."), TP([(x2 - x1) / (y2 - y1), b], "La pente est (différence des \\(y\\)) ÷ (différence des \\(x\\)).")] }); },
       () => { const pf = pk([8, 9, 10, 12]), ab = pk([40, 50, 60, 80]), n1 = R.int(4, 9), n2 = n1 + R.int(3, 8);
         return QP("Un club de sport facture un abonnement fixe plus un prix par séance. " + who() + " a payé " + (ab + pf * n1) + " CHF pour " + n1 + " séances ; une amie a payé " + (ab + pf * n2) + " CHF pour " + n2 + " séances. Quel est le prix d'une séance, puis celui de l'abonnement ? Réponds « séance ; abonnement ».", [pf, ab],
           "Avec " + M("s") + " et " + M("f") + " : " + sys(n1 + "s + f = " + (ab + pf * n1), n2 + "s + f = " + (ab + pf * n2)) + ". On soustrait : " + M((n2 - n1) + "s = " + pf * (n2 - n1)) + ", " + M("s = " + pf) + ", puis " + M("f = " + ab) + ".",
@@ -302,7 +302,7 @@
         const y1 = a * x1 + b, y2 = a * x2 + b;
         return QX("Détermine l'expression de la fonction affine " + M("f") + " telle que " + M("f(" + x1 + ") = " + y1) + " et " + M("f(" + x2 + ") = " + y2) + ". Écris " + M("f(x)") + ".", linP(a, b), "Pente " + M("a = \\frac{" + (y2 - y1) + "}{" + (x2 - x1) + "} = " + a) + " ; " + M("b = " + y1 + " - " + pT(a) + " \\cdot " + pT(x1) + " = " + b) + " : " + M("f(x) = " + lin(a, b)) + ".",
           { ctx: "expression", guide: [GN("Pente ?", a, M("a = " + a) + "."), GN("Ordonnée à l'origine " + M("b = f(" + x1 + ") - a \\cdot " + pT(x1)) + " = ?", b, M("b = " + b) + "."), GX(M("f(x)") + " = ?", linP(a, b), M("f(x) = " + lin(a, b)) + ".")],
-            traps: [TX(linP(a, -b), "Attention au signe de b : b = f(x) − a·x."), TX(linP(b, a), "La pente multiplie x ; b est le terme constant.")] }); },
+            traps: [TX(linP(a, -b), "Attention au signe de \\(b\\) : \\(b = f(x) - a x\\)."), TX(linP(b, a), "La pente multiplie \\(x\\) ; \\(b\\) est le terme constant.")] }); },
       () => { const a = nz(-5, 5), b = nz(-8, 8), x = nz(-6, 6), v = a * x + b;
         return QN("Soit " + M("f(x) = " + lin(a, b)) + ". Quel nombre a pour image " + M(v) + " ? (Résous " + M("f(x) = " + v) + ".)", x, M(lin(a, b) + " = " + v) + ", " + M(a + "x = " + (v - b)) + ", " + M("x = " + x) + ".",
           { ctx: "antecedent", guide: [GN(M(a + "x") + " = ? (" + (b < 0 ? "on ajoute " + M(-b) : "on retire " + M(b)) + " des deux côtés)", v - b, /* 14.12 (lecteur critique France 3e ch8) : « on retire −4 » → « on ajoute 4 » */ M(a + "x = " + (v - b)) + "."), GN(M("x") + " = ?", x, M("x = " + x) + ".")], traps: [{ v: a * v + b, m: "On cherche une préimage (le x), pas l'image de " /* 26.11 soir : « préimage » en Suisse (FR_WORDS → antécédent en France) */ + v + "." }, { v: (v + b) / a, m: "Pour isoler ax, " + (b < 0 ? "on ajoute " + M(-b) + " des deux côtés (le terme " + M(b) + " disparaît)." : "on soustrait " + M(b) + " des deux côtés.") }] }); },
@@ -330,7 +330,7 @@
     1: [
       () => { const a = pk([-6, -5, -4, -3, -2, 2, 3, 4, 5, 6]), b = nz(-12, 12), z = -b / a;
         return QN("Détermine le zéro de " + M("f(x) = " + lin(a, b)) + " (fraction acceptée).", z, M(lin(a, b) + " = 0") + " donne " + M("x = " + fT(z)) + ".",
-          { ctx: "zero", guide: [GN(M(a + "x") + " = ? (" + (b < 0 ? "on ajoute " + M(-b) : "on retire " + M(b)) + " des deux côtés)", -b, M(a + "x = " + -b) + "."), GN(M("x") + " = ?", z, M("x = " + fT(z)) + ".")], traps: [{ v: b, m: "Le zéro n'est pas b (l'ordonnée à l'origine) : résous f(x) = 0." }, { v: b / a, m: "Signe : ax = −b, donc x = −b/a." }] }); },
+          { ctx: "zero", guide: [GN(M(a + "x") + " = ? (" + (b < 0 ? "on ajoute " + M(-b) : "on retire " + M(b)) + " des deux côtés)", -b, M(a + "x = " + -b) + "."), GN(M("x") + " = ?", z, M("x = " + fT(z)) + ".")], traps: [{ v: b, m: "Le zéro n'est pas \\(b\\) (l'ordonnée à l'origine) : résous \\(f(x) = 0\\)." }, { v: b / a, m: "Signe : \\(ax = -b\\), donc \\(x = -\\frac{b}{a}\\)." }] }); },
       () => { const v0 = pk([40, 50, 60]), r = pk([4, 5, 8, 10]), x = pk([["Un réservoir contient " + v0 + " L d'eau. Il se vide de " + r + " L par minute : il contient " + M("V(t) = " + v0 + " - " + r + "t") + " litres après " + M("t") + " minutes. Après combien de minutes est-il vide ?", "reservoir"], ["Une bougie mesure " + v0 + " mm et raccourcit de " + r + " mm par heure : " + M("h(t) = " + v0 + " - " + r + "t") + ". Après combien d'heures est-elle entièrement consumée ?", "bougie"]]);
         return QN(x[0], v0 / r, "On résout " + M(v0 + " - " + r + "t = 0") + " : " + M("t = " + fT(v0 / r)) + ".", { ctx: x[1], guide: [GN("On cherche le zéro : " + M(r + "t") + " = ?", v0, M(r + "t = " + v0) + "."), GN(M("t") + " = ?", v0 / r, M("t = " + fT(v0 / r)) + ".")], traps: [{ v: v0 * r, m: "On divise " + v0 + " par " + r + "." }] }); },
       () => { const a = R.int(2, 6), z = R.int(-6, 6);
@@ -402,7 +402,7 @@
         if (lo > 6 || lo < 1) return null;
         return QS(who() + " a obtenu " + notes.map((n) => N(n).replace("{,}", ",")).join(" et ") + ". Quelles notes " + M("x") + " (entre 1 et 6) au 3e test lui donnent une moyenne d'au moins " + N(m0).replace("{,}", ",") + " ?" + ANS, [I], M("\\frac{" + N(s) + " + x}{3} \\ge " + N(m0)) + " donne " + M("x \\ge " + N(lo)) + " ; avec " + M("x \\le 6") + " : " + M("S = " + SolSet.show([I])) + ".",
           { ctx: "notes", guide: [GN("Il faut " + M(N(s) + " + x \\ge 3 \\cdot " + N(m0)) + ". Note minimale ?", lo, M("x \\ge " + N(lo)) + "."), GSS("Avec la note maximale 6, ensemble des solutions ?", [I], M("S = " + SolSet.show([I])) + ".")],
-            traps: [TS([ivOp(">=", lo)], "La note ne peut pas dépasser 6 : ajoute la condition x ≤ 6.")] }); },
+            traps: [TS([ivOp(">=", lo)], "La note ne peut pas dépasser 6 : ajoute la condition \\(x \\le 6\\).")] }); },
     ],
     3: [
       () => { const a = R.int(-6, 0), b = a + R.int(3, 6), c = R.int(a + 1, b - 1), I = andIv(andIv(ivOp(">", a), ivOp("<=", b)), ivOp(">=", c));
@@ -520,7 +520,7 @@
         const n = unit === "minutes" ? 10 * R.int(3, 25) : unit === "heures" ? R.int(2, 10) : R.int(5, 25), cA = r6(F + pA * n), cB = r6(pB * n);
         let i = 0; const q = txt.replace(/#/g, () => N([F, pA, pB][i++]));
         return Object.assign(P(q, [["a) Coût de A pour " + n + " " + unit + " (CHF)", cA], ["b) Coût de B pour " + n + " " + unit + " (CHF)", cB], ["c) Nombre de " + unit + " pour lequel les deux coûts sont égaux", xe]],
-          ["Écris deux fonctions affines : A(x) = " + N(F).replace("{,}", ",") + " + " + N(pA).replace("{,}", ",") + "x et B(x) = " + N(pB).replace("{,}", ",") + "x.", "c) Résous A(x) = B(x) : les deux droites se coupent."],
+          ["Écris deux fonctions affines : " + M("A(x) = " + N(F) + " + " + N(pA) + "x") + " et " + M("B(x) = " + N(pB) + "x") + ".", "c) Résous " + M("A(x) = B(x)") + " : les deux droites se coupent."],
           "a) " + M(N(F) + " + " + N(pA) + " \\cdot " + n + " = " + N(cA)) + " CHF ; b) " + M(N(pB) + " \\cdot " + n + " = " + N(cB)) + " CHF ; c) " + M(N(F) + " + " + N(pA) + "x = " + N(pB) + "x") + ", " + M(N(r6(pB - pA)) + "x = " + N(F)) + ", " + M("x = " + xe) + " " + unit + "."), { ctx: cx }); },
     ],
     sys3: [

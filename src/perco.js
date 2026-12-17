@@ -759,7 +759,7 @@
       () => { const A = R.int(3, 20), k = pk([-2, -3, 1.5, -1.5, -0.5, 2.5]), v = r6(k * k * A);
         return QN("Une figure a une aire de " + M(A) + " cm². On lui applique une homothétie de rapport " + nT(k) + ". Quelle est l'aire de l'image (en cm²) ?", v,
           "Les longueurs sont multipliées par " + M(fT(Math.abs(k))) + ", les aires par " + M("k^2 = " + fT(k * k)) + " : " + M(A + " \\cdot " + fT(k * k) + " = " + fT(v)) + " cm².",
-          { ctx: "hom-aire", guide: [GR(M("k^2") + " ?", r6(k * k), M("(" + fT(k) + ")^2 = " + fT(k * k)) + "."), GR("Aire de l'image ?", v, M(fT(v)) + " cm².")], traps: [TR(r6(k * A), "Une aire est multipliée par k², et elle n'est jamais négative."), TR(r6(Math.abs(k) * A), "Les aires sont multipliées par k², pas par |k|."), TR(-v, "Un carré est toujours positif : (" + dS(k) + ")² = " + dS(k * k) + ".")] }); },
+          { ctx: "hom-aire", guide: [GR(M("k^2") + " ?", r6(k * k), M("(" + fT(k) + ")^2 = " + fT(k * k)) + "."), GR("Aire de l'image ?", v, M(fT(v)) + " cm².")], traps: [TR(r6(k * A), "Une aire est multipliée par \\(k^2\\), et elle n'est jamais négative."), TR(r6(Math.abs(k) * A), "Les aires sont multipliées par \\(k^2\\), pas par \\(|k|\\)."), TR(-v, "Un carré est toujours positif : " + M("(" + dec(k) + ")^2 = " + dec(k * k)) + ".")] }); },
     ],
   };
   // volcone : cône et sphère (31-SO2, 11e) : solides de révolution, sphère et boule, sections, génératrice.

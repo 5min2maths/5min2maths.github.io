@@ -206,8 +206,8 @@
     ACTIVE.sysineq = {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "On résout chaque inéquation, on représente les solutions sur une même droite graduée et on garde la partie commune (l'intersection). Crochet fermé pour ≤ et ≥ (borne comprise), ouvert pour < et >.", exemple: ["\\(x > 2\\) et \\(x \\le 5\\) : \\(S = \\,]2 \\,;\\, 5]\\).", "\\(2x - 1 > 3\\) et \\(x + 4 \\le 9\\) : \\(x > 2\\) et \\(x \\le 5\\).", "\\(-2x > 4\\) donne \\(x < -2\\) (sens retourné)."] },
-      predict: { q: "x > 2 et x ≤ 5. Le nombre 5 est-il solution ?", choices: ["Oui", "Non"], good: 0, why: "5 > 2 et 5 ≤ 5 : les deux conditions sont vraies. Le crochet est fermé en 5 : S = ]2 ; 5]." },
-      defis: ["Système x > −1 et x ≤ 4 : place les deux crochets de l'ensemble des solutions.", "Système 2x − 1 > 3 et x + 4 ≤ 9 : résous chaque ligne, puis pose les crochets.", "Système −2x > 4 et x ≥ −5 : attention au sens de la première ligne."],
+      predict: { q: "\\(x > 2\\) et \\(x \\le 5\\). Le nombre 5 est-il solution ?", choices: ["Oui", "Non"], good: 0, why: "\\(5 > 2\\) et \\(5 \\le 5\\) : les deux conditions sont vraies. Le crochet est fermé en 5 : \\(S = \\left]2\\,;\\,5\\right]\\)." },
+      defis: ["Système \\(x > -1\\) et \\(x \\le 4\\) : place les deux crochets de l'ensemble des solutions.", "Système \\(2x - 1 > 3\\) et \\(x + 4 \\le 9\\) : résous chaque ligne, puis pose les crochets.", "Système \\(-2x > 4\\) et \\(x \\ge -5\\) : attention au sens de la première ligne."],
       play: manip({ W: 320, H: 150,
         note: "Glisse les deux crochets. Touche un crochet (sans le déplacer) pour l'ouvrir ou le fermer : [ inclut la borne, ] l'exclut.",
         init: () => ({ L: -6, Lc: true, R: 6, Rc: true }),

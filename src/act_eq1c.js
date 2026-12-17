@@ -140,8 +140,8 @@
       play: balance([[1 / 2 + 1 / 3, 0, 0, 5, "x/2 + x/3 = 5"], [1 / 4, -1, 1 / 6, 0, "x/4 − 1 = x/6"], [1 / 2, 1 / 2, 1 / 3, 1, "(x + 1)/2 = (x − 3)/3 + 2"]]),
     },
     eqspec: {
-      predict: { q: "3x + 1 = 3x + 4 : combien de solutions ?", choices: ["Une : x = 0", "Aucune", "Une infinité"], good: 1, why: "Quel que soit x, le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution." },
-      defis: ["Résous 2x + 3 = 2x + 5.", "Résous 3(x + 1) = 3x + 3.", "Résous 4x + 1 = x + 1 (attention : les x ne disparaissent pas)."],
+      predict: { q: "\\(3x + 1 = 3x + 4\\) : combien de solutions ?", choices: ["Une : \\(x = 0\\)", "Aucune", "Une infinité"], good: 1, why: "Quel que soit \\(x\\), le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution." },
+      defis: ["Résous \\(2x + 3 = 2x + 5\\).", "Résous \\(3(x + 1) = 3x + 3\\).", "Résous \\(4x + 1 = x + 1\\) (attention : les \\(x\\) ne disparaissent pas)."],
       play: balance([[2, 3, 2, 5], [3, 3, 3, 3, "3(x + 1) = 3x + 3"], [4, 1, 1, 1, "4x + 1 = x + 1", "x = 0 : c'est une vraie solution, pas « aucune solution »."]]),
     },
     formule: {
@@ -203,7 +203,7 @@
       /* 16.12 (/contenu curseurs ; « pas de curseur +/− qui fait tâtonner ») : c n'est plus réglé par − / + : on glisse la
          parabole y = x² − 4x + c vers le haut ou le bas par son sommet (c décale la courbe) ; on voit Δ et les points
          communs avec l'axe changer ensemble. */
-      defis: ["Glisse la parabole pour que l'équation ait exactement une solution.", "Glisse-la pour qu'elle n'en ait aucune.", "Place-la avec c négatif : combien de solutions ?"],
+      defis: ["Glisse la parabole pour que l'équation ait exactement une solution.", "Glisse-la pour qu'elle n'en ait aucune.", "Place-la avec \\(c\\) négatif : combien de solutions ?"],
       play: (() => {
         const gx = (x) => 160 + (x - 2) * 34, gy = (y) => 90 - y * 7;
         const o = { W: 320, H: 182, aria: "parabole y = x² − 4x + c à glisser par son sommet",
@@ -259,20 +259,20 @@
     eq3: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "On ramène tout à gauche, on met en évidence \\(x\\), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.", exemple: ["\\(x^3 - 4x = 0\\), \\(x(x - 2)(x + 2) = 0\\) : \\(-2\\), \\(0\\), \\(2\\).", "\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\)."] },
-      predict: { q: "x³ − 4x = 0 : combien de solutions au plus ?", choices: ["1", "2", "3"], good: 2, why: "x(x − 2)(x + 2) = 0 : trois facteurs, trois solutions : −2, 0 et 2." },
-      defis: ["Trouve une solution positive de x³ − 4x = 0.", "Trouve une solution négative.", "Trouve la troisième."],
+      predict: { q: "\\(x^3 - 4x = 0\\) : combien de solutions au plus ?", choices: ["1", "2", "3"], good: 2, why: "\\(x(x - 2)(x + 2) = 0\\) : trois facteurs, trois solutions : −2, 0 et 2." },
+      defis: ["Trouve une solution positive de \\(x^3 - 4x = 0\\).", "Trouve une solution négative.", "Trouve la troisième."],
       play: hunt({ start: 1, min: -4, max: 4, show: (x) => `<div class="act-out">${nb(x)}³ − 4 · ${nb(x)} = ${nb(x ** 3)} − ${nb(4 * x).replace("−", "(−") + (x < 0 ? ")" : "")} = <b>${nb(x ** 3 - 4 * x)}</b></div>`,
         wins: [(x) => (x > 0 && x ** 3 === 4 * x ? "x = 2 : 8 − 8 = 0." : null), (x) => (x < 0 && x ** 3 === 4 * x ? "x = −2 : −8 + 8 = 0." : null), (x) => (x === 0 ? "x = 0 : x(x − 2)(x + 2) = 0 a trois solutions." : null)] }),
     },
     bicarre: {
-      predict: { q: "x⁴ − 5x² + 4 = 0. Si l'on pose X = x², l'équation devient…", choices: ["X² − 5X + 4 = 0", "X⁴ − 5X + 4 = 0", "X − 5X + 4 = 0"], good: 0, why: "x⁴ = (x²)² = X². C'est une équation du 2e degré en X : X = 1 ou X = 4." },
-      defis: ["Trouve une solution x de x⁴ − 5x² + 4 = 0.", "Trouve une solution x de valeur absolue différente.", "Trouve les quatre solutions."],
+      predict: { q: "\\(x^4 - 5x^2 + 4 = 0\\). Si l'on pose \\(X = x^2\\), l'équation devient…", choices: ["\\(X^2 - 5X + 4 = 0\\)", "\\(X^4 - 5X + 4 = 0\\)", "\\(X - 5X + 4 = 0\\)"], good: 0, why: "\\(x^4 = (x^2)^2 = X^2\\). C'est une équation du 2e degré en \\(X\\) : \\(X = 1\\) ou \\(X = 4\\)." },
+      defis: ["Trouve une solution \\(x\\) de \\(x^4 - 5x^2 + 4 = 0\\).", "Trouve une solution x de valeur absolue différente.", "Trouve les quatre solutions."],
       play: hunt({ start: 0, min: -3, max: 3, show: (x) => `<div class="act-out">X = x² = <b>${sq(x)}</b><br>X² − 5X + 4 = ${sq(x * x)} − ${nb(5 * x * x)} + 4 = <b>${nb(x ** 4 - 5 * x * x + 4)}</b><br>${x ** 4 - 5 * x * x + 4 === 0 ? "<b>Solution ✓</b>" : "Pas une solution"}</div>`, note: "Chaque valeur de X positive donne deux x opposés.",
         wins: [(x, s) => (x ** 4 - 5 * x * x + 4 === 0 ? (s.add(x), "x = " + nb(x) + " : X = " + sq(x) + ".") : null), (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return [...s].some((u) => Math.abs(u) !== Math.abs(x)) && x ** 4 - 5 * x * x + 4 === 0 ? "Deux valeurs de X : 1 et 4." : null; }, (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return s.size === 4 ? "Quatre solutions : −2, −1, 1, 2 (X = 1 et X = 4 en donnent deux chacune)." : null; }] }),
     },
     eqirr: {
-      predict: { q: "√(x + 3) = x − 3. En élevant au carré, on trouve x = 6 ou x = 1. Les deux conviennent-elles ?", choices: ["Oui", "Non, seulement 6", "Non, seulement 1"], good: 1, why: "Pour 1 : √4 = 2, mais x − 3 = −2. Une racine n'est jamais négative : 1 est une solution « parasite »." },
-      defis: ["Trouve x tel que √(x + 7) = x + 1.", "Trouve un x tel que les carrés soient égaux mais pas les deux membres.", "Trouve x tel que √(x + 7) = 4."],
+      predict: { q: "\\(\\sqrt{x + 3} = x - 3\\). En élevant au carré, on trouve \\(x = 6\\) ou \\(x = 1\\). Les deux conviennent-elles ?", choices: ["Oui", "Non, seulement 6", "Non, seulement 1"], good: 1, why: "Pour 1 : \\(\\sqrt{4} = 2\\), mais \\(x - 3 = -2\\). Une racine n'est jamais négative : 1 est une solution « parasite »." },
+      defis: ["Trouve \\(x\\) tel que \\(\\sqrt{x + 7} = x + 1\\).", "Trouve un \\(x\\) tel que les carrés soient égaux mais pas les deux membres.", "Trouve \\(x\\) tel que \\(\\sqrt{x + 7} = 4\\)."],
       play: hunt({ start: 0, min: -7, max: 12, show: (x) => `<div class="act-out">Membre de gauche : √(x + 7) = <b>${nb(+Math.sqrt(x + 7).toFixed(3))}</b><br>Membre de droite : x + 1 = <b>${nb(x + 1)}</b><br><span class="small muted">Au carré, à gauche : x + 7 = ${nb(x + 7)}<br>Au carré, à droite : (x + 1)² = ${sq(x + 1)}</span></div>`,
         wins: [(x) => (Math.sqrt(x + 7) === x + 1 ? "x = 2 : √9 = 3 = 2 + 1." : null), (x) => (x + 7 === (x + 1) ** 2 && Math.sqrt(x + 7) !== x + 1 ? "x = −3 : 4 = 4 au carré, mais √4 = 2 ≠ −2. Le carré a « oublié » le signe : on vérifie toujours." : null), (x) => (Math.sqrt(x + 7) === 4 ? "x = 9 : x + 7 = 16." : null)] }),
     },

@@ -420,7 +420,7 @@
     utemps: "Le temps se compte par 60 : 1 h = 60 min, 1 min = 60 s. 1,5 h = 1 h 30 min, pas 1 h 50.",
     ucomp: "Convertis chaque unité séparément : combien de mètres en une heure ? puis en une seconde ? (km/h → m/s : divise par 3,6.)",
     vitesse: "\\(v = d \\div t\\), \\(d = v \\cdot t\\), \\(t = d \\div v\\). Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
-    gquot: "Masse volumique : ρ = m ÷ V (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
+    gquot: "Masse volumique : \\(\\rho = m \\div V\\) (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     utemps: ["Convertir des durées (h, min, s)", "Passer des heures décimales aux minutes", "Calculer une durée, écrire en h min s"],

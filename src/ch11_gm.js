@@ -691,7 +691,7 @@ indicesForme("volmanq", {
   "cyl": "Volume = aire de la base fois hauteur : calcule l'aire du disque (garde π), puis cherche la hauteur.",
   "base-donnee": "Volume = aire de la base fois hauteur : la hauteur est ce qui multiplie l'aire de base pour donner le volume.",
   "isoler": "h est multiplié par π r² : pour l'isoler, divise les deux membres par π r².",
-  "cone": "Écris la formule du volume du cône avec les valeurs connues, puis isole r².",
+  "cone": "Écris la formule du volume du cône avec les valeurs connues, puis isole \\(r^2\\).",
   "pyr": "Calcule l'aire de la base, puis écris la formule du volume de la pyramide et isole la hauteur.",
   "boite": "Convertis d'abord le volume en cm³ (1 L = 1000 cm³), puis divise par l'aire de la base.",
   "boule": "Écris la formule du volume de la boule avec la valeur connue, puis isole \\(r^3\\).",
