@@ -114,7 +114,7 @@
       () => { const [a, h, c] = trip(29);
         return Qv("Un triangle isocèle a deux côtés de " + M(c) + " cm et une base de " + M(2 * a) + " cm. Calcule la hauteur relative à la base (en cm).", h, "La hauteur coupe la base en deux segments de " + M(a) + " cm : " + M("h^2 = " + c + "^2 - " + a + "^2 = " + h * h) + ", donc " + M("h = " + h) + " cm.",
           { ctx: "isocele", fig: GF.isoH(2 * a, c, { lb: 2 * a + " cm", ls: c + " cm", lh: "h" }), guide: [GS("La hauteur coupe la base en son milieu. Demi-base ?", a, M(2 * a + " : 2 = " + a) + " cm."), GS(M("h^2 = " + c + "^2 - " + a + "^2") + " = ?", h * h, M(h * h) + "."), GS(M("h") + " = ?", h, M(h) + " cm.")],
-            traps: [TR(c > 2 * a ? Math.sqrt(c * c - 4 * a * a) : NaN, "La hauteur coupe la base en deux : on utilise la demi-base " + M(a) + "."), TR(Math.sqrt(c * c + a * a), "Le côté " + M(c) + " est l'hypoténuse : on soustrait.")] }); },
+            traps: [TR(c > 2 * a ? Math.sqrt(c * c - 4 * a * a) : NaN, "Tu as pris la base entière : la hauteur coupe la base en deux, on utilise sa moitié."), TR(Math.sqrt(c * c + a * a), "Le côté " + M(c) + " est l'hypoténuse : on soustrait.")] }); },
     ],
     2: [
       () => { const [a, b, c, d] = pk(QUAD);
@@ -394,7 +394,7 @@
       () => { const a = pk([6, 8, 10, 12]), r = pk([1, 2, 3].filter((x) => 2 * x < a)), V = a ** 3 - Math.PI * r * r * a;
         return Qv("On perce un trou cylindrique de rayon " + M(r) + " cm de part en part dans un cube d'arête " + M(a) + " cm (perpendiculairement à une face). Calcule le volume restant (en cm³, arrondi à l'unité).", V, M(a + "^3 - \\pi \\cdot " + r + "^2 \\cdot " + a + " \\approx " + a ** 3 + " - " + N(rd(Math.PI * r * r * a, 0.01)) + " \\approx " + N(rd(V, 1))) + " cm³.",
           { round: 1, ctx: "cubetrou", fig: FIG.cubeHole(a + " cm", "r = " + r + " cm", r / a) /* 10.12 (planche figures) : unité comme les autres cotes */, guide: [GS("Volume du cube ?", a ** 3, M(a ** 3) + " cm³."), GS("Volume du trou (au centième) ?", Math.PI * r * r * a, M("\\pi \\cdot " + r * r + " \\cdot " + a + " \\approx " + N(rd(Math.PI * r * r * a, 0.01))) + " cm³.", 0.01), GS("Volume restant (à l'unité) ?", V, M(N(rd(V, 1))) + " cm³.", 1)],
-            traps: [TR(a ** 3 - Math.PI * 4 * r * r * a, "Le rayon est " + M(r) + " : l'aire du disque est " + M("\\pi \\cdot " + r * r) + "."), TR(a ** 3, "Il faut retirer le volume du trou.")] }); },
+            traps: [TR(a ** 3 - Math.PI * 4 * r * r * a, "Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."), TR(a ** 3, "Il faut retirer le volume du trou.")] }); },
     ],
     3: [
       () => { const r = 3 * R.int(1, 2), h = 3 * R.int(2, 4), K = r * r * h / 3 + 2 * r ** 3 / 3;

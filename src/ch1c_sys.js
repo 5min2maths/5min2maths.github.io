@@ -79,7 +79,7 @@
         const r1 = a * X + b * Y, r2 = c * X + e * Y;
         return QP("Résous " + sys(lhs([a, b]) + " = " + fT(r1), lhs([c, e]) + " = " + fT(r2)) + ". Réponds « x ; y » (fractions acceptées).", [X, Y], "Par combinaison : " + M("x = " + fT(X)) + " et " + M("y = " + Y) + ".",
           { ctx: "fraction", guide: [GN("Pour éliminer " + M("x") + ", tu multiplies la 1re équation par " + M(pT(c)) + ". Par quel nombre multiplies-tu la 2e avant de la soustraire ?", a, "Par " + M(pT(a)) + " : les deux termes en " + M("x") + " deviennent " + M(a * c + "x") + "."), GN("Après la soustraction, coefficient de " + M("y") + " ?", b * c - e * a, M((b * c - e * a) + "y = " + fT(r1 * c - r2 * a)) + "."), GN(M("y") + " = ?", Y, M("y = " + Y) + "."), GN("Remplace : " + M("x") + " = ? (fraction)", X, M("x = " + fT(X)) + "."), GP("Solution « x ; y » ?", [X, Y], pairT([X, Y]) + ".")],
-            traps: [TP([Math.round(X), Y], "La valeur de x n'est pas entière : garde la fraction " + M(fT(X)) + ".")] }); },
+            traps: [TP([Math.round(X), Y], "Tu as arrondi : la valeur de x n'est pas entière, garde-la sous forme de fraction.")] }); },
       () => { const x = nz(-4, 6), y = nz(-4, 6), k = R.int(2, 3); let a, b, c; do { a = R.int(2, 5); b = R.int(1, 4); c = R.int(2, 4); } while (a * (k - c) + b * k === 0); /* 15.12 (recalcul indépendant, sys2-2-12) : système ordonné de déterminant nul (6 tirages sur 96) = infinité de solutions, couple refusé */
         // a x = b y + r1  et  k(x + y) = r2 + c·y  (à réordonner)
         const r1 = a * x - b * y, r2 = k * (x + y) - c * y;
@@ -135,7 +135,7 @@
         return QP("Un bateau parcourt " + d + " km en descendant une rivière en " + M(N(t1)) + " h, et remonte la même distance en " + M(N(t2)) + " h. Quelle est la vitesse du bateau en eau calme, puis celle du courant (en km/h) ? Réponds « bateau ; courant ».", [v, c],
           "En descendant : " + M("v + c = " + d + " : " + N(t1) + " = " + (v + c)) + " ; en remontant : " + M("v - c = " + (v - c)) + ". Donc " + M("v = " + v) + " et " + M("c = " + c) + ".",
           { ctx: "courant", guide: [GN("Vitesse en descendant (" + M("v + c") + ") ?", v + c, M(d + " : " + N(t1) + " = " + (v + c)) + " km/h."), GN("Vitesse en remontant (" + M("v - c") + ") ?", v - c, M(v - c) + " km/h."), GP("Réponse « bateau ; courant » ?", [v, c], v + " km/h et " + c + " km/h.")],
-            traps: [TP([c, v], "Dans l'ordre : le bateau d'abord."), TP([v + c, v - c], "Ce sont les vitesses en descendant et en remontant ; résous le système v + c = " + (v + c) + ", v − c = " + (v - c) + ".")] }); },
+            traps: [TP([c, v], "Dans l'ordre : le bateau d'abord."), TP([v + c, v - c], "Ce sont les vitesses en descendant et en remontant, pas celles du bateau et du courant : écris le système qui les relie, puis résous-le.")] }); },
       () => { const t = R.int(1, 8), u = R.int(t + 1, 9), n = 10 * t + u, s = t + u, sw = 10 * u + t;
         return QN("Un nombre de deux chiffres a une somme des chiffres égale à " + s + ". Si on permute ses chiffres, on obtient un nombre plus grand de " + (sw - n) + ". Quel est ce nombre ?", n,
           "Avec dizaines " + M("d") + " et unités " + M("u") + " : " + sys("d + u = " + s, "(10u + d) - (10d + u) = " + (sw - n)) + ", soit " + M("u - d = " + (u - t)) + ". Donc " + M("u = " + u) + ", " + M("d = " + t) + " : le nombre est " + M(n) + ".",
@@ -781,7 +781,7 @@
       return QN("Le système " + sys(lhs([a, b]) + " = " + r1, lhs([c, e]) + " = " + r2) + " a une solution dans laquelle " + M("y = " + y) + ". Trouve " + M("x") + ", puis contrôle dans la 2e équation.", x,
         "1re équation avec " + M("y = " + y) + " : " + M(a + "x " + sgn(b * y) + " = " + r1) + ", donc " + M(a + "x = " + (r1 - b * y)) + " et " + M("x = " + x) + ". Contrôle : " + M(subT([c, e], x, y) + " = " + r2) + " : le couple " + pairT([x, y]) + " vérifie aussi la 2e équation.",
         { ctx: "couple-complet", guide: [GN("Remplace " + M("y") + " par " + M(y) + " dans la 1re équation : " + M(a + "x " + sgn(b * y) + " = " + r1) + ". Que vaut " + M(a + "x") + " ?", a * x, M(a + "x = " + r1 + " " + sgn(-b * y) + " = " + a * x) + "."), GN(M("x") + " = ?", x, M("x = " + a * x + " \\div " + pT(a) + " = " + x) + ".")],
-          traps: [{ v: (r1 + b * y) / a, m: "Le terme " + M(b + " \\cdot " + pT(y) + " = " + b * y) + " change de signe en passant de l'autre côté." }, { v: r1 - b * y, m: "Il reste à diviser par " + a + "." }, { v: y, m: "On cherche x ; y vaut déjà " + y + "." }] }); }
+          traps: [{ v: (r1 + b * y) / a, m: "Tu as gardé le signe du terme en " + M("y") + " en le passant de l'autre côté : il change de signe." }, { v: r1 - b * y, m: "Il reste à diviser par " + a + "." }, { v: y, m: "On cherche x ; y vaut déjà " + y + "." }] }); }
     return null; };
   const verifFrac = () => { for (let t = 0; t < 40; t++) { const q = pk([2, 3, 4]), x = nz(-5, 5) / q, y = nz(-4, 5), a = q * pk([1, 2, -1]), b = nz(-3, 4), c = q * pk([1, -1, 3]), e = nz(-3, 4); if (Number.isInteger(x) || a * e - b * c === 0) continue;
       const r1 = a * x + b * y, r2 = c * x + e * y, cands = [[x, y], [y, x], [-x, y]], ok = (p) => Math.abs(a * p[0] + b * p[1] - r1) < 1e-9 && Math.abs(c * p[0] + e * p[1] - r2) < 1e-9;
@@ -797,7 +797,7 @@
       return QN("Le couple " + M("(" + x0 + " \\,;\\, c)") + " est solution du système " + sys(a + "x + y = " + c, "x + ky = " + d) + ", où " + M("c") + " et " + M("k") + " sont des nombres inconnus. Trouve " + M("k") + ".", k,
         "Plan : la 1re équation ne contient que " + M("c") + " comme inconnue. " + M(a + " \\cdot " + pT(x0) + " + c = " + c) + ", donc " + M("c = " + y0) + ". Dans la 2e : " + M(x0 + " + k \\cdot " + pT(y0) + " = " + d) + ", " + M(y0 + "k = " + (d - x0)) + ", " + M("k = " + k) + ".",
         { ctx: "verif-param2", guide: [GN("Plan : quelle équation permet de trouver " + M("c") + " seule ? Remplace " + M("x = " + x0) + " et " + M("y = c") + " dans la 1re. " + M("c") + " = ?", y0, M(a * x0 + " + c = " + c + ", c = " + y0) + "."), GN("Puis la 2e avec " + M("x = " + x0) + " et " + M("y = " + y0) + " : " + M("k") + " = ?", k, M(y0 + "k = " + d + " " + sgn(-x0) + " = " + (d - x0) + ", k = " + k) + ".")],
-          traps: [{ v: y0, m: "Ça, c'est c ; on demande k." }, { v: (d + x0) / y0, m: "En passant de l'autre côté, " + x0 + " change de signe." }, { v: (d - x0) / c, m: "y vaut c = " + y0 + ", pas " + c + "." }] }); }
+          traps: [{ v: y0, m: "Ça, c'est c ; on demande k." }, { v: (d + x0) / y0, m: "En passant de l'autre côté, " + x0 + " change de signe." }, { v: (d - x0) / c, m: "Tu as pris c pour y : relis le couple (x ; y) donné, y est sa deuxième coordonnée." }] }); }
     return null; };
   const verifContexte = () => { for (let t = 0; t < 60; t++) { const [lieu, A, B] = pk([["au cinéma", "adulte", "enfant"], ["à la piscine", "adulte", "étudiant"], ["au musée", "adulte", "jeune"], ["au zoo", "adulte", "enfant"], ["au téléphérique", "adulte", "enfant"]]);
       const x = R.int(12, 22), y = R.int(6, x - 3), a1 = R.int(1, 3), b1 = R.int(2, 4), a2 = R.int(2, 4), b2 = R.int(1, 3); if (a1 * b2 === a2 * b1 || a1 === a2) continue;
@@ -951,7 +951,8 @@ indicesForme("sysprob", {
   const simple = (v, D = 9, N = 40) => { const d = den(v); return d >= 1 && d <= D && Math.abs(v * d) <= N; };
   const fr = (v) => simple(v) && !isI(v); // fraction simple, non entière
   const ASK = " Donne toutes les solutions, séparées par « ; » (valeurs exactes).", EX = " (valeur exacte).";
-  const INV = (a, b) => "Fraction à l'envers : " + M(L(a, 0) + " = " + b) + " donne " + M("x = " + frac(b, a)) + " (on divise par le coefficient de " + M("x") + "), pas " + M(frac(a, b)) + ".";
+  /* 17.12 (/contenu, passe pièges qui donnent la réponse) : le message nomme l'erreur sans recopier x = b/a */
+  const INV = (a, b) => "Fraction à l'envers : pour isoler " + M("x") + " dans « a·x = b », on divise b par le coefficient a de " + M("x") + ", pas a par b.";
   const inv = (v) => 1 / v, invS = (vs) => vs.map((v) => (isI(v) || v === 0 ? v : 1 / v));
   const T = (f) => () => { for (let t = 0; t < 60; t++) { const q = f(); if (q) { q.co = [11, 12]; return q; } /* classe exacte posée par Engine.build */ } return null; };
   const xs = (m, n) => M(L(m, 0) + " = " + n);
@@ -973,7 +974,7 @@ indicesForme("sysprob", {
       () => { const a = R.int(2, 7), c = nz(-6, 9), b = nz(-8, 8), d = nz(-15, 15), m = a - c, n = d - a * b, s = n / m; if (!m || !fr(s)) return null;
         return Qv("Résous : " + M(a + "(" + L(1, b) + ") = " + L(c, d)) + EX, s, "On développe : " + M(L(a, a * b) + " = " + L(c, d)) + ", donc " + xs(m, n) + " et " + M("x = " + frac(n, m)) + ".",
           { ctx: "frac-paren", guide: [GS("Développe le membre de gauche. Terme constant ?", a * b, M(a + "(" + L(1, b) + ") = " + L(a, a * b)) + "."), GS("Regroupe : coefficient de " + M("x") + " ?", m, xs(m, n) + "."), GS(M("x") + " = ? (fraction irréductible)", s, M("x = " + frac(n, m)) + ".")],
-            traps: [TV(inv(s), INV(m, n)), TV((d - b) / m, "On multiplie <b>chaque</b> terme de la parenthèse : " + M(a + "(" + L(1, b) + ") = " + L(a, a * b)) + ".")] }); }],
+            traps: [TV(inv(s), INV(m, n)), TV((d - b) / m, "Tu n'as multiplié que le premier terme : on multiplie <b>chaque</b> terme de la parenthèse.")] }); }],
     3: [() => { const a = R.int(2, 6), c = R.int(2, 6), e = nz(-5, 5), b = nz(-7, 7), d = nz(-7, 7), f = nz(-20, 20), m = a - c - e, n = f - a * b - c * d, s = n / m; if (!m || !fr(s)) return null;
         return Qv("Résous : " + M(a + "(" + L(1, b) + ") - " + c + "(" + L(1, -d) + ") = " + L(e, f)) + EX, s, "On développe : " + M(L(a, a * b) + " - " + c + "x + " + c * d + " = " + L(e, f)) + ", donc " + xs(m, n) + " et " + M("x = " + frac(n, m)) + ".",
           { ctx: "frac-paren2", guide: [GS("Développe le membre de gauche. Terme constant ?", a * b + c * d, M(a * b + sgn(c * d) + " = " + (a * b + c * d)) + " : " + M("-" + c + " \\cdot (" + -d + ") = " + c * d) + "."), GS("Regroupe : coefficient de " + M("x") + " ?", m, xs(m, n) + "."), GS(M("x") + " = ? (fraction irréductible)", s, M("x = " + frac(n, m)) + ".")],
@@ -1000,11 +1001,11 @@ indicesForme("sysprob", {
       () => { const [a, c] = pk([[2, 3], [3, 2], [2, 5], [4, 3], [3, 4], [5, 2], [6, 4], [4, 6]]), b = nz(-7, 7), d = nz(-5, 5), Lc = lcm(a, c), p = Lc / a, r = Lc / c, m = p - r, n = Lc * d + r * b, s = n / m; if (!m || !fr(s)) return null;
         return Qv("Résous : " + M("\\frac{x}{" + a + "} - \\frac{" + L(1, b) + "}{" + c + "} = " + d) + EX, s, "On multiplie par " + Lc + " : " + M(L(p, 0) + " - " + r + "(" + L(1, b) + ") = " + Lc * d) + ", soit " + M(L(p - r, -r * b) + " = " + Lc * d) + ", donc " + M("x = " + frac(n, m)) + ".",
           { ctx: "frac-moins", guide: [GS("Multiplie chaque terme par " + Lc + " et développe. Terme constant du membre de gauche ?", -r * b, M("-" + r + "(" + L(1, b) + ") = " + L(-r, -r * b)) + " : le « − » porte sur tout le numérateur."), GS("Coefficient de " + M("x") + " ?", m, xs(m, n) + "."), GS(M("x") + " = ? (fraction irréductible)", s, M("x = " + frac(n, m)) + ".")],
-            traps: [TV(inv(s), INV(m, n)), TV((Lc * d - r * b) / m, "Le « − » devant la fraction porte sur <b>tout</b> le numérateur : " + M("-" + r + "(" + L(1, b) + ") = " + L(-r, -r * b)) + ".")] }); }],
+            traps: [TV(inv(s), INV(m, n)), TV((Lc * d - r * b) / m, "Le « − » devant la fraction porte sur <b>tout</b> le numérateur : tu n'as changé le signe que du premier terme.")] }); }],
     3: [() => { const [c, f] = pk([[2, 3], [3, 4], [2, 5], [4, 6], [3, 5], [6, 4], [4, 3]]), a = R.int(1, 5), b = nz(-7, 7), d = R.int(1, 5), e = nz(-7, 7), g = nz(-4, 4), Lc = lcm(c, f), p = Lc / c, r = Lc / f, m = p * a - r * d, n = Lc * g - p * b - r * e, s = n / m; if (!m || !fr(s)) return null;
         return Qv("Résous : " + M("\\frac{" + L(a, b) + "}{" + c + "} - \\frac{" + L(d, -e) + "}{" + f + "} = " + g) + EX, s, "On multiplie par " + Lc + " : " + M(p + "(" + L(a, b) + ") - " + r + "(" + L(d, -e) + ") = " + Lc * g) + ", soit " + M(L(m, p * b + r * e) + " = " + Lc * g) + ", donc " + M("x = " + frac(n, m)) + ".",
           { ctx: "frac-deuxnum", guide: [GS("Multiplie chaque terme par le dénominateur commun et développe. Terme constant du membre de gauche ?", p * b + r * e, M(p * b + sgn(r * e) + " = " + (p * b + r * e)) + " : " + M("-" + r + " \\cdot (" + -e + ") = " + r * e) + "."), GS("Coefficient de " + M("x") + " ?", m, xs(m, n) + "."), GS(M("x") + " = ? (fraction irréductible)", s, M("x = " + frac(n, m)) + ".")],
-            traps: [TV(inv(s), INV(m, n)), TV((Lc * g - p * b + r * e) / m, "Le « − » devant la 2e fraction porte sur tout son numérateur : " + M("-" + r + "(" + L(d, -e) + ") = " + L(-r * d, r * e)) + ".")] }); },
+            traps: [TV(inv(s), INV(m, n)), TV((Lc * g - p * b + r * e) / m, "Le « − » devant la 2e fraction porte sur tout son numérateur : tu n'as changé le signe que du premier terme.")] }); },
       () => { const [a, b, c] = pk([[2, 3, 4], [2, 3, 6], [3, 4, 6], [2, 5, 10], [2, 4, 5], [3, 4, 12], [4, 6, 3]]), d = nz(-5, 5), Lc = lcm(lcm(a, b), c), m = Lc / a + Lc / b - Lc / c, s = (Lc * d) / m; if (!m || !fr(s)) return null;
         return Qv("Résous : " + M("\\frac{x}{" + a + "} + \\frac{x}{" + b + "} - \\frac{x}{" + c + "} = " + d) + EX, s, "On multiplie par " + Lc + " : " + M(Lc / a + "x + " + Lc / b + "x - " + Lc / c + "x = " + Lc * d) + ", donc " + xs(m, Lc * d) + " et " + M("x = " + frac(Lc * d, m)) + ".",
           { ctx: "frac-trois", guide: [GS("Plus petit dénominateur commun ?", Lc, M(Lc) + "."), GS("Coefficient de " + M("x") + " après réduction ?", m, xs(m, Lc * d) + "."), GS(M("x") + " = ? (fraction irréductible)", s, M("x = " + frac(Lc * d, m)) + ".")],
@@ -1032,11 +1033,11 @@ indicesForme("sysprob", {
     3: [() => { const a = R.int(2, 5), b = nz(-9, 9), c = nz(-8, 8), d = pk([2, 3, -1, -2, 4]), e = nz(-8, 8), r1 = -b / a, r2 = (e - c) / (1 - d); if (!fr(r1) || !simple(r2) || Math.abs(r1 - r2) < 1e-9 || c === e) return null;
         return Qs("Résous : " + M("(" + L(a, b) + ")(" + L(1, c) + ") = (" + L(a, b) + ")(" + L(d, e) + ")") + "." + ASK, [r1, r2], "On ramène à 0 et on met " + M("(" + L(a, b) + ")") + " en évidence : " + M("(" + L(a, b) + ")(" + L(1 - d, c - e) + ") = 0") + ", d'où " + S1(r1) + " ou " + S1(r2) + ".",
           { ctx: "frac-facteurcommun", guide: [GS("Ramène à 0 et mets le facteur commun en évidence : " + M("(" + L(a, b) + ")(\\,?\\,x " + (c - e < 0 ? "- " + (e - c) : "+ " + (c - e)) + ") = 0") + ". Coefficient manquant ?", 1 - d, M("(" + L(1, c) + ") - (" + L(d, e) + ") = " + L(1 - d, c - e)) + "."), GSet("Toutes les solutions ?", [r1, r2], M(tn(r1) + " \\,;\\, " + tn(r2)) + ".")],
-            traps: [TS([r2], "Ne simplifie pas par " + M("(" + L(a, b) + ")") + " : il peut être nul, et tu perds la solution " + S1(r1) + "."), TS(invS([r1, r2]), INV(a, -b))] }); },
+            traps: [TS([r2], "Ne simplifie pas par " + M("(" + L(a, b) + ")") + " : il peut être nul, et tu perds une solution (celle qui l'annule)."), TS(invS([r1, r2]), INV(a, -b))] }); },
       () => { const a = R.int(2, 5), b = nz(-7, 7), c = nz(-9, 9), r1 = -b / a, r2 = (c - b) / a; if (!fr(r1) || !simple(r2) || c === 0) return null;
         return Qs("Résous : " + M("(" + L(a, b) + ")^2 = " + c + "(" + L(a, b) + ")") + "." + ASK, [r1, r2], M("(" + L(a, b) + ")(" + L(a, b - c) + ") = 0") + " : " + S1(r1) + " ou " + S1(r2) + ".",
           { ctx: "frac-carrefacteur", guide: [GS("Ramène à 0 et mets " + M("(" + L(a, b) + ")") + " en évidence : " + M("(" + L(a, b) + ")(" + a + "x + \\,?\\,) = 0"), b - c, M("(" + L(a, b) + ")(" + L(a, b - c) + ") = 0") + "."), GSet("Toutes les solutions ?", [r1, r2], M(tn(r1) + " \\,;\\, " + tn(r2)) + ".")],
-            traps: [TS([r2], "Ne simplifie pas par " + M("(" + L(a, b) + ")") + " : il peut être nul, et tu perds " + S1(r1) + "."), TS(invS([r1, r2]), INV(a, -b))] }); }],
+            traps: [TS([r2], "Ne simplifie pas par " + M("(" + L(a, b) + ")") + " : il peut être nul, et tu perds une solution (celle qui l'annule)."), TS(invS([r1, r2]), INV(a, -b))] }); }],
   };
   // ---------- eq2fact : factoriser ----------
   const EQ2F = {
@@ -1052,11 +1053,11 @@ indicesForme("sysprob", {
         const D = b * b - 4 * p * c;
         return Qs("Résous : " + M(poly([p, b, c]) + " = 0") + "." + ASK, [r1, -r], M(poly([p, b, c]) + " = (" + L(p, q) + ")(" + L(1, r) + ")") + " (ou " + M("\\Delta = " + D) + ") : " + S1(r1) + " ou " + S1(-r) + ".",
           { ctx: "frac-trinome", guide: [GS("Une méthode au choix (factorisation ou discriminant). " + M("\\Delta = b^2 - 4ac") + " = ?", D, M("\\Delta = " + D + " = " + Math.round(Math.sqrt(D)) + "^2") + " : les solutions sont rationnelles."), GSet("Toutes les solutions ?", [r1, -r], M(tn(r1) + " \\,;\\, " + tn(-r)) + ".")],
-            traps: [TS([inv(r1), -r], INV(p, -q)), TS([-r1, r], "Signes : le facteur " + M(L(1, r)) + " s'annule pour " + S1(-r) + ".")] }); },
+            traps: [TS([inv(r1), -r], INV(p, -q)), TS([-r1, r], "Tu t'es trompé de signe : un facteur « x + a » s'annule pour l'opposé de a.")] }); },
       () => { const a = R.int(2, 5), b = nz(-7, 7), c = R.int(1, 9), r1 = (c - b) / a, r2 = (-c - b) / a; if (G(a, b) !== 1 || (!fr(r1) && !fr(r2))) return null; if (!simple(r1) || !simple(r2)) return null;
         return Qs("Résous : " + M("(" + L(a, b) + ")^2 = " + c * c) + "." + ASK, [r1, r2], M(L(a, b) + " = " + c) + " ou " + M(L(a, b) + " = -" + c) + " : " + S1(r1) + " ou " + S1(r2) + ".",
           { ctx: "frac-carreegal", guide: [GS("Un carré vaut " + c * c + " : " + M(L(a, b)) + " vaut " + c + " ou ? (l'autre valeur)", -c, M(L(a, b) + " = \\pm " + c) + "."), GSet("Toutes les solutions ?", [r1, r2], M(tn(r1) + " \\,;\\, " + tn(r2)) + ".")],
-            traps: [TS([r1], "Un carré égal à " + c * c + " : la base vaut " + c + " <b>ou</b> " + M(-c) + "."), TS(invS([r1, r2]), INV(a, c - b))] }); }],
+            traps: [TS([r1], "Tu as oublié le cas négatif : un carré égal à " + c * c + " donne deux valeurs possibles pour la base."), TS(invS([r1, r2]), INV(a, c - b))] }); }],
     3: [() => { const a = R.int(2, 6), b = nz(-8, 8), c = R.int(1, 5), d = nz(-8, 8), r1 = (d - b) / (a - c), r2 = -(b + d) / (a + c); if (a === c || G(a, b) !== 1 || G(c, d) !== 1 || !simple(r1) || !simple(r2) || (!fr(r1) && !fr(r2)) || Math.abs(r1 - r2) < 1e-9) return null;
         return Qs("Résous : " + M("(" + L(a, b) + ")^2 = (" + L(c, d) + ")^2") + "." + ASK, [r1, r2], M("A^2 = B^2") + " donne " + M("A = B") + " ou " + M("A = -B") + " : " + M(L(a, b) + " = " + L(c, d)) + " donne " + S1(r1) + " ; " + M(L(a, b) + " = " + L(-c, -d)) + " donne " + S1(r2) + ".",
           { ctx: "frac-carresegaux", guide: [GS("Cas " + M("A = B") + " : " + M("x") + " = ?", r1, S1(r1) + "."), GS("Cas " + M("A = -B") + " : " + M("x") + " = ?", r2, S1(r2) + "."), GSet("Toutes les solutions ?", [r1, r2], M(tn(r1) + " \\,;\\, " + tn(r2)) + ".")],
@@ -1076,7 +1077,7 @@ indicesForme("sysprob", {
     const Nx = r1 * e - r2 * b;
     return QP("Résous " + sys(...rows) + "." + PAIRF, [x, y], "On multiplie la 1re équation par " + M(e < 0 ? "(" + e + ")" : e) + ", la 2e par " + M(b < 0 ? "(" + b + ")" : b) + " et on soustrait : " + xs(D, Nx) + ", donc " + M("x = " + fT(x)) + " ; puis " + M("y = " + fT(y)) + ". Vérifie dans les deux équations.",
       { ctx: lv === 1 ? "frac-addition" : lv === 2 ? "frac-combin" : "frac-desordre", guide: [GN("Élimine " + M("y") + " (combinaison ou substitution). Que vaut " + M("x") + " ? (fraction acceptée)", x, xs(D, Nx) + ", " + M("x = " + fT(x)) + "."), ...(lv === 1 ? [] : [GN("Remplace dans une équation : " + M("y") + " = ?", y, M("y = " + fT(y)) + ".")]), GP("Solution « x ; y » ?", [x, y], pairT([x, y]) + ".")],
-        traps: [TP([y, x], "x d'abord, puis y."), TP([isI(x) ? x : 1 / x, isI(y) ? y : 1 / y], "Fraction à l'envers : " + M(L(D, 0) + " = " + Nx) + " donne " + M("x = " + fT(x)) + " (on divise par le coefficient)."), TP([Math.round(x), Math.round(y)], "La solution n'est pas entière : garde les fractions.")] }); };
+        traps: [TP([y, x], "x d'abord, puis y."), TP([isI(x) ? x : 1 / x, isI(y) ? y : 1 / y], "Fraction à l'envers : pour isoler " + M("x") + " dans « a·x = b », on divise b par le coefficient a de " + M("x") + ", pas a par b."), TP([Math.round(x), Math.round(y)], "La solution n'est pas entière : garde les fractions.")] }); };
   // ---------- sys3 ----------
   const det3 = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
   const S3 = (lv) => () => { const m = lv === 1 ? [[1, nz(-3, 3), nz(-3, 3)], [0, 1, nz(-3, 3)], [0, 0, pk([2, 3, 4, 5, -2, -3])]]
