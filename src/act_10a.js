@@ -4,6 +4,7 @@
 // GM89–GM97 boîtes, cylindres, contenances). Même moteur que act_ch11c.js (outils recopiés : fichier autonome).
 // Pas de vraie manipulation ici : mode réponse (o.ask), une figure qui réagit après « Vérifier ».
 // Avec π : on demande le nombre devant π (valeur exacte), comme volmanq ; « 12π » tapé est aussi accepté.
+// 17.12 (lecture critique 10e ch. 2, n° 8 ; règle du 12.12 : rien « en fonction de π » en 10e) : disque avec π = 3.
 // L'étape « Retiens » vient de LESSONS[id] (lessons2.js pour disque, gen3.js pour les trois autres).
 (function () {
   // ---------- outils ----------
@@ -109,12 +110,12 @@
     disque: {
       predict: { q: "Une roue de vélo a un diamètre de 70 cm. Quand elle fait un tour complet, le vélo avance d'environ…", fig: roue(), choices: ["70 cm", "2,2 m", "1,4 m"], good: 1,
         why: "Le vélo avance de la longueur du cercle : un peu plus de 3 fois le diamètre. Ce nombre, c'est π ≈ 3,14 : π · 70 ≈ 220 cm, soit 2,2 m." },
-      defis: ["Un cercle a un rayon de 6 cm. Son périmètre vaut … π cm. Tape le nombre devant π.", "L'aire d'un disque vaut π · r². Une pizza a 30 cm de diamètre : son aire vaut … π cm².", "Un arroseur tourne de 120° et arrose jusqu'à 9 m. Aire arrosée : … π m² ?"],
-      play: hunt({ ask: true, label: "Nombre devant π",
+      defis: ["Utilise π = 3. Un cercle a un rayon de 6 cm. Son périmètre (en cm) ?", "Utilise π = 3. L'aire d'un disque vaut π · r². Une pizza a 30 cm de diamètre : son aire (en cm²) ?", "Utilise π = 3. Un arroseur tourne de 120° et arrose jusqu'à 9 m. Aire arrosée (en m²) ?"],
+      play: hunt({ ask: true, label: "Ta réponse (π = 3)",
         blank: (s) => disc(s),
-        show: (x, s) => disc(s) + plain(["Longueur du cercle : π · diamètre = π · (2 · 6)", "Rayon : 30 ÷ 2 = 15 cm ; aire : π · 15²", "120° sur 360° : c'est " + "1/3 du disque ; disque entier : π · 9² = 81π"][s] + "<br>tu proposes <b>" + nb(x) + "π</b> → " + ok(Math.abs(x - [12, 225, 27][s]) < 1e-9, x < [12, 225, 27][s])),
+        show: (x, s) => disc(s) + plain(["Longueur du cercle : π · diamètre, avec π = 3", "Le rayon est la moitié du diamètre ; aire : π · r², avec π = 3", "120° sur 360° : quelle fraction du disque ?"][s] + "<br>tu proposes <b>" + nb(x) + "</b> → " + ok(Math.abs(x - [36, 675, 81][s]) < 1e-9, x < [36, 675, 81][s])),
         miss: "Pas encore : relis le calcul sous la figure.",
-        wins: [W(12, "Périmètre : π · 12 = 2 · π · 6 = 12π cm ≈ 37,7 cm."), W(225, "r = 15 cm : π · 15² = 225π cm² ≈ 706,9 cm². Avec le diamètre (π · 30²), on aurait 4 fois trop !"), W(27, "120/360 = 1/3 : 81π ÷ 3 = 27π m² ≈ 84,8 m².")] }),
+        wins: [W(36, "Périmètre : 3 · 12 = 2 · 3 · 6 = 36 cm (avec la touche π : ≈ 37,7 cm)."), W(675, "r = 15 cm : 3 · 15² = 3 · 225 = 675 cm². Avec le diamètre (3 · 30²), on aurait 4 fois trop !"), W(81, "120/360 = 1/3 ; disque entier : 3 · 9² = 243 m², donc 243 ÷ 3 = 81 m².")] }),
     },
     grandmanq: {
       predict: { q: "Un triangle a une aire de 24 cm² et une base de 8 cm. Sa hauteur mesure…", fig: triDev(), choices: ["3 cm", "6 cm", "16 cm"], good: 1,

@@ -5,7 +5,7 @@
 // Leçons actives de 10e (act_10a.js) : devine, puis pour chaque défi une mauvaise réponse (aide sans valider) puis la bonne.
 const gfb=()=>document.querySelector('#gfb').textContent;
 const type=(v)=>{const el=document.querySelector(".act-in");if(!el)return false;el.value=v;click("[data-go]");return true;};
-const REP={disque:["12","225","27π"],grandmanq:["12","6","5"],airelat:["240","88","120"],voldecomp:["200","240","48'000"]};
+const REP={disque:["36","675","81"] /* 17.12 : défis avec π = 3 (règle du 12.12, lecture 10e ch. 2 n° 8) */,grandmanq:["12","6","5"],airelat:["240","88","120"],voldecomp:["200","240","48'000"]};
 const run=(id)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scrollIntoView=function(){}; screenLesson(id,()=>{});
   const A=ACTIVE[id], X=actPrep(A); const msgs=[];
   if(!document.querySelector(".act-step .figwrap svg.fig")&&A.predict.fig) msgs.push("figure du Devine absente");

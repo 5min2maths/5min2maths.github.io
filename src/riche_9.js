@@ -2166,7 +2166,7 @@ const RICHU = (() => {
       "La distance entre les côtés opposés est la hauteur : aire " + M(D(b) + " \\cdot " + h + " = " + D(A)) + " m² ; prix " + M(D(A) + " \\cdot " + p + " = " + Ni(v)) + " CHF.",
       [GS("Aire du terrain (m²) ?", A, M(D(b) + " \\cdot " + h + " = " + D(A)) + "."), GS("Prix (CHF) ?", v, M(D(A) + " \\cdot " + p) + ".")],
       [TR(r6((A / 2) * p), "Un parallélogramme : base · hauteur, sans diviser par 2."), TR(r6(2 * (b + h) * p), "C'est une aire qu'il faut.")]); };
-  set("aire2", 3, [rt(losCarre), paraPrix, B("aire2", 3, /côté oblique/, "para-oblique"), B("aire2", 3, /Un triangle a une base/, "tri-piege"), B("aire2", 3, /des côtés de/, "para-2h"), a2Cmp]);
+  set("aire2", 3, [rt(losCarre), paraPrix, /* 17.12 : para-oblique (une étape, donnée inutile) au N2 seulement, avec sa figure */ B("aire2", 3, /Un triangle a une base/, "tri-piege"), B("aire2", 3, /des côtés de/, "para-2h"), a2Cmp]);
   tech("aire2", 0, "para-prix"); tech("aire2", 1, "losange-carre");
   // --- relatifs, 3D, unités, traduire : relrep, solides, uaire, tradexpr ---
   const progInv = () => { const x = R.int(3, 19), a = R.int(2, 6), c = pk([2, 3, 4, 5]), b0 = R.int(3, 13), b = b0 + ((c - ((a * x + b0) % c)) % c), u = a * x + b; const r = u / c, w = pk([["Lina", "elle"], ["Noé", "il"], ["Mia", "elle"], ["Sam", "il"]]);
@@ -2188,7 +2188,7 @@ const RICHU = (() => {
       "Si la base a " + M("n") + " côtés : " + M("n + 2") + " faces, " + M("2n") + " sommets, " + M("3n") + " arêtes, en tout " + M("6n + 2 = " + T) + ". Donc " + M("n = (" + T + " - 2) : 6 = " + n) + " : " + M(v) + " " + Q.replace(/^d'|^de /, "") + ".",
       [GS("Chaque côté de la base donne 1 face latérale, 2 sommets et 3 arêtes : combien en tout pour un côté ?", 6, M("1 + 2 + 3 = 6") + "."), GS("Sans les 2 bases (faces), il reste ?", T - 2, M(T + " - 2 = " + (T - 2)) + "."), GS("Nombre de côtés de la base ?", n, M((T - 2) + " : 6 = " + n) + "."), GS("Nombre " + Q + " ?", v, M(v) + ".")],
       [TR(Math.round(T / 3), "Les trois nombres ne sont pas égaux : compte faces, sommets et arêtes en fonction des côtés de la base."), TR(a === 0 ? 2 * n : 3 * n, "Arêtes : 3 par côté de la base ; sommets : 2 par côté ; faces : 1 par côté, plus les 2 bases."), TR(n, "C'est le nombre de côtés de la base.")]); };
-  set("solides", 3, [prismeTot, B("solides", 3, /possède .* faces/, "prisme-sommets"), prismeInv(true), B("solides", 3, /fil de fer/, "fil-pave"), filReste, () => pk2([patronOppose(true), patronCombien])()]);
+  set("solides", 3, [prismeTot, B("solides", 3, /possède .* faces/, "prisme-sommets"), prismeInv(true), /* 17.12 : fil-pave (12 arêtes, une étape) au N2 seulement, avec sa figure */ filReste, () => pk2([patronOppose(true), patronCombien])()]);
   tech("solides", 1, "prisme-total");
   const rendement = () => { const r = pk([35, 40, 45, 48, 52, 56, 60, 64, 72]), h = pk([1.2, 1.5, 1.6, 2.4, 2.5, 3.2, 0.8, 1.25]), t = r6((r * h) / 10), c = pk(["de blé", "de pommes de terre", "d'orge", "de maïs"]);
     return V("rendement", "Un agriculteur récolte " + M(D(t)) + " tonnes " + c + " sur un champ de " + M(D(h)) + " ha. Combien de kilogrammes récolte-t-il en moyenne par are ?", r,
@@ -3014,7 +3014,7 @@ const RICHU = (() => {
   { const t = A9.isom[3], ax = sf(t[2]); more("isom", 2, t[1], t[4]); set("isom", 3, [t[0], () => { const q = ax(); return q && Math.abs(q.spec.value) > 1 ? q : null; }, P1(symRect, "croquis, puis périmètre", "doubler le périmètre", "périmètre + axe")]); tech("isom", 2, "sym-rect", "conserve-angle-calc"); }
   set("multdiv", 3, A9.multdiv[3].concat([P1(rangees, "diviseurs, puis trier", "salades ÷ minimum", "multiples du minimum"), P1(multSauf, "multiples du 1er, sauf les communs", "multiples du 1er − du 2e", "multiples du produit")])); tech("multdiv", 2, "mult-sauf"); tech("multdiv", 1, "rangees");
   { const t = A9.premiers[3]; more("premiers", 2, t[2]); set("premiers", 3, t.filter((_, i) => i !== 2).concat([P1(agesP, "décomposer en facteurs premiers", "produit ÷ 3", "trois nombres consécutifs")])); tech("premiers", 1, "ages-produit"); }
-  { const t = A9.solides[3]; more("solides", 2, t[5]); set("solides", 3, t.slice(0, 5).concat([P1(prismeFil, "arêtes par sorte, fil utilisé, reste", "côté × 12", "fil − (côté + hauteur)")])); tech("solides", 2, "prisme-fil"); }
+  { const t = A9.solides[3]; more("solides", 2, t[4]); set("solides", 3, t.slice(0, 4).concat([P1(prismeFil, "arêtes par sorte, fil utilisé, reste", "côté × 12", "fil − (côté + hauteur)")])); tech("solides", 2, "prisme-fil"); }
   { const t = A9.tradexpr[3]; more("tradexpr", 2, t[1], t[2], t[3]); set("tradexpr", 3, [t[0], P1(phraseInv, "défaire, de la dernière à la première", "appliquer la phrase au résultat", "défaire dans l'ordre de la phrase"), P1(deuxPh, "traduire, calculer, soustraire", "calculer dans l'ordre des nombres", "même résultat")]); tech("tradexpr", 3, "phrase-inverse", "phrase-quotient", "deux-phrases"); }
   // prio (enseignant, 16.12 soir, prio-3-83d6f8 : « pas niv 3 même en 9e ! ») : calculs nus → N2 ; N3 = problèmes à écrire en une ligne
   const L1 = (ctx, q, v, sol, ex, g, tr) => { const o = shf(ex); return PL9(() => V(ctx, q, v, sol, g, tr), "Quel calcul en une ligne ?", o, o.indexOf(ex[0]) + 1)(); };
@@ -3038,6 +3038,12 @@ const RICHU = (() => {
       [TR(B - n * p + k * c, "Toute la dépense se retire du billet : il faut des parenthèses."), TR(u, "C'est la dépense ; on demande la monnaie.")]); };
   { const t = A9.prio[3].filter((f) => f !== sortieCl); more("prio", 2, ...t); set("prio", 3, [sortieCl, rt(cine), rt(gateau), rt(monnaie)]); tech("prio", 3, "cinema", "partage-gateau", "rendu-monnaie"); }
   set("aire1", 3, A9.aire1[3].map((f) => (f === rectAireLong ? P1(rectAireLong, "longueur, tour, moins l'entrée", "aire ÷ 4", "aire − entrée") : f)));
+  /* 17.12 (/contenu, rapport contenu_figures9_17-12, À décider n° 1, reco appliquée d'office : « suis tes recos ») : grille, N3 de
+     géométrie SANS figure (croquis de l'élève). perim coin et aire1 tri-unites restent au N3 sans figure (vrais problèmes, aire1 n'a
+     que 4 formes au N3) ; aire2 para-oblique et solides fil-pave quittent le N3 (ci-dessus) et restent au N2 avec leur figure ;
+     symetries (sym-c, v27-sym-axe-h) gardent leur repère. */
+  { const nf = (f) => Object.assign(() => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(voir la figure\)/g, ""); } return q; }, f);
+    for (const id of ["perim", "aire1"]) set(id, 3, A9[id][3].map(nf)); }
   // ===================== enregistrement =====================
   for (const id of Object.keys(L9)) for (const lv of [1, 2, 3]) if (L9[id][lv]) { const f = () => L9[id][lv](); f.co = [9]; f.only = true; f.d9 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
   const prof9 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 9); };

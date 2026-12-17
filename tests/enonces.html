@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), lecture_10_2 (17.12 : lecture critique 10e ch. 2), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -605,6 +605,60 @@ try {
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
+/* ======== lecture_10_2 (17.12, lecture critique 10e ch. 2 « Aires et périmètres », suivi/lectures/2026-12-17_c10.md) ========
+   n° 1 (grave) : Retiens de aire3 sans périmètre ni partie retirée ; n° 2 : Retiens de grandmanq (losange, trapèze, disque) ; n° 3 (généralisé)
+   et n° 4 : messages de piège qui donnaient la réponse ou ne nommaient pas l'erreur (aire3, disque, grandmanq ; Devine de aire3) ; n° 5 :
+   grandmanq r-aire et disque perim-secteur = vrais N3 (situation, problème inverse) ; n° 6 : nombres tombés du ciel (arc-piste, perim-quart,
+   quart-pi3) ; n° 7 : quart-pi3 N1 en une ligne, figures des N2 (fenêtre, plaque, trapèze), méthode plus dictée ; n° 8 : leçon disque
+   (contour d'un secteur, π = 3, défis sans « nombre devant π ») ; n° 9 : pièges reconnus à l'arrondi demandé ; n° 10 : « 1π », « Fraction du disque » pour un arc. */
+Lot.section("lecture_10_2", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const P10 = { system: "CH", grade: 10, track: "college" }, st = { profile: P10 };
+  state = Engine.newState({ ...P10, minutes: 5 }); Engine.autoInit(state);
+  const vus = {}, vu = (k) => (vus[k] = (vus[k] || 0) + 1);
+  const MAUVAIS = [/le grand rectangle mesure \d/, /Il manque les quatre coins/, /Il faut enlever l'aire/, /Seuls deux côtés/, /Il y a DEUX rayons/, /On divise \(2 · aire\)/, /divise le double de l'aire/, /par la somme des bases/,
+    /Le rayon est la moitié du (diamètre|côté) : /, /côté · côté = /, /r\^2 = r \\cdot r/, /Pour un rectangle, on divise/, /l'intérieur mesure \d/, /Le rayon est la moitié : /, /ajoute le petit rectangle/];
+  const norm = (t) => String(t).replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
+  const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  for (const id of ["aire3", "disque", "grandmanq"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 200; s++) {
+    let q; try { q = Engine.finalize(st, id, Engine.make(state, id, d, s)); } catch (e) { fails.push(id + "-" + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q) continue; vu(id + "-" + d + ":" + q.ctx);
+    const G = (q.guide || []).map((g) => String(g.ask) + " → " + String(g.sol)), TX = String(q.sol) + " " + G.join(" ");
+    for (const t of q.traps || []) for (const re of MAUVAIS) ok(!re.test(String(t.m)), q.code + " (" + q.ctx + ") : piège qui donne la réponse (n° 3) : " + String(t.m).slice(0, 90));
+    ok(!/(^|[(=+\-\s])1\\pi/.test(TX), q.code + " : « 1π » (n° 10)");
+    if (q.ctx === "arc-pi3") ok(!/Fraction du disque/.test(q.sol), q.code + " : « Fraction du disque » pour un arc (n° 10)");
+    if (q.ctx === "pi3-aire") ok((q.traps || []).some((t) => /2\\pi r\^2/.test(t.m)), q.code + " : piège 2πr² mal nommé (n° 4)");
+    if (q.ctx === "rect-larg") ok(!(q.traps || []).some((t) => /on divise l'aire par la longueur/.test(t.m)), q.code + " : message sans rapport avec l'erreur (n° 4)");
+    if (q.ctx === "arc-piste") ok(/\\div 2/.test(G[0] || ""), q.code + " : longueur du virage tombée du ciel (n° 6)");
+    if (q.ctx === "perim-quart") ok(/2 \\cdot 3 \\cdot/.test(G[1] || ""), q.code + " : 6 tombé du ciel (n° 6)");
+    if (q.ctx === "quart-pi3") { ok(/ - /.test(G[2] || ""), q.code + " : aire grisée sans le calcul (n° 6)"); ok(!/La figure montre/.test(q.q) && /<svg/.test(q.fig || ""), q.code + " : N1 qui redit la figure (n° 7)"); }
+    if (id === "grandmanq" && q.ctx === "r-aire") { ok(d === 3 && /table|bassin|pelouse/.test(q.q) && G.length >= 2, q.code + " : r-aire sans situation (n° 5)"); }
+    if (id === "disque" && q.ctx === "perim-secteur") { ok(d === 3 && /Quel est le rayon/.test(q.q) && !q.fig, q.code + " : périmètre de secteur en calcul direct (n° 5)");
+      ok(q.traps.length >= 2, q.code + " : pièges du problème inverse"); }
+    if (id === "aire3" && d === 2 && ["demi-disque-fenetre", "fenetre-perim", "quart-disque", "trapeze-decoupe"].includes(q.ctx)) {
+      ok(/<svg/.test(q.fig || ""), q.code + " (" + q.ctx + ") : N2 sans figure (n° 7)"); if (q.ctx === "trapeze-decoupe") ok(!/On le découpe/.test(q.q), q.code + " : méthode dictée (n° 7)");
+      if (q.fig) { const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]), qn = nums(String(q.q).replace(/\\pi = 3/, "")), v = q.spec && q.spec.value;
+        for (const L of labs) for (const x of nums(L)) { ok(qn.some((y) => Math.abs(y - x) < 1e-9), q.code + " (" + q.ctx + ") : cote " + x + " absente de l'énoncé"); ok(!(typeof v === "number" && Math.abs(x - v) < 1e-9), q.code + " : réponse sur la figure"); }
+        if (s <= 40) for (const e of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + e.type + " : " + e.detail); } }
+    /* n° 9 : piège d'une réponse arrondie reconnu quand l'élève l'écrit à l'arrondi demandé */
+    if (q.spec && q.spec.round) for (const t of q.traps || []) { if (t.v === undefined || Math.abs(t.v - q.spec.value) < 2 * q.spec.round) continue;
+      const k = Math.max(0, -Math.floor(Math.log10(q.spec.round) + 1e-9)), a = (Math.round(t.v / q.spec.round) * q.spec.round).toFixed(k).replace(".", ",");
+      ok(diagnose(q, a) !== null, q.code + " (" + q.ctx + ") : piège " + a + " (arrondi) non reconnu (n° 9)"); }
+  }
+  for (const k of ["aire3-1:quart-pi3", "aire3-2:demi-disque-fenetre", "aire3-2:fenetre-perim", "aire3-2:quart-disque", "aire3-2:trapeze-decoupe", "aire3-3:chemin", "aire3-3:perim-quart", "disque-1:pi3-aire", "disque-2:arc",
+    "disque-3:arc-piste", "disque-3:perim-secteur", "grandmanq-1:rect-larg", "grandmanq-1:losange-diag", "grandmanq-2:trap-haut", "grandmanq-2:tri-meme-aire", "grandmanq-3:r-aire"]) ok(vus[k], k + " jamais tirée");
+  info.push(["aire3-2:trapeze-decoupe", "disque-3:perim-secteur", "grandmanq-3:r-aire"].map((k) => k + " " + vus[k]).join(", "));
+  /* n° 1, 2, 8 : Retiens et leçons */
+  const RG = (id) => String((LESSONS[id] || {}).regle || "") + " " + JSON.stringify((LESSONS[id] || {}).exemple || []);
+  ok(/périmètre, alors on ne découpe pas/.test(RG("aire3")) && /quart de disque/.test(RG("aire3")), "aire3 : Retiens sans contour ni partie retirée (n° 1)");
+  ok(/Losange/.test(RG("grandmanq")) && /Trapèze/.test(RG("grandmanq")) && /disque, alors/.test(RG("grandmanq")), "grandmanq : Retiens sans losange, trapèze ou disque (n° 2)");
+  ok(/deux rayons/.test(RG("disque")) && /\\pi = 3\\\), alors/.test(RG("disque")) && !/6\\pi|9\\pi|4\\pi/.test(RG("disque")), "disque : Retiens sans contour de secteur, sans π = 3 ou en fonction de π (n° 8)");
+  ok(!ACTIVE.disque.defis.some((t) => /devant π/.test(t)), "disque : défis de la leçon « nombre devant π » en 10e (n° 8)");
+  const PD = ACTIVE.aire3.predict; ok(PD.whyNo && /÷ 2/.test(PD.whyNo[PD.choices.findIndex((c) => /^42/.test(c))] || ""), "aire3 : Devine « 42 m² » sans nommer le ÷ 2 oublié (n° 4)");
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
 /* ======== eqverif_melange (12.12, commentaires eqverif-1-2k6 « Séparer un peu plus 9 10 8 » et eqverif-3-uaz « Très souvent la
    première réponse proposée… ou c'est un hasard ? ») ========
    Mesure sur 600 tirages par niveau (11e et 10e) : position de la solution dans la liste de nombres (« Lequel… ? »), réponse des
@@ -724,6 +778,15 @@ try {
   const T3 = new Set(Object.values(CAS[1]).concat(Object.values(CAS[2])).join(" ").split(" "));
   for (const id of new Set(Object.keys(CAS[1]).concat(Object.keys(CAS[2])))) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.build(id, 3, s, P); } catch (e) { continue; }
     if (q && T3.has(q.ctx)) ok(!q.fig, "CH9 " + q.code + " (" + q.ctx + ") : figure au N3"); }
+  /* 17.12 (rapport contenu_figures9_17-12, À décider n° 1, reco appliquée) : perim, aire1, aire2, solides : aucune figure au N3 ;
+     para-oblique et fil-pave hors du N3 (restent au N2 avec figure) ; au moins 4 formes au N3. symetries garde son repère. */
+  for (const id of ["perim", "aire1", "aire2", "solides"]) { const F3 = {};
+    for (let s = 1; s <= 200; s++) { let q; try { q = Engine.build(id, 3, s, P); } catch (e) { continue; } if (!q) continue; F3[q.ctx] = 1;
+      ok(!q.fig, "CH9 " + q.code + " (" + q.ctx + ") : figure au N3 (grille)"); ok(!["para-oblique", "fil-pave"].includes(q.ctx), "CH9 " + q.code + " : " + q.ctx + " encore au N3"); }
+    ok(Object.keys(F3).length >= 4, "CH9 " + id + " N3 : " + Object.keys(F3).length + " formes (< 4)"); info.push(id + " N3 : " + Object.keys(F3).join(" ")); }
+  for (const [id, c] of [["aire2", "para-oblique"], ["solides", "fil-pave"]]) { let n = 0;
+    for (let s = 1; s <= 200; s++) { let q; try { q = Engine.build(id, 2, s, P); } catch (e) { continue; } if (q && q.ctx === c) { n++; ok(!!q.fig, "CH9 " + q.code + " (" + c + ") N2 sans figure"); } }
+    ok(n > 0, "CH9 " + id + " N2 : " + c + " jamais tirée"); }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
