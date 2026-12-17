@@ -579,7 +579,9 @@ document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice
 /* Question rejouée après une erreur (élève en grande difficulté, Engine.replayNext) : MÊME forme (ctx) d'abord, nombres plus simples
    (pas plus de chiffres que la question ratée), jamais la même question ni un problème en parties. Comparaison avec la règle d'avant
    (10 tirages Engine.make au niveau inférieur, même contexte si possible), sur les notions de 11e et de 4e France.
-   Mesure du 08.12 : même forme 14 → 78 sur 106 (11e), 2 → 19 sur 26 (4e FR) ; pas plus de chiffres 78 → 102, 19 → 26. */
+   Mesure du 08.12 : même forme 14 → 78 sur 106 (11e), 2 → 19 sur 26 (4e FR) ; pas plus de chiffres 78 → 102, 19 → 26.
+   Mesure du 17.12 (4 graines fixes, forme imposée par graines : Engine.make option forme) : même forme 11e 269 → 385 sur 424
+   (0,63 → 0,91), 4e FR 63 → 94 sur 104 (0,61 → 0,90) ; pas plus de chiffres 422/424, 104/104 ; seuil relevé de 0,6 à 0,85. */
 Lot.section("remed", { html: `<main id="app"></main><pre id="out"></pre>` }, function () {
 const out = [], bad = [], ok = (c, m) => { if (!c) bad.push(m); };
 /* 17.12 (/entretien) : section DÉTERMINISTE. Avec Math.random, « même forme » (11e) variait de 58 à 77 sur ≈ 106 d'un passage
@@ -591,7 +593,7 @@ const RQ = renderQuestion;
 try { window.scrollTo = () => {}; let got = null; renderQuestion = (q) => { got = q; };
   const nb = (x) => (String(x.q).replace(/<[^>]*>/g, "").match(/\d/g) || []).length;
   for (const prof of [{ system: "CH", grade: 11, track: "college", minutes: 5 }, { system: "FR", grade: 8, minutes: 5 }]) {
-    let n = 0, av = 0, ap = 0, simple = 0, simpleAv = 0, plus = 0;
+    let n = 0, av = 0, ap = 0, simple = 0, simpleAv = 0, plus = 0, dt = 0, dtS = 0;
     for (let g = 0; g < 4; g++) { graine(20261217 + prof.grade + g * 7919);
     state = Engine.newState(prof); Engine.autoInit(state); state.placed = true;
     for (const c of Engine.catalog(prof).filter((c) => c.current && GEN[c.id])) for (const sd of [3, 11]) {
@@ -601,12 +603,14 @@ try { window.scrollTo = () => {}; let got = null; renderQuestion = (q) => { got 
       let qa = Engine.make(state, id, 1); const near = (x) => (x.q === q0.q ? -1 : x.ctx && x.ctx === q0.ctx ? 1 : 0);
       for (let k = 0, b = near(qa); k < 10 && b < 1; k++) { const x = Engine.make(state, id, 1); if (x && near(x) > b) { qa = x; b = near(x); } }
       session = { fmt: "mixte", plan: [id + "|2|app", id + "|1|app"], i: 1, score: 0, answered: 1, start: Date.now(), elo0: state.elo.r, ids: new Set(), noLesson: true, replayQ: { q: q0.q, ctx: q0.ctx, d: q0.d }, replayAt: 1 };
-      got = null; nextQuestion(); if (!got) continue; n++;
+      got = null; const t0 = performance.now(); nextQuestion(); dt = Math.max(dt, performance.now() - t0); dtS += performance.now() - t0; if (!got) continue; n++;
       if (qa.ctx === q0.ctx) av++; if (got.ctx === q0.ctx) ap++; if (nb(got) <= nb(q0)) simple++; if (nb(qa) <= nb(q0)) simpleAv++; if (nb(got) > nb(q0)) plus++;
       ok(got.q !== q0.q && !got.parts, prof.system + prof.grade + " " + id + " : même question ou problème rejoué");
+      /* 17.12 : jamais une autre notion (à venir ou non) ni un niveau plus dur que la question ratée */
+      ok(got.id === id && got.d <= q0.d, prof.system + prof.grade + " " + id + " : rejouée sur " + got.id + " niveau " + got.d + " (ratée niveau " + q0.d + ")");
     } }
-    out.push(prof.system + prof.grade + " (4 graines) : " + n + " questions rejouées ; même forme " + av + " → " + ap + " ; pas plus de chiffres " + simpleAv + " → " + simple);
-    ok(n > 15 && ap >= 3 * av && ap >= 0.6 * n && simple >= simpleAv && simple >= 0.9 * n, prof.system + prof.grade + " : même forme " + av + " → " + ap + " sur " + n + ", pas plus de chiffres " + simpleAv + " → " + simple);
+    out.push(prof.system + prof.grade + " (4 graines) : " + n + " questions rejouées ; même forme " + av + " → " + ap + " ; pas plus de chiffres " + simpleAv + " → " + simple + " ; pire nextQuestion " + Math.round(dt) + " ms, moyenne " + Math.round(dtS / Math.max(1, n)) + " ms");
+    ok(n > 15 && ap >= 3 * av && ap >= 0.85 * n /* 17.12 : 0,6 → 0,85 (forme imposée, Engine.make option forme) */ && simple >= simpleAv && simple >= 0.9 * n, prof.system + prof.grade + " : même forme " + av + " → " + ap + " sur " + n + ", pas plus de chiffres " + simpleAv + " → " + simple);
   }
 } catch (e) { bad.push("EXC " + e.stack); } finally { renderQuestion = RQ; Math.random = MR; }
 document.getElementById("out").textContent = (bad.length ? "ÉCHEC " + bad.slice(0, 8).join(" | ") : "ok question rejouée : même forme, nombres plus simples") + "\n" + out.join("\n");
