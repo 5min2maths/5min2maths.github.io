@@ -557,3 +557,8 @@ contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la dé
   FR9 gquot N1 = quotients justes (metDix) — les exemples signalés venaient de France, pas du 11e. rampe-sol en cm au mm près,
   triaire hauteur ≠ côté. 10e plafonnés (rac, decmul, decdiv, ordgr, vitesse, pctvar, pente ; sonde 15 → 17/34), recommandation
   appliquée sans réponse ; sci 11e N3 + problèmes du 10e annulé (morceau 10s absent du 11e). ref_co : ≥ 3 formes au N1. Poids 9e −16 o. Rapport archive/contenu_n1_17-12.md.
+- 17.12 nuit (/entretien poids, agent/entretien, FUSIONNÉ) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip
+  par classe : 49 leçons LESSONS_EXTRA (gen2.js, FINE de gen3.js) remplacées partout par LESSONS_V2 + 16 déclarations jamais référencées
+  (app.js…). 9e 1'139,5 → 1'131,6 (plafond 1'138), 10e reste 14, 11e tous vus reste 18. Empreinte des sources identique (18 profils),
+  suisse_ref / france_ref 0 changement, suite 129 pages verte. À DÉCIDER : anciennes versions servies au seul visiteur (question d'essai
+  de l'accueil, ≈ 12–15 Ko gzip), 19 leçons actives mortes (≈ 6 Ko) : tools/archive/entretien_poids_17-12.md.

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -549,6 +549,59 @@ try {
   for (const [id, plus, ret] of [["vol", /aire totale.* 132 \|.* 100$/, /périmètre de la base × longueur.*ellipse/], ["volcone", /rayon d'un cône par 3.* 9/, /Aires × k²/], ["airepyr", /apothème.* 8$/, /arête² = apothème² \+ demi-côté²/], ["volmanq", /Cône de hauteur 4.* 3/, /V × 3 avant de diviser/], ["repere3d", /face du dessus\. 2 \|.*distance.* 13$/, /écarts en/]]) {
     const L = R6(id); ok(plus.test(L.plus), id + " : défi court manquant : " + L.plus.slice(-160)); ok(ret.test(L.ret), id + " : ligne de Retiens manquante"); }
   ok(!/Combien de nombres/.test(R6("repere3d").pred), "repere3d : Devine de 9e (n° 6)");
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== lecture_11_5 (17.12, lecture critique 11e ch. 5 « Calcul littéral », suivi/lectures/2026-12-17.md) ========
+   n° 1 (reste) : exemples du Retiens de litecr, litinterp, demoalg aux nombres des N3 ; n° 2 : une ligne de Retiens par forme non préparée
+   (litelab, litecr, litinterp, idrem, factor) ; n° 3 (généralisé) : messages de piège qui donnaient la réponse ; n° 4 : étapes vides ou nombres
+   tombés du ciel (litelab carre, litecr lire-*, valnum cube, idrem coef, litequiv trouve-k) ; n° 5 : litequiv trouve-k et factor commun-par en
+   problèmes d'aires, distrib N2 sans l'aire « 8 cm sur (6x + 5) cm » ; n° 6 : âge ambigu, allées, prénom dans l'indice, parenthèses parasites,
+   corrigés cassés, figure de la pyramide ; n° 7 : messages sans rapport avec l'erreur (a, b absents ; piège 2a² ; Devine de distrib). */
+Lot.section("lecture_11_5", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const P11 = { system: "CH", grade: 11, track: "college" }, st = { profile: P11 };
+  state = Engine.newState({ ...P11, minutes: 5 }); Engine.autoInit(state);
+  const vus = {}, vu = (k) => (vus[k] = (vus[k] || 0) + 1);
+  const MAUVAIS = [/c'est toute la somme qu'on multiplie : \\\(/, /est de degré \d/, /Il reste \\\(1\\\) de/, /il reste \d+n, pas/, /mais \d+ aussi/, /On ajoute b pour compenser/, /Il faut le carré de/, /est aussi commun aux deux termes : \\\(/, /Les deux longueurs ajoutent chacune/, /Les carrés \d+ s'annulent/, /c'est \\\(b\\\) : le terme du milieu/, /On élève chaque nombre au carré, puis on additionne\.$/, /Tu as changé le signe de \\\(\d/];
+  for (const id of ["litelab", "litecr", "litinterp", "litequiv", "valnum", "reduire", "distrib", "parenth", "idrem", "factor", "demoalg"]) for (const d of [1, 2, 3]) for (let s = 1; s <= 150; s++) {
+    let q; try { q = Engine.finalize(st, id, Engine.make(state, id, d, s)); } catch (e) { fails.push(id + "-" + d + " s" + s + " EXC " + e.message); continue; }
+    if (!q) continue; vu(id + "-" + d + ":" + q.ctx);
+    for (const t of q.traps || []) for (const re of MAUVAIS) ok(!re.test(String(t.m)), q.code + " (" + q.ctx + ") : piège qui donne la réponse (n° 3) : " + String(t.m).slice(0, 90));
+    const G = (q.guide || []).map((g) => String(g.ask) + " → " + String(g.sol));
+    if (id === "litelab" && q.ctx === "carre") { ok(G.length >= 2 && !/^Tu as/.test(String(q.sol).replace(/^.*?\.\s*/, "")), q.code + " : pas à pas d'une étape ou corrigé = message de piège (n° 4)"); }
+    if (id === "litelab" && q.ctx === "age") ok(/de l'âge d/.test(q.q) && !/de son âge/.test(q.q), q.code + " : « son âge » ambigu (n° 6)");
+    if (/^lire-/.test(q.ctx || "")) ok(/\\cdot/.test(q.sol) && /\\cdot/.test(G[G.length - 1]), q.code + " : corrigé sans le calcul (n° 4)");
+    if (id === "valnum" && q.ctx === "cube") ok(/\\cdot \(-\d\) = \+\d/.test(G[1] || ""), q.code + " : le terme −kx n'est pas calculé (n° 4)");
+    if (id === "valnum" && d === 3) ok(!/- \(\d/.test(q.sol + G.join(" ") + (q.traps || []).map((t) => t.m).join(" ")), q.code + " : parenthèse autour d'un nombre positif (n° 6)");
+    if (id === "idrem" && q.ctx === "coef") ok(G.some((g) => /2 \\cdot \d+x \\cdot \d+ = /.test(g)), q.code + " : double produit sans 2 · bx · a (n° 4)");
+    if (id === "litequiv" && /^trouve-k-/.test(q.ctx || "")) { ok(/carré/.test(q.q) && /^Plan/.test(G[0] || "") && G.length >= 3, q.code + " : trouve-k sans situation ou sans plan (n° 5)");
+      if (q.ctx === "trouve-k-lin") ok(G.some((g) => /x\^2 - \d+\\\)/.test(g)) && G.some((g) => /x\^2 - \d+x \+ \d+/.test(g)), q.code + " : x² − a² ou (x − a)² non montré (n° 4)"); }
+    if (id === "factor" && q.ctx === "commun-par") ok(/rectangle/.test(q.q) && /^Plan/.test(G[0] || ""), q.code + " : factorisation sans situation (n° 5)");
+    if (id === "distrib" && d === 2) ok(q.ctx !== "v27-dist-aire", q.code + " : « k cm sur (ax + b) cm » au N2, plus facile que le N1 (n° 5)");
+    if (q.ctx === "allees") ok(!/longueur \(en m\)|largeur \(en m\)/.test(G.join(" ")), q.code + " : longueur / largeur mal nommées (n° 6)");
+    if (id === "parenth" && q.ctx === "erreur") { const w = (/^(\S+) écrit/.exec(q.q) || [])[1]; if (w) ok(String(q.hint).includes(w), q.code + " : indice « de l'élève » au lieu de " + w + " (n° 6)"); }
+    if (id === "reduire" && q.ctx === "trois") ok(!/et le nombre/.test(q.sol), q.code + " : corrigé cassé (n° 6)");
+    if (q.ctx === "pyramide") ok(/<svg/.test(q.fig || ""), q.code + " : pyramide sans figure (n° 6)");
+    if (q.ctx === "v27-idrem-trou") ok(!(q.traps || []).some((t) => /\\\(b\\\)|2ab/.test(t.m)), q.code + " : a et b absents de l'énoncé (n° 7)");
+    if (q.ctx === "carre-b") ok(!/\(n − a\)/.test(String(q.hint)), q.code + " : indice avec a absent de l'énoncé (n° 7)");
+    if (q.ctx === "prog-carres") { const a = q.spec.value / 4; ok(!(q.traps || []).some((t) => t.v === 2 * a * a), q.code + " : piège 2a² sans erreur naturelle (n° 7)"); }
+  }
+  for (const k of ["litelab-1:carre", "litelab-2:age", "litecr-2:lire-mc2", "valnum-2:cube", "idrem-2:coef", "litequiv-3:trouve-k-lin", "litequiv-3:trouve-k-cst", "factor-3:commun-par", "distrib-2:aire-kx", "distrib-3:allees", "parenth-2:erreur", "reduire-2:trois", "reduire-3:pyramide", "demoalg-3:prog-carres", "demoalg-2:carre-b"]) ok(vus[k] > 0, k + " jamais tiré (contrôle inopérant)");
+  info.push(["litequiv-3:trouve-k-lin", "factor-3:commun-par", "distrib-2:aire-kx", "reduire-3:pyramide"].map((k) => k + " " + vus[k]).join(", "));
+  /* défi distrib : corrigé complet */
+  for (let s = 1; s <= 30; s++) { let q; try { q = Engine.finalize(st, "distrib", Engine.make(state, "distrib", 4, s)); } catch (e) { continue; }
+    if (q && /on retire un carré de côté/.test(q.q)) ok(!/- x\^2\\\) : \d/.test(q.sol), q.code + " : corrigé du défi cassé (n° 6)"); }
+  /* n° 1 et n° 2 : Retiens des leçons (11e) */
+  const RT = (id) => { const A = ACTIVE[id], r = typeof A.retiens === "function" ? A.retiens({}) : A.retiens; return JSON.stringify(r || {}); };
+  ok(!/20a\^3b\^3/.test(RT("litecr")) && /Quotient/.test(RT("litecr")) && /Valeur de/.test(RT("litecr")), "litecr : Retiens (monôme manquant du N3, quotient, valeur) (n° 1–2)");
+  ok(!/42 CHF/.test(RT("litinterp")) && /consécutifs/.test(RT("litinterp")), "litinterp : Retiens (2 h → 42 CHF, consécutifs) (n° 1–2)");
+  ok(!/x \+ 8\)\^2/.test(RT("demoalg")), "demoalg : Retiens aux nombres du N3 (n° 1)");
+  ok(/somme des carrés/.test(RT("litelab")) && /Si Léo/.test(RT("litelab")), "litelab : Retiens sans carré de la somme ni mise en équation (n° 2)");
+  ok(/6x \+ 1\)\^2/.test(RT("idrem")) && /Problème inverse/.test(RT("idrem")), "idrem : Retiens sans coefficient ni problème inverse (n° 2)");
+  ok(/parenthèse peut être le facteur commun/.test(RT("factor")) && /Produit nul/.test(RT("factor")), "factor : Retiens sans parenthèse commune ni produit nul (n° 2)");
+  const PD = ACTIVE.distrib.predict; ok(PD.whyNo && /additionné/.test(PD.whyNo[PD.choices.indexOf("5x + 8")] || ""), "distrib : Devine « 5x + 8 » sans message sur l'addition (n° 7)");
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });

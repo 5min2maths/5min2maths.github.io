@@ -119,6 +119,11 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 jour (/contenu, agent/contenu, lecture critique 11e ch. 5, remarques 2, 4, 5, 6, 7 + reste de 1 et 3) : Retiens sans les nombres
+  du N3 (litecr, litinterp, demoalg) et une ligne par forme non préparée (litelab, litecr, litinterp, idrem, factor) ; N3 trouve-k et
+  commun-par = problèmes d'aire, distrib N2 aire-kx (kx(ax + b)) au lieu de 8(6x + 5) ; étapes complètes, messages qui nomment l'erreur
+  (whyNo des Devine), formulations, figure de la pyramide. Refs suisse 65/1632 et France 24/780 voulues (calcul littéral) ; section
+  enonces lecture_11_5 ; suite 129 VERTE. Rapport : tools/archive/contenu_lecture11c5_17-12.md. Non traité : n° 8, 9 ; Manipule litelab, allumettes gardés.
 - 17.12 jour (/entretien, agent/entretien) : remédiation = MÊME FORME en plus facile : option forme d'Engine.make (graines, 150 tirages au plus,
   la plus simple de 6 trouvées ; niveau inférieur puis niveau raté sans plus de chiffres, jamais au-dessus) : même forme 11e 0,63 → 0,91, 4e FR 0,61 → 0,90 ;
   seuil seance#remed 0,6 → 0,85, contrôle « même notion, niveau ≤ raté » ajouté ; refs suisse 0/1632, France 0/780 ; suite 129 VERTE ; ETAT 548 → 145 lignes (archive/ETAT_archive_17-12.md). Rapport archive/entretien_17-12_jour.md.
@@ -141,8 +146,3 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
   (act_1c/9b/10b/ch11b/ch11c/eq1c/sys1c, remplacées partout par act_manip*.js) + 5 dessins inutilisés : −7,7 Ko gzip/classe (9e 1'128,0/1'138).
   41 scénarios, 8'127 valeurs de ACTIVE identiques ; refs 0 ; act_9b/act_10b/actives adaptées, aucun seuil touché ; suite 129 VERTE. archive/entretien_lecons_17-12.md.
 - 17.12 nuit : agent/contenu N1 FUSIONNÉ ; suite complète 129 pages VERTE (poids compris) → master prêt pour la publication du 18.12. À décider (enseignant) : tools/archive/contenu_n1_17-12.md (6 points) et entretien_poids_17-12.md (3 points).
-- 17.12 nuit (/entretien poids, agent/entretien, FUSIONNÉ) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip
-  par classe : 49 leçons LESSONS_EXTRA (gen2.js, FINE de gen3.js) remplacées partout par LESSONS_V2 + 16 déclarations jamais référencées
-  (app.js…). 9e 1'139,5 → 1'131,6 (plafond 1'138), 10e reste 14, 11e tous vus reste 18. Empreinte des sources identique (18 profils),
-  suisse_ref / france_ref 0 changement, suite 129 pages verte. À DÉCIDER : anciennes versions servies au seul visiteur (question d'essai
-  de l'accueil, ≈ 12–15 Ko gzip), 19 leçons actives mortes (≈ 6 Ko) : tools/archive/entretien_poids_17-12.md.

@@ -235,7 +235,7 @@ FORMES = {
     "11GM1.02": {"pyth": ["parc", "terrain", "repere", "rampe", "toboggan", "perimetre", "isorect", "repere-inv", "carrecercle"]},
     "11FA2.06": {"reduire": ["decimaux", "fractions", "fractions-binomes"]},
     "11FA2.07": {"reduire": ["x2", "xy", "desordre", "erreur", "a2b"]},
-    "11FA2.09": {"distrib": ["trinome", "deuxsimples", "erreur", "dec-deux", "troisdev", "deuxlettres", "deuxdev", "negatif", "v27-dist-moins", "v27-dist-aire"]},
+    "11FA2.09": {"distrib": ["trinome", "deuxsimples", "erreur", "dec-deux", "troisdev", "deuxlettres", "deuxdev", "negatif", "v27-dist-moins", "v27-dist-aire", "aire-kx"]},
     "11FA2.10": {"distrib": ["double", "double2", "difference", "degre3", "aire-cadre", "prog-dist"]},
     "11FA2.12": {"factor": ["lettre", "nombre", "lettre2", "erreur-mise", "parenthese"]},
     "11FA2.13": {"factor": ["carre", "erreur-id", "diffcarres", "maximal1", "carre2", "methode", "trinome-pos", "diffcarres-inv", "trinome", "diffcarres2", "trinome-complete", "maximal", "erreur", "maximal-carre", "trinome-max", "cube", "binome-identite"]},

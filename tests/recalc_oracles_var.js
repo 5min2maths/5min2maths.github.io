@@ -101,7 +101,8 @@ const RECALC_VAR = (() => {
   const FX = (raw, n) => { const m = new RegExp(n + "\\(x\\) = (.+?)\\\\\\)").exec(raw); return m ? E(m[1]) : null; };
   const at = (T, x) => Expr.evaluate(T, { x });
   const GV = [
-    { name: "v27 aire", f(x) { let m; if (!/^v27-/.test(x.ctx || "") && !/^(Un rectangle|Un carré)/.test(x.txt)) return null;
+    { name: "v27 aire", f(x) { let m; if (!/^v27-/.test(x.ctx || "") && !/^(Un rectangle|Un carré)/.test(x.txt)) return null; if (!x.spec || !x.spec.expr) return null; /* 17.12 : trouve-k (litequiv N3, réponse = un nombre) compare deux aires */
+      if ((m = /^Un rectangle mesure (\d+)x cm de large et \((\d+)x \+ (\d+)\) cm de long/.exec(x.txt))) return { expr: Expr.parse(m[1] + "*x*(" + m[2] + "*x+" + m[3] + ")") }; /* 17.12 : distrib aire-kx */
       if ((m = /^Un rectangle mesure (\d+) cm de large et \((\d+)x \+ (\d+)\) cm de long/.exec(x.txt))) return { expr: Expr.parse(m[1] + "*(" + m[2] + "*x+" + m[3] + ")") };
       if ((m = /^Un carré a pour côté \(x \+ (\d+)\) cm/.exec(x.txt))) return { expr: Expr.parse("(x+" + m[1] + ")*(x+" + m[1] + ")") }; return null; } },
     { name: "v27 composée", f(x) { if (!/Donne l'expression réduite de \(f ° g\)\(x\)/.test(x.txt)) return null; const F = /f\(x\) = (.+?)\\\)/.exec(x.raw), G = /g\(x\) = (.+?)\\\)/.exec(x.raw); if (!F || !G) return null;
