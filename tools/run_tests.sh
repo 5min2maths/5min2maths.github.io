@@ -95,7 +95,7 @@ R=$(printf '%s\ntools/test_echap.py: %s' "$R" "$(python3 tools/test_echap.py)")
 # tools/diff_attr_connues.txt) ; les autres classes ne sont pas contrôlées (attributs encore pré-remplis ; CH12 ajouté le 13.12).
 # 13.12 (/contenu, audit 1re) : + CH12 (1re Collège, 605 formes lues).
 # 17.12 (/contenu, attributs 9e) : + CH9 (803 formes lues, tools/archive/contenu_attributs9_17-12.md).
-if [ $# -eq 0 ]; then R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH11 --controle 2>&1 9>&-)"); R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH12 --controle 2>&1 9>&-)") R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH9 --controle 2>&1 9>&-)"); fi
+if [ $# -eq 0 ]; then R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH11 --controle 2>&1 9>&-)"); R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH12 --controle 2>&1 9>&-)"); R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH9 --controle 2>&1 9>&-)"); fi
 # 17.12 (/contenu, attributs 10e) : + CH10 (753 formes lues, 130 divergences expliquées dans les notes).
 if [ $# -eq 0 ]; then R=$(printf '%s\ntools/diff_attr.py: %s' "$R" "$(nice python3 tools/diff_attr.py CH10 --controle 2>&1 9>&-)"); fi
 # 27.11 (agent ordre) : la version publiée (docs/) doit exécuter exactement les sources, dans l'ordre de build.py, pour

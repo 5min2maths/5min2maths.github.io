@@ -125,13 +125,13 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 - 17.12 nuit (/contenu N3 9e, agent/contenu, MUST 3) : vrais N3 de 9e 35/49 → 49/49 : 18 formes lues (valnum tarif-inverse, seuil-tarif, formule-boite ;
   fracadd, utemps 2 ; 11 notions 1), recalcul Python indépendant 1'257 tirages 0 écart ; chapitres à la demande (9e 1'135/1'138, TV 1'157) ; ppcm, moy-saut,
-  train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. PRÊT À FUSIONNER. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.
-- 17.12 soir (/contenu attributs 10e, agent/entretien, MUST 3) : PRÊT À FUSIONNER (rebasé sur f6a5c648). 761/761 formes de 10e lues (avant 34/753), divergences
+  train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. FUSIONNÉ. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.
+- 17.12 soir (/contenu attributs 10e, agent/entretien, MUST 3) : FUSIONNÉ (rebasé sur f6a5c648). 761/761 formes de 10e lues (avant 34/753), divergences
   334 → 129 expliquées ; CH10 --controle dans la suite (après CH9). Vrais N3 28 → 34/34 : 8 N3 neufs (racenc, vitesse ×2, distrib, eqfrac, fracmul, repere) ;
   dechets N1 → N2, racenc dixieme / ranger-eval N2 seulement ; refs suisse 7 notions 10e voulues. À décider (6) : tools/archive/contenu_attributs10_17-12.md.
 - 17.12 soir (/contenu attributs 9e, agent/contenu, MUST 3) : 803 formes de 9e LUES (36 → 803/803 ; source « lu », GEO non étendu à la 9e) ;
   13 formes mal classées déplacées (listes 9e seulement : 2 automatismes N3 → N1, 2 N3 → N2, 4 N1 → N2, 5 doublons N1/N3 → N2) ; divergences 297 → 138 lues ;
-  vrais N3 49/49 (auto, trompeur) → 35/49 ; diff_attr CH9 --controle dans la suite ; refs suisse 11 notions 9college voulues. PRÊT À FUSIONNER.
+  vrais N3 49/49 (auto, trompeur) → 35/49 ; diff_attr CH9 --controle dans la suite ; refs suisse 11 notions 9college voulues. FUSIONNÉ.
   À décider : 14 notions < 3 vrais N3 (valnum 0), 3 N1 → N2 ?, ordgr N3, 10e à faire. Rapport tools/archive/contenu_attributs9_17-12.md.
 - 17.12 soir (/contenu pièges, agent/contenu, passe globale 9e–11e) : 232 messages de pièges / indices qui donnaient la réponse, le calcul
   à recopier ou la bonne proposition d'un QCM réécrits pour NOMMER L'ERREUR (20 fichiers src, générateurs) ; formes touchées 132/179/271 → 82/93/136
