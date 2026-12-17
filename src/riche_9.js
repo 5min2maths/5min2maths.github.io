@@ -2793,6 +2793,8 @@ const RICHU = (() => {
       perim: { erreur: F.perim.erreur, colle: F.perim.colle, "cadre-perim": cadre }, aire1: { chambre: F.aire1.chambre, "tri-rect": F.aire1["tri-rect"], "tri-hauteur": F.aire1["tri-hauteur"] },
       aire2: { "para-hauteur": F.aire2["para-hauteur"], "losange-diag": (q, n, v) => GF.losange(n[1], v, { lD: L(n[1], q), ld: "?" }), "cerf-volant": kite },
       aire3: { "trapeze-decoupe": F.aire3["trapeze-decoupe"], fanions }, volpave: { "cube-arete": () => FIG.cube("a = ?") }, angtype: { "tour-4": tour, droit: F.angtype.droit }, quadri: { "rect-diag": rdiag }, isom: F.isom };
+    /* 17.12 (/contenu, attributs 9e) : formes passées au N2, avec la figure qu'elles avaient au N1 */
+    Object.assign(F2.perim, { piquets: F.perim.piquets }); F2.volpave["pave-hauteur"] = F.volpave["pave-hauteur"]; F2.aire2["tri-piege"] = F.aire2["tri-piege"];
     for (const [lv, M] of [[1, F], [2, F2]]) for (const id in M) if (L9[id] && L9[id][lv]) { const g0 = L9[id][lv]; L9[id][lv] = () => { const q = g0(); const f = q && !q.fig && M[id][q.ctx]; if (f) { try { const s = f(q, nb2(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; } }
 
   // ===================== 16.12 (/contenu difficulté 9e, MUST 3) : N1 automatisme, N3 vrai problème (ch. 1 d'abord) =====================
@@ -3044,6 +3046,29 @@ const RICHU = (() => {
      symetries (sym-c, v27-sym-axe-h) gardent leur repère. */
   { const nf = (f) => Object.assign(() => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(voir la figure\)/g, ""); } return q; }, f);
     for (const id of ["perim", "aire1"]) set(id, 3, A9[id][3].map(nf)); }
+  // ===================== 17.12 (/contenu, attributs 9e, MUST 3) : déplacements nets après lecture des 802 formes =====================
+  /* Rapport : tools/archive/contenu_attributs9_17-12.md ; attributs : tools/diff_attr.json (source « lu »). Seulement des formes
+     clairement mal classées : automatisme servi au N3, N1 plus dur que le N2, même énoncé servi au N1 et au N3. Listes 9e seulement
+     (A9) ; une forme retirée d'un niveau y rend null (le niveau tire une autre de ses formes). */
+  const hors = (id, lv, ...ctxs) => set(id, lv, A9[id][lv].map((f) => () => { const q = f(); return q && ctxs.includes(q.ctx) ? null : q; }));
+  hors("dec10", 3, "par-quel-01"); more("dec10", 1, B("dec10", 3, /Par quel nombre/, "par-quel-01")); /* facteur 0,001 : même geste que par-quel */
+  hors("fracper", 3, "dix-x"); more("fracper", 2, dixX); /* 10x − x avec x donné : une soustraction guidée */
+  hors("litelab", 3, "erreur-ecriture"); more("litelab", 1, convErr); /* réduire un produit (QCM) : automatisme */
+  hors("relrep", 3, "repere-dist", "milieu"); hors("relrep", 1, "milieu"); more("relrep", 2, repereDist, B("relrep", 3, /égale distance/, "milieu"));
+  hors("perim", 1, "piquets"); more("perim", 2, piquets); /* tour fermé (intervalles) : piège, deux étapes */
+  hors("volpave", 1, "pave-hauteur"); more("volpave", 2, B("volpave", 1, /a un volume/, "pave-hauteur")); /* inverse : aire de la base puis division */
+  hors("decprob", 1, "rendu-simple"); more("decprob", 2, rendu1); /* produit puis rendu : deux étapes */
+  hors("aire3", 1, "maison"); more("aire3", 2, B("aire3", 1, /surmonté d'un triangle/, "maison")); /* carré + triangle : deux formules */
+  hors("aire2", 1, "tri-piege"); hors("aire2", 3, "tri-piege"); more("aire2", 2, B("aire2", 3, /Un triangle a une base/, "tri-piege")); /* même énoncé N1 / N3 : piège hauteur / côté */
+  hors("arith", 1, "pavage"); hors("arith", 3, "pavage"); more("arith", 2, B("arith", 3, /paver/, "pavage")); /* même énoncé N1 / N3 : PGDC à reconnaître */
+  hors("ulong", 1, "piste", "calc-m"); hors("ulong", 3, "piste", "calc-m"); more("ulong", 2, B("ulong", 3, /piste/, "piste"), B("ulong", 3, /Calcule en mètres/, "calc-m")); /* même énoncé N1 / N3 */
+  C9.arith = ["PGDC, simplifier, PPMC", "PPMC, dénominateur commun, sachets, bus, pavage", C9.arith[2]];
+  C9.perim = ["Côté manquant, erreur, carrés accolés", "Figures découpées, cadre d'une photo, piquets", C9.perim[2]];
+  C9.volpave = ["Volume du cube et du pavé, aire du cube", "Aires totales, hauteur et arête, carton en litres", C9.volpave[2]];
+  C9.decprob = ["Prix, masses et contenances, partage simple", C9.decprob[1], C9.decprob[2]];
+  C9.aire2 = ["Parallélogramme, losange", "Losange, cerf-volant, diagonale manquante, bonne hauteur", C9.aire2[2]];
+  C9.relrep = [C9.relrep[0], "Distances, écarts, valeur absolue, milieu", C9.relrep[2]];
+  C9.ulong = [C9.ulong[0], "Conversions vers une unité plus grande, colis, tours de piste", "Camion chargé, monte-charge (épreuve)"];
   // ===================== enregistrement =====================
   for (const id of Object.keys(L9)) for (const lv of [1, 2, 3]) if (L9[id][lv]) { const f = () => L9[id][lv](); f.co = [9]; f.only = true; f.d9 = true; VARX[id] = VARX[id] || {}; VARX[id][lv] = (VARX[id][lv] || []).concat([f]); }
   const prof9 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 9); };
