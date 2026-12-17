@@ -416,7 +416,8 @@ function activeLesson(id, L0, cont, review, opts = {}) {
     if (S && !started) sigAide(S, ok ? "D" : "d");
     app.querySelectorAll("#pc button").forEach((x) => { x.disabled = true; if (+x.dataset.i === P.good) x.setAttribute("aria-pressed", "true"); });
     if (!ok) b.classList.add("act-wrong");
-    $("pfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"}">${ok ? "Exact !" : "Pas tout à fait."} ${P.why}</div>`; typeset($("pfb"));
+    /* 17.12 (lecture critique 11e ch. 5, n° 7) : P.whyNo[i] (facultatif) nomme l'erreur de la réponse fausse choisie, avant l'explication commune */
+    $("pfb").innerHTML = `<div class="fb ${ok ? "ok" : "hint"}">${ok ? "Exact !" : "Pas tout à fait."} ${!ok && P.whyNo && P.whyNo[i] ? P.whyNo[i] + " " : ""}${P.why}</div>`; typeset($("pfb"));
     if (started) return; started = true;
     const v = showVz();
     if (short) { finish(v); const t = $("tryopt"); t.hidden = false; t.onclick = () => { t.remove(); play(); }; return; }
