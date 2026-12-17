@@ -221,7 +221,7 @@
         const v = xs.reduce((s, x) => s + x, 0), pos = xs.filter((x) => x > 0).reduce((s, x) => s + x, 0), neg = xs.filter((x) => x < 0).reduce((s, x) => s + x, 0);
         const e = xs.map((x, i) => (i === 0 ? String(x) : x < 0 ? " - " + -x : " + " + x)).join("");
         return Qv("Calcule : " + M(e), v, "On regroupe les positifs (" + M(pos) + ") et les négatifs (" + M(neg) + ") : " + M(pos + " + " + par(neg) + " = " + v) + ".",
-          { ctx: "regrouper", guide: [G("Somme des termes positifs ?", pos, M(pos) + "."), G("Somme des termes négatifs ?", neg, M(neg) + "."), G("Total ?", v, M(v) + ".")], traps: [TR(pos - neg, "Les termes négatifs se soustraient : total = " + pos + " + (" + neg + ")."), TR(-v, "Vérifie le signe.")] }); },
+          { ctx: "regrouper", guide: [G("Somme des termes positifs ?", pos, M(pos) + "."), G("Somme des termes négatifs ?", neg, M(neg) + "."), G("Total ?", v, M(v) + ".")], traps: [TR(pos - neg, "Tu as ajouté les termes négatifs comme s'ils étaient positifs : ils se soustraient."), TR(-v, "Vérifie le signe.")] }); },
       () => { const a = R.int(5, 15), b = R.int(3, 12), c = R.int(2, 9), d = R.int(2, 15), v = d - c; if (v === 0 || [a, b, c, d].includes(Math.abs(v)) || new Set([a, b, c, d]).size < 4) return null;
         const e = "-" + a + " + " + b + " - " + c + " + " + a + " - " + b + " + " + d;
         return Qv("Calcule astucieusement : " + M(e), v, "Les opposés s'annulent : " + M("-" + a + " + " + a + " = 0") + " et " + M(b + " - " + b + " = 0") + ". Il reste " + M("-" + c + " + " + d + " = " + v) + ".",

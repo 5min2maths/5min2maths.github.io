@@ -377,7 +377,7 @@
         return QN("Un élève scribe égyptien " + EGV + " n'a pas regroupé ses symboles : il a écrit " + etList(egParts([m, c, d, u])) + ". Quel nombre a-t-il écrit ?", n,
           "On additionne les valeurs : " + M(nb(1000 * m) + (c ? " + " + 100 * c : "") + " + " + 10 * d + " + " + u + " = " + nb(n)) + ". En égyptien, on peut répéter un symbole plus de 9 fois ; en base 10, il faut regrouper (10 bâtons = 1 anse).",
           { ctx: "egypte-regroupe", guide: [GR("Valeur des " + d + " anses ?", 10 * d, M(10 * d) + "."), GR("Valeur des fleurs de lotus" + (c ? " et des cordes" : "") + " ?", 1000 * m + 100 * c, M(nb(1000 * m + 100 * c)) + "."), GR("Nombre ?", n, M(nb(n)) + ".")],
-            traps: tl(n, [[+[m, c, d, u].filter((x) => x).join(""), "On ne colle pas les nombres de symboles : on additionne leurs valeurs (14 anses = 140)."], [m + c + d + u, "Chaque symbole a sa valeur : une anse vaut 10, une fleur 1000."], [1000 * m + 100 * c + d + u, "Une anse vaut 10 : " + d + " anses valent " + 10 * d + "."]]) }); },
+            traps: tl(n, [[+[m, c, d, u].filter((x) => x).join(""), "On ne colle pas les nombres de symboles : chaque symbole a sa valeur, on additionne les valeurs."], [m + c + d + u, "Chaque symbole a sa valeur : une anse vaut 10, une fleur 1000."], [1000 * m + 100 * c + d + u, "Tu as compté les anses comme des unités : une anse vaut 10."]]) }); },
     ],
     3: [
       () => { const a = R.int(1, 3), b = R.int(1, 59), c = R.int(1, 59), n = a * 3600 + b * 60 + c;
@@ -807,7 +807,7 @@
         return QN("Un triangle rectangle dont les côtés de l'angle droit mesurent " + M(a) + " cm et " + M(b) + " cm tourne autour du côté de " + M(b) + " cm. On coupe le cône obtenu par un plan qui contient son axe. Quel est le périmètre de la section (en cm) ?", p,
           "La section est un triangle isocèle : base = diamètre " + M(2 * a) + " cm, côtés = génératrices " + M("\\sqrt{" + a + "^2 + " + b + "^2} = " + g) + " cm. Périmètre : " + M(2 * a + " + 2 \\cdot " + g + " = " + p) + " cm.",
           { ctx: "coupe-axiale", guide: [GR("Base de la section (diamètre) ?", 2 * a, M(2 * a) + " cm."), GR("Génératrice ?", g, M(g) + " cm."), GR("Périmètre ?", p, M(p) + " cm.")],
-            traps: [TR(a + b + g, "C'est le périmètre du triangle de départ ; la section est le triangle et son symétrique : base " + 2 * a + " cm."), TR(4 * a + 2 * b, "Les côtés de la section sont les génératrices (" + g + " cm), pas la hauteur.")] }); },
+            traps: [TR(a + b + g, "C'est le périmètre du triangle de départ : la section est le triangle et son symétrique, sa base est donc plus longue."), TR(4 * a + 2 * b, "Les côtés de la section sont les génératrices (" + g + " cm), pas la hauteur.")] }); },
       () => { const t = pk(TRI), [r, h] = R.rand() < 0.5 ? [t[0], t[1]] : [t[1], t[0]], g = t[2];
         return QN("Un cône de révolution a une génératrice de " + M(g) + " cm et une hauteur de " + M(h) + " cm. Quel est le diamètre de sa base (en cm) ?", 2 * r,
           M("r = \\sqrt{" + g + "^2 - " + h + "^2} = \\sqrt{" + r * r + "} = " + r) + " cm, donc le diamètre vaut " + M(2 * r) + " cm.",

@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), lecture_10_2 (17.12 : lecture critique 10e ch. 2), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : pieges_reponse (17.12, passe globale 9e–11e : pièges et indices qui donnent la réponse, seuil 0 nouveau), causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), lecture_10_2 (17.12 : lecture critique 10e ch. 2), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
@@ -916,6 +916,135 @@ nouveaux.forEach((k) => out.push("ÉCHEC pas à pas mâché ou trop gros (" + k 
 gueris.forEach((k) => out.push("info : cas connu plus relevé (" + k + ") : le retirer de CONNUS"));
 out.unshift((nouveaux.length ? "ÉCHEC " : "OK ") + n + " questions N2–N3/défi, " + pas.size + " formes à pas à pas, " + Object.keys(hits).length + " cas relevés dont " + Object.keys(CONNUS).length + " connus (seuil : 0 nouveau)");
 Object.keys(hits).filter((k) => k in CONNUS).forEach((k) => out.push("  connu " + k + " : " + CONNUS[k]));
+document.getElementById("out").textContent = out.join("\n");
+});
+Lot.section("pieges_reponse", { html: `<pre id="out">en cours</pre>` }, function () {
+/* 17.12 (/contenu, passe globale 9e–10e–11e) : un message de piège ou un indice nomme l'erreur, il ne donne pas la réponse.
+   Tirages réels (Engine.make + finalize), profils 9e/10e/11e, niveaux 1–4, 20 graines. Relevé : la réponse attendue (nombre ou
+   expression équivalente) dans un message, ou le numéro / le texte de la bonne proposition d'un QCM. Seuil : 0 nouveau cas.
+   Les résultats d'étapes du pas à pas cités dans un piège (« étape ») sont seulement comptés (constantes de méthode : 360°, 3600 s…).
+   Rapport : tools/archive/contenu_pieges_17-12.md. Clé : id|ctx|type. */
+const CONNUS = { /* constantes de méthode, exemples fixes des indices, données reprises : la réponse n'y est pas donnée */
+  "angtype|tour-parts|réponse": "constante de méthode (360° / 180°), la réponse coïncide",
+  "rotation|polygone-sommets|réponse": "constante de méthode (360° / 180°)",
+  "decarr|?|réponse": "règle d'arrondi « 5 ou plus » ; le chiffre 5 coïncide avec la réponse",
+  "decarr|arr-dixieme|réponse": "règle d'arrondi « 5 ou plus »",
+  "decarr|retenue|réponse": "règle d'arrondi « au moins 5 »",
+  "denombr|des-compte|réponse": "exemple d'issue (1 ; 3), pas un résultat",
+  "divcrit|chiffre-12|réponse": "indice général des critères de divisibilité",
+  "divcrit|chiffre-9|réponse": "« pas seulement de 3 » : critère, pas résultat",
+  "ensco|compte-ZnonN|réponse": "simplifie un nombre de la liste ; la réponse est un comptage",
+  "ensco|stabilite|réponse": "contre-exemples fixes de l'indice",
+  "eq1|qui-a-raison|qcm-texte": "les deux prénoms sont cités, aucun n'est désigné",
+  "fctlec|type-tableau|qcm-texte": "« affine non linéaire » : le mot de la bonne réponse est nié",
+  "eq2disc|parametre-a|réponse": "facteur 4 de la formule 4ac",
+  "factor|trinome-complete|réponse": "le message reprend la factorisation fautive de l'élève",
+  "fctlec|lire-image-1|réponse": "l'abscisse lue par erreur coïncide avec la réponse",
+  "fctlec|volumes-egaux|réponse": "facteur 3 de la formule de la pyramide",
+  "fracper|?|réponse": "exemple fixe 0,333… = 1/3 de l'indice",
+  "fracper|periode-long|réponse": "exemple fixe 0,333… = 1/3",
+  "fracper|rang-frac|réponse": "exemple fixe 0,333… = 1/3",
+  "gquot|piscine-hauteur|réponse": "1 h = 60 min",
+  "utemps|cuisson-fin|réponse": "1 h = 60 min",
+  "litconv|compte-equiv|réponse": "exemple fixe 3x² de l'indice",
+  "litconv|meme-valeur|réponse": "exemple fixe 3x² de l'indice",
+  "ordgr|economies|réponse": "donnée de l'énoncé (20 CHF) reprise",
+  "premiers|?|réponse": "liste des diviseurs à essayer (2, 3, 5, 7)",
+  "prio|rel|réponse": "règle « soustraire un négatif » ; un produit intermédiaire coïncide avec la réponse",
+  "probeq2|cadre|réponse": "terme 4x² (quatre coins)",
+  "quadri|?|réponse": "« par 2, pas par 4 »",
+  "racenc|compte-n|réponse": "exemple fixe √50 de l'indice",
+  "racenc|encadre-haut|réponse": "exemple fixe √50",
+  "racenc|proche|réponse": "exemple fixe √50",
+  "relrep|?|réponse": "exemple fixe −7 < −3 de l'indice",
+  "relrep|milieu-b|réponse": "exemple fixe −7 < −3",
+  "volmanq|cuve-eau|réponse": "facteur 3 du cône (absent du cylindre)",
+  "volmanq|entonnoir|réponse": "facteur 3 du cône",
+  "volmanq|pyr|réponse": "facteur 3 de la pyramide",
+  "volpave|?|réponse": "« 6 faces » du pavé",
+};
+const PiegesDet = (() => {
+  const plain = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\\text\{'\}/g, "").replace(/(\d)'(\d{3})/g, "$1$2")
+    .replace(/\{,\}/g, ",").replace(/\\[,;!: ]/g, " ").replace(/[−–]/g, "-").replace(/\\left|\\right/g, "");
+  const fracs = (t) => [...t.matchAll(/(-?)\\[dt]?frac\{(-?\d+(?:,\d+)?)\}\{(\d+(?:,\d+)?)\}/g)].map((m) => (m[1] ? -1 : 1) * +m[2].replace(",", ".") / +m[3].replace(",", "."));
+  /* nombres d'un texte : entiers, décimaux, fractions ; on ignore les exposants (^2), les indices et les numéros d'unités (cm², m³) */
+  const nums = (s) => { const t = plain(s); const o = fracs(t);
+    const u = t.replace(/\\[dt]?frac\{[^{}]*\}\{[^{}]*\}/g, " ").replace(/\^\{?-?\d+\}?/g, " ").replace(/_\{?\d+\}?/g, " ");
+    for (const m of u.matchAll(/(^|[^\d,a-zA-Z])(-?)(\d+(?:,\d+)?)(?![\d])/g)) { const x = +m[3].replace(",", "."); o.push(x); if (m[2]) o.push(-x); }
+    return o; };
+  const near = (a, b, r) => Math.abs(a - b) <= Math.max(r ? r * 0.51 : 0, 1e-6 * Math.max(1, Math.abs(b)));
+  const triv = (x) => [0, 1, -1, 2, 10, 100, 1000, 0.5].some((y) => Math.abs(x - y) < 1e-9);
+  /* TeX → expression lisible par Expr.parse */
+  const tex2 = (s) => { let t = plain(s).replace(/\\cdot|\\times/g, "*").replace(/\\div/g, "/");
+    for (let k = 0; k < 4; k++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, "(($1)/($2))").replace(/\\sqrt\{([^{}]*)\}/g, "sqrt($1)").replace(/\^\{([^{}]*)\}/g, "^($1)");
+    return t.replace(/\\[a-zA-Z]+/g, " ").replace(/[{}]/g, " "); };
+  const mathChunks = (s) => [...String(s || "").matchAll(/\\\((.*?)\\\)/gs)].map((m) => m[1]);
+  const exprIn = (msg, want, avoid, qn) => { /* morceau d'une formule du message équivalent à la réponse attendue */
+    for (const c of mathChunks(msg)) for (const side of tex2(c).split(/=|→|⟹|\\Rightarrow|;/)) {
+      const z = side.trim(); if (!z || !/[a-z]/.test(z) || (qn && qn.includes(z.replace(/\s+/g, "")))) continue;
+      let e; try { e = Expr.parse(z); } catch (er) { continue; }
+      if (!Expr.vars(e).size) continue;
+      try { if (Expr.equivalent(e, want) && !(avoid && avoid.some((a) => { try { return Expr.equivalent(e, a); } catch (er) { return false; } }))) return z; } catch (er) {}
+    } return null; };
+  const choixTextes = (q) => { const t = plain(q.q), o = {};
+    for (const m of t.matchAll(/\((\d)\)\s*([^()]{3,80}?)(?=\s*(?:;|\(\d\)|$|\.\s|\?|<))/g)) o[m[1]] = m[2].replace(/\\\(|\\\)/g, "").trim();
+    return o; };
+
+  function analyse(q, cls, id, d) {
+    const H = [], sp = q.spec || {}, Qn = nums(q.q), inQ = (x) => Qn.some((y) => near(x, y));
+    const G = q.guide || [], steps = G.filter((g) => g && g.spec && g.spec.kind === "value" && isFinite(g.spec.value)).map((g) => +g.spec.value);
+    const sources = [];
+    for (const t of q.traps || []) if (t && t.m) sources.push(["piège", t.m, t]);
+    G.forEach((g, k) => { for (const t of (g && g.traps) || []) if (t && t.m) sources.push(["piège-étape" + (k + 1), t.m, t]); });
+    if (q.hint) sources.push(["indice", q.hint, null]);
+    if (!sources.length) return H;
+    let want = null; if (sp.kind === "expr") { try { want = Expr.parse(sp.expr); } catch (e) {} }
+    const vals = sp.kind === "value" && isFinite(sp.value) ? [+sp.value] : sp.kind === "set" && Array.isArray(sp.values) ? sp.values.filter(isFinite) : sp.kind === "pair" && Array.isArray(sp.values) ? sp.values.filter(isFinite) : [];
+    const CT = q.choix ? choixTextes(q) : null, QX = mathChunks(q.q).map((c) => tex2(c).replace(/\s+/g, "")).join("|");
+    for (const [src, m, t] of sources) {
+      const mn = nums(m), own = t && t.v !== undefined ? [+t.v] : t && t.s ? t.s : [];
+      const isOwn = (x) => own.some((y) => near(x, y));
+      if (q.choix) { /* QCM numéroté : numéro ou texte de la bonne proposition */
+        const k = sp.value; if (new RegExp("(^\\s*|réponse |proposition |numéro |choix )\\(" + k + "\\)|proposition " + k + "\\b|réponse " + k + "\\b|numéro " + k + "\\b").test(plain(m)) && !(t && t.v === k)) H.push({ type: "qcm-num", src, m, rep: k });
+        const pm = plain(m).replace(/\\\(|\\\)/g, ""), ct = CT && CT[k], autres = CT ? Object.entries(CT).filter(([i, x]) => +i !== k && x.length >= 4 && pm.includes(x)).length : 0;
+        if (ct && ct.length >= 4 && pm.includes(ct) && !autres) H.push({ type: "qcm-texte", src, m, rep: ct });
+        continue; }
+      if (q.compte) continue;
+      for (const v of vals) if (!triv(v) && !inQ(v) && !isOwn(v) && mn.some((x) => near(x, v, sp.round))) { H.push({ type: "réponse", src, m, rep: v }); break; }
+      if (want) { const z = exprIn(m, want, t && t.e ? [Expr.parse(t.e)] : null, QX); if (z) H.push({ type: "réponse-expr", src, m, rep: sp.expr }); }
+      /* résultat d'une étape du pas à pas (pas la dernière = la réponse, déjà vue), absent de l'énoncé */
+      const st = steps.filter((x) => !vals.some((v) => near(x, v)) && !triv(x) && !inQ(x) && !isOwn(x) && Math.abs(x) >= 3);
+      const hit = st.find((x) => mn.some((y) => near(x, y)));
+      if (hit !== undefined && src === "piège") H.push({ type: "étape", src, m, rep: hit });
+    }
+    return H;
+  }
+  function scan(profils, niveaux, graines, filtre) {
+    const hits = {}, formes = {}; let n = 0;
+    for (const [nm, P] of profils) {
+      state = Engine.newState({ ...P, minutes: 5 }); Engine.autoInit(state); const st = { profile: P };
+      let ids = Engine.catalog(P).filter((c) => GEN[c.id]).map((c) => c.id); if (filtre) ids = ids.filter(filtre);
+      for (const id of ids) for (const d of niveaux) for (const s of graines) {
+        let q; try { q = Engine.finalize(st, id, Engine.make(state, id, d, s)); } catch (e) { continue; }
+        if (!q) continue; n++; const fk = nm + "|" + id + "|" + d + "|" + (q.ctx || "?"); formes[fk] = 1;
+        for (const h of analyse(q, nm, id, d)) { const k = fk + "|" + h.type + "|" + h.src.replace(/\d+$/, "");
+          if (!hits[k]) hits[k] = { n: 0, ex: h, code: q.code, q: plain(q.q).slice(0, 160), seed: s, reps: {} }; hits[k].n++; hits[k].reps[String(h.rep)] = 1; }
+      } }
+    for (const k in hits) if (/\|étape\|/.test(k) && Object.keys(hits[k].reps).length === 1 && hits[k].n >= 3) hits[k].constante = true;
+    return { hits, n, formes: Object.keys(formes).length };
+  }
+  return { scan, analyse, nums, plain };
+})();
+const PR = [9, 10, 11].map((g) => [g + "e", { system: "CH", grade: g, track: "college" }]);
+const R = PiegesDet.scan(PR, [1, 2, 3, 4], Array.from({ length: 20 }, (_, i) => i + 1));
+const cas = {}; let etapes = 0;
+for (const [k, h] of Object.entries(R.hits)) { const [cl, id, d, ctx, type] = k.split("|");
+  if (type === "étape") { etapes++; continue; }
+  const c = id + "|" + ctx + "|" + type; if (!cas[c]) cas[c] = [cl + " N" + d, h]; }
+const out = [], nouveaux = Object.keys(cas).filter((k) => !(k in CONNUS)), gueris = Object.keys(CONNUS).filter((k) => !(k in cas));
+nouveaux.sort().forEach((k) => out.push("ÉCHEC message qui donne la réponse (" + k + ", " + cas[k][0] + ", rép. " + JSON.stringify(cas[k][1].ex.rep) + ") : " + PiegesDet.plain(cas[k][1].ex.m).slice(0, 160)));
+gueris.forEach((k) => out.push("info : cas connu plus relevé (" + k + ") : le retirer de CONNUS"));
+out.unshift((nouveaux.length ? "ÉCHEC " : "OK ") + R.n + " tirages 9e–11e, " + R.formes + " formes, " + Object.keys(cas).length + " cas relevés dont " + Object.keys(CONNUS).length + " connus (seuil : 0 nouveau) ; info : " + etapes + " pièges citant une étape");
 document.getElementById("out").textContent = out.join("\n");
 });
 Lot.section("indices", { html: `<pre id="out">en cours</pre>` }, function () {

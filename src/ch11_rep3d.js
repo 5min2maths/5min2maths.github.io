@@ -44,7 +44,7 @@
           M("E" + T3([a, 0, c])) + " ; de " + M("E") + " vers " + M("F") + ", seule la coordonnée " + M("y") + " change : " + M("P" + T3(p)) + ".",
           { ctx: "point-arete", fig: fig(a, b, c, { more: { P: p }, dots: ["P"], labels: ["O", "A", "B", "C", "D", "E", "F", "G", "P"] }),
             guide: [GP("Coordonnées de " + M("E") + " ?", [a, 0, c], M(T3([a, 0, c])) + "."), GR("Coordonnée " + M("y") + " de " + M("P") + " ?", t, M(t) + "."), GP("Coordonnées de " + M("P") + " ?", p, M(T3(p)) + ".")],
-            traps: [TP([t, a, c], "L'arête [EF] est parallèle à l'axe des y : c'est y qui vaut " + t + "."), TP([a, b - t, c], "P est à " + t + " de E (pas de F)."), TP([a, t, 0], "L'arête [EF] est en haut : z = " + c + ".")] }); },
+            traps: [TP([t, a, c], "L'arête [EF] est parallèle à l'axe des y : c'est y qui vaut " + t + "."), TP([a, b - t, c], "P est à " + t + " de E (pas de F)."), TP([a, t, 0], "Tu as mis P en bas : l'arête [EF] est sur la face du dessus, sa cote z n'est pas 0.")] }); },
     ],
     2: [
       /* 15.12 (lecture critique ch. 3, n° 3) : servie au N1 en 11e (une coordonnée change) ; arête de longueur paire : milieu entier */
@@ -65,7 +65,7 @@
           "Le centre d'une face est le milieu d'une de ses diagonales" + (up ? " ([DF])" : " ([AF])") + " : " + M(T3(p)) + ". Une coordonnée reste celle de la face (" + (up ? M("z = " + c) : M("x = " + a)) + ").",
           { ctx: "centre-face", fig: fig(a, b, c, { accent: up ? [["D", "F"], ["E", "G"]] : [["A", "F"], ["B", "E"]] }),
             guide: [GR(up ? "La face du dessus est à quelle hauteur " + M("z") + " ?" : "La face avant est à quelle abscisse " + M("x") + " ?", up ? c : a, M(up ? c : a) + "."), GP("Centre de la face ?", p, M(T3(p)) + ".")],
-            traps: [TP([a / 2, b / 2, c / 2], "C'est le centre du pavé ; le centre de la face reste sur la face."), TP(up ? [a / 2, b / 2, 0] : [0, b / 2, c / 2], up ? "La face du dessus est à la hauteur z = " + c + ", pas 0." : "La face avant est en x = " + a + "."), TP(up ? [a, b, c] : [a, b, c], "C'est le sommet F.")] }); },
+            traps: [TP([a / 2, b / 2, c / 2], "C'est le centre du pavé ; le centre de la face reste sur la face."), TP(up ? [a / 2, b / 2, 0] : [0, b / 2, c / 2], up ? "Tu as pris la face du dessous : la face du dessus n'est pas à la hauteur 0." : "Tu as pris la face arrière : la face avant n'est pas en x = 0."), TP(up ? [a, b, c] : [a, b, c], "C'est le sommet F.")] }); },
     ],
     3: [
       () => { const Q = pk([[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [3, 4, 12, 13]]), ord = pk([[0, 1, 2], [1, 2, 0], [2, 0, 1]]), [a, b, c] = ord.map((i) => Q[i]), d = Q[3];

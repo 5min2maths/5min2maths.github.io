@@ -119,6 +119,9 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 soir (/contenu pièges, agent/contenu, passe globale 9e–11e) : 232 messages de pièges / indices qui donnaient la réponse, le calcul
+  à recopier ou la bonne proposition d'un QCM réécrits pour NOMMER L'ERREUR (20 fichiers src, générateurs) ; formes touchées 132/179/271 → 82/93/136
+  (9e/10e/11e), énoncés et valeurs identiques (refs suisse 489, France 166 = messages) ; section enonces pieges_reponse (seuil 0, 37 connus). Rapport contenu_pieges_17-12.md.
 - 17.12 nuit (/contenu figures 11e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 11e, 11 formes (volcone, airepyr dont patrons,
   volmanq, thales semblables-aire, simil longueur-image) + 6 formes de Pythagore 10e servies en 11e ; pythrec sans figure (règle du 30.11) ;
   sans figure 44 → 33, notions complètes 3 → 4/11 ; 11e +1 / TV +2,5 Ko (reste 17), 9e–10e +0 ; enonces figs_11e. Rapport contenu_figures11_17-12.md.

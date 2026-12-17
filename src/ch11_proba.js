@@ -54,7 +54,7 @@
       () => { const n = R.int(18, 26), v = n * (n - 1);
         return Qv("Une classe de " + M(n) + " élèves élit un délégué et un suppléant (deux personnes différentes). Combien de choix sont possibles ?", v, M(n + " \\cdot " + (n - 1) + " = " + v) + ".",
           { ctx: "election", guide: [GS("Choix du délégué ?", n, M(n) + "."), GS("Choix du suppléant ?", n - 1, M(n - 1) + "."), GS("Total ?", v, M(v) + ".")],
-            traps: [TR(n * n, "Le suppléant est une autre personne : il reste " + (n - 1) + " choix."), TR(v / 2, "Délégué et suppléant sont des rôles différents : l'ordre compte, on ne divise pas par 2.")] }); },
+            traps: [TR(n * n, "Tu as compté la même personne deux fois : le suppléant est une autre personne que le délégué."), TR(v / 2, "Délégué et suppléant sont des rôles différents : l'ordre compte, on ne divise pas par 2.")] }); },
       () => { const k = R.int(4, 6), f = [1, 1, 2, 6, 24, 120, 720][k], x = pk([["livres différents sur une étagère", "livres"], ["amis dans une file d'attente", "file"], ["coureurs d'un relais (ordre de passage)", "relais"]]);
         return Qv("De combien de façons peut-on ranger " + M(k) + " " + x[0] + " ?", f, M(Array.from({ length: k }, (_, i) => k - i).join(" \\cdot ") + " = " + f) + ".",
           { ctx: x[1], guide: [GS("Choix pour la 1re place ?", k, M(k) + "."), GS("Pour la 2e place ?", k - 1, M(k - 1) + "."), GS("Total " + M(Array.from({ length: k }, (_, i) => k - i).join(" \\cdot ")) + " = ?", f, M(f) + ".")],
