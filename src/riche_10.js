@@ -855,14 +855,32 @@
   add("decmul", 3, [old("decmul", 3, ["petit"]), old("decmul", 3, ["grammes"]), old("decmul", 3, ["carre"]), old("decmul", 2, ["erreur"])]);
   add("decdiv", 1, [old("decdiv", 1, ["calcul"], "ent"), old("decdiv", 1, ["puissance10"]), old("decdiv", 1, ["facture", "dépense", "cadeau"])]); /* 17.12 (/contenu) : « 7,2 ÷ 0,6 » (old decdiv 2 calcul) retiré du N1 : même forme qu'au N2 */
   add("decdiv", 2, [old("decdiv", 2, ["calcul"]), old("decdiv", 2, ["complete"]), old("decdiv", 2, ["sachets", "barre", "verres"]), old("decdiv", 3, ["inverse"])]);
-  add("decdiv", 3, [old("decdiv", 3, ["calcul"], "dec"), old("decdiv", 3, ["prixkilo"]), old("decdiv", 3, ["inverse"]), old("decdiv", 2, ["complete"])]);
+  /* 17.12 (/contenu ordgr) : decdiv N3 sans « complete » ni « inverse » (formes du N2 : niveau plat) ; trois problèmes en deux étapes (diviser par un décimal, puis multiplier ; convertir, puis diviser) */
+  const CHF = (v) => v.toFixed(2).replace(".", "{,}");
+  const bouteillesVente = () => { const b = pk([0.75, 0.5, 1.5, 0.25]), n = R.int(12, 60), p = pk([1.8, 2.4, 2.5, 3.5, 4.5]), Vl = r6(n * b), t = r6(n * p); if (Number.isInteger(Vl) && b !== 1.5) return null;
+    return V("bouteilles-vente", "Un producteur a " + M(D(Vl)) + " L de jus de pomme. Il le met en bouteilles de " + M(D(b)) + " L, vendues " + M(CHF(p)) + " CHF chacune. Combien rapporte la vente de toutes les bouteilles (en CHF) ?", t,
+      "Plan : nombre de bouteilles, puis recette. " + M(D(Vl) + " \\div " + D(b) + " = " + n) + " bouteilles ; " + M(n + " \\cdot " + CHF(p) + " = " + D(t)) + " CHF.",
+      [GS("Nombre de bouteilles ?", n, M(D(Vl) + " \\div " + D(b) + " = " + n) + "."), GS("Recette (en CHF) ?", t, M(n + " \\cdot " + CHF(p) + " = " + D(t)) + " CHF.")],
+      [TR(n, "C'est le nombre de bouteilles ; multiplie-le par le prix d'une bouteille."), TR(r6(Vl * p), "On vend des bouteilles, pas des litres : cherche d'abord le nombre de bouteilles."), TR(r6(Vl * b * p), "Combien de bouteilles de " + D(b).replace("{,}", ",") + " L dans " + D(Vl).replace("{,}", ",") + " L ? On divise.")]); };
+  const coupon = () => { const a = pk([1.5, 2.5, 0.8, 1.2, 0.6]), u = pk([6.4, 7.5, 8.2, 12.5, 9.6, 4.5]), P = r6(a * u), c = pk([2, 3, 4, 5]), v = r6(u * c), w = pk([["tissu", "m", "Léa", "du même tissu"], ["ruban doré", "m", "Noé", "du même ruban"], ["fromage", "kg", "Inès", "du même fromage"]]);
+    if (w[2] === "Inès" && a > 1.5) return null;
+    return V("prix-quantite", "Pour " + M(D(a)) + " " + w[1] + " de " + w[0] + ", " + w[2] + " paie " + M(CHF(P)) + " CHF. Combien paiera-t-" + (w[2] === "Noé" ? "il" : "elle") + " pour " + M(c) + " " + w[1] + " " + w[3] + " (en CHF) ?", v,
+      "Plan : prix d'un " + (w[1] === "m" ? "mètre" : "kilo") + ", puis prix demandé. " + M(CHF(P) + " \\div " + D(a) + " = " + D(u)) + " CHF ; " + M(D(u) + " \\cdot " + c + " = " + D(v)) + " CHF.",
+      [GS("Prix d'un " + (w[1] === "m" ? "mètre" : "kilo") + " (en CHF) ?", u, M(CHF(P) + " \\div " + D(a) + " = " + D(u)) + " CHF."), GS("Prix pour " + c + " " + w[1] + " (en CHF) ?", v, M(D(u) + " \\cdot " + c + " = " + D(v)) + " CHF.")],
+      [TR(u, "C'est le prix d'un " + (w[1] === "m" ? "mètre" : "kilo") + " ; multiplie par " + c + "."), TR(r6(P * c), CHF(P).replace("{,}", ",") + " CHF, c'est pour " + D(a).replace("{,}", ",") + " " + w[1] + " : cherche d'abord le prix d'un " + (w[1] === "m" ? "mètre" : "kilo") + "."), TR(r6((P / a) / c), "Plus on achète, plus on paie : on multiplie par " + c + ".")]); };
+  const pasKm = () => { const p = pk([0.6, 0.65, 0.7, 0.75, 0.8, 0.5]), d = pk([1.2, 1.3, 1.5, 1.8, 2.1, 2.4, 2.6, 2.8, 3, 3.6]), m = r6(d * 1000), n = r6(m / p); if (!Number.isInteger(n)) return null;
+    return V("pas-km", "Un pas de Noé mesure " + M(D(p)) + " m. Combien de pas fait-il pour parcourir " + M(D(d)) + " km ?", n,
+      "Plan : la distance en mètres, puis combien de fois le pas y tient. " + M(D(d)) + " km = " + M(D(m)) + " m ; " + M(D(m) + " \\div " + D(p) + " = " + D(n)) + " pas.",
+      [GS("Distance en mètres ?", m, M(D(d)) + " km = " + M(D(m)) + " m."), GS("Nombre de pas ?", n, M(D(m) + " \\div " + D(p) + " = " + D(n)) + ".")],
+      [TR(r6(d / p), "Le pas est en mètres et la distance en km : convertis d'abord les km en m."), TR(r6(m * p), "On cherche combien de fois le pas tient dans la distance : on divise."), TR(m, "C'est la distance en mètres ; divise-la par la longueur d'un pas.")]); };
+  add("decdiv", 3, [old("decdiv", 3, ["calcul"], "dec"), old("decdiv", 3, ["prixkilo"]), bouteillesVente, coupon, pasKm]);
   /* 17.12 (/contenu) : ordgr N1 « produit » = même forme qu'au N2 (« 47 · 83 », deux arrondis) ; au N1, un seul facteur à arrondir, l'autre à un chiffre (de tête) */
   const produitSimple = () => { const a = R.int(3, 9), b = R.int(21, 98), B = Math.round(b / 10) * 10, v = a * B; if (b % 10 === 0 || b % 10 === 5 || B === 100) return null;
     return Qv("Estime " + M(a + " \\cdot " + b) + " en arrondissant " + M(b) + " à la dizaine.", v, M(b + " \\approx " + B) + " : " + M(a + " \\cdot " + B + " = " + D(v)) + ".",
       { ctx: "produit-simple", guide: [GS(M(b) + " arrondi à la dizaine ?", B, M(B) + "."), GS(M(a + " \\cdot " + B) + " = ?", v, M(D(v)) + ".")],
         traps: [TR(a * b, "C'est le calcul exact ; on demande une estimation avec " + b + " arrondi."), TR(a + B, "On multiplie, on n'additionne pas."), TR(a * Math.floor(b / 10) * 10, "Arrondir n'est pas tronquer : regarde le chiffre des unités.")] }); };
   add("ordgr", 1, [old("ordgr", 1, ["arrondir"]), old("ordgr", 1, ["somme", "difference"]), old("ordgr", 1, ["achats"]), produitSimple]);
-  add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), old("ordgr", 1, ["achats"]), arrondirDec(false)]);
+  add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), arrondirDec(false)]); /* 17.12 (/contenu ordgr) : achats (forme du N1) retiré du N2 */
   add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]), arrondirDec(true)]); /* 15.12 : somme / difference du N1 retirées du N3 (niveau plat) */
   // ===================== 10–11.12 nuit (/contenu formes) : formes nouvelles des « Je sais… » 10NO1.03–05 =====================
   /* Critère 2 du must (≥ 9 formes par ligne) : autres manières de poser la compétence, niveaux de la grille du 10.12. */
@@ -930,7 +948,7 @@
     prio: [["La multiplication et la division avant l'addition", ["div", "pm", "2prod"]], ["Parenthèses, crochets, barre de fraction", ["paren", "crochet", "barre", "crochet3", "frac"]], ["Puissances dans un calcul", ["carre", "puiss", "carre-pos", "quotient-carre", "puiss-dec"]], ["Traduire une situation, trouver l'erreur", ["taxi", "achat", "piscine", "erreur"]], ["Priorités avec des relatifs", ["rel", "rel-puiss"]]],
     decadd: [["Additionner, soustraire (aligner les virgules)", ["calcul", "complete", "enchainement", "somme-ronde"]], ["Parenthèses", ["parenthese"]], ["Problèmes (monnaie, écarts, budget)", ["monnaie", "colis", "ruban", "bouteille", "ecart-lancer", "ecart-course", "ecart-saut", "temperature", "budget"]]],
     decmul: [["Multiplier des décimaux (placer la virgule)", ["calcul", "puissance10", "petit", "erreur"]], ["Aires (rectangle, carré)", ["aire", "tapis", "carre"]], ["Prix (quantité · prix unitaire)", ["achat", "fromage", "tissu", "grammes"]]],
-    decdiv: [["Diviser par un entier, par 10, 100, 0,1…", ["calcul-ent", "puissance10", "inverse"]], ["Diviser par un décimal (rendre le diviseur entier)", ["calcul", "calcul-dec", "complete"]], ["Problèmes (partage, contenants, prix au kilo)", ["facture", "dépense", "cadeau", "sachets", "barre", "verres", "prixkilo"]]],
+    decdiv: [["Diviser par un entier, par 10, 100, 0,1…", ["calcul-ent", "puissance10", "inverse"]], ["Diviser par un décimal (rendre le diviseur entier)", ["calcul", "calcul-dec", "complete"]], ["Problèmes (partage, contenants, prix au kilo)", ["facture", "dépense", "cadeau", "sachets", "barre", "verres", "prixkilo", "bouteilles-vente", "prix-quantite", "pas-km"]]],
     ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit-simple", "produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]]] };
   const C10L = {
     rel: ["Les 4 opérations, plusieurs facteurs, problèmes", "Puissances, priorités, écarts", "Expressions complètes (niveau de l'évaluation)"],
@@ -938,7 +956,7 @@
     prio: ["× et ÷ avant + et −, parenthèses, situations", "Barre de fraction, erreur, relatifs, carrés", "Crochets, puissances, relatifs (évaluation)"],
     decadd: ["Calculer, compléter, rendre la monnaie", "Soustractions, écarts, enchaînements", "Budget, températures, parenthèses"],
     decmul: ["Produits, × 0,01, prix, aires", "Placer la virgule, prix, grandes aires", "Petits décimaux, grammes, carrés"],
-    decdiv: ["÷ un entier, ÷ 1'000, partages, ÷ un décimal", "÷ un décimal, compléter, contenants", "÷ 0,06 et 0,1, prix au kilo"],
+    decdiv: ["÷ un entier, ÷ 1'000, partages", "÷ un décimal, compléter, contenants", "÷ 0,06, problèmes en deux étapes"],
     ordgr: ["Arrondir, estimer une somme, un produit", "Estimer un prix, vérifier, arrondir un décimal", "Estimer un quotient, arrondis délicats"] };
   const prof10 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
   const getter = (O, id, v10) => { if (!O) return; const d = Object.getOwnPropertyDescriptor(O, id), get0 = d && d.get, v0 = d && !d.get ? d.value : undefined;
@@ -3421,7 +3439,8 @@ indicesForme("tabval", {
     "calcul-ent": "Divise comme avec des entiers ; place la virgule en abaissant les dixièmes.",
     inverse: "Diviser par ce nombre, c'est multiplier par son inverse : combien de fois tient-il dans 1 ?",
     complete: "Facteur manquant = produit ÷ facteur connu.",
-    prixkilo: "Prix d'un kilo = prix payé ÷ masse en kg." });
+    prixkilo: "Prix d'un kilo = prix payé ÷ masse en kg.", "bouteilles-vente": "Cherche d'abord combien de bouteilles on remplit, puis la recette.",
+    "prix-quantite": "Cherche d'abord le prix d'une unité, puis multiplie.", "pas-km": "Convertis la distance en mètres, puis divise par la longueur d'un pas." });
   I("decmul", H("tissu fromage achat", "Prix total = prix à l'unité × quantité."), H("aire tapis", "Aire = longueur × largeur ; compte les décimales des deux facteurs."), {
     puissance10: "Fois dix, cent… : la virgule avance ; fois un dixième, un centième… : elle recule.",
     calcul: "Multiplie sans la virgule, puis remets les décimales du facteur décimal.",
@@ -3505,6 +3524,7 @@ indicesForme("tabval", {
     "rect-perim-aire": "Le demi-périmètre donne longueur + largeur : trouve la largeur, puis l'aire." });
   const ARR = "Regarde le chiffre juste à droite du rang demandé : de cinq à neuf, on arrondit vers le haut.";
   I("ordgr", H("arrondir arrondir-dec", ARR), {
+    "produit-simple": "Arrondis le nombre à deux chiffres, puis multiplie de tête.",
     produit: "Arrondis chaque facteur comme demandé, puis multiplie de tête.",
     somme: "Arrondis chaque terme comme demandé, puis additionne de tête.",
     difference: "Arrondis chaque terme comme demandé, puis soustrais de tête.",

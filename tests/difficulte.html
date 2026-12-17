@@ -167,7 +167,11 @@
        (2e Collège) : hauteur arrondie au centième différente des deux côtés donnés.
    17.12 (/contenu, rapport tools/archive/contenu_sci11_17-12.md) : (e) CH10 decdiv N1 : plus de « 7,2 ÷ 0,6 » (forme « calcul » du N2) ;
    (f) CH10 ordgr N1 : plus de « produit » à deux arrondis (forme du N2) ; « produit-simple » = un chiffre · un nombre à arrondir ;
-   (g) CH11 sci N3 : au moins 4 formes, dont les 4 problèmes de 10e (feuille, cheveu-pousse, plus-grand, coeur-annee : paquet 10p). */
+   (g) CH11 sci N3 : au moins 4 formes, dont les 4 problèmes de 10e (feuille, cheveu-pousse, plus-grand, coeur-annee : paquet 10p).
+   17.12 (/contenu, rapport tools/archive/contenu_ordgr_17-12.md) : (h) CH9 ordgr N1 : ni « produit » ni « verifier » (formes du N2),
+   « produit-simple » à un chiffre, au moins 3 formes ; (i) niveaux plats : CH9 ordgr N2 sans somme / difference (N1), CH10 ordgr N2
+   sans achats (N1), CH10 decdiv N3 sans complete ni inverse (N2) et avec au moins 2 des 3 problèmes en deux étapes (bouteilles-vente,
+   prix-quantite, pas-km). */
 (function () {
   const el = document.getElementById("out"), F = [], t0 = Date.now(); let n = 0;
   const P = (cl) => { const g = +cl.slice(2); return { system: cl.slice(0, 2), grade: g, track: "college" }; };
@@ -191,6 +195,12 @@
     each("CH10", "ordgr", 1, (q) => (q.ctx === "produit" ? "produit à deux arrondis (forme du N2) au N1" : q.ctx === "produit-simple" && !(nums(q)[0] <= 9) ? "produit-simple : premier facteur à plus d'un chiffre" : ""));
     { const cs = new Set(); each("CH11", "sci", 3, (q) => { cs.add(q.ctx); return ""; }); const manque = ["feuille", "cheveu-pousse", "plus-grand", "coeur-annee"].filter((c) => !cs.has(c));
       if (cs.size < 4 || manque.length) F.push("CH11 sci-3 : " + cs.size + " formes [" + [...cs].join(", ") + "]" + (manque.length ? ", manque " + manque.join(", ") : "")); }
+    { const cs = new Set(); each("CH9", "ordgr", 1, (q) => { cs.add(q.ctx); return /^(produit|verifier)$/.test(q.ctx) ? "forme « " + q.ctx + " » du N2 au N1" : q.ctx === "produit-simple" && !(nums(q)[0] <= 9) ? "produit-simple : premier facteur à plus d'un chiffre" : ""; });
+      if (cs.size < 3) F.push("CH9 ordgr-1 : " + cs.size + " formes [" + [...cs].join(", ") + "] (au moins 3)"); }
+    for (const [cl, id, lv, re] of [["CH9", "ordgr", 2, /^(somme|difference)$/], ["CH10", "ordgr", 2, /^achats$/], ["CH10", "decdiv", 3, /^(complete|inverse)$/]])
+      each(cl, id, lv, (q) => (re.test(q.ctx) ? "forme « " + q.ctx + " » du niveau inférieur (niveau plat)" : ""));
+    { const cs = new Set(); each("CH10", "decdiv", 3, (q) => { cs.add(q.ctx); return ""; }); const pb = ["bouteilles-vente", "prix-quantite", "pas-km"].filter((c) => cs.has(c));
+      if (pb.length < 2) F.push("CH10 decdiv-3 : " + pb.length + " problème(s) en deux étapes [" + [...cs].join(", ") + "]"); }
     each("CH13", "triaire", 3, (q, v) => (q.ctx === "hauteur" && nums(q).some((x) => x > 2 && Math.abs(Math.round(v * 100) / 100 - x) < 1e-9) ? "hauteur arrondie = un côté donné" : ""));
   } catch (e) { F.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   const r = F.length ? "ÉCHEC plafonds N1 : " + F.slice(0, 20).join(" | ") : "ok plafonds N1 et coïncidences (" + n + " tirages, " + Math.round((Date.now() - t0) / 1000) + " s)";

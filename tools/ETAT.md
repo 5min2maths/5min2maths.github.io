@@ -224,6 +224,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit (/contenu ordgr, agent/contenu ; recos 1-2 du rapport sci11 APPLIQUÉES SANS RÉPONSE, à valider) : 9e ordgr N1 sans produit / verifier
+  (produit-simple « 4 · 53 », 4 formes), verifier au N2 et somme / difference hors du N2 ; 10e ordgr N2 sans achats ; 10e decdiv N3 sans complete
+  ni inverse, + 3 problèmes en deux étapes (bouteilles-vente, prix-quantite, pas-km). suisse_ref 3/1632 voulus ; 9e 1'128 (reste 10) ; suite 129 VERTE.
+  À décider : 10e ordgr N3 sans vrai problème (arrondir-dec au N3) : tools/archive/contenu_ordgr_17-12.md.
 - 17.12 nuit : agent/entretien leçons mortes FUSIONNÉ (−3,7 à −7,7 Ko ; 9e 1'128/1'138) ; refs 0 écart ; suite 129 pages : seul seance#remed instable (≈ 1 fois sur 2 : « même forme » 63/106 < seuil 0,6 × 106 = 63,6 ; 78/106 le 08.12) — DIAGNOSTIC : PAS une régression de la nuit (5 passages par version : avant fusions 58–76, après 61–77, HEAD 62–72) ; test non déterministe (Math.random) dont la moyenne est descendue près du seuil depuis le 08.12 (78). Seuil NON baissé. Reco : /entretien rend la section déterministe (graines fixes), puis on regarde la vraie valeur ; décision de l'enseignant si elle reste < 0,6.
 - 17.12 nuit : agent/contenu sci 11e FUSIONNÉ (4550967f ; 11e sci N3 2 → 6 formes, decdiv/ordgr N1 10e ; 11e +1,75 Ko) ; refs 0 écart, 9 pages vertes. /entretien leçons mortes en cours.
 - 17.12 nuit (/contenu, agent/contenu, recos 1-3-5 du rapport N1 APPLIQUÉES SANS RÉPONSE, à valider) : sci 11e N3 2 → 6 formes (4 problèmes
