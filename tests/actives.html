@@ -24,7 +24,8 @@ const run=(id)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scrollIntoView=
   const html=document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,"").replace(/<pre id="log"[\s\S]*?<\/pre>/,""); const bad=/NaN|undefined|Infinity/.test(html);
   log.push(id+" : "+(document.getElementById("s3").hidden||bad?"ÉCHEC "+(bad?"(NaN/undefined) ":""):"OK")+" · "+msgs.join(" | "));
   }catch(e){log.push(id+" ERR "+e.stack)} };
-for(const id of ["pct","racenc","tradexpr","fimg","modaff","f2","optim","euclide","angtri","trigexact","ensembles","domaine","racinv","transf","absval","ineq","trinfact","f2formes","f2trois","inter","geocomb","droitesrem","lectgraph","morceaux","polyop","factor2","f2expr","interpar","ineq2","ineqfrac","exactes","trigo","trigrel","vabs","ratden","fracrat","valint","eqparam"]) run(id);
+/* 17.12 (/entretien) : modaff, angtri, f2formes retirées de act_1c.js (anciennes versions, jamais servies : écrasées dans l app par act_manip2.js) : testées dans tests/manip.html */
+for(const id of ["pct","racenc","tradexpr","fimg","f2","optim","euclide","trigexact","ensembles","domaine","racinv","transf","absval","ineq","trinfact","f2trois","inter","geocomb","droitesrem","lectgraph","morceaux","polyop","factor2","f2expr","interpar","ineq2","ineqfrac","exactes","trigo","trigrel","vabs","ratden","fracrat","valint","eqparam"]) run(id);
 document.getElementById("log").hidden=false; document.getElementById("log").textContent=log.join("\n");
 });
 /* ======== act_mp2 (ancienne page tests/act_mp2.html) ======== */
@@ -57,7 +58,8 @@ const run=(id)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scrollIntoView=
   const html=document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,"").replace(/<pre id="log"[\s\S]*?<\/pre>/,""); const bad=/NaN|undefined|Infinity/.test(html);
   log.push(id+" : "+(document.getElementById("s3").hidden||bad?"ÉCHEC "+(bad?"(NaN/undefined) ":""):"OK")+" · "+msgs.join(" | "));
   }catch(e){log.push(id+" ERR "+e.stack)} };
-for(const id of ["fracadd","fracmul","puiss","sci","scicalc","pythfig","pythrec","vol","volcone","airepyr","volcomp","volmanq"]) run(id);
+/* 17.12 (/entretien) : fracadd et vol retirées de act_ch11b.js (anciennes versions, jamais servies : écrasées dans l app par act_manip2.js) : testées dans tests/manip.html */
+for(const id of ["fracmul","puiss","sci","scicalc","pythfig","pythrec","volcone","airepyr","volcomp","volmanq"]) run(id);
 document.getElementById("log").hidden=false; document.getElementById("log").textContent=log.join("\n");
 });
 /* ======== act_prop11 (ancienne page tests/act_prop11.html) ======== */
@@ -97,7 +99,7 @@ const run=(id,pred,steps)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scro
   log.push(id+" : "+(msgs.some((m)=>/^✗/.test(m))?"ÉCHEC (question ajoutée) ":document.getElementById("s3").hidden?"ÉCHEC (défis non réussis) "+(document.querySelector('.act-hint')||{}).textContent:"OK")+" · "+msgs.join(" | "));
   }catch(e){log.push(id+" ERR "+e.stack)} };
 const op=(o)=>click('[data-o="'+o+'"]'), ch=(i)=>click('[data-ch="'+i+'"]');
-run("eq1",0,[()=>{st("k",1,4);op("-");st("k",-1,2);op("/");},()=>{st("k",1,1);op("-x");st("k",1,1);op("+");op("/");},()=>{st("k",1,6);op("-");st("k",-1,8);op("/");}]);
+/* 17.12 (/entretien) : eq1 retirée de act_eq1c.js (ancienne balance à boutons, jamais servie : écrasée dans l app par act_manip2.js) : testée dans tests/manip.html */
 run("eqfrac",1,[()=>{st("k",1,5);op("*");st("k",-1,1);op("/");},()=>{st("k",1,11);op("*");st("k",-1,10);op("-x");st("k",1,10);op("+");},()=>{st("k",1,5);op("*");st("k",-1,4);op("-x");st("k",1,1);op("-");}]);
 run("eqspec",1,[()=>{st("k",1,1);op("-x");click('[data-c="none"]');},()=>{st("k",1,2);op("-x");click('[data-c="all"]');},()=>{op("-x");op("-");st("k",1,2);op("/");}]);
 run("formule",0,[()=>ch(0),()=>{ch(1);ch(0);},()=>{ch(1);ch(0);ch(1);}]);
@@ -124,7 +126,8 @@ const run=(id)=>{ try{ window.scrollTo=()=>{}; Element.prototype.scrollIntoView=
   const html=document.body.innerHTML.replace(/<script[\s\S]*?<\/script>/g,"").replace(/<pre id="log"[\s\S]*?<\/pre>/,""); const bad=/NaN|undefined|Infinity/.test(html);
   log.push(id+" : "+(document.getElementById("s3").hidden||bad?"ÉCHEC "+(bad?"(NaN/undefined) ":""):"OK")+" · "+msgs.join(" | "));
   }catch(e){log.push(id+" ERR "+e.stack)} };
-for(const id of ["sys2","sysprob","sysgraph","sys3","affzero"]) run(id);
+/* 17.12 (/entretien) : sys2 retirée de act_sys1c.js (ancienne version, jamais servie : écrasée dans l app par act_manip2.js) : testée dans tests/manip.html */
+for(const id of ["sysprob","sysgraph","sys3","affzero"]) run(id);
 /* 15.12 (commentaire de l'auteur sur volcone-1 : « Manipule n'est pas bon ici, on ne manipule pas » ; règle du 22.11) : « Manipule » seulement
    s'il y a un geste ; une leçon dont la zone de défi attend une réponse TAPÉE (.act-in) ne doit jamais être en mode « manip ». */
 { const bad=[]; let nm=0; for(const id of Object.keys(ACTIVE)){ let X; try{X=actPrep(actOf(id));}catch(e){continue;} if(X.mode!=="manip")continue; nm++;
