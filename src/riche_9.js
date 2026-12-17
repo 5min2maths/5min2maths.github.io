@@ -1653,7 +1653,7 @@ const RICHU = (() => {
     const ans = big ? (z < c ? t : t - 1) : (z > c ? t : t + 1); if (ans < 1 || ans > 9 || z === c) return null;
     return V("chiffre-manquant", "Par quel chiffre peut-on remplacer ■ pour que " + M(u + "{,}■" + z + (big ? " < " : " > ") + u + "{,}" + t + c) + " ? Donne le plus " + (big ? "grand" : "petit") + " possible.", ans,
       "On compare les dixièmes, puis les centièmes : avec ■ = " + ans + ", " + M(u + "{,}" + ans + z + (big ? " < " : " > ") + u + "{,}" + t + c) + " ; avec " + (big ? ans + 1 : ans - 1) + ", ce n'est plus vrai.",
-      [GS("Chiffre des dixièmes de " + M(u + "{,}" + t + c) + " ?", t, M(t) + "."), GS("Le chiffre cherché ?", ans, M(ans) + ".")], [TR(big ? t : t, "Avec ■ = " + t + ", compare encore les centièmes : " + z + " et " + c + "."), TR(big ? 9 : 0, "Il faut que l'inégalité reste vraie.")]); };
+      [GS("Chiffre des dixièmes de " + M(u + "{,}" + t + c) + " ?", t, M(t) + "."), GS("Le chiffre cherché ?", ans, M(ans) + ".")], [TR(t, "Avec ce chiffre, les dixièmes sont égaux : compare encore les centièmes."), TR(big ? 9 : 0, "Il faut que l'inégalité reste vraie.")]); };
   more("deccomp", 1, drLettre, drPlacer, decEgaux); more("deccomp", 2, drEcart, drFrac, chiffreManq); more("deccomp", 3, drReperes, drCm, chiffreManq);
   tech("deccomp", 2, "droite-lettre", "droite-placer", "droite-ecart", "droite-frac", "droite-reperes", "droite-cm"); tech("deccomp", 0, "egaux", "chiffre-manquant");
 
@@ -3451,7 +3451,7 @@ const RICHU = (() => {
     return V("expose-min", w[0] + " s'est donné " + (T === 1.5 ? "une heure et demie" : T === 2 ? "deux heures" : "deux heures et demie") + " pour " + w[1] + ". " + (w[0] === "Noé" ? "Il" : "Elle") + " passe les " + M(F(p[0], p[1])) + " d'une heure à " + w[2] + ", puis les " + M(F(q[0], q[1])) + " d'une heure à " + w[3] + ". Combien de minutes reste-t-il pour " + w[4] + " ?", v,
       "Déjà utilisé : " + M(F(p[0], p[1]) + " + " + F(q[0], q[1]) + " = " + F(u, Dn)) + " h ; reste " + M(D(T) + " - " + F(u, Dn) + " = " + F(TN, Dn) + " - " + F(u, Dn) + " = " + F(rN, Dn)) + " h, soit " + M(F(rN, Dn) + " \\cdot 60 = " + v) + " min.",
       [GS("Temps déjà utilisé, en heure : numérateur sur " + Dn + " ?", u, M(F(u, Dn)) + " h."), GS("Temps qui reste, en heure : numérateur sur " + Dn + " ?", rN, M(F(rN, Dn)) + " h."), GS("En minutes ?", v, M(F(rN, Dn) + " \\cdot 60 = " + v) + ".")],
-      [TR(r6((u * 60) / Dn), "C'est le temps déjà utilisé ; on demande ce qui reste."), TR(r6(rN / Dn), "C'est en heures ; on demande des minutes."), TR(r6((T - (p[0] + q[0]) / (p[1] + q[1])) * 60), "On n'additionne pas les dénominateurs : mets les fractions au même dénominateur.")]); };
+      [TR(r6((u * 60) / Dn), "C'est le temps déjà utilisé ; on demande ce qui reste."), TR(r6(rN / Dn), "C'est en heures ; on demande des minutes."), TR(r6((T - (p[0] + q[0]) / (p[1] + q[1])) * 60), "Mets les deux fractions au même dénominateur avant de les additionner.")]); };
   more("fracadd", 3, P1(clubEc, "fraction des deux premiers groupes, fraction du dernier, puis écart en personnes", "additionner les deux fractions et s'arrêter", "soustraire les dénominateurs"),
     P1(exposeMin, "additionner les deux fractions d'heure, soustraire du temps prévu, convertir en minutes", "convertir chaque dénominateur en minutes", "soustraire les deux fractions"));
   tech("fracadd", 2, "club-ecart", "expose-min");
