@@ -559,7 +559,7 @@
         return QN("Calcule " + M("-" + v + "^2") + " pour " + M(v + " = " + xv) + ".", r,
           M("-" + v + "^2 = -(" + v + "^2)") + " : on calcule d'abord le carré, puis on prend l'opposé. " + M("-(" + (neg ? "(" + xv + ")" : xv) + ")^2 = -" + x * x) + ".",
           { ctx: "moins-carre", guide: [GR("Carré de " + M(xv) + " ?", x * x, M((neg ? "(" + xv + ")" : xv) + "^2 = " + x * x) + "."), GR("Opposé ?", r, M(r) + ".")],
-            traps: [TR(x * x, "Le signe − devant " + v + "² s'applique après le carré : −" + v + "² = −(" + v + "²), un nombre négatif."), TR(-2 * x, v + "² = " + v + " · " + v + ".")] }); },
+            traps: [TR(x * x, "Le signe − devant " + M(v + "^2") + " s'applique après le carré : " + M("-" + v + "^2 = -(" + v + "^2)") + ", un nombre négatif."), TR(-2 * x, M(v + "^2 = " + v + " \\cdot " + v) + ".")] }); },
       () => { const v = LT(), c = R.int(2, 5), m = pk([
           [c + " \\cdot " + v + " \\cdot " + v + " \\cdot " + v, c + v + "^3", [["(" + c + v + ")^3", "Le cube ne porte que sur " + v + " : " + c + " n'est multiplié qu'une fois."], [3 * c + v, v + " · " + v + " · " + v + " est un produit de trois " + v + " : " + v + "³, pas 3" + v + "."], [c + "^3" + v, "Le nombre " + c + " n'apparaît qu'une fois : il n'est pas au cube."]]],
           [v + " \\cdot " + v + " + " + v + " \\cdot " + v, "2" + v + "^2", [[v + "^4", "On additionne deux " + v + "² : 2" + v + "², pas " + v + "⁴."], ["4" + v, v + " · " + v + " = " + v + "², pas 2" + v + "."], ["2" + v + "^4", v + "² + " + v + "² = 2" + v + "² : l'exposant ne change pas quand on additionne."]]],
@@ -581,17 +581,17 @@
           "Distributivité : " + M(k + "(" + v + sg(m) + ") = " + k + " \\cdot " + v + " + " + k + " \\cdot (" + m + ") = " + k + v + sg(km)) + ".",
           { ctx: "equiv-developpe", guide: [GR("Vérifie avec " + M(v + " = 1") + " : valeur de " + M(k + "(1" + sg(m) + ")") + " ?", k * (1 + m), M(k * (1 + m)) + ".")] }); },
       () => { const [a, b] = [R.int(2, 6), R.int(2, 6)], t = pk([
-          ["(a + b)^2", "a^2 + b^2", (a + b) ** 2, a * a + b * b, "(a + b)² n'est pas égal à a² + b² : il manque le terme 2ab."],
-          ["2(a + b)", "2a + b", 2 * (a + b), 2 * a + b, "2(a + b) = 2a + 2b : le 2 multiplie aussi b."],
-          ["(ab)^2", "ab^2", (a * b) ** 2, a * b * b, "(ab)² = a²b² : le carré porte sur a et sur b."],
+          ["(a + b)^2", "a^2 + b^2", (a + b) ** 2, a * a + b * b, "\\((a + b)^2\\) n'est pas égal à \\(a^2 + b^2\\) : il manque le terme \\(2ab\\)."],
+          ["2(a + b)", "2a + b", 2 * (a + b), 2 * a + b, "\\(2(a + b) = 2a + 2b\\) : le 2 multiplie aussi \\(b\\)."],
+          ["(ab)^2", "ab^2", (a * b) ** 2, a * b * b, "\\((ab)^2 = a^2b^2\\) : le carré porte sur \\(a\\) et sur \\(b\\)."],
         ]); if (a === b && t[0] === "(ab)^2") return null; const d = t[2] - t[3], w = pk(["Lina", "Noé", "Inès", "Yanis", "Mia", "Sam"]);
         return QN(w + " affirme que " + M(t[0] + " = " + t[1]) + " pour toutes les valeurs de " + M("a") + " et " + M("b") + ". Teste avec " + M("a = " + a) + " et " + M("b = " + b) + " : calcule " + M(t[0]) + " et " + M(t[1]) + ", puis tape la différence (la première valeur moins la deuxième).", d, /* 26.11 soir (vraisemblance) : « calcule (a + b)² moins a² + b² » se lisait (a + b)² − a² + b² */
           M(t[0]) + " vaut " + M(t[2]) + " et " + M(t[1]) + " vaut " + M(t[3]) + " : la différence est " + M(d) + ", pas 0. Une seule valeur suffit pour montrer que les expressions ne sont pas équivalentes. " + t[4],
           { ctx: "contre-exemple", guide: [GR("Valeur de " + M(t[0]) + " ?", t[2], M(t[2]) + "."), GR("Valeur de " + M(t[1]) + " ?", t[3], M(t[3]) + "."), GR("Différence ?", d, M(d) + ".")],
-            traps: [TR(0, "Calcule vraiment les deux expressions avec a = " + a + " et b = " + b + " : elles ne donnent pas la même valeur."), TR(-d, "On calcule la première moins la deuxième.")] }); },
+            traps: [TR(0, "Calcule vraiment les deux expressions avec " + M("a = " + a) + " et " + M("b = " + b) + " : elles ne donnent pas la même valeur."), TR(-d, "On calcule la première moins la deuxième.")] }); },
       () => { const v = LT(), a = R.int(3, 8), b = R.int(2, 5), c = R.int(1, a - 1);
         return QC("Laquelle de ces expressions est égale à " + M(a + v + " + " + b + v + " \\cdot " + v + " - " + mono(c, v)) + " ?",
-          [["\\(" + b + v + "^2 + " + mono(a - c, v) + "\\)", ""], ["\\(" + mono(a + b - c, v) + "^2\\)", "On ne peut pas additionner des " + v + " et des " + v + "² : ce ne sont pas des termes semblables."], ["\\(" + b + v + "^2 + " + mono(a + c, v) + "\\)", "Attention au signe : on soustrait " + mono(c, v) + "."], ["\\(" + mono(a + 2 * b - c, v) + "\\)", v + " · " + v + " = " + v + "², pas 2" + v + "."]],
+          [["\\(" + b + v + "^2 + " + mono(a - c, v) + "\\)", ""], ["\\(" + mono(a + b - c, v) + "^2\\)", "On ne peut pas additionner des " + M(v) + " et des " + M(v + "^2") + " : ce ne sont pas des termes semblables."], ["\\(" + b + v + "^2 + " + mono(a + c, v) + "\\)", "Attention au signe : on soustrait " + M(mono(c, v)) + "."], ["\\(" + mono(a + 2 * b - c, v) + "\\)", M(v + " \\cdot " + v + " = " + v + "^2") + ", pas " + M("2" + v) + "."]],
           M(b + v + " \\cdot " + v + " = " + b + v + "^2") + " ; on regroupe les termes en " + M(v) + " : " + M(a + v + " - " + mono(c, v) + " = " + mono(a - c, v)) + ". Résultat : " + M(b + v + "^2 + " + mono(a - c, v)) + ".",
           { ctx: "equiv-reduire", guide: [GR("Coefficient de " + M(v) + " après regroupement ?", a - c, M(a + " - " + c + " = " + (a - c)) + ".")] }); },
     ],
@@ -630,7 +630,7 @@
   };
   const LCP = [
     () => { const k = R.int(3, 6), m = R.int(2, 6), v = R.int(3, 7), A = k * (v + m) - v; /* 26.11 soir : k ≥ 3 (k = 2 donnait le coefficient 1, « B = x + … ») */
-      return P("On compare " + M("A = " + k + "(x + " + m + ") - x") + " et " + M("B = " + (k - 1 === 1 ? "" : k - 1) + "x + " + k * m) + ".", [["a) Valeur de A pour x = " + v, A], ["b) Valeur de B pour x = " + v, A], ["c) Coefficient de x dans A réduite", k - 1]],
+      return P("On compare " + M("A = " + k + "(x + " + m + ") - x") + " et " + M("B = " + (k - 1 === 1 ? "" : k - 1) + "x + " + k * m) + ".", [["a) Valeur de A pour " + M("x = " + v), A], ["b) Valeur de B pour " + M("x = " + v), A], ["c) Coefficient de " + M("x") + " dans A réduite", k - 1]],
         ["Remplace x par " + v + ", parenthèse d'abord.", "A = " + k + "x + " + k * m + " − x."], "a) " + M(k + " \\cdot " + (v + m) + " - " + v + " = " + A) + " ; b) " + M((k - 1) * v + " + " + k * m + " = " + A) + " ; c) " + M("A = " + (k - 1 === 1 ? "" : k - 1) + "x + " + k * m + " = B") + " : les expressions sont équivalentes."); },
   ];
 
@@ -685,7 +685,7 @@
         defis: ["Un taxi facture 6 CHF de prise en charge plus 2,50 CHF par km. Tape le prix (en CHF) d'une course de 4 km.", "Tape le prix d'une course de 8 km."],
         play: toi(["2,50 · 4, puis ajoute la prise en charge.", "2,50 · 8 + 6."], [W(16, "2,50 · 4 + 6 = 16 CHF."), W(26, "2,50 · 8 + 6 = 26 CHF : pas le double de 16, ce n'est pas proportionnel.")]) } },
     { id: "litconv", theme: "fa", label: "Écriture algébrique et expressions équivalentes", ex: "3x^2 = 3 \\cdot x \\cdot x", CH: [10], lv: LC, probs: LCP,
-      hint: "3x² = 3 · x · x (le carré ne porte que sur x) ; −x² = −(x²). Deux expressions sont équivalentes si elles se réduisent à la même forme ; une seule valeur qui donne deux résultats différents suffit à montrer qu'elles ne le sont pas.",
+      hint: "\\(3x^2 = 3 \\cdot x \\cdot x\\) (le carré ne porte que sur \\(x\\)) ; \\(-x^2 = -(x^2)\\). Deux expressions sont équivalentes si elles se réduisent à la même forme ; une seule valeur qui donne deux résultats différents suffit à montrer qu'elles ne le sont pas.",
       lesson: ["Écriture algébrique, expressions équivalentes", "Les conventions d'écriture disent exactement quel calcul une expression représente.",
         "On n'écrit pas le signe · devant une lettre ou une parenthèse : \\(3x = 3 \\cdot x\\), \\(2(x + 1) = 2 \\cdot (x + 1)\\). Un exposant ne porte que sur ce qui le précède immédiatement : \\(3x^2 = 3 \\cdot x \\cdot x\\), alors que \\((3x)^2 = 9x^2\\) ; \\(-x^2 = -(x^2)\\). Priorités : parenthèses, puissances, multiplications, additions. Deux expressions sont équivalentes si elles donnent la même valeur pour toutes les valeurs de la lettre : on le montre en développant et en réduisant. Pour montrer qu'elles ne le sont pas, une seule valeur suffit (un contre-exemple).",
         ["\\(3x^2\\) pour \\(x = 4\\) : \\(3 \\cdot 16 = 48\\) (et non \\(12^2 = 144\\)).", "\\((a + b)^2\\) et \\(a^2 + b^2\\) avec \\(a = 2\\), \\(b = 3\\) : 25 et 13, pas équivalentes."],
@@ -742,7 +742,7 @@
       () => { const L = R.int(2, 9), k = pk([-1.5, -2, -3, 2.5, -0.5, 1.5]), v = r6(Math.abs(k) * L); if (k === -0.5 && L % 2) return null;
         return QN("Une homothétie de rapport " + nT(k) + " envoie le segment " + M("[AB]") + " sur " + M("[A'B']") + ". On sait que " + M("AB = " + L) + " cm. Combien mesure " + M("A'B'") + " (en cm) ?", v,
           "Les longueurs sont multipliées par " + M("|k| = " + fT(Math.abs(k))) + " (une longueur est positive) : " + M("A'B' = " + fT(Math.abs(k)) + " \\cdot " + L + " = " + fT(v)) + " cm.",
-          { ctx: "hom-longueur", guide: [GR("Facteur des longueurs " + M("|k|") + " ?", Math.abs(k), M(fT(Math.abs(k))) + "."), GR(M("A'B'") + " ?", v, M(fT(v)) + " cm.")], traps: [TR(r6(k * L), "Une longueur n'est jamais négative : on multiplie par |k| = " + dS(Math.abs(k)) + "."), TR(r6(L / Math.abs(k)), "On multiplie par |k|, on ne divise pas."), TR(r6(k * k * L), "k², c'est pour les aires.")] }); },
+          { ctx: "hom-longueur", guide: [GR("Facteur des longueurs " + M("|k|") + " ?", Math.abs(k), M(fT(Math.abs(k))) + "."), GR(M("A'B'") + " ?", v, M(fT(v)) + " cm.")], traps: [TR(r6(k * L), "Une longueur n'est jamais négative : on multiplie par |k| = " + dS(Math.abs(k)) + "."), TR(r6(L / Math.abs(k)), "On multiplie par |k|, on ne divise pas."), TR(r6(k * k * L), "\\(k^2\\), c'est pour les aires.")] }); },
     ],
     3: [
       () => { const d = R.int(2, 8), k = pk([-1.5, -2, -2.5, -3, -0.5]), D = r6(-k * d);

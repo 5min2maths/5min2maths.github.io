@@ -504,7 +504,7 @@
         const [t1, t2] = pk(tt), m = mm[0] + mm[2] * R.int(0, Math.floor((mm[1] - mm[0]) / mm[2])), D = m * t1 * t2, s1 = D / t1, s2 = D / t2, v = (s1 + s2) / 2, w = (s1 - s2) / 2, fl = cx === "avion" ? "du vent" : "du courant";
         let i = 0; const q = txt.replace(/#/g, () => [N(D), t1, t2][i++]);
         return Object.assign(P(q, [["a) Vitesse dans le sens favorable (" + u + ")", s1], ["b) Vitesse dans le sens contraire (" + u + ")", s2], ["c) Vitesse propre (sans " + (cx === "avion" ? "vent" : "courant") + ", " + u + ")", v], ["d) Vitesse " + fl + " (" + u + ")", w]],
-          ["Avec v la vitesse propre et w celle " + fl + " : v + w = " + N(s1).replace(/\\text\{'\}/g, "'") + " et v − w = " + N(s2).replace(/\\text\{'\}/g, "'") + ".", "Additionne les deux équations, puis soustrais-les."],
+          ["Avec " + M("v") + " la vitesse propre et " + M("w") + " celle " + fl + " : " + M("v + w = " + N(s1)) + " et " + M("v - w = " + N(s2)) + ".", "Additionne les deux équations, puis soustrais-les."],
           "a) " + M(N(D) + " : " + t1 + " = " + N(s1)) + " ; b) " + M(N(D) + " : " + t2 + " = " + N(s2)) + " ; " + sys("v + w = " + N(s1), "v - w = " + N(s2)) + " ; c) " + M("2v = " + N(s1 + s2)) + ", " + M("v = " + N(v)) + " " + u + " ; d) " + M("w = " + N(s1) + " - " + N(v) + " = " + N(w)) + " " + u + "."), { ctx: cx }); },
     ],
     sysgraph: [
@@ -923,7 +923,7 @@ indicesForme("sysprob", {
   "fete": "Une équation pour le nombre de boissons, une pour la somme dépensée.",
   "billets": "Une équation pour le nombre de billets, une pour le montant total.",
   "iso-perim": "Appelle c le côté égal et b la base : une équation pour le périmètre, une pour l'écart entre eux.",
-  "chiffres": "Appelle d le chiffre des dizaines et u celui des unités : le nombre vaut 10d + u, et le nombre permuté 10u + d.",
+  "chiffres": "Appelle \\(d\\) le chiffre des dizaines et \\(u\\) celui des unités : le nombre vaut \\(10d + u\\), et le nombre permuté \\(10u + d\\).",
   "ages-futur": "Une équation pour aujourd'hui, une pour le futur : chacun aura alors le même nombre d'années de plus.",
   "trains": "Les distances parcourues par les deux trains s'additionnent pour faire la distance totale au moment du croisement.",
   "echange": "Appelle p et c les deux prix : une équation par commande ; la deuxième coûte la somme rendue de moins que la première.",
@@ -952,7 +952,7 @@ indicesForme("sysprob", {
   const fr = (v) => simple(v) && !isI(v); // fraction simple, non entière
   const ASK = " Donne toutes les solutions, séparées par « ; » (valeurs exactes).", EX = " (valeur exacte).";
   /* 17.12 (/contenu, passe pièges qui donnent la réponse) : le message nomme l'erreur sans recopier x = b/a */
-  const INV = (a, b) => "Fraction à l'envers : pour isoler " + M("x") + " dans « a·x = b », on divise b par le coefficient a de " + M("x") + ", pas a par b.";
+  const INV = (a, b) => "Fraction à l'envers : pour isoler " + M("x") + " dans « " + M("a \\cdot x = b") + " », on divise " + M("b") + " par le coefficient " + M("a") + " de " + M("x") + ", pas " + M("a") + " par " + M("b") + ".";
   const inv = (v) => 1 / v, invS = (vs) => vs.map((v) => (isI(v) || v === 0 ? v : 1 / v));
   const T = (f) => () => { for (let t = 0; t < 60; t++) { const q = f(); if (q) { q.co = [11, 12]; return q; } /* classe exacte posée par Engine.build */ } return null; };
   const xs = (m, n) => M(L(m, 0) + " = " + n);
@@ -1053,7 +1053,7 @@ indicesForme("sysprob", {
         const D = b * b - 4 * p * c;
         return Qs("Résous : " + M(poly([p, b, c]) + " = 0") + "." + ASK, [r1, -r], M(poly([p, b, c]) + " = (" + L(p, q) + ")(" + L(1, r) + ")") + " (ou " + M("\\Delta = " + D) + ") : " + S1(r1) + " ou " + S1(-r) + ".",
           { ctx: "frac-trinome", guide: [GS("Une méthode au choix (factorisation ou discriminant). " + M("\\Delta = b^2 - 4ac") + " = ?", D, M("\\Delta = " + D + " = " + Math.round(Math.sqrt(D)) + "^2") + " : les solutions sont rationnelles."), GSet("Toutes les solutions ?", [r1, -r], M(tn(r1) + " \\,;\\, " + tn(-r)) + ".")],
-            traps: [TS([inv(r1), -r], INV(p, -q)), TS([-r1, r], "Tu t'es trompé de signe : un facteur « x + a » s'annule pour l'opposé de a.")] }); },
+            traps: [TS([inv(r1), -r], INV(p, -q)), TS([-r1, r], "Tu t'es trompé de signe : un facteur « \\(x + a\\) » s'annule pour l'opposé de \\(a\\).")] }); },
       () => { const a = R.int(2, 5), b = nz(-7, 7), c = R.int(1, 9), r1 = (c - b) / a, r2 = (-c - b) / a; if (G(a, b) !== 1 || (!fr(r1) && !fr(r2))) return null; if (!simple(r1) || !simple(r2)) return null;
         return Qs("Résous : " + M("(" + L(a, b) + ")^2 = " + c * c) + "." + ASK, [r1, r2], M(L(a, b) + " = " + c) + " ou " + M(L(a, b) + " = -" + c) + " : " + S1(r1) + " ou " + S1(r2) + ".",
           { ctx: "frac-carreegal", guide: [GS("Un carré vaut " + c * c + " : " + M(L(a, b)) + " vaut " + c + " ou ? (l'autre valeur)", -c, M(L(a, b) + " = \\pm " + c) + "."), GSet("Toutes les solutions ?", [r1, r2], M(tn(r1) + " \\,;\\, " + tn(r2)) + ".")],
@@ -1077,7 +1077,7 @@ indicesForme("sysprob", {
     const Nx = r1 * e - r2 * b;
     return QP("Résous " + sys(...rows) + "." + PAIRF, [x, y], "On multiplie la 1re équation par " + M(e < 0 ? "(" + e + ")" : e) + ", la 2e par " + M(b < 0 ? "(" + b + ")" : b) + " et on soustrait : " + xs(D, Nx) + ", donc " + M("x = " + fT(x)) + " ; puis " + M("y = " + fT(y)) + ". Vérifie dans les deux équations.",
       { ctx: lv === 1 ? "frac-addition" : lv === 2 ? "frac-combin" : "frac-desordre", guide: [GN("Élimine " + M("y") + " (combinaison ou substitution). Que vaut " + M("x") + " ? (fraction acceptée)", x, xs(D, Nx) + ", " + M("x = " + fT(x)) + "."), ...(lv === 1 ? [] : [GN("Remplace dans une équation : " + M("y") + " = ?", y, M("y = " + fT(y)) + ".")]), GP("Solution « x ; y » ?", [x, y], pairT([x, y]) + ".")],
-        traps: [TP([y, x], "x d'abord, puis y."), TP([isI(x) ? x : 1 / x, isI(y) ? y : 1 / y], "Fraction à l'envers : pour isoler " + M("x") + " dans « a·x = b », on divise b par le coefficient a de " + M("x") + ", pas a par b."), TP([Math.round(x), Math.round(y)], "La solution n'est pas entière : garde les fractions.")] }); };
+        traps: [TP([y, x], "x d'abord, puis y."), TP([isI(x) ? x : 1 / x, isI(y) ? y : 1 / y], "Fraction à l'envers : pour isoler " + M("x") + " dans « " + M("a \\cdot x = b") + " », on divise " + M("b") + " par le coefficient " + M("a") + " de " + M("x") + ", pas " + M("a") + " par " + M("b") + "."), TP([Math.round(x), Math.round(y)], "La solution n'est pas entière : garde les fractions.")] }); };
   // ---------- sys3 ----------
   const det3 = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
   const S3 = (lv) => () => { const m = lv === 1 ? [[1, nz(-3, 3), nz(-3, 3)], [0, 1, nz(-3, 3)], [0, 0, pk([2, 3, 4, 5, -2, -3])]]

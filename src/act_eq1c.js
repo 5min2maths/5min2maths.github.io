@@ -147,7 +147,7 @@
     formule: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés.", exemple: ["\\(P = 4c\\), \\(c = \\frac{P}{4}\\).", "\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).", "\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\)."], piege: "Dans \\(A = \\frac{(B + b)h}{2}\\), on défait d'abord \\(: 2\\) et \\(\\cdot h\\), puis on soustrait \\(b\\) en dernier." },
-      predict: { q: "Dans v = d/t, pour isoler t, la première opération est…", choices: ["× t des deux côtés", "÷ v des deux côtés", "− d des deux côtés"], good: 0, why: "t est au dénominateur : on le fait remonter en multipliant par t, v · t = d ; puis on divise par v." },
+      predict: { q: "Dans \\(v = \\frac{d}{t}\\), pour isoler \\(t\\), la première opération est…", choices: ["× t des deux côtés", "÷ v des deux côtés", "− d des deux côtés"], good: 0, why: "\\(t\\) est au dénominateur : on le fait remonter en multipliant par \\(t\\), \\(v \\cdot t = d\\) ; puis on divise par \\(v\\)." },
       defis: ["Isole \\(c\\) dans \\(P = 4c\\).", "Isole \\(t\\) dans \\(v = \\frac{d}{t}\\).", "Isole \\(B\\) dans \\(A = \\frac{(B + b) \\cdot h}{2}\\)."],
       play: chooser([
         [{ f: "P = 4c", ask: "Que fais-tu des deux côtés ?", ch: ["÷ 4", "− 4", "× 4"], good: 0, no: "c est multiplié par 4 : on défait une multiplication par une division." }, { f: "c = P/4", why: "On a défait « × 4 »." }],
@@ -177,8 +177,8 @@
     eq2fact: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\), une seule (0) si \\(a = 0\\), aucune si \\(a < 0\\). Pour les autres équations : on ramène tout à gauche (\\(\\ldots = 0\\)), on met en évidence et on annule chaque facteur.", exemple: ["\\(x^2 = 16\\), \\(x = 4\\) ou \\(x = -4\\).", "\\(x^2 = 3x\\), \\(x(x - 3) = 0\\) : \\(x = 0\\) ou \\(x = 3\\)."] },
-      predict: { q: "x² = 3x : combien de solutions ?", choices: ["Une : x = 3", "Deux : 0 et 3", "Aucune"], good: 1, why: "0² = 3 · 0 = 0 et 3² = 3 · 3 = 9 : deux solutions. Diviser par x aurait fait perdre x = 0." },
-      defis: ["Trouve un nombre x tel que x² = 3x.", "Trouves-en un autre !", "Mode x² = 16 : trouve la solution négative."],
+      predict: { q: "\\(x^2 = 3x\\) : combien de solutions ?", choices: ["Une : \\(x = 3\\)", "Deux : 0 et 3", "Aucune"], good: 1, why: "\\(0^2 = 3 \\cdot 0 = 0\\) et \\(3^2 = 3 \\cdot 3 = 9\\) : deux solutions. Diviser par \\(x\\) aurait fait perdre \\(x = 0\\)." },
+      defis: ["Trouve un nombre \\(x\\) tel que \\(x^2 = 3x\\).", "Trouves-en un autre !", "Mode \\(x^2 = 16\\) : trouve la solution négative."],
       /* 16.12 (enseignant, commentaire lecon-valnum) : valeur substituée en surbrillance (.sub-val), aussi dans eq2 */
       play: hunt({ start: 1, min: -6, max: 6, show: (x, st) => st < 2
         ? `<div class="act-out">Équation : x² = 3x<br>Membre de gauche : x² = (<span class="sub-val">${nb(x)}</span>)² = <b>${sq(x)}</b><br>Membre de droite : 3x = 3 · (<span class="sub-val">${nb(x)}</span>) = <b>${nb(3 * x)}</b><br>${x * x === 3 * x ? "<b>Égaux ✓</b>" : "Pas égaux"}</div>`
@@ -188,18 +188,18 @@
     eq2: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\).", exemple: ["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).", "\\((x - 2)(x + 5) = -6\\) : on développe d'abord, \\(x^2 + 3x - 4 = 0\\), puis \\((x + 4)(x - 1) = 0\\)."] },
-      predict: { q: "(x − 2)(x + 5) = 0. Une solution est…", choices: ["x = −2", "x = 2", "x = 5"], good: 1, why: "Si x = 2, le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est x = −5." },
-      defis: ["Trouve un x qui rend (x − 2)(x + 5) nul.", "Trouve l'autre.", "Trouve un x tel que (x − 2)(x + 5) = −6."],
+      predict: { q: "\\((x - 2)(x + 5) = 0\\). Une solution est…", choices: ["\\(x = -2\\)", "\\(x = 2\\)", "\\(x = 5\\)"], good: 1, why: "Si \\(x = 2\\), le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est \\(x = -5\\)." },
+      defis: ["Trouve un \\(x\\) qui rend \\((x - 2)(x + 5)\\) nul.", "Trouve l'autre.", "Trouve un \\(x\\) tel que \\((x - 2)(x + 5) = -6\\)."],
       play: hunt({ start: 0, min: -8, max: 6, show: (x) => `<div class="act-out">(<span class="sub-val">${nb(x)}</span> − 2) · (<span class="sub-val">${nb(x)}</span> + 5) = ${nb(x - 2)} · ${nb(x + 5)} = <b>${nb((x - 2) * (x + 5))}</b></div>`,
         wins: [(x, s) => ((x - 2) * (x + 5) === 0 ? (s.add(x), "x = " + nb(x) + " : un facteur vaut 0, donc le produit aussi.") : null), (x, s) => ((x - 2) * (x + 5) === 0 && !s.has(x) ? "Les deux solutions : 2 et −5, une par facteur." : null), (x) => ((x - 2) * (x + 5) === -6 ? "x = " + nb(x) + " convient, mais ni x − 2 ni x + 5 ne vaut −6 : le produit nul ne marche qu'avec 0. Il faut développer : x² + 3x − 4 = 0, soit x = 1 ou x = −4." : null)] }),
     },
     eq2disc: {
       /* 24.11 : la formule des solutions, en défis courts */
-      plus: [{ d: "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.", ans: 6, ok: "x = (4 + 8) ÷ 2 = 6. Ici b = −4, donc −b = 4, et √64 = 8.", no: "−b = 4, √Δ = 8 et 2a = 2." },
-        { d: "Et la plus petite solution ?", ans: -2, ok: "x = (4 − 8) ÷ 2 = −2. Vérification : 4 + 8 − 12 = 0.", no: "Prends le signe − devant √Δ." }],
+      plus: [{ d: "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.", ans: 6, ok: "\\(x = (4 + 8) \\div 2 = 6\\). Ici \\(b = -4\\), donc \\(-b = 4\\), et \\(\\sqrt{64} = 8\\).", no: "\\(-b = 4\\), \\(\\sqrt{\\Delta} = 8\\) et \\(2a = 2\\)." },
+        { d: "Et la plus petite solution ?", ans: -2, ok: "\\(x = (4 - 8) \\div 2 = -2\\). Vérification : \\(4 + 8 - 12 = 0\\).", no: "Prends le signe − devant \\(\\sqrt{\\Delta}\\)." }],
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pour \\(ax^2 + bx + c = 0\\), on calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions. Si \\(\\Delta = 0\\) : une solution. Si \\(\\Delta < 0\\) : aucune solution réelle (la parabole ne touche pas l'axe des x). Si \\(\\Delta \\ge 0\\), les solutions sont \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\).", exemple: ["\\(x^2 - 4x + c = 0\\) : \\(\\Delta = 16 - 4c\\).", "\\(c = 4\\) : \\(\\Delta = 0\\), une solution ; \\(c > 4\\) : aucune ; \\(c < 0\\) : deux.", "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\), \\(x = \\frac{4 \\pm 8}{2}\\), donc \\(x = 6\\) ou \\(x = -2\\)."], piege: "Dans \\(\\Delta = b^2 - 4ac\\), \\(b^2\\) est toujours positif : avec \\(b = -4\\), \\(b^2 = 16\\)." },
-      predict: { q: "x² − 4x + c = 0. Si c devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des x. Δ = 16 − 4c devient négatif dès que c > 4." },
+      predict: { q: "\\(x^2 - 4x + c = 0\\). Si \\(c\\) devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des \\(x\\). \\(\\Delta = 16 - 4c\\) devient négatif dès que \\(c > 4\\)." },
       /* 16.12 (/contenu curseurs ; « pas de curseur +/− qui fait tâtonner ») : c n'est plus réglé par − / + : on glisse la
          parabole y = x² − 4x + c vers le haut ou le bas par son sommet (c décale la courbe) ; on voit Δ et les points
          communs avec l'axe changer ensemble. */
@@ -233,7 +233,7 @@
          exemples qui montrent chaque étape (équation, forme « … = 0 », factorisation, solution écartée) au lieu du seul résultat. */
       retiens: { regle: "Méthode en 4 étapes : <b>1.</b> choisis l'inconnue (ici la largeur \\(x\\)) ; <b>2.</b> traduis l'énoncé en équation (aire = largeur · longueur : \\(x(x + 3) = 40\\)) ; <b>3.</b> ramène à « … = 0 » et résous (factorisation ou \\(\\Delta\\)) ; <b>4.</b> garde seulement les solutions qui ont un sens : une longueur est positive.",
         exemple: ["Aire 40 : \\(x(x + 3) = 40\\), donc \\(x^2 + 3x - 40 = 0\\), soit \\((x - 5)(x + 8) = 0\\) : \\(x = 5\\) ou \\(x = -8\\). Une largeur est positive : \\(x = 5\\), le rectangle mesure 5 sur 8.", "Aire 70 : \\(x^2 + 3x - 70 = 0\\), soit \\((x - 7)(x + 10) = 0\\) : on garde \\(x = 7\\) (rectangle 7 sur 10) et on écarte \\(-10\\)."] },
-      predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "5 · 8 = 40. L'équation x(x + 3) = 40 a aussi la solution −8, qu'on écarte : une largeur est positive." },
+      predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "\\(5 \\cdot 8 = 40\\). L'équation \\(x(x + 3) = 40\\) a aussi la solution \\(-8\\), qu'on écarte : une largeur est positive." },
       defis: ["Trouve la largeur pour une aire de 40.", "Trouve la largeur pour une aire de 70.", "Et pour une aire de 28 ?"],
       /* 16.12 (/contenu curseurs) : la largeur n'est plus réglée par − / + : on tire le coin du rectangle (longueur = largeur + 3),
          son aire se lit en dessous ; puis une question « à toi » tapée (la solution écartée, un autre rectangle). */

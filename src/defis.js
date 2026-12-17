@@ -172,8 +172,8 @@ const DEFX = (() => {
           [["a) Factorisée au maximum, " + M("E(x) = k(x - p)(x - q)") + ". Que vaut " + M("k") + " ?", k],
            ["b) Solutions de " + M("E(x) = 0") + " (séparées par « ; »)", SET([z1, z2])],
            ["c) Combien d'entiers " + M("x") + " vérifient " + M("E(x) < 0") + " ?", neg]],
-          ["E(x) est une différence de deux carrés : A² − B² = (A − B)(A + B), avec A = " + bin.replace("-", "−") + " et B = " + c + ". Puis mets " + a + " en évidence dans CHAQUE parenthèse.",
-           "Produit nul : chaque facteur peut valoir 0. Pour c) : k > 0, et un produit (x − p)(x − q) est négatif seulement quand x est ENTRE les deux solutions (un facteur positif, l'autre négatif)."],
+          ["\\(E(x)\\) est une différence de deux carrés : \\(A^2 - B^2 = (A - B)(A + B)\\), avec " + M("A = " + bin) + " et " + M("B = " + c) + ". Puis mets " + a + " en évidence dans CHAQUE parenthèse.",
+           "Produit nul : chaque facteur peut valoir 0. Pour c) : \\(k > 0\\), et un produit \\((x - p)(x - q)\\) est négatif seulement quand \\(x\\) est ENTRE les deux solutions (un facteur positif, l'autre négatif)."],
           M("E(x) = (" + bin + " - " + c + ")(" + bin + " + " + c + ") = (" + a + "x" + sg(b - c) + ")(" + a + "x" + sg(b + c) + ") = " + k + "(" + xm(z1) + ")(" + xm(z2) + ")") + ". a) " + M("k = " + a + " \\cdot " + a + " = " + k) + " (piège : ne garder qu'un seul " + a + "). b) " + M("x = " + z1) + " ou " + M("x = " + z2) + ". c) " + M("E(x) < 0") + " entre " + M(lo) + " et " + M(hi) + " (exclus) : " + M(neg) + " entiers.");
       },
       () => { /* facteur commun binôme, puis différence de carrés ; puis paramètre pour une solution double (24.11 : plus de tableau de signes à trois facteurs en 11e) */
@@ -184,8 +184,8 @@ const DEFX = (() => {
         return P("On considère " + M("E(x) = " + c2 + "x^2(" + xm(p) + ") - " + n * n + "(" + xm(p) + ")") + ".",
           [["a) Solutions de " + M("E(x) = 0") + " (séparées par « ; », fractions acceptées)", SET(zs)],
            ["b) On remplace " + M(n * n) + " par un nombre " + M("c > 0") + " : " + M(c2 + "x^2(" + xm(p) + ") - c(" + xm(p) + ") = 0") + ". Pour quelle valeur de " + M("c") + " cette équation n'a-t-elle plus que deux solutions ?", cc]],
-          ["Mets le facteur commun (" + xmT(p) + ") en évidence : E(x) = (" + xmT(p) + ")(" + c2 + "x² − " + n * n + "). Le second facteur est une différence de deux carrés.",
-           "Trois facteurs du 1er degré, trois solutions (produit nul). Pour b) : les solutions sont " + p + " et ± √c" + (m === 1 ? "" : " ÷ " + m) + " ; il n'en reste que deux si l'une d'elles est égale à " + p + "."],
+          ["Mets le facteur commun " + M("(" + xmT(p).replace(/−/g, "-") + ")") + " en évidence : " + M("E(x) = (" + xmT(p).replace(/−/g, "-") + ")(" + c2 + "x^2 - " + n * n + ")") + ". Le second facteur est une différence de deux carrés.",
+           "Trois facteurs du 1er degré, trois solutions (produit nul). Pour b) : les solutions sont " + p + " et " + M("\\pm \\sqrt{c}" + (m === 1 ? "" : " \\div " + m)) + " ; il n'en reste que deux si l'une d'elles est égale à " + p + "."],
           M("E(x) = (" + xm(p) + ")(" + c2 + "x^2 - " + n * n + ") = (" + xm(p) + ")(" + (m === 1 ? "" : m) + "x - " + n + ")(" + (m === 1 ? "" : m) + "x + " + n + ")") + ". a) " + M("x \\in \\{" + [...zs].sort((u, v) => u - v).map(fx).join(" ; ") + "\\}") + ". b) " + M(c2 + "x^2 = c") + " donne " + M("x = \\pm" + (m === 1 ? "\\sqrt{c}" : "\\frac{\\sqrt{c}}{" + m + "}")) + " ; deux solutions seulement si l'une vaut " + M(p) + " : " + M("c = " + (m === 1 ? "" : m * m + " \\cdot ") + pr(p) + "^2 = " + cc) + ".");
       },
     ],
@@ -220,8 +220,8 @@ const DEFX = (() => {
         const w = ri(4, 15), k = ri(2, 9), A = w * (w + k), L = w + k, dg = Math.sqrt(w * w + L * L);
         return P("Un rectangle a une longueur de " + M(k) + " cm de plus que sa largeur. Son aire vaut " + M(A) + " cm².",
           [["a) Largeur (cm)", w], ["b) Périmètre (cm)", 2 * (w + L)], ["c) Diagonale (cm, au dixième)", dg, 0.1]],
-          ["Appelle x la largeur : la longueur vaut x + " + k + " et x(x + " + k + ") = " + A + ".",
-           "x² + " + k + "x − " + A + " = 0 : deux nombres de produit −" + A + " et de somme " + k + " (ou Δ). Une largeur est positive. Diagonale : Pythagore."],
+          ["Appelle " + M("x") + " la largeur : la longueur vaut " + M("x + " + k) + " et " + M("x(x + " + k + ") = " + A) + ".",
+           M("x^2 + " + k + "x - " + A + " = 0") + " : deux nombres de produit −" + A + " et de somme " + k + " (ou Δ). Une largeur est positive. Diagonale : Pythagore."],
           M("x(x + " + k + ") = " + A + " \\iff x^2 + " + k + "x - " + A + " = 0 \\iff (x - " + w + ")(x + " + L + ") = 0") + ". a) " + M("x = " + w) + " cm (" + M(-L) + " est impossible). b) " + M("2(" + w + " + " + L + ") = " + 2 * (w + L)) + " cm. c) " + M("\\sqrt{" + w + "^2 + " + L + "^2} \\approx " + D(r1(dg))) + " cm.");
       },
       () => {
@@ -239,7 +239,7 @@ const DEFX = (() => {
         const Tt = pk([2, 3, 4, 5, 6]), H = 5 * Tt * Tt, tm = Tt / Math.SQRT2;
         return P("On lâche une bille du haut d'une tour de " + M(H) + " m. Sa hauteur vaut " + M("h(t) = " + H + " - 5t^2") + " (m, " + M("t") + " en s).",
           [["a) Instant où elle touche le sol (s)", Tt], ["b) Instant où elle passe à mi-hauteur (s, au centième)", tm, 0.01], ["c) Durée de la seconde moitié de la chute (s, au centième)", Tt - tm, 0.01]],
-          ["Sol : h(t) = 0. Mi-hauteur : h(t) = " + T(H / 2) + ".", "5t² = " + H + " donne t² = " + Tt * Tt + ". Puis 5t² = " + T(H / 2) + " donne t² = " + T(Tt * Tt / 2) + " : garde la solution positive. La seconde moitié dure (temps total − temps à mi-hauteur)."],
+          ["Sol : " + M("h(t) = 0") + ". Mi-hauteur : " + M("h(t) = " + D(H / 2)) + ".", M("5t^2 = " + H) + " donne " + M("t^2 = " + Tt * Tt) + ". Puis " + M("5t^2 = " + D(H / 2)) + " donne " + M("t^2 = " + D(Tt * Tt / 2)) + " : garde la solution positive. La seconde moitié dure (temps total − temps à mi-hauteur)."],
           "a) " + M("5t^2 = " + H + " \\iff t^2 = " + Tt * Tt) + ", " + M("t = " + Tt) + " s. b) " + M("5t^2 = " + D(H / 2) + " \\iff t = \\sqrt{" + D(Tt * Tt / 2) + "} \\approx " + D(r2c(tm))) + " s. c) " + M(Tt + " - " + D(r2c(tm)) + " \\approx " + D(r2c(Tt - tm))) + " s : la bille accélère, la seconde moitié est plus rapide.");
       },
       () => { /* lancer vers le haut : factorisation, deux instants, hauteur max */
@@ -267,7 +267,7 @@ const DEFX = (() => {
         let k, n, A; do { k = ri(2, 8); n = ri(k + 4, 25); A = n * n - k * k; } while (false);
         return P("On transforme un carré en rectangle : un côté est allongé de " + M(k) + " cm, l'autre raccourci de " + M(k) + " cm. Le rectangle a une aire de " + M(A) + " cm².",
           [["a) De combien l'aire a-t-elle diminué (cm²) ?", k * k], ["b) Côté du carré (cm)", n], ["c) Périmètre du rectangle (cm)", 4 * n]],
-          ["Avec x le côté du carré : (x + " + k + ")(x − " + k + ") = x² − " + k * k + " (identité).", "Donc x² = " + A + " + " + k * k + ". Périmètre : 2 · (longueur + largeur)."],
+          ["Avec " + M("x") + " le côté du carré : " + M("(x + " + k + ")(x - " + k + ") = x^2 - " + k * k) + " (identité).", "Donc " + M("x^2 = " + A + " + " + k * k) + ". Périmètre : 2 · (longueur + largeur)."],
           "a) " + M("(x + " + k + ")(x - " + k + ") = x^2 - " + k * k) + " : l'aire diminue de " + M(k * k) + " cm², quel que soit le carré. b) " + M("x^2 = " + (A + k * k)) + ", " + M("x = " + n) + " cm. c) " + M("2(" + (n + k) + " + " + (n - k) + ") = " + 4 * n) + " cm (le même que le carré).");
       },
     ],
@@ -742,8 +742,8 @@ const DEFX = (() => {
         const r = ri(2, 4), h = ri(8, 14), Vc = (Math.PI * r * r * h) / 3, Vt = (Math.PI * r * r * (h + 2 * r)) / 3;
         return P("Un cornet de glace est formé d'un cône (rayon " + M(r) + " cm, hauteur " + M(h) + " cm) rempli de glace, surmonté d'une demi-boule de glace de même rayon.",
           [["a) Volume du cône (cm³, au dixième)", Vc, 0.1], ["b) Volume total de glace (cm³, au dixième)", Vt, 0.1], ["c) Hauteur d'un cône de même rayon qui contiendrait toute cette glace (cm)", h + 2 * r]],
-          ["Cône : π r² h ÷ 3. Boule : 4πr³ ÷ 3, donc demi-boule : 2πr³ ÷ 3.",
-           "c) π · " + r * r + " · H ÷ 3 = volume total : divise par π · " + r * r + " ÷ 3 (garde π dans les calculs, sans arrondir)."],
+          ["Cône : \\(\\pi r^2 h \\div 3\\). Boule : \\(4\\pi r^3 \\div 3\\), donc demi-boule : \\(2\\pi r^3 \\div 3\\).",
+           "c) " + M("\\pi \\cdot " + r * r + " \\cdot H \\div 3") + " = volume total : divise par " + M("\\pi \\cdot " + r * r + " \\div 3") + " (garde π dans les calculs, sans arrondir)."],
           "a) " + M("\\frac{\\pi \\cdot " + r + "^2 \\cdot " + h + "}{3} \\approx " + D(r1(Vc))) + " cm³. b) Demi-boule " + M("\\frac{2\\pi \\cdot " + r + "^3}{3}") + " ; total " + M("\\frac{\\pi \\cdot " + r * r + "(" + h + " + " + 2 * r + ")}{3} \\approx " + D(r1(Vt))) + " cm³. c) " + M("H = " + h + " + 2 \\cdot " + r + " = " + (h + 2 * r)) + " cm : la demi-boule vaut un cône de hauteur " + M(2 * r) + ".", FIG.iceCone("r = " + r + " cm", "h = " + h + " cm", r, h));
       },
       () => { /* boule fondue en petits cônes */
@@ -761,7 +761,7 @@ const DEFX = (() => {
         const r = d / 2, Vc = 10 * V, h = Vc / (Math.PI * r * r), Al = (2 * Vc) / r;
         return P("Une boîte de conserve cylindrique de " + M(d) + " cm de diamètre doit contenir " + M(V) + " cL. Une étiquette recouvre toute sa surface latérale.",
           [["a) Contenance en cm³", Vc], ["b) Hauteur de la boîte (cm, au dixième)", h, 0.1], ["c) Aire de l'étiquette (cm², à l'unité)", Al, 1]],
-          ["1 cL = 10 cm³. Volume d'un cylindre : π r² h ; ici r = " + T(r) + " cm.",
+          ["1 cL = 10 cm³. Volume d'un cylindre : " + M("\\pi r^2 h") + " ; ici " + M("r = " + D(r)) + " cm.",
            "b) Isole h. c) Aire latérale = périmètre du disque × hauteur = 2π r h (avec h non arrondie)."],
           "a) " + M(V + " \\cdot 10 = " + Vc) + " cm³. b) " + M("h = \\frac{" + Vc + "}{\\pi \\cdot " + D(r) + "^2} \\approx " + D(r1(h))) + " cm. c) " + M("2\\pi \\cdot " + D(r) + " \\cdot h = \\frac{2 \\cdot " + Vc + "}{" + D(r) + "} \\approx " + nb(Math.round(Al))) + " cm².");
       },
@@ -770,8 +770,8 @@ const DEFX = (() => {
         const rr = Math.sqrt((3 * 10 * V) / (Math.PI * h)), hm = h / Math.cbrt(2);
         return P("Un verre a la forme d'un cône (pointe en bas) de " + M(h) + " cm de profondeur. Plein, il contient " + M(V) + " cL.",
           [["a) Rayon de l'ouverture (cm, au dixième)", rr, 0.1], ["b) Volume (cL) quand le verre est rempli jusqu'à mi-hauteur", V / 8], ["c) Hauteur du liquide quand le verre contient la moitié de " + M(V) + " cL (cm, au dixième)", hm, 0.1]],
-          ["V = π r² h ÷ 3, avec V = " + 10 * V + " cm³. Isole r² puis r.",
-           "Le liquide forme un petit cône, réduction du grand : si les longueurs sont multipliées par k, le volume l'est par k³. b) k = 1/2. c) k³ = 1/2, donc k = ∛(1/2)."],
+          [M("V = \\pi r^2 h \\div 3") + ", avec " + M("V = " + 10 * V) + " cm³. Isole " + M("r^2") + " puis " + M("r") + ".",
+           "Le liquide forme un petit cône, réduction du grand : si les longueurs sont multipliées par " + M("k") + ", le volume l'est par " + M("k^3") + ". b) " + M("k = \\frac{1}{2}") + ". c) " + M("k^3 = \\frac{1}{2}") + ", donc " + M("k = \\sqrt[3]{\\frac{1}{2}}") + "."],
           "a) " + M("r = \\sqrt{\\frac{3 \\cdot " + 10 * V + "}{\\pi \\cdot " + h + "}} \\approx " + D(r1(rr))) + " cm. b) " + M(V + " \\cdot \\left(\\frac{1}{2}\\right)^3 = " + D(V / 8)) + " cL. c) " + M("k = \\sqrt[3]{0{,}5} \\approx 0{,}794") + ", " + M("h \\approx " + D(r1(hm))) + " cm (bien plus que la moitié de la profondeur).");
       },
     ],
@@ -800,15 +800,15 @@ const DEFX = (() => {
         return P("Un spectacle a vendu " + M(N) + " billets : des billets adultes à " + M(pa) + " CHF et des billets enfants à " + M(pc) + " CHF. La recette vaut " + M(nb(Rr)) + " CHF.",
           [["a) Nombre de billets adultes", na], ["b) Nombre de billets enfants", nc], ["c) Avec la même fréquentation, quel prix adulte aurait donné " + M(nb(R2)) + " CHF ?", pa + dl]],
           ["Deux inconnues (adultes a, enfants e), deux équations : une pour le nombre de billets, une pour la recette.",
-           "a + e = " + N + " et " + pa + "a + " + pc + "e = " + nbT(Rr) + ". Substitution : e = " + N + " − a. c) Les billets enfants rapportent toujours la même somme."],
+           "a + e = " + N + " et " + pa + "a + " + pc + "e = " + nbT(Rr) + ". Substitution : " + M("e = " + N + " - a") + ". c) Les billets enfants rapportent toujours la même somme."],
           M("a + e = " + N) + ", " + M(pa + "a + " + pc + "e = " + nb(Rr)) + " : " + M(pa + "a + " + pc + "(" + N + " - a) = " + nb(Rr) + " \\iff " + (pa - pc) + "a = " + nb(Rr - pc * N)) + ", a) " + M(na) + ", b) " + M(nc) + ". c) " + M("\\frac{" + nb(R2) + " - " + nb(nc * pc) + "}{" + na + "} = " + (pa + dl)) + " CHF.");
       },
       () => { /* rectangle dont l'aire ne change pas */
         let l, a, b, L; do { l = ri(6, 20); a = ri(2, 6); b = ri(1, 5); L = (a * (l - b)) / b; } while (!Number.isInteger(L) || L <= l || L > 60 || a === b);
         return P("Un rectangle a un périmètre de " + M(2 * (L + l)) + " cm. Si on allonge sa longueur de " + M(a) + " cm et qu'on raccourcit sa largeur de " + M(b) + " cm, son aire ne change pas.",
           [["a) Longueur (cm)", L], ["b) Largeur (cm)", l], ["c) Aire (cm²)", L * l]],
-          ["Avec L et l : L + l = " + (L + l) + " (demi-périmètre) et (L + " + a + ")(l − " + b + ") = L · l.",
-           "Développe la 2e équation : le produit L · l s'élimine, il reste une équation du 1er degré. Système de deux équations du 1er degré."],
+          ["Avec " + M("L") + " et " + M("l") + " : " + M("L + l = " + (L + l)) + " (demi-périmètre) et " + M("(L + " + a + ")(l - " + b + ") = L \\cdot l") + ".",
+           "Développe la 2e équation : le produit \\(L \\cdot l\\) s'élimine, il reste une équation du 1er degré. Système de deux équations du 1er degré."],
           M("(L + " + a + ")(l - " + b + ") = Ll \\iff -" + b + "L + " + a + "l = " + a * b) + " et " + M("L + l = " + (L + l)) + ". Substitution : " + M("-" + b + "(" + (L + l) + " - l) + " + a + "l = " + a * b + " \\iff " + (a + b) + "l = " + (a * b + b * (L + l))) + ", b) " + M("l = " + l) + ", a) " + M("L = " + L) + ". c) " + M(L * l) + " cm².");
       },
     ],
@@ -819,7 +819,7 @@ const DEFX = (() => {
         return P("L'indice de masse corporelle vaut " + M("I = \\frac{m}{t^2}") + " (" + M("m") + " : masse en kg, " + M("t") + " : taille en m).",
           [["a) " + M("I") + " pour " + M(m) + " kg et " + M(D(t)) + " m (au dixième)", r1(I), 0.1], ["b) Masse (kg, au dixième) d'une personne de " + M(D(t)) + " m dont l'indice vaut " + M(I2), r1(m2), 0.1],
            ["c) Taille (m, au centième) d'une personne de " + M(m3) + " kg dont l'indice vaut " + M(I3), t3, 0.01]],
-          ["b) Isole m : multiplie les deux membres par t².", "c) Isole t² (t² = m ÷ I), puis prends la racine carrée (t > 0)."],
+          ["b) Isole " + M("m") + " : multiplie les deux membres par " + M("t^2") + ".", "c) Isole " + M("t^2") + " (" + M("t^2 = m \\div I") + "), puis prends la racine carrée (" + M("t > 0") + ")."],
           "a) " + M("\\frac{" + m + "}{" + D(t) + "^2} \\approx " + D(r1(I))) + ". b) " + M("m = I \\cdot t^2 = " + I2 + " \\cdot " + D(t) + "^2 \\approx " + D(r1(m2))) + " kg. c) " + M("t = \\sqrt{\\frac{m}{I}} = \\sqrt{\\frac{" + m3 + "}{" + I3 + "}} \\approx " + D(r2c(t3))) + " m.");
       },
       () => { /* énergie cinétique : calculer, isoler v (racine), isoler m */
@@ -827,7 +827,7 @@ const DEFX = (() => {
         const E = (m1 * v1 * v1) / 2, v2 = Math.sqrt((2 * E) / m2), m3 = (2 * E) / (v3 * v3);
         return P("L'énergie cinétique vaut " + M("E = \\frac{m v^2}{2}") + " (en J, " + M("m") + " en kg, " + M("v") + " en m/s). Un cycliste et son vélo ont une masse de " + M(m1) + " kg et roulent à " + M(v1) + " m/s.",
           [["a) Énergie cinétique (J)", E], ["b) Vitesse (m/s, au dixième) d'un objet de " + M(m2) + " kg qui a la même énergie", r1(v2), 0.1], ["c) Masse (kg, au dixième) d'un objet à " + M(v3) + " m/s qui a la même énergie", r1(m3), 0.1]],
-          ["b) Isole v² : v² = 2E ÷ m, puis la racine carrée.", "c) Isole m : m = 2E ÷ v²."],
+          ["b) Isole " + M("v^2") + " : " + M("v^2 = 2E \\div m") + ", puis la racine carrée.", "c) Isole " + M("m") + " : " + M("m = 2E \\div v^2") + "."],
           "a) " + M("\\frac{" + m1 + " \\cdot " + v1 + "^2}{2} = " + nb(E)) + " J. b) " + M("v = \\sqrt{\\frac{2 \\cdot " + nb(E) + "}{" + m2 + "}} \\approx " + D(r1(v2))) + " m/s. c) " + M("m = \\frac{2 \\cdot " + nb(E) + "}{" + v3 + "^2} \\approx " + D(r1(m3))) + " kg.");
       },
     ],
@@ -1861,8 +1861,8 @@ const DEFX = (() => {
       const n = ri(6, 16), Mm = (n * (n - 1)) / 2, sp = pk(["volleyball", "basket", "handball", "football", "water-polo"]);
       return CXP("tournoi", P("Dans un tournoi de " + sp + ", chaque équipe rencontre une seule fois chacune des autres. En tout, " + M(Mm) + " matchs ont été joués.",
         [["a) Nombre d'équipes", n], ["b) Nombre de matchs si chaque rencontre se jouait en aller et retour", n * (n - 1)], ["c) Nombre de matchs (une rencontre par paire) si une équipe de plus s'était inscrite", (n * (n + 1)) / 2]],
-        ["Avec x équipes, chacune joue x − 1 matchs, mais chaque match est alors compté deux fois : x(x − 1) ÷ 2 = " + Mm + ".",
-         "x² − x − " + 2 * Mm + " = 0 : cherche deux nombres de produit −" + 2 * Mm + " et de somme −1 (ou utilise Δ). Un nombre d'équipes est positif."],
+        ["Avec " + M("x") + " équipes, chacune joue " + M("x - 1") + " matchs, mais chaque match est alors compté deux fois : " + M("x(x - 1) \\div 2 = " + Mm) + ".",
+         M("x^2 - x - " + 2 * Mm + " = 0") + " : cherche deux nombres de produit −" + 2 * Mm + " et de somme −1 (ou utilise Δ). Un nombre d'équipes est positif."],
         M("\\frac{x(x - 1)}{2} = " + Mm + " \\iff x^2 - x - " + 2 * Mm + " = 0 \\iff (x - " + n + ")(x + " + (n - 1) + ") = 0") + ". a) " + M(n) + " équipes (" + M(-(n - 1)) + " est impossible). b) " + M(n + " \\cdot " + (n - 1) + " = " + n * (n - 1)) + " matchs. c) " + M("\\frac{" + (n + 1) + " \\cdot " + n + "}{2} = " + (n * (n + 1)) / 2) + " matchs."));
     });
   ADD("eq2fact", ["chute", "lancer"],
@@ -1871,8 +1871,8 @@ const DEFX = (() => {
       const N = s * s, lab = pk(["la table du salon", "la table de la terrasse", "la table de la cuisine"]);
       return CXP("nappe", P("Une nappe carrée de " + M(nb(N)) + " cm² recouvre " + lab + ", carrée elle aussi, et dépasse de " + M(a) + " cm de chaque côté. On note " + M("x") + " le côté de la table (cm) : " + M("(x + " + 2 * a + ")^2 = " + nb(N)) + ".",
         [["a) Côté de la table (cm)", x], ["b) Aire de la partie de la nappe qui dépasse (cm²)", N - x * x], ["c) L'équation a une autre solution, négative : laquelle ?", -s - 2 * a]],
-        ["Ramène tout d'un côté : (x + " + 2 * a + ")² − " + nbT(N) + " = 0, puis reconnais une différence de deux carrés (" + nbT(N) + " = " + s + "²).",
-         "A² − B² = (A − B)(A + B) ; produit nul : chaque facteur peut valoir 0. Un côté est positif."],
+        ["Ramène tout d'un côté : " + M("(x + " + 2 * a + ")^2 - " + nb(N) + " = 0") + ", puis reconnais une différence de deux carrés (" + M(nb(N) + " = " + s + "^2") + ").",
+         "\\(A^2 - B^2 = (A - B)(A + B)\\) ; produit nul : chaque facteur peut valoir 0. Un côté est positif."],
         M("(x + " + 2 * a + ")^2 - " + s + "^2 = (x + " + 2 * a + " - " + s + ")(x + " + 2 * a + " + " + s + ") = (x - " + x + ")(x + " + (s + 2 * a) + ") = 0") + ". a) " + M(x) + " cm. b) " + M(nb(N) + " - " + x + "^2 = " + nb(N - x * x)) + " cm². c) " + M(-s - 2 * a) + "."));
     });
   ADD("idrem", ["nombre", "carre"],
@@ -1880,7 +1880,7 @@ const DEFX = (() => {
       const m = 10 * ri(3, 9), d = ri(2, 4), u = m + d, v = m - d;
       return CXP("calcmental", P("Sans calculatrice, on calcule des carrés et un produit grâce aux identités remarquables, en écrivant " + M(u + " = " + m + " + " + d) + " et " + M(v + " = " + m + " - " + d) + ".",
         [["a) " + M(u + "^2"), u * u], ["b) " + M(v + "^2"), v * v], ["c) " + M(u + " \\cdot " + v), u * v], ["d) " + M(u + "^2 - " + v + "^2"), 4 * m * d]],
-        ["(a + b)² = a² + 2ab + b² et (a − b)² = a² − 2ab + b², avec a = " + m + " et b = " + d + ".", "(a + b)(a − b) = a² − b². Pour d) : différence de deux carrés, ou soustrais a) et b)."],
+        [M("(a + b)^2 = a^2 + 2ab + b^2") + " et " + M("(a - b)^2 = a^2 - 2ab + b^2") + ", avec " + M("a = " + m) + " et " + M("b = " + d) + ".", M("(a + b)(a - b) = a^2 - b^2") + ". Pour d) : différence de deux carrés, ou soustrais a) et b)."],
         "a) " + M("(" + m + " + " + d + ")^2 = " + nb(m * m) + " + " + 2 * m * d + " + " + d * d + " = " + nb(u * u)) + ". b) " + M("(" + m + " - " + d + ")^2 = " + nb(m * m) + " - " + 2 * m * d + " + " + d * d + " = " + nb(v * v)) + ". c) " + M("(" + m + " + " + d + ")(" + m + " - " + d + ") = " + nb(m * m) + " - " + d * d + " = " + nb(u * v)) + ". d) " + M("4 \\cdot " + m + " \\cdot " + d + " = " + 4 * m * d) + "."));
     });
   ADD("sys2", ["billets", "rectangle"],
@@ -1930,7 +1930,7 @@ const DEFX = (() => {
       const d = 3.57 * Math.sqrt(h), hh = (Dk / 3.57) ** 2;
       return CXP("horizon", P("Par temps clair, on voit jusqu'à l'horizon à une distance " + M("d = 3{,}57\\sqrt{h}") + " (" + M("d") + " en km, " + M("h") + " : hauteur des yeux en m, au-dessus de la mer).",
         [["a) Distance de l'horizon depuis le sommet " + pt[0] + " de " + h + " m (km, au dixième)", d, 0.1], ["b) Hauteur nécessaire pour voir à " + Dk + " km (m, à l'unité)", hh, 1], ["c) Par combien faut-il multiplier la hauteur pour voir " + (k === 2 ? "deux" : "trois") + " fois plus loin ?", k * k]],
-        ["b) Isole √h (divise par 3,57), puis élève au carré.", "c) Si h est multipliée par m, d est multipliée par √m : il faut √m = " + k + "."],
+        ["b) Isole " + M("\\sqrt{h}") + " (divise par 3,57), puis élève au carré.", "c) Si " + M("h") + " est multipliée par " + M("m") + ", " + M("d") + " est multipliée par " + M("\\sqrt{m}") + " : il faut " + M("\\sqrt{m} = " + k) + "."],
         "a) " + M("3{,}57\\sqrt{" + h + "} \\approx " + D(r1(d))) + " km. b) " + M("\\sqrt{h} = \\frac{" + Dk + "}{3{,}57}") + ", " + M("h = \\left(\\frac{" + Dk + "}{3{,}57}\\right)^2 \\approx " + nb(Math.round(hh))) + " m. c) " + M(k + "^2 = " + k * k) + "."));
     });
   ADD("proba", ["urne", "des"],
@@ -1939,7 +1939,7 @@ const DEFX = (() => {
       const all = 1 / c ** n, one = (n * (c - 1) ** (n - 1)) / c ** n, some = 1 - ((c - 1) / c) ** n;
       return CXP("qcm", P(nm + " n'a pas révisé et répond au hasard aux " + w + " questions d'un QCM ; chaque question propose " + c + " réponses, dont une seule est juste. (fractions acceptées)",
         [["a) P(les " + w + " réponses sont justes)", all], ["b) P(exactement une réponse juste)", one], ["c) P(au moins une réponse juste)", some]],
-        ["Arbre à " + n + " étages : à chaque question, P(juste) = 1/" + c + " et P(fausse) = " + (c - 1) + "/" + c + " ; on multiplie le long d'un chemin.",
+        ["Arbre à " + n + " étages : à chaque question, " + M("P(\\text{juste}) = \\frac{1}{" + c + "}") + " et " + M("P(\\text{fausse}) = \\frac{" + (c - 1) + "}{" + c + "}") + " ; on multiplie le long d'un chemin.",
          "b) Une seule juste : " + n + " chemins (la juste peut être à n'importe quelle question). c) Contraire de « toutes fausses »."],
         "a) " + M("\\left(\\frac{1}{" + c + "}\\right)^" + n + " = " + frac(1, c ** n)) + ". b) " + M(n + " \\cdot \\frac{1}{" + c + "} \\cdot \\left(\\frac{" + (c - 1) + "}{" + c + "}\\right)^{" + (n - 1) + "} = " + frac(n * (c - 1) ** (n - 1), c ** n)) + ". c) " + M("1 - \\left(\\frac{" + (c - 1) + "}{" + c + "}\\right)^" + n + " = " + frac(c ** n - (c - 1) ** n, c ** n)) + "."));
     });
@@ -1949,7 +1949,7 @@ const DEFX = (() => {
       const A = Math.PI * (d / 2) ** 2, t = (1000 * V) / q / 60;
       return CXP("piscine", P("Une piscine ronde hors-sol a un fond de " + M(D(d) + " \\text{ m}") + " de diamètre. On y verse " + M(V + " \\text{ m}^3") + " d'eau avec un tuyau d'arrosage qui débite " + M(q) + " litres par minute.",
         [["a) Aire du fond (m², au centième)", A, 0.01], ["b) Hauteur de l'eau (cm, à l'unité)", H, 1], ["c) Durée du remplissage (h, au dixième)", r1(t), 0.1]],
-        ["Aire du disque : π r², avec r = " + T(d / 2) + " m. Volume d'un cylindre = aire du fond · hauteur.",
+        ["Aire du disque : " + M("\\pi r^2") + ", avec " + M("r = " + D(d / 2)) + " m. Volume d'un cylindre = aire du fond · hauteur.",
          "b) Isole la hauteur (en m), puis convertis en cm. c) 1 m³ = 1'000 L ; durée en minutes, puis en heures."],
         "a) " + M("\\pi \\cdot " + D(d / 2) + "^2 \\approx " + D(r2c(A))) + " m². b) " + M("h = \\frac{" + V + "}{\\pi \\cdot " + D(d / 2) + "^2} \\approx " + D(+(H / 100).toFixed(3))) + " m, soit environ " + M(Math.round(H)) + " cm. c) " + M(nb(1000 * V) + " \\div " + q + " \\approx " + nb(Math.round((1000 * V) / q))) + " min " + M("\\approx " + D(r1(t))) + " h."));
     });
@@ -1970,7 +1970,7 @@ const DEFX = (() => {
       return CXP("escabeau", P("Les deux montants " + M("[AB]") + " et " + M("[AC]") + " d'un escabeau mesurent " + M(L) + " cm ; ses pieds " + M("B") + " et " + M("C") + " sont écartés de " + M(BC) + " cm. Une sangle " + M("[DE]") + " est fixée à " + M("AD = AE = " + AD) + " cm du sommet " + M("A") + ".",
         [["a) " + M("AD \\div AB") + " (décimal)", r], ["b) Longueur de la sangle " + M("DE") + " (cm)", r * BC], ["c) Une autre sangle mesure " + M(s) + " cm : à quelle distance de " + M("A") + " faut-il la fixer pour qu'elle soit parallèle au sol (cm) ?", q * L]],
         ["AD ÷ AB = AE ÷ AC : par la réciproque de Thalès, la sangle est parallèle au sol (BC).",
-         "b) Thalès : DE ÷ BC = AD ÷ AB. c) Il faut x ÷ " + L + " = " + s + " ÷ " + BC + "."],
+         "b) Thalès : " + M("DE \\div BC = AD \\div AB") + ". c) Il faut " + M("x \\div " + L + " = " + s + " \\div " + BC) + "."],
         "a) " + M(frac(AD, L) + " = " + D(r)) + " ; " + M("\\frac{AE}{AC}") + " aussi, donc " + M("(DE) \\parallel (BC)") + ". b) " + M(D(r) + " \\cdot " + BC + " = " + D(r * BC)) + " cm. c) " + M("x = " + L + " \\cdot \\frac{" + s + "}{" + BC + "} = " + q * L) + " cm."));
     });
   /* distrib, echelle, litconv : défis hors de cet objet (PROB, PROB_EXTRA, PROBX des fichiers de chapitre) */
@@ -2533,7 +2533,7 @@ const DEFX = (() => {
         const [p, q, r] = pk([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10]]), s = pk([2, 3, 5, 7]), hgt = (p * q * Math.sqrt(s)) / r;
         return P("Un triangle rectangle a des cathètes de " + M(p + "\\sqrt{" + s + "}") + " cm et " + M(q + "\\sqrt{" + s + "}") + " cm. Réponses en valeur exacte simplifiée.",
           [["a) Hypoténuse (cm)", RAD(r * Math.sqrt(s))], ["b) Aire (cm²)", (p * q * s) / 2], ["c) Hauteur relative à l'hypoténuse (cm, par exemple " + M("\\frac{12\\sqrt{3}}{5}") + ")", RAD(hgt)]],
-          ["Pythagore : (" + p + "√" + s + ")² = " + p * p + " · " + s + " = " + p * p * s + ".", "c) L'aire vaut aussi ½ · hypoténuse · hauteur : hauteur = 2 · aire ÷ hypoténuse ; puis rends le dénominateur entier."],
+          ["Pythagore : " + M("(" + p + "\\sqrt{" + s + "})^2 = " + p * p + " \\cdot " + s + " = " + p * p * s) + ".", "c) L'aire vaut aussi ½ · hypoténuse · hauteur : hauteur = 2 · aire ÷ hypoténuse ; puis rends le dénominateur entier."],
           "a) " + M("\\sqrt{" + p * p * s + " + " + q * q * s + "} = \\sqrt{" + r * r * s + "} = " + r + "\\sqrt{" + s + "}") + ". b) " + M("\\frac{" + p + "\\sqrt{" + s + "} \\cdot " + q + "\\sqrt{" + s + "}}{2} = " + fx((p * q * s) / 2)) + " cm². c) " + M("\\frac{" + p * q * s + "}{" + r + "\\sqrt{" + s + "}} = " + (Number.isInteger((p * q) / r) ? (p * q) / r + "\\sqrt{" + s + "}" : "\\frac{" + (p * q) / gcd(p * q, r) + "\\sqrt{" + s + "}}{" + r / gcd(p * q, r) + "}")) + " cm.");
       },
     ],
@@ -2556,7 +2556,7 @@ const DEFX = (() => {
       return CXP("cube", P("Un cube a des arêtes de " + M(a + "\\sqrt{" + k + "}") + " cm. Donne les réponses en valeur exacte simplifiée.",
         [["a) Diagonale d'une face (cm)", RAD(e * Math.SQRT2)], ["b) Diagonale du cube (cm)", RAD(e * Math.sqrt(3))], ["c) Aire totale des six faces (cm²)", 6 * a * a * k]],
         ["Diagonale d'une face : Pythagore dans un carré, d = arête · √2. Simplifie √" + 2 * k + " si possible.",
-         "Diagonale du cube : Pythagore dans le triangle formé d'une arête et d'une diagonale de face, D = arête · √3. Aire d'une face : (" + a + "√" + k + ")² = " + a * a + " · " + k + "."],
+         "Diagonale du cube : Pythagore dans le triangle formé d'une arête et d'une diagonale de face, " + M("D = \\text{arête} \\cdot \\sqrt{3}") + ". Aire d'une face : " + M("(" + a + "\\sqrt{" + k + "})^2 = " + a * a + " \\cdot " + k) + "."],
         "a) " + M(a + "\\sqrt{" + k + "} \\cdot \\sqrt{2} = " + a + "\\sqrt{" + 2 * k + "}" + (RSIMP(a, 2 * k) !== a + "\\sqrt{" + 2 * k + "}" ? " = " + RSIMP(a, 2 * k) : "")) + " cm. b) " + M(a + "\\sqrt{" + k + "} \\cdot \\sqrt{3} = " + a + "\\sqrt{" + 3 * k + "}" + (RSIMP(a, 3 * k) !== a + "\\sqrt{" + 3 * k + "}" ? " = " + RSIMP(a, 3 * k) : "")) + " cm. c) " + M("6 \\cdot (" + a + "\\sqrt{" + k + "})^2 = 6 \\cdot " + a * a * k + " = " + 6 * a * a * k) + " cm².",
         FIG.cube(a + "√" + k + " cm", "diag") /* 28.11, commentaire de l'auteur */));
     });
@@ -3633,7 +3633,7 @@ const DEFX = (() => {
         const lvl = V1 / (Math.PI * r * r);
         return P("Un silo est formé d'un cylindre de rayon " + M(r + " \\text{ m}") + " et de hauteur " + M(H + " \\text{ m}") + ", surmonté d'un toit en forme de cône de même rayon et de hauteur " + M(hc + " \\text{ m}") + "." /* 30.11 : le grain remplit le cylindre par le bas (b) : le cône est bien un TOIT, dit en toutes lettres */,
           [["a) Volume total (m³, au dixième)", Vcyl + Vcone, 0.1], ["b) On y verse " + M(V1 + " \\text{ m}^3") + " de grain. Hauteur du grain (m, au centième)", lvl, 0.01], ["c) On remplace le cône par une demi-boule de même rayon. Gain de volume (m³, au dixième, négatif si perte)", Vb - Vcone, 0.1]],
-          ["Cylindre : πr²h ; cône : πr²h ÷ 3 ; boule : 4πr³ ÷ 3.",
+          ["Cylindre : \\(\\pi r^2 h\\) ; cône : \\(\\pi r^2 h \\div 3\\) ; boule : \\(4\\pi r^3 \\div 3\\).",
            "b) " + V1 + " m³ tiennent dans le cylindre : " + V1 + " = π · " + r + "² · h, isole h. c) Demi-boule − cône."],
           "a) " + M("\\pi \\cdot " + r + "^2 \\cdot " + H + " + \\frac{\\pi \\cdot " + r + "^2 \\cdot " + hc + "}{3} \\approx " + D(r1(Vcyl + Vcone))) + " m³. b) " + M("h = \\frac{" + V1 + "}{" + r * r + "\\pi} \\approx " + D(r2c(lvl))) + " m. c) " + M("\\frac{2}{3}\\pi \\cdot " + r + "^3 - \\frac{\\pi \\cdot " + r + "^2 \\cdot " + hc + "}{3} \\approx " + D(r1(Vb - Vcone))) + " m³.");
       },

@@ -381,7 +381,7 @@
       () => { const d = pickBy([22, 24, 20]), e = pickBy([1.3, 1.5, 2]), V = Math.PI * (d / 20) ** 2 * (e / 10), m = V * 19.3;
         return P(null, "Bob le pirate a trouvé des pièces qui ont l'air d'être en or. Une pièce a un diamètre de " + Q(d, "mm") + " et une épaisseur de " + Q(e, "mm") + ". L'or a une masse volumique de " + M("19{,}3" + u("g/cm^3")) + ".",
           [["a) Rayon de la pièce en cm", d / 20], ["b) Volume de la pièce en cm³ (au centième)", V, 0.01], ["c) Masse qu'elle doit avoir si elle est en or (g, au dixième)", m, 0.1]],
-          ["Passe tout en cm : 10 mm = 1 cm. La pièce est un cylindre : V = π r² h.", "m = ρ · V."],
+          ["Passe tout en cm : 10 mm = 1 cm. La pièce est un cylindre : \\(V = \\pi r^2 h\\).", "\\(m = \\rho \\cdot V\\)."],
           "a) " + M(N(d / 20)) + " cm. b) " + M("\\pi \\cdot " + N(d / 20) + "^2 \\cdot " + N(e / 10) + " \\approx " + N(+V.toFixed(2))) + " cm³. c) " + M("19{,}3 \\cdot " + N(+V.toFixed(2)) + " \\approx " + N(+m.toFixed(1))) + " g. Si elle pèse moins, ce n'est pas de l'or massif."); },
       () => { const m = pickBy(MET.slice(0, 6)), L = pickBy([20, 25, 30]), l = pickBy([4, 5, 6]), h = pickBy([2, 3]), V = L * l * h, mass = r6(m[1] * V);
         return P(FIG.box(L + " cm", l + " cm", h + " cm"), "Une barre métallique (pavé droit) mesure " + Q(L, "cm") + " sur " + Q(l, "cm") + " sur " + Q(h, "cm") + " et a une masse de " + Q(mass / 1000, "kg") + ".",

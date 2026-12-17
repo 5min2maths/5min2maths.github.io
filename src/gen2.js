@@ -930,7 +930,7 @@ const HINTS_EXTRA = {
   angtri: "Somme des angles : 180° dans un triangle, 360° dans un quadrilatère.",
   arith: "Décompose en produit de facteurs premiers. PGDC : facteurs communs ; PPMC : tous les facteurs, au plus grand exposant.",
   diagr: "Moyenne = somme des valeurs (chacune comptée autant de fois que son effectif) divisée par l'effectif total.",
-  disque: "Périmètre : 2πr. Aire : πr². Pour un secteur, multiplie par angle/360.",
+  disque: "Périmètre : \\(2\\pi r\\). Aire : \\(\\pi r^2\\). Pour un secteur, multiplie par \\(\\frac{\\text{angle}}{360}\\).",
   vol: "Prisme et cylindre : aire de la base × hauteur.",
   polyreg: "Angle au centre : \\(\\frac{360°}{n}\\). Angle intérieur : 180° − angle au centre.",
   volcone: "Pyramide et cône : un tiers de l'aire de la base × hauteur. Boule : 4/3 · πr³.",

@@ -269,11 +269,11 @@
      sans mise en évidence : un indice par forme (ctx, hintVar d'engine.js). Une phrase de méthode, jamais la réponse. */
   { const X = (globalThis.HINT_VAR_X = globalThis.HINT_VAR_X || {});
     X.demoalg = (X.demoalg || []).concat([
-      [/^carre-(b|exemple)$/, "Développe le produit avec l'identité (u − v)(u + v) = u² − v², puis cherche ce qu'il faut ajouter pour retrouver n²." /* 17.12 (lecture critique 11e ch. 5, n° 7 : « (n − a)(n + a) », a absent de l'énoncé) */],
+      [/^carre-(b|exemple)$/, "Développe le produit avec l'identité \\((u - v)(u + v) = u^2 - v^2\\), puis cherche ce qu'il faut ajouter pour retrouver \\(n^2\\)." /* 17.12 (lecture critique 11e ch. 5, n° 7 : « (n − a)(n + a) », a absent de l'énoncé) */],
       [/^diff-carres-a$/, "Développe les deux carrés, réduis, puis essaie n = 1 : le plus grand diviseur toujours présent doit diviser ce résultat."],
       [/^divbank-/, "Calcule l'expression pour les plus petites valeurs, puis écris-la sous forme d'un produit pour voir les facteurs toujours présents."],
       [/^prog-(carres|constant)$/, "Écris le programme avec une lettre pour le nombre de départ, développe et réduis : la lettre doit disparaître."],
-      [/^carre-produit$/, "Développe et réduis, puis reconnais une identité remarquable : a² + 2ab + b² = (a + b)²."],
+      [/^carre-produit$/, "Développe et réduis, puis reconnais une identité remarquable : \\(a^2 + 2ab + b^2 = (a + b)^2\\)."],
       [/^critere-/, "Écris le calcul avec les chiffres, regroupe les termes semblables, puis mets le nombre voulu en évidence."]]); }
   // ======================= demoalg : démontrer en algèbre (th. 5) =======================
   const DIVBANK = [
@@ -494,7 +494,7 @@
     contrex: [
       () => { const p = pk([11, 17]), n0 = firstFail((n) => n * n + n + p, 0), v = n0 * n0 + n0 + p;
         return P("Conjecture : « pour tout entier n ≥ 0, n² + n + " + p + " est un nombre premier ».", [["a) Valeur pour n = 3", 9 + 3 + p], ["b) Plus petit contre-exemple n", n0], ["c) Valeur de l'expression pour ce n", v], ["d) Plus petit diviseur premier de cette valeur", smallestFactor(v)]],
-          ["Pour n = " + (p - 1) + " : n² + n = n(n + 1) = " + (p - 1) * p + ".", "n² + n + " + p + " = " + p + "(…) pour n = " + (p - 1) + "."], "a) " + M(9 + 3 + p) + " ; b) " + M(n0) + " ; c) " + M(v + " = " + p + "^2") + " ; d) " + M(p) + "."); },
+          ["Pour " + M("n = " + (p - 1)) + " : " + M("n^2 + n = n(n + 1) = " + (p - 1) * p) + ".", M("n^2 + n + " + p + " = " + p + "(\\ldots)") + " pour " + M("n = " + (p - 1)) + "."], "a) " + M(9 + 3 + p) + " ; b) " + M(n0) + " ; c) " + M(v + " = " + p + "^2") + " ; d) " + M(p) + "."); },
       () => { const [a, b] = pk([[4, 6], [6, 9], [6, 8], [9, 12], [10, 15]]), L = lcm(a, b), N = ri(100, 200);
         return P("Conjecture : « si n est un multiple de " + a + " et de " + b + ", alors n est un multiple de " + a * b + " ».", [["a) Plus petit multiple commun de " + a + " et " + b, L], ["b) Combien de contre-exemples de 1 à " + N + " ?", Math.floor(N / L) - Math.floor(N / (a * b))], ["c) Par quel plus grand nombre un multiple de " + a + " et de " + b + " est-il toujours divisible ?", L]],
           ["Les multiples communs de " + a + " et " + b + " sont les multiples de " + L + ".", "Contre-exemples : multiples de " + L + " qui ne sont pas multiples de " + a * b + "."], "a) " + M(L) + " ; b) " + M(Math.floor(N / L) + " - " + Math.floor(N / (a * b)) + " = " + (Math.floor(N / L) - Math.floor(N / (a * b)))) + " ; c) " + M(L) + " (conjecture corrigée)."); },
@@ -502,10 +502,10 @@
     demoalg: [
       () => { const k = pk([5, 7]), h = (k - 1) / 2, n = ri(8, 40), S = k * n + (k * (k - 1)) / 2;
         return P(k + " entiers consécutifs ont pour somme " + S + ". On note n le plus petit.", [["a) Coefficient de n dans la somme", k], ["b) Terme constant de la somme", (k * (k - 1)) / 2], ["c) Le plus petit nombre", n], ["d) Le nombre du milieu", n + h]],
-          ["Écris les " + k + " entiers avec n (n, n + 1, …), puis additionne et réduis : a) et b) se lisent sur la somme réduite.", "Le nombre du milieu est la somme divisée par " + k + "."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M(k) + " ; b) " + M((k * (k - 1)) / 2) + " ; c) " + M(n) + " ; d) " + M(S + " ÷ " + k + " = " + (n + h)) + "."); },
+          ["Écris les " + k + " entiers avec " + M("n") + " (" + M("n") + ", " + M("n + 1") + ", …), puis additionne et réduis : a) et b) se lisent sur la somme réduite.", "Le nombre du milieu est la somme divisée par " + k + "."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M(k) + " ; b) " + M((k * (k - 1)) / 2) + " ; c) " + M(n) + " ; d) " + M(S + " ÷ " + k + " = " + (n + h)) + "."); },
       () => { const a = ri(2, 6), n = ri(5, 30);
-        return P("On étudie E = (n + " + a + ")² − (n − " + a + ")² pour n entier.", [["a) E pour n = " + n, 4 * a * n], ["b) Coefficient c tel que E = c · n", 4 * a], ["c) Plus grand entier qui divise toujours E", 4 * a]],
-          ["Développe : les carrés de n et de " + a + " s'annulent.", "Pour n = 1, E = " + 4 * a + "."], "a) " + M(4 * a + " \\cdot " + n + " = " + 4 * a * n) + " ; b) " + M(4 * a) + " ; c) " + M(4 * a) + "."); },
+        return P("On étudie " + M("E = (n + " + a + ")^2 - (n - " + a + ")^2") + " pour " + M("n") + " entier.", [["a) E pour " + M("n = " + n), 4 * a * n], ["b) Coefficient " + M("c") + " tel que " + M("E = c \\cdot n"), 4 * a], ["c) Plus grand entier qui divise toujours E", 4 * a]],
+          ["Développe : les carrés de n et de " + a + " s'annulent.", "Pour " + M("n = 1") + ", " + M("E = " + 4 * a) + "."], "a) " + M(4 * a + " \\cdot " + n + " = " + 4 * a * n) + " ; b) " + M(4 * a) + " ; c) " + M(4 * a) + "."); },
     ],
     implication: [
       () => { const b = pk([3, 4, 6]), a = b * pk([2, 3]), N = ri(40, 90);
