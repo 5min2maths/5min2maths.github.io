@@ -6,7 +6,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt) ; ETAT intégral au 17.12 (file
 détaillée du 11–13.12, décisions du 13.12 soir, journal du 11 au 16.12) : `tools/archive/ETAT_archive_17-12.md`.
 
-Dernière mise à jour : 17.12.2026 (/entretien : ménage de l'ETAT, remédiation même forme).
+Dernière mise à jour : 17.12.2026 (/contenu : vrais N3 de la 9e).
 
 - **16.12 (enseignant) : notions reprises d'une année antérieure : PAS de départ forcé au niveau 3** ; l'élève monte les niveaux naturellement (un élève de 11e qui ne maîtrise pas une compétence de 10e doit pouvoir la reprendre à la base). Moteur inchangé.
 - **17.12 (enseignant, « ok pour tes recos ») : recos de la nuit VALIDÉES** (plafonds N1 10e, sci 11e, decdiv/ordgr, leçons mortes retirées, ref_co ≥ 3 formes au N1, « verifier » N1 → N2 en 9e) ; remédiation même forme ; indices N3 9e (deccomp, tradexpr, prio) ; ordgr 10e N3 vrais problèmes ; fctlec 9e : graphiques gardés au N3 ; rampe en cm au mm près gardée ; question d'essai de l'accueil (≈ 12–15 Ko) APRÈS la publication du 18.12 ; CSS inutilisé : non.
@@ -123,6 +123,9 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit (/contenu N3 9e, agent/contenu, MUST 3) : vrais N3 de 9e 35/49 → 49/49 : 18 formes lues (valnum tarif-inverse, seuil-tarif, formule-boite ;
+  fracadd, utemps 2 ; 11 notions 1), recalcul Python indépendant 1'257 tirages 0 écart ; chapitres à la demande (9e 1'135/1'138, TV 1'157) ; ppcm, moy-saut,
+  train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. PRÊT À FUSIONNER. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.
 - 17.12 soir (/contenu attributs 9e, agent/contenu, MUST 3) : 803 formes de 9e LUES (36 → 803/803 ; source « lu », GEO non étendu à la 9e) ;
   13 formes mal classées déplacées (listes 9e seulement : 2 automatismes N3 → N1, 2 N3 → N2, 4 N1 → N2, 5 doublons N1/N3 → N2) ; divergences 297 → 138 lues ;
   vrais N3 49/49 (auto, trompeur) → 35/49 ; diff_attr CH9 --controle dans la suite ; refs suisse 11 notions 9college voulues. PRÊT À FUSIONNER.
@@ -141,13 +144,3 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 17.12 soir (/contenu figures 9e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 9e, 27 formes × niveau (angtri quadrilatère / parallélogramme,
   perim piquets / isocèle / cadre, aire1–3 chambre / losange / cerf-volant / fanions, angtype pizza / tour, quadri rect-diag, isom image) : sans figure 62 → 35,
   notions complètes 0 → 1/11 ; 9e +2,1 Ko (1'131,9/1'138) ; section enonces figs_9e ; suite VERTE. À décider : 6 N3 à figure, carton-L : tools/archive/contenu_figures9_17-12.md.
-- 17.12 jour (/contenu, agent/contenu, lecture critique 11e ch. 5, remarques 2, 4, 5, 6, 7 + reste de 1 et 3) : Retiens sans les nombres
-  du N3 (litecr, litinterp, demoalg) et une ligne par forme non préparée (litelab, litecr, litinterp, idrem, factor) ; N3 trouve-k et
-  commun-par = problèmes d'aire, distrib N2 aire-kx (kx(ax + b)) au lieu de 8(6x + 5) ; étapes complètes, messages qui nomment l'erreur
-  (whyNo des Devine), formulations, figure de la pyramide. Refs suisse 65/1632 et France 24/780 voulues (calcul littéral) ; section
-  enonces lecture_11_5 ; suite 129 VERTE. Rapport : tools/archive/contenu_lecture11c5_17-12.md. Non traité : n° 8, 9 ; Manipule litelab, allumettes gardés.
-- 17.12 jour (/entretien, agent/entretien) : remédiation = MÊME FORME en plus facile : option forme d'Engine.make (graines, 150 tirages au plus,
-  la plus simple de 6 trouvées ; niveau inférieur puis niveau raté sans plus de chiffres, jamais au-dessus) : même forme 11e 0,63 → 0,91, 4e FR 0,61 → 0,90 ;
-  seuil seance#remed 0,6 → 0,85, contrôle « même notion, niveau ≤ raté » ajouté ; refs suisse 0/1632, France 0/780 ; suite 129 VERTE ; ETAT 548 → 145 lignes (archive/ETAT_archive_17-12.md). Rapport archive/entretien_17-12_jour.md.
-- 17.12 jour (/contenu, 3 missions validées ; MUST 3 et 8) : indices propres 9e N3 (deccomp, prio, tradexpr), ordgr fois-decimal 9e–10e ; 10e ordgr N3
-  2 vrais problèmes (carburant-trajet, economies) ; 10e figures N1–N2 37 formes (sans figure 93 → 56). Rapport tools/archive/contenu_17-12_jour.md.

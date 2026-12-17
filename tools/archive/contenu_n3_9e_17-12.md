@@ -78,6 +78,15 @@ sinon à la demande. Les déplacements restent dans le code chargé d'office (li
 - `tests/difficulte_exp.js` (CH9, 15 notions), `tests/suisse_ref.js` régénéré (`--voir` d'abord : notions de 9e seulement).
 - `src/riche_9.js` : bloc REF9 régénéré par `tools/ref_co.py` (riche_10.js et ref_co.js inchangés).
 
+## Suite complète
+
+1er passage : 128 pages vertes sur 130 pages testées, `tests/enonces.html` en échec sur 2 sections, corrigées :
+- `pieges_reponse` : deccomp chiffre-manquant (forme existante, révélée par le nouveau tirage) citait les deux chiffres des
+  centièmes, dont la réponse → « Avec ce chiffre, les dixièmes sont égaux : compare encore les centièmes. » ;
+- `causes` : le piège « dénominateurs additionnés » d'expose-min était reconnu comme cause fracden alors que sa valeur est une
+  conséquence (minutes restantes) → message reformulé hors de la cause (« Mets les deux fractions au même dénominateur… »).
+2e passage (après régénération de tests/suisse_ref.js) : 130 pages, **aucun échec**.
+
 ## À décider (enseignant)
 
 1. **Plafond « tous chapitres vus » de la 9e** : il n'existe pas (la 9e n'avait pas de chapitre différé quand il a été posé) ;
