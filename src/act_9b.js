@@ -108,15 +108,6 @@
     if (k > 0 && k < 1.15) g += draw(pts(8.5 * k, 190), "f-shape", labs);
     else g += L(190, 100, 190 + 9 * 8.5, 100, "f-accent", 3) + T(190 + 4.5 * 8.5, 116, "9 cm") + T(190 + 3 * 8.5, 76, "?", "middle", 14, "f-txt f-accent");
     return svg(320, 124, g, "triangle et sa réduction"); };
-  // Diagramme en colonnes.
-  const bars = (xs, ys, yl, xl, hi) => { const M = Math.max(...ys), H = 110, bw = Math.min(46, 220 / xs.length), x0 = 60; let g = L(x0, 130, 310, 130) + L(x0, 130, x0, 10);
-    for (let v = 0; v <= M; v += M > 12 ? 5 : 1) g += L(x0 - 4, 130 - (v * H) / M, x0, 130 - (v * H) / M, "f-line", 1) + T(x0 - 7, 134 - (v * H) / M, v, "end", 10);
-    xs.forEach((x, i) => { const xc = x0 + 20 + i * (bw + 14); g += `<rect x="${xc}" y="${130 - (ys[i] * H) / M}" width="${bw}" height="${(ys[i] * H) / M}" class="${hi === i ? "f-fill" : "f-fill2"}"/>` + T(xc + bw / 2, 146, x, "middle", 11); });
-    return svg(320, 176, g + T(x0, 6 + 2, yl, "start", 10, "f-txt f-blue") + T(310, 166, xl, "end", 10, "f-txt f-blue"), "diagramme en colonnes"); };
-  // Diagramme circulaire : un secteur de a degrés.
-  const pie = (a, lab) => { const r = 62, cx = 160, cy = 76; let g = `<circle cx="${cx}" cy="${cy}" r="${r}" class="f-soft" stroke="var(--ink)" stroke-width="1.4"/>`;
-    if (a > 0 && a < 360) { const t = ((a - 90) * Math.PI) / 180, x = cx + r * Math.cos(t), y = cy + r * Math.sin(t); g += `<path d="M${cx},${cy} L${cx},${cy - r} A${r},${r} 0 ${a > 180 ? 1 : 0} 1 ${x.toFixed(1)},${y.toFixed(1)} Z" class="f-fill"/>`; }
-    return svg(320, 156, g + T(cx, 152, lab, "middle", 12), "diagramme circulaire"); };
 
   Object.assign(ACTIVE, {
     // ---------- 7. 3D ----------
@@ -304,15 +295,6 @@
     },
 
     // ---------- 12. Diagrammes ----------
-    diagr: {
-      predict: { q: "Trois notes : 6 ; 6 ; 3. Quelle est la moyenne ?", choices: ["4,5", "5", "6"], good: 1,
-        why: "(6 + 6 + 3) ÷ 3 = 15 ÷ 3 = 5. Le 6 compte deux fois : ce n'est pas (6 + 3) ÷ 2 = 4,5." },
-      defis: ["Points marqués par une joueuse de basket en 4 matchs : calcule sa moyenne par match.", "Notes d'un test : 3 élèves ont 4, 5 élèves ont 5 et 2 élèves ont 6. Quelle est la moyenne de la classe ?", "Sur 24 élèves, 9 viennent à vélo. Quel angle (en degrés) mesure le secteur « vélo » du diagramme circulaire ?"],
-      play: hunt({ ask: true, label: "Ta réponse",
-        blank: (s) => [bars(["match 1", "match 2", "match 3", "match 4"], [12, 18, 9, 21], "points", ""), bars(["4", "5", "6"], [3, 5, 2], "élèves", "note"), pie(0, "24 élèves : secteur « vélo » ?")][s],
-        show: (x, s) => [bars(["match 1", "match 2", "match 3", "match 4"], [12, 18, 9, 21], "points", "") + plain("tu proposes <b>" + nb(x) + "</b> · total des points ÷ nombre de matchs"), bars(["4", "5", "6"], [3, 5, 2], "élèves", "note") + plain("tu proposes <b>" + nb(x) + "</b> · somme de toutes les notes ÷ nombre d'élèves"), pie(x, "secteur de " + nb(x) + "° · le cercle entier : 360°")][s],
-        miss: (x, s) => (s === 1 && x === 5 ? "(4 + 5 + 6) ÷ 3 = 5 oublie les effectifs : 3 notes de 4, 5 notes de 5, 2 notes de 6." : s === 1 && Math.abs(x - 49 / 3) < 0.01 ? "On divise par le nombre d'élèves (10), pas par le nombre de notes différentes (3)." : s === 2 && x === 9 ? "9 élèves sur 24 : quelle part des 360° ?" : ""),
-        wins: [W(15, "12 + 18 + 9 + 21 = 60 points ; 60 ÷ 4 = 15 points par match."), W(4.9, "3 · 4 + 5 · 5 + 2 · 6 = 49 ; 49 ÷ 10 élèves = 4,9."), W(135, "9/24 de 360° : 360 ÷ 24 = 15° par élève, 9 · 15 = 135°.")] }),
-    },
+    diagr: 0 /* 17.12 : ancienne version retirée, jamais servie (remplacée partout par act_manip.js / act_manip2.js) ; clé gardée pour l ordre */,
   });
 })();
