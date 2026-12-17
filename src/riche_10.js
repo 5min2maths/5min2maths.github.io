@@ -880,8 +880,28 @@
       { ctx: "produit-simple", guide: [GS(M(b) + " arrondi à la dizaine ?", B, M(B) + "."), GS(M(a + " \\cdot " + B) + " = ?", v, M(D(v)) + ".")],
         traps: [TR(a * b, "C'est le calcul exact ; on demande une estimation avec " + b + " arrondi."), TR(a + B, "On multiplie, on n'additionne pas."), TR(a * Math.floor(b / 10) * 10, "Arrondir n'est pas tronquer : regarde le chiffre des unités.")] }); };
   add("ordgr", 1, [old("ordgr", 1, ["arrondir"]), old("ordgr", 1, ["somme", "difference"]), old("ordgr", 1, ["achats"]), produitSimple]);
-  add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), arrondirDec(false)]); /* 17.12 (/contenu ordgr) : achats (forme du N1) retiré du N2 */
-  add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]), arrondirDec(true)]); /* 15.12 : somme / difference du N1 retirées du N3 (niveau plat) */
+  /* 17.12 jour (/contenu, mission validée par l'enseignant) : ordgr N3 = vrais problèmes d'estimation en plusieurs étapes (plan d'abord) ;
+     « arrondir-dec » (une étape, arrondis délicats 2,2985 → 2,30) descend au N2. */
+  const PLAN = (f, a, b, c) => () => { let q = null; for (let i = 0; i < 30 && !q; i++) q = f(); if (!q) return null; const o = shf([a, b, c]), k = o.indexOf(a) + 1;
+    q.guide = [{ ask: "Plan ? Tape " + o.map((x, i) => (i + 1) + " pour « " + x + " »").join(", ") + ".", spec: { kind: "value", value: k }, sol: a[0].toUpperCase() + a.slice(1) + "." }].concat(q.guide || []); return q; };
+  const carburant = () => { const c0 = pk([6, 7, 8]), c = r6(c0 + pk([-0.4, -0.3, -0.2, 0.2, 0.3, 0.4])), D0 = pk([200, 300, 400, 500, 600, 700, 800]), d = D0 + pk([-1, 1]) * R.int(11, 44), p = r6(pk([1.68, 1.74, 1.79, 1.83, 1.87, 1.92, 1.96, 2.04, 2.13, 2.21])), w = pk(["Léo", "Inès", "Noé", "Mia"]);
+    const L = (c0 * D0) / 100, v = 2 * L;
+    return V("carburant-trajet", "Pour partir en vacances, la famille de " + w + " roule " + M(d) + " km. Sa voiture consomme " + M(D(c)) + " L d'essence aux 100 km et l'essence coûte " + M(D(p)) + " CHF le litre. Estime le coût de l'essence pour ce trajet (en CHF) : arrondis la distance à la centaine, la consommation et le prix à l'unité.", v,
+      "Plan : l'essence nécessaire, puis son prix. " + M(d + " \\approx " + D0) + " km, soit " + M(D0 / 100) + " fois 100 km ; essence " + M(c0 + " \\cdot " + D0 / 100 + " = " + L) + " L environ ; coût " + M(L + " \\cdot 2 = " + v) + " CHF environ.",
+      [GS("Distance arrondie à la centaine (km) ?", D0, M(D0) + " km."), GS("Essence nécessaire, estimée (L) ?", L, M(D0) + " km, c'est " + M(D0 / 100) + " fois 100 km : " + M(c0 + " \\cdot " + D0 / 100 + " = " + L) + " L."), GS("Coût estimé (CHF) ?", v, M(L + " \\cdot 2 = " + v) + " CHF.")],
+      [TR(c0 * D0 * 2, "La consommation est donnée pour 100 km, pas pour 1 km : combien de fois 100 km dans le trajet ?"), TR(L, "C'est la quantité d'essence ; multiplie-la par le prix d'un litre."), TR(r6((c * d * p) / 100), "C'est le calcul exact ; on demande une estimation avec les nombres arrondis."), TR(c0 * 2, "C'est le coût pour 100 km seulement.")]); };
+  const economies = () => { const [obj, P0] = pk([["un vélo", pk([300, 400, 500])], ["une guitare", pk([300, 400])], ["une trottinette électrique", pk([400, 500, 600])], ["un téléphone", pk([400, 500, 600])]]), A0 = pk([100, 200]), s0 = pk([20, 20, 30, 50]), k = (P0 - A0) / s0;
+    if (!Number.isInteger(k) || k < 4) return null;
+    const P = P0 + pk([-1, 1]) * R.int(11, 44) + pk([0, 0.9, 0.5]), A = A0 + pk([-1, 1]) * R.int(6, 38), s = r6(s0 + pk([-3.6, -2.4, -1.5, 1.2, 2.5, 3.8])), w = pk([["Inès", "elle"], ["Noé", "il"], ["Lina", "elle"], ["Sam", "il"]]);
+    const W = w[0], il = w[1], Il = il[0].toUpperCase() + il.slice(1);
+    return V("economies", W + " veut s'offrir " + obj + " à " + M(D(P)) + " CHF. " + Il + " a déjà " + M(A) + " CHF de côté et économise " + M(D(s)) + " CHF par semaine. Environ combien de semaines doit-" + il + " encore économiser ? Estime en arrondissant le prix et la somme déjà économisée à la centaine, et l'économie de la semaine à la dizaine.", k,
+      "Plan : ce qui manque, puis combien de semaines. Manque " + M(P0 + " - " + A0 + " = " + (P0 - A0)) + " CHF environ ; " + M((P0 - A0) + " \\div " + s0 + " = " + k) + " semaines environ.",
+      [GS("Somme qui manque, estimée (CHF) ?", P0 - A0, M(P0 + " - " + A0 + " = " + (P0 - A0)) + " CHF."), GS("Nombre de semaines, environ ?", k, M((P0 - A0) + " \\div " + s0 + " = " + k) + ".")],
+      [TR(P0 / s0, W + " a déjà de l'argent de côté : retire-le d'abord du prix."), TR(P0 - A0, "C'est la somme qui manque ; divise-la par l'économie d'une semaine."), TR((P0 + A0) / s0, "L'argent déjà économisé se retire du prix, il ne s'y ajoute pas."), TR((P0 - A0) * s0, "On cherche combien de fois " + s0 + " CHF tient dans ce qui manque : on divise.")]); };
+  add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), () => (R.rand() < 0.5 ? arrondirDec(true) : arrondirDec(false))()]); /* 17.12 (/contenu ordgr) : achats (forme du N1) retiré du N2 ; 17.12 jour : arrondis délicats (ex-N3) ici */
+  add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]),
+    PLAN(carburant, "l'essence pour tout le trajet, puis son prix", "le prix de 100 km fois la distance", "la consommation fois le prix"),
+    PLAN(economies, "ce qui manque encore, puis combien de semaines", "le prix divisé par l'économie d'une semaine", "le prix plus ce qui est déjà économisé")]); /* 15.12 : somme / difference du N1 retirées du N3 (niveau plat) ; 17.12 jour : arrondir-dec → N2 */
   // ===================== 10–11.12 nuit (/contenu formes) : formes nouvelles des « Je sais… » 10NO1.03–05 =====================
   /* Critère 2 du must (≥ 9 formes par ligne) : autres manières de poser la compétence, niveaux de la grille du 10.12. */
   const more = (id, lv, ...f) => A10a[id][lv].push(...f);
@@ -949,7 +969,7 @@
     decadd: [["Additionner, soustraire (aligner les virgules)", ["calcul", "complete", "enchainement", "somme-ronde"]], ["Parenthèses", ["parenthese"]], ["Problèmes (monnaie, écarts, budget)", ["monnaie", "colis", "ruban", "bouteille", "ecart-lancer", "ecart-course", "ecart-saut", "temperature", "budget"]]],
     decmul: [["Multiplier des décimaux (placer la virgule)", ["calcul", "puissance10", "petit", "erreur"]], ["Aires (rectangle, carré)", ["aire", "tapis", "carre"]], ["Prix (quantité · prix unitaire)", ["achat", "fromage", "tissu", "grammes"]]],
     decdiv: [["Diviser par un entier, par 10, 100, 0,1…", ["calcul-ent", "puissance10", "inverse"]], ["Diviser par un décimal (rendre le diviseur entier)", ["calcul", "calcul-dec", "complete"]], ["Problèmes (partage, contenants, prix au kilo)", ["facture", "dépense", "cadeau", "sachets", "barre", "verres", "prixkilo", "bouteilles-vente", "prix-quantite", "pas-km"]]],
-    ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit-simple", "produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]]] };
+    ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit-simple", "produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]], ["Problèmes d'estimation en plusieurs étapes", ["carburant-trajet", "economies"]]] };
   const C10L = {
     rel: ["Les 4 opérations, plusieurs facteurs, problèmes", "Puissances, priorités, écarts", "Expressions complètes (niveau de l'évaluation)"],
     reladd: ["Additionner, soustraire un négatif, comptes", "Écriture simplifiée, écarts, décimaux", "Longues sommes algébriques, regrouper"],
@@ -957,7 +977,7 @@
     decadd: ["Calculer, compléter, rendre la monnaie", "Soustractions, écarts, enchaînements", "Budget, températures, parenthèses"],
     decmul: ["Produits, × 0,01, prix, aires", "Placer la virgule, prix, grandes aires", "Petits décimaux, grammes, carrés"],
     decdiv: ["÷ un entier, ÷ 1'000, partages", "÷ un décimal, compléter, contenants", "÷ 0,06, problèmes en deux étapes"],
-    ordgr: ["Arrondir, estimer une somme, un produit", "Estimer un prix, vérifier, arrondir un décimal", "Estimer un quotient, arrondis délicats"] };
+    ordgr: ["Arrondir, estimer une somme, un produit", "Estimer un prix, vérifier, arrondis délicats", "Estimer un quotient, problèmes en plusieurs étapes"] };
   const prof10 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
   const getter = (O, id, v10) => { if (!O) return; const d = Object.getOwnPropertyDescriptor(O, id), get0 = d && d.get, v0 = d && !d.get ? d.value : undefined;
     Object.defineProperty(O, id, { configurable: true, enumerable: true, get: () => (prof10() ? v10 : get0 ? get0() : v0), set: (v) => Object.defineProperty(O, id, { value: v, writable: true, configurable: true, enumerable: true }) }); };
@@ -3532,7 +3552,9 @@ indicesForme("tabval", {
     achats: "Arrondis chaque prix comme demandé, puis additionne.",
     verifier: "Calcule l'ordre de grandeur de tête, puis compare-le au résultat trouvé.",
     essence: "Arrondis le prix et le volume comme demandé, puis multiplie.",
-    "fois-decimal": "Multiplier par un quart, c'est diviser par 4.",
+    "fois-decimal": "Arrondis le second nombre à la centaine, puis multiplie-le par l'arrondi donné ; un facteur plus petit que 1 donne un résultat plus petit.",
+    "carburant-trajet": "Estime d'abord combien de litres d'essence il faut pour tout le trajet.",
+    "economies": "Estime d'abord la somme qui manque encore pour l'achat.",
     partage: "Arrondis la somme, puis divise par le nombre de projets." });
   I("pct", H("college calc lait", "Calcule 1 % de la quantité, puis multiplie par le pourcentage."),
     H("baisse reduction pct-reste", "Calcule la baisse, puis soustrais-la du prix de départ."),
@@ -3675,4 +3697,48 @@ indicesForme("tabval", {
     disque: { "c-diam": (q, n) => FIG.disk("d = " + L(n[0], q)) }, airelat: { "lat-cube": (q, n) => FIG.cube(L(n[n.length - 1], q)) },
     decmul: { aire: (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) }) } };
   for (const id in F) { const a = VARX[id] && VARX[id][1]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nb(q)); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
+})();
+
+/* 17.12 jour (/contenu figures 10e, MUST 8, mission validée par l'enseignant) : figures UTILES aux N1–N2 de géométrie et de
+   mesures qui n'en avaient pas (pyth, disque, polyreg, grandmanq, airelat, voldecomp, vol, pythfig, rotation). Cotes = nombres
+   de l'énoncé (avec leur unité), l'inconnue en « ? », jamais la réponse ; la valeur cherchée sert seulement à garder les
+   proportions. N3 sans figure (grille). Profil de 10e seulement (morceau 10s). */
+(function () {
+  if (typeof VARX === "undefined" || typeof FIG === "undefined" || typeof GF === "undefined" || typeof GEO === "undefined") return;
+  const p10 = () => { const p = (typeof Engine !== "undefined" && Engine.curProf) || (typeof state !== "undefined" && state && state.profile); return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
+  /* nombres de l'énoncé, avec l'unité qui suit : { v: 2.4, s: "2,4 m" } (π = 3, exposants et séparateurs de milliers ôtés) */
+  const nu = (q) => [...String(q.q).replace(/Utilise\s*\\\(\\pi = 3\\\)\.?/, "").replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/\^\{?\d\}?|²|³/g, "").replace(/\\[ ,;]|\\\(|\\\)|<[^>]+>/g, " ").matchAll(/(\d+(?:,\d+)?)\s*(mm|cm|dm|km|m|pouces|L)?(?![\w])/g)].map((m) => ({ v: +m[1].replace(",", "."), s: m[1] + (m[2] ? " " + m[2] : "") }));
+  const RT = (a, b, la, lb, lc) => GF.rightTri(a, b, { la, lb, lc, names: false });
+  const arcPts = (r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const t = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; return [r * Math.cos(t), r * Math.sin(t)]; });
+  /* secteur d'angle a : rayon [OA] coté lr, arc coté larc, angle au centre la */
+  const sect = (a, lr, larc, la, cap) => { const g = GEO().pt("O", 0, 0, false).pt("A", 1, 0, false).pt("B", Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180), false).circle([0, 0], 1, "f-soft");
+    const P = arcPts(1, 0, a, Math.max(6, Math.round(a / 8))), M0 = arcPts(1.18, a / 2, a / 2, 1)[0]; g.poly([[0, 0]].concat(P)).side("O", "A", lr).angle("O", "A", "B", la, { r: 18 }).dot("O");
+    if (larc) g.raw((T) => T.txt(T.X(M0) + (M0[0] < -0.2 ? -4 : 4), T.Y(M0) + 4, larc, M0[0] < -0.2 ? "end" : M0[0] > 0.2 ? "start" : "middle"));
+    if (cap) g.raw((T) => T.txt(T.X([0, -1]), T.Y([0, -1]) + 20, cap)); return g.svg("secteur"); };
+  /* polygone régulier à n côtés inscrit dans un cercle ; lr = rayon coté, ls = côté coté, diag = diagonale tracée (étiquette) */
+  const inscr = (n, { lr = "", ls = "", diag = "" } = {}) => { const g = GEO().circle([0, 0], 1, "f-soft").pt("O", 0, 0, false), V = [];
+    for (let i = 0; i < n; i++) { const t = Math.PI / 2 + Math.PI / n + (2 * Math.PI * i) / n; g.pt("S" + i, Math.cos(t), Math.sin(t), false); V.push("S" + i); }
+    g.poly(V).dot("O"); if (lr) g.seg("O", "S1", { dash: true }).side("O", "S1", lr); if (ls) g.side("S" + Math.floor(n / 2), "S" + (Math.floor(n / 2) - 1), ls);
+    if (diag) g.seg(V[0], V[n / 2], { cls: "f-accent", w: 2 }).side(V[0], "O", diag);
+    return g.svg("polygone régulier inscrit dans un cercle"); };
+  const demi = (ld) => { const g = GEO().pt("A", -1, 0, false).pt("B", 1, 0, false); g.poly(arcPts(1, 0, 180, 24)).side("A", "B", ld, { inside: false }); return g.svg("demi-disque"); };
+  const pizza = (n, ld) => { const g = GEO().circle([0, 0], 1).pt("A", -1, 0, false).pt("B", 1, 0, false);
+    g.poly([[0, 0]].concat(arcPts(1, 0, 360 / n, 8)), "f-fill"); for (let i = 1; i < n; i++) { const t = (2 * Math.PI * i) / n; g.seg([0, 0], [Math.cos(t), Math.sin(t)]); }
+    g.raw((T) => T.txt(T.X([0, -1]), T.Y([0, -1]) + 18, "diamètre " + ld)); return g.svg("pizza partagée en parts égales"); };
+  const S = (x) => x.s, F = {
+    pyth: { echelle: (q, n, v) => RT(v, n[1].v, "?", S(n[1]), S(n[0])), "echelle-fenetre": (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"),
+      toboggan: (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"), rampe: (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"),
+      "rampe-sol": (q, n, v) => RT(n[1].v / 100, v / 100, S(n[1]), "?", S(n[0])), "ecran-h": (q, n, v) => GEO().pt("A", 0, 0, false).pt("B", n[1].v, 0, false).pt("C", n[1].v, v, false).pt("D", 0, v, false).poly(["A", "B", "C", "D"]).seg("A", "C", { cls: "f-accent", dash: true }).side("A", "B", S(n[1])).side("B", "C", "?").raw((T) => T.txt(T.X([0.5 * n[1].v, 0.22 * v]), T.Y([0.5 * n[1].v, 0.22 * v]), S(n[0]), "start")).svg("écran rectangulaire et sa diagonale", 300, 190, "f-halo") /* 17.12 : étiquette de la diagonale détourée (le pointillé la barrait) */ },
+    disque: { "c-diam": (q, n) => FIG.disk("d = " + S(n[0])), roue: (q, n) => FIG.disk("r = " + S(n[0])), "demi-disque": (q, n) => demi(S(n[0])),
+      parts: (q, n) => pizza(n[1].v, S(n[0])), "arc-rayon": (q, n) => sect(n[0].v, "r = ?", S(n[1]), n[0].v + "°"), "arc-fraction": (q, n) => sect(n[1].v, "", "?", n[1].v + "°", "périmètre du cercle : " + S(n[0])) },
+    polyreg: { "hexagone-perimetre": (q, n) => inscr(6, { lr: S(n[0]) }), "hexagone-diametre": (q, n) => inscr(6, { ls: S(n[0]), diag: "?" }), "carre-diagonale": (q, n) => inscr(4, { lr: S(n[0]), diag: "?" }) },
+    grandmanq: { "trap-haut": (q, n) => FIG.trapezoid(S(n[0].v >= n[1].v ? n[0] : n[1]), S(n[0].v >= n[1].v ? n[1] : n[0]), "h = ?"), "para-base": (q, n, v) => GF.para(v, n[1].v, { lb: "?", lh: S(n[1]) }), "rect-perim": (q, n, v) => GF.rect(n[1].v, v, { lw: S(n[1]), lh: "?" }), "rect-double": () => GF.rect(2, 1, { lh: "?" }) },
+    airelat: { etiquette: (q, n) => FIG.cylinder("r = " + S(n[0]), S(n[1])), "cyl-lat-d": (q, n) => FIG.cylinder("d = " + S(n[0]), S(n[1])), "cyl-tot-d": (q, n) => FIG.cylinder("d = " + S(n[0]), S(n[1])),
+      murs: (q, n) => FIG.box(S(n[0]), S(n[1]), S(n[2])), rouleau: (q, n) => FIG.cylinder("r = " + S(n[0]), S(n[1])), "cyl-lat-h": (q, n) => FIG.cylinder("r = " + S(n[1]), "h = ?"), peinture: (q, n) => FIG.box(S(n[0]), S(n[1]), S(n[2])) },
+    voldecomp: { "cyl-creux": (q, n) => FIG.pipeSection(S(n[0]), S(n[1]), n[0].v, n[1].v), perce: (q, n) => FIG.cubeHole(S(n[0]), S(n[1]), n[1].v / n[0].v), "hauteur-eau": (q, n) => FIG.box(S(n[0]), S(n[1]), "h = ?"), citerne: (q, n) => FIG.cube(S(n[0])), robinet: (q, n) => FIG.box(S(n[0]), S(n[1]), S(n[2])) },
+    vol: { tente: (q, n) => FIG.prism(S(n[0]), S(n[1]), S(n[2])), trapeze: (q, n) => FIG.trapezoid(S(n[0].v >= n[1].v ? n[0] : n[1]), S(n[0].v >= n[1].v ? n[1] : n[0]), S(n[2])), "pave-dim": (q, n) => FIG.box(S(n[0]), S(n[1]), "h = ?") },
+    pythfig: { "losange-panneau": (q, n) => GF.losange(Math.max(n[0].v, n[1].v), Math.min(n[0].v, n[1].v), { lD: S(n[0].v >= n[1].v ? n[0] : n[1]), ld: S(n[0].v >= n[1].v ? n[1] : n[0]) }), "cyl-baton": (q, n) => FIG.cylinder("d = " + S(n[0]), S(n[1])) },
+    rotation: { minutes: (q, n) => (n[0].v % 5 === 0 ? GF.clock(n[0].v / 5) : null) } };
+  for (const id in F) for (const lv of [1, 2]) { const a = VARX[id] && VARX[id][lv]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nu(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
 })();

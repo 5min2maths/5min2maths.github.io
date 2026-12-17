@@ -171,7 +171,11 @@
    17.12 (/contenu, rapport tools/archive/contenu_ordgr_17-12.md) : (h) CH9 ordgr N1 : ni « produit » ni « verifier » (formes du N2),
    « produit-simple » à un chiffre, au moins 3 formes ; (i) niveaux plats : CH9 ordgr N2 sans somme / difference (N1), CH10 ordgr N2
    sans achats (N1), CH10 decdiv N3 sans complete ni inverse (N2) et avec au moins 2 des 3 problèmes en deux étapes (bouteilles-vente,
-   prix-quantite, pas-km). */
+   prix-quantite, pas-km).
+   17.12 jour (/contenu, mission validée par l'enseignant) : (j) CH10 ordgr N3 : plus de « arrondir-dec » (une étape, descendu au N2),
+   au moins 4 formes dont les 2 problèmes d'estimation en plusieurs étapes (carburant-trajet, economies), 1re étape = le plan,
+   réponse = estimation recalculée avec les arrondis de l'énoncé (distance à la centaine, prix et consommation à l'unité ;
+   prix et somme économisée à la centaine, économie de la semaine à la dizaine). */
 (function () {
   const el = document.getElementById("out"), F = [], t0 = Date.now(); let n = 0;
   const P = (cl) => { const g = +cl.slice(2); return { system: cl.slice(0, 2), grade: g, track: "college" }; };
@@ -201,6 +205,13 @@
       each(cl, id, lv, (q) => (re.test(q.ctx) ? "forme « " + q.ctx + " » du niveau inférieur (niveau plat)" : ""));
     { const cs = new Set(); each("CH10", "decdiv", 3, (q) => { cs.add(q.ctx); return ""; }); const pb = ["bouteilles-vente", "prix-quantite", "pas-km"].filter((c) => cs.has(c));
       if (pb.length < 2) F.push("CH10 decdiv-3 : " + pb.length + " problème(s) en deux étapes [" + [...cs].join(", ") + "]"); }
+    { const cs = new Set(), rd = (x, k) => Math.round(x / k) * k; each("CH10", "ordgr", 3, (q, v) => { cs.add(q.ctx); const x = nums(q);
+        if (q.ctx === "arrondir-dec") return "arrondir-dec (une étape) au N3";
+        if (/^(carburant-trajet|economies)$/.test(q.ctx) && !/^Plan\s*\?/.test((q.guide || [])[0] && q.guide[0].ask || "")) return "1re étape : pas le plan";
+        if (q.ctx === "carburant-trajet") { const [d, c, , p] = x; return v === rd(c, 1) * rd(d, 100) / 100 * rd(p, 1) ? "" : "estimation " + v + " ≠ recalcul"; }
+        if (q.ctx === "economies") { const [P, A, e] = x; return v === (rd(P, 100) - rd(A, 100)) / rd(e, 10) ? "" : "estimation " + v + " ≠ recalcul"; }
+        return ""; });
+      const pb = ["carburant-trajet", "economies"].filter((c) => !cs.has(c)); if (cs.size < 4 || pb.length) F.push("CH10 ordgr-3 : " + cs.size + " formes [" + [...cs].join(", ") + "]" + (pb.length ? ", manque " + pb.join(", ") : "")); }
     each("CH13", "triaire", 3, (q, v) => (q.ctx === "hauteur" && nums(q).some((x) => x > 2 && Math.abs(Math.round(v * 100) / 100 - x) < 1e-9) ? "hauteur arrondie = un côté donné" : ""));
   } catch (e) { F.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   const r = F.length ? "ÉCHEC plafonds N1 : " + F.slice(0, 20).join(" | ") : "ok plafonds N1 et coïncidences (" + n + " tirages, " + Math.round((Date.now() - t0) / 1000) + " s)";
