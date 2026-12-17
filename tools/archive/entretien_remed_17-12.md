@@ -62,3 +62,9 @@ Ce défaut existait déjà : remed et entrelacement tournaient jusqu'ici avec un
   - free (bases, thèmes consécutifs identiques), evacom (sujet d'exemple), variete (exemples), jumelles (« sans la
     règle ») : valeurs affichées sans seuil (seuls « défauts » / jumelles « avec » comptent, toujours 0).
   Aucune autre section instable.
+
+## Suite complète (17.12, après les deux commits)
+128/129 pages vertes. Seul échec : `questions.html#qcm`, intermittent (1 passage sur 4 en relançant la page : 3 verts,
+1 échec), sans lien avec seance.html : « volmanq-3 valeur délirante : 0{,}8 pour 8{,}5 » (un distracteur QCM dix fois
+trop petit, `qcmPlausible`, src/qcm.js). Le nombre de notions avec QCM varie aussi (210 / 211 sur 237 : trinfact).
+À traiter par /contenu (src/ non touché ici).
