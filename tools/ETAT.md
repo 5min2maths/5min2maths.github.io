@@ -123,6 +123,9 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 soir (/contenu attributs 10e, agent/entretien, MUST 3) : PRÊT À FUSIONNER (rebasé sur f6a5c648). 761/761 formes de 10e lues (avant 34/753), divergences
+  334 → 129 expliquées ; CH10 --controle dans la suite (après CH9). Vrais N3 28 → 34/34 : 8 N3 neufs (racenc, vitesse ×2, distrib, eqfrac, fracmul, repere) ;
+  dechets N1 → N2, racenc dixieme / ranger-eval N2 seulement ; refs suisse 7 notions 10e voulues. À décider (6) : tools/archive/contenu_attributs10_17-12.md.
 - 17.12 soir (/contenu attributs 9e, agent/contenu, MUST 3) : 803 formes de 9e LUES (36 → 803/803 ; source « lu », GEO non étendu à la 9e) ;
   13 formes mal classées déplacées (listes 9e seulement : 2 automatismes N3 → N1, 2 N3 → N2, 4 N1 → N2, 5 doublons N1/N3 → N2) ; divergences 297 → 138 lues ;
   vrais N3 49/49 (auto, trompeur) → 35/49 ; diff_attr CH9 --controle dans la suite ; refs suisse 11 notions 9college voulues. PRÊT À FUSIONNER.
