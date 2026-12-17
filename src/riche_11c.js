@@ -1979,7 +1979,7 @@ indicesForme("fctlec", {
     return Qv("Par une homothétie de rapport " + M(kT(k)) + ", " + fig + " a pour image une figure d'aire " + M(dT(A2)) + " cm². Quelle est l'aire de la figure de départ (en cm²) ?", A,
       "Les aires sont multipliées par " + M("k^2 = " + kT(k * k)) + ". Pour revenir à la figure de départ, on divise : " + M(dT(A2) + " \\div " + kT(k * k) + " = " + dT(A)) + " cm².",
       { ctx: "aire-retour", guide: [GS(M("k^2") + " = ?", r6(k * k), M("(" + kT(k) + ")^2 = " + kT(k * k)) + "."), GS("Aire de départ (en cm²) ?", A, M(dT(A)) + " cm².")],
-        traps: [TR(r6(A2 * k * k), "On cherche la figure de DÉPART : on divise par k², on ne multiplie pas."), TR(r6(A2 / Math.abs(k)), "Les aires sont multipliées par k², pas par |k|."), TR(r6(-A), "Une aire est toujours positive.")] }); };
+        traps: [TR(r6(A2 * k * k), "On cherche la figure de DÉPART : on divise par \\(k^2\\), on ne multiplie pas."), TR(r6(A2 / Math.abs(k)), "Les aires sont multipliées par \\(k^2\\), pas par \\(|k|\\)."), TR(r6(-A), "Une aire est toujours positive.")] }); };
 
   // ===================== T5 : similitudes (homothétie suivie d'une isométrie, figures semblables) =====================
   const TRI = [[4, 5, 6], [3, 5, 7], [5, 6, 8], [4, 6, 7], [6, 7, 9], [2, 3, 4], [5, 7, 8], [3, 4, 6]];
@@ -2016,7 +2016,7 @@ indicesForme("fctlec", {
       return Qv("Une figure d'aire " + M(A) + " cm² subit l'homothétie " + H("O", k) + ", puis " + iso + " (cette similitude donne une figure semblable). Quelle est l'aire de la figure finale (en cm²) ?", v,
         "Une isométrie conserve les longueurs et les aires ; l'homothétie multiplie les aires par " + M("k^2 = " + kT(k * k)) + " : " + M(A + " \\cdot " + kT(k * k) + " = " + dT(v)) + " cm².",
         { ctx: "simi-rapport", guide: [GS("Après " + iso.replace(/\\\(.*?\\\)/, "90°") + ", l'aire est-elle multipliée par 1 ? (1 = oui, 2 = non)", 1, "Oui : une isométrie conserve les aires."), GS("Aire finale ?", v, M(dT(v)) + " cm².")],
-          traps: [TR(r6(Math.abs(k) * A), "Les aires sont multipliées par k², pas par |k|."), TR(r6(-v), "Une aire est positive : (" + kS(k) + ")² = " + kS(k * k) + "."), TR(r6(k * k * A * 2), "L'isométrie ne change pas l'aire.")] }); }
+          traps: [TR(r6(Math.abs(k) * A), "Les aires sont multipliées par \\(k^2\\), pas par \\(|k|\\)."), TR(r6(-v), "Une aire est positive : " + M(("(" + kS(k) + ")^2 = " + kS(k * k)).replace(/,/g, "{,}")) + "."), TR(r6(k * k * A * 2), "L'isométrie ne change pas l'aire.")] }); }
     const L = R.int(3, 9) * (Math.abs(k) % 1 ? 2 : 1), v = r6(Math.abs(k) * L);
     return Qv("Un segment de " + M(L) + " cm subit l'homothétie " + H("O", k) + ", puis " + iso + ". Combien mesure le segment final (en cm) ?", v,
       "L'isométrie conserve les longueurs ; l'homothétie les multiplie par " + M("|k| = " + kT(Math.abs(k))) + " : " + M(kT(Math.abs(k)) + " \\cdot " + L + " = " + dT(v)) + " cm.",

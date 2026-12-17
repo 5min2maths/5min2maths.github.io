@@ -751,7 +751,7 @@ const DEFX = (() => {
         const Vs = (4 * Math.PI * R0 ** 3) / 3, Vk = (Math.PI * r * r * h) / 3;
         return P("Une boule de pâte à modeler de rayon " + M(R0) + " cm sert à fabriquer de petits cônes pleins de rayon " + M(r) + " cm et de hauteur " + M(h) + " cm.",
           [["a) Volume de la boule (cm³, au dixième)", Vs, 0.1], ["b) Volume d'un cône (cm³, au dixième)", Vk, 0.1], ["c) Nombre maximal de cônes complets", Math.floor(ratio)]],
-          ["Boule : 4πR³ ÷ 3. Cône : π r² h ÷ 3.", "c) Divise les volumes non arrondis (π se simplifie), puis prends l'entier inférieur."],
+          ["Boule : \\(4\\pi R^3 \\div 3\\). Cône : \\(\\pi r^2 h \\div 3\\).", "c) Divise les volumes non arrondis (π se simplifie), puis prends l'entier inférieur."],
           "a) " + M("\\frac{4\\pi \\cdot " + R0 + "^3}{3} \\approx " + D(r1(Vs))) + " cm³. b) " + M("\\frac{\\pi \\cdot " + r + "^2 \\cdot " + h + "}{3} \\approx " + D(r1(Vk))) + " cm³. c) " + M("\\frac{4 \\cdot " + R0 ** 3 + "}{" + r * r * h + "} \\approx " + D(r2c(ratio))) + " : " + M(Math.floor(ratio)) + " cônes.");
       },
     ],
@@ -1920,7 +1920,7 @@ const DEFX = (() => {
       const e = pk([5, 10]), mat = pk([["sable", "Sur un chantier"], ["gravier", "Sur un chantier"], ["compost", "Dans un jardin communautaire"]]);
       return CXP("tas", P(mat[1] + ", un tas de " + mat[0] + " a la forme d'un cône de " + M(d + " \\text{ m}") + " de diamètre et de " + M(D(h) + " \\text{ m}") + " de haut.",
         [["a) Volume du tas (m³, au dixième)", V, 0.1], ["b) Nombre minimal de chargements d'une remorque de " + c + " m³ pour tout transporter", Math.ceil(V / c)], ["c) On l'étale en une couche de " + e + " cm d'épaisseur : aire couverte (m², à l'unité)", V / (e / 100), 1]],
-        ["Cône : π r² h ÷ 3, avec r = " + T(d / 2) + " m (la moitié du diamètre).", "b) Divise par " + c + " et arrondis vers le HAUT. c) La couche est un pavé : aire = volume ÷ épaisseur (en m : " + T(e / 100) + " m)."],
+        ["Cône : \\(\\pi r^2 h \\div 3\\), avec " + M("r = " + D(d / 2)) + " m (la moitié du diamètre).", "b) Divise par " + c + " et arrondis vers le HAUT. c) La couche est un pavé : aire = volume ÷ épaisseur (en m : " + T(e / 100) + " m)."],
         "a) " + M("\\frac{\\pi \\cdot " + D(d / 2) + "^2 \\cdot " + D(h) + "}{3} \\approx " + D(r1(V))) + " m³. b) " + M(D(r1(V)) + " \\div " + c + " \\approx " + D(r2c(V / c))) + " : " + M(Math.ceil(V / c)) + " chargements. c) " + M("V \\div " + D(e / 100) + " \\approx " + Math.round(V / (e / 100))) + " m²."));
     });
   ADD("formule", ["imc", "energie"],
@@ -3645,7 +3645,7 @@ const DEFX = (() => {
         const k = h1 / H, v1 = V * k ** 3, n = Math.floor(100 / v1), hh = H * Math.cbrt(0.5);
         return P("Un verre conique (pointe en bas) a une hauteur de " + M(H + " \\text{ cm}") + " et contient " + M(V + " \\text{ cL}") + " quand il est plein.",
           [["a) Volume (cL, au dixième) quand on le remplit jusqu'à " + M(h1 + " \\text{ cm}") + " de hauteur", v1, 0.1], ["b) Combien de verres remplis jusqu'à " + M(h1 + " \\text{ cm}") + " peut-on servir avec 1 L ?", n], ["c) Hauteur (cm, au dixième) du liquide quand le verre est à moitié plein", hh, 0.1]],
-          ["Le liquide forme un petit cône semblable au verre, de rapport k = " + h1 + " ÷ " + H + ". Les volumes sont multipliés par k³.",
+          ["Le liquide forme un petit cône semblable au verre, de rapport " + M("k = " + h1 + " \\div " + H) + ". Les volumes sont multipliés par \\(k^3\\).",
            "b) 1 L = 100 cL. c) On cherche k avec k³ = 0,5, donc k = ∛0,5 ≈ 0,794."],
           "a) " + M("k = \\frac{" + h1 + "}{" + H + "}, \\; " + V + " \\cdot k^3 \\approx " + D(r1(v1))) + " cL. b) " + M("100 \\div " + D(r2c(v1)) + " \\approx " + D(r2c(100 / v1))) + " : " + M(n) + " verres. c) " + M(H + " \\cdot \\sqrt[3]{0{,}5} \\approx " + D(r1(hh))) + " cm (et non " + M(D(H / 2)) + " cm !).");
       },

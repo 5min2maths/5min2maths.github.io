@@ -51,7 +51,7 @@
     2: [
       () => { const a = R.int(3, 9), b = R.int(3, 9), e = R.int(2, 6), c = e * R.int(2, 5), v = a * b - c / e;
         return QN("Calcule la différence entre le produit de " + M(a) + " par " + M(b) + " et le quotient de " + M(c) + " par " + M(e) + ".", v, M(a + " \\cdot " + b + " - " + c + " : " + e + " = " + a * b + " - " + c / e + " = " + v) + ".",
-          { ctx: "diff-prod-quot", guide: [GS("Le produit ?", a * b, M(a * b) + "."), GS("Le quotient ?", c / e, M(c / e) + "."), GS("La différence ?", v, M(v) + ".")], traps: [TR(c / e - a * b, "« La différence entre A et B » : A − B, dans cet ordre.")] }); },
+          { ctx: "diff-prod-quot", guide: [GS("Le produit ?", a * b, M(a * b) + "."), GS("Le quotient ?", c / e, M(c / e) + "."), GS("La différence ?", v, M(v) + ".")], traps: [TR(c / e - a * b, "« La différence entre \\(A\\) et \\(B\\) » : \\(A - B\\), dans cet ordre.")] }); },
       () => { const a = 2 * R.int(2, 6), b = R.int(2, 9), c = R.int(2, 9), v = (a * (b + c)) / 2;
         return QN("Calcule la moitié du produit de " + M(a) + " par la somme de " + M(b) + " et " + M(c) + ".", v, M("\\frac{" + a + " \\cdot (" + b + " + " + c + ")}{2} = \\frac{" + a * (b + c) + "}{2} = " + v) + ".",
           { ctx: "moitie-produit", guide: [GS("La somme ?", b + c, M(b + c) + "."), GS("Le produit par " + M(a) + " ?", a * (b + c), M(a * (b + c)) + "."), GS("La moitié ?", v, M(v) + ".")], traps: [TR((a * b + c) / 2, "Le produit porte sur toute la somme : " + a + " · (" + b + " + " + c + ")."), TR(a * (b + c), "N'oublie pas de prendre la moitié.")] }); },

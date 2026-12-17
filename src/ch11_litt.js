@@ -652,8 +652,8 @@
           "a) " + M("3 \\cdot " + x + " + " + 2 * k + " = " + (3 * x + 2 * k)) + " cm. b) " + M("3x + " + 2 * k + " = " + (3 * xs + 2 * k)) + " ; " + M("3x = " + 3 * xs) + " ; " + M("x = " + xs) + ". c) " + M(xs + " + " + k + " = " + (xs + k)) + " cm.")); },
       () => { const k = R.int(2, 5), x = R.int(8, 14), nm = pk([["Tom", "sa sœur"], ["Lina", "son frère"], ["Noé", "sa sœur"]]); let xs; do { xs = R.int(8, 15); } while (xs === x);
         return CXQ("ages", Pb(nm[0] + " a " + M("x") + " ans. " + nm[1].charAt(0).toUpperCase() + nm[1].slice(1) + " a " + k + " ans de plus que " + (nm[0] === "Lina" ? "elle" : "lui") + ", et leur mère a le triple de l'âge de " + nm[0] + ".",
-          [["a) Somme des trois âges pour x = " + x + " (ans)", 5 * x + k], ["b) Valeur de x si la somme des trois âges vaut " + (5 * xs + k) + " ans", xs], ["c) Âge de la mère quand la somme des trois âges vaut " + (5 * xs + k) + " ans (ans)", 3 * xs]],
-          ["Somme : x + (x + " + k + ") + 3x = 5x + " + k + ".", "b) Résous 5x + " + k + " = " + (5 * xs + k) + "."],
+          [["a) Somme des trois âges pour " + M("x = " + x) + " (ans)", 5 * x + k], ["b) Valeur de x si la somme des trois âges vaut " + (5 * xs + k) + " ans", xs], ["c) Âge de la mère quand la somme des trois âges vaut " + (5 * xs + k) + " ans (ans)", 3 * xs]],
+          ["Somme : " + M("x + (x + " + k + ") + 3x = 5x + " + k) + ".", "b) Résous " + M("5x + " + k + " = " + (5 * xs + k)) + "."],
           "a) " + M("5 \\cdot " + x + " + " + k + " = " + (5 * x + k)) + " ans. b) " + M("5x = " + 5 * xs) + ", " + M("x = " + xs) + ". c) " + M("3 \\cdot " + xs + " = " + 3 * xs) + " ans.")); });
     PROBS.parenth.push(
       () => { let a, b, c, x; do { a = R.int(4, 7); b = R.int(2, 9); c = R.int(2, 9); x = R.int(3, 8); } while (b === c);
@@ -749,7 +749,7 @@
     monomes: "Multiplie les coefficients ; pour chaque lettre, additionne les exposants (\\(x = x^1\\)).",
     parenth: "Un « − » devant une parenthèse change le signe de chaque terme à l'intérieur.",
     distrib: "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième, puis on réduit.",
-    idrem: "(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².",
+    idrem: "\\((a + b)^2 = a^2 + 2ab + b^2\\) ; \\((a - b)^2 = a^2 - 2ab + b^2\\) ; \\((a + b)(a - b) = a^2 - b^2\\).",
     factor: "Cherche d'abord un facteur commun, puis une identité remarquable ; vérifie en développant.",
   });
   /* 10.12 (lecture critique ch. 5 de 11e, n° 5 : indice général qui parle d'une autre situation, « le double de la somme… » pour

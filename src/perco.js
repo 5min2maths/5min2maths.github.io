@@ -785,7 +785,7 @@
         return QN("Un cône de révolution a une hauteur de " + M(h) + " cm et un rayon de base de " + M(r) + " cm. Quelle est la longueur de sa génératrice (du sommet à un point du cercle de base), en cm ?", g,
           "La hauteur, le rayon et la génératrice forment un triangle rectangle : " + M("g = \\sqrt{" + h + "^2 + " + r + "^2} = \\sqrt{" + g * g + "} = " + g) + " cm.",
           { ctx: "generatrice", fig: FIG.cone("r = " + r, "h = " + h), guide: [GR(M("g^2 = h^2 + r^2") + " ?", g * g, M(h * h + " + " + r * r + " = " + g * g) + "."), GR(M("g") + " ?", g, M(g) + " cm.")],
-            traps: [TR(h + r, "Pythagore : on additionne les carrés, puis on prend la racine."), TR(g * g, "C'est g² : prends la racine carrée."), TR(Math.sqrt(Math.abs(h * h - r * r)), "La génératrice est l'hypoténuse : on additionne les carrés."),
+            traps: [TR(h + r, "Pythagore : on additionne les carrés, puis on prend la racine."), TR(g * g, "C'est \\(g^2\\) : prends la racine carrée."), TR(Math.sqrt(Math.abs(h * h - r * r)), "La génératrice est l'hypoténuse : on additionne les carrés."),
               /* 28.11 (signal muet : 75 % d'échec, réponse « 3 » = le rayon) */ TR(r, "C'est le rayon. La génératrice va du sommet au bord de la base : c'est l'hypoténuse du triangle hauteur – rayon – génératrice."), TR(h, "C'est la hauteur. La génératrice va du sommet au bord de la base : c'est l'hypoténuse, plus longue que la hauteur.")] }); },
       () => { const t = pk(TRI), [d, rho] = R.rand() < 0.5 ? [t[0], t[1]] : [t[1], t[0]], Rr = t[2], o = Rr <= 6 ? "une orange" : Rr <= 13 ? "un ballon" : "une boule de polystyrène";
         return QN("On coupe " + o + " (une boule de rayon " + M(Rr) + " cm) par un plan situé à " + M(d) + " cm de son centre. La section est un disque. Quel est son rayon (en cm) ?", rho,
@@ -802,7 +802,7 @@
         return QN("Une boule de rayon " + M(Rr) + " cm est coupée par un plan ; la section est un disque de rayon " + M(rho) + " cm. À quelle distance du centre de la boule se trouve ce plan (en cm) ?", d,
           "Triangle rectangle : hypoténuse " + M(Rr) + " (rayon de la boule), côtés " + M(rho) + " et " + M("d") + " : " + M("d = \\sqrt{" + Rr + "^2 - " + rho + "^2} = " + d) + " cm.",
           { ctx: "section-distance", guide: [GR(M("d^2 = R^2 - r^2") + " ?", d * d, M(Rr * Rr + " - " + rho * rho + " = " + d * d) + "."), GR(M("d") + " ?", d, M(d) + " cm.")],
-            traps: [TR(Rr - rho, "Pythagore : on soustrait les carrés."), TR(d * d, "C'est d² : prends la racine.")] }); },
+            traps: [TR(Rr - rho, "Pythagore : on soustrait les carrés."), TR(d * d, "C'est \\(d^2\\) : prends la racine.")] }); },
       () => { const t = pk(TRI), [a, b] = R.rand() < 0.5 ? [t[0], t[1]] : [t[1], t[0]], g = t[2], p = 2 * a + 2 * g;
         return QN("Un triangle rectangle dont les côtés de l'angle droit mesurent " + M(a) + " cm et " + M(b) + " cm tourne autour du côté de " + M(b) + " cm. On coupe le cône obtenu par un plan qui contient son axe. Quel est le périmètre de la section (en cm) ?", p,
           "La section est un triangle isocèle : base = diamètre " + M(2 * a) + " cm, côtés = génératrices " + M("\\sqrt{" + a + "^2 + " + b + "^2} = " + g) + " cm. Périmètre : " + M(2 * a + " + 2 \\cdot " + g + " = " + p) + " cm.",

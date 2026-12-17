@@ -354,7 +354,7 @@ const HINT_VAR = {
   pctvar: [
     [/^(hausse|quotidien)$/, "Augmenter de \\(t\\,\\%\\) : multiplier par \\(1 + \\frac{t}{100}\\)."],
     [/^baisse$/, "Diminuer de \\(t\\,\\%\\) : multiplier par \\(1 - \\frac{t}{100}\\)."],
-    [/^(coefficient|coef-taux)$/, "Augmenter de t % = multiplier par 1 + t/100 ; diminuer de t % = multiplier par 1 − t/100."],
+    [/^(coefficient|coef-taux)$/, "Augmenter de \\(t\\) % = multiplier par \\(1 + \\frac{t}{100}\\) ; diminuer de \\(t\\) % = multiplier par \\(1 - \\frac{t}{100}\\)."],
     [/^(avant-|tva-ht)/, "Pour retrouver la valeur de départ, on divise par le coefficient (on ne retire pas le même pourcentage)."],
     [/^(successives|erreur|retour|depart2)$/, "Variations successives : la 2e porte sur la nouvelle valeur ; on multiplie les coefficients."],
     [/^(taux|affaire)$/, "Taux de variation = (nouvelle valeur − ancienne) ÷ ancienne, en %."],
@@ -437,7 +437,7 @@ const HINT_VAR = {
     [/^(mediane|temperature)/, "Trie la série ; la médiane est la valeur centrale (effectif pair : la moyenne des deux valeurs centrales)."],
   ],
   fimg: [
-    [/^notation$/, "f(a) = b : a est le nombre de départ (son antécédent), b est son image."],
+    [/^notation$/, "\\(f(a) = b\\) : \\(a\\) est le nombre de départ (son antécédent), \\(b\\) est son image."],
     [/^(lire-image|image-poly|erreur)$/, "Image : remplace x par le nombre, avec des parenthèses (sur un graphique : la hauteur du point d'abscisse donnée)."],
     [/^ordonnee-origine$/, "Ordonnée à l'origine : c'est f(0)."],
     [/^parametre$/, "Trouve d'abord a grâce à l'égalité donnée, puis calcule l'image demandée."],
