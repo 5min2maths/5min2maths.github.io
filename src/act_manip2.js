@@ -88,7 +88,6 @@
     const SRC = [{ t: "x2", x: 258, y: 72, w: SX, h: SX }, { t: "x", x: 258, y: 136, w: SX, h: SU }, { t: "1", x: 258, y: 180, w: SU, h: SU }];
     const NAME = { x2: "un carré x²", x: "une barre x", 1: "une unité" };
     const cells = (D) => { const out = []; let y = RY; D.left.forEach((a) => { let x = RX; D.top.forEach((b) => { const t = a === "x" && b === "x" ? "x2" : a === "x" || b === "x" ? "x" : "1"; out.push({ x, y, w: sz(b), h: sz(a), t, a, b }); x += sz(b); }); y += sz(a); }); return out; };
-    const sideTxt = (ps) => { const n = ps.filter((p) => p === "x").length, u = ps.length - n; return n && u ? (n === 1 ? "" : n) + "x + " + u : n ? (n === 1 ? "" : n) + "x" : String(u); };
     const area = (D) => { const s = { x2: 0, x: 0, 1: 0 }; cells(D).forEach((c) => s[c.t]++); return poly([[s.x2, "x²"], [s.x, "x"], [s[1], ""]]); };
     const mk = (DEF, ASK) => manipLesson({ W: 320, H: (s) => Math.max(206, RY + DEF[s].left.reduce((a, p) => a + sz(p), 0) + 16), aria: "rectangle à remplir de tuiles",
       note: "Glisse une tuile de droite dans une case du rectangle. Ensuite, touche simplement les autres cases : la dernière tuile choisie s'y pose. Touche une case pleine pour la vider.",

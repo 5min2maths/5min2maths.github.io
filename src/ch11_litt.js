@@ -439,7 +439,6 @@
   const prod = { form: "product" };
   const fxe = (a) => "(x" + (a < 0 ? "" : "+") + a + ")"; // (x + a) en écriture de l'élève
   const fxp = (a) => "x" + (a < 0 ? " - " + -a : " + " + a); // x + a en TeX
-  const fpq = (v) => (v < 0 ? "(" + v + ")" : String(v));
   const trinT = (s, p) => tex(norm([[1, { x: 2 }], [s, { x: 1 }], [p, {}]])); // x² + sx + p
   const FAC = {
     1: [

@@ -20,13 +20,10 @@ const MULT = ["", "", "le double", "le triple", "le quadruple", "le quintuple"];
 // remontés ici, car les sections de classe vont dans les segments de leur classe (lignes « // @paquet », build.py).
 const irr = (lo, hi) => { let a, b; do { b = R.int(lo, hi); a = R.int(2, b - 1); } while (gcd(a, b) !== 1); return [a, b]; };
 const QE = (q, value, sol, round = 0.01, traps) => Object.assign({ q, spec: { kind: "value", value, round, exactOk: true }, sol }, traps ? { traps: QVtraps(value, traps) } : {}); // exact (π, √) ou arrondi ; pièges en 5e argument (21.11)
-const QRad = (q, value, sol) => ({ q, spec: { kind: "value", value, radical: true }, sol }); // a√b exigé
 const QS = (q, value, sol) => ({ q, spec: { kind: "value", value, sci: true }, sol }); // notation scientifique exigée
 const QSet = (q, values, sol) => ({ q, spec: { kind: "set", values }, sol });
-const QPair = (q, values, sol) => ({ q, spec: { kind: "pair", values }, sol });
 const TRIP = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25], [9, 12, 15], [20, 21, 29], [12, 16, 20], [9, 40, 41]];
 const DEG = Math.PI / 180; // r2 (arrondi au centième) vient de generators.js
-const PYT = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
 /* VARX : comme VAR, mais lu en plus de VAR par Engine.build ; les modules de chapitre (ch11_litt.js, ch11_no.js…) vident
    VAR[id] pour leurs notions, pas VARX. */
 const VARX = {};
