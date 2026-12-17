@@ -699,7 +699,7 @@ document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.l
 Lot.section("figs_n1", { html: `<pre id="out">en cours</pre>` }, function () {
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
 try {
-  const CAS = [["CH", 10, "aire3", ["maison", "pelouse-bassin", "lettre-t"]], ["CH", 9, "aire3", ["maison", "lettre-t"]], ["CH", 10, "pythfig", ["diag-face"]],
+  const CAS = [["CH", 10, "aire3", ["maison", "pelouse-bassin", "lettre-t"]], ["CH", 9, "aire3", ["lettre-t"] /* 17.12 : maison au N2 (attributs 9e), contrôlée dans figs_9e */], ["CH", 10, "pythfig", ["diag-face"]],
     ["CH", 11, "volcomp", ["deux-cubes", "marches", "pave-coin", "pave-cube"] /* 12.12 : cone-tiers au niveau 2 */], ["CH", 13, "triaire", ["parallelogramme", "aire-isocele"]]];
   for (const [sys, g, id, ctxs] of CAS) {
     const P = { system: sys, grade: g, track: "college" }, seen = {}; ctxs.forEach((c) => (seen[c] = 0));
@@ -791,9 +791,9 @@ document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.l
 Lot.section("figs_9e", { html: `<pre id="out">en cours</pre>` }, function () {
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
 try {
-  const CAS = { 1: { angtri: "quadrilatere isocele sommet rect-aigu", perim: "piquets isocele erreur colle", aire1: "chambre tri-rect tri-hauteur", angtype: "pizza droit", isom: "conserve-angle conserve-perimetre" },
-    2: { angtri: "parallelogramme rect-aigu sommet", perim: "erreur colle cadre-perim", aire1: "chambre tri-rect tri-hauteur", aire2: "para-hauteur losange-diag cerf-volant", aire3: "trapeze-decoupe fanions",
-      volpave: "cube-arete", angtype: "tour-4 droit", quadri: "rect-diag", isom: "conserve-angle conserve-perimetre" } };
+  const CAS = { 1: { angtri: "quadrilatere isocele sommet rect-aigu", perim: "isocele erreur colle", aire1: "chambre tri-rect tri-hauteur", angtype: "pizza droit", isom: "conserve-angle conserve-perimetre" },
+    2: { angtri: "parallelogramme rect-aigu sommet", perim: "erreur colle cadre-perim piquets", aire1: "chambre tri-rect tri-hauteur", aire2: "para-hauteur losange-diag cerf-volant tri-piege", aire3: "trapeze-decoupe fanions maison",
+      volpave: "cube-arete pave-hauteur", angtype: "tour-4 droit", quadri: "rect-diag", isom: "conserve-angle conserve-perimetre" } };
   const norm = (t) => String(t).replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
   const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
   const P = { system: "CH", grade: 9, track: "college" }, seen = {};
@@ -958,10 +958,12 @@ const CONNUS = { /* constantes de méthode, exemples fixes des indices, données
   "racenc|proche|réponse": "exemple fixe √50",
   "relrep|?|réponse": "exemple fixe −7 < −3 de l'indice",
   "relrep|milieu-b|réponse": "exemple fixe −7 < −3",
+  "relrep|milieu|réponse": "exemple fixe −7 < −3 (forme passée au N2 le 17.12, attributs 9e)",
   "volmanq|cuve-eau|réponse": "facteur 3 du cône (absent du cylindre)",
   "volmanq|entonnoir|réponse": "facteur 3 du cône",
   "volmanq|pyr|réponse": "facteur 3 de la pyramide",
   "volpave|?|réponse": "« 6 faces » du pavé",
+  "volpave|pave-hauteur|réponse": "« 6 faces » du pavé (forme passée au N2 le 17.12, attributs 9e)",
 };
 const PiegesDet = (() => {
   const plain = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\\text\{'\}/g, "").replace(/(\d)'(\d{3})/g, "$1$2")

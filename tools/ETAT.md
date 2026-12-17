@@ -121,6 +121,10 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 soir (/contenu attributs 9e, agent/contenu, MUST 3) : 803 formes de 9e LUES (36 → 803/803 ; source « lu », GEO non étendu à la 9e) ;
+  13 formes mal classées déplacées (listes 9e seulement : 2 automatismes N3 → N1, 2 N3 → N2, 4 N1 → N2, 5 doublons N1/N3 → N2) ; divergences 297 → 138 lues ;
+  vrais N3 49/49 (auto, trompeur) → 35/49 ; diff_attr CH9 --controle dans la suite ; refs suisse 11 notions 9college voulues. PRÊT À FUSIONNER.
+  À décider : 14 notions < 3 vrais N3 (valnum 0), 3 N1 → N2 ?, ordgr N3, 10e à faire. Rapport tools/archive/contenu_attributs9_17-12.md.
 - 17.12 soir (/contenu pièges, agent/contenu, passe globale 9e–11e) : 232 messages de pièges / indices qui donnaient la réponse, le calcul
   à recopier ou la bonne proposition d'un QCM réécrits pour NOMMER L'ERREUR (20 fichiers src, générateurs) ; formes touchées 132/179/271 → 82/93/136
   (9e/10e/11e), énoncés et valeurs identiques (refs suisse 489, France 166 = messages) ; section enonces pieges_reponse (seuil 0, 37 connus). Rapport contenu_pieges_17-12.md.
@@ -143,9 +147,5 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 17.12 jour (/entretien, agent/entretien) : remédiation = MÊME FORME en plus facile : option forme d'Engine.make (graines, 150 tirages au plus,
   la plus simple de 6 trouvées ; niveau inférieur puis niveau raté sans plus de chiffres, jamais au-dessus) : même forme 11e 0,63 → 0,91, 4e FR 0,61 → 0,90 ;
   seuil seance#remed 0,6 → 0,85, contrôle « même notion, niveau ≤ raté » ajouté ; refs suisse 0/1632, France 0/780 ; suite 129 VERTE ; ETAT 548 → 145 lignes (archive/ETAT_archive_17-12.md). Rapport archive/entretien_17-12_jour.md.
-- 17.12 jour (/contenu, agent/contenu, 3 missions validées par l'enseignant ; MUST 3 et 8) : (1) 9e N3 : un indice propre à chaque forme de deccomp (6),
-  prio (3) et tradexpr (3) ; + ordgr fois-decimal (« un quart » faux) en 9e et 10e. (2) 10e ordgr N3 : 2 vrais problèmes d'estimation (carburant-trajet,
-  economies : plan, 4 pièges, indice), arrondir-dec au N2. (3) 10e figures N1–N2 : 37 formes (pyth, disque, polyreg, grandmanq, airelat, voldecomp, vol,
-  pythfig, rotation), sans figure 93 → 56, notions complètes 0 → 1/9 ; captures tests/_shots/contenu/figures/. Poids 9e +0,4 (1'128,6), 10e +3,3 (1'331,0).
-  suisse_ref 5/1632 voulus ; pages enonces (indices 9e N3, figs_10e) et difficulte (j). À décider : 3 points, tools/archive/contenu_17-12_jour.md.
-- 17.12 nuit : agent/contenu ordgr FUSIONNÉ (217af9f5 ; ordgr N1 9e, ordgr N2 et decdiv N3 10e) ; refs 0 écart, 7 pages vertes. Reco à valider (appliquée sans réponse). /entretien remed en cours.
+- 17.12 jour (/contenu, 3 missions validées ; MUST 3 et 8) : indices propres 9e N3 (deccomp, prio, tradexpr), ordgr fois-decimal 9e–10e ; 10e ordgr N3
+  2 vrais problèmes (carburant-trajet, economies) ; 10e figures N1–N2 37 formes (sans figure 93 → 56). Rapport tools/archive/contenu_17-12_jour.md.
