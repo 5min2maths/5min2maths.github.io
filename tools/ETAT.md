@@ -119,7 +119,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 - 17.12 jour (/entretien, agent/entretien) : remédiation = MÊME FORME en plus facile : option forme d'Engine.make (graines, 150 tirages au plus,
   la plus simple de 6 trouvées ; niveau inférieur puis niveau raté sans plus de chiffres, jamais au-dessus) : même forme 11e 0,63 → 0,91, 4e FR 0,61 → 0,90 ;
-  seuil seance#remed 0,6 → 0,85, contrôle « même notion, niveau ≤ raté » ajouté ; refs @REFS ; ETAT 548 → @N lignes (archive/ETAT_archive_17-12.md). Rapport archive/entretien_17-12_jour.md.
+  seuil seance#remed 0,6 → 0,85, contrôle « même notion, niveau ≤ raté » ajouté ; refs suisse 0/1632, France 0/780 ; suite 129 VERTE ; ETAT 548 → 145 lignes (archive/ETAT_archive_17-12.md). Rapport archive/entretien_17-12_jour.md.
 - 17.12 nuit : agent/contenu ordgr FUSIONNÉ (217af9f5 ; ordgr N1 9e, ordgr N2 et decdiv N3 10e) ; refs 0 écart, 7 pages vertes. Reco à valider (appliquée sans réponse). /entretien remed en cours.
 - 17.12 nuit (/contenu ordgr, agent/contenu ; recos 1-2 du rapport sci11 APPLIQUÉES SANS RÉPONSE, à valider) : 9e ordgr N1 sans produit / verifier
   (produit-simple « 4 · 53 », 4 formes), verifier au N2 et somme / difference hors du N2 ; 10e ordgr N2 sans achats ; 10e decdiv N3 sans complete

@@ -34,8 +34,8 @@ pire cas 200–240 ms. Ce calcul n'a lieu qu'une fois par séance (une question 
 - Seuil de la section RELEVÉ : même forme ≥ 0,6 n → ≥ 0,85 n (marges : 385 / 360, 94 / 88). Autres seuils inchangés.
 - Contrôle ajouté : la question rejouée porte sur la MÊME notion et à un niveau ≤ celui de la question ratée (jamais une notion
   à venir, jamais plus dur). 0 cas. Le contrôle existant de `Engine.remediation` (notion à venir, tests/test.html, 16.12) est intact.
-- Références : `suisse_ref.py --voir` 0 / 1632 ; `france_ref.py --voir` : voir ci-dessous (la remédiation n'y passe pas).
-- Suite complète : voir ci-dessous.
+- Références : `suisse_ref.py --voir` 0 / 1632, `france_ref.py --voir` 0 / 780 (la remédiation n'y passe pas).
+- Suite complète (après le commit 3af5a09e) : 129 pages, aucun échec (questions#qcm intermittent du matin non apparu ; src/qcm.js non touché).
 
 ## 2. Ménage de tools/ETAT.md
 
