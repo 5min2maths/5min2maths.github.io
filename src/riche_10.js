@@ -1112,15 +1112,21 @@
   const secteurPi3 = (what) => () => { let r, a; do { r = pk([4, 6, 8, 10, 12, 18, 20]); a = pk([30, 45, 60, 90, 120, 150, 240]); } while ((r * a) % 60 || (r * r * a) % 120);
     const arc = (r * a) / 60, A = (r * r * a) / 120, k = F(a, 360), P = 2 * r + arc;
     const intro = PI3 + " Un secteur circulaire a un rayon de " + M(r) + " cm et un angle au centre de " + M(a + "°") + ". ";
-    if (what === "arc") return Qv(intro + "Calcule la longueur de son arc (en cm).", arc, "Fraction du disque : " + M("\\frac{" + a + "}{360} = " + k) + " ; " + M("\\ell = 2 \\cdot 3 \\cdot " + r + " \\cdot " + k + " = " + arc) + " cm.",
+    if (what === "arc") return Qv(intro + "Calcule la longueur de son arc (en cm).", arc, "Fraction du cercle : " + M("\\frac{" + a + "}{360} = " + k) + " ; " + M("\\ell = 2 \\cdot 3 \\cdot " + r + " \\cdot " + k + " = " + arc) + " cm.",
       { ctx: "arc-pi3", fig: FIG.sector("r = " + r, a, a + "°"), guide: [GS("Périmètre du cercle entier (en cm) ?", 6 * r, M("2 \\cdot 3 \\cdot " + r + " = " + 6 * r) + " cm."), GS("Fraction du cercle : " + M("\\frac{" + a + "}{360}") + " = ?", a / 360, M(k) + "."), GS("Longueur de l'arc (en cm) ?", arc, M(arc) + " cm.")],
         traps: [TR(6 * r, "C'est le cercle entier : multiplie par " + M("\\frac{" + a + "}{360}") + "."), TR(A, "Ça, c'est l'aire du secteur (avec " + M("\\pi r^2") + ").")] });
     if (what === "aire") return Qv(intro + "Calcule son aire (en cm²).", A, "Fraction du disque : " + M("\\frac{" + a + "}{360} = " + k) + " ; " + M("A = 3 \\cdot " + r + "^2 \\cdot " + k + " = " + A) + " cm².",
       { ctx: "sect-pi3", fig: FIG.sector("r = " + r, a, a + "°"), guide: [GS("Aire du disque entier (en cm²) ?", 3 * r * r, M("3 \\cdot " + r + "^2 = " + 3 * r * r) + " cm²."), GS("Fraction du disque : " + M("\\frac{" + a + "}{360}") + " = ?", a / 360, M(k) + "."), GS("Aire du secteur (en cm²) ?", A, M(A) + " cm².")],
         traps: [TR(3 * r * r, "C'est le disque entier : multiplie par " + M("\\frac{" + a + "}{360}") + "."), TR(arc, "Ça, c'est la longueur de l'arc (avec " + M("2\\pi r") + ").")] });
-    return Qv(intro + "Calcule son périmètre (le contour complet, en cm).", P, "Arc : " + M("2 \\cdot 3 \\cdot " + r + " \\cdot " + k + " = " + arc) + " cm ; le contour a aussi deux rayons : " + M("P = " + arc + " + 2 \\cdot " + r + " = " + P) + " cm.",
-      { ctx: "perim-secteur", fig: FIG.sector("r = " + r, a, a + "°"), guide: [GS("Longueur de l'arc (en cm) ?", arc, M(arc) + " cm."), GS("Périmètre : arc + deux rayons ?", P, M(arc + " + " + 2 * r + " = " + P) + " cm.")],
-        traps: [TR(arc, "C'est l'arc seul : le contour du secteur comprend aussi les deux rayons."), TR(arc + r, "Il y a DEUX rayons dans le contour.")] }); };
+    /* 17.12 (lecture critique 10e ch. 2, n° 5) : le N3 était un calcul direct (et la partie b du défi) : problème inverse en situation,
+       le contour (arc + deux rayons) donné, le rayon cherché. */
+    const [obj, bord, u, RS, AS] = pk([["Une part de tarte", "Un ruban fait tout le tour de la part", "cm", [8, 12, 16], [30, 45, 60, 90]], ["Un éventail ouvert", "Un galon doré borde tout son contour", "cm", [12, 16, 20], [90, 120, 150]],
+      ["Un massif de fleurs", "Une bordure en fait tout le tour", "m", [4, 8, 12], [60, 90, 120, 150, 240]], ["Une part de fromage (vue de dessus)", "Une étiquette en fait tout le tour", "cm", [8, 12, 16], [30, 45, 60]]]);
+    const rr = pk(RS), aa = pk(AS), c = r6((120 + aa) / 60), Pt = r6(c * rr), ka = r6(aa / 60);
+    return Qv(PI3 + " " + obj + " a la forme d'un secteur de disque d'angle " + M(aa + "°") + ". " + bord + " : il mesure " + M(D(Pt)) + " " + u + ". Quel est le rayon (en " + u + ") ?", rr,
+      "Contour = arc + deux rayons. Arc : " + M("2 \\cdot 3 \\cdot r \\cdot \\frac{" + aa + "}{360} = " + D(ka) + "r") + " ; contour : " + M(D(ka) + "r + 2r = " + D(c) + "r") + " ; " + M("r = " + D(Pt) + " \\div " + D(c) + " = " + rr) + " " + u + ".",
+      { ctx: "perim-secteur", guide: [GS("L'arc vaut combien de fois le rayon ? (" + M("2 \\cdot 3 \\cdot \\frac{" + aa + "}{360}") + ")", ka, M("6 \\cdot \\frac{" + aa + "}{360} = " + D(ka)) + " : l'arc vaut " + M(D(ka) + "r") + "."), GS("Le contour (arc + deux rayons) vaut combien de fois le rayon ?", c, M(D(ka) + " + 2 = " + D(c)) + "."), GS("Rayon (en " + u + ") ?", rr, M(D(Pt) + " \\div " + D(c) + " = " + rr) + " " + u + ".")],
+        traps: [TR(r6(Pt / ka), "Tu as oublié les deux rayons : le contour n'est pas seulement l'arc."), TR(r6(Pt / (ka + 1)), "Tu as compté un seul rayon dans le contour."), TR(r6(Pt / 6), "Tu as pris le tour du cercle entier : l'arc n'en est qu'une fraction.")] }); };
   add("disque", 1, [B("disque", 1, /périmètre d'un cercle de rayon/, "c-rayon"), B("disque", 1, /cercle de diamètre/, "c-diam"), B("disque", 1, /roue/, "roue"), B("disque", 1, /Quel est son rayon/, "rayon"), B("disque", 2, /aire d'un disque de rayon/, "a-rayon"), pi3Perim]);
   add("disque", 2, [B("disque", 2, /diamètre de .*aire/, "a-diam"), B("disque", 2, /périmètre de .*aire/, "a-perim"), old("disque", 2, ["erreur"]), roueDist, B("disque", 3, /longueur de l'arc/, "arc"), B("disque", 3, /aire d'un secteur/, "secteur"), rayonAire]);
   add("disque", 3, [B("disque", 3, /Quel est son angle/, "secteur-angle"), secteurPi3("arc"), secteurPi3("aire"), secteurPi3("perim"), rayonAire, B("disque", 2, /périmètre de .*aire/, "a-perim")]);
@@ -1129,10 +1135,10 @@
   C10L.disque = ["Périmètre, aire, rayon (π ou π = 3)", "Aire depuis le diamètre ou le périmètre, arc, secteur", "Secteurs avec π = 3, angle, périmètre du secteur"];
   // ---- aire3 : décomposition (10GM1.05) ----
   const quartPi3 = () => { const a = pk([4, 6, 8, 10, 12, 20]), Q = (3 * a * a) / 4, v = a * a - Q;
-    return Qv(PI3 + " La figure montre un carré de " + M(a) + " cm de côté et un quart de disque centré en un sommet (rayon " + M(a) + " cm). Calcule l'aire de la surface grisée (en cm²).", v,
+    return Qv(PI3 + " Calcule l'aire de la surface grisée (en cm²).", v, /* 17.12 (lecture critique 10e ch. 2, n° 7) : N1 = tout sur la figure, question d'une ligne */
       "Carré : " + M(a + "^2 = " + a * a) + " cm² ; quart de disque : " + M("3 \\cdot " + a + "^2 : 4 = " + D(Q)) + " cm² ; surface grisée : " + M(a * a + " - " + D(Q) + " = " + D(v)) + " cm².",
-      { ctx: "quart-pi3", fig: FIG.quarterSquare(a + " cm"), guide: [GS("Aire du carré (en cm²) ?", a * a, M(a * a) + " cm²."), GS("Aire du quart de disque (en cm²) ?", Q, M("3 \\cdot " + a * a + " : 4 = " + D(Q)) + " cm²."), GS("Aire grisée (en cm²) ?", v, M(D(v)) + " cm².")],
-        traps: [TR(Q, "C'est l'aire du quart de disque ; on demande la partie grisée (carré moins quart de disque)."), TR(a * a - 3 * a * a, "On retire un QUART de disque, pas le disque entier."), TR(a * a - (3 * a * a) / 2, "Un quart de disque : divise l'aire du disque par 4.")] }); };
+      { ctx: "quart-pi3", fig: FIG.quarterSquare(a + " cm"), guide: [GS("Aire du carré (en cm²) ?", a * a, M(a * a) + " cm²."), GS("Aire du quart de disque (en cm²) ?", Q, M("3 \\cdot " + a * a + " : 4 = " + D(Q)) + " cm²."), GS("Aire grisée (en cm²) ?", v, M(a * a + " - " + D(Q) + " = " + D(v)) + " cm².")],
+        traps: [TR(Q, "C'est l'aire du quart de disque, pas celle de la partie grisée."), TR(a * a - 3 * a * a, "Tu as retiré un disque entier."), TR(a * a - (3 * a * a) / 2, "Tu as retiré un demi-disque.")] }); };
   const fenetrePerim = () => { const Lr = pk([60, 80, 100, 120]), H = 10 * R.int(9, 15), arc = (3 * Lr) / 2, v = Lr + 2 * H + arc;
     return Qv(PI3 + " Une fenêtre a la forme d'un rectangle de " + M(Lr) + " cm de large et " + M(H) + " cm de haut, surmonté d'un demi-disque de " + M(Lr) + " cm de diamètre. Quelle longueur de joint faut-il pour en faire le tour (en cm) ?", v,
       "Contour : le bas (" + M(Lr) + " cm), les deux côtés (" + M("2 \\cdot " + H + " = " + 2 * H) + " cm) et le demi-cercle (" + M("3 \\cdot " + Lr + " : 2 = " + arc) + " cm) ; " + M("P = " + Lr + " + " + 2 * H + " + " + arc + " = " + v) + " cm.",
@@ -1141,13 +1147,13 @@
   const perimQuart = () => { const a = pk([4, 6, 8, 10, 12, 20]), arc = (3 * a) / 2, v = 2 * a + arc;
     return Qv(PI3 + " D'une plaque carrée de " + M(a) + " cm de côté, on découpe un quart de disque centré en un sommet, de rayon " + M(a) + " cm. Calcule le périmètre de la plaque restante (en cm).", v, /* 15.12 (/contenu niveau 10e) : N3 de géométrie sans figure (croquis de l'élève) */
       "Contour : deux côtés du carré (" + M("2 \\cdot " + a + " = " + 2 * a) + " cm) et l'arc de quart de cercle (" + M("2 \\cdot 3 \\cdot " + a + " : 4 = " + D(arc)) + " cm) ; " + M("P = " + 2 * a + " + " + D(arc) + " = " + D(v)) + " cm.",
-      { ctx: "perim-quart", guide: [GS("Côtés du carré sur le contour (en cm) ?", 2 * a, M("2 \\cdot " + a + " = " + 2 * a) + " cm."), GS("Arc de quart de cercle (en cm) ?", arc, M("6 \\cdot " + a + " : 4 = " + D(arc)) + " cm."), GS("Périmètre (en cm) ?", v, M(D(v)) + " cm.")],
-        traps: [TR(4 * a, "Le contour de la plaque restante n'est pas celui du carré : deux côtés sont remplacés par l'arc."), TR(2 * a + 6 * a, "Un QUART de cercle : divise le périmètre par 4."), TR(4 * a + arc, "Seuls deux côtés du carré bordent la plaque restante.")] }); };
+      { ctx: "perim-quart", guide: [GS("Côtés du carré sur le contour (en cm) ?", 2 * a, M("2 \\cdot " + a + " = " + 2 * a) + " cm."), GS("Arc de quart de cercle (en cm) ?", arc, M("2 \\cdot 3 \\cdot " + a + " \\div 4 = " + D(arc)) + " cm."), GS("Périmètre (en cm) ?", v, M(2 * a + " + " + D(arc) + " = " + D(v)) + " cm.")],
+        traps: [TR(4 * a, "C'est le contour du carré entier : la découpe a changé le bord."), TR(2 * a + 6 * a, "Tu as compté le cercle entier, pas un quart."), TR(4 * a + arc, "Tu as gardé les quatre côtés du carré : deux d'entre eux ont disparu avec la découpe.")] }); };
   const carreDemi = () => { const a = pk([2, 4, 6, 8, 10]), r = a / 2, d1 = (3 * r * r) / 2, v = a * a + 4 * d1;
     return Qv(PI3 + " Une rosace est formée d'un carré de " + M(a) + " cm de côté et de quatre demi-disques construits vers l'extérieur sur ses côtés (diamètre = côté du carré). Calcule l'aire de la rosace (en cm²).", v,
       "Carré : " + M(a + "^2 = " + a * a) + " cm² ; un demi-disque de rayon " + M(D(r)) + " cm : " + M("3 \\cdot " + D(r) + "^2 : 2 = " + D(d1)) + " cm² ; " + M("A = " + a * a + " + 4 \\cdot " + D(d1) + " = " + D(v)) + " cm².",
       { ctx: "carre-demidisques", guide: [GS("Aire du carré (en cm²) ?", a * a, M(a * a) + " cm²."), GS("Rayon d'un demi-disque (en cm) ?", r, M(a + " : 2 = " + D(r)) + " cm."), GS("Aire d'un demi-disque (en cm²) ?", d1, M(D(d1)) + " cm²."), GS("Aire de la rosace (en cm²) ?", v, M(D(v)) + " cm².")],
-        traps: [TR(a * a + 4 * 3 * a * a / 2, "Le rayon est la moitié du côté : " + M(D(r)) + " cm."), TR(a * a + 2 * d1, "Il y a QUATRE demi-disques."), TR(a * a + 4 * 2 * d1, "Ce sont des DEMI-disques : divise l'aire du disque par 2.")] }); };
+        traps: [TR(a * a + 4 * 3 * a * a / 2, "Tu as pris le côté du carré comme rayon : c'est le diamètre des demi-disques."), TR(a * a + 2 * d1, "Il y a QUATRE demi-disques."), TR(a * a + 4 * 2 * d1, "Ce sont des DEMI-disques : divise l'aire du disque par 2.")] }); };
   /* 10.12 (/contenu, « Je sais… » 10e : calculer l'aire d'un trapèze avec la formule, ligne sans question) : la formule
      A = (B + b) · h ÷ 2, directe (niveau 1), puis en situation (prix d'un terrain, unités mélangées, niveau 2). Étalons : MER 10e
      (GM68, parcelle en trapèze rectangle), champ de 10e. */
@@ -1178,10 +1184,23 @@
   const rPerim = () => { const r = R.int(3, 15), P = 6 * r;
     return Qv(PI3 + " Un cercle a un périmètre de " + M(P) + " cm. Quel est son rayon (en cm) ?", r, M("2 \\cdot 3 \\cdot r = " + P) + ", donc " + M("r = " + P + " : 6 = " + r) + " cm.",
       { ctx: "r-perim", guide: [GS("Diamètre " + M("d = P : \\pi") + " (en cm) ?", 2 * r, M(P + " : 3 = " + 2 * r) + " cm."), GS("Rayon (en cm) ?", r, M(2 * r + " : 2 = " + r) + " cm.")], traps: [TR(2 * r, "C'est le diamètre : le rayon en est la moitié."), TR(P / 3 / 3, "Le périmètre vaut " + M("2\\pi r") + " : divise par " + M("2 \\cdot 3 = 6") + ".")] }); };
-  const rAire = () => { const r = R.int(2, 12), A = 3 * r * r, askD = R.rand() < 0.4;
-    return Qv(PI3 + " Un disque a une aire de " + M(D(A)) + " cm². " + (askD ? "Quel est son diamètre (en cm) ?" : "Quel est son rayon (en cm) ?"), askD ? 2 * r : r, M("3 \\cdot r^2 = " + D(A)) + ", donc " + M("r^2 = " + D(A) + " : 3 = " + r * r) + " et " + M("r = " + r) + " cm" + (askD ? " ; diamètre " + M("d = 2 \\cdot " + r + " = " + 2 * r) + " cm." : "."),
-      { ctx: "r-aire", guide: [GS(M("r^2") + " = ?", r * r, M(D(A) + " : 3 = " + r * r) + "."), GS(askD ? "Diamètre (en cm) ?" : "Rayon (en cm) ?", askD ? 2 * r : r, askD ? M("r = " + r) + " cm, " + M("d = " + 2 * r) + " cm." : M("r = \\sqrt{" + r * r + "} = " + r) + " cm.")],
-        traps: [TR(r * r, "C'est " + M("r^2") + " : prends la racine carrée."), TR(askD ? r : 2 * r, askD ? "C'est le rayon : le diamètre est le double." : "C'est le diamètre : on demande le rayon.")] }); };
+  /* 17.12 (lecture critique 10e ch. 2, n° 5) : « Un disque a une aire de 147 cm², rayon ? » se faisait de tête (N2 trapèze plus long) :
+     N3 = situation (nappe en cm à partir de m², bordure d'un bassin, tuyau jusqu'au bord), plusieurs étapes à organiser. */
+  const rAire = () => { const k = pk(["nappe", "bassin", "tuyau"]);
+    if (k === "nappe") { const r = pk([40, 50, 60, 70, 80, 90]), Ac = 3 * r * r, Am = r6(Ac / 10000), d = 2 * r;
+      return Qv(PI3 + " Une table ronde a une surface de " + M(D(Am)) + " m². Quel diamètre (en cm) doit avoir une nappe ronde qui la couvre exactement ?", d,
+        "Surface : " + M(D(Ac)) + " cm² ; " + M("r^2 = " + D(Ac) + " \\div 3 = " + D(r * r)) + ", " + M("r = " + r) + " cm ; diamètre : " + M("2 \\cdot " + r + " = " + d) + " cm.",
+        { ctx: "r-aire", guide: [GS("Surface de la table en cm² ?", Ac, M(D(Am) + " \\cdot 10\\text{'}000 = " + D(Ac)) + " cm²."), GS(M("r^2") + " (en cm²) ?", r * r, M(D(Ac) + " \\div 3 = " + D(r * r)) + "."), GS("Rayon (en cm) ?", r, M("\\sqrt{" + D(r * r) + "} = " + r) + " cm."), GS("Diamètre de la nappe (en cm) ?", d, M("2 \\cdot " + r + " = " + d) + " cm.")],
+          traps: [TR(r, "C'est le rayon : la nappe se mesure par son diamètre."), TR(r * r, "C'est " + M("r^2") + " : il reste la racine carrée."), TR(r6(d / 100), "C'est le diamètre en mètres ; on le demande en centimètres.")] }); }
+    const r = k === "bassin" ? pk([3, 4, 5, 7, 8, 9, 10, 12]) : R.int(4, 15), A = 3 * r * r;
+    if (k === "bassin") return Qv(PI3 + " Un bassin circulaire occupe une surface de " + M(D(A)) + " m². Quelle longueur de bordure faut-il pour en faire le tour (en m) ?", 6 * r,
+      M("r^2 = " + D(A) + " \\div 3 = " + r * r) + ", " + M("r = " + r) + " m ; tour : " + M("2 \\cdot 3 \\cdot " + r + " = " + 6 * r) + " m.",
+      { ctx: "r-aire", guide: [GS(M("r^2") + " (en m²) ?", r * r, M(D(A) + " \\div 3 = " + r * r) + "."), GS("Rayon (en m) ?", r, M("\\sqrt{" + r * r + "} = " + r) + " m."), GS("Longueur de la bordure (en m) ?", 6 * r, M("2 \\cdot 3 \\cdot " + r + " = " + 6 * r) + " m.")],
+        traps: [TR(r, "C'est le rayon ; la bordure fait le tour du bassin."), TR(2 * r, "C'est le diamètre ; la bordure fait le tour du bassin."), TR(3 * r, "Tu as pris la moitié du tour : le périmètre vaut " + M("2 \\cdot \\pi \\cdot r") + "."), TR(r * r, "C'est " + M("r^2") + " : il reste la racine carrée.")] });
+    return Qv(PI3 + " Une pelouse ronde a une aire de " + M(D(A)) + " m². Un arroseur est planté en son centre. Quelle longueur de tuyau faut-il pour aller du centre jusqu'au bord (en m) ?", r,
+      "La longueur cherchée est le rayon : " + M("3 \\cdot r^2 = " + D(A)) + ", donc " + M("r^2 = " + D(A) + " \\div 3 = " + r * r) + " et " + M("r = " + r) + " m.",
+      { ctx: "r-aire", guide: [GS("Du centre au bord, c'est quelle longueur du disque ? Écris d'abord " + M("r^2") + " (en m²).", r * r, "C'est le rayon ; " + M(D(A) + " \\div 3 = " + r * r) + "."), GS("Longueur du tuyau (en m) ?", r, M("r = \\sqrt{" + r * r + "} = " + r) + " m.")],
+        traps: [TR(r * r, "C'est " + M("r^2") + " : il reste la racine carrée."), TR(2 * r, "C'est le diamètre : le centre est au milieu."), TR(A / 6, "Tu as utilisé le périmètre " + M("2\\pi r") + " : on connaît l'aire " + M("\\pi r^2") + ".")] }); };
   const rectPerim = (aire) => () => { let L, l; do { L = R.int(5, 16); l = R.int(2, 12); } while (l >= L); const P = 2 * (L + l);
     return aire ? Qv("Un rectangle a un périmètre de " + M(P) + " cm et une longueur de " + M(L) + " cm. Quelle est son aire (en cm²) ?", L * l, "Demi-périmètre : " + M(P + " : 2 = " + (L + l)) + " cm ; largeur : " + M((L + l) + " - " + L + " = " + l) + " cm ; " + M("A = " + L + " \\cdot " + l + " = " + L * l) + " cm².",
       { ctx: "rect-perim-aire", guide: [GS("Largeur (en cm) ?", l, M(P + " : 2 - " + L + " = " + l) + " cm."), GS("Aire (en cm²) ?", L * l, M(L * l) + " cm².")], traps: [TR(L * (P - 2 * L), "La largeur vaut " + M("P : 2 - L") + " : n'oublie pas de diviser par 2."), TR(L * (P / 2), "Le demi-périmètre est " + M("L + \\ell") + " : enlève la longueur.")] })
@@ -2602,7 +2621,7 @@
   more("diagr", 1, B("diagr", 1, /Calcule la moyenne/, "moyenne")); more("diagr", 3, degParEl, semiCirc); /* 15.12 : angle-fraction (N1) et QCM somme-angles retirés du N3 */
   more("disque", 2, fPerim); more("disque", 3, tours); more("vol", 2, baseH); more("vol", 3, prismeH); more("airelat", 2, latCube); more("airelat", 3, latH); more("fracadd", 2, fracH);
   const piste = () => { const r = pk([30, 35, 36, 40]), L = pk([80, 85, 100]), demi = 3 * r, v = 2 * L + 2 * demi;
-    return V("arc-piste", PI3 + " Une piste d'athlétisme est formée de deux lignes droites de " + M(L) + " m et de deux virages en demi-cercle de " + M(r) + " m de rayon. Quelle est la longueur d'un tour (en m) ?", v, "Un virage : " + M("\\frac{2 \\cdot 3 \\cdot " + r + "}{2} = " + demi) + " m ; tour : " + M("2 \\cdot " + L + " + 2 \\cdot " + demi + " = " + v) + " m.", [GS("Longueur d'un virage ?", demi, M(demi) + " m."), GS("Tour complet ?", v, M(v) + " m.")], [TR(2 * L + 2 * 6 * r, "Un virage n'est qu'un DEMI-cercle."), TR(2 * L + demi, "Il y a deux virages.")]); };
+    return V("arc-piste", PI3 + " Une piste d'athlétisme est formée de deux lignes droites de " + M(L) + " m et de deux virages en demi-cercle de " + M(r) + " m de rayon. Quelle est la longueur d'un tour (en m) ?", v, "Un virage : " + M("\\frac{2 \\cdot 3 \\cdot " + r + "}{2} = " + demi) + " m ; tour : " + M("2 \\cdot " + L + " + 2 \\cdot " + demi + " = " + v) + " m.", [GS("Un virage est un demi-cercle de " + r + " m de rayon. Sa longueur (en m) ?", demi, M("2 \\cdot 3 \\cdot " + r + " \\div 2 = " + demi) + " m."), GS("Tour complet : deux lignes droites et deux virages (en m) ?", v, M("2 \\cdot " + L + " + 2 \\cdot " + demi + " = " + v) + " m.")], [TR(2 * L + 2 * 6 * r, "Un virage n'est qu'un DEMI-cercle."), TR(2 * L + demi, "Il y a deux virages.")]); };
   const ordreEcr = () => { const k = R.int(2, 9); return QC("Comment écrit-on " + M("x \\cdot " + k + " \\cdot y") + " de la façon habituelle ?", [[M(k + "xy"), ""], [M("x" + k + "y"), "Le nombre s'écrit devant les lettres."], [M(k + " + xy"), "C'est un produit."], [M("xy^{" + k + "}"), "Ce n'est pas une puissance."]], "Nombre d'abord, puis les lettres : " + M(k + "xy") + ".", "ordre-ecriture"); };
   const barresFrac = () => { const d = datas(); if (!d) return null; const [ti, un, L, vs] = d, tot = vs.reduce((s, v) => s + v, 0), i = R.int(0, 4), g = gcd10(vs[i], tot); if (g === vs[i]) return null;
     return Object.assign(V("barres-fraction", "Le diagramme en barres donne : " + ti.toLowerCase() + " (en " + un + "). Quelle fraction du total représente « " + L[i] + " » ? (fraction irréductible)", vs[i] / tot, "Total : " + M(vs.join(" + ") + " = " + tot) + " ; " + M("\\frac{" + vs[i] + "}{" + tot + "} = " + F(vs[i], tot)) + ".", [GS("Total ?", tot, M(tot) + "."), GS("Fraction ?", r6(vs[i] / tot), M(F(vs[i], tot)) + ".")], [TR(r6(vs[i] / 100), "Divise par le total, pas par 100.")]), { fig: RICHU.bars(L, vs, un) }); };
@@ -3015,7 +3034,7 @@
   /* disque N1 : aire avec π = 3, de tête, rayon donné (N1 mâché : pas de calculatrice) */
   const pi3Aire = () => { const r = R.int(2, 10), u = pk(["cm", "m"]), v = 3 * r * r;
     return Qv(PI3 + " Calcule l'aire (en " + u + "²) d'un disque de rayon " + M(r) + " " + u + ".", v, M("A = \\pi \\cdot r^2 = 3 \\cdot " + r + "^2 = 3 \\cdot " + r * r + " = " + v) + " " + u + "².",
-      { ctx: "pi3-aire", fig: FIG.disk("r = " + r + " " + u), guide: [GS(M(r + "^2") + " = ?", r * r, M(r * r) + "."), GS("Aire " + M("3 \\cdot " + r * r) + " ?", v, M(v) + " " + u + "².")], traps: [TR(6 * r, "Ça, c'est le périmètre " + M("2\\pi r") + "."), TR(9 * r * r, "Seul le rayon est au carré : " + M("\\pi \\cdot r \\cdot r") + "."), TR(6 * r * r, M("r^2 = r \\cdot r") + ", pas " + M("2r") + ".")] }); };
+      { ctx: "pi3-aire", fig: FIG.disk("r = " + r + " " + u), guide: [GS(M(r + "^2") + " = ?", r * r, M(r * r) + "."), GS("Aire " + M("3 \\cdot " + r * r) + " ?", v, M(v) + " " + u + "².")], traps: [TR(6 * r, "Ça, c'est le périmètre " + M("2\\pi r") + "."), TR(9 * r * r, "Tu as mis " + M("\\pi") + " au carré aussi : seul le rayon est au carré."), TR(6 * r * r, "Tu as pris " + M("2\\pi r^2") + " : l'aire est " + M("\\pi r^2") + ", sans le facteur 2.")] }); };
   /* eqverif N3 : paramètre à trouver (coefficient), même solution que l'autre équation */
   const paramLin = () => { const t = pk([-4, -3, -2, 2, 3, 4, 5, 6]), a = pk([-3, -2, 2, 3, 4, 5, 6, 7]), b = R.int(1, 9), c = R.int(1, 5), d = a * t - b - c * t; if (a === c || !d) return null;
     const rhs = c * t + d, tp = t < 0 ? "(" + t + ")" : t, sp = s => s < 0 ? "(" + s + ")" : s;
@@ -3493,7 +3512,7 @@ indicesForme("tabval", {
     coins: "Le disque a pour diamètre le côté du carré : aire du carré moins aire du disque.",
     "roue-dist": "Un tour = périmètre de la roue ; multiplie par les tours, puis convertis.",
     "arc-piste": "Les deux virages forment un cercle entier ; ajoute les lignes droites.",
-    "perim-secteur": "Contour = arc + deux rayons.",
+    "perim-secteur": "Contour = arc + deux rayons : écris-le comme un nombre de fois le rayon.",
     "demi-disque-perim": "Contour = demi-cercle + diamètre.",
     "a-prix": "Aire de la nappe (rayon = moitié du diamètre), puis multiplie par le prix au m².",
     "sect-reste": "Quelle fraction du disque reste-t-il après la découpe ?",
@@ -3722,6 +3741,10 @@ indicesForme("tabval", {
     g.poly(V).dot("O"); if (lr) g.seg("O", "S1", { dash: true }).side("O", "S1", lr); if (ls) g.side("S" + Math.floor(n / 2), "S" + (Math.floor(n / 2) - 1), ls);
     if (diag) g.seg(V[0], V[n / 2], { cls: "f-accent", w: 2 }).side(V[0], "O", diag);
     return g.svg("polygone régulier inscrit dans un cercle"); };
+  /* fenêtre : rectangle w × h surmonté d'un demi-disque de diamètre w (largeur lw en bas, hauteur lh à droite) */
+  const fen = (w, h, lw, lh) => { const g = GEO().pt("A", 0, 0, false).pt("B", w, 0, false).pt("C", w, h, false).pt("D", 0, h, false);
+    g.poly([[0, 0], [w, 0]].concat(Array.from({ length: 25 }, (_, i) => [w / 2 + (w / 2) * Math.cos((Math.PI * i) / 24), h + (w / 2) * Math.sin((Math.PI * i) / 24)]))).seg("D", "C", { dash: true }).side("A", "B", lw).side("B", "C", lh);
+    return g.svg("fenêtre : rectangle surmonté d'un demi-disque"); };
   const demi = (ld) => { const g = GEO().pt("A", -1, 0, false).pt("B", 1, 0, false); g.poly(arcPts(1, 0, 180, 24)).side("A", "B", ld, { inside: false }); return g.svg("demi-disque"); };
   const pizza = (n, ld) => { const g = GEO().circle([0, 0], 1).pt("A", -1, 0, false).pt("B", 1, 0, false);
     g.poly([[0, 0]].concat(arcPts(1, 0, 360 / n, 8)), "f-fill"); for (let i = 1; i < n; i++) { const t = (2 * Math.PI * i) / n; g.seg([0, 0], [Math.cos(t), Math.sin(t)]); }
@@ -3739,6 +3762,11 @@ indicesForme("tabval", {
     voldecomp: { "cyl-creux": (q, n) => FIG.pipeSection(S(n[0]), S(n[1]), n[0].v, n[1].v), perce: (q, n) => FIG.cubeHole(S(n[0]), S(n[1]), n[1].v / n[0].v), "hauteur-eau": (q, n) => FIG.box(S(n[0]), S(n[1]), "h = ?"), citerne: (q, n) => FIG.cube(S(n[0])), robinet: (q, n) => FIG.box(S(n[0]), S(n[1]), S(n[2])) },
     vol: { tente: (q, n) => FIG.prism(S(n[0]), S(n[1]), S(n[2])), trapeze: (q, n) => FIG.trapezoid(S(n[0].v >= n[1].v ? n[0] : n[1]), S(n[0].v >= n[1].v ? n[1] : n[0]), S(n[2])), "pave-dim": (q, n) => FIG.box(S(n[0]), S(n[1]), "h = ?") },
     pythfig: { "losange-panneau": (q, n) => GF.losange(Math.max(n[0].v, n[1].v), Math.min(n[0].v, n[1].v), { lD: S(n[0].v >= n[1].v ? n[0] : n[1]), ld: S(n[0].v >= n[1].v ? n[1] : n[0]) }), "cyl-baton": (q, n) => FIG.cylinder("d = " + S(n[0]), S(n[1])) },
-    rotation: { minutes: (q, n) => (n[0].v % 5 === 0 ? GF.clock(n[0].v / 5) : null) } };
+    rotation: { minutes: (q, n) => (n[0].v % 5 === 0 ? GF.clock(n[0].v / 5) : null) },
+    /* 17.12 (lecture critique 10e ch. 2, n° 7) : N2 de aire3 sans figure (fenêtre, plaque, trapèze) : données sur la figure, l'élève les
+       extrait ; trapèze du N2 : la méthode n'est plus dictée (« On le découpe… » ôté, la figure montre le trait de découpe). */
+    aire3: { "demi-disque-fenetre": (q, n) => fen(n[0].v, n[1].v, S(n[0]), S(n[1])), "fenetre-perim": (q, n) => fen(n[0].v, n[1].v, S(n[0]), S(n[1])), "quart-disque": (q, n) => FIG.quarterSquare(S(n[0])),
+      "trapeze-decoupe": (q, n) => { q.q = String(q.q).replace(/\s*On le découpe en un rectangle et un triangle\./, ""); const [B, b, h] = [n[0].v, n[1].v, n[2].v];
+        return GEO().pt("A", 0, 0, false).pt("B", B, 0, false).pt("C", b, h, false).pt("D", 0, h, false).pt("K", b, 0, false).poly(["A", "B", "C", "D"]).seg("C", "K", { dash: true }).right("A", "B", "D").side("A", "B", S(n[0])).side("D", "C", S(n[1])).side("A", "D", S(n[2])).svg("trapèze rectangle"); } } };
   for (const id in F) for (const lv of [1, 2]) { const a = VARX[id] && VARX[id][lv]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nu(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
 })();

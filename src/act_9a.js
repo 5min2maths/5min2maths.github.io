@@ -227,7 +227,7 @@
         wins: [W(40, "8 · 5 = 40 cm² (et non 8 · 6)."), W(35, "10 · 7 ÷ 2 = 35 cm²."), W(6, "9 · 6 = 54 : la hauteur mesure 6 cm.")] }),
     },
     aire3: {
-      predict: { q: "Façade : rectangle de 6 m sur 4 m, surmonté d'un toit triangulaire de hauteur 3 m. Aire ?", fig: maison(6, 4, 3), choices: ["24 m²", "33 m²", "42 m²"], good: 1, why: "On découpe : rectangle 6 · 4 = 24, triangle 6 · 3 ÷ 2 = 9. Total 24 + 9 = 33 m²." },
+      predict: { q: "Façade : rectangle de 6 m sur 4 m, surmonté d'un toit triangulaire de hauteur 3 m. Aire ?", fig: maison(6, 4, 3), choices: ["24 m²", "33 m²", "42 m²"], good: 1, whyNo: ["24 m², c'est le rectangle seul : tu as oublié le toit.", "", "6 · 3 = 18, c'est l'aire du rectangle autour du toit : un triangle, c'est ÷ 2."], why: "On découpe : rectangle 6 · 4 = 24, triangle 6 · 3 ÷ 2 = 9. Total 24 + 9 = 33 m²." },
       defis: ["Façade carrée de 5 m de côté, toit triangulaire de hauteur 2 m. Aire (en m²) ?", "Cadre photo : extérieur 20 cm sur 15 cm, intérieur 16 cm sur 11 cm. Aire du cadre (en cm²) ?", "Terrain : un rectangle de 8 m sur 5 m et un triangle de base 3 m et de hauteur 5 m. Aire (en m²) ?"],
       play: hunt({ ask: true, label: "Aire",
         blank: (s) => [maison(5, 5, 2), cadre(), terrain()][s],

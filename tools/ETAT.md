@@ -119,6 +119,11 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 après-midi (/contenu, agent/contenu, lecture critique 10e ch. 2 + reco figures 9e appliquée d'office ; MUST 3 et 8) : 10 remarques vérifiées
+  sur tirages, 9 corrigées (n° 9 = faux signal du dossier, affichage corrigé) : Retiens aire3 (contour, partie retirée), grandmanq (losange, trapèze,
+  disque), disque (contour du secteur, π = 3, défis sans « devant π ») ; r-aire et perim-secteur = vrais N3 en situation ; 17 messages qui nomment l'erreur ;
+  figures aux N2 fenêtre / plaque / trapèze ; « 1π » → « π ». 9e N3 sans figure (coin, tri-unites), para-oblique et fil-pave au N2. Refs suisse 55, France 21 voulues.
+  Section enonces lecture_10_2 ; suite 129 VERTE ; rapport tools/archive/contenu_lecture10c2_17-12.md.
 - 17.12 soir (/contenu figures 9e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 9e, 27 formes × niveau (angtri quadrilatère / parallélogramme,
   perim piquets / isocèle / cadre, aire1–3 chambre / losange / cerf-volant / fanions, angtype pizza / tour, quadri rect-diag, isom image) : sans figure 62 → 35,
   notions complètes 0 → 1/11 ; 9e +2,1 Ko (1'131,9/1'138) ; section enonces figs_9e ; suite VERTE. À décider : 6 N3 à figure, carton-L : tools/archive/contenu_figures9_17-12.md.
@@ -141,7 +146,3 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
   ni inverse, + 3 problèmes en deux étapes (bouteilles-vente, prix-quantite, pas-km). suisse_ref 3/1632 voulus ; 9e 1'128 (reste 10) ; suite 129 VERTE.
   À décider : 10e ordgr N3 sans vrai problème (arrondir-dec au N3) : tools/archive/contenu_ordgr_17-12.md.
 - 17.12 nuit : agent/contenu sci 11e FUSIONNÉ (4550967f ; 11e sci N3 2 → 6 formes, decdiv/ordgr N1 10e ; 11e +1,75 Ko) ; refs 0 écart, 9 pages vertes. /entretien leçons mortes en cours.
-- 17.12 nuit (/contenu, agent/contenu, recos 1-3-5 du rapport N1 APPLIQUÉES SANS RÉPONSE, à valider) : sci 11e N3 2 → 6 formes (4 problèmes
-  de 10e déplacés du morceau 10s vers riche_11c.js paquet 10p, SCI_N3 ; 10e identique) ; decdiv 10e N1 sans « 7,2 ÷ 0,6 » ; ordgr 10e N1
-  « produit-simple » (4 · 53). suisse_ref 3/1632 voulus, France 0 ; poids 9e +0, 10e +0,8, 11e +1,75 Ko ; suite 129 verte (explo hist-221 aléatoire, vert relancé).
-  À décider : 9e ordgr N1 même défaut, niveaux plats ordgr N2 / decdiv N3 : tools/archive/contenu_sci11_17-12.md.

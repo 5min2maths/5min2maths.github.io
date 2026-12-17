@@ -56,7 +56,8 @@ for (const c of ids) {
       say("Réponse attendue : " + (q.canon != null ? txt(q.canon) : q.spec && q.spec.value != null ? String(q.spec.value).replace(".", ",") : JSON.stringify(q.spec || {}).slice(0, 120)));
       say("Indice : " + txt(q.hint) + ((q.hints || []).length ? " · indices propres : " + q.hints.map(txt).join(" / ") : ""));
       for (const t of (q.traps || []).slice(0, 3)) { const sciF = (v) => { const e = Math.floor(Math.log10(Math.abs(v)) + 1e-9); return String(+(v / 10 ** e).toFixed(6)).replace(".", ",") + "*10^" + e; }; /* 05.12 : piège d une notation scientifique tapé comme l élève (m*10^e) */
-        const a = t.v != null ? (q.spec && q.spec.sci && +t.v ? sciF(+t.v) : String(+(+t.v).toPrecision(10)).replace(".", ",")) : t.e || (t.s && [].concat(t.s).join(" ; ")) || (t.none ? "aucune" : t.all ? "tous" : "");
+        const rd = q.spec && q.spec.round, tv = t.v != null && rd ? +(Math.round(+t.v / rd) * rd).toFixed(Math.max(0, -Math.floor(Math.log10(rd) + 1e-9))) : +t.v; /* 17.12 (lecture 10e ch. 2, n° 9, faux signal) : piège tapé à l arrondi demandé, comme l élève */
+        const a = t.v != null ? (q.spec && q.spec.sci && +t.v ? sciF(+t.v) : String(+tv.toPrecision(10)).replace(".", ",")) : t.e || (t.s && [].concat(t.s).join(" ; ")) || (t.none ? "aucune" : t.all ? "tous" : "");
         let m = null; try { m = diagPlus(q, a, q.q); } catch (e) {} say("Piège : l'élève tape « " + a + " » → message affiché : " + (m ? txt(m) : "AUCUN MESSAGE (seulement « pas encore »)") + (m && txt(m) !== txt(t.m) ? " [message prévu : " + txt(t.m) + "]" : "")); }
       for (const w of ["7", "-3"]) { let m = null; try { m = diagPlus(q, w, q.q); } catch (e) {} say("Réponse quelconque « " + w + " » → " + (m ? txt(m) : "aucun message particulier")); }
       if ((q.guide || []).length) q.guide.forEach((s, i) => say("Pas à pas " + (i + 1) + "/" + q.guide.length + " : " + txt(s.ask) + " → " + txt(s.sol)));
