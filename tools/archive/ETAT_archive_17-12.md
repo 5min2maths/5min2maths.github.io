@@ -575,3 +575,10 @@ contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la dé
   de 10e déplacés du morceau 10s vers riche_11c.js paquet 10p, SCI_N3 ; 10e identique) ; decdiv 10e N1 sans « 7,2 ÷ 0,6 » ; ordgr 10e N1
   « produit-simple » (4 · 53). suisse_ref 3/1632 voulus, France 0 ; poids 9e +0, 10e +0,8, 11e +1,75 Ko ; suite 129 verte (explo hist-221 aléatoire, vert relancé).
   À décider : 9e ordgr N1 même défaut, niveaux plats ordgr N2 / decdiv N3 : tools/archive/contenu_sci11_17-12.md.
+
+## Journal court archivé le 17.12 (nuit, /contenu figures 11e)
+- 17.12 nuit (/contenu ordgr, agent/contenu ; recos 1-2 du rapport sci11 APPLIQUÉES SANS RÉPONSE, à valider) : 9e ordgr N1 sans produit / verifier
+  (produit-simple « 4 · 53 », 4 formes), verifier au N2 et somme / difference hors du N2 ; 10e ordgr N2 sans achats ; 10e decdiv N3 sans complete
+  ni inverse, + 3 problèmes en deux étapes (bouteilles-vente, prix-quantite, pas-km). suisse_ref 3/1632 voulus ; 9e 1'128 (reste 10) ; suite 129 VERTE.
+  À décider : 10e ordgr N3 sans vrai problème (arrondir-dec au N3) : tools/archive/contenu_ordgr_17-12.md.
+- 17.12 nuit : agent/contenu sci 11e FUSIONNÉ (4550967f ; 11e sci N3 2 → 6 formes, decdiv/ordgr N1 10e ; 11e +1,75 Ko) ; refs 0 écart, 9 pages vertes. /entretien leçons mortes en cours.

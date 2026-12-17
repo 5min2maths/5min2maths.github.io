@@ -119,6 +119,9 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit (/contenu figures 11e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 11e, 11 formes (volcone, airepyr dont patrons,
+  volmanq, thales semblables-aire, simil longueur-image) + 6 formes de Pythagore 10e servies en 11e ; pythrec sans figure (règle du 30.11) ;
+  sans figure 44 → 33, notions complètes 3 → 4/11 ; 11e +1 / TV +2,5 Ko (reste 17), 9e–10e +0 ; enonces figs_11e. Rapport contenu_figures11_17-12.md.
 - 17.12 après-midi (/contenu, agent/contenu, lecture critique 10e ch. 2 + reco figures 9e appliquée d'office ; MUST 3 et 8) : 10 remarques vérifiées
   sur tirages, 9 corrigées (n° 9 = faux signal du dossier, affichage corrigé) : Retiens aire3 (contour, partie retirée), grandmanq (losange, trapèze,
   disque), disque (contour du secteur, π = 3, défis sans « devant π ») ; r-aire et perim-secteur = vrais N3 en situation ; 17 messages qui nomment l'erreur ;
@@ -141,8 +144,3 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
   pythfig, rotation), sans figure 93 → 56, notions complètes 0 → 1/9 ; captures tests/_shots/contenu/figures/. Poids 9e +0,4 (1'128,6), 10e +3,3 (1'331,0).
   suisse_ref 5/1632 voulus ; pages enonces (indices 9e N3, figs_10e) et difficulte (j). À décider : 3 points, tools/archive/contenu_17-12_jour.md.
 - 17.12 nuit : agent/contenu ordgr FUSIONNÉ (217af9f5 ; ordgr N1 9e, ordgr N2 et decdiv N3 10e) ; refs 0 écart, 7 pages vertes. Reco à valider (appliquée sans réponse). /entretien remed en cours.
-- 17.12 nuit (/contenu ordgr, agent/contenu ; recos 1-2 du rapport sci11 APPLIQUÉES SANS RÉPONSE, à valider) : 9e ordgr N1 sans produit / verifier
-  (produit-simple « 4 · 53 », 4 formes), verifier au N2 et somme / difference hors du N2 ; 10e ordgr N2 sans achats ; 10e decdiv N3 sans complete
-  ni inverse, + 3 problèmes en deux étapes (bouteilles-vente, prix-quantite, pas-km). suisse_ref 3/1632 voulus ; 9e 1'128 (reste 10) ; suite 129 VERTE.
-  À décider : 10e ordgr N3 sans vrai problème (arrondir-dec au N3) : tools/archive/contenu_ordgr_17-12.md.
-- 17.12 nuit : agent/contenu sci 11e FUSIONNÉ (4550967f ; 11e sci N3 2 → 6 formes, decdiv/ordgr N1 10e ; 11e +1,75 Ko) ; refs 0 écart, 9 pages vertes. /entretien leçons mortes en cours.
