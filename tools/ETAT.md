@@ -224,6 +224,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit : agent/contenu ordgr FUSIONNÉ (217af9f5 ; ordgr N1 9e, ordgr N2 et decdiv N3 10e) ; refs 0 écart, 7 pages vertes. Reco à valider (appliquée sans réponse). /entretien remed en cours.
 - 17.12 nuit (/contenu ordgr, agent/contenu ; recos 1-2 du rapport sci11 APPLIQUÉES SANS RÉPONSE, à valider) : 9e ordgr N1 sans produit / verifier
   (produit-simple « 4 · 53 », 4 formes), verifier au N2 et somme / difference hors du N2 ; 10e ordgr N2 sans achats ; 10e decdiv N3 sans complete
   ni inverse, + 3 problèmes en deux étapes (bouteilles-vente, prix-quantite, pas-km). suisse_ref 3/1632 voulus ; 9e 1'128 (reste 10) ; suite 129 VERTE.
