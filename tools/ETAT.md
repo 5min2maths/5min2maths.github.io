@@ -53,6 +53,7 @@ geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de 
 notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (1 à la fois depuis le 15.12 ~22 h, dans cet ordre)
+- **EN TÊTE (enseignant, 17.12 soir) : « belles maths partout »** — maths écrites en texte brut (« 1/x », « x^(1/2) ») dans leçons, Retiens, défis, pièges, pas à pas : contrôle automatique (compte par classe) + passe 9e–11e → 1re C → reste (testeur avant/après) + contrôle durable dans la suite. Étiquettes de figures et touches : écriture simple tolérée. Rendre compte à l'enseignant.
 
 **CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
 puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit dans cet ordre. 15.12 aussi : 3 idées reprises
