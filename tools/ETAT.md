@@ -101,6 +101,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - `nuit`, `quotidien` : worktrees des routines cron (ne pas supprimer).
 
 ## À décider par l'enseignant (ouvert au 11.12)
+- **Week-end 19–20.12 avec l'enseignant (décidé le 17.12)** : Infomaniak (domaine + hébergement, bascule de la collecte), mentions légales (nom, adresse, e-mail), plan des essais sur vrais appareils (≈ 5.01). Publication du ven 18.12 : tout ce qui est fusionné et vert à 16 h, le reste attend.
 
 - Domaine Infomaniak ; mentions légales (nom, adresse, contact) ; lettre à la direction.
 - Décisions plus anciennes encore ouvertes (poids, hors programme France, Tle) : voir le journal archivé,
