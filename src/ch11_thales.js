@@ -336,7 +336,7 @@
       ["Reconnaître une configuration de Thalès ou des triangles semblables, écrire les rapports", ["egalite", "semblables", "semblables-aire", "cfg-triangles", "cfg-cote", "cfg-para", "cfg-rapport", "cfg-texte", "cfg-trapeze", "cfg-perimetre"]],
       ["Calculer une longueur (triangles emboîtés)", ["DE", "AE", "DB", "decimal", "erreur", "trapeze", "equation"]],
       ["Configuration papillon", ["papillon", "papillon-dec", "papillon-somme"]],
-      ["Problèmes : ombres, hauteurs, largeurs, profondeurs", ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits", "ombre-fig", "rampe-fig", "etang-fig"]],
+      ["Problèmes : ombres, hauteurs, largeurs, profondeurs", ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits", "ombre-fig", "rampe-fig", "etang-fig", "visee-piquet", "chambre-noire"]],
     ],
     thalesrec: [
       ["Réciproque : longueur qu'il faut pour avoir des parallèles", ["AC", "AB", "decimaux", "EC"]],
@@ -403,6 +403,23 @@
           { ctx: "cfg-perimetre", guide: [GS("Plan : quels triangles ont leurs côtés proportionnels ? Longueur " + M(A + B) + " (en cm) ?", ad * k, M(ad + " + " + ad * (k - 1) + " = " + ad * k) + " cm."), GS("Le grand triangle est combien de fois plus grand que " + M(A + D + E) + " ?", k, M(ad * k + " \\div " + ad + " = " + k) + "."), GS("Périmètre de " + M(A + D + E) + " ?", P / k, M(P + " \\div " + k + " = " + P / k) + " cm.")],
             traps: [TR(P / (k - 1), "Le rapport est AB ÷ AD, pas DB ÷ AD."), TR(P / (k * k), "Les longueurs (et le périmètre) sont divisées par " + k + " ; ce sont les aires qui sont divisées par " + k * k + "."), TR(P - ad * (k - 1), "Thalès conserve les rapports : chaque côté est divisé par " + k + ".")] }); }
       return null; };
+    /* 17.12 (session principale, MUST 2 : « résoudre un problème avec Thalès (hauteur, ombre…) » 11GM3.06 à 7 formes) : deux vrais N3
+       sans figure — visée par-dessus un piquet (l'œil n'est pas au sol : horizontale au niveau des yeux) et chambre noire
+       (papillon de sommet le trou, problème inverse avec changement d'unité). */
+    const viseePiquet = () => { for (let t = 0; t < 40; t++) { const e = pk([1.5, 1.6, 1.7]), dp = pk([0.4, 0.5, 0.6, 0.8]), p = r6(e + dp), d = pk([2, 2.5, 3, 4]), m = pk([5, 6, 8, 10]), D = r6(d * m), up = r6(dp * m), H = r6(e + up), who = pk(["Noé", "Léa", "Sami", "Inès"]), [dx, de, f] = pk([["de l'arbre", "l'arbre", ""], ["de la façade", "la façade", "e"], ["du pylône", "le pylône", ""]]);
+        if (!Number.isInteger(r6(H * 10)) || H > 30 || H < 5) continue;
+        return Qv(who + ", dont les yeux sont à " + T(e) + " m du sol, vise le sommet " + dx + " en passant par le haut d'un piquet vertical de " + T(p) + " m. Le piquet est à " + T(d) + " m de " + who + " et " + de + " à " + T(D) + " m. Quelle est la hauteur " + dx + " (en m) ?", H,
+          "Plan : croquis, avec une horizontale au niveau des yeux. Au-dessus de cette ligne, le piquet dépasse de " + M(N(p) + " - " + N(e) + " = " + N(dp)) + " m ; triangles emboîtés de sommet l'œil : " + de + " est " + M(N(D) + " \\div " + N(d) + " = " + m) + " fois plus loin" + " : ce qui dépasse la ligne des yeux est donc " + m + " fois plus grand, "  + M(N(dp) + " \\cdot " + m + " = " + N(up)) + " m. Hauteur : " + M(N(e) + " + " + N(up) + " = " + N(H)) + " m.",
+          { ctx: "visee-piquet", guide: [GS("Plan : fais un croquis avec une horizontale au niveau des yeux. De combien le piquet dépasse-t-il cette ligne (en m) ?", dp, M(N(p) + " - " + N(e) + " = " + N(dp)) + " m."), GS("Combien de fois " + de + " est-" + (f ? "elle" : "il") + " plus loin" + f + " que le piquet ?", m, M(N(D) + " \\div " + N(d) + " = " + m) + "."), GS("Hauteur " + dx + " (en m) ?", H, M(N(e) + " + " + N(dp) + " \\cdot " + m + " = " + N(H)) + " m.")],
+            traps: [TR(r6(p * m), "L'œil n'est pas au sol : le sommet commun des triangles est l'œil, il faut travailler au-dessus de la ligne des yeux."), TR(up, "C'est seulement ce qui dépasse la ligne des yeux : il manque la hauteur des yeux.")] }); }
+      return null; };
+    const chambreNoire = () => { for (let t = 0; t < 60; t++) { const H = pk([12, 15, 18, 24, 30, 36, 45]), h = pk([1.5, 2, 2.4, 3, 4]), d = pk([10, 12, 15, 20]), k = r6(H * 100 / h), D = r6(d * H / h), [x, dx] = pk([["une tour", "la tour"], ["un immeuble", "l'immeuble"], ["un clocher", "le clocher"]]);
+        if (!Number.isInteger(k) || !Number.isInteger(r6(D * 10)) || D < 40 || D > 400) continue;
+        return Qv("Dans une chambre noire (une boîte percée d'un petit trou), l'image d'un objet se forme à l'envers sur le fond, à " + T(d) + " cm du trou. On vise " + x + " de " + T(H) + " m de haut : son image mesure " + T(h) + " cm. À quelle distance du trou se trouve " + dx + " (en m) ?", D,
+          "Plan : croquis ; les rayons se croisent dans le trou : papillon de sommet le trou, " + dx + " et son image sont parallèles. Même unité : " + M(N(H) + " \\text{ m} = " + N(H * 100)) + " cm ; " + dx + " est " + M(N(H * 100) + " \\div " + N(h) + " = " + N(k)) + " fois plus haut que l'image, elle est donc " + N(k) + " fois plus loin du trou : " + M(N(d) + " \\cdot " + N(k) + " = " + N(r6(d * k))) + " cm, soit " + M(N(D)) + " m.",
+          { ctx: "chambre-noire", guide: [GS("Plan : fais un croquis ; le trou est le sommet commun d'un papillon. Hauteur de " + dx + " en cm ?", H * 100, M(N(H) + " \\cdot 100 = " + N(H * 100)) + " cm."), GS("Combien de fois " + dx + " est-" + (dx === "la tour" ? "elle" : "il") + " plus haut" + (dx === "la tour" ? "e" : "") + " que son image ?", k, M(N(H * 100) + " \\div " + N(h) + " = " + N(k)) + "."), GS("Distance au trou (en m) ?", D, M(N(d) + " \\cdot " + N(k) + " = " + N(r6(d * k))) + " cm, soit " + M(N(D)) + " m.")],
+            traps: [TR(r6(D / 100), "Le rapport doit se calculer dans une même unité : la hauteur est en m, l'image en cm."), TR(r6(d * k), "Ce résultat est en cm : la question demande des mètres.")] }); }
+      return null; };
     // problèmes de niveau 1 (11GM3.06) : figure avec toutes les données, une ligne de question
     const ombreFig = () => { const b = pk([1.5, 2]), o = pk([1, 1.5, 2, 2.5, 3]), m = pk([4, 5, 6, 8]), O = r6(m * o), H = r6(b * m), [x, dx, ii, fe] = pk([["l'arbre", "de l'arbre", "il", ""], ["le lampadaire", "du lampadaire", "il", ""], ["la tour", "de la tour", "elle", "e"], ["le mât", "du mât", "il", ""]]), ask = R.rand() < 0.5;
       if (ask) return Qv("Ombres au même moment (figure). Quelle est la hauteur " + dx + ", en m ?", H, "Les rayons du soleil sont parallèles : l'ombre " + dx + " est " + M(N(O) + " \\div " + N(o) + " = " + m) + " fois plus longue que celle du bâton, sa hauteur aussi : " + M(N(b) + " \\cdot " + m + " = " + N(H)) + " m.",
@@ -428,7 +445,7 @@
     add11("thalesrec", 2, [old("thalesrec", 1, ["toit", "etagere"]), old("thalesrec", 2, ["decimaux"]), old("thalesrec", 2, ["para-somme"]), old("thalesrec", 2, ["papillon-oui-non"]), old("thalesrec", 2, ["contraposee"])]);
     /* 11.12 (grille, géométrie) : niveau 3 SANS figure (énoncés complets : l'élève fait son croquis) */
     const NF = (f) => () => { const q = f(); if (q) { delete q.fig; q.q = String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/, ""); } return q; };
-    add11("thales", 3, [NF(old("thales", 3, ["trapeze"])), NF(old("thales", 3, ["puits"])), NF(old("thales", 3, ["etang", "riviere"])), NF(old("thales", 3, ["papillon-somme"])), cfgTexte, cfgTrapeze, cfgPerim]);
+    add11("thales", 3, [NF(old("thales", 3, ["trapeze"])), NF(old("thales", 3, ["puits"])), NF(old("thales", 3, ["etang", "riviere"])), NF(old("thales", 3, ["papillon-somme"])), cfgTexte, cfgTrapeze, cfgPerim, viseePiquet, chambreNoire]);
     add11("thalesrec", 3, [old("thalesrec", 1, ["compter"]), NF(old("thalesrec", 3, ["prouver-calculer"])), NF(old("thalesrec", 3, ["EC"])), NF(old("thalesrec", 3, ["compter-decimaux"])), NF(old("thalesrec", 3, ["papillon-BC"]))]);
   }
 })();
@@ -459,6 +476,8 @@ indicesForme("thales", {
   "etang": "Calcule d'abord AB, puis le rapport entre le grand et le petit triangle.",
   "cfg-texte": "Fais un croquis : le sommet commun est le premier point cité ; calcule la longueur totale de son côté, puis le rapport grand ÷ petit.",
   "cfg-trapeze": "Les bases parallèles et les diagonales forment un papillon de sommet O : le rapport des bases donne OC.",
+  "visee-piquet": "Trace l'horizontale au niveau des yeux : le sommet commun des deux triangles est l'œil, pas le pied de l'observateur.",
+  "chambre-noire": "Les rayons se croisent dans le trou : c'est un papillon. Mets d'abord les deux hauteurs dans la même unité.",
   "cfg-perimetre": "Le petit triangle est une réduction du grand : tous ses côtés, donc son périmètre, sont multipliés par le même rapport.",
   "puits": "Fais un croquis : la ligne de visée forme deux triangles rectangles semblables (œil–bord et bord–fond du puits).",
 }, { des: 11 });

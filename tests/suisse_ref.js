@@ -1,7 +1,7 @@
 /* Référence de tests/suisse.html (non-régression suisse ; régénérée par python3 tools/suisse_ref.py, changement suisse VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1884426946, "10college": 687538722, "11college": 596707862, "12college": 149395510, "13college": 136370134, "14college": 678715875, "15college": 263063742, "12mp": -834442334, "13mp": 1529000984, "14mp": 641195994, "15mp": -1560363850}, per: {
+window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1884426946, "10college": 687538722, "11college": 373882144, "12college": 149395510, "13college": 136370134, "14college": 678715875, "15college": 263063742, "12mp": -834442334, "13mp": 1529000984, "14mp": 641195994, "15mp": -1560363850}, per: {
   "10college|affine": 681372230,
   "10college|agrand": -1374329039,
   "10college|aire1": 648178301,
@@ -182,7 +182,7 @@ window.SUISSE_REF = { s: 6, n: 39168, tot: {"9college": 1884426946, "10college":
   "11college|sys2": -958385929,
   "11college|sysprob": -887173935,
   "11college|tabval": 221051640,
-  "11college|thales": 2007496766,
+  "11college|thales": 1620654120,
   "11college|thalesrec": -903013057,
   "11college|tradexpr": 1416561524,
   "11college|uaire": -820005523,

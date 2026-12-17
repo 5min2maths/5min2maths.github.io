@@ -189,7 +189,7 @@ FORMES = {
     "11GM3.03": {"thales": ["DE", "AE", "DB", "decimal", "erreur", "trapeze", "equation", "papillon", "papillon-dec", "papillon-somme"]},
     "11GM3.04": {"thalesrec": ["AC", "AB", "decimaux", "EC", "prouver-calculer", "papillon", "papillon-BC", "para-oui-non"]},
     "11GM3.05": {"thalesrec": ["contraposee", "compter", "compter-decimaux", "toit", "etagere", "para-oui-non", "para-somme", "papillon-oui-non"]},
-    "11GM3.06": {"thales": ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits", "ombre-fig", "rampe-fig", "etang-fig"]},
+    "11GM3.06": {"thales": ["arbre", "immeuble", "mat", "homme-ombre", "riviere", "etang", "puits", "ombre-fig", "rampe-fig", "etang-fig", "visee-piquet", "chambre-noire"]},
     # 30.11 : 11. Transformations de 11e (formes = étiquettes ctx du bloc « 11. Transformations de 11e » de src/riche_11c.js et SIM11)
     "11ES3.01": {"simil": ["rapport-dist", "rapport-fig", "rapport-classe", "rapport-grille", "rapport-para", "projection-projecteur", "projection-ombre", "projection-stenope", "centre-grille", "centre-calc"]},
     "11ES3.02": {"simil": ["image-origine", "image-centre", "image-antecedent", "distance-AA", "image-triangle", "longueur-image", "proprietes", "aire-retour"]},
