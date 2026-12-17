@@ -277,7 +277,7 @@
     return Qv("Deux triangles semblables : un côté du premier mesure " + M(a) + " cm et le côté correspondant du second " + M(N(a * k)) + " cm. L'aire du premier est de " + M(A) + " cm². Quelle est l'aire du second (en cm²) ?", r6(A * k * k),
       "Rapport de similitude " + M("k = " + N(k)) + " ; les aires sont multipliées par " + M("k^2 = " + N(k * k)) + " : " + M(A + " \\cdot " + N(k * k) + " = " + N(A * k * k)) + " cm².",
       { ctx: "semblables-aire", guide: [GS("Rapport de similitude (second ÷ premier) ?", k, M(N(k)) + "."), GS("Les aires sont multipliées par " + M("k^2") + " : " + M("k^2") + " = ?", r6(k * k), M(N(k * k)) + "."), GS("Aire du second ?", r6(A * k * k), M(N(A * k * k)) + " cm².")],
-        traps: [TR(r6(A * k), "Une aire est multipliée par k², pas par k."), TR(r6(A / k / k), big ? "Le second triangle est plus grand : son aire aussi." : "Le second triangle est plus petit : son aire aussi.")] }); };
+        traps: [TR(r6(A * k), "Une aire est multipliée par \\(k^2\\), pas par \\(k\\)."), TR(r6(A / k / k), big ? "Le second triangle est plus grand : son aire aussi." : "Le second triangle est plus petit : son aire aussi.")] }); };
   // l'ombre d'une personne et celle d'un édifice (évaluation : tour Eiffel)
   const hommeOmbre = () => { const [h, s] = pk([[1.75, 2.7], [1.6, 2], [1.8, 2.4], [1.5, 2.5], [1.7, 3.4]]), [obj, def, Hs] = pk([["d'une tour", "de la tour", [48, 60, 72, 90]], ["d'un immeuble", "de l'immeuble", [24, 30, 36, 45]], ["d'un grand arbre", "de l'arbre", [15, 18, 21, 24]]]);
     const H0 = pk(Hs), D = Math.round((H0 * s) / h), H = Math.round((h * D * 10) / s) / 10;

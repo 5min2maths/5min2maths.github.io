@@ -162,7 +162,7 @@
   }
   Object.assign(HINTS_EXTRA, {
     trigo: "SOH-CAH-TOA : sin = opposé/hypoténuse, cos = adjacent/hypoténuse, tan = opposé/adjacent. Pour un angle : sin⁻¹, cos⁻¹, tan⁻¹ (calculatrice en degrés).",
-    trigexact: "sin 30° = cos 60° = 1/2 ; sin 60° = cos 30° = √3/2 ; sin 45° = cos 45° = √2/2 ; tan 45° = 1. Pente (%) = tan(angle) · 100.",
+    trigexact: "\\(\\sin 30^\\circ = \\cos 60^\\circ = \\frac{1}{2}\\) ; \\(\\sin 60^\\circ = \\cos 30^\\circ = \\frac{\\sqrt{3}}{2}\\) ; \\(\\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}\\) ; \\(\\tan 45^\\circ = 1\\). Pente (%) = tan(angle) · 100.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     trigo: ["Sinus, cosinus, tangente : un côté", "Calculer un angle, l'hypoténuse", "Immeuble, échelle, route"],

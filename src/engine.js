@@ -34,8 +34,8 @@ const HINTS = {
   angles: "L'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc.",
   euclide: "Hauteur : h² = p · q. Euclide : cathète² = projection · hypoténuse.",
   trigo: "SOH CAH TOA : sin = opposé/hypoténuse, cos = adjacent/hypoténuse, tan = opposé/adjacent.",
-  cart: "Distance : √((xB − xA)² + (yB − yA)²). Milieu : moyenne des coordonnées. Pente : Δy / Δx.",
-  recip: "(f ∘ g)(x) = f(g(x)) : calcule d'abord g. Réciproque : résous y = f(x) pour x.",
+  cart: "Distance : \\(\\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\\). Milieu : moyenne des coordonnées. Pente : \\(\\frac{\\Delta y}{\\Delta x}\\).",
+  recip: "\\((f \\circ g)(x) = f(g(x))\\) : calcule d'abord \\(g\\). Réciproque : résous \\(y = f(x)\\) pour \\(x\\).",
   sinlaw: "Sinus : a / sin α = b / sin β. Cosinus : c² = a² + b² − 2ab·cos γ.",
   expo: "Écris les deux membres comme puissances de la même base, puis égale les exposants.",
   log: "\\(\\log_b(x) = y\\) signifie \\(b^y = x\\). Pour résoudre \\(b^x = c\\) : x = ln c / ln b.",
@@ -228,7 +228,7 @@ const HINT_VAR = {
   affine: [[/^(antecedent|f-sup-g-droites)$/, "Le nombre qui a pour image \\(k\\) : résous \\(ax + b = k\\). Comparer \\(f(x)\\) et \\(g(x)\\) : résous l'inéquation \\(f(x) \\le g(x)\\)."], [/^(coef-expr|type-fonction)$/, "Écris \\(f(x) = ax + b\\) : la pente est le coefficient de \\(x\\), avec son signe ; \\(b\\) est le terme constant."]],
   sci: [[/^(produit|somme|quotient|calc-carre)$/, "Nombres devant ensemble, puissances de 10 ensemble (on additionne ou on soustrait les exposants) ; pour une somme, d'abord le même exposant."], [/^(mg|nm|um|km6|dist-km|conv-vitesse)$/, "Écris le préfixe en puissance de 10 (milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹, kilo = 10³), puis remets le nombre devant entre 1 et 10."], [/^(cm2|km2|mm2)$/, "Unité d'aire : la puissance de 10 du préfixe est élevée au carré (1 cm² = 10⁻⁴ m²)."], [/^(km3|cm3|dm3)$/, "Unité de volume : la puissance de 10 du préfixe est élevée au cube (1 cm³ = 10⁻⁶ m³)."]],
   vitesse: [[/-(ar|2t)$/, "Vitesse moyenne = distance totale ÷ durée totale, pas la moyenne des vitesses : calcule d'abord la durée de chaque partie."]],
-  eq1: [[/^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/, "Si les x disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres."],
+  eq1: [[/^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/, "Si les \\(x\\) disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres."],
     [/^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/, "Développe chaque membre : les \\(x^2\\) des deux côtés s'éliminent, il reste une équation du premier degré."]],
   fracadd: [[/^(jardin|budget|pied|manquant|manquant-neg)$/, "Le tout vaut 1 : additionne les fractions connues, puis calcule 1 moins cette somme."]],
   rel: [
@@ -343,7 +343,7 @@ const HINT_VAR = {
   ],
   puiss: [
     [/^(prod|pp|quot|quot-inv|quotneg|dix|mix|expo-relatifs|base-commune|dix-produit|manquant|egales-puiss|ecrire-p3|ecrire-puiss)$/, "Même base : produit → on additionne les exposants ; quotient → on les soustrait ; puissance d'une puissance → on les multiplie."],
-    [/^(negexp|fracneg|sommeneg|inverse-somme|p10dec|dixneg|ecrire-inv)$/, "Exposant négatif : a⁻ⁿ = 1 ÷ aⁿ (l'inverse) ; pour une fraction, on la retourne."],
+    [/^(negexp|fracneg|sommeneg|inverse-somme|p10dec|dixneg|ecrire-inv)$/, "Exposant négatif : \\(a^{-n} = \\frac{1}{a^n}\\) (l'inverse) ; pour une fraction, on la retourne."],
     [/^signe$/, "Exposant impair : le signe − reste ; exposant pair : le résultat est positif."],
     [/^(astuce|decomp|dix-mix)$/, "Regroupe les facteurs de même exposant : \\(a^n \\cdot b^n = (a \\cdot b)^n\\) ; cherche des produits qui donnent 10, ou une puissance de 10."],
     [/^lettres/, "Traite chaque lettre séparément : additionne, soustrais ou multiplie ses exposants."],
@@ -397,13 +397,13 @@ const HINT_VAR = {
   cercletan: [
     [/^v27-cer-diam$/, "Le rayon est la moitié du diamètre : calcule d'abord la longueur AB."],
     [/^diam-r2$/, "Le centre est le milieu du diamètre [AB] ; le rayon est la moitié de AB."],
-    [/^v27-cer-P$/, "Le rayon est la distance du centre au point P : r² = (xP − a)² + (yP − b)²."],
+    [/^v27-cer-P$/, "Le rayon est la distance du centre au point \\(P\\) : \\(r^2 = (x_P - a)^2 + (y_P - b)^2\\)."],
     [/^(v27-cer2-axe|deux-axes)$/, "Un cercle tangent à un axe : le rayon est la distance du centre à cet axe (sa coordonnée, sans le signe)."],
     [/^tan-pts-horiz$/, "Les tangentes horizontales touchent le cercle tout en haut et tout en bas : à la verticale du centre, à un rayon de distance."],
     [/^(tan-equation|pente-tan|v27-tan-centre|v27-tan-h)$/, "La tangente en T est perpendiculaire au rayon [CT] : sa pente est l'opposée de l'inverse de la pente de CT."],
     [/^v27-cer2-deux$/, "Deux cercles tangents extérieurement : la distance entre les centres vaut la somme des rayons."],
     [/^centre-axe$/, "Le centre est à la même distance de A et de B : écris CA² = CB² avec C(x ; 0)."],
-    [/^(tan-droite-h|tangent-oblique)$/, "Une droite est tangente si sa distance au centre vaut le rayon : d = |ax₀ + by₀ + c| ÷ √(a² + b²)."],
+    [/^(tan-droite-h|tangent-oblique)$/, "Une droite est tangente si sa distance au centre vaut le rayon : \\(d = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}\\)."],
   ],
   expfrac: [
     [/^(puiss-simple|rac-somme|racine-vers-puiss|produit-racines2|quotient-racines4)$/, "\\(a^{1/n}\\) est la racine n-ième de a ; \\(a^{p/n} = (\\sqrt[n]{a})^p\\) ; puis les règles habituelles des exposants."],
@@ -428,7 +428,7 @@ const HINT_VAR = {
     [/^(centre-gravite|gravite-inverse)$/, "Centre de gravité : moyenne des coordonnées des trois sommets."],
     [/^aire-determinant$/, "Aire du triangle = moitié de la valeur absolue du déterminant des vecteurs AB et AC."],
     [/^angle-droit$/, "Rectangle en A : les vecteurs AB et AC sont orthogonaux, leur produit scalaire est nul."],
-    [/^equidistant$/, "À égale distance : PA² = PB² ; les termes en x² s'éliminent."],
+    [/^equidistant$/, "À égale distance : \\(PA^2 = PB^2\\) ; les termes en \\(x^2\\) s'éliminent."],
   ],
   quartiles: [
     [/^etendue$/, "Étendue = plus grande valeur − plus petite valeur."],

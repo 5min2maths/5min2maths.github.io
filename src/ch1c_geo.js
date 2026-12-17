@@ -23,12 +23,12 @@
           { ctx: "cathete", fig: GF.altitude(p, c - p, { lp: p + " cm", lq: "", lh: "", lc: "c = " + c + " cm", la: "a = ?" }), guide: [GS(M("a^2 = p \\cdot c") + " = ?", p * c, M(p * c) + "."), GS(M("a") + " = ?", a, M(a) + " cm.")], traps: [TR(Math.sqrt(p * (c - p)), "Euclide : \\(a^2 = p \\cdot c\\) (hypoténuse entière), pas \\(p \\cdot q\\)."), TR(p * c, "N'oublie pas la racine.")] }); },
       () => { const [a, c] = pk([[6, 9], [6, 12], [10, 20], [12, 16], [15, 25], [8, 16]]), p = (a * a) / c;
         return Qv("Un triangle rectangle a une hypoténuse de " + M(c) + " cm et une cathète " + M("a = " + a) + " cm. Calcule la projection " + M("p") + " de " + M("a") + " sur l'hypoténuse (en cm).", p, M("a^2 = p \\cdot c") + " : " + M("p = \\frac{" + a * a + "}{" + c + "} = " + N(p)) + " cm.",
-          { ctx: "projection", fig: GF.altitude(p, c - p, { lp: "p = ?", lq: "", lh: "", la: "a = " + a + " cm", lc: "c = " + c + " cm" }), guide: [GS(M("a^2") + " = ?", a * a, M(a * a) + "."), GS(M("p = a^2 : c") + " = ?", p, M(N(p)) + " cm.")], traps: [TR(a * a * c, "On divise a² par c."), TR(c - a, "La projection n'est pas une différence de longueurs.")] }); },
+          { ctx: "projection", fig: GF.altitude(p, c - p, { lp: "p = ?", lq: "", lh: "", la: "a = " + a + " cm", lc: "c = " + c + " cm" }), guide: [GS(M("a^2") + " = ?", a * a, M(a * a) + "."), GS(M("p = a^2 : c") + " = ?", p, M(N(p)) + " cm.")], traps: [TR(a * a * c, "On divise \\(a^2\\) par \\(c\\)."), TR(c - a, "La projection n'est pas une différence de longueurs.")] }); },
     ],
     2: [
       () => { const [a, b, c] = pk([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), h = (a * b) / c;
         return Qv("Un triangle rectangle a des cathètes de " + M(a) + " cm et " + M(b) + " cm. Calcule la hauteur relative à l'hypoténuse (en cm, valeur exacte).", h, M("c = " + c) + " ; aire " + M("\\frac{a \\cdot b}{2} = \\frac{c \\cdot h}{2}") + ", donc " + M("h = \\frac{" + a * b + "}{" + c + "} = " + N(h)) + " cm.",
-          { ctx: "h-aire", fig: GF.altitude((a * a) / c, (b * b) / c, { lp: "", lq: "", lh: "h = ?", la: a + " cm", lb: b + " cm" }), guide: [GS("Hypoténuse " + M("c") + " ?", c, M(c) + " cm."), GS(M("h = \\frac{a \\cdot b}{c}") + " ?", h, M(N(h)) + " cm.")], traps: [TR((a + b) / 2, "Utilise l'aire : a · b = c · h."), TR(a * b, "Divise par l'hypoténuse.")] }); },
+          { ctx: "h-aire", fig: GF.altitude((a * a) / c, (b * b) / c, { lp: "", lq: "", lh: "h = ?", la: a + " cm", lb: b + " cm" }), guide: [GS("Hypoténuse " + M("c") + " ?", c, M(c) + " cm."), GS(M("h = \\frac{a \\cdot b}{c}") + " ?", h, M(N(h)) + " cm.")], traps: [TR((a + b) / 2, "Utilise l'aire : \\(a \\cdot b = c \\cdot h\\)."), TR(a * b, "Divise par l'hypoténuse.")] }); },
       () => { const [h, p] = pk([[6, 4], [6, 3], [12, 9], [8, 4], [10, 5], [12, 8]]), q = (h * h) / p;
         return Qv("Dans un triangle rectangle, la hauteur relative à l'hypoténuse mesure " + M(h) + " cm et l'un des segments de l'hypoténuse " + M(p) + " cm. Calcule l'autre segment (en cm).", q, M("h^2 = p \\cdot q") + " : " + M("q = \\frac{" + h * h + "}{" + p + "} = " + N(q)) + " cm.",
           { ctx: "segment", fig: GF.altitude(p, q, { lp: p + " cm", lq: "?", lh: "h = " + h + " cm" }), guide: [GS(M("h^2") + " ?", h * h, M(h * h) + "."), GS(M("q = h^2 : p") + " ?", q, M(N(q)) + " cm.")], traps: [TR(h - p, "Ce n'est pas une différence : \\(h^2 = p \\cdot q\\)."), TR(h * h * p, "On divise \\(h^2\\) par \\(p\\).")] }); },
@@ -224,10 +224,10 @@
     if (typeof PROB !== "undefined") delete PROB[id];
   }
   Object.assign(HINTS_EXTRA, {
-    euclide: "Triangle rectangle, hauteur h sur l'hypoténuse c = p + q : h² = p · q ; a² = p · c ; b² = q · c ; et a · b = c · h.",
+    euclide: "Triangle rectangle, hauteur \\(h\\) sur l'hypoténuse \\(c = p + q\\) : \\(h^2 = p \\cdot q\\) ; \\(a^2 = p \\cdot c\\) ; \\(b^2 = q \\cdot c\\) ; et \\(a \\cdot b = c \\cdot h\\).",
     geocomb: "Cherche le triangle rectangle caché (hauteur d'un isocèle, demi-diagonales, débord d'un trapèze), puis Pythagore.",
     droitesrem: "Centre de gravité : aux 2/3 de chaque médiane depuis le sommet. Triangle rectangle : le centre du cercle circonscrit est le milieu de l'hypoténuse.",
-    exactes: "Carré de côté a : diagonale a√2. Équilatéral de côté a : hauteur a√3/2. Garde les racines, ne passe pas aux décimaux.",
+    exactes: "Carré de côté \\(a\\) : diagonale \\(a\\sqrt{2}\\). Équilatéral de côté \\(a\\) : hauteur \\(\\frac{a\\sqrt{3}}{2}\\). Garde les racines, ne passe pas aux décimaux.",
     angtri: "Triangle : 180°. Quadrilatère : 360°. Polygone à \\(n\\) côtés : \\((n - 2) \\cdot 180°\\). Isocèle : angles à la base égaux.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {

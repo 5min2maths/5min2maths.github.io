@@ -82,19 +82,19 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pente par deux points : \\(m = \\frac{y_B - y_A}{x_B - x_A}\\) (variation verticale ÷ variation horizontale) : quand x augmente de 1, y augmente de \\(m\\). Deux droites perpendiculaires ont des pentes dont le produit vaut \\(-1\\).", exemple: ["Par \\((0 \\, ; 1)\\) et \\((2 \\, ; 5)\\) : \\(m = \\frac{4}{2} = 2\\)", "Perpendiculaire à \\(y = 3x - 1\\) : pente \\(-\\frac{1}{3}\\)"], piege: "Perpendiculaire à une pente 3 : pente \\(-\\frac{1}{3}\\) (produit \\(-1\\)), pas \\(-3\\)." },
       predict: { q: "Une droite passe par (0 ; 1) et (2 ; 5). Sa pente vaut…", choices: ["2", "4", "1/2"], good: 0, why: "Pente = variation verticale ÷ variation horizontale = (5 − 1) ÷ (2 − 0) = 4 ÷ 2 = 2 : quand x augmente de 1, y augmente de 2." },
-      defis: ["Pente de la droite qui passe par (1 ; 3) et (4 ; 9) ?", "La droite y = 2x + h passe par (3 ; 4). Que vaut h ?", "Pente d'une droite perpendiculaire à y = 3x − 1 ? (fraction)"],
+      defis: ["Pente de la droite qui passe par (1 ; 3) et (4 ; 9) ?", "La droite \\(y = 2x + h\\) passe par (3 ; 4). Que vaut \\(h\\) ?", "Pente d'une droite perpendiculaire à \\(y = 3x - 1\\) ? (fraction)"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["(9 − 3) ÷ (4 − 1)", "4 = 2 · 3 + h", "pente · 3 = −1"][s] + tu(x)),
         wins: [W(2, "6 ÷ 3 = 2."), W(-2, "4 = 6 + h, donc h = −2."), W(-1 / 3, "Perpendiculaires : produit des pentes = −1, donc −1/3.")] }),
     },
     droitesinter: {
       /* 24.11 : perpendiculaires (notion « Intersection de droites, médiatrice, hauteur »), en défi court */
-      plus: [{ d: "La droite d : \\(y = 3x - 2\\). Deux droites (non verticales) sont perpendiculaires quand le produit de leurs pentes vaut \\(-1\\). Tape la pente \\(m\\) d'une perpendiculaire à d.", ans: -1 / 3, ok: "3 · m = −1, donc m = −1/3 : on inverse la pente et on change son signe.", no: "Cherche m tel que 3 · m = −1 (fraction acceptée)." }],
+      plus: [{ d: "La droite d : \\(y = 3x - 2\\). Deux droites (non verticales) sont perpendiculaires quand le produit de leurs pentes vaut \\(-1\\). Tape la pente \\(m\\) d'une perpendiculaire à d.", ans: -1 / 3, ok: "\\(3 \\cdot m = -1\\), donc \\(m = -\\frac{1}{3}\\) : on inverse la pente et on change son signe.", no: "Cherche \\(m\\) tel que \\(3 \\cdot m = -1\\) (fraction acceptée)." }],
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Intersection de deux droites : au point commun, les deux \\(y\\) sont égaux. On égale les deux expressions, on résout en \\(x\\), puis on calcule \\(y\\). Deux droites de pentes \\(m\\) et \\(m'\\) sont perpendiculaires si \\(m \\cdot m' = -1\\).", exemple: ["Perpendiculaire à \\(y = 3x - 2\\) : pente \\(-\\frac{1}{3}\\).", "\\(y = x + 1\\) et \\(y = -x + 5\\) : \\(x + 1 = -x + 5\\), donc \\(x = 2\\) et \\(y = 3\\).", "Offres \\(20 + 2x\\) et \\(50 + x\\) : \\(20 + 2x = 50 + x\\), même prix pour 30 km."], piege: "Le point d'intersection a deux coordonnées : une fois \\(x\\) trouvé, calcule \\(y\\)." },
-      predict: { q: "Les droites y = x + 1 et y = −x + 5 se coupent pour x = …", choices: ["2", "3", "1"], good: 0, why: "Au point d'intersection, les deux y sont égaux : x + 1 = −x + 5, donc 2x = 4 et x = 2 (puis y = 3)." },
+      predict: { q: "Les droites \\(y = x + 1\\) et \\(y = -x + 5\\) se coupent pour \\(x = \\ldots\\)", choices: ["2", "3", "1"], good: 0, why: "Au point d'intersection, les deux \\(y\\) sont égaux : \\(x + 1 = -x + 5\\), donc \\(2x = 4\\) et \\(x = 2\\) (puis \\(y = 3\\))." },
       // Défis repris le 22.11 (« les défis, c'est confusing ») : toujours la même tâche (l'abscisse du point commun),
       // avec le graphique des deux droites ; la réponse tapée place une verticale qui montre les deux y.
-      defis: ["y = 2x − 1 et y = x + 3 : pour quel x les deux droites donnent-elles le même y ?", "y = 3x − 2 et y = −x + 6 : pour quel x ont-elles le même y ?", "Location d'une voiture. Offre A : 20 CHF + 2 CHF par km ; offre B : 50 CHF + 1 CHF par km. Pour combien de km les deux offres coûtent-elles le même prix ?"],
+      defis: ["\\(y = 2x - 1\\) et \\(y = x + 3\\) : pour quel \\(x\\) les deux droites donnent-elles le même \\(y\\) ?", "\\(y = 3x - 2\\) et \\(y = -x + 6\\) : pour quel \\(x\\) ont-elles le même \\(y\\) ?", "Location d'une voiture. Offre A : 20 CHF + 2 CHF par km ; offre B : 50 CHF + 1 CHF par km. Pour combien de km les deux offres coûtent-elles le même prix ?"],
       play: hunt({ ask: true, label: "x =", blank: (s) => twoLines(s, null), show: (x, s) => twoLines(s, x),
         wins: [W(4, "2 · 4 − 1 = 7 et 4 + 3 = 7 : les droites se coupent en (4 ; 7)."), W(2, "3 · 2 − 2 = 4 et −2 + 6 = 4 : point commun (2 ; 4)."), W(30, "20 + 2 · 30 = 80 CHF et 50 + 30 = 80 CHF : pour 30 km, même prix ; au-delà, B est moins chère.")] }),
     },
@@ -110,25 +110,25 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Un tour complet mesure \\(2\\pi\\) radians, donc \\(180° = \\pi\\) rad. Le point associé à l'angle \\(\\alpha\\) a pour coordonnées \\((\\cos\\alpha \\, ; \\sin\\alpha)\\). Pour un angle du 2e quadrant, on part de l'angle de référence (120° → 60°) et on met le signe du quadrant.", exemple: ["\\(\\frac{\\pi}{6}\\) rad \\(= \\frac{180°}{6} = 30°\\)", "\\(\\cos 120° = -\\cos 60° = -0{,}5\\)"] },
       predict: { q: "Un demi-tour (180°) vaut combien de radians ?", choices: ["π", "2π", "180"], good: 0, why: "Un tour complet mesure 2π radians (le périmètre du cercle de rayon 1), donc un demi-tour vaut π." },
-      defis: ["Combien de degrés vaut π/6 rad ?", "135° = k · π/4. Que vaut k ?", "cos 120° (en décimal) ?"],
+      defis: ["Combien de degrés vaut \\(\\frac{\\pi}{6}\\) rad ?", "\\(135^\\circ = k \\cdot \\frac{\\pi}{4}\\). Que vaut \\(k\\) ?", "\\(\\cos 120^\\circ\\) (en décimal) ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["π = 180°, donc π/6 = 180° ÷ 6", "π/4 = 45°", "120° : quadrant 2, angle de référence 60°"][s] + tu(x)),
         wins: [W(30, "180 ÷ 6 = 30°."), W(3, "135 ÷ 45 = 3, soit 3π/4."), W(-0.5, "cos 60° = 0,5 et le cosinus est négatif dans le quadrant 2 : −0,5.")] }),
     },
     trigfn: {
       predict: { q: "La période de sin(2x) (x en degrés) est…", choices: ["180°", "720°", "360°"], good: 0, why: "Avec 2x, l'angle va deux fois plus vite : la courbe se répète deux fois plus souvent, période 360° ÷ 2 = 180°." },
-      defis: ["Valeur maximale de 3 sin x + 2 ?", "Période (en degrés) de cos(4x) ?", "Plus petit x > 0 (en degrés) où sin(3x) = 1 ?"],
+      defis: ["Valeur maximale de \\(3\\sin x + 2\\) ?", "Période (en degrés) de \\(\\cos(4x)\\) ?", "Plus petit \\(x > 0\\) (en degrés) où \\(\\sin(3x) = 1\\) ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["sin x vaut au plus 1", "360° ÷ 4", "sin vaut 1 pour un angle de 90°"][s] + tu(x)),
         wins: [W(5, "3 · 1 + 2 = 5."), W(90, "360 ÷ 4 = 90°."), W(30, "3x = 90°, donc x = 30°.")] }),
     },
     sinlaw: {
-      predict: { q: "Dans un triangle, le plus grand côté est toujours en face…", choices: ["du plus grand angle", "du plus petit angle", "d'un angle droit"], good: 0, why: "Théorème du sinus : a ÷ sin α = b ÷ sin β. Plus l'angle est grand, plus le côté opposé est long." },
-      defis: ["α = 30°, β = 90° et a = 5. Calcule b.", "a = 3, b = 4 et γ = 90°. Que vaut c² ?", "Triangle équilatéral : que vaut cos γ ?"],
+      predict: { q: "Dans un triangle, le plus grand côté est toujours en face…", choices: ["du plus grand angle", "du plus petit angle", "d'un angle droit"], good: 0, why: "Théorème du sinus : \\(a \\div \\sin\\alpha = b \\div \\sin\\beta\\). Plus l'angle est grand, plus le côté opposé est long." },
+      defis: ["\\(\\alpha = 30^\\circ\\), \\(\\beta = 90^\\circ\\) et \\(a = 5\\). Calcule \\(b\\).", "\\(a = 3\\), \\(b = 4\\) et \\(\\gamma = 90^\\circ\\). Que vaut \\(c^2\\) ?", "Triangle équilatéral : que vaut \\(\\cos\\gamma\\) ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["b = a · sin β ÷ sin α = 5 · 1 ÷ 0,5", "c² = a² + b² − 2ab cos 90°", "côtés égaux : cos γ = (a² + a² − a²) ÷ (2a²)"][s] + tu(x)),
         wins: [W(10, "5 ÷ 0,5 = 10 : le côté en face de l'angle droit est le plus long."), W(25, "cos 90° = 0 : on retrouve Pythagore, c² = 25."), W(0.5, "cos γ = a² ÷ (2a²) = 0,5, donc γ = 60°.")] }),
     },
     trigeq: {
-      predict: { q: "Combien de solutions a sin x = 0,5 pour 0° ≤ x < 360° ?", choices: ["2", "1", "4"], good: 0, why: "Deux points du cercle ont l'ordonnée 0,5 : 30° et 180° − 30° = 150°." },
-      defis: ["Plus grande solution de sin x = 0,5 (entre 0° et 360°) ?", "Plus petite solution de cos x = −0,5 ?", "Solution de tan x = 1 entre 180° et 360° ?"],
+      predict: { q: "Combien de solutions a \\(\\sin x = 0{,}5\\) pour \\(0^\\circ \\le x < 360^\\circ\\) ?", choices: ["2", "1", "4"], good: 0, why: "Deux points du cercle ont l'ordonnée 0,5 : 30° et \\(180^\\circ - 30^\\circ = 150^\\circ\\)." },
+      defis: ["Plus grande solution de \\(\\sin x = 0{,}5\\) (entre 0° et 360°) ?", "Plus petite solution de \\(\\cos x = -0{,}5\\) ?", "Solution de \\(\\tan x = 1\\) entre 180° et 360° ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["sin(180° − x) = sin x", "cos 60° = 0,5 ; cosinus négatif dans le quadrant 2", "tan 45° = 1 ; la tangente se répète tous les 180°"][s] + tu(x)),
         wins: [W(150, "180° − 30° = 150°."), W(120, "180° − 60° = 120° (l'autre est 240°)."), W(225, "45° + 180° = 225°.")] }),
     },
@@ -143,7 +143,7 @@
     trigeq2: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(h(t) = d + a\\sin(bt)\\) : hauteur moyenne \\(d\\), amplitude \\(a\\) ; maximum \\(d + a\\), minimum \\(d - a\\). Période : \\(\\frac{360°}{b}\\). Le premier maximum arrive quand \\(bt = 90°\\).", exemple: ["\\(h(t) = 4 + 2\\sin(30t)\\) : maximum 6 m, période \\(360 \\div 30 = 12\\) h", "Marée haute : \\(30t = 90\\), donc \\(t = 3\\) h"], piege: "4 m est la hauteur moyenne et 2 m l'amplitude : le maximum est \\(4 + 2 = 6\\) m." },
-      predict: { q: "La marée d'un port : h(t) = 4 + 2 sin(30t) (en m). La hauteur maximale est…", choices: ["6 m", "4 m", "2 m"], good: 0, why: "sin vaut au plus 1 : 4 + 2 · 1 = 6 m. (4 m, c'est la hauteur moyenne ; 2 m, l'amplitude.)" },
+      predict: { q: "La marée d'un port : \\(h(t) = 4 + 2\\sin(30t)\\) (en m). La hauteur maximale est…", choices: ["6 m", "4 m", "2 m"], good: 0, why: "\\(\\sin\\) vaut au plus 1 : \\(4 + 2 \\cdot 1 = 6\\) m. (4 m, c'est la hauteur moyenne ; 2 m, l'amplitude.)" },
       defis: ["Période de h, en heures (le sinus fait un tour pour 30t = 360) ?", "Hauteur minimale (en m) ?", "À quelle heure la marée est-elle haute pour la première fois ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["30t = 360", "sin vaut au moins −1", "30t = 90"][s] + tu(x)),
         wins: [W(12, "t = 12 h : deux marées hautes par jour."), W(2, "4 − 2 = 2 m."), W(3, "t = 3 h.")] }),

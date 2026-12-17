@@ -429,7 +429,7 @@ const DEFX = (() => {
         const g = pk([40, 50, 60, 70, 80, 100, 110]), c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(rad(g))), al = deg(Math.asin((a * Math.sin(rad(g))) / c)), be = 180 - g - al, A = 0.5 * a * b * Math.sin(rad(g));
         return P("Un terrain triangulaire " + M("ABC") + " a deux côtés " + M("a = BC = " + a) + " m et " + M("b = AC = " + b) + " m, qui forment l'angle " + M("\\gamma = " + g + "°") + " en " + M("C") + ". On veut le résoudre complètement.",
           [["a) Côté c = AB (m, au dixième)", c, 0.1], ["b) Angle α en A (°, au dixième)", al, 0.1], ["c) Angle β en B (°, au dixième)", be, 0.1], ["d) Aire du terrain (m², à l'unité)", A, 1]],
-          ["Théorème du cosinus pour c ; puis théorème du sinus pour α, en face du plus petit côté a (α est donc aigu).", "c) Somme des angles. d) Aire = ½ · a · b · sin γ."],
+          ["Théorème du cosinus pour \\(c\\) ; puis théorème du sinus pour \\(\\alpha\\), en face du plus petit côté \\(a\\) (\\(\\alpha\\) est donc aigu).", "c) Somme des angles. d) Aire : \\(\\mathcal{A} = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin\\gamma\\)."],
           "a) " + M("c^2 = " + a + "^2 + " + b + "^2 - 2 \\cdot " + a + " \\cdot " + b + " \\cos " + g + "°") + ", " + M("c \\approx " + D(r1(c))) + " m. b) " + M("\\sin\\alpha = \\frac{" + a + " \\sin " + g + "°}{c}") + ", " + M("\\alpha \\approx " + D(r1(al)) + "°") + ". c) " + M("\\beta = 180° - " + g + "° - \\alpha \\approx " + D(r1(be)) + "°") + ". d) " + M("\\frac{1}{2} \\cdot " + a + " \\cdot " + b + " \\cdot \\sin " + g + "° \\approx " + nb(Math.round(A))) + " m².");
       },
     ],
@@ -439,7 +439,7 @@ const DEFX = (() => {
         const A = 0.5 * a * b * Math.sin(rad(g)), c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(rad(g))), h = (2 * A) / c;
         return P("Un terrain triangulaire a deux côtés de " + M(a) + " m et " + M(b) + " m qui forment un angle de " + M(g + "°") + ".",
           [["a) Aire (m², à l'unité)", A, 1], ["b) Troisième côté (m, au dixième)", c, 0.1], ["c) Distance du sommet de l'angle de " + g + "° au troisième côté (m, au dixième)", h, 0.1]],
-          ["Aire = ½ · a · b · sin γ. Pour c), calcule d'abord le troisième côté (théorème du cosinus).", "Cette distance est la hauteur relative au troisième côté : aire = ½ · côté · hauteur, donc hauteur = 2 · aire ÷ côté (valeurs non arrondies)."],
+          ["Aire : \\(\\mathcal{A} = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin\\gamma\\). Pour c), calcule d'abord le troisième côté (théorème du cosinus).", "Cette distance est la hauteur relative au troisième côté : aire = ½ · côté · hauteur, donc hauteur = 2 · aire ÷ côté (valeurs non arrondies)."],
           "a) " + M("\\frac{1}{2} \\cdot " + a + " \\cdot " + b + " \\sin " + g + "° \\approx " + nb(Math.round(A))) + " m². b) " + M("c^2 = " + a + "^2 + " + b + "^2 - 2 \\cdot " + a + " \\cdot " + b + " \\cos " + g + "°") + ", " + M("c \\approx " + D(r1(c))) + " m. c) Hauteur " + M("\\frac{2 \\cdot " + nb(r1(A)) + "}{" + D(r1(c)) + "} \\approx " + D(r1(h))) + " m.");
       },
     ],
@@ -674,8 +674,8 @@ const DEFX = (() => {
           [["a) Solutions de l'équation en " + M("X = " + F + " x") + " (séparées par « ; », fractions acceptées)", SET([u1, u2])],
            ["b) Nombre de solutions " + M("x") + " dans " + M("[0° \\,;\\, 360°["), xs.length],
            ["c) Les solutions " + M("x") + " en degrés (séparées par « ; »)", SET(xs)]],
-          ["Pose X = " + fn + " x : l'équation devient " + pT(cs).replace(/x/g, "X") + " = 0, du 2e degré. Résous-la (Δ ou factorisation).",
-           "Puis " + fn + " x = X : impossible si X > 1 ou X < −1. Sinon, cercle trigonométrique : " + (fn === "sin" ? "sin x = X a deux solutions x et 180° − x (une seule si X = ±1)." : "cos x = X a deux solutions x et 360° − x (une seule si X = ±1).")],
+          ["Pose " + M("X = \\" + fn + " x") + " : l'équation devient " + M(poly(cs).replace(/x/g, "X") + " = 0") + ", du 2e degré. Résous-la (\\(\\Delta\\) ou factorisation).",
+           "Puis " + M("\\" + fn + " x = X") + " : impossible si \\(X > 1\\) ou \\(X < -1\\). Sinon, cercle trigonométrique : " + M("\\" + fn + " x = X") + " a deux solutions \\(x\\) et " + (fn === "sin" ? "\\(180^\\circ - x\\)" : "\\(360^\\circ - x\\)") + " (une seule si \\(X = \\pm 1\\))."],
           M(poly(cs, "X") + " = 0") + " : " + M("X = " + fx(Math.min(u1, u2))) + " ou " + M("X = " + fx(Math.max(u1, u2))) + ". " + [u1, u2].map((u) => Math.abs(u) > 1 ? M(F + " x = " + fx(u)) + " est impossible" : M(F + " x = " + fx(u)) + " donne " + sol(u).map((x) => M(x + "°")).join(" et ")).join(" ; ") + ". b) " + M(xs.length) + " solution" + (xs.length > 1 ? "s" : "") + ".");
       },
       () => { /* 2cos²x + K sin x + m = 0 : identité sin² + cos² = 1, puis 2e degré */
@@ -688,8 +688,8 @@ const DEFX = (() => {
           [["a) Solutions de l'équation en " + M("X = " + F + " x") + " (séparées par « ; », fractions acceptées)", SET([u1, u2])],
            ["b) Nombre de solutions " + M("x") + " dans " + M("[0° \\,;\\, 360°["), xs.length],
            ["c) Les solutions " + M("x") + " en degrés (séparées par « ; »)", SET(xs)]],
-          ["Deux fonctions différentes : remplace " + other + "² x par 1 − " + fn + "² x (car sin² x + cos² x = 1). Il ne reste que " + fn + " x.",
-           "Pose X = " + fn + " x : 2X² " + (K > 0 ? "− " + K : "+ " + -K) + "X " + (2 + m > 0 ? "− " + (2 + m) : "+ " + -(2 + m)) + " = 0. Une des solutions en X peut être impossible (hors de [−1 ; 1])."],
+          ["Deux fonctions différentes : remplace " + M("\\" + other + "^2 x") + " par " + M("1 - \\" + fn + "^2 x") + " (car " + M("\\sin^2 x + \\cos^2 x = 1") + "). Il ne reste que " + M("\\" + fn + " x") + ".",
+           "Pose " + M("X = \\" + fn + " x") + " : " + M("2X^2" + (K === 0 ? "" : (K > 0 ? " - " : " + ") + (Math.abs(K) === 1 ? "" : Math.abs(K)) + "X") + " " + (2 + m > 0 ? "- " + (2 + m) : "+ " + -(2 + m)) + " = 0") + ". Une des solutions en \\(X\\) peut être impossible (hors de \\([-1\\,;\\,1]\\))."],
           M("2(1 - " + F + "^2 x)" + (K < 0 ? " - " : " + ") + (Math.abs(K) === 1 ? "" : Math.abs(K)) + F + " x" + (m ? sg(m) : "") + " = 0 \\iff " + poly([2, -K, -(2 + m)], "X") + " = 0") + " : " + M("X = " + fx(u1)) + " ou " + M("X = " + fx(u2)) + ". " + [u1, u2].map((u) => Math.abs(u) > 1 ? M(F + " x = " + fx(u)) + " est impossible" : M(F + " x = " + fx(u)) + " donne " + sol(u).map((x) => M(x + "°")).join(" et ")).join(" ; ") + ". b) " + M(xs.length) + " solution" + (xs.length > 1 ? "s" : "") + ".");
       },
     ],
@@ -712,7 +712,7 @@ const DEFX = (() => {
         return P("Dans un port, la marée haute (" + M(D(hm)) + " m d'eau) a lieu à " + M(th) + " h, la marée basse (" + M(D(hn)) + " m) six heures plus tard. On modélise la hauteur d'eau par " + M("h(t) = d + A\\cos\\big(30(t - " + th + ")\\big)") + " (m, " + M("t") + " en heures, angle en degrés). Un bateau a besoin d'au moins " + M(D(p)) + " m d'eau.",
           [["a) " + M("d") + " (m)", d], ["b) " + M("A") + " (m)", A], ["c) Durée (h, au centième) pendant laquelle le bateau peut naviguer, entre deux marées basses", dur, 0.01], ["d) Heure (au centième) à laquelle il doit être sorti, après la marée haute de " + th + " h", tq, 0.01]],
           ["d est le niveau moyen, A la moitié de l'écart entre marée haute et marée basse.",
-           "h(t) ≥ " + T(p) + " ⇔ cos(30(t − " + th + ")) ≥ (" + T(p) + " − d) ÷ A. Avec θ = arccos(…), il faut −θ ≤ 30(t − " + th + ") ≤ θ."],
+           M("h(t) \\ge " + D(p) + " \\iff \\cos(30(t - " + D(th) + ")) \\ge (" + D(p) + " - d) \\div A") + ". Avec " + M("\\theta = \\arccos(\\ldots)") + ", il faut " + M("-\\theta \\le 30(t - " + D(th) + ") \\le \\theta") + "."],
           "a) " + M("d = \\frac{" + D(hm) + " + " + D(hn) + "}{2} = " + D(d)) + ". b) " + M("A = \\frac{" + D(hm) + " - " + D(hn) + "}{2} = " + D(A)) + ". c) " + M("\\cos\\theta = \\frac{" + D(p) + " - " + D(d) + "}{" + D(A) + "}") + ", " + M("\\theta \\approx " + D(r2c(ang)) + "°") + " : durée " + M("\\frac{2\\theta}{30} \\approx " + D(r2c(dur))) + " h. d) " + M(th + " + \\frac{\\theta}{30} \\approx " + D(r2c(tq))) + " h.");
       },
     ],
@@ -1056,7 +1056,7 @@ const DEFX = (() => {
         const [cx, txt, lx, ly] = pk([["roue", "Une grande roue a un rayon de " + R0 + " m. Une nacelle est repérée par l'angle " + M("\\theta = " + th + "°") + " (mesuré depuis l'horizontale, dans le sens inverse des aiguilles d'une montre, à partir du centre).", "Abscisse de la nacelle dans un repère centré sur l'axe de la roue (m, valeur exacte)", "Ordonnée de la nacelle dans ce repère (m, valeur exacte)"],
           ["arroseur", "Un arroseur rotatif a une portée de " + R0 + " m. Son jet fait l'angle " + M("\\theta = " + th + "°") + " avec la direction est (sens inverse des aiguilles d'une montre). On repère le point arrosé par ses coordonnées (est ; nord) en mètres.", "Coordonnée est du point arrosé (m, valeur exacte)", "Coordonnée nord du point arrosé (m, valeur exacte)"]]);
         return Object.assign(P(txt, [["a) En radians, " + M("\\theta = \\frac{k\\pi}{" + d + "}") + " : que vaut " + M("k") + " ?", k], ["b) " + lx, RAD(c)], ["c) " + ly, RAD(sn)]],
-          ["Le point est " + M("(R\\cos\\theta \\,;\\, R\\sin\\theta)") + " avec R = " + R0 + ".", "Angle de référence " + ref + "° ; les signes dépendent du quadrant."],
+          ["Le point est " + M("(R\\cos\\theta \\,;\\, R\\sin\\theta)") + " avec " + M("R = " + R0) + ".", "Angle de référence " + ref + "° ; les signes dépendent du quadrant."],
           "a) " + M(th + "° = \\frac{" + k + "\\pi}{" + d + "}") + ". b) " + M(R0 + "\\cos " + th + "° = " + ex("cos", Math.sign(Math.round(c * 1e9)))) + ". c) " + M(R0 + "\\sin " + th + "° = " + ex("sin", Math.sign(Math.round(sn * 1e9)))) + "."), { ctx: cx });
       },
     ],
@@ -1081,7 +1081,7 @@ const DEFX = (() => {
         return P("On étudie " + M("f(x) = " + A + "\\sin(" + b + "x)" + sgD(d)) + " (" + M("x") + " en degrés).",
           [["a) Période (°)", per], ["b) Plus petite solution " + M("x > 0") + " de " + M("f(x) = " + fx(d + A / 2)) + " (°)", x1], ["c) Deuxième solution positive (°)", x2], ["d) Nombre de solutions de " + M("f(x) = " + fx(d + A / 2)) + " dans " + M("[0° ; 360°[") , 2 * b]],
           ["Période de sin(bx) : 360° ÷ b. Pour l'équation : isole sin(" + b + "x).",
-           "sin(" + b + "x) = 1/2 : " + b + "x = 30° ou " + b + "x = 150° (+ un multiple de 360°). Deux solutions par période."],
+           M("\\sin(" + b + "x) = \\frac{1}{2}") + " : " + M(b + "x = 30^\\circ") + " ou " + M(b + "x = 150^\\circ") + " (+ un multiple de 360°). Deux solutions par période."],
           "a) " + M("360° \\div " + b + " = " + D(per) + "°") + ". " + M(A + "\\sin(" + b + "x)" + sgD(d) + " = " + fx(d + A / 2) + " \\iff \\sin(" + b + "x) = \\frac{1}{2}") + ". b) " + M(b + "x = 30° \\Rightarrow x = " + D(x1) + "°") + ". c) " + M(b + "x = 150° \\Rightarrow x = " + D(x2) + "°") + ". d) Deux solutions par période, " + M(b) + " périodes dans " + M("[0° ; 360°[") + " : " + M(2 * b) + " solutions.");
       },
     ],
@@ -1519,7 +1519,7 @@ const DEFX = (() => {
         return P("On étudie " + M("F(x) = \\frac{x^2 - " + a * a + "}{x^2 + " + a + "x}") + ".",
           [["a) Somme des valeurs interdites", -a], ["b) " + M("F(" + x1 + ")") + " (fraction)", F(x1)], ["c) Solution de " + M("F(x) = " + k), xs]],
           ["Factorise le numérateur (différence de carrés) et le dénominateur (mise en évidence de x) ; les valeurs interdites annulent le dénominateur de DÉPART.",
-           "Après simplification, F(x) = (x − " + a + ")/x pour x ≠ −" + a + ". c) (x − " + a + ")/x = " + k + " : multiplie par x, puis vérifie que la solution n'est pas interdite."],
+           "Après simplification, " + M("F(x) = \\frac{x - " + a + "}{x}") + " pour " + M("x \\ne -" + a) + ". c) " + M("\\frac{x - " + a + "}{x} = " + k) + " : multiplie par \\(x\\), puis vérifie que la solution n'est pas interdite."],
           M("F(x) = \\frac{(x - " + a + ")(x + " + a + ")}{x(x + " + a + ")} = \\frac{x - " + a + "}{x}") + " (" + M("x \\neq 0") + ", " + M("x \\neq -" + a) + "). a) " + M("0 + (-" + a + ") = -" + a) + ". b) " + M("\\frac{" + x1 + " - " + a + "}{" + x1 + "} = " + fx(F(x1))) + ". c) " + M("x - " + a + " = " + cfD(k) + "x \\iff " + (1 - k) + "x = " + a + " \\iff x = " + xs) + ".");
       },
     ],
@@ -2300,7 +2300,7 @@ const DEFX = (() => {
       const a = ri(60, 140) / 10, b = ri(30, 60) / 10, g = ri(70, 95), A = 0.5 * a * b * Math.sin(rad(g)), c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(rad(g))), be = deg(Math.acos((b * b + c * c - a * a) / (2 * b * c)));
       return CXP("voile", P("La grand-voile d'un voilier est un triangle : le long du mât, elle mesure " + M(D(a) + " \\text{ m}") + ", le long de la bôme " + M(D(b) + " \\text{ m}") + ", et le mât et la bôme forment un angle de " + M(g + "°") + ".",
         [["a) Aire de la voile (m², au dixième)", r1(A), 0.1], ["b) Longueur du troisième côté, la chute (m, au centième)", r2c(c), 0.01], ["c) Angle entre la chute et la bôme (°, au dixième)", r1(be), 0.1]],
-        ["Aire = ½ · a · b · sin γ, avec l'angle compris entre les deux côtés connus.", "b) Théorème du cosinus. c) Théorème du cosinus encore (ou du sinus) : l'angle cherché est en face du côté du mât."],
+        ["Aire : \\(\\mathcal{A} = \\frac{1}{2} \\cdot a \\cdot b \\cdot \\sin\\gamma\\), avec l'angle compris entre les deux côtés connus.", "b) Théorème du cosinus. c) Théorème du cosinus encore (ou du sinus) : l'angle cherché est en face du côté du mât."],
         "a) " + M("\\frac{1}{2} \\cdot " + D(a) + " \\cdot " + D(b) + " \\cdot \\sin " + g + "° \\approx " + D(r1(A))) + " m². b) " + M("c^2 = " + D(a) + "^2 + " + D(b) + "^2 - 2 \\cdot " + D(a) + " \\cdot " + D(b) + " \\cdot \\cos " + g + "°") + ", " + M("c \\approx " + D(r2c(c))) + " m. c) " + M("\\cos\\beta = \\frac{b^2 + c^2 - a^2}{2bc}") + ", " + M("\\beta \\approx " + D(r1(be)) + "°") + "."));
     },
     () => { /* tôle en parallélogramme : aire, diagonales */
@@ -2334,7 +2334,7 @@ const DEFX = (() => {
       const t = (Dk + v2 * d) / (v1 + v2), xr = v1 * t, [n1, n2] = shuf(["Léa", "Noé", "Inès", "Hugo", "Lina", "Elias"]).slice(0, 2), mn = d * 60;
       return CXP("rencontre", P("Deux villages A et B sont reliés par une route de " + M(Dk) + " km. À 9 h, " + n1 + " part de A vers B à vélo, à " + M(v1) + " km/h. À 9 h " + mn + ", " + n2 + " part de B vers A à " + M(v2) + " km/h. On note " + M("t") + " le temps (h) écoulé depuis 9 h.",
         [["a) Distance de " + n2 + " à A à 10 h (km, au dixième)", r1(Dk - v2 * (1 - d)), 0.1], ["b) Instant de la rencontre : valeur de " + M("t") + " (h, au centième)", r2c(t), 0.01], ["c) Distance du point de rencontre au village A (km, au dixième)", r1(xr), 0.1]],
-        ["Distance à A : " + n1 + " : d₁(t) = " + v1 + "t ; " + n2 + " : d₂(t) = " + Dk + " − " + v2 + "(t − " + T(d) + "), pour t ≥ " + T(d) + ".", "Ils se rencontrent quand d₁(t) = d₂(t) : intersection de deux droites."],
+        ["Distance à A : " + n1 + " : " + M("d_1(t) = " + v1 + "t") + " ; " + n2 + " : " + M("d_2(t) = " + D(Dk) + " - " + v2 + "(t - " + D(d) + ")") + ", pour " + M("t \\ge " + D(d)) + ".", "Ils se rencontrent quand \\(d_1(t) = d_2(t)\\) : intersection de deux droites."],
         "a) " + M("d_2(1) = " + Dk + " - " + v2 + " \\cdot " + D(1 - d) + " = " + D(r1(Dk - v2 * (1 - d)))) + " km. b) " + M(v1 + "t = " + Dk + " - " + v2 + "(t - " + D(d) + ") \\iff " + (v1 + v2) + "t = " + D(Dk + v2 * d)) + ", " + M("t " + eqa(t, r2c(t)) + D(r2c(t))) + " h. c) " + M(v1 + " \\cdot \\frac{" + D(Dk + v2 * d) + "}{" + (v1 + v2) + "} " + eqa(xr, r1(xr)) + D(r1(xr))) + " km."));
     },
     () => { /* droite par deux points et droite donnée par son équation */
@@ -2362,7 +2362,7 @@ const DEFX = (() => {
       const [ps, qs] = sw ? [q, p] : [p, q], hy = (quad === 2 ? 1 : -1) * ps * s, al = quad === 2 ? 180 - deg(Math.asin(ps / h)) : 180 + deg(Math.asin(ps / h));
       return CXP("bras", P("Le bras d'un robot de soudure, long de " + M(L) + " cm, tourne autour d'un axe " + M("O") + ". La pince est repérée par l'angle " + M("\\alpha") + " compté depuis l'horizontale droite, dans le sens inverse des aiguilles d'une montre. Elle se trouve à gauche de l'axe, " + M(Math.abs(hy)) + " cm " + (hy > 0 ? "au-dessus" : "au-dessous") + " de " + M("O") + ".",
         [["a) " + M("\\sin\\alpha") + " (fraction)", hy / L], ["b) " + M("\\cos\\alpha") + " (fraction)", -qs / h], ["c) " + M("\\alpha") + " (°, au dixième)", r1(al), 0.1]],
-        ["La pince est au point (L cos α ; L sin α), avec L = " + L + " cm : sin α = hauteur ÷ L.", "À gauche de l'axe : cos α < 0 (Pythagore pour sa valeur). α est dans le " + (quad === 2 ? "2e" : "3e") + " quadrant."],
+        ["La pince est au point \\((L\\cos\\alpha\\,;\\,L\\sin\\alpha)\\), avec " + M("L = " + L) + " cm : \\(\\sin\\alpha = \\text{hauteur} \\div L\\).", "À gauche de l'axe : \\(\\cos\\alpha < 0\\) (Pythagore pour sa valeur). \\(\\alpha\\) est dans le " + (quad === 2 ? "2e" : "3e") + " quadrant."],
         "a) " + M("\\sin\\alpha = \\frac{" + hy + "}{" + L + "} = " + (hy < 0 ? "-" : "") + frac(ps, h)) + ". b) " + M("\\cos^2\\alpha = 1 - " + frac(ps * ps, h * h)) + ", " + M("\\cos\\alpha = -" + frac(qs, h)) + ". c) " + M("\\alpha = " + (quad === 2 ? "180° - " : "180° + ") + "\\arcsin" + frac(ps, h) + " \\approx " + D(r1(al)) + "°") + "."));
     });
   ADD("trigeq2", ["roue", "maree"],
@@ -2371,7 +2371,7 @@ const DEFX = (() => {
       const d = (Tn + Tx) / 2, A = (Tx - Tn) / 2, T1 = d + A * Math.cos(rad(15 * (t1 - hm))), dur = (2 * deg(Math.acos((S - d) / A))) / 15;
       return CXP("temperature", P("Un jour d'été, la température varie entre " + M(Tn + "\\,°\\text{C}") + " et " + M(Tx + "\\,°\\text{C}") + ", avec le maximum à " + M(hm) + " h. On modélise par " + M("T(t) = " + D(d) + " + " + D(A) + "\\cos\\big(15(t - " + hm + ")\\big)") + " (" + M("t") + " en heures, angle en degrés).",
         [["a) Température à " + t1 + " h (°C, au dixième)", r1(T1), 0.1], ["b) Heure du minimum (h, entre 0 et 24)", (hm + 12) % 24], ["c) Pendant combien d'heures la température dépasse-t-elle " + M(S + "\\,°\\text{C}") + " ? (h, au dixième)", r1(dur), 0.1]],
-        ["Remplace t par " + t1 + ". Période : 360 ÷ 15 = 24 h ; le minimum est une demi-période après le maximum.", "T(t) ≥ " + S + " ⇔ cos(15(t − " + hm + ")) ≥ (" + S + " − " + T(d) + ") ÷ " + T(A) + ". Avec θ = arccos(…), 15(t − " + hm + ") est entre −θ et θ."],
+        ["Remplace \\(t\\) par " + M(t1) + ". Période : \\(360 \\div 15 = 24\\) h ; le minimum est une demi-période après le maximum.", M("T(t) \\ge " + D(S) + " \\iff \\cos(15(t - " + hm + ")) \\ge (" + D(S) + " - " + D(d) + ") \\div " + D(A)) + ". Avec " + M("\\theta = \\arccos(\\ldots)") + ", " + M("15(t - " + hm + ")") + " est entre \\(-\\theta\\) et \\(\\theta\\)."],
         "a) " + M("T(" + t1 + ") = " + D(d) + " + " + D(A) + "\\cos(" + 15 * (t1 - hm) + "°) \\approx " + D(r1(T1))) + " °C. b) " + M(hm + " + 12 = " + (hm + 12)) + (hm + 12 >= 24 ? ", soit " + M((hm + 12) % 24) + " h" : " h") + ". c) " + M("\\cos\\theta = \\frac{" + S + " - " + D(d) + "}{" + D(A) + "}") + ", " + M("\\theta \\approx " + D(r2c(deg(Math.acos((S - d) / A)))) + "°") + " : durée " + M("\\frac{2\\theta}{15} \\approx " + D(r1(dur))) + " h."));
     });
   /* ---------- MP 1re, 2e Collège : fractions rationnelles ---------- */
@@ -2381,7 +2381,7 @@ const DEFX = (() => {
       const b = -(ks + p), c = ks * p, F = (v - p) / (v + ks);
       return CXP("trinome", P("On étudie " + M("F(x) = \\frac{" + poly([1, b, c]) + "}{x^2 - " + k * k + "}") + ".",
         [["a) Produit des deux valeurs interdites", -k * k], ["b) " + M("F(" + v + ")") + " (fraction)", F], ["c) Solution de " + M("F(x) = 0"), p]],
-        ["Valeurs interdites : x² − " + k * k + " = 0. Le numérateur s'annule aussi en " + ks + " : factorise-le.", "F(x) = (" + xmT(ks) + ")(" + xmT(p) + ") ÷ ((" + xmT(k) + ")(" + xmT(-k) + ")) = (" + xmT(p) + ") ÷ (" + xmT(-ks) + ") pour x ≠ " + ks + ". c) " + ks + " est interdit : il ne compte pas."],
+        ["Valeurs interdites : " + M("x^2 - " + k * k + " = 0") + ". Le numérateur s'annule aussi en " + M(ks) + " : factorise-le.", M("F(x) = \\frac{(" + xm(ks) + ")(" + xm(p) + ")}{(" + xm(k) + ")(" + xm(-k) + ")} = \\frac{" + xm(p) + "}{" + xm(-ks) + "}") + " pour " + M("x \\ne " + ks) + ". c) " + ks + " est interdit : il ne compte pas."],
         "Valeurs interdites " + M("-" + k) + " et " + M(k) + " : a) " + M(-k * k) + ". " + M("F(x) = \\frac{(" + xm(ks) + ")(" + xm(p) + ")}{(" + xm(k) + ")(" + xm(-k) + ")} = \\frac{" + xm(p) + "}{" + xm(-ks) + "}") + " pour " + M("x \\neq " + ks) + ". b) " + M("F(" + v + ") = " + fx(F)) + ". c) " + M("x = " + p) + "."));
     },
     () => { /* produit de deux fractions */
@@ -2434,7 +2434,7 @@ const DEFX = (() => {
       const Mi = [(Rf[0] + L[0]) / 2, (Rf[1] + L[1]) / 2], dRS = Math.hypot(S[0] - Rf[0], S[1] - Rf[1]), dSM = Math.hypot(S[0] - Mi[0], S[1] - Mi[1]);
       return CXP("carte", P("Sur la carte d'une région de montagne (repère orthonormé, unité : 1 km), le refuge est en " + M("R" + PT(Rf)) + ", le lac en " + M("L" + PT(L)) + " et le sommet en " + M("S" + PT(S)) + ".",
         [["a) Distance à vol d'oiseau entre le refuge et le sommet (km, au dixième)", r1(dRS), 0.1], ["b) Coordonnées du milieu " + M("M") + " de " + M("[RL]") + ", où l'on installe un abri (« x ; y »)", PAIR(Mi[0], Mi[1])], ["c) Distance de l'abri au sommet (km, au dixième)", r1(dSM), 0.1]],
-        ["Distance : √((x₂ − x₁)² + (y₂ − y₁)²).", "Milieu : moyenne des abscisses, moyenne des ordonnées."],
+        ["Distance : \\(\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\).", "Milieu : moyenne des abscisses, moyenne des ordonnées."],
         "a) " + M("\\sqrt{" + (S[0] - Rf[0]) ** 2 + " + " + (S[1] - Rf[1]) ** 2 + "} \\approx " + D(r1(dRS))) + " km. b) " + M("M" + PT(Mi)) + ". c) " + M("\\sqrt{" + D((S[0] - Mi[0]) ** 2) + " + " + D((S[1] - Mi[1]) ** 2) + "} \\approx " + D(r1(dSM))) + " km."));
     },
     () => { /* triangle isocèle : longueurs et aire */
@@ -2453,7 +2453,7 @@ const DEFX = (() => {
       let nh = 1; while (q ** nh >= 0.5) nh++;
       return CXP("depreciation", P("Une voiture neuve coûte " + M(nb(P0)) + " CHF. Chaque année, elle perd " + M(r + "\\,\\%") + " de sa valeur.",
         [["a) Valeur après " + n + " ans (CHF, à l'unité)", r0(Vn), 1], ["b) Au bout de combien d'années entières vaut-elle pour la première fois moins de la moitié de son prix neuf ?", nh], ["c) Perte totale après " + n + " ans, en % du prix neuf (au dixième)", r1(100 * (1 - q ** n)), 0.1]],
-        ["Perdre " + r + " % chaque année, c'est multiplier par " + T(q) + " chaque année : V(n) = " + nbT(P0) + " · " + T(q) + "ⁿ.", "b) Calcule " + T(q) + "ⁿ pour n = 1, 2, 3… jusqu'à passer sous 0,5. c) \\(1 − " + D(q) + "^{" + n + "}\\)."],
+        ["Perdre " + r + " % chaque année, c'est multiplier par " + M(D(q)) + " chaque année : " + M("V(n) = " + nb(P0) + " \\cdot " + D(q) + "^n") + ".", "b) Calcule " + M(D(q) + "^n") + " pour \\(n = 1, 2, 3\\)… jusqu'à passer sous 0,5. c) \\(1 - " + D(q) + "^{" + n + "}\\)."],
         "a) " + M(nb(P0) + " \\cdot " + D(q) + "^{" + n + "} \\approx " + nb(r0(Vn))) + " CHF. b) " + M(D(q) + "^{" + (nh - 1) + "} \\approx " + D(+(q ** (nh - 1)).toFixed(3))) + " et " + M(D(q) + "^{" + nh + "} \\approx " + D(+(q ** nh).toFixed(3))) + " : " + M(nh) + " ans. c) " + M("1 - " + D(q) + "^{" + n + "} \\approx " + D(r1(100 * (1 - q ** n)) / 100)) + ", soit " + M(D(r1(100 * (1 - q ** n))) + "\\,\\%") + "."));
     },
     () => { /* vidéo qui circule : vues multipliées chaque jour */
@@ -2461,7 +2461,7 @@ const DEFX = (() => {
       let j = 0; while (V0 * k ** j < 1e6) j++;
       return CXP("vues", P("Une vidéo a " + M(nb(V0)) + " vues le jour de sa mise en ligne (jour 0). Pendant les jours qui suivent, le nombre total de vues est multiplié par " + M(D(k)) + " chaque jour.",
         [["a) Nombre total de vues au jour " + d, Vd], ["b) Premier jour où la vidéo dépasse 1 million de vues", j], ["c) Par combien le nombre de vues est-il multiplié en une semaine ?", k ** 7]],
-        ["V(n) = " + nbT(V0) + " · " + T(k) + "ⁿ, avec n le numéro du jour.", "b) Essaie des valeurs de n (ou résous avec les logarithmes) : V(n) > 1'000'000. c) Sept jours : " + T(k) + "⁷."],
+        [M("V(n) = " + nb(V0) + " \\cdot " + D(k) + "^n") + ", avec \\(n\\) le numéro du jour.", "b) Essaie des valeurs de \\(n\\) (ou résous avec les logarithmes) : \\(V(n) > 1\\text{'}000\\text{'}000\\). c) Sept jours : " + M(D(k) + "^7") + "."],
         "a) " + M(nb(V0) + " \\cdot " + D(k) + "^{" + d + "} " + eqa(Vd, r0(Vd)) + nb(r0(Vd))) + ". b) " + M("V(" + (j - 1) + ") \\approx " + nb(r0(V0 * k ** (j - 1)))) + " et " + M("V(" + j + ") \\approx " + nb(r0(V0 * k ** j))) + " : jour " + M(j) + ". c) " + M(D(k) + "^7 " + eqa(k ** 7, r0(k ** 7)) + nb(r0(k ** 7))) + "."));
     });
   if (PROB.log) PROB.log = TAGX(PROB.log, "capital");
@@ -2472,7 +2472,7 @@ const DEFX = (() => {
       return CXP("seisme", P("La magnitude d'un séisme vaut " + M("M = \\log\\frac{A}{A_0}") + ", où " + M("A") + " est l'amplitude mesurée par le sismographe et " + M("A_0") + " une amplitude de référence.",
         [["a) Magnitude d'un séisme d'amplitude " + M("A = " + c + " \\cdot 10^{" + n + "} A_0") + " (au dixième)", r1(Mg), 0.1], ["b) Un séisme a une magnitude plus grande de " + M(dm) + " qu'un autre : son amplitude est combien de fois plus grande ?", 10 ** dm],
          ["c) Magnitude d'un séisme d'amplitude " + M(k) + " fois plus grande qu'un séisme de magnitude " + M(D(m)) + " (au dixième)", r1(m + Math.log10(k)), 0.1]],
-        ["log(a · 10ⁿ) = log a + n.", "b) Une magnitude de plus = amplitude multipliée par 10. c) log(k · A) = log k + log A."],
+        ["\\(\\log(a \\cdot 10^n) = \\log a + n\\).", "b) Une magnitude de plus = amplitude multipliée par 10. c) \\(\\log(k \\cdot A) = \\log k + \\log A\\)."],
         "a) " + M("\\log(" + c + " \\cdot 10^{" + n + "}) = \\log " + c + " + " + n + " \\approx " + D(r1(Mg))) + ". b) " + M("10^{" + dm + "} = " + nb(10 ** dm)) + " fois. c) " + M(D(m) + " + \\log " + k + " \\approx " + D(r1(m + Math.log10(k)))) + "."));
     });
   /* RFIX sur toutes les formes (anciennes et nouvelles) des notions traitées par agent defisch3 */
@@ -2620,7 +2620,7 @@ const DEFX = (() => {
       const k = pk([12, 15, 16, 18, 20, 25]), t1 = ri(3, 9), Tc = pk([180, 200, 220, 160]), T0 = pk([18, 20, 22]);
       return CXP("four", P("Un four préchauffe : sa température vaut " + M("f(t) = " + T0 + " + " + k + "t") + " (°C, " + M("t") + " en minutes) jusqu'à la température choisie.",
         [["a) Température du four après " + t1 + " min (°C)", T0 + k * t1], ["b) " + M("f^{-1}(" + Tc + ")") + " : durée pour que le four atteigne " + Tc + " °C (min, au dixième)", r1((Tc - T0) / k), 0.1], ["c) On écrit " + M("f^{-1}(x) = ax + b") + ". Que vaut " + M("b") + " ? (fraction acceptée)", -T0 / k]],
-        ["Remplace t par " + t1 + ".", "f⁻¹(x) : résous x = " + T0 + " + " + k + "t en t, soit t = (x − " + T0 + ") ÷ " + k + " = x/" + k + " − " + T0 + "/" + k + "."],
+        ["Remplace t par " + t1 + ".", "\\(f^{-1}(x)\\) : résous " + M("x = " + T0 + " + " + k + "t") + " en \\(t\\), soit " + M("t = \\frac{x - " + T0 + "}{" + k + "} = \\frac{x}{" + k + "} - \\frac{" + T0 + "}{" + k + "}") + "."],
         "a) " + M(T0 + " + " + k + " \\cdot " + t1 + " = " + (T0 + k * t1)) + " °C. b) " + M("\\frac{" + Tc + " - " + T0 + "}{" + k + "} " + eqa((Tc - T0) / k, r1((Tc - T0) / k)) + D(r1((Tc - T0) / k))) + " min. c) " + M("f^{-1}(x) = \\frac{x - " + T0 + "}{" + k + "} = " + frac(1, k) + "x - " + frac(T0, k)) + " : " + M("b = " + fx(-T0 / k)) + "."));
     });
   TAGS("vecteurs", "parallelogramme");
@@ -2630,7 +2630,7 @@ const DEFX = (() => {
       const nR = Math.hypot(...Rr), ang = deg(Math.acos((F1[0] * F2[0] + F1[1] * F2[1]) / (Math.hypot(...F1) * Math.hypot(...F2))));
       return Object.assign(CXP("forces", P("Deux cordes tirent un anneau posé au sol avec les forces " + M("\\vec{F_1} = " + PT(F1)) + " et " + M("\\vec{F_2} = " + PT(F2)) + " (composantes en newtons).",
         [["a) Composante horizontale de la force résultante " + M("\\vec{F_1} + \\vec{F_2}") + " (N)", Rr[0]], ["b) Intensité (norme) de la résultante (N, au dixième)", r1(nR), 0.1], ["c) Angle entre les deux cordes (°, au dixième)", r1(ang), 0.1]],
-        ["Résultante : on additionne les composantes. Norme : √(x² + y²).", "Angle : cos α = (F₁ · F₂) ÷ (‖F₁‖ · ‖F₂‖), avec le produit scalaire x₁x₂ + y₁y₂."],
+        ["Résultante : on additionne les composantes. Norme : \\(\\sqrt{x^2 + y^2}\\).", "Angle : \\(\\cos\\alpha = \\dfrac{\\vec{F_1} \\cdot \\vec{F_2}}{\\|\\vec{F_1}\\| \\cdot \\|\\vec{F_2}\\|}\\), avec le produit scalaire \\(x_1x_2 + y_1y_2\\)."],
         "a) " + M(F1[0] + " + " + pr(F2[0]) + " = " + Rr[0]) + " N. b) " + M("\\sqrt{" + Rr[0] + "^2 + " + pr(Rr[1]) + "^2} \\approx " + D(r1(nR))) + " N. c) " + M("\\cos\\alpha = \\frac{" + (F1[0] * F2[0] + F1[1] * F2[1]) + "}{\\sqrt{" + (F1[0] ** 2 + F1[1] ** 2) + "} \\cdot \\sqrt{" + (F2[0] ** 2 + F2[1] ** 2) + "}}") + ", " + M("\\alpha \\approx " + D(r1(ang)) + "°") + ".")), { co: [13, 14, 15] });
     },
     () => { /* drone : déplacements successifs */
@@ -3464,7 +3464,7 @@ const DEFX = (() => {
         return P("Dans une ville, la température moyenne varie entre " + M(Tn + "\\,°\\text{C}") + " et " + M(Tx + "\\,°\\text{C}") + ", avec le maximum en " + MO[mo] + " (mois " + M(mo) + "). On modélise par " + M("T(x) = d + A\\cos\\left(\\frac{\\pi}{6}(x - " + mo + ")\\right)") + ", " + M("x") + " en mois (radians).",
           [["a) Amplitude " + M("A"), A], ["b) Température prévue au mois " + M(x1) + " (" + MO[x1] + ", °C, au dixième)", Tv, 0.1], ["c) Pendant combien de mois par an la température dépasse-t-elle " + M(S + "\\,°\\text{C}") + " ? (au dixième)", dur, 0.1]],
           ["A = la moitié de l'écart entre maximum et minimum ; d = la moyenne des deux.",
-           "c) T(x) ≥ " + S + " ⇔ cos(π(x − " + mo + ") ÷ 6) ≥ (" + S + " − d) ÷ A. Avec θ = arccos(…), il faut −θ ≤ π(x − " + mo + ") ÷ 6 ≤ θ : la durée vaut 2θ · 6 ÷ π."],
+           "c) " + M("T(x) \\ge " + D(S) + " \\iff \\cos\\left(\\frac{\\pi(x - " + mo + ")}{6}\\right) \\ge (" + D(S) + " - d) \\div A") + ". Avec " + M("\\theta = \\arccos(\\ldots)") + ", il faut " + M("-\\theta \\le \\frac{\\pi(x - " + mo + ")}{6} \\le \\theta") + " : la durée vaut " + M("\\frac{12\\theta}{\\pi}") + "."],
           "a) " + M("A = \\frac{" + Tx + " - " + pr(Tn) + "}{2} = " + D(A)) + ", " + M("d = " + D(d)) + ". b) " + M("T(" + x1 + ") = " + D(d) + " + " + D(A) + "\\cos\\left(\\frac{\\pi}{6} \\cdot " + pr(x1 - mo) + "\\right) \\approx " + D(r1(Tv))) + " °C. c) " + M("\\cos\\theta = \\frac{" + S + " - " + D(d) + "}{" + D(A) + "}") + ", " + M("\\theta \\approx " + D(+Math.acos((S - d) / A).toFixed(3))) + " : " + M("\\frac{12\\theta}{\\pi} \\approx " + D(r1(dur))) + " mois.");
       },
     ],

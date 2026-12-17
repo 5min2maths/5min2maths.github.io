@@ -839,7 +839,7 @@ const PROB_EXTRA = {
     const n = R.pick([5, 8, 10, 12, 15, 20]), t = (Math.pow(2, 1 / n) - 1) * 100;
     return { q: "La population d'une ville double en " + M(n) + " ans, avec un taux de croissance annuel constant.",
       parts: [{ label: "a) Taux de croissance annuel (en %, au centième)", spec: { kind: "value", value: t, round: 0.01 } }, { label: "b) Facteur de multiplication en " + 3 * n + " ans", spec: { kind: "value", value: 8 } }],
-      hints: ["Si le facteur annuel est q, alors qⁿ = 2.", "\\(q = 2^{1/" + n + "}\\) ; taux = (q − 1) · 100. b) " + 3 * n + " ans = 3 doublements."],
+      hints: ["Si le facteur annuel est \\(q\\), alors \\(q^n = 2\\).", "\\(q = 2^{1/" + n + "}\\) ; taux \\(= (q - 1) \\cdot 100\\). b) " + 3 * n + " ans = 3 doublements."],
       sol: "a) " + M("q = 2^{1/" + n + "} \\approx " + dec(Math.pow(2, 1 / n).toFixed(4))) + ", taux " + M("\\approx " + dec(r2(t)) + "\\,\\%") + ". b) " + M("2^3 = 8") + "." };
   }],
   sinlaw: 0 /* écrasé plus loin partout ; clé gardée pour l ordre (16.12) */,

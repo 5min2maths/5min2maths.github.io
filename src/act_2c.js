@@ -187,9 +187,9 @@
         wins: [W(3, "(−1 + 7) ÷ 2 = 3 ; et (2 + 8) ÷ 2 = 5 : M(3 ; 5)."), W(10, "AB = √(8² + 6²) = √100 = 10 : c'est Pythagore dans le repère."), W(13, "√(12² + 5²) = √169 = 13 unités, soit 1,3 km.")] }),
     },
     cercle: {
-      predict: { q: "Le cercle d'équation (x + 3)² + (y − 2)² = 16 a pour centre et pour rayon…", choices: ["(−3 ; 2) et 4", "(3 ; −2) et 4", "(−3 ; 2) et 16"], good: 0,
-        why: "(x − a)² + (y − b)² = r² : x + 3 = x − (−3), donc a = −3, et b = 2 (le signe change dans la parenthèse) ; le second membre vaut r², donc r = 4." },
-      defis: ["Règle les curseurs pour tracer le cercle (x − 2)² + (y + 1)² = 9.", "Trace le cercle de centre (−1 ; 2) qui passe par le point P(2 ; 6).", "Trace le cercle x² − 6x + y² + 4y = 3 (complète les carrés)."],
+      predict: { q: "Le cercle d'équation \\((x + 3)^2 + (y - 2)^2 = 16\\) a pour centre et pour rayon…", choices: ["(−3 ; 2) et 4", "(3 ; −2) et 4", "(−3 ; 2) et 16"], good: 0,
+        why: "\\((x - a)^2 + (y - b)^2 = r^2\\) : \\(x + 3 = x - (-3)\\), donc \\(a = -3\\), et \\(b = 2\\) (le signe change dans la parenthèse) ; le second membre vaut \\(r^2\\), donc \\(r = 4\\)." },
+      defis: ["Règle les curseurs pour tracer le cercle \\((x - 2)^2 + (y + 1)^2 = 9\\).", "Trace le cercle de centre (−1 ; 2) qui passe par le point P(2 ; 6).", "Trace le cercle \\(x^2 - 6x + y^2 + 4y = 3\\) (complète les carrés)."],
       play: slide({
         ctl: () => [{ k: "a", lab: "Centre : abscisse a", min: -5, max: 5 }, { k: "b", lab: "Centre : ordonnée b", min: -5, max: 5 }, { k: "r", lab: "Rayon r", min: 1, max: 6 }],
         init: (s) => [{ a: 0, b: 0, r: 2 }, { a: 2, b: -1, r: 3 }, { a: 0, b: 1, r: 2 }][s],
@@ -201,9 +201,9 @@
         ask: [null, { q: "rayon du cercle de centre (0 ; 0) qui passe par (−5 ; 12) ?", ans: 13, ok: "√(25 + 144) = √169 = 13.", no: "Distance de (0 ; 0) à (−5 ; 12) : √(5² + 12²)." }, null] }),
     },
     polydiv: {
-      predict: { q: "17 divisé par 5 donne 3, reste 2 : 17 = 3 · 5 + 2. On divise P(x) = x² + x + 4 par (x − 1). Le reste vaut…", choices: ["6", "4", "0"], good: 0,
-        why: "x² + x + 4 = (x − 1)(x + 2) + 6 : le reste est 6. C'est aussi P(1) = 1 + 1 + 4 = 6 : pour diviser par (x − a), le reste vaut P(a)." },
-      defis: ["Quel est le reste de la division de P(x) = x³ − 2x + 7 par (x + 2) ?", "Schéma de Horner : P(x) = 2x³ − 3x² − 4x + 7 divisé par (x − 2). On abaisse 2 ; 2 · 2 = 4 et −3 + 4 = 1 ; puis 1 · 2 = 2. Quel nombre va sous −4 ?", "Pour quelle valeur de k le polynôme x³ − 3x² + kx + 10 est-il divisible par (x − 2) ?"],
+      predict: { q: "17 divisé par 5 donne 3, reste 2 : \\(17 = 3 \\cdot 5 + 2\\). On divise \\(P(x) = x^2 + x + 4\\) par \\((x - 1)\\). Le reste vaut…", choices: ["6", "4", "0"], good: 0,
+        why: "\\(x^2 + x + 4 = (x - 1)(x + 2) + 6\\) : le reste est 6. C'est aussi \\(P(1) = 1 + 1 + 4 = 6\\) : pour diviser par \\((x - a)\\), le reste vaut \\(P(a)\\)." },
+      defis: ["Quel est le reste de la division de \\(P(x) = x^3 - 2x + 7\\) par \\((x + 2)\\) ?", "Schéma de Horner : \\(P(x) = 2x^3 - 3x^2 - 4x + 7\\) divisé par \\((x - 2)\\). On abaisse 2 ; \\(2 \\cdot 2 = 4\\) et \\(-3 + 4 = 1\\) ; puis \\(1 \\cdot 2 = 2\\). Quel nombre va sous −4 ?", "Pour quelle valeur de \\(k\\) le polynôme \\(x^3 - 3x^2 + kx + 10\\) est-il divisible par \\((x - 2)\\) ?"],
       play: hunt({ ask: true, label: "Ta réponse",
         blank: (s) => [plain("Dans le « Devine », diviser par (x − 1) donnait le reste P(1)."), horner([2, -3, -4, 7], 2, null), plain("Divisible par (x − 2) : la division tombe juste, le reste vaut 0.")][s],
         show: (x, s) => [plain(tu(x)), horner([2, -3, -4, 7], 2, x), plain("Avec k = " + nb(x) + " : P(2) = 8 − 12 + 2 · " + (x < 0 ? "(" + nb(x) + ")" : nb(x)) + " + 10 = <b>" + nb(6 + 2 * x) + "</b>" + (6 + 2 * x === 0 ? ' <b class="act-ok">reste nul</b>' : ""))][s],
@@ -213,9 +213,9 @@
     polyfact: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { piege: "On ne teste que les diviseurs du terme constant : pour 6, ce sont \\(\\pm 1\\), \\(\\pm 2\\), \\(\\pm 3\\), \\(\\pm 6\\) (ni 4, ni 5)." },
-      predict: { q: "P(x) = x³ − 2x² − 5x + 6. Lequel de ces nombres a une chance d'être une racine entière de P ?", choices: ["4", "3", "5"], good: 1,
-        why: "Une racine entière divise le terme constant 6 : on ne teste que ±1, ±2, ±3, ±6. 4 et 5 ne divisent pas 6. Et en effet P(3) = 27 − 18 − 15 + 6 = 0." },
-      defis: ["P(x) = x³ − 4x² + x + 6. Teste les diviseurs de 6 : quelle est la plus petite racine positive ?", "On divise par (x − 2) : le quotient est x² − 2x − 3. Quelle est la plus grande racine de P ?", "Résous x³ − 7x + 6 = 0 : quelle est la racine négative ?"],
+      predict: { q: "\\(P(x) = x^3 - 2x^2 - 5x + 6\\). Lequel de ces nombres a une chance d'être une racine entière de \\(P\\) ?", choices: ["4", "3", "5"], good: 1,
+        why: "Une racine entière divise le terme constant 6 : on ne teste que ±1, ±2, ±3, ±6. 4 et 5 ne divisent pas 6. Et en effet \\(P(3) = 27 - 18 - 15 + 6 = 0\\)." },
+      defis: ["\\(P(x) = x^3 - 4x^2 + x + 6\\). Teste les diviseurs de 6 : quelle est la plus petite racine positive ?", "On divise par \\((x - 2)\\) : le quotient est \\(x^2 - 2x - 3\\). Quelle est la plus grande racine de \\(P\\) ?", "Résous \\(x^3 - 7x + 6 = 0\\) : quelle est la racine négative ?"],
       play: hunt({ ask: true, label: "Racine", show: (x, s) => plain(s === 2 ? "P(" + nb(x) + ") = " + nb(x ** 3 - 7 * x + 6) : s === 1 ? "x² − 2x − 3 en " + nb(x) + " : " + nb(x * x - 2 * x - 3) : "P(" + nb(x) + ") = " + nb(x ** 3 - 4 * x * x + x + 6)),
         miss: (x, s) => ["Calcule P(1), P(2), P(3)… jusqu'à trouver 0.", "Factorise x² − 2x − 3 : deux nombres de produit −3 et de somme −2.", "Racine évidente parmi les diviseurs de 6 (essaie 1), puis divise et factorise le quotient."][s],
         wins: [W(2, "P(1) = 4, mais P(2) = 8 − 16 + 2 + 6 = 0 : 2 est une racine évidente."), W(3, "x² − 2x − 3 = (x − 3)(x + 1) : P(x) = (x − 2)(x − 3)(x + 1), racines −1, 2 et 3."), W(-3, "P(1) = 0 ; quotient x² + x − 6 = (x − 2)(x + 3) : racines 1, 2 et −3.")] }),
@@ -223,9 +223,9 @@
     polyexpr: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["Zéros \\(-1, 1, 2\\) et \\(f(0) = 4\\) : \\(a \\cdot 1 \\cdot (-1) \\cdot (-2) = 4\\), donc \\(a = 2\\)", "Zéro double en 1 : \\(f(x) = a(x - 1)^2(x + 2)\\), \\(f(0) = 2a = 1\\), donc \\(a = 0{,}5\\)"] },
-      predict: { q: "Une fonction polynomiale de degré 3 s'annule en −1, en 1 et en 2. Son expression peut être…", choices: ["(x + 1)(x − 1)(x − 2)", "(x − 1)(x + 1)(x + 2)", "x³ − 2"], good: 0,
-        why: "Chaque zéro z donne un facteur (x − z) : −1 donne (x + 1), 1 donne (x − 1) et 2 donne (x − 2). Il peut encore y avoir un nombre a devant : a(x + 1)(x − 1)(x − 2)." },
-      defis: ["f(x) = a(x + 1)(x − 1)(x − 2). Règle a pour que la courbe passe par le point (0 ; 4).", "f(x) = a(x + 2)(x − 1)(x − 3). Règle a pour que la courbe passe par (0 ; −3).", "Zéro double en 1 : f(x) = a(x − 1)²(x + 2). Règle a pour que la courbe passe par (0 ; 1)."],
+      predict: { q: "Une fonction polynomiale de degré 3 s'annule en −1, en 1 et en 2. Son expression peut être…", choices: ["\\((x + 1)(x - 1)(x - 2)\\)", "\\((x - 1)(x + 1)(x + 2)\\)", "\\(x^3 - 2\\)"], good: 0,
+        why: "Chaque zéro \\(z\\) donne un facteur \\((x - z)\\) : −1 donne \\((x + 1)\\), 1 donne \\((x - 1)\\) et 2 donne \\((x - 2)\\). Il peut encore y avoir un nombre \\(a\\) devant : \\(a(x + 1)(x - 1)(x - 2)\\)." },
+      defis: ["\\(f(x) = a(x + 1)(x - 1)(x - 2)\\). Règle \\(a\\) pour que la courbe passe par le point (0 ; 4).", "\\(f(x) = a(x + 2)(x - 1)(x - 3)\\). Règle \\(a\\) pour que la courbe passe par (0 ; −3).", "Zéro double en 1 : \\(f(x) = a(x - 1)^2(x + 2)\\). Règle \\(a\\) pour que la courbe passe par (0 ; 1)."],
       play: slide({
         ctl: () => [{ k: "a", lab: "Coefficient a", min: -3, max: 3, step: 0.5 }],
         init: () => ({ a: 1 }),
@@ -266,8 +266,8 @@
         wins: [W(2, "(4/3) ÷ (2/3) = 4/3 · 3/2 = 2. Ou : on multiplie haut et bas par 3, (3 + 1) ÷ (3 − 1) = 2."), W(3, "(1 + 1/2) ÷ (1 − 1/2) = 1,5 ÷ 0,5 = 3 ; et (x + 2) ÷ (x − 2) = 6 ÷ 2 = 3."), W(3, "6/x · x²/2 = 6x²/(2x) = 3x, donc k = 3.")] }),
     },
     eqrat: {
-      predict: { q: "Pour résoudre 6 ÷ (x − 1) = 2, que vaut-il mieux dire de x = 1 ?", choices: ["il est interdit", "c'est la solution", "c'est une solution parmi d'autres"], good: 0,
-        why: "x = 1 annule le dénominateur : 6 ÷ 0 n'existe pas. On le note d'abord, puis on résout : 6 = 2(x − 1), x = 4, qui est permis." },
+      predict: { q: "Pour résoudre \\(6 \\div (x - 1) = 2\\), que vaut-il mieux dire de \\(x = 1\\) ?", choices: ["il est interdit", "c'est la solution", "c'est une solution parmi d'autres"], good: 0,
+        why: "\\(x = 1\\) annule le dénominateur : \\(6 \\div 0\\) n'existe pas. On le note d'abord, puis on résout : \\(6 = 2(x - 1)\\), \\(x = 4\\), qui est permis." },
       defis: ["Résous \\(\\dfrac{12}{x + 2} = 3\\).", "Résous \\(\\dfrac{x + 3}{x - 1} = \\dfrac{5}{2}\\) (fraction acceptée).", "Résous \\(\\dfrac{x^2}{x - 3} = \\dfrac{9}{x - 3}\\)."],
       play: hunt({ ask: true, label: "x =", show: (x, s) => plain([x === -2 ? "x = −2 est interdit !" : "12 ÷ (" + nb(x) + " + 2) = " + nb(+(12 / (x + 2)).toFixed(4)) + " (on veut 3)",
         x === 1 ? "x = 1 est interdit !" : "(" + nb(x) + " + 3) ÷ (" + nb(x) + " − 1) = " + nb(+((x + 3) / (x - 1)).toFixed(4)) + " (on veut 2,5)",
@@ -289,9 +289,9 @@
     homog: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Asymptote verticale : là où le dénominateur s'annule, \\(x = -\\frac{d}{c}\\). Asymptote horizontale : pour x très grand, seuls les termes en \\(x\\) comptent, \\(y = \\frac{a}{c}\\).", exemple: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\) : asymptote verticale \\(x = 3\\), horizontale \\(y = 2\\)."] },
-      predict: { q: "f(x) = (2x + 1) ÷ (x − 3). Pour quelle valeur de x la fonction n'existe-t-elle pas ?", choices: ["3", "−3", "−1/2"], good: 0,
-        why: "x = 3 annule le dénominateur. Près de 3, la courbe file vers le haut ou le bas : elle longe une droite verticale sans la toucher, l'asymptote verticale x = 3." },
-      defis: ["f(x) = (ax + 1) ÷ (x + d). Règle d pour placer l'asymptote verticale en x = 3.", "Quand x devient très grand, la courbe longe une droite horizontale : l'asymptote horizontale. Règle a pour qu'elle soit y = −2.", "Règle a et d pour que la courbe passe par (0 ; 0,5) et ait pour asymptote horizontale y = 3."],
+      predict: { q: "\\(f(x) = (2x + 1) \\div (x - 3)\\). Pour quelle valeur de \\(x\\) la fonction n'existe-t-elle pas ?", choices: ["3", "−3", "\\(-\\frac{1}{2}\\)"], good: 0,
+        why: "\\(x = 3\\) annule le dénominateur. Près de 3, la courbe file vers le haut ou le bas : elle longe une droite verticale sans la toucher, l'asymptote verticale \\(x = 3\\)." },
+      defis: ["\\(f(x) = (ax + 1) \\div (x + d)\\). Règle \\(d\\) pour placer l'asymptote verticale en \\(x = 3\\).", "Quand \\(x\\) devient très grand, la courbe longe une droite horizontale : l'asymptote horizontale. Règle \\(a\\) pour qu'elle soit \\(y = -2\\).", "Règle \\(a\\) et \\(d\\) pour que la courbe passe par (0 ; 0,5) et ait pour asymptote horizontale \\(y = 3\\)."],
       play: slide({
         ctl: () => [{ k: "a", lab: "a (devant x en haut)", min: -4, max: 4 }, { k: "d", lab: "d (en bas)", min: -4, max: 4 }],
         init: (s) => [{ a: 1, d: 2 }, { a: 1, d: -3 }, { a: -2, d: -3 }][s],
@@ -305,9 +305,9 @@
         ask: [null, { q: "f(x) = \\(\\dfrac{6x - 1}{2x + 4}\\). Asymptote horizontale : y = ?", ans: 3, ok: "6x ÷ 2x = 3 : asymptote y = 3 (les nombres −1 et 4 ne comptent pas).", no: "Pour x très grand, seuls les termes en x comptent : 6x ÷ 2x." }, null] }),
     },
     homogrec: {
-      predict: { q: "f(x) = 3 ÷ (x − 2). On sait que f(5) = 1. Que vaut f⁻¹(1) ?", choices: ["5", "1", "1/5"], good: 0,
-        why: "La réciproque défait ce que fait f : f envoie 5 sur 1, donc f⁻¹ renvoie 1 sur 5. Sur le graphe, (5 ; 1) devient (1 ; 5) : symétrie par rapport à la droite y = x." },
-      defis: ["f(x) = 3 ÷ (x − 2). Calcule f⁻¹(6), c'est-à-dire le x tel que f(x) = 6.", "f(x) = (2x + 1) ÷ (x − 3). En isolant x dans y = f(x), on trouve f⁻¹(x) = (3x + 1) ÷ (x − c). Que vaut c ?", "f(x) = (4x − 1) ÷ (x + 2). L'asymptote horizontale de f⁻¹ est y = … ?"],
+      predict: { q: "\\(f(x) = 3 \\div (x - 2)\\). On sait que \\(f(5) = 1\\). Que vaut \\(f^{-1}(1)\\) ?", choices: ["5", "1", "\\(\\frac{1}{5}\\)"], good: 0,
+        why: "La réciproque défait ce que fait \\(f\\) : \\(f\\) envoie 5 sur 1, donc \\(f^{-1}\\) renvoie 1 sur 5. Sur le graphe, (5 ; 1) devient (1 ; 5) : symétrie par rapport à la droite \\(y = x\\)." },
+      defis: ["\\(f(x) = 3 \\div (x - 2)\\). Calcule \\(f^{-1}(6)\\), c'est-à-dire le \\(x\\) tel que \\(f(x) = 6\\).", "\\(f(x) = (2x + 1) \\div (x - 3)\\). En isolant \\(x\\) dans \\(y = f(x)\\), on trouve \\(f^{-1}(x) = (3x + 1) \\div (x - c)\\). Que vaut \\(c\\) ?", "\\(f(x) = (4x - 1) \\div (x + 2)\\). L'asymptote horizontale de \\(f^{-1}\\) est \\(y = \\ldots\\) ?"],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => hrFig(s, null), show: (x, s) => hrFig(s, x),
         miss: (x, s) => ["3 ÷ (x − 2) = 6 donne x − 2 = 3 ÷ 6.", "y(x − 3) = 2x + 1, donc xy − 2x = 3y + 1 : mets x en évidence.", "Ce qui est vertical pour f devient horizontal pour f⁻¹ (symétrie par rapport à y = x)."][s],
         wins: [W(2.5, "x − 2 = 0,5, donc f⁻¹(6) = 2,5 ; le point (2,5 ; 6) de f devient (6 ; 2,5) sur f⁻¹."), W(2, "x(y − 2) = 3y + 1, donc x = (3y + 1) ÷ (y − 2) ; on échange les lettres, donc c = 2."), W(-2, "f a pour asymptote verticale x = −2 ; par symétrie, f⁻¹ a pour asymptote horizontale y = −2.")] }),
@@ -349,7 +349,7 @@
       retiens: { regle: "\\(y = b^x\\) : quand x augmente de 1, on multiplie par \\(b\\). Si \\(b > 1\\), la courbe monte ; si \\(0 < b < 1\\), elle descend. Pour résoudre \\(b^{\\ldots} = b^{\\ldots}\\), on écrit les deux membres avec la même base et on égale les exposants.", exemple: ["\\(y = b^x\\) passe par \\((2 ; 9)\\) : \\(b^2 = 9\\), \\(b = 3\\)", "\\(4^x = 8\\) : \\(2^{2x} = 2^3\\), donc \\(x = \\frac{3}{2}\\)"], piege: "Écris d'abord les deux membres avec la même base : \\(4^x = (2^2)^x = 2^{2x}\\)." },
       predict: { q: "On plie une feuille de papier en deux, puis encore en deux… 10 fois de suite. Combien d'épaisseurs obtient-on ?", choices: ["20", "100", "1'024"], good: 2,
         why: "Chaque pliage multiplie le nombre d'épaisseurs par 2 : 2¹⁰ = 1'024. Multiplier par le même nombre à chaque étape, c'est une croissance exponentielle." },
-      defis: ["Règle la base b pour que la courbe y = bˣ passe par le point (2 ; 9).", "Règle b pour que la courbe passe par (−2 ; 4). Que fait-elle quand x augmente ?", "Règle b pour que la courbe passe par (3 ; 8)."],
+      defis: ["Règle la base \\(b\\) pour que la courbe \\(y = b^x\\) passe par le point (2 ; 9).", "Règle \\(b\\) pour que la courbe passe par (−2 ; 4). Que fait-elle quand \\(x\\) augmente ?", "Règle \\(b\\) pour que la courbe passe par (3 ; 8)."],
       play: slide({
         ctl: () => [{ k: "b", lab: "Base b", min: 0.25, max: 4, step: 0.25 }],
         init: () => ({ b: 1.5 }),
@@ -365,7 +365,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(a^{\\frac{1}{n}} = \\sqrt[n]{a}\\) et \\(a^{\\frac{p}{n}} = \\left(\\sqrt[n]{a}\\right)^p\\) (pour \\(a > 0\\)) : la racine, puis la puissance. Les règles restent vraies : \\(a^r \\cdot a^s = a^{r + s}\\), \\(a^{-r} = \\frac{1}{a^r}\\).", exemple: ["\\(9^{\\frac{1}{2}} = \\sqrt{9} = 3\\)", "\\(8^{\\frac{2}{3}} = (\\sqrt[3]{8})^2 = 4\\)", "\\(16^{-\\frac{3}{4}} = \\frac{1}{(\\sqrt[4]{16})^3} = \\frac{1}{8}\\)"] },
       predict: { q: "Que vaut \\(9^{\\frac{1}{2}}\\) ?", choices: ["4,5", "3", "81"], good: 1,
-        why: "9^(1/2) · 9^(1/2) = 9^(1/2 + 1/2) = 9¹ = 9 : c'est le nombre positif qui, multiplié par lui-même, donne 9, donc √9 = 3. L'exposant 1/2 ne divise pas par 2 !" },
+        why: "\\(9^{\\frac{1}{2}} \\cdot 9^{\\frac{1}{2}} = 9^{\\frac{1}{2} + \\frac{1}{2}} = 9^1 = 9\\) : c'est le nombre positif qui, multiplié par lui-même, donne 9, donc \\(\\sqrt{9} = 3\\). L'exposant \\(\\frac{1}{2}\\) ne divise pas par 2 !" },
       defis: ["Calcule \\(125^{\\frac{1}{3}}\\).", "Calcule \\(8^{\\frac{2}{3}}\\).", "Calcule \\(16^{-\\frac{3}{4}}\\) (fraction acceptée)."], garde: [1, 2], // la 1re reprend le « Devine »
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["125^(1/3) : le nombre dont le cube vaut 125", "8^(2/3) = (8^(1/3))² : racine cubique, puis carré", "16^(−3/4) = 1 ÷ 16^(3/4) ; 16^(1/4) = 2 (car 2⁴ = 16)"][s] + " ; " + tu(x)),
         wins: [W(5, "5³ = 125, donc 125^(1/3) = ∛125 = 5."), W(4, "∛8 = 2, puis 2² = 4."), W(1 / 8, "16^(1/4) = 2, 2³ = 8, et l'exposant négatif donne l'inverse : 1/8.")] }),
@@ -389,9 +389,9 @@
           { q: "même iode (80 g, demi-vie 8 jours) : combien de grammes après 16 jours ?", ans: 20, ok: "Deux demi-vies : 80 · 0,5² = 20 g.", no: "16 jours = deux demi-vies : on divise deux fois par 2." }] }),
     },
     compo: {
-      predict: { q: "f(x) = x + 3 et g(x) = 2x. Pour calculer f(g(5)), on commence par…", choices: ["g, puis f", "f, puis g"], good: 0,
-        why: "On calcule d'abord ce qui est à l'intérieur : g(5) = 10, puis f(10) = 13. On note f ∘ g (« f rond g ») : g agit en premier, même si on l'écrit en second." },
-      defis: ["f(x) = 2x + 1 et g(x) = x². Calcule (f ∘ g)(3).", "Mêmes f et g : calcule (g ∘ f)(3).", "f(x) = 3x − 2 et g(x) = x² + 1. Calcule (f ∘ g)(−2) − (g ∘ f)(−2)."],
+      predict: { q: "\\(f(x) = x + 3\\) et \\(g(x) = 2x\\). Pour calculer \\(f(g(5))\\), on commence par…", choices: ["\\(g\\), puis \\(f\\)", "\\(f\\), puis \\(g\\)"], good: 0,
+        why: "On calcule d'abord ce qui est à l'intérieur : \\(g(5) = 10\\), puis \\(f(10) = 13\\). On note \\(f \\circ g\\) (« \\(f\\) rond \\(g\\) ») : \\(g\\) agit en premier, même si on l'écrit en second." },
+      defis: ["\\(f(x) = 2x + 1\\) et \\(g(x) = x^2\\). Calcule \\((f \\circ g)(3)\\).", "Mêmes \\(f\\) et \\(g\\) : calcule \\((g \\circ f)(3)\\).", "\\(f(x) = 3x - 2\\) et \\(g(x) = x^2 + 1\\). Calcule \\((f \\circ g)(-2) - (g \\circ f)(-2)\\)."],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => compoFig(s, null), show: (x, s) => compoFig(s, x),
         miss: (x, s) => ["(f ∘ g)(3) = f(g(3)) : g(3) = 9, puis f(9).", "(g ∘ f)(3) = g(f(3)) : f d'abord.", "Calcule séparément f(g(−2)) et g(f(−2)), puis la différence."][s],
         wins: [W(19, "g(3) = 9, puis f(9) = 2 · 9 + 1 = 19."), W(49, "f(3) = 7, puis g(7) = 49. Donc f ∘ g et g ∘ f ne donnent pas la même chose."), W(-52, "f(g(−2)) = f(5) = 13 et g(f(−2)) = g(−8) = 65 : 13 − 65 = −52.")] }),
@@ -399,9 +399,9 @@
     decomp: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["\\(\\sqrt{3x + 1}\\) : \\(g(x) = 3x + 1\\), \\(f(x) = \\sqrt{x}\\)", "\\((2x - 5)^3\\) : \\(g(x) = 2x - 5\\), \\(f(x) = x^3\\)"] },
-      predict: { q: "h(x) = √(3x + 1). Pour calculer h(5), quelle opération fait-on en dernier ?", choices: ["la racine", "fois 3", "plus 1"], good: 0,
-        why: "3 · 5 + 1 = 16, puis √16 = 4 : la racine vient en dernier. C'est la fonction « extérieure » f(x) = √x ; l'« intérieure » est g(x) = 3x + 1, et h = f ∘ g." },
-      defis: ["h(x) = (2x − 5)³ = f(g(x)) avec f(x) = x³. Que vaut g(4) ?", "h(x) = 1 ÷ (x² + 4) = f(g(x)) avec g(x) = x² + 4. Que vaut f(8) ?", "h(x) = √(x² + 9) = f(g(x)). Calcule l'intérieur g(4), puis h(4) = f(g(4)). Que vaut h(4) ?"],
+      predict: { q: "\\(h(x) = \\sqrt{3x + 1}\\). Pour calculer \\(h(5)\\), quelle opération fait-on en dernier ?", choices: ["la racine", "fois 3", "plus 1"], good: 0,
+        why: "\\(3 \\cdot 5 + 1 = 16\\), puis \\(\\sqrt{16} = 4\\) : la racine vient en dernier. C'est la fonction « extérieure » \\(f(x) = \\sqrt{x}\\) ; l'« intérieure » est \\(g(x) = 3x + 1\\), et \\(h = f \\circ g\\)." },
+      defis: ["\\(h(x) = (2x - 5)^3 = f(g(x))\\) avec \\(f(x) = x^3\\). Que vaut \\(g(4)\\) ?", "\\(h(x) = 1 \\div (x^2 + 4) = f(g(x))\\) avec \\(g(x) = x^2 + 4\\). Que vaut \\(f(8)\\) ?", "\\(h(x) = \\sqrt{x^2 + 9} = f(g(x))\\). Calcule l'intérieur \\(g(4)\\), puis \\(h(4) = f(g(4))\\). Que vaut \\(h(4)\\) ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["l'intérieur de (2x − 5)³ est g(x) = 2x − 5", "l'extérieur f prend l'inverse du nombre reçu", "g(x) = x² + 9 (intérieur), f(x) = √x (extérieur)"][s] + " ; " + tu(x)),
         wins: [W(3, "g(x) = 2x − 5, donc g(4) = 3 (et h(4) = 3³ = 27)."), W(1 / 8, "f(x) = 1 ÷ x, donc f(8) = 1/8 = 0,125."), W(5, "g(4) = 16 + 9 = 25, puis f(25) = √25 = 5.")] }),
     },
@@ -439,9 +439,9 @@
     bijection: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["\\(x^2\\) n'est pas injective sur \\(\\mathbb{R}\\) : \\(3^2 = (-3)^2 = 9\\)", "\\((x - 3)^2 + 1\\) : bijection de \\([3 \\, ; +\\infty[\\) vers \\([1 \\, ; +\\infty[\\)"] },
-      predict: { q: "f(x) = x². Combien de nombres ont pour image 9 ?", choices: ["deux", "un", "aucun"], good: 0,
-        why: "3² = 9 et (−3)² = 9 : deux nombres différents ont la même image. La fonction carré n'est donc pas injective sur ℝ : une droite horizontale coupe sa courbe deux fois." },
-      defis: ["f(x) = (x − 3)² + 1 sur [m ; 7]. Règle m pour que toute droite horizontale coupe la courbe au plus une fois, en gardant le plus de nombres possible.", "f(x) = (x + 2)² − 4 sur [m ; 3]. Même consigne.", "g(x) = −(x − 1)² + 6 sur [m ; 4] (parabole tournée vers le bas). Même consigne."],
+      predict: { q: "\\(f(x) = x^2\\). Combien de nombres ont pour image 9 ?", choices: ["deux", "un", "aucun"], good: 0,
+        why: "\\(3^2 = 9\\) et \\((-3)^2 = 9\\) : deux nombres différents ont la même image. La fonction carré n'est donc pas injective sur ℝ : une droite horizontale coupe sa courbe deux fois." },
+      defis: ["\\(f(x) = (x - 3)^2 + 1\\) sur \\([m\\,;\\,7]\\). Règle \\(m\\) pour que toute droite horizontale coupe la courbe au plus une fois, en gardant le plus de nombres possible.", "\\(f(x) = (x + 2)^2 - 4\\) sur \\([m\\,;\\,3]\\). Même consigne.", "\\(g(x) = -(x - 1)^2 + 6\\) sur \\([m\\,;\\,4]\\) (parabole tournée vers le bas). Même consigne."],
       play: slide({
         ctl: (s) => [{ k: "m", lab: "Début m de l'ensemble de départ", min: BIJ[s].min, max: BIJ[s].max, step: 0.5 }],
         init: (s) => ({ m: BIJ[s].m0 }),
@@ -458,9 +458,9 @@
           { q: "g est alors une bijection de [1 ; 4] sur [k ; 6]. Que vaut k ?", ans: -3, ok: "g(4) = −9 + 6 = −3 : la branche descend de 6 à −3.", no: "La branche descend : la plus petite image est g(4)." }] }),
     },
     recip: {
-      predict: { q: "f(x) = 2x + 1 transforme 3 en 7. Que fait la réciproque f⁻¹ avec 7 ?", choices: ["elle le renvoie sur 3", "elle donne 15", "elle donne 1/7"], good: 0,
-        why: "La réciproque défait ce que fait f : f⁻¹(7) = 3. (15 = f(7) ; 1/7 est l'inverse de 7, c'est autre chose.)" },
-      defis: ["f(x) = 2x + 1. Calcule f⁻¹(11), c'est-à-dire le nombre x tel que f(x) = 11.", "f(x) = 3x − 4. On écrit y = 3x − 4, on isole x, puis on échange les lettres : f⁻¹(x) = (x + p) ÷ 3. Que vaut p ?", "f(x) = x³ + 1 passe par (2 ; 9). Le point du graphe de f⁻¹ d'ordonnée 2 a quelle abscisse ?"],
+      predict: { q: "\\(f(x) = 2x + 1\\) transforme 3 en 7. Que fait la réciproque \\(f^{-1}\\) avec 7 ?", choices: ["elle le renvoie sur 3", "elle donne 15", "elle donne \\(\\frac{1}{7}\\)"], good: 0,
+        why: "La réciproque défait ce que fait \\(f\\) : \\(f^{-1}(7) = 3\\). (\\(15 = f(7)\\) ; \\(\\frac{1}{7}\\) est l'inverse de 7, c'est autre chose.)" },
+      defis: ["\\(f(x) = 2x + 1\\). Calcule \\(f^{-1}(11)\\), c'est-à-dire le nombre \\(x\\) tel que \\(f(x) = 11\\).", "\\(f(x) = 3x - 4\\). On écrit \\(y = 3x - 4\\), on isole \\(x\\), puis on échange les lettres : \\(f^{-1}(x) = (x + p) \\div 3\\). Que vaut \\(p\\) ?", "\\(f(x) = x^3 + 1\\) passe par (2 ; 9). Le point du graphe de \\(f^{-1}\\) d'ordonnée 2 a quelle abscisse ?"],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => rcFig(s, null), show: (x, s) => rcFig(s, x),
         miss: (x, s) => ["Résous 2x + 1 = 11.", "y = 3x − 4 donne 3x = y + 4.", "La réciproque échange les coordonnées : (2 ; 9) devient (9 ; 2)."][s],
         wins: [W(5, "2x + 1 = 11 donne x = 5. Ainsi f⁻¹(11) = 5, et le point (5 ; 11) de f devient (11 ; 5) sur f⁻¹."), W(4, "x = (y + 4) ÷ 3 ; on échange les lettres, d'où f⁻¹(x) = (x + 4) ÷ 3. Vérification : f(2) = 2 et f⁻¹(2) = 2."), W(9, "(2 ; 9) sur f donne (9 ; 2) sur f⁻¹ : symétrie par rapport à la droite y = x.")] }),
@@ -470,7 +470,7 @@
       retiens: { regle: "\\(\\log_b x = y\\) signifie \\(b^y = x\\) : le logarithme est un exposant. Sur la courbe \\(y = 2^x\\), on lit \\(\\log_2\\) d'une hauteur sur l'axe des x. Un logarithme peut être négatif.", exemple: ["\\(\\log_2 8 = 3\\), car \\(2^3 = 8\\) ; \\(\\log_2 32 = 5\\)", "\\(\\log_2 \\frac{1}{8} = -3\\), car \\(2^{-3} = \\frac{1}{8}\\)", "\\(\\log_2 \\sqrt{2} = \\frac{1}{2}\\)"], piege: "\\(\\log_2 8 = 3\\), l'exposant, et non \\(8 \\div 2 = 4\\)." },
       predict: { q: "log₂ 8 répond à la question…", choices: ["2 à quelle puissance donne 8 ?", "combien vaut 8 ÷ 2 ?", "8 à quelle puissance donne 2 ?"], good: 0,
         why: "log₂ 8 est l'exposant qu'il faut donner à 2 pour obtenir 8 : 2³ = 8, donc log₂ 8 = 3." },
-      defis: ["Fais glisser le point sur la courbe y = 2ˣ jusqu'à la hauteur 32. Tu lis alors log₂ 32 sur l'axe des x.", "Même courbe : trouve log₂(1/8), c'est-à-dire la hauteur 0,125.", "Et log₂ √2 (hauteur ≈ 1,41) ?"],
+      defis: ["Fais glisser le point sur la courbe \\(y = 2^x\\) jusqu'à la hauteur 32. Tu lis alors \\(\\log_2 32\\) sur l'axe des \\(x\\).", "Même courbe : trouve \\(\\log_2 \\frac{1}{8}\\), c'est-à-dire la hauteur 0,125.", "Et \\(\\log_2 \\sqrt{2}\\) (hauteur ≈ 1,41) ?"],
       play: slide({
         ctl: () => [{ k: "x", lab: "Exposant x", min: -4, max: 6, step: 0.5 }],
         init: () => ({ x: 2 }),
@@ -484,8 +484,8 @@
     logbase: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(\\log_a b = \\frac{\\ln b}{\\ln a} = \\frac{\\log b}{\\log a}\\) (changement de base, pour la calculatrice).", piege: "\\(\\log_2 10 = \\log 10 \\div \\log 2\\), pas \\(\\log 10 - \\log 2\\) (qui vaut \\(\\log 5\\))." },
-      predict: { q: "La calculatrice n'a pas de touche log₂. Pour calculer log₂ 10, on tape…", choices: ["log 10 ÷ log 2", "log 10 − log 2", "log(10 ÷ 2)"], good: 0,
-        why: "Changement de base : log₂ 10 = log 10 ÷ log 2 ≈ 3,32. Vérification : 2^3,32 ≈ 10. (log 10 − log 2 = log 5, autre chose.)" },
+      predict: { q: "La calculatrice n'a pas de touche \\(\\log_2\\). Pour calculer \\(\\log_2 10\\), on tape…", choices: ["\\(\\log 10 \\div \\log 2\\)", "\\(\\log 10 - \\log 2\\)", "\\(\\log(10 \\div 2)\\)"], good: 0,
+        why: "Changement de base : \\(\\log_2 10 = \\log 10 \\div \\log 2 \\approx 3{,}32\\). Vérification : \\(2^{3{,}32} \\approx 10\\). (\\(\\log 10 - \\log 2 = \\log 5\\), autre chose.)" },
       defis: ["Valeur exacte de \\(\\log_4 8\\) (écris 4 et 8 comme puissances de 2).", "Valeur exacte de \\(\\log_{27} 9\\) (fraction).", "5'000 bactéries triplent chaque heure. Après combien d'heures sont-elles 100'000 ? (au dixième)"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["4 = 2² et 8 = 2³ : log₄ 8 = ln 2³ ÷ ln 2²", "27 = 3³ et 9 = 3²", "5'000 · 3ᵗ = 100'000, donc 3ᵗ = 20 et t = ln 20 ÷ ln 3"][s] + " ; " + tu(x)),
         wins: [W(1.5, "ln 2³ ÷ ln 2² = 3 ln 2 ÷ (2 ln 2) = 3/2 : en effet 4^1,5 = 2³ = 8."), W(2 / 3, "ln 3² ÷ ln 3³ = 2/3 : en effet ∛27 = 3 et 3² = 9."), (x) => (Math.abs(x - 2.7) < 1e-9 || Math.abs(x - 2.73) < 1e-9 ? "3ᵗ = 20, t = ln 20 ÷ ln 3 ≈ 2,73 h, soit environ 2 h 44 min." : "")] }),
@@ -546,9 +546,9 @@
       retiens: { regle: "On ramène tout d'un côté (\\(P(x) \\ge 0\\), \\(< 0\\)…) et on factorise \\(P(x)\\). On place les zéros dans l'ordre et on cherche le signe de chaque facteur ; le signe du produit se lit colonne par colonne. Un facteur \\(x^2\\) ou \\((x - a)^2\\) ne change pas de signe. Inégalité large : les zéros sont solutions ; stricte : ils ne le sont pas.",
         exemple: ["\\((x + 2)(x - 1)(x - 4) < 0\\) : \\(S = \\,]-\\infty \\,;\\, -2[\\, \\cup \\,]1 \\,;\\, 4[\\)", "\\(x^3 \\ge 4x^2 \\iff x^2(x - 4) \\ge 0\\) : \\(S = \\{0\\} \\cup [4 \\,;\\, +\\infty[\\)", "\\((x - 3)^2(x + 1) < 0\\) : \\(S = \\,]-\\infty \\,;\\, -1[\\)"],
         piege: "Ne divise jamais une inéquation par une expression dont tu ne connais pas le signe (\\(x\\), \\(x^2\\)…) : factorise plutôt." },
-      predict: { q: "Pour résoudre x³ ≥ 4x², peut-on diviser les deux membres par x² ?", choices: ["Oui, x² est positif", "Non, on perdrait une solution"], good: 1,
-        why: "x² peut valoir 0 : x = 0 vérifie 0 ≥ 0, c'est une solution. En divisant par x², on ne garde que x ≥ 4 et on la perd. On factorise : x²(x − 4) ≥ 0." },
-      defis: ["P(x) = (x + 2)(x − 1)(x − 4). Place x dans l'intervalle borné où P(x) < 0.", "x³ ≥ 4x² s'écrit x²(x − 4) ≥ 0. Une solution est isolée, en dehors de [4 ; +∞[ : place x dessus."],
+      predict: { q: "Pour résoudre \\(x^3 \\ge 4x^2\\), peut-on diviser les deux membres par \\(x^2\\) ?", choices: ["Oui, \\(x^2\\) est positif", "Non, on perdrait une solution"], good: 1,
+        why: "\\(x^2\\) peut valoir 0 : \\(x = 0\\) vérifie \\(0 \\ge 0\\), c'est une solution. En divisant par \\(x^2\\), on ne garde que \\(x \\ge 4\\) et on la perd. On factorise : \\(x^2(x - 4) \\ge 0\\)." },
+      defis: ["\\(P(x) = (x + 2)(x - 1)(x - 4)\\). Place \\(x\\) dans l'intervalle borné où \\(P(x) < 0\\).", "\\(x^3 \\ge 4x^2\\) s'écrit \\(x^2(x - 4) \\ge 0\\). Une solution est isolée, en dehors de \\([4\\,;\\,+\\infty[\\) : place \\(x\\) dessus."],
       play: slide({
         ctl: () => [{ k: "x", lab: "x", min: -4, max: 6, step: 0.5 }],
         init: (s) => ({ x: s ? 2 : 0 }),

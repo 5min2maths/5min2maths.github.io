@@ -1787,7 +1787,7 @@ indicesForme("idrem", {
   "erreur": (q) => "Il manque un terme dans la réponse " + deQui11(q) + " : (a + b)² en a trois, pense au double produit.",
   "coef": "Le premier terme a un coefficient : son carré porte sur le nombre et sur x.",
   "deuxlettres": "Applique (a − b)² avec a et b qui sont eux-mêmes des monômes : élève chacun au carré (nombre et lettre).",
-  "diff2": "C'est (a − b)(a + b) : il reste a² − b², où a contient le coefficient de x.",
+  "diff2": "C'est \\((a - b)(a + b)\\) : il reste \\(a^2 - b^2\\), où \\(a\\) contient le coefficient de \\(x\\).",
   "completer": "Le double produit est le terme en x : quel nombre, doublé, donne son coefficient ?",
   "mental": "Écris le nombre comme une somme facile (dizaine ronde plus un petit nombre), puis utilise (a + b)².",
   "v27-idrem-carre": "Aire d'un carré = côté au carré : développe le carré de la somme avec l'identité remarquable.",

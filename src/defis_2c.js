@@ -57,8 +57,8 @@
     const rhs1 = -(r1 ** 3) - c, rhs2 = Rs - s ** 3 - c;
     return PB("Soit " + M("P(x) = x^3 + px^2 + qx" + sg(c)) + ", où " + M("p") + " et " + M("q") + " sont des nombres réels. On sait que " + M("P(x)") + " est divisible par " + M(xm(r1)) + " et que le reste de la division de " + M("P(x)") + " par " + M(xm(s)) + " vaut " + X(Rs) + ".",
       [["a) Valeur de " + M("p"), p], ["b) Valeur de " + M("q"), q], ["c) Les deux autres racines de " + M("P") + " (séparées par « ; »)", SET([r2, r3])]],
-      ["Théorème du reste : le reste de la division de P(x) par x − a est P(a). Écris P(" + T(r1) + ") = 0 et P(" + T(s) + ") = " + T(Rs) + " : deux équations en p et q.",
-        "Résous ce système, puis divise P(x) par " + xmT(r1) + " (schéma de Horner) : le quotient est un trinôme à factoriser."],
+      ["Théorème du reste : le reste de la division de \\(P(x)\\) par \\(x - a\\) est \\(P(a)\\). Écris " + M("P(" + N(r1) + ") = 0") + " et " + M("P(" + N(s) + ") = " + N(Rs)) + " : deux équations en \\(p\\) et \\(q\\).",
+        "Résous ce système, puis divise \\(P(x)\\) par " + M(xm(r1)) + " (schéma de Horner) : le quotient est un trinôme à factoriser."],
       M("P(" + r1 + ") = 0 \\iff " + r1 * r1 + "p" + sg(r1) + "q = " + rhs1) + " et " + M("P(" + s + ") = " + Rs + " \\iff " + s * s + "p" + sg(s) + "q = " + rhs2) + ". a) b) Le système donne " + M("p = " + p) + " et " + M("q = " + q) + ". c) " +
       M("P(x) = (" + xm(r1) + ")(" + poly([1, -(r2 + r3), r2 * r3]) + ") = (" + xm(r1) + ")(" + xm(r2) + ")(" + xm(r3) + ")") + " : les autres racines sont " + X(Math.min(r2, r3)) + " et " + X(Math.max(r2, r3)) + ".");
   });
@@ -71,7 +71,7 @@
     return PB("Soit " + M("P(x) = " + poly(cs)) + ".",
       [["a) Les racines entières de " + M("P") + " (séparées par « ; »)", SET(z)], ["b) La racine non entière de " + M("P") + " (fraction)", c / k],
         ["c) " + M("P(x)") + " complètement factorisé", EX("(x" + (-z[0] < 0 ? "" : "+") + -z[0] + ")(x" + (-z[1] < 0 ? "" : "+") + -z[1] + ")(x" + (-z[2] < 0 ? "" : "+") + -z[2] + ")(" + k + "x" + (-c < 0 ? "" : "+") + -c + ")", "product")]],
-      ["Une racine entière de P divise le terme constant " + T(cs[4]) + " : teste ces diviseurs (P(a) = 0 ?).", "Chaque racine trouvée permet une division (Horner) : il reste à la fin un facteur du 1er degré " + k + "x − …"],
+      ["Une racine entière de P divise le terme constant " + T(cs[4]) + " : teste ces diviseurs (\\(P(a) = 0\\) ?).", "Chaque racine trouvée permet une division (Horner) : il reste à la fin un facteur du 1er degré " + M(k + "x - \\ldots")],
       "Par essais : " + z.map((r) => M("P(" + r + ") = 0")).join(", ") + ". Trois divisions de Horner donnent " + M("P(x) = (" + xm(z[0]) + ")(" + xm(z[1]) + ")(" + xm(z[2]) + ")(" + poly([k, -c]) + ")") + ". a) " + z.map(X).join(" ; ") + ". b) " + M(poly([k, -c]) + " = 0 \\iff x = " + F(c / k)) + ".");
   });
   PX("polyexpr", () => { /* E3.3 + E3.4 : retrouver un polynôme de degré 3 par ses zéros et un point, puis étudier son signe */
@@ -83,7 +83,7 @@
     const ivs = signSet(f, r, op);
     return PB("Une fonction polynomiale " + M("f") + " de degré 3 a trois zéros : " + r.map(X).join(", ") + ". Son graphe coupe l'axe des ordonnées en " + M(pt(0, v0)) + ".",
       [["a) Coefficient dominant de " + M("f") + " (fraction acceptée)", a], ["b) Coefficient de " + M("x") + " dans la forme développée de " + M("f(x)"), cs[2]], ["c) Solutions de " + M("f(x) " + OPT[op] + " 0") + " (intervalles)", SOLS(ivs)]],
-      ["Les zéros donnent la forme f(x) = a(" + r.map(xmT).join(")(") + ") ; remplace x par 0 pour trouver a.", "c) Tableau des signes : le signe change à chaque zéro simple ; à droite de tous les zéros, f a le signe de a."],
+      ["Les zéros donnent la forme " + M("f(x) = a(" + r.map(xm).join(")(") + ")") + " ; remplace \\(x\\) par 0 pour trouver \\(a\\).", "c) Tableau des signes : le signe change à chaque zéro simple ; à droite de tous les zéros, \\(f\\) a le signe de \\(a\\)."],
       M("f(x) = a(" + r.map(xm).join(")(") + ")") + " ; " + M("f(0) = a \\cdot " + pr(-r[0]) + " \\cdot " + pr(-r[1]) + " \\cdot " + pr(-r[2]) + " = " + v0) + ", a) " + M("a = " + F(a)) + ". b) " + M("f(x) = " + poly(cs)) + ", coefficient de " + M("x") + " : " + X(cs[2]) + ". c) " + M("S = " + SolSet.show(ivs, true)) + ".");
   });
   PX("ineqpoly", () => { /* E3.4 : racine évidente → factorisation → tableau des signes (zéro double = point isolé ou zéro sans changement de signe) */
@@ -97,7 +97,7 @@
     const fac = (Math.abs(s) === 1 ? (s < 0 ? "-" : "") : s) + (dbl ? "(" + xm(r1) + ")^2(" + xm(r2) + ")" : "(" + xm(r1) + ")(" + xm(r2) + ")(" + xm(r3) + ")");
     return PB("On considère l'inéquation " + M(poly(cs) + " " + OPT[op] + " 0") + ".",
       [["a) Zéros du membre de gauche (séparés par « ; »)", SET(zs)], ["b) Ensemble des solutions (intervalles ; un point isolé s'écrit {a})", SOLS(ivs)], ["c) Combien d'entiers de " + M("-10") + " à " + M("10") + " sont solutions ?", cnt]],
-      ["Cherche une racine évidente parmi les diviseurs de " + T(cs[3]) + " (essaie ±1, ±2…), puis divise par x − a (Horner) et factorise le trinôme.",
+      ["Cherche une racine évidente parmi les diviseurs de " + T(cs[3]) + " (essaie ±1, ±2…), puis divise par \\(x - a\\) (Horner) et factorise le trinôme.",
         "Tableau des signes avec tous les facteurs." + (dbl ? " Attention : un facteur au carré ne change pas de signe." : "") + " Pour c), compte les entiers dans chaque intervalle."],
       M(poly(cs) + " = " + fac) + ". a) " + zs.map(X).join(" ; ") + ". b) Tableau des signes : " + M("S = " + SolSet.show(ivs, true)) + ". c) " + X(cnt) + " entiers.");
   });
@@ -110,8 +110,8 @@
     if (c === 0 || d === 0) return null;
     return PB("Résous l'équation " + M("\\frac{" + a + "}{" + xm(p) + "} - \\frac{" + poly([b, c]) + "}{" + xm(q) + "} = \\frac{" + d + "}{" + poly([1, -(p + q), p * q]) + "}") + ".",
       [["a) Valeurs interdites (séparées par « ; »)", SET([p, q])], ["b) En multipliant par le dénominateur commun, on obtient une équation du 2e degré. Ses solutions (« ; »)", SET([s1, z])], ["c) Solution(s) de l'équation de départ", SET([s1])]],
-      ["Factorise d'abord " + pT([1, -(p + q), p * q]) + " : c'est le dénominateur commun. Les valeurs qui l'annulent sont interdites.",
-        "Multiplie chaque terme par (" + xmT(p) + ")(" + xmT(q) + "), développe, ramène tout à gauche et résous. Puis compare avec les valeurs interdites."],
+      ["Factorise d'abord " + M(poly([1, -(p + q), p * q])) + " : c'est le dénominateur commun. Les valeurs qui l'annulent sont interdites.",
+        "Multiplie chaque terme par " + M("(" + xm(p) + ")(" + xm(q) + ")") + ", développe, ramène tout à gauche et résous. Puis compare avec les valeurs interdites."],
       M(poly([1, -(p + q), p * q]) + " = (" + xm(p) + ")(" + xm(q) + ")") + ", a) " + M("D = \\mathbb{R} \\setminus \\{" + Math.min(p, q) + " \\,;\\, " + Math.max(p, q) + "\\}") + ". b) " + M(a + "(" + xm(q) + ") - (" + poly([b, c]) + ")(" + xm(p) + ") = " + d) + " devient " + M(poly([-b, b * (s1 + z), -b * s1 * z]) + " = 0") + ", soit " + M((b === 1 ? "-" : "-" + b) + "(" + xm(s1) + ")(" + xm(z) + ") = 0") + " : " + M("x = " + s1) + " ou " + M("x = " + z) + ". c) " + M(z) + " est interdite : " + M("S = \\{" + s1 + "\\}") + ".");
   });
   PX("fracetage", () => { /* fraction à étages : simplifier → domaine → équation (parfois sans solution) */
@@ -121,7 +121,7 @@
     if (triv(w) || B === 0 || g === Math.abs(c)) return null;
     return PB("Soit " + M("F(x) = \\dfrac{\\frac{" + a + "}{" + xm(p) + "} " + (b < 0 ? "-" : "+") + " \\frac{" + Math.abs(b) + "}{x + " + p + "}}{\\frac{" + c + "}{x^2 - " + p * p + "}}") + ".",
       [["a) " + M("F(x)") + " simplifiée (sans fraction à étages)", EX("(" + A + "*x+(" + B + "))/" + c, "nodiv")], ["b) Valeurs interdites de " + M("F") + " (« ; »)", SET([-p, p])], ["c) Solution(s) de " + M("F(x) = " + F(w)) + " (« aucune » s'il n'y en a pas)", SET(none ? [] : [xs])]],
-      ["Mets d'abord le numérateur au même dénominateur (x − " + p + ")(x + " + p + ") = x² − " + p * p + ", puis divise : diviser par une fraction, c'est multiplier par son inverse.",
+      ["Mets d'abord le numérateur au même dénominateur " + M("(x - " + p + ")(x + " + p + ") = x^2 - " + p * p) + ", puis divise : diviser par une fraction, c'est multiplier par son inverse.",
         "Les valeurs interdites viennent de TOUS les dénominateurs de départ, même s'ils ont disparu après simplification."],
       "Numérateur : " + M("\\frac{" + a + "(x + " + p + ")" + sg(b) + "(" + xm(p) + ")}{x^2 - " + p * p + "} = \\frac{" + poly([A, B]) + "}{x^2 - " + p * p + "}") + ". a) " + M("F(x) = \\frac{" + poly([A, B]) + "}{x^2 - " + p * p + "} \\cdot \\frac{x^2 - " + p * p + "}{" + c + "} = \\frac{" + poly([A, B]) + "}{" + c + "}") + ". b) " + M("\\pm " + p) + ". c) " + M(poly([A, B]) + " = " + F(c * w) + " \\iff x = " + xs) + (none ? ", valeur interdite : aucune solution." : ", qui est permise : " + M("S = \\{" + xs + "\\}") + "."));
   });
@@ -132,7 +132,7 @@
     if (d === 0 || a * d - b * c === 0 || triv(-d / c) || triv(a / c) || r1 === -d / c || r2 === -d / c || Math.abs(b) > 30) return null;
     return PB("Soit " + M("f(x) = \\frac{" + poly([a, b]) + "}{" + poly([c, d]) + "}") + ".",
       [["a) Asymptote verticale : " + M("x = \\ldots"), -d / c], ["b) Asymptote horizontale : " + M("y = \\ldots"), a / c], ["c) Abscisses des points où le graphe de " + M("f") + " coupe la droite " + M("y = x") + " (« ; »)", SET([r1, r2])]],
-      ["Asymptote verticale : là où le dénominateur s'annule. Asymptote horizontale : quotient des coefficients de x.", "c) Résous f(x) = x : multiplie par " + pT([c, d]) + " et ramène tout d'un côté."],
+      ["Asymptote verticale : là où le dénominateur s'annule. Asymptote horizontale : quotient des coefficients de \\(x\\).", "c) Résous \\(f(x) = x\\) : multiplie par " + M(poly([c, d])) + " et ramène tout d'un côté."],
       "a) " + M(poly([c, d]) + " = 0 \\iff x = " + F(-d / c)) + ". b) " + M("y = " + (c === 1 ? F(a) : "\\frac{" + a + "}{" + c + "} = " + F(a / c))) + ". c) " + M(poly([a, b]) + " = x(" + poly([c, d]) + ") \\iff " + poly([c, d - a, -b]) + " = 0 \\iff " + (c === 1 ? "" : c) + "(" + xm(r1) + ")(" + xm(r2) + ") = 0") + ", soit " + M("x = " + r1) + " ou " + M("x = " + r2) + " (valeurs permises).");
   });
   PX("homogrec", () => { /* E4.3 : réciproque d'une homographique, son domaine, une valeur */
@@ -143,7 +143,7 @@
     const ex = "(" + -d + "*x+(" + b + "))/(" + c + "*x-(" + a + "))";
     return PB("Soit " + M("f(x) = \\frac{" + poly([a, b]) + "}{" + poly([c, d]) + "}") + ", bijection de " + M("\\mathbb{R} \\setminus \\{" + F(-d / c) + "\\}") + " vers " + M("\\mathbb{R} \\setminus \\{" + F(a / c) + "\\}") + ".",
       [["a) Expression de " + M("f^{-1}(x)"), EX(ex, "onefrac")], ["b) Valeur interdite de " + M("f^{-1}"), a / c], ["c) " + M("f^{-1}\\left(" + F(v) + "\\right)"), w]],
-      ["Pose y = f(x), multiplie par le dénominateur et isole x : tous les termes en x d'un côté, puis mets x en évidence.", "c) Remplace x par " + T(v) + " dans f⁻¹(x), ou résous f(x) = " + T(v) + "."],
+      ["Pose \\(y = f(x)\\), multiplie par le dénominateur et isole \\(x\\) : tous les termes en \\(x\\) d'un côté, puis mets \\(x\\) en évidence.", "c) Remplace \\(x\\) par " + M(F(v)) + " dans \\(f^{-1}(x)\\), ou résous " + M("f(x) = " + F(v)) + "."],
       M("y = \\frac{" + poly([a, b]) + "}{" + poly([c, d]) + "} \\iff " + (c === 1 ? "" : c) + "xy" + sg(d) + "y = " + poly([a, b]) + " \\iff x(" + poly([c, -a], "y") + ") = " + poly([-d, b], "y")) + ". a) " + M("f^{-1}(x) = \\frac{" + poly([-d, b]) + "}{" + poly([c, -a]) + "}") + ". b) " + M("x = " + F(a / c)) + " (c'est l'asymptote horizontale de " + M("f") + "). c) " + M("f(" + w + ") = " + F(v)) + ", donc " + M("f^{-1}\\left(" + F(v) + "\\right) = " + w) + ".");
   });
   /* probrat : deux problèmes (travail en commun, bateau sur une rivière) */
@@ -155,7 +155,7 @@
     const rest = (60 * Th * (t - 1)) / t;
     return PB(ctx.intro + " Seul" + ctx.e + ", " + ctx.n1 + " met " + d + " h de moins que " + ctx.n2 + " pour " + ctx.job + ". Ensemble, il leur faut " + hm(Th) + ".",
       [["a) Durée pour " + ctx.n1 + " seul" + ctx.e + ", en heures", t], ["b) Durée pour " + ctx.n2 + " seul" + ctx.e + ", en heures", t + d], ["c) " + ctx.c + " (arrondi à la minute)", Math.round(rest), 1]],
-      ["Avec x heures pour le premier : en 1 h, il fait 1/x du travail, l'autre 1/(x + " + d + "). Ensemble : 1/x + 1/(x + " + d + ") = 1/T, avec T en heures (" + T(Th) /* 14.12 (sonde des décimaux tronqués) : T(r6(Th)) affichait « 2,666667 » pour 8/3 */ + ").", "Multiplie par le dénominateur commun : équation du 2e degré, garde la solution positive. c) Après 1 h, il reste 1 − 1/x du travail."],
+      ["Avec \\(x\\) heures pour le premier : en 1 h, il fait \\(\\frac{1}{x}\\) du travail, l'autre " + M("\\frac{1}{x + " + d + "}") + ". Ensemble : " + M("\\frac{1}{x} + \\frac{1}{x + " + d + "} = \\frac{1}{T}") + ", avec \\(T\\) en heures (" + M(F(Th)) /* 14.12 (sonde des décimaux tronqués) : T(r6(Th)) affichait « 2,666667 » pour 8/3 */ + ").", "Multiplie par le dénominateur commun : équation du 2e degré, garde la solution positive. c) Après 1 h, il reste \\(1 - \\frac{1}{x}\\) du travail."],
       "Ensemble : " + hm(Th) + " = " + M(F(Th) + " \\text{ h}") + ". " + M("\\frac{1}{x} + \\frac{1}{x + " + d + "} = \\frac{1}{" + F(Th) + "}") + " donne " + M(poly([1, d - 2 * Th, -d * Th]) + " = 0") + ", a) " + M("x = " + t) + " h (l'autre solution est négative). b) " + M(t + d) + " h. c) Il reste " + M("1 - \\frac{1}{" + t + "} = " + F((t - 1) / t)) + " du travail, à " + M(F(1 / Th)) + " par heure : " + M(F((t - 1) / t) + " \\cdot " + F(Th) + " \\text{ h} " + (Number.isInteger(r6(rest)) ? "=" : "\\approx") + " " + Math.round(rest) + " \\text{ min}") + ".");
   });
   PX("probrat", () => {
@@ -165,7 +165,7 @@
     if (!Number.isInteger(Math.round(up * 1e6) / 1e6)) return null;
     return PB("Un bateau descend une rivière sur " + M(D) + " km puis remonte au point de départ. Le courant a une vitesse de " + M(c) + " km/h. L'aller-retour dure " + hm(Tt) + " (sans arrêt).",
       [["a) Vitesse du bateau en eau calme (km/h)", v], ["b) Durée de la remontée, en minutes", up], ["c) Vitesse moyenne sur l'aller-retour (km/h, au centième)", r6(vm), 0.01]],
-      ["Avec x la vitesse en eau calme : la descente se fait à x + " + c + " km/h, la remontée à x − " + c + " km/h. Durée = distance ÷ vitesse.", "L'équation " + D + "/(x + " + c + ") + " + D + "/(x − " + c + ") = " + T(r6(Tt)) + " mène au 2e degré ; garde la solution positive. c) Vitesse moyenne = distance totale ÷ durée totale (pas la moyenne des vitesses)."],
+      ["Avec \\(x\\) la vitesse en eau calme : la descente se fait à " + M("x + " + c) + " km/h, la remontée à " + M("x - " + c) + " km/h. Durée = distance ÷ vitesse.", "L'équation " + M("\\frac{" + D + "}{x + " + c + "} + \\frac{" + D + "}{x - " + c + "} = " + F(r6(Tt))) + " mène au 2e degré ; garde la solution positive. c) Vitesse moyenne = distance totale ÷ durée totale (pas la moyenne des vitesses)."],
       M("\\frac{" + D + "}{x + " + c + "} + \\frac{" + D + "}{x - " + c + "} = " + F(Tt)) + " donne " + M(F(Tt) + "x^2 - " + 2 * D + "x - " + F(Tt * c * c) + " = 0") + ", a) " + M("x = " + v) + " km/h. b) " + M("\\frac{" + D + "}{" + (v - c) + "} \\text{ h} = " + N(up) + " \\text{ min}") + ". c) " + M("\\frac{" + 2 * D + "}{" + F(Tt) + "} \\approx " + N(Math.round(vm * 100) / 100)) + " km/h (moins que " + v + " km/h).");
   });
 
@@ -182,7 +182,7 @@
     const L = Math.hypot(P2[0] - P1[0], P2[1] - P1[1]), L2 = (P2[0] - P1[0]) ** 2 + (P2[1] - P1[1]) ** 2;
     return PB("On donne le cercle " + M("\\Gamma : " + circ(h, k, r)) + " et la droite " + M("d : " + poly([A, 0]).replace(/^(-?\d*)x$/, "$1x") + (B < 0 ? " - " + (B === -1 ? "" : -B) : " + " + (B === 1 ? "" : B)) + "y = " + Cc) + ".",
       [["a) Centre de " + M("\\Gamma") + " (« x ; y »)", PAIR(h, k)], ["b) Rayon de " + M("\\Gamma"), r], ["c) Abscisses des points d'intersection de " + M("\\Gamma") + " et " + M("d") + " (« ; »)", SET([P1[0], P2[0]])], ["d) Longueur de la corde (valeur exacte ou au centième)", r6(L), Number.isInteger(r6(L)) ? 0 : 0.01]],
-      ["Complète les carrés : x² " + (h > 0 ? "− " : "+ ") + Math.abs(2 * h) + "x = (" + xmT(h) + ")² − " + h * h + ", de même pour y.", "c) Isole une variable dans l'équation de d et remplace dans celle du cercle : équation du 2e degré. d) Distance entre les deux points d'intersection."],
+      ["Complète les carrés : " + M("x^2 " + (h > 0 ? "- " : "+ ") + Math.abs(2 * h) + "x = (" + xm(h) + ")^2 - " + h * h) + ", de même pour \\(y\\).", "c) Isole une variable dans l'équation de d et remplace dans celle du cercle : équation du 2e degré. d) Distance entre les deux points d'intersection."],
       "a) b) " + M("(" + xm(h) + ")^2 + (" + xm(k).replace("x", "y") + ")^2 = " + r * r) + " : centre " + M(pt(h, k)) + ", rayon " + M(r) + ". c) La substitution donne les points " + M(pt(P1[0], P1[1])) + " et " + M(pt(P2[0], P2[1])) + ". d) " + M("\\sqrt{" + (P2[0] - P1[0]) ** 2 + " + " + (P2[1] - P1[1]) ** 2 + "} = \\sqrt{" + L2 + "}" + (Number.isInteger(r6(L)) ? " = " + r6(L) : " \\approx " + N(Math.round(L * 100) / 100))) + ".");
   });
   PX("cercletan", () => { /* E1.4 : tangente en un point du cercle (pente, ordonnée), puis cercle tangent à cette droite */
@@ -191,7 +191,7 @@
     if (triv(p) || triv(rho) || Math.abs(p) > 40 || (Q[0] === h && Q[1] === k) || triv(Q[0]) || triv(Q[1]) || P.some((x) => x === 0)) return null;
     return PB("Le point " + M("T" + pt(P[0], P[1])) + " est sur le cercle " + M("\\Gamma : " + circ(h, k, r)) + ".",
       [["a) Pente de la tangente à " + M("\\Gamma") + " en " + M("T"), m], ["b) Ordonnée à l'origine de cette tangente", p], ["c) Rayon du cercle de centre " + M("Q" + pt(Q[0], Q[1])) + " tangent à cette droite (exact ou au centième)", rho, Number.isInteger(r6(rho * 100)) ? 0 : 0.01]],
-      ["Trouve le centre C du cercle (complète les carrés). La tangente en T est perpendiculaire au rayon CT : pente = −1 ÷ (pente de CT).", "c) Le rayon cherché est la distance de Q à la tangente : écris-la sous la forme ax + by + c = 0 et utilise \\(|a·x_Q + b·y_Q + c| ÷ √(a^2 + b^2)\\)."],
+      ["Trouve le centre C du cercle (complète les carrés). La tangente en T est perpendiculaire au rayon CT : pente = −1 ÷ (pente de CT).", "c) Le rayon cherché est la distance de Q à la tangente : écris-la sous la forme \\(ax + by + c = 0\\) et utilise \\(|a·x_Q + b·y_Q + c| ÷ √(a^2 + b^2)\\)."],
       "Centre " + M("C" + pt(h, k)) + " ; " + M("\\overrightarrow{CT} = (" + u + " \\,;\\, " + v + ")") + ", pente de " + M("CT") + " : " + M(F(v / u)) + ". a) " + M("m = " + F(m)) + ". b) " + M("y = " + F(m) + "x + p") + " passe par " + M("T") + " : " + M("p = " + P[1] + " - " + pr(m) + " \\cdot " + pr(P[0]) + " = " + F(p)) + ". c) Tangente : " + M(poly([u, 0]).replace(/x$/, "x") + sg(v) + "y" + sg(-(u * P[0] + v * P[1])) + " = 0") + ", distance " + M("\\frac{|" + u + " \\cdot " + pr(Q[0]) + sg(v) + " \\cdot " + pr(Q[1]) + sg(-(u * P[0] + v * P[1])) + "|}{" + r + "} = " + F(rho)) + ".");
   });
 
@@ -205,7 +205,7 @@
     const Ny = Y0 + Math.ceil(ns), N2 = Math.ceil(ns) + pk([8, 12, 15, 20]), t2 = (Math.pow(k, 1 / N2) - 1) * 100, Vn = ctx.c0 * Math.pow(1 + t / 100, n);
     return PB(ctx.w + " était de " + M(N(ctx.c0)) + " " + ctx.u + " en " + Y0 + " ; " + ctx.pro + " augmente de " + M(N(t) + " \\,\\%") + " par an.",
       [["a) " + ctx.lab + " en " + (Y0 + n) + " (" + ctx.rdw + ")", Math.round(Vn), 1], ["b) En quelle année dépassera-t-on " + M(N(S)) + " " + ctx.u + " ?", Ny], ["c) Quel taux annuel (en %, au centième) ne ferait atteindre ce seuil qu'en " + (Y0 + N2) + " ?", Math.round(t2 * 100) / 100, 0.01]],
-      ["Chaque année, on multiplie par 1 + " + Td(t) + "/100 = " + Td(1 + t / 100) + " : V(n) = " + Td(ctx.c0) + " · " + Td(1 + t / 100) + "ⁿ.", "b) Résous " + Td(1 + t / 100) + "ⁿ > " + Td(k) + " avec le logarithme. c) \\((1 + t)^{" + N2 + "} = " + N(k) + "\\) : prends la racine " + N2 + "-ième."],
+      ["Chaque année, on multiplie par " + M("1 + \\frac{" + N(t) + "}{100} = " + N(r6(1 + t / 100))) + " : " + M("V(n) = " + N(ctx.c0) + " \\cdot " + N(r6(1 + t / 100)) + "^n") + ".", "b) Résous " + M(N(r6(1 + t / 100)) + "^n > " + N(k)) + " avec le logarithme. c) \\((1 + t)^{" + N2 + "} = " + N(k) + "\\) : prends la racine " + N2 + "-ième."],
       "a) " + M(N(ctx.c0) + " \\cdot " + N(r6(1 + t / 100)) + "^{" + n + "} \\approx " + N(Math.round(Vn))) + ". b) " + M(N(r6(1 + t / 100)) + "^n > \\frac{" + N(S) + "}{" + N(ctx.c0) + "} = " + N(k) + " \\iff n > \\frac{\\log " + N(k) + "}{\\log " + N(r6(1 + t / 100)) + "} \\approx " + N(Math.round(ns * 100) / 100)) + ", donc " + M("n = " + Math.ceil(ns)) + " : en " + Ny + ". c) " + M("(1 + t)^{" + N2 + "} = " + N(k) + " \\iff t = \\sqrt[" + N2 + "]{" + N(k) + "} - 1 \\approx " + N(Math.round(t2 * 100) / 100) + " \\,\\%") + ".");
   });
   PX("expfrac", () => { /* E5.3 : exposant rationnel d'un quotient de racines, écriture avec une racine, valeur numérique */
@@ -219,7 +219,7 @@
     const val = 2 ** num;
     return PB("Soit " + M("a > 0") + " et " + M("E = \\dfrac{" + rt(t[0]) + " \\cdot " + rt(t[1]) + "}{" + rt(t[2]) + " \\cdot " + rt(t[3]) + "}") + ".",
       [["a) " + M("E = a^r") + " : valeur de " + M("r") + " (fraction)", r], ["b) On écrit " + M("E = " + an + " \\cdot \\sqrt[" + D + "]{a^m}") + " avec " + M("0 < m < " + D) + " : valeur de " + M("m"), m], ["c) Valeur de " + M("E") + " pour " + M("a = " + 2 ** D), val]],
-      ["Écris chaque racine comme une puissance : \\(\\sqrt[n]{a^e} = a^{e/n}\\). Produit : on additionne les exposants ; quotient : on soustrait.", "b) Sépare l'exposant en partie entière et reste : " + T(r) + " = " + n0 + " + " + m + "/" + D + ". c) \\(" + 2 ** D + " = 2^{" + D + "}\\)."],
+      ["Écris chaque racine comme une puissance : \\(\\sqrt[n]{a^e} = a^{e/n}\\). Produit : on additionne les exposants ; quotient : on soustrait.", "b) Sépare l'exposant en partie entière et reste : " + M(F(r) + " = " + n0 + " + \\frac{" + m + "}{" + D + "}") + ". c) \\(" + 2 ** D + " = 2^{" + D + "}\\)."],
       M("E = a^{" + t.map(([n, e]) => frac(e, n)).slice(0, 2).join(" + ") + " - " + frac(t[2][1], t[2][0]) + " - " + frac(t[3][1], t[3][0]) + "}") + ", a) " + M("r = " + F(r)) + ". b) " + M("a^{" + F(r) + "} = " + an + " \\cdot a^{" + frac(m, D) + "} = " + an + " \\sqrt[" + D + "]{a^{" + m + "}}") + ", " + M("m = " + m) + ". c) " + M("(2^{" + D + "})^{" + F(r) + "} = 2^{" + num + "} = " + N(val)) + ".");
   });
 
@@ -236,7 +236,7 @@
     if (triv(w) || w === A / Cc) return null;
     return PB("Soit " + M("f(x) = \\frac{" + poly([a, b]) + "}{" + poly([1, c]) + "}") + " et " + M("h(x) = \\frac{" + poly([d, e]) + "}{" + poly([1, k]) + "}") + ".",
       [["a) Valeurs à exclure du domaine de " + M("h \\circ f") + " (« ; », fractions acceptées)", SET([-c, x2])], ["b) " + M("(h \\circ f)(x)") + " sous la forme d'une seule fraction simplifiée", EX("(" + A + "*x+(" + B + "))/(" + Cc + "*x+(" + Dd + "))", "onefrac")], ["c) Solution de " + M("(h \\circ f)(x) = " + F(w)), xs]],
-      ["Deux conditions : f(x) doit exister (x ≠ " + T(-c) + "), et f(x) ne doit pas être la valeur interdite de h (f(x) ≠ " + T(-k) + ").", "b) Remplace x par f(x) dans h, puis multiplie numérateur et dénominateur par " + pT([1, c]) + "."],
+      ["Deux conditions : \\(f(x)\\) doit exister (" + M("x \\ne " + F(-c)) + "), et \\(f(x)\\) ne doit pas être la valeur interdite de \\(h\\) (" + M("f(x) \\ne " + F(-k)) + ").", "b) Remplace \\(x\\) par \\(f(x)\\) dans \\(h\\), puis multiplie numérateur et dénominateur par " + M(poly([1, c])) + "."],
       "a) " + M("x \\neq " + (-c)) + " et " + M("f(x) \\neq " + (-k) + " \\iff " + poly([a, b]) + " \\neq " + (-k) + "(" + poly([1, c]) + ") \\iff x \\neq " + F(x2)) + ". b) " + M("(h \\circ f)(x) = \\frac{" + d + " \\cdot \\frac{" + poly([a, b]) + "}{" + poly([1, c]) + "}" + sg(e) + "}{\\frac{" + poly([a, b]) + "}{" + poly([1, c]) + "}" + sg(k) + "} = \\frac{" + poly([A, B]) + "}{" + poly([Cc, Dd]) + "}") + ". c) " + M("\\frac{" + poly([A, B]) + "}{" + poly([Cc, Dd]) + "} = " + F(w) + " \\iff x = " + xs) + " (valeur permise).");
   });
   PX("decomp", () => { /* décomposer pour trouver un extremum : h = f∘g avec g(x) = (x − p)² */
@@ -244,14 +244,14 @@
     if (a === q || a % q === 0 && triv(a / q)) return null;
     return PB("Soit " + M("h(x) = \\frac{" + a + "}{" + poly([1, -2 * p, p * p + q]) + "}") + ". On veut écrire " + M("h = f \\circ g") + " avec " + M("g(x) = (x - p)^2") + " et " + M("f(x) = \\frac{" + a + "}{x + q}") + ".",
       [["a) Valeur de " + M("p"), p], ["b) Valeur de " + M("q"), q], ["c) Valeur maximale de " + M("h") + " (fraction acceptée)", a / q]],
-      ["Complète le carré : x² " + (p > 0 ? "− " : "+ ") + Math.abs(2 * p) + "x = (" + xmT(p) + ")² − " + p * p + ".", "c) g(x) ≥ 0, et f est décroissante sur [0 ; +∞[ : h est maximale quand g(x) = 0."],
+      ["Complète le carré : " + M("x^2 " + (p > 0 ? "- " : "+ ") + Math.abs(2 * p) + "x = (" + xm(p) + ")^2 - " + p * p) + ".", "c) \\(g(x) \\ge 0\\), et \\(f\\) est décroissante sur \\([0\\,;\\,+\\infty[\\) : \\(h\\) est maximale quand \\(g(x) = 0\\)."],
       M(poly([1, -2 * p, p * p + q]) + " = (" + xm(p) + ")^2 + " + q) + ", a) " + M("p = " + p) + ", b) " + M("q = " + q) + ". c) " + M("(" + xm(p) + ")^2 \\geq 0") + ", donc " + M("h(x) \\leq \\frac{" + a + "}{" + q + "}" + (gcd(a, q) > 1 ? " = " + F(a / q) : "")) + ", atteint en " + M("x = " + p) + ".");
   });
   PX("decomp", () => {
     const p = pk([-5, -4, -3, -2, 2, 3, 4, 5]), q = ri(2, 4), b = pk([2, 3]);
     return PB("Soit " + M("h(x) = " + b + "^{" + poly([1, -2 * p, p * p + q]) + "}") + ". On veut écrire " + M("h = f \\circ g") + " avec " + M("g(x) = (x - p)^2 + q") + " et " + M("f(x) = " + b + "^x") + ".",
       [["a) Valeur de " + M("p"), p], ["b) Valeur de " + M("q"), q], ["c) Valeur minimale de " + M("h"), b ** q]],
-      ["Complète le carré dans l'exposant : x² " + (p > 0 ? "− " : "+ ") + Math.abs(2 * p) + "x = (" + xmT(p) + ")² − " + p * p + ".", "c) g(x) ≥ " + q + " et f est croissante : h est minimale quand g est minimale."],
+      ["Complète le carré dans l'exposant : " + M("x^2 " + (p > 0 ? "- " : "+ ") + Math.abs(2 * p) + "x = (" + xm(p) + ")^2 - " + p * p) + ".", "c) " + M("g(x) \\ge " + F(q)) + " et \\(f\\) est croissante : \\(h\\) est minimale quand \\(g\\) est minimale."],
       M(poly([1, -2 * p, p * p + q]) + " = (" + xm(p) + ")^2 + " + q) + ", a) " + M("p = " + p) + ", b) " + M("q = " + q) + ". c) " + M("g(x) \\geq " + q) + " et " + M(b + "^x") + " est croissante : " + M("h(x) \\geq " + b + "^{" + q + "} = " + b ** q) + ", atteint en " + M("x = " + p) + ".");
   });
   PX("bijection", () => { /* E6.2 : plus grand intervalle d'injectivité, image, antécédent */
@@ -261,7 +261,7 @@
     const A = right ? "[m \\,;\\, " + q + "]" : "[" + q + " \\,;\\, m]";
     return PB("Soit " + M("f(x) = " + poly([a, -2 * a * h, a * h * h + k])) + ". On considère " + M("A = " + A) + " avec " + M("m") + " " + (right ? "le plus petit" : "le plus grand") + " possible pour que " + M("f") + " soit injective sur " + M("A") + ", et " + M("B = f(A) = [u \\,;\\, w]") + ".",
       [["a) Valeur de " + M("m"), h], ["b) Valeur de " + M("u"), lo], ["c) Valeur de " + M("w"), hi], ["d) Antécédent de " + X(v) + " dans " + M("A"), x0]],
-      ["Mets f sous forme canonique a(x − h)² + k : la parabole change de sens de variation au sommet.", "Sur A, f est monotone : B a pour bornes les images des bornes de A. d) Résous f(x) = " + T(v) + " et garde la solution dans A."],
+      ["Mets \\(f\\) sous forme canonique \\(a(x - h)^2 + k\\) : la parabole change de sens de variation au sommet.", "Sur \\(A\\), \\(f\\) est monotone : \\(B\\) a pour bornes les images des bornes de \\(A\\). d) Résous " + M("f(x) = " + F(v)) + " et garde la solution dans \\(A\\)."],
       M("f(x) = " + (a === 1 ? "" : a === -1 ? "-" : a) + "(" + xm(h) + ")^2" + sg(k)) + " : sommet en " + M("x = " + h) + ", a) " + M("m = " + h) + ". " + M("f(" + h + ") = " + k) + " et " + M("f(" + q + ") = " + fq) + " : b) c) " + M("B = [" + lo + " \\,;\\, " + hi + "]") + ". d) " + M("(" + xm(h) + ")^2 = " + tt * tt + " \\iff x = " + h + " \\pm " + tt) + " ; dans " + M("A") + " : " + M("x = " + x0) + ".");
   });
   PX("recip", () => { /* E6.2 : restriction d'une parabole, image, expression de la réciproque */
@@ -272,7 +272,7 @@
     const Atx = right ? "[m \\,;\\, +\\infty[" : "]-\\infty \\,;\\, m]", Btx = a > 0 ? "[" + k + " \\,;\\, +\\infty[" : "]-\\infty \\,;\\, " + k + "]";
     return PB("Soit " + M("f(x) = " + poly([a, -2 * a * h, a * h * h + k])) + ". On la restreint à " + M("A = " + Atx) + ", avec " + M("m") + " choisi pour que " + M("A") + " soit le plus grand possible et " + M("f") + " injective sur " + M("A") + ". Elle devient une bijection de " + M("A") + " vers " + M("B = f(A)") + ".",
       [["a) Valeur de " + M("m"), h], ["b) Borne finie de " + M("B"), k], ["c) " + M("f^{-1}(" + v + ")"), ans], ["d) Expression de " + M("f^{-1}(x)"), EX(ex)]],
-      ["Forme canonique : f(x) = a(x − h)² + k. Le sommet donne m et la borne de B.", "Pose y = f(x) et isole (x − h)², puis prends la racine : son signe dépend de A (x ≥ m ou x ≤ m)."],
+      ["Forme canonique : \\(f(x) = a(x - h)^2 + k\\). Le sommet donne \\(m\\) et la borne de \\(B\\).", "Pose \\(y = f(x)\\) et isole \\((x - h)^2\\), puis prends la racine : son signe dépend de \\(A\\) (\\(x \\ge m\\) ou \\(x \\le m\\))."],
       M("f(x) = " + (a === 1 ? "" : a === -1 ? "-" : a) + "(" + xm(h) + ")^2" + sg(k)) + ". a) " + M("m = " + h) + ", b) " + M("B = " + Btx) + ". c) " + M("(" + xm(h) + ")^2 = " + tt * tt) + ", et " + M("x " + (right ? "\\geq" : "\\leq") + " " + h) + " : " + M("x = " + ans) + ". d) " + M("y = " + (a === 1 ? "" : a === -1 ? "-" : a) + "(" + xm(h) + ")^2" + sg(k) + " \\iff (" + xm(h) + ")^2 = " + rad("y")) + ", donc " + M("f^{-1}(x) = " + h + (right ? " + " : " - ") + "\\sqrt{" + rad("x") + "}") + ".");
   });
 
@@ -289,7 +289,7 @@
     const [a, b] = pk([[2, 3], [2, 5], [3, 5], [3, 7], [2, 7], [5, 7], [3, 4], [4, 5]]), p = pk([2, 3]), x = (p * Math.log(a)) / (Math.log(b) - Math.log(a));
     return PB("Résous l'équation " + M(a + "^{x + " + p + "} = " + b + "^x") + ".",
       [["a) On écrit la solution " + M("x = \\log_c d") + " : valeur de " + M("c") + " (fraction acceptée)", b / a], ["b) Valeur de " + M("d"), a ** p], ["c) Valeur de " + M("x") + " (au millième)", Math.round(x * 1000) / 1000, 0.001]],
-      ["Développe : \\(" + a + "^{x + " + p + "} = " + a + "^x · " + a ** p + "\\). Regroupe les puissances d'exposant x d'un côté.", "\\((" + b + "/" + a + ")^x = " + a ** p + "\\) ⟺ \\(x = \\log_{" + b + "/" + a + "} " + a ** p + "\\) = ln " + a ** p + " ÷ ln(" + b + "/" + a + ")."],
+      ["Développe : \\(" + a + "^{x + " + p + "} = " + a + "^x \\cdot " + a ** p + "\\). Regroupe les puissances d'exposant \\(x\\) d'un côté.", "\\(\\left(\\frac{" + b + "}{" + a + "}\\right)^x = " + a ** p + "\\) ⟺ \\(x = \\log_{" + b + "/" + a + "} " + a ** p + " = \\ln " + a ** p + " \\div \\ln\\frac{" + b + "}{" + a + "}\\)."],
       M(a + "^x \\cdot " + a ** p + " = " + b + "^x \\iff \\left(\\frac{" + b + "}{" + a + "}\\right)^x = " + a ** p) + ", a) b) " + M("x = \\log_{" + frac(b, a) + "} " + a ** p) + ". c) " + M("x = \\frac{\\ln " + a ** p + "}{\\ln " + frac(b, a) + "} \\approx " + N(Math.round(x * 1000) / 1000)) + ".");
   });
 

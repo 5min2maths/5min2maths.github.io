@@ -99,7 +99,7 @@
           ["trois nombres pairs consécutifs", "2n", "2n + 4", "2*n+2", "\\frac{2n + (2n + 2) + (2n + 4)}{3} = \\frac{6n + 6}{3} = 2n + 2", "6*n+6"]]);
         return QX("Soit " + M("n") + " un entier. Exprime sous forme réduite la moyenne de " + v[0] + ", le plus petit étant " + M(v[1]) + ".", v[3], M(v[4]) + ".",
           { ctx: "moyenne-consecutifs", guide: [GX("Somme des nombres, réduite ?", v[5], M(v[4].split(" = ")[1].replace(/\\frac\{(.*)\}\{\d\}/, "$1")) + "."), GX("Divise par le nombre de termes.", v[3], M(v[4].split(" = ").pop()) + ".")],
-            traps: [TX(v[5], "Il reste à diviser par le nombre de termes."), TX(v[3] + "+1", "Le milieu de " + v[1] + " et " + v[2] + " : vérifie avec n = 0.")] }); },
+            traps: [TX(v[5], "Il reste à diviser par le nombre de termes."), TX(v[3] + "+1", "Le milieu de " + M(v[1]) + " et " + M(v[2]) + " : vérifie avec \\(n = 0\\).")] }); },
       /* différence de carrés de consécutifs */
       () => { const v = pk([
           ["deux entiers consécutifs", "(n + 1)^2 - n^2", "2*n+1", "1", "(n + 1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1"],
@@ -135,7 +135,7 @@
         return QN("On cherche les entiers naturels " + M("n > 0") + " dont le quotient et le reste dans la division euclidienne par " + M(d) + " sont égaux. " + (big ? "Quel est le plus grand d'entre eux ?" : "Combien y en a-t-il ?"), big ? d * d - 1 : d - 1,
           M("n = " + d + "q + q = " + (d + 1) + "q") + " avec un reste " + M("q < " + d) + " et " + M("q \\ge 1") + " : " + M("q") + " va de 1 à " + M(d - 1) + ". Il y a " + M(d - 1) + " nombres, le plus grand est " + M((d + 1) * (d - 1) + " = " + (d * d - 1)) + ".",
           { ctx: big ? "quotient-reste-max" : "quotient-reste-nb", guide: [GS("Si le quotient et le reste valent " + M("q") + ", alors " + M("n = " + d + "q + q = c \\cdot q") + ". Que vaut " + M("c") + " ?", d + 1, M("n = " + d + "q + q = " + (d + 1) + "q") + "."), GS("Plus grande valeur possible de " + M("q") + " (un reste est plus petit que " + M(d) + ") ?", d - 1, M(d - 1) + "."), GS(big ? "Plus grand " + M("n") + " ?" : "Combien de valeurs de " + M("q") + " (de 1 à " + (d - 1) + ") ?", big ? d * d - 1 : d - 1, M(big ? d * d - 1 : d - 1) + ".")],
-            traps: big ? [TR(d * d, "Le reste est au plus " + (d - 1) + ", pas " + d + "."), TR(d * (d - 1), "n = " + d + "q + q : n'oublie pas le reste.")] : [TR(d, "Le reste est strictement plus petit que " + d + " et q ≥ 1 : de 1 à " + (d - 1) + "."), TR(d + 1, "Compte les valeurs de q, pas le facteur " + (d + 1) + ".")] }); },
+            traps: big ? [TR(d * d, "Le reste est au plus " + (d - 1) + ", pas " + d + "."), TR(d * (d - 1), M("n = " + d + "q + q") + " : n'oublie pas le reste.")] : [TR(d, "Le reste est strictement plus petit que " + d + " et \\(q \\ge 1\\) : de 1 à " + (d - 1) + "."), TR(d + 1, "Compte les valeurs de \\(q\\), pas le facteur " + (d + 1) + ".")] }); },
       /* nombre renversé */
       () => { const v = pk([
           ["deux chiffres " + M("\\overline{ab} = 10a + b") + " : on ajoute le nombre renversé " + M("\\overline{ba}"), 11, "(10a + b) + (10b + a) = 11a + 11b = 11(a + b)", 2, "somme-renverse"],
@@ -190,7 +190,7 @@
           "On teste " + M("n = " + F.from) + ", " + M(F.from + 1) + "… : " + (n - F.from <= 7 ? [...Array(n - F.from + 1).keys()].map((i) => M(f(F.from + i))).join(", ") : [0, 1, 2].map((i) => M(f(F.from + i))).join(", ") + ", …, " + M(f(n - 1)) + " sont premiers") + ". Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + " n'est pas premier. Un seul contre-exemple suffit : la conjecture est fausse.",
           { ctx: "premier-" + F.t(1).replace(/[^a-z0-9]/g, ""), guide: [GS("Commence par " + M("n = " + F.from) + " : que vaut " + M(F.t(p)) + " ?", f(F.from), M(f(F.from)) + (isP(f(F.from)) ? ", premier : on continue." : ".")), /* 13.12 soir (pas à pas mâché : l'étape donnait n) : l'élève cherche lui-même le premier n qui échoue */
             GS("Continue avec " + M("n = " + (F.from + 1)) + ", " + M(F.from + 2) + "… jusqu'à une valeur qui n'est pas première. Plus petit contre-exemple " + M("n") + " ?", n, "Pour " + M("n = " + n) + " : " + M(v + " = " + sf + " \\cdot " + v / sf) + ", pas premier.")],
-            traps: [TR(v, "On demande la valeur de n, pas celle de l'expression."), TR(n + 1, "Teste aussi les valeurs plus petites."), n - 1 >= F.from ? TR(n - 1, "Pour n = " + (n - 1) + ", on obtient " + f(n - 1) + ", qui est premier.") : null] }); },
+            traps: [TR(v, "On demande la valeur de \\(n\\), pas celle de l'expression."), TR(n + 1, "Teste aussi les valeurs plus petites."), n - 1 >= F.from ? TR(n - 1, "Pour " + M("n = " + (n - 1)) + ", on obtient " + M(f(n - 1)) + ", qui est premier.") : null] }); },
       /* lequel est un contre-exemple */
       () => { const v = pk(["sq", "eq", "pair4"]);
         if (v === "pair4") { const ce = 4 * ri(3, 20) + 2; let ns = sh([ce, 4 * ri(3, 20), 4 * ri(3, 20) + pk([1, 3]), 4 * ri(3, 20)]); if (new Set(ns).size < 4) return null;
@@ -228,7 +228,7 @@
         return QN("Conjecture : « si " + M("p") + " est un nombre premier, alors " + M(v[0]) + " est aussi un nombre premier ». Quel est le plus petit nombre premier " + M("p") + " qui la contredit ?", p,
           "On teste les nombres premiers dans l'ordre : " + [2, 3, 5, 7, 11, 13, 17, 19, 23].filter((x) => x <= p).map((x) => M("p = " + x) + " donne " + M(v[1](x))).join(", ") + ". " + M(val + " = " + sf + " \\cdot " + val / sf) + " n'est pas premier.",
           { ctx: "si-premier-" + v[0].replace(/[^a-z0-9]/g, ""), guide: [GS("Valeur de " + M(v[0]) + " pour ce " + M("p") + " ?", val, M(val) + "."), GS("Plus petit diviseur premier de " + M(val) + " ?", sf, M(val + " = " + sf + " \\cdot " + val / sf) + "."), GS("Contre-exemple " + M("p") + " ?", p, M(p) + ".")],
-            traps: [TR(val, "On demande p, pas la valeur de " + v[0].replace("^2", "²") + "."), TR(p === 2 ? 3 : 2, "Commence par le plus petit nombre premier, 2, et teste-les dans l'ordre."), TR(9, "9 n'est pas premier : p doit vérifier l'hypothèse.")] }); },
+            traps: [TR(val, "On demande \\(p\\), pas la valeur de " + M(v[0]) + "."), TR(p === 2 ? 3 : 2, "Commence par le plus petit nombre premier, 2, et teste-les dans l'ordre."), TR(9, "9 n'est pas premier : \\(p\\) doit vérifier l'hypothèse.")] }); },
     ],
     3: [
       /* existe-t-il des consécutifs de somme S ? */
@@ -246,8 +246,8 @@
       () => { const Mx = ri(9, 25), c = Math.floor((Mx - 1) / 2);
         return QN("Conjecture : « la somme de " + M("m") + " entiers consécutifs est toujours un multiple de " + M("m") + " ». Pour combien de valeurs de " + M("m") + " entre 2 et " + M(Mx) + " (comprises) est-elle vraie ?", c,
           M("n + (n + 1) + \\ldots + (n + m - 1) = mn + \\frac{m(m - 1)}{2}") + ". C'est un multiple de " + M("m") + " pour tout " + M("n") + " exactement quand " + M("\\frac{m - 1}{2}") + " est entier, donc quand " + M("m") + " est impair (pour " + M("m") + " pair, " + M("n = 1") + " est un contre-exemple). Valeurs impaires de 3 à " + M(Mx) + " : " + M(c) + ".",
-          { ctx: "m-consecutifs", guide: [GS("Somme de 4 entiers consécutifs à partir de 1 : multiple de 4 ?", 10, "1 + 2 + 3 + 4 = 10 : non, m = 4 ne marche pas."), GS("La conjecture est vraie pour les m impairs. Combien de m impairs de 2 à " + Mx + " ?", c, M(c) + ".")],
-            traps: [TR(Mx - 1, "Elle est fausse pour les m pairs (contre-exemple : 1 + 2 = 3 pour m = 2)."), TR(c + 1, "m = 1 n'est pas entre 2 et " + Mx + "."), TR(Mx - 1 - c, "Ce sont les m pairs, pour lesquels elle est fausse.")] }); },
+          { ctx: "m-consecutifs", guide: [GS("Somme de 4 entiers consécutifs à partir de 1 : multiple de 4 ?", 10, "\\(1 + 2 + 3 + 4 = 10\\) : non, \\(m = 4\\) ne marche pas."), GS("La conjecture est vraie pour les m impairs. Combien de m impairs de 2 à " + Mx + " ?", c, M(c) + ".")],
+            traps: [TR(Mx - 1, "Elle est fausse pour les \\(m\\) pairs (contre-exemple : \\(1 + 2 = 3\\) pour \\(m = 2\\))."), TR(c + 1, "\\(m = 1\\) n'est pas entre 2 et " + Mx + "."), TR(Mx - 1 - c, "Ce sont les \\(m\\) pairs, pour lesquels elle est fausse.")] }); },
       /* ensemble des contre-exemples réels */
       () => { const v = pk(["cx", "x3", "cxx"]), c = ri(2, 9);
         if (v === "x3") return QS("Conjecture : « pour tout réel " + M("x") + ", " + M("x^3 \\ge x^2") + " ». Donne l'ensemble de tous les contre-exemples (intervalles).", [[-INF, false, 0, false], [0, false, 1, false]],
@@ -361,7 +361,7 @@
         return QX("Critère de divisibilité par 7 : on écrit " + M("N = 10k + m") + " (" + M("k") + " dizaines, " + M("m") + " unités) et on suppose " + M("k + 5m = 7p") + ". Alors " + M("k = 7p - 5m") + ". Complète : " + M("N = 7\\,(\\ldots)") + ".", "10*p-7*m",
           M("N = 10(7p - 5m) + m = 70p - 49m = 7(10p - 7m)") + " : " + M("N") + " est un multiple de 7.",
           { ctx: "critere-7", guide: [GX("Remplace " + M("k") + " dans " + M("10k + m") + " et réduis.", "70*p-49*m", M("70p - 49m") + "."), GX("Mets 7 en évidence.", "10*p-7*m", M("7(10p - 7m)") + ".")],
-            traps: [TX("10*p-5*m", "Réduis d'abord : −50m + m = −49m."), TX("70*p-49*m", "Il faut mettre 7 en évidence.")] }); },
+            traps: [TX("10*p-5*m", "Réduis d'abord : \\(-50m + m = -49m\\)."), TX("70*p-49*m", "Il faut mettre 7 en évidence.")] }); },
       /* irrationalité par l'absurde */
       () => { const d = pk([2, 3, 5, 7]);
         return QX("Par l'absurde : on suppose " + M("\\sqrt{" + d + "} = \\frac{p}{q}") + " (fraction irréductible). Alors " + M("p^2 = " + d + "q^2") + ", donc " + M("p") + " est un multiple de " + d + " : " + M("p = " + d + "k") + ". En remplaçant, " + M("q^2 = \\ldots") + ". Écris " + M("q^2") + " en fonction de " + M("k") + ".", d + "*k^2",
@@ -520,7 +520,7 @@
   // ---------- catalogue ----------
   const NEW = [
     { id: "tradalg", theme: "no", label: "Traduire en langage algébrique", ex: "\\text{trois impairs consécutifs} : (2n + 1) + (2n + 3) + (2n + 5)", lv: TA,
-      hint: "Pair : 2k ; impair : 2k + 1 ; consécutifs : n, n + 1, n + 2 ; multiple de d : dk ; se termine par c : 10k + c ; reste r dans la division par d : dk + r.",
+      hint: "Pair : \\(2k\\) ; impair : \\(2k + 1\\) ; consécutifs : \\(n\\), \\(n + 1\\), \\(n + 2\\) ; multiple de \\(d\\) : \\(dk\\) ; se termine par \\(c\\) : \\(10k + c\\) ; reste \\(r\\) dans la division par \\(d\\) : \\(dk + r\\).",
       lesson: ["Traduire en langage algébrique", "Pour raisonner sur « tous les nombres », on les écrit avec une lettre.", "Un entier pair s'écrit \\(2k\\), un impair \\(2k + 1\\) (\\(k\\) entier). Deux entiers consécutifs : \\(n\\) et \\(n + 1\\) ; deux pairs consécutifs : \\(2k\\) et \\(2k + 2\\). Un multiple de \\(d\\) : \\(dk\\). Un entier qui se termine par \\(c\\) : \\(10k + c\\). Un entier de reste \\(r\\) dans la division par \\(d\\) : \\(dk + r\\) avec \\(0 \\le r < d\\).",
         ["Trois entiers consécutifs : \\(n + (n + 1) + (n + 2) = 3n + 3\\).", "Le carré d'un impair : \\((2k + 1)^2 = 4k^2 + 4k + 1\\)."], "Deux nombres impairs différents s'écrivent avec deux lettres : \\(2k + 1\\) et \\(2m + 1\\) (sauf s'ils sont consécutifs : \\(2k + 1\\) et \\(2k + 3\\))."],
       comps: ["Écrire un pair, un impair, des consécutifs avec une lettre", "Traduire une phrase en expression réduite (moyenne, différence de carrés)", "Résoudre un problème d'entiers en le traduisant"] },
