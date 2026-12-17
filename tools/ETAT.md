@@ -224,6 +224,11 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 jour (/contenu, agent/contenu, 3 missions validées par l'enseignant ; MUST 3 et 8) : (1) 9e N3 : un indice propre à chaque forme de deccomp (6),
+  prio (3) et tradexpr (3) ; + ordgr fois-decimal (« un quart » faux) en 9e et 10e. (2) 10e ordgr N3 : 2 vrais problèmes d'estimation (carburant-trajet,
+  economies : plan, 4 pièges, indice), arrondir-dec au N2. (3) 10e figures N1–N2 : 37 formes (pyth, disque, polyreg, grandmanq, airelat, voldecomp, vol,
+  pythfig, rotation), sans figure 93 → 56, notions complètes 0 → 1/9 ; captures tests/_shots/contenu/figures/. Poids 9e +0,4 (1'128,6), 10e +3,3 (1'331,0).
+  suisse_ref 5/1632 voulus ; pages enonces (indices 9e N3, figs_10e) et difficulte (j). À décider : 3 points, tools/archive/contenu_17-12_jour.md.
 - 17.12 nuit : agent/contenu ordgr FUSIONNÉ (217af9f5 ; ordgr N1 9e, ordgr N2 et decdiv N3 10e) ; refs 0 écart, 7 pages vertes. Reco à valider (appliquée sans réponse). /entretien remed en cours.
 - 17.12 nuit (/contenu ordgr, agent/contenu ; recos 1-2 du rapport sci11 APPLIQUÉES SANS RÉPONSE, à valider) : 9e ordgr N1 sans produit / verifier
   (produit-simple « 4 · 53 », 4 formes), verifier au N2 et somme / difference hors du N2 ; 10e ordgr N2 sans achats ; 10e decdiv N3 sans complete

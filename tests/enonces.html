@@ -610,6 +610,39 @@ try {
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
+/* ======== figs_10e (17.12 jour, /contenu figures 10e, MUST 8 ; rapport tools/archive/contenu_17-12_jour.md) ========
+   Formes N1–N2 de géométrie et de mesures de 10e qui ont reçu une figure (fin de src/riche_10.js, morceau 10s) : figure présente
+   en 10e ; chaque nombre écrit sur la figure est dans l'énoncé (cotes fidèles) ; jamais la réponse sur la figure (sauf si elle
+   est dans l'énoncé) ; contrôle FigCheck (étiquettes qui se chevauchent, hors cadre…) ; aucune figure ajoutée au N3 ni hors 10e. */
+Lot.section("figs_10e", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const CAS = { pyth: "echelle echelle-fenetre toboggan rampe rampe-sol ecran-h", disque: "c-diam roue demi-disque parts arc-rayon arc-fraction",
+    polyreg: "hexagone-perimetre hexagone-diametre carre-diagonale", grandmanq: "trap-haut para-base rect-perim rect-double", airelat: "etiquette cyl-lat-d cyl-tot-d murs peinture rouleau cyl-lat-h",
+    voldecomp: "cyl-creux perce hauteur-eau citerne robinet", vol: "tente pave-dim trapeze", pythfig: "losange-panneau cyl-baton", rotation: "minutes" };
+  const norm = (t) => String(t).replace(/Utilise[^.]*\./, "").replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
+  const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  for (const g of [9, 10, 11]) { const P = { system: "CH", grade: g, track: "college" }, seen = {};
+    for (const id in CAS) { const ctxs = CAS[id].split(" ");
+      for (const d of [1, 2, 3]) for (let s = 1; s <= 120; s++) { let q; try { q = Engine.build(id, d, s, P); } catch (e) { fails.push(id + " EXC " + e.message); continue; }
+        if (!q || !ctxs.includes(q.ctx) || (id === "polyreg" && q.ctx === "roue")) continue; const k = id + "-" + d + " " + q.ctx; seen[k] = (seen[k] || 0) + 1;
+        if (g !== 10 || d === 3) continue; /* hors 10e et au N3 : rien d'imposé ici (les figures existantes ne sont pas les nôtres) */
+        ok(!!q.fig, "CH" + g + " " + q.code + " (" + q.ctx + ") sans figure"); if (!q.fig) continue;
+        const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]).filter((x) => !/pas à l/.test(x)), qn = nums(q.q), v = q.spec && q.spec.value;
+        for (const L of labs) for (const x of nums(L)) { if (q.ctx !== "minutes") ok(qn.some((y) => Math.abs(y - x) < 1e-9), q.code + " (" + q.ctx + ") : cote " + x + " absente de l'énoncé");
+          if (typeof v === "number") ok(!(Math.abs(x - v) < 1e-9 && !qn.some((y) => Math.abs(y - v) < 1e-9)), q.code + " (" + q.ctx + ") : la réponse " + v + " est sur la figure"); }
+        if (s <= 30) for (const e of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + e.type + " : " + e.detail);
+      } }
+    if (g === 10) for (const id in CAS) for (const c of CAS[id].split(" ")) ok(Object.keys(seen).some((k) => k.endsWith(" " + c) && k.startsWith(id + "-") && !k.startsWith(id + "-3")), "CH10 " + id + " : forme " + c + " jamais tirée aux N1–N2");
+    info.push("CH" + g + " : " + Object.values(seen).reduce((a, b) => a + b, 0) + " tirages des formes visées");
+  }
+  /* au N3 et hors 10e : nos formes n'ont pas reçu de figure (le wrapper ne s'applique qu'en 10e, N1–N2) */
+  for (const [g, d] of [[9, 2], [11, 2], [10, 3]]) { const P = { system: "CH", grade: g, track: "college" };
+    for (const id of ["pyth", "voldecomp", "pythfig"]) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.build(id, d, s, P); } catch (e) { continue; }
+      if (q && /^(echelle|toboggan|rampe|cyl-creux|hauteur-eau|cyl-baton)$/.test(q.ctx)) ok(!q.fig, "CH" + g + " " + q.code + " (" + q.ctx + ") : figure hors 10e N1–N2"); } }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
 /* ======== litequiv_toutes (12.12, commentaire lecon-litequiv : « sont-elles équivalentes de manière générale ») ========
    La leçon dit « pour toutes les valeurs de x » dans sa définition, sa question « Devine », son Retiens et l'énoncé « conclure ». */
 Lot.section("litequiv_toutes", { html: `<pre id="out">en cours</pre>` }, function () {
@@ -714,17 +747,18 @@ const out = [], bad = [], N = 14;
 // ailleurs : 9e–10e, MP, France) : contrôles d'exactitude seulement (3), (4) et (5) lettre citée absente de l'énoncé.
 const PROFILS = [["CH 11e CO", { system: "CH", grade: 11, track: "college", minutes: 5 }, 1], ["CH 1re Collège", { system: "CH", grade: 12, track: "college", minutes: 5 }, 1],
   ["CH 10e CO", { system: "CH", grade: 10, track: "college", minutes: 5 }, ["affine", "diagr", "echelle", "fctlec", "litconv", "litelab", "repere", "tabval", /* 15.12 (/contenu niveau 10e) */ "agrand", "aire3", "airelat", "decadd", "decdiv", "decmul", "disque", "eqverif", "fracrep", "fracsimp", "grandmanq", "ordgr", "pct", "pente", "premiers", "racenc", "reladd", "rotation", "solides", "voldecomp"]], ["CH 9e CO", { system: "CH", grade: 9, track: "college", minutes: 5 }, [/* 16.12 (/contenu niveau 9e) */ "ordgr", "decadd", "decmul", "decdiv", "premiers", "reladd", "fracrep", "fracsimp", "solides", "agrand", "aire3", "decarr", "multdiv", "perim", "aire1", "aire2", "symetries"]], ["CH 2e Collège", { system: "CH", grade: 13, track: "college", minutes: 5 }, ["expo", "log", "logbase", "polydiv", "polyexpr", "polyfact", "trigassoc", "trigcercle", "trigeq", "trigeq2", "trigfn"]],
+  /* 17.12 (/contenu, mission validée par l'enseignant) : 9e, N3 de deccomp, prio et tradexpr (un indice par forme) */ ["CH 9e CO, N3", { system: "CH", grade: 9, track: "college", minutes: 5 }, ["deccomp", "prio", "tradexpr"], [3]],
   ["CH 3e Collège", { system: "CH", grade: 14, track: "college", minutes: 5 }, ["asymptotes", "combi", "ineqfrac", "probaxiomes"]], ["CH 4e Collège", { system: "CH", grade: 15, track: "college", minutes: 5 }, ["appllin", "bases", "geoesp", "matrices", "syslin", "translin"]], ["CH 1re MP", { system: "CH", grade: 12, track: "mp", minutes: 5 }],
   ["FR 6e", { system: "FR", grade: 6, track: "college", minutes: 5 }, ["fractout", "mediatrice", "motifs", "prop", "ratio", "symetries"]], ["FR 5e", { system: "FR", grade: 7, track: "college", minutes: 5 }, ["fractout", "mediatrice", "motifs", "prop", "ratio", "symetries"]],
   ["FR 3e", { system: "FR", grade: 9, track: "college", minutes: 5 }], ["FR 2nde", { system: "FR", grade: 10, track: "lycee", minutes: 5 }]];
 const LET = /(?<=\b(?:en|facteur|par|avec|lettre|remplace|isole)\s)[b-z](?![\p{L}\d'’²³(])/gu;
 const txt = (s) => { const d = document.createElement("div"); d.innerHTML = String(s || "").replace(/<br\s*\/?>/gi, " "); return d.textContent.replace(/\\\(|\\\)/g, "").replace(/\s+/g, " ").trim(); };
 const RX = /(?<![\p{L}\d,'’])(?:\d+(?:,\d+)?|[A-Z]{1,3})(?![\p{L}\d'’]|,\d)/gu, CST = /^(0|1|2|3|4|10|60|90|100|180|270|360|1000|3600|3,6|ET|OU|NE|UN|L)$/;
-for (const [nom, P, complet] of PROFILS) {
+for (const [nom, P, complet, NIV] of PROFILS) { /* NIV (17.12) : niveaux contrôlés (défaut 1–3) */
   const plein = (id) => complet === 1 || (Array.isArray(complet) && complet.includes(id));
   const st = Engine.newState(P); Engine.autoInit(st); st.placed = true; Engine.curProf = P;
   const ids = Engine.catalog(P).filter((c) => c.current && HINT_FORME[c.id]).map((c) => c.id); let nf = 0, nt = 0;
-  for (const id of ids) for (const d of [1, 2, 3]) { const forms = new Map();
+  for (const id of ids) for (const d of NIV || [1, 2, 3]) { const forms = new Map();
     for (let s = 1; s <= N; s++) { let q; try { q = Engine.build(id, d, s, P); if (!q) continue; if (Engine.horsCO(st, id, q)) continue; } catch (e) { continue; }
       nt++; const k = String(q.ctx), h = txt(q.hint), e = txt(q.q) + " " + txt(q.fig || "") + " " + JSON.stringify(q.choices || q.options || "");
       if (!forms.has(k)) forms.set(k, new Set()); forms.get(k).add(h);
