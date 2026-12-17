@@ -562,3 +562,10 @@ contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la dé
   (app.js…). 9e 1'139,5 → 1'131,6 (plafond 1'138), 10e reste 14, 11e tous vus reste 18. Empreinte des sources identique (18 profils),
   suisse_ref / france_ref 0 changement, suite 129 pages verte. À DÉCIDER : anciennes versions servies au seul visiteur (question d'essai
   de l'accueil, ≈ 12–15 Ko gzip), 19 leçons actives mortes (≈ 6 Ko) : tools/archive/entretien_poids_17-12.md.
+
+## Journal court : entrées archivées le 17.12 soir (/contenu figures 9e, ETAT sous 150 lignes)
+
+- 17.12 nuit (/entretien leçons, agent/entretien ; reco appliquée en l'absence de l'enseignant, À SIGNALER) : 19 leçons actives mortes retirées
+  (act_1c/9b/10b/ch11b/ch11c/eq1c/sys1c, remplacées partout par act_manip*.js) + 5 dessins inutilisés : −7,7 Ko gzip/classe (9e 1'128,0/1'138).
+  41 scénarios, 8'127 valeurs de ACTIVE identiques ; refs 0 ; act_9b/act_10b/actives adaptées, aucun seuil touché ; suite 129 VERTE. archive/entretien_lecons_17-12.md.
+- 17.12 nuit : agent/contenu N1 FUSIONNÉ ; suite complète 129 pages VERTE (poids compris) → master prêt pour la publication du 18.12. À décider (enseignant) : tools/archive/contenu_n1_17-12.md (6 points) et entretien_poids_17-12.md (3 points).

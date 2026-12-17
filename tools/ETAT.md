@@ -119,6 +119,9 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 soir (/contenu figures 9e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 9e, 27 formes × niveau (angtri quadrilatère / parallélogramme,
+  perim piquets / isocèle / cadre, aire1–3 chambre / losange / cerf-volant / fanions, angtype pizza / tour, quadri rect-diag, isom image) : sans figure 62 → 35,
+  notions complètes 0 → 1/11 ; 9e +2,1 Ko (1'131,9/1'138) ; section enonces figs_9e ; suite VERTE. À décider : 6 N3 à figure, carton-L : tools/archive/contenu_figures9_17-12.md.
 - 17.12 jour (/contenu, agent/contenu, lecture critique 11e ch. 5, remarques 2, 4, 5, 6, 7 + reste de 1 et 3) : Retiens sans les nombres
   du N3 (litecr, litinterp, demoalg) et une ligne par forme non préparée (litelab, litecr, litinterp, idrem, factor) ; N3 trouve-k et
   commun-par = problèmes d'aire, distrib N2 aire-kx (kx(ax + b)) au lieu de 8(6x + 5) ; étapes complètes, messages qui nomment l'erreur
@@ -142,7 +145,3 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
   de 10e déplacés du morceau 10s vers riche_11c.js paquet 10p, SCI_N3 ; 10e identique) ; decdiv 10e N1 sans « 7,2 ÷ 0,6 » ; ordgr 10e N1
   « produit-simple » (4 · 53). suisse_ref 3/1632 voulus, France 0 ; poids 9e +0, 10e +0,8, 11e +1,75 Ko ; suite 129 verte (explo hist-221 aléatoire, vert relancé).
   À décider : 9e ordgr N1 même défaut, niveaux plats ordgr N2 / decdiv N3 : tools/archive/contenu_sci11_17-12.md.
-- 17.12 nuit (/entretien leçons, agent/entretien ; reco appliquée en l'absence de l'enseignant, À SIGNALER) : 19 leçons actives mortes retirées
-  (act_1c/9b/10b/ch11b/ch11c/eq1c/sys1c, remplacées partout par act_manip*.js) + 5 dessins inutilisés : −7,7 Ko gzip/classe (9e 1'128,0/1'138).
-  41 scénarios, 8'127 valeurs de ACTIVE identiques ; refs 0 ; act_9b/act_10b/actives adaptées, aucun seuil touché ; suite 129 VERTE. archive/entretien_lecons_17-12.md.
-- 17.12 nuit : agent/contenu N1 FUSIONNÉ ; suite complète 129 pages VERTE (poids compris) → master prêt pour la publication du 18.12. À décider (enseignant) : tools/archive/contenu_n1_17-12.md (6 points) et entretien_poids_17-12.md (3 points).
