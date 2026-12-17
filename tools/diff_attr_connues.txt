@@ -193,7 +193,6 @@ CH9|angtype|obtus
 CH9|angtype|tour-3
 CH9|angtype|tour-4
 CH9|arith|pgdc-facteurs
-CH9|arith|ppcm
 CH9|arith|ppcm-denom
 CH9|arith|ppcm-multiple
 CH9|change|baskets
@@ -229,7 +228,6 @@ CH9|decread|fd-somme
 CH9|decread|frac-dec
 CH9|decread|milliemes
 CH9|decread|virgule
-CH9|diagr|v27-moy-saut
 CH9|divcrit|chiffre-36
 CH9|divcrit|combien-chiffres-3
 CH9|divcrit|combien-chiffres-9
@@ -273,9 +271,7 @@ CH9|numer|temps-s
 CH9|numer|valeur-chiffre
 CH9|ordgr|essence
 CH9|ordgr|fois-decimal
-CH9|ordgr|partage
 CH9|ordgr|produit
-CH9|ordgr|quotient
 CH9|ordgr|verifier
 CH9|pow9|puiss10-exp
 CH9|premiers|grand-facteur-grand
@@ -306,7 +302,6 @@ CH9|utemps|conv-s
 CH9|utemps|geneve-dec
 CH9|utemps|rando-dec
 CH9|utemps|serie-dec
-CH9|utemps|train
 CH9|utemps|trajet-s
 CH9|uvol|aquarium
 CH9|uvol|intrus
