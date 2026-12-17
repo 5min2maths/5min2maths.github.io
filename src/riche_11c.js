@@ -3813,3 +3813,60 @@ indicesForme("airepyr", {
   "ardoises": "Calcule d'abord l'apothème (triangle rectangle avec la hauteur et le demi-côté), puis l'aire des quatre pans.",
   "boite": "Aire totale = quatre faces plus la base ; convertis en m² avant de multiplier par le prix.",
 }, { seul: 11 });
+
+// @chapitre - — 17.12 nuit (/contenu figures 11e) : outils communs des figures de 11e ci-dessous (premier écran de la 11e)
+/* 17.12 nuit (/contenu figures 11e, MUST 8) : figures UTILES aux N1–N2 de géométrie et de mesures de 11e qui n'en avaient pas
+   (volcone, airepyr, volmanq, thales, simil) et Pythagore de 10e servi en 11e (pyth N2 : échelle, rampe, toboggan…, mêmes figures
+   qu'en 10e). Cotes = nombres de l'énoncé avec leur unité, l'inconnue en « ? », jamais la réponse ; la valeur cherchée sert
+   seulement aux proportions. N3 sans figure (grille) ; pythrec N1–N2 sans figure (décision du 30.11, tests/questions.html
+   figs_travail_eleve). Profil de 11e CO seulement (morceau 11o) ; chaque chapitre différé habille ses propres notions (build.py). */
+var FIG11 = (function () {
+  if (typeof VARX === "undefined" || typeof FIG === "undefined" || typeof GF === "undefined" || typeof GEO === "undefined") return null;
+  const p11 = () => { const p = (typeof Engine !== "undefined" && Engine.curProf) || (typeof state !== "undefined" && state && state.profile); return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
+  const nu = (q) => [...String(q.q).replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/\^\{?\d\}?|²|³/g, "").replace(/\\[ ,;]|\\\(|\\\)|<[^>]+>/g, " ").matchAll(/(\d+(?:,\d+)?)\s*(mm|cm|dm|km|m)?(?![\w])/g)].map((m) => ({ v: +m[1].replace(",", "."), s: m[1] + (m[2] ? " " + m[2] : "") }));
+  const S = (x) => x.s, V = (x) => String(x.v).replace(".", ","), RT = (a, b, la, lb, lc) => GF.rightTri(a, b, { la, lb, lc, names: false });
+  /* légende sous la figure (données d'aire ou de volume, qu'aucun trait ne porte) */
+  const cap = (svg, t) => { const m = /viewBox="0 0 (\d+) (\d+)"/.exec(svg); if (!m) return svg; const W = +m[1], H = +m[2];
+    return svg.replace(m[0], 'viewBox="0 0 ' + W + " " + (H + 22) + '"').replace(/<\/svg>$/, '<text x="' + W / 2 + '" y="' + (H + 15) + '" class="f-txt" text-anchor="middle" font-size="13">' + t + "</text></svg>"); };
+  /* rectangle et UNE diagonale (écran) : étiquette de la diagonale détourée */
+  const rd = (w, h, lw, lh, ld, lab) => GEO().pt("A", 0, 0, false).pt("B", w, 0, false).pt("C", w, h, false).pt("D", 0, h, false).poly(["A", "B", "C", "D"]).seg("A", "C", { cls: "f-accent", dash: true }).side("A", "B", lw).side("B", "C", lh)
+    .raw((T) => T.txt(T.X([0.5 * w, 0.22 * h]), T.Y([0.5 * w, 0.22 * h]), ld, "start")).svg(lab, 300, 190, "f-halo");
+  /* patron d'une pyramide régulière à base carrée (côté c, apothème a) : lc côté ; sur la face de droite, la apothème (pointillé), ls arête */
+  const patron = (c, a, lc, la, ls) => { const h = c / 2, g = GEO().pt("P", -h, -h, false).pt("Q", h, -h, false).pt("R", h, h, false).pt("U", -h, h, false).pt("S", h + a, 0, false).pt("M", h, 0, false);
+    g.poly(["P", "Q", "R", "U"], "f-fill2").poly(["Q", "R", "S"]).poly(["P", "Q", [0, -h - a]]).poly(["R", "U", [0, h + a]]).poly(["U", "P", [-h - a, 0]]).side("U", "P", lc, { inside: true });
+    if (la) g.seg("M", "S", { cls: "f-accent", dash: true }).raw((T) => T.txt(T.X([h + a / 2, 0]), T.Y([h + a / 2, 0]) - 5, la));
+    if (ls) g.side("R", "S", ls); return g.svg("patron d'une pyramide à base carrée", 300, 230, "f-halo"); };
+  /* deux triangles semblables : côtés correspondants l1, l2 (rapport k), aires a1, a2 */
+  const sem = (k, l1, l2, a1, a2) => { const z = Math.max(0.4, Math.min(3, k)), o = 4 + 1.2 * Math.max(1, z), T0 = [[0, 0], [4, 0], [1.4, 2.6]], g = GEO();
+    T0.forEach((p, i) => g.pt("A" + i, p[0], p[1], false).pt("B" + i, o + z * p[0], z * p[1], false));
+    return g.poly(["A0", "A1", "A2"]).poly(["B0", "B1", "B2"]).side("A0", "A1", l1).side("B0", "B1", l2).text("A2", a1, 0, -9).text("B2", a2, 0, -9).svg("deux triangles semblables"); };
+  /* homothétie de rapport k (centre : le point, sans nom) : segment [AB] et son image (le cercle et le carré n'y gagnent rien) */
+  const hom = (k, l) => { const A = [1.4, 1], B = [1.6, -0.6], g = GEO().pt("O", 0, 0, false).pt("A", A[0], A[1]).pt("B", B[0], B[1]).pt("A'", k * A[0], k * A[1]).pt("B'", k * B[0], k * B[1]);
+    ["A", "B", "A'", "B'"].forEach((X) => g.seg("O", X, { dash: true })); return g.dot("O").seg("A", "B", { w: 2 }).seg("A'", "B'", { w: 2 }).side("A", "B", l).side("A'", "B'", "?").svg("segment et son image par une homothétie"); };
+  const rapport = (q) => { const m = /rapport \\\((-?)(?:\\frac\{(\d+)\}\{(\d+)\}|([\d{},]+))\\\)/.exec(String(q.q)); if (!m) return null; const v = m[2] ? m[2] / m[3] : +m[4].replace("{,}", "."); return m[1] ? -v : v; };
+  /* habille les formes des niveaux 1–2 de la notion id : F = { ctx: (q, nombres, valeur) → svg } */
+  const habille = (id, F) => { for (const lv of [1, 2]) { const a = VARX[id] && VARX[id][lv]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p11() && F[q.ctx]; if (g) { try { const s = g(q, nu(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); } };
+  return { S, V, RT, cap, rd, patron, sem, hom, rapport, habille };
+})();
+if (FIG11) FIG11.habille("thales", { "semblables-aire": (q, n) => FIG11.sem(n[1].v / n[0].v, n[0].s, n[1].s, "aire : " + n[2].s + "²", "aire : ?") });
+// @chapitre airepyr repere3d vol volcomp volcone volmanq — 17.12 nuit (/contenu figures 11e) : figures de la 3D de 11e
+if (typeof FIG11 !== "undefined" && FIG11) (function () {
+  const { S, V, cap, patron, habille } = FIG11;
+  habille("volcone", { "pyr-base": (q, n) => cap(FIG.pyramid("", "h = " + V(n[1])), "aire de la base : " + S(n[0]) + "²"),
+    pyrrect: (q, n) => FIG.pyramid(S(n[0]), "h = " + V(n[2])).replace(/<\/svg>$/, '<text x="231" y="139" class="f-txt" text-anchor="start" font-size="14">' + S(n[1]) + "</text></svg>"),
+    erreur: (q, n) => FIG.cone("r = " + S(n[0]), "h = " + S(n[1])) });
+  habille("airepyr", { face: (q, n) => FIG.pyramid(S(n[0]), "", { apo: S(n[1]) }), "tot-lat": (q, n) => cap(FIG.pyramid(S(n[0]), ""), "aire latérale : " + S(n[1]) + "²"),
+    "patron-arete": (q, n) => patron(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"), "patron-apo": (q, n) => patron(n[0].v, Math.sqrt(n[1].v ** 2 - n[0].v ** 2 / 4), S(n[0]), "?", S(n[1])),
+    "patron-aire": (q, n) => patron(n[0].v, Math.sqrt(n[1].v ** 2 - n[0].v ** 2 / 4), S(n[0]), "", S(n[1])) });
+  habille("volmanq", { "base-donnee": (q, n) => cap(/cylindr/.test(q.q) ? FIG.cylinder("", "h = ?") : FIG.prism("", "", "h = ?"), "aire de la base : " + S(n[0]) + "² ; volume : " + S(n[1]) + "³") });
+})();
+// @chapitre pyth pythfig pythrec — 17.12 nuit (/contenu figures 11e) : Pythagore de 10e servi en 11e (mêmes figures qu'en 10e)
+if (typeof FIG11 !== "undefined" && FIG11) (function () {
+  const { S, RT, rd, habille } = FIG11;
+  habille("pyth", { echelle: (q, n, v) => RT(v, n[1].v, "?", S(n[1]), S(n[0])), "echelle-fenetre": (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"),
+    toboggan: (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"), rampe: (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"),
+    "rampe-sol": (q, n, v) => RT(n[1].v / 100, v / 100, S(n[1]), "?", S(n[0])), "ecran-h": (q, n, v) => rd(n[1].v, v, S(n[1]), "?", S(n[0]), "écran rectangulaire et sa diagonale") });
+})();
+// @chapitre simil — 17.12 nuit (/contenu figures 11e) : homothétie, longueur de l'image d'un segment
+if (typeof FIG11 !== "undefined" && FIG11) FIG11.habille("simil", { "longueur-image": (q) => { const k = FIG11.rapport(q), m = /AB = ([\d{},]+)/.exec(String(q.q)); return k && m && /segment/.test(q.q) ? FIG11.hom(k, m[1].replace("{,}", ",") + " cm") : null; } });

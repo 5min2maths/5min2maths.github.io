@@ -746,7 +746,41 @@ try {
   /* au N3 et hors 10e : nos formes n'ont pas reçu de figure (le wrapper ne s'applique qu'en 10e, N1–N2) */
   for (const [g, d] of [[9, 2], [11, 2], [10, 3]]) { const P = { system: "CH", grade: g, track: "college" };
     for (const id of ["pyth", "voldecomp", "pythfig"]) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.build(id, d, s, P); } catch (e) { continue; }
+      if (g === 11 && id === "pyth") continue; /* 17.12 nuit (figs_11e) : Pythagore servi en 11e a désormais ses figures (même dessin) */
       if (q && /^(echelle|toboggan|rampe|cyl-creux|hauteur-eau|cyl-baton)$/.test(q.ctx)) ok(!q.fig, "CH" + g + " " + q.code + " (" + q.ctx + ") : figure hors 10e N1–N2"); } }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
+/* ======== figs_11e (17.12 nuit, /contenu figures 11e, MUST 8 ; rapport tools/archive/contenu_figures11_17-12.md) ========
+   Formes N1–N2 de géométrie et de mesures de 11e qui ont reçu une figure (fin de src/riche_11c.js, morceau 11o) : figure présente
+   en 11e au niveau visé ; chaque nombre écrit sur la figure est dans l'énoncé (cotes fidèles) ; jamais la réponse sur la figure ;
+   FigCheck ; aucune figure ajoutée au N3, ni en 10e pour les formes propres à la 11e ; simil : cercle et carré restent sans figure ;
+   pythrec N1–N2 sans figure (décision du 30.11 : tests/questions.html, figs_travail_eleve). */
+Lot.section("figs_11e", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const CAS = { 1: { volcone: "pyr-base", airepyr: "face tot-lat", volmanq: "base-donnee" },
+    2: { pyth: "echelle toboggan rampe", volcone: "pyrrect erreur", airepyr: "patron-arete patron-apo patron-aire", thales: "semblables-aire", simil: "longueur-image" } };
+  const norm = (t) => String(t).replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
+  const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  const P = { system: "CH", grade: 11, track: "college" }, seen = {};
+  for (const d of [1, 2]) for (const id in CAS[d]) { const ctxs = CAS[d][id].split(" ");
+    for (let s = 1; s <= 150; s++) { let q; try { q = Engine.build(id, d, s, P); } catch (e) { fails.push(id + " EXC " + e.message); continue; }
+      if (!q || !ctxs.includes(q.ctx)) continue; seen[id + "-" + d + " " + q.ctx] = (seen[id + "-" + d + " " + q.ctx] || 0) + 1;
+      if (id === "simil" && !/segment/.test(q.q)) { ok(!q.fig, "CH11 " + q.code + " : figure pour un cercle ou un carré"); continue; }
+      ok(!!q.fig, "CH11 " + q.code + " (" + q.ctx + ") sans figure"); if (!q.fig) continue;
+      const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]).filter((x) => !/pas à l/.test(x)), qn = nums(q.q), v = q.spec && q.spec.value;
+      for (const L of labs) for (const x of nums(L)) { ok(qn.some((y) => Math.abs(y - x) < 1e-9), q.code + " (" + q.ctx + ") : cote " + x + " absente de l'énoncé");
+        if (typeof v === "number") ok(!(Math.abs(x - v) < 1e-9 && !qn.some((y) => Math.abs(y - v) < 1e-9)), q.code + " (" + q.ctx + ") : la réponse " + v + " est sur la figure"); }
+      if (s <= 40) for (const e of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + e.type + " : " + e.detail);
+    } }
+  for (const d of [1, 2]) for (const id in CAS[d]) for (const c of CAS[d][id].split(" ")) ok(seen[id + "-" + d + " " + c], "CH11 " + id + " N" + d + " : forme " + c + " jamais tirée");
+  info.push("CH11 : " + Object.values(seen).reduce((a, b) => a + b, 0) + " tirages des formes visées");
+  /* au N3 (11e) et en 10e (formes propres à la 11e) : pas de figure ajoutée */
+  const T = (id) => ((CAS[1][id] || "") + " " + (CAS[2][id] || "")).split(" ").filter(Boolean);
+  for (const [g, d] of [[11, 3], [10, 2]]) { const P2 = { system: "CH", grade: g, track: "college" };
+    for (const id of ["volcone", "airepyr", "volmanq", "thales", "simil"]) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.build(id, d, s, P2); } catch (e) { continue; }
+      if (q && T(id).includes(q.ctx)) ok(!q.fig, "CH" + g + " " + q.code + " (" + q.ctx + ") : figure hors 11e N1–N2"); } }
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
