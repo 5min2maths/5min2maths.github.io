@@ -436,6 +436,8 @@ try {
   // Un sujet en clair pour la relecture (non bloquant).
   log.push("exemple : " + evacomQs().map((x, i) => (i + 1) + ". " + x.titre).join(" · "));
 } catch (e) { fails.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
+finally { R.rand = r0; EVACOM.build = b0; } /* 17.12 (/entretien) : garde-fou rendu à la fin de la section ; avant, son compteur continuait
+   dans les sections suivantes (jamais remis à zéro hors EVACOM.build) : « boucle sans fin » dans remed / entrelacement dès 200'000 tirages */
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 25).join("\n") : "ok") + "\n" + log.join("\n");
 });
 /* ======== variete (ancienne page tests/variete.html) ======== */

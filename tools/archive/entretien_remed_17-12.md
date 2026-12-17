@@ -45,6 +45,20 @@ une option de `Engine.make` qui force la forme (ctx) quand le générateur la co
 simples. Après le changement, la section remed (graines fixes) donnera la nouvelle valeur ; mettre à jour la mesure du
 commentaire de la section.
 
+## Second défaut trouvé : garde-fou de la section evacom jamais rendu
+La section `evacom` remplace `R.rand` par un compteur (« boucle sans fin » au-delà de 200'000 tirages, remis à zéro
+seulement par `EVACOM.build`) et ne le rendait jamais : le compteur continuait dans toutes les sections suivantes.
+Avec 4 graines, remed dépassait les 200'000 tirages : remed et entrelacement en EXC dans la page entière (alors que
+remed seule passait). Correction : `finally { R.rand = r0; EVACOM.build = b0; }` en fin de section evacom.
+Ce défaut existait déjà : remed et entrelacement tournaient jusqu'ici avec un compteur proche du plafond.
+
 ## Contrôles
-- remed seule : 3 passages identiques (ci-dessus).
-- seance.html entière : 5 passages (résultat dans le journal de ETAT).
+- remed seule (#section=remed) : 3 passages identiques (ci-dessus).
+- seance.html entière, 5 passages : 16/16 sections vertes les 5 fois ; remed identique à la section seule
+  (269/424 et 63/104) les 5 fois.
+- Autres valeurs qui varient d'un passage à l'autre (Math.random), avec leur marge :
+  - entrelacement « Révision famille » : 9e 73–81 % (seuil 50), 10e 66–73 % (50), 11e 48–56 % (35), 1re 76–80 % (50) :
+    marge confortable, laissé tel quel ;
+  - free (bases, thèmes consécutifs identiques), evacom (sujet d'exemple), variete (exemples), jumelles (« sans la
+    règle ») : valeurs affichées sans seuil (seuls « défauts » / jumelles « avec » comptent, toujours 0).
+  Aucune autre section instable.
