@@ -2751,7 +2751,49 @@ const RICHU = (() => {
         perim: { erreur: (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) }),
           colle: (q, n) => { const g = GEO(); for (let i = 0; i < n[0]; i++) g.pt("a" + i, i, 0, false).pt("b" + i, i + 1, 0, false).pt("c" + i, i + 1, 1, false).pt("d" + i, i, 1, false).poly(["a" + i, "b" + i, "c" + i, "d" + i]); return g.side("a0", "b0", L(n[1], q)).svg("carrés collés en ligne"); } },
         aire3: { "trapeze-decoupe": (q, n) => GEO().pt("A", 0, 0, false).pt("B", n[0], 0, false).pt("C", n[1], n[2], false).pt("D", 0, n[2], false).pt("K", n[1], 0, false).poly(["A", "B", "C", "D"]).seg("C", "K", { dash: true }).right("A", "B", "D").side("A", "B", L(n[0], q)).side("D", "C", L(n[1], q)).side("A", "D", L(n[2], q)).svg("trapèze rectangle") } };
-    for (const id in F) if (L9[id] && L9[id][1]) { const g0 = L9[id][1]; L9[id][1] = () => { const q = g0(); const f = q && !q.fig && F[id][q.ctx]; if (f) { try { const s = f(q, nb(q)); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; } }
+    /* 17.12 soir (/contenu figures 9e, MUST 8) : mêmes règles étendues au N2 (F2) et à d'autres formes de N1 ; N3 sans figure.
+       Nombres : aussi « 3,5 » écrit hors formule ; la valeur cherchée (v) sert seulement aux proportions, jamais écrite. */
+    const nb2 = (q) => nb({ q: String(q.q).replace(/(\d),(\d)/g, "$1.$2") }), S = (P, l, cls) => P.svg(l, 300, 190, cls || "");
+    const quad = (q, n) => { const A = [n[0], n[1], n[2], 360 - n[0] - n[1] - n[2]], u = (h) => [Math.cos(dg(h)), Math.sin(dg(h))];
+      let best = null; /* longueur de [BC] choisie pour des côtés les plus égaux possible */
+      for (let bc = 0.3; bc < 2.7; bc += 0.1) { const h1 = 180 - A[1], h2 = h1 + 180 - A[2], h3 = h2 + 180 - A[3], C = [1 + bc * u(h1)[0], bc * u(h1)[1]], a = u(h2), b = u(h3), det = a[0] * b[1] - a[1] * b[0];
+        const t = (-C[0] * b[1] + C[1] * b[0]) / det, r = (-a[0] * C[1] + a[1] * C[0]) / det, sc = Math.min(1, bc, t, r) / Math.max(1, bc, t, r); if (t > 0 && r > 0 && (!best || sc > best[0])) best = [sc, C, [C[0] + t * a[0], C[1] + t * a[1]]]; }
+      if (best) { const [, C, D] = best;
+        return S(GEO().pt("A", 0, 0, false).pt("B", 1, 0, false).pt("C", C[0], C[1], false).pt("D", D[0], D[1], false).poly(["A", "B", "C", "D"]).angle("A", "B", "D", A[0] + "°", { r: 20 }).angle("B", "C", "A", A[1] + "°", { r: 20 }).angle("C", "D", "B", A[2] + "°", { r: 20 }).angle("D", "A", "C", "?", { r: 20 }), "quadrilatère"); } return null; };
+    const pizza = (q, n) => { const k = n[0], g = GEO().circle([0, 0], 1).pt("O", 0, 0, false); for (let i = 0; i < k; i++) g.pt("R" + i, Math.cos(dg(90 + (360 * i) / k)), Math.sin(dg(90 + (360 * i) / k)), false).seg("O", "R" + i);
+      return S(g.angle("O", "R0", "R1", "?", { r: 16 }).dot("O"), "pizza coupée en parts égales"); };
+    const tour = (q, n) => { const g = GEO().pt("O", 0, 0, false); let c = 15; const R = [c]; for (const a of n.slice(0, 3)) R.push(c += a); R.forEach((a, i) => g.pt("R" + i, Math.cos(dg(a)), Math.sin(dg(a)), false).seg("O", "R" + i));
+      return S(g.angle("O", "R0", "R1", n[0] + "°", { r: 22 }).angle("O", "R1", "R2", n[1] + "°", { r: 22 }).angle("O", "R2", "R3", n[2] + "°", { r: 22 }).angle("O", "R3", "R0", "?", { r: 22 }).dot("O"), "quatre angles autour d'un point"); };
+    const rdiag = (q, n) => { const w = Math.tan(dg(n[0] / 2)); return GEO().pt("A", 0, 0).pt("B", w, 0).pt("C", w, 1).pt("D", 0, 1).pt("O", w / 2, 0.5, false).poly(["A", "B", "C", "D"]).seg("A", "C").seg("B", "D").text("O", "O", -13, 4)
+      .angle("O", "A", "B", n[0] + "°", { r: 18 }).angle("A", "B", "O", "?", { r: 18 }).svg("rectangle et ses diagonales", 300, 240, "f-halo"); };
+    const cadre = (q, n) => { const [w, h, e] = n, x = w * 0.72; return S(GEO().pt("P", -e, -e, false).pt("Q", w + e, -e, false).pt("R", w + e, h + e, false).pt("T", -e, h + e, false).poly(["P", "Q", "R", "T"])
+      .pt("A", 0, 0, false).pt("B", w, 0, false).pt("C", w, h, false).pt("D", 0, h, false).poly(["A", "B", "C", "D"], "f-shape2").side("A", "B", L(w, q), { inside: true }).side("B", "C", L(h, q), { inside: true })
+      .seg([x, h], [x, h + e], { cls: "f-accent", w: 2 }).raw((T) => T.txt(T.X([x, h + e]) + 4, T.Y([x, h + e]) - 6, L(e, q), "start")), "photo et son cadre", "f-halo"); };
+    const kite = (q, n) => { const V = Math.max(n[0], n[1]), H0 = Math.min(n[0], n[1]), H = Math.max(H0, 0.45 * V);
+      return S(GEO().pt("T", 0, 0.3 * V, false).pt("E", H / 2, 0, false).pt("B", 0, -0.7 * V, false).pt("W", -H / 2, 0, false).poly(["T", "E", "B", "W"]).seg("T", "B", { dash: true }).seg("W", "E", { dash: true }).right([0, 0], "E", "T")
+        .raw((T) => T.txt(T.X([0, -0.3 * V]) + 6, T.Y([0, -0.3 * V]) + 4, L(V, q), "start") + T.txt(T.X([0, 0]) - 6, T.Y([0, 0]) + 17, L(H0, q), "end")), "cerf-volant et ses diagonales", "f-halo"); };
+    const fanions = (q, n) => { const [k, b, h] = n, g = GEO().pt("S0", -0.1 * b, 0, false).pt("S1", (k - 1) * 1.25 * b + 1.1 * b, 0, false).seg("S0", "S1");
+      for (let i = 0; i < k; i++) { const x = i * 1.25 * b; g.pt("a" + i, x, 0, false).pt("b" + i, x + b, 0, false).pt("c" + i, x + b / 2, -h, false).poly(["a" + i, "b" + i, "c" + i]); }
+      return S(g.pt("H", -0.25 * b, 0, false).pt("K", -0.25 * b, -h, false).seg("H", "K").seg("c0", [-0.3 * b, -h], { dash: true }).raw((T) => T.txt(T.X([-0.25 * b, -h / 2]) - 5, T.Y([-0.25 * b, -h / 2]) + 4, L(h, q), "end") + T.txt(T.X([b / 2, 0]), T.Y([b / 2, 0]) - 6, L(b, q))), "guirlande de fanions"); };
+    /* isom : la figure et son image (translation, symétrie centrale ou axiale, selon l'énoncé) ; données sur la figure de départ, « ? » sur l'image */
+    const imageDe = (q, P, deco) => { const xs = P.map((p) => p[1]), ys = P.map((p) => p[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), h = Math.max(...ys) - y0, w = x1 - x0, c = (x0 + x1) / 2, e = y0 - 0.45 * h, k = /translation/.test(q.q) ? 0 : /centrale/.test(q.q) ? 1 : 2, cote = P.length === 3 && h > 0.55 * w, m = (y0 + y0 + h) / 2, ex = x1 + 0.3 * w;
+      /* image SOUS la figure (pleine largeur à 360 px) : translation vers le bas et à gauche, symétrie de centre ou d'axe (horizontal) sous la figure ;
+         triangle haut : image à DROITE (sinon trop petit) */
+      const f = ([x, y]) => (cote ? (k === 0 ? [x + 1.6 * w, y + 0.25 * h] : k === 1 ? [2 * ex - x, 2 * m - y] : [2 * ex - x, y]) : k === 0 ? [x - w * 0.3, y - 1.9 * h] : k === 1 ? [2 * c - x, 2 * e - y] : [x, 2 * e - y]), g = GEO(); P.forEach(([n, x, y]) => g.pt(n, x, y)); P.forEach(([n, x, y]) => g.pt(n + "'", ...f([x, y])));
+      g.poly(P.map((p) => p[0])).poly(P.map((p) => p[0] + "'")); if (k === 0) g.seg("A", "A'", { dash: true, cls: "f-accent" }); if (k === 1) g.dot(cote ? [ex, m] : [c, e]); if (k === 2) g.seg(cote ? [ex, y0 - 0.15 * h] : [x0 - w * 0.15, e], cote ? [ex, y0 + 1.15 * h] : [x1 + w * 0.15, e], { dash: true, cls: "f-accent" });
+      return deco(g).svg("figure et son image", 300, cote ? 190 : 230); };
+    const isAng = (q, n) => { const d = Math.sin(dg(n[1])) / Math.sin(dg(n[0] + n[1])); return imageDe(q, [["A", 0, 0], ["B", 1, 0], ["C", d * Math.cos(dg(n[0])), d * Math.sin(dg(n[0]))]], (g) => g.angle("A", "B", "C", n[0] + "°", { r: 16 }).angle("B", "C", "A", n[1] + "°", { r: 16 }).angle("C'", "A'", "B'", "?", { r: 16 })); };
+    /* [AB] en haut, [BC] à droite : cotes dehors (l'image est dessous) */
+    const isPer = (q, n) => { const a = n[0], b = Math.max(n[1], 0.35 * a), k = /rectangle/.test(q.q) ? 0 : 0.45 * b; return imageDe(q, [["A", 0, b], ["B", a, b], ["C", a - k, 0], ["D", -k, 0]], (g) => g.side("A", "B", L(n[0], q)).side("B", "C", L(n[1], q))); };
+    F.isom = { "conserve-angle": isAng, "conserve-perimetre": isPer };
+    Object.assign(F.angtri, { quadrilatere: quad }); Object.assign(F.angtype, { pizza });
+    Object.assign(F.perim, { piquets: (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) }), isocele: (q, n, v) => GF.isoH(n[1], v, { lb: L(n[1], q), ls: "?", ll: "?", noH: true, names: false }) });
+    F.aire1.chambre = (q, n) => GF.rect(n[0], n[1], { lw: L(n[0], q), lh: L(n[1], q) });
+    const F2 = { angtri: { parallelogramme: (q, n) => GF.paraAngles(n[0], { la: n[0] + "°", lb: "?" }), "rect-aigu": F.angtri["rect-aigu"], sommet: F.angtri.sommet },
+      perim: { erreur: F.perim.erreur, colle: F.perim.colle, "cadre-perim": cadre }, aire1: { chambre: F.aire1.chambre, "tri-rect": F.aire1["tri-rect"], "tri-hauteur": F.aire1["tri-hauteur"] },
+      aire2: { "para-hauteur": F.aire2["para-hauteur"], "losange-diag": (q, n, v) => GF.losange(n[1], v, { lD: L(n[1], q), ld: "?" }), "cerf-volant": kite },
+      aire3: { "trapeze-decoupe": F.aire3["trapeze-decoupe"], fanions }, volpave: { "cube-arete": () => FIG.cube("a = ?") }, angtype: { "tour-4": tour, droit: F.angtype.droit }, quadri: { "rect-diag": rdiag }, isom: F.isom };
+    for (const [lv, M] of [[1, F], [2, F2]]) for (const id in M) if (L9[id] && L9[id][lv]) { const g0 = L9[id][lv]; L9[id][lv] = () => { const q = g0(); const f = q && !q.fig && M[id][q.ctx]; if (f) { try { const s = f(q, nb2(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; } }
 
   // ===================== 16.12 (/contenu difficulté 9e, MUST 3) : N1 automatisme, N3 vrai problème (ch. 1 d'abord) =====================
   /* Lecture critique 9e ch. 1 du 16.12 (graves 1–2) et sonde CH9 (10/49) : plus aucune forme du N2 (ou du N1) reprise telle quelle

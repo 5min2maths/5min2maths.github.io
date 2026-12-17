@@ -696,6 +696,37 @@ try {
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
+/* ======== figs_9e (17.12 soir, /contenu figures 9e, MUST 8 ; rapport tools/archive/contenu_figures9_17-12.md) ========
+   Formes N1–N2 de géométrie et de mesures de 9e qui ont reçu une figure (src/riche_9.js, morceau 9s, banques L9) : figure présente
+   au niveau visé ; chaque nombre écrit sur la figure est dans l'énoncé (cotes fidèles) ; jamais la réponse sur la figure (sauf si
+   elle est dans l'énoncé) ; FigCheck (chevauchements, hors cadre…) ; aucune figure au N3 pour ces formes. */
+Lot.section("figs_9e", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const CAS = { 1: { angtri: "quadrilatere isocele sommet rect-aigu", perim: "piquets isocele erreur colle", aire1: "chambre tri-rect tri-hauteur", angtype: "pizza droit", isom: "conserve-angle conserve-perimetre" },
+    2: { angtri: "parallelogramme rect-aigu sommet", perim: "erreur colle cadre-perim", aire1: "chambre tri-rect tri-hauteur", aire2: "para-hauteur losange-diag cerf-volant", aire3: "trapeze-decoupe fanions",
+      volpave: "cube-arete", angtype: "tour-4 droit", quadri: "rect-diag", isom: "conserve-angle conserve-perimetre" } };
+  const norm = (t) => String(t).replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
+  const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
+  const P = { system: "CH", grade: 9, track: "college" }, seen = {};
+  for (const d of [1, 2]) for (const id in CAS[d]) { const ctxs = CAS[d][id].split(" ");
+    for (let s = 1; s <= 150; s++) { let q; try { q = Engine.build(id, d, s, P); } catch (e) { fails.push(id + " EXC " + e.message); continue; }
+      if (!q || !ctxs.includes(q.ctx)) continue; seen[id + "-" + d + " " + q.ctx] = (seen[id + "-" + d + " " + q.ctx] || 0) + 1;
+      ok(!!q.fig, "CH9 " + q.code + " (" + q.ctx + ") sans figure"); if (!q.fig) continue;
+      const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]).filter((x) => !/pas à l/.test(x)), qn = nums(q.q), v = q.spec && q.spec.value;
+      for (const L of labs) for (const x of nums(L)) { ok(qn.some((y) => Math.abs(y - x) < 1e-9), q.code + " (" + q.ctx + ") : cote " + x + " absente de l'énoncé");
+        if (typeof v === "number") ok(!(Math.abs(x - v) < 1e-9 && !qn.some((y) => Math.abs(y - v) < 1e-9)), q.code + " (" + q.ctx + ") : la réponse " + v + " est sur la figure"); }
+      if (s <= 40) for (const e of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + e.type + " : " + e.detail);
+    } }
+  for (const d of [1, 2]) for (const id in CAS[d]) for (const c of CAS[d][id].split(" ")) ok(seen[id + "-" + d + " " + c], "CH9 " + id + " N" + d + " : forme " + c + " jamais tirée");
+  info.push("CH9 : " + Object.values(seen).reduce((a, b) => a + b, 0) + " tirages des formes visées");
+  /* au N3 : pas de figure pour ces formes (grille : l'élève fait le croquis) */
+  const T3 = new Set(Object.values(CAS[1]).concat(Object.values(CAS[2])).join(" ").split(" "));
+  for (const id of new Set(Object.keys(CAS[1]).concat(Object.keys(CAS[2])))) for (let s = 1; s <= 60; s++) { let q; try { q = Engine.build(id, 3, s, P); } catch (e) { continue; }
+    if (q && T3.has(q.ctx)) ok(!q.fig, "CH9 " + q.code + " (" + q.ctx + ") : figure au N3"); }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
 /* ======== litequiv_toutes (12.12, commentaire lecon-litequiv : « sont-elles équivalentes de manière générale ») ========
    La leçon dit « pour toutes les valeurs de x » dans sa définition, sa question « Devine », son Retiens et l'énoncé « conclure ». */
 Lot.section("litequiv_toutes", { html: `<pre id="out">en cours</pre>` }, function () {
