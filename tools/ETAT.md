@@ -9,6 +9,8 @@ détaillée du 11–13.12, décisions du 13.12 soir, journal du 11 au 16.12) : `
 Dernière mise à jour : 17.12.2026 (/entretien : ménage de l'ETAT, remédiation même forme).
 
 - **16.12 (enseignant) : notions reprises d'une année antérieure : PAS de départ forcé au niveau 3** ; l'élève monte les niveaux naturellement (un élève de 11e qui ne maîtrise pas une compétence de 10e doit pouvoir la reprendre à la base). Moteur inchangé.
+- **17.12 (enseignant, « ok pour tes recos ») : recos de la nuit VALIDÉES** (plafonds N1 10e, sci 11e, decdiv/ordgr, leçons mortes retirées, ref_co ≥ 3 formes au N1, « verifier » N1 → N2 en 9e) ; remédiation même forme ; indices N3 9e (deccomp, tradexpr, prio) ; ordgr 10e N3 vrais problèmes ; fctlec 9e : graphiques gardés au N3 ; rampe en cm au mm près gardée ; question d'essai de l'accueil (≈ 12–15 Ko) APRÈS la publication du 18.12 ; CSS inutilisé : non.
+- **17.12 (enseignant) : agents** : 2 le matin du 17.12, puis 1 à la fois ; la session principale reste active en permanence et applique ses recommandations d'office (en les signalant).
 - **16.12 (enseignant) : prochaine publication VENDREDI 18.12** (rien avant ; master continue d'avancer, tests verts à chaque fusion).
 ## Cap
 
