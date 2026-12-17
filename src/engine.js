@@ -1626,7 +1626,18 @@ const Engine = {
     if (q.traps) q.traps = fusionPieges(q.traps); /* 14.12 : aussi ici, pour les questions qui ne passent pas par build (ex. stats-1 FR, note manquante) */
     return q;
   },
-  make(state, id, d, seed, vary) {
+  make(state, id, d, seed, vary, forme) {
+    /* 17.12 (/entretien, remédiation ; décision de l'enseignant du 08.12 « même forme, nombres plus simples ») : option forme =
+       { ctx, n, k, best } : une question de la MÊME forme (q.ctx === ctx) au niveau d, tirée par graines (hors mémoire anti-répétition),
+       ou null si la forme n'apparaît pas en n tirages ; parmi les k premières trouvées, la meilleure selon best (nombres les plus simples).
+       Avant : 12 tirages au hasard, la forme manquée (souvent 2 à 10 % des tirages de son niveau) n'était retrouvée qu'une fois sur deux. */
+    if (forme && forme.ctx) {
+      const n = forme.n || 150, kmax = forme.k || 6, best = forme.best || (() => 0), s0 = 1 + Math.floor(Math.random() * 999983);
+      let r = null, rs = -Infinity, hits = 0;
+      for (let k = 0; k < n && hits < kmax; k++) { let c = null; try { c = this.make(state, id, d, s0 + k * 7877); } catch (e) { c = null; }
+        if (c && c.ctx === forme.ctx) { hits++; const s = best(c); if (s > rs) { r = c; rs = s; } } }
+      return rs > -Infinity ? r : null;
+    }
     let level = d || this.difficulty(state, id);
     const asked = level; /* 25.11 : niveau demandé (carnet, baisse après erreur) ; le contenu peut être remonté ci-dessous */
     /* 13.12 (/entretien, niveau servi ; tests/difficulte.html « niveau servi ») : q.d = niveau AFFICHÉ, toujours le niveau réel. Remontée

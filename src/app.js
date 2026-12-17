@@ -2813,6 +2813,12 @@ function nextQuestion(redo) {
     const R = session.replayQ, nb = (x) => (String(x.q).replace(/<[^>]*>/g, "").match(/\d/g) || []).length, n0 = nb(R),
       sc = (x) => (x.q === R.q || x.parts ? -1e4 : (x.ctx && x.ctx === R.ctx ? 1e3 : 0) - nb(x) + (nb(x) <= n0 ? 100 : 0));
     let best = sc(q);
+    /* 17.12 (/entretien) : la forme ratée est cherchée par graines (Engine.make, option forme : 150 tirages au plus, la plus simple
+       des 6 premières trouvées), au niveau inférieur puis au niveau de la question ratée sans plus de chiffres ; jamais au-dessus.
+       Avant (12 tirages au hasard) : même forme 0,61–0,63 (seance#remed) ; la forme manquait souvent au niveau inférieur. */
+    if (R.ctx) for (const lv of [level, R.d]) { if (!lv || lv > R.d || best >= 1e3) continue;
+      const c = Engine.make(state, id, lv, undefined, false, { ctx: R.ctx, n: lv < R.d ? 60 : 150 /* niveau inférieur : la forme y manque souvent (forme de N2 seulement) */, best: (x) => (x.q === R.q || x.parts || (lv !== level && nb(x) > n0) ? -1e9 : -nb(x)) });
+      if (c && sc(c) > best && (lv === level || nb(c) <= n0)) { q = c; best = sc(c); } }
     for (const lv of [level, R.d]) for (let k = 0; k < 12 && best < 1e3 && lv; k++) { let c = null; try { c = Engine.make(state, id, lv, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best && (lv === level || nb(c) <= n0)) { q = c; best = sc(c); } }
     for (let k = 0; k < 12 && best >= 1e3; k++) { let c = null; try { c = Engine.make(state, id, q.d, 1 + Math.floor(Math.random() * 999983)); } catch (e) {} if (c && sc(c) > best) { q = c; best = sc(c); } }
   }
