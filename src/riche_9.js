@@ -3059,7 +3059,8 @@ const RICHU = (() => {
   hors("volpave", 1, "pave-hauteur"); more("volpave", 2, B("volpave", 1, /a un volume/, "pave-hauteur")); /* inverse : aire de la base puis division */
   hors("decprob", 1, "rendu-simple"); more("decprob", 2, rendu1); /* produit puis rendu : deux étapes */
   hors("aire3", 1, "maison"); more("aire3", 2, B("aire3", 1, /surmonté d'un triangle/, "maison")); /* carré + triangle : deux formules */
-  hors("aire2", 1, "tri-piege"); hors("aire2", 3, "tri-piege"); more("aire2", 2, B("aire2", 3, /Un triangle a une base/, "tri-piege")); /* même énoncé N1 / N3 : piège hauteur / côté */
+  hors("aire2", 1, "tri-piege"); hors("aire2", 3, "tri-piege"); const triP = B("aire2", 3, /Un triangle a une base/, "tri-piege"), triNb = (q) => (String(q.q).replace(/\{,\}/g, ".").replace(/(\d),(\d)/g, "$1.$2").match(/\d+(?:\.\d+)?/g) || []).map(Number);
+  more("aire2", 2, rt(() => { const q = triP(); if (!q) return null; const [b, s, h] = triNb(q); return Math.sqrt(s * s - h * h) < b ? q : null; })); /* même énoncé N1 / N3 : piège hauteur / côté ; au N2, toujours avec sa figure (pied de la hauteur sur la base) */
   hors("arith", 1, "pavage"); hors("arith", 3, "pavage"); more("arith", 2, B("arith", 3, /paver/, "pavage")); /* même énoncé N1 / N3 : PGDC à reconnaître */
   hors("ulong", 1, "piste", "calc-m"); hors("ulong", 3, "piste", "calc-m"); more("ulong", 2, B("ulong", 3, /piste/, "piste"), B("ulong", 3, /Calcule en mètres/, "calc-m")); /* même énoncé N1 / N3 */
   C9.arith = ["PGDC, simplifier, PPMC", "PPMC, dénominateur commun, sachets, bus, pavage", C9.arith[2]];
