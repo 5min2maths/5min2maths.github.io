@@ -850,8 +850,8 @@
   add("decadd", 1, [old("decadd", 1, ["calcul"]), old("decadd", 1, ["complete"]), old("decadd", 1, ["monnaie"]), sommeRonde]); /* 15.12 (/contenu niveau 10e) : parenthese (deux opérations) retirée du N1, gardée aux N2–N3 */
   add("decadd", 2, [old("decadd", 2, ["calcul"]), old("decadd", 2, ["colis", "ruban", "bouteille"]), old("decadd", 2, ["ecart-lancer", "ecart-course", "ecart-saut"]), old("decadd", 3, ["enchainement"]), old("decadd", 3, ["parenthese"])]);
   add("decadd", 3, [old("decadd", 3, ["temperature"]), old("decadd", 3, ["budget"]), old("decadd", 3, ["enchainement"]), old("decadd", 3, ["parenthese"])]);
-  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"]), old("decmul", 2, ["aire"])]);
-  add("decmul", 2, [old("decmul", 2, ["erreur"]), old("decmul", 2, ["fromage", "tissu"]), old("decmul", 2, ["tapis"]), old("decmul", 3, ["petit"])]);
+  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"])]); /* 17.12 : aire (décimal · décimal) au N2 */
+  add("decmul", 2, [old("decmul", 2, ["erreur"]), old("decmul", 2, ["fromage", "tissu"]), old("decmul", 2, ["tapis", "aire"]), old("decmul", 3, ["petit"])]);
   add("decmul", 3, [old("decmul", 3, ["petit"]), old("decmul", 3, ["grammes"]), old("decmul", 3, ["carre"]), old("decmul", 2, ["erreur"])]);
   add("decdiv", 1, [old("decdiv", 1, ["calcul"], "ent"), old("decdiv", 1, ["puissance10"]), old("decdiv", 1, ["facture", "dépense", "cadeau"]), old("decdiv", 2, ["calcul"])]);
   add("decdiv", 2, [old("decdiv", 2, ["calcul"]), old("decdiv", 2, ["complete"]), old("decdiv", 2, ["sachets", "barre", "verres"]), old("decdiv", 3, ["inverse"])]);
@@ -3139,8 +3139,8 @@
   grille10("pct", { 1: ["1:calc", "1:college", "1:part-pct", "1:complement-pct", "1:pct-fraction", "1:lait"],
     2: ["1:baisse", "2:pct-reste", "2:erreur", "2:pct-de-pct", "2:pct-comparer", "2:reduction"],
     3: ["3:hausse-depart", "3:baisse-depart", "3:pct-comparer", "3:pct-de-pct", "3:club-depart", "3:erreur"] });
-  grille10("pctvar", { 1: ["1:hausse", "1:baisse", "1:coefficient", "1:coef-qcm", "2:quotidien"],
-    2: ["1:taux", "2:methode-qcm", "2:erreur", "2:retour", "2:offres", "2:affaire", "3:successives"],
+  grille10("pctvar", { 1: ["1:hausse", "1:baisse", "1:coefficient", "1:coef-qcm"],
+    2: ["2:quotidien", "1:taux", "2:methode-qcm", "2:erreur", "2:retour", "2:offres", "2:affaire", "3:successives"],
     3: ["1:avant-hausse", "3:tva-tva", "3:avant-baisse", "3:depart2", "3:tva-ht"] });
   grille10("vitesse", { 1: ["1:train", "1:tgv", "1:oiseau", "1:voiture", "1:bateau", "1:avion", "1:rando", "1:velo", "1:course", "1:orage", "1:faucon"],
     2: ["2:bateau-m|train-m|aviron-m|car-m|camion-m|bus-m|velo-m|voiture-m", "2:chenille|escargot|glacier", "2:estim-voiture|estim-camion|estim-car|estim-tgv"],

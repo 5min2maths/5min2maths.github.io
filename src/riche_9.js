@@ -958,8 +958,8 @@ const RICHU = (() => {
   const quotientConnu = () => { const d = R.int(12, 48), q = R.int(13, 89), a = d * q, k = pk([1, 2]); const x = r6(a / 10 ** k), y = r6(d / 10 ** k);
     return Qv("Sachant que " + M(D(a) + " : " + d + " = " + q) + ", combien vaut " + M(D(x) + " : " + D(y)) + " ?", q, "On a divisé les deux nombres par " + M(D(10 ** k)) + " : le quotient ne change pas, " + M(q) + ".",
       { ctx: "quotient-connu", shownOk: true, guide: [GS("Par combien a-t-on divisé le dividende et le diviseur ?", 10 ** k, M(D(10 ** k)) + "."), GS("Le quotient ?", q, "Il ne change pas : " + M(q) + ".")], traps: [TR(r6(q / 10 ** k), "Tu as divisé le quotient : regarde ce qui est arrivé aux DEUX nombres de la division."), TR(r6(q / 10 ** (2 * k)), "Tu as divisé le quotient : compare chaque nombre à celui du calcul connu.")] }); };
-  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"]), old("decmul", 2, ["aire"])]);
-  add("decmul", 2, [old("decmul", 2, ["calcul"]), old("decmul", 2, ["erreur"]), old("decmul", 2, ["fromage", "tissu"]), old("decmul", 2, ["tapis"]), produitConnu]);
+  add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"])]); /* 17.12 : aire (décimal · décimal) au N2 */
+  add("decmul", 2, [old("decmul", 2, ["calcul"]), old("decmul", 2, ["erreur"]), old("decmul", 2, ["fromage", "tissu"]), old("decmul", 2, ["tapis", "aire"]), produitConnu]);
   add("decmul", 3, [old("decmul", 3, ["petit"]), old("decmul", 3, ["grammes"]), old("decmul", 3, ["carre"]), produitConnu]);
   T9.decmul = [["Multiplier des décimaux (placer la virgule)", ["calcul", "puissance10", "petit", "erreur", "produit-connu"]], ["Aires (rectangle, carré)", ["aire", "tapis", "carre"]], ["Prix (quantité · prix unitaire)", ["achat", "fromage", "tissu", "grammes"]]];
   C9.decmul = ["Produits, × 100, prix, aires", "Placer la virgule, produit connu, prix", "Petits décimaux, grammes, carrés (épreuve)"];

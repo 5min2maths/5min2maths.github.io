@@ -225,12 +225,16 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 - 17.12 nuit : agent/entretien FUSIONNÉ (b27fb261, code mort −7,8 Ko/classe ; 9e 1'131,6/1'138) ; refs 0 changement (1632 + 780), poids et pages clés vertes → POIDS DÉBLOQUÉ pour la publication du 18.12. /contenu N1 en cours.
-- 17.12 nuit (/entretien poids, agent/entretien, PRÊT À FUSIONNER) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip
+- 17.12 nuit (/entretien poids, agent/entretien, FUSIONNÉ) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip
   par classe : 49 leçons LESSONS_EXTRA (gen2.js, FINE de gen3.js) remplacées partout par LESSONS_V2 + 16 déclarations jamais référencées
   (app.js…). 9e 1'139,5 → 1'131,6 (plafond 1'138), 10e reste 14, 11e tous vus reste 18. Empreinte des sources identique (18 profils),
   suisse_ref / france_ref 0 changement, suite 129 pages verte. À DÉCIDER : anciennes versions servies au seul visiteur (question d'essai
   de l'accueil, ≈ 12–15 Ko gzip), 19 leçons actives mortes (≈ 6 Ko) : tools/archive/entretien_poids_17-12.md.
 - 17.12 nuit : fusions FAITES (commentaires du soir bec28528, N3 9e f605f48b, correctifs + N3 10e 15656eb3) ; MUST 3 vrais N3 9e 49/49, 10e 34/34 ; suite 129 pages : seul échec POIDS 9e 1'139/1'138 (plafond NON relevé, publication bloquée tant que rouge). Lancés : /entretien (code mort, définitions écrasées) et /contenu (N1 > N2 : pythrec, gquot, rampe, 10e rac/decmul/decdiv/ordgr/vitesse/pctvar/pente ; sci 11e).
+- 17.12 (/contenu N1, agent/contenu) : N1 jamais plus durs que le N2. FR8 pythrec N1 = un triangle (recBC, recSommet),
+  FR9 gquot N1 = quotients justes (metDix) — les exemples signalés venaient de France, pas du 11e. rampe-sol en cm au mm près,
+  triaire hauteur ≠ côté. 10e plafonnés (rac, decmul, decdiv, ordgr, vitesse, pctvar, pente ; sonde 15 → 17/34), recommandation
+  appliquée sans réponse ; sci 11e N3 + problèmes du 10e annulé (morceau 10s absent du 11e). ref_co : ≥ 3 formes au N1. Poids 9e −16 o. Rapport archive/contenu_n1_17-12.md.
 - 16.12 nuit (/contenu vrais N3 9e, agent/contenu2, FUSIONNÉ) : MUST 3, 9e vrais N3 37 → 49/49 notions
   (agrand, aire1, aire3, fctlec, fracconv, fracper, fracsimp, isom, multdiv, premiers, solides, tradexpr) ; 13 formes neuves avec plan,
   pièges et indice ; géométrie N3 sans figure (aire3, isom axe), pas à pas mâchés corrigés (cadre, chemin) ; QCM et 2 chiffres de période
@@ -245,28 +249,28 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   arrondis reconnus, 9e decadd/decdiv/numer/decarr), robot x = 1, « de le / à le » 9 → 0 (617'000 tirages), remédiation jamais vers
   une notion à venir (sim : 2 → 0). Arrondi exigé (spec.arr) : rac-calc refuse √3 et l'aperçu ≈, 4 formes. À DÉCIDER : 4 points,
   tools/archive/contenu_correctifs_16-12.md.
-- 16.12 (/contenu difficulté 10e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 12 → 15/34 ; N3 refaits en vrais
+- 16.12 (/contenu difficulté 10e, agent/contenu, FUSIONNÉ après contrôle) : MUST 3, sonde 12 → 15/34 ; N3 refaits en vrais
   problèmes (carres, rac, monomes, reduire, scicalc, puiss, vol, airelat, eqverif ; 17 formes neuves avec plan, pièges et indice),
   calculs nus et cas d'une étape descendus au N2 (rotation étoile, cube-mono, égales, cylindre). Pas à pas 8,7 → 5,2 % de tirages
   sans ; pièges rel qui donnaient la réponse, « : » cassés. 10e : 1'336 Ko (reste 12). France : 0 changement. À DÉCIDER : 3 points,
   tools/archive/contenu_difficulte10_16-12.md ; planche controle/difficulte_10e_16-12/.
-- 16.12 (/contenu difficulté 9e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 10 → 12/49 ; N3 refaits en vrais
+- 16.12 (/contenu difficulté 9e, agent/contenu, FUSIONNÉ après contrôle) : MUST 3, sonde 10 → 12/49 ; N3 refaits en vrais
   problèmes (pow9, ordgr, decarr, decmul, decdiv, prio, decread, prop ; calculs nus et QCM hors du N3), pas à pas 11,6 → 8,7 % de
   tirages sans (ulong, uaire, fracsimp, prop à 0 %), pièges qui ne donnent plus la réponse, « ÷ » au lieu de « : » cassé, « du salon ».
   « 30,40 » au centième : valeur juste redemandée, pas comptée fausse (expr.js, spec.zeros). 9e : 1'133 Ko (reste 5). France : 3 textes
   partagés seulement. À DÉCIDER : 3 points, tools/archive/contenu_difficulte9_16-12.md ; planche controle/difficulte_9e_16-12/.
-- 16.12 (/app commentaires de l'enseignant, agent/app2, 5 commits, PRÊT À FUSIONNER) : séance 🎬 Visualisation = questions sur ce que
+- 16.12 (/app commentaires de l'enseignant, agent/app2, 5 commits, FUSIONNÉ) : séance 🎬 Visualisation = questions sur ce que
   montre l'animation (VISU.SUITE : 33 paires partielles sur 139, 3 retirées ; visuFit/visuLevels ; rel en 11e seulement si ratée ou en
   classe ; dernier contrôle après entrelacement / Refaire ; 169 séances simulées, 0 hors sujet) ; tir à la corde et film : résultat signé
   grand et coloré ; accueil ordinateur de nouveau en haut ; Archimède h = r + formules générales ; valeur substituée rouge sur jaune (5 leçons).
   À décider : relire VISU.SUITE, généraliser le résultat coloré, tailles d'accueil du 13.12 : tools/archive/app_commentaires_16-12.md.
-- 16.12 (/contenu difficulté 11e, agent/contenu, PRÊT À FUSIONNER après contrôle) : MUST 3, sonde 14 → 17/30 (ucomp, eq2, racprop
+- 16.12 (/contenu difficulté 11e, agent/contenu, FUSIONNÉ après contrôle) : MUST 3, sonde 14 → 17/30 (ucomp, eq2, racprop
   conformes ; formule N3 1,0 → 1,6 ; reprise après redémarrage : racprop N3, concentration moitié-moitié, bug « Tu as inversé »
   sur les estimations dans expr.js). N1 ucomp mâché (équivalence donnée), sysprob N1 = choisir le système ; vrais N3 neufs : écho, rattrapage, salle et
   piscine inverses, 4 formules en contexte ; reclassements (estim-air, trois-mix, denombr sans répétition) ; pièges qui nomment
   l'erreur ; graves 1–2 de la lecture du 16.12 traités. 61 fausses alertes de la sonde notées (diff_attr « sonde »). 11e tous
   chapitres +5 Ko (reste ≈ 14). À DÉCIDER : 6 points dont les pièges partagés avec la France (patch prêt, tools/archive/contenu_difficulte11_16-12.md) ; planche controle/difficulte_11e_16-12/.
-- 16.12 (/entretien poids, agent/entretien, PRÊT À FUSIONNER) : définitions écrasées partout retirées de src/ (sonde étiquetée,
+- 16.12 (/entretien poids, agent/entretien, FUSIONNÉ) : définitions écrasées partout retirées de src/ (sonde étiquetée,
   105 scénarios de chargement réels) : 66 GEN/LESSONS/PROB… (clé gardée à 0 pour l'ordre) + 141 V()/V34() de variantes.js.
   Équivalence : état final de tous les globaux + 71'758 tirages identiques (seul l'ordre des clés de VAR change, jamais parcouru) ;
   témoin négatif détecté ; suite verte (remed connu). −10,7 à −32,8 Ko gzip : 9e reste 16, 11e tous chapitres 19, 10e 24. Plafonds intacts.
@@ -296,7 +300,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
   d'arrivée sur le graphe distance-temps), monomes, rac, ucomp, eq2disc, probeq2, rotation ; horaire sans curseur de vitesse ;
   code écrasé retiré. Poids : 9e −1,3 Ko, autres −0,2 Ko (aucun plafond touché) ; arrêt faute de marge. Suite complète 129 pages OK.
   À DÉCIDER : 6 questions + 10 leçons B restantes (tools/archive/contenu_curseurs_16-12.md).
-- 16.12 nuit (/entretien poids, agent/entretien, PRÊT À FUSIONNER, build.py seul) : ordre JS regroupé par classes, VÉRIFIÉ : 41 cas
+- 16.12 nuit (/entretien poids, agent/entretien, FUSIONNÉ, build.py seul) : ordre JS regroupé par classes, VÉRIFIÉ : 41 cas
   (chaque classe, + x + v, tout le code) = mêmes valeurs finales de toutes les clés ; riche_11b.js laissé en place (ordre de RICH,
   départage de richChapter) ; suite 129 pages OK. −5,5 à −8,3 Ko gzip par classe : 9e 1'140 → 1'135 (plafond 1'138), 11e tous
   chapitres vus 1'497 → 1'489 (1'496), les deux échecs de master résorbés. À DÉCIDER : plafonds (aucun touché ; garder recommandé),

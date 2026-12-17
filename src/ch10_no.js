@@ -30,7 +30,7 @@
         return Qv("Arrondis " + M(N(v)) + " " + UNIT[s] + ".", r, M(N(lo)) + " et " + M(N(lo + s)) + " encadrent " + M(N(v)) + " ; le plus proche est " + M(N(r)) + ".",
           { ctx: "arrondir", guide: [G(UNIT[s][0].toUpperCase() + UNIT[s].slice(1) + ", " + M(N(v)) + " est entre " + M(N(lo)) + " et quel nombre ?", lo + s, M(N(lo + s)) + "."), G("Lequel des deux est le plus proche de " + M(N(v)) + " ?", r, "On regarde le chiffre juste après : " + (r === lo ? "moins de 5, on arrondit vers le bas." : "5 ou plus, on arrondit vers le haut.") + " " + M(N(r)) + ".")],
             traps: [TR(r === lo ? lo + s : lo, "Regarde le chiffre juste à droite de la position demandée : 5 ou plus → vers le haut."), TR(Math.floor(v / s), "Tu as écrit seulement les premiers chiffres : un arrondi garde la valeur du nombre (des zéros jusqu'aux unités).")] }); },
-      () => { const s = pk([100, 1000]), a = R.int(s * 2, s * 40) + R.int(1, s - 1), b = R.int(s * 2, s * 40) + R.int(1, s - 1), add = R.rand() < 0.5; if (!add && a < b) return null; if (a % s === 0 || b % s === 0) return null;
+      () => { const s = pk([100, 1000]), a = R.int(s * 2, s * 9) + R.int(1, s - 1), b = R.int(s * 2, s * 9) + R.int(1, s - 1), add = R.rand() < 0.5; if (!add && a < b) return null; if (a % s === 0 || b % s === 0) return null;
         const A = roundTo(a, s), B = roundTo(b, s), v = add ? A + B : A - B;
         return Qv("Estime " + M(N(a) + (add ? " + " : " - ") + N(b)) + " en arrondissant chaque nombre " + UNIT[s] + ".", v, M(N(a) + " \\approx " + N(A)) + ", " + M(N(b) + " \\approx " + N(B)) + " : " + M(N(A) + (add ? " + " : " - ") + N(B) + " = " + N(v)) + ".",
           { ctx: add ? "somme" : "difference", guide: [G(M(N(a)) + " arrondi " + UNIT[s] + " ?", A, M(N(A)) + "."), G(M(N(b)) + " arrondi " + UNIT[s] + " ?", B, M(N(B)) + "."), G("Estimation ?", v, M(N(v)) + ".")],
@@ -114,11 +114,11 @@
   // ===================== decmul : multiplier des décimaux =====================
   const DM = {
     1: [
-      () => { const a = dec(1, 9, pk([1, 2])), k = R.int(3, 9), v = r6(a * k), n = Math.round(a * 10 ** nd(a));
+      () => { const a = dec(1, 9, 1), k = R.int(3, 9), v = r6(a * k), n = Math.round(a * 10 ** nd(a));
         return Qv("Calcule sans calculatrice : " + M(N(a) + " \\cdot " + k), v, "Sans la virgule : " + M(n + " \\cdot " + k + " = " + n * k) + " ; " + M(N(a)) + " a " + nd(a) + " décimale" + (nd(a) > 1 ? "s" : "") + ", donc " + M(N(v)) + ".",
           { ctx: "calcul", guide: [G("Sans la virgule : " + M(n + " \\cdot " + k) + " = ?", n * k, M(n * k) + "."), G("On remet " + nd(a) + " décimale" + (nd(a) > 1 ? "s" : "") + " : résultat ?", v, M(N(v)) + ".")],
             traps: [TR(n * k, "Il faut replacer la virgule : " + N(a) + " a " + nd(a) + " décimale(s)."), TR(r6(v / 10), "Le résultat a autant de décimales que " + N(a) + " (pas plus).")] }); },
-      () => { const p = r6(R.int(5, 95) / 20), n = R.int(3, 12), c = pk([["Un stylo coûte", "stylos"], ["Un ticket de bus coûte", "tickets"], ["Un croissant coûte", "croissants"]]), v = r6(p * n);
+      () => { const p = r6(R.int(1, 3) + 0.5), n = R.int(3, 9), c = pk([["Un stylo coûte", "stylos"], ["Un ticket de bus coûte", "tickets"], ["Un croissant coûte", "croissants"]]), v = r6(p * n);
         return Qv(c[0] + " " + M(C(p)) + " CHF. Combien coûtent " + M(n) + " " + c[1] + " (en CHF) ?", v, M(n + " \\cdot " + C(p) + " = " + C(v)) + " CHF.",
           { ctx: "achat", guide: [G("En centimes : " + M(C(p)) + " CHF = " + M(Math.round(p * 100)) + " ct. " + M(n + " \\cdot " + Math.round(p * 100)) + " = ?", Math.round(p * 100) * n, M(Math.round(p * 100) * n) + " ct."), G("Et en CHF (100 ct = 1 CHF) ?", v, M(C(v)) + " CHF.")], /* 05.12 (vote 👎 decmul 1 ; audit du 04.12 : pas à pas d'une seule étape = la question) */ traps: [TR(r6(p + n), "On multiplie le prix par le nombre d'objets."), TR(r6(Math.round(p * 100) * n), "Replace la virgule (les centimes).")] }); },
       () => { const a = dec(0.5, 99, pk([1, 2])), f = pk([10, 100, 1000, 0.1, 0.01]), v = r6(a * f);
@@ -157,11 +157,11 @@
   // ===================== decdiv : diviser des décimaux =====================
   const DD = {
     1: [
-      () => { const k = R.int(2, 9), q = dec(0.3, 9.9, 1), a = r6(q * k), n = Math.round(a * 10);
+      () => { const k = R.int(2, 5), q = dec(0.3, 9.9, 1), a = r6(q * k), n = Math.round(a * 10);
         return Qv("Calcule sans calculatrice : " + M(N(a) + " \\div " + k), q, M(n + " \\div " + k + " = " + n / k) + " dixièmes, soit " + M(N(q)) + ".",
           { ctx: "calcul", guide: [G("En dixièmes, " + M(N(a)) + " = " + M(n) + " dixièmes. " + M(n + " \\div " + k) + " = ?", n / k, M(n / k) + " dixièmes."), G("Résultat ?", q, M(N(q)) + ".")],
             traps: [TR(n / k, "Ce sont des dixièmes : replace la virgule."), TR(r6(a * k), "On divise.")] }); },
-      () => { const n = R.int(3, 8), each = r6(R.int(15, 160) / 4), tot = r6(each * n); if (Number.isInteger(each)) return null; /* 26.11 : 63 ÷ 7 = 9 n'est pas une division de décimaux */ const c = pk([["amis partagent équitablement une dépense de", "dépense"], ["élèves se partagent le prix d'un cadeau de", "cadeau"], ["colocataires partagent une facture de", "facture"]]);
+      () => { const n = R.int(3, 8), each = r6(R.int(5, 29) / 2), tot = r6(each * n); if (Number.isInteger(each)) return null; /* 26.11 : 63 ÷ 7 = 9 n'est pas une division de décimaux */ const c = pk([["amis partagent équitablement une dépense de", "dépense"], ["élèves se partagent le prix d'un cadeau de", "cadeau"], ["colocataires partagent une facture de", "facture"]]);
         return Qv(M(n) + " " + c[0] + " " + M(C(tot)) + " CHF. Combien chacun paie-t-il (en CHF) ?", each, M(C(tot) + " \\div " + n + " = " + C(each)) + " CHF.",
           { ctx: c[1], guide: [G("Opération : " + M(C(tot) + " \\div " + n) + ". Résultat ?", each, M(C(each)) + " CHF (vérifie : " + n + " · " + C(each).replace("{,}", ",") + " = " + C(tot).replace("{,}", ",") + ").")], traps: [TR(r6(tot * n), "On partage : on divise."), TR(r6(tot - n), "On divise par le nombre de personnes.")] }); },
       () => { const a = dec(0.5, 99, pk([1, 2])), f = pk([10, 100, 1000]), v = r6(a / f);

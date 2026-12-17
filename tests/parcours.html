@@ -693,7 +693,7 @@ try {
   const R1 = { "echelle-fenetre": [/située à ([\d,]+) m du sol.*pied est à ([\d,]+) m du mur/, (m) => H(n(m[1]), n(m[2]))],
     rando: [/marche ([\d,]+) km vers le nord, puis ([\d,]+) km/, (m) => H(n(m[1]), n(m[2]))],
     tyrolienne: [/de (\d+) m et (\d+) m de haut, plantés à (\d+) m/, (m) => H(n(m[3]), n(m[1]) - n(m[2]))],
-    "rampe-sol": [/mesure ([\d,]+) m de long \(la pente\) et permet de monter de (\d+) cm/, (m) => Math.sqrt(n(m[1]) ** 2 - (n(m[2]) / 100) ** 2)],
+    "rampe-sol": [/mesure ([\d,]+) m de long \(la pente\) et permet de monter de (\d+) cm/, (m) => 100 * Math.sqrt(n(m[1]) ** 2 - (n(m[2]) / 100) ** 2)],
     jogging: [/mesure (\d+) m sur (\d+) m.* fait (\d+) tours/, (m) => (n(m[3]) * 2 * (n(m[1]) + n(m[2]))) / (n(m[1]) + n(m[2]) + H(n(m[1]), n(m[2])))],
     "hauteur-angle-droit": [/AC = (\d+) cm et AB = (\d+) cm/, (m) => (n(m[1]) * Math.sqrt(n(m[2]) ** 2 - n(m[1]) ** 2)) / n(m[2])],
     "trapeze-rect": [/mesurent (\d+) cm et (\d+) cm, et son côté oblique (\d+) cm/, (m) => ((n(m[1]) + n(m[2])) * Math.sqrt(n(m[3]) ** 2 - (n(m[1]) - n(m[2])) ** 2)) / 2],

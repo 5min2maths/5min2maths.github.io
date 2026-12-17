@@ -277,7 +277,6 @@ window.N1_AUTO_CONNUS = {
   "FR8|prop|formule-coef": "long",
   "FR8|pythfig|isocele": "étapes",
   "FR8|pythfig|pave": "étapes",
-  "FR8|pythrec|ecart": "étapes, long",
   "FR8|pythrec|somme": "étapes",
   "FR8|pyth|cath": "étapes",
   "FR8|pyth|echelle": "étapes",

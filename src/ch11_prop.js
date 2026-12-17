@@ -160,19 +160,19 @@
   // ===================== vitesse : v, d, t et vitesse moyenne =====================
   const VIT = {
     1: [
-      () => { const c = pickBy([["Un faucon pèlerin en chasse parcourt", "m", "s", 50, 3, "faucon", "m/s"], ["Une cycliste parcourt", "km", "h", 18, 3, "velo", "km/h"], ["Un TGV parcourt", "km", "h", 280, 2, "tgv", "km/h"], ["Une coureuse parcourt", "m", "s", 6, 45, "course", "m/s"], ["Un bateau parcourt", "km", "h", 24, 4, "bateau", "km/h"]]);
+      () => { const c = pickBy([["Un faucon pèlerin en chasse parcourt", "m", "s", 50, 3, "faucon", "m/s"], ["Une cycliste parcourt", "km", "h", 18, 3, "velo", "km/h"], ["Un TGV parcourt", "km", "h", 280, 2, "tgv", "km/h"], ["Une coureuse parcourt", "m", "s", 6, 10, "course", "m/s"], ["Un bateau parcourt", "km", "h", 24, 4, "bateau", "km/h"]]);
         const v = c[3] + R.int(-2, 2) * (c[3] >= 50 ? 5 : 1), t = c[4] + R.int(0, 2), d = v * t;
         return Qv(c[0] + " " + Q(d, c[1]) + " en " + Q(t, c[2]) + ". Quelle est sa vitesse moyenne (en " + c[6] + ") ?", v,
           M("v = \\frac{d}{t} = \\frac{" + N(d) + "}{" + t + "} = " + N(v)) + " " + c[6] + ".",
           { ctx: c[5], 
             guide: [GS("La vitesse est la distance parcourue en une unité de temps : " + M("v = \\frac{d}{t}") + ". Calcule " + M(N(d) + " : " + t) + ".", v, M(N(d) + " : " + t + " = " + N(v)) + " " + c[6] + ".")],
             traps: [TRAP(d * t, "Tu as multiplié distance et durée : la vitesse, c'est le chemin fait en UNE unité de temps."), TRAP(r6(t / d), "Tu as divisé dans le mauvais sens (la durée par la distance).")] }); },
-      () => { const c = pickBy([["Pendant un orage, on entend le tonnerre", "s", "après avoir vu l'éclair. Le son va à 340 m/s. À quelle distance (en m) la foudre est-elle tombée ?", 340, [3, 4, 5, 6, 7, 9], "m", "orage"], ["Un train roule à 120 km/h pendant", "h", ". Quelle distance parcourt-il (en km) ?", 120, [1.5, 2.5, 3.5, 0.75], "km", "train"], ["Une hirondelle vole à 15 m/s pendant", "s", ". Quelle distance parcourt-elle (en m) ?", 15, [12, 25, 40, 75], "m", "oiseau"]]);
+      () => { const c = pickBy([["Pendant un orage, on entend le tonnerre", "s", "après avoir vu l'éclair. Le son va à 340 m/s. À quelle distance (en m) la foudre est-elle tombée ?", 340, [2, 3, 4, 5, 6, 8], "m", "orage"], ["Un train roule à 120 km/h pendant", "h", ". Quelle distance parcourt-il (en km) ?", 120, [1.5, 2.5, 3.5, 0.75], "km", "train"], ["Une hirondelle vole à 15 m/s pendant", "s", ". Quelle distance parcourt-elle (en m) ?", 15, [12, 20, 40, 60], "m", "oiseau"]]);
         const t = pickBy(c[4]), v = c[3], d = r6(v * t);
         return Qv(c[0] + " " + Q(t, c[1]) + (/^[.,]/.test(c[2]) ? "" : " ") + c[2] /* 28.11 : pas d'espace avant le point */, d, M("d = v \\cdot t = " + v + " \\cdot " + N(t) + " = " + N(d)) + " " + c[5] + ".",
           { ctx: c[6], guide: [GS("En une " + (c[1] === "h" ? "heure" : "seconde") + ", on parcourt " + v + " " + c[5] + ". Et en " + Q(t, c[1]) + " ? (" + M("d = v \\cdot t") + ")", d, M(v + " \\cdot " + N(t) + " = " + N(d)) + " " + c[5] + ".")],
             traps: [TRAP(r6(v / t), "Tu as divisé : en " + N(t).replace("{,}", ",") + " " + c[1] + ", va-t-on moins loin qu'en une seule ?")] }); },
-      () => { const c = pickBy([[80, [260, 340, 180, 300], "Une voiture roule à 80 km/h. Combien d'heures lui faut-il pour parcourir", "voiture"], [12, [30, 54, 42], "Un randonneur à vélo roule à 12 km/h. Combien d'heures lui faut-il pour parcourir", "rando"], [900, [3150, 2250, 4950], "Un avion de ligne vole à 900 km/h. Combien d'heures dure un vol de", "avion"]]);
+      () => { const c = pickBy([[80, [160, 240, 200, 120], "Une voiture roule à 80 km/h. Combien d'heures lui faut-il pour parcourir", "voiture"], [12, [30, 54, 42], "Un randonneur à vélo roule à 12 km/h. Combien d'heures lui faut-il pour parcourir", "rando"], [900, [1800, 2700, 3600], "Un avion de ligne vole à 900 km/h. Combien d'heures dure un vol de", "avion"]]);
         const v = c[0], d = pickBy(c[1]), t = r6(d / v);
         return Qv(c[2] + " " + Q(d, "km") + " ?", t, M("t = \\frac{d}{v} = \\frac{" + N(d) + "}{" + v + "} = " + N(t)) + " h" + (Number.isInteger(t) ? "" : ", soit " + hmT(Math.round(t * 60))) + ".",
           { ctx: c[3], guide: [GS("Chaque heure, on parcourt " + v + " km. Combien de fois " + v + " km dans " + N(d) + " km ? (" + M("t = \\frac{d}{v}") + ")", t, M(N(d) + " : " + v + " = " + N(t)) + " h.")],
@@ -237,7 +237,7 @@
           M("\\rho = \\frac{m}{V} = \\frac{" + N(mass) + "}{" + V + "} = " + N(m[1])) + " g/cm³ : chaque cm³ pèse " + N(m[1]).replace("{,}", ",") + " g.",
           { ctx: m[2], guide: [GS("La masse volumique est la masse d'un cm³ : " + M("\\rho = \\frac{m}{V}") + ". Calcule " + M(N(mass) + " : " + V) + ".", m[1], M(N(mass) + " : " + V + " = " + N(m[1])) + " g/cm³.")],
             traps: [TRAP(r6(V / mass), "C'est l'inverse : masse divisée par volume."), TRAP(r6(mass * V), "On divise la masse par le volume.")] }); },
-      () => { const c = pickBy([["L'huile d'olive", 0.92, "L", "kg", "Quelle est la masse de", "huile"], ["Le lait", 1.03, "L", "kg", "Quelle est la masse de", "lait"], ["L'essence", 0.75, "L", "kg", "Quelle est la masse de", "essence"], ["Le miel", 1.4, "L", "kg", "Quelle est la masse de", "miel"]]), V = pickBy([5, 12, 20, 25, 8]), mass = r6(c[1] * V);
+      () => { const c = pickBy([["L'huile d'olive", 0.92, "L", "kg", "Quelle est la masse de", "huile"], ["Le lait", 1.03, "L", "kg", "Quelle est la masse de", "lait"], ["L'essence", 0.75, "L", "kg", "Quelle est la masse de", "essence"], ["Le miel", 1.4, "L", "kg", "Quelle est la masse de", "miel"]]), V = pickBy([10, 20, 50, 5, 2]), mass = r6(c[1] * V);
         return Qv(c[0] + " a une masse volumique de " + M(N(c[1]) + u("kg/L")) + ". " + c[4] + " " + Q(V, "L") + " (en kg) ?", mass, M("m = \\rho \\cdot V = " + N(c[1]) + " \\cdot " + V + " = " + N(mass)) + " kg.",
           { ctx: c[5], guide: [GS("Un litre pèse " + N(c[1]).replace("{,}", ",") + " kg. Et " + V + " litres ? (" + M("m = \\rho \\cdot V") + ")", mass, M(N(c[1]) + " \\cdot " + V + " = " + N(mass)) + " kg.")],
             traps: [TRAP(r6(V / c[1]), "Tu as divisé : plusieurs litres pèsent-ils moins qu'un seul ?")] }); },
