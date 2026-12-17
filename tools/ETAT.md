@@ -224,6 +224,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 (/contenu N1, agent/contenu) : N1 jamais plus durs que le N2. FR8 pythrec N1 = un triangle (recBC, recSommet),
+  FR9 gquot N1 = quotients justes (metDix) — les exemples signalés venaient de France, pas du 11e. rampe-sol en cm au mm près,
+  triaire hauteur ≠ côté. 10e plafonnés (rac, decmul, decdiv, ordgr, vitesse, pctvar, pente ; sonde 15 → 17/34), recommandation
+  appliquée sans réponse ; sci 11e N3 + problèmes du 10e annulé (morceau 10s absent du 11e). ref_co : ≥ 3 formes au N1. Poids 9e −16 o. Rapport archive/contenu_n1_17-12.md.
 - 16.12 nuit (/contenu vrais N3 9e, agent/contenu2, FUSIONNÉ) : MUST 3, 9e vrais N3 37 → 49/49 notions
   (agrand, aire1, aire3, fctlec, fracconv, fracper, fracsimp, isom, multdiv, premiers, solides, tradexpr) ; 13 formes neuves avec plan,
   pièges et indice ; géométrie N3 sans figure (aire3, isom axe), pas à pas mâchés corrigés (cadre, chemin) ; QCM et 2 chiffres de période

@@ -299,7 +299,7 @@
           for (let s = 1; s <= 200; s++) { const qq = Engine.make(state, id, d, s); const k = T.findIndex((x) => x[1].includes(qq.ctx)); if (k < 0) lost.add(qq.ctx); hit.add(k); forms.add(qq.ctx); used[id].add(qq.ctx); }
           ok(!lost.size, id + " " + d + " : formes sans technique (" + [...lost].join(", ") + ")");
           techLvl(nom + " " + id, hit);
-          ok(forms.size >= 4, id + " niveau " + d + " : " + forms.size + " formes seulement"); }
+          ok(forms.size >= (d === 1 ? 3 : 4), id + " niveau " + d + " : " + forms.size + " formes seulement"); }
         const never = T.flatMap((x) => x[1]).filter((c) => !used[id].has(c)); ok(!never.length, id + " : formes de TECH jamais servies (" + never.join(", ") + ")"); }
       out.push(nom + " : " + rows.length + " lignes du référentiel, " + ids.map((id) => id + " " + used[id].size + " formes").join(", "));
     };
