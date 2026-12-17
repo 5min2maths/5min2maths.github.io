@@ -224,6 +224,7 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit : agent/contenu sci 11e FUSIONNÉ (4550967f ; 11e sci N3 2 → 6 formes, decdiv/ordgr N1 10e ; 11e +1,75 Ko) ; refs 0 écart, 9 pages vertes. /entretien leçons mortes en cours.
 - 17.12 nuit (/contenu, agent/contenu, recos 1-3-5 du rapport N1 APPLIQUÉES SANS RÉPONSE, à valider) : sci 11e N3 2 → 6 formes (4 problèmes
   de 10e déplacés du morceau 10s vers riche_11c.js paquet 10p, SCI_N3 ; 10e identique) ; decdiv 10e N1 sans « 7,2 ÷ 0,6 » ; ordgr 10e N1
   « produit-simple » (4 · 53). suisse_ref 3/1632 voulus, France 0 ; poids 9e +0, 10e +0,8, 11e +1,75 Ko ; suite 129 verte (explo hist-221 aléatoire, vert relancé).
