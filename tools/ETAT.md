@@ -224,6 +224,10 @@ PAS de redéploiement de votes.gs (Google) ; actif après le transfert Infomania
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 17.12 nuit (/contenu, agent/contenu, recos 1-3-5 du rapport N1 APPLIQUÉES SANS RÉPONSE, à valider) : sci 11e N3 2 → 6 formes (4 problèmes
+  de 10e déplacés du morceau 10s vers riche_11c.js paquet 10p, SCI_N3 ; 10e identique) ; decdiv 10e N1 sans « 7,2 ÷ 0,6 » ; ordgr 10e N1
+  « produit-simple » (4 · 53). suisse_ref 3/1632 voulus, France 0 ; poids 9e +0, 10e +0,8, 11e +1,75 Ko ; suite 129 verte (explo hist-221 aléatoire, vert relancé).
+  À décider : 9e ordgr N1 même défaut, niveaux plats ordgr N2 / decdiv N3 : tools/archive/contenu_sci11_17-12.md.
 - 17.12 nuit : agent/contenu N1 FUSIONNÉ ; suite complète 129 pages VERTE (poids compris) → master prêt pour la publication du 18.12. À décider (enseignant) : tools/archive/contenu_n1_17-12.md (6 points) et entretien_poids_17-12.md (3 points).
 - 17.12 nuit : agent/entretien FUSIONNÉ (b27fb261, code mort −7,8 Ko/classe ; 9e 1'131,6/1'138) ; refs 0 changement (1632 + 780), poids et pages clés vertes → POIDS DÉBLOQUÉ pour la publication du 18.12. /contenu N1 en cours.
 - 17.12 nuit (/entretien poids, agent/entretien, FUSIONNÉ) : POIDS 9e résorbé SANS plafond relevé : code mort retiré, −7,8 Ko gzip

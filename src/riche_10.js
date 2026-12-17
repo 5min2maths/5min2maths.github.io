@@ -853,10 +853,15 @@
   add("decmul", 1, [old("decmul", 1, ["calcul"]), old("decmul", 1, ["puissance10"]), old("decmul", 1, ["achat"])]); /* 17.12 : aire (décimal · décimal) au N2 */
   add("decmul", 2, [old("decmul", 2, ["erreur"]), old("decmul", 2, ["fromage", "tissu"]), old("decmul", 2, ["tapis", "aire"]), old("decmul", 3, ["petit"])]);
   add("decmul", 3, [old("decmul", 3, ["petit"]), old("decmul", 3, ["grammes"]), old("decmul", 3, ["carre"]), old("decmul", 2, ["erreur"])]);
-  add("decdiv", 1, [old("decdiv", 1, ["calcul"], "ent"), old("decdiv", 1, ["puissance10"]), old("decdiv", 1, ["facture", "dépense", "cadeau"]), old("decdiv", 2, ["calcul"])]);
+  add("decdiv", 1, [old("decdiv", 1, ["calcul"], "ent"), old("decdiv", 1, ["puissance10"]), old("decdiv", 1, ["facture", "dépense", "cadeau"])]); /* 17.12 (/contenu) : « 7,2 ÷ 0,6 » (old decdiv 2 calcul) retiré du N1 : même forme qu'au N2 */
   add("decdiv", 2, [old("decdiv", 2, ["calcul"]), old("decdiv", 2, ["complete"]), old("decdiv", 2, ["sachets", "barre", "verres"]), old("decdiv", 3, ["inverse"])]);
   add("decdiv", 3, [old("decdiv", 3, ["calcul"], "dec"), old("decdiv", 3, ["prixkilo"]), old("decdiv", 3, ["inverse"]), old("decdiv", 2, ["complete"])]);
-  add("ordgr", 1, [old("ordgr", 1, ["arrondir"]), old("ordgr", 1, ["somme", "difference"]), old("ordgr", 1, ["achats"]), old("ordgr", 2, ["produit"])]);
+  /* 17.12 (/contenu) : ordgr N1 « produit » = même forme qu'au N2 (« 47 · 83 », deux arrondis) ; au N1, un seul facteur à arrondir, l'autre à un chiffre (de tête) */
+  const produitSimple = () => { const a = R.int(3, 9), b = R.int(21, 98), B = Math.round(b / 10) * 10, v = a * B; if (b % 10 === 0 || b % 10 === 5 || B === 100) return null;
+    return Qv("Estime " + M(a + " \\cdot " + b) + " en arrondissant " + M(b) + " à la dizaine.", v, M(b + " \\approx " + B) + " : " + M(a + " \\cdot " + B + " = " + D(v)) + ".",
+      { ctx: "produit-simple", guide: [GS(M(b) + " arrondi à la dizaine ?", B, M(B) + "."), GS(M(a + " \\cdot " + B) + " = ?", v, M(D(v)) + ".")],
+        traps: [TR(a * b, "C'est le calcul exact ; on demande une estimation avec " + b + " arrondi."), TR(a + B, "On multiplie, on n'additionne pas."), TR(a * Math.floor(b / 10) * 10, "Arrondir n'est pas tronquer : regarde le chiffre des unités.")] }); };
+  add("ordgr", 1, [old("ordgr", 1, ["arrondir"]), old("ordgr", 1, ["somme", "difference"]), old("ordgr", 1, ["achats"]), produitSimple]);
   add("ordgr", 2, [old("ordgr", 2, ["essence"]), old("ordgr", 2, ["produit"]), old("ordgr", 2, ["verifier"]), old("ordgr", 1, ["achats"]), arrondirDec(false)]);
   add("ordgr", 3, [old("ordgr", 3, ["partage"]), old("ordgr", 3, ["quotient"]), old("ordgr", 3, ["fois-decimal"]), arrondirDec(true)]); /* 15.12 : somme / difference du N1 retirées du N3 (niveau plat) */
   // ===================== 10–11.12 nuit (/contenu formes) : formes nouvelles des « Je sais… » 10NO1.03–05 =====================
@@ -926,7 +931,7 @@
     decadd: [["Additionner, soustraire (aligner les virgules)", ["calcul", "complete", "enchainement", "somme-ronde"]], ["Parenthèses", ["parenthese"]], ["Problèmes (monnaie, écarts, budget)", ["monnaie", "colis", "ruban", "bouteille", "ecart-lancer", "ecart-course", "ecart-saut", "temperature", "budget"]]],
     decmul: [["Multiplier des décimaux (placer la virgule)", ["calcul", "puissance10", "petit", "erreur"]], ["Aires (rectangle, carré)", ["aire", "tapis", "carre"]], ["Prix (quantité · prix unitaire)", ["achat", "fromage", "tissu", "grammes"]]],
     decdiv: [["Diviser par un entier, par 10, 100, 0,1…", ["calcul-ent", "puissance10", "inverse"]], ["Diviser par un décimal (rendre le diviseur entier)", ["calcul", "calcul-dec", "complete"]], ["Problèmes (partage, contenants, prix au kilo)", ["facture", "dépense", "cadeau", "sachets", "barre", "verres", "prixkilo"]]],
-    ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]]] };
+    ordgr: [["Arrondir", ["arrondir", "arrondir-dec"]], ["Estimer une somme, une différence", ["somme", "difference", "achats"]], ["Estimer un produit, un quotient (vérifier un calcul)", ["produit-simple", "produit", "essence", "verifier", "partage", "quotient", "fois-decimal"]]] };
   const C10L = {
     rel: ["Les 4 opérations, plusieurs facteurs, problèmes", "Puissances, priorités, écarts", "Expressions complètes (niveau de l'évaluation)"],
     reladd: ["Additionner, soustraire un négatif, comptes", "Écriture simplifiée, écarts, décimaux", "Longues sommes algébriques, regrouper"],
@@ -3051,31 +3056,8 @@
       { ctx: "freres", guide: [tGX("Avoir de Noé :", ex(k, b), M(tx(k, b)) + ".", "reduced"), tGX("Avoir de Mia, réduit :", ex(k, C1), M(tx(k, b) + " - " + c + " = " + tx(k, C1)) + ".", "reduced"), tGX("Somme des trois, réduite :", ex(K, C2), M(tx(K, C2)) + ".", "reduced")],
         traps: [tTX(ex(K, 2 * b + c), "Mia a " + c + " francs de MOINS que Noé : on soustrait."), tTX(ex(2 * k, C2), "N'oublie pas l'argent de Léo (x)."), tTX(ex(k + 2, C2), (k === 2 ? "Le double" : "Le triple") + " de Léo, c'est " + k + "x.")] }),
       "Écris d'abord l'avoir de Noé avec x, puis celui de Mia."); };
-  /* sci : épaisseur d'une feuille, pousse d'un cheveu, plus grande de trois mesures (convertir, puis écrire en notation scientifique) */
-  const feuille = () => { const [n, e] = pk([[500, 4], [500, 6], [500, 7], [250, 3], [200, 3], [400, 6]]), cm = r12(e / n), m = r12(cm / 100), [mm, ee] = nrm(m);
-    return Hn(Vsci("feuille", "Une rame de " + M(n) + " feuilles de papier est épaisse de " + M(e) + " cm. Quelle est l'épaisseur d'une feuille, en mètres ? Réponds en notation scientifique.", m,
-      "Plan : une feuille en cm, en m, puis la notation scientifique. " + M(e + " \\div " + n + " = " + D(cm)) + " cm = " + M(D(m)) + " m = " + M(Sc(mm, ee)) + " m.",
-      [GS("Épaisseur d'une feuille (en cm) ?", cm, M(e + " \\div " + n + " = " + D(cm)) + " cm."), GS("En mètres (nombre décimal) ?", m, M(D(cm) + " \\div 100 = " + D(m)) + " m."), GSci("En notation scientifique ?", m, M(Sc(mm, ee)) + " m.")],
-      [TR(cm, "C'est l'épaisseur en cm ; on la demande en mètres."), TR(r12((e * n) / 100), "On partage l'épaisseur entre les feuilles : on divise."), TR(r12(cm / 1000), "1 m = 100 cm (pas 1'000).")]),
-      "Partage d'abord l'épaisseur de la rame entre ses feuilles."); };
-  const cheveu = () => { const [p, j] = pk([[0.4, 365], [0.3, 30], [0.5, 30], [0.4, 30], [0.35, 100], [0.5, 365]]), mmv = r6(p * j), m = r12(mmv / 1000), [mm, ee] = nrm(m);
-    return Hn(Vsci("cheveu-pousse", "Un cheveu pousse d'environ " + M(D(p)) + " mm par jour. De combien pousse-t-il en " + M(j) + " jours ? Réponds en mètres, en notation scientifique.", m,
-      "Plan : pousse en mm, en m, puis la notation scientifique. " + M(D(p) + " \\cdot " + j + " = " + D(mmv)) + " mm = " + M(D(m)) + " m = " + M(Sc(mm, ee)) + " m.",
-      [GS("Pousse en " + j + " jours (en mm) ?", mmv, M(D(p) + " \\cdot " + j + " = " + D(mmv)) + " mm."), GS("En mètres (nombre décimal) ?", m, M(D(mmv) + " \\div 1000 = " + D(m)) + " m."), GSci("En notation scientifique ?", m, M(Sc(mm, ee)) + " m.")],
-      [TR(mmv, "C'est la pousse en mm ; on la demande en mètres."), TR(r12(mmv / 100), "1 m = 1'000 mm (pas 100)."), TR(r12(p / 1000), "C'est la pousse d'UN jour ; multiplie par le nombre de jours.")]),
-      "Calcule d'abord la pousse totale en mm, puis convertis."); };
-  const plusGrand = () => { const ms = [2, 3, 4, 5, 6, 7].sort(() => R.rand() - 0.5).slice(0, 3), [ma, mb, mc] = ms, vb = r12(mb * 1e-4), vc = r12(mc * 1e-4), va = r12(ma * 1e-4), mx = Math.max(ma, mb, mc), v = r12(mx * 1e-4);
-    return Hn(Vsci("plus-grand", "Trois fils ont pour épaisseurs " + M("a = " + Sc(ma, -4) + "\\ \\text{m}") + ", " + M("b = " + D(mb / 10) + "\\ \\text{mm}") + " et " + M("c = " + Sc(mc, -2) + "\\ \\text{cm}") + ". Quelle est la plus grande ? Donne-la en mètres, en notation scientifique.", v,
-      "Plan : tout en mètres, puis comparer. " + M("b = " + D(mb / 10) + "\\ \\text{mm} = " + Sc(mb, -4)) + " m ; " + M("c = " + Sc(mc, -2) + "\\ \\text{cm} = " + Sc(mc, -4)) + " m ; la plus grande : " + M(Sc(mx, -4)) + " m.",
-      [GSci("Tout en mètres. b en m ?", vb, M(Sc(mb, -4)) + " m (1 mm = " + M("10^{-3}") + " m)."), GSci("c en m ?", vc, M(Sc(mc, -4)) + " m (1 cm = " + M("10^{-2}") + " m)."), GSci("La plus grande, en m ?", v, M(Sc(mx, -4)) + " m.")],
-      [...[va, vb, vc].filter((x) => x !== v).map((x) => TR(x, "Ce n'est pas la plus grande : compare les trois en mètres.")), TR(r12(mb / 10), "b est en mm : convertis-la en m."), TR(r12(mc * 1e-2), "c est en cm : convertis-la en m.")]),
-      "Pour comparer, écris les trois épaisseurs dans la même unité : le mètre."); };
-  const coeurAn = () => { const b = pk([60, 65, 70, 75, 80]), h = b * 60, j = h * 24, an = j * 365, [mm, ee] = nrm(an);
-    return Hn(Vsci("coeur-annee", "Au repos, un cœur bat environ " + M(b) + " fois par minute. Combien de battements fait-il en une année de " + M(365) + " jours ? Réponds en notation scientifique.", an,
-      "Plan : par heure, par jour, puis par année. " + M(b + " \\cdot 60 = " + D(h)) + " ; " + M(D(h) + " \\cdot 24 = " + D(j)) + " ; " + M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".",
-      [GS("Battements en une heure ?", h, M(b + " \\cdot 60 = " + D(h)) + "."), GS("En un jour ?", j, M(D(h) + " \\cdot 24 = " + D(j)) + "."), GSci("En une année, en notation scientifique ?", an, M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".")],
-      [TR(b * 24 * 365, "Il y a 60 minutes dans une heure : multiplie aussi par 60."), TR(j, "C'est le nombre de battements en un jour ; on demande une année."), TR(h * 365, "Il y a 24 heures dans un jour : multiplie aussi par 24.")]),
-      "Compte d'abord les battements en une heure, puis en un jour."); };
+  /* sci N3 (feuille, cheveu-pousse, plus-grand, coeur-annee) : 17.12, déplacés dans src/riche_11c.js (paquet 10p, globalThis.SCI_N3), servis aussi en 11e */
+  const { feuille, cheveu, plusGrand, coeurAn } = globalThis.SCI_N3 || {};
   /* tabval : deux offres (écart par heure, écart de départ, durée) ; deux carrés (aire x², problème inverse) ; deux chutes (d = 5t²) */
   const offresKayak = () => { const a = pk([4, 5, 6]), d = pk([2, 3]), h = R.int(3, 8), base = r6(d * h), b = r6(a + d);
     return Hn(V("kayak", "Location de kayak. Offre A : " + M(D(base)) + " fr. de base, puis " + M(a) + " fr. par heure. Offre B : " + M(D(b)) + " fr. par heure, sans base. Pour quelle durée (en heures) les deux offres coûtent-elles la même chose ?", h,

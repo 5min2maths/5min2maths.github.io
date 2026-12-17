@@ -164,7 +164,10 @@
        decdiv partage : au plus 15 CHF chacun ; ordgr somme / différence : au plus 4 chiffres ; rac : sous la racine au plus 169,
        terrain au plus 14'400 m² ; vitesse : durée en heures entières ou demi-heures ; pctvar : 10, 20, 25 ou 50 % ; pente : dénivelé entier) ;
    (d) rampe-sol (pyth N2 et autres) : longueur au sol en cm au mm près, jamais égale à la longueur de la rampe ; triaire « hauteur »
-       (2e Collège) : hauteur arrondie au centième différente des deux côtés donnés. */
+       (2e Collège) : hauteur arrondie au centième différente des deux côtés donnés.
+   17.12 (/contenu, rapport tools/archive/contenu_sci11_17-12.md) : (e) CH10 decdiv N1 : plus de « 7,2 ÷ 0,6 » (forme « calcul » du N2) ;
+   (f) CH10 ordgr N1 : plus de « produit » à deux arrondis (forme du N2) ; « produit-simple » = un chiffre · un nombre à arrondir ;
+   (g) CH11 sci N3 : au moins 4 formes, dont les 4 problèmes de 10e (feuille, cheveu-pousse, plus-grand, coeur-annee : paquet 10p). */
 (function () {
   const el = document.getElementById("out"), F = [], t0 = Date.now(); let n = 0;
   const P = (cl) => { const g = +cl.slice(2); return { system: cl.slice(0, 2), grade: g, track: "college" }; };
@@ -184,6 +187,10 @@
     each("CH10", "pctvar", 1, (q) => (/^(hausse|baisse)$/.test(q.ctx) && !/(10|20|25|50)\s*\\?,?\\?%/.test(txt(q).replace(/\\,/g, "")) ? "pourcentage autre que 10, 20, 25, 50 % au N1" : q.ctx === "quotidien" ? "quotidien (coefficient décimal) au N1" : ""));
     each("CH10", "pente", 1, (q, v) => (q.ctx === "denivele" && !Number.isInteger(v) ? "dénivelé non entier au N1" : ""));
     for (const [cl, lv] of [["CH10", 2], ["FR8", 2], ["CH12", 1]]) each(cl, "pyth", lv, (q, v) => (q.ctx !== "rampe-sol" ? "" : !/en cm, au mm près/.test(txt(q)) ? "rampe-sol pas en cm au mm près" : nums(q).some((x) => Math.abs(x * 100 - Math.round(v * 10) / 10) < 1e-9) ? "réponse égale à la longueur de la rampe" : ""));
+    each("CH10", "decdiv", 1, (q) => (q.ctx === "calcul" ? "forme « calcul » du N2 (division par un décimal) au N1" : ""));
+    each("CH10", "ordgr", 1, (q) => (q.ctx === "produit" ? "produit à deux arrondis (forme du N2) au N1" : q.ctx === "produit-simple" && !(nums(q)[0] <= 9) ? "produit-simple : premier facteur à plus d'un chiffre" : ""));
+    { const cs = new Set(); each("CH11", "sci", 3, (q) => { cs.add(q.ctx); return ""; }); const manque = ["feuille", "cheveu-pousse", "plus-grand", "coeur-annee"].filter((c) => !cs.has(c));
+      if (cs.size < 4 || manque.length) F.push("CH11 sci-3 : " + cs.size + " formes [" + [...cs].join(", ") + "]" + (manque.length ? ", manque " + manque.join(", ") : "")); }
     each("CH13", "triaire", 3, (q, v) => (q.ctx === "hauteur" && nums(q).some((x) => x > 2 && Math.abs(Math.round(v * 100) / 100 - x) < 1e-9) ? "hauteur arrondie = un côté donné" : ""));
   } catch (e) { F.push("EXC " + e.message + " " + (e.stack || "").split("\n")[1]); }
   const r = F.length ? "ÉCHEC plafonds N1 : " + F.slice(0, 20).join(" | ") : "ok plafonds N1 et coïncidences (" + n + " tirages, " + Math.round((Date.now() - t0) / 1000) + " s)";

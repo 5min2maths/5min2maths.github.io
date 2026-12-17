@@ -467,6 +467,48 @@
   RICH.simil11 = { ids: ["simil"], label: "Homothéties et similitudes", ex: EXS, raison: RAISONS, minutes: 45, grades: [11] }; /* 30.11 : propre à la 11e */
   RICH.proba11 = { ids: ["denombr", "proba"], label: "Probabilités", ex: EXP, raison: RAISONP2, minutes: 45 };
 })();
+/* 17.12 (/contenu, sci 11e N3 : 2 formes seulement) : les 4 problèmes du N3 de notation scientifique de la 10e (convertir,
+   puis écrire en notation scientifique : feuille, cheveu-pousse, plus-grand, coeur-annee) quittent le morceau « 10s » de
+   src/riche_10.js (10e seule) pour ce morceau (paquet 10p : 10e et au-delà, jamais en 9e). Servis en 10e (grille10, riche_10.js)
+   et en 11e (NO11, morceau 11o plus bas) par globalThis.SCI_N3 ; code et tirages de la 10e inchangés (mêmes outils recopiés). */
+(function () {
+  const pk = (a) => a[Math.floor(R.rand() * a.length)];
+  const r6 = (v) => Math.round(v * 1e6) / 1e6;
+  const r12 = (v) => Math.round(v * 1e12) / 1e12;
+  const D = (v) => { const s = r6(v) < 0 ? "-" : ""; let [i, f] = String(Math.abs(r6(v))).split("."); if (i.length >= 4) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, "\\text{'}"); return s + i + (f ? "{,}" + f : ""); };
+  const TR = (v, m) => ({ v, m });
+  const keep = (value, traps) => { const seen = new Set(); return (traps || []).filter((t) => t && isFinite(t.v) && Math.abs(t.v - value) > 1e-9 && !seen.has(r6(t.v)) && seen.add(r6(t.v))); };
+  const nrm = (v) => { const e = Math.floor(Math.log10(Math.abs(v)) + 1e-9); return [r12(v / 10 ** e), e]; };
+  const Sc = (m, e) => D(m) + " \\cdot 10^{" + e + "}";
+  const GSci = (ask, value, sol) => ({ ask, spec: { kind: "value", value, sci: true }, sol });
+  const Vsci = (ctx, q, v, sol, g, tr) => { const x = { q, spec: { kind: "value", value: v }, sol, guide: g, traps: keep(v, tr), ctx, co: [10] }; x.spec.sci = true; const [m, e] = nrm(v); x.canon = String(m).replace(".", ",") + "*10^" + e; return x; };
+  const Hn = (q, h) => { if (q) q.hint = h; return q; };
+  const feuille = () => { const [n, e] = pk([[500, 4], [500, 6], [500, 7], [250, 3], [200, 3], [400, 6]]), cm = r12(e / n), m = r12(cm / 100), [mm, ee] = nrm(m);
+    return Hn(Vsci("feuille", "Une rame de " + M(n) + " feuilles de papier est épaisse de " + M(e) + " cm. Quelle est l'épaisseur d'une feuille, en mètres ? Réponds en notation scientifique.", m,
+      "Plan : une feuille en cm, en m, puis la notation scientifique. " + M(e + " \\div " + n + " = " + D(cm)) + " cm = " + M(D(m)) + " m = " + M(Sc(mm, ee)) + " m.",
+      [GS("Épaisseur d'une feuille (en cm) ?", cm, M(e + " \\div " + n + " = " + D(cm)) + " cm."), GS("En mètres (nombre décimal) ?", m, M(D(cm) + " \\div 100 = " + D(m)) + " m."), GSci("En notation scientifique ?", m, M(Sc(mm, ee)) + " m.")],
+      [TR(cm, "C'est l'épaisseur en cm ; on la demande en mètres."), TR(r12((e * n) / 100), "On partage l'épaisseur entre les feuilles : on divise."), TR(r12(cm / 1000), "1 m = 100 cm (pas 1'000).")]),
+      "Partage d'abord l'épaisseur de la rame entre ses feuilles."); };
+  const cheveu = () => { const [p, j] = pk([[0.4, 365], [0.3, 30], [0.5, 30], [0.4, 30], [0.35, 100], [0.5, 365]]), mmv = r6(p * j), m = r12(mmv / 1000), [mm, ee] = nrm(m);
+    return Hn(Vsci("cheveu-pousse", "Un cheveu pousse d'environ " + M(D(p)) + " mm par jour. De combien pousse-t-il en " + M(j) + " jours ? Réponds en mètres, en notation scientifique.", m,
+      "Plan : pousse en mm, en m, puis la notation scientifique. " + M(D(p) + " \\cdot " + j + " = " + D(mmv)) + " mm = " + M(D(m)) + " m = " + M(Sc(mm, ee)) + " m.",
+      [GS("Pousse en " + j + " jours (en mm) ?", mmv, M(D(p) + " \\cdot " + j + " = " + D(mmv)) + " mm."), GS("En mètres (nombre décimal) ?", m, M(D(mmv) + " \\div 1000 = " + D(m)) + " m."), GSci("En notation scientifique ?", m, M(Sc(mm, ee)) + " m.")],
+      [TR(mmv, "C'est la pousse en mm ; on la demande en mètres."), TR(r12(mmv / 100), "1 m = 1'000 mm (pas 100)."), TR(r12(p / 1000), "C'est la pousse d'UN jour ; multiplie par le nombre de jours.")]),
+      "Calcule d'abord la pousse totale en mm, puis convertis."); };
+  const plusGrand = () => { const ms = [2, 3, 4, 5, 6, 7].sort(() => R.rand() - 0.5).slice(0, 3), [ma, mb, mc] = ms, vb = r12(mb * 1e-4), vc = r12(mc * 1e-4), va = r12(ma * 1e-4), mx = Math.max(ma, mb, mc), v = r12(mx * 1e-4);
+    return Hn(Vsci("plus-grand", "Trois fils ont pour épaisseurs " + M("a = " + Sc(ma, -4) + "\\ \\text{m}") + ", " + M("b = " + D(mb / 10) + "\\ \\text{mm}") + " et " + M("c = " + Sc(mc, -2) + "\\ \\text{cm}") + ". Quelle est la plus grande ? Donne-la en mètres, en notation scientifique.", v,
+      "Plan : tout en mètres, puis comparer. " + M("b = " + D(mb / 10) + "\\ \\text{mm} = " + Sc(mb, -4)) + " m ; " + M("c = " + Sc(mc, -2) + "\\ \\text{cm} = " + Sc(mc, -4)) + " m ; la plus grande : " + M(Sc(mx, -4)) + " m.",
+      [GSci("Tout en mètres. b en m ?", vb, M(Sc(mb, -4)) + " m (1 mm = " + M("10^{-3}") + " m)."), GSci("c en m ?", vc, M(Sc(mc, -4)) + " m (1 cm = " + M("10^{-2}") + " m)."), GSci("La plus grande, en m ?", v, M(Sc(mx, -4)) + " m.")],
+      [...[va, vb, vc].filter((x) => x !== v).map((x) => TR(x, "Ce n'est pas la plus grande : compare les trois en mètres.")), TR(r12(mb / 10), "b est en mm : convertis-la en m."), TR(r12(mc * 1e-2), "c est en cm : convertis-la en m.")]),
+      "Pour comparer, écris les trois épaisseurs dans la même unité : le mètre."); };
+  const coeurAn = () => { const b = pk([60, 65, 70, 75, 80]), h = b * 60, j = h * 24, an = j * 365, [mm, ee] = nrm(an);
+    return Hn(Vsci("coeur-annee", "Au repos, un cœur bat environ " + M(b) + " fois par minute. Combien de battements fait-il en une année de " + M(365) + " jours ? Réponds en notation scientifique.", an,
+      "Plan : par heure, par jour, puis par année. " + M(b + " \\cdot 60 = " + D(h)) + " ; " + M(D(h) + " \\cdot 24 = " + D(j)) + " ; " + M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".",
+      [GS("Battements en une heure ?", h, M(b + " \\cdot 60 = " + D(h)) + "."), GS("En un jour ?", j, M(D(h) + " \\cdot 24 = " + D(j)) + "."), GSci("En une année, en notation scientifique ?", an, M(D(j) + " \\cdot 365 = " + D(an) + " = " + Sc(mm, ee)) + ".")],
+      [TR(b * 24 * 365, "Il y a 60 minutes dans une heure : multiplie aussi par 60."), TR(j, "C'est le nombre de battements en un jour ; on demande une année."), TR(h * 365, "Il y a 24 heures dans un jour : multiplie aussi par 24.")]),
+      "Compte d'abord les battements en une heure, puis en un jour."); };
+  globalThis.SCI_N3 = { feuille, cheveu, plusGrand, coeurAn };
+})();
 // @paquet 11o — 30.11 : à partir d'ici (EVACOM, formes de 11e Fonctions et Transformations), 11e seule ; le haut du fichier (banques RICH pr10, pct10, ang11, thal11, proba11…) reste commun
 
 // ===================== Parcours EVACOM 11e (chantier L, 24.11 ; refait le 02.12) =====================
@@ -2699,7 +2741,7 @@ indicesForme("denombr", {
   add("puiss", 3, [expoBase, dixMix, prodDix3, old("puiss", 3, ["sommeneg", "fracneg"])]); /* 05.12 : 2ⁿ · 5ⁿ reste au niveau 2 */
   add("sci", 1, [old("sci", 1, ["grand"]), old("sci", 1, ["petit"]), old("sci", 1, ["versdec"]), old("sci", 1, ["dist", "cheveu", "virus", "pop", "bacterie", "lune", "coeur"]), old("sci", 2, ["comparer"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
   add("sci", 2, [old("sci", 2, ["renorm"]), old("sci", 2, ["mg", "nm", "um"]), old("sci", 2, ["km6", "dist-km"]), old("sci", 3, ["renorm-petit"]), old("sci", 3, ["cm2", "km2", "mm2"]), old("sci", 3, ["somme"])]);
-  add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["km3", "cm3", "dm3"])]); /* 16.12 soir (commentaire de l enseignant sci-3-az1pj9, renorm-petit « pas niveau 3, 2 au max ») : renormaliser, additionner, convertir une aire = calculs nus, déjà au N2 ; N3 = conversions de volume (cube de la puissance) et conversion + renormalisation */ /* 06.12 (ref_co) : renorm-petit (facteur < 1, exposant à diminuer) rétabli à côté de conv-renorm : 3 techniques au niveau 3 */
+  add("sci", 3, [old("sci", 3, ["conv-renorm"]), old("sci", 3, ["km3", "cm3", "dm3"]), ...(globalThis.SCI_N3 ? [SCI_N3.feuille, SCI_N3.cheveu, SCI_N3.plusGrand, SCI_N3.coeurAn] : [])]); /* 17.12 (/contenu) : + les 4 problèmes du N3 de 10e (convertir, puis notation scientifique ; paquet 10p, plus haut) : 6 formes */ /* 16.12 soir (commentaire de l enseignant sci-3-az1pj9, renorm-petit « pas niveau 3, 2 au max ») : renormaliser, additionner, convertir une aire = calculs nus, déjà au N2 ; N3 = conversions de volume (cube de la puissance) et conversion + renormalisation */ /* 06.12 (ref_co) : renorm-petit (facteur < 1, exposant à diminuer) rétabli à côté de conv-renorm : 3 techniques au niveau 3 */
   add("scicalc", 1, [old("scicalc", 1, ["prod"]), old("scicalc", 1, ["quot"]), old("scicalc", 1, ["prod-renorm"]), old("scicalc", 2, ["prodneg", "carre"])]); /* 11.12 (grille, « N1 mâché ») : N1 = une règle, méthode dite ; formes à deux règles ou à erreur au N2 */
   add("scicalc", 2, [old("scicalc", 2, ["quot-renorm"]), old("scicalc", 2, ["erreur"]), old("scicalc", 2, ["sable", "globules", "feuille", "gouttes"]), old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "billets"]), old("scicalc", 3, ["riz", "fourmi", "abeille", "terrelune"]), longProd]);
   add("scicalc", 3, [longProd, sciQuot, old("scicalc", 3, ["frac"]), old("scicalc", 3, ["lumiere", "terrelune"])]);
@@ -2721,7 +2763,7 @@ indicesForme("denombr", {
     fracops: [["Calculer d'abord la parenthèse", ["parenthese", "div-entier"]], ["La multiplication avant l'addition", ["priorite"]], ["Carrés et fractions étagées", ["carre", "fraction-etagee", "carre-div"]], ["Décimaux et fractions mêlés", ["dec-frac"]], ["Problème en plusieurs étapes", ["reservoir", "reservoir-inv"]]],
     fracconv: [["Fraction, décimal, pourcentage", ["f2d", "d2f", "p2d", "p2f", "f2p", "compare", "pct-dec"]], ["Nombres périodiques en fraction", ["per1", "permixte", "per2", "per-quot"]], ["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)", ["pdefrac", "per-pct", "soldes"]]],
     puiss: [["Exposants négatifs (fraction)", ["negexp", "fracneg", "sommeneg"]], ["Propriétés des puissances (produit, quotient, puissance de puissance)", ["prod", "pp", "quot", "signe", "dix", "quotneg", "mix", "expo-relatifs", "erreur"]], ["Puissances de 10 et bases différentes (2 · 5 = 10)", ["astuce", "decomp", "dix-produit", "dix-produit3", "dix-mix"]]],
-    sci: [["Écrire en notation scientifique", ["grand", "petit", "versdec", "dist", "cheveu", "virus", "pop", "bacterie", "lune", "coeur", "renorm", "renorm-petit"]], ["Comparer, additionner", ["comparer", "somme"]], ["Convertir des unités en notation scientifique", ["mg", "nm", "um", "km6", "dist-km", "cm2", "km2", "mm2", "km3", "cm3", "dm3", "conv-renorm"]]],
+    sci: [["Écrire en notation scientifique", ["grand", "petit", "versdec", "dist", "cheveu", "virus", "pop", "bacterie", "lune", "coeur", "renorm", "renorm-petit"]], ["Comparer, additionner", ["comparer", "somme"]], ["Convertir des unités en notation scientifique", ["mg", "nm", "um", "km6", "dist-km", "cm2", "km2", "mm2", "km3", "cm3", "dm3", "conv-renorm"]], ["Problèmes : convertir, comparer, puis notation scientifique", ["feuille", "cheveu-pousse", "plus-grand", "coeur-annee"]]],
     scicalc: [["Multiplier en notation scientifique (produits, carrés, longs produits)", ["prod", "prod-renorm", "prodneg", "carre", "long-produit"]], ["Diviser en notation scientifique (quotients)", ["quot", "quot-renorm", "erreur", "frac", "sci-quotient"]], ["Problèmes (très grands et très petits nombres)", ["sable", "globules", "feuille", "gouttes", "lumiere", "billets", "riz", "fourmi", "abeille", "terrelune"]]],
     racprop: [["Racines carrées et cubiques exactes", ["racine-cubique", "racine-cubique-neg", "carre-radical", "produit-entier", "encadrer-cubique", "encadrer-cubique-neg", "carree-cubique"]], ["Simplifier une racine (a√b, a∛b)", ["simplifier", "extraire-grand", "extraire-cubique", "extraire-cubique-neg", "extraire-cubique-grand", "somme", "somme-coef"]], ["Produits et quotients de racines, rationaliser", ["quotient", "produit-radicaux", "quotient-radicaux", "produit-cubique", "rationaliser", "prod-quot"]], ["Valeur exacte dans une figure", ["hauteur", "diag-carre"]]] };
   const C11L = {
@@ -2731,7 +2773,7 @@ indicesForme("denombr", {
     fracops: ["Parenthèses et priorités", "Carrés, fractions étagées, décimaux et fractions", "Expressions complètes (carré, division, décimaux)"],
     fracconv: ["Fraction, décimal, pourcentage, périodique simple", "Périodiques mixtes, pourcentages et décimaux mêlés", "Calculs avec périodiques, pourcentages et décimaux"],
     puiss: ["Exposant négatif, propriétés", "Exposants relatifs enchaînés, 2ⁿ · 5ⁿ = 10ⁿ", "Quotients de puissances (évaluation)"],
-    sci: ["Écrire, comparer, convertir", "Petits nombres, aires, sommes", "Volumes, sommes, renormaliser"],
+    sci: ["Écrire, comparer, convertir", "Petits nombres, aires, sommes", "Volumes, renormaliser, problèmes (feuille, cheveu, battements du cœur)"],
     scicalc: ["Produit, quotient, carré", "Quotients, problèmes, longs produits", "Longs calculs sans calculatrice"],
     racprop: ["Racines exactes, carrés de racines", "Simplifier, racines cubiques, encadrer", "Sommes, produits, quotients, rationaliser"] };
   const prof11 = () => { const p = typeof state !== "undefined" && state && state.profile; return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 11); };
