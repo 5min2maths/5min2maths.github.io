@@ -553,3 +553,7 @@ contexte (sysprob…) : solutions entières OK (enseignant : « il y a eu la dé
   sinlaw-3, triaire-1, tvi-2, arith-1, lectgraph-1, modaff-3, probtot-2…) sont à corriger générateur par générateur. « : » (b7) : fait le matin (ca1cdb6).
 - RESTE (générateurs) : pièges sans message car valeur intapable (densite-2 1,9e-174, croissexp-1, explogfn-2, suitegeom-1), progcalc-3, ratio-1.
 - En cours : agent /contenu indices par forme (b4), worktree indices, branche agent/indices.
+- 17.12 (/contenu N1, agent/contenu) : N1 jamais plus durs que le N2. FR8 pythrec N1 = un triangle (recBC, recSommet),
+  FR9 gquot N1 = quotients justes (metDix) — les exemples signalés venaient de France, pas du 11e. rampe-sol en cm au mm près,
+  triaire hauteur ≠ côté. 10e plafonnés (rac, decmul, decdiv, ordgr, vitesse, pctvar, pente ; sonde 15 → 17/34), recommandation
+  appliquée sans réponse ; sci 11e N3 + problèmes du 10e annulé (morceau 10s absent du 11e). ref_co : ≥ 3 formes au N1. Poids 9e −16 o. Rapport archive/contenu_n1_17-12.md.
