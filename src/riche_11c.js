@@ -3850,6 +3850,13 @@ var FIG11 = (function () {
   return { S, V, RT, cap, rd, patron, sem, hom, rapport, habille };
 })();
 if (FIG11) FIG11.habille("thales", { "semblables-aire": (q, n) => FIG11.sem(n[1].v / n[0].v, n[0].s, n[1].s, "aire : " + n[2].s + "²", "aire : ?") });
+/* 18.12 (/contenu figures 11e suite) : personne et édifice dont les ombres finissent au même point ; ombre de la personne élargie
+   au besoin (affinité : le rayon reste droit), « (pas à l'échelle) » alors. */
+if (FIG11) FIG11.habille("thales", { "homme-ombre": (q, n) => { const [h, s, D] = n.map((x) => x.v), s2 = Math.max(s, 0.22 * D), H = (D * h) / s, p = D - s2, hp = (H * s2) / D, e = 0.12 * D, y = -0.17 * D, g = GEO();
+  g.poly([[-e, 0], [0, 0], [0, H], [-e, H]], "f-shape2").seg([-2 * e, 0], [D + e / 2, 0]).seg([0, H], [D, 0], { dash: true }).seg([p, 0], [p, hp], { w: 3 }).side([-e, 0], [-e, H], "?").seg([0, y], [D, y], { w: 0.8 }).seg([0, y * 0.6], [0, y * 1.4]).seg([D, y * 0.6], [D, y * 1.4]);
+  g.raw((T) => T.txt(T.X([p, hp / 2]) - 6, T.Y([p, hp / 2]) + 4, n[0].s, "end") + T.txt(T.X([(p + D) / 2, 0]), T.Y([0, 0]) + 15, n[1].s) + T.txt(T.X([D / 2, y]), T.Y([0, y]) + 16, n[2].s)
+    + (s2 > s ? '<text x="' + T.X([D, H]) + '" y="' + T.Y([D, H]) + '" class="f-txt" text-anchor="end" font-size="10">(pas à l\'échelle)</text>' : "")).add([D, H]);
+  return g.svg("édifice, personne et leurs ombres", 300, 190, "f-halo"); } });
 // @chapitre airepyr repere3d vol volcomp volcone volmanq — 17.12 nuit (/contenu figures 11e) : figures de la 3D de 11e
 if (typeof FIG11 !== "undefined" && FIG11) (function () {
   const { S, V, cap, patron, habille } = FIG11;
@@ -3859,14 +3866,36 @@ if (typeof FIG11 !== "undefined" && FIG11) (function () {
   habille("airepyr", { face: (q, n) => FIG.pyramid(S(n[0]), "", { apo: S(n[1]) }), "tot-lat": (q, n) => cap(FIG.pyramid(S(n[0]), ""), "aire latérale : " + S(n[1]) + "²"),
     "patron-arete": (q, n) => patron(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"), "patron-apo": (q, n) => patron(n[0].v, Math.sqrt(n[1].v ** 2 - n[0].v ** 2 / 4), S(n[0]), "?", S(n[1])),
     "patron-aire": (q, n) => patron(n[0].v, Math.sqrt(n[1].v ** 2 - n[0].v ** 2 / 4), S(n[0]), "", S(n[1])) });
-  habille("volmanq", { "base-donnee": (q, n) => cap(/cylindr/.test(q.q) ? FIG.cylinder("", "h = ?") : FIG.prism("", "", "h = ?"), "aire de la base : " + S(n[0]) + "² ; volume : " + S(n[1]) + "³") });
+  /* 18.12 (/contenu figures 11e suite) : prisme droit à base trapézoïdale (face avant, profondeur en perspective), patron d'un
+     cylindre (rectangle et deux disques), boule coupée par un plan (FIG.ballCut), prisme dont l'aire de la base est donnée */
+  const K = 0.35, pz = (N, d) => { const f = [K * d, K * d], g = GEO(), Fa = N.map((p) => [p[0] + f[0], p[1] + f[1]]);
+    N.forEach((p, i) => { const q = N[(i + 1) % N.length]; if ((q[1] - p[1]) * f[0] - (q[0] - p[0]) * f[1] > 0) g.poly([p, q, Fa[(i + 1) % N.length], Fa[i]], "f-shape2"); });
+    return g.poly(N, "f-shape"); };
+  const nc = (svg) => svg.replace(/<line[^>]*stroke:var\(--margin\)[^>]*\/>/g, ""); /* FIG.prism sans la cote vide de la hauteur du triangle */
+  habille("vol", { "prisme-base": (q, n) => cap(nc(FIG.prism("", "", "h = " + S(n[1]))), "aire de la base : " + S(n[0]) + "²"),
+    trapeze: (q, n) => { const [B, b, h, L] = n.map((x) => x.v), k = (B - b) / 2, N = [[0, 0], [B, 0], [B - k, h], [k, h]], g = pz(N, L);
+      return g.seg([k, h], [k, 0], { cls: "f-accent", dash: true }).right([k, 0], [B, 0], [k, h]).side([0, 0], [B, 0], S(n[0]))
+        .raw((T) => T.txt(T.X([B / 2, h]), T.Y([0, h]) - 6, S(n[1])) + T.txt(T.X([k, h / 2]) + 5, T.Y([k, h / 2]) + 4, S(n[2]), "start")).side([B, 0], [B + K * L, K * L], S(n[3])).svg("prisme droit à base trapézoïdale", 300, 180, "f-halo"); },
+    "patron-cyl-inv": (q, n) => { const [l, h] = [n[0].v, n[1].v], r = l / (2 * Math.PI), g = GEO().pt("A", 0, 0, false).pt("B", l, 0, false).pt("C", l, h, false).pt("D", 0, h, false).poly(["A", "B", "C", "D"]);
+      g.circle([l / 2, h + r], r).circle([l / 2, -r], r).pt("O", l / 2, h + r, false).dot("O").seg("O", [l / 2 + r, h + r], { cls: "f-accent" }).side("A", "B", S(n[0]), { inside: true }).side("B", "C", S(n[1]))
+        .raw((T) => T.txt(T.X([l / 2 + r + 0.3, h + r]), T.Y([0, h + r]) + 5, "r = ?", "start")); return g.svg("patron d'un cylindre", 300, 230); } });
+  habille("volcone", { "section-rayon": (q, n) => FIG.ballCut(n[0].v, n[1].v, { R: S(n[0]), d: S(n[1]), r: "?" }) });
+  habille("volmanq", { "base-donnee": (q, n) => cap(/cylindr/.test(q.q) ? FIG.cylinder("", "h = ?") : nc(FIG.prism("", "", "h = ?")), "aire de la base : " + S(n[0]) + "² ; volume : " + S(n[1]) + "³") });
 })();
 // @chapitre pyth pythfig pythrec — 17.12 nuit (/contenu figures 11e) : Pythagore de 10e servi en 11e (mêmes figures qu'en 10e)
 if (typeof FIG11 !== "undefined" && FIG11) (function () {
   const { S, RT, rd, habille } = FIG11;
   habille("pyth", { echelle: (q, n, v) => RT(v, n[1].v, "?", S(n[1]), S(n[0])), "echelle-fenetre": (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"),
     toboggan: (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"), rampe: (q, n) => RT(n[0].v, n[1].v, S(n[0]), S(n[1]), "?"),
-    "rampe-sol": (q, n, v) => RT(n[1].v / 100, v / 100, S(n[1]), "?", S(n[0])), "ecran-h": (q, n, v) => rd(n[1].v, v, S(n[1]), "?", S(n[0]), "écran rectangulaire et sa diagonale") });
+    "rampe-sol": (q, n, v) => RT(n[1].v / 100, v / 100, S(n[1]), "?", S(n[0])), "ecran-h": (q, n, v) => rd(n[1].v, v, S(n[1]), "?", S(n[0]), "écran rectangulaire et sa diagonale"),
+    /* 18.12 (/contenu figures 11e suite) : mât, cerf-volant (comme l'échelle), triangle rectangle isocèle, parc / terrain (rectangle
+       et le chemin en diagonale, l'économie reste dans le texte), « trouve l'erreur » (l'hypoténuse cotée en face de l'angle droit) */
+    mat: (q, n, v) => RT(v, n[1].v, "?", S(n[1]), S(n[0])), cerfvolant: (q, n, v) => RT(v, n[1].v, "?", S(n[1]), S(n[0])), isorect: (q, n) => RT(1, 1, "?", "?", S(n[0])),
+    parc: (q, n) => rd(n[0].v, n[1].v, S(n[0]), S(n[1]), "", "parc rectangulaire et sa diagonale"), terrain: (q, n) => /coin opposé/.test(q.q) ? rd(n[0].v, n[1].v, S(n[0]), S(n[1]), "", "terrain rectangulaire et sa diagonale") : null,
+    erreur: (q, n, v) => /hypoténuse mesure/.test(q.q) ? RT(n[1].v, v, S(n[1]), "b = ?", S(n[0])) : null });
+  /* 18.12 : hexagone régulier découpé en six triangles équilatéraux ; un triangle teinté, sa hauteur « ? » (au milieu du côté) */
+  habille("pythfig", { "hexagone-haut": (q, n) => { const V = [0, 1, 2, 3, 4, 5].map((i) => [Math.cos((i * Math.PI) / 3), Math.sin((i * Math.PI) / 3)]), O = [0, 0], M = [0, -Math.sqrt(3) / 2], g = GEO().poly(V, "f-shape").poly([O, V[4], V[5]], "f-fill2");
+    V.forEach((p) => g.seg(O, p, { dash: true })); return g.seg(O, M, { cls: "f-accent", w: 2 }).right(M, V[5], O).dot(O).side(V[4], V[5], S(n[0])).raw((T) => T.txt(T.X([0.07, -0.42]), T.Y([0, -0.42]) + 4, "?", "start")).svg("hexagone régulier découpé en six triangles équilatéraux", 300, 190); } });
 })();
 // @chapitre simil — 17.12 nuit (/contenu figures 11e) : homothétie, longueur de l'image d'un segment
 if (typeof FIG11 !== "undefined" && FIG11) FIG11.habille("simil", { "longueur-image": (q) => { const k = FIG11.rapport(q), m = /AB = ([\d{},]+)/.exec(String(q.q)); return k && m && /segment/.test(q.q) ? FIG11.hom(k, m[1].replace("{,}", ",") + " cm") : null; } });
