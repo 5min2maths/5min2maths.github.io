@@ -123,6 +123,11 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 18.12 (/contenu figures 11e + 9e suite, agent/contenu, MUST 8) : lot 11e PRÊT À FUSIONNER (776c978e + 996226b0) ; lot 9e PRÊT À FUSIONNER (1f0bba1e, chapitre à la demande).
+  11e : 13 formes N1–N2 figurées (pyth ×6, hexagone-haut, vol prisme-base / trapeze / patron-cyl-inv, section-rayon, homme-ombre) ; 9e : quadri multiple / plus-de,
+  aire2 comparer, patron-pave-aire + variantes sans figure (rect-largeur, para-aire, plat). figures_couv (40 tirages) CH11 33 → 33, CH9 35 → 32 ; 150 tirages CH11 38 → 36,
+  CH9 42 → 37. Correctif 10e vol hauteur-simple (figs_10e en ÉCHEC sur master). Poids 9e 1'136, 11e 1'379 / 1'485 (+1). Refs suisses 0 changement. Suite 131 : 130 ok,
+  nickel10_ch7 (parcours.html) ÉCHEC ALÉATOIRE (tirages non semés, litelab ages-futur < 4/80 ; échoue aussi selon les runs, vert 2/3 en relance) → /entretien. contenu_figures11_9_18-12.md.
 - 18.12 nuit (/contenu belles maths PHASE 2, agent/contenu) : FUSIONNÉ (commits par lot : France / partagés / 3e–4e C et MP / détecteur).
   Cas FR 6e 9 → 0, 5e 32 → 0, 4e 41 → 0, 3e 76 → 1, 2nde 113 → 3, 1re 385 → 149, Tle 807 → 299 ; 3e C 395 → 128, 4e C 640 → 219 ; MP 1–4 20/47/140/252 → 1/5/10/20.
   Strictes en plus : FR 6e → 2nde, MP 1–2 (section maths_texte, qui compte aussi 3e–4e C et MP) ; testeur 96'480 questions, 0 réponse changée ; 2'010 formules
