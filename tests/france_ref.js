@@ -1,7 +1,7 @@
 /* Référence de tests/france.html (non-régression France ; régénérée par python3 tools/france_ref.py, changement français VOULU
    seulement). Une ligne par profil et notion : empreinte des tirages (énoncé, corrigé, contexte, parties, réponse, pièges,
    indices), niveaux 1–4, graines 1..s. */
-window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": 1151059496, "7college": -922491399, "8college": 442966775, "9college": -1310597491, "10lycee": 61779144, "11lycee": 1442868493, "12lycee": 2107756577}, per: {
+window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": 1151059496, "7college": -922491399, "8college": 442966775, "9college": -1310597491, "10lycee": 61779144, "11lycee": 554474660, "12lycee": 223613913}, per: {
   "10lycee|absval": -472399226,
   "10lycee|affine": -1202855144,
   "10lycee|affzero": -57287231,
@@ -173,7 +173,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": 1151059496, "7college": 
   "11lycee|expderiv": -1268403426,
   "11lycee|expfn": -668760064,
   "11lycee|f2": -1967478935,
-  "11lycee|f2formes": -207879540,
+  "11lycee|f2formes": 1249130199,
   "11lycee|factor": -909141388,
   "11lycee|filtre6": -1380263554,
   "11lycee|formule": 1204765453,
@@ -346,7 +346,7 @@ window.FRANCE_REF = { s: 6, n: 18720, tot: {"6college": 1151059496, "7college": 
   "12lycee|expderiv": 741389541,
   "12lycee|expfn": 915017637,
   "12lycee|f2": 1367640470,
-  "12lycee|f2formes": 1441026947,
+  "12lycee|f2formes": -2136535365,
   "12lycee|factor": 1470750890,
   "12lycee|filtre6": -1380263554,
   "12lycee|fimg": -878246519,
