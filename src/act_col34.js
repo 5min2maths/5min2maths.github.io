@@ -217,7 +217,7 @@
     },
     nbderive: {
       predict: { q: "\\(f(x) = x^2\\). Entre 3 et 3,1, le taux de variation moyen vaut 6,1 ; entre 3 et 3,01, il vaut 6,01. De quel nombre s'approche-t-il ?", choices: ["6", "9", "0"], good: 0,
-        why: "Entre 3 et 3 + h, il vaut 6 + h : quand h devient minuscule, il s'approche de 6. C'est le nombre dérivé f'(3). (9 = f(3) est une hauteur, pas une pente.)" },
+        why: "Entre 3 et \\(3 + h\\), il vaut \\(6 + h\\) : quand \\(h\\) devient minuscule, il s'approche de 6. C'est le nombre dérivé \\(f'(3)\\). (\\(9 = f(3)\\) est une hauteur, pas une pente.)" },
       defis: ["\\(f(x) = x^2\\), A d'abscisse 3. Rapproche B de A : rends l'écart h le plus petit possible (sans 0).", "\\(f(x) = 0{,}5x^2 - 1\\). Fais pivoter la droite autour de A(2 ; 1) jusqu'à ce qu'elle ne touche plus la courbe qu'en A."],
       play: slide({
         ctl: (s) => [s ? { k: "m", lab: "Pente de la droite", min: -2, max: 6, step: 0.5 } : { k: "h", lab: "Écart h entre A et B", min: -2, max: 2, step: 0.25 }],
@@ -243,31 +243,31 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\((x^n)' = n x^{n - 1}\\), aussi pour un exposant négatif ou fractionnaire. Ainsi \\(\\left(\\frac{1}{x}\\right)' = (x^{-1})' = -\\frac{1}{x^2}\\) et \\((\\sqrt{x})' = \\left(x^{\\frac{1}{2}}\\right)' = \\frac{1}{2\\sqrt{x}}\\). En radians : \\((\\sin x)' = \\cos x\\) et \\((\\cos x)' = -\\sin x\\). \\(f'(a)\\) est la pente de la tangente au point d'abscisse \\(a\\).", exemple: ["\\((x^3)' = 3x^2\\), donc la pente en 2 vaut \\(3 \\cdot 4 = 12\\).", "\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\), donc \\(f'(2) = -\\frac{1}{4}\\).", "\\((\\sin x)' = \\cos x\\), donc \\(f'\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}\\).", "\\((\\cos x)' = -\\sin x\\), donc \\(f'\\left(\\frac{\\pi}{2}\\right) = -1\\)."], piege: "Racines et inverses : écris d'abord une puissance de \\(x\\) (\\(\\sqrt{x} = x^{\\frac{1}{2}}\\), \\(\\frac{1}{x} = x^{-1}\\)), puis applique la règle." },
       predict: { q: "La dérivée de \\(x^2\\) est \\(2x\\). Quelle est celle de \\(x^3\\) ?", choices: ["3x²", "2x³", "3x³"], good: 0,
-        why: "On descend l'exposant devant et on le diminue de 1 : (x³)' = 3x². Règle générale : (xⁿ)' = n·xⁿ⁻¹. Une constante a pour dérivée 0." },
+        why: "On descend l'exposant devant et on le diminue de 1 : \\((x^3)' = 3x^2\\). Règle générale : \\((x^n)' = n \\cdot x^{n-1}\\). Une constante a pour dérivée 0." },
       defis: ["\\(f(x) = x^3\\). Tape la pente de la tangente au point d'abscisse 2, c'est-à-dire \\(f'(2)\\).", "\\(f(x) = \\frac{1}{x} = x^{-1}\\). Tape \\(f'(2)\\).", "\\(f(x) = \\sqrt{x} = x^{\\frac{1}{2}}\\). Tape \\(f'(4)\\).", "\\(f(x) = \\sin x\\) (x en radians). Tape \\(f'\\left(\\frac{\\pi}{3}\\right)\\)."],
       play: hunt({ ask: true, label: "Pente de la tangente", blank: (s) => tanFig(DREF[s], null), show: (x, s) => tanFig(DREF[s], x),
-        miss: (x, s) => ["(xⁿ)' = n·xⁿ⁻¹ : ici n = 3, puis remplace x par 2.", "Applique (xⁿ)' = n·xⁿ⁻¹ avec n = −1 : f'(x) = −x⁻² = −1/x².", "x^(1/2) se dérive en (1/2)·x^(−1/2) = 1/(2√x).", "La dérivée de sin x est cos x : calcule cos(π/3)."][s],
-        wins: [W(12, "f'(x) = 3x², donc f'(2) = 3 · 4 = 12."), W(-0.25, "(x⁻¹)' = −x⁻² = −1/x², donc f'(2) = −1/4 : la courbe descend."), W(0.25, "(√x)' = 1/(2√x), donc f'(4) = 1/(2 · 2) = 1/4."), W(0.5, "(sin x)' = cos x, donc f'(π/3) = cos(π/3) = 1/2. De même, (cos x)' = −sin x.")] }),
+        miss: (x, s) => ["\\((x^n)' = n \\cdot x^{n-1}\\) : ici \\(n = 3\\), puis remplace \\(x\\) par 2.", "Applique \\((x^n)' = n \\cdot x^{n-1}\\) avec \\(n = -1\\) : \\(f'(x) = -x^{-2} = -\\frac{1}{x^2}\\).", "\\(x^{1/2}\\) se dérive en \\(\\frac{1}{2} \\cdot x^{-1/2} = \\frac{1}{2\\sqrt{x}}\\).", "La dérivée de sin x est cos x : calcule cos(π/3)."][s],
+        wins: [W(12, "\\(f'(x) = 3x^2\\), donc \\(f'(2) = 3 \\cdot 4 = 12\\)."), W(-0.25, "\\((x^{-1})' = -x^{-2} = -\\frac{1}{x^2}\\), donc \\(f'(2) = -\\frac{1}{4}\\) : la courbe descend."), W(0.25, "\\((\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}\\), donc \\(f'(4) = \\frac{1}{2 \\cdot 2} = \\frac{1}{4}\\)."), W(0.5, "\\((\\sin x)' = \\cos x\\), donc \\(f'\\left(\\frac{\\pi}{3}\\right) = \\cos\\left(\\frac{\\pi}{3}\\right) = \\frac{1}{2}\\). De même, \\((\\cos x)' = -\\sin x\\).")] }),
     },
     derivregles: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\((u + v)' = u' + v'\\) et \\((k u)' = k u'\\). Pour un polynôme, chaque terme \\(a x^n\\) devient \\(n a x^{n - 1}\\) et la constante disparaît. Un produit peut d'abord être développé. La tangente est horizontale là où \\(f'(x) = 0\\)." },
       predict: { q: "Quelle est la dérivée de \\(x^3 + x^2\\) ?", choices: ["3x² + 2x", "6x", "3x² · 2x"], good: 0,
-        why: "On dérive terme par terme : (x³)' + (x²)' = 3x² + 2x. La dérivée d'une somme est la somme des dérivées." },
+        why: "On dérive terme par terme : \\((x^3)' + (x^2)' = 3x^2 + 2x\\). La dérivée d'une somme est la somme des dérivées." },
       defis: ["\\(f(x) = 2x^3 - 5x^2 + 4x - 7\\). Tape la pente de la tangente en \\(x = 2\\), c'est-à-dire \\(f'(2)\\).", "\\(f(x) = (x + 1)(x - 3)\\). Développe, puis tape \\(f'(4)\\).", "\\(f(x) = x^2 - 6x + 1\\). En quelle abscisse la tangente est-elle horizontale ?"],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => regFig(s, null), show: (x, s) => regFig(s, x),
-        miss: (x, s) => ["Chaque terme a·xⁿ devient n·a·xⁿ⁻¹, la constante disparaît : f'(x) = 6x² − 10x + 4.", "Développe d'abord : x² − 2x − 3.", "Tangente horizontale : f'(x) = 0, avec f'(x) = 2x − 6."][s],
-        wins: [W(8, "f'(x) = 6x² − 10x + 4 (le −7 disparaît), donc f'(2) = 24 − 20 + 4 = 8."), W(6, "(x + 1)(x − 3) = x² − 2x − 3, donc f'(x) = 2x − 2 et f'(4) = 6. (Le produit des dérivées, 1 · 1 = 1, serait faux.)"), W(3, "f'(x) = 2x − 6 = 0 pour x = 3 : la tangente est horizontale au sommet (3 ; −8).")] }),
+        miss: (x, s) => ["Chaque terme \\(a \\cdot x^n\\) devient \\(n \\cdot a \\cdot x^{n-1}\\), la constante disparaît : \\(f'(x) = 6x^2 - 10x + 4\\).", "Développe d'abord : \\(x^2 - 2x - 3\\).", "Tangente horizontale : \\(f'(x) = 0\\), avec \\(f'(x) = 2x - 6\\)."][s],
+        wins: [W(8, "\\(f'(x) = 6x^2 - 10x + 4\\) (le \\(-7\\) disparaît), donc \\(f'(2) = 24 - 20 + 4 = 8\\)."), W(6, "\\((x + 1)(x - 3) = x^2 - 2x - 3\\), donc \\(f'(x) = 2x - 2\\) et \\(f'(4) = 6\\). (Le produit des dérivées, \\(1 \\cdot 1 = 1\\), serait faux.)"), W(3, "\\(f'(x) = 2x - 6 = 0\\) pour \\(x = 3\\) : la tangente est horizontale au sommet \\((3\\,;\\,-8)\\).")] }),
     },
     derivprodquot: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\((uv)' = u'v + uv'\\). \\(\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}\\) (là où \\(v \\neq 0\\)) ; cas particulier \\(\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}\\)." },
       predict: { q: "Vrai ou faux : la dérivée de \\(x \\cdot x\\) est \\((x)' \\cdot (x)' = 1 \\cdot 1 = 1\\).", choices: ["Vrai", "Faux"], good: 1,
-        why: "Faux : x · x = x², dont la dérivée est 2x. La dérivée d'un produit n'est pas le produit des dérivées : (uv)' = u'v + uv' = 1 · x + x · 1 = 2x." },
+        why: "Faux : \\(x \\cdot x = x^2\\), dont la dérivée est \\(2x\\). La dérivée d'un produit n'est pas le produit des dérivées : \\((uv)' = u'v + uv' = 1 \\cdot x + x \\cdot 1 = 2x\\)." },
       defis: ["\\(f(x) = x^2(3x + 1)\\). Avec \\((uv)' = u'v + uv'\\), tape \\(f'(1)\\).", "\\(f(x) = (2x + 1) \\div (x - 1)\\). Avec \\(\\left(\\frac{u}{v}\\right)' = (u'v - uv') \\div v^2\\), tape \\(f'(3)\\).", "\\(f(x) = 1 \\div (x^2 + 1)\\). Avec \\(\\left(\\frac{1}{v}\\right)' = -v' \\div v^2\\), tape \\(f'(1)\\)."],
       play: hunt({ ask: true, label: "Pente de la tangente", blank: (s) => tanFig(DPQ[s], null), show: (x, s) => tanFig(DPQ[s], x),
         miss: (x, s) => ["u = x², u' = 2x ; v = 3x + 1, v' = 3 : calcule u'v + uv' en x = 1.", "u'v − uv' = 2(x − 1) − (2x + 1) · 1 : le second produit se soustrait en entier.", "v = x² + 1 : v(1) = 2 et v'(1) = 2."][s],
-        wins: [W(11, "f'(x) = 2x(3x + 1) + x² · 3 = 9x² + 2x, donc f'(1) = 11."), W(-0.75, "f'(x) = (2(x − 1) − (2x + 1)) ÷ (x − 1)² = −3 ÷ (x − 1)², donc f'(3) = −3/4."), W(-0.5, "f'(x) = −2x ÷ (x² + 1)², donc f'(1) = −2/4 = −1/2.")] }),
+        wins: [W(11, "\\(f'(x) = 2x(3x + 1) + x^2 \\cdot 3 = 9x^2 + 2x\\), donc \\(f'(1) = 11\\)."), W(-0.75, "\\(f'(x) = (2(x - 1) - (2x + 1)) \\div (x - 1)^2 = -3 \\div (x - 1)^2\\), donc \\(f'(3) = -\\frac{3}{4}\\)."), W(-0.5, "\\(f'(x) = -2x \\div (x^2 + 1)^2\\), donc \\(f'(1) = -\\frac{2}{4} = -\\frac{1}{2}\\).")] }),
     },
     derivcomp: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
@@ -277,11 +277,11 @@
       defis: ["\\(f(x) = (2x - 5)^3\\). Tape \\(f'(4)\\).", "\\(f(x) = \\sqrt{2x + 5}\\). Tape \\(f'(2)\\).", "\\(f(x) = \\cos(2x)\\). Tape \\(f'\\left(\\frac{\\pi}{4}\\right)\\).", "\\(f(x) = (x^2 + 1)^3\\). Tape \\(f'(1)\\)."],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => chain(s), show: (x, s) => chain(s) + plain(tu(x)),
         miss: (x, s) => ["(u³)' = 3u² · u' : n'oublie pas le facteur u' = 2.", "(√u)' = u' ÷ (2√u), avec u = 9 et u' = 2.", "(cos u)' = −u' · sin u, avec u = π/2 et u' = 2.", "3u² · u', avec u = 2 et u' = 2x = 2."][s],
-        wins: [W(54, "Extérieur dérivé : 3u² = 3 · 3² = 27 ; intérieur : u' = 2. f'(4) = 27 · 2 = 54."), W(1 / 3, "(√u)' = u' ÷ (2√u) = 2 ÷ (2 · 3) = 1/3."), W(-2, "(cos u)' = −u' · sin u = −2 · sin(π/2) = −2."), W(24, "f'(x) = 3(x² + 1)² · 2x, donc f'(1) = 3 · 4 · 2 = 24.")] }),
+        wins: [W(54, "Extérieur dérivé : \\(3u^2 = 3 \\cdot 3^2 = 27\\) ; intérieur : \\(u' = 2\\). \\(f'(4) = 27 \\cdot 2 = 54\\)."), W(1 / 3, "\\((\\sqrt{u})' = u' \\div (2\\sqrt{u}) = 2 \\div (2 \\cdot 3) = \\frac{1}{3}\\)."), W(-2, "\\((\\cos u)' = -u' \\cdot \\sin u = -2 \\cdot \\sin\\left(\\frac{\\pi}{2}\\right) = -2\\)."), W(24, "\\(f'(x) = 3(x^2 + 1)^2 \\cdot 2x\\), donc \\(f'(1) = 3 \\cdot 4 \\cdot 2 = 24\\).")] }),
     },
     tangente: {
       predict: { q: "\\(f(3) = 9\\) et \\(f'(3) = 6\\). La tangente au point d'abscisse 3 a pour pente…", choices: ["6", "9", "3"], good: 0,
-        why: "La pente de la tangente est le nombre dérivé f'(3) = 6 ; elle passe par le point (3 ; 9)." },
+        why: "La pente de la tangente est le nombre dérivé \\(f'(3) = 6\\) ; elle passe par le point \\((3\\,;\\,9)\\)." },
       defis: ["Règle m et p pour que la droite \\(y = mx + p\\) soit la tangente à \\(f(x) = x^2\\) au point d'abscisse 3.", "Même parabole : déplace le point de contact a pour que la tangente passe par P(0 ; −4)."],
       play: slide({
         ctl: (s) => (s ? [{ k: "a", lab: "Abscisse a du point de contact", min: -3, max: 3, step: 0.5 }] : [{ k: "m", lab: "Pente m", min: 0, max: 8 }, { k: "p", lab: "Ordonnée à l'origine p", min: -12, max: 0 }]),
@@ -295,7 +295,7 @@
           return "y = " + (st.m ? nb(st.m) + "x" : "") + (st.p < 0 ? " − " + nb(-st.p) : st.m ? "" : "0") + " ; en x = 3 : " + nb(3 * st.m + st.p) + (3 * st.m + st.p === 9 ? " (passe par le point)" : " (on veut 9)"); },
         goal: [(st) => (st.m === 6 && st.p === -9 ? "y = 6x − 9 : pente f'(3) = 6, et 6 · 3 − 9 = 9. C'est y = f'(3)(x − 3) + f(3) développé." : ""),
           (st) => (st.a * st.a === 4 ? "Avec a = " + nb(st.a) + ", la tangente y = " + nb(2 * st.a) + "x − 4 passe par (0 ; −4). Il y a deux tangentes par P : en a = 2 et en a = −2." : "")],
-        miss: (st, s) => (s ? "L'ordonnée à l'origine de la tangente est −a² : on veut −4." : st.m === 6 ? "Bonne pente f'(3) = 6. Règle p pour que la droite passe par (3 ; 9) : 6 · 3 + p = 9." : 3 * st.m + st.p === 9 ? "La droite passe par (3 ; 9), mais sa pente n'est pas f'(3) : f'(x) = 2x." : ""),
+        miss: (st, s) => (s ? "L'ordonnée à l'origine de la tangente est \\(-a^2\\) : on veut \\(-4\\)." : st.m === 6 ? "Bonne pente \\(f'(3) = 6\\). Règle \\(p\\) pour que la droite passe par \\((3\\,;\\,9)\\) : \\(6 \\cdot 3 + p = 9\\)." : 3 * st.m + st.p === 9 ? "La droite passe par \\((3\\,;\\,9)\\), mais sa pente n'est pas \\(f'(3)\\) : \\(f'(x) = 2x\\)." : ""),
         ask: [{ q: "La tangente à f(x) = √x en 100 a pour pente f'(100) = 1/20. Donne une valeur approchée de √104 avec cette tangente.", ans: 10.2, tol: 1e-6, ok: "√104 ≈ f(100) + f'(100) · 4 = 10 + 4/20 = 10,2 (la calculatrice donne 10,198…) : c'est l'approximation affine.", no: "f(100) = 10 : avance de 4 le long de la tangente, de pente 1/20." }, null] }),
     },
     variations: {
@@ -310,15 +310,15 @@
         fig: (st, s) => { const f = s ? (t) => t ** 3 : (t) => t ** 3 - 3 * t, d = s ? 3 * st.x * st.x : 3 * st.x * st.x - 3, x = st.x;
           return graph({ xr: [-2.6, 2.6], yr: s ? [-16, 16] : [-9, 9], gx: 0.5, lx: 1, gy: s ? 4 : 2, ly: s ? 8 : 4, fns: [{ f }], segs: [[x - 0.6, f(x) - 0.6 * d, x + 0.6, f(x) + 0.6 * d, d > 0 ? "f-blue" : d < 0 ? "f-accent" : "f-line", 3]], pts: [[x, f(x), "", "f-dot"]], lab: "courbe et tangente au point choisi" }); },
         out: (st, s) => { const d = s ? 3 * st.x * st.x : 3 * st.x * st.x - 3; return "f'(" + nb(st.x) + ") = <b>" + nb(d) + "</b>" + (d > 0 ? " > 0 : f monte" : d < 0 ? " < 0 : f descend" : " : tangente horizontale"); },
-        goal: [(st) => (st.x === -1 ? "En −1, f' passe de + à − : f(−1) = −1 + 3 = 2 est un maximum local. f'(x) = 3(x − 1)(x + 1)." : ""),
-          (st) => (st.x === 0 ? "f'(0) = 0, mais f'(x) = 3x² est positive des deux côtés : pas de changement de signe, donc pas d'extremum en 0." : "")],
+        goal: [(st) => (st.x === -1 ? "En \\(-1\\), \\(f'\\) passe de + à − : \\(f(-1) = -1 + 3 = 2\\) est un maximum local. \\(f'(x) = 3(x - 1)(x + 1)\\)." : ""),
+          (st) => (st.x === 0 ? "\\(f'(0) = 0\\), mais \\(f'(x) = 3x^2\\) est positive des deux côtés : pas de changement de signe, donc pas d'extremum en 0." : "")],
         miss: (st, s) => (!s && st.x === 1 ? "Tangente horizontale, mais f' passe de − à + : c'est un minimum. Cherche le maximum." : ""),
         ask: [{ q: "Pour f(x) = x³ − 3x, quelle est la valeur du minimum local ?", ans: -2, ok: "f' passe de − à + en x = 1 : minimum local f(1) = 1 − 3 = −2. L'extremum est la valeur f(1), pas l'abscisse 1.", no: "Le minimum local est en x = 1 : calcule f(1)." },
           { q: "g(x) = x³ − 3x² − 9x + 2. Quelle est la valeur du minimum local de g ?", ans: -25, ok: "g'(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3) passe de − à + en 3, d'où le minimum g(3) = 27 − 27 − 27 + 2 = −25.", no: "g'(x) = 3(x + 1)(x − 3) : le minimum est en x = 3, calcule g(3)." }] }),
     },
     optimderiv: {
       predict: { q: "Avec 60 m de clôture le long d'une rivière (trois côtés à clôturer), quel enclos a la plus grande aire ?", choices: ["15 m × 30 m", "20 m × 20 m", "10 m × 40 m"], good: 0,
-        why: "Les trois utilisent 60 m (2 · 15 + 30, 2 · 20 + 20, 2 · 10 + 40). Aires : 450 m², 400 m², 400 m². A(x) = x(60 − 2x) est maximale pour x = 15." },
+        why: "Les trois utilisent 60 m (\\(2 \\cdot 15 + 30\\), \\(2 \\cdot 20 + 20\\), \\(2 \\cdot 10 + 40\\)). Aires : 450 m², 400 m², 400 m². \\(A(x) = x(60 - 2x)\\) est maximale pour \\(x = 15\\)." },
       defis: ["Enclos le long d'une rivière : 40 m de clôture pour les trois autres côtés. Règle la largeur x pour que l'aire soit maximale.", "Boîte sans couvercle : dans une feuille de 30 cm × 30 cm, on découpe un carré de côté x à chaque coin. Règle x pour que le volume soit maximal."],
       play: slide({
         ctl: (s) => [s ? { k: "x", lab: "Côté x des carrés découpés (cm)", min: 0.5, max: 14.5, step: 0.5 } : { k: "x", lab: "Largeur x (m)", min: 1, max: 19 }],
@@ -363,7 +363,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(F\\) est une primitive de \\(f\\) si \\(F'(x) = f(x)\\). On primitive terme à terme : \\(x^n \\to \\frac{x^{n + 1}}{n + 1}\\), \\(\\cos x \\to \\sin x\\), \\(\\sin x \\to -\\cos x\\), \\(\\frac{1}{x^2} \\to -\\frac{1}{x}\\). Toutes les primitives diffèrent d'une constante \\(C\\) ; une condition (\\(F(a) = b\\)) la fixe." },
       predict: { q: "Quelle fonction a pour dérivée 2x ?", choices: ["x²", "2", "2x²"], good: 0,
-        why: "(x²)' = 2x : x² est une primitive de 2x. Mais x² + 3 aussi ! Toutes les primitives diffèrent d'une constante." },
+        why: "\\((x^2)' = 2x\\) : \\(x^2\\) est une primitive de \\(2x\\). Mais \\(x^2 + 3\\) aussi ! Toutes les primitives diffèrent d'une constante." },
       defis: ["\\(f(x) = 6x^2 - 4x + 1\\) a pour primitives \\(F(x) = 2x^3 - 2x^2 + x + C\\). Règle C pour que \\(F(1) = 5\\).", "\\(f(x) = \\cos x\\) a pour primitives \\(F(x) = \\sin x + C\\). Règle C pour que \\(F\\left(\\frac{\\pi}{2}\\right) = -1\\)."],
       play: slide({
         ctl: (s) => [s ? { k: "C", lab: "Constante C", min: -4, max: 4, step: 0.5 } : { k: "C", lab: "Constante C", min: -6, max: 6 }],
@@ -387,7 +387,7 @@
         { d: "Même \\(f\\) : que vaut \\(\\int_5^0 f(x)\\,dx\\) ?", ans: -7, ok: "Échanger les bornes change le signe : \\(F(0) - F(5) = -(F(5) - F(0)) = -7\\).", no: "Les bornes sont dans l'autre ordre : F(0) − F(5)." },
         { d: "Même \\(f\\) : que vaut \\(\\int_0^5 3f(x)\\,dx\\) ?", ans: 21, ok: "Le facteur 3 sort de l'intégrale : 3 · 7 = 21 (linéarité).", no: "Une constante sort de l'intégrale." }],
       predict: { q: "Une primitive de \\(2x\\) est \\(x^2\\). Quelle est l'aire sous la droite \\(y = 2x\\) entre \\(x = 1\\) et \\(x = 3\\) ?", choices: ["8", "4", "9"], good: 0,
-        why: "x² vaut 9 en 3 et 1 en 1 : 9 − 1 = 8 (borne du haut moins borne du bas). C'est le théorème fondamental : ∫ f = F(b) − F(a)." },
+        why: "\\(x^2\\) vaut 9 en 3 et 1 en 1 : \\(9 - 1 = 8\\) (borne du haut moins borne du bas). C'est le théorème fondamental : \\(\\int f = F(b) - F(a)\\)." },
       /* 27.11 (commentaire de l'auteur : « limiter à une seule manipulation », la 2e consigne venait sur la 1re figure) :
          un seul défi à curseur ; le 2e (∫ (x − 2) = 0) et sa question (valeur moyenne) sont retirés. */
       defis: ["Règle la borne b pour que \\(\\int_1^b 2x\\,dx = 8\\)."],
@@ -422,7 +422,7 @@
           (st) => (st.b === 3 ? "∫₀³ (x² − 2x) dx = 9 − 9 = 0 : la partie sous l'axe (−4/3) compense celle du dessus (+4/3). L'intégrale est nulle, mais pas l'aire !" : "")],
         miss: (st, s) => (s ? (st.b ** 3 / 3 - st.b * st.b < 0 ? "Encore négatif : augmente b." : "Trop : diminue b.") : st.m ** 3 / 6 < 4 / 3 ? "Aire trop petite : augmente m." : "Aire trop grande : diminue m."),
         ask: [{ q: "Aire du domaine compris entre y = 4 − x² et y = x + 2 ?", ans: 4.5, ok: "4 − x² = x + 2 donne x = −2 ou x = 1 ; ∫₋₂¹ (−x² − x + 2) dx = 7/6 + 10/3 = 9/2.", no: "Résous 4 − x² = x + 2, puis intègre (4 − x²) − (x + 2) entre les deux solutions." },
-          { q: "Quelle est alors l'aire totale entre la courbe y = x² − 2x et l'axe des x, sur [0 ; 3] ?", ans: 8 / 3, ok: "On coupe au zéro x = 2 : |−4/3| + 4/3 = 8/3.", no: "Coupe en x = 2 (zéro de f) et additionne les valeurs absolues des deux intégrales." }] }),
+          { q: "Quelle est alors l'aire totale entre la courbe \\(y = x^2 - 2x\\) et l'axe des \\(x\\), sur \\([0\\,;\\,3]\\) ?", ans: 8 / 3, ok: "On coupe au zéro \\(x = 2\\) : \\(\\left|-\\frac{4}{3}\\right| + \\frac{4}{3} = \\frac{8}{3}\\).", no: "Coupe en \\(x = 2\\) (zéro de \\(f\\)) et additionne les valeurs absolues des deux intégrales." }] }),
     },
     volrev: {
       predict: { q: "On fait tourner la courbe de f autour de l'axe des x. Une tranche très fine du solide est…", choices: ["un disque de rayon f(x)", "un rectangle de hauteur f(x)", "un cercle de diamètre x"], good: 0,
@@ -453,7 +453,7 @@
       defis: ["Résous \\(e^{2x - 1} = 5\\) (au centième).", "\\(f(x) = x \\cdot \\ln x\\). Tape la pente de la tangente en \\(x = e^2\\).", "\\(f(x) = e^{x^2}\\). Tape \\(f'(1)\\) (au centième).", "Calcule l'intégrale de \\(\\frac{1}{x}\\) entre 1 et \\(e^4\\)."],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => lnFig(s, null), show: (x, s) => lnFig(s, x),
         miss: (x, s) => ["ln et exp sont réciproques : e^(2x − 1) = 5 ⟺ 2x − 1 = ln 5.", "Produit : (x · ln x)' = 1 · ln x + x · (1/x). Et ln(e²) = 2.", "(e^u)' = u' · e^u avec u = x².", "Une primitive de 1/x est ln x : ln(e⁴) − ln 1. Rappel : ln(aⁿ) = n · ln a."][s],
-        wins: [W((Math.log(5) + 1) / 2, "2x − 1 = ln 5, donc x = (ln 5 + 1) ÷ 2 ≈ 1,30.", 0.006), W(3, "(x · ln x)' = ln x + 1 ; en x = e² : 2 + 1 = 3."), W(2 * E, "f'(x) = 2x · e^(x²), donc f'(1) = 2e ≈ 5,44.", 0.006), W(4, "∫₁^(e⁴) dx/x = ln(e⁴) − ln 1 = 4 − 0 = 4.")] }),
+        wins: [W((Math.log(5) + 1) / 2, "\\(2x - 1 = \\ln 5\\), donc \\(x = (\\ln 5 + 1) \\div 2 \\approx 1{,}30\\).", 0.006), W(3, "\\((x \\cdot \\ln x)' = \\ln x + 1\\) ; en \\(x = e^2\\) : \\(2 + 1 = 3\\)."), W(2 * E, "\\(f'(x) = 2x \\cdot e^{x^2}\\), donc \\(f'(1) = 2e \\approx 5{,}44\\).", 0.006), W(4, "\\(\\int_1^{e^4} \\frac{dx}{x} = \\ln(e^4) - \\ln 1 = 4 - 0 = 4\\).")] }),
     },
     croissance: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
@@ -537,7 +537,7 @@
       retiens: { regle: "Le noyau de \\(f\\) est formé des vecteurs \\(\\vec v\\) tels que \\(A\\vec v = \\vec 0\\) ; il n'est pas réduit à \\(\\vec 0\\) exactement quand \\(\\det A = 0\\). Si \\(\\det A = 0\\), l'image est la droite engendrée par une colonne non nulle de \\(A\\). Dans une base \\((\\vec u ; \\vec v)\\), les composantes \\((\\alpha ; \\beta)\\) de \\(\\vec w\\) vérifient \\(\\vec w = \\alpha\\vec u + \\beta\\vec v\\).",
         exemple: ["\\(A = \\begin{pmatrix} 2 & -4 \\\\ 3 & -6 \\end{pmatrix}\\) : \\(2 - 4m = 0\\), noyau engendré par \\((1 ; 0{,}5)\\) ; image : la droite \\(y = 1{,}5x\\)."] },
       predict: { q: "La matrice \\(\\begin{pmatrix} 1 & 2 \\\\ 2 & 4 \\end{pmatrix}\\) envoie tous les points du plan…", choices: ["sur une même droite", "sur tout le plan", "sur l'origine seulement"], good: 0,
-        why: "Les deux colonnes (1 ; 2) et (2 ; 4) sont colinéaires (det = 0) : toutes les images sont sur la droite y = 2x. Le plan est « écrasé », et toute une droite de vecteurs est envoyée sur 0 : c'est le noyau." },
+        why: "Les deux colonnes \\((1\\,;\\,2)\\) et \\((2\\,;\\,4)\\) sont colinéaires \\((\\det = 0)\\) : toutes les images sont sur la droite \\(y = 2x\\). Le plan est « écrasé », et toute une droite de vecteurs est envoyée sur 0 : c'est le noyau." },
       defis: ["\\(A = \\begin{pmatrix} 6 & -2 \\\\ 9 & -3 \\end{pmatrix}\\). Le noyau est engendré par \\((1 \\,;\\, m)\\). Que vaut \\(m\\) ?", "Pour cette même matrice, l'image est la droite \\(y = px\\). Que vaut \\(p\\) ?", "Base \\(\\vec u = (1 \\,;\\, 2)\\), \\(\\vec v = (1 \\,;\\, -1)\\). \\(\\vec w = (5 \\,;\\, 4) = \\alpha\\vec u + \\beta\\vec v\\). Que vaut \\(\\alpha\\) ?"],
       garde: [0, 2],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["Première ligne : 6 · 1 + (−2) · m = 0. ", "L'image est engendrée par la première colonne (6 ; 9) : pente 9 ÷ 6. ", "Système α + β = 5 et 2α − β = 4 : additionne les deux équations. "][s] + tu(x)),
@@ -614,7 +614,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Schéma de Bernoulli : \\(n\\) épreuves identiques et indépendantes, chacune un succès avec la probabilité \\(p\\). \\(X\\) = nombre de succès suit \\(B(n \\,;\\, p)\\) : \\(P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}\\), où \\(\\binom{n}{k}\\) compte les chemins de l'arbre avec \\(k\\) succès. \\(E(X) = np\\)." },
       predict: { q: "On lance 3 fois une pièce. Combien de chemins de l'arbre donnent exactement 2 piles ?", choices: ["3", "2", "6"], good: 0,
-        why: "PPF, PFP et FPP : 3 chemins, c'est le coefficient binomial (3 ; 2). Chacun a la probabilité 0,5³, donc P(X = 2) = 3 · 0,125 = 3/8." },
+        why: "PPF, PFP et FPP : 3 chemins, c'est le coefficient binomial (3 ; 2). Chacun a la probabilité \\(0{,}5^3\\), donc \\(P(X = 2) = 3 \\cdot 0{,}125 = \\frac{3}{8}\\)." },
       defis: ["X suit la loi binomiale B(5 ; 0,3) : 5 épreuves, succès avec la probabilité 0,3. Sélectionne la valeur de k la plus probable.", "On lance un dé équilibré n fois. Règle n pour que P(au moins un 6) dépasse 50 %, avec n le plus petit possible."],
       play: slide({
         ctl: (s) => [s ? { k: "n", lab: "Nombre de lancers n", min: 1, max: 10 } : { k: "k", lab: "Nombre de succès k", min: 0, max: 5 }],
@@ -657,7 +657,7 @@
     limites: {
       retiens: { regle: "Si le dénominateur ne s'annule pas en \\(a\\), on remplace \\(x\\) par \\(a\\). Forme \\(\\frac{0}{0}\\) : on factorise le numérateur par \\((x - a)\\), on simplifie, puis on remplace \\(x\\) par \\(a\\).", exemple: ["\\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} (x + 3) = 6\\)", "\\(\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2} = \\lim_{x \\to 2} (x + 3) = 5\\)"], piege: "\\(\\frac{0}{0}\\) n'est pas un résultat : c'est le signal qu'il faut simplifier." },
       predict: { q: "Que vaut \\(\\frac{x^2 - 9}{x - 3}\\) pour \\(x = 3{,}001\\) ?", choices: ["environ 6", "environ 0", "on ne peut pas le calculer"], good: 0,
-        why: "Pour x ≠ 3, (x² − 9) ÷ (x − 3) = x + 3 : en 3,001, elle vaut 6,001. En x = 3, on obtient 0 ÷ 0, mais la limite vaut 6." },
+        why: "Pour \\(x \\neq 3\\), \\((x^2 - 9) \\div (x - 3) = x + 3\\) : en 3,001, elle vaut 6,001. En \\(x = 3\\), on obtient \\(0 \\div 0\\), mais la limite vaut 6." },
       defis: ["Calcule \\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}\\).", "Calcule \\(\\lim_{x \\to 2} \\frac{x^2 + x - 6}{x - 2}\\)."],
       play: toi(["x² − 9 = (x − 3)(x + 3) : simplifie par (x − 3), puis remplace x par 3", "x² + x − 6 = (x − 2)(x + 3) : simplifie, puis remplace x par 2"],
         [W(6, "(x − 3)(x + 3) ÷ (x − 3) = x + 3, qui vaut 6 en x = 3."), W(5, "x² + x − 6 = (x − 2)(x + 3) : il reste x + 3, qui vaut 5 en x = 2.")]),
@@ -665,7 +665,7 @@
     limitinf: {
       retiens: { regle: "À l'infini, une fraction rationnelle se comporte comme le quotient de ses termes de plus haut degré. Mêmes degrés en haut et en bas : la limite est le quotient des coefficients dominants.", exemple: ["\\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x - 1}{2x^2 + 5} = \\frac{6}{2} = 3\\)", "\\(\\lim_{x \\to -\\infty} \\frac{3x - 4}{4x + 7} = \\frac{3}{4}\\)"] },
       predict: { q: "Que devient \\(\\frac{6x^2 + 1}{2x^2 - 5}\\) quand \\(x\\) devient très grand (1'000, 1'000'000…) ?", choices: ["elle s'approche de 3", "elle devient énorme", "elle s'approche de 0"], good: 0,
-        why: "Pour x très grand, le + 1 et le − 5 ne comptent presque plus : 6x² ÷ 2x² = 3." },
+        why: "Pour \\(x\\) très grand, le \\(+\\,1\\) et le \\(-\\,5\\) ne comptent presque plus : \\(6x^2 \\div 2x^2 = 3\\)." },
       defis: ["Calcule \\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x - 1}{2x^2 + 5}\\).", "Calcule \\(\\lim_{x \\to -\\infty} \\frac{3x - 4}{4x + 7}\\) (fraction acceptée)."],
       play: toi(["Garde seulement les termes de plus haut degré : 6x² en haut, 2x² en bas", "Termes dominants : 3x en haut, 4x en bas"],
         [W(3, "6x² ÷ 2x² = 3 : les autres termes deviennent négligeables."), W(0.75, "3x ÷ 4x = 3/4, aussi en −∞ : les x se simplifient.")]),
@@ -673,7 +673,7 @@
     asymptotes: {
       retiens: { regle: "Asymptote verticale \\(x = a\\) : le dénominateur s'annule en \\(a\\) (et pas le numérateur). Asymptote horizontale \\(y = b\\) : \\(b\\) est la limite de \\(f(x)\\) à l'infini.", exemple: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\) : asymptotes \\(x = 3\\) et \\(y = 2\\)."] },
       predict: { q: "\\(f(x) = \\frac{2x + 1}{x - 3}\\). Que fait la courbe près de \\(x = 3\\) ?", choices: ["elle part vers l'infini", "elle passe par 0", "elle vaut 7"], good: 0,
-        why: "En x = 3, le dénominateur vaut 0 et le numérateur 7 : f(x) = 7 ÷ (très petit) devient énorme. La droite x = 3 est une asymptote verticale." },
+        why: "En \\(x = 3\\), le dénominateur vaut 0 et le numérateur 7 : \\(f(x) = 7 \\div (\\text{très petit})\\) devient énorme. La droite \\(x = 3\\) est une asymptote verticale." },
       defis: ["\\(f(x) = \\frac{2x + 1}{x - 3}\\). Son asymptote verticale a pour équation \\(x = a\\). Que vaut \\(a\\) ?", "Même fonction : son asymptote horizontale a pour équation \\(y = b\\). Que vaut \\(b\\) ?"],
       play: toi(["Cherche où le dénominateur x − 3 s'annule", "Limite à l'infini : 2x ÷ x"],
         [W(3, "x − 3 = 0 pour x = 3, où le numérateur vaut 7 : asymptote verticale x = 3."), W(2, "À l'infini, (2x + 1) ÷ (x − 3) ≈ 2x ÷ x = 2 : asymptote horizontale y = 2.")]),
@@ -681,7 +681,7 @@
     continuite: {
       retiens: { regle: "\\(f\\) est continue en \\(a\\) si \\(\\lim_{x \\to a} f(x) = f(a)\\). Pour une fonction par morceaux, les deux formules doivent donner la même valeur au point de raccord.", exemple: ["\\(x + 1\\) si \\(x < 2\\), \\(x^2 + k\\) si \\(x \\ge 2\\) : \\(3 = 4 + k\\), donc \\(k = -1\\).", "\\(g(x) = \\frac{x^2 - 16}{x - 4} = x + 4\\) pour \\(x \\neq 4\\) : on pose \\(g(4) = 8\\)."] },
       predict: { q: "\\(f(x) = x + 1\\) si \\(x < 2\\), et \\(f(x) = x^2 + k\\) si \\(x \\ge 2\\). Pour que la courbe ne fasse pas de saut en 2…", choices: ["les deux formules doivent donner la même valeur en 2", "il faut \\(k = 0\\)", "c'est impossible"], good: 0,
-        why: "À gauche, la courbe arrive à la hauteur 2 + 1 = 3 ; à droite, elle part de 4 + k. Sans saut : 4 + k = 3." },
+        why: "À gauche, la courbe arrive à la hauteur \\(2 + 1 = 3\\) ; à droite, elle part de \\(4 + k\\). Sans saut : \\(4 + k = 3\\)." },
       defis: ["\\(f(x) = x + 1\\) si \\(x < 2\\), et \\(f(x) = x^2 + k\\) si \\(x \\ge 2\\). Pour quelle valeur de \\(k\\) est-elle continue ?", "\\(g(x) = \\frac{x^2 - 16}{x - 4}\\) pour \\(x \\neq 4\\). Quelle valeur faut-il donner à \\(g(4)\\) pour que \\(g\\) soit continue ?"],
       play: toi(["Valeur à gauche en 2 : 2 + 1 = 3 ; valeur à droite : 4 + k", "x² − 16 = (x − 4)(x + 4) : simplifie, puis prends la limite en 4"],
         [W(-1, "4 + k = 3, donc k = −1 : les deux morceaux se rejoignent au point (2 ; 3)."), W(8, "g(x) = x + 4 pour x ≠ 4, de limite 8 : on pose g(4) = 8.")]),
@@ -689,18 +689,18 @@
     etudefct: {
       retiens: { regle: "Les extremums se cherchent là où \\(f'\\) s'annule en changeant de signe : de + à −, maximum local ; de − à +, minimum local. La valeur de l'extremum est \\(f(a)\\), pas \\(a\\).", exemple: ["\\(f(x) = x^3 - 12x\\) : \\(f'(x) = 3(x - 2)(x + 2)\\), maximum local \\(f(-2) = 16\\).", "\\(g(x) = x + \\frac{9}{x}\\) (\\(x > 0\\)) : \\(g'(x) = 1 - \\frac{9}{x^2}\\), minimum \\(g(3) = 6\\)."] },
       predict: { q: "\\(f(x) = x^3 - 12x\\). Où chercher ses extremums ?", choices: ["là où \\(f'(x) = 0\\)", "là où \\(f(x) = 0\\)", "en x = 0"], good: 0,
-        why: "Un extremum est un sommet ou un creux : la tangente y est horizontale, donc f'(x) = 0 (et f' change de signe)." },
+        why: "Un extremum est un sommet ou un creux : la tangente y est horizontale, donc \\(f'(x) = 0\\) (et \\(f'\\) change de signe)." },
       defis: ["\\(f(x) = x^3 - 12x\\). Quelle est la valeur de son maximum local ?", "\\(g(x) = x + \\frac{9}{x}\\) pour \\(x > 0\\). Quelle est la valeur de son minimum ?"],
-      play: toi(["f'(x) = 3x² − 12 = 3(x − 2)(x + 2) : f' passe de + à − en −2. Calcule f(−2)", "g'(x) = 1 − 9 ÷ x² s'annule en x = 3. Calcule g(3)"],
+      play: toi(["\\(f'(x) = 3x^2 - 12 = 3(x - 2)(x + 2)\\) : \\(f'\\) passe de + à − en \\(-2\\). Calcule \\(f(-2)\\)", "\\(g'(x) = 1 - 9 \\div x^2\\) s'annule en \\(x = 3\\). Calcule \\(g(3)\\)"],
         [W(16, "f(−2) = −8 + 24 = 16 : maximum local au point (−2 ; 16)."), W(6, "g(3) = 3 + 3 = 6 : minimum au point (3 ; 6).")]),
     },
     derivseconde: {
       retiens: { regle: "Point d'inflexion : la courbe change de concavité, \\(f''\\) s'annule en changeant de signe. \\(f'' > 0\\) : courbe tournée vers le haut (convexe) ; \\(f'' < 0\\) : vers le bas (concave).", exemple: ["\\(f(x) = x^3 - 6x^2 + 5x\\) : \\(f''(x) = 6x - 12\\), inflexion en \\(x = 2\\).", "\\(f(x) = x^4 - 6x^2\\) : \\(f''(x) = 12x^2 - 12\\), inflexions en \\(x = \\pm 1\\)."] },
       predict: { q: "La courbe de \\(f(x) = x^3\\) est tournée vers le bas pour \\(x < 0\\) et vers le haut pour \\(x > 0\\). Que vaut \\(f''(0)\\) ?", choices: ["0", "3", "6"], good: 0,
-        why: "f'(x) = 3x², f''(x) = 6x : f''(0) = 0, et f'' passe de − à + en 0. C'est un point d'inflexion." },
+        why: "\\(f'(x) = 3x^2\\), \\(f''(x) = 6x\\) : \\(f''(0) = 0\\), et \\(f''\\) passe de − à + en 0. C'est un point d'inflexion." },
       defis: ["\\(f(x) = x^3 - 6x^2 + 5x\\). En quelle abscisse a-t-elle un point d'inflexion ?", "\\(f(x) = x^4 - 6x^2\\). Quelle est la plus grande abscisse d'un point d'inflexion ?"],
-      play: toi(["f'(x) = 3x² − 12x + 5, puis f''(x) = 6x − 12 : résous f''(x) = 0", "f''(x) = 12x² − 12 : résous f''(x) = 0"],
-        [W(2, "f''(x) = 6x − 12 s'annule en 2 et change de signe : inflexion en x = 2."), W(1, "12x² − 12 = 0 pour x = −1 ou x = 1 (f'' change de signe en chacun) : la plus grande est 1.")]),
+      play: toi(["\\(f'(x) = 3x^2 - 12x + 5\\), puis \\(f''(x) = 6x - 12\\) : résous \\(f''(x) = 0\\)", "\\(f''(x) = 12x^2 - 12\\) : résous \\(f''(x) = 0\\)"],
+        [W(2, "\\(f''(x) = 6x - 12\\) s'annule en 2 et change de signe : inflexion en \\(x = 2\\)."), W(1, "\\(12x^2 - 12 = 0\\) pour \\(x = -1\\) ou \\(x = 1\\) (\\(f''\\) change de signe en chacun) : la plus grande est 1.")]),
     },
     combi: {
       retiens: { regle: "L'ordre compte (podium) : \\(n(n - 1)(n - 2) \\ldots\\). L'ordre ne compte pas (groupe) : on divise par le nombre d'ordres d'un même groupe, \\(k!\\) : \\(\\binom{n}{k}\\).", exemple: ["Podium avec 6 finalistes : \\(6 \\cdot 5 \\cdot 4 = 120\\).", "3 délégués parmi 7 : \\(\\binom{7}{3} = \\frac{7 \\cdot 6 \\cdot 5}{3!} = 35\\)."] },

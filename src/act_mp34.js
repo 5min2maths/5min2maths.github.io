@@ -56,7 +56,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Bicarrée \\(ax^4 + bx^2 + c = 0\\) : on pose \\(X = x^2\\), on résout \\(aX^2 + bX + c = 0\\), puis on revient à \\(x\\) (\\(x^2 = X\\)). Une valeur \\(X < 0\\) est rejetée : un carré n'est jamais négatif.", exemple: ["\\(x^4 - 10x^2 + 9 = 0\\) : \\(X = 1\\) ou \\(9\\), \\(S = \\{-3 ; -1 ; 1 ; 3\\}\\)", "\\(x^4 + 3x^2 - 4 = 0\\) : \\(X = 1\\) ou \\(X = -4\\) (rejetée), \\(S = \\{-1 ; 1\\}\\)"], piege: "N'oublie pas de revenir à \\(x\\) : \\(X = 9\\) donne deux solutions, \\(x = 3\\) et \\(x = -3\\)." },
       predict: { q: "Dans \\(x^4 - 13x^2 + 36 = 0\\), on pose \\(X = x^2\\). On obtient…", choices: ["\\(X^2 - 13X + 36 = 0\\)", "\\(X - 13X + 36 = 0\\)", "\\(X^4 - 13X + 36 = 0\\)"], good: 0,
-        why: "x⁴ = (x²)² = X² : l'équation de degré 4 devient une équation du 2e degré en X, qu'on sait résoudre." },
+        why: "\\(x^4 = (x^2)^2 = X^2\\) : l'équation de degré 4 devient une équation du 2e degré en \\(X\\), qu'on sait résoudre." },
       defis: ["\\(x^4 - 10x^2 + 9 = 0\\) : avec \\(X = x^2\\), on trouve \\(X = 1\\) ou \\(X = 9\\). Quelle est la plus grande solution \\(x\\) ?", "\\(x^4 + 3x^2 - 4 = 0\\) : combien de solutions réelles \\(x\\) ?"],
       play: guide(["On revient à x : x² = 1 ou x² = 9, donc x = ±1 ou x = ±3", "X² + 3X − 4 = (X − 1)(X + 4) : X = 1 ou X = −4 ; puis x² = X"],
         [W(3, "x² = 9 donne x = 3 ou x = −3, et x² = 1 donne x = 1 ou x = −1 : S = {−3 ; −1 ; 1 ; 3}. La plus grande : 3."),
@@ -66,7 +66,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "1. Isoler la racine. 2. Élever au carré et résoudre. 3. Vérifier chaque solution dans l'équation de départ : élever au carré peut ajouter des solutions parasites.", exemple: ["\\(\\sqrt{2x + 1} = 5\\) : \\(2x + 1 = 25\\), \\(x = 12\\)", "\\(\\sqrt{x + 7} = x + 1\\) : \\(x^2 + x - 6 = 0\\), \\(x = 2\\) ou \\(x = -3\\) (parasite) ; \\(S = \\{2\\}\\)"], piege: "Une solution de l'équation élevée au carré n'est pas forcément une solution : \\(x = -3\\) donne \\(\\sqrt{4} = 2\\), mais \\(-3 + 1 = -2\\)." },
       predict: { q: "\\(\\sqrt{x + 3} = x - 3\\). En élevant au carré, on trouve \\(x = 1\\) ou \\(x = 6\\). Les solutions de l'équation sont…", choices: ["6 seulement", "1 et 6", "1 seulement"], good: 0,
-        why: "On vérifie dans l'équation de départ : x = 6 donne √9 = 3 et 6 − 3 = 3 ✓ ; x = 1 donne √4 = 2, mais 1 − 3 = −2 ✗. Élever au carré a ajouté une solution parasite, 1." },
+        why: "On vérifie dans l'équation de départ : \\(x = 6\\) donne \\(\\sqrt{9} = 3\\) et \\(6 - 3 = 3\\) ✓ ; \\(x = 1\\) donne \\(\\sqrt{4} = 2\\), mais \\(1 - 3 = -2\\) ✗. Élever au carré a ajouté une solution parasite, 1." },
       defis: ["Résous \\(\\sqrt{2x + 1} = 5\\).", "Résous \\(\\sqrt{x + 7} = x + 1\\) : élève au carré, résous, puis vérifie. Quelle est la solution ?"],
       play: guide(["On élève au carré : 2x + 1 = 25", "x + 7 = (x + 1)² = x² + 2x + 1, donc x² + x − 6 = 0 : x = 2 ou x = −3. Vérifie les deux"],
         [W(12, "2x + 1 = 25, donc x = 12. Vérification : √25 = 5 ✓."),
@@ -76,7 +76,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "1. Valeurs interdites : celles qui annulent un dénominateur. 2. Multiplier les deux membres par le dénominateur. 3. Résoudre l'équation obtenue. 4. Rejeter les solutions interdites.", exemple: ["\\(\\frac{6}{x - 1} = 3\\) : \\(6 = 3(x - 1)\\), \\(x = 3\\) (pas interdite)", "Robinets : \\(\\frac{1}{6} + \\frac{1}{t} = \\frac{1}{4}\\), donc \\(t = 12\\) h"] },
       predict: { q: "\\(\\dfrac{x}{x - 2} = \\dfrac{2}{x - 2}\\). Le nombre \\(x = 2\\) est-il solution ?", choices: ["Non : 2 est une valeur interdite", "Oui", "Oui, c'est la seule solution"], good: 0,
-        why: "Pour x = 2, le dénominateur x − 2 vaut 0 : les fractions n'existent pas. En multipliant, on trouve x = 2, mais il faut la rejeter : l'équation n'a pas de solution." },
+        why: "Pour \\(x = 2\\), le dénominateur \\(x - 2\\) vaut 0 : les fractions n'existent pas. En multipliant, on trouve \\(x = 2\\), mais il faut la rejeter : l'équation n'a pas de solution." },
       defis: ["Résous \\(\\dfrac{6}{x - 1} = 3\\).", "Le robinet A remplit un bassin en 6 h. Avec le robinet B, les deux ensemble le remplissent en 4 h. Combien d'heures faut-il au robinet B seul ?"],
       play: guide(["Valeur interdite : 1. On multiplie par (x − 1) : 6 = 3(x − 1)", "En 1 h, A remplit 1/6 du bassin, B en remplit 1/t, ensemble 1/4 : 1/6 + 1/t = 1/4"],
         [W(3, "6 = 3x − 3, donc x = 3 (ce n'est pas la valeur interdite 1). Vérification : 6 ÷ 2 = 3 ✓."),
@@ -118,20 +118,20 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Si les deux membres s'écrivent avec la même base : \\(b^A = b^B \\iff A = B\\). Sinon, on prend le logarithme : \\(b^x = c \\iff x = \\frac{\\log c}{\\log b}\\).", piege: "Écris d'abord les deux membres avec la même base (\\(27 = 3^3\\), \\(16 = 2^4\\)) avant d'égaler les exposants." },
       predict: { q: "\\(2^{x + 1} = 16\\). Que vaut \\(x\\) ?", choices: ["3", "7", "8"], good: 0,
-        why: "16 = 2⁴ : les deux membres ont la même base 2, donc les exposants sont égaux : x + 1 = 4 et x = 3." },
+        why: "\\(16 = 2^4\\) : les deux membres ont la même base 2, donc les exposants sont égaux : \\(x + 1 = 4\\) et \\(x = 3\\)." },
       defis: ["Résous \\(3^{2x - 1} = 27\\).", "Résous \\(2^x = 5\\) : \\(x = \\dfrac{\\log 5}{\\log 2}\\). Donne \\(x\\) au centième."],
       play: guide(["27 = 3³ : même base, donc 2x − 1 = 3", "Calculatrice : log 5 ÷ log 2, puis arrondis au centième"],
-        [W(2, "2x − 1 = 3, donc x = 2. Vérification : 3³ = 27 ✓."),
+        [W(2, "\\(2x - 1 = 3\\), donc \\(x = 2\\). Vérification : \\(3^3 = 27\\) ✓."),
           W(2.32, "log 5 ÷ log 2 ≈ 0,699 ÷ 0,301 ≈ 2,32. Vérification : 2 puissance 2,32 ≈ 5 ✓.")]),
     },
     eqlog: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "1. Domaine : chaque argument de logarithme doit être strictement positif. 2. Se ramener à \\(\\log_b A = k\\) (avec \\(\\log a + \\log b = \\log(ab)\\)), puis \\(A = b^k\\). 3. Résoudre et garder les solutions du domaine.", exemple: ["\\(\\log(2x + 4) = 2\\) : \\(2x + 4 = 100\\), \\(x = 48\\)", "\\(\\log x + \\log(x - 3) = 1\\) : \\(x(x - 3) = 10\\), \\(x = 5\\) (\\(-2\\) rejetée)"] },
       predict: { q: "\\(\\log_2(x - 1) = 3\\). Que vaut \\(x\\) ?", choices: ["9", "7", "4"], good: 0,
-        why: "log₂ A = 3 signifie A = 2³ = 8 : x − 1 = 8, donc x = 9. Et 9 − 1 = 8 > 0 : x = 9 est dans le domaine." },
+        why: "\\(\\log_2 A = 3\\) signifie \\(A = 2^3 = 8\\) : \\(x - 1 = 8\\), donc \\(x = 9\\). Et \\(9 - 1 = 8 > 0\\) : \\(x = 9\\) est dans le domaine." },
       defis: ["Résous \\(\\log(2x + 4) = 2\\).", "Résous \\(\\log x + \\log(x - 3) = 1\\) (domaine : \\(x > 3\\))."],
-      play: guide(["log A = 2 signifie A = 10² = 100 : 2x + 4 = 100", "log x + log(x − 3) = log(x(x − 3)) = 1, donc x(x − 3) = 10 : x² − 3x − 10 = 0"],
-        [W(48, "2x + 4 = 100, donc x = 48 ; 2 · 48 + 4 = 100 > 0 ✓."),
+      play: guide(["\\(\\log A = 2\\) signifie \\(A = 10^2 = 100\\) : \\(2x + 4 = 100\\)", "\\(\\log x + \\log(x - 3) = \\log(x(x - 3)) = 1\\), donc \\(x(x - 3) = 10\\) : \\(x^2 - 3x - 10 = 0\\)"],
+        [W(48, "\\(2x + 4 = 100\\), donc \\(x = 48\\) ; \\(2 \\cdot 48 + 4 = 100 > 0\\) ✓."),
           W(5, "x² − 3x − 10 = (x − 5)(x + 2) : x = 5 ou x = −2. Le domaine impose x > 3 : seule 5 convient.")]),
     },
     croissexp: {
@@ -149,7 +149,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Cylindre : \\(V = A_{\\text{base}} \\cdot h = \\pi r^2 h\\). Cône : \\(V = \\frac{A_{\\text{base}} \\cdot h}{3}\\), le tiers du cylindre de même base et de même hauteur.", exemple: ["Cylindre \\(r = 2\\), \\(h = 5\\) : \\(V = \\pi \\cdot 4 \\cdot 5 = 20\\pi\\) cm³", "Cône \\(r = 3\\), \\(V = 12\\pi\\) : \\(\\frac{9\\pi h}{3} = 12\\pi\\), \\(h = 4\\) cm"], piege: "Pour le cône, n'oublie pas de diviser par 3." },
       predict: { q: "Un cône et un cylindre ont la même base et la même hauteur. Le volume du cône est…", choices: ["le tiers de celui du cylindre", "la moitié de celui du cylindre", "le même"], good: 0,
-        why: "Cylindre : A_base · h ; cône : A_base · h ÷ 3. Il faut trois cônes pleins pour remplir le cylindre." },
+        why: "Cylindre : \\(A_{\\text{base}} \\cdot h\\) ; cône : \\(A_{\\text{base}} \\cdot h \\div 3\\). Il faut trois cônes pleins pour remplir le cylindre." },
       defis: ["Cylindre de rayon 2 cm et de hauteur 5 cm. Son volume vaut k · π cm³ : que vaut k ?", "Un cône a un volume de 12π cm³ et un rayon de 3 cm. Quelle est sa hauteur (en cm) ?"],
       play: guide(["V = π · r² · h = π · 2² · 5", "V = π · r² · h ÷ 3 = π · 9 · h ÷ 3 = 3π · h"],
         [W(20, "π · 4 · 5 = 20π ≈ 62,83 cm³."),
@@ -206,7 +206,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Deux solides sont semblables si toutes les longueurs sont multipliées par le même rapport \\(k\\). Alors les volumes sont multipliés par \\(k^3\\).", exemple: ["Verre conique rempli à mi-hauteur : \\(\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}\\) du volume", "Rempli à mi-hauteur, il contient 30 mL : plein, \\(8 \\cdot 30 = 240\\) mL"] },
       predict: { q: "Un verre conique est rempli jusqu'à la moitié de sa hauteur. Il contient…", choices: ["la moitié de son volume", "le quart de son volume", "le huitième de son volume"], good: 2,
-        why: "Le liquide forme un petit cône semblable au verre, de rapport k = 1/2 : les longueurs sont divisées par 2, le volume par 2³ = 8." },
+        why: "Le liquide forme un petit cône semblable au verre, de rapport \\(k = \\frac{1}{2}\\) : les longueurs sont divisées par 2, le volume par \\(2^3 = 8\\)." },
       defis: ["Le verre plein (12 cm de haut) contient 640 mL. Tire la surface du liquide pour qu'il contienne 80 mL.", "Remplis-le pour qu'il contienne 270 mL.", "Et pour qu'il ne contienne que 10 mL."],
       play: manipLesson({ W: 320, H: 250, aria: "verre conique avec un niveau de liquide à régler",
         note: "Glisse la poignée rouge le long de la règle : le niveau du liquide suit. On vérifie quand tu la lâches.",
@@ -245,7 +245,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Distance \\(AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\\) (Pythagore sur les écarts). Milieu : la moyenne des coordonnées \\(\\left(\\frac{x_A + x_B}{2} ; \\frac{y_A + y_B}{2}\\right)\\). Coordonnées polaires \\((r ; \\theta)\\) : \\(x = r\\cos\\theta\\), \\(y = r\\sin\\theta\\).", exemple: ["\\(A(1 ; 2)\\), \\(B(4 ; 6)\\) : \\(AB = \\sqrt{3^2 + 4^2} = 5\\)", "Milieu de \\(A(-2 ; 5)\\) et \\(B(6 ; 1)\\) : abscisse \\(\\frac{-2 + 6}{2} = 2\\)", "\\((6 ; 60°)\\) : \\(x = 6\\cos 60° = 3\\)"], piege: "\\(AB = \\sqrt{3^2 + 4^2} = 5\\), pas \\(3 + 4 = 7\\)." },
       predict: { q: "Distance entre \\(A(1 \\,;\\, 2)\\) et \\(B(4 \\,;\\, 6)\\) ?", choices: ["5", "7", "25"], good: 0,
-        why: "On applique Pythagore aux écarts : Δx = 3, Δy = 4, AB = √(3² + 4²) = √25 = 5. (7 = 3 + 4 et 25 = AB².)" },
+        why: "On applique Pythagore aux écarts : \\(\\Delta x = 3\\), \\(\\Delta y = 4\\), \\(AB = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5\\). (\\(7 = 3 + 4\\) et \\(25 = AB^2\\).)" },
       defis: ["Milieu de \\(A(-2 \\,;\\, 5)\\) et \\(B(6 \\,;\\, 1)\\) : quelle est son abscisse ?", "Le point de coordonnées polaires \\((6 \\,;\\, 60°)\\) : que vaut son abscisse \\(x = r\\cos\\theta\\) ?"],
       play: guide(["Abscisse du milieu = moyenne des abscisses : (−2 + 6) ÷ 2", "x = 6 · cos 60° et cos 60° = 0,5"],
         [W(2, "(−2 + 6) ÷ 2 = 2 ; ordonnée (5 + 1) ÷ 2 = 3 : milieu (2 ; 3)."),
@@ -294,7 +294,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(f(x) = \\frac{ax + b}{cx + d}\\) n'existe pas quand \\(cx + d = 0\\) : valeur interdite, asymptote verticale \\(x = -\\frac{d}{c}\\). Zéro : \\(ax + b = 0\\). Pour x très grand, \\(f(x) \\approx \\frac{ax}{cx} = \\frac{a}{c}\\) : asymptote horizontale \\(y = \\frac{a}{c}\\). Pour résoudre \\(f(x) = k\\), on multiplie par le dénominateur, puis on vérifie que la solution n'est pas interdite." },
       predict: { q: "\\(f(x) = \\frac{2x - 6}{x + 4}\\). Où est l'asymptote verticale ?", choices: ["x = −4", "x = 3", "y = 2"], good: 0,
-        why: "Le dénominateur s'annule en x = −4 : c'est la valeur interdite, la courbe s'envole près de cette droite verticale. x = 3 est le zéro (numérateur) ; y = 2 est l'asymptote horizontale." },
+        why: "Le dénominateur s'annule en \\(x = -4\\) : c'est la valeur interdite, la courbe s'envole près de cette droite verticale. \\(x = 3\\) est le zéro (numérateur) ; \\(y = 2\\) est l'asymptote horizontale." },
       defis: ["\\(f(x) = \\frac{3x + 6}{x - 1}\\). Asymptote horizontale \\(y = \\ldots\\) ?", "Résous \\(\\frac{2x + 1}{x - 2} = 3\\)."],
       play: guide(["Pour x très grand, f(x) ≈ 3x ÷ x", "On multiplie les deux membres par (x − 2) : 2x + 1 = 3(x − 2)"],
         [W(3, "3x ÷ x = 3 : asymptote y = 3. (Valeur interdite 1, zéro −2.)"),
@@ -317,17 +317,17 @@
         { d: "Le graphe de \\(f\\) passe par \\((2 \\,;\\, 5)\\). Celui de \\(3f(x)\\) passe par \\((2 \\,;\\, k)\\). Que vaut \\(k\\) ?", ans: 15, ok: "3f(x) multiplie chaque ordonnée par 3 : 5 · 3 = 15. Le graphe est étiré verticalement d'un facteur 3.", no: "Le facteur 3 multiplie la valeur f(2)." },
         { d: "Le graphe de \\(f\\) passe par \\((6 \\,;\\, 1)\\). Celui de \\(f(2x)\\) passe par \\((m \\,;\\, 1)\\). Que vaut \\(m\\) ?", ans: 3, ok: "\\(f(2x)\\) vaut \\(f(6)\\) quand \\(2x = 6\\), donc en \\(x = 3\\) : le graphe est comprimé horizontalement d'un facteur 2.", no: "Cherche x tel que \\(2x = 6\\)." }],
       predict: { q: "Le graphe de \\(f(x - 2)\\) est celui de \\(f\\), décalé…", choices: ["de 2 vers la droite", "de 2 vers la gauche", "de 2 vers le haut"], good: 0,
-        why: "f(x − 2) prend en x la valeur que f prenait en x − 2 : tout arrive 2 unités plus tard, donc plus à droite. (Vers le haut, ce serait f(x) + 2.)" },
+        why: "\\(f(x - 2)\\) prend en \\(x\\) la valeur que \\(f\\) prenait en \\(x - 2\\) : tout arrive 2 unités plus tard, donc plus à droite. (Vers le haut, ce serait \\(f(x) + 2\\).)" },
       defis: ["\\(f(x) = 2x + 6\\). Que vaut \\(f^{-1}(10)\\) ?", "\\(f(x) = x^2\\) et \\(g(x) = x + 3\\). Que vaut \\((f \\circ g)(1)\\) ?"],
       play: guide(["f⁻¹(10) est le nombre dont l'image par f vaut 10 : 2x + 6 = 10", "(f ∘ g)(1) = f(g(1)) : on applique d'abord g, puis f"],
-        [W(2, "2x + 6 = 10, donc x = 2. En effet, f(2) = 10, donc f⁻¹(10) = 2."),
+        [W(2, "\\(2x + 6 = 10\\), donc \\(x = 2\\). En effet, \\(f(2) = 10\\), donc \\(f^{-1}(10) = 2\\)."),
           W(16, "g(1) = 4, puis f(4) = 16. (Dans l'autre ordre, (g ∘ f)(1) = 4 : l'ordre compte.)")]),
     },
     polymp: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Si \\(P(a) = 0\\), \\(a\\) est un zéro et \\(P\\) est divisible par \\((x - a)\\). Le reste de la division de \\(P\\) par \\((x - a)\\) est \\(P(a)\\) (théorème du reste). Une fois \\(P\\) factorisé, on lit ses zéros sur chaque facteur.", exemple: ["\\(x^3 + 2x^2 - 5\\) divisé par \\((x - 2)\\) : reste \\(P(2) = 11\\)", "\\(x^3 - 7x + 6 = (x - 1)(x + 3)(x - 2)\\) : zéros \\(1\\), \\(2\\), \\(-3\\)"] },
       predict: { q: "\\(P(x) = x^3 - 2x^2 - 5x + 6\\). Que vaut \\(P(1)\\) ?", choices: ["0", "6", "−2"], good: 0,
-        why: "P(1) = 1 − 2 − 5 + 6 = 0 : 1 est un zéro de P, donc P est divisible par (x − 1)." },
+        why: "\\(P(1) = 1 - 2 - 5 + 6 = 0\\) : 1 est un zéro de \\(P\\), donc \\(P\\) est divisible par \\((x - 1)\\)." },
       defis: ["Quel est le reste de la division de \\(P(x) = x^3 + 2x^2 - 5\\) par \\((x - 2)\\) ?", "\\(x^3 - 7x + 6 = (x - 1)(x^2 + x - 6)\\). Quel est le plus petit zéro ?"],
       play: guide(["Théorème du reste : le reste de la division par (x − 2) vaut P(2)", "Factorise x² + x − 6 : deux nombres de produit −6 et de somme 1"],
         [W(11, "P(2) = 8 + 8 − 5 = 11 : c'est le reste (2 n'est donc pas un zéro)."),
@@ -337,11 +337,11 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(f(x) = a \\cdot b^x\\) (\\(b > 0\\)) : \\(f(0) = a\\), et \\(f(x)\\) est multiplié par \\(b\\) quand x augmente de 1. \\(\\log_b(x - h)\\) n'existe que pour \\(x > h\\) ; il s'annule quand \\(x - h = 1\\).", exemple: ["Par \\((0 ; 5)\\) et \\((1 ; 15)\\) : \\(a = 5\\), \\(b = 15 \\div 5 = 3\\)", "\\(\\log_2(x - 3) = 0\\) quand \\(x - 3 = 1\\) : zéro \\(x = 4\\)"] },
       predict: { q: "\\(f(x) = 3 \\cdot 2^x\\). Quand \\(x\\) augmente de 1, \\(f(x)\\) est…", choices: ["multiplié par 2", "augmenté de 2", "multiplié par 3"], good: 0,
-        why: "f(x + 1) = 3 · 2 puissance (x + 1) = 2 · f(x) : la base b = 2 est le facteur multiplicatif. Le 3 est la valeur de départ, f(0)." },
+        why: "\\(f(x + 1) = 3 \\cdot 2^{x + 1} = 2 \\cdot f(x)\\) : la base \\(b = 2\\) est le facteur multiplicatif. Le 3 est la valeur de départ, \\(f(0)\\)." },
       defis: ["\\(f(x) = a \\cdot b^x\\) passe par \\((0 \\,;\\, 5)\\) et \\((1 \\,;\\, 15)\\). Que vaut \\(b\\) ?", "\\(g(x) = \\log_2(x - 3)\\). Quel est son zéro ?"],
       play: guide(["f(0) = a = 5, puis f(1) = 5 · b = 15", "g(x) = 0 ⟺ log₂(x − 3) = 0 ⟺ x − 3 = 2⁰ = 1"],
         [W(3, "a = 5 et 5b = 15, donc b = 3, et f(x) = 5 · 3 puissance x."),
-          W(4, "x − 3 = 1, donc x = 4. (Domaine de g : x > 3.)")]),
+          W(4, "\\(x - 3 = 1\\), donc \\(x = 4\\). (Domaine de \\(g\\) : \\(x > 3\\).)")]),
     },
   });
 
@@ -371,8 +371,8 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "La droite passant par \\(A\\) de vecteur directeur \\(\\vec{d}\\) : \\(x = x_A + t\\,d_x\\), \\(y = y_A + t\\,d_y\\). Chaque valeur de \\(t\\) donne un point. Un point est sur la droite s'il existe un même \\(t\\) pour toutes les coordonnées. Pour couper l'axe des x, on pose \\(y = 0\\) ; l'axe des y, \\(x = 0\\).", exemple: ["\\(d : x = -3 + 2t\\), \\(y = 4 - t\\) : \\(P(3 ; 1)\\) pour \\(t = 3\\)", "\\(y = 0\\) pour \\(t = 4\\) : \\(d\\) coupe l'axe des x en \\((5 ; 0)\\)"], piege: "Trouve \\(t\\) avec une coordonnée, puis vérifie qu'il donne aussi l'autre." },
       predict: { q: "La droite \\(x = 1 + 2t\\), \\(y = 3 - t\\). Pour \\(t = 2\\), on obtient le point…", choices: ["(5 ; 1)", "(3 ; 2)", "(2 ; 2)"], good: 0,
-        why: "On remplace t par 2 dans les deux coordonnées : x = 1 + 2 · 2 = 5 et y = 3 − 2 = 1. (Le point (3 ; 2), c'est t = 1.)" },
-      defis: ["La droite d : \\(x = -3 + 2t\\), \\(y = 4 - t\\). Quelle valeur de t donne le point P(3 ; 1) ?", "Pour quel t la droite d coupe-t-elle l'axe des x (y = 0) ?", "Pour quel t coupe-t-elle l'axe des y \\((x = 0)\\) ?"],
+        why: "On remplace \\(t\\) par 2 dans les deux coordonnées : \\(x = 1 + 2 \\cdot 2 = 5\\) et \\(y = 3 - 2 = 1\\). (Le point \\((3\\,;\\,2)\\), c'est \\(t = 1\\).)" },
+      defis: ["La droite d : \\(x = -3 + 2t\\), \\(y = 4 - t\\). Quelle valeur de t donne le point P(3 ; 1) ?", "Pour quel \\(t\\) la droite \\(d\\) coupe-t-elle l'axe des \\(x\\) \\((y = 0)\\) ?", "Pour quel t coupe-t-elle l'axe des y \\((x = 0)\\) ?"],
       play: hunt({ ask: true, label: "t =", blank: (s) => fig(s, null), show: (t, s) => fig(s, t),
         wins: [W(3, "x : −3 + 2t = 3 donne t = 3 ; y : 4 − 3 = 1 ✓. Le même t convient pour les deux coordonnées : P est sur d."),
           W(4, "y = 0 ⟺ 4 − t = 0 ⟺ t = 4 ; alors x = −3 + 8 = 5 : d coupe l'axe des x en (5 ; 0)."),
@@ -405,7 +405,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(f(x) = a\\sin(b(x - c)) + d\\) : amplitude \\(|a|\\), période \\(\\frac{2\\pi}{b}\\), déphasage \\(c\\) (si \\(a > 0\\), la courbe coupe l'axe en montant en \\(x = c\\)), axe \\(y = d\\). Valeurs entre \\(d - |a|\\) et \\(d + |a|\\). Le maximum arrive un quart de période après \\(c\\).", exemple: ["Marée \\(h(t) = 2{,}5\\sin\\left(\\frac{\\pi}{6}(t - 2)\\right) + 3{,}5\\) : max 6 m, période 12 h, marée haute en \\(t = 2 + 3 = 5\\) h"] },
       predict: { q: "\\(f(x) = 3\\sin x + 2\\). La plus grande valeur de \\(f\\) est…", choices: ["5", "3", "6"], good: 0,
-        why: "sin x est entre −1 et 1, donc 3 sin x est entre −3 et 3 : f est entre 2 − 3 = −1 et 2 + 3 = 5. Amplitude 3, axe y = 2." },
+        why: "\\(\\sin x\\) est entre \\(-1\\) et 1, donc \\(3\\sin x\\) est entre \\(-3\\) et 3 : \\(f\\) est entre \\(2 - 3 = -1\\) et \\(2 + 3 = 5\\). Amplitude 3, axe \\(y = 2\\)." },
       defis: ["Marée : \\(h(t) = 2{,}5\\sin\\left(\\frac{\\pi}{6} \\cdot (t - 2)\\right) + 3{,}5\\) (h en m, t en heures). Hauteur maximale de l'eau ?", "Période de la marée, en heures (période = 2π ÷ b) ?", "À quel instant \\((t > 0)\\) a lieu la première marée haute ?"],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => fig(s, null), show: (x, s) => fig(s, x),
         wins: [W(6, "Axe y = 3,5, amplitude 2,5 : maximum 3,5 + 2,5 = 6 m (et minimum 3,5 − 2,5 = 1 m)."),
@@ -431,7 +431,7 @@
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(\\overrightarrow{AB}\\) a pour composantes \\(B - A\\) (arrivée moins départ). Norme \\(\\|\\vec{u}\\| = \\sqrt{x^2 + y^2}\\). ABCD parallélogramme \\(\\iff \\overrightarrow{AD} = \\overrightarrow{BC}\\)." },
       predict: { q: "\\(A(1 \\,;\\, 2)\\) et \\(B(4 \\,;\\, 6)\\). Les composantes du vecteur \\(\\overrightarrow{AB}\\) sont…", choices: ["(3 ; 4)", "(−3 ; −4)", "(5 ; 8)"], good: 0,
-        why: "AB = B − A, arrivée moins départ : (4 − 1 ; 6 − 2) = (3 ; 4). Pour aller de A à B : 3 vers la droite, 4 vers le haut." },
+        why: "\\(\\overrightarrow{AB} = B - A\\), arrivée moins départ : \\((4 - 1\\,;\\,6 - 2) = (3\\,;\\,4)\\). Pour aller de A à B : 3 vers la droite, 4 vers le haut." },
       defis: ["A(1 ; 1) est fixe. Glisse la pointe B pour que le vecteur AB ait les composantes (3 ; −2).", "Place B pour que la norme de AB vaille 5, sans aller tout droit (deux composantes non nulles).", "Voici A(0 ; 0), B(5 ; 1) et C(7 ; 4). Place D pour que ABCD soit un parallélogramme."],
       play: manipLesson({ W: Wd, H: Hd, aria: "quadrillage avec un vecteur à régler",
         note: (st, s) => (s === 2 ? "Glisse le point D (ou flèches du clavier)." : "Glisse la pointe B de la flèche (ou flèches du clavier). On vérifie quand tu la lâches."),

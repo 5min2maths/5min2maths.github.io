@@ -101,8 +101,8 @@
     recipaff: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Si \\(f(a) = b\\), alors \\(f^{-1}(b) = a\\) : \\(f^{-1}(b)\\) est le nombre dont l'image vaut \\(b\\), on résout \\(f(x) = b\\). Le point \\((a ; b)\\) du graphique de \\(f\\) devient \\((b ; a)\\) sur celui de \\(f^{-1}\\).", exemple: ["\\(f(x) = 2x + 3\\) : \\(2x + 3 = 11\\), donc \\(f^{-1}(11) = 4\\)", "\\(f(x) = 3x - 6\\) : \\(3x - 6 = 0\\), donc \\(f^{-1}(0) = 2\\)", "\\((2 ; 9)\\) sur \\(f\\) donne \\((9 ; 2)\\) sur \\(f^{-1}\\)"] },
-      predict: { q: "\\(f(x) = 2x + 3\\). Que vaut \\(f^{-1}(11)\\) ?", choices: ["4", "25", "1/11"], good: 0, why: "f⁻¹(11) est le nombre dont l'image vaut 11 : 2x + 3 = 11, donc x = 4. (25, c'est f(11) ; 1/11 n'a rien à voir.)" },
-      defis: ["\\(f(x) = 3x - 6\\). Que vaut \\(f^{-1}(0)\\) ?", "\\(f(x) = 5x + 2\\). Que vaut \\(f^{-1}(27)\\) ?", "Le point (2 ; 9) est sur le graphique de f. Le point de f⁻¹ d'ordonnée 2 a quelle abscisse ?"],
+      predict: { q: "\\(f(x) = 2x + 3\\). Que vaut \\(f^{-1}(11)\\) ?", choices: ["4", "25", "1/11"], good: 0, why: "\\(f^{-1}(11)\\) est le nombre dont l'image vaut 11 : \\(2x + 3 = 11\\), donc \\(x = 4\\). (25, c'est \\(f(11)\\) ; \\(\\frac{1}{11}\\) n'a rien à voir.)" },
+      defis: ["\\(f(x) = 3x - 6\\). Que vaut \\(f^{-1}(0)\\) ?", "\\(f(x) = 5x + 2\\). Que vaut \\(f^{-1}(27)\\) ?", "Le point \\((2\\,;\\,9)\\) est sur le graphique de \\(f\\). Le point de \\(f^{-1}\\) d'ordonnée 2 a quelle abscisse ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["3x − 6 = 0", "5x + 2 = 27", "on échange x et y"][s] + tu(x)),
         wins: [W(2, "3x = 6, donc x = 2."), W(5, "5x = 25, donc x = 5."), W(9, "La réciproque échange les coordonnées : (9 ; 2).")] }),
     },
@@ -118,7 +118,7 @@
       predict: { q: "La période de sin(2x) (x en degrés) est…", choices: ["180°", "720°", "360°"], good: 0, why: "Avec 2x, l'angle va deux fois plus vite : la courbe se répète deux fois plus souvent, période 360° ÷ 2 = 180°." },
       defis: ["Valeur maximale de \\(3\\sin x + 2\\) ?", "Période (en degrés) de \\(\\cos(4x)\\) ?", "Plus petit \\(x > 0\\) (en degrés) où \\(\\sin(3x) = 1\\) ?"],
       play: hunt({ ask: true, label: "Ta réponse", show: (x, s) => plain(["sin x vaut au plus 1", "360° ÷ 4", "sin vaut 1 pour un angle de 90°"][s] + tu(x)),
-        wins: [W(5, "3 · 1 + 2 = 5."), W(90, "360 ÷ 4 = 90°."), W(30, "3x = 90°, donc x = 30°.")] }),
+        wins: [W(5, "3 · 1 + 2 = 5."), W(90, "360 ÷ 4 = 90°."), W(30, "\\(3x = 90°\\), donc \\(x = 30°\\).")] }),
     },
     sinlaw: {
       predict: { q: "Dans un triangle, le plus grand côté est toujours en face…", choices: ["du plus grand angle", "du plus petit angle", "d'un angle droit"], good: 0, why: "Théorème du sinus : \\(a \\div \\sin\\alpha = b \\div \\sin\\beta\\). Plus l'angle est grand, plus le côté opposé est long." },

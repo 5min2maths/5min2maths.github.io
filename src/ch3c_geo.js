@@ -150,7 +150,7 @@
       () => { const [a0, b0, c, d] = pk(QUAD), a = a0 * sgn(), b = b0 * sgn(); if (c < 2) return null;
         return QN("Pour quelle valeur de " + M("m > 0") + " le vecteur " + M("\\vec{u} = \\begin{pmatrix} " + fT(a) + " \\\\ " + fT(b) + " \\\\ m \\end{pmatrix}") + " a-t-il pour norme " + M(d) + " ?", c, M(par(a) + "^2 + " + par(b) + "^2 + m^2 = " + d + "^2") + ", donc " + M("m^2 = " + (d * d) + " - " + (a * a + b * b) + " = " + c * c) + " et " + M("m = " + c) + ".",
           { ctx: "norme-inconnue", guide: [G(M("m^2 = " + d + "^2 - " + par(a) + "^2 - " + par(b) + "^2") + " ?", c * c, M(c * c) + "."), G(M("m") + " (positif) ?", c, M(c) + ".")],
-            traps: [TR(c * c, "C'est m² : prends la racine carrée."), TR(d - Math.abs(a) - Math.abs(b), "Pythagore : m² = d² − a² − b², pas m = d − a − b."), TR(Math.sqrt(d * d + a * a + b * b), "On soustrait \\(a^2\\) et b² de \\(d^2\\).")] }); },
+            traps: [TR(c * c, "C'est m² : prends la racine carrée."), TR(d - Math.abs(a) - Math.abs(b), "Pythagore : \\(m^2 = d^2 - a^2 - b^2\\), pas \\(m = d - a - b\\)."), TR(Math.sqrt(d * d + a * a + b * b), "On soustrait \\(a^2\\) et b² de \\(d^2\\).")] }); },
       () => { const Gc = rp(4), p = rv(3), q = rv(3); if (isZ(cross(p, q))) return null; const A = add(Gc, p), B = add(Gc, q), C = sub(sub(Gc, p), q);
         return QP("Donne le centre de gravité " + M("G") + " du triangle de sommets " + ptN("A", A) + ", " + ptN("B", B) + " et " + ptN("C", C) + "." + TRIP, Gc, M("G = \\frac{A + B + C}{3}") + " (moyenne des trois sommets) : " + pt(Gc) + ".",
           { ctx: "centre-gravite", guide: [G(M("x_G = \\frac{x_A + x_B + x_C}{3}") + " ?", Gc[0], M("\\frac{" + (A[0] + B[0] + C[0]) + "}{3} = " + Gc[0]) + "."), G(M("y_G") + " ?", Gc[1], M(Gc[1]) + "."), G(M("z_G") + " ?", Gc[2], M(Gc[2]) + "."), GP("Centre de gravité ?", Gc, pt(Gc) + ".")],
@@ -246,7 +246,7 @@
       () => { const A = rp(4), u0 = nz(-3, 3), u1 = nz(-3, 3), m = nz(-4, 4), t0 = pk([2, 3, -2]), Q = add(A, mul(t0, [u0, u1, m])); if (Math.abs(m) < 2) return null;
         return QN("Pour quelle valeur de " + M("m") + " la droite " + M("d") + " : " + M("\\begin{cases} x = " + cmp(A[0], [u0], ["t"]) + " \\\\ y = " + cmp(A[1], [u1], ["t"]) + " \\\\ z = " + cmp(A[2], [1], ["mt"]) + " \\end{cases}") + " passe-t-elle par " + ptN("P", Q) + " ?", m, "Avec " + M("x") + " : " + M("t = " + t0) + " (même valeur avec " + M("y") + ") ; puis " + M(fT(Q[2]) + " = " + fT(A[2]) + " + " + t0 + "m") + ", donc " + M("m = " + m) + ".",
           { ctx: "parametre-direction", guide: [G(M("t") + " (avec x) ?", t0, M(t0) + "."), G(M("m") + " ?", m, M("\\frac{" + fT(Q[2]) + " - " + par(A[2]) + "}{" + t0 + "} = " + m) + ".")],
-            traps: [TR(Q[2] - A[2], "Divise encore par t = " + t0 + "."), TR(r6((Q[2] + A[2]) / t0), "On soustrait " + A[2] + " avant de diviser."), TR(-m, "Attention au signe.")] }); },
+            traps: [TR(Q[2] - A[2], "Divise encore par \\(t = " + t0 + "\\)."), TR(r6((Q[2] + A[2]) / t0), "On soustrait " + A[2] + " avant de diviser."), TR(-m, "Attention au signe.")] }); },
     ],
   };
 
@@ -278,7 +278,7 @@
       () => { const b = pk([1, -1, 2, -2]), p = nz(-3, 3), q = nz(-5, 5), c = nz(-4, 4), n = [b * p, b, c], d = b * q, ex = ltS([-p, -q], ["x", ""]);
         return QX("La trace du plan " + M("\\pi : " + plT(n, d)) + " dans le plan " + M("xOy") + " (où " + M("z = 0") + ") est une droite. Donne son équation sous la forme " + M("y = mx + h") + " (tape l'expression de " + M("y") + ").", ex, "Avec " + M("z = 0") + " : " + M(plT([n[0], n[1], 0], d)) + ", donc " + M("y = " + lt([-p, -q], ["x", ""])) + ".",
           { ctx: "trace-plan", guide: [GX("Équation avec " + M("z = 0") + " : isole " + M(fT(b) + "y") + ". " + M(fT(b) + "y") + " = ?", ltS([-b * p, -b * q], ["x", ""]), M(fT(b) + "y = " + lt([-b * p, -b * q], ["x", ""])) + "."), GX(M("y") + " = ?", ex, M("y = " + lt([-p, -q], ["x", ""])) + ".")],
-            traps: [TX(ltS([p, q], ["x", ""]), "On fait passer les autres termes de l'autre côté : les signes changent."), TX(ltS([-b * p, -b * q], ["x", ""]), "Divise encore par " + b + "."), TX(ltS([-p, -q - c], ["x", ""]), "Dans le plan xOy, z = 0 : le terme en z disparaît.")] }); },
+            traps: [TX(ltS([p, q], ["x", ""]), "On fait passer les autres termes de l'autre côté : les signes changent."), TX(ltS([-b * p, -b * q], ["x", ""]), "Divise encore par " + b + "."), TX(ltS([-p, -q - c], ["x", ""]), "Dans le plan \\(xOy\\), \\(z = 0\\) : le terme en \\(z\\) disparaît.")] }); },
     ],
     3: [
       () => { const b = nz(-3, 3), c = pk([1, -1, 2, -2]), d = nz(-6, 6), n = [1, b, c], pts = [];
@@ -295,7 +295,7 @@
         const pD = (u) => M("(" + u.map(nb).join(" \\,;\\, ") + ")");
         return QN("Un toit plat incliné passe par les points " + M("A") + pD(A) + ", " + M("B") + pD(B) + " et " + M("C") + pD(C) + " (coordonnées en m, " + M("z") + " = hauteur). Son équation s'écrit " + M("z = px + qy + r") + ". À quelle hauteur est le toit au-dessus du point " + M("(" + X + " \\,;\\, " + Y + " \\,;\\, 0)") + " ?", h, "De A à B, " + M("x") + " augmente de 4 : " + M("p = \\frac{" + nb(r6(B[2] - A[2])) + "}{4} = " + nb(p)) + " ; de A à C : " + M("q = " + nb(q)) + " ; avec A : " + M("r = " + r) + ". " + M("z = " + nb(p) + " \\cdot " + X + " + " + par(q).replace(/\\frac\{(\d+)\}\{(\d+)\}/, (m, a, b) => nb(r6(a / b))) + " \\cdot " + Y + " + " + r + " = " + nb(h)) + " m.",
           { ctx: "toit", guide: [G(M("p") + " (variation de " + M("z") + " de A à B, divisée par 4) ?", p, M(nb(p)) + "."), G(M("q") + " ?", q, M(nb(q)) + "."), G(M("r") + " ?", r, M(r) + "."), G("Hauteur au-dessus de " + M("(" + X + " \\,;\\, " + Y + ")") + " ?", h, M(nb(h)) + " m.")],
-            traps: [TR(r6(p * X + q * Y), "N'oublie pas la constante r = " + r + "."), TR(r6(q * X + p * Y + r), "p multiplie x et q multiplie y."), TR(r6(4 * p * X + 4 * q * Y + r), "p = variation de \\(z \\div 4\\) (pour 1 m en x).")] }); },
+            traps: [TR(r6(p * X + q * Y), "N'oublie pas la constante \\(r = " + r + "\\)."), TR(r6(q * X + p * Y + r), "p multiplie x et q multiplie y."), TR(r6(4 * p * X + 4 * q * Y + r), "p = variation de \\(z \\div 4\\) (pour 1 m en x).")] }); },
     ],
   };
 
@@ -327,7 +327,7 @@
       () => { const A = rp(3), u = rv(3), v = rv(3); if (u[0] * v[1] - u[1] * v[0] === 0) return null; const t0 = nz(-2, 2), s0 = nz(-2, 2), Pp = add(A, mul(t0, u)), B = sub(Pp, mul(s0, v)); if (Math.abs(B[2]) < 2) return null;
         return QN("Pour quelle valeur de " + M("m") + " les droites " + M("d_1") + " : " + eqD(A, u) + " et " + M("d_2") + " : " + M("\\begin{cases} x = " + cmp(B[0], [v[0]], ["s"]) + " \\\\ y = " + cmp(B[1], [v[1]], ["s"]) + " \\\\ z = m" + (v[2] < 0 ? " - " : " + ") + (Math.abs(v[2]) === 1 ? "" : fT(Math.abs(v[2]))) + "s \\end{cases}") + " sont-elles sécantes ?", B[2], "Les équations de " + M("x") + " et " + M("y") + " donnent " + M("t = " + t0) + " et " + M("s = " + s0) + ". Les cotes doivent être égales : " + M(fT(Pp[2]) + " = m " + (v[2] * s0 < 0 ? "- " + fT(-v[2] * s0) : "+ " + fT(v[2] * s0))) + ", donc " + M("m = " + fT(B[2])) + ".",
           { ctx: "secantes-m", guide: [G(M("t") + " (système avec x et y) ?", t0, M(t0) + "."), G(M("s") + " ?", s0, M(s0) + "."), G(M("m") + " ?", B[2], M(fT(B[2])) + ".")],
-            traps: [TR(Pp[2], "C'est la cote du point d'intersection ; m = cette cote − (" + v[2] + ")·s."), TR(Pp[2] + v[2] * s0, "On retire " + v[2] + "·s (avec s = " + s0 + ").")] }); },
+            traps: [TR(Pp[2], "C'est la cote du point d'intersection ; m = cette cote − (" + v[2] + ")·s."), TR(Pp[2] + v[2] * s0, "On retire \\(" + v[2] + " \\cdot s\\) (avec \\(s = " + s0 + "\\)).")] }); },
     ],
     3: [
       () => { const Pp = rp(3), ns = [rv(3), rv(3), rv(3)]; if (Math.abs(det3(...ns)) < 1e-9 || new Set(Pp).size < 3) return null; const ds = ns.map((n) => -dot(n, Pp));
@@ -341,7 +341,7 @@
       () => { const [h, t] = pk([[6, 2], [6, 3], [8, 2], [12, 2], [12, 3], [9, 3], [10, 2]]), pz = r6(h * (t - 1) / t), S = [R.int(-3, 3), R.int(-3, 3), h], Pz = [S[0] + nz(-4, 4), S[1] + nz(-4, 4), pz], O = add(S, mul(t, sub(Pz, S)));
         return QP("Une lampe ponctuelle est en " + ptN("S", S) + " ; le sommet d'un poteau vertical est en " + ptN("P", Pz) + " (en m). Où se trouve l'ombre de " + M("P") + " sur le sol (plan " + M("z = 0") + ") ?" + TRIP, O, "L'ombre est sur la droite " + M("(SP)") + " : " + M("S + t\\," + vec("SP")) + " avec " + M(vec("SP") + " = " + v3(sub(Pz, S))) + ". " + M("z = 0") + " donne " + M("t = " + t) + " : ombre en " + pt(O) + ".",
           { ctx: "ombre", guide: [GP(M(vec("SP")) + " ?", sub(Pz, S), M(v3(sub(Pz, S))) + "."), G(M("t") + " tel que " + M("z = 0") + " ?", t, M(fT(h) + " " + (pz - h < 0 ? "- " + fT(h - pz) : "+ " + fT(pz - h)) + "t = 0") + ", " + M("t = " + t) + "."), GP("Ombre ?", O, pt(O) + ".")],
-            traps: [TP([Pz[0], Pz[1], 0], "L'ombre n'est pas au pied du poteau : prolonge la droite SP jusqu'au sol."), TP([S[0], S[1], 0], "C'est le point du sol sous la lampe."), TP(add(S, mul(2 * t, sub(Pz, S))).map((x, i) => (i === 2 ? 0 : x)), "Calcule t avec la cote : z = 0.")] }); },
+            traps: [TP([Pz[0], Pz[1], 0], "L'ombre n'est pas au pied du poteau : prolonge la droite SP jusqu'au sol."), TP([S[0], S[1], 0], "C'est le point du sol sous la lampe."), TP(add(S, mul(2 * t, sub(Pz, S))).map((x, i) => (i === 2 ? 0 : x)), "Calcule \\(t\\) avec la cote : \\(z = 0\\).")] }); },
     ],
   };
 
@@ -455,7 +455,7 @@
       () => { const C = rp(4), [p, d] = qv(), A = add(C, p);
         return QN("Calcule le rayon de la sphère de centre " + ptN("C", C) + " qui passe par " + ptN("A", A) + ".", d, M("r = CA = \\sqrt{" + p.map((x) => par(x) + "^2").join(" + ") + "} = \\sqrt{" + d * d + "} = " + d) + ".",
           { ctx: "rayon-point", guide: [GP(M(vec("CA")) + " ?", p, M(v3(p)) + "."), G(M("CA^2") + " ?", d * d, M(d * d) + "."), G("Rayon ?", d, M(d) + ".")],
-            traps: [TR(d * d, "C'est r² : prends la racine."), TR(2 * d, "C'est le diamètre ; le rayon est CA."), TR(Math.abs(p[0]) + Math.abs(p[1]) + Math.abs(p[2]), "Distance : √(Δx² + Δy² + Δz²).")] }); },
+            traps: [TR(d * d, "C'est \\(r^2\\) : prends la racine."), TR(2 * d, "C'est le diamètre ; le rayon est CA."), TR(Math.abs(p[0]) + Math.abs(p[1]) + Math.abs(p[2]), "Distance : \\(\\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}\\).")] }); },
     ],
     2: [
       () => { const A = rp(5), h = rv(3), B = add(A, mul(2, h)), Mi = add(A, h), d = -dot(h, Mi); if (Math.abs(d) < 2) return null;
@@ -465,7 +465,7 @@
       () => { const C = rv(4), r = R.int(2, 7), K = nn2(C) - r * r; if (!K) return null;
         return QN("La sphère " + M("x^2 + y^2 + z^2 " + (lt([-2 * C[0], -2 * C[1], -2 * C[2], K], XYZ).replace(/^-/, "- ").replace(/^(?=\d)/, "+ ")) + " = 0") + " a quel rayon ?", r, "On complète les carrés : " + M(sphT(C, r * r)) + ". Centre " + pt(C) + ", rayon " + M("\\sqrt{" + r * r + "} = " + r) + ".",
           { ctx: "sphere-developpee", guide: [GP("Centre (moitié des coefficients de " + M("x, y, z") + ", signe changé) ?", C, pt(C) + "."), G(M("r^2 = a^2 + b^2 + c^2 - " + par(K)) + " ?", r * r, M(nn2(C) + " - " + par(K) + " = " + r * r) + "."), G("Rayon ?", r, M(r) + ".")],
-            traps: [TR(r * r, "C'est r² : prends la racine carrée."), TR(K > 0 ? NaN : Math.sqrt(-K), "Le terme constant ne donne pas r² directement : complète d'abord les carrés.")] }); },
+            traps: [TR(r * r, "C'est \\(r^2\\) : prends la racine carrée."), TR(K > 0 ? NaN : Math.sqrt(-K), "Le terme constant ne donne pas r² directement : complète d'abord les carrés.")] }); },
       () => { const C = rp(4), [p] = qv(), T = add(C, p), d = -dot(p, T);
         return QP("Le point " + ptN("T", T) + " est sur la sphère de centre " + ptN("C", C) + ". Le plan tangent à la sphère en " + M("T") + " a une équation de la forme " + M(lt([p[0]], ["x"]) + " + by + cz + d = 0") + ". Réponds « b ; c ; d ».", [p[1], p[2], d], "Le plan tangent en " + M("T") + " est perpendiculaire au rayon : vecteur normal " + M(vec("CT") + " = " + v3(p)) + ". Il passe par " + M("T") + " : " + M("d = " + d) + ". " + M(plT(p, d)) + ".",
           { ctx: "plan-tangent", guide: [GP(M(vec("CT")) + " ?", p, M(v3(p)) + "."), G(M("d = -(ax_T + by_T + cz_T)") + " ?", d, M(d) + "."), GP("Réponse « b ; c ; d » ?", [p[1], p[2], d], M(p[1] + " \\,;\\, " + p[2] + " \\,;\\, " + d) + ".")],
@@ -475,7 +475,7 @@
       () => { const [del, rho, Rr] = pk([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13], [9, 12, 15]]), [n, nn] = qv(4), C = rp(3), d = sgn() * del * nn - dot(n, C);
         return QN("La sphère " + M(sphT(C, Rr * Rr)) + " coupe le plan " + M("\\pi : " + plT(n, d)) + " selon un cercle. Calcule le rayon de ce cercle.", rho, "Distance du centre " + pt(C) + " au plan : " + M("\\delta = \\frac{" + del * nn + "}{" + nn + "} = " + del) + " ; Pythagore : " + M("\\rho = \\sqrt{" + Rr + "^2 - " + del + "^2} = " + rho) + ".",
           { ctx: "cercle-section", guide: [G("Distance " + M("\\delta") + " du centre au plan ?", del, M(del) + "."), G("Rayon du cercle " + M("\\sqrt{R^2 - \\delta^2}") + " ?", rho, M(rho) + ".")],
-            traps: [TR(Rr - del, "Pythagore : ρ² = R² − δ², pas ρ = R − δ."), TR(rho * rho, "N'oublie pas la racine carrée."), TR(del, "C'est la distance du centre au plan ; le rayon du cercle vaut √(R² − δ²).")] }); },
+            traps: [TR(Rr - del, "Pythagore : \\(\\rho^2 = R^2 - \\delta^2\\), pas \\(\\rho = R - \\delta\\)."), TR(rho * rho, "N'oublie pas la racine carrée."), TR(del, "C'est la distance du centre au plan ; le rayon du cercle vaut \\(\\sqrt{R^2 - \\delta^2}\\).")] }); },
       () => { const [n, nn] = qv(4), C = rp(3), m = R.int(2, 3 * nn), s = sgn(), d = s * m - dot(n, C), r2 = (m * m) / (nn * nn); if (m % nn === 0 && m / nn < 2) return null;
         return QN("La sphère de centre " + ptN("C", C) + " est tangente au plan " + M("\\pi : " + plT(n, d)) + ". Son équation s'écrit " + M(sq("x", C[0]) + " + " + sq("y", C[1]) + " + " + sq("z", C[2]) + " = r^2") + ". Que vaut " + M("r^2") + " ? (fractions acceptées)", r2, "Sphère tangente : rayon = distance du centre au plan, " + M("r = " + frT(m, nn)) + ", donc " + M("r^2 = " + fT(r2)) + ".",
           { ctx: "sphere-tangente", guide: [G("Rayon " + M("r") + " (distance de " + M("C") + " au plan) ?", m / nn, M(fT(m / nn)) + "."), G(M("r^2") + " ?", r2, M(fT(r2)) + ".")],
@@ -483,7 +483,7 @@
       () => { const { u, w } = orth(1), mm = pk([1, 2]), k = pk([1, 2, 3]), C = rp(3), s0 = pk([2, -2, 3, -3, 4]), Mc = add(C, mul(mm, w)), A = sub(Mc, mul(s0, u)), R2 = 9 * (k * k + mm * mm), t1 = s0 - k, t2 = s0 + k; if (!t1 || !t2) return null;
         return QSet("Pour quelles valeurs de " + M("t") + " la droite " + M("d") + " : " + eqD(A, u) + " coupe-t-elle la sphère " + M(sphT(C, R2)) + " ? Sépare les valeurs par « ; ».", [t1, t2], "On remplace " + M("x, y, z") + " dans l'équation de la sphère : " + M("9t^2 " + (-18 * s0 < 0 ? "- " + 18 * s0 : "+ " + -18 * s0) + "t " + (9 * (s0 * s0 - k * k) < 0 ? "- " + -9 * (s0 * s0 - k * k) : "+ " + 9 * (s0 * s0 - k * k)) + " = 0") + ", soit " + M(lt([1, -2 * s0, s0 * s0 - k * k], ["t^2", "t", ""]) + " = 0") + " : " + M("t = " + t1) + " ou " + M("t = " + t2) + ".",
           { ctx: "droite-sphere", guide: [G("Après remplacement, on divise par " + M("\\|\\vec{u}\\|^2 = 9") + " : " + M("t^2 + pt + q = 0") + ". " + M("p") + " ?", -2 * s0, M(-2 * s0) + "."), G(M("q") + " ?", s0 * s0 - k * k, M(s0 * s0 - k * k) + "."), GSet("Valeurs de " + M("t") + " ?", [t1, t2], M("t = " + t1) + " ou " + M("t = " + t2) + ".")],
-            traps: [TSt([t2], "La droite coupe la sphère en deux points : deux valeurs de t."), TSt([-t1, -t2], "Attention au signe : vérifie avec t² + pt + q = 0.")] }); },
+            traps: [TSt([t2], "La droite coupe la sphère en deux points : deux valeurs de t."), TSt([-t1, -t2], "Attention au signe : vérifie avec \\(t^2 + pt + q = 0\\).")] }); },
     ],
   };
 
@@ -581,7 +581,7 @@
         ["\\((2 \\,;\\, -1 \\,;\\, 3)\\) et \\((6 \\,;\\, -3 \\,;\\, 9)\\) : \\(k = 3\\), colinéaires.", "\\(\\vec{w} = 2\\vec{u} - \\vec{v}\\) : on trouve \\(\\alpha\\) et \\(\\beta\\) avec deux composantes, la troisième vérifie."], "Deux équations donnent \\(\\alpha\\) et \\(\\beta\\) ; il faut toujours vérifier la troisième."],
       comps: ["Reconnaître des vecteurs colinéaires (facteur k, alignement)", "Décomposer un vecteur ; points coplanaires", "Colinéarité ou coplanarité avec un paramètre"] },
     { id: "droite3d", theme: "es", label: "Droites de l'espace", ex: "\\begin{cases} x = 1 + 2t \\\\ y = -3t \\\\ z = 4 + t \\end{cases}", CH: [14], codesMATU: "3\\.GV\\.03[ab]", lv: DT,
-      hint: "Droite par A, de vecteur directeur u : (x ; y ; z) = A + t·u. Un point est sur la droite si les trois équations donnent la même valeur de t.",
+      hint: "Droite par \\(A\\), de vecteur directeur \\(\\vec{u}\\) : \\((x\\,;\\,y\\,;\\,z) = A + t \\cdot \\vec{u}\\). Un point est sur la droite si les trois équations donnent la même valeur de \\(t\\).",
       lesson: ["Droites de l'espace", "Un point de départ et une direction.", "La droite passant par \\(A\\) et de vecteur directeur \\(\\vec{u}\\) a pour équations paramétriques \\(x = x_A + t\\,u_x\\), \\(y = y_A + t\\,u_y\\), \\(z = z_A + t\\,u_z\\). Chaque valeur de \\(t\\) donne un point. Un point appartient à la droite si les trois équations donnent le même \\(t\\). Deux droites de l'espace peuvent être sécantes, parallèles ou gauches (ni l'un ni l'autre).",
         ["\\((AB)\\) avec \\(A(1 \\,;\\, 0 \\,;\\, 2)\\), \\(B(3 \\,;\\, -1 \\,;\\, 5)\\) : \\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 2 + 3t\\).", "Intersection avec le plan \\(z = 0\\) : \\(2 + 3t = 0\\), \\(t = -\\frac{2}{3}\\)."], "Les coefficients de \\(t\\) forment le vecteur directeur ; les termes constants, le point de départ."],
       comps: ["Lire et utiliser des équations paramétriques de droite", "Intersection avec un plan de coordonnées ; droite parallèle", "Intersection de deux droites ; problèmes de trajectoire"] },

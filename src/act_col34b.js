@@ -253,7 +253,7 @@
         exemple: ["\\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 4 - 2t\\) : \\(z = 0\\) pour \\(t = 2\\), point \\((5 \\,;\\, -2 \\,;\\, 0)\\).", "\\(P(7 \\,;\\, -3 \\,;\\, -2)\\) : \\(t = 3\\) dans les trois équations, \\(P\\) est sur la droite.", "Les deux droites se coupent en \\((3 \\,;\\, -1 \\,;\\, 2)\\), pour \\(t = 1\\) et \\(s = 2\\)."],
         piege: "Les coefficients de \\(t\\) forment le vecteur directeur ; les termes constants, le point de départ. Une seule équation vérifiée ne suffit pas." },
       predict: { q: "Droite : \\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 2 + 3t\\). Pour \\(t = 1\\), on obtient le point…", choices: ["(3 ; −1 ; 5)", "(2 ; −1 ; 3)", "(1 ; 0 ; 2)"], good: 0,
-        why: "On remplace t par 1 : x = 1 + 2 = 3, y = −1, z = 2 + 3 = 5. (1 ; 0 ; 2) est le point de départ (t = 0), (2 ; −1 ; 3) le vecteur directeur." },
+        why: "On remplace \\(t\\) par 1 : \\(x = 1 + 2 = 3\\), \\(y = -1\\), \\(z = 2 + 3 = 5\\). \\((1\\,;\\,0\\,;\\,2)\\) est le point de départ \\((t = 0)\\), \\((2\\,;\\,-1\\,;\\,3)\\) le vecteur directeur." },
       defis: ["Droite \\(d_1\\) : \\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 4 - 2t\\). Fais glisser t pour amener le point M dans le plan xOy \\((z = 0)\\).", "Droite \\(d_2\\) : \\(x = -1 + 2s\\), \\(y = -3 + s\\), \\(z = 2\\). Règle t et s pour que M (sur \\(d_1\\)) et N (sur \\(d_2\\)) soient au même endroit."],
       play: slide({
         ctl: (s) => (s ? [{ k: "t", lab: "t (point M sur d₁)", min: -0.5, max: 2.5, step: 0.5 }, { k: "s", lab: "s (point N sur d₂)", min: 0, max: 3, step: 0.5 }] : [{ k: "t", lab: "t", min: -0.5, max: 2.5, step: 0.5 }]),
@@ -280,7 +280,7 @@
         exemple: ["\\(x + 2y + 2z = d\\) passe par \\(P(2 \\,;\\, 1 \\,;\\, 1)\\) si \\(d = 2 + 2 + 2 = 6\\).", "Plan par \\((4 \\,;\\, 0 \\,;\\, 0)\\), \\((0 \\,;\\, 2 \\,;\\, 0)\\), \\((0 \\,;\\, 0 \\,;\\, 4)\\) : \\(x + 2y + z = 4\\).", "\\(2x - y + 3z - 6 = 0\\) coupe l'axe \\(Oz\\) en \\((0 \\,;\\, 0 \\,;\\, 2)\\)."],
         piege: "Pour un plan parallèle, on garde \\(a\\), \\(b\\), \\(c\\) et on recalcule \\(d\\) avec le nouveau point." },
       predict: { q: "Le plan \\(2x - y + 3z - 6 = 0\\) coupe l'axe Oz en…", choices: ["(0 ; 0 ; 2)", "(0 ; 0 ; 6)", "(0 ; 0 ; 3)"], good: 0,
-        why: "Sur l'axe Oz, x = 0 et y = 0 : il reste 3z − 6 = 0, donc z = 2." },
+        why: "Sur l'axe \\(Oz\\), \\(x = 0\\) et \\(y = 0\\) : il reste \\(3z - 6 = 0\\), donc \\(z = 2\\)." },
       defis: ["Le plan π : \\(x + 2y + 2z = d\\) glisse parallèlement à lui-même quand d change. Règle d pour qu'il passe par P(2 ; 1 ; 1).", "Règle a, b et c pour que le plan ax + by + cz = 4 passe par les trois points (4 ; 0 ; 0), (0 ; 2 ; 0) et (0 ; 0 ; 4)."],
       play: slide({
         ctl: (s) => (s ? [{ k: "a", lab: "a", min: 1, max: 4 }, { k: "b", lab: "b", min: 1, max: 4 }, { k: "c", lab: "c", min: 1, max: 4 }] : [{ k: "d", lab: "d", min: 1, max: 8 }]),
@@ -352,8 +352,8 @@
         exemple: ["\\(P(3 \\,;\\, 1 \\,;\\, 2)\\) et \\(2x + y + 2z - 2 = 0\\) : \\(\\frac{|6 + 1 + 4 - 2|}{3} = 3\\).", "\\(Q(1 \\,;\\, 1 \\,;\\, 1)\\), même plan : \\(\\frac{|2 + 1 + 2 - 2|}{3} = 1\\).", "\\(A(1 \\,;\\, 0 \\,;\\, 0) + t(1 \\,;\\, 1 \\,;\\, 0)\\), \\(P(5 \\,;\\, 0 \\,;\\, 1)\\) : \\(t = \\frac{4}{2} = 2\\), \\(H(3 \\,;\\, 2 \\,;\\, 0)\\), \\(PH = 3\\)."],
         piege: "N'oublie ni la valeur absolue ni la racine de \\(a^2 + b^2 + c^2\\)." },
       predict: { q: "Distance de P(1 ; 1 ; 1) au plan \\(2x + y + 2z - 2 = 0\\) : on calcule \\(|2 + 1 + 2 - 2| = 3\\), puis on divise par…", choices: ["\\(3 = \\sqrt{2^2 + 1^2 + 2^2}\\)", "9 = 2² + 1² + 2²", "5 = 2 + 1 + 2"], good: 0,
-        why: "On divise par la norme du vecteur normal (2 ; 1 ; 2), √(4 + 1 + 4) = 3 : la distance vaut 3 ÷ 3 = 1." },
-      defis: ["Le point H se promène dans le plan π : \\(2x + y + 2z - 2 = 0\\). Règle-le pour que la distance PH, avec P(3 ; 1 ; 2), soit la plus courte possible.", "H se promène maintenant sur la droite d : (1 ; 0 ; 0) + t·(1 ; 1 ; 0). Règle t pour que la distance PH, avec P(5 ; 0 ; 1), soit la plus courte possible."],
+        why: "On divise par la norme du vecteur normal \\((2\\,;\\,1\\,;\\,2)\\), \\(\\sqrt{4 + 1 + 4} = 3\\) : la distance vaut \\(3 \\div 3 = 1\\)." },
+      defis: ["Le point H se promène dans le plan π : \\(2x + y + 2z - 2 = 0\\). Règle-le pour que la distance PH, avec P(3 ; 1 ; 2), soit la plus courte possible.", "\\(H\\) se promène maintenant sur la droite \\(d\\) : \\((1\\,;\\,0\\,;\\,0) + t \\cdot (1\\,;\\,1\\,;\\,0)\\). Règle \\(t\\) pour que la distance \\(PH\\), avec \\(P(5\\,;\\,0\\,;\\,1)\\), soit la plus courte possible."],
       play: slide({
         ctl: (s) => (s ? [{ k: "t", lab: "t", min: -1, max: 4, step: 0.5 }] : [{ k: "s", lab: "H : direction 1", min: -1.5, max: 1.5, step: 0.5 }, { k: "t", lab: "H : direction 2", min: -1.5, max: 1.5, step: 0.5 }]),
         init: (s) => (s ? { t: 0 } : { s: 1, t: -1 }),
@@ -379,7 +379,7 @@
         exemple: ["\\((x - 1)^2 + y^2 + (z + 2)^2 = 9\\) : centre \\((1 \\,;\\, 0 \\,;\\, -2)\\), rayon 3.", "Rayon 5, plan à distance 3 du centre : cercle de rayon \\(\\sqrt{25 - 9} = 4\\).", "\\(C(1 \\,;\\, 2 \\,;\\, 0)\\), \\(T(3 \\,;\\, 3 \\,;\\, 2)\\) : plan tangent \\(2x + y + 2z - 13 = 0\\)."],
         piege: "Dans \\((z + 2)^2\\), la coordonnée du centre est \\(-2\\)." },
       predict: { q: "La sphère \\((x - 1)^2 + y^2 + (z + 2)^2 = 9\\) a pour centre…", choices: ["(1 ; 0 ; −2)", "(−1 ; 0 ; 2)", "(1 ; 0 ; 2)"], good: 0,
-        why: "(z + 2)² = (z − (−2))² : la cote du centre est −2. Centre (1 ; 0 ; −2), rayon √9 = 3." },
+        why: "\\((z + 2)^2 = (z - (-2))^2\\) : la cote du centre est \\(-2\\). Centre \\((1\\,;\\,0\\,;\\,-2)\\), rayon \\(\\sqrt{9} = 3\\)." },
       defis: ["Sphère de centre O(0 ; 0 ; 0) et de rayon 5. Règle la hauteur h du plan \\(z = h\\) pour que la section soit un cercle de rayon 4.", "Règle h pour que le plan \\(z = h\\) soit tangent à la sphère."],
       play: slide({
         ctl: () => [{ k: "h", lab: "Hauteur h du plan", min: -6, max: 6 }],
@@ -438,8 +438,8 @@
       retiens: { regle: "\\(\\int_a^b u(x)v'(x)\\,dx = \\left[u(x)v(x)\\right]_a^b - \\int_a^b u'(x)v(x)\\,dx\\). On choisit pour \\(u\\) le facteur qui devient plus simple en dérivant (\\(x\\), \\(\\ln x\\)) et pour \\(v'\\) celui dont on connaît une primitive (\\(e^x\\), \\(\\cos x\\), \\(1\\)).",
         exemple: ["\\(\\int_0^1 x e^x\\,dx = \\left[xe^x\\right]_0^1 - \\int_0^1 e^x\\,dx = e - (e - 1) = 1\\)", "\\(\\int_0^{\\pi} x\\cos x\\,dx = \\left[x\\sin x\\right]_0^{\\pi} - \\int_0^{\\pi} \\sin x\\,dx = 0 - 2 = -2\\)", "\\(\\int_1^e \\ln x\\,dx = \\left[x\\ln x\\right]_1^e - \\int_1^e 1\\,dx = e - (e - 1) = 1\\) (\\(u = \\ln x\\), \\(v' = 1\\))"],
         piege: "C'est « \\([uv]\\) MOINS \\(\\int u'v\\) » ; on ne primitive jamais les deux facteurs séparément." },
-      predict: { q: "Pour ∫ x·eˣ dx, on pose \\(u = x\\) et \\(v' = e^x\\) (donc \\(u' = 1\\) et \\(v = e^x\\)). Pourquoi pas l'inverse ?", choices: ["Avec \\(u = x\\), il reste ∫ 1·eˣ dx, facile", "C'est pareil", "On ne sait pas primitiver x"], good: 0,
-        why: "Avec u = x, la dérivée u' = 1 fait disparaître le x : il reste ∫ eˣ dx. À l'inverse (u = eˣ, v' = x), il resterait ∫ eˣ · x²/2 dx, plus compliqué." },
+      predict: { q: "Pour \\(\\int x \\cdot e^x \\, dx\\), on pose \\(u = x\\) et \\(v' = e^x\\) (donc \\(u' = 1\\) et \\(v = e^x\\)). Pourquoi pas l'inverse ?", choices: ["Avec \\(u = x\\), il reste \\(\\int 1 \\cdot e^x \\, dx\\), facile", "C'est pareil", "On ne sait pas primitiver x"], good: 0,
+        why: "Avec \\(u = x\\), la dérivée \\(u' = 1\\) fait disparaître le \\(x\\) : il reste \\(\\int e^x \\, dx\\). À l'inverse \\((u = e^x\\), \\(v' = x)\\), il resterait \\(\\int e^x \\cdot \\frac{x^2}{2} \\, dx\\), plus compliqué." },
       defis: ["Calcule \\(\\int_0^1 x e^x\\,dx\\) par parties.", "Calcule \\(\\int_0^{\\pi} x\\cos x\\,dx\\).", "Calcule \\(\\int_1^e \\ln x\\,dx\\) (pose \\(u = \\ln x\\), \\(v' = 1\\))."],
       play: hunt({ ask: true, label: "Valeur de l'intégrale", blank: (s) => areaFig(IP[s], null), show: (x, s) => areaFig(IP[s], x),
         miss: (x, s) => ["u = x, v' = eˣ : [x·eˣ] de 0 à 1 vaut e ; retranche ∫ eˣ dx de 0 à 1 = e − 1.", "u = x, v' = cos x : [x·sin x] de 0 à π vaut 0 ; retranche ∫ sin x dx de 0 à π = 2.", "u = ln x, v = x : [x·ln x] de 1 à e vaut e ; retranche ∫ 1 dx de 1 à e = e − 1."][s],
@@ -463,7 +463,7 @@
         exemple: ["\\(f(x) = (x - 2)e^x\\) : \\(f'(x) = (x - 1)e^x\\), minimum \\(f(1) = -e\\).", "\\(g(x) = x^2e^{-x}\\) : \\(g'(x) = x(2 - x)e^{-x}\\), maximum \\(g(2) = \\frac{4}{e^2}\\), et \\(g(x) \\to 0\\) en \\(+\\infty\\)."],
         piege: "\\(e^x\\) ne s'annule jamais : il ne donne aucun zéro de \\(f'\\) et ne change pas son signe." },
       predict: { q: "Quand x devient très grand, \\(x^3 \\div e^x\\)…", choices: ["tend vers 0", "tend vers +∞", "tend vers 1"], good: 0,
-        why: "L'exponentielle croît plus vite que toute puissance : pour x = 20, x³ = 8'000 mais e²⁰ ≈ 485 millions. Le quotient tend vers 0." },
+        why: "L'exponentielle croît plus vite que toute puissance : pour \\(x = 20\\), \\(x^3 = 8\\text{'}000\\) mais \\(e^{20} \\approx 485\\) millions. Le quotient tend vers 0." },
       defis: ["\\(f(x) = (x - 2) \\cdot e^x\\). Déplace le point jusqu'au minimum (tangente horizontale).", "\\(g(x) = x^2 \\cdot e^{-x}\\). Déplace le point jusqu'au maximum local."],
       play: slide({
         ctl: (s) => [s ? { k: "x", lab: "x", min: -0.5, max: 8, step: 0.5 } : { k: "x", lab: "x", min: -3, max: 2.5, step: 0.5 }],
@@ -472,7 +472,7 @@
           return graph({ xr: s ? [-0.7, 8.3] : [-3.3, 2.8], yr: s ? [-0.15, 0.75] : [-3.2, 6.6], gx: s ? 1 : 0.5, lx: s ? 2 : 1, gy: s ? 0.1 : 1, ly: s ? 0.2 : 2, H: 210, fns: [{ f }], segs: [[x - w, f(x) - w * m, x + w, f(x) + w * m, Math.abs(m) < 1e-12 ? "f-accent" : "f-line", 2.6]], pts: [[x, f(x), "", "f-dot"]], lab: "courbe et tangente au point choisi" }); },
         out: (st, s) => { const x = st.x, m = s ? x * (2 - x) * Math.exp(-x) : (x - 1) * Math.exp(x), sgn = Math.abs(m) < 1e-12 ? 0 : Math.sign(m);
           return (s ? "g'(x) = 2x·e⁻ˣ − x²·e⁻ˣ = x(2 − x)·e⁻ˣ" : "f'(x) = 1·eˣ + (x − 2)·eˣ = (x − 1)·eˣ") + "<br>En x = " + nb(x) + " : " + (s ? "x(2 − x) = " + nb(x * (2 - x)) : "x − 1 = " + nb(x - 1)) + " et " + (s ? "e⁻ˣ" : "eˣ") + " > 0, donc la dérivée est <b>" + (sgn > 0 ? "positive : la courbe monte" : sgn < 0 ? "négative : la courbe descend" : "nulle : tangente horizontale") + "</b>"; },
-        goal: [(st) => (st.x === 1 ? "f'(x) = (x − 1)·eˣ passe de − à + en 1 (eˣ > 0 ne change pas le signe) : minimum f(1) = −e ≈ −2,72." : ""),
+        goal: [(st) => (st.x === 1 ? "\\(f'(x) = (x - 1) \\cdot e^x\\) passe de − à + en 1 \\((e^x > 0\\) ne change pas le signe) : minimum \\(f(1) = -e \\approx -2{,}72\\)." : ""),
           (st) => (st.x === 2 ? "g' = x(2 − x)·e⁻ˣ passe de + à − en 2 : maximum local g(2) = 4e⁻² ≈ 0,54. Plus loin, g descend vers 0." : "")],
         miss: (st, s) => (s && st.x === 0 ? "Tangente horizontale, mais g' passe de − à + : c'est un minimum (g(0) = 0). Cherche le maximum." : s ? "Le signe de g' est celui de x(2 − x)." : "Le signe de f' est celui de x − 1."),
         ask: [{ q: "h(x) = (x + 3)·eˣ. Tape l'abscisse de son minimum.", ans: -4, ok: "h'(x) = eˣ + (x + 3)·eˣ = (x + 4)·eˣ, nulle en x = −4, où elle passe de − à +.", no: "Dérive le produit, mets eˣ en évidence, puis cherche le zéro de l'autre facteur." },
@@ -484,8 +484,8 @@
         exemple: ["\\(y' = ky\\), \\(y(0) = 3\\), \\(y(2) = 3e\\) : \\(e^{2k} = e\\), \\(k = \\frac{1}{2}\\).", "\\(T' = -0{,}5T + 10\\) : équilibre \\(T = 20\\) °C.", "\\(y' = -2y + 6\\), \\(y(0) = 1\\) : \\(y = 3 - 2e^{-2x}\\)."],
         piege: "Dans \\(y' = ay + b\\), \\(C = y(0) + \\frac{b}{a}\\), pas \\(y(0)\\) : on fixe \\(C\\) avec la condition initiale, sur la solution complète." },
       predict: { q: "Laquelle de ces fonctions vérifie y' = 2y ?", choices: ["y = e²ˣ", "y = x²", "y = 2eˣ"], good: 0,
-        why: "(e²ˣ)' = 2e²ˣ = 2y. Pour y = x², y' = 2x ≠ 2x² ; pour y = 2eˣ, y' = 2eˣ = y, pas 2y." },
-      defis: ["y' = ky avec y(0) = 3. Règle k pour que la solution y = 3e^{kx} passe par le point P(2 ; 3e) ≈ (2 ; 8,15).", "Refroidissement d'un café : \\(T' = -0{,}5 \\cdot T + b\\), avec \\(T(0) = 90\\) °C. Règle b pour que la température se stabilise à 20 °C."],
+        why: "\\((e^{2x})' = 2e^{2x} = 2y\\). Pour \\(y = x^2\\), \\(y' = 2x \\neq 2x^2\\) ; pour \\(y = 2e^x\\), \\(y' = 2e^x = y\\), pas \\(2y\\)." },
+      defis: ["\\(y' = ky\\) avec \\(y(0) = 3\\). Règle \\(k\\) pour que la solution \\(y = 3e^{kx}\\) passe par le point \\(P(2\\,;\\,3e) \\approx (2\\,;\\,8{,}15)\\).", "Refroidissement d'un café : \\(T' = -0{,}5 \\cdot T + b\\), avec \\(T(0) = 90\\) °C. Règle b pour que la température se stabilise à 20 °C."],
       play: slide({
         ctl: (s) => [s ? { k: "b", lab: "b", min: 0, max: 20 } : { k: "k", lab: "k", min: -1, max: 1.5, step: 0.1 }],
         init: (s) => (s ? { b: 4 } : { k: 1 }),
@@ -540,7 +540,7 @@
       predict: { q: "La courbe de \\(f(x) = |x|\\) a une pointe en 0. Est-elle dérivable en 0 ?", choices: ["non : les pentes à gauche (−1) et à droite (1) diffèrent", "oui, car elle est continue", "oui, et \\(f'(0) = 0\\)"], good: 0,
         why: "f est continue en 0, mais ses deux demi-tangentes ont les pentes −1 et 1 : pas de tangente unique, pas de dérivée. Continue n'implique pas dérivable." },
       defis: ["\\(f(x) = x^2 - 6x + 1\\) sur \\([1 \\,;\\, 5]\\) : \\(f(1) = f(5)\\). Trouve \\(c\\) avec \\(f'(c) = 0\\) (Rolle).", "\\(f(x) = \\sqrt{x}\\) sur \\([1 \\,;\\, 9]\\) : trouve \\(c\\) où la tangente est parallèle à la corde (Lagrange)."],
-      play: toi(["f'(x) = 2x − 6 : résous f'(c) = 0", "Pente de la corde : (3 − 1) ÷ (9 − 1) = 1/4 ; résous 1 ÷ (2√c) = 1/4"],
+      play: toi(["\\(f'(x) = 2x - 6\\) : résous \\(f'(c) = 0\\)", "Pente de la corde : \\((3 - 1) \\div (9 - 1) = \\frac{1}{4}\\) ; résous \\(1 \\div (2\\sqrt{c}) = \\frac{1}{4}\\)"],
         [W(3, "2c − 6 = 0, donc c = 3 : le sommet de la parabole, entre 1 et 5."), W(4, "1 ÷ (2√c) = 1/4 donne √c = 2, donc c = 4, qui n'est pas le milieu (5) de l'intervalle.")]),
     },
     pvect: {
