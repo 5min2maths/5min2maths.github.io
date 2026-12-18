@@ -6,7 +6,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt) ; ETAT intégral au 17.12 (file
 détaillée du 11–13.12, décisions du 13.12 soir, journal du 11 au 16.12) : `tools/archive/ETAT_archive_17-12.md`.
 
-Dernière mise à jour : 17.12.2026 (/contenu : vrais N3 de la 9e).
+Dernière mise à jour : 18.12.2026 (/contenu : correctifs robot et lecture 9e ch. 2).
 
 - **16.12 (enseignant) : notions reprises d'une année antérieure : PAS de départ forcé au niveau 3** ; l'élève monte les niveaux naturellement (un élève de 11e qui ne maîtrise pas une compétence de 10e doit pouvoir la reprendre à la base). Moteur inchangé.
 - **17.12 (enseignant, « ok pour tes recos ») : recos de la nuit VALIDÉES** (plafonds N1 10e, sci 11e, decdiv/ordgr, leçons mortes retirées, ref_co ≥ 3 formes au N1, « verifier » N1 → N2 en 9e) ; remédiation même forme ; indices N3 9e (deccomp, tradexpr, prio) ; ordgr 10e N3 vrais problèmes ; fctlec 9e : graphiques gardés au N3 ; rampe en cm au mm près gardée ; question d'essai de l'accueil (≈ 12–15 Ko) APRÈS la publication du 18.12 ; CSS inutilisé : non.
@@ -124,6 +124,10 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 18.12 (/contenu correctifs du matin, agent/contenu, MUST 3 et 8) : **PRÊT À FUSIONNER** (4 commits sur 21d9a1f7). Robot : isocèle 9e dessiné fidèle
+  (minimum de 76° retiré ; « pas à l'échelle » sous 40°), angle au centre en arc seul, étiquettes d'angle hors des traits, f2formes k ≠ ±1 ; sonde 54 angles faux → 0.
+  Lecture 9e ch. 2 n° 1–9 : are (Retiens, défi, indices), N3 copiés retirés + largeur-ha, indices par forme, pièges qui nomment l'erreur, camion, Retiens ulong/uvol.
+  Refs suisse 12 / France 2 voulues ; 9e 1'137/1'138 Ko ; suite 131 VERTE (act_9a corrigé ensuite, vert). Reste : indices de 11 notions 9e. contenu_correctifs_18-12.md.
 - 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : FUSIONNÉ (rebasé sur e696be6d). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
   (implication, lectgraph 0 → 3, graphique = données à chercher ; 8 notions 1–2 → 3), recalcul Python indépendant 2'072 tirages 0 écart (signe faux
   d'inv-milieu trouvé et corrigé) ; 4 pièges / indices voisins remis en formules ; refs suisse 16 voulues (10 notions cibles + f2 2e–4e,
