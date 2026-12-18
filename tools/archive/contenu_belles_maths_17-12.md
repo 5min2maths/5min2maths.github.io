@@ -103,10 +103,10 @@ Même détecteur, mêmes graines. « Avant » = base 8c1555da. Unité : cas (for
 - Suite complète (`tools/run_tests.sh`, 18.12) : **130 pages, aucun échec** ; enonces.html 264 s (sous la limite de 400 s).
 - Le premier passage de la suite a révélé 8 échecs, tous liés à la mise en formule :
   - **Trois vrais défauts, corrigés.** Ils étaient déjà là, mais invisibles pour les contrôles tant que les maths étaient en texte brut : des indices ou pièges qui donnaient la réponse (« l'entier suivant est n + 1 », « 2n et 2n + 2 », « Un carré a deux racines : 7 et −7 »). Ils nomment maintenant la méthode.
-  - **Filtre France 4e–3e.** « zéros → antécédents de 0 » ne reconnaissait pas « les zéros (\\(f(x) = 0\\)) » : il a été étendu.
-  - **Contrôles textuels adaptés à la notation `\\( \\)`, sans rien relâcher :**
+  - **Filtre France 4e–3e.** « zéros → antécédents de 0 » ne reconnaissait pas « les zéros (\(f(x) = 0\)) » : il a été étendu.
+  - **Contrôles textuels adaptés à la notation `\( \)`, sans rien relâcher :**
     - lot_26_11 : l'exposant `^2` est ignoré, comme `²` l'était ;
-    - lecture_11_3d : « × k^2 », « V \\times 3 » ;
-    - lecture_11_5 : choix « \\(5x + 8\\) » ;
-    - questions pyth11 : « 6 \\cdot 8 = 48 ».
-  - **Un faux positif connu, ajouté avec sa raison** (pas_a_pas_maches, litinterp compte-justes-prix). Les valeurs de test fixes \\(c = 3\\), \\(s = 2\\) coïncident avec le nombre d'expressions justes. Point à valider par l'enseignant.
+    - lecture_11_3d : « × k^2 », « V \times 3 » ;
+    - lecture_11_5 : choix « \(5x + 8\) » ;
+    - questions pyth11 : « 6 \cdot 8 = 48 ».
+  - **Un faux positif connu, ajouté avec sa raison** (pas_a_pas_maches, litinterp compte-justes-prix). Les valeurs de test fixes \(c = 3\), \(s = 2\) coïncident avec le nombre d'expressions justes. Point à valider par l'enseignant.
