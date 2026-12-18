@@ -710,7 +710,7 @@ const FRFIN = {}; // noms partagés entre les morceaux de ce fichier (build.py :
         return QN("On sait que " + M("0 \\leqslant I_n \\leqslant \\frac{1}{n + 1}") + " pour tout entier " + M("n") + ". À partir de quel entier " + M("n") + " l'encadrement garantit-il " + M("I_n \\leqslant " + N(s)) + " ?", n,
           M("\\frac{1}{n + 1} \\leqslant " + N(s) + " \\iff n + 1 \\geqslant " + N(rnd(1 / s, 6)) + " \\iff n \\geqslant " + n) + ". La suite " + M("(I_n)") + " tend vers 0 (théorème des gendarmes).",
           { ctx: "seuil", guide: [GR(M("\\frac{1}{" + N(s) + "}") + " ?", rnd(1 / s, 9), M(N(rnd(1 / s, 6))) + "."), GR(M("n") + " ?", n, M(n) + ".")],
-            traps: [TR(n + 1, "1/(n + 1) ≤ " + D(s) + " ⇔ n + 1 ≥ " + (n + 1) + ", donc n ≥ " + n + "."), TR(n - 1, "Pour n = " + (n - 1) + ", 1/(n + 1) = 1/" + n + " > " + D(s) + ".")] }); },
+            traps: [TR(n + 1, "\\(\\frac{1}{n + 1} \\le " + D(s) + " \\iff n + 1 \\ge " + (n + 1) + "\\), donc \\(n \\ge " + n + "\\)."), TR(n - 1, "Pour \\(n = " + (n - 1) + "\\), \\(\\frac{1}{n + 1} = \\frac{1}{" + n + "} > " + D(s) + "\\).")] }); },
     ],
   };
 
@@ -831,7 +831,7 @@ const FRFIN = {}; // noms partagés entre les morceaux de ce fichier (build.py :
       () => { const k = R.int(1, 4), s = pk([50, 100, 200, 500]), I = (n) => 1 / ((n + 1) * (n + 2)); let n0 = 0; while ((n0 + 1) * (n0 + 2) <= s) n0++;
         return PX("x-n-1-x-seuil", "Soit " + M("I_n = \\int_0^{\\,1} x^n(1 - x)\\,dx") + " (n ≥ 0).",
           [["a) " + M("I_{" + k + "}") + " (fraction)", I(k)], ["b) " + M("I_{" + (k + 1) + "}") + " (fraction)", I(k + 1)], ["c) Plus petit entier n tel que " + M("I_n < \\frac{1}{" + s + "}"), n0]],
-          ["\\(I_n = \\frac{1}{n + 1} - \\frac{1}{n + 2} = \\frac{1}{(n + 1)(n + 2)}\\).", "c) Il faut (n + 1)(n + 2) > " + s + "."],
+          ["\\(I_n = \\frac{1}{n + 1} - \\frac{1}{n + 2} = \\frac{1}{(n + 1)(n + 2)}\\).", "c) Il faut \\((n + 1)(n + 2) > " + s + "\\)."],
           "a) " + M("I_{" + k + "} = \\frac{1}{" + (k + 1) * (k + 2) + "}") + " ; b) " + M("I_{" + (k + 1) + "} = \\frac{1}{" + (k + 2) * (k + 3) + "}") + " ; c) " + M("(n + 1)(n + 2) > " + s) + " : pour " + M("n = " + (n0 - 1)) + ", " + M(n0 * (n0 + 1) + " \\leqslant " + s) + " ; pour " + M("n = " + n0) + ", " + M((n0 + 1) * (n0 + 2) + " > " + s) + ". Donc " + M("n = " + n0) + "."); },
       () => { const a = R.int(1, 3), k = R.int(1, 4), I = (n) => a / (n + 1) + 1 / (n + 2), Is = (n) => fr(a * (n + 2) + n + 1, (n + 1) * (n + 2)), ex = a === 1 ? "1 + x" : a + " + x";
         return PX("x-n-a-plus-x", "Soit " + M("I_n = \\int_0^{\\,1} x^n(" + ex + ")\\,dx") + " (n ≥ 0).",

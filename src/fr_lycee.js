@@ -397,7 +397,7 @@
         return QSet("Résous " + M("e^{x^2} = e^{" + pol([s, -pr], "x") + "}") + ". Donne les solutions séparées par « ; ».", [p, q],
           M("x^2 = " + pol([s, -pr], "x") + " \\iff " + pol([1, -s, pr], "x") + " = 0 \\iff (x " + (p < 0 ? "+ " + -p : "- " + p) + ")(x " + (q < 0 ? "+ " + -q : "- " + q) + ") = 0") + " : " + M("x = " + p) + " ou " + M("x = " + q) + ".",
           { ctx: "equation-carre", guide: [GX("Équation du second degré obtenue (" + M("\\dots = 0") + ") : membre de gauche ?", polE([1, -s, pr], "x"), M(pol([1, -s, pr], "x")) + "."), GSet("Solutions ?", [p, q], M(p) + " et " + M(q) + ".")],
-            traps: [{ s: [-p, -q], m: "Vérifie les signes : (x − a) s'annule en a." }, { s: [s], m: "C'est une équation du second degré : deux solutions." }] }); },
+            traps: [{ s: [-p, -q], m: "Vérifie les signes : \\((x - a)\\) s'annule en \\(a\\)." }, { s: [s], m: "C'est une équation du second degré : deux solutions." }] }); },
       () => { const a = nz(-6, 6), up = R.rand() < 0.5, k = pk([1, 2, 3]), op = pk([">", ">=", "<", "<="]), ivs = [ivOf(up ? op : FLIP[op], a)];
         const fx = (up ? "(x " + (a < 0 ? "+ " + -a : "- " + a) + ")" : "(" + N(a) + " - x)") + "e^{" + (k === 1 ? "" : k) + "x}";
         return QS("Résous " + M(fx + " " + OPT[op] + " 0") + ". Donne l'ensemble des solutions.", ivs,
@@ -469,7 +469,7 @@
         return QN("On sait que " + M("\\lVert \\vec{u} \\rVert = " + a) + ", " + M("\\lVert \\vec{v} \\rVert = " + b) + " et " + M("\\vec{u} \\cdot \\vec{v} = " + N(p)) + ". Calcule " + M("\\lVert \\vec{u} + \\vec{v} \\rVert^2") + ".", v,
           M("\\lVert \\vec{u} + \\vec{v} \\rVert^2 = \\lVert \\vec{u} \\rVert^2 + 2\\,\\vec{u} \\cdot \\vec{v} + \\lVert \\vec{v} \\rVert^2 = " + a * a + " + " + NP(2 * p) + " + " + b * b + " = " + v) + ".",
           { ctx: "norme-somme", guide: [GS(M("2\\,\\vec{u} \\cdot \\vec{v}") + " = ?", 2 * p, M(N(2 * p)) + "."), GS(M("\\lVert \\vec{u} + \\vec{v} \\rVert^2") + " = ?", v, M(v) + ".")],
-            traps: [TR(a * a + b * b + p, "Comme (a + b)² : le double produit est 2 u·v."), TR(a * a + b * b, "Les vecteurs ne sont pas orthogonaux : il reste 2 u·v."), TR((a + b) ** 2, "Il faut le produit scalaire, pas le produit des normes.")] }); },
+            traps: [TR(a * a + b * b + p, "Comme \\((a + b)^2\\) : le double produit est \\(2\\,\\vec{u} \\cdot \\vec{v}\\)."), TR(a * a + b * b, "Les vecteurs ne sont pas orthogonaux : il reste \\(2\\,\\vec{u} \\cdot \\vec{v}\\)."), TR((a + b) ** 2, "Il faut le produit scalaire, pas le produit des normes.")] }); },
       () => { const a = R.int(2, 6), b = R.int(2, 6), p = nz(-10, 10), k = pk([2, 3]), v = a * a + (k - 1) * p - k * b * b;
         return QN("On sait que " + M("\\lVert \\vec{u} \\rVert = " + a) + ", " + M("\\lVert \\vec{v} \\rVert = " + b) + " et " + M("\\vec{u} \\cdot \\vec{v} = " + N(p)) + ". Calcule " + M("(\\vec{u} + " + k + "\\vec{v}) \\cdot (\\vec{u} - \\vec{v})") + ".", v,
           "On développe : " + M("\\vec{u} \\cdot \\vec{u} - \\vec{u} \\cdot \\vec{v} + " + k + "\\,\\vec{v} \\cdot \\vec{u} - " + k + "\\,\\vec{v} \\cdot \\vec{v} = " + a * a + " + " + (k - 1) + X + NP(p) + " - " + k + X + b * b + " = " + N(v)) + ".",
@@ -655,12 +655,12 @@
         return QN("Pour tout entier naturel " + M("n") + ", " + M("u_n = " + N(l) + " + " + cc + X + N(q) + "^n") + ". La suite tend vers " + M(N(l)) + ". À partir de quel rang " + M("n") + " a-t-on " + M("u_n - " + NP(l) + " < " + N(eps)) + " ?", n,
           "On cherche le plus petit " + M("n") + " tel que " + M(cc + X + N(q) + "^n < " + N(eps)) + " (calculatrice, tableur ou boucle) : " + M(cc + X + N(q) + "^{" + (n - 1) + "} \\approx " + N(rnd(cc * q ** (n - 1), 5))) + " et " + M(cc + X + N(q) + "^{" + n + "} \\approx " + N(rnd(cc * q ** n, 5))) + " : " + M("n = " + n) + ".",
           { ctx: "seuil-limite", guide: [GR("L'écart " + M("u_n - " + NP(l)) + " vaut " + M(cc + X + N(q) + "^n") + ". Que vaut-il pour " + M("n = 10") + " (au millième) ?", cc * q ** 10, M("\\approx " + N(rnd(cc * q ** 10, 3))) + ".", 0.001), GS("Plus petit " + M("n") + " ?", n, M(n) + ".")],
-            traps: [TR(n - 1, "Pour n = " + (n - 1) + ", l'écart vaut encore environ " + dTxt(rnd(cc * q ** (n - 1), 5)) + "."), TR(n + 1, "Pour n = " + n + ", c'est déjà vrai.")] }); },
+            traps: [TR(n - 1, "Pour \\(n = " + (n - 1) + "\\), l'écart vaut encore environ " + dTxt(rnd(cc * q ** (n - 1), 5)) + "."), TR(n + 1, "Pour \\(n = " + n + "\\), c'est déjà vrai.")] }); },
       () => { const c = pk([3, 4, 5]), a = R.int(2, c - 1), b = nz(-5, 6), v = b * c; if (Math.abs(b) === 1 && false) return null;
         return QN("Détermine la limite de " + M("u_n = \\frac{" + a + "^n" + (b < 0 ? " - " + N(-b) : " + " + N(b)) + X + c + "^{n+1}}{" + c + "^n}") + ".", v,
           M("u_n = \\left(\\frac{" + a + "}{" + c + "}\\right)^n" + sg(b) + X + c) + " ; comme " + M("0 < \\frac{" + a + "}{" + c + "} < 1") + ", le premier terme tend vers 0 : " + M("\\lim u_n = " + N(v)) + ".",
           { ctx: "croissance-comparee", guide: [GS("Limite de " + M("\\left(\\frac{" + a + "}{" + c + "}\\right)^n") + " ?", 0, M(0) + "."), GS(M(c + "^{n+1}") + " divisé par " + M(c + "^n") + " ?", c, M(c) + "."), GS(M("\\lim u_n") + " = ?", v, M(N(v)) + ".")],
-            traps: [TR(b, M(c + "^{n+1} / " + c + "^n = " + c) + " : il reste un facteur " + c + "."), TR(v + 1, "(" + a + "/" + c + ")ⁿ tend vers 0, pas vers 1.")] }); },
+            traps: [TR(b, M(c + "^{n+1} / " + c + "^n = " + c) + " : il reste un facteur " + c + "."), TR(v + 1, "\\(\\left(\\frac{" + a + "}{" + c + "}\\right)^n\\) tend vers 0, pas vers 1.")] }); },
     ],
   };
 
@@ -738,7 +738,7 @@
         ["\\(u_n = n^2 - 3\\) : \\(u_4 = 16 - 3 = 13\\).", "\\(u_0 = 2\\), \\(u_{n+1} = 3u_n - 1\\) : \\(u_1 = 5\\), \\(u_2 = 14\\), \\(u_3 = 41\\).", "\\(u_n = n^2\\) : \\(u_{n+1} - u_n = 2n + 1 > 0\\), la suite est croissante."],
         "\\(u_{n+1}\\) n'est pas \\(u_n + 1\\) : c'est le terme suivant. Et \\(u_3\\) se calcule à partir de \\(u_2\\), pas directement depuis \\(u_0\\)."] },
     { id: "suitearith", theme: "fa", label: "Suites arithmétiques", ex: "u_n = u_0 + nr", FR: [11, 1], g: SA,
-      hint: "On ajoute la raison r à chaque rang : u(n) = u(0) + n r, ou u(n) = u(1) + (n − 1) r. Deux termes connus : r = écart ÷ nombre de pas.",
+      hint: "On ajoute la raison r à chaque rang : \\(u(n) = u(0) + nr\\), ou \\(u(n) = u(1) + (n - 1)r\\). Deux termes connus : \\(r\\) = écart ÷ nombre de pas.",
       comps: ["Terme général, raison", "Retrouver u(0), le rang, la formule ; modéliser", "Seuil, comparer deux évolutions, système"],
       lesson: ["Suites arithmétiques", "Une suite arithmétique augmente (ou diminue) toujours de la même quantité : la raison \\(r\\).",
         "\\(u_{n+1} = u_n + r\\). Terme général : \\(u_n = u_0 + nr\\), et plus généralement \\(u_n = u_p + (n - p)r\\). Si \\(r > 0\\) la suite est croissante, si \\(r < 0\\) décroissante. Les points \\((n \\,;\\, u_n)\\) sont alignés : c'est le pendant discret d'une fonction affine.",
