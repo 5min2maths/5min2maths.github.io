@@ -95,7 +95,7 @@ const RECALC_FR = (() => {
     if (/[^-+*/().\sMathsincoPIx\d]/.test(e)) return null; try { return Math.round(new Function("x", "return " + e)(x) * 1e9) / 1e9; } catch (er) { return null; } });
   DF("trigrad", /rayon de (\d+) m et son centre est à (\d+) m du sol\. .*?θ = (\d*)π\/(\d+)\./, (g, lab) => { const R0 = nn(g[0]), H = nn(g[1]), th = ((g[2] ? +g[2] : 1) * Math.PI) / +g[3];
     /* nacelle en (R cos θ ; H + R sin θ), repère au pied de la roue */ const P = (t) => [R0 * Math.cos(t), H + R0 * Math.sin(t)];
-    return /^a\) Hauteur/.test(lab) ? P(th)[1] : /horizontale/.test(lab) ? P(th)[0] : /tourné de π\/2/.test(lab) ? P(th + Math.PI / 2)[1] : null; });
+    return /^a\) Hauteur/.test(lab) ? P(th)[1] : /horizontale/.test(lab) ? P(th)[0] : /encore tourné de (?:π\/2|.*\\frac\{\\pi\}\{2\}|\(?π\)? ?\/ ?\(?2\)?)/.test(lab) ? P(th + Math.PI / 2)[1] : null; });
   DF("trigrad", new RegExp("x = (−?)(\\d+)π\\/(\\d+)\\." + E), (g, lab) => { const d = +g[2]; let t = ((g[0] ? -1 : 1) * +g[1] * Math.PI) / d; while (t > Math.PI + 1e-9) t -= 2 * Math.PI; while (t <= -Math.PI + 1e-9) t += 2 * Math.PI;
     return /valeur de n/.test(lab) ? Math.round((t * d) / Math.PI) : /cos² x/.test(lab) ? Math.round(Math.cos(t) ** 2 * 1e9) / 1e9 : /degrés/.test(lab) ? r6((t * 180) / Math.PI) : null; });
 
@@ -114,7 +114,7 @@ const RECALC_FR = (() => {
     if ((m = /pour rayon (\d+) cm ; son aire s'écrit k × π/.exec(lab))) { const r = nn(m[1]); return (Math.PI * r * r) / Math.PI; }
     if ((m = /^a\) Solution de (.+) = (.+)$/.exec(lab))) { const A = linv(m[1]), B = linv(m[2]); if (!A || !B) return null; const h = (x) => A(x) - B(x), s = h(1) - h(0); return s ? -h(0) / s : NaN; }
     if ((m = /augmente de (\d+) %, puis baisse de (\d+) %\. Taux/.exec(lab))) { const [p, q] = m.slice(1).map(nn); let v = 100; v += (v * p) / 100; v -= (v * q) / 100; return v - 100; }
-    if ((m = /^c\) Image de (−?\d+) par la fonction f\(x\) = (−?\d*)x²(?: ([+−]) (\d+))?$/.exec(lab))) { const x = nn(m[1]), a = m[2] === "" ? 1 : m[2] === "−" ? -1 : nn(m[2]), b = m[3] ? (m[3] === "−" ? -1 : 1) * nn(m[4]) : 0; return a * x * x + b; }
+    if ((m = /^c\) Image de (−?\d+) par la fonction f\(x\) = (−?\d*)x²(?: ([+−]) (\d+))?$/.exec(lab.replace(/\\[()]/g, "").replace(/\^2/g, "²").replace(/ - /g, " − ").replace(/-(?=\d)/g, "−")))) { const x = nn(m[1]), a = m[2] === "" ? 1 : m[2] === "−" ? -1 : nn(m[2]), b = m[3] ? (m[3] === "−" ? -1 : 1) * nn(m[4]) : 0; return a * x * x + b; }
     return null; });
 
   /* ======================= tabvar (2nde) : solutions comptées par balayage du tracé affine par morceaux ======================= */
