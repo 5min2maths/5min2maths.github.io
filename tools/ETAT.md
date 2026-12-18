@@ -126,7 +126,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 18.12 nuit (/contenu belles maths PHASE 2, agent/contenu) : PRÊT À FUSIONNER (commits par lot : France / partagés / 3e–4e C et MP / détecteur).
   Cas FR 6e 9 → 0, 5e 32 → 0, 4e 41 → 0, 3e 76 → 1, 2nde 113 → 3, 1re 385 → 149, Tle 807 → 299 ; 3e C 395 → 128, 4e C 640 → 219 ; MP 1–4 20/47/140/252 → 1/5/10/20.
   Strictes en plus : FR 6e → 2nde, MP 1–2 (section maths_texte, qui compte aussi 3e–4e C et MP) ; testeur 96'480 questions, 0 réponse changée ; 2'010 formules
-  MathJax 0 erreur ; refs suisse 238 / France 225 régénérées (voulu ; la suisse de master venait d'un seul côté de la fusion a788dc97, réalignée). Reste : chaînes des générateurs d'analyse (ch3c/4c_ana, defis, riche_col34), geocomb (ch1c_geo, après /entretien). contenu_belles_maths2_18-12.md.
+  MathJax 0 erreur ; refs suisse 238 / France 225 régénérées (voulu ; la suisse de master venait d'un seul côté de la fusion a788dc97, réalignée). Reste : chaînes des générateurs d'analyse (ch3c/4c_ana, defis, riche_col34), geocomb (ch1c_geo, après /entretien). Suite 131 VERTE (oracles recalcul_fr adaptés aux libellés TeX). contenu_belles_maths2_18-12.md.
 - 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : FUSIONNÉ. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
   solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
   notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse

@@ -117,3 +117,4 @@ FR 6e → 2nde, MP 1 et MP 2. La section compte aussi 3e C, 4e C et MP 1–4, sa
   - La fusion avait écarté les régénérations des figures 10e et des attributs 10e (grandmanq, polyreg, angtri, vitesse, racenc…).
   - Elle est réalignée sur le code ici.
 - Poids : 9e 1'136 Ko (reste 2, inchangé), 10e 1'345 Ko (reste 3), toutes les classes sous leur plafond.
+- Suite complète (131 pages, rebasée sur 11f0f74f) : verte après adaptation de `tests/recalc_oracles_fr.js` (trigrad « encore tourné de π/2 » et autodnb « f(x) = ax² + b » écrits en TeX : 102 + 18 questions non reconnues, aucune réponse fausse). recalcul_fr : 7'650/7'650 recalculées, 0 désaccord.
