@@ -1242,7 +1242,7 @@ VA("domaine", 2,
       const neg = ts.filter((t) => t < 0).sort((x, y) => y - x);
       return QS("Cinq relevés de température, faits à 6 h dans un village de montagne : " + ts.map((t) => M(t) + " °C").join(" ; ") + ". Quelle est la température la plus " + (hot ? "haute" : "basse") + " (en °C) ?", v,
         "Dans l'ordre croissant : " + M(s.join(" < ")) + ". La plus " + (hot ? "haute" : "basse") + " : " + M(v) + " °C.",
-        { ctx: "v27-releves", shownOk: true, traps: [TRAP(hot ? s[0] : s[4], "C'est la plus " + (hot ? "basse" : "haute") + "."), TRAP(hot ? NaN : neg[0], "Parmi les températures négatives, la plus basse est la plus loin de zéro : " + s[0] + " °C.")],
+        { ctx: "v27-releves", shownOk: true, traps: [TRAP(hot ? s[0] : s[4], "C'est la plus " + (hot ? "basse" : "haute") + "."), TRAP(hot ? NaN : neg[0], "Parmi les températures négatives, la plus basse est la plus loin de zéro : compare leurs distances à zéro.") /* 18.12 : le message donnait la réponse */],
           guide: hot ? [GS("Les températures positives sont plus hautes que les négatives. La plus haute ?", v, M(v) + " °C.")] : [GS("La plus basse est négative, et la plus loin de zéro. Laquelle ?", v, M(v) + " °C.")] }); },
   );
 

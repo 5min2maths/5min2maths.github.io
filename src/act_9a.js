@@ -152,25 +152,26 @@
     // ---------- 2. Unités et mesures ----------
     ulong: {
       predict: { q: "2,4 km = … m ?", choices: ["24 m", "240 m", "2'400 m"], good: 2, why: "1 km = 1'000 m : 2,4 km = 2,4 · 1'000 = 2'400 m. Vers une unité plus petite, le nombre grandit." },
-      defis: ["Un sentier mesure 3,25 km. Combien de mètres ?", "Une fourmi mesure 8 mm. Combien de centimètres ?", "Un camion porte 2,3 t de sable et 850 kg de gravier. Masse totale (en kg) ?"],
+      defis: ["Un sentier mesure 3,25 km. Combien de mètres ?", "Une fourmi mesure 8 mm. Combien de centimètres ?", "Un camion porte 2,3 t de sable et 850 kg de gravier. Masse totale (en t) ?"], /* 18.12 (lecture critique, n° 5) : masse vers une unité plus grande */
       play: hunt({ ask: true, label: "Ta réponse",
-        blank: (s) => s < 2 ? tab(LEN, null, s ? 5 : 3, s ? "réponse en cm" : "réponse en m") : tab(MAS, null, 3, "réponse en kg"),
-        show: (x, s) => [tab(LEN, x, 3, "3,25 km = 3 km + 250 m" + prop(x, "m")), tab(LEN, x, 5, "1 cm = 10 mm" + prop(x, "cm")), tab(MAS, x, 3, "2,3 t = 2'300 kg, puis + 850" + prop(x, "kg"))][s],
-        wins: [W(3250, "3,25 · 1'000 = 3'250 m."), W(0.8, "8 mm = 8 ÷ 10 = 0,8 cm : vers une unité plus grande, on divise."), W(3150, "2300 + 850 = 3'150 kg : on additionne dans la même unité.")] }),
+        blank: (s) => s < 2 ? tab(LEN, null, s ? 5 : 3, s ? "réponse en cm" : "réponse en m") : tab(MAS, null, 0, "réponse en t"),
+        show: (x, s) => [tab(LEN, x, 3, "3,25 km = 3 km + 250 m" + prop(x, "m")), tab(LEN, x, 5, "1 cm = 10 mm" + prop(x, "cm")), tab(MAS, x, 0, "850 kg = 0,85 t, puis + 2,3" + prop(x, "t"))][s],
+        wins: [W(3250, "3,25 · 1'000 = 3'250 m."), W(0.8, "8 mm = 8 ÷ 10 = 0,8 cm : vers une unité plus grande, on divise."), W(3.15, "850 kg = 0,85 t (1 t = 1'000 kg, on divise) ; 2,3 + 0,85 = 3,15 t : on additionne dans la même unité.")] }),
+      retiens: { regle: "Vers une unité plus petite, on multiplie ; vers une unité plus grande, on divise. Longueurs : \\(1\\ \\text{km} = 1000\\ \\text{m}\\), \\(1\\ \\text{m} = 100\\ \\text{cm} = 1000\\ \\text{mm}\\). Masses : \\(1\\ \\text{t} = 1000\\ \\text{kg}\\), \\(1\\ \\text{kg} = 1000\\ \\text{g}\\), \\(1\\ \\text{g} = 1000\\ \\text{mg}\\).", exemple: ["\\(750\\ \\text{g} = 0{,}75\\ \\text{kg} = 0{,}00075\\ \\text{t}\\)", "\\(45\\ \\text{mm} = 4{,}5\\ \\text{cm}\\)"], piege: "Avant d'additionner ou de comparer des mesures, mets-les dans la même unité." } /* 18.12 (lecture critique 9e ch. 2, n° 5) */,
     },
     uaire: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "D'une unité d'aire à la suivante : \\(\\cdot\\,100\\). \\(1\\ \\text{m}^2 = 100\\ \\text{dm}^2 = 10'000\\ \\text{cm}^2\\). \\(1\\ \\text{ha} = 10'000\\ \\text{m}^2\\)." },
+      retiens: { regle: "D'une unité d'aire à la suivante : \\(\\cdot\\,100\\). \\(1\\ \\text{m}^2 = 100\\ \\text{dm}^2 = 10'000\\ \\text{cm}^2\\). Pour les terrains : \\(1\\ \\text{a} = 100\\ \\text{m}^2\\) (un carré de 10 m de côté) et \\(1\\ \\text{ha} = 100\\ \\text{a} = 10'000\\ \\text{m}^2\\).", exemple: ["Un jardin de \\(12{,}5\\) m sur \\(8\\) m : \\(100\\ \\text{m}^2 = 1\\ \\text{a}\\)."] /* 18.12 (lecture critique 9e ch. 2, n° 1) : l'are, demandé par les questions */ },
       predict: { q: "1 m² = … cm² ?", choices: ["100 cm²", "1'000 cm²", "10'000 cm²"], good: 2, why: "Un carré de 1 m de côté, c'est 100 cm sur 100 cm : 100 · 100 = 10'000 carrés de 1 cm²." },
-      defis: ["Une feuille A4 mesure environ 6,2 dm². Combien de cm² ?", "Un appartement mesure 85 m². Combien de dm² ?", "Un champ mesure 3,5 ha. Combien de m² ?"],
+      defis: ["Une feuille A4 mesure environ 6,2 dm². Combien de cm² ?", "Un jardin mesure 850 m². Combien d'ares ?", "Un champ mesure 3,5 ha. Combien de m² ?"], /* 18.12 (lecture critique, n° 1) : l'are présenté */
       play: hunt({ ask: true, label: "Ta réponse",
         blank: () => sq10(),
-        show: (x, s) => sq10() + plain(["1 dm² = 10 · 10 cm²", "1 m² = 10 · 10 dm²", "1 ha = carré de 100 m sur 100 m"][s] + prop(x)),
-        wins: [W(620, "6,2 · 100 = 620 cm² : d'une unité d'aire à la suivante, · 100."), W(8500, "85 · 100 = 8'500 dm²."), W(35000, "3,5 · 10'000 = 35'000 m².")] }),
+        show: (x, s) => sq10() + plain(["1 dm² = 10 · 10 cm²", "1 a = carré de 10 m sur 10 m = 100 m²", "1 ha = carré de 100 m sur 100 m"][s] + prop(x)),
+        wins: [W(620, "6,2 · 100 = 620 cm² : d'une unité d'aire à la suivante, · 100."), W(8.5, "850 ÷ 100 = 8,5 a : 1 a = 100 m², vers une unité plus grande on divise."), W(35000, "3,5 · 10'000 = 35'000 m².")] }),
     },
     uvol: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
-      retiens: { regle: "Capacités : \\(1\\ \\text{L} = 10\\ \\text{dL} = 100\\ \\text{cL} = 1000\\ \\text{mL}\\). Un cube de 1 dm de côté contient 1 L : \\(1\\ \\text{dm}^3 = 1\\ \\text{L}\\).", exemple: ["\\(75\\ \\text{cL} = 750\\ \\text{mL}\\)", "\\(4{,}5\\ \\text{L} = 450\\ \\text{cL}\\), et \\(450 : 15 = 30\\) verres"], piege: "Mets les deux mesures dans la même unité avant de diviser : \\(4{,}5\\ \\text{L} = 450\\ \\text{cL}\\)." },
+      retiens: { regle: "Capacités : \\(1\\ \\text{L} = 10\\ \\text{dL} = 100\\ \\text{cL} = 1000\\ \\text{mL}\\) ; \\(1\\ \\text{kL} = 1000\\ \\text{L}\\). Un cube de 1 dm de côté contient 1 L : \\(1\\ \\text{dm}^3 = 1\\ \\text{L}\\), et \\(1\\ \\text{m}^3 = 1000\\ \\text{dm}^3 = 1000\\ \\text{L}\\)." /* 18.12 (lecture critique 9e ch. 2, n° 5) : m³ et kL, demandés par les questions */, exemple: ["\\(75\\ \\text{cL} = 750\\ \\text{mL}\\)", "\\(4{,}5\\ \\text{L} = 450\\ \\text{cL}\\), et \\(450 \\div 15 = 30\\) verres"], piege: "Mets les deux mesures dans la même unité avant de diviser : \\(4{,}5\\ \\text{L} = 450\\ \\text{cL}\\)." },
       predict: { q: "Un cube de 1 dm de côté, rempli d'eau, contient…", choices: ["1 L", "1 dL", "10 L"], good: 0, why: "1 dm³ = 1 L : c'est la définition du litre. Une brique de lait de 1 L est presque un cube de 1 dm de côté." },
       defis: ["Une bouteille contient 75 cL. Combien de mL ?", "Un aquarium a un volume de 0,12 m³. Combien de litres ?", "Combien de verres de 15 cL remplit-on avec un bidon de 4,5 L ?"],
       play: hunt({ ask: true, label: "Ta réponse",
