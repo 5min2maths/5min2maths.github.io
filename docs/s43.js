@@ -113,7 +113,7 @@ traps:[TR(T/ a,"Tu as trouvé p + b : retire encore "+p+"."),TR(T-p,a===1?"Véri
 return QX("Soit "+ftex(cs)+". Simplifie le taux de variation moyen entre "+M(x0)+" et "+M(x0+" + h")+" (avec "+M("h \\neq 0")+") : "+M("\\frac{f("+x0+" + h) - f("+x0+")}{h}")+".",tp([a,m],"h"),
 M("f("+x0+" + h) - f("+x0+") = "+P2([a,m,0],"h"))+", donc le taux vaut "+M(P2([a,m],"h"))+".",
 {ctx:"quotient-h",guide:[GX("Développe et réduis "+M("f("+x0+" + h) - f("+x0+")")+" (en fonction de "+M("h")+").",tp([a,m,0],"h"),M(P2([a,m,0],"h"))+"."),GX("Divise par "+M("h")+".",tp([a,m],"h"),M(P2([a,m],"h"))+".")],
-traps:[TX(tp([a,m,0],"h"),"Il reste à diviser par h."),TX(tp([a,2*a*x0],"h"),"Le terme "+b+"x de f compte aussi : il donne "+b+" dans le taux."),TX(tp([1,m],"h"),"Le coefficient de h² dans la différence est "+a+".")]});},
+traps:[TX(tp([a,m,0],"h"),"Il reste à diviser par h."),TX(tp([a,2*a*x0],"h"),"Le terme "+b+"x de f compte aussi : il donne "+b+" dans le taux."),TX(tp([1,m],"h"),"Le coefficient de \\(h^2\\) dans la différence est "+a+".")]});},
 ()=>{const a=pk([0.02,0.05,0.1,0.04]),b=R.int(8,20),F=R.int(5,15)*100,q1=R.int(5,20)*10,q2=q1+R.int(2,6)*10,C=(q)=>r6(a*q*q+b*q+F),t=r6(a*(q1+q2)+b),it=pk([["bougies","bougie"],["pots de confiture","pot"],["coques de téléphone","coque"],["mugs imprimés","mug"]]);
 return QN("Un atelier fabrique "+M("q")+" "+it[0]+" par jour pour un coût "+M("C(q) = "+nb(a)+"q^2 + "+b+"q + "+nb(F))+" (en CHF). Quand la production passe de "+M(q1)+" à "+M(q2)+" "+it[0]+", quel est le taux de variation moyen du coût (en CHF par "+it[1]+") ?",t,
 M("\\frac{C("+q2+") - C("+q1+")}{"+(q2-q1)+"} = \\frac{"+nb(C(q2))+" - "+nb(C(q1))+"}{"+(q2-q1)+"} = "+nb(t))+" CHF par "+it[1]+" supplémentaire.",
@@ -137,22 +137,22 @@ traps:[TR(y0,"f("+x0+") est l'ordonnée de A ; le nombre dérivé est la pente d
 ()=>{const k=pk([1,1,2,3,-1,-2]),c=R.int(-5,5),a=nz(-6,6),v=2*k*a;
 return QN("Avec la définition "+M("f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}")+", calcule "+M("f'("+a+")")+" pour "+M("f(x) = "+P2([k,0,c]))+".",v,M("\\frac{f("+a+" + h) - f("+a+")}{h} = "+P2([k,2*k*a],"h"))+" ; quand "+M("h \\to 0")+", il reste "+M(v)+".",
 {ctx:"definition-x2",guide:[GX("Simplifie "+M("\\frac{f("+a+" + h) - f("+a+")}{h}")+" (en fonction de "+M("h")+").",tp([k,2*k*a],"h"),M(P2([k,2*k*a],"h"))+"."),GS("Limite quand "+M("h")+" tend vers 0 ?",v,M(v)+".")],
-traps:[TR(k*a*a+c,"C'est f("+a+"), pas le nombre dérivé."),TR(v+k,"h tend vers 0 : on ne remplace pas h par 1."),TR(k*a,"(x²)' = 2x : il manque le facteur 2.")]});},
+traps:[TR(k*a*a+c,"C'est f("+a+"), pas le nombre dérivé."),TR(v+k,"h tend vers 0 : on ne remplace pas h par 1."),TR(k*a,"\\((x^2)' = 2x\\) : il manque le facteur 2.")]});},
 ()=>{const x0=nz(-4,4),m=nz(-5,5),p=nz(-6,6),ask=pk(["der","val"]),y0=m*x0+p;
 return QN("La tangente au graphe de "+M("f")+" au point d'abscisse "+M(x0)+" a pour équation "+M("y = "+lin(m,p))+". Que vaut "+M(ask==="der"?"f'("+x0+")":"f("+x0+")")+" ?",ask==="der"?m:y0,
 ask==="der"?"Le nombre dérivé est la pente de la tangente : "+M("f'("+x0+") = "+m)+".":"Le point de contact est sur la tangente : "+M("f("+x0+") = "+m+" \\cdot "+par(x0)+sg(p)+" = "+y0)+".",
 {ctx:"eq-tangente-"+ask,guide:ask==="der"?[GS("Pente de la droite "+M("y = "+lin(m,p))+" ?",m,M(m)+" = "+M("f'("+x0+")")+".")]:[GS("Le point de contact est sur la tangente. Ordonnée de la tangente en "+M("x = "+x0)+" ?",y0,M(y0)+".")],
-traps:ask==="der"?[TR(p,"p est l'ordonnée à l'origine ; le nombre dérivé est la pente m."),TR(y0,"C'est f("+x0+")."),TR(-m,"Signe de la pente.")]:[TR(m,"m est la pente, c'est-à-dire f'("+x0+")."),TR(p,"p est la valeur en x = 0, pas en x = "+x0+"."),TR(m*x0-p,"Ordonnée : m · x0 + p.")]});},
+traps:ask==="der"?[TR(p,"p est l'ordonnée à l'origine ; le nombre dérivé est la pente m."),TR(y0,"C'est \\(f("+x0+")\\)."),TR(-m,"Signe de la pente.")]:[TR(m,"\\(m\\) est la pente, c'est-à-dire \\(f'("+x0+")\\)."),TR(p,"\\(p\\) est la valeur en \\(x = 0\\), pas en \\(x = "+x0+"\\)."),TR(m*x0-p,"Ordonnée : m · x0 + p.")]});},
 ],
 2:[
 ()=>{const a=pk([1,-1,2,-2,3]),b=nz(-6,6),c=R.int(-5,5),x0=nz(-3,3),cs=[a,b,c],v=2*a*x0+b;if(v===0||v===1)return null;
 return QN("Avec la définition du nombre dérivé, calcule "+M("f'("+x0+")")+" pour "+ftex(cs)+".",v,M("\\frac{f("+x0+" + h) - f("+x0+")}{h} = "+P2([a,v],"h"))+" ; limite en "+M("h \\to 0")+" : "+M(v)+".",
 {ctx:"definition-x2b",guide:[GX("Simplifie le quotient "+M("\\frac{f("+x0+" + h) - f("+x0+")}{h}")+".",tp([a,v],"h"),M(P2([a,v],"h"))+"."),GS("Limite quand "+M("h \\to 0")+" ?",v,M(v)+".")],
-traps:[TR(pv(cs,x0),"C'est f("+x0+")."),TR(2*a*x0,"Le terme "+b+"x donne aussi "+b+" dans la limite."),TR(v+a,"h tend vers 0 : le terme en h disparaît.")]});},
+traps:[TR(pv(cs,x0),"C'est \\(f("+x0+")\\)."),TR(2*a*x0,"Le terme "+b+"x donne aussi "+b+" dans la limite."),TR(v+a,"h tend vers 0 : le terme en h disparaît.")]});},
 ()=>{const k=pk([1,2,3,4,6]),a=pk([2,3,4,5,-2,-3,-4]),v=-k/(a*a);
 return QN("Avec la définition, calcule "+M("f'("+a+")")+" pour "+M("f(x) = \\frac{"+k+"}{x}")+".",v,M("\\frac{f("+a+" + h) - f("+a+")}{h} = \\frac{-"+k+"}{"+a+"("+a+" + h)}")+" ; quand "+M("h \\to 0")+" : "+M("\\frac{-"+k+"}{"+a*a+"} = "+fT(v))+".",
 {ctx:"definition-inverse",guide:[GX("Simplifie "+M("\\frac{f("+a+" + h) - f("+a+")}{h}")+" (une seule fraction).","-"+k+"/("+a+"*("+a+"+h))",M("\\frac{-"+k+"}{"+a+"("+a+" + h)}")+"."),GS("Limite quand "+M("h \\to 0")+" ?",v,M(fT(v))+".")],
-traps:[TR(-v,"La fonction k/x décroît : le nombre dérivé est négatif."),TR(-k/ a,"Au dénominateur, a(a + h) tend vers a², pas vers a."),TR(k/ a,"C'est f("+a+").")]});},
+traps:[TR(-v,"La fonction \\(\\frac{k}{x}\\) décroît : le nombre dérivé est négatif."),TR(-k/ a,"Au dénominateur, \\(a(a + h)\\) tend vers \\(a^2\\), pas vers a."),TR(k/ a,"C'est \\(f("+a+")\\).")]});},
 ()=>{const a=pk([1,-1,0.5,-0.5]),h=nz(-3,3),k=R.int(-3,3),cs=[a,-2*a*h,a*h*h+k],ask=pk(["abs","signe"]);
 if(ask==="abs")return QN("Sur le graphe de "+M("f")+", en quelle abscisse le nombre dérivé "+M("f'(x)")+" est-il nul ?",h,"La tangente est horizontale au sommet de la parabole : "+M("x = "+h)+".",
 {ctx:"derivee-nulle",fig:PL([{f:quad(cs)}],[]),guide:[GS("Où la tangente est-elle horizontale (pente 0) ? Au sommet. Abscisse du sommet ?",h,M(h)+".")],
@@ -160,22 +160,22 @@ traps:[TR(k,"C'est l'ordonnée du sommet ; on demande l'abscisse."),TR(-h,"Lis l
 const x0=h+pk([-2,2]),m=2*a*(x0-h);
 return QN("Sur le graphe de "+M("f(x) = "+P2(cs))+", calcule la pente de la tangente au point d'abscisse "+M(x0)+", c'est-à-dire "+M("f'("+x0+")")+", avec la définition.",m,M("\\frac{f("+x0+" + h) - f("+x0+")}{h} = "+P2([a,m],"h"))+" → "+M(m)+". "+(m>0?"La fonction croît en ce point.":"La fonction décroît en ce point."),
 {ctx:"pente-parabole",fig:PL([{f:quad(cs)}],[[x0,pv(cs,x0),""]]),guide:[GX("Quotient simplifié (en "+M("h")+") ?",tp([a,m],"h"),M(P2([a,m],"h"))+"."),GS("Limite ?",m,M(m)+".")],
-traps:[TR(pv(cs,x0),"C'est f("+x0+")."),TR(-m,"Vérifie le signe sur le graphique : la courbe "+(m>0?"monte":"descend")+".")]});},
+traps:[TR(pv(cs,x0),"C'est \\(f("+x0+")\\)."),TR(-m,"Vérifie le signe sur le graphique : la courbe "+(m>0?"monte":"descend")+".")]});},
 ],
 3:[
 ()=>{const r=R.int(2,9),a=r*r,v=1/(2*r);
 return QN("Avec la définition (et l'expression conjuguée), calcule "+M("f'("+a+")")+" pour "+M("f(x) = \\sqrt{x}")+".",v,M("\\frac{\\sqrt{"+a+" + h} - "+r+"}{h} = \\frac{1}{\\sqrt{"+a+" + h} + "+r+"}")+" ; quand "+M("h \\to 0")+" : "+M("\\frac{1}{"+2*r+"}")+".",
 {ctx:"definition-racine",guide:[GX("Multiplie par l'expression conjuguée et simplifie le quotient (en "+M("h")+").","1/(sqrt("+a+"+h)+"+r+")",M("\\frac{1}{\\sqrt{"+a+" + h} + "+r+"}")+"."),GS("Limite quand "+M("h \\to 0")+" ?",v,M("\\frac{1}{"+2*r+"}")+".")],
-traps:[TR(1/ r,"Le dénominateur tend vers √a + √a = "+2*r+"."),TR(1/(2*a),"C'est 1/(2√a), pas 1/(2a)."),TR(r,"C'est f("+a+").")]});},
+traps:[TR(1/ r,"Le dénominateur tend vers √a + √a = "+2*r+"."),TR(1/(2*a),"C'est \\(\\frac{1}{2\\sqrt{a}}\\), pas \\(\\frac{1}{2a}\\)."),TR(r,"C'est \\(f("+a+")\\).")]});},
 ()=>{const a=nz(-4,4),k=pk([1,2,-1]),v=3*k*a*a;
 return QN("Avec la définition, calcule "+M("f'("+a+")")+" pour "+M("f(x) = "+mT(k,3))+".",v,M("\\frac{f("+a+" + h) - f("+a+")}{h} = "+P2([k,3*k*a,3*k*a*a],"h"))+" → "+M(v)+".",
 {ctx:"definition-cube",guide:[GX("Quotient simplifié (développe "+M("("+a+" + h)^3")+") ?",tp([k,3*k*a,3*k*a*a],"h"),M(P2([k,3*k*a,3*k*a*a],"h"))+"."),GS("Limite ?",v,M(v)+".")],
-traps:[TR(k*a**3,"C'est f("+a+")."),TR(3*k*a,"(x³)' = 3x² : le carré manque."),TR(k*a*a,"Il manque le facteur 3.")]});},
+traps:[TR(k*a**3,"C'est \\(f("+a+")\\)."),TR(3*k*a,"\\((x^3)' = 3x^2\\) : le carré manque."),TR(k*a*a,"Il manque le facteur 3.")]});},
 ()=>{const p=pk([0.5,1,1.5,2,2.5]),q=R.int(0,6),t0=R.int(2,12),v=r6(2*p*t0+q),o=pk(["Un train qui démarre","Une voiture qui s'insère sur l'autoroute","Un cycliste qui accélère","Un tram qui quitte l'arrêt"]);
 const sT=nb(p).replace(/^1$/,"")+"t^2"+(q?" + "+q+"t":"");
 return QN(o+" parcourt "+M("s(t) = "+sT)+" mètres en "+M("t")+" secondes. Quelle est sa vitesse instantanée (en m/s) à "+M("t = "+t0)+" s, c'est-à-dire "+M("s'("+t0+")")+" ?",v,M("s'(t) = "+P2([2*p,q],"t"))+" ; "+M("s'("+t0+") = "+nb(v))+" m/s.",
 {ctx:"vitesse-instantanee",guide:[GX("Dérivée "+M("s'(t)")+" ?",tp([2*p,q],"t"),M(P2([2*p,q],"t"))+"."),GS(M("s'("+t0+")")+" ?",v,M(nb(v))+" m/s.")],
-traps:[TR(r6(p*t0+q),"C'est la vitesse moyenne depuis le départ : la vitesse instantanée est s'(t)."),TR(r6(p*t0*t0+q*t0),"C'est la distance parcourue s("+t0+")."),TR(r6(2*p*t0),"Le terme "+q+"t donne aussi "+q+" m/s.")]});},
+traps:[TR(r6(p*t0+q),"C'est la vitesse moyenne depuis le départ : la vitesse instantanée est \\(s'(t)\\)."),TR(r6(p*t0*t0+q*t0),"C'est la distance parcourue s("+t0+")."),TR(r6(2*p*t0),"Le terme "+q+"t donne aussi "+q+" m/s.")]});},
 ],
 };
 
@@ -185,11 +185,11 @@ const DR={
 ()=>{const n=R.int(3,9);
 return QX("Donne la fonction dérivée de "+M("f(x) = x^{"+n+"}")+". Écris seulement l'expression de "+M("f'(x)")+".",n+"x^"+(n-1),M("(x^n)' = n x^{n - 1}")+" : "+M("f'(x) = "+n+"x^{"+(n-1)+"}")+".",
 {ctx:"puissance",guide:[GS("Exposant de la dérivée ("+M(n+" - 1")+") ?",n-1,M(n-1)+"."),GX(M("f'(x)")+" ?",n+"x^"+(n-1),M(n+"x^{"+(n-1)+"}")+".")],
-traps:[TX(n+"x^"+n,"L'exposant diminue de 1."),TX("x^"+(n-1),"L'exposant descend devant : facteur "+n+"."),TX((n-1)+"x^"+n,"(xⁿ)' = n·xⁿ⁻¹.")]});},
+traps:[TX(n+"x^"+n,"L'exposant diminue de 1."),TX("x^"+(n-1),"L'exposant descend devant : facteur "+n+"."),TX((n-1)+"x^"+n,"\\((x^n)' = n \\cdot x^{n-1}\\).")]});},
 ()=>{const k=pk([2,3,4,5,-2,-3,-4,-6,7]),n=R.int(2,6),c=k*n;
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = "+mT(k,n))+".",mS(c,n-1),M("f'(x) = "+k+" \\cdot "+n+mT(1,n-1)+" = "+mT(c,n-1))+".",
 {ctx:"multiple",guide:[GS("Dérivée de "+M("x^{"+n+"}")+" : coefficient ?",n,M("(x^{"+n+"})' = "+mT(n,n-1))+"."),GX("Avec le facteur "+M(k)+" ?",mS(c,n-1),M(mT(c,n-1))+".")],
-traps:[TX(mS(c,n),"L'exposant diminue de 1."),TX(mS(k,n-1),"Le facteur "+n+" (l'exposant) descend devant."),TX(mS(n,n-1),"Le coefficient "+k+" reste : (k·u)' = k·u'.")]});},
+traps:[TX(mS(c,n),"L'exposant diminue de 1."),TX(mS(k,n-1),"Le facteur "+n+" (l'exposant) descend devant."),TX(mS(n,n-1),"Le coefficient "+k+" reste : \\((k \\cdot u)' = k \\cdot u'\\).")]});},
 ()=>{const n=R.int(2,5),a=pk([2,-2,3,-3]),v=n*a**(n-1);
 return QN("Pour "+M("f(x) = x^{"+n+"}")+", calcule "+M("f'("+a+")")+".",v,M("f'(x) = "+mT(n,n-1))+", donc "+M("f'("+a+") = "+n+" \\cdot "+par(a)+(n-1>1?"^{"+(n-1)+"}":"")+" = "+v)+".",
 {ctx:"valeur-puissance",guide:[GX(M("f'(x)")+" ?",mS(n,n-1),M(mT(n,n-1))+"."),GS(M("f'("+a+")")+" ?",v,M(v)+".")],
@@ -203,13 +203,13 @@ traps:[TX(n+"/x^"+(n+1),"Exposant négatif : la dérivée est négative."),TX(n=
 ()=>{const k=pk([1,2,3,4,6,8,10]),r=R.int(2,7),a=r*r,v=k/(2*r);
 return QN("Pour "+M("f(x) = "+(k===1?"":k)+"\\sqrt{x}")+", calcule "+M("f'("+a+")")+".",v,M("f'(x) = \\frac{"+k+"}{2\\sqrt{x}}")+", donc "+M("f'("+a+") = \\frac{"+k+"}{2 \\cdot "+r+"} = "+fT(v))+".",
 {ctx:"racine",guide:[GX(M("f'(x)")+" ?",k+"/(2*sqrt(x))",M("\\frac{"+k+"}{2\\sqrt{x}}")+"."),GS(M("f'("+a+")")+" ?",v,M(fT(v))+".")],
-traps:[TR(k/ r,"(√x)' = 1/(2√x) : le facteur 2 manque."),TR(k/(2*a),"Au dénominateur : 2√x, pas 2x."),TR(k*r,"C'est f("+a+").")]});},
+traps:[TR(k/ r,"\\((\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}\\) : le facteur 2 manque."),TR(k/(2*a),"Au dénominateur : 2√x, pas 2x."),TR(k*r,"C'est \\(f("+a+")\\).")]});},
 ()=>{const t=pk(["cbrt","x32","x52"]);
 const[eN,eD,ftx]=t==="cbrt"?[1,3,"\\sqrt[3]{x}"]:t==="x32"?[3,2,"x\\sqrt{x}"]:[5,2,"x^2\\sqrt{x}"];
 const b=t==="cbrt"?pk([2,3,4]):R.int(2,5),a=t==="cbrt"?b**3:b*b,e=eN/ eD,v=r6(e*Math.pow(a,e-1));
 return QN("Pour "+M("f(x) = "+ftx)+", calcule "+M("f'("+a+")")+". (Écris d'abord "+M("f(x)")+" comme une puissance de "+M("x")+".)",v,M("f(x) = x^{\\frac{"+eN+"}{"+eD+"}}")+", "+M("f'(x) = \\frac{"+eN+"}{"+eD+"} x^{"+fT(e-1)+"}")+" ; "+M("f'("+a+") = "+fT(v))+".",
 {ctx:"exposant-"+t,guide:[GS("Exposant de "+M("x")+" dans "+M("f(x)")+" (fraction) ?",e,M("\\frac{"+eN+"}{"+eD+"}")+"."),GS(M("f'("+a+")")+" ?",v,M(fT(v))+".")],
-traps:[TR(r6(e*Math.pow(a,e)),"L'exposant diminue de 1 : "+fS(e)+" − 1 = "+fS(e-1)+"."),TR(r6(Math.pow(a,e-1)),"N'oublie pas le facteur "+fS(e)+"."),TR(r6(Math.pow(a,e)),"C'est f("+a+").")]});},
+traps:[TR(r6(e*Math.pow(a,e)),"L'exposant diminue de 1 : "+fS(e)+" − 1 = "+fS(e-1)+"."),TR(r6(Math.pow(a,e-1)),"N'oublie pas le facteur "+fS(e)+"."),TR(r6(Math.pow(a,e)),"C'est \\(f("+a+")\\).")]});},
 ],
 3:[
 ()=>{const A=[["0",[1,0],[0,0]],["\\frac{\\pi}{2}",[0,0],[1,0]],["\\pi",[-1,0],[0,0]],["\\frac{\\pi}{3}",[0.5,0],[0,0.5]],["\\frac{\\pi}{6}",[0,0.5],[0.5,0]]];
@@ -238,22 +238,22 @@ const DG={
 ()=>{const a=nz(-6,6),b=nz(-9,9),c=nz(-9,9),cs=[a,b,c],d=dP(cs);if(Math.abs(a)===1&&R.rand()<0.5)return null;
 return QX("Donne "+M("f'(x)")+" pour "+ftex(cs)+".",tp(d),M("f'(x) = "+P2(d))+" : "+M("(x^2)' = 2x")+", "+M("(x)' = 1")+", la constante disparaît.",
 {ctx:"degre2",guide:[GX("Dérivée de "+M(mT(a,2))+" ?",mS(2*a,1),M(mT(2*a,1))+"."),GX(M("f'(x)")+" ?",tp(d),M(P2(d))+".")],
-traps:[TX(tp([2*a,b,c]),"La dérivée d'une constante est 0."),TX(tp([a,b]),"(x²)' = 2x : le coefficient double."),TX(tp([2*a,0]),"Le terme "+b+"x a pour dérivée "+b+".")]});},
+traps:[TX(tp([2*a,b,c]),"La dérivée d'une constante est 0."),TX(tp([a,b]),"\\((x^2)' = 2x\\) : le coefficient double."),TX(tp([2*a,0]),"Le terme "+b+"x a pour dérivée "+b+".")]});},
 ()=>{const cs=[nz(-4,4),nz(-6,6),nz(-9,9),R.int(-9,9)],d=dP(cs);
 return QX("Donne "+M("f'(x)")+" pour "+ftex(cs)+".",tp(d),M("f'(x) = "+P2(d))+" (chaque terme se dérive séparément).",
 {ctx:"degre3",guide:[GX("Dérivée de "+M(mT(cs[0],3))+" ?",mS(3*cs[0],2),M(mT(3*cs[0],2))+"."),GX(M("f'(x)")+" ?",tp(d),M(P2(d))+".")],
-traps:[TX(tp([3*cs[0],2*cs[1],cs[2],cs[3]]),"La dérivée d'une constante est 0."),TX(tp([cs[0],cs[1],cs[2]]),"L'exposant descend devant : (x³)' = 3x²."),TX(tp([3*cs[0],2*cs[1],0]),"Le terme "+cs[2]+"x a pour dérivée "+cs[2]+".")]});},
+traps:[TX(tp([3*cs[0],2*cs[1],cs[2],cs[3]]),"La dérivée d'une constante est 0."),TX(tp([cs[0],cs[1],cs[2]]),"L'exposant descend devant : \\((x^3)' = 3x^2\\)."),TX(tp([3*cs[0],2*cs[1],0]),"Le terme "+cs[2]+"x a pour dérivée "+cs[2]+".")]});},
 ()=>{const cs=[nz(-3,3),R.int(-5,5),nz(-6,6),R.int(-9,9)],x0=nz(-3,3),d=dP(cs),v=pv(d,x0);
 return QN("Pour "+ftex(cs)+", calcule "+M("f'("+x0+")")+".",v,M("f'(x) = "+P2(d))+", "+M("f'("+x0+") = "+v)+".",
 {ctx:"valeur-poly",guide:[GX(M("f'(x)")+" ?",tp(d),M(P2(d))+"."),GS(M("f'("+x0+")")+" ?",v,M(v)+".")],
-traps:[TR(pv(cs,x0),"C'est f("+x0+") : dérive d'abord."),TR(pv([cs[0],cs[1],cs[2]],x0),"Dérive chaque terme : (x³)' = 3x², (x²)' = 2x.")]});},
+traps:[TR(pv(cs,x0),"C'est f("+x0+") : dérive d'abord."),TR(pv([cs[0],cs[1],cs[2]],x0),"Dérive chaque terme : \\((x^3)' = 3x^2\\), \\((x^2)' = 2x\\).")]});},
 ],
 2:[
 ()=>{const a=nz(-4,4),n=R.int(3,5),b=pk([2,3,4,5,-2,-3,-6]),c=R.int(-6,6),d1=mS(n*a,n-1),ans=d1+sgS(-b)+"/x^2";
 const fT0=mT(a,n)+(b<0?" - ":" + ")+"\\frac{"+Math.abs(b)+"}{x}"+(c?sg(c):""),dT=mT(n*a,n-1)+(b>0?" - ":" + ")+"\\frac{"+Math.abs(b)+"}{x^2}";
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = "+fT0)+".",ans,M("\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}")+" : "+M("f'(x) = "+dT)+".",
 {ctx:"puissance-inverse",guide:[GX("Dérivée de "+M("\\frac{"+b+"}{x}")+" ?",fS(-b)+"/x^2",M("\\frac{"+-b+"}{x^2}")+"."),GX(M("f'(x)")+" ?",ans,M(dT)+".")],
-traps:[TX(d1+sgS(b)+"/x^2","(1/x)' = −1/x² : signe moins."),TX(d1,"Le terme "+b+"/x se dérive aussi."),TX(d1+sgS(b)+"*ln(x)","On dérive, on ne cherche pas de primitive.")]});},
+traps:[TX(d1+sgS(b)+"/x^2","\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\) : signe moins."),TX(d1,"Le terme \\(\\frac{"+b+"}{x}\\) se dérive aussi."),TX(d1+sgS(b)+"*ln(x)","On dérive, on ne cherche pas de primitive.")]});},
 ()=>{const p=nz(-6,6),q=nz(-6,6);if(p+q===0)return null;const e=[1,p+q,p*q];
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = ("+lin(1,p)+")("+lin(1,q)+")")+". (Développe d'abord.)",tp(dP(e)),M("f(x) = "+P2(e))+", donc "+M("f'(x) = "+P2(dP(e)))+".",
 {ctx:"developper",guide:[GX("Forme développée de "+M("f(x)")+" ?",tp(e),M(P2(e))+"."),GX(M("f'(x)")+" ?",tp(dP(e)),M(P2(dP(e)))+".")],
@@ -267,11 +267,11 @@ traps:[TX(tp(dP(num)),"On ne dérive pas le numérateur seul : simplifie d'abord
 ()=>{const x0=pk([1,2,3,-1,-2]),k=pk([-5,-4,-3,-2,2,3,4,5]),m=-3*x0*x0-2*k*x0;if(!m)return null;
 return QN("Soit "+M("f(x) = x^3 + kx^2"+sg(m)+"x")+". Pour quelle valeur de "+M("k")+" la tangente au point d'abscisse "+M(x0)+" est-elle horizontale ?",k,M("f'(x) = 3x^2 + 2kx"+sg(m))+" ; "+M("f'("+x0+") = "+3*x0*x0+(x0<0?" - ":" + ")+Math.abs(2*x0)+"k"+sg(m)+" = 0")+" donne "+M("k = "+k)+".",
 {ctx:"parametre",guide:[GX(M("f'(x)")+" (avec la lettre "+M("k")+") ?","3x^2 + 2*k*x"+sgS(m),M("3x^2 + 2kx"+sg(m))+"."),GS("Tangente horizontale : "+M("f'("+x0+") = 0")+". Valeur de "+M("k")+" ?",k,M("k = "+k)+".")],
-traps:[TR(-k,"Vérifie le signe en résolvant f'("+x0+") = 0."),TR(-(x0**3+m*x0)/(x0*x0),"On veut f'("+x0+") = 0 (pente nulle), pas f("+x0+") = 0.")]});},
+traps:[TR(-k,"Vérifie le signe en résolvant \\(f'("+x0+") = 0\\)."),TR(-(x0**3+m*x0)/(x0*x0),"On veut f'("+x0+") = 0 (pente nulle), pas f("+x0+") = 0.")]});},
 ()=>{let r1=nz(-4,3),r2=r1+pk([2,4,6]);const b=-3*(r1+r2)/ 2,mm=nz(-6,6),c=3*r1*r2+mm,d=R.int(-5,5),cs=[1,b,c,d];
 return QSet("En quelles abscisses la tangente au graphe de "+ftex(cs)+" a-t-elle une pente égale à "+M(mm)+" ? Sépare les réponses par « ; ».",[r1,r2],M("f'(x) = "+P2(dP(cs))+" = "+mm)+" ⟺ "+M(P2([3,2*b,c-mm])+" = 0 ⟺ 3"+(r2===0?"x(x"+sg(-r1)+")":"(x"+sg(-r1)+")(x"+sg(-r2)+")")+" = 0")+" : "+M("x = "+r1)+" ou "+M("x = "+r2)+".",
 {ctx:"pente-donnee",guide:[GX(M("f'(x)")+" ?",tp(dP(cs)),M(P2(dP(cs)))+"."),GSet("Résous "+M("f'(x) = "+mm)+".",[r1,r2],M(r1)+" et "+M(r2)+".")],
-traps:[TSt([-r1,-r2],"Vérifie les signes : 3(x − r₁)(x − r₂) s'annule en r₁ et r₂."),TSt([r1],"Il y a deux solutions."),TSt([r2],"Il y a deux solutions.")]});},
+traps:[TSt([-r1,-r2],"Vérifie les signes : \\(3(x - r_1)(x - r_2)\\) s'annule en \\(r_1\\) et \\(r_2\\)."),TSt([r1],"Il y a deux solutions."),TSt([r2],"Il y a deux solutions.")]});},
 ()=>{const k=R.int(2,5),a=pk([1,2]),b=3*a*k,o=pk(["Un drone de livraison","Une montgolfière","Une fusée à eau"]);
 return QN(o+" monte selon "+M("h(t) = "+P2([-a,b,0,0],"t"))+" mètres ("+M("t")+" en secondes, pendant la montée). À quel instant sa vitesse verticale "+M("v(t) = h'(t)")+" est-elle maximale ?",k,M("v(t) = "+P2([-3*a,2*b,0],"t"))+", "+M("v'(t) = "+P2([-6*a,2*b],"t")+" = 0")+" pour "+M("t = "+k)+" s.",
 {ctx:"vitesse-max",guide:[GX(M("v(t) = h'(t)")+" ?",tp([-3*a,2*b,0],"t"),M(P2([-3*a,2*b,0],"t"))+"."),GX("Pour son maximum, dérive encore : "+M("v'(t)")+" ?",tp([-6*a,2*b],"t"),M(P2([-6*a,2*b],"t"))+"."),GS(M("v'(t) = 0")+" pour "+M("t")+" = ?",k,M(k)+" s.")],
@@ -283,46 +283,46 @@ traps:[TR(2*k,"À t = "+2*k+" s, la vitesse est nulle (sommet de la montée) ; o
 const PQ={
 1:[
 ()=>{const a=nz(-5,5),b=nz(-6,6),c=nz(-5,5),d=nz(-6,6);if(a*d===b*c)return null;const e=[2*a*c,a*d+b*c];
-return QX("Avec la règle du produit, donne "+M("f'(x)")+" pour "+M("f(x) = ("+lin(a,b)+")("+lin(c,d)+")")+".",tp(e),M("(uv)' = u'v + uv'")+" : "+M(a+"("+lin(c,d)+") + "+par(c)+"("+lin(a,b)+") = "+P2(e))+".",
+return QX("Avec la règle du produit, donne "+M("f'(x)")+" pour "+M("f(x) = ("+lin(a,b)+")("+lin(c,d)+")")+".",tp(e),M("\\((uv)' = u'v + uv'\\)")+" : "+M(a+"("+lin(c,d)+") + "+par(c)+"("+lin(a,b)+") = "+P2(e))+".",
 {ctx:"produit-affines",guide:[GS(M("u = "+lin(a,b))+" : "+M("u'")+" ?",a,M(a)+"."),GS(M("v = "+lin(c,d))+" : "+M("v'")+" ?",c,M(c)+"."),GX(M("f'(x) = u'v + uv'")+" ?",tp(e),M(P2(e))+".")],
-traps:[TX(String(a*c),"La dérivée d'un produit n'est pas u' · v'."),TX(tp([a*c,a*d]),"Il manque le terme u · v'."),TX(tp([a*c,b*c]),"Il manque le terme u' · v.")]});},
+traps:[TX(String(a*c),"La dérivée d'un produit n'est pas u' · v'."),TX(tp([a*c,a*d]),"Il manque le terme \\(u \\cdot v'\\)."),TX(tp([a*c,b*c]),"Il manque le terme u' · v.")]});},
 ()=>{const n=R.int(2,3),a=nz(-4,4),b=nz(-5,5),x0=pk([-2,-1,1,2]),u=x0**n,du=n*x0**(n-1),w=a*x0+b,v=du*w+u*a;
 return QN("Pour "+M("f(x) = x^{"+n+"}("+lin(a,b)+")")+", calcule "+M("f'("+x0+")")+" avec la règle du produit.",v,M("f'(x) = "+n+mT(1,n-1)+"("+lin(a,b)+") + "+(a===1?"":par(a))+"x^{"+n+"}")+" ; "+M("f'("+x0+") = "+du+" \\cdot "+par(w)+" + "+par(u)+" \\cdot "+par(a)+" = "+v)+".",
 {ctx:"produit-valeur",guide:[GS(M("u'("+x0+")")+" avec "+M("u = x^{"+n+"}")+" ?",du,M(du)+"."),GS(M("v("+x0+")")+" ?",w,M(w)+"."),GS(M("u'v + uv'")+" en "+M(x0)+" ?",v,M(v)+".")],
-traps:[TR(du*a,"La dérivée d'un produit n'est pas u' · v'."),TR(du*w,"Il manque le terme u · v'."),TR(u*w,"C'est f("+x0+").")]});},
+traps:[TR(du*a,"La dérivée d'un produit n'est pas u' · v'."),TR(du*w,"Il manque le terme \\(u \\cdot v'\\)."),TR(u*w,"C'est \\(f("+x0+")\\).")]});},
 ()=>{const a=nz(-5,5),b=nz(-6,6),ans=-a+"/("+linS(a,b)+")^2";
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = \\frac{1}{"+lin(a,b)+"}")+".",ans,M("\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}")+" : "+M("f'(x) = \\frac{"+-a+"}{("+lin(a,b)+")^2}")+".",
 {ctx:"inverse-affine",guide:[GS(M("v'")+" avec "+M("v = "+lin(a,b))+" ?",a,M(a)+"."),GX(M("f'(x) = -\\frac{v'}{v^2}")+" ?",ans,M("\\frac{"+-a+"}{("+lin(a,b)+")^2}")+".")],
-traps:[TX(a+"/("+linS(a,b)+")^2","Il y a un signe moins : (1/v)' = −v'/v²."),TX("-1/("+linS(a,b)+")^2","N'oublie pas v' = "+a+" au numérateur."),TX("1/"+a,"On ne dérive pas le dénominateur seul.")]});},
+traps:[TX(a+"/("+linS(a,b)+")^2","Il y a un signe moins : \\(\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}\\)."),TX("-1/("+linS(a,b)+")^2","N'oublie pas v' = "+a+" au numérateur."),TX("1/"+a,"On ne dérive pas le dénominateur seul.")]});},
 ],
 2:[
 ()=>{const a=nz(-4,4),b=nz(-6,6),c=pk([1,1,2,-1]),d=nz(-6,6),N=a*d-b*c;if(!N)return null;const ans=N+"/("+linS(c,d)+")^2";
 return QX("Avec la règle du quotient, donne "+M("f'(x)")+" pour "+M("f(x) = \\frac{"+lin(a,b)+"}{"+lin(c,d)+"}")+".",ans,M("\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}")+" : numérateur "+M(a+"("+lin(c,d)+") - "+par(c)+"("+lin(a,b)+") = "+N)+", donc "+M("f'(x) = \\frac{"+N+"}{("+lin(c,d)+")^2}")+".",
 {ctx:"quotient-affines",guide:[GS("Numérateur "+M("u'v - uv'")+" (il ne contient plus de "+M("x")+") ?",N,M(N)+"."),GX(M("f'(x)")+" ?",ans,M("\\frac{"+N+"}{("+lin(c,d)+")^2}")+".")],
-traps:[TX((a*d+b*c)+"/("+linS(c,d)+")^2","Au numérateur, u'v − uv' : un moins."),TX((-N)+"/("+linS(c,d)+")^2","L'ordre compte : u'v − uv', pas uv' − u'v."),TX(fS(a/ c),"La dérivée d'un quotient n'est pas u'/v'.")]});},
+traps:[TX((a*d+b*c)+"/("+linS(c,d)+")^2","Au numérateur, u'v − uv' : un moins."),TX((-N)+"/("+linS(c,d)+")^2","L'ordre compte : u'v − uv', pas uv' − u'v."),TX(fS(a/ c),"La dérivée d'un quotient n'est pas \\(\\frac{u'}{v'}\\).")]});},
 ()=>{const p=nz(-5,6),r=R.int(2,5),x0=r*r;if(x0+p===0)return null;const v=r6(r+(x0+p)/(2*r));
 return QN("Pour "+M("f(x) = ("+lin(1,p)+")\\sqrt{x}")+", calcule "+M("f'("+x0+")")+".",v,M("f'(x) = \\sqrt{x} + \\frac{"+lin(1,p)+"}{2\\sqrt{x}}")+" ; "+M("f'("+x0+") = "+r+" + \\frac{"+(x0+p)+"}{"+2*r+"} = "+fT(v))+".",
 {ctx:"produit-racine",guide:[GS(M("u'v")+" en "+M(x0)+" ("+M("u = "+lin(1,p))+", "+M("v = \\sqrt{x}")+") ?",r,M("1 \\cdot "+r+" = "+r)+"."),GS(M("uv'")+" en "+M(x0)+" ?",r6((x0+p)/(2*r)),M("\\frac{"+(x0+p)+"}{"+2*r+"}")+"."),GS("Somme ?",v,M(fT(v))+".")],
-traps:[TR(1/(2*r),"La dérivée d'un produit n'est pas u' · v'."),TR(r,"Il manque le terme u · v'."),TR(r6(r+(x0+p)/ r),"(√x)' = 1/(2√x) : facteur 2.")]});},
+traps:[TR(1/(2*r),"La dérivée d'un produit n'est pas u' · v'."),TR(r,"Il manque le terme \\(u \\cdot v'\\)."),TR(r6(r+(x0+p)/ r),"\\((\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}\\) : facteur 2.")]});},
 ()=>{const a=nz(-4,4),x0=nz(-4,4);if(x0+a===0)return null;const v=(x0*(x0+2*a))/((x0+a)**2);if(!v)return null;
 return QN("Pour "+M("f(x) = \\frac{x^2}{"+lin(1,a)+"}")+", calcule "+M("f'("+x0+")")+".",v,M("f'(x) = \\frac{2x("+lin(1,a)+") - x^2}{("+lin(1,a)+")^2} = \\frac{"+P2([1,2*a,0])+"}{("+lin(1,a)+")^2}")+" ; "+M("f'("+x0+") = "+fT(v))+".",
 {ctx:"quotient-valeur",guide:[GS("Numérateur "+M("u'v - uv'")+" en "+M(x0)+" ?",x0*(x0+2*a),M(2*x0+" \\cdot "+par(x0+a)+" - "+x0*x0+" = "+x0*(x0+2*a))+"."),GS(M("v^2")+" en "+M(x0)+" ?",(x0+a)**2,M((x0+a)**2)+"."),GS(M("f'("+x0+")")+" ?",v,M(fT(v))+".")],
-traps:[TR(2*x0,"La dérivée d'un quotient n'est pas u'/v'."),TR((2*x0*(x0+a)+x0*x0)/(x0+a)**2,"Au numérateur, u'v − uv' : un moins."),TR(x0*(x0+2*a),"N'oublie pas de diviser par v².")]});},
+traps:[TR(2*x0,"La dérivée d'un quotient n'est pas \\(\\frac{u'}{v'}\\)."),TR((2*x0*(x0+a)+x0*x0)/(x0+a)**2,"Au numérateur, u'v − uv' : un moins."),TR(x0*(x0+2*a),"N'oublie pas de diviser par \\(v^2\\).")]});},
 ],
 3:[
 ()=>{const a=nz(-6,6),b=nz(-5,5);if(b*b+a===0)return null;const ans="("+tp([1,2*b,-a])+")/("+linS(1,b)+")^2";
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = \\frac{"+P2([1,0,a])+"}{"+lin(1,b)+"}")+". Écris une seule fraction.",ans,M("f'(x) = \\frac{2x("+lin(1,b)+") - ("+P2([1,0,a])+")}{("+lin(1,b)+")^2} = \\frac{"+P2([1,2*b,-a])+"}{("+lin(1,b)+")^2}")+".",
 {ctx:"quotient-degre2",guide:[GX("Numérateur "+M("u'v - uv'")+" développé ?",tp([1,2*b,-a]),M(P2([1,2*b,-a]))+"."),GX(M("f'(x)")+" ?",ans,M("\\frac{"+P2([1,2*b,-a])+"}{("+lin(1,b)+")^2}")+".")],
-traps:[TX("("+tp([1,2*b,a])+")/("+linS(1,b)+")^2","uv' se soustrait en entier : −(x² "+(a<0?"− "+-a:"+ "+a)+")."),TX("2x","La dérivée d'un quotient n'est pas u'/v'."),TX("("+tp([3,2*b,a])+")/("+linS(1,b)+")^2","Au numérateur, u'v − uv' : un moins.")]});},
+traps:[TX("("+tp([1,2*b,a])+")/("+linS(1,b)+")^2","uv' se soustrait en entier : −(x² "+(a<0?"− "+-a:"+ "+a)+")."),TX("2x","La dérivée d'un quotient n'est pas \\(\\frac{u'}{v'}\\)."),TX("("+tp([3,2*b,a])+")/("+linS(1,b)+")^2","Au numérateur, u'v − uv' : un moins.")]});},
 ()=>{const s=R.int(1,5),k=s*s,c=pk([1,2,3]);
 return QSet("En quelles abscisses la tangente au graphe de "+M("f(x) = \\frac{"+(c===1?"":c)+"x}{x^2 + "+k+"}")+" est-elle horizontale ?",[-s,s],M("f'(x) = \\frac{"+c+"(x^2 + "+k+") - "+c+"x \\cdot 2x}{(x^2 + "+k+")^2} = \\frac{"+c+"("+k+" - x^2)}{(x^2 + "+k+")^2}")+" ; nul pour "+M("x^2 = "+k)+", soit "+M("x = -"+s)+" ou "+M("x = "+s)+".",
 {ctx:"tangentes-horizontales",guide:[GX("Numérateur de "+M("f'(x)")+" (développé) ?",tp([-c,0,c*k]),M(P2([-c,0,c*k]))+"."),GSet("Il s'annule pour ?",[-s,s],M("x = \\pm "+s)+".")],
-traps:[TSt([0],"x = 0 annule f (le numérateur de f), pas f'."),TSt([s],"x² = "+k+" a deux solutions."),TSt([-k,k],"x² = "+k+" : prends la racine.")]});},
+traps:[TSt([0],"\\(x = 0\\) annule f (le numérateur de f), pas \\(f'\\)."),TSt([s],"\\(x^2 = "+k+"\\) a deux solutions."),TSt([-k,k],"x² = "+k+" : prends la racine.")]});},
 ()=>{const s=R.int(2,6),b=s*s,a=pk([10,12,20,30,40]),ask=pk(["t","C"]),Cm=r6(a/(2*s));
 return QN("Après une prise de médicament, la concentration dans le sang vaut "+M("C(t) = \\frac{"+a+"t}{t^2 + "+b+"}")+" (mg/L, "+M("t")+" en heures). "+(ask==="t"?"Après combien d'heures la concentration est-elle maximale ?":"Quelle est la concentration maximale (en mg/L) ?"),ask==="t"?s:Cm,
 M("C'(t) = \\frac{"+a+"("+b+" - t^2)}{(t^2 + "+b+")^2}")+" : positive avant "+M("t = "+s)+", négative après. Maximum en "+M("t = "+s)+" h : "+M("C("+s+") = \\frac{"+a*s+"}{"+2*b+"} = "+fT(Cm))+" mg/L.",
 {ctx:"medicament-"+ask,guide:[GX("Numérateur de "+M("C'(t)")+" (en "+M("t")+") ?",tp([-a,0,a*b],"t"),M(P2([-a,0,a*b],"t"))+"."),GS("Instant où "+M("C'(t) = 0")+" ("+M("t > 0")+") ?",s,M(s)+" h.")].concat(ask==="C"?[GS(M("C("+s+")")+" ?",Cm,M(fT(Cm))+" mg/L.")]:[]),
-traps:ask==="t"?[TR(b,"C'(t) = 0 pour t² = "+b+" : prends la racine."),TR(Cm,"C'est la concentration maximale, pas l'instant.")]:[TR(s,"C'est l'instant du maximum ; calcule C("+s+")."),TR(r6(a/ s),"C("+s+") = "+a*s+"/("+s*s+" + "+b+").")]});},
+traps:ask==="t"?[TR(b,"\\(C'(t) = 0\\) pour t² = "+b+" : prends la racine."),TR(Cm,"C'est la concentration maximale, pas l'instant.")]:[TR(s,"C'est l'instant du maximum ; calcule C("+s+")."),TR(r6(a/ s),"C("+s+") = "+a*s+"/("+s*s+" + "+b+").")]});},
 ],
 };
 
@@ -336,7 +336,7 @@ traps:[TX(n+"*"+pw(linS(a,b),n-1),"Multiplie par la dérivée de l'intérieur : 
 ()=>{const a=pk([2,3,4,5,6]),r=R.int(2,6),x0=nz(-4,6),b=r*r-a*x0,v=a/(2*r);
 return QN("Pour "+M("f(x) = \\sqrt{"+lin(a,b)+"}")+", calcule "+M("f'("+x0+")")+".",v,M("f'(x) = \\frac{"+a+"}{2\\sqrt{"+lin(a,b)+"}}")+" ; en "+M(x0)+" : "+M("\\frac{"+a+"}{2 \\cdot "+r+"} = "+fT(v))+".",
 {ctx:"racine-affine",guide:[GS("Intérieur "+M("u("+x0+")")+" ?",r*r,M(r*r)+"."),GS(M("\\sqrt{u("+x0+")}")+" ?",r,M(r)+"."),GS(M("f'("+x0+") = \\frac{u'}{2\\sqrt{u}}")+" ?",v,M(fT(v))+".")],
-traps:[TR(1/(2*r),"Multiplie par u' = "+a+"."),TR(a/ r,"(√u)' = u'/(2√u) : facteur 2."),TR(r,"C'est f("+x0+").")]});},
+traps:[TR(1/(2*r),"Multiplie par u' = "+a+"."),TR(a/ r,"\\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\) : facteur 2."),TR(r,"C'est \\(f("+x0+")\\).")]});},
 ()=>{const fn=pk(["sin","cos"]),k=pk([2,3,4,5,-2,-3]),ans=fn==="sin"?k+"*cos("+k+"x)":-k+"*sin("+k+"x)";
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = \\"+fn+"("+k+"x)")+". Tape par exemple « 3cos(3x) ».",ans,M("f'(x) = "+(fn==="sin"?k+"\\cos("+k+"x)":-k+"\\sin("+k+"x)"))+" : on multiplie par la dérivée de l'intérieur, "+M(k)+".",
 {ctx:"trigo-"+fn,guide:[GS("Dérivée de l'intérieur "+M(k+"x")+" ?",k,M(k)+"."),GX(M("f'(x)")+" ?",ans,M(fn==="sin"?k+"\\cos("+k+"x)":-k+"\\sin("+k+"x)")+".")],
@@ -346,7 +346,7 @@ traps:[TX(fn==="sin"?"cos("+k+"x)":"-sin("+k+"x)","Multiplie par la dérivée de
 ()=>{const a=nz(-6,6),n=R.int(2,5),ans=2*n+"x*"+pw(tp([1,0,a]),n-1);
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = ("+P2([1,0,a])+")^{"+n+"}")+". (Laisse la parenthèse.)",ans,M("f'(x) = "+n+pwT(P2([1,0,a]),n-1)+" \\cdot 2x = "+2*n+"x"+pwT(P2([1,0,a]),n-1))+".",
 {ctx:"puissance-carre",guide:[GX("Dérivée de l'intérieur "+M("u = "+P2([1,0,a]))+" ?","2x",M("2x")+"."),GX(M("f'(x)")+" ?",ans,M(2*n+"x"+pwT(P2([1,0,a]),n-1))+".")],
-traps:[TX(n+"*"+pw(tp([1,0,a]),n-1),"Multiplie par u' = 2x."),TX(2*n+"x*"+pw(tp([1,0,a]),n),"L'exposant diminue de 1."),TX(n+"*(2x)^"+(n-1),"On garde l'intérieur x² "+(a<0?"− "+-a:"+ "+a)+" entier.")]});},
+traps:[TX(n+"*"+pw(tp([1,0,a]),n-1),"Multiplie par u' = 2x."),TX(2*n+"x*"+pw(tp([1,0,a]),n),"L'exposant diminue de 1."),TX(n+"*(2x)^"+(n-1),"On garde l'intérieur \\(x^2\\) "+(a<0?"− "+-a:"+ "+a)+" entier.")]});},
 ()=>{const a=pk([2,3,-2,-3,4]),b=nz(-6,6),k=pk([2,3]),ans=-k*a+"/("+linS(a,b)+")^"+(k+1);
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = \\frac{1}{("+lin(a,b)+")^{"+k+"}}")+".",ans,M("f(x) = ("+lin(a,b)+")^{-"+k+"}")+", "+M("f'(x) = -"+k+" \\cdot "+par(a)+"("+lin(a,b)+")^{-"+(k+1)+"} = \\frac{"+-k*a+"}{("+lin(a,b)+")^{"+(k+1)+"}}")+".",
 {ctx:"inverse-puissance",guide:[GS("Écris "+M("f(x) = u^{p}")+" : exposant "+M("p")+" ?",-k,M(-k)+"."),GX(M("f'(x)")+" ?",ans,M("\\frac{"+-k*a+"}{("+lin(a,b)+")^{"+(k+1)+"}}")+".")],
@@ -354,28 +354,28 @@ traps:[TX(-k+"/("+linS(a,b)+")^"+(k+1),"Multiplie par u' = "+a+"."),TX(k*a+"/("+
 ()=>{const[x1,r]=pk([[3,5],[4,5],[6,10],[8,10],[5,13],[12,13],[8,17],[15,17]]),x0=x1*pk([1,-1]),a=r*r-x1*x1,v=x0/ r;
 return QN("Pour "+M("f(x) = \\sqrt{x^2 + "+a+"}")+", calcule "+M("f'("+x0+")")+".",v,M("f'(x) = \\frac{2x}{2\\sqrt{x^2 + "+a+"}} = \\frac{x}{\\sqrt{x^2 + "+a+"}}")+" ; "+M("f'("+x0+") = \\frac{"+x0+"}{"+r+"}")+".",
 {ctx:"racine-carre",guide:[GS(M("u("+x0+")")+" avec "+M("u = x^2 + "+a)+" ?",r*r,M(r*r)+"."),GS(M("u'("+x0+")")+" ?",2*x0,M(2*x0)+"."),GS(M("f'("+x0+") = \\frac{u'}{2\\sqrt{u}}")+" ?",v,M(fT(v))+".")],
-traps:[TR(1/(2*r),"Multiplie par u' = 2x."),TR(2*x0/ r,"(√u)' = u'/(2√u) : le 2 se simplifie."),TR(r,"C'est f("+x0+").")]});},
+traps:[TR(1/(2*r),"Multiplie par u' = 2x."),TR(2*x0/ r,"\\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\) : le 2 se simplifie."),TR(r,"C'est \\(f("+x0+")\\).")]});},
 ],
 3:[
 ()=>{const p=nz(-3,3),n=R.int(2,3),x0=nz(-2,3);if(x0===p)return null;const v=(x0-p)**n+n*x0*(x0-p)**(n-1);if(!v)return null;
 return QN("Pour "+M("f(x) = x("+lin(1,-p)+")^{"+n+"}")+", calcule "+M("f'("+x0+")")+" (produit et composée).",v,M("f'(x) = ("+lin(1,-p)+")^{"+n+"} + "+n+"x"+pwT(lin(1,-p),n-1))+" ; "+M("f'("+x0+") = "+(x0-p)**n+sg(n*x0*(x0-p)**(n-1))+" = "+v)+".",
 {ctx:"produit-composee",guide:[GS(M("u'v")+" en "+M(x0)+" ("+M("u = x")+", "+M("v = "+pwT(lin(1,-p),n))+") ?",(x0-p)**n,M((x0-p)**n)+"."),GS(M("uv'")+" en "+M(x0)+" ?",n*x0*(x0-p)**(n-1),M(n*x0*(x0-p)**(n-1))+"."),GS("Somme ?",v,M(v)+".")],
-traps:[TR(n*x0*(x0-p)**(n-1),"Il manque le terme "+M("u' \\cdot v = ("+lin(1,-p)+")^{"+n+"}")+"."),TR((x0-p)**n,"Il manque le terme u · v'."),TR(n*(x0-p)**(n-1),"La dérivée d'un produit n'est pas u' · v'.")]});},
+traps:[TR(n*x0*(x0-p)**(n-1),"Il manque le terme "+M("u' \\cdot v = ("+lin(1,-p)+")^{"+n+"}")+"."),TR((x0-p)**n,"Il manque le terme \\(u \\cdot v'\\)."),TR(n*(x0-p)**(n-1),"La dérivée d'un produit n'est pas u' · v'.")]});},
 ()=>{const ctx=pk(["maree","roue"]);
 if(ctx==="maree"){const A=pk([2,3,4]),m=pk([3,4,5]),[t0,c]=pk([[0,1],[2,0.5],[4,-0.5],[6,-1],[8,-0.5],[10,0.5]]),v=A*c*Math.PI/ 6;
 return QN("Dans un port, la hauteur d'eau vaut "+M("h(t) = "+m+" + "+A+"\\sin\\left(\\frac{\\pi t}{6}\\right)")+" mètres ("+M("t")+" en heures). À quelle vitesse (en m/h) l'eau monte-t-elle à "+M("t = "+t0)+" ? Valeur exacte (négative si elle descend).",v,
 M("h'(t) = "+A+" \\cdot \\frac{\\pi}{6}\\cos\\left(\\frac{\\pi t}{6}\\right)")+" ; "+M("h'("+t0+") = "+fT(A/ 6)+"\\pi \\cdot "+par(c)+" = "+fT(A*c/ 6)+"\\pi")+" m/h.",
 {ctx:"maree",guide:[GS("Dérivée de l'intérieur "+M("\\frac{\\pi t}{6}")+" (valeur exacte, tape pi) ?",Math.PI/ 6,M("\\frac{\\pi}{6}")+"."),GS(M("\\cos\\left(\\frac{\\pi \\cdot "+t0+"}{6}\\right)")+" ?",c,M(fT(c))+"."),GS(M("h'("+t0+")")+" ?",v,M(fT(A*c/ 6)+"\\pi")+" m/h.")],
-traps:[TR(A*c,"Multiplie par la dérivée de l'intérieur, π/6."),TR(-v,"(sin u)' = u' · cos u : vérifie le signe de cos."),TR(m+A*Math.sin(Math.PI*t0/ 6),"C'est la hauteur h("+t0+"), pas la vitesse.")]});}
+traps:[TR(A*c,"Multiplie par la dérivée de l'intérieur, \\(\\frac{\\pi}{6}\\)."),TR(-v,"(sin u)' = u' · cos u : vérifie le signe de cos."),TR(m+A*Math.sin(Math.PI*t0/ 6),"C'est la hauteur h("+t0+"), pas la vitesse.")]});}
 const R0=pk([20,25,30]),[t0,s]=pk([[1,0.5],[3,1],[5,0.5],[7,-0.5],[9,-1],[11,-0.5]]),v=R0*s*Math.PI/ 6;
 return QN("Une cabine de grande roue est à la hauteur "+M("h(t) = "+(R0+2)+" - "+R0+"\\cos\\left(\\frac{\\pi t}{6}\\right)")+" mètres ("+M("t")+" en minutes). À quelle vitesse verticale (en m/min) monte-t-elle à "+M("t = "+t0)+" ? Valeur exacte (négative si elle descend).",v,
 M("h'(t) = "+R0+" \\cdot \\frac{\\pi}{6}\\sin\\left(\\frac{\\pi t}{6}\\right)")+" ; "+M("h'("+t0+") = "+fT(R0/ 6)+"\\pi \\cdot "+par(s)+" = "+fT(R0*s/ 6)+"\\pi")+" m/min.",
 {ctx:"grande-roue",guide:[GS(M("\\sin\\left(\\frac{\\pi \\cdot "+t0+"}{6}\\right)")+" ?",s,M(fT(s))+"."),GS(M("h'("+t0+")")+" (tape pi) ?",v,M(fT(R0*s/ 6)+"\\pi")+" m/min.")],
-traps:[TR(R0*s,"Multiplie par la dérivée de l'intérieur, π/6."),TR(-v,"(−cos u)' = u' · sin u : le signe est +."),TR(R0*Math.PI/ 6*Math.cos(Math.PI*t0/ 6),"La dérivée de cos est −sin, pas cos.")]});},
+traps:[TR(R0*s,"Multiplie par la dérivée de l'intérieur, \\(\\frac{\\pi}{6}\\)."),TR(-v,"(−cos u)' = u' · sin u : le signe est +."),TR(R0*Math.PI/ 6*Math.cos(Math.PI*t0/ 6),"La dérivée de cos est −sin, pas cos.")]});},
 ()=>{const a=pk([1,2,3,4]),b=pk([1,4,9,5,2]),ans=(a===1?"":a)+"x/sqrt("+tp([a,0,b])+")";
 return QX("Donne "+M("f'(x)")+" pour "+M("f(x) = \\sqrt{"+P2([a,0,b])+"}")+". Tape « sqrt(…) » pour la racine.",ans,M("f'(x) = \\frac{"+2*a+"x}{2\\sqrt{"+P2([a,0,b])+"}} = \\frac{"+(a===1?"":a)+"x}{\\sqrt{"+P2([a,0,b])+"}}")+".",
 {ctx:"racine-expression",guide:[GX("Dérivée de l'intérieur "+M("u = "+P2([a,0,b]))+" ?",mS(2*a,1),M(mT(2*a,1))+"."),GX(M("f'(x) = \\frac{u'}{2\\sqrt{u}}")+" ?",ans,M("\\frac{"+(a===1?"":a)+"x}{\\sqrt{"+P2([a,0,b])+"}}")+".")],
-traps:[TX("1/(2*sqrt("+tp([a,0,b])+"))","Multiplie par u' = "+2*a+"x."),TX(2*a+"x/sqrt("+tp([a,0,b])+")","(√u)' = u'/(2√u) : le 2 se simplifie."),TX("sqrt("+2*a+"x)","On ne dérive pas sous la racine : (√u)' = u'/(2√u).")]});},
+traps:[TX("1/(2*sqrt("+tp([a,0,b])+"))","Multiplie par u' = "+2*a+"x."),TX(2*a+"x/sqrt("+tp([a,0,b])+")","\\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\) : le 2 se simplifie."),TX("sqrt("+2*a+"x)","On ne dérive pas sous la racine : \\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\).")]});},
 ],
 };
 
@@ -389,7 +389,7 @@ traps:[TX(tp([m,y0]),"y = m(x − x₀) + f(x₀) : développe, l'ordonnée à l
 ()=>{const x0=nz(-4,4),v=nz(-6,6),m=nz(-5,5),p=v-m*x0;if(!p)return null;
 return QX("On sait que "+M("f("+x0+") = "+v)+" et "+M("f'("+x0+") = "+m)+". Donne l'équation de la tangente au graphe de "+M("f")+" au point d'abscisse "+M(x0)+". Réponds « y = … ».",tp([m,p]),M("y = "+m+"(x - "+par(x0)+")"+sg(v)+" = "+P2([m,p]))+".",
 {ctx:"donnees",guide:[GS("Pente de la tangente ?",m,M("f'("+x0+") = "+m)+"."),GS("Ordonnée à l'origine "+M("p = f(x_0) - m x_0")+" ?",p,M(v+" - "+par(m)+" \\cdot "+par(x0)+" = "+p)+"."),GX("Tangente ?",tp([m,p]),M("y = "+P2([m,p]))+".")],
-traps:[TX(tp([m,v]),"La tangente passe par ("+x0+" ; "+v+"), pas par (0 ; "+v+")."),TX(tp([v,m]),"La pente est f'("+x0+") = "+m+"."),TX(tp([m,v+m*x0]),"p = f(x₀) − m·x₀ : attention au signe.")]});},
+traps:[TX(tp([m,v]),"La tangente passe par ("+x0+" ; "+v+"), pas par (0 ; "+v+")."),TX(tp([v,m]),"La pente est \\(f'("+x0+") = "+m+"\\)."),TX(tp([m,v+m*x0]),"p = f(x₀) − m·x₀ : attention au signe.")]});},
 ()=>{const cs=[pk([1,-1,2,-2]),R.int(-4,4),R.int(-5,5)],x0=nz(-3,3),y0=pv(cs,x0),m=pv(dP(cs),x0),p=y0-m*x0;if(!m||!p)return null;
 return QN("Où la tangente au graphe de "+ftex(cs)+" au point d'abscisse "+M(x0)+" coupe-t-elle l'axe des "+M("y")+" ? Donne l'ordonnée.",p,"Tangente "+M("y = "+m+"(x - "+par(x0)+")"+sg(y0)+" = "+P2([m,p]))+" : elle coupe l'axe des "+M("y")+" en "+M(p)+".",
 {ctx:"ordonnee-origine",guide:[GS(M("f("+x0+")")+" ?",y0,M(y0)+"."),GS(M("f'("+x0+")")+" ?",m,M(m)+"."),GS("Valeur de la tangente en "+M("x = 0")+" ?",p,M(y0+" - "+par(m)+" \\cdot "+par(x0)+" = "+p)+".")],
@@ -399,15 +399,15 @@ traps:[TR(y0,"C'est l'ordonnée du point de contact, pas celle de l'intersection
 ()=>{const cs=[pk([1,-1,2]),R.int(-3,3),R.int(-5,5),R.int(-5,5)],x0=nz(-2,2),y0=pv(cs,x0),m=pv(dP(cs),x0),p=y0-m*x0;if(!m)return null;
 return QX("Donne l'équation de la tangente au graphe de "+ftex(cs)+" au point d'abscisse "+M(x0)+". Réponds « y = … ».",tp([m,p]),M("f("+x0+") = "+y0)+", "+M("f'(x) = "+P2(dP(cs)))+", "+M("f'("+x0+") = "+m)+" : "+M("y = "+P2([m,p]))+".",
 {ctx:"cubique",guide:[GS(M("f("+x0+")")+" ?",y0,M(y0)+"."),GS(M("f'("+x0+")")+" ?",m,M(m)+"."),GX("Tangente ?",tp([m,p]),M("y = "+P2([m,p]))+".")],
-traps:[TX(tp([m,y0]),"y = m(x − x₀) + f(x₀) : développe."),TX(tp([m,y0+m*x0]),"p = f(x₀) − m·x₀ : attention au signe."),TX(tp([y0,m]),"La pente est f'("+x0+") = "+m+".")]});},
+traps:[TX(tp([m,y0]),"y = m(x − x₀) + f(x₀) : développe."),TX(tp([m,y0+m*x0]),"p = f(x₀) − m·x₀ : attention au signe."),TX(tp([y0,m]),"La pente est \\(f'("+x0+") = "+m+"\\).")]});},
 ()=>{const[r,ds]=pk([[5,[1,2,3,-1,-2]],[10,[1,2,3,4,-1,-2,-3]],[4,[1,2,-1,-2]],[20,[2,4,-2,6]]]),d=pk(ds),N=r*r,v=r6(r+d/(2*r));
 return QN("Avec l'approximation affine de "+M("f(x) = \\sqrt{x}")+" en "+M(N)+" (la tangente), donne une valeur approchée de "+M("\\sqrt{"+(N+d)+"}")+".",v,M("f("+(N+d)+") \\approx f("+N+") + f'("+N+") \\cdot "+par(d)+" = "+r+" + \\frac{"+d+"}{"+2*r+"} = "+nb(v))+".",
 {ctx:"approx-racine",guide:[GS(M("f'("+N+") = \\frac{1}{2\\sqrt{"+N+"}}")+" ?",1/(2*r),M("\\frac{1}{"+2*r+"}")+"."),GS(M("f("+N+") + f'("+N+") \\cdot "+par(d))+" ?",v,M(nb(v))+".")],
-traps:[TR(r6(r+d/ r),"f'("+N+") = 1/(2√"+N+") = 1/"+2*r+"."),TR(r+d,"On ajoute f'("+N+") · "+d+", pas "+d+"."),TR(r6(r+d/(2*N)),"f'(x) = 1/(2√x), pas 1/(2x).")]});},
+traps:[TR(r6(r+d/ r),"f'("+N+") = 1/(2√"+N+") = 1/"+2*r+"."),TR(r+d,"On ajoute f'("+N+") · "+d+", pas "+d+"."),TR(r6(r+d/(2*N)),"\\(f'(x) = \\frac{1}{2\\sqrt{x}}\\), pas \\(\\frac{1}{2x}\\).")]});},
 ()=>{const[k,x0]=pk([[4,1],[4,2],[8,2],[12,2],[18,3],[9,3],[16,4],[4,-1],[8,-2],[18,-3]]),m=-k/(x0*x0),p=2*k/ x0;
 return QX("Donne l'équation de la tangente au graphe de "+M("f(x) = \\frac{"+k+"}{x}")+" au point d'abscisse "+M(x0)+". Réponds « y = … ».",tp([m,p]),M("f("+x0+") = "+k/ x0)+", "+M("f'(x) = -\\frac{"+k+"}{x^2}")+", "+M("f'("+x0+") = "+m)+" : "+M("y = "+P2([m,p]))+".",
 {ctx:"hyperbole",guide:[GS(M("f("+x0+")")+" ?",k/ x0,M(k/ x0)+"."),GS(M("f'("+x0+")")+" ?",m,M(m)+"."),GX("Tangente ?",tp([m,p]),M("y = "+P2([m,p]))+".")],
-traps:[TX(tp([-m,p]),"(k/x)' = −k/x² : la pente est négative."),TX(tp([m,k/ x0]),"y = m(x − x₀) + f(x₀) : développe."),TX(tp([m,0]),"Il manque l'ordonnée à l'origine.")]});},
+traps:[TX(tp([-m,p]),"\\(\\left(\\frac{k}{x}\\right)' = -\\frac{k}{x^2}\\) : la pente est négative."),TX(tp([m,k/ x0]),"y = m(x − x₀) + f(x₀) : développe."),TX(tp([m,0]),"Il manque l'ordonnée à l'origine.")]});},
 ],
 3:[
 ()=>{const a=pk([1,-1,2,-2]),b=R.int(-4,4),c=R.int(-4,4),x=nz(-3,3),m=2*a*x+b,cs=[a,b,c],y=pv(cs,x);if(!m)return null;
@@ -417,12 +417,12 @@ traps:[TP([x,m],"La pente "+m+" n'est pas l'ordonnée : calcule f("+x+")."),TP([
 ()=>{const s=R.int(1,5),c=s*s,a=pk([1,2]);
 return QSet("Quelles tangentes au graphe de "+M("f(x) = "+P2([a,0,a*c]))+" passent par l'origine ? Donne les abscisses des points de contact.",[-s,s],"Tangente en "+M("t")+" : "+M("y = "+2*a+"t \\, x - "+(a===1?"":a)+"t^2 + "+a*c)+". Elle passe par "+M("O")+" si "+M((a===1?"":a)+"t^2 = "+a*c)+" : "+M("t = \\pm "+s)+".",
 {ctx:"tangentes-origine",guide:[GX("Ordonnée à l'origine de la tangente au point d'abscisse "+M("t")+" (en fonction de "+M("t")+") ?",tp([-a,0,a*c],"t"),M(P2([-a,0,a*c],"t"))+"."),GSet("Elle vaut 0 pour ?",[-s,s],M("t = \\pm "+s)+".")],
-traps:[TSt([s],"Il y a deux tangentes, symétriques."),TSt([-c,c],c===1?"t² = 1.":"t² = "+c+" : prends la racine."),TSt([0],"En t = 0, la tangente est horizontale à la hauteur "+a*c+" : elle ne passe pas par O.")]});},
+traps:[TSt([s],"Il y a deux tangentes, symétriques."),TSt([-c,c],c===1?"t² = 1.":"t² = "+c+" : prends la racine."),TSt([0],"En \\(t = 0\\), la tangente est horizontale à la hauteur "+a*c+" : elle ne passe pas par O.")]});},
 ()=>{const N=pk([2,3,5,6,7,8,10,11,12,13,15,17]),x0=Math.round(Math.sqrt(N))+pk([0,1]),v=(x0*x0+N)/(2*x0);
 return QN("Méthode de Newton pour "+M("\\sqrt{"+N+"}")+" : on part de "+M("x_0 = "+x0)+" et on remplace la courbe de "+M("f(x) = x^2 - "+N)+" par sa tangente en "+M("x_0")+". Où cette tangente coupe-t-elle l'axe des "+M("x")+" ? (Valeur exacte.)",v,
 M("f("+x0+") = "+(x0*x0-N))+", "+M("f'("+x0+") = "+2*x0)+" ; "+M("x_1 = x_0 - \\frac{f(x_0)}{f'(x_0)} = "+x0+" - \\frac{"+(x0*x0-N)+"}{"+2*x0+"} = "+fT(v))+" (proche de "+M("\\sqrt{"+N+"}")+").",
 {ctx:"newton",guide:[GS(M("f("+x0+")")+" ?",x0*x0-N,M(x0*x0-N)+"."),GS(M("f'("+x0+")")+" ?",2*x0,M(2*x0)+"."),GS("Zéro de la tangente "+M("x_0 - \\frac{f(x_0)}{f'(x_0)}")+" ?",v,M(fT(v))+".")],
-traps:[TR(x0+(x0*x0-N)/(2*x0),"x₁ = x₀ − f(x₀)/f'(x₀) : on soustrait."),TR((x0*x0-N)/(2*x0),"C'est le déplacement ; il faut partir de x₀."),TR(x0-(x0*x0-N),"Divise f(x₀) par la pente f'(x₀) = "+2*x0+".")]});},
+traps:[TR(x0+(x0*x0-N)/(2*x0),"x₁ = x₀ − f(x₀)/f'(x₀) : on soustrait."),TR((x0*x0-N)/(2*x0),"C'est le déplacement ; il faut partir de x₀."),TR(x0-(x0*x0-N),"Divise \\(f(x_0)\\) par la pente f'(x₀) = "+2*x0+".")]});},
 ],
 };
 
@@ -436,14 +436,14 @@ traps:[TR(min,"En "+min+", f' passe de − à + : c'est un minimum."),TR(-max,"L
 ()=>{const s=R.int(1,4),d=R.int(-5,5),k=pk([1,2]),cs=[k,0,-3*k*s*s,d];
 return QSet("En quelles abscisses "+ftex(cs)+" admet-elle un extremum local ?",[-s,s],M("f'(x) = "+P2(dP(cs))+" = "+3*k+"(x - "+s+")(x + "+s+")")+" : s'annule et change de signe en "+M("\\pm "+s)+".",
 {ctx:"cubique-symetrique",guide:[GX(M("f'(x)")+" ?",tp(dP(cs)),M(P2(dP(cs)))+"."),GSet("Zéros de "+M("f'")+" ?",[-s,s],M("\\pm "+s)+".")],
-traps:[TSt([s],"f'(x) = 0 a deux solutions."),TSt([0],"On cherche les zéros de f', pas ceux de f ou de f''."),TSt([-s*s,s*s],"x² = "+s*s+" : prends la racine.")]});},
+traps:[TSt([s],"\\(f'(x) = 0\\) a deux solutions."),TSt([0],"On cherche les zéros de f', pas ceux de f ou de f''."),TSt([-s*s,s*s],"x² = "+s*s+" : prends la racine.")]});},
 
 
 ()=>{const p=nz(-4,4),q=p+pk([-5,-4,-3,-2,2,3,4,5]),s=pk([1,-1]),ext=q;if(Math.abs(q)<=1)return null;
 return Object.assign(QN("La dérivée d'une fonction "+M("f")+" est "+M("f'(x) = "+(s>0?"":"-")+"(x"+sg(-p)+")^2(x"+sg(-q)+")")+". En quelle abscisse "+M("f")+" admet-elle un extremum local ?",ext,
 M("f'")+" s'annule en "+M(p)+" et en "+M(q)+". Le facteur "+M("(x"+sg(-p)+")^2")+" est toujours positif : "+M("f'")+" ne change pas de signe en "+M(p)+" (palier, pas d'extremum). Elle change de signe en "+M(q)+" : "+(s>0?"minimum":"maximum")+" local.",
 {ctx:"racine-double",guide:[GSet("Zéros de "+M("f'")+" ?",[p,q],M(p)+" et "+M(q)+"."),GS("En lequel de ces zéros "+M("f'")+" change-t-elle de signe ?",ext,M(ext)+".")],
-traps:[TR(p,"En "+p+", f' s'annule sans changer de signe (carré) : c'est un palier, pas un extremum."),TR(-q,"Le facteur (x − a) s'annule en a : vérifie le signe."),TR(-p,"Le facteur (x − a) s'annule en a ; et en ce point, f' ne change pas de signe.")]}),{shownOk:true});},
+traps:[TR(p,"En "+p+", f' s'annule sans changer de signe (carré) : c'est un palier, pas un extremum."),TR(-q,"Le facteur \\((x - a)\\) s'annule en \\(a\\) : vérifie le signe."),TR(-p,"Le facteur \\((x - a)\\) s'annule en \\(a\\) ; et en ce point, \\(f'\\) ne change pas de signe.")]}),{shownOk:true});},
 ],
 2:[
 ()=>{const p=nz(-4,2),q=p+pk([2,4]),b=-1.5*(p+q),c=3*p*q,d=R.int(-5,5),cs=[1,b,c,d],fp=pv(cs,p),fq=pv(cs,q);
@@ -484,12 +484,12 @@ const OP={
 return QN("Une entreprise produit "+M("q")+" "+it+" par mois pour un coût total "+M("C(q) = "+co(a)+"q^2 + "+b+"q + "+nb(F))+" CHF. Le coût moyen par pièce est "+M("C_M(q) = \\frac{C(q)}{q}")+". "+(ask==="q"?"Quelle production rend le coût moyen minimal ?":"Quel est le coût moyen minimal (en CHF par pièce) ?"),ask==="q"?q0:CM,
 M("C_M(q) = "+co(a)+"q + "+b+" + \\frac{"+nb(F)+"}{q}")+", "+M("C_M'(q) = "+a+" - \\frac{"+nb(F)+"}{q^2} = 0")+" pour "+M("q^2 = "+nb(F/ a))+", "+M("q = "+q0)+" ; "+M("C_M("+q0+") = "+nb(a*q0)+" + "+b+" + "+nb(F/ q0)+" = "+nb(CM))+" CHF.",
 {ctx:"cout-moyen-"+ask,guide:[GX(M("C_M(q)")+" (simplifié) ?",(a===1?"":a)+"q + "+b+" + "+F+"/q",M(co(a)+"q + "+b+" + \\frac{"+nb(F)+"}{q}")+"."),GS(M("C_M'(q) = 0")+" pour "+M("q > 0")+" ?",q0,M(q0)+".")].concat(ask==="CM"?[GS(M("C_M("+q0+")")+" ?",CM,M(nb(CM))+" CHF.")]:[]),
-traps:ask==="q"?[TR(F/ a,"C'est q² : prends la racine."),TR(Math.sqrt(F),"\\(C_M'(q) = "+a+" − "+F+"/q^2\\) : q² = "+F+" ÷ "+a+"."),TR(F/ q0,"C'est la part des frais fixes ; on demande q.")]:[TR(q0,"C'est la production ; calcule \\(C_M("+q0+")\\)."),TR(a*q0+b,"N'oublie pas les frais fixes répartis : "+F+" ÷ "+q0+"."),TR(a*q0*q0+b*q0+F,"C'est le coût total, pas le coût moyen.")]});},
+traps:ask==="q"?[TR(F/ a,"C'est \\(q^2\\) : prends la racine."),TR(Math.sqrt(F),"\\(C_M'(q) = "+a+" − "+F+"/q^2\\) : q² = "+F+" ÷ "+a+"."),TR(F/ q0,"C'est la part des frais fixes ; on demande q.")]:[TR(q0,"C'est la production ; calcule \\(C_M("+q0+")\\)."),TR(a*q0+b,"N'oublie pas les frais fixes répartis : "+F+" ÷ "+q0+"."),TR(a*q0*q0+b*q0+F,"C'est le coût total, pas le coût moyen.")]});},
 ()=>{const x0=R.int(4,10),S=3*x0*x0,ask=pk(["x","V"]),V=x0**3/ 2;
 return QN("Une boîte sans couvercle, à base carrée de côté "+M("x")+", est fabriquée avec "+M(nb(S)+tu("cm^2"))+" de carton. Sa hauteur vaut donc "+M("h = \\frac{"+nb(S)+" - x^2}{4x}")+". "+(ask==="x"?"Quel côté "+M("x")+" (en cm) rend son volume maximal ?":"Quel est son volume maximal (en cm³) ?"),ask==="x"?x0:V,
 M("V(x) = x^2 h = \\frac{"+nb(S)+"x - x^3}{4}")+", "+M("V'(x) = \\frac{"+nb(S)+" - 3x^2}{4} = 0")+" pour "+M("x^2 = "+x0*x0)+", "+M("x = "+x0)+" (+ puis −) ; "+M("V("+x0+") = \\frac{"+nb(S*x0)+" - "+nb(x0**3)+"}{4} = "+nb(V))+" cm³.",
 {ctx:"boite-surface-"+ask,guide:[GX(M("V(x) = x^2 h")+" (développé) ?","("+S+"x - x^3)/4",M("\\frac{"+nb(S)+"x - x^3}{4}")+"."),GS(M("V'(x) = 0")+" pour "+M("x > 0")+" ?",x0,M(x0)+" cm.")].concat(ask==="V"?[GS("Volume maximal ?",V,M(nb(V))+" cm³.")]:[]),
-traps:ask==="x"?[TR(Math.sqrt(S),"x² = S donnerait h = 0 : résous V'(x) = 0, soit 3x² = "+S+"."),TR(x0*x0,"C'est x² ; prends la racine."),TR(S/ 4,"Dérive V(x) = ("+S+"x − x³) ÷ 4.")]:[TR(x0,"C'est le côté ; calcule V("+x0+")."),TR(x0**3,"V = (S·x − x³) ÷ 4 : n'oublie pas de diviser."),TR(S*x0/ 4,"Il faut retrancher x³.")]});},
+traps:ask==="x"?[TR(Math.sqrt(S),"x² = S donnerait h = 0 : résous V'(x) = 0, soit 3x² = "+S+"."),TR(x0*x0,"C'est \\(x^2\\) ; prends la racine."),TR(S/ 4,"Dérive V(x) = ("+S+"x − x³) ÷ 4.")]:[TR(x0,"C'est le côté ; calcule V("+x0+")."),TR(x0**3,"\\(V = (S \\cdot x - x^3) \\div 4\\) : n'oublie pas de diviser."),TR(S*x0/ 4,"Il faut retrancher \\(x^3\\).")]});},
 ()=>{const k=R.int(2,8),S=3*k,ask=pk(["y","P"]),y=2*k,Pm=4*k**3;
 return QN("Deux nombres positifs "+M("x")+" et "+M("y")+" ont pour somme "+M(S)+". On veut rendre le produit "+M("P = x y^2")+" le plus grand possible. "+(ask==="y"?"Quelle valeur de "+M("y")+" faut-il choisir ?":"Quelle est la valeur maximale de "+M("P")+" ?"),ask==="y"?y:Pm,
 M("P(y) = ("+S+" - y)y^2 = "+S+"y^2 - y^3")+", "+M("P'(y) = "+2*S+"y - 3y^2 = y("+2*S+" - 3y)")+" : "+M("y = "+y)+", "+M("x = "+k)+", "+M("P = "+k+" \\cdot "+y*y+" = "+Pm)+".",
@@ -501,7 +501,7 @@ traps:ask==="y"?[TR(S/ 2,"La moitié n'est pas l'optimum ici : y compte au carr�
 return QN("Dans une feuille carrée de carton de "+M(L+tu("cm"))+" de côté, on découpe un carré de côté "+M("x")+" à chaque coin, puis on plie pour obtenir une boîte sans couvercle. "+(ask==="x"?"Quelle valeur de "+M("x")+" (en cm) donne le volume maximal ?":"Quel est le volume maximal (en cm³) ?"),ask==="x"?x:V,
 M("V(x) = x("+L+" - 2x)^2")+", "+M("V'(x) = ("+L+" - 2x)("+L+" - 6x)")+" ; "+M("x = "+L/ 2)+" donne une boîte plate, donc "+M("x = "+x)+" cm et "+M("V = "+x+" \\cdot "+(L-2*x)+"^2 = "+nb(V))+" cm³.",
 {ctx:"boite-"+ask,guide:[GX(M("V(x)")+" développé ?",tp([4,-4*L,L*L,0]),M(P2([4,-4*L,L*L,0]))+"."),GX(M("V'(x)")+" ?",tp([12,-8*L,L*L]),M(P2([12,-8*L,L*L]))+"."),GS("Zéro utile de "+M("V'")+" ("+M("0 < x < "+L/ 2)+") ?",x,M(x)+" cm.")].concat(ask==="V"?[GS("Volume maximal ?",V,M(nb(V))+" cm³.")]:[]),
-traps:ask==="x"?[TR(L/ 2,"En x = "+L/ 2+", le fond disparaît : volume nul."),TR(L/ 4,"Dérive V(x) : V'(x) = ("+L+" − 2x)("+L+" − 6x)."),TR(L/ 3,"Résous V'(x) = 0.")]:[TR(x,"C'est x ; calcule V("+x+")."),TR((L/ 4)*(L/ 2)**2,"x = "+L/ 4+" n'est pas l'optimum.")]});},
+traps:ask==="x"?[TR(L/ 2,"En x = "+L/ 2+", le fond disparaît : volume nul."),TR(L/ 4,"Dérive V(x) : V'(x) = ("+L+" − 2x)("+L+" − 6x)."),TR(L/ 3,"Résous \\(V'(x) = 0\\).")]:[TR(x,"C'est x ; calcule V("+x+")."),TR((L/ 4)*(L/ 2)**2,"x = "+L/ 4+" n'est pas l'optimum.")]});},
 ()=>{const m=R.int(2,5),ask=pk(["q","B"]),q=2*m,B=4*m**3;
 return QN("Le bénéfice d'une usine vaut "+M("B(q) = "+P2([-1,3*m,0,0],"q"))+" (en milliers de CHF, "+M("q")+" en centaines de pièces). "+(ask==="q"?"Quelle production "+M("q")+" rend le bénéfice maximal ?":"Quel est le bénéfice maximal (en milliers de CHF) ?"),ask==="q"?q:B,
 M("B'(q) = "+P2([-3,6*m,0],"q")+" = -3q(q - "+2*m+")")+" : maximum en "+M("q = "+q)+" ; "+M("B("+q+") = "+B)+".",
@@ -518,7 +518,7 @@ traps:ask==="x"?[TR(c,"Résous A'(x) = "+2*c+" − 6x² = 0."),TR(s*s,"x² = "+s
 return QN("Une boîte sans couvercle, à base carrée, doit contenir "+M(nb(V)+tu("cm^3"))+". On veut utiliser le moins de matière possible. "+(ask==="x"?"Quel côté de base (en cm) faut-il choisir ?":"Quelle est l'aire minimale de matière (en cm²) ?"),ask==="x"?x:S,
 "Hauteur "+M("h = \\frac{"+nb(V)+"}{x^2}")+", "+M("S(x) = x^2 + 4xh = x^2 + \\frac{"+nb(4*V)+"}{x}")+", "+M("S'(x) = 2x - \\frac{"+nb(4*V)+"}{x^2} = 0 \\iff x^3 = "+nb(2*V))+" : "+M("x = "+x)+" cm, "+M("h = "+h)+" cm, "+M("S = "+nb(S))+" cm².",
 {ctx:"boite-ouverte-"+ask,guide:[GX(M("S(x)")+" en fonction de "+M("x")+" ?","x^2 + "+4*V+"/x",M("x^2 + \\frac{"+nb(4*V)+"}{x}")+"."),GS(M("S'(x) = 0 \\iff x^3 =")+" ?",2*V,M(nb(2*V))+"."),GS(M("x")+" ?",x,M(x)+" cm.")].concat(ask==="S"?[GS(M("S("+x+")")+" ?",S,M(nb(S))+" cm².")]:[]),
-traps:ask==="x"?[TR(r6(Math.cbrt(V)),"Le cube n'est pas l'optimum sans couvercle : x³ = 2V."),TR(h,"C'est la hauteur.")]:[TR(r6(6*Math.cbrt(V)**2-Math.cbrt(V)**2),"Ce cube n'est pas l'optimum : x³ = 2V."),TR(x,"C'est le côté ; calcule S.")]});},
+traps:ask==="x"?[TR(r6(Math.cbrt(V)),"Le cube n'est pas l'optimum sans couvercle : \\(x^3 = 2V\\)."),TR(h,"C'est la hauteur.")]:[TR(r6(6*Math.cbrt(V)**2-Math.cbrt(V)**2),"Ce cube n'est pas l'optimum : x³ = 2V."),TR(x,"C'est le côté ; calcule S.")]});},
 ()=>{const k=R.int(2,6),V=2*k**3,ask=pk(["r","h"]);
 return QN("Une boîte de conserve cylindrique doit contenir "+M(nb(V)+"\\pi"+tu("cm^3"))+". Pour utiliser le moins de métal possible (aire totale minimale), "+(ask==="r"?"quel rayon (en cm) faut-il choisir ?":"quelle hauteur (en cm) faut-il choisir ?"),ask==="r"?k:2*k,
 M("h = \\frac{"+V+"}{r^2}")+", "+M("S(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi r^2 + \\frac{"+2*V+"\\pi}{r}")+", "+M("S'(r) = 4\\pi r - \\frac{"+2*V+"\\pi}{r^2} = 0 \\iff r^3 = "+k**3)+" : "+M("r = "+k)+" cm, "+M("h = "+2*k)+" cm (hauteur = diamètre).",
@@ -528,7 +528,7 @@ traps:ask==="r"?[TR(2*k,"C'est la hauteur (égale au diamètre)."),TR(r6(Math.cb
 return QN("Un camion fait un trajet de "+M(d+tu("km"))+" à vitesse constante "+M("v")+" (km/h). Le chauffeur coûte "+M(nb(a))+" CHF par heure et le carburant "+M("\\frac{v^2}{"+kk+"}")+" CHF par heure. Le coût du trajet est "+M("C(v) = \\frac{"+d+"}{v}\\left("+nb(a)+" + \\frac{v^2}{"+kk+"}\\right)")+". Quelle vitesse rend ce coût minimal ?",v,
 M("C(v) = \\frac{"+nb(d*a)+"}{v} + \\frac{"+d+"v}{"+kk+"}")+", "+M("C'(v) = -\\frac{"+nb(d*a)+"}{v^2} + \\frac{"+d+"}{"+kk+"} = 0 \\iff v^2 = "+nb(a*kk))+" : "+M("v = "+v)+" km/h.",
 {ctx:"camion",guide:[GS(M("C'(v) = 0 \\iff v^2 =")+" ?",a*kk,M(nb(a*kk))+"."),GS(M("v")+" ?",v,M(v)+" km/h.")],
-traps:[TR(r6(Math.sqrt(a)),"v² = "+nb(a)+" · "+kk+" : multiplie par "+kk+"."),TR(a*kk,"C'est v² : prends la racine."),TR(r6(Math.sqrt(a*kk/ 2)),"Résous C'(v) = 0 sans diviser par 2.")]});},
+traps:[TR(r6(Math.sqrt(a)),"v² = "+nb(a)+" · "+kk+" : multiplie par "+kk+"."),TR(a*kk,"C'est v² : prends la racine."),TR(r6(Math.sqrt(a*kk/ 2)),"Résous \\(C'(v) = 0\\) sans diviser par 2.")]});},
 ],
 };
 
@@ -537,7 +537,7 @@ const PROBS={
 tauxvar:[()=>P("Une voiture électrique a parcouru d(t) = 2t² + 5t mètres après t secondes.",[["a) Distance après 4 s (m)",52],["b) Vitesse moyenne entre 2 s et 4 s (m/s)",17],["c) Vitesse moyenne entre 4 s et 4,5 s (m/s)",22]],["d(2) = 18 et d(4) = 52.","d(4,5) = 63, puis (63 − 52) ÷ 0,5."],"a) "+M("d(4) = 32 + 20 = 52")+" ; b) "+M("\\frac{52 - 18}{2} = 17")+" ; c) "+M("\\frac{63 - 52}{0{,}5} = 22")+" (proche de la vitesse instantanée "+M("d'(4) = 21")+").")],
 nbderive:[()=>P("On étudie f(x) = x² − 3x au point d'abscisse 2.",[["a) f(2)",-2],["b) Quotient (f(2 + h) − f(2)) ÷ h pour h = 0,1",1.1],["c) f'(2)",1]],["f(2 + h) − f(2) = h + h².","Le quotient vaut 1 + h."],"a) −2 ; b) "+M("1 + 0{,}1 = 1{,}1")+" ; c) limite quand "+M("h \\to 0")+" : 1.")],
 derivref:[()=>P("Soit f(x) = 2√x + x³.",[["a) f(4)",68],["b) f'(4)",48.5],["c) f'(1)",4]],["f'(x) = 1/√x + 3x².","f'(4) = 1/2 + 48."],"a) "+M("2 \\cdot 2 + 64 = 68")+" ; b) "+M("f'(x) = \\frac{1}{\\sqrt{x}} + 3x^2")+", "+M("f'(4) = 48{,}5")+" ; c) "+M("1 + 3 = 4")+".")],
-derivregles:[()=>P("Soit f(x) = x³ − 6x² + 9x + 1.",[["a) f'(0)",9],["b) Plus petite abscisse où f'(x) = 0",1],["c) Plus grande abscisse où f'(x) = 0",3]],["f'(x) = 3x² − 12x + 9.","3(x − 1)(x − 3)."],"a) 9 ; b) et c) "+M("f'(x) = 3(x - 1)(x - 3)")+" : 1 et 3.")],
+derivregles:[()=>P("Soit f(x) = x³ − 6x² + 9x + 1.",[["a) f'(0)",9],["b) Plus petite abscisse où \\(f'(x) = 0\\)",1],["c) Plus grande abscisse où \\(f'(x) = 0\\)",3]],["f'(x) = 3x² − 12x + 9.","3(x − 1)(x − 3)."],"a) 9 ; b) et c) "+M("f'(x) = 3(x - 1)(x - 3)")+" : 1 et 3.")],
 derivprodquot:[()=>P("Soit f(x) = (2x + 1)/(x − 1), x ≠ 1.",[["a) Numérateur de f'(x) (une constante)",-3],["b) f'(2)",-3],["c) f'(0)",-3]],["u'v − uv' = 2(x − 1) − (2x + 1).","f'(x) = −3/(x − 1)²."],"a) "+M("2(x - 1) - (2x + 1) = -3")+" ; b) "+M("\\frac{-3}{1} = -3")+" ; c) "+M("\\frac{-3}{(-1)^2} = -3")+".")],
 derivcomp:[()=>P("Soit f(x) = (x² − 3)⁴.",[["a) f(2)",1],["b) f'(2)",16],["c) f'(1)",-64]],["f'(x) = 4(x² − 3)³ · 2x.","En x = 1, on calcule 4 · (−2)³ · 2."],"a) "+M("1^4 = 1")+" ; b) "+M("8x(x^2 - 3)^3")+" en 2 : "+M("16 \\cdot 1 = 16")+" ; c) "+M("8 \\cdot (-8) = -64")+".")],
 tangente:[()=>P("Tangente à f(x) = x² − 4x + 5 au point d'abscisse 3.",[["a) f(3)",2],["b) Pente f'(3)",2],["c) Ordonnée à l'origine de la tangente",-4]],["f'(x) = 2x − 4.","y = 2(x − 3) + 2."],"a) 2 ; b) 2 ; c) "+M("y = 2x - 4")+" : −4.")],
@@ -548,37 +548,37 @@ optimderiv:[()=>P("Dans une feuille de 30 cm × 30 cm, on découpe un carré de 
 
 const NEW=[
 {id:"tauxvar",theme:"fa",label:"Taux de variation moyen",ex:"\\frac{f(b) - f(a)}{b - a}",CH:[14],codesMATU:"3\\.AN\\.03a",lv:TV,
-hint:"Taux de variation moyen entre a et b : (f(b) − f(a)) ÷ (b − a). C'est la pente de la sécante.",
+hint:"Taux de variation moyen entre a et b : \\((f(b) - f(a)) \\div (b - a)\\). C'est la pente de la sécante.",
 lesson:["Taux de variation moyen","De combien une grandeur change-t-elle, en moyenne, par unité ?","Entre \\(a\\) et \\(b\\), le taux de variation moyen de \\(f\\) vaut \\(\\frac{f(b) - f(a)}{b - a}\\). C'est la pente de la sécante qui relie les points d'abscisses \\(a\\) et \\(b\\). Une vitesse moyenne est un taux de variation moyen.",
 ["\\(f(x) = x^2\\) entre 1 et 3 : \\(\\frac{9 - 1}{3 - 1} = 4\\).","De 8 h (4 °C) à 14 h (19 °C) : \\(\\frac{19 - 4}{6} = 2{,}5\\) °C par heure."],"On divise par l'écart des abscisses, dans le même ordre : \\(f(b) - f(a)\\) avec \\(b - a\\)."],
 comps:["Calculer un taux de variation moyen","Interpréter un taux de variation (vitesse moyenne)","Simplifier le taux de variation entre a et a + h"]},
 {id:"nbderive",theme:"fa",label:"Nombre dérivé",ex:"f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}",CH:[14],codesMATU:"3\\.AN\\.03b|3\\.AN\\.04a",lv:ND,
-hint:"f'(a) est la pente de la tangente en a : la limite de (f(a + h) − f(a)) ÷ h quand h tend vers 0.",
+hint:"\\(f'(a)\\) est la pente de la tangente en a : la limite de \\((f(a + h) - f(a)) \\div h\\) quand h tend vers 0.",
 lesson:["Nombre dérivé","Le nombre dérivé mesure la pente de la courbe en un point.","\\(f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}\\). On simplifie d'abord le quotient (on peut alors diviser par \\(h\\)), puis on fait tendre \\(h\\) vers 0. Graphiquement, \\(f'(a)\\) est la pente de la tangente au point d'abscisse \\(a\\). Si \\(s(t)\\) est une position, \\(s'(t)\\) est la vitesse instantanée.",
 ["\\(f(x) = x^2\\), \\(a = 3\\) : \\(\\frac{(3 + h)^2 - 9}{h} = 6 + h\\), donc \\(f'(3) = 6\\).","Tangente de pente 2 au point A : \\(f'(x_A) = 2\\)."],"Ne confonds pas \\(f(a)\\) (une hauteur) et \\(f'(a)\\) (une pente)."],
 comps:["Lire un nombre dérivé (pente de la tangente)","Calculer un nombre dérivé avec la définition","Calculer un nombre dérivé (racine, cube, vitesse)"]},
 {id:"derivref",theme:"fa",label:"Dérivées des fonctions de référence",ex:"(x^n)' = n x^{n - 1}",CH:[14],codesMATU:"3\\.AN\\.04[bc]",lv:DR,
-hint:"(xⁿ)' = n·xⁿ⁻¹ (aussi pour n négatif ou fractionnaire), (√x)' = 1/(2√x), (sin x)' = cos x, (cos x)' = −sin x.",
+hint:"\\((x^n)' = n \\cdot x^{n-1}\\) (aussi pour n négatif ou fractionnaire), \\((\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}\\), \\((\\sin x)' = \\cos x\\), \\((\\cos x)' = -\\sin x\\).",
 lesson:["Dérivées des fonctions de référence","Quelques dérivées à connaître par cœur.","\\((x^n)' = n x^{n - 1}\\) pour tout exposant \\(n\\) ; en particulier \\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\) et \\((\\sqrt{x})' = \\frac{1}{2\\sqrt{x}}\\). En radians : \\((\\sin x)' = \\cos x\\) et \\((\\cos x)' = -\\sin x\\). Une constante a pour dérivée 0.",
 ["\\((x^5)' = 5x^4\\)","\\(\\left(\\frac{1}{x^3}\\right)' = (x^{-3})' = -3x^{-4} = -\\frac{3}{x^4}\\)","\\((x\\sqrt{x})' = \\left(x^{\\frac{3}{2}}\\right)' = \\frac{3}{2}\\sqrt{x}\\)"],"Racines et inverses : écris d'abord une puissance de \\(x\\), puis applique la règle."],
 comps:["Dériver une puissance de x","Dériver 1/xⁿ, √x et une racine","Dériver sinus et cosinus"]},
 {id:"derivregles",theme:"fa",label:"Dériver une somme, un polynôme",ex:"(3x^2 - 5x + 1)' = 6x - 5",CH:[14],codesMATU:"3\\.AN\\.05a",lv:DG,
-hint:"La dérivée d'une somme est la somme des dérivées ; (k·f)' = k·f' ; la dérivée d'une constante est 0.",
+hint:"La dérivée d'une somme est la somme des dérivées ; \\((k \\cdot f)' = k \\cdot f'\\) ; la dérivée d'une constante est 0.",
 lesson:["Dériver une somme","On dérive terme par terme.","\\((u + v)' = u' + v'\\) et \\((k u)' = k u'\\). Pour un polynôme, chaque terme \\(a x^n\\) devient \\(n a x^{n - 1}\\) et la constante disparaît. Un produit ou un quotient simple peut d'abord être développé ou simplifié.",
 ["\\((2x^3 - 5x^2 + 4x - 7)' = 6x^2 - 10x + 4\\)","\\(((x + 1)(x - 3))' = (x^2 - 2x - 3)' = 2x - 2\\)"],"La dérivée d'un produit n'est pas le produit des dérivées : développe d'abord (ou utilise la règle du produit)."],
 comps:["Dériver un polynôme","Dériver une somme de puissances (développer, simplifier)","Utiliser la dérivée : paramètre, pente donnée, vitesse"]},
 {id:"derivprodquot",theme:"fa",label:"Dériver un produit, un quotient",ex:"\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}",CH:[14],codesMATU:"3\\.AN\\.05[bc]",lv:PQ,
-hint:"(uv)' = u'v + uv' ; (u/v)' = (u'v − uv') ÷ v² ; (1/v)' = −v' ÷ v².",
+hint:"\\((uv)' = u'v + uv'\\) ; \\(\\left(\\frac{u}{v}\\right)' = (u'v - uv') \\div v^2\\) ; \\(\\left(\\frac{1}{v}\\right)' = -v' \\div v^2\\).",
 lesson:["Produit et quotient","Deux règles à connaître.","\\((uv)' = u'v + uv'\\). \\(\\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}\\) (là où \\(v \\neq 0\\)) ; cas particulier \\(\\left(\\frac{1}{v}\\right)' = -\\frac{v'}{v^2}\\). On garde en général le dénominateur sous forme de carré.",
 ["\\((x^2(3x + 1))' = 2x(3x + 1) + 3x^2 = 9x^2 + 2x\\)","\\(\\left(\\frac{2x + 1}{x - 1}\\right)' = \\frac{2(x - 1) - (2x + 1)}{(x - 1)^2} = \\frac{-3}{(x - 1)^2}\\)"],"Au numérateur du quotient : \\(u'v - uv'\\), dans cet ordre, et \\(uv'\\) se soustrait en entier (parenthèses)."],
 comps:["Dériver un produit","Dériver un quotient","Utiliser produit et quotient (tangente horizontale, maximum)"]},
 {id:"derivcomp",theme:"fa",label:"Dériver une fonction composée",ex:"\\left((3x + 1)^5\\right)' = 15(3x + 1)^4",CH:[14],codesMATU:"3\\.AN\\.05[de]",lv:DC,
-hint:"(f(u))' = f'(u) · u' : on dérive l'extérieur en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur.",
+hint:"\\((f(u))' = f'(u) \\cdot u'\\) : on dérive l'extérieur en gardant l'intérieur, puis on multiplie par la dérivée de l'intérieur.",
 lesson:["Fonction composée","Dériver « l'extérieur », puis multiplier par la dérivée de « l'intérieur ».","\\((f(u(x)))' = f'(u(x)) \\cdot u'(x)\\). Cas fréquents : \\((u^n)' = n u^{n - 1} u'\\), \\((\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}\\), \\((\\sin u)' = u' \\cos u\\), \\((\\cos u)' = -u' \\sin u\\).",
 ["\\(\\left((x^2 + 1)^3\\right)' = 3(x^2 + 1)^2 \\cdot 2x = 6x(x^2 + 1)^2\\)","\\((\\sin(3x))' = 3\\cos(3x)\\)","\\(\\left(\\sqrt{2x + 5}\\right)' = \\frac{2}{2\\sqrt{2x + 5}} = \\frac{1}{\\sqrt{2x + 5}}\\)"],"N'oublie pas le facteur \\(u'\\) : \\(((3x + 1)^5)' = 15(3x + 1)^4\\), pas \\(5(3x + 1)^4\\)."],
 comps:["Dériver une puissance ou une racine d'une fonction affine","Dériver une composée (carré, inverse, racine)","Combiner produit et composée ; modèles périodiques"]},
 {id:"tangente",theme:"fa",label:"Équation de la tangente",ex:"y = f'(a)(x - a) + f(a)",CH:[14],codesMATU:"3\\.AN\\.03[cd]",lv:TG,
-hint:"Tangente en a : y = f'(a)(x − a) + f(a). Pente f'(a), elle passe par (a ; f(a)).",
+hint:"Tangente en a : \\(y = f'(a)(x - a) + f(a)\\). Pente \\(f'(a)\\), elle passe par (a ; \\(f(a)\\)).",
 lesson:["Équation de la tangente","La tangente est la droite qui « colle » à la courbe en un point.","Au point d'abscisse \\(a\\), la tangente a pour pente \\(f'(a)\\) et passe par \\((a \\,;\\, f(a))\\) : \\(y = f'(a)(x - a) + f(a)\\). Près de \\(a\\), \\(f(x) \\approx f(a) + f'(a)(x - a)\\) (approximation affine).",
 ["\\(f(x) = x^2\\) en 3 : \\(y = 6(x - 3) + 9 = 6x - 9\\).","\\(\\sqrt{102} \\approx 10 + \\frac{2}{20} = 10{,}1\\) (tangente de \\(\\sqrt{x}\\) en 100)."],"Développe : l'ordonnée à l'origine est \\(f(a) - f'(a) \\cdot a\\), pas \\(f(a)\\)."],
 comps:["Établir l'équation d'une tangente","Tangente d'une fonction quelconque ; approximation affine","Résoudre un problème de tangente (pente donnée, Newton)"]},
@@ -697,7 +697,7 @@ return QN("Le graphique représente une fonction "+M("f")+" (le point plein donn
 "Quand "+M("x")+" s'approche de "+M(x0)+(g?" par la gauche":" par la droite")+", la courbe se dirige vers la hauteur "+M(v)+". "+(g?"Ici, la limite à gauche ("+M(L1)+") n'est pas égale à la limite à droite ("+M(L2)+") : la courbe fait un saut.":"Ici, la limite à droite est égale à "+M("f("+x0+")")+"."),
 {ctx:g?"lecture-gauche":"lecture-droite",fig:PL([{f:f1,to:x0,cls:"f-accent"},{f:f2,from:x0,cls:"f-accent"}],[[x0,L2,""]]),
 guide:[G("Suis la courbe "+(g?"à gauche":"à droite")+" de "+M("x = "+x0)+" en te rapprochant de cette abscisse : vers quelle hauteur va-t-elle ?",v,M(v)+".")],
-traps:[TR(g?L2:L1,g?"C'est la limite à droite (et f("+T(x0)+")) : on demande x < "+T(x0)+", à gauche.":"C'est la limite à gauche : on demande x > "+T(x0)+", à droite."),TR(-v,"Vérifie le signe de la hauteur lue."),TR(x0,"C'est l'abscisse ; la limite se lit sur l'axe vertical.")]});},
+traps:[TR(g?L2:L1,g?"C'est la limite à droite (et \\(f("+D(x0)+")\\)) : on demande \\(x < "+D(x0)+"\\), à gauche.":"C'est la limite à gauche : on demande \\(x > "+D(x0)+"\\), à droite."),TR(-v,"Vérifie le signe de la hauteur lue."),TR(x0,"C'est l'abscisse ; la limite se lit sur l'axe vertical.")]});},
 ()=>{const a=nz(-4,4),p=pk([1,2,-1,3,-2]),q=nz(-6,6),r=ri(-6,6),cs=[p,q,r],v=pv(cs,a);if(Math.abs(v)<=1)return null;
 return QN("Calcule "+M(lim(a)+" \\left("+P2(cs)+"\\right)")+".",v,"Un polynôme est continu : sa limite en "+M(a)+" est sa valeur en "+M(a)+". "+M(fT(p)+" \\cdot "+par(a)+"^2"+(q<0?" - ":" + ")+Math.abs(q)+" \\cdot "+par(a)+(r?sg(r):"")+" = "+v)+".",
 {ctx:"polynome",guide:[G("Valeur de "+M(P2([p,0,0]))+" en "+M("x = "+a)+" ?",p*a*a,M(p*a*a)+"."),G("Valeur de "+M(P2([q,0]))+" en "+M("x = "+a)+" ?",q*a,M(q*a)+"."),G("Limite ?",v,M(v)+".")],
@@ -712,17 +712,17 @@ traps:[TR(Dn/ N,"Numérateur divisé par dénominateur, pas l'inverse."),TR(b/ d
 return QN("Calcule "+M(lim(a)+" \\frac{"+P2(num)+"}{"+xm(a)+"}")+".",v,
 "En "+M(a)+" : forme "+M("\\frac{0}{0}")+". "+M(P2(num)+" = ("+xm(a)+")("+xm(b)+")")+", donc le quotient vaut "+M(xm(b))+" pour "+M("x \\neq "+a)+" ; limite "+M(a+" - "+par(b)+" = "+v)+".",
 {ctx:"factorisation",guide:[G("Le numérateur s'annule en "+M(a)+" : il se factorise en "+M("("+xm(a)+")(x - b)")+". Que vaut "+M("b")+" ?",b,M(b)+"."),G("Après simplification, il reste "+M(xm(b))+". Limite en "+M(a)+" ?",v,M(v)+".")],
-traps:[TR(0,"0 ÷ 0 n'est pas un résultat : simplifie d'abord par ("+xmT(a)+")."),TR(b-a,"Il reste "+xmT(b)+" : en x = "+T(a)+", cela donne "+T(a)+" − ("+T(b)+")."),TR(a+b,"Factorise le numérateur, simplifie, puis remplace x.")]});},
+traps:[TR(0,"\\(0 \\div 0\\) n'est pas un résultat : simplifie d'abord par \\(("+xm(a)+")\\)."),TR(b-a,"Il reste "+xmT(b)+" : en x = "+T(a)+", cela donne "+T(a)+" − ("+T(b)+")."),TR(a+b,"Factorise le numérateur, simplifie, puis remplace x.")]});},
 ()=>{const a=nz(-4,4),c=ri(-5,5);if(c===a||c===-a)return null;const v=(2*a)/(a-c);if(Math.abs(v)===1)return null;const num=[1,0,-a*a],dn=[1,-(a+c),a*c];
 return QN("Calcule "+M(lim(a)+" \\frac{"+P2(num)+"}{"+P2(dn)+"}")+".",v,
 "Forme "+M("\\frac{0}{0}")+". "+M(P2(num)+" = ("+xm(a)+")("+xm(-a)+")")+" et "+M(P2(dn)+" = ("+xm(a)+")("+xm(c)+")")+". On simplifie : "+M("\\frac{"+xm(-a)+"}{"+xm(c)+"}")+", qui tend vers "+M("\\frac{"+2*a+"}{"+(a-c)+"}"+(den(v)<Math.abs(a-c)?" = "+fT(v):""))+".",
 {ctx:"deux-factorisations",guide:[G("Après simplification par "+M("("+xm(a)+")")+", le numérateur devient "+M(xm(-a))+". Sa valeur en "+M(a)+" ?",2*a,M(2*a)+"."),G("Le dénominateur devient "+M(xm(c))+". Sa valeur en "+M(a)+" ?",a-c,M(a-c)+"."),G("Limite ?",v,M(fT(v))+".")],
-traps:[TR(0,"0 ÷ 0 n'est pas un résultat : factorise et simplifie."),TR((a-c)/(2*a),"Numérateur divisé par dénominateur, pas l'inverse."),a+c?TR((2*a)/(a+c),"Le dénominateur se factorise en ("+xmT(a)+")("+xmT(c)+")."):null]});},
+traps:[TR(0,"\\(0 \\div 0\\) n'est pas un résultat : factorise et simplifie."),TR((a-c)/(2*a),"Numérateur divisé par dénominateur, pas l'inverse."),a+c?TR((2*a)/(a+c),"Le dénominateur se factorise en ("+xmT(a)+")("+xmT(c)+")."):null]});},
 ()=>{const a=pk([2,3,-2,-3,4]),v=3*a*a;
 return QN("Calcule "+M(lim(a)+" \\frac{"+P2([1,0,0,-(a**3)])+"}{"+xm(a)+"}")+".",v,
 "Forme "+M("\\frac{0}{0}")+". "+M(P2([1,0,0,-(a**3)])+" = ("+xm(a)+")("+P2([1,a,a*a])+")")+" : le quotient vaut "+M(P2([1,a,a*a]))+", qui tend vers "+M(a*a+sg(a*a)+sg(a*a)+" = "+v)+".",
 {ctx:"cube",guide:[G("On factorise : "+M(P2([1,0,0,-(a**3)])+" = ("+xm(a)+")("+P2([1,a,a*a])+")")+". Valeur de "+M(P2([1,a,a*a]))+" en "+M("x = "+a)+" ?",v,M(v)+".")],
-traps:[TR(a*a,"Les trois termes valent chacun "+T(a*a)+" en x = "+T(a)+"."),TR(3*a,"En x = "+T(a)+", x² vaut "+T(a*a)+"."),TR(0,"0 ÷ 0 n'est pas un résultat : factorise d'abord.")]});},
+traps:[TR(a*a,"Les trois termes valent chacun "+T(a*a)+" en \\(x = "+D(a)+"\\)."),TR(3*a,"En \\(x = "+D(a)+"\\), \\(x^2\\) vaut "+T(a*a)+"."),TR(0,"0 ÷ 0 n'est pas un résultat : factorise d'abord.")]});},
 ],
 3:[
 ()=>{const c=ri(2,5),a=nz(-4,6),b=c*c-a,v=1/(2*c),rt="\\sqrt{"+P2([1,b])+"}";
@@ -749,7 +749,7 @@ const LF={
 ()=>{const a=nz(-6,6),d=pk([2,3,4,5,-2,-3]),b=ri(-5,5),c=nz(-7,7),e=nz(-7,7),v=a/ d,inf=pk(["+\\infty","-\\infty"]);if(Math.abs(v)===1)return null;
 return QN("Calcule "+M(lim(inf)+" \\frac{"+P2([a,b,c])+"}{"+P2([d,0,e])+"}")+".",v,"À l'infini, seuls les termes de plus haut degré comptent : "+M("\\frac{"+P2([a,0,0])+"}{"+P2([d,0,0])+"} = "+fT(v))+".",
 {ctx:"degres-egaux",guide:[G("Terme dominant du numérateur : son coefficient ?",a,M(P2([a,0,0]))+"."),G("Terme dominant du dénominateur : son coefficient ?",d,M(P2([d,0,0]))+"."),G("Limite ?",v,M(fT(v))+".")],
-traps:[TR(c/ e,"C'est la valeur en x = 0 ; à l'infini, ce sont les termes de plus haut degré qui comptent."),TR(d/ a,"Numérateur divisé par dénominateur, pas l'inverse."),TR(-v,"Les deux termes dominants sont en x² : le signe de x ne change rien.")]});},
+traps:[TR(c/ e,"C'est la valeur en \\(x = 0\\) ; à l'infini, ce sont les termes de plus haut degré qui comptent."),TR(d/ a,"Numérateur divisé par dénominateur, pas l'inverse."),TR(-v,"Les deux termes dominants sont en \\(x^2\\) : le signe de \\(x\\) ne change rien.")]});},
 ()=>{const k=pk([-5,-4,-3,-2,2,3,4,5]),m=pk([2,3,5,7,-2,-3,-5,-7]),xs=[10,100,1000,10000],ys=xs.map((x)=>r6(k+m/ x));
 return QN("Voici quelques valeurs d'une fonction "+M("f")+" :<br>"+M("\\begin{array}{c|c|c|c|c} x & 10 & 100 & 1\\text{'}000 & 10\\text{'}000 \\\\ \\hline f(x) & "+ys.map(D).join(" & ")+" \\end{array}")+"<br>Quelle est, vraisemblablement, "+M(lim("+\\infty")+" f(x)")+" ?",k,
 "Quand "+M("x")+" grandit, "+M("f(x)")+" se rapproche de "+M(k)+" : l'écart ("+M(D(ys[0]-k))+", puis "+M(D(r6(ys[1]-k)))+", …) est divisé par 10 à chaque fois. "+M(lim("+\\infty")+" f(x) = "+k)+".",
@@ -766,7 +766,7 @@ traps:[TR(a,"Divise par "+k+" : au dénominateur, "+k+"t + "+b+" ≈ "+k+"t."),T
 ()=>{const a=pk([2,3,-2,-3,4]),c=pk([2,3,5,6,8,12]),b=nz(-5,5),d=nz(-9,9),v=(a*a)/ c,inf=pk(["+\\infty","-\\infty"]);if(Math.abs(v)===1)return null;
 return QN("Calcule "+M(lim(inf)+" \\frac{("+P2([a,b])+")^2}{"+P2([c,0,d])+"}")+".",v,"Développé, le numérateur commence par "+M("("+a+"x)^2 = "+a*a+"x^2")+". Termes dominants : "+M("\\frac{"+a*a+"x^2}{"+c+"x^2} = "+fT(v))+".",
 {ctx:"carre",guide:[G("Terme de plus haut degré du numérateur : son coefficient ?",a*a,M("("+a+"x)^2 = "+a*a+"x^2")+"."),G("Limite ?",v,M(fT(v))+".")],
-traps:[TR(a/ c,"Le carré porte aussi sur "+T(a)+"x : ("+T(a)+"x)² = "+T(a*a)+"x²."),TR((2*a)/ c,"Le terme en x² vient de ("+T(a)+"x)², pas du double produit."),TR(-v,"Un carré est positif, et "+c+"x² aussi.")]});},
+traps:[TR(a/ c,"Le carré porte aussi sur "+T(a)+"x : ("+T(a)+"x)² = "+T(a*a)+"x²."),TR((2*a)/ c,"Le terme en \\(x^2\\) vient de \\(("+D(a)+"x)^2\\), pas du double produit."),TR(-v,"Un carré est positif, et \\("+c+"x^2\\) aussi.")]});},
 ()=>{const a=pk([1,2,3,-2,-1]),c=nz(-5,5),b=nz(-9,9),v=-a*c;if(Math.abs(v)<2)return null;
 const ax=a>0?" - "+(a===1?"":a)+"x":" + "+(a===-1?"":-a)+"x";
 return QN("Calcule "+M(lim("+\\infty")+" \\left(\\frac{"+P2([a,0,b])+"}{"+xm(-c)+"}"+ax+"\\right)")+".",v,
@@ -776,26 +776,26 @@ traps:[TR(a*c,"Signe : le terme "+T(a)+"x("+xmT(-c)+") se soustrait en entier.")
 ()=>{const a=nz(-6,6),c=pk([1,2,3,-1,-2]),e=pk([2,3,4,-2]),d=nz(-5,5),f=nz(-5,5),b=ri(-5,5),v=a/(c*e),inf=pk(["+\\infty","-\\infty"]);if(Math.abs(v)===1)return null;
 return QN("Calcule "+M(lim(inf)+" \\frac{"+P2([a,b,0])+"}{("+P2([c,d])+")("+P2([e,f])+")}")+".",v,"Le dénominateur développé commence par "+M(P2([c*e,0,0]))+". Termes dominants : "+M("\\frac{"+P2([a,0,0])+"}{"+P2([c*e,0,0])+"} = "+fT(v))+".",
 {ctx:"produit",guide:[G("Terme dominant du dénominateur (produit des deux termes en x) : son coefficient ?",c*e,M(P2([c*e,0,0]))+"."),G("Limite ?",v,M(fT(v))+".")],
-traps:[c+e?TR(a/(c+e),"Les termes en x se multiplient : ("+pT([c,0])+")("+pT([e,0])+") = "+pT([c*e,0,0])+"."):null,TR(a/ c,"Le second facteur compte aussi."),TR(-v,"Les deux termes dominants sont en x² : le signe de x ne change rien.")]});},
+traps:[c+e?TR(a/(c+e),"Les termes en \\(x\\) se multiplient : \\(("+pT([c,0])+")("+pT([e,0])+") = "+pT([c*e,0,0]).replace("²","^2")+"\\)."):null,TR(a/ c,"Le second facteur compte aussi."),TR(-v,"Les deux termes dominants sont en \\(x^2\\) : le signe de \\(x\\) ne change rien.")]});},
 ],
 3:[
 ()=>{const a=pk([3,4,5,6,7,8,-3,-4,-5,-6,-7,-8]),v=a/ 2;
 return QN("Calcule "+M(lim("+\\infty")+" \\left(\\sqrt{"+P2([1,a,0])+"} - x\\right)")+".",v,
 "Forme « ∞ − ∞ ». Quantité conjuguée : "+M("\\frac{("+P2([1,a,0])+") - x^2}{\\sqrt{"+P2([1,a,0])+"} + x} = \\frac{"+P2([a,0])+"}{\\sqrt{"+P2([1,a,0])+"} + x}")+". Pour "+M("x")+" très grand, le dénominateur vaut environ "+M("2x")+" : "+M("\\frac{"+P2([a,0])+"}{2x} = "+fT(v))+".",
 {ctx:"conjuguee-infini",guide:[G("Après multiplication par la quantité conjuguée, le numérateur devient "+M("kx")+". Que vaut "+M("k")+" ?",a,M(P2([a,0]))+"."),G("Le dénominateur "+M("\\sqrt{"+P2([1,a,0])+"} + x")+" vaut environ combien de fois "+M("x")+" ?",2,M("x + x = 2x")+"."),G("Limite ?",v,M(fT(v))+".")],
-traps:[TR(a,"Le dénominateur √(x² + …) + x vaut environ 2x, pas x."),TR(0,"« ∞ − ∞ » n'est pas 0 : multiplie par la quantité conjuguée."),TR(-v,"Vérifie le signe.")]});},
+traps:[TR(a,"Le dénominateur \\(\\sqrt{x^2 + \\dots} + x\\) vaut environ \\(2x\\), pas x."),TR(0,"« ∞ − ∞ » n'est pas 0 : multiplie par la quantité conjuguée."),TR(-v,"Vérifie le signe.")]});},
 
 
 ()=>{const k=pk([2,3]),a=pk([1,2,3,4,5,-1,-2,-3,-4,-5].filter((x)=>x%k!==0)),b=nz(-6,6),c=pk([1,3,4,5,9]),v=-a/ k,kk=k*k;
 return QN("Calcule "+M(lim("-\\infty")+" \\frac{"+P2([a,b])+"}{\\sqrt{"+P2([kk,0,c])+"}}")+".",v,
 "Pour "+M("x")+" très négatif, "+M("\\sqrt{"+P2([kk,0,c])+"} \\approx \\sqrt{"+kk+"x^2} = "+k+"|x| = -"+k+"x")+". Donc "+M("\\frac{"+P2([a,0])+"}{-"+k+"x} = "+fT(v))+".",
 {ctx:"racine-moins-infini",guide:[G("Pour "+M("x < 0")+", "+M("\\sqrt{"+kk+"x^2} = "+k+"|x| = mx")+". Que vaut "+M("m")+" ?",-k,M("|x| = -x")+" pour "+M("x < 0")+"."),G("Limite ?",v,M(fT(v))+".")],
-traps:[TR(a/ k,"Pour x < 0, √("+kk+"x²) = "+k+"|x| = −"+k+"x, pas "+k+"x."),TR(-a/ kk,"√("+kk+"x²) = "+k+"|x| : la racine de "+kk+" est "+k+"."),TR(0,"Numérateur et dénominateur sont tous deux « de degré 1 »."),TR(a,"La racine de "+kk+"x² n'est pas x : n'oublie pas le facteur "+k+" (ni le signe).")]});},
+traps:[TR(a/ k,"Pour \\(x < 0\\), \\(\\sqrt{"+kk+"x^2} = "+k+"|x| = -"+k+"x\\), pas \\("+k+"x\\)."),TR(-a/ kk,"\\(\\sqrt{"+kk+"x^2} = "+k+"|x|\\) : la racine de "+kk+" est "+k+"."),TR(0,"Numérateur et dénominateur sont tous deux « de degré 1 »."),TR(a,"La racine de "+kk+"x² n'est pas x : n'oublie pas le facteur "+k+" (ni le signe).")]});},
 ()=>{const c=pk([2,3,4,5]),L=pk([2,3,-2,-3,1.5,-1.5,2.5,0.5,-0.5]),k=r6(c*L);if(!Number.isInteger(k)||Math.abs(k)<2)return null;const b=nz(-6,6),d=nz(-9,9);
 return QN("Pour quelle valeur de "+M("k")+" a-t-on "+M(lim("+\\infty")+" \\frac{kx^2"+lt(b)+"}{"+P2([c,0,d])+"} = "+fT(L))+" ?",k,
 "La limite vaut "+M("\\frac{k}{"+c+"}")+" (termes dominants). "+M("\\frac{k}{"+c+"} = "+fT(L)+" \\iff k = "+k)+".",
 {ctx:"parametre-infini",guide:[G("La limite est le quotient des coefficients dominants : "+M("\\frac{k}{"+c+"}")+". Résous "+M("\\frac{k}{"+c+"} = "+fT(L))+" : "+M("k")+" ?",k,M(k)+".")],
-traps:[TR(L,"La limite vaut k ÷ "+c+" : multiplie par "+c+"."),TR(L/ c,"On multiplie par "+c+", on ne divise pas."),TR(-k,"Vérifie le signe.")]});},
+traps:[TR(L,"La limite vaut \\(k \\div "+c+"\\) : multiplie par "+c+"."),TR(L/ c,"On multiplie par "+c+", on ne divise pas."),TR(-k,"Vérifie le signe.")]});},
 ],
 };
 
@@ -846,12 +846,12 @@ traps:[TR(-x0,"Vérifie le signe en résolvant "+pT([b,c-a*d])+" = 0."),TR(a,"C'
 return QP("Soit "+M("f(x) = \\frac{"+P2([a,b,c])+"}{"+xm(d)+"}")+". Son asymptote oblique a pour équation "+M("y = mx + p")+". Réponds « m ; p ».",[a,p],
 "Division : "+M(P2([a,b,c])+" = ("+xm(d)+")("+P2([a,p])+")"+sg(rem))+", donc "+M("f(x) = "+P2([a,p])+" + \\frac{"+rem+"}{"+xm(d)+"}")+". La fraction tend vers 0 : asymptote "+M("y = "+P2([a,p]))+".",
 {ctx:"oblique",guide:[G("Division de "+M(P2([a,b,c]))+" par "+M(xm(d))+" : coefficient "+M("m")+" du quotient ?",a,M(a)+"."),G("Terme constant "+M("p")+" du quotient ?",p,M(p)+"."),GP("« m ; p » ?",[a,p],M("y = "+P2([a,p]))+".")],
-traps:[TP([a,b],"Il faut diviser : p n'est pas le coefficient de x du numérateur (p = "+T(b)+" + "+T(a)+" · "+T(d)+")."),TP([a,b-a*d],"Signe : on divise par ("+xmT(d)+")."),TP([p,a],"Dans l'ordre : m (la pente) puis p.")]});},
+traps:[TP([a,b],"Il faut diviser : \\(p\\) n'est pas le coefficient de \\(x\\) du numérateur \\((p = "+D(b)+" + "+D(a)+" \\cdot "+(d<0?"("+D(d)+")":D(d))+")\\)."),TP([a,b-a*d],"Signe : on divise par ("+xmT(d)+")."),TP([p,a],"Dans l'ordre : m (la pente) puis p.")]});},
 ()=>{const m=ri(2,6),a=pk([-9,-7,-5,-3,-2,2,3,4,5,7]);
 return QSet("Pour quelles valeurs de "+M("k")+" la fonction "+M("f(x) = \\frac{"+a+"}{x^2 + kx + "+m*m+"}")+" a-t-elle une seule asymptote verticale ? (valeurs séparées par « ; »)",[-2*m,2*m],
 "Une seule asymptote : le dénominateur a une seule racine (double), donc "+M("\\Delta = k^2 - "+4*m*m+" = 0")+", "+M("k = \\pm "+2*m)+". (Pour "+M("k = "+2*m)+", "+M("x^2 + "+2*m+"x + "+m*m+" = (x + "+m+")^2")+".)",
 {ctx:"une-seule-verticale",guide:[G("Discriminant du dénominateur : "+M("\\Delta = k^2 - c")+". Que vaut "+M("c")+" ?",4*m*m,M("4 \\cdot "+m*m+" = "+4*m*m)+"."),GSet(M("\\Delta = 0")+" : "+M("k")+" ?",[-2*m,2*m],M("k = \\pm "+2*m)+".")],
-traps:[TSt([2*m],"k² = "+T(4*m*m)+" a deux solutions."),TSt([-m,m],"k² = 4 · "+T(m*m)+" : k = ±"+T(2*m)+"."),TSt([-4*m*m,4*m*m],"C'est k² : prends la racine.")]});},
+traps:[TSt([2*m],"\\(k^2 = "+D(4*m*m)+"\\) a deux solutions."),TSt([-m,m],"k² = 4 · "+T(m*m)+" : k = ±"+T(2*m)+"."),TSt([-4*m*m,4*m*m],"C'est k² : prends la racine.")]});},
 ],
 };
 
@@ -877,7 +877,7 @@ traps:[TR(L1-L2,"Dans l'ordre : f("+T(x0)+") moins la limite à gauche."),TR(L2,
 return QN("On pose "+M("f(x) = \\frac{"+P2(num)+"}{"+xm(a)+"}")+" pour "+M("x \\neq "+a)+", et "+M("f("+a+") = k")+". Quelle valeur de "+M("k")+" rend "+M("f")+" continue en "+M(a)+" ?",k,
 "Pour "+M("x \\neq "+a)+", "+M("f(x) = \\frac{"+m+"("+xm(a)+")("+xm(b)+")}{"+xm(a)+"} = "+m+"("+xm(b)+")")+". Continuité : "+M("k = "+lim(a)+" f(x) = "+m+"("+a+" - "+par(b)+") = "+k)+".",
 {ctx:"prolongement",guide:[G("Le numérateur se factorise en "+M(m+"("+xm(a)+")(x - b)")+". Que vaut "+M("b")+" ?",b,M(b)+"."),G(M("k")+" = la limite en "+M(a)+" ?",k,M(m+"("+a+" - "+par(b)+") = "+k)+".")],
-traps:[TR(0,"0 ÷ 0 n'est pas une valeur : simplifie d'abord par ("+xmT(a)+")."),TR(m*(b-a),"Il reste "+T(m)+"("+xmT(b)+") : en x = "+T(a)+", vérifie le signe."),TR(a-b,"N'oublie pas le facteur "+T(m)+".")]});},
+traps:[TR(0,"\\(0 \\div 0\\) n'est pas une valeur : simplifie d'abord par \\(("+xm(a)+")\\)."),TR(m*(b-a),"Il reste \\("+D(m)+"("+xm(b)+")\\) : en \\(x = "+D(a)+"\\), vérifie le signe."),TR(a-b,"N'oublie pas le facteur "+T(m)+".")]});},
 ],
 2:[
 ()=>{const x0=nz(-3,3),p=nz(-5,5),m=nz(-4,4),k=x0*x0+p*x0-m*x0;if(Math.abs(k)<=1)return null;
@@ -889,13 +889,13 @@ traps:[TR(x0*x0+p*x0,"C'est la valeur du 1er morceau ; retire encore "+T(m*x0)+"
 return QN("Pour quelle valeur de "+M("k")+" la fonction "+M(cases("kx"+sg(b),"x < "+x0,"x^2 - k","x \\ge "+x0))+" est-elle continue en "+M(x0)+" ?",k,
 "Les deux morceaux se rejoignent : "+M(par(x0)+"k"+sg(b)+" = "+x0*x0+" - k")+", donc "+M((x0+1)+"k = "+(x0*x0-b))+" et "+M("k = "+k)+".",
 {ctx:"parametre-deux-cotes",guide:[G("Écris la condition de continuité en "+M(x0)+" (les deux morceaux y prennent la même valeur). Les "+M("k")+" regroupés à gauche, quel est leur coefficient ?",x0+1,M(par(x0)+"k"+sg(b)+" = "+x0*x0+" - k")+", coefficient "+M(x0+" + 1 = "+(x0+1))+"."),G("Membre de droite ?",x0*x0-b,M(x0*x0+" - "+par(b)+" = "+(x0*x0-b))+"."),G(M("k")+" ?",k,M(k)+".")],
-traps:[TR((x0*x0-b)/ x0,"k apparaît aussi à droite (x² − k) : regroupe les k."),TR(-k,"Vérifie le signe."),TR((x0*x0+b)/(x0+1),"On isole k : "+T(x0*x0)+" − ("+T(b)+").")]});},
+traps:[TR((x0*x0-b)/ x0,"\\(k\\) apparaît aussi à droite \\((x^2 - k)\\) : regroupe les \\(k\\)."),TR(-k,"Vérifie le signe."),TR((x0*x0+b)/(x0+1),"On isole k : "+T(x0*x0)+" − ("+T(b)+").")]});},
 ()=>{const C=pk([["Un parking facture","h","heures",[2,3,4],[[3,2],[4,2.5],[2.5,1.5],[3.5,2]]],["Un fournisseur d'électricité facture","kWh","kWh",[100,200,300],[[0.3,0.2],[0.35,0.25],[0.4,0.3]]],["Un forfait de données mobiles coûte","Go","Go",[5,10,20],[[2,1.5],[1.6,1.2],[3,2]]],["Une compagnie de taxis facture","km","km",[10,15,20],[[3.5,2.5],[4,3],[3.2,2.4]]]]);
 const s=pk(C[3]),[a,b]=pk(C[4]),as=r6(a*s),bs=r6(b*s),k=r6(as-bs);
 return QN(C[0]+" "+M("P(x) = "+D(a)+"x")+" CHF pour "+M("x \\le "+D(s))+" "+C[2]+", puis "+M("P(x) = "+D(b)+"x + k")+" CHF au-delà. Quelle valeur de "+M("k")+" (en CHF) évite un saut du prix en "+M(D(s))+" "+C[1]+" ?",k,
 "Les deux formules doivent donner le même prix en "+M(D(s))+" : "+M(D(a)+" \\cdot "+D(s)+" = "+D(b)+" \\cdot "+D(s)+" + k")+", donc "+M("k = "+D(as)+" - "+D(bs)+" = "+D(k))+" CHF.",
 {ctx:"tarif-"+C[1],guide:[G("Prix en "+M(D(s))+" "+C[1]+" avec la 1re formule ?",as,M(D(as))+" CHF."),G(M(D(b)+" \\cdot "+D(s))+" ?",bs,M(D(bs))+"."),G(M("k")+" ?",k,M(D(k))+" CHF.")],
-traps:[TR(as,"C'est le prix en "+T(s)+" "+C[1]+" ; retire "+T(bs)+"."),TR(bs,"C'est b · s ; k = a · s − b · s."),TR(-k,"Vérifie le signe : le second tarif par unité est plus bas, k est positif.")]});},
+traps:[TR(as,"C'est le prix en "+T(s)+" "+C[1]+" ; retire "+T(bs)+"."),TR(bs,"C'est \\(b \\cdot s\\) ; \\(k = a \\cdot s - b \\cdot s\\)."),TR(-k,"Vérifie le signe : le second tarif par unité est plus bas, k est positif.")]});},
 ],
 3:[
 ()=>{const x1=nz(-3,1),dd=pk([1,2,3]),x2=x1+dd,u=ri(-3,3),a=pk([-3,-2,2,3]),y1=x1*x1+u,v=y1+a*dd,b=v-a*x2;
@@ -929,12 +929,12 @@ const EF={
 return QSet("Quels sont les zéros de "+M("f(x) = "+P2(cs))+" ? (séparés par « ; »)",[a,-b,b],
 "Groupement : "+M("f(x) = x^2("+xm(a)+") - "+b*b+"("+xm(a)+") = ("+xm(a)+")(x^2 - "+b*b+")")+". Zéros : "+M(setT([a,-b,b]))+".",
 {ctx:"zeros-cubique",guide:[G("Groupe les termes deux à deux : "+M("f(x) = (x - a)(x^2 - c)")+". Que vaut "+M("c")+" ?",b*b,M(b*b)+"."),GSet("Zéros de "+M("f")+" ?",[a,-b,b],M(setT([a,-b,b]))+".")],
-traps:[TSt([a],"x² − "+T(b*b)+" s'annule aussi."),TSt([a,b],"x² = "+T(b*b)+" a deux solutions : "+T(b)+" et −"+T(b)+"."),TSt([-a,-b,b],"x − a = 0 donne x = a : vérifie le signe.")]});},
+traps:[TSt([a],"x² − "+T(b*b)+" s'annule aussi."),TSt([a,b],"x² = "+T(b*b)+" a deux solutions : "+T(b)+" et −"+T(b)+"."),TSt([-a,-b,b],"\\(x - a = 0\\) donne \\(x = a\\) : vérifie le signe.")]});},
 ()=>{const k=ri(2,6),a=nz(-5,5),b=ri(-6,6);if(b===0||[k,-k].some((z)=>a*z+b===0))return null;
 return QSet("Quelles valeurs faut-il exclure de l'ensemble de définition de "+M("f(x) = \\frac{"+P2([a,b])+"}{"+P2([1,0,-k*k,0])+"}")+" ? (séparées par « ; »)",[-k,0,k],
 "On exclut les zéros du dénominateur : "+M(P2([1,0,-k*k,0])+" = x(x^2 - "+k*k+") = x("+xm(k)+")("+xm(-k)+")")+". Valeurs interdites : "+M(setT([-k,0,k]))+".",
 {ctx:"domaine",guide:[G("Mets "+M("x")+" en évidence : "+M(P2([1,0,-k*k,0])+" = x(x^2 - c)")+". Que vaut "+M("c")+" ?",k*k,M(k*k)+"."),GSet("Valeurs interdites ?",[-k,0,k],M(setT([-k,0,k]))+".")],
-traps:[TSt([-k,k],"Le facteur x s'annule aussi : 0 est interdit."),TSt([k],"x² = "+T(k*k)+" a deux solutions, et 0 est aussi interdit."),TSt([0,k*k],"x² = "+T(k*k)+" donne x = ±"+T(k)+".")]});},
+traps:[TSt([-k,k],"Le facteur x s'annule aussi : 0 est interdit."),TSt([k],"\\(x^2 = "+D(k*k)+"\\) a deux solutions, et 0 est aussi interdit."),TSt([0,k*k],"\\(x^2 = "+D(k*k)+"\\) donne x = ±"+T(k)+".")]});},
 ()=>{const k=ri(1,3),d=ri(-6,6),cs=[1,0,-3*k*k,d],ym=2*k**3+d;
 return QP("Donne les coordonnées « x ; y » du maximum local de "+M("f(x) = "+P2(cs))+".",[-k,ym],
 M("f'(x) = "+P2([3,0,-3*k*k])+" = 3("+xm(-k)+")("+xm(k)+")")+" : "+M("f'")+" passe de + à − en "+M(-k)+". Maximum local "+M("f("+-k+") = "+ym)+", au point "+M("("+-k+" \\,;\\, "+ym+")")+".",
@@ -956,7 +956,7 @@ traps:[TP([-k,-y],"C'est le minimum (f' passe de − à +)."),TP([k,a/ k],"Au d�
 return QSet("Quels sont les zéros de "+M("f(x) = "+P2(cs))+" ? (séparés par « ; »)",[-b,-a,a,b],
 "On pose "+M("X = x^2")+" : "+M("X^2 - "+(a*a+b*b)+"X + "+a*a*b*b+" = (X - "+a*a+")(X - "+b*b+")")+". "+M("x^2 = "+a*a)+" ou "+M("x^2 = "+b*b)+" : "+M(setT([-b,-a,a,b]))+".",
 {ctx:"bicarree",guide:[GSet("Avec "+M("X = x^2")+", résous "+M("X^2 - "+(a*a+b*b)+"X + "+a*a*b*b+" = 0")+" : "+M("X")+" ?",[a*a,b*b],M(setT([a*a,b*b]))+"."),GSet("Zéros "+M("x")+" ?",[-b,-a,a,b],M(setT([-b,-a,a,b]))+".")],
-traps:[TSt([a*a,b*b],"Ce sont les valeurs de X = x² : prends les racines."),TSt([a,b],"x² = "+T(a*a)+" donne aussi x = −"+T(a)+"."),TSt([-b,b],"x² = "+T(a*a)+" donne aussi deux zéros.")]});},
+traps:[TSt([a*a,b*b],"Ce sont les valeurs de X = x² : prends les racines."),TSt([a,b],"\\(x^2 = "+D(a*a)+"\\) donne aussi \\(x = -"+D(a)+"\\)."),TSt([-b,b],"\\(x^2 = "+D(a*a)+"\\) donne aussi deux zéros.")]});},
 ],
 3:[
 ()=>{let r1,r2;do{r1=nz(-5,3);r2=r1+pk([2,4,6]);}while(r2===0);const b=(r1+r2)/ 2,c=-r1*r2,ask=pk(["min","max"]),v=ask==="min"?2*r2:2*r1,x=ask==="min"?r2:r1;
@@ -989,12 +989,12 @@ traps:[TR(-p,"Résous "+pT([6*a,2*b])+" = 0 : vérifie le signe."),TR(3*p,"f''(x
 return QN("Soit "+M("f(x) = "+P2(cs))+". Calcule "+M("f''("+x0+")")+".",v,
 M("f'(x) = "+P2(dP(cs)))+", "+M("f''(x) = "+P2(dP(dP(cs))))+", donc "+M("f''("+x0+") = "+v)+".",
 {ctx:"valeur-seconde",guide:[G("Dans "+M("f''(x)")+", coefficient de "+M("x^2")+" ?",12*a,M(12*a)+"."),G(M("f''("+x0+")")+" ?",v,M(v)+".")],
-traps:[TR(pv(dP(cs),x0),"C'est f'("+T(x0)+") : dérive encore une fois."),TR(12*a*x0*x0+6*b*x0+c,"Le terme "+T(c)+"x² donne "+T(2*c)+"x, puis "+T(2*c)+"."),TR(pv(cs,x0),"C'est f("+T(x0)+").")]});},
+traps:[TR(pv(dP(cs),x0),"C'est f'("+T(x0)+") : dérive encore une fois."),TR(12*a*x0*x0+6*b*x0+c,"Le terme "+T(c)+"x² donne "+T(2*c)+"x, puis "+T(2*c)+"."),TR(pv(cs,x0),"C'est \\(f("+D(x0)+")\\).")]});},
 ()=>{const p=pk([-4,-3,-2,2,3,4]),m=pk([1,-1,2,-2,0.5,-0.5]);
 return QN("Le graphique représente la dérivée seconde "+M("f''")+" d'une fonction "+M("f")+". En quelle abscisse la courbe de "+M("f")+" a-t-elle un point d'inflexion ?",p,
 M("f''")+" s'annule en changeant de signe en "+M("x = "+p)+" : la courbe de "+M("f")+" passe de "+(m>0?"concave (tournée vers le bas) à convexe (tournée vers le haut)":"convexe à concave")+".",
 {ctx:"lecture-seconde",fig:PL([{f:(x)=>m*(x-p)}],[]),guide:[G("Où la droite coupe-t-elle l'axe horizontal ?",p,M(p)+".")],
-traps:[TR(-m*p,"C'est l'ordonnée à l'origine de f'' ; cherche où f''(x) = 0."),TR(-p,"Lis le signe sur l'axe horizontal.")]});},
+traps:[TR(-m*p,"C'est l'ordonnée à l'origine de \\(f''\\) ; cherche où \\(f''(x) = 0\\)."),TR(-p,"Lis le signe sur l'axe horizontal.")]});},
 ],
 2:[
 ()=>{const a=pk([1,-1,2,-2]),p=nz(-4,4),b=-3*a*p,c=ri(-6,6),d=ri(-6,6),cs=[a,b,c,d],ask=pk(["convexe","concave"]);
@@ -1007,7 +1007,7 @@ traps:[TS(right?L1:R1,"C'est l'intervalle où f est "+(ask==="convexe"?"concave"
 return QSet("Quelles sont les abscisses des points d'inflexion de "+M("f(x) = "+P2(cs))+" ? (séparées par « ; »)",[p,q],
 M("f''(x) = "+P2([12,-12*(p+q),12*p*q])+" = 12("+xm(p)+")("+xm(q)+")")+" : elle change de signe en "+M(p)+" et en "+M(q)+".",
 {ctx:"inflexion-quartique",guide:[G("Dans "+M("f''(x)")+", coefficient de "+M("x")+" ?",-12*(p+q),M(-12*(p+q))+"."),GSet("Zéros de "+M("f''(x) = "+P2([12,-12*(p+q),12*p*q]))+" ?",[p,q],M(setT([p,q]))+".")],
-traps:[TSt([-p,-q],"Les zéros de 12(x − p)(x − q) sont p et q : vérifie les signes."),Number.isInteger((p+q)/ 2)?TSt([(p+q)/ 2],"C'est le milieu des deux zéros : résous f''(x) = 0."):null,TSt([p],"f'' a deux zéros, et elle change de signe en chacun.")]});},
+traps:[TSt([-p,-q],"Les zéros de 12(x − p)(x − q) sont p et q : vérifie les signes."),Number.isInteger((p+q)/ 2)?TSt([(p+q)/ 2],"C'est le milieu des deux zéros : résous \\(f''(x) = 0\\)."):null,TSt([p],"f'' a deux zéros, et elle change de signe en chacun.")]});},
 ()=>{const p=nz(-3,3),c=ri(-6,6),d=ri(-6,6),cs=[1,-3*p,c,d],y=pv(cs,p);
 return QP("Donne les coordonnées « x ; y » du point d'inflexion de "+M("f(x) = "+P2(cs))+".",[p,y],
 M("f''(x) = "+P2([6,-6*p])+"")+" s'annule en "+M(p)+" ; "+M("f("+p+") = "+y)+" : point "+M("("+p+" \\,;\\, "+y+")")+".",
@@ -1019,7 +1019,7 @@ traps:[TP([p,pv(dP(cs),p)],"L'ordonnée est f("+T(p)+"), pas f'("+T(p)+")."),TP(
 return QN("Pour quelle valeur de "+M("k")+" la courbe de "+M("f(x) = "+P2([a,0,0,0])+" + kx^2"+lt(c))+" a-t-elle un point d'inflexion en "+M("x = "+p)+" ?",k,
 M("f''(x) = "+P2([6*a,0])+" + 2k")+" ; "+M("f''("+p+") = "+6*a*p+" + 2k = 0")+", donc "+M("k = "+k)+".",
 {ctx:"parametre-inflexion",guide:[G(M("f''(x) = "+P2([6*a,0])+" + 2k")+". Que vaut "+M(P2([6*a,0]))+" en "+M("x = "+p)+" ?",6*a*p,M(6*a*p)+"."),G(M("k")+" ?",k,M(k)+".")],
-traps:[TR(-6*a*p,"f''(x) = "+T(6*a)+"x + 2k : divise encore par 2."),TR(-a*p,"La dérivée seconde de "+pT([a,0,0,0])+" est "+T(6*a)+"x."),TR(3*a*p,"Vérifie le signe.")]});},
+traps:[TR(-6*a*p,"f''(x) = "+T(6*a)+"x + 2k : divise encore par 2."),TR(-a*p,"La dérivée seconde de "+pT([a,0,0,0])+" est \\("+D(6*a)+"x\\)."),TR(3*a*p,"Vérifie le signe.")]});},
 ()=>{const p=nz(-3,3),c=ri(-6,6),d=ri(-6,6),cs=[1,-3*p,c,d],fp=pv(cs,p),m=c-3*p*p,n=p**3+d;if(Math.abs(n)<=1)return null;
 return QN("Soit "+M("f(x) = "+P2(cs))+". La tangente à sa courbe au point d'inflexion a pour équation "+M("y = mx + n")+". Que vaut "+M("n")+" ?",n,
 "Inflexion en "+M("x = "+p)+" ("+M("f''(x) = "+P2([6,-6*p]))+"). "+M("f("+p+") = "+fp)+", "+M("f'("+p+") = "+m)+". Tangente "+M("y = "+m+"("+xm(p)+")"+sg(fp))+", ordonnée à l'origine "+M(fp+" - "+par(p)+" \\cdot "+par(m)+" = "+n)+".",
@@ -1029,7 +1029,7 @@ traps:[TR(fp,"C'est f("+T(p)+") : développe y = f'("+T(p)+")("+xmT(p)+") + f("+
 return QSet("Quelles sont les abscisses des points d'inflexion de "+M("f(x) = \\frac{"+a+"}{x^2 + "+k+"}")+" ? (séparées par « ; »)",[-m,m],
 M("f'(x) = \\frac{"+-2*a+"x}{(x^2 + "+k+")^2}")+", "+M("f''(x) = \\frac{"+a+"(6x^2 - "+2*k+")}{(x^2 + "+k+")^3}")+" s'annule et change de signe quand "+M("x^2 = "+m*m)+" : "+M("x = \\pm "+m)+".",
 {ctx:"inflexion-cloche",guide:[G(M("f''(x)")+" a le signe de "+(a>0?"":"l'opposé de ")+M("6x^2 - "+2*k)+". Elle s'annule pour "+M("x^2")+" = ?",m*m,M(m*m)+"."),GSet("Abscisses ?",[-m,m],M("\\pm "+m)+".")],
-traps:[TSt([0],"En 0, f'(0) = 0 : c'est le sommet de la courbe, pas une inflexion."),TSt([m],"x² = "+T(m*m)+" a deux solutions."),TSt([-m*m,m*m],"C'est x² : prends la racine.")]});},
+traps:[TSt([0],"En 0, f'(0) = 0 : c'est le sommet de la courbe, pas une inflexion."),TSt([m],"\\(x^2 = "+D(m*m)+"\\) a deux solutions."),TSt([-m*m,m*m],"C'est x² : prends la racine.")]});},
 ],
 };
 
@@ -1092,7 +1092,7 @@ traps:[TR(Cb(n,k),"Retire les comités sans fille."),TR(g*Cb(n-1,k-1),"Ce calcul
 return QN("Lors d'une fête, chaque invité serre la main de chaque autre invité, une seule fois. On compte "+T(H)+" poignées de main. Combien y a-t-il d'invités ?",n,
 M("\\frac{n(n - 1)}{2} = "+D(H)+" \\iff n(n - 1) = "+D(2*H))+" ; or "+M(n+" \\cdot "+(n-1)+" = "+D(2*H))+", donc "+M("n = "+n)+".",
 {ctx:"poignees-inverse",guide:[G("Avec "+M("n")+" invités, il y a "+M("\\frac{n(n - 1)}{2}")+" poignées. Que vaut "+M("n(n - 1)")+" ?",2*H,M(D(2*H))+"."),G(M("n")+" (deux entiers consécutifs dont le produit vaut "+M(D(2*H))+") ?",n,M(n)+".")],
-traps:[TR(n-1,"n(n − 1) : n est le plus grand des deux facteurs."),TR(2*H,"C'est n(n − 1) ; il faut encore trouver n."),TR(n+1,"Vérifie : "+(n+1)+" · "+n+" ≠ "+T(2*H)+".")]});},
+traps:[TR(n-1,"\\(n(n - 1)\\) : \\(n\\) est le plus grand des deux facteurs."),TR(2*H,"C'est \\(n(n - 1)\\) ; il faut encore trouver \\(n\\)."),TR(n+1,"Vérifie : "+(n+1)+" · "+n+" ≠ "+T(2*H)+".")]});},
 ()=>{const n=ri(4,7),v=2*fact(n-1);
 return QN(n+" amis, dont Alix et Bao, s'assoient sur un banc de "+n+" places. De combien de façons peuvent-ils s'asseoir si Alix et Bao veulent être côte à côte ?",v,
 "On colle Alix et Bao en un bloc : "+M(n-1)+" « objets » à ranger, "+M((n-1)+"! = "+D(fact(n-1)))+" façons ; dans le bloc, 2 ordres. "+M("2 \\cdot "+D(fact(n-1))+" = "+D(v))+".",
@@ -1107,7 +1107,6 @@ traps:[TR(k===3?720:5040,"Le premier chiffre ne peut pas être 0 : 9 choix."),TR
 };
 
 
-const PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37];
 const PA={
 1:[
 
@@ -1254,12 +1253,12 @@ traps:[TR(-v,"Résous "+T(a)+"x + "+T(b)+" = 0 avec soin : attention au signe.")
 return QN("Soit "+M(cases("x^2"+(b?sg(b):""),"x \\leq "+a,P2([m,cc]),"x > "+a))+". Elle est continue en "+M(a)+". Quelle est la pente de la demi-tangente "+(left?"à gauche":"à droite")+" en "+M(a)+" ?",v,
 "À gauche : "+M("(x^2)' = 2x")+", pente "+M(2*a)+" ; à droite : pente "+M(m)+". Les deux pentes diffèrent : "+M("f")+" n'est pas dérivable en "+M(a)+" (point anguleux).",
 {ctx:"demi-tangentes",guide:[G("Pente "+(left?"de "+M("x^2"+(b?sg(b):""))+" en "+M(a):"de la droite "+M("y = "+P2([m,cc])))+" ?",v,M(v)+".")],
-traps:[TR(left?m:2*a,"C'est l'autre côté."),TR(left?a*a+b:ya,"C'est la valeur f("+T(a)+") ; on demande une pente."),TR(left?a:cc,left?"La dérivée de x² est 2x.":"La pente est le coefficient de x.")]});},
+traps:[TR(left?m:2*a,"C'est l'autre côté."),TR(left?a*a+b:ya,"C'est la valeur f("+T(a)+") ; on demande une pente."),TR(left?a:cc,left?"La dérivée de \\(x^2\\) est \\(2x\\).":"La pente est le coefficient de x.")]});},
 ()=>{const a=ri(-4,2),b=a+pk([2,4,6,3,5]),p=-(a+b),q=nz(-8,8),c=(a+b)/ 2;if(c===0||c===1)return null;
 return QN("Soit "+M("f(x) = x^2"+(p?(p<0?" - "+(p===-1?"":fT(-p)):" + "+(p===1?"":fT(p)))+"x":"")+sg(q))+" sur "+M("["+a+" \\,;\\, "+b+"]")+". On a "+M("f("+a+") = f("+b+")")+". Selon le théorème de Rolle, il existe "+M("c")+" dans "+M("]"+a+" \\,;\\, "+b+"[")+" avec "+M("f'(c) = 0")+". Donne "+M("c")+" (fraction acceptée).",c,
 M("f("+a+") = f("+b+") = "+pv([1,p,q],a))+" ; "+M("f'(x) = 2x"+sg(p))+" s'annule en "+M("c = "+fT(c))+", qui est bien entre "+M(a)+" et "+M(b)+" (le sommet de la parabole).",
 {ctx:"rolle",guide:[G(M("f("+a+")")+" ?",pv([1,p,q],a),M(pv([1,p,q],a))+" (et de même "+M("f("+b+")")+")."),G("Zéro de "+M("f'(x) = 2x"+sg(p))+" ?",c,M(fT(c))+".")],
-traps:[TR(pv([1,p,q],a),"C'est f("+T(a)+") ; on cherche c tel que f'(c) = 0."),TR(-c,"2x "+(p<0?"− "+T(-p):"+ "+T(p))+" = 0 : attention au signe."),TR(b-a,"c est un nombre de l'intervalle, pas sa longueur.")]});},
+traps:[TR(pv([1,p,q],a),"C'est f("+T(a)+") ; on cherche \\(c\\) tel que \\(f'(c) = 0\\)."),TR(-c,"2x "+(p<0?"− "+T(-p):"+ "+T(p))+" = 0 : attention au signe."),TR(b-a,"c est un nombre de l'intervalle, pas sa longueur.")]});},
 ],
 2:[
 ()=>{const a=pk([0,0,1,2]),b=a+pk([1,2,3]),c=Math.sqrt((a*a+a*b+b*b)/ 3),slope=a*a+a*b+b*b;
@@ -1271,7 +1270,7 @@ traps:[TR((a+b)/ 2,"Pour x³, c n'est pas le milieu : résous 3c² = pente de la
 return QP("Soit "+M(cases((k===1?"":fT(k))+"x^2","x \\leq "+x0,"ax + b","x > "+x0))+". Trouve "+M("a")+" et "+M("b")+" pour que "+M("f")+" soit dérivable en "+M(x0)+". Réponds « a ; b ».",[a,b],
 "Dérivable en "+M(x0)+" : continue (mêmes valeurs) et mêmes pentes. Pente : "+M("a = 2 \\cdot "+par(k)+" \\cdot "+par(x0)+" = "+fT(a))+". Valeur : "+M(fT(a)+" \\cdot "+par(x0)+" + b = "+fT(k*x0*x0))+", donc "+M("b = "+fT(b))+" : la droite est la tangente à la parabole.",
 {ctx:"raccord-derivable",guide:[G("Pente de "+M((k===1?"":fT(k))+"x^2")+" en "+M(x0)+" ("+M("a")+") ?",a,M(fT(a))+"."),G("Valeur "+M("f("+x0+")")+" ?",k*x0*x0,M(fT(k*x0*x0))+"."),GP("Réponse « a ; b » ?",[a,b],M("("+fT(a)+" \\,;\\, "+fT(b)+")")+".")],
-traps:[TP([a,k*x0*x0],"b n'est pas f("+T(x0)+") : a·"+T(x0)+" + b doit valoir f("+T(x0)+")."),TP([k*x0,b],"La pente de kx² en x₀ est 2k·x₀."),TP([b,a],"Réponds a d'abord, puis b.")]});},
+traps:[TP([a,k*x0*x0],"b n'est pas f("+T(x0)+") : a·"+T(x0)+" + b doit valoir f("+T(x0)+")."),TP([k*x0,b],"La pente de \\(kx^2\\) en \\(x_0\\) est \\(2k \\cdot x_0\\)."),TP([b,a],"Réponds a d'abord, puis b.")]});},
 ()=>{const inv=R.rand()<0.5;
 if(inv){const[a,b]=pk([[1,4],[2,8],[4,9],[3,12],[1,9],[4,16],[2,18]]),c=Math.sqrt(a*b);
 return QN("Soit "+M("f(x) = \\frac{1}{x}")+" sur "+M("["+a+" \\,;\\, "+b+"]")+". Trouve le nombre "+M("c")+" de l'intervalle où la tangente est parallèle à la corde (théorème des accroissements finis).",c,
@@ -1282,7 +1281,7 @@ const a=ri(1,4),b=a+ri(1,4),c=((a+b)/ 2)**2;
 return QN("Soit "+M("f(x) = \\sqrt{x}")+" sur "+M("["+a*a+" \\,;\\, "+b*b+"]")+". Trouve le nombre "+M("c")+" où la tangente est parallèle à la corde (théorème des accroissements finis ; fraction acceptée).",c,
 "Pente de la corde : "+M("\\frac{"+b+" - "+a+"}{"+b*b+" - "+a*a+"} = \\frac{1}{"+(a+b)+"}")+". "+M("f'(c) = \\frac{1}{2\\sqrt{c}} = \\frac{1}{"+(a+b)+"}")+" : "+M("\\sqrt{c} = "+fT((a+b)/ 2))+", "+M("c = "+fT(c))+".",
 {ctx:"lagrange-racine",guide:[G("Pente de la corde ?",1/(a+b),M("\\frac{1}{"+(a+b)+"}")+"."),G(M("\\sqrt{c}")+" ?",(a+b)/ 2,M(fT((a+b)/ 2))+"."),G(M("c")+" ?",c,M(fT(c))+".")],
-traps:[TR((a*a+b*b)/ 2,"Pour √x, c n'est pas le milieu de l'intervalle : résous f'(c) = pente de la corde."),TR((a+b)/ 2,"C'est √c : élève au carré."),TR(a+b,"f'(c) = 1 ÷ (2√c).")]});},
+traps:[TR((a*a+b*b)/ 2,"Pour \\(\\sqrt{x}\\), \\(c\\) n'est pas le milieu de l'intervalle : résous \\(f'(c)\\) = pente de la corde."),TR((a+b)/ 2,"C'est \\(\\sqrt{c}\\) : élève au carré."),TR(a+b,"\\(f'(c) = 1 \\div (2\\sqrt{c})\\).")]});},
 ],
 3:[
 ()=>{const k=ri(2,6),c=k/ Math.sqrt(3);
@@ -1314,7 +1313,7 @@ limites:[()=>{let a,r,m;do{a=nz(-4,4);r=nz(-5,5);m=pk([2,3,-2]);}while(r===a||r=
 const num=[m,-m*(a+r),m*a*r],v1=(m*(a-r))/(2*a);
 return P("Soit "+M("f(x) = \\frac{"+P2(num)+"}{"+P2([1,0,-a*a])+"}")+".",
 [["a) "+M(lim(a)+" f(x)")+" (fraction acceptée)",v1],["b) "+M(lim("+\\infty")+" f(x)"),m],["c) Abscisse de la seule asymptote verticale",-a]],
-["Numérateur et dénominateur s'annulent tous deux en x = "+T(a)+" : factorise-les.","Après simplification par ("+xmT(a)+"), f(x) = "+T(m)+"("+xmT(r)+") ÷ ("+xmT(-a)+")."],
+["Numérateur et dénominateur s'annulent tous deux en \\(x = "+D(a)+"\\) : factorise-les.","Après simplification par ("+xmT(a)+"), \\(f(x) = "+D(m)+"("+xmT(r)+") \\div ("+xmT(-a)+")\\)."],
 "a) "+M("f(x) = \\frac{"+m+"("+xm(a)+")("+xm(r)+")}{("+xm(a)+")("+xm(-a)+")} = \\frac{"+m+"("+xm(r)+")}{"+xm(-a)+"}")+" pour "+M("x \\neq "+a)+" ; limite "+M("\\frac{"+m*(a-r)+"}{"+2*a+"} = "+fT(v1))+". b) Termes dominants : "+M("\\frac{"+m+"x^2}{x^2} = "+m)+". c) En "+M(a)+", on simplifie (un « trou ») ; en "+M(-a)+", seul le dénominateur s'annule : "+M("x = "+-a)+".");
 }],
 limitinf:[()=>{const a=pk([12,20,30,8,40]),b=ri(2,6);
@@ -1326,26 +1325,26 @@ return P("Pendant une perfusion, la concentration d'un médicament dans le sang 
 asymptotes:[()=>{let a,b,c,d,p,rem;do{a=pk([1,2,-1]);d=nz(-4,4);b=ri(-5,5);c=nz(-6,6);p=b+a*d;rem=a*d*d+b*d+c;}while(!rem||!p);
 return P("Soit "+M("f(x) = \\frac{"+P2([a,b,c])+"}{"+xm(d)+"}")+".",
 [["a) Abscisse de l'asymptote verticale",d],["b) Asymptote oblique "+M("y = mx + p")+" : réponds « m ; p »",{kind:"pair",values:[a,p]}],["c) "+M("f(0)")+" (fraction acceptée)",-c/ d]],
-["Le dénominateur s'annule en x = "+T(d)+" (pas le numérateur).","Divise "+pT([a,b,c])+" par ("+xmT(d)+") : le quotient est la droite asymptote."],
+["Le dénominateur s'annule en \\(x = "+D(d)+"\\) (pas le numérateur).","Divise "+pT([a,b,c])+" par ("+xmT(d)+") : le quotient est la droite asymptote."],
 "a) "+M("x = "+d)+". b) "+M(P2([a,b,c])+" = ("+xm(d)+")("+P2([a,p])+")"+sg(rem))+" : "+M("y = "+P2([a,p]))+". c) "+M("f(0) = \\frac{"+c+"}{"+-d+"} = "+fT(-c/ d))+".");
 }],
 continuite:[()=>{const[a,b]=pk([[3,2],[4,2.5],[3.5,2],[4,3],[2.5,1.5]]),h=pk([2,3,4]),k=r6((a-b)*h),x2=h+ri(2,5);let x3;do x3=h+ri(1,6);while(x3===x2);
 const P2v=r6(b*x2+k),S=r6(b*x3+k);
 return P("Un parking facture "+M("P(x) = "+D(a)+"x")+" CHF pour une durée "+M("x \\le "+h)+" heures, puis "+M("P(x) = "+D(b)+"x + k")+" CHF au-delà.",
 [["a) Valeur de k pour que le prix ne fasse pas de saut (CHF)",k],["b) Prix pour "+x2+" heures (CHF)",P2v],["c) Durée de stationnement (h) pour un prix de "+M(D(S))+" CHF",x3]],
-["Les deux formules donnent le même prix en x = "+h+".","c) Le prix dépasse "+T(r6(a*h))+" CHF : utilise la 2e formule et résous "+T(b)+"x + k = "+T(S)+"."],
+["Les deux formules donnent le même prix en \\(x = "+h+"\\).","c) Le prix dépasse "+T(r6(a*h))+" CHF : utilise la 2e formule et résous \\("+D(b)+"x + k = "+D(S)+"\\)."],
 "a) "+M(D(a)+" \\cdot "+h+" = "+D(b)+" \\cdot "+h+" + k \\iff k = "+D(k))+". b) "+M(D(b)+" \\cdot "+x2+" + "+D(k)+" = "+D(P2v))+" CHF. c) "+M(D(b)+"x + "+D(k)+" = "+D(S)+" \\iff x = "+x3)+" h.");
 }],
 etudefct:[()=>{const k=ri(1,3),d=nz(-6,6),cs=[1,0,-3*k*k,d],hi=2*k**3+d,lo=d-2*k**3;
 return P("Soit "+M("f(x) = "+P2(cs))+".",
 [["a) Abscisse du maximum local",-k],["b) Valeur du maximum local",hi],["c) Valeurs de "+M("m")+" pour lesquelles "+M("f(x) = m")+" a trois solutions (intervalle)",{kind:"solset",ivs:[[lo,false,hi,false]]}]],
-["f'(x) = 3x² − "+3*k*k+" = 3(x − "+k+")(x + "+k+").","c) Trace la droite horizontale y = m : elle coupe la courbe trois fois entre le minimum local et le maximum local."],
+["f'(x) = 3x² − "+3*k*k+" = 3(x − "+k+")(x + "+k+").","c) Trace la droite horizontale \\(y = m\\) : elle coupe la courbe trois fois entre le minimum local et le maximum local."],
 "a) "+M("f'")+" passe de + à − en "+M(-k)+". b) "+M("f("+-k+") = "+hi)+". c) Minimum local "+M("f("+k+") = "+lo)+" : "+M(SolSet.show([[lo,false,hi,false]]))+".");
 }],
 derivseconde:[()=>{const p=nz(-3,3),c=ri(-6,6),d=ri(-6,6),cs=[1,-3*p,c,d],fp=pv(cs,p),m=c-3*p*p,n=p**3+d;
 return P("Soit "+M("f(x) = "+P2(cs))+".",
 [["a) Abscisse du point d'inflexion",p],["b) Ordonnée du point d'inflexion",fp],["c) Ordonnée à l'origine de la tangente au point d'inflexion",n]],
-["f''(x) = 6x "+(p>0?"− "+6*p:"+ "+-6*p)+".","c) Tangente : y = f'(p)(x − p) + f(p) ; prends x = 0."],
+["f''(x) = 6x "+(p>0?"− "+6*p:"+ "+-6*p)+".","c) Tangente : \\(y = f'(p)(x - p) + f(p)\\) ; prends \\(x = 0\\)."],
 "a) "+M("f''(x) = "+P2([6,-6*p])+" = 0 \\iff x = "+p)+". b) "+M("f("+p+") = "+fp)+". c) "+M("f'("+p+") = "+m)+", "+M("y = "+m+"("+xm(p)+")"+sg(fp))+" ; en "+M("x = 0")+" : "+M(n)+".");
 }],
 combi:[()=>{const g=ri(5,9),b=ri(5,9),n=g+b,v1=Cb(n,4),v2=Cb(g,2)*Cb(b,2),v3=Cb(n,4)-Cb(b,4);
@@ -1372,23 +1371,23 @@ return P("Une urne contient "+r+" "+it[0]+" "+it[1]+" et "+b+" "+it[0]+" "+it[2]
 
 derivth:[()=>{const cx=pk(["abs-trinome","abs-somme","taf"]),xm=(v)=>(v<0?"x + "+-v:"x - "+v);
 if(cx==="abs-trinome"){let p,q;do{p=ri(-4,3);q=ri(-2,6);}while(q-p<2||p===0||q===0||(p+q)%2!==0);
-return Object.assign(P("Soit "+M("f(x) = |("+xm(p)+")("+xm(q)+")|")+" sur "+M("\\mathbb{R}")+".",[["a) Plus grande abscisse où f n'est pas dérivable",q],["b) Pente de la demi-tangente à gauche en ce point",-(q-p)],["c) Nombre c de Rolle sur ["+p+" ; "+q+"] (f'(c) = 0)",(p+q)/ 2]],
-["Les points anguleux sont aux zéros de ("+xm(p)+")("+xm(q)+").","Sur ["+p+" ; "+q+"], le produit est négatif : f(x) = −("+xm(p)+")("+xm(q)+")."],
+return Object.assign(P("Soit "+M("f(x) = |("+xm(p)+")("+xm(q)+")|")+" sur "+M("\\mathbb{R}")+".",[["a) Plus grande abscisse où f n'est pas dérivable",q],["b) Pente de la demi-tangente à gauche en ce point",-(q-p)],["c) Nombre c de Rolle sur ["+p+" ; "+q+"] \\((f'(c) = 0)\\)",(p+q)/ 2]],
+["Les points anguleux sont aux zéros de ("+xm(p)+")("+xm(q)+").","Sur ["+p+" ; "+q+"], le produit est négatif : \\(f(x) = -("+xm(p)+")("+xm(q)+")\\)."],
 "a) zéros "+M(p)+" et "+M(q)+" : f n'est pas dérivable en "+M(q)+" ; b) sur ["+p+" ; "+q+"], "+M("f'(x) = -2x"+(p+q?(p+q<0?" - "+-(p+q):" + "+(p+q)):""))+", pente en "+M(q)+" : "+M(-(q-p))+" (à droite : "+M(q-p)+") ; c) "+M("f("+p+") = f("+q+") = 0")+" et "+M("-2c"+(p+q?(p+q<0?" - "+-(p+q):" + "+(p+q)):"")+" = 0")+" : "+M("c = "+(p+q)/ 2)+"."),{ctx:cx});}
 if(cx==="abs-somme"){let p,q;do{p=ri(-5,2);q=ri(-1,6);}while(q-p<2||p===0||q===0);
 return Object.assign(P("Soit "+M("f(x) = |"+xm(p)+"| + |"+xm(q)+"|")+" sur "+M("\\mathbb{R}")+".",[["a) Plus grande abscisse où f n'est pas dérivable",q],["b) Pente de la demi-tangente à droite en ce point",2],["c) Valeur minimale de f",q-p]],
-["Chaque valeur absolue crée un point anguleux là où elle s'annule.","Entre "+p+" et "+q+", f(x) = (x − "+(p<0?"("+p+")":p)+") + ("+q+" − x) est constante."],
+["Chaque valeur absolue crée un point anguleux là où elle s'annule.","Entre "+p+" et "+q+", \\(f(x) = (x - "+(p<0?"("+p+")":p)+") + ("+q+" - x)\\) est constante."],
 "a) "+M(q)+" ; b) à droite de "+M(q)+", "+M("f(x) = 2x "+(p+q<0?"+ "+-(p+q):"- "+(p+q)))+" : pente "+M(2)+" (à gauche : 0) ; c) entre "+M(p)+" et "+M(q)+", "+M("f(x) = "+(q-p))+" : minimum "+M(q-p)+"."),{ctx:cx});}
 const b=ri(2,6),c=b/ Math.sqrt(3);
 return Object.assign(P("Soit "+M("f(x) = x^3")+" sur "+M("[0 \\,;\\, "+b+"]")+". On applique le théorème des accroissements finis.",[["a) Taux d'accroissement de f entre 0 et "+b,b*b],["b) Nombre c de ]0 ; "+b+"[ tel que f'(c) = ce taux (au centième)",(Math.round(c*100)/ 100),0.01],["c) f'("+b+")",3*b*b]],
-["Taux : (f("+b+") − f(0)) ÷ "+b+".","f'(x) = 3x² : résous 3c² = "+b*b+"."],
+["Taux : (f("+b+") − f(0)) ÷ "+b+".","\\(f'(x) = 3x^2\\) : résous \\(3c^2 = "+b*b+"\\)."],
 "a) "+M("\\frac{"+b**3+" - 0}{"+b+"} = "+b*b)+" ; b) "+M("3c^2 = "+b*b+" \\iff c = \\frac{"+b+"}{\\sqrt{3}} \\approx "+D((Math.round(c*100)/ 100)))+" ; c) "+M("3 \\cdot "+b+"^2 = "+3*b*b)+"."),{ctx:cx});}],
 };
 
 
 const NEW=[
 {id:"limites",theme:"fa",label:"Limites : lecture, calcul, forme 0/0",ex:"\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = 6",CH:[14],codesMATU:"3\\.AN\\.01[ab]",lv:LI,
-hint:"Si on peut remplacer x par a (dénominateur non nul), la limite est la valeur obtenue. Forme 0/0 : factorise par (x − a), simplifie, puis remplace.",
+hint:"Si on peut remplacer x par a (dénominateur non nul), la limite est la valeur obtenue. Forme \\(\\frac{0}{0}\\) : factorise par \\((x - a)\\), simplifie, puis remplace.",
 lesson:["Limites","Vers quelle valeur f(x) se dirige-t-elle quand x s'approche de a ?","\\(\\lim_{x \\to a} f(x) = L\\) : \\(f(x)\\) devient aussi proche de \\(L\\) qu'on veut quand \\(x\\) s'approche de \\(a\\), sans forcément l'atteindre. Pour un polynôme, ou une fraction dont le dénominateur ne s'annule pas en \\(a\\), on remplace \\(x\\) par \\(a\\). Forme \\(\\frac{0}{0}\\) : on factorise par \\((x - a)\\) et on simplifie (avec une racine : quantité conjuguée), puis on remplace. Sur un graphique, on lit la limite à gauche (\\(x < a\\)) et la limite à droite (\\(x > a\\)).",
 ["\\(\\lim_{x \\to 2} (x^2 + 3x) = 4 + 6 = 10\\)","\\(\\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3} = \\lim_{x \\to 3} (x + 3) = 6\\)","\\(\\lim_{x \\to 4} \\frac{\\sqrt{x} - 2}{x - 4} = \\lim_{x \\to 4} \\frac{1}{\\sqrt{x} + 2} = \\frac{1}{4}\\)"],"\\(\\frac{0}{0}\\) n'est pas un résultat (ni 0, ni 1) : c'est le signal qu'il faut simplifier."],
 comps:["Lire une limite sur un graphique ; calculer une limite par remplacement","Lever une forme 0/0 en factorisant","Quantité conjuguée, fractions étagées ; paramètre pour une limite finie"]},
@@ -1398,7 +1397,7 @@ lesson:["Limites à l'infini","Que devient f(x) quand x devient très grand, ou 
 ["\\(\\lim_{x \\to +\\infty} \\frac{6x^2 + x}{2x^2 - 5} = \\frac{6}{2} = 3\\)","\\(\\lim_{x \\to +\\infty} \\frac{4}{x + 1} = 0\\)","\\(\\sqrt{x^2 + 6x} - x = \\frac{6x}{\\sqrt{x^2 + 6x} + x}\\), qui tend vers \\(\\frac{6x}{2x} = 3\\)"],"On ne remplace pas \\(x\\) par « l'infini » terme à terme : \\(\\infty - \\infty\\) et \\(\\frac{\\infty}{\\infty}\\) ne sont pas des résultats."],
 comps:["Limite à l'infini d'une fraction rationnelle ; lecture dans un tableau ; modèle concret","Termes dominants (carré, produit) ; forme ∞ − ∞","Quantité conjuguée ; √(x²) = |x| ; paramètre"]},
 {id:"asymptotes",theme:"fa",label:"Asymptotes",ex:"f(x) = \\frac{2x + 1}{x - 3} : x = 3, \\ y = 2",CH:[14],codesMATU:"3\\.AN\\.01[de]",lv:AS,
-hint:"Verticale x = a : le dénominateur s'annule en a (pas le numérateur). Horizontale y = b : b est la limite à l'infini. Oblique : divise le numérateur par le dénominateur.",
+hint:"Verticale \\(x = a\\) : le dénominateur s'annule en a (pas le numérateur). Horizontale \\(y = b\\) : b est la limite à l'infini. Oblique : divise le numérateur par le dénominateur.",
 lesson:["Asymptotes","Des droites dont la courbe s'approche sans fin.","Asymptote verticale \\(x = a\\) : \\(f(x)\\) part vers \\(\\pm\\infty\\) quand \\(x\\) s'approche de \\(a\\) (le dénominateur s'annule en \\(a\\), pas le numérateur). Asymptote horizontale \\(y = b\\) : \\(\\lim_{x \\to \\pm\\infty} f(x) = b\\). Asymptote oblique \\(y = mx + p\\) (degré du haut = degré du bas + 1) : on divise, \\(f(x) = mx + p + \\frac{r}{x - d}\\), et la fraction tend vers 0.",
 ["\\(f(x) = \\frac{2x + 1}{x - 3}\\) : verticale \\(x = 3\\), horizontale \\(y = 2\\).","\\(f(x) = \\frac{x^2 + 1}{x - 1} = x + 1 + \\frac{2}{x - 1}\\) : oblique \\(y = x + 1\\)."],"Si numérateur et dénominateur s'annulent tous deux en \\(a\\), on simplifie d'abord : souvent un « trou », pas une asymptote."],
 comps:["Trouver une asymptote verticale ou horizontale ; lecture graphique","Plusieurs asymptotes ; trou ou asymptote ; point d'intersection","Asymptote oblique ; courbe qui coupe son asymptote ; paramètre"]},
@@ -1418,7 +1417,7 @@ lesson:["Étude complète d'une fonction","Tout savoir d'une fonction avant d'en
 ["\\(f(x) = x^3 - 3x\\) : zéros \\(0\\) et \\(\\pm\\sqrt{3}\\) ; \\(f'(x) = 3(x - 1)(x + 1)\\) ; maximum local \\(f(-1) = 2\\), minimum local \\(f(1) = -2\\).","\\(f(x) = x + \\frac{4}{x}\\) pour \\(x > 0\\) : \\(f'(x) = 1 - \\frac{4}{x^2}\\), minimum \\(f(2) = 4\\)."],"Un zéro de \\(f'\\) n'est un extremum que si \\(f'\\) y change de signe (\\(3x^4 - 8x^3\\) en 0 : palier, pas d'extremum)."],
 comps:["Zéros, valeurs interdites, extremum d'un polynôme de degré 3","Extremums d'une fonction rationnelle ; zéros d'une bicarrée","Extremums sur deux branches ; nombre de solutions de f(x) = m ; palier"]},
 {id:"combi",theme:"no",label:"Dénombrement : permutations, combinaisons",ex:"\\binom{n}{k} = \\frac{n!}{k!\\,(n - k)!}",CH:[14],codesMATU:"3\\.PS\\.01[a-e]",lv:KO,
-hint:"Principe multiplicatif. L'ordre compte : n(n − 1)… ; il ne compte pas : divise par k!. Répétitions permises : nᵏ.",
+hint:"Principe multiplicatif. L'ordre compte : \\(n(n - 1)\\)… ; il ne compte pas : divise par k!. Répétitions permises : \\(n^k\\).",
 lesson:["Dénombrement","Compter sans tout écrire.","Principe multiplicatif : des choix successifs de \\(n_1, n_2, \\ldots\\) possibilités donnent \\(n_1 \\cdot n_2 \\cdot \\ldots\\) issues. Permutations de \\(n\\) objets : \\(n! = n(n - 1) \\ldots 2 \\cdot 1\\). Arrangements (\\(k\\) objets parmi \\(n\\), l'ordre compte) : \\(n(n - 1) \\ldots (n - k + 1)\\). Combinaisons (l'ordre ne compte pas) : \\(\\binom{n}{k} = \\frac{n(n - 1) \\ldots (n - k + 1)}{k!}\\). Avec répétitions : \\(n^k\\).",
 ["Podium avec 8 coureurs : \\(8 \\cdot 7 \\cdot 6 = 336\\)","3 délégués parmi 20 : \\(\\binom{20}{3} = \\frac{20 \\cdot 19 \\cdot 18}{6} = 1\\text{'}140\\)","Mots avec ANANAS : \\(\\frac{6!}{3! \\cdot 2!} = 60\\)"],"Demande-toi toujours si l'ordre compte (podium : oui ; comité : non) et si les répétitions sont permises."],
 comps:["Principe multiplicatif, permutations, arrangements","Combinaisons ; répétitions (nᵏ) ; anagrammes","Comités avec contraintes ; « au moins un » ; problèmes inverses"]},
@@ -1433,7 +1432,7 @@ lesson:["Expériences successives","Un arbre pour organiser les étapes.","Sur u
 ["3 rouges, 2 bleues, deux tirages sans remise : \\(P(RR) = \\frac{3}{5} \\cdot \\frac{2}{4} = \\frac{3}{10}\\)","Au moins un 6 en 3 lancers : \\(1 - \\left(\\frac{5}{6}\\right)^3 = \\frac{91}{216}\\)"],"Le long d'un chemin, on multiplie ; entre chemins, on additionne. Pas l'inverse."],
 comps:["Deux étapes indépendantes ; tirages avec remise","Tirages sans remise ; deux chemins ; « au moins un »","Trois tirages ; deux urnes ; second tirage"]},
 {id:"derivth",theme:"fa",label:"Dérivabilité, théorèmes de Rolle et de Lagrange",ex:"f'(c) = \\frac{f(b) - f(a)}{b - a}",CH:[14],codesMATU:"3\\.AN\\.06[ab]|3\\.AN\\.09a",lv:DT,
-hint:"Dérivable ⇒ continue, mais pas l'inverse (point anguleux : deux demi-tangentes de pentes différentes). Rolle : f(a) = f(b) ⇒ f'(c) = 0 pour un c entre a et b. Lagrange : f'(c) = pente de la corde.",
+hint:"Dérivable ⇒ continue, mais pas l'inverse (point anguleux : deux demi-tangentes de pentes différentes). Rolle : \\(f(a) = f(b) \\Rightarrow f'(c) = 0\\) pour un c entre a et b. Lagrange : f'(c) = pente de la corde.",
 lesson:["Dérivabilité et théorèmes","Ce que la dérivée garantit.","Si \\(f\\) est dérivable en \\(a\\), elle y est continue. L'inverse est faux : \\(|x|\\) est continue en 0, mais ses demi-tangentes ont les pentes \\(-1\\) et \\(1\\) (point anguleux). Pour un raccord dérivable, il faut les mêmes valeurs ET les mêmes pentes. Rolle : si \\(f\\) est dérivable sur \\([a \\,;\\, b]\\) et \\(f(a) = f(b)\\), il existe \\(c\\) entre \\(a\\) et \\(b\\) avec \\(f'(c) = 0\\) (tangente horizontale). Lagrange (accroissements finis) : il existe \\(c\\) avec \\(f'(c) = \\frac{f(b) - f(a)}{b - a}\\) : la tangente est parallèle à la corde. Conséquence : si \\(f' \\leq M\\), alors \\(f(b) \\leq f(a) + M(b - a)\\).",
 ["\\(f(x) = x^2 - 4x\\) sur \\([0 \\,;\\, 4]\\) : \\(f(0) = f(4)\\), \\(f'(c) = 2c - 4 = 0\\), \\(c = 2\\)","\\(f(x) = x^3\\) sur \\([0 \\,;\\, 3]\\) : corde de pente 9, \\(3c^2 = 9\\), \\(c = \\sqrt{3}\\)"],"Rolle et Lagrange disent qu'un tel \\(c\\) existe ; pour le trouver, on résout \\(f'(c) = \\ldots\\), et on garde les solutions de l'intervalle."],
 comps:["Repérer un point anguleux ; demi-tangentes ; trouver le c de Rolle","Nombre c de Lagrange ; raccord dérivable entre deux formules","Plusieurs valeurs de Rolle ; majorer avec la dérivée (radar) ; angle de deux demi-tangentes"]},
@@ -1574,7 +1573,7 @@ const VE={
 ()=>{const A=rp(5),B=rp(5),u=sub(B,A);if(u.some((x)=>!x))return null;
 return QP("Donne les composantes du vecteur "+M(vec("AB"))+" avec "+ptN("A",A)+" et "+ptN("B",B)+"."+TRIP,u,"Extrémité moins origine : "+M(vec("AB")+" = "+v3(u))+".",
 {ctx:"composantes",guide:[G("Première composante "+M("x_B - x_A")+" ?",u[0],M(fT(B[0])+" - "+par(A[0])+" = "+fT(u[0]))+"."),G("Deuxième "+M("y_B - y_A")+" ?",u[1],M(fT(B[1])+" - "+par(A[1])+" = "+fT(u[1]))+"."),G("Troisième "+M("z_B - z_A")+" ?",u[2],M(fT(B[2])+" - "+par(A[2])+" = "+fT(u[2]))+"."),GP("Composantes de "+M(vec("AB"))+" ?",u,M(v3(u))+".")],
-traps:[TP(sub(A,B),"Extrémité moins origine : B − A, pas A − B."),TP(add(A,B),"On soustrait les coordonnées (B − A), on ne les additionne pas.")]});},
+traps:[TP(sub(A,B),"Extrémité moins origine : \\(B - A\\), pas \\(A - B\\)."),TP(add(A,B),"On soustrait les coordonnées (\\(B - A\\)), on ne les additionne pas.")]});},
 ()=>{const A=rp(6),h=rv(3),B=add(A,mul(2,h)),Mi=add(A,h);
 return QP("Donne les coordonnées du milieu "+M("M")+" de "+M("[AB]")+" avec "+ptN("A",A)+" et "+ptN("B",B)+"."+TRIP,Mi,"Moyenne des coordonnées : "+M("M = \\left(\\frac{x_A + x_B}{2} \\,;\\, \\frac{y_A + y_B}{2} \\,;\\, \\frac{z_A + z_B}{2}\\right)")+" = "+pt(Mi)+".",
 {ctx:"milieu",guide:[G(M("x_M")+" ?",Mi[0],M("\\frac{"+fT(A[0])+" + "+par(B[0])+"}{2} = "+fT(Mi[0]))+"."),G(M("y_M")+" ?",Mi[1],M(fT(Mi[1]))+"."),G(M("z_M")+" ?",Mi[2],M(fT(Mi[2]))+"."),GP("Milieu ?",Mi,pt(Mi)+".")],
@@ -1607,7 +1606,7 @@ traps:[TP(mul(0.5,add(A,Mi)),"M est le milieu de [AB] : on cherche B, pas le mil
 ()=>{const[a0,b0,c,d]=pk(QUAD),a=a0*sgn(),b=b0*sgn();if(c<2)return null;
 return QN("Pour quelle valeur de "+M("m > 0")+" le vecteur "+M("\\vec{u} = \\begin{pmatrix} "+fT(a)+" \\\\ "+fT(b)+" \\\\ m \\end{pmatrix}")+" a-t-il pour norme "+M(d)+" ?",c,M(par(a)+"^2 + "+par(b)+"^2 + m^2 = "+d+"^2")+", donc "+M("m^2 = "+(d*d)+" - "+(a*a+b*b)+" = "+c*c)+" et "+M("m = "+c)+".",
 {ctx:"norme-inconnue",guide:[G(M("m^2 = "+d+"^2 - "+par(a)+"^2 - "+par(b)+"^2")+" ?",c*c,M(c*c)+"."),G(M("m")+" (positif) ?",c,M(c)+".")],
-traps:[TR(c*c,"C'est m² : prends la racine carrée."),TR(d-Math.abs(a)-Math.abs(b),"Pythagore : m² = d² − a² − b², pas m = d − a − b."),TR(Math.sqrt(d*d+a*a+b*b),"On soustrait a² et b² de d².")]});},
+traps:[TR(c*c,"C'est m² : prends la racine carrée."),TR(d-Math.abs(a)-Math.abs(b),"Pythagore : \\(m^2 = d^2 - a^2 - b^2\\), pas \\(m = d - a - b\\)."),TR(Math.sqrt(d*d+a*a+b*b),"On soustrait \\(a^2\\) et b² de \\(d^2\\).")]});},
 ()=>{const Gc=rp(4),p=rv(3),q=rv(3);if(isZ(cross(p,q)))return null;const A=add(Gc,p),B=add(Gc,q),C=sub(sub(Gc,p),q);
 return QP("Donne le centre de gravité "+M("G")+" du triangle de sommets "+ptN("A",A)+", "+ptN("B",B)+" et "+ptN("C",C)+"."+TRIP,Gc,M("G = \\frac{A + B + C}{3}")+" (moyenne des trois sommets) : "+pt(Gc)+".",
 {ctx:"centre-gravite",guide:[G(M("x_G = \\frac{x_A + x_B + x_C}{3}")+" ?",Gc[0],M("\\frac{"+(A[0]+B[0]+C[0])+"}{3} = "+Gc[0])+"."),G(M("y_G")+" ?",Gc[1],M(Gc[1])+"."),G(M("z_G")+" ?",Gc[2],M(Gc[2])+"."),GP("Centre de gravité ?",Gc,pt(Gc)+".")],
@@ -1675,7 +1674,7 @@ traps:[TR(Q[0]-A[0],"Divise encore par "+u[0]+"."),TR(-t,"Attention au signe."),
 ()=>{const A=rp(5),B=rp(5),u=sub(B,A);if(u.some((x)=>!x)||!A[2])return null;const ex=cmpS(A[2],u[2],"t");
 return QX("On paramètre la droite "+M("(AB)")+" par "+M("(x \\,;\\, y \\,;\\, z) = A + t\\,"+vec("AB"))+", avec "+ptN("A",A)+" et "+ptN("B",B)+". Donne l'expression de "+M("z")+" en fonction de "+M("t")+".",ex,M(vec("AB")+" = "+v3(u))+", donc "+M("z = "+cmp(A[2],[u[2]],["t"]))+".",
 {ctx:"equation-AB",guide:[G("Troisième composante de "+M(vec("AB"))+" ?",u[2],M(fT(B[2])+" - "+par(A[2])+" = "+fT(u[2]))+"."),GX(M("z")+" en fonction de "+M("t")+" ?",ex,M("z = "+cmp(A[2],[u[2]],["t"]))+".")],
-traps:[TX(cmpS(B[2],u[2],"t"),"On part de A (t = 0 donne A), pas de B."),TX(cmpS(A[2],B[2],"t"),"Le coefficient de t est \\(z_B − z_A\\)."),TX(cmpS(A[2],-u[2],"t"),"AB = B − A : attention au signe.")]});},
+traps:[TX(cmpS(B[2],u[2],"t"),"On part de A (\\(t = 0\\) donne A), pas de B."),TX(cmpS(A[2],B[2],"t"),"Le coefficient de t est \\(z_B − z_A\\)."),TX(cmpS(A[2],-u[2],"t"),"AB = B − A : attention au signe.")]});},
 ],
 2:[
 ()=>{const A=rv(6),u=rv(3),k=R.int(0,2),name=["yOz","xOz","xOy"][k],vr=["x","y","z"][k],t=r6(-A[k]/ u[k]);if(!Number.isInteger(t)||Math.abs(t)<2)return null;const Q=A.map((x,i)=>(i===k?0:r6(x+t*u[i])));
@@ -1695,7 +1694,7 @@ traps:[TP(add(A,mul(t,u)),"C'est le point de d' ; d passe par B."),TP(add(B,u),"
 ()=>{const Pp=rp(4),u=rv(3),v=rv(3);if(isZ(cross(u,v)))return null;const t0=pk([1,-1,2,-2]),s0=pk([1,2,-1,-2,3]),A=sub(Pp,mul(t0,u)),B=sub(Pp,mul(s0,v));
 return QP("Les droites "+M("d_1")+" : "+eqD(A,u)+" et "+M("d_2")+" : "+eqD(B,v,"s")+" sont sécantes. Donne leur point d'intersection."+TRIP,Pp,"On égalise les coordonnées (système en "+M("t")+" et "+M("s")+") : "+M("t = "+t0)+", "+M("s = "+s0)+" (la troisième équation vérifie). Point "+pt(Pp)+".",
 {ctx:"intersection",guide:[G(M("t")+" ?",t0,M(t0)+"."),G(M("s")+" ?",s0,M(s0)+"."),GP("Point (avec "+M("t")+" dans "+M("d_1")+") ?",Pp,pt(Pp)+".")],
-traps:[TP(add(A,mul(s0,u)),"Dans d₁, remplace t (pas s)."),TP(add(B,mul(t0,v)),"Dans d₂, remplace s (pas t)."),TP(A,"C'est le point de d₁ pour t = 0.")]});},
+traps:[TP(add(A,mul(s0,u)),"Dans d₁, remplace t (pas s)."),TP(add(B,mul(t0,v)),"Dans d₂, remplace s (pas t)."),TP(A,"C'est le point de \\(d_1\\) pour \\(t = 0\\).")]});},
 ()=>{const z0=pk([150,200,300,450]),w=pk([120,150,200,250,300]),t=R.int(4,15),h=z0+w*t,vx=pk([3,4,5,6]),vy=pk([2,3,4,-3,-2]),x0=R.int(-5,5),y0=R.int(-5,5);
 return QN("Un avion décolle ; "+M("t")+" minutes après le décollage, sa position est "+eqD([x0,y0,z0],[vx,vy,w])+" ("+M("x")+" et "+M("y")+" en km, altitude "+M("z")+" en m). Au bout de combien de minutes atteint-il l'altitude de "+M(nb(h)+tu("m"))+" ?",t,M(z0+" + "+w+"t = "+nb(h))+", donc "+M("t = \\frac{"+nb(h-z0)+"}{"+w+"} = "+t)+" min.",
 {ctx:"avion",guide:[G("Altitude à gagner depuis le décollage (en m) ?",h-z0,M(nb(h)+" - "+z0+" = "+nb(h-z0))+"."),G(M("t")+" (en min) ?",t,M(t)+".")],
@@ -1703,7 +1702,7 @@ traps:[TR(r6(h/ w),"L'avion part de l'altitude "+z0+" m : retire-la d'abord."),T
 ()=>{const A=rp(4),u0=nz(-3,3),u1=nz(-3,3),m=nz(-4,4),t0=pk([2,3,-2]),Q=add(A,mul(t0,[u0,u1,m]));if(Math.abs(m)<2)return null;
 return QN("Pour quelle valeur de "+M("m")+" la droite "+M("d")+" : "+M("\\begin{cases} x = "+cmp(A[0],[u0],["t"])+" \\\\ y = "+cmp(A[1],[u1],["t"])+" \\\\ z = "+cmp(A[2],[1],["mt"])+" \\end{cases}")+" passe-t-elle par "+ptN("P",Q)+" ?",m,"Avec "+M("x")+" : "+M("t = "+t0)+" (même valeur avec "+M("y")+") ; puis "+M(fT(Q[2])+" = "+fT(A[2])+" + "+t0+"m")+", donc "+M("m = "+m)+".",
 {ctx:"parametre-direction",guide:[G(M("t")+" (avec x) ?",t0,M(t0)+"."),G(M("m")+" ?",m,M("\\frac{"+fT(Q[2])+" - "+par(A[2])+"}{"+t0+"} = "+m)+".")],
-traps:[TR(Q[2]-A[2],"Divise encore par t = "+t0+"."),TR(r6((Q[2]+A[2])/ t0),"On soustrait "+A[2]+" avant de diviser."),TR(-m,"Attention au signe.")]});},
+traps:[TR(Q[2]-A[2],"Divise encore par \\(t = "+t0+"\\)."),TR(r6((Q[2]+A[2])/ t0),"On soustrait "+A[2]+" avant de diviser."),TR(-m,"Attention au signe.")]});},
 ],
 };
 
@@ -1735,13 +1734,13 @@ traps:[TR(A[2]+t0*u[2]+s0*v[2],"s multiplie le premier vecteur directeur, t le s
 ()=>{const b=pk([1,-1,2,-2]),p=nz(-3,3),q=nz(-5,5),c=nz(-4,4),n=[b*p,b,c],d=b*q,ex=ltS([-p,-q],["x",""]);
 return QX("La trace du plan "+M("\\pi : "+plT(n,d))+" dans le plan "+M("xOy")+" (où "+M("z = 0")+") est une droite. Donne son équation sous la forme "+M("y = mx + h")+" (tape l'expression de "+M("y")+").",ex,"Avec "+M("z = 0")+" : "+M(plT([n[0],n[1],0],d))+", donc "+M("y = "+lt([-p,-q],["x",""]))+".",
 {ctx:"trace-plan",guide:[GX("Équation avec "+M("z = 0")+" : isole "+M(fT(b)+"y")+". "+M(fT(b)+"y")+" = ?",ltS([-b*p,-b*q],["x",""]),M(fT(b)+"y = "+lt([-b*p,-b*q],["x",""]))+"."),GX(M("y")+" = ?",ex,M("y = "+lt([-p,-q],["x",""]))+".")],
-traps:[TX(ltS([p,q],["x",""]),"On fait passer les autres termes de l'autre côté : les signes changent."),TX(ltS([-b*p,-b*q],["x",""]),"Divise encore par "+b+"."),TX(ltS([-p,-q-c],["x",""]),"Dans le plan xOy, z = 0 : le terme en z disparaît.")]});},
+traps:[TX(ltS([p,q],["x",""]),"On fait passer les autres termes de l'autre côté : les signes changent."),TX(ltS([-b*p,-b*q],["x",""]),"Divise encore par "+b+"."),TX(ltS([-p,-q-c],["x",""]),"Dans le plan \\(xOy\\), \\(z = 0\\) : le terme en \\(z\\) disparaît.")]});},
 ],
 3:[
 ()=>{const b=nz(-3,3),c=pk([1,-1,2,-2]),d=nz(-6,6),n=[1,b,c],pts=[];
 for(let i=0;i<40&&pts.length<3;i++){const x=R.int(-4,4),y=R.int(-3,3),z=r6(-(x+b*y+d)/ c);if(Number.isInteger(z)&&Math.abs(z)<=9&&!pts.some((q)=>q[0]===x&&q[1]===y))pts.push([x,y,z]);}
 if(pts.length<3||isZ(cross(sub(pts[1],pts[0]),sub(pts[2],pts[0]))))return null;const[A,B,C]=pts;
-return QP("Le plan passant par "+ptN("A",A)+", "+ptN("B",B)+" et "+ptN("C",C)+" a une équation de la forme "+M("x + by + cz + d = 0")+". Trouve "+M("b")+", "+M("c")+" et "+M("d")+". Réponds « b ; c ; d ».",[b,c,d],"Chaque point vérifie l'équation : trois équations en "+M("b, c, d")+". Solution : "+M("\\pi : "+plT(n,d))+", donc "+M("b = "+b)+", "+M("c = "+c)+", "+M("d = "+d)+".",
+return QP("Le plan passant par "+ptN("A",A)+", "+ptN("B",B)+" et "+ptN("C",C)+" a une équation de la forme "+M("\\(x + by + cz + d = 0\\)")+". Trouve "+M("b")+", "+M("c")+" et "+M("d")+". Réponds « b ; c ; d ».",[b,c,d],"Chaque point vérifie l'équation : trois équations en "+M("b, c, d")+". Solution : "+M("\\pi : "+plT(n,d))+", donc "+M("b = "+b)+", "+M("c = "+c)+", "+M("d = "+d)+".",
 {ctx:"trois-points",guide:[G(M("b")+" ?",b,M(b)+"."),G(M("c")+" ?",c,M(c)+"."),G(M("d")+" ?",d,M(d)+"."),GP("Réponse « b ; c ; d » ?",[b,c,d],M(b+" \\,;\\, "+c+" \\,;\\, "+d)+".")],
 traps:[TP([-b,-c,-d],"Le coefficient de x vaut 1 : vérifie les signes avec le point A."),TP([c,b,d],"b est le coefficient de y, c celui de z.")]});},
 ()=>{const u=rv(3),v=rv(3);let n=red(cross(u,v));if(isZ(n)||!n[0]||n.some((x)=>Math.abs(x)>12))return null;if(n[0]<0)n=mul(-1,n);const A=rp(3),d=-dot(n,A);
@@ -1752,7 +1751,7 @@ traps:[TP([n[1],n[2],-d],"\\(d = −(a·x_A + b·y_A + c·z_A)\\) : attention au
 const pD=(u)=>M("("+u.map(nb).join(" \\,;\\, ")+")");
 return QN("Un toit plat incliné passe par les points "+M("A")+pD(A)+", "+M("B")+pD(B)+" et "+M("C")+pD(C)+" (coordonnées en m, "+M("z")+" = hauteur). Son équation s'écrit "+M("z = px + qy + r")+". À quelle hauteur est le toit au-dessus du point "+M("("+X+" \\,;\\, "+Y+" \\,;\\, 0)")+" ?",h,"De A à B, "+M("x")+" augmente de 4 : "+M("p = \\frac{"+nb(r6(B[2]-A[2]))+"}{4} = "+nb(p))+" ; de A à C : "+M("q = "+nb(q))+" ; avec A : "+M("r = "+r)+". "+M("z = "+nb(p)+" \\cdot "+X+" + "+par(q).replace(/\\frac\{(\d+)\}\{(\d+)\}/,(m,a,b)=>nb(r6(a/ b)))+" \\cdot "+Y+" + "+r+" = "+nb(h))+" m.",
 {ctx:"toit",guide:[G(M("p")+" (variation de "+M("z")+" de A à B, divisée par 4) ?",p,M(nb(p))+"."),G(M("q")+" ?",q,M(nb(q))+"."),G(M("r")+" ?",r,M(r)+"."),G("Hauteur au-dessus de "+M("("+X+" \\,;\\, "+Y+")")+" ?",h,M(nb(h))+" m.")],
-traps:[TR(r6(p*X+q*Y),"N'oublie pas la constante r = "+r+"."),TR(r6(q*X+p*Y+r),"p multiplie x et q multiplie y."),TR(r6(4*p*X+4*q*Y+r),"p = variation de z ÷ 4 (pour 1 m en x).")]});},
+traps:[TR(r6(p*X+q*Y),"N'oublie pas la constante \\(r = "+r+"\\)."),TR(r6(q*X+p*Y+r),"p multiplie x et q multiplie y."),TR(r6(4*p*X+4*q*Y+r),"p = variation de \\(z \\div 4\\) (pour 1 m en x).")]});},
 ],
 };
 
@@ -1784,7 +1783,7 @@ traps:[TR(-d,"\\(k = −(a·x_A + b·y_A + c·z_A)\\) : attention au signe."),TR
 ()=>{const A=rp(3),u=rv(3),v=rv(3);if(u[0]*v[1]-u[1]*v[0]===0)return null;const t0=nz(-2,2),s0=nz(-2,2),Pp=add(A,mul(t0,u)),B=sub(Pp,mul(s0,v));if(Math.abs(B[2])<2)return null;
 return QN("Pour quelle valeur de "+M("m")+" les droites "+M("d_1")+" : "+eqD(A,u)+" et "+M("d_2")+" : "+M("\\begin{cases} x = "+cmp(B[0],[v[0]],["s"])+" \\\\ y = "+cmp(B[1],[v[1]],["s"])+" \\\\ z = m"+(v[2]<0?" - ":" + ")+(Math.abs(v[2])===1?"":fT(Math.abs(v[2])))+"s \\end{cases}")+" sont-elles sécantes ?",B[2],"Les équations de "+M("x")+" et "+M("y")+" donnent "+M("t = "+t0)+" et "+M("s = "+s0)+". Les cotes doivent être égales : "+M(fT(Pp[2])+" = m "+(v[2]*s0<0?"- "+fT(-v[2]*s0):"+ "+fT(v[2]*s0)))+", donc "+M("m = "+fT(B[2]))+".",
 {ctx:"secantes-m",guide:[G(M("t")+" (système avec x et y) ?",t0,M(t0)+"."),G(M("s")+" ?",s0,M(s0)+"."),G(M("m")+" ?",B[2],M(fT(B[2]))+".")],
-traps:[TR(Pp[2],"C'est la cote du point d'intersection ; m = cette cote − ("+v[2]+")·s."),TR(Pp[2]+v[2]*s0,"On retire "+v[2]+"·s (avec s = "+s0+").")]});},
+traps:[TR(Pp[2],"C'est la cote du point d'intersection ; \\(m\\) = cette cote \\(- ("+v[2]+") \\cdot s\\)."),TR(Pp[2]+v[2]*s0,"On retire \\("+v[2]+" \\cdot s\\) (avec \\(s = "+s0+"\\)).")]});},
 ],
 3:[
 ()=>{const Pp=rp(3),ns=[rv(3),rv(3),rv(3)];if(Math.abs(det3(...ns))<1e-9||new Set(Pp).size<3)return null;const ds=ns.map((n)=>-dot(n,Pp));
@@ -1794,11 +1793,11 @@ traps:[TP(mul(-1,Pp),"Vérifie dans π₁ : attention aux signes."),TP([Pp[2],Pp
 ()=>{const n=rv(3),Pp=rp(3),d=-dot(n,Pp),u=rv(3);if(!dot(n,u))return null;const t0=pk([2,3,-1,-2]),A=sub(Pp,mul(t0,u)),B=add(A,u);
 return QP("La droite "+M("(AB)")+", avec "+ptN("A",A)+" et "+ptN("B",B)+", perce le plan "+M("\\pi : "+plT(n,d))+" en un point "+M("I")+". Donne ses coordonnées."+TRIP,Pp,M("(AB) : A + t\\,"+vec("AB"))+" avec "+M(vec("AB")+" = "+v3(u))+" ; dans "+M("\\pi")+" : "+M("t = "+t0)+" ; "+M("I")+pt(Pp)+".",
 {ctx:"droite-AB-plan",guide:[GP(M(vec("AB"))+" ?",u,M(v3(u))+"."),G(M("t")+" (on remplace "+M("A + t\\,"+vec("AB"))+" dans "+M("\\pi")+") ?",t0,M(t0)+"."),GP("Point "+M("I")+" ?",Pp,pt(Pp)+".")],
-traps:[TP(add(B,mul(t0,u)),"Avec A + t·AB, on part de A, pas de B."),TP(sub(A,mul(t0,u)),"Attention au signe de t.")]});},
+traps:[TP(add(B,mul(t0,u)),"Avec \\(A + t \\cdot AB\\), on part de A, pas de B."),TP(sub(A,mul(t0,u)),"Attention au signe de t.")]});},
 ()=>{const[h,t]=pk([[6,2],[6,3],[8,2],[12,2],[12,3],[9,3],[10,2]]),pz=r6(h*(t-1)/ t),S=[R.int(-3,3),R.int(-3,3),h],Pz=[S[0]+nz(-4,4),S[1]+nz(-4,4),pz],O=add(S,mul(t,sub(Pz,S)));
 return QP("Une lampe ponctuelle est en "+ptN("S",S)+" ; le sommet d'un poteau vertical est en "+ptN("P",Pz)+" (en m). Où se trouve l'ombre de "+M("P")+" sur le sol (plan "+M("z = 0")+") ?"+TRIP,O,"L'ombre est sur la droite "+M("(SP)")+" : "+M("S + t\\,"+vec("SP"))+" avec "+M(vec("SP")+" = "+v3(sub(Pz,S)))+". "+M("z = 0")+" donne "+M("t = "+t)+" : ombre en "+pt(O)+".",
 {ctx:"ombre",guide:[GP(M(vec("SP"))+" ?",sub(Pz,S),M(v3(sub(Pz,S)))+"."),G(M("t")+" tel que "+M("z = 0")+" ?",t,M(fT(h)+" "+(pz-h<0?"- "+fT(h-pz):"+ "+fT(pz-h))+"t = 0")+", "+M("t = "+t)+"."),GP("Ombre ?",O,pt(O)+".")],
-traps:[TP([Pz[0],Pz[1],0],"L'ombre n'est pas au pied du poteau : prolonge la droite SP jusqu'au sol."),TP([S[0],S[1],0],"C'est le point du sol sous la lampe."),TP(add(S,mul(2*t,sub(Pz,S))).map((x,i)=>(i===2?0:x)),"Calcule t avec la cote : z = 0.")]});},
+traps:[TP([Pz[0],Pz[1],0],"L'ombre n'est pas au pied du poteau : prolonge la droite SP jusqu'au sol."),TP([S[0],S[1],0],"C'est le point du sol sous la lampe."),TP(add(S,mul(2*t,sub(Pz,S))).map((x,i)=>(i===2?0:x)),"Calcule \\(t\\) avec la cote : \\(z = 0\\).")]});},
 ],
 };
 
@@ -1841,7 +1840,7 @@ traps:[TP(mul(dot(u,v),u),"Divise par ‖u‖² = "+nn2(u)+"."),TP(mul(-k,u),"At
 ()=>{const{u,w,n}=orth(2),A=rp(3),t0=pk([1,-1,2]),H=add(A,mul(t0,u)),Pp=add(H,w),AP=sub(Pp,A);
 return QP("Donne le projeté orthogonal "+M("H")+" du point "+ptN("P",Pp)+" sur la droite "+M("d")+" : "+eqD(A,u)+"."+TRIP,H,M("H = A + t\\,\\vec{u}")+" avec "+M("t = \\frac{"+vec("AP")+" \\cdot \\vec{u}}{\\|\\vec{u}\\|^2} = \\frac{"+dot(AP,u)+"}{"+n*n+"} = "+t0)+" : "+M("H")+pt(H)+".",
 {ctx:"pied-droite",guide:[GP(M(vec("AP"))+" ?",AP,M(v3(AP))+"."),G(M(vec("AP")+" \\cdot \\vec{u}")+" ?",dot(AP,u),M(dot(AP,u))+"."),G(M("t = \\frac{"+vec("AP")+" \\cdot \\vec{u}}{\\|\\vec{u}\\|^2}")+" ?",t0,M(t0)+"."),GP("Point "+M("H")+" ?",H,pt(H)+".")],
-traps:[TP(add(A,mul(t0*n,u)),"Divise par ‖u‖² = "+n*n+" (pas par ‖u‖)."),TP(A,"C'est le point de d pour t = 0."),TP(add(A,mul(dot(AP,u),u)),"t = (AP · u) ÷ ‖u‖².")]});},
+traps:[TP(add(A,mul(t0*n,u)),"Divise par ‖u‖² = "+n*n+" (pas par ‖u‖)."),TP(A,"C'est le point de d pour \\(t = 0\\)."),TP(add(A,mul(dot(AP,u),u)),"t = (AP · u) ÷ ‖u‖².")]});},
 ()=>{const L=R.int(2,9),l=R.int(2,9),h=R.int(2,9);if(L===l||l===h||L===h)return null;const kind=pk(["arete","base","face"]),g=[L,l,h],o=kind==="arete"?[L,0,0]:kind==="base"?[L,l,0]:[0,l,h],a=angle(g,o);
 const nom=kind==="arete"?"l'arête "+M("[AB]"):kind==="base"?"la diagonale "+M("[AC]")+" de la base":"la diagonale "+M("[AH]")+" de la face "+M("ADHE");
 const oT=kind==="arete"?vec("AB"):kind==="base"?vec("AC"):vec("AH");
@@ -1912,7 +1911,7 @@ traps:[TP(mul(-1,C),"(x − a)² : le centre a pour abscisse a ; « x + 2 » don
 ()=>{const C=rp(4),[p,d]=qv(),A=add(C,p);
 return QN("Calcule le rayon de la sphère de centre "+ptN("C",C)+" qui passe par "+ptN("A",A)+".",d,M("r = CA = \\sqrt{"+p.map((x)=>par(x)+"^2").join(" + ")+"} = \\sqrt{"+d*d+"} = "+d)+".",
 {ctx:"rayon-point",guide:[GP(M(vec("CA"))+" ?",p,M(v3(p))+"."),G(M("CA^2")+" ?",d*d,M(d*d)+"."),G("Rayon ?",d,M(d)+".")],
-traps:[TR(d*d,"C'est r² : prends la racine."),TR(2*d,"C'est le diamètre ; le rayon est CA."),TR(Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2]),"Distance : √(Δx² + Δy² + Δz²).")]});},
+traps:[TR(d*d,"C'est \\(r^2\\) : prends la racine."),TR(2*d,"C'est le diamètre ; le rayon est CA."),TR(Math.abs(p[0])+Math.abs(p[1])+Math.abs(p[2]),"Distance : \\(\\sqrt{\\Delta x^2 + \\Delta y^2 + \\Delta z^2}\\).")]});},
 ],
 2:[
 ()=>{const A=rp(5),h=rv(3),B=add(A,mul(2,h)),Mi=add(A,h),d=-dot(h,Mi);if(Math.abs(d)<2)return null;
@@ -1922,7 +1921,7 @@ traps:[TR(-dot(h,A),"Le plan médiateur passe par le milieu de [AB], pas par A."
 ()=>{const C=rv(4),r=R.int(2,7),K=nn2(C)-r*r;if(!K)return null;
 return QN("La sphère "+M("x^2 + y^2 + z^2 "+(lt([-2*C[0],-2*C[1],-2*C[2],K],XYZ).replace(/^-/,"- ").replace(/^(?=\d)/,"+ "))+" = 0")+" a quel rayon ?",r,"On complète les carrés : "+M(sphT(C,r*r))+". Centre "+pt(C)+", rayon "+M("\\sqrt{"+r*r+"} = "+r)+".",
 {ctx:"sphere-developpee",guide:[GP("Centre (moitié des coefficients de "+M("x, y, z")+", signe changé) ?",C,pt(C)+"."),G(M("r^2 = a^2 + b^2 + c^2 - "+par(K))+" ?",r*r,M(nn2(C)+" - "+par(K)+" = "+r*r)+"."),G("Rayon ?",r,M(r)+".")],
-traps:[TR(r*r,"C'est r² : prends la racine carrée."),TR(K>0?NaN:Math.sqrt(-K),"Le terme constant ne donne pas r² directement : complète d'abord les carrés.")]});},
+traps:[TR(r*r,"C'est \\(r^2\\) : prends la racine carrée."),TR(K>0?NaN:Math.sqrt(-K),"Le terme constant ne donne pas r² directement : complète d'abord les carrés.")]});},
 ()=>{const C=rp(4),[p]=qv(),T=add(C,p),d=-dot(p,T);
 return QP("Le point "+ptN("T",T)+" est sur la sphère de centre "+ptN("C",C)+". Le plan tangent à la sphère en "+M("T")+" a une équation de la forme "+M(lt([p[0]],["x"])+" + by + cz + d = 0")+". Réponds « b ; c ; d ».",[p[1],p[2],d],"Le plan tangent en "+M("T")+" est perpendiculaire au rayon : vecteur normal "+M(vec("CT")+" = "+v3(p))+". Il passe par "+M("T")+" : "+M("d = "+d)+". "+M(plT(p,d))+".",
 {ctx:"plan-tangent",guide:[GP(M(vec("CT"))+" ?",p,M(v3(p))+"."),G(M("d = -(ax_T + by_T + cz_T)")+" ?",d,M(d)+"."),GP("Réponse « b ; c ; d » ?",[p[1],p[2],d],M(p[1]+" \\,;\\, "+p[2]+" \\,;\\, "+d)+".")],
@@ -1932,7 +1931,7 @@ traps:[TP([p[1],p[2],-dot(p,C)],"Le plan tangent passe par T, pas par le centre 
 ()=>{const[del,rho,Rr]=pk([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15]]),[n,nn]=qv(4),C=rp(3),d=sgn()*del*nn-dot(n,C);
 return QN("La sphère "+M(sphT(C,Rr*Rr))+" coupe le plan "+M("\\pi : "+plT(n,d))+" selon un cercle. Calcule le rayon de ce cercle.",rho,"Distance du centre "+pt(C)+" au plan : "+M("\\delta = \\frac{"+del*nn+"}{"+nn+"} = "+del)+" ; Pythagore : "+M("\\rho = \\sqrt{"+Rr+"^2 - "+del+"^2} = "+rho)+".",
 {ctx:"cercle-section",guide:[G("Distance "+M("\\delta")+" du centre au plan ?",del,M(del)+"."),G("Rayon du cercle "+M("\\sqrt{R^2 - \\delta^2}")+" ?",rho,M(rho)+".")],
-traps:[TR(Rr-del,"Pythagore : ρ² = R² − δ², pas ρ = R − δ."),TR(rho*rho,"N'oublie pas la racine carrée."),TR(del,"C'est la distance du centre au plan ; le rayon du cercle vaut √(R² − δ²).")]});},
+traps:[TR(Rr-del,"Pythagore : \\(\\rho^2 = R^2 - \\delta^2\\), pas \\(\\rho = R - \\delta\\)."),TR(rho*rho,"N'oublie pas la racine carrée."),TR(del,"C'est la distance du centre au plan ; le rayon du cercle vaut \\(\\sqrt{R^2 - \\delta^2}\\).")]});},
 ()=>{const[n,nn]=qv(4),C=rp(3),m=R.int(2,3*nn),s=sgn(),d=s*m-dot(n,C),r2=(m*m)/(nn*nn);if(m%nn===0&&m/ nn<2)return null;
 return QN("La sphère de centre "+ptN("C",C)+" est tangente au plan "+M("\\pi : "+plT(n,d))+". Son équation s'écrit "+M(sq("x",C[0])+" + "+sq("y",C[1])+" + "+sq("z",C[2])+" = r^2")+". Que vaut "+M("r^2")+" ? (fractions acceptées)",r2,"Sphère tangente : rayon = distance du centre au plan, "+M("r = "+frT(m,nn))+", donc "+M("r^2 = "+fT(r2))+".",
 {ctx:"sphere-tangente",guide:[G("Rayon "+M("r")+" (distance de "+M("C")+" au plan) ?",m/ nn,M(fT(m/ nn))+"."),G(M("r^2")+" ?",r2,M(fT(r2))+".")],
@@ -1940,7 +1939,7 @@ traps:[TR(m/ nn,"C'est r ; on demande r²."),TR(m*m/ nn,"r = "+m+" ÷ "+nn+" : �
 ()=>{const{u,w}=orth(1),mm=pk([1,2]),k=pk([1,2,3]),C=rp(3),s0=pk([2,-2,3,-3,4]),Mc=add(C,mul(mm,w)),A=sub(Mc,mul(s0,u)),R2=9*(k*k+mm*mm),t1=s0-k,t2=s0+k;if(!t1||!t2)return null;
 return QSet("Pour quelles valeurs de "+M("t")+" la droite "+M("d")+" : "+eqD(A,u)+" coupe-t-elle la sphère "+M(sphT(C,R2))+" ? Sépare les valeurs par « ; ».",[t1,t2],"On remplace "+M("x, y, z")+" dans l'équation de la sphère : "+M("9t^2 "+(-18*s0<0?"- "+18*s0:"+ "+-18*s0)+"t "+(9*(s0*s0-k*k)<0?"- "+-9*(s0*s0-k*k):"+ "+9*(s0*s0-k*k))+" = 0")+", soit "+M(lt([1,-2*s0,s0*s0-k*k],["t^2","t",""])+" = 0")+" : "+M("t = "+t1)+" ou "+M("t = "+t2)+".",
 {ctx:"droite-sphere",guide:[G("Après remplacement, on divise par "+M("\\|\\vec{u}\\|^2 = 9")+" : "+M("t^2 + pt + q = 0")+". "+M("p")+" ?",-2*s0,M(-2*s0)+"."),G(M("q")+" ?",s0*s0-k*k,M(s0*s0-k*k)+"."),GSet("Valeurs de "+M("t")+" ?",[t1,t2],M("t = "+t1)+" ou "+M("t = "+t2)+".")],
-traps:[TSt([t2],"La droite coupe la sphère en deux points : deux valeurs de t."),TSt([-t1,-t2],"Attention au signe : vérifie avec t² + pt + q = 0.")]});},
+traps:[TSt([t2],"La droite coupe la sphère en deux points : deux valeurs de t."),TSt([-t1,-t2],"Attention au signe : vérifie avec \\(t^2 + pt + q = 0\\).")]});},
 ],
 };
 
@@ -2004,21 +2003,21 @@ traps:[TR(-Dp[2],"Vérifie le signe en remplaçant m dans le produit mixte."),TR
 
 const PROBS={
 vect3d:[()=>{const A=rp(4),[p,d]=qv(4),B=add(A,p),Mi=add(A,mul(0.5,p)),E=add(A,mul(3,p));
-return P("On donne A"+ptS(A)+" et B"+ptS(B)+".",[["a) Longueur AB",d],["b) Cote (z) du milieu de [AB]",Mi[2]],["c) Cote du point E tel que AE = 3 · AB (vecteurs)",E[2]]],["AB = B − A, puis Pythagore dans l'espace.","E = A + 3·AB."],"a) "+M(vec("AB")+" = "+v3(p))+", "+M("AB = \\sqrt{"+d*d+"} = "+d)+" ; b) "+M("z_M = \\frac{"+fT(A[2])+" + "+par(B[2])+"}{2} = "+fT(Mi[2]))+" ; c) "+M("z_E = "+fT(A[2])+" + 3 \\cdot "+par(p[2])+" = "+fT(E[2]))+".");}],
+return P("On donne A"+ptS(A)+" et B"+ptS(B)+".",[["a) Longueur AB",d],["b) Cote (z) du milieu de [AB]",Mi[2]],["c) Cote du point E tel que AE = 3 · AB (vecteurs)",E[2]]],["\\(AB = B - A\\), puis Pythagore dans l'espace.","\\(E = A + 3 \\cdot AB\\)."],"a) "+M(vec("AB")+" = "+v3(p))+", "+M("AB = \\sqrt{"+d*d+"} = "+d)+" ; b) "+M("z_M = \\frac{"+fT(A[2])+" + "+par(B[2])+"}{2} = "+fT(Mi[2]))+" ; c) "+M("z_E = "+fT(A[2])+" + 3 \\cdot "+par(p[2])+" = "+fT(E[2]))+".");}],
 colin:[()=>{const A=rp(3),u=mul(2,rv(2)),t=pk([1.5,2.5,-0.5]),B=add(A,u),C=add(A,mul(t,u));
-return P("Les points A"+ptS(A)+", B"+ptS(B)+" et C("+String(C[0]).replace("-","−")+" ; m ; n) sont alignés.",[["a) Nombre t tel que AC = t · AB (vecteurs)",t],["b) m",C[1]],["c) n",C[2]]],["Avec les abscisses : \\(t = (x_C − x_A) ÷ (x_B − x_A)\\).","\\(m = y_A + t·(y_B − y_A)\\)."],"a) "+M("t = "+fT(t))+" ; b) "+M("m = "+fT(C[1]))+" ; c) "+M("n = "+fT(C[2]))+".");}],
+return P("Les points A"+ptS(A)+", B"+ptS(B)+" et C("+String(C[0]).replace("-","−")+" ; m ; n) sont alignés.",[["a) Nombre \\(t\\) tel que \\(\\overrightarrow{AC} = t \\cdot \\overrightarrow{AB}\\)",t],["b) m",C[1]],["c) n",C[2]]],["Avec les abscisses : \\(t = (x_C − x_A) ÷ (x_B − x_A)\\).","\\(m = y_A + t·(y_B − y_A)\\)."],"a) "+M("t = "+fT(t))+" ; b) "+M("m = "+fT(C[1]))+" ; c) "+M("n = "+fT(C[2]))+".");}],
 droite3d:[()=>{const A=rv(4),u=rv(3),k=2;const t=-A[2]/ u[2],Z=A.map((x,i)=>r6(x+t*u[i])),Q=add(A,mul(k,u));
-return P("La droite d passe par A"+ptS(A)+" et a pour vecteur directeur u"+ptS(u)+" (on écrit A + t·u).",[["a) Cote du point de d pour t = 2",Q[2]],["b) Valeur de t où d coupe le plan z = 0",t],["c) Abscisse de ce point d'intersection",Z[0]]],["Point pour t : A + t·u.","z = 0 donne \\(t = −z_A ÷ u_z\\)."],"a) "+M(fT(A[2])+" + 2 \\cdot "+par(u[2])+" = "+fT(Q[2]))+" ; b) "+M("t = "+fT(t))+" ; c) "+M("x = "+fT(A[0])+" + "+par(t)+" \\cdot "+par(u[0])+" = "+fT(Z[0]))+".");}],
+return P("La droite d passe par A"+ptS(A)+" et a pour vecteur directeur u"+ptS(u)+" (on écrit \\(A + t \\cdot u\\)).",[["a) Cote du point de d pour \\(t = 2\\)",Q[2]],["b) Valeur de t où d coupe le plan \\(z = 0\\)",t],["c) Abscisse de ce point d'intersection",Z[0]]],["Point pour t : \\(A + t \\cdot u\\).","\\(z = 0\\) donne \\(t = −z_A ÷ u_z\\)."],"a) "+M(fT(A[2])+" + 2 \\cdot "+par(u[2])+" = "+fT(Q[2]))+" ; b) "+M("t = "+fT(t))+" ; c) "+M("x = "+fT(A[0])+" + "+par(t)+" \\cdot "+par(u[0])+" = "+fT(Z[0]))+".");}],
 plans:[()=>{const n=rv(3),A=rp(3),d=-dot(n,A),x0=R.int(-3,3),y0=R.int(-3,3),m=r6(-(n[0]*x0+n[1]*y0+d)/ n[2]);
-return P("Le plan π passe par A"+ptS(A)+" et a pour vecteur normal n"+ptS(n)+" ; son équation s'écrit ax + by + cz + d = 0 avec (a ; b ; c) = n.",[["a) d",d],["b) Abscisse du point où π coupe l'axe Ox",-d/ n[0]],["c) m tel que P("+String(x0).replace("-","−")+" ; "+String(y0).replace("-","−")+" ; m) soit dans π",m]],["\\(d = −(a·x_A + b·y_A + c·z_A)\\).","Sur l'axe Ox : y = z = 0."],"a) "+M("d = "+d)+", "+M("\\pi : "+plT(n,d))+" ; b) "+M(lt([n[0],d],["x",""])+" = 0")+", "+M("x = "+fT(-d/ n[0]))+" ; c) "+M("m = "+fT(m))+".");}],
+return P("Le plan π passe par A"+ptS(A)+" et a pour vecteur normal n"+ptS(n)+" ; son équation s'écrit \\(ax + by + cz + d = 0\\) avec (a ; b ; c) = n.",[["a) d",d],["b) Abscisse du point où π coupe l'axe Ox",-d/ n[0]],["c) m tel que P("+String(x0).replace("-","−")+" ; "+String(y0).replace("-","−")+" ; m) soit dans π",m]],["\\(d = −(a·x_A + b·y_A + c·z_A)\\).","Sur l'axe Ox : \\(y = z = 0\\)."],"a) "+M("d = "+d)+", "+M("\\pi : "+plT(n,d))+" ; b) "+M(lt([n[0],d],["x",""])+" = 0")+", "+M("x = "+fT(-d/ n[0]))+" ; c) "+M("m = "+fT(m))+".");}],
 posrel:[()=>{const n=rv(3),Pp=rp(3),d=-dot(n,Pp),u=rv(2);if(!dot(n,u))return PROBS.posrel[0]();const t0=pk([2,-1,3]),A=sub(Pp,mul(t0,u));
-return P("La droite d passe par A"+ptS(A)+", de vecteur directeur u"+ptS(u)+" ; le plan π a pour équation "+plS(n,d)+".",[["a) Valeur de t du point d'intersection (A + t·u)",t0],["b) Cote (z) du point d'intersection",Pp[2]],["c) Produit scalaire n · u (n = vecteur normal de π)",dot(n,u)]],["Remplace x, y, z de A + t·u dans l'équation de π.","Si n · u ≠ 0, la droite n'est pas parallèle au plan."],"a) "+M("t = "+t0)+" ; b) point "+pt(Pp)+", "+M("z = "+Pp[2])+" ; c) "+M("\\vec{n} \\cdot \\vec{u} = "+dot(n,u)+" \\neq 0")+" : la droite coupe le plan.");}],
+return P("La droite d passe par A"+ptS(A)+", de vecteur directeur u"+ptS(u)+" ; le plan π a pour équation "+plS(n,d)+".",[["a) Valeur de t du point d'intersection \\((A + t \\cdot u)\\)",t0],["b) Cote (z) du point d'intersection",Pp[2]],["c) Produit scalaire \\(n \\cdot u\\) (n = vecteur normal de π)",dot(n,u)]],["Remplace x, y, z de \\(A + t \\cdot u\\) dans l'équation de π.","Si \\(n \\cdot u \\neq 0\\), la droite n'est pas parallèle au plan."],"a) "+M("t = "+t0)+" ; b) point "+pt(Pp)+", "+M("z = "+Pp[2])+" ; c) "+M("\\vec{n} \\cdot \\vec{u} = "+dot(n,u)+" \\neq 0")+" : la droite coupe le plan.");}],
 pscal3d:[()=>{const A=rp(3),u=rv(3),v=rv(3);if(isZ(cross(u,v))||!dot(u,v))return PROBS.pscal3d[0]();const B=add(A,u),C=add(A,v),a=angle(u,v);
 return P("Triangle de sommets A"+ptS(A)+", B"+ptS(B)+" et C"+ptS(C)+".",[["a) Produit scalaire AB · AC",dot(u,v)],["b) AB² (carré de la longueur)",nn2(u)],["c) Angle BAC en degrés (au dixième)",a,0.1]],["AB = B − A et AC = C − A.","cos(BAC) = (AB · AC) ÷ (AB · AC)."],"a) "+M(dot(u,v))+" ; b) "+M(nn2(u))+" ; c) "+M("\\cos\\alpha = \\frac{"+dot(u,v)+"}{\\sqrt{"+nn2(u)+"} \\cdot \\sqrt{"+nn2(v)+"}}")+", "+M("\\alpha \\approx "+D(a,0.1)+"°")+".");}],
 distances:[()=>{const[n,nn]=qv(4),Pp=rp(3),m=R.int(2,3*nn),d=m-dot(n,Pp),Q=rp(3),d2=-dot(n,Q);if(d2===d)return PROBS.distances[0]();
-return P("Le plan π a pour équation "+plS(n,d)+" ; on donne P"+ptS(Pp)+" et Q"+ptS(Q)+".",[["a) Norme du vecteur normal de π",nn],["b) Distance de P à π",m/ nn],["c) Distance entre π et le plan parallèle à π passant par Q",Math.abs(d-d2)/ nn]],["δ = |ax + by + cz + d| ÷ ‖n‖.","Le plan parallèle par Q : même n, d' = −n · Q."],"a) "+M(nn)+" ; b) "+M("\\frac{"+m+"}{"+nn+"}")+" ; c) "+M("d' = "+d2)+", "+M("\\frac{|"+fT(d)+" - "+par(d2)+"|}{"+nn+"} = "+fT(Math.abs(d-d2)/ nn))+".");}],
+return P("Le plan π a pour équation "+plS(n,d)+" ; on donne P"+ptS(Pp)+" et Q"+ptS(Q)+".",[["a) Norme du vecteur normal de π",nn],["b) Distance de P à π",m/ nn],["c) Distance entre π et le plan parallèle à π passant par Q",Math.abs(d-d2)/ nn]],["δ = |ax + by + cz + d| ÷ ‖n‖.","Le plan parallèle par Q : même n, \\(d' = -n \\cdot Q\\)."],"a) "+M(nn)+" ; b) "+M("\\frac{"+m+"}{"+nn+"}")+" ; c) "+M("d' = "+d2)+", "+M("\\frac{|"+fT(d)+" - "+par(d2)+"|}{"+nn+"} = "+fT(Math.abs(d-d2)/ nn))+".");}],
 sphere:[()=>{const C=rp(3),[p,r]=qv(4),T=add(C,p),dT=-dot(p,T),O=sub(mul(2,C),T);
-return P("La sphère de centre C"+ptS(C)+" passe par T"+ptS(T)+".",[["a) Rayon de la sphère",r],["b) d dans l'équation du plan tangent en T : "+ltS(p,["x","y","z"]).replace(/-/g,"−")+" + d = 0",dT],["c) Cote (z) du point diamétralement opposé à T",O[2]]],["Rayon = CT.","Le plan tangent en T a pour vecteur normal CT ; le point opposé vaut 2C − T."],"a) "+M("CT = "+r)+" ; b) "+M("d = "+dT)+" ; c) "+M("2 \\cdot "+par(C[2])+" - "+par(T[2])+" = "+fT(O[2]))+".");}],
+return P("La sphère de centre C"+ptS(C)+" passe par T"+ptS(T)+".",[["a) Rayon de la sphère",r],["b) \\(d\\) dans l'équation du plan tangent en \\(T\\) : \\("+ltS(p,["x","y","z"])+" + d = 0\\)",dT],["c) Cote (z) du point diamétralement opposé à T",O[2]]],["Rayon = CT.","Le plan tangent en T a pour vecteur normal CT ; le point opposé vaut \\(2C - T\\)."],"a) "+M("CT = "+r)+" ; b) "+M("d = "+dT)+" ; c) "+M("2 \\cdot "+par(C[2])+" - "+par(T[2])+" = "+fT(O[2]))+".");}],
 pvect:[()=>{const A=[1,0,0],B=[0,2,0],C=[0,0,3],k=pk([1,2]),Ak=mul(k,A),Bk=mul(k,B),Ck=mul(k,C),n=cross(sub(Bk,Ak),sub(Ck,Ak)),S=nrm(n)/ 2,V=Math.abs(det3(Ak,Bk,Ck))/ 6;
 return P("On donne A"+ptS(Ak)+", B"+ptS(Bk)+", C"+ptS(Ck)+" et l'origine O.",[["a) Norme de AB × AC",nrm(n)],["b) Aire du triangle ABC",S],["c) Volume du tétraèdre OABC",V],["d) Distance de O au plan ABC (fraction acceptée)",(3*V)/ S]],
 ["AB × AC = ("+6*k*k+" ; "+3*k*k+" ; "+2*k*k+").","Volume = aire de la base × hauteur ÷ 3 : la hauteur est la distance cherchée."],
@@ -2028,7 +2027,7 @@ return P("On donne A"+ptS(Ak)+", B"+ptS(Bk)+", C"+ptS(Ck)+" et l'origine O.",[["
 
 const NEW=[
 {id:"vect3d",theme:"es",label:"Vecteurs de l'espace",ex:"\\overrightarrow{AB} = \\begin{pmatrix} x_B - x_A \\\\ y_B - y_A \\\\ z_B - z_A \\end{pmatrix}",CH:[14],codesMATU:"3\\.GV\\.01[a-d]",lv:VE,
-hint:"Composantes de AB : B − A (trois coordonnées). Milieu : moyenne des coordonnées. Norme : √(a² + b² + c²). Chasles : AB + BC = AC.",
+hint:"Composantes de AB : \\(B - A\\) (trois coordonnées). Milieu : moyenne des coordonnées. Norme : \\(\\sqrt{a^2 + b^2 + c^2}\\). Chasles : \\(AB + BC = AC\\).",
 lesson:["Vecteurs de l'espace","Comme dans le plan, avec une troisième coordonnée.","Dans un repère de l'espace, \\(\\overrightarrow{AB}\\) a pour composantes \\(B - A\\). Les opérations se font composante par composante. Le milieu de \\([AB]\\) est la moyenne des coordonnées. La norme de \\(\\vec{u} = (a \\,;\\, b \\,;\\, c)\\) vaut \\(\\sqrt{a^2 + b^2 + c^2}\\) (Pythagore deux fois). Relation de Chasles : \\(\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}\\).",
 ["\\(A(1 \\,;\\, 2 \\,;\\, -1)\\), \\(B(3 \\,;\\, 0 \\,;\\, 4)\\) : \\(\\overrightarrow{AB} = (2 \\,;\\, -2 \\,;\\, 5)\\), \\(AB = \\sqrt{33}\\).","\\(\\|(2 \\,;\\, 3 \\,;\\, 6)\\| = \\sqrt{4 + 9 + 36} = 7\\)."],"Dans \\(ABCD\\) (parallélogramme), \\(\\overrightarrow{AD} = \\overrightarrow{BC}\\) : l'ordre des sommets compte."],
 comps:["Calculer composantes, milieu et combinaisons de vecteurs","Calculer une norme ; parallélogramme ; relation de Chasles","Symétrique, centre de gravité, norme avec une inconnue"]},
@@ -2038,32 +2037,32 @@ lesson:["Colinéarité et coplanarité","Deux vecteurs parallèles, trois vecteu
 ["\\((2 \\,;\\, -1 \\,;\\, 3)\\) et \\((6 \\,;\\, -3 \\,;\\, 9)\\) : \\(k = 3\\), colinéaires.","\\(\\vec{w} = 2\\vec{u} - \\vec{v}\\) : on trouve \\(\\alpha\\) et \\(\\beta\\) avec deux composantes, la troisième vérifie."],"Deux équations donnent \\(\\alpha\\) et \\(\\beta\\) ; il faut toujours vérifier la troisième."],
 comps:["Reconnaître des vecteurs colinéaires (facteur k, alignement)","Décomposer un vecteur ; points coplanaires","Colinéarité ou coplanarité avec un paramètre"]},
 {id:"droite3d",theme:"es",label:"Droites de l'espace",ex:"\\begin{cases} x = 1 + 2t \\\\ y = -3t \\\\ z = 4 + t \\end{cases}",CH:[14],codesMATU:"3\\.GV\\.03[ab]",lv:DT,
-hint:"Droite par A, de vecteur directeur u : (x ; y ; z) = A + t·u. Un point est sur la droite si les trois équations donnent la même valeur de t.",
+hint:"Droite par \\(A\\), de vecteur directeur \\(\\vec{u}\\) : \\((x\\,;\\,y\\,;\\,z) = A + t \\cdot \\vec{u}\\). Un point est sur la droite si les trois équations donnent la même valeur de \\(t\\).",
 lesson:["Droites de l'espace","Un point de départ et une direction.","La droite passant par \\(A\\) et de vecteur directeur \\(\\vec{u}\\) a pour équations paramétriques \\(x = x_A + t\\,u_x\\), \\(y = y_A + t\\,u_y\\), \\(z = z_A + t\\,u_z\\). Chaque valeur de \\(t\\) donne un point. Un point appartient à la droite si les trois équations donnent le même \\(t\\). Deux droites de l'espace peuvent être sécantes, parallèles ou gauches (ni l'un ni l'autre).",
 ["\\((AB)\\) avec \\(A(1 \\,;\\, 0 \\,;\\, 2)\\), \\(B(3 \\,;\\, -1 \\,;\\, 5)\\) : \\(x = 1 + 2t\\), \\(y = -t\\), \\(z = 2 + 3t\\).","Intersection avec le plan \\(z = 0\\) : \\(2 + 3t = 0\\), \\(t = -\\frac{2}{3}\\)."],"Les coefficients de \\(t\\) forment le vecteur directeur ; les termes constants, le point de départ."],
 comps:["Lire et utiliser des équations paramétriques de droite","Intersection avec un plan de coordonnées ; droite parallèle","Intersection de deux droites ; problèmes de trajectoire"]},
-{id:"plans",theme:"es",label:"Équations d'un plan",ex:"ax + by + cz + d = 0",CH:[14],codesMATU:"3\\.GV\\.03[ce]",lv:PL,
-hint:"Paramétriques : A + s·u + t·v. Cartésienne : ax + by + cz + d = 0, où (a ; b ; c) est un vecteur normal. Traces : on annule une ou deux coordonnées.",
+{id:"plans",theme:"es",label:"Équations d'un plan",ex:"\\(ax + by + cz + d = 0\\)",CH:[14],codesMATU:"3\\.GV\\.03[ce]",lv:PL,
+hint:"Paramétriques : \\(A + s \\cdot u + t \\cdot v\\). Cartésienne : \\(ax + by + cz + d = 0\\), où (a ; b ; c) est un vecteur normal. Traces : on annule une ou deux coordonnées.",
 lesson:["Équations d'un plan","Deux directions, ou un vecteur normal.","Le plan passant par \\(A\\) et dirigé par \\(\\vec{u}\\) et \\(\\vec{v}\\) (non colinéaires) a pour équations paramétriques \\(A + s\\,\\vec{u} + t\\,\\vec{v}\\). En éliminant \\(s\\) et \\(t\\), on obtient une équation cartésienne \\(ax + by + cz + d = 0\\) ; le vecteur \\((a \\,;\\, b \\,;\\, c)\\) est orthogonal au plan. Traces : avec \\(z = 0\\), on obtient la droite du plan \\(xOy\\) ; avec deux coordonnées nulles, le point sur un axe.",
 ["\\(2x - y + 3z - 6 = 0\\) coupe l'axe \\(Oz\\) en \\((0 \\,;\\, 0 \\,;\\, 2)\\).","Plan parallèle passant par \\(A(1 \\,;\\, 1 \\,;\\, 1)\\) : \\(2x - y + 3z - 4 = 0\\)."],"Deux plans parallèles ont des coefficients \\(a, b, c\\) proportionnels ; seul \\(d\\) change."],
 comps:["Utiliser une équation paramétrique ou cartésienne de plan","Plan parallèle ; appartenance ; trace dans un plan de coordonnées","Équation cartésienne par trois points ou depuis les équations paramétriques"]},
 {id:"posrel",theme:"es",label:"Positions relatives, intersections",ex:"d \\cap \\pi",CH:[14],codesMATU:"3\\.GV\\.03d",lv:PO,
-hint:"Droite et plan : remplace x, y, z de la droite dans l'équation du plan (équation en t). Parallèles si n · u = 0. Deux plans : système de deux équations.",
+hint:"Droite et plan : remplace x, y, z de la droite dans l'équation du plan (équation en t). Parallèles si \\(n \\cdot u = 0\\). Deux plans : système de deux équations.",
 lesson:["Positions relatives","Se couper, être parallèles, être contenu.","Droite \\(A + t\\vec{u}\\) et plan \\(\\vec{n} \\cdot (x \\,;\\, y \\,;\\, z) + d = 0\\) : si \\(\\vec{n} \\cdot \\vec{u} \\neq 0\\), ils se coupent en un point (une valeur de \\(t\\)) ; si \\(\\vec{n} \\cdot \\vec{u} = 0\\), la droite est parallèle au plan, et contenue dedans si \\(A\\) y est. Deux plans non parallèles se coupent selon une droite ; trois plans se coupent en général en un point (système 3 × 3).",
 ["\\(x = 1 + t\\), \\(y = 2t\\), \\(z = 3 - t\\) et \\(x + y + z - 7 = 0\\) : \\(4 + 2t = 7\\), \\(t = \\frac{3}{2}\\)."],"Parallèle au plan : \\(\\vec{u}\\) orthogonal à \\(\\vec{n}\\) (pas colinéaire)."],
 comps:["Intersection d'une droite et d'un plan ; parallélisme","Intersection de deux plans ; droite contenue ; droites sécantes","Trois plans ; droite qui perce un plan ; ombre portée"]},
 {id:"pscal3d",theme:"es",label:"Produit scalaire dans l'espace",ex:"\\vec{u} \\cdot \\vec{v} = u_x v_x + u_y v_y + u_z v_z",CH:[14],codesMATU:"3\\.GV\\.04[a-c]",lv:PS,
-hint:"\\(u · v = u_xv_x + u_yv_y + u_zv_z\\) = ‖u‖ ‖v‖ cos α. Orthogonaux ⟺ u · v = 0. Projeté de v sur u : (u · v ÷ ‖u‖²)·u.",
+hint:"\\(\\vec{u} \\cdot \\vec{v} = u_xv_x + u_yv_y + u_zv_z = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos \\alpha\\). Orthogonaux ⟺ \\(\\vec{u} \\cdot \\vec{v} = 0\\). Projeté de \\(\\vec{v}\\) sur \\(\\vec{u}\\) : \\(\\left(\\vec{u} \\cdot \\vec{v} \\div \\|\\vec{u}\\|^2\\right) \\vec{u}\\).",
 lesson:["Produit scalaire dans l'espace","Un nombre qui mesure l'angle entre deux directions.","\\(\\vec{u} \\cdot \\vec{v} = u_x v_x + u_y v_y + u_z v_z = \\|\\vec{u}\\| \\, \\|\\vec{v}\\| \\cos\\alpha\\). Donc \\(\\cos\\alpha = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\| \\, \\|\\vec{v}\\|}\\), et \\(\\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0\\). Projection orthogonale de \\(\\vec{v}\\) sur la direction de \\(\\vec{u}\\) : longueur \\(\\frac{|\\vec{u} \\cdot \\vec{v}|}{\\|\\vec{u}\\|}\\), vecteur \\(\\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|^2}\\,\\vec{u}\\).",
 ["\\((1 \\,;\\, 2 \\,;\\, 2) \\cdot (2 \\,;\\, 0 \\,;\\, -1) = 2 + 0 - 2 = 0\\) : orthogonaux.","\\(\\cos\\alpha = \\frac{1}{\\sqrt{2} \\cdot \\sqrt{2}} = \\frac{1}{2}\\) : \\(\\alpha = 60°\\)."],"L'angle de deux vecteurs est entre 0° et 180° : un produit scalaire négatif donne un angle obtus."],
 comps:["Calculer un produit scalaire ; orthogonalité ; angle","Angle d'un triangle ; projection ; triangle rectangle","Vecteur projeté ; projeté d'un point sur une droite ; angles dans un pavé"]},
 {id:"distances",theme:"es",label:"Distances et aires dans l'espace",ex:"\\delta(P, \\pi) = \\frac{|ax_P + by_P + cz_P + d|}{\\sqrt{a^2 + b^2 + c^2}}",CH:[14],codesMATU:"3\\.GV\\.04[de]",lv:DI,
-hint:"Point-plan : |ax + by + cz + d| ÷ √(a² + b² + c²). Point-droite : distance au pied H de la perpendiculaire. Aire : ½·√(AB²·AC² − (AB · AC)²).",
+hint:"Point-plan : \\(|ax + by + cz + d| \\div \\sqrt{a^2 + b^2 + c^2}\\). Point-droite : distance au pied \\(H\\) de la perpendiculaire. Aire : \\(\\frac{1}{2}\\sqrt{AB^2 \\cdot AC^2 - (\\overrightarrow{AB} \\cdot \\overrightarrow{AC})^2}\\).",
 lesson:["Distances et aires","La plus courte distance se mesure perpendiculairement.","Distance de \\(P\\) au plan \\(ax + by + cz + d = 0\\) : \\(\\frac{|ax_P + by_P + cz_P + d|}{\\sqrt{a^2 + b^2 + c^2}}\\). Distance de \\(P\\) à la droite \\(A + t\\vec{u}\\) : on cherche le pied \\(H\\) (\\(t = \\frac{\\overrightarrow{AP} \\cdot \\vec{u}}{\\|\\vec{u}\\|^2}\\)), puis \\(PH\\). Aire du triangle \\(ABC\\) : \\(\\frac{1}{2}\\sqrt{AB^2 \\cdot AC^2 - (\\overrightarrow{AB} \\cdot \\overrightarrow{AC})^2}\\).",
 ["\\(P(1 \\,;\\, 1 \\,;\\, 1)\\) et \\(2x + y + 2z - 2 = 0\\) : \\(\\frac{|2 + 1 + 2 - 2|}{3} = 1\\).","Plans parallèles \\(\\vec{n} \\cdot X + d_1 = 0\\) et \\(\\vec{n} \\cdot X + d_2 = 0\\) : \\(\\frac{|d_1 - d_2|}{\\|\\vec{n}\\|}\\)."],"N'oublie ni la valeur absolue ni la racine de \\(a^2 + b^2 + c^2\\)."],
 comps:["Distance point-plan, plans parallèles ; aire d'un triangle rectangle","Distance point-droite ; aire d'un triangle quelconque","Volume d'une pyramide ; distance imposée ; problème de distance minimale"]},
 {id:"sphere",theme:"es",label:"Vecteur normal, plan médiateur, sphère",ex:"(x - a)^2 + (y - b)^2 + (z - c)^2 = r^2",CH:[14],codesMATU:"3\\.GV\\.05[a-d]",lv:SP,
-hint:"Plan de vecteur normal n par A : n · AX = 0. Plan médiateur de [AB] : normal AB, par le milieu. Sphère : (x − a)² + (y − b)² + (z − c)² = r². Plan tangent en T : normal CT, par T.",
+hint:"Plan de vecteur normal n par A : \\(n \\cdot AX = 0\\). Plan médiateur de [AB] : normal AB, par le milieu. Sphère : \\((x - a)^2 + (y - b)^2 + (z - c)^2 = r^2\\). Plan tangent en T : normal CT, par T.",
 lesson:["Sphère et plans","Un vecteur normal suffit pour écrire un plan.","Le plan passant par \\(A\\) et de vecteur normal \\(\\vec{n} = (a \\,;\\, b \\,;\\, c)\\) a pour équation \\(ax + by + cz + d = 0\\) avec \\(d = -(ax_A + by_A + cz_A)\\). Le plan médiateur de \\([AB]\\) a pour vecteur normal \\(\\overrightarrow{AB}\\) et passe par le milieu de \\([AB]\\). La sphère de centre \\(C\\) et de rayon \\(r\\) : \\((x - a)^2 + (y - b)^2 + (z - c)^2 = r^2\\). Le plan tangent en \\(T\\) a pour vecteur normal \\(\\overrightarrow{CT}\\). Un plan à distance \\(\\delta < r\\) du centre coupe la sphère selon un cercle de rayon \\(\\sqrt{r^2 - \\delta^2}\\).",
 ["\\(x^2 + y^2 + z^2 - 2x + 4z - 4 = 0\\) : \\((x - 1)^2 + y^2 + (z + 2)^2 = 9\\), centre \\((1 \\,;\\, 0 \\,;\\, -2)\\), rayon 3."],"Dans \\((x + 2)^2\\), la coordonnée du centre est \\(-2\\)."],
 comps:["Plan par un point et un vecteur normal ; centre et rayon d'une sphère","Plan médiateur ; équation développée ; plan tangent","Section d'une sphère ; sphère tangente à un plan ; droite et sphère"]},

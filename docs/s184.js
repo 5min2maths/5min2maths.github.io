@@ -1,190 +1,82 @@
 
-(function(){
-if(typeof ACTIVE==="undefined"||!window.AMP34H)return;
-const{nb,n0,clamp,svg,T,Tx,L,plain,tu,dot,hunt,hunt0,W,guide}=window.AMP34H;
-Object.assign(ACTIVE,{
-
-eqbic:{
-
-retiens:{regle:"Bicarrée \\(ax^4 + bx^2 + c = 0\\) : on pose \\(X = x^2\\), on résout \\(aX^2 + bX + c = 0\\), puis on revient à \\(x\\) (\\(x^2 = X\\)). Une valeur \\(X < 0\\) est rejetée : un carré n'est jamais négatif.",exemple:["\\(x^4 - 10x^2 + 9 = 0\\) : \\(X = 1\\) ou \\(9\\), \\(S = \\{-3 ; -1 ; 1 ; 3\\}\\)","\\(x^4 + 3x^2 - 4 = 0\\) : \\(X = 1\\) ou \\(X = -4\\) (rejetée), \\(S = \\{-1 ; 1\\}\\)"],piege:"N'oublie pas de revenir à \\(x\\) : \\(X = 9\\) donne deux solutions, \\(x = 3\\) et \\(x = -3\\)."},
-predict:{q:"Dans \\(x^4 - 13x^2 + 36 = 0\\), on pose \\(X = x^2\\). On obtient…",choices:["\\(X^2 - 13X + 36 = 0\\)","\\(X - 13X + 36 = 0\\)","\\(X^4 - 13X + 36 = 0\\)"],good:0,
-why:"x⁴ = (x²)² = X² : l'équation de degré 4 devient une équation du 2e degré en X, qu'on sait résoudre."},
-defis:["\\(x^4 - 10x^2 + 9 = 0\\) : avec \\(X = x^2\\), on trouve \\(X = 1\\) ou \\(X = 9\\). Quelle est la plus grande solution \\(x\\) ?","\\(x^4 + 3x^2 - 4 = 0\\) : combien de solutions réelles \\(x\\) ?"],
-play:guide(["On revient à x : x² = 1 ou x² = 9, donc x = ±1 ou x = ±3","X² + 3X − 4 = (X − 1)(X + 4) : X = 1 ou X = −4 ; puis x² = X"],
-[W(3,"x² = 9 donne x = 3 ou x = −3, et x² = 1 donne x = 1 ou x = −1 : S = {−3 ; −1 ; 1 ; 3}. La plus grande : 3."),
-W(2,"X = 1 donne x = 1 ou x = −1 ; X = −4 est rejetée, car un carré x² n'est jamais négatif. Deux solutions.")]),
-},
-eqirrmp:{
-
-retiens:{regle:"1. Isoler la racine. 2. Élever au carré et résoudre. 3. Vérifier chaque solution dans l'équation de départ : élever au carré peut ajouter des solutions parasites.",exemple:["\\(\\sqrt{2x + 1} = 5\\) : \\(2x + 1 = 25\\), \\(x = 12\\)","\\(\\sqrt{x + 7} = x + 1\\) : \\(x^2 + x - 6 = 0\\), \\(x = 2\\) ou \\(x = -3\\) (parasite) ; \\(S = \\{2\\}\\)"],piege:"Une solution de l'équation élevée au carré n'est pas forcément une solution : \\(x = -3\\) donne \\(\\sqrt{4} = 2\\), mais \\(-3 + 1 = -2\\)."},
-predict:{q:"\\(\\sqrt{x + 3} = x - 3\\). En élevant au carré, on trouve \\(x = 1\\) ou \\(x = 6\\). Les solutions de l'équation sont…",choices:["6 seulement","1 et 6","1 seulement"],good:0,
-why:"On vérifie dans l'équation de départ : x = 6 donne √9 = 3 et 6 − 3 = 3 ✓ ; x = 1 donne √4 = 2, mais 1 − 3 = −2 ✗. Élever au carré a ajouté une solution parasite, 1."},
-defis:["Résous \\(\\sqrt{2x + 1} = 5\\).","Résous \\(\\sqrt{x + 7} = x + 1\\) : élève au carré, résous, puis vérifie. Quelle est la solution ?"],
-play:guide(["On élève au carré : 2x + 1 = 25","x + 7 = (x + 1)² = x² + 2x + 1, donc x² + x − 6 = 0 : x = 2 ou x = −3. Vérifie les deux"],
-[W(12,"2x + 1 = 25, donc x = 12. Vérification : √25 = 5 ✓."),
-W(2,"x = 2 : √9 = 3 et 2 + 1 = 3 ✓. x = −3 : √4 = 2, mais −3 + 1 = −2 ✗ (solution parasite). S = {2}.")]),
-},
-eqratmp:{
-
-retiens:{regle:"1. Valeurs interdites : celles qui annulent un dénominateur. 2. Multiplier les deux membres par le dénominateur. 3. Résoudre l'équation obtenue. 4. Rejeter les solutions interdites.",exemple:["\\(\\frac{6}{x - 1} = 3\\) : \\(6 = 3(x - 1)\\), \\(x = 3\\) (pas interdite)","Robinets : \\(\\frac{1}{6} + \\frac{1}{t} = \\frac{1}{4}\\), donc \\(t = 12\\) h"]},
-predict:{q:"\\(\\dfrac{x}{x - 2} = \\dfrac{2}{x - 2}\\). Le nombre \\(x = 2\\) est-il solution ?",choices:["Non : 2 est une valeur interdite","Oui","Oui, c'est la seule solution"],good:0,
-why:"Pour x = 2, le dénominateur x − 2 vaut 0 : les fractions n'existent pas. En multipliant, on trouve x = 2, mais il faut la rejeter : l'équation n'a pas de solution."},
-defis:["Résous \\(\\dfrac{6}{x - 1} = 3\\).","Le robinet A remplit un bassin en 6 h. Avec le robinet B, les deux ensemble le remplissent en 4 h. Combien d'heures faut-il au robinet B seul ?"],
-play:guide(["Valeur interdite : 1. On multiplie par (x − 1) : 6 = 3(x − 1)","En 1 h, A remplit 1/6 du bassin, B en remplit 1/t, ensemble 1/4 : 1/6 + 1/t = 1/4"],
-[W(3,"6 = 3x − 3, donc x = 3 (ce n'est pas la valeur interdite 1). Vérification : 6 ÷ 2 = 3 ✓."),
-W(12,"1/t = 1/4 − 1/6 = 3/12 − 2/12 = 1/12, donc t = 12 h.")]),
-},
-
-puisrat:{
-
-retiens:{regle:"\\(\\sqrt[q]{a} = a^{\\frac{1}{q}}\\) et \\(\\sqrt[q]{a^p} = a^{\\frac{p}{q}}\\) (\\(a > 0\\)) : on prend la racine, puis la puissance. \\(a^{-r} = \\frac{1}{a^r}\\).",exemple:["\\(8^{\\frac{1}{3}} = \\sqrt[3]{8} = 2\\)","\\(16^{\\frac{3}{4}} = 2^3 = 8\\)","\\(9^{-\\frac{1}{2}} = \\frac{1}{\\sqrt{9}} = \\frac{1}{3}\\)"]},
-predict:{q:"\\(8^{\\frac{1}{3}}\\) vaut…",choices:["2","8/3","24"],good:0,
-why:"L'exposant 1/3 est la racine cubique : 8 puissance 1/3 = ∛8 = 2, car 2³ = 8. Ce n'est ni 8 ÷ 3, ni 8 · 3."},
-defis:["Calcule \\(16^{\\frac{3}{4}}\\).","Calcule \\(9^{-\\frac{1}{2}}\\) (fraction acceptée)."],
-play:guide(["16 puissance 3/4 = (racine 4e de 16)³","L'exposant négatif donne l'inverse : 9 puissance −1/2 = 1 ÷ 9 puissance 1/2 = 1 ÷ √9"],
-[W(8,"La racine 4e de 16 vaut 2 (2⁴ = 16), puis 2³ = 8."),
-W(1/ 3,"√9 = 3, puis l'inverse : 1/3. Un exposant négatif donne un inverse, pas un nombre négatif.")]),
-},
-logdef:{
-
-retiens:{regle:"Pour \\(b > 0\\), \\(b \\ne 1\\) et \\(N > 0\\) : \\(\\log_b N = x \\iff b^x = N\\) (« \\(b\\) à quelle puissance donne \\(N\\) ? »). \\(\\log\\) (sans base) est le logarithme en base 10. Un logarithme peut être négatif, mais pas son argument.",exemple:["\\(\\log_3 81 = 4\\) car \\(3^4 = 81\\)","\\(\\log 0{,}001 = -3\\) car \\(0{,}001 = 10^{-3}\\)"]},
-predict:{q:"\\(\\log_2 8\\) vaut…",choices:["3","4","16"],good:0,
-why:"log₂ 8 répond à la question « 2 à quelle puissance donne 8 ? » : 2³ = 8, donc log₂ 8 = 3. (4, c'est 8 ÷ 2 : le logarithme est un exposant.)"},
-defis:["Calcule \\(\\log_3 81\\).","Calcule \\(\\log 0{,}001\\) (logarithme en base 10)."],
-play:guide(["3 à quelle puissance donne 81 ?","0,001 = 1/1000 = 10 à quelle puissance ?"],
-[W(4,"3⁴ = 81, donc log₃ 81 = 4."),
-W(-3,"0,001 = 10⁻³, donc log 0,001 = −3. Un logarithme peut être négatif (mais pas son argument).")]),
-},
-logprop:{
-
-retiens:{regle:"\\(\\log(ab) = \\log a + \\log b\\) et \\(\\log(a^n) = n \\log a\\).",exemple:["\\(\\log 50 + \\log 2 = \\log 100 = 2\\)","\\(\\log 8 + 3\\log 5 = \\log 8 + \\log 125 = \\log 1000 = 3\\)","\\(\\log 16 = 4\\log 2 \\approx 1{,}204\\)"]},
-predict:{q:"\\(\\log 50 + \\log 2\\) vaut…",choices:["2","\\(\\log 52\\)","100"],good:0,
-why:"log a + log b = log(ab) : log 50 + log 2 = log(50 · 2) = log 100 = 2. La somme des logarithmes est le logarithme du produit, pas de la somme."},
-defis:["Calcule \\(\\log 8 + 3\\log 5\\) (indice : \\(3\\log 5 = \\log 5^3\\)).","On sait que \\(\\log 2 \\approx 0{,}301\\). Calcule \\(\\log 16\\) avec cette valeur."],
-play:guide(["3 log 5 = log 125, puis log 8 + log 125 = log(8 · 125)","16 = 2⁴, donc log 16 = 4 log 2"],
-[W(3,"log 8 + log 125 = log 1000 = 3."),
-W(1.204,"log 16 = 4 · log 2 ≈ 4 · 0,301 = 1,204.")]),
-},
-
-eqexp:{
-
-retiens:{regle:"Si les deux membres s'écrivent avec la même base : \\(b^A = b^B \\iff A = B\\). Sinon, on prend le logarithme : \\(b^x = c \\iff x = \\frac{\\log c}{\\log b}\\).",piege:"Écris d'abord les deux membres avec la même base (\\(27 = 3^3\\), \\(16 = 2^4\\)) avant d'égaler les exposants."},
-predict:{q:"\\(2^{x + 1} = 16\\). Que vaut \\(x\\) ?",choices:["3","7","8"],good:0,
-why:"16 = 2⁴ : les deux membres ont la même base 2, donc les exposants sont égaux : x + 1 = 4 et x = 3."},
-defis:["Résous \\(3^{2x - 1} = 27\\).","Résous \\(2^x = 5\\) : \\(x = \\dfrac{\\log 5}{\\log 2}\\). Donne \\(x\\) au centième."],
-play:guide(["27 = 3³ : même base, donc 2x − 1 = 3","Calculatrice : log 5 ÷ log 2, puis arrondis au centième"],
-[W(2,"2x − 1 = 3, donc x = 2. Vérification : 3³ = 27 ✓."),
-W(2.32,"log 5 ÷ log 2 ≈ 0,699 ÷ 0,301 ≈ 2,32. Vérification : 2 puissance 2,32 ≈ 5 ✓.")]),
-},
-eqlog:{
-
-retiens:{regle:"1. Domaine : chaque argument de logarithme doit être strictement positif. 2. Se ramener à \\(\\log_b A = k\\) (avec \\(\\log a + \\log b = \\log(ab)\\)), puis \\(A = b^k\\). 3. Résoudre et garder les solutions du domaine.",exemple:["\\(\\log(2x + 4) = 2\\) : \\(2x + 4 = 100\\), \\(x = 48\\)","\\(\\log x + \\log(x - 3) = 1\\) : \\(x(x - 3) = 10\\), \\(x = 5\\) (\\(-2\\) rejetée)"]},
-predict:{q:"\\(\\log_2(x - 1) = 3\\). Que vaut \\(x\\) ?",choices:["9","7","4"],good:0,
-why:"log₂ A = 3 signifie A = 2³ = 8 : x − 1 = 8, donc x = 9. Et 9 − 1 = 8 > 0 : x = 9 est dans le domaine."},
-defis:["Résous \\(\\log(2x + 4) = 2\\).","Résous \\(\\log x + \\log(x - 3) = 1\\) (domaine : \\(x > 3\\))."],
-play:guide(["log A = 2 signifie A = 10² = 100 : 2x + 4 = 100","log x + log(x − 3) = log(x(x − 3)) = 1, donc x(x − 3) = 10 : x² − 3x − 10 = 0"],
-[W(48,"2x + 4 = 100, donc x = 48 ; 2 · 48 + 4 = 100 > 0 ✓."),
-W(5,"x² − 3x − 10 = (x − 5)(x + 2) : x = 5 ou x = −2. Le domaine impose x > 3 : seule 5 convient.")]),
-},
-croissexp:{
-
-retiens:{regle:"Modèle exponentiel \\(f(n) = f_0 \\cdot q^n\\) : à chaque période, on multiplie par \\(q\\) (hausse de 10 % : \\(q = 1{,}1\\)). Doublement toutes les \\(T\\) heures : \\(f_0 \\cdot 2^{t/T}\\). Pour trouver la durée, on résout \\(q^n = k\\).",exemple:["100 bactéries, doublement toutes les 3 h : après 12 h, \\(100 \\cdot 2^4 = 1\\text{'}600\\)","\\(100 \\cdot 2^{t/3} = 6\\text{'}400\\) : \\(2^{t/3} = 64 = 2^6\\), \\(t = 18\\) h"],piege:"Ce n'est pas linéaire : deux hausses de 10 % font \\(1{,}1^2 = 1{,}21\\), soit +21 %, pas +20 %."},
-predict:{q:"Un prix augmente de 10 % par an pendant 2 ans. Au total, il a augmenté de…",choices:["21 %","20 %","12 %"],good:0,
-why:"Chaque année, on multiplie par 1,1 : 1,1 · 1,1 = 1,21, soit +21 %. Les pourcentages successifs ne s'additionnent pas."},
-defis:["Une population de 100 bactéries double toutes les 3 heures. Combien y en a-t-il après 12 heures ?","Après combien d'heures y en a-t-il 6'400 ?"],
-play:guide(["En 12 heures, la population double 12 ÷ 3 = 4 fois : 100 · 2⁴","100 · 2 puissance (t ÷ 3) = 6'400, donc 2 puissance (t ÷ 3) = 64 = 2⁶"],
-[W(1600,"12 ÷ 3 = 4 doublements : 100 · 2⁴ = 100 · 16 = 1'600 bactéries."),
-W(18,"t ÷ 3 = 6, donc t = 18 heures.")]),
-},
-
-volmp:{
-
-retiens:{regle:"Cylindre : \\(V = A_{\\text{base}} \\cdot h = \\pi r^2 h\\). Cône : \\(V = \\frac{A_{\\text{base}} \\cdot h}{3}\\), le tiers du cylindre de même base et de même hauteur.",exemple:["Cylindre \\(r = 2\\), \\(h = 5\\) : \\(V = \\pi \\cdot 4 \\cdot 5 = 20\\pi\\) cm³","Cône \\(r = 3\\), \\(V = 12\\pi\\) : \\(\\frac{9\\pi h}{3} = 12\\pi\\), \\(h = 4\\) cm"],piege:"Pour le cône, n'oublie pas de diviser par 3."},
-predict:{q:"Un cône et un cylindre ont la même base et la même hauteur. Le volume du cône est…",choices:["le tiers de celui du cylindre","la moitié de celui du cylindre","le même"],good:0,
-why:"Cylindre : A_base · h ; cône : A_base · h ÷ 3. Il faut trois cônes pleins pour remplir le cylindre."},
-defis:["Cylindre de rayon 2 cm et de hauteur 5 cm. Son volume vaut k · π cm³ : que vaut k ?","Un cône a un volume de 12π cm³ et un rayon de 3 cm. Quelle est sa hauteur (en cm) ?"],
-play:guide(["V = π · r² · h = π · 2² · 5","V = π · r² · h ÷ 3 = π · 9 · h ÷ 3 = 3π · h"],
-[W(20,"π · 4 · 5 = 20π ≈ 62,83 cm³."),
-W(4,"3π · h = 12π, donc h = 4 cm.")]),
-},
-});
-
-if(typeof manipLesson==="undefined")return;
 
 
-{
-const X=(v)=>160+v*14,LY=108;
-const E=[{c:3,d:5,txt:"|x − 3| = 5"},{c:3,d:5,txt:"|x − 3| = 5"},{c:-2,d:4,txt:"|x + 2| = 4"}];
-const ex=(x,c)=>"|"+n0(x)+(c<0?" + "+-c:" − "+c)+"| = |"+n0(x-c)+"| = "+Math.abs(x-c);
-ACTIVE.eqabs={
+RAPX.ch("racprop",/^(simplifier|extraire-grand)$/,"extraire une racine carrée (forme \\(a\\sqrt{b}\\)).",["Cherche le <b>plus grand carré parfait</b> qui divise le nombre : essaie 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144… (ou décompose en facteurs premiers et groupe-les par deux).","Écris le nombre comme ce carré × le reste, puis sors la racine du carré devant : \\(\\sqrt{k^2 \\cdot b} = k\\sqrt{b}\\).","Vérifie que le reste \\(b\\) ne contient plus de carré parfait (sinon recommence)."],"\\(\\sqrt{637} = \\sqrt{49 \\cdot 13} = 7\\sqrt{13}\\).");
+RAPX.ch("racprop",/^extraire-cubique/,"extraire une racine cubique.",["Cherche le plus grand <b>cube parfait</b> qui divise le nombre : 8, 27, 64, 125, 216, 343, 512, 729, 1'000…","Écris le nombre comme ce cube × le reste, puis sors la racine cubique du cube : \\(\\sqrt[3]{k^3 \\cdot b} = k\\sqrt[3]{b}\\).","Nombre négatif : la racine cubique d'un négatif est négative, le signe sort aussi."],"\\(\\sqrt[3]{-1\\text{'}029} = \\sqrt[3]{-343 \\cdot 3} = -7\\sqrt[3]{3}\\).");
+RAPX.ch("racprop",/^racine-cubique/,"calculer une racine cubique.",["Cherche le nombre qui, multiplié <b>trois fois</b> par lui-même, donne le nombre sous la racine.","Pense aux cubes connus : \\(2^3 = 8\\), \\(3^3 = 27\\), \\(4^3 = 64\\), \\(5^3 = 125\\), \\(10^3 = 1\\text{'}000\\).","Sous la racine, un négatif donne un résultat négatif."],"\\(\\sqrt[3]{-2\\text{'}744} = -14\\), car \\((-14)^3 = -2\\text{'}744\\).");
+RAPX.ch("racprop",/^quotient/,"diviser des racines.",["Regroupe sous une seule racine : \\(\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}\\) ; les nombres devant les racines se divisent entre eux.","Calcule la division sous la racine.","Extrais ensuite la racine si possible (carré parfait, ou forme \\(a\\sqrt{b}\\))."],"\\(\\frac{\\sqrt{147}}{\\sqrt{3}} = \\sqrt{49} = 7\\).");
+RAPX.ch("racprop",/^produit/,"multiplier des racines.",["Regroupe sous une seule racine : \\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\) (de même pour les racines cubiques) ; les nombres devant se multiplient entre eux.","Avant de multiplier de grands nombres, simplifie chaque racine (sors les carrés parfaits).","Extrais la racine du résultat (forme \\(a\\sqrt{b}\\))."],"\\(\\sqrt{6} \\cdot \\sqrt{15} = \\sqrt{90} = \\sqrt{9 \\cdot 10} = 3\\sqrt{10}\\).");
+RAPX.ch("racprop",/^carre-radical$/,"le carré d'une racine.",["\\(\\left(\\sqrt{b}\\right)^2 = b\\) : le carré « annule » la racine.","Avec un nombre devant : \\(\\left(a\\sqrt{b}\\right)^2 = a^2 \\cdot b\\) (on élève <b>les deux</b> facteurs au carré)."],"\\(\\left(2\\sqrt{11}\\right)^2 = 4 \\cdot 11 = 44\\).");
+RAPX.ch("racprop",/^somme/,"additionner des racines.",["On n'additionne pas sous la racine : \\(\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b}\\).","Extrais chaque racine (forme \\(a\\sqrt{b}\\)) : il apparaît souvent la même racine partout.","Additionne les nombres devant les racines <b>semblables</b>, comme \\(2x + 5x = 7x\\)."],"\\(\\sqrt{44} + \\sqrt{99} = 2\\sqrt{11} + 3\\sqrt{11} = 5\\sqrt{11}\\).");
+RAPX.ch("racprop",/^carree-cubique$/,"racine carrée et racine cubique ensemble.",["Calcule chaque racine séparément : la carrée (nombre × lui-même), la cubique (nombre × lui-même × lui-même).","Puis fais l'opération demandée."],"\\(\\sqrt{400} + \\sqrt[3]{-1\\text{'}000} = 20 - 10 = 10\\).");
+RAPX.ch("racprop",/^(diag-carre|hauteur|carre|cube|triangle)$/,"une longueur exacte.",["Écris le calcul (Pythagore, aire, diagonale…) en gardant les racines : pas de valeur arrondie.","Sous la racine, calcule le nombre, puis <b>extrais</b> : cherche le plus grand carré parfait qui le divise.","Donne la réponse sous la forme \\(a\\sqrt{b}\\), avec \\(b\\) le plus petit possible."],"\\(\\sqrt{2^2 + 6^2} = \\sqrt{40} = \\sqrt{4 \\cdot 10} = 2\\sqrt{10}\\).");
+RAPX.ch("fracadd",/^(jardin|budget|pied|manquant|manquant-neg)$/,"la part qui reste.",["Le tout vaut 1 : additionne d'abord les fractions connues (même dénominateur).","La part qui reste vaut 1 moins cette somme."],
+"\\(\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\\), il reste \\(1 - \\frac{5}{6} = \\frac{1}{6}\\).");
+RAPX.ch("fracmul",/^(priofrac|parendiv)$/,"respecter les priorités.",["Parenthèses d'abord.","Puis les multiplications et les divisions, de gauche à droite.","Enfin les additions et les soustractions."],
+"\\(\\frac{1}{2} + \\frac{1}{3} \\cdot \\frac{3}{4}\\) : on calcule d'abord \\(\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}\\), puis \\(\\frac{1}{2} + \\frac{1}{4}\\).");
+RAPX.ch("sci",/^(produit|somme|quotient|calc-carre)$/,"calculer en notation scientifique.",["Produit ou quotient : les nombres devant ensemble, les puissances de 10 ensemble (on additionne ou on soustrait les exposants).",
+"Somme : on écrit d'abord les deux nombres avec le même exposant.","On remet le nombre devant entre 1 et 10."],"\\((2 \\cdot 10^3) \\cdot (4 \\cdot 10^5) = 8 \\cdot 10^8\\).");
+RAPX.ch("arith",/^(div-eucl|pralines|reste-kn)$/,"la division euclidienne.",["On écrit \\(a = b \\cdot q + r\\), avec un reste \\(0 \\le r \\lt b\\).","Le quotient \\(q\\) est la partie entière de \\(a : b\\) ; le reste vaut \\(r = a - b \\cdot q\\)."],
+"\\(47 = 6 \\cdot 7 + 5\\) : quotient 7, reste 5.");
+RAPX.ch("arith",/^irred/,"rendre une fraction irréductible.",["Cherche le PGDC du numérateur et du dénominateur (décomposition en facteurs premiers).","Divise les deux par ce PGDC."],"\\(\\frac{18}{24}\\) : PGDC 6, donc \\(\\frac{3}{4}\\).");
+RAPX.ch("vitesse",/-(ar|2t)$/,"la vitesse moyenne sur plusieurs trajets.",["Calcule la durée (\\(t = d : v\\)) ou la distance (\\(d = v \\cdot t\\)) de chaque partie.","Vitesse moyenne = distance totale divisée par la durée totale (ce n'est pas la moyenne des vitesses)."],
+"60 km à 60 km/h (1 h), puis 60 km à 30 km/h (2 h) : 120 km en 3 h, soit 40 km/h.");
+RAPX.ch("reduire",/^fractions/,"réduire des fractions littérales.",["Écris les fractions avec le même dénominateur (le plus petit multiple commun).","Additionne les numérateurs, puis réduis."],
+"\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}\\).");
+RAPX.ch("eq1",/^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/,"aucune solution, ou tous les nombres ?",["Regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
+"Si les \\(x\\) disparaissent : une égalité fausse (\\(1 = 3\\)) donne « aucune » solution ; une égalité vraie (\\(0 = 0\\)) donne « tous » les nombres.","Sinon, c'est une équation ordinaire (\\(x = 0\\) est une vraie solution)."],
+"\\(2x + 1 = 2x + 3\\) donne \\(1 = 3\\) : aucune solution.");
+RAPX.ch("eq1",/^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/,"des \\(x^2\\) qui s'éliminent.",["Développe chaque membre (identités remarquables comprises).","Les \\(x^2\\) des deux côtés s'annulent : il reste une équation du premier degré."],
+"\\(x(x + 2) = x^2 + 6\\) devient \\(x^2 + 2x = x^2 + 6\\), puis \\(2x = 6\\).");
+RAPX.ch("eq1",/^(moins-paren|parentheses|paren3)$/,"des parenthèses.",["Développe d'abord ; un « − » devant une parenthèse change le signe de chaque terme.","Puis regroupe les \\(x\\) d'un côté et les nombres de l'autre."],"\\(5 - (x - 3) = 5 - x + 3\\).");
+RAPX.ch("ineq",/^(fractions|ineq-frac2)$/,"une inéquation avec des fractions.",["Multiplie les deux membres par le dénominateur commun (positif : le sens ne change pas).","Puis isole \\(x\\) comme d'habitude (diviser par un négatif retourne le sens)."],
+"\\(\\frac{x}{2} - 1 \\lt \\frac{x}{3}\\) : on multiplie par 6, \\(3x - 6 \\lt 2x\\).");
+RAPX.ch("sysineq",/^double/,"une double inégalité.",["Fais la même opération sur les trois membres à la fois.","Diviser par un nombre négatif retourne les deux signes."],"\\(-1 \\le 2x + 1 \\lt 7\\) : \\(-2 \\le 2x \\lt 6\\), puis \\(-1 \\le x \\lt 3\\).");
+RAPX.ch("ineq2",/^(produit|compte-entiers|produit-signe)$/,"le tableau de signes d'un produit.",["Trouve le zéro de chaque facteur et place-les dans l'ordre.","Note le signe de chaque facteur dans chaque intervalle, puis la règle des signes donne celui du produit.",
+"Garde les intervalles qui conviennent (bornes comprises pour ≤ et ≥)."],"\\((x - 1)(x + 3)\\) : zéros \\(-3\\) et \\(1\\) ; le produit est négatif entre les deux.");
+RAPX.ch("trinfact",/^(double|carre-coef|double-coef|deux-fractions)$/,"factoriser avec une identité.",["Repère deux carrés : \\(a^2\\) et \\(b^2\\).","Vérifie le double produit \\(2ab\\) : \\(a^2 + 2ab + b^2 = (a + b)^2\\) ; une différence de carrés donne \\((a - b)(a + b)\\)."],
+"\\(x^2 + 10x + 25 = (x + 5)^2\\), car \\(2 \\cdot x \\cdot 5 = 10x\\).");
+RAPX.ch("absval",/^(image|calcul|preimage)$/,"calculer avec des valeurs absolues.",["\\(|a|\\) est la distance de \\(a\\) à 0 : \\(|-7| = 7\\), \\(|7| = 7\\).","Calcule d'abord ce qui est à l'intérieur des barres.","Préimages de \\(k > 0\\) par \\(|x|\\) : \\(k\\) et \\(-k\\)."],
+"\\(|3 - 10| = |-7| = 7\\).");
+RAPX.ch("ensembles",/^venn/,"un diagramme de Venn.",["Commence par le centre : ceux qui sont dans les deux.","Puis chaque partie seule : le total du groupe moins le centre.","Ceux qui ne sont dans aucun : le total moins tout le reste."],
+"20 font du foot, 15 du tennis, 5 les deux : 15 foot seulement, 10 tennis seulement.");
+RAPX.ch("affine",/^(coef-expr|type-fonction|trace-pente)$/,"lire la pente dans l'expression.",["Écris \\(f(x) = ax + b\\) : la pente est le coefficient de \\(x\\) (avec son signe), \\(b\\) le terme constant.","\\(b = 0\\) : linéaire ; \\(a = 0\\) : constante."],
+"\\(f(x) = 5 - 2x\\) : pente \\(-2\\), ordonnée à l'origine 5.");
+RAPX.ch("affine",/^(antecedent|f-sup-g-droites)$/,"préimage, comparaison.",["Préimage de \\(k\\) : résous \\(ax + b = k\\).","Comparer \\(f(x)\\) et \\(g(x)\\) : résous l'inéquation \\(f(x) \\le g(x)\\) comme une équation, en retournant le sens si tu divises par un négatif."],
+"\\(f(x) = 2x + 1\\), préimage de 7 : \\(2x + 1 = 7\\).");
+RAPX.ch("tabval",/^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/,"retrouver l'expression.",["Linéaire : \\(f(x) = a \\cdot x\\), avec \\(a = f(x) : x\\) (le même quotient dans tout le tableau).","Affine : \\(a\\) = différence des images divisée par la différence des \\(x\\) ; \\(b = f(0)\\)."],
+"\\(f(4) = 10\\) pour une fonction linéaire : \\(a = 10 : 4 = 2{,}5\\).");
+RAPX.ch("tabval",/^(antecedent|deux-antecedents|antecedent-hors)$/,"chercher une préimage.",["Une préimage de \\(k\\) est un nombre \\(x\\) tel que \\(f(x) = k\\) : résous cette équation (ou cherche \\(k\\) parmi les images).","Il peut y en avoir une, plusieurs ou aucune."],
+"\\(f(x) = 3x - 1\\), préimage de 8 : \\(3x - 1 = 8\\).");
+RAPX.ch("fctlec",/^type-(graphe|tableau)$/,"reconnaître le type d'une fonction.",["Graphique : droite par l'origine = linéaire ; autre droite = affine ; droite horizontale = constante ; parabole = quadratique.",
+"Tableau : quotient \\(f(x) : x\\) constant = linéaire ; images qui augmentent toujours de la même quantité (pas constant) = affine."],"");
+RAPX.ch("fimg",/^(ordonnee-origine|zeros-calcul|axes-triangle)$/,"zéros et ordonnée à l'origine.",["Ordonnée à l'origine : \\(f(0)\\).","Zéros : les solutions de \\(f(x) = 0\\) (un produit est nul si l'un des facteurs est nul).",
+"Les points sur les axes sont \\((0 \\,;\\, f(0))\\) et \\((\\text{zéro} \\,;\\, 0)\\)."],"\\(f(x) = (x - 2)(x + 5)\\) : \\(f(0) = -10\\).");
+RAPX.ch("pythrec",/^(repere|repere-rect2?|sommet-droit|repere-k)$/,"un triangle rectangle dans un repère ?",["Calcule le carré de chaque côté : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\).","Réciproque de Pythagore : le plus grand carré est-il la somme des deux autres ?","L'angle droit est en face du plus grand côté."],
+"\\(O(0 \\,;\\, 0)\\), \\(P(3 \\,;\\, 0)\\), \\(Q(3 \\,;\\, 4)\\) : \\(9 + 16 = 25\\), rectangle en \\(P\\).");
+RAPX.ch("volcone",/^(conr-k|cyl-k|agrand-aire|agrand-inverse)$/,"agrandir ou réduire.",["Longueurs multipliées par \\(k\\) : aires par \\(k^2\\), volumes par \\(k^3\\).","Inversement, si le volume est multiplié par \\(m\\), les longueurs le sont par \\(\\sqrt[3]{m}\\)."],
+"longueurs \\(\\times 2\\) : aire \\(\\times 4\\), volume \\(\\times 8\\).");
 
-retiens:{regle:"\\(|a - b|\\) est la distance entre \\(a\\) et \\(b\\) ; \\(|x + 2| = |x - (-2)|\\) est la distance entre \\(x\\) et \\(-2\\). \\(|A| = c\\) avec \\(c > 0\\) : \\(A = c\\) ou \\(A = -c\\), deux solutions. Avec \\(c < 0\\) : aucune solution.",exemple:["\\(|x - 3| = 5\\) : \\(x = 8\\) ou \\(x = -2\\)","\\(|x + 2| = 4\\) : \\(x = 2\\) ou \\(x = -6\\)","\\(|2x - 1| = 7\\) : \\(2x - 1 = 7\\) ou \\(2x - 1 = -7\\), \\(x = 4\\) ou \\(x = -3\\)"]},
-predict:{q:"Combien de solutions a l'équation \\(|x - 1| = 4\\) ?",choices:["2","1","aucune"],good:0,
-why:"|x − 1| est la distance entre x et 1. Deux nombres sont à distance 4 de 1 : 5 (à droite) et −3 (à gauche)."},
-defis:["|x − 3| est la distance entre x et 3. Glisse le point x pour que cette distance vaille 5.","Trouve l'autre solution de |x − 3| = 5.","|x + 2| = |x − (−2)| est la distance entre x et −2. Place x sur une solution de |x + 2| = 4."],
-play:manipLesson({W:320,H:150,aria:"droite graduée avec un point à placer",
-note:"Glisse le point rouge le long de la droite (ou flèches du clavier). On vérifie quand tu le lâches.",
-init:(s,prev)=>({x:s===1&&prev?prev.x:0,first:s===1&&prev?prev.x:null}),
-handles:(st)=>[{x:X(st.x),y:LY,label:"point x = "+n0(st.x),role:"slider",svg:dot("var(--margin)","x"),R:24}],
-move:(st,k,p)=>{st.x=clamp(Math.round((p.x-160)/ 14),-10,10);},
-nudge:(st,k,dx,dy)=>{st.x=clamp(st.x+dx+dy,-10,10);},
-draw:(st,s)=>{const c=E[s].c;let g=Tx(8,18,E[s].txt,"start",15,' font-weight="700"')+`<line x1="8" y1="${LY}" x2="312" y2="${LY}" stroke="var(--ink)" stroke-width="1.5"/>`;
-for(let v=-10;v<=10;v++)g+=`<line x1="${X(v)}" y1="${LY-(v%5?4:7)}" x2="${X(v)}" y2="${LY+(v%5?4:7)}" stroke="var(--ink)"/>`+(v%2===0&&v!==c?T(X(v),LY+22,n0(v),"middle",10):"");
-g+=`<circle cx="${X(c)}" cy="${LY}" r="5" fill="var(--ink)"/>`+Tx(X(c),LY+22,n0(c),"middle",11,' font-weight="800"');
-if(st.first!==null&&st.first!==undefined)g+=`<circle cx="${X(st.first)}" cy="${LY}" r="6" fill="var(--ok)" opacity=".7"/>`+Tx(X(st.first),LY+36,"trouvé","middle",9,' fill="var(--ok)"');
-const d=Math.abs(st.x-c);
-if(d)g+=`<line x1="${X(c)}" y1="${LY-30}" x2="${X(st.x)}" y2="${LY-30}" stroke="var(--blue)" stroke-width="3"/><line x1="${X(c)}" y1="${LY-36}" x2="${X(c)}" y2="${LY-24}" stroke="var(--blue)" stroke-width="2"/><line x1="${X(st.x)}" y1="${LY-36}" x2="${X(st.x)}" y2="${LY-24}" stroke="var(--blue)" stroke-width="2"/>`+Tx((X(c)+X(st.x))/ 2,LY-38,"distance "+d,"middle",12,' font-weight="700" fill="var(--blue)"');
-return g;},
-out:(st,s)=>`x = ${n0(st.x)} : <b>${ex(st.x,E[s].c)}</b>`,
-hint:(st,s)=>{const{c,d}=E[s];
-if(s===1&&st.x===st.first)return"C'est la solution déjà trouvée : cherche de l'autre côté de 3.";
-if(s===2&&Math.abs(st.x-2)===d&&Math.abs(st.x-c)!==d)return"Attention : |x + 2| mesure la distance à −2, pas à 2.";
-const e=Math.abs(st.x-c);return e===d?"":"La distance vaut "+e+" : il faut "+d+".";},
-goal:[(st)=>(Math.abs(st.x-3)===5?"x = "+n0(st.x)+" est à distance 5 de 3 : "+ex(st.x,3)+". Il y a une autre solution, de l'autre côté de 3.":""),
-(st)=>(Math.abs(st.x-3)===5&&st.x!==st.first?"Les deux solutions : x = −2 et x = 8, de part et d'autre de 3. Par le calcul : x − 3 = 5 ou x − 3 = −5.":""),
-(st)=>(Math.abs(st.x+2)===4?"|x + 2| = 4 : x = 2 ou x = −6, à distance 4 de −2. Par le calcul : x + 2 = 4 ou x + 2 = −4.":"")],
-ask:[null,{q:"Sans la droite : combien de solutions a |x + 4| = −2 ?",ans:0,ok:"Aucune : une valeur absolue est une distance, elle n'est jamais négative.",no:"Une distance peut-elle valoir −2 ?"},
-{q:"Sans la droite : quelle est la plus petite solution de |2x − 1| = 7 ?",ans:-3,ok:"2x − 1 = 7 ou 2x − 1 = −7 : x = 4 ou x = −3. La plus petite : −3.",no:"Écris les deux cas : 2x − 1 = 7 ou 2x − 1 = −7."}]}),
-};
-}
 
 
-{
-const AX=120,AY=232,HP=200,RP=92,HC=12,VF=640,px=HP/ HC;
-const vol=(h)=>VF*Math.pow(h/ HC,3);
-const r1=(v)=>nb(Math.round(v*10)/ 10);
-const TG=[80,270,10];
-ACTIVE.similmp={
 
-retiens:{regle:"Deux solides sont semblables si toutes les longueurs sont multipliées par le même rapport \\(k\\). Alors les volumes sont multipliés par \\(k^3\\).",exemple:["Verre conique rempli à mi-hauteur : \\(\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}\\) du volume","Rempli à mi-hauteur, il contient 30 mL : plein, \\(8 \\cdot 30 = 240\\) mL"]},
-predict:{q:"Un verre conique est rempli jusqu'à la moitié de sa hauteur. Il contient…",choices:["la moitié de son volume","le quart de son volume","le huitième de son volume"],good:2,
-why:"Le liquide forme un petit cône semblable au verre, de rapport k = 1/2 : les longueurs sont divisées par 2, le volume par 2³ = 8."},
-defis:["Le verre plein (12 cm de haut) contient 640 mL. Tire la surface du liquide pour qu'il contienne 80 mL.","Remplis-le pour qu'il contienne 270 mL.","Et pour qu'il ne contienne que 10 mL."],
-play:manipLesson({W:320,H:250,aria:"verre conique avec un niveau de liquide à régler",
-note:"Glisse la poignée rouge le long de la règle : le niveau du liquide suit. On vérifie quand tu la lâches.",
-init:(s,prev)=>({h:prev?prev.h:12}),
-handles:(st)=>[{x:262,y:AY-st.h*px,label:"niveau du liquide, "+nb(st.h)+" cm",role:"slider",svg:dot("var(--margin)",""),R:24}],
-move:(st,k,p)=>{st.h=clamp(Math.round(((AY-p.y)/ px)*2)/ 2,0.5,12);},
-nudge:(st,k,dx,dy)=>{st.h=clamp(st.h+0.5*(dx+dy),0.5,12);},
-draw:(st)=>{const yl=AY-st.h*px,w=(RP*st.h)/ HC;
-let g=`<polygon points="${AX},${AY} ${AX-w},${yl} ${AX+w},${yl}" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>`;
-g+=`<polyline points="${AX-RP},${AY-HP} ${AX},${AY} ${AX+RP},${AY-HP}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+L(AX-RP,AY-HP,AX+RP,AY-HP,"f-line",1);
-g+=`<line x1="${AX+w}" y1="${yl}" x2="262" y2="${yl}" stroke="var(--margin)" stroke-dasharray="4 3"/>`+`<line x1="248" y1="${AY}" x2="248" y2="${AY-HP}" stroke="var(--ink)" stroke-width="1.5"/>`;
-for(let c=0;c<=HC;c++)g+=`<line x1="${c%2?244:240}" y1="${AY-c*px}" x2="248" y2="${AY-c*px}" stroke="var(--ink)"/>`+(c%2?"":T(236,AY-c*px+4,String(c),"end",9));
-g+=T(248,AY+14,"cm","middle",9)+Tx(AX,AY-HP-6,"plein : 640 mL","middle",11,' fill="var(--ink-soft)"');
-return g;},
-out:(st)=>{const k=st.h/ HC;return`h = ${nb(st.h)} cm : k = ${nb(st.h)} ÷ 12 ≈ ${nb(Math.round(k*1000)/ 1000)} ; volume = k³ · 640 ≈ <b>${r1(vol(st.h))} mL</b>`;},
-hint:(st,s)=>{const v=vol(st.h),t=TG[s];
-if(s===0&&st.h===1.5)return"Hauteur divisée par 8 : le volume est divisé par bien plus. Le volume suit k³, pas k.";
-return Math.abs(v-t)<1e-9?"":v<t?"Pas assez : monte le niveau.":"Trop : baisse le niveau.";},
-goal:[(st)=>(st.h===6?"h = 6 cm : k = 0,5 et 0,5³ = 0,125, soit 640 ÷ 8 = 80 mL. À mi-hauteur, le verre n'est rempli qu'au huitième !":""),
-(st)=>(st.h===9?"h = 9 cm : k = 0,75 et 0,75³ = 0,421875 : 0,421875 · 640 = 270 mL. Aux trois quarts de la hauteur, moins de la moitié du volume.":""),
-(st)=>(st.h===3?"h = 3 cm : k = 0,25 et 0,25³ = 1/64 : 640 ÷ 64 = 10 mL.":"")],
-ask:[{q:"Sans la figure : un verre conique de 10 cm, rempli jusqu'à 5 cm, contient 30 mL. Combien contient-il plein (en mL) ?",ans:240,ok:"k = 0,5, le volume est divisé par 8 : plein, il contient 8 · 30 = 240 mL.",no:"Le liquide est un cône de rapport 1/2 : son volume est 2³ = 8 fois plus petit que le verre plein."},null,
-{q:"Sans la figure : jusqu'à quelle hauteur (au dixième de cm) faut-il remplir ce verre de 12 cm pour qu'il soit à moitié plein ?",ans:9.5,ok:"k³ = 0,5, donc k = ∛0,5 ≈ 0,794 et h ≈ 0,794 · 12 ≈ 9,5 cm.",no:"Le volume est multiplié par k³ = 0,5 : calcule k = ∛0,5, puis h = 12k."}]}),
-};
-}
+RAPX.ch("volcone",/^pyr-apo/,"la hauteur d'une pyramide à partir de l'apothème.",["\\(O\\) est le centre de la base, \\(M\\) le milieu d'un côté : \\(OM\\) vaut la moitié du côté.","Le triangle \\(SOM\\) est rectangle en \\(O\\) : \\(SO^2 = SM^2 - OM^2\\) (Pythagore). \\(SO\\) est la hauteur.","Volume : \\(V = \\frac{A_{\\text{base}} \\cdot h}{3}\\)."],
+"côté 20, apothème 26 : \\(OM = 10\\), \\(SO^2 = 676 - 100 = 576\\), \\(SO = 24\\).");
+RAPX.ch("volcone",/^(generatrice|conegen|rayon-depuis-g|coupe-axiale)$/,"rayon, hauteur et génératrice d'un cône.",["Le rayon \\(r\\), la hauteur \\(h\\) et la génératrice \\(g\\) forment un triangle rectangle (angle droit au centre de la base) : \\(g^2 = r^2 + h^2\\).","Il manque la hauteur ou le rayon : \\(h^2 = g^2 - r^2\\) (ou \\(r^2 = g^2 - h^2\\)), puis la racine.","Volume du cône : \\(V = \\frac{\\pi r^2 h}{3}\\).","Coupé par un plan qui contient son axe, le cône donne une section en triangle isocèle : base = diamètre, côtés = génératrices."],
+"\\(r = 9\\), \\(h = 40\\) : \\(g^2 = 81 + 1\\text{'}600 = 1\\text{'}681\\), \\(g = 41\\).");
 
-})();
+RAPX.ch("volcone",/^section-forme$/,"la section d'un solide par un plan.",["Une boule coupée par un plan : la section est un disque.","Un cône ou un cylindre coupé parallèlement à sa base : un disque.","Un plan qui contient l'axe : un rectangle pour le cylindre, un triangle isocèle pour le cône."],
+"Cylindre de rayon \\(5\\) cm et de hauteur \\(3\\) cm coupé par son axe : rectangle de \\(10\\) cm sur \\(3\\) cm.");
+RAPX.ch("volcone",/^section-(rayon|distance)$/,"la section d'une boule par un plan.",["La section est un disque. Le centre de la boule, le centre de ce disque et un point de son bord forment un triangle rectangle.","\\(R^2 = d^2 + r^2\\) : \\(R\\) rayon de la boule, \\(d\\) distance du plan au centre, \\(r\\) rayon de la section."],
+"\\(R = 26\\), \\(d = 10\\) : \\(r^2 = 676 - 100 = 576\\), \\(r = 24\\).");
+RAPX.ch("pythfig",/^(conegen|conehaut)$/,"Pythagore dans un cône.",["Le rayon \\(r\\), la hauteur \\(h\\) et la génératrice \\(g\\) forment un triangle rectangle (angle droit au centre de la base) : \\(g^2 = r^2 + h^2\\).","Il manque la hauteur : \\(h^2 = g^2 - r^2\\), puis la racine."],
+"\\(r = 9\\), \\(g = 41\\) : \\(h^2 = 1\\text{'}681 - 81 = 1\\text{'}600\\), \\(h = 40\\).");
+RAPX.ch("simil",/^hom-/,"une homothétie dans un repère.",["De \\(C\\) vers l'image : on multiplie les écarts par \\(k\\) : \\(x' = x_C + k(x_A - x_C)\\), de même pour \\(y\\).","\\(k \\lt 0\\) : l'image est de l'autre côté de \\(C\\)."],
+"\\(C(1 \\,;\\, 1)\\), \\(A(3 \\,;\\, 2)\\), \\(k = 2\\) : \\(A'(5 \\,;\\, 3)\\).");
+RAPX.ch("exactes",/^(demi-equi|diag-rect|cube|carre-disque)$/,"valeurs exactes dans une figure.",["Demi-triangle équilatéral (30°–60°–90°) : le petit côté vaut la moitié de l'hypoténuse, l'autre côté le petit côté fois \\(\\sqrt{3}\\).",
+"Rectangle : Pythagore ; cube d'arête \\(a\\) : diagonale \\(a\\sqrt{3}\\).","Carré de côté \\(c\\) : cercle inscrit de rayon \\(\\frac{c}{2}\\), cercle circonscrit de rayon \\(\\frac{c\\sqrt{2}}{2}\\)."],"");
+RAPX.ch("trigrel",/^(complement-simple|complement-calc|simplifier|complementaire)$/,"angles complémentaires, simplifier.",["Les deux angles aigus d'un triangle rectangle sont complémentaires : \\(\\sin(90° - \\alpha) = \\cos \\alpha\\) et \\(\\cos(90° - \\alpha) = \\sin \\alpha\\).",
+"Pour simplifier : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\) et \\(\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}\\)."],"");
 
+RAPX.ch("angles",/^justif-/,"justifier une étape.",["Une égalité d'angles se justifie par une propriété précise (angles alternes-internes avec des droites PARALLÈLES, angle inscrit, triangle isocèle…), jamais par « ça se voit ».","Vérifie que l'hypothèse de la propriété est donnée dans l'énoncé (droites parallèles, longueurs égales, diamètre…).","Dans une chaîne de calculs, contrôle chaque étape : la première étape sans justification valable est l'erreur."],"angles alternes-internes égaux seulement si les droites sont parallèles.");
 

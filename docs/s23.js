@@ -17,7 +17,7 @@ indicesForme("prio",{
 "crochet3":"Commence par la parenthèse la plus intérieure (et son produit), puis le crochet ; le produit par le crochet passe avant la soustraction.",
 "carre":"D'abord la parenthèse, puis son carré, puis le produit ; la soustraction vient en dernier.",
 "frac":"Calcule séparément le numérateur et le dénominateur (attention aux puissances de nombres négatifs), puis divise.",
-"puiss":"Distingue −a² (le carré porte seulement sur a) et (−a)² ; calcule chaque puissance avant d'additionner.",
+"puiss":"Distingue \\(-a^2\\) (le carré porte seulement sur \\(a\\)) et \\((-a)^2\\) ; calcule chaque puissance avant d'additionner.",
 },{des:11});
 indicesForme("fracadd",{
 "ppcm":"Cherche le plus petit multiple commun des deux dénominateurs, puis écris chaque fraction avec ce dénominateur.",

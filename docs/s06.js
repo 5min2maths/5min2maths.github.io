@@ -29,7 +29,7 @@ guide:[GS("Entiers négatifs strictement entre "+M(-a)+" et "+M(0)+" : combien ?
 const neg=ts.filter((t)=>t<0).sort((x,y)=>y-x);
 return QS("Cinq relevés de température, faits à 6 h dans un village de montagne : "+ts.map((t)=>M(t)+" °C").join(" ; ")+". Quelle est la température la plus "+(hot?"haute":"basse")+" (en °C) ?",v,
 "Dans l'ordre croissant : "+M(s.join(" < "))+". La plus "+(hot?"haute":"basse")+" : "+M(v)+" °C.",
-{ctx:"v27-releves",shownOk:true,traps:[TRAP(hot?s[0]:s[4],"C'est la plus "+(hot?"basse":"haute")+"."),TRAP(hot?NaN:neg[0],"Parmi les températures négatives, la plus basse est la plus loin de zéro : "+s[0]+" °C.")],
+{ctx:"v27-releves",shownOk:true,traps:[TRAP(hot?s[0]:s[4],"C'est la plus "+(hot?"basse":"haute")+"."),TRAP(hot?NaN:neg[0],"Parmi les températures négatives, la plus basse est la plus loin de zéro : compare leurs distances à zéro.")],
 guide:hot?[GS("Les températures positives sont plus hautes que les négatives. La plus haute ?",v,M(v)+" °C.")]:[GS("La plus basse est négative, et la plus loin de zéro. Laquelle ?",v,M(v)+" °C.")]});},
 );
 
@@ -149,11 +149,11 @@ VZ("idrem",1,
 ()=>{const a=R.int(2,9),e="x^2+"+2*a+"*x+"+a*a;
 return Object.assign(QX("Un carré a pour côté "+M("(x + "+a+")")+" cm. Écris son aire (en cm²) sous forme développée.",e,"Aire = côté · côté : "+M("(x + "+a+")^2 = x^2 + 2 \\cdot "+a+"x + "+a+"^2 = x^2 + "+2*a+"x + "+a*a)+" (cm²).",{form:"expanded",ctx:"v27-idrem-carre",
 guide:[GS("Aire "+M("(x + "+a+")^2")+" : le double produit "+M("2 \\cdot x \\cdot "+a)+" donne quel coefficient de "+M("x")+" ?",2*a,M(2*a)+"."),GS("Terme constant "+M(a+"^2")+" = ?",a*a,M(a*a)+"."),{ask:"Aire développée ?",spec:{kind:"expr",expr:e,form:"expanded"},sol:M("x^2 + "+2*a+"x + "+a*a)+"."}]}),
-{traps:[{e:"x^2+"+a*a,m:"Il manque le double produit : "+M("(x + "+a+")^2 = x^2 + 2 \\cdot "+a+"x + "+a*a)+"."},{e:"4*x+"+4*a,m:"Ça, c'est le périmètre. L'aire d'un carré est côté · côté."}]});},
+{traps:[{e:"x^2+"+a*a,m:"Il manque le double produit : "+M("(x + a)^2 = x^2 + 2ax + a^2")+", pas "+M("x^2 + a^2")+"."},{e:"4*x+"+4*a,m:"Ça, c'est le périmètre. L'aire d'un carré est côté · côté."}]});},
 ()=>{const a=R.int(3,9),sgn=R.rand()<0.5?1:-1,v=2*a;
 return QS("Complète l'identité : "+M("(x "+(sgn>0?"+":"-")+" "+a+")^2 = x^2 "+(sgn>0?"+":"-")+" \\square\\, x + "+a*a)+". Quel nombre remplace le carré "+M("\\square")+" ?",v,
 "Le double produit : "+M("2 \\cdot x \\cdot "+a+" = "+v+"x")+", donc "+M("(x "+(sgn>0?"+":"-")+" "+a+")^2 = x^2 "+(sgn>0?"+":"-")+" "+v+"x + "+a*a)+" : il manque "+M(v)+".",
-{ctx:"v27-idrem-trou",traps:[TRAP(a,M(a)+", c'est "+M("b")+" : le terme du milieu vaut "+M("2ab")+"."),TRAP(a*a,M(a*a)+", c'est le dernier terme "+M("b^2")+" : le terme du milieu vaut "+M("2ab")+".")],
+{ctx:"v27-idrem-trou",traps:[TRAP(a,"Tu as recopié le nombre de la parenthèse : le terme du milieu est le double produit "+M("2 \\cdot x \\cdot "+a)+"."),TRAP(a*a,"Tu as pris le dernier terme, le carré de "+M(a)+" : le terme du milieu est le double produit "+M("2 \\cdot x \\cdot "+a)+".")],
 guide:[GS("Le terme du milieu est le double produit "+M("2 \\cdot x \\cdot "+a)+". Quel nombre devant "+M("x")+" ?",v,M(v)+".")]});},
 );
 
@@ -258,7 +258,7 @@ VZ("symetries",3,
 ()=>{const a=R.nz(-5,5),b=R.int(-4,4),c=R.nz(-3,3);if(c===b)return GEN.symetries(3);const B=[a,2*c-b];
 return P2("Quelles sont les coordonnées de l'image de "+pt("A",a,b)+" par la symétrie d'axe horizontal "+M("y = "+c)+" ? Réponds « x ; y ».",B,
 M("A")+" est à "+Math.abs(b-c)+" de l'axe ; son image est à la même distance de l'autre côté : ordonnée "+M(c+sg(c-b)+" = "+B[1])+", "+pt("A'",B[0],B[1])+" (l'abscisse ne change pas).",
-{ctx:"v27-sym-axe-h",fig:symFig([[a,b,"A"]]),traps:[{spec:{kind:"pair",values:[a,-b]},m:"L'axe est la droite y = "+c+", pas l'axe Ox."}],
+{ctx:"v27-sym-axe-h",fig:symFig([[a,b,"A"]]),traps:[{spec:{kind:"pair",values:[a,-b]},m:"L'axe est la droite "+M("y = "+c)+", pas l'axe Ox."}],
 guide:[GS("Distance de A à l'axe "+M("y = "+c)+" ?",Math.abs(b-c),M(Math.abs(b-c))+"."),GS("Même distance de l'autre côté : ordonnée de l'image ?",B[1],M(B[1])+"."),{ask:"Image "+M("A'")+" ? Réponds « x ; y ».",spec:{kind:"pair",values:B},sol:pt("A'",B[0],B[1])+"."}]});},
 );
 

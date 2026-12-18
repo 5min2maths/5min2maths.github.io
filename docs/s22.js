@@ -100,15 +100,15 @@ traps:[TR(-a-b*c+d,"Soustraire "+M("(-"+b*c+")")+", c'est ajouter "+M(b*c)+"."),
 ()=>{const k=R.int(2,4),b=R.int(1,6),c=b+k,a=R.int(2*k*k+1,2*k*k+20),v=a-2*k*k;
 return Qv("Calcule : "+M(a+" - 2 \\cdot ("+b+" - "+c+")^2"),v,M(a+" - 2 \\cdot (-"+k+")^2 = "+a+" - 2 \\cdot "+k*k+" = "+a+" - "+2*k*k+" = "+v)+".",
 {ctx:"carre",guide:[GS("La parenthèse : "+M(b+" - "+c)+" = ?",-k,M(-k)+"."),GS("Son carré : "+M("(-"+k+")^2")+" = ?",k*k,M(k*k)+" (un carré est positif)."),GS("Puis "+M(a+" - 2 \\cdot "+k*k)+" = ?",v,M(a+" - "+2*k*k+" = "+v)+".")],
-traps:[TR(a-4*k*k,"Le carré porte seulement sur la parenthèse, pas sur le 2 : "+M("2 \\cdot "+k*k)+"."),TR((a-2)*k*k,"La multiplication passe avant la soustraction."),TR(a+2*k*k,"On retire "+M("2 \\cdot "+k*k)+" : le carré est positif, mais le signe « − » devant reste.")]});},
+traps:[TR(a-4*k*k,"Tu as élevé le 2 au carré aussi : le carré porte seulement sur la parenthèse."),TR((a-2)*k*k,"La multiplication passe avant la soustraction."),TR(a+2*k*k,"Tu t'es trompé de signe : le carré est positif, mais le signe « − » devant reste.")]});},
 ()=>{const a=R.int(2,6),k=R.int(2,3),b=R.int(1,7),c=b+k,v=-(a*a)-k**3;
 return Qv("Calcule : "+M("-"+a+"^2 + ("+b+" - "+c+")^3"),v,M("-"+a*a+" + (-"+k+")^3 = -"+a*a+" + (-"+k**3+") = "+v)+".",
 {ctx:"puiss",guide:[GS(M("-"+a+"^2")+" = ? (le carré ne porte que sur "+M(a)+")",-(a*a),M(-(a*a))+"."),GS(M("("+b+" - "+c+")^3 = (-"+k+")^3")+" = ?",-(k**3),M(-(k**3))+" (exposant impair : négatif)."),GS("Somme : "+M("-"+a*a+" + (-"+k**3+")")+" = ?",v,M(v)+".")],
-traps:[TR(a*a-k**3,M("-"+a+"^2")+" vaut "+M(-(a*a))+" : le carré ne porte que sur "+M(a)+", pas sur le signe."),TR(-(a*a)+k**3,"Le cube d'un nombre négatif est négatif.")]});},
+traps:[TR(a*a-k**3,"Tu as élevé le signe « − » au carré : sans parenthèses, le carré ne porte que sur le nombre, pas sur le signe."),TR(-(a*a)+k**3,"Le cube d'un nombre négatif est négatif.")]});},
 ()=>{let a,m,k,b,d,e,c;do{a=R.int(2,6);k=pk([-5,-4,-3,-2,2,3,4,5]);m=nz(-6,6);b=k*m-a*a;d=R.int(2,5);e=R.int(2,5);c=k+d*e;}while(b<1||b>40||Math.abs(m)===1||c<2);
 return Qv("Calcule : "+M("\\frac{(-"+a+")^2 + "+b+"}{"+c+" - "+d+" \\cdot "+e+"}"),m,M("\\frac{"+a*a+" + "+b+"}{"+c+" - "+d*e+"} = \\frac{"+(a*a+b)+"}{"+k+"} = "+m)+".",
 {ctx:"frac",guide:[GS("Numérateur : "+M("(-"+a+")^2 + "+b)+" = ?",a*a+b,M(a*a+" + "+b+" = "+(a*a+b))+"."),GS("Dénominateur : "+M(c+" - "+d+" \\cdot "+e)+" = ?",k,M(c+" - "+d*e+" = "+k)+"."),GS("Le quotient : "+M(par(a*a+b)+" : "+par(k))+" = ?",m,M(m)+".")],
-traps:[TR((b-a*a)/ k,M("(-"+a+")^2")+" est positif : "+M(a*a)+"."),TR((a*a+b)/((c-d)*e),"Au dénominateur, la multiplication passe avant la soustraction.")]});},
+traps:[TR((b-a*a)/ k,"Tu as gardé le signe « − » : le carré d'un nombre négatif est positif."),TR((a*a+b)/((c-d)*e),"Au dénominateur, la multiplication passe avant la soustraction.")]});},
 ()=>{const d=R.int(2,4),e=R.int(2,5),c=R.int(1,9),inner=c-d*e,b=R.int(1,8),mid=b-inner,f=R.int(2,4),a=Math.max(2,R.int(mid*f-15,mid*f+15)),v=a-mid*f;
 return Qv("Calcule : "+M(a+" - ["+b+" - ("+c+" - "+d+" \\cdot "+e+")] \\cdot "+f),v,M(a+" - ["+b+" - ("+inner+")] \\cdot "+f+" = "+a+" - "+mid+" \\cdot "+f+" = "+v)+".",
 {ctx:"crochet3",guide:[GS("Parenthèse : "+M(c+" - "+d+" \\cdot "+e)+" = ?",inner,M(c+" - "+d*e+" = "+inner)+"."),GS("Crochet : "+M(b+" - "+par(inner))+" = ?",mid,M(mid)+"."),GS("Produit : "+M(par(mid)+" \\cdot "+f)+" = ?",mid*f,M(mid*f)+"."),GS("Enfin "+M(a+" - "+par(mid*f))+" = ?",v,M(v)+".")],
@@ -249,7 +249,7 @@ ok=(gcd2(inner[0],g)>1||gcd2(h,inner[1])>1)&&res[1]<=12&&Math.abs(res[0])<=20&&M
 if(!ok)return null;
 return Qv(FI+M("\\left("+fT(a,b)+" - "+fT(c,e)+"\\right) : "+fT(g,h)),qv(res),M(qT(inner)+" \\cdot "+fT(h,g)+" = "+qT(res))+".",
 {ctx:"parendiv",guide:[GS("La parenthèse : "+M(fT(a,b)+" - "+fT(c,e))+" = ?",qv(inner),M(qT(inner))+"."),GS("L'inverse de "+M(fT(g,h))+" ?",h/ g,M(fT(h,g))+"."),GS("Le produit : résultat ?",qv(res),M(qT(res))+".")],
-traps:[TR(qv(qm(inner,[g,h])),"Diviser par "+M(fT(g,h))+", c'est multiplier par son inverse "+M(fT(h,g))+".")]});},
+traps:[TR(qv(qm(inner,[g,h])),"Diviser par "+M(fT(g,h))+", c'est multiplier par son inverse : tu as multiplié par la fraction elle-même.")]});},
 ()=>{
 
 
@@ -317,7 +317,7 @@ traps:[TR(a/ b,"C'est l'écriture décimale ; multiplie par 100 pour le pourcent
 ()=>{const a=pk([1,2,4,5,7,8,3,6]),res=rq(a,9);
 return Qv("Écris "+M(per(a))+" (soit "+M("0{,}"+String(a).repeat(4)+"\\ldots")+") sous forme de fraction irréductible.",a/ 9,"Avec "+M("x = "+per(a))+" : "+M("10x - x = "+a)+", donc "+M("9x = "+a)+" et "+M("x = "+fT(a,9)+(res[1]!==9?" = "+qT(res):""))+".",
 {ctx:"per1",guide:[GS("Pose "+M("x = 0{,}"+String(a).repeat(3)+"\\ldots")+". Alors "+M("10x = "+a+"{,}"+String(a).repeat(3)+"\\ldots")+". Combien vaut "+M("10x - x")+" ?",a,M("10x - x = "+a)+" : les décimales s'annulent."),GS("Donc "+M("9x = "+a)+". Que vaut "+M("x")+" (fraction irréductible) ?",a/ 9,M("x = "+qT(res))+".")],
-traps:[TR(a/ 10,M(fT(a,10)+" = 0{,"+"}"+a)+" s'arrête après un chiffre ; "+M(per(a))+" continue : c'est "+M(fT(a,9))+".")]});},
+traps:[TR(a/ 10,"Tu as écrit des dixièmes : "+M(fT(a,10))+" s'arrête après un chiffre, alors que "+M(per(a))+" continue sans fin (un chiffre qui se répète donne des neuvièmes).")]});},
 ()=>{let f,d,p;do{f=pk([[3,8],[2,5],[5,8],[3,4],[7,20],[9,25],[1,3],[2,3]]);d=pk([0.38,0.4,0.62,0.72,0.36,0.35,0.3,0.65]);p=pk([37,41,60,74,33,66,39]);}while(new Set([f[0]/ f[1],d,p/ 100]).size<3||[f[0]/ f[1],d,p/ 100].sort((x,y)=>y-x)[0]-[f[0]/ f[1],d,p/ 100].sort((x,y)=>y-x)[1]<0.004);
 const vals=[f[0]/ f[1],d,p/ 100],best=Math.max(...vals),second=vals.sort((x,y)=>y-x)[1];
 return Qv("Quel est le plus grand de ces nombres : "+M(fT(f[0],f[1]))+" ; "+T(d)+" ; "+M(p+"\\,\\%")+" ? Donne sa valeur en nombre décimal"+(f[1]===3?" (arrondie au millième s'il le faut)":"")+".",r12(best),
@@ -327,7 +327,7 @@ traps:[TR(r12(second),"Compare les trois écritures décimales : il y a plus gra
 ()=>{const p=pk([35,12,24,36,45,64,85,4,15,125,8,140]),res=rq(p,100),g=gcd2(p,100);
 return Qv("Écris "+M(p+"\\,\\%")+" sous forme de fraction irréductible.",p/ 100,M(p+"\\,\\% = "+fT(p,100)+" = "+qT(res))+" (simplifiée par "+M(g)+").",
 {ctx:"p2f",guide:[GS(M(p+"\\,\\% = "+fT(p,100))+". Par quel nombre (le plus grand possible) peut-on simplifier ?",g,"PGDC de "+M(p)+" et "+M(100)+" : "+M(g)+"."),GS("Fraction irréductible ?",p/ 100,M(qT(res))+".")],
-traps:[TR(100/ p,"La fraction est "+M(fT(p,100))+" : "+M(p)+" au numérateur."),TR(p/ 10,"Pour cent : sur 100.")]});},
+traps:[TR(100/ p,"Tu as mis le pourcentage au dénominateur : « pour cent », c'est « sur 100 », le pourcentage va au numérateur."),TR(p/ 10,"Pour cent : sur 100.")]});},
 ],
 3:[
 ()=>{const ab=pk([12,27,36,45,18,54,81,15,24,63,9,72]),s=ab<10?"0"+ab:String(ab),res=rq(ab,99);
@@ -381,7 +381,7 @@ traps:[TR(n-m,"Il y a plus de facteurs au dénominateur : l'exposant est négati
 ()=>{const a=R.int(2,5),n=pk([1,2,3]),v=1/ a**n;
 return Qv("Calcule "+M(a+"^{-"+n+"}")+" (fraction).",v,M(a+"^{-"+n+"} = \\frac{1}{"+a+"^{"+n+"}} = "+fT(1,a**n))+".",
 {final:true,ctx:"negexp",guide:[GS("Un exposant négatif donne l'inverse : "+M(a+"^{-"+n+"} = \\frac{1}{"+a+"^{"+n+"}}")+". Combien vaut "+M(a+"^{"+n+"}")+" ?",a**n,M(a**n)+"."),GS("Donc "+M(a+"^{-"+n+"}")+" = ?",v,M(fT(1,a**n))+".")],
-traps:[TR(-(a**n),"Un exposant négatif ne rend pas le nombre négatif : il donne l'inverse, "+M(fT(1,a**n))+"."),TR(-a*n,M(a+"^{-"+n+"}")+" n'est pas "+M(a+" \\cdot (-"+n+")")+".")]});},
+traps:[TR(-(a**n),"Tu as rendu le nombre négatif : un exposant négatif ne change pas le signe, il donne l'inverse."),TR(-a*n,M(a+"^{-"+n+"}")+" n'est pas "+M(a+" \\cdot (-"+n+")")+".")]});},
 ()=>{const[a,b]=pk([[2,5],[4,25],[5,20],[2,50]]),n=R.int(2,4),v=(a*b)**n;
 return Qv("Calcule astucieusement : "+M(a+"^{"+n+"} \\cdot "+b+"^{"+n+"}"),v,"Même exposant : "+M("("+a+" \\cdot "+b+")^{"+n+"} = "+a*b+"^{"+n+"} = "+N(v))+".",
 {final:true,ctx:"astuce",guide:[GS("Même exposant : on regroupe les bases. "+M(a+" \\cdot "+b)+" = ?",a*b,M(a*b)+"."),GS(M(a*b+"^{"+n+"}")+" = ?",v,M(N(v))+".")],
@@ -389,7 +389,7 @@ traps:[TR((a*b)**(2*n),"On n'additionne les exposants que si la base est la mêm
 ()=>{const m=nz(-6,7),n=nz(-6,6),p=nz(-5,5),e=m+n-p;if(e===0||e===1)return null;
 return Qv("Complète : "+M("\\frac{10^{"+m+"} \\cdot 10^{"+n+"}}{10^{"+p+"}} = 10^{"+box+"}")+". Quel est l'exposant ?",e,M("10^{"+m+" + ("+n+") - ("+p+")} = 10^{"+e+"}")+".",
 {final:true,ctx:"dix",guide:[GS("Numérateur : "+M("10^{"+m+"} \\cdot 10^{"+n+"} = 10^{"+box+"}")+". Exposant ?",m+n,M(m+" + ("+n+") = "+(m+n))+"."),GS("Divise par "+M("10^{"+p+"}")+" : exposant final ?",e,M((m+n)+" - ("+p+") = "+e)+".")],
-traps:[TR(m+n+p,"On divise par "+M("10^{"+p+"}")+" : on soustrait son exposant."),TR(m-n-p,"Attention aux signes : "+M(m+" + ("+n+")")+", puis on soustrait "+M(par(p))+".")]});},
+traps:[TR(m+n+p,"On divise par "+M("10^{"+p+"}")+" : on soustrait son exposant."),TR(m-n-p,"Tu t'es trompé de signe sur un exposant : additionne les exposants du produit avec leur signe, puis soustrais celui du dénominateur.")]});},
 ],
 3:[
 ()=>{const a=pk([2,3,5,7]),m=nz(-3,4),n=R.int(2,3),p=nz(-5,5),q=nz(-5,5),e=m*n+p-q;if(e===0||e===1||m===1)return null;
@@ -423,10 +423,10 @@ const SCI={
 1:[
 ()=>{const m=mant(),e=R.int(4,9),v=sv(m,e);
 return Qv("Écris "+T(v)+" en notation scientifique.",v,M(N(v)+" = "+S(m,e))+".",{sci:true,ctx:"grand",guide:sciGuide(v,m,e),
-traps:[TR(sv(m,e+1),"Compte les rangs : de "+M(N(m))+" à "+M(N(v))+", la virgule se déplace de "+M(e)+" rangs."),TR(sv(m,e-1),"Compte les rangs : il en faut "+M(e)+"."),TR(sv(m,-e),"Le nombre est plus grand que 10 : l'exposant est positif.")]});},
+traps:[TR(sv(m,e+1),"Tu as compté un rang de trop : compte les déplacements de la virgule, pas les chiffres."),TR(sv(m,e-1),"Tu as compté un rang de moins : recompte les déplacements de la virgule."),TR(sv(m,-e),"Le nombre est plus grand que 10 : l'exposant est positif.")]});},
 ()=>{const m=mant(),e=-R.int(2,7),v=sv(m,e);
 return Qv("Écris "+T(v)+" en notation scientifique.",v,M(N(v)+" = "+S(m,e))+".",{sci:true,ctx:"petit",guide:sciGuide(v,m,e),
-traps:[TR(sv(m,-e),"Le nombre est plus petit que 1 : l'exposant est négatif."),TR(sv(m,e+1),"Compte les rangs : de "+M(N(m))+" à "+M(N(v))+", la virgule se déplace de "+M(-e)+" rangs."),TR(sv(m,e-1),"Compte les rangs : il en faut "+M(-e)+".")]});},
+traps:[TR(sv(m,-e),"Le nombre est plus petit que 1 : l'exposant est négatif."),TR(sv(m,e+1),"Tu t'es trompé d'un rang : compte les déplacements de la virgule, pas les zéros."),TR(sv(m,e-1),"Tu t'es trompé d'un rang : recompte les déplacements de la virgule.")]});},
 ()=>{const m=mant(),e=pk([-4,-3,-2,3,4,5]),v=sv(m,e);
 return Qv("Écris "+M(S(m,e))+" en nombre décimal.",v,M(S(m,e)+" = "+N(v))+" (virgule déplacée de "+Math.abs(e)+" rangs vers la "+(e>0?"droite":"gauche")+").",
 {plain:true,ctx:"versdec",guide:[GS("L'exposant est "+M(e)+" : la virgule se déplace de "+M(Math.abs(e))+" rangs vers la "+(e>0?"droite (le nombre grandit)":"gauche (le nombre devient plus petit que 1)")+". Dans quel sens ? Tape "+M("1")+" pour la droite, "+M("-1")+" pour la gauche.",e>0?1:-1,e>0?"Vers la droite.":"Vers la gauche."),GS("Écriture décimale ?",v,M(N(v))+".")],
@@ -507,7 +507,7 @@ return Qv("Calcule et donne le résultat en notation scientifique : "+M("("+S(a,
 {sci:true,ctx:"quot",guide:scGuide(a,m,b,n,"/",v,mm,ee),traps:[TR(sv(a/ b,m+n),"Pour une division, on soustrait les exposants."),TR(sv(a/ b,m/ n),"On soustrait les exposants, on ne les divise pas.")]});},
 ()=>{const[a,b]=pk([[4,5],[5,6],[2.5,8],[6,7],[8,5],[4,7.5],[3,9],[5,5]]),m=R.int(2,5),n=R.int(2,5),[v,mm,ee]=SC(a,m,b,n,"*");
 return Qv("Calcule et donne le résultat en notation scientifique : "+M("("+S(a,m)+") \\cdot ("+S(b,n)+")"),v,M(N(a)+" \\cdot "+N(b)+" = "+N(r12(a*b)))+" : plus grand que 10, on le réécrit "+M(S(mm,1))+", donc "+M(S(mm,ee))+".",
-{sci:true,ctx:"prod-renorm",guide:scGuide(a,m,b,n,"*",v,mm,ee),traps:[TR(sv(mm,m+n),"Le produit "+M(N(r12(a*b)))+" vaut "+M(S(mm,1))+" : l'exposant augmente de 1.")]});},
+{sci:true,ctx:"prod-renorm",guide:scGuide(a,m,b,n,"*",v,mm,ee),traps:[TR(sv(mm,m+n),"Ton premier facteur n'est pas entre 1 et 10 : en le ramenant entre 1 et 10, l'exposant change aussi.")]});},
 ()=>{const x=pk([
 ["Un ordinateur effectue "+M(S(3,9))+" opérations par seconde. Combien d'opérations effectue-t-il en "+M(S(2,3))+" secondes ?",3,9,2,3,"ordi"],
 ["Un pays compte "+M(S(8,6))+" habitants. Chacun produit environ "+M(S(4,2))+" kg de déchets par an. Combien de kilos de déchets par an au total ?",8,6,4,2,"dechets"],
@@ -520,10 +520,10 @@ return Qv(x[0]+" Réponds en notation scientifique.",v,M("("+S(x[1],x[2])+") \\c
 2:[
 ()=>{const[a,b]=pk([[2,3],[1.5,4],[2.5,3],[3,3],[1.2,4],[4,2],[6,5],[8,2.5]]),m=ne1(-8,5),n=nz(-6,-2),[v,mm,ee]=SC(a,m,b,n,"*");
 return Qv("Calcule et donne le résultat en notation scientifique : "+M("("+S(a,m)+") \\cdot ("+S(b,n)+")"),v,M(N(r12(a*b))+" \\cdot 10^{"+m+" + ("+n+")} = "+S(mm,ee))+".",
-{sci:true,ctx:"prodneg",guide:scGuide(a,m,b,n,"*",v,mm,ee),traps:[TR(sv(r12(a*b),m-n),"Attention aux signes : "+M(m+" + ("+n+") = "+(m+n))+"."),TR(sv(a*b,m*n),"On additionne les exposants.")]});},
+{sci:true,ctx:"prodneg",guide:scGuide(a,m,b,n,"*",v,mm,ee),traps:[TR(sv(r12(a*b),m-n),"Tu t'es trompé de signe en additionnant les exposants : garde le signe de chacun."),TR(sv(a*b,m*n),"On additionne les exposants.")]});},
 ()=>{const[a,b]=pk([[2,5],[1.2,4],[3,6],[1.5,2.5],[2.4,8],[1,4],[3.6,9]]),m=R.int(2,6),n=ne1(-4,3),[v,mm,ee]=SC(a,m,b,n,"/");
 return Qv("Calcule et donne le résultat en notation scientifique : "+M("("+S(a,m)+") : ("+S(b,n)+")"),v,M(N(a)+" : "+N(b)+" = "+N(r12(a/ b)))+" (plus petit que 1, on le réécrit "+M(S(mm,-1))+") et "+M("10^{"+m+" - ("+n+")} = 10^{"+(m-n)+"}")+" : "+M(S(mm,ee))+".",
-{sci:true,ctx:"quot-renorm",guide:scGuide(a,m,b,n,"/",v,mm,ee),traps:[TR(sv(mm,m-n),M(N(r12(a/ b)))+" est plus petit que 1 : "+M(N(r12(a/ b))+" = "+S(mm,-1))+", l'exposant baisse de 1."),TR(sv(a/ b,m+n),"Pour une division, on soustrait les exposants.")]});},
+{sci:true,ctx:"quot-renorm",guide:scGuide(a,m,b,n,"/",v,mm,ee),traps:[TR(sv(mm,m-n),"Ton premier facteur est plus petit que 1 : en le ramenant entre 1 et 10, tu dois corriger l'exposant (il baisse)."),TR(sv(a/ b,m+n),"Pour une division, on soustrait les exposants.")]});},
 ()=>{const a=pk([2,3,4,1.5,5,1.2,6]),m=ne1(-5,6),k=2,v=sv(a*a,2*m),[mm,ee]=norm(v);
 return Qv("Calcule et donne le résultat en notation scientifique : "+M("("+S(a,m)+")^{2}"),v,M(N(a)+"^2 = "+N(r12(a*a)))+" et "+M("(10^{"+m+"})^2 = 10^{"+2*m+"}")+" : "+M(S(mm,ee))+".",
 {sci:true,ctx:"carre",guide:[GS(M(N(a)+"^2")+" = ?",r12(a*a),M(N(r12(a*a)))+"."),GS("Exposant de "+M("(10^{"+m+"})^2")+" ?",2*m,M(2*m)+"."),GSci("Résultat en notation scientifique ?",v,M(S(mm,ee))+".")],
@@ -623,7 +623,7 @@ return Object.assign(P("Trois magasins vendent "+obj+" au même prix de "+M(P0)+
 "a) "+M(P0+" \\cdot \\left(1 - "+fT(f[0],f[1])+"\\right) = "+N(A))+" ; b) "+M(P0+" \\cdot "+N(r12(1-p/ 100))+" = "+N(B))+" ; c) "+M(P0+" \\cdot "+N(r12(1+h/ 100))+" \\cdot "+N(r12(1-dv))+" = "+N(C))+" : le "+(best===A?"premier":best===B?"deuxième":"troisième")+" est le moins cher."),{ctx:"magasins"});},
 ()=>{const d=R.int(1,8),ab=pk([12,18,27,36,45,54,63,72,81,15,24,42,51,57,78]),u=R.int(1,8),A=rq(d,9),B=rq(ab,99),C=rq(u+1,10);
 return Object.assign(P("Nombres périodiques : écris chacun sous forme de fraction irréductible (tape la fraction).",[["a) 0,"+String(d).repeat(3)+"…",qv(A)],["b) "+("0,"+String(ab).repeat(2)+"…"),qv(B)],["c) 0,"+u+"999…",qv(C)]],
-["a) Avec x = 0,"+d+d+d+"… : 10x − x = "+d+".","c) 0,999… = 1, donc 0,"+u+"999… = 0,"+u+" + 0,0999… = 0,"+(u+1)+"."],
+["a) Avec "+M("x = 0{,}"+d+d+d+"\\ldots")+" : "+M("10x - x = "+d)+".","c) 0,999… = 1, donc 0,"+u+"999… = 0,"+u+" + 0,0999… = 0,"+(u+1)+"."],
 "a) "+M("9x = "+d)+", donc "+M("x = "+fT(d,9)+(A[1]!==9?" = "+qT(A):""))+" ; b) "+M("99x = "+ab)+", donc "+M("x = "+fT(ab,99)+" = "+qT(B))+" ; c) "+M("0{,"+u+"}999\\ldots = 0{,"+(u+1)+"} = "+qT(C))+"."),{ctx:"periodique"});},
 ()=>{let a=3,b=8,p=20,Nn=200;for(let t=0;t<200;t++){const[aa,bb]=pk([[3,8],[1,8],[5,8],[2,5],[3,20],[7,20],[1,4]]),pp=pk([15,20,25,30,35,12]),nn=40*R.int(3,10),rr=100-(100*aa)/ bb-pp;
 if(rr>=8&&Number.isInteger((nn*rr)/ 100)&&Number.isInteger((nn*aa)/ bb)){a=aa;b=bb;p=pp;Nn=nn;break;}}
@@ -723,7 +723,7 @@ fracadd:"Même dénominateur d'abord (le plus petit possible), puis on additionn
 fracmul:"Numérateurs entre eux, dénominateurs entre eux ; diviser, c'est multiplier par l'inverse. Simplifie avant de multiplier.",
 fracconv:"Fraction → décimal : divise. Décimal → fraction : sur 10, 100, 1000…, puis simplifie. Pour cent = sur 100. Période de 1 chiffre : sur 9 ; de 2 chiffres : sur 99.",
 puiss:"Même base : on additionne les exposants (produit), on les soustrait (quotient), on les multiplie (puissance d'une puissance). Exposant négatif : inverse.",
-sci:"a · 10ⁿ avec 1 ≤ a < 10 ; n compte les rangs dont on déplace la virgule (n < 0 pour un nombre plus petit que 1).",
+sci:"\\(a \\cdot 10^n\\) avec \\(1 \\le a < 10\\) ; \\(n\\) compte les rangs dont on déplace la virgule (\\(n < 0\\) pour un nombre plus petit que 1).",
 scicalc:"On calcule séparément les nombres devant et les puissances de 10, puis on remet le nombre devant entre 1 et 10.",
 });
 if(typeof COMPS!=="undefined")Object.assign(COMPS,{

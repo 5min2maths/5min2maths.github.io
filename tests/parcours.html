@@ -598,8 +598,8 @@ try {
   /* HORS_CO[10] et formes de 10e : tirées en 10e, jamais en 9e ni en 11e */
   /* 01.12 e (/contenu, 10e ch. 7 « prêt pour le test », niveaux = difficulté) : « pairs » (somme de trois impairs consécutifs) passe au niveau 3 de litelab, volontairement */
   const F = [["litelab", 2, ["solde", "ages-futur"]], ["litelab", 3, ["pairs"]], ["valnum", 2, ["moins-carre", "quot-deux"]], ["reduire", 2, ["decimaux"]], ["distrib", 3, ["dec-deux", "deuxlettres"]], ["litelab", 4, ["programme"]], ["distrib", 4, ["allee"]]];
-  for (const [id, d, cs] of F) { const c = cnt(S10, id, d), c9 = cnt(S9, id, d, 40), c11 = cnt(S11, id, d, 40);
-    ok(cs.every((k) => c[k] >= 4) && cs.every((k) => !c9[k] && !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 4 sur 80 chacune), jamais en 9e ni en 11e " + JSON.stringify(c)); }
+  for (const [id, d, cs] of F) { const c = cnt(S10, id, d, 200) /* 18.12 : 200 tirages au lieu de 80 (publication annulée 2 fois par le hasard : 3/80 pour une forme sur 17) */, c9 = cnt(S9, id, d, 40), c11 = cnt(S11, id, d, 40);
+    ok(cs.every((k) => c[k] >= 4) && cs.every((k) => !c9[k] && !c11[k]), id + " " + d + " : formes de 10e tirées en 10e (≥ 4 sur 200 chacune), jamais en 9e ni en 11e " + JSON.stringify(c)); }
   const v2 = cnt(S10, "valnum", 2, 120), v2b = cnt(S11, "valnum", 2, 80), q2 = []; for (let k = 0; k < 150; k++) { const q = Engine.make(S10, "litelab", 2); if (/nombre entier qui suit/.test(txt(q))) q2.push(q.code); }
   /* 07.12 nuit (testeur 11e, 5e ronde, n° 1) : trivial en 10e, donc aussi en 11e (HORS_CO[11]) ; à confirmer par l'enseignant (ETAT). */
   ok(!v2.trapeze && !v2b.trapeze, "valnum 2 : trapèze à entiers positifs écarté en 10e et en 11e " + JSON.stringify(v2) + " " + JSON.stringify(v2b));

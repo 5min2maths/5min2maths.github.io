@@ -80,7 +80,7 @@ return QSet("La figure montre le cercle de centre "+M("C("+h+" \\,;\\, "+k+")")+
 "Une droite verticale coupe le cercle en deux points tant qu'elle passe entre les bords gauche et droit ; elle le touche en un seul point aux bords, à une distance "+M(r)+" du centre : "+M("a = "+h+" - "+r+" = "+(h-r))+" et "+M("a = "+h+" + "+r+" = "+(h+r))+". Entre les deux, chaque "+M("x")+" a deux « images » : ce n'est pas le graphe d'une fonction.",
 {ctx:"cercle-verticales",fig,
 guide:[GR("Abscisse du centre ?",h,M(h)+"."),GR("Rayon ?",r,M(r)+"."),GSet("Abscisses cherchées ?",v,M((h-r)+" \\,;\\, "+(h+r))+".")],
-traps:[TSt([k-r,k+r],"Ce sont des ordonnées : on cherche des abscisses (droites verticales)."),TSt([-r,r],"Le centre n'est pas l'origine : pars de x = "+h+"."),TSt([h],"Au centre, la droite verticale coupe le cercle deux fois.")]});},
+traps:[TSt([k-r,k+r],"Ce sont des ordonnées : on cherche des abscisses (droites verticales)."),TSt([-r,r],"Le centre n'est pas l'origine : pars de "+M("x = "+h)+"."),TSt([h],"Au centre, la droite verticale coupe le cercle deux fois.")]});},
 ()=>{const POOL=[[1,"y = x^2 - 3"],[1,"2x - 3y = 6"],[1,"y = |x| + 1"],[1,"y = \\sqrt{x}"],[1,"xy = 4"],[1,"y = x^3"],[1,"y - 2x^2 = 1"],[0,"x^2 + y^2 = 9"],[0,"y^2 = x"],[0,"x = 4"],[0,"|y| = x"],[0,"x = y^2 - 1"],[0,"y^2 = x^2"]];
 const F=POOL.filter((p)=>p[0]),N=POOL.filter((p)=>!p[0]),nf=R.int(2,3),take=(L,n)=>{const a=L.slice(),o=[];while(o.length<n)o.push(a.splice(Math.floor(R.rand()*a.length),1)[0]);return o;};
 const es=take(F,nf).concat(take(N,5-nf));for(let i=4;i>0;i--){const j=Math.floor(R.rand()*(i+1));[es[i],es[j]]=[es[j],es[i]];}
@@ -88,19 +88,19 @@ const ok=es.map((e,i)=>(e[0]?i+1:0)).filter(Boolean),ko=es.map((e,i)=>(e[0]?0:i+
 return QSet("Lesquelles de ces équations définissent "+M("y")+" comme une fonction de "+M("x")+" (au plus une valeur de "+M("y")+" pour chaque "+M("x")+") ? Donne les numéros.<br>"+es.map((e,i)=>(i+1)+") "+M(e[1])).join(" ; "),ok,
 "On isole "+M("y")+" : s'il reste deux valeurs possibles ("+M("y = \\pm\\ldots")+") ou aucune contrainte sur "+M("y")+" ("+M("x = 4")+"), ce n'est pas une fonction. "+es.map((e,i)=>(i+1)+" : "+(e[0]?"oui":"non")).join(", ")+".",
 {ctx:"equations",guide:[GR("Combien de ces équations donnent une seule valeur de "+M("y")+" pour chaque "+M("x")+" ?",ok.length,M(ok.length)+"."),{ask:"Leurs numéros ?",spec:{kind:"set",values:ok},sol:ok.join(" ; ")+"."}],
-traps:[TSt(ko,"Ce sont celles qui ne conviennent pas (deux valeurs de y, ou x seul)."),TSt(es.map((e,i)=>(/y\^2|\|y\|/.test(e[1])?0:i+1)).filter(Boolean),"x = 4 ne donne pas y : la droite verticale n'est pas un graphe de fonction.")]});},
+traps:[TSt(ko,"Ce sont celles qui ne conviennent pas (deux valeurs de \\(y\\), ou \\(x\\) seul)."),TSt(es.map((e,i)=>(/y\^2|\|y\|/.test(e[1])?0:i+1)).filter(Boolean),"\\(x = 4\\) ne donne pas \\(y\\) : la droite verticale n'est pas un graphe de fonction.")]});},
 ()=>{const[r,a,b]=pk([[5,3,4],[5,4,3],[10,6,8],[10,8,6],[13,5,12],[13,12,5],[17,8,15],[15,9,12]]),s=pk([1,-1]),up=R.rand()<0.6,v=up?b:-b;
 return QN("Le cercle "+M("x^2 + y^2 = "+r*r)+" n'est pas le graphe d'une fonction, mais sa moitié "+(up?"supérieure":"inférieure")+" l'est : c'est le graphe de "+M("f(x) = "+(up?"":"-")+"\\sqrt{"+r*r+" - x^2}")+". Calcule "+M("f("+s*a+")")+".",v,
 M("f("+s*a+") = "+(up?"":"-")+"\\sqrt{"+r*r+" - "+a*a+"} = "+(up?"":"-")+"\\sqrt{"+b*b+"} = "+v)+" : un seul point de la moitié "+(up?"supérieure":"inférieure")+" a pour abscisse "+M(s*a)+".",
 {ctx:"demi-cercle",guide:[GR(M(r*r+" - ("+s*a+")^2")+" ?",b*b,M(b*b)+"."),GR(M("f("+s*a+")")+" ?",v,M(v)+".")],
-traps:[TR(-v,up?"Moitié supérieure : la racine est positive.":"Moitié inférieure : f(x) = −√(…) est négative."),TR(up?r-a:a-r,"On ne soustrait pas les longueurs : √("+r*r+" − "+a*a+")."),TR(b*b,"C'est y² ; prends la racine.")]});},
+traps:[TR(-v,up?"Moitié supérieure : la racine est positive.":"Moitié inférieure : \\(f(x) = -\\sqrt{\\ldots}\\) est négative."),TR(up?r-a:a-r,"On ne soustrait pas les longueurs : "+M("\\sqrt{"+r*r+" - "+a*a+"}")+"."),TR(b*b,"C'est \\(y^2\\) ; prends la racine.")]});},
 ],
 3:[
 ()=>{const c=R.int(1,6),sq=pk([4,9,16].filter((q)=>q!==c)),a=sq-c,v=Math.sqrt(sq);
 return QSet("La courbe d'équation "+M("x = y^2 - "+c)+" est une parabole « couchée ». Quelles sont les ordonnées de ses points d'abscisse "+M(a)+" ?",[-v,v],
 M(a+" = y^2 - "+c+" \\iff y^2 = "+sq+" \\iff y = -"+v+" \\text{ ou } y = "+v)+" : deux points ont l'abscisse "+M(a)+", la courbe n'est pas le graphe d'une fonction de "+M("x")+".",
 {ctx:"parabole-couchee",guide:[GR(M("y^2")+" ?",sq,M(sq)+"."),GSet("Ordonnées ?",[-v,v],M("-"+v+" \\,;\\, "+v)+".")],
-traps:[TSt([v],"y² = "+sq+" a deux solutions : un nombre et son opposé."),TSt([a*a-c],"Ici x est donné : remplace x par "+a+" et résous en y."),TSt([-sq,sq],"y² = "+sq+" : prends encore la racine.")]});},
+traps:[TSt([v],M("y^2 = "+sq)+" a deux solutions : un nombre et son opposé."),TSt([a*a-c],"Ici \\(x\\) est donné : remplace \\(x\\) par "+M(a)+" et résous en \\(y\\)."),TSt([-sq,sq],M("y^2 = "+sq)+" : prends encore la racine.")]});},
 ()=>{const h=nz(-4,4),r=pk([2,3,4,5]),ivs=[[h-r,true,h+r,true]];
 return QS("La fonction "+M("f(x) = \\sqrt{"+r*r+" - "+(h>0?"(x - "+h+")":"(x + "+-h+")")+"^2}")+" a pour graphe un demi-cercle. Donne son ensemble de définition (intervalle).",ivs,
 "Il faut "+M(r*r+" - (x "+(h>0?"- "+h:"+ "+-h)+")^2 \\ge 0")+", soit "+M("|x "+(h>0?"- "+h:"+ "+-h)+"| \\le "+r)+" : "+M(ssT(ivs))+". C'est la moitié supérieure du cercle de centre "+M("("+h+" \\,;\\, 0)")+" et de rayon "+M(r)+".",
@@ -110,7 +110,7 @@ traps:[TS([[-r,true,r,true]],"Le centre n'est pas en 0 : décale de "+h+"."),TS(
 return QN("On trace "+M("y = "+(a===1?"":a===-1?"-":a)+"x"+(b<0?" - "+-b:" + "+b))+" pour "+M("x \\le "+x0)+", et "+M("y = "+(c===1?"":c===-1?"-":c)+"x + k")+" pour "+M("x \\ge "+x0)+". Pour quelle valeur de "+M("k")+" cette réunion est-elle le graphe d'une fonction ?",k,
 "Les deux morceaux donnent chacun une image à "+M("x = "+x0)+" : il faut qu'elles soient égales. "+M(a+" \\cdot ("+x0+")"+(b<0?" - "+-b:" + "+b)+" = "+(a*x0+b))+" et "+M(c+" \\cdot ("+x0+") + k = "+c*x0+" + k")+", donc "+M("k = "+k)+".",
 {ctx:"raccord",guide:[GR("Image de "+M(x0)+" par le premier morceau ?",a*x0+b,M(a*x0+b)+"."),GR(M("k")+" ?",k,M(k)+".")],
-traps:[TR(a*x0+b,"C'est l'image par le premier morceau ; retire encore "+c+" · ("+x0+")."),TR(a*x0+b+c*x0,"k = (image du premier morceau) − "+c+" · ("+x0+") : attention au signe."),TR(b,"On compare les deux morceaux en x = "+x0+".")]});},
+traps:[TR(a*x0+b,"C'est l'image par le premier morceau ; retire encore "+c+" · ("+x0+")."),TR(a*x0+b+c*x0,M("k = (\\text{image du premier morceau}) - "+c+" \\cdot ("+x0+")")+" : attention au signe."),TR(b,"On compare les deux morceaux en "+M("x = "+x0)+".")]});},
 ],
 };
 
@@ -172,7 +172,7 @@ return QS("Voici le graphe de "+M("f")+" et les droites "+M("y = "+k1)+" et "+M(
 "On garde les "+M("x")+" où la courbe est entre les deux droites (bord compris). Elle rencontre "+M("y = "+k2)+" en "+M(h-s2)+" et "+M(h+s2)+", et "+M("y = "+k1)+" en "+M(h-s1)+" et "+M(h+s1)+" : deux morceaux, "+M("S = "+ssT(ivs))+".",
 {ctx:"encadrement",fig:PLf([{f},{f:()=>k1,cls:"f-line",dash:true},{f:()=>k2,cls:"f-line",dash:true}],{yr:[v0-1,Math.max(k2+1,2)]}),
 guide:[GSet("Abscisses où la courbe rencontre "+M("y = "+k2)+" ?",[h-s2,h+s2],M((h-s2)+" \\,;\\, "+(h+s2))+"."),GSet("Où elle rencontre "+M("y = "+k1)+" ?",[h-s1,h+s1],M((h-s1)+" \\,;\\, "+(h+s1))+"."),GSS("Ensemble des solutions ?",ivs,M(ssT(ivs))+".")],
-traps:[TS([[h-s2,true,h+s2,true]],"Entre "+(h-s1)+" et "+(h+s1)+", la courbe passe sous la droite y = "+k1+" : ces x ne conviennent pas."),TS([[h-s1,true,h+s1,true]],"Là, f(x) ≤ "+k1+" : on veut la courbe entre les deux droites."),TS([[h-s2,false,h-s1,false],[h+s1,false,h+s2,false]],"Inégalités larges : les bornes sont comprises.")]});},
+traps:[TS([[h-s2,true,h+s2,true]],"Entre "+(h-s1)+" et "+(h+s1)+", la courbe passe sous la droite "+M("y = "+k1)+" : ces \\(x\\) ne conviennent pas."),TS([[h-s1,true,h+s1,true]],"Là, "+M("f(x) \\le "+k1)+" : on veut la courbe entre les deux droites."),TS([[h-s2,false,h-s1,false],[h+s1,false,h+s2,false]],"Inégalités larges : les bornes sont comprises.")]});},
 ()=>{const p=pk([-1.5,-0.5,0.5,1.5,2.5]),q=nz(-3,3),m=pk([1,-1,2]),n=R.int(-2,2);if(q===p)return null;
 const B=-2*(p+q)+m,C=2*p*q+n,f=(x)=>2*x*x+B*x+C,g=(x)=>m*x+n,op=pk(["<","<=",">",">="]),d=(x)=>f(x)-g(x),ivs=signSet(d,[p,q],[],op);
 const fT2="2x^2"+(B?(B<0?" - ":" + ")+(Math.abs(B)===1?"":fT(Math.abs(B)))+"x":"")+(C?(C<0?" - ":" + ")+fT(Math.abs(C)):""),gT=(m===1?"":m===-1?"-":m)+"x"+(n?(n<0?" - "+-n:" + "+n):"");
@@ -189,11 +189,11 @@ const PROBS={
 graphefct:[
 ()=>{const[a1,b1,r]=pk([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[12,9,15]]),a=pk([a1,b1,r,r,r+R.int(1,3)]),n=a<r?2:a===r?1:0;
 return Object.assign(P("On considère le cercle "+M("x^2 + y^2 = "+r*r)+" et la droite verticale "+M("x = "+a)+".",[["a) En combien de points la droite coupe-t-elle le cercle ?",n],["b) Image de "+a1+" par la fonction dont le graphe est la moitié supérieure du cercle",b1],["c) Plus grande abscisse d'un point du cercle",r]],
-["Remplace x par "+a+" dans l'équation : combien de valeurs de y conviennent ?","Moitié supérieure : y = √("+r*r+" − x²), toujours positif."],
+["Remplace "+M("x")+" par "+a+" dans l'équation : combien de valeurs de "+M("y")+" conviennent ?","Moitié supérieure : "+M("y = \\sqrt{"+r*r+" - x^2}")+", toujours positif."],
 "a) "+(n===2?M("y^2 = "+(r*r-a*a))+" : deux valeurs de "+M("y")+", 2 points (le cercle n'est pas le graphe d'une fonction)":n===1?M("y^2 = 0")+" : un seul point (1), la droite touche le cercle":M("y^2 = "+(r*r-a*a))+" < 0 : aucun point, 0")+" ; b) "+M("\\sqrt{"+r*r+" - "+a1*a1+"} = "+b1)+" ; c) "+r+"."),{ctx:"cercle"});},
 ()=>{const[a,h,r]=pk([[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[12,5,13],[9,12,15],[12,9,15]]);
 return Object.assign(P("Une arche de pont est un demi-cercle de rayon "+M(r)+" m. On place un repère au centre, au niveau de l'eau : l'arche est la moitié supérieure du cercle "+M("x^2 + y^2 = "+r*r)+".",[["a) Hauteur de l'arche à "+a+" m du centre (m)",h],["b) Largeur de la rivière sous l'arche (m)",2*r],["c) Combien de points de l'arche ont pour abscisse "+a+" ?",1]],
-["Hauteur à "+a+" m du centre : y = √("+r*r+" − "+a+"²).","c) L'arche ne garde que y ≥ 0 : c'est le graphe d'une fonction."],
+["Hauteur à "+a+" m du centre : "+M("y = \\sqrt{"+r*r+" - "+a+"^2}")+".","c) L'arche ne garde que "+M("y \\ge 0")+" : c'est le graphe d'une fonction."],
 "a) "+M("\\sqrt{"+r*r+" - "+a*a+"} = \\sqrt{"+h*h+"} = "+h)+" m ; b) "+M("2 \\cdot "+r+" = "+2*r)+" m ; c) 1 : le cercle entier en aurait 2, mais l'arche n'en garde qu'un (graphe d'une fonction)."),{ctx:"arche"});},
 ()=>{const c=R.int(-4,3),d=R.int(2,5),k=pk([c+d*d,c,c-R.int(1,3)]),n=k>c?2:k===c?1:0,kk=c+d*d;
 return Object.assign(P("On considère la courbe d'équation "+M("x = y^2"+(c?(c<0?" - "+-c:" + "+c):""))+" (une parabole « couchée ») et la droite verticale "+M("x = "+k)+".",[["a) En combien de points la droite coupe-t-elle la courbe ?",n],["b) Plus grande ordonnée d'un point de la courbe d'abscisse "+kk,d],["c) Cette courbe est-elle le graphe d'une fonction de x ? Tape 1 pour oui, 0 pour non.",0]],
@@ -205,11 +205,11 @@ ineqgraph:[
 const ok=(x)=>(op==="<"?f(x)<0:op==="<="?f(x)<=0:op===">"?f(x)>0:f(x)>=0),fin=op[0]==="<",cnt=fin?(op==="<"?q-p-1:q-p+1):op===">"?q+1:q;
 const lc=fin?"c) Nombre d'entiers x tels que "+M("f(x) "+opT+" 0"):"c) Plus petit entier positif x tel que "+M("f(x) "+opT+" 0");
 return Object.assign(P("Le graphe de "+M("f(x) = "+poly([1,-(p+q),p*q]))+" coupe l'axe des x en deux points.",[["a) Plus petite abscisse d'intersection avec l'axe",p],["b) Plus grande",q],[lc,cnt]],
-["Factorise : f(x) = "+fx(p)+fx(q)+", ou lis le graphe.",fin?"f(x) "+(op==="<"?"<":"≤")+" 0 entre les zéros, bornes "+(op==="<"?"exclues":"comprises")+".":"f(x) "+(op===">"?">":"≥")+" 0 à l'extérieur des zéros, bornes "+(op===">"?"exclues":"comprises")+"."],
+["Factorise : "+M("f(x) = "+fx(p)+fx(q))+", ou lis le graphe.",fin?M("f(x) "+opT+" 0")+" entre les zéros, bornes "+(op==="<"?"exclues":"comprises")+".":M("f(x) "+opT+" 0")+" à l'extérieur des zéros, bornes "+(op===">"?"exclues":"comprises")+"."],
 "a) "+p+" ; b) "+q+" ; c) "+(fin?"les entiers de "+(op==="<"?p+1:p)+" à "+(op==="<"?q-1:q)+", soit "+cnt:"à droite de "+q+(op===">"?" (exclu)":" (compris)")+", le plus petit entier positif est "+cnt)+".",PLf([{f}],{yr:[-8,8]})),{ctx:cx});},
 ()=>{const p=R.int(1,3),q=R.int(6,9),B=(x)=>-(x-p)*(x-q),top=((q-p)/ 2)**2,obj=pk(["vélos","tables","lampes","sacs"]);
-return Object.assign(P("Un atelier fabrique des "+obj+". Pour "+M("x")+" centaines d'objets vendus, son bénéfice vaut "+M("B(x) = "+poly([-1,p+q,-p*q]))+" (en milliers de CHF). Le graphe de B est tracé.",[["a) Plus petite quantité (en centaines) pour laquelle B(x) = 0",p],["b) Plus grande quantité pour laquelle B(x) = 0",q],["c) Nombre de quantités entières (en centaines) pour lesquelles B(x) > 0",q-p-1]],
-["B(x) = −(x − "+p+")(x − "+q+") : lis où la courbe coupe l'axe.","B(x) > 0 là où la courbe est au-dessus de l'axe, bornes exclues."],
+return Object.assign(P("Un atelier fabrique des "+obj+". Pour "+M("x")+" centaines d'objets vendus, son bénéfice vaut "+M("B(x) = "+poly([-1,p+q,-p*q]))+" (en milliers de CHF). Le graphe de B est tracé.",[["a) Plus petite quantité (en centaines) pour laquelle \\(B(x) = 0\\)",p],["b) Plus grande quantité pour laquelle \\(B(x) = 0\\)",q],["c) Nombre de quantités entières (en centaines) pour lesquelles B(x) > 0",q-p-1]],
+[M("B(x) = -(x - "+p+")(x - "+q+")")+" : lis où la courbe coupe l'axe.","\\(B(x) > 0\\) là où la courbe est au-dessus de l'axe, bornes exclues."],
 "a) "+p+" ; b) "+q+" : "+M("B(x) = -(x - "+p+")(x - "+q+")")+" ; c) bénéfice positif entre les zéros, bornes exclues : de "+(p+1)+" à "+(q-1)+", soit "+(q-p-1)+" quantités.",PLf([{f:B}],{xr:[-1,10],yr:[-6,Math.ceil(top)+2]})),{ctx:"benefice"});},
 ],
 };
@@ -227,14 +227,14 @@ predict:{q:"Un cercle peut-il être le graphe d'une fonction ?",choices:["non : 
 defis:["Cercle \\(x^2 + y^2 = 25\\) : en combien de points la droite \\(x = 3\\) le coupe-t-elle ?","Sa moitié supérieure est le graphe de \\(f(x) = \\sqrt{25 - x^2}\\). Tape \\(f(3)\\)."],
 play:toi(["Remplace x par 3 : y² = 25 − 9 = 16","f(3) = √(25 − 9)"],[W(2,"y = 4 ou y = −4 : deux points, donc pas une fonction."),W(4,"√16 = 4 : la moitié supérieure ne garde que y = 4.")])}},
 {id:"ineqgraph",theme:"fa",label:"Résoudre graphiquement une inéquation",ex:"f(x) \\ge g(x) \\iff \\text{courbe de } f \\text{ au-dessus}",CH:[13],lv:IG,probs:PROBS.ineqgraph,
-hint:"f(x) > 0 : courbe au-dessus de l'axe des x ; f(x) > k : au-dessus de la droite y = k ; f(x) > g(x) : courbe de f au-dessus de celle de g. Repère d'abord les abscisses des points d'intersection ; inégalité large : elles sont comprises. Une asymptote verticale est toujours exclue.",
+hint:"\\(f(x) > 0\\) : courbe au-dessus de l'axe des \\(x\\) ; \\(f(x) > k\\) : au-dessus de la droite \\(y = k\\) ; \\(f(x) > g(x)\\) : courbe de \\(f\\) au-dessus de celle de \\(g\\). Repère d'abord les abscisses des points d'intersection ; inégalité large : elles sont comprises. Une asymptote verticale est toujours exclue.",
 lesson:["Résolution graphique","Une inéquation se lit sur un graphique : au-dessus ou au-dessous.",
 "Pour résoudre \\(f(x) \\ge g(x)\\), on trace les deux graphes, on lit les abscisses de leurs points d'intersection, puis on garde les intervalles où la courbe de \\(f\\) est au-dessus de celle de \\(g\\) (avec les abscisses des intersections si l'inégalité est large). \\(f(x) \\ge 0\\) : \\(g\\) est l'axe des \\(x\\) ; \\(f(x) \\ge k\\) : la droite horizontale \\(y = k\\). Une valeur où \\(f\\) n'est pas définie (asymptote) n'est jamais solution. Si une intersection ne tombe pas sur une graduation, on la calcule.",
 ["Parabole sous l'axe entre \\(-1\\) et \\(3\\) : \\(f(x) < 0 \\iff x \\in \\,]-1 \\,;\\, 3[\\)","Courbe au-dessus de la droite à gauche de \\(-2\\) : \\(f(x) \\ge g(x)\\) sur \\(]-\\infty \\,;\\, -2]\\)…"],
 "On lit les solutions sur l'axe des \\(x\\) (des abscisses), pas sur l'axe des \\(y\\)."],
 comps:["Lire f(x) ≷ 0, f(x) ≷ k, f(x) ≷ g(x) sur un graphique","Asymptote verticale, zéro double, solutions entières","Trois intersections, encadrement, intersection à calculer"],
 act:{retiens:{regle:"\\(f(x) \\le k\\) : on garde les abscisses où la courbe est sous la droite \\(y = k\\) (bornes comprises si l'inégalité est large).",exemple:["\\(f(x) = x^2 - 4\\) : sous l'axe entre \\(-2\\) et \\(2\\).","Entiers solutions de \\(f(x) \\le 0\\) : \\(-2, -1, 0, 1, 2\\), soit 5."],piege:"On lit les solutions sur l'axe des x, pas les valeurs de f."},
-predict:{q:"La parabole y = x² − 4 est sous l'axe des x…",choices:["entre −2 et 2","pour x < −4","partout"],good:0,why:"Elle coupe l'axe en −2 et 2 ; entre les deux, x² < 4, donc x² − 4 < 0."},
+predict:{q:"La parabole \\(y = x^2 - 4\\) est sous l'axe des \\(x\\)…",choices:["entre −2 et 2","pour \\(x < -4\\)","partout"],good:0,why:"Elle coupe l'axe en −2 et 2 ; entre les deux, \\(x^2 < 4\\), donc \\(x^2 - 4 < 0\\)."},
 defis:["\\(f(x) = x^2 - 4\\). Combien d'entiers vérifient \\(f(x) \\le 0\\) ?","\\(f(x) = x^2 - 2x - 3\\) coupe l'axe en \\(-1\\) et \\(3\\). Tape le plus grand entier tel que \\(f(x) < 0\\)."],
 play:toi(["La courbe est sous l'axe entre −2 et 2, bornes comprises","Sous l'axe entre −1 et 3, bornes exclues"],[W(5,"−2, −1, 0, 1, 2 : cinq entiers."),W(2,"f(3) = 0 n'est pas < 0 : le plus grand entier est 2.")])}},
 ]);

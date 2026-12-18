@@ -1,82 +1,92 @@
 
-
-
-RAPX.ch("racprop",/^(simplifier|extraire-grand)$/,"extraire une racine carrée (forme a√b).",["Cherche le <b>plus grand carré parfait</b> qui divise le nombre : essaie 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144… (ou décompose en facteurs premiers et groupe-les par deux).","Écris le nombre comme ce carré × le reste, puis sors la racine du carré devant : \\(\\sqrt{k^2 \\cdot b} = k\\sqrt{b}\\).","Vérifie que le reste \\(b\\) ne contient plus de carré parfait (sinon recommence)."],"\\(\\sqrt{637} = \\sqrt{49 \\cdot 13} = 7\\sqrt{13}\\).");
-RAPX.ch("racprop",/^extraire-cubique/,"extraire une racine cubique.",["Cherche le plus grand <b>cube parfait</b> qui divise le nombre : 8, 27, 64, 125, 216, 343, 512, 729, 1'000…","Écris le nombre comme ce cube × le reste, puis sors la racine cubique du cube : \\(\\sqrt[3]{k^3 \\cdot b} = k\\sqrt[3]{b}\\).","Nombre négatif : la racine cubique d'un négatif est négative, le signe sort aussi."],"\\(\\sqrt[3]{-1\\text{'}029} = \\sqrt[3]{-343 \\cdot 3} = -7\\sqrt[3]{3}\\).");
-RAPX.ch("racprop",/^racine-cubique/,"calculer une racine cubique.",["Cherche le nombre qui, multiplié <b>trois fois</b> par lui-même, donne le nombre sous la racine.","Pense aux cubes connus : \\(2^3 = 8\\), \\(3^3 = 27\\), \\(4^3 = 64\\), \\(5^3 = 125\\), \\(10^3 = 1\\text{'}000\\).","Sous la racine, un négatif donne un résultat négatif."],"\\(\\sqrt[3]{-2\\text{'}744} = -14\\), car \\((-14)^3 = -2\\text{'}744\\).");
-RAPX.ch("racprop",/^quotient/,"diviser des racines.",["Regroupe sous une seule racine : \\(\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}\\) ; les nombres devant les racines se divisent entre eux.","Calcule la division sous la racine.","Extrais ensuite la racine si possible (carré parfait, ou forme \\(a\\sqrt{b}\\))."],"\\(\\frac{\\sqrt{147}}{\\sqrt{3}} = \\sqrt{49} = 7\\).");
-RAPX.ch("racprop",/^produit/,"multiplier des racines.",["Regroupe sous une seule racine : \\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\) (de même pour les racines cubiques) ; les nombres devant se multiplient entre eux.","Avant de multiplier de grands nombres, simplifie chaque racine (sors les carrés parfaits).","Extrais la racine du résultat (forme \\(a\\sqrt{b}\\))."],"\\(\\sqrt{6} \\cdot \\sqrt{15} = \\sqrt{90} = \\sqrt{9 \\cdot 10} = 3\\sqrt{10}\\).");
-RAPX.ch("racprop",/^carre-radical$/,"le carré d'une racine.",["\\(\\left(\\sqrt{b}\\right)^2 = b\\) : le carré « annule » la racine.","Avec un nombre devant : \\(\\left(a\\sqrt{b}\\right)^2 = a^2 \\cdot b\\) (on élève <b>les deux</b> facteurs au carré)."],"\\(\\left(2\\sqrt{11}\\right)^2 = 4 \\cdot 11 = 44\\).");
-RAPX.ch("racprop",/^somme/,"additionner des racines.",["On n'additionne pas sous la racine : \\(\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b}\\).","Extrais chaque racine (forme \\(a\\sqrt{b}\\)) : il apparaît souvent la même racine partout.","Additionne les nombres devant les racines <b>semblables</b>, comme \\(2x + 5x = 7x\\)."],"\\(\\sqrt{44} + \\sqrt{99} = 2\\sqrt{11} + 3\\sqrt{11} = 5\\sqrt{11}\\).");
-RAPX.ch("racprop",/^carree-cubique$/,"racine carrée et racine cubique ensemble.",["Calcule chaque racine séparément : la carrée (nombre × lui-même), la cubique (nombre × lui-même × lui-même).","Puis fais l'opération demandée."],"\\(\\sqrt{400} + \\sqrt[3]{-1\\text{'}000} = 20 - 10 = 10\\).");
-RAPX.ch("racprop",/^(diag-carre|hauteur|carre|cube|triangle)$/,"une longueur exacte.",["Écris le calcul (Pythagore, aire, diagonale…) en gardant les racines : pas de valeur arrondie.","Sous la racine, calcule le nombre, puis <b>extrais</b> : cherche le plus grand carré parfait qui le divise.","Donne la réponse sous la forme \\(a\\sqrt{b}\\), avec \\(b\\) le plus petit possible."],"\\(\\sqrt{2^2 + 6^2} = \\sqrt{40} = \\sqrt{4 \\cdot 10} = 2\\sqrt{10}\\).");
-RAPX.ch("fracadd",/^(jardin|budget|pied|manquant|manquant-neg)$/,"la part qui reste.",["Le tout vaut 1 : additionne d'abord les fractions connues (même dénominateur).","La part qui reste vaut 1 moins cette somme."],
-"\\(\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\\), il reste \\(1 - \\frac{5}{6} = \\frac{1}{6}\\).");
-RAPX.ch("fracmul",/^(priofrac|parendiv)$/,"respecter les priorités.",["Parenthèses d'abord.","Puis les multiplications et les divisions, de gauche à droite.","Enfin les additions et les soustractions."],
-"\\(\\frac{1}{2} + \\frac{1}{3} \\cdot \\frac{3}{4}\\) : on calcule d'abord \\(\\frac{1}{3} \\cdot \\frac{3}{4} = \\frac{1}{4}\\), puis \\(\\frac{1}{2} + \\frac{1}{4}\\).");
-RAPX.ch("sci",/^(produit|somme|quotient|calc-carre)$/,"calculer en notation scientifique.",["Produit ou quotient : les nombres devant ensemble, les puissances de 10 ensemble (on additionne ou on soustrait les exposants).",
-"Somme : on écrit d'abord les deux nombres avec le même exposant.","On remet le nombre devant entre 1 et 10."],"\\((2 \\cdot 10^3) \\cdot (4 \\cdot 10^5) = 8 \\cdot 10^8\\).");
-RAPX.ch("arith",/^(div-eucl|pralines|reste-kn)$/,"la division euclidienne.",["On écrit \\(a = b \\cdot q + r\\), avec un reste \\(0 \\le r \\lt b\\).","Le quotient \\(q\\) est la partie entière de \\(a : b\\) ; le reste vaut \\(r = a - b \\cdot q\\)."],
-"\\(47 = 6 \\cdot 7 + 5\\) : quotient 7, reste 5.");
-RAPX.ch("arith",/^irred/,"rendre une fraction irréductible.",["Cherche le PGDC du numérateur et du dénominateur (décomposition en facteurs premiers).","Divise les deux par ce PGDC."],"\\(\\frac{18}{24}\\) : PGDC 6, donc \\(\\frac{3}{4}\\).");
-RAPX.ch("vitesse",/-(ar|2t)$/,"la vitesse moyenne sur plusieurs trajets.",["Calcule la durée (\\(t = d : v\\)) ou la distance (\\(d = v \\cdot t\\)) de chaque partie.","Vitesse moyenne = distance totale divisée par la durée totale (ce n'est pas la moyenne des vitesses)."],
-"60 km à 60 km/h (1 h), puis 60 km à 30 km/h (2 h) : 120 km en 3 h, soit 40 km/h.");
-RAPX.ch("reduire",/^fractions/,"réduire des fractions littérales.",["Écris les fractions avec le même dénominateur (le plus petit multiple commun).","Additionne les numérateurs, puis réduis."],
-"\\(\\frac{x}{2} + \\frac{x}{3} = \\frac{3x}{6} + \\frac{2x}{6} = \\frac{5x}{6}\\).");
-RAPX.ch("eq1",/^(cas-zero|cas-aucune|cas-tous|impossible|indeterminee|cas-identite)$/,"aucune solution, ou tous les nombres ?",["Regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
-"Si les \\(x\\) disparaissent : une égalité fausse (\\(1 = 3\\)) donne « aucune » solution ; une égalité vraie (\\(0 = 0\\)) donne « tous » les nombres.","Sinon, c'est une équation ordinaire (\\(x = 0\\) est une vraie solution)."],
-"\\(2x + 1 = 2x + 3\\) donne \\(1 = 3\\) : aucune solution.");
-RAPX.ch("eq1",/^(carres1|carres-elimines|carres-simples|carres-deux|identites|carre-mots)$/,"des \\(x^2\\) qui s'éliminent.",["Développe chaque membre (identités remarquables comprises).","Les \\(x^2\\) des deux côtés s'annulent : il reste une équation du premier degré."],
-"\\(x(x + 2) = x^2 + 6\\) devient \\(x^2 + 2x = x^2 + 6\\), puis \\(2x = 6\\).");
-RAPX.ch("eq1",/^(moins-paren|parentheses|paren3)$/,"des parenthèses.",["Développe d'abord ; un « − » devant une parenthèse change le signe de chaque terme.","Puis regroupe les \\(x\\) d'un côté et les nombres de l'autre."],"\\(5 - (x - 3) = 5 - x + 3\\).");
-RAPX.ch("ineq",/^(fractions|ineq-frac2)$/,"une inéquation avec des fractions.",["Multiplie les deux membres par le dénominateur commun (positif : le sens ne change pas).","Puis isole \\(x\\) comme d'habitude (diviser par un négatif retourne le sens)."],
-"\\(\\frac{x}{2} - 1 \\lt \\frac{x}{3}\\) : on multiplie par 6, \\(3x - 6 \\lt 2x\\).");
-RAPX.ch("sysineq",/^double/,"une double inégalité.",["Fais la même opération sur les trois membres à la fois.","Diviser par un nombre négatif retourne les deux signes."],"\\(-1 \\le 2x + 1 \\lt 7\\) : \\(-2 \\le 2x \\lt 6\\), puis \\(-1 \\le x \\lt 3\\).");
-RAPX.ch("ineq2",/^(produit|compte-entiers|produit-signe)$/,"le tableau de signes d'un produit.",["Trouve le zéro de chaque facteur et place-les dans l'ordre.","Note le signe de chaque facteur dans chaque intervalle, puis la règle des signes donne celui du produit.",
-"Garde les intervalles qui conviennent (bornes comprises pour ≤ et ≥)."],"\\((x - 1)(x + 3)\\) : zéros \\(-3\\) et \\(1\\) ; le produit est négatif entre les deux.");
-RAPX.ch("trinfact",/^(double|carre-coef|double-coef|deux-fractions)$/,"factoriser avec une identité.",["Repère deux carrés : \\(a^2\\) et \\(b^2\\).","Vérifie le double produit \\(2ab\\) : \\(a^2 + 2ab + b^2 = (a + b)^2\\) ; une différence de carrés donne \\((a - b)(a + b)\\)."],
-"\\(x^2 + 10x + 25 = (x + 5)^2\\), car \\(2 \\cdot x \\cdot 5 = 10x\\).");
-RAPX.ch("absval",/^(image|calcul|preimage)$/,"calculer avec des valeurs absolues.",["\\(|a|\\) est la distance de \\(a\\) à 0 : \\(|-7| = 7\\), \\(|7| = 7\\).","Calcule d'abord ce qui est à l'intérieur des barres.","Préimages de \\(k > 0\\) par \\(|x|\\) : \\(k\\) et \\(-k\\)."],
-"\\(|3 - 10| = |-7| = 7\\).");
-RAPX.ch("ensembles",/^venn/,"un diagramme de Venn.",["Commence par le centre : ceux qui sont dans les deux.","Puis chaque partie seule : le total du groupe moins le centre.","Ceux qui ne sont dans aucun : le total moins tout le reste."],
-"20 font du foot, 15 du tennis, 5 les deux : 15 foot seulement, 10 tennis seulement.");
-RAPX.ch("affine",/^(coef-expr|type-fonction|trace-pente)$/,"lire la pente dans l'expression.",["Écris \\(f(x) = ax + b\\) : la pente est le coefficient de \\(x\\) (avec son signe), \\(b\\) le terme constant.","\\(b = 0\\) : linéaire ; \\(a = 0\\) : constante."],
-"\\(f(x) = 5 - 2x\\) : pente \\(-2\\), ordonnée à l'origine 5.");
-RAPX.ch("affine",/^(antecedent|f-sup-g-droites)$/,"préimage, comparaison.",["Préimage de \\(k\\) : résous \\(ax + b = k\\).","Comparer \\(f(x)\\) et \\(g(x)\\) : résous l'inéquation \\(f(x) \\le g(x)\\) comme une équation, en retournant le sens si tu divises par un négatif."],
-"\\(f(x) = 2x + 1\\), préimage de 7 : \\(2x + 1 = 7\\).");
-RAPX.ch("tabval",/^(lineaire-tableau|situation-coef|expr-tableau|pourcent)$/,"retrouver l'expression.",["Linéaire : \\(f(x) = a \\cdot x\\), avec \\(a = f(x) : x\\) (le même quotient dans tout le tableau).","Affine : \\(a\\) = différence des images divisée par la différence des \\(x\\) ; \\(b = f(0)\\)."],
-"\\(f(4) = 10\\) pour une fonction linéaire : \\(a = 10 : 4 = 2{,}5\\).");
-RAPX.ch("tabval",/^(antecedent|deux-antecedents|antecedent-hors)$/,"chercher une préimage.",["Une préimage de \\(k\\) est un nombre \\(x\\) tel que \\(f(x) = k\\) : résous cette équation (ou cherche \\(k\\) parmi les images).","Il peut y en avoir une, plusieurs ou aucune."],
-"\\(f(x) = 3x - 1\\), préimage de 8 : \\(3x - 1 = 8\\).");
-RAPX.ch("fctlec",/^type-(graphe|tableau)$/,"reconnaître le type d'une fonction.",["Graphique : droite par l'origine = linéaire ; autre droite = affine ; droite horizontale = constante ; parabole = quadratique.",
-"Tableau : quotient \\(f(x) : x\\) constant = linéaire ; images qui augmentent toujours de la même quantité (pas constant) = affine."],"");
-RAPX.ch("fimg",/^(ordonnee-origine|zeros-calcul|axes-triangle)$/,"zéros et ordonnée à l'origine.",["Ordonnée à l'origine : \\(f(0)\\).","Zéros : les solutions de \\(f(x) = 0\\) (un produit est nul si l'un des facteurs est nul).",
-"Les points sur les axes sont \\((0 \\,;\\, f(0))\\) et \\((\\text{zéro} \\,;\\, 0)\\)."],"\\(f(x) = (x - 2)(x + 5)\\) : \\(f(0) = -10\\).");
-RAPX.ch("pythrec",/^(repere|repere-rect2?|sommet-droit|repere-k)$/,"un triangle rectangle dans un repère ?",["Calcule le carré de chaque côté : \\(AB^2 = \\Delta x^2 + \\Delta y^2\\).","Réciproque de Pythagore : le plus grand carré est-il la somme des deux autres ?","L'angle droit est en face du plus grand côté."],
-"\\(O(0 \\,;\\, 0)\\), \\(P(3 \\,;\\, 0)\\), \\(Q(3 \\,;\\, 4)\\) : \\(9 + 16 = 25\\), rectangle en \\(P\\).");
-RAPX.ch("volcone",/^(conr-k|cyl-k|agrand-aire|agrand-inverse)$/,"agrandir ou réduire.",["Longueurs multipliées par \\(k\\) : aires par \\(k^2\\), volumes par \\(k^3\\).","Inversement, si le volume est multiplié par \\(m\\), les longueurs le sont par \\(\\sqrt[3]{m}\\)."],
-"longueurs \\(\\times 2\\) : aire \\(\\times 4\\), volume \\(\\times 8\\).");
+(function(){
+if(typeof VARX==="undefined")return;
+const pk=(a)=>a[Math.floor(R.rand()*a.length)],nz=(a,b)=>{let v;do v=R.int(a,b);while(!v);return v;};
 
 
 
+const V=["","x","x^2"],A=Math.abs,J=(a)=>[].concat(...a),neg=([c,d])=>[-c,d];
+const T=(L)=>L.map(([c,d],i)=>(c<0?(i?" - ":"-"):i?" + ":"")+(d?(A(c)===1?"":A(c))+V[d]:A(c))).join("");
+const P=(L)=>L.map(([c,d])=>(c<0?"-":"+")+A(c)+(d?"*"+V[d]:"")).join("").replace(/^\+/,"");
+const W=(bs)=>bs.map((b,i)=>{const k=b.k||[b.t[0][0],b.t[0][1]],ng=k[0]<0;return(ng?(i?" - ":"-"):i?" + ":"")+(b.k?(A(k[0])===1?"":A(k[0]))+V[k[1]]+"("+T(b.t)+")"+(b.u===2?"^2":b.u?"("+T(b.u)+")":""):T([[A(k[0]),k[1]]]));}).join("");
+const mul=(k,t)=>[k[0]*t[0],k[1]+t[1]];
+const ex=(b,er)=>{const k=b.k;if(!k)return b.t;
+if(b.u===2){const c=b.t[1][0];return[[1,2],...(er===1?[]:[[2*c,1]]),[er===2?-c*c:c*c,0]].map((t)=>mul(k,t));}
+if(b.u){const L=J(b.t.map((t)=>b.u.map((w)=>mul(t,w))));if(er===1)L.splice(2,1);return L.map((t)=>mul(k,t));}
+return b.t.map((t,i)=>(i&&er===1?t:mul(i&&er===2?[-k[0],k[1]]:k,t)));};
+const errs=(b)=>!b.k?[]:b.u===2?(b.t[1][0]<0?[1,2]:[1]):b.u?[1]:(A(b.k[0])!==1||b.k[1]?[1]:[]).concat(b.k[0]<0?[2]:[]);
+const exM=(b,er)=>M(W([b])+" = "+T(ex(b,0)))+(b.u===2?(er===1?" : il manque le double produit":" : le carré d'un nombre est positif"):b.u?" : chaque terme de la première parenthèse multiplie chaque terme de la seconde":" : "+M(T([b.k]))+" multiplie chaque terme"+(b.k[0]<0?", avec son signe":""));
+const fr=(v)=>{for(let d=1;d<=60;d++)if(A(v*d-Math.round(v*d))<1e-9)return frac(Math.round(v*d),d);return dec(v);};
+const MD=(k)=>"en divisant par "+M(k<0?"("+k+")":k)+", attention à la règle des signes";
+const WHY={d:"le développement est correct",t:"les "+M("x")+" sont passés à gauche, les nombres à droite, avec le bon signe",r:"on a regroupé les termes semblables, avec leur signe",s:"la réduction est correcte"};
 
-RAPX.ch("volcone",/^pyr-apo/,"la hauteur d'une pyramide à partir de l'apothème.",["\\(O\\) est le centre de la base, \\(M\\) le milieu d'un côté : \\(OM\\) vaut la moitié du côté.","Le triangle \\(SOM\\) est rectangle en \\(O\\) : \\(SO^2 = SM^2 - OM^2\\) (Pythagore). \\(SO\\) est la hauteur.","Volume : \\(V = \\frac{A_{\\text{base}} \\cdot h}{3}\\)."],
-"côté 20, apothème 26 : \\(OM = 10\\), \\(SO^2 = 676 - 100 = 576\\), \\(SO = 24\\).");
-RAPX.ch("volcone",/^(generatrice|conegen|rayon-depuis-g|coupe-axiale)$/,"rayon, hauteur et génératrice d'un cône.",["Le rayon \\(r\\), la hauteur \\(h\\) et la génératrice \\(g\\) forment un triangle rectangle (angle droit au centre de la base) : \\(g^2 = r^2 + h^2\\).","Il manque la hauteur ou le rayon : \\(h^2 = g^2 - r^2\\) (ou \\(r^2 = g^2 - h^2\\)), puis la racine.","Volume du cône : \\(V = \\frac{\\pi r^2 h}{3}\\).","Coupé par un plan qui contient son axe, le cône donne une section en triangle isocèle : base = diamètre, côtés = génératrices."],
-"\\(r = 9\\), \\(h = 40\\) : \\(g^2 = 81 + 1\\text{'}600 = 1\\text{'}681\\), \\(g = 41\\).");
+const chain=(Lb,Rb,e,o)=>{const L=[],Y=[];let n=0,ex0="",X=null,F=null;const ici=()=>++n===e;
+const all=Lb.concat(Rb),dev=(bs)=>J(bs.map((b)=>ex(b,ici0&&all.indexOf(b)===o[0]?o[1]:0)));let ici0=false;
+if(all.some((b)=>b.k)){ici0=ici();if(ici0)ex0=exM(all[o[0]],o[1]);}
+const Le=dev(Lb),Re=Rb?dev(Rb):null;if(all.some((b)=>b.k)){L.push(T(Le)+(Re?" = "+T(Re):""));Y.push("d");}
+if(Re){const lc=Le.filter((t)=>!t[1]),j=o[2]%lc.length,er=ici(),lft=Le.filter((t)=>t[1]).concat(Re.filter((t)=>t[1]).map(neg)),rgt=Re.filter((t)=>!t[1]).concat(lc.map((t,i)=>(er&&i===j?t:neg(t))));
+if(er)ex0=M(lc[j][0])+" change de côté sans changer de signe";L.push(T(lft)+" = "+T(rgt));Y.push("t");
+const er3=ici(),jj=1+(o[2]%(lft.length-1)),k=lft.reduce((s,t,i)=>s+(er3&&i===jj?-t[0]:t[0]),0),Rv=rgt.reduce((s,t)=>s+t[0],0);
+if(er3)ex0=M(T(lft)+" = "+T([[lft.reduce((s,t)=>s+t[0],0),1]]));if(!k)return null;L.push(T([[k,1]])+" = "+Rv);Y.push("s");
+const er4=ici();X=er4?(k<0?-Rv/ k:Rv-k):Rv/ k;if(er4)ex0=k<0?MD(k):"pour isoler "+M("x")+" dans "+M(k+"x")+", on divise par "+M(k)+", on ne soustrait pas";
+L.push("x = "+(er4&&k>0?Rv-k:fr(X)));Y.push("x");if(!Rv||(er4&&k===1))return null;}
+else{const G=[2,1,0].map((d)=>Le.filter((t)=>t[1]===d)),mv=J(G.map((g)=>g.slice(1))),er=ici(),w=mv[o[2]%Math.max(1,mv.length)];
+if(!mv.length)return null;const G2=G.map((g)=>g.map((t)=>(er&&t===w?neg(t):t)));if(er)ex0="en déplaçant "+M(T([w]))+", son signe a changé";
+L.push(T(J(G2)));Y.push("r");const er3=ici(),gs=G2.filter((g)=>g.length>1),g3=gs[o[2]%Math.max(1,gs.length)];
+if(!g3)return null;F=G2.map((g)=>[g.reduce((s,t,i)=>s+(er3&&g===g3&&i===1?-t[0]:t[0]),0),g.length?g[0][1]:0]).filter((t)=>t[0]);
+const s3=g3.reduce((s,t)=>s+t[0],0);if(er3)ex0=M(T(g3)+" = "+(s3?T([[s3,g3[0][1]]]):"0"));if(!F.length)return null;L.push(T(F));Y.push("s");}
+return{L,Y,ex:ex0,X,F};};
 
-RAPX.ch("volcone",/^section-forme$/,"la section d'un solide par un plan.",["Une boule coupée par un plan : la section est un disque.","Un cône ou un cylindre coupé parallèlement à sa base : un disque.","Un plan qui contient l'axe : un rectangle pour le cylindre, un triangle isocèle pour le cône."],
-"Cylindre de rayon \\(5\\) cm et de hauteur \\(3\\) cm coupé par son axe : rectangle de \\(10\\) cm sur \\(3\\) cm.");
-RAPX.ch("volcone",/^section-(rayon|distance)$/,"la section d'une boule par un plan.",["La section est un disque. Le centre de la boule, le centre de ce disque et un point de son bord forment un triangle rectangle.","\\(R^2 = d^2 + r^2\\) : \\(R\\) rayon de la boule, \\(d\\) distance du plan au centre, \\(r\\) rayon de la section."],
-"\\(R = 26\\), \\(d = 10\\) : \\(r^2 = 676 - 100 = 576\\), \\(r = 24\\).");
-RAPX.ch("pythfig",/^(conegen|conehaut)$/,"Pythagore dans un cône.",["Le rayon \\(r\\), la hauteur \\(h\\) et la génératrice \\(g\\) forment un triangle rectangle (angle droit au centre de la base) : \\(g^2 = r^2 + h^2\\).","Il manque la hauteur : \\(h^2 = g^2 - r^2\\), puis la racine."],
-"\\(r = 9\\), \\(g = 41\\) : \\(h^2 = 1\\text{'}681 - 81 = 1\\text{'}600\\), \\(h = 40\\).");
-RAPX.ch("simil",/^hom-/,"une homothétie dans un repère.",["De \\(C\\) vers l'image : on multiplie les écarts par \\(k\\) : \\(x' = x_C + k(x_A - x_C)\\), de même pour \\(y\\).","\\(k \\lt 0\\) : l'image est de l'autre côté de \\(C\\)."],
-"\\(C(1 \\,;\\, 1)\\), \\(A(3 \\,;\\, 2)\\), \\(k = 2\\) : \\(A'(5 \\,;\\, 3)\\).");
-RAPX.ch("exactes",/^(demi-equi|diag-rect|cube|carre-disque)$/,"valeurs exactes dans une figure.",["Demi-triangle équilatéral (30°–60°–90°) : le petit côté vaut la moitié de l'hypoténuse, l'autre côté le petit côté fois \\(\\sqrt{3}\\).",
-"Rectangle : Pythagore ; cube d'arête \\(a\\) : diagonale \\(a\\sqrt{3}\\).","Carré de côté \\(c\\) : cercle inscrit de rayon \\(\\frac{c}{2}\\), cercle circonscrit de rayon \\(\\frac{c\\sqrt{2}}{2}\\)."],"");
-RAPX.ch("trigrel",/^(complement-simple|complement-calc|simplifier|complementaire)$/,"angles complémentaires, simplifier.",["Les deux angles aigus d'un triangle rectangle sont complémentaires : \\(\\sin(90° - \\alpha) = \\cos \\alpha\\) et \\(\\cos(90° - \\alpha) = \\sin \\alpha\\).",
-"Pour simplifier : \\(\\sin^2 \\alpha + \\cos^2 \\alpha = 1\\) et \\(\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha}\\)."],"");
+const t1=(c,d)=>({t:[[c,d]]}),B=(k,a,p,kd=0)=>({k:[k,kd],t:[[a,1],[p,0]]});
+const SH={
+P:()=>[[B(R.int(2,6),1,nz(-9,9))],[t1(R.int(1,7),1),t1(nz(-40,40),0)]],
+M:()=>[[t1(R.int(2,15),0),B(-1,1,nz(-9,9))],[t1(R.int(2,5),1),t1(nz(-40,40),0)]],
+D:()=>[[t1(R.int(2,15),0),t1(-R.int(2,6),1)],[t1(R.int(1,6),1),t1(nz(-40,40),0)]],
+P2:()=>[[B(R.int(2,6),1,nz(-9,9)),B(-R.int(2,5),1,nz(-9,9))],[t1(R.int(1,6),1),t1(nz(-40,40),0)]],
+Q2:()=>[[t1(R.int(2,15),0),B(-1,R.int(2,5),nz(-9,9))],[B(R.int(2,5),1,nz(-9,9))]],
+distrib:()=>[[B(R.int(2,5),R.int(2,4),nz(-9,9)),B(-R.int(2,5),1,nz(-9,9))],null],
+reduire:()=>[[t1(R.int(3,9),1),B(-1,R.int(2,6),nz(-9,9)),t1(nz(-5,5),1),t1(nz(-9,9),0)],null],
+idrem:()=>[[{k:[1,0],t:[[1,1],[nz(-9,9),0]],u:2},B(-1,1,nz(-9,9),1)],null],
+distrib3:()=>[[{k:[1,0],t:[[R.int(2,4),1],[nz(-9,9),0]],u:[[1,1],[nz(-9,9),0]]},B(-R.int(2,5),1,nz(-9,9))],null],
+};
+const VERB={eq1:"résout",distrib:"développe et réduit",reduire:"réduit",idrem:"développe et réduit"};
 
-RAPX.ch("angles",/^justif-/,"justifier une étape.",["Une égalité d'angles se justifie par une propriété précise (angles alternes-internes avec des droites PARALLÈLES, angle inscrit, triangle isocèle…), jamais par « ça se voit ».","Vérifie que l'hypothèse de la propriété est donnée dans l'énoncé (droites parallèles, longueurs égales, diamètre…).","Dans une chaîne de calculs, contrôle chaque étape : la première étape sans justification valable est l'erreur."],"angles alternes-internes égaux seulement si les droites sont parallèles.");
+const lf=(id,sh,n3)=>{for(let it=0;it<600;it++){
+const[Lb,Rb]=SH[sh](),all=Lb.concat(Rb||[]),op=J(all.map((b,i)=>errs(b).map((v)=>[i,v]))),o=(op.length?pk(op):[0,0]).concat(R.int(0,5));
+const ok=chain(Lb,Rb,0,o);if(!ok)continue;const n=ok.L.length,e=R.int(1,n),ko=chain(Lb,Rb,e,o);if(!ko)continue;
+if(ko.L.some((l,i)=>(i&&l===ko.L[i-1])||l===ok.L[i]&&i+1===e)||ok.L.some((l,i)=>i&&l===ok.L[i-1]))continue;
+const eq=!!Rb,st=W(Lb)+(eq?" = "+W(Rb):""),good=eq?ok.X:ok.F;
+if(eq?!Number.isInteger(good)&&!n3||A(good)<1.5||A(good)>15||A(ko.X-good)<1e-9||!isFinite(ko.X):P(ko.F)===P(good))continue;
+const nm=pk(["Lina","Noé","Inès","Yanis","Mia","Sam","Léa","Tom"]),bon=eq?M("x = "+fr(good)):M("A = "+T(good));
+const intro=nm+" "+VERB[id]+" "+M(eq?st:"A = "+st)+" :"+ko.L.map((l,i)=>"<br>("+(i+1)+")&nbsp; "+M(eq?l:"= "+l)).join("");
+const errL="La ligne ("+e+") est fausse : "+ko.ex+".",spe=eq?{kind:"value",value:good}:{kind:"expr",expr:P(good),form:"reduced"};
+const tr=ok.Y.map((y,j)=>j+1).filter((j)=>j!==e).map((j)=>TRAP(j,j>e?"La ligne ("+j+") découle correctement de la ligne d'avant : l'erreur est plus haut.":"La ligne ("+j+") est juste : "+WHY[ok.Y[j-1]]+". L'erreur est plus bas."));
+const gl={ask:"Numéro de la première ligne fausse ?",spec:{kind:"value",value:e},sol:errL,traps:tr},gb={ask:(eq?"La bonne solution : "+M("x = \\ ?"):"Développe et réduis toi-même "+M("A")+" :"),spec:spe,sol:bon+"."};
+const q=n3?{q:intro+"<br>Trouve la première ligne fausse, puis "+(eq?"donne la bonne solution : "+M("x = \\ ?"):"écris "+M("A")+" développée et réduite."),spec:spe,
+traps:[eq?TRAP(ko.X,""):{e:P(ko.F)}].map((t)=>Object.assign(t,{m:"C'est le résultat de "+nm+" : son calcul contient une erreur. Trouve la première ligne fausse et reprends à partir d'elle."}))}
+:{q:intro+"<br>Quelle est la première ligne fausse ? Écris son numéro.",spec:{kind:"value",value:e},choix:n,traps:tr};
+return Object.assign(q,{sol:errL+" Bon résultat : "+bon+"."+(n3?"":" Première ligne fausse : ("+e+")."),ctx:"ligne-fausse",shownOk:true,hint:"Contrôle chaque ligne à partir de celle d'avant : quelle opération a été faite, et est-elle juste ?",guide:n3?[gl,gb]:[gb,gl]});
+}return null;};
+const P1=(globalThis.PILOTE1=globalThis.PILOTE1||{});P1.lf=lf;
+
+const add=(id,lv,g,fs)=>{const L=VARX[id]&&VARX[id][lv];if(L)L.forEach((f,i)=>{if(!f.only||!f.co||!f.co.includes(g))return;
+const w=()=>{const p=typeof Engine!=="undefined"&&Engine.curProf;if(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===g){const r=R.rand();for(const[pp,mk]of fs)if(r<pp){const q=mk();if(q){q.co=[g];return q;}break;}}return f();};
+L[i]=Object.assign(w,f);});};
+for(const g of[10,11]){
+add("eq1",2,g,[[0.12,()=>lf("eq1",pk(["P","M","D"]))]]);
+add("eq1",3,g,[[0.12,()=>lf("eq1",pk(["P2","Q2"]),true)]]);
+add("distrib",2,g,[[0.12,()=>lf("distrib","distrib")]]);
+add("distrib",3,g,[[0.12,()=>lf("distrib","distrib3",true)]]);
+add("reduire",2,g,[[0.12,()=>lf("reduire","reduire")]]);
+}
+add("idrem",2,11,[[0.12,()=>lf("idrem","idrem")]]);
+
+
+const TA=(globalThis.P1TECH=globalThis.P1TECH||((gs,id,re,cx)=>{if(typeof TECH==="undefined")return;const d0=Object.getOwnPropertyDescriptor(TECH,id),prev=()=>(d0?(d0.get?d0.get.call(TECH):d0.value):undefined);
+Object.defineProperty(TECH,id,{configurable:true,enumerable:true,get:()=>{const T=prev(),p=typeof state!=="undefined"&&state&&state.profile;if(!Array.isArray(T)||!p||p.system!=="CH"||p.track==="mp"||!gs.includes(p.grade))return T;
+const k=T.findIndex((t)=>re.test(t[0]));return k<0||T[k][1].includes(cx)?T:T.map((t,j)=>(j===k?[t[0],t[1].concat(cx)]:t));},
+set:(v)=>Object.defineProperty(TECH,id,{value:v,writable:true,configurable:true,enumerable:true})});}));
+TA([10],"eq1",/parenthèses/,"ligne-fausse");TA([11],"eq1",/erreur/,"ligne-fausse");
+TA([10],"distrib",/puis réduire/,"ligne-fausse");TA([11],"distrib",/somme de produits/,"ligne-fausse");TA([10],"reduire",/une lettre/,"ligne-fausse");
+})();
 

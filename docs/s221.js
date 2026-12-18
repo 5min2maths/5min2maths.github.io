@@ -1,80 +1,126 @@
 
 (function(){
-if(typeof FRCH11==="undefined")return;
-const{r6,fS,QN,QR,QX,QSet,QP,GR,pk,ri,TR,N,NP,sg,sh,L11,T11,C11,prof11,fx,C11q,HORS11,ST11,horsFR11,okId,FN11,add,pool,hit,old,gen,V,VF,VR,VS,VP,choose,own,__reg}=FRCH11;
-const __L0=new Set(Object.keys(L11)),__T0=new Set(Object.keys(T11));
-
-own("eq2disc",{1:[old("eq2disc",1,["nb-solutions"]),old("eq2disc",1,["delta","delta-negatif"]),old("eq2disc",1,["formule-entiers"]),old("eq2disc",1,["ramener1"])],
-2:[old("eq2disc",2,["delta-nul"]),old("eq2disc",2,["formule-a"]),old("eq2disc",2,["parametre-b"]),old("eq2disc",2,["ramener"]),old("eq2disc",3,["viete"])],
-3:[old("eq2disc",3,["developper"]),old("eq2disc",3,["parametre-a","parametre"]),old("eq2disc",3,["viete"]),old("eq2disc",3,["racines-a","racines"]),old("eq2disc",3,["autre-solution"])]},
-[["Discriminant, nombre de solutions",["nb-solutions","delta","delta-negatif","delta-nul"]],["Résoudre avec les formules (discriminant)",["formule-entiers","formule-a","racines","racines-a"]],["Se ramener à ax² + bx + c = 0",["ramener1","ramener","developper"]],["Paramètre ; somme et produit des racines",["parametre-b","parametre-a","parametre","viete","autre-solution"]]],
-["Discriminant, nombre de solutions, résoudre (racines entières), ramener à 0","Racine double, a ≠ 1, paramètre, ramener à 0, somme et produit des racines","Développer d'abord, paramètre, somme et produit, racines non entières, autre racine"]);
-own("eq2fact",{1:[old("eq2fact",1,["direct","direct-plus","direct-frac"]),old("eq2fact",1,["evidence"]),old("eq2fact",1,["diffcarres1"]),old("eq2fact",1,["trinome-simple"])],
-2:[old("eq2fact",2,["evidence-frac"]),old("eq2fact",2,["ramener-zero"]),old("eq2fact",2,["methode"]),old("eq2fact",2,["carre-egal","carre-parfait"]),old("eq2fact",2,["trinome"])],
-3:[old("eq2fact",3,["facteur-num","facteur-commun"]),old("eq2fact",3,["carres-egaux"]),old("eq2fact",3,["carre-desordre"]),old("eq2fact",3,["frac-coef"]),old("eq2fact",3,["erreur"])]},
-[["Facteur commun, racine évidente",["direct","direct-plus","direct-frac","evidence","evidence-frac","facteur-commun","facteur-num"]],["Identités remarquables (a² − b², carré parfait)",["diffcarres1","carre-egal","carre-parfait","carres-egaux","carre-desordre"]],["Trinôme : racines par somme et produit",["trinome-simple","trinome","methode","frac-coef"]],["Ramener à 0 ; repérer une erreur",["ramener-zero","erreur"]]],
-["Factorisation directe, racine évidente, a² − b², trinôme (somme et produit)","Racine évidente fractionnaire, ramener à 0, méthode, carrés, trinôme","Facteur commun, carrés égaux, carré dans le désordre, coefficients fractionnaires, erreur"]);
-own("f2",{1:[old("f2",1,["zeros-lus"]),old("f2",1,["zeros"]),old("f2",1,["sommet-lu","ordonnee"]),old("f2",1,["sommet-canon"]),old("f2",2,["min","max"])],
-2:[old("f2",2,["max","min"]),old("f2",2,["canonique-lue"]),old("f2",2,["erreur"]),old("f2",2,["equation-a"]),old("f2",2,["axe-sym"]),old("f2",2,["sommet-dev"])],
-3:[old("f2",3,["zeros-sommet"]),old("f2",3,["a-sommet-point"]),old("f2",3,["sommet-frac"]),old("f2",3,["tangent-axe"]),old("f2",3,["a-zeros-f0"])]},
-[["Lire racines, sommet, ordonnée à l'origine",["zeros-lus","ordonnee","sommet-lu","canonique-lue"]],["Calculer racines et sommet (forme canonique, −b/2a)",["zeros","sommet-canon","sommet-dev","axe-sym","sommet-frac","zeros-sommet"]],["Extremum et allure selon le signe de a",["max","min","tangent-axe","erreur"]],["Retrouver l'expression (coefficient a)",["equation-a","a-sommet-point","a-zeros-f0"]]],
-["Racines lues ou calculées, sommet, ordonnée à l'origine, minimum ou maximum","Extremum, forme canonique lue, axe de symétrie, sommet par −b/2a, coefficient a, erreur","Sommet à partir des racines, a par le sommet et un point, parabole tangente à l'axe"]);
-own("f2formes",{1:[old("f2formes",1,["lire-k"]),old("f2formes",1,["lire-h"]),old("f2formes",1,["canon-dev"]),old("f2formes",2,["fact-sommet"]),old("f2",1,["sommet-canon"])],
-2:[old("f2formes",2,["fact-k"]),old("f2formes",2,["dev-k-a"]),old("f2formes",2,["fact-sommet"]),old("f2formes",3,["canon-couple"]),old("f2",2,["canonique-lue"]),old("f2",2,["axe-sym"]),old("f2formes",1,["canon-dev"])],
-3:[old("f2formes",3,["canon-zeros"]),old("f2formes",3,["fact-dev"]),old("f2formes",3,["canon-couple"]),old("f2formes",2,["dev-k-a"]),old("f2",3,["sommet-frac"]),old("f2formes",2,["fact-sommet"]),old("f2formes",2,["fact-k"])]},
-[["Sommet : lire ou calculer la forme canonique",["lire-k","lire-h","sommet-canon","canonique-lue","sommet-frac","axe-sym"]],["Passer d'une forme à l'autre (développer, factoriser)",["canon-dev","dev-k-a","fact-dev","fact-k"]],["Choisir la forme adaptée (racines, sommet)",["fact-sommet","canon-zeros","canon-couple"]]],
-["Lire h et k dans a(x − h)² + k, développer, sommet par la forme factorisée","Passer de la forme factorisée à k, forme développée, choisir la forme","Racines à partir de la forme canonique, développer la forme factorisée, sommet fractionnaire"]);
-const nbCommuns=(lv)=>()=>{const t=ri(0,2),m=R.nz(-3,3),p=ri(-4,4);let B,C;
-if(t===2){const x1=ri(-4,3),x2=x1+ri(1,lv===1?4:6);B=-(x1+x2);C=x1*x2;}else if(t===1){const h=R.nz(-4,4);B=-2*h;C=h*h;}else{const h=R.nz(-3,3);B=-2*h;C=h*h+ri(1,5);}
-const b=m+B,c=p+C,D=B*B-4*C;if(b===0||c===0)return null;
-const F="x^2"+(b?(b<0?" - ":" + ")+(Math.abs(b)===1?"":Math.abs(b))+"x":"")+sg(c),G=(m===1?"":m===-1?"-":m)+"x"+(p?sg(p):"");
-return choose("Combien de points communs ont la parabole d'équation "+M("y = "+F)+" et la droite d'équation "+M("y = "+G)+" ?",[["aucun",t===0,"Calcule le discriminant de l'équation obtenue en égalant les deux expressions."],["un seul",t===1,"Le discriminant n'est pas nul."],["deux",t===2,"Le signe du discriminant décide."]],
-"On résout "+M(F+" = "+G)+", soit "+M("x^2"+(B?(B<0?" - ":" + ")+(Math.abs(B)===1?"":Math.abs(B))+"x":"")+(C?sg(C):"")+" = 0")+" : "+M("\\Delta = "+D)+(D>0?" > 0, deux points communs.":D===0?", un seul point commun (la droite est tangente).":" < 0, aucun point commun."),"nb-communs",
-[GR("Discriminant de l'équation "+M(F+" = "+G)+" ?",D,M("\\Delta = "+D)+".")]);};
-own("inter",{1:[old("inter",1,["deux-droites-graphe","point"]),old("inter",1,["x2-droite"]),old("inter",1,["horizontale"]),old("inter",1,["deux-droites"]),nbCommuns(1)],
-2:[old("inter",2,["general"]),old("inter",2,["point-droite"]),old("inter",2,["delta"]),nbCommuns(2),old("inter",3,["coef-a"]),old("inter",3,["distance"])],
-3:[old("inter",3,["coef-a"]),old("inter",3,["tangente-h"]),old("inter",3,["distance"]),old("inter",2,["general"]),old("inter",2,["point-droite"])]},
-[["Lire graphiquement des points d'intersection",["deux-droites-graphe","point"]],["Résoudre f(x) = g(x) par le calcul",["deux-droites","x2-droite","horizontale","general","point-droite"]],["Nombre de points communs, tangence, paramètre",["delta","nb-communs","coef-a","tangente-h"]],["Écart vertical entre deux courbes (optimisation)",["distance"]]],
-["Point d'intersection lu, parabole et droite, droite horizontale, nombre de points communs","Parabole et droite (calcul), point commun connu, discriminant, paramètre","Paramètre, tangente horizontale, écart maximal entre deux courbes"]);
-own("ineq2",{1:[old("ineq2",1,["diff-carres"]),old("ineq2",1,["produit"]),old("ineq2",1,["carre-borne"]),old("ineq2",2,["coef-a"])],
-2:[old("ineq2",2,["carre-parfait"]),old("ineq2",2,["delta-negatif"]),old("ineq2",2,["coef-a"]),old("ineq2",2,["erreur"]),old("ineq2",3,["f-g"])],
-3:[old("ineq2",3,["f-g"]),old("ineq2",3,["rectangle"]),old("ineq2",3,["compte-entiers"]),old("ineq2",2,["delta-negatif"]),old("ineq2",2,["carre-parfait"])]},
-[["Signe d'un produit, d'une différence de carrés",["produit","diff-carres"]],["Inéquations x² ≤ k, carré parfait",["carre-borne","carre-parfait"]],["ax² + bx + c ≥ 0 : racines puis signe de a",["coef-a","delta-negatif","erreur"]],["Problèmes (comparer deux courbes, aire, entiers)",["f-g","rectangle","compte-entiers"]]],
-["Signe d'un produit factorisé, x² − 9 < 0, x² ≥ k, trinôme de coefficient a ≠ 1","Carré parfait, discriminant négatif, signe de a, erreur, comparer deux courbes","Comparer deux courbes, aire d'un rectangle, nombre d'entiers solutions"]);
-own("trinfact",{1:[old("trinfact",1,["zeros"]),old("trinfact",1,["double"]),old("trinfact",1,["unitaire"]),old("trinfact",2,["reconstruire"]),old("trinfact",2,["coef-a"])],
-2:[old("trinfact",2,["zero-fraction"]),old("trinfact",2,["reconstruire"]),old("trinfact",2,["coef-a"]),old("trinfact",3,["discriminant"])],
-3:[old("trinfact",3,["deux-fractions"]),old("trinfact",3,["double-coef"]),old("trinfact",3,["discriminant"]),old("trinfact",2,["reconstruire"])]},
-[["Factoriser à partir des racines (a = 1)",["zeros","unitaire","double"]],["Coefficient a ≠ 1, racines fractionnaires",["coef-a","zero-fraction","deux-fractions","double-coef"]],["Trinôme qui s'annule en deux réels donnés",["reconstruire"]],["Factoriser avec le discriminant",["discriminant"]]],
-["a(x − x₁)(x − x₂) avec a = 1, racine double, trinôme de racines données, a ≠ 1","Racine fractionnaire, trinôme de racines données, a ≠ 1, discriminant","Deux racines fractionnaires, racine double avec a ≠ 1, discriminant"]);
-own("optim",{1:[gen("optim",1,"sommet-x"),old("f2",1,["sommet-canon"]),old("optim",2,["cout"]),old("optim",2,["recette"]),old("optim",3,["rect"])],
-2:[old("optim",2,["jet","vertical"]),old("optim",2,["benefice"]),old("optim",2,["cout"]),old("optim",2,["recette"]),old("optim",3,["nombres"]),old("f2",3,["sommet-frac"])],
-3:[old("optim",3,["rect"]),old("optim",3,["verger"]),old("optim",3,["nombres"]),old("optim",3,["prix"]),old("optim",2,["benefice"]),old("f2",3,["sommet-frac"])]},
-[["Extremum d'un trinôme (abscisse du sommet)",["sommet-x","sommet-canon","sommet-frac"]],["Problèmes concrets : hauteur, coût, recette, bénéfice",["jet","vertical","benefice","cout","recette"]],["Modéliser puis optimiser (aire, produit, prix)",["rect","verger","nombres","prix"]]],
-["Abscisse du sommet, coût minimal, recette maximale, enclos","Hauteur maximale, bénéfice, coût, recette, produit minimal","Enclos, rendement d'une serre, produit minimal, prix optimal"]);
+if(typeof FRCH10==="undefined")return;
+const{r6,fS,QN,QR,QX,QSet,QS,GR,pk,ri,TR,gcd,lcm,N,NP,D,Fr,FrS,U,PC,sh,fac,sg,L10,T10,C10,prof10,C10q,HORS10,ST10,horsFR10,okId,FN10,add,pool,hit,old,gen,V,VF,VR,VX,VS,choose,own,ctxOf,frCmp,irred10,sci10,ogSci,VRAI,vrais,P10,nOf,SCIT,ogErr,OGQ,near,ogQuot,TAILLE,ogRatio,FERMI,ogFermi,ogCtrl,SPEED1,DEBIT,MASSE,sansCH,opDiff,ecrMult,divFrac,axFrac,aSurX,PHYS,phys10,vnQuot,vnRac,vnPi,SCIF,vnSci,__reg}=FRCH10;
+const __L0=new Set(Object.keys(L10)),__T0=new Set(Object.keys(T10));
 
 
-own("suitedef",{1:[old("suitedef",1,["explicite"]),old("suitedef",1,["recurrence"]),old("suitedef",1,["puissance","explicite-quotient"]),old("suitedef",2,["difference"]),old("suitedef",2,["motif"])],
-2:[old("suitedef",2,["asso","cerfs","mediatheque"]),old("suitedef",2,["difference"]),old("suitedef",2,["motif"]),old("suitedef",2,["recurrence-n"]),old("suitedef",3,["conjecture-limite"])],
-3:[old("suitedef",3,["algo-seuil"]),old("suitedef",3,["sens-variation"]),old("suitedef",3,["conjecture-limite"]),old("suitedef",3,["point-fixe"]),old("suitedef",2,["asso","cerfs","mediatheque"])]},
-[["Calculer des termes (explicite, récurrence)",["puissance","explicite-quotient","explicite","recurrence","recurrence-n"]],["Modéliser : motif, situation concrète",["motif","asso","cerfs","mediatheque"]],["Sens de variation (signe de u(n + 1) − u(n))",["difference","sens-variation"]],["Algorithme de seuil, limite conjecturée",["algo-seuil","conjecture-limite","point-fixe"]]],
-["Terme d'une suite explicite ou récurrente, motif, signe de u(n + 1) − u(n)","Modéliser une situation, motif, sens de variation, terme de rang n, limite conjecturée","Seuil par un algorithme, sens de variation, limite conjecturée, point fixe"]);
-own("suitearith",{1:[old("suitearith",1,["u1-r","u0-r"]),old("suitearith",1,["deux-termes"]),old("suitearith",1,["graphique"]),old("suitearith",2,["plante","club","livret"])],
-2:[old("suitearith",2,["rang"]),old("suitearith",2,["plante","club","livret"]),old("suitearith",2,["u0-deux-termes"]),old("suitearith",2,["formule-u1","formule-u0"])],
-3:[old("suitearith",3,["forfaits","forfait"]),old("suitearith",3,["systeme"]),old("suitearith",3,["stock","citerne"]),old("suitearith",2,["rang"])]},
-[["Terme général u(n) = u(0) + nr",["u1-r","u0-r","formule-u1","formule-u0","rang"]],["Retrouver la raison, le premier terme",["deux-termes","u0-deux-termes","systeme","graphique"]],["Modéliser une croissance linéaire",["plante","club","livret","forfaits","forfait","stock","citerne"]]],
-["Terme de rang n, raison par deux termes, lecture graphique, modèle linéaire","Rang d'un terme, modèle linéaire, premier terme et raison, formule explicite","Comparer deux forfaits, deux termes donnés, stock qui baisse, rang"]);
-own("suitegeo",{1:[old("suitegeo",1,["u1-q","u0-q"]),old("suitegeo",1,["taux-raison"]),old("suitegeo",1,["retour-u0"]),old("suitegeo",2,["capital"])],
-2:[old("suitegeo",2,["formule-geo"]),old("suitegeo",2,["q-deux-termes"]),old("suitegeo",2,["medicament","radio"]),old("suitegeo",2,["capital","decote"])],
-3:[old("suitegeo",3,["u0-q-positive"]),old("suitegeo",3,["placements"]),old("suitegeo",3,["commune","glacier","lac"]),old("suitegeo",2,["q-deux-termes"]),old("suitegeo",2,["formule-geo"])]},
-[["Terme général u(n) = u(0) × qⁿ",["u1-q","u0-q","retour-u0","formule-geo"]],["Raison : taux d'évolution, deux termes",["taux-raison","q-deux-termes","u0-q-positive"]],["Modéliser une croissance ou décroissance à taux constant",["medicament","radio","capital","decote","commune","placements","glacier","lac"]]],
-["Terme de rang n, raison à partir d'un taux, retrouver u(0), capital","Formule explicite, raison par deux termes, médicament, décote","Raison positive par deux termes, comparer deux placements, évolution d'une population"]);
-own("suitesomme",{1:[old("suitesomme",1,["somme-arith"]),old("suitesomme",1,["gauss"]),old("suitesomme",1,["somme-puissances"]),old("suitesomme",2,["pairs","impairs"])],
-2:[old("suitesomme",2,["impairs","pairs"]),old("suitesomme",2,["somme-partielle"]),old("suitesomme",2,["message","chaine"]),old("suitesomme",2,["amphi","canettes"]),old("suitesomme",3,["gauss-inverse"])],
-3:[old("suitesomme",3,["echiquier"]),old("suitesomme",3,["gauss-inverse"]),old("suitesomme",3,["versements"]),old("suitesomme",2,["amphi","canettes"])]},
-[["Somme 1 + 2 + … + n",["gauss","gauss-inverse"]],["Somme de termes consécutifs d'une suite arithmétique",["somme-arith","pairs","impairs","somme-partielle","amphi","canettes"]],["Somme de termes d'une suite géométrique (1 + q + … + qⁿ)",["somme-puissances","message","chaine","echiquier","versements"]]],
-["1 + 2 + … + n, somme de termes arithmétiques, 1 + 2 + 4 + … + 2ⁿ","Nombres pairs ou impairs, somme partielle, chaîne de messages, amphithéâtre","Échiquier, retrouver n, versements"]);
+const GRP=[["des élèves d'un lycée","élèves","sont internes"],["des adhérents d'un club","adhérents","font de la compétition"],["des habitants d'un village","habitants","ont plus de 60 ans"],["des spectateurs d'un concert","spectateurs","sont venus en train"]];
+const pcPartie=(lv)=>()=>{const[g,w,v]=pk(GRP),p=pk(lv===1?[10,20,25,50,75]:lv===2?[12,15,35,45,64]:[2.5,12.5,17.5,37.5]),T=pk(lv===1?[40,80,120,200,360]:[240,360,480,520,840,1200]),x=r6((p*T)/ 100);if(!Number.isInteger(x))return null;
+return V(M(PC(p))+" "+g+" "+v+". Il y a "+M(N(T))+" "+w+" en tout. Combien d'entre eux "+v+" ?",x,M(PC(p)+" \\text{ de } "+N(T)+" = \\frac{"+N(p)+"}{100} \\times "+N(T)+" = "+N(x))+".","pc-partie",
+[GR("Proportion en écriture décimale ?",p/ 100,M(N(p/ 100))+".")],[TR(r6(T/ p),"On multiplie le total par la proportion "+N(p/ 100).replace("{,}",",")+".")]);};
+const pcProp=(lv)=>()=>{const T=pk([20,25,40,50,80,125,200,250]),p=pk(lv===1?[10,20,30,40,60,75,80]:[12,28,36,44,52,64,88]),x=r6((p*T)/ 100);if(!Number.isInteger(x)||x===0)return null;const[g,w]=pk(GRP);
+const t=lv===3?2:pk([0,1]);
+if(t===0)return V("Dans un groupe de "+M(N(T))+" "+w+", "+M(N(x))+" ont répondu « oui ». Quelle proportion (en %) cela représente-t-il ?",p,M("\\frac{"+N(x)+"}{"+N(T)+"} = "+N(p/ 100)+" = "+PC(p))+".","pc-prop",[GR("Proportion en écriture décimale ?",p/ 100,M(N(p/ 100))+".")],[TR(r6(T/ x),"La proportion est partie ÷ total, pas total ÷ partie."),TR(p/ 100,"Donne la proportion en %, pas en écriture décimale.")]);
+if(t===1)return VF("Dans un groupe de "+M(N(T))+" "+w+", "+M(N(x))+" ont répondu « oui ». Écris cette proportion sous forme de fraction irréductible.",x/ T,M("\\frac{"+N(x)+"}{"+N(T)+"} = "+FrS(x,T))+".","pc-prop",[GR("Plus grand diviseur commun de "+x+" et "+T+" ?",gcd(x,T),gcd(x,T)+".")],[TR(T/ x,"Partie sur total.")]);
+const a=pk([0.4,0.6,0.25,0.75]),b=pk([0.3,0.5,0.2]);return V("Dans un lycée, "+M(PC(r6(a*100)))+" des élèves sont en seconde, et "+M(PC(r6(b*100)))+" des élèves de seconde font de l'allemand. Quelle proportion (en %) des élèves du lycée sont en seconde et font de l'allemand ?",r6(a*b*100),"Proportion d'une proportion : "+M(N(a)+" \\times "+N(b)+" = "+N(r6(a*b))+" = "+PC(r6(a*b*100)))+".","pc-prop-prop",[GR("Proportion d'une proportion : on multiplie. "+M(N(a)+" \\times "+N(b))+" = ?",r6(a*b),M(N(r6(a*b)))+".")],[TR(r6((a+b)*100),"Les proportions se multiplient, elles ne s'additionnent pas.")]);};
+const pcTout=(lv)=>()=>{const p=pk(lv===1?[10,20,25,50]:[12,15,30,35,40,60]),T=pk([60,80,120,140,200,240,300]),x=r6((p*T)/ 100);if(!Number.isInteger(x))return null;
+return V("Les "+M(N(x))+" élèves qui font du latin représentent "+M(PC(p))+" des élèves de seconde d'un lycée. Combien d'élèves de seconde y a-t-il ?",T,M(N(p/ 100)+" \\times T = "+N(x))+", donc "+M("T = "+N(x)+" \\div "+N(p/ 100)+" = "+N(T))+".","pc-tout",
+[GR("Combien d'élèves représente 1 % ?",r6(x/ p),M(N(x)+" \\div "+p+" = "+N(r6(x/ p)))+".")],[TR(r6((x*p)/ 100),"Ici on connaît la partie : on cherche le tout, on divise par la proportion.")]);};
 
-Object.assign(FRCH11,{nbCommuns});
-__reg(Object.keys(L11).filter((k)=>!__L0.has(k)),Object.keys(T11).filter((k)=>!__T0.has(k)));
+
+const MIX=[["élèves d'un lycée","filles","garçons","font partie de l'association sportive"],["salariés d'une entreprise","cadres","employés","viennent au travail à vélo"],["spectateurs d'un festival","Lyonnais","visiteurs venus d'ailleurs","ont acheté un pass trois jours"],["adhérents d'une médiathèque","adultes","jeunes","empruntent des BD"]];
+const pcMix=(lv)=>()=>{const[pop,A,B,act]=pk(MIX),a=pk([40,45,55,60,70]),pa=pk([10,20,25,30,40]),pb=pk([15,35,45,50,60]);if(pa===pb)return null;
+const tot=r6((a*pa+(100-a)*pb)/ 100);if(!Number.isInteger(lv===2?r6(tot*10):tot))return null;
+if(lv===2)return V("Parmi les "+pop+", "+M(PC(a))+" sont des "+A+" et les autres des "+B+". "+M(PC(pa))+" des "+A+" et "+M(PC(pb))+" des "+B+" "+act+". Quelle proportion (en %) de l'ensemble "+act+" ?",tot,
+M(N(a/ 100)+" \\times "+N(pa/ 100)+" + "+N((100-a)/ 100)+" \\times "+N(pb/ 100)+" = "+N(tot/ 100)+" = "+PC(tot))+".","pc-mix",
+[GR("Part de l'ensemble formée des "+A+" qui "+act+" (en %) ?",r6((a*pa)/ 100),M(N(a/ 100)+" \\times "+PC(pa)+" = "+PC(r6((a*pa)/ 100)))+"."),GR("Même chose pour les "+B+" (en %) ?",r6(((100-a)*pb)/ 100),M(N((100-a)/ 100)+" \\times "+PC(pb)+" = "+PC(r6(((100-a)*pb)/ 100)))+".")],
+[TR((pa+pb)/ 2,"Les deux groupes n'ont pas le même effectif : pondère par leurs proportions."),TR(pa+pb,"On n'additionne pas des pourcentages de groupes différents.")]);
+return V("Parmi les "+pop+", "+M(PC(a))+" sont des "+A+" et les autres des "+B+". En tout, "+M(PC(tot))+" de l'ensemble "+act+", dont "+M(PC(pa))+" des "+A+". Quel pourcentage des "+B+" "+act+" ?",pb,
+M(N(a/ 100)+" \\times "+N(pa/ 100)+" + "+N((100-a)/ 100)+" \\times p = "+N(tot/ 100))+" donne "+M("p = \\dfrac{"+N(tot/ 100)+" - "+N(r6((a*pa)/ 10000))+"}{"+N((100-a)/ 100)+"} = "+N(pb/ 100))+", soit "+M(PC(pb))+".","pc-mix-inv",
+[GR("Part de l'ensemble formée des "+A+" qui "+act+" (en %) : "+M(PC(pa)+" \\times "+PC(a))+" = ?",r6((a*pa)/ 100),PC(r6((a*pa)/ 100))+"."),GR("Il reste "+M(PC(r6(tot-(a*pa)/ 100)))+" de l'ensemble pour les "+B+", qui font "+M(PC(100-a))+" de l'ensemble. Proportion parmi les "+B+" (en %) ?",pb,M(Fr(N(r6(tot-(a*pa)/ 100)),100-a)+" = "+PC(pb))+".")],
+[TR(r6(tot-pa),"On ne soustrait pas des pourcentages de groupes différents."),TR(r6(tot-(a*pa)/ 100),"C'est une proportion de l'ensemble : divise par la part des "+B+".")]);};
+own("pct",{1:[pcPartie(1),pcProp(1),pcTout(1),gen("pct",1,"pc-evol"),old("pct",1,["erreur"])],
+2:[pcProp(3),pcTout(2),pcMix(2),gen("pct",3,"pc-depart"),old("pct",2,["erreur"])],
+3:[pcMix(3),pcMix(2),pcTout(3),gen("pct",3,"pc-depart"),pcPartie(3)]},
+[["Appliquer une proportion (partie connaissant le tout)",["pc-partie","pc-evol"]],["Calculer et exprimer une proportion (décimal, fraction, %)",["pc-prop","pc-prop-prop"]],["Proportions de proportions, réunion de deux groupes",["pc-mix","pc-mix-inv"]],["Retrouver le tout connaissant une partie",["pc-tout","pc-depart"]],["Repérer une erreur",["erreur"]]],
+["25 % de 120, proportion en %, le tout connaissant une partie, baisse de 30 %, erreur","Proportion d'une proportion, le tout, deux groupes réunis, prix de départ, erreur","Proportion manquante d'un groupe, deux groupes réunis, le tout, prix de départ, 12,5 % d'un effectif"]);
+
+own("tauxevol",{1:[old("tauxevol",1,["cm-vers-taux"]),old("tauxevol",1,["taux-vers-cm"]),old("tauxevol",1,["quotient","difference"]),old("tauxevol",1,["taux-deux-valeurs"]),old("tauxevol",2,["successives"])],
+2:[old("tauxevol",2,["pourcentage-de-pourcentage"]),old("tauxevol",2,["valeur-initiale"]),old("tauxevol",2,["successives"]),old("tauxevol",1,["taux-deux-valeurs"])],
+3:[old("tauxevol",3,["reciproque"]),old("tauxevol",3,["repetees"]),old("tauxevol",3,["taux-inconnu"]),old("tauxevol",2,["valeur-initiale"])]},
+[["Coefficient multiplicateur ; valeur initiale ou finale",["cm-vers-taux","taux-vers-cm","valeur-initiale"]],["Taux d'évolution entre deux valeurs ; variation absolue",["quotient","taux-deux-valeurs","difference"]],["Évolutions successives ; pourcentage de pourcentage",["successives","repetees","taux-inconnu","pourcentage-de-pourcentage"]],["Taux réciproque",["reciproque"]]],
+["× 1,04 = + 4 %, − 6 % = × 0,94, taux entre deux valeurs, évolutions successives","Pourcentage de pourcentage, valeur avant une baisse, taux global","Taux réciproque, évolutions répétées, taux inconnu, valeur initiale"]);
+
+own("compdiff",{1:[old("compdiff",1,["diff-identite"]),old("compdiff",1,["quotient-puissances"]),old("compdiff",1,["diff-fractions"]),old("compdiff",2,["quotient-ventes","quotient-villes","quotient-visites"]),old("compdiff",2,["racines-carres"])],
+2:[old("compdiff",2,["diff-carre"]),old("compdiff",2,["racines-carres"]),old("compdiff",2,["quotient-ventes"]),old("compdiff",2,["quotient-villes","quotient-visites"])],
+3:[old("compdiff",3,["grandes-puissances"]),old("compdiff",3,["evolutions"]),old("compdiff",3,["diff-fractions-n"]),old("compdiff",2,["diff-carre"])]},
+[["Comparer par la différence",["diff-identite","diff-fractions","diff-carre","diff-fractions-n"]],["Comparer par le quotient (nombres positifs)",["quotient-puissances","quotient-ventes","quotient-villes","quotient-visites","grandes-puissances"]],["Comparer des racines carrées, des évolutions",["racines-carres","evolutions"]]],
+["A − B pour une identité, quotient de puissances, différence de fractions, rapport de ventes","(x − k)², racines par leurs carrés, rapports (ventes, villes, visites)","3⁴⁰ et 2⁶⁰, + 25 % puis − 25 %, différence de fractions en n"]);
+
+const PAR=[["2n + 3","impair","2n + 3 = 2(n + 1) + 1"],["n^2 + n","pair","n^2 + n = n(n + 1) : produit de deux entiers consécutifs, dont l'un est pair"],["4n + 6","pair","4n + 6 = 2(2n + 3)"],["3n + 1","dépend","pour n = 1, 3n + 1 = 4 est pair ; pour n = 2, 3n + 1 = 7 est impair"],["(2n + 1)^2","impair","(2n + 1)^2 = 4n^2 + 4n + 1 = 2(2n^2 + 2n) + 1"],["n(n + 1)(n + 2)","pair","parmi trois entiers consécutifs, au moins un est pair"],["2n + 2n + 1","impair","2n + 2n + 1 = 2(2n) + 1"],["5n","dépend","5 × 1 = 5 est impair, 5 × 2 = 10 est pair"]];
+const pairImpair=(lv)=>()=>{const L=lv===1?PAR.filter((x)=>/^2n|^4n|^5n|^3n/.test(x[0])):PAR.filter((x)=>!/^2n \+ 3|^4n/.test(x[0])),[e,r,why]=pk(L);
+return choose("Soit "+M("n")+" un nombre entier. Le nombre "+M(e)+" est…",[["toujours pair",r==="pair"],["toujours impair",r==="impair"],["pair ou impair selon la valeur de "+M("n"),r==="dépend"]],M(why.split(" : ")[0])+(why.includes(" : ")?" : "+why.split(" : ")[1]:"")+".","pair-impair");};
+const consec=(lv)=>()=>{const k=lv===1?3:pk([3,5]),n=ri(lv===1?8:20,lv===1?40:120),S=k*n+(k*(k-1))/ 2,imp=lv===3;
+if(imp){const m=ri(5,40),S2=3*(2*m+1)+6;return V("La somme de trois nombres impairs consécutifs vaut "+M(S2)+". Quel est le plus petit ?",2*m+1,"Trois impairs consécutifs : "+M("2k + 1")+", "+M("2k + 3")+", "+M("2k + 5")+" ; leur somme "+M("6k + 9 = "+S2)+" donne "+M("k = "+m)+" : le plus petit est "+(2*m+1)+".","consecutifs",[GR("Nombre du milieu ?",S2/ 3,M(S2+" \\div 3 = "+S2/ 3)+"."),GR("Plus petit (le milieu moins 2) ?",2*m+1,M(S2/ 3+" - 2 = "+(2*m+1))+".")],[TR(S2/ 3,"C'est le nombre du milieu.")]);}
+return V("La somme de "+k+" nombres entiers consécutifs vaut "+M(S)+". Quel est le plus petit de ces nombres ?",n,"Avec "+M("n, n + 1, \\ldots")+" : "+M(k+"n + "+(k*(k-1))/ 2+" = "+S)+", donc "+M("n = "+n)+".","consecutifs",[GR("Nombre du milieu ?",n+(k-1)/ 2,M(S+" \\div "+k+" = "+(n+(k-1)/ 2))+".")],[TR(S/ k,"C'est le nombre du milieu, pas le plus petit.")]);};
+const partage10=(lv)=>()=>{const g=pk(lv===2?[6,8,9,12]:[14,15,18,24]),[a,b]=pk([[5,7],[4,9],[7,8],[3,10],[11,6]]),A=a*g,B=b*g;
+return V("Un fleuriste a "+A+" roses et "+B+" tulipes. Il veut faire le plus grand nombre possible de bouquets identiques en utilisant toutes les fleurs. Combien de bouquets ?",g,"Le nombre de bouquets divise "+A+" et "+B+" : c'est leur plus grand diviseur commun, "+M(A+" = "+fac(A))+", "+M(B+" = "+fac(B))+", donc "+g+" bouquets ("+a+" roses et "+b+" tulipes chacun).","partage10",[GR("Décompose : "+M(A+" = "+fac(A))+" et "+M(B+" = "+fac(B))+". Produit des facteurs communs ?",g,g+".")],[TR(A*B/ g,"On partage : c'est un diviseur commun, pas un multiple.")]);};
+const periodique10=(lv)=>()=>{const[a,b]=pk(lv===1?[[4,6],[6,8],[10,15],[6,9]]:[[12,18],[15,20],[18,24],[24,36],[21,28]]),L=lcm(a,b);
+return V("Deux phares s'allument ensemble à minuit. L'un s'allume toutes les "+a+" secondes, l'autre toutes les "+b+" secondes. Au bout de combien de secondes s'allumeront-ils de nouveau ensemble ?",L,"Il faut un multiple commun de "+a+" et "+b+", le plus petit : "+L+" s.","periodique10",[GR("Multiples de "+b+" : "+[1,2,3,4].map((i)=>b*i).join(", ")+"… Le premier qui est aussi multiple de "+a+" ?",L,L+".")],[TR(a*b,"C'est un multiple commun, mais pas le plus petit."),TR(gcd(a,b),"On cherche un multiple commun.")]);};
+
+
+
+const PREUVE={2:[["n + (n + 1) + (n + 2)",3,"\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\)","somme de trois entiers consécutifs"],["(n - 2) + (n - 1) + n + (n + 1) + (n + 2)",5,"la somme vaut \\(5n\\)","somme de cinq entiers consécutifs"],
+["(2n + 1) + (2n + 3)",4,"\\((2n + 1) + (2n + 3) = 4n + 4 = 4(n + 1)\\)","somme de deux impairs consécutifs"],["(n + 1)^2 - (n - 1)^2",4,"\\((n + 1)^2 - (n - 1)^2 = 4n\\)","différence de deux carrés"]],
+3:[["(2n + 1)^2 - 1",8,"\\((2n + 1)^2 - 1 = 4n^2 + 4n = 4n(n + 1)\\) et \\(n(n + 1)\\) est pair (deux entiers consécutifs)","carré d'un impair moins 1"],["n(n + 1)(n + 2)",6,"parmi trois entiers consécutifs, l'un est pair et l'un est multiple de 3","produit de trois entiers consécutifs"],
+["(2n + 1) + (2n + 3) + (2n + 5)",3,"la somme vaut \\(6n + 9 = 3(2n + 3)\\)","somme de trois impairs consécutifs"],["(n + 3)^2 - (n + 1)^2",4,"\\((n + 3)^2 - (n + 1)^2 = 4n + 8 = 4(n + 2)\\)","différence de deux carrés"]]};
+const mdPreuve=(lv)=>()=>{const[e,k,why,lab]=pk(PREUVE[lv]),o=lv===2?[k,2*k,k+1].filter((x,i,a)=>a.indexOf(x)===i):[k,2*k,k%2?3*k:k/ 2];
+return choose("Soit "+M("n")+" un entier. Quel est le plus grand des nombres proposés dont "+M(e)+" ("+lab+") est TOUJOURS un multiple ?",sh(o.map((x)=>[M(x),x===k,x>k?"Essaie avec "+M("n = 1")+" : ce n'est pas toujours un multiple de "+x+".":"C'est vrai, mais il y a mieux."])),why+" : c'est toujours un multiple de "+k+".","md-preuve");};
+const PRI=[7,11,13,17,19,23,29,31];
+const isPr=(n)=>{for(let d=2;d*d<=n;d++)if(n%d===0)return false;return n>1;};
+const mdPremier=(lv)=>()=>{const prime=R.rand()<0.3;let n,p;
+if(prime){const L=[];for(let x=lv===2?101:211;x<(lv===2?200:400);x++)if(isPr(x))L.push(x);n=pk(L);p=n;}
+else{const a=pk(lv===2?[7,11,13]:[13,17,19]),b=pk(PRI.filter((x)=>x>=a&&x<=(lv===2?17:31)));n=a*b;p=a;}
+const r=Math.floor(Math.sqrt(n));
+return V("Le nombre "+M(n)+" est-il premier ? Donne son plus petit diviseur premier (si "+M(n)+" est premier, tape "+M(n)+").",p,
+"On teste les nombres premiers jusqu'à "+M("\\sqrt{"+n+"} \\approx "+N(r6(Math.round(Math.sqrt(n)*10)/ 10)))+" : "+(prime?"aucun ne divise "+n+", donc "+n+" est premier.":M(n+" = "+p+" \\times "+n/ p)+" : il n'est pas premier, son plus petit diviseur premier est "+p+"."),"md-premier",
+[GR("Jusqu'à quel entier faut-il tester les diviseurs (partie entière de "+M("\\sqrt{"+n+"}")+") ?",r,M(r+"^2 = "+r*r+" \\le "+n+" < "+(r+1)*(r+1))+".")],[TR(prime?1:n,prime?"1 n'est pas premier ; si le nombre est premier, tape-le.":"Il a un diviseur plus petit : teste 7, 11, 13…")].concat(prime?[]:[TR(n/ p,"C'est un diviseur, mais pas le plus petit.")]));};
+const mdCarre=()=>()=>{const k=pk([2,3,5,6,7,10]),s=pk([2,3,4,5,6]),n=k*s*s;if(n<40||n>600)return null;
+return V("Par quel plus petit entier positif faut-il multiplier "+M(n)+" pour obtenir le carré d'un entier ?",k,M(n+" = "+fac(n))+" : il faut que chaque exposant soit pair, on multiplie par "+M(k)+" : "+M(n+" \\times "+k+" = "+n*k+" = "+s*k+"^2")+".","md-carre",
+[GR("Décompose "+M(n)+" en facteurs premiers. Quel est le produit des facteurs premiers dont l'exposant est impair ?",k,M(n+" = "+fac(n))+".")],[TR(n,"On cherche le PLUS PETIT entier."),TR(s,"Regarde les exposants impairs de la décomposition.")]);};
+own("multdiv",{1:[gen("multdiv",1,"plus-petit-multiple",/multiple/),gen("multdiv",2,"diviseurs",/diviseurs/),pairImpair(1),consec(1),periodique10(1)],
+2:[mdPreuve(2),mdPremier(2),pairImpair(2),consec(2),partage10(2)],
+3:[mdPreuve(3),mdPremier(3),mdCarre(),pairImpair(3),consec(3),periodique10(3)]},
+[["Multiples et diviseurs, nombres premiers",["diviseurs","plus-petit-multiple","md-premier","md-carre"]],["Pair, impair, multiple : justifier par le calcul littéral",["pair-impair","consecutifs","md-preuve"]],["Problèmes (partages, phénomènes périodiques)",["partage10","periodique10"]]],
+["Nombre de diviseurs, 2n + 3 pair ou impair, trois entiers consécutifs, deux phares","Somme d'entiers consécutifs multiple de 3, 221 premier ?, n² + n toujours pair, bouquets","(2n + 1)² − 1 multiple de 8, nombre premier, rendre un carré, bouquets, phares, trois impairs consécutifs"]);
+
+const enc10=(lv)=>()=>{const t=pk(lv===1?[0,1]:[1,2]),n=lv===1?1:2,P=Math.pow(10,n);
+let v,nom;if(t===0){const d=pk([3,7,9,11]),a=ri(1,d*3);if(a%d===0)return null;v=a/ d;nom=M(Fr(a,d));}else if(t===1){const k=pk([2,3,5,6,7,10,11,13]);v=Math.sqrt(k);nom=M("\\sqrt{"+k+"}");}else{v=Math.PI*pk([1,2,3]);nom=M(v===Math.PI?"\\pi":(v/ Math.PI)+"\\pi");}
+const lo=Math.floor(v*P)/ P,hi=r6(lo+1/ P),bs=pk([0,1]);
+return V("Donne un encadrement de "+nom+" d'amplitude "+M(N(1/ P))+" par deux décimaux : "+M("a \\le x \\le b")+". Quelle est la borne "+(bs?"supérieure "+M("b"):"inférieure "+M("a"))+" ?",bs?hi:lo,nom+" ≈ "+M(N(r6(Math.round(v*1e5)/ 1e5)))+" : "+M(N(lo)+" \\le x \\le "+N(hi))+".","enc10",[],[TR(Math.round(v*P)/ P===(bs?hi:lo)?(bs?lo:hi):Math.round(v*P)/ P,"On encadre, on n'arrondit pas.")]);};
+const arr10=(lv)=>()=>{const v=r6(ri(10000,99999)/(lv===1?1000:10000)),n=lv===1?1:2,r=Math.round(v*Math.pow(10,n))/ Math.pow(10,n);if(Math.abs(v*Math.pow(10,n+1)%10-5)<1e-9)return null;
+return V("Arrondis "+M(N(v))+" au "+(n===1?"dixième":"centième")+".",r6(r),"On regarde le chiffre suivant : "+M(N(v)+" \\approx "+N(r6(r)))+".","arr10",[],[TR(Math.floor(v*Math.pow(10,n))/ Math.pow(10,n),"Le chiffre suivant est 5 ou plus : on arrondit au-dessus.")]);};
+const cs10=(lv)=>()=>{if(lv===3){const r=ri(21,89)/ 10,A=Math.PI*r*r,e=Math.floor(Math.log10(A))-2,a3=Math.round(A/ Math.pow(10,e))*Math.pow(10,e);
+return V("Un disque a un rayon de "+M(N(r)+"\\text{ cm}")+" (mesure donnée avec 2 chiffres significatifs). Calcule son aire et donne-la avec 3 chiffres significatifs (en cm²).",r6(a3),M("\\pi \\times "+N(r)+"^2 \\approx "+N(r6(Math.round(A*1000)/ 1000)))+" ; avec 3 chiffres significatifs : "+M(N(r6(a3)))+" cm².","cs10",[],[TR(r6(Math.round(A*100)/ 100),"On demande 3 chiffres significatifs, pas 2 décimales.")]);}
+const m=ri(1001,9999),v=r6(m/ Math.pow(10,pk([5,6]))),k=lv===1?2:3,ex=Math.floor(Math.log10(v))-(k-1),r=r6(Math.round(v/ Math.pow(10,ex))*Math.pow(10,ex));
+return V("Arrondis "+M(N(v))+" avec "+k+" chiffres significatifs.",r,"Les 0 placés avant le premier chiffre non nul ne comptent pas : on garde les "+k+" premiers chiffres non nuls, "+M(N(v)+" \\approx "+N(r))+".","cs10",[],[TR(r6(Math.round(v*Math.pow(10,k))/ Math.pow(10,k)),"Les chiffres significatifs commencent au premier chiffre non nul.")]);};
+const csn10=()=>{const[s,n]=pk([["0{,}0305",3],["0{,}004\\,20",3],["12{,}50",4],["0{,}7",1],["3{,}020",4],["0{,}000\\,18",2],["1{,}05",3]]);
+return V("Combien de chiffres significatifs a l'écriture "+M(s)+" ?",n,"On compte à partir du premier chiffre non nul ; les 0 écrits à la fin, après la virgule, comptent : "+n+".","csn10",[],[]);};
+const balayage=(lv)=>()=>{const k=pk([2,3,5,7,10]),n=lv===2?1:2,P=Math.pow(10,n),lo=Math.floor(Math.sqrt(k)*P)/ P,hi=r6(lo+1/ P);
+return V("Par balayage : "+M(N(lo)+"^2 = "+N(r6(lo*lo)))+" et "+M(N(hi)+"^2 = "+N(r6(hi*hi)))+". Donne la borne supérieure de l'encadrement de "+M("\\sqrt{"+k+"}")+" d'amplitude "+M(N(1/ P))+".",hi,M(N(r6(lo*lo))+" < "+k+" < "+N(r6(hi*hi)))+", donc "+M(N(lo)+" < \\sqrt{"+k+"} < "+N(hi))+".","balayage",[],[TR(lo,"On demande la borne supérieure.")]);};
+own("decarr",{1:[enc10(1),arr10(1),cs10(1),csn10],
+2:[enc10(2),arr10(2),cs10(2),balayage(2)],
+3:[balayage(3),cs10(3),enc10(3),arr10(2)]},
+[["Encadrer un réel par des décimaux (amplitude 10⁻ⁿ)",["enc10","balayage"]],["Arrondir à une précision donnée",["arr10"]],["Chiffres significatifs",["cs10","csn10"]]],
+["Encadrer 7/3 ou √5 au dixième, arrondir, 2 chiffres significatifs, compter les chiffres significatifs","Encadrer au centième, arrondir, 3 chiffres significatifs, balayage","Encadrer √k au centième par balayage, aire avec 3 chiffres significatifs"]);
+
+const racProd=(lv)=>()=>{const t=lv===1?0:pk([0,1]),[a,b,r]=pk(lv===1?[[2,8,4],[3,12,6],[5,20,10],[2,18,6],[3,27,9]]:[[6,24,12],[5,45,15],[7,28,14],[8,18,12],[12,27,18]]);
+if(t===0)return V("Calcule "+M("\\sqrt{"+a+"} \\times \\sqrt{"+b+"}")+".",r,M("\\sqrt{"+a+"} \\times \\sqrt{"+b+"} = \\sqrt{"+a*b+"} = "+r)+".","rac-prod",[],[TR(r6(Math.sqrt(a+b)),"\\(\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}\\), pas \\(\\sqrt{a + b}\\).")]);
+const b2=ri(3,9);return V("Calcule "+M("\\frac{\\sqrt{"+a*b2*b2+"}}{\\sqrt{"+a+"}}")+".",b2,M("\\frac{\\sqrt{"+a*b2*b2+"}}{\\sqrt{"+a+"}} = \\sqrt{"+b2*b2+"} = "+b2)+".","rac-prod",[],[]);};
+const racSimpl=(lv)=>()=>{const s=pk([2,3,5,6,7]),k=ri(2,lv===1?5:9);
+if(lv<3)return V("Écris "+M("\\sqrt{"+k*k*s+"}")+" sous la forme "+M("a\\sqrt{"+s+"}")+". Que vaut "+M("a")+" ?",k,M("\\sqrt{"+k*k*s+"} = \\sqrt{"+k*k+" \\times "+s+"} = "+k+"\\sqrt{"+s+"}")+".","rac-simpl",[GR("Plus grand carré parfait qui divise "+k*k*s+" ?",k*k,k*k+".")],[TR(k*k,"a est la racine du carré : √"+k*k+" = "+k+".")]);
+const k2=ri(2,7);if(k2===k)return null;return V("Écris "+M("\\sqrt{"+k*k*s+"} + \\sqrt{"+k2*k2*s+"}")+" sous la forme "+M("a\\sqrt{"+s+"}")+". Que vaut "+M("a")+" ?",k+k2,M(k+"\\sqrt{"+s+"} + "+k2+"\\sqrt{"+s+"} = "+(k+k2)+"\\sqrt{"+s+"}")+".","rac-simpl",[],[TR(r6(Math.sqrt((k*k+k2*k2)*s)),"\\(\\sqrt{a} + \\sqrt{b}\\) n'est pas \\(\\sqrt{a + b}\\) : simplifie chaque racine.")]);};
+const racAbs=(lv)=>()=>{const a=-ri(3,12),t=lv===1?0:1;
+if(t===0)return V("Calcule "+M("\\sqrt{("+a+")^2}")+".",-a,M("\\sqrt{("+a+")^2} = \\sqrt{"+a*a+"} = "+-a)+" (et non "+a+" : "+M("\\sqrt{x^2} = |x|")+").","rac-abs",[],[TR(a,"Une racine carrée est positive : √(x²) = |x|.")]);
+const x=ri(1,9),b=ri(x+1,x+9);return V("Pour "+M("x = "+x)+", calcule "+M("\\sqrt{(x - "+b+")^2}")+".",b-x,M("\\sqrt{("+x+" - "+b+")^2} = |"+(x-b)+"| = "+(b-x))+".","rac-abs",[],[TR(x-b,"\\(\\sqrt{A^2} = |A|\\) est positif.")]);};
+own("rac",{1:[racProd(1),racSimpl(1),racAbs(1),old("rac",1,["jardin","terrain","carrelage"]),old("rac",1,["racine-fraction","racine-decimal"])],
+2:[racProd(2),racSimpl(2),racAbs(2),old("rac",2,["perimetre-salle","perimetre-champ","perimetre-tapis"]),old("rac",2,["erreur"])],
+3:[racSimpl(3),racProd(2),old("rac",3,["cube-aire","deux-carres","meme-aire-*"]),racAbs(2)]},
+[["Calculer avec des racines carrées (√a × √b, √(a²) = |a|, √(4/9), erreur)",["rac-prod","rac-abs","racine-fraction","racine-decimal","erreur"]],["Écrire a√b",["rac-simpl"]],["Problèmes (côtés, aires, volumes)",["cube-aire","meme-aire-rectangle","deux-carres","meme-aire-terrasse","jardin","terrain","carrelage","perimetre-salle","perimetre-champ","perimetre-tapis"]]],
+["√3 × √12, √50 = a√2, √((−7)²), côté d'un carré","√6 × √24, √(ab²)/√a, a√b, |x − b|, carré de même aire","√18 + √50 = a√2, problèmes d'aires et de volumes"]);
+
+Object.assign(FRCH10,{GRP,pcPartie,pcProp,pcTout,MIX,pcMix,PAR,pairImpair,consec,partage10,periodique10,PREUVE,mdPreuve,PRI,isPr,mdPremier,mdCarre,enc10,arr10,cs10,csn10,balayage,racProd,racSimpl,racAbs});
+__reg(Object.keys(L10).filter((k)=>!__L0.has(k)),Object.keys(T10).filter((k)=>!__T0.has(k)));
 })();
 

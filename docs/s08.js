@@ -28,7 +28,7 @@ let d,u,t,m;do{d=ri(2,9);u=ri(2,9);t=ri(2,9);m=ri(11,98);}while(m%10===0||m<20||
 const n=r6(10*d+u+t/ 10+m/ 1000),ce=Math.floor(m/ 10),r=Math.round(10*d*100+u*100+t*10+m/ 10)/ 100;
 return CX(cx,PB("Un nombre est formé de "+X(d)+" dizaines, "+X(u)+" unités, "+X(t)+" dixièmes et "+X(m)+" millièmes.",
 [["a) Écris ce nombre.",n],["b) Quel est son chiffre des centièmes ?",ce],["c) Arrondis-le au centième.",r]],
-["Place chaque morceau dans un tableau de numération : "+m+" millièmes, c'est "+ce+" centièmes et "+(m%10)+" millièmes.","c) Regarde le chiffre des millièmes : 5 ou plus, on arrondit vers le haut."],
+["Place chaque morceau dans un tableau de numération : "+m+" millièmes, c'est "+ce+" centièmes et "+(m%10)+(m%10>1?" millièmes.":" millième."),"c) Regarde le chiffre des millièmes : 5 ou plus, on arrondit vers le haut."],
 "a) "+M(10*d+" + "+u+" + "+N(t/ 10)+" + "+N(m/ 1000)+" = "+N(n))+". b) "+ce+". c) "+X(r)+" (chiffre des millièmes : "+(m%10)+")."));
 }
 if(cx==="chrono"){
@@ -660,7 +660,7 @@ return Object.assign(PB("Le bassin d'une fontaine a la forme d'un polygone régu
 "a) "+M("360° \\div "+m+" = "+N(360/ m)+"°")+". b) "+M("180° - "+N(360/ m)+"° = "+N(S2/ m)+"°")+". c) "+M(m+" \\cdot "+N(S2/ m)+"° = "+N(S2)+"°")+" (ou "+M("("+m+" - 2) \\cdot 180°")+")."),{ctx:cx});}
 return Object.assign(PB("Un polygone régulier a des angles intérieurs dont la somme vaut "+X(S)+"°.",
 [["a) Nombre de côtés",n],["b) Mesure d'un angle intérieur (en degrés)",ai],["c) Mesure de l'angle au centre (en degrés)",ae]],
-["Somme des angles intérieurs d'un polygone à n côtés : (n − 2) · 180°.","L'angle au centre partage le tour complet (360°) en n parts égales."],
+["Somme des angles intérieurs d'un polygone à \\(n\\) côtés : \\((n - 2) \\cdot 180°\\).","L'angle au centre partage le tour complet (360°) en n parts égales."],
 "a) "+M("(n - 2) \\cdot 180 = "+N(S))+", donc "+M("n - 2 = "+(n-2))+" et "+M("n = "+n)+". b) "+M(N(S)+" \\div "+n+" = "+N(ai)+"°")+". c) "+M("360° \\div "+n+" = "+N(ae)+"°")+" (et "+M(N(ai)+"° + "+N(ae)+"° = 180°")+")."),{ctx:cx});
 });
 PX("grandmanq",[10,11],()=>{
@@ -679,7 +679,7 @@ return CX(cx,PB("La section d'un canal d'irrigation est un trapèze : largeur "+
 const b1=pk([6,8,10]),b2=pk([12,14,16]),h=pk([5,6,7,9]),A=((b1+b2)*h)/ 2,w=pk([3,4,5,6,8].filter((x)=>A%x===0&&A/ x!==x))||2;
 return CX(cx,PB("Un trapèze a des bases de "+b1+" cm et "+b2+" cm. Son aire vaut "+X(A)+" cm². Un rectangle de largeur "+w+" cm a la même aire.",
 [["a) Hauteur du trapèze, en cm",h],["b) Longueur du rectangle, en cm",A/ w],["c) Côté d'un triangle rectangle isocèle de même aire (côtés de l'angle droit), en cm (au centième)",Math.sqrt(2*A),0.01]],
-["Aire du trapèze = (grande base + petite base) · hauteur ÷ 2 : isole la hauteur.","c) Triangle rectangle isocèle de côté c : aire = c · c ÷ 2."],
+["Aire du trapèze = (grande base + petite base) · hauteur ÷ 2 : isole la hauteur.","c) Triangle rectangle isocèle de côté \\(c\\) : aire \\(= \\frac{c \\cdot c}{2}\\)."],
 "a) "+M("h = 2 \\cdot "+N(A)+" \\div ("+b1+" + "+b2+") = "+h)+" cm. b) "+M(N(A)+" \\div "+w+" = "+N(A/ w))+" cm. c) "+M("c^2 = 2 \\cdot "+N(A)+" = "+N(2*A))+", "+M("c = \\sqrt{"+N(2*A)+"} \\approx "+N(Math.round(Math.sqrt(2*A)*100)/ 100))+" cm."));
 });
 PX("airelat",[10,11],()=>{
@@ -689,7 +689,7 @@ const[cx,txt,ds,hs]=pk([["conserve","Une boîte de conserve cylindrique a un dia
 const d=pk(ds),h=pk(hs),r=d/ 2,AL=2*Math.PI*r*h,AT=AL+2*Math.PI*r*r,lab=cx==="conserve"?"de l'étiquette":cx==="tube"?"du papier":"peinte";
 return Object.assign(PB(txt.replace("#",d).replace("@",h),
 [["a) Aire "+lab+", en cm² (au centième)",AL,0.01],["b) Aire totale (surface latérale et les deux disques), en cm² (au centième)",AT,0.01],["c) Déroulée, la surface latérale est un rectangle : sa longueur, en cm (au centième)",Math.PI*d,0.01]],
-["Déroulée, la surface latérale est un rectangle : sa longueur est le périmètre du disque, sa largeur la hauteur.","Aire d'un disque : π · r² ; attention, r = "+r+" cm."],
+["Déroulée, la surface latérale est un rectangle : sa longueur est le périmètre du disque, sa largeur la hauteur.","Aire d'un disque : \\(\\pi \\cdot r^2\\) ; attention, \\(r = "+r+"\\) cm."],
 "c) Longueur : "+M("\\pi \\cdot "+d+" \\approx "+N(Math.round(Math.PI*d*100)/ 100))+" cm. a) "+M("\\pi \\cdot "+d+" \\cdot "+h+" \\approx "+N(Math.round(AL*100)/ 100))+" cm². b) "+M(N(Math.round(AL*100)/ 100)+" + 2 \\cdot \\pi \\cdot "+r+"^2 \\approx "+N(Math.round(AT*100)/ 100))+" cm²."),{ctx:cx});
 });
 PX("voldecomp",[10,11],()=>{

@@ -161,7 +161,7 @@ traps:[TD(s,"C'est la somme des deux longueurs ; elles sont égales."),TD(2*s,"M
 return QD("Sur une droite graduée, "+M("A")+" a pour abscisse "+M(N(a))+" et "+M("B")+" a pour abscisse "+M(N(b))+". La médiatrice de "+M("[AB]")+" coupe la droite graduée en un point. Quelle est son abscisse ?",m,
 "La médiatrice passe par le milieu de "+M("[AB]")+". "+M("AB = "+N(b)+" - "+N(a)+" = "+N(rnd(b-a,6)))+", la moitié vaut "+M(N(rnd((b-a)/ 2,6)))+" : "+M(N(a)+" + "+N(rnd((b-a)/ 2,6))+" = "+N(m))+".",
 {ctx:"droite-graduee",fig:graduee(0,10,[],[[a,"A"],[b,"B"]],"points A et B sur une droite graduée"),guide:[GD("Longueur "+M("AB")+" ?",b-a,M(N(rnd(b-a,6)))),GD("Moitié de "+M("AB")+" ?",(b-a)/ 2,M(N(rnd((b-a)/ 2,6)))),GD("Abscisse du milieu ?",m,M(N(m))+".")],
-traps:[TD((b-a)/ 2,"C'est la demi-longueur ; ajoute-la à l'abscisse de A."),TD(a+b,"Le milieu est à mi-chemin : (a + b) ÷ 2.")]});},
+traps:[TD((b-a)/ 2,"C'est la demi-longueur ; ajoute-la à l'abscisse de A."),TD(a+b,"Le milieu est à mi-chemin : \\((a + b) \\div 2\\).")]});},
 ()=>{const t=R.int(32,74);if(t===60||t===45)return null;const m=180-2*t;
 return QN("Le point "+M("M")+" est sur la médiatrice du segment "+M("[AB]")+" (et pas sur "+M("[AB]")+"). L'angle "+M("\\widehat{MAB}")+" mesure "+deg(t)+". Quelle est la mesure de l'angle "+M("\\widehat{AMB}")+" (en degrés) ?",m,
 M("MA = MB")+" : le triangle "+M("MAB")+" est isocèle en "+M("M")+", donc "+M("\\widehat{MBA} = \\widehat{MAB} = "+t+"°")+". Somme des angles : "+M("\\widehat{AMB} = 180° - 2 \\times "+t+"° = "+m+"°")+".",
@@ -283,7 +283,7 @@ traps:[TR(1/ w.length,"Il y a plusieurs cartons favorables : compte-les tous."),
 if(f!==Math.round(f*1000)/ 1000)return null;
 return QD("On a lancé "+o[0]+" "+M(n)+" fois et noté les résultats : "+o[1]+" est sorti "+M(k)+" fois. Quelle est la fréquence d'apparition "+o[3]+" (en écriture décimale) ?",f,
 "Fréquence "+M("= \\frac{"+k+"}{"+n+"} = "+N(f))+". Quand on répète l'expérience un grand nombre de fois, la fréquence se rapproche de la probabilité"+(o[2]==="de"?" (ici "+M("\\frac{1}{6} \\approx 0{,}17")+")":"")+".",
-{ctx:"frequence-"+o[2],guide:[GR("Effectif de "+o[1]+" ?",k,M(k)+"."),GD("Fréquence "+M("\\frac{"+k+"}{"+n+"}")+" en décimal ?",f,M(N(f))+".")],
+{ctx:"frequence-"+o[2],guide:[GR("Effectif "+deArt(o[1])+" ?",k,M(k)+"."),GD("Fréquence "+M("\\frac{"+k+"}{"+n+"}")+" en décimal ?",f,M(N(f))+".")],
 traps:[TD(n/ k,"Fréquence = effectif ÷ nombre total de lancers."),TD(k,"C'est l'effectif ; divise par "+n+".")]});},
 ()=>{const n=pk([20,25,40,50]),p=pk([0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.6]),k=rnd(n*p,6);if(!Number.isInteger(k)||k<2)return null;const o=pk([["boules","rouges","une urne","une","une boule rouge"],["jetons","gagnants","une boîte","un","un jeton gagnant"],["cartes","gagnantes","une pochette","une","une carte gagnante"]]);
 return QN(o[2][0].toUpperCase()+o[2].slice(1)+" contient "+M(n)+" "+o[0]+". On en tire "+o[3]+" au hasard ; la probabilité d'obtenir "+o[4]+" vaut "+M(N(p))+". Combien y a-t-il de "+o[0]+" "+o[1]+" ?",k,
@@ -517,7 +517,7 @@ lesson:["Médiatrice d'un segment","La médiatrice d'un segment est l'ensemble d
 ["\\(M\\) sur la médiatrice de \\([AB]\\), \\(MA = 4\\) cm, \\(AB = 3\\) cm : périmètre de \\(MAB\\) = \\(4 + 4 + 3 = 11\\) cm.","\\(A\\) en 2, \\(B\\) en 8 sur une droite graduée : la médiatrice passe par 5."],
 "Pour qu'un point soit sur la médiatrice, il ne suffit pas qu'il soit « au milieu » : il doit être à égale distance de \\(A\\) et de \\(B\\)."]},
 {id:"echelle6",theme:"fa",label:"Échelles : plans, cartes, maquettes",ex:"\\frac{1}{200} : 3 \\text{ cm} \\to 6 \\text{ m}",FR:[6],againFR:[7],g:EC,probs:PROBS.echelle6,
-hint:"Échelle 1/n : 1 cm sur le plan représente n cm en réalité. Réel = plan × n ; plan = réel ÷ n. Mets les deux longueurs dans la même unité. 1 m = 100 cm, 1 km = 100 000 cm.",
+hint:"Échelle \\(\\frac{1}{n}\\) : 1 cm sur le plan représente \\(n\\) cm en réalité. Réel = plan × \\(n\\) ; plan = réel ÷ \\(n\\). Mets les deux longueurs dans la même unité. 1 m = 100 cm, 1 km = 100 000 cm.",
 comps:["Du plan à la réalité, carte, maquette","De la réalité au plan, km, trouver l'échelle","Deux longueurs, deux cartes, périmètre réel"],
 lesson:["Échelles","Sur un plan ou une carte, les longueurs sont proportionnelles aux longueurs réelles.",
 "Une échelle \\(\\frac{1}{n}\\) signifie que 1 cm sur le plan représente \\(n\\) cm en réalité. Longueur réelle = longueur sur le plan × \\(n\\) ; longueur sur le plan = longueur réelle ÷ \\(n\\). On exprime les deux longueurs dans la même unité (souvent le cm), puis on convertit : 1 m = 100 cm, 1 km = 100 000 cm. L'échelle se retrouve en divisant la longueur réelle par la longueur sur le plan (même unité).",

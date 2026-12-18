@@ -79,7 +79,7 @@ return Qv("Calcule : "+M("\\frac{("+a+" - "+par(b)+") \\cdot ("+c+" - "+par(d)+"
 {ctx:"fraction-rel",guide:[GS(M(a+" - "+par(b))+" ?",a-b,M(a-b)+"."),GS(M(c+" - "+par(d))+" ?",c-d,M(c-d)+"."),GS("Résultat ?",v,M(v)+".")],traps:[TR(-v,"Compte les facteurs négatifs pour le signe."),TR(((a+b)*(c+d))/ e,"Soustraire un négatif, c'est ajouter.")]});},
 ()=>{const x=-R.int(1,4),a=pk([2,3,-1]),b=nz(-5,5),c=nz(-6,6),v=a*x*x+b*x+c;
 return Qv("Calcule la valeur de "+M((a===1?"":a===-1?"-":a)+"x^2"+(b<0?" - "+-b:" + "+b)+"x"+(c<0?" - "+-c:" + "+c))+" pour "+M("x = "+x)+".",v,M(a+" \\cdot "+par(x)+"^2"+(b<0?" - "+-b:" + "+b)+" \\cdot "+par(x)+(c<0?" - "+-c:" + "+c)+" = "+a*x*x+(b*x<0?" - "+-b*x:" + "+b*x)+(c<0?" - "+-c:" + "+c)+" = "+v)+".",
-{ctx:"valeur-x",guide:[GS(M(par(x)+"^2")+" ?",x*x,M(x*x)+" (positif)."),GS(M(b+" \\cdot "+par(x))+" ?",b*x,M(b*x)+"."),GS("Résultat ?",v,M(v)+".")],traps:[TR(-a*x*x+b*x+c,a===-1?"−x² n'est pas (−x)² : on élève d'abord x au carré, puis on prend l'opposé.":"("+x+")² = "+x*x+" est positif."),TR(a*x*x-b*x+c,"Attention au signe de "+b+" · ("+x+").")]});},
+{ctx:"valeur-x",guide:[GS(M(par(x)+"^2")+" ?",x*x,M(x*x)+" (positif)."),GS(M(b+" \\cdot "+par(x))+" ?",b*x,M(b*x)+"."),GS("Résultat ?",v,M(v)+".")],traps:[TR(-a*x*x+b*x+c,a===-1?"\\(-x^2\\) n'est pas \\((-x)^2\\) : on élève d'abord \\(x\\) au carré, puis on prend l'opposé.":"Tu as gardé le signe « − » : le carré d'un nombre négatif est positif."),TR(a*x*x-b*x+c,"Attention au signe de "+b+" · ("+x+").")]});},
 ()=>{const ts=Array.from({length:pk([4,5])},()=>R.int(-8,6)),s=ts.reduce((a,b)=>a+b,0);if(s%ts.length||Math.abs(s/ ts.length)<=1)return null;const v=s/ ts.length;
 return Qv("Températures relevées à midi pendant "+M(ts.length)+" jours : "+ts.map((t)=>M(t)).join(" ; ")+" (en °C). Quelle est la température moyenne ?",v,"Somme "+M(s)+", divisée par "+M(ts.length)+" : "+M(v)+" °C.",
 {ctx:"moyenne",guide:[GS("Somme des températures ?",s,M(s)+"."),GS("Moyenne ?",v,M(s+" : "+ts.length+" = "+v)+".")],traps:[TR(ts.reduce((a,b)=>a+Math.abs(b),0)/ ts.length,"Les températures négatives se soustraient."),TR(-v,"Vérifie le signe de la somme.")]});},
@@ -130,14 +130,14 @@ return Qv("Un réservoir contient "+M(V)+" L. On utilise "+M(fT(p1,q1))+" du con
 const CUB=(k)=>(k<0?"("+k+")":k)+"^3";
 const RA0={
 1:[
-()=>{const k=R.int(2,20);
+()=>{const k=R.int(2,13);
 return Qv("Calcule "+M("\\sqrt{"+k*k+"}")+".",k,M("\\sqrt{"+k*k+"} = "+k)+" car "+M(k+"^2 = "+k*k)+".",
 {ctx:"carre-parfait",guide:[GS("Essaie "+M(k-1)+" : "+M((k-1)+"^2")+" = ?",(k-1)**2,M((k-1)**2)+" : un peu moins que "+M(k*k)+"."),GS("Donc "+M("\\sqrt{"+k*k+"}")+" = ?",k,M(k)+".")],traps:[TR((k*k)/ 2,"La racine n'est pas la moitié."),TR(k*k,"Il faut le nombre qui, au carré, donne "+k*k+".")]});},
 ()=>{const gcdR=(a,b)=>(b?gcdR(b,a%b):a);const[k,kind]=pk([[pk([3,4,5,6,7,8,9])/ 10,"dec"],[pk([1,2,3])/ 10,"dec"],[0,"frac"]]);if(kind==="frac"){let n,d;do{n=R.int(1,6);d=n+R.int(1,6);}while(gcdR(n,d)!==1);return Qv("Calcule "+M("\\sqrt{\\frac{"+n*n+"}{"+d*d+"}}")+FA+".",n/ d,M("\\frac{\\sqrt{"+n*n+"}}{\\sqrt{"+d*d+"}} = \\frac{"+n+"}{"+d+"}")+".",{ctx:"racine-fraction",guide:[GS(M("\\sqrt{"+n*n+"}")+" ?",n,M(n)+"."),GS(M("\\sqrt{"+d*d+"}")+" ?",d,M(d)+"."),GS("Résultat"+FA+" ?",n/ d,M("\\frac{"+n+"}{"+d+"}")+".")],traps:[TR((n*n)/(d*d)/ 2,"On prend la racine du numérateur et du dénominateur."),TR(n*n/ d,"Racine du dénominateur aussi.")]});}
 const sq=r6(k*k);
 return Qv("Calcule "+M("\\sqrt{"+N(sq)+"}")+".",k,M(N(k)+"^2 = "+N(sq))+", donc "+M("\\sqrt{"+N(sq)+"} = "+N(k))+".",
 {ctx:"racine-decimal",guide:[GS(M(N(sq))+" = "+M(N(sq*100))+" : 100. Racine de "+M(N(sq*100))+" ?",r6(k*10),M(N(k*10))+"."),GS("Divisée par 10 (racine de 100) ?",k,M(N(k))+".")],traps:[TR(r6(Math.sqrt(sq*10)),"Attention à la virgule : vérifie en élevant au carré."),TR(r6(k/ 10),"Vérifie : "+N(k/ 10)+"² = "+N(k*k/ 100)+".")]});},
-()=>{const s=R.int(4,15),x=pk([["Un jardin carré a une aire de "+M(s*s)+" m². Quelle est la longueur de son côté (en m) ?","jardin"],["Un carrelage carré a une aire de "+M(s*s)+" cm². Combien mesure son côté (en cm) ?","carrelage"],["Un terrain carré a une aire de "+M(s*s*100)+" m². Quelle est la longueur de son côté (en m) ?","terrain"]]),v=x[1]==="terrain"?s*10:s;
+()=>{const s=R.int(4,12),x=pk([["Un jardin carré a une aire de "+M(s*s)+" m². Quelle est la longueur de son côté (en m) ?","jardin"],["Un carrelage carré a une aire de "+M(s*s)+" cm². Combien mesure son côté (en cm) ?","carrelage"],["Un terrain carré a une aire de "+M(s*s*100)+" m². Quelle est la longueur de son côté (en m) ?","terrain"]]),v=x[1]==="terrain"?s*10:s;
 return Qv(x[0],v,"Côté "+M("= \\sqrt{"+(x[1]==="terrain"?s*s*100:s*s)+"} = "+v)+".",
 {ctx:x[1],fig:FIG.areaSquare("aire "+(x[1]==="terrain"?s*s*100:s*s)),guide:[GS("Côté = racine de l'aire : ?",v,M(v)+".")],traps:[TR((x[1]==="terrain"?s*s*100:s*s)/ 4,"Diviser par 4 donne le côté à partir du PÉRIMÈTRE, pas de l'aire."),TR((x[1]==="terrain"?s*s*100:s*s)/ 2,"La racine n'est pas la moitié.")]});},
 ()=>{const k=pk([2,3,4,5,6,7,8,9,10])*(R.rand()<0.35?-1:1),v=k**3;
@@ -156,7 +156,7 @@ return Qv("Sans calculatrice, "+M("\\sqrt[3]{"+TH(n)+"}")+" est compris entre de
 
 
 
-{...(()=>{const A=Math.floor(Math.cbrt(Math.abs(n))),an=TH(Math.abs(n)),rep=Math.abs(n)>1000?M("10^3 = 1\\text{'}000")+" et "+M("20^3 = 8\\text{'}000"):M("4^3 = 64")+", "+M("5^3 = 125")+", "+M("10^3 = 1\\text{'}000");
+{...(()=>{const A=Math.floor(Math.cbrt(Math.abs(n))),an=TH(Math.abs(n)),rep=Math.abs(n)>1000?M("10^3 = 1\\text{'}000")+" et "+M("20^3 = 8\\text{'}000"):M("10^3 = 1\\text{'}000")+" ; calcule "+M("2^3")+", "+M("3^3")+"… jusqu'à dépasser";
 return{ctx:n<0?"encadrer-cubique-neg":"encadrer-cubique",
 hint:"Cherche l'entier dont le cube est juste en dessous de "+an+" (repères : "+rep+")"+(n<0?", puis remets le signe « − » : avec des négatifs, l'ordre s'inverse.":"."),
 guide:n<0?[GS("Laisse d'abord le signe de côté. Repères : "+rep+". Quel est le plus grand entier dont le cube ne dépasse pas "+M(an)+" ?",A,M(A+"^3 = "+TH(A**3))+" et "+M((A+1)+"^3 = "+TH((A+1)**3))+" : "+M(A+" < \\sqrt[3]{"+an+"} < "+(A+1))+"."),
@@ -168,31 +168,31 @@ return Qv("On écrit "+M("\\sqrt[3]{"+TH(n)+"} = a\\sqrt[3]{"+m+"}")+". Que vaut
 {ctx:"extraire-cubique",guide:[GS(M(TH(n)+" \\div "+m)+" ?",c**3,M(c**3)+", un cube parfait."),GS("Racine cubique de "+M(c**3)+" ?",c,M(c)+".")],traps:[TR(c**3,"On sort la racine cubique de "+c**3+", pas le nombre lui-même."),TR(n/ m/ 2,"C'est un cube, pas un carré : cherche le nombre dont le cube vaut "+c**3+".")]});},
 ()=>{const k=R.int(2,7),m=pk([2,3,5,6,7]);
 return Qv("Écris "+M("\\sqrt{"+k*k*m+"}")+" sous la forme "+M("a\\sqrt{b}")+" (touche √).",k*Math.sqrt(m),M("\\sqrt{"+k*k+" \\cdot "+m+"} = "+k+"\\sqrt{"+m+"}")+".",
-{ctx:"simplifier",radical:true,canon:k+"√"+m,hint:"Écris le nombre sous la racine comme un produit dont un facteur est le plus grand carré parfait possible, puis sors sa racine.",guide:[GS("Plus grand carré parfait qui divise "+M(k*k*m)+" ?",k*k,M(k*k*m+" = "+k*k+" \\cdot "+m)+"."),GSR("Résultat ?",k*Math.sqrt(m),M(k+"\\sqrt{"+m+"}")+".")],traps:[TR(k*k*Math.sqrt(m),"On sort la racine du carré : √"+k*k+" = "+k+"."),TR(m*Math.sqrt(k*k),"Le facteur qui sort est la racine du carré parfait.")]});},
+{ctx:"simplifier",radical:true,canon:k+"√"+m,hint:"Écris le nombre sous la racine comme un produit dont un facteur est le plus grand carré parfait possible, puis sors sa racine.",guide:[GS("Plus grand carré parfait qui divise "+M(k*k*m)+" ?",k*k,M(k*k*m+" = "+k*k+" \\cdot "+m)+"."),GSR("Résultat ?",k*Math.sqrt(m),M(k+"\\sqrt{"+m+"}")+".")],traps:[TR(k*k*Math.sqrt(m),"Tu as sorti le carré sans prendre sa racine : devant la racine, on écrit la racine du carré parfait."),TR(m*Math.sqrt(k*k),"Le facteur qui sort est la racine du carré parfait.")]});},
 ()=>{const[a,b,r]=pk([[2,8,4],[3,12,6],[2,18,6],[3,27,9],[5,20,10],[2,32,8],[6,24,12],[3,48,12]]),sw=R.rand()<0.5;
 return Qv("Calcule "+M("\\sqrt{"+(sw?b:a)+"} \\cdot \\sqrt{"+(sw?a:b)+"}")+".",r,M("\\sqrt{"+a+" \\cdot "+b+"} = \\sqrt{"+a*b+"} = "+r)+".",
-{ctx:"produit-entier",guide:[GS("Produit sous la racine "+M(a+" \\cdot "+b)+" ?",a*b,M(a*b)+"."),GS("Racine ?",r,M(r)+".")],traps:[TR(r6(Math.sqrt(a)+Math.sqrt(b)),"√a · √b = √(a · b), pas √a + √b."),TR(a*b,"N'oublie pas la racine.")]});},
+{ctx:"produit-entier",guide:[GS("Produit sous la racine "+M(a+" \\cdot "+b)+" ?",a*b,M(a*b)+"."),GS("Racine ?",r,M(r)+".")],traps:[TR(r6(Math.sqrt(a)+Math.sqrt(b)),"\\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\), pas \\(\\sqrt{a} + \\sqrt{b}\\)."),TR(a*b,"N'oublie pas la racine.")]});},
 ()=>{const[n,d,r]=pk([[72,2,6],[75,3,5],[98,2,7],[48,3,4],[80,5,4],[128,2,8],[63,7,3],[50,2,5]]);
 return Qv("Calcule "+M("\\frac{\\sqrt{"+n+"}}{\\sqrt{"+d+"}}")+".",r,M("\\sqrt{\\frac{"+n+"}{"+d+"}} = \\sqrt{"+n/ d+"} = "+r)+".",
-{ctx:"quotient",guide:[GS(M(n+" : "+d)+" ?",n/ d,M(n/ d)+"."),GS("Racine ?",r,M(r)+".")],traps:[TR(n/ d,"N'oublie pas la racine."),TR(r6(Math.sqrt(n)-Math.sqrt(d)),"√a : √b = √(a : b).")]});},
+{ctx:"quotient",guide:[GS(M(n+" : "+d)+" ?",n/ d,M(n/ d)+"."),GS("Racine ?",r,M(r)+".")],traps:[TR(n/ d,"N'oublie pas la racine."),TR(r6(Math.sqrt(n)-Math.sqrt(d)),"\\(\\sqrt{a} : \\sqrt{b} = \\sqrt{a : b}\\).")]});},
 ],
 3:[
 ()=>{const m=pk([2,3,5]),a=R.int(2,4),b=R.int(2,5);
 return Qv("Simplifie : "+M("\\sqrt{"+a*a*m+"} + \\sqrt{"+b*b*m+"}")+" (forme "+M("a\\sqrt{b}")+").",(a+b)*Math.sqrt(m),M(a+"\\sqrt{"+m+"} + "+b+"\\sqrt{"+m+"} = "+(a+b)+"\\sqrt{"+m+"}")+".",
-{ctx:"somme",radical:true,canon:(a+b)+"√"+m,guide:[GSR("Première racine simplifiée ?",a*Math.sqrt(m),M(a+"\\sqrt{"+m+"}")+"."),GSR("Seconde ?",b*Math.sqrt(m),M(b+"\\sqrt{"+m+"}")+"."),GSR("Somme ?",(a+b)*Math.sqrt(m),M((a+b)+"\\sqrt{"+m+"}")+".")],traps:[TR(r6(Math.sqrt(a*a*m+b*b*m)),"√x + √y n'est pas √(x + y) : simplifie chaque racine d'abord.")]});},
+{ctx:"somme",radical:true,canon:(a+b)+"√"+m,guide:[GSR("Première racine simplifiée ?",a*Math.sqrt(m),M(a+"\\sqrt{"+m+"}")+"."),GSR("Seconde ?",b*Math.sqrt(m),M(b+"\\sqrt{"+m+"}")+"."),GSR("Somme ?",(a+b)*Math.sqrt(m),M((a+b)+"\\sqrt{"+m+"}")+".")],traps:[TR(r6(Math.sqrt(a*a*m+b*b*m)),"\\(\\sqrt{x} + \\sqrt{y}\\) n'est pas \\(\\sqrt{x + y}\\) : simplifie chaque racine d'abord.")]});},
 ()=>{const k=R.int(2,6),m=pk([2,3,5,7]),v=k*k*m;
 return Qv("Calcule "+M("\\left("+k+"\\sqrt{"+m+"}\\right)^2")+".",v,M(k+"^2 \\cdot \\left(\\sqrt{"+m+"}\\right)^2 = "+k*k+" \\cdot "+m+" = "+v)+".",
 {ctx:"carre-radical",guide:[GS(M(k+"^2")+" ?",k*k,M(k*k)+"."),GS(M("\\left(\\sqrt{"+m+"}\\right)^2")+" ?",m,M(m)+"."),GS("Produit ?",v,M(v)+".")],traps:[TR(k*m,"Le "+k+" est aussi élevé au carré."),TR(2*k*m,"Au carré, on multiplie par lui-même.")]});},
 ()=>{const c=R.int(2,12),x=pk([["la diagonale d'un carré de côté "+M(c)+" cm",2,"diag-carre"],["la diagonale d'un rectangle de "+M(c)+" cm sur "+M(c)+" cm",2,"diag-carre"],["la hauteur d'un triangle équilatéral de côté "+M(2*c)+" cm",3,"hauteur"]]),v=c*Math.sqrt(x[1]);
 return Qv("Calcule la valeur exacte de "+x[0]+" (forme "+M("a\\sqrt{b}")+").",v,x[2]==="hauteur"?M("h^2 = "+(2*c)+"^2 - "+c+"^2 = "+3*c*c)+", donc "+M("h = "+c+"\\sqrt{3}")+" cm.":M("d^2 = "+c+"^2 + "+c+"^2 = "+2*c*c)+", donc "+M("d = "+c+"\\sqrt{2}")+" cm.",
-{ctx:x[2],radical:true,canon:c+"√"+x[1],guide:[GS("Pythagore : carré de la longueur cherchée ?",x[1]*c*c,M(x[1]*c*c)+"."),GSR("Valeur exacte ?",v,M(c+"\\sqrt{"+x[1]+"}")+".")],traps:[TR(x[1]*c,"On prend la racine de "+x[1]*c*c+" : "+c+"√"+x[1]+"."),TR(r6(c*x[1]/ 2),"Utilise Pythagore.")]});},
+{ctx:x[2],radical:true,canon:c+"√"+x[1],guide:[GS("Pythagore : carré de la longueur cherchée ?",x[1]*c*c,M(x[1]*c*c)+"."),GSR("Valeur exacte ?",v,M(c+"\\sqrt{"+x[1]+"}")+".")],traps:[TR(x[1]*c,"Tu as oublié la racine carrée à la fin : Pythagore donne le carré de la longueur."),TR(r6(c*x[1]/ 2),"Utilise Pythagore.")]});},
 ()=>{const[a,b,r]=pk([[4,16,4],[2,32,4],[9,3,3],[25,5,5],[3,72,6],[2,4,2],[4,54,6],[5,200,10]]),sw=R.rand()<0.5;
 return Qv("Calcule "+M("\\sqrt[3]{"+(sw?b:a)+"} \\cdot \\sqrt[3]{"+(sw?a:b)+"}")+".",r,M("\\sqrt[3]{"+a+" \\cdot "+b+"} = \\sqrt[3]{"+a*b+"} = "+r)+".",
 {ctx:"produit-cubique",guide:[GS("Produit sous la racine "+M(a+" \\cdot "+b)+" ?",a*b,M(a*b)+"."),GS("Racine cubique ?",r,M(r)+" car "+M(r+"^3 = "+a*b)+".")],traps:[TR(r6(Math.cbrt(a)+Math.cbrt(b)),"On multiplie les racines, on n'additionne pas."),TR(a*b,"N'oublie pas la racine cubique du produit.")]});},
 ()=>{const s2=R.int(3,12),c=R.int(2,6)*(R.rand()<0.6?-1:1),v=s2+c;
 if(v===0||v===1)return RA0[3][RA0[3].length-1]();
 return Qv("Calcule "+M("\\sqrt{"+s2*s2+"} + \\sqrt[3]{"+TH(c**3)+"}")+".",v,M(s2+(c<0?" - "+-c:" + "+c)+" = "+v)+", car "+M(CUB(c)+" = "+TH(c**3))+".",
-{ctx:"carree-cubique",guide:[GS(M("\\sqrt{"+s2*s2+"}")+" ?",s2,M(s2)+"."),GS(M("\\sqrt[3]{"+TH(c**3)+"}")+" ?",c,M(c)+"."),GS("Somme ?",v,M(v)+".")],traps:[TR(s2-c,"La racine cubique d'un négatif est négative : "+M("\\sqrt[3]{"+TH(c**3)+"} = "+c)+".")]});},
+{ctx:"carree-cubique",guide:[GS(M("\\sqrt{"+s2*s2+"}")+" ?",s2,M(s2)+"."),GS(M("\\sqrt[3]{"+TH(c**3)+"}")+" ?",c,M(c)+"."),GS("Somme ?",v,M(v)+".")],traps:[TR(s2-c,"Tu t'es trompé de signe : la racine cubique d'un nombre négatif est négative.")]});},
 ],
 };
 
@@ -246,14 +246,14 @@ const n=k*k*m;
 return Qv("Écris "+M("\\sqrt{"+TH(n)+"}")+" sous la forme "+M("a\\sqrt{b}")+", avec "+M("b")+" le plus petit possible (touche √).",k*Math.sqrt(m),M("\\sqrt{"+TH(n)+"} = \\sqrt{"+k*k+" \\cdot "+m+"} = "+k+"\\sqrt{"+m+"}")+".",
 {ctx:"extraire-grand",radical:true,canon:k+"√"+m,
 guide:[GS("Plus grand carré parfait qui divise "+M(TH(n))+" ?",k*k,M(TH(n)+" = "+k*k+" \\cdot "+m)+"."),GS("Racine de ce carré parfait ?",k,M("\\sqrt{"+k*k+"} = "+k)+"."),GSR("Résultat ?",k*Math.sqrt(m),M(k+"\\sqrt{"+m+"}")+".")],
-traps:[TR(k*k*Math.sqrt(m),"On sort la racine du carré parfait : "+M("\\sqrt{"+k*k+"} = "+k)+", pas "+k*k+"."),TR(m*k,"Le facteur qui sort est la racine du carré parfait ; "+m+" reste sous la racine.")]});});
+traps:[TR(k*k*Math.sqrt(m),"Tu as sorti le carré parfait sans prendre sa racine : devant la racine, on écrit la racine du carré parfait."),TR(m*k,"Le facteur qui sort est la racine du carré parfait ; "+m+" reste sous la racine.")]});});
 RP[2].push(()=>{let c,m;do{c=pk([2,3,4,5,6,10,20]);m=pk([2,3,4,5,6,7,9]);}while(c**3*m>100000);
 const s=R.rand()<0.5?-1:1,n=s*c**3*m,a=s*c;
 return Qv("On écrit "+M("\\sqrt[3]{"+TH(n)+"} = a\\sqrt[3]{"+m+"}")+". Que vaut "+M("a")+" ?",a,
 M("\\sqrt[3]{"+TH(n)+"} = \\sqrt[3]{"+(s<0?"("+TH(-(c**3))+")":TH(c**3))+" \\cdot "+m+"} = "+a+"\\sqrt[3]{"+m+"}")+(s<0?" : la racine cubique d'un nombre négatif est négative.":"."),
 {ctx:s<0?"extraire-cubique-neg":"extraire-cubique-grand",
 guide:[GS("Plus grand cube parfait qui divise "+M(TH(c**3*m))+" ?",c**3,M(TH(c**3*m)+" = "+TH(c**3)+" \\cdot "+m)+"."),GS("Racine cubique de ce cube, avec le signe ?",a,M(a)+".")],
-traps:[TR(-a,s<0?"La racine cubique d'un nombre négatif est négative.":"Le nombre est positif : sa racine cubique aussi."),TR(s*c*c,"On cherche un cube parfait ("+c+" · "+c+" · "+c+"), pas un carré.")]});});
+traps:[TR(-a,s<0?"La racine cubique d'un nombre négatif est négative.":"Le nombre est positif : sa racine cubique aussi."),TR(s*c*c,"Tu as cherché un carré : ici, on cherche un cube parfait (un nombre multiplié trois fois par lui-même).")]});});
 RP[3].push(()=>{const m=pk([2,3,5,6,7]);let ks,cs,tot;
 do{ks=[R.int(2,10),R.int(2,10),R.int(2,10)];cs=[0,1,2].map(()=>pk([2,3,4,5,6,7])*(R.rand()<0.5?-1:1));tot=cs[0]*ks[0]+cs[1]*ks[1]+cs[2]*ks[2];}
 while(new Set(ks).size<3||ks.some((k)=>k*k*m>1000)||Math.abs(tot)<2);
@@ -283,26 +283,26 @@ M("\\frac{"+rT(c,N0)+"}{"+rT(d,p)+"} = "+(f!==1?f+" \\cdot ":"")+"\\sqrt{\\frac{
 {ctx:"quotient-radicaux",radical:true,canon:f*a+"√"+q,
 guide:[...(f!==1?[GS("Quotient des nombres devant les racines "+M(c+" \\div "+d)+" ?",f,M(f)+".")]:[]),GS("Quotient sous la racine "+M(N0+" \\div "+p)+" ?",a*a*q,M(a*a*q)+"."),
 GSR("Simplifie et termine :",f*a*Math.sqrt(q),M(f*a+"\\sqrt{"+q+"}")+".")],
-traps:[TR(f*a*q,"La racine de "+q+" reste : "+M("\\sqrt{"+a*a*q+"} = "+a+"\\sqrt{"+q+"}")+"."),TR(f*a*a*Math.sqrt(q),"On sort la racine de "+a*a+", soit "+a+".")]});});
+traps:[TR(f*a*q,"Tu as sorti "+q+" de la racine : seul le facteur carré parfait en sort, "+M("\\sqrt{"+q+"}")+" reste."),TR(f*a*a*Math.sqrt(q),"On sort la racine de "+a*a+", soit "+a+".")]});});
 
 
 const TH=(v)=>{let[i,f]=String(r6(v)).split(".");if(i.replace("-","").length>=4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g,"\\text{'}");return i+(f?"{,}"+f:"");};
 const TRIP=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[12,16,20]];
 const CA={
 1:[
-()=>{const k=R.int(6,15);
+()=>{const k=R.int(6,13);
 return Qv("Calcule : "+M("\\sqrt{"+k*k+"}"),k,M(k+"^2 = "+k*k)+", donc "+M("\\sqrt{"+k*k+"} = "+k)+".",
 {ctx:"racine",guide:[GS("Quel est le carré de "+M(k-1)+" ?",(k-1)**2,M((k-1)**2)+" : trop petit."),GS("Et le carré de "+M(k)+" ?",k*k,M(k*k)+" : c'est le nombre sous la racine."),GS(M("\\sqrt{"+k*k+"}")+" = ?",k,M(k)+".")],
 traps:[TR((k*k)/ 2,"La racine carrée n'est pas la moitié : on cherche le nombre qui, multiplié par lui-même, donne "+k*k+"."),TR(k+1,M((k+1)+"^2 = "+(k+1)**2)+", trop grand.")]});},
-()=>{const k=R.int(11,19);
+()=>{const k=R.int(11,13);
 return Qv("Calcule de tête : "+M(k+"^2"),k*k,M(k+"^2 = "+k+" \\cdot "+k+" = "+k+" \\cdot 10 + "+k+" \\cdot "+(k-10)+" = "+10*k+" + "+k*(k-10)+" = "+k*k)+".",
 {ctx:"carre",guide:[GS(M(k+" \\cdot 10")+" = ?",10*k,M(10*k)+"."),GS(M(k+" \\cdot "+(k-10))+" = ?",k*(k-10),M(k*(k-10))+"."),GS(M(k+"^2")+" = ?",k*k,M(10*k+" + "+k*(k-10)+" = "+k*k)+".")],
-traps:[TR(2*k,M(k+"^2")+", c'est "+k+" · "+k+", pas "+k+" · 2."),TR(100+(k-10)**2,"(10 + "+(k-10)+")² n'est pas 10² + "+(k-10)+"² : il manque le double produit.")]});},
-()=>{const k=pk([2,3,4,5,6,10]);
+traps:[TR(2*k,M(k+"^2")+", c'est "+k+" · "+k+", pas "+k+" · 2."),TR(100+(k-10)**2,M("(10 + "+(k-10)+")^2")+" n'est pas "+M("10^2 + "+(k-10)+"^2")+" : il manque le double produit.")]});},
+()=>{const k=pk([2,3,4,5,10]);
 return Qv("Calcule : "+M("\\sqrt[3]{"+TH(k**3)+"}"),k,M(k+"^3 = "+k+" \\cdot "+k+" \\cdot "+k+" = "+TH(k**3))+", donc "+M("\\sqrt[3]{"+TH(k**3)+"} = "+k)+".",
 {ctx:"cube",guide:[GS("Quel est le cube de "+M(k)+" ("+M(k+" \\cdot "+k+" \\cdot "+k)+") ?",k**3,M(TH(k**3))+"."),GS(M("\\sqrt[3]{"+TH(k**3)+"}")+" = ?",k,M(k)+".")],
 traps:[TR(k**3/ 3,"La racine cubique n'est pas le tiers : on cherche le nombre dont le cube vaut "+k**3+"."),TR(Math.sqrt(k**3),"Racine cubique, pas racine carrée.")]});},
-()=>{const k=R.int(5,15),c=pk([["Un carré a une aire de "+M(k*k+"\\text{ cm}^2")+". Quelle est la longueur de son côté (en cm) ?","aire"],["Un potager carré mesure "+M(k*k+"\\text{ m}^2")+". Quelle longueur de clôture faut-il pour un seul de ses côtés (en m) ?","potager"],["On veut ranger "+M(k*k)+" chaises en un carré parfait (autant de rangées que de chaises par rangée). Combien de chaises par rangée ?","chaises"]]);
+()=>{const k=R.int(5,13),c=pk([["Un carré a une aire de "+M(k*k+"\\text{ cm}^2")+". Quelle est la longueur de son côté (en cm) ?","aire"],["Un potager carré mesure "+M(k*k+"\\text{ m}^2")+". Quelle longueur de clôture faut-il pour un seul de ses côtés (en m) ?","potager"],["On veut ranger "+M(k*k)+" chaises en un carré parfait (autant de rangées que de chaises par rangée). Combien de chaises par rangée ?","chaises"]]);
 return Qv(c[0],k,"Côté "+M("= \\sqrt{"+k*k+"} = "+k)+" (car "+M(k+"^2 = "+k*k)+").",
 {ctx:c[1],guide:[GS("Le côté au carré donne "+M(k*k)+" : côté "+M("= \\sqrt{"+k*k+"}")+" = ?",k,M(k)+".")],
 traps:[TR((k*k)/ 4,"On ne divise pas par 4 (ça, c'est pour le périmètre)."),TR((k*k)/ 2,"La racine n'est pas la moitié.")]});},
@@ -319,7 +319,7 @@ traps:[TR(k/ 100,M("\\sqrt{100} = 10")+", pas 100 : la racine a deux fois moins 
 ()=>{const[a,b,c]=pk(TRIP);
 return Qv("Calcule : "+M("\\sqrt{"+a+"^2 + "+b+"^2}"),c,M("\\sqrt{"+a*a+" + "+b*b+"} = \\sqrt{"+c*c+"} = "+c)+".",
 {ctx:"somme-carres",guide:[GS(M(a+"^2 + "+b+"^2")+" = ?",c*c,M(a*a+" + "+b*b+" = "+c*c)+"."),GS(M("\\sqrt{"+c*c+"}")+" = ?",c,M(c)+".")],
-traps:[TR(a+b,"√(a² + b²) ≠ a + b : on calcule d'abord la somme sous la racine."),TR(c*c,"N'oublie pas la racine.")]});},
+traps:[TR(a+b,"\\(\\sqrt{a^2 + b^2} \\ne a + b\\) : on calcule d'abord la somme sous la racine."),TR(c*c,"N'oublie pas la racine.")]});},
 ()=>{const[p,q]=pk([[1,4],[4,9],[9,16],[1,9],[16,25],[4,25],[9,49],[25,36]]),v=Math.sqrt(p)/ Math.sqrt(q);
 return Qv("Calcule : "+M("\\sqrt{\\frac{"+p+"}{"+q+"}}")+FA+".",v,M("\\frac{\\sqrt{"+p+"}}{\\sqrt{"+q+"}} = \\frac{"+Math.sqrt(p)+"}{"+Math.sqrt(q)+"}")+".",
 {ctx:"fraction",canon:Math.sqrt(p)+"/"+Math.sqrt(q),guide:[GS("Racine du numérateur ?",Math.sqrt(p),M(Math.sqrt(p))+"."),GS("Racine du dénominateur ?",Math.sqrt(q),M(Math.sqrt(q))+"."),GS(M("\\sqrt{\\frac{"+p+"}{"+q+"}}")+" = ?",v,M("\\frac{"+Math.sqrt(p)+"}{"+Math.sqrt(q)+"}")+".")],
@@ -355,11 +355,11 @@ return Qv("Calcule "+M("\\sqrt{"+a+"^2 + "+b+"^2}")+".",c,M(a+"^2 + "+b+"^2 = "+
 
 const PV={
 1:[
-()=>{const t=pk([5,10,15,20,25,30,50]),p=20*R.int(2,15),inc=(p*t)/ 100,v=p+inc,c=pk([["Un article coûte","son prix augmente"],["Un abonnement de fitness coûte","son prix augmente"],["Une place de concert coûte","le prix augmente"]]);
+()=>{const t=pk([10,20,25,50]),p=20*R.int(2,15),inc=(p*t)/ 100,v=p+inc,c=pk([["Un article coûte","son prix augmente"],["Un abonnement de fitness coûte","son prix augmente"],["Une place de concert coûte","le prix augmente"]]);
 return Qv(c[0]+" "+M(p)+" CHF ; "+c[1]+" de "+M(t+"\\,\\%")+". Nouveau prix (en CHF) ?",v,"Augmentation : "+M("\\frac{"+t+"}{100} \\cdot "+p+" = "+N(inc))+" CHF ; nouveau prix "+M(p+" + "+N(inc)+" = "+N(v))+" CHF.",
 {ctx:"hausse",guide:[GS("Montant de l'augmentation : "+M(t+"\\,\\%")+" de "+M(p)+" = ?",inc,M(N(inc))+" CHF."),GS("Nouveau prix ?",v,M(p+" + "+N(inc)+" = "+N(v))+" CHF.")],
 traps:[TR(inc,"C'est l'augmentation ; il faut l'ajouter au prix de départ."),TR(p+t,"On ajoute "+t+" %, pas "+t+" CHF.")]});},
-()=>{const t=pk([10,15,20,25,30,40]),p=20*R.int(2,15),red=(p*t)/ 100,v=p-red,c=pk([["Un jean à","est soldé"],["Un vélo à","bénéficie d'une réduction"],["Une console à","est en promotion"]]);
+()=>{const t=pk([10,20,25,50]),p=20*R.int(2,15),red=(p*t)/ 100,v=p-red,c=pk([["Un jean à","est soldé"],["Un vélo à","bénéficie d'une réduction"],["Une console à","est en promotion"]]);
 return Qv(c[0]+" "+M(p)+" CHF "+c[1]+" de "+M(t+"\\,\\%")+". Combien le paie-t-on (en CHF) ?",v,"Réduction : "+M("\\frac{"+t+"}{100} \\cdot "+p+" = "+N(red))+" CHF ; prix "+M(p+" - "+N(red)+" = "+N(v))+" CHF.",
 {ctx:"baisse",guide:[GS("Montant de la réduction ?",red,M(N(red))+" CHF."),GS("Prix payé ?",v,M(p+" - "+N(red)+" = "+N(v))+" CHF.")],
 traps:[TR(red,"C'est la réduction ; il faut la retirer du prix."),TR(p-t,"On retire "+t+" %, pas "+t+" CHF.")]});},
@@ -428,7 +428,7 @@ fracops:"Signe d'abord, puis priorités : × et : avant + et −. Diviser, c'est
 rac:"La racine carrée de a est le nombre positif dont le carré vaut a : √49 = 7. Pour l'encadrer, cherche les carrés parfaits voisins : 7² = 49 < 55 < 64 = 8². La racine cubique de a est le nombre dont le cube vaut a : ∛125 = 5.",
 racprop:"√(a · b) = √a · √b et √(a ÷ b) = √a ÷ √b ; sors les carrés parfaits : √72 = √(36 · 2) = 6√2. On additionne seulement des racines semblables : 2√3 + 5√3 = 7√3. Mais √(a + b) ≠ √a + √b. Racine cubique : ∛(−8) = −2, ∛1080 = ∛(216 · 5) = 6∛5.",
 carres:"Carrés à connaître par cœur, de 1² à 20². La racine carrée « défait » le carré. La racine cubique « défait » le cube. Attention : √(a + b) n'est pas √a + √b.",
-pctvar:"+t % : multiplier par 1 + t/100 ; −t % : par 1 − t/100. Pour revenir au départ, on divise. Variations successives : on multiplie les coefficients.",
+pctvar:"\\(+t\\,\\%\\) : multiplier par \\(1 + \\frac{t}{100}\\) ; \\(-t\\,\\%\\) : par \\(1 - \\frac{t}{100}\\). Pour revenir au départ, on divise. Variations successives : on multiplie les coefficients.",
 });
 if(typeof COMPS!=="undefined")Object.assign(COMPS,{
 rel:["Additionner, soustraire, multiplier","Priorités, puissances, écarts","Expressions, moyennes, enchaînements"],

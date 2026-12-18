@@ -1,91 +1,40 @@
 
 (function(){
 if(typeof FRCH10==="undefined")return;
-const{r6,fS,QN,QR,QX,QSet,QS,GR,pk,ri,TR,gcd,lcm,N,NP,D,Fr,FrS,U,PC,sh,fac,sg,L10,T10,C10,prof10,C10q,HORS10,ST10,horsFR10,okId,FN10,add,pool,hit,old,gen,V,VF,VR,VX,VS,choose,own,ctxOf,frCmp,irred10,sci10,ogSci,VRAI,vrais,P10,nOf,SCIT,ogErr,OGQ,near,ogQuot,TAILLE,ogRatio,FERMI,ogFermi,ogCtrl,SPEED1,DEBIT,MASSE,sansCH,opDiff,ecrMult,divFrac,axFrac,aSurX,PHYS,phys10,vnQuot,vnRac,vnPi,SCIF,vnSci,GRP,pcPartie,pcProp,pcTout,MIX,pcMix,PAR,pairImpair,consec,partage10,periodique10,PREUVE,mdPreuve,PRI,isPr,mdPremier,mdCarre,enc10,arr10,cs10,csn10,balayage,racProd,racSimpl,racAbs,FF,appartient10,coord10,reconnaitre10,sens10,cube10,valInterdite10,lireTab10,optim10,nature10,deuxPts10,penteLue10,paraSec10,aligne10,CL,clTab,classesMoy,classeMed,freq10,FUS,cap,freqFus,pInt,pContraire,pSomme,pCard,plus10,rt10,PF,irrDec,irrQ,encQ,encR,drInter,drParQ,tabPct,AR,arBranche,arRetr,arLect}=FRCH10;
-
-if(typeof REF_FR!=="undefined"){
-const F={
-"2nde.AU.19":{"absval":["droite","altitude","temperature"],"ensembles":["plus-grand-entier","plus-petit-entier","compte-ferme","compte-ouvert"]},
-"2nde.NC.03":{"ensembles":["compte-ferme","compte-ouvert","plus-grand-entier","plus-petit-entier","distance"],"absval":["droite","distance-inf","distance-sup","milieu","plus-proche","calcul"]},
-"2nde.NC.04":{"ensembles":["ecrire-int","union","inter","inter-compte","inter-infini","complement","double-ineq"]},
-
-"2nde.GE.01":{"vect3e":["somme-meme-origine","somme-point","chasles"]},
-"2nde.SP.10":{"probcond":["arbre-texte","arbre-traduire","arbre-branche","arbre-retrouver"]},
-"2nde.AP.01":{"algopy":["type-variable"]},
-"2nde.AP.02":{"algopy":["affectations","si-sinon","ecart","completer-test"]},
-"2nde.AP.04":{"algopy":["boucle-for","boucle-while","completer-range","completer-while"]},
-"2nde.AN.03":{"fref":["carre-lu","inverse-lu","racine-lue","cube10","carre-negatif"],"absval":["image","calcul","eq-simple","preimage","verif"]},
-"2nde.AN.13":{"fref":["comparer-carres","carre-inf","carre-sup","encadrement-carre","encadrer-0"],"absval":["eq-lin","impossible","isoler","inequation","distance-inf","distance-sup"]},
-"2nde.AN.04":{"fref":["carre-egal","carre-inf","carre-sup","inverse-inf","inverse-sup","racine-inf","racine-sup"],"lectgraph":["lire-antecedent","nb-solutions","zero","nb-zeros","signe-graph"]},
-"2nde.AN.07":{"fref":["carre-egal","carre-droite","carre-inf","carre-sup","inverse-inf","inverse-sup","inverse-droite","racine-droite","racine-inf","racine-sup","cube10","racine-lue"]},
-"2nde.AN.14":{"fref":["comparer-carres","comparer-inverses","comparer-inverses-neg","encadrement-carre","encadrer-0","encadrer-inverse"]},
-"2nde.AP.03":{"algopy":["affectations","fonction","remise"]},
-"2nde.AP.05":{"algopy":["boucle-for","boucle-while","syracuse","suite"]},
-"2nde.AP.06":{"algopy":["fonction","remise","ecart","suite"]},
-"2nde.AP.07":{"algopy":["ecart"],"stats":["moyenne","ecart-type","ponderee-20","transformation"]},
-"2nde.AP.08":{"algopy":["boucle-for","boucle-while","syracuse"]},
-"2nde.AU.20":{"vect3e":["lire"],"cart":["v27-phare","v27-cart-inv","cart-n1-0","cart-n2-0"]},
-"2nde.AU.22":{"cart":["nature10","equidistant"]},
-"2nde.GE.04":{"cart":["cart-n1-0","cart-n2-0","v27-cart-inv","v27-phare","symetrique","partage","parallelogramme","equidistant","nature10"]},
-"2nde.GE.07":{"vect3e":["parallelogramme","combinaison","point-image","parametre","norme"],"cart":["parallelogramme","nature10","symetrique","equidistant","partage"]},
-"2nde.AU.01":{"compdiff":["diff-fractions","diff-identite","quotient-puissances","racines-carres","diff-carre","grandes-puissances","diff-fractions-n"]},
-"2nde.NC.10":{"compdiff":["quotient-ventes","quotient-villes","quotient-visites","evolutions"],"tauxevol":["taux-deux-valeurs","quotient","cm-vers-taux"]},
-"2nde.NC.05":{"decarr":["enc10","balayage","encadrement-quotient","encadrement-racine"]},
-"2nde.NC.06":{"decarr":["arr10","cs10","csn10"]},
-"2nde.AU.09":{"distrib":["simple","negatif","lettre","double","double1","double2","deuxdev","difference","erreur","v27-dist-aire","v27-dist-moins","degre3"],"idrem":["plus","moins","diff","erreur","coef","deuxlettres","diff2","v27-idrem-carre","v27-idrem-trou","mental","racines"],"factor":["nombre","carre","diffcarres","erreur-id","maximal1","lettre2","carre2","diffcarres-inv","diffcarres2","parenthese","erreur-mise"]},
-"2nde.NC.09":{"factor":["maximal","maximal-carre","binome-identite","cube"],"distrib":["degre3","deuxdev","difference"],"idrem":["completer","diffcarres"],"eq2fact":["carre-desordre","carres-egaux","facteur-commun","frac-coef","evidence","evidence-frac"]},
-"2nde.GE.08":{"droites":["deux-points10","cartesienne-reduite","vecteur-directeur","point-sur-droite","bougie","taxi"]},
-"2nde.GE.09":{"droites":["pente-lue10","vecteur-directeur","cartesienne-reduite"]},
-"2nde.GE.11":{"droites":["aligne10","point-sur-droite"],"vect3e":["alignement","determinant"]},
-"2nde.GE.12":{"droites":["para-secantes10","parallele","parallele-qcm","secantes-intersection"]},
-"2nde.NC.12":{"eq1":["simple","negatif","fraction","deuxcotes","a-sur-x","ax-frac","decimaux","parentheses","carres-elimines","erreur","identites","lit-a","lit-b","lit-d","parametre"],"ineq1":["ax-b","coef-negatif","deux-membres","droite-graduee","entier","tester"],"eq2fact":["direct","direct-frac","direct-plus","diffcarres1","carre-egal","carre-parfait"]},
-"2nde.NC.11":{"ineq1":["budget","moyenne","tarifs"]},
-"2nde.AN.01":{"fimg":["appartient10","coord10","image-poly","ordonnee-origine","preimage-aff","preimage-carre","image-racine","compose","parametre","erreur"]},
-"2nde.AU.11":{"formule":["droite","duree","electricite","force","milieu","moyenne","pression","rectangle","vitesse","erreur"]},
-"2nde.NC.08":{"formule":["acceleration","chaleur","cone","disque","gaz","temperature","triangle","chute","cinetique","lentille","puissance","pythagore","sphere"]},
-"2nde.NC.02":{"fracops":["irreductible10","irreductible-decomp","irreductible-qcm"]},
-"2nde.NC.07":{"fracops":["priorite","produit","quotient","diff-negative","parenthese","carre","fraction-etagee"],"puiss":["prod","quot","pp","signe","negexp","dix","quotneg","decomp","fracneg","mix","sommeneg","astuce"]},
-"2nde.AU.24":{"statfreq":["angle","angle-vers-pourcent","angle-vers-effectif","cumule","frequence-cumulee","tableau"],"lectgraph":["lire-image","valeur-max","valeur-min","ordonnee","decroissance"]},
-"2nde.AN.06":{"lectgraph":["f-egal-g","f-sup-g","f-de-f"]},
-"2nde.AN.08":{"tabvar":["croissante","decroissante","comparer","image-intervalle"],"lectgraph":["variations","decroissance","symetrie"]},
-"2nde.AN.09":{"tabvar":["maximum","minimum","extremum-partiel"],"lectgraph":["valeur-max","valeur-min","max-intervalle","min-intervalle","max-local"]},
-"2nde.AN.12":{"tabvar":["optim10","nb-solutions","nb-solutions-partiel","zeros"]},
-"2nde.AU.06":{"ordgr":["verifier","vraisemblance","og-ctrl","og-erreur"]},
-"2nde.SP.01":{"pct":["pc-partie","pc-prop","pc-tout","pc-prop-prop","erreur","pc-mix","pc-mix-inv"],"statfreq":["effectif","freq10","frequence","mode-20","cumul-20","freq-fusion","freq-fusion-inv"]},
-"2nde.SP.02":{"tauxevol":["pourcentage-de-pourcentage"],"pct":["pc-prop-prop","pc-depart","pc-evol","pc-mix","pc-mix-inv"]},
-"2nde.AU.27":{"proba":["p-intervalle","p-contraire","p-card"]},
-"2nde.SP.07":{"probcond":["conditionnelle","marginale","case-manquante","tableau-completer-pct"]},
-"2nde.SP.08":{"probcond":["case-manquante","marginale","tableau-completer-pct"]},
-"2nde.SP.11":{"probcond":["conditionnelle","pab-tableau","pba-tableau","definition"]},
-"2nde.SP.12":{"probcond":["arbre-inter","definition","arbre-branche","arbre-lecture-qcm"]},
-"2nde.SP.13":{"probcond":["arbre-inter","arbre-retrouver","definition"]},
-"2nde.SP.14":{"probcond":["faux-positifs","pba-tableau","pab-tableau","arbre-lecture-qcm"]},
-"2nde.AU.26":{"quartiles":["boite","lecture-boite","eiq","eiq-15"]},
-"2nde.SP.06":{"stats":["ecart-type","decalage-sigma","transformation"],"quartiles":["eiq","boite","lecture-boite","eiq-15","valeur-extreme"]},
-"2nde.SP.05":{"stats":["classes-moy","classe-mediane","ponderee-20","mediane-tableau","moyenne","mediane-impair","mediane-pair","mode","mode-20","note-manquante-20","decalage-moyenne"]},
-"2nde.SP.03":{"tauxevol":["taux-deux-valeurs","valeur-initiale","cm-vers-taux","taux-vers-cm","quotient"]},
-"2nde.SP.04":{"tauxevol":["successives","reciproque","repetees","taux-inconnu"]},
-"2nde.AU.21":{"valnum":["aire","perim","vn-pi"]},
-"2nde.GE.02":{"vect3e":["lire","ab","point-image"]},
-"2nde.GE.03":{"vect3e":["chasles","combinaison","parallelogramme"]},
-"2nde.GE.05":{"vect3e":["alignement","determinant","parametre","parallelogramme"]},
-"2nde.GE.06":{"vect3e":["chasles","combinaison","parallelogramme","point-image","parametre"]},
-};
-const Q={"2nde.GE.01":["vect3e"],"2nde.SP.10":["probcond"],"2nde.AP.01":["algopy"],"2nde.AP.02":["algopy"],"2nde.AP.04":["algopy"]};
-REF_FR.f=REF_FR.f||{};for(const c in F)REF_FR.f[c]=Object.assign({},REF_FR.f[c]||{},F[c]);
-REF_FR.q=REF_FR.q||{};for(const c in Q)REF_FR.q[c]=[...new Set([...(REF_FR.q[c]||[]),...Q[c]])];
-}
+const{r6,fS,QN,QR,QX,QSet,QS,GR,pk,ri,TR,gcd,lcm,N,NP,D,Fr,FrS,U,PC,sh,fac,sg,L10,T10,C10,prof10,C10q,HORS10,ST10,horsFR10,okId,FN10,add,pool,hit,old,gen,V,VF,VR,VX,VS,choose,own,ctxOf,__reg}=FRCH10;
+const __L0=new Set(Object.keys(L10)),__T0=new Set(Object.keys(T10));
 
 
+const frCmp=(lv)=>()=>{const P=lv===1?[[2,3],[3,4],[4,5],[5,6],[3,5],[5,8],[7,10]]:[[5,7],[7,9],[8,11],[9,13],[11,15],[13,18]],[a,b]=pk(P);let[c,d]=pk(P);if(a*d===b*c)return null;
+const big=a*d>b*c?[a,b]:[c,d];
+return VF("Sans calculatrice, quelle est la plus grande des deux fractions "+M(Fr(a,b))+" et "+M(Fr(c,d))+" ? (tape la fraction)",big[0]/ big[1],"On compare "+M(a+" \\times "+d+" = "+a*d)+" et "+M(b+" \\times "+c+" = "+b*c)+" (même dénominateur "+b*d+") : la plus grande est "+M(Fr(big[0],big[1]))+".","comparer-frac",
+[GR("Numérateur de "+Fr(a,b)+" sur le dénominateur commun "+b*d+" ?",a*d,M(Fr(a*d,b*d))+".")],[TR(big[0]===a?c/ d:a/ b,"Compare sur un même dénominateur (ou par la différence).")]);};
+const irred10=(lv)=>()=>{const g=pk(lv===1?[4,6,8,9,12]:lv===2?[14,18,24,35,45]:[42,56,63,72,105]),ab=pk([[5,7],[7,11],[3,13],[11,4],[13,9],[5,17],[8,15]]),n=ab[0]*g,d=ab[1]*g;
+return VF("Écris la fraction "+M(Fr(N(n),N(d)))+" sous forme irréductible.",n/ d,M(N(n)+" = "+fac(n))+" et "+M(N(d)+" = "+fac(d))+" : on simplifie par "+g+" : "+M(Fr(N(n),N(d))+" = "+FrS(n,d))+".","irreductible10",
+[GR("Plus grand diviseur commun de "+n+" et "+d+" ?",g,g+".")],[TR(n/ 2/(d/ 2),"Simplifier par 2 ne suffit pas : décompose les deux nombres.")]);};
+own("fracops",{1:[old("fracops",1,["diff-negative"]),old("fracops",1,["produit","quotient"]),frCmp(1),irred10(1),old("fracops",2,["priorite"])],
+2:[old("fracops",2,["parenthese"]),old("fracops",2,["div-entier","priorite"]),irred10(2),frCmp(2),old("fracops",3,["reservoir"])],
+3:[old("fracops",3,["carre"]),old("fracops",3,["fraction-etagee"]),old("fracops",3,["reservoir"]),irred10(3),old("fracmul",3,["heritage"])]},
+[["Opérations sur des fractions simples ; comparer",["diff-negative","produit","quotient","comparer-frac"]],["Rendre une fraction irréductible",["irreductible10"]],["Enchaîner les calculs (priorités, parenthèses, carré, fractions étagées)",["parenthese","div-entier","priorite","carre","fraction-etagee"]],["Problèmes de fractions",["reservoir","heritage"]]],
+["1/3 − 4/5, produit, quotient, comparer 3/4 et 5/7, irréductible","Parenthèses, priorités, fraction irréductible (décomposition), comparer","Carré, fractions étagées, réservoir, héritage, irréductible"]);
 
+const sci10=(lv)=>()=>{const m=pk([1.2,2.5,3.4,4.8,6.1,7.5,9.2]),e=lv===1?pk([5,6,7,-3,-4,-5]):0;
+if(lv===1){const x=r6(m*Math.pow(10,e));return V("Écris "+M(N(x))+" en écriture scientifique "+M("a \\times 10^{n}")+" (avec "+M("1 \\le a < 10")+"). Que vaut "+M("n")+" ?",e,M(N(x)+" = "+N(m)+" \\times 10^{"+e+"}")+".","sci10",[],[TR(e>0?e+1:e-1,"La virgule se place après le premier chiffre non nul : compte les rangs.")]);}
+const a=pk([2,3,4,5,6,8]),b=pk([2,3,4,5]),p=ri(2,8),q=-ri(3,9);
+if(lv===2){const pr=a*b,ee=p+q+(pr>=10?1:0);return V("Calcule "+M("("+a+" \\times 10^{"+p+"}) \\times ("+b+" \\times 10^{"+q+"})")+" et écris le résultat en écriture scientifique "+M("a \\times 10^{n}")+". Que vaut "+M("n")+" ?",ee,M(a+" \\times "+b+" = "+pr)+" et "+M("10^{"+p+"} \\times 10^{"+q+"} = 10^{"+(p+q)+"}")+" ; "+M(pr+" \\times 10^{"+(p+q)+"} = "+N(pr>=10?pr/ 10:pr)+" \\times 10^{"+ee+"}")+".","sci10",[GR("Exposant de 10 avant d'ajuster a ?",p+q,(p+q)+".")],[TR(p+q,"Le produit "+pr+" n'est pas entre 1 et 10 : ajuste l'exposant."),TR(p*q,"On ajoute les exposants.")]);}
+const A=a*b,ee=p-q-(b>=1?0:0);return V("Calcule "+M(Fr(N(A)+" \\times 10^{"+p+"}",b+" \\times 10^{"+q+"}"))+" et écris le résultat "+M("a \\times 10^{n}")+" avec "+M("a = "+a)+". Que vaut "+M("n")+" ?",ee,M(Fr(N(A),b)+" = "+a)+" et "+M(Fr("10^{"+p+"}","10^{"+q+"}")+" = 10^{"+p+" - ("+q+")} = 10^{"+(p-q)+"}")+".","sci10",[],[TR(p+q,"Pour un quotient, on soustrait les exposants : "+p+" − ("+q+").")]);};
+own("puiss",{1:[old("puiss",1,["prod","quot","pp"]),old("puiss",1,["signe"]),old("puiss",2,["negexp"]),old("puiss",2,["astuce"]),sci10(1)],
+2:[old("puiss",2,["dix","quotneg"]),old("puiss",2,["erreur"]),old("puiss",3,["decomp"]),old("puiss",3,["fracneg"]),sci10(2)],
+3:[old("puiss",3,["mix"]),old("puiss",3,["sommeneg"]),old("puiss",3,["fracneg"]),old("puiss",3,["decomp"]),sci10(3)]},
+[["Règles de calcul (produit, quotient, puissance de puissance, puissance de 10)",["prod","quot","pp","dix","quotneg","mix","erreur"]],["Exposants négatifs, inverses ; signe",["negexp","fracneg","sommeneg","signe"]],["Calcul astucieux, décomposition",["astuce","decomp"]],["Écriture scientifique",["sci10"]]],
+["4³ × 4⁵, 5⁶/5⁴, (4³)², −3², 4⁻³, 2³ × 50³, écriture scientifique","Quotient de puissances, 10⁴ ÷ (2³ × 5²), (4/7)⁻³, produit en écriture scientifique","Puissances mêlées, 5⁻¹ + 2⁻², (4/7)⁻³, quotient en écriture scientifique"]);
 
-
-globalThis.FR_HIDE=Object.assign(globalThis.FR_HIDE||{},{10:["fracadd","fracmul","fracsimp","fractout","premiers","relrep","uvol","racenc","pctvar","racinv","ineq","probaxiomes","proba2","linfn","vecgeo","diagr"]});
-
-
-
-globalThis.JJ_FR_GARDE=Object.assign(globalThis.JJ_FR_GARDE||{},{10:["4e.NC.12","3e.NC.01","6e.NC.41","3e.NC.09","3e.NC.11","3e.PF.06","3e.PF.07","4e.GM.02","3e.EG.05","4e.DP.04"]});
-globalThis.NOFR10=(id,lv)=>(L10[id]&&L10[id][lv]?L10[id][lv]():null);
-globalThis.TECH10=T10;globalThis.COMPS10=C10;
+own("fracconv",{1:[old("fracconv",1,["p2d","f2d"]),old("fracconv",1,["d2f"]),old("fracconv",1,["test","sport","billes"]),old("fracconv",2,["per1"]),old("fracconv",2,["compare"])],
+2:[old("fracconv",2,["per1"]),old("fracconv",2,["p2f","f2p"]),old("fracconv",2,["compare"]),old("fracconv",3,["per2"]),old("fracconv",3,["pdefrac"])],
+3:[old("fracconv",3,["soldes"]),old("fracconv",3,["permixte"]),old("fracconv",3,["pdefrac"]),old("fracconv",3,["per2"])]},
+[["Fraction ↔ pourcentage ↔ décimal",["p2f","f2p","pdefrac","p2d","f2d","d2f","test","sport","billes"]],["Décimal périodique → fraction (nombre rationnel)",["per1","per2","permixte"]],["Comparer des nombres écrits de façons différentes",["compare","soldes"]]],
+["2,5 % en décimal, 7/20 en décimal, 0,15 en fraction, pourcentage de réussite, 0,777… en fraction, comparer","0,63 63… en fraction, % d'une fraction, comparer","Baisses successives en fraction et en %, 0,4666…, 60 % de 8/9"]);
+Object.assign(FRCH10,{frCmp,irred10,sci10});
+__reg(Object.keys(L10).filter((k)=>!__L0.has(k)),Object.keys(T10).filter((k)=>!__T0.has(k)));
 })();
 

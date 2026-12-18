@@ -197,8 +197,10 @@ async def scenario(port, url):
         at = await eleve12()
         ok(at == sans_k and not val(await ev("chapOk(null)")), "1re Collège, élève sans notion travaillée : socle seul avant l'accueil (%d segments, %d chapitres différés)" % (len(at or []), len(k12)))
         # séance : les chapitres des notions du programme sont chargés avant la 1re question, aucune question tirée sans son chapitre
+        # 18.12 (publication annulée) : selon la date, la séance s'ouvre sur la leçon d'une notion nouvellement ouverte (« Nouvelle notion »,
+        # .eyebrow) au lieu d'une question ; la condition des chapitres chargés (chapOk du plan, __chapMiss vide) reste la même.
         r = val(await ev("(window.__chapMiss = [], startSession(), 1)"))
-        q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices') && session && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null"))
+        q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices, #app .eyebrow') && session && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null"))
         miss = val(await ev("JSON.stringify(window.__chapMiss || [])"))
         ok(q == 1 and miss == "[]", "1re Collège : séance, chapitres du programme chargés à la demande avant la question (tirées sans chapitre : %s)" % miss)
         await erreurs()
@@ -266,7 +268,7 @@ async def scenario(port, url):
            "MP 3e, élève sans notion travaillée : socle seul avant l'accueil, ni banques RICH de la MP ni leçons actives MP 3e (%d segments)" % len(at or []))
         # séance : aucune question tirée sans son chapitre
         r = val(await ev("(window.__chapMiss = [], startSession(), 1)"))
-        q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices') && session && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null"))
+        q = val(await attend("document.querySelector('#app .qtext, #app input, #app .choices, #app .eyebrow') && session && chapOk(session.plan.map((e) => String(e).replace(/^PROB:/, '').split('|')[0])) ? 1 : null"))
         ok(q == 1 and val(await ev("JSON.stringify(window.__chapMiss || [])")) == "[]", "MP 3e : séance, chapitres du programme chargés avant la question")
         await erreurs()
         # préparation d'évaluation : banques RICH de la MP chargées, sujet riche de la MP choisi

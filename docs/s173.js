@@ -1,31 +1,51 @@
 
-RAPX.ch("pow9",/^racine$/,"retrouver la base.",["Cherche le nombre qui, multiplié par lui-même (2 fois pour un carré, 3 fois pour un cube), donne le résultat.","Essaie des nombres simples, puis ajuste."],"\\(? \\cdot ? = 49\\) : \\(7 \\cdot 7 = 49\\).");
-RAPX.ch("relrep",/^(milieu|milieu-b|v27-rel-plongeurs|v27-rel-tiers)$/,"milieu et partage d'un segment.",["Distance entre les deux nombres : le plus grand moins le plus petit.","Milieu : on avance de la moitié de cette distance depuis le plus petit (ou : la somme des deux nombres divisée par 2).","Partage en 3 : on avance d'un tiers de la distance."],
-"entre \\(-4\\) et \\(6\\) : distance 10, milieu \\(-4 + 5 = 1\\).");
-RAPX.ch("fracper",/^rang-groupe$/,"le chiffre d'un rang donné.",["Repère la période et sa longueur \\(p\\) (le groupe de chiffres qui se répète).","Divise le rang cherché par \\(p\\) : le reste dit quel chiffre du groupe on obtient (reste 0 : le dernier du groupe)."],
-"\\(0{,}\\overline{142857}\\) : 6 chiffres ; rang 20 = 3 groupes et reste 2, donc le 2e chiffre du groupe : 4.");
-RAPX.ch("volpave",/^(pave-hauteur|cube-arete|recipient-hauteur)$/,"retrouver une dimension.",["Écris la formule : \\(V = a \\cdot b \\cdot c\\) (cube : \\(V = a^3\\)).","Divise le volume par le produit des dimensions connues (cube : cherche le nombre dont le cube vaut \\(V\\))."],
-"\\(V = 60\\ \\text{cm}^3\\), base \\(5 \\times 4\\) : hauteur \\(60 : 20 = 3\\) cm.");
-RAPX.ch("vol",/^(pave-dim|cyl-h)$/,"retrouver une dimension.",["Volume = aire de la base × hauteur.","Hauteur = volume divisé par l'aire de la base (cylindre : base \\(\\pi r^2\\))."],"\\(V = 300\\ \\text{cm}^3\\), base \\(50\\ \\text{cm}^2\\) : hauteur 6 cm.");
-RAPX.ch("agrand",/^(perim-moitie|perim-k|angle-k|angle|perimetre)$/,"ce qui change, ce qui ne change pas.",["Toutes les longueurs sont multipliées par \\(k\\) : le périmètre aussi.","Les angles ne changent pas : la forme est gardée."],"facteur 3 : un périmètre de 10 cm devient 30 cm, un angle de 40° reste 40°.");
-RAPX.ch("decadd",/^(parenthese|regrouper)$/,"parenthèses, regrouper.",["Calcule d'abord les parenthèses.","Sans parenthèses, on peut changer l'ordre des termes d'une somme : regroupe ceux qui font un compte rond."],
-"\\(2{,}7 + 5{,}6 + 7{,}3 = (2{,}7 + 7{,}3) + 5{,}6 = 10 + 5{,}6\\).");
-RAPX.ch("rel",/^(puiss-sans-par|puiss-par|puiss-comp)$/,"puissances de nombres relatifs.",["\\((-3)^2\\) : l'exposant porte sur \\(-3\\), \\((-3) \\cdot (-3) = 9\\).","\\(-3^2\\) : l'exposant porte seulement sur 3, le « − » reste devant : \\(-(3 \\cdot 3) = -9\\).","Exposant pair : résultat positif ; impair : le signe reste."],"");
-RAPX.ch("ordgr",/^(arrondir|arrondir-dec)$/,"arrondir.",["Repère le chiffre du rang demandé.","Regarde le chiffre juste après : 0 à 4, on garde ; 5 à 9, on augmente de 1 le chiffre du rang."],"\\(3{,}467\\) au dixième : le chiffre suivant est 6, donc \\(3{,}5\\).");
-RAPX.ch("premiers",/^(decomp-simp|decomp-pgdc|decomp-ppmc|carre-decomp)$/,"utiliser la décomposition.",["PGDC : les facteurs premiers communs, avec le plus petit exposant ; PPMC : tous les facteurs, avec le plus grand exposant.",
-"Simplifier une fraction : on barre les facteurs communs au numérateur et au dénominateur.","Carré parfait : tous les exposants de la décomposition sont pairs."],"\\(12 = 2^2 \\cdot 3\\) et \\(18 = 2 \\cdot 3^2\\) : PGDC \\(2 \\cdot 3 = 6\\), PPMC \\(2^2 \\cdot 3^2 = 36\\).");
-RAPX.ch("aire3",/^(stade-perim|fenetre-perim|perim-quart)$/,"un périmètre par décomposition.",["Le périmètre suit seulement le contour extérieur : les côtés intérieurs ne comptent pas.","Un demi-cercle de rayon \\(r\\) mesure \\(\\pi r\\), un quart de cercle \\(\\frac{\\pi r}{2}\\)."],
-"rectangle 10 × 4 terminé par deux demi-cercles de rayon 2 : \\(2 \\cdot 10 + 2 \\cdot \\pi \\cdot 2\\).");
-RAPX.ch("pct",/^(part-pct|pct-de-pct)$/,"exprimer une proportion en pourcentage.",["Divise la part par le total.","Multiplie par 100."],"12 élèves sur 30 : \\(12 : 30 = 0{,}4\\), soit 40 %.");
-RAPX.ch("polyreg",/^(construire|possible|aire-apotheme)$/,"polygone régulier : angles et aire.",["Angle au centre : \\(\\frac{360°}{n}\\) ; un polygone régulier existe pour un angle intérieur donné si \\(n\\) est entier.","Aire : \\(n\\) triangles égaux, chacun d'aire \\(\\frac{\\text{côté} \\cdot \\text{apothème}}{2}\\)."],
-"hexagone de côté 4 cm et d'apothème 3,5 cm : \\(6 \\cdot \\frac{4 \\cdot 3{,}5}{2}\\).");
-RAPX.ch("grandmanq",/^(para-meme-aire|tri-meme-aire|losange-diag)$/,"même aire, diagonale d'un losange.",["Calcule l'aire connue.","Losange : \\(A = \\frac{D \\cdot d}{2}\\), donc \\(d = \\frac{2A}{D}\\) ; triangle : \\(h = \\frac{2A}{b}\\)."],"losange d'aire 24 et de grande diagonale 8 : \\(d = 48 : 8\\).");
-RAPX.ch("grandmanq",/^(r-perim|r-aire)$/,"rayon ou diamètre d'un cercle.",["Périmètre : \\(P = 2 \\pi r\\), donc \\(r = P : (2\\pi)\\).","Aire : \\(A = \\pi r^2\\), donc \\(r^2 = A : \\pi\\), puis la racine."],"avec \\(\\pi = 3\\) : \\(P = 36\\) donne \\(r = 36 : 6\\).");
-RAPX.ch("pythfig",/^(losange-carreau|losange-vitrail|losange-panneau|trapeze-rect)$/,"losange, trapèze.",["Losange : les diagonales sont perpendiculaires et se coupent en leur milieu ; un côté est l'hypoténuse d'un triangle rectangle de cathètes les demi-diagonales.",
-"Trapèze rectangle : trace la hauteur depuis le sommet ; elle découpe un rectangle et un triangle rectangle."],"diagonales 6 et 8 : demi-diagonales 3 et 4, côté 5.");
-RAPX.ch("eqverif",/^(verif-trouve|v27-ver-p)$/,"trouver un coefficient.",["Remplace l'inconnue par la solution donnée.","Il reste une équation dont l'inconnue est le coefficient : résous-la."],"\\(x = 2\\) est solution de \\(ax + 3 = 11\\) : \\(2a + 3 = 11\\).");
 
-RAPX.ch("litelab",/^(plus-court|puissance-qcm|sens|conv-carre|conv-parenth|erreur-ecriture)$/,"les conventions d'écriture.",["Entre un nombre et une lettre, ou entre deux lettres, le point « · » est sous-entendu : \\(3a = 3 \\cdot a\\), \\(ab = a \\cdot b\\).","\\(a^2 = a \\cdot a\\) (pas \\(2a\\)) et \\(a^3 = a \\cdot a \\cdot a\\).","On écrit le nombre devant les lettres ; devant une parenthèse aussi, le « · » est sous-entendu : \\(2(a + b) = 2 \\cdot (a + b)\\)."],"\\(2 \\cdot a \\cdot 5 \\cdot a = 10a^2\\).");
 
-RAPX.ch("litelab",/^suite-/,"une suite de nombres.",["Calcule les écarts entre deux nombres voisins (le suivant moins le précédent).","Écarts égaux : on ajoute toujours le même nombre ; écarts qui changent : regarde comment ils changent, ou si l'on multiplie.","Rang \\(n\\) : du 1<sup>er</sup> au \\(n\\)<sup>e</sup> nombre, on ajoute l'écart \\(n - 1\\) fois."],"\\(3 \\;;\\; 7 \\;;\\; 11\\) : écart 4 ; le 10<sup>e</sup> nombre vaut \\(3 + 9 \\cdot 4\\).");
+
+
+
+
+
+
+
+
+(function(){
+if(typeof VARX==="undefined")return;
+const pk=(a)=>a[Math.floor(R.rand()*a.length)],f=(n,d)=>"\\frac{"+n+"}{"+d+"}";
+const fs=(n,d)=>f(n,d)+(gcd(n,d)>1?" = "+frac(n,d):"");
+const QAR=(intro,A,B,okA,okB,erA,erB,sol,g1,ctx)=>{const t=okA&&okB?3:okA?1:okB?2:4,nm=[A[0],B[0]];
+const m=[okA?"Vérifie aussi le travail de "+nm[1]+" avant de conclure.":erA,okB?"Vérifie aussi le travail de "+nm[0]+" avant de conclure.":erB,
+nm[0]+" et "+nm[1]+" ne trouvent pas le même résultat : ils ne peuvent pas avoir raison tous les deux.","Refais le calcul toi-même"+(okA||okB?" : un des deux résultats est juste.":", puis compare.")];
+const q={q:intro+"<br><b>"+nm[0]+"</b> : "+A[1]+"<br><b>"+nm[1]+"</b> : "+B[1]+"<br>Qui a raison ?<br>(1) "+nm[0]+"<br>(2) "+nm[1]+"<br>(3) Les deux<br>(4) Aucun des deux<br>Écris son numéro.",
+spec:{kind:"value",value:t},sol,ctx,choix:4,shownOk:true,hint:"Fais le calcul toi-même, puis compare avec le résultat de chacun.",traps:[1,2,3,4].filter((j)=>j!==t).map((j)=>TRAP(j,m[j-1]))};
+q.guide=[g1,{ask:"Qui a raison ? Écris son numéro.",spec:{kind:"value",value:t},sol:"("+t+").",traps:q.traps}];
+return q;};
+const who2=()=>{const a=pk(["Lina","Mia","Zoé","Inès","Léa"]),b=pk(["Noé","Sam","Tom","Yanis","Elio"]);return R.rand()<0.5?[a,b]:[b,a];};
+const D=[[4,6],[6,8],[6,9],[4,10],[6,10],[8,12],[9,12],[10,12],[3,6],[4,8],[2,6],[5,10],[3,12],[4,12]];
+const fracQAR=()=>{for(;;){
+let[b,d]=pk(D);if(R.rand()<0.5)[b,d]=[d,b];
+const a=R.int(1,b-1),c=R.int(1,d-1);if(gcd(a,b)>1||gcd(c,d)>1)continue;
+const m=b*d/ gcd(b,d),N=a*m/ b+c*m/ d,v=N/ m,v1=(a+c)/(b+d),v2=(a+c)/ m,S=f(a,b)+" + "+f(c,d)+" = ";
+if([v1,v2].some((x)=>Math.abs(x-v)<1e-9)||Math.abs(v1-v2)<1e-9)continue;
+const C=[["c1",M(S+f(a*m/ b,m)+" + "+f(c*m/ d,m)+" = "+fs(N,m))],["c2",M(S+f(a*d,b*d)+" + "+f(c*b,b*d)+" = "+fs(a*d+c*b,b*d))]];
+const W=[[M(S+fs(a+c,b+d)),"On n'additionne pas les dénominateurs : il faut d'abord un dénominateur commun."],[M(S+f(a,m)+" + "+f(c,m)+" = "+fs(a+c,m)),"En changeant le dénominateur, il faut aussi multiplier le numérateur par le même nombre."]];
+const t=R.int(1,4),[A,B]=who2(),ok=[t===1||t===3,t===2||t===3],ws=R.rand()<0.5?W:[W[1],W[0]],cs=R.rand()<0.5?C:[C[1],C[0]];
+const x=[ok[0]?cs[0][1]:ws[0][0],ok[1]?cs[1][1]:ws[ok[0]?0:1][0]],er=[ws[0][1],ws[ok[0]?0:1][1]];
+return QAR(A+" et "+B+" calculent "+M(f(a,b)+" + "+f(c,d))+".",[A,x[0]],[B,x[1]],ok[0],ok[1],ok[0]?"":A+" fait une erreur : "+er[0][0].toLowerCase()+er[0].slice(1),ok[1]?"":B+" fait une erreur : "+er[1][0].toLowerCase()+er[1].slice(1),
+"Avec le dénominateur commun "+M(m)+" : "+M(S+f(a*m/ b,m)+" + "+f(c*m/ d,m)+" = "+fs(N,m))+"."+(t===3?" Les deux méthodes sont justes (dénominateur commun le plus petit, ou produit des dénominateurs puis simplification).":t===4?" Aucun des deux n'a raison.":""),
+GS("Calcule toi-même la somme (fraction simplifiée) :",v,M(S+frac(N,m))+"."),"qui-a-raison");
+}};
+const P1=(globalThis.PILOTE1=globalThis.PILOTE1||{});P1.fracadd=fracQAR;
+const L=VARX.fracadd&&VARX.fracadd[2];
+if(L)L.forEach((g,i)=>{if(!g.only||!g.co||!g.co.includes(9))return;
+const w=()=>{const p=typeof Engine!=="undefined"&&Engine.curProf;if(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===9&&R.rand()<0.12){const q=fracQAR();q.co=[9];return q;}return g();};
+L[i]=Object.assign(w,g);});
+
+
+const TA=(globalThis.P1TECH=globalThis.P1TECH||((gs,id,re,cx)=>{if(typeof TECH==="undefined")return;const d0=Object.getOwnPropertyDescriptor(TECH,id),prev=()=>(d0?(d0.get?d0.get.call(TECH):d0.value):undefined);
+Object.defineProperty(TECH,id,{configurable:true,enumerable:true,get:()=>{const T=prev(),p=typeof state!=="undefined"&&state&&state.profile;if(!Array.isArray(T)||!p||p.system!=="CH"||p.track==="mp"||!gs.includes(p.grade))return T;
+const k=T.findIndex((t)=>re.test(t[0]));return k<0||T[k][1].includes(cx)?T:T.map((t,j)=>(j===k?[t[0],t[1].concat(cx)]:t));},
+set:(v)=>Object.defineProperty(TECH,id,{value:v,writable:true,configurable:true,enumerable:true})});}));
+TA([9],"fracadd",/PPMC/,"qui-a-raison");
+})();
 

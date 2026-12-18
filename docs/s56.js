@@ -134,9 +134,9 @@ const cx=pk(["fonction","temperature","altitude","benefice"]);
 if(cx==="fonction"){
 let xs,ys,k1,k2;do{const x0=R.int(-6,-1),x1=x0+R.int(2,6),x2=x1+R.int(2,6),dn=R.rand()<0.5,y1=R.int(-8,8);xs=[x0,x1,x2];ys=dn?[y1+R.int(2,9),y1,y1+R.int(2,9)]:[y1-R.int(2,9),y1,y1-R.int(2,9)];k1=pickK(ys,2);k2=pickK(ys,1);}while(k1===null||k2===null||ys[0]===ys[2]);
 const dn=ys[1]<ys[0],ext=dn?Math.min(...ys):Math.max(...ys),[p,q]=pk([[k1,k2],[k2,k1]]);
-return PR(cx,"Tableau de variations de f sur ["+T(xs[0])+" ; "+T(xs[2])+"] : f("+T(xs[0])+") = "+T(ys[0])+", f("+T(xs[1])+") = "+T(ys[1])+", f("+T(xs[2])+") = "+T(ys[2])+" ; f est "+(dn?"décroissante":"croissante")+" sur ["+T(xs[0])+" ; "+T(xs[1])+"], puis "+(dn?"croissante":"décroissante")+" sur ["+T(xs[1])+" ; "+T(xs[2])+"].",
-[["a) "+(dn?"Minimum":"Maximum")+" de f sur ["+T(xs[0])+" ; "+T(xs[2])+"]",ext],["b) Nombre de solutions de f(x) = "+T(p),nbSol(ys,p)],["c) Nombre de solutions de f(x) = "+T(q),nbSol(ys,q)]],
-["Une flèche va de "+T(ys[0])+" à "+T(ys[1])+", l'autre de "+T(ys[1])+" à "+T(ys[2])+".","Sur une flèche, f prend une fois chaque valeur comprise entre ses deux extrémités."],
+return PR(cx,"Tableau de variations de \\(f\\) sur ["+T(xs[0])+" ; "+T(xs[2])+"] : "+M("f("+T(xs[0])+") = "+T(ys[0]))+", "+M("f("+T(xs[1])+") = "+T(ys[1]))+", "+M("f("+T(xs[2])+") = "+T(ys[2]))+" ; \\(f\\) est "+(dn?"décroissante":"croissante")+" sur ["+T(xs[0])+" ; "+T(xs[1])+"], puis "+(dn?"croissante":"décroissante")+" sur ["+T(xs[1])+" ; "+T(xs[2])+"].",
+[["a) "+(dn?"Minimum":"Maximum")+" de \\(f\\) sur ["+T(xs[0])+" ; "+T(xs[2])+"]",ext],["b) Nombre de solutions de "+M("f(x) = "+T(p)),nbSol(ys,p)],["c) Nombre de solutions de "+M("f(x) = "+T(q)),nbSol(ys,q)]],
+["Une flèche va de "+T(ys[0])+" à "+T(ys[1])+", l'autre de "+T(ys[1])+" à "+T(ys[2])+".","Sur une flèche, \\(f\\) prend une fois chaque valeur comprise entre ses deux extrémités."],
 "a) "+M(N(ext))+" en "+M("x = "+N(xs[1]))+" ; b) "+M(N(p))+(nbSol(ys,p)===2?" est sur les deux flèches : 2 solutions":" n'est que sur une flèche : 1 solution")+" ; c) "+M(N(q))+(nbSol(ys,q)===2?" est sur les deux flèches : 2 solutions":" n'est que sur une flèche : 1 solution")+".");
 }
 if(cx==="temperature"){
@@ -157,7 +157,7 @@ return PR(cx,"Profil d'une étape de montagne du Tour de France "+mass+" : dépa
 }
 let ys,X,x1,k;do{X=pk([40,50,60,80,100]);x1=Math.round(X*(0.35+R.rand()*0.3));ys=[-100*R.int(2,8),100*R.int(4,25),100*R.int(-6,6)];k=100*R.int(1,Math.floor(ys[1]/ 100)-1);}while(!ys[2]||ys[2]>=ys[1]||ys.includes(k)||ys.includes(0));
 const[prod,reg2]=pk([["crêpières","de Bretagne"],["planches de surf","des Landes"],["paires de skis","du Jura"],["lampes de bureau","de Normandie"],["bicyclettes en bois","de la Drôme"]]);
-return PR(cx,"Une petite entreprise "+reg2+" fabrique chaque mois entre 0 et "+X+" "+prod+". Son bénéfice B(x) (en €) pour x objets est croissant sur [0 ; "+x1+"] et décroissant sur ["+x1+" ; "+X+"], avec B(0) = "+T(ys[0])+", B("+x1+") = "+T(ys[1])+" et B("+X+") = "+T(ys[2])+".",
+return PR(cx,"Une petite entreprise "+reg2+" fabrique chaque mois entre 0 et "+X+" "+prod+". Son bénéfice "+M("B(x)")+" (en €) pour \\(x\\) objets est croissant sur [0 ; "+x1+"] et décroissant sur ["+x1+" ; "+X+"], avec "+M("B(0) = "+T(ys[0]))+", "+M("B("+x1+") = "+T(ys[1]))+" et "+M("B("+X+") = "+T(ys[2]))+".",
 [["a) Bénéfice maximal (€)",ys[1]],["b) Nombre de quantités x pour lesquelles le bénéfice est nul",nbSol(ys,0)],["c) Nombre de quantités x pour lesquelles le bénéfice vaut "+T(k)+" €",nbSol(ys,k)]],
 ["Une flèche monte de "+T(ys[0])+" à "+T(ys[1])+", l'autre descend jusqu'à "+T(ys[2])+".","Pour b), regarde si 0 est entre les extrémités de chaque flèche."],
 "Tableau : "+M(N(ys[0])+" \\nearrow "+N(ys[1])+" \\searrow "+N(ys[2]))+". a) "+M(N(ys[1]))+" € pour "+x1+" objets ; b) 0 est atteint sur "+nbSol(ys,0)+" flèche"+(nbSol(ys,0)>1?"s":"")+" : "+nbSol(ys,0)+" ; c) "+M(N(k))+" € : "+nbSol(ys,k)+".");

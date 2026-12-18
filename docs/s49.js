@@ -28,14 +28,14 @@ demoalg:{
 
 
 retiens:{regle:"Pour démontrer « pour tout entier » : écrire les nombres avec une lettre, développer et réduire, puis reconnaître la forme voulue (\\(2 \\cdot\\) un entier, \\(3 \\cdot\\) un entier, un carré…).",
-exemple:["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.","\\(2n + (2n + 2) = 4n + 2 = 2(2n + 1)\\) : la somme de deux pairs consécutifs est le double d'un entier.","\\(n(n + 10) + 25 = n^2 + 10n + 25 = (n + 5)^2\\) : toujours un carré.","\\(\\frac{(x + 8)^2 - (x - 8)^2}{x} = \\frac{32x}{x} = 32\\) : le résultat ne dépend pas de \\(x\\)."],
+exemple:["\\(n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)\\) : la somme de trois entiers consécutifs est un multiple de 3.","\\(2n + (2n + 2) = 4n + 2 = 2(2n + 1)\\) : la somme de deux pairs consécutifs est le double d'un entier.","\\(n(n + 10) + 25 = n^2 + 10n + 25 = (n + 5)^2\\) : toujours un carré.","\\(\\frac{(x + 10)^2 - (x - 10)^2}{x} = \\frac{40x}{x} = 40\\) : le résultat ne dépend pas de \\(x\\)."],
 piege:"Un exemple illustre, il ne démontre pas ; la forme \\(3(n + 1)\\), elle, vaut pour tous les \\(n\\)."},
 predict:{q:"La somme de trois entiers consécutifs est toujours…",choices:["un multiple de 3","un nombre pair","un multiple de 6"],good:0,
 why:"\\(n + (n + 1) + (n + 2) = 3(n + 1)\\). Elle n'est pas toujours paire : \\(1 + 2 + 3 = 6\\), mais \\(2 + 3 + 4 = 9\\)."},
 defis:["Deux pairs consécutifs : \\(2n + (2n + 2) = 2(2n + c)\\). Tape \\(c\\).","\\(n(n + 10) + 25 = (n + c)^2\\) pour tout \\(n\\). Tape \\(c\\)."],
 play:toi(["Réduis d'abord : 4n + 2. Puis mets 2 en évidence.","Développe : n² + 10n + 25. Quel carré a pour double produit 10n ?"],[W(1,"4n + 2 = 2(2n + 1) : la parenthèse est un entier, la somme est paire."),W(5,"n² + 10n + 25 = (n + 5)² : le double produit 2 · 5 · n = 10n, le dernier terme 5² = 25.")]),
 
-plus:[{d:"Pour \\(x \\neq 0\\), le résultat de \\(\\frac{(x + 8)^2 - (x - 8)^2}{x}\\) ne dépend pas de \\(x\\). Tape-le.",ans:32,ok:"(x² + 16x + 64) − (x² − 16x + 64) = 32x, et 32x ÷ x = 32 pour tout x ≠ 0.",no:"Développe les deux carrés et soustrais : les x² et les 64 s'annulent. Puis divise par x."}]},
+plus:[{d:"Pour \\(x \\neq 0\\), le résultat de \\(\\frac{(x + 11)^2 - (x - 11)^2}{x}\\) ne dépend pas de \\(x\\). Tape-le.",ans:44,ok:"\\((x^2 + 22x + 121) - (x^2 - 22x + 121) = 44x\\), et \\(44x \\div x = 44\\) pour tout \\(x \\ne 0\\).",no:"Développe les deux carrés et soustrais : les \\(x^2\\) et les 121 s'annulent. Puis divise par \\(x\\)."}]},
 implication:{
 retiens:{regle:"« Si P, alors Q ». Réciproque : « si Q, alors P » (elle peut être fausse). Contraposée : « si non Q, alors non P » (elle dit la même chose que l'implication).",
 exemple:["« Si \\(n\\) est multiple de 4, alors \\(n\\) est pair » : vrai. Réciproque « si \\(n\\) est pair, alors multiple de 4 » : fausse (6).","Contraposée : « si \\(n\\) est impair, alors \\(n\\) n'est pas multiple de 4 » : vraie."],
@@ -94,7 +94,7 @@ return QP("Un pavé droit est posé dans un repère de l'espace (sommet "+M("O")
 M("E"+T3([a,0,c]))+" ; de "+M("E")+" vers "+M("F")+", seule la coordonnée "+M("y")+" change : "+M("P"+T3(p))+".",
 {ctx:"point-arete",fig:fig(a,b,c,{more:{P:p},dots:["P"],labels:["O","A","B","C","D","E","F","G","P"]}),
 guide:[GP("Coordonnées de "+M("E")+" ?",[a,0,c],M(T3([a,0,c]))+"."),GR("Coordonnée "+M("y")+" de "+M("P")+" ?",t,M(t)+"."),GP("Coordonnées de "+M("P")+" ?",p,M(T3(p))+".")],
-traps:[TP([t,a,c],"L'arête [EF] est parallèle à l'axe des y : c'est y qui vaut "+t+"."),TP([a,b-t,c],"P est à "+t+" de E (pas de F)."),TP([a,t,0],"L'arête [EF] est en haut : z = "+c+".")]});},
+traps:[TP([t,a,c],"L'arête [EF] est parallèle à l'axe des y : c'est y qui vaut "+t+"."),TP([a,b-t,c],"P est à "+t+" de E (pas de F)."),TP([a,t,0],"Tu as mis P en bas : l'arête [EF] est sur la face du dessus, sa cote z n'est pas 0.")]});},
 ],
 2:[
 
@@ -115,7 +115,7 @@ return QP("Un pavé droit est posé dans un repère de l'espace (sommet "+M("O")
 "Le centre d'une face est le milieu d'une de ses diagonales"+(up?" ([DF])":" ([AF])")+" : "+M(T3(p))+". Une coordonnée reste celle de la face ("+(up?M("z = "+c):M("x = "+a))+").",
 {ctx:"centre-face",fig:fig(a,b,c,{accent:up?[["D","F"],["E","G"]]:[["A","F"],["B","E"]]}),
 guide:[GR(up?"La face du dessus est à quelle hauteur "+M("z")+" ?":"La face avant est à quelle abscisse "+M("x")+" ?",up?c:a,M(up?c:a)+"."),GP("Centre de la face ?",p,M(T3(p))+".")],
-traps:[TP([a/ 2,b/ 2,c/ 2],"C'est le centre du pavé ; le centre de la face reste sur la face."),TP(up?[a/ 2,b/ 2,0]:[0,b/ 2,c/ 2],up?"La face du dessus est à la hauteur z = "+c+", pas 0.":"La face avant est en x = "+a+"."),TP(up?[a,b,c]:[a,b,c],"C'est le sommet F.")]});},
+traps:[TP([a/ 2,b/ 2,c/ 2],"C'est le centre du pavé ; le centre de la face reste sur la face."),TP(up?[a/ 2,b/ 2,0]:[0,b/ 2,c/ 2],up?"Tu as pris la face du dessous : la face du dessus n'est pas à la hauteur 0.":"Tu as pris la face arrière : la face avant n'est pas en \\(x = 0\\)."),TP(up?[a,b,c]:[a,b,c],"C'est le sommet F.")]});},
 ],
 3:[
 ()=>{const Q=pk([[1,2,2,3],[2,3,6,7],[1,4,8,9],[4,4,7,9],[2,6,9,11],[3,4,12,13]]),ord=pk([[0,1,2],[1,2,0],[2,0,1]]),[a,b,c]=ord.map((i)=>Q[i]),d=Q[3];
@@ -159,8 +159,8 @@ comps:["Lire les coordonnées d'un point de l'espace","Calculer les coordonnées
 act:{retiens:{regle:"Un point de l'espace a trois coordonnées \\((x \\,;\\, y \\,;\\, z)\\) ; \\(z\\) est la hauteur. Distance à l'origine : \\(\\sqrt{x^2 + y^2 + z^2}\\).",exemple:["Pavé posé à l'origine, de dimensions 4, 3 et 2 : le sommet opposé est \\(F(4 \\,;\\, 3 \\,;\\, 2)\\).","\\(F(2 \\,;\\, 3 \\,;\\, 6)\\) : \\(OF = \\sqrt{4 + 9 + 36} = 7\\).","Milieu de \\([FG]\\) : moyenne des coordonnées, \\(\\left(\\frac{x_F + x_G}{2} \\,;\\, \\frac{y_F + y_G}{2} \\,;\\, \\frac{z_F + z_G}{2}\\right)\\).","\\(K\\) milieu de \\([PQ]\\) : \\(Q = 2K - P\\) ; \\(P(3 \\,;\\, 0 \\,;\\, 0)\\), \\(K(2 \\,;\\, 1{,}5 \\,;\\, 2)\\) : \\(Q(1 \\,;\\, 3 \\,;\\, 4)\\).","Centre d'une face : une coordonnée reste celle de la face.","\\(AB^2\\) = somme des carrés des écarts en \\(x\\), \\(y\\) et \\(z\\)."],piege:"La distance n'est pas la somme des coordonnées."},
 
 predict:{q:"Pour F(1 ; 4 ; 8), la distance OF vaut…",choices:["13","9","81"],good:1,why:"OF² = 1² + 4² + 8² = 81, donc OF = 9 : on n'additionne pas les coordonnées."},
-plus:[{d:"Pour \\(F(4 \\,;\\, 6 \\,;\\, 2)\\), tape la hauteur z du centre de la face du dessus.",ans:2,ok:"Le centre reste sur la face : z = 2.",no:"Le centre reste sur la face."},
-{d:"Tape la distance de \\(A(1 \\,;\\, 2 \\,;\\, 0)\\) à \\(B(4 \\,;\\, 6 \\,;\\, 12)\\).",ans:13,ok:"√(3² + 4² + 12²) = 13.",no:"Écarts en x, y et z, puis Pythagore."}],
+plus:[{d:"Pour \\(F(4 \\,;\\, 6 \\,;\\, 2)\\), tape la hauteur z du centre de la face du dessus.",ans:2,ok:"Le centre reste sur la face : \\(z = 2\\).",no:"Le centre reste sur la face."},
+{d:"Tape la distance de \\(A(1 \\,;\\, 2 \\,;\\, 0)\\) à \\(B(4 \\,;\\, 6 \\,;\\, 12)\\).",ans:13,ok:"\\(\\sqrt{3^2 + 4^2 + 12^2} = 13\\).",no:"Écarts en \\(x\\), \\(y\\) et \\(z\\), puis Pythagore."}],
 defis:["Un pavé de dimensions 4 (selon x), 3 (selon y) et 2 (selon z) est posé à l'origine. Tape la hauteur z de son sommet opposé F.","Pour \\(F(2 \\,;\\, 3 \\,;\\, 6)\\), tape la distance \\(OF\\)."],
 play:toi(["z est la dimension verticale","OF² = 2² + 3² + 6²"],[W(2,"F(4 ; 3 ; 2) : z = 2, la hauteur du pavé."),W(7,"√(4 + 9 + 36) = √49 = 7.")])}},
 ]);
@@ -176,7 +176,7 @@ indicesForme("repere3d",{
 "pyramide-sommet":"Le sommet S est au-dessus du centre de la face du dessus : trouve ce centre, puis ajoute la hauteur à z.",
 "centre":"Le centre est le milieu de [OF] : moyenne des coordonnées de O et de F.",
 "diagonale":"Distance OF : somme des carrés des trois coordonnées de F, puis racine carrée.",
-"cote-inverse":"Écris OA² avec les trois coordonnées : il reste une équation en z².",
+"cote-inverse":"Écris \\(OA^2\\) avec les trois coordonnées : il reste une équation en \\(z^2\\).",
 "diag-volume":"Trouve d'abord la hauteur du pavé.",
 "dist-centre":"Trouve d'abord les coordonnées du centre (milieu de [OF]), puis sa distance à O.",
 });

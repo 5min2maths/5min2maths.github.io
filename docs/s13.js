@@ -134,7 +134,7 @@ traps:[TRAP(q*60,"C'est en litres par heure : il faut encore passer en m³."),TR
 return Qv(c[0]+" a une masse volumique de "+Q(k,"kg/m^3")+". Exprime-la en "+M("\\text{g/cm}^3")+".",r6(k/ 1000),
 M("1"+u("m^3"))+" pèse "+Q(k*1000,"g")+" et contient "+M("1\\text{'}000\\text{'}000"+u("cm^3"))+". Un cm³ pèse donc "+M(N(k*1000)+" : 1\\text{'}000\\text{'}000 = "+N(k/ 1000))+" g.",
 {ctx:c[2],guide:[GS("Masse de "+M("1"+u("m^3"))+" en grammes ?",k*1000,Q(k,"kg")+" = "+Q(k*1000,"g")+"."),GSd("Un m³ = 1'000'000 cm³. Masse d'un cm³ (en g) ?",k/ 1000,M(N(k*1000)+" : 1\\text{'}000\\text{'}000 = "+N(k/ 1000))+" g.")],
-traps:[TRAP(k*1000,"Un cm³ est bien plus petit qu'un m³ : le nombre doit diminuer."),TRAP(r6(k/ 1e6),"Passe aussi les kg en g (× 1000).")]});},
+traps:[TRAP(k*1000,"Un cm³ est bien plus petit qu'un m³ : le nombre doit diminuer."),TRAP(r6(k/ 1e6),"Tu as converti le volume, mais pas la masse (elle est en kg).")]});},
 ],
 3:[
 ()=>{const a=pickBy([[14,56,"Un chamois","un lièvre","montagne"],[25,85,"Un faucon en piqué","un pigeon","oiseaux"],[11,36,"Un cycliste","un scooter","route"],[9,30,"Une coureuse","un trottinettiste","parc"]]),ms=a[0],kmh=a[1],d=r6(Math.abs(ms*3.6-kmh));
@@ -160,23 +160,23 @@ traps:[TRAP(r6(mm/ 3.6),"3,6 sert à passer des km/h aux m/s. Ici, ce sont des m
 
 const VIT={
 1:[
-()=>{const c=pickBy([["Un faucon pèlerin en chasse parcourt","m","s",50,3,"faucon","m/s"],["Une cycliste parcourt","km","h",18,3,"velo","km/h"],["Un TGV parcourt","km","h",280,2,"tgv","km/h"],["Une coureuse parcourt","m","s",6,45,"course","m/s"],["Un bateau parcourt","km","h",24,4,"bateau","km/h"]]);
+()=>{const c=pickBy([["Un faucon pèlerin en chasse parcourt","m","s",50,3,"faucon","m/s"],["Une cycliste parcourt","km","h",18,3,"velo","km/h"],["Un TGV parcourt","km","h",280,2,"tgv","km/h"],["Une coureuse parcourt","m","s",6,10,"course","m/s"],["Un bateau parcourt","km","h",24,4,"bateau","km/h"]]);
 const v=c[3]+R.int(-2,2)*(c[3]>=50?5:1),t=c[4]+R.int(0,2),d=v*t;
 return Qv(c[0]+" "+Q(d,c[1])+" en "+Q(t,c[2])+". Quelle est sa vitesse moyenne (en "+c[6]+") ?",v,
 M("v = \\frac{d}{t} = \\frac{"+N(d)+"}{"+t+"} = "+N(v))+" "+c[6]+".",
 {ctx:c[5],
 guide:[GS("La vitesse est la distance parcourue en une unité de temps : "+M("v = \\frac{d}{t}")+". Calcule "+M(N(d)+" : "+t)+".",v,M(N(d)+" : "+t+" = "+N(v))+" "+c[6]+".")],
-traps:[TRAP(d*t,"On ne multiplie pas : la vitesse, c'est la distance divisée par la durée."),TRAP(r6(t/ d),"C'est l'inverse : distance divisée par durée.")]});},
-()=>{const c=pickBy([["Pendant un orage, on entend le tonnerre","s","après avoir vu l'éclair. Le son va à 340 m/s. À quelle distance (en m) la foudre est-elle tombée ?",340,[3,4,5,6,7,9],"m","orage"],["Un train roule à 120 km/h pendant","h",". Quelle distance parcourt-il (en km) ?",120,[1.5,2.5,3.5,0.75],"km","train"],["Une hirondelle vole à 15 m/s pendant","s",". Quelle distance parcourt-elle (en m) ?",15,[12,25,40,75],"m","oiseau"]]);
+traps:[TRAP(d*t,"Tu as multiplié distance et durée : la vitesse, c'est le chemin fait en UNE unité de temps."),TRAP(r6(t/ d),"Tu as divisé dans le mauvais sens (la durée par la distance).")]});},
+()=>{const c=pickBy([["Pendant un orage, on entend le tonnerre","s","après avoir vu l'éclair. Le son va à 340 m/s. À quelle distance (en m) la foudre est-elle tombée ?",340,[2,3,4,5,6,8],"m","orage"],["Un train roule à 120 km/h pendant","h",". Quelle distance parcourt-il (en km) ?",120,[1.5,2.5,3.5,0.75],"km","train"],["Une hirondelle vole à 15 m/s pendant","s",". Quelle distance parcourt-elle (en m) ?",15,[12,20,40,60],"m","oiseau"]]);
 const t=pickBy(c[4]),v=c[3],d=r6(v*t);
 return Qv(c[0]+" "+Q(t,c[1])+(/^[.,]/.test(c[2])?"":" ")+c[2],d,M("d = v \\cdot t = "+v+" \\cdot "+N(t)+" = "+N(d))+" "+c[5]+".",
 {ctx:c[6],guide:[GS("En une "+(c[1]==="h"?"heure":"seconde")+", on parcourt "+v+" "+c[5]+". Et en "+Q(t,c[1])+" ? ("+M("d = v \\cdot t")+")",d,M(v+" \\cdot "+N(t)+" = "+N(d))+" "+c[5]+".")],
-traps:[TRAP(r6(v/ t),"La distance augmente avec la durée : on multiplie la vitesse par la durée.")]});},
-()=>{const c=pickBy([[80,[260,340,180,300],"Une voiture roule à 80 km/h. Combien d'heures lui faut-il pour parcourir","voiture"],[12,[30,54,42],"Un randonneur à vélo roule à 12 km/h. Combien d'heures lui faut-il pour parcourir","rando"],[900,[3150,2250,4950],"Un avion de ligne vole à 900 km/h. Combien d'heures dure un vol de","avion"]]);
+traps:[TRAP(r6(v/ t),"Tu as divisé : en "+N(t).replace("{,}",",")+" "+c[1]+", va-t-on moins loin qu'en une seule ?")]});},
+()=>{const c=pickBy([[80,[160,240,200,120],"Une voiture roule à 80 km/h. Combien d'heures lui faut-il pour parcourir","voiture"],[12,[30,54,42],"Un randonneur à vélo roule à 12 km/h. Combien d'heures lui faut-il pour parcourir","rando"],[900,[1800,2700,3600],"Un avion de ligne vole à 900 km/h. Combien d'heures dure un vol de","avion"]]);
 const v=c[0],d=pickBy(c[1]),t=r6(d/ v);
 return Qv(c[2]+" "+Q(d,"km")+" ?",t,M("t = \\frac{d}{v} = \\frac{"+N(d)+"}{"+v+"} = "+N(t))+" h"+(Number.isInteger(t)?"":", soit "+hmT(Math.round(t*60)))+".",
 {ctx:c[3],guide:[GS("Chaque heure, on parcourt "+v+" km. Combien de fois "+v+" km dans "+N(d)+" km ? ("+M("t = \\frac{d}{v}")+")",t,M(N(d)+" : "+v+" = "+N(t))+" h.")],
-traps:[TRAP(d*v,"On ne multiplie pas : la durée, c'est la distance divisée par la vitesse."),TRAP(r6(v/ d),"C'est l'inverse : distance divisée par vitesse.")]});},
+traps:[TRAP(d*v,"Tu as multiplié : combien de fois les "+v+" km d'une heure entrent-ils dans la distance ?"),TRAP(r6(v/ d),"Tu as divisé dans le mauvais sens (la vitesse par la distance).")]});},
 ],
 2:[
 ()=>{const c=pickBy([[24,105,"Une cycliste parcourt","velo"],[16,75,"Une équipe d'aviron parcourt","aviron"],[64,45,"Un car parcourt","car"],[48,135,"Un train régional parcourt","train"]]);
@@ -213,7 +213,7 @@ traps:[TRAP((V1+V2)/ 2,"On ne fait jamais la moyenne des vitesses : on roule plu
 if(vm===(v1+v2)/ 2)return VIT[3][1]();
 return Qv(c[0]+" "+m1+" min à "+Q(v1,"km/h")+", puis "+(m2>=60?hmT(m2):m2+" min")+" à "+Q(v2,"km/h")+". Quelle est sa vitesse moyenne sur tout le trajet (en km/h) ?",vm,
 "Distances : "+M(v1+" \\cdot "+NQ(m1/ 60)+" = "+N(d1))+" km et "+M(v2+" \\cdot "+NQ(m2/ 60)+" = "+N(d2))+" km. Total "+M(N(d1+d2))+" km en "+M(N(r6((m1+m2)/ 60)))+" h : "+M("v = "+N(r6(vm)))+" km/h.",
-{ctx:c[1],guide:[GS("Distance de la première partie (km) ?",d1,M(v1+" \\cdot "+NQ(m1/ 60)+" = "+N(d1))+" km."),GS("Distance de la deuxième partie (km) ?",d2,M(v2+" \\cdot "+NQ(m2/ 60)+" = "+N(d2))+" km."),GS("Distance totale ÷ durée totale (en h) : vitesse moyenne ?",vm,M(N(d1+d2)+" : "+N(r6((m1+m2)/ 60))+" = "+N(r6(vm)))+" km/h.")],
+{ctx:c[1],guide:[GS("Distance de la première partie (km) ?",d1,M(m1+"\\ \\text{min} = \\frac{"+m1+"}{60}\\ \\text{h} = "+NQ(m1/ 60))+" h, donc "+M(v1+" \\cdot "+NQ(m1/ 60)+" = "+N(d1))+" km."),GS("Distance de la deuxième partie (km) ?",d2,M(m2+"\\ \\text{min} = \\frac{"+m2+"}{60}\\ \\text{h} = "+NQ(m2/ 60))+" h, donc "+M(v2+" \\cdot "+NQ(m2/ 60)+" = "+N(d2))+" km."),GS("Distance totale ÷ durée totale (en h) : vitesse moyenne ?",vm,M(N(d1+d2)+" : "+N(r6((m1+m2)/ 60))+" = "+N(r6(vm)))+" km/h.")],
 traps:[TRAP((v1+v2)/ 2,"On ne fait pas la moyenne des deux vitesses : les deux parties ne durent pas aussi longtemps.")]});},
 ()=>{const c=pickBy([[100,9.58,"Usain Bolt détient le record du 100 m","bolt"],[400,43.03,"Wayde van Niekerk détient le record du 400 m","400m"],[200,21.34,"Florence Griffith-Joyner détient le record du 200 m","flojo"],[1500,206,"Hicham El Guerrouj détient le record du 1500 m","1500m"]]),d=c[0],t=c[1],kmh=d/ t*3.6;
 return Qv(c[2]+" en "+(t>60?Math.floor(t/ 60)+" min "+two(t%60)+" s":Q(t,"s"))+". Quelle a été sa vitesse moyenne en km/h (au dixième) ?",kmh,
@@ -237,14 +237,14 @@ return Qv("Un cube "+m[0]+" a un volume de "+Q(V,"cm^3")+" et une masse de "+Q(m
 M("\\rho = \\frac{m}{V} = \\frac{"+N(mass)+"}{"+V+"} = "+N(m[1]))+" g/cm³ : chaque cm³ pèse "+N(m[1]).replace("{,}",",")+" g.",
 {ctx:m[2],guide:[GS("La masse volumique est la masse d'un cm³ : "+M("\\rho = \\frac{m}{V}")+". Calcule "+M(N(mass)+" : "+V)+".",m[1],M(N(mass)+" : "+V+" = "+N(m[1]))+" g/cm³.")],
 traps:[TRAP(r6(V/ mass),"C'est l'inverse : masse divisée par volume."),TRAP(r6(mass*V),"On divise la masse par le volume.")]});},
-()=>{const c=pickBy([["L'huile d'olive",0.92,"L","kg","Quelle est la masse de","huile"],["Le lait",1.03,"L","kg","Quelle est la masse de","lait"],["L'essence",0.75,"L","kg","Quelle est la masse de","essence"],["Le miel",1.4,"L","kg","Quelle est la masse de","miel"]]),V=pickBy([5,12,20,25,8]),mass=r6(c[1]*V);
+()=>{const c=pickBy([["L'huile d'olive",0.92,"L","kg","Quelle est la masse de","huile"],["Le lait",1.03,"L","kg","Quelle est la masse de","lait"],["L'essence",0.75,"L","kg","Quelle est la masse de","essence"],["Le miel",1.4,"L","kg","Quelle est la masse de","miel"]]),V=pickBy([10,20,50,5,2]),mass=r6(c[1]*V);
 return Qv(c[0]+" a une masse volumique de "+M(N(c[1])+u("kg/L"))+". "+c[4]+" "+Q(V,"L")+" (en kg) ?",mass,M("m = \\rho \\cdot V = "+N(c[1])+" \\cdot "+V+" = "+N(mass))+" kg.",
 {ctx:c[5],guide:[GS("Un litre pèse "+N(c[1]).replace("{,}",",")+" kg. Et "+V+" litres ? ("+M("m = \\rho \\cdot V")+")",mass,M(N(c[1])+" \\cdot "+V+" = "+N(mass))+" kg.")],
-traps:[TRAP(r6(V/ c[1]),"On cherche une masse : masse = masse volumique × volume.")]});},
+traps:[TRAP(r6(V/ c[1]),"Tu as divisé : plusieurs litres pèsent-ils moins qu'un seul ?")]});},
 ()=>{const m=pickBy(MET),V=R.int(6,60),mass=r6(m[1]*V),obj=pickBy(["Une statuette","Un presse-papier","Une médaille","Une pièce de collection"]);
 return Qv(obj+" "+m[0]+" ("+M(N(m[1])+u("g/cm^3"))+") a une masse de "+Q(mass,"g")+". Quel est son volume (en "+M("\\text{cm}^3")+") ?",V,M("V = \\frac{m}{\\rho} = \\frac{"+N(mass)+"}{"+N(m[1])+"} = "+V)+" cm³.",
 {ctx:m[2]+"-obj",guide:[GS("Chaque cm³ pèse "+N(m[1]).replace("{,}",",")+" g. Combien de cm³ pour "+N(mass).replace("{,}",",").replace("\\text{'}","'")+" g ? ("+M("V = \\frac{m}{\\rho}")+")",V,M(N(mass)+" : "+N(m[1])+" = "+V)+" cm³.")],
-traps:[TRAP(r6(mass*m[1]),"On cherche un volume : volume = masse ÷ masse volumique."),TRAP(r6(m[1]/ mass),"C'est l'inverse : masse divisée par masse volumique.")]});},
+traps:[TRAP(r6(mass*m[1]),"Tu as multiplié : ce nombre de cm³ pèserait bien plus que la pièce."),TRAP(r6(m[1]/ mass),"Tu as divisé dans le mauvais sens (la masse d'un cm³ par la masse de la pièce).")]});},
 ],
 2:[
 ()=>{let L=R.int(7,12),l=R.int(5,8),h=pickBy([2.5,3,3.5,4]);const c=pickBy([["une salle de classe","classe"],["une pièce","chambre"],["un local de musique","musique"]]);
@@ -253,12 +253,12 @@ const V=r6(L*l*h),mass=r6(1.2*V);
 return Qv("À 20 °C, l'air a une masse volumique de "+M("1{,}2"+u("kg/m^3"))+". Quelle est la masse de l'air contenu dans "+c[0]+" de "+Q(L,"m")+" sur "+Q(l,"m")+" et "+Q(h,"m")+" de haut (en kg) ?",mass,
 M("V = "+L+" \\cdot "+l+" \\cdot "+N(h)+" = "+N(V))+" m³ ; "+M("m = 1{,}2 \\cdot "+N(V)+" = "+N(mass))+" kg. Plus qu'on ne le pense !",
 {ctx:c[1],fig:FIG.box(L+" m",l+" m",N(h).replace("{,}",",")+" m"),guide:[GS("Volume de la pièce (en m³) ?",V,M(L+" \\cdot "+l+" \\cdot "+N(h)+" = "+N(V))+" m³."),GS("Masse de l'air : "+M("m = \\rho \\cdot V")+" ?",mass,M("1{,}2 \\cdot "+N(V)+" = "+N(mass))+" kg.")],
-traps:[TRAP(r6(V/ 1.2),"On cherche une masse : masse = masse volumique × volume."),TRAP(r6(1.2*(L+l+h)),"Le volume d'un pavé est le produit des trois dimensions.")]});},
+traps:[TRAP(r6(V/ 1.2),"Tu as divisé : chaque m³ d'air pèse 1,2 kg, et la pièce contient bien plus d'un m³."),TRAP(r6(1.2*(L+l+h)),"Le volume d'un pavé est le produit des trois dimensions.")]});},
 ()=>{const m=pickBy(MET),V=R.int(2,9),mass=r6(m[1]*V),obj=pickBy(["Une bague","Un pendentif","Une pièce","Un bouton"]);
 return Qv(obj+" "+m[0]+" a une masse de "+Q(mass,"g")+". La masse volumique de ce métal est "+Q(m[1]*1000,"kg/m^3")+". Quel est son volume (en "+M("\\text{cm}^3")+") ?",V,
 Q(m[1]*1000,"kg/m^3")+" = "+M(N(m[1])+u("g/cm^3"))+". "+M("V = \\frac{"+N(mass)+"}{"+N(m[1])+"} = "+V)+" cm³.",
 {ctx:m[2]+"-bijou",guide:[GS("Convertis la masse volumique en "+M("\\text{g/cm}^3")+" (divise par 1000).",m[1],M(N(m[1]*1000)+u("kg/m^3")+" = "+N(m[1])+u("g/cm^3"))+"."),GS("Volume : "+M("V = \\frac{m}{\\rho}")+" ?",V,M(N(mass)+" : "+N(m[1])+" = "+V)+" cm³.")],
-traps:[TRAP(r6(mass/(m[1]*1000)),"Les unités ne vont pas ensemble : convertis d'abord la masse volumique en g/cm³."),TRAP(r6(mass*m[1]),"Volume = masse ÷ masse volumique.")]});},
+traps:[TRAP(r6(mass/(m[1]*1000)),"Les unités ne vont pas ensemble : convertis d'abord la masse volumique en g/cm³."),TRAP(r6(mass*m[1]),"Tu as multiplié : ce volume pèserait bien plus que la bague.")]});},
 ()=>{const c=pickBy([[4.3,8.2,"tonnes de bois de sapin occupent","sapin"],[6.5,5.2,"tonnes de sable sec occupent","sable"],[3.6,4.8,"tonnes de neige tassée occupent","neige"],[9.2,3.4,"tonnes de pierres occupent","pierre"]]),rho=c[0]*1000/ c[1];
 return Qv(M(N(c[0]))+" "+c[2]+" "+Q(c[1],"m^3")+". Quelle est leur masse volumique en "+M("\\text{kg/m}^3")+" (à l'unité) ?",rho,
 Q(c[0],"t")+" = "+Q(c[0]*1000,"kg")+". "+M("\\rho = \\frac{"+N(c[0]*1000)+"}{"+N(c[1])+"} \\approx "+N(Math.round(rho)))+" kg/m³.",
@@ -369,7 +369,7 @@ return P(null,"Un train part à "+horaire(dep)+" et arrive à "+horaire(arr)+" a
 ()=>{const t1=pickBy([1.3,1.2,1.4]),mn=8,s=pickBy([20,10,30]),T=60*mn+s;
 return P(null,"La lumière va à environ "+M("300\\text{'}000"+u("km/s"))+".",
 [["a) Elle met "+N(t1).replace("{,}",",")+" s d'un satellite à la Terre : distance (km)",300000*t1],["b) Elle met "+mn+" min "+s+" s pour venir du Soleil : durée en secondes",T],["c) Distance Terre–Soleil (km)",300000*T]],
-["d = v · t, avec t en secondes.","8 min = 480 s."],
+["\\(d = v \\cdot t\\), avec \\(t\\) en secondes.","8 min = 480 s."],
 "a) "+M("300\\text{'}000 \\cdot "+N(t1)+" = "+N(300000*t1))+" km. b) "+M(mn+" \\cdot 60 + "+s+" = "+T)+" s. c) "+M("300\\text{'}000 \\cdot "+T+" = "+N(300000*T))+" km (environ 150 millions de km).");},
 ()=>{const v=100/ 9.58,d=42195,t=d/ v;
 return P(null,"Usain Bolt a couru le 100 m en "+M("9{,}58"+u("s"))+". Un marathon mesure "+M("42\\text{'}195"+u("m"))+".",
@@ -381,7 +381,7 @@ gquot:[
 ()=>{const d=pickBy([22,24,20]),e=pickBy([1.3,1.5,2]),V=Math.PI*(d/ 20)**2*(e/ 10),m=V*19.3;
 return P(null,"Bob le pirate a trouvé des pièces qui ont l'air d'être en or. Une pièce a un diamètre de "+Q(d,"mm")+" et une épaisseur de "+Q(e,"mm")+". L'or a une masse volumique de "+M("19{,}3"+u("g/cm^3"))+".",
 [["a) Rayon de la pièce en cm",d/ 20],["b) Volume de la pièce en cm³ (au centième)",V,0.01],["c) Masse qu'elle doit avoir si elle est en or (g, au dixième)",m,0.1]],
-["Passe tout en cm : 10 mm = 1 cm. La pièce est un cylindre : V = π r² h.","m = ρ · V."],
+["Passe tout en cm : 10 mm = 1 cm. La pièce est un cylindre : \\(V = \\pi r^2 h\\).","\\(m = \\rho \\cdot V\\)."],
 "a) "+M(N(d/ 20))+" cm. b) "+M("\\pi \\cdot "+N(d/ 20)+"^2 \\cdot "+N(e/ 10)+" \\approx "+N(+V.toFixed(2)))+" cm³. c) "+M("19{,}3 \\cdot "+N(+V.toFixed(2))+" \\approx "+N(+m.toFixed(1)))+" g. Si elle pèse moins, ce n'est pas de l'or massif.");},
 ()=>{const m=pickBy(MET.slice(0,6)),L=pickBy([20,25,30]),l=pickBy([4,5,6]),h=pickBy([2,3]),V=L*l*h,mass=r6(m[1]*V);
 return P(FIG.box(L+" cm",l+" cm",h+" cm"),"Une barre métallique (pavé droit) mesure "+Q(L,"cm")+" sur "+Q(l,"cm")+" sur "+Q(h,"cm")+" et a une masse de "+Q(mass/ 1000,"kg")+".",
@@ -419,8 +419,8 @@ H(["hms"],"Divise par 60 : quotient = minutes, reste = secondes ; idem pour les 
 Object.assign(HINTS_EXTRA,{
 utemps:"Le temps se compte par 60 : 1 h = 60 min, 1 min = 60 s. 1,5 h = 1 h 30 min, pas 1 h 50.",
 ucomp:"Convertis chaque unité séparément : combien de mètres en une heure ? puis en une seconde ? (km/h → m/s : divise par 3,6.)",
-vitesse:"v = d ÷ t, d = v · t, t = d ÷ v. Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
-gquot:"Masse volumique : ρ = m ÷ V (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
+vitesse:"\\(v = d \\div t\\), \\(d = v \\cdot t\\), \\(t = d \\div v\\). Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
+gquot:"Masse volumique : \\(\\rho = m \\div V\\) (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
 });
 if(typeof COMPS!=="undefined")Object.assign(COMPS,{
 utemps:["Convertir des durées (h, min, s)","Passer des heures décimales aux minutes","Calculer une durée, écrire en h min s"],
@@ -493,16 +493,21 @@ traps:[TX(m+"*(x"+(up?"+":"-")+k+")","Avec des parenthèses, on "+(up?"ajouterai
 ()=>{const m=R.int(2,5),k=R.int(2,9),y=pk(["x","y","a"]),e=m+"*("+y+"+"+k+")";
 return Qx("Écris l'expression littérale : « "+MULT[m]+" de la somme de "+M(y)+" et de "+k+" ».",e,M(m+"("+y+" + "+k+")")+" : la somme est calculée d'abord, donc entre parenthèses.",
 {ctx:"phrase-somme",guide:[GX("Écris d'abord « la somme de "+M(y)+" et de "+k+" ».",y+"+"+k,M(y+" + "+k)+"."),GX("Prends "+MULT[m]+" de cette somme (avec des parenthèses) :",e,M(m+"("+y+" + "+k+")")+".")],
-traps:[TX(m+"*"+y+"+"+k,"Sans parenthèses, seul "+M(y)+" est multiplié. Ici, c'est toute la somme qu'on multiplie : "+M(m+"("+y+" + "+k+")")+".")]});},
-()=>{const c=pk([["le produit de x et du carré de y","x*y^2","x y^2","(x*y)^2","Ici seul y est au carré : x · y²."],["le carré du produit de x et de y","(x*y)^2","(x y)^2","x*y^2","C'est tout le produit qui est au carré : (xy)²."],["la somme des carrés de a et de b","a^2+b^2","a^2 + b^2","(a+b)^2","On élève chaque nombre au carré, puis on additionne."],["le carré de la somme de a et de b","(a+b)^2","(a + b)^2","a^2+b^2","On additionne d'abord, puis on élève la somme au carré."]]);
-return Qx("Écris l'expression littérale : « "+c[0].replace(/ (x|y|a|b)( |$)/g," \\($1\\)$2")+" ».",c[1],M(c[2])+". "+c[4],
-{ctx:"carre",guide:[GX("Le début de la phrase donne l'opération faite en dernier. Écris l'expression.",c[1],M(c[2])+". "+c[4])],traps:[TX(c[3],c[4])]});},
+traps:[TX(m+"*"+y+"+"+k,"Sans parenthèses, seul "+M(y)+" est multiplié. Ici, c'est toute la somme qu'on multiplie : elle va entre parenthèses.")]});},
+
+
+()=>{const c=pk([["le produit de x et du carré de y","x*y^2","x y^2","(x*y)^2","Tu as mis tout le produit au carré : relis quel nombre est au carré.","Seul \\(y\\) est au carré, puis on multiplie par \\(x\\).",["Le carré de \\(y\\) :","y^2","y^2"],"Le produit de \\(x\\) et de ce carré :"],
+["le carré du produit de x et de y","(x*y)^2","(x y)^2","x*y^2","Tu n'as mis au carré qu'un des deux nombres : relis ce qui est au carré.","On calcule d'abord le produit \\(xy\\), puis on élève tout ce produit au carré.",["Le produit de \\(x\\) et de \\(y\\) :","x*y","xy"],"Le carré de ce produit (avec des parenthèses) :"],
+["la somme des carrés de a et de b","a^2+b^2","a^2 + b^2","(a+b)^2","Tu as élevé la somme au carré : relis le premier mot de la phrase (somme ou carré ?).","On élève chaque nombre au carré, puis on additionne les deux carrés.",["Le carré de \\(a\\) :","a^2","a^2"],"La somme du carré de \\(a\\) et du carré de \\(b\\) :"],
+["le carré de la somme de a et de b","(a+b)^2","(a + b)^2","a^2+b^2","Tu as additionné deux carrés : relis le premier mot de la phrase (somme ou carré ?).","On calcule d'abord la somme \\(a + b\\), puis on élève toute la somme au carré.",["La somme de \\(a\\) et de \\(b\\) :","a+b","a + b"],"Le carré de cette somme (avec des parenthèses) :"]]);
+return Qx("Écris l'expression littérale : « "+c[0].replace(/ (x|y|a|b)( |$)/g," \\($1\\)$2")+" ».",c[1],M(c[2])+". "+c[5],
+{ctx:"carre",guide:[GX("Le début de la phrase donne l'opération faite en dernier : commence par l'autre. "+c[6][0],c[6][1],M(c[6][2])+"."),GX(c[7],c[1],M(c[2])+".")],traps:[TX(c[3],c[4])]});},
 ],
 2:[
 ()=>{const c=pk([["le nombre entier qui suit n","n+1","n + 1","n*1"],["le nombre pair qui suit 2n","2*n+2","2n + 2","2*n+1"],["la somme de trois nombres entiers consécutifs, le plus petit étant n","3*n+3","n + (n + 1) + (n + 2) = 3n + 3","3*n"],["le nombre impair qui suit 2n + 1","2*n+3","2n + 3","2*n+2"],["le produit d'un nombre entier n et de son successeur","n*(n+1)","n(n + 1)","n+n+1"]]);
 const som=/^la somme/.test(c[0]);
 return Qx("Avec "+M("n")+" un nombre entier, écris "+(som?"sous forme réduite ":"")+c[0].replace(/ (n|2n|2n \+ 1)( |$)/g," \\($1\\)$2")+".",c[1],M(c[2])+".",
-{...(som?red:{}),ctx:"entiers",guide:[GX("Écris l'expression (essaie avec n = 5 pour vérifier).",c[1],M(c[2])+".")],traps:[TX(c[3],"Essaie avec n = 5 : ton expression ne donne pas le bon nombre.")]});},
+{...(som?red:{}),ctx:"entiers",guide:[GX("Écris l'expression (essaie avec "+M("n = 5")+" pour vérifier).",c[1],M(c[2])+".")],traps:[TX(c[3],"Essaie avec "+M("n = 5")+" : ton expression ne donne pas le bon nombre.")]});},
 ()=>{const k=R.int(2,9),w=pk(["x","a"]),P=norm([[4,{[w]:1}],[2*k,{}]]);
 return Qx("Un rectangle a une largeur "+M(w)+" et une longueur "+M(w+" + "+k)+". Écris son périmètre sous forme réduite.",P,M("2 \\cdot "+w+" + 2("+w+" + "+k+") = "+tex(P))+".",
 {...red,ctx:"perim",fig:FIG.rectFig(9,5,w+" + "+k,w),guide:[GX("Additionne les quatre côtés : "+M(w+" + "+w+" + ("+w+" + "+k+") + ("+w+" + "+k+")")+". Réduis.",P,M(tex(P))+".","reduced")],
@@ -510,7 +515,7 @@ traps:[TX(w+"*("+w+"+"+k+")","Ça, c'est l'aire. Le périmètre est la longueur 
 ()=>{const k=R.int(2,9),e="x*(x+"+k+")";
 return Qx("Un rectangle a une largeur "+M("x")+" et une longueur "+M("x + "+k)+". Écris son aire.",e,M("A = x(x + "+k+") = x^2 + "+k+"x")+".",
 {ctx:"aire",fig:FIG.rectFig(9,5,"x + "+k,"x"),guide:[GX("Aire = longueur · largeur. Écris-la.",e,M("x(x + "+k+")")+" (ou, développé, "+M("x^2 + "+k+"x")+").")],
-traps:[TX("4*x+"+2*k,"Ça, c'est le périmètre. L'aire est le produit longueur · largeur."),TX("x*x+"+k,"Il faut des parenthèses : c'est toute la longueur "+M("x + "+k)+" qu'on multiplie par "+M("x")+".")]});},
+traps:[TX("4*x+"+2*k,"Ça, c'est le périmètre. L'aire est le produit longueur · largeur."),TX("x*x+"+k,"Tu as oublié les parenthèses : c'est toute la longueur qu'on multiplie par "+M("x")+".")]});},
 ],
 3:[
 ()=>{const a=R.int(2,9),m=R.int(2,5),drop=R.rand()<0.5;
@@ -527,7 +532,7 @@ traps:[TX(c[0].startsWith("carré")?"(x-"+k+")^2":"2*(x-"+k+")^2","On n'enlève 
 
 ()=>{const T=pk(["age","prix","taxi"]);
 if(T==="age"){const w=pk(["Léa","Noé","Inès","Yanis","Mia","Elio"]),m=R.int(2,4),k=R.int(2,9),L=lin(m+1,k),P=lin(m,k);
-return Qx(w+" a "+M("x")+" ans. Son père a "+k+" ans de plus que "+MULT[m]+" de son âge. Écris la somme de leurs âges sous forme réduite.",L,"Le père a "+M(m+"x + "+k)+" ans ; somme : "+M("x + ("+m+"x + "+k+") = "+tex(L))+".",
+return Qx(w+" a "+M("x")+" ans. Son père a "+k+" ans de plus que "+MULT[m]+" de l'âge "+(/^[AEIOUYÉÈÎ]/.test(w)?"d'":"de ")+w+". Écris la somme de leurs âges sous forme réduite.",L,"Le père a "+M(m+"x + "+k)+" ans ; somme : "+M("x + ("+m+"x + "+k+") = "+tex(L))+".",
 {...red,ctx:"age",guide:[GX("Plan : l'âge du père d'abord. Âge du père (en ans) ?",P,M(m+"x + "+k)+" : on prend "+MULT[m]+" de l'âge, puis on ajoute "+k+"."),GX("Somme des deux âges, réduite :",L,M("x + "+m+"x + "+k+" = "+tex(L))+".","reduced")],
 traps:[TX(P,"C'est l'âge du père seulement : ajoute celui de "+w+"."),TX(lin(m+1,m*k),"« "+k+" ans de plus que "+MULT[m]+" » : on prend d'abord "+MULT[m]+" de l'âge, puis on ajoute "+k+" (pas "+M(m+"(x + "+k+")")+").")]});}
 if(T==="prix"){const p=R.int(3,8),q=pk([2,3,4,5,6].filter((t)=>t!==p)),B=R.int(2,5),L=norm([[p,{a:1}],[q,{b:1}],[-B,{}]]);
@@ -547,7 +552,7 @@ const VAL={
 ()=>{const a=R.int(2,5),b=nz(-6,6),x=-R.int(2,4),v=a*x*x+b*x;
 return Qn("Calcule "+M(a+"x^2 "+(b<0?"- ":"+ ")+Math.abs(b)+"x")+" pour "+M("x = "+x)+".",v,M(a+" \\cdot ("+x+")^2 "+(b<0?"- ":"+ ")+Math.abs(b)+" \\cdot ("+x+") = "+a*x*x+(b*x<0?" - ":" + ")+Math.abs(b*x)+" = "+v)+".",
 {ctx:"poly",guide:[GS("Calcule d'abord "+M("("+x+")^2")+".",x*x,M("("+x+")^2 = "+x*x)+" : un carré est positif."),GS("Puis "+M(a+"x^2 = "+a+" \\cdot "+x*x)+" :",a*x*x,M(a*x*x)+"."),GS("Et "+M((b<0?"-":"")+Math.abs(b)+"x")+" pour "+M("x = "+x)+", puis le total :",v,M(a*x*x+(b*x<0?" - ":" + ")+Math.abs(b*x)+" = "+v)+".")],
-traps:[{v:-a*x*x+b*x,m:"Attention : "+M("("+x+")^2 = "+x*x)+", positif. On met la valeur négative entre parenthèses avant d'élever au carré."},{v:(a*x)**2+b*x,m:"Seul "+M("x")+" est au carré, pas "+M(a+"x")+"."}]});},
+traps:[{v:-a*x*x+b*x,m:"Tu as gardé le signe « − » : on met la valeur négative entre parenthèses avant d'élever au carré, et un carré est positif."},{v:(a*x)**2+b*x,m:"Seul "+M("x")+" est au carré, pas "+M(a+"x")+"."}]});},
 ()=>{const a=R.int(3,12),b=R.int(2,5),x=-R.int(2,6),v=a-b*x;
 return Qn("Calcule "+M(a+" - "+b+"x")+" pour "+M("x = "+x)+".",v,M(a+" - "+b+" \\cdot ("+x+") = "+a+" + "+-b*x+" = "+v)+".",
 {ctx:"lin",guide:[GS("Calcule "+M(b+" \\cdot ("+x+")")+".",b*x,M(b*x)+"."),GS("Puis "+M(a+" - ("+b*x+")")+" :",v,"Moins un nombre négatif, c'est plus : "+M(v)+".")],
@@ -560,7 +565,7 @@ return Qn("Utilise la formule "+M(c[0])+" pour un rectangle de longueur "+M("L =
 ()=>{const b=R.int(2,5),c=R.int(2,4),a=-pk([1,2,3,4].filter((t)=>t!==c*b)),v=a*a-c*a*b+b;
 return Qn("Calcule "+M("a^2 - "+c+"ab + b")+" pour "+M("a = "+a)+" et "+M("b = "+b)+".",v,M("("+a+")^2 - "+c+" \\cdot ("+a+") \\cdot "+b+" + "+b+" = "+a*a+" + "+-c*a*b+" + "+b+" = "+v)+".",
 {ctx:"deux",guide:[GS("Calcule "+M("("+a+")^2")+".",a*a,M(a*a)+"."),GS("Calcule "+M(c+" \\cdot ("+a+") \\cdot "+b)+".",c*a*b,M(c*a*b)+"."),GS("Total : "+M(a*a+" - ("+c*a*b+") + "+b)+" ?",v,M(v)+".")],
-traps:[{v:-a*a-c*a*b+b,m:M("("+a+")^2 = "+a*a)+" (positif)."},{v:a*a+c*a*b+b,m:"Attention au signe : "+M("-"+c+" \\cdot ("+a+") \\cdot "+b+" = "+-c*a*b)+"."}]});},
+traps:[{v:-a*a-c*a*b+b,m:"Tu as gardé le signe « − » : un carré est positif."},{v:a*a+c*a*b+b,m:"Tu t'es trompé de signe sur le produit : compte les facteurs négatifs."}]});},
 ()=>{const x=pk([0.5,1.5,2.5]),a=R.int(2,4),b=R.int(3,7),v=+(x*x-a*x+b).toFixed(4);
 return Qn("Calcule "+M("x^2 - "+a+"x + "+b)+" pour "+M("x = "+dec(x))+".",v,M(dec(x)+"^2 - "+a+" \\cdot "+dec(x)+" + "+b+" = "+dec(x*x)+" - "+dec(a*x)+" + "+b+" = "+dec(v))+".",
 {ctx:"dec",guide:[GS("Calcule "+M(dec(x)+"^2")+".",x*x,M(dec(x)+" \\cdot "+dec(x)+" = "+dec(x*x))+"."),GS("Total ?",v,M(dec(v))+".")],
@@ -583,7 +588,7 @@ return Qn("Calcule "+M("(a - 2b)^2 - ab")+" pour "+M("a = "+a)+" et "+M("b = "+b
 traps:[{v:a*a-4*b*b-a*b,m:M("(a - 2b)^2")+" n'est pas "+M("a^2 - (2b)^2")+" : on calcule la parenthèse, puis on élève au carré."},{v:(a+2*b)**2-a*b,m:"Attention au signe dans la parenthèse : on soustrait "+M("2 \\cdot ("+b+")")+", un nombre négatif."},{v:u*u+a*b,m:"Attention au signe de "+M("ab")+" : "+M("b")+" est négatif, et on soustrait ce produit."}]});},
 ()=>{const x=-R.int(2,4),k=R.int(2,5),v=x**3-k*x;
 return Qn("Calcule "+M("x^3 - "+k+"x")+" pour "+M("x = "+x)+".",v,M("("+x+")^3 - "+k+" \\cdot ("+x+") = "+x**3+" + "+-k*x+" = "+v)+".",
-{ctx:"cube",guide:[GS("Calcule "+M("("+x+")^3")+" (trois facteurs négatifs).",x**3,M("("+x+") \\cdot ("+x+") \\cdot ("+x+") = "+x**3)+" : un cube garde le signe."),GS("Résultat ?",v,M(x**3+" + "+-k*x+" = "+v)+".")],
+{ctx:"cube",guide:[GS("Calcule "+M("("+x+")^3")+" (trois facteurs négatifs).",x**3,M("("+x+") \\cdot ("+x+") \\cdot ("+x+") = "+x**3)+" : un cube garde le signe."),GS("Puis "+M("-"+k+"x")+" pour "+M("x = "+x)+", et le total :",v,M("-"+k+" \\cdot ("+x+") = +"+-k*x)+" ; "+M(x**3+" + "+-k*x+" = "+v)+".")],
 traps:[{v:-(x**3)-k*x,m:"Le cube d'un nombre négatif est négatif (trois signes « − »)."}]});},
 ],
 };
@@ -603,7 +608,7 @@ return Qx("Réduis : "+M(raw([[a,"a"],[b,"b"],[c,"a"],[d,"b"]]))+".",L,"Les "+M(
 traps:[TX((a+b+c+d)+"*a*b","On ne mélange pas les "+M("a")+" et les "+M("b")+" : ce ne sont pas des termes semblables.")]});},
 ()=>{let a,b,c,k;do{a=nz(-6,6);b=nz(-6,6);c=nz(-6,6);k=nz(-9,9);}while(a+b+c===0);
 const L=norm([[a+b+c,{x:1}],[k,{}]]);
-return Qx("Réduis : "+M(raw([[a,"x"],[k,""],[b,"x"],[c,"x"]]))+".",L,M((a+b+c)+"x")+" et le nombre "+M(k)+" : "+M(tex(L))+".",
+return Qx("Réduis : "+M(raw([[a,"x"],[k,""],[b,"x"],[c,"x"]]))+".",L,M(raw([[a,"x"],[b,"x"],[c,"x"]])+" = "+(a+b+c===1?"":a+b+c===-1?"-":a+b+c)+"x")+", donc "+M(tex(L))+" (le nombre "+M(k)+" reste seul).",
 {...red,ctx:"trois",guide:[GX("Combien de "+M("x")+" en tout ?",X1(a+b+c),M(a+" + "+par(b)+" + "+par(c)+" = "+(a+b+c))+".","reduced"),GX("Écris le résultat réduit :",L,M(tex(L))+".","reduced")],
 traps:[TX((a+b+c+k)+"*x","Le nombre "+M(k)+" reste seul : il n'y a pas de "+M("x")+" avec lui.")]});},
 ],
@@ -672,7 +677,7 @@ traps:[TX((a*b)+"*"+v,M(v+" \\cdot "+v+" = "+v+"^2")+", pas "+M(v)+"."),TX((a+b)
 ()=>{const a=R.int(2,7),b=R.int(3,7),m=R.int(2,4),n=R.int(2,5),L=X1(a*b,{x:m+n});
 return Qx("Calcule : "+M(a+"x^{"+m+"} \\cdot "+b+"x^{"+n+"}")+".",L,M(a*b)+" et "+M("x^{"+m+" + "+n+"} = x^{"+(m+n)+"}")+" : "+M(tex(L))+".",
 {...red,ctx:"exposants",guide:[GS("Multiplie les coefficients :",a*b,M(a*b)+"."),GS("Exposant de "+M("x")+" : on additionne les exposants. Lequel ?",m+n,M(m+" + "+n+" = "+(m+n))+"."),GX("Écris le monôme :",L,M(tex(L))+".","reduced")],
-traps:[TX(a*b+"*x^"+m*n,"On additionne les exposants ("+M("x^{"+m+"} \\cdot x^{"+n+"} = x^{"+(m+n)+"}")+"), on ne les multiplie pas."),TX((a+b)+"*x^"+(m+n),"On multiplie les coefficients : "+M(a+" \\cdot "+b+" = "+a*b)+".")]});},
+traps:[TX(a*b+"*x^"+m*n,"On additionne les exposants ("+M("x^{"+m+"} \\cdot x^{"+n+"} = x^{"+(m+n)+"}")+"), on ne les multiplie pas."),TX((a+b)+"*x^"+(m+n),"Tu as additionné les coefficients : dans un produit, on les multiplie.")]});},
 ()=>{const a=-R.int(2,7),b=R.int(2,7),L=X1(a*b,{y:3});
 return Qx("Calcule : "+M("("+a+"y) \\cdot ("+b+"y^2)")+".",L,"Signe : "+M("- \\cdot + = -")+". "+M(Math.abs(a)*b)+" et "+M("y^3")+" : "+M(tex(L))+".",
 {...red,ctx:"signe",guide:[GS("Coefficient (avec son signe) :",a*b,M(a+" \\cdot "+b+" = "+a*b)+"."),GX("Écris le monôme :",L,M(tex(L))+".","reduced")],
@@ -690,21 +695,21 @@ traps:[TX(a*b*c+"*x^2*y^2","Additionne les exposants de chaque lettre (une lettr
 ()=>{const k=pk([2,3,4,5,-2,-3]),m=R.int(2,4),L=X1(k*k,{x:2*m});
 return Qx("Calcule : "+M("("+k+"x^{"+m+"})^2")+".",L,M("("+k+")^2 = "+k*k)+" et "+M("(x^{"+m+"})^2 = x^{"+2*m+"}")+" : "+M(tex(L))+".",
 {...red,ctx:"carre",guide:[GS("Coefficient : "+M("("+k+")^2")+" ?",k*k,M(k*k)+"."),GS("Exposant : "+M("x^{"+m+"} \\cdot x^{"+m+"}")+" ?",2*m,M(m+" + "+m+" = "+2*m)+"."),GX("Écris le monôme :",L,M(tex(L))+".","reduced")],
-traps:[TX(k+"*x^"+2*m,"Le coefficient aussi est au carré : "+M("("+k+")^2 = "+k*k)+"."),TX(k*k+"*x^"+(m+2),"On double l'exposant : "+M("(x^{"+m+"})^2 = x^{"+2*m+"}")+".")]});},
+traps:[TX(k+"*x^"+2*m,"Tu n'as mis au carré que la lettre : le coefficient aussi est au carré."),TX(k*k+"*x^"+(m+2),"Tu as ajouté 2 à l'exposant : au carré, l'exposant est multiplié par 2.")]});},
 ],
 3:[
 ()=>{const a=R.int(2,6),b=R.int(2,6),m=R.int(1,3),n=R.int(1,3),L=X1(b,{x:n});
 return Qx("Trouve le monôme "+M("M")+" : "+M("M \\cdot "+a+"x^{"+m+"} = "+a*b+"x^{"+(m+n)+"}")+".",L,"Coefficient : "+M(a*b+" : "+a+" = "+b)+". Exposant : "+M((m+n)+" - "+m+" = "+n)+". "+M("M = "+tex(L))+".",
 {...red,ctx:"manquant",guide:[GS("Coefficient de "+M("M")+" ("+M(a+" \\cdot ? = "+a*b)+") :",b,M(b)+"."),GS("Exposant de "+M("x")+" ("+M(m+" + ? = "+(m+n))+") :",n,M(n)+"."),GX("Écris "+M("M")+" :",L,M(tex(L))+".","reduced")],
-traps:[TX(a*b-a+"*x^"+n,"On cherche le facteur manquant : on divise les coefficients, on ne soustrait pas."),TX(b+"*x^"+(m+n),"L'exposant de "+M("M")+" est ce qui manque : "+M((m+n)+" - "+m+" = "+n)+"."),TX(a*b+"*x^"+n,"Le coefficient de "+M("M")+" fois "+a+" doit donner "+a*b+".")]});},
+traps:[TX(a*b-a+"*x^"+n,"On cherche le facteur manquant : on divise les coefficients, on ne soustrait pas."),TX(b+"*x^"+(m+n),"Tu as recopié l'exposant du produit : celui de "+M("M")+" est ce qui manque pour l'atteindre."),TX(a*b+"*x^"+n,"Le coefficient de "+M("M")+" fois "+a+" doit donner "+a*b+".")]});},
 ()=>{const k=R.int(2,9),m=R.int(2,4),L=X1(k,{x:m});
 return Qx("Trouve le monôme "+M("M")+", de coefficient positif, tel que "+M("M^2 = "+k*k+"x^{"+2*m+"}")+".",L,M("("+k+"x^{"+m+"})^2 = "+k*k+"x^{"+2*m+"}")+", donc "+M("M = "+tex(L))+".",
 {...red,ctx:"racine",guide:[GS("Quel nombre positif au carré donne "+k*k+" ?",k,M(k)+"."),GS("Quel exposant, doublé, donne "+2*m+" ?",m,M(m)+"."),GX("Écris "+M("M")+" :",L,M(tex(L))+".","reduced")],
-traps:[TX(k+"*x^"+(2*m-2),"Au carré, l'exposant est multiplié par 2 : il faut "+M(m)+", la moitié de "+2*m+"."),TX(k+"*x^"+2*m,"Au carré, l'exposant double : celui de "+M("M")+" est la moitié de "+2*m+"."),TX(k*k+"*x^"+m,"Le coefficient de "+M("M")+" est le nombre dont le carré vaut "+k*k+".")]});},
+traps:[TX(k+"*x^"+(2*m-2),"Tu as soustrait 2 à l'exposant : au carré, l'exposant est multiplié par 2 (cherche donc la moitié)."),TX(k+"*x^"+2*m,"Au carré, l'exposant double : celui de "+M("M")+" est la moitié de "+2*m+"."),TX(k*k+"*x^"+m,"Le coefficient de "+M("M")+" est le nombre dont le carré vaut "+k*k+".")]});},
 ()=>{const a=R.int(2,6),b=R.int(2,8),m=R.int(1,2),n=R.int(1,3),L=X1(b,{x:n});
 return Qx("Simplifie : "+M("\\frac{"+a*b+"x^{"+(m+n)+"}}{"+a+"x^{"+m+"}}")+".",L,M(a*b+" : "+a+" = "+b)+" et "+M("x^{"+(m+n)+" - "+m+"} = x^{"+n+"}")+" : "+M(tex(L))+".",
 {...red,ctx:"quotient",guide:[GS("Divise les coefficients :",b,M(b)+"."),GS("Exposant de "+M("x")+" (on soustrait) :",n,M((m+n)+" - "+m+" = "+n)+"."),GX("Écris le résultat :",L,M(tex(L))+".","reduced")],
-traps:[TX(a*b-a+"*x^"+n,"On divise les coefficients, on ne les soustrait pas."),TX(b+"*x^"+(m+n),"Pour diviser, on soustrait les exposants : "+M((m+n)+" - "+m+" = "+n)+"."),TX(a*b+"*x^"+n,"Divise aussi les coefficients : "+M(a*b+" \\div "+a+" = "+b)+".")]});},
+traps:[TX(a*b-a+"*x^"+n,"On divise les coefficients, on ne les soustrait pas."),TX(b+"*x^"+(m+n),"Pour diviser, on soustrait les exposants : "+M((m+n)+" - "+m+" = "+n)+"."),TX(a*b+"*x^"+n,"Tu as oublié de diviser les coefficients : on divise les coefficients et on soustrait les exposants.")]});},
 ],
 };
 
@@ -770,7 +775,7 @@ traps:[TX(norm([[k*a,{x:1}],[b,{}]]),"Il faut multiplier les deux termes par "+k
 ()=>{const k=-R.int(2,9),a=R.int(2,7),b=-R.int(2,9),L=sc(k,lin(a,b));
 return Qx("Développe : "+M(k+"("+tex(lin(a,b))+")")+".",L,M(k+" \\cdot "+a+"x = "+k*a+"x")+" et "+M(k+" \\cdot ("+b+") = "+k*b)+" : "+M(tex(L))+".",
 {...red,ctx:"negatif",guide:[GX("Multiplie "+M(k)+" par "+M(a+"x")+" :",X1(k*a),M(k*a+"x")+".","reduced"),GX("Multiplie "+M(k)+" par "+M(b)+" (moins fois moins…), écris le tout :",L,M(tex(L))+".","reduced")],
-traps:[TX(norm([[k*a,{x:1}],[-k*b,{}]]),"Signe : "+M("("+k+") \\cdot ("+b+") = +"+k*b)+" (moins fois moins donne plus).")]});},
+traps:[TX(norm([[k*a,{x:1}],[-k*b,{}]]),"Tu t'es trompé de signe : moins fois moins donne plus.")]});},
 ()=>{const a=R.int(2,6),b=nz(-9,9),v=pk(["x","a"]),L=mulP(X1(1,{[v]:1}),lin(a,b,v));
 return Qx("Développe : "+M(v+"("+tex(lin(a,b,v))+")")+".",L,M(v+" \\cdot "+a+v+" = "+a+v+"^2")+" et "+M(v+" \\cdot "+(b<0?"("+b+")":b)+" = "+b+v)+" : "+M(tex(L))+".",
 {...red,ctx:"lettre",guide:[GX("Multiplie "+M(v)+" par "+M(a+v)+" :",X1(a,{[v]:2}),M(a+v+"^2")+".","reduced"),GX("Puis "+M(v)+" par "+M(b<0?"("+b+")":b)+" ; écris le tout :",L,M(tex(L))+".","reduced")],
@@ -817,11 +822,11 @@ const IDR={
 ()=>{const a=R.int(2,9),L=mulP(lin(1,a),lin(1,a));
 return Qx("Développe : "+M("(x + "+a+")^2")+".",L,M("(a + b)^2 = a^2 + 2ab + b^2")+" : "+M("x^2 + 2 \\cdot x \\cdot "+a+" + "+a+"^2 = "+tex(L))+".",
 {...red,ctx:"plus",guide:[GX("Carré du premier terme :",X1(1,{x:2}),M("x^2")+".","reduced"),GX("Double produit "+M("2 \\cdot x \\cdot "+a)+" :",X1(2*a),M(2*a+"x")+".","reduced"),GX("Écris le tout :",L,M(tex(L))+".","reduced")],
-traps:[TX("x^2+"+a*a,"Il manque le double produit "+M("2 \\cdot x \\cdot "+a+" = "+2*a+"x")+" : "+M("(x + "+a+")^2 = (x + "+a+")(x + "+a+")")+"."),TX("x^2+"+a+"*x+"+a*a,"Le terme du milieu est le <b>double</b> produit : "+M(2*a+"x")+".")]});},
+traps:[TX("x^2+"+a*a,"Il manque le double produit : le carré d'une somme n'est pas la somme des carrés (développe la parenthèse multipliée par elle-même)."),TX("x^2+"+a+"*x+"+a*a,"Le terme du milieu est le <b>double</b> produit : "+M(2*a+"x")+".")]});},
 ()=>{const a=R.int(2,9),L=mulP(lin(1,-a),lin(1,-a));
 return Qx("Développe : "+M("(x - "+a+")^2")+".",L,M("(a - b)^2 = a^2 - 2ab + b^2")+" : "+M(tex(L))+".",
-{...red,ctx:"moins",guide:[GX("Double produit (avec son signe) :",X1(-2*a),M("-"+2*a+"x")+".","reduced"),GX("Écris le tout :",L,M(tex(L))+".","reduced")],
-traps:[TX("x^2-"+a*a,"Il manque le double produit, et "+M("(-"+a+")^2 = +"+a*a)+"."),TX("x^2-"+2*a+"*x-"+a*a,"Le dernier terme est un carré : "+M("(-"+a+")^2 = +"+a*a)+".")]});},
+{...red,ctx:"moins",guide:[GX("Double produit (2 · premier terme · deuxième terme, avec son signe) :",X1(-2*a),M("2 \\cdot x \\cdot (-"+a+") = -"+2*a+"x")+".","reduced"),GX("Écris le tout :",L,M(tex(L))+".","reduced")],
+traps:[TX("x^2-"+a*a,"Il manque le double produit, et le dernier terme est un carré : il est positif."),TX("x^2-"+2*a+"*x-"+a*a,"Tu t'es trompé de signe : le dernier terme est un carré, il est positif.")]});},
 ()=>{const a=R.int(2,9),L=norm([[1,{x:2}],[-a*a,{}]]);
 return Qx("Développe : "+M("(x + "+a+")(x - "+a+")")+".",L,M("(a + b)(a - b) = a^2 - b^2")+" : "+M(tex(L))+" (les produits croisés s'annulent).",
 {...red,ctx:"diff",guide:[GX("Développe et réduis (les termes en "+M("x")+" s'annulent) :",L,M("x^2 - "+a+"x + "+a+"x - "+a*a+" = "+tex(L))+".","reduced")],
@@ -830,15 +835,15 @@ traps:[TX("x^2+"+a*a,"Le produit des derniers termes, "+M(a+" \\cdot (-"+a+")")+
 2:[
 ()=>{const b=R.int(2,5),a=R.int(1,7),L=mulP(lin(b,a),lin(b,a));
 return Qx("Développe : "+M("("+b+"x + "+a+")^2")+".",L,M("("+b+"x)^2 + 2 \\cdot "+b+"x \\cdot "+a+" + "+a+"^2 = "+tex(L))+".",
-{...red,ctx:"coef",guide:[GX("Carré du premier terme "+M("("+b+"x)^2")+" :",X1(b*b,{x:2}),M(b*b+"x^2")+" (le coefficient aussi est au carré).","reduced"),GX("Double produit :",X1(2*a*b),M(2*a*b+"x")+".","reduced"),GX("Le tout :",L,M(tex(L))+".","reduced")],
+{...red,ctx:"coef",guide:[GX("Carré du premier terme "+M("("+b+"x)^2")+" :",X1(b*b,{x:2}),M(b*b+"x^2")+" (le coefficient aussi est au carré).","reduced"),GX("Double produit (2 · premier terme · deuxième terme) :",X1(2*a*b),M("2 \\cdot "+b+"x \\cdot "+a+" = "+2*a*b+"x")+".","reduced"),GX("Le tout :",L,M(tex(L))+".","reduced")],
 traps:[TX(norm([[b,{x:2}],[2*a*b,{x:1}],[a*a,{}]]),M("("+b+"x)^2 = "+b*b+"x^2")+" : le coefficient est aussi au carré."),TX(norm([[b*b,{x:2}],[a*a,{}]]),"Il manque le double produit."),
-TX(norm([[b*b,{x:2}],[a*b,{x:1}],[a*a,{}]]),"Le terme du milieu est le DOUBLE produit : "+M("2 \\cdot "+b+"x \\cdot "+a+" = "+2*a*b+"x")+", pas "+M(a*b+"x")+".")]});},
+TX(norm([[b*b,{x:2}],[a*b,{x:1}],[a*a,{}]]),"Tu as oublié le 2 du double produit : le terme du milieu compte deux rectangles.")]});},
 ()=>{const a=R.int(1,4),b=R.int(2,5),L=mulP(norm([[a,{a:1}],[-b,{b:1}]]),norm([[a,{a:1}],[-b,{b:1}]]));
 return Qx("Développe : "+M("("+(a>1?a:"")+"a - "+b+"b)^2")+".",L,M(tex(L))+".",
 {...red,ctx:"deuxlettres",guide:[GX("Double produit "+M("2 \\cdot "+(a>1?a:"")+"a \\cdot "+b+"b")+" (avec le signe) :",X1(-2*a*b,{a:1,b:1}),M("-"+2*a*b+"ab")+".","reduced"),GX("Le tout :",L,M(tex(L))+".","reduced")],
 traps:[TX(norm([[a*a,{a:2}],[-b*b,{b:2}]]),"Ce n'est pas une différence de carrés : "+M("(a - b)^2 = a^2 - 2ab + b^2")+"."),
 
-TX(norm([[a*a,{a:2}],[b*b,{b:2}]]),"Il manque le double produit "+M("2 \\cdot "+(a>1?a:"")+"a \\cdot "+b+"b")+" : "+M("(a - b)^2 = a^2 - 2ab + b^2")+"."),
+TX(norm([[a*a,{a:2}],[b*b,{b:2}]]),"Il manque le double produit : "+M("(a - b)^2 = a^2 - 2ab + b^2")+"."),
 TX(norm([[a*a,{a:2}],[-a*b,{a:1,b:1}],[b*b,{b:2}]]),"Le terme du milieu est le DOUBLE produit : "+M("2 \\cdot "+(a>1?a:"")+"a \\cdot "+b+"b = "+2*a*b+"ab")+", pas "+M(a*b+"ab")+".")]});},
 ()=>{const b=R.int(2,6),a=R.int(1,9),L=norm([[b*b,{x:2}],[-a*a,{}]]);
 return Qx("Développe : "+M("("+b+"x - "+a+")("+b+"x + "+a+")")+".",L,M("("+b+"x)^2 - "+a+"^2 = "+tex(L))+".",
@@ -856,7 +861,7 @@ return Qn("Complète : "+M("(x + \\ldots)^2 = x^2 + "+2*a+"x + \\ldots")+". Quel
 ()=>{const n=pk([31,41,51,61,71,99,101,49,59]),v=n*n,r=Math.round(n/ 10)*10,d=n-r;
 return Qn("Calcule mentalement "+M(n+"^2")+" avec une identité remarquable.",v,M("("+r+(d<0?" - ":" + ")+Math.abs(d)+")^2 = "+r*r+(d<0?" - ":" + ")+2*r*Math.abs(d)+" + "+d*d+" = "+v)+".",
 {ctx:"mental",guide:[GS("Écris "+n+" comme "+r+(d<0?" − ":" + ")+Math.abs(d)+". Calcule "+M(r+"^2")+".",r*r,M(r*r)+"."),GS("Double produit "+M("2 \\cdot "+r+" \\cdot "+Math.abs(d))+" :",2*r*Math.abs(d),M(2*r*Math.abs(d))+"."),GS("Résultat :",v,M(r*r+(d<0?" - ":" + ")+2*r*Math.abs(d)+" + "+d*d+" = "+v)+".")],
-traps:[{v:r*r+d*d,m:"Il manque le double produit "+M("2 \\cdot "+r+" \\cdot "+Math.abs(d))+"."}]});},
+traps:[{v:r*r+d*d,m:"Tu as fait la somme des carrés : il manque le double produit."}]});},
 
 
 ()=>{let a,b,m,n,v;do{a=R.int(2,6);b=R.int(2,5);[m,n]=pk([[3,2],[2,3],[5,2],[5,3],[7,2],[7,3],[6,5],[3,5],[2,7]]);v=a*a*m-b*b*n;}while(Math.abs(v)<2);
@@ -880,7 +885,6 @@ traps:[{v:a*a*m+b*b*n,m:"C'est une <b>différence</b> de carrés : "+M("u^2 - v^
 const prod={form:"product"};
 const fxe=(a)=>"(x"+(a<0?"":"+")+a+")";
 const fxp=(a)=>"x"+(a<0?" - "+-a:" + "+a);
-const fpq=(v)=>(v<0?"("+v+")":String(v));
 const trinT=(s,p)=>tex(norm([[1,{x:2}],[s,{x:1}],[p,{}]]));
 const FAC={
 1:[
@@ -888,7 +892,7 @@ const FAC={
 const e=g+"*("+a+"*x"+(b<0?"":"+")+b+")";
 return Qx("Factorise (mise en évidence) : "+M(g*a+"x "+sg(b)+" "+Math.abs(g*b))+".",e,"Le plus grand facteur commun est "+M(g)+" : "+M(g+"("+a+"x "+sg(b)+" "+Math.abs(b)+")")+".",
 {...prod,ctx:"nombre",guide:[GS("Plus grand facteur commun de "+M(g*a)+" et "+M(Math.abs(g*b))+" ?",g,M(g)+"."),GX("Écris "+M(g+"(\\ldots)")+" :",e,M(g+"("+a+"x "+sg(b)+" "+Math.abs(b)+")")+". Vérifie en développant.","product")],
-traps:[TX(g+"*("+a+"*x"+(b<0?"":"+")+g*b+")","Divise <b>chaque</b> terme par "+M(g)+" : "+M(Math.abs(g*b)+" \\div "+g+" = "+Math.abs(b))+"."),TX(g+"*("+g*a+"*x"+(b<0?"":"+")+b+")","Divise <b>chaque</b> terme par "+M(g)+" : "+M(g*a+"x \\div "+g+" = "+a+"x")+".")]});},
+traps:[TX(g+"*("+a+"*x"+(b<0?"":"+")+g*b+")","Tu n'as divisé que le premier terme : divise <b>chaque</b> terme par "+M(g)+"."),TX(g+"*("+g*a+"*x"+(b<0?"":"+")+b+")","Tu n'as divisé que le dernier terme : divise <b>chaque</b> terme par "+M(g)+".")]});},
 ()=>{const a=R.int(2,6),b=nz(-9,9),g=gcd2(a,Math.abs(b)),e=g+"*x*("+a/ g+"*x"+(b<0?"":"+")+b/ g+")";
 return Qx("Factorise au maximum : "+M(tex(norm([[a,{x:2}],[b,{x:1}]])))+".",e,"Facteur commun "+M((g>1?g:"")+"x")+" : "+M((g>1?g:"")+"x("+tex(lin(a/ g,b/ g))+")")+".",
 {...prod,ctx:"lettre",guide:[GX("Quel est le facteur commun (nombre et lettre) ?",(g>1?g+"*":"")+"x",M((g>1?g:"")+"x")+"."),GX("Écris la factorisation :",e,M((g>1?g:"")+"x("+tex(lin(a/ g,b/ g))+")")+".","product")],
@@ -933,7 +937,7 @@ traps:[TX("("+a+"*x"+(b<0?"":"+")+b+")*"+c+"*x","Le deuxième terme est "+M("-1 
 const e=k+"*x^2";
 return Qx("On factorise "+M(k*a+"x^3 - "+k*b+"x^2")+" en mettant en évidence le plus grand facteur commun. Quel est ce facteur ?",e,"Le plus grand diviseur commun de "+M(k*a)+" et "+M(k*b)+" est "+M(k)+", et "+M("x^2")+" divise "+M("x^3")+" et "+M("x^2")+" (le plus petit exposant) : le facteur commun est "+M(k+"x^2")+", et "+M(k*a+"x^3 - "+k*b+"x^2 = "+k+"x^2("+a+"x - "+b+")")+".",
 {ctx:"lettre2",guide:[GS("Plus grand diviseur commun de "+M(k*a)+" et "+M(k*b)+" ?",k,M(k)+"."),GX("Plus grande puissance de "+M("x")+" commune aux deux termes ?","x^2",M("x^2")+" (le plus petit exposant)."),GX("Le facteur commun :",e,M(k+"x^2")+" : "+M(k*a+"x^3 - "+k*b+"x^2 = "+k+"x^2("+a+"x - "+b+")")+".")],
-traps:[TX(k+"*x",M("x^2")+" est aussi commun aux deux termes : "+M(k*a+"x^3 = "+k+"x^2 \\cdot "+a+"x")+"."),TX("x^2",M(k*a)+" et "+M(k*b)+" ont aussi "+M(k)+" en commun."),TX(k+"*x^3",M("x^3")+" ne divise pas "+M(k*b+"x^2")+" : on prend le plus petit exposant.")]});},
+traps:[TX(k+"*x","Tu n'as pris qu'un "+M("x")+" : "+M("x^2")+" est aussi commun aux deux termes, il fait partie du facteur commun."),TX("x^2","Tu as oublié le facteur commun numérique : les coefficients ont aussi un diviseur commun."),TX(k+"*x^3",M("x^3")+" ne divise pas "+M(k*b+"x^2")+" : on prend le plus petit exposant.")]});},
 ()=>{const b=R.int(2,6),a=R.int(1,9),e="("+b+"*x-"+a+")*("+b+"*x+"+a+")";
 if(gcd2(a,b)!==1)return FAC[2][2]();
 return Qx("Factorise : "+M(b*b+"x^2 - "+a*a)+".",e,M("("+b+"x)^2 - "+a+"^2 = ("+b+"x - "+a+")("+b+"x + "+a+")")+".",
@@ -943,7 +947,7 @@ traps:[TX("("+b*b+"*x-"+a+")*(x+"+a+")",M(b*b+"x^2 = ("+b+"x)^2")+" : les deux f
 ()=>{let a,b;do{a=R.int(2,9);b=R.int(1,4);}while(gcd2(a,b)!==1);const bx=(b>1?b:"")+"x",e="("+a+"-"+(b>1?b+"*":"")+"x)*("+a+"+"+(b>1?b+"*":"")+"x)";
 return Qx("Écris sous forme d'un produit : "+M(a*a+" - "+(b>1?b*b:"")+"x^2")+".",e,M(a*a+" = "+a+"^2")+" et "+M((b>1?b*b:"")+"x^2 = ("+bx+")^2")+" : "+M("("+a+" - "+bx+")("+a+" + "+bx+")")+".",
 {...prod,ctx:"diffcarres-inv",guide:[GS(M(a*a)+" est le carré de :",a,M(a)+"."),GX("Écris "+M("a^2 - b^2 = (a - b)(a + b)")+" avec "+M("a = "+a)+" et "+M("b = "+bx)+" :",e,M("("+a+" - "+bx+")("+a+" + "+bx+")")+".","product")],
-traps:[TX("("+(b>1?b+"*":"")+"x-"+a+")*("+(b>1?b+"*":"")+"x+"+a+")","Développe : "+M("("+bx+" - "+a+")("+bx+" + "+a+") = "+(b>1?b*b:"")+"x^2 - "+a*a)+", l'opposé de l'expression. Le premier carré est "+M(a*a)+".")]});},
+traps:[TX("("+(b>1?b+"*":"")+"x-"+a+")*("+(b>1?b+"*":"")+"x+"+a+")","Développe : "+M("("+bx+" - "+a+")("+bx+" + "+a+") = "+(b>1?b*b:"")+"x^2 - "+a*a)+", l'opposé de l'expression : tu as inversé les deux carrés.")]});},
 
 ()=>{let b,a;do{b=R.int(2,3);a=R.int(1,5);}while(gcd2(a,b)!==1);const s=pk([1,-1]),e="("+b+"*x"+(s>0?"+":"-")+a+")^2";
 return Qx("Factorise : "+M(b*b+"x^2 "+sg(s)+" "+2*a*b+"x + "+a*a)+".",e,M(b*b+"x^2 = ("+b+"x)^2")+", "+M(a*a+" = "+a+"^2")+" et le double produit "+M("2 \\cdot "+b+"x \\cdot "+a+" = "+2*a*b+"x")+(s<0?", précédé d'un « − »":"")+" : "+M("("+b+"x "+sg(s)+" "+a+")^2")+".",
@@ -971,7 +975,7 @@ traps:items.map((it,i)=>(it[0]===want?null:TRAP(i+1,"("+(i+1)+") se factorise au
 return Qx(w+" écrit : « "+M(g*a+"x^2 + "+g+"x = "+g+"x \\cdot "+a+"x")+" ». Trouve l'erreur, puis factorise correctement.",e,
 "Erreur : en développant "+M(g+"x \\cdot "+a+"x")+", on obtient "+M(g*a+"x^2")+" seulement : le deuxième terme a disparu. "+M(g+"x \\div "+g+"x = 1")+" : il reste "+M("1")+" dans la parenthèse. "+M(g*a+"x^2 + "+g+"x = "+g+"x("+a+"x + 1)")+".",
 {...prod,ctx:"erreur-mise",guide:[GS("Que reste-t-il de "+M(g+"x")+" quand on le divise par "+M(g+"x")+" ?",1,M("1")+" : il ne disparaît pas."),GX("La bonne factorisation :",e,M(g+"x("+a+"x + 1)")+".","product")],
-traps:[TX(g+"*x*"+a+"*x","C'est la réponse de "+w+" : développe-la, le terme "+M(g+"x")+" manque."),TX(g+"*x*("+a+"*x)","Il reste "+M("1")+" de "+M(g+"x")+" : "+M(g+"x("+a+"x + 1)")+".")]});},
+traps:[TX(g+"*x*"+a+"*x","C'est la réponse de "+w+" : développe-la, le terme "+M(g+"x")+" manque."),TX(g+"*x*("+a+"*x)","Développe ta réponse : le terme "+M(g+"x")+" ne revient pas. Que reste-t-il de lui dans la parenthèse ?")]});},
 
 ()=>{let a,b;do{a=R.int(1,5);b=R.int(1,5);}while(a===b||a*b===a+b);const e=fxe(a)+"*"+fxe(b),T=trinT(a+b,a*b);
 return Qx("Factorise "+M(T)+" sous la forme "+M("(x + \\ldots)(x + \\ldots)")+".",e,
@@ -1011,8 +1015,8 @@ traps:[TX(k+"*("+plain(norm([[1,{x:2}],[a+b,{x:1}],[a*b,{}]]))+")","Ce n'est pas
 const Pb=(q,parts,hints,sol,fig)=>({fig,q,parts:parts.map(([label,value])=>({label,spec:{kind:"value",value}})),hints,sol});
 const PROBS={
 litelab:[()=>{const k=R.int(2,6),x=R.int(3,8),P=4*k+2*k;const per=4*R.int(k+2,12)+2*k,xs=(per-2*k)/ 4;
-return Pb("Un rectangle a une largeur de "+M("x")+" cm et une longueur de "+M("(x + "+k+")")+" cm.",[["a) Périmètre pour x = "+x+" (cm)",4*x+2*k],["b) Aire pour x = "+x+" (cm²)",x*(x+k)],["c) Valeur de x pour un périmètre de "+per+" cm",xs]],
-["Périmètre : 4x + "+2*k+" ; aire : x(x + "+k+").","c) Résous 4x + "+2*k+" = "+per+"."],"a) "+M("4 \\cdot "+x+" + "+2*k+" = "+(4*x+2*k))+" cm. b) "+M(x+" \\cdot "+(x+k)+" = "+x*(x+k))+" cm². c) Périmètre "+M("2x + 2(x + "+k+") = 4x + "+2*k)+", donc "+M("4x + "+2*k+" = "+per)+" ; on enlève "+M(2*k)+" des deux côtés : "+M("4x = "+(per-2*k))+" ; on divise par 4 : "+M("x = "+xs)+".");}],
+return Pb("Un rectangle a une largeur de "+M("x")+" cm et une longueur de "+M("(x + "+k+")")+" cm.",[["a) Périmètre pour "+M("x = "+x)+" (cm)",4*x+2*k],["b) Aire pour "+M("x = "+x)+" (cm²)",x*(x+k)],["c) Valeur de "+M("x")+" pour un périmètre de "+per+" cm",xs]],
+["Périmètre : "+M("4x + "+2*k)+" ; aire : "+M("x(x + "+k+")")+".","c) Résous "+M("4x + "+2*k+" = "+per)+"."],"a) "+M("4 \\cdot "+x+" + "+2*k+" = "+(4*x+2*k))+" cm. b) "+M(x+" \\cdot "+(x+k)+" = "+x*(x+k))+" cm². c) Périmètre "+M("2x + 2(x + "+k+") = 4x + "+2*k)+", donc "+M("4x + "+2*k+" = "+per)+" ; on enlève "+M(2*k)+" des deux côtés : "+M("4x = "+(per-2*k))+" ; on divise par 4 : "+M("x = "+xs)+".");}],
 valnum:[()=>{const v1=pk([40,50,60]),v2=2*v1;
 return Pb("La distance de freinage d'une voiture (en m) est environ "+M("d = \\frac{v^2}{200}")+", avec "+M("v")+" en km/h.",[["a) d pour v = "+v1+" km/h (m)",v1*v1/ 200],["b) d pour v = "+v2+" km/h (m)",v2*v2/ 200],["c) Si la vitesse double, la distance est multipliée par…",4]],
 ["Remplace v par sa valeur, calcule le carré, divise par 200.","Compare les deux distances."],"a) "+M("\\frac{"+v1*v1+"}{200} = "+dec(v1*v1/ 200))+" m. b) "+M(dec(v2*v2/ 200))+" m. c) 4 : la distance dépend du carré de la vitesse.");}],
@@ -1027,8 +1031,8 @@ if(cst===0)return PROBS.parenth[0]();
 return Pb("On considère "+M("E = "+a+"x - (2x - "+b+") - (x + "+c+")")+".",[["a) Coefficient de x dans E réduite",k],["b) Terme constant de E réduite",cst],["c) Valeur de E pour x = "+x,k*x+cst]],
 ["Chaque « − » devant une parenthèse change les signes à l'intérieur.","E = "+k+"x "+(cst<0?"− "+-cst:"+ "+cst)+"."],"a) "+M(a+"x - 2x + "+b+" - x - "+c+" = "+tex(lin(k,cst)))+" : "+k+". b) "+cst+". c) "+M(k+" \\cdot "+x+(cst<0?" - "+-cst:" + "+cst)+" = "+(k*x+cst))+".");}],
 distrib:[()=>{const a=R.int(2,6),b=R.int(1,5),x=R.int(2,6);
-return Pb("Dans un rectangle de "+M("(x + "+a+")")+" sur "+M("(x + "+b+")")+", on retire un carré de côté "+M("x")+".",[["a) Coefficient de x dans l'aire restante",a+b],["b) Terme constant",a*b],["c) Aire restante pour x = "+x,(a+b)*x+a*b]],
-["Aire du rectangle : (x + "+a+")(x + "+b+") ; retire x².","Développe (x + "+a+")(x + "+b+") (quatre produits), puis retire x² : les deux réponses se lisent sur ce qui reste."],"a) "+M("x^2 + "+(a+b)+"x + "+a*b+" - x^2")+" : "+(a+b)+". b) "+a*b+". c) "+M((a+b)+" \\cdot "+x+" + "+a*b+" = "+((a+b)*x+a*b))+".");}],
+return Pb("Dans un rectangle de "+M("(x + "+a+")")+" sur "+M("(x + "+b+")")+", on retire un carré de côté "+M("x")+".",[["a) Coefficient de x dans l'aire restante",a+b],["b) Terme constant",a*b],["c) Aire restante pour "+M("x = "+x),(a+b)*x+a*b]],
+["Aire du rectangle : "+M("(x + "+a+")(x + "+b+")")+" ; retire "+M("x^2")+".","Développe "+M("(x + "+a+")(x + "+b+")")+" (quatre produits), puis retire "+M("x^2")+" : les deux réponses se lisent sur ce qui reste."],"a) "+M("(x + "+a+")(x + "+b+") - x^2 = x^2 + "+(a+b)+"x + "+a*b+" - x^2 = "+(a+b)+"x + "+a*b)+" : le coefficient de "+M("x")+" est "+(a+b)+". b) "+a*b+". c) "+M((a+b)+" \\cdot "+x+" + "+a*b+" = "+((a+b)*x+a*b))+".");}],
 idrem:[()=>{const n=R.int(10,40),m=R.int(20,60);
 return Pb("On remarque que "+M("(n + 1)^2 - n^2 = 2n + 1")+".",[["a) Calcule (n + 1)² − n² pour n = "+n,2*n+1],["b) Calcule mentalement 101² − 100²",201],["c) Pour quel n a-t-on (n + 1)² − n² = "+(2*m+1)+" ?",m]],
 ["Développe (n + 1)² = n² + 2n + 1.","c) Résous 2n + 1 = "+(2*m+1)+"."],"a) "+M("2 \\cdot "+n+" + 1 = "+(2*n+1))+". b) "+M("2 \\cdot 100 + 1 = 201")+". c) "+M("n = "+m)+".");}],
@@ -1084,20 +1088,20 @@ W0("litelab","rectangle");W0("parenth","expression");
 PROBS.litelab.push(
 ()=>{const k=R.int(2,7),x=R.int(3,9);let xs;do{xs=R.int(4,15);}while(xs===x);
 return CXQ("triangle",Pb("Un triangle isocèle a une base de "+M("x")+" cm, et ses deux autres côtés mesurent chacun "+M("x + "+k)+" cm.",
-[["a) Périmètre pour x = "+x+" (cm)",3*x+2*k],["b) Valeur de x pour un périmètre de "+(3*xs+2*k)+" cm",xs],["c) Longueur d'un des côtés égaux quand le périmètre vaut "+(3*xs+2*k)+" cm (cm)",xs+k]],
+[["a) Périmètre pour "+M("x = "+x)+" (cm)",3*x+2*k],["b) Valeur de "+M("x")+" pour un périmètre de "+(3*xs+2*k)+" cm",xs],["c) Longueur d'un des côtés égaux quand le périmètre vaut "+(3*xs+2*k)+" cm (cm)",xs+k]],
 ["Périmètre : x + 2(x + "+k+") = 3x + "+2*k+".","b) Résous 3x + "+2*k+" = "+(3*xs+2*k)+"."],
 "a) "+M("3 \\cdot "+x+" + "+2*k+" = "+(3*x+2*k))+" cm. b) "+M("3x + "+2*k+" = "+(3*xs+2*k))+" ; "+M("3x = "+3*xs)+" ; "+M("x = "+xs)+". c) "+M(xs+" + "+k+" = "+(xs+k))+" cm."));},
 ()=>{const k=R.int(2,5),x=R.int(8,14),nm=pk([["Tom","sa sœur"],["Lina","son frère"],["Noé","sa sœur"]]);let xs;do{xs=R.int(8,15);}while(xs===x);
 return CXQ("ages",Pb(nm[0]+" a "+M("x")+" ans. "+nm[1].charAt(0).toUpperCase()+nm[1].slice(1)+" a "+k+" ans de plus que "+(nm[0]==="Lina"?"elle":"lui")+", et leur mère a le triple de l'âge de "+nm[0]+".",
-[["a) Somme des trois âges pour x = "+x+" (ans)",5*x+k],["b) Valeur de x si la somme des trois âges vaut "+(5*xs+k)+" ans",xs],["c) Âge de la mère quand la somme des trois âges vaut "+(5*xs+k)+" ans (ans)",3*xs]],
-["Somme : x + (x + "+k+") + 3x = 5x + "+k+".","b) Résous 5x + "+k+" = "+(5*xs+k)+"."],
+[["a) Somme des trois âges pour "+M("x = "+x)+" (ans)",5*x+k],["b) Valeur de x si la somme des trois âges vaut "+(5*xs+k)+" ans",xs],["c) Âge de la mère quand la somme des trois âges vaut "+(5*xs+k)+" ans (ans)",3*xs]],
+["Somme : "+M("x + (x + "+k+") + 3x = 5x + "+k)+".","b) Résous "+M("5x + "+k+" = "+(5*xs+k))+"."],
 "a) "+M("5 \\cdot "+x+" + "+k+" = "+(5*x+k))+" ans. b) "+M("5x = "+5*xs)+", "+M("x = "+xs)+". c) "+M("3 \\cdot "+xs+" = "+3*xs)+" ans."));});
 PROBS.parenth.push(
 ()=>{let a,b,c,x;do{a=R.int(4,7);b=R.int(2,9);c=R.int(2,9);x=R.int(3,8);}while(b===c);
 const k=a-3,cst=b-c;
 return CXQ("programme",Pb("Programme : « Choisis un nombre "+M("x")+", multiplie-le par "+a+", soustrais "+M("(2x - "+b+")")+", puis soustrais encore "+M("(x + "+c+")")+". » On obtient "+M("E = "+a+"x - (2x - "+b+") - (x + "+c+")")+".",
-[["a) Coefficient de x dans E réduite",k],["b) Terme constant de E réduite",cst],["c) Résultat du programme pour x = "+x,k*x+cst]],
-["Un signe − devant une parenthèse change le signe de chaque terme à l'intérieur.","E = "+a+"x − 2x + "+b+" − x − "+c+"."],
+[["a) Coefficient de x dans E réduite",k],["b) Terme constant de E réduite",cst],["c) Résultat du programme pour "+M("x = "+x),k*x+cst]],
+["Un signe − devant une parenthèse change le signe de chaque terme à l'intérieur.",M("E = "+a+"x - 2x + "+b+" - x - "+c)+"."],
 M("E = "+a+"x - 2x + "+b+" - x - "+c+" = "+(k===1?"":k)+"x "+(cst<0?"- "+-cst:"+ "+cst))+". a) "+k+". b) "+cst+". c) "+M((k===1?"":k+" \\cdot ")+x+(cst<0?" - "+-cst:" + "+cst)+" = "+(k*x+cst))+"."));},
 ()=>{let a,b,c,x;do{a=R.int(3,7);b=R.int(3,9);c=R.int(1,3);x=R.int(4,10);}while(x-c<1);
 const k=a-2,cst=a*b+2*c;
@@ -1183,10 +1187,10 @@ Object.assign(HINTS_EXTRA,{
 litelab:"Le début de la phrase donne l'opération faite en dernier : « le double de la somme… » → 2(… + …) ; « la somme du double… » → 2… + ….",
 valnum:"Remplace la lettre par sa valeur entre parenthèses, puis respecte les priorités : puissances, puis · et ÷, puis + et −.",
 reduire:"On additionne seulement les termes semblables : même lettre, même exposant.",
-monomes:"Multiplie les coefficients ; pour chaque lettre, additionne les exposants (x = x¹).",
+monomes:"Multiplie les coefficients ; pour chaque lettre, additionne les exposants (\\(x = x^1\\)).",
 parenth:"Un « − » devant une parenthèse change le signe de chaque terme à l'intérieur.",
 distrib:"Chaque terme de la première parenthèse multiplie chaque terme de la deuxième, puis on réduit.",
-idrem:"(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².",
+idrem:"\\((a + b)^2 = a^2 + 2ab + b^2\\) ; \\((a - b)^2 = a^2 - 2ab + b^2\\) ; \\((a + b)(a - b) = a^2 - b^2\\).",
 factor:"Cherche d'abord un facteur commun, puis une identité remarquable ; vérifie en développant.",
 });
 
@@ -1197,7 +1201,7 @@ add("litelab",[
 [/^carre$/,"Le début de la phrase donne l'opération faite en dernier : « le carré de la somme » → on additionne, puis on élève au carré ; « la somme des carrés » → on élève chaque nombre au carré, puis on additionne."],
 [/^aire$/,"Aire d'un rectangle = longueur · largeur ; la longueur est toute la somme : mets-la entre parenthèses."],
 [/^perim$/,"Périmètre = somme des quatre côtés (deux longueurs et deux largeurs) ; écris-la, puis réduis."],
-[/^entiers$/,"Deux entiers consécutifs : n et n + 1 ; deux nombres pairs consécutifs : 2n et 2n + 2. Vérifie ton expression avec n = 5."],
+[/^entiers$/,"Pour passer d'un entier au suivant, on ajoute 1 ; d'un nombre pair au nombre pair suivant, on ajoute 2. Écris-le avec \\(n\\), puis vérifie ton expression avec \\(n = 5\\)."],
 [/^magie$/,"Écris chaque étape avec n, dans l'ordre ; quand on multiplie un résultat, il va entre parenthèses. Puis développe et réduis."],
 [/^decoupe$/,"Aire restante = aire de la grande figure − aire du carré découpé."],
 [/^age$/,"Écris l'âge de chacun avec x, puis additionne les deux âges et réduis."],
@@ -1207,11 +1211,11 @@ add("litinterp",[
 [/^sens-prix$/,"Lis l'expression comme un ticket de caisse : un nombre devant une lettre est une quantité (kilos, objets) ; « 50 − … », c'est ce qui reste d'un billet de 50."],
 [/^sens-age$/,"Chaque lettre est un âge aujourd'hui : « + 3 », c'est dans 3 ans ; « − 5 », il y a 5 ans ; « 2 · », le double ; une somme de deux lettres additionne deux âges."],
 [/^sens-cercle3?$/,"r est le rayon : 2r est le diamètre, 2πr la longueur du cercle, πr² l'aire du disque ; une fraction de ces nombres en donne une partie."],
-[/^sens-cube3?$/,"a est l'arête : a² est l'aire d'une face, a³ le volume ; compte combien de faces ou d'arêtes l'expression additionne."],
+[/^sens-cube3?$/,"a est l'arête : quelle figure a une aire « côté × côté », quel solide un volume « côté × côté × côté » ? Compte ensuite combien de ces morceaux l'expression additionne."],
 [/^sens-cyl3$/,"πr² est l'aire d'un disque de base ; multiplié par h, c'est le volume ; 2πr est le tour de la base, et 2πrh l'aire latérale."],
-[/^sens-entiers$/,"n est un entier quelconque : 2n est pair, 2n + 1 impair, n + 1 le suivant. Essaie avec n = 5 et lis le nombre obtenu."],
+[/^sens-entiers$/,"\\(n\\) est un entier quelconque : \\(2n\\) est pair, \\(2n + 1\\) impair, \\(n + 1\\) le suivant. Essaie avec \\(n = 5\\) et lis le nombre obtenu."],
 [/^quelle-expr-/,"Essaie chaque proposition avec un nombre simple et compare avec ce que dit l'énoncé ; attention aux parenthèses."],
-[/^coef-/,"Dans P = a · (nombre d'unités) + b, chaque unité de plus ajoute a ; la part fixe b ne change pas. Calcule l'écart d'unités, puis multiplie par a."],
+[/^coef-/,"Dans \\(P = a \\cdot (\\text{nombre d'unités}) + b\\), chaque unité de plus ajoute \\(a\\) ; la part fixe \\(b\\) ne change pas. Calcule l'écart d'unités, puis multiplie par \\(a\\)."],
 [/^programme$/,"Suis le programme étape par étape avec n ; quand on multiplie le résultat d'une étape, il va entre parenthèses."],
 [/^programme-inverse$/,"Lis l'expression de l'intérieur vers l'extérieur : on calcule d'abord la parenthèse, puis ce qui la multiplie, puis le reste."],
 [/^compte-justes-/,"Choisis des valeurs simples pour les lettres, calcule le résultat attendu, puis teste chaque expression avec les mêmes valeurs."]]);
@@ -1219,7 +1223,7 @@ add("distrib",[
 [/^v27-dist-moins$/,"Un « − » devant la parenthèse multiplie chaque terme par −1 : tous les signes à l'intérieur changent."],
 [/^(simple|negatif|lettre|sortie)$/,"Le facteur devant la parenthèse multiplie CHAQUE terme de la parenthèse, avec son signe."],
 [/^v27-dist-aire$/,"Aire d'un rectangle = largeur · longueur : la largeur multiplie chaque terme de la longueur."],
-[/^trinome$/,"Le monôme devant multiplie chacun des trois termes de la parenthèse ; pour les lettres, additionne les exposants (x · x² = x³)."],
+[/^trinome$/,"Le monôme devant multiplie chacun des trois termes de la parenthèse ; pour les lettres, additionne les exposants (\\(x \\cdot x^2 = x^3\\))."],
 [/^erreur$/,"Refais chaque produit avec son signe : le facteur devant la parenthèse multiplie aussi le deuxième terme, et (−) · (−) donne (+)."],
 [/^degre3$/,"Chaque terme de la première parenthèse multiplie chacun des trois termes de la seconde (6 produits), puis regroupe les termes semblables."],
 [/^(difference|deuxdev)$/,"Développe chaque produit séparément ; le « − » devant le second produit change le signe de TOUS ses termes : garde-le entre parenthèses."]]);}

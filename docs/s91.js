@@ -8,8 +8,8 @@ let k,H,V,V0;do{k=pk([2,3,4,5,6]);H=ri(6,12);V=(Math.PI*k*H*H)/ 2;V0=10*ri(Math.
 const h0=Math.sqrt((2*V0)/(Math.PI*k)),hm=H/ Math.SQRT2;
 return P("Un verre a la forme du solide obtenu en faisant tourner la courbe "+M("y = \\sqrt{"+k+"x}")+" autour de l'axe des abscisses, pour "+M("x")+" de "+M(0)+" (le fond) à "+M(H)+" cm (le bord).",
 [["a) Contenance du verre (cm³, à l'unité)",V,1],["b) Hauteur du liquide quand on y verse "+M(V0)+" cm³ (cm, au dixième)",h0,0.1],["c) Hauteur du liquide quand le verre est à moitié plein (cm, au dixième)",hm,0.1]],
-["Volume de révolution : V = π ∫ y² dx. Ici y² = "+k+"x.",
-"Rempli jusqu'à la hauteur h : V(h) = π · "+k+"h² ÷ 2. b) et c) Résous V(h) = le volume voulu (garde h > 0)."],
+["Volume de révolution : V = π ∫ y² dx. Ici \\(y^2 = "+k+"x\\).",
+"Rempli jusqu'à la hauteur h : \\(V(h) = \\pi \\cdot "+k+"h^2 \\div 2\\). b) et c) Résous V(h) = le volume voulu (garde \\(h > 0\\))."],
 "a) "+M("\\pi \\int_0^{"+H+"} "+k+"x\\,dx = \\pi \\cdot "+fx((k*H*H)/ 2)+" \\approx "+nb(Math.round(V)))+" cm³. b) "+M("\\frac{"+k+"\\pi h^2}{2} = "+V0+" \\iff h = \\sqrt{\\frac{"+2*V0+"}{"+k+"\\pi}} \\approx "+D(r1(h0)))+" cm. c) "+M("h^2 = \\frac{"+H*H+"}{2}")+", "+M("h = \\frac{"+H+"}{\\sqrt{2}} \\approx "+D(r1(hm)))+" cm (et non "+M(D(H/ 2))+" : le verre s'évase).");
 },
 ],
@@ -45,14 +45,14 @@ return P("Une machine remplit des paquets ; leur masse "+M("X")+" suit une loi n
 
 translin:[
 ()=>{
-const[nom,fm,df]=pk([["la rotation de 90° autour de O (sens trigonométrique)",(x,y)=>[-y,x],1],["la rotation de −90° autour de O",(x,y)=>[y,-x],1],["la symétrie d'axe Ox",(x,y)=>[x,-y],-1],["la symétrie d'axe y = x",(x,y)=>[y,x],-1]]);
+const[nom,fm,df]=pk([["la rotation de 90° autour de O (sens trigonométrique)",(x,y)=>[-y,x],1],["la rotation de −90° autour de O",(x,y)=>[y,-x],1],["la symétrie d'axe Ox",(x,y)=>[x,-y],-1],["la symétrie d'axe \\(y = x\\)",(x,y)=>[y,x],-1]]);
 const k=pk([-3,-2,2,3,4]);
 let A,B,C,ar;do{A=[ri(-3,3),ri(-3,3)];B=[ri(-4,5),ri(-4,5)];C=[ri(-4,5),ri(-4,5)];ar=Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/ 2;}while(ar<2||B[0]===0||B[1]===0||Math.abs(B[0])===Math.abs(B[1]));
 const fB=fm(...B),gfB=fB.map((v)=>k*v),det=k*k*df;
 return P(M("f")+" est "+nom+", puis "+M("g")+" l'homothétie de centre O et de rapport "+M(k)+". On considère le triangle "+M("A("+A.join(" ; ")+")")+", "+M("B("+B.join(" ; ")+")")+", "+M("C("+C.join(" ; ")+")")+".",
 [["a) Abscisse de "+M("(g \\circ f)(B)"),gfB[0]],["b) Déterminant de la matrice de "+M("g \\circ f"),det],["c) Aire de l'image du triangle par "+M("g \\circ f"),Math.abs(det)*ar]],
 ["Écris la matrice de f (images de (1 ; 0) et (0 ; 1)), celle de g ("+k+" · identité), puis applique f d'abord, g ensuite.",
-"det(g ∘ f) = det g · det f. L'aire est multipliée par |det| ; aire de ABC : |det(AB→, AC→)| ÷ 2."],
+"\\(\\det(g \\circ f) = \\det g \\cdot \\det f\\). L'aire est multipliée par \\(|\\det|\\) ; aire de \\(ABC\\) : \\(|\\det(\\overrightarrow{AB}, \\overrightarrow{AC})| \\div 2\\)."],
 "a) "+M("f(B) = ("+fB.join(" ; ")+")")+", "+M("(g \\circ f)(B) = ("+gfB.join(" ; ")+")")+". b) "+M(k*k+" \\cdot "+pr(df)+" = "+det)+". c) Aire de "+M("ABC")+" : "+M(D(ar))+" ; image : "+M(Math.abs(det)+" \\cdot "+D(ar)+" = "+D(Math.abs(det)*ar))+".");
 },
 ]
@@ -69,7 +69,7 @@ return CXP("bol",P("Un bol est une demi-boule de rayon "+M(R0)+" cm : on l'obtie
 const k=pk([0.4,0.5,0.6,0.75,0.8]),H=ri(8,16),V=(Math.PI*k*k*H**3)/ 3,hm=H/ Math.cbrt(2);
 return CXP("entonnoir",P("Un entonnoir est obtenu en faisant tourner la droite "+M("y = "+D(k)+"x")+" autour de l'axe des abscisses, pour "+M("x")+" de "+M(0)+" (la pointe) à "+M(H)+" cm (le bord).",
 [["a) Rayon du bord de l'entonnoir (cm)",k*H],["b) Volume de l'entonnoir (cm³, au dixième)",r1(V),0.1],["c) Hauteur du liquide, depuis la pointe, quand l'entonnoir (bouché) est à moitié plein (cm, au dixième)",r1(hm),0.1]],
-["\\(V = π \\int_0^{"+H+"} ("+D(k)+"x)^2 dx = π · "+D(+(k*k).toFixed(4))+" · x^3/3\\) entre 0 et "+H+".","c) Jusqu'à la hauteur h, le volume vaut π · "+T(+(k*k).toFixed(4))+" · h³/3 : il faut h³ = "+H+"³ ÷ 2."],
+["\\(V = π \\int_0^{"+H+"} ("+D(k)+"x)^2 dx = π · "+D(+(k*k).toFixed(4))+" · x^3/3\\) entre 0 et "+H+".","c) Jusqu'à la hauteur h, le volume vaut \\(\\pi \\cdot "+D(+(k*k).toFixed(4))+" \\cdot \\frac{h^3}{3}\\) : il faut \\(h^3 = "+H+"^3 \\div 2\\)."],
 "a) "+M(D(k)+" \\cdot "+H+" = "+D(k*H))+" cm. b) "+M("\\pi \\cdot "+D(+(k*k).toFixed(4))+" \\cdot \\frac{"+H+"^3}{3} \\approx "+D(r1(V)))+" cm³. c) "+M("h = \\frac{"+H+"}{\\sqrt[3]{2}} \\approx "+D(r1(hm)))+" cm."));
 });
 TAGS("appllin","noyau");
@@ -79,7 +79,7 @@ let a,b,c,d;do{a=R.nz(-4,4);b=ri(-4,4);c=ri(-4,4);d=R.nz(-4,4);}while(a*d-b*c===
 const det=a*d-b*c,S=pk([3,4.5,6,7.5,10]);
 return CXP("aire",P("L'application linéaire "+M("f")+" a pour matrice "+M("A = \\begin{pmatrix} "+a+" & "+b+" \\\\ "+c+" & "+d+" \\end{pmatrix}")+". Elle transforme le carré unité "+M("OIKJ")+" ("+M("I(1 \\,;\\, 0)")+", "+M("J(0 \\,;\\, 1)")+") en un parallélogramme.",
 [["a) "+M("\\det A"),det],["b) Aire de l'image du carré unité",Math.abs(det)],["c) Aire de l'image d'un triangle d'aire "+M(D(S)),Math.abs(det)*S]],
-["det A = a · d − b · c.","Une application linéaire multiplie toutes les aires par |det A|."],
+["\\(\\det A = a \\cdot d - b \\cdot c\\).","Une application linéaire multiplie toutes les aires par |det A|."],
 "a) "+M(pr(a)+" \\cdot "+pr(d)+" - "+pr(b)+" \\cdot "+pr(c)+" = "+det)+". b) "+M("|"+det+"| = "+Math.abs(det))+". c) "+M(Math.abs(det)+" \\cdot "+D(S)+" = "+D(Math.abs(det)*S))+"."));
 },
 ()=>{

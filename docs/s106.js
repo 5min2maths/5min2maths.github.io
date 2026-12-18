@@ -57,7 +57,7 @@ const cylDiam=()=>{const d=pk([10,8,6,12,14,4]),h=pk([7,5,9,11,10,3]),r=d/ 2,k=r
 return QPi("Un cylindre a un diamètre de "+U(d,"cm")+" et une hauteur de "+U(h,"cm")+". Calcule son volume.",k,
 "Rayon "+M(r)+" cm (et non "+d+") : "+M("V = \\pi r^2 h = \\pi \\cdot "+r+"^2 \\cdot "+h+" = "+piT(k))+" cm³ "+M("\\approx "+A2(k*Math.PI))+" cm³.",
 {ctx:"cyl-diam",fig:fg("cylinder","d = "+d,"h = "+h),guide:[GS("Le rayon ?",r,M(d+" : 2 = "+r)+" cm."),GS("Nombre devant "+M("\\pi")+" : "+M(r+"^2 \\cdot "+h)+" = ?",k,M(D(k))+"."),GS("Volume exact ?",k*Math.PI,M(piT(k))+" cm³.")],
-traps:[TR(d*d*h*Math.PI,"Tu as pris le diamètre comme rayon : le rayon vaut "+r+" cm."),TR(k*Math.PI/ 3,"Un cylindre ne se divise pas par 3 (c'est le cône)."),TR(2*r*h*Math.PI,"C'est l'aire latérale ; le volume est "+M("\\pi r^2 h")+".")]});};
+traps:[TR(d*d*h*Math.PI,"Tu as pris le diamètre comme rayon : le rayon est la moitié du diamètre."),TR(k*Math.PI/ 3,"Un cylindre ne se divise pas par 3 (c'est le cône)."),TR(2*r*h*Math.PI,"C'est l'aire latérale ; le volume est "+M("\\pi r^2 h")+".")]});};
 const cylDec=()=>{const d=pk([7.4,9.6,5.2,13,6.8,11]),h=pk([12.5,8.2,15,10.4,6.5]),r=d/ 2,V=Math.PI*r*r*h,obj=pk(["Un pot de crème","Une boîte de thé","Un vase","Une tirelire"]);
 return Qv(obj+" cylindrique a un diamètre intérieur de "+U(d,"cm")+" et une hauteur intérieure de "+U(h,"cm")+". Calcule son volume (en cm³, arrondi au centième).",V,
 "Rayon "+M(D(r))+" cm ; "+M("V = \\pi \\cdot "+D(r)+"^2 \\cdot "+D(h)+" \\approx "+A2(V))+" cm³.",
@@ -119,7 +119,7 @@ return null;};
 const perspCompare=()=>{for(let t=0;t<40;t++){const a1=pk([2,3,4]),h1=pk([4,6,8,12]),m=pk([2,3]),a2=a1*m,h2v=h1*pk([0.5,0.25,0.75,1.5]),r=m*m*h2v/ h1;
 if(!Number.isInteger(h2v)||h2v<2||!Number.isInteger(r*2)||r===1)continue;
 return Qv("Deux boîtes cylindriques A et B sont dessinées en perspective à la même échelle. Sur le dessin, A a des ellipses de grand axe "+U(a1,"cm")+" et des segments verticaux de "+U(h1,"cm")+" ; B a des ellipses de grand axe "+U(a2,"cm")+" et des segments verticaux de "+U(h2v,"cm")+". Combien de fois le volume réel de B est-il plus grand que celui de A ?",r,
-"Plan : le grand axe représente le diamètre et les segments la hauteur, avec la même échelle pour les deux. Diamètre de B = "+m+" fois celui de A, donc aire de la base × "+M(m+"^2 = "+m*m)+" ; hauteur × "+M(h2v+" \\div "+h1+" = "+D(h2v/ h1))+". Volume × "+M(m*m+" \\cdot "+D(h2v/ h1)+" = "+D(r))+".",
+"Plan : le grand axe représente le diamètre et les segments la hauteur, avec la même échelle pour les deux. Diamètre de B "+M("= "+m)+" fois celui de A, donc aire de la base × "+M(m+"^2 = "+m*m)+" ; hauteur × "+M(h2v+" \\div "+h1+" = "+D(h2v/ h1))+". Volume × "+M(m*m+" \\cdot "+D(h2v/ h1)+" = "+D(r))+".",
 {ctx:"persp-compare",guide:[GS("Plan : le grand axe représente quel élément ? Le diamètre de B est combien de fois celui de A ?",m,M(a2+" \\div "+a1+" = "+m)+"."),GS("L'aire de la base de B est combien de fois celle de A ?",m*m,M(m+"^2 = "+m*m)+" (l'aire varie comme le carré du diamètre)."),GS("La hauteur de B est combien de fois celle de A (nombre décimal) ?",h2v/ h1,M(h2v+" \\div "+h1+" = "+D(h2v/ h1))+"."),GS("Le volume ?",r,M(m*m+" \\cdot "+D(h2v/ h1)+" = "+D(r))+".")],
 traps:[TR(m*h2v/ h1,"Le diamètre double (ou triple) : l'aire de la base est multipliée par le CARRÉ."),TR(m*m,"La hauteur de B n'est pas celle de A."),TR(1/ r,"C'est l'inverse : B par rapport à A.")]});}
 return null;};
@@ -154,7 +154,7 @@ if(!approx){const r=pk([3,6,9,1.5,4.5]),A=4*r*r,k=r6((4*r**3)/ 3);
 return QPi("Une sphère a une aire de "+M(piT(A)+"\\ \\text{cm}^2")+". Calcule le volume de la boule.",k,
 M("4\\pi r^2 = "+piT(A))+" donne "+M("r^2 = "+D(A)+" : 4 = "+D(r*r))+", "+M("r = "+D(r))+" cm ; "+M("V = \\frac{4}{3}\\pi \\cdot "+D(r)+"^3 = "+piT(k))+" cm³.",
 {ctx:"sphere-aire-vol",guide:[GS(M("r^2")+" = ? ("+M("4\\pi r^2 = "+piT(A))+")",r*r,M(D(A)+" : 4 = "+D(r*r))+"."),GS("Rayon ?",r,M(D(r))+" cm."),GS("Volume exact ?",k*Math.PI,M(piT(k))+" cm³.")],
-traps:[TR(A*Math.PI*4/ 3,"Il faut d'abord retrouver le rayon à partir de l'aire."),TR(((4*(A/ 4)**3)/ 3)*Math.PI,"Prends la racine carrée : "+M("r^2 = "+D(r*r))+" donne "+M("r = "+D(r))+".")]});}
+traps:[TR(A*Math.PI*4/ 3,"Il faut d'abord retrouver le rayon à partir de l'aire."),TR(((4*(A/ 4)**3)/ 3)*Math.PI,"Tu as utilisé r² comme si c'était r : prends la racine carrée pour obtenir le rayon.")]});}
 const[u,r]=pk([["mm",Math.sqrt(3)],["cm",2.3],["cm",4.1],["m",1.6],["cm",7.2],["mm",2.7]]),A=Math.round(4*Math.PI*r*r*10)/ 10,rr=Math.sqrt(A/(4*Math.PI)),V=(4/ 3)*Math.PI*rr**3;
 return Qv("Une sphère a une aire de "+M(D(A)+"\\ \\text{"+u+"}^2")+". Calcule le volume de la boule (en "+u+"³, arrondi au dixième).",V,
 M("r^2 = "+D(A)+" : (4\\pi) \\approx "+A2(rr*rr))+", "+M("r \\approx "+A2(rr))+" "+u+" (garder la valeur non arrondie) ; "+M("V = \\frac{4}{3}\\pi r^3 \\approx "+A1(V))+" "+u+"³.",
@@ -190,7 +190,7 @@ const q=obj+" : un carré de "+U(c,"cm")+" de côté et quatre triangles isocèl
 if(!aire)return Qv(q+"Calcule la hauteur d'un triangle du patron (l'apothème, en cm).",a,
 "Dans un triangle du patron, la hauteur tombe au milieu de la base : triangle rectangle de côtés "+M(s)+" (demi-base) et "+M("a")+", d'hypoténuse "+M(e)+" : "+M("a = \\sqrt{"+e+"^2 - "+s+"^2} = "+a)+" cm.",
 {ctx:"patron-apo",guide:[GS("Demi-base du triangle ?",s,M(c+" : 2 = "+s)+" cm."),GS(M("a^2 = "+e+"^2 - "+s+"^2")+" = ?",a*a,M(a*a)+"."),GS("Apothème ?",a,M(a)+" cm.")],
-traps:[TR(Math.sqrt(e*e-c*c),"La hauteur d'un triangle isocèle coupe la base en son milieu : prends la demi-base "+s+"."),TR(Math.sqrt(e*e+s*s),"L'arête latérale est l'hypoténuse : on soustrait les carrés.")]});
+traps:[TR(Math.sqrt(e*e-c*c),"La hauteur d'un triangle isocèle coupe la base en son milieu : tu as pris la base entière au lieu de sa moitié."),TR(Math.sqrt(e*e+s*s),"L'arête latérale est l'hypoténuse : on soustrait les carrés.")]});
 return Qv(q+"Calcule l'aire totale du patron (en cm²).",Ap,
 "Apothème : "+M("\\sqrt{"+e+"^2 - "+s+"^2} = "+a)+" cm ; patron : "+M(c+"^2 + 4 \\cdot \\frac{"+c+" \\cdot "+a+"}{2} = "+c*c+" + "+2*c*a+" = "+D(Ap))+" cm².",
 {ctx:"patron-aire",guide:[GS("Apothème (hauteur d'un triangle) ?",a,M("\\sqrt{"+e*e+" - "+s*s+"} = "+a)+" cm."),GS("Aire des quatre triangles ?",2*c*a,M("4 \\cdot \\frac{"+c+" \\cdot "+a+"}{2} = "+2*c*a)+" cm²."),GS("Aire du patron (avec le carré) ?",Ap,M(D(Ap))+" cm².")],
@@ -263,7 +263,7 @@ const haut=e?" et de hauteur "+U(H,"cm")+" contient "+n+" "+obj+" de rayon "+U(r
 const vB=pave?M(D(r6(2*r))+"^2 \\cdot "+D(H)+" \\approx "+A2(Vc)):M("\\pi \\cdot "+D(r)+"^2 \\cdot "+D(H)+" \\approx "+A2(Vc));
 const vBal=M(n+" \\cdot \\frac{4}{3}\\pi \\cdot "+D(r)+"^3 \\approx "+A2(Vb));
 const gH=GS("Hauteur de la boîte ?",H,e?M(D(H))+" cm (donnée).":M(n+" \\cdot "+D(r6(2*r)))+" = "+M(D(H))+" cm."),gV=GS("Volume de la boîte (cm³, au centième) ?"+(pave?" C'est un pavé.":""),Vc,M("\\approx "+A2(Vc))+" cm³.",0.01);
-const tH=e?null:TR(Ab*n*r-Vb,"La hauteur de la boîte est "+n+" DIAMÈTRES ("+D(H).replace("{,}",",")+" cm).");
+const tH=e?null:TR(Ab*n*r-Vb,"Tu as pris le rayon : la hauteur de la boîte se compte en DIAMÈTRES de balles.");
 const tF=TR(pave?Math.PI*r*r*H-Vb:4*r*r*H-Vb,pave?"La boîte est un pavé : base "+D(r6(2*r)).replace("{,}",",")+" · "+D(r6(2*r)).replace("{,}",",")+", pas un disque.":"La boîte est un cylindre : base "+M("\\pi r^2")+".");
 if(pct){const p=(100*Vb)/ Vc,fin=!e&&!pave?" (toujours "+M("\\frac{2}{3}")+" pour un cylindre ajusté !)":!e?" (toujours "+M("\\frac{\\pi}{6}")+" pour un pavé ajusté)":"";
 return Qv(forme+haut+" Quel pourcentage du volume de la boîte les balles occupent-elles ? (en %, arrondi au centième)",p,
@@ -322,11 +322,11 @@ add("vol",3,[old("vol",3,["tuyau"]),cylDec,patronFeuille,old("vol",3,["airecyl"]
 
 
 const deuxCubes=()=>{const a=R.int(2,4),b=R.int(3,5);if(a===b)return null;const v=a**3+b**3;
-return Qv("On empile deux cubes d'arêtes "+U(a,"cm")+" et "+U(b,"cm")+". Quel est le volume du solide (en cm³) ?",v,
+return Qv("Volume de ces deux cubes empilés (en cm³) ?",v,
 M(a+"^3 + "+b+"^3 = "+a**3+" + "+b**3+" = "+v)+" cm³ : le volume d'un solide composé est la somme des volumes.",
 {ctx:"deux-cubes",fig:FIG.solComp("cubes",{a,b}),guide:[GS("Volume du cube de "+a+" cm ?",a**3,M(a+"^3 = "+a**3)+" cm³.")],traps:[TR(a*a*6+b*b*6,"C'est l'aire des faces ; on demande le volume."),TR((a+b)**3,"On additionne les volumes, pas les arêtes."),TR(3*a+3*b,a+"³ = "+a+" · "+a+" · "+a+", pas 3 · "+a+".")]});};
 const paveCoin=()=>{const L=pk([5,6,8,10]),l=pk([4,5]),h=pk([3,4,5]),c=2,v=L*l*h-c**3;
-return Qv("Dans un pavé de "+U(L,"cm")+" sur "+U(l,"cm")+" sur "+U(h,"cm")+", on découpe un cube de "+U(c,"cm")+" d'arête. Volume restant (en cm³) ?",v,
+return Qv("On a enlevé un cube au coin de ce pavé. Volume restant (en cm³) ?",v,
 M(L+" \\cdot "+l+" \\cdot "+h+" - 2^3 = "+L*l*h+" - 8 = "+v)+" cm³.",
 {ctx:"pave-coin",fig:FIG.solComp("coin",{L,l,h,c}),guide:[GS("Volume du pavé ?",L*l*h,M(L*l*h)+" cm³.")],traps:[TR(L*l*h-6,"Le cube retiré a un volume de "+M("2^3 = 8")+" cm³, pas 6."),TR(L*l*h+8,"On RETIRE le cube : on soustrait son volume.")]});};
 const coneTiers=()=>{const V=pk([30,45,60,90,120,150]);
@@ -366,7 +366,7 @@ add("airepyr",1,[faceTri,faceFig,old("airepyr",1,["lat"]),totLat,patronPyrFaces]
 add("airepyr",2,[patronPyrArete,old("airepyr",1,["toit","tente"]),old("airepyr",1,["tot"]),patronPyr(false),old("airepyr",2,["lath"]),patronPyr(true),old("airepyr",2,["apo"])]);
 add("airepyr",3,[patronHauteur,aireVol(true),aireVol(false),old("airepyr",3,["louvre"]),old("airepyr",3,["ardoises"]),old("airepyr",3,["boite"]),old("airepyr",2,["arete"])]);
 const paveCube=()=>{const L=pk([5,6,8,10]),l=pk([3,4,5]),h=pk([2,3,4]),c=pk([2,3]),v=L*l*h+c**3;
-return Qv("Sur un pavé de "+U(L,"cm")+" sur "+U(l,"cm")+" sur "+U(h,"cm")+", on pose un cube de "+U(c,"cm")+" d'arête. Volume du solide (en cm³) ?",v,
+return Qv("Sur ce pavé, on a posé un cube. Volume du solide (en cm³) ?",v,
 M(L+" \\cdot "+l+" \\cdot "+h+" + "+c+"^3 = "+L*l*h+" + "+c**3+" = "+v)+" cm³ : on additionne les volumes.",
 {ctx:"pave-cube",fig:FIG.solComp("pavecube",{L,l,h,c}),guide:[GS("Volume du pavé ?",L*l*h,M(L*l*h)+" cm³.")],traps:[TR(L*l*h+3*c,M(c+"^3 = "+c+" \\cdot "+c+" \\cdot "+c)+", pas "+M("3 \\cdot "+c)+"."),TR(L*l*h,"N'oublie pas le cube posé dessus.")]});};
 
@@ -521,4 +521,5 @@ indicesForme("airepyr",{
 "ardoises":"Calcule d'abord l'apothème (triangle rectangle avec la hauteur et le demi-côté), puis l'aire des quatre pans.",
 "boite":"Aire totale = quatre faces plus la base ; convertis en m² avant de multiplier par le prix.",
 },{seul:11});
+
 

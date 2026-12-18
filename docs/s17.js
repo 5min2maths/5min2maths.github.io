@@ -65,7 +65,7 @@ return Qv("Soit "+M("f(x) = "+lin(a,b))+". Calcule "+M("f("+x+")")+" pour compl�
 {ctx:"affine",guide:[GS(M(pr(a)+" \\cdot "+pr(x))+" = ?",a*x,M(a*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR(a+x+b,"On remplace x par "+x+" et on multiplie."),TR(-a*x+b,"Attention aux signes du produit.")]});},
 ()=>{const c=R.int(1,9),x=-R.int(2,6),v=x*x-c;
 return Qv("Soit "+M("f(x) = x^2 - "+c)+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = ("+x+")^2 - "+c+" = "+x*x+" - "+c+" = "+v)+".",
-{ctx:"carre",guide:[GS(M("("+x+")^2")+" = ? (un carré est positif)",x*x,M(x*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR(-x*x-c,"("+x+")² est positif : "+x*x+"."),TR(2*x-c,"x² n'est pas 2x.")]});},
+{ctx:"carre",guide:[GS(M("("+x+")^2")+" = ? (un carré est positif)",x*x,M(x*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR(-x*x-c,"Tu as gardé le signe « − » : le carré d'un nombre négatif est positif."),TR(2*x-c,"\\(x^2\\) n'est pas \\(2x\\).")]});},
 ()=>{const a=nz(-3,4),b=R.int(-5,5),xs=[-2,-1,0,1,2],k=R.int(0,4),ys=xs.map((x,i)=>(i===k?"?":a*x+b));
 return Qv("Ce tableau est celui d'une fonction affine. Complète la case « ? ». "+table(xs,ys),a*xs[k]+b,"Les valeurs augmentent de "+M(a)+" à chaque pas : la case vaut "+M(a*xs[k]+b)+".",
 {ctx:"tableau",guide:[GS("De combien augmente "+M("f(x)")+" quand "+M("x")+" augmente de 1 ? (lis deux cases voisines connues)",a,M(a)+"."),GS("Valeur de la case « ? » ?",a*xs[k]+b,M(a*xs[k]+b)+".")],traps:[TR(a*xs[k]+b+a,"Compte bien les pas entre la case connue et la case cherchée."),TR(a*xs[k]+b-a,"Compte bien les pas entre la case connue et la case cherchée.")]});},
@@ -76,7 +76,7 @@ return Qv("Soit "+M("f(x) = "+lin(a,b))+". Quel nombre a pour image "+M(v)+" ? (
 {ctx:"antecedent",guide:[GS("Résous "+M(lin(a,b)+" = "+v)+" : "+M(a+"x")+" = ?",v-b,M(a+"x = "+(v-b))+"."),GS(M("x")+" = ?",x,M("x = "+x)+".")],traps:[TR(a*v+b,"On cherche le x dont l'image vaut "+v+" (préimage), pas l'image de "+v+"."),TR((v+b)/ a,"Pour isoler ax, on soustrait "+b+".")]});},
 ()=>{const a=pk([2,3,-2]),b=pk([-3,-1,1,4]),x=nz(-3,3),v=a*x*x+b*x;
 return Qv("Soit "+M("f(x) = "+a+"x^2"+(b<0?" - "+(b===-1?"":-b):" + "+(b===1?"":b))+"x")+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = "+a+" \\cdot "+pr(x)+"^2 "+(b<0?"-":"+")+" "+Math.abs(b)+" \\cdot "+pr(x)+" = "+a*x*x+(b*x<0?" - "+-b*x:" + "+b*x)+" = "+v)+".",
-{ctx:"second-degre",guide:[GS(M(a+" \\cdot "+pr(x)+"^2")+" = ?",a*x*x,M(a*x*x)+"."),GS(M(b+" \\cdot "+pr(x))+" = ?",b*x,M(b*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR((a*x)**2+b*x,"Le carré porte sur x seulement : a · x², pas (a · x)²."),TR(-a*x*x+b*x,"x² est positif.")]});},
+{ctx:"second-degre",guide:[GS(M(a+" \\cdot "+pr(x)+"^2")+" = ?",a*x*x,M(a*x*x)+"."),GS(M(b+" \\cdot "+pr(x))+" = ?",b*x,M(b*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],traps:[TR((a*x)**2+b*x,"Le carré porte sur \\(x\\) seulement : \\(a \\cdot x^2\\), pas \\((a \\cdot x)^2\\)."),TR(-a*x*x+b*x,"\\(x^2\\) est positif.")]});},
 ()=>{const pc=pk([5,6,8]),p=pk([2,3,2.5]),xs=[0,5,10,20],k=R.int(1,3),ys=xs.map((x,i)=>(i===k?"?":String(+(pc+p*x).toFixed(2)).replace(".","{,}")));
 return Qv("Une location coûte "+pc+" CHF plus "+String(p).replace(".",",")+" CHF par heure. Complète le tableau (heures → prix en CHF). "+M("\\begin{array}{c|c|c|c|c} \\text{h} & "+xs.join(" & ")+" \\\\ \\hline \\text{CHF} & "+ys.join(" & ")+" \\end{array}"),pc+p*xs[k],
 M(pc+" + "+String(p).replace(".","{,}")+" \\cdot "+xs[k]+" = "+String(pc+p*xs[k]).replace(".","{,}"))+" CHF.",
@@ -84,11 +84,11 @@ M(pc+" + "+String(p).replace(".","{,}")+" \\cdot "+xs[k]+" = "+String(pc+p*xs[k]
 ],
 3:[
 ()=>{const a=R.pick([-4,-3,-2,2,3,4]),b=R.int(-6,6),xs=[-2,1,3,6],ys=xs.map((x)=>a*x+b);
-return Qv("Ce tableau est celui d'une fonction affine "+M("f(x) = ax + b")+". "+table(xs,ys)+" Que vaut la pente "+M("a")+" ?",a,"Entre "+M("x = 1")+" et "+M("x = 3")+" : "+M("a = \\frac{"+ys[2]+" - "+pr(ys[1])+"}{3 - 1} = "+a)+".",
+return Qv("Ce tableau est celui d'une fonction affine "+M("\\(f(x) = ax + b\\)")+". "+table(xs,ys)+" Que vaut la pente "+M("a")+" ?",a,"Entre "+M("x = 1")+" et "+M("x = 3")+" : "+M("a = \\frac{"+ys[2]+" - "+pr(ys[1])+"}{3 - 1} = "+a)+".",
 {ctx:"pente",guide:[GS("Écart des images entre "+M("x = 1")+" et "+M("x = 3")+" ?",ys[2]-ys[1],M(ys[2]-ys[1])+"."),GS("Divisé par l'écart des "+M("x")+" (2) : "+M("a")+" = ?",a,M(a)+".")],traps:[TR(ys[2]-ys[1],"Divise par l'écart des x (ici 2) : les colonnes ne sont pas espacées de 1."),TR(ys[1],"C'est une image, pas la pente.")]});},
 ()=>{const a=nz(-4,4),b=nz(-6,6),xs=[-2,1,3],ys=xs.map((x)=>a*x+b);
-return Qv("Ce tableau est celui d'une fonction affine "+M("f(x) = ax + b")+". "+table(xs,ys)+" Que vaut "+M("b = f(0)")+" ?",b,"Pente "+M("\\frac{"+ys[2]+" - "+pr(ys[1])+"}{2} = "+a)+" ; "+M("b = f(1) - a = "+ys[1]+" - "+pr(a)+" = "+b)+".",
-{ctx:"ordonnee",guide:[GS("Pente "+M("a")+" ?",a,M(a)+"."),GS(M("f(0) = f(1) - a")+" = ?",b,M(b)+".")],traps:[TR(ys[1]+a,"De x = 1 à x = 0, on recule d'un pas : on retire a."),TR(ys[0],"C'est f(−2), pas f(0).")]});},
+return Qv("Ce tableau est celui d'une fonction affine "+M("\\(f(x) = ax + b\\)")+". "+table(xs,ys)+" Que vaut "+M("b = f(0)")+" ?",b,"Pente "+M("\\frac{"+ys[2]+" - "+pr(ys[1])+"}{2} = "+a)+" ; "+M("b = f(1) - a = "+ys[1]+" - "+pr(a)+" = "+b)+".",
+{ctx:"ordonnee",guide:[GS("Pente "+M("a")+" ?",a,M(a)+"."),GS(M("f(0) = f(1) - a")+" = ?",b,M(b)+".")],traps:[TR(ys[1]+a,"De \\(x = 1\\) à \\(x = 0\\), on recule d'un pas : on retire \\(a\\)."),TR(ys[0],"C'est \\(f(-2)\\), pas \\(f(0)\\).")]});},
 ()=>{const r=R.int(1,4),s=R.int(1,4),x=-R.int(1,5),v=(x-r)*(x+s);
 return Qv("Soit "+M("f(x) = (x - "+r+")(x + "+s+")")+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = ("+x+" - "+r+")("+x+" + "+s+") = "+pr(x-r)+" \\cdot "+pr(x+s)+" = "+v)+".",
 {ctx:"produit",guide:[GS("Premier facteur "+M(x+" - "+r)+" ?",x-r,M(x-r)+"."),GS("Deuxième facteur "+M(x+" + "+s)+" ?",x+s,M(x+s)+"."),GS("Produit ?",v,M(v)+".")],traps:[TR(-v,"Attention au signe du produit (règle des signes)."),TR((x-r)+(x+s),"C'est un produit, pas une somme.")]});},
@@ -103,7 +103,7 @@ const[cx,txt,extra]=pk([["geometrie","Dans un repère, un parallélogramme ABCD 
 ["jeu","Dans un jeu vidéo, une plateforme a la forme d'un parallélogramme ABCD ; sur la grille de l'écran (1 carreau = 8 pixels), ses sommets sont ",["d) Aire de la plateforme (en pixels²)",w*h*64,"1 carreau = 8 · 8 = 64 pixels²"]]]);
 const parts=[["a) Abscisse de D",D[0]],["b) Ordonnée de D",D[1]],["c) Aire (en carreaux)",w*h]].concat(extra?[[extra[0],extra[1]]]:[]);
 return Object.assign(P(txt+pt("A",A[0],A[1])+", "+pt("B",B[0],B[1])+" et "+pt("C",C[0],C[1])+".",parts,
-["Le déplacement de B à C se reporte de A à D : D = A + (C − B).","Aire d'un parallélogramme = base × hauteur ; ici la base [AB] est horizontale."],
+["Le déplacement de B à C se reporte de A à D : \\(D = A + (C - B)\\).","Aire d'un parallélogramme = base × hauteur ; ici la base [AB] est horizontale."],
 "De B à C : "+M((s<0?s:"+"+s)+"")+" en x et "+M("+"+h)+" en y, donc "+pt("D",D[0],D[1])+" : a) "+M(D[0])+" ; b) "+M(D[1])+" ; c) base "+M(w)+", hauteur "+M(h)+" : "+M(w+" \\cdot "+h+" = "+w*h)+" carreaux"+(extra?" ; d) "+extra[2]+", donc "+M(w*h+" \\cdot "+extra[1]/(w*h)+" = "+extra[1]):"")+"."),{ctx:cx});},
 ()=>{let A,Mi;do{A=[R.int(-5,5),R.int(-5,5)];Mi=[R.int(-3,4),R.int(-3,4)];}while(A[0]===Mi[0]||A[1]===Mi[1]);
 const B=[2*Mi[0]-A[0],2*Mi[1]-A[1]],[cx,txt]=pk([["milieu","Dans un repère, le point "+pt("M",Mi[0],Mi[1])+" est le milieu du segment [AB], avec "+pt("A",A[0],A[1])+"."],
@@ -155,7 +155,7 @@ REP[2].push(
 ()=>{const hor=R.rand()<0.5,c=nz2(-4,4),a=-R.int(1,5),b=R.int(1,5),A=hor?[a,c]:[c,a],B=hor?[b,c]:[c,b];
 return Qv("Lis les coordonnées de "+M("A")+" et de "+M("B")+" sur le graphique, puis calcule la longueur "+M("AB")+" (unité : 1 carreau).",b-a,pt("A",A[0],A[1])+" et "+pt("B",B[0],B[1])+" : même "+(hor?"ordonnée":"abscisse")+", segment "+(hor?"horizontal":"vertical")+". "+M("AB = "+b+" - "+pr(a)+" = "+(b-a))+".",
 {ctx:"longueur-lue",fig:repFig([[A[0],A[1],"A"],[B[0],B[1],"B"]],{segs:[[A[0],A[1],B[0],B[1],"f-accent"]]}),guide:[GS((hor?"Abscisse":"Ordonnée")+" de "+M("A")+" ?",a,M(a)+"."),GS((hor?"Abscisse":"Ordonnée")+" de "+M("B")+" ?",b,M(b)+"."),GS("Longueur "+M(b+" - "+pr(a))+" = ?",b-a,M(b-a)+" carreaux (compte-les pour vérifier).")],
-traps:[TR(b+a,"Soustrais les "+(hor?"abscisses":"ordonnées")+" : "+b+" − ("+a+") = "+b+" + "+-a+"."),TR(Math.abs(c),"Ça, c'est la distance à l'axe ; on cherche la longueur du segment.")]});},
+traps:[TR(b+a,"Tu as soustrait sans tenir compte du signe : soustraire un nombre négatif, c'est ajouter son opposé."),TR(Math.abs(c),"Ça, c'est la distance à l'axe ; on cherche la longueur du segment.")]});},
 ()=>{let a,b,c,d;do{a=R.int(-5,5);b=R.int(-5,5);c=R.int(-5,5);d=R.int(-5,5);}while(!a||!b||!c||!d||(a+c)%2||(b+d)%2||Math.abs(a-c)<2||Math.abs(b-d)<2||Math.abs((a+c)/ 2)<2&&Math.abs((b+d)/ 2)<2);const ask=R.int(0,1),m=[(a+c)/ 2,(b+d)/ 2];if(Math.abs(m[ask])<2)return null;
 return Qv("Lis les coordonnées de "+M("A")+" et "+M("B")+" sur le graphique. Quelle est "+(ask?"l'ordonnée":"l'abscisse")+" du milieu "+M("M")+" de "+M("[AB]")+" ?",m[ask],pt("A",a,b)+", "+pt("B",c,d)+" : moyenne des "+(ask?"ordonnées":"abscisses")+", "+M("\\frac{"+(ask?b:a)+" + "+pr(ask?d:c)+"}{2} = "+m[ask])+".",
 {ctx:"milieu-lu",fig:repFig([[a,b,"A"],[c,d,"B"]],{segs:[[a,b,c,d]]}),guide:[GS((ask?"Ordonnée":"Abscisse")+" de "+M("A")+" ?",ask?b:a,M(ask?b:a)+"."),GS((ask?"Ordonnée":"Abscisse")+" de "+M("B")+" ?",ask?d:c,M(ask?d:c)+"."),GS("Moyenne des deux ?",m[ask],M(m[ask])+".")],
@@ -209,7 +209,7 @@ traps:[TR(a*X,"N'oublie pas l'ordonnée à l'origine "+b+"."),TR(b*X+a,"La pente
 ()=>{const a=pk([2,-2,3,-3]),b=nz2(-3,3),x=pk([5,6,7,-5,-6,-7]),V=a*x+b;
 return Qv("La droite représente une fonction affine "+M("f")+". Lis sa pente et son ordonnée à l'origine, puis trouve le nombre "+M("x")+" tel que "+M("f(x) = "+V)+" (hors du graphique).",x,"On lit "+M("b = "+b)+" et "+M("a = "+a)+" : "+M(lin(a,b)+" = "+V)+", "+M(a+"x = "+(V-b))+", "+M("x = "+x)+".",
 {ctx:"antecedent-hors",fig:tabFig([{f:(t)=>a*t+b}],[[0,b,""],[1,a+b,""]]),guide:[GS("Ordonnée à l'origine "+M("b")+" (lue sur l'axe vertical) ?",b,M(b)+"."),GS("Pente : de combien la droite monte-t-elle (négatif si elle descend) quand on avance de 1 ?",a,M(a)+"."),GS("Résous "+M(lin(a,b)+" = "+V)+" : "+M("x")+" = ?",x,M("x = "+x)+".")],
-traps:[TR(a*V+b,"Ça, c'est f("+V+") ; on cherche le x dont l'image vaut "+V+"."),TR((V+b)/ a,"Pour isoler ax, on soustrait b = "+b+"."),TR(-x,"Vérifie le signe de la pente.")]});},
+traps:[TR(a*V+b,"Ça, c'est "+M("f("+V+")")+" ; on cherche le "+M("x")+" dont l'image vaut "+V+"."),TR((V+b)/ a,"Pour isoler "+M("ax")+", on soustrait "+M("b = "+b)+"."),TR(-x,"Vérifie le signe de la pente.")]});},
 );
 const ALL={repere:REP,tabval:TAB};
 for(const[id,lv]of Object.entries(ALL)){
@@ -257,6 +257,7 @@ VARX.simil=VARX.simil||{};VARX.simil[lv]=(VARX.simil[lv]||[]).concat([f]);
 (function(){
 const pk=(a)=>a[Math.floor(R.rand()*a.length)];
 const nz=(a,b)=>{let v;do v=R.int(a,b);while(v===0);return v;};
+const nz1=()=>{let v;do v=nz(-9,9);while(v===1);return v;};
 const G=(a,b)=>(b?G(b,a%b):Math.abs(a));
 const lcm=(a,b)=>(a*b)/ G(a,b);
 const tn=(v)=>{if(Number.isInteger(v))return String(v);for(let d=2;d<=60;d++)if(Math.abs(v*d-Math.round(v*d))<1e-9)return frac(Math.round(v*d),d);return dec(+v.toFixed(4));};
@@ -289,33 +290,33 @@ const rt=(n)=>{const[a,b]=sq(n);return b===1?String(a):(a>1?a:"")+"\\sqrt{"+b+"}
 
 const EQ1={
 1:[
-()=>{const a=pk([2,3,4,5,6,7,8,9,-2,-3,-4,-5]),s=nz(-9,9),b=nz(-12,12),c=a*s+b;
+()=>{const a=pk([2,3,4,5,6,7,8,9,-2,-3,-4,-5]),s=nz1(),b=nz(-12,12),c=a*s+b;
 return Qv("Résous : "+M(L(a,b)+" = "+c)+".",s,"On "+(b>0?"soustrait "+b:"ajoute "+-b)+" des deux côtés : "+M(L(a,0)+" = "+(c-b))+", puis on divise par "+M(P(a))+" : "+M("x = "+s)+".",
 {ctx:"simple",
 guide:[GS((b>0?"Soustrais "+b:"Ajoute "+-b)+" des deux côtés : "+M(L(a,0)+" = \\ ?"),c-b,M(L(a,0)+" = "+c+sgn(-b)+" = "+(c-b))+"."),GS("Divise les deux côtés par "+M(P(a))+" : "+M("x = \\ ?"),s,M("x = \\frac{"+(c-b)+"}{"+a+"} = "+s)+".")],
-traps:[TV((c+b)/ a,"Pour enlever "+M(b)+" à gauche, on "+(b>0?"soustrait "+b:"ajoute "+-b)+" des <b>deux</b> côtés : "+M(c+sgn(-b)+" = "+(c-b))+"."),TV((c-b)*a,"Pour défaire « fois "+a+" », on divise par "+a+" : on ne multiplie pas."),TV((c-b)/-a,"Attention au signe : on divise par "+M(P(a))+", avec son signe.")]});},
-()=>{let a,c;do{a=R.int(2,9);c=R.int(1,9);}while(a===c);const s=nz(-9,9),b=nz(-12,12),d=(a-c)*s+b;
+traps:[TV((c+b)/ a,"Pour enlever "+M(b)+" à gauche, on "+(b>0?"soustrait "+b:"ajoute "+-b)+" des <b>deux</b> côtés : tu ne l'as fait que d'un côté."),TV((c-b)*a,"Pour défaire « fois "+a+" », on divise par "+a+" : on ne multiplie pas."),TV((c-b)/-a,"Attention au signe : on divise par "+M(P(a))+", avec son signe.")]});},
+()=>{let a,c;do{a=R.int(2,9);c=R.int(1,9);}while(a===c);const s=nz1(),b=nz(-12,12),d=(a-c)*s+b;
 return Qv("Résous : "+M(L(a,b)+" = "+L(c,d))+".",s,"Les "+M("x")+" à gauche, les nombres à droite : "+M(L(a-c,0)+" = "+(d-b))+(a-c===1?"":", donc "+M("x = "+s))+".",
 {ctx:"deuxcotes",
 guide:[GS("Soustrais "+M(L(c,0))+" des deux côtés. Combien reste-t-il de "+M("x")+" à gauche (coefficient) ?",a-c,M(a+"x - "+L(c,0)+" = "+L(a-c,0))+"."),GS("Soustrais "+M(b)+" des deux côtés : "+M(L(a-c,0)+" = \\ ?"),d-b,M(L(a-c,0)+" = "+d+sgn(-b)+" = "+(d-b))+"."),...(a-c===1?[]:[GS("Divise : "+M("x = \\ ?"),s,M("x = "+s)+".")])],
-traps:[TV((d-b)/(a+c),"Pour faire passer "+M(L(c,0))+" à gauche, on le <b>soustrait</b> des deux côtés : "+M(a+"x - "+L(c,0)+" = "+L(a-c,0))+"."),TV((d+b)/(a-c),"Le nombre "+M(b)+" change de membre : on "+(b>0?"soustrait":"ajoute")+" "+Math.abs(b)+" des deux côtés.")]});},
-()=>{const a=R.int(2,9),s=nz(-9,9),k=R.int(3,20),c=k-a*s;
+traps:[TV((d-b)/(a+c),"Pour faire passer "+M(L(c,0))+" à gauche, on le <b>soustrait</b> des deux côtés : tu l'as ajouté."),TV((d+b)/(a-c),"Le nombre "+M(b)+" change de membre : on "+(b>0?"soustrait":"ajoute")+" "+Math.abs(b)+" des deux côtés.")]});},
+()=>{const a=R.int(2,9),s=nz1(),k=R.int(3,20),c=k-a*s;
 return Qv("Résous : "+M(k+" - "+a+"x = "+c)+".",s,M("-"+a+"x = "+c+" - "+k+" = "+(c-k))+", donc "+M("x = \\frac{"+(c-k)+"}{-"+a+"} = "+s)+".",
 {ctx:"negatif",
 guide:[GS("Soustrais "+k+" des deux côtés : "+M("-"+a+"x = \\ ?"),c-k,M("-"+a+"x = "+c+" - "+k+" = "+(c-k))+"."),GS("Divise par "+M("-"+a)+" (avec le signe) : "+M("x = \\ ?"),s,M("x = "+s)+".")],
-traps:[TV((c-k)/ a,"Le coefficient de "+M("x")+" est "+M("-"+a)+" : on divise par "+M("-"+a)+", ce qui change le signe."),TV((k-c)/-a,"Pour enlever "+k+", on soustrait "+k+" des deux côtés : "+M(c+" - "+k+" = "+(c-k))+".")]});},
+traps:[TV((c-k)/ a,"Le coefficient de "+M("x")+" est "+M("-"+a)+" : on divise par "+M("-"+a)+", ce qui change le signe."),TV((k-c)/-a,"Tu as ajouté "+k+" au lieu de le soustraire des deux côtés.")]});},
 ()=>{const m=pk([2,3,4,5]);let n;do n=nz(-17,17);while(n%m===0);const c=R.int(1,6),a=c+m,b=nz(-9,9),d=n+b;
 return Qv("Résous : "+M(L(a,b)+" = "+L(c,d))+" (valeur exacte).",n/ m,M(L(m,0)+" = "+n)+", donc "+M("x = "+frac(n,m))+" : la solution n'est pas toujours un nombre entier.",
 {ctx:"fraction",
 guide:[GS("Regroupe : "+M(L(m,0)+" = \\ ?"),n,M(a+"x - "+L(c,0)+" = "+L(m,0))+" et "+M(d+sgn(-b)+" = "+n)+"."),GS("Divise par "+m+" (fraction irréductible) : "+M("x = \\ ?"),n/ m,M("x = "+frac(n,m))+".")],
-traps:[TV(m/ n,"Tu as inversé : "+M(m+"x = "+n)+" donne "+M("x = "+frac(n,m))+"."),TV((d+b)/ m,"Le nombre "+M(b)+" change de membre : on "+(b>0?"soustrait":"ajoute")+" "+Math.abs(b)+" des deux côtés.")]});},
+traps:[TV(m/ n,"Tu as inversé : on divise par le coefficient de "+M("x")+" (le nombre devant "+M("x")+"), pas l'inverse."),TV((d+b)/ m,"Le nombre "+M(b)+" change de membre : on "+(b>0?"soustrait":"ajoute")+" "+Math.abs(b)+" des deux côtés.")]});},
 ],
 2:[
 ()=>{let a,c;do{a=R.int(2,7);c=R.int(2,6);}while(a===c);const b=R.int(1,9),d=R.int(1,9),s=pk([-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8]),e=a*(s+b)-c*(s-d);
 return Qv("Résous : "+M(a+"(x + "+b+") - "+c+"(x - "+d+") = "+e)+".",s,"On développe : "+M(a+"x + "+a*b+" - "+c+"x + "+c*d+" = "+e)+", donc "+M(L(a-c,0)+" = "+(e-a*b-c*d))+" et "+M("x = "+s)+".",
 {ctx:"parentheses",
 guide:[GS("Développe le membre de gauche. Quel est le nombre seul ("+M(a+" \\cdot "+b+" - "+c+" \\cdot (-"+d+")")+") ?",a*b+c*d,M(a*b+" + "+c*d+" = "+(a*b+c*d))+" : "+M("-"+c+" \\cdot (-"+d+") = +"+c*d)+"."),GS("Réduis : "+M(L(a-c,0)+" + "+(a*b+c*d)+" = "+e)+". Donc "+M(L(a-c,0)+" = \\ ?"),e-a*b-c*d,M(L(a-c,0)+" = "+(e-a*b-c*d))+"."),GS(M("x = \\ ?"),s,M("x = "+s)+".")],
-traps:[TV((e-a*b+c*d)/(a-c),"Le « − » devant "+M(c+"(x - "+d+")")+" change les deux signes : "+M("-"+c+" \\cdot (-"+d+") = +"+c*d)+"."),TV((e-b-d)/(a-c),"On multiplie <b>chaque</b> terme de la parenthèse : "+M(a+"(x + "+b+") = "+a+"x + "+a*b)+".")]});},
+traps:[TV((e-a*b+c*d)/(a-c),"Le « − » devant "+M(c+"(x - "+d+")")+" change les deux signes : tu as oublié de changer le signe du deuxième terme."),TV((e-b-d)/(a-c),"Tu n'as multiplié que le premier terme : on multiplie <b>chaque</b> terme de la parenthèse.")]});},
 ()=>{const C=pk([[0.25,0.75],[0.5,1.5],[0.2,0.7],[1.5,0.5],[0.4,1.4],[1.2,0.2]]),[p,r]=C,v=pk(["x","t","R","y"]),s=2*nz(-6,6),q=nz(-9,9),t=+((p-r)*s+q).toFixed(4);
 if(!Number.isInteger(t))return EQ1[2][1]();
 const Ld=(a,b)=>dec(a)+v+sgn(b);
@@ -370,7 +371,7 @@ traps:[TV(k/ a,"Pour défaire « divisé par "+a+" », on <b>multiplie</b> par "
 ()=>{const a=R.int(2,9),b=nz(-9,9),c=nz(-6,7),s=a*c-b;
 return Qv("Résous : "+M("\\frac{x"+sgn(b)+"}{"+a+"} = "+c)+".",s,"On multiplie par "+a+" : "+M("x"+sgn(b)+" = "+a*c)+", donc "+M("x = "+s)+".",
 {ctx:"numerateur",guide:[GS("Multiplie les deux côtés par "+a+" : "+M("x"+sgn(b)+" = \\ ?"),a*c,M(a+" \\cdot "+P(c)+" = "+a*c)+"."),GS(M("x = \\ ?"),s,M("x = "+a*c+sgn(-b)+" = "+s)+".")],
-traps:[TV(c/ a-b,"On multiplie par "+a+" (on ne divise pas) : "+M("x"+sgn(b)+" = "+a*c)+"."),TV(a*c+b,"Le nombre "+M(b)+" change de membre : on le soustrait.")]});},
+traps:[TV(c/ a-b,"Tu as divisé par "+a+" : pour défaire « divisé par "+a+" », on multiplie."),TV(a*c+b,"Le nombre "+M(b)+" change de membre : on le soustrait.")]});},
 ()=>{const a=R.int(2,7),b=nz(-8,8),s=nz(-6,9),c=a*(s+b);
 return Qv("Résous en divisant d'abord : "+M(a+"(x"+sgn(b)+") = "+c)+".",s,"On divise par "+a+" : "+M("x"+sgn(b)+" = "+(s+b))+", donc "+M("x = "+s)+".",
 {ctx:"diviser",guide:[GS("Divise les deux côtés par "+a+" : "+M("x"+sgn(b)+" = \\ ?"),s+b,M("\\frac{"+c+"}{"+a+"} = "+(s+b))+"."),GS(M("x = \\ ?"),s,M("x = "+(s+b)+sgn(-b)+" = "+s)+".")],
@@ -406,13 +407,13 @@ if(A===B)return EQF[3][0]();
 const num=l*c-A*a-B*b,s=num/(A-B);
 return Qv("Résous : "+M("\\frac{x + "+a+"}{"+p+"} - \\frac{x - "+b+"}{"+q+"} = "+c)+" (valeur exacte).",s,"On multiplie par "+l+" : "+M(A+"(x + "+a+") - "+B+"(x - "+b+") = "+l*c)+", soit "+M(L(A-B,A*a+B*b)+" = "+l*c)+", donc "+M("x = "+tn(s))+".",
 {ctx:"deuxnumerateurs",guide:[GS("Par quel nombre multiplier (le plus petit) ?",l,M(l)+"."),GS("Développe "+M(A+"(x + "+a+") - "+B+"(x - "+b+")")+" : quel est le nombre seul ?",A*a+B*b,M(A*a+" + "+B*b+" = "+(A*a+B*b))+" : "+M("-"+B+" \\cdot (-"+b+") = +"+B*b)+"."),GS(M("x = \\ ?")+" (valeur exacte)",s,M(L(A-B,0)+" = "+num)+", "+M("x = "+tn(s))+".")],
-traps:[TV((l*c-A*a+B*b)/(A-B),"Le « − » devant la deuxième fraction porte sur tout son numérateur : "+M("-"+B+"(x - "+b+") = -"+B+"x + "+B*b)+"."),TV((c-A*a-B*b)/(A-B),"Le membre de droite aussi est multiplié par "+l+".")]});},
+traps:[TV((l*c-A*a+B*b)/(A-B),"Le « − » devant la deuxième fraction porte sur tout son numérateur : tu n'as changé le signe que du premier terme."),TV((c-A*a-B*b)/(A-B),"Le membre de droite aussi est multiplié par "+l+".")]});},
 ()=>{const[p,q]=pk([[3,5],[2,3],[4,3],[3,4],[5,2],[6,4]]),l=lcm(p,q),A=l/ p,B=l/ q,a=R.int(1,3),b=nz(-5,5),c=R.int(1,3),d=nz(-5,5),k=nz(-3,3);
 const co=A*a+B*c,num=l*k-A*b-B*d,s=num/ co;
 if(num===0)return EQF[3][1]();
 return Qv("Résous : "+M("\\frac{"+L(a,b)+"}{"+p+"} + \\frac{"+L(c,d)+"}{"+q+"} = "+k)+" (valeur exacte).",s,"On multiplie par "+l+" : "+M(A+"("+L(a,b)+") + "+B+"("+L(c,d)+") = "+l*k)+", soit "+M(L(co,A*b+B*d)+" = "+l*k)+", donc "+M("x = "+tn(s))+".",
 {ctx:"sommefractions",guide:[GS("Multiplie par "+l+". Que devient le membre de droite ?",l*k,M(l+" \\cdot "+P(k)+" = "+l*k)+"."),GS("Coefficient de "+M("x")+" à gauche ?",co,M(A+" \\cdot "+a+" + "+B+" \\cdot "+c+" = "+co)+"."),GS(M("x = \\ ?")+" (valeur exacte)",s,M(L(co,0)+" = "+num)+", "+M("x = "+tn(s))+".")],
-traps:[TV((k-A*b-B*d)/ co,"Le membre de droite aussi est multiplié par "+l+" : "+M(l*k)+".")]});},
+traps:[TV((k-A*b-B*d)/ co,"Tu as oublié de multiplier le membre de droite par "+l+".")]});},
 ()=>{const[a,b]=pk([[2,3],[3,4],[2,5],[4,6],[3,6]]),l=lcm(a,b),k=nz(-3,4),s=l*k,c=s/ a+s/ b,w=pk(WHO),wrong=c/(l/ a+l/ b);
 return Qv(w+" résout "+M("\\frac{x}{"+a+"} + \\frac{x}{"+b+"} = "+c)+" : « je multiplie par "+l+" : "+M(l/ a+"x + "+l/ b+"x = "+c)+", donc "+M("x = "+tn(wrong))+" ». Trouve l'erreur, puis donne la bonne solution.",s,
 w+" n'a pas multiplié le membre de droite : "+M(l/ a+"x + "+l/ b+"x = "+l*c)+", donc "+M("x = "+s)+".",
@@ -449,7 +450,7 @@ traps:[TS([0],"Les "+M("x")+" ont disparu : la réponse n'est pas "+M("x = 0")+"
 ()=>{const a=R.int(1,7),same=R.rand()<0.5,c=same?a*a:a*a+nz(-5,5),s=pk([1,-1]);
 return Qs("Résous : "+M("(x "+(s>0?"+ ":"- ")+a+")^2 = x^2 "+(s>0?"+ ":"- ")+2*a+"x + "+c)+"."+ASKS,[],M("(x "+(s>0?"+ ":"- ")+a+")^2 = x^2 "+(s>0?"+ ":"- ")+2*a+"x + "+a*a)+" : il reste "+M(a*a+" = "+c)+", "+(same?"vrai : tous les nombres sont solutions":"faux : aucune solution")+".",
 {ctx:"identite",all:same,guide:[GS("Développe "+M("(x "+(s>0?"+ ":"- ")+a+")^2")+" : terme constant ?",a*a,M(a+"^2 = "+a*a)+"."),GSet("Il reste "+M(a*a+" = "+c)+". Solutions ?",[],same?"Tous les nombres : c'est une identité.":"Aucune.",same)],
-traps:[same?TN("Les deux membres sont égaux pour tout "+M("x")+" : c'est l'identité remarquable."):TA("Il reste "+M(a*a+" = "+c)+", faux : aucune solution."),TS([0],"Les "+M("x")+" s'éliminent : la réponse dépend de l'égalité qui reste, pas de "+M("x = 0")+".")]});},
+traps:[same?TN("Tu as répondu « aucune » : regarde l'égalité qui reste une fois les "+M("x")+" éliminés. Est-elle fausse ?"):TA("Tu as répondu « tous » : regarde l'égalité qui reste une fois les "+M("x")+" éliminés. Est-elle vraie ?"),TS([0],"Les "+M("x")+" s'éliminent : la réponse dépend de l'égalité qui reste, pas de "+M("x = 0")+".")]});},
 ()=>{const a=R.int(2,6),w=pk(WHO);
 return Qs(w+" résout "+M(a+"(x + 1) = "+a+"x + "+a)+". "+(w==="Léa"||w==="Inès"||w==="Mia"||w==="Lina"?"Elle":"Il")+" obtient "+M("0 = 0")+" et écrit "+M("S = \\{0\\}")+". Corrige."+ASKS,[],M("0 = 0")+" est vraie quel que soit "+M("x")+" : tout nombre est solution, "+M("S = \\mathbb{R}")+". Par exemple "+M("x = 3")+" : "+M(a+" \\cdot 4 = "+4*a)+" et "+M(3*a+" + "+a+" = "+4*a)+".",
 {ctx:"erreur",all:true,guide:[GS("Teste "+M("x = 3")+" : combien vaut le membre de gauche ?",4*a,M(a+" \\cdot 4 = "+4*a)+", et le membre de droite aussi : 3 est solution."),GSet("Solutions ?",[],"Tous les nombres.",true)],
@@ -485,7 +486,7 @@ const FOR={
 ["y = 3x + b","b","y-3*x","y - 3x",[],["y+3*x","On soustrait "+M("3x")+" des deux côtés."],"droite"],
 ["F = m \\cdot a","m","f/a","\\frac{F}{a}",[],["f*a","On divise par "+M("a")+"."],"force"],
 ["p = \\frac{F}{S}","F","p*s","p \\cdot S",[],["p/s","On multiplie les deux membres par "+M("S")+"."],"pression"],
-["M = \\frac{S}{n}","S","m*n","M \\cdot n",[],["m/n","La moyenne est la somme divisée par le nombre de notes : la somme vaut "+M("M \\cdot n")+"."],"moyenne"],
+["M = \\frac{S}{n}","S","m*n","M \\cdot n",[],["m/n","Tu as divisé : pour retrouver la somme à partir de la moyenne, on défait « divisé par "+M("n")+" »."],"moyenne"],
 ["d = v \\cdot t","t","d/v","\\frac{d}{v}",[],["v/d","On divise par "+M("v")+" : c'est "+M("d")+" qu'on divise, pas l'inverse."],"duree"],
 ],
 
@@ -503,7 +504,7 @@ const FOR={
 ["A = \\pi r^2","r","sqrt(a/pi)","\\sqrt{\\frac{A}{\\pi}}",[["Divise par "+M("\\pi")+" : que vaut "+M("r^2")+" ?","a/pi","r^2 = \\frac{A}{\\pi}"]],["a/(2*pi)","Le rayon est au carré : on divise par "+M("\\pi")+", puis on prend la racine carrée."],"disque",true],
 ["K = \\frac{m v^2}{2}","v","sqrt(2*k/m)","\\sqrt{\\frac{2K}{m}}",[["Que vaut "+M("v^2")+" ?","2*k/m","v^2 = \\frac{2K}{m}"]],["2*k/m","C'est "+M("v^2")+" : il reste à prendre la racine carrée."],"cinetique",true],
 ["V = \\frac{\\pi r^2 h}{3}","h","3*v/(pi*r^2)","\\frac{3V}{\\pi r^2}",[["Multiplie par 3 : que vaut "+M("\\pi r^2 h")+" ?","3*v","\\pi r^2 h = 3V"]],["v/(3*pi*r^2)","On multiplie par 3 (pour défaire « divisé par 3 »)."],"cone",true],
-["c^2 = a^2 + b^2","a","sqrt(c^2-b^2)","\\sqrt{c^2 - b^2}",[["Que vaut "+M("a^2")+" ?","c^2-b^2","a^2 = c^2 - b^2"]],["c-b",M("\\sqrt{c^2 - b^2}")+" n'est pas "+M("c - b")+" : la racine ne se distribue pas sur une différence."],"pythagore",true],
+["c^2 = a^2 + b^2","a","sqrt(c^2-b^2)","\\sqrt{c^2 - b^2}",[["Que vaut "+M("a^2")+" ?","c^2-b^2","a^2 = c^2 - b^2"]],["c-b","Tu as pris la racine de chaque carré séparément : la racine ne se distribue pas sur une différence, elle porte sur toute la différence."],"pythagore",true],
 ["\\frac{1}{f} = \\frac{1}{p} + \\frac{1}{q}","q","p*f/(p-f)","\\frac{pf}{p - f}",[["Que vaut "+M("\\frac{1}{q}")+" ?","1/f-1/p","\\frac{1}{q} = \\frac{1}{f} - \\frac{1}{p} = \\frac{p - f}{pf}"]],["f-p","On ne peut pas inverser terme à terme : on calcule d'abord "+M("\\frac{1}{q} = \\frac{1}{f} - \\frac{1}{p}")+", puis on prend l'inverse."],"lentille",true],
 ["P = R \\cdot I^2","I","sqrt(p/r)","\\sqrt{\\frac{P}{R}}",[["Que vaut "+M("I^2")+" ?","p/r","I^2 = \\frac{P}{R}"]],["p/(2*r)","Le carré se défait avec une racine carrée, pas en divisant par 2."],"puissance",true],
 ["d = \\frac{g t^2}{2}","t","sqrt(2*d/g)","\\sqrt{\\frac{2d}{g}}",[["Que vaut "+M("t^2")+" ?","2*d/g","t^2 = \\frac{2d}{g}"]],["2*d/g","C'est "+M("t^2")+" : il reste la racine carrée."],"chute",true],
@@ -537,8 +538,8 @@ traps:[TV(m*n-S,"Il y aura "+(n+1)+" notes en tout (avec la prochaine) : la somm
 ()=>{const k=pk([2,3,4]),x=k===2?R.int(22,32):k===3?R.int(10,16):R.int(15,19),y=pk([3,5,10]),T=(k+1)*x+2*y,who=k===4?pk([["Une grand-mère","son petit-fils","la grand-mère"],["Un grand-père","sa petite-fille","le grand-père"]]):pk([["Un père","son fils","le père"],["Une mère","sa fille","la mère"],["Une tante","son neveu","la tante"]]);
 return Qv(who[0]+" a "+(k===2?"le double":k===3?"le triple":"le quadruple")+" de l'âge de "+who[1]+". Dans "+y+" ans, "+(/^Une/.test(who[0])&&/^sa /.test(who[1])?"elles":"ils")+" auront à eux deux "+T+" ans. Quel âge a "+who[2]+" aujourd'hui ?",k*x,
 "Âge de "+who[1]+" : "+M("x")+". Dans "+y+" ans : "+M("(x + "+y+") + ("+k+"x + "+y+") = "+T)+", donc "+M((k+1)+"x = "+(T-2*y))+", "+M("x = "+x)+", et "+who[2]+" a "+M(k+" \\cdot "+x+" = "+k*x)+" ans.",
-{ctx:"ages",guide:[GS("Avec "+M("x")+" l'âge de "+who[1]+", dans "+y+" ans la somme vaut "+M((k+1)+"x + \\ ?")+". Le nombre ?",2*y,M(y+" + "+y+" = "+2*y)+" : chacun vieillit de "+y+" ans."),GS("Âge de "+who[1]+" : "+M("x = \\ ?"),x,M((k+1)+"x = "+(T-2*y))+", "+M("x = "+x)+"."),GS("Âge de "+who[2]+" aujourd'hui ?",k*x,M(k*x)+" ans.")],
-traps:[TV(x,"C'est l'âge de "+who[1]+" : on demande celui de "+who[2]+"."),TV((k*(T-y))/(k+1),"Dans "+y+" ans, <b>chacun</b> a "+y+" ans de plus : on retire "+2*y+" ans.")]});},
+{ctx:"ages",guide:[GS("Avec "+M("x")+" l'âge de "+who[1]+", dans "+y+" ans la somme vaut "+M((k+1)+"x + \\ ?")+". Le nombre ?",2*y,M(y+" + "+y+" = "+2*y)+" : chacun vieillit de "+y+" ans."),GS("Âge de "+who[1]+" : "+M("x = \\ ?"),x,M((k+1)+"x = "+(T-2*y))+", "+M("x = "+x)+"."),GS("Âge "+deArt(who[2])+" aujourd'hui ?",k*x,M(k*x)+" ans.")],
+traps:[TV(x,"C'est l'âge de "+who[1]+" : on demande celui "+deArt(who[2])+"."),TV((k*(T-y))/(k+1),"Dans "+y+" ans, <b>chacun</b> a "+y+" ans de plus : on retire "+2*y+" ans.")]});},
 ],
 2:[
 ()=>{const p=pk([10,15,20,25,30,40]),x=20*R.int(2,30),P=(x*(100-p))/ 100,obj=pk(["une veste","un vélo","une console","un téléphone","une tente"]);
@@ -566,7 +567,7 @@ if(!(Number.isInteger(x*2)&&x>=12&&x<=45))return PRQ[3][1]();
 return Qv("Les "+n+" élèves d'une classe vont au restaurant. Au moment de payer, "+k+" d'entre eux ont oublié leur porte-monnaie. Les autres paient chacun "+M(dec(a))+" CHF de plus que le prix de leur menu. Quel est le prix d'un menu (en CHF) ?",x,
 "Prix "+M("x")+" : "+M("("+n+" - "+k+")(x + "+dec(a)+") = "+n+"x")+", soit "+M((n-k)+"x + "+dec((n-k)*a)+" = "+n+"x")+", donc "+M(k+"x = "+dec((n-k)*a))+" et "+M("x = "+dec(x))+" CHF.",
 {ctx:"restaurant",guide:[GS("L'addition totale vaut "+M(n+"x")+". Elle est payée par combien d'élèves ?",n-k,M(n+" - "+k+" = "+(n-k))+"."),GS("Écris l'équation (ce que paient ces élèves = l'addition). Les "+M("x")+" regroupés d'un côté, quel est leur coefficient ?",k,M("("+n+" - "+k+")(x + "+dec(a)+") = "+n+"x")+", soit "+M(k+"x = "+dec((n-k)*a))+"."),GS(M("x = \\ ?"),x,M("x = "+dec(x))+" CHF.")],
-traps:[TV((n*a)/ k,"Ce sont les "+(n-k)+" élèves présents qui paient le supplément, pas les "+n+"."),TV((n-k)*a,"C'est le supplément total : il couvre "+k+" menus.")]});},
+traps:[TV((n*a)/ k,"Tu as partagé entre tous les élèves inscrits : ce sont seulement les élèves présents qui paient le supplément."),TV((n-k)*a,"C'est le supplément total : il couvre "+k+" menus.")]});},
 ()=>{const w=pk([20,22,24,25,26]),h=R.int(3,12),S=40*w+1.5*w*h;
 return Qv("Le salaire horaire d'un employé est de "+w+" CHF pour les 40 premières heures de la semaine ; chaque heure supplémentaire est payée une fois et demie le tarif normal. Cette semaine, il a gagné "+M(nb(S))+" CHF. Combien d'heures supplémentaires a-t-il faites ?",h,
 M("40 \\cdot "+w+" + "+dec(1.5*w)+" \\cdot h = "+nb(S))+", donc "+M(dec(1.5*w)+"h = "+nb(S-40*w))+" et "+M("h = "+h)+".",
@@ -622,7 +623,7 @@ traps:[TS([(-s*p)/ q],"Et le facteur "+M(g+v)+" ? Il peut aussi être nul."),TS(
 ()=>{const a=nz(-7,7),b=R.int(1,9);
 return Qs("Résous : "+M("("+L(1,a)+")^2 = "+b*b)+"."+ASK,[-a-b,-a+b],M(L(1,a)+" = "+b)+" ou "+M(L(1,a)+" = -"+b)+", donc "+M("x = "+(b-a))+" ou "+M("x = "+(-b-a))+".",
 {ctx:"carre-egal",guide:[GS(M(L(1,a)+" = \\pm \\ ?")+" (le nombre positif)",b,M("\\sqrt{"+b*b+"} = "+b)+"."),GSet("Résous "+M(L(1,a)+" = "+b)+" et "+M(L(1,a)+" = -"+b)+" :",[-a-b,-a+b],M("x = "+(b-a))+" ou "+M("x = "+(-b-a))+".")],
-traps:[TS([b-a],"Il y a deux cas : "+M(L(1,a)+" = "+b)+" <b>ou</b> "+M(L(1,a)+" = -"+b)+"."),TS([b*b-a],"On prend la racine carrée : "+M(L(1,a)+" = \\pm "+b)+".")]});},
+traps:[TS([b-a],"Tu as oublié le cas négatif : un carré égal à un nombre positif donne deux cas (la base positive <b>ou</b> négative)."),TS([b*b-a],"Tu as élevé au carré au lieu de prendre la racine : un carré égal à "+M(b*b)+" donne une base égale à la racine carrée, positive ou négative.")]});},
 ()=>{let p,q;do{p=nz(-9,9);q=nz(-9,9);}while(p===q||p===-q);
 return Qs("Résous : "+M(T2(1,-(p+q),p*q)+" = 0")+"."+ASK,[p,q],"Deux nombres de somme "+M(-(p+q))+" et de produit "+M(p*q)+" : "+M(-p)+" et "+M(-q)+". "+M("("+xm(p)+")("+xm(q)+") = 0")+", donc "+SS([p,q])+".",
 {ctx:"trinome",guide:[GS("Factorise "+M("(x + a)(x + b)")+" : deux nombres de produit "+M(p*q)+" et de somme "+M(-(p+q))+". Donne le plus petit.",Math.min(-p,-q),M(Math.min(-p,-q))+" (l'autre est "+M(Math.max(-p,-q))+")."),GSet("Solutions de "+M("("+xm(p)+")("+xm(q)+") = 0")+" ?",[p,q],SS([p,q])+" : les solutions sont les <b>opposés</b> des nombres trouvés.")],
@@ -672,11 +673,11 @@ const EPN={
 ()=>{let a,b;do{a=nz(-9,9);b=nz(-9,9);}while(a===-b);
 return Qs("Résous : "+M("("+xm(a)+")("+L(1,b)+") = 0")+"."+ASK,[a,-b],"Un produit est nul si l'un de ses facteurs est nul : "+M(xm(a)+" = 0")+" ou "+M(L(1,b)+" = 0")+", donc "+SS([a,-b])+".",
 {ctx:"deux-facteurs",guide:[GS("Premier facteur nul : "+M(xm(a)+" = 0 \\iff x = \\ ?"),a,M("x = "+a)+"."),GSet("Toutes les solutions ?",[a,-b],SS([a,-b])+".")],
-traps:[TS([-a,b],"Attention aux signes : "+M(xm(a)+" = 0")+" donne "+M("x = "+a)+"."),TS([a],"Chaque facteur donne une solution : "+M(L(1,b)+" = 0")+" aussi.")]});},
+traps:[TS([-a,b],"Tu as gardé le signe du nombre dans la parenthèse : pour qu'un facteur « x + a » soit nul, x doit valoir l'opposé de a."),TS([a],"Chaque facteur donne une solution : "+M(L(1,b)+" = 0")+" aussi.")]});},
 ()=>{const a=R.int(2,7),b=pk([1,2,3,4,5,6,7].filter((v)=>G(v,a)===1)),c=nz(-8,8),s=pk([1,-1]);
 return Qs("Résous : "+M("("+L(a,-s*b)+")("+L(1,c)+") = 0")+" (valeurs exactes)."+ASK,[(s*b)/ a,-c],M(L(a,-s*b)+" = 0 \\iff x = "+tn((s*b)/ a))+" ; "+M(L(1,c)+" = 0 \\iff x = "+-c)+".",
 {ctx:"facteur-frac",guide:[GS(M(L(a,-s*b)+" = 0 \\iff x = \\ ?"),(s*b)/ a,M(a+"x = "+s*b)+", "+M("x = "+tn((s*b)/ a))+"."),GSet("Toutes les solutions ?",[(s*b)/ a,-c],SS([(s*b)/ a,-c])+".")],
-traps:[TS([a/(s*b),-c],"Tu as inversé : "+M(a+"x = "+s*b)+" donne "+M("x = "+tn((s*b)/ a))+"."),TS([s*b-a,-c],"On divise par "+a+" : "+M(a+"x = "+s*b)+".")]});},
+traps:[TS([a/(s*b),-c],"Tu as inversé : on divise par le coefficient de "+M("x")+" (le nombre devant "+M("x")+"), pas l'inverse."),TS([s*b-a,-c],"On divise par "+a+" : "+M(a+"x = "+s*b)+".")]});},
 ()=>{const a=nz(-9,9),v=pk(["x","t","y"]);
 return Qs("Résous : "+M(v+"("+L(1,a,v)+") = 0")+"."+ASK,[0,-a],M(v+" = 0")+" ou "+M(L(1,a,v)+" = 0")+" : "+SS([0,-a])+".",
 {ctx:"x-facteur",guide:[GS("Le facteur "+M(v)+" est nul pour "+M(v+" = \\ ?"),0,M(v+" = 0")+" est une solution."),GSet("Toutes les solutions ?",[0,-a],SS([0,-a])+".")],
@@ -727,7 +728,7 @@ const DIS={
 ()=>{const a=pk([1,2,3,-1,-2]),b=nz(-9,9),c=nz(-9,9),D=b*b-4*a*c;
 return Qv("Calcule le discriminant de "+M(T2(a,b,c)+" = 0")+".",D,M("\\Delta = b^2 - 4ac = "+P(b)+"^2 - 4 \\cdot "+P(a)+" \\cdot "+P(c)+" = "+b*b+sgn(-4*a*c)+" = "+D)+".",
 {ctx:"delta",guide:[GS(M("b^2 = "+P(b)+"^2 = \\ ?"),b*b,M(b*b)+" (un carré est positif)."),GS(M("4ac = 4 \\cdot "+P(a)+" \\cdot "+P(c)+" = \\ ?"),4*a*c,M(4*a*c)+"."),GS(M("\\Delta = "+b*b+" - "+P(4*a*c)+" = \\ ?"),D,M("\\Delta = "+D)+".")],
-traps:[TV(b*b+4*a*c,"La formule est "+M("b^2 - 4ac")+" : on soustrait "+M("4ac")+"."),TV(-b*b-4*a*c,M(P(b)+"^2 = "+b*b)+" est positif."),TV(b*b-a*c,"N'oublie pas le facteur 4 : "+M("4ac")+".")]});},
+traps:[TV(b*b+4*a*c,"La formule est "+M("b^2 - 4ac")+" : on soustrait "+M("4ac")+"."),TV(-b*b-4*a*c,"Tu as gardé le signe « − » : "+M("b^2")+" est un carré, il est positif."),TV(b*b-a*c,"N'oublie pas le facteur 4 : "+M("4ac")+".")]});},
 ()=>{let p,q;do{p=nz(-9,9);q=nz(-9,9);}while(p===q||p===-q);const b=-(p+q),c=p*q,D=b*b-4*c,r=Math.abs(p-q);
 return Qs("Résous avec la formule : "+M(T2(1,b,c)+" = 0")+"."+ASK,[p,q],M("\\Delta = "+D+" = "+r+"^2")+", "+M("x = \\frac{"+-b+" \\pm "+r+"}{2}")+" : "+SS([p,q])+".",
 {ctx:"formule-entiers",guide:[GS(M("\\Delta = b^2 - 4ac = \\ ?"),D,M(P(b)+"^2 - 4 \\cdot "+P(c)+" = "+D)+"."),GS(M("\\sqrt{\\Delta} = \\ ?"),r,M(r)+"."),GSet(M("x = \\frac{"+-b+" \\pm "+r+"}{2}")+" : solutions ?",[p,q],SS([p,q])+".")],
@@ -745,11 +746,11 @@ traps:[TS([(-b+s)/ 2,(-b-s)/ 2],"On divise par "+M("2a = "+2*a)+", pas par 2."),
 ()=>{const p=R.int(1,5),q=pk([1,2,3,4,5,7].filter((v)=>G(v,p)===1)),s=pk([1,-1]),a=p*p,b=-2*p*q*s,c=q*q;
 return Qs("Résous : "+M(T2(a,b,c)+" = 0")+"."+ASK,[(s*q)/ p],M("\\Delta = "+b*b+" - "+4*a*c+" = 0")+" : une seule solution, "+M("x = \\frac{"+-b+"}{"+2*a+"} = "+tn((s*q)/ p))+".",
 {ctx:"delta-nul",guide:[GS(M("\\Delta = \\ ?"),0,M(b*b+" - "+4*a*c+" = 0")+"."),GSet(M("\\Delta = 0")+" : "+M("x = \\frac{-b}{2a}")+". Solution ?",[(s*q)/ p],M("x = "+tn((s*q)/ p))+".")],
-traps:[TS([(-s*q)/ p,(s*q)/ p],M("\\Delta = 0")+" : une seule solution, "+M("\\frac{-b}{2a}")+"."),TS([(-s*q)/ p],"Attention au signe : "+M("-b = "+-b)+".")]});},
+traps:[TS([(-s*q)/ p,(s*q)/ p],M("\\Delta = 0")+" : une seule solution, "+M("\\frac{-b}{2a}")+"."),TS([(-s*q)/ p],"Tu as oublié le signe « − » de la formule "+M("\\frac{-b}{2a}")+".")]});},
 ()=>{let m,n,r;do{m=R.int(2,4);n=nz(-7,7);r=nz(-5,5);}while(G(m,n)!==1||n/ m===r);const B=m*r+n,C=n*r;
 return Qs("Résous : "+M(m+"x^2"+sgn(C)+" = "+L(B,0))+" (valeurs exactes)."+ASK,[n/ m,r],"On ramène à 0 : "+M(T2(m,-B,C)+" = 0")+" ; "+M("\\Delta = "+(B*B-4*m*C))+" : "+SS([n/ m,r])+".",
 {ctx:"ramener",guide:[GS("Ramène à "+M("ax^2 + bx + c = 0")+" : "+M("b = \\ ?"),-B,M("b = "+-B)+" (on soustrait "+M(L(B,0))+")."),GS(M("\\Delta = \\ ?"),B*B-4*m*C,M(B*B+sgn(-4*m*C)+" = "+(B*B-4*m*C))+"."),GSet("Solutions ?",[n/ m,r],SS([n/ m,r])+".")],
-traps:[TS([-n/ m,-r],"En ramenant à 0, "+M(L(B,0))+" change de signe : "+M("b = "+-B)+".")]});},
+traps:[TS([-n/ m,-r],"Tu as oublié de changer le signe : en ramenant tout du même côté (« … = 0 »), le terme qui change de côté change de signe.")]});},
 ],
 3:[
 ()=>{const p=nz(-6,6),m=pk([2,3,5,6,7,8,12]),b=-2*p,c=p*p-m,D=4*m,[k,rr]=sq(m);
@@ -759,7 +760,7 @@ traps:[TS([p-m,p+m],"Il manque la racine carrée : "+M("\\pm "+rt(m))+".")]});},
 ()=>{const b=2*nz(-7,7),v=pk(["c","k","m"]);
 return Qv("Pour quelle valeur de "+M(v)+" l'équation "+M("x^2"+sgn(b)+"x + "+v+" = 0")+" a-t-elle une seule solution ?",(b*b)/ 4,"Une seule solution quand "+M("\\Delta = 0")+" : "+M(b*b+" - 4"+v+" = 0")+", donc "+M(v+" = "+(b*b)/ 4)+". Alors "+M("x^2"+sgn(b)+"x + "+(b*b)/ 4+" = (x"+sgn(b/ 2)+")^2")+".",
 {ctx:"parametre",guide:[GS("Une seule solution "+M("\\iff \\Delta = 0")+". Que vaut "+M("b^2")+" ?",b*b,M(P(b)+"^2 = "+b*b)+"."),GS(M(b*b+" - 4"+v+" = 0 \\iff "+v+" = \\ ?"),(b*b)/ 4,M(v+" = "+(b*b)/ 4)+".")],
-traps:[TV((b*b)/ 2,M("\\Delta = b^2 - 4"+v)+" : on divise par 4."),TV(Math.abs(b)/ 2,"Écris "+M("\\Delta = 0")+" : "+M(b*b+" - 4"+v+" = 0")+".")]});},
+traps:[TV((b*b)/ 2,M("\\Delta = b^2 - 4"+v)+" : on divise par 4."),TV(Math.abs(b)/ 2,"Tu as pris la moitié de b : une seule solution, c'est "+M("\\Delta = 0")+" ; écris cette équation avec "+M(v)+".")]});},
 ()=>{let a,b,c,D;for(let t=0;t<80;t++){a=pk([2,3]);b=nz(-6,6);c=nz(-5,5);D=b*b-4*a*c;if(D>0&&sq(D)[1]!==1)break;D=0;}
 if(!D)return DIS[3][0]();
 const x1=(-b-Math.sqrt(D))/(2*a),x2=(-b+Math.sqrt(D))/(2*a);
@@ -890,16 +891,18 @@ return Qs("Résous en factorisant (différence de deux carrés) : "+M("x^2 - "+k
 {ctx:"diffcarres1",guide:[{ask:"Factorise "+M("x^2 - "+k*k)+" :",spec:{kind:"expr",expr:"(x-"+k+")*(x+"+k+")",form:"product"},sol:M("x^2 - "+k+"^2 = (x - "+k+")(x + "+k+")")+"."},GSet("Un produit est nul si l'un des facteurs est nul. Solutions ?",[-k,k],SS([-k,k])+".")],
 traps:[TS([k],"Il manque une solution : le facteur "+M("x + "+k)+" peut aussi être nul."),TS([-k*k,k*k],"Ce sont des carrés, pas les solutions : "+M(k*k)+" est un carré parfait, factorise avec "+M("a^2 - b^2 = (a - b)(a + b)")+".")]});});
 E2F[2].push(()=>{
-const k=R.int(3,11),a=R.int(2,6),b=nz(-9,9);let p,q;do{p=nz(-7,7);q=nz(-7,7);}while(p===q||p===-q);
+const k=R.int(3,11),a=R.int(2,6),b=nz(-9,9),sa=R.int(2,5);let r;do{r=R.int(1,9);}while(r%sa===0||(sa===4&&r%2===0)||(sa===2&&r===1));let p,q;do{p=nz(-7,7);q=nz(-7,7);}while(p===q||p===-q);
 const T={evidence:[M(T2(a,b,0)+" = 0"),"en mettant "+M("x")+" en évidence","deux termes qui contiennent tous les deux "+M("x")+", et 0 de l'autre côté : "+M("x("+L(a,b)+") = 0")],
 carre:[M("x^2 = "+k*k),"en prenant la racine carrée","pas de terme en "+M("x")+" : "+M("x = \\pm "+k)],
-trinome:[M(T2(1,-(p+q),p*q)+" = 0"),"en factorisant un trinôme (somme et produit)","trois termes : deux nombres de produit "+M(p*q)+" et de somme "+M(-(p+q))+", "+M("("+xm(p)+")("+xm(q)+") = 0")]};
-const order=SHUF(["evidence","carre","trinome"]),want=pk(order),idx=order.indexOf(want)+1;
-const q0=Qv("Voici trois équations : (1) "+T[order[0]][0]+" ; (2) "+T[order[1]][0]+" ; (3) "+T[order[2]][0]+". Laquelle se résout le plus directement "+T[want][1]+" ? Donne son numéro.",idx,
+trinome:[M(T2(1,-(p+q),p*q)+" = 0"),"en factorisant un trinôme (somme et produit)","trois termes : deux nombres de produit "+M(p*q)+" et de somme "+M(-(p+q))+", "+M("("+xm(p)+")("+xm(q)+") = 0")],
+
+ident:[M(T2(sa*sa,-2*sa*r,r*r)+" = 0"),"avec une identité remarquable","un carré parfait : "+M(T2(sa*sa,-2*sa*r,r*r)+" = ("+sa+"x - "+r+")^2")+" (le coefficient de "+M("x^2")+" n'est pas 1 : somme et produit ne marche pas directement)"]};
+const order=SHUF(["evidence","carre","trinome","ident"]),want=pk(order),idx=order.indexOf(want)+1;
+const q0=Qv("Voici quatre équations :"+order.map((w,i)=>"<br>("+(i+1)+") "+T[w][0]).join("")+"<br>Laquelle se résout le plus directement "+T[want][1]+" ? Donne son numéro.",idx,
 "("+idx+") : "+T[want][2]+". "+order.map((w,i)=>w===want?"":"("+(i+1)+") se résout "+T[w][1]+".").filter(Boolean).join(" "),
-{ctx:"methode",guide:[GS("Regarde la forme : deux termes avec "+M("x")+" (mise en évidence), pas de terme en "+M("x")+" (racine carrée) ou un trinôme complet (somme et produit). Numéro ?",idx,"("+idx+").")],
+{ctx:"methode",guide:[GS("Regarde la forme : deux termes avec "+M("x")+" (mise en évidence), pas de terme en "+M("x")+" (racine carrée), un carré parfait "+M("a^2 - 2ab + b^2")+" (identité remarquable) ou un autre trinôme (somme et produit). Numéro ?",idx,"("+idx+").")],
 traps:order.map((w,i)=>w===want?null:TV(i+1,"L'équation ("+(i+1)+") se résout "+T[w][1]+" : "+T[w][2]+".")).filter(Boolean)});
-q0.choix=3;q0.shownOk=true;return q0;});
+q0.choix=4;q0.shownOk=true;return q0;});
 E2F[3].push(
 ()=>{let s,m,n,k;do{s=R.int(3,12);m=R.int(2,5);n=R.int(1,9);k=s*s-m*n;}while(k<=0);
 const nk=Math.sqrt(n+k);
@@ -927,7 +930,7 @@ return Qs("On ajoute "+M(k)+" à un nombre. Le carré du résultat est égal à 
 {ctx:"carre-fois",guide:[GS("Plan : note "+M("x")+" le nombre et écris l'équation. Le membre de droite est lui aussi un carré : "+M(m+"x^2 = (\\ ?\\, x)^2")+". Le nombre ?",r,M("(x + "+k+")^2 = "+m+"x^2 = ("+r+"x)^2")+" : deux carrés égaux."),
 GS("Deux carrés sont égaux quand les nombres sont égaux ou opposés. Cas « égaux » : "+M("x")+" = ?",x1,M("x + "+k+" = "+r+"x")+", "+M("x = "+tn(x1))+"."),
 GS("Cas « opposés » : "+M("x")+" = ?",x2,M("x + "+k+" = -"+r+"x")+", "+M("x = "+tn(x2))+"."),GSet("Tous les nombres possibles ?",[x1,x2],SS([x1,x2])+".")],
-traps:[TS([x1],M("A^2 = B^2")+" donne "+M("A = B")+" OU "+M("A = -B")+" : il manque le cas négatif."),TS([x1,-x1],"Le second cas se résout : "+M("x + "+k+" = -"+r+"x")+", ce n'est pas l'opposé de la première solution."),TS([k/(m-1)],M("(x + "+k+")^2")+" n'est pas "+M("x^2 + "+k*k)+" : c'est une identité remarquable, ou mieux, deux carrés égaux.")]});},
+traps:[TS([x1],M("A^2 = B^2")+" donne "+M("A = B")+" OU "+M("A = -B")+" : il manque le cas négatif."),TS([x1,-x1],"Tu as pris l'opposé de la première solution : le second cas « A = −B » est une autre équation, qu'il faut résoudre."),TS([k/(m-1)],M("(x + "+k+")^2")+" n'est pas "+M("x^2 + "+k*k)+" : c'est une identité remarquable, ou mieux, deux carrés égaux.")]});},
 ];
 
 DIS[1].push(()=>{const w=pk([0,1,2]);let a,b,c;
@@ -942,12 +945,12 @@ q0.choix=3;q0.choix0=true;q0.shownOk=true;return q0;});
 DIS[1].push(()=>{let p,q;do{p=nz(-9,9);q=nz(-9,9);}while(p===q||p===-q);const S=p+q,Pp=p*q,D=(p-q)**2,r=Math.abs(p-q);
 return Qs("Résous avec la formule : "+M("x^2 = "+L(S,-Pp))+"."+ASK,[p,q],"On ramène à 0 : "+M(T2(1,-S,Pp)+" = 0")+" ; "+M("\\Delta = "+D+" = "+r+"^2")+", "+M("x = \\frac{"+S+" \\pm "+r+"}{2}")+" : "+SS([p,q])+".",
 {ctx:"ramener1",guide:[GS("Ramène à "+M("x^2 + bx + c = 0")+" : que vaut "+M("b")+" ?",-S,M("b = "+-S)+" (le terme "+M(L(S,0))+" change de membre, donc de signe)."),GS(M("\\Delta = \\ ?"),D,M(P(-S)+"^2 - 4 \\cdot "+P(Pp)+" = "+D)+"."),GSet("Solutions ?",[p,q],SS([p,q])+".")],
-traps:[TS([-p,-q],"En ramenant à 0, "+M(L(S,0))+" et "+M(-Pp)+" changent de signe : "+M("b = "+-S)+", "+M("c = "+Pp)+".")]});});
+traps:[TS([-p,-q],"Tu as oublié de changer les signes : en ramenant tout du même côté (« … = 0 »), les termes qui changent de côté changent de signe.")]});});
 DIS[2].push(()=>{const t=R.int(2,9),a=pk([1,1,4,9]),p=Math.sqrt(a),v=pk(["b","m"]),A=a>1?String(a):"";
 return Qv("Pour quelle valeur <b>positive</b> de "+M(v)+" l'équation "+M(A+"x^2 + "+v+"x + "+t*t+" = 0")+" a-t-elle une seule solution ?",2*p*t,
 "Une seule solution quand "+M("\\Delta = 0")+" : "+M(v+"^2 - 4 \\cdot "+a+" \\cdot "+t*t+" = 0")+", soit "+M(v+"^2 = "+4*a*t*t)+" : "+M(v+" = "+2*p*t)+" ou "+M(v+" = -"+2*p*t)+". La valeur positive est "+M(2*p*t)+" ; alors "+M(A+"x^2 + "+2*p*t+"x + "+t*t+" = ("+(p>1?p:"")+"x + "+t+")^2")+".",
 {ctx:"parametre-b",guide:[GS(M("\\Delta = "+v+"^2 - 4ac")+" : que vaut "+M("4ac")+" ?",4*a*t*t,M("4 \\cdot "+a+" \\cdot "+t*t+" = "+4*a*t*t)+"."),GS(M(v+"^2 = "+4*a*t*t)+" : valeur positive de "+M(v)+" ?",2*p*t,M("\\sqrt{"+4*a*t*t+"} = "+2*p*t)+".")],
-traps:[TV(-2*p*t,"On demande la valeur <b>positive</b> ("+M(-2*p*t)+" convient aussi, mais elle est négative)."),TV(4*a*t*t,"C'est "+M(v+"^2")+" : prends encore la racine carrée."),TV(p*t,M(v+"^2 = 4ac")+" : n'oublie pas le facteur 4.")]});});
+traps:[TV(-2*p*t,"Ta valeur convient aussi, mais elle est négative : on demande la valeur <b>positive</b>."),TV(4*a*t*t,"C'est "+M(v+"^2")+" : prends encore la racine carrée."),TV(p*t,M(v+"^2 = 4ac")+" : n'oublie pas le facteur 4.")]});});
 DIS[3].push(
 ()=>{let m,n,k;do{m=R.int(2,5);n=R.int(1,6);k=pk([1,2]);}while(G(m,n)!==1||m===n||m===2*n);const s=pk([1,-1]),b=2*k*m*n*s,c=k*n*n,A=k*m*m;
 return Qv("Pour quelle valeur de "+M("a")+" l'équation "+M("ax^2"+sgn(b)+"x + "+c+" = 0")+" a-t-elle une seule solution ?",A,
@@ -1012,7 +1015,7 @@ traps:[TV(n-k,"C'est le nombre de participants s'il y en avait "+k+" de moins.")
 const q0=Qv("Si l'on allonge de "+k+" m le côté d'"+obj+", son aire double. Quel est le côté "+dex+" (en m, au centième) ?",x,
 M("(x + "+k+")^2 = 2x^2")+", soit "+M("x^2 - "+2*k+"x - "+k*k+" = 0")+" ; "+M("\\Delta = "+8*k*k)+" et "+M("x = "+k+" \\pm "+K+"\\sqrt{2}")+". "+M("x = "+k+" + "+K+"\\sqrt{2} \\approx "+dec(+x.toFixed(2)))+" m ; l'autre solution, "+M(k+" - "+K+"\\sqrt{2} \\approx "+dec(+(k*(1-Math.SQRT2)).toFixed(2)))+", est négative : refusée.",
 {ctx:"carre-double",guide:[GS("Développe "+M("(x + "+k+")^2 = 2x^2")+" et ramène à "+M("x^2 + bx + c = 0")+". "+M("c = \\ ?"),-k*k,M("x^2 - "+2*k+"x - "+k*k+" = 0")+"."),GS(M("\\Delta = \\ ?"),8*k*k,M(4*k*k+" + "+4*k*k+" = "+8*k*k)+"."),GS("Solution positive (au centième) ?",x,M(k+" + "+K+"\\sqrt{2} \\approx "+dec(+x.toFixed(2)))+" m.",0.01)],
-traps:[TV(k*Math.SQRT2,"L'aire double, pas le côté : "+M("(x + "+k+")^2 = 2x^2")+"."),TV(k*(Math.SQRT2-1),"Signe : "+M("x = \\frac{"+2*k+" \\pm \\sqrt{"+8*k*k+"}}{2}")+".")]});
+traps:[TV(k*Math.SQRT2,"L'aire double, pas le côté : "+M("(x + "+k+")^2 = 2x^2")+"."),TV(k*(Math.SQRT2-1),"Tu as pris la solution négative : vérifie le signe devant la racine (une longueur est positive).")]});
 q0.spec.round=0.01;return q0;},
 ()=>{const[qui,h0,pr,vs]=pk([["Au lancer du poids, la boule quitte la main",2,"elle",[6,7,8,9]],["Une balle de tennis est frappée vers le haut",1,"elle",[8,10,12,14]],["Au volley, le ballon est frappé vers le haut",2,"il",[5,6,7,8]]]),v=pk(vs),D=v*v+20*h0,t=(v+Math.sqrt(D))/ 10,t2=(v-Math.sqrt(D))/ 10;
 const q0=Qv(qui+" à "+h0+" m du sol. Sa hauteur (en m) après "+M("t")+" secondes vaut "+M("h(t) = -5t^2 + "+v+"t + "+h0)+". Au bout de combien de secondes touche-t-"+pr+" le sol (au centième) ?",t,
@@ -1209,7 +1212,7 @@ eqfrac:[()=>{const[cx,txt,u,L]=pk([["robinets","Un robinet remplit une cuve en #
 ["peintres","Lina peint une clôture seule en # h ; Noé la peindrait seul en # h. Ils peignent ensemble.","h",[[3,6],[4,12],[6,12],[2,3],[10,15],[5,20]]]]),[a,b]=pk(L),t=(a*b)/(a+b);
 let k=0;const q=txt.replace(/#/g,()=>[a,b][k++]),w=cx==="imprimantes"?["en 1 min par la première","en 1 min par les deux","Durée pour imprimer le lot ensemble (min)"]:cx==="peintres"?["en 1 h par Lina","en 1 h par les deux","Durée pour peindre la clôture ensemble (h)"]:["en 1 h par le premier","en 1 h par les deux ensemble","Durée pour remplir la cuve ensemble (h)"];
 return Object.assign(Pb(q,[["a) Fraction du travail faite "+w[0],1/ a],["b) Fraction faite "+w[1],1/ a+1/ b],["c) "+w[2],t]],
-["En 1 "+u+", le premier fait 1/"+a+" du travail.","Résous t/"+a+" + t/"+b+" = 1."],"a) "+M("\\frac{1}{"+a+"}")+". b) "+M("\\frac{1}{"+a+"} + \\frac{1}{"+b+"} = "+frac(a+b,a*b))+". c) "+M("\\frac{t}{"+a+"} + \\frac{t}{"+b+"} = 1 \\iff t = "+tn(t))+" "+u+"."),{ctx:cx});}],
+["En 1 "+u+", le premier fait "+M("\\frac{1}{"+a+"}")+" du travail.","Résous "+M("\\frac{t}{"+a+"} + \\frac{t}{"+b+"} = 1")+"."],"a) "+M("\\frac{1}{"+a+"}")+". b) "+M("\\frac{1}{"+a+"} + \\frac{1}{"+b+"} = "+frac(a+b,a*b))+". c) "+M("\\frac{t}{"+a+"} + \\frac{t}{"+b+"} = 1 \\iff t = "+tn(t))+" "+u+"."),{ctx:cx});}],
 eqspec:[()=>{const a=R.int(2,9),m=pk([2,3]);
 return Pb("Programme : « Choisis un nombre. Ajoute "+a+". Multiplie par "+m+". Retire "+m+" fois le nombre de départ. »",[["a) Résultat pour 5",m*a],["b) Résultat pour −3",m*a],["c) Combien de nombres donnent "+(m*a+1)+" ?",0]],
 ["Écris le programme avec n : "+m+"(n + "+a+") − "+m+"n.","c) Résous "+m+"(n + "+a+") − "+m+"n = "+(m*a+1)+"."],"a) et b) "+M(m*a)+" : "+M(m+"(n + "+a+") - "+m+"n = "+m*a)+" pour tout "+M("n")+". c) "+M(m*a+" = "+(m*a+1))+" est faux : aucun nombre, donc 0.");}],
@@ -1218,7 +1221,7 @@ return Pb("La température en degrés Fahrenheit vaut "+M("F = \\frac{9C}{5} + 3
 ["b) Isole C : C = 5(F − 32)/9.","c) Résous x = 9x/5 + 32."],"a) "+M("\\frac{9 \\cdot "+C1+"}{5} + 32 = "+((9*C1)/ 5+32))+". b) "+M("C = \\frac{5("+F2+" - 32)}{9} = "+tn(((F2-32)*5)/ 9))+". c) "+M("x = \\frac{9x}{5} + 32 \\iff -\\frac{4x}{5} = 32 \\iff x = -40")+".");}],
 probeq:[()=>{const a=pk([8,9,10,12]),b=pk([4,5,6].filter((v)=>v<a)),x=R.int(10,25),A=(a-b)*x;
 return Pb("Un musée propose l'entrée à "+a+" CHF, ou un abonnement de "+A+" CHF qui fait payer l'entrée "+b+" CHF.",[["a) Prix de 10 entrées sans abonnement (CHF)",10*a],["b) Nombre d'entrées pour lequel les deux formules coûtent autant",x],["c) Prix payé alors (CHF)",a*x]],
-["Sans abonnement : "+a+"x ; avec : "+A+" + "+b+"x.","Résous "+a+"x = "+A+" + "+b+"x."],"a) "+10*a+" CHF. b) "+M((a-b)+"x = "+A)+", "+M("x = "+x)+". c) "+M(a+" \\cdot "+x+" = "+a*x)+" CHF : au-delà, l'abonnement est plus avantageux.");}],
+["Sans abonnement : "+M(a+"x")+" ; avec : "+M(A+" + "+b+"x")+".","Résous "+M(a+"x = "+A+" + "+b+"x")+"."],"a) "+10*a+" CHF. b) "+M((a-b)+"x = "+A)+", "+M("x = "+x)+". c) "+M(a+" \\cdot "+x+" = "+a*x)+" CHF : au-delà, l'abonnement est plus avantageux.");}],
 eq2fact:[()=>{const T=pk([3,4,5]),h0=5*T*T,t2=T-1;
 return Pb("On lâche une bille du haut d'une tour de "+h0+" m. Sa hauteur est "+M("h = "+h0+" - 5t^2")+" (m, "+M("t")+" en s).",[["a) Hauteur après 1 s (m)",h0-5],["b) Instant où elle touche le sol (s)",T],["c) Instant où elle est à "+(h0-5*t2*t2)+" m (s)",t2]],
 ["b) Résous "+h0+" − 5t² = 0 (t positif).","c) Résous "+h0+" − 5t² = "+(h0-5*t2*t2)+"."],"a) "+(h0-5)+" m. b) "+M("t^2 = "+T*T)+", "+M("t = "+T)+" s ("+M("t = -"+T)+" refusé). c) "+M("5t^2 = "+5*t2*t2)+", "+M("t = "+t2)+" s.");}],
@@ -1226,26 +1229,26 @@ eq2:[()=>{let a,b,c;do{a=nz(-6,6);b=nz(-6,6);c=nz(-6,6);}while(new Set([a,-b,c])
 return Pb("On considère l'équation "+M("("+xm(a)+")("+L(1,b)+")("+xm(c)+") = 0")+".",[["a) Nombre de solutions",3],["b) Plus grande solution",Math.max(a,-b,c)],["c) Somme des solutions",a-b+c]],
 ["Un produit est nul si l'un de ses facteurs est nul.","Les solutions : "+a+", "+-b+" et "+c+"."],"a) 3 : chaque facteur donne une solution. b) "+Math.max(a,-b,c)+". c) "+M(a+" + "+P(-b)+" + "+P(c)+" = "+(a-b+c))+".");}],
 eq2disc:[()=>{let p,q;do{p=nz(-7,7);q=nz(-7,7);}while(p===q||p===-q);const b=-(p+q),c=p*q;
-return Pb("On considère "+M(T2(1,b,c)+" = 0")+".",[["a) Discriminant Δ",b*b-4*c],["b) Plus petite solution",Math.min(p,q)],["c) Valeur de k pour que x² "+(b<0?"− "+-b:"+ "+b)+"x + k = 0 ait une seule solution",(b*b)/ 4]],
-["Δ = b² − 4ac.","c) Une seule solution quand Δ = 0."],"a) "+M("\\Delta = "+(b*b-4*c))+". b) "+M(Math.min(p,q))+". c) "+M(b*b+" - 4k = 0 \\iff k = "+tn((b*b)/ 4))+".");}],
+return Pb("On considère "+M(T2(1,b,c)+" = 0")+".",[["a) Discriminant Δ",b*b-4*c],["b) Plus petite solution",Math.min(p,q)],["c) Valeur de "+M("k")+" pour que "+M("x^2 "+(b<0?"- "+-b:"+ "+b)+"x + k = 0")+" ait une seule solution",(b*b)/ 4]],
+["\\(\\Delta = b^2 - 4ac\\).","c) Une seule solution quand \\(\\Delta = 0\\)."],"a) "+M("\\Delta = "+(b*b-4*c))+". b) "+M(Math.min(p,q))+". c) "+M(b*b+" - 4k = 0 \\iff k = "+tn((b*b)/ 4))+".");}],
 probeq2:[()=>{const w=pk([12,15,20]),h=pk([8,10]),x=pk([2,3,4]),A=(w+2*x)*(h+2*x);
 return Pb("Une photo de "+w+" cm sur "+h+" cm est entourée d'un cadre de largeur "+M("x")+". L'ensemble mesure "+A+" cm².",[["a) Aire de la photo (cm²)",w*h],["b) Largeur du cadre (cm)",x],["c) Aire du cadre seul (cm²)",A-w*h]],
 ["("+w+" + 2x)("+h+" + 2x) = "+A+".","Garde la solution positive."],"a) "+w*h+" cm². b) "+M("4x^2 + "+2*(w+h)+"x - "+(A-w*h)+" = 0")+", "+M("x = "+x)+" cm. c) "+(A-w*h)+" cm².");}],
 eq3:[()=>{let p,q;do{p=R.int(1,7);q=R.int(1,7);}while(p===q);
 return Pb("On considère "+M(poly([1,-(p+q),p*q,0])+" = 0")+".",[["a) Nombre de solutions",3],["b) Plus grande solution",Math.max(p,q)],["c) Somme des solutions",p+q]],
-["Mets x en évidence, puis factorise le trinôme.","x(x − "+p+")(x − "+q+") = 0."],"a) 3 : "+SS([0,p,q])+". b) "+Math.max(p,q)+". c) "+(p+q)+".");}],
+["Mets "+M("x")+" en évidence, puis factorise le trinôme.",M("x(x - "+p+")(x - "+q+") = 0")+"."],"a) 3 : "+SS([0,p,q])+". b) "+Math.max(p,q)+". c) "+(p+q)+".");}],
 bicarre:[
 ()=>{const p=R.int(1,4),neg=R.rand()<0.4,q=neg?R.int(1,9):p+R.int(1,3),X1=neg?-q:p*p,X2=neg?p*p:q*q,n=neg?2:4;
 return Object.assign(Pb("On considère "+M(poly([1,0,-(X1+X2),0,X1*X2])+" = 0")+" et l'on pose "+M("X = x^2")+".",[["a) Plus petite valeur de X",X1],["b) Plus grande valeur de X",X2],["c) Nombre de solutions x",n]],
-["X² "+(X1+X2<0?"+ "+-(X1+X2):"− "+(X1+X2))+"X "+(X1*X2<0?"− "+-(X1*X2):"+ "+X1*X2)+" = 0 : cherche deux nombres de somme "+(X1+X2)+" et de produit "+X1*X2+".","Chaque X positif donne deux valeurs de x ; un X négatif n'en donne aucune (x² ≥ 0)."],
+[M("X^2 "+(X1+X2<0?"+ "+-(X1+X2):"- "+(X1+X2))+"X "+(X1*X2<0?"- "+-(X1*X2):"+ "+X1*X2)+" = 0")+" : cherche deux nombres de somme "+(X1+X2)+" et de produit "+X1*X2+".","Chaque "+M("X")+" positif donne deux valeurs de "+M("x")+" ; un "+M("X")+" négatif n'en donne aucune ("+M("x^2 \\ge 0")+")."],
 "a) "+X1+". b) "+X2+". c) "+n+" : "+(neg?M("x^2 = "+X1)+" est impossible, il reste "+SS([-p,p]):SS([-q,-p,p,q]))+"."),{ctx:neg?"bicarre-2":"bicarre-4"});},
 ()=>{const[p,q,d]=pk([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25]]),A=p*q;
-return Object.assign(Pb("Un rectangle a une aire de "+M(A)+" cm² et une diagonale de "+M(d)+" cm. On note "+M("x")+" sa largeur : sa longueur vaut "+M("\\frac{"+A+"}{x}")+", et Pythagore donne "+M("x^4 - "+d*d+"x^2 + "+A*A+" = 0")+".",[["a) Plus petite valeur de X = x²",p*p],["b) Largeur du rectangle (cm)",p],["c) Longueur du rectangle (cm)",q]],
-["Pose X = x² : X² − "+d*d+"X + "+A*A+" = 0.","Les deux valeurs positives de x sont la largeur et la longueur."],
+return Object.assign(Pb("Un rectangle a une aire de "+M(A)+" cm² et une diagonale de "+M(d)+" cm. On note "+M("x")+" sa largeur : sa longueur vaut "+M("\\frac{"+A+"}{x}")+", et Pythagore donne "+M("x^4 - "+d*d+"x^2 + "+A*A+" = 0")+".",[["a) Plus petite valeur de "+M("X = x^2"),p*p],["b) Largeur du rectangle (cm)",p],["c) Longueur du rectangle (cm)",q]],
+["Pose "+M("X = x^2")+" : "+M("X^2 - "+d*d+"X + "+A*A+" = 0")+".","Les deux valeurs positives de "+M("x")+" sont la largeur et la longueur."],
 M("X^2 - "+d*d+"X + "+A*A+" = 0")+" donne "+M("X = "+p*p)+" ou "+M("X = "+q*q)+". a) "+p*p+". b) "+M("x = \\sqrt{"+p*p+"} = "+p)+" cm. c) "+M("\\frac{"+A+"}{"+p+"} = "+q)+" cm."),{ctx:"rectangle"});},
 ()=>{let p,q;do{p=R.int(2,8);q=R.int(3,9);}while(p>=q);
-return Object.assign(Pb("Le produit de deux nombres positifs vaut "+M(p*q)+" et la somme de leurs carrés vaut "+M(p*p+q*q)+". En notant "+M("x")+" l'un d'eux, on obtient "+M("x^4 - "+(p*p+q*q)+"x^2 + "+p*p*q*q+" = 0")+".",[["a) Plus grande valeur de X = x²",q*q],["b) Le plus grand des deux nombres",q],["c) Le plus petit des deux nombres",p]],
-["L'autre nombre vaut "+p*q+"/x : x² + ("+p*q+"/x)² = "+(p*p+q*q)+".","Pose X = x², résous, puis garde les racines positives."],
+return Object.assign(Pb("Le produit de deux nombres positifs vaut "+M(p*q)+" et la somme de leurs carrés vaut "+M(p*p+q*q)+". En notant "+M("x")+" l'un d'eux, on obtient "+M("x^4 - "+(p*p+q*q)+"x^2 + "+p*p*q*q+" = 0")+".",[["a) Plus grande valeur de "+M("X = x^2"),q*q],["b) Le plus grand des deux nombres",q],["c) Le plus petit des deux nombres",p]],
+["L'autre nombre vaut "+M("\\frac{"+p*q+"}{x}")+" : "+M("x^2 + \\left(\\frac{"+p*q+"}{x}\\right)^2 = "+(p*p+q*q))+".","Pose "+M("X = x^2")+", résous, puis garde les racines positives."],
 M("X^2 - "+(p*p+q*q)+"X + "+p*p*q*q+" = 0")+" : "+M("X = "+p*p)+" ou "+M("X = "+q*q)+". a) "+q*q+". b) "+q+". c) "+p+" (vérification : "+M(p+" \\cdot "+q+" = "+p*q)+")."),{ctx:"nombres"});},
 ],
 eqirr:[()=>{const d1=pk([18,32,50,72]),v2=pk([40,60,100]);
@@ -1283,24 +1286,24 @@ return CXQ("citernes",Pb("Deux citernes se vident en même temps. La citerne A c
 const nm=pk([["Lina","Tom"],["Mia","Noé"],["Zoé","Sam"]]);
 return CXQ("economies",Pb(nm[0]+" a "+A0+" CHF dans sa tirelire et y ajoute "+a+" CHF chaque semaine. "+nm[1]+" a "+B0+" CHF et y ajoute "+b+" CHF chaque semaine.",
 [["a) Somme de "+nm[0]+" après 4 semaines (CHF)",A0+4*a],["b) Au bout de combien de semaines ont-ils la même somme ?",t],["c) Quelle est alors cette somme (CHF) ?",A0+a*t]],
-["Somme de "+nm[0]+" : "+A0+" + "+a+"t ; de "+nm[1]+" : "+B0+" + "+b+"t.","Résous "+A0+" + "+a+"t = "+B0+" + "+b+"t."],
+["Somme de "+nm[0]+" : "+M(A0+" + "+a+"t")+" ; de "+nm[1]+" : "+M(B0+" + "+b+"t")+".","Résous "+M(A0+" + "+a+"t = "+B0+" + "+b+"t")+"."],
 "a) "+M(A0+" + 4 \\cdot "+a+" = "+(A0+4*a))+" CHF. b) "+M(A0+" + "+a+"t = "+B0+" + "+b+"t")+" donne "+M((a-b)+"t = "+(B0-A0))+", "+M("t = "+t)+" semaines. c) "+M(A0+" + "+a*t+" = "+(A0+a*t))+" CHF."));});
 PROBS.probeq.push(
 ()=>{let p1,p2,F1,x,F2;do{p1=pk([0.45,0.5,0.6]);p2=pk([0.25,0.3]);F1=pk([40,50,60]);x=pk([150,200,250,300]);F2=+(F1+(p1-p2)*x).toFixed(6);}while(!Number.isInteger(F2));
 return CXQ("voiture",Pb("Pour louer une voiture une journée, l'agence A demande "+F1+" CHF plus "+M(dec(p1))+" CHF par km ; l'agence B demande "+F2+" CHF plus "+M(dec(p2))+" CHF par km.",
 [["a) Prix chez A pour 100 km (CHF)",+(F1+100*p1).toFixed(6)],["b) Nombre de km pour lequel les deux agences coûtent autant",x],["c) Prix payé alors (CHF)",+(F1+p1*x).toFixed(6)]],
-["Chez A : "+F1+" + "+decTxt(p1)+"x ; chez B : "+F2+" + "+decTxt(p2)+"x.","Résous "+F1+" + "+decTxt(p1)+"x = "+F2+" + "+decTxt(p2)+"x."],
+["Chez A : "+M(F1+" + "+dec(p1)+"x")+" ; chez B : "+M(F2+" + "+dec(p2)+"x")+".","Résous "+M(F1+" + "+dec(p1)+"x = "+F2+" + "+dec(p2)+"x")+"."],
 "a) "+M(F1+" + 100 \\cdot "+dec(p1)+" = "+dec(+(F1+100*p1).toFixed(6)))+" CHF. b) "+M(dec(+(p1-p2).toFixed(6))+"x = "+(F2-F1))+", "+M("x = "+x)+" km. c) "+M(F1+" + "+dec(p1)+" \\cdot "+x+" = "+dec(+(F1+p1*x).toFixed(6)))+" CHF : au-delà, l'agence B est plus avantageuse."));},
 ()=>{let f1,a,f2,b,x;do{a=pk([1.2,1.3,1.5]);b=pk([0.6,0.7,0.8]);f1=pk([30,40,50]);x=pk([100,150,200,250]);f2=+(f1+(a-b)*x).toFixed(6);}while(!Number.isInteger(f2));
 return CXQ("imprimerie",Pb("Pour imprimer des affiches, l'imprimerie A facture "+f1+" CHF de frais fixes plus "+M(dec(a))+" CHF par affiche ; l'imprimerie B facture "+f2+" CHF de frais fixes plus "+M(dec(b))+" CHF par affiche.",
 [["a) Prix chez A pour 50 affiches (CHF)",+(f1+50*a).toFixed(6)],["b) Nombre d'affiches pour lequel les deux imprimeries coûtent autant",x],["c) Prix payé alors (CHF)",+(f1+a*x).toFixed(6)]],
-["Chez A : "+f1+" + "+decTxt(a)+"x ; chez B : "+f2+" + "+decTxt(b)+"x.","Résous "+f1+" + "+decTxt(a)+"x = "+f2+" + "+decTxt(b)+"x."],
+["Chez A : "+M(f1+" + "+dec(a)+"x")+" ; chez B : "+M(f2+" + "+dec(b)+"x")+".","Résous "+M(f1+" + "+dec(a)+"x = "+f2+" + "+dec(b)+"x")+"."],
 "a) "+M(f1+" + 50 \\cdot "+dec(a)+" = "+dec(+(f1+50*a).toFixed(6)))+" CHF. b) "+M(dec(+(a-b).toFixed(6))+"x = "+(f2-f1))+", "+M("x = "+x)+". c) "+M(f1+" + "+dec(a)+" \\cdot "+x+" = "+dec(+(f1+a*x).toFixed(6)))+" CHF."));});
 PROBS.probeq2.push(
 ()=>{const n=R.int(8,25);
 return CXQ("consecutifs",Pb("Le produit de deux nombres entiers positifs consécutifs vaut "+M(n*(n+1))+". On note "+M("x")+" le plus petit : "+M("x(x + 1) = "+n*(n+1))+".",
 [["a) Le plus petit des deux nombres",n],["b) Le plus grand des deux nombres",n+1],["c) Somme de leurs carrés",n*n+(n+1)*(n+1)]],
-["x² + x − "+n*(n+1)+" = 0 : cherche deux nombres de produit −"+n*(n+1)+" et de somme 1.","Garde la solution positive."],
+[M("x^2 + x - "+n*(n+1)+" = 0")+" : cherche deux nombres de produit −"+n*(n+1)+" et de somme 1.","Garde la solution positive."],
 M("x^2 + x - "+n*(n+1)+" = (x - "+n+")(x + "+(n+1)+") = 0")+" : "+M("x = "+n)+" (l'autre solution est négative). a) "+n+". b) "+(n+1)+". c) "+M(n+"^2 + "+(n+1)+"^2 = "+(n*n+(n+1)*(n+1)))+"."));},
 ()=>{const c=R.int(6,20),x=R.int(2,6),D=x*(2*c+x);
 return CXQ("carre",Pb("On agrandit un carré de "+c+" cm de côté en allongeant chaque côté de "+M("x")+" cm. Son aire augmente alors de "+D+" cm².",
@@ -1322,15 +1325,15 @@ PROB_EXTRA[id]=PROBS[id];
 Object.assign(HINTS_EXTRA,{
 eq1:"Même opération des deux côtés : les x d'un côté, les nombres de l'autre, puis on divise par le coefficient (avec son signe).",
 eqfrac:"Multiplie chaque terme des deux membres par le dénominateur commun ; un « − » devant une fraction porte sur tout son numérateur.",
-eqspec:"Si les x disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres. x = 0 est une vraie solution.",
+eqspec:"Si les \\(x\\) disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres. \\(x = 0\\) est une vraie solution.",
 formule:"La lettre cherchée est l'inconnue : on défait les opérations de l'extérieur vers l'intérieur, les mêmes des deux côtés.",
 probeq:"Choisis l'inconnue, traduis l'énoncé en équation, résous, puis vérifie la réponse dans l'énoncé.",
 eq2fact:"Ramène à « … = 0 », factorise, puis annule chaque facteur. Ne divise jamais par x.",
 eq2:"Un produit est nul si (et seulement si) l'un de ses facteurs est nul — mais seulement avec 0 de l'autre côté.",
 eq2disc:"Δ = b² − 4ac ; Δ > 0 : x = (−b ± √Δ) / 2a ; Δ = 0 : x = −b / 2a ; Δ < 0 : aucune solution.",
 probeq2:"Pose l'inconnue, écris l'équation, ramène à ax² + bx + c = 0, résous et garde les solutions qui ont un sens.",
-eq3:"Mets x (ou x²) en évidence, factorise ce qui reste, puis annule chaque facteur.",
-bicarre:"Pose X = x², résous en X, puis reviens à x : x² = X donne ±√X si X ≥ 0, rien si X < 0.",
+eq3:"Mets \\(x\\) (ou \\(x^2\\)) en évidence, factorise ce qui reste, puis annule chaque facteur.",
+bicarre:"Pose \\(X = x^2\\), résous en \\(X\\), puis reviens à \\(x\\) : \\(x^2 = X\\) donne \\(\\pm\\sqrt{X}\\) si \\(X \\ge 0\\), rien si \\(X < 0\\).",
 eqirr:"Isole la racine, élève au carré, résous, puis vérifie chaque solution dans l'équation de départ.",
 });
 if(typeof COMPS!=="undefined")Object.assign(COMPS,{

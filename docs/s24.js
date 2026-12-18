@@ -114,7 +114,7 @@ traps:[TR(2*s,"La diagonale n'est pas le double du côté : "+M("d^2 = c^2 + c^2
 ()=>{const[a,h,c]=trip(29);
 return Qv("Un triangle isocèle a deux côtés de "+M(c)+" cm et une base de "+M(2*a)+" cm. Calcule la hauteur relative à la base (en cm).",h,"La hauteur coupe la base en deux segments de "+M(a)+" cm : "+M("h^2 = "+c+"^2 - "+a+"^2 = "+h*h)+", donc "+M("h = "+h)+" cm.",
 {ctx:"isocele",fig:GF.isoH(2*a,c,{lb:2*a+" cm",ls:c+" cm",lh:"h"}),guide:[GS("La hauteur coupe la base en son milieu. Demi-base ?",a,M(2*a+" : 2 = "+a)+" cm."),GS(M("h^2 = "+c+"^2 - "+a+"^2")+" = ?",h*h,M(h*h)+"."),GS(M("h")+" = ?",h,M(h)+" cm.")],
-traps:[TR(c>2*a?Math.sqrt(c*c-4*a*a):NaN,"La hauteur coupe la base en deux : on utilise la demi-base "+M(a)+"."),TR(Math.sqrt(c*c+a*a),"Le côté "+M(c)+" est l'hypoténuse : on soustrait.")]});},
+traps:[TR(c>2*a?Math.sqrt(c*c-4*a*a):NaN,"Tu as pris la base entière : la hauteur coupe la base en deux, on utilise sa moitié."),TR(Math.sqrt(c*c+a*a),"Le côté "+M(c)+" est l'hypoténuse : on soustrait.")]});},
 ],
 2:[
 ()=>{const[a,b,c,d]=pk(QUAD);
@@ -394,7 +394,7 @@ traps:[TR((4*r**3/ 3+r*r*L)*Math.PI,"La partie cylindrique est plus courte : on 
 ()=>{const a=pk([6,8,10,12]),r=pk([1,2,3].filter((x)=>2*x<a)),V=a**3-Math.PI*r*r*a;
 return Qv("On perce un trou cylindrique de rayon "+M(r)+" cm de part en part dans un cube d'arête "+M(a)+" cm (perpendiculairement à une face). Calcule le volume restant (en cm³, arrondi à l'unité).",V,M(a+"^3 - \\pi \\cdot "+r+"^2 \\cdot "+a+" \\approx "+a**3+" - "+N(rd(Math.PI*r*r*a,0.01))+" \\approx "+N(rd(V,1)))+" cm³.",
 {round:1,ctx:"cubetrou",fig:FIG.cubeHole(a+" cm","r = "+r+" cm",r/ a),guide:[GS("Volume du cube ?",a**3,M(a**3)+" cm³."),GS("Volume du trou (au centième) ?",Math.PI*r*r*a,M("\\pi \\cdot "+r*r+" \\cdot "+a+" \\approx "+N(rd(Math.PI*r*r*a,0.01)))+" cm³.",0.01),GS("Volume restant (à l'unité) ?",V,M(N(rd(V,1)))+" cm³.",1)],
-traps:[TR(a**3-Math.PI*4*r*r*a,"Le rayon est "+M(r)+" : l'aire du disque est "+M("\\pi \\cdot "+r*r)+"."),TR(a**3,"Il faut retirer le volume du trou.")]});},
+traps:[TR(a**3-Math.PI*4*r*r*a,"Tu as pris le diamètre pour le rayon : le rayon est la moitié du diamètre."),TR(a**3,"Il faut retirer le volume du trou.")]});},
 ],
 3:[
 ()=>{const r=3*R.int(1,2),h=3*R.int(2,4),K=r*r*h/ 3+2*r**3/ 3;
@@ -485,7 +485,7 @@ return Object.assign(P(cx[1]+" "+pt("A",A)+", "+pt("B",B)+" et "+pt("C",C)+".",[
 ["Écarts de coordonnées au carré, additionnés : "+M("AB^2 = (x_B - x_A)^2 + (y_B - y_A)^2")+".","Compare le plus grand des trois carrés avec la somme des deux autres."],
 "a) "+M(ab)+" ; b) "+M(bc)+" ; c) "+M(ac)+" ; d) "+M(S[0]+" + "+S[1]+" = "+(S[0]+S[1])+(rect?" = ":" \\neq ")+S[2])+" : "+(rect?"oui, rectangle (réciproque de Pythagore)":"non, pas rectangle")+"."),{ctx:cx[0]});},
 ()=>{const n=R.int(2,7),a=n*n-1,b=2*n,c=n*n+1;
-return Object.assign(P("Les côtés d'un triangle mesurent "+M("n^2 - 1")+", "+M("2n")+" et "+M("n^2 + 1")+" (n entier, n ≥ 2). On prend "+M("n = "+n)+".",[["a) Le plus grand côté",c],["b) (n² − 1)² + (2n)² pour n = "+n,a*a+b*b],["c) (n² + 1)² pour n = "+n,c*c]],
+return Object.assign(P("Les côtés d'un triangle mesurent "+M("n^2 - 1")+", "+M("2n")+" et "+M("n^2 + 1")+" ("+M("n")+" entier, "+M("n \\ge 2")+"). On prend "+M("n = "+n)+".",[["a) Le plus grand côté",c],["b) "+M("(n^2 - 1)^2 + (2n)^2")+" pour "+M("n = "+n),a*a+b*b],["c) "+M("(n^2 + 1)^2")+" pour "+M("n = "+n),c*c]],
 ["Remplace n par "+n+".","Ces triangles sont toujours rectangles : vérifie en développant."],"a) "+M(c)+" ; b) "+M(a+"^2 + "+b+"^2 = "+a*a+" + "+b*b+" = "+(a*a+b*b))+" ; c) "+M(c+"^2 = "+c*c)+" : égalité, le triangle est rectangle."),{ctx:"formule"});},
 ()=>{const[p,q,s]=pk(TRIP.filter((t)=>t[2]<=25)),ks=[5,10,20].filter((z)=>s*z<=250&&Math.min(p,q)*z>=30),k=ks.length?pk(ks):10,a=p*k,b=q*k,d=s*k+pk([0,0,-2,-1,1,2,3]),ok=a*a+b*b===d*d?1:0,obj=pk([["Un menuisier vérifie un cadre de fenêtre","cm"],["Une maçonne vérifie l'angle d'une dalle","cm"],["Un jardinier vérifie le coin d'une plate-bande","cm"]]);
 return Object.assign(P(obj[0]+" : deux côtés mesurent "+M(a)+" "+obj[1]+" et "+M(b)+" "+obj[1]+", et la diagonale mesure "+M(d)+" "+obj[1]+".",[["a) Somme des carrés des deux côtés",a*a+b*b],["b) Carré de la diagonale",d*d],["c) L'angle est-il droit ? Tape 1 pour oui, 0 pour non.",ok]],
@@ -575,7 +575,7 @@ PROB_EXTRA[id]=PROBS[id];
 }
 Object.assign(HINTS_EXTRA,{
 pyth:"Repère l'hypoténuse (en face de l'angle droit). Hypoténuse² = somme des carrés des cathètes ; pour une cathète, on soustrait.",
-pythfig:"Cherche le triangle rectangle caché : diagonale d'un rectangle, hauteur d'un triangle isocèle (demi-base), diagonale d'un pavé (a² + b² + c²), hauteur d'une pyramide.",
+pythfig:"Cherche le triangle rectangle caché : diagonale d'un rectangle, hauteur d'un triangle isocèle (demi-base), diagonale d'un pavé (\\(a^2 + b^2 + c^2\\)), hauteur d'une pyramide.",
 pythrec:"Compare le carré du plus grand côté avec la somme des carrés des deux autres : égalité → rectangle ; sinon, pas rectangle.",
 vol:"Prisme et cylindre : V = aire de la base × hauteur. 1 L = 1 dm³ = 1000 cm³, 1 cL = 10 cm³.",
 volcone:"Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r². Agrandissement de rapport k : les aires sont multipliées par k², les volumes par k³.",

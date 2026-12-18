@@ -4,7 +4,7 @@ const{pk,nz,rnd,g2,den,N,NP,F,FS,sg,X,co,lin,linE,QN,QR,QX,QS,QSet,QP,GR,GX,GP,T
 
 reg([
 {id:"linfn",theme:"fa",label:"Fonctions linéaires",ex:"f(x) = ax",FR:[9,6],againFR:[10],g:LF,
-hint:"Une fonction linéaire s'écrit f(x) = ax : elle traduit une situation de proportionnalité (a = coefficient). a = f(x) ÷ x. Augmenter de t % : f(x) = (1 + t/100)x.",
+hint:"Une fonction linéaire s'écrit \\(f(x) = ax\\) : elle traduit une situation de proportionnalité (\\(a\\) = coefficient). \\(a = f(x) \\div x\\). Augmenter de \\(t\\,\\%\\) : \\(f(x) = \\left(1 + \\frac{t}{100}\\right)x\\).",
 comps:["Coefficient, image, antécédent","Pourcentages, droite par l'origine, proportionnalité","Linéarité, évolutions successives, linéaire et affine"],
 lesson:["Fonctions linéaires","Une fonction linéaire est une fonction de la forme \\(f(x) = ax\\) : elle modélise une situation de proportionnalité.",
 "Le coefficient \\(a\\) est le coefficient de proportionnalité : \\(a = \\frac{f(x)}{x}\\) pour \\(x \\neq 0\\). La représentation graphique est une droite qui passe par l'origine. Appliquer un pourcentage d'évolution de \\(t\\,\\%\\) est une fonction linéaire de coefficient \\(1 + \\frac{t}{100}\\) (hausse) ou \\(1 - \\frac{t}{100}\\) (baisse). Linéarité : \\(f(u + v) = f(u) + f(v)\\) et \\(f(ku) = kf(u)\\).",
@@ -25,7 +25,7 @@ lesson:["Le théorème de Thalès (triangles emboîtés)","Une parallèle à un 
 ["\\(AM = 3\\), \\(AB = 9\\), \\(BC = 12\\) : \\(MN = 12 \\times \\frac{3}{9} = 4\\).","\\(AM = 4\\) et \\(MB = 6\\) : \\(AB = 10\\), rapport \\(\\frac{4}{10}\\)."],
 "Les rapports comparent le petit triangle au grand : \\(\\frac{AM}{AB}\\), jamais \\(\\frac{AM}{MB}\\)."]},
 {id:"autodnb",theme:"no",label:"Automatismes du brevet (partie 1)",ex:"\\frac{2}{3} + \\frac{5}{6} \\times \\frac{3}{5}",FR:[9,0],g:AD,
-hint:"Sans calculatrice : priorités (puissances, puis × et ÷, puis + et −), fractions irréductibles, \\(10^p \\times 10^q = 10^{p+q}\\), t % de x = x × t/100, a² − b² = (a − b)(a + b).",
+hint:"Sans calculatrice : priorités (puissances, puis × et ÷, puis + et −), fractions irréductibles, \\(10^p \\times 10^q = 10^{p+q}\\), \\(t\\,\\%\\) de \\(x\\) = \\(x \\times \\frac{t}{100}\\), \\(a^2 - b^2 = (a - b)(a + b)\\).",
 comps:["Fractions, puissances de 10, pourcentages, Pythagore","Identités remarquables, probabilités, équations","Calculs enchaînés, évolutions successives, vitesse, image"],
 lesson:["Automatismes du brevet","La première partie du brevet (environ 20 minutes, sans calculatrice) teste des automatismes : il faut les reconnaître et calculer vite et juste.",
 "Priorités : parenthèses, puissances, × et ÷, puis + et −. Fractions : même dénominateur pour additionner ; on multiplie numérateurs et dénominateurs entre eux ; résultat irréductible. \\(10^p \\times 10^q = 10^{p + q}\\). Évolution de \\(t\\,\\%\\) : on multiplie par \\(1 \\pm \\frac{t}{100}\\) ; deux évolutions : on multiplie les coefficients. \\((a + b)^2 = a^2 + 2ab + b^2\\), \\(a^2 - b^2 = (a - b)(a + b)\\).",

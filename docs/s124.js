@@ -1,355 +1,924 @@
 
 
+indicesForme("ratden",{
+"carre":"Élève au carré le numérateur et le dénominateur séparément.",
+"coef-den":"Multiplie le numérateur et le dénominateur par la racine qui est au dénominateur.",
+"conj-simple":"Multiplie le numérateur et le dénominateur par la quantité conjuguée du dénominateur.",
+"fraction":"Multiplie le numérateur et le dénominateur par la racine du dénominateur, puis simplifie.",
+"simple":"Multiplie le numérateur et le dénominateur par la racine du dénominateur, puis simplifie.",
+"conj-coef":"Multiplie le numérateur et le dénominateur par la quantité conjuguée du dénominateur, puis simplifie.",
+"conjugue":"Multiplie le numérateur et le dénominateur par la quantité conjuguée du dénominateur.",
+"rectangle":"Longueur = aire ÷ largeur ; puis enlève la racine du dénominateur.",
+"somme":"Rends d'abord le premier terme rationnel, puis additionne les racines semblables.",
+"conj-racines":"Multiplie le numérateur et le dénominateur par la quantité conjuguée du dénominateur ; développe le numérateur.",
+"inverse-somme-rad":"Mets au même dénominateur : le produit des deux dénominateurs est une différence de carrés.",
+"largeur-exacte":"Largeur = aire ÷ longueur ; puis enlève la racine du dénominateur et simplifie.",
+"simplifier":"Simplifie d'abord les facteurs identiques, puis rends rationnel le dénominateur qui reste.",
+"somme-conj":"Mets au même dénominateur : le produit des deux dénominateurs est une différence de carrés.",
+},{seul:12});
+indicesForme("arith",{
+"div-eucl":"Combien de fois le diviseur tient-il dans le dividende ? Estime, puis vérifie avec le reste.",
+"irred":"Cherche le plus grand diviseur commun du numérateur et du dénominateur (décomposition en facteurs premiers).",
+"pgdc":"Décompose les deux nombres en facteurs premiers : le PGDC prend les facteurs communs, avec le plus petit exposant.",
+"ppmc":"Décompose les deux nombres en facteurs premiers : le PPMC prend tous les facteurs, avec le plus grand exposant.",
+"irred-grand":"Décompose numérateur et dénominateur en facteurs premiers, puis simplifie par les facteurs communs.",
+"pgdc-decomp":"Garde les facteurs premiers communs aux deux nombres, chacun avec le plus petit exposant.",
+"phares":"Les deux feux sont ensemble verts après un multiple commun des deux durées : lequel est le plus petit ?",
+"ppmc3":"Décompose les trois nombres : le PPMC prend tous les facteurs, chacun avec le plus grand exposant.",
+"pralines":"Le nombre de pralinés qui restent est le reste de la division euclidienne.",
+"bouquets":"Le nombre de bouquets divise à la fois le nombre de roses et celui de tulipes : c'est le plus grand diviseur commun.",
+"carrelage":"Le côté de la dalle divise les deux dimensions : c'est le plus grand diviseur commun.",
+"engrenage":"Les roues reviennent en position quand le même nombre de dents est passé : un multiple commun des deux nombres de dents.",
+"ppmc-decomp":"Prends tous les facteurs premiers des deux nombres, chacun avec le plus grand exposant.",
+"reste-kn":"Écris n avec le quotient et le reste donnés, remplace dans l'expression, puis sépare un multiple du diviseur et ce qui reste.",
+},{seul:12});
+indicesForme("fracper",{
+"calc-per":"Écris chaque nombre périodique en fraction, puis calcule.",
+"chiffre-n":"Trouve la période (division posée), puis la position du chiffre dans la période (reste de la division du rang par la longueur).",
+"periode":"Pose la division : la période se termine quand un reste revient ; compte les chiffres.",
+"per-pur":"Pose x = le nombre ; multiplie par 10 puissance (longueur de la période), puis soustrais x.",
+"calc-per2":"Écris chaque nombre périodique en fraction, puis respecte les priorités.",
+"chiffre-n2":"Trouve la période, puis la position du chiffre dans la période (reste de la division du rang par la longueur).",
+"per-entier":"Sépare la partie entière, écris la partie périodique en fraction, puis additionne.",
+"per-mixte":"Pose x = le nombre ; multiplie pour amener la partie non périodique avant la virgule, puis encore d'une période, et soustrais.",
+"calc-per3":"Écris chaque nombre périodique en fraction, puis respecte les priorités.",
+"comparer-per":"Écris les premiers chiffres après la virgule de chaque nombre, puis compare chiffre par chiffre.",
+"per-mixte3":"Pose x = le nombre ; multiplie pour amener la partie non périodique avant la virgule, puis encore d'une période, et soustrais.",
+"somme-chiffres":"Trouve la période, puis combien de périodes complètes et de chiffres en plus tiennent dans les premiers chiffres demandés.",
+},{seul:12});
+indicesForme("fracops",{
+"etagee-simple":"Calcule séparément le numérateur et le dénominateur, puis divise : diviser, c'est multiplier par l'inverse.",
+"puiss-frac":"Un exposant négatif inverse la fraction : commence par chaque puissance.",
+"quotient-parentheses":"Calcule d'abord la parenthèse (dénominateur commun), puis la division.",
+"etagee-double":"Commence par l'étage le plus bas et remonte.",
+"heritage":"Additionne d'abord les parts connues : la dernière personne reçoit ce qui reste de l'héritage entier.",
+"longue":"Priorités : d'abord les puissances et les parenthèses intérieures, puis les crochets.",
+"puiss-frac3":"Un exposant négatif inverse la fraction : calcule chaque puissance, puis le crochet.",
+},{seul:12});
+indicesForme("puiss",{
+"base-commune3":"Écris chaque nombre comme une puissance de 2 (un nombre décimal ou une fraction donne un exposant négatif).",
+},{seul:12});
+indicesForme("racprop",{
+"hyp-exacte":"Élève chaque côté au carré : (a√b)² = a²·b.",
+},{seul:12});
+indicesForme("sci",{
+"fois-plus":"« Combien de fois » : divise la grande grandeur par la petite, coefficients et puissances de 10 séparément.",
+"lumiere":"Temps = distance divisée par vitesse : divise les coefficients et les puissances de 10 séparément.",
+},{seul:12});
+indicesForme("demoalg",{
+"absurde-2":"Si un carré est pair, alors le nombre lui-même est pair : écris p = 2k et remplace.",
+"absurde-3":"Si un carré est multiple de 3, alors le nombre lui-même l'est : écris p = 3k et remplace.",
+"absurde-5":"Si un carré est multiple de 5, alors le nombre lui-même l'est : écris p = 5k et remplace.",
+"absurde-7":"Si un carré est multiple de 7, alors le nombre lui-même l'est : écris p = 7k et remplace.",
+},{seul:12});
+indicesForme("absval",{
+"calcul":"Calcule d'abord ce qui est à l'intérieur de chaque valeur absolue ; une valeur absolue est toujours positive.",
+"distance-inf":"\\(|x - a| \\le r\\) : \\(x\\) est à une distance au plus \\(r\\) de \\(a\\) ; trouve les deux bornes.",
+"eq-simple":"\\(|x - a| = r\\) : \\(x\\) est à la distance \\(r\\) de \\(a\\), d'un côté ou de l'autre ; deux cas.",
+"image":"Remplace \\(x\\), calcule l'intérieur, prends sa valeur absolue, puis termine le calcul.",
+"eq-lin":"L'intérieur vaut le nombre ou son opposé : écris les deux équations.",
+"impossible":"Isole d'abord la valeur absolue : peut-elle être négative ?",
+"inequation":"\\(|x - a| < r\\) : \\(x\\) est à une distance de \\(a\\) plus petite que \\(r\\) ; trouve les deux bornes.",
+"isoler":"Isole d'abord la valeur absolue (enlève, puis divise), puis écris les deux cas.",
+"preimage":"Résous \\(f(x)\\) = la valeur donnée : isole la valeur absolue, puis deux cas.",
+"abs-inverse":"\\(a\\) est le centre de l'intervalle, r la moitié de sa longueur.",
+"distance-sup":"Résous d'abord l'égalité (deux cas) ; « > » donne les \\(x\\) à l'extérieur des deux solutions.",
+"milieu":"Le nombre cherché est à la même distance de deux nombres : où se trouve-t-il ?",
+"plus-proche":"\\(x\\) est plus proche d'un nombre que de l'autre : le point à égale distance (le milieu) sépare les solutions.",
+"verif":"Écris les deux cas, résous chacun, puis vérifie : le membre de droite doit être positif.",
+},{seul:12});
+indicesForme("racinv",{
+"image-inv":"Remplace \\(x\\) par le nombre dans la fraction, puis simplifie.",
+"image-sqrt":"Remplace \\(x\\) par le nombre : calcule d'abord la racine.",
+"inv-lin":"Égale les deux expressions et multiplie par \\(x\\) : il reste une équation avec \\(x^2\\).",
+"preimage-inv":"Résous \\(f(x)\\) = la valeur donnée : multiplie par \\(x\\), puis isole \\(x\\).",
+"sqrt-const":"Élève les deux membres au carré, puis résous.",
+"inv-aff":"Égale les deux expressions et multiplie par \\(x\\) : une équation du 2e degré.",
+"preimage-sqrt":"Résous \\(f(x)\\) = la valeur donnée : isole la racine, puis élève au carré.",
+"sqrt-lin":"Élève au carré, résous, puis vérifie chaque solution : le membre de droite doit être positif.",
+"inv-aff2":"Égale les deux expressions et multiplie par \\(x\\) : une équation du 2e degré.",
+"inv-frac":"Isole d'abord la fraction, puis résous.",
+"inv-param":"Remplace les coordonnées de P pour trouver \\(a\\), puis calcule.",
+"sqrt-param":"Élève au carré, résous, puis vérifie chaque solution : le membre de droite doit être positif.",
+},{seul:12});
+indicesForme("domaine",{
+"frac":"Une fraction n'existe pas quand son dénominateur vaut 0 : quelle valeur de \\(x\\) l'annule ?",
+"frac-lin":"Une fraction n'existe pas quand son dénominateur vaut 0 : résous dénominateur = 0.",
+"inv-racine":"La racine exige un contenu positif ou nul, et le dénominateur ne doit pas valoir 0 : contenu strictement positif.",
+"racine":"Une racine carrée exige un contenu positif ou nul : résous l'inéquation.",
+"frac-carre":"Le dénominateur s'annule pour deux valeurs : factorise-le.",
+"frac-produit":"Le dénominateur s'annule quand l'un de ses facteurs s'annule.",
+"racine-frac":"Deux conditions : contenu de la racine positif ou nul, et dénominateur différent de 0.",
+"racine-neg":"Une racine carrée exige un contenu positif ou nul : attention au coefficient négatif en divisant.",
+"frac-tri":"Factorise le dénominateur (mise en évidence) : il s'annule pour deux valeurs.",
+"racine-frac2":"Deux conditions : contenu de la racine positif ou nul, et dénominateur différent de 0 (deux valeurs interdites).",
+"racine-tri-ext":"Le contenu de la racine doit être positif ou nul : factorise et étudie son signe.",
+"racine-tri-int":"Le contenu de la racine doit être positif ou nul : étudie le signe du produit (attention au « − » devant).",
+},{seul:12});
+indicesForme("fimg",{
+"lire-vocab":"Le point A a une abscisse et une ordonnée : l'image est l'ordonnée, la préimage est l'abscisse.",
+"nb-preimages":"Trace la droite horizontale à la hauteur du nombre : combien de fois coupe-t-elle la parabole ?",
+"image-racine":"Remplace \\(x\\) par le nombre, puis calcule la racine.",
+"lire-toutes-preimages":"Lis \\(f(0)\\), puis cherche tous les points de la courbe à cette hauteur (la parabole est symétrique).",
+"zeros-calcul":"Résous \\(f(x) = 0\\) : factorise le trinôme ou utilise le discriminant.",
+"axes-triangle":"Les zéros donnent les deux sommets sur l'axe horizontal, \\(f(0)\\) le troisième ; puis base et hauteur.",
+"compose":"Calcule d'abord l'image intérieure, puis applique \\(f\\) à ce résultat.",
+},{seul:12});
+indicesForme("graphefct",{
+"couples":"Une fonction donne au plus une image à chaque \\(x\\) : un tableau avec deux points de même abscisse ne convient pas.",
+"demi-cercle":"Isole \\(y^2\\) dans l'équation du cercle ; la moitié inférieure correspond aux \\(y\\) négatifs.",
+"quatre-courbes":"Trace des droites verticales : coupent-elles la courbe au plus une fois ?",
+"cercle-verticales":"Une droite verticale coupe le cercle si elle est entre les abscisses extrêmes : centre moins rayon et centre plus rayon.",
+"equations":"Pour chaque équation, isole y : obtiens-tu une seule valeur de y pour chaque \\(x\\) ?",
+"parabole-couchee":"Remplace \\(x\\) par la valeur donnée, puis résous en \\(y\\) (deux valeurs opposées).",
+"demi-cercle-domaine":"Le contenu de la racine doit être positif ou nul : résous l'inéquation.",
+"raccord":"En \\(x = 1\\), les deux expressions doivent donner la même valeur.",
+},{seul:12});
+indicesForme("lectgraph",{
+"max-local":"Repère le sommet de la « bosse », puis lis son abscisse.",
+"zero":"Les zéros sont les abscisses des points où la courbe coupe l'axe horizontal : prends le plus petit.",
+"decroissance":"Repère la partie où la courbe descend : lis les abscisses de ses extrémités.",
+"min-intervalle":"Regarde seulement la partie de la courbe sur l'intervalle : quel est son point le plus bas ?",
+"signe-graph":"Repère où la courbe est sous l'axe horizontal : lis les abscisses des points de coupure.",
+"symetrie":"La parabole est symétrique par rapport à son axe : l'autre point est aussi loin de l'axe, de l'autre côté.",
+"f-de-f":"Lis d'abord \\(f(0)\\) sur le graphique, puis lis l'image de ce nombre.",
+"f-sup-g":"Repère les points d'intersection, puis là où la courbe est sous la droite.",
+"variations":"Repère le sommet : de quel côté la courbe monte-t-elle ?",
+},{seul:12});
+indicesForme("tabval",{
+"location":"Prix = prix fixe + prix par heure × nombre d'heures : applique-le à chaque colonne.",
+"pente":"Entre deux colonnes, divise la variation de \\(f(x)\\) par la variation de \\(x\\).",
+"second-degre":"Calcule d'abord le carré, puis la multiplication, puis l'addition.",
+"ordonnee":"Calcule d'abord la pente entre deux colonnes ; \\(b\\) est l'image de 0.",
+"produit":"Remplace \\(x\\) dans chaque parenthèse, en gardant les parenthèses autour du nombre négatif.",
+"tableau-lu":"Pour chaque \\(x\\), monte (ou descends) jusqu'à la courbe et lis la hauteur.",
+"image-rat":"Calcule séparément le numérateur et le dénominateur, puis divise.",
+"prolonger":"Lis deux points exacts pour trouver la pente et l'ordonnée à l'origine, puis écris \\(f(x)\\).",
+"tableau-quad":"Remplace \\(x\\) par chaque valeur : tu obtiens deux équations en \\(a\\) et \\(c\\) ; soustrais-les.",
+},{seul:12});
+indicesForme("ineq",{
+"aucune-tous":"Développe et regroupe les \\(x\\) : s'ils disparaissent, l'inégalité qui reste est-elle toujours vraie ou toujours fausse ?",
+"ax-positif":"Divise par le coefficient de \\(x\\) ; il est positif : le sens ne change pas.",
+"verif":"Remplace \\(x\\) par le nombre : l'inégalité obtenue est-elle vraie ?",
+"x-plus-b":"Enlève le même nombre des deux côtés.",
+"deux-membres":"Regroupe les \\(x\\) d'un côté et les nombres de l'autre ; si tu divises par un nombre négatif, le sens change.",
+"double-negatif":"Fais la même opération sur les trois membres ; en divisant par un nombre négatif, les deux sens changent.",
+"erreur":"Regarde le moment où l'élève divise par un nombre négatif : qu'arrive-t-il au sens de l'inégalité ?",
+"fractions":"Multiplie tout par le dénominateur commun (positif : le sens ne change pas).",
+"offres":"Écris le prix de chaque formule en fonction du nombre d'entrées, puis l'inéquation qui dit que B est moins chère.",
+"parentheses":"Développe les deux membres, puis regroupe les \\(x\\) d'un côté.",
+"ineq-frac2":"Multiplie tout par le dénominateur commun (positif), en mettant les numérateurs entre parenthèses.",
+"ineq-param":"Les solutions sont « \\(x < \\ldots\\) » : il faut diviser par un nombre négatif ; trouve \\(m\\) pour que la borne soit la bonne.",
+},{seul:12});
+indicesForme("sys3",{
+"remonter":"Remplace les valeurs déjà trouvées dans l'équation, puis isole \\(x\\).",
+"triangle":"Commence par la dernière ligne (une seule inconnue), puis remonte.",
+"verif3":"Remplace les trois valeurs dans chaque équation : toutes doivent être vraies.",
+"cafeteria":"Une inconnue par prix : une équation par commande ; élimine une inconnue en combinant deux équations.",
+"chaine":"Exprime deux inconnues en fonction de la troisième avec les équations simples, puis remplace dans la première.",
+"fratrie":"Appelle \\(x\\) l'âge du plus jeune, exprime les deux autres en fonction de \\(x\\), puis écris la somme.",
+"gauss":"Élimine une inconnue en additionnant ou soustrayant deux équations, puis recommence.",
+"parabole":"Remplace chaque point dans \\(ax^2 + bx + c\\) : trois équations ; soustrais-en deux pour éliminer \\(c\\).",
+"somme":"Additionne les trois équations : tu obtiens la somme des trois inconnues.",
+"basket":"Une inconnue par sorte de panier : une équation pour le nombre de paniers, une pour les points, une pour la condition.",
+"gauss3":"Élimine une inconnue en combinant les équations deux à deux, puis résous le système de deux équations qui reste.",
+"nombre3":"Appelle les chiffres \\(a\\), \\(b\\) et \\(c\\) : traduis chaque phrase par une équation (le nombre vaut \\(100a + 10b + c\\)).",
+"parabole3":"Remplace chaque point dans \\(ax^2 + bx + c\\) : trois équations ; soustrais-en deux pour éliminer \\(c\\).",
+"placements":"Une inconnue par part : une équation pour le capital, une pour les intérêts, une pour la condition donnée.",
+},{seul:12});
+indicesForme("affzero",{
+"bougie":"Entièrement consumée : la hauteur vaut 0 ; résous \\(h(t) = 0\\).",
+"reservoir":"Vide : le volume vaut 0 ; résous \\(V(t) = 0\\).",
+"signe+":"Trouve le zéro de \\(f\\) ; la pente est positive : \\(f\\) est positive à droite du zéro.",
+"zero":"Le zéro est la valeur de \\(x\\) qui donne \\(f(x) = 0\\) : résous l'équation.",
+"fg":"Regroupe les \\(x\\) d'un côté et les nombres de l'autre ; attention au sens si tu divises par un nombre négatif.",
+"large":"Isole \\(x\\) ; « ≤ » : la borne est comprise.",
+"signe-":"Trouve le zéro de \\(f\\) ; la pente est négative : de quel côté du zéro \\(f\\) est-elle positive ?",
+"zerofrac":"Résous \\(f(x) = 0\\) : isole le terme en \\(x\\), puis divise par la fraction (multiplie par son inverse).",
+"develop":"Développe et réduis le membre de gauche, puis isole \\(x\\) (attention au signe du coefficient).",
+"trottinette":"Écris le prix de chaque formule en fonction du nombre de trajets, puis l'inéquation qui dit que A est moins chère.",
+"zero-frac2":"Résous \\(f(x) = 0\\) : multiplie tout par le dénominateur commun, en gardant les parenthèses.",
+"zero-param":"Un zéro annule \\(f\\) : remplace \\(x\\) par la valeur donnée et résous l'équation en \\(m\\).",
+},{seul:12});
+indicesForme("eqspec",{
+"impossible":"Regroupe les \\(x\\) d'un côté : ils disparaissent ; l'égalité qui reste est-elle vraie ?",
+"indeterminee":"Développe et regroupe les \\(x\\) : ils disparaissent ; l'égalité qui reste est-elle vraie ?",
+"parentheses":"Développe et réduis le membre de gauche : que reste-t-il des \\(x\\) ?",
+"xzero":"Regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
+"identite":"Développe le carré avec l'identité remarquable, puis compare les deux membres.",
+"param-aucune":"Développe et regroupe les \\(x\\) : aucune solution si le coefficient de \\(x\\) s'annule mais pas le reste.",
+"produits":"Développe les deux membres : les \\(x^2\\) s'éliminent.",
+"unique":"Développe, regroupe les \\(x\\) d'un côté et les nombres de l'autre.",
+"erreur":"L'égalité 0 = 0 est toujours vraie : quelles valeurs de \\(x\\) conviennent ?",
+"param-ab":"Développe : pour que tous les nombres soient solutions, les coefficients de \\(x\\) et les termes constants doivent être égaux.",
+"param-tous":"Développe et réduis : pour que tous les nombres soient solutions, les deux membres doivent être identiques.",
+"produits-unique":"Développe les deux membres : les \\(x^2\\) s'éliminent, il reste une équation du 1er degré.",
+},{seul:12});
+indicesForme("affine",{
+"expression":"Commence par la pente : variation de \\(f(x)\\) divisée par la variation de \\(x\\) entre les deux valeurs données.",
+"graphe":"Choisis deux points de la droite placés exactement sur le quadrillage : de combien monte-t-on quand on avance d'une unité ?",
+"pente-fraction":"Choisis deux points de la droite placés exactement sur le quadrillage, puis divise le déplacement vertical par le déplacement horizontal.",
+"expression-lue":"L'ordonnée à l'origine se lit là où la droite coupe l'axe vertical ; la pente, entre deux points du quadrillage.",
+"forfaits":"Écris le prix de chaque forfait en fonction du nombre de minutes, puis cherche quand ils sont égaux.",
+"parallele":"Deux droites parallèles ont la même pente ; le point donné permet ensuite de trouver l'ordonnée à l'origine.",
+"expression-fraction":"Lis d'abord la pente entre deux points du quadrillage ; l'ordonnée à l'origine se calcule ensuite avec un de ces points.",
+"perpendiculaire":"Si deux droites sont perpendiculaires, alors le produit de leurs pentes vaut -1 : commence par la pente cherchée.",
+"temperature":"Les deux correspondances données sont deux points de la droite : calcule d'abord la pente.",
+},{seul:12});
+indicesForme("eq1",{
+"lit-a":"Traite les lettres comme des nombres : isole d'abord le terme qui contient \\(x\\).",
+"lit-b":"Traite les lettres comme des nombres : commence par te débarrasser du facteur devant la parenthèse.",
+"lit-c":"Regroupe tous les termes en \\(x\\) du même côté, puis mets \\(x\\) en évidence.",
+"lit-d":"Développe la parenthèse, puis regroupe les termes en \\(x\\) d'un côté et mets \\(x\\) en évidence.",
+"lit-e":"Développe la parenthèse, puis regroupe les termes en \\(x\\) d'un côté et mets \\(x\\) en évidence.",
+"parametre":"Remplace \\(x\\) par la solution donnée : il reste une équation dont l'inconnue est \\(m\\).",
+},{seul:12});
+indicesForme("eqfrac",{
+"reservoir-frac":"Appelle v la capacité : la quantité ajoutée correspond à la différence entre les deux fractions de v.",
+"trois-fractions":"Multiplie chaque terme par le dénominateur commun ; mets des parenthèses autour des numérateurs à plusieurs termes.",
+},{seul:12});
+indicesForme("formule",{
+"erreur":"Pour isoler une lettre au dénominateur, multiplie d'abord les deux membres par cette lettre.",
+"energie-formule":"Isole d'abord le terme qui contient \\(h\\), puis divise par ce qui le multiplie.",
+"interets-formule":"Isole d'abord le carré, puis prends la racine carrée avant d'isoler \\(t\\).",
+"lentille":"Isole d'abord la fraction qui contient \\(q\\), puis mets les deux autres au même dénominateur.",
+"trapeze-formule":"Multiplie d'abord par 2, puis divise par \\(h\\) ; \\(c\\) se trouve ensuite dans la somme.",
+},{seul:12});
+indicesForme("probeq",{
+"ferme":"Appelle \\(x\\) le nombre de poules : exprime le nombre de lapins, puis le nombre de pattes.",
+"echange-pieces":"Appelle s la somme : écris le nombre de pièces avant et après l'échange ; leur différence est donnée.",
+},{seul:12});
+indicesForme("sysprob",{
+"chiffres3":"Appelle \\(d\\) le chiffre des dizaines et \\(u\\) celui des unités ; le nombre vaut \\(10d + u\\).",
+},{seul:12});
+indicesForme("distrib",{
+"deuxsimples":"Développe chaque produit séparément ; attention au signe devant le deuxième produit.",
+"dec-deux":"Développe chaque produit séparément ; le signe moins devant le deuxième produit change tous ses signes.",
+"deuxlettres":"Développe chaque produit séparément, puis regroupe les termes semblables (même lettre, même exposant).",
+"troisdev":"Développe les deux produits un par un, puis regroupe les termes en \\(x^2\\) et les termes en \\(x\\).",
+"epreuve-dev":"Développe le premier produit terme à terme ; pour le carré, utilise une identité remarquable avant de multiplier.",
+},{seul:12});
+indicesForme("factor",{
+"maximal":"Mets d'abord en évidence le facteur commun, puis regarde si ce qui reste est une identité remarquable.",
+"parenthese-max":"Mets la parenthèse commune en évidence, puis regarde si le facteur restant se factorise encore.",
+},{seul:12});
+indicesForme("idrem",{
+"carre-k":"Le terme central est leur double produit.",
+"completer-carre":"Écris le premier terme comme un carré, puis lis le double produit dans le terme en \\(x\\).",
+"idrem-lettres":"Développe chaque carré avec son identité remarquable ; attention au signe moins devant le deuxième.",
+"produit-identites":"Multiplie d'abord les deux premiers facteurs avec une identité remarquable : le résultat appelle à nouveau une identité.",
+},{seul:12});
+indicesForme("monomes",{
+"monome-quot2":"Calcule d'abord le carré du monôme (coefficient et exposants), puis le produit, puis simplifie la fraction.",
+},{seul:12});
+indicesForme("parenth",{
+"crochets3":"Commence par la parenthèse la plus intérieure, puis remonte ; un signe moins devant une parenthèse change tous ses signes.",
+"crochets-ab":"Commence par le crochet le plus intérieur, puis remonte ; un signe moins devant change tous les signes.",
+"erreur-etape":"Compare l'étape 1 à l'expression de départ : un signe moins devant une parenthèse change tous ses signes.",
+"oppose-frac":"Supprime les parenthèses en changeant les signes, puis regroupe les termes en \\(x\\) (dénominateur commun).",
+},{seul:12});
+indicesForme("reduire",{
+"decimaux":"Regroupe les termes en \\(x\\) entre eux et les nombres entre eux.",
+"a2b":"Deux termes sont semblables s'ils ont exactement les mêmes lettres avec les mêmes exposants.",
+"crochets3":"Commence par la parenthèse la plus intérieure, puis remonte ; un signe moins devant une parenthèse change tous ses signes.",
+"lettres-frac":"Regroupe les termes en \\(a^2b\\) et ceux en \\(ab^2\\), puis additionne les coefficients (dénominateur commun).",
+"reduire-valeur":"Réduis d'abord : \\(ba^2\\) et \\(a^2b\\) sont des termes semblables. Remplace ensuite.",
+},{seul:12});
+indicesForme("eqirr",{
+"coefficient":"Élève les deux membres au carré, puis résous ; vérifie que la solution convient dans l'équation de départ.",
+"isoler":"Isole d'abord la racine, puis élève au carré.",
+"negatif":"Une racine carrée peut-elle être négative ?",
+"simple":"Élève les deux membres au carré, puis résous.",
+"aucune-sol":"Isole d'abord la racine : que vaut-elle ? Une racine peut-elle avoir cette valeur ?",
+"carres-elimines":"Élève au carré : les \\(x^2\\) s'éliminent ; vérifie ensuite la solution dans l'équation de départ.",
+"deux-racines":"Deux racines égales : leurs contenus sont égaux (et positifs) ; vérifie la solution.",
+"parasite":"Élève au carré, résous l'équation du 2e degré, puis vérifie chaque solution : le membre de droite doit être positif.",
+"parasite-direct":"Élève au carré, résous l'équation du 2e degré, puis vérifie chaque solution : \\(x\\) doit être positif.",
+"coeff-parasite":"Élève au carré, résous l'équation du 2e degré, puis vérifie chaque solution dans l'équation de départ.",
+"deux-carres":"Élève au carré (attention au double produit à droite), isole la racine qui reste, puis élève à nouveau.",
+"erreur":"Vérifie chaque solution de l'élève dans l'équation de départ : une racine carrée ne peut pas égaler un nombre négatif.",
+"isoler-parasite":"Isole d'abord la racine, élève au carré, puis vérifie chaque solution.",
+"param-solution":"Remplace \\(x\\) par la solution donnée : il reste une équation en \\(a\\).",
+"rhs-negatif":"Élève au carré et résous ; puis vérifie : le membre de droite doit être positif.",
+},{seul:12});
+indicesForme("f2",{
+"ordonnee":"L'ordonnée à l'origine est \\(f(0)\\) : remplace \\(x\\) par 0.",
+"sommet-lu":"Le sommet est le point le plus haut ou le plus bas de la parabole : lis ses coordonnées.",
+"zeros-lus":"Les zéros sont les abscisses des points où la parabole coupe l'axe horizontal.",
+"axe-sym":"L'axe de symétrie passe au milieu des deux zéros.",
+"canonique-lue":"Lis le sommet \\((h\\,;\\,k)\\) et l'orientation (vers le haut : +, vers le bas : −), puis remplace dans l'expression.",
+"equation-a":"Divise d'abord par le facteur commun des coefficients, puis factorise ou utilise le discriminant.",
+"max":"La valeur maximale est atteinte au sommet : calcule son abscisse \\(-b \\div (2a)\\), puis \\(f\\) en ce point.",
+"min":"La valeur minimale est atteinte au sommet : calcule son abscisse \\(-b \\div (2a)\\), puis \\(f\\) en ce point.",
+"sommet-dev":"Abscisse du sommet : \\(-b \\div (2a)\\) ; puis calcule \\(f\\) en ce point.",
+"zeros":"Cherche deux nombres dont le produit est le terme constant et la somme l'opposé du coefficient de \\(x\\) (ou utilise le discriminant).",
+"a-sommet-point":"Lis le sommet et le point P, remplace dans \\(a(x - h)^2 + k\\) : il reste une équation en \\(a\\).",
+"a-zeros-f0":"Lis les zéros et l'ordonnée à l'origine, remplace \\(x\\) par 0 dans \\(a(x - x_1)(x - x_2)\\) : il reste une équation en \\(a\\).",
+"sommet-frac":"Abscisse du sommet : \\(-b \\div (2a)\\) (une fraction) ; puis calcule \\(f\\) en ce point.",
+"tangent-axe":"La parabole touche l'axe en un seul point : le discriminant est nul.",
+"zeros-sommet":"Écris la forme canonique avec le sommet et \\(a\\), puis résous \\(f(x) = 0\\).",
+},{seul:12});
+indicesForme("f2expr",{
+"canon-donne":"Forme canonique : \\(a(x - h)^2 + k\\), avec \\((h\\,;\\,k)\\) le sommet ; attention au signe de \\(h\\).",
+"fact-donne":"Forme factorisée : \\(a(x - x_1)(x - x_2)\\), avec les zéros ; attention aux signes.",
+"zero-double":"Un zéro double donne la forme \\(a(x - x_0)^2\\).",
+"graph-sommet":"Lis le sommet ; même ouverture que \\(y = -x^2\\) : \\(a\\) vaut −1 ; écris la forme canonique, puis développe.",
+"sommet-a":"Écris la forme canonique avec le sommet et \\(a\\), puis développe.",
+"sommet-a-f":"Écris la forme canonique avec le sommet et \\(a\\), puis calcule l'image demandée.",
+"sommet-point":"Écris \\(a(x - h)^2 + k\\) avec le sommet, puis remplace par les coordonnées de P pour trouver \\(a\\).",
+"zeros-a":"Écris la forme factorisée avec les zéros et \\(a\\), puis développe.",
+"zeros-frac":"Écris la forme factorisée avec les zéros et \\(a\\), puis développe (le coefficient peut absorber la fraction).",
+"zeros-ordonnee":"Écris \\(a(x - x_1)(x - x_2)\\) avec les zéros, puis utilise \\(f(0)\\) pour trouver \\(a\\).",
+"zeros-point":"Écris \\(a(x - x_1)(x - x_2)\\) avec les zéros, puis remplace par les coordonnées du point pour trouver \\(a\\).",
+"axe-point":"L'axe donne \\(-b \\div (2a)\\) ; l'ordonnée à l'origine donne \\(c\\) ; le point donne une dernière équation.",
+"sommet-zero":"Écris \\(a(x - h)^2 + k\\) avec le sommet, puis utilise le zéro donné pour trouver \\(a\\).",
+"trois-points":"Remplace chaque point dans \\(ax^2 + bx + c\\) : trois équations ; soustrais-en deux pour éliminer \\(c\\).",
+"zeros-extremum":"Le sommet est au milieu des zéros ; sa valeur est le minimum : écris la forme factorisée et trouve \\(a\\).",
+},{seul:12});
+indicesForme("f2trois",{
+"passe-par":"Remplace \\(x\\) par l'abscisse du point : obtiens-tu son ordonnée ?",
+"point-axe":"Le point est sur l'axe des \\(y\\) : remplace \\(x\\) par 0 dans l'équation.",
+"point-equation":"Remplace \\(x\\) et \\(y\\) par les coordonnées du point dans \\(y = ax^2 + bx + c\\).",
+"a-0-1":"Le point d'abscisse 0 donne \\(c\\) directement ; les deux autres donnent deux équations en \\(a\\) et \\(b\\).",
+"abonnes":"Remplace chaque année connue dans \\(ax^2 + bx + c\\) (\\(x = 0\\) donne \\(c\\)), trouve \\(a\\) et \\(b\\), puis calcule.",
+"b-0-1":"Le point d'abscisse 0 donne \\(c\\) ; les points d'abscisses 1 et −1 donnent deux équations : leur différence élimine \\(a\\).",
+"b-0-2":"Le point d'abscisse 0 donne \\(c\\) ; les deux autres donnent deux équations en \\(a\\) et \\(b\\).",
+"balle":"La hauteur au départ donne \\(c\\) ; les deux autres mesures donnent deux équations en \\(a\\) et \\(b\\).",
+"expr-0-1":"Le point d'abscisse 0 donne \\(c\\) ; les deux autres donnent deux équations en \\(a\\) et \\(b\\).",
+"expr-0-2":"Le point d'abscisse 0 donne \\(c\\) ; les deux autres donnent deux équations en \\(a\\) et \\(b\\).",
+"f2-0-1":"Trouve d'abord \\(a\\), \\(b\\) et \\(c\\) (le point d'abscisse 0 donne \\(c\\)), puis calcule.",
+"c-sans-0":"Écris trois équations ; soustrais-les deux à deux pour éliminer \\(c\\), puis trouve \\(a\\) et \\(b\\).",
+"expr-sans-0":"Écris trois équations ; soustrais-les deux à deux pour éliminer \\(c\\), puis trouve \\(a\\) et \\(b\\).",
+"sommet-3pts":"Deux points ont la même ordonnée : l'axe de symétrie passe à égale distance de leurs abscisses.",
+"v27-f2-val":"Écris trois équations avec les points, trouve \\(a\\), \\(b\\) et \\(c\\), puis calcule.",
+},{seul:12});
+indicesForme("inter",{
+"deux-droites-graphe":"Le point d'intersection est là où les deux droites se croisent : lis ses coordonnées.",
+"verif-commun":"Remplace les coordonnées du point dans les deux équations : les deux doivent être vraies.",
+"x2-droite":"Égale les deux expressions et résous ; un carré a deux racines opposées.",
+"delta":"Égale les deux expressions, ramène tout d'un côté, puis calcule le discriminant.",
+"deux-droites":"Égale les deux expressions de y, résous en \\(x\\), puis calcule y.",
+"general":"Égale les deux expressions, ramène tout d'un côté, puis résous l'équation du 2e degré.",
+"inter-frac":"Égale les deux expressions, ramène tout d'un côté, puis résous avec le discriminant.",
+"point":"Égale les deux expressions, résous, garde l'abscisse positive, puis calcule son ordonnée.",
+"point-droite":"Égale les deux expressions, résous, garde la plus grande abscisse, puis calcule son ordonnée.",
+"autre-point":"Le point donné te permet de trouver \\(p\\) ; puis égale les deux expressions pour trouver l'autre abscisse.",
+"coef-a":"Égale les deux expressions, ramène tout d'un côté : il n'y a pas de terme constant, mets \\(x\\) en évidence.",
+"distance":"Égale les deux expressions et résous : la distance horizontale est l'écart entre les deux abscisses.",
+"milieu-inter":"Égale les deux expressions et résous ; le milieu a pour coordonnées les moyennes de celles de A et B.",
+"tangente-h":"Un seul point commun : l'équation \\(f(x) = k\\) a un discriminant nul (ou \\(k\\) est la valeur du sommet).",
+},{seul:12});
+indicesForme("interpar",{
+"meme-a":"Égale les deux expressions : les \\(x^2\\) s'éliminent, il reste une équation du 1er degré.",
+"quelle-equation":"Les points communs ont la même ordonnée : égale les deux expressions et ramène tout d'un côté.",
+"symetriques":"Égale les deux expressions, puis isole \\(x^2\\).",
+"coef2":"Égale les deux expressions, ramène tout d'un côté, puis résous l'équation du 2e degré.",
+"hyperbole":"Égale les deux expressions et multiplie par \\(x\\) : une équation du 2e degré ; son discriminant donne le nombre de points.",
+"hyperbole-droite":"Égale les deux expressions et multiplie par \\(x\\) (\\(x \\ne 0\\)) : une équation du 2e degré.",
+"opposees":"Égale les deux expressions, ramène tout d'un côté, puis mets en évidence.",
+"paraboles-frac":"Égale les deux expressions, ramène tout d'un côté, puis résous avec le discriminant.",
+"point-sym":"Égale les deux expressions et isole \\(x^2\\) ; garde l'abscisse positive, puis calcule son ordonnée.",
+"canon-symetrie":"Écris les deux expressions sous forme canonique : les sommets sont l'un au-dessus de l'autre ; l'axe de symétrie est à égale distance des deux points.",
+"hyperbole-autre":"Le point donné te permet de trouver \\(a\\) ; puis égale les deux expressions pour trouver l'autre abscisse.",
+"hyperbole-param":"Égale les expressions et multiplie par \\(x\\) : une équation du 2e degré ; tangente si son discriminant est nul.",
+"hyperbole-point":"Égale les deux expressions et multiplie par \\(x\\) ; garde la bonne abscisse, puis calcule l'ordonnée.",
+"point-paraboles":"Égale les deux expressions, ramène tout d'un côté, résous, puis calcule l'ordonnée du point demandé.",
+},{seul:12});
+indicesForme("trinfact",{
+"carre-coef":"Le premier et le dernier terme sont des carrés : le terme en \\(x\\) est-il leur double produit ?",
+"double":"C'est un carré parfait : le terme en \\(x\\) est le double produit.",
+"unitaire":"Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de \\(x\\).",
+"zeros":"Cherche deux nombres dont le produit est le terme constant et la somme l'opposé du coefficient de \\(x\\).",
+"coef-a":"Mets d'abord −1 en évidence (ou cherche les zéros avec le discriminant), puis factorise.",
+"evidence-trinome":"Mets d'abord en évidence le facteur commun (avec son signe), puis factorise le trinôme qui reste.",
+"reconstruire":"Écris la forme factorisée \\(a(x - x_1)(x - x_2)\\), puis développe.",
+"zero-fraction":"Cherche les zéros avec le discriminant, puis écris \\(a(x - x_1)(x - x_2)\\).",
+"deux-fractions":"Cherche les zéros avec le discriminant, puis écris \\(a(x - x_1)(x - x_2)\\) ; le coefficient peut absorber les dénominateurs.",
+"deux-frac-zeros":"Cherche les zéros avec la formule, puis écris \\(a(x - x_1)(x - x_2)\\) ; le coefficient peut absorber les dénominateurs.",
+"discriminant":"Calcule le discriminant \\(b^2 - 4ac\\) : son signe donne le nombre de zéros.",
+"double-coef":"Mets d'abord en évidence le facteur commun, puis reconnais un carré parfait.",
+"zeros-point":"Écris \\(f(x) = a(x - x_1)(x - x_2)\\) avec les zéros, puis utilise la valeur donnée pour trouver \\(a\\).",
+},{seul:12});
+indicesForme("bicarre",{
+"evidence":"Mets \\(x^2\\) en évidence, puis utilise le produit nul.",
+"puissance4":"\\(x^4\\) est le carré de \\(x^2\\) : trouve d'abord \\(x^2\\), puis \\(x\\) (deux valeurs opposées).",
+"quatre":"Pose \\(t = x^2\\) : tu obtiens une équation du 2e degré en \\(t\\).",
+"aucune":"Pose \\(t = x^2\\) ; regarde le signe des solutions en \\(t\\) : un carré peut-il être négatif ?",
+"carre":"Pose \\(t = x^2\\) : l'équation en \\(t\\) est un carré parfait.",
+"produit":"Produit nul : résous chaque facteur ; un carré peut-il égaler un nombre négatif ?",
+"un-negatif":"Pose \\(t = x^2\\) ; une solution négative en \\(t\\) ne donne aucun \\(x\\).",
+"un-x-negatif":"Pose \\(t = x^2\\) ; une solution négative en \\(t\\) ne donne aucun \\(x\\).",
+"erreur":"L'élève a donné les solutions en \\(t\\) : il reste à revenir à \\(x\\) (\\(t = x^2\\), deux valeurs opposées).",
+"evidence-bicarre":"Mets \\(x\\) en évidence : il reste une équation bicarrée ; n'oublie pas \\(x = 0\\).",
+"fractions":"Pose \\(t = x^2\\) et résous avec le discriminant ; puis reviens à \\(x\\).",
+"racines":"Pose \\(t = x^2\\) ; puis \\(x\\) est la racine de \\(t\\) ou son opposé (valeurs exactes).",
+"substitution":"Pose \\(u\\) égal à la parenthèse : équation du 2e degré en \\(u\\) ; puis reviens à \\(x\\).",
+},{seul:12});
+indicesForme("ineqfrac",{
+"quot-frac":"Cherche les zéros du numérateur et du dénominateur, puis fais un tableau des signes (attention au coefficient négatif).",
+"carre-num":"Un carré est toujours positif ou nul : seul le signe du dénominateur décide ; attention au zéro du carré.",
+"comparer-1":"Ne multiplie pas par le dénominateur : soustrais 1 et mets au même dénominateur.",
+"trinome-quot":"Factorise numérateur et dénominateur (zéros de chaque trinôme), puis fais un tableau des signes.",
+},{seul:12});
+indicesForme("eq3",{
+"evidence":"Mets \\(x\\) en évidence, puis utilise le produit nul.",
+"produit":"Produit nul : résous chaque facteur ; le second est une différence de deux carrés.",
+"ramener":"Ramène tout d'un côté, mets en évidence, puis produit nul ; ne divise pas par \\(x\\).",
+"x2-evidence":"Mets \\(x^2\\) en évidence, puis utilise le produit nul.",
+"carre-parfait":"Mets \\(x\\) en évidence : il reste un carré parfait.",
+"facteur-positif":"Mets \\(x\\) en évidence : le facteur qui reste peut-il s'annuler ?",
+"trinome":"Mets \\(x\\) en évidence, puis factorise le trinôme qui reste.",
+"x2-ramener":"Ramène tout d'un côté et mets \\(x^2\\) en évidence ; ne divise pas par \\(x\\).",
+"erreur":"Diviser par \\(x\\) fait perdre une solution : laquelle ? Et l'autre racine du carré ?",
+"facteur-num":"Mets en évidence le facteur commun (nombre et x), puis factorise le trinôme qui reste.",
+"groupements":"Groupe les termes deux par deux et mets en évidence dans chaque groupe.",
+"racines":"Produit nul : résous chaque facteur ; un carré égal à un nombre positif a deux solutions opposées.",
+},{seul:12});
+indicesForme("f2formes",{
+"canon-dev":"Développe d'abord le carré, puis multiplie par le coefficient et ajoute la constante.",
+"canon-ordonnee":"L'ordonnée à l'origine est \\(f(0)\\) : remplace \\(x\\) par 0.",
+"fact-zeros":"Produit nul : chaque facteur entre parenthèses donne un zéro (attention aux signes).",
+"canon-image":"Isole le carré, puis prends la racine (deux cas) ; un carré peut-il être négatif ?",
+"dev-k-a":"Trouve \\(h = -b \\div (2a)\\), puis \\(k = f(h)\\).",
+"fact-k":"\\(h\\) est au milieu des zéros ; \\(k\\) est l'image de \\(h\\).",
+"fact-sommet":"L'abscisse du sommet est au milieu des zéros ; son ordonnée est l'image de cette abscisse.",
+"lire-k":"\\(h\\) est la moitié du coefficient de \\(x\\) (au signe près) ; \\(k = f(h)\\).",
+"canon-couple":"Mets a en évidence dans les termes en \\(x\\), complète le carré ; ou \\(h = -b \\div (2a)\\) et \\(k = f(h)\\).",
+"canon-frac":"\\(h\\) est la moitié du coefficient de \\(x\\) (au signe près) ; \\(k = f(h)\\).",
+"canon-zeros":"Résous \\(f(x) = 0\\) : isole le carré, puis prends la racine (deux cas).",
+"fact-dev":"Développe d'abord le produit des deux parenthèses, puis multiplie par le coefficient.",
+},{seul:12});
+indicesForme("eq2",{
+"carre-facteur":"Ne divise pas par la parenthèse commune : passe tout d'un côté et mets-la en évidence.",
+"construire-frac":"Si a et \\(b\\) sont solutions, alors l'équation peut s'écrire avec le produit \\((x - a)(x - b)\\) : n'oublie pas le coefficient devant \\(x^2\\).",
+"quotient-nul":"Un quotient est nul quand son numérateur est nul et son dénominateur ne l'est pas : vérifie chaque valeur trouvée.",
+},{seul:12});
+indicesForme("eq2disc",{
+"viete":"Le produit (ou la somme) des solutions se lit sur les coefficients de l'équation.",
+},{seul:12});
+indicesForme("probeq2",{
+"carre-agrandi":"Appelle \\(c\\) le côté : écris l'aire du grand carré moins l'aire du petit.",
+},{seul:12});
+indicesForme("ineqfrac",{
+"simple":"Ne multiplie pas par le dénominateur (son signe peut changer) : cherche le zéro du numérateur et la valeur interdite, puis fais un tableau de signes.",
+"numerateur-constant":"Le numérateur ne change jamais de signe : seul le signe du dénominateur compte (valeur interdite exclue).",
+"coef-negatif":"Fais le tableau de signes facteur par facteur : un coefficient négatif devant \\(x\\) renverse le signe de son facteur.",
+"comparer-k":"Ne multiplie pas par le dénominateur : soustrais le nombre des deux côtés, puis mets tout sur un même dénominateur.",
+"trois-facteurs":"Une ligne par facteur dans le tableau de signes ; la valeur interdite reste exclue de la solution.",
+"diff-carres":"Factorise d'abord le numérateur (différence de deux carrés), puis fais le tableau de signes avec la valeur interdite.",
+"cout-moyen":"Le nombre de pièces est positif : tu peux multiplier par lui sans changer le sens de l'inégalité.",
+"x-et-1sur-x":"Ne multiplie pas par \\(x\\) (son signe est inconnu) : passe tout du même côté et mets sur un même dénominateur.",
+"deux-fractions":"Ne fais pas de produit en croix (signes inconnus) : soustrais, mets au même dénominateur, puis tableau de signes.",
+},{seul:12});
+indicesForme("euclide",{
+"cathete":"Théorème d'Euclide : le carré d'une cathète vaut l'hypoténuse multipliée par la projection de cette cathète.",
+"hauteur":"Théorème de la hauteur : le carré de la hauteur vaut le produit des deux segments de l'hypoténuse.",
+"hypotenuse":"Théorème d'Euclide : le carré d'une cathète vaut l'hypoténuse multipliée par sa projection ; isole l'hypoténuse.",
+"projection":"Théorème d'Euclide : le carré d'une cathète vaut l'hypoténuse multipliée par sa projection ; isole la projection.",
+"h-aire":"Calcule l'aire de deux façons : avec les deux cathètes, puis avec l'hypoténuse et la hauteur.",
+"hauteur-segments":"Appelle \\(p\\) un segment : l'autre vaut l'hypoténuse moins \\(p\\) ; le théorème de la hauteur donne une équation du 2e degré.",
+"pyth-euclide":"Théorème d'Euclide pour la cathète, puis Pythagore pour l'autre côté.",
+"segment":"Théorème de la hauteur : le carré de la hauteur vaut le produit des deux segments.",
+"aire":"Trouve la hauteur avec le théorème de la hauteur, puis l'aire avec l'hypoténuse comme base.",
+"cathete-quad":"Appelle \\(p\\) la projection de la cathète : Euclide donne une équation du 2e degré en \\(p\\).",
+"e83":"Appelle les segments avec une inconnue, puis utilise le théorème de la hauteur.",
+"ecart":"Calcule l'hypoténuse (Pythagore), puis chaque segment avec le théorème d'Euclide.",
+"perimetre":"Additionne les segments pour l'hypoténuse, puis trouve chaque cathète avec le théorème d'Euclide.",
+},{seul:12});
+indicesForme("geocomb",{
+"carton":"La plus longue baguette est la grande diagonale : diagonale de la base, puis Pythagore avec la hauteur.",
+"losange":"Les diagonales d'un losange se coupent en leur milieu à angle droit : un triangle rectangle avec les demi-diagonales.",
+"toit":"La hauteur coupe la base en deux : trouve-la avec Pythagore, puis l'aire.",
+"tuyau":"Le tuyau le plus court est la hauteur relative à l'hypoténuse : calcule l'aire de deux façons.",
+"cerf-volant":"La diagonale perpendiculaire est coupée en deux : deux triangles rectangles, Pythagore dans chacun.",
+"cone":"Trouve la génératrice g avec Pythagore (rayon et hauteur), puis l'aire latérale.",
+"e82":"Chaque côté du losange est l'hypoténuse d'un triangle rectangle formé par deux demi-côtés du rectangle.",
+"trapeze":"La différence des bases se partage des deux côtés : un triangle rectangle donne la hauteur avec Pythagore.",
+"apotheme":"L'apothème est la hauteur d'une face : Pythagore dans le triangle formé par l'arête latérale et la moitié du côté de base.",
+"losange-aire":"Le côté vient du périmètre ; la demi-diagonale inconnue vient de Pythagore ; aire = produit des diagonales ÷ 2.",
+"pyth-thales":"Calcule le côté qui manque avec Pythagore, puis utilise les parallèles (Thalès) avec le rapport des côtés.",
+"trapeze-diag":"Trouve d'abord la hauteur (Pythagore dans un triangle de côté), puis la diagonale (Pythagore à nouveau).",
+},{seul:12});
+indicesForme("exactes",{
+"cote-aire":"Le côté est la racine de l'aire : simplifie la racine.",
+"demi-equi":"Le demi-triangle équilatéral : le plus petit côté est opposé à l'angle de 30°, il vaut la moitié de l'hypoténuse.",
+"diag-carre":"La diagonale coupe le carré en deux triangles rectangles isocèles : Pythagore.",
+"h-equi":"La hauteur coupe le triangle équilatéral en deux triangles rectangles : Pythagore avec la moitié du côté.",
+"aire-equi":"Calcule d'abord la hauteur (Pythagore avec la moitié du côté), puis l'aire.",
+"cote-depuis-h":"Dans un triangle équilatéral, la hauteur vaut le côté × √3 ÷ 2 : isole le côté.",
+"diag-rect":"La diagonale est l'hypoténuse d'un triangle rectangle : Pythagore.",
+"perim-diag":"La diagonale d'un carré vaut le côté × √2 : trouve le côté.",
+"carre-cercle-cote":"La diagonale du carré est un diamètre du cercle.",
+"carre-disque":"Le diamètre du disque est le côté du carré : aire du carré moins aire du disque.",
+"cube":"Calcule d'abord la diagonale d'une face, puis la diagonale de l'espace avec Pythagore.",
+"hexagone":"Calcule l'aire d'un triangle équilatéral (hauteur avec Pythagore), puis multiplie.",
+},{seul:12});
+indicesForme("droitesrem",{
+"inscrit":"Repère quelle lettre de la formule désigne l'hypoténuse : c'est le plus grand côté.",
+},{seul:12});
+indicesForme("pyth",{
+"rampe-sol":"Mets les deux longueurs dans la même unité ; la rampe est l'hypoténuse.",
+"jogging":"Le circuit triangulaire passe par une diagonale du terrain : calcule-la d'abord.",
+"repere-isocele":"Calcule les longueurs des côtés à partir des écarts entre les coordonnées.",
+"tyrolienne":"Dessine le triangle rectangle : un côté est l'écart de hauteur entre les poteaux, l'autre leur distance.",
+"echelle-glisse":"Calcule d'abord la hauteur atteinte par l'échelle avant qu'elle glisse.",
+"hauteur-angle-droit":"Calcule d'abord le troisième côté, puis écris l'aire de deux manières.",
+"repere-param":"Écris AB² avec les écarts entre les coordonnées : il reste une équation en \\(y\\).",
+},{seul:12});
+indicesForme("pythfig",{
+"armoire":"Calcule la diagonale du côté sur lequel l'armoire pivote : c'est la hauteur dont elle a besoin.",
+"hexagone":"La hauteur d'un triangle équilatéral le coupe en deux triangles rectangles.",
+"trapeze-rect":"Trace la hauteur depuis le sommet de la petite base : elle forme un triangle rectangle.",
+"chalet":"Le toit forme deux triangles rectangles : la demi-largeur de la façade est un côté de l'angle droit.",
+"pave-inconnue":"Calcule d'abord la diagonale de la base, puis utilise le triangle rectangle qui contient la grande diagonale.",
+},{seul:12});
+indicesForme("pythrec",{
+"test-choix":"Pour chaque triangle, compare le carré du plus grand côté à la somme des carrés des deux autres.",
+"trouverx":"Le plus grand côté est l'hypoténuse : écris l'égalité de Pythagore.",
+"sommet-droit":"Calcule les carrés des trois longueurs ; le sommet de l'angle droit est opposé au plus grand côté.",
+"perimetre-hyp":"Appelle \\(x\\) un côté de l'angle droit : l'autre vaut périmètre moins hypoténuse moins \\(x\\).",
+"pythrec-param":"Le plus grand côté est \\(x + 4\\) : écris l'égalité de Pythagore et développe.",
+"repere-k":"Rectangle en B : l'hypoténuse est le côté opposé à B. Écris l'égalité de Pythagore avec \\(k\\).",
+"triangle-obtus":"Compare le carré du plus grand côté à la somme des carrés des deux autres.",
+},{seul:12});
+indicesForme("simil",{
+"semblables-cotes":"Range les côtés de chaque triangle dans l'ordre croissant pour les associer.",
+"semblables-angles":"Calcule le troisième angle de chaque triangle pour associer les sommets qui se correspondent.",
+"semblables-emboites":"Les triangles ADE et ACB ont l'angle en A commun et un autre angle égal : associe les sommets dans cet ordre.",
+"volume-longueur":"Si les longueurs sont multipliées par un nombre, alors les volumes sont multipliés par le cube de ce nombre.",
+},{seul:12});
+indicesForme("thales",{
+"homme-ombre":"La personne et l'arbre sont verticaux, donc parallèles : écris l'égalité des rapports.",
+"papillon-dec":"Écris l'égalité des rapports de Thalès en partant du point d'intersection des deux droites.",
+"riviere":"Les droites parallèles donnent l'égalité des rapports de Thalès en partant de A.",
+"papillon-perimetre":"Trouve d'abord le rapport de réduction entre les triangles CDE et CAB.",
+"reciproque":"Compare les rapports AD/AB et AE/AC (calcule AB et AC d'abord).",
+"thales-eq2":"Écris l'égalité des rapports, puis fais le produit en croix : une équation du second degré apparaît.",
+},{seul:12});
+indicesForme("trigo",{
+"acos":"Les côtés connus sont l'adjacent et l'hypoténuse : quel rapport trigonométrique les relie ?",
+"asin":"Les côtés connus sont l'opposé et l'hypoténuse : quel rapport trigonométrique les relie ?",
+"atan":"Les côtés connus sont les deux cathètes : quel rapport trigonométrique les relie ?",
+"cerf-volant":"Fais un croquis : le fil est l'hypoténuse, la hauteur est opposée à l'angle avec le sol.",
+"cos-adj":"On connaît l'hypoténuse et on cherche l'adjacent : quel rapport les relie ?",
+"elevation":"Fais un croquis : la distance au sol est adjacente à l'angle, la hauteur lui est opposée.",
+"sin-opp":"On connaît l'hypoténuse et on cherche l'opposé : quel rapport les relie ?",
+"tan-opp":"On connaît l'adjacent et on cherche l'opposé : quel rapport les relie ?",
+"toboggan":"Fais un croquis : le toboggan est l'hypoténuse, la hauteur est opposée à l'angle avec le sol.",
+"comparer-pentes":"Une pente en % est la tangente de l'angle (× 100) : trouve l'angle de la route A pour comparer.",
+"depression":"Fais un croquis : l'angle de dépression se retrouve au bateau (angles alternes-internes) ; la falaise est opposée à cet angle.",
+"echelle":"Fais un croquis : l'échelle est l'hypoténuse, la distance au mur est adjacente à l'angle avec le sol.",
+"erreur":"Repère le côté cherché par rapport à l'angle : opposé ou adjacent ? Quel rapport l'élève aurait-il dû utiliser ?",
+"hyp":"On connaît l'opposé et on cherche l'hypoténuse : quel rapport les relie ?",
+"ombre":"Fais un croquis : l'arbre et son ombre sont les deux cathètes ; quel rapport les relie à l'angle ?",
+"panneau-route":"La pente donne tan de l'angle ; trouve l'angle, puis la hauteur avec la distance parcourue (hypoténuse).",
+"deux-pentes":"Calcule la montée de chaque tronçon (pente × distance horizontale), puis l'angle du trajet total.",
+"deux-visees":"Écris la hauteur de la tour avec tan de l'angle dans chacun des deux triangles rectangles, puis égale-les.",
+"perimetre-trig":"Calcule les deux cathètes avec le sinus et le cosinus de l'angle connu, puis additionne les trois côtés.",
+"rampe-norme":"La pente maximale donne le rapport hauteur ÷ distance horizontale : déduis la distance horizontale.",
+"route":"La montée et la distance horizontale sont les deux cathètes : utilise tan (mêmes unités !).",
+},{seul:12});
+indicesForme("trigexact",{
+"complementaire":"Deux angles complémentaires : le cosinus de l'un est le sinus de l'autre.",
+"cos45":"Les angles aigus d'un triangle rectangle isocèle mesurent 45° : utilise cos 45° avec l'hypoténuse.",
+"pente-30":"La pente en % est tan de l'angle, écrite en pourcentage.",
+"pente-45":"La pente en % est tan de l'angle, écrite en pourcentage.",
+"pente-60":"La pente en % est la tangente de l'angle, écrite en pourcentage.",
+"sin30":"On connaît l'hypoténuse et on cherche l'opposé : utilise le sinus de l'angle (valeur exacte).",
+"angle-pente":"La pente (en décimal) est tan de l'angle : utilise la fonction réciproque.",
+"calcul-exact":"Remplace chaque rapport par sa valeur exacte, puis élève au carré avant de multiplier.",
+"pythagore-trig":"Utilise \\(\\sin^2 + \\cos^2 = 1\\) ; l'angle est aigu, donc le cosinus est positif.",
+"sin60":"On connaît l'hypoténuse et on cherche l'opposé : utilise le sinus de l'angle (valeur exacte).",
+"aire-equi":"La hauteur est le côté multiplié par sin 60° ; puis aire = base × hauteur ÷ 2.",
+"denivele":"La pente (en décimal) multipliée par la distance horizontale donne la montée (mêmes unités).",
+"iso-120":"La hauteur issue du sommet coupe le triangle en deux triangles rectangles avec un angle de 60° au sommet.",
+"tan30":"On connaît l'adjacent et on cherche l'opposé : utilise tan de l'angle (valeur exacte).",
+"tan-par-cos":"Dessine un triangle rectangle qui a ce cosinus : calcule le côté opposé avec Pythagore, puis tan.",
+},{seul:12});
+indicesForme("trigrel",{
+"complement-simple":"Deux angles complémentaires : le cosinus de l'un est le sinus de l'autre.",
+"exacte":"Utilise \\(\\sin^2 + \\cos^2 = 1\\) ; l'angle est aigu, donc le sinus est positif.",
+"sin-vers-cos":"Utilise \\(\\sin^2 + \\cos^2 = 1\\) ; l'angle est aigu, donc le cosinus est positif.",
+"tan-quotient":"tan est le quotient du sinus par le cosinus.",
+"complement-calc":"Remplace \\(\\cos(90° - \\alpha)\\) par \\(\\sin \\alpha\\), puis calcule \\(\\cos \\alpha\\) avec \\(\\sin^2 + \\cos^2 = 1\\).",
+"cos-vers-sin":"Utilise \\(\\sin^2 + \\cos^2 = 1\\) ; l'angle est aigu, donc le sinus est positif.",
+"decimal":"Utilise \\(\\sin^2 + \\cos^2 = 1\\) : calcule d'abord le carré du sinus.",
+"sin-vers-tan":"Calcule d'abord le cosinus avec \\(\\sin^2 + \\cos^2 = 1\\), puis \\(\\tan = \\sin \\div \\cos\\).",
+"tan-vers-cos":"Dessine un triangle rectangle avec cet opposé et cet adjacent : calcule l'hypoténuse avec Pythagore.",
+"tan-vers-sin":"Dessine un triangle rectangle avec cet opposé et cet adjacent : calcule l'hypoténuse avec Pythagore.",
+"v27-trig-tri":"Dessine un triangle rectangle qui a ce cosinus : calcule le côté opposé avec Pythagore, puis la tangente.",
+"complementaire":"La tangente de l'angle complémentaire est \\(\\cos \\alpha \\div \\sin \\alpha\\) : calcule d'abord \\(\\cos \\alpha\\).",
+"simplifier":"Simplifie avant de calculer : \\(\\sin^2 + \\cos^2\\) vaut 1, et \\(\\tan \\alpha \\cdot \\cos \\alpha\\) vaut \\(\\sin \\alpha\\).",
+"somme-sin-cos":"Élève la somme au carré : \\(\\sin^2 + \\cos^2 = 1\\) donne le produit \\(\\sin \\alpha \\cdot \\cos \\alpha\\) ; puis sin et cos sont solutions d'une équation du 2e degré.",
+"tan-entier-cos":"Un \\(\\tan\\alpha\\) entier, c'est opposé ÷ adjacent avec un adjacent égal à 1 : calcule l'hypoténuse avec Pythagore.",
+"tan-entier-sin":"Un tan entier est un quotient opposé ÷ adjacent avec adjacent 1 : calcule l'hypoténuse avec Pythagore.",
+},{seul:12});
+indicesForme("angtri",{
+"exterieur":"L'angle extérieur et l'angle intérieur en C forment un angle plat ; ou : l'angle extérieur vaut la somme des deux autres angles.",
+"parallelogramme":"Deux angles consécutifs d'un parallélogramme sont supplémentaires.",
+"polygone":"Somme des angles d'un polygone à \\(n\\) côtés : \\((n - 2) \\times 180°\\) ; partage-la entre les angles égaux.",
+"sommet":"La somme des angles d'un triangle vaut 180° ; les deux angles à la base sont égaux.",
+"ecarts":"Appelle \\(x\\) le plus petit angle, écris les deux autres avec \\(x\\), puis la somme des angles.",
+"nb-cotes":"Calcule l'angle extérieur (180° moins l'angle) : les angles extérieurs font ensemble 360°.",
+"proportion":"Les 180° se partagent en parts proportionnelles : combien de parts en tout ?",
+"trapeze":"La somme des angles d'un quadrilatère vaut 360° ; deux angles sont droits.",
+"trois-egaux":"La somme des angles d'un quadrilatère vaut 360°.",
+"isocele-exterieur":"L'angle extérieur et l'angle intérieur en B sont supplémentaires ; les angles à la base sont égaux.",
+"polygone-rapport":"Angle intérieur + angle extérieur = 180° : trouve l'angle extérieur, puis combien en faut-il pour 360° ?",
+"polygone-somme":"Somme des angles = \\((n - 2) \\times 180°\\) : résous pour \\(n\\).",
+"quadri-equation":"La somme des angles d'un quadrilatère vaut 360° : additionne les expressions et résous.",
+},{seul:12});
+indicesForme("angles",{
+"trou-cercle":"OA et OB sont deux rayons : le triangle OAB est isocèle en O.",
+"trou-isocele":"Le triangle est isocèle : ses angles à la base sont égaux ; puis l'angle cherché et l'angle en B sont supplémentaires.",
+"trou-thales":"Le triangle inscrit dans un demi-cercle est rectangle ; OA = OC : un triangle isocèle apparaît.",
+"justif-hypothese":"Une figure qui « a l'air » ne prouve rien : que dit l'énoncé exactement sur le triangle ?",
+"justif-ordre":"Quel angle faut-il trouver d'abord ? Utilise le triangle isocèle formé par deux rayons.",
+"justif-propriete":"Deux angles inscrits qui interceptent le même arc : quelle propriété les relie ?",
+"justif-reciproque":"On part d'angles égaux pour conclure au parallélisme : c'est la réciproque de quelle propriété ?",
+"justif-erreur":"Repère le triangle isocèle formé par deux rayons, puis l'angle au centre ; où l'élève s'est-il trompé ?",
+"trapeze-x":"Deux angles du trapèze du même côté d'un côté oblique sont supplémentaires (bases parallèles) : écris l'équation.",
+},{seul:12});
+indicesForme("cercthales",{
+"rayon":"La tangente est perpendiculaire au rayon au point de contact : le triangle OTP est rectangle en T.",
+"tangente-angle":"La tangente est perpendiculaire au rayon (OT) : le triangle OPT est rectangle en T.",
+"circonscrit-hyp":"Si un triangle rectangle est inscrit dans un cercle, alors son hypoténuse est un diamètre.",
+"tangentes-angle":"Chaque tangente est perpendiculaire à son rayon : regarde le quadrilatère formé par P, T, O et T'.",
+"deux-tangentes":"Le triangle formé par O, P et un point de contact est rectangle au point de contact.",
+"e92":"Le triangle formé par O, P et un point de contact est rectangle au point de contact.",
+"rect-inscrit":"La diagonale d'un rectangle inscrit est un diamètre du cercle.",
+"thales-hauteur":"C est sur un cercle de diamètre [AB] : le triangle ABC est rectangle en C. Calcule d'abord le troisième côté.",
+},{seul:12});
 
 
-(function(){
-const{r6,N,Nk,A,T,u,Q,chf,pk,sh,g2,lcm,fr,fadd,fsub,fmul,fdiv,fv,ft,X,ul,who,tab,VF,hm,dur,fmt,svg,tx,ln,pg,grid}=RICHU;
-const sg=(v)=>(v<0?"("+N(v)+")":N(v));
-const PI=Math.PI;
+indicesForme("contrex",{
+"ce-cx":"Les contre-exemples sont les \\(x\\) pour lesquels l'inégalité est fausse : ramène tout d'un côté, factorise, puis étudie le signe.",
+"ce-cxx":"Les contre-exemples sont les \\(x\\) pour lesquels l'inégalité est fausse : ramène tout d'un côté, factorise, puis étudie le signe.",
+"ce-x3":"Les contre-exemples sont les \\(x\\) pour lesquels l'inégalité est fausse : ramène tout d'un côté, factorise, puis étudie le signe.",
+"compter-ce-2n21":"Calcule l'expression pour chaque entier de l'intervalle et teste si le résultat est premier.",
+"compter-ce-3n2":"Calcule l'expression pour chaque entier de l'intervalle et teste si le résultat est premier.",
+"compter-ce-n22":"Calcule l'expression pour chaque entier de l'intervalle et teste si le résultat est premier.",
+"compter-ce-n2n1":"Calcule l'expression pour chaque entier de l'intervalle et teste si le résultat est premier.",
+"existe-3":"Appelle le plus petit nombre avec une lettre, écris les suivants, puis l'équation de la somme : la solution convient-elle (entier, parité) ?",
+"existe-4":"Appelle le plus petit nombre \\(n\\), écris les suivants, puis l'équation de la somme : la solution est-elle un entier ?",
+"existe-5":"Appelle le plus petit nombre avec une lettre, écris les suivants, puis l'équation de la somme : la solution convient-elle (entier, parité) ?",
+"lequel-contre":"Un contre-exemple respecte les conditions de l'affirmation (deux nombres premiers) mais donne un résultat qui la contredit.",
+"lequel-pair4":"Un contre-exemple vérifie la condition « si … » mais pas la conclusion « alors … ».",
+"lequel-sq":"Un contre-exemple vérifie la condition « si … » mais pas la conclusion « alors … » : pense aux nombres négatifs.",
+"lesquelles-fausses":"Pour chaque conjecture, cherche un seul entier qui la contredit ; essaie de petites valeurs.",
+"m-consecutifs":"Écris la somme de \\(m\\) entiers consécutifs à partir de \\(n\\) : quand est-elle un multiple de \\(m\\) ? Teste de petites valeurs de \\(m\\).",
+"multiple-produit":"Quel est le plus petit multiple commun des deux nombres ? Est-il un multiple du produit ?",
+"premier-n2n1":"Teste \\(n = 0, 1, 2\\ldots\\) ; une valeur particulière rend l'expression divisible par son terme constant.",
+"si-premier-2p1":"Teste les nombres premiers dans l'ordre, à partir de 2, jusqu'à ce que le résultat ne soit pas premier.",
+"si-premier-4p1":"Teste les nombres premiers dans l'ordre, à partir de 2, jusqu'à ce que le résultat ne soit pas premier.",
+"si-premier-6p1":"Teste les nombres premiers dans l'ordre, à partir de 2, jusqu'à ce que le résultat ne soit pas premier.",
+},{seul:12});
+indicesForme("ensembles",{
+"classer2":"Simplifie d'abord chaque nombre (racines, fractions, périodiques) : lesquels s'écrivent comme une fraction ?",
+"classer":"Simplifie d'abord chaque nombre (racines, fractions) : lesquels sont des entiers relatifs ?",
+"complement":"Le complémentaire contient tous les réels qui ne sont pas dans l'intervalle : attention à la borne, incluse d'un côté, exclue de l'autre.",
+"compte-ferme":"Les deux bornes sont comprises : compte les entiers de la borne de gauche à celle de droite, sans oublier 0.",
+"compte-ouvert":"Les bornes sont exclues : compte seulement les entiers strictement entre les deux, sans oublier 0.",
+"difference":"Dessine les deux intervalles sur une droite : enlève de A la partie qui est dans B (attention aux bornes).",
+"distance":"Une distance à un nombre plus petite que \\(r\\) : \\(x\\) est entre ce nombre moins r et ce nombre plus \\(r\\).",
+"double-ineq":"Divise les trois membres par le coefficient de \\(x\\) (positif : le sens ne change pas).",
+"ecrire-int":"Inégalités strictes : les bornes sont exclues, le crochet est tourné vers l'extérieur.",
+"inter-compte":"Trouve d'abord l'intersection (partie commune), puis compte ses entiers en tenant compte des bornes.",
+"inter-infini":"Trouve d'abord l'intersection, puis compte ses entiers en tenant compte des bornes exclues.",
+"inter":"L'intersection est la partie commune : prends la plus grande des bornes de gauche et la plus petite des bornes de droite.",
+"inter-param":"Écris l'intersection en fonction de \\(a\\), puis compte ses entiers : il en faut exactement le nombre voulu.",
+"plus-grand-entier":"Regarde la borne de droite : est-elle comprise ou exclue ?",
+"plus-petit-entier":"Regarde la borne de gauche : est-elle comprise ou exclue ?",
+"venn-deux":"Fais un diagramme : combien ont au moins un des deux ? Compare avec la somme des deux groupes.",
+"venn":"Fais un diagramme : ceux qui parlent les deux langues sont comptés dans les deux groupes.",
+},{seul:12});
+indicesForme("factor2",{
+"aire-rect":"Factorise l'aire : l'autre facteur est la longueur. Puis écris le périmètre.",
+"carre-parfait":"Mets d'abord en évidence le facteur numérique commun, puis reconnais un carré parfait.",
+"carre-parfait-simple":"Le premier et le dernier terme sont des carrés : l'autre terme est-il leur double produit ?",
+"diff-carres-binomes":"C'est une différence de deux carrés de binômes : factorise avec \\(a^2 - b^2 = (a - b)(a + b)\\), puis réduis chaque facteur.",
+"diff-carres-bloc":"La parenthèse au carré joue le rôle de \\(a\\) : c'est une différence de deux carrés.",
+"diff-carres":"Mets d'abord en évidence le facteur numérique commun, puis reconnais une différence de deux carrés.",
+"diff-carres-simple":"C'est une différence de deux carrés : \\(a^2 - b^2 = (a - b)(a + b)\\).",
+"evidence-carre":"Mets d'abord en évidence le facteur commun, puis regarde ce qui reste : un carré parfait ?",
+"evidence-puis-diff":"Mets d'abord en évidence le facteur commun, puis regarde ce qui reste : une différence de deux carrés ?",
+"groupement":"Groupe les termes deux par deux et mets en évidence dans chaque groupe : un facteur commun apparaît.",
+"groupement-identite":"Factorise chaque paire séparément (identité remarquable d'un côté, mise en évidence de l'autre) : un facteur commun apparaît.",
+"groupement-param":"Factorise les deux premiers termes : le facteur commun doit aussi apparaître dans les deux derniers.",
+"groupement-somme":"Groupe les termes deux par deux et mets en évidence dans chaque groupe : un facteur commun apparaît.",
+"mise-en-evidence":"Cherche le plus grand facteur commun aux deux termes (nombre et lettre).",
+"non-unitaire":"Cherche les zéros du trinôme (discriminant), puis écris \\(a(x - x_1)(x - x_2)\\).",
+"somme-produit":"Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de \\(x\\).",
+"x4":"\\(x^4\\) est le carré de \\(x^2\\) : c'est une différence de deux carrés ; un des facteurs se factorise encore.",
+"zeros-poly":"Écris P sous forme factorisée avec ses trois zéros, puis cherche le terme constant.",
+},{seul:12});
+indicesForme("implication",{
+"ce-reciproque":"Écris la réciproque, puis cherche le plus petit entier qui vérifie sa condition sans vérifier sa conclusion.",
+"compte-mult6":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"compte-pair-carre":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"compte-produit-nul":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"compte-pythagore":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"compte-somme-xy":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"compte-termine-0":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"compte-xcx":"Une implication et sa contraposée ont toujours la même valeur : il suffit d'étudier l'implication et sa réciproque.",
+"contraposee-c2":"Un entier impair s'écrit 2k + 1 : calcule son carré et montre qu'il a la même forme.",
+"contraposee-c3a":"Un entier qui n'est pas un multiple de 3 s'écrit 3k + 1 ou 3k + 2 : calcule le carré dans chaque cas.",
+"contraposee-c3b":"Un entier qui n'est pas un multiple de 3 s'écrit 3k + 1 ou 3k + 2 : calcule le carré dans chaque cas.",
+"multiples-ab":"Teste chaque sens : un multiple de l'un est-il toujours un multiple de l'autre ? Cherche un contre-exemple.",
+"negation-et":"L'énoncé « A et B » est faux dès qu'une des deux conditions est fausse : compte plutôt ceux où il est vrai.",
+"negation-ou":"L'énoncé « A ou B » est faux seulement si les deux conditions sont fausses.",
+"negation-si3":"« Si …, alors … » est faux seulement quand la condition est vraie et la conséquence fausse.",
+"negation-si":"« Si …, alors … » est faux seulement quand la condition est vraie et la conséquence fausse.",
+"reconnaitre-contra":"La contraposée de « si P, alors Q » est « si non Q, alors non P » : nie les deux et échange-les.",
+"reconnaitre-rec":"La réciproque de « si P, alors Q » est « si Q, alors P » : on échange seulement.",
+"reels-abs":"Traduis la condition avec la valeur absolue en encadrement, puis compare les deux ensembles.",
+"reels-inv":"Teste chaque sens ; pense aux nombres négatifs pour l'inverse.",
+"reels-x2c":"Teste chaque sens ; pense aux nombres négatifs pour le carré.",
+"reels-x2cx":"Résous la première inégalité (ramène tout d'un côté, factorise), puis compare les deux ensembles.",
+"reels-x2lt":"Teste chaque sens ; pense aux nombres négatifs pour le carré.",
+"reels-x3":"La fonction cube est croissante sur tous les réels : que peut-on en déduire pour les deux sens ?",
+"sens-carre-losange":"Teste chaque sens : tout carré est-il un losange ? Tout losange est-il un carré ?",
+"sens-mult4-termine4":"Teste chaque sens avec des exemples : cherche un contre-exemple pour chaque implication.",
+"sens-mult6":"Teste chaque sens : être multiple de 6, est-ce la même chose qu'être pair et multiple de 3 ?",
+"sens-plus-grand":"Teste chaque sens ; pense aux nombres négatifs pour le carré.",
+"sens-produit-nul":"Teste chaque sens : un produit nul a-t-il toujours un facteur nul ? Et l'inverse ?",
+"sens-pythagore":"Le théorème de Pythagore donne un sens, sa réciproque l'autre : sont-ils vrais tous les deux ?",
+"vie-astronautes":"D'une phrase « si …, alors … », on conclut la conséquence quand la condition est vraie, et la négation de la condition quand la conséquence est fausse.",
+"vie-batterie":"D'une phrase « si …, alors … », on conclut la conséquence quand la condition est vraie, et la négation de la condition quand la conséquence est fausse.",
+"vie-jazz":"D'une phrase « si …, alors … », on conclut la conséquence quand la condition est vraie, et la négation de la condition quand la conséquence est fausse.",
+"vie-parapluie":"D'une phrase « si …, alors … », on conclut la conséquence quand la condition est vraie, et la négation de la condition quand la conséquence est fausse.",
+"vie-vitrine":"D'une phrase « si …, alors … », on conclut la conséquence quand la condition est vraie, et la négation de la condition quand la conséquence est fausse.",
+},{seul:12});
+indicesForme("ineq2",{
+"carre-borne":"Ramène tout d'un côté et factorise ; attention, les nombres négatifs ont aussi de grands carrés.",
+"carre-parfait":"C'est un carré : peut-il être strictement négatif ?",
+"coef-a":"Trouve les zéros ; a est négatif : le trinôme est négatif à l'extérieur des zéros.",
+"compte-entiers":"Résous d'abord l'inéquation (zéros et signe), puis compte les entiers de l'intervalle obtenu.",
+"delta-negatif":"Calcule le discriminant : s'il est négatif, le trinôme garde toujours le signe de \\(a\\).",
+"diff-carres":"Factorise (différence de deux carrés), puis fais un tableau des signes.",
+"erreur":"Prendre la racine oublie les nombres négatifs : ramène tout d'un côté et factorise.",
+"facteurs-donnes":"Fais un tableau des signes avec les deux zéros ; le coefficient de \\(x^2\\) est positif : signe à l'extérieur des zéros ?",
+"f-g":"Ramène tout d'un côté : étudie le signe de \\(f(x) - g(x)\\).",
+"produit":"Les zéros se lisent sur les facteurs ; fais un tableau des signes.",
+"produit-signe":"Un carré est toujours positif ou nul : étudie le signe des autres facteurs, sans oublier le zéro du carré.",
+"rectangle":"Exprime l'autre côté avec le demi-périmètre, écris l'aire en fonction de \\(x\\), puis l'inéquation.",
+"signe-point":"Le trinôme a le signe de \\(a\\) à l'extérieur des zéros, le signe contraire entre eux : où est le nombre ?",
+"toujours-vrai":"Toujours négatif : a est négatif et le trinôme n'a pas de zéro ; que doit valoir le discriminant ?",
+"trinome-simple":"Trouve les zéros du trinôme, puis utilise le signe de \\(a\\) à l'extérieur des zéros.",
+"zeros-donnes":"Le trinôme a le signe de \\(a\\) à l'extérieur des zéros, le signe contraire entre eux.",
+},{seul:12});
+indicesForme("modaff",{
+"abonnement":"Écris le prix avec et sans abonnement en fonction du nombre d'entrées, puis l'inéquation.",
+"benefice":"Écris le bénéfice : ce que rapporte chaque objet (vente moins coût) fois le nombre d'objets, moins les frais fixes.",
+"bougie":"Calcule de combien la bougie raccourcit par heure, puis sa hauteur au départ ; écris \\(h(t)\\), puis résous.",
+"cartes":"Entre les deux commandes, la part fixe ne change pas : de combien le prix augmente-t-il pour les unités en plus ?",
+"expr-deux-points":"Calcule le prix par unité avec la différence entre les deux commandes, puis la part fixe.",
+"expr-km":"Le coût = partie fixe + prix par km × nombre de km.",
+"expr-seance":"Le coût = partie fixe + prix par séance × nombre de séances.",
+"forfait":"Le prix = partie fixe + prix par unité × nombre d'unités.",
+"location":"Écris le prix de chaque offre en fonction du nombre de km, puis compare (égalité, puis inéquation).",
+"musique":"Le prix = inscription + prix par leçon × nombre de leçons.",
+"piscine":"Le prix = abonnement + prix par entrée × nombre d'entrées.",
+"reservoir":"Écris la quantité restante en fonction des km parcourus (consommation par km), puis résous.",
+"taxi":"Enlève la prise en charge de la somme disponible : combien de km le reste paie-t-il ? (km entiers)",
+"velos":"Entre les deux durées, la part fixe ne change pas : de combien le prix augmente-t-il pour les heures en plus ?",
+},{seul:12});
+indicesForme("morceaux",{
+"absmorceaux":"Pour ces valeurs de \\(x\\), l'intérieur de la valeur absolue est-il positif ou négatif ? Teste avec un exemple.",
+"choix-branche":"Compare la valeur de \\(x\\) à la frontière pour savoir quelle ligne utiliser.",
+"continuite2":"À chaque frontière, les deux expressions voisines doivent donner la même valeur : deux équations.",
+"continuite":"Continu à la frontière : les deux expressions doivent donner la même valeur en ce point.",
+"deux-affines":"Résous l'équation avec chaque expression, puis garde seulement les solutions qui sont dans le bon intervalle.",
+"equation":"Résous l'équation avec chaque expression, puis garde seulement les solutions qui sont dans le bon intervalle.",
+"fof":"Calcule d'abord l'image intérieure, puis applique \\(f\\) à ce résultat (en choisissant à nouveau la bonne branche).",
+"image-branche":"Compare la valeur de \\(x\\) à la frontière pour choisir la bonne expression, puis calcule.",
+"image":"Compare la valeur de \\(x\\) à la frontière (attention à « ≤ » ou « < ») pour choisir la bonne expression.",
+"lecture":"Repère la valeur de \\(x\\) sur l'axe horizontal : sur quelle partie de la courbe tombes-tu ?",
+"somme-images":"Pour chaque valeur de \\(x\\), choisis d'abord la bonne branche, puis calcule.",
+"tarif-forfait":"Les premières unités sont dans le forfait : combien d'unités supplémentaires faut-il payer ?",
+"tarifinv-parking":"Enlève d'abord le forfait du montant payé : combien d'heures supplémentaires le reste paie-t-il ?",
+"tarifinv-taxi":"Enlève d'abord le forfait du montant payé : combien de kilomètres supplémentaires le reste paie-t-il ?",
+"tarif-parking":"Les premières heures sont dans le forfait : combien d'heures supplémentaires faut-il payer ?",
+"tarif-taxi":"Les premiers kilomètres sont dans le forfait : combien de kilomètres supplémentaires faut-il payer ?",
+"tarif-velo":"Les premières heures sont dans le forfait : combien d'heures supplémentaires faut-il payer ?",
+"trois-morceaux":"Résous l'équation avec chaque expression, puis garde seulement les solutions qui sont dans le bon intervalle.",
+},{seul:12});
+indicesForme("optim",{
+"abscisse":"L'abscisse du sommet est \\(-b \\div (2a)\\).",
+"benefice":"Le bénéfice est maximal au sommet de la parabole : calcule son abscisse \\(-b \\div (2a)\\).",
+"canon-param":"L'abscisse du sommet \\(-b \\div (2a)\\) donne \\(b\\) ; la valeur du maximum donne ensuite \\(c\\).",
+"cout":"Le coût est minimal au sommet de la parabole : calcule son abscisse \\(-b \\div (2a)\\).",
+"jet":"Trouve l'abscisse du sommet \\(-b \\div (2a)\\), puis calcule la hauteur en ce point.",
+"max-ou-min":"Regarde le signe du coefficient de \\(x^2\\) : parabole tournée vers le haut ou vers le bas ?",
+"nombres":"Si l'un des nombres est \\(x\\), l'autre est la somme moins \\(x\\) : écris le produit, puis cherche son sommet.",
+"prix":"Appelle \\(x\\) le nombre de baisses : écris le prix et le nombre de joueurs en fonction de \\(x\\), puis la recette.",
+"produit-somme":"Si l'un des nombres est \\(x\\), l'autre est la somme moins \\(x\\) : écris le produit, puis cherche son sommet.",
+"recette":"La recette est maximale au sommet de la parabole : calcule son abscisse \\(-b \\div (2a)\\).",
+"rect":"Exprime l'autre côté avec la barrière restante (pas de barrière contre la façade), écris l'aire, puis cherche son sommet.",
+"rect-mur":"Exprime la longueur avec le grillage restant (deux largeurs seulement), écris l'aire en fonction de \\(x\\), puis cherche son sommet.",
+"valeur-ext":"Trouve l'abscisse du sommet \\(-b \\div (2a)\\), puis calcule \\(f\\) en ce point.",
+"valeur-frac":"Trouve l'abscisse du sommet \\(-b \\div (2a)\\) (une fraction), puis calcule \\(f\\) en ce point.",
+"valeur-sommet":"Remplace \\(x\\) par l'abscisse du sommet dans l'expression.",
+"verger":"Appelle \\(x\\) le nombre de plants ajoutés : écris le nombre de plants et le rendement par plant, puis la production totale.",
+"vertical":"Trouve l'instant du sommet \\(-b \\div (2a)\\), puis calcule la hauteur à cet instant.",
+},{seul:12});
+indicesForme("polyop",{
+"carre-moins-produit":"Développe chaque partie avec son identité ; le « − » devant le produit change le signe de tous ses termes.",
+"cube":"Écris le cube comme carré × binôme ; développe chaque partie, puis soustrais (tous les signes changent).",
+"cubique":"Multiplie chaque terme du premier facteur par chaque terme du second, puis réduis.",
+"difference-carres":"Développe chaque carré, mets le second entre parenthèses : le « − » change tous ses signes.",
+"double-distrib":"Multiplie chaque terme du premier facteur par chaque terme du second, puis réduis.",
+"erreur":"Regarde le « − » devant le second carré : l'élève a-t-il changé le signe de tous les termes ?",
+"identite-carre":"Identité \\((a - b)^2\\) : n'oublie pas le double produit.",
+"identite-diff":"Identité \\((a - b)(a + b) = a^2 - b^2\\) : attention au carré du coefficient.",
+"identite-param":"Développe les deux carrés avec les identités, réduis, puis compare avec le membre de droite.",
+"identite-triple":"Multiplie d'abord les deux facteurs conjugués \\((a - b)(a + b)\\), puis le résultat par le troisième.",
+"identite-x2":"Identité \\((a - b)(a + b) = a^2 - b^2\\), avec a qui contient \\(x^2\\).",
+"moins-parenthese":"Développe chaque produit ; le facteur négatif change le signe des termes de sa parenthèse.",
+"trois-facteurs":"Développe d'abord deux facteurs, puis multiplie le résultat par le troisième.",
+},{seul:12});
+indicesForme("sysgraph",{
+"bougies":"Les deux bougies ont la même hauteur au point où les courbes se croisent : lis-le sur le graphique.",
+"concourantes":"Calcule le point d'intersection des deux premières droites, puis impose que la troisième y passe.",
+"concourantes-lues":"Lis le point d'intersection, puis remplace ses coordonnées dans l'équation de la troisième droite.",
+"confondues":"Infinité de solutions : la deuxième équation doit être un multiple de la première, second membre compris.",
+"demi-unites":"Repère entre quelles lignes du quadrillage se trouve le point : ses coordonnées sont des demi-unités.",
+"egaliser":"Au point commun, les deux y sont égaux : égale les deux expressions et résous en \\(x\\).",
+"egaliser-frac":"Au point commun, les deux y sont égaux : égale les deux expressions et résous en \\(x\\).",
+"lecture-1":"La solution est le point où les deux droites se coupent : lis ses coordonnées.",
+"lecture-general":"La solution est le point où les deux droites se coupent : lis ses coordonnées, puis vérifie-les dans les équations.",
+"lecture":"La solution est le point où les deux droites se coupent : lis ses coordonnées, puis vérifie-les dans les équations.",
+"lue-calculee":"Lis l'ordonnée à l'origine et la pente de (d), écris son équation, puis égale les deux expressions.",
+"nb-sol":"Compare les pentes et les ordonnées à l'origine : droites sécantes, parallèles ou confondues ?",
+"paralleles":"Aucune solution : les droites sont parallèles et distinctes ; écris les deux équations sous la forme \\(y = mx + h\\).",
+"param-carre":"Aucune solution : les coefficients de \\(x\\) et \\(y\\) sont proportionnels ; écris cette condition, puis élimine la valeur qui rend les droites confondues.",
+"pente-lue-parallele":"Aucune solution : les droites sont parallèles ; lis la pente de la droite tracée.",
+"propor":"Aucune solution : les coefficients de \\(x\\) et \\(y\\) sont proportionnels, mais pas les seconds membres.",
+"trois-droites":"Reconnais chaque droite par son ordonnée à l'origine et sa pente, puis lis le point commun aux deux droites demandées.",
+"unique":"Pas une seule solution : les coefficients de \\(x\\) et \\(y\\) sont proportionnels.",
+"verif-point":"Remplace \\(x\\) et \\(y\\) par les coordonnées du point dans chaque équation : les deux doivent être vraies.",
+},{seul:12});
+indicesForme("sysineq",{
+"double":"Fais la même opération sur les trois membres.",
+"double-frac":"Multiplie les trois membres par le dénominateur, puis isole \\(x\\) (attention au signe de son coefficient).",
+"fractions":"Résous chaque inéquation séparément (multiplie par le dénominateur positif), puis prends l'intersection.",
+"inter-donnees":"Les solutions doivent vérifier les deux conditions à la fois : c'est l'intersection.",
+"negatif":"Résous chaque inéquation séparément ; en divisant par un nombre négatif, le sens change.",
+"notes":"Écris la moyenne des trois notes en fonction de \\(x\\), puis l'inéquation ; garde aussi la condition sur les notes possibles.",
+"rectangle":"Exprime la longueur avec le demi-périmètre, puis écris une inéquation pour chaque condition.",
+"simple":"Résous chaque inéquation séparément, puis prends l'intersection.",
+"sys-param":"Les solutions entières vont de \\(a + 1\\) à 10 : combien y en a-t-il en fonction de \\(a\\) ?",
+"trois":"Résous chaque inéquation séparément, puis prends l'intersection des trois.",
+"verif-sys":"Remplace \\(x\\) par le nombre dans chaque inéquation : les deux doivent être vraies.",
+"vide":"Dessine les deux conditions sur une droite : ont-elles une partie commune ?",
+},{seul:12});
+indicesForme("tradalg",{
+"carre-impair":"Écris le nombre impair, mets-le au carré, puis développe.",
+"carre-pair":"Écris le nombre pair, mets-le au carré, puis développe.",
+"consecutifs-grand":"Écris les nombres en partant du plus grand : \\(n,\\ n - 1,\\ \\ldots\\) puis additionne.",
+"consecutifs-milieu":"Écris les nombres autour du milieu : \\(n - 2,\\ n - 1,\\ n,\\ n + 1,\\ n + 2\\), puis additionne.",
+"consecutifs-petit":"Écris les nombres en partant du plus petit : \\(n,\\ n + 1,\\ \\ldots\\) puis additionne.",
+"diff-carres":"Écris le grand nombre en fonction de \\(n\\), développe son carré, puis soustrais \\(n^2\\).",
+"diff-renverse2":"Écris la différence avec les chiffres, réduis, puis mets en évidence le plus grand facteur commun.",
+"diff-renverse3":"Écris la différence avec les chiffres : le chiffre des dizaines disparaît ; mets en évidence le facteur commun.",
+"double-impair":"Écris le nombre impair, puis multiplie par 2.",
+"impairs-consecutifs":"Deux impairs consécutifs : le suivant vaut 2 de plus.",
+"impairs-somme":"Écris les trois impairs à partir de \\(2n + 1\\), additionne, puis résous l'équation.",
+"moyenne-consecutifs":"Écris l'impair suivant (2 de plus), additionne, puis divise par 2.",
+"multiples-consecutifs":"Les multiples suivants augmentent chaque fois du même nombre : écris-les avec la lettre, puis additionne.",
+"pair-impair":"Écris le nombre pair et le nombre impair qui le suit, puis additionne.",
+"produit-pairs":"Deux pairs consécutifs : le suivant vaut 2 de plus ; écris leur produit, puis développe.",
+"quotient-reste-max":"Si quotient et reste valent \\(q\\), alors \\(n = (\\text{diviseur}) \\times q + q\\) ; et le reste est plus petit que le diviseur.",
+"quotient-reste-nb":"Si quotient et reste valent \\(q\\), alors \\(n = (\\text{diviseur}) \\times q + q\\) ; quelles valeurs \\(q\\) peut-il prendre ?",
+"reste":"Découpe l'expression : un terme est un multiple du diviseur ; le reste vient de l'autre.",
+"reste-double":"Écris le double sous la forme (multiple du diviseur) + (reste) ; vérifie que le reste est plus petit que le diviseur.",
+"somme-renverse":"Écris la somme avec les chiffres, réduis, puis mets en évidence le facteur commun.",
+"trois-chiffres":"Multiple de 5 : le chiffre des unités est 0 ou 5 ; cherche ensuite les deux premiers chiffres.",
+"unites":"Développe le produit : la partie multiple de 10 ne change pas le chiffre des unités.",
+},{seul:12});
+indicesForme("transf",{
+"abs-xmin":"Écris \\(g(x)\\) en remplaçant \\(x\\) par \\((x + 1)\\) dans \\(f\\), puis repère où la valeur absolue s'annule.",
+"axe-point":"L'axe de symétrie donne \\(h\\) ; le point donne ensuite \\(k\\).",
+"calcul-g":"Calcule d'abord la valeur à l'intérieur de \\(f\\), utilise la valeur connue, puis termine le calcul.",
+"canonique":"Écris l'expression sous forme canonique (complète le carré) : le sommet donne la translation.",
+"decalage":"Le nombre ajouté à \\(x\\) dans la valeur absolue décale le graphe horizontalement, dans le sens contraire de son signe.",
+"deux-images":"Remplace les deux valeurs dans \\((x - h)^2\\) : deux équations ; cherche \\(h\\) qui convient aux deux.",
+"ecrire-g":"Décaler vers la droite : on remplace \\(x\\) par \\((x - \\text{décalage})\\) ; vers le bas : on soustrait au résultat.",
+"etirement-sommet":"Repère le sommet de \\(f\\), puis applique les transformations : décalage horizontal, puis multiplication et décalage vertical.",
+"point":"\\(g(x) = f(x + c) + d\\) : le point se déplace de \\(-c\\) horizontalement et de \\(d\\) verticalement.",
+"point-k":"\\(g(x) = k \\cdot f(x + c) + d\\) : le point se déplace de \\(-c\\) horizontalement ; son ordonnée est multipliée par \\(k\\), puis on ajoute \\(d\\).",
+"sommet-compose":"Le sommet de \\(f\\) se déplace avec la transformation : horizontalement de l'opposé du nombre ajouté à \\(x\\), verticalement du nombre ajouté.",
+"sommet":"Forme \\((x - h)^2 + k\\) : le sommet est \\((h\\,;\\,k)\\) ; attention au signe de \\(h\\).",
+},{seul:12});
 
-
-const EXR=[
-()=>{const T0=pk([6,9,12]),a1=pk([1100,1600,2100]),[mt,S]=pk([["le Cervin",4478],["la Dent Blanche",4357],["le Grand Combin",4314],["la Pointe Dufour",4634]]),t1=r6(T0-(0.6*(a1-400))/ 100),tS=r6(T0-(0.6*(S-400))/ 100),z=400+(T0/ 0.6)*100;
-return X({id:"rel",lv:1,titre:"Il fait plus froid en altitude",
-q:"À Genève (altitude 400 m), il fait "+Q(T0,"°C")+". En montagne, la température baisse d'environ "+Q(0.6,"°C")+" chaque fois qu'on monte de 100 m. Le téléphérique le plus proche a coûté "+pk([12,25,40])+" millions de francs.",
-parts:[{label:"Quelle température fait-il à "+N(a1)+" m d'altitude ?",pts:2},{label:"Quelle température fait-il au sommet "+(mt.startsWith("le ")?"du "+mt.slice(3):"de "+mt)+" ("+N(S)+" m) ? Arrondis au dixième.",pts:2},{label:"À quelle altitude fait-il 0 °C ?",pts:1},{label:"Quel est l'écart de température entre Genève et le sommet ?",pts:1}],
-sol:ul(["On monte de "+N(a1-400)+" m : "+M(T0+" - "+N((a1-400)/ 100)+" \\cdot 0{,}6 = "+N(t1))+" °C.",M(T0+" - "+N((S-400)/ 100)+" \\cdot 0{,}6 \\approx "+A(tS,1))+" °C.","Il faut perdre "+T0+" °C : "+M(T0+" : 0{,}6 = "+N(T0/ 0.6))+" fois 100 m, donc "+M("400 + "+N(z-400)+" = "+N(z))+" m. Le prix du téléphérique ne sert à rien.",M(T0+" - ("+A(tS,1)+") = "+A(T0-tS,1))+" °C."]),
-chk:[[tS<0&&t1!==0,"signes"],[Math.abs(T0-(0.6*(z-400))/ 100)<1e-9,"0 °C"]],vals:[t1,tS,z,T0-tS]});},
-()=>{let P;do P=[0,1,2].map(()=>{const j=R.int(3,15),f=R.int(2,20-j-1);return[j,f,20-j-f];});while(!P.some((p)=>3*p[0]-2*p[1]-p[2]<-1)||new Set(P.map((p)=>3*p[0]-2*p[1]-p[2])).size<3||P.some((p)=>Math.abs(3*p[0]-2*p[1]-p[2])<2));
-const sc=P.map((p)=>3*p[0]-2*p[1]-p[2]),nm=sh(["Aya","Ben","Chloé","Dario","Eva"]).slice(0,3),win=sc.indexOf(Math.max(...sc)),j4=pk([4,6,8]);
-return X({id:"prio",lv:2,titre:"Le quiz",
-q:"Un quiz compte 20 questions. Une réponse juste rapporte 3 points, une réponse fausse en enlève 2, une question sans réponse en enlève 1."+tab(["joueur","justes","fausses","sans réponse"],P.map((p,i)=>[nm[i],...p])),
-parts:[{label:"Pour chaque joueur, écris le calcul de son score avec des nombres relatifs, puis effectue-le.",pts:3},{label:"Qui gagne ? Quel est l'écart entre le premier et le dernier ?",pts:1},{label:"Combien de réponses fausses annulent "+j4+" réponses justes ?",pts:1}],
-sol:ul([P.map((p,i)=>nm[i]+" : "+M(p[0]+" \\cdot 3 + "+p[1]+" \\cdot (-2) + "+p[2]+" \\cdot (-1) = "+sc[i])).join(" ; ")+".",nm[win]+" gagne ; écart "+M(Math.max(...sc)+" - "+sg(Math.min(...sc))+" = "+(Math.max(...sc)-Math.min(...sc)))+" points.",M(j4+" \\cdot 3 = "+3*j4)+" points ; "+M(3*j4+" : 2 = "+1.5*j4)+" réponses fausses."]),
-chk:[[P.every((p)=>p[0]+p[1]+p[2]===20&&p[2]>=1),"20 questions"]],vals:[...sc,1.5*j4]});},
-()=>{const c=pk([5.8,6.4,7.2]),d=pk([235,418,362,286]),p=pk([1.89,1.95,2.04]),est=Math.round(c)*Math.round(d/ 100)*Math.round(p),L=r6((c*d)/ 100),cost=Math.round(L*p*100)/ 100,ck=Math.round((cost/ d)*1000)/ 10;
-return X({id:"decmul",lv:2,titre:"Le plein d'essence",
-q:"Une voiture consomme "+Q(c,"L")+" d'essence aux 100 km. Pour partir en vacances, la famille fait un trajet de "+Q(d,"km")+". L'essence coûte "+chf(p)+" le litre.",
-parts:[{label:"<b>Sans calculatrice</b> : estime le coût de l'essence pour ce trajet (arrondis chaque nombre).",pts:1},{label:"Calcule la quantité d'essence utilisée.",pts:1},{label:"Calcule le coût exact, au centime.",pts:1},{label:"Combien coûte un kilomètre, en centimes (au dixième) ?",pts:1}],
-sol:ul([M(Math.round(c)+" \\cdot "+Math.round(d/ 100)+" \\cdot "+Math.round(p)+" = "+est)+" : environ "+est+" CHF.",M(N(c)+" \\cdot "+N(d/ 100)+" = "+N(L))+" L.",M(N(L)+" \\cdot "+N(p)+" \\approx "+Nk(cost,2))+" CHF (proche de l'estimation).",M(Nk(cost,2)+" : "+d+" \\approx "+N(ck/ 100))+" CHF, soit environ "+N(ck)+" centimes."]),
-chk:[[Math.abs(est-cost)<0.4*cost,"estimation"]],vals:[L,cost,ck]});},
-()=>{let a,b,U;do{a=pk([2,3,-2,-3,4]);b=pk([3,5,-3,-5]);U=[a];for(let k=0;k<4;k++)U.push(-2*U[k]+b);}while(U.some((v)=>Math.abs(v)<2));
-let z;do z=R.int(-9,9);while(Math.abs(z)<2);const y=-2*z+b;
-return X({id:"rel",lv:3,titre:"La machine à nombres",
-q:"Une machine multiplie le nombre qu'on lui donne par "+M("-2")+", puis ajoute "+M(N(b))+". On lui donne "+M(N(a))+", puis on redonne chaque résultat à la machine.",
-parts:[{label:"Calcule les quatre résultats suivants.",pts:2},{label:"Quel nombre faut-il donner à la machine pour obtenir "+M(N(y))+" ?",pts:2},{label:"La machine peut-elle donner un nombre pair ? Explique.",pts:1}],
-sol:ul([U.slice(1).map((v,k)=>M(sg(U[k])+" \\cdot (-2) + "+sg(b)+" = "+N(v))).join(" ; ")+".","On défait les opérations dans l'ordre inverse : "+M(N(y)+" - "+sg(b)+" = "+N(y-b))+", puis "+M(N(y-b)+" : (-2) = "+N(z))+".","Non : "+M("(-2) \\cdot x")+" est toujours pair, et on ajoute "+N(b)+", qui est impair : le résultat est toujours impair."]),
-chk:[[(y-b)/-2===z,"inverse"],[U.every((v)=>Math.abs(v)%2===1)||U.slice(1).every((v)=>Math.abs(v)%2===1),"impairs"]],vals:[...U.slice(1),z]});},
-];
-const RAISONR=[
-()=>{const pool=[
-()=>{const a=pk([3,4,5]);return[M("-"+a+"^2 = "+a*a),false,M("-"+a+"^2 = -("+a+" \\cdot "+a+") = -"+a*a)+" (seul "+a+" est au carré) ; c'est "+M("(-"+a+")^2 = "+a*a)+"."];},
-()=>{const a=pk([2,3]),b=pk([4,5]),c=pk([2,3]);return[M("(-"+a+") \\cdot (-"+b+") \\cdot (-"+c+") = "+a*b*c),false,"Trois facteurs négatifs : le produit est négatif, "+M("-"+a*b*c)+"."];},
-()=>{const a=pk([5,7]),b=pk([3,4]);return[M("-"+a+" - "+b+" = -"+(a-b)),false,"On descend encore : "+M("-"+a+" - "+b+" = -"+(a+b))+"."];},
-()=>{const a=pk([12,18,24]),b=pk([3,6]);return[M("(-"+a+") : (-"+b+") = "+a/ b),true,"Deux nombres de même signe : quotient positif."];},
-()=>{const a=pk([2,3]),b=pk([4,5]);return[M("(-"+a+")^3 = -"+a**3),true,M("(-"+a+") \\cdot (-"+a+") \\cdot (-"+a+")")+" : trois facteurs négatifs."];},
-()=>{const a=pk([4,6,8]),b=pk([2,3]);return[M(a+" - "+b+" \\cdot (-3) = "+(a-b)*-3),false,"La multiplication d'abord : "+M(a+" - ("+-3*b+") = "+(a+3*b))+"."];},
-];
-const L=sh(pool).slice(0,4).map((f)=>f()),w=who();
-return X({id:"rel",lv:2,titre:"Contrôle les calculs",
-q:w.n+" a fait ces calculs."+tab(["","calcul"],L.map((x,i)=>[String.fromCharCode(65+i),x[0]])),
-parts:[{label:"Lesquels sont faux ?",pts:2},{label:"Corrige-les en expliquant la règle utilisée.",pts:2}],
-sol:ul([L.some((x)=>!x[1])?L.map((x,i)=>(x[1]?"":String.fromCharCode(65+i))).filter(Boolean).join(", ")+".":"Aucun.",L.map((x,i)=>String.fromCharCode(65+i)+" : "+(x[1]?"juste. ":"faux. ")+x[2]).join(" ")]),
-chk:[[L.length===4,"4"]],vals:[]});},
-()=>VF({id:"rel"},[
-()=>["Le produit de cinq nombres négatifs est négatif.",true,"Les signes « − » se compensent deux à deux ; il en reste un."],
-()=>["Le carré d'un nombre n'est jamais négatif.",true,"Un nombre multiplié par lui-même : deux facteurs de même signe."],
-()=>{const a=R.int(3,9),b=R.int(2,6);return["Le résultat de "+M("a - b")+" est toujours plus petit que "+M("a")+".",false,"Si "+M("b")+" est négatif : "+M(a+" - (-"+b+") = "+(a+b))+" > "+a+"."];},
-()=>["Le quotient de deux nombres négatifs est négatif.",false,M("(-12) : (-4) = 3")+" : même signe, quotient positif."],
-()=>["L'opposé de "+M("-x")+" est toujours positif.",false,"L'opposé de "+M("-x")+" est "+M("x")+", qui peut être négatif (si "+M("x = -3")+")."],
-]),
-];
-RICH.rel10={ids:["ordgr","decadd","decmul","decdiv","prio","reladd","rel"],label:"Relatifs et décimaux (10e)",ex:EXR,raison:RAISONR,minutes:45};
-
-
-const EXA=[
-()=>{let D1,D2,P1,P2,q1,q2;do{D1=pk([26,30,32]);D2=pk([36,40,45]);P1=pk([14,15,16]);P2=pk([22,24,26,28]);q1=(P1/(PI*(D1/ 2)**2))*100;q2=(P2/(PI*(D2/ 2)**2))*100;}while(Math.abs(q1-q2)<0.08);
-const A1=PI*(D1/ 2)**2,A2=PI*(D2/ 2)**2,best=q1<q2?1:2;
-return X({id:"disque",lv:1,titre:"Quelle pizza choisir ?",
-q:"Une pizzeria propose une pizza de "+Q(D1,"cm")+" de diamètre à "+chf(P1)+" et une pizza de "+Q(D2,"cm")+" de diamètre à "+chf(P2)+". Elles ont la même épaisseur et sont livrées en "+pk([20,30])+" minutes.",
-parts:[{label:"Calcule l'aire de chaque pizza (au cm²).",pts:2},{label:"Calcule le prix de 100 cm² pour chaque pizza (au centime).",pts:2},{label:"Quelle pizza est la plus avantageuse ?",pts:1},{label:"Quelle est la longueur du bord de la grande pizza (au cm) ?",pts:1}],
-sol:ul([M("\\pi \\cdot "+N(D1/ 2)+"^2 \\approx "+Math.round(A1))+" cm² et "+M("\\pi \\cdot "+N(D2/ 2)+"^2 \\approx "+Math.round(A2))+" cm² (rayon = diamètre : 2).",M(P1+" : "+Math.round(A1)+" \\cdot 100 \\approx "+A(q1,2))+" CHF et "+M(P2+" : "+Math.round(A2)+" \\cdot 100 \\approx "+A(q2,2))+" CHF.","La "+(best===1?"petite":"grande")+" : 100 cm² y coûtent moins cher. La durée de livraison ne sert à rien.",M("\\pi \\cdot "+D2+" \\approx "+Math.round(PI*D2))+" cm."]),
-chk:[[Math.abs(q1-q2)>=0.08,"écart"]],vals:[A1,A2,q1,q2,PI*D2]});},
-()=>{const L=pk([80,85,90]),r=pk([30,32,36]),Pm=2*L+2*PI*r,Ar=2*r*L+PI*r*r,laps=Math.ceil(2000/ Pm);
-const fig=svg(320,130,"<path d=\"M90 15 L230 15 A50 50 0 0 1 230 115 L90 115 A50 50 0 0 1 90 15 Z\" class=\"f-shape\"/>"+ln(90,15,90,115,"f-line","stroke-dasharray=\"4 4\"")+ln(230,15,230,115,"f-line","stroke-dasharray=\"4 4\"")+tx(160,70,L+" m")+ln(230,65,280,65,"f-accent")+tx(255,60,r+" m","f-accent f-txt"),"piste");
-return X({id:"aire3",lv:2,titre:"Le stade",
-q:"Le terrain d'un stade est formé d'un rectangle de "+Q(L,"m")+" de long et de deux demi-disques de rayon "+Q(r,"m")+". La piste qui l'entoure a 8 couloirs.",fig,
-parts:[{label:"Calcule la longueur du bord du terrain (un tour, au mètre).",pts:2},{label:"Combien de tours complets faut-il faire pour courir au moins 2 km ?",pts:1},{label:"Calcule l'aire du terrain (au m²).",pts:2}],
-sol:ul(["Deux longueurs droites et un cercle complet (deux demi-cercles) : "+M("2 \\cdot "+L+" + 2 \\cdot \\pi \\cdot "+r+" \\approx "+Math.round(Pm))+" m. Le nombre de couloirs ne sert à rien.",M("2000 : "+Math.round(Pm)+" \\approx "+A(2000/ Pm,2))+" : "+laps+" tours.","Rectangle "+M(L+" \\cdot "+2*r+" = "+2*r*L)+" m² et disque "+M("\\pi \\cdot "+r+"^2 \\approx "+Math.round(PI*r*r))+" m² : environ "+Math.round(Ar)+" m²."]),
-chk:[[laps*Pm>=2000&&(laps-1)*Pm<2000,"tours"]],vals:[Pm,laps,Ar]});},
-()=>{const b=pk([4,5,6]),h=pk([6.5,7,8.4]),At=r6((b*h)/ 2),B=pk([12,14,16]),b2=pk([7,8,9]),h2=pk([5,6,4.5]),Atr=r6(((B+b2)*h2)/ 2),[L,Ar]=pk([[12.5,200],[15,180],[16,240],[12.5,150],[16,200]]),l=r6(Ar/ L);
-return X({id:"grandmanq",lv:2,titre:"Retrouver la dimension qui manque",
-q:"Dans chaque situation, on connaît l'aire et on cherche une longueur.",
-parts:[{label:"La voile triangulaire d'un dériveur a une aire de "+Q(At,"m^2")+" et une base de "+Q(b,"m")+". Quelle est sa hauteur ?",pts:2},{label:"Une plate-bande en forme de trapèze a une aire de "+Q(Atr,"m^2")+" ; ses bases mesurent "+Q(B,"m")+" et "+Q(b2,"m")+". Quelle est sa hauteur ?",pts:2},{label:"Un terrain rectangulaire de "+Q(Ar,"m^2")+" a une longueur de "+Q(L,"m")+". Quelle est sa largeur ? Et son périmètre ?",pts:2}],
-sol:ul([M("A = \\frac{b \\cdot h}{2}")+", donc "+M("h = \\frac{2A}{b} = \\frac{2 \\cdot "+N(At)+"}{"+b+"} = "+N(h))+" m.",M("A = \\frac{(B + b) \\cdot h}{2}")+", donc "+M("h = \\frac{2 \\cdot "+N(Atr)+"}{"+B+" + "+b2+"} = "+N(h2))+" m.",M("l = "+Ar+" : "+N(L)+" = "+N(l))+" m ; "+M("P = 2 \\cdot ("+N(L)+" + "+N(l)+") = "+N(r6(2*(L+l))))+" m."]),
-chk:[[Math.abs((2*At)/ b-h)<1e-9&&Math.abs((2*Atr)/(B+b2)-h2)<1e-9,"inverses"],[Math.abs(l*100-Math.round(l*100))<1e-6,"largeur au cm"]],vals:[h,h2,l,2*(L+l)]});},
-()=>{const r=pk([4,5,6]),Lc=pk([40,50,60]),A1=PI*r*r,rc=Lc/(2*PI),Ac=PI*rc*rc;
-const fig=svg(320,170,"<path d=\"M160 85 L160 25 A60 60 0 1 0 220 85 Z\" class=\"f-fill2\"/>"+"<rect x=\"160\" y=\"25\" width=\"110\" height=\"60\" class=\"f-shape2\"/>"+tx(215,60,"grange")+"<circle cx=\"160\" cy=\"85\" r=\"3.5\" class=\"f-dot\"/>"+ln(160,85,118,127,"f-accent")+tx(128,98,r+" m","f-accent f-txt","end"),"chien attaché");
-return X({id:"disque",lv:3,titre:"Le chien attaché",
-q:"Un chien est attaché par une laisse de "+Q(r,"m")+".",fig,
-parts:[{label:"Il est attaché à un piquet au milieu d'un pré. Quelle aire peut-il atteindre (au m²) ?",pts:1},{label:"Il est attaché au pied d'un long mur droit. Quelle aire peut-il atteindre ?",pts:1},{label:"Il est attaché à l'angle extérieur d'une grange (voir figure ; les côtés de la grange sont plus longs que la laisse). Quelle aire peut-il atteindre ?",pts:2},{label:"Avec "+Q(Lc,"m")+" de grillage, on fait un enclos circulaire. Quel est son rayon (au cm) ? Son aire (au m²) ?",pts:2}],
-sol:ul(["Un disque : "+M("\\pi \\cdot "+r+"^2 \\approx "+A(A1,1))+" m², soit environ "+Math.round(A1)+" m².","Un demi-disque : "+M("\\frac{\\pi \\cdot "+r+"^2}{2} \\approx "+Math.round(A1/ 2))+" m².","Trois quarts de disque (la grange occupe un quart) : "+M("\\frac{3}{4} \\cdot \\pi \\cdot "+r+"^2 \\approx "+Math.round((3*A1)/ 4))+" m².",M("2 \\pi r = "+Lc)+", donc "+M("r = "+Lc+" : (2\\pi) \\approx "+A(rc,2))+" m ; aire "+M("\\approx "+Math.round(Ac))+" m²."]),
-chk:[[Math.abs(2*PI*rc-Lc)<1e-9,"rayon"]],vals:[A1,A1/ 2,(3*A1)/ 4,rc,Ac]});},
-];
-const RAISONA=[
-()=>VF({id:"disque"},[
-()=>{const r=pk([2,3,5]);return["Si on double le rayon d'un disque, son aire double.",false,"Elle est multipliée par 4 : "+M("\\pi \\cdot "+2*r+"^2 = 4 \\cdot \\pi \\cdot "+r+"^2")+"."];},
-()=>["Si on double le rayon d'un cercle, sa longueur double.",true,M("2\\pi \\cdot (2r) = 2 \\cdot (2\\pi r)")+"."],
-()=>{const r=pk([3,4,5]);return["Le périmètre d'un demi-disque de rayon "+r+" cm est "+M("\\pi \\cdot "+r)+" cm.",false,"Il faut ajouter le diamètre : "+M("\\pi \\cdot "+r+" + "+2*r+" \\approx "+A(PI*r+2*r,2))+" cm."];},
-()=>["Un carré de côté 2 cm a une aire plus grande que le disque de rayon 1 cm qu'il contient.",true,"4 cm² contre "+M("\\pi \\approx 3{,}14")+" cm²."],
-()=>["La longueur d'un cercle est un peu plus de 3 fois son diamètre.",true,M("L = \\pi \\cdot d")+" et "+M("\\pi \\approx 3{,}14")+"."],
-]),
-()=>{const d=pk([10,12,14,20]),w=who(),wr=PI*d*d,rt=PI*(d/ 2)**2;
-return X({id:"disque",lv:2,titre:"Trouve l'erreur",
-q:"Une table ronde a un diamètre de "+Q(d,"dm")+". "+w.n+" calcule son aire : "+M("\\pi \\cdot "+d+"^2 \\approx "+A(wr,1))+" dm².",
-parts:[{label:"Quelle est son erreur ? Comment pouvait-"+w.il+" voir que le résultat est trop grand ?",pts:2},{label:"Calcule l'aire correcte.",pts:1}],
-sol:ul([w.Il+" a utilisé le diamètre au lieu du rayon. Contrôle : la table tient dans un carré de "+d+" dm de côté, d'aire "+d*d+" dm² ; son aire ne peut pas dépasser "+d*d+" dm².",M("r = "+d/ 2)+" dm et "+M("\\pi \\cdot "+d/ 2+"^2 \\approx "+A(rt,1))+" dm² (4 fois moins)."]),
-chk:[[Math.abs(wr/ rt-4)<1e-9,"facteur 4"]],vals:[rt]});},
-];
-RICH.aire10={ids:["aire3","disque","grandmanq"],label:"Aires et périmètres (10e)",ex:EXA,raison:RAISONA,minutes:45};
-
-
-const EXF=[
-()=>{const[f1,f2]=pk([[[3,5],[2,3]],[[3,4],[2,5]],[[2,3],[3,8]],[[5,6],[3,5]],[[4,7],[3,4]]]),base=f1[1]*f2[1],k=Math.ceil(240/ base)+R.int(0,2),Nn=base*k;
-const ff=fmul(f1,f2),nf=(Nn*ff[0])/ ff[1],fn=fmul(f1,fsub([1,1],f2)),nn=(Nn*fn[0])/ fn[1];
-return X({id:"fracmul",lv:1,titre:"Le sport à l'école",
-q:"Une école compte "+N(Nn)+" élèves. "+M(ft(f1))+" des élèves pratiquent un sport en club, et parmi eux, "+M(ft(f2))+" jouent au football. Les autres sportifs font de la natation.",
-parts:[{label:"Quelle fraction des élèves de l'école joue au football ?",pts:2},{label:"Combien d'élèves cela représente-t-il ?",pts:1},{label:"Quelle fraction des élèves du collège fait de la natation ? Combien d'élèves ?",pts:2}],
-sol:ul([M(ft(f2)+" \\text{ de } "+ft(f1)+" = "+ft(f2)+" \\cdot "+ft(f1)+" = "+ft(ff))+".",M(ft(ff)+" \\cdot "+N(Nn)+" = "+N(nf))+" élèves.",M(ft(fsub([1,1],f2))+" \\cdot "+ft(f1)+" = "+ft(fn))+", soit "+M(ft(fn)+" \\cdot "+N(Nn)+" = "+N(nn))+" élèves."]),
-chk:[[Number.isInteger(nf)&&Number.isInteger(nn),"entiers"],[Math.abs(nf+nn-(Nn*f1[0])/ f1[1])<1e-9,"somme"]],vals:[fv(ff),nf,fv(fn),nn]});},
-()=>{const[F3,Ar0]=pk([[[[1,4],[1,3],[1,8]],24],[[[2,5],[1,4],[1,10]],20],[[[1,6],[3,8],[1,4]],24],[[[2,9],[1,3],[1,12]],36],[[[3,10],[1,4],[1,6]],60]]),k=Math.ceil(300/ Ar0)+R.int(0,6),Ar=Ar0*k,S=F3.reduce((s,f)=>fadd(s,f),[0,1]),po=fsub([1,1],S),D=F3.reduce((m,f)=>lcm(m,f[1]),1);
-const parts=["potager","fleurs","gazon"],ar=F3.map((f)=>(Ar*f[0])/ f[1]),ap=(Ar*po[0])/ po[1];
-return X({id:"fracadd",lv:2,titre:"Le jardin partagé",
-q:"Un jardin partagé de "+Q(Ar,"m^2")+" est divisé ainsi : "+parts.map((p,i)=>M(ft(F3[i]))+(p==="fleurs"?" pour les ":" pour le ")+p).join(", ")+" ; le reste est une mare.",
-parts:[{label:"Quel dénominateur commun (le plus petit) peut-on utiliser ? Justifie (PPMC).",pts:1},{label:"Quelle fraction du jardin occupe la mare ?",pts:2},{label:"Calcule l'aire de chaque partie.",pts:2},{label:"Les fleurs et le gazon ensemble occupent-ils plus que le potager et la mare ensemble ?",pts:1}],
-sol:ul([M("\\text{PPMC}("+F3.map((f)=>f[1]).join(" ; ")+") = "+D)+".",M("1 - \\left("+F3.map((f)=>"\\frac{"+f[0]*(D/ f[1])+"}{"+D+"}").join(" + ")+"\\right) = "+ft(po))+".",parts.map((p,i)=>p+" "+N(ar[i])).join(" m², ")+" m², mare "+N(ap)+" m² (total "+N(Ar)+" m²).",M(N(ar[1]+ar[2])+(ar[1]+ar[2]>ar[0]+ap?" > ":" < ")+N(ar[0]+ap))+" : "+(ar[1]+ar[2]>ar[0]+ap?"oui.":"non.")]),
-chk:[[ar.every(Number.isInteger)&&Number.isInteger(ap)&&ar.reduce((a,b)=>a+b,0)+ap===Ar,"aires"],[ar[1]+ar[2]!==ar[0]+ap,"comparaison"]],vals:[D,fv(po),...ar,ap]});},
-()=>{const items=sh([["veste",pk([120,150,90]),"la "],["baskets",pk([80,110,140]),"les "],["sac",pk([60,45,75]),"le "],["montre",pk([200,160,180]),"la "]]),de=(x)=>({"le ":"du ","les ":"des "}[x[2]]||"de la ")+x[0],pc=sh([10,15,20,25,30,40]).slice(0,4),so=items.map((x,i)=>r6(x[1]*(1-pc[i]/ 100))),eco=r6(items.reduce((s,x,i)=>s+x[1]-so[i],0));
-const rows=items.map((x,i)=>[x[0],i===3?"?":chf(x[1]),i===2?"?":pc[i]+" %",i<2?"?":chf(so[i])]);
-return X({id:"pct",lv:2,titre:"Les soldes",
-q:"Un magasin affiche ses soldes. Complète le tableau."+tab(["article","prix initial","rabais","prix soldé"],rows),
-parts:[{label:"Calcule le prix soldé "+de(items[0])+" et "+de(items[1])+".",pts:2},{label:"Calcule le rabais (en %) sur "+items[2][2]+items[2][0]+".",pts:1},{label:"Retrouve le prix initial "+de(items[3])+".",pts:2},{label:"Combien économise-t-on en achetant les quatre articles ?",pts:1}],
-sol:ul([M(items[0][1]+" \\cdot "+N(1-pc[0]/ 100)+" = "+N(so[0]))+" CHF ; "+M(items[1][1]+" \\cdot "+N(1-pc[1]/ 100)+" = "+N(so[1]))+" CHF.","Rabais : "+M(items[2][1]+" - "+N(so[2])+" = "+N(r6(items[2][1]-so[2])))+" CHF ; "+M(N(r6(items[2][1]-so[2]))+" : "+items[2][1]+" = "+N(pc[2]/ 100)+" = "+pc[2]+"\\,\\%")+".","Le prix soldé vaut "+M(N(1-pc[3]/ 100))+" du prix initial : "+M(N(so[3])+" : "+N(1-pc[3]/ 100)+" = "+items[3][1])+" CHF (et non "+N(so[3])+" + "+pc[3]+" %).","Économie : "+M(N(eco))+" CHF."]),
-chk:[[Math.abs(so[3]/(1-pc[3]/ 100)-items[3][1])<1e-9,"inverse"]],vals:[...so,pc[2],items[3][1],eco]});},
-()=>{let v,g,q;do{v=pk([[3,2],[9,4],[5,2],[7,4],[4,3]]);g=pk([[1,5],[3,10],[1,4],[3,8],[2,5],[1,6]]);q=fdiv(v,g);}while(q[1]===1||fv(q)<3||fv(q)>12);
-const n=Math.floor(fv(q)),rem=fsub(v,fmul([n,1],g)),part=fsub(q,[n,1]),nb=Math.ceil((25*fv(g))/ fv(v)-1e-9),w=who();
-return X({id:"fracops",lv:3,titre:"Le sirop",
-q:"Pour la fête de la classe, "+w.n+" prépare des bouteilles de "+M(ft(v))+" L de sirop dilué. Un verre contient "+M(ft(g))+" L.",
-parts:[{label:"Combien de verres peut-on remplir avec une bouteille ? Écris le calcul avec des fractions.",pts:2},{label:"Combien de verres <b>pleins</b> ? Quelle quantité reste-t-il dans la bouteille (fraction de litre) ?",pts:2},{label:"Combien de bouteilles faut-il pour servir 25 verres ?",pts:1}],
-sol:ul([M(ft(v)+" : "+ft(g)+" = "+ft(v)+" \\cdot \\frac{"+g[1]+"}{"+g[0]+"} = "+ft(q))+" "+M("\\approx "+A(fv(q),2))+" verres.",n+" verres pleins ; il reste "+M(ft(v)+" - "+n+" \\cdot "+ft(g)+" = "+ft(rem))+" L (soit "+M(ft(part))+" de verre).",M("25 \\cdot "+ft(g)+" = "+ft(fmul([25,1],g)))+" L ; "+M(ft(fmul([25,1],g))+" : "+ft(v)+" \\approx "+A((25*fv(g))/ fv(v),2))+" : "+nb+" bouteilles."]),
-chk:[[Math.abs(fv(rem)-fv(part)*fv(g))<1e-9&&fv(rem)>0,"reste"],[nb*fv(v)>=25*fv(g),"bouteilles"]],vals:[fv(q),n,fv(rem),nb]});},
-];
-const RAISONF=[
-()=>{const[a,b]=pk([[2,3],[3,4],[5,6],[3,5]]),[c,d]=pk([[4,5],[2,7],[3,8]]),w=who(),wr=fr(a*c,b*d),rt=fdiv([a,b],[c,d]);
-return X({id:"fracmul",lv:2,titre:"Trouve l'erreur",
-q:w.n+" écrit : "+M("\\frac{"+a+"}{"+b+"} : \\frac{"+c+"}{"+d+"} = \\frac{"+a*c+"}{"+b*d+"}")+".",
-parts:[{label:"Quelle est son erreur ?",pts:1},{label:"Calcule correctement et simplifie.",pts:1},{label:"Contrôle : le résultat doit-il être plus grand ou plus petit que "+M("\\frac{"+a+"}{"+b+"}")+" ? Pourquoi ?",pts:1}],
-sol:ul([w.Il+" a multiplié au lieu de diviser. Diviser par une fraction, c'est multiplier par son inverse.",M("\\frac{"+a+"}{"+b+"} \\cdot \\frac{"+d+"}{"+c+"} = \\frac{"+a*d+"}{"+b*c+"} = "+ft(rt))+".","Plus grand : on divise par un nombre plus petit que 1 (dans "+M("\\frac{"+a+"}{"+b+"}")+", il y a plus d'une fois "+M("\\frac{"+c+"}{"+d+"}")+")."]),
-chk:[[fv(rt)>a/ b&&fv(wr)!==fv(rt),"contrôle"]],vals:[fv(rt)]});},
-()=>VF({id:"pct"},[
-()=>{const p=pk([100,200,80]);return["Une hausse de 10 % suivie d'une baisse de 10 % ramène au prix de départ.",false,p+" → "+N(p*1.1)+" → "+N(r6(p*1.1*0.9))+" : on obtient 99 % du prix de départ."];},
-()=>{const[a,b]=pk([[25,80],[20,50],[40,75]]);return[a+" % de "+b+" est égal à "+b+" % de "+a+".",true,M("\\frac{"+a+"}{100} \\cdot "+b+" = \\frac{"+b+"}{100} \\cdot "+a+" = "+N((a*b)/ 100))+"."];},
-()=>["Diviser par "+M("\\frac{1}{2}")+" revient à multiplier par 2.",true,"L'inverse de "+M("\\frac{1}{2}")+" est 2."],
-()=>[M("\\frac{3}{4}")+" de "+M("\\frac{2}{3}")+" vaut "+M("\\frac{1}{2}")+".",true,M("\\frac{3}{4} \\cdot \\frac{2}{3} = \\frac{6}{12} = \\frac{1}{2}")+"."],
-()=>[M("\\frac{1}{2} + \\frac{1}{3} = \\frac{2}{5}")+".",false,M("\\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}")+"."],
-()=>{const n=pk([84,90,126]);return["Le PGDC de deux nombres divise toujours leur PPMC.",true,"Ex. : "+M("\\text{PGDC}(12 ; "+n+") = "+g2(12,n))+" et "+M("\\text{PPMC} = "+lcm(12,n)+" = "+g2(12,n)+" \\cdot "+lcm(12,n)/ g2(12,n))+"."];},
-]),
-];
-RICH.frac10={ids:["premiers","arith","fracrep","fracsimp","fracconv","fracper","fractout","fracadd","fracmul","fracops","pct"],label:"Écriture fractionnaire (10e)",ex:EXF,raison:RAISONF,minutes:45};
-
-
-const EXS=[
-()=>{const r=pk([3.5,4,3.8]),h=pk([11,12,10.5]),V=PI*r*r*h,Al=2*PI*r*h,nb=Math.ceil(2000/ V-1e-9);
-return X({id:"vol",lv:1,titre:"La boîte de conserve",
-q:"Une boîte de conserve est un cylindre de "+Q(r,"cm")+" de rayon et "+Q(h,"cm")+" de haut. Elle coûte "+chf(pk([2.4,3.1,1.95]))+".",fig:FIG.cylinder(fmt(r)+" cm",fmt(h)+" cm"),
-parts:[{label:"Calcule son volume en cm³ (au cm³).",pts:1},{label:"Combien de centilitres contient-elle ?",pts:1},{label:"Calcule l'aire de l'étiquette qui fait tout le tour (aire latérale).",pts:2},{label:"Combien de boîtes faut-il pour avoir au moins 2 L de soupe ?",pts:1}],
-sol:ul([M("V = \\pi \\cdot "+N(r)+"^2 \\cdot "+N(h)+" \\approx "+Math.round(V))+" cm³. Le prix ne sert à rien.",M(Math.round(V)+u("cm^3")+" = "+Math.round(V)+u("mL")+" \\approx "+A(V/ 10,1)+u("cL"))+".","L'étiquette déroulée est un rectangle de "+M("2\\pi \\cdot "+N(r))+" cm sur "+N(h)+" cm : "+M("\\approx "+A(Al,1))+" cm².",M("2000 : "+Math.round(V)+" \\approx "+A(2000/ V,2))+" : "+nb+" boîtes."]),
-chk:[[nb*V>=2000,"boîtes"]],vals:[V,V/ 10,Al,nb]});},
-()=>{const b=pk([1.6,1.8,2]),ht=pk([1.2,1.5]),L=pk([2.2,2.4]),s=Math.round(Math.sqrt((b/ 2)**2+ht*ht)*100)/ 100,V=r6(((b*ht)/ 2)*L),toile=r6(b*ht+2*s*L),sol=r6(b*L);
-const fig=svg(300,160,pg([[40,140],[140,140],[90,40]],"f-shape")+pg([[140,140],[250,110],[200,10],[90,40]],"f-shape2")+ln(90,40,90,140,"f-accent","stroke-dasharray=\"5 4\"")+tx(90,156,fmt(b)+" m")+tx(84,95,fmt(ht)+" m","f-accent f-txt","end")+tx(205,138,fmt(L)+" m")+tx(160,70,fmt(s)+" m","f-txt","middle",12),"tente");
-return X({id:"airelat",lv:2,titre:"La tente",
-q:"Une tente a la forme d'un prisme droit couché. Sa face avant est un triangle isocèle de base "+Q(b,"m")+" et de hauteur "+Q(ht,"m")+" ; chaque pan du toit mesure "+Q(s,"m")+" de large ; la tente a "+Q(L,"m")+" de long.",fig,
-parts:[{label:"Calcule le volume d'air dans la tente.",pts:2},{label:"Calcule l'aire de toile (deux triangles et deux pans, sans le sol).",pts:2},{label:"Le tapis de sol est un rectangle. Quelle est son aire ?",pts:1}],
-sol:ul(["Base du prisme : "+M("\\frac{"+N(b)+" \\cdot "+N(ht)+"}{2} = "+N((b*ht)/ 2))+" m² ; "+M("V = "+N((b*ht)/ 2)+" \\cdot "+N(L)+" = "+N(V))+" m³.","Triangles : "+M("2 \\cdot "+N((b*ht)/ 2)+" = "+N(b*ht))+" m² ; pans : "+M("2 \\cdot "+N(s)+" \\cdot "+N(L)+" = "+N(r6(2*s*L)))+" m² ; total "+Q(toile,"m^2")+".",M(N(b)+" \\cdot "+N(L)+" = "+N(sol))+" m²."]),
-chk:[[s>ht&&s>b/ 2,"pan"]],vals:[V,toile,sol]});},
-()=>{const w=pk([8,10,12]),L1=pk([10,12,15]),h1=pk([0.8,1,1.2]),L2=pk([10,13,15]),h2=pk([1.8,2,2.2]),q=pk([300,400,500]),V=r6(w*(L1*h1+L2*h2)),Lt=V*1000,min=Lt/ q;
-const s=220/(L1+L2),y0=25,fig=svg(320,120,pg([[30,y0],[30+(L1+L2)*s,y0],[30+(L1+L2)*s,y0+h2*35],[30+L1*s,y0+h2*35],[30+L1*s,y0+h1*35],[30,y0+h1*35]])+tx(30+(L1*s)/ 2,y0-6,L1+" m")+tx(30+L1*s+(L2*s)/ 2,y0-6,L2+" m")+tx(26,y0+(h1*35)/ 2+4,fmt(h1)+" m","f-txt","end")+tx(34+(L1+L2)*s,y0+(h2*35)/ 2+4,fmt(h2)+" m","f-txt","start"),"piscine vue de côté");
-return X({id:"voldecomp",lv:2,titre:"La piscine à deux profondeurs",
-q:"Voici une piscine vue de côté : une partie peu profonde et une partie profonde. Elle mesure "+Q(w,"m")+" de large.",fig,
-parts:[{label:"Calcule le volume de la piscine en m³ (décompose-la en deux pavés).",pts:2},{label:"Combien de litres d'eau faut-il pour la remplir ?",pts:1},{label:"Une pompe débite "+q+" L par minute. Combien de temps faut-il pour la remplir (en h et min) ?",pts:2}],
-sol:ul([M(L1+" \\cdot "+w+" \\cdot "+N(h1)+" + "+L2+" \\cdot "+w+" \\cdot "+N(h2)+" = "+N(r6(L1*w*h1))+" + "+N(r6(L2*w*h2))+" = "+N(V))+" m³.",M(N(V)+u("m^3")+" = "+N(Lt)+u("L"))+" (1 m³ = 1000 L).",M(N(Lt)+" : "+q+" = "+N(min))+" min, soit environ "+dur(Math.round(min))+"."]),
-chk:[[Math.abs(V-w*L1*h1-w*L2*h2)<1e-9,"volume"]],vals:[V,Lt,min]});},
-()=>{const C=pk([3000,5000,8000]),d=pk([1.6,2,2.4]),Ab=PI*(d/ 2)**2,h=C/ 1000/ Ab,x=Math.round(h*pk([0.4,0.6,0.75])*10)/ 10,Vx=Ab*x*1000,gl=(C*10)/ 2.5;
-return X({id:"vol",lv:3,titre:"La citerne",
-q:"Une citerne d'eau de pluie est un cylindre de "+Q(d,"m")+" de diamètre. Elle peut contenir "+Q(C,"L")+".",
-parts:[{label:"Calcule l'aire de la base de la citerne (au centième de m²).",pts:1},{label:"Calcule sa hauteur (au cm).",pts:2},{label:"L'eau atteint "+Q(x,"m")+" de haut. Combien de litres contient-elle (au litre) ?",pts:1},{label:"Combien de verres de "+Q(2.5,"dL")+" pourrait-on remplir avec la citerne pleine ?",pts:1}],
-sol:ul([M("\\pi \\cdot "+N(d/ 2)+"^2 \\approx "+A(Ab,2))+" m².",M(C+u("L")+" = "+N(C/ 1000)+u("m^3"))+" ; "+M("h = V : A_{\\text{base}} = "+N(C/ 1000)+" : "+A(Ab,4)+" \\approx "+A(h,2))+" m.",M(A(Ab,4)+" \\cdot "+N(x)+" \\approx "+A(Ab*x,4))+" m³, soit environ "+N(Math.round(Vx))+" L.",M(N(C)+u("L")+" = "+N(C*10)+u("dL"))+" ; "+M(N(C*10)+" : 2{,}5 = "+N(gl))+" verres."]),
-chk:[[Math.abs(Ab*h*1000-C)<1e-6,"hauteur"],[x<h,"niveau"]],vals:[Ab,h,Vx,gl]});},
-];
-const RAISONS=[
-()=>{const pool=[
-()=>{const a=pk([2,3,0.5]);return[N(a)+" m³ = "+N(a*100)+" L",false,N(a)+" m³ = "+N(a*1000)+" L (1 m³ = 1000 dm³ = 1000 L)"];},
-()=>{const a=pk([4,7,12]);return[a+" dm³ = "+a+" L",true,"1 L = 1 dm³"];},
-()=>{const a=pk([250,330,750]);return[a+" cm³ = "+N(a/ 100)+" L",false,a+" cm³ = "+N(a/ 1000)+" L (1 L = 1000 cm³)"];},
-()=>{const a=pk([1.5,2.4,3]);return[N(a)+" m³ = "+N(a*1000)+" dm³",true,"1 m³ = 10 dm · 10 dm · 10 dm = 1000 dm³"];},
-()=>{const a=pk([3.5,2.2]);return[N(a)+" dL = "+N(a*100)+" cm³",true,"1 dL = 0,1 L = 100 cm³"];},
-()=>{const a=pk([2,5]);return[a+" m³ = "+a*100+" dm³",false,a+" m³ = "+a*1000+" dm³ (trois dimensions : 10 · 10 · 10)"];},
-];
-const L=sh(pool).slice(0,4).map((f)=>f()),w=who();
-return X({id:"uvol",lv:2,titre:"Trouve les erreurs",
-q:w.n+" a fait ces conversions."+tab(["","conversion"],L.map((x,i)=>[String.fromCharCode(65+i),x[0]])),
-parts:[{label:"Lesquelles sont fausses ?",pts:2},{label:"Corrige-les en expliquant.",pts:2}],
-sol:ul([L.some((x)=>!x[1])?L.map((x,i)=>(x[1]?"":String.fromCharCode(65+i))).filter(Boolean).join(", ")+".":"Aucune.",L.map((x,i)=>String.fromCharCode(65+i)+" : "+(x[1]?"juste, ":"faux, ")+x[2]).join(" ; ")+"."]),
-chk:[[L.length===4,"4"]],vals:[]});},
-()=>VF({id:"solides"},[
-()=>{const n=pk([5,6,8]);return["Un prisme dont la base a "+n+" côtés a "+(n+2)+" faces.",true,n+" faces latérales + 2 bases."];},
-()=>["Si on double le rayon d'un cylindre, son volume double.",false,"Il est multiplié par 4 (le rayon est au carré dans "+M("\\pi r^2 h")+")."],
-()=>["Si on double la hauteur d'un cylindre, son volume double.",true,M("\\pi r^2 \\cdot (2h) = 2 \\cdot \\pi r^2 h")+"."],
-()=>["Un cylindre est un prisme.",false,"Sa base est un disque, pas un polygone (mais on calcule son volume de la même façon : aire de la base · hauteur)."],
-()=>["Deux solides de même volume ont la même aire totale.",false,"Un cube de 2 cm (24 cm²) et un pavé 1 × 1 × 8 (34 cm²) ont tous deux 8 cm³."],
-]),
-];
-RICH.sol10={ids:["uvol","solides","vol","airelat","voldecomp"],label:"Solides et volumes (10e)",ex:EXS,raison:RAISONS,minutes:45};
-
-
-const sc=(n)=>"1\\,:\\,"+N(n);
-const EXP=[
-()=>{const E=pk([25000,50000]),dm=pk([8.4,6.2,11.6]),real=r6((dm*E)/ 100000),rk=pk([3.5,4.5,2.8]),mc=r6((rk*100000)/ E),[c2,k2]=pk([[4,1],[2,1],[3,1.5]]),E2=(k2*100000)/ c2,t=Math.round((real/ 4)*60);
-return X({id:"echelle",lv:1,titre:"La carte de randonnée",
-q:"Sur une carte à l'échelle "+M(sc(E))+", on prépare une randonnée. On marche à environ "+Q(4,"km/h")+".",
-parts:[{label:"Que signifie cette échelle ?",pts:1},{label:"Sur la carte, le chemin jusqu'au lac mesure "+Q(dm,"cm")+". Quelle est la distance réelle en km ? Combien de temps faut-il pour la parcourir ?",pts:2},{label:"Le refuge est à "+Q(rk,"km")+" à vol d'oiseau. À quelle distance est-il sur la carte ?",pts:1},{label:"Sur une autre carte, "+Q(c2,"cm")+" représentent "+Q(k2,"km")+". Quelle est son échelle ?",pts:1}],
-sol:ul(["1 cm sur la carte représente "+N(E)+" cm = "+N(E/ 100000)+" km en réalité.",M(N(dm)+" \\cdot "+N(E)+" = "+N(dm*E))+" cm = "+Q(real,"km")+" ; "+M(N(real)+" : 4 = "+N(real/ 4))+" h, environ "+dur(t)+".",M(N(rk*100000)+" : "+N(E)+" = "+N(mc))+" cm.",M(N(k2)+u("km")+" = "+N(k2*100000)+u("cm"))+" ; "+M(N(k2*100000)+" : "+c2+" = "+N(E2))+" : échelle "+M(sc(E2))+"."]),
-chk:[[Math.abs((mc*E)/ 100000-rk)<1e-9,"inverse"]],vals:[real,mc,E2,t]});},
-()=>{const P=pk([240,380,520]),tva=8.1,ttc=Math.round(P*1.081*100)/ 100,s=pk([15,20,30]),sold=r6(P*(1-s/ 100)),Qn=pk([150,200,250]),orig=Qn/ 1.25,dbl=r6(P*1.2*0.8);
-return X({id:"pctvar",lv:2,titre:"Prix et pourcentages",
-q:"Un vélo coûte "+chf(P)+" hors taxes. La TVA est de "+M("8{,}1\\,\\%")+".",
-parts:[{label:"Quel est son prix TVA comprise ? Par quel nombre multiplie-t-on ?",pts:2},{label:"En solde, le prix hors taxes baisse de "+s+" %. Quel est le nouveau prix hors taxes ?",pts:1},{label:"Après une hausse de 25 %, un casque coûte "+Qn+" CHF. Quel était son prix avant la hausse ?",pts:2},{label:"Le prix hors taxes du vélo augmente de 20 %, puis baisse de 20 %. Revient-il à "+P+" CHF ? Calcule.",pts:1}],
-sol:ul([M(P+" \\cdot 1{,}081 \\approx "+Nk(ttc,2))+" CHF (100 % + 8,1 % = 108,1 %).",M(P+" \\cdot "+N(1-s/ 100)+" = "+N(sold))+" CHF.",M(Qn+" : 1{,}25 = "+N(orig))+" CHF (et non "+Qn+" − 25 %, car les 25 % portaient sur l'ancien prix).",M(P+" \\cdot 1{,}2 \\cdot 0{,}8 = "+P+" \\cdot 0{,}96 = "+N(dbl))+" CHF : non, il a baissé de 4 %."]),
-chk:[[Math.abs(orig*1.25-Qn)<1e-9,"inverse"],[dbl<P,"baisse"]],vals:[ttc,sold,orig,dbl]});},
-()=>{const p=pk([8,10,12,15]),hz=pk([600,800,1200]),up=(p*hz)/ 100,rp=6,cm=pk([36,45,54]),lr=cm/ rp;let A,B,pa,pb;do{A=[pk([84,96,105]),pk([1200,1400,1500])];B=[pk([60,72,64]),pk([750,800,900])];pa=(A[0]/ A[1])*100;pb=(B[0]/ B[1])*100;}while(Math.abs(pa-pb)<0.5);
-return X({id:"pente",lv:2,titre:"Routes et rampes",
-q:"Une pente de "+M("p\\,\\%")+" signifie qu'on monte de "+M("p")+" m pour 100 m parcourus à l'horizontale.",
-parts:[{label:"Un panneau indique une pente de "+p+" %. De combien de mètres monte-t-on sur "+hz+" m à l'horizontale ?",pts:1},{label:"Une rampe pour fauteuil roulant ne doit pas dépasser 6 %. Quelle longueur horizontale faut-il pour monter une marche de "+cm+" cm ?",pts:2},{label:"La route A monte de "+A[0]+" m sur "+N(A[1])+" m à l'horizontale ; la route B monte de "+B[0]+" m sur "+B[1]+" m. Laquelle est la plus raide ?",pts:2}],
-sol:ul([M(p+"\\,\\% \\cdot "+hz+" = "+N(up))+" m.","6 cm pour 100 cm : "+M(cm+" : 6 \\cdot 100 = "+N((cm/ 6)*100))+" cm = "+Q((cm/ 6),"m")+".","A : "+M(A[0]+" : "+N(A[1])+" = "+N(r6(A[0]/ A[1])))+" = "+N(r6(pa))+" % ; B : "+M(B[0]+" : "+B[1]+" = "+N(r6(B[0]/ B[1])))+" = "+N(r6(pb))+" %. La route "+(pa>pb?"A":"B")+" est la plus raide."]),
-chk:[[Math.abs(pa-pb)>0.1,"comparaison"],[lr>0,"rampe"]],vals:[up,cm/ 6,pa,pb]});},
-()=>{const E=pk([50,100]),a=pk([9,8,7.5]),b=pk([7,6,5.5]),ra=r6((a*E)/ 100),rb=r6((b*E)/ 100),Ar=r6(ra*rb),Ap=r6(a*b),k2=E*E,A2=pk([20,24,18]),ap2=(A2*10000)/ k2;
-return X({id:"echelle",lv:3,titre:"Le plan de l'appartement",
-q:"Sur un plan à l'échelle "+M(sc(E))+", une chambre est un rectangle de "+Q(a,"cm")+" sur "+Q(b,"cm")+".",
-parts:[{label:"Quelles sont les dimensions réelles de la chambre, en m ?",pts:2},{label:"Calcule l'aire de la chambre sur le plan (en cm²) et en réalité (en m², puis en cm²).",pts:2},{label:"Par combien les aires sont-elles multipliées ? Compare avec l'échelle.",pts:1},{label:"Le salon mesure "+A2+" m² en réalité. Quelle aire occupe-t-il sur le plan ?",pts:1}],
-sol:ul([M(N(a)+" \\cdot "+E+" = "+N(a*E))+" cm = "+N(ra)+" m et "+M(N(b)+" \\cdot "+E+" = "+N(b*E))+" cm = "+N(rb)+" m.","Plan : "+M(N(a)+" \\cdot "+N(b)+" = "+N(Ap))+" cm² ; réalité : "+M(N(ra)+" \\cdot "+N(rb)+" = "+N(Ar))+" m² = "+N(Ar*10000)+" cm².",M(N(Ar*10000)+" : "+N(Ap)+" = "+N(k2)+" = "+E+"^2")+" : les longueurs sont multipliées par "+E+", les aires par "+M(E+"^2")+".",M(A2+u("m^2")+" = "+N(A2*10000)+u("cm^2"))+" ; "+M(N(A2*10000)+" : "+N(k2)+" = "+N(ap2))+" cm²."]),
-chk:[[Math.abs((Ar*10000)/ Ap-k2)<1e-6,"rapport des aires"]],vals:[ra,rb,Ap,Ar,k2,ap2]});},
-];
-const RAISONP=[
-()=>{const p=pk([8,10,12]),w=who();
-return X({id:"pente",lv:2,titre:"Trouve l'erreur",
-q:w.n+" lit un panneau « "+p+" % » et dit : « sur 1 km à l'horizontale, la route monte de "+p+" m ».",
-parts:[{label:"Quelle est son erreur ?",pts:1},{label:"De combien la route monte-t-elle vraiment sur 1 km à l'horizontale ?",pts:1},{label:"Quelle serait la pente d'une route qui monte de 1 m pour 1 m à l'horizontale ? Est-elle verticale ?",pts:1}],
-sol:ul([p+" % veut dire "+p+" m pour <b>100</b> m, pas pour 1000 m.",M(p+"\\,\\% \\cdot 1000 = "+p*10)+" m.","100 % ; elle n'est pas verticale : elle fait un angle de 45° avec l'horizontale."]),
-chk:[[p*10!==p,"x10"]],vals:[p*10]});},
-()=>VF({id:"pctvar"},[
-()=>{const P=pk([50,80,120]);return["Une hausse de 20 % suivie d'une baisse de 20 % ramène au prix de départ.",false,P+" → "+N(P*1.2)+" → "+N(r6(P*0.96))+" : on perd 4 %."];},
-()=>["Une baisse de 50 % suivie d'une hausse de 100 % ramène au prix de départ.",true,M("0{,}5 \\cdot 2 = 1")+"."],
-()=>["Sur une carte au "+M(sc(25000))+", 4 cm représentent 1 km.",true,M("4 \\cdot 25\\text{'}000 = 100\\text{'}000")+" cm = 1 km."],
-()=>["Une pente de 100 % est verticale.",false,"100 % : on monte de 100 m pour 100 m à l'horizontale, soit un angle de 45°."],
-()=>{const p=pk([15,25,40]);return["Augmenter de "+p+" %, c'est multiplier par "+N(1+p/ 100)+".",true,"100 % + "+p+" % = "+(100+p)+" % = "+N(1+p/ 100)+"."];},
-]),
-];
-RICH.prop10={ids:["prop","echelle","pctvar","pente"],label:"Proportionnalité (10e)",ex:EXP,raison:RAISONP,minutes:45};
-
-
-const NAME={5:"pentagone",6:"hexagone",8:"octogone",9:"ennéagone",10:"décagone",12:"dodécagone",15:"pentadécagone",18:"polygone à 18 côtés"};
-const polyFig=(n,lab)=>{const cx=150,cy=85,r=70,P=[];for(let k=0;k<n;k++){const a=-PI/ 2+(2*PI*k)/ n;P.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]);}
-return svg(300,175,pg(P,"f-shape")+ln(cx,cy,P[0][0],P[0][1],"f-accent","stroke-dasharray=\"4 3\"")+ln(cx,cy,P[1][0],P[1][1],"f-accent","stroke-dasharray=\"4 3\"")+"<circle cx=\""+cx+"\" cy=\""+cy+"\" r=\"3\" class=\"f-dot\"/>"+tx((P[0][0]+P[1][0])/ 2+8,(P[0][1]+P[1][1])/ 2-4,lab,"f-txt","start"),NAME[n]||"polygone");};
-const EXPO=[
-()=>{const n=pk([5,8,10,12]),c=pk([4,4.5,6,2.5]),ac=360/ n,ai=180-ac;
-return X({id:"polyreg",lv:1,titre:"Le "+NAME[n]+" régulier",
-q:"Un "+NAME[n]+" régulier a "+n+" côtés de "+Q(c,"cm")+". Son centre est relié à deux sommets voisins.",fig:polyFig(n,fmt(c)+" cm"),
-parts:[{label:"Calcule l'angle au centre.",pts:1},{label:"Calcule un angle intérieur du "+NAME[n]+". Explique.",pts:2},{label:"Calcule son périmètre.",pts:1},{label:"Calcule la somme de ses angles intérieurs de deux façons.",pts:1}],
-sol:ul([M("360° : "+n+" = "+N(ac)+"°")+".","Le triangle centre-côté est isocèle ; ses angles à la base valent "+M("(180° - "+N(ac)+"°) : 2 = "+N(ai/ 2)+"°")+" ; l'angle intérieur en vaut deux : "+M(N(ai)+"°")+".",M(n+" \\cdot "+N(c)+" = "+N(r6(n*c)))+" cm.",M(n+" \\cdot "+N(ai)+"° = "+N(n*ai)+"°")+", et aussi "+M("("+n+" - 2) \\cdot 180° = "+(n-2)*180+"°")+"."]),
-chk:[[Math.abs(n*ai-(n-2)*180)<1e-9,"somme"]],vals:[ac,ai,n*c,n*ai]});},
-()=>{const[ac,n1]=pk([[40,9],[30,12],[24,15],[36,10],[20,18]]),[ai,n2]=pk([[140,9],[150,12],[144,10],[156,15],[160,18]].filter((x)=>x[1]!==n1)),[P,c,n3]=pk([[42,3.5,12],[63,7,9],[37.5,2.5,15],[72,9,8]]);
-return X({id:"polyreg",lv:2,titre:"Retrouve le polygone",
-q:"Dans chaque cas, on cherche le nombre de côtés d'un polygone régulier.",
-parts:[{label:"Son angle au centre mesure "+M(ac+"°")+".",pts:1},{label:"Son angle intérieur mesure "+M(ai+"°")+".",pts:2},{label:"Son périmètre vaut "+Q(P,"cm")+" et un côté mesure "+Q(c,"cm")+".",pts:1},{label:"Un polygone régulier peut-il avoir un angle au centre de "+M("25°")+" ? Explique.",pts:1}],
-sol:ul([M("360 : "+ac+" = "+n1)+" côtés.","Angle au centre : "+M("180° - "+ai+"° = "+(180-ai)+"°")+", puis "+M("360 : "+(180-ai)+" = "+n2)+" côtés.",M(N(P)+" : "+N(c)+" = "+n3)+" côtés.","Non : "+M("360 : 25 = 14{,}4")+" n'est pas un nombre entier de côtés."]),
-chk:[[360/ ac===n1&&360/(180-ai)===n2&&Math.abs(P/ c-n3)<1e-9,"inverses"]],vals:[n1,n2,n3]});},
-()=>{const n=pk([6,8,10]),c=pk([2.4,3,3.6]),ap=Math.round((c/(2*Math.tan(PI/ n)))*100)/ 100,Ar=r6((n*c*ap)/ 2),px=pk([85,110,95]);
-return X({id:"polyreg",lv:2,titre:"Le kiosque",
-q:"Le sol d'un kiosque à musique est un "+NAME[n]+" régulier de côté "+Q(c,"m")+". La distance du centre au milieu d'un côté (l'apothème) mesure "+Q(ap,"m")+".",fig:polyFig(n,fmt(c)+" m"),
-parts:[{label:"En combien de triangles isocèles identiques peut-on découper le sol depuis le centre ? Quelle est l'aire d'un triangle ?",pts:2},{label:"Calcule l'aire du sol.",pts:1},{label:"Le revêtement coûte "+chf(px)+" le m². Quel est le prix (au franc) ?",pts:1},{label:"On pose une guirlande tout autour. Quelle longueur faut-il ?",pts:1}],
-sol:ul([n+" triangles de base "+N(c)+" m et de hauteur "+N(ap)+" m : "+M("\\frac{"+N(c)+" \\cdot "+N(ap)+"}{2} = "+N(r6((c*ap)/ 2)))+" m².",M(n+" \\cdot "+N(r6((c*ap)/ 2))+" = "+N(Ar))+" m².",M(N(Ar)+" \\cdot "+px+" \\approx "+N(Math.round(Ar*px)))+" CHF.",M(n+" \\cdot "+N(c)+" = "+N(r6(n*c)))+" m."]),
-chk:[[ap>c/ 2,"apothème"]],vals:[(c*ap)/ 2,Ar,Ar*px,n*c]});},
-()=>{const L=sh([5,7,8,9,10,12]).slice(0,3).sort((a,b)=>a-b),ai=(n)=>180-360/ n,tiles=(n)=>Number.isInteger(360/ ai(n));
-return X({id:"polyreg",lv:3,titre:"Paver le sol",
-q:"Un carreleur veut couvrir un sol avec des carreaux en forme de polygones réguliers, sans trou ni chevauchement. Autour de chaque sommet, les angles des carreaux doivent faire exactement 360°.",
-parts:[{label:"Calcule l'angle intérieur d'un triangle équilatéral, d'un carré et d'un hexagone régulier. Ces polygones peuvent-ils paver le sol seuls ? Explique.",pts:2},{label:"Même question pour des polygones réguliers à "+L.join(", ")+" côtés.",pts:2},{label:"Montre qu'on peut paver avec deux octogones réguliers et un carré autour de chaque sommet.",pts:1},{label:"Deux pentagones réguliers et un troisième polygone régulier se rencontrent en un sommet. Combien de côtés a ce troisième polygone ?",pts:1}],
-sol:ul(["60°, 90°, 120° : "+M("6 \\cdot 60° = 4 \\cdot 90° = 3 \\cdot 120° = 360°")+" : oui pour les trois.",L.map((n)=>n+" côtés : "+A(ai(n),2)+"° ; "+M("360 : "+A(ai(n),2)+(tiles(n)?" = "+360/ ai(n):" \\approx "+A(360/ ai(n),2)))+(tiles(n)?" : oui":" : non, ce n'est pas un nombre entier")).join(" ; ")+".",M("2 \\cdot 135° + 90° = 360°")+".",M("360° - 2 \\cdot 108° = 144°")+" ; "+M("180° - 144° = 36°")+" au centre, donc "+M("360 : 36 = 10")+" côtés : un décagone."]),
-chk:[[L.every((n)=>!tiles(n)),"aucun ne pave seul"],[2*ai(5)+ai(10)===360,"décagone"]],vals:L.map(ai)});},
-];
-const RAISONPO=[
-()=>VF({id:"polyreg"},[
-()=>["Un polygone dont tous les côtés ont la même longueur est régulier.",false,"Un losange (non carré) a quatre côtés égaux mais des angles différents."],
-()=>["Un carré est un polygone régulier.",true,"Côtés égaux et angles égaux (90°)."],
-()=>["Plus un polygone régulier a de côtés, plus ses angles intérieurs sont grands.",true,"L'angle au centre "+M("360° : n")+" diminue, donc "+M("180° - \\frac{360°}{n}")+" augmente."],
-()=>["Un polygone régulier peut avoir un angle intérieur de 100°.",false,"Il faudrait un angle au centre de 80° et "+M("360 : 80 = 4{,}5")+" côtés : impossible."],
-()=>["Tous les sommets d'un polygone régulier sont sur un même cercle.",true,"Ils sont tous à la même distance du centre."],
-]),
-()=>{const n=pk([5,8,9,10,12]),w=who();
-return X({id:"polyreg",lv:2,titre:"Trouve l'erreur",
-q:w.n+" affirme : « l'angle intérieur d'un "+NAME[n]+" régulier vaut "+M("360° : "+n+" = "+N(360/ n)+"°")+" ».",
-parts:[{label:"Quel angle "+w.n+" a-t-"+w.il+" calculé ?",pts:1},{label:"Calcule l'angle intérieur. Contrôle avec la somme des angles.",pts:2}],
-sol:ul(["L'angle au centre.",M("180° - "+N(360/ n)+"° = "+N(180-360/ n)+"°")+" ; contrôle : "+M(n+" \\cdot "+N(180-360/ n)+"° = "+N(n*(180-360/ n))+"° = ("+n+" - 2) \\cdot 180°")+"."]),
-chk:[[Math.abs(n*(180-360/ n)-(n-2)*180)<1e-9,"somme"]],vals:[180-360/ n]});},
-];
-RICH.poly10={ids:["polyreg"],label:"Figures planes (10e)",ex:EXPO,raison:RAISONPO,minutes:45};
-
-
-const pt=(L,x,y)=>M(L+"("+N(x)+" \\,;\\, "+N(y)+")");
-const nz=(a,b)=>{let v;do v=R.int(a,b);while(Math.abs(v)<2);return v;};
-const EXT=[
-()=>{const n=pk([12,16,18,20,24]),a=360/ n,k=R.int(3,n/ 2-1),Tm=pk([12,16,20]),m=R.int(n/ 2+1,n-2);
-return X({id:"rotation",lv:1,titre:"La grande roue",
-q:"Une grande roue porte "+n+" cabines régulièrement espacées, numérotées de 1 à "+n+" dans le sens de rotation. Elle fait un tour complet en "+Tm+" minutes. Un billet coûte "+pk([8,10,12])+" CHF.",
-parts:[{label:"Quel est l'angle de la rotation qui amène chaque cabine à la place de la suivante ?",pts:1},{label:"La roue tourne de "+M(N(k*a)+"°")+". À la place de quelle cabine se trouve maintenant la cabine 1 ?",pts:1},{label:"La cabine 1 est en bas. Combien de temps lui faut-il pour arriver tout en haut ? Pour faire un quart de tour ?",pts:2},{label:"De quel angle la roue a-t-elle tourné quand la cabine 1 est à la place de la cabine "+m+" ?",pts:1}],
-sol:ul([M("360° : "+n+" = "+N(a)+"°")+".",M(N(k*a)+" : "+N(a)+" = "+k)+" places : la cabine 1 est à la place de la cabine "+(1+k)+".","Un demi-tour : "+M(Tm+" : 2 = "+Tm/ 2)+" min ; un quart de tour : "+M(Tm+" : 4 = "+N(Tm/ 4))+" min. Le prix du billet ne sert à rien.",M((m-1)+" \\cdot "+N(a)+"° = "+N((m-1)*a)+"°")+"."]),
-chk:[[k*a<360&&(m-1)*a<360,"angles"]],vals:[a,k*a,1+k,Tm/ 2,Tm/ 4,(m-1)*a]});},
-()=>{const[Lr,k1,k2]=pk([[450,18,50],[450,25,90],[360,24,45],[360,18,90],[432,18,48]]),lm=Lr/ k1,wm=pk([9,10,10.5]),wr=r6((wm*k1)/ 100),l2=Lr/ k2;
-return X({id:"agrand",lv:2,titre:"La maquette",
-q:"Une voiture réelle mesure "+Q(Lr/ 100,"m")+" de long. Un collectionneur en a une maquette à l'échelle "+M("1\\,:\\,"+k1)+".",
-parts:[{label:"Quelle est la longueur de la maquette, en cm ?",pts:1},{label:"La maquette a "+Q(wm,"cm")+" de large. Quelle est la largeur réelle de la voiture ?",pts:1},{label:"Combien de fois plus de peinture faut-il pour la vraie voiture que pour la maquette ?",pts:2},{label:"Une autre maquette de la même voiture mesure "+Q(l2,"cm")+". Quelle est son échelle ?",pts:1}],
-sol:ul([M(Lr+" : "+k1+" = "+N(lm))+" cm.",M(N(wm)+" \\cdot "+k1+" = "+N(wm*k1))+" cm = "+Q(wr,"m")+".","Les longueurs sont multipliées par "+k1+", les aires par "+M(k1+"^2 = "+k1*k1)+" : "+k1*k1+" fois plus.",M(Lr+" : "+N(l2)+" = "+k2)+" : échelle "+M("1\\,:\\,"+k2)+"."]),
-chk:[[Number.isInteger(lm*2)&&Math.abs(Lr/ l2-k2)<1e-9,"échelles"]],vals:[lm,wr,k1*k1,k2]});},
-()=>{let P;do P=[[nz(1,5),nz(1,4)],[nz(2,5),nz(-3,3)],[nz(-3,3),nz(2,5)]];while(new Set(P.map((p)=>p.join())).size<3);
-const r90=([x,y])=>[-y,x],r180=([x,y])=>[-x,-y],I=P.map(r90),J=P.map(r180);
-return X({id:"rotation",lv:2,titre:"Quart de tour dans le repère",
-q:"Le triangle "+M("ABC")+" a pour sommets "+pt("A",...P[0])+", "+pt("B",...P[1])+", "+pt("C",...P[2])+". On le fait tourner autour de l'origine "+M("O")+".",fig:grid(-6,6,-6,6,[[...P[0],"A"],[...P[1],"B"],[...P[2],"C"]],[[P]]),
-parts:[{label:"Construis l'image de "+M("A")+" par la rotation de centre "+M("O")+" de 90° dans le sens inverse des aiguilles d'une montre, et donne ses coordonnées.",pts:1},{label:"Donne les coordonnées des images de "+M("B")+" et "+M("C")+". Quelle règle observes-tu ?",pts:2},{label:"Donne les coordonnées des images de "+M("A")+", "+M("B")+", "+M("C")+" par la rotation de 180°. À quelle autre transformation correspond-elle ?",pts:2}],
-sol:ul([pt("A'",...I[0])+".",pt("B'",...I[1])+", "+pt("C'",...I[2])+" : "+M("(x \\,;\\, y) \\to (-y \\,;\\, x)")+".",pt("A''",...J[0])+", "+pt("B''",...J[1])+", "+pt("C''",...J[2])+" : c'est la symétrie de centre "+M("O")+" "+M("(x \\,;\\, y) \\to (-x \\,;\\, -y)")+"."]),
-chk:[[P.every((p,i)=>r90(r90(p)).join()===J[i].join()),"deux quarts de tour"]],vals:[]});},
-()=>{const P=pk([24,30,36]),Ar=pk([32,40,45]),k=pk([1.5,2.5,3]),kr=pk([0.4,0.6,0.8]),m=pk([[6.25,2.5],[2.25,1.5],[9,3],[1.44,1.2]]);
-return X({id:"agrand",lv:3,titre:"Le logo",
-q:"Un logo a un périmètre de "+Q(P,"cm")+" et une aire de "+Q(Ar,"cm^2")+".",
-parts:[{label:"On l'agrandit avec le rapport "+N(k)+". Calcule le nouveau périmètre et la nouvelle aire.",pts:2},{label:"On le réduit avec le rapport "+N(kr)+". Calcule le nouveau périmètre et la nouvelle aire.",pts:2},{label:"Sur une affiche, l'aire du logo est multipliée par "+N(m[0])+". Par combien ses longueurs ont-elles été multipliées ?",pts:1}],
-sol:ul(["Périmètre "+M(P+" \\cdot "+N(k)+" = "+N(P*k))+" cm ; aire "+M(Ar+" \\cdot "+N(k)+"^2 = "+Ar+" \\cdot "+N(k*k)+" = "+N(r6(Ar*k*k)))+" cm².","Périmètre "+M(P+" \\cdot "+N(kr)+" = "+N(r6(P*kr)))+" cm ; aire "+M(Ar+" \\cdot "+N(r6(kr*kr))+" = "+N(r6(Ar*kr*kr)))+" cm² (une réduction : rapport plus petit que 1).","Par "+M(N(m[1]))+", car "+M(N(m[1])+"^2 = "+N(m[0]))+"."]),
-chk:[[Math.abs(m[1]*m[1]-m[0])<1e-9,"racine"]],vals:[P*k,Ar*k*k,P*kr,Ar*kr*kr,m[1]]});},
-];
-const RAISONT=[
-()=>VF({id:"agrand"},[
-()=>["Une rotation de 180° est une symétrie centrale.",true,"Chaque point va de l'autre côté du centre, à la même distance."],
-()=>{const k=pk([3,4]);return["Un agrandissement de rapport "+k+" multiplie l'aire par "+k+".",false,"Il la multiplie par "+M(k+"^2 = "+k*k)+"."];},
-()=>["Une rotation conserve les longueurs et les angles.",true,"La figure tourne sans se déformer."],
-()=>["Un agrandissement conserve les angles.",true,"La forme reste la même, seules les longueurs changent."],
-()=>["Une réduction a un rapport plus grand que 1.",false,"Son rapport est entre 0 et 1 (ex. 0,5)."],
-()=>["Quatre quarts de tour de suite ramènent la figure à sa place.",true,M("4 \\cdot 90° = 360°")+"."],
-]),
-()=>{const a=nz(2,6),b=nz(2,6),w=who();
-return X({id:"rotation",lv:2,titre:"Trouve l'erreur",
-q:w.n+" fait tourner "+pt("A",a,b)+" d'un quart de tour (90°) autour de "+M("O")+", dans le sens inverse des aiguilles d'une montre, et obtient "+pt("A'",b,-a)+".",
-parts:[{label:"Dans quel sens "+w.n+" a-t-"+w.il+" tourné ?",pts:1},{label:"Donne la bonne image.",pts:1}],
-sol:ul(["Dans le sens des aiguilles d'une montre : "+M("(x \\,;\\, y) \\to (y \\,;\\, -x)")+".",pt("A'",-b,a)+" (règle "+M("(x \\,;\\, y) \\to (-y \\,;\\, x)")+")."]),
-chk:[[!(b===-b&&-a===a),"différent"]],vals:[-b,a]});},
-];
-RICH.transf10={ids:["agrand","rotation"],label:"Transformations du plan (10e)",ex:EXT,raison:RAISONT,minutes:45};
-})();
-
+indicesForme("bicarre",{"bic-rectangle":"Note \\(x\\) un côté : l'autre vaut l'aire divisée par \\(x\\). Pythagore avec la diagonale, puis remplace \\(x^2\\) par une nouvelle inconnue : équation du 2e degré.","bic-param":"Remplace \\(x\\) par la solution donnée pour trouver \\(c\\) ; puis remplace \\(x^2\\) par une nouvelle inconnue."},{seul:12});
+indicesForme("eq3",{"eq3-param":"Remplace \\(x\\) par la solution donnée : tu obtiens \\(m\\). Puis mets \\(x\\) en évidence.","eq3-grouper":"Ramène tout dans un membre, puis groupe les deux premiers termes et les deux derniers : un facteur commun apparaît."},{seul:12});
+indicesForme("f2",{"f2-arche":"Place l'origine au milieu, au sol : le sommet est sur l'axe vertical, et l'arche touche le sol à une demi-largeur du milieu.","f2-jet":"Le départ et l'arrivée sont les zéros ; le sommet est au milieu, à la hauteur maximale."},{seul:12});
+indicesForme("f2formes",{"canon-zeros-f0":"Forme factorisée avec les deux zéros ; \\(f(0)\\) donne \\(a\\) ; le sommet est au milieu des zéros.","sommet-coefs":"Écris \\(a(x - h)^2 + k\\) avec le sommet, puis développe et compare."},{seul:12});
+indicesForme("fimg",{"instants":"Écris que \\(h(t)\\) vaut la hauteur donnée et ramène à 0 : deux instants, l'un en montant, l'autre en redescendant."},{seul:12});
+indicesForme("graphefct",{"raccord-param":"En \\(x = k\\), les deux morceaux doivent donner la même image : écris cette égalité.","couchee-branche":"Remplace \\(x\\) par le nombre donné : équation du 2e degré en \\(y\\) ; garde la solution de la bonne partie."},{seul:12});
+indicesForme("lectgraph",{"ff-equation":"Pose \\(u = f(x)\\) : lis d'abord les \\(u\\) dont l'image est le nombre donné, puis les préimages de chaque \\(u\\).","signe-produit":"Lis les zéros de chaque fonction et où chacune est positive ; un tableau de signes donne le signe du produit.","croissante-positive":"Lis où la courbe est du bon côté de l'axe, puis où elle monte ou descend ; garde ce qui est commun."},{seul:12});
+indicesForme("racinv",{"inv-milieu":"Égale les deux expressions et multiplie par \\(x\\) : équation du 2e degré. Le milieu se calcule avec les coordonnées de \\(A\\) et de \\(B\\).","sqrt-point":"Élève au carré pour enlever la racine, résous, puis vérifie chaque solution dans l'équation de départ."},{seul:12});
+indicesForme("implication",{"preuve-multiple":"Traduis l'hypothèse en écrivant \\(n\\) comme un multiple plus un reste, développe le carré, puis regroupe pour mettre le nombre en évidence.","compte-ce-et":"Un contre-exemple vérifie l'hypothèse mais pas la conclusion. « Pair et multiple de… » : multiple de quel nombre ?","compte-ce-rec":"Écris d'abord la réciproque ; un contre-exemple vérifie son hypothèse mais pas sa conclusion."},{seul:12});
+indicesForme("trigrel",{"tan-perimetre":"Avec \\(\\tan\\alpha\\) et \\(\\sin^2\\alpha + \\cos^2\\alpha = 1\\) (ou un triangle auxiliaire), trouve \\(\\cos\\alpha\\) et \\(\\sin\\alpha\\).","tan-complement":"Calcule \\(\\cos\\alpha\\) avec \\(\\sin^2\\alpha + \\cos^2\\alpha = 1\\) ; pour \\(\\beta = 90° - \\alpha\\), sinus et cosinus s'échangent."},{seul:12});
 

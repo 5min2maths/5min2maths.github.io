@@ -8,7 +8,7 @@ const VOTE_ENDPOINT="https://script.google.com/macros/s/AKfycbym3jQKGDc1RrOsR7gq
 
 
 
-const BUILD="c9397a6613";
+const BUILD="ddd1a59ff5";
 const ERR_MAX=5;
 var errMem=null;
 
@@ -189,7 +189,6 @@ return s;
 let state=bootState(Store.load());
 const save=()=>Store.save(state);
 
-const navTabs=(cur,dots={})=>`<nav class="tabs" aria-label="Sections"><div class="tabs-inner" role="tablist">${HOME_TABS.map(([id,label,ic])=>`<button class="tab" role="tab" data-tab="${id}" aria-selected="${id===cur}"><span class="tab-ic"><svg viewBox="0 0 24 24">${ic}</svg>${dots[id]&&id!==cur?'<i class="tab-dot"></i>':""}</span>${label}</button>`).join("")}</div></nav>`;
 
 
 const homeBusy=()=>typeof session!=="undefined"&&session&&session.i<session.plan.length&&session.answered>0;
@@ -743,14 +742,11 @@ function screenPlacementDone(pr){
 if(!pr||!pr.n){const P=Object.values(state.notions).filter((s)=>s.placed);pr={n:P.length,ok:P.filter((s)=>s.m>=0.75).length,dk:P.filter((s)=>s.m<0.25).length};}
 const fmt=Engine.todayFormat(state),plan=Engine.planSession(state,fmt);
 firstPlan={d:day(),fmt,plan,st:state};
-const ids=[...new Set(plan.filter((e)=>!String(e).startsWith("PROB:")).map((e)=>String(e).split("|")[0]))];
-const noms=ids.filter((id)=>NOTIONS.some((x)=>x.id===id)).map(nLabel).slice(0,3);
 h(`${brand}<h2>Ton <span class="mark">point de départ</span></h2>
   <p class="placement-cheer">${esc(placementSentence(pr))}</p>
-  ${noms.length?`<div class="card flat pdep-first"><h3>Ta première séance</h3><p class="small muted">${noms.length>1?"Elle commence par ces notions :":"Elle commence par cette notion :"}</p><ul class="pdep-list">${noms.map((t)=>`<li>${esc(t)}</li>`).join("")}</ul>
-  <p class="small muted">Ton niveau se précise au fil des séances ; ta progression chapitre par chapitre est dans 🏅 Mon butin.</p></div>`:""}
+  ${""}
   <div class="card flat"><p class="small muted">Les notions de ton année s'ajoutent au fur et à mesure, dans l'ordre du programme. Si une question porte sur quelque chose que tu n'as pas encore vu en classe, touche « Pas encore vu en classe » : elle reviendra plus tard, sans pénalité.</p></div>
-  <button class="btn-primary btn-big" id="go">Voir ma première séance</button>`);
+  <button class="btn-primary btn-big" id="go">Commencer</button>`);
 document.getElementById("go").onclick=screenHome;
 }
 
@@ -768,7 +764,6 @@ const r=st.elo.r,gap=r-ref,mot=NIVEAUX.filter(([at])=>gap>=at).pop()[1];
 return{r,mot,i:NIVEAUX.findIndex(([,m])=>m===mot),ref,titre:/^au /.test(mot)?"A"+mot.slice(1):"Niveau "+mot,pct:Math.max(4,Math.min(100,Math.round(((gap+450)/ 750)*100)))};
 }
 
-function niveauCard(){return`<div class="card flat stack niv-card" id="mon-niveau">${niveauBody()}</div>`;}
 function niveauBody(){
 const e=state.elo,nv=niveauOf(state),log=e.log||[],today=day();
 const at=(d)=>{const L=log.filter((x)=>x[0]<=d);return L.length?L[L.length-1][1]:null;};
@@ -974,22 +969,6 @@ const H=(state.history||[]).filter((x)=>x.date>=from&&x.date<=to&&Engine.practic
 if(!H.length)return null;
 const n=H.reduce((a,x)=>a+x.n,0);
 return{days:H.length,n,msg:H.length>=5?"Superbe régularité, continue comme ça !":H.length>=3?"Bonne régularité. Essaie d'ajouter un jour cette semaine.":"Chaque jour compte : vise 3 jours cette semaine."};
-}
-
-
-function weekRecapCard(){
-const now=new Date(day()+"T12:00:00"),dow=(now.getDay()+6)%7;
-if(dow>2||state.recapSeen===weekKey())return"";
-const mon=addDays(day(),-dow),from=addDays(mon,-7),to=addDays(mon,-1);
-const H=(state.history||[]).filter((x)=>x.date>=from&&x.date<=to&&Engine.practiced(x));
-if(!H.length)return"";
-const n=H.reduce((a,x)=>a+x.n,0),log=(state.elo&&state.elo.log)||[];
-const at=(d)=>{const L=log.filter((x)=>x[0]<=d);return L.length?L[L.length-1][1]:null;};
-const r1=at(to),r0=at(addDays(from,-1))??(log.find((x)=>x[0]>=from)||[])[1],dr=r1!==null&&r0!=null?r1-r0:null;
-return`<div class="card flat stack recap-card"><div class="eyebrow">📅 Ta semaine dernière</div>
-    <p><b>${H.length}</b> jour${H.length>1?"s":""} de pratique · <b>${n}</b> question${n>1?"s":""}</p>
-    <p class="small muted">${H.length>=5?"Superbe régularité, continue comme ça !":H.length>=3?"Bonne régularité. Essaie d'ajouter un jour cette semaine.":"Chaque jour compte : vise 3 jours cette semaine."}</p>
-    <button class="btn-ghost small" id="recapok">OK</button></div>`;
 }
 
 
@@ -1450,7 +1429,7 @@ document.getElementById("tuto").onclick=()=>screenTuto(screenSettings,"reglages"
 document.getElementById("level").onclick=()=>{draft={...state.profile,keepSys:true};screenLevel();};
 document.getElementById("r1").onclick=()=>{
 document.getElementById("reset").innerHTML='<span class="small">Effacer ta progression (pépites, grades, minéraux, Mathélo) ?</span><button id="r2">Oui, effacer</button><button class="btn-ghost" id="r3">Non</button>';
-document.getElementById("r2").onclick=()=>{Store.clear();try{localStorage.removeItem("m2m-device");localStorage.removeItem("m2m-ping");localStorage.removeItem(ERRLOG_KEY);}catch(e){}state=null;uiApply();screenWelcome();};
+document.getElementById("r2").onclick=()=>{Store.clear();try{localStorage.removeItem("m2m-device");localStorage.removeItem("m2m-ping");localStorage.removeItem(ERRLOG_KEY);localStorage.removeItem("m2m-stats");}catch(e){}["tuto","sessN","lastBackup","backupLater","statsSeen","statsLater"].forEach((k)=>delete UI[k]);uiSave();state=null;uiApply();screenWelcome();};
 document.getElementById("r3").onclick=screenSettings;
 };
 }
@@ -1466,7 +1445,6 @@ const noteCls=(n)=>(n===null?"none":isFR()?["low","frag","ok","good"][lsuK(n)]:n
 
 const sixHint=(n)=>(n===5&&!isFR()&&typeof SIX_TXT!=="undefined"?`<small class="rper muted">${SIX_TXT}</small>`:"");
 const noteTxt=(n)=>(n===null?(isFR()?"pas encore":"pas testé"):isFR()?LSU[lsuK(n)]:String(n).replace(".",","));
-const avgTxt=(a)=>(a===null?"":isFR()?" · maîtrise "+LSU[lsuK(a)].toLowerCase():" · moyenne "+String(Math.round(a*10)/ 10).replace(".",","));
 
 const ctestNote=(ct)=>{if(ct.row&&ct.row.ref)return Referentiel.note(state,ct.row.ref);const r=ct.code&&typeof Referentiel!=="undefined"?Referentiel.find(state.profile,ct.code):null;return r?Referentiel.note(state,r):compNote((state.comps||{})[ct.cid]);};
 const refOn=()=>typeof Referentiel!=="undefined"&&!!Referentiel.of(state.profile);
@@ -1613,7 +1591,7 @@ const tY=progCount(year),refRows=ref&&!!jjRefRows([]),THM=jsSpec()?chThemes(year
 if(openLabel===undefined&&!chs.some((c)=>c.now)){const w=year.find((c)=>c.ids.some((id)=>state.notions[id]&&state.notions[id].seen>0))||year[0];if(w)openLabel=w.label;}
 const ROWS=[];
 
-const vzBtn=(I)=>{const id=(I||[]).find((x)=>visuOf(x));return id?`<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">🎬</button>`:"";};
+const vzBtn=(I)=>{const L=(I||[]).filter((x)=>visuOf(x)),id=L.find((x)=>[].concat(visuOf(x)).includes("prison"))||L[0];return id?`<button type="button" class="ctest vz-open vz-js" data-vid="${id}" aria-label="Voir la visualisation" title="Visualisation">🎬</button>`:"";};
 const row=(r,c)=>{
 if(c.spec){
 const cod=r.codes.map((x)=>`<small class="js-code" title="${x}">${x}</small>`).join(" ");
@@ -1718,30 +1696,6 @@ if(typeof MinVue!=="undefined")go();else if(typeof window.loadPack==="function")
 
 
 function newBadgesCard(){if((state.badgesNew||[]).length){state.badgesNew=[];save();}return"";}
-function newBadgesCardAvant(){
-const ids=(state.badgesNew||[]).filter((id,i,a)=>a.indexOf(id)===i),L=Badges.list(state);
-if(!ids.length)return"";
-state.badgesNew=[];save();
-const xs=ids.map((id)=>L.find((x)=>x.id===id)).filter(Boolean);
-return`<div class="card pop stack bdg-new"><div class="eyebrow">${xs.length>1?"Nouveaux badges":"Nouveau badge"} !</div>
-  ${xs.map((x)=>`<div class="bdg-row">${Badges.icon(x,true,64)}<div><b>${x.name}</b><div class="small muted">${x.crit}</div></div></div>`).join("")}</div>`;
-}
-function badgesSection(){
-const got=state.badges||{},b=Badges.bc(state),L=Badges.list(state);
-const fmt=(d)=>ddmm(d);
-
-return`<details class="card flat stack bdg-sec bdg-fold"><summary class="spread"><h3>🏅 Mes badges</h3><b>${Object.keys(got).length} / ${L.length}</b></summary>
-  ${Object.entries(BADGE_FAM).map(([f,label])=>`<div class="eyebrow">${label}</div><div class="bdg-grid">${L.filter((x)=>x.fam===f).map((x)=>{
-const on=!!got[x.id],p=x.prog(state,b);
-const info=on?"Gagné le "+fmt(got[x.id])+". "+x.crit:x.crit+(p[1]>1?` Où tu en es : ${p[0]} / ${p[1]}.`:"");
-return`<button type="button" class="bdg${on?"":" off"}" data-info="${esc(x.name+" · "+info)}">${Badges.icon(x,on,48)}<span class="bdg-n">${x.name}</span><span class="small muted">${on?fmt(got[x.id]):p[1]>1?p[0]+" / "+p[1]:"à gagner"}</span></button>`;
-}).join("")}</div>`).join("")}
-  <p class="small muted bdg-info" aria-live="polite">Touche un badge pour savoir comment le gagner.</p></details>`;
-}
-function bindBadges(root){
-const info=root.querySelector(".bdg-info");
-root.querySelectorAll(".bdg[data-info]").forEach((x)=>(x.onclick=()=>{info.textContent=x.dataset.info;root.querySelectorAll(".bdg").forEach((y)=>y.setAttribute("aria-pressed",y===x));}));
-}
 
 
 
@@ -1792,7 +1746,11 @@ const esc_=(e)=>{if(e.key==="Escape")close();};
 document.addEventListener("keydown",esc_);
 bg.querySelector(".vz-close").onclick=close;bg.querySelector(".vz-close").focus({preventScroll:true});
 }
-function bindVisuOpen(root){(root||app).querySelectorAll(".vz-open[data-vid]").forEach((b)=>{if(!b.dataset.on){b.dataset.on=1;b.onclick=()=>visuFull(visuOf(b.dataset.vid),{eyebrow:"🎬 Visualisation · "+esc(nLabel(b.dataset.vid))});}});}
+
+
+
+const vzJsFirst=(b,v)=>(b.classList.contains("vz-js")&&Array.isArray(v)&&v.includes("prison")?["prison",...v.filter((x)=>x!=="prison")]:v);
+function bindVisuOpen(root){(root||app).querySelectorAll(".vz-open[data-vid]").forEach((b)=>{if(!b.dataset.on){b.dataset.on=1;b.onclick=()=>visuFull(vzJsFirst(b,visuOf(b.dataset.vid)),{eyebrow:"🎬 Visualisation · "+esc(nLabel(b.dataset.vid))});}});}
 
 
 
@@ -1831,9 +1789,17 @@ if(h)h.innerHTML='<span class="act-n">'+(X.mode==="manip"?"🖐️":"✍️")+"<
 const setG=(t)=>{if(t.includes("\\(")){goal.innerHTML=t;typeset(goal);}else goal.textContent=t;};
 setG(X.lab(0)+" · "+X.defis[0]);
 if(fb&&goal&&goal.previousElementSibling!==fb)goal.before(fb);
-X.play(el.querySelector(".act-box"),(k,msg)=>{
-fb.innerHTML=`<div class="fb ok">✓ ${msg}</div>`;
-if(k+1<X.defis.length)setG(X.lab(k+1)+" · "+X.defis[k+1]);else goal.textContent=X.fin;
+
+
+
+const box=el.querySelector(".act-box");
+X.play(box,(k,msg)=>{
+goal.hidden=true;
+const more=k+1<X.defis.length;
+fb.innerHTML=`<div class="fb ok">✓ ${msg}</div>${more?`<button type="button" class="btn-primary act-next">${X.lab(k+1)} →</button>`:""}`;
+if(!more)return;
+box.hidden=true;
+fb.querySelector(".act-next").onclick=()=>{fb.innerHTML="";box.hidden=false;goal.hidden=false;setG(X.lab(k+1)+" · "+X.defis[k+1]);goal.classList.remove("act-new");void goal.offsetWidth;goal.classList.add("act-new");};
 });
 });
 }
@@ -2104,7 +2070,7 @@ return`<div class="now-sample"><div class="qtext">${q.q}</div>${q.fig?`<div clas
 
 
 
-const nowOwn=(id)=>{const n=NOTIONS.find((x)=>x.id===id),pl=n&&placeOf(n,state.profile);return!!(pl&&pl[0]===state.profile.grade);};
+const nowOwn=(id)=>{const n=NOTIONS.find((x)=>x.id===id),pl=n&&placeOf(n,state.profile);return!!(pl&&pl[0]===state.profile.grade)||!!(n&&state.profile.system==="CH"&&(n.ownCH||[]).includes(state.profile.grade));};
 
 
 
@@ -2139,7 +2105,7 @@ const JS=jsRows(ch.ids),jsOf=(id)=>{const r=JS.find((x)=>jsIds(x).includes(id));
 const card=(id)=>{const smp=nowSampleId(id);return smp?`<button type="button" class="card now-card-pick now-sub${sel.has(id)?" on":""}" data-id="${id}" aria-pressed="${sel.has(id)}" aria-label="Je sais… ${esc(jsOf(id))}"><span class="small muted js-head">Je sais…</span><b class="now-js">${jsOf(id)}</b>${smp}</button>`:"";};
 
 
-const A=[...own,...older].map(card).join(""),B="";
+const A=[...older,...own].map(card).join(""),B="";
 h(`${brand}<h2>Et en ce moment, <span class="mark">plutôt quoi</span>&nbsp;?</h2>
   <p class="muted">${esc(ch.label.replace(/^\d+\.\s*/,""))}</p>
   <button class="btn-primary btn-big" id="nowall">Tout le chapitre</button>
@@ -2847,6 +2813,12 @@ if(!redo&&q&&session.replayQ&&session.replayAt===session.i){
 const R=session.replayQ,nb=(x)=>(String(x.q).replace(/<[^>]*>/g,"").match(/\d/g)||[]).length,n0=nb(R),
 sc=(x)=>(x.q===R.q||x.parts?-1e4:(x.ctx&&x.ctx===R.ctx?1e3:0)-nb(x)+(nb(x)<=n0?100:0));
 let best=sc(q);
+
+
+
+if(R.ctx)for(const lv of[level,R.d]){if(!lv||lv>R.d||best>=1e3)continue;
+const c=Engine.make(state,id,lv,undefined,false,{ctx:R.ctx,n:lv<R.d?60:150,best:(x)=>(x.q===R.q||x.parts||(lv!==level&&nb(x)>n0)?-1e9:-nb(x))});
+if(c&&sc(c)>best&&(lv===level||nb(c)<=n0)){q=c;best=sc(c);}}
 for(const lv of[level,R.d])for(let k=0;k<12&&best<1e3&&lv;k++){let c=null;try{c=Engine.make(state,id,lv,1+Math.floor(Math.random()*999983));}catch(e){}if(c&&sc(c)>best&&(lv===level||nb(c)<=n0)){q=c;best=sc(c);}}
 for(let k=0;k<12&&best>=1e3;k++){let c=null;try{c=Engine.make(state,id,q.d,1+Math.floor(Math.random()*999983));}catch(e){}if(c&&sc(c)>best){q=c;best=sc(c);}}
 }
@@ -2876,6 +2848,17 @@ if(!redo&&q&&session.lessonShown===id&&lessonEcho(id,q)){
 for(let k=0;k<60;k++){
 const c=kind==="drill"&&k<20?Engine.makeDrill(state,id):Engine.make(state,id,Math.min(4,(q.d||level)+(k>=40?1:0)));
 if(c&&!lessonEcho(id,c)){q=c;break;}
+}
+}
+
+
+
+if(session.visu&&session.visu.id===id&&q&&!(redo&&redo.parts)){
+const va=session.visu.anim,Lv=Engine.visuLevels(state,id,va);
+if(!Engine.visuFit(va,id,q)&&Lv.length){
+const lv=Lv.includes(q.d)?q.d:Lv.reduce((a,b)=>(Math.abs(b-(q.d||1))<Math.abs(a-(q.d||1))?b:a));
+for(let k=0;k<40&&!Engine.visuFit(va,id,q);k++)q=Engine.make(state,id,lv);
+for(let s=1;s<=40&&!Engine.visuFit(va,id,q);s++){const q2=Engine.make(state,id,lv,s);if(Engine.visuFit(va,id,q2))q=q2;}
 }
 }
 q.kind=kind;
@@ -2926,14 +2909,14 @@ if(replay){session.replayWas=session.plan[session.i+1];session.plan[session.i+1]
 if(!replay&&!session.weekly&&!session.prep&&!session.carnet&&sc<0.5){
 session.remed=session.remed||new Set();
 
-const p=!session.remed.has(id)&&session.i+1<session.plan.length&&Engine.remediation(state,id);
+const p=!session.remed.has(id)&&!session.visu&&session.i+1<session.plan.length&&Engine.remediation(state,id);
 if(p){session.remed.add(id);session.plan[session.i+1]=p+"|1|rem";}
 }
 
 
 
 if(!redo)session.failRun=res.solved&&res.tries===1?0:(session.failRun||0)+1;
-if(!redo&&!replay&&!session.easeUsed&&!session.weekly&&!session.prep&&!session.carnet&&!session.ctest&&session.failRun>=2&&session.i+1<session.plan.length){const e2=Engine.easeNext(state,session.plan,session.i,id,q.d);if(e2){session.plan[session.i+1]=e2;session.easeUsed=true;}}
+if(!redo&&!replay&&!session.easeUsed&&!session.weekly&&!session.prep&&!session.carnet&&!session.ctest&&session.failRun>=2&&session.i+1<session.plan.length){const e2=Engine.easeNext(state,session.plan,session.i,id,q.d);if(e2&&!(session.visu&&e2.split("|")[0]!==session.visu.id)){session.plan[session.i+1]=e2;session.easeUsed=true;}}
 
 
 const w=redo?0:res.dontKnow?0.4:1;
@@ -3037,7 +3020,10 @@ const numKeys=(spec)=>{const ex=exactKeys(spec).concat(spec.pow?["^"]:[],spec.pc
 let KP_TXT="";
 const keyCase=(v)=>{if(!/^[a-z]$/.test(v))return v;const m=(KP_TXT.match(/\\\(.*?\\\)/g)||[]).join(" ").replace(/\\[a-zA-Z]+/g," "),has=(c)=>new RegExp("(^|[^A-Za-z])"+c+"(?![A-Za-z])").test(m);
 return has(v.toUpperCase())&&!has(v)?v.toUpperCase():v;};
-const keyLetters=(spec)=>{let L=[];try{if(spec&&spec.kind==="expr")L=[...Expr.vars(Expr.parse(spec.expr))].sort().map(keyCase);}catch(e){}if(!L.length||(L.length<=2&&L.every((v)=>v==="x"||v==="y")))return KEYS;const k=KEYS.slice();k[k.indexOf("x")]=L[0];k[k.indexOf("y")]=L[1]||(L[0]==="x"?"y":"x");if(L[2])k[k.indexOf("=")]=L[2];if(L[3])k[k.indexOf(";")]=L[3];return k;};
+
+
+const keyTarget=()=>{const m=KP_TXT.match(/Écris par exemple « ?\\?\(?\s*([A-Za-z])\s*\\?\)?\s*= …/)||KP_TXT.match(/[Ee]xprime \\\(([A-Za-z])\\\) en fonction/);return m?keyCase(m[1]):null;};
+const keyLetters=(spec)=>{let L=[];try{if(spec&&spec.kind==="expr")L=[...Expr.vars(Expr.parse(spec.expr))].sort().map(keyCase);}catch(e){}const T=spec&&spec.kind==="expr"?keyTarget():null,addT=(k)=>{if(T&&!k.includes(T)&&!L[3])k[k.indexOf(";")]=T;return k;};if(!L.length||(L.length<=2&&L.every((v)=>v==="x"||v==="y")))return addT(KEYS.slice());const k=KEYS.slice();k[k.indexOf("x")]=L[0];k[k.indexOf("y")]=L[1]||(L[0]==="x"?"y":"x");if(L[2])k[k.indexOf("=")]=L[2];if(L[3])k[k.indexOf(";")]=L[3];return addT(k);};
 
 
 
@@ -3092,7 +3078,7 @@ if(spec&&spec.kind==="set"&&NONE_RE.test(v))return"\\(S = \\varnothing\\)";
 const t=Expr.parse(spec&&spec.kind==="set"?setInput(v):v,spec&&spec.trigKeys?{deg:true}:undefined),val=Expr.vars(t).size||t.t==="list"?"":Expr.evaluate(t);
 
 const plain=/^-?\d+([.,]\d+)?$/.test(v.replace(/\s|'/g,""));
-return"\\("+Expr.tex(t)+"\\)"+(val!==""&&isFinite(val)&&!plain&&!(spec&&(spec.final||spec.sci))?`<span class="val">≈ ${String(+val.toPrecision(8)).replace(".",",")}</span>`:"");
+return"\\("+Expr.tex(t)+"\\)"+(val!==""&&isFinite(val)&&!plain&&!(spec&&(spec.final||spec.sci||spec.arr))?`<span class="val">≈ ${String(+val.toPrecision(8)).replace(".",",")}</span>`:"");
 }
 function previewOf(inp,prev,spec){
 const v=inp.value.trim();
@@ -4407,7 +4393,9 @@ if(document.getElementById("digmine"))document.getElementById("digmine").onclick
 
 function screenRandom(back){
 if(!Chap.ok(null))return Chap.need(null,()=>screenRandom(back));
-const ids=Engine.catalog(state.profile).map((n)=>n.id).filter((id)=>GEN[id]);
+
+
+const ids=Engine.catalog(state.profile).map((n)=>n.id).filter((id)=>GEN[id]&&Engine.isRecent(state,id));
 if(!ids.length){toast("Aucune notion pour cette classe.");back();return;}
 
 

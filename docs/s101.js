@@ -82,7 +82,7 @@ const rapportPara=()=>{const k=pk([1.5,2,2.5,3,-1.5,-2,-2.5,-3,-0.5]),a=pk(Math.
 const A=[0,0],B=[a,0],O=[a*pk([0.3,0.7,1.1,-0.2]),(k>0?1:-1)*a*pk([1,1.2,1.4])],C=img(O,k,A),D=img(O,k,B);
 const I=[(D[0]+k*A[0])/(1+k),(D[1]+k*A[1])/(1+k)];
 const g=GEO().pt("A",...A).pt("B",...B).pt("C",...C).pt("D",...D);
-g.seg("A","B",{w:2.4}).seg("C","D",{w:2.4}).side("A","B",a+" cm").side("C","D",dT(c)+" cm");
+g.seg("A","B",{w:2.4}).seg("C","D",{w:2.4});
 let q,kk,nm,prs;
 if(!viaI){g.pt("O",...O,false);nomLibre(g,O,"O",k>0?[A,B]:[A,B,C,D]);if(k>0)g.seg("O","C",{dash:true}).seg("O","D",{dash:true});else g.seg("A","C",{dash:true}).seg("B","D",{dash:true});
 kk=k;nm="O";prs=[["A","C"],["B","D"]];
@@ -193,7 +193,7 @@ const[obj,lab]=pk([["le segment "+M("[AB]")+" sur "+M("[A'B']")+". On sait que "
 return Qv("Une homothétie de rapport "+M(kT(k))+" envoie "+obj+". Combien mesure "+lab+" (en cm) ?",v,
 "Les longueurs sont multipliées par "+M("|k| = "+kT(Math.abs(k)))+" (une longueur est positive) : "+M(kT(Math.abs(k))+" \\cdot "+L+" = "+dT(v))+" cm.",
 {ctx:"longueur-image",guide:[GS("Par quoi les longueurs sont-elles multipliées ? "+M("|k|")+" = ?",Math.abs(k),M(kT(Math.abs(k)))+"."),GS("Longueur cherchée ?",v,M(dT(v))+" cm.")],
-traps:[TR(r6(k*L),"Une longueur n'est jamais négative : on multiplie par |k|."),TR(r6(L/ Math.abs(k)),"On multiplie par |k|, on ne divise pas."),TR(r6(k*k*L),"k², c'est pour les aires.")]});};
+traps:[TR(r6(k*L),"Une longueur n'est jamais négative : on multiplie par |k|."),TR(r6(L/ Math.abs(k)),"On multiplie par |k|, on ne divise pas."),TR(r6(k*k*L),"\\(k^2\\), c'est pour les aires.")]});};
 const PROP=[
 ["Une homothétie conserve les mesures des angles.",true],["L'image d'une droite par une homothétie est une droite parallèle.",true],
 ["Une homothétie de rapport "+M("k")+" multiplie les longueurs par "+M("|k|")+".",true],["Une homothétie de rapport "+M("-1")+" est une symétrie centrale.",true],
@@ -215,7 +215,7 @@ const[fig]=pk([["un triangle","triangle"],["un hexagone","hexagone"],["une parce
 return Qv("Par une homothétie de rapport "+M(kT(k))+", "+fig+" a pour image une figure d'aire "+M(dT(A2))+" cm². Quelle est l'aire de la figure de départ (en cm²) ?",A,
 "Les aires sont multipliées par "+M("k^2 = "+kT(k*k))+". Pour revenir à la figure de départ, on divise : "+M(dT(A2)+" \\div "+kT(k*k)+" = "+dT(A))+" cm².",
 {ctx:"aire-retour",guide:[GS(M("k^2")+" = ?",r6(k*k),M("("+kT(k)+")^2 = "+kT(k*k))+"."),GS("Aire de départ (en cm²) ?",A,M(dT(A))+" cm².")],
-traps:[TR(r6(A2*k*k),"On cherche la figure de DÉPART : on divise par k², on ne multiplie pas."),TR(r6(A2/ Math.abs(k)),"Les aires sont multipliées par k², pas par |k|."),TR(r6(-A),"Une aire est toujours positive.")]});};
+traps:[TR(r6(A2*k*k),"On cherche la figure de DÉPART : on divise par \\(k^2\\), on ne multiplie pas."),TR(r6(A2/ Math.abs(k)),"Les aires sont multipliées par \\(k^2\\), pas par \\(|k|\\)."),TR(r6(-A),"Une aire est toujours positive.")]});};
 
 
 const TRI=[[4,5,6],[3,5,7],[5,6,8],[4,6,7],[6,7,9],[2,3,4],[5,7,8],[3,4,6]];
@@ -252,11 +252,11 @@ if(aire){const A=Math.abs(k)%1?4*R.int(2,9):R.int(3,15),v=r6(k*k*A);
 return Qv("Une figure d'aire "+M(A)+" cm² subit l'homothétie "+H("O",k)+", puis "+iso+" (cette similitude donne une figure semblable). Quelle est l'aire de la figure finale (en cm²) ?",v,
 "Une isométrie conserve les longueurs et les aires ; l'homothétie multiplie les aires par "+M("k^2 = "+kT(k*k))+" : "+M(A+" \\cdot "+kT(k*k)+" = "+dT(v))+" cm².",
 {ctx:"simi-rapport",guide:[GS("Après "+iso.replace(/\\\(.*?\\\)/,"90°")+", l'aire est-elle multipliée par 1 ? (1 = oui, 2 = non)",1,"Oui : une isométrie conserve les aires."),GS("Aire finale ?",v,M(dT(v))+" cm².")],
-traps:[TR(r6(Math.abs(k)*A),"Les aires sont multipliées par k², pas par |k|."),TR(r6(-v),"Une aire est positive : ("+kS(k)+")² = "+kS(k*k)+"."),TR(r6(k*k*A*2),"L'isométrie ne change pas l'aire.")]});}
+traps:[TR(r6(Math.abs(k)*A),"Les aires sont multipliées par \\(k^2\\), pas par \\(|k|\\)."),TR(r6(-v),"Une aire est positive : "+M(("("+kS(k)+")^2 = "+kS(k*k)).replace(/,/g,"{,}"))+"."),TR(r6(k*k*A*2),"L'isométrie ne change pas l'aire.")]});}
 const L=R.int(3,9)*(Math.abs(k)%1?2:1),v=r6(Math.abs(k)*L);
 return Qv("Un segment de "+M(L)+" cm subit l'homothétie "+H("O",k)+", puis "+iso+". Combien mesure le segment final (en cm) ?",v,
 "L'isométrie conserve les longueurs ; l'homothétie les multiplie par "+M("|k| = "+kT(Math.abs(k)))+" : "+M(kT(Math.abs(k))+" \\cdot "+L+" = "+dT(v))+" cm.",
-{ctx:"simi-rapport",guide:[GS("Facteur des longueurs de l'homothétie "+M("|k|")+" ?",Math.abs(k),M(kT(Math.abs(k)))+"."),GS("Longueur finale ?",v,M(dT(v))+" cm.")],traps:[TR(r6(k*L),"Une longueur est positive : × |k|."),TR(r6(k*k*L),"k², c'est pour les aires.")]});};
+{ctx:"simi-rapport",guide:[GS("Facteur des longueurs de l'homothétie "+M("|k|")+" ?",Math.abs(k),M(kT(Math.abs(k)))+"."),GS("Longueur finale ?",v,M(dT(v))+" cm.")],traps:[TR(r6(k*L),"Une longueur est positive : × |k|."),TR(r6(k*k*L),"\\(k^2\\), c'est pour les aires.")]});};
 const simiImage=()=>{const k=pk([2,-2,3,-0.5,1.5,-1.5,0.5]),m=den(k),A=[m*nz(-3,3),m*nz(-3,3)],A1=img([0,0],k,A);
 const I=pk([["la symétrie d'axe "+M("Ox")+" (l'axe horizontal)",(p)=>[p[0],-p[1]],"on change le signe de l'ordonnée"],["la symétrie d'axe "+M("Oy")+" (l'axe vertical)",(p)=>[-p[0],p[1]],"on change le signe de l'abscisse"],["la translation de vecteur "+pr([2,-3]),(p)=>[p[0]+2,p[1]-3],"on ajoute 2 à l'abscisse et on enlève 3 à l'ordonnée"],["la translation de vecteur "+pr([-4,1]),(p)=>[p[0]-4,p[1]+1],"on enlève 4 à l'abscisse et on ajoute 1 à l'ordonnée"]]);
 const A2=I[1](A1).map(r6);if(!inBox([A1,A2],9)||same(A2,A)||same(A2,A1))return null;

@@ -5,7 +5,7 @@ Object.assign((CO_X.txt[11]=CO_X.txt[11]||{}),{
 simil:{label:"Homothéties et similitudes",hint:"Homothétie de centre O et de rapport k : OA' = |k| · OA, A' du même côté que A si k > 0, de l'autre côté si k < 0. Longueurs × |k|, aires × k².",
 lesson:{regle:"L'homothétie \\(H(O \\,;\\, k)\\) envoie \\(A\\) sur \\(A'\\) : \\(O\\), \\(A\\), \\(A'\\) sont alignés et \\(OA' = |k| \\cdot OA\\) ; si \\(k > 0\\), \\(A'\\) est sur la demi-droite \\([OA)\\), si \\(k < 0\\), de l'autre côté de \\(O\\). Elle conserve les angles et les directions ; les longueurs sont multipliées par \\(|k|\\), les aires par \\(k^2\\). Le centre est à l'intersection des droites \\((AA')\\) et \\((BB')\\). Une similitude est une homothétie suivie d'une isométrie (translation, symétrie, rotation) : elle donne une figure semblable.",
 exemple:["Centre à l'origine : \\(H(O \\,;\\, -2)\\) envoie \\(A(3 \\,;\\, -1)\\) sur \\(A'(-6 \\,;\\, 2)\\).","\\(OA = 4\\), \\(OA' = 6\\), \\(O\\) entre \\(A\\) et \\(A'\\) : \\(k = -\\frac{6}{4} = -1{,}5\\).","Deux homothéties de même centre, de rapports 2 et −3 : une seule homothétie de rapport \\(-6\\)."],
-piege:"Une longueur est multipliée par |k| (jamais négative) ; une aire par k² (\\((-2)^2 = 4\\)). Le rapport, c'est image ÷ départ."}}});
+piege:"Une longueur est multipliée par \\(|k|\\) (jamais négative) ; une aire par \\(k^2\\) (\\((-2)^2 = 4\\)). Le rapport, c'est image ÷ départ."}}});
 })();
 
 
@@ -96,7 +96,7 @@ const jetonsListe=()=>{const[k,m]=pk([[3,3],[4,2],[4,3],[5,2],[5,3]]),v=PERM(k,m
 return Qv("Un sac contient "+W[k]+" jetons portant les chiffres "+ds.slice(0,-1).join(", ")+" et "+ds[k-1]+". On tire "+W[m]+" jetons l'un après l'autre, sans les remettre, et on les écrit dans l'ordre du tirage pour former un nombre (par exemple "+sh(ds).slice(0,m).join("")+"). Combien de nombres différents peut-on former ?",v,
 "Sans remise : "+M(Array.from({length:m},(_,i)=>k-i).join(" \\cdot ")+" = "+v)+" (un jeton tiré ne revient pas).",
 {ctx:"jetons-liste",guide:[GS("Choix pour le premier chiffre ?",k,M(k)+"."),GS("Pour le deuxième (le premier jeton n'est plus dans le sac) ?",k-1,M(k-1)+".")].concat(m===3?[GS("Total "+M(k+" \\cdot "+(k-1)+" \\cdot "+(k-2))+" ?",v,M(v)+".")]:[GS("Total ?",v,M(v)+".")]),
-traps:[TR(k**m,"Sans remise : le nombre de choix diminue à chaque tirage."),TR(k*m,"On multiplie les choix de chaque tirage : "+M(Array.from({length:m},(_,i)=>k-i).join(" \\cdot "))+".")]});};
+traps:[TR(k**m,"Sans remise : le nombre de choix diminue à chaque tirage."),TR(k*m,"Tu as multiplié le nombre de jetons par le nombre de tirages : on multiplie entre eux les nombres de choix de chaque tirage.")]});};
 const seqK=()=>{const[n,k]=pk([[3,1],[3,2],[4,1],[4,2],[4,3],[5,1],[5,2],[5,3],[5,4]]),C=[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1],[1,5,10,10,5,1]][n][k],tot=2**n;
 const pos=k===1?"la face peut être au 1er, au 2e, … ou au "+n+"e lancer":"on choisit les positions des "+k+" faces";
 return Qv("On lance "+W[n]+" fois une pièce et on note la séquence (P ou F à chaque lancer). Combien des séquences possibles contiennent exactement "+M(k)+" fois face ?",C,
@@ -206,7 +206,7 @@ if(r===j)return null;
 return Qf("Une urne contient "+M(r)+" boules rouges et "+M(j)+" boules jaunes. On tire au hasard successivement deux boules, sans remettre la première dans l'urne (arbre ci-dessous). La première boule tirée est "+first+". Quelle est la probabilité que la deuxième soit rouge ?"+FA,fav,n-1,
 "Après une boule "+first+", il reste "+M(n-1)+" boules dont "+M(fav)+" rouges : "+M("P = "+FS(fav,n-1))+".",
 {ctx:"sans-remise-2e",fig:arbre(["R","J"],["1er tirage","2e tirage"]),guide:[GS("Combien de boules reste-t-il dans l'urne ?",n-1,M(n-1)+"."),GS("Combien de rouges parmi elles ?",fav,M(fav)+"."),GF("Probabilité"+FA+" ?",fav,n-1)],
-traps:[TR(r/ n,"Sans remise : il ne reste que "+(n-1)+" boules au 2e tirage."),TR(first==="jaune"?(r-1)/(n-1):r/(n-1),first==="jaune"?"La première boule était jaune : toutes les rouges sont encore là.":"La première boule était rouge : il reste une rouge de moins."),TR((first==="jaune"?j:r)/ n*fav/(n-1),"On sait déjà que la première est "+first+" : on ne multiplie pas par sa probabilité.")]});};
+traps:[TR(r/ n,"Tu as gardé le même nombre de boules : sans remise, il y en a une de moins au 2e tirage."),TR(first==="jaune"?(r-1)/(n-1):r/(n-1),first==="jaune"?"La première boule était jaune : toutes les rouges sont encore là.":"La première boule était rouge : il reste une rouge de moins."),TR((first==="jaune"?j:r)/ n*fav/(n-1),"On sait déjà que la première est "+first+" : on ne multiplie pas par sa probabilité.")]});};
 const freqAttendue=()=>{const E=pk([["un 6",1,6],["un multiple de 3",2,6],["un nombre premier (2, 3 ou 5)",3,6],["un nombre supérieur à 4",2,6]]),n=pk([300,600,900,1200,1500]),v=n*E[1]/ E[2];
 return Qv("On lance "+M(N3(n))+" fois un dé équilibré à six faces. Environ combien de fois peut-on s'attendre à obtenir "+E[0]+" ?",v,
 "Probabilité "+M(FS(E[1],E[2]))+" : sur un grand nombre de lancers, la fréquence est proche de la probabilité, environ "+M(N3(n)+" \\cdot "+F(E[1],E[2])+" = "+N3(v))+" fois.",
@@ -237,7 +237,7 @@ const nombresProba=()=>{const E=pk([["soit pair et compris entre 200 et 300",36,
 return Qf("Un sac contient neuf jetons numérotés de 1 à 9. On tire au hasard trois jetons successivement, en remettant chaque fois le jeton tiré, pour former un nombre de trois chiffres (1er jeton = centaines, 2e = dizaines, 3e = unités). Quelle est la probabilité que le nombre formé "+E[0]+" ?"+FA,E[1],729,
 "Cas possibles : "+M("9 \\cdot 9 \\cdot 9 = 729")+" ; cas favorables : "+E[2]+". "+M("P = "+FS(E[1],729))+".",
 {ctx:"nombres-proba",guide:[GS("Nombre de cas possibles ?",729,M("9^3 = 729")+"."),GS("Nombre de cas favorables ?",E[1],E[2]+"."),GF("Probabilité"+FA+" ?",E[1],729)],
-traps:[TR(E[1]/ 504,"Avec remise : 9 choix à chaque tirage, 729 nombres."),TR(E[1]/ 999,"Les nombres possibles vont de 111 à 999 sans 0 : il y en a 729.")]});};
+traps:[TR(E[1]/ 504,"Tu as compté sans répétition : avec remise, un chiffre peut revenir, le nombre de choix ne diminue pas."),TR(E[1]/ 999,"Tu as compté tous les nombres jusqu'à 999 : ici, aucun chiffre ne vaut 0.")]});};
 const urneAjout=()=>{for(let t=0;t<30;t++){const r=R.int(2,6),k=pk([3,4,5]),b=R.int(2,(k-1)*r-2),x=k*r-r-b;if(x<2||b===r||x===b||x===r)continue;
 return Qv("Une urne contient "+M(r)+" boules rouges et "+M(b)+" boules bleues. Combien de boules bleues faut-il ajouter pour que la probabilité de tirer au hasard une boule rouge soit égale à "+M(F(1,k))+" ?",x,
 "Il faut "+M("\\frac{"+r+"}{\\text{total}} = \\frac{1}{"+k+"}")+", donc un total de "+M(k+" \\cdot "+r+" = "+k*r)+" boules : on ajoute "+M(k*r+" - "+r+" - "+b+" = "+x)+" bleues.",
@@ -257,16 +257,16 @@ return choose("Au jeu de l'oie, pour sortir d'une case piège, il faut obtenir e
 const freqPct=()=>{for(let t=0;t<30;t++){const n=pk([50,200,400,500]),C=pk([["Une roue de loterie a quatre couleurs. On l'a fait tourner",["rouge","bleu","vert","jaune"],"le rouge",0],["Un sac contient des jetons de quatre couleurs. On a tiré un jeton (et on l'a remis)",["blanc","noir","gris","orange"],"le noir",1],["Une punaise peut tomber de trois façons. On l'a lancée",["pointe en l'air","sur le côté","sur la tête"],"« sur le côté »",1]]);
 const L=C[1].length,eff=Array.from({length:L},()=>R.int(2,9)),s=eff.reduce((a,b)=>a+b,0);if(n%s)continue;
 const E=eff.map((v)=>v*n/ s),i=C[3],f=E[i]*100/ n;if(!Number.isInteger(f)||E.some((v,j)=>j!==i&&v===E[i]))continue;
-return Qv(C[0]+" "+M(n)+" fois ; voici les résultats."+tab(["résultat"].concat(C[1]),[["effectif"].concat(E)])+"Quelle est la fréquence d'apparition de "+C[2]+", en % ?",f,
+return Qv(C[0]+" "+M(n)+" fois ; voici les résultats."+tab(["résultat"].concat(C[1]),[["effectif"].concat(E)])+"Quelle est la fréquence d'apparition "+deArt(C[2])+", en % ?",f,
 "Fréquence = effectif ÷ nombre d'essais : "+M(E[i]+" \\div "+n+" = "+dT(E[i]/ n))+", soit "+M(f)+" %.",
-{ctx:"freq-pct",guide:[GS("Fréquence de "+C[2]+" en nombre décimal ("+M(E[i]+" \\div "+n)+") ?",E[i]/ n,M(dT(E[i]/ n))+"."),GS("En % ?",f,M(f)+" %.")],
+{ctx:"freq-pct",guide:[GS("Fréquence "+deArt(C[2])+" en nombre décimal ("+M(E[i]+" \\div "+n)+") ?",E[i]/ n,M(dT(E[i]/ n))+"."),GS("En % ?",f,M(f)+" %.")],
 traps:[TR(E[i],"C'est l'effectif ; on divise par le nombre d'essais ("+n+")."),TR(r6(E[i]/ n),"Écris-la en % : multiplie par 100."),TR(r6(100/ L),"C'est la fréquence si tous les résultats sortaient autant ; lis le tableau.")]});}
 return null;};
-const freqProche=()=>{const C=pk([["On lance une pièce équilibrée","pile","0,5",["0,8","0,3"],0.5],["On lance un dé équilibré","un 6","0,17",["0,4","0,05"],1/ 6],["On fait tourner une roue partagée en quatre secteurs égaux, dont un seul est rouge,","le rouge","0,25",["0,6","0,1"],0.25]]),n0=pk([10,12,20]),fl=pk(C[3]);
-const opts=sh([["proche de "+fl+", comme au début",false,"sur 10 000 essais, la fréquence se stabilise près de la probabilité, pas près des premiers résultats."],["proche de "+C[2],true,"sur un grand nombre d'essais, la fréquence se rapproche de la probabilité."],["exactement égale à "+(C[4]===0.5?"0,5":C[4]===0.25?"0,25":"1/6"),false,"la fréquence varie d'une série à l'autre : proche, mais rarement exactement égale."]]);
-return choose(C[0]+". Après "+M(n0)+" essais, la fréquence de "+C[1]+" est "+M(fl.replace(",","{,}"))+". On continue jusqu'à "+M("10\\text{'}000")+" essais. Que peut-on dire de la fréquence de "+C[1]+" à la fin ?",opts,
+const freqProche=()=>{const C=pk([["On lance une pièce équilibrée","pile","0,5",["0,8","0,3"],0.5],["On lance un dé équilibré","le 6","0,17",["0,4","0,05"],1/ 6],["On fait tourner une roue partagée en quatre secteurs égaux, dont un seul est rouge","le rouge","0,25",["0,6","0,1"],0.25]]),n0=pk([10,12,20]),fl=pk(C[3]);
+const opts=sh([["proche de "+fl+", comme au début",false,"sur 10 000 essais, la fréquence se stabilise près de la probabilité, pas près des premiers résultats."],["proche de "+C[2],true,"sur un grand nombre d'essais, la fréquence se rapproche de la probabilité."],["exactement égale à "+(C[4]===0.5?M("0{,}5"):C[4]===0.25?M("0{,}25"):M("\\frac{1}{6}")),false,"la fréquence varie d'une série à l'autre : proche, mais rarement exactement égale."]]);
+return choose(C[0]+". Après "+M(n0)+" essais, la fréquence "+deArt(C[1])+" est "+M(fl.replace(",","{,}"))+". On continue jusqu'à "+M("10\\text{'}000")+" essais. Que peut-on dire de la fréquence "+deArt(C[1])+" à la fin ?",opts,
 "la probabilité vaut "+(C[4]===1/ 6?M("\\frac{1}{6} \\approx 0{,}17"):M(C[2].replace(",","{,}")))+" ; sur un grand nombre d'essais, la fréquence observée s'en rapproche (loi des grands nombres).",
-{ctx:"freq-proche",guide:[GS("Probabilité de "+C[1]+" (nombre décimal, au centième) ?",Math.round(C[4]*100)/ 100,M(C[2].replace(",","{,}"))+".")]});};
+{ctx:"freq-proche",guide:[GS("Probabilité "+deArt(C[1])+" (nombre décimal, au centième) ?",Math.round(C[4]*100)/ 100,M(C[2].replace(",","{,}"))+".")]});};
 const freqCumul=()=>{for(let t=0;t<40;t++){const n1=pk([20,30,40,50]),n2=pk([60,80,100,150]),k1=R.int(Math.ceil(n1*0.2),Math.floor(n1*0.5)),k2=R.int(Math.ceil(n2*0.2),Math.floor(n2*0.5)),N=n1+n2,K=k1+k2,f=K/ N;
 if(String(r6(f)).length>5||Math.abs((k1/ n1+k2/ n2)/ 2-f)<0.005)continue;
 const[w1,w2]=sh(["Léa","Noé","Inès","Yanis","Mia","Sam"]).slice(0,2),C=pk([["lance une punaise","pointe en l'air"],["lance un gobelet","sur le côté"],["tire une carte (et la remet)","une figure"]]);
@@ -326,8 +326,8 @@ const C11=(f)=>()=>{const q=f();if(q)q.co=[11];return q;};
 const L11={denombr:{},proba:{}};
 const add=(id,lv,fns)=>{L11[id][lv]=C11(()=>{for(let t=0;t<14;t++){const q=pk(fns)();if(q)return q;}return null;});};
 globalThis.PRB11=(id,lv)=>(L11[id]&&L11[id][lv]?L11[id][lv]():null);
-add("denombr",1,[old("denombr",1,0),old("denombr",1,1),sequences,old("denombr",2,2),desCompte,old("denombr",2,1)]);
-add("denombr",2,[jetonsListe,old("denombr",3,2),old("denombr",2,0),old("denombr",2,3),seqK,nombresRemise,old("denombr",3,0)]);
+add("denombr",1,[old("denombr",1,0),old("denombr",1,1),sequences,desCompte,old("denombr",1,1)]);
+add("denombr",2,[jetonsListe,old("denombr",3,2),old("denombr",2,0),old("denombr",2,3),seqK,nombresRemise,old("denombr",3,0),old("denombr",2,2),old("denombr",2,1)]);
 add("denombr",3,[old("denombr",3,3),old("denombr",3,1),nombresSansRemise,menuContrainte,desOu]);
 add("proba",1,[old("proba",1,0),old("proba",1,1),old("proba",1,2),cartes,old("proba",1,3),vocab,frequence,freqPct,freqProche]);
 add("proba",2,[tableauEt,vraiFaux,sommeUn,old("proba",2,0,()=>[desGrid("+"),"Le tableau ci-dessous a une case par issue."]),old("proba",2,1,()=>[desGrid("×"),"Le tableau ci-dessous a une case par issue."]),old("proba",2,2),old("proba",2,3,treeOf),old("proba",2,4),tableauOu,venn2,sansRemise2e,freqAttendue,estimer,strategie,freqCumul,niNi]);

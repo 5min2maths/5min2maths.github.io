@@ -10,8 +10,8 @@ const B=-1.5*(a1+a2),C=3*a1*a2+m,f=(x)=>x**3+B*x*x+C*x+d0,mn=m-3*((a2-a1)/ 2)**2
 return P("Soit "+M("f(x) = "+poly([1,B,C,d0]))+".",
 [["a) Abscisses des points où la tangente est parallèle à la droite "+M("y = "+poly([m,0]))+" (séparées par « ; »)",SET([a1,a2])],
 ["b) Ordonnée à l'origine de la tangente au point d'abscisse "+M(a2),n2],["c) Plus petite pente possible d'une tangente au graphe de "+M("f"),mn]],
-["Deux droites parallèles ont la même pente : résous f'(x) = "+m+", avec f'(x) = 3x² "+(2*B<0?"− "+-2*B:"+ "+2*B)+"x "+(C<0?"− "+-C:"+ "+C)+".",
-"b) Tangente : y = f'("+a2+")(x − "+tT(a2)+") + f("+a2+"), puis x = 0. c) f'(x) est un trinôme tourné vers le haut : sa plus petite valeur est à son sommet."],
+["Deux droites parallèles ont la même pente : résous \\(f'(x) = "+m+"\\), avec \\(f'(x) = 3x^2\\) "+(2*B<0?"− "+-2*B:"+ "+2*B)+"x "+(C<0?"− "+-C:"+ "+C)+".",
+"b) Tangente : \\(y = f'("+a2+")(x - "+tT(a2)+") + f("+a2+")\\), puis \\(x = 0\\). c) \\(f'(x)\\) est un trinôme tourné vers le haut : sa plus petite valeur est à son sommet."],
 "a) "+M(poly([3,2*B,C])+" = "+m+" \\iff "+poly([3,2*B,3*a1*a2])+" = 0 \\iff 3("+xm(a1)+")("+xm(a2)+") = 0")+" : "+M("x = "+a1)+" et "+M("x = "+a2)+". b) "+M("f("+a2+") = "+f(a2))+", "+M("y = "+m+"("+xm(a2)+")"+sg(f(a2))+" = "+poly([m,n2]))+" : "+M(n2)+". c) Sommet de "+M("f'")+" en "+M("x = "+D((a1+a2)/ 2))+" : "+M("f'("+D((a1+a2)/ 2)+") = "+D(mn))+".");
 },
 ],
@@ -24,8 +24,8 @@ const[x0,q]=xs[i],[x1,m]=xs[j],n0=q-(a*x0)/(2*q);
 return P("Soit "+M("f(x) = \\sqrt{"+poly([a,b])+"}")+".",
 [["a) "+M("f'("+x0+")")+" (fraction acceptée)",a/(2*q)],["b) Ordonnée à l'origine de la tangente au point d'abscisse "+M(x0)+" (fraction acceptée)",n0],
 ["c) Abscisse du point où la tangente a une pente de "+M(frac(a,2*m)),x1]],
-["Dérivée d'une composée : (√u)' = u' ÷ (2√u), avec u = "+pT([a,b])+" et u' = "+a+".",
-"b) Tangente : y = f'("+x0+")(x − "+tT(x0)+") + f("+x0+"), puis x = 0. c) Résous "+a+" ÷ (2√("+pT([a,b])+")) = "+a/ gcd(a,2*m)+"/"+(2*m)/ gcd(a,2*m)+" : d'abord √(…) = "+m+"."],
+["Dérivée d'une composée : \\((\\sqrt{u})' = u' \\div (2\\sqrt{u})\\), avec u = "+pT([a,b])+" et \\(u' = "+a+"\\).",
+"b) Tangente : y = f'("+x0+")(x − "+tT(x0)+") + f("+x0+"), puis \\(x = 0\\). c) Résous "+a+" ÷ (2√("+pT([a,b])+")) = "+a/ gcd(a,2*m)+"/"+(2*m)/ gcd(a,2*m)+" : d'abord √(…) = "+m+"."],
 M("f'(x) = \\frac{"+a+"}{2\\sqrt{"+poly([a,b])+"}}")+". a) "+M("f("+x0+") = \\sqrt{"+q*q+"} = "+q)+", "+M("f'("+x0+") = \\frac{"+a+"}{"+2*q+"}"+(gcd(a,2*q)>1?" = "+frac(a,2*q):""))+". b) "+M("y = "+frac(a,2*q)+"("+xm(x0)+") + "+q)+" : en "+M("x = 0")+", "+M("y = "+frac(2*q*q-a*x0,2*q))+". c) "+M("\\sqrt{"+poly([a,b])+"} = "+m+" \\iff "+poly([a,b])+" = "+m*m+" \\iff x = "+x1)+".");
 },
 ],
@@ -44,8 +44,8 @@ const[b,t1,t2]=pk([[6,4,9],[6,3,12],[6,2,18],[4,2,8],[10,5,20],[10,4,25],[12,8,1
 const a=k*(t1+t2),Cm=a/(2*b);
 return P("Après une prise de médicament, la concentration dans le sang vaut "+M("C(t) = \\frac{"+a+"t}{t^2 + "+b*b+"}")+" (mg/L, "+M("t")+" en heures). Le traitement est efficace tant que "+M("C(t) \\geq "+k)+" mg/L.",
 [["a) Instant où la concentration est maximale (h)",b],["b) Concentration maximale (mg/L, au centième)",Cm,0.01],["c) Pendant combien d'heures le traitement est-il efficace ?",t2-t1]],
-["Dérivée d'un quotient : le numérateur de C'(t) vaut "+a+"(t² + "+b*b+") − "+a+"t · 2t = "+a+"("+b*b+" − t²).",
-"c) Le dénominateur est positif : C(t) ≥ "+k+" ⇔ "+a+"t ≥ "+k+"(t² + "+b*b+"). Ramène tout d'un côté, divise par "+k+", factorise."],
+["Dérivée d'un quotient : le numérateur de \\(C'(t)\\) vaut \\("+a+"(t^2 + "+b*b+") - "+a+"t \\cdot 2t = "+a+"("+b*b+" - t^2)\\).",
+"c) Le dénominateur est positif : \\(C(t) \\ge "+k+" \\iff "+a+"t \\ge "+k+"(t^2 + "+b*b+")\\). Ramène tout d'un côté, divise par "+k+", factorise."],
 "a) "+M("C'(t) = \\frac{"+a+"("+b*b+" - t^2)}{(t^2 + "+b*b+")^2}")+" s'annule en "+M("t = "+b)+" (positive avant, négative après). b) "+M("C("+b+") = \\frac{"+a*b+"}{"+2*b*b+"} \\approx "+D(r2c(Cm)))+" mg/L. c) "+M("t^2 - "+(t1+t2)+"t + "+b*b+" \\leq 0 \\iff (t - "+t1+")(t - "+t2+") \\leq 0")+" : de "+M(t1)+" h à "+M(t2)+" h, soit "+M(t2-t1)+" h.");
 },
 ],
@@ -55,8 +55,8 @@ let b,m,n;do{b=ri(1,4);m=ri(2,6);n=ri(1,7);}while(n===m);
 const a=2*b*m;
 return P("Le bénéfice d'une petite entreprise (milliers de CHF) dépend de son budget de publicité "+M("x")+" (milliers de CHF) : "+M("B(x) = "+a+"\\sqrt{x}"+(b===1?" - x":" - "+b+"x"))+".",
 [["a) Budget qui donne le plus grand bénéfice",m*m],["b) Bénéfice maximal",b*m*m],["c) "+M("B'("+n*n+")")+" (fraction acceptée)",(b*(m-n))/ n],["d) Budget non nul pour lequel le bénéfice est nul",4*m*m]],
-["(√x)' = 1 ÷ (2√x), donc B'(x) = "+a+" ÷ (2√x) − "+b+" = "+a/ 2+" ÷ √x − "+b+".",
-"B'(x) = 0 ⇔ √x = "+a/ 2+" ÷ "+b+". d) "+a+"√x = "+(b===1?"":b)+"x : divise par √x (x ≠ 0)."],
+["\\((\\sqrt{x})' = 1 \\div (2\\sqrt{x})\\), donc \\(B'(x) = "+a+" \\div (2\\sqrt{x}) - "+b+" = "+a/ 2+" \\div \\sqrt{x} - "+b+"\\).",
+"\\(B'(x) = 0 \\iff \\sqrt{x} = "+a/ 2+" \\div "+b+"\\). d) "+a+"√x = "+(b===1?"":b)+"x : divise par \\(\\sqrt{x}\\) (x ≠ 0)."],
 M("B'(x) = \\frac{"+a/ 2+"}{\\sqrt{x}} - "+b)+". a) "+M("\\sqrt{x} = "+m)+", "+M("x = "+m*m)+" (B' positive avant, négative après). b) "+M("B("+m*m+") = "+a+" \\cdot "+m+" - "+b*m*m+" = "+b*m*m)+". c) "+M("\\frac{"+a/ 2+"}{"+n+"} - "+b+" = "+frac(b*(m-n),n))+". d) "+M("\\sqrt{x} = "+2*m)+", "+M("x = "+4*m*m)+".");
 },
 ],
@@ -68,7 +68,7 @@ const y0=a*x0*x0+b*x0+c,A=(n*n)/(2*Math.abs(s));
 return P("On trace la tangente à la courbe de "+M("f(x) = "+poly([a,b,c]))+" au point d'abscisse "+M(x0)+".",
 [["a) Pente de la tangente",s],["b) Ordonnée à l'origine de la tangente",n],["c) Aire du triangle formé par la tangente et les deux axes (fraction acceptée)",A]],
 ["Pente = f'("+x0+"). Tangente : y = f'("+x0+")(x − "+tT(x0)+") + f("+x0+").",
-"c) La tangente coupe l'axe vertical en son ordonnée à l'origine et l'axe horizontal là où y = 0 : triangle rectangle, aire = ½ · base · hauteur (longueurs positives)."],
+"c) La tangente coupe l'axe vertical en son ordonnée à l'origine et l'axe horizontal là où \\(y = 0\\) : triangle rectangle, aire = ½ · base · hauteur (longueurs positives)."],
 "a) "+M("f'(x) = "+poly([2*a,b])+"")+", "+M("f'("+x0+") = "+s)+". b) "+M("f("+x0+") = "+D(y0))+", "+M("y = "+s+"("+xm(x0)+")"+sgD(y0)+" = "+poly([s,n]))+". c) Zéro : "+M("x = \\frac{"+D(-n)+"}{"+s+"}")+" ; aire "+M("\\frac{1}{2} \\cdot "+D(Math.abs(n))+" \\cdot \\frac{"+D(Math.abs(n))+"}{"+Math.abs(s)+"} = \\frac{"+D(n*n)+"}{"+2*Math.abs(s)+"}"+(Number.isInteger(n*n)&&gcd(n*n,2*Math.abs(s))>1?" = "+frac(n*n,2*Math.abs(s)):""))+".");
 },
 ()=>{
@@ -77,7 +77,7 @@ const p=(t1+t2)/ 2,q=c+a*t1*t2,s1=2*a*t1,s2=2*a*t2;
 let ang=Math.abs(deg(Math.atan(s1))-deg(Math.atan(s2)));if(ang>90)ang=180-ang;
 return P("Par le point "+M("P("+D(p)+" \\,;\\, "+D(q)+")")+", on mène les deux tangentes à la courbe de "+M("f(x) = "+poly([a,0,c]))+".",
 [["a) Abscisses des points de contact (séparées par « ; »)",SET([t1,t2])],["b) Pente de la tangente au point de contact le plus à droite",s2],["c) Angle aigu entre les deux tangentes (°, au dixième)",ang,0.1]],
-["Appelle t l'abscisse du point de contact : la tangente a pour équation y = f'(t)(x − t) + f(t). Elle doit passer par P.",
+["Appelle t l'abscisse du point de contact : la tangente a pour équation \\(y = f'(t)(x - t) + f(t)\\). Elle doit passer par P.",
 "Remplace x et y par les coordonnées de P : équation du 2e degré en t. c) L'angle d'une droite de pente s avec l'axe horizontal vaut arctan s ; fais la différence."],
 "Tangente en "+M("t")+" : "+M("y = "+cfD(2*a)+"t(x - t)"+(a<0?" - ":" + ")+cfD(Math.abs(a))+"t^2"+(c?sg(c):""))+". Par "+M("P")+" : "+M(poly([a,-2*a*p,a*t1*t2],"t")+" = 0")+", a) "+M("t = "+t1)+" ou "+M("t = "+t2)+". b) "+M("f'("+t2+") = "+s2)+". c) Pentes "+M(D(s1))+" et "+M(D(s2))+" : "+M("|\\arctan("+D(s1)+") - \\arctan("+D(s2)+")|")+", angle aigu "+M("\\approx "+D(r1(ang))+"°")+".");
 },
@@ -89,8 +89,8 @@ const cs=[sgn,-1.5*sgn*(a1+a2),3*sgn*a1*a2,d0],f=(x)=>cs[0]*x**3+cs[1]*x*x+cs[2]
 const xM=sgn>0?a1:a2,xm_=sgn>0?a2:a1,vM=f(xM),vm=f(xm_);
 return P("Soit "+M("f(x) = "+poly(cs))+".",
 [["a) Abscisse du maximum local",xM],["b) Valeur du maximum local",vM],["c) Pour combien de nombres entiers "+M("k")+" l'équation "+M("f(x) = k")+" a-t-elle trois solutions ?",vM-vm-1]],
-["f'(x) = "+pT([3*cs[0],2*cs[1],cs[2]])+" : factorise, puis tableau de signes de f' et des variations de f.",
-"c) Une droite horizontale y = k coupe la courbe trois fois quand k est strictement entre le minimum local et le maximum local."],
+["f'(x) = "+pT([3*cs[0],2*cs[1],cs[2]])+" : factorise, puis tableau de signes de \\(f'\\) et des variations de \\(f\\).",
+"c) Une droite horizontale \\(y = k\\) coupe la courbe trois fois quand k est strictement entre le minimum local et le maximum local."],
 M("f'(x) = "+poly([3*cs[0],2*cs[1],cs[2]])+" = "+(sgn>0?"":"-")+"3("+xm(a1)+")("+xm(a2)+")")+". a) Maximum local en "+M("x = "+xM)+". b) "+M("f("+xM+") = "+vM)+". c) Minimum local "+M("f("+xm_+") = "+vm)+" : trois solutions pour "+M(vm+" < k < "+vM)+", soit "+M(vM-vm-1)+" entiers.");
 },
 ],
@@ -100,7 +100,7 @@ let a,b,c,x0,h1,h2;do{a=pk([1,2,3,-1,-2]);b=R.nz(-6,6);c=ri(-5,5);x0=R.nz(-3,4);
 const fp=2*a*x0+b,Qt=fp+a*h2;
 return P("On étudie "+M("f(x) = "+poly([a,b,c]))+" au point d'abscisse "+M(x0)+", avec le quotient "+M("Q(h) = \\frac{f("+x0+" + h) - f("+x0+")}{h}")+".",
 [["a) "+M("Q("+D(h1)+")"),fp+a*h1],["b) "+M("f'("+x0+")")+" (limite de "+M("Q(h)")+" quand "+M("h \\to 0")+")",fp],["c) Pour quelle valeur de "+M("h")+" a-t-on "+M("Q(h) = "+D(Qt))+" ?",h2]],
-["Développe f("+x0+" + h) − f("+x0+") : tous les termes sans h s'éliminent. Divise par h (h ≠ 0).",
+["Développe \\(f("+x0+" + h) - f("+x0+")\\) : tous les termes sans h s'éliminent. Divise par h (h ≠ 0).",
 "Tu dois obtenir Q(h) = "+fp+(a<0?" − ":" + ")+(Math.abs(a)===1?"":Math.abs(a))+"h. b) Fais tendre h vers 0. c) Résous Q(h) = "+T(Qt)+"."],
 M("f("+x0+" + h) - f("+x0+") = "+poly([a,fp,0],"h"))+", donc "+M("Q(h) = "+poly([a,fp],"h"))+". a) "+M(D(fp+a*h1))+". b) "+M(fp)+". c) "+M(poly([a,fp],"h")+" = "+D(Qt)+" \\iff h = "+D(h2))+".");
 },
@@ -109,7 +109,7 @@ let k,x0,h1,N;do{k=ri(2,12);x0=ri(1,5);h1=ri(1,3);N=x0+ri(2,7);}while(N===x0+h1)
 return P("On étudie "+M("f(x) = \\frac{"+k+"}{x}")+" au point d'abscisse "+M(x0)+", avec le quotient "+M("Q(h) = \\frac{f("+x0+" + h) - f("+x0+")}{h}")+". (fractions acceptées)",
 [["a) "+M("Q("+h1+")"),-k/(x0*(x0+h1))],["b) "+M("f'("+x0+")"),-k/(x0*x0)],["c) Pour quelle valeur de "+M("h")+" a-t-on "+M("Q(h) = "+frac(-k,x0*N))+" ?",N-x0]],
 ["Mets "+k+" ÷ ("+x0+" + h) − "+k+" ÷ "+x0+" au même dénominateur, puis divise par h.",
-"Q(h) = −"+k+" ÷ ("+x0+" · ("+x0+" + h)). b) Fais tendre h vers 0. c) Compare les dénominateurs : "+x0+"("+x0+" + h) = "+x0*N+"."],
+"\\(Q(h) = -"+k+" \\div ("+x0+" \\cdot ("+x0+" + h))\\). b) Fais tendre h vers 0. c) Compare les dénominateurs : \\("+x0+"("+x0+" + h) = "+x0*N+"\\)."],
 M("\\frac{"+k+"}{"+x0+" + h} - \\frac{"+k+"}{"+x0+"} = \\frac{-"+k+"h}{"+x0+"("+x0+" + h)}")+", donc "+M("Q(h) = \\frac{-"+k+"}{"+x0+"("+x0+" + h)}")+". a) "+M(frac(-k,x0*(x0+h1)))+". b) "+M(frac(-k,x0*x0))+". c) "+M(x0+" + h = "+N)+", "+M("h = "+(N-x0))+".");
 },
 ],
@@ -122,8 +122,8 @@ const vm=a*(t1+t2)+b,V=a*Tm+b,d=(t)=>a*t*t+b*t;
 return P("Une voiture accélère ; depuis l'instant "+M("t = 0")+", elle a parcouru "+M("d(t) = "+poly([a,b,0],"t"))+" mètres après "+M("t")+" secondes.",
 [["a) Vitesse moyenne entre "+M(t1)+" s et "+M(t2)+" s (m/s)",vm],["b) À quel instant la vitesse instantanée est-elle égale à cette vitesse moyenne ? (s)",(t1+t2)/ 2],
 ["c) Après combien de secondes la vitesse moyenne depuis le départ atteint-elle "+M(D(V))+" m/s ?",Tm]],
-["Vitesse moyenne = (d("+t2+") − d("+t1+")) ÷ ("+t2+" − "+t1+"). Vitesse instantanée = d'(t).",
-"b) Résous d'(t) = vitesse moyenne trouvée. c) Vitesse moyenne entre 0 et T : d(T) ÷ T ; simplifie par T, puis résous."],
+["Vitesse moyenne = (d("+t2+") − d("+t1+")) ÷ ("+t2+" − "+t1+"). Vitesse instantanée = \\(d'(t)\\).",
+"b) Résous \\(d'(t)\\) = vitesse moyenne trouvée. c) Vitesse moyenne entre 0 et T : \\(d(T) \\div T\\) ; simplifie par T, puis résous."],
 "a) "+M("\\frac{"+D(d(t2))+" - "+D(d(t1))+"}{"+(t2-t1)+"} = "+D(vm))+" m/s. b) "+M("d'(t) = "+poly([2*a,b],"t")+" = "+D(vm)+" \\iff t = "+D((t1+t2)/ 2))+" s, le milieu de l'intervalle. c) "+M("\\frac{d(T)}{T} = "+poly([a,b],"T")+" = "+D(V)+" \\iff T = "+Tm)+" s.");
 },
 ],
@@ -139,8 +139,8 @@ if(r*r!==dd)continue;const x=(4*(a+b)-r)/ 24;if(Number.isInteger(x)&&x>0&&2*x<b&
 const[a,b,x]=pk(L),V=x*(a-2*x)*(b-2*x),c=(a+b)/ 2,Vc=(2*c**3)/ 27;
 return Object.assign(P("Dans une feuille de "+M(a)+" cm sur "+M(b)+" cm, on découpe un carré de côté "+M("x")+" à chaque coin et on replie pour faire une boîte sans couvercle.",
 [["a) Valeur de "+M("x")+" qui rend le volume maximal (cm)",x],["b) Volume maximal (cm³)",V],["c) Avec une feuille CARRÉE de même périmètre, volume maximal (cm³, au dixième)",Vc,0.1]],
-["V(x) = x("+a+" − 2x)("+b+" − 2x), pour 0 < x < "+T(b/ 2)+". Développe, puis dérive.",
-"V'(x) = 12x² − "+4*(a+b)+"x + "+a*b+" ; résous V'(x) = 0 et garde la solution comprise entre 0 et "+T(b/ 2)+". Feuille carrée de côté "+T(c)+" : V(x) = x("+T(c)+" − 2x)²."],
+["\\(V(x) = x("+a+" - 2x)("+b+" - 2x)\\), pour \\(0 < x < "+D(b/ 2)+"\\). Développe, puis dérive.",
+"V'(x) = 12x² − "+4*(a+b)+"x + "+a*b+" ; résous \\(V'(x) = 0\\) et garde la solution comprise entre 0 et "+T(b/ 2)+". Feuille carrée de côté "+T(c)+" : V(x) = x("+T(c)+" − 2x)²."],
 M("V(x) = "+poly([4,-2*(a+b),a*b,0])+", \\; V'(x) = "+poly([12,-4*(a+b),a*b]))+", zéros "+M(x)+" et "+M(fx((4*(a+b))/ 12-x))+" (hors domaine). a) "+M("x = "+x)+" cm. b) "+M(x+" \\cdot "+(a-2*x)+" \\cdot "+(b-2*x)+" = "+nb(V))+" cm³. c) Côté "+M(D(c))+", "+M("x = "+fx(c/ 6))+", "+M("V = \\frac{2 \\cdot "+D(c)+"^3}{27} \\approx "+D(r1(Vc)))+" cm³"+(Vc>V?" : la feuille carrée donne une boîte plus grande.":".")),{ctx:"boite"});
 },
 ()=>{
@@ -148,14 +148,14 @@ const V=pk([250,330,400,500,600,750,850,1000,1500,2000]),r=Math.cbrt(V/(2*Math.P
 return Object.assign(P("Une boîte de conserve cylindrique doit contenir "+M(nb(V)+" \\text{ cm}^3")+". On veut utiliser le moins de métal possible (surface totale minimale).",
 [["a) Rayon optimal (cm, au dixième)",r,0.1],["b) Hauteur correspondante (cm, au dixième)",h,0.1],["c) Surface minimale (cm², à l'unité)",S,1]],
 ["h = "+nbT(V)+" ÷ (πr²), donc S(r) = 2πr² + 2πrh = 2πr² + "+2*V+"/r. Dérive S.",
-"S'(r) = 4πr − "+2*V+"/r² = 0 donne r³ = "+V+" ÷ (2π). Calcule h avec le r non arrondi : tu trouveras h = 2r."],
+"S'(r) = 4πr − "+2*V+"/r² = 0 donne \\(r^3 = "+V+" \\div (2\\pi)\\). Calcule h avec le r non arrondi : tu trouveras \\(h = 2r\\)."],
 M("S(r) = 2\\pi r^2 + \\frac{"+2*V+"}{r}, \\; S'(r) = 4\\pi r - \\frac{"+2*V+"}{r^2} = 0 \\iff r = \\sqrt[3]{\\frac{"+V+"}{2\\pi}}")+". a) "+M("r \\approx "+D(r1(r)))+" cm. b) "+M("h = \\frac{"+V+"}{\\pi r^2} = 2r \\approx "+D(r1(h)))+" cm. c) "+M("S \\approx "+nb(Math.round(S)))+" cm²."),{ctx:"conserve"});
 },
 ()=>{
 const L=pk([24,30,36,40,48,50,60]),x=L/ 4,A=(L*L)/ 8,obj=pk(["un potager","un enclos pour des poules","une terrasse"]);
 return Object.assign(P("Avec "+M(L)+" m de clôture, on délimite "+obj+" rectangulaire le long d'un mur : la clôture ne fait que trois côtés. On note "+M("x")+" la largeur (les deux côtés perpendiculaires au mur, en m).",
 [["a) Valeur de "+M("x")+" qui rend l'aire maximale (m)",x],["b) Longueur du côté parallèle au mur (m)",L-2*x],["c) Aire maximale (m²)",A]],
-["A(x) = x("+L+" − 2x) pour 0 < x < "+L/ 2+".","A'(x) = "+L+" − 4x : il s'annule en x = "+T(x)+" (+ puis −)."],
+["\\(A(x) = x("+L+" - 2x)\\) pour \\(0 < x < "+L/ 2+"\\).","\\(A'(x) = "+L+" - 4x\\) : il s'annule en \\(x = "+D(x)+"\\) (+ puis −)."],
 M("A(x) = "+L+"x - 2x^2, \\; A'(x) = "+L+" - 4x = 0 \\iff x = "+D(x))+". a) "+M(D(x))+" m. b) "+M(L+" - 2 \\cdot "+D(x)+" = "+D(L-2*x))+" m. c) "+M(D(x)+" \\cdot "+D(L-2*x)+" = "+D(A))+" m²."),{ctx:"potager"});
 },
 ]
@@ -175,7 +175,7 @@ return CXP("coutmoyen",P("Une petite entreprise fabrique des "+obj+". Les frais 
 let p,q,x0,y;do{p=R.nz(-6,9);q=R.nz(-9,9);x0=ri(2,6);y=(p*x0*x0+q)/(x0*x0+1);}while(p===q||!Number.isInteger(y)||y===p||y===q);
 return CXP("rationnelle",P("Soit "+M("f(x) = \\frac{"+poly([p,0,q])+"}{x^2 + 1}")+".",
 [["a) "+M("f(0)"),q],["b) "+M("\\lim_{x \\to +\\infty} f(x)"),p],["c) Solution positive de "+M("f(x) = "+y),x0]],
-["À l'infini : divise numérateur et dénominateur par x² (ou garde les termes de plus haut degré).","c) Multiplie par x² + 1 (jamais nul), puis isole x²."],
+["À l'infini : divise numérateur et dénominateur par \\(x^2\\) (ou garde les termes de plus haut degré).","c) Multiplie par \\(x^2 + 1\\) (jamais nul), puis isole \\(x^2\\)."],
 "a) "+M("f(0) = \\frac{"+q+"}{1} = "+q)+". b) "+M("\\frac{"+p+"x^2}{x^2} \\to "+p)+". c) "+M(poly([p,0,q])+" = "+y+"(x^2 + 1) \\iff "+(p-y)+"x^2 = "+(y-q)+" \\iff x^2 = "+x0*x0)+", "+M("x = "+x0)+"."));
 });
 TAGS("continuite","parking");
@@ -185,7 +185,7 @@ let a,h,b,t2,S,t3;do{a=pk([0.5,1.5,2,2.5,3]);h=pk([4,5,6,8,10]);b=pk([5,8,10,12,
 const k=a*h*h-b*h;
 return CXP("cuve",P("Une cuve de récupération d'eau se remplit. Son volume vaut "+M("V(t) = "+D(a)+"t^2")+" (L) pour "+M("0 \\leq t \\leq "+h)+" (minutes), puis "+M("V(t) = "+b+"t + k")+" pour "+M("t > "+h)+". Le volume ne fait pas de saut.",
 [["a) Valeur de "+M("k"),k],["b) Volume à "+M("t = "+t2)+" min (L)",a*h*h+b*(t2-h)],["c) Instant où la cuve contient "+M(nb(S))+" L (min)",t3]],
-["Continuité en t = "+h+" : les deux formules donnent le même volume.","c) "+nbT(S)+" L dépasse V("+h+") = "+T(a*h*h)+" L : utilise la 2e formule."],
+["Continuité en \\(t = "+h+"\\) : les deux formules donnent le même volume.","c) "+nbT(S)+" L dépasse V("+h+") = "+T(a*h*h)+" L : utilise la 2e formule."],
 "a) "+M(D(a)+" \\cdot "+h+"^2 = "+b+" \\cdot "+h+" + k \\iff k = "+k)+". b) "+M(b+" \\cdot "+t2+" "+(k<0?"- "+-k:"+ "+k)+" = "+(b*t2+k))+" L. c) "+M(b+"t "+(k<0?"- "+-k:"+ "+k)+" = "+nb(S)+" \\iff t = "+t3)+" min."));
 },
 ()=>{
@@ -226,7 +226,7 @@ let A,u,v;do{A=[ri(-5,5),ri(-5,5),0];u=[R.nz(-6,6),R.nz(-6,6),ri(2,8)];v=[R.nz(-
 const B=[A[0]+u[0]+v[0],A[1]+u[1]+v[1],u[2]+v[2]],tot=N3(u)+N3(v),dd=N3(SUB3(B,A));
 return CXP("drone",P("Un drone décolle du point "+M("A"+V3(A))+" (en m, "+M("z")+" = altitude). Il se déplace selon "+M("\\vec{u} = "+V3(u))+", puis selon "+M("\\vec{v} = "+V3(v))+".",
 [["a) Altitude finale du drone (m)",B[2]],["b) Longueur totale du trajet (m, au dixième)",r1(tot),0.1],["c) Distance entre le point de départ et le point d'arrivée (m, au dixième)",r1(dd),0.1]],
-["Point d'arrivée : A + u + v (on additionne les composantes).","b) ‖u‖ + ‖v‖. c) ‖u + v‖ : c'est plus court que b) (inégalité triangulaire)."],
+["Point d'arrivée : \\(A + u + v\\) (on additionne les composantes).","b) ‖u‖ + ‖v‖. c) ‖u + v‖ : c'est plus court que b) (inégalité triangulaire)."],
 "Arrivée "+M(V3(B))+". a) "+M(B[2])+" m. b) "+M("\\sqrt{"+DOT3(u,u)+"} + \\sqrt{"+DOT3(v,v)+"} \\approx "+D(r1(tot)))+" m. c) "+M("\\sqrt{"+DOT3(SUB3(B,A),SUB3(B,A))+"} \\approx "+D(r1(dd)))+" m."));
 });
 TAGS("droite3d","parametrique");
@@ -244,7 +244,7 @@ let S,u,t;do{S=[ri(-3,3),ri(-3,3),ri(4,12)];u=[R.nz(-4,4),R.nz(-4,4),-pk([1,2,3]
 const O=[S[0]+t*u[0],S[1]+t*u[1],0],Ls=t*Math.hypot(u[0],u[1]);
 return CXP("ombre",P("Le sommet d'un mât vertical est en "+M("S"+P3(S))+" (en m, le sol est le plan "+M("z = 0")+"). Les rayons du soleil ont la direction "+M("\\vec{u} = "+P3(u))+". L'ombre du sommet est le point du sol sur la droite "+M("S + t\\vec{u}")+".",
 [["a) Valeur de "+M("t")+" pour l'ombre du sommet (fraction acceptée)",t],["b) Abscisse de l'ombre du sommet (fraction acceptée)",O[0]],["c) Longueur de l'ombre du mât sur le sol (m, au dixième)",r1(Ls),0.1]],
-["Le point S + t · u est au sol quand sa cote vaut 0.","c) Le pied du mât est en ("+S[0]+" ; "+S[1]+" ; 0) : distance entre ce pied et l'ombre du sommet."],
+["Le point \\(S + t \\cdot u\\) est au sol quand sa cote vaut 0.","c) Le pied du mât est en ("+S[0]+" ; "+S[1]+" ; 0) : distance entre ce pied et l'ombre du sommet."],
 "a) "+M(S[2]+" "+(u[2]<0?"- "+-u[2]:"+ "+u[2])+"t = 0 \\iff t = "+fx(t))+". b) "+M(S[0]+" + "+fx(t)+" \\cdot "+pr(u[0])+" = "+fx(O[0]))+". c) Ombre "+M(P3(O))+" ; "+M(fx(t)+" \\cdot \\sqrt{"+u[0]**2+" + "+u[1]**2+"} \\approx "+D(r1(Ls)))+" m."));
 });
 TAGS("plans","normal");
@@ -254,7 +254,7 @@ let A,B,C,n,d;do{A=[ri(-3,3),ri(-3,3),ri(-3,3)];B=[ri(-4,4),ri(-4,4),ri(-4,4)];C
 const x0=ri(-3,3),y0=ri(-3,3),z0=-(n[0]*x0+n[1]*y0+d)/ n[2];
 return CXP("troispoints",P("Le plan "+M("\\pi")+" passe par "+M("A"+V3(A))+", "+M("B"+V3(B))+" et "+M("C"+V3(C))+".",
 [["a) Cote du point où "+M("\\pi")+" coupe l'axe "+M("Oz")+" (fraction acceptée)",-d/ n[2]],["b) Abscisse du point où "+M("\\pi")+" coupe l'axe "+M("Ox")+" (fraction acceptée)",-d/ n[0]],["c) Cote "+M("m")+" du point "+M("P("+x0+" \\,;\\, "+y0+" \\,;\\, m)")+" de "+M("\\pi")+" (fraction acceptée)",z0]],
-["Un vecteur normal : n = AB × AC (produit vectoriel). Puis d avec A : ax + by + cz + d = 0.","Axe Oz : x = y = 0. Axe Ox : y = z = 0."],
+["Un vecteur normal : \\(n = AB \\times AC\\) (produit vectoriel). Puis d avec A : \\(ax + by + cz + d = 0\\).","Axe Oz : \\(x = y = 0\\). Axe Ox : \\(y = z = 0\\)."],
 M("\\vec{n} = \\overrightarrow{AB} \\times \\overrightarrow{AC} = "+V3(n))+", "+M("\\pi : "+poly3(n,d)+" = 0")+". a) "+M("z = "+fx(-d/ n[2]))+". b) "+M("x = "+fx(-d/ n[0]))+". c) "+M("m = "+fx(z0))+"."));
 },
 ()=>{
@@ -262,7 +262,7 @@ let a,b,c,k;do{a=ri(1,6);b=ri(1,6);c=ri(1,6);const l1=(a*b)/ gcd(a,b);k=((l1*c)/
 const X=k/ a,Y=k/ b,Z=k/ c;
 return CXP("traces",P("On donne le plan "+M("\\pi : "+a+"x + "+b+"y + "+c+"z = "+k)+".",
 [["a) Abscisse du point où "+M("\\pi")+" coupe l'axe "+M("Ox"),X],["b) Cote du point où "+M("\\pi")+" coupe l'axe "+M("Oz"),Z],["c) Volume du tétraèdre formé par "+M("\\pi")+" et les trois plans de coordonnées (fraction acceptée)",(X*Y*Z)/ 6]],
-["Sur l'axe Ox : y = z = 0. Sur l'axe Oz : x = y = 0.","Le tétraèdre a pour sommets O et les trois points sur les axes : volume = (base · hauteur) ÷ 3, base = triangle rectangle d'aire X · Y ÷ 2."],
+["Sur l'axe Ox : \\(y = z = 0\\). Sur l'axe Oz : \\(x = y = 0\\).","Le tétraèdre a pour sommets O et les trois points sur les axes : volume = (base · hauteur) ÷ 3, base = triangle rectangle d'aire \\(X \\cdot Y \\div 2\\)."],
 "a) "+M(a+"x = "+k+" \\iff x = "+X)+". b) "+M(c+"z = "+k+" \\iff z = "+Z)+". Sur Oy : "+M("y = "+Y)+". c) "+M("\\frac{1}{3} \\cdot \\frac{"+X+" \\cdot "+Y+"}{2} \\cdot "+Z+" = "+fx((X*Y*Z)/ 6))+"."));
 });
 TAGS("pscal3d","triangle");
@@ -296,7 +296,7 @@ return CXP("voiture",P("Au démarrage, une voiture parcourt "+M("d(t) = "+D(a)+"
 const k=pk([2,3,4,6,8,12]),a=pk([1,2,3,4].filter((x)=>x*x!==k)),m=-k/(a*a),p=(2*k)/ a;
 return CXP("hyperbole",P("Soit "+M("f(x) = \\frac{"+k+"}{x}")+" pour "+M("x > 0")+", et "+M("t")+" la tangente au graphe de "+M("f")+" au point d'abscisse "+M(a)+".",
 [["a) "+M("f'("+a+")")+" (fraction acceptée)",m],["b) Ordonnée à l'origine de "+M("t")+" (fraction acceptée)",p],["c) Aire du triangle formé par "+M("t")+" et les deux axes",2*k]],
-["(1/x)' = −1/x², donc f'(x) = −"+k+"/x².","Tangente : y = f'("+a+")(x − "+a+") + f("+a+"). c) Elle coupe l'axe des abscisses en y = 0."],
+["\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\), donc \\(f'(x) = -\\frac{"+k+"}{x^2}\\).","Tangente : \\(y = f'("+a+")(x - "+a+") + f("+a+")\\). c) Elle coupe l'axe des abscisses en \\(y = 0\\)."],
 "a) "+M("f'("+a+") = -\\frac{"+k+"}{"+a*a+"} = "+fx(m))+". b) "+M("y = "+fx(m)+"(x - "+a+") + "+fx(k/ a))+" : "+M("p = "+fx(p))+". c) "+M("y = 0")+" pour "+M("x = "+2*a)+" : aire "+M("\\frac{"+2*a+" \\cdot "+fx(p)+"}{2} = "+2*k)+"."));
 });
 TAGS("etudefct","cubique");
@@ -313,7 +313,7 @@ M("f'(x) = 4x(x - "+a+")(x + "+a+")")+" : minimums en "+M("\\pm "+a)+", maximum 
 const L=pk([4,5,6,8]),H=pk([1,1.5,2,2.5,3]),x1=ri(1,L-1),h=(x)=>H*(3*(x/ L)**2-2*(x/ L)**3),sm=(1.5*H)/ L;
 return CXP("rampe",P("Le profil d'une rampe de skate est "+M("h(x) = "+D(H)+"\\left(\\frac{3x^2}{"+L*L+"} - \\frac{2x^3}{"+L**3+"}\\right)")+" (en m) pour "+M("0 \\leq x \\leq "+L)+" : la rampe part du sol à plat et arrive à plat en haut.",
 [["a) Hauteur de la rampe en haut, "+M("h("+L+")")+" (m)",H],["b) Abscisse où la pente est la plus forte (point d'inflexion, m)",L/ 2],["c) Pente la plus forte (au centième)",r2c(sm),0.01],["d) Hauteur à "+M("x = "+x1)+" m (m, au centième)",r2c(h(x1)),0.01]],
-["h'(x) = "+T(H)+" · (6x/"+L*L+" − 6x²/"+L**3+") : vérifie h'(0) = h'("+L+") = 0 (départ et arrivée à plat).","La pente h' est maximale où h''(x) s'annule : "+T(H)+" · (6/"+L*L+" − 12x/"+L**3+") = 0."],
+["h'(x) = "+T(H)+" · (6x/"+L*L+" − 6x²/"+L**3+") : vérifie \\(h'(0) = h'("+L+") = 0\\) (départ et arrivée à plat).","La pente \\(h'\\) est maximale où h''(x) s'annule : "+T(H)+" · (6/"+L*L+" − 12x/"+L**3+") = 0."],
 "a) "+M("h("+L+") = "+D(H))+" m. b) "+M("h''(x) = "+D(H)+"\\left(\\frac{6}{"+L*L+"} - \\frac{12x}{"+L**3+"}\\right) = 0 \\iff x = "+D(L/ 2))+" m. c) "+M("h'("+D(L/ 2)+") = "+D(r2c(sm)))+". d) "+M("h("+x1+") \\approx "+D(r2c(h(x1))))+" m."));
 });
 

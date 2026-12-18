@@ -43,7 +43,7 @@ traps:[TRAP(a-b*b+c*c,"On calcule d'abord la parenthèse, puis son carré."),TRA
 return QV("Calcule : "+M(m+" : ("+a+" + "+b+")^2 - "+k),j-k,M(m+" : "+(a+b)+"^2 - "+k+" = "+m+" : "+s+" - "+k+" = "+j+" - "+k+" = "+(j-k))+".",
 {ctx:"quotient-carre",guide:[GS(M("("+a+" + "+b+")^2")+" = ?",s,M((a+b)+"^2 = "+s)+"."),GS(M(m+" : "+s)+" = ?",j,M(j)+"."),GS("Résultat ?",j-k,M(j-k)+".")],
 traps:[TRAP(m/(a*a+b*b)-k,M("(a + b)^2")+" n'est pas "+M("a^2 + b^2")+" : calcule d'abord la parenthèse."),
-TRAP(m/(a+b)-k,"Le carré porte sur la parenthèse : divise par "+M((a+b)+"^2 = "+s)+", pas par "+(a+b)+"."),TRAP(m/(s-k),"La division passe avant la soustraction : "+M(m+" : "+s)+" d'abord.")].filter((t)=>Number.isInteger(t.v)&&t.v!==j-k)});},
+TRAP(m/(a+b)-k,"Tu as oublié le carré : il porte sur toute la parenthèse, calcule-le avant de diviser."),TRAP(m/(s-k),"La division passe avant la soustraction : "+M(m+" : "+s)+" d'abord.")].filter((t)=>Number.isInteger(t.v)&&t.v!==j-k)});},
 ()=>clean(()=>{const x=R.pick([1.5,2.5,0.5,1.2]),c=R.int(2,4),d=R.int(2,5),y=R.pick([0.4,0.6,0.8,1.5]),e=R.int(4,9),x2=r6(x*x),v=r6(c*x2+d*(e-y));
 return QV("Calcule : "+M(c+" \\cdot "+dec(x)+"^2 + "+d+" \\cdot ("+e+" - "+dec(y)+")"),v,M(c+" \\cdot "+dec(x2)+" + "+d+" \\cdot "+dec(r6(e-y))+" = "+dec(r6(c*x2))+" + "+dec(r6(d*(e-y)))+" = "+dec(v))+".",
 {ctx:"puiss-dec",guide:[GS(M(dec(x)+"^2")+" = ?",x2,M(dec(x2))+"."),GS("La parenthèse : "+M(e+" - "+dec(y))+" = ?",r6(e-y),M(dec(r6(e-y)))+"."),GS("Résultat ?",v,M(dec(v))+".")],
@@ -71,7 +71,7 @@ traps:[TRAP((a-c+g)/(b+d+f),"On n'additionne pas les dénominateurs : on met au 
 return QV("Calcule et donne le résultat sous forme de fraction irréductible : "+M(e+" - \\frac{"+a+"}{"+b+"} - \\frac{"+c+"}{"+d+"}"),v,
 M(e+" = \\frac{"+e*L+"}{"+L+"}")+" ; "+M("\\frac{"+e*L+" - "+(a*L)/ b+" - "+(c*L)/ d+"}{"+L+"} = \\frac{"+N+"}{"+L+"}"+(G>1?" = \\frac{"+N/ G+"}{"+L/ G+"}":""))+".",
 {ctx:"entier-moins",guide:[GS("Dénominateur commun ?",L,M(L)+"."),GS(M(e)+" écrit sur "+L+" : numérateur ?",e*L,M(e*L)+"."),GS("Résultat (fraction irréductible) ?",v,M(G>1?"\\frac{"+N/ G+"}{"+L/ G+"}":"\\frac{"+N+"}{"+L+"}")+".")],
-traps:[TRAP((e-a-c)/ L,"L'entier "+e+" s'écrit aussi sur "+L+" : "+M("\\frac{"+e*L+"}{"+L+"}")+"."),TRAP(e-a/ b+c/ d,"Les deux fractions sont retirées.")]});}),
+traps:[TRAP((e-a-c)/ L,"Tu n'as pas mis l'entier "+e+" sur le dénominateur commun : il s'écrit aussi en fraction sur "+L+"."),TRAP(e-a/ b+c/ d,"Les deux fractions sont retirées.")]});}),
 );
 
 VA("quadri",3,[9],
@@ -136,7 +136,7 @@ const L0=-a*b-c*d,R0=-e*f+g,xw=(-e*f+g+a*b-c*d)/(a-c-e);
 return QV("Résous l'équation :<br>"+M(a+"(x - "+b+") - "+c+"(x + "+d+") = "+e+"(x - "+f+")"+(g<0?" - "+-g:" + "+g))+".",x0,
 "Gauche : "+M(cx(a-c,"x")+(L0<0?" - "+-L0:L0?" + "+L0:""))+" ; droite : "+M(cx(e,"x")+(R0<0?" - "+-R0:R0?" + "+R0:""))+". Donc "+M(cx(k,"x")+" = "+(R0-L0))+" et "+M("x = "+x0)+".",
 {ctx:"paren3",guide:[GS("Développe et réduis le membre de gauche. Coefficient de "+M("x")+" ?",a-c,M(cx(a-c,"x"))+"."),GS("Et son nombre (terme constant) ?",L0,M(-a*b+" - "+c*d+" = "+L0)+"."),GS("Développe le membre de droite : terme constant ?",R0,M(-e*f+(g<0?" - "+-g:" + "+g)+" = "+R0)+"."),GS("Solution "+M("x")+" ?",x0,M(cx(k,"x")+" = "+(R0-L0))+", "+M("x = "+x0)+".")],
-traps:Number.isFinite(xw)?[TRAP(xw,"Le signe − devant "+M(c)+" porte sur les deux termes : "+M("-"+c+"(x + "+d+") = -"+c+"x - "+c*d)+".")]:[]});},
+traps:Number.isFinite(xw)?[TRAP(xw,"Le signe − devant "+M(c)+" porte sur les deux termes de la parenthèse : tu ne l'as appliqué qu'au premier.")]:[]});},
 ()=>{let p,q,b,x0,r;do{p=R.pick([1.5,2.5,0.5,1.2,3.5]);q=R.pick([0.5,0.3,2,0.8,1.5]);b=R.int(2,6);x0=R.int(2,14);r=r6(p*(x0-b)-q*x0);}while(p===q||r===0||x0===b||Math.abs(r*100-Math.round(r*100))>1e-6);
 const xw=r6((r+b)/(p-q));
 return QV("Résous : "+M(dec(p)+"(x - "+b+") = "+dec(q)+"x"+(r<0?" - "+dec(-r):" + "+dec(r)))+".",x0,
@@ -198,7 +198,7 @@ VA("fracrep",3,[10],
 return QV("La fraction "+M(fr(-n,d))+" est comprise entre deux entiers consécutifs. Quel est le plus petit des deux ?",lo,
 M(n+" = "+f+" \\cdot "+d+" + "+(n-f*d))+", donc "+M(f+" < "+fr(n,d)+" < "+(f+1))+" et "+M(lo+" < "+fr(-n,d)+" < "+-f)+".",
 {ctx:"neg-encadrer",guide:[GS("D'abord "+M(fr(n,d))+" : combien de fois "+d+" entre-t-il dans "+n+" ?",f,M(n+" = "+f+" \\cdot "+d+" + "+(n-f*d))+"."),GS("Le plus petit des deux entiers qui encadrent "+M(fr(-n,d))+" ?",lo,M(lo+" < "+fr(-n,d)+" < "+-f)+".")],
-traps:[TRAP(-f,"Pour un nombre négatif, l'entier juste en dessous est plus loin de 0 : "+M(lo)+", pas "+M(-f)+"."),TRAP(f,"La fraction est négative : les entiers qui l'encadrent aussi.")]});},
+traps:[TRAP(-f,"Tu as pris l'entier le plus proche de 0 : pour un nombre négatif, l'entier juste en dessous est plus loin de 0."),TRAP(f,"La fraction est négative : les entiers qui l'encadrent aussi.")]});},
 ()=>{let n1,d1,n2,d2;do{d1=R.int(2,7);n1=R.int(d1+1,5*d1);d2=R.int(2,7);n2=R.int(d2+1,5*d2);}while(n1%d1===0||n2%d2===0||gcd(n1,d1)!==1||gcd(n2,d2)!==1||d1===d2);
 const lo=-Math.floor(n1/ d1),hi=Math.floor(n2/ d2),v=hi-lo+1;
 return QV("Combien de nombres entiers sont strictement compris entre "+M(fr(-n1,d1))+" et "+M(fr(n2,d2))+" ?",v,
@@ -214,17 +214,17 @@ return QV("Une pyramide a pour base un polygone à "+M(n)+" côtés. Combien "+(
 {ctx:"pyr-"+(nm==="arêtes"?"aretes":nm),guide:nm==="faces"?[GS("Faces triangulaires (une par côté de la base) ?",n,M(n)+"."),GS("Avec la base : combien de faces ?",n+1,M(n+" + 1 = "+(n+1))+".")]
 :nm==="sommets"?[GS("Sommets de la base ?",n,M(n)+"."),GS("Avec le sommet de la pyramide ?",n+1,M(n+" + 1 = "+(n+1))+".")]
 :[GS("Arêtes de la base ?",n,M(n)+"."),GS("Arêtes latérales (du sommet vers chaque sommet de la base) ?",n,M(n)+"."),GS("Total ?",2*n,M(n+" + "+n+" = "+2*n)+".")],
-traps:[TRAP(w,"Ça, c'est pour un prisme droit ("+fw+"). Une pyramide n'a qu'une base.")]});},
+traps:[TRAP(w,"Ça, c'est pour un prisme droit ("+M(fw)+"). Une pyramide n'a qu'une base.")]});},
 );
 VA("solides",3,[10],
 ()=>{const n=R.int(5,12),E=2*n;
 return QV("Une pyramide a "+M(E)+" arêtes. Combien de faces a-t-elle ?",n+1,"Pyramide : "+M("2n")+" arêtes, donc "+M("n = "+E+" : 2 = "+n)+" côtés à la base, et "+M(n+" + 1 = "+(n+1))+" faces.",
 {ctx:"pyr-inverse-faces",guide:[GS("Une pyramide dont la base a n côtés a 2n arêtes. Combien de côtés a la base ?",n,M(E+" : 2 = "+n)+"."),GS("Nombre de faces (n faces latérales + la base) ?",n+1,M(n+1)+".")],
-traps:[TRAP(n,"C'est le nombre de côtés de la base ; il faut ajouter la base elle-même."),TRAP(E/ 3+2===Math.round(E/ 3+2)?E/ 3+2:n+2,"Ça, ce serait un prisme (3n arêtes, n + 2 faces).")]});},
+traps:[TRAP(n,"C'est le nombre de côtés de la base ; il faut ajouter la base elle-même."),TRAP(E/ 3+2===Math.round(E/ 3+2)?E/ 3+2:n+2,"Ça, ce serait un prisme (\\(3n\\) arêtes, \\(n + 2\\) faces).")]});},
 ()=>{const n=R.int(5,12),S=n+1;
 return QV("Une pyramide a "+M(S)+" sommets. Combien d'arêtes a-t-elle ?",2*n,"Un sommet en haut et "+M(n)+" sommets à la base : la base a "+M(n)+" côtés. Arêtes : "+M(n+" + "+n+" = "+2*n)+".",
 {ctx:"pyr-inverse-aretes",guide:[GS("Sommets de la base (sans le sommet principal) ?",n,M(S+" - 1 = "+n)+"."),GS("Arêtes : celles de la base plus les arêtes latérales ?",2*n,M(n+" + "+n+" = "+2*n)+".")],
-traps:[TRAP(2*S,"Le sommet principal n'est pas sur la base : la base a "+n+" sommets, pas "+S+"."),TRAP(3*n,"Ça, ce serait un prisme droit (3n arêtes).")]});},
+traps:[TRAP(2*S,"Tu as compté le sommet principal dans la base : il n'est pas sur la base."),TRAP(3*n,"Ça, ce serait un prisme droit (3n arêtes).")]});},
 );
 
 VA("aire3",2,[10],
@@ -232,7 +232,7 @@ VA("aire3",2,[10],
 return QVpi("Une fenêtre a la forme d'un rectangle de "+M(L)+" cm de large et "+M(H)+" cm de haut, surmonté d'un demi-disque de "+M(L)+" cm de diamètre. Quelle est l'aire de la vitre (en cm², valeur exacte avec π ou arrondie au dixième) ?",v,
 "Rectangle : "+M(L+" \\cdot "+H+" = "+mille(A1))+" cm² ; demi-disque de rayon "+M(r)+" cm : "+M("\\frac{\\pi \\cdot "+r+"^2}{2} = "+mille(r*r/ 2)+"\\pi")+" cm². Total : "+M(mille(A1)+" + "+mille(r*r/ 2)+"\\pi \\approx "+PI1(v))+" cm².",
 {ctx:"demi-disque-fenetre",guide:[GS("Aire du rectangle (en cm²) ?",A1,M(mille(A1))+" cm²."),GS("Rayon du demi-disque (en cm) ?",r,M(L+" : 2 = "+r)+" cm."),GS("Aire du demi-disque (en cm², au dixième) ?",A2,M("\\frac{\\pi \\cdot "+r+"^2}{2} \\approx "+PI1(A2))+" cm².",0.1),GS("Aire totale (au dixième) ?",v,M(PI1(v))+" cm².",0.1)],
-traps:[TRAP(A1+2*A2,"C'est un demi-disque : divise l'aire du disque par 2."),TRAP(A1+(Math.PI*L*L)/ 2,"Le rayon est la moitié du diamètre : "+r+" cm.")]});},
+traps:[TRAP(A1+2*A2,"Tu as ajouté un disque entier : le haut n'est qu'un demi-disque."),TRAP(A1+(Math.PI*L*L)/ 2,"Tu as pris le diamètre comme rayon.")]});},
 ()=>{const a=10*R.int(2,6),A1=a*a,A2=(Math.PI*a*a)/ 4,v=A1-A2;
 return QVpi("Dans une plaque carrée de "+M(a)+" cm de côté, on découpe un quart de disque : son centre est un sommet du carré et son rayon mesure "+M(a)+" cm. Quelle est l'aire de la plaque qui reste (en cm², valeur exacte avec π ou arrondie au dixième) ?",v,
 "Carré : "+M(a+"^2 = "+mille(A1))+" cm² ; quart de disque : "+M("\\frac{\\pi \\cdot "+a+"^2}{4} = "+mille(A1/ 4)+"\\pi")+" cm². Reste : "+M(mille(A1)+" - "+mille(A1/ 4)+"\\pi \\approx "+PI1(v))+" cm².",
@@ -249,7 +249,7 @@ traps:[TRAP(2*L+2*l,"Les bouts sont des demi-cercles, pas des segments."),TRAP(2
 return QVpi("La pelouse d'un stade est formée d'un rectangle de "+M(L)+" m sur "+M(l)+" m et de deux demi-disques de "+M(l)+" m de diamètre accolés à ses petits côtés. Quelle est l'aire de la pelouse (en m², valeur exacte avec π ou arrondie au dixième) ?",v,
 "Rectangle : "+M(L+" \\cdot "+l+" = "+mille(L*l))+" m² ; deux demi-disques = un disque de rayon "+M(r)+" m : "+M("\\pi \\cdot "+r+"^2 = "+mille(r*r)+"\\pi")+" m². Total : "+M(mille(L*l)+" + "+mille(r*r)+"\\pi \\approx "+PI1(v))+" m².",
 {ctx:"stade-aire",guide:[GS("Aire du rectangle (en m²) ?",L*l,M(mille(L*l))+" m²."),GS("Les deux demi-disques forment un disque de rayon "+r+" m : son aire (au dixième) ?",Math.PI*r*r,M(mille(r*r)+"\\pi \\approx "+PI1(Math.PI*r*r))+" m².",0.1),GS("Aire de la pelouse (au dixième) ?",v,M(PI1(v))+" m².",0.1)],
-traps:[TRAP(L*l+Math.PI*l*l,"Le rayon est la moitié du diamètre : "+r+" m."),TRAP(L*l+(Math.PI*r*r)/ 2,"Il y a DEUX demi-disques : ensemble, un disque entier.")]});},
+traps:[TRAP(L*l+Math.PI*l*l,"Tu as pris le diamètre comme rayon."),TRAP(L*l+(Math.PI*r*r)/ 2,"Il y a DEUX demi-disques : ensemble, un disque entier.")]});},
 );
 
 VA("valnum",1,[10],
@@ -295,13 +295,13 @@ VA("valnum",2,[10],
 return QV("Calcule "+M("-x^2 + "+b+"x - "+c)+" pour "+M("x = -"+a)+".",v,
 M("-(-"+a+")^2 + "+b+" \\cdot (-"+a+") - "+c+" = -"+a*a+" - "+a*b+" - "+c+" = "+v)+".",
 {ctx:"moins-carre",guide:[GS(M("x^2")+" pour "+M("x = -"+a)+" ?",a*a,M("(-"+a+")^2 = "+a*a)+"."),GS("Donc "+M("-x^2")+" = ?",-a*a,M("-"+a*a)+" (le signe − est devant le carré)."),GS(M(b+"x")+" = ?",-a*b,M(b+" \\cdot (-"+a+") = -"+a*b)+"."),GS("Total ?",v,M(v)+".")],
-traps:[TRAP(a*a-a*b-c,M("-x^2 = -(x^2)")+" : pour "+M("x = -"+a)+", "+M("x^2 = "+a*a)+" et "+M("-x^2 = -"+a*a)+"."),TRAP(-a*a+a*b-c,M(b+" \\cdot (-"+a+")")+" est négatif : "+M("-"+a*b)+".")]});},
+traps:[TRAP(a*a-a*b-c,"Dans "+M("-x^2")+", le carré porte seulement sur "+M("x")+" : calcule d'abord "+M("x^2")+", puis prends l'opposé."),TRAP(-a*a+a*b-c,M(b+" \\cdot (-"+a+")")+" est négatif : "+M("-"+a*b)+".")]});},
 ()=>{let a,b,v;do{a=R.nz(-9,9);b=R.nz(-6,6);v=a+b!==0?(a-2*b)/(a+b):0.5;}while(!Number.isInteger(v)||Math.abs(v)<2||(a>0&&b>0));
 const w=(a+2*b)/(a+b),pa=(t)=>(t<0?"("+t+")":t);
 return QV("Calcule "+M("\\frac{a - 2b}{a + b}")+" pour "+M("a = "+a)+" et "+M("b = "+b)+".",v,
 M("\\frac{"+a+" - 2 \\cdot "+pa(b)+"}{"+a+" + "+pa(b)+"} = \\frac{"+(a-2*b)+"}{"+(a+b)+"} = "+v)+".",
 {ctx:"quot-deux",guide:[GS("Numérateur "+M("a - 2b")+" ?",a-2*b,M(a+" - 2 \\cdot "+pa(b)+" = "+(a-2*b))+"."),GS("Dénominateur "+M("a + b")+" ?",a+b,M(a+" + "+pa(b)+" = "+(a+b))+"."),GS("Quotient ?",v,M((a-2*b)+" \\div "+pa(a+b)+" = "+v)+".")],
-traps:Number.isFinite(w)&&w!==v?[TRAP(w,"Attention au signe : "+M("2b = 2 \\cdot "+pa(b)+" = "+2*b)+", et "+M("a - "+pa(2*b))+".")]:[]});},
+traps:Number.isFinite(w)&&w!==v?[TRAP(w,"Tu t'es trompé de signe : remplace b avec son signe, entre parenthèses, puis applique la règle des signes.")]:[]});},
 );
 
 VA("reduire",2,[10],
@@ -333,7 +333,7 @@ const s=M2*m-p,q=M2*a,r=p*x0+q,f=(t)=>p*t+q;
 return{q:"Programme de calcul : « Choisis un nombre. Multiplie-le par "+m+". Ajoute "+a+". Multiplie le résultat par "+M2+". Retranche "+s+" fois le nombre choisi. »",ctx:"programme",
 parts:[{label:"a) Résultat quand on choisit 5",spec:{kind:"value",value:f(5)}},{label:"b) Résultat quand on choisit "+M("-4"),spec:{kind:"value",value:f(-4)}},
 {label:"c) Avec "+M("x")+" le nombre choisi, le résultat sous forme réduite",spec:EXS(p+"*x+"+q)},{label:"d) Avec l'expression réduite : résultat quand on choisit "+M(10),spec:{kind:"value",value:f(10)}}],
-hints:["a) Applique les étapes dans l'ordre : 5 · "+m+", puis + "+a+", puis · "+M2+", puis − "+s+" · 5.","c) Écris chaque étape avec x : "+m+"x, puis "+m+"x + "+a+", puis "+M2+"("+m+"x + "+a+"), puis retire "+s+"x. Développe et réduis.","d) Remplace x par 10 dans "+p+"x + "+q+"."],
+hints:["a) Applique les étapes dans l'ordre : 5 · "+m+", puis + "+a+", puis · "+M2+", puis − "+s+" · 5.","c) Écris chaque étape avec "+M("x")+" : "+M(m+"x")+", puis "+M(m+"x + "+a)+", puis "+M(M2+"("+m+"x + "+a+")")+", puis retire "+M(s+"x")+". Développe et réduis.","d) Remplace "+M("x")+" par 10 dans "+M(p+"x + "+q)+"."],
 sol:M("x \\to "+m+"x \\to "+m+"x + "+a+" \\to "+M2+"("+m+"x + "+a+") = "+M2*m+"x + "+q+" \\to "+M2*m+"x + "+q+" - "+s+"x = "+p+"x + "+q)+". a) "+M(p+" \\cdot 5 + "+q+" = "+f(5))+". b) "+M(p+" \\cdot (-4) + "+q+" = "+f(-4))+". c) "+M(p+"x + "+q)+". d) "+M(p+" \\cdot 10 + "+q+" = "+f(10))+"."};});
 PX("distrib",[10],()=>{const L=R.pick([8,10,12,15]),w=R.pick([1,2]),X0=L+R.pick([4,6,10]),x0=R.int(L+2,30),Lt=L+2*w,cA=2*w,kA=2*w*Lt,A0=cA*x0+kA;
 return{q:"Un jardin rectangulaire mesure "+M("x")+" m de long et "+M(L)+" m de large. On l'entoure d'une allée de "+M(w)+" m de large tout autour (jardin et allée forment un grand rectangle).",ctx:"allee",
@@ -361,12 +361,12 @@ const B=k*m-r,C=k*n-t;
 return QV("Résous : "+M(xb(p,q)+" = "+k+"("+xb(m,n)+") - ("+xb(r,t)+")")+".",s,
 "On développe le membre de droite : "+M(xb(k*m,k*n)+" - "+xb(r,t))+" (le « − » change les deux signes) "+M("= "+xb(B,C))+". Puis "+M(xb(A,0)+" = "+C+" - "+pa(q)+" = "+A*s)+", donc "+M("x = "+s)+".",
 {ctx:"moins-paren",guide:[GS("Développe "+M(k+"("+xb(m,n)+") - ("+xb(r,t)+")")+" : quel est le nombre seul ?",C,M(k*n+" - "+t+" = "+C)+" : le « − » devant la parenthèse change aussi le signe de "+t+"."),GS("Et le coefficient de "+M("x")+" ?",B,M(k*m+" - "+r+" = "+B)+"."),GS("Regroupe les "+M("x")+" à gauche, les nombres à droite. Coefficient de "+M("x")+" ?",A,M(p+" - "+pa(B)+" = "+A)+"."),GS(M("x = \\ ?"),s,M(xb(A,0)+" = "+C+" - "+pa(q)+" = "+A*s)+", donc "+M("x = "+s)+".")],
-traps:TR([{v:(k*n+t-q)/ A,s,m:"Le « − » devant "+M("("+xb(r,t)+")")+" change le signe de <b>chaque</b> terme : "+M("-("+xb(r,t)+") = "+xb(-r,-t))+"."},{v:(n-t-q)/ A,s,m:"Le facteur "+k+" multiplie aussi le "+n+" : "+M(k+"("+xb(m,n)+") = "+xb(k*m,k*n))+"."},{v:(C-q)/(p-k*m-r),s,m:M("-("+xb(r,t)+")")+" donne "+M(cx(-r,"x"))+" : le coefficient de "+M("x")+" à droite est "+M(B)+"."}])});},
+traps:TR([{v:(k*n+t-q)/ A,s,m:"Le « − » devant "+M("("+xb(r,t)+")")+" change le signe de <b>chaque</b> terme : "+M("-("+xb(r,t)+") = "+xb(-r,-t))+"."},{v:(n-t-q)/ A,s,m:"Tu n'as multiplié que le premier terme : le facteur "+k+" multiplie aussi le "+n+"."},{v:(C-q)/(p-k*m-r),s,m:"Le « − » devant la parenthèse change aussi le signe du terme en "+M("x")+" : tu l'as gardé."}])});},
 ()=>{const imp=R.rand()<0.5,k=R.int(2,5),m=R.int(1,6),e=R.int(2,5),f=R.int(2,6),n=k*m+R.pick([-3,-2,2,3,5]);
 if(imp)return QSet("Résous : "+M(k+"(x + "+m+") - x = "+xb(k-1,n))+"."+ASKS,false,
 M(xb(k,k*m)+" - x = "+xb(k-1,k*m))+" ; on soustrait "+M(xb(k-1,0))+" des deux membres : "+M(k*m+" = "+n)+", faux. Aucun nombre ne convient : "+M("S = \\varnothing")+".",
 {ctx:"impossible",guide:[GS("Développe et réduis le membre de gauche : quel est le nombre seul ?",k*m,M(k+"(x + "+m+") - x = "+xb(k-1,k*m))+"."),GS("Soustrais "+M(xb(k-1,0))+" des deux membres : il reste "+M(k*m+" = \\ ?")+" (le nombre du membre de droite)",n,M(k*m+" = "+n)+" : c'est faux."),{ask:"Solutions ?",spec:{kind:"set",values:[]},sol:"Aucune : l'égalité est fausse pour tout "+M("x")+"."}],
-traps:[{all:true,m:"Il reste "+M(k*m+" = "+n)+", une égalité <b>fausse</b> : aucun nombre ne convient."},{s:[0],m:"Teste "+M("x = 0")+" : "+M(k*m)+" d'un côté, "+M(n)+" de l'autre. « Aucune solution » n'est pas « la solution 0 »."}]});
+traps:[{all:true,m:"Tu as répondu « tous » : ce serait vrai si l'égalité qui reste, une fois les "+M("x")+" regroupés, était vraie. Regarde-la bien."},{s:[0],m:"Remplace "+M("x")+" par 0 dans l'équation de départ : les deux membres sont-ils égaux ?"}]});
 return QSet("Résous : "+M(e+"(x - "+f+") + 2x = x - "+e*f+" + "+(e+1)+"x")+"."+ASKS,true,
 M(e+"x - "+e*f+" + 2x = "+xb(e+2,-e*f))+" et "+M("x - "+e*f+" + "+(e+1)+"x = "+xb(e+2,-e*f))+" : les deux membres sont égaux, il reste "+M("0 = 0")+". Tous les nombres sont solutions.",
 {ctx:"indeterminee",guide:[GS("Développe et réduis le membre de gauche : coefficient de "+M("x")+" ?",e+2,M(e+"x + 2x = "+(e+2)+"x")+"."),GS("Réduis le membre de droite : coefficient de "+M("x")+" ?",e+2,M("x + "+(e+1)+"x = "+(e+2)+"x")+" : les deux membres valent "+M(xb(e+2,-e*f))+"."),{ask:"Solutions ?",spec:{kind:"set",values:[],all:true},sol:"Tous les nombres (écris « tous »)."}],
@@ -376,7 +376,7 @@ const n=A*s;
 return QV("Résous : "+M(k+"x(x + "+m+") - "+(e===1?"":e)+"x = "+k+"x^2"+(n<0?" - "+-n:" + "+n))+".",s,
 M(k+"x^2 + "+k*m+"x - "+(e===1?"":e)+"x = "+k+"x^2"+(n<0?" - "+-n:" + "+n))+" ; on soustrait "+M(k+"x^2")+" des deux membres : "+M(xb(A,0)+" = "+n)+", donc "+M("x = "+s)+". L'équation avait l'air du 2e degré, mais les "+M("x^2")+" s'annulent.",
 {ctx:"carres-simples",guide:[GS("Développe "+M(k+"x(x + "+m+")")+" : coefficient de "+M("x")+" ?",k*m,M(k+"x \\cdot x + "+k+"x \\cdot "+m+" = "+k+"x^2 + "+k*m+"x")+"."),GS("Soustrais "+M(k+"x^2")+" des deux membres : coefficient de "+M("x")+" à gauche ?",A,M(k*m+" - "+e+" = "+A)+"."),GS(M("x = \\ ?"),s,M("x = "+n+" : "+pa(A)+" = "+s)+".")],
-traps:TR([{v:n/(k*m+e),s,m:"Le terme "+M("-"+(e===1?"":e)+"x")+" est soustrait : "+M(k*m+" - "+e+" = "+A)+"."},{v:n/(m-e),s,m:"Le facteur "+M(k+"x")+" multiplie aussi le "+m+" : "+M(k+"x \\cdot "+m+" = "+k*m+"x")+"."}])});},
+traps:TR([{v:n/(k*m+e),s,m:"Le terme "+M("-"+(e===1?"":e)+"x")+" est soustrait : tu l'as ajouté en regroupant les "+M("x")+"."},{v:n/(m-e),s,m:"Tu n'as multiplié que le premier terme : le facteur "+M(k+"x")+" multiplie aussi le "+m+"."}])});},
 );
 
 VA("eq1",3,[10],
@@ -385,7 +385,7 @@ const K=r6(-p*a-q*b);
 return QV("Résous : "+M(dec(p)+"(x - "+a+") - "+dec(q)+"(x + "+b+") = "+xd(r,c))+".",s,
 M(xd(p,r6(-p*a))+" - "+xd(q,r6(q*b)).replace(/ \+ /," - ")+" = "+xd(r,c))+" (attention au « − » devant "+M(dec(q)+"(x + "+b+")")+"), soit "+M(xd(r6(p-q),K)+" = "+xd(r,c))+" ; "+M(xd(A,0)+" = "+dec(r6(c-K)))+", donc "+M("x = "+s)+".",
 {ctx:"dec-deuxparen",guide:[GS("Développe le membre de gauche : quel est le nombre seul ("+M("-"+dec(p)+" \\cdot "+a+" - "+dec(q)+" \\cdot "+b)+") ?",K,M(dec(K))+"."),GS("Coefficient de "+M("x")+" après avoir regroupé les "+M("x")+" à gauche ("+M(dec(p)+" - "+dec(q)+" - "+r)+") ?",A,M(dec(A))+"."),GS(M("x = \\ ?"),s,M(xd(A,0)+" = "+dec(r6(c-K)))+", "+M("x = "+s)+".")],
-traps:TR([{v:(c+p*a-q*b)/ A,s,m:"Le « − » devant "+M(dec(q)+"(x + "+b+")")+" porte sur les deux termes : "+M("-"+dec(q)+" \\cdot "+b+" = -"+dec(r6(q*b)))+"."},{v:(c+a+q*b)/ A,s,m:"Le facteur "+M(dec(p))+" multiplie aussi le "+a+"."},{v:(c-K)/(p-q+r),s,m:"Pour regrouper les "+M("x")+", on soustrait "+M(cx(r,"x"))+" des deux membres."}])});},
+traps:TR([{v:(c+p*a-q*b)/ A,s,m:"Le « − » devant "+M(dec(q)+"(x + "+b+")")+" porte sur les deux termes : tu n'as changé le signe que du premier."},{v:(c+a+q*b)/ A,s,m:"Le facteur "+M(dec(p))+" multiplie aussi le "+a+"."},{v:(c-K)/(p-q+r),s,m:"Pour regrouper les "+M("x")+", on soustrait "+M(cx(r,"x"))+" des deux membres."}])});},
 ()=>{const[a,b,c,d]=R.pick([[2,3,3,2],[6,1,2,3],[4,3,6,2],[2,6,4,3],[3,4,6,2],[2,5,5,2]]);const m=R.int(1,5),n=R.int(1,5),s=R.pick([-4,-3,-2,2,3,4,5]),D=-(a*m+c*n);
 const E=D*s;
 return QV("Résous : "+M(a+"x("+cx(b,"x")+" - "+m+") = "+c+"x("+cx(d,"x")+" + "+n+")"+(E<0?" - "+-E:" + "+E))+".",s,
@@ -430,7 +430,7 @@ const[ctx,txt,A,B,a,b,n0,n1]=C,n=R.int(n0,n1),x=R.int(3,n-3),T=a*x+b*(n-x);
 return QV(txt.replace("%n",n).replace("%T",mille(T)),x,
 "Avec "+M("x")+" le nombre de "+A+" : "+M(a+"x + "+b+"("+n+" - x) = "+mille(T))+", "+M(a+"x + "+mille(b*n)+" - "+b+"x = "+mille(T))+", "+M("-"+(b-a)+"x = "+(T-b*n))+", "+M("x = "+x)+" (et "+(n-x)+" "+B+").",
 {ctx,guide:[GS("Si "+M("x")+" est le nombre de "+A+", il y a "+M(n+" - x")+" "+B+". Équation : "+M(a+"x + "+b+"("+n+" - x) = "+mille(T))+". En développant, quel est le nombre seul ?",b*n,M(b+" \\cdot "+n+" = "+mille(b*n))+"."),GS("Coefficient de "+M("x")+" après réduction ("+M(a+" - "+b)+") ?",a-b,M(a-b)+"."),GS(M("x = \\ ?"),x,M("("+mille(T)+" - "+mille(b*n)+") : ("+(a-b)+") = "+x)+".")],
-traps:TR([{v:n-x,s:x,m:"C'est le nombre "+(/^[aeiouéh]/.test(B)?"d'":"de ")+B+" ; on demande les "+A+"."},{v:(T-b*n)/(a-1),s:x,m:"Il faut des parenthèses : "+M(b+"("+n+" - x) = "+mille(b*n)+" - "+b+"x")+", pas "+M(mille(b*n)+" - x")+"."}])});},
+traps:TR([{v:n-x,s:x,m:"C'est le nombre "+(/^[aeiouéh]/.test(B)?"d'":"de ")+B+" ; on demande les "+A+"."},{v:(T-b*n)/(a-1),s:x,m:"Tu n'as multiplié que "+n+" par "+b+" : le facteur "+b+" multiplie aussi "+M("x")+"."}])});},
 ()=>{if(R.rand()<0.5){const k=R.pick([16,20,24,28,32,36,40]),x=(180-k)/ 4;
 return QV("Dans un triangle "+M("ABC")+", l'angle "+M("\\widehat{B}")+" mesure "+k+"° de plus que l'angle "+M("\\widehat{A}")+", et l'angle "+M("\\widehat{C}")+" mesure le double de l'angle "+M("\\widehat{A}")+". Combien mesure l'angle "+M("\\widehat{A}")+" (en degrés) ?",x,
 M("x + (x + "+k+") + 2x = 180")+", "+M("4x = "+(180-k))+", "+M("x = "+x)+"° (puis "+(x+k)+"° et "+2*x+"°).",
@@ -449,13 +449,13 @@ const w=R.pick([["Un père","son fils","du fils","du père"],["Une mère","sa fi
 return QV(w[0]+" a "+F+" ans et "+w[1]+" "+S+" ans. Dans combien d'années l'âge "+w[2]+" sera-t-il égal "+fr+" de l'âge "+w[3]+" ?",x,
 M("\\frac{"+F+" + x}{"+d+"} = "+S+" + x")+", "+M(F+" + x = "+d*S+" + "+d+"x")+(d>2?", "+M((d-1)+"x = "+(F-d*S)):"")+", "+M("x = "+x)+" : dans "+x+" ans ("+(F+x)+" ans et "+(S+x)+" ans).",
 {ctx:"ages-capitaine",guide:[GS("Note "+M("x")+" le nombre d'années et écris l'équation entre les deux âges dans "+M("x")+" ans. Sans dénominateur, quel est le coefficient de "+M("x")+" à droite ?",d,M("\\frac{"+F+" + x}{"+d+"} = "+S+" + x")+", donc "+M(F+" + x = "+d*S+" + "+d+"x")+"."),GS("Résous : "+M("x = \\ ?"),x,M((d-1)+"x = "+F+" - "+d*S+" = "+(F-d*S))+", donc "+M("x = "+x)+".")],
-traps:TR([{v:F/ d-S,s:x,m:"Dans "+M("x")+" ans, le parent aussi a vieilli : on ajoute "+M("x")+" aux <b>deux</b> âges."},{v:F-d*S,s:x,m:"En multipliant par "+d+", "+M(d+"("+S+" + x) = "+d*S+" + "+d+"x")+" : il reste "+M((d-1)+"x")+"."}])});},
+traps:TR([{v:F/ d-S,s:x,m:"Dans "+M("x")+" ans, le parent aussi a vieilli : on ajoute "+M("x")+" aux <b>deux</b> âges."},{v:F-d*S,s:x,m:"Tu n'as multiplié que "+S+" : en chassant le dénominateur, on multiplie aussi "+M("x")+"."}])});},
 ()=>{let a,b,p,r2;do{a=R.pick([2,3,4]);b=a+R.pick([2,3]);p=R.pick([12.5,14.5,15.5,17.5,18.5]);r2=R.pick([6,8,9.5,11]);}while(r2>=p);
 const r1=r6(r2+(b-a)*p),[w,P1,P2]=R.pick([["Vincent et Joël","Le premier","le second"],["Léa et Inès","La première","la seconde"],["Sam et Tom","Le premier","le second"]]);
 return QV(w+" ont la même somme d'argent. "+P1+" achète "+a+" billets pour un match et il lui reste "+M(chf(r1))+" CHF ; "+P2+" en achète "+b+", au même prix, et il lui reste "+M(chf(r2))+" CHF. Combien coûte un billet (en CHF) ?",p,
 M(a+"x + "+dec(r1)+" = "+b+"x + "+dec(r2))+", "+M(dec(r6(r1-r2))+" = "+(b-a)+"x")+", "+M("x = "+dec(p))+" CHF.",
 {ctx:"billets",guide:[GS("Note "+M("x")+" le prix d'un billet et écris l'égalité des deux sommes de départ. Combien de "+M("x")+" de plus à droite ?",b-a,M(a+"x + "+dec(r1)+" = "+b+"x + "+dec(r2))+" : "+M((b-a)+"x")+" de plus."),GS("Nombres : "+M(dec(r1)+" - "+dec(r2))+" = ?",r6(r1-r2),M(dec(r6(r1-r2)))+"."),GS(M("x = \\ ?"),p,M(dec(r6(r1-r2))+" : "+(b-a)+" = "+dec(p))+".")],
-traps:TR([{v:r6((r1+r2)/(b-a)),s:p,m:"On soustrait "+M(dec(r2))+" des deux membres : "+M(dec(r1)+" - "+dec(r2))+"."},{v:r6((r1-r2)/(a+b)),s:p,m:"On soustrait "+M(a+"x")+" des deux membres : il reste "+M((b-a)+"x")+"."}])});},
+traps:TR([{v:r6((r1+r2)/(b-a)),s:p,m:"On soustrait "+M(dec(r2))+" des deux membres : "+M(dec(r1)+" - "+dec(r2))+"."},{v:r6((r1-r2)/(a+b)),s:p,m:"Tu as ajouté "+M(a+"x")+" au lieu de le soustraire des deux membres."}])});},
 );
 
 VA("eqfrac",2,[10],

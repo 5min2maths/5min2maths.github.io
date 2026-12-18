@@ -1,92 +1,48 @@
 
 (function(){
-if(typeof VARX==="undefined")return;
-const pk=(a)=>a[Math.floor(R.rand()*a.length)],nz=(a,b)=>{let v;do v=R.int(a,b);while(!v);return v;};
+if(typeof C34C15==="undefined")return;
+const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT,lnQuotient,deuxMesures,polyExp,gaussMax,verifPrim,xyPrime,eqMat,cisaillement,par0,projDroite,sevQ,stylos,miseEquitable,sommeDes,__reg}=C34C15;
+const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
 
 
-
-const V=["","x","x^2"],A=Math.abs,J=(a)=>[].concat(...a),neg=([c,d])=>[-c,d];
-const T=(L)=>L.map(([c,d],i)=>(c<0?(i?" - ":"-"):i?" + ":"")+(d?(A(c)===1?"":A(c))+V[d]:A(c))).join("");
-const P=(L)=>L.map(([c,d])=>(c<0?"-":"+")+A(c)+(d?"*"+V[d]:"")).join("").replace(/^\+/,"");
-const W=(bs)=>bs.map((b,i)=>{const k=b.k||[b.t[0][0],b.t[0][1]],ng=k[0]<0;return(ng?(i?" - ":"-"):i?" + ":"")+(b.k?(A(k[0])===1?"":A(k[0]))+V[k[1]]+"("+T(b.t)+")"+(b.u===2?"^2":b.u?"("+T(b.u)+")":""):T([[A(k[0]),k[1]]]));}).join("");
-const mul=(k,t)=>[k[0]*t[0],k[1]+t[1]];
-const ex=(b,er)=>{const k=b.k;if(!k)return b.t;
-if(b.u===2){const c=b.t[1][0];return[[1,2],...(er===1?[]:[[2*c,1]]),[er===2?-c*c:c*c,0]].map((t)=>mul(k,t));}
-if(b.u){const L=J(b.t.map((t)=>b.u.map((w)=>mul(t,w))));if(er===1)L.splice(2,1);return L.map((t)=>mul(k,t));}
-return b.t.map((t,i)=>(i&&er===1?t:mul(i&&er===2?[-k[0],k[1]]:k,t)));};
-const errs=(b)=>!b.k?[]:b.u===2?(b.t[1][0]<0?[1,2]:[1]):b.u?[1]:(A(b.k[0])!==1||b.k[1]?[1]:[]).concat(b.k[0]<0?[2]:[]);
-const exM=(b,er)=>M(W([b])+" = "+T(ex(b,0)))+(b.u===2?(er===1?" : il manque le double produit":" : le carré d'un nombre est positif"):b.u?" : chaque terme de la première parenthèse multiplie chaque terme de la seconde":" : "+M(T([b.k]))+" multiplie chaque terme"+(b.k[0]<0?", avec son signe":""));
-const fr=(v)=>{for(let d=1;d<=60;d++)if(A(v*d-Math.round(v*d))<1e-9)return frac(Math.round(v*d),d);return dec(v);};
-const MD=(k)=>"en divisant par "+M(k<0?"("+k+")":k)+", attention à la règle des signes";
-const WHY={d:"le développement est correct",t:"les "+M("x")+" sont passés à gauche, les nombres à droite, avec le bon signe",r:"on a regroupé les termes semblables, avec leur signe",s:"la réduction est correcte"};
-
-const chain=(Lb,Rb,e,o)=>{const L=[],Y=[];let n=0,ex0="",X=null,F=null;const ici=()=>++n===e;
-const all=Lb.concat(Rb),dev=(bs)=>J(bs.map((b)=>ex(b,ici0&&all.indexOf(b)===o[0]?o[1]:0)));let ici0=false;
-if(all.some((b)=>b.k)){ici0=ici();if(ici0)ex0=exM(all[o[0]],o[1]);}
-const Le=dev(Lb),Re=Rb?dev(Rb):null;if(all.some((b)=>b.k)){L.push(T(Le)+(Re?" = "+T(Re):""));Y.push("d");}
-if(Re){const lc=Le.filter((t)=>!t[1]),j=o[2]%lc.length,er=ici(),lft=Le.filter((t)=>t[1]).concat(Re.filter((t)=>t[1]).map(neg)),rgt=Re.filter((t)=>!t[1]).concat(lc.map((t,i)=>(er&&i===j?t:neg(t))));
-if(er)ex0=M(lc[j][0])+" change de côté sans changer de signe";L.push(T(lft)+" = "+T(rgt));Y.push("t");
-const er3=ici(),jj=1+(o[2]%(lft.length-1)),k=lft.reduce((s,t,i)=>s+(er3&&i===jj?-t[0]:t[0]),0),Rv=rgt.reduce((s,t)=>s+t[0],0);
-if(er3)ex0=M(T(lft)+" = "+T([[lft.reduce((s,t)=>s+t[0],0),1]]));if(!k)return null;L.push(T([[k,1]])+" = "+Rv);Y.push("s");
-const er4=ici();X=er4?(k<0?-Rv/ k:Rv-k):Rv/ k;if(er4)ex0=k<0?MD(k):"pour isoler "+M("x")+" dans "+M(k+"x")+", on divise par "+M(k)+", on ne soustrait pas";
-L.push("x = "+(er4&&k>0?Rv-k:fr(X)));Y.push("x");if(!Rv||(er4&&k===1))return null;}
-else{const G=[2,1,0].map((d)=>Le.filter((t)=>t[1]===d)),mv=J(G.map((g)=>g.slice(1))),er=ici(),w=mv[o[2]%Math.max(1,mv.length)];
-if(!mv.length)return null;const G2=G.map((g)=>g.map((t)=>(er&&t===w?neg(t):t)));if(er)ex0="en déplaçant "+M(T([w]))+", son signe a changé";
-L.push(T(J(G2)));Y.push("r");const er3=ici(),gs=G2.filter((g)=>g.length>1),g3=gs[o[2]%Math.max(1,gs.length)];
-if(!g3)return null;F=G2.map((g)=>[g.reduce((s,t,i)=>s+(er3&&g===g3&&i===1?-t[0]:t[0]),0),g.length?g[0][1]:0]).filter((t)=>t[0]);
-const s3=g3.reduce((s,t)=>s+t[0],0);if(er3)ex0=M(T(g3)+" = "+(s3?T([[s3,g3[0][1]]]):"0"));if(!F.length)return null;L.push(T(F));Y.push("s");}
-return{L,Y,ex:ex0,X,F};};
-
-const t1=(c,d)=>({t:[[c,d]]}),B=(k,a,p,kd=0)=>({k:[k,kd],t:[[a,1],[p,0]]});
-const SH={
-P:()=>[[B(R.int(2,6),1,nz(-9,9))],[t1(R.int(1,7),1),t1(nz(-40,40),0)]],
-M:()=>[[t1(R.int(2,15),0),B(-1,1,nz(-9,9))],[t1(R.int(2,5),1),t1(nz(-40,40),0)]],
-D:()=>[[t1(R.int(2,15),0),t1(-R.int(2,6),1)],[t1(R.int(1,6),1),t1(nz(-40,40),0)]],
-P2:()=>[[B(R.int(2,6),1,nz(-9,9)),B(-R.int(2,5),1,nz(-9,9))],[t1(R.int(1,6),1),t1(nz(-40,40),0)]],
-Q2:()=>[[t1(R.int(2,15),0),B(-1,R.int(2,5),nz(-9,9))],[B(R.int(2,5),1,nz(-9,9))]],
-distrib:()=>[[B(R.int(2,5),R.int(2,4),nz(-9,9)),B(-R.int(2,5),1,nz(-9,9))],null],
-reduire:()=>[[t1(R.int(3,9),1),B(-1,R.int(2,6),nz(-9,9)),t1(nz(-5,5),1),t1(nz(-9,9),0)],null],
-idrem:()=>[[{k:[1,0],t:[[1,1],[nz(-9,9),0]],u:2},B(-1,1,nz(-9,9),1)],null],
-distrib3:()=>[[{k:[1,0],t:[[R.int(2,4),1],[nz(-9,9),0]],u:[[1,1],[nz(-9,9),0]]},B(-R.int(2,5),1,nz(-9,9))],null],
-};
-const VERB={eq1:"résout",distrib:"développe et réduit",reduire:"réduit",idrem:"développe et réduit"};
-
-const lf=(id,sh,n3)=>{for(let it=0;it<600;it++){
-const[Lb,Rb]=SH[sh](),all=Lb.concat(Rb||[]),op=J(all.map((b,i)=>errs(b).map((v)=>[i,v]))),o=(op.length?pk(op):[0,0]).concat(R.int(0,5));
-const ok=chain(Lb,Rb,0,o);if(!ok)continue;const n=ok.L.length,e=R.int(1,n),ko=chain(Lb,Rb,e,o);if(!ko)continue;
-if(ko.L.some((l,i)=>(i&&l===ko.L[i-1])||l===ok.L[i]&&i+1===e)||ok.L.some((l,i)=>i&&l===ok.L[i-1]))continue;
-const eq=!!Rb,st=W(Lb)+(eq?" = "+W(Rb):""),good=eq?ok.X:ok.F;
-if(eq?!Number.isInteger(good)&&!n3||A(good)<1.5||A(good)>15||A(ko.X-good)<1e-9||!isFinite(ko.X):P(ko.F)===P(good))continue;
-const nm=pk(["Lina","Noé","Inès","Yanis","Mia","Sam","Léa","Tom"]),bon=eq?M("x = "+fr(good)):M("A = "+T(good));
-const intro=nm+" "+VERB[id]+" "+M(eq?st:"A = "+st)+" :"+ko.L.map((l,i)=>"<br>("+(i+1)+")&nbsp; "+M(eq?l:"= "+l)).join("");
-const errL="La ligne ("+e+") est fausse : "+ko.ex+".",spe=eq?{kind:"value",value:good}:{kind:"expr",expr:P(good),form:"reduced"};
-const tr=ok.Y.map((y,j)=>j+1).filter((j)=>j!==e).map((j)=>TRAP(j,j>e?"La ligne ("+j+") découle correctement de la ligne d'avant : l'erreur est plus haut.":"La ligne ("+j+") est juste : "+WHY[ok.Y[j-1]]+". L'erreur est plus bas."));
-const gl={ask:"Numéro de la première ligne fausse ?",spec:{kind:"value",value:e},sol:errL,traps:tr},gb={ask:(eq?"La bonne solution : "+M("x = \\ ?"):"Développe et réduis toi-même "+M("A")+" :"),spec:spe,sol:bon+"."};
-const q=n3?{q:intro+"<br>Trouve la première ligne fausse, puis "+(eq?"donne la bonne solution : "+M("x = \\ ?"):"écris "+M("A")+" développée et réduite."),spec:spe,
-traps:[eq?TRAP(ko.X,""):{e:P(ko.F)}].map((t)=>Object.assign(t,{m:"C'est le résultat de "+nm+" : son calcul contient une erreur. Trouve la première ligne fausse et reprends à partir d'elle."}))}
-:{q:intro+"<br>Quelle est la première ligne fausse ? Écris son numéro.",spec:{kind:"value",value:e},choix:n,traps:tr};
-return Object.assign(q,{sol:errL+" Bon résultat : "+bon+"."+(n3?"":" Première ligne fausse : ("+e+")."),ctx:"ligne-fausse",shownOk:true,hint:"Contrôle chaque ligne à partir de celle d'avant : quelle opération a été faite, et est-elle juste ?",guide:n3?[gl,gb]:[gb,gl]});
-}return null;};
-const P1=(globalThis.PILOTE1=globalThis.PILOTE1||{});P1.lf=lf;
-
-const add=(id,lv,g,fs)=>{const L=VARX[id]&&VARX[id][lv];if(L)L.forEach((f,i)=>{if(!f.only||!f.co||!f.co.includes(g))return;
-const w=()=>{const p=typeof Engine!=="undefined"&&Engine.curProf;if(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===g){const r=R.rand();for(const[pp,mk]of fs)if(r<pp){const q=mk();if(q){q.co=[g];return q;}break;}}return f();};
-L[i]=Object.assign(w,f);});};
-for(const g of[10,11]){
-add("eq1",2,g,[[0.12,()=>lf("eq1",pk(["P","M","D"]))]]);
-add("eq1",3,g,[[0.12,()=>lf("eq1",pk(["P2","Q2"]),true)]]);
-add("distrib",2,g,[[0.12,()=>lf("distrib","distrib")]]);
-add("distrib",3,g,[[0.12,()=>lf("distrib","distrib3",true)]]);
-add("reduire",2,g,[[0.12,()=>lf("reduire","reduire")]]);
-}
-add("idrem",2,11,[[0.12,()=>lf("idrem","idrem")]]);
+const cubiqueZ=()=>{const a=pk([1,2,3]),p=nz(-3,3),q=pk([1,2,3]),b=-2*a*p,c=a*(p*p+q*q);
+const poly=(a===1?"":a)+"z^3"+(b<0?" - "+(b===-1?"":-b):" + "+(b===1?"":b))+"z^2 + "+c+"z";
+return QP("Résous dans "+M("\\mathbb{C}")+" l'équation "+M(poly+" = 0")+". Ses solutions non réelles s'écrivent "+M("p \\pm qi")+" avec "+M("q > 0")+". Réponds « p ; q ».",[p,q],
+M(poly+" = z\\left("+(a===1?"":a)+"z^2"+(b<0?" - "+-b:" + "+b)+"z + "+c+"\\right)")+" : "+M("z = 0")+" ou "+M("\\Delta = "+b*b+" - "+4*a*c+" = "+(b*b-4*a*c)+" = ("+2*a*q+"i)^2")+", d'où "+M("z = \\frac{"+-b+" \\pm "+2*a*q+"i}{"+2*a+"} = "+p+" \\pm "+(q===1?"":q)+"i")+".",
+{ctx:"cubique-z",guide:[GR("Une solution réelle évidente ?",0,M("z = 0")+" (on met "+M("z")+" en facteur)."),GR(M("\\Delta")+" du facteur du second degré ?",b*b-4*a*c,M(b*b-4*a*c)+"."),GP("« p ; q » ?",[p,q],M("("+p+" \\,;\\, "+q+")")+".")],
+traps:[TP([-p,q],"z = −b/(2a) ± … : attention au signe de b."),TP([p,2*a*q],"Divise aussi la partie imaginaire par 2a = "+2*a+"."),TP([p,q*q],"√Δ = "+2*a*q+"i, pas son carré.")]});};
+add("cplxalg",1,[old("cplxalg",1,["conjugue"]),old("cplxalg",1,["somme","produit"]),old("cplxalg",1,["puissance-i"]),old("cplxalg",2,["equation-lineaire"])]);
+add("cplxalg",2,[old("cplxalg",2,["equation-lineaire"]),old("cplxalg",2,["inverse-re","inverse-im"]),old("cplxalg",2,["quotient"]),old("cplxalg",3,["cube"])]);
+add("cplxalg",3,[old("cplxalg",3,["cube"]),old("cplxalg",3,["conjugue-equation"]),old("cplxalg",3,["racine-carree"]),old("cplxalg",2,["quotient"])]);
+T15.cplxalg=[["Opérations (somme, produit, puissances de i)",["somme","produit","puissance-i","cube"]],["Conjugué, inverse, quotient",["conjugue","inverse-re","inverse-im","quotient"]],["Équations dans ℂ",["equation-lineaire","conjugue-equation","racine-carree"]]];
+C15L.cplxalg=["Conjugué, somme, produit, puissances de i, équation du 1er degré","Équation du 1er degré, inverse, quotient, cube","Cube, équation avec le conjugué, racine carrée d'un complexe, quotient"];
+add("cplxtrig",1,[old("cplxtrig",1,["module","argument"]),old("cplxtrig",1,["forme-algebrique-*"]),old("cplxtrig",2,["module-produit"]),old("cplxtrig",2,["moivre"])]);
+add("cplxtrig",2,[old("cplxtrig",2,["argument-puissance","moivre"]),old("cplxtrig",2,["module-produit","argument-produit"]),old("cplxtrig",2,["argument-quotient","module-quotient"]),old("cplxtrig",1,["argument"])]);
+add("cplxtrig",3,[old("cplxtrig",3,["argument-quotient-puissances"]),old("cplxtrig",3,["plus-petit-n-*"]),old("cplxtrig",3,["partie-puissance-*"]),old("cplxtrig",1,["forme-algebrique-3"])]);
+T15.cplxtrig=[["Module, argument, forme algébrique",["module","argument","forme-algebrique-*"]],["Produit et quotient sous forme trigonométrique",["module-produit","argument-produit","argument-quotient","module-quotient","argument-quotient-puissances"]],["Formule de Moivre, puissances",["moivre","argument-puissance","plus-petit-n-*","partie-puissance-*"]]];
+C15L.cplxtrig=["Module, argument, forme algébrique, module d'un produit, Moivre","Argument d'une puissance, Moivre, produit, quotient, argument","Quotient de puissances, plus petit n, partie réelle d'une puissance, forme algébrique"];
 
 
-const TA=(globalThis.P1TECH=globalThis.P1TECH||((gs,id,re,cx)=>{if(typeof TECH==="undefined")return;const d0=Object.getOwnPropertyDescriptor(TECH,id),prev=()=>(d0?(d0.get?d0.get.call(TECH):d0.value):undefined);
-Object.defineProperty(TECH,id,{configurable:true,enumerable:true,get:()=>{const T=prev(),p=typeof state!=="undefined"&&state&&state.profile;if(!Array.isArray(T)||!p||p.system!=="CH"||p.track==="mp"||!gs.includes(p.grade))return T;
-const k=T.findIndex((t)=>re.test(t[0]));return k<0||T[k][1].includes(cx)?T:T.map((t,j)=>(j===k?[t[0],t[1].concat(cx)]:t));},
-set:(v)=>Object.defineProperty(TECH,id,{value:v,writable:true,configurable:true,enumerable:true})});}));
-TA([10],"eq1",/parenthèses/,"ligne-fausse");TA([11],"eq1",/erreur/,"ligne-fausse");
-TA([10],"distrib",/puis réduire/,"ligne-fausse");TA([11],"distrib",/somme de produits/,"ligne-fausse");TA([10],"reduire",/une lettre/,"ligne-fausse");
+const par=(v)=>(v<0?"("+v+")":String(v));
+const cZ=(p,q)=>fT(p)+(q<0?" - ":" + ")+(Math.abs(q)===1?"":fT(Math.abs(q)))+"i";
+const lieuAxe=()=>{const[q0,s,r]=pk([[3,4,5],[4,3,5],[5,12,13],[12,5,13],[6,8,10],[8,6,10]]),q=q0*pk([1,-1]),p=nz(-5,5),v=p+s;
+return QN("Dans le plan complexe, les points d'affixe "+M("z")+" tels que "+M("|z - ("+cZ(p,q)+")| = "+r)+" forment un cercle. Il coupe l'axe réel en deux points : donne l'abscisse du plus à droite.",v,
+"Cercle de centre "+M("("+p+" \\,;\\, "+q+")")+" et de rayon "+M(r)+". Sur l'axe réel, "+M("z = x")+" : "+M("(x - "+par(p)+")^2 + "+par(q)+"^2 = "+r*r)+", donc "+M("(x - "+par(p)+")^2 = "+s*s)+" et "+M("x = "+p+" \\pm "+s)+" ; le plus à droite : "+M(v)+".",
+{ctx:"lieu-axe",guide:[GR("Ordonnée du centre ?",q,M(q)+"."),GR(M("(x - "+par(p)+")^2")+" = ?",s*s,M(r*r+" - "+q*q+" = "+s*s)+"."),GR("Abscisse du point le plus à droite ?",v,M(p+" + "+s+" = "+v)+".")],
+traps:[TR(p+r,"Le centre n'est pas sur l'axe réel : il faut Pythagore avec son ordonnée "+q+"."),TR(p-s,"C'est l'autre point (le plus à gauche)."),TR(-p+s,"|z − a| : le centre est a = "+p+(q<0?" − ":" + ")+Math.abs(q)+"i, pas −a.")]});};
+const lieuArg=()=>{const a=nz(-4,4),b=nz(-4,4),k=pk([1,3,-1,-3]),dx=Math.abs(k)===1?1:-1,dy=k>0?1:-1,d=ri(2,6),x0=a+dx*d,y=b+dy*d;
+const th=(k<0?"-":"")+(Math.abs(k)===3?"\\frac{3\\pi}{4}":"\\frac{\\pi}{4}");if(!x0||!y)return null;
+return QN("Dans le plan complexe, les points d'affixe "+M("z")+" tels que "+M("\\arg(z - ("+cZ(a,b)+")) = "+th)+" forment une demi-droite. Le point de cette demi-droite d'abscisse "+M(x0)+" a pour ordonnée ?",y,
+"Demi-droite issue de "+M("A("+a+" \\,;\\, "+b+")")+" (exclu), de direction "+M("("+dx+" \\,;\\, "+dy+")")+" (angle "+M(th)+") : on se déplace de "+M(d)+" vers "+(dx>0?"la droite":"la gauche")+", donc de "+M(d)+" vers "+(dy>0?"le haut":"le bas")+" : "+M("y = "+b+(dy>0?" + ":" - ")+d+" = "+y)+".",
+{ctx:"lieu-argument",guide:[GR("Écart horizontal entre le point et "+M("A")+" ?",d,M("|"+x0+" - "+par(a)+"| = "+d)+"."),GR("Ordonnée ?",y,M(y)+".")],
+traps:[TR(b-dy*d,"Un argument "+(dy>0?"positif":"négatif")+" : la demi-droite va vers "+(dy>0?"le haut":"le bas")+"."),TR(dy*d,"La demi-droite part de A("+a+" ; "+b+"), pas de l'origine."),TR(b+(x0-a),"Ce n'est pas la droite de pente 1 : regarde l'angle "+(Math.abs(k)===3?"3π/4":"π/4")+".")]});};
+add("cplxeq",1,[old("cplxeq",1,["trinome"]),old("cplxeq",1,["discriminant"]),old("cplxeq",1,["carre-negatif"]),old("cplxeq",2,["lieu-cercle"]),old("cplxeq",2,["coefficients-b"])]);
+add("cplxeq",2,[old("cplxeq",2,["coefficients-b","coefficients-c"]),old("cplxeq",2,["trinome-a"]),old("cplxeq",2,["lieu-mediatrice","lieu-cercle"]),cubiqueZ,lieuAxe]);
+add("cplxeq",3,[old("cplxeq",3,["autre-racine"]),old("cplxeq",3,["racine-cubique"]),old("cplxeq",3,["racines-n-*"]),cubiqueZ,lieuArg]);
+T15.cplxeq=[["Équations du 2e (et 3e) degré dans ℂ",["trinome","discriminant","carre-negatif","trinome-a","cubique-z"]],["Coefficients à partir d'une racine",["coefficients-b","coefficients-c","autre-racine"]],["Racines n-ièmes",["racine-cubique","racines-n-*"]],["Lieux géométriques (|z − a| = r, |z − a| = |z − b|, arg(z − a) = θ)",["lieu-*"]]];
+C15L.cplxeq=["Trinôme, discriminant, z² = −c, cercle, coefficient à partir d'une racine","Coefficients, trinôme avec a ≠ 1, lieux, équation de degré 3","Autre racine, racine cubique, racines n-ièmes, équation de degré 3"];
+
+Object.assign(C34C15,{cubiqueZ,par,cZ,lieuAxe,lieuArg});
+__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
 })();
 

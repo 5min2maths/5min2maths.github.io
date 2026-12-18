@@ -1,86 +1,58 @@
 
 
-indicesForme("appllin",{
-"composantes-vers-canonique":"Les composantes dans la base donnent une combinaison des deux vecteurs de base : calcule-la coordonnée par coordonnée.",
-"det-nul":"Noyau non réduit à zéro : la matrice n'est pas inversible, son déterminant est nul.",
-"image":"L'image est engendrée par les colonnes de la matrice : elles sont proportionnelles, une seule suffit à donner la direction.",
-"noyau":"Résous A·v = 0 : les deux lignes donnent la même équation, elle fixe le rapport entre les deux composantes.",
-"composantes":"Écris w = α·u + β·v coordonnée par coordonnée : un système de deux équations.",
-"image-appartient":"L'image est la droite dirigée par une colonne de la matrice : le vecteur doit lui être colinéaire.",
-"parametre-noyau":"Commence par la valeur du paramètre qui annule le déterminant, puis résous « matrice × vecteur = 0 ».",
-"changement-base":"Les composantes donnent une combinaison des vecteurs de la première base ; calcule ce vecteur, puis exprime-le dans l'autre base.",
-"image-par-base":"Écris le vecteur comme combinaison des deux vecteurs dont l'image est connue, puis utilise la linéarité.",
-},{seul:15});
-indicesForme("bases",{
-"composantes-plan":"Écris le vecteur comme α·u + β·v coordonnée par coordonnée : un système de deux équations.",
-"dimension":"Cherche si un des vecteurs est combinaison des autres (déterminant ou échelonnement) : combien sont indépendants ?",
-"liee-plan":"Deux vecteurs du plan sont liés si leur déterminant est nul (coordonnées proportionnelles).",
-"sous-espace":"Un sous-espace contient 0 et est stable par addition et par multiplication par un nombre : teste chaque ensemble.",
-"vers-usuelle":"Calcule α·u + β·v coordonnée par coordonnée.",
-"changement-base":"Calcule d'abord le vecteur dans la base usuelle, puis exprime-le dans la nouvelle base.",
-"combinaison-coplanaire":"Écris w = α·u + β·v : trois équations à deux inconnues ; résous avec deux, vérifie avec la troisième.",
-"composantes-espace":"Écris le vecteur comme combinaison des trois vecteurs de base : un système de trois équations.",
-"liee-espace":"Trois vecteurs de l'espace sont liés si le déterminant de la matrice qu'ils forment est nul.",
-"appartenance":"Écris le vecteur comme combinaison des vecteurs générateurs ; deux équations donnent les coefficients, la troisième donne r.",
-},{seul:15});
-indicesForme("geoesp",{
-"diag-cube":"Calcule d'abord la diagonale d'une face (Pythagore), puis la grande diagonale dans un triangle rectangle qui la contient.",
-"diag-pave":"Calcule d'abord la diagonale de la base, puis utilise le triangle rectangle formé avec l'arête verticale.",
-"perspective-dessin":"En perspective cavalière, seules les arêtes fuyantes sont réduites par le coefficient ; les autres restent en vraie grandeur.",
-"perspective-reelle":"Les arêtes fuyantes du dessin sont réduites : pour retrouver la vraie longueur, fais l'opération inverse.",
-"section-triangle":"Les côtés de la section sont des diagonales de faces : quelle sorte de triangle obtiens-tu ?",
-"vol-pyr-apotheme":"Trouve la hauteur de la pyramide dans le triangle rectangle formé par la hauteur, l'apothème et la demi-base.",
-"angle-arete-base":"L'angle se lit dans le triangle rectangle formé par la hauteur, l'arête et la demi-diagonale de la base.",
-"angle-diag-base":"L'angle se lit dans le triangle rectangle formé par la diagonale, sa projection sur la base et l'arête verticale.",
-"section-diagonale":"La section est un rectangle : un côté est une arête verticale, l'autre la diagonale de la base.",
-"tronc-cone":"La section parallèle donne un petit cône semblable : quel est le rapport de réduction ? Les volumes sont multipliés par son cube.",
-"angle-faces":"L'angle se lit dans le triangle rectangle formé par la hauteur, l'apothème et le segment qui joint le centre au milieu d'un côté.",
-"section-hexagone":"La section est un hexagone régulier : la longueur de son côté est la moitié d'une diagonale de face.",
-"section-parallele-pyr":"La section parallèle à la base est une réduction de la base : quel est le rapport des hauteurs ?",
-},{seul:15});
-indicesForme("matrices",{
-"combinaison":"Multiplie chaque matrice par son coefficient, puis additionne coefficient par coefficient.",
-"determinant":"Déterminant d'une matrice 2 × 2 : produit de la diagonale principale moins produit de l'autre diagonale.",
-"matrice-vecteur":"Chaque composante du résultat : une ligne de la matrice multipliée terme à terme par le vecteur, puis additionnée.",
-"non-inversible":"Une matrice n'est pas inversible si son déterminant est nul : écris-le en fonction de m.",
-"produit":"Coefficient (i ; j) du produit : la ligne i de A multipliée terme à terme par la colonne j de B, puis additionnée.",
-"carre":"Multiplie la matrice par elle-même : chaque coefficient est une ligne fois une colonne.",
-"det-produit":"Le déterminant d'un produit est le produit des déterminants.",
-"inverse":"Pour une matrice 2 × 2 : échange les coefficients de la diagonale, change le signe des autres, puis divise par le déterminant.",
-"puissance-cisaillement":"Calcule A², puis A³ : quelle régularité vois-tu dans le coefficient en haut à droite ?",
-"cramer":"Calcule d'abord le déterminant du système, puis ceux obtenus en remplaçant une colonne par le second membre.",
-"det-inverse":"Le produit d'une matrice et de son inverse est l'identité : que vaut le produit de leurs déterminants ?",
-"det-multiple":"Multiplier une matrice 2 × 2 par un nombre multiplie chacune de ses deux lignes par ce nombre : le déterminant est multiplié par son carré.",
-"equation-matricielle":"Isole la matrice inconnue en multipliant par l'inverse de A, du bon côté (l'ordre compte).",
-},{seul:15});
-indicesForme("syslin",{
-"cramer-x":"Calcule le déterminant du système, puis celui obtenu en remplaçant la colonne des x par le second membre.",
-"determinant-Dx":"D_x : remplace la colonne des coefficients de x par les seconds membres, puis calcule le déterminant.",
-"determinant-Dy":"D_y : remplace la colonne des coefficients de y par les seconds membres, puis calcule le déterminant.",
-"det-systeme":"Le déterminant du système est celui de la matrice des coefficients de x et y.",
-"parametre-m":"Pas de solution unique : le déterminant du système est nul ; écris-le en fonction de m.",
-"cramer-y":"Calcule le déterminant du système, puis celui obtenu en remplaçant la colonne des y par le second membre.",
-"det3":"Développe selon une ligne ou une colonne (choisis-en une avec des zéros), ou utilise la règle de Sarrus.",
-"inverse":"Calcule l'inverse de la matrice 2 × 2 (déterminant d'abord), puis multiplie-le par la colonne des seconds membres.",
-"probleme-fleurs":"Choisis deux inconnues (nombre de chaque sorte) : une équation pour le nombre total, une pour le prix total.",
-"cramer3":"Calcule le déterminant du système 3 × 3, puis ceux obtenus en remplaçant une colonne par les seconds membres.",
-"infinite":"Infinité de solutions : les deux équations sont proportionnelles, y compris les seconds membres.",
-"probleme-billets":"Choisis deux inconnues (nombre de chaque sorte) : une équation pour le nombre total, une pour la recette.",
-"probleme-plateaux":"Choisis deux inconnues (nombre de chaque sorte) : une équation pour le nombre total, une pour le prix total.",
-},{seul:15});
-indicesForme("translin",{
-"aire-image":"Une application linéaire multiplie les aires par la valeur absolue de son déterminant.",
-"homothetie":"Une homothétie de centre O multiplie chaque coordonnée par le rapport.",
-"image-point":"Multiplie la matrice par le vecteur des coordonnées du point.",
-"rot-90":"Cherche l'image des deux vecteurs de base par cette rotation : ce sont les colonnes de la matrice.",
-"rot90":"Cherche l'image des deux vecteurs de base par cette rotation : ce sont les colonnes de la matrice.",
-"symdiag":"La symétrie d'axe y = x échange les deux vecteurs de base : que devient chaque point ?",
-"antecedent":"Pose P = (x ; y) et écris l'égalité matrice × P = Q : un système de deux équations.",
-"colonnes":"Les images des vecteurs de base sont les colonnes de la matrice ; puis multiplie par le point.",
-"composition":"Appliquer f puis g, c'est multiplier par la matrice de g fois celle de f (dans cet ordre).",
-"projection-droite":"Multiplie la matrice par le vecteur des coordonnées du point (sans oublier le facteur devant).",
-"rotation-angle":"Matrice d'une rotation d'angle θ : cos θ et sin θ ; écris l'abscisse de l'image avec ces deux valeurs.",
-"aire-composee":"Chaque transformation multiplie l'aire par la valeur absolue de son déterminant.",
-"aire-parametre":"L'aire est multipliée par le déterminant : écris-le en fonction de k, puis résous.",
-},{seul:15});
+
+
+
+
+
+
+(function(){
+if(typeof VARX==="undefined"||typeof TRX==="undefined")return;
+const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX}=TRX;
+const pk=(a)=>a[Math.floor(R.rand()*a.length)];
+const ri=(a,b)=>R.int(a,b),nz=(a,b)=>R.nz(a,b);
+const TR=(v,m)=>({v,m}),TSt=(s,m)=>({s,m}),TP=(vals,m)=>({spec:{kind:"pair",values:vals.map(r6)},m});
+const sg=(v)=>(v<0?" - "+fT(-v):" + "+fT(v));
+const nb2=(v)=>String(+(+v).toFixed(6)).replace(".",",");
+const piS=(c)=>{c=r6(c);const d=TRX.den(c),n=Math.round(c*d);return(n===1?"":n===-1?"-":n)+"π"+(d===1?"":"/"+d);};
+const piT=(c)=>{c=r6(c);const d=TRX.den(c),n=Math.round(c*d);return d===1?(n===1?"":n)+"\\pi":"\\frac{"+(n===1?"":n)+"\\pi}{"+d+"}";};
+const P2=(cs,x="x")=>{let o="";const d=cs.length-1;cs.forEach((c,i)=>{c=r6(c);if(!c)return;const p=d-i,a=Math.abs(c),k=p===0?fT(a):a===1?"":fT(a),t=k+(p===0?"":p===1?x:x+"^{"+p+"}");o+=o===""?(c<0?"-":"")+t:(c<0?" - ":" + ")+t;});return o||"0";};
+const lin=(a,b,x="x")=>(a===1?"":a===-1?"-":fT(a))+x+(b?sg(b):"");
+const Cb=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=(r*(n-k+i))/ i;return Math.round(r);};
+const mX=(m)=>"\\begin{pmatrix} "+fT(m[0][0])+" & "+fT(m[0][1])+" \\\\ "+fT(m[1][0])+" & "+fT(m[1][1])+" \\end{pmatrix}";
+const mul=(P,Q)=>[[P[0][0]*Q[0][0]+P[0][1]*Q[1][0],P[0][0]*Q[0][1]+P[0][1]*Q[1][1]],[P[1][0]*Q[0][0]+P[1][1]*Q[1][0],P[1][0]*Q[0][1]+P[1][1]*Q[1][1]]];
+const det=(P)=>P[0][0]*P[1][1]-P[0][1]*P[1][0];
+const choose=(q,opts,sol,o)=>{const k=opts.findIndex((x)=>x[1])+1;
+const x=QN(q+opts.map((x,i)=>"<br><b>"+(i+1)+")</b>&nbsp; "+x[0]).join("")+"<br>Tape le numéro de la bonne proposition.",k,sol+" C'est la proposition "+k+".",
+{ctx:o.ctx,guide:(o.guide||[]).concat([GR("Numéro de la bonne proposition ?",k,k+") "+opts[k-1][0]+".")]),traps:opts.map((x,i)=>(x[1]?null:TR(i+1,x[2]))).filter(Boolean)});
+return Object.assign(x,{choix:opts.length,shownOk:true});};
+const L15={},T15={},C15L={};
+const prof15=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===15);};
+
+const C15=(f)=>()=>{const q=f();return q?Object.assign({},q,{co:[15]}):q;};
+const add=(id,lv,fns)=>{(L15[id]=L15[id]||{})[lv]=C15(()=>{for(let t=0;t<20;t++){let q=null;try{q=pk(fns)();}catch(e){q=null;(globalThis.__E15=globalThis.__E15||[]).push(id+" "+lv+" "+e.message);}if(q)return q;}return GEN[id](lv);});};
+const pool=(id,lv)=>[()=>GEN[id](lv)].concat(((typeof VAR!=="undefined"&&VAR[id]&&VAR[id][lv])||[]).filter((f)=>!f.co),((VARX[id]&&VARX[id][lv])||[]).filter((f)=>!f.co));
+
+const old=(id,lv,ctxs)=>()=>{const fs=pool(id,lv),hit=(c)=>ctxs.some((x)=>(x.endsWith("*")?String(c||"").startsWith(x.slice(0,-1)):x===c));
+for(let t=0;t<120;t++){let q=null;try{q=pk(fs)();}catch(e){q=null;}if(q&&hit(q.ctx))return q;}return null;};
+
+
+const sok=(f)=>()=>{const q=f();return q?Object.assign({},q,{shownOk:true}):q;};
+const ren=(f,ctx)=>()=>{const q=f();return q?Object.assign({},q,{ctx}):q;};
+
+
+
+
+const __reg=(__ks,__ts)=>{
+
+globalThis.NO15=(id,lv)=>(L15[id]&&L15[id][lv]?L15[id][lv]():null);
+globalThis.PRET15=(globalThis.PRET15||[]).concat(__ks.filter((id)=>GEN[id]));
+for(const id of __ks){if(!GEN[id])continue;for(const lv of[1,2,3]){const f=()=>NO15(id,lv);f.co=[15];f.only=true;VARX[id]=VARX[id]||{};VARX[id][lv]=(VARX[id][lv]||[]).concat([f]);}}
+
+const getter=(O,id,v15)=>{if(!O)return;const d0=Object.getOwnPropertyDescriptor(O,id),prev=()=>(d0?(d0.get?d0.get.call(O):d0.value):undefined);
+Object.defineProperty(O,id,{configurable:true,enumerable:true,get:()=>(prof15()?v15:prev()),set:(v)=>Object.defineProperty(O,id,{value:v,writable:true,configurable:true,enumerable:true})});};
+for(const id of __ts){if(typeof TECH!=="undefined")getter(TECH,id,T15[id]);if(typeof COMPS!=="undefined"&&C15L[id])getter(COMPS,id,C15L[id]);}
+};
+globalThis.C34C15={r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,__reg};
+})();
 

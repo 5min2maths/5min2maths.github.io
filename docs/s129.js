@@ -1,119 +1,72 @@
 
-
-
 (function(){
-const{N,pk,g2,X,ul,who,tab,VF,par}=RX;
-const T=(v)=>M(N(v));
-const Q0=(v,s)=>RX.Q(v,s||"CHF");
-const fem=(w)=>["Lina","Inès","Mia","Elsa"].includes(w);
-const fr=(n,d)=>{const g=g2(n,d)||1;n/=g;d/=g;return d===1?String(n):(n<0?"-":"")+"\\frac{"+Math.abs(n)+"}{"+d+"}";};
-const sl=(n,d)=>{const g=g2(n,d)||1;return d/ g===1?String(n/ g):n/ g+"/"+d/ g;};
-const fact=(n)=>{const f={};let k=2;while(n>1){while(n%k===0){f[k]=(f[k]||0)+1;n/=k;}k++;}return f;};
-const factX=(n)=>Object.entries(fact(n)).map(([p,e])=>p+(e>1?"^{"+e+"}":"")).join(" \\cdot ");
-const lcm=(a,b)=>(a*b)/ g2(a,b);
-const hh=(x)=>Math.floor(x/ 60)+" h "+String(x%60).padStart(2,"0");
+const X=globalThis.N9;if(!X||typeof indicesForme==="undefined")return;
+const{V,P1,TR,more,tech,pk,r6,D,Dc,F,Mi,Ni,gcd9,shf}=X,I=(id,m)=>indicesForme(id,m,{seul:9});
+const hm9=(m)=>Math.floor(m/ 60)+" h "+(m%60<10?"0":"")+(m%60);
+const tournoi=()=>{const[o,m,fe]=pk([["de volley","matchs",""],["d'unihockey","matchs",""],["d'échecs rapides","parties","e"]]),x=pk([0.3,0.4,0.45,0.6,0.75]),xm=Math.round(x*60),n=R.int(4,7),p=pk([5,8,10,12]),h0=13*60+pk([0,15,30]),T=n*xm+(n-1)*p,f=17*60+pk([0,30]),v=f-h0-T;if(v<10)return null;
+return V("tournoi","Un tournoi "+o+" compte "+M(n)+" "+m+" de "+M(D(x))+" h chacun"+fe+", joué"+fe+"s l'un"+fe+" après l'autre, avec "+M(p)+" min de pause entre deux "+m+". "+(fe?"La première":"Le premier")+" commence à "+hm9(h0)+" et la salle ferme à "+hm9(f)+". Combien de minutes reste-t-il entre la fin du dernier"+fe+" et la fermeture ?",v,
+M(D(x)+" \\cdot 60 = "+xm)+" min par "+m.slice(0,-1)+" ; "+M(n-1)+" pauses : "+M(n+" \\cdot "+xm+" + "+(n-1)+" \\cdot "+p+" = "+T)+" min ; de "+hm9(h0)+" à "+hm9(f)+" : "+M(f-h0)+" min ; reste "+M((f-h0)+" - "+T+" = "+v)+" min.",
+[GS("Durée d'un"+fe+" "+m.slice(0,-1)+" en minutes ?",xm,M(D(x)+" \\cdot 60 = "+xm)+"."),GS("Durée du tournoi, pauses comprises (min) ?",T,M(n-1)+" pauses entre "+M(n)+" "+m+" : "+M(n+" \\cdot "+xm+" + "+(n-1)+" \\cdot "+p+" = "+T)+" min."),GS("Minutes de "+hm9(h0)+" à "+hm9(f)+" ?",f-h0,M(f-h0)+"."),GS("Minutes qui restent ?",v,M((f-h0)+" - "+T+" = "+v)+".")],
+[TR(f-h0-n*xm-n*p,"Entre "+n+" "+m+", il y a une pause de moins que de "+m+"."),TR(f-h0-n*Math.round(x*100)-(n-1)*p,"Une heure n'est pas cent minutes : convertis la partie décimale."),TR(T,"C'est la durée du tournoi ; on demande ce qui reste avant la fermeture.")]);};
+const differe=()=>{const[o,il]=pk([["Le lave-linge","il"],["Le lave-vaisselle","il"],["La machine à pain","elle"]]),d=pk([1.25,1.4,1.75,2.25,2.6,3.5]),dm=Math.round(d*60),f=60*R.int(17,20)+pk([10,20,40,50]),t0=60*R.int(11,14)+pk([5,25,35,55]),s=f-dm,v=s-t0;if(v<30)return null;
+return V("depart-differe",o+" a un programme de "+M(D(d))+" h et doit avoir fini à "+hm9(f)+". Il est "+hm9(t0)+" : dans combien de minutes doit-"+il+" démarrer ?",v,
+M(D(d)+" \\cdot 60 = "+dm)+" min ; démarrage à "+hm9(f)+" moins "+hm9(dm)+", soit "+hm9(s)+" ; de "+hm9(t0)+" à "+hm9(s)+" : "+M(v)+" min.",
+[GS("Durée du programme en minutes ?",dm,M(D(d)+" \\cdot 60 = "+dm)+"."),GS("Heure de démarrage : nombre de minutes après "+Math.floor(s/ 60)+" h ?",s%60,hm9(s)+"."),GS("Dans combien de minutes ?",v,"De "+hm9(t0)+" à "+hm9(s)+" : "+M(v)+" min.")],
+[TR(f-t0,"C'est le temps jusqu'à la FIN ; il faut d'abord retirer la durée du programme."),TR(f-Math.round(d*100)-t0,"Une heure n'est pas cent minutes : convertis la partie décimale."),TR(dm,"C'est la durée du programme.")]);};
+more("utemps",3,P1(tournoi,"convertir une partie, compter les pauses, temps disponible, puis soustraire","additionner toutes les durées données","soustraire les deux horaires seulement"),
+P1(differe,"convertir la durée, trouver l'heure de démarrage, puis l'attente","soustraire la durée de l'heure actuelle","convertir l'heure de fin en minutes seulement"));
+tech("utemps",2,"tournoi","depart-differe");
+const domaine=()=>{const L=pk([240,180,320,150,260]),l=pk([85,65,120,75,95]),pre=pk([1.8,2.4,0.95,1.35]),s=pk([35,48,62,120]),c=r6((L*l)/ 1e4),T=r6(c+pre),v=r6(T-s/ 100);if(v<=0.5)return null;
+return V("domaine-ha","Un agriculteur possède un champ rectangulaire de "+M(L)+" m sur "+M(l)+" m et un pré de "+M(D(pre))+" ha. Il vend "+M(s)+" a de terrain. Quelle surface lui reste-t-il (en ha) ?",v,
+"Champ : "+M(L+" \\cdot "+l+" = "+Ni(L*l))+" m² "+M("= "+D(c))+" ha ; total "+M(D(c)+" + "+D(pre)+" = "+D(T))+" ha ; "+M(s+"\\text{ a} = "+D(s/ 100)+"\\text{ ha}")+" ; reste "+M(D(T)+" - "+D(s/ 100)+" = "+D(v))+" ha.",
+[GS("Aire du champ en ha ?",c,M(Ni(L*l))+" m², et 1 ha = 10'000 m² : "+M(D(c))+" ha."),GS("Surface totale (ha) ?",T,M(D(c)+" + "+D(pre)+" = "+D(T))+"."),GS("Surface vendue en ha ?",s/ 100,M(D(s/ 100))+" ha."),GS("Surface restante (ha) ?",v,M(D(v))+".")],
+[TR(r6(T-s/ 10),"Un hectare vaut 100 ares."),TR(r6((L*l)/ 1000+pre-s/ 100),"Un hectare vaut 10'000 m²."),TR(T,"Retire la surface vendue.")]);};
+more("uaire",3,P1(domaine,"convertir le champ en ha, additionner, puis retirer les ares convertis","additionner les trois nombres","convertir le pré en m² seulement"));
+tech("uaire",1,"domaine-ha");
+const bobine=()=>{const o=pk(["cadeaux","paquets","boîtes"]),n=R.int(8,16),r=pk([0.85,1.15,1.35,1.2,0.95]),k=pk([20,25,30,35]),u=r6(r+k/ 100),B0=pk([15,20,25,30]),t=r6(n*u),v=Math.round((B0-t)*100);if(v<30||v===100)return null;
+return V("bobine","Pour emballer "+M(n)+" "+o+", il faut pour chaque emballage "+M(D(r))+" m de ruban, plus "+M(k)+" cm pour le nœud. La bobine contient "+M(B0)+" m de ruban. Combien de centimètres en restera-t-il ?",v,
+"Pour un emballage : "+M(D(r)+" + "+D(k/ 100)+" = "+D(u))+" m ; tous : "+M(n+" \\cdot "+D(u)+" = "+D(t))+" m ; reste "+M(B0+" - "+D(t)+" = "+D(r6(B0-t)))+" m, soit "+M(v)+" cm.",
+[GS("Ruban pour un seul, en m ?",u,M(D(r)+" + "+D(k/ 100)+" = "+D(u))+"."),GS("Ruban pour tous (m) ?",t,M(n+" \\cdot "+D(u)+" = "+D(t))+"."),GS("Reste en cm ?",v,M(D(r6(B0-t))+"\\text{ m} = "+v+"\\text{ cm}")+".")],
+[TR(r6(B0-t),"C'est en mètres ; on demande des centimètres."),TR(Math.round((B0-n*r)*100),"Compte aussi le nœud de chaque emballage."),TR(Math.round((B0-n*(r+k/ 10))*100),"Un mètre vaut 100 cm.")]);};
+more("ulong",3,P1(bobine,"ruban pour un emballage, pour tous, puis le reste converti","diviser la bobine par le nombre d'emballages","additionner mètres et centimètres sans convertir"));
+tech("ulong",2,"bobine");
+const citerne=()=>{const Vm=pk([1.2,1.5,2.4,3]),n=R.int(12,45),a=pk([8,10,11,12]),m=4*R.int(10,40),b=pk([50,75,150]),VL=Vm*1000,A=n*a,Bt=r6((m*b)/ 100),v=r6(VL-A-Bt);if(v<101||v===1000)return null;
+return V("citerne","Une citerne de "+M(D(Vm))+" m³ est pleine d'eau de pluie. On en remplit "+M(n)+" arrosoirs de "+M(a)+" L et "+M(m)+" bouteilles de "+M(b)+" cL. Combien de litres d'eau reste-t-il dans la citerne ?",v,
+M(D(Vm)+"\\text{ m}^3 = "+Ni(VL)+"\\text{ L}")+" ; arrosoirs "+M(n+" \\cdot "+a+" = "+A)+" L ; bouteilles "+M(m+" \\cdot "+b+" = "+Ni(m*b))+" cL "+M("= "+D(Bt))+" L ; reste "+M(Ni(VL)+" - "+A+" - "+D(Bt)+" = "+D(v))+" L.",
+[GS("Contenance de la citerne en L ?",VL,"1 m³ = 1000 L : "+M(Ni(VL))+"."),GS("Eau des arrosoirs (L) ?",A,M(n+" \\cdot "+a+" = "+A)+"."),GS("Eau des bouteilles en L ?",Bt,M(Ni(m*b))+" cL = "+M(D(Bt))+" L."),GS("Reste (L) ?",v,M(D(v))+".")],
+[TR(r6(VL-A-m*b),"Les bouteilles sont en cL : convertis-les en litres."),TR(r6(VL-A-Bt*10),"Un litre vaut 100 cL."),TR(r6(Vm*100-A-Bt),"Un mètre cube vaut 1000 litres.")]);};
+more("uvol",3,P1(citerne,"convertir la citerne en L, l'eau des arrosoirs et des bouteilles en L, puis le reste","soustraire tous les nombres de l'énoncé","convertir la citerne en cL"));
+tech("uvol",3,"citerne");
+I("ulong",{"bobine":"Ruban d'un emballage en mètres (nœud compris), pour tous, puis le reste en centimètres."});
+I("uaire",{"domaine-ha":"Mets tout en hectares : 1 ha = 100 a = 10'000 m²."});
+I("uvol",{"citerne":"Mets tout en litres : 1 m³ = 1000 L, 100 cL = 1 L."});
+I("utemps",{"tournoi":"Convertis une durée en minutes ; compte les pauses : une de moins que de parties.","depart-differe":"Remonte de l'heure de fin la durée du programme : à quelle heure démarre-t-il ?"});
 
-const EX=[
 
-()=>{let a,f,S;do{a=pk([3,4,5]);f=pk([[1,2],[2,3],[1,3],[3,5],[3,4]]);S=pk([60,80,90,120,150,180,240]);}while((S*(a-1))%a||((S*(a-1))/ a)%f[1]);
-const r1=[a-1,a],c=[f[0]*(a-1),f[1]*a],rest=[(f[1]-f[0])*(a-1),f[1]*a],Rv=(S*rest[0])/ rest[1],w=who(),K=pk([["un livre","une place de concert"],["un jeu vidéo","un abonnement de bus"],["un pull","une sortie au cinéma"]]);
-return X({id:"fracmul",lv:1,titre:"L'argent de poche",
-q:w+" dépense "+M(fr(1,a))+" de son argent de poche pour "+K[0]+". "+(fem(w)?"Elle":"Il")+" utilise ensuite "+M(fr(f[0],f[1]))+" de ce qui reste pour "+K[1]+". Il lui reste alors "+Q0(Rv)+".",
-parts:[{label:"Quelle fraction de l'argent de poche reste-t-il après le premier achat ?",pts:1},{label:"Quelle fraction de l'argent de poche total coûte le second achat ?",pts:1},{label:"Quelle fraction du total reste-t-il à la fin ?",pts:1},{label:"Combien d'argent de poche "+w+" avait-"+(fem(w)?"elle":"il")+" au départ ? Réponds par une phrase.",pts:1}],
-sol:ul([M("1 - "+fr(1,a)+" = "+fr(r1[0],r1[1]))+".",M(fr(f[0],f[1])+" \\cdot "+fr(r1[0],r1[1])+" = "+fr(c[0],c[1]))+" du total.",M(fr(r1[0],r1[1])+" - "+fr(c[0],c[1])+" = "+fr(rest[0],rest[1]))+".",M(fr(rest[0],rest[1]))+" du total valent "+Rv+" CHF, donc le total vaut "+M(Rv+" : "+fr(rest[0],rest[1])+" = "+S)+". « "+w+" avait "+S+" CHF au départ. »"]),
-chk:[[c[0]/ c[1],sl(c[0],c[1])],[rest[0]/ rest[1],sl(rest[0],rest[1])],[(Rv*rest[1])/ rest[0],String(S)]]});},
-
-()=>{let L,l,s;do{s=pk([12,15,18,20,24,25,30]);L=s*pk([7,8,9,11,13]);l=s*pk([4,5,6]);}while(g2(L,l)!==s);
-const n=(L/ s)*(l/ s),prix=pk([4,5,6]);
-return X({id:"arith",lv:2,titre:"Le carrelage",
-q:"Une salle de bain rectangulaire mesure "+Q0(L,"cm")+" sur "+Q0(l,"cm")+". On veut la couvrir de carreaux carrés identiques, sans découpe, les plus grands possible. Un carreau coûte "+Q0(prix)+".",
-parts:[{label:"Décompose "+L+" et "+l+" en produit de facteurs premiers (notation avec puissances).",pts:2},{label:"Quel est le côté des carreaux ? Justifie.",pts:1},{label:"Combien de carreaux faut-il ? Combien coûtent-ils ?",pts:2}],
-sol:ul([M(L+" = "+factX(L))+" ; "+M(l+" = "+factX(l))+".","Le côté doit diviser "+L+" et "+l+" : c'est le PGDC, produit des facteurs communs avec le plus petit exposant, "+M("\\text{PGDC} = "+factX(s)+" = "+s)+" cm.",M((L/ s)+" \\cdot "+(l/ s)+" = "+n)+" carreaux ; "+M(n+" \\cdot "+prix+" = "+n*prix)+" CHF."]),
-chk:[[g2(L,l),String(s)],[(L*l)/(s*s),String(n)]]});},
-
-()=>{let a,b;do{a=pk([6,8,9,10,12,15]);b=pk([8,10,12,14,15,18,20]);}while(a===b||lcm(a,b)===a*b||lcm(a,b)===Math.max(a,b)||lcm(a,b)>90);
-const p=lcm(a,b),h0=pk([6,7]),m0=pk([0,15,30]),t=h0*60+m0+p;
-return X({id:"premiers",lv:1,titre:"Les deux lignes de bus",
-q:"Au terminus, un bus de la ligne 12 part toutes les "+a+" minutes et un bus de la ligne 15 toutes les "+b+" minutes. À "+hh(h0*60+m0)+", deux bus partent en même temps. Le trajet de la ligne 12 dure 35 minutes.",
-parts:[{label:"Décompose "+a+" et "+b+" en facteurs premiers.",pts:1},{label:"Après combien de minutes les deux bus repartiront-ils ensemble ? Justifie.",pts:2},{label:"À quelle heure ? Combien de bus de chaque ligne seront partis entre-temps (en comptant le départ de "+hh(h0*60+m0)+") ?",pts:2}],
-sol:ul([M(a+" = "+factX(a))+" ; "+M(b+" = "+factX(b))+".","C'est le PPMC : tous les facteurs, avec le plus grand exposant, "+M("\\text{PPMC} = "+factX(p)+" = "+p)+" minutes.","À "+hh(t)+". Ligne 12 : "+M(p+" : "+a+" = "+p/ a)+" bus ; ligne 15 : "+M(p+" : "+b+" = "+p/ b)+" bus. La durée du trajet ne sert à rien."]),
-chk:[[lcm(a,b),String(p)],[p/ a,String(p/ a)]]});},
-
-()=>{const K=pk([
-{t:"La lumière du Soleil",q:"La distance Terre–Soleil vaut environ "+M("1{,}5 \\cdot 10^{8}")+" km et la lumière parcourt "+M("3 \\cdot 10^{5}")+" km par seconde.",ask:"Combien de secondes la lumière met-elle pour aller du Soleil à la Terre ? Donne le résultat en notation scientifique, puis en notation décimale.",d:[1.5,8],v:[3,5]},
-{t:"Le disque dur",q:null,ask:"Combien de photos peut-on stocker ? Donne le résultat en notation scientifique, puis en notation décimale.",d:[pk([2,4,6,8]),12],v:[pk([2,4]),6]},
-{t:"Les globules rouges",q:"Un litre de sang contient environ "+M("5 \\cdot 10^{12}")+" globules rouges. Un adulte a environ 5 litres de sang.",ask:"Combien de globules rouges a-t-il ? Donne le résultat en notation scientifique.",d:[5,12],v:[5,0],mul:true}]);
-const d=K.d,v=K.v,q=K.q||"Un disque dur contient "+M(d[0]+" \\cdot 10^{"+d[1]+"}")+" octets. Une photo occupe "+M(v[0]+" \\cdot 10^{"+v[1]+"}")+" octets.";
-const mant=K.mul?d[0]*v[0]:d[0]/ v[0],ex=K.mul?d[1]+v[1]:d[1]-v[1],sh=mant>=10?1:mant<1?-1:0,m2=mant/ 10**sh,e2=ex+sh,val=m2*10**e2;
-let a,p1,p2,p3,p4,res;do{a=pk([2,3,5]);p1=pk([4,6]);p2=pk([-2,5]);p3=pk([2,3]);p4=pk([3,5,7]);res=(p1+p2)*p3-p4;}while(res===0||res===1);
-return X({id:"puiss",lv:2,titre:K.t,
-q:q+" Calculatrice non autorisée.",
-parts:[{label:K.ask,pts:2},{label:"Écris "+M("\\frac{("+a+"^{"+p1+"} \\cdot "+a+"^{"+p2+"})^{"+p3+"}}{"+a+"^{"+p4+"}}")+" sous la forme d'une seule puissance de "+a+".",pts:2}],
-sol:ul([M(K.mul?N(d[0])+" \\cdot "+N(v[0])+" \\cdot 10^{"+d[1]+"}":"\\frac{"+N(d[0])+"}{"+N(v[0])+"} \\cdot 10^{"+d[1]+" - "+v[1]+"}")+" = "+M(N(mant)+" \\cdot 10^{"+ex+"}")+(sh?" = "+M(N(m2)+" \\cdot 10^{"+e2+"}"):"")+(e2<=7?" = "+T(val):"")+".","On additionne les exposants dans le produit, on les multiplie pour la puissance d'une puissance, on les soustrait dans le quotient : "+M(a+"^{("+p1+" + "+par(p2)+") \\cdot "+p3+" - "+p4+"} = "+a+"^{"+res+"}")+"."]),
-chk:[[K.mul?d[0]*v[0]*10**(d[1]+v[1]):(d[0]*10**d[1])/(v[0]*10**v[1]),N(m2)+"*10^("+e2+")"],[(p1+p2)*p3-p4,String(res)]]});},
-
-()=>{const k=pk([3,4,5,6,7]),A=2*k*k,m=pk([2,3,5]);let q,co,tot;
-do{q=[pk([2,3]),pk([4,5]),pk([3,6])];co=[1,pk([2,3]),pk([2,4])];tot=q[0]-co[1]*q[1]+co[2]*q[2];}while(Math.abs(tot)<=1);
-const num=m*6;
-return X({id:"rac",lv:2,titre:"Le jardin carré",
-q:"Un jardin carré a une aire de "+Q0(A,"m^2")+". On le borde d'une haie et on trace une allée en diagonale. Calculatrice non autorisée.",
-parts:[{label:"Calcule la valeur exacte du côté, sous la forme "+M("a\\sqrt{b}")+" la plus simple.",pts:1},{label:"Calcule la longueur de la diagonale (valeur exacte) et la longueur de la haie.",pts:2},{label:"Regroupe et réduis : "+M("\\sqrt{"+2*q[0]**2+"} - "+co[1]+"\\sqrt{"+2*q[1]**2+"} + "+co[2]+"\\sqrt{"+2*q[2]**2+"}")+".",pts:2},{label:"Rends rationnel le dénominateur et simplifie : "+M("\\frac{"+num+"}{2\\sqrt{3}}")+".",pts:1}],
-sol:ul([M("\\sqrt{"+A+"} = \\sqrt{"+k*k+" \\cdot 2} = "+k+"\\sqrt{2}")+" m.","Diagonale "+M(k+"\\sqrt{2} \\cdot \\sqrt{2} = "+2*k)+" m ; haie "+M("4 \\cdot "+k+"\\sqrt{2} = "+4*k+"\\sqrt{2}")+" m.",M(q[0]+"\\sqrt{2} - "+co[1]*q[1]+"\\sqrt{2} + "+co[2]*q[2]+"\\sqrt{2} = "+tot+"\\sqrt{2}")+".",M("\\frac{"+num+" \\cdot \\sqrt{3}}{2\\sqrt{3} \\cdot \\sqrt{3}} = \\frac{"+num+"\\sqrt{3}}{6} = "+m+"\\sqrt{3}")+"."]),
-chk:[[Math.sqrt(A),k+"√2"],[2*k,String(2*k)],[tot*Math.SQRT2,tot+"√2"],[num/(2*Math.sqrt(3)),m+"√3"]]});},
-
-()=>{let P,h,r;do{P=pk([80,120,200,250]);h=pk([10,20,25]);r=pk([20,25,40,50]);}while(Math.abs((1+h/ 100)*(1-r/ 100)-1)<1e-9);
-const P1=P*(1+h/ 100),P2=P1*(1-r/ 100),g=((P2-P)/ P)*100,F=pk([36,48,60,72]),rr=pk([20,25,40]),F0=F/(1-rr/ 100);
-return X({id:"pctvar",lv:2,titre:"Avant et pendant les soldes",
-q:"Un magasin de sport augmente de "+h+" % le prix d'une veste à "+Q0(P)+" en octobre, puis le baisse de "+r+" % pendant les soldes de janvier. Le magasin est ouvert le dimanche.",
-parts:[{label:"Calcule le prix en octobre, puis pendant les soldes.",pts:2},{label:"Calcule la variation totale en pourcentage. Est-ce "+(r>h?"une baisse de "+(r-h):"une hausse de "+(h-r))+" % ? Explique.",pts:1},{label:"Pendant les soldes, une paire de chaussures soldée à −"+rr+" % coûte "+Q0(F)+". Quel était son prix avant les soldes ?",pts:2}],
-sol:ul([M(P+" \\cdot "+N(1+h/ 100)+" = "+N(P1))+" CHF ; "+M(N(P1)+" \\cdot "+N(1-r/ 100)+" = "+N(P2))+" CHF.","Coefficient global "+M(N(1+h/ 100)+" \\cdot "+N(1-r/ 100)+" = "+N((1+h/ 100)*(1-r/ 100)))+" : "+(g<0?"baisse":"hausse")+" de "+M(N(Math.abs(g))+"\\,\\%")+". Les pourcentages ne s'additionnent pas : le second s'applique à un prix déjà augmenté.","Le prix soldé vaut "+M(N(1-rr/ 100))+" fois l'ancien : "+M(F+" : "+N(1-rr/ 100)+" = "+N(F0))+" CHF. Le dimanche ne sert à rien."]),
-chk:[[P*(1+h/ 100),N(P1)],[P1*(1-r/ 100),N(P2)],[Math.abs(g),N(Math.abs(g))],[F/(1-rr/ 100),N(F0)]]});},
-
-()=>{let t;do{t=Array.from({length:5},()=>R.int(-9,8));}while(Math.min(...t)>=0||Math.max(...t)<=0||new Set(t).size<5||t.includes(0)||t.reduce((s,x)=>s+x,0)%5!==0||t.reduce((s,x)=>s+x,0)===0);
-const days=["lundi","mardi","mercredi","jeudi","vendredi"],mx=Math.max(...t),mn=Math.min(...t),sum=t.reduce((s,x)=>s+x,0),moy=sum/ 5,lo=pk([-6,-5,-4]),hi=pk([2,3]),rr=pk([2,3,5]);
-const inI=t.map((x,i)=>[days[i],x]).filter(([,x])=>x>=lo&&x<hi).map(([d])=>d);
-return X({id:"rel",lv:1,titre:"La station météo",
-q:"Températures relevées à 7 h au col des Mosses (en °C) :"+tab(days,[t.map((x)=>T(x))]),
-parts:[{label:"Quel est l'écart entre la température la plus haute et la plus basse ? Écris le calcul avec une valeur absolue.",pts:1},{label:"Calcule la température moyenne de la semaine.",pts:1},{label:"Le sel de déneigement agit quand la température est dans l'intervalle "+M("["+lo+" \\,;\\, "+hi+"[")+". Quels jours sont dans cet intervalle ? La valeur "+T(hi)+" en fait-elle partie ?",pts:2},{label:"À quel plus petit ensemble ("+M("\\mathbb{N}, \\mathbb{Z}, \\mathbb{Q}")+" ou "+M("\\mathbb{R}")+") appartient la moyenne ? Et "+M("\\sqrt{"+rr+"}")+" ?",pts:1}],
-sol:ul([M("|"+mx+" - "+par(mn)+"| = "+(mx-mn))+" °C.",M("\\frac{"+t.map(par).join(" + ")+"}{5} = \\frac{"+sum+"}{5} = "+moy)+" °C.",(inI.length?inI.join(", "):"Aucun jour")+". Non : le crochet est ouvert du côté de "+hi+", qui est exclu.",M(moy)+" "+(moy<0?"est un entier négatif : "+M("\\mathbb{Z}"):"est un entier naturel : "+M("\\mathbb{N}"))+" ; "+M("\\sqrt{"+rr+"}")+" n'est pas un quotient d'entiers ("+rr+" n'est pas un carré) : "+M("\\mathbb{R}")+"."]),
-chk:[[Math.abs(mx-mn),String(mx-mn)],[moy,String(moy)]]});},
-
-()=>{let n,m;do{n=pk([2,3,4,5,6,9])*R.int(40,160);m=R.int(2,9)*30;}while(n<300||n>999||g2(n,m)<6||n%10===0||n%m===0);
-const divs=[2,3,4,5,9].filter((d)=>n%d===0),no=[2,3,4,5,9].filter((d)=>n%d!==0),sum=String(n).split("").reduce((s,c)=>s+ +c,0),g=g2(n,m);
-return X({id:"divcrit",lv:1,titre:"Les sachets de bonbons",
-q:"Une confiserie a fabriqué "+T(n)+" bonbons à la fraise et "+T(m)+" bonbons à la menthe.",
-parts:[{label:"Sans poser de division, dis si on peut répartir les bonbons à la fraise en sachets de 2, de 3, de 4, de 5 ou de 9, sans reste. Justifie avec les critères.",pts:2},{label:"Simplifie la fraction "+M("\\frac{"+n+"}{"+m+"}")+" jusqu'à obtenir une fraction irréductible.",pts:2}],
-sol:ul([(divs.length?"Oui pour "+divs.join(", "):"Aucun")+(no.length?" ; non pour "+no.join(", "):"")+". Somme des chiffres : "+sum+(n%3?" (pas multiple de 3)":n%9?" (multiple de 3, pas de 9)":" (multiple de 9)")+" ; nombre formé par les deux derniers chiffres : "+String(n).slice(-2)+(n%4?" (pas multiple de 4)":" (multiple de 4)")+" ; dernier chiffre "+(n%10)+".",M("\\frac{"+n+"}{"+m+"} = "+fr(n,m))+" (on divise par le PGDC "+g+", par exemple par étapes)."]),
-chk:[[n/ m,sl(n,m)],[sum,String(sum)]]});},
-];
-const RAISON=[
-()=>{let a,b,c,d;do{a=R.int(1,5);b=R.int(2,9);c=R.int(1,5);d=R.int(2,9);}while(b===d||a>=b||c>=d||g2(a,b)>1||g2(c,d)>1);const w=who();
-return X({id:"fracadd",lv:1,titre:"Trouve l'erreur",
-q:w+" calcule : « "+M("\\frac{"+a+"}{"+b+"} + \\frac{"+c+"}{"+d+"} = \\frac{"+(a+c)+"}{"+(b+d)+"}")+" ».",
-parts:[{label:"Montre avec un exemple simple que cette méthode est fausse.",pts:1},{label:"Calcule correctement (fraction irréductible).",pts:1}],
-sol:ul(["Avec cette méthode, "+M("\\frac{1}{2} + \\frac{1}{2} = \\frac{2}{4} = \\frac{1}{2}")+", alors que deux moitiés font 1.",M("\\frac{"+a*d+"}{"+b*d+"} + \\frac{"+c*b+"}{"+b*d+"} = "+fr(a*d+c*b,b*d))+" : il faut un dénominateur commun."]),
-chk:[[a/ b+c/ d,sl(a*d+c*b,b*d)]]});},
-()=>{const[p,q]=pk([[9,16],[36,64],[16,9],[25,144]]),w=who();
-return X({id:"rac",lv:1,titre:"Trouve l'erreur",
-q:w+" écrit : « "+M("\\sqrt{"+p+" + "+q+"} = \\sqrt{"+p+"} + \\sqrt{"+q+"} = "+(Math.sqrt(p)+Math.sqrt(q)))+" ».",
-parts:[{label:"Calcule "+M("\\sqrt{"+p+" + "+q+"}")+" correctement.",pts:1},{label:"Quelle règle "+w+" a-t-"+(fem(w)?"elle":"il")+" inventée ? Quelle est la règle juste ?",pts:1}],
-sol:ul([M("\\sqrt{"+(p+q)+"} = "+Math.sqrt(p+q))+", pas "+(Math.sqrt(p)+Math.sqrt(q))+".",M("\\sqrt{a + b} \\neq \\sqrt{a} + \\sqrt{b}")+" ; la règle juste concerne le produit : "+M("\\sqrt{a \\cdot b} = \\sqrt{a} \\cdot \\sqrt{b}")+"."]),
-chk:[[Math.sqrt(p+q),String(Math.sqrt(p+q))]]});},
-()=>VF("puiss",1,[["« "+M("-3^2 = 9")+". »",false,"Le carré porte sur 3 seulement : "+M("-3^2 = -9")+" ; c'est "+M("(-3)^2")+" qui vaut 9."],
-["« "+M("(-2)^5")+" est négatif. »",true,"Exposant impair : le signe moins reste, "+M("(-2)^5 = -32")+"."],
-["« "+M("0{,}333\\ldots")+" est un nombre rationnel. »",true,"C'est "+M("\\frac{1}{3}")+" : développement périodique."],
-["« "+M("\\sqrt{2}")+" appartient à "+M("\\mathbb{Q}")+". »",false,"Ce n'est pas un quotient d'entiers : son développement est illimité non périodique."],
-["« Augmenter de 10 % puis baisser de 10 % redonne le prix de départ. »",false,M("1{,}1 \\cdot 0{,}9 = 0{,}99")+" : on perd 1 %."],
-["« Tous les nombres premiers sont impairs. »",false,"2 est premier et pair."],
-["« "+M("2^3 \\cdot 2^4 = 2^{12}")+". »",false,"On additionne les exposants : "+M("2^7")+"."],
-["« "+M("|-7| = 7")+" et "+M("|3 - 10| = 7")+". »",true,"La valeur absolue est la distance à 0 : "+M("|3 - 10| = |-7| = 7")+"."]]),
-()=>{const a=pk([3,5,7]),m=pk([2,4]),n=pk([2,5]),w=who();
-return X({id:"fracops",lv:2,titre:"Trouve l'erreur",
-q:w+" calcule "+M("\\frac{2}{"+a+"} + \\frac{"+m+"}{"+a+"} \\cdot "+n)+" ainsi : « "+M("\\frac{2 + "+m+"}{"+a+"} \\cdot "+n+" = "+fr((2+m)*n,a))+" ».",
-parts:[{label:"Quelle règle de priorité n'a pas été respectée ?",pts:1},{label:"Calcule correctement.",pts:1}],
-sol:ul(["La multiplication passe avant l'addition : il faut d'abord calculer "+M("\\frac{"+m+"}{"+a+"} \\cdot "+n)+".",M("\\frac{2}{"+a+"} + \\frac{"+m*n+"}{"+a+"} = "+fr(2+m*n,a))+"."]),
-chk:[[2/ a+(m/ a)*n,sl(2+m*n,a)]]});},
-];
-RICH.cnmp1={ids:["ensembles","vabs","fracadd","rel","arith","fracmul","puiss","rac","ratden","divcrit","premiers","fracsimp","fracops","pctvar"],track:"mp",label:"Calcul numérique (MP)",ex:EX,raison:RAISON,minutes:45};
+const{hors}=X,dec2=X.A9.utemps[3][1];
+hors("uaire",1,"terrain");hors("uaire",2,"intrus");
+hors("uaire",3,"terrain","erreur","comparer");
+hors("uvol",3,"somme-cap","intrus");hors("ulong",3,"mixte");
+hors("utemps",1,"match","cuisine");
+hors("utemps",3,"car-h","avion-h","train-h","marathon-s","film-s","concert-s","geneve-dec","serie-dec","rando-dec");
+const largeur=()=>{const[L,l]=pk([[160,150],[200,120],[250,96],[240,125],[150,80],[300,75],[180,125],[320,75]]),A=L*l,h=r6(A/ 1e4),c=pk(["champ","verger","pré"]);
+return V("largeur-ha","Un "+c+" rectangulaire a une aire de "+M(D(h))+" ha et une longueur de "+M(L)+" m. Quelle est sa largeur (en m) ?",l,
+M(D(h)+"\\text{ ha} = "+Ni(A)+"\\text{ m}^2")+" ; largeur "+M(Ni(A)+" \\div "+L+" = "+l)+" m.",
+[GS("Aire en m² ?",A,"1 ha = 10'000 m² : "+M(Ni(A))+" m²."),GS("Largeur (m) ?",l,M(Ni(A)+" \\div "+L+" = "+l)+".")],
+[TR(r6((h*100)/ L),"Un hectare vaut 10'000 m², pas 100 m²."),TR(r6((h*1000)/ L),"Un hectare vaut 10'000 m², pas 1000 m²."),TR(r6(h/ L),"Convertis d'abord les hectares en m².")]);};
+more("uaire",3,P1(largeur,"convertir l'aire en m², puis la diviser par la longueur","diviser l'aire en ha par la longueur","multiplier l'aire par la longueur"));
+tech("uaire",1,"largeur-ha");
+if(dec2)more("utemps",2,()=>{const q=dec2();return q&&/-dec$/.test(q.ctx)?q:null;});
+I("ulong",{"monte-charge":"Masse disponible pour les cartons (en kg), puis combien de fois un carton y entre : on garde la partie entière.",
+"camion":"Mets toutes les masses en tonnes (1 t = 1000 kg, 1 kg = 1000 g), sans oublier le camion vide.","pas":"Distance en cm (longueur d'un pas fois nombre de pas), puis en m, puis en km.",
+"colis":"Mets les deux masses en grammes avant de soustraire.","piste":"Mets la distance en mètres, puis divise par la longueur d'un tour.","calc-m":"Mets les deux longueurs en mètres avant d'additionner.",
+"comparer":"Convertis toutes les mesures dans la même unité, puis compare.","intrus":"Convertis les quatre mesures dans la même unité, puis cherche celle qui diffère.","mixte":"Convertis la petite unité dans la grande, puis ajoute."});
+I("uaire",{"terrain":"Aire en m² (longueur fois largeur), puis en ares : 1 a = 100 m² (carré de 10 m de côté).","conv-ha":"1 a = 100 m² (carré de 10 m de côté) ; 1 ha = 100 a = 10'000 m² ; 1 km² = 100 ha.",
+"rendement":"Mets la récolte en kg et le champ en ares (1 ha = 100 a), puis divise.","carrelage":"Mets les deux aires en cm² : 1 m² = 10'000 cm².","largeur-ha":"Mets l'aire en m² (1 ha = 10'000 m²), puis divise par la longueur.",
+"intrus":"Convertis les quatre aires dans la même unité (×100 à chaque rang ; 1 a = 100 m², 1 ha = 10'000 m²), puis cherche celle qui diffère.","comparer":"Convertis les trois aires en dm² (×100 à chaque rang), puis compare."});
+I("uvol",{"somme-cap":"Mets les trois capacités en cL (1 L = 100 cL, 1 dL = 10 cL), puis additionne.","intrus":"Convertis les quatre capacités dans la même unité (×10 à chaque rang), puis cherche celle qui diffère.",
+"vidange":"Mets le volume en litres (1 m³ = 1000 L), puis divise par le débit.","aquarium":"Mets le volume en litres (1 L = 1000 cm³), puis divise par la contenance d'un bidon.",
+"bouteilles":"Mets le vin en dL (1 kL = 1000 L = 10'000 dL) : nombre de bouteilles pleines, puis de caisses.","doses":"Mets le flacon en mL (1 cL = 10 mL) : nombre de doses, puis de jours complets.","verres":"Mets la bouteille en cL (1 L = 100 cL), puis divise par un verre."});
+I("utemps",{"match":"Écris d'abord les heures en minutes (1 h = 60 min), puis ajoute les minutes.","cuisine":"Écris d'abord les heures en minutes (1 h = 60 min), puis ajoute les minutes.","train":"Écris d'abord les heures en minutes (1 h = 60 min), puis ajoute les minutes."});
 })();
 

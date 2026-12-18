@@ -59,7 +59,7 @@ const ordonneePoint=()=>{const a=pk([1,1,2,-1]),b=pk([-4,-3,-2,2,3,4]),c=pk([-5,
 const ex=(a===1?"":a===-1?"-":a)+"x^2"+(b<0?" - "+-b:" + "+b)+"x"+sg(c),calc=(a===1?"":a===-1?"-":a+" \\cdot ")+"("+x+")^2"+(b<0?" - "+-b:" + "+b)+" \\cdot ("+x+")"+sg(c);
 return Qv("Le point "+M("A("+x+" \\,;\\, ?)")+" est sur la courbe de "+M("f(x) = "+ex)+". Quelle est son ordonnée ?",y,"L'ordonnée de "+M("A")+" est l'image de son abscisse : "+M("f("+x+") = "+calc+" = "+a*x*x+sg(b*x)+sg(c)+" = "+y)+".",
 {ctx:"ordonnee-point",guide:[GS(M((a===1?"":a+" \\cdot ")+"("+x+")^2")+" = ? (un carré est positif)",a*x*x,M(a*x*x)+"."),GS(M(b+" \\cdot ("+x+")")+" = ?",b*x,M(b*x)+"."),GS("Ordonnée "+M("f("+x+")")+" = ?",y,M(y)+".")],
-traps:[TR(-a*x*x+b*x+c,"("+x+")² = "+x*x+" : le carré d'un nombre négatif est positif."),TR(a*x*x-b*x+c,"Attention au signe de "+b+" · ("+x+")."),TR(x,"On demande l'ordonnée (l'image), pas l'abscisse.")]});};
+traps:[TR(-a*x*x+b*x+c,"Tu as gardé le signe « − » : le carré d'un nombre négatif est positif."),TR(a*x*x-b*x+c,"Attention au signe de "+b+" · ("+x+")."),TR(x,"On demande l'ordonnée (l'image), pas l'abscisse.")]});};
 const pointTableau=()=>{const[p,q]=pk([[2,3],[-2,3],[3,4],[-3,4],[1,2],[-1,2],[3,2],[-5,2]]),a=p/ q,b=nz2(-5,5),x=q*pk([-2,-1,2]),y=a*x+b;if(Math.abs(y)<2||Math.abs(x)===Math.abs(y))return null;
 return Qp("Pour représenter "+M("f(x) = "+lin(a,b))+", on calcule un tableau de valeurs. Quel couple de valeurs "+M("(x\\,;\\,y)")+" obtient-on dans la colonne "+M("x = "+x)+" ? Réponds « x ; y ».",[x,y],
 M("f("+x+") = "+subL(a,b,x)+" = "+fT(a*x)+sg(b)+" = "+fT(y))+" : on place "+pt("",x,y)+".",
@@ -99,7 +99,7 @@ const ex=q2?"x^2 + mx"+sg(c):"mx"+sg(c),lhs=(q2?x0*x0+" + ":"")+pT(x0)+" \\cdot 
 return Qv("Pour quelle valeur de "+M("m")+" le point "+pt("P",x0,y0)+" est-il sur la courbe de "+M("f(x) = "+ex)+" ?",m,
 "On écrit "+M("f("+x0+") = "+y0)+" : "+M((q2?pT(x0)+"^2 + m \\cdot "+pT(x0):"m \\cdot "+pT(x0))+sg(c)+" = "+y0)+", donc "+M(x0+"m = "+(y0-c-(q2?x0*x0:0)))+" et "+M("m = "+fT(m))+".",
 {ctx:"param-point",guide:[GS("On remplace "+M("x")+" par "+M(x0)+" et "+M("f(x)")+" par "+M(y0)+" : "+M(lhs+" = "+y0)+". Que vaut "+M(x0+"m")+" ?",y0-c-(q2?x0*x0:0),M(x0+"m = "+(y0-c-(q2?x0*x0:0)))+"."),GS(M("m")+" = ?",m,M("m = "+fT(m))+".")],
-traps:[TR((y0+c-(q2?x0*x0:0))/ x0,"On soustrait "+fT(c)+" des deux côtés."),TR(x0*(y0-c-(q2?x0*x0:0)),"On divise par "+x0+", on ne multiplie pas."),TR(q2?(y0-c+x0*x0)/ x0:y0/ x0,q2?"("+x0+")² = "+x0*x0+" est positif.":"N'oublie pas le terme "+fT(c)+".")]});};
+traps:[TR((y0+c-(q2?x0*x0:0))/ x0,"On soustrait "+fT(c)+" des deux côtés."),TR(x0*(y0-c-(q2?x0*x0:0)),"On divise par "+x0+", on ne multiplie pas."),TR(q2?(y0-c+x0*x0)/ x0:y0/ x0,q2?"Tu as gardé le signe « − » : le carré d'un nombre négatif est positif.":"N'oublie pas le terme "+fT(c)+".")]});};
 const sommetTableau=()=>{const h=pk([-1,1,2]),k=pk([-4,-3,-5,-1]),b=-2*h,c=h*h+k,f=(x)=>x*x+b*x+c,xs=[h-2,h-1,h,h+1,h+2];
 if(c===0||Math.abs(k)===Math.abs(h))return null;
 return Qp("On veut tracer la courbe de "+M("f(x) = "+quad(b,c))+". Complète le tableau de valeurs, puis donne les coordonnées du point le plus bas de la courbe. Réponds « x ; y ». "+tab(xs,xs.map(()=>"\\ldots")),[h,k],
@@ -128,7 +128,7 @@ traps:[TR(-a*x+b,"Attention au signe du produit."),TR(a*x,"N'oublie pas d'ajoute
 const imageQuad=()=>{const b=pk([-4,-3,-2,2,3,5]),c=pk([-6,-3,-1,1,4]),x=-R.int(2,5),v=x*x+b*x+c;if(Math.abs(v)<2)return null;
 return Qv("Soit "+M("f(x) = "+quad(b,c))+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = "+sub2(b,c,x)+" = "+x*x+sg(b*x)+sg(c)+" = "+v)+".",
 {ctx:"image-quad",guide:[GS(M("("+x+")^2")+" = ?",x*x,M(x*x)+" (un carré est positif)."),GS(M(b+" \\cdot ("+x+")")+" = ?",b*x,M(b*x)+"."),GS(M("f("+x+")")+" = ?",v,M(v)+".")],
-traps:[TR(-x*x+b*x+c,"("+x+")² = "+x*x+", pas "+-x*x+" : les parenthèses comptent."),TR(x*x-b*x+c,"Attention au signe de "+b+" · ("+x+")."),TR(2*x+b*x+c,"x² n'est pas 2x.")]});};
+traps:[TR(-x*x+b*x+c,"Tu as gardé le signe « − » : le carré d'un nombre négatif est positif (les parenthèses comptent)."),TR(x*x-b*x+c,"Attention au signe de "+b+" · ("+x+")."),TR(2*x+b*x+c,"x² n'est pas 2x.")]});};
 const imagePuiss=()=>{const t=pk(["cube","inverse","carre"]);
 if(t==="cube"){const a=pk([2,3,-2,1/ 2]),x=pk([-2,-3,2,3]),v=a*x**3;if(a===1/ 2&&x%2)return null;
 return Qv("Soit "+M("f(x) = "+cx(a)+"x^3")+". Calcule "+M("f("+x+")")+".",v,M("f("+x+") = "+fT(a)+" \\cdot "+pT(x)+"^3 = "+fT(a)+" \\cdot "+pT(x**3)+" = "+fT(v))+".",
@@ -158,7 +158,7 @@ return Qv("Soit "+M("f(x) = "+cx(a)+"\\sqrt{x}"+sg(b))+". Calcule "+M("f("+x+")"
 const y=a*r+b;if(a<0||Math.abs(y)<2)return null;
 return Qv("Soit "+M("f(x) = "+cx(a)+"\\sqrt{x}"+sg(b))+". Quel nombre "+M("x")+" a pour image "+M(y)+" ?",r*r,
 M(cx(a)+"\\sqrt{x}"+sg(b)+" = "+y)+", "+M(cx(a)+"\\sqrt{x} = "+a*r)+", "+M("\\sqrt{x} = "+r)+", donc "+M("x = "+r+"^2 = "+r*r)+".",
-{ctx:"image-racine",guide:[GS("Isole la racine : "+M("\\sqrt{x}")+" = ?",r,M(r)+"."),GS("Quel nombre a pour racine carrée "+M(r)+" ? "+M("x")+" = ?",r*r,M(r+"^2 = "+r*r)+".")],traps:[TR(r,"Ça, c'est √x ; pour trouver x, élève ce nombre au carré."),TR(2*r,"Le nombre dont la racine vaut "+r+" est "+r+"², pas 2 · "+r+".")]});};
+{ctx:"image-racine",guide:[GS("Isole la racine : "+M("\\sqrt{x}")+" = ?",r,M(r)+"."),GS("Quel nombre a pour racine carrée "+M(r)+" ? "+M("x")+" = ?",r*r,M(r+"^2 = "+r*r)+".")],traps:[TR(r,"Ça, c'est \\(\\sqrt{x}\\) ; pour trouver \\(x\\), élève ce nombre au carré."),TR(2*r,"Le nombre dont la racine vaut "+r+" est "+r+"², pas 2 · "+r+".")]});};
 const antecedentFrac=()=>{const[p,q]=pk([[3,4],[2,3],[-3,4],[5,2],[-2,5],[4,3]]),a=p/ q,b=nz2(-6,6),x=pk([2,3,5,6,-1,-2,7]),y=a*x+b;
 if(Number.isInteger(r6(y))&&R.rand()<0.6||Number.isInteger(r6(x*p/ q))||Math.abs(y)<1e-9)return null;
 return Qv("Soit "+M("f(x) = "+lin(a,b))+". Complète le tableau : quel nombre "+M("x")+" a pour image "+M(fT(y))+" ?",x,
@@ -218,7 +218,7 @@ if(t==="lin"){a=nz2(-6,6);b=0;}else if(t==="aff"){a=nz2(-5,5);b=nz2(-9,9);}else 
 const asks=t==="lin"?["pente","image"]:["pente","b","image"],ask=pk(asks),k=pk([2,3,-2]),img=a*k+b,v=ask==="pente"?a:ask==="b"?b:img;
 const what=ask==="pente"?"sa pente (le coefficient de x)":ask==="b"?"son ordonnée à l'origine":"l'image de "+M(k);
 return Qv("Pour la fonction "+M("f : x \\mapsto "+lin(a,b,D))+", donne "+what+(den(v)>1&&!D?", sous forme de fraction.":"."),v,
-(b?"Fonction affine "+M("f(x) = ax + b"):"Fonction linéaire "+M("f(x) = ax"))+" avec "+M("a = "+(D?dT(a):fT(a)))+(b?" et "+M("b = "+(D?dT(b):fT(b))):"")+(ask==="image"?" ; "+M("f("+k+") = "+subL(a,b,k,D)+" = "+(D?dT(img):fT(img))):"")+".",
+(b?"Fonction affine "+M("\\(f(x) = ax + b\\)"):"Fonction linéaire "+M("f(x) = ax"))+" avec "+M("a = "+(D?dT(a):fT(a)))+(b?" et "+M("b = "+(D?dT(b):fT(b))):"")+(ask==="image"?" ; "+M("f("+k+") = "+subL(a,b,k,D)+" = "+(D?dT(img):fT(img))):"")+".",
 {ctx:"coef-expr",shownOk:ask!=="image",guide:[GS(ask==="pente"?"Le coefficient de "+M("x")+" ?":ask==="b"?"Le terme constant (sans x) ?":M(fT(a)+" \\cdot "+pT(k))+" = ?",ask==="image"?a*k:v,M(D?dT(ask==="image"?a*k:v):fT(ask==="image"?a*k:v))+".")].concat(ask==="image"?[GS(M("f("+k+")")+" = ?",img,M(D?dT(img):fT(img))+".")]:[]),
 traps:ask==="pente"?[TR(b,"Ça, c'est l'ordonnée à l'origine (le terme sans x)."),TR(-a,"Le signe fait partie du coefficient.")]:ask==="b"?[TR(a,"Ça, c'est la pente (le coefficient de x)."),TR(-b,"Le signe fait partie de l'ordonnée à l'origine.")]:[TR(a*k-b,"Attention au signe de b."),TR(a+k+b,"On multiplie a par "+k+"."),TR(a*k,"N'oublie pas b.")]});};
 const typeFonction=()=>{const L=[["constante",()=>{const b=nz2(-9,9),k=R.int(2,4);return[pk([fT(b),k+"(x "+sg(b)+") - "+k+"x"]),b];}],["linéaire",()=>{const a=nz2(-6,6);return[pk([a+"x","\\frac{x}{"+Math.abs(a)+"}","3(x + 2) - 6 + "+(a-3)+"x"].slice(0,a>=5?3:2)),a];}],
@@ -241,7 +241,7 @@ const f0Donne=()=>{const a=nz2(-5,5),b=nz2(-9,9),x1=pk([-4,-3,-2,2,3,5]),y1=a*x1
 return Qx("On considère une fonction affine "+M("f")+" telle que "+M("f(0) = "+b)+" et "+M("f("+x1+") = "+y1)+". Détermine l'expression de "+M("f(x)")+".",linP(a,b),
 M("f(0) = b = "+b)+". Pente "+M("a = \\frac{"+y1+" - "+pT(b)+"}{"+x1+" - 0} = \\frac{"+(y1-b)+"}{"+x1+"} = "+a)+". Donc "+M("f(x) = "+lin(a,b))+".",
 {ctx:"f0-donne",guide:[GS("Ordonnée à l'origine "+M("b = f(0)")+" ?",b,M(b)+"."),GS("Pente "+M("a = \\frac{f("+x1+") - f(0)}{"+x1+" - 0}")+" = ?",a,M(a)+"."),GX(M("f(x)")+" = ?",linP(a,b),M(lin(a,b))+".")],
-traps:[TX(linP(-a,b),"Pente : ("+y1+" − "+pT(b)+") ÷ ("+x1+" − 0) ; attention aux signes."),TX(linP(b,a),"b = f(0) est le terme constant, a multiplie x."),TX(linP(1/ a,b),"La pente est (différence des images) ÷ (différence des x).")]});};
+traps:[TX(linP(-a,b),"Pente : ("+y1+" − "+pT(b)+") ÷ ("+x1+" − 0) ; attention aux signes."),TX(linP(b,a),"\\(b = f(0)\\) est le terme constant, \\(a\\) multiplie \\(x\\)."),TX(linP(1/ a,b),"La pente est (différence des images) ÷ (différence des x).")]});};
 const deuxPoints=(fr)=>()=>{let a=null,b,x1,x2,y1,y2;
 for(let t=0;t<40&&a===null;t++){const X1=nz(-4,3),X2=X1+R.int(2,6);if(!X2)continue;let A,Y1;if(fr){const[p,q]=pk([[-2,5],[1,2],[-1,2],[3,4],[2,3],[-3,5]]);A=p/ q;if((X2-X1)%q)continue;Y1=nz(-8,8);}else{A=nz2(-5,5);Y1=nz(-9,9);}const Y2=r6(Y1+A*(X2-X1)),Bb=Y1-A*X1;
 if(Number.isInteger(Y2)&&Math.abs(Y2)<=20&&(fr?!Number.isInteger(r6(Bb))||R.rand()<0.3:Number.isInteger(r6(Bb)))&&Math.abs(Bb)>1e-9&&den(Bb)<=10){a=A;b=Bb;x1=X1;x2=X2;y1=Y1;y2=Y2;}}
@@ -249,7 +249,7 @@ if(a===null)return null;const nm=pk(["f","g","h"]);
 return Qx("On considère une fonction affine "+M(nm)+" telle que "+M(nm+"("+x1+") = "+y1)+" et "+M(nm+"("+x2+") = "+y2)+". Détermine l'expression de "+M(nm+"(x)")+(fr?" (fractions acceptées).":"."),linP(a,b),
 "Pente "+M("a = \\frac{"+y2+" - "+pT(y1)+"}{"+x2+" - "+pT(x1)+"} = \\frac{"+(y2-y1)+"}{"+(x2-x1)+"} = "+fT(a))+". Puis "+M(fT(a)+" \\cdot "+pT(x1)+" + b = "+y1)+", donc "+M("b = "+fT(b))+". "+M(nm+"(x) = "+lin(a,b))+".",
 {ctx:fr?"deux-points-frac":"deux-points",guide:[GS("Pente "+M("a = \\frac{"+y2+" - "+pT(y1)+"}{"+x2+" - "+pT(x1)+"}")+" = ?",a,M(fT(a))+"."),GS("Remplace par "+M("("+x1+" \\,;\\, "+y1+")")+" : "+M(fT(a)+" \\cdot "+pT(x1)+" + b = "+y1)+". "+M("b")+" = ?",b,M(fT(b))+"."),GX(M(nm+"(x)")+" = ?",linP(a,b),M(lin(a,b))+".")],
-traps:[TX(linP(1/ a,y1-x1/ a),"Pente = (différence des images) ÷ (différence des x), pas l'inverse."),TX(linP(a,y1+a*x1),"En calculant b, attention au signe : b = "+y1+" − "+fT(a)+" · "+pT(x1)+"."),TX(linP(-a,y1+a*x1),"Différences dans le même ordre en haut et en bas.")]});};
+traps:[TX(linP(1/ a,y1-x1/ a),"Pente = (différence des images) ÷ (différence des x), pas l'inverse."),TX(linP(a,y1+a*x1),"Tu t'es trompé de signe en calculant b : remplace x par l'abscisse du point avec son signe, entre parenthèses."),TX(linP(-a,y1+a*x1),"Différences dans le même ordre en haut et en bas.")]});};
 const exprGraphe=(fr)=>()=>{let p,q,b,x1,y1,a;
 for(let t=0;t<40;t++){[p,q]=fr?pk([[1,2],[-1,2],[2,3],[-2,3],[3,2],[-3,4],[1,3]]):pk([[2,1],[-2,1],[3,1],[-3,1],[1,2],[-1,2],[1,1],[-1,1]]);a=p/ q;
 if(fr){x1=R.int(-4,-1);y1=R.int(-3,3);b=y1-a*x1;if(!Number.isInteger(r6(b))&&Math.abs(y1+2*p)<=6&&x1+2*q<=6&&den(b)<=4)break;}else{b=nz2(-4,4);x1=0;y1=b;if(Math.abs(b+2*p)<=6)break;}a=null;}
@@ -271,9 +271,9 @@ const opts=sh([[S.A,ask==="a"],[S.B,ask==="b"],[S.X,false],[S.Y,false]]).map((o)
 return choose(S.t(a,b)+" Que représente le nombre "+M(dT(v))+" ?",opts,(ask==="a"?"C'est la pente : la variation pour une unité de plus ("+S.A+").":"C'est l'ordonnée à l'origine : la valeur au départ, pour 0 ("+S.B+")."),{ctx:"interpreter"});};
 const situationTableau=()=>{const t=R.int(0,2);
 if(t===0){const n=pk([8,10,12,15,20]),ask=R.rand()<0.5?"b":"n",v=ask==="b"?-360:180*(n-2);return Qv("Somme des angles d'un polygone : un triangle (3 côtés) a "+M("180^\\circ")+", un quadrilatère (4 côtés) "+M("360^\\circ")+", un pentagone (5 côtés) "+M("540^\\circ")+". La somme est une fonction affine du nombre "+M("n")+" de côtés : "+M("S(n) = an + b")+". "+(ask==="b"?"Que vaut "+M("b")+" ?":"Quelle est la somme des angles d'un polygone à "+n+" côtés (en degrés) ?"),v,
-"Chaque côté de plus ajoute "+M("180^\\circ")+" : "+M("a = 180")+". "+M("S(3) = 180 \\cdot 3 + b = 180")+", donc "+M("b = -360")+" : "+M("S(n) = 180n - 360")+(ask==="n"?" et "+M("S("+n+") = 180 \\cdot "+n+" - 360 = "+dT(v)):"")+".",{ctx:"situation-tableau",shownOk:ask==="b",guide:[GS("De combien augmente "+M("S(n)")+" quand "+M("n")+" augmente de 1 ?",180,M(180)+"."),GS(M("b = S(3) - 3a")+" = ?",-360,M("180 - 540 = -360")+".")].concat(ask==="n"?[GS(M("S("+n+")")+" = ?",v,M(dT(v))+".")]:[]),traps:ask==="b"?[TR(180,"Ça, c'est a."),TR(360,"Attention au signe : 180 − 540.")]:[TR(180*n,"N'oublie pas b = −360."),TR(180*(n-3),"S(n) = 180n − 360 = 180(n − 2).")]});}
+"Chaque côté de plus ajoute "+M("180^\\circ")+" : "+M("a = 180")+". "+M("S(3) = 180 \\cdot 3 + b = 180")+", donc "+M("b = -360")+" : "+M("S(n) = 180n - 360")+(ask==="n"?" et "+M("S("+n+") = 180 \\cdot "+n+" - 360 = "+dT(v)):"")+".",{ctx:"situation-tableau",shownOk:ask==="b",guide:[GS("De combien augmente "+M("S(n)")+" quand "+M("n")+" augmente de 1 ?",180,M(180)+"."),GS(M("b = S(3) - 3a")+" = ?",-360,M("180 - 540 = -360")+".")].concat(ask==="n"?[GS(M("S("+n+")")+" = ?",v,M(dT(v))+".")]:[]),traps:ask==="b"?[TR(180,"Ça, c'est a."),TR(360,"Attention au signe : 180 − 540.")]:[TR(180*n,"Tu as oublié l'ordonnée à l'origine b (la somme pour n = 0)."),TR(180*(n-3),"S(n) = 180n − 360 = 180(n − 2).")]});}
 if(t===1){const k=pk([3,4,5]),n=pk([12,15,20,25]),v=(k-1)*n+1;return Qv("Avec des allumettes, on forme une rangée de "+(k===3?"triangles":k===4?"carrés":"pentagones")+" collés les uns aux autres (un côté commun entre deux voisins). Il faut "+k+" allumettes pour 1 figure, "+(2*k-1)+" pour 2, "+(3*k-2)+" pour 3. Le nombre d'allumettes est une fonction affine "+M("A(n) = an + b")+" du nombre "+M("n")+" de figures. Combien faut-il d'allumettes pour "+n+" figures ?",v,
-"Chaque figure de plus ajoute "+M(k-1)+" allumettes (un côté est déjà là) : "+M("a = "+(k-1))+" ; "+M("A(1) = "+(k-1)+" + b = "+k)+", donc "+M("b = 1")+" et "+M("A("+n+") = "+(k-1)+" \\cdot "+n+" + 1 = "+v)+".",{ctx:"situation-tableau",guide:[GS("Accroissement "+M("a")+" d'une figure à la suivante ?",k-1,M(k-1)+"."),GS(M("b = A(1) - a")+" = ?",1,M("1")+"."),GS(M("A("+n+")")+" = ?",v,M(v)+".")],traps:[TR(k*n,"Les côtés communs ne se comptent qu'une fois : on ajoute "+(k-1)+" allumettes par figure."),TR((k-1)*n,"N'oublie pas b = 1 (la première allumette).")]});}
+"Chaque figure de plus ajoute "+M(k-1)+" allumettes (un côté est déjà là) : "+M("a = "+(k-1))+" ; "+M("A(1) = "+(k-1)+" + b = "+k)+", donc "+M("b = 1")+" et "+M("A("+n+") = "+(k-1)+" \\cdot "+n+" + 1 = "+v)+".",{ctx:"situation-tableau",guide:[GS("Accroissement "+M("a")+" d'une figure à la suivante ?",k-1,M(k-1)+"."),GS(M("b = A(1) - a")+" = ?",1,M("1")+"."),GS(M("A("+n+")")+" = ?",v,M(v)+".")],traps:[TR(k*n,"Les côtés communs ne se comptent qu'une fois : on ajoute "+(k-1)+" allumettes par figure."),TR((k-1)*n,"Tu as oublié l'ordonnée à l'origine b (la première allumette).")]});}
 const[n1,n2,p1,p2]=pk([[100,300,35,65],[200,500,46,82],[100,400,28,64]]),a=r6((p2-p1)/(n2-n1)),b=r6(p1-a*n1),ask=R.rand()<0.5?"a":"b";
 return Qv("Une imprimerie facture "+Q(p1,"CHF")+" pour "+n1+" cartes de visite et "+Q(p2,"CHF")+" pour "+n2+" cartes. Le prix est une fonction affine "+M("P(n) = an + b")+" du nombre de cartes. Que vaut "+M(ask)+" ("+(ask==="a"?"prix d'une carte, en CHF":"frais fixes, en CHF")+") ?",ask==="a"?a:b,
 M("a = \\frac{"+p2+" - "+p1+"}{"+n2+" - "+n1+"} = "+dT(a))+" CHF par carte ; "+M("b = "+p1+" - "+dT(a)+" \\cdot "+n1+" = "+dT(b))+" CHF de frais fixes.",{ctx:"situation-tableau",guide:[GS("Pente "+M("a")+" (CHF par carte) ?",a,M(dT(a))+"."),GS("Frais fixes "+M("b")+" ?",b,M(dT(b))+".")][ask==="a"?"reverse":"slice"](),traps:ask==="a"?[TR(r6(p1/ n1),"Il y a des frais fixes : le prix n'est pas proportionnel au nombre de cartes."),TR(b,"Ça, c'est b.")]:[TR(p1,"b est le prix pour 0 carte."),TR(r6(p1+a*n1),"b = P("+n1+") − a · "+n1+".")]});};
@@ -315,7 +315,7 @@ return Qs("On donne la représentation graphique d'une fonction "+M("f")+". Quel
 "On part de "+M(y)+" sur l'axe vertical : la droite horizontale coupe la courbe en deux points, d'abscisses "+M(s[0])+" et "+M(s[1])+". Pré-images : "+M(s[0])+" et "+M(s[1])+".",
 {ctx:"antecedents-lus",fig:PL([{f:P.f}]),guide:[GS("Repère "+M(y)+" sur l'axe VERTICAL et va horizontalement jusqu'à la courbe : abscisse du point de gauche ?",s[0],M(s[0])+"."),GS("Et du point de droite ?",s[1],M(s[1])+".")].concat([{ask:"Pré-images ?",spec:{kind:"set",values:s},sol:M(s[0])+" et "+M(s[1])+"."}]),
 traps:[TS([s[1]],"Il y a deux points d'intersection : deux pré-images."),TS([P.f(y)].filter(isFinite),"Ça, c'est l'image de "+y+". On part de l'axe vertical.")]});};
-const TYPES=["constante","linéaire","affine (non linéaire)","quadratique","puissance 3 (x³)"];
+const TYPES=["constante","linéaire","affine (non linéaire)","quadratique","puissance 3 (\\(x^3\\))"];
 const typeGraphe=()=>{const k=R.int(0,4),c=pk([2,-3,3]),a=pk([2,-1.5,0.5,-2]),b=nz2(-3,3),s=pk([1,-1,0.5]),h=R.int(-2,2),K=R.int(-3,2),q3=pk([2,4]);
 const F=[(x)=>c,(x)=>a*x,(x)=>a*x+b,(x)=>s*(x-h)**2+K,(x)=>x**3/ q3][k];
 return choose("De quel type est la fonction représentée ?",TYPES.map((x,i)=>[x,i===k,["droite horizontale : f(x) ne dépend pas de x.","droite qui passe par l'origine.","droite qui ne passe pas par l'origine.","courbe en U (parabole), symétrique.","courbe qui monte, aplatie près de l'origine, sans symétrie axiale."][i]]),
@@ -332,13 +332,13 @@ if(sommet)return Qv("On donne la représentation graphique d'une fonction "+M("f
 "Une droite horizontale coupe la parabole en deux points, sauf au niveau du sommet "+pt("S",P.h,P.k)+" : seul "+M(P.k)+" a une seule pré-image ("+M(P.h)+").",
 {ctx:"nb-antecedents",fig:PL([{f:P.f}]),guide:[GS("Coordonnée verticale (ordonnée) du sommet de la courbe ?",P.k,M(P.k)+".")],traps:[TR(P.h,"Ça, c'est la pré-image (l'abscisse du sommet). On demande l'image."),TR(-P.k,"Le sommet est "+(P.k<0?"sous":"au-dessus de")+" l'axe horizontal.")]});
 const y=R.int(-5,5),n=y===P.k?1:(y-P.k)*P.s>0?2:0;if(y===P.k||Math.abs(y)<1)return null;
-return choose("On donne la représentation graphique d'une fonction "+M("f")+". Combien le nombre "+M(y)+" a-t-il de pré-images par "+M("f")+" ?",[["aucune",n===0,"la droite horizontale y = "+y+" coupe la courbe."],["une seule",n===1,"une seule pré-image seulement au niveau du sommet."],["deux",n===2,"la droite horizontale y = "+y+" ne coupe pas la courbe."]],
+return choose("On donne la représentation graphique d'une fonction "+M("f")+". Combien le nombre "+M(y)+" a-t-il de pré-images par "+M("f")+" ?",[["aucune",n===0,"la droite horizontale "+M("y = "+y)+" coupe la courbe."],["une seule",n===1,"une seule pré-image seulement au niveau du sommet."],["deux",n===2,"la droite horizontale "+M("y = "+y)+" ne coupe pas la courbe."]],
 "On trace la droite horizontale "+M("y = "+y)+" : elle "+(n===2?"coupe la courbe en deux points : deux pré-images.":"ne coupe pas la courbe (le sommet est à la hauteur "+M(P.k)+") : aucune pré-image."),{ctx:"nb-antecedents",fig:PL([{f:P.f}]),guide:[GS("Hauteur (ordonnée) du sommet de la courbe ?",P.k,M(P.k)+".")]});};
 const eqKLue=()=>{const P=parab(),d=pk([1,2,3]),y=P.f(P.h+d);if(!Number.isInteger(y)||Math.abs(y)>5||Math.abs(P.h+d)>5||Math.abs(P.h-d)>5||(P.h-d)*(P.h+d)===0)return null;const s=[P.h-d,P.h+d];
 return Qs("Résous graphiquement l'équation "+M("f(x) = "+y)+", où "+M("f")+" est la fonction représentée. Écris les solutions séparées par « ; ».",s,
 "On trace la droite horizontale "+M("y = "+y)+" et on lit les abscisses des points d'intersection avec la courbe : "+M("x = "+s[0])+" ou "+M("x = "+s[1])+".",
 {ctx:"eq-k-lue",fig:PL([{f:P.f}]),guide:[GS("Trace (de tête) la droite horizontale "+M("y = "+y)+". Abscisse du point d'intersection de gauche ?",s[0],M(s[0])+"."),GS("Et de droite ?",s[1],M(s[1])+".")].concat([{ask:"Solutions ?",spec:{kind:"set",values:s},sol:M(s[0])+" ; "+M(s[1])+"."}]),
-traps:[TS([s[0]],"La droite coupe la courbe deux fois : deux solutions."),TS([P.f(y)].filter(isFinite),"On cherche les x tels que f(x) = "+y+" : on part de l'axe vertical.")]});};
+traps:[TS([s[0]],"La droite coupe la courbe deux fois : deux solutions."),TS([P.f(y)].filter(isFinite),"On cherche les "+M("x")+" tels que "+M("f(x) = "+y)+" : on part de l'axe vertical.")]});};
 const SITL=[
 {c:"benefice",to:8,t:"Le bénéfice (en milliers de CHF) d'un petit atelier dépend du nombre "+M("x")+" de centaines d'objets fabriqués par mois, selon "+M("B(x) = -x^2 + 8x - 7")+" (représenté ci-dessous).",f:(x)=>-x*x+8*x-7,xr:[-1,9],yr:[-8,10],
 Q:[["Pour combien de centaines d'objets le bénéfice est-il maximal ?",4,"le sommet de la courbe est au-dessus de x = 4.",[[9,"Ça, c'est le bénéfice maximal (ordonnée du sommet)."]]],["Quel est le bénéfice maximal (en milliers de CHF) ?",9,"le sommet est à la hauteur 9.",[[4,"Ça, c'est le nombre d'objets (abscisse du sommet)."]]],["Le bénéfice est nul pour 1 et pour un autre nombre de centaines d'objets : lequel ?",7,"la courbe recoupe l'axe horizontal en x = 7.",[[-7,"Ça, c'est B(0) : le bénéfice sans rien fabriquer."],[1,"On demande l'autre nombre."]]]]},
@@ -372,11 +372,11 @@ const q=cyl?"Un solide est formé d'un cylindre surmonté d'un cône de même ba
 const B=cyl?"\\pi r^2":String(l*w);
 return Qv(q,x,"Hauteur de la "+(cyl?"partie conique":"pyramide")+" : "+M(H+" - x")+". "+M(B+" \\cdot x = \\frac{"+B+" \\cdot ("+H+" - x)}{3}")+" ⟺ "+M("3x = "+H+" - x")+" ⟺ "+M("4x = "+H)+" ⟺ "+M("x = "+dT(x))+" cm.",
 {ctx:"volumes-egaux",guide:[GS("Hauteur de la "+(cyl?"partie conique":"pyramide")+" pour "+M("x = 1")+" ?",H-1,M(H+" - 1 = "+(H-1))+" (en général "+M(H+" - x")+")."),GS("Écris l'égalité des deux volumes et simplifie-la (plus de fraction ni d'aire de base). Les "+M("x")+" regroupés à gauche, quel est leur coefficient ?",4,M(B+" \\cdot x = \\frac{"+B+"("+H+" - x)}{3}")+" ; on simplifie par l'aire de la base et on multiplie par 3 : "+M("3x = "+H+" - x")+", soit "+M("4x = "+H)+"."),GS(M("x")+" = ?",x,M("x = "+dT(x))+" cm.")],
-traps:[TR(H/ 2,"Les volumes ne sont pas égaux à mi-hauteur : le volume "+(cyl?"d'un cône":"d'une pyramide")+" est divisé par 3."),TR(H/ 3,"3x = "+H+" − x : le x de droite passe à gauche."),TR(3*H/ 4,"x est la hauteur du "+(cyl?"cylindre":"parallélépipède")+", la plus petite partie.")]});};
+traps:[TR(H/ 2,"Les volumes ne sont pas égaux à mi-hauteur : le volume "+(cyl?"d'un cône":"d'une pyramide")+" est divisé par 3."),TR(H/ 3,M("3x = "+H+" - x")+" : le "+M("x")+" de droite passe à gauche."),TR(3*H/ 4,"x est la hauteur du "+(cyl?"cylindre":"parallélépipède")+", la plus petite partie.")]});};
 const typeTableau=()=>{const k=R.int(0,3),xs=pk([[-2,0,1,3],[-1,0,2,4],[-3,-1,0,2]]),a=nz2(-3,3),b=nz2(-4,4),c=nz2(-3,3);
 const F=[(x)=>a*x,(x)=>a*x+b,(x)=>x*x+c,(x)=>x**3][k],ys=xs.map(F);
-return choose("Ce tableau de valeurs est celui d'une fonction. De quel type est-elle ? "+tab(xs,ys),[["linéaire",k===0,"f(0) ≠ 0 ou les images ne sont pas proportionnelles."],["affine (non linéaire)",k===1,k===0?"regarde f(0) : une fonction affine non linéaire a f(0) ≠ 0.":"les accroissements ne sont pas proportionnels aux écarts de x."],["quadratique (x² + c)",k===2,"les images ne sont pas symétriques (f(−x) ≠ f(x))."],["puissance 3 (x³)",k===3,"compare f("+xs[3]+") à "+xs[3]+"³ = "+xs[3]**3+"."]],
-["Images proportionnelles à x (f(0) = 0) : linéaire "+M("f(x) = "+a+"x")+".","Accroissement constant de "+M(a)+" par unité, "+M("f(0) = "+b)+" : affine "+M("f(x) = "+lin(a,b))+".","Les images ne sont pas proportionnelles et "+M("f(x) - f(0) = x^2")+" : quadratique "+M("f(x) = "+quad(0,c))+".",M("f(x) = x^3")+" : puissance 3."][k],{ctx:"type-tableau"});};
+return choose("Ce tableau de valeurs est celui d'une fonction. De quel type est-elle ? "+tab(xs,ys),[["linéaire",k===0,"\\(f(0) \\ne 0\\) ou les images ne sont pas proportionnelles."],["affine (non linéaire)",k===1,k===0?"regarde \\(f(0)\\) : une fonction affine non linéaire a \\(f(0) \\ne 0\\).":"les accroissements ne sont pas proportionnels aux écarts de \\(x\\)."],["quadratique (\\(x^2 + c\\))",k===2,"les images ne sont pas symétriques (\\(f(-x) \\ne f(x)\\))."],["puissance 3 (\\(x^3\\))",k===3,"compare "+M("f("+xs[3]+")")+" à "+M(xs[3]+"^3 = "+xs[3]**3)+"."]],
+["Images proportionnelles à \\(x\\) (\\(f(0) = 0\\)) : linéaire "+M("f(x) = "+a+"x")+".","Accroissement constant de "+M(a)+" par unité, "+M("f(0) = "+b)+" : affine "+M("f(x) = "+lin(a,b))+".","Les images ne sont pas proportionnelles et "+M("f(x) - f(0) = x^2")+" : quadratique "+M("f(x) = "+quad(0,c))+".",M("f(x) = x^3")+" : puissance 3."][k],{ctx:"type-tableau"});};
 
 
 
@@ -401,25 +401,25 @@ const antecedentPuiss=()=>{const a=pk([2,3,5,-2]),r=pk([2,3,4,5]),y=a*r*r;
 return Qs("Soit "+M("f(x) = "+cx(a)+"x^2")+". On veut placer sur la courbe tous les points d'ordonnée "+M(y)+". Quels nombres "+M("x")+" ont pour image "+M(y)+" ? Écris-les séparés par « ; ».",[-r,r],
 M(cx(a)+"x^2 = "+y)+", donc "+M("x^2 = "+y+" \\div "+pT(a)+" = "+r*r)+" : "+M("x = "+r)+" ou "+M("x = -"+r)+" (la parabole est symétrique par rapport à l'axe vertical).",
 {ctx:"antecedent-puiss",guide:[GS("Divise par "+M(fT(a))+" : "+M("x^2")+" = ?",r*r,M(r*r)+"."),GS("Un nombre positif dont le carré vaut "+M(r*r)+" ?",r,M(r)+" ; et son opposé "+M(-r)+" convient aussi.")],
-traps:[TS([r],"Il y a DEUX nombres : "+r+" et −"+r+" ont le même carré."),TS([y/ a/ 2,-y/ a/ 2],"x² n'est pas 2x : cherche un nombre dont le CARRÉ vaut "+r*r+".")]});};
+traps:[TS([r],"Tu n'as donné qu'un nombre : il y en a DEUX, un nombre et son opposé ont le même carré."),TS([y/ a/ 2,-y/ a/ 2],"x² n'est pas 2x : cherche un nombre dont le CARRÉ vaut "+r*r+".")]});};
 const coefPuiss=()=>{for(let t=0;t<30;t++){const inv=R.rand()<0.5,a=inv?pk([6,12,-12,18,-24]):pk([2,3,-2,1/ 2]),x0=inv?pk([2,3,4,-3]):pk([2,-2,3]),y0=inv?a/ x0:a*x0*x0,x1=inv?pk([-6,8,-4,6].filter((x)=>x!==x0)):pk([4,-4,5,-1].filter((x)=>x!==x0&&x!==-x0)),v=inv?a/ x1:a*x1*x1;
 if(!Number.isInteger(y0)||den(v)>4||Math.abs(v)<0.5)continue;
 return Qv("La courbe d'une fonction "+(inv?M("f(x) = \\frac{a}{x}"):M("f(x) = ax^2"))+" passe par le point "+pt("P",x0,y0)+". Calcule "+M("f("+x1+")")+".",v,
 "Plan : trouver "+M("a")+" avec le point, puis calculer l'image. "+(inv?M(y0+" = \\frac{a}{"+x0+"}")+", donc "+M("a = "+y0+" \\cdot "+pT(x0)+" = "+a)+" ; "+M("f("+x1+") = \\frac{"+a+"}{"+x1+"} = "+fT(v)):M(y0+" = a \\cdot "+pT(x0)+"^2 = "+x0*x0+"a")+", donc "+M("a = "+fT(a))+" ; "+M("f("+x1+") = "+fT(a)+" \\cdot "+pP(x1)+"^2 = "+fT(v)))+".",
 {ctx:"coef-puiss",guide:[GS("Plan : remplace les coordonnées de "+M("P")+" pour trouver "+M("a")+". "+M("a")+" = ?",a,M("a = "+fT(a))+"."),GS(M("f("+x1+")")+" = ?",v,M(fT(v))+".")],
-traps:[TR(inv?y0/ x0:y0/ x0,inv?"a/x = y donne a = y · x (on multiplie).":"x² : on divise par "+x0*x0+", pas par "+x0+"."),TR(a,"Ça, c'est a ; on demande f("+x1+")."),TR(inv?a*x1:a*x1,"Applique la bonne fonction : "+(inv?"a ÷ x":"a · x²")+".")]});}
+traps:[TR(inv?y0/ x0:y0/ x0,inv?"\\(\\frac{a}{x} = y\\) donne \\(a = y \\cdot x\\) (on multiplie).":M("x^2")+" : on divise par "+x0*x0+", pas par "+x0+"."),TR(a,"Ça, c'est "+M("a")+" ; on demande "+M("f("+x1+")")+"."),TR(inv?a*x1:a*x1,"Applique la bonne fonction : "+M(inv?"a \\div x":"a \\cdot x^2")+".")]});}
 return null;};
 const puissRapport=()=>{const[ex,k,nm,e]=pk([["ax^2",2,"carré",2],["ax^2",3,"carré",2],["ax^3",2,"cube",3],["ax^3",3,"cube",3]]),x0=pk([1,2]),y0=pk([3,5,6,7,-4])*(e===3?1:1),x1=x0*k,v=y0*k**e;
 return Qv("Pour une fonction "+M("f(x) = "+ex)+" ("+M("a")+" inconnu), le tableau de valeurs commence par "+M("f("+x0+") = "+y0)+". Sans calculer "+M("a")+", trouve "+M("f("+x1+")")+".",v,
 "Plan : "+M("x")+" est multiplié par "+M(k)+" ; avec "+M("x^"+e)+", l'image est multipliée par "+M(k+"^"+e+" = "+k**e)+". "+M("f("+x1+") = "+y0+" \\cdot "+k**e+" = "+v)+". (Contrôle : "+M("a = "+fT(y0/ x0**e))+".)",
 {ctx:"puiss-rapport",guide:[GS("Plan : par combien "+M("x")+" est-il multiplié ?",k,M(x1+" \\div "+x0+" = "+k)+"."),GS("Par combien "+M("x^"+e)+" est-il alors multiplié ?",k**e,M(k+"^"+e+" = "+k**e)+"."),GS(M("f("+x1+")")+" = ?",v,M(v)+".")],
-traps:[TR(y0*k,"La fonction n'est pas linéaire : x"+"²³"[e-2]+" est multiplié par "+k+"²³"[e-2]+"."),TR(y0*k*e,"C'est une puissance : "+k+"²³"[e-2]+" = "+k**e+", pas "+k+" · "+e+"."),TR(y0+(x1-x0),"Une fonction "+nm+" n'augmente pas d'une quantité fixe.")]});};
+traps:[TR(y0*k,"La fonction n'est pas linéaire : "+M("x^"+e)+" est multiplié par "+M(k+"^"+e)+"."),TR(y0*k*e,"C'est une puissance : "+M(k+"^"+e+" = "+k**e)+", pas "+M(k+" \\cdot "+e)+"."),TR(y0+(x1-x0),"Une fonction "+nm+" n'augmente pas d'une quantité fixe.")]});};
 
 const racineDec=()=>{const r=pk([1.2,1.5,0.8,2.5,0.7,1.1,3.5]),a=pk([1,2,-1]),b=pk([0,1,-2,3]),x=r6(r*r),v=r6(a*r+b);
 return Qv("Pour tracer la courbe de "+M("f(x) = "+(a===1?"":a===-1?"-":a)+"\\sqrt{x}"+(b?sg(b):""))+", on calcule une image de plus. Calcule "+M("f("+dT(x)+")")+" sans calculatrice.",v,
 M("\\sqrt{"+dT(x)+"} = "+dT(r))+" car "+M(dT(r)+"^2 = "+dT(x))+" ; "+M("f("+dT(x)+") = "+(a===1?"":a===-1?"-":a+" \\cdot ")+dT(r)+(b?sg(b):"")+" = "+dT(v))+".",
 {ctx:"racine-dec",guide:[GS("Quel nombre décimal a pour carré "+M(dT(x))+" ? ("+M("\\sqrt{"+dT(x)+"}")+")",r,M(dT(r)+"^2 = "+dT(x))+"."),GS(M("f("+dT(x)+")")+" = ?",v,M(dT(v))+".")],
-traps:[TR(r6(a*x/ 2+b),"La racine carrée n'est pas la moitié."),TR(r6(a*r*10+b),"Attention à la virgule : "+dT(r)+"² = "+dT(x)+"."),TR(r6(a*x+b),"N'oublie pas la racine carrée.")]});};
+traps:[TR(r6(a*x/ 2+b),"La racine carrée n'est pas la moitié."),TR(r6(a*r*10+b),"Attention à la virgule : vérifie en élevant ta réponse au carré."),TR(r6(a*x+b),"N'oublie pas la racine carrée.")]});};
 const pointParabole=()=>{for(let t=0;t<30;t++){const a=pk([2,-2,3,-1]),b=nz2(-5,5),c=nz(-6,6),x=pk([-3,-2,-1,2,3]),v=a*x*x+b*x+c;if(Math.abs(v)<2||Math.abs(v)>40)continue;
 const ex=cx(a)+"x^2"+(b<0?" - "+(b===-1?"":-b):" + "+(b===1?"":b))+"x"+sg(c);
 return Qv("On trace la parabole "+M("y = "+ex)+" avec un tableau de valeurs. Le point "+M("Q("+x+" \\,;\\, k)")+" est sur la parabole. Que vaut "+M("k")+" ?",v,
@@ -454,7 +454,7 @@ traps:[TR(V0-d*x,"Ça, c'est la quantité restante au bout de "+x+" "+uns+"."),T
 return null;};
 
 const ordLue=()=>{const a=pk([2,-2,1,-1,3,1/ 2,-1/ 2]),b=nz2(-4,4),q=den(a);
-return Qv("La droite représente une fonction affine "+M("f(x) = ax + b")+". Lis son ordonnée à l'origine "+M("b")+".",b,
+return Qv("La droite représente une fonction affine "+M("\\(f(x) = ax + b\\)")+". Lis son ordonnée à l'origine "+M("b")+".",b,
 "La droite coupe l'axe vertical au point "+pt("",0,b)+" : "+M("b = f(0) = "+b)+".",
 {ctx:"ordonnee-lue",fig:PL([{f:(x)=>a*x+b}]),guide:[GS("À quelle hauteur la droite coupe-t-elle l'axe VERTICAL ?",b,M(b)+".")],
 traps:[TR(-b/ a,"Ça, c'est l'abscisse du point où la droite coupe l'axe horizontal."),TR(a,"Ça, c'est la pente."),TR(-b,"Le point est "+(b<0?"sous":"au-dessus de")+" l'axe horizontal.")]});};
@@ -492,7 +492,7 @@ const memeImage=()=>{const k=pk([2,3,4,5,6,-2,-3,-4]),c=pk([0,0,1,-2,3]),q2="x^2
 return Qs("On donne "+M("f(x) = "+q2)+" et "+M("g(x) = "+l)+". Pour quels nombres "+M("x")+" les deux fonctions ont-elles la même image ? Écris-les séparés par « ; ».",[0,k],
 M(q2+" = "+l)+(c?" donne "+M("x^2 = "+cx(k)+"x"):"")+", soit "+M("x^2 - "+(k<0?"("+k+")":k)+"x = 0")+", "+M("x(x "+(k<0?"+ "+-k:"- "+k)+") = 0")+" : "+M("x = 0")+" ou "+M("x = "+k)+".",
 {ctx:"meme-image",guide:[GS("On écrit "+M("f(x) = g(x)")+" et on ramène tout d'un côté : "+M("x^2 - "+(k<0?"("+k+")":k)+"x = 0")+". Mets "+M("x")+" en évidence : "+M("x(x - \\ldots) = 0")+". Que vaut « … » ?",k,M(k)+"."),GS("Une solution est "+M("0")+". L'autre ?",k,M("x = "+k)+".")],
-traps:[TS([k],"Tu as divisé par x : tu perds la solution x = 0 (vérifie : f(0) = g(0))."),TS([0,-k],"Vérifie le signe : x − k = 0 donne x = k.")]});};
+traps:[TS([k],"Tu as divisé par \\(x\\) : tu perds la solution \\(x = 0\\) (vérifie : \\(f(0) = g(0)\\))."),TS([0,-k],"Vérifie le signe : \\(x - k = 0\\) donne \\(x = k\\).")]});};
 add("repere",1,[surCourbe,ordonneePoint,pointTableau,sommetLu]);
 add("repere",2,[abscissePoint,intrus,coupeAxes,ordonneeDec]);
 add("repere",3,[paramPoint,sommetTableau,interCalc,interLuPair]);
@@ -502,8 +502,9 @@ add("tabval",3,[autreAntecedent,exprTableau,pourcent,imageQuadFrac,coefPuiss,pui
 add("affine",1,[coefExpr,typeFonction,tracePente,penteLue,penteSens,interpChoix,ordLue,exprChoix]);
 add("affine",2,[f0Donne,deuxPoints(false),exprGraphe(false),interpreter,situationTableau]);
 add("affine",3,[deuxPoints(true),exprGraphe(true),situation2pts,tarifsEgal,vidange,exprGraphePb]);
-add("fctlec",1,[imageLue,imageDroite,typeGraphe,interLue]);
-add("fctlec",2,[nbAntecedents,eqKLue,situationLecture,antecedentsLus,typeTableau]);
+const antLu1=()=>{const q=antecedentsLus();if(q)q.guide=[q.guide[0],q.guide[2]];return q;};
+add("fctlec",1,[imageLue,imageDroite,typeGraphe,interLue,antLu1]);
+add("fctlec",2,[nbAntecedents,eqKLue,situationLecture,typeTableau]);
 add("fctlec",3,[eqGraphVerif,tarifs3,volumesEgaux,memeImage]);
 const T11={
 repere:[
@@ -596,7 +597,7 @@ indicesForme("fctlec",{
 "nb-antecedents":"Trace la droite horizontale à la hauteur demandée et compte ses points de rencontre avec la courbe.",
 "situation-lecture":"Repère sur l'axe horizontal la distance demandée, puis lis la hauteur sur la courbe.",
 "antecedents-lus":"Les pré-images se lisent en partant de l'axe vertical : va horizontalement jusqu'à la courbe, puis lis les abscisses.",
-"meme-image":"Écris f(x) = g(x), ramène tout d'un côté et factorise.",
+"meme-image":"Écris \\(f(x) = g(x)\\), ramène tout d'un côté et factorise.",
 "volumes-egaux":"Écris le volume du cylindre et celui du cône avec x (la hauteur du cône est le reste de la hauteur totale), puis égale-les.",
 "eq-graph-verif":"Résous l'équation : rassemble les x d'un côté (multiplie d'abord pour enlever la fraction).",
 "tarifs":"Écris le prix de chaque formule en fonction de la quantité, puis cherche quand ils sont égaux.",

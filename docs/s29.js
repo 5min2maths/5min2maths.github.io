@@ -24,6 +24,8 @@ indicesForme("thales",{
 "etang":"Calcule d'abord AB, puis le rapport entre le grand et le petit triangle.",
 "cfg-texte":"Fais un croquis : le sommet commun est le premier point cité ; calcule la longueur totale de son côté, puis le rapport grand ÷ petit.",
 "cfg-trapeze":"Les bases parallèles et les diagonales forment un papillon de sommet O : le rapport des bases donne OC.",
+"visee-piquet":"Trace l'horizontale au niveau des yeux : le sommet commun des deux triangles est l'œil, pas le pied de l'observateur.",
+"chambre-noire":"Les rayons se croisent dans le trou : c'est un papillon. Mets d'abord les deux hauteurs dans la même unité.",
 "cfg-perimetre":"Le petit triangle est une réduction du grand : tous ses côtés, donc son périmètre, sont multipliés par le même rapport.",
 "puits":"Fais un croquis : la ligne de visée forme deux triangles rectangles semblables (œil–bord et bord–fond du puits).",
 },{des:11});

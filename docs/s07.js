@@ -43,12 +43,12 @@ VA("pyth",2,[10],
 return QV("Une tyrolienne relie le sommet de deux poteaux verticaux, de "+M(h1+"\\ \\text{m}")+" et "+M(h2+"\\ \\text{m}")+" de haut, plantés à "+M(D0+"\\ \\text{m}")+" l'un de l'autre sur un sol horizontal. Quelle est la longueur du câble, supposé bien tendu (en m) ?",C,
 "La différence de hauteur vaut "+M(h1+" - "+h2+" = "+d)+" m. Le câble est l'hypoténuse d'un triangle rectangle de cathètes "+M(D0)+" m et "+M(d)+" m : "+M("L^2 = "+D0+"^2 + "+d+"^2 = "+C*C)+", donc "+M("L = "+C)+" m.",
 {ctx:"tyrolienne",fig:figPoteaux(h1,h2,D0),guide:[GS("Différence de hauteur entre les deux sommets (en m) ?",d,M(h1+" - "+h2+" = "+d)+" m."),GS("Triangle rectangle : "+M(D0+"^2 + "+d+"^2")+" = ?",C*C,M(D0*D0+" + "+d*d+" = "+C*C)+"."),GS("Longueur du câble ?",C,M("\\sqrt{"+C*C+"} = "+C)+" m.")],
-traps:[TRAP(Math.sqrt(D0*D0+h1*h1),"Le câble ne descend pas jusqu'au sol : la cathète verticale est la différence des hauteurs, "+M(d)+" m."),TRAP(D0+d,"On additionne les carrés, puis on prend la racine."),TRAP(C*C,"C'est "+M("L^2")+".")]});},
+traps:[TRAP(Math.sqrt(D0*D0+h1*h1),"Tu as pris la hauteur d'un seul poteau : le câble ne descend pas jusqu'au sol, la cathète verticale est la différence des hauteurs."),TRAP(D0+d,"On additionne les carrés, puis on prend la racine."),TRAP(C*C,"C'est "+M("L^2")+".")]});},
 ()=>{const L=pk([5,6,7.5,8,10]),h=pk([24,30,36,40,45].filter((v)=>v<=8*L)),H=h/ 100,x=Math.sqrt(L*L-H*H);
-return QV("Une rampe d'accès pour fauteuils roulants mesure "+M(D(L)+"\\ \\text{m}")+" de long (la pente) et permet de monter de "+M(h+"\\ \\text{cm}")+". Quelle longueur occupe-t-elle au sol, horizontalement (en m, arrondie au centième) ?",x,
-"La rampe est l'hypoténuse ; la hauteur "+M(h+"\\ \\text{cm} = "+D(H)+"\\ \\text{m}")+" et la longueur au sol sont les cathètes : "+M("x^2 = "+D(L)+"^2 - "+D(H)+"^2 = "+D(L*L)+" - "+D(H*H)+" = "+D(L*L-H*H))+", donc "+M("x \\approx "+A(x,0.01))+" m.",
-{round:0.01,ctx:"rampe-sol",guide:[GS("La hauteur en mètres ?",H,M(h+"\\ \\text{cm} = "+D(H))+" m."),GS("La rampe est l'hypoténuse : on soustrait. "+M(D(L)+"^2 - "+D(H)+"^2")+" = ?",r6(L*L-H*H),M(D(L*L-H*H))+"."),GS("Longueur au sol (au centième) ?",x,M("\\approx "+A(x,0.01))+" m.",0.01)],
-traps:[TRAP(Math.sqrt(L*L+H*H),"La rampe est l'hypoténuse (le plus grand côté) : pour une cathète, on soustrait les carrés."),TRAP(L-H,"On soustrait les carrés, pas les longueurs."),TRAP(L*L-H*H,"C'est "+M("x^2")+" : prends la racine.")]});},
+return QV("Une rampe d'accès pour fauteuils roulants mesure "+M(D(L)+"\\ \\text{m}")+" de long (la pente) et permet de monter de "+M(h+"\\ \\text{cm}")+". Quelle longueur occupe-t-elle au sol, horizontalement (en cm, au mm près) ?",100*x,
+"La rampe est l'hypoténuse ; la hauteur "+M(h+"\\ \\text{cm} = "+D(H)+"\\ \\text{m}")+" et la longueur au sol sont les cathètes : "+M("x^2 = "+D(L)+"^2 - "+D(H)+"^2 = "+D(L*L)+" - "+D(H*H)+" = "+D(L*L-H*H))+", donc "+M("x \\approx "+A(100*x,0.1))+" cm.",
+{round:0.1,ctx:"rampe-sol",guide:[GS("La hauteur en mètres ?",H,M(h+"\\ \\text{cm} = "+D(H))+" m."),GS("La rampe est l'hypoténuse : on soustrait. "+M(D(L)+"^2 - "+D(H)+"^2")+" = ?",r6(L*L-H*H),M(D(L*L-H*H))+"."),GS("Longueur au sol (en cm, au mm près) ?",100*x,M("\\approx "+A(100*x,0.1))+" cm.",0.1)],
+traps:[TRAP(100*Math.sqrt(L*L+H*H),"La rampe est l'hypoténuse (le plus grand côté) : pour une cathète, on soustrait les carrés."),TRAP(100*(L-H),"On soustrait les carrés, pas les longueurs.")]});},
 );
 
 VA("pyth",3,[10],

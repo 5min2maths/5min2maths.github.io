@@ -51,7 +51,7 @@ return QN("Calcule le quotient de la somme de "+M(a)+" et "+M(b)+" par "+M(c)+".
 2:[
 ()=>{const a=R.int(3,9),b=R.int(3,9),e=R.int(2,6),c=e*R.int(2,5),v=a*b-c/ e;
 return QN("Calcule la différence entre le produit de "+M(a)+" par "+M(b)+" et le quotient de "+M(c)+" par "+M(e)+".",v,M(a+" \\cdot "+b+" - "+c+" : "+e+" = "+a*b+" - "+c/ e+" = "+v)+".",
-{ctx:"diff-prod-quot",guide:[GS("Le produit ?",a*b,M(a*b)+"."),GS("Le quotient ?",c/ e,M(c/ e)+"."),GS("La différence ?",v,M(v)+".")],traps:[TR(c/ e-a*b,"« La différence entre A et B » : A − B, dans cet ordre.")]});},
+{ctx:"diff-prod-quot",guide:[GS("Le produit ?",a*b,M(a*b)+"."),GS("Le quotient ?",c/ e,M(c/ e)+"."),GS("La différence ?",v,M(v)+".")],traps:[TR(c/ e-a*b,"« La différence entre \\(A\\) et \\(B\\) » : \\(A - B\\), dans cet ordre.")]});},
 ()=>{const a=2*R.int(2,6),b=R.int(2,9),c=R.int(2,9),v=(a*(b+c))/ 2;
 return QN("Calcule la moitié du produit de "+M(a)+" par la somme de "+M(b)+" et "+M(c)+".",v,M("\\frac{"+a+" \\cdot ("+b+" + "+c+")}{2} = \\frac{"+a*(b+c)+"}{2} = "+v)+".",
 {ctx:"moitie-produit",guide:[GS("La somme ?",b+c,M(b+c)+"."),GS("Le produit par "+M(a)+" ?",a*(b+c),M(a*(b+c))+"."),GS("La moitié ?",v,M(v)+".")],traps:[TR((a*b+c)/ 2,"Le produit porte sur toute la somme : "+a+" · ("+b+" + "+c+")."),TR(a*(b+c),"N'oublie pas de prendre la moitié.")]});},
@@ -128,7 +128,7 @@ return QN("Quel est l'entier le plus proche de "+M("\\sqrt{"+n+"}")+" ?",near,M(
 {ctx:"proche",guide:[GS("Carré parfait le plus proche de "+M(n)+" ?",k*k,M(k*k)+"."),GS("Entier le plus proche ?",k,M(k)+".")],traps:[TR(d>0?k+1:k-1,M(n)+" est bien plus proche de "+k*k+" que de "+(d>0?(k+1)**2:(k-1)**2)+"."),TR(Math.round(n/ 2),"La racine n'est pas la moitié.")]});},
 ()=>{const k=R.int(3,12),n=k*k+pk([-3,-2,-1,1,2,3]),big=R.rand()<0.5,rb=n>k*k;
 return QN("Quel est le plus "+(big?"grand":"petit")+" de ces deux nombres : "+M(k)+" ou "+M("\\sqrt{"+n+"}")+" ?",rb===big?Math.sqrt(n):k,M(k+" = \\sqrt{"+k*k+"}")+" et "+M(k*k+(rb?" < ":" > ")+n)+", donc "+M(k+(rb?" < ":" > ")+"\\sqrt{"+n+"}")+".",
-{ctx:"comparer",guide:[GS(M(k+"^2")+" = ?",k*k,M(k*k)+"."),GS("Le plus "+(big?"grand":"petit")+" ?",rb===big?Math.sqrt(n):k,rb===big?M("\\sqrt{"+n+"}")+".":M(k)+".")],traps:[TR(rb===big?k:Math.sqrt(n),"Compare les carrés : "+k*k+" et "+n+".")]});},
+{ctx:"comparer",guide:[GS(M(k+"^2")+" = ?",k*k,M(k*k)+"."),GS("Le plus "+(big?"grand":"petit")+" ?",rb===big?Math.sqrt(n):k,rb===big?M("\\sqrt{"+n+"}")+".":M(k)+".")],traps:[TR(rb===big?k:Math.sqrt(n),"Tu as mal comparé : élève les deux nombres au carré, puis compare les carrés.")]});},
 ],
 2:[
 ()=>{const n=R.int(5,12),k=n*n+R.int(1,2*n),mid=Math.sqrt(k);
@@ -140,7 +140,7 @@ M(String(v).replace(".","{,}")+"^2 = "+String(+(v*v).toFixed(2)).replace(".","{,
 {ctx:"dixieme",guide:[GS("Entier juste en dessous de "+M("\\sqrt{"+n+"}")+" ?",Math.floor(Math.sqrt(n)),M(Math.floor(Math.sqrt(n)))+"."),GS("Essaie les carrés de "+M(Math.floor(Math.sqrt(n))+"{,}1")+", "+M(Math.floor(Math.sqrt(n))+"{,}2")+"… Valeur de "+M("a")+" ?",v,M(String(v).replace(".","{,}"))+".")],traps:[TR(+(v+0.1).toFixed(1),"C'est la borne du dessus (son carré dépasse "+n+")."),TR(n/ 2,"La racine n'est pas la moitié.")]});},
 ()=>{const a=pk([2,3,5]),b=pk([2,3,5,6,7]),A=a*a*b,d=pk([-1,1,2,-2]),C=A+d;if(C<=0)return null;const big=A>C;
 return QN("Quel est le plus grand : "+M(a+"\\sqrt{"+b+"}")+" ou "+M("\\sqrt{"+C+"}")+" ?",big?a*Math.sqrt(b):Math.sqrt(C),M(a+"\\sqrt{"+b+"} = \\sqrt{"+a*a+" \\cdot "+b+"} = \\sqrt{"+A+"}")+", et "+M(A+(big?" > ":" < ")+C)+" : le plus grand est "+M(big?a+"\\sqrt{"+b+"}":"\\sqrt{"+C+"}")+".",
-{ctx:"comparer-coef",guide:[GS("Écris "+M(a+"\\sqrt{"+b+"}")+" sous la forme "+M("\\sqrt{n}")+" : "+M("n")+" = ?",A,M(a+"^2 \\cdot "+b+" = "+A)+"."),GS("Le plus grand ?",big?a*Math.sqrt(b):Math.sqrt(C),big?M(a+"\\sqrt{"+b+"}")+".":M("\\sqrt{"+C+"}")+".")],traps:[TR(big?Math.sqrt(C):a*Math.sqrt(b),M(a+"\\sqrt{"+b+"}")+" vaut "+M("\\sqrt{"+A+"}")+" (on élève "+a+" au carré pour le rentrer).")]});},
+{ctx:"comparer-coef",guide:[GS("Écris "+M(a+"\\sqrt{"+b+"}")+" sous la forme "+M("\\sqrt{n}")+" : "+M("n")+" = ?",A,M(a+"^2 \\cdot "+b+" = "+A)+"."),GS("Le plus grand ?",big?a*Math.sqrt(b):Math.sqrt(C),big?M(a+"\\sqrt{"+b+"}")+".":M("\\sqrt{"+C+"}")+".")],traps:[TR(big?Math.sqrt(C):a*Math.sqrt(b),"Tu as rentré "+M(a)+" sous la racine sans l'élever au carré : pour le rentrer, on l'élève au carré.")]});},
 ],
 3:[
 ()=>{const a=R.int(3,12);
@@ -148,10 +148,10 @@ return QN("Combien y a-t-il de nombres entiers "+M("n")+" tels que "+M(a+" < \\s
 {ctx:"compte-n",guide:[GS("Borne du bas ("+M(a+"^2")+") ?",a*a,M(a*a)+"."),GS("Borne du haut ("+M((a+1)+"^2")+") ?",(a+1)**2,M((a+1)**2)+"."),GS("Entiers strictement entre les deux ?",2*a,M((a+1)**2+" - "+a*a+" - 1 = "+2*a)+".")],traps:[TR(2*a+1,"Les bornes sont exclues (inégalités strictes)."),TR(1,"Il y a beaucoup d'entiers entre "+a*a+" et "+(a+1)**2+".")]});},
 ()=>{const p=R.int(10,40),q=p+R.int(40,90),lo=Math.ceil(Math.sqrt(p)+1e-9),hi=Math.floor(Math.sqrt(q)-1e-9),c=hi-lo+1;if(Number.isInteger(Math.sqrt(p))||Number.isInteger(Math.sqrt(q))||c<2)return null;
 return QN("Combien de nombres entiers sont compris entre "+M("\\sqrt{"+p+"}")+" et "+M("\\sqrt{"+q+"}")+" ?",c,M(lo-1+" < \\sqrt{"+p+"} < "+lo)+" et "+M(hi+" < \\sqrt{"+q+"} < "+(hi+1))+" : les entiers de "+M(lo)+" à "+M(hi)+", soit "+M(c)+".",
-{ctx:"entre-racines",guide:[GS("Premier entier après "+M("\\sqrt{"+p+"}")+" ?",lo,M(lo)+" ("+M(lo+"^2 = "+lo*lo)+")."),GS("Dernier entier avant "+M("\\sqrt{"+q+"}")+" ?",hi,M(hi)+"."),GS("Combien ?",c,M(c)+".")],traps:[TR(q-p-1,"On compte les entiers entre les racines, pas entre "+p+" et "+q+"."),TR(c+1,"Compte de "+lo+" à "+hi+" inclus.")]});},
+{ctx:"entre-racines",guide:[GS("Premier entier après "+M("\\sqrt{"+p+"}")+" ?",lo,M(lo)+" ("+M(lo+"^2 = "+lo*lo)+")."),GS("Dernier entier avant "+M("\\sqrt{"+q+"}")+" ?",hi,M(hi)+"."),GS("Combien ?",c,M(c)+".")],traps:[TR(q-p-1,"On compte les entiers entre les racines, pas entre "+p+" et "+q+"."),TR(c+1,"Tu en as compté un de trop : écris le premier et le dernier entier qui conviennent, puis compte-les.")]});},
 ()=>{const k=R.int(4,12),v=Math.ceil((k+0.5)**2)-1;
 return QN("Quel est le plus grand entier "+M("n")+" tel que "+M("\\sqrt{n} < "+k+"{,}5")+" ?",v,M("\\sqrt{n} < "+k+"{,}5 \\iff n < "+k+"{,}5^2 = "+String((k+0.5)**2).replace(".","{,}"))+" : "+M("n = "+v)+".",
-{ctx:"plus-grand-n",guide:[GS(M(k+"{,}5^2")+" = ?",(k+0.5)**2,M(String((k+0.5)**2).replace(".","{,}"))+"."),GS("Plus grand entier en dessous ?",v,M(v)+".")],traps:[TR(k*k,k*k+" = "+k+"² : c'est la borne √n ≤ "+k+" ; ici la borne est "+k+",5, élève-la au carré."),TR(2*k+1,"On élève au carré, on ne double pas.")]});},
+{ctx:"plus-grand-n",guide:[GS(M(k+"{,}5^2")+" = ?",(k+0.5)**2,M(String((k+0.5)**2).replace(".","{,}"))+"."),GS("Plus grand entier en dessous ?",v,M(v)+".")],traps:[TR(k*k,M(k*k+" = "+k+"^2")+" : c'est la borne "+M("\\sqrt{n} \\le "+k)+" ; ici la borne est "+k+",5, élève-la au carré."),TR(2*k+1,"On élève au carré, on ne double pas.")]});},
 ],
 };
 
@@ -206,7 +206,7 @@ return QS("Détermine le domaine de définition de "+M("f(x) = \\frac{"+k+"}{"+x
 {ctx:"frac",guide:[GS("Valeur interdite (le dénominateur s'annule) ?",r,M(xm(r)+" = 0 \\iff x = "+r)+"."),GSS("Domaine ?",sans([r]),M(RM([r]))+".")],traps:[TS(sans([-r]),"Résous "+xm(r)+" = 0 : attention au signe.")]});},
 ()=>{const r=nz(-7,7);
 return QS("Détermine le domaine de définition de "+M("f(x) = \\sqrt{"+xm(r)+"}")+".",[[r,true,Infinity,false]],"Sous une racine, il faut "+M(xm(r)+" \\ge 0")+" : "+M("D = ["+r+" \\,;\\, +\\infty[")+".",
-{ctx:"racine",guide:[GS("Valeur où "+M(xm(r))+" s'annule ?",r,M(r)+"."),GSS("Domaine (sous la racine ≥ 0) ?",[[r,true,Infinity,false]],M("["+r+" \\,;\\, +\\infty[")+".")],traps:[TS([[r,false,Infinity,false]],"√0 = 0 existe : la borne est comprise."),TS([[-Infinity,false,r,true]],"Il faut "+xm(r)+" ≥ 0, donc x ≥ "+r+"."),TS(sans([r]),"Pour une racine, on exige un nombre positif ou nul, pas seulement ≠ 0.")]});},
+{ctx:"racine",guide:[GS("Valeur où "+M(xm(r))+" s'annule ?",r,M(r)+"."),GSS("Domaine (sous la racine ≥ 0) ?",[[r,true,Infinity,false]],M("["+r+" \\,;\\, +\\infty[")+".")],traps:[TS([[r,false,Infinity,false]],"\\(\\sqrt{0} = 0\\) existe : la borne est comprise."),TS([[-Infinity,false,r,true]],"Il faut "+M(xm(r)+" \\ge 0")+", donc "+M("x \\ge "+r)+"."),TS(sans([r]),"Pour une racine, on exige un nombre positif ou nul, pas seulement ≠ 0.")]});},
 ()=>{const a=pk([2,3,4,5]),z=nz(-5,5),b=-a*z,k=nz(-9,9);
 return QS("Détermine le domaine de définition de "+M("f(x) = \\frac{"+k+"}{"+lin(a,b)+"}")+".",sans([z]),M(lin(a,b)+" = 0 \\iff x = "+z)+" : "+M("D = "+RM([z]))+".",
 {ctx:"frac-lin",guide:[GS("Valeur interdite ?",z,M(a+"x = "+-b+" \\iff x = "+z)+"."),GSS("Domaine ?",sans([z]),M(RM([z]))+".")],traps:[TS(sans([-b]),"Il faut diviser par "+a+" : "+a+"x = "+-b+"."),TS(sans([-z]),"Attention au signe.")]});},
@@ -232,7 +232,7 @@ return QS("Détermine le domaine de définition de "+M("f(x) = \\frac{\\sqrt{"+x
 ()=>{const p=nz(-6,4),q=p+R.int(1,6),ext=R.rand()<0.5,sg=ext?"":"-";
 const expr=ext?tri(-(p+q),p*q):"-"+"("+xm(p)+")("+xm(q)+")",ivs=ext?[[-Infinity,false,p,true],[q,true,Infinity,false]]:[[p,true,q,true]];
 return QS("Détermine le domaine de définition de "+M("f(x) = \\sqrt{"+expr+"}")+".",ivs,(ext?M(tri(-(p+q),p*q)+" = ("+xm(p)+")("+xm(q)+")")+" est positif à l'extérieur des racines":"Le produit "+M("("+xm(p)+")("+xm(q)+")")+" est négatif entre les racines, donc son opposé y est positif")+" : "+M("D = "+IT(ivs))+".",
-{ctx:ext?"racine-tri-ext":"racine-tri-int",guide:[GS("Plus petit zéro de l'expression sous la racine ?",p,M(p)+"."),GS("L'autre zéro ?",q,M(q)+"."),GSS("Domaine (expression ≥ 0) ?",ivs,M(IT(ivs))+".")],traps:[TS(ext?[[p,true,q,true]]:[[-Infinity,false,p,true],[q,true,Infinity,false]],ext?"a > 0 : la parabole est positive à l'extérieur des racines.":"Avec le signe −, l'expression est positive entre les racines."),TS(ext?[[-Infinity,false,p,false],[q,false,Infinity,false]]:[[p,false,q,false]],"≥ 0 : les zéros sont compris.")]});},
+{ctx:ext?"racine-tri-ext":"racine-tri-int",guide:[GS("Plus petit zéro de l'expression sous la racine ?",p,M(p)+"."),GS("L'autre zéro ?",q,M(q)+"."),GSS("Domaine (expression ≥ 0) ?",ivs,M(IT(ivs))+".")],traps:[TS(ext?[[p,true,q,true]]:[[-Infinity,false,p,true],[q,true,Infinity,false]],ext?"\\(a > 0\\) : la parabole est positive à l'extérieur des racines.":"Avec le signe −, l'expression est positive entre les racines."),TS(ext?[[-Infinity,false,p,false],[q,false,Infinity,false]]:[[p,false,q,false]],"≥ 0 : les zéros sont compris.")]});},
 ()=>{const p=nz(-6,4),q=p+R.int(1,6);
 return QS("Détermine le domaine de définition de "+M("f(x) = \\frac{x + 1}{"+tri(-(p+q),p*q)+"}")+".",sans([p,q]),"On factorise : "+M(tri(-(p+q),p*q)+" = ("+xm(p)+")("+xm(q)+")")+", nul pour "+M("x = "+p)+" ou "+M("x = "+q)+" : "+M("D = "+RM([p,q]))+".",
 {ctx:"frac-tri",guide:[GS("Somme des deux valeurs interdites ("+M("-b")+") ?",p+q,M(p+q)+"."),GS("Plus petite valeur interdite ?",p,M(p)+"."),GSS("Domaine ?",sans([p,q]),M(RM([p,q]))+".")],traps:[TS(sans([-p,-q]),"Les zéros de (x − p)(x − q) sont p et q : attention aux signes."),TS([[p,false,q,false]],"Le dénominateur doit seulement être non nul : on retire deux points, pas un intervalle.")]});},

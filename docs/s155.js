@@ -1,76 +1,109 @@
 
 (function(){
-if(typeof C34C15==="undefined")return;
-const{r6,fT,fS,QN,QR,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,sg,nb2,piS,piT,P2,lin,Cb,mX,mul,det,choose,L15,T15,C15L,prof15,C15,add,pool,old,sok,ren,puissNeg,affineNeg,trigExp,lnAffine,sinPuiss,nombreC,troisCourbes,anneauRacine,oeuf,affineSin,lnSurAffine,r3,sinT,lnQuotient,deuxMesures,polyExp,gaussMax,verifPrim,xyPrime,__reg}=C34C15;
-const __L0=new Set(Object.keys(L15)),__T0=new Set(Object.keys(T15));
+if(typeof C34C14==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,__reg}=C34C14;
+const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
 
 
+const sinCarre=()=>{const a=pk([3,5,7]);
+return QN("Soit "+M("f(x) = \\sin^2("+a+"x)")+". Calcule "+M("f'\\left(\\frac{\\pi}{"+12*a+"}\\right)")+".",a/ 2,
+M("f'(x) = 2\\sin("+a+"x) \\cdot \\cos("+a+"x) \\cdot "+a+" = "+a+"\\sin("+2*a+"x)")+". En "+M("x = \\frac{\\pi}{"+12*a+"}")+" : "+M(a+"\\sin\\left(\\frac{\\pi}{6}\\right) = "+fT(a/ 2))+".",
+{ctx:"sin-carre",guide:[GX("Dérivée de "+M("u^2")+" avec "+M("u = \\sin("+a+"x)")+" : "+M("2u \\cdot u'")+". Que vaut "+M("u'")+" ? (écris cos(…))",a+"cos("+a+"x)",M(a+"\\cos("+a+"x)")+"."),GR(M("f'\\left(\\frac{\\pi}{"+12*a+"}\\right)")+" ?",a/ 2,M(fT(a/ 2))+".")],
+traps:[TR(1/ 2,"N'oublie pas la dérivée intérieure "+a+" (de "+a+"x)."),TR(a,"\\(\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}\\)."),TR(a*a,"La dérivée de sin("+a+"x) est "+a+"cos("+a+"x), une seule fois le facteur "+a+".")]});};
 
-const eqMat=()=>{for(let t=0;t<40;t++){const A=[[nz(-3,3),nz(-3,3)],[nz(-3,3),nz(-3,3)]],d=det(A);if(Math.abs(d)!==1&&Math.abs(d)!==2)continue;
-const X=[[nz(-4,4),ri(-4,4)],[ri(-4,4),nz(-4,4)]],B=mul(A,X),inv=[[A[1][1]/ d,-A[0][1]/ d],[-A[1][0]/ d,A[0][0]/ d]],wrong=mul(B,inv);
-if(wrong[0][0]===X[0][0]&&wrong[0][1]===X[0][1])continue;
-return QP("Avec "+M("A = "+mX(A))+" et "+M("B = "+mX(B))+", trouve la matrice "+M("X")+" telle que "+M("A \\cdot X = B")+". Donne sa première ligne, « a ; b ».",X[0],
-M("\\det A = "+d)+" : "+M("A^{-1} = "+mX(inv))+". On multiplie à GAUCHE par "+M("A^{-1}")+" : "+M("X = A^{-1}B = "+mX(X))+".",
-{ctx:"equation-matricielle",guide:[GR(M("\\det A")+" ?",d,M(d)+"."),GP("Première ligne de "+M("A^{-1}")+" ?",inv[0],M("("+fT(inv[0][0])+" \\,;\\, "+fT(inv[0][1])+")")+"."),GP("Première ligne de "+M("X = A^{-1}B")+" ?",X[0],M("("+X[0][0]+" \\,;\\, "+X[0][1]+")")+".")],
-traps:[TP(wrong[0],"Le produit n'est pas commutatif : X = A⁻¹B (A⁻¹ à gauche), pas BA⁻¹."),TP(mul(A,B)[0],"On multiplie par l'INVERSE de A."),TP([B[0][0]/ A[0][0],B[0][1]/ A[0][1]],"On ne divise pas une matrice terme à terme.")]});}return null;};
+const prodPuiss=()=>{for(let t=0;t<30;t++){const p=nz(-3,4),q=pk([1,2,3]),r=pk([-1,1,-2]),n=pk([2,3,4]),s=q+r;if(!s||Math.abs(s)>3||1+p===0)continue;
+const v=2*s**n+(1+p)*n*s**(n-1)*2*q;
+return QN("Soit "+M("f(x) = ("+P2([1,0,p])+")("+P2([q,0,r])+")^{"+n+"}")+". Calcule "+M("f'(1)")+".",v,
+M("f'(x) = 2x("+P2([q,0,r])+")^{"+n+"} + ("+P2([1,0,p])+") \\cdot "+n+"("+P2([q,0,r])+")^{"+(n-1)+"} \\cdot "+2*q+"x")+". En 1 : "+M("2 \\cdot "+par(s)+"^{"+n+"} + "+par(1+p)+" \\cdot "+n+" \\cdot "+par(s)+"^{"+(n-1)+"} \\cdot "+2*q+" = "+v)+".",
+{ctx:"produit-puissance",guide:[GR("Dérivée de "+M("("+P2([q,0,r])+")^{"+n+"}")+" en "+M("x = 1")+" ?",n*s**(n-1)*2*q,M(n+" \\cdot "+par(s)+"^{"+(n-1)+"} \\cdot "+2*q+" = "+n*s**(n-1)*2*q)+"."),GR(M("f'(1)")+" ?",v,M(v)+".")],
+traps:[TR(2*s**n+(1+p)*n*s**(n-1),"Dérivée intérieure : ("+q+"x² "+(r<0?"− "+-r:"+ "+r)+")' = "+2*q+"x."),TR(2*n*q*s**(n-1),"Règle du produit : (uv)' = u'v + uv'.")]});}return null;};
 
-const cisaillement=()=>{const a=pk([1,1,2,-1]),k=nz(-4,4),n=pk([3,4,5]);if(a===2&&n===5)return null;const v=n*a**(n-1)*k;
-return QN("Soit "+M("A = "+mX([[a,k],[0,a]]))+". Calcule "+M("A^{"+n+"}")+" et donne son coefficient en haut à droite.",v,
-M("A^2 = "+mX([[a*a,2*a*k],[0,a*a]]))+", "+M("A^3 = "+mX([[a**3,3*a*a*k],[0,a**3]]))+"… Par récurrence, "+M("A^{n} = "+"\\begin{pmatrix} a^{n} & n\\,a^{n-1}k \\\\ 0 & a^{n} \\end{pmatrix}")+" : ici "+M(n+" \\cdot "+par0(a**(n-1))+" \\cdot "+par0(k)+" = "+v)+".",
-{ctx:"puissance-cisaillement",guide:[GR("Coefficient en haut à droite de "+M("A^2")+" ?",2*a*k,M(2*a*k)+"."),GR("Coefficient en haut à droite de "+M("A^3")+" ?",3*a*a*k,M(3*a*a*k)+"."),GR("Et pour "+M("A^{"+n+"}")+" ?",v,M(v)+".")],
-traps:[TR(k**n,"On ne met pas chaque coefficient à la puissance : calcule A², A³…"),TR(n*k,a===1?"":"Le coefficient diagonal "+a+" intervient aussi : \\(n·a^{n−1}·k\\)."),TR(a**n*k,"Calcule A² puis A³ : le coefficient en haut à droite vaut \\(n·a^{n−1}·k\\).")].filter((x)=>x.m)});};
-const par0=(v)=>(v<0?"("+v+")":String(v));
-add("matrices",1,[old("matrices",1,["matrice-vecteur"]),old("matrices",1,["combinaison"]),old("matrices",1,["determinant"]),old("matrices",2,["produit"]),old("matrices",2,["non-inversible"])]);
-add("matrices",2,[old("matrices",2,["inverse"]),old("matrices",2,["non-inversible"]),old("matrices",3,["carre"]),old("matrices",3,["det-produit"]),cisaillement]);
-add("matrices",3,[old("matrices",3,["det-multiple","det-inverse"]),old("matrices",3,["cramer"]),eqMat,cisaillement]);
-T15.matrices=[["Opérations (combinaison, produit, puissances, matrice × vecteur)",["matrice-vecteur","combinaison","produit","carre","puissance-cisaillement"]],["Déterminant et ses propriétés",["determinant","det-produit","det-multiple","det-inverse"]],
-["Inverse ; équation A·X = B",["inverse","non-inversible","equation-matricielle"]],["Système par Cramer",["cramer"]]];
-C15L.matrices=["Matrice × vecteur, combinaison, déterminant, produit, inversibilité","Inverse, inversibilité, A², det(AB), puissances d'un cisaillement","det(kA), det(A⁻¹), Cramer, A·X = B, puissances d'un cisaillement"];
+const quotCarre=()=>{for(let t=0;t<30;t++){const a=pk([1,2,3,-1,-2]),b=nz(-4,4),c=pk([1,2]),d=nz(-3,3);if(a*d===b*c)continue;const A=-a*c,B=a*d-2*b*c;if(!A||!B)continue;
+const e="("+fS(A)+"x"+(B<0?" - "+fS(-B):" + "+fS(B))+")/("+(c===1?"":c)+"x"+(d<0?" - "+-d:" + "+d)+")^3";
+return QX("Dérive et simplifie : "+M("f(x) = \\frac{"+P2([a,b])+"}{("+P2([c,d])+")^{2}}")+". Écris "+M("f'(x)")+" avec le dénominateur "+M("("+P2([c,d])+")^3")+".",e,
+M("f'(x) = \\frac{"+a+"("+P2([c,d])+")^2 - ("+P2([a,b])+") \\cdot 2("+P2([c,d])+") \\cdot "+c+"}{("+P2([c,d])+")^4}")+" ; on simplifie par "+M("("+P2([c,d])+")")+" : "+M("f'(x) = \\frac{"+P2([A,B])+"}{("+P2([c,d])+")^3}")+".",
+{ctx:"quotient-carre",guide:[GX("Numérateur après simplification par "+M("("+P2([c,d])+")")+" ?",P2([A,B]).replace(/[{}]/g,""),M(a+"("+P2([c,d])+") - "+2*c+"("+P2([a,b])+") = "+P2([A,B]))+".")],
+traps:[TX("("+P2([-A,-B]).replace(/[{}]/g,"")+")/("+(c===1?"":c)+"x"+(d<0?" - "+-d:" + "+d)+")^3","Quotient : u'v − uv', dans cet ordre.")]});}return null;};
 
+const cbrtInv=()=>{const k=pk([3,6,9,12]),c=pk([16,32,64,128]),v=k/ 3-c/ 64;
+return QN("Soit "+M("f(x) = "+k+"\\sqrt[3]{x^2} + \\frac{"+c+"}{x}")+". Calcule "+M("f'(8)")+".",v,
+M("f(x) = "+k+"x^{\\frac{2}{3}} + "+c+"x^{-1}")+" ; "+M("f'(x) = "+fT((2*k)/ 3)+"x^{-\\frac{1}{3}} - \\frac{"+c+"}{x^2}")+". En 8 : "+M(fT((2*k)/ 3)+" \\cdot \\frac{1}{2} - \\frac{"+c+"}{64} = "+fT(v))+".",
+{ctx:"racine-cubique-inverse",guide:[GR("Dérivée de "+M(k+"x^{\\frac{2}{3}}")+" en 8 ?",k/ 3,M(fT((2*k)/ 3)+" \\cdot 8^{-\\frac{1}{3}} = "+fT(k/ 3))+"."),GR("Dérivée de "+M("\\frac{"+c+"}{x}")+" en 8 ?",-c/ 64,M(fT(-c/ 64))+"."),GR(M("f'(8)")+" ?",v,M(fT(v))+".")],
+traps:[TR(k/ 3+c/ 64,"\\(\\left(\\frac{1}{x}\\right)' = -\\frac{1}{x^2}\\) : signe moins."),TR((2*k)/ 3-c/ 64,"\\(8^{−1/3} = 1/2\\).")]});};
 
+const quotH=()=>{const p=pk([-1,1,2,-2]),q=nz(-5,5),r=nz(-5,5),a=nz(-3,3),m=2*p*a+q;
+return QX("Soit "+M("f(x) = "+P2([p,q,r]))+". Simplifie le quotient "+M("\\frac{f("+a+" + h) - f("+a+")}{h}")+" (pour "+M("h \\neq 0")+").",P2([p,m],"h").replace(/[{}]/g,""),
+M("f("+a+" + h) - f("+a+") = "+P2([p,m,0],"h"))+" ; divisé par "+M("h")+" : "+M(P2([p,m],"h"))+". Quand "+M("h \\to 0")+", il tend vers "+M("f'("+a+") = "+m)+".",
+{ctx:"quotient-h-expr",guide:[GR("Coefficient de "+M("h")+" dans "+M("f("+a+" + h) - f("+a+")")+" ?",m,M(m)+"."),GR("Coefficient de "+M("h^2")+" ?",p,M(p)+".")],
+traps:[TX(fS(m),"On demande le quotient, pas encore sa limite (h ≠ 0)."),TX(P2([p,-m],"h").replace(/[{}]/g,""),"Développe ("+a+" + h)² avec soin.")]});};
+const o=old;
+add("tauxvar",1,[o("tauxvar",1,["graphique"]),o("tauxvar",1,["polynome"]),o("tauxvar",1,["culture","balle","vidange"])]);
+add("tauxvar",2,[o("tauxvar",2,["inverse"]),o("tauxvar",2,["chute-bille","chute-skieur","chute-luge"]),o("tauxvar",2,["inconnue"]),o("tauxvar",3,["quotient-h"])]);
+add("tauxvar",3,[o("tauxvar",3,["cout"]),o("tauxvar",3,["petit-intervalle"]),o("tauxvar",3,["quotient-h"]),o("tauxvar",2,["inconnue"])]);
+T14.tauxvar=[["Taux de variation moyen d'une fonction donnée",["polynome","inverse","inconnue","petit-intervalle"]],["Lecture graphique (pente d'une sécante)",["graphique"]],["Modèles : vitesse moyenne, coût",["culture","balle","vidange","chute-bille","chute-skieur","chute-luge","cout"]],["Taux entre a et a + h",["quotient-h"]]];
+C14L.tauxvar=["Taux moyen : formule, graphique, modèle","Taux d'une fonction inverse, vitesse moyenne, inconnue, taux entre a et a + h","Coût, petit intervalle, taux entre a et a + h"];
+add("nbderive",1,[o("nbderive",1,["definition-x2"]),o("nbderive",1,["tangente-lue"]),o("nbderive",1,["eq-tangente-val","eq-tangente-*"]),o("nbderive",2,["pente-parabole"])]);
+add("nbderive",2,[o("nbderive",2,["definition-inverse"]),o("nbderive",2,["definition-x2b"]),o("nbderive",2,["pente-parabole"]),o("nbderive",2,["derivee-nulle"]),quotH]);
+add("nbderive",3,[o("nbderive",3,["definition-cube"]),o("nbderive",3,["definition-racine"]),o("nbderive",3,["vitesse-instantanee"]),quotH]);
+T14.nbderive=[["Lecture graphique du nombre dérivé",["tangente-lue","derivee-nulle","eq-tangente-*"]],["Définition : polynôme, inverse, quotient en h",["definition-x2","definition-x2b","definition-inverse","quotient-h-expr"]],["Définition : cube, racine (conjuguée)",["definition-cube","definition-racine"]],["Pente de la tangente, vitesse instantanée",["pente-parabole","vitesse-instantanee"]]];
+C14L.nbderive=["Lire f'(a), définition pour x², pente d'une tangente","Définition (inverse, trinôme), quotient en h, dérivée nulle","Définition (cube, racine), vitesse instantanée, quotient en h"];
+add("derivref",1,[o("derivref",1,["puissance"]),o("derivref",1,["multiple"]),o("derivref",1,["valeur-puissance"]),o("derivref",2,["racine"]),o("derivref",3,["trigo-sin","trigo-cos"])]);
+add("derivref",2,[o("derivref",2,["inverse-puissance"]),o("derivref",2,["racine"]),o("derivref",2,["exposant-x32","exposant-cbrt","exposant-x52"]),o("derivref",3,["coefficient"]),o("derivref",3,["trigo-valeur"])]);
+add("derivref",3,[o("derivref",3,["trigo-sin","trigo-cos"]),o("derivref",3,["trigo-valeur"]),o("derivref",3,["coefficient"]),o("derivref",2,["exposant-x32","exposant-cbrt","exposant-x52"])]);
+T14.derivref=[["Dérivée d'une puissance de x",["puissance","multiple","valeur-puissance","coefficient"]],["Exposants négatifs et fractionnaires (1/xⁿ, √x, ∛x)",["inverse-puissance","racine","exposant-x32","exposant-cbrt","exposant-x52"]],["Sinus et cosinus",["trigo-sin","trigo-cos","trigo-valeur"]]];
+C14L.derivref=["Puissances de x, √x, sin et cos","1/xⁿ, racines comme puissances, coefficient, valeur trigonométrique","Sinus et cosinus, coefficient, exposants fractionnaires"];
+add("derivregles",1,[o("derivregles",1,["degre3"]),o("derivregles",1,["degre2"]),o("derivregles",1,["valeur-poly"]),o("derivregles",3,["parametre"])]);
+add("derivregles",2,[o("derivregles",2,["puissance-inverse"]),o("derivregles",2,["simplifier-1","simplifier-2"]),o("derivregles",2,["developper"]),cbrtInv,o("derivregles",3,["vitesse-max"])]);
+add("derivregles",3,[o("derivregles",3,["pente-donnee"]),o("derivregles",3,["vitesse-max"]),o("derivregles",3,["parametre"]),cbrtInv,o("derivregles",2,["simplifier-1","simplifier-2"])]);
+T14.derivregles=[["Dériver un polynôme, une somme de puissances",["degre2","degre3","puissance-inverse","simplifier-1","simplifier-2","developper"]],["Valeur de la dérivée en un point",["valeur-poly","racine-cubique-inverse"]],["Utiliser la dérivée : paramètre, pente donnée, vitesse",["parametre","pente-donnee","vitesse-max"]]];
+C14L.derivregles=["Dériver un polynôme, f'(a), tangente horizontale","Somme de puissances, simplifier, ∛(x²) + c/x, vitesse maximale","Pente donnée, vitesse, paramètre, ∛(x²) + c/x"];
+add("derivprodquot",1,[o("derivprodquot",1,["produit-affines"]),o("derivprodquot",1,["inverse-affine"]),o("derivprodquot",1,["produit-valeur"]),o("derivprodquot",2,["quotient-affines"])]);
+add("derivprodquot",2,[o("derivprodquot",2,["produit-racine"]),o("derivprodquot",2,["quotient-valeur"]),o("derivprodquot",2,["quotient-affines"]),quotCarre,o("derivprodquot",1,["produit-affines"])]);
+add("derivprodquot",3,[o("derivprodquot",3,["quotient-degre2"]),o("derivprodquot",3,["medicament-t","medicament-C"]),o("derivprodquot",3,["tangentes-horizontales"]),quotCarre,o("derivprodquot",2,["produit-racine"])]);
+T14.derivprodquot=[["Règle du produit",["produit-affines"]],["Règle du quotient (simplifier)",["inverse-affine","quotient-affines","quotient-degre2","quotient-carre"]],["Valeur de la dérivée d'un produit ou d'un quotient",["produit-valeur","quotient-valeur","produit-racine"]],["Utiliser produit et quotient (tangente horizontale, maximum)",["tangentes-horizontales","medicament-t","medicament-C"]]];
+C14L.derivprodquot=["Produit, inverse, quotient de fonctions affines","Produit avec racine, quotient, quotient au carré simplifié","Quotient de degré 2, tangentes horizontales, médicament, quotient au carré"];
+add("derivcomp",1,[o("derivcomp",1,["racine-affine"]),o("derivcomp",1,["trigo-sin","trigo-cos"]),o("derivcomp",1,["puissance-affine"]),o("derivcomp",2,["puissance-carre"])]);
+add("derivcomp",2,[o("derivcomp",2,["racine-carre"]),o("derivcomp",2,["puissance-carre"]),o("derivcomp",2,["inverse-puissance"]),sinCarre,o("derivcomp",3,["produit-composee"])]);
+add("derivcomp",3,[o("derivcomp",3,["racine-expression"]),o("derivcomp",3,["produit-composee"]),o("derivcomp",3,["grande-roue","maree"]),prodPuiss,sinCarre]);
+T14.derivcomp=[["Puissance ou racine d'une fonction affine",["puissance-affine","racine-affine"]],["Composée trigonométrique (sin(ax), sin²(ax))",["trigo-sin","trigo-cos","sin-carre"]],["Composée d'un polynôme (carré, inverse, racine)",["puissance-carre","inverse-puissance","racine-carre","racine-expression"]],["Produit et composée ; modèles périodiques",["produit-composee","produit-puissance","grande-roue","maree"]],["Fonctions réciproques arcsin, arccos, arctan (MA2)",["arc-reference","arctan-compose","arcsin-compose","arccos-compose","arctan-produit"]]];
+C14L.derivcomp=["Puissance et racine d'une affine, sin(ax), cos(ax)","Composée d'un polynôme, sin²(ax), produit et composée","Racine d'un polynôme, (x² + p)(qx² + r)ⁿ, modèles périodiques"];
 
-const projDroite=()=>{for(let t=0;t<60;t++){const m=pk([1,2,3,-1,-2]),x=nz(-8,8),y=nz(-8,8),s=x+m*y,D=1+m*m;if(s%D!==0||s===0)continue;const u=s/ D,img=[u,m*u];if(img[0]===x&&img[1]===y)continue;
-const dT="y = "+(m===1?"":m===-1?"-":m)+"x";
-return QP("La projection orthogonale sur la droite "+M(dT)+" a pour matrice "+M("\\frac{1}{"+D+"}"+mX([[1,m],[m,m*m]]))+". Donne l'image du point "+M("P("+x+" \\,;\\, "+y+")")+". Réponds « x ; y ».",img,
-M("\\frac{1}{"+D+"}\\begin{pmatrix} "+x+sg(m*y)+" \\\\ "+(m*x)+sg(m*m*y)+" \\end{pmatrix} = \\frac{1}{"+D+"}\\begin{pmatrix} "+s+" \\\\ "+m*s+" \\end{pmatrix} = \\begin{pmatrix} "+u+" \\\\ "+m*u+" \\end{pmatrix}")+". Vérification : le point est sur "+M(dT)+".",
-{ctx:"projection-droite",guide:[GR("Première composante avant division par "+M(D)+" ?",s,M(s)+"."),GP("Image ?",img,M("("+u+" \\,;\\, "+m*u+")")+".")],
-traps:[TP([s,m*s],"N'oublie pas le facteur 1/"+D+"."),TP([2*u-x,2*m*u-y],"C'est l'image par la symétrie d'axe "+dT+" ; on demande la projection.")]});}return null;};
-add("translin",1,[old("translin",1,["image-point"]),old("translin",1,["symdiag","homothetie"]),old("translin",1,["rot90","rot-90"]),old("translin",1,["aire-image"])]);
-add("translin",2,[old("translin",2,["antecedent"]),old("translin",2,["colonnes"]),old("translin",2,["composition"]),old("translin",3,["rotation-angle"]),projDroite]);
-add("translin",3,[old("translin",3,["aire-composee"]),old("translin",3,["aire-parametre"]),old("translin",3,["rotation-angle"]),projDroite,old("translin",2,["antecedent"])]);
-T15.translin=[["Matrices des transformations usuelles (rotations, symétries, projections)",["symdiag","homothetie","rot90","rot-90","rotation-angle","projection-droite"]],["Image, antécédent, matrice par les images",["image-point","antecedent","colonnes"]],
-["Composition de transformations",["composition","aire-composee"]],["Déterminant et aires",["aire-image","aire-parametre"]]];
-C15L.translin=["Image d'un point, symétrie, homothétie, rotation d'un quart de tour, aire image","Antécédent, matrice par les images, composition, rotation d'angle quelconque, projection","Aire après composition, paramètre, rotation, projection sur une droite, antécédent"];
+const dc=(v)=>String(r6(v)).replace(".","{,}");
+const approxAff=()=>{if(R.rand()<0.5){const x0=ri(1,6),y0=nz(-9,9),m=nz(-6,6),h=pk([0.1,0.2,-0.1,-0.2,0.05,0.3]),v=r6(y0+m*h);
+return QN("On sait que "+M("f("+x0+") = "+y0)+" et "+M("f'("+x0+") = "+m)+". Avec l'approximation affine (la tangente en "+M(x0)+"), donne une valeur approchée de "+M("f("+dc(x0+h)+")")+".",v,
+M("f("+x0+" + h) \\approx f("+x0+") + f'("+x0+") \\cdot h")+" avec "+M("h = "+dc(h))+" : "+M(y0+" + "+par(m)+" \\cdot "+(h<0?"("+dc(h)+")":dc(h))+" = "+dc(v))+".",
+{ctx:"approx-donnees",guide:[GR(M("h")+" (écart à "+M(x0)+") ?",h,M(dc(h))+"."),GR("Valeur approchée ?",v,M(dc(v))+".")],traps:[TR(y0+m,"On multiplie la pente par l'écart \\(h = "+dc(h)+"\\), pas par 1."),TR(r6(m*h),"On part de \\(f("+x0+") = "+y0+"\\)."),TR(r6(y0-m*h),"Signe : f("+x0+") + f'("+x0+") · h.")]});}
+const n=pk([3,4,5,6,8,10]),h=pk([0.01,0.02,0.03,-0.01,-0.02]),v=r6(1+n*h),x=r6(1+h);
+return QN("Avec l'approximation affine de "+M("f(x) = x^{"+n+"}")+" en "+M("x = 1")+" (la tangente), donne une valeur approchée de "+M(dc(x)+"^{"+n+"}")+".",v,
+M("f(1) = 1")+" et "+M("f'(x) = "+n+"x^{"+(n-1)+"}")+", "+M("f'(1) = "+n)+" : "+M(dc(x)+"^{"+n+"} \\approx 1 + "+n+" \\cdot "+(h<0?"("+dc(h)+")":dc(h))+" = "+dc(v))+" (la calculatrice donne "+M(dc(Math.round(x**n*1e4)/ 1e4))+").",
+{ctx:"approx-puissance",guide:[GR(M("f'(1)")+" ?",n,M(n)+"."),GR("Valeur approchée ?",v,M(dc(v))+".")],traps:[TR(r6(n*x),"C'est n · x : l'approximation est f(1) + f'(1) · h avec h = "+dc(h)+"."),TR(x,"f'(1) = "+n+" : l'écart h est multiplié par "+n+"."),TR(r6(1+(n-1)*h),"La pente en 1 est n = "+n+".")]});};
+add("tangente",1,[o("tangente",1,["ordonnee-origine"]),o("tangente",1,["parabole"]),o("tangente",1,["donnees"]),o("tangente",2,["approx-racine"])]);
+add("tangente",2,[o("tangente",2,["hyperbole"]),o("tangente",2,["cubique"]),o("tangente",2,["approx-racine"]),o("tangente",3,["point-pente"]),approxAff]);
+add("tangente",3,[o("tangente",3,["point-pente"]),o("tangente",3,["tangentes-origine"]),o("tangente",3,["newton"]),o("tangente",2,["cubique"])]);
+T14.tangente=[["Équation de la tangente",["parabole","donnees","cubique","hyperbole"]],["Utiliser la tangente (ordonnée à l'origine, point de pente donnée)",["ordonnee-origine","point-pente"]],["Approximation affine, méthode de Newton",["approx-racine","approx-donnees","approx-puissance","newton"]],["Tangentes issues d'un point",["tangentes-origine"]]];
+C14L.tangente=["Équation d'une tangente, ordonnée à l'origine, approximation","Tangente (cubique, hyperbole), approximation, point de pente donnée","Point de pente donnée, tangentes par l'origine, Newton"];
+add("variations",1,[o("variations",1,["cubique-symetrique"]),o("variations",1,["racine-double"]),o("variations",2,["decroissance"]),o("variations",2,["somme-inverse-abs","somme-inverse-val"])]);
+add("variations",2,[o("variations",2,["cubique-max"]),o("variations",2,["decroissance"]),o("variations",2,["somme-inverse-abs","somme-inverse-val"]),o("variations",3,["parametre-extremum"])]);
+add("variations",3,[o("variations",3,["rationnelle-min"]),o("variations",3,["parametre-extremum"]),o("variations",3,["degre4"]),o("variations",2,["cubique-max"])]);
+T14.variations=[["Extrema par le signe de f'",["cubique-symetrique","racine-double","parametre-extremum"]],["Variations et valeur d'un extremum (degré 3)",["cubique-max","decroissance"]],["Fonctions avec 1/x, rationnelles, degré 4",["somme-inverse-abs","somme-inverse-val","rationnelle-min","degre4"]]];
+C14L.variations=["Extrema avec le signe de f', décroissance, x + k/x","Maximum d'une cubique, décroissance, x + k/x, paramètre","Minimum d'une rationnelle, paramètre, degré 4, maximum"];
+add("optimderiv",1,[o("optimderiv",1,["produit-y","produit-P"]),o("optimderiv",1,["cout-moyen-q","cout-moyen-CM"]),o("optimderiv",1,["boite-surface-V","boite-surface-x"]),o("optimderiv",2,["rectangle-parabole-A","rectangle-parabole-x"])]);
+add("optimderiv",2,[o("optimderiv",2,["boite-V","boite-x"]),o("optimderiv",2,["rectangle-parabole-A","rectangle-parabole-x"]),o("optimderiv",2,["usine-B","usine-q"])]);
+add("optimderiv",3,[o("optimderiv",3,["boite-ouverte-x","boite-ouverte-S"]),o("optimderiv",3,["camion"]),o("optimderiv",3,["conserve-h","conserve-r"]),o("optimderiv",2,["rectangle-parabole-A","rectangle-parabole-x"])]);
+T14.optimderiv=[["Nombres, coûts, bénéfice (une variable)",["produit-y","produit-P","cout-moyen-q","cout-moyen-CM","usine-B","usine-q","camion"]],["Boîtes et conserves (volume, surface)",["boite-surface-V","boite-surface-x","boite-V","boite-x","boite-ouverte-x","boite-ouverte-S","conserve-h","conserve-r"]],["Géométrie : rectangle sous une parabole",["rectangle-parabole-A","rectangle-parabole-x"]]];
+C14L.optimderiv=["Produit, coût moyen, boîte de surface donnée, rectangle sous une parabole","Boîte découpée, rectangle sous une parabole, bénéfice","Boîte ouverte, camion, conserve, rectangle sous une parabole"];
+add("derivseconde",1,[o("derivseconde",1,["lecture-seconde"]),o("derivseconde",1,["valeur-seconde"]),o("derivseconde",1,["inflexion-cubique"]),o("derivseconde",2,["concave-cubique","convexe-cubique"])]);
+add("derivseconde",2,[o("derivseconde",2,["concave-cubique","convexe-cubique"]),o("derivseconde",2,["point-inflexion"]),o("derivseconde",2,["inflexion-quartique"]),o("derivseconde",1,["valeur-seconde"])]);
+add("derivseconde",3,[o("derivseconde",3,["inflexion-cloche"]),o("derivseconde",3,["tangente-inflexion"]),o("derivseconde",3,["parametre-inflexion"]),o("derivseconde",2,["inflexion-quartique"]),o("derivseconde",2,["concave-cubique","convexe-cubique"])]);
+T14.derivseconde=[["Calculer ou lire f''",["lecture-seconde","valeur-seconde"]],["Point d'inflexion d'un polynôme",["inflexion-cubique","point-inflexion","inflexion-quartique"]],["Concavité (signe de f'')",["concave-cubique","convexe-cubique"]],["Inflexion : paramètre, tangente, fonction rationnelle",["inflexion-cloche","tangente-inflexion","parametre-inflexion"]]];
+C14L.derivseconde=["Lire ou calculer f'', inflexion d'une cubique, concavité","Concavité, point d'inflexion, degré 4, f''(a)","Inflexions d'une rationnelle, tangente d'inflexion, paramètre"];
+add("etudefct",1,[o("etudefct",1,["domaine"]),o("etudefct",1,["maximum-cubique"]),o("etudefct",1,["zeros-cubique"]),o("etudefct",2,["x-plus-inverse"])]);
+add("etudefct",2,[o("etudefct",2,["bicarree"]),o("etudefct",2,["rationnelle-bosse"]),o("etudefct",2,["x-plus-inverse"]),o("etudefct",1,["maximum-cubique"])]);
+add("etudefct",3,[o("etudefct",3,["rationnelle-oblique-max","rationnelle-oblique-min"]),o("etudefct",3,["nombre-solutions"]),o("etudefct",3,["quartique-palier"]),o("etudefct",2,["rationnelle-bosse"]),o("etudefct",2,["bicarree"])]);
+T14.etudefct=[["Zéros et domaine",["zeros-cubique","domaine","bicarree"]],["Extremums d'un polynôme",["maximum-cubique","quartique-palier"]],["Extremums d'une fonction rationnelle",["rationnelle-bosse","x-plus-inverse","rationnelle-oblique-max","rationnelle-oblique-min"]],["Nombre de solutions de f(x) = m",["nombre-solutions"]]];
+C14L.etudefct=["Domaine, zéros, maximum d'une cubique, x + k/x","Bicarrée, maximum d'une rationnelle, x + k/x, cubique","Extremum d'une rationnelle, nombre de solutions, palier"];
 
-
-add("appllin",1,[old("appllin",1,["noyau"]),old("appllin",1,["det-nul"]),old("appllin",1,["composantes-vers-canonique"]),old("appllin",2,["image"])]);
-add("appllin",2,[old("appllin",2,["image"]),old("appllin",2,["image-appartient"]),old("appllin",2,["composantes"]),old("appllin",3,["parametre-noyau"])]);
-add("appllin",3,[old("appllin",3,["image-par-base"]),old("appllin",3,["parametre-noyau"]),old("appllin",3,["changement-base"]),old("appllin",2,["image-appartient"])]);
-T15.appllin=[["Noyau ; matrice non inversible",["noyau","det-nul","parametre-noyau"]],["Image d'une application linéaire",["image","image-appartient"]],["Composantes dans une base ; image par une base",["composantes-vers-canonique","composantes","changement-base","image-par-base"]]];
-C15L.appllin=["Noyau, paramètre pour un noyau non nul, composantes, image","Image, appartenance à l'image, composantes, paramètre et noyau","Image par une base, paramètre et noyau, changement de base, appartenance"];
-
-
-add("syslin",1,[old("syslin",1,["det-systeme"]),old("syslin",1,["determinant-Dx","determinant-Dy"]),old("syslin",1,["cramer-x","cramer-y"]),old("syslin",2,["parametre-m"])]);
-add("syslin",2,[old("syslin",2,["det3"]),old("syslin",2,["parametre-m"]),old("syslin",2,["inverse"]),old("syslin",1,["cramer-x","cramer-y"]),old("syslin",3,["probleme-*"])]);
-add("syslin",3,[old("syslin",3,["cramer3"]),old("syslin",3,["infinite"]),old("syslin",3,["probleme-*"]),old("syslin",2,["det3"])]);
-T15.syslin=[["Forme matricielle ; déterminants D, Dₓ, D_y",["det-systeme","determinant-Dx","determinant-Dy"]],["Règle de Cramer (2 × 2, 3 × 3) ; inverse",["cramer-x","cramer-y","cramer3","inverse"]],
-["Système avec paramètre",["parametre-m","infinite"]],["Déterminant 3 × 3",["det3"]],["Problème à mettre en système",["probleme-*"]]];
-C15L.syslin=["Forme matricielle, Dₓ, D_y, Cramer, paramètre","Déterminant 3 × 3, paramètre, inverse, Cramer, problème","Cramer 3 × 3, infinité de solutions, problème, déterminant 3 × 3"];
-
-
-
-const sevQ=()=>{const k=nz(-4,4),c=nz(-5,5),ok=pk([["\\{(x \\,;\\, y) : y = "+fT(k)+"x\\}","droite par l'origine"],["\\{(x \\,;\\, y) : "+(k<0?"x - "+-k:"x + "+k)+"y = 0\\}","droite par l'origine"],["\\{(t \\,;\\, "+fT(k)+"t) : t \\in \\mathbb{R}\\}","droite par l'origine"]]);
-const opts=[["\\("+ok[0]+"\\)",true],["\\(\\{(x \\,;\\, y) : y = "+fT(k)+"x "+(c<0?"- "+-c:"+ "+c)+"\\}\\)",false,"Ne contient pas le vecteur nul (0 ; 0) : pas un sous-espace."],["\\(\\{(x \\,;\\, y) : xy = 0\\}\\)",false,"Réunion de deux droites : (1 ; 0) + (0 ; 1) = (1 ; 1) n'y est plus (pas stable par addition)."],["\\(\\{(x \\,;\\, y) : x \\geq 0\\}\\)",false,"Pas stable par multiplication par −1 : (1 ; 0) y est, (−1 ; 0) non."]];
-for(let i=opts.length-1;i>0;i--){const j=Math.floor(R.rand()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
-return choose("Lequel de ces ensembles est un sous-espace vectoriel de "+M("\\mathbb{R}^2")+" ?",opts,"Un sous-espace contient le vecteur nul et est stable par addition et par multiplication par un réel : seule la "+ok[1]+" convient.",
-{ctx:"sous-espace",guide:[GR("Combien de ces ensembles contiennent le vecteur nul (0 ; 0) ?",3,"Tous sauf la droite qui ne passe pas par l'origine : 3.")]});};
-add("bases",1,[old("bases",1,["composantes-plan"]),old("bases",1,["vers-usuelle"]),old("bases",1,["liee-plan"]),sok(old("bases",3,["dimension"])),sevQ]);
-add("bases",2,[old("bases",2,["composantes-espace"]),old("bases",2,["combinaison-coplanaire"]),old("bases",2,["liee-espace"]),old("bases",3,["changement-base"])]);
-add("bases",3,[old("bases",3,["changement-base"]),old("bases",3,["appartenance"]),sok(old("bases",3,["dimension"])),old("bases",2,["combinaison-coplanaire"])]);
-T15.bases=[["Composantes dans une base",["composantes-plan","vers-usuelle","composantes-espace"]],["Famille liée ou libre, coplanarité",["liee-plan","liee-espace","combinaison-coplanaire"]],["Sous-espace, sous-espace engendré, dimension",["sous-espace","appartenance","dimension"]],["Changement de base",["changement-base"]]];
-C15L.bases=["Composantes dans une base du plan, retour aux coordonnées, famille liée, dimension","Composantes dans l'espace, coplanarité, famille liée, changement de base","Changement de base, appartenance à un sous-espace, dimension, coplanarité"];
-
-Object.assign(C34C15,{eqMat,cisaillement,par0,projDroite,sevQ});
-__reg(Object.keys(L15).filter((k)=>!__L0.has(k)),Object.keys(T15).filter((k)=>!__T0.has(k)));
+Object.assign(C34C14,{sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff});
+__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
 })();
 

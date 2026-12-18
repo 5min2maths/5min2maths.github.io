@@ -342,13 +342,26 @@ const pairs=(r)=>r.links.flatMap((s)=>{const[id,lv]=s.split("@");return(lv?lv.sp
 const cids=(r)=>[...new Set(pairs(r).map(([id,d])=>compOf(id,d)))];
 
 const formsC={};
-if(typeof window!=="undefined")window.addEventListener("m2m-chap",()=>{for(const k in formsC)delete formsC[k];});
+
+
+
+
+
+const FKEY=()=>(typeof BUILD!=="undefined"&&BUILD!=="dev"?"p2-formes-"+BUILD:null),KEEP={};
+let kLoaded=false,kTimer=null;
+const kLoad=()=>{if(kLoaded)return;kLoaded=true;const k=FKEY();if(!k)return;
+try{Object.assign(KEEP,JSON.parse(localStorage.getItem(k)||"{}"));Object.assign(formsC,KEEP);
+for(let i=localStorage.length-1;i>=0;i--){const x=localStorage.key(i);if(x&&x.startsWith("p2-formes-")&&x!==k)localStorage.removeItem(x);}}catch(e){}};
+const kSave=()=>{const k=FKEY();if(!k||kTimer)return;kTimer=setTimeout(()=>{kTimer=null;try{localStorage.setItem(k,JSON.stringify(KEEP));}catch(e){}},1500);};
+const allChap=()=>typeof window==="undefined"||typeof window.chapOk!=="function"||window.chapOk(null);
+if(typeof window!=="undefined")window.addEventListener("m2m-chap",()=>{for(const k in formsC)delete formsC[k];Object.assign(formsC,KEEP);});
 
 
 
 const fitsAt=(p,id,d,want)=>{
 const k=[p.system,p.grade,p.track,p.niv,id,d,want.join(",")].join("|");
-if(!(k in formsC)){const st={profile:p};let ok=false;for(let s=1;s<=30&&!ok;s++){try{const q=Engine.make(st,id,d,s);if(q&&q.ctx&&want.includes(q.ctx))ok=true;}catch(e){break;}}formsC[k]=ok;}
+kLoad();
+if(!(k in formsC)){const st={profile:p};let ok=false;for(let s=1;s<=30&&!ok;s++){try{const q=Engine.make(st,id,d,s);if(q&&q.ctx&&want.includes(q.ctx))ok=true;}catch(e){break;}}formsC[k]=ok;if(allChap()){KEEP[k]=ok;kSave();}}
 return formsC[k];
 };
 return{

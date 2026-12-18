@@ -158,7 +158,7 @@ if(Number.isInteger(t)&&op.length===1&&R.rand()<0.5)return null;
 const v=big?(op===">="?Math.ceil(t-1e-9):Math.floor(t+1e-9)+1):op==="<="?Math.floor(t+1e-9):Math.ceil(t-1e-9)-1;
 return QN("Quel est le "+(big?"plus petit":"plus grand")+" nombre entier solution de "+M(lin(a,b)+" "+OPT[op]+" "+c)+" ?",v,M(lin(a,b)+" "+OPT[op]+" "+c+" \\iff "+a+"x "+OPT[op]+" "+(c-b)+" \\iff x "+OPT[op]+" "+fT(t))+". "+(big?"Le plus petit":"Le plus grand")+" entier qui convient est "+M(v)+".",
 {ctx:"entier",guide:[GS("Borne : "+M("x "+OPT[op]+" ?")+FA,t,M(fT(t))+(Number.isInteger(t)?(op.length===2?" (incluse).":" (exclue)."):".")),GS((big?"Plus petit":"Plus grand")+" entier ?",v,M(v)+".")],
-traps:[TR(big?v-1:v+1,Number.isInteger(t)?"L'inégalité est "+(op.length===2?"large : "+t+" est solution.":"stricte : "+t+" n'est pas solution."):"Vérifie avec x = "+(big?v-1:v+1)+" : ça ne marche pas.")]});},
+traps:[TR(big?v-1:v+1,Number.isInteger(t)?"L'inégalité est "+(op.length===2?"large : "+t+" est solution.":"stricte : "+t+" n'est pas solution."):"Vérifie avec "+M("x = "+(big?v-1:v+1))+" : ça ne marche pas.")]});},
 ],
 2:[
 ()=>{const a=pk([2,3,4,5]),s=nz(-8,8),b=nz(-9,9),c=-a*s+b,op=pk([">",">=","<","<="]),ivs=signSet([[-a,b-c]],[],op);
@@ -273,7 +273,7 @@ return PR(cx,"Dans un lycée de "+pk(VL)+", on interroge "+N+" élèves. Soit A 
 const k=pk([3,4,5]),n=pk([2,3]),q=(k-1)/ k,a=Math.pow(1/ k,n),b=Math.pow(q,n),c=1-b,quiz=pk(["un QCM de SVT","un quiz de culture générale","un QCM d'histoire-géographie","un jeu télévisé"]);
 return PR(cx,"Dans "+quiz+", chaque question propose "+k+" réponses dont une seule est juste. Sans réfléchir, "+pk(["Hugo","Léa","Nathan","Manon","Yanis","Chloé"])+" répond au hasard à "+n+" questions (réponses indépendantes).",
 [["a) P("+(n===2?"les deux":"les trois")+" réponses justes)"+FA,a],["b) P(aucune réponse juste)"+FA,b],["c) P(au moins une réponse juste)"+FA,c]],
-["Pour une question : P(juste) = 1/"+k+", P(fausse) = "+(k-1)+"/"+k+".","On multiplie le long d'une branche ; « au moins une » est le contraire de « aucune »."],
+["Pour une question : "+M("P(\\text{juste}) = \\frac{1}{"+k+"}")+", "+M("P(\\text{fausse}) = \\frac{"+(k-1)+"}{"+k+"}")+".","On multiplie le long d'une branche ; « au moins une » est le contraire de « aucune »."],
 "a) "+M("\\left(\\frac{1}{"+k+"}\\right)^{"+n+"} = "+fT(a))+" ; b) "+M("\\left(\\frac{"+(k-1)+"}{"+k+"}\\right)^{"+n+"} = "+fT(b))+" ; c) "+M("1 - "+fT(b)+" = "+fT(c))+".");
 }];
 Object.assign(S,{pk,nz,g2,r9,grp,nf,nt,eu,EUR,PC,par,FT,den,fT,sg,lin,linE,OPT,IV,show,keepT,mk,QN,QP,QSet,QS,GP,GSS,GSet,TP,TS,TSet,TR,FA,SETQ,P,uid,svg,tx,ln,vecGrid,treeFig,signTable,rayFig,fval,signSet,facT,facS,facZ,zero,complement,twoFac,INEQ1,PROBA2,PR,rdv,nett,et,fx,VL,PROBA2P});

@@ -81,7 +81,7 @@ distrib:[["negatif",8],["lettre",8],["double",8],["double1",8],["double2",8],["t
 
 
 const HINTS_FR_COL={
-disque:"Périmètre du cercle : 2 × π × r (ou π × diamètre). Aire du disque : π × r × r. Si on te donne le diamètre, divise-le par 2 pour avoir le rayon.",
+disque:"Périmètre du cercle : \\(2 \\times \\pi \\times r\\) (ou π × diamètre). Aire du disque : \\(\\pi \\times r \\times r\\). Si on te donne le diamètre, divise-le par 2 pour avoir le rayon.",
 quartiles:"Trie la série. Étendue = plus grande valeur − plus petite. Médiane : la valeur du milieu (effectif pair : la moyenne des deux valeurs du milieu).",
 };
 

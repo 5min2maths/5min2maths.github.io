@@ -40,7 +40,7 @@ const sg=fs.map(()=>(R.rand()<0.5?-1:1)),v=r6(fs.reduce((a,f,i)=>a*f*sg[i],1)),n
 const E=fs.map((f,i)=>sD(sg[i]*f)).join(" \\cdot "),av=Math.abs(v),rest=fs.length===5?[fs[4]]:[fs[3],fs[5]];
 return Qv("Calcule sans calculatrice (nombre décimal relatif) : "+MW(E),v,"Signe : "+nneg+" facteur"+(nneg>1?"s":"")+" négatif"+(nneg>1?"s":"")+", donc "+(nneg%2?"négatif":"positif")+". Valeur absolue : on groupe les facteurs deux par deux ("+M(D(P0[0])+" \\cdot "+D(P0[1])+" = "+D(r6(P0[0]*P0[1])))+" et "+M(D(P1[0])+" \\cdot "+D(P1[1])+" = "+D(r6(P1[0]*P1[1])))+") : "+M(D(av))+". Résultat "+M(D(v))+".",
 {ctx:"dec-produit",guide:[GS("Combien de facteurs négatifs ? (pair → produit positif, impair → négatif)",nneg,nneg+" : produit "+(nneg%2?"négatif":"positif")+"."),GS("Groupe les facteurs astucieusement : "+M(D(P0[0])+" \\cdot "+D(P0[1]))+" = ?",r6(P0[0]*P0[1]),M(D(r6(P0[0]*P0[1])))+"."),GS("Puis "+M(D(P1[0])+" \\cdot "+D(P1[1]))+" = ?",r6(P1[0]*P1[1]),M(D(r6(P1[0]*P1[1])))+"."),GS("Valeur absolue du produit : "+M([r6(P0[0]*P0[1]),r6(P1[0]*P1[1])].concat(rest).map(D).join(" \\cdot "))+" = ?",av,M(D(av))+"."),GS("Résultat (avec le signe) ?",v,M(D(v))+".")],
-traps:[TR(-v,"Compte les facteurs négatifs : "+nneg+" ("+(nneg%2?"impair → négatif":"pair → positif")+")."),TR(r6(v*10),"Attention aux virgules : compte les décimales."),TR(r6(v/ 10),"Attention aux virgules : compte les décimales.")]});};
+traps:[TR(-v,"Tu t'es trompé de signe : compte les facteurs négatifs (un nombre pair donne un produit positif, impair un produit négatif)."),TR(r6(v*10),"Attention aux virgules : compte les décimales."),TR(r6(v/ 10),"Attention aux virgules : compte les décimales.")]});};
 const relDiv=(hard)=>()=>{const d=pk(hard?[0.25,0.125,0.04,0.05,0.2]:[0.5,0.25,0.2,0.1]),k=hard?pk([3,6,12,15,30,75]):pk([2,3,4,6,8]),a=r6(k*(hard?pk([10,100,0.1]):10)),sa=pk([-1,1]),sd=sa===1?-1:pk([-1,1]),v=r6((sa*a)/(sd*d));
 if(!Number.isInteger(v)&&!hard)return null;if(Math.abs(v)>1e5||Math.abs(v)<1)return null;
 return Qv("Calcule sans calculatrice (nombre "+(Number.isInteger(v)?"entier":"décimal")+" relatif) : "+M(sD(sa*a)+" \\div "+sD(sd*d)),v,"Diviser par "+M(D(d))+", c'est multiplier par "+M(D(r6(1/ d)))+" : "+M(D(a)+" \\cdot "+D(r6(1/ d))+" = "+D(Math.abs(v)))+" ; signes "+(sa*sd<0?"contraires : négatif":"égaux : positif")+" ; résultat "+M(D(v))+".",
@@ -94,7 +94,7 @@ const PER=[[[11,3],"3{,}\\overline{6}"],[[13,3],"4{,}\\overline{3}"],[[8,3],"2{,
 const perPct=()=>{const[f,t]=pk(PER.slice(0,6)),p=pk([20,30,15,60,75,45]),dd=pk([0.75,0.25,0.5,1.5,0.2]),op=pk(["+","-"]),pr=qm(f,rq(p,100)),x=op==="+"?qa(pr,rq(Math.round(dd*100),100)):qs(pr,rq(Math.round(dd*100),100));
 if(x[1]>60)return null;
 return QF("Calcule."+IRR+" "+M(t+" \\cdot "+p+"\\,\\% "+op+" "+D(dd)),x,M(t+" = "+qT(f))+", "+M(p+"\\,\\% = "+qT(rq(p,100)))+" ; produit "+M(qT(pr))+" ; "+M(qT(pr)+" "+op+" "+qT(rq(Math.round(dd*100),100))+" = "+qT(x))+".",
-{ctx:"per-pct",guide:[GS("Écris "+M(t)+" en fraction : numérateur sur "+f[1]+" ?",f[0],M(t+" = "+qT(f))+" (x = "+t+" ; 10x − x = …)."),GS("Multiplie par "+M(p+"\\,\\% = "+qT(rq(p,100)))+" :",qv(pr),M(qT(pr))+"."),GS("Résultat ?",qv(x),M(qT(x))+".")],
+{ctx:"per-pct",guide:[GS("Écris "+M(t)+" en fraction : numérateur sur "+f[1]+" ?",f[0],M(t+" = "+qT(f))+" ("+M("x = "+t)+" ; "+M("10x - x = \\ldots")+")."),GS("Multiplie par "+M(p+"\\,\\% = "+qT(rq(p,100)))+" :",qv(pr),M(qT(pr))+"."),GS("Résultat ?",qv(x),M(qT(x))+".")],
 traps:[TR(qv(op==="+"?qa(qm(rq(Math.round(qv(f)*10),10),rq(p,100)),rq(Math.round(dd*100),100)):qs(qm(rq(Math.round(qv(f)*10),10),rq(p,100)),rq(Math.round(dd*100),100))),"Le nombre est périodique : "+M(t)+" n'est pas "+D(Math.round(qv(f)*10)/ 10)+" ; écris-le en fraction.")]});};
 const perQuot=()=>{let a,b,c;do{[a,b,c]=[pk(PER),pk(PER),pk(PER.slice(3,8))];}while(a===b||qv(a[0])<=qv(b[0]));
 const x=qd(qs(a[0],b[0]),c[0]);if(x[1]>30)return null;
@@ -107,7 +107,7 @@ const expoBase=()=>{const b=pk([2,3,5,7]),a=-R.int(20,50),m=R.int(5,12),k=pk([2,
 return Qv("Complète : "+M("\\dfrac{"+b+"^{"+a+"} \\cdot ("+b+"^{"+m+"})^{"+k+"}}{"+b+"^{"+c+"} \\cdot "+b+"^{"+d+"}} = "+b+"^{\\square}")+". Quel est l'exposant ?",e,
 "Numérateur : "+M(b+"^{"+a+" + "+m*k+"} = "+b+"^{"+(a+m*k)+"}")+" ; dénominateur : "+M(b+"^{"+(c+d)+"}")+" ; quotient : "+M(b+"^{"+(a+m*k)+" - ("+(c+d)+")} = "+b+"^{"+e+"}")+".",
 {ctx:"expo-relatifs",guide:[GS("Puissance de puissance : "+M("("+b+"^{"+m+"})^{"+k+"} = "+b+"^{\\square}")+" ?",m*k,M(m+" \\cdot "+k+" = "+m*k)+"."),GS("Exposant du numérateur ?",a+m*k,M(a+" + "+m*k+" = "+(a+m*k))+"."),GS("Exposant du dénominateur ?",c+d,M(c+" + ("+d+") = "+(c+d))+"."),GS("Exposant final (numérateur − dénominateur) ?",e,M((a+m*k)+" - ("+(c+d)+") = "+e)+".")],
-traps:[TR(a+m+k-(c+d),"Puissance de puissance : on MULTIPLIE les exposants."),TR(a+m*k+c+d,"Diviser : on SOUSTRAIT l'exposant du dénominateur (attention aux « − − »)."),TR(a+m*k-c+d,"Le dénominateur vaut \\("+b+"^{"+(c+d)+"}\\) : soustrais "+(c+d)+" en entier.")]});};
+traps:[TR(a+m+k-(c+d),"Puissance de puissance : on MULTIPLIE les exposants."),TR(a+m*k+c+d,"Diviser : on SOUSTRAIT l'exposant du dénominateur (attention aux « − − »)."),TR(a+m*k-c+d,"Tu n'as soustrait qu'un des exposants du dénominateur : soustrais leur somme en entier (attention aux « − − »).")]});};
 const prodDix=()=>{const n=R.int(5,12),m=pk([2*n,n+R.int(2,6),n-R.int(2,4)]),e=n-m;
 return Qv("Complète : "+M("\\dfrac{2^{"+n+"} \\cdot 5^{"+n+"}}{10^{"+m+"}} = 10^{\\square}")+". Quel est l'exposant ?",e,M("2^{"+n+"} \\cdot 5^{"+n+"} = (2 \\cdot 5)^{"+n+"} = 10^{"+n+"}")+" ; "+M("\\frac{10^{"+n+"}}{10^{"+m+"}} = 10^{"+e+"}")+".",
 {ctx:"dix-produit",guide:[GS("Même exposant : "+M("2^{"+n+"} \\cdot 5^{"+n+"} = 10^{\\square}")+" ?",n,M("(2 \\cdot 5)^{"+n+"} = 10^{"+n+"}")+"."),GS("Exposant final ?",e,M(n+" - "+m+" = "+e)+".")],
@@ -117,7 +117,7 @@ const num=a*b+c+k,den=d+f+g*h,e=num-den;
 return Qv("On pose "+M("A =")+" "+MW("(10^{"+a+"})^{"+b+"} \\cdot 2^{"+k+"} \\cdot 10^{"+c+"} \\cdot 5^{"+k+"}")+" et "+M("B = 10^{"+d+"} \\cdot 10^{"+f+"} \\cdot (10^{"+g+"})^{"+h+"}")+". Complète : "+M("\\dfrac{A}{B} = 10^{\\square}")+". Quel est l'exposant ?",e,
 "Numérateur : "+M("10^{"+a*b+"} \\cdot 10^{"+c+"} \\cdot 10^{"+k+"} = 10^{"+num+"}")+" (car "+M("2^{"+k+"} \\cdot 5^{"+k+"} = 10^{"+k+"}")+") ; dénominateur : "+M("10^{"+den+"}")+" ; "+M("10^{"+num+" - ("+den+")} = 10^{"+e+"}")+".",
 {ctx:"dix-mix",guide:[GS(M("(10^{"+a+"})^{"+b+"} = 10^{\\square}")+" ?",a*b,M(a+" \\cdot ("+b+") = "+a*b)+"."),GS("Exposant du numérateur (avec "+M("2^{"+k+"} \\cdot 5^{"+k+"} = 10^{"+k+"}")+") ?",num,M(num)+"."),GS("Exposant du dénominateur ?",den,M(d+" + "+f+" + ("+g*h+") = "+den)+"."),GS("Exposant final ?",e,M(num+" - ("+den+") = "+e)+".")],
-traps:[TR(num+den,"Diviser : on soustrait l'exposant du dénominateur."),TR(-a*b+c+k-den,"Moins par moins : "+M(a+" \\cdot ("+b+") = "+a*b)+".")]});};
+traps:[TR(num+den,"Diviser : on soustrait l'exposant du dénominateur."),TR(-a*b+c+k-den,"Tu t'es trompé de signe : moins par moins donne plus.")]});};
 
 
 const sciNorm=(v)=>{const e=Math.floor(Math.log10(Math.abs(v))+1e-9);return[r6(v/ 10**e),e];};
@@ -152,7 +152,7 @@ return Qv("Écris "+M("\\dfrac{"+k1+"\\sqrt{"+a+"} \\cdot \\sqrt{"+b+"} \\cdot \
 "On regroupe tout sous une seule racine : "+M((k2===1?k1:"\\frac{"+k1+"}{"+k2+"}")+"\\sqrt{\\frac{"+a+" \\cdot "+b+" \\cdot "+cc+"}{"+d+" \\cdot "+e+" \\cdot "+f+"}} = "+rT(k,m))+".",
 {ctx:"prod-quot",radical:true,canon:k+"√"+m,
 guide:[GS("Quotient des produits sous les racines "+M("\\frac{"+a*b*cc+"}{"+d*e*f+"}")+" ?",r6((a*b*cc)/(d*e*f)),M(D(r6((a*b*cc)/(d*e*f))))+"."),GSR("Résultat (avec le coefficient "+M(k2===1?String(k1):"\\frac{"+k1+"}{"+k2+"}")+") ?",val,M(rT(k,m))+".")],
-traps:[TR(r6(val*val),"Le résultat garde une racine : "+M(rT(k,m))+"."),TR(val/ k1*k2,"N'oublie pas les coefficients devant les racines.")]});};
+traps:[TR(r6(val*val),"Tu as élevé au carré : le résultat garde une racine."),TR(val/ k1*k2,"N'oublie pas les coefficients devant les racines.")]});};
 
 
 
@@ -199,7 +199,7 @@ add("puiss",2,[old("puiss",2,["dix"]),old("puiss",2,["erreur"]),old("puiss",2,["
 add("puiss",3,[expoBase,dixMix,prodDix3,old("puiss",3,["sommeneg","fracneg"])]);
 add("sci",1,[old("sci",1,["grand"]),old("sci",1,["petit"]),old("sci",1,["versdec"]),old("sci",1,["dist","cheveu","virus","pop","bacterie","lune","coeur"]),old("sci",2,["comparer"])]);
 add("sci",2,[old("sci",2,["renorm"]),old("sci",2,["mg","nm","um"]),old("sci",2,["km6","dist-km"]),old("sci",3,["renorm-petit"]),old("sci",3,["cm2","km2","mm2"]),old("sci",3,["somme"])]);
-add("sci",3,[old("sci",3,["conv-renorm"]),old("sci",3,["renorm-petit"]),old("sci",3,["somme"]),old("sci",3,["km3","cm3","dm3"]),old("sci",3,["cm2","km2","mm2"])]);
+add("sci",3,[old("sci",3,["conv-renorm"]),old("sci",3,["km3","cm3","dm3"]),...(globalThis.SCI_N3?[SCI_N3.feuille,SCI_N3.cheveu,SCI_N3.plusGrand,SCI_N3.coeurAn]:[])]);
 add("scicalc",1,[old("scicalc",1,["prod"]),old("scicalc",1,["quot"]),old("scicalc",1,["prod-renorm"]),old("scicalc",2,["prodneg","carre"])]);
 add("scicalc",2,[old("scicalc",2,["quot-renorm"]),old("scicalc",2,["erreur"]),old("scicalc",2,["sable","globules","feuille","gouttes"]),old("scicalc",3,["frac"]),old("scicalc",3,["lumiere","billets"]),old("scicalc",3,["riz","fourmi","abeille","terrelune"]),longProd]);
 add("scicalc",3,[longProd,sciQuot,old("scicalc",3,["frac"]),old("scicalc",3,["lumiere","terrelune"])]);
@@ -212,8 +212,8 @@ add("rac",1,[old("rac",2,["encadrer"]),old("rac",1,["racine-decimal"]),old("rac"
 add("rac",2,[old("rac",2,["arete-de","arete-boite","arete-aquarium"]),old("rac",2,["perimetre-tapis","perimetre-salle","perimetre-champ"]),old("rac",2,["erreur"])]);
 add("rac",3,[old("rac",3,["cube-aire"]),old("rac",3,["deux-carres"]),old("rac",3,["meme-aire-rectangle","meme-aire-terrasse"])]);
 add("racprop",1,[old("racprop",1,["racine-cubique","racine-cubique-neg"]),old("racprop",3,["carree-cubique"]),old("racprop",1,["carre-radical"]),old("racprop",1,["produit-entier"]),old("racprop",3,["produit-cubique"]),old("racprop",2,["simplifier","quotient"])]);
-add("racprop",2,[old("racprop",2,["extraire-grand","simplifier"]),old("racprop",2,["extraire-cubique","extraire-cubique-neg","extraire-cubique-grand"]),old("racprop",2,["encadrer-cubique","encadrer-cubique-neg"]),old("racprop",3,["produit-radicaux","quotient-radicaux"]),old("racprop",3,["somme"])]);
-add("racprop",3,[old("racprop",3,["somme-coef"]),old("racprop",3,["produit-radicaux"]),rationaliser,prodQuot,old("racprop",3,["hauteur","diag-carre"])]);
+add("racprop",2,[old("racprop",2,["extraire-grand"]),old("racprop",2,["extraire-cubique","extraire-cubique-neg","extraire-cubique-grand"]),old("racprop",2,["encadrer-cubique","encadrer-cubique-neg"]),old("racprop",3,["produit-radicaux","quotient-radicaux"]),old("racprop",3,["somme"])]);
+add("racprop",3,[old("racprop",3,["somme-coef"]),rationaliser,prodQuot,old("racprop",3,["hauteur","diag-carre"])]);
 const T11={
 rel:[["Additionner et soustraire des relatifs",["addition","moins-negatif","moyenne","dec-somme"]],["Multiplier et diviser des relatifs (règle des signes)",["produit","division","gauche-droite","dec-division","dec-division2","dec-produit"]],["Enchaîner les opérations (priorités, crochets, valeur d'une expression)",["puiss-prio","fraction-rel","crochets","valeur-x"]]],
 fracadd:[["Additionner et soustraire (plus petit dénominateur commun)",["meme","multiple","entier","ppcm","negatif","trois","grand-ppcm","grand-ppcm3"]],["Trouver et corriger une erreur",["erreur"]],["Résoudre un problème (le reste, la fraction manquante)",["jardin","budget","pied","manquant","manquant-neg"]],["Parenthèses et fractions négatives",["parmoins","rel3"]]],
@@ -221,7 +221,7 @@ fracmul:[["Multiplier et diviser des fractions (signes, inverse)",["produit","en
 fracops:[["Calculer d'abord la parenthèse",["parenthese","div-entier"]],["La multiplication avant l'addition",["priorite"]],["Carrés et fractions étagées",["carre","fraction-etagee","carre-div"]],["Décimaux et fractions mêlés",["dec-frac"]],["Problème en plusieurs étapes",["reservoir","reservoir-inv"]]],
 fracconv:[["Fraction, décimal, pourcentage",["f2d","d2f","p2d","p2f","f2p","compare","pct-dec"]],["Nombres périodiques en fraction",["per1","permixte","per2","per-quot"]],["Calculer avec des écritures mêlées (pourcentage d'une fraction, rabais)",["pdefrac","per-pct","soldes"]]],
 puiss:[["Exposants négatifs (fraction)",["negexp","fracneg","sommeneg"]],["Propriétés des puissances (produit, quotient, puissance de puissance)",["prod","pp","quot","signe","dix","quotneg","mix","expo-relatifs","erreur"]],["Puissances de 10 et bases différentes (2 · 5 = 10)",["astuce","decomp","dix-produit","dix-produit3","dix-mix"]]],
-sci:[["Écrire en notation scientifique",["grand","petit","versdec","dist","cheveu","virus","pop","bacterie","lune","coeur","renorm","renorm-petit"]],["Comparer, additionner",["comparer","somme"]],["Convertir des unités en notation scientifique",["mg","nm","um","km6","dist-km","cm2","km2","mm2","km3","cm3","dm3","conv-renorm"]]],
+sci:[["Écrire en notation scientifique",["grand","petit","versdec","dist","cheveu","virus","pop","bacterie","lune","coeur","renorm","renorm-petit"]],["Comparer, additionner",["comparer","somme"]],["Convertir des unités en notation scientifique",["mg","nm","um","km6","dist-km","cm2","km2","mm2","km3","cm3","dm3","conv-renorm"]],["Problèmes : convertir, comparer, puis notation scientifique",["feuille","cheveu-pousse","plus-grand","coeur-annee"]]],
 scicalc:[["Multiplier en notation scientifique (produits, carrés, longs produits)",["prod","prod-renorm","prodneg","carre","long-produit"]],["Diviser en notation scientifique (quotients)",["quot","quot-renorm","erreur","frac","sci-quotient"]],["Problèmes (très grands et très petits nombres)",["sable","globules","feuille","gouttes","lumiere","billets","riz","fourmi","abeille","terrelune"]]],
 racprop:[["Racines carrées et cubiques exactes",["racine-cubique","racine-cubique-neg","carre-radical","produit-entier","encadrer-cubique","encadrer-cubique-neg","carree-cubique"]],["Simplifier une racine (a√b, a∛b)",["simplifier","extraire-grand","extraire-cubique","extraire-cubique-neg","extraire-cubique-grand","somme","somme-coef"]],["Produits et quotients de racines, rationaliser",["quotient","produit-radicaux","quotient-radicaux","produit-cubique","rationaliser","prod-quot"]],["Valeur exacte dans une figure",["hauteur","diag-carre"]]]};
 const C11L={
@@ -231,7 +231,7 @@ fracmul:["Multiplier, diviser, règle des signes","Priorités, fractions étagé
 fracops:["Parenthèses et priorités","Carrés, fractions étagées, décimaux et fractions","Expressions complètes (carré, division, décimaux)"],
 fracconv:["Fraction, décimal, pourcentage, périodique simple","Périodiques mixtes, pourcentages et décimaux mêlés","Calculs avec périodiques, pourcentages et décimaux"],
 puiss:["Exposant négatif, propriétés","Exposants relatifs enchaînés, 2ⁿ · 5ⁿ = 10ⁿ","Quotients de puissances (évaluation)"],
-sci:["Écrire, comparer, convertir","Petits nombres, aires, sommes","Volumes, sommes, renormaliser"],
+sci:["Écrire, comparer, convertir","Petits nombres, aires, sommes","Volumes, renormaliser, problèmes (feuille, cheveu, battements du cœur)"],
 scicalc:["Produit, quotient, carré","Quotients, problèmes, longs produits","Longs calculs sans calculatrice"],
 racprop:["Racines exactes, carrés de racines","Simplifier, racines cubiques, encadrer","Sommes, produits, quotients, rationaliser"]};
 const prof11=()=>{const p=typeof state!=="undefined"&&state&&state.profile;return!!(p&&p.system==="CH"&&p.track!=="mp"&&p.grade===11);};

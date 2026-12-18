@@ -1,72 +1,105 @@
 
 (function(){
-if(typeof C34C14==="undefined")return;
-const{r6,fT,fS,QN,QX,QSet,QP,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TSt,TP,g2,par,sg,P2,pv,xm,lim,cases,choose,L14,T14,C14L,prof14,horsMA1,C14,add,pool,old,sinAx,tanAx,cubique,conjCarre,sinFact,desordre,racinePlus,deuxRacines,ahForme,ahTrinomes,positionAH,construire,trouPoint,obliqueParam,obliquePos,ouiNon,discont,prolongParam,sinCarre,prodPuiss,quotCarre,cbrtInv,quotH,o,dc,approxAff,VF_DER,vraiFaux,tanHoriz,__reg}=C34C14;
-const __L0=new Set(Object.keys(L14)),__T0=new Set(Object.keys(T14));
-
-const fact=(n)=>(n<=1?1:n*fact(n-1));
-const Ar=(n,k)=>fact(n)/ fact(n-k),Cb=(n,k)=>Ar(n,k)/ fact(k);
-const nbT=(v)=>(typeof nb==="function"?nb(v):String(v));
-
-const factQuot=()=>{const n=ri(7,30),k=pk([2,3]);const v=Ar(n,k);
-return QN("Calcule "+M("\\frac{"+n+"!}{"+(n-k)+"!}")+".",v,M("\\frac{"+n+"!}{"+(n-k)+"!} = "+Array.from({length:k},(_,i)=>n-i).join(" \\cdot ")+" = "+nbT(v))+" (les facteurs de "+M((n-k)+"!")+" se simplifient).",
-{ctx:"factorielle-quotient",guide:[GR("Combien de facteurs restent après simplification ?",k,M(k)+" : de "+M(n)+" à "+M(n-k+1)+".")],traps:[TR(n/(n-k),"On ne simplifie pas n!/(n − k)! en n/(n − k)."),TR(fact(k),"C'est "+k+"! ; ici il reste "+Array.from({length:k},(_,i)=>n-i).join(" · ")+".")]});};
-
-const machines=()=>{const n=ri(8,14),k=pk([3,4]),C=pk([["amis s'installent chacun devant une machine à sous différente d'une rangée de","machines"],["amis choisissent chacun un vélo différent dans une station de","vélos"],["randonneurs prennent chacun un lit différent d'un dortoir de","lits"]]),v=Ar(n,k);
-return QN(k+" "+C[0]+" "+n+" "+C[1]+". De combien de façons peuvent-ils le faire ?",v,
-"Les personnes sont distinctes (l'ordre compte), deux personnes n'ont pas la même place : "+M("A_{"+n+"}^{"+k+"} = "+Array.from({length:k},(_,i)=>n-i).join(" \\cdot ")+" = "+nbT(v))+".",
-{ctx:"machines",guide:[GR("Nombre de choix pour le premier ?",n,M(n)+"."),GR("Nombre total ?",v,M(nbT(v))+".")],traps:[TR(Cb(n,k),"C'est le nombre de groupes de "+n+" "+C[1]+" ; ici chacun a SA place : l'ordre compte."),TR(n**k,"Deux personnes ne prennent pas la même place.")]});};
-
-const anaRep=()=>{const W=pk([["ANANAS",{A:3,N:2,S:1}],["BANANE",{A:2,N:2,B:1,E:1}],["ARRÊTER",{R:3,E:1,"Ê":1,A:1,T:1}],["PAPAYE",{P:2,A:2,Y:1,E:1}],["COCOTTE",{C:2,O:2,T:2,E:1}],["ASSASSIN",{A:2,S:4,I:1,N:1}]]),n=W[0].length,reps=Object.values(W[1]).filter((x)=>x>1),v=fact(n)/ reps.reduce((a,x)=>a*fact(x),1);
-return QN("Combien de « mots » différents (anagrammes, avec ou sans signification) peut-on écrire avec toutes les lettres du mot "+W[0]+" ?",v,
-W[0]+" a "+n+" lettres, dont "+Object.entries(W[1]).filter(([,x])=>x>1).map(([l,x])=>x+" « "+l+" »").join(", ")+" : "+M("\\frac{"+n+"!}{"+reps.map((x)=>x+"!").join(" \\cdot ")+"} = "+nbT(v))+".",
-{ctx:"anagramme-repetition",guide:[GR("Nombre de lettres ?",n,M(n)+"."),GR("Nombre d'anagrammes ?",v,M(nbT(v))+".")],traps:[TR(fact(n),"Les lettres répétées sont indiscernables : divise par les factorielles des répétitions."),TR(fact(n)/ reps.reduce((a,x)=>a*x,1),"On divise par la FACTORIELLE du nombre de répétitions.")]});};
-
-const incompatibles=()=>{const a=pk([0.15,0.2,0.25,0.3,0.35]),b=pk([0.1,0.2,0.3,0.4]),inc=true,ab=inc?0:pk([0.05,0.1]);const v=r6(a+b-ab);
-const C=pk([["Dans un lycée, on choisit un élève au hasard.","il fait du football","il fait de la natation"],["On tire au hasard une carte d'un jeu.","c'est un as","c'est un roi"],["On interroge un client au hasard.","il paie par carte","il paie en espèces"]]);
-return QN(C[0]+" "+M("A")+" : « "+C[1]+" », "+M("P(A) = "+nbT(a))+" ; "+M("B")+" : « "+C[2]+" », "+M("P(B) = "+nbT(b))+(inc?". Les événements "+M("A")+" et "+M("B")+" sont incompatibles.":" ; "+M("P(A \\cap B) = "+nbT(ab))+".")+" Calcule "+M("P(A \\cup B)")+".",v,
-M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = "+nbT(a)+" + "+nbT(b)+" - "+nbT(ab)+" = "+nbT(v))+(inc?" (incompatibles : "+M("P(A \\cap B) = 0")+").":"."),
-{ctx:inc?"incompatibles":"reunion-donnee",guide:[GR(M("P(A \\cap B)")+" ?",ab,M(nbT(ab))+(inc?" (incompatibles).":".")),GR(M("P(A \\cup B)")+" ?",v,M(nbT(v))+".")],traps:[inc?TR(r6(a*b),"Incompatibles : ils ne peuvent pas se produire ensemble, P(A ∩ B) = 0."):TR(r6(a+b),"Enlève P(A ∩ B), comptée deux fois."),TR(r6(1-v),"C'est la probabilité de l'événement contraire.")]});};
-
-const defectueuses=()=>{const n=ri(8,12),k=pk([2,3]),v=1/ Cb(n,k);
-return QN("Une rangée de "+n+" machines à café compte "+k+" machines en panne. "+k+" collègues choisissent chacun une machine différente, au hasard. Quelle est la probabilité qu'ils tombent tous sur les machines en panne ? (fraction)",v,
-"Cas possibles : "+M("A_{"+n+"}^{"+k+"} = "+Ar(n,k))+" ; cas favorables : les "+k+" machines en panne, dans n'importe quel ordre : "+M(k+"! = "+fact(k))+". "+M("P = \\frac{"+fact(k)+"}{"+Ar(n,k)+"} = "+fT(v))+".",
-{ctx:"machines-panne",guide:[GR("Nombre de cas possibles ?",Ar(n,k),M(Ar(n,k))+"."),GR("Nombre de cas favorables ?",fact(k),M(fact(k))+"."),GR("Probabilité ?",v,M(fT(v))+".")],traps:[TR(1/ Ar(n,k),"Les "+k+" collègues peuvent se répartir entre les machines en panne de "+fact(k)+" façons."),TR(k/ n,"C'est la probabilité pour UN collègue.")]});};
-
-const deuxEtapes=()=>{const C=pk([["Il pleut demain avec la probabilité","S'il pleut, Léa prend le bus avec la probabilité","s'il ne pleut pas, avec la probabilité","Léa prend le bus"],["Un élève a révisé avec la probabilité","S'il a révisé, il réussit le test avec la probabilité","sinon, avec la probabilité","il réussit le test"],["Une machine est réglée avec la probabilité","Si elle est réglée, une pièce est conforme avec la probabilité","sinon, avec la probabilité","une pièce tirée au hasard est conforme"]]);
-const p=pk([0.2,0.3,0.4,0.6,0.7]),a=pk([0.6,0.7,0.8,0.9]),b=pk([0.1,0.2,0.3,0.4]),v=r6(p*a+(1-p)*b);
-return QN(C[0]+" "+M(nbT(p))+". "+C[1]+" "+M(nbT(a))+" ; "+C[2]+" "+M(nbT(b))+". Quelle est la probabilité que "+C[3]+" ?",v,
-"Deux branches de l'arbre mènent à l'événement : "+M(nbT(p)+" \\cdot "+nbT(a)+" + "+nbT(r6(1-p))+" \\cdot "+nbT(b)+" = "+nbT(r6(p*a))+" + "+nbT(r6((1-p)*b))+" = "+nbT(v))+".",
-{ctx:"arbre-deux-branches",guide:[GR("Probabilité de la première branche ?",p*a,M(nbT(r6(p*a)))+"."),GR("Probabilité de la seconde branche ?",(1-p)*b,M(nbT(r6((1-p)*b)))+"."),GR("Probabilité cherchée ?",v,M(nbT(v))+".")],
-traps:[TR(r6(p*a),"Il y a deux branches : ajoute la seconde."),TR(r6(a+b),"Multiplie le long de chaque branche avant d'additionner."),TR(r6((a+b)/ 2),"Les deux branches n'ont pas le même poids.")]});};
-
-const dixAuMoins=()=>{const S=pk([[10,3],[9,4],[11,2],[8,5]]),n=pk([3,4,5,6]),p=S[1]/ 36,v=r6(1-(1-p)**n);
-return{...QN("On lance "+n+" fois deux dés équilibrés. Quelle est la probabilité d'obtenir au moins une fois une somme égale à "+S[0]+" ? (arrondi au millième)",v,
-"Somme "+S[0]+" : "+S[1]+" issues sur 36, "+M("p = \\frac{"+S[1]+"}{36}")+". Contraire : jamais "+S[0]+" en "+n+" lancers, "+M("\\left(1 - \\frac{"+S[1]+"}{36}\\right)^{"+n+"}")+". "+M("P = 1 - \\left(\\frac{"+(36-S[1])+"}{36}\\right)^{"+n+"} \\approx "+nbT(+v.toFixed(3)))+".",
-{ctx:"somme-au-moins",guide:[GR("Nombre d'issues donnant la somme "+S[0]+" (sur 36) ?",S[1],M(S[1])+"."),GR("Probabilité de n'obtenir jamais "+S[0]+" (arrondie au millième) ?",+((1-p)**n).toFixed(3),M(nbT(+((1-p)**n).toFixed(3)))+".",0.001),GR("Probabilité cherchée ?",+v.toFixed(3),M(nbT(+v.toFixed(3)))+".",0.001)],
-traps:[TR(r6(n*p),"On n'additionne pas les probabilités des lancers : passe par le contraire."),TR(r6((1-p)**n),"C'est la probabilité de ne JAMAIS l'obtenir.")]}),spec:{kind:"value",value:+v.toFixed(3),round:0.001},canon:String(+v.toFixed(3)).replace(".",",")};};
-add("combi",1,[old("combi",1,["groupe-jass","groupe-loto","groupe-livres"]),old("combi",1,["podium","bureau","tierce"]),old("combi",1,["course","etagere","photo"]),factQuot]);
-add("combi",2,[old("combi",2,["combinaisons-pizza","combinaisons-mains","combinaisons-deleg"]),old("combi",2,["puissance-qcm","puissance-code","puissance-cadenas"]),old("combi",2,["anagramme"]),machines,anaRep]);
-add("combi",3,[old("combi",3,["comite-exact"]),old("combi",3,["au-moins-une"]),old("combi",3,["poignees-inverse"]),old("combi",3,["cote-a-cote"]),old("combi",3,["chiffres-distincts"])]);
-T14.combi=[["Principe multiplicatif (avec répétition, chiffres)",["puissance-qcm","puissance-code","puissance-cadenas","chiffres-distincts"]],["Permutations (avec ou sans répétition)",["course","etagere","photo","anagramme","anagramme-repetition","cote-a-cote"]],
-["Arrangements (l'ordre compte)",["podium","bureau","tierce","machines","factorielle-quotient"]],["Combinaisons (l'ordre ne compte pas)",["groupe-jass","groupe-loto","groupe-livres","combinaisons-pizza","combinaisons-mains","combinaisons-deleg","comite-exact","poignees-inverse","au-moins-une"]]];
-C14L.combi=["Factorielles, permutations, arrangements, combinaisons","Choisir le modèle : combinaisons, répétitions, anagrammes, places","Comité exact, au moins un, poignées de main, côte à côte, chiffres distincts"];
+if(typeof C2C13==="undefined")return;
+const{r6,fT,fS,QN,QX,QSet,QP,QS,GR,GX,GSet,GP,TX,pk,ri,nz,TR,TP,g2,pt,par,tm,lin,red,exS,cerT,devT,TRIP,choose,L13,T13,C13L,C13,add,pool,old,oldT,perimetre,nature,distParam,TSt,gravite,interAxes,deuxPoints,vectDirCart,perpCart,concours,cr,equationC,posPoint,interAxeX,centreDev,paramC,posDroite,interDev,troisPoints,tangentAxe,interRed,interFrac,mediane,paraParam,triInt,orthocentre,circCentre,tanPtsHoriz,REPS,centreAxe,tanEquation,tanOblique,deuxAxes,pmul,prod,padd,ptrim,pval,pT,pS,pdiv,xm,plusP,xmS,DIVS,racineTest,divX2,quotReste,divDeg2Reste,restePuiss,resteDeux,horner2x,zerosT,evidenceZeros,produitNul,bicSimple,factComplet,deg4Rat,tricarree,factDeg4,comportement,signeIntervalle,zerosPointVal,deuxConditions,boite,OPS,OPT,NEG,ssT,evidence2,diffCarres,produit4,QF,fr,lnT,lnS,produitSimple,sommeMemeDen,quotientFrac,sommeDeux,xKsurX,memeDen,deg2Simple,etrangere,SS,GSSv,TSv,comparerSimple,domaineRacine,quotientTrinomes,hom,zeroHomog,den0,formeRedK,axesHomog,centreHomog,formeRed,ahParam,interDroiteH,paramAsym,formeAsym,paramInterdite,sommeTrinome,quotientFractions,paramAucune,etageInverse,etageProduit,continue1,etageQuotient,continue2,etageDouble,continue3,PR,vidange,allerRetour,melange,courant,concentration2,moyInverse,travailEcart,prixUnitaire,tempsGagne,imageInterdite,pointFixe,recipGeneral,QR,pw,puissNeg,coefPuiss,lectureFn,baseFraction,comparerExp,deuxBases,sommePuiss,changeVar,tauxDeuxAns,demiVieInv,demiSeuil,demiVieCalc,chf,comparerPlac,puissSimple,racineVersPuiss,xPuiss,produitRacines2,puissFracBase,calculMixte,quotientRacines4,lg,logFraction,logRacine,propSimple,eqDef,logBaseInv,exprimer,eqLogSimple,eqLog,eqExpLog,calcLog2,inverseLog,exacteInv,baseRacine,produitChaine,calcBaseFrac,equationBase,sommeBases,exacteComp,cubeSimple,pointSym,recipAffFrac,racineVal,verifRecip,compoRecip,recipPoints,recipInter,sansAbs,absCarre,absSommeEq,absDeux,contParam2,troisMorceaux,domaineSimple,compoFracVal,compoEq,compoParam,injChoix,imageIntervalle,restreindreNeg,preimageNeg,restreindreNegFrac,decOrdre,decTrois,decFFrac,decMax,DG,sn,cs,dg,cosExact,angleExact,ambigu,angleObtus,deuxVisees,medianeCos,coteAire,aireIsocele,losange,aireTroisCotes,__reg}=C2C13;
+const __L0=new Set(Object.keys(L13)),__T0=new Set(Object.keys(T13));
 
 
-add("probaxiomes",1,[old("probaxiomes",2,["intersection","reunion"]),old("probaxiomes",2,["jass"]),old("probaxiomes",3,["deux-des-six","deux-des-somme","deux-des-ecart","deux-des-produit"]),incompatibles,old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"])]);
-add("probaxiomes",2,[old("probaxiomes",2,["sondage-lecture","sondage-animaux","sondage-loisirs"]),old("probaxiomes",1,["simultane-mixte","simultane-deux"]),old("probaxiomes",3,["a-seulement"]),defectueuses,old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"])]);
-add("probaxiomes",3,[old("probaxiomes",1,["tous-differents-lettres","tous-differents-chiffres","tous-differents-anniversaires"]),old("probaxiomes",1,["au-moins-un-six","au-moins-un-as"]),old("probaxiomes",3,["de-truque-pair","de-truque-six","de-truque-petit"]),old("probaxiomes",1,["simultane-mixte"])]);
-T14.probaxiomes=[["Équiprobabilité : dénombrer les cas",["simultane-mixte","simultane-deux","tous-differents-lettres","tous-differents-chiffres","tous-differents-anniversaires","jass","machines-panne","deux-des-produit","deux-des-six","deux-des-somme","deux-des-ecart"]],
-["Événement contraire (« au moins un »)",["au-moins-un-six","au-moins-un-as"]],["Réunion, intersection, incompatibles",["incompatibles","reunion","intersection","sondage-lecture","sondage-animaux","sondage-loisirs","a-seulement"]],["Axiomes : dé truqué",["de-truque-pair","de-truque-six","de-truque-petit"]]];
-C14L.probaxiomes=["Réunion et intersection, carte de jass, deux dés, incompatibles, dé truqué","Sondages, tirage simultané, A seulement, machines en panne, dé truqué","Tous différents, au moins un (contraire), dé truqué, tirage mixte"];
-add("probarbre",1,[old("probarbre",1,["exactement-une"]),old("probarbre",1,["serie-parallele-alarme","serie-parallele-circuit","serie-parallele-reseau"]),old("probarbre",1,["premier-succes-de","premier-succes-archere","premier-succes-basket"]),deuxEtapes]);
-add("probarbre",2,[old("probarbre",2,["urne-sans-remise"]),old("probarbre",2,["urne-deux-couleurs"]),old("probarbre",2,["au-moins-un-archer","au-moins-un-feux-rouges","au-moins-un-graines"]),dixAuMoins]);
-add("probarbre",3,[old("probarbre",3,["deux-urnes-de","deux-urnes-piece"]),old("probarbre",3,["second-tirage"]),old("probarbre",3,["trois-meme-couleur"]),dixAuMoins]);
-T14.probarbre=[["Tirages sans remise",["exactement-une","urne-sans-remise","second-tirage","trois-meme-couleur"]],["Produit le long d'une branche (indépendance)",["premier-succes-de","premier-succes-archere","premier-succes-basket","urne-deux-couleurs"]],
-["Plusieurs branches (deux étapes, deux urnes)",["arbre-deux-branches","deux-urnes-de","deux-urnes-piece"]],["Contraire et montages (« au moins un », série-parallèle)",["serie-parallele-alarme","serie-parallele-circuit","serie-parallele-reseau","au-moins-un-archer","au-moins-un-feux-rouges","au-moins-un-graines","somme-au-moins"]]];
-C14L.probarbre=["Exactement une, série-parallèle, premier succès, deux branches","Sans remise, avec remise, au moins un, somme de deux dés répétée","Deux urnes, second tirage, trois de même couleur, au moins une fois"];
+const amplitudeNeg=()=>{const a=pk([2,3,4,5]),b=pk([2,3]),d=nz(-4,4),f=pk(["sin","cos"]);
+return QN("Quelle est la valeur maximale de "+M("f(x) = -"+a+"\\"+f+"("+b+"x)"+tm(d,"",false))+" ?",a+d,
+M("\\"+f+"("+b+"x)")+" varie entre "+M("-1")+" et "+M("1")+" ; "+M("-"+a+"\\"+f+"("+b+"x)")+" entre "+M(-a)+" et "+M(a)+" : maximum "+M(a+tm(d,"",false)+" = "+(a+d))+".",
+{ctx:"amplitude-neg",guide:[GR("Amplitude ?",a,M(a)+".")],traps:[TR(d-a,"Le signe « − » échange maximum et minimum, mais l'amplitude reste "+M(a)+"."),TR(-a+d+2*a,"Maximum = d + amplitude.")]});};
+const zeroRad=()=>{const[c,k]=pk([[3,2],[6,2],[4,2],[3,3],[6,3],[2,3]]),sh=Math.PI/ c,x0=sh/ k;
+const n=1,den=c*k;
+return QN("Quel est le plus petit zéro strictement positif de "+M("f(x) = \\sin\\left("+k+"x - "+fr("\\pi",c)+"\\right)")+" (x en radians) ? (valeur exacte, avec "+M("\\pi")+")",x0,
+M("\\sin u = 0")+" pour "+M("u = m\\pi")+" ; "+M(k+"x - "+fr("\\pi",c)+" = 0")+" donne "+M("x = "+fr("\\pi",den))+" (plus petit positif).",{ctx:"zero-rad",canon:"π/"+den,guide:[GR("Valeur de "+M(k+"x")+" (avec π) ?",sh,M(fr("\\pi",c))+".")],traps:[TR(sh,"Divise encore par "+M(k)+"."),TR(-sh/ k,"Erreur de signe en isolant "+M("x")+" : le terme "+M("-"+fr("\\pi",c))+" passe de l'autre côté avec un « + ».")]});};
+const periodeParam=()=>{const[b,P,Pt]=pk([[0.5,4*Math.PI,"4\\pi"],[0.25,8*Math.PI,"8\\pi"],[3,(2*Math.PI)/ 3,fr("2\\pi",3)],[4,Math.PI/ 2,fr("\\pi",2)],[1/ 3,6*Math.PI,"6\\pi"]]),a=pk([2,3,-2]);
+return QN("Pour quelle valeur de "+M("b > 0")+" la fonction "+M("f(x) = "+a+"\\sin(bx)")+" (x en radians) a-t-elle pour période "+M(Pt)+" ? (fraction acceptée)",b,
+"La période de "+M("\\sin(bx)")+" est "+M(fr("2\\pi","b"))+" : "+M(fr("2\\pi","b")+" = "+Pt)+", "+M("b = "+fT(b))+".",{ctx:"periode-param",guide:[GR(M("b")+" ?",b,M(fT(b))+".")],traps:[TR(1/ b,M("b = "+fr("2\\pi","\\text{période}"))+", pas l'inverse."),TR(Math.abs(a),"L'amplitude ne change pas la période.")]});};
+add("trigfn",1,[old("trigfn",1,["amplitude"]),old("trigfn",1,["extremum"]),old("trigfn",1,["position-min","position-max"]),old("trigfn",2,["periode-deg"])]);
+add("trigfn",2,[old("trigfn",2,["periode-rad"]),old("trigfn",2,["image"]),amplitudeNeg,zeroRad]);
+add("trigfn",3,[old("trigfn",3,["max-min-d","max-min-a"]),old("trigfn",3,["zeros"]),old("trigfn",3,["min-cos","max-sin"]),periodeParam]);
+T13.trigfn=[["Amplitude, extremums, axe d'équilibre",["amplitude","extremum","amplitude-neg","max-min-d","max-min-a"]],["Période (degrés, radians)",["periode-deg","periode-rad","periode-param"]],
+["Position des extremums, zéros, image",["position-min","position-max","image","zero-rad","zeros","min-cos","max-sin"]]];
+C13L.trigfn=["Amplitude, extremum, position du maximum, période en degrés","Période en radians, image, maximum avec a < 0, zéro en radians","a et d par max et min, nombre de zéros, premier extremum, b par la période"];
 
-Object.assign(C34C14,{fact,Ar,Cb,nbT,factQuot,machines,anaRep,incompatibles,defectueuses,deuxEtapes,dixAuMoins});
-__reg(Object.keys(L14).filter((k)=>!__L0.has(k)),Object.keys(T14).filter((k)=>!__T0.has(k)));
+
+const EX={30:[["\\frac{\\sqrt{3}}{2}",Math.sqrt(3)/ 2],["\\frac{1}{2}",0.5]],45:[["\\frac{\\sqrt{2}}{2}",Math.SQRT1_2],["\\frac{\\sqrt{2}}{2}",Math.SQRT1_2]],60:[["\\frac{1}{2}",0.5],["\\frac{\\sqrt{3}}{2}",Math.sqrt(3)/ 2]]};
+const exactSimple=()=>{const a=pk([30,60]),f=pk(["cos","sin"]),v=f==="cos"?Math.cos(a*DG):Math.sin(a*DG);
+return QN("Donne la valeur exacte de "+M("\\"+f+" "+a+"°")+".",v,M("\\"+f+" "+a+"° = "+(Math.abs(v-0.5)<1e-9?fr(1,2):fr("\\sqrt{3}",2)))+" (triangle équilatéral coupé en deux).",{ctx:"exact-simple",canon:Math.abs(v-0.5)<1e-9?"1/2":"√3/2",guide:[GR("Valeur ?",v,M(Math.abs(v-0.5)<1e-9?fr(1,2):fr("\\sqrt{3}",2))+".")],traps:[TR(Math.abs(v-0.5)<1e-9?Math.sqrt(3)/ 2:0.5,"Sinus et cosinus de "+M("30°")+" et "+M("60°")+" sont échangés.")]});};
+const coordAxe=()=>{const a=pk([90,180,270,360,-90]),P=[Math.round(Math.cos(a*DG)),Math.round(Math.sin(a*DG))];
+return QP("Donne les coordonnées du point du cercle trigonométrique associé à l'angle "+M(a+"°")+". Réponds « x ; y ».",P,"Le point est "+M("(\\cos("+a+"°) \\,;\\, \\sin("+a+"°)) = ("+P[0]+" \\,;\\, "+P[1]+")")+" : sur un axe, à une distance 1 de l'origine.",
+{ctx:"coord-axe",guide:[GR(M("\\cos "+a+"°")+" ?",P[0],M(P[0])+".")],traps:[TP([P[1],P[0]],"x = cos, y = sin.")]});};
+const arc=()=>{const r=pk([3,4,5,6,8,10]),[tT,tv]=pk([[fr("\\pi",3),Math.PI/ 3],[fr("2\\pi",3),(2*Math.PI)/ 3],[fr("3\\pi",4),(3*Math.PI)/ 4],[fr("5\\pi",6),(5*Math.PI)/ 6],["1{,}5",1.5],["2",2]]),L=r*tv;
+return QR("Calcule la longueur d'un arc de cercle de rayon "+M(r)+" cm et d'angle au centre "+M(tT)+" rad (en cm, au centième).",L,0.01,"En radians, "+M("L = r\\theta = "+r+" \\cdot "+tT+" \\approx "+nb(Math.round(L*100)/ 100))+" cm.",
+{ctx:"arc",guide:[GR("Longueur (au centième) ?",L,M(nb(Math.round(L*100)/ 100))+".",0.01)],traps:[TR((L*Math.PI)/ 180,"L'angle est déjà en radians : "+M("L = r\\theta")+".")]});};
+const radTours=()=>{const[n,d]=pk([[17,6],[13,4],[11,3],[19,6],[9,4],[-5,6],[-7,4]]),v=((((n/ d)%2)+2)%2),num=Math.round(v*d);
+return QN("Quel angle de "+M("[0 \\,;\\, 2\\pi[")+" a le même point sur le cercle trigonométrique que "+M(fr((n<0?"-":"")+Math.abs(n)+"\\pi",d))+" ? (valeur exacte, avec "+M("\\pi")+")",v*Math.PI,
+"On "+(n>0?"retire":"ajoute")+" des tours de "+M("2\\pi = "+fr(2*d+"\\pi",d))+" : "+M(fr(num+"\\pi",d))+".",{ctx:"rad-tours",canon:num+"π/"+d,guide:[GR("Valeur (avec π) ?",v*Math.PI,M(fr(num+"\\pi",d))+".")],traps:[TR(((n/ d)*Math.PI)%Math.PI,"Un tour vaut "+M("2\\pi")+", pas "+M("\\pi")+".")]});};
+add("trigcercle",1,[old("trigcercle",1,["deg-rad","rad-deg"]),old("trigcercle",1,["quadrant"]),exactSimple,coordAxe]);
+add("trigcercle",2,[old("trigcercle",2,["angle-cos","angle-sin"]),old("trigcercle",2,["coordonnees"]),old("trigcercle",2,["sin-exact","cos-exact"]),arc]);
+add("trigcercle",3,[old("trigcercle",3,["tours"]),old("trigcercle",3,["coord-rad"]),old("trigcercle",3,["tan-exact"]),radTours]);
+T13.trigcercle=[["Degrés et radians, quadrants, tours, longueur d'arc",["deg-rad","rad-deg","quadrant","arc","tours","rad-tours"]],["Valeurs exactes (sin, cos, tan)",["exact-simple","sin-exact","cos-exact","tan-exact"]],
+["Coordonnées d'un point du cercle, angle depuis sin ou cos",["coord-axe","coordonnees","angle-cos","angle-sin","coord-rad"]]];
+C13L.trigcercle=["Conversions, quadrant, sin et cos de 30° et 60°, points sur les axes","Angle depuis sin ou cos, coordonnées, valeurs exactes, longueur d'arc","Tours, coordonnées en radians, tangente, angle ramené à [0 ; 2π["];
+
+
+const sinXPlus=()=>{const c=pk([10,20,30,40,50,60]),f=pk(["sin","cos"]),v=f==="sin"?90:0,x=(((v-c)%360)+360)%360;
+return QSet("Résous "+M("\\"+f+"(x + "+c+"°) = 1")+" pour "+M("0° \\le x < 360°")+". (en degrés)",[x],M("\\"+f+" u = 1")+" pour "+M("u = "+v+"° + k \\cdot 360°")+" : "+M("x + "+c+"° = "+(v||360)+"°")+", "+M("x = "+x+"°")+".",
+{ctx:"sin-x-plus",guide:[GR("Angle "+M("u = x + "+c+"°")+" tel que "+M("\\"+f+" u = 1")+", avec "+M(c+"° \\le u < "+(360+c)+"°")+" ?",v||360,M((v||360)+"°")+(v?".":" (0° est hors de cet intervalle)."))],traps:[TSt([v+c],"On SOUSTRAIT "+M(c+"°")+" pour isoler "+M("x")+".")]});};
+const cosIntervalle=()=>{const[k,r,f]=pk([["\\frac{1}{2}",60,"cos"],["\\frac{\\sqrt{2}}{2}",45,"cos"],["\\frac{\\sqrt{3}}{2}",30,"cos"],["\\frac{1}{2}",30,"sin"],["\\frac{\\sqrt{2}}{2}",45,"sin"]]),sols=f==="cos"?[r,-r,360-r,r-360]:[r,180-r,r-360,-180-r];
+return QSet("Résous "+M("\\"+f+" x = "+k)+" pour "+M("-360° \\le x < 360°")+". (en degrés)",sols,
+"Angle de référence "+M(r+"°")+" ; sur un tour "+M("[0° \\,;\\, 360°[")+" : "+M(zerosT(sols.filter((v)=>v>=0)))+" ; on retire un tour pour l'autre : "+M(zerosT(sols.filter((v)=>v<0)))+". En tout "+M(zerosT(sols))+".",
+{ctx:"cos-intervalle",guide:[GSet("Solutions dans "+M("[0° \\,;\\, 360°[")+" ?",sols.filter((v)=>v>=0),M(zerosT(sols.filter((v)=>v>=0)))+".")],traps:[TSt(sols.filter((v)=>v>=0),"L'intervalle contient DEUX tours : il y a quatre solutions.")]});};
+add("trigeq",1,[old("trigeq",1,["cos-pos","sin-pos"]),old("trigeq",1,["valeurs-cles"]),old("trigeq",2,["isoler-sin","isoler-cos"]),sinXPlus]);
+add("trigeq",2,[old("trigeq",2,["tan"]),old("trigeq",2,["2cos+1","2sin+1"]),old("trigeq",1,["cos-neg","sin-neg"]),old("trigeq",3,["sin=cos"])]);
+add("trigeq",3,[old("trigeq",3,["sin-kx"]),old("trigeq",3,["sin-egal-sin"]),old("trigeq",3,["carre"]),old("trigeq",3,["isoler2-sin","isoler2-cos"]),cosIntervalle]);
+T13.trigeq=[["sin x = k, cos x = k (valeurs clés, intervalle de deux tours)",["cos-pos","sin-pos","valeurs-cles","cos-neg","sin-neg","cos-intervalle"]],["Isoler la fonction, tangente",["isoler-sin","isoler-cos","tan","2cos+1","2sin+1","isoler2-sin","isoler2-cos"]],
+["sin(x + c), sin(kx), sin A = sin B, sin x = cos x, carré",["sin-x-plus","sin=cos","sin-kx","sin-egal-sin","carre"]]];
+C13L.trigeq=["Valeurs clés, isoler, sin(x + c) = 1","Tangente, 2 sin x + 1 = 0, cos et sin négatifs, sin x = cos x","sin(kx), sin A = sin B, carré, deux tours"];
+
+
+const complSimple=()=>{const v=pk([0.2,0.3,0.6,0.75,0.8]),f=pk(["sin","cos"]),g=f==="sin"?"cos":"sin";
+return QN("On sait que "+M("\\"+f+"\\alpha = "+nb(v))+". Que vaut "+M("\\"+g+"(90° - \\alpha)")+" ?",v,"Angles complémentaires : "+M("\\"+g+"(90° - \\alpha) = \\"+f+"\\alpha = "+nb(v))+".",
+{ctx:"compl-simple",guide:[GR("Valeur ?",v,M(nb(v))+".")],traps:[TR(-v,"Pas de changement de signe : "+M("90° - \\alpha")+" est aussi un angle aigu si "+M("\\alpha")+" l'est."),TR(Math.sqrt(1-v*v),"Avec "+M("90° - \\alpha")+", sinus et cosinus s'échangent.")]});};
+const assocDeux=()=>{const[s,c]=pk([[0.6,0.8],[0.8,0.6],[0.28,0.96],[0.96,0.28]]),w=pk(["cos180","cos-180+","sin360"]);
+const V=w==="cos180"?-c:w==="cos-180+"?-c:-s,E=w==="cos180"?"\\cos(180° - \\alpha)":w==="cos-180+"?"\\cos(180° + \\alpha)":"\\sin(360° - \\alpha)";
+return QN("L'angle "+M("\\alpha")+" est aigu et "+M("\\sin\\alpha = "+nb(s))+". Calcule "+M(E)+".",V,
+M("\\cos\\alpha = \\sqrt{1 - "+nb(s)+"^2} = "+nb(c))+" (angle aigu) ; "+M(E+" = "+(w==="sin360"?"-\\sin\\alpha":"-\\cos\\alpha")+" = "+nb(V))+".",
+{ctx:"assoc-deux",guide:[GR(M("\\cos\\alpha")+" ?",c,M(nb(c))+".")],traps:[TR(-V,"Attention au signe de l'angle associé."),TR(w==="sin360"?-c:-s,"Associé de "+M("\\alpha")+" : "+(w==="sin360"?"on garde le sinus.":"on garde le cosinus."))]});};
+const assocRad=()=>{const v=pk([0.2,0.3,0.4,0.6]),V=v+v+v;
+return QN("On sait que "+M("\\sin x = "+nb(v))+" (x en radians). Calcule "+M("\\sin(\\pi - x) + \\cos\\left("+fr("\\pi",2)+" - x\\right) - \\sin(-x)")+".",V,
+M("\\sin(\\pi - x) = \\sin x")+", "+M("\\cos\\left("+fr("\\pi",2)+" - x\\right) = \\sin x")+", "+M("\\sin(-x) = -\\sin x")+" : "+M("3\\sin x = "+nb(V))+".",
+{ctx:"assoc-rad",guide:[GR(M("\\cos\\left("+fr("\\pi",2)+" - x\\right)")+" ?",v,M(nb(v))+".")],traps:[TR(v,M("-\\sin(-x) = +\\sin x")+"."),TR(-v,"Trois termes valent "+M("\\sin x")+".")]});};
+add("trigassoc",1,[old("trigassoc",1,["reference"]),old("trigassoc",1,["assoc-sin180-alpha","assoc-cos180-alpha","assoc-sin180+alpha","assoc-sin-alpha","assoc-cos-alpha","assoc-cos360-alpha"]),old("trigassoc",1,["pythagore"]),complSimple]);
+add("trigassoc",2,[old("trigassoc",2,["complementaire"]),old("trigassoc",2,["tan"]),old("trigassoc",2,["obtus"]),assocDeux]);
+add("trigassoc",3,[old("trigassoc",3,["quadrant-1","quadrant-4"]),old("trigassoc",3,["expression"]),old("trigassoc",3,["combinaison"]),assocRad]);
+T13.trigassoc=[["Angles associés (−α, 180° ± α, 360° − α, π − x)",["reference","assoc-sin180-alpha","assoc-cos180-alpha","assoc-sin180+alpha","assoc-sin-alpha","assoc-cos-alpha","assoc-cos360-alpha","assoc-deux","assoc-rad"]],
+["Relations fondamentales (sin² + cos² = 1, tangente, quadrant)",["pythagore","tan","obtus","quadrant-1","quadrant-4","expression"]],["Angles complémentaires, combinaisons",["compl-simple","complementaire","combinaison"]]];
+C13L.trigassoc=["Angle de référence, angles associés, Pythagore, complémentaire","90° + α, tangente, angle obtus, associé et Pythagore","Quadrant donné, sin² − cos², combinaison, radians"];
+
+
+const tripleSin=()=>{const[k,r,kT]=pk([["\\frac{1}{2}",30,"1/2"],["\\frac{\\sqrt{2}}{2}",45,"√2/2"],["\\frac{\\sqrt{3}}{2}",60,"√3/2"]]),sols=[r,180-r,360+r,540-r].map((u)=>u/ 3).filter((x)=>x<180);
+return QSet("Résous "+M("\\sin(3x) = "+k)+" pour "+M("0° \\le x < 180°")+". (en degrés)",sols,
+"On pose "+M("u = 3x")+", avec "+M("0° \\le u < 540°")+" : "+M("u = "+r+"°, "+(180-r)+"°, "+(360+r)+"°")+(540-r<540?" ou "+M((540-r)+"°"):"")+" ; puis "+M("x = "+fr("u",3))+" : "+M(zerosT(sols))+".",
+{ctx:"triple-sin",guide:[GSet("Valeurs de "+M("u")+" dans "+M("[0° \\,;\\, 540°[")+" ?",[r,180-r,360+r,540-r],M(zerosT([r,180-r,360+r,540-r]))+".")],traps:[TSt([r/ 3,(180-r)/ 3],"Avec "+M("3x")+", l'angle "+M("u")+" fait un tour et demi : il y a plus de solutions.")]});};
+const valeurModele=()=>{const d=pk([4,5,6,8,10]),a=pk([1,2,3]),w=pk([30,15]),t=pk(w===30?[1,5,7,11]:[2,10,14,22]),v=d+a*sn(w*t);
+return QN("La hauteur d'eau d'un port (en m) est "+M("h(t) = "+d+" + "+(a===1?"":a)+"\\sin("+w+"t)")+" (t en heures, angle en degrés). Calcule "+M("h("+t+")")+".",v,
+M("h("+t+") = "+d+" + "+(a===1?"":a+" \\cdot ")+"\\sin("+w*t+"°) = "+d+" + "+(a===1?"":a+" \\cdot ")+(sn(w*t)<0?"\\left("+fT(sn(w*t))+"\\right)":fT(sn(w*t)))+" = "+nb(v))+" m.",
+{ctx:"valeur-modele",guide:[GR(M("\\sin("+w*t+"°)")+" ?",sn(w*t),M(fT(sn(w*t)))+".")],traps:[TR(d+a*Math.sin(w*t),"L'angle est en degrés."),TR(d+a,M("\\sin("+w*t+"°)")+" ne vaut pas 1.")]});};
+add("trigeq2",1,[old("trigeq2",1,["double-sin","double-cos"]),old("trigeq2",1,["modele-max-bassin","modele-min-serre","modele-max-serre","modele-min-bassin"]),old("trigeq2",1,["periode-min","periode-h"]),valeurModele]);
+add("trigeq2",2,[tripleSin,old("trigeq2",2,["sinusoide-d","sinusoide-a"]),old("trigeq2",2,["port-hauteur"]),old("trigeq2",2,["port-heure"])]);
+add("trigeq2",3,[old("trigeq2",3,["cos-bx-0"]),old("trigeq2",3,["roue-max","roue-min"]),old("trigeq2",3,["port-equation"])]);
+T13.trigeq2=[["Équations sin(bx) = k, cos(bx) = k",["double-sin","double-cos","triple-sin","cos-bx-0"]],["Modèle : amplitude, axe, période",["modele-max-bassin","modele-min-serre","modele-max-serre","modele-min-bassin","periode-min","periode-h","sinusoide-d","sinusoide-a","roue-max","roue-min"]],
+["Modèle : valeur, instant (marée, grande roue)",["valeur-modele","port-hauteur","port-heure","port-equation"]]];
+C13L.trigeq2=["sin(2x) = k, maximum d'un modèle, période, valeur du modèle","sin(3x) = k, a et d d'une sinusoïde, hauteur et heure de marée","cos(bx) = 0, grande roue, équation du port"];
+
+Object.assign(C2C13,{amplitudeNeg,zeroRad,periodeParam,EX,exactSimple,coordAxe,arc,radTours,sinXPlus,cosIntervalle,complSimple,assocDeux,assocRad,tripleSin,valeurModele});
+
+{const G=globalThis.C2C13.grille13;
+G("trigassoc",{1:["1:compl-simple","1:assoc-cos-alpha|assoc-sin-alpha|assoc-sin180+alpha|assoc-sin180-alpha|assoc-cos180-alpha|assoc-cos360-alpha","2:complementaire"],2:["1:reference","1:pythagore","2:obtus","2:assoc-deux","2:tan"],3:["3:combinaison","3:assoc-rad","3:expression","3:quadrant-1|quadrant-4"]});
+G("trigeq",{1:["1:valeurs-cles","1:isoler-cos","1:isoler-sin","1:sin-pos|cos-pos"],2:["1:sin-x-plus","3:isoler2-cos|isoler2-sin","2:sin=cos","2:2sin+1","2:tan","2:sin-neg","2:cos-neg","2:2cos+1"],3:["3:sin-kx","3:sin-egal-sin","3:cos-intervalle","3:carre"]});
+G("trigeq2",{1:["1:periode-h|periode-min","1:valeur-modele","1:modele-max-serre|modele-max-bassin","1:modele-min-serre|modele-min-bassin"],2:["1:double-sin|double-cos","2:port-hauteur","2:triple-sin","2:sinusoide-a","2:port-heure","2:sinusoide-d"],3:["3:port-equation","3:cos-bx-0","3:roue-min","3:roue-max"]});}
+__reg(Object.keys(L13).filter((k)=>!__L0.has(k)),Object.keys(T13).filter((k)=>!__T0.has(k)));
 })();
 

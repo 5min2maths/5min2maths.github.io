@@ -21,8 +21,8 @@ const tf=v0/ a,dist=(v0*v0)/(2*a);
 const ex=(v)=>Math.abs(v*100-Math.round(v*100))<1e-9,PT=(lab,u,v)=>ex(v)?[lab+" ("+u+")",v]:[lab+" ("+u+", au centième)",v,0.01];
 return P("Une voiture roule à "+M(v0)+" m/s et freine : sa vitesse vaut "+M("v(t) = "+v0+" - "+a+"t")+" (m/s) jusqu'à l'arrêt.",
 [PT("a) Durée du freinage","s",tf),PT("b) Distance de freinage","m",dist),["c) Quelle décélération (m/s²) faudrait-il pour s'arrêter en "+M(D(D2))+" m ?",a2]],
-["Arrêt : v(t) = 0. Distance = intégrale de la vitesse, de 0 jusqu'à l'arrêt.",
-"c) Avec v(t) = "+v0+" − ct : arrêt en "+v0+" ÷ c, distance "+v0+"² ÷ (2c). Résous "+v0*v0+" ÷ (2c) = "+T(D2)+"."],
+["Arrêt : \\(v(t) = 0\\). Distance = intégrale de la vitesse, de 0 jusqu'à l'arrêt.",
+"c) Avec \\(v(t) = "+v0+" - ct\\) : arrêt en \\("+v0+" \\div c\\), distance \\("+v0+"^2 \\div (2c)\\). Résous \\("+v0*v0+" \\div (2c) = "+D(D2)+"\\)."],
 "a) "+M(v0+" - "+a+"t = 0 \\iff t = "+fx(tf))+" s. b) "+M("\\int_0^{"+fx(tf)+"} ("+v0+" - "+a+"t)\\,dt = \\Big["+v0+"t - "+fx(a/ 2)+"t^2\\Big]_0^{"+fx(tf)+"} = "+(ex(dist)?D(dist):frac(v0*v0,2*a)+" \\approx "+D(r2c(dist))))+" m. c) "+M("\\frac{"+v0*v0+"}{2c} = "+D(D2)+" \\iff c = "+D(a2))+" m/s².");
 },
 ],
@@ -32,8 +32,8 @@ const m=ri(1,3),v0=3*m*m+ri(2,12),Tt=pk([m+1,m+3,m+4].filter((t)=>t!==2*m));
 const vT=3*Tt*Tt-6*m*Tt+v0,xT=Tt**3-3*m*Tt*Tt+v0*Tt;
 return P("Au labo de physique, un petit chariot roule sur un rail rectiligne. Son accélération vaut "+M("a(t) = 6t - "+6*m)+" (cm/s²), sa vitesse au départ "+M(v0)+" cm/s ; il part de la position "+M(0)+".",
 [["a) Vitesse à "+M("t = "+Tt)+" s (cm/s)",vT],["b) Position à "+M("t = "+Tt)+" s (cm)",xT],["c) Vitesse minimale du chariot (cm/s)",v0-3*m*m]],
-["La vitesse est une primitive de l'accélération, avec v(0) = "+v0+". La position est une primitive de la vitesse, avec x(0) = 0.",
-"v(t) = 3t² − "+6*m+"t + "+v0+". c) La vitesse est minimale quand sa dérivée, a(t), s'annule."],
+["La vitesse est une primitive de l'accélération, avec \\(v(0) = "+v0+"\\). La position est une primitive de la vitesse, avec \\(x(0) = 0\\).",
+"v(t) = 3t² − "+6*m+"t + "+v0+". c) La vitesse est minimale quand sa dérivée, \\(a(t)\\), s'annule."],
 M("v(t) = 3t^2 - "+6*m+"t + "+v0)+", "+M("x(t) = t^3 - "+3*m+"t^2 + "+v0+"t")+". a) "+M("v("+Tt+") = "+vT)+" cm/s. b) "+M("x("+Tt+") = "+xT)+" cm. c) "+M("a(t) = 0")+" pour "+M("t = "+m)+" : "+M("v("+m+") = "+(v0-3*m*m))+" cm/s.");
 },
 ],
@@ -44,7 +44,7 @@ const A=(x2-x1)**3/ 6,Atot=(4*R0**3)/ 3,pc=(100*A)/ Atot;
 return P("On donne "+M("f(x) = "+R0*R0+" - x^2")+" et "+M("g(x) = "+poly([-(x1+x2),R0*R0+x1*x2]))+".",
 [["a) Abscisses des points d'intersection (séparées par « ; »)",SET([x1,x2])],["b) Aire du domaine compris entre les deux courbes (fraction acceptée)",A],
 ["c) Quel pourcentage de l'aire comprise entre la parabole et l'axe des abscisses cela représente-t-il ? (%, au dixième)",pc,0.1]],
-["f(x) = g(x) : ramène à un trinôme et factorise. Entre les deux abscisses, la parabole est au-dessus de la droite.",
+["\\(f(x) = g(x)\\) : ramène à un trinôme et factorise. Entre les deux abscisses, la parabole est au-dessus de la droite.",
 "b) Intègre f(x) − g(x) entre les deux abscisses. c) La parabole coupe l'axe en ±"+R0+" : intègre f de −"+R0+" à "+R0+"."],
 "a) "+M(poly([1,-(x1+x2),x1*x2])+" = 0 \\iff ("+xm(x1)+")("+xm(x2)+") = 0")+" : "+M("x = "+x1)+" et "+M("x = "+x2)+". b) "+M("\\int_{"+x1+"}^{"+x2+"} \\big("+poly([-1,x1+x2,-x1*x2])+"\\big)\\,dx = "+fx(A))+". c) "+M("\\int_{-"+R0+"}^{"+R0+"} ("+R0*R0+" - x^2)\\,dx = "+frac(4*R0**3,3))+" ; "+M(fx(A)+" \\div "+frac(4*R0**3,3)+" \\approx "+D(r1(pc))+"\\,\\%")+".");
 },
@@ -56,8 +56,8 @@ const m=ri(8,18),n=m+2,p=pk([0.75,0.8,0.85,0.9,0.95]),q=1-p;
 const pn=p**n,pn1=n*p**(n-1)*q,risk=100*(pn+pn1);
 return P("Une compagnie vend "+M(n)+" billets pour un vol de "+M(m)+" places. Chaque passager se présente avec la probabilité "+M(D(p))+", indépendamment des autres. "+M("X")+" = nombre de passagers présents.",
 [["a) "+M("E(X)"),n*p],["b) "+M("P(X = "+n+")")+" en % (au dixième)",100*pn,0.1],["c) Probabilité que des passagers restent au sol, en % (au dixième)",risk,0.1]],
-["X suit une loi binomiale B("+n+" ; "+T(p)+") : E(X) = n · p. P(X = k) = C(n ; k) · pᵏ · (1 − p)ⁿ⁻ᵏ.",
-"c) Des passagers restent au sol si X > "+m+", c'est-à-dire X = "+(n-1)+" ou X = "+n+" : additionne les deux probabilités (C("+n+" ; "+(n-1)+") = "+n+")."],
+["X suit une loi binomiale B("+n+" ; "+T(p)+") : \\(E(X) = n \\cdot p\\). P(X = k) = C(n ; k) · pᵏ · (1 − p)ⁿ⁻ᵏ.",
+"c) Des passagers restent au sol si \\(X > "+m+"\\), c'est-à-dire \\(X = "+(n-1)+"\\) ou \\(X = "+n+"\\) : additionne les deux probabilités (C("+n+" ; "+(n-1)+") = "+n+")."],
 "a) "+M(n+" \\cdot "+D(p)+" = "+D(n*p))+". b) "+M(D(p)+"^{"+n+"} \\approx "+D(r1(100*pn))+"\\,\\%")+". c) "+M("P(X = "+(n-1)+") = "+n+" \\cdot "+D(p)+"^{"+(n-1)+"} \\cdot "+D(r2c(q))+" \\approx "+D(r1(100*pn1))+"\\,\\%")+", donc "+M("P(X > "+m+") \\approx "+D(r1(risk))+"\\,\\%")+".");
 },
 ],
@@ -82,7 +82,7 @@ const fair=6*e-2*G2;
 return P("Un jeu de fête foraine : on paie "+M(e)+" CHF, puis on lance un dé équilibré. Avec un 6, on reçoit "+M(G1)+" CHF ; avec un 4 ou un 5, "+M(G2)+" CHF ; sinon rien. "+M("G")+" = gain net (somme reçue moins la mise).",
 [["a) "+M("P(G > 0)"),(G1>e?1/ 6:0)+(G2>e?2/ 6:0)],["b) "+M("E(G)")+" (CHF, au centime)",EG,0.01],["c) Somme à rendre pour un 6 (au lieu de "+G1+" CHF, le reste inchangé) pour que le jeu soit équitable (CHF)",fair]],
 ["G vaut "+(G1-e)+", "+(G2-e)+" ou −"+e+" CHF, avec les probabilités 1/6, 2/6 et 3/6. Un gain net est positif si la somme reçue dépasse la mise.",
-"E(G) = somme des (valeur · probabilité). Équitable : E(G) = 0, soit s/6 + 2 · "+G2+"/6 = "+e+" (s = somme rendue pour un 6)."],
+"E(G) = somme des (valeur · probabilité). Équitable : \\(E(G) = 0\\), soit \\(\\frac{s}{6} + 2 \\cdot \\frac{"+G2+"}{6} = "+e+"\\) (s = somme rendue pour un 6)."],
 "a) "+(G2>e?"Avec un 4, 5 ou 6 : "+M("\\frac{3}{6} = \\frac{1}{2}"):"Seulement avec un 6 : "+M("\\frac{1}{6}"))+". b) "+M("E(G) = \\frac{"+(G1-e)+"}{6} + \\frac{2 \\cdot "+pr(G2-e)+"}{6} + \\frac{3 \\cdot (-"+e+")}{6} \\approx "+D(r2c(EG)))+" CHF. c) "+M("\\frac{s}{6} + \\frac{"+2*G2+"}{6} = "+e+" \\iff s = "+6*e+" - "+2*G2+" = "+fair)+" CHF.");
 },
 ],
@@ -105,8 +105,8 @@ const a=pk([2,3,4,5,6]),b=pk([1,2,3]);
 const f=(x)=>b*x-a*Math.log(x),mn=f(a/ b),x1=pk([2,3,4,5,6,8].filter((v)=>v*b!==a));
 return P("Soit "+M("f(x) = "+(b===1?"":b)+"x - "+a+"\\ln x")+" pour "+M("x > 0")+".",
 [["a) "+M("f'("+x1+")")+" (fraction)",b-a/ x1],["b) Abscisse du minimum (fraction)",a/ b],["c) Valeur du minimum (au centième)",mn,0.01],["d) Équation de la tangente en "+M("x = 1")+" : "+M("y = mx + p")+". Que vaut "+M("p")+" ?",f(1)-(b-a)]],
-["(ln x)' = 1/x, donc f'(x) = "+b+" − "+a+"/x. Le minimum est atteint où f' s'annule (f' négative avant, positive après).",
-"d) La tangente en 1 a pour équation y = f'(1)(x − 1) + f(1), avec f(1) = "+b+" (ln 1 = 0)."],
+["\\((\\ln x)' = \\frac{1}{x}\\), donc \\(f'(x) = "+b+" - \\frac{"+a+"}{x}\\). Le minimum est atteint où f' s'annule (\\(f'\\) négative avant, positive après).",
+"d) La tangente en 1 a pour équation \\(y = f'(1)(x - 1) + f(1)\\), avec \\(f(1) = "+b+"\\) \\((\\ln 1 = 0)\\)."],
 M("f'(x) = "+b+" - \\frac{"+a+"}{x}")+". a) "+M("f'("+x1+") = "+fx(b-a/ x1))+". b) "+M("f'(x) = 0 \\iff x = "+fx(a/ b))+". c) "+M("f\\left("+fx(a/ b)+"\\right) = "+a+" - "+a+"\\ln "+fx(a/ b)+" \\approx "+D(r2c(mn)))+". d) "+M("f'(1) = "+(b-a)+", \\; f(1) = "+b+", \\; y = "+(b-a)+"(x - 1) + "+b)+" : "+M("p = "+(f(1)-(b-a)))+".");
 },
 ]
@@ -124,7 +124,7 @@ M("V(t) = "+V0+" + "+D(a)+"t - "+(b===2?"":D(b/ 2))+"t^2")+". a) "+M("V("+t1+") 
 const a=pk([0.02,0.04,0.05,0.1]),b=ri(3,15),F=100*ri(5,30),x1=10*ri(5,30),C=(x)=>(a/ 2)*x*x+b*x+F,obj=pk(["planches de skate","sacs à dos","lampes de bureau"]);
 return CXP("cout",P("Une entreprise fabrique des "+obj+". Le coût marginal (coût de fabrication d'un objet de plus) vaut "+M("C'(x) = "+D(a)+"x + "+b)+" (CHF), et les frais fixes "+M("C(0) = "+nb(F))+" CHF.",
 [["a) Coût total "+M("C("+x1+")")+" (CHF)",C(x1)],["b) Coût moyen d'un objet pour "+x1+" objets (CHF, au centime)",r2c(C(x1)/ x1),0.01],["c) Augmentation du coût total quand on passe de "+x1+" à "+2*x1+" objets (CHF)",C(2*x1)-C(x1)]],
-["Le coût total est la primitive de C' qui vaut "+nbT(F)+" en 0 : C(x) = "+T(a/ 2)+"x² + "+b+"x + "+nbT(F)+".","c) C("+2*x1+") − C("+x1+"), c'est aussi l'intégrale de C' entre "+x1+" et "+2*x1+"."],
+["Le coût total est la primitive de \\(C'\\) qui vaut "+nbT(F)+" en 0 : C(x) = "+T(a/ 2)+"x² + "+b+"x + "+nbT(F)+".","c) C("+2*x1+") − C("+x1+"), c'est aussi l'intégrale de C' entre "+x1+" et "+2*x1+"."],
 M("C(x) = "+D(a/ 2)+"x^2 + "+b+"x + "+nb(F))+". a) "+M("C("+x1+") = "+nb(C(x1)))+" CHF. b) "+M("\\frac{"+nb(C(x1))+"}{"+x1+"} "+eqa(C(x1)/ x1,r2c(C(x1)/ x1))+D(r2c(C(x1)/ x1)))+" CHF. c) "+M(nb(C(2*x1))+" - "+nb(C(x1))+" = "+nb(C(2*x1)-C(x1)))+" CHF."));
 });
 ADD("croissance","bacteries",
@@ -163,7 +163,7 @@ const N=pk([200,250,300,400,500]),pr0=pk([2,3,5]),L1=10*ri(10,30),k2=ri(3,8),L2=
 const tot=L1+k2*L2+k3*L3,EG=tot/ N-pr0,nw=1+k2+k3;
 return CXP("tombola",P("Une tombola vend "+M(N)+" billets à "+M(pr0)+" CHF. Les lots : un vélo de "+M(L1)+" CHF, "+M(k2)+" bons de "+M(L2)+" CHF et "+M(k3)+" bons de "+M(L3)+" CHF. "+M("G")+" = gain net d'un billet (valeur du lot moins le prix du billet).",
 [["a) Probabilité qu'un billet gagne un lot (fraction acceptée)",nw/ N],["b) "+M("E(G)")+" (CHF, au centime)",r2c(EG),0.01],["c) Prix du billet qui rendrait le jeu équitable (CHF, au centime)",r2c(tot/ N),0.01]],
-["a) "+nw+" billets gagnants sur "+N+".","E(G) = (somme des lots ÷ nombre de billets) − prix du billet. Équitable : E(G) = 0."],
+["a) "+nw+" billets gagnants sur "+N+".","E(G) = (somme des lots ÷ nombre de billets) − prix du billet. Équitable : \\(E(G) = 0\\)."],
 "a) "+M(frac(nw,N))+". b) Lots : "+M(L1+" + "+k2+" \\cdot "+L2+" + "+k3+" \\cdot "+L3+" = "+tot)+" CHF ; "+M("E(G) = \\frac{"+tot+"}{"+N+"} - "+pr0+" "+eqa(EG,r2c(EG))+D(r2c(EG)))+" CHF. c) "+M("\\frac{"+tot+"}{"+N+"} "+eqa(tot/ N,r2c(tot/ N))+D(r2c(tot/ N)))+" CHF."));
 },
 ()=>{
@@ -179,7 +179,7 @@ ADD("binomiale","avion",
 const n=pk([6,8,10,12]),p=pk([0.7,0.75,0.8,0.85,0.9]),pn=p**n,pn1=pn+n*p**(n-1)*(1-p),sp=pk(["graines de tomate","graines de basilic","bulbes de tulipe"]);
 return CXP("graines",P("Chaque "+(sp==="bulbes de tulipe"?"bulbe":"graine")+" d'un sachet de "+sp+" germe avec la probabilité "+M(D(p))+", indépendamment des autres. On en plante "+M(n)+". "+M("X")+" = nombre de "+(sp==="bulbes de tulipe"?"bulbes":"graines")+" qui germent.",
 [["a) "+M("E(X)"),r6(n*p)],["b) "+M("P(X = "+n+")")+" en % (au dixième)",r1(100*pn),0.1],["c) "+M("P(X \\geq "+(n-1)+")")+" en % (au dixième)",r1(100*pn1),0.1]],
-["X suit une loi binomiale B("+n+" ; "+T(p)+") : E(X) = n · p.","P(X ≥ "+(n-1)+") = P(X = "+(n-1)+") + P(X = "+n+"), avec P(X = k) = C(n ; k) · pᵏ · (1 − p)ⁿ⁻ᵏ."],
+["X suit une loi binomiale B("+n+" ; "+T(p)+") : \\(E(X) = n \\cdot p\\).","P(X ≥ "+(n-1)+") = P(X = "+(n-1)+") + P(X = "+n+"), avec \\(P(X = k) = C(n\\,;\\,k) \\cdot p^k \\cdot (1 - p)^{n-k}\\)."],
 "a) "+M(n+" \\cdot "+D(p)+" = "+D(r6(n*p)))+". b) "+M(D(p)+"^{"+n+"} \\approx "+D(+pn.toFixed(4)))+", soit "+M(D(r1(100*pn))+"\\,\\%")+". c) "+M(n+" \\cdot "+D(p)+"^{"+(n-1)+"} \\cdot "+D(+(1-p).toFixed(2))+" + "+D(p)+"^{"+n+"} \\approx "+D(+pn1.toFixed(4)))+", soit "+M(D(r1(100*pn1))+"\\,\\%")+"."));
 },
 ()=>{
@@ -201,7 +201,7 @@ return CXP("concentration",P("Après la prise d'un comprimé, la concentration d
 let a,x1;do{a=R.nz(-3,4);x1=ri(-2,3);}while(x1===a-1);
 return CXP("xexp",P("Soit "+M("f(x) = ("+xm(a)+")e^x")+".",
 [["a) "+M("f'("+x1+")")+" (au centième)",r2c((x1-a+1)*Math.exp(x1)),0.01],["b) Abscisse du minimum de "+M("f"),a-1],["c) Valeur du minimum (au centième)",r2c(-Math.exp(a-1)),0.01]],
-["Dérivée d'un produit : (uv)' = u'v + uv', avec (eˣ)' = eˣ.","f'(x) = ("+xmT(a-1)+")eˣ : eˣ > 0, le signe de f' est celui de "+xmT(a-1)+"."],
+["Dérivée d'un produit : (uv)' = u'v + uv', avec (eˣ)' = eˣ.","\\(f'(x) = ("+xmT(a-1)+")e^x\\) : \\(e^x > 0\\), le signe de \\(f'\\) est celui de "+xmT(a-1)+"."],
 M("f'(x) = e^x + ("+xm(a)+")e^x = ("+xm(a-1)+")e^x")+". a) "+M("f'("+x1+") = "+(x1-a+1)+"e^{"+x1+"} \\approx "+D(r2c((x1-a+1)*Math.exp(x1))))+". b) "+M("x = "+(a-1))+" (f' passe de − à +). c) "+M("f("+(a-1)+") = -e^{"+(a-1)+"} \\approx "+D(r2c(-Math.exp(a-1))))+"."));
 });
 

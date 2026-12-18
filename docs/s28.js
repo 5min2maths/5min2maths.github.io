@@ -54,7 +54,7 @@ traps:[TR(n**3,"Sans répétition : un coureur déjà médaillé ne peut plus l'
 ()=>{const n=R.int(18,26),v=n*(n-1);
 return Qv("Une classe de "+M(n)+" élèves élit un délégué et un suppléant (deux personnes différentes). Combien de choix sont possibles ?",v,M(n+" \\cdot "+(n-1)+" = "+v)+".",
 {ctx:"election",guide:[GS("Choix du délégué ?",n,M(n)+"."),GS("Choix du suppléant ?",n-1,M(n-1)+"."),GS("Total ?",v,M(v)+".")],
-traps:[TR(n*n,"Le suppléant est une autre personne : il reste "+(n-1)+" choix."),TR(v/ 2,"Délégué et suppléant sont des rôles différents : l'ordre compte, on ne divise pas par 2.")]});},
+traps:[TR(n*n,"Tu as compté la même personne deux fois : le suppléant est une autre personne que le délégué."),TR(v/ 2,"Délégué et suppléant sont des rôles différents : l'ordre compte, on ne divise pas par 2.")]});},
 ()=>{const k=R.int(4,6),f=[1,1,2,6,24,120,720][k],x=pk([["livres différents sur une étagère","livres"],["amis dans une file d'attente","file"],["coureurs d'un relais (ordre de passage)","relais"]]);
 return Qv("De combien de façons peut-on ranger "+M(k)+" "+x[0]+" ?",f,M(Array.from({length:k},(_,i)=>k-i).join(" \\cdot ")+" = "+f)+".",
 {ctx:x[1],guide:[GS("Choix pour la 1re place ?",k,M(k)+"."),GS("Pour la 2e place ?",k-1,M(k-1)+"."),GS("Total "+M(Array.from({length:k},(_,i)=>k-i).join(" \\cdot "))+" = ?",f,M(f)+".")],
@@ -345,13 +345,13 @@ return Qv("Deux figures semblables ont pour aires "+M(A)+" cm² et "+M(A*k*k)+" 
 {ctx:"kdepuisaire",guide:[GS("Rapport des aires ?",k*k,M(k*k)+"."),GS("Les longueurs : racine carrée. "+M("k")+" = ?",k,M("\\sqrt{"+k*k+"} = "+k)+".")],traps:[TR(k*k,"C'est le rapport des aires ; celui des longueurs est sa racine carrée.")]});},
 ()=>{const k=pk([1.5,2,2.5,3]),p=R.int(12,40);
 return Qv("Un polygone de périmètre "+M(p)+" cm est agrandi de rapport "+T(k)+". Quel est le nouveau périmètre (en cm) ?",r6(p*k),"Les longueurs (et donc le périmètre) sont multipliées par "+M(N(k))+" : "+M(N(p*k))+" cm.",
-{ctx:"perimetre",guide:[GS("Le périmètre est une longueur : multiplié par "+M("k")+" ou "+M("k^2")+" ? Tape le facteur.",k,M(N(k))+"."),GS("Nouveau périmètre ?",r6(p*k),M(N(p*k))+" cm.")],traps:[TR(r6(p*k*k),"k², c'est pour les aires ; le périmètre est une longueur.")]});},
+{ctx:"perimetre",guide:[GS("Le périmètre est une longueur : multiplié par "+M("k")+" ou "+M("k^2")+" ? Tape le facteur.",k,M(N(k))+"."),GS("Nouveau périmètre ?",r6(p*k),M(N(p*k))+" cm.")],traps:[TR(r6(p*k*k),"\\(k^2\\), c'est pour les aires ; le périmètre est une longueur.")]});},
 ],
 3:[
 ()=>{
 const[e,V,obj]=pk([[50,R.int(2,12),"d'une citerne"],[20,R.int(10,40),"d'un aquarium"],[50,R.int(4,16),"d'une cuve à vin"]]);
 return Qv("La maquette "+obj+" est à l'échelle "+M("1\\,:\\,"+e)+". Son volume est de "+M(V)+" cm³. Quel est le volume réel, en litres ?",(V*e**3)/ 1000,"Les volumes sont multipliés par "+M(e+"^3 = "+N(e**3))+" : "+M(V+" \\cdot "+N(e**3)+" = "+N(V*e**3))+" cm³ "+M("= "+N((V*e**3)/ 1000))+" L.",
-{ctx:"maquette",guide:[GS("Facteur des volumes "+M(e+"^3")+" ?",e**3,M(N(e**3))+"."),GS("Volume réel en cm³ ?",V*e**3,M(N(V*e**3))+" cm³."),GS("En litres (÷ 1000) ?",(V*e**3)/ 1000,M(N((V*e**3)/ 1000))+" L.")],traps:[TR((V*e*e)/ 1000,"Les volumes sont multipliés par k³."),TR(V*e**3,"Convertis en litres (1 L = 1000 cm³).")]});},
+{ctx:"maquette",guide:[GS("Facteur des volumes "+M(e+"^3")+" ?",e**3,M(N(e**3))+"."),GS("Volume réel en cm³ ?",V*e**3,M(N(V*e**3))+" cm³."),GS("En litres (÷ 1000) ?",(V*e**3)/ 1000,M(N((V*e**3)/ 1000))+" L.")],traps:[TR((V*e*e)/ 1000,"Les volumes sont multipliés par \\(k^3\\)."),TR(V*e**3,"Convertis en litres (1 L = 1000 cm³).")]});},
 ()=>{const k=pk([2,3,4]),A=R.int(2,12),p=A+R.int(5,9);
 return Qv("Deux figures semblables ont pour aires "+M(A)+" cm² et "+M(A*k*k)+" cm². Le périmètre de la petite est "+M(p)+" cm. Quel est le périmètre de la grande (en cm) ?",p*k,
 M("k^2 = "+k*k)+", donc "+M("k = "+k)+" ; périmètre "+M(p+" \\cdot "+k+" = "+p*k)+" cm.",{ctx:"aire-perimetre",guide:[GS("Rapport des aires ?",k*k,M(k*k)+"."),GS(M("k")+" ?",k,M(k)+"."),GS("Périmètre de la grande ?",p*k,M(p*k)+" cm.")],traps:[TR(p*k*k,"Le périmètre est une longueur : × k, pas × k².")]});},
@@ -481,7 +481,7 @@ const semblablesAire=()=>{const k=pk([1.5,2,2.5,3,0.5]),a=R.int(3,8),A=pk([12,15
 return Qv("Deux triangles semblables : un côté du premier mesure "+M(a)+" cm et le côté correspondant du second "+M(N(a*k))+" cm. L'aire du premier est de "+M(A)+" cm². Quelle est l'aire du second (en cm²) ?",r6(A*k*k),
 "Rapport de similitude "+M("k = "+N(k))+" ; les aires sont multipliées par "+M("k^2 = "+N(k*k))+" : "+M(A+" \\cdot "+N(k*k)+" = "+N(A*k*k))+" cm².",
 {ctx:"semblables-aire",guide:[GS("Rapport de similitude (second ÷ premier) ?",k,M(N(k))+"."),GS("Les aires sont multipliées par "+M("k^2")+" : "+M("k^2")+" = ?",r6(k*k),M(N(k*k))+"."),GS("Aire du second ?",r6(A*k*k),M(N(A*k*k))+" cm².")],
-traps:[TR(r6(A*k),"Une aire est multipliée par k², pas par k."),TR(r6(A/ k/ k),big?"Le second triangle est plus grand : son aire aussi.":"Le second triangle est plus petit : son aire aussi.")]});};
+traps:[TR(r6(A*k),"Une aire est multipliée par \\(k^2\\), pas par \\(k\\)."),TR(r6(A/ k/ k),big?"Le second triangle est plus grand : son aire aussi.":"Le second triangle est plus petit : son aire aussi.")]});};
 
 const hommeOmbre=()=>{const[h,s]=pk([[1.75,2.7],[1.6,2],[1.8,2.4],[1.5,2.5],[1.7,3.4]]),[obj,def,Hs]=pk([["d'une tour","de la tour",[48,60,72,90]],["d'un immeuble","de l'immeuble",[24,30,36,45]],["d'un grand arbre","de l'arbre",[15,18,21,24]]]);
 const H0=pk(Hs),D=Math.round((H0*s)/ h),H=Math.round((h*D*10)/ s)/ 10;
@@ -531,7 +531,7 @@ PROB_EXTRA[id]=PROBS[id];
 Object.assign(HINTS_EXTRA,{
 thales:"Avec (DE) ∥ (BC) : AD/AB = AE/AC = DE/BC. Repère le petit et le grand triangle, puis applique le même rapport.",
 thalesrec:"Compare AD/AB et AE/AC (ou les produits en croix) : égaux → parallèles ; différents → pas parallèles.",
-simil:"Agrandissement de rapport k : longueurs × k, aires × k², volumes × k³.",
+simil:"Agrandissement de rapport \\(k\\) : longueurs \\(\\times k\\), aires \\(\\times k^2\\), volumes \\(\\times k^3\\).",
 });
 
 
@@ -540,7 +540,7 @@ thales:[
 ["Reconnaître une configuration de Thalès ou des triangles semblables, écrire les rapports",["egalite","semblables","semblables-aire","cfg-triangles","cfg-cote","cfg-para","cfg-rapport","cfg-texte","cfg-trapeze","cfg-perimetre"]],
 ["Calculer une longueur (triangles emboîtés)",["DE","AE","DB","decimal","erreur","trapeze","equation"]],
 ["Configuration papillon",["papillon","papillon-dec","papillon-somme"]],
-["Problèmes : ombres, hauteurs, largeurs, profondeurs",["arbre","immeuble","mat","homme-ombre","riviere","etang","puits","ombre-fig","rampe-fig","etang-fig"]],
+["Problèmes : ombres, hauteurs, largeurs, profondeurs",["arbre","immeuble","mat","homme-ombre","riviere","etang","puits","ombre-fig","rampe-fig","etang-fig","visee-piquet","chambre-noire"]],
 ],
 thalesrec:[
 ["Réciproque : longueur qu'il faut pour avoir des parallèles",["AC","AB","decimaux","EC"]],
@@ -608,6 +608,23 @@ return Qv("Dans un triangle "+M(A+B+C)+" de périmètre "+M(P)+" cm, le point "+
 traps:[TR(P/(k-1),"Le rapport est AB ÷ AD, pas DB ÷ AD."),TR(P/(k*k),"Les longueurs (et le périmètre) sont divisées par "+k+" ; ce sont les aires qui sont divisées par "+k*k+"."),TR(P-ad*(k-1),"Thalès conserve les rapports : chaque côté est divisé par "+k+".")]});}
 return null;};
 
+
+
+const viseePiquet=()=>{for(let t=0;t<40;t++){const e=pk([1.5,1.6,1.7]),dp=pk([0.4,0.5,0.6,0.8]),p=r6(e+dp),d=pk([2,2.5,3,4]),m=pk([5,6,8,10]),D=r6(d*m),up=r6(dp*m),H=r6(e+up),who=pk(["Noé","Léa","Sami","Inès"]),[dx,de,f]=pk([["de l'arbre","l'arbre",""],["de la façade","la façade","e"],["du pylône","le pylône",""]]);
+if(!Number.isInteger(r6(H*10))||H>30||H<5)continue;
+return Qv(who+", dont les yeux sont à "+T(e)+" m du sol, vise le sommet "+dx+" en passant par le haut d'un piquet vertical de "+T(p)+" m. Le piquet est à "+T(d)+" m de "+who+" et "+de+" à "+T(D)+" m. Quelle est la hauteur "+dx+" (en m) ?",H,
+"Plan : croquis, avec une horizontale au niveau des yeux. Au-dessus de cette ligne, le piquet dépasse de "+M(N(p)+" - "+N(e)+" = "+N(dp))+" m ; triangles emboîtés de sommet l'œil : "+de+" est "+M(N(D)+" \\div "+N(d)+" = "+m)+" fois plus loin"+" : ce qui dépasse la ligne des yeux est donc "+m+" fois plus grand, "+M(N(dp)+" \\cdot "+m+" = "+N(up))+" m. Hauteur : "+M(N(e)+" + "+N(up)+" = "+N(H))+" m.",
+{ctx:"visee-piquet",guide:[GS("Plan : fais un croquis avec une horizontale au niveau des yeux. De combien le piquet dépasse-t-il cette ligne (en m) ?",dp,M(N(p)+" - "+N(e)+" = "+N(dp))+" m."),GS("Combien de fois "+de+" est-"+(f?"elle":"il")+" plus loin"+f+" que le piquet ?",m,M(N(D)+" \\div "+N(d)+" = "+m)+"."),GS("Hauteur "+dx+" (en m) ?",H,M(N(e)+" + "+N(dp)+" \\cdot "+m+" = "+N(H))+" m.")],
+traps:[TR(r6(p*m),"L'œil n'est pas au sol : le sommet commun des triangles est l'œil, il faut travailler au-dessus de la ligne des yeux."),TR(up,"C'est seulement ce qui dépasse la ligne des yeux : il manque la hauteur des yeux.")]});}
+return null;};
+const chambreNoire=()=>{for(let t=0;t<60;t++){const H=pk([12,15,18,24,30,36,45]),h=pk([1.5,2,2.4,3,4]),d=pk([10,12,15,20]),k=r6(H*100/ h),D=r6(d*H/ h),[x,dx]=pk([["une tour","la tour"],["un immeuble","l'immeuble"],["un clocher","le clocher"]]);
+if(!Number.isInteger(k)||!Number.isInteger(r6(D*10))||D<40||D>400)continue;
+return Qv("Dans une chambre noire (une boîte percée d'un petit trou), l'image d'un objet se forme à l'envers sur le fond, à "+T(d)+" cm du trou. On vise "+x+" de "+T(H)+" m de haut : son image mesure "+T(h)+" cm. À quelle distance du trou se trouve "+dx+" (en m) ?",D,
+"Plan : croquis ; les rayons se croisent dans le trou : papillon de sommet le trou, "+dx+" et son image sont parallèles. Même unité : "+M(N(H)+" \\text{ m} = "+N(H*100))+" cm ; "+dx+" est "+M(N(H*100)+" \\div "+N(h)+" = "+N(k))+" fois plus haut que l'image, elle est donc "+N(k)+" fois plus loin du trou : "+M(N(d)+" \\cdot "+N(k)+" = "+N(r6(d*k)))+" cm, soit "+M(N(D))+" m.",
+{ctx:"chambre-noire",guide:[GS("Plan : fais un croquis ; le trou est le sommet commun d'un papillon. Hauteur "+deArt(dx)+" en cm ?",H*100,M(N(H)+" \\cdot 100 = "+N(H*100))+" cm."),GS("Combien de fois "+dx+" est-"+(dx==="la tour"?"elle":"il")+" plus haut"+(dx==="la tour"?"e":"")+" que son image ?",k,M(N(H*100)+" \\div "+N(h)+" = "+N(k))+"."),GS("Distance au trou (en m) ?",D,M(N(d)+" \\cdot "+N(k)+" = "+N(r6(d*k)))+" cm, soit "+M(N(D))+" m.")],
+traps:[TR(r6(D/ 100),"Le rapport doit se calculer dans une même unité : la hauteur est en m, l'image en cm."),TR(r6(d*k),"Ce résultat est en cm : la question demande des mètres.")]});}
+return null;};
+
 const ombreFig=()=>{const b=pk([1.5,2]),o=pk([1,1.5,2,2.5,3]),m=pk([4,5,6,8]),O=r6(m*o),H=r6(b*m),[x,dx,ii,fe]=pk([["l'arbre","de l'arbre","il",""],["le lampadaire","du lampadaire","il",""],["la tour","de la tour","elle","e"],["le mât","du mât","il",""]]),ask=R.rand()<0.5;
 if(ask)return Qv("Ombres au même moment (figure). Quelle est la hauteur "+dx+", en m ?",H,"Les rayons du soleil sont parallèles : l'ombre "+dx+" est "+M(N(O)+" \\div "+N(o)+" = "+m)+" fois plus longue que celle du bâton, sa hauteur aussi : "+M(N(b)+" \\cdot "+m+" = "+N(H))+" m.",
 {ctx:"ombre-fig",fig:GF.shadows(b,o,O,{h:L(b)+" m",s:L(o)+" m",S:L(O)+" m",H:"?"}),guide:[GS("Combien de fois l'ombre "+dx+" est-elle plus longue que celle du bâton ?",m,M(N(O)+" \\div "+N(o)+" = "+m)+"."),GS("Hauteur ?",H,M(N(H))+" m.")],traps:[TR(r6(O*o/ b),"Le rapport se calcule sur les ombres, puis s'applique au bâton."),TR(r6(b+O-o),"Thalès conserve les rapports, pas les différences.")]});
@@ -632,7 +649,7 @@ add11("thalesrec",1,[old("thalesrec",1,["AB"]),old("thalesrec",1,["papillon"]),o
 add11("thalesrec",2,[old("thalesrec",1,["toit","etagere"]),old("thalesrec",2,["decimaux"]),old("thalesrec",2,["para-somme"]),old("thalesrec",2,["papillon-oui-non"]),old("thalesrec",2,["contraposee"])]);
 
 const NF=(f)=>()=>{const q=f();if(q){delete q.fig;q.q=String(q.q).replace(/\s*\(Schéma pas à l'échelle\.\)/,"");}return q;};
-add11("thales",3,[NF(old("thales",3,["trapeze"])),NF(old("thales",3,["puits"])),NF(old("thales",3,["etang","riviere"])),NF(old("thales",3,["papillon-somme"])),cfgTexte,cfgTrapeze,cfgPerim]);
+add11("thales",3,[NF(old("thales",3,["trapeze"])),NF(old("thales",3,["puits"])),NF(old("thales",3,["etang","riviere"])),NF(old("thales",3,["papillon-somme"])),cfgTexte,cfgTrapeze,cfgPerim,viseePiquet,chambreNoire]);
 add11("thalesrec",3,[old("thalesrec",1,["compter"]),NF(old("thalesrec",3,["prouver-calculer"])),NF(old("thalesrec",3,["EC"])),NF(old("thalesrec",3,["compter-decimaux"])),NF(old("thalesrec",3,["papillon-BC"]))]);
 }
 })();

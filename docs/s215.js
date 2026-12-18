@@ -1,167 +1,88 @@
 
 (function(){
-if(typeof FRCH10==="undefined")return;
-const{r6,fS,QN,QR,QX,QSet,QS,GR,pk,ri,TR,gcd,lcm,N,NP,D,Fr,FrS,U,PC,sh,fac,sg,L10,T10,C10,prof10,C10q,HORS10,ST10,horsFR10,okId,FN10,add,pool,hit,old,gen,V,VF,VR,VX,VS,choose,own,ctxOf,frCmp,irred10,sci10,ogSci,VRAI,vrais,P10,nOf,SCIT,ogErr,OGQ,near,ogQuot,TAILLE,ogRatio,FERMI,ogFermi,ogCtrl,SPEED1,DEBIT,MASSE,sansCH,opDiff,ecrMult,divFrac,axFrac,aSurX,PHYS,phys10,vnQuot,vnRac,vnPi,SCIF,vnSci,GRP,pcPartie,pcProp,pcTout,MIX,pcMix,PAR,pairImpair,consec,partage10,periodique10,PREUVE,mdPreuve,PRI,isPr,mdPremier,mdCarre,enc10,arr10,cs10,csn10,balayage,racProd,racSimpl,racAbs,FF,appartient10,coord10,reconnaitre10,sens10,cube10,valInterdite10,lireTab10,optim10,nature10,deuxPts10,penteLue10,paraSec10,aligne10,__reg}=FRCH10;
-const __L0=new Set(Object.keys(L10)),__T0=new Set(Object.keys(T10));
+if(typeof FRCH3==="undefined")return;
+const{r6,fS,QN,QR,QSet,GR,pk,ri,TR,gcd,lcm,N,NP,D,Fr,FrS,U,sh,fac,L3,T3,C3,prof3,voc3,PENTE,vocP,voc,C3q,HORS3,ST3,horsFR3,okId,add,pool,hit,old,gen,four,five,six,V,VF,VR,SO,choose,QE,T4,C4,T5,C5,T6,C6,L4has,L5has,reprise,own,rectDec3x,dblProd3x,lin3x,egalMono3x,carreSigne3x,kVol3x,ecrireP3,quotP,rebond,decomp3,conj,engr,bouq3,irred,irredDonne,IRR,RED,laquelleIrr,parQuoi,vfIrr,racMm,bact,coefTaux,avantSimple,bin,tri,coefDbl,qcmDev,rentable,eqTest3x,eqNeg3x,penseNombre3x,eqOwn,facteurCommun,HIST,histo,enfants,urne2,stab,freqEst,notation,antEq,antProd,aireFn,allure,linea,phen,propGeo,debit1,reaction,uniteRes,errConv,fourNo,yo3,fnAire,__reg}=FRCH3;
+const __L0=new Set(Object.keys(L3)),__T0=new Set(Object.keys(T3));
+
+reprise("volcone",{1:[old("volcone",1,["boule","sphere-boule"]),old("volcone",1,["revolution","revol-diametre"])],2:[old("volcone",2,["demiboule"]),old("volcone",2,["section-forme","section-rayon"]),old("volcone",3,["boule","boule3"])],3:[old("volcone",3,["boule3"]),old("volcone",3,["section-distance"]),old("volcone",2,["demiboule"]),old("volcone",3,["coupe-axiale"])]},
+[["Volume d'une boule, d'une demi-boule (3e)",["boule","boule3","sphere","sphere-boule","demiboule"]],["Sections planes d'une boule, d'un cylindre, d'un cône",["section-*","coupe-axiale"]]],
+["Volume d'une boule, pyramide, cône, solides de révolution","Demi-boule, section d'une boule par un plan, volume d'un cône","Boule et sphère, distance d'une section au centre, coupe axiale, demi-boule"]);
+const paveEv=()=>{const a=ri(8,14),b=ri(5,9),c=ri(4,8),k=ri(2,3);
+return V("Dans un pavé droit de "+M(a+U("cm"))+" sur "+M(b+U("cm"))+" sur "+M(c+U("cm"))+", on creuse un trou en forme de cube d'arête "+M(k+U("cm"))+". Quel est le volume du solide obtenu (en cm³) ?",a*b*c-k*k*k,M(a+" \\times "+b+" \\times "+c+" - "+k+"^3 = "+a*b*c+" - "+k*k*k+" = "+(a*b*c-k*k*k))+" cm³.","pave-evide",[GR("Volume du pavé (cm³) ?",a*b*c,M(a*b*c)+".")],[TR(a*b*c-3*k,"Le volume du cube est \\(k^3\\), pas \\(3k\\).")]);};
+const boulesBoite=()=>{const r=pk([3,4,5]),n=3,h=2*r*n;
+return VR("Une boîte cylindrique de rayon "+M(r+U("cm"))+" et de hauteur "+M(h+U("cm"))+" contient "+n+" boules identiques de rayon "+M(r+U("cm"))+", empilées. Quel est le volume (en cm³, à l'unité) de l'espace libre dans la boîte ?",Math.round(Math.PI*r*r*h-n*(4/ 3)*Math.PI*r*r*r),1,"Cylindre : "+M("\\pi \\times "+r+"^2 \\times "+h+" = "+r*r*h+"\\pi")+" ; boules : "+M(n+" \\times \\frac{4}{3}\\pi \\times "+r+"^3 = "+4*r*r*r+"\\pi")+" ; espace libre : "+M((r*r*h-4*r*r*r)+"\\pi \\approx "+Math.round(Math.PI*r*r*h-n*(4/ 3)*Math.PI*r*r*r))+" cm³.","boules-boite",[GR("Volume de la boîte (cm³, à l'unité) ?",Math.round(Math.PI*r*r*h),Math.round(Math.PI*r*r*h)+".",1)],[TR(Math.round(n*(4/ 3)*Math.PI*r*r*r),"C'est le volume des boules ; on cherche l'espace libre.")]);};
+own("volcomp",{1:[old("volcomp",1,["cubepyr","maison"]),old("volcomp",1,["cylcone"]),old("volcomp",2,["silo"]),paveEv],
+2:[old("volcomp",2,["silo","gelule"]),old("volcomp",2,["cubetrou"]),old("volcomp",3,["tente"]),paveEv,boulesBoite],
+3:[old("volcomp",3,["decoupe"]),old("volcomp",3,["tente"]),old("volcomp",3,["glace"]),boulesBoite]},
+[["Prisme ou cylindre surmonté d'une pyramide, d'un cône ; prismes",["cubepyr","maison","cylcone","tente"]],["Solides avec une boule ou une demi-boule",["silo","gelule","glace"]],["Solides évidés, découpés (différence de volumes)",["cubetrou","decoupe","pave-evide","boules-boite"]]],
+["Cube surmonté d'une pyramide, maison, cylindre et cône, silo, pavé évidé","Gélule, silo, cube percé, tente, boîte de trois boules","Pyramide découpée dans un cube, tente, glace, boîte de trois boules"]);
+const section3=(lv)=>()=>{const S=[["un pavé droit","parallèle à une face","un rectangle de mêmes dimensions que cette face",["un triangle","un disque"]],["un cylindre","parallèle à ses bases","un disque de même rayon que les bases",["un rectangle","un disque plus petit que les bases"]],["un cylindre","parallèle à son axe","un rectangle",["un disque","un triangle"]],["un cône","parallèle à sa base","un disque, réduction de la base",["un triangle","un rectangle"]],["une pyramide","parallèle à sa base","une réduction de la base",["un agrandissement de la base","toujours un triangle"]],["une boule","quelconque","un disque",["un carré","un rectangle"]]],[s,p,ok,no]=pk(S);
+return choose("On coupe "+s+" par un plan "+p+". Quelle est la nature de la section ?",sh([[ok,true]].concat(no.map((x)=>[x,false,"Imagine la coupe : la section garde la forme de la face ou de la base."]))),"La section "+s.replace(/^un /,"d'un ").replace(/^une /,"d'une ")+" par un plan "+p+" est "+ok+".","section");};
+reprise("solides",{1:[section3(1)],2:[section3(2)],3:[section3(3)]},[["Sections planes de solides",["section"]]]);
+reprise("agrand",{1:[four("agrand",2),kVol3x]},[["Volumes : × k³",["volume-coef"]]]);
+
+const VILLES=[["Paris",49,"N",2,"E"],["Sydney",34,"S",151,"E"],["Dakar",15,"N",17,"O"],["Le Cap",34,"S",18,"E"],["Rio de Janeiro",23,"S",43,"O"],["Montréal",46,"N",74,"O"],["Tokyo",36,"N",140,"E"],["Lima",12,"S",77,"O"]];
+const sphere3=(lv)=>()=>{const t=pk(lv===1?[0,1]:lv===2?[1,2,3]:[2,3]),[v,la,ns,lo,eo]=pk(VILLES);
+if(t===0)return choose(v+" a pour coordonnées géographiques environ ("+la+"° "+ns+" ; "+lo+"° "+eo+"). Dans quel hémisphère se trouve cette ville ?",[["hémisphère Nord",ns==="N"],["hémisphère Sud",ns==="S"]],"La latitude ("+la+"° "+ns+") indique la position par rapport à l'équateur : hémisphère "+(ns==="N"?"Nord":"Sud")+".","sphere-geo");
+if(t===1)return choose("Sur le globe terrestre, quelle ligne a pour latitude 0° ?",sh([["l'équateur",true],["le méridien de Greenwich",false,"Le méridien de Greenwich a pour longitude 0°."],["le pôle Nord",false,"Le pôle Nord a pour latitude 90° N."]]),"L'équateur est le grand cercle de latitude 0° ; le méridien de Greenwich est la référence des longitudes.","sphere-geo");
+const a=ri(20,60),b=ri(5,50),sud=R.rand()<0.5,ec=sud?a+b:Math.abs(a-b);if(!ec||a===b)return null;
+if(t===2)return V("Deux villes sont sur le même méridien. La première a pour latitude "+a+"° N, la seconde "+b+"° "+(sud?"S":"N")+". Quel angle (en degrés) font les rayons de la Terre qui passent par ces deux villes ?",ec,sud?"L'équateur les sépare : "+M(a+" + "+b+" = "+ec)+"°.":"Même hémisphère : "+M(Math.max(a,b)+" - "+Math.min(a,b)+" = "+ec)+"°.","sphere-ecart",[],[TR(sud?Math.abs(a-b):a+b,sud?"Les villes sont de part et d'autre de l'équateur : on additionne.":"Même hémisphère : on soustrait.")]);
+const R0=6370,d=(2*Math.PI*R0*ec)/ 360;return VR("La Terre est assimilée à une boule de rayon "+M("6\\,370"+U("km"))+". Deux villes sont sur le même méridien, à "+a+"° N et "+b+"° "+(sud?"S":"N")+". Quelle distance (en km, à l'unité) les sépare en suivant le méridien ?",Math.round(d),1,"Écart de latitude "+ec+"° ; le méridien est un grand cercle de périmètre "+M("2\\pi \\times 6\\,370")+" km : "+M(Fr(ec,360)+" \\times 2\\pi \\times 6\\,370 \\approx "+N(Math.round(d)))+" km.","sphere-meridien",[GR("Écart de latitude (degrés) ?",ec,ec+".")],[TR(Math.round((Math.PI*R0*ec)/ 360),"Le périmètre du méridien est 2πR.")]);};
+reprise("repere",{1:[sphere3(1)],2:[sphere3(2),sphere3(2)],3:[sphere3(3),sphere3(3)]},[["Se repérer sur une sphère (latitude, longitude)",["sphere-*"]]]);
+
+const rotPoly=(lv)=>()=>{const n=pk(lv===1?[4,6,8,5,3]:[5,6,8,9,10,12]),k=lv===1?1:ri(1,n-1);
+return V("Un polygone régulier à "+n+" côtés tourne autour de son centre. Quel est le plus petit angle de rotation (en degrés, strictement positif) qui le ramène sur lui-même"+(k>1?", en faisant passer un sommet "+k+" places plus loin":"")+" ?",(360/ n)*k,"Les "+n+" sommets sont régulièrement espacés : "+M("360 \\div "+n+" = "+N(360/ n))+"°"+(k>1?", et "+k+" places : "+M(N(360/ n)+" \\times "+k+" = "+N((360/ n)*k))+"°":"")+".","rot-polygone",[],[TR(180,"Le demi-tour n'est pas le plus petit angle."),TR(360,"Un tour complet le ramène sur lui-même, mais ce n'est pas le plus petit angle.")]);};
+const rotCons=(lv)=>SO(()=>{const t=pk(lv===1?[0,1,2,3]:[1,2,3]),a=ri(3,12),b=ri(25,140),ang=pk([60,90,120,45]);
+if(t===0)return V("Par une rotation de centre O et d'angle "+ang+"°, le segment "+M("[AB]")+" de longueur "+M(a+U("cm"))+" a pour image "+M("[A'B']")+". Quelle est la longueur de "+M("[A'B']")+" (en cm) ?",a,"Une rotation conserve les longueurs : "+M("A'B' = AB = "+a)+" cm.","rot-conserve",[],[TR(r6((a*ang)/ 90),"Une rotation ne change pas les longueurs.")]);
+if(t===1)return V("Par une rotation de centre O et d'angle "+ang+"°, le triangle "+M("ABC")+" a pour image "+M("A'B'C'")+". On sait que "+M("\\widehat{ABC} = "+b+"°")+". Combien mesure "+M("\\widehat{A'B'C'}")+" (en degrés) ?",b,"Une rotation conserve les angles : "+M(b+"°")+".","rot-conserve",[],[TR(b+ang,"Une rotation conserve les angles de la figure.")]);
+if(t===2)return V("On fait tourner un triangle d'aire "+M(a+U("cm²"))+" autour d'un de ses sommets "+(ang===60?5:3)+" fois de suite d'un angle de "+(ang===60?60:90)+"° ; les "+(ang===60?6:4)+" triangles ne se chevauchent pas et forment une rosace. Quelle est l'aire de la rosace (en cm²) ?",a*(ang===60?6:4),"Une rotation conserve les aires : "+(ang===60?6:4)+" triangles d'aire "+a+" cm², soit "+M(a*(ang===60?6:4))+" cm².","rot-rosace",[],[TR(a*(ang===60?5:3),"Compte aussi le triangle de départ.")]);
+return V("La rotation de centre "+M("A")+" et d'angle "+M("60°")+" transforme "+M("B")+" en "+M("C")+". On sait que "+M("AB = "+a+U("cm"))+". Quel est le périmètre du triangle "+M("ABC")+" (en cm) ?",3*a,M("AC = AB = "+a)+" (la rotation conserve les longueurs) et "+M("\\widehat{BAC} = 60°")+" : le triangle isocèle "+M("ABC")+" a un angle de 60°, il est équilatéral ; périmètre "+M("3 \\times "+a+" = "+3*a)+" cm.","rot-equilateral",[GR("Longueur AC (cm) ?",a,M(a)+".")],[TR(2*a,"Le triangle est équilatéral : BC = "+a+" aussi.")]);});
 
 
-const CL=(lv)=>{const b=pk([[0,10],[10,5],[150,10],[0,20]]),n=4,e=Array.from({length:n},()=>ri(2,12)),cls=e.map((x,i)=>[b[0]+i*b[1],b[0]+(i+1)*b[1]]);return{e,cls,N:e.reduce((a,c)=>a+c,0)};};
+const MOTIF3=[[4,4],[34,4],[34,12],[12,12],[12,22],[28,22],[28,30],[12,30],[12,46],[4,46]];
+const rosace=(n)=>{const c=[160,112];let b="";
+for(let k=0;k<n;k++){const a=(-k*2*Math.PI)/ n,co=Math.cos(a),si=Math.sin(a),R=(x,y)=>[c[0]+x*co-y*si,c[1]+x*si+y*co];
+const P=MOTIF3.map(([x,y])=>R(x*0.75-14,y*0.75-84)),L=R(0,-100);
+b+='<polygon points="'+P.map((p)=>p.map((v)=>v.toFixed(1)).join(",")).join(" ")+'" class="f-shape"/><text x="'+L[0].toFixed(1)+'" y="'+(L[1]+5).toFixed(1)+'" class="f-txt" text-anchor="middle" font-size="14">'+(k+1)+"</text>";}
+return'<svg class="fig" viewBox="40 -8 240 240" role="img" aria-label="rosace de '+n+' motifs numérotés autour du centre O">'+b+'<circle cx="160" cy="112" r="3" class="f-dot"/><text x="170" y="128" class="f-txt" font-size="13">O</text></svg>';};
+const rosaceAngle=()=>{const n=pk([4,5,6,8]),i=1,j=ri(2,n),a=((j-i)*360)/ n,v=Math.min(a,360-a);if(v===180&&n===4)return null;
+return Object.assign(V("Cette rosace est formée de "+n+" motifs identiques disposés régulièrement autour du point "+M("O")+". Quel est le plus petit angle (en degrés) de la rotation de centre "+M("O")+" qui transforme le motif "+i+" en motif "+j+" ?",v,
+"Entre deux motifs voisins : "+M("360° \\div "+n+" = "+360/ n+"°")+". Du motif "+i+" au motif "+j+" : "+(a===v?M((j-i)+" \\times "+360/ n+"° = "+v+"°"):M(360/ n+"° \\times "+(n-j+i)+" = "+v+"°")+" en tournant dans l'autre sens")+".","rosace-angle",
+[GR("Angle (en degrés) entre deux motifs voisins ?",360/ n,M("360 \\div "+n+" = "+360/ n)+"."),GR("Plus petit angle du motif "+i+" au motif "+j+" ?",v,M(v+"°")+".")],[TR(360/ n,"C'est l'angle entre deux motifs VOISINS ; compte les pas du motif "+i+" au motif "+j+"."),TR(360-v,"On demande le plus petit des deux angles (l'autre sens de rotation).")].filter((t)=>t.v!==v)),{fig:rosace(n)});};
+const rosaceImage=()=>{const n=pk([5,6,8]),i=ri(1,3),st=ri(2,n-2),j=((i-1+st)%n)+1,a=ri(1,n);if(a===i)return null;const v=((a-1+st)%n)+1;
+return Object.assign(V("Dans cette rosace de "+n+" motifs (centre "+M("O")+"), la rotation de centre "+M("O")+" qui transforme le motif "+i+" en motif "+j+" (dans le sens de la numérotation) transforme le motif "+a+" en quel motif ?",v,
+"Cette rotation fait avancer de "+st+" motifs (angle "+M(st+" \\times "+360/ n+"° = "+(st*360)/ n+"°")+") : le motif "+a+" va sur le motif "+v+".","rosace-image",
+[GR("De combien de motifs la rotation fait-elle avancer (du motif "+i+" au motif "+j+") ?",st,M(st)+".")],[TR(a+st,"Après le motif "+n+", on revient au motif 1 : la rosace fait le tour."),TR(j,"On cherche l'image du motif "+a+", pas celle du motif "+i+".")].filter((t)=>t.v!==v&&t.v<=n)),{fig:rosace(n)});};
+own("rotation",{1:[gen("rotation",1,"rot-angle",/aiguille|horloge|tourn/,/centre/),rotPoly(1),rotCons(1),gen("rotation",2,"rot-angle",/pales|tourn|roue|régulièrement/,/centre/),rosaceAngle],
+2:[gen("rotation",2,"rot-angle",/pales|tourn|roue|régulièrement/,/centre/),rotPoly(2),rotCons(2),rotCons(2),rosaceAngle,rosaceImage],
+3:[rotPoly(3),rotCons(3),rotCons(3),gen("rotation",2,"rot-angle",/pales|tourn|roue|régulièrement/,/centre/),rosaceImage]},
+[["Angle d'une rotation (horloge, roue, polygone régulier)",["rot-angle","rot-polygone"]],["Propriétés conservées (longueurs, angles, aires)",["rot-conserve","rot-rosace"]],["Rotation et configurations (triangle équilatéral, rosaces)",["rot-equilateral"]],["Identifier une rotation dans une rosace",["rosace-angle","rosace-image"]]],
+["Angle d'une horloge, d'une éolienne, d'un polygone régulier ; longueurs conservées","Polygone régulier, angles et aires conservés, rosace, triangle équilatéral","Polygones réguliers (k sommets plus loin), rosaces, triangle équilatéral"]);
 
+own("simil",{1:[old("simil",1,["cote","rapport"]),old("simil",1,["hom-OA","hom-k"]),old("simil",2,["aire","perimetre"]),old("simil",1,["carte"])],
+2:[old("simil",2,["erreur","kdepuisaire","aire"]),old("simil",2,["hom-longueur"]),old("simil",2,["perimetre"]),old("simil",1,["cote"]),old("simil",3,["hom-kneg"])],
+3:[old("simil",3,["hom-aire","maquette","aire-perimetre"]),old("simil",3,["homothetie","hom-kneg"]),old("simil",2,["kdepuisaire"]),old("simil",1,["cote"])]},
+[["Triangles semblables, agrandissement : rapport, longueurs",["cote","rapport","carte","perimetre"]],["Homothétie : longueurs, rapport positif ou négatif",["hom-OA","hom-k","hom-longueur","hom-kneg","homothetie"]],["Aires et volumes (× k², × k³)",["aire","kdepuisaire","erreur","hom-aire","maquette","aire-perimetre"]]],
+["Côtés de triangles semblables, rapport, homothétie de rapport 4, aire agrandie","Rapport à partir des aires, homothétie de rapport −2, périmètre, erreur sur les aires","Aire par une homothétie de rapport −0,5, maquette (volume), aire et périmètre"]);
 
-const clTab=(C,lab)=>M("\\begin{array}{c|c} \\text{"+lab+"} & \\text{effectif} \\\\ \\hline "+C.cls.map(([a,b],i)=>"["+a+" \\,;\\, "+b+"[ & "+C.e[i]).join(" \\\\ ")+" \\end{array}");
-const classesMoy=(lv)=>()=>{const C=CL(lv),ctr=C.cls.map(([a,b])=>(a+b)/ 2),S=C.e.reduce((a,x,i)=>a+x*ctr[i],0),m=r6(S/ C.N);if(String(m).split(".")[1]&&String(m).split(".")[1].length>2)return null;
-return V("Une série est regroupée en classes : "+clTab(C,"classe")+". Calcule la moyenne en prenant le centre de chaque classe.",m,"Centres : "+ctr.join(" ; ")+". Moyenne "+M("\\frac{"+C.e.map((x,i)=>x+" \\times "+N(ctr[i])).join(" + ")+"}{"+C.N+"} = "+N(m))+".","classes-moy",[GR("Effectif total ?",C.N,C.N+".")],[TR(r6(ctr.reduce((a,b)=>a+b,0)/ ctr.length),"Pondère chaque centre par l'effectif de sa classe.")]);};
-const classeMed=(lv)=>()=>{const C=CL(lv),half=C.N/ 2;let c=0,k=0;for(;k<C.e.length;k++){c+=C.e[k];if(c>=half)break;}if(c===half)return null;
-return Object.assign(V("Série regroupée en classes : "+clTab(C,"classe")+". Quelle est la borne inférieure de la classe médiane ?",C.cls[k][0],"Effectif total "+C.N+", la moitié vaut "+N(half)+". Effectifs cumulés : "+C.e.map((x,i)=>C.e.slice(0,i+1).reduce((a,b)=>a+b,0)).join(" ; ")+" : la médiane est dans la classe "+M("["+C.cls[k][0]+" \\,;\\, "+C.cls[k][1]+"[")+".","classe-mediane",[],[]),{shownOk:true});};
+const nommer=()=>{const[A,B,C]=pk([["A","B","C"],["E","F","G"],["R","S","T"],["K","L","M"]]),t=pk([0,1,2]),ang=pk([B,C]),oth=ang===B?C:B;
+const r=[["cos",A+ang,ang+oth],["sin",A+oth,ang+oth],["tan",A+oth,A+ang]][t];
+return Object.assign(choose("Le triangle "+M(A+B+C)+" est rectangle en "+M(A)+". Quel rapport est égal à "+M("\\"+r[0]+" \\widehat{"+ang+"}")+" ?",sh([[M(Fr(r[1],r[2])),true],[M(Fr(r[2],r[1])),false,"Le rapport est inversé."],[M(Fr(t===1?A+ang:A+oth,ang+oth)),false,"Repère le côté opposé et le côté adjacent à l'angle "+ang+"."]]),"Pour l'angle "+M("\\widehat{"+ang+"}")+" : hypoténuse "+M(ang+oth)+", côté adjacent "+M(A+ang)+", côté opposé "+M(A+oth)+". "+M("\\"+r[0]+" \\widehat{"+ang+"} = "+Fr(r[1],r[2]))+".","nommer"),{fig:GF.rightTri(2.6,4.2,{angA:" ",names:[A,oth,ang]})});};
+own("trigo",{1:[old("trigo",1,["sin-opp","tan-opp"]),old("trigo",1,["cos-adj"]),nommer,old("trigo",2,["atan"])],
+2:[old("trigo",2,["asin","atan"]),old("trigo",2,["erreur"]),old("trigo",2,["hyp"]),nommer,old("trigo",1,["tan-opp"])],
+3:[old("trigo",3,["route","echelle"]),old("trigo",3,["immeuble"]),old("trigo",2,["erreur"]),old("trigo",2,["asin"])]},
+[["Choisir le bon rapport (cosinus, sinus, tangente)",["nommer","erreur"]],["Calculer une longueur",["sin-opp","tan-opp","cos-adj","hyp"]],["Calculer un angle",["asin","atan"]],["Problèmes (route, échelle, hauteur d'un immeuble)",["route","echelle","immeuble"]]],
+["Côté opposé, côté adjacent, quel rapport pour cos, sin, tan, angle par la tangente","Angle par sin ou tan, hypoténuse, erreur de rapport","Pente d'une route, échelle, hauteur d'un immeuble, angle"]);
 
-own("stats",{1:[old("stats",1,["moyenne"]),old("stats",1,["mode"]),old("stats",1,["ponderee"]),old("stats",2,["mediane-impair"]),old("stats",3,["decalage-moyenne"])],
-2:[old("stats",2,["mediane-impair","mediane-pair"]),old("stats",2,["mediane-tableau"]),old("stats",2,["valeur-manquante"]),classesMoy(2),classeMed(2)],
-3:[old("stats",3,["ecart-type"]),old("stats",3,["transformation","decalage-sigma","decalage-moyenne"]),classesMoy(3),old("stats",2,["valeur-manquante"])]},
-[["Moyenne (simple, pondérée, valeur manquante)",["moyenne","ponderee","ponderee-20","valeur-manquante","note-manquante-20"]],["Médiane, mode",["mode","mode-20","mediane-impair","mediane-pair","mediane-tableau"]],["Écart type ; effet d'une transformation",["ecart-type","decalage-moyenne","transformation","decalage-sigma"]],["Séries regroupées en classes",["classes-moy","classe-mediane"]]],
-["Moyenne, mode, moyenne pondérée, note manquante, médiane, + 10 à toutes les valeurs","Médiane (pair, impair, tableau), moyenne pondérée, moyenne d'une série en classes, classe médiane","Écart type, transformation d'une série, moyenne en classes, note à obtenir"]);
+const TH=TECH.thales||[],TR3=TECH.thalesrec||[];
+own("thales",{1:[old("thales",1,["DE","AE"]),old("thales",1,["papillon"]),old("thales",1,["egalite","semblables"]),old("thales",1,["immeuble","mat","arbre"])],
+2:[old("thales",2,["decimal","DB"]),old("thales",2,["papillon-dec"]),old("thales",2,["erreur","semblables-aire"]),old("thales",2,["homme-ombre"])],
+3:[old("thales",3,["trapeze","equation"]),old("thales",3,["papillon-somme"]),old("thales",3,["puits","etang","riviere"])]},TH,COMPS.thales);
+own("thalesrec",{1:[old("thalesrec",1,["AB","AC"]),old("thalesrec",1,["papillon"]),old("thalesrec",1,["para-oui-non","compter"]),old("thalesrec",1,["toit","etagere"])],
+2:[old("thalesrec",2,["contraposee"]),old("thalesrec",2,["decimaux"]),old("thalesrec",2,["para-somme"]),old("thalesrec",2,["papillon-oui-non"])],
+3:[old("thalesrec",3,["papillon-BC"]),old("thalesrec",3,["compter-decimaux"]),old("thalesrec",3,["EC"]),old("thalesrec",3,["prouver-calculer"])]},TR3,COMPS.thalesrec);
 
-const freq10=(lv)=>()=>{const T=pk([25,40,50,80,120,200]),p=pk(lv===1?[20,40,60,75]:[12,35,45,64,85]),x=r6((p*T)/ 100);if(!Number.isInteger(x))return null;const t=lv===3?1:0;
-if(t===0)return V("Sur "+M(T)+" personnes interrogées, "+M(x)+" préfèrent le cinéma. Quelle est la fréquence de cette réponse (en %) ?",p,"Fréquence "+M("\\frac{"+x+"}{"+T+"} = "+N(p/ 100)+" = "+PC(p))+".","freq10",[GR("Fréquence en écriture décimale : "+M(x+" \\div "+T)+" = ?",p/ 100,M(N(p/ 100))+".")],[TR(p/ 100,"Donne la fréquence en %."),TR(r6((T/ x)*100),"Effectif ÷ effectif total.")]);
-const f=pk([0.15,0.24,0.32,0.45]),N0=pk([250,400,500,1200]);return V("Dans une enquête, la réponse « vélo » a une fréquence de "+M(N(f))+". "+M(N(r6(f*N0)))+" personnes ont donné cette réponse. Combien de personnes ont été interrogées ?",N0,M("N = "+N(r6(f*N0))+" \\div "+N(f)+" = "+N0)+".","freq10",[GR("Effectif total = effectif ÷ fréquence : "+M(N(r6(f*N0))+" \\div "+N(f))+" = ?",N0,M(N(N0))+".")],[TR(r6(f*f*N0),"Effectif = fréquence × effectif total, donc effectif total = effectif ÷ fréquence.")]);};
-
-
-const FUS=[["deux classes de seconde","la classe A","la classe B","élèves","ont une calculatrice graphique"],["deux lycées","le lycée A","le lycée B","élèves","mangent à la cantine"],["deux salles de cinéma","la salle A","la salle B","spectateurs","ont moins de 25 ans"]];
-const cap=(t)=>t.charAt(0).toUpperCase()+t.slice(1);
-const freqFus=(lv)=>()=>{const[what,A,B,w,act]=pk(FUS),big=/lycée/.test(what);let nA,nB,fA,fB,xA,xB,f,ok=false;
-for(let t=0;t<200&&!ok;t++){nA=pk(big?[400,600,800,1000]:[20,24,25,28,30,32,36,40]);nB=pk(big?[500,900,1200]:[20,24,25,28,30,32,36,40]);fA=pk([20,25,40,50,60,75]);fB=pk([20,25,40,50,60,75]);
-xA=(nA*fA)/ 100;xB=(nB*fB)/ 100;f=r6(((xA+xB)/(nA+nB))*100);ok=fA!==fB&&nA!==nB&&Number.isInteger(xA)&&Number.isInteger(xB)&&(lv===2||Number.isInteger(r6(f*10)));}
-if(!ok)return null;if(lv===2)f=Math.round(f*10)/ 10;
-if(lv===2)return V("On réunit les résultats de "+what+". "+cap(A)+" : "+nA+" "+w+", dont "+M(PC(fA))+" "+act+". "+cap(B)+" : "+nB+" "+w+", dont "+M(PC(fB))+". Quelle est la fréquence (en %, au dixième) de ceux qui "+act+" sur l'ensemble ?",f,
-M("\\dfrac{"+xA+" + "+xB+"}{"+nA+" + "+nB+"} = \\dfrac{"+(xA+xB)+"}{"+(nA+nB)+"} \\approx "+PC(f))+".","freq-fusion",
-[GR("Effectif concerné dans "+A+" ?",xA,M(PC(fA)+" \\times "+nA+" = "+xA)+"."),GR("Effectif concerné dans "+B+" ?",xB,M(PC(fB)+" \\times "+nB+" = "+xB)+".")],
-[TR(r6((fA+fB)/ 2),"Les deux séries n'ont pas le même effectif : on ne fait pas la moyenne des fréquences.")]);
-return V("On réunit les résultats de "+what+" : "+(nA+nB)+" "+w+" en tout, dont "+M(PC(f))+" "+act+". "+cap(A)+" compte "+nA+" "+w+", dont "+M(PC(fA))+" "+act+". Quelle est la fréquence (en %) de ceux qui "+act+" dans "+B+" ?",fB,
-"Effectif total concerné : "+M(PC(f)+" \\times "+(nA+nB)+" = "+(xA+xB))+" ; dans "+A+" : "+M(xA)+" ; dans "+B+" : "+M((xA+xB)-xA+" \\div "+nB+" = "+N(fB/ 100)+" = "+PC(fB))+".","freq-fusion-inv",
-[GR("Effectif total qui "+act+" ?",xA+xB,M(PC(f)+" \\times "+(nA+nB)+" = "+(xA+xB))+"."),GR("Dont dans "+A+" ?",xA,M(PC(fA)+" \\times "+nA+" = "+xA)+"."),GR("Effectif concerné dans "+B+" ?",xB,M((xA+xB)+" - "+xA+" = "+xB)+".")],
-[TR(r6(2*f-fA),"On ne fait pas la moyenne des fréquences : passe par les effectifs."),TR(xB,"C'est un effectif : divise par "+nB+" pour la fréquence.")]);};
-own("statfreq",{1:[freq10(1),old("statfreq",1,["frequence","effectif"]),old("statfreq",1,["tableau"]),old("statfreq",2,["frequence-cumulee","cumule"]),old("statfreq",3,["angle"])],
-2:[freq10(2),freqFus(2),old("statfreq",2,["frequence-cumulee"]),old("statfreq",3,["angle-vers-effectif"]),old("statfreq",2,["cumule"])],
-3:[freqFus(3),freqFus(2),old("statfreq",3,["angle-vers-effectif"]),freq10(3),old("statfreq",2,["frequence-cumulee"])]},
-[["Effectifs, fréquences, mode",["freq10","mode-20","frequence","effectif","tableau"]],["Réunir deux séries, fréquence manquante",["freq-fusion","freq-fusion-inv"]],["Effectifs et fréquences cumulés",["frequence-cumulee","cumul-20","cumule"]],["Diagramme circulaire",["angle","angle-vers-pourcent","angle-vers-effectif"]]],
-["Fréquence en %, fréquence cumulée, effectif cumulé, mode, angle d'un secteur","Fréquence, réunion de deux séries, fréquences cumulées, effectif d'un secteur","Fréquence manquante d'une série, réunion de deux séries, effectif total connaissant une fréquence"]);
-
-own("quartiles",{1:[old("quartiles",1,["q1"]),old("quartiles",1,["mediane-5","mediane-triee","etendue","max","temperature"]),old("quartiles",2,["lecture-boite","boite"]),old("quartiles",3,["valeur-extreme"])],
-2:[old("quartiles",2,["quartile-Q1","quartile-Q3"]),old("quartiles",2,["lecture-boite","boite"]),old("quartiles",2,["salaires"]),old("quartiles",3,["eiq"]),old("quartiles",3,["valeur-extreme"])],
-3:[old("quartiles",3,["eiq-15"]),old("quartiles",3,["eiq"]),old("quartiles",3,["valeur-extreme"]),old("quartiles",2,["lecture-boite"])]},
-[["Médiane, quartiles, étendue d'une série",["quartile-Q1","quartile-Q3","eiq-15","eiq","q1","mediane-5","mediane-triee","etendue","max","temperature"]],["Lire une boîte à moustaches ; écart interquartile",["lecture-boite","boite","salaires"]],["Interpréter (valeur extrême)",["valeur-extreme"]]],
-["Q1 d'une série triée, médiane, étendue, lire une boîte à moustaches, valeur extrême","Quartiles, boîte, salaires, écart interquartile","Écart interquartile de 15 valeurs, valeur extrême, boîte"]);
-
-const pInt=()=>{const ok=pk(["0","1","0{,}999","\\frac{3}{7}","37\\,\\%"]),bad=pk(["1{,}2","-0{,}3","\\frac{7}{5}","120\\,\\%"]);
-const o=sh([[M(ok),false],[M(bad),true,"Une probabilité est comprise entre 0 et 1."],[M(pk(["0{,}5","\\frac{1}{3}","0{,}05"])),false]]);
-return choose("Lequel de ces nombres ne peut PAS être la probabilité d'un évènement ?",o,"Une probabilité est un nombre entre 0 et 1 (de 0 % à 100 %) : "+M(bad)+" ne convient pas.","p-intervalle");};
-const pContraire=(lv)=>()=>{if(lv===3){const n=ri(2,4),d=pk([6,2]),Pn=Math.pow(d===6?5/ 6:1/ 2,n);return VF("On lance "+n+" fois "+(d===6?"un dé équilibré à 6 faces":"une pièce équilibrée")+". Quelle est la probabilité d'obtenir au moins une fois "+(d===6?"un 6":"« pile »")+" ? (fraction)",1-Pn,"Évènement contraire : « jamais "+(d===6?"de 6":"pile")+" », de probabilité "+M(FrS(Math.round(Pn*Math.pow(d,n)),Math.pow(d,n)))+" ; donc "+M("1 - "+FrS(Math.round(Pn*Math.pow(d,n)),Math.pow(d,n))+" = "+FrS(Math.round((1-Pn)*Math.pow(d,n)),Math.pow(d,n)))+".","p-contraire",[],[TR(Pn,"C'est la probabilité du contraire.")]);}
-const p=lv===1?ri(5,95)/ 100:ri(11,89)/ 100;return V("La probabilité qu'un évènement "+M("A")+" se réalise est "+M(N(p))+". Quelle est la probabilité de l'évènement contraire "+M("\\overline{A}")+" ?",r6(1-p),M("P(\\overline{A}) = 1 - P(A) = 1 - "+N(p)+" = "+N(r6(1-p)))+".","p-contraire",[],[TR(p,"C'est P(A) ; on demande l'évènement contraire.")]);};
-const pSomme=(lv)=>()=>{const u=lv===1?0.05:0.01,ps=Array.from({length:5},()=>r6(ri(lv===1?1:4,lv===1?4:19)*u));if(ps.reduce((a,b)=>a+b,0)>0.92)return null;const last=r6(1-ps.reduce((a,b)=>a+b,0)),t=lv===1?0:pk([0,1]);
-const tab=M("\\begin{array}{c|cccccc} \\text{face} & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline P & "+ps.map(N).join(" & ")+" & ? \\end{array}");
-if(t===0)return V("Un dé truqué a la loi de probabilité suivante : "+tab+". Quelle est la probabilité d'obtenir 6 ?",last,"La somme des probabilités vaut 1 : "+M("1 - ("+ps.map(N).join(" + ")+") = "+N(last))+".","p-somme",[],[TR(r6(1/ 6),"Le dé est truqué : utilise la somme des probabilités.")]);
-const pp=r6(ps[1]+ps[3]+last);return V("Un dé truqué a la loi de probabilité suivante : "+tab+". Quelle est la probabilité d'obtenir un nombre pair ?",pp,"P(6) = "+M(N(last))+" ; "+M("P(\\text{pair}) = P(2) + P(4) + P(6) = "+N(ps[1])+" + "+N(ps[3])+" + "+N(last)+" = "+N(pp))+".","p-somme",[GR("P(6) ?",last,M(N(last))+".")],[TR(0.5,"Le dé est truqué : additionne les probabilités des issues.")]);};
-const pCard=(lv)=>()=>{const r=ri(2,9),v=ri(2,9),b=ri(1,6),T=r+v+b,t=lv===1?0:1;
-if(t===0)return VF("Une urne contient "+r+" boules rouges, "+v+" vertes et "+b+" bleues, indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité qu'elle soit verte ? (fraction)",v/ T,"Équiprobabilité : "+M("P = \\frac{\\text{Card}(A)}{\\text{Card}(\\Omega)} = \\frac{"+v+"}{"+T+"}"+(gcd(v,T)>1?" = "+FrS(v,T):""))+".","p-card",[],[TR(v/(T-v),"On divise par le nombre TOTAL de boules.")]);
-const n=pk([20,30,40,50]),k=pk([3,4,5]),m=Math.floor(n/ k);return VF("On tire au hasard une carte parmi "+n+" cartes numérotées de 1 à "+n+". Quelle est la probabilité d'obtenir un multiple de "+k+" ? (fraction)",m/ n,"Il y a "+m+" multiples de "+k+" entre 1 et "+n+" : "+M("P = \\frac{"+m+"}{"+n+"} = "+FrS(m,n))+".","p-card",[],[TR(1/ k,"Compte les multiples de "+k+" entre 1 et "+n+".")]);};
-
-
-const ARB=[["élèves d'un lycée","D","sont demi-pensionnaires","S","pratiquent un sport en club","est demi-pensionnaire","pratique un sport en club"],["clients d'un magasin","F","ont la carte de fidélité","A","achètent un produit en promotion","a la carte de fidélité","achète un produit en promotion"],
-["habitants d'une ville","V","possèdent un vélo","T","prennent les transports en commun","possède un vélo","prend les transports en commun"],["spectateurs d'un festival","R","viennent de la région","B","ont un billet pour deux jours","vient de la région","a un billet pour deux jours"]];
-const Pn=(x)=>"P_{"+x+"}",bar=(x)=>"\\overline{"+x+"}";
-const arbreTexte=()=>{const[pop,A,a,B,b]=pk(ARB),pA=pk([15,20,25,30,35,40,45,55,60,65,70]),p1=pk([10,20,30,40,60,70,80,90,35,45,85]),p2=pk([10,15,25,30,50,65,75]);if(p1===p2||p1===100-pA||p2===pA)return null;
-const txt="Parmi les "+pop+", "+pA+" % "+a+" (évènement "+M(A)+"). Parmi ceux-là, "+p1+" % "+b+" (évènement "+M(B)+") ; parmi les autres, "+p2+" % "+b+". On construit l'arbre pondéré (premier niveau : "+M(A)+" et "+M(bar(A))+").";
-const br=pk([["de la racine vers "+M(bar(A)),(100-pA)/ 100,M("1 - "+N(pA/ 100)),"de la racine vers "+M(A),pA/ 100],["de "+M(A)+" vers "+M(bar(B)),(100-p1)/ 100,M("1 - "+N(p1/ 100)),"de "+M(A)+" vers "+M(B),p1/ 100],
-["de "+M(bar(A))+" vers "+M(B),p2/ 100,"« parmi les autres » : "+M(Pn(bar(A))+"("+B+") = "+N(p2/ 100)),null,null],["de "+M(bar(A))+" vers "+M(bar(B)),(100-p2)/ 100,M("1 - "+N(p2/ 100)),"de "+M(bar(A))+" vers "+M(B),p2/ 100]]);
-if(br[3]&&[pA,p1,p2].some((x)=>Math.abs(x/ 100-br[1])<1e-9))return null;
-return V(txt+" Quelle probabilité porte la branche "+br[0]+" ?",r6(br[1]),"Branche "+br[0]+" : "+br[2]+" = "+M(N(r6(br[1])))+". Les branches issues d'un même nœud ont pour somme 1.","arbre-texte",
-br[3]?[GR("Probabilité de la branche "+br[3]+" (même nœud de départ, lue dans le texte) ?",br[4],M(N(br[4]))+"."),GR("Les deux branches ont pour somme 1. Branche "+br[0]+" ?",r6(br[1]),M(N(r6(br[1])))+".")]
-:[GR("Les « autres » sont les personnes de "+M(bar(A))+". Proportion de "+M(B)+" parmi elles ?",r6(br[1]),M(N(r6(br[1])))+".")],
-[TR(p1/ 100,"C'est la proportion parmi les "+M(A)+" ; la branche demandée part d'un autre nœud ou mène à l'évènement contraire."),TR(r6((100-pA)/ 100*p2/ 100),"Ça, c'est la probabilité d'un chemin (produit de deux branches) ; on demande ce que porte une seule branche.")].filter((t)=>Math.abs(t.v-br[1])>1e-9));};
-const arbreTraduire=()=>{const[pop,A,a,B,b,a1,b1]=pk(ARB),p=pk([12,18,24,35,42,64]),t=pk([0,1,2]);
-const phr=t===0?"Parmi les "+pop+" qui "+a+", "+p+" % "+b+"."
-:t===1?p+" % des "+pop+" "+a+" et "+b+".":"Parmi les "+pop+" qui "+b+", "+p+" % "+a+".";
-const ok=t===0?Pn(A)+"("+B+")":t===1?"P("+A+" \\cap "+B+")":Pn(B)+"("+A+")";
-const all=[Pn(A)+"("+B+")","P("+A+" \\cap "+B+")",Pn(B)+"("+A+")","P("+B+")"];
-const why={[Pn(A)+"("+B+")"]:"« parmi les "+A+" » : on se restreint aux "+A+", c'est P_"+A+"("+B+").",["P("+A+" \\cap "+B+")"]:"« "+A+" et "+B+" » parmi TOUS : c'est l'intersection.",[Pn(B)+"("+A+")"]:"La condition est l'évènement après lequel on se restreint (« parmi les … »).",["P("+B+")"]:"P("+B+") porte sur toute la population, sans condition."};
-const q=choose(M(A)+" : « la personne "+a1+" » ; "+M(B)+" : « la personne "+b1+" ». On lit : « "+phr+" » Quelle égalité traduit cette phrase ?",sh(all.map((x)=>[M(x+" = "+N(p/ 100)),x===ok,why[x]])),
-t===1?"« "+p+" % des "+pop+" "+a+" et "+b+" » : intersection, "+M(ok+" = "+N(p/ 100))+".":"« Parmi les … » : on se restreint à un évènement, c'est une probabilité conditionnelle : "+M(ok+" = "+N(p/ 100))+".","arbre-traduire");
-return Object.assign(q,{guide:[GR("La phrase commence-t-elle par « parmi les … » (1 oui, 0 non) ?",t===1?0:1,t===1?"Non : la proportion porte sur toute la population.":"Oui : probabilité conditionnelle.")]});};
-const pUnion=(lv)=>()=>{const t=lv===2?pk([0,1]):pk([2,3]);
-if(t===0){const a=ri(25,60)/ 100,b=ri(15,45)/ 100,i=ri(5,Math.min(a,b)*100-3)/ 100,u=r6(a+b-i);if(u>0.95)return null;
-return V(M("A")+" et "+M("B")+" sont deux évènements avec "+M("P(A) = "+N(a))+", "+M("P(B) = "+N(b))+" et "+M("P(A \\cap B) = "+N(i))+". Calcule "+M("P(A \\cup B)")+".",u,
-M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = "+N(a)+" + "+N(b)+" - "+N(i)+" = "+N(u))+".","p-union",[GR(M("P(A) + P(B)")+" ?",r6(a+b),M(N(r6(a+b)))+"."),GR("On retire "+M("P(A \\cap B)")+", comptée deux fois :",u,M(N(u))+".")],
-[TR(r6(a+b),"Les issues de A ∩ B sont comptées dans P(A) ET dans P(B) : retire P(A ∩ B) une fois."),TR(r6(a+b-2*i),"On ne retire P(A ∩ B) qu'une seule fois.")]);}
-if(t===1){const a=ri(15,45)/ 100,b=ri(15,45)/ 100,u=r6(a+b);
-return V(M("A")+" et "+M("B")+" sont deux évènements incompatibles (ils ne peuvent pas se produire en même temps), avec "+M("P(A) = "+N(a))+" et "+M("P(B) = "+N(b))+". Calcule "+M("P(A \\cup B)")+".",u,
-"Incompatibles : "+M("P(A \\cap B) = 0")+", donc "+M("P(A \\cup B) = "+N(a)+" + "+N(b)+" = "+N(u))+".","p-incompatibles",[GR("Que vaut "+M("P(A \\cap B)")+" pour des évènements incompatibles ?",0,M(0)+"."),GR(M("P(A \\cup B)")+" ?",u,M(N(u))+".")],
-[TR(r6(a*b),"On ne multiplie pas : « ou » avec des évènements incompatibles, on additionne."),TR(r6(1-u),"C'est la probabilité de l'évènement contraire de A ∪ B.")]);}
-if(t===2){const a=ri(30,60)/ 100,b=ri(25,50)/ 100,u=ri(Math.max(a,b)*100+5,Math.min(95,(a+b)*100-5))/ 100,i=r6(a+b-u);if(!(i>0))return null;
-return V("Pour deux évènements, "+M("P(A) = "+N(a))+", "+M("P(B) = "+N(b))+" et "+M("P(A \\cup B) = "+N(u))+". Calcule "+M("P(A \\cap B)")+".",i,
-M("P(A \\cup B) = P(A) + P(B) - P(A \\cap B)")+", donc "+M("P(A \\cap B) = "+N(a)+" + "+N(b)+" - "+N(u)+" = "+N(i))+".","p-inter-union",[GR(M("P(A) + P(B)")+" ?",r6(a+b),M(N(r6(a+b)))+"."),GR(M("P(A \\cap B) = P(A) + P(B) - P(A \\cup B)")+" ?",i,M(N(i))+".")],
-[TR(r6(a*b),"A et B ne sont pas forcément indépendants : utilise la formule de la réunion."),TR(r6(u-a),"Isole P(A ∩ B) dans P(A ∪ B) = P(A) + P(B) − P(A ∩ B).")]);}
-const[nA,cA,nB,cB,cI]=pk([["est un cœur",8,"est une figure (valet, dame ou roi)",12,3],["est rouge",16,"est un as",4,2],["est un pique",8,"est un 7, un 8 ou un 9",12,3],["est noire",16,"est une dame ou un roi",8,4]]),num=cA+cB-cI;
-return VF("On tire une carte au hasard dans un jeu de 32 cartes (4 couleurs : cœur, carreau, pique, trèfle ; 8 cartes par couleur : 7, 8, 9, 10, valet, dame, roi, as). "+M("A")+" : « la carte "+nA+" » ; "+M("B")+" : « la carte "+nB+" ». Calcule "+M("P(A \\cup B)")+" (fraction).",num/ 32,
-M("P(A) = \\frac{"+cA+"}{32}")+", "+M("P(B) = \\frac{"+cB+"}{32}")+", "+M("P(A \\cap B) = \\frac{"+cI+"}{32}")+" ; "+M("P(A \\cup B) = \\frac{"+cA+" + "+cB+" - "+cI+"}{32} = "+FrS(num,32))+".","p-union-cartes",
-[GR("Combien de cartes réalisent à la fois A et B ?",cI,M(cI)+"."),GR("Combien de cartes réalisent A ou B ?",num,M(cA+" + "+cB+" - "+cI+" = "+num)+".")],
-[TR((cA+cB)/ 32,"Les "+cI+" cartes communes sont comptées deux fois : retire-les une fois."),TR(cI/ 32,"C'est P(A ∩ B) ; on demande la réunion.")]);};
-own("proba",{1:[pInt,pContraire(1),pSomme(1),pCard(1),old("proba",1,["urne","tombola","ampoules","de-*"]),old("proba",2,["somme","produit"])],
-2:[pSomme(2),pCard(2),old("proba",2,["pieces","remise"]),old("proba",2,["somme","produit"]),pContraire(2),pUnion(2)],
-3:[old("proba",3,["meme-couleur","sans-remise-rv","sans-remise-rr"]),old("proba",3,["au-moins-*"]),pSomme(3),pContraire(3),pUnion(3)]},
-[["Probabilité entre 0 et 1 ; évènement contraire",["p-intervalle","p-contraire","erreur"]],["Somme des probabilités des issues ; équiprobabilité",["p-somme","p-card","urne","tombola","ampoules","de-*"]],["Deux épreuves ou plus (tableau, arbre)",["pieces","remise","somme","produit","meme-couleur","au-moins-*","sans-remise-*"]],["Réunion et intersection : P(A ∪ B), P(A ∩ B)",["p-union","p-incompatibles","p-inter-union","p-union-cartes"]]],
-["Probabilité entre 0 et 1, évènement contraire, dé truqué, Card(A)/Card(Ω), deux dés","Somme des issues, multiples de k, pièces, tirage avec remise","Tirage sans remise, au moins une fois, dé truqué, contraire"]);
-
-own("probcond",{1:[old("probcond",1,["case-manquante"]),old("probcond",1,["marginale"]),old("probcond",1,["conditionnelle"]),old("probcond",2,["arbre-inter"]),arbreTexte],
-2:[old("probcond",2,["pab-tableau"]),old("probcond",2,["arbre-inter"]),old("probcond",1,["case-manquante"]),old("probcond",3,["definition"]),arbreTraduire,arbreTexte],
-3:[old("probcond",3,["faux-positifs"]),old("probcond",3,["definition"]),old("probcond",3,["pba-tableau"]),old("probcond",2,["arbre-inter"]),arbreTraduire]},
-[["Tableau croisé : compléter, fréquences marginales",["case-manquante","marginale"]],["Probabilité conditionnelle (tableau)",["conditionnelle","pab-tableau","pba-tableau","definition"]],["Arbre pondéré : probabilité d'un chemin",["arbre-inter"]],["Construire un arbre à partir d'un texte (langue ↔ notation)",["arbre-texte","arbre-traduire"]],["Inverser le conditionnement (faux positifs)",["faux-positifs"]]],
-["Compléter un tableau croisé, fréquence marginale, fréquence conditionnelle, chemin d'un arbre","P_A(B) dans un tableau, chemin d'un arbre, case manquante, définition","Faux positifs, P(A ∩ B) ÷ P(A), P_B(A) dans un tableau, arbre"]);
-
-
-
-const escP=(s)=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const PYc=(lines)=>'<pre class="py">'+escP(lines.join("\n"))+"</pre>";
-const TT=(s)=>"<code>"+escP(s)+"</code>";
-const typeVar=()=>{const[code,t,why]=pk([
-[["a = 7","b = 2","x = a / b"],1,"La division / donne toujours un flottant (3.5)."],[["x = 10 // 4"],0,"// est la division entière : 10 // 4 = 2, un entier."],
-[["prix = 4.50","x = prix * 2"],1,"4.50 est un flottant : le produit aussi (9.0)."],[['x = "12"'],2,"Les guillemets font de \"12\" une chaîne de caractères, pas un nombre."],
-[["n = 3","x = n * n + 1"],0,"Produit et somme d'entiers : un entier (10)."],[['x = str(4) + "2"'],2,"str(4) est la chaîne \"4\" ; + met les chaînes bout à bout : \"42\"."],
-[['x = int("5") + 1'],0,"int(\"5\") convertit la chaîne en entier 5 : x vaut 6, un entier."],[["x = 6 / 3"],1,"Même quand la division tombe juste, / donne un flottant (2.0)."]],);
-const L=[["un entier (int)",t===0,"Regarde l'opération : / donne toujours un flottant, les guillemets une chaîne."],["un flottant (float)",t===1,t===0?"// est la division entière : le résultat est un entier.":"Pas de virgule (point) ni de division / : ce n'est pas un flottant."],["une chaîne de caractères (str)",t===2,"Il n'y a pas de guillemets autour de la valeur : ce n'est pas une chaîne."]];
-const q=choose("Quel est le type de la variable "+TT("x")+" après ces instructions ?"+PYc(code),L,why,"type-variable");
-return Object.assign(q,{guide:[GR("La valeur de "+TT("x")+" contient-elle des guillemets ? (1 oui, 0 non)",t===2?1:0,t===2?"Oui : c'est une chaîne.":"Non.")]});};
-const COND=[["note","Le programme affiche « admis » si la note est d'au moins 10, « refusé » sinon.","note >= 10",["note > 10","« au moins 10 » : 10 est admis, il faut >=."],["note = 10","= affecte une valeur ; on compare avec == (et ici il faut >=)."],["note <= 10","Le sens est inversé : 9 serait admis."],["admis","refusé"]],
-["age","Le programme affiche « majeur » si l'âge est de 18 ans ou plus, « mineur » sinon.","age >= 18",["age > 18","À 18 ans on est majeur : il faut >=."],["age == 18","== ne teste que l'égalité : 25 ans serait « mineur »."],["age < 18","Le sens est inversé."],["majeur","mineur"]],
-["montant","Le programme affiche « livraison offerte » si le montant dépasse 50 € (strictement), « livraison payante » sinon.","montant > 50",["montant >= 50","« dépasse strictement » : 50 € tout juste n'est pas concerné."],["montant = 50","= affecte, il ne compare pas."],["montant < 50","Le sens est inversé."],["livraison offerte","livraison payante"]],
-["n","Le programme affiche « pair » si l'entier n est pair, « impair » sinon.","n % 2 == 0",["n / 2 == 0","n / 2 vaut 0 seulement si n = 0 ; le reste de la division par 2 s'écrit n % 2."],["n % 2 = 0","= affecte une valeur ; on compare avec ==."],["n % 2 == 1","Reste 1 : c'est le test d'un nombre impair."],["pair","impair"]],
-["temperature","Le programme affiche « gel » si la température est strictement négative, « pas de gel » sinon.","temperature < 0",["temperature <= 0","« strictement négative » : 0 n'est pas concerné."],["temperature > 0","Le sens est inversé."],["temperature == 0","Cela ne teste que 0 °C."],["gel","pas de gel"]]];
-const completerTest=()=>{const[v,txt,ok,f1,f2,f3,[a,b]]=pk(COND);
-const q=choose(txt+" Quelle condition faut-il écrire à la place des pointillés ?"+PYc(["if ........ :",'    print("'+a+'")',"else:",'    print("'+b+'")']),sh([[TT(ok),true],[TT(f1[0]),false,f1[1]],[TT(f2[0]),false,f2[1]],[TT(f3[0]),false,f3[1]]]),
-"La condition "+TT(ok)+" est vraie exactement dans le cas « "+a+" » de l'énoncé.","completer-test");
-return Object.assign(q,{guide:[GR("Pour comparer, Python utilise-t-il = (tape 1) ou == (tape 2) ?",2,"== compare ; = affecte une valeur à une variable.")]});};
-const completerRange=(lv)=>()=>{const t=lv===2?pk([0,1]):pk([1,2]);
-if(t===0){const k=ri(4,12),w=pk(["Bonjour","Bravo","Encore"]);
-return V("On veut que ce programme affiche « "+w+" » exactement "+k+" fois. Quel nombre faut-il écrire à la place des pointillés ?"+PYc(["for i in range(......):",'    print("'+w+'")']),k,
-TT("range("+k+")")+" parcourt les entiers de 0 à "+(k-1)+" : la boucle tourne "+k+" fois.","completer-range",[GR("Combien de tours fait la boucle "+TT("for i in range(5)")+" ?",5,"5 tours : i vaut 0, 1, 2, 3 puis 4."),GR("Nombre à écrire pour "+k+" tours ?",k,M(k)+".")],[TR(k-1,"range(n) va de 0 à n − 1 : cela fait n tours, pas n − 1."),TR(k+1,"range(n) fait déjà n tours (de 0 à n − 1).")]);}
-if(t===1){const n=ri(12,60),S=(n*(n+1))/ 2;
-return V("Ce programme doit afficher la somme "+M("1 + 2 + \\dots + "+n)+". Quel nombre faut-il écrire à la place des pointillés ?"+PYc(["s = 0","for i in range(1, ......):","    s = s + i","print(s)"]),n+1,
-TT("range(1, b)")+" s'arrête à b − 1 : pour que i aille jusqu'à "+n+", il faut b = "+(n+1)+" (le programme affiche alors "+S+").","completer-range",[GR("Avec "+TT("range(1, 6)")+", quelle est la dernière valeur prise par i ?",5,"5 : la borne 6 est exclue."),GR("Nombre à écrire pour que i aille jusqu'à "+n+" ?",n+1,M(n+1)+".")],[TR(n,"range(1, "+n+") s'arrête à "+(n-1)+" : il manquerait "+n+"."),TR(S,"On demande la borne à écrire dans range, pas la somme.")]);}
-const p=pk([2,3,5]),n=ri(5,12),last=p*n;
-return V("Ce programme doit afficher les "+n+" premiers multiples de "+p+" ("+p+", "+2*p+", …, "+last+"). Quel nombre faut-il écrire à la place des pointillés ?"+PYc(["for k in range(1, ......):","    print("+p+" * k)"]),n+1,
-"Il faut k = 1, 2, …, "+n+" : "+TT("range(1, "+(n+1)+")")+" (la borne est exclue).","completer-range",[GR("Dernière valeur de k nécessaire ?",n,M(n)+"."),GR("Borne à écrire (exclue) ?",n+1,M(n+1)+".")],[TR(n,"range(1, "+n+") s'arrête à k = "+(n-1)+"."),TR(last+1,"Le programme affiche "+p+" × k : la borne porte sur k, pas sur le multiple.")]);};
-const completerWhile=()=>{const[ctx,u0,m,seuil,mot]=pk([["Un capital de 1 500 € est placé à 4 % par an. On cherche au bout de combien d'années il dépasse strictement 2 000 €.",1500,1.04,2000,"dépasse strictement 2 000"],["Une population de 800 bactéries augmente de 25 % par heure. On cherche au bout de combien d'heures elle dépasse strictement 5 000 bactéries.",800,1.25,5000,"dépasse strictement 5 000"],["Un ordinateur coûte 1 200 € ; sa valeur baisse de 15 % par an. On cherche au bout de combien d'années elle devient strictement inférieure à 500 €.",1200,0.85,500,"devient strictement inférieure à 500"]]);
-const up=m>1,ok=up?"c <= "+seuil:"c >= "+seuil;
-const opts=up?[[TT(ok),true],[TT("c > "+seuil),false,"Avec c > "+seuil+", la boucle ne tourne pas du tout : la condition d'un while est celle pour CONTINUER."],[TT("c < "+seuil),false,"Si c vaut exactement "+seuil+", on doit continuer (« strictement ») : il faut <=."],[TT("c == "+seuil),false,"La boucle s'arrêterait aussitôt (c ne vaut pas "+seuil+" au départ)."]]
-:[[TT(ok),true],[TT("c < "+seuil),false,"Avec c < "+seuil+", la boucle ne tourne pas : la condition d'un while est celle pour CONTINUER."],[TT("c > "+seuil),false,"Si c vaut exactement "+seuil+", on doit continuer (« strictement inférieure ») : il faut >=."],[TT("c != 0"),false,"Le seuil est "+seuil+", pas 0."]];
-const q=choose(ctx+" Quelle condition faut-il écrire après "+TT("while")+" ?"+PYc(["c = "+u0,"n = 0","while ........ :","    c = c * "+m,"    n = n + 1","print(n)"]),sh(opts),
-"La boucle continue TANT QUE le seuil n'est pas franchi : "+TT(ok)+". Elle s'arrête dès que c "+mot+".","completer-while");
-return Object.assign(q,{guide:[GR("La condition d'un while est-elle celle pour continuer (1) ou pour s'arrêter (2) ?",1,"Pour continuer : la boucle tourne tant qu'elle est vraie.")]});};
-own("algopy",{1:[old("algopy",1,["affectations"]),old("algopy",1,["fonction"]),old("algopy",1,["remise"]),old("algopy",2,["ecart"]),old("algopy",3,["boucle-for"]),typeVar,completerRange(2)],
-2:[old("algopy",2,["si-sinon"]),old("algopy",2,["syracuse"]),old("algopy",2,["ecart"]),old("algopy",1,["fonction"]),old("algopy",3,["suite"]),completerTest,completerRange(2)],
-3:[old("algopy",3,["boucle-while"]),old("algopy",3,["boucle-for"]),old("algopy",3,["suite"]),old("algopy",2,["syracuse"]),old("algopy",1,["remise"]),completerWhile,completerRange(3)]},
-[["Affectations, formule, fonction ; type d'une variable",["affectations","fonction","remise","type-variable"]],["Instruction conditionnelle",["si-sinon","syracuse","ecart","completer-test"]],["Boucles bornées et non bornées",["boucle-for","boucle-while","suite","completer-range","completer-while"]]],
-["Affectations, fonction, remise, si-sinon, boucle for","Si-sinon, Syracuse, écart, fonction, suite","Boucle while, boucle for, suite, Syracuse, remise"]);
-
-Object.assign(FRCH10,{CL,clTab,classesMoy,classeMed,freq10,FUS,cap,freqFus,pInt,pContraire,pSomme,pCard});
-__reg(Object.keys(L10).filter((k)=>!__L0.has(k)),Object.keys(T10).filter((k)=>!__T0.has(k)));
+Object.assign(FRCH3,{paveEv,boulesBoite,section3,VILLES,sphere3,rotPoly,rotCons,nommer,TH,TR3});
+__reg(Object.keys(L3).filter((k)=>!__L0.has(k)),Object.keys(T3).filter((k)=>!__T0.has(k)));
 })();
 

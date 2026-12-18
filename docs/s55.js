@@ -18,12 +18,12 @@ const LF={
 return QN("La fonction linéaire "+M("f")+" vérifie "+M("f("+x+") = "+N(y))+". Quel est son coefficient "+M("a")+" ("+M("f(x) = ax")+") ?",a,
 M("f(x) = ax")+" et "+M("f("+x+") = "+N(y))+" : "+M(x+"a = "+N(y))+", donc "+M("a = \\frac{"+N(y)+"}{"+x+"} = "+N(a))+".",
 {ctx:"coef",guide:[GX("Écris "+M("f("+x+")")+" avec la lettre "+M("a")+".",x+"*a",M(x+"a")+"."),GR(M("a")+" ?",a,M(N(a))+".")],
-traps:[TR(rnd(y*x),"On divise l'image par "+x+", on ne multiplie pas."),TR(rnd(x/ y,6),"a = f(x) ÷ x : l'image au numérateur."),TR(rnd(y-x),"Une fonction linéaire multiplie : a = f(x) ÷ x.")]});},
+traps:[TR(rnd(y*x),"On divise l'image par "+x+", on ne multiplie pas."),TR(rnd(x/ y,6),"\\(a = f(x) \\div x\\) : l'image au numérateur."),TR(rnd(y-x),"Une fonction linéaire multiplie : \\(a = f(x) \\div x\\).")]});},
 ()=>{const a=pk([1.2,0.8,1.5,2.5,-1.5,0.25,0.75,-0.4]),x=pk([12,20,24,30,35,40,-8,-16]),v=rnd(a*x);
 return QN("Soit la fonction linéaire "+M("f : x \\mapsto "+N(a)+"x")+". Calcule l'image de "+M(N(x))+".",v,
 M("f("+N(x)+") = "+N(a)+X+NP(x)+" = "+N(v))+".",
 {ctx:"image",guide:[GR(M("f("+N(x)+") = "+N(a)+X+NP(x))+" = ?",v,M(N(v))+".")],
-traps:[TR(rnd(x/ a,6),"L'image : on multiplie par "+N(a).replace("{,}",",")+"."),TR(rnd(a+x),"f(x) = ax est un produit.")]});},
+traps:[TR(rnd(x/ a,6),"L'image : on multiplie par "+N(a).replace("{,}",",")+"."),TR(rnd(a+x),"\\(f(x) = ax\\) est un produit.")]});},
 ()=>{const a=pk([0.8,1.25,1.5,2.5,0.6,4,-3,0.75]),x=pk([12,20,24,30,40,48,60]),y=rnd(a*x);
 return QN("Soit la fonction linéaire "+M("f(x) = "+N(a)+"x")+". Quel est l'antécédent de "+M(N(y))+" par "+M("f")+" ?",x,
 "On résout "+M(N(a)+"x = "+N(y))+" : "+M("x = \\frac{"+N(y)+"}{"+N(a)+"} = "+N(x))+".",
@@ -36,7 +36,7 @@ const c=pk([["Un prix","€","soldes"],["Une facture d'électricité","€","fac
 return QN(c[0]+" "+(up?"augmente":"baisse")+" de "+M(t+"\\,\\%")+". On note "+M("f(x)")+" la nouvelle valeur quand la valeur de départ est "+M("x")+" ; la fonction "+M("f")+" est linéaire. Quel est son coefficient ?",k,
 (up?"Augmenter":"Baisser")+" de "+M(t+"\\,\\%")+", c'est multiplier par "+M("1 "+(up?"+":"-")+" \\frac{"+t+"}{100} = "+N(k))+" : "+M("f(x) = "+N(k)+"x")+". Par exemple "+M("f("+x+") = "+N(v))+".",
 {ctx:"pourcentage-"+c[2],guide:[GR(M(t+"\\,\\%")+" en écriture décimale ?",t/ 100,M(N(t/ 100))+"."),GR("Coefficient ?",k,M(N(k))+".")],
-traps:[TR(rnd(t/ 100),"C'est la variation seule : on garde aussi la valeur de départ (1 "+(up?"+":"−")+" …)."),TR(rnd(up?1-t/ 100:1+t/ 100),up?"Une hausse : 1 + t/100.":"Une baisse : 1 − t/100."),TR(t,"Le coefficient est un nombre décimal, pas un pourcentage.")]});},
+traps:[TR(rnd(t/ 100),"C'est la variation seule : on garde aussi la valeur de départ (1 "+(up?"+":"−")+" …)."),TR(rnd(up?1-t/ 100:1+t/ 100),up?"Une hausse : \\(1 + \\frac{t}{100}\\).":"Une baisse : \\(1 - \\frac{t}{100}\\)."),TR(t,"Le coefficient est un nombre décimal, pas un pourcentage.")]});},
 ()=>{const a=nz(-4,4)*pk([1,0.5,1.5]),xA=pk([2,4,6,-2,-4]),yA=rnd(a*xA),x=pk([5,7,9,10,-3,-5]),v=rnd(a*x);if(!a||x===xA)return null;
 return QN("La droite qui représente la fonction linéaire "+M("f")+" passe par le point "+M("A("+N(xA)+" \\,;\\, "+N(yA)+")")+". Calcule "+M("f("+N(x)+")")+".",v,
 "La droite passe par l'origine et par "+M("A")+" : "+M("a = \\frac{"+N(yA)+"}{"+N(xA)+"} = "+N(a))+", puis "+M("f("+N(x)+") = "+N(a)+X+NP(x)+" = "+N(v))+".",
@@ -47,7 +47,7 @@ const a=pk({fromage:[18,24,32],tgv:[240,280,320],cable:[2.5,4.5,12]}[c[3]]),x1=p
 return QN(c[0]+" : "+M(N(x1)+"\\ \\text{"+c[1]+"}")+" correspondent à "+M(N(y1)+"\\ \\text{"+c[2]+"}")+". Avec la fonction linéaire "+M("f(x) = ax")+", calcule ce qui correspond à "+M(N(x2)+"\\ \\text{"+c[1]+"}")+".",v,
 M("a = \\frac{"+N(y1)+"}{"+N(x1)+"} = "+N(a))+" (en "+c[2]+" par "+c[1]+") et "+M("f("+N(x2)+") = "+N(a)+X+N(x2)+" = "+N(v))+" "+c[2]+".",
 {ctx:"contexte-"+c[3],guide:[GR("Coefficient "+M("a")+" ?",a,M(N(a))+"."),GR(M("f("+N(x2)+")")+" ?",v,M(N(v))+".")],
-traps:[TR(rnd(y1*x2),"On passe d'abord par 1 "+c[1]+" : a = "+N(y1).replace("{,}",",")+" ÷ "+N(x1).replace("{,}",",")+"."),TR(rnd(y1+x2-x1),"C'est proportionnel : on multiplie par a.")]});},
+traps:[TR(rnd(y1*x2),"On passe d'abord par 1 "+c[1]+" : "+M("a = "+N(y1)+" \\div "+N(x1))+"."),TR(rnd(y1+x2-x1),"C'est proportionnel : on multiplie par a.")]});},
 ],
 3:[
 ()=>{const a=nz(-5,6)*pk([1,1.5]),p=R.int(2,5),q=R.int(3,7),r=R.int(6,11),s=rnd(a*(p+q));if(!a||p===q)return null;
@@ -60,7 +60,7 @@ if(Math.abs(k-1)<1e-9)return null;
 return QN("Un article "+(up1?"augmente":"baisse")+" de "+M(t1+"\\,\\%")+", puis "+(up2?"augmente":"baisse")+" de "+M(t2+"\\,\\%")+". Le prix final est "+M("f(x) = kx")+" où "+M("x")+" est le prix de départ. Que vaut "+M("k")+" ?",k,
 "On compose deux fonctions linéaires : "+M("k = "+N(rnd(1+(up1?1:-1)*t1/ 100))+X+N(rnd(1+(up2?1:-1)*t2/ 100))+" = "+N(k))+" (évolution globale de "+M(N(rnd((k-1)*100))+"\\,\\%")+").",
 {ctx:"composition",guide:[GR("Premier coefficient ?",rnd(1+(up1?1:-1)*t1/ 100),M(N(rnd(1+(up1?1:-1)*t1/ 100)))+"."),GR("Second coefficient ?",rnd(1+(up2?1:-1)*t2/ 100),M(N(rnd(1+(up2?1:-1)*t2/ 100)))+"."),GR(M("k")+" ?",k,M(N(k))+".")],
-traps:[TR(rnd(1+((up1?1:-1)*t1+(up2?1:-1)*t2)/ 100),"Les pourcentages ne s'ajoutent pas : on multiplie les coefficients."),TR(rnd(((up1?1:-1)*t1/ 100)*((up2?1:-1)*t2/ 100)),"On multiplie les coefficients 1 ± t/100, pas les taux.")]});},
+traps:[TR(rnd(1+((up1?1:-1)*t1+(up2?1:-1)*t2)/ 100),"Les pourcentages ne s'ajoutent pas : on multiplie les coefficients."),TR(rnd(((up1?1:-1)*t1/ 100)*((up2?1:-1)*t2/ 100)),"On multiplie les coefficients \\(1 \\pm \\frac{t}{100}\\), pas les taux.")]});},
 ()=>{const a=pk([1.5,2,2.5,3,0.5]),b=pk([2,3,4])*pk([1,-1]),c=pk([4,6,8,10,12,-6]),x=rnd(c/(a-b),6);if(a===b||!Number.isInteger(x*2))return null;
 return QN("Soit la fonction linéaire "+M("f(x) = "+N(a)+"x")+" et la fonction affine "+M("g(x) = "+lin(b,c))+". Pour quelle valeur de "+M("x")+" a-t-on "+M("f(x) = g(x)")+" ?",x,
 M(N(a)+"x = "+lin(b,c))+" : "+M(N(rnd(a-b))+"x = "+N(c))+", "+M("x = "+N(x))+". Les deux droites se coupent au point d'abscisse "+M(N(x))+".",
@@ -176,7 +176,7 @@ traps:[TR(rnd(t.AB+t.AC+t.BC),"C'est le périmètre de ABC ; le trapèze est MNC
 return QN(cfg+"On sait que "+M("AM = x")+", "+M("MB = "+N(MB))+", "+M("AN = "+N(AN))+" et "+M("NC = "+N(NC))+" (en cm). Que vaut "+M("x")+" ?",x,
 M("\\frac{AM}{AB} = \\frac{AN}{AC}")+" : "+M("\\frac{x}{x + "+N(MB)+"} = \\frac{"+N(AN)+"}{"+N(AN+NC)+"}")+". Produit en croix : "+M(N(AN+NC)+"x = "+N(AN)+"x + "+N(AN*MB))+", "+M("x = "+N(x))+".",
 {ctx:"equation",guide:[GR("Rapport "+M("\\frac{AN}{AC}")+" ?",AN/(AN+NC),M("\\frac{"+AN+"}{"+(AN+NC)+"} = "+F(AN/(AN+NC)))+"."),GR(M("x")+" ?",x,M(N(x))+".")],
-traps:[TR(rnd(MB*AN/(AN+NC)),"AB = x + "+MB+" : x est aussi dans AB."),TR(rnd(MB*(AN+NC)/ AN),"Écris AM/AB = AN/AC avec AM = x et AB = x + "+MB+".")]});},
+traps:[TR(rnd(MB*AN/(AN+NC)),M("AB = x + "+MB)+" : \\(x\\) est aussi dans AB."),TR(rnd(MB*(AN+NC)/ AN),"Écris "+M("\\frac{AM}{AB} = \\frac{AN}{AC}")+" avec "+M("AM = x")+" et "+M("AB = x + "+MB)+".")]});},
 ()=>{const t=tri(),AM=rnd(t.q*t.AB),MB=rnd(t.AB-AM),v=rnd(t.q*t.BC),wrong=rnd((AM/ MB)*t.BC),nm=pk(["Lina","Sam","Inès","Noé"]);
 if(Math.abs(wrong-v)<1e-9)return null;
 return QN(cfg+"On sait que "+M("AM = "+N(AM))+", "+M("MB = "+N(MB))+" et "+M("BC = "+N(t.BC))+" (en cm). "+nm+" écrit : « "+M("\\frac{AM}{MB} = \\frac{MN}{BC}")+", donc "+M("MN = "+N(wrong))+" ». Trouve l'erreur, puis calcule "+M("MN")+".",v,
@@ -217,12 +217,12 @@ traps:[TR(hyp?a+b:c-a,"Pythagore porte sur les carrés des longueurs."),TR(hyp?M
 ()=>{const a=pk([2,3,5]),b=nz(-7,7),e=(a*a)+"*x^2"+(b<0?"-":"+")+Math.abs(2*a*b)+"*x+"+b*b;
 return QX(SC+"développe et réduis "+M("("+lin(a,b)+")^2")+".",e,M("("+lin(a,b)+")^2 = "+N(a*a)+"x^2"+sg(2*a*b)+"x + "+N(b*b))+" (identité "+M(b>0?"(u + v)^2 = u^2 + 2uv + v^2":"(u - v)^2 = u^2 - 2uv + v^2")+").",
 {ctx:"developper",guide:[GR("Coefficient de "+M("x^2")+" ?",a*a,M(N(a*a))+"."),GR("Coefficient de "+M("x")+" (double produit) ?",2*a*b,M(N(2*a*b))+"."),GX("Résultat ?",e,M(N(a*a)+"x^2"+sg(2*a*b)+"x + "+N(b*b))+".")],
-traps:[TX((a*a)+"*x^2+"+b*b,"N'oublie pas le double produit 2uv."),TX(a+"*x^2+"+(2*a*b)+"*x+"+b*b,"("+a+"x)² = "+a*a+"x²."),TX((a*a)+"*x^2+"+(a*b)+"*x+"+b*b,"Le double produit vaut 2 × "+a+"x × "+b+".")]});},
+traps:[TX((a*a)+"*x^2+"+b*b,"N'oublie pas le double produit \\(2uv\\)."),TX(a+"*x^2+"+(2*a*b)+"*x+"+b*b,M("("+a+"x)^2 = "+a*a+"x^2")+"."),TX((a*a)+"*x^2+"+(a*b)+"*x+"+b*b,"Le double produit vaut "+M("2 \\times "+a+"x \\times "+NP(b))+".")]});},
 ()=>{const m=pk([50,100,200,30,70]),d=pk([1,2,3]),v=4*m*d;
 return QN(SC+"calcule "+M((m+d)+"^2 - "+(m-d)+"^2")+".",v,
 M("a^2 - b^2 = (a - b)(a + b)")+" : "+M("("+(m+d)+" - "+(m-d)+")("+(m+d)+" + "+(m-d)+") = "+2*d+X+2*m+" = "+N(v))+".",
 {ctx:"identite",guide:[GR(M((m+d)+" - "+(m-d))+" ?",2*d,M(2*d)+"."),GR(M((m+d)+" + "+(m-d))+" ?",2*m,M(2*m)+"."),GR("Résultat ?",v,M(N(v))+".")],
-traps:[TR((2*d)**2,"a² − b² n'est pas (a − b)²."),TR(2*d,"a² − b² = (a − b)(a + b) : il manque le facteur a + b.")]});},
+traps:[TR((2*d)**2,"\\(a^2 - b^2\\) n'est pas \\((a - b)^2\\)."),TR(2*d,"\\(a^2 - b^2 = (a - b)(a + b)\\) : il manque le facteur \\(a + b\\).")]});},
 ()=>{const r=R.int(2,7),b=R.int(2,7),g=R.int(1,6),n=r+b+g,which=pk([["ne soit pas bleue",r+g],["soit rouge ou verte",r+g],["ne soit pas rouge",b+g]]),v=which[1]/ n;
 return QN(SC+"un sac contient "+r+" boules rouges, "+b+" bleues et "+g+" vertes, indiscernables au toucher. On tire une boule au hasard. Quelle est la probabilité qu'elle "+which[0]+" ? (fraction irréductible)",v,
 "Il y a "+M(n)+" boules en tout, dont "+M(which[1])+" favorables : "+M("P = \\frac{"+which[1]+"}{"+n+"}"+(FS(v)!==which[1]+"/"+n?" = "+F(v):""))+".",
@@ -240,7 +240,7 @@ traps:[TR((d+b)/(a-c),"Le "+a+" multiplie aussi le "+b+"."),TR((d+a*b)/(a+c),"En
 return QN(SC+"calcule "+M("\\left("+fr(a,b)+"\\right)^2"+X+fr(c,d)+" - "+fr(e,f))+". Donne le résultat sous forme de fraction irréductible.",v,
 M("\\left("+fr(a,b)+"\\right)^2 = "+fr(a*a,b*b))+", "+M(fr(a*a,b*b)+X+fr(c,d)+" = "+F((a*a*c)/(b*b*d)))+", puis "+M(F((a*a*c)/(b*b*d))+" - "+fr(e,f)+" = "+F(v))+".",
 {ctx:"fractions-puissances",guide:[GR(M("\\left("+fr(a,b)+"\\right)^2")+" ?",(a*a)/(b*b),M(fr(a*a,b*b))+"."),GR("Produit ?",(a*a*c)/(b*b*d),M(F((a*a*c)/(b*b*d)))+"."),GR("Résultat ?",v,M(F(v))+".")],
-traps:[TR((2*a)/ b*(c/ d)-e/ f,"Le carré n'est pas le double : (a/b)² = a²/b²."),TR((a*a)/(b*b)*(c/ d-e/ f),"Puissance, puis multiplication, puis soustraction.")]});},
+traps:[TR((2*a)/ b*(c/ d)-e/ f,"Le carré n'est pas le double : \\(\\left(\\frac{a}{b}\\right)^2 = \\frac{a^2}{b^2}\\)."),TR((a*a)/(b*b)*(c/ d-e/ f),"Puissance, puis multiplication, puis soustraction.")]});},
 ()=>{const t1=pk([10,20,25,50]),t2=pk([10,20,30,40]),d1=pk([1,-1]),d2=pk([1,1,-1]),k=(1+(d1*t1)/ 100)*(1+(d2*t2)/ 100),v=rnd((k-1)*100,6);
 if(Math.abs(v)<1e-9||!Number.isInteger(v*2))return null;
 return QN(SC+"un prix "+(d1>0?"augmente":"baisse")+" de "+M(t1+"\\,\\%")+" puis "+(d2>0?"augmente":"baisse")+" de "+M(t2+"\\,\\%")+". Quel est le taux d'évolution global, en % ? (négatif pour une baisse)",v,
@@ -258,7 +258,7 @@ traps:[TR(rnd(dist/ mins,6),"La durée doit être en heures."),TR(rnd(dist/(mins
 return QN(SC+"soit "+M("f(x) = "+(a===1?"":a===-1?"-":a)+"x^2"+sg(b)+"x")+". Calcule l'image de "+M(N(x))+" par "+M("f")+".",v,
 M("f("+N(x)+") = "+(a===1?"":a===-1?"-":a+X)+NP(x)+"^2"+sg(b)+X+NP(x)+" = "+(a===1?"":a===-1?"-":a+X)+x*x+sg(b*x)+" = "+N(v))+".",
 {ctx:"image",guide:[GR(M(NP(x)+"^2")+" ?",x*x,M(x*x)+" (un carré est positif)."),GR(M("f("+N(x)+")")+" ?",v,M(N(v))+".")],
-traps:[TR(-a*x*x+b*x,M(NP(x)+"^2 = "+x*x)+", le carré d'un nombre négatif est positif (attention, "+M(N(x)+"^2 = "+-x*x)+")."),TR(a*2*x+b*x,"x² n'est pas 2x.")]});},
+traps:[TR(-a*x*x+b*x,M(NP(x)+"^2 = "+x*x)+", le carré d'un nombre négatif est positif (attention, "+M(N(x)+"^2 = "+-x*x)+")."),TR(a*2*x+b*x,"\\(x^2\\) n'est pas \\(2x\\).")]});},
 ],
 };
 
@@ -313,10 +313,10 @@ let a,b,c,d,xs;do{a=R.int(2,9);c=R.int(-5,9);xs=R.int(-6,8);b=R.int(-12,12);d=(a
 let t1,t2;do{t1=pk([10,20,25,30,50]);t2=pk([10,20,25,30,40]);}while((100+t1)*(100-t2)===10000);
 const g=((100+t1)*(100-t2)-10000)/ 100,ka=pk([2,3,-2,5]),kb=R.int(-9,9),x0=-R.int(2,5),im=ka*x0*x0+kb;
 const lin2=(p,q)=>(p===1?"":p===-1?"−":T(p))+"x"+(q?(q<0?" − "+T(-q):" + "+T(q)):"");
-parts.push(["a) Solution de "+lin2(a,b)+" = "+lin2(c,d),xs],["b) Un prix augmente de "+t1+" %, puis baisse de "+t2+" %. Taux d'évolution global (en %, négatif pour une baisse)",g],["c) Image de "+T(x0)+" par la fonction f(x) = "+(ka===1?"":T(ka))+"x²"+(kb?(kb<0?" − "+T(-kb):" + "+T(kb)):""),im]);
+parts.push(["a) Solution de "+M(lin2(a,b)+" = "+lin2(c,d)),xs],["b) Un prix augmente de "+t1+" %, puis baisse de "+t2+" %. Taux d'évolution global (en %, négatif pour une baisse)",g],["c) Image de "+T(x0)+" par la fonction "+M("f(x) = "+(ka===1?"":T(ka))+"x^2"+(kb?(kb<0?" - "+T(-kb):" + "+T(kb)):"")),im]);
 sol.push("a) "+M(N(a-c)+"x = "+N(d-b))+", "+M("x = "+xs),"b) "+M(N(rnd(1+t1/ 100))+" \\times "+N(rnd(1-t2/ 100))+" = "+N(rnd(1+g/ 100)))+" : "+M(N(g)+"\\,\\%"),"c) "+M(N(ka)+" \\times "+NP(x0)+"^2"+sg(kb)+" = "+N(ka)+" \\times "+x0*x0+sg(kb)+" = "+N(im))+" (le carré d'un négatif est positif)");
 }
-return PR(cx,"Partie 1 du brevet (automatismes), sans calculatrice.",parts,["Priorités : puissances, puis × et ÷, puis + et −.",cx==="calcul"?"a² − b² = (a − b)(a + b).":cx==="puissances"?"\\(10^p \\times 10^q = 10^{p + q}\\) et \\(10^p \\div 10^q = 10^{p - q}\\).":cx==="mesures"?"Pythagore : hypoténuse² = somme des carrés des deux autres côtés.":"Deux évolutions successives : on multiplie les coefficients."],sol.join(" ; ")+".");
+return PR(cx,"Partie 1 du brevet (automatismes), sans calculatrice.",parts,["Priorités : puissances, puis × et ÷, puis + et −.",cx==="calcul"?"\\(a^2 - b^2 = (a - b)(a + b)\\).":cx==="puissances"?"\\(10^p \\times 10^q = 10^{p + q}\\) et \\(10^p \\div 10^q = 10^{p - q}\\).":cx==="mesures"?"Pythagore : hypoténuse² = somme des carrés des deux autres côtés.":"Deux évolutions successives : on multiplie les coefficients."],sol.join(" ; ")+".");
 }];
 Object.assign(S,{pk,nz,rnd,g2,den,N,NP,F,FS,sg,X,co,lin,linE,QN,QR,QX,QS,QSet,QP,GR,GX,GP,TR,TX,TS,P,reg,deg,rad,cm,m_,EUR,LF,CS,tri,cfg,TH,SC,fr,AD,PR,T,ADP});
 })(FR3E);
