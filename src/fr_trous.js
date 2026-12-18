@@ -239,9 +239,9 @@
   /* formules sans f(x) : [grandeur, formule TeX, calcul, variable, unité] */
   const FORM = [
     () => { const a = pk([2.5, 3, 4, 6]), b = R.int(2, 9); return ["le prix à payer (en €) pour " + M("n") + " places, frais de réservation compris", "\\text{prix} = " + N(a) + " \\times n + " + b, (n) => a * n + b, "n", "€", (n) => a * (n + b), "On multiplie d'abord, puis on ajoute " + b + "."]; },
-    () => { const b = R.int(4, 9); return ["le périmètre (en cm) d'un rectangle de largeur " + M("x") + " cm", "\\text{périmètre} = 2 \\times (x + " + b + ")", (x) => 2 * (x + b), "x", "cm", (x) => 2 * x + b, "Les parenthèses d'abord : x + " + b + ", puis × 2."]; },
-    () => { const t0 = R.int(15, 25), r = pk([2, 3]) /* 26.11 soir : avec 4 °C/h, 15 − 4 · 12 = −33 °C (un congélateur descend vers −18 à −24 °C) */; return ["la température (en °C) à l'intérieur d'un congélateur, " + M("t") + " heures après sa mise en marche" /* 26.11 (vraisemblance) : un liquide ne perd pas 4 °C par minute */, "\\text{température} = " + t0 + " - " + r + " \\times t", (t) => t0 - r * t, "t", "°C", (t) => (t0 - r) * t, "La multiplication " + r + " × t passe avant la soustraction."]; },
-    () => { const c = R.int(1, 5); return ["l'aire (en cm²) d'une figure formée d'un carré de côté " + M("x") + " cm et d'un rectangle de " + c + " cm²", "\\text{aire} = x \\times x + " + c, (x) => x * x + c, "x", "cm²", (x) => 2 * x + c, "x × x, c'est x fois x (le carré), pas 2 fois x."]; },
+    () => { const b = R.int(4, 9); return ["le périmètre (en cm) d'un rectangle de largeur " + M("x") + " cm", "\\text{périmètre} = 2 \\times (x + " + b + ")", (x) => 2 * (x + b), "x", "cm", (x) => 2 * x + b, "Les parenthèses d'abord : " + M("x + " + b) + ", puis × 2."]; },
+    () => { const t0 = R.int(15, 25), r = pk([2, 3]) /* 26.11 soir : avec 4 °C/h, 15 − 4 · 12 = −33 °C (un congélateur descend vers −18 à −24 °C) */; return ["la température (en °C) à l'intérieur d'un congélateur, " + M("t") + " heures après sa mise en marche" /* 26.11 (vraisemblance) : un liquide ne perd pas 4 °C par minute */, "\\text{température} = " + t0 + " - " + r + " \\times t", (t) => t0 - r * t, "t", "°C", (t) => (t0 - r) * t, "La multiplication " + M(r + " \\times t") + " passe avant la soustraction."]; },
+    () => { const c = R.int(1, 5); return ["l'aire (en cm²) d'une figure formée d'un carré de côté " + M("x") + " cm et d'un rectangle de " + c + " cm²", "\\text{aire} = x \\times x + " + c, (x) => x * x + c, "x", "cm²", (x) => 2 * x + c, "\\(x \\times x\\), c'est \\(x\\) fois \\(x\\) (le carré), pas 2 fois \\(x\\)."]; },
   ];
   /* 07.12 (testeur collège FR, 3e ronde, n° 3 : corrigé « Parenthèses et multiplications d'abord : = 20 ») : la formule avec la
      valeur remplacée, puis le résultat (« 4 \times 4 + 4 = 20 »). */
@@ -269,13 +269,13 @@
       () => { const a = R.int(2, 9), b = R.int(2, 15), xs = [1, 2, 3, 4], ys = xs.map((t) => a * t + b);
         return QN("Ce tableau a été fait avec la formule " + M("y = " + a + " \\times x + \\ldots") + " :<br>" + M("\\begin{array}{c|cccc} x & 1 & 2 & 3 & 4 \\\\ \\hline y & " + ys.join(" & ") + " \\end{array}") + "<br>Quel nombre manque dans la formule ?", b,
           "Pour " + M("x = 1") + " : " + M(a + " \\times 1 = " + a) + " et " + M("y = " + ys[0]) + " : il manque " + M(ys[0] + " - " + a + " = " + b) + ". Vérification avec " + M("x = 2") + " : " + M(a + " \\times 2 + " + b + " = " + ys[1]) + ".",
-          { ctx: "retrouver-nombre", guide: [GR(M(a + " \\times 1") + " ?", a, M(a) + "."), GR("Nombre manquant ?", b, M(b) + ".")], traps: [TR(ys[0], "C'est y pour x = 1 ; retire " + a + " × 1."), TR(ys[1] - ys[0], "C'est l'écart entre deux valeurs (le " + a + " de la formule).")] }); },
+          { ctx: "retrouver-nombre", guide: [GR(M(a + " \\times 1") + " ?", a, M(a) + "."), GR("Nombre manquant ?", b, M(b) + ".")], traps: [TR(ys[0], "C'est \\(y\\) pour \\(x = 1\\) ; retire " + M(a + " \\times 1") + "."), TR(ys[1] - ys[0], "C'est l'écart entre deux valeurs (le " + a + " de la formule).")] }); },
       () => { const a = pk([0.5, 1, 2]), b = R.int(-2, 4), xs0 = [-4, -2, 0, 2, 4], k = pk([-3, -1, 1, 3, 5].filter((t) => a * t + b === Math.round(a * t + b) && Math.abs(a * t + b) <= 8)), v = a * k + b, f = (t) => a * t + b;
         if (k === undefined || v === 0) return null;
         return QN("Le graphique montre comment une grandeur " + M("y") + " dépend d'une grandeur " + M("x") + ". Lis la valeur de " + M("y") + " pour " + M("x = " + N(k)) + ".", v,
           "On part de " + M(N(k)) + " sur l'axe horizontal, on monte (ou on descend) jusqu'à la droite, puis on lit sur l'axe vertical : " + M(N(v)) + ".",
           { ctx: "graphique-lecture", fig: FIG.plot([{ f }], xs0.map((t) => [t, f(t), ""]).filter((p) => Math.abs(p[1]) <= 8), { numbers: true, xr: [-6, 6], yr: [-6, 8], maxH: 300, label: "graphique" }),
-            guide: [GR("Valeur lue de " + M("y") + " ?", v, M(N(v)) + ".")], traps: [TR(k, "C'est la valeur de x ; on lit y sur l'axe vertical."), TR(rnd(v + a * 2, 6), "Pars bien de x = " + D(k) + ".")] }); },
+            guide: [GR("Valeur lue de " + M("y") + " ?", v, M(N(v)) + ".")], traps: [TR(k, "C'est la valeur de x ; on lit y sur l'axe vertical."), TR(rnd(v + a * 2, 6), "Pars bien de " + M("x = " + D(k)) + ".")] }); },
     ],
     3: [
       () => { const pa = pk([2, 3, 4]), pb = pa + pk([1, 2, 3]), fix = (pb - pa) * R.int(3, 9), v = fix / (pb - pa);
@@ -464,7 +464,7 @@
       let h0, c; do { h0 = pk([12, 15, 18, 20, 24, 25, 30]); c = pk([0.5, 1, 1.5, 2, 2.5]); } while (!Number.isInteger(h0 / c) || h0 / c < 6 || h0 / c > 40);
       const tot = h0 / c, t1 = R.int(1, Math.floor(tot / 3)), t2 = R.int(Math.ceil(tot / 3) + 1, tot - 1), f = (t) => rnd(h0 - c * t), obj = pk(["Une bougie", "Un cierge", "Une bougie parfumée"]);
       return PR(cx, obj + " allumé" + (obj === "Un cierge" ? "" : "e") + " mesure " + M("h = " + h0 + " - " + N(c) + " \\times t") + " cm de haut, " + M("t") + " heures après avoir été allumé" + (obj === "Un cierge" ? "" : "e") + ".",
-        [["a) Hauteur après " + t1 + " h (cm)", f(t1)], ["b) Hauteur après " + t2 + " h (cm)", f(t2)], ["c) Au bout de combien d'heures est-" + (obj === "Un cierge" ? "il" : "elle") + " entièrement consumé" + (obj === "Un cierge" ? "" : "e") + " (h = 0) ?", tot]],
+        [["a) Hauteur après " + t1 + " h (cm)", f(t1)], ["b) Hauteur après " + t2 + " h (cm)", f(t2)], ["c) Au bout de combien d'heures est-" + (obj === "Un cierge" ? "il" : "elle") + " entièrement consumé" + (obj === "Un cierge" ? "" : "e") + " (\\(h = 0\\)) ?", tot]],
         ["Remplace t par " + t1 + ", puis par " + t2 + ".", "c) Elle perd " + D(c) + " cm par heure : combien d'heures pour perdre " + h0 + " cm ?"],
         "a) " + M(h0 + " - " + N(c) + " \\times " + t1 + " = " + N(f(t1))) + " cm ; b) " + M(h0 + " - " + N(c) + " \\times " + t2 + " = " + N(f(t2))) + " cm ; c) " + M(h0 + " \\div " + N(c) + " = " + tot) + " h.");
     }],
@@ -541,8 +541,8 @@
         ["\\(\\text{prix} = 3 \\times n + 5\\) : pour \\(n = 4\\), \\(3 \\times 4 + 5 = 17\\).", "Pour \\(n = 10\\) : \\(35\\)."],
         "Priorités : dans \\(3 \\times n + 5\\), on multiplie avant d'ajouter."],
       act: { retiens: { regle: "On remplace la lettre par la valeur, puis on calcule en respectant les priorités.", exemple: ["\\(\\text{prix} = 3 \\times n + 5\\), \\(n = 4\\) : \\(17\\).", "Prix de 29 € : \\((29 - 5) \\div 3 = 8\\) places."], piege: "\\(3 \\times 4 + 5 = 17\\), pas \\(3 \\times 9\\)." },
-        predict: { q: "Avec prix = 4 × n + 3, combien coûtent 5 places ?", choices: ["23 €", "35 €", "20 €"], good: 0, why: "On multiplie d'abord : 4 × 5 = 20, puis on ajoute 3 : 23 €." },
-        defis: ["prix = 3 × n + 5. Tape le prix pour n = 4.", "Pour quel nombre de places le prix vaut-il 29 € ?"],
+        predict: { q: "Avec \\(\\text{prix} = 4 \\times n + 3\\), combien coûtent 5 places ?", choices: ["23 €", "35 €", "20 €"], good: 0, why: "On multiplie d'abord : 4 × 5 = 20, puis on ajoute 3 : 23 €." },
+        defis: ["\\(\\text{prix} = 3 \\times n + 5\\). Tape le prix pour \\(n = 4\\).", "Pour quel nombre de places le prix vaut-il 29 € ?"],
         play: toi(["3 × 4, puis + 5", "29 − 5 = 24, puis ÷ 3"], [W(17, "3 × 4 + 5 = 17 €."), W(8, "(29 − 5) ÷ 3 = 8 places.")]) } },
     { id: "hauteurs5", theme: "es", label: "Hauteurs d'un triangle", ex: "\\mathcal{A} = \\frac{\\text{base} \\times \\text{hauteur}}{2}", FR: [7], againFR: [8], g: HA, probs: PROBS.hauteurs5,
       hint: "Une hauteur part d'un sommet et coupe perpendiculairement le côté opposé (ou son prolongement). Aire = base × hauteur ÷ 2, avec n'importe quel côté comme base et la hauteur qui lui correspond. Les trois hauteurs se coupent en un même point, l'orthocentre.",

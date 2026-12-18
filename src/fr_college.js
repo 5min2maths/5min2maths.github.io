@@ -147,11 +147,11 @@ const FR_NEW = [
         const e = pol(cf);
         return Qx(prog(st) + "<br>On choisit le nombre " + M("x") + ". Écris le résultat en fonction de " + M("x") + ", sous forme réduite.", e, M(b + "(x + " + a + ") - " + c + " = " + b + "x + " + a * b + " - " + c + " = " + e) + ".",
           { ctx: "expression", form: "reduced", guide: [GX("Après « Ajouter " + a + " » :", "x+" + a, M("x + " + a) + "."), GX("Après « Multiplier par " + b + " » (avec des parenthèses) :", b + "*(x+" + a + ")", M(b + "(x + " + a + ")") + "."), GX("Après « Soustraire " + c + " », réduit :", e, M(e) + ".", "reduced")],
-            traps: [TX("x+" + (a * b - c), "On multiplie toute la somme x + " + a + " par " + b + ", donc aussi x."), TX(b + "x+" + (a - c), "Développe : " + b + " × " + a + " = " + a * b + ".")] }); },
+            traps: [TX("x+" + (a * b - c), "On multiplie toute la somme " + M("x + " + a) + " par " + b + ", donc aussi \\(x\\)."), TX(b + "x+" + (a - c), "Développe : " + M(b + " \\times " + a) + " = " + a * b + ".")] }); },
       () => { const b = R.int(2, 5), a = R.int(2, 12), x0 = R.int(2, 11), st = [S.mul(b), S.sub(a), S.addX()], Rv = run(st, x0)[2], cf = runP(st), e = pol(cf);
         return Qv(prog(st) + "<br>Quel nombre faut-il choisir au départ pour obtenir " + M(N(Rv)) + " ?", x0, "Avec " + M("x") + " au départ, le programme donne " + M(b + "x - " + a + " + x = " + e) + ". On résout " + M(e + " = " + N(Rv)) + " : " + M((b + 1) + "x = " + N(Rv + a)) + ", " + M("x = " + N(x0)) + ".",
           { ctx: "equation", guide: [GX("Écris le résultat en fonction de " + M("x") + " (réduit).", e, M(e) + "."), G("Résous " + M(e + " = " + N(Rv)) + ". Que vaut " + M("x") + " ?", x0, M((b + 1) + "x = " + N(Rv + a)) + " donc " + M("x = " + N(x0)) + ".")],
-            traps: [TR((Rv + a) / b, "Le nombre de départ est ajouté à la fin : il y a " + (b + 1) + "x en tout, pas " + b + "x."), TR(Rv - a, "Mets le programme en équation : " + e + " = " + Rv + ".")] }); },
+            traps: [TR((Rv + a) / b, "Le nombre de départ est ajouté à la fin : il y a " + M((b + 1) + "x") + " en tout, pas " + M(b + "x") + "."), TR(Rv - a, "Mets le programme en équation : " + M(e + " = " + Rv) + ".")] }); },
     ],
     3: [
       () => { const a = R.int(2, 9), sg = pk([1, -1]), st = [sg > 0 ? S.add(a) : S.sub(a), S.sq(), S.subX2()], cf = runP(st), e = pol(cf), dv = sg > 0 ? "x^2 + " + 2 * a + "x + " + a * a : "x^2 - " + 2 * a + "x + " + a * a;
@@ -162,7 +162,7 @@ const FR_NEW = [
         return Qx(prog(stA, "Programme A") + "<br>" + prog(stB, "Programme B") + "<br>Prouve que les deux programmes donnent toujours le même résultat : écris ce résultat en fonction du nombre de départ " + M("x") + ", sous forme réduite.", e,
           "A : " + M("2(" + k + "x + " + k * m + ") = " + e) + ". B : " + M(2 * k + "(x + " + m + ") = " + e) + ". Même expression : même résultat pour tout nombre de départ.",
           { ctx: "prouver-egal", form: "reduced", guide: [GX("Programme A, en fonction de " + M("x") + " (réduit) :", e, M("2(" + k + "x + " + k * m + ") = " + e) + ".", "reduced"), GX("Programme B, en fonction de " + M("x") + " (réduit) :", e, M(2 * k + "(x + " + m + ") = " + e) + " : c'est la même expression.", "reduced")],
-            traps: [TX(2 * k + "x+" + m, "Développe 2k(x + m) : chaque terme est multiplié."), TX(k + "x+" + 2 * k * m, "Dans A, la dernière étape multiplie tout le résultat par 2.")] }); },
+            traps: [TX(2 * k + "x+" + m, "Développe \\(2k(x + m)\\) : chaque terme est multiplié."), TX(k + "x+" + 2 * k * m, "Dans A, la dernière étape multiplie tout le résultat par 2.")] }); },
       () => { const a = R.int(2, 6), t = R.int(a + 1, 12), Rv = t * t - a * a, st = [S.add(a)];
         const txt = "<b>Programme</b><br>• Choisir un nombre.<br>• Lui ajouter " + a + ".<br>• Multiplier le résultat par le nombre de départ diminué de " + a + ".";
         return { q: txt + "<br>Quels nombres de départ donnent " + M(N(Rv)) + " ? (sépare les solutions par « ; »)", spec: { kind: "set", values: [-t, t] }, ctx: "produit",
@@ -180,7 +180,7 @@ const FR_NEW = [
       let a, b, c, e, xs, d, x0; do { a = R.int(2, 6); b = R.int(2, 4); c = R.int(1, 9); e = b + R.int(1, 3); xs = R.int(2, 9); d = (b - e) * xs + a * b - c; x0 = R.int(2, 7); } while (!d || x0 === xs);
       const stA = [S.add(a), S.mul(b), S.sub(c)], stB = [S.mul(e), d >= 0 ? S.add(d) : S.sub(-d)];
       return Object.assign(Pb(prog(stA, "Programme A") + "<br>" + prog(stB, "Programme B"), [["a) Résultat du programme A avec " + x0, run(stA, x0)[2]], ["b) Résultat du programme B avec " + x0, run(stB, x0)[1]], ["c) Nombre de départ qui donne le même résultat avec A et B", xs]],
-        ["Avec x : A donne " + b + "(x + " + a + ") − " + c + ".", "Écris aussi B avec x, puis résous l'égalité des deux expressions."],
+        ["Avec \\(x\\) : A donne " + M(b + "(x + " + a + ") - " + c) + ".", "Écris aussi B avec x, puis résous l'égalité des deux expressions."],
         "a) " + M("(" + x0 + " + " + a + ") \\times " + b + " - " + c + " = " + run(stA, x0)[2]) + " ; b) " + M(x0 + " \\times " + e + (d >= 0 ? " + " + d : " - " + -d) + " = " + run(stB, x0)[1]) + " ; c) " + M(pol(runP(stA)) + " = " + pol(runP(stB))) + " donne " + M("x = " + xs) + "."), { ctx: cx });
     }
     if (cx === "retrouver") {
@@ -409,7 +409,7 @@ const FR_NEW = [
         const t1 = k + "(x" + sgn(a) + ")", t2 = mono(b, "x", true), E = t1 + (b < 0 ? " - " + Math.abs(b) + "x" : " + " + b + "x"), ans = first ? k + "*(x" + sgn(a).replace(/ /g, "") + ")" : b + "x";
         return Qx("L'expression " + M("A = " + E) + " est une somme de deux termes. Donne une expression réduite de son " + (first ? "premier" : "second") + " terme" + (first ? "" : " (avec son signe)") + ".", ans, "Le dernier calcul est l'addition : les deux termes sont " + M(t1) + " et " + M(t2) + "." + (first ? " Réduit : " + M(t1 + " = " + mono(k, "x", true) + sgn(k * a)) + "." : ""), /* 13.12 (commentaire de l'auteur structexpr-2-9iltam) : « Écris son premier terme » → expression réduite (la réponse est jugée par équivalence) */
           { ctx: "terme", guide: [G("Combien de termes compte A ?", 2, "Deux : " + M(t1) + " et " + M(t2) + "."), GX("Terme demandé :", ans, M(first ? t1 : t2) + ".")],
-            traps: [TX("x" + sgn(a).replace(/ /g, ""), "x " + (a < 0 ? "−" : "+") + " " + Math.abs(a) + " est à l'intérieur d'un facteur : le premier terme est " + k + "(x " + (a < 0 ? "−" : "+") + " " + Math.abs(a) + ")."), TX(first ? b + "x" : k + "*(x" + sgn(a).replace(/ /g, "") + ")", "C'est l'autre terme.")] }); },
+            traps: [TX("x" + sgn(a).replace(/ /g, ""), M("x " + (a < 0 ? "-" : "+") + " " + Math.abs(a)) + " est à l'intérieur d'un facteur : le premier terme est " + M(k + "(x " + (a < 0 ? "-" : "+") + " " + Math.abs(a) + ")") + "."), TX(first ? b + "x" : k + "*(x" + sgn(a).replace(/ /g, "") + ")", "C'est l'autre terme.")] }); },
       () => { const p0 = R.int(2, 7), q = R.nz(-9, 9), r = R.nz(-9, 9), first = R.rand() < 0.5, f1 = p0 + "x" + sgn(q), f2 = "x" + sgn(r), ans = (first ? f1 : f2).replace(/ /g, "");
         return Qx("L'expression " + M("B = (" + f1 + ")(" + f2 + ")") + " est un produit. Écris son " + (first ? "premier" : "second") + " facteur.", ans, "Le dernier calcul est la multiplication : les facteurs sont " + M(f1) + " et " + M(f2) + ".",
           { ctx: "facteur", guide: [G("Combien de facteurs compte B ?", 2, "Deux : " + M("(" + f1 + ")") + " et " + M("(" + f2 + ")") + "."), GX("Facteur demandé :", ans, M(first ? f1 : f2) + ".")],
@@ -434,13 +434,13 @@ const FR_NEW = [
         const E = two ? "(" + f + ")(" + b + "x" + sgn(c) + ") + (" + f + ")(" + d + "x" + sgn(e) + ")" : k + "(" + f + ") - (" + f + ")^2";
         return Qx("Dans " + M("E = " + E) + ", quel est le facteur commun aux deux termes ?", f.replace(/ /g, ""), "Les deux termes contiennent le facteur " + M("(" + f + ")") + " : c'est lui qu'on met en facteur pour factoriser " + M("E") + ".",
           { ctx: two ? "commun2" : "commun-carre", guide: [G("Combien de termes compte E ?", 2, "Deux termes, séparés par le signe central."), GX("Facteur présent dans les deux termes :", f.replace(/ /g, ""), M(f) + ".")],
-            traps: [TX(two ? b + "x" + sgn(c).replace(/ /g, "") : String(k), "Ce facteur n'apparaît que dans un des deux termes."), TX(two ? "x" : "(" + f.replace(/ /g, "") + ")^2", two ? "Le facteur commun est toute la parenthèse." : "(x " + (a < 0 ? "+" : "−") + " …)² = (…)(…) : le facteur commun est la parenthèse, une seule fois.")] }); },
+            traps: [TX(two ? b + "x" + sgn(c).replace(/ /g, "") : String(k), "Ce facteur n'apparaît que dans un des deux termes."), TX(two ? "x" : "(" + f.replace(/ /g, "") + ")^2", two ? "Le facteur commun est toute la parenthèse." : M("(x " + (a < 0 ? "+" : "-") + " \\ldots)^2 = (\\ldots)(\\ldots)") + " : le facteur commun est la parenthèse, une seule fois.")] }); },
       () => { const k = R.int(2, 9), a = R.nz(-9, 9), m = R.int(2, 5), t = pk([-3, -2, 2, 3, 4]), u1 = k * (t + a), u2 = m * t * t, v = u1 - u2;
         if (t + a === 0) return null;
         return Qv("On considère " + M("E = " + k + "(x" + sgn(a) + ") - " + m + "x^2") + ". Calcule chacun des deux termes pour " + M("x = " + t) + ", puis " + M("E") + ".", v,
           "Premier terme : " + M(k + " \\times (" + t + sgn(a) + ") = " + k + " \\times " + P(t + a) + " = " + u1) + ". Second : " + M(m + " \\times " + P(t) + "^2 = " + u2) + ". " + M("E = " + u1 + " - " + P(u2) + " = " + v) + ".",
           { ctx: "valeur", guide: [G("Premier terme pour " + M("x = " + t) + " ?", u1, M(k + " \\times " + P(t + a) + " = " + u1) + "."), G("Second terme (sans son signe) ?", u2, M(m + " \\times " + P(t) + "^2 = " + m + " \\times " + t * t + " = " + u2) + "."), G("Valeur de E ?", v, M(u1 + " - " + P(u2) + " = " + v) + ".")],
-            traps: [TR(k * t + a - u2, "Le facteur " + k + " multiplie toute la parenthèse."), TR(u1 - (m * t) ** 2, "Seul x est au carré : " + m + " × " + P(t) + "², pas (" + m + " × " + P(t) + ")²."), TR(u1 + u2, "Un carré est positif, mais on le soustrait.")] }); },
+            traps: [TR(k * t + a - u2, "Le facteur " + k + " multiplie toute la parenthèse."), TR(u1 - (m * t) ** 2, "Seul \\(x\\) est au carré : " + M(m + " \\times " + P(t) + "^2") + ", pas " + M("(" + m + " \\times " + P(t) + ")^2") + "."), TR(u1 + u2, "Un carré est positif, mais on le soustrait.")] }); },
     ],
   };
 
@@ -606,7 +606,7 @@ const FR_NEW = [
         "astuce-5": "Multiplier par cinq, c'est multiplier par dix puis prendre la moitié.",
         "baisse": "Calcule d'abord la baisse (le pourcentage du prix), puis enlève-la du prix de départ.",
         "hausse": "Calcule d'abord la hausse (le pourcentage du prix), puis ajoute-la au prix de départ.",
-        "difcarres": "Les deux facteurs sont de part et d'autre d'un même nombre rond : (a + b)(a − b) = a² − b².",
+        "difcarres": "Les deux facteurs sont de part et d'autre d'un même nombre rond : \\((a + b)(a - b) = a^2 - b^2\\).",
         "distrib100": "Décompose le facteur proche de cent : cent fois l'autre facteur, plus le petit écart fois l'autre facteur.",
         "division": "Cherche dans la table du diviseur le nombre qui donne le dividende.",
         "duree": "Une heure fait soixante minutes : prends cette fraction de soixante.",
@@ -892,7 +892,7 @@ indicesForme("fractout", {
   "trou": "Quel nombre, multiplié par le facteur donné, donne le résultat ? Une division, écrite comme une fraction.",
   "fraction-de": "Calcule d'abord une seule part (divise par le dénominateur), puis prends-en autant que le numérateur.",
   "gateau": "Calcule d'abord la part décrite par la fraction ; les autres élèves sont ce qui reste.",
-  "non-entier": "Prendre les a/b d'un nombre, c'est le multiplier par a/b : multiplie le numérateur par ce nombre.",
+  "non-entier": "Prendre les \\(\\frac{a}{b}\\) d'un nombre, c'est le multiplier par \\(\\frac{a}{b}\\) : multiplie le numérateur par ce nombre.",
   "trou2": "Quel nombre, multiplié par le facteur donné, donne le résultat ? On l'obtient par une division, écrite en fraction.",
   "classe": "Calcule le nombre d'élèves de chaque groupe donné par une fraction ; le dernier groupe est ce qui reste.",
   "deux-fois": "Calcule d'abord le nombre de membres de la première partie ; la seconde fraction porte sur ce nombre, pas sur tout le club.",
