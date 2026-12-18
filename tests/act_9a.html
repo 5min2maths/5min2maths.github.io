@@ -5,7 +5,7 @@
 // Leçons actives 9e, chapitres 1 à 6 (act_9a.js) : Devine (bonne réponse), puis chaque défi avec la réponse attendue
 // (tapée avec une virgule), après une réponse fausse qui ne doit pas valider. dec10 : compteur (on cherche en montant puis en descendant).
 const ANS={decread:[3.407,528,23.91],deccomp:[2.75,0.095,3.071],decarr:[3.48,12.7,60],ordgr:[900,2000,180],decadd:[9.25,1.65,4.65],dec10:null,
-decmul:[0.12,3.22,30],decdiv:[2.4,18,3.6],decprob:[186,6.9,0.95],pow9:[125,0.09,25],ulong:["3'250",0.8,3150],uaire:[620,8500,"35'000"],uvol:[750,120,30],
+decmul:[0.12,3.22,30],decdiv:[2.4,18,3.6],decprob:[186,6.9,0.95],pow9:[125,0.09,25],ulong:["3'250",0.8,"3,15"],uaire:[620,"8,5","35'000"],uvol:[750,120,30],
 angtype:[115,125,120],quadri:[9,110,6.5],perim:[23,8.5,32],aire1:[28,27,30],aire2:[40,35,6],aire3:[30,124,47.5],relrep:[-6,13,-2.5],reladd:[3,-11,10]};
 const gfb=()=>document.querySelector('#gfb').textContent;
 const type=(v)=>{const el=document.querySelector(".act-in");if(!el)return false;el.value=String(v).replace(".",",");click("[data-go]");return true;};

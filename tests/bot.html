@@ -102,6 +102,7 @@ function geoCheck(svg, code) {
   // 2) Arcs d'angle « M x0,y0 A r,r … x1,y1 » : sommet à la distance r des deux extrémités, chaque extrémité sur un côté tracé
   //    depuis ce sommet, et ouverture dessinée égale à la valeur écrite à côté (« 40° »).
   const texts = [...svg.querySelectorAll("text")].map((t) => ({ s: t.textContent, x: +t.getAttribute("x"), y: +t.getAttribute("y") }));
+  if (texts.some((t) => /pas à l'échelle/.test(t.s))) return; /* 18.12 : figure annoncée « pas à l'échelle » (triangle isocèle de 22° dessiné à 40°) : angles non mesurés */
   svg.querySelectorAll("path").forEach((pa) => {
     const m = /^M\s*(-?[\d.]+),\s*(-?[\d.]+)\s*A\s*([\d.]+),\s*([\d.]+)\s+[\d.]+\s+[01]\s+[01]\s+(-?[\d.]+),\s*(-?[\d.]+)\s*$/.exec((pa.getAttribute("d") || "").trim());
     if (!m || Math.abs(+m[3] - +m[4]) > 0.5) return; // 12.12 : rayons différents = ellipse (base d'un cylindre, volcomp-1), pas un arc d'angle
