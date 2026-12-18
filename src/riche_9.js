@@ -1694,9 +1694,12 @@ const RICHU = (() => {
     return V("mixte", "Écris en " + k[0] + " : " + M(a + "\\ \\text{" + k[0] + "}\\ " + b + "\\ \\text{" + k[1] + "}") + ".", v, M(b + "\\ \\text{" + k[1] + "} = " + D(r6(b / k[2])) + "\\ \\text{" + k[0] + "}") + ", donc " + M(D(v) + "\\ \\text{" + k[0] + "}") + ".",
       [GS(M(b + "\\ \\text{" + k[1] + "}") + " en " + k[0] + " ?", r6(b / k[2]), M(D(r6(b / k[2])) + "\\ \\text{" + k[0] + "}") + "."), GS("Total en " + k[0] + " ?", v, M(D(v)) + ".")], [TR(+(a + "." + b), "Il y a " + k[2] + " " + k[1] + " dans 1 " + k[0] + " : " + b + " " + k[1] + " = " + Dt(r6(b / k[2])) + " " + k[0] + ".")]); };
   const cmpLong = () => { const masse = R.rand() < 0.5, d = R.int(3, 9), base = d * 100, U = masse ? ["kg", "g", "t"] : ["km", "m", "cm"];
-    const o = masse ? [[M(D(d / 10) + "\\ \\text{t}"), base * 1], [M(D(base - 10 * R.int(1, 5)) + "\\ \\text{kg}"), 0], [M(D(10 * d + R.int(1, 9)) + "\\ \\text{kg}"), 0], [M(D((base - R.int(1, 9) * 10) * 1000).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}") + "\\ \\text{g}"), 0]]
-      : [[M(D(d / 10) + "\\ \\text{km}"), 0], [M(D(base - 10 * R.int(1, 5)) + "\\ \\text{m}"), 0], [M(D((10 * d + R.int(1, 9)) * 100).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}") + "\\ \\text{cm}"), 0], [M(D((base - R.int(1, 9) * 10) * 1000).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}") + "\\ \\text{mm}"), 0]];
-    return QC("Quelle " + (masse ? "masse" : "longueur") + " est la plus grande ?", o.map((x, i) => [x[0], i ? "Convertis tout dans la même unité (" + (masse ? "kg" : "m") + ") avant de comparer." : ""]), "En " + (masse ? "kg" : "m") + ", " + o[0][0] + " = " + M(base) + " " + (masse ? "kg" : "m") + " : c'est la plus grande.", "comparer", false, [GS(masse ? "1 t = combien de kg ?" : "1 km = combien de m ?", 1000, masse ? "1 t = 1'000 kg : convertis chaque masse en kg." : "1 km = 1'000 m : convertis chaque longueur en m.")]); };
+    /* 18.12 (/contenu, lecture 9e ch. 2, reste) : le corrigé écrit les quatre mesures converties dans la même unité (x[1] = valeur en kg ou en m). */
+    const e1 = base - 10 * R.int(1, 5), e2 = 10 * d + R.int(1, 9), e3 = base - R.int(1, 9) * 10, mil = (x) => D(x).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}");
+    const o = masse ? [[M(D(d / 10) + "\\ \\text{t}"), base], [M(D(e1) + "\\ \\text{kg}"), e1], [M(D(e2) + "\\ \\text{kg}"), e2], [M(mil(e3 * 1000) + "\\ \\text{g}"), e3]]
+      : [[M(D(d / 10) + "\\ \\text{km}"), base], [M(D(e1) + "\\ \\text{m}"), e1], [M(mil(e2 * 100) + "\\ \\text{cm}"), e2], [M(mil(e3 * 1000) + "\\ \\text{mm}"), e3]];
+    const u = masse ? "kg" : "m", conv = o.map((x) => x[0].includes("\\text{" + u + "}") ? M(D(x[1]) + "\\ \\text{" + u + "}") : M(x[0].replace(/^\\\(|\\\)$/g, "") + " = " + D(x[1]) + "\\ \\text{" + u + "}")).join(" ; ");
+    return QC("Quelle " + (masse ? "masse" : "longueur") + " est la plus grande ?", o.map((x, i) => [x[0], i ? "Convertis tout dans la même unité (" + u + ") avant de comparer." : ""]), "En " + u + " : " + conv + ". La plus grande est " + o[0][0] + ".", "comparer", false, [GS(masse ? "1 t = combien de kg ?" : "1 km = combien de m ?", 1000, masse ? "1 t = 1'000 kg : convertis chaque masse en kg." : "1 km = 1'000 m : convertis chaque longueur en m.")]); };
   const AIRES = [["m²", "dm²", 100], ["dm²", "cm²", 100], ["km²", "ha", 100], ["ha", "m²", 10000], ["cm²", "mm²", 100], ["a", "m²", 100]];
   const TU = (w) => "\\ \\text{" + w.replace("²", "") + "}" + (w.includes("²") ? "^2" : "");
   const aireQcm = () => { const [u, w, f] = pk(AIRES), a = pk([R.int(2, 9), r6(R.int(12, 95) / 10)]), T = (x) => M(D(r6(x)).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}") + TU(w));
@@ -2780,11 +2783,11 @@ const RICHU = (() => {
       for (let i = 0; i < k; i++) { const x = i * 1.25 * b; g.pt("a" + i, x, 0, false).pt("b" + i, x + b, 0, false).pt("c" + i, x + b / 2, -h, false).poly(["a" + i, "b" + i, "c" + i]); }
       return S(g.pt("H", -0.25 * b, 0, false).pt("K", -0.25 * b, -h, false).seg("H", "K").seg("c0", [-0.3 * b, -h], { dash: true }).raw((T) => T.txt(T.X([-0.25 * b, -h / 2]) - 5, T.Y([-0.25 * b, -h / 2]) + 4, L(h, q), "end") + T.txt(T.X([b / 2, 0]), T.Y([b / 2, 0]) - 6, L(b, q))), "guirlande de fanions"); };
     /* isom : la figure et son image (translation, symétrie centrale ou axiale, selon l'énoncé) ; données sur la figure de départ, « ? » sur l'image */
-    const imageDe = (q, P, deco) => { const xs = P.map((p) => p[1]), ys = P.map((p) => p[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), h = Math.max(...ys) - y0, w = x1 - x0, c = (x0 + x1) / 2, e = y0 - 0.45 * h, k = /translation/.test(q.q) ? 0 : /centrale/.test(q.q) ? 1 : 2, cote = P.length === 3 && h > 0.55 * w, m = (y0 + y0 + h) / 2, ex = x1 + 0.3 * w;
+    const imageDe = (q, P, deco) => { const xs = P.map((p) => p[1]), ys = P.map((p) => p[2]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), h = Math.max(...ys) - y0, w = x1 - x0, c = (x0 + x1) / 2, e = y0 - 0.6 * h /* 18.12 (/contenu, robot) : 0,45 → 0,6 : l'axe ne coupe plus les étiquettes des sommets voisins */, k = /translation/.test(q.q) ? 0 : /centrale/.test(q.q) ? 1 : 2, cote = P.length === 3 && h > 0.8 * w /* 18.12 (/contenu, robot) : 0,55 → 0,8 : triangle peu haut dessiné en grand, image dessous (étiquettes d'angle superposées) */, m = (y0 + y0 + h) / 2, ex = x1 + 0.4 * w;
       /* image SOUS la figure (pleine largeur à 360 px) : translation vers le bas et à gauche, symétrie de centre ou d'axe (horizontal) sous la figure ;
          triangle haut : image à DROITE (sinon trop petit) */
       const f = ([x, y]) => (cote ? (k === 0 ? [x + 1.6 * w, y + 0.25 * h] : k === 1 ? [2 * ex - x, 2 * m - y] : [2 * ex - x, y]) : k === 0 ? [x - w * 0.3, y - 1.9 * h] : k === 1 ? [2 * c - x, 2 * e - y] : [x, 2 * e - y]), g = GEO(); P.forEach(([n, x, y]) => g.pt(n, x, y)); P.forEach(([n, x, y]) => g.pt(n + "'", ...f([x, y])));
-      g.poly(P.map((p) => p[0])).poly(P.map((p) => p[0] + "'")); if (k === 0) g.seg("A", "A'", { dash: true, cls: "f-accent" }); if (k === 1) g.dot(cote ? [ex, m] : [c, e]); if (k === 2) g.seg(cote ? [ex, y0 - 0.15 * h] : [x0 - w * 0.15, e], cote ? [ex, y0 + 1.15 * h] : [x1 + w * 0.15, e], { dash: true, cls: "f-accent" });
+      g.poly(P.map((p) => p[0])).poly(P.map((p) => p[0] + "'")); /* 18.12 (/contenu, robot) : translation sans trait de A à A' (il coupait les étiquettes des sommets ; même entre les centres, il frôlait C') */ if (k === 1) g.dot(cote ? [ex, m] : [c, e]); if (k === 2) g.seg(cote ? [ex, y0 - 0.15 * h] : [x0 - w * 0.15, e], cote ? [ex, y0 + 1.15 * h] : [x1 + w * 0.15, e], { dash: true, cls: "f-accent" });
       return deco(g).svg("figure et son image", 300, cote ? 190 : 230); };
     const isAng = (q, n) => { const d = Math.sin(dg(n[1])) / Math.sin(dg(n[0] + n[1])); return imageDe(q, [["A", 0, 0], ["B", 1, 0], ["C", d * Math.cos(dg(n[0])), d * Math.sin(dg(n[0]))]], (g) => g.angle("A", "B", "C", n[0] + "°", { r: 16 }).angle("B", "C", "A", n[1] + "°", { r: 16 }).angle("C'", "A'", "B'", "?", { r: 16 })); };
     /* [AB] en haut, [BC] à droite : cotes dehors (l'image est dessous) */
@@ -3542,4 +3545,160 @@ const RICHU = (() => {
     quadri: { multiple: voisins, "plus-de": voisins },
     solides: { "patron-pave-aire": (q, n) => FIG.box(S(n[0]), S(n[1]), S(n[2])) } };
   for (const id in F) for (const lv of [1, 2]) { const a = VARX[id] && VARX[id][lv]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p9() && F[id][q.ctx]; if (g) { try { const s = g(q, nu(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
+})();
+// @chapitre arith diagr prop angtri decprob volpave proptab change angtype ensco fctlec — 9e : indices propres à chaque forme (18.12, /contenu, rapport tools/archive/contenu_indices9_18-12.md)
+/* 18.12 (/contenu, suite des correctifs 9e) : les 11 notions de 9e qui n'avaient qu'un indice général reçoivent un indice PAR FORME
+   (même modèle que la 11e : le premier pas de CETTE question, sans calcul tout fait ni résultat, sans contredire le pas à pas ; relus
+   sur des tirages réels). Chapitre à la demande (poids du premier chargement de la 9e inchangé) : chargé avec la notion. 9e seule. */
+(function () {
+  if (typeof indicesForme === "undefined") return;
+  const H = (L, h) => Object.fromEntries(L.split(" ").map((c) => [c, h])), I = (id, ...m) => indicesForme(id, Object.assign({}, ...m), { seul: 9 });
+  I("arith", H("grand-div pgdc", "Tout diviseur commun des deux nombres divise aussi leur différence : commence par elle."),
+    H("ppcm ppcm-multiple", "Cherche d'abord le PGDC des deux nombres : le PPMC s'en déduit."),
+    { "equipes": "Une taille d'équipe convient si elle divise exactement le nombre d'élèves : teste chaque proposition.",
+      "simp-pgdc": "Pour arriver d'un coup à une fraction irréductible, on simplifie par le PGDC du numérateur et du dénominateur.",
+      "ppcm-denom": "Le plus petit dénominateur commun est un multiple des deux dénominateurs : écris les multiples du plus grand.",
+      "bus": "Les deux bus repartent ensemble après un multiple commun des deux durées : cherche le plus petit.",
+      "sachets": "Le nombre de sachets divise le nombre de billes rouges et celui de billes bleues : c'est leur plus grand diviseur commun.",
+      "rangs": "Le nombre d'œufs est un multiple commun des deux tailles de boîte : cherche d'abord leur PPMC.",
+      "pgdc-facteurs": "PGDC : garde les facteurs premiers communs aux deux nombres, chacun avec le plus petit exposant.",
+      "ppcm-facteurs": "PPMC : garde tous les facteurs premiers qui apparaissent, chacun avec le plus grand exposant.",
+      "rectangles": "Les deux côtés sont des diviseurs dont le produit est l'aire : écris les paires de diviseurs.",
+      "pavage": "Le côté du carré divise la longueur et la largeur du rectangle : c'est leur plus grand diviseur commun.",
+      "bouquets": "Le nombre de bouquets divise le nombre de roses et celui de tulipes : c'est leur PGDC. Partage ensuite les roses.",
+      "restes": "Retire le reste : le nombre de billes qui reste est un multiple commun des deux tailles de paquets.",
+      "morceaux": "La longueur d'un bout divise les deux longueurs : c'est leur PGDC. Compte ensuite les bouts de chaque corde.",
+      "produit": "Le nombre cherché est un multiple du PGDC et un diviseur du PPMC : teste ces nombres." });
+  I("angtri", { "sommet": "Les deux angles à la base sont égaux : retire leur somme de 180°.",
+    "quadrilatere": "Les quatre angles d'un quadrilatère font 360° : additionne d'abord les trois angles connus.",
+    "rect-aigu": "L'angle droit et les deux angles aigus font 180° : que reste-t-il pour les deux angles aigus ?",
+    "isocele": "Retire l'angle au sommet de 180°, puis partage le reste entre les deux angles à la base, qui sont égaux.",
+    "equi-perim": "Les trois côtés d'un triangle équilatéral ont la même longueur.",
+    "triangle": "Les trois angles d'un triangle font 180° : additionne d'abord les deux angles connus.",
+    "nature-cotes": "Compare les longueurs : combien de côtés ont la même longueur ?",
+    "parallelogramme": "Dans un parallélogramme, deux angles consécutifs sont supplémentaires : ensemble, ils font 180°.",
+    "type-tri": "Calcule d'abord le troisième angle, puis regarde : y a-t-il un angle droit ? des angles égaux ?",
+    "axes": "Dessine chaque triangle : un axe de symétrie échange deux côtés de même longueur.",
+    "possible": "Ajoute un angle droit et un angle obtus : que resterait-il pour le troisième angle du triangle ?",
+    "exterieur": "Calcule d'abord l'angle du triangle en \\(C\\) ; l'angle extérieur est son supplémentaire.",
+    "ext-iso": "L'angle extérieur en \\(C\\) et l'angle \\(\\widehat{C}\\) sont supplémentaires ; le triangle est isocèle en \\(A\\) : ses angles en \\(B\\) et en \\(C\\) sont égaux.",
+    "iso-ecart": "L'angle au sommet vaut un angle à la base plus l'écart : sans cet écart, les trois angles seraient égaux.",
+    "ecarts": "Sans leurs écarts, les deux autres angles seraient égaux au plus petit : retire les écarts de 180°.",
+    "trois-egaux": "Les quatre angles font 360° : que valent ensemble les trois angles égaux ?",
+    "quad-parts": "Les quatre angles font 360° et se partagent en parts égales : combien de parts en tout ?",
+    "trapeze": "Les quatre angles d'un quadrilatère font 360°, et deux d'entre eux sont droits.",
+    "proportion": "Les trois angles font 180° en tout : combien de parts égales au total ?" });
+  I("angtype", H("med-milieu", "La médiatrice coupe le segment en son milieu : \\(I\\) partage \\([AB]\\) en deux longueurs égales."),
+    H("aigus", "Un angle aigu mesure strictement moins de 90° : teste chaque mesure."),
+    H("obtus", "Un angle obtus mesure strictement entre 90° et 180° : teste chaque mesure."),
+    { "med-distance": "Tout point de la médiatrice d'un segment est à la même distance des deux extrémités du segment.",
+      "plat": "Les deux angles forment ensemble l'angle plat, qui mesure 180°.",
+      "droit": "Les deux angles forment ensemble l'angle droit, qui mesure 90°.",
+      "nature": "Compare la mesure à 90°, à 180° et à 360° : entre quelles bornes se trouve-t-elle ?",
+      "pizza": "Les parts égales font ensemble le tour complet, qui mesure 360°.",
+      "med-propriete": "Fais un croquis de la droite décrite et vérifie chaque proposition sur ton dessin.",
+      "med-definition": "Fais un croquis de la droite décrite et vérifie chaque proposition sur ton dessin.",
+      "mediatrice-perimetre": "\\(M\\) est sur la médiatrice de \\([AB]\\) : \\(MB = MA\\). Additionne ensuite les trois côtés.",
+      "bissectrice": "La bissectrice partage l'angle en deux angles égaux.",
+      "bissectrice@3": "L'angle entre les deux bissectrices est formé de la moitié de chacun des deux angles.",
+      "bissectrice-inverse": "L'angle de départ est formé des deux moitiés égales.",
+      "droits-plats": "Droit : exactement 90° ; plat : exactement 180°. Compte les deux sortes.",
+      "med-equidistant": "Quels points sont à la même distance de deux villages ? Il en faut pour chaque paire de villages.",
+      "tour-3": "Les trois angles forment ensemble le tour complet, qui mesure 360°.",
+      "tour-4": "Les quatre angles forment le tour complet, 360° : additionne d'abord les trois angles connus.",
+      "rentrant": "Compte en angles saillants : combien d'angles saillants le tour complet de 360° contient-il ?",
+      "tour-parts": "Retire d'abord l'angle droit du tour complet ; le reste se partage en parts égales.",
+      "bis-triangle": "Calcule d'abord l'angle \\(\\widehat{C}\\), puis sa moitié ; regarde ensuite le triangle \\(ADC\\).",
+      "horloge": "Repère d'abord la position de chaque aiguille, en degrés depuis le haut du cadran : la petite aiguille avance aussi pendant l'heure." });
+  I("diagr", H("moyenne v27-moy-vélo v27-moy-lecture v27-moy-saut", "Additionne toutes les valeurs, puis divise par le nombre de valeurs."),
+    { "secteur-effectif": "Quelle fraction des 360° le secteur occupe-t-il ? Il représente la même fraction des élèves.",
+      "v27-moy-somme": "La moyenne, c'est la somme divisée par le nombre de valeurs : fais l'opération inverse pour retrouver la somme.",
+      "barres": "Lis la hauteur des deux barres sur l'axe vertical (vérifie la graduation), puis calcule l'écart.",
+      "notes": "Chaque note compte autant de fois que son effectif : commence par le nombre total d'élèves.",
+      "moy-correction": "Retrouve d'abord la somme des notes à partir de la moyenne, puis corrige-la de l'écart entre les deux notes.",
+      "moy-atteindre": "Quelle somme de notes faut-il pour avoir cette moyenne avec une note de plus ? Retire les notes déjà obtenues.",
+      "moy-groupes": "Calcule la somme des notes de chaque classe (moyenne fois effectif), puis divise par l'effectif total." });
+  I("prop", H("pommes", "Calcule d'abord le prix d'un kilo (passage à l'unité), puis multiplie."),
+    H("tissu prix-decimal", "Calcule d'abord le prix d'un mètre (passage à l'unité), puis multiplie."),
+    { "reco": "Pour chaque situation : si une grandeur double, l'autre double-t-elle aussi ? Pour zéro, l'autre vaut-elle zéro ?",
+      "cahiers": "Calcule d'abord le prix d'un cahier (passage à l'unité), puis multiplie.",
+      "conso": "Calcule la consommation pour une distance plus petite (passage à l'unité), puis multiplie.",
+      "robinet": "Calcule d'abord le nombre de litres par minute, puis le temps qu'il faut pour le volume voulu.",
+      "recette": "Calcule d'abord la quantité de farine pour une personne, puis multiplie.",
+      "imprimante": "Calcule d'abord le nombre de pages imprimées en une minute, puis multiplie.",
+      "machine": "Calcule d'abord le nombre de pièces fabriquées en une heure, puis multiplie.",
+      "taxi-non-prop": "Le prix n'est pas proportionnel à la distance : l'écart des prix correspond à l'écart des distances. Commence par le prix d'un km.",
+      "recette-max": "Pour chaque ingrédient, cherche pour combien de personnes il suffit ; le plus petit de ces nombres l'emporte.",
+      "autonomie": "Combien de fois la consommation pour 100 km tient-elle dans le réservoir ?" });
+  I("decprob", H("addition cadeau", "Additionne d'abord toutes les dépenses, puis partage entre les amis."),
+    H("cinema rendu", "Calcule d'abord ce que tu dépenses (les places, puis le pop-corn), puis retire-le de ce que tu as."),
+    { "farine": "Multiplie la masse d'un sac par le nombre de sacs : calcule sans la virgule, puis replace-la.",
+      "partage-simple": "Divise la longueur de la planche par le nombre de morceaux.",
+      "verre": "Multiplie la contenance d'un verre par le nombre de verres : calcule sans la virgule, puis replace-la.",
+      "cahier": "Multiplie le prix d'un cahier par le nombre de cahiers ; tu peux compter en centimes.",
+      "taxi": "Calcule d'abord le prix des kilomètres, puis ajoute la prise en charge.",
+      "stade": "Compte tous les tours de stade de la semaine et convertis-les en kilomètres, puis ajoute la forêt.",
+      "bateau": "Calcule d'abord la masse de toutes les caisses, puis ajoute la masse du bateau vide.",
+      "bd": "Calcule d'abord le prix d'une bande dessinée, puis multiplie.",
+      "rendu-simple": "Calcule d'abord le prix des croissants, puis retire-le du billet.",
+      "courses": "Calcule le prix du gruyère et celui du beurre : ce qui reste du total paie les bananes.",
+      "epargne": "Combien manque-t-il encore ? Combien de semaines faut-il pour l'épargner, sans s'arrêter juste avant ?",
+      "plein": "Combien de litres d'essence faut-il pour ce trajet ? Calcule ensuite leur prix.",
+      "rendu-inverse": "Commence par la dépense : le billet moins le rendu. Retire ensuite le pain.",
+      "corde": "Retire d'abord la partie abîmée, puis partage le reste.",
+      "carte": "Calcule d'abord le prix d'une entrée avec la carte, puis compare-le au prix normal." });
+  I("volpave", { "cube-vol": "Volume d'un cube : arête fois arête fois arête. Commence par l'aire d'une face.",
+    "pave-vol": "Volume d'un pavé : aire de la base fois hauteur. Commence par l'aire de la base.",
+    "cube-aire": "Un cube a six faces carrées identiques : calcule d'abord l'aire d'une face.",
+    "pave-aire": "Un pavé a trois paires de faces identiques : calcule l'aire des trois faces différentes.",
+    "cube-arete": "Divise l'aire totale par le nombre de faces : tu obtiens l'aire d'une face carrée.",
+    "aquarium-L": "Convertis les dimensions en dm : \\(1\\ \\text{dm}^3 = 1\\ \\text{L}\\).",
+    "carton-L": "Exprime les trois dimensions dans la même unité, le dm : \\(1\\ \\text{dm}^3 = 1\\ \\text{L}\\).",
+    "pave-hauteur": "Volume = aire de la base fois hauteur : calcule l'aire de la base, puis divise.",
+    "boite-ouverte": "Sans couvercle : il y a le fond et les quatre faces latérales seulement.",
+    "recipient-hauteur": "Convertis le volume d'eau en cm³ (\\(1\\ \\text{L} = 1000\\ \\text{cm}^3\\)), puis divise par l'aire du fond.",
+    "niveau-eau": "Convertis le volume d'eau en cm³ (\\(1\\ \\text{L} = 1000\\ \\text{cm}^3\\)), puis divise par l'aire du fond.",
+    "cubes-boite": "Compte combien de cubes entiers tiennent sur la longueur, sur la largeur et sur la hauteur, sans les couper." });
+  I("proptab", H("mult-par tab-1 tab-2 coef", "Coefficient : divise un nombre de la 2e ligne par le nombre qui lui correspond dans la 1re ligne."),
+    H("reco-tab reco-corriger", "Calcule le coefficient sur une colonne juste, puis vérifie chaque colonne."),
+    H("complete complete-somme", "Trouve le coefficient avec la colonne complète, puis applique-le au nombre connu."),
+    { "reco-propriete": "Pense à un exemple : le prix d'un kilo de pommes, puis de deux kilos. Que devient le prix ?",
+      "coef-prix": "Le coefficient, c'est le prix d'un kilo : divise le prix par la masse.",
+      "reco-quel-tableau": "Dans chaque tableau, divise chaque nombre de la 2e ligne par celui de la 1re : obtiens-tu toujours le même quotient ?",
+      "reco-promo": "Calcule le prix des cahiers du lot au prix d'un cahier, puis compare au prix du lot.",
+      "par-personne": "Divise la quantité de farine par le nombre de personnes.",
+      "tab-inverse": "Trouve le coefficient avec une colonne complète ; pour remonter de la 2e ligne à la 1re, divise par ce coefficient.",
+      "coef-inverse": "De la 2e ligne vers la 1re, on fait l'inverse : divise le nombre de la 1re ligne par celui qui lui correspond dans la 2e." });
+  I("change", H("taux-inverse-simple taux-2 tu-as billet", "Francs vers euros : chaque euro coûte le taux en francs. Combien de fois ce taux tient-il dans la somme ?"),
+    H("repas taux-1", "Euros vers francs : chaque euro vaut le taux en francs, multiplie."),
+    H("baskets jeu", "Convertis d'abord le prix en euros en francs, puis calcule l'écart avec le prix en francs."),
+    { "chf-eur": "Pour chaque franc, on obtient le nombre d'euros indiqué : multiplie.",
+      "compare-simple": "Convertis le prix en euros en francs, puis compare les deux prix en francs.",
+      "hotel": "Calcule le prix en France de toutes les nuits, convertis-le en francs, puis compare au prix en Suisse.",
+      "taux-cherche": "Retire d'abord les frais : il reste le prix des euros en francs. Cherche ensuite le prix d'un euro.",
+      "commission": "Calcule d'abord le prix des euros en francs, puis ajoute les frais.",
+      "retour": "Combien d'euros reçoit-il au départ ? Retire ce qu'il dépense, puis rechange le reste au nouveau taux." });
+  I("ensco", H("compte-nat-1 compte-N", "Simplifie d'abord les fractions : un entier naturel est un entier positif ou nul."),
+    H("plus-petit-1 plus-petit plus-petit-frac", "Le nombre est-il entier ? positif ? Essaie \\(\\mathbb{N}\\), puis \\(\\mathbb{Z}\\), puis \\(\\mathbb{Q}\\)."),
+    { "compte-neg-1": "Un entier négatif est un entier plus petit que zéro : les décimaux et les fractions non entières n'en sont pas.",
+      "compte-ZnonN": "Simplifie d'abord les fractions : on cherche les entiers plus petits que zéro.",
+      "vrai-faux": "Simplifie d'abord chaque nombre (fractions, écritures périodiques), puis teste chaque appartenance.",
+      "periode9": "Pose la division : quel reste revient à chaque étape ?",
+      "QnonZ": "Simplifie chaque fraction : laquelle ne tombe pas juste ?",
+      "inclusions": "Pour chaque phrase, cherche un exemple qui la contredit.",
+      "stabilite": "Pour chaque phrase avec « toujours », cherche un contre-exemple ; si tu n'en trouves pas, explique pourquoi.",
+      "entiers-entre": "Écris chaque borne en nombre décimal : quel est le premier entier après la borne de gauche, et le dernier avant celle de droite ?",
+      "periodique-fraction": "Écris d'abord la partie qui se répète comme une fraction, puis ajoute la partie entière.",
+      "compte-calculs": "Calcule chaque résultat, puis garde ceux qui sont entiers (positifs, nuls ou négatifs)." });
+  I("fctlec", H("lire-image-1 lire-image", "Repère la valeur sur l'axe horizontal, monte jusqu'à la courbe, puis lis sur l'axe vertical."),
+    { "lire-max-1": "Cherche le point le plus haut de la courbe, puis lis sa position sur l'axe horizontal.",
+      "valeur-max-1": "Cherche le point le plus haut de la courbe, puis lis sa valeur sur l'axe vertical.",
+      "coef-graphe": "Avec le point marqué, calcule le prix d'une unité, puis multiplie.",
+      "quand-valeur": "Repère la valeur sur l'axe vertical, puis avance horizontalement : où touches-tu la courbe pour la première fois ?",
+      "duree-hausse": "Repère les intervalles où la courbe monte, puis additionne leurs durées.",
+      "difference": "Lis les deux valeurs aux instants demandés, puis calcule leur écart.",
+      "taux-moyen": "Lis les valeurs aux deux instants, puis divise la variation par la durée.",
+      "tarif-lu": "Lis le montant fixe (pour 0 km) ; la hausse jusqu'à l'autre point lu donne le prix des kilomètres parcourus.",
+      "variation-totale": "Additionne chaque montée et chaque descente lues sur le graphique ; les pauses ne comptent pas.",
+      "coef-inverse": "Avec le point marqué, calcule le prix d'une unité ; combien d'unités la somme permet-elle d'acheter ?" });
 })();

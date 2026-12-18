@@ -120,6 +120,7 @@
       () => { const A = [R.int(-4, 1), R.int(-3, 1)], B = [A[0] + R.int(2, 4), A[1] + R.int(-1, 1)], C = [A[0] + R.int(0, 2), A[1] + R.int(2, 4)], dx = nz(-4, 4), dy = nz(-3, 3);
         const A2 = [A[0] + dx, A[1] + dy], C2 = [C[0] + dx, C[1] + dy];
         if (C2[0] === A[0] && C2[1] === A[1]) return null;
+        if ([B, C].some((P) => Math.abs(P[0] - A2[0]) + Math.abs(P[1] - A2[1]) <= 1)) return null; /* 18.12 (/contenu, robot) : A' sur ou contre B ou C : étiquettes superposées */
         return QP("Le triangle " + M("ABC") + " est dessiné dans un repère. Une translation envoie le sommet " + M("A") + " sur le point " + M("A'") + ". Quelles sont les coordonnées de " + M("C'") + ", l'image de " + M("C") + " par cette translation ? Réponds « x ; y ».", C2,
           "De " + M("A") + " à " + M("A'") + ", on se déplace de " + deplace(dx, dy) + ". On fait le même déplacement depuis " + XYn("C", C) + " : " + XYn("C'", C2) + ".",
           { ctx: "translation-image", fig: plotPts([[A[0], A[1], "A"], [B[0], B[1], "B"], [C[0], C[1], "C"], [A2[0], A2[1], "A'"]], { polys: [[A, B, C]] }),

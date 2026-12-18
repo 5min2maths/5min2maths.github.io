@@ -6,7 +6,7 @@ Chaque agent y écrit **3 à 5 lignes** dans « Journal court » (fait, à déci
 Journal complet du 28.11 au 11.12 : `archive_locale/ETAT_journal_28-11_au_11-12.md` (local, hors dépôt) ; ETAT intégral au 17.12 (file
 détaillée du 11–13.12, décisions du 13.12 soir, journal du 11 au 16.12) : `tools/archive/ETAT_archive_17-12.md`.
 
-Dernière mise à jour : 18.12.2026 (/contenu : correctifs robot et lecture 9e ch. 2).
+Dernière mise à jour : 18.12.2026 (/contenu : indices 9e par forme, figures isom / simil-2).
 
 - **16.12 (enseignant) : notions reprises d'une année antérieure : PAS de départ forcé au niveau 3** ; l'élève monte les niveaux naturellement (un élève de 11e qui ne maîtrise pas une compétence de 10e doit pouvoir la reprendre à la base). Moteur inchangé.
 - **17.12 (enseignant, « ok pour tes recos ») : recos de la nuit VALIDÉES** (plafonds N1 10e, sci 11e, decdiv/ordgr, leçons mortes retirées, ref_co ≥ 3 formes au N1, « verifier » N1 → N2 en 9e) ; remédiation même forme ; indices N3 9e (deccomp, tradexpr, prio) ; ordgr 10e N3 vrais problèmes ; fctlec 9e : graphiques gardés au N3 ; rampe en cm au mm près gardée ; question d'essai de l'accueil (≈ 12–15 Ko) APRÈS la publication du 18.12 ; CSS inutilisé : non.
@@ -124,6 +124,10 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 18.12 (/contenu indices 9e, agent/contenu, MUST 3 et 8) : **PRÊT À FUSIONNER** (6 commits sur 0fa11c82). 166 indices PAR FORME pour les 11 notions 9e à indice unique
+  (arith … fctlec ; premier pas de la question, relus sur tirages, 0 forme sans indice sur 150 tirages × N1–N3), en chapitre à la demande : 9e 1'137 / 1'138 Ko inchangé.
+  ulong comparer : 4 mesures converties au corrigé. Figures : isom 0 défaut / 1'425 (lettres, A' contre B, axe, translation sans trait), simil-2 rapport-para sans cotes.
+  Copies 9e : N1/N2 95 formes, N2/N3 41 ; aucun N1 > N2 net ; À DÉCIDER : retirer du N3 25 copies N2 = N3 (liste au rapport). Refs suisse 12 voulues ; suite 131 VERTE. contenu_indices9_18-12.md.
 - 18.12 (/contenu correctifs du matin, agent/contenu, MUST 3 et 8) : **FUSIONNÉ** (6 commits sur 21d9a1f7). Robot : isocèle 9e dessiné fidèle
   (minimum de 76° retiré ; « pas à l'échelle » sous 40°), angle au centre en arc seul, étiquettes d'angle hors des traits, f2formes k ≠ ±1 ; sonde 54 angles faux → 0.
   Lecture 9e ch. 2 n° 1–9 : are (Retiens, défi, indices), N3 copiés retirés + largeur-ha, indices par forme, pièges qui nomment l'erreur, camion, Retiens ulong/uvol. Refs suisse 12 / France 2 voulues ; 9e 1'137/1'138 Ko ; suite 131 VERTE. contenu_correctifs_18-12.md.
@@ -140,10 +144,5 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
   Cas FR 6e 9 → 0, 5e 32 → 0, 4e 41 → 0, 3e 76 → 1, 2nde 113 → 3, 1re 385 → 149, Tle 807 → 299 ; 3e C 395 → 128, 4e C 640 → 219 ; MP 1–4 20/47/140/252 → 1/5/10/20.
   Strictes en plus : FR 6e → 2nde, MP 1–2 (section maths_texte, qui compte aussi 3e–4e C et MP) ; testeur 96'480 questions, 0 réponse changée ; 2'010 formules
   MathJax 0 erreur ; refs suisse 238 / France 225 régénérées (voulu ; la suisse de master venait d'un seul côté de la fusion a788dc97, réalignée). Reste : chaînes des générateurs d'analyse (ch3c/4c_ana, defis, riche_col34), geocomb (ch1c_geo, après /entretien). Suite 131 VERTE (oracles recalcul_fr adaptés aux libellés TeX). contenu_belles_maths2_18-12.md.
-- 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : FUSIONNÉ. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
-  solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
-  notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse
-  grandmanq voulues) ; suite 131 VERTE (rebasé sur d9188de7). Laissées sans figure : tools/archive/contenu_figures10_17-12.md.
-- 18.12 nuit (/contenu belles maths, agent/contenu-maths) : maths en texte brut → \( \) dans indices, pièges, leçons actives, défis, Retiens ; cas 9e 39 → 0,
-  10e 175 → 1, 11e 380 → 3, 1re C 784 → 3, 2e C 981 → 7 (restes = consignes de saisie « x > 4 », « 10^3 ») ; testeur 108'574 questions, 0 réponse changée ; 2'806 formules
-  MathJax 0 erreur ; section enonces maths_texte (ÉCHEC si nouveau cas) ; refs suisse/France voulues ; 9e 1'136/1'138 Ko ; suite 130 VERTE. FUSIONNÉ. contenu_belles_maths_17-12.md.
+- 18.12 nuit (/contenu figures 10e suite) : FUSIONNÉ, 30 formes N1–N2 figurées, sans figure 56 → 39, 10e 1'344 / 1'348 Ko ; suite VERTE. contenu_figures10_17-12.md.
+- 18.12 nuit (/contenu belles maths phase 1) : FUSIONNÉ, maths en texte brut → \( \) en 9e–2e C (0 réponse changée, section maths_texte stricte). contenu_belles_maths_17-12.md.

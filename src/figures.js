@@ -719,7 +719,7 @@ const FIG = (() => {
     const reg = { equilateral: 3, pentagone: 5, hexagone: 6, octogone: 8, heptagone: 7 }[kind];
     if (P || reg) { const pts = P || Array.from({ length: reg }, (_, k) => [170 + 72 * Math.cos(-Math.PI / 2 + (2 * Math.PI * k) / reg), (reg === 3 ? 100 : 82) + 72 * Math.sin(-Math.PI / 2 + (2 * Math.PI * k) / reg)]);
       return svg(340, 160, '<polygon points="' + pts.map((q) => f1(q[0]) + "," + f1(q[1])).join(" ") + '" class="f-fill2"/>', "figure : " + kind); }
-    return svg(340, 160, t(170, 140, kind, "f-txt", "middle", 150).replace("<text", '<text style="font-family:Arial,Helvetica,sans-serif;font-weight:700"'), "lettre " + kind);
+    return svg(340, 160, t(170, 128, kind, "f-txt", "middle", 130) /* 18.12 (/contenu, robot) : lettre 150 px → 130 px, boîte du texte (jambage compris) dans le cadre */.replace("<text", '<text style="font-family:Arial,Helvetica,sans-serif;font-weight:700"'), "lettre " + kind);
   }
   return { num, triPts, solveTri, rightMark, arcMark, sideLab, unitLine, cylinder, unitCircle, anyTriangle, parabola, trigTriangle, circleAngles, numberLine, fractionBars, percentBar, rightTriangle, thales, rectFig, triangleFig, trapezoid, disk, pipeSection, square, box, cube, pyramid, cone, hexTri, squareDisk, quarterSquare, notchRect, capsule, iceCone, cubeHole, solComp, halfBall, ballCut, scaling, lineGraph, fractionOf, prioSteps, areaSquare, tiles, fmt, fracArea, fracLine, nets, netNum, symFig };
 })();
