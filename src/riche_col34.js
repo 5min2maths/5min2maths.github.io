@@ -88,7 +88,7 @@
       ["« " + M("\\left(\\frac{1}{x}\\right)' = \\frac{1}{x^2}") + ". »", false, M("\\left(x^{-1}\\right)' = -x^{-2} = -\\frac{1}{x^2}") + "."],
       ["« Le taux de variation moyen de " + M("f") + " entre " + M("a") + " et " + M("b") + " est la pente de la sécante. »", true, "C'est " + M("\\frac{f(b) - f(a)}{b - a}") + ", la pente de la droite qui relie les deux points."],
       ["« La tangente au point d'abscisse " + M("a") + " a pour équation " + M("y = f'(a)(x - a) + f(a)") + ". »", true, "Pente " + M("f'(a)") + ", elle passe par " + M("(a \\,;\\, f(a))") + "."],
-      ["« La dérivée d'un produit est le produit des dérivées. »", false, M("(uv)' = u'v + uv'") + " ; contre-exemple : " + M("(x \\cdot x)' = 2x \\neq 1") + "."]]),
+      ["« La dérivée d'un produit est le produit des dérivées. »", false, M("\\((uv)' = u'v + uv'\\)") + " ; contre-exemple : " + M("(x \\cdot x)' = 2x \\neq 1") + "."]]),
   ];
 
   // ===================== 4e · Intégration =====================
@@ -197,7 +197,7 @@
   const D4 = [
     [[[0, -1], [1, 0]], "la rotation de 90° autour de O"], [[[0, 1], [-1, 0]], "la rotation de −90° autour de O"],
     [[[1, 0], [0, -1]], "la symétrie d'axe Ox"], [[[-1, 0], [0, 1]], "la symétrie d'axe Oy"],
-    [[[0, 1], [1, 0]], "la symétrie d'axe y = x"], [[[0, -1], [-1, 0]], "la symétrie d'axe y = −x"],
+    [[[0, 1], [1, 0]], "la symétrie d'axe \\(y = x\\)"], [[[0, -1], [-1, 0]], "la symétrie d'axe y = −x"],
     [[[-1, 0], [0, -1]], "la symétrie centrale de centre O (rotation de 180°)"], [[[1, 0], [0, 1]], "l'identité"],
   ];
   const nomD4 = (P) => D4.find(([Q]) => Q.every((r, i) => r.every((v, j) => v === P[i][j])))[1];
@@ -553,7 +553,7 @@
     return QN("Calcule " + M(lim(0) + " \\frac{\\sin(" + a + "x)}{" + b + "x}") + ".", v,
       M("\\frac{\\sin(" + a + "x)}{" + b + "x} = \\frac{" + a + "}{" + b + "} \\cdot \\frac{\\sin(" + a + "x)}{" + a + "x}") + " et " + M(lim(0) + " \\frac{\\sin u}{u} = 1") + " (avec " + M("u = " + a + "x") + ") : la limite vaut " + M(fT(v)) + ".",
       { ctx: "sin-ax-bx", guide: [GR("On écrit " + M("\\frac{\\sin(" + a + "x)}{" + b + "x} = k \\cdot \\frac{\\sin(" + a + "x)}{" + a + "x}") + ". Que vaut " + M("k") + " ?", v, M("k = \\frac{" + a + "}{" + b + "}") + "."), GR("Limite ?", v, M(fT(v)) + ".")],
-        traps: [TR(1 / b, "Il manque le facteur " + a + " : fais apparaître sin(" + a + "x) ÷ (" + a + "x)."), TR(b / a, "C'est l'inverse."), TR(1, "sin(u)/u tend vers 1 seulement si le dénominateur est exactement u = " + a + "x.")] }); };
+        traps: [TR(1 / b, "Il manque le facteur " + a + " : fais apparaître sin(" + a + "x) ÷ (" + a + "x)."), TR(b / a, "C'est l'inverse."), TR(1, "\\(\\frac{\\sin(u)}{u}\\) tend vers 1 seulement si le dénominateur est exactement u = " + a + "x.")] }); };
   const tanAx = () => { const a = pk([2, 3, 4, 5]), b = pk([3, 4, 5, 6, 7]); if (a === b || g2(a, b) === Math.min(a, b) && a % b === 0) return null; const v = a / b;
     return QN("Calcule " + M(lim(0) + " \\frac{\\tan(" + a + "x)}{" + b + "x}") + ".", v,
       M("\\tan(" + a + "x) = \\frac{\\sin(" + a + "x)}{\\cos(" + a + "x)}") + " : " + M("\\frac{\\tan(" + a + "x)}{" + b + "x} = \\frac{" + a + "}{" + b + "} \\cdot \\frac{\\sin(" + a + "x)}{" + a + "x} \\cdot \\frac{1}{\\cos(" + a + "x)}") + " ; les deux derniers facteurs tendent vers 1 : limite " + M(fT(v)) + ".",
@@ -591,7 +591,7 @@
     return QN("Calcule " + M(lim(inf) + " \\frac{" + num + "}{" + dn + "}") + ".", v,
       "Les termes de plus haut degré sont " + M(fT(a) + "x^2") + " et " + M(fT(d) + "x^2") + " (ils ne sont pas écrits en premier) : la limite vaut " + M("\\frac{" + a + "}{" + d + "} = " + fT(v)) + ".",
       { ctx: "degres-desordre", guide: [GR("Coefficient du terme de plus haut degré du numérateur ?", a, M(fT(a) + "x^2") + "."), GR("Limite ?", v, M(fT(v)) + ".")],
-        traps: [TR(c / e, "Ce sont les termes constants : à l'infini, ce sont les termes en x² qui comptent."), TR(d / a, "Numérateur divisé par dénominateur."), b && TR(b / d, "Le terme dominant du numérateur est en x², pas en x.")] }); };
+        traps: [TR(c / e, "Ce sont les termes constants : à l'infini, ce sont les termes en x² qui comptent."), TR(d / a, "Numérateur divisé par dénominateur."), b && TR(b / d, "Le terme dominant du numérateur est en \\(x^2\\), pas en x.")] }); };
   const racinePlus = () => { const a = pk([2, 3, 4, 5]), c = pk([2, 3, 4, 6, 8, -2, -3]), b = nz(-9, 9), d = nz(-7, 7), v = a / c; if (Math.abs(v) === 1) return null;
     return QN("Calcule " + M(lim("+\\infty") + " \\frac{\\sqrt{" + P2([a * a, b, 0]) + "}}{" + P2([c, d]) + "}") + ".", v,
       "Pour " + M("x > 0") + " : " + M("\\sqrt{" + P2([a * a, b, 0]) + "} = x\\sqrt{" + a * a + (b < 0 ? " - " : " + ") + "\\frac{" + Math.abs(b) + "}{x}}") + " (car " + M("\\sqrt{x^2} = x") + ") ; on divise par " + M("x") + " : la limite vaut " + M("\\frac{\\sqrt{" + a * a + "}}{" + c + "} = " + fT(v)) + ".",
@@ -695,7 +695,7 @@
     return QN("Soit " + M("f(x) = \\sin^2(" + a + "x)") + ". Calcule " + M("f'\\left(\\frac{\\pi}{" + 12 * a + "}\\right)") + ".", a / 2,
       M("f'(x) = 2\\sin(" + a + "x) \\cdot \\cos(" + a + "x) \\cdot " + a + " = " + a + "\\sin(" + 2 * a + "x)") + ". En " + M("x = \\frac{\\pi}{" + 12 * a + "}") + " : " + M(a + "\\sin\\left(\\frac{\\pi}{6}\\right) = " + fT(a / 2)) + ".",
       { ctx: "sin-carre", guide: [GX("Dérivée de " + M("u^2") + " avec " + M("u = \\sin(" + a + "x)") + " : " + M("2u \\cdot u'") + ". Que vaut " + M("u'") + " ? (écris cos(…))", a + "cos(" + a + "x)", M(a + "\\cos(" + a + "x)") + "."), GR(M("f'\\left(\\frac{\\pi}{" + 12 * a + "}\\right)") + " ?", a / 2, M(fT(a / 2)) + ".")],
-        traps: [TR(1 / 2, "N'oublie pas la dérivée intérieure " + a + " (de " + a + "x)."), TR(a, "sin(π/6) = 1/2."), TR(a * a, "La dérivée de sin(" + a + "x) est " + a + "cos(" + a + "x), une seule fois le facteur " + a + ".")] }); };
+        traps: [TR(1 / 2, "N'oublie pas la dérivée intérieure " + a + " (de " + a + "x)."), TR(a, "\\(\\sin\\left(\\frac{\\pi}{6}\\right) = \\frac{1}{2}\\)."), TR(a * a, "La dérivée de sin(" + a + "x) est " + a + "cos(" + a + "x), une seule fois le facteur " + a + ".")] }); };
   /* E-3.3-2 : (x² + 3)(6x² + 2)⁴ : f'(1) */
   const prodPuiss = () => { for (let t = 0; t < 30; t++) { const p = nz(-3, 4), q = pk([1, 2, 3]), r = pk([-1, 1, -2]), n = pk([2, 3, 4]), s = q + r; if (!s || Math.abs(s) > 3 || 1 + p === 0) continue;
       const v = 2 * s ** n + (1 + p) * n * s ** (n - 1) * 2 * q;
@@ -1039,7 +1039,7 @@
       return Qv("Pour " + M("f(x) = " + f) + ", calcule " + M("f'(1)") + ".", v,
         M("f'(x) = 2x(" + (b === 1 ? "" : b) + "x^2" + sg(c) + ")^" + n + " + (x^2 + " + a + ") \\cdot " + n + "(" + (b === 1 ? "" : b) + "x^2" + sg(c) + ")^{" + (n - 1) + "} \\cdot " + 2 * b + "x") + " ; " + M("f'(1) = 2 \\cdot " + w + "^" + n + " + " + (1 + a) + " \\cdot " + n + " \\cdot " + w + "^{" + (n - 1) + "} \\cdot " + 2 * b + " = " + v) + ".",
         { ctx: "produit-composee", guide: [GS("Dérivée du premier facteur en 1, multipliée par le second en 1 : " + M("2 \\cdot " + w + "^" + n) + " = ?", 2 * w ** n, M(2 * w ** n) + "."), GS("Premier facteur en 1, multiplié par la dérivée du second en 1 (n'oublie pas la dérivée intérieure " + M(2 * b + "x") + ") ?", (1 + a) * n * w ** (n - 1) * 2 * b, M((1 + a) + " \\cdot " + n + " \\cdot " + w + "^{" + (n - 1) + "} \\cdot " + 2 * b + " = " + (1 + a) * n * w ** (n - 1) * 2 * b) + "."), GS(M("f'(1)") + " ?", v, M(v) + ".")],
-          traps: [TR(2 * w ** n + (1 + a) * n * w ** (n - 1), "Composée : multiplie aussi par la dérivée intérieure " + M(2 * b + "x") + "."), TR(2 * n * w ** (n - 1) * 2 * b, "La dérivée d'un produit n'est pas le produit des dérivées : " + M("(uv)' = u'v + uv'") + ".")] }); } return null; };
+          traps: [TR(2 * w ** n + (1 + a) * n * w ** (n - 1), "Composée : multiplie aussi par la dérivée intérieure " + M(2 * b + "x") + "."), TR(2 * n * w ** (n - 1) * 2 * b, "La dérivée d'un produit n'est pas le produit des dérivées : " + M("\\((uv)' = u'v + uv'\\)") + ".")] }); } return null; };
   /* 4. Dérivation (théorie, épreuves 3MA2) : raccord dérivable, deux paramètres */
   const raccord = () => { const k = nz(-4, 4), x0 = pk([1, 2]), kf = (c, d) => (c < 0 ? "-" : "") + "\\frac{" + Math.abs(c) + "}{" + d + "}", a = -k / (2 * x0 ** 3), b = (3 * k) / (2 * x0), kx = k === 1 ? "" : k === -1 ? "-" : k;
     return QPv("On pose " + M("f(x) = ax^2 + b") + " si " + M("x \\le " + x0) + " et " + M("f(x) = " + kf(k, "x")) + " si " + M("x \\gt " + x0) + ". Trouve " + M("a") + " et " + M("b") + " pour que " + M("f") + " soit dérivable en " + M(x0) + " (réponds « a ; b »).", [a, b],
@@ -1087,7 +1087,7 @@
     return Qv("Pour " + M("f(x) = x \\arctan x") + ", calcule " + M("f'(" + x0 + ")") + " (arrondi au centième, calculatrice en radians).", c(v),
       M("f'(x) = \\arctan x + \\frac{x}{1 + x^2}") + " (dérivée d'un produit). " + M("f'(" + x0 + ") = \\arctan(" + x0 + ") + \\frac{" + x0 + "}{" + (1 + x0 * x0) + "} \\approx " + D2(at) + (q < 0 ? " - " + D2(-q) : " + " + D2(q)) + " \\approx " + D2(v)) + ".",
       { ctx: "arctan-produit", round: 0.011, guide: [GS(M("\\arctan(" + x0 + ")") + " (en radians, au centième) ?", c(at), M("\\approx " + D2(at)) + ".", 0.011), GS(M("\\frac{" + x0 + "}{1 + " + parA(x0) + "^2}") + " ?", q, M(rT(q)) + "."), GS(M("f'(" + x0 + ")") + " (au centième) ?", c(v), M("\\approx " + D2(v)) + ".", 0.011)],
-        traps: [TR(c(1 / (1 + x0 * x0)), "Dérivée d'un produit : " + M("(uv)' = u'v + uv'") + ", pas " + M("u'v'") + "."), TR(c((at * 180) / Math.PI + q), "Calculatrice en RADIANS."), TR(c(at), "Il manque le terme " + M("x \\cdot \\frac{1}{1 + x^2}") + ".")] }); };
+        traps: [TR(c(1 / (1 + x0 * x0)), "Dérivée d'un produit : " + M("\\((uv)' = u'v + uv'\\)") + ", pas " + M("u'v'") + "."), TR(c((at * 180) / Math.PI + q), "Calculatrice en RADIANS."), TR(c(at), "Il manque le terme " + M("x \\cdot \\frac{1}{1 + x^2}") + ".")] }); };
   reg(14, { ineqpoly: { 3: [ineqDegre3] }, limites: { 3: [conjZero] }, limitinf: { 3: [conjInfini] }, derivcomp: { 2: [arcRef, arcCompose], 3: [prodComp, arcCompose, arcProduit] }, derivth: { 3: [raccord] }, probaxiomes: { 3: [machines] }, distances: { 3: [projPlan] } });
 })();
 
@@ -1233,7 +1233,7 @@ indicesForme("asymptotes", {
     return QN("Soit " + M("F") + " la primitive de " + M("f(x) = " + fT(a) + "x^2 " + (b < 0 ? "-" : "+") + " \\frac{" + Math.abs(b) + "}{x^3}") + " (pour " + M("x > 0") + ") telle que " + M("F(1) = 0") + ". Calcule " + M("F(2)") + ".", v,
       M("\\frac{" + Math.abs(b) + "}{x^3} = " + Math.abs(b) + "x^{-3}") + " a pour primitive " + M(Math.abs(b) + " \\cdot \\frac{x^{-2}}{-2} = -\\frac{" + Math.abs(b) / 2 + "}{x^2}") + ". Donc " + M("F(x) = " + fT(a / 3) + "x^3 " + (b < 0 ? "+" : "-") + " \\frac{" + fT(Math.abs(b) / 2) + "}{x^2} + C") + ", " + M("F(1) = 0") + " donne " + M("C = " + fT(-(a / 3 - b / 2))) + ", et " + M("F(2) = " + fT(v)) + ".",
       { ctx: "puissance-negative", guide: [GX("Une primitive de " + M("x^{-3}") + " ?", "-1/(2x^2)", M("\\frac{x^{-2}}{-2} = -\\frac{1}{2x^2}") + "."), GR("Constante " + M("C") + " ?", -(a / 3 - b / 2), M(fT(-(a / 3 - b / 2))) + "."), GR(M("F(2)") + " ?", v, M(fT(v)) + ".")],
-        traps: [TR((8 * a) / 3 - b / 8, "N'oublie pas la constante fixée par F(1) = 0."), TR((7 * a) / 3 - (3 * b) / 8, "La primitive de x⁻³ est x⁻²/(−2) : attention au signe."), TR((7 * a) / 3 + (15 * b) / 64, "L'exposant AUGMENTE : x⁻³ devient x⁻², pas x⁻⁴.")] }); };
+        traps: [TR((8 * a) / 3 - b / 8, "N'oublie pas la constante fixée par \\(F(1) = 0\\)."), TR((7 * a) / 3 - (3 * b) / 8, "La primitive de x⁻³ est x⁻²/(−2) : attention au signe."), TR((7 * a) / 3 + (15 * b) / 64, "L'exposant AUGMENTE : x⁻³ devient x⁻², pas x⁻⁴.")] }); };
   /* E-4.1-1 (2) : (3 − 2x)¹⁰ */
   const affineNeg = () => { const c = pk([1, 2]), k = pk([2, 3, 4]), n = pk([2, 3, 4, 5]), D = k * (n + 1), v = -(c ** (n + 1)) / D; if (Math.abs(v) < 0.1 || Math.abs(v) > 30) return null;
     return QN("Soit " + M("F") + " la primitive de " + M("f(x) = (" + c + " - " + k + "x)^{" + n + "}") + " qui s'annule en " + M("x = " + fT(c / k)) + ". Calcule " + M("F(0)") + ".", v,
@@ -1302,14 +1302,14 @@ indicesForme("asymptotes", {
     return QN("Le domaine compris entre les courbes " + M("y = \\sqrt{" + a + "x}") + " et " + M("y = x") + " (pour " + M("0 \\leq x \\leq " + a) + ") tourne autour de l'axe des abscisses. Calcule le volume du solide obtenu (valeur exacte).", c * Math.PI,
       "Sur " + M("[0 \\,;\\, " + a + "]") + ", " + M("\\sqrt{" + a + "x} \\geq x") + " (elles se coupent en 0 et en " + M(a) + "). Volume " + M("= \\pi\\int_0^{" + a + "} \\left(" + a + "x - x^2\\right) dx = \\pi\\left(" + fT((a ** 3) / 2) + " - " + fT((a ** 3) / 3) + "\\right) = " + piT(c)) + ".",
       { ctx: "anneau-racine", canon: piS(c), guide: [GR("Abscisse du second point d'intersection ?", a, M(a) + "."), GR(M("\\int_0^{" + a + "} " + a + "x\\,dx") + " ?", (a ** 3) / 2, M(fT((a ** 3) / 2)) + "."), GR(M("\\int_0^{" + a + "} x^2\\,dx") + " ?", (a ** 3) / 3, M(fT((a ** 3) / 3)) + "."), GR("Volume ?", c * Math.PI, M(piT(c)) + ".")],
-        traps: [TR((Math.PI * a ** 3) / 30, "On soustrait les CARRÉS (f² − g²), pas le carré de la différence (f − g)²."), TR((Math.PI * a ** 3) / 2, "Il faut retirer le volume engendré par y = x (le trou)."), TR(c, "N'oublie pas le facteur π.")] }); };
+        traps: [TR((Math.PI * a ** 3) / 30, "On soustrait les CARRÉS \\((f^2 - g^2)\\), pas le carré de la différence \\((f - g)^2\\)."), TR((Math.PI * a ** 3) / 2, "Il faut retirer le volume engendré par \\(y = x\\) (le trou)."), TR(c, "N'oublie pas le facteur π.")] }); };
   /* E-4.1-4 : « œuf » f(x) = c·√(x²(L − x)) */
   const oeuf = () => { const [cn, cd] = pk([[1, 4], [1, 2], [1, 3]]), L = pk([3, 4, 6]), c2 = (cn * cn) / (cd * cd), v = (c2 * L ** 4) / 12; if (TRX.den(r6(v)) > 40) return null;
     const cT = "\\frac{" + cn + "}{" + cd + "}";
     return QN("En tournant autour de l'axe des abscisses, le graphe de " + M("f(x) = " + cT + "\\sqrt{x^2(" + L + " - x)}") + " entre " + M("x = 0") + " et " + M("x = " + L) + " engendre un solide en forme d'œuf. Calcule son volume (valeur exacte).", v * Math.PI,
       M("f(x)^2 = " + fT(c2) + "\\left(" + L + "x^2 - x^3\\right)") + ". Volume " + M("= \\pi \\cdot " + fT(c2) + "\\int_0^{" + L + "} \\left(" + L + "x^2 - x^3\\right) dx = \\pi \\cdot " + fT(c2) + "\\left(" + fT(L ** 4 / 3) + " - " + fT(L ** 4 / 4) + "\\right) = " + piT(v)) + ".",
       { ctx: "oeuf", canon: piS(v), guide: [GX("Développe " + M("f(x)^2") + ".", "(" + fS(c2 * L) + ")*x^2 - (" + fS(c2) + ")*x^3", M(fT(c2 * L) + "x^2 - " + fT(c2) + "x^3") + "."), GR(M("\\int_0^{" + L + "} \\left(" + L + "x^2 - x^3\\right) dx") + " ?", L ** 4 / 12, M(fT(L ** 4 / 12)) + "."), GR("Volume ?", v * Math.PI, M(piT(v)) + ".")],
-        traps: [TR((Math.PI * L ** 4) / 12, "f(x)² contient aussi le facteur (" + cn + "/" + cd + ")² = " + fS(c2) + "."), TR(v, "N'oublie pas le facteur π."), TR((Math.PI * cn * L ** 4) / (12 * cd), "On élève f au carré : le coefficient devient (" + cn + "/" + cd + ")².")] }); };
+        traps: [TR((Math.PI * L ** 4) / 12, "\\(f(x)^2\\) contient aussi le facteur (" + cn + "/" + cd + ")² = " + fS(c2) + "."), TR(v, "N'oublie pas le facteur π."), TR((Math.PI * cn * L ** 4) / (12 * cd), "On élève f au carré : le coefficient devient (" + cn + "/" + cd + ")².")] }); };
   add("volrev", 1, [old("volrev", 1, ["cylindre"]), old("volrev", 1, ["cone"]), old("volrev", 1, ["paraboloide"]), old("volrev", 2, ["corolle"]), old("volrev", 3, ["parametre-cone"])]);
   add("volrev", 2, [old("volrev", 1, ["tronc-cone"]), old("volrev", 2, ["boule", "demi-boule"]), old("volrev", 2, ["trompette"]), anneauRacine, old("volrev", 3, ["parametre-borne"])]);
   add("volrev", 3, [old("volrev", 3, ["anneau"]), old("volrev", 3, ["vase"]), oeuf, old("volrev", 3, ["parametre-borne"]), anneauRacine]);
@@ -1368,7 +1368,7 @@ indicesForme("asymptotes", {
       return QN("Résous " + M("\\ln(x + " + a + ") - \\ln(x - " + b + ") = \\ln(" + k + ")") + ".", x,
         "Domaine : " + M("x > " + b) + ". " + M("\\ln\\frac{x + " + a + "}{x - " + b + "} = \\ln " + k) + " donne " + M("x + " + a + " = " + k + "(x - " + b + ")") + ", d'où " + M((k - 1) + "x = " + (a + k * b)) + " et " + M("x = " + x) + " (qui vérifie " + M("x > " + b) + ").",
         { ctx: "ln-quotient", guide: [GR("Le domaine impose " + M("x > c") + ". Que vaut " + M("c") + " ?", b, M(b) + "."), GR("Après " + M("\\ln A - \\ln B = \\ln\\frac{A}{B}") + " : " + M("x + " + a + " = " + k + "(x - " + b + ")") + ". " + M("x") + " ?", x, M(x) + ".")],
-          traps: [TR((a - k * b) / (k - 1), "Développe " + k + "(x − " + b + ") = " + k + "x − " + k * b + "."), TR(a + b + k, "ln A − ln B = ln(A/B), pas ln(A − B)."), TR((k * b + a) / (k + 1), "Regroupe les x : x − " + k + "x… attention au signe.")] }); } return null; };
+          traps: [TR((a - k * b) / (k - 1), "Développe " + k + "(x − " + b + ") = " + k + "x − " + k * b + "."), TR(a + b + k, "\\(\\ln A - \\ln B = \\ln\\left(\\frac{A}{B}\\right)\\), pas \\(\\ln(A - B)\\)."), TR((k * b + a) / (k + 1), "Regroupe les x : x − " + k + "x… attention au signe.")] }); } return null; };
   add("lnexp", 1, [old("lnexp", 1, ["exp-simple", "exp-affine"]), ren(old("lnexp", 1, ["ln-affine"]), "ln-equation"), old("lnexp", 1, ["derivee-ln", "derivee-exp"]), old("lnexp", 1, ["ln-puissance"]), old("lnexp", 1, ["integrale-inverse", "integrale-exp"])]);
   add("lnexp", 2, [old("lnexp", 2, ["ln-somme"]), old("lnexp", 2, ["exp-quadratique"]), old("lnexp", 2, ["produit-ln", "produit-exp", "produit-x2ln"]), old("lnexp", 2, ["ln-compose", "exp-compose", "ln-affine"]), old("lnexp", 3, ["u-prime-sur-u"])]);
   add("lnexp", 3, [old("lnexp", 3, ["minimum-ln", "maximum-exp"]), old("lnexp", 3, ["tangente-ln", "tangente-exp"]), old("lnexp", 3, ["ln-sur-x", "u-prime-exp"]), lnQuotient, old("lnexp", 2, ["exp-quadratique"])]);
@@ -1779,7 +1779,7 @@ indicesForme("appllin", {
   "composantes-vers-canonique": "Les composantes dans la base donnent une combinaison des deux vecteurs de base : calcule-la coordonnée par coordonnée.",
   "det-nul": "Noyau non réduit à zéro : la matrice n'est pas inversible, son déterminant est nul.",
   "image": "L'image est engendrée par les colonnes de la matrice : elles sont proportionnelles, une seule suffit à donner la direction.",
-  "noyau": "Résous A·v = 0 : les deux lignes donnent la même équation, elle fixe le rapport entre les deux composantes.",
+  "noyau": "Résous \\(A \\cdot v = 0\\) : les deux lignes donnent la même équation, elle fixe le rapport entre les deux composantes.",
   "composantes": "Écris w = α·u + β·v coordonnée par coordonnée : un système de deux équations.",
   "image-appartient": "L'image est la droite dirigée par une colonne de la matrice : le vecteur doit lui être colinéaire.",
   "parametre-noyau": "Commence par la valeur du paramètre qui annule le déterminant, puis résous « matrice × vecteur = 0 ».",
