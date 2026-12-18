@@ -3845,3 +3845,117 @@ indicesForme("tabval", {
         return GEO().pt("A", 0, 0, false).pt("B", B, 0, false).pt("C", b, h, false).pt("D", 0, h, false).pt("K", b, 0, false).poly(["A", "B", "C", "D"]).seg("C", "K", { dash: true }).right("A", "B", "D").side("A", "B", S(n[0])).side("D", "C", S(n[1])).side("A", "D", S(n[2])).svg("trapèze rectangle"); } } };
   for (const id in F) for (const lv of [1, 2]) { const a = VARX[id] && VARX[id][lv]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nu(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
 })();
+
+/* 17.12 nuit (/contenu figures 10e, MUST 8, suite ; rapport tools/archive/contenu_figures10_17-12.md) : formes N1–N2 de 10e
+   encore sans figure, classées par fréquence de tirage, figurées là où le dessin aide à se représenter la situation (pente
+   en profil, solides composés, rotations, Pythagore en situation, polygones inscrits). Mêmes règles : cotes = nombres de
+   l'énoncé avec leur unité, inconnue en « ? », la valeur cherchée sert seulement aux proportions ; N3 sans figure ; 10e seulement. */
+(function () {
+  if (typeof VARX === "undefined" || typeof FIG === "undefined" || typeof GF === "undefined" || typeof GEO === "undefined") return;
+  const p10 = () => { const p = (typeof Engine !== "undefined" && Engine.curProf) || (typeof state !== "undefined" && state && state.profile); return !!(p && p.system === "CH" && p.track !== "mp" && p.grade === 10); };
+  const nu = (q) => [...String(q.q).replace(/Utilise\s*\\\(\\pi = 3\\\)\.?/, "").replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/\^\{?\d\}?|²|³/g, "").replace(/\\[ ,;]|\\\(|\\\)|<[^>]+>/g, " ").matchAll(/(\d+(?:,\d+)?)\s*(mm|cm|dm|km|m|L)?(?![\w])/g)].map((m) => ({ v: +m[1].replace(",", "."), s: m[1] + (m[2] ? " " + m[2] : "") }));
+  const S = (x) => x.s, R = Math.PI / 180, K = 0.5 * Math.SQRT1_2, pj = (x, y, z, k = K) => [x + k * y, z + k * y];
+  const tx = (g, p, s, dx = 0, dy = 0, a = "middle", fs = 13) => g.raw((T) => '<text x="' + (T.X(p) + dx).toFixed(1) + '" y="' + (T.Y(p) + dy).toFixed(1) + '" class="' + (/\?/.test(s) ? "f-accent f-txt" : "f-txt") + '" text-anchor="' + a + '" font-size="' + fs + '">' + s + "</text>");
+  const nos = (g, p) => tx(g, p, "(pas à l'échelle)", 0, 0, "end", 10);
+  const hull = (P) => { const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), h = (L) => { const r = []; for (const q of L) { while (r.length > 1 && cr(r[r.length - 2], r[r.length - 1], q) <= 1e-9) r.pop(); r.push(q); } r.pop(); return r; };
+    return h(p).concat(h(p.slice().reverse())); };
+  /* prisme convexe vu en perspective : N = face proche (points à l'écran), f = décalage vers la face éloignée ; lisse(i) = arête i
+     sur une courbe (pas de trait, la silhouette vient de l'enveloppe) ; faces latérales visibles = normale sortante du côté de f. */
+  const prisme = (g, N, f, lisse = () => false) => { const n = N.length, Fa = N.map((p) => [p[0] + f[0], p[1] + f[1]]), sg = Math.sign(N.reduce((s, p, i) => s + p[0] * N[(i + 1) % n][1] - N[(i + 1) % n][0] * p[1], 0));
+    g.poly(hull(N.concat(Fa)), "f-shape2");
+    N.forEach((p, i) => { const j = (i + 1) % n, q = N[j]; if (!lisse(i) && sg * ((q[1] - p[1]) * f[0] - (q[0] - p[0]) * f[1]) > 1e-9) g.poly([p, q, Fa[j], Fa[i]], "f-shape2"); });
+    return g.poly(N, "f-shape"); };
+  /* pavé [x, x + w] × [0, d] × [z, z + h] (y = profondeur) */
+  const pave = (g, x, w, d, h, z = 0, k = K) => prisme(g, [pj(x, 0, z), pj(x + w, 0, z), pj(x + w, 0, z + h), pj(x, 0, z + h)], [k * d, k * d]);
+  /* profil d'une pente (pas à l'échelle : dénivelé grossi) ; desc = descend vers la droite */
+  const pente = (lh, lv, lp, desc) => { const w = 10, h = 3.2, g = GEO(), A = desc ? [0, h] : [0, 0], B = desc ? [w, 0] : [w, h], C = desc ? [0, 0] : [w, 0];
+    g.poly([A, B, C], "f-soft").seg(A, B, { w: 3 }).right(C, A, B); const hx = desc ? 0 : w, sx = desc ? -8 : 8, an = desc ? "end" : "start";
+    tx(g, [w / 2, 0], lh, 0, 18).raw((T) => '<text x="' + T.X([w / 2, 0]).toFixed(1) + '" y="' + (T.Y([w / 2, 0]) + 32).toFixed(1) + '" class="f-txt" text-anchor="middle" font-size="11">distance horizontale</text>');
+    tx(g, [hx, h / 2], lv, sx, 0, an).raw((T) => '<text x="' + (T.X([hx, h / 2]) + sx).toFixed(1) + '" y="' + (T.Y([hx, h / 2]) + 15).toFixed(1) + '" class="f-txt" text-anchor="' + an + '" font-size="11">dénivelé</text>');
+    tx(g, [w / 2, h / 2], lp, desc ? 10 : -10, -10, desc ? "start" : "end"); nos(g, [desc ? w : 0, h + 0.9]).add([desc ? w : 0, h + 0.9]);
+    return g.svg(desc ? "profil d'une descente" : "profil d'une montée", 300, 170); };
+  /* roue / polygone inscrit : n rayons, angle « ? » entre deux rayons voisins ; poly = polygone inscrit tracé */
+  const rayons = (n, poly) => { const g = GEO().circle([0, 0], 1, poly ? "f-soft" : "f-shape").pt("O", 0, 0, false), V = [];
+    for (let i = 0; i < n; i++) { const t = (90 + (360 * i) / n) * R; V.push([Math.cos(t), Math.sin(t)]); }
+    if (poly) g.poly(V, "f-shape"); V.forEach((p, i) => g.seg([0, 0], p, { dash: !!poly && i > 1, w: i < 2 ? 2 : 0 }));
+    return g.angle([0, 0], V[0], V[1], "?", { r: n > 8 ? 34 : 24 }).dot([0, 0]).svg(poly ? "polygone régulier inscrit et ses rayons" : "roue et ses rayons", 300, 180); };
+  /* triangle rectangle et carrés construits sur ses côtés : la, lb (côtés de l'angle droit), lc (hypoténuse) = étiquettes d'aire */
+  const carres = (a, b, la, lb, lc) => { const c = Math.hypot(a, b), g = GEO(), C = [0, 0], B = [0, a], A = [b, 0], u = [a / c * c, b / c * c];
+    g.poly([C, B, [-a, a], [-a, 0]], "f-shape2").poly([C, A, [b, -b], [0, -b]], "f-shape2").poly([A, B, [B[0] + u[0], B[1] + u[1]], [A[0] + u[0], A[1] + u[1]]], "f-shape2").poly([A, B, C], "f-shape").right(C, A, B);
+    /* étiquette dans le carré si elle y tient, sinon dehors, contre son côté extérieur */
+    g.raw((T) => (a * T.s > String(la).length * 7.5 + 6 ? T.txt(T.X([-a / 2, a / 2]), T.Y([-a / 2, a / 2]) + 5, la) : T.txt(T.X([-a, a / 2]) - 5, T.Y([-a, a / 2]) + 5, la, "end")));
+    g.raw((T) => (b * T.s > String(lb).length * 7.5 + 6 ? T.txt(T.X([b / 2, -b / 2]), T.Y([b / 2, -b / 2]) + 5, lb) : T.txt(T.X([b / 2, -b]), T.Y([b / 2, -b]) + 16, lb))); tx(g, [(A[0] + B[0] + u[0]) / 2, (A[1] + B[1] + u[1]) / 2], lc, 0, 5);
+    return g.svg("triangle rectangle et carrés construits sur ses côtés", 300, 230); };
+  /* solides composés (perspective cavalière, fuyantes à 45°) */
+  const accoles = (n) => { const [L1, l1, h1, L2, l2, h2] = n.map((x) => x.v), g = GEO(); pave(g, 0, L1, l1, h1); pave(g, L1, L2, l2, h2);
+    tx(g, [L1 / 2, 0], S(n[0]), 0, 17); tx(g, [0, h1 / 2], S(n[2]), -7, 4, "end"); tx(g, pj(0, l1 / 2, h1), S(n[1]), -7, 0, "end");
+    tx(g, [L1 + L2 / 2, 0], S(n[3]), 0, 17); tx(g, pj(L1 + L2, l2, h2 / 2), S(n[5]), 7, 4, "start"); tx(g, pj(L1 + L2, l2 / 2, 0), S(n[4]), 8, 10, "start");
+    return g.svg("deux pavés droits accolés", 300, 190); };
+  const maison = (n) => { const [L, l, H, , t] = n.map((x) => x.v), g = GEO(); prisme(g, [pj(0, 0, 0), pj(l, 0, 0), pj(l, 0, H), pj(l / 2, 0, H + t), pj(0, 0, H)], [K * L, K * L]);
+    g.seg([0, H], [l, H], { dash: true }).seg([l / 2, H], [l / 2, H + t], { dash: true, cls: "f-accent" });
+    tx(g, [l / 2, 0], S(n[1]), 0, 17); tx(g, [0, H / 2], S(n[2]), -7, 4, "end"); tx(g, [l / 2, H + t * 0.25], S(n[4]), -4, 4, "end"); tx(g, pj(l, L / 2, 0), S(n[0]), 8, 10, "start");
+    return g.svg("maison : pavé droit surmonté d'un toit en prisme", 300, 200); };
+  const boite = (n) => { const [L, l, H] = n.map((x) => x.v), r = l / 2, g = GEO(), N = [pj(0, 0, 0), pj(l, 0, 0), pj(l, 0, H)];
+    for (let i = 1; i < 24; i++) N.push([r + r * Math.cos((i * 180 * R) / 24), H + r * Math.sin((i * 180 * R) / 24)]); N.push(pj(0, 0, H));
+    prisme(g, N, [K * L, K * L], (i) => i >= 2 && i < N.length - 1); g.seg([0, H], [l, H], { dash: true });
+    tx(g, [l / 2, 0], S(n[1]), 0, 17); tx(g, [0, H / 2], S(n[2]), -7, 4, "end"); tx(g, pj(l, L / 2, 0), S(n[0]), 8, 10, "start"); tx(g, [r, H], "d = " + S(n[3]), 0, -6);
+    return g.svg("boîte aux lettres : pavé surmonté d'un demi-cylindre", 300, 200); };
+  const escalier = (n) => { const W = n[2].v * 10, D = n[3].v * 10, h = n[4].v, k = 0.3, g = GEO();
+    for (let i = 0; i < 3; i++) pave(g, i * D, D, W, (3 - i) * h, 0, k);
+    for (let i = 0; i < 3; i++) tx(g, [i * D + D / 2, ((3 - i) * h) / 2], S(n[6 - i]), 0, 5, "middle", 12);
+    tx(g, [D / 2, 0], S(n[3]), 0, 16); tx(g, pj(3 * D, W / 2, 0, k), S(n[2]), 8, 10, "start");
+    return g.svg("escalier de trois pavés droits", 300, 190); };
+  const trou = (n) => { const [a, b, h, c] = n.map((x) => x.v), k = 0.6, g = GEO(), x0 = (a - c) / 2, y0 = (b - c) / 2;
+    pave(g, 0, a, b, h, 0, k); const Hc = [pj(x0, y0, h, k), pj(x0 + c, y0, h, k), pj(x0 + c, y0 + c, h, k), pj(x0, y0 + c, h, k)];
+    g.poly(Hc, "f-soft").seg(pj(x0, y0, h, k), pj(x0, y0, 0, k), { dash: true }).seg(pj(x0 + c, y0, h, k), pj(x0 + c, y0, 0, k), { dash: true });
+    tx(g, [a / 2, 0], S(n[0]), 0, 17); tx(g, [0, h / 2], S(n[2]), -7, 4, "end"); tx(g, pj(a, b / 2, 0, k), S(n[1]), 8, 10, "start");
+    const e = pj(a, b, h, k); g.seg(pj(x0 + c, y0 + c / 2, h, k), [e[0] + 4, e[1] + 4], { w: 0.8 }).add([e[0] + 4, e[1] + 4]); tx(g, [e[0] + 4, e[1] + 4], "trou : " + S(n[3]) + " de côté", 4, 0, "start", 12);
+    return g.svg("bloc percé d'un trou carré de haut en bas", 300, 210); };
+  const piscine = (n) => { const [p, L1, l1, L2, l2] = n.map((x) => x.v), g = GEO();
+    g.poly([[0, 0], [L1, 0], [L1, l1], [L2, l1], [L2, l1 + l2], [0, l1 + l2]], "f-shape").seg([0, l1], [L2, l1], { dash: true });
+    g.side([0, 0], [L1, 0], S(n[1])).side([L1, 0], [L1, l1], S(n[2])).side([L2, l1 + l2], [0, l1 + l2], S(n[3])).side([0, l1 + l2], [0, l1], S(n[4]));
+    tx(g, [L1 / 2, 0], "profondeur : " + S(n[0]), 0, 34, "middle", 12).add([L1 / 2, -0.25 * (l1 + l2)]); return g.svg("piscine en L vue de dessus", 300, 200); };
+  const crayon = (n) => { const a = n[0].v, L = n[1].v * 10, d = Math.max(3, Math.min(6, L / a)), fix = Math.abs(d - L / a) > 1e-9, g = GEO(), N = [];
+    for (let i = 0; i < 6; i++) N.push([Math.cos((60 * i - 120) * R), Math.sin((60 * i - 120) * R)]);
+    prisme(g, N, [K * d, K * d]); tx(g, [0, N[0][1]], S(n[0]), 0, 17); tx(g, [N[1][0] + (K * d) / 2, N[1][1] + (K * d) / 2], S(n[1]), 8, 10, "start");
+    if (fix) nos(g, [N[2][0] + K * d, N[3][1] + K * d + 0.35]); return g.svg("crayon : prisme droit à base hexagonale", 300, 180); };
+  /* prisme droit (base pentagonale) ou cylindre, debout : aire de la base écrite dans la base du haut, hauteur cotée à droite */
+  const debout = (cyl, lA, lh, lV) => { const g = GEO(), h = 2.2, B = cyl ? Array.from({ length: 32 }, (_, i) => [1.3 * Math.cos((i * 360 * R) / 32), 0.42 * Math.sin((i * 360 * R) / 32)]) : [[-1.2, -0.25], [0.5, -0.4], [1.3, 0.1], [0.7, 0.45], [-0.9, 0.35]];
+    prisme(g, B.map((p) => [p[0], p[1] + h]), [0, -h], () => cyl); const xr = Math.max(...B.map((p) => p[0])) + 0.35;
+    g.seg([xr, 0], [xr, h]).seg([xr - 0.08, 0], [xr + 0.08, 0]).seg([xr - 0.08, h], [xr + 0.08, h]); tx(g, [xr, h / 2], lh, 7, 4, "start");
+    tx(g, [0, h], lA, 0, 5, "middle", 12); if (lV) tx(g, [0, h * 0.4], lV, 0, 5, "middle", 12); return g.svg(cyl ? "cylindre" : "prisme droit", 300, 170); };
+  const F = {
+    pente: { toboggan: (q, n) => pente(S(n[1]), S(n[0]), "pente : ?", true), "pente-route": (q, n) => pente(S(n[1]), S(n[0]), "pente : ?"),
+      denivele: (q, n) => pente(S(n[1]), "?", "pente : " + n[0].s + " %"), chemin: (q, n) => pente(S(n[1]), "?", "pente : " + n[0].s + " %"),
+      descente: (q, n) => pente(S(n[1]), "?", "pente : " + n[0].s + " %", true), rampe: (q, n) => pente("?", S(n[1]), "pente : " + n[0].s + " %"),
+      "horiz-simple": (q, n) => pente("?", S(n[1]), "pente : " + n[0].s + " %"), gravir: (q, n) => pente("?", S(n[0]), "pente : " + n[1].s + " %") },
+    polyreg: { roue: (q, n) => rayons(n[0].v), rapporteur: (q, n, v) => rayons(Math.round(360 / v), true) },
+    rotation: {
+      "rot-mesures": (q, n) => { const a = n[n.length - 1 - (/OA = /.test(q.q) ? 1 : 0)].v, w = /OA = /.test(q.q), rot = (p) => [p[0] * Math.cos(a * R) - p[1] * Math.sin(a * R), p[0] * Math.sin(a * R) + p[1] * Math.cos(a * R)], g = GEO().pt("O", 0, 0);
+        if (w) { const d = n[n.length - 1].v, A = [d, 0]; g.pt("A", ...A).pt("A'", ...rot(A)).seg("O", "A").seg("O", "A'", { dash: true }).side("O", "A", S(n[n.length - 1]) + " cm").side("O", "A'", "?").angle("O", "A", "A'", a + "°", { r: 22 }).dot("O");
+          return g.svg("rotation de centre O", 300, 180); }
+        const T = { A: [2.2, 0.2], B: [3.4, 0.9], C: [2.3, 1.4] }; for (const k in T) g.pt(k, ...T[k]).pt(k + "'", ...rot(T[k]));
+        return g.poly(["A", "B", "C"]).poly(["A'", "B'", "C'"], "f-soft").seg("O", "B", { dash: true }).seg("O", "B'", { dash: true }).angle("O", "B", "B'", "?", { r: 26 }).dot("O").svg("triangle et son image par une rotation de centre O", 300, 200); },
+      petite: (q, n) => { const [h1, h2] = [n[0].v, n[1].v], g = GEO().circle([0, 0], 1, "f-soft").pt("O", 0, 0, false), d = (k, r) => [r * Math.cos((90 - 30 * k) * R), r * Math.sin((90 - 30 * k) * R)];
+        for (let i = 1; i <= 12; i++) g.text(d(i, 0.82), String(i), 0, 4);
+        return g.seg("O", d(h1, 0.5), { w: 3 }).seg("O", d(h2, 0.5), { cls: "f-accent", w: 3, dash: true }).angle("O", d(h1, 0.5), d(h2, 0.5), "?", { r: 16 }).dot("O").svg("horloge : la petite aiguille avant et après", 300, 190); },
+      eolienne: (q, n) => { const [m, k] = [n[0].v, n[1].v], g = GEO().circle([0, 0], 1.15, "f-soft"), d = (i, r) => [r * Math.cos((90 - (360 * i) / m) * R), r * Math.sin((90 - (360 * i) / m) * R)];
+        for (let i = 0; i < m; i++) g.seg([0, 0], d(i, 1), { w: i === 0 ? 4 : 2.5, cls: i === 0 ? "f-accent" : "f-line" });
+        g.seg(d(k, 1), d(k, 1.15), { cls: "f-accent", w: 2 }); const A = Array.from({ length: 25 }, (_, j) => d((k * j) / 24, 0.45));
+        g.raw((T) => '<polyline points="' + A.map((p) => T.X(p) + "," + T.Y(p)).join(" ") + '" class="f-accent" fill="none" stroke-width="1.6"/>'); tx(g, d(k % 2 ? k / 2 : k / 2 - 0.5, 0.7), "?", 0, 5);
+        return g.dot([0, 0]).svg("éolienne : pale de départ et place d'arrivée", 300, 180); } },
+    voldecomp: { accoles: (q, n) => accoles(n), maison: (q, n) => maison(n), "boite-aux-lettres": (q, n) => (n[3].v === n[1].v ? boite(n) : null), escalier: (q, n) => (n[0].v === 3 ? escalier(n) : null), trou: (q, n) => trou(n), "piscine-l": (q, n) => piscine(n) },
+    vol: { "base-h": (q, n) => debout(/cylindre/.test(q.q), n[0].v + " cm²", S(n[1])), "hauteur-simple": (q, n) => debout(/cylindre/.test(q.q), n[0].v + " cm²", "h = ?", "V = " + n[1].v + " cm³") },
+    airelat: { crayon: (q, n) => crayon(n) },
+    pythfig: { armoire: (q, n) => FIG.box(S(n[0]), S(n[1]), S(n[2]), { face: true }), "losange-vitrail": (q, n) => GF.losange(Math.max(n[0].v, n[1].v), Math.min(n[0].v, n[1].v), { lD: S(n[0].v >= n[1].v ? n[0] : n[1]), ld: S(n[0].v >= n[1].v ? n[1] : n[0]) }),
+      poutre: (q, n, v) => { const L = n[0].v, g = GEO().pt("A", 0, 0, false).pt("B", L, 0, false).pt("R", L / 2, v, false).pt("M", L / 2, 0, false);
+        g.poly([[0, 0], [L, 0], [L, -L * 0.03], [0, -L * 0.03]], "f-shape").seg("A", "R", { w: 2 }).seg("R", "B", { w: 2 }).seg("M", "R", { dash: true, cls: "f-accent" }).right("M", "B", "R").dot("R").side("A", "B", S(n[0])).text("R", "anneau", 0, -10);
+        g.raw((T) => T.txt(T.X([L / 2, v / 2]) + 7, T.Y([L / 2, v / 2]) + 4, "?", "start")); tx(g, [L / 2, 0], "câble (en tout) : " + S(n[1]), 0, 36, "middle", 12).add([L / 2, -0.16 * Math.max(L, v)]);
+        return g.svg("poutre soulevée par un câble passant dans un anneau", 300, 200); } },
+    pyth: { mat: (q, n, v) => GF.rightTri(v, n[1].v, { la: "?", lb: S(n[1]), lc: S(n[0]), names: false }), cerfvolant: (q, n, v) => GF.rightTri(v, n[1].v, { la: "?", lb: S(n[1]), lc: S(n[0]), names: false }),
+      "aires-carres": (q, n) => carres(Math.sqrt(n[0].v), Math.sqrt(n[1].v), n[0].v + " cm²", n[1].v + " cm²", "?"),
+      "aires-cathete": (q, n) => carres(Math.sqrt(n[1].v), Math.sqrt(n[0].v - n[1].v), n[1].v + " cm²", "?", n[0].v + " cm²") },
+    disque: { coins: (q, n) => FIG.squareDisk(S(n[0])) } };
+  for (const id in F) for (const lv of [1, 2]) { const a = VARX[id] && VARX[id][lv]; if (a) a.forEach((f, i) => { const w = () => { const q = f(); const g = q && !q.fig && p10() && F[id][q.ctx]; if (g) { try { const s = g(q, nu(q), q.spec && q.spec.value); if (s) q.fig = s; } catch (e) { /* figure facultative */ } } return q; }; a[i] = Object.assign(w, f); }); }
+})();

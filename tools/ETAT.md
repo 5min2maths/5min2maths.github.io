@@ -123,6 +123,10 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : PRÊT À FUSIONNER. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
+  solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
+  notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse
+  grandmanq voulues). Formes laissées sans figure et pourquoi : tools/archive/contenu_figures10_17-12.md.
 - 17.12 nuit (/contenu N3 9e, agent/contenu, MUST 3) : vrais N3 de 9e 35/49 → 49/49 : 18 formes lues (valnum tarif-inverse, seuil-tarif, formule-boite ;
   fracadd, utemps 2 ; 11 notions 1), recalcul Python indépendant 1'257 tirages 0 écart ; chapitres à la demande (9e 1'135/1'138, TV 1'157) ; ppcm, moy-saut,
   train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. FUSIONNÉ. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.
@@ -139,11 +143,5 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 17.12 nuit (/contenu figures 11e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 11e, 11 formes (volcone, airepyr dont patrons,
   volmanq, thales semblables-aire, simil longueur-image) + 6 formes de Pythagore 10e servies en 11e ; pythrec sans figure (règle du 30.11) ;
   sans figure 44 → 33, notions complètes 3 → 4/11 ; 11e +1 / TV +2,5 Ko (reste 17), 9e–10e +0 ; enonces figs_11e. Rapport contenu_figures11_17-12.md.
-- 17.12 après-midi (/contenu, agent/contenu, lecture critique 10e ch. 2 + reco figures 9e appliquée d'office ; MUST 3 et 8) : 10 remarques vérifiées
-  sur tirages, 9 corrigées (n° 9 = faux signal du dossier, affichage corrigé) : Retiens aire3 (contour, partie retirée), grandmanq (losange, trapèze,
-  disque), disque (contour du secteur, π = 3, défis sans « devant π ») ; r-aire et perim-secteur = vrais N3 en situation ; 17 messages qui nomment l'erreur ;
-  figures aux N2 fenêtre / plaque / trapèze ; « 1π » → « π ». 9e N3 sans figure (coin, tri-unites), para-oblique et fil-pave au N2. Refs suisse 55, France 21 voulues.
-  Section enonces lecture_10_2 ; suite 129 VERTE ; rapport tools/archive/contenu_lecture10c2_17-12.md.
-- 17.12 soir (/contenu figures 9e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 9e, 27 formes × niveau (angtri quadrilatère / parallélogramme,
-  perim piquets / isocèle / cadre, aire1–3 chambre / losange / cerf-volant / fanions, angtype pizza / tour, quadri rect-diag, isom image) : sans figure 62 → 35,
-  notions complètes 0 → 1/11 ; 9e +2,1 Ko (1'131,9/1'138) ; section enonces figs_9e ; suite VERTE. À décider : 6 N3 à figure, carton-L : tools/archive/contenu_figures9_17-12.md.
+- 17.12 (FUSIONNÉS, détail dans les rapports tools/archive/) : lecture critique 10e ch. 2 (contenu_lecture10c2_17-12.md) ; figures 9e 27 formes (contenu_figures9_17-12.md) ;
+  lecture critique 11e ch. 5 (contenu_lecture11c5_17-12.md) ; remédiation même forme + ETAT condensé (entretien_17-12_jour.md) ; figures 10e 37 formes, indices 9e, ordgr (contenu_17-12_jour.md).

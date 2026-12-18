@@ -726,17 +726,20 @@ const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
 try {
   const CAS = { pyth: "echelle echelle-fenetre toboggan rampe rampe-sol ecran-h", disque: "c-diam roue demi-disque parts arc-rayon arc-fraction",
     polyreg: "hexagone-perimetre hexagone-diametre carre-diagonale", grandmanq: "trap-haut para-base rect-perim rect-double", airelat: "etiquette cyl-lat-d cyl-tot-d murs peinture rouleau cyl-lat-h",
-    voldecomp: "cyl-creux perce hauteur-eau citerne robinet", vol: "tente pave-dim trapeze", pythfig: "losange-panneau cyl-baton", rotation: "minutes" };
+    voldecomp: "cyl-creux perce hauteur-eau citerne robinet accoles maison boite-aux-lettres escalier trou piscine-l", vol: "tente pave-dim trapeze base-h hauteur-simple", pythfig: "losange-panneau cyl-baton armoire poutre losange-vitrail", rotation: "minutes rot-mesures petite eolienne",
+    /* 17.12 nuit (suite, rapport tools/archive/contenu_figures10_17-12.md) : pente en profil, polygones inscrits, solides composés, Pythagore en situation */
+    pente: "toboggan pente-route denivele chemin descente rampe horiz-simple gravir" };
+  CAS.polyreg += " roue rapporteur"; CAS.airelat += " crayon"; CAS.pyth += " mat cerfvolant aires-carres aires-cathete"; CAS.disque += " coins";
   const norm = (t) => String(t).replace(/Utilise[^.]*\./, "").replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
   const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
   for (const g of [9, 10, 11]) { const P = { system: "CH", grade: g, track: "college" }, seen = {};
     for (const id in CAS) { const ctxs = CAS[id].split(" ");
       for (const d of [1, 2, 3]) for (let s = 1; s <= 120; s++) { let q; try { q = Engine.build(id, d, s, P); } catch (e) { fails.push(id + " EXC " + e.message); continue; }
-        if (!q || !ctxs.includes(q.ctx) || (id === "polyreg" && q.ctx === "roue")) continue; const k = id + "-" + d + " " + q.ctx; seen[k] = (seen[k] || 0) + 1;
+        if (!q || !ctxs.includes(q.ctx)) continue; const k = id + "-" + d + " " + q.ctx; seen[k] = (seen[k] || 0) + 1;
         if (g !== 10 || d === 3) continue; /* hors 10e et au N3 : rien d'imposé ici (les figures existantes ne sont pas les nôtres) */
         ok(!!q.fig, "CH" + g + " " + q.code + " (" + q.ctx + ") sans figure"); if (!q.fig) continue;
         const labs = [...q.fig.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]).filter((x) => !/pas à l/.test(x)), qn = nums(q.q), v = q.spec && q.spec.value;
-        for (const L of labs) for (const x of nums(L)) { if (q.ctx !== "minutes") ok(qn.some((y) => Math.abs(y - x) < 1e-9), q.code + " (" + q.ctx + ") : cote " + x + " absente de l'énoncé");
+        for (const L of labs) for (const x of nums(L)) { if (!/^(minutes|petite)$/.test(q.ctx)) ok(qn.some((y) => Math.abs(y - x) < 1e-9), q.code + " (" + q.ctx + ") : cote " + x + " absente de l'énoncé");
           if (typeof v === "number") ok(!(Math.abs(x - v) < 1e-9 && !qn.some((y) => Math.abs(y - v) < 1e-9)), q.code + " (" + q.ctx + ") : la réponse " + v + " est sur la figure"); }
         if (s <= 30) for (const e of FigCheck.checkHTML(q.fig)) fails.push(q.code + " (" + q.ctx + ") " + e.type + " : " + e.detail);
       } }
