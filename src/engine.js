@@ -29,7 +29,7 @@ const HINTS = {
   eq2disc: "Δ = b² − 4ac ; si Δ > 0, x = (−b ± √Δ) / 2a ; si Δ < 0, aucune solution.",
   sys2: "Additionne ou soustrais les équations pour éliminer une inconnue, ou isole-la et remplace.",
   fimg: "Image : remplace x par le nombre. Préimage : résous f(x) = valeur.",
-  f2: "Sommet : x = −b / 2a, puis calcule f en ce point. Zéros : f(x) = 0.",
+  f2: "Sommet : \\(x = -\\frac{b}{2a}\\), puis calcule \\(f\\) en ce point. Zéros : \\(f(x) = 0\\).",
   inter: "Les graphes se coupent là où f(x) = g(x) : mets tout d'un côté et résous.",
   angles: "L'angle au centre vaut le double de l'angle inscrit qui intercepte le même arc.",
   euclide: "Hauteur : h² = p · q. Euclide : cathète² = projection · hypoténuse.",
