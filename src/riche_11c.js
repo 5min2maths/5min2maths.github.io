@@ -1846,7 +1846,7 @@ indicesForme("fctlec", {
     const A = [0, 0], B = [a, 0], O = [a * pk([0.3, 0.7, 1.1, -0.2]), (k > 0 ? 1 : -1) * a * pk([1, 1.2, 1.4])], C = img(O, k, A), D = img(O, k, B);
     const I = [(D[0] + k * A[0]) / (1 + k), (D[1] + k * A[1]) / (1 + k)];
     const g = GEO().pt("A", ...A).pt("B", ...B).pt("C", ...C).pt("D", ...D);
-    g.seg("A", "B", { w: 2.4 }).seg("C", "D", { w: 2.4 }).side("A", "B", a + " cm").side("C", "D", dT(c) + " cm");
+    g.seg("A", "B", { w: 2.4 }).seg("C", "D", { w: 2.4 }); /* 18.12 (/contenu, robot simil-2) : plus de cotes sur la figure (AB court : « 2 cm » coupé par les pointillés ou posé sur « A », 11 cas sur 300) ; N2 : les longueurs sont dans l'énoncé */
     let q, kk, nm, prs;
     if (!viaI) { g.pt("O", ...O, false); nomLibre(g, O, "O", k > 0 ? [A, B] : [A, B, C, D]); if (k > 0) g.seg("O", "C", { dash: true }).seg("O", "D", { dash: true }); else g.seg("A", "C", { dash: true }).seg("B", "D", { dash: true });
       kk = k; nm = "O"; prs = [["A", "C"], ["B", "D"]];
