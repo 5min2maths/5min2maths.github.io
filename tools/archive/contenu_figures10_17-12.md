@@ -46,8 +46,8 @@ Aucun changement dans src/figures.js ni src/geo.js.
 ## Couverture (tools/figures_couv.py CH10 --n 40)
 
 Formes N1–N2 de géométrie sans figure **56 → 39** ; notions complètes **1/9 → 2/9** (voldecomp s'ajoute à grandmanq).
-Les 8 formes de pente (thème fonctions) ne comptent pas dans cet indicateur. Le chiffre de 76 de l'ETAT venait d'une autre mesure
-(nombre de tirages différent) ; à 40 tirages par niveau, avant = 56.
+Les 8 formes de pente (thème fonctions) ne comptent pas dans cet indicateur. Le chiffre de 76 cité au départ ne se retrouve pas à 12, 40 ou 80 tirages par niveau ;
+mesure de référence ici : 40 tirages par niveau, avant = 56.
 
 ## Captures 360 px (tests/_shots/contenu/figures/10e/, non commitées)
 
@@ -67,3 +67,10 @@ tirage gardé seulement si la hauteur est entière ou au dixième (b = 4, 6, 8, 
 
 tests/enonces.html, section figs_10e étendue aux 30 formes (+ notion pente) : figure présente aux N1–N2 en 10e, cotes dans l'énoncé,
 jamais la réponse, FigCheck, aucune figure ajoutée au N3 ni hors 10e.
+
+## Poids, références, suite
+
+10e premier écran 1'340 → 1'344 Ko gzip (plafond 1'348 ; mesure avant / après sur la même base) ; 9e 1'135, 11e 1'376 inchangés.
+tests/suisse_ref.js régénéré : 10 notions-profils changées sur 1632, toutes grandmanq (correctif para-meme-aire), voulues ; les figures
+ne changent pas la référence. Galerie relancée (suivi/galerie/galerie_2026-12-18.html, 883 figures ; suspects 0 sur 127 pour les
+notions touchées). Suite complète 131 pages VERTE après rebase sur master d9188de7.

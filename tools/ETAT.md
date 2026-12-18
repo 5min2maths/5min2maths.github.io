@@ -126,7 +126,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : PRÊT À FUSIONNER. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
   solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
   notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse
-  grandmanq voulues). Formes laissées sans figure et pourquoi : tools/archive/contenu_figures10_17-12.md.
+  grandmanq voulues) ; suite 131 VERTE (rebasé sur d9188de7). Laissées sans figure : tools/archive/contenu_figures10_17-12.md.
 - 17.12 nuit (/contenu N3 9e, agent/contenu, MUST 3) : vrais N3 de 9e 35/49 → 49/49 : 18 formes lues (valnum tarif-inverse, seuil-tarif, formule-boite ;
   fracadd, utemps 2 ; 11 notions 1), recalcul Python indépendant 1'257 tirages 0 écart ; chapitres à la demande (9e 1'135/1'138, TV 1'157) ; ppcm, moy-saut,
   train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. FUSIONNÉ. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.
