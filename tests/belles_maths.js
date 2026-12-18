@@ -18,7 +18,7 @@ const BelleMaths = (() => {
   const SUP = "²³⁴⁵⁶⁷⁸⁹⁰¹ⁿ⁻";
   /* partie du texte que l'élève lit HORS formules : sans SVG, sans balises, sans \( \) ni \[ \] */
   const horsMaths = (s) => String(s == null ? "" : s)
-    .replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+    .replace(/<svg[\s\S]*?<\/svg>/g, " ").replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, " ") /* 18.12 : code Python (<pre class="py">) : du code, pas des maths */
     .replace(/\\\([\s\S]*?\\\)/g, " ⟦⟧ ").replace(/\\\[[\s\S]*?\\\]/g, " ⟦⟧ ")
     .replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#160;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
     .replace(/[   ]/g, " ");
@@ -60,6 +60,9 @@ const BelleMaths = (() => {
       const op = m.index + m[0].indexOf(x) + x.search(/[·×÷]/), avant = t.slice(Math.max(0, op - 16), op);
       if (/\d[\d,']*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*\s?(?:km|m|cm|mm|dm|g|kg|s|h|L|min)[²³]?\s?$/.test(avant)) continue; /* 10 m × 6 m, 10³ m · 10³ m : dimensions avec unités */
       if (/[A-Za-zÀ-ÿ]{2,}/.test(x.replace(/[·×÷]/, " "))) continue;               /* « Défi 1 · Colorie », séparateurs */
+      const gU = (t.slice(0, op).match(/(\S+)\s?$/) || [, ""])[1], dU = (t.slice(op + 1).match(/^\s?([^\s,;.)]+)/) || [, ""])[1];
+      const gS = gU.replace(/[²³]$/, ""), dS = dU.replace(/[²³]$/, "");
+      if (UNITW.test(gS) && UNITW.test(dS) && Math.max(gS.length, dS.length) >= 2) continue; /* 18.12 : produit d'unités (g × cm³, L × min², choix d'un QCM d'unités) */
       add("opération · × ÷", x);
     }
     /* 8. calcul littéral en clair : lettre seule collée à = + − < > ≤ ≥ et à un nombre ou une lettre (2x + 3 = 11, x = 4, a + b) */
