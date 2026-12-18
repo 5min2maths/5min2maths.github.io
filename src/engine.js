@@ -281,7 +281,7 @@ const HINT_VAR = {
     [/^encadrer-cubique/, "Cherche les deux cubes d'entiers consécutifs qui entourent le nombre (10³ = 1 000, 20³ = 8 000…) ; s'il est négatif, encadre son opposé puis remets le signe : l'ordre s'inverse."], /* 06.12 : commentaires de l'auteur (encadrer ≠ propriétés) */
     [/^somme/, "Simplifie chaque racine, puis additionne seulement les racines semblables (même nombre sous la racine)."],
     [/^(produit-radicaux|produit-cubique|quotient|quotient-radicaux|prod-quot)$/, "\\(\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{a \\cdot b}\\) et \\(\\sqrt{a} \\div \\sqrt{b} = \\sqrt{a \\div b}\\) : regroupe sous une seule racine, puis simplifie."],
-    [/^carre-radical$/, "(a√b)² = a² · b."],
+    [/^carre-radical$/, "\\((a \\sqrt{b})^2 = a^2 \\cdot b\\)."],
     [/^(carree-cubique|racine-cubique-neg)$/, "Racine carrée : le nombre positif dont le carré vaut le nombre ; racine cubique : le nombre dont le cube vaut le nombre (elle garde le signe)."],
     [/^(dev-carre2?|produit-somme|aire-conj)$/, "Développe comme avec des lettres (identités remarquables), en sachant que \\((\\sqrt{a})^2 = a\\)."],
     [/^(diag-carre|hauteur)$/, "Pythagore donne le carré de la longueur ; écris ensuite sa racine sous la forme \\(a\\sqrt{b}\\)."],
@@ -420,11 +420,11 @@ const HINT_VAR = {
     [/^mediatrice-pythagore$/, "Un point de la médiatrice est à égale distance de A et de B ; la médiatrice coupe [AB] en son milieu, à angle droit."],
   ],
   cart: [
-    [/^(cart-n1|v27-phare|perimetre|distance-param)/, "Distance : AB = √((xB − xA)² + (yB − yA)²)."],
+    [/^(cart-n1|v27-phare|perimetre|distance-param)/, "Distance : \\(AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\\)."],
     [/^(cart-n2|v27-cart-inv)/, "Milieu : moyenne des coordonnées des extrémités."],
     [/^symetrique$/, "A et son symétrique A' sont de part et d'autre de B, à la même distance : à A, ajoute deux fois le vecteur AB."],
-    [/^parallelogramme$/, "Dans le parallélogramme ABCD, le vecteur AD est égal au vecteur BC : D = A + vecteur BC."],
-    [/^partage$/, "Vecteur AP = k · vecteur AB : ajoute à A la fraction voulue de chaque composante de AB."],
+    [/^parallelogramme$/, "Dans le parallélogramme ABCD, le vecteur \\(\\overrightarrow{AD}\\) est égal au vecteur \\(\\overrightarrow{BC}\\) : \\(D = A + \\overrightarrow{BC}\\)."],
+    [/^partage$/, "\\(\\overrightarrow{AP} = k \\cdot \\overrightarrow{AB}\\) : ajoute à A la fraction voulue de chaque composante de \\(\\overrightarrow{AB}\\)."],
     [/^(centre-gravite|gravite-inverse)$/, "Centre de gravité : moyenne des coordonnées des trois sommets."],
     [/^aire-determinant$/, "Aire du triangle = moitié de la valeur absolue du déterminant des vecteurs AB et AC."],
     [/^angle-droit$/, "Rectangle en A : les vecteurs AB et AC sont orthogonaux, leur produit scalaire est nul."],

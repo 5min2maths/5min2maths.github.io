@@ -169,7 +169,7 @@
         return QP("Soit " + M(pt("A", ...A)) + ", " + M(pt("B", ...B)) + " et " + M(pt("C", ...C)) + ". Donne les coordonnées du point " + M("D") + " tel que " + M("ABCD") + " soit un parallélogramme. Réponds « x ; y ».", D,
           M("ABCD") + " parallélogramme ⟺ " + M("\\vec{AD} = \\vec{BC}") + " : " + M("\\vec{BC} = " + vcT(C[0] - B[0], C[1] - B[1])) + ", donc " + M(pt("D", ...D)) + ".",
           { ctx: "parallelogramme", guide: [GP("Composantes de " + M("\\vec{BC}") + " ?", [C[0] - B[0], C[1] - B[1]], M(vcT(C[0] - B[0], C[1] - B[1])) + "."), GP("Coordonnées de " + M("D = A + \\vec{BC}") + " ?", D, M(pt("D", ...D)) + ".")],
-            traps: [TP([B[0] + C[0] - A[0], B[1] + C[1] - A[1]], "C'est le point tel que ABDC est un parallélogramme : l'ordre des lettres compte (AD = BC)."), TP([A[0] + B[0] - C[0], A[1] + B[1] - C[1]], "Dans ABCD, [AC] et [BD] sont les diagonales : D = A + C − B."), TP([C[0] - B[0], C[1] - B[1]], "Ce sont les composantes de BC ; ajoute-les à A.")] }); },
+            traps: [TP([B[0] + C[0] - A[0], B[1] + C[1] - A[1]], "C'est le point tel que ABDC est un parallélogramme : l'ordre des lettres compte (AD = BC)."), TP([A[0] + B[0] - C[0], A[1] + B[1] - C[1]], "Dans ABCD, [AC] et [BD] sont les diagonales : \\(D = A + C - B\\)."), TP([C[0] - B[0], C[1] - B[1]], "Ce sont les composantes de BC ; ajoute-les à A.")] }); },
       () => { const A = ptR(), B = ptR(); if (A[0] === B[0] && A[1] === B[1]) return null; const S = [2 * B[0] - A[0], 2 * B[1] - A[1]];
         return QP("Donne les coordonnées du symétrique " + M("A'") + " de " + M(pt("A", ...A)) + " par rapport à " + M(pt("B", ...B)) + ". Réponds « x ; y ».", S,
           M("B") + " est le milieu de " + M("[AA']") + " : " + M("A' = 2B - A") + ", donc " + M(pt("A'", ...S)) + ".",
@@ -220,7 +220,7 @@
       return QX("Donne l'équation de la droite qui passe par " + M(pt("P", x0, y0)) + " et de vecteur directeur " + M("\\vec{d} = " + vcT(p, q)) + ". Écris « y = … » (fractions acceptées).", tp([m, h]),
         "Pente " + M("m = \\frac{" + q + "}{" + p + "} = " + fT(m)) + " ; " + M("y = " + cfac(m, "x", x0) + (y0 ? sg(y0) : "") + " = " + P2([m, h])) + ".",
         { ctx: "vecteur-directeur", guide: [GN("Pente " + M("m = \\frac{d_2}{d_1}") + " ?", m, M(fT(m)) + "."), GX("Équation ?", tp([m, h]), M("y = " + P2([m, h])) + ".")],
-          traps: [TX(tp([p / q, y0 - p / q * x0]), "La pente est d₂/d₁ (vertical sur horizontal)."), TX(tp([m, y0]), "L'ordonnée à l'origine n'est pas y₀ : h = y₀ − m·x₀.")] }); },
+          traps: [TX(tp([p / q, y0 - p / q * x0]), "La pente est \\(\\frac{d_2}{d_1}\\) (vertical sur horizontal)."), TX(tp([m, y0]), "L'ordonnée à l'origine n'est pas \\(y_0\\) : \\(h = y_0 - m \\cdot x_0\\).")] }); },
   ];
 
   // ======================= polyexpr : niveau 3 (conditions sur le polynôme, forme développée) =======================

@@ -1341,7 +1341,7 @@ function screenEvacomResult() {
     const asks = t === "lin" ? ["pente", "image"] : ["pente", "b", "image"], ask = pk(asks), k = pk([2, 3, -2]), img = a * k + b, v = ask === "pente" ? a : ask === "b" ? b : img;
     const what = ask === "pente" ? "sa pente (le coefficient de x)" : ask === "b" ? "son ordonnée à l'origine" : "l'image de " + M(k);
     return Qv("Pour la fonction " + M("f : x \\mapsto " + lin(a, b, D)) + ", donne " + what + (den(v) > 1 && !D ? ", sous forme de fraction." : "."), v,
-      (b ? "Fonction affine " + M("f(x) = ax + b") : "Fonction linéaire " + M("f(x) = ax")) + " avec " + M("a = " + (D ? dT(a) : fT(a))) + (b ? " et " + M("b = " + (D ? dT(b) : fT(b))) : "") + (ask === "image" ? " ; " + M("f(" + k + ") = " + subL(a, b, k, D) + " = " + (D ? dT(img) : fT(img))) : "") + ".",
+      (b ? "Fonction affine " + M("\\(f(x) = ax + b\\)") : "Fonction linéaire " + M("f(x) = ax")) + " avec " + M("a = " + (D ? dT(a) : fT(a))) + (b ? " et " + M("b = " + (D ? dT(b) : fT(b))) : "") + (ask === "image" ? " ; " + M("f(" + k + ") = " + subL(a, b, k, D) + " = " + (D ? dT(img) : fT(img))) : "") + ".",
       { ctx: "coef-expr", shownOk: ask !== "image", guide: [GS(ask === "pente" ? "Le coefficient de " + M("x") + " ?" : ask === "b" ? "Le terme constant (sans x) ?" : M(fT(a) + " \\cdot " + pT(k)) + " = ?", ask === "image" ? a * k : v, M(D ? dT(ask === "image" ? a * k : v) : fT(ask === "image" ? a * k : v)) + ".")].concat(ask === "image" ? [GS(M("f(" + k + ")") + " = ?", img, M(D ? dT(img) : fT(img)) + ".")] : []),
         traps: ask === "pente" ? [TR(b, "Ça, c'est l'ordonnée à l'origine (le terme sans x)."), TR(-a, "Le signe fait partie du coefficient.")] : ask === "b" ? [TR(a, "Ça, c'est la pente (le coefficient de x)."), TR(-b, "Le signe fait partie de l'ordonnée à l'origine.")] : [TR(a * k - b, "Attention au signe de b."), TR(a + k + b, "On multiplie a par " + k + "."), TR(a * k, "N'oublie pas b.")] }); };
   const typeFonction = () => { const L = [["constante", () => { const b = nz2(-9, 9), k = R.int(2, 4); return [pk([fT(b), k + "(x " + sg(b) + ") - " + k + "x"]), b]; }], ["linéaire", () => { const a = nz2(-6, 6); return [pk([a + "x", "\\frac{x}{" + Math.abs(a) + "}", "3(x + 2) - 6 + " + (a - 3) + "x"].slice(0, a >= 5 ? 3 : 2)), a]; }],
@@ -1577,7 +1577,7 @@ function screenEvacomResult() {
     return null; };
   // 11FA5.07 : expression d'une droite sur un graphique
   const ordLue = () => { const a = pk([2, -2, 1, -1, 3, 1 / 2, -1 / 2]), b = nz2(-4, 4), q = den(a);
-    return Qv("La droite représente une fonction affine " + M("f(x) = ax + b") + ". Lis son ordonnée à l'origine " + M("b") + ".", b,
+    return Qv("La droite représente une fonction affine " + M("\\(f(x) = ax + b\\)") + ". Lis son ordonnée à l'origine " + M("b") + ".", b,
       "La droite coupe l'axe vertical au point " + pt("", 0, b) + " : " + M("b = f(0) = " + b) + ".",
       { ctx: "ordonnee-lue", fig: PL([{ f: (x) => a * x + b }]), guide: [GS("À quelle hauteur la droite coupe-t-elle l'axe VERTICAL ?", b, M(b) + ".")],
         traps: [TR(-b / a, "Ça, c'est l'abscisse du point où la droite coupe l'axe horizontal."), TR(a, "Ça, c'est la pente."), TR(-b, "Le point est " + (b < 0 ? "sous" : "au-dessus de") + " l'axe horizontal.")] }); };

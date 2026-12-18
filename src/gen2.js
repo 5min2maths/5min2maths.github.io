@@ -947,7 +947,7 @@ const HINTS_EXTRA = {
   racinv: "Élève au carré (ou multiplie par x), résous, puis vérifie chaque solution dans l'équation de départ.",
   ineq2: "Ramène tout d'un côté, cherche les zéros, puis le signe : celui de a à l'extérieur des racines.",
   droitesrem: "Médianes → centre de gravité (aux 2/3). Bissectrices → centre du cercle inscrit. Médiatrices → cercle circonscrit.",
-  polydiv: "Le reste de la division de P(x) par (x − a) vaut P(a). Horner donne le quotient.",
+  polydiv: "Le reste de la division de \\(P(x)\\) par \\((x - a)\\) vaut \\(P(a)\\). Horner donne le quotient.",
   polyfact: "Cherche une racine parmi les diviseurs du terme constant, divise, puis recommence.",
   fracrat: "Factorise numérateur et dénominateur avant de simplifier ; pour additionner, dénominateur commun.",
   eqrat: "Note d'abord les valeurs interdites, multiplie par le dénominateur commun, puis écarte les solutions interdites.",
