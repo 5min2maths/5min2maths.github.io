@@ -1003,9 +1003,9 @@
           traps: [TX(plain(lin(2 * b, a * b + b * b)), "L'allée fait le tour : elle ajoute " + 2 * b + " m à chaque dimension (" + b + " m de chaque côté)."), TX(plain(mulP(lin(1, 2 * b), lin(1, a + 2 * b))), "C'est l'aire du bassin AVEC l'allée : retire l'aire du bassin.")] }); };
     const litConsec = () => { const suit = R.rand() < 0.5, L = suit ? lin(3, 2, "n") : lin(-3, 2, "n"), e = suit ? "(n+1)*(n+2)-n^2" : "(n-1)*(n-2)-n^2";
       return Qx("Soit " + M("n") + " un nombre entier. Écris, sous forme réduite, la différence entre le produit des deux nombres entiers qui " + (suit ? "suivent" : "précèdent") + " " + M("n") + " et le carré de " + M("n") + ".", L,
-        M((suit ? "(n + 1)(n + 2)" : "(n - 1)(n - 2)") + " - n^2 = " + (suit ? "n^2 + 3n + 2" : "n^2 - 3n + 2") + " - n^2 = " + tex(L)) + ". Contrôle avec " + M("n = 5") + " : " + (suit ? "6 · 7 − 25 = 17" : "4 · 3 − 25 = −13") + ".",
-        { ...red, ctx: "consec-prod", guide: [GX("Plan : écris d'abord les deux entiers qui " + (suit ? "suivent" : "précèdent") + " " + M("n") + ", puis l'expression complète :", e, M(e.replace(/\*/g, "").replace("^2", "^2")) + "."), GX("Développe le produit " + M(suit ? "(n + 1)(n + 2)" : "(n - 1)(n - 2)") + " :", suit ? "n^2+3*n+2" : "n^2-3*n+2", M(suit ? "n^2 + 3n + 2" : "n^2 - 3n + 2") + ".", "reduced"), GX("Soustrais " + M("n^2") + " et réduis :", L, M(tex(L)) + ".", "reduced")], /* 15.12 (lecture n° 7) : le produit a son étape */
-          traps: [TX(suit ? "n^2+3*n+2" : "n^2-3*n+2", "Il reste à soustraire le carré de " + M("n") + "."), TX(suit ? "2*n+2" : "-2*n+2", "Développe " + M(suit ? "(n + 1)(n + 2)" : "(n - 1)(n - 2)") + " : quatre produits (double distributivité), chacun avec son signe.") /* 15.12 (lecture du 14.12, n° 3) : le message donnait la réponse */] }); };
+        M((suit ? "\\((n + 1)(n + 2)\\)" : "(n - 1)(n - 2)") + " - n^2 = " + (suit ? "n^2 + 3n + 2" : "n^2 - 3n + 2") + " - n^2 = " + tex(L)) + ". Contrôle avec " + M("n = 5") + " : " + (suit ? "6 · 7 − 25 = 17" : "4 · 3 − 25 = −13") + ".",
+        { ...red, ctx: "consec-prod", guide: [GX("Plan : écris d'abord les deux entiers qui " + (suit ? "suivent" : "précèdent") + " " + M("n") + ", puis l'expression complète :", e, M(e.replace(/\*/g, "").replace("^2", "^2")) + "."), GX("Développe le produit " + M(suit ? "\\((n + 1)(n + 2)\\)" : "(n - 1)(n - 2)") + " :", suit ? "n^2+3*n+2" : "n^2-3*n+2", M(suit ? "n^2 + 3n + 2" : "n^2 - 3n + 2") + ".", "reduced"), GX("Soustrais " + M("n^2") + " et réduis :", L, M(tex(L)) + ".", "reduced")], /* 15.12 (lecture n° 7) : le produit a son étape */
+          traps: [TX(suit ? "n^2+3*n+2" : "n^2-3*n+2", "Il reste à soustraire le carré de " + M("n") + "."), TX(suit ? "2*n+2" : "-2*n+2", "Développe " + M(suit ? "\\((n + 1)(n + 2)\\)" : "(n - 1)(n - 2)") + " : quatre produits (double distributivité), chacun avec son signe.") /* 15.12 (lecture du 14.12, n° 3) : le message donnait la réponse */] }); };
     add11("litelab", 1, [old("litelab", 1, ["phrase"]), old("litelab", 1, ["phrase-somme"]), old("litelab", 1, ["carre"]), litAireFig]);
     add11("litelab", 2, [old("litelab", 2, ["aire"]), old("litelab", 2, ["perim"]), old("litelab", 2, ["entiers"]), old("litelab", 3, ["age"]), old("litelab", 3, ["prix"]), old("litelab", 3, ["decoupe"])]);
     add11("litelab", 3, [old("litelab", 3, ["magie"]), old("litelab", 3, ["taxi"]), litBordure, litConsec]);
@@ -1743,7 +1743,7 @@ indicesForme("reduire", {
   "pos-ab": "Les termes en a et les termes en b ne sont pas semblables : regroupe chaque sorte à part.",
   "trois": "Regroupe tous les termes en x avec leur signe ; un « −x » compte pour −1 x.",
   "xy": "Regroupe les termes en xy d'un côté et les termes en x de l'autre, chacun avec son signe.",
-  "desordre": "Repère les termes en x², les termes en x et les nombres ; regroupe chaque sorte avec son signe, puis ordonne.",
+  "desordre": "Repère les termes en \\(x^2\\), les termes en \\(x\\) et les nombres ; regroupe chaque sorte avec son signe, puis ordonne.",
   "erreur": "Un terme en \\(x\\) et un terme en \\(x^2\\) sont-ils semblables ? On n'additionne que les termes qui ont la même lettre et le même exposant.",
   "ab": "Regroupe les termes en a, puis les termes en b, chacun avec son signe.",
   "x2": "Regroupe les termes en \\(x^2\\), puis en \\(x\\), puis les nombres, chacun avec son signe.",

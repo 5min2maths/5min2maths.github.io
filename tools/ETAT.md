@@ -53,7 +53,7 @@ geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de 
 notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (1 à la fois depuis le 15.12 ~22 h, dans cet ordre)
-- **« belles maths partout » (enseignant, 17.12 soir) — FAIT 9e, 10e, 11e, 1re C, 2e C** (branche agent/contenu-maths, 0 cas hors 10 consignes de saisie, contrôle maths_texte dans la suite). RESTE : France (fr_*.js, FR 6e 9 → Tle 807 cas), 3e–4e C et MP (ch3c_*, ch4c_*, act_col34*), messages des manipulations (textContent, chantier /app).
+- **« belles maths partout » (enseignant, 17.12 soir) — FAIT 9e, 10e, 11e, 1re C, 2e C (phase 1, fusionnée), FR 6e → 2nde, MP 1–2 (phase 2, agent/contenu, 18.12)** : 0 cas hors consignes de saisie, contrôle maths_texte strict. RESTE : FR 1re (149) et Tle (299), 3e C (128), 4e C (219), MP 3–4 (≈ 14 vrais restes) = chaînes concaténées des générateurs d'analyse (≈ 2 nuits) ; geocomb dans ch1c_geo (après /entretien) ; étiquettes SVG des figures et messages des manipulations (chantier /app).
 
 **CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
 puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit dans cet ordre. 15.12 aussi : 3 idées reprises
@@ -123,6 +123,10 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
+- 18.12 nuit (/contenu belles maths PHASE 2, agent/contenu) : PRÊT À FUSIONNER (commits par lot : France / partagés / 3e–4e C et MP / détecteur).
+  Cas FR 6e 9 → 0, 5e 32 → 0, 4e 41 → 0, 3e 76 → 1, 2nde 113 → 3, 1re 385 → 149, Tle 807 → 299 ; 3e C 395 → 128, 4e C 640 → 219 ; MP 1–4 20/47/140/252 → 1/5/10/20.
+  Strictes en plus : FR 6e → 2nde, MP 1–2 (section maths_texte, qui compte aussi 3e–4e C et MP) ; testeur 96'480 questions, 0 réponse changée ; 2'010 formules
+  MathJax 0 erreur ; refs suisse 238 / France 225 régénérées (voulu ; la suisse de master venait d'un seul côté de la fusion a788dc97, réalignée). Reste : chaînes des générateurs d'analyse (ch3c/4c_ana, defis, riche_col34), geocomb (ch1c_geo, après /entretien). Suite 131 VERTE (oracles recalcul_fr adaptés aux libellés TeX). contenu_belles_maths2_18-12.md.
 - 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : FUSIONNÉ. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
   solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
   notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse
@@ -130,21 +134,5 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 18.12 nuit (/contenu belles maths, agent/contenu-maths) : maths en texte brut → \( \) dans indices, pièges, leçons actives, défis, Retiens ; cas 9e 39 → 0,
   10e 175 → 1, 11e 380 → 3, 1re C 784 → 3, 2e C 981 → 7 (restes = consignes de saisie « x > 4 », « 10^3 ») ; testeur 108'574 questions, 0 réponse changée ; 2'806 formules
   MathJax 0 erreur ; section enonces maths_texte (ÉCHEC si nouveau cas) ; refs suisse/France voulues ; 9e 1'136/1'138 Ko ; suite 130 VERTE. FUSIONNÉ. contenu_belles_maths_17-12.md.
-- 17.12 nuit (/contenu N3 9e, agent/contenu, MUST 3) : vrais N3 de 9e 35/49 → 49/49 : 18 formes lues (valnum tarif-inverse, seuil-tarif, formule-boite ;
-  fracadd, utemps 2 ; 11 notions 1), recalcul Python indépendant 1'257 tirages 0 écart ; chapitres à la demande (9e 1'135/1'138, TV 1'157) ; ppcm, moy-saut,
-  train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. FUSIONNÉ. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.
-- 17.12 soir (/contenu attributs 10e, agent/entretien, MUST 3) : FUSIONNÉ (rebasé sur f6a5c648). 761/761 formes de 10e lues (avant 34/753), divergences
-  334 → 129 expliquées ; CH10 --controle dans la suite (après CH9). Vrais N3 28 → 34/34 : 8 N3 neufs (racenc, vitesse ×2, distrib, eqfrac, fracmul, repere) ;
-  dechets N1 → N2, racenc dixieme / ranger-eval N2 seulement ; refs suisse 7 notions 10e voulues. À décider (6) : tools/archive/contenu_attributs10_17-12.md.
-- 17.12 soir (/contenu attributs 9e, agent/contenu, MUST 3) : 803 formes de 9e LUES (36 → 803/803 ; source « lu », GEO non étendu à la 9e) ;
-  13 formes mal classées déplacées (listes 9e seulement : 2 automatismes N3 → N1, 2 N3 → N2, 4 N1 → N2, 5 doublons N1/N3 → N2) ; divergences 297 → 138 lues ;
-  vrais N3 49/49 (auto, trompeur) → 35/49 ; diff_attr CH9 --controle dans la suite ; refs suisse 11 notions 9college voulues. FUSIONNÉ.
-  À décider : 14 notions < 3 vrais N3 (valnum 0), 3 N1 → N2 ?, ordgr N3, 10e à faire. Rapport tools/archive/contenu_attributs9_17-12.md.
-- 17.12 soir (/contenu pièges, agent/contenu, passe globale 9e–11e) : 232 messages de pièges / indices qui donnaient la réponse, le calcul
-  à recopier ou la bonne proposition d'un QCM réécrits pour NOMMER L'ERREUR (20 fichiers src, générateurs) ; formes touchées 132/179/271 → 82/93/136
-  (9e/10e/11e), énoncés et valeurs identiques (refs suisse 489, France 166 = messages) ; section enonces pieges_reponse (seuil 0, 37 connus). Rapport contenu_pieges_17-12.md.
-- 17.12 nuit (/contenu figures 11e, agent/contenu, MUST 8) : figures UTILES aux N1–N2 de 11e, 11 formes (volcone, airepyr dont patrons,
-  volmanq, thales semblables-aire, simil longueur-image) + 6 formes de Pythagore 10e servies en 11e ; pythrec sans figure (règle du 30.11) ;
-  sans figure 44 → 33, notions complètes 3 → 4/11 ; 11e +1 / TV +2,5 Ko (reste 17), 9e–10e +0 ; enonces figs_11e. Rapport contenu_figures11_17-12.md.
-- 17.12 (FUSIONNÉS, détail dans les rapports tools/archive/) : lecture critique 10e ch. 2 (contenu_lecture10c2_17-12.md) ; figures 9e 27 formes (contenu_figures9_17-12.md) ;
+- 17.12 (FUSIONNÉS, détail dans les rapports tools/archive/) : N3 9e 49/49 (contenu_n3_9e_17-12.md) ; attributs 10e et 9e lus (contenu_attributs10/9_17-12.md) ; pièges qui donnaient la réponse, 232 messages (contenu_pieges_17-12.md) ; figures 11e (contenu_figures11_17-12.md) ; lecture critique 10e ch. 2 (contenu_lecture10c2_17-12.md) ; figures 9e 27 formes (contenu_figures9_17-12.md) ;
   lecture critique 11e ch. 5 (contenu_lecture11c5_17-12.md) ; remédiation même forme + ETAT condensé (entretien_17-12_jour.md) ; figures 10e 37 formes, indices 9e, ordgr (contenu_17-12_jour.md).

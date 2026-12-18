@@ -1561,7 +1561,7 @@ indicesForme("probeq", {
   "croisement": "Les deux se rapprochent l'un de l'autre : de combien la distance qui les sépare diminue-t-elle chaque heure ?",
   "isocele": "Appelle x la longueur des deux côtés égaux et écris le périmètre avec x.",
   "notes": "Pour une moyenne donnée, la somme des notes doit valoir la moyenne fois le nombre de notes.",
-  "consecutifs": "Appelle n le plus petit ; les nombres consécutifs suivants s'écrivent n + 1, n + 2…",
+  "consecutifs": "Appelle \\(n\\) le plus petit ; les nombres consécutifs suivants s'écrivent \\(n + 1\\), \\(n + 2\\)…",
   "calculatrices": "Appelle x le nombre affiché et écris le calcul de chacun avec x : les deux résultats sont égaux.",
   "ages": "Appelle x l'âge de l'enfant, écris l'âge de l'adulte avec x, puis les deux âges dans quelques années.",
   "fractions": "Quelle fraction du total représente la dernière catégorie ? Elle correspond au nombre donné.",

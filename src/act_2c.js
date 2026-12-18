@@ -207,7 +207,7 @@
       play: hunt({ ask: true, label: "Ta réponse",
         blank: (s) => [plain("Dans le « Devine », diviser par (x − 1) donnait le reste P(1)."), horner([2, -3, -4, 7], 2, null), plain("Divisible par (x − 2) : la division tombe juste, le reste vaut 0.")][s],
         show: (x, s) => [plain(tu(x)), horner([2, -3, -4, 7], 2, x), plain("Avec k = " + nb(x) + " : P(2) = 8 − 12 + 2 · " + (x < 0 ? "(" + nb(x) + ")" : nb(x)) + " + 10 = <b>" + nb(6 + 2 * x) + "</b>" + (6 + 2 * x === 0 ? ' <b class="act-ok">reste nul</b>' : ""))][s],
-        miss: (x, s) => ["Diviser par (x + 2), c'est diviser par (x − (−2)) : calcule P(−2).", "On ajoute −4 et le produit 2 qu'on vient d'écrire au-dessus.", "Il faut P(2) = 0."][s],
+        miss: (x, s) => ["Diviser par \\((x + 2)\\), c'est diviser par \\((x - (-2))\\) : calcule \\(P(-2)\\).", "On ajoute −4 et le produit 2 qu'on vient d'écrire au-dessus.", "Il faut P(2) = 0."][s],
         wins: [W(3, "P(−2) = −8 + 4 + 7 = 3. Attention au signe : (x + 2) = (x − (−2))."), W(-2, "−4 + 2 = −2 ; puis −2 · 2 = −4 et 7 − 4 = 3 : quotient 2x² + x − 2, reste 3 (= P(2))."), W(-3, "P(2) = 8 − 12 + 2k + 10 = 6 + 2k = 0, donc k = −3.")] }),
     },
     polyfact: {
@@ -272,7 +272,7 @@
       play: hunt({ ask: true, label: "x =", show: (x, s) => plain([x === -2 ? "x = −2 est interdit !" : "12 ÷ (" + nb(x) + " + 2) = " + nb(+(12 / (x + 2)).toFixed(4)) + " (on veut 3)",
         x === 1 ? "x = 1 est interdit !" : "(" + nb(x) + " + 3) ÷ (" + nb(x) + " − 1) = " + nb(+((x + 3) / (x - 1)).toFixed(4)) + " (on veut 2,5)",
         x === 3 ? "x = 3 annule le dénominateur : 9 ÷ 0 n'existe pas, cette valeur est interdite !" : "x² = " + nb(x * x) + " (on veut 9)"][s]),
-        miss: (x, s) => ["Multiplie les deux membres par (x + 2) : 12 = 3(x + 2).", "Produit en croix : 2(x + 3) = 5(x − 1).", x === 3 ? "3 est interdit : cherche l'autre solution de x² = 9." : "Multiplie par (x − 3) : x² = 9."][s],
+        miss: (x, s) => ["Multiplie les deux membres par \\((x + 2)\\) : \\(12 = 3(x + 2)\\).", "Produit en croix : \\(2(x + 3) = 5(x - 1)\\).", x === 3 ? "3 est interdit : cherche l'autre solution de \\(x^2 = 9\\)." : "Multiplie par \\((x - 3)\\) : \\(x^2 = 9\\)."][s],
         wins: [W(2, "12 = 3x + 6, donc x = 2 (permis : seul −2 est interdit)."), W(11 / 3, "2x + 6 = 5x − 5, donc 3x = 11 et x = 11/3."), W(-3, "x² = 9 donne 3 ou −3 ; 3 est interdit : la seule solution est −3.")] }),
     },
     probrat: {
@@ -463,7 +463,7 @@
       defis: ["\\(f(x) = 2x + 1\\). Calcule \\(f^{-1}(11)\\), c'est-à-dire le nombre \\(x\\) tel que \\(f(x) = 11\\).", "\\(f(x) = 3x - 4\\). On écrit \\(y = 3x - 4\\), on isole \\(x\\), puis on échange les lettres : \\(f^{-1}(x) = (x + p) \\div 3\\). Que vaut \\(p\\) ?", "\\(f(x) = x^3 + 1\\) passe par (2 ; 9). Le point du graphe de \\(f^{-1}\\) d'ordonnée 2 a quelle abscisse ?"],
       play: hunt({ ask: true, label: "Ta réponse", blank: (s) => rcFig(s, null), show: (x, s) => rcFig(s, x),
         miss: (x, s) => ["Résous 2x + 1 = 11.", "y = 3x − 4 donne 3x = y + 4.", "La réciproque échange les coordonnées : (2 ; 9) devient (9 ; 2)."][s],
-        wins: [W(5, "2x + 1 = 11 donne x = 5. Ainsi f⁻¹(11) = 5, et le point (5 ; 11) de f devient (11 ; 5) sur f⁻¹."), W(4, "x = (y + 4) ÷ 3 ; on échange les lettres, d'où f⁻¹(x) = (x + 4) ÷ 3. Vérification : f(2) = 2 et f⁻¹(2) = 2."), W(9, "(2 ; 9) sur f donne (9 ; 2) sur f⁻¹ : symétrie par rapport à la droite y = x.")] }),
+        wins: [W(5, "\\(2x + 1 = 11\\) donne \\(x = 5\\). Ainsi \\(f^{-1}(11) = 5\\), et le point \\((5\\,;\\,11)\\) de \\(f\\) devient \\((11\\,;\\,5)\\) sur \\(f^{-1}\\)."), W(4, "\\(x = (y + 4) \\div 3\\) ; on échange les lettres, d'où \\(f^{-1}(x) = (x + 4) \\div 3\\). Vérification : \\(f(2) = 2\\) et \\(f^{-1}(2) = 2\\)."), W(9, "\\((2\\,;\\,9)\\) sur \\(f\\) donne \\((9\\,;\\,2)\\) sur \\(f^{-1}\\) : symétrie par rapport à la droite \\(y = x\\).")] }),
     },
     log: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
@@ -508,7 +508,7 @@
           (st) => (st.x === -2 && st.y === 5 ? "2a = (2 ; 6), puis 2a − b = (2 − 4 ; 6 − 1) = (−2 ; 5) : composante par composante." : "")],
         miss: (st, s) => (s === 1 && 2 * st.x + 3 * st.y === 0 ? "Perpendiculaire (produit scalaire nul), mais la norme n'est pas √13." : s === 1 && st.x * st.x + st.y * st.y === 13 ? "Bonne norme, mais le produit scalaire n'est pas nul." : ""),
         ask: [null, { q: "\\(\\vec{u} = (4 \\, ; -1)\\) et \\(\\vec{w} = (1 \\, ; k)\\) sont perpendiculaires. Que vaut k ?", ans: 4, ok: "4 · 1 + (−1) · k = 0, donc k = 4.", no: "Écris le produit scalaire 4 · 1 + (−1) · k et égale-le à 0." },
-          { q: "norme du vecteur (−6 ; 8) ?", ans: 10, ok: "√(36 + 64) = √100 = 10.", no: "Norme : √(x² + y²)." }] }),
+          { q: "norme du vecteur (−6 ; 8) ?", ans: 10, ok: "√(36 + 64) = √100 = 10.", no: "Norme : \\(\\sqrt{x^2 + y^2}\\)." }] }),
     },
   });
 
@@ -557,12 +557,12 @@
         out: (st, s) => { const D = IQ[s], x = st.x, v = D.f(x);
           return D.name + "(" + nb(x) + ") = " + D.rows.map(([l, f]) => "(" + nb(f(x)) + ")").join(" · ") + " = <b>" + nb(v) + "</b>" + (v > 0 ? " > 0" : v < 0 ? " < 0" : " (zéro)"); },
         goal: [(st) => (st.x > 1 && st.x < 4 ? "Sur ]1 ; 4[ : un facteur négatif (x − 4) et deux positifs, donc P(x) < 0. Avec ]−∞ ; −2[ (trois facteurs négatifs) : S = ]−∞ ; −2[ ∪ ]1 ; 4[." : ""),
-          (st) => (st.x === 0 ? "x = 0 : Q(0) = 0 ≥ 0, c'est une solution. Le facteur x² vaut 0 en 0 mais reste positif des deux côtés : S = {0} ∪ [4 ; +∞[." : "")],
+          (st) => (st.x === 0 ? "\\(x = 0\\) : \\(Q(0) = 0 \\ge 0\\), c'est une solution. Le facteur \\(x^2\\) vaut 0 en 0 mais reste positif des deux côtés : \\(S = \\{0\\} \\cup [4\\,;\\,+\\infty[\\)." : "")],
         miss: (st, s) => { const v = IQ[s].f(st.x);
           if (!s) return v < 0 ? "P(x) < 0 ici aussi, mais cet intervalle n'est pas borné : cherche l'autre." : "Ici P(x) ≥ 0 : regarde la dernière ligne du tableau.";
           return st.x >= 4 ? "Ces x sont solutions, mais ils ne sont pas isolés : cherche en dehors de [4 ; +∞[." : "Ici Q(x) < 0 : regarde la colonne d'un zéro."; },
         ask: [{ q: "Combien de nombres entiers de [−5 ; 5] vérifient (x + 2)(x − 1)(x − 4) < 0 ?", ans: 5, ok: "−5, −4, −3 (dans ]−∞ ; −2[) et 2, 3 (dans ]1 ; 4[) : 5 entiers. Les zéros −2, 1 et 4 ne sont pas solutions (inégalité stricte).", no: "S = ]−∞ ; −2[ ∪ ]1 ; 4[ : compte les entiers de [−5 ; 5] dans ces intervalles, sans les bornes." },
-          { q: "\\((x - 3)^2(x + 1) < 0\\) a pour solutions \\(S = \\,]-\\infty \\,;\\, b[\\). Tape b.", ans: -1, ok: "(x − 3)² ≥ 0 ne change pas de signe ; il faut x + 1 < 0, donc x < −1 (et x = 3 donne 0, pas < 0). b = −1.", no: "(x − 3)² est positif ou nul : le signe dépend de x + 1." }] }),
+          { q: "\\((x - 3)^2(x + 1) < 0\\) a pour solutions \\(S = \\,]-\\infty \\,;\\, b[\\). Tape b.", ans: -1, ok: "\\((x - 3)^2 \\ge 0\\) ne change pas de signe ; il faut \\(x + 1 < 0\\), donc \\(x < -1\\) (et \\(x = 3\\) donne 0, pas \\(< 0\\)). \\(b = -1\\).", no: "\\((x - 3)^2\\) est positif ou nul : le signe dépend de \\(x + 1\\)." }] }),
     },
   });
 })();
