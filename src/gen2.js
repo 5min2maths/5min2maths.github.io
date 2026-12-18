@@ -930,9 +930,9 @@ const HINTS_EXTRA = {
   angtri: "Somme des angles : 180° dans un triangle, 360° dans un quadrilatère.",
   arith: "Décompose en produit de facteurs premiers. PGDC : facteurs communs ; PPMC : tous les facteurs, au plus grand exposant.",
   diagr: "Moyenne = somme des valeurs (chacune comptée autant de fois que son effectif) divisée par l'effectif total.",
-  disque: "Périmètre : 2πr. Aire : πr². Pour un secteur, multiplie par angle/360.",
+  disque: "Périmètre : \\(2\\pi r\\). Aire : \\(\\pi r^2\\). Pour un secteur, multiplie par \\(\\frac{\\text{angle}}{360}\\).",
   vol: "Prisme et cylindre : aire de la base × hauteur.",
-  polyreg: "Angle au centre : 360°/n. Angle intérieur : 180° − angle au centre.",
+  polyreg: "Angle au centre : \\(\\frac{360°}{n}\\). Angle intérieur : 180° − angle au centre.",
   volcone: "Pyramide et cône : un tiers de l'aire de la base × hauteur. Boule : 4/3 · πr³.",
   gquot: "Écris la formule (v = d/t, ρ = m/V, débit = V/t) et vérifie les unités avant de calculer.",
   formule: "Fais comme pour une équation : la lettre cherchée est l'inconnue, les autres sont des nombres.",
@@ -943,7 +943,7 @@ const HINTS_EXTRA = {
   factor2: "D'abord la mise en évidence, puis une identité remarquable ou le trinôme, jusqu'à ne plus pouvoir.",
   sys3: "Élimine la même inconnue dans deux paires d'équations : il reste un système 2 × 2.",
   domaine: "Deux interdits : diviser par 0 et prendre la racine d'un nombre négatif.",
-  f2expr: "Zéros connus : f(x) = a(x − x₁)(x − x₂). Sommet connu : f(x) = a(x − h)² + k. Un point de plus donne a.",
+  f2expr: "Zéros connus : \\(f(x) = a(x - x_1)(x - x_2)\\). Sommet connu : \\(f(x) = a(x - h)^2 + k\\). Un point de plus donne \\(a\\).",
   racinv: "Élève au carré (ou multiplie par x), résous, puis vérifie chaque solution dans l'équation de départ.",
   ineq2: "Ramène tout d'un côté, cherche les zéros, puis le signe : celui de a à l'extérieur des racines.",
   droitesrem: "Médianes → centre de gravité (aux 2/3). Bissectrices → centre du cercle inscrit. Médiatrices → cercle circonscrit.",
@@ -955,7 +955,7 @@ const HINTS_EXTRA = {
   homog: "Asymptote verticale : le dénominateur s'annule. Horizontale : rapport des coefficients de x.",
   trigfn: "f(x) = A·sin(kx) + m : amplitude |A|, période 2π/k, valeurs entre m − |A| et m + |A|.",
   droites: "Pente m = Δy/Δx. Parallèles : même pente. Perpendiculaires : m · m' = −1.",
-  cercle: "(x − a)² + (y − b)² = r² : centre (a ; b), rayon r. Sinon, complète les carrés.",
+  cercle: "\\((x - a)^2 + (y - b)^2 = r^2\\) : centre \\((a\\,;\\,b)\\), rayon \\(r\\). Sinon, complète les carrés.",
 };
 
 // ---------- Mini-leçons des nouvelles notions ----------

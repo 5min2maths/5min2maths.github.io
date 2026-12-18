@@ -135,20 +135,20 @@
     eqfrac: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Fractions : on multiplie chaque terme des deux membres par le plus petit dénominateur commun (un multiple de tous les dénominateurs). Un nombre seul est lui aussi multiplié. Il reste une équation sans fraction, qu'on résout.", exemple: ["\\(\\frac{x}{2} + \\frac{x}{3} = 5\\) ; fois 6 : \\(3x + 2x = 30\\), \\(x = 6\\).", "\\(\\frac{x}{4} - 1 = \\frac{x}{6}\\) ; fois 12 : \\(3x - 12 = 2x\\), \\(x = 12\\).", "\\(\\frac{x + 1}{2} = \\frac{x - 3}{3} + 2\\) ; fois 6 : \\(3(x + 1) = 2(x - 3) + 12\\), \\(x = 3\\)."] },
-      predict: { q: "Pour faire disparaître les fractions de x/2 + x/3 = 5, on multiplie les deux membres par…", choices: ["5", "6", "2 + 3"], good: 1, why: "6 est un multiple de 2 et de 3 : 6 · x/2 = 3x et 6 · x/3 = 2x. Et le 5 devient 30." },
-      defis: ["Résous x/2 + x/3 = 5 : multiplie d'abord par 6.", "Résous x/4 − 1 = x/6.", "Résous (x + 1)/2 = (x − 3)/3 + 2."],
+      predict: { q: "Pour faire disparaître les fractions de \\(\\frac{x}{2} + \\frac{x}{3} = 5\\), on multiplie les deux membres par…", choices: ["5", "6", "2 + 3"], good: 1, why: "6 est un multiple de 2 et de 3 : \\(6 \\cdot \\frac{x}{2} = 3x\\) et \\(6 \\cdot \\frac{x}{3} = 2x\\). Et le 5 devient 30." },
+      defis: ["Résous \\(\\frac{x}{2} + \\frac{x}{3} = 5\\) : multiplie d'abord par 6.", "Résous \\(\\frac{x}{4} - 1 = \\frac{x}{6}\\).", "Résous \\(\\frac{x + 1}{2} = \\frac{x - 3}{3} + 2\\)."],
       play: balance([[1 / 2 + 1 / 3, 0, 0, 5, "x/2 + x/3 = 5"], [1 / 4, -1, 1 / 6, 0, "x/4 − 1 = x/6"], [1 / 2, 1 / 2, 1 / 3, 1, "(x + 1)/2 = (x − 3)/3 + 2"]]),
     },
     eqspec: {
-      predict: { q: "3x + 1 = 3x + 4 : combien de solutions ?", choices: ["Une : x = 0", "Aucune", "Une infinité"], good: 1, why: "Quel que soit x, le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution." },
-      defis: ["Résous 2x + 3 = 2x + 5.", "Résous 3(x + 1) = 3x + 3.", "Résous 4x + 1 = x + 1 (attention : les x ne disparaissent pas)."],
+      predict: { q: "\\(3x + 1 = 3x + 4\\) : combien de solutions ?", choices: ["Une : \\(x = 0\\)", "Aucune", "Une infinité"], good: 1, why: "Quel que soit \\(x\\), le membre de droite vaut 3 de plus que celui de gauche : jamais égaux. Aucune solution." },
+      defis: ["Résous \\(2x + 3 = 2x + 5\\).", "Résous \\(3(x + 1) = 3x + 3\\).", "Résous \\(4x + 1 = x + 1\\) (attention : les \\(x\\) ne disparaissent pas)."],
       play: balance([[2, 3, 2, 5], [3, 3, 3, 3, "3(x + 1) = 3x + 3"], [4, 1, 1, 1, "4x + 1 = x + 1", "x = 0 : c'est une vraie solution, pas « aucune solution »."]]),
     },
     formule: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Les autres lettres se traitent comme des nombres. On défait les opérations qui entourent la lettre cherchée, de l'extérieur vers l'intérieur, en faisant la même opération des deux côtés.", exemple: ["\\(P = 4c\\), \\(c = \\frac{P}{4}\\).", "\\(v = \\frac{d}{t}\\), \\(vt = d\\), \\(t = \\frac{d}{v}\\).", "\\(A = \\frac{(B + b)h}{2}\\), \\(B + b = \\frac{2A}{h}\\), \\(B = \\frac{2A}{h} - b\\)."], piege: "Dans \\(A = \\frac{(B + b)h}{2}\\), on défait d'abord \\(: 2\\) et \\(\\cdot h\\), puis on soustrait \\(b\\) en dernier." },
-      predict: { q: "Dans v = d/t, pour isoler t, la première opération est…", choices: ["× t des deux côtés", "÷ v des deux côtés", "− d des deux côtés"], good: 0, why: "t est au dénominateur : on le fait remonter en multipliant par t, v · t = d ; puis on divise par v." },
-      defis: ["Isole c dans P = 4c.", "Isole t dans v = d/t.", "Isole B dans A = (B + b) · h / 2."],
+      predict: { q: "Dans \\(v = \\frac{d}{t}\\), pour isoler \\(t\\), la première opération est…", choices: ["× t des deux côtés", "÷ v des deux côtés", "− d des deux côtés"], good: 0, why: "\\(t\\) est au dénominateur : on le fait remonter en multipliant par \\(t\\), \\(v \\cdot t = d\\) ; puis on divise par \\(v\\)." },
+      defis: ["Isole \\(c\\) dans \\(P = 4c\\).", "Isole \\(t\\) dans \\(v = \\frac{d}{t}\\).", "Isole \\(B\\) dans \\(A = \\frac{(B + b) \\cdot h}{2}\\)."],
       play: chooser([
         [{ f: "P = 4c", ask: "Que fais-tu des deux côtés ?", ch: ["÷ 4", "− 4", "× 4"], good: 0, no: "c est multiplié par 4 : on défait une multiplication par une division." }, { f: "c = P/4", why: "On a défait « × 4 »." }],
         [{ f: "v = d/t", ask: "Première opération ?", ch: ["÷ t", "× t", "− d"], good: 1, no: "t est au dénominateur : on multiplie par t pour le faire remonter." }, { f: "v · t = d", ask: "Et maintenant ?", ch: ["÷ v", "× v", "− v"], good: 0, no: "t est multiplié par v : on divise par v." }, { f: "t = d/v", why: "On défait de l'extérieur vers l'intérieur." }],
@@ -158,7 +158,7 @@
     probeq: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["Trois entiers consécutifs de somme 48 : \\(n + (n + 1) + (n + 2) = 48\\), \\(n = 15\\).", "Somme 75 : \\(3n + 3 = 75\\), \\(n = 24\\) (24, 25, 26).", "Quatre consécutifs de somme 98 : \\(4n + 6 = 98\\), \\(n = 23\\)."], piege: "Écris ce que représente l'inconnue : ici \\(n\\) est le plus petit, celui du milieu est \\(n + 1\\)." },
-      predict: { q: "Trois entiers consécutifs ont pour somme 36. Le plus petit est…", choices: ["12", "11", "10"], good: 1, why: "n + (n + 1) + (n + 2) = 3n + 3 = 36, donc n = 11 : 11 + 12 + 13 = 36. 12 est celui du milieu." },
+      predict: { q: "Trois entiers consécutifs ont pour somme 36. Le plus petit est…", choices: ["12", "11", "10"], good: 1, why: "\\(n + (n + 1) + (n + 2) = 3n + 3 = 36\\), donc \\(n = 11\\) : \\(11 + 12 + 13 = 36\\). 12 est celui du milieu." },
       defis: ["Trouve trois entiers consécutifs de somme 48.", "Trouve trois entiers consécutifs de somme 75.", "Avec 4 nombres : trouve quatre entiers consécutifs de somme 98."],
       play(box, onWin) {
         let n = 10, k = 3, step = 0;
@@ -177,8 +177,8 @@
     eq2fact: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Méthode directe : \\(x^2 = a\\) a deux solutions \\(\\pm\\sqrt{a}\\) si \\(a > 0\\), une seule (0) si \\(a = 0\\), aucune si \\(a < 0\\). Pour les autres équations : on ramène tout à gauche (\\(\\ldots = 0\\)), on met en évidence et on annule chaque facteur.", exemple: ["\\(x^2 = 16\\), \\(x = 4\\) ou \\(x = -4\\).", "\\(x^2 = 3x\\), \\(x(x - 3) = 0\\) : \\(x = 0\\) ou \\(x = 3\\)."] },
-      predict: { q: "x² = 3x : combien de solutions ?", choices: ["Une : x = 3", "Deux : 0 et 3", "Aucune"], good: 1, why: "0² = 3 · 0 = 0 et 3² = 3 · 3 = 9 : deux solutions. Diviser par x aurait fait perdre x = 0." },
-      defis: ["Trouve un nombre x tel que x² = 3x.", "Trouves-en un autre !", "Mode x² = 16 : trouve la solution négative."],
+      predict: { q: "\\(x^2 = 3x\\) : combien de solutions ?", choices: ["Une : \\(x = 3\\)", "Deux : 0 et 3", "Aucune"], good: 1, why: "\\(0^2 = 3 \\cdot 0 = 0\\) et \\(3^2 = 3 \\cdot 3 = 9\\) : deux solutions. Diviser par \\(x\\) aurait fait perdre \\(x = 0\\)." },
+      defis: ["Trouve un nombre \\(x\\) tel que \\(x^2 = 3x\\).", "Trouves-en un autre !", "Mode \\(x^2 = 16\\) : trouve la solution négative."],
       /* 16.12 (enseignant, commentaire lecon-valnum) : valeur substituée en surbrillance (.sub-val), aussi dans eq2 */
       play: hunt({ start: 1, min: -6, max: 6, show: (x, st) => st < 2
         ? `<div class="act-out">Équation : x² = 3x<br>Membre de gauche : x² = (<span class="sub-val">${nb(x)}</span>)² = <b>${sq(x)}</b><br>Membre de droite : 3x = 3 · (<span class="sub-val">${nb(x)}</span>) = <b>${nb(3 * x)}</b><br>${x * x === 3 * x ? "<b>Égaux ✓</b>" : "Pas égaux"}</div>`
@@ -188,22 +188,22 @@
     eq2: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "\\(A \\cdot B = 0 \\iff A = 0\\) ou \\(B = 0\\). On écrit l'équation sous forme « produit \\(= 0\\) », puis on résout chaque facteur \\(= 0\\).", exemple: ["\\((x - 2)(x + 5) = 0\\) : \\(x = 2\\) ou \\(x = -5\\).", "\\((x - 2)(x + 5) = -6\\) : on développe d'abord, \\(x^2 + 3x - 4 = 0\\), puis \\((x + 4)(x - 1) = 0\\)."] },
-      predict: { q: "(x − 2)(x + 5) = 0. Une solution est…", choices: ["x = −2", "x = 2", "x = 5"], good: 1, why: "Si x = 2, le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est x = −5." },
-      defis: ["Trouve un x qui rend (x − 2)(x + 5) nul.", "Trouve l'autre.", "Trouve un x tel que (x − 2)(x + 5) = −6."],
+      predict: { q: "\\((x - 2)(x + 5) = 0\\). Une solution est…", choices: ["\\(x = -2\\)", "\\(x = 2\\)", "\\(x = 5\\)"], good: 1, why: "Si \\(x = 2\\), le premier facteur vaut 0, donc le produit vaut 0. L'autre solution est \\(x = -5\\)." },
+      defis: ["Trouve un \\(x\\) qui rend \\((x - 2)(x + 5)\\) nul.", "Trouve l'autre.", "Trouve un \\(x\\) tel que \\((x - 2)(x + 5) = -6\\)."],
       play: hunt({ start: 0, min: -8, max: 6, show: (x) => `<div class="act-out">(<span class="sub-val">${nb(x)}</span> − 2) · (<span class="sub-val">${nb(x)}</span> + 5) = ${nb(x - 2)} · ${nb(x + 5)} = <b>${nb((x - 2) * (x + 5))}</b></div>`,
         wins: [(x, s) => ((x - 2) * (x + 5) === 0 ? (s.add(x), "x = " + nb(x) + " : un facteur vaut 0, donc le produit aussi.") : null), (x, s) => ((x - 2) * (x + 5) === 0 && !s.has(x) ? "Les deux solutions : 2 et −5, une par facteur." : null), (x) => ((x - 2) * (x + 5) === -6 ? "x = " + nb(x) + " convient, mais ni x − 2 ni x + 5 ne vaut −6 : le produit nul ne marche qu'avec 0. Il faut développer : x² + 3x − 4 = 0, soit x = 1 ou x = −4." : null)] }),
     },
     eq2disc: {
       /* 24.11 : la formule des solutions, en défis courts */
-      plus: [{ d: "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.", ans: 6, ok: "x = (4 + 8) ÷ 2 = 6. Ici b = −4, donc −b = 4, et √64 = 8.", no: "−b = 4, √Δ = 8 et 2a = 2." },
-        { d: "Et la plus petite solution ?", ans: -2, ok: "x = (4 − 8) ÷ 2 = −2. Vérification : 4 + 8 − 12 = 0.", no: "Prends le signe − devant √Δ." }],
+      plus: [{ d: "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\). Avec \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\), tape la plus grande solution.", ans: 6, ok: "\\(x = (4 + 8) \\div 2 = 6\\). Ici \\(b = -4\\), donc \\(-b = 4\\), et \\(\\sqrt{64} = 8\\).", no: "\\(-b = 4\\), \\(\\sqrt{\\Delta} = 8\\) et \\(2a = 2\\)." },
+        { d: "Et la plus petite solution ?", ans: -2, ok: "\\(x = (4 - 8) \\div 2 = -2\\). Vérification : \\(4 + 8 - 12 = 0\\).", no: "Prends le signe − devant \\(\\sqrt{\\Delta}\\)." }],
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Pour \\(ax^2 + bx + c = 0\\), on calcule le discriminant \\(\\Delta = b^2 - 4ac\\). Si \\(\\Delta > 0\\) : deux solutions. Si \\(\\Delta = 0\\) : une solution. Si \\(\\Delta < 0\\) : aucune solution réelle (la parabole ne touche pas l'axe des x). Si \\(\\Delta \\ge 0\\), les solutions sont \\(x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\\).", exemple: ["\\(x^2 - 4x + c = 0\\) : \\(\\Delta = 16 - 4c\\).", "\\(c = 4\\) : \\(\\Delta = 0\\), une solution ; \\(c > 4\\) : aucune ; \\(c < 0\\) : deux.", "\\(x^2 - 4x - 12 = 0\\) : \\(\\Delta = 16 + 48 = 64\\), \\(x = \\frac{4 \\pm 8}{2}\\), donc \\(x = 6\\) ou \\(x = -2\\)."], piege: "Dans \\(\\Delta = b^2 - 4ac\\), \\(b^2\\) est toujours positif : avec \\(b = -4\\), \\(b^2 = 16\\)." },
-      predict: { q: "x² − 4x + c = 0. Si c devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des x. Δ = 16 − 4c devient négatif dès que c > 4." },
+      predict: { q: "\\(x^2 - 4x + c = 0\\). Si \\(c\\) devient très grand, le nombre de solutions…", choices: ["augmente", "devient 0", "reste 2"], good: 1, why: "La parabole monte : elle ne touche plus l'axe des \\(x\\). \\(\\Delta = 16 - 4c\\) devient négatif dès que \\(c > 4\\)." },
       /* 16.12 (/contenu curseurs ; « pas de curseur +/− qui fait tâtonner ») : c n'est plus réglé par − / + : on glisse la
          parabole y = x² − 4x + c vers le haut ou le bas par son sommet (c décale la courbe) ; on voit Δ et les points
          communs avec l'axe changer ensemble. */
-      defis: ["Glisse la parabole pour que l'équation ait exactement une solution.", "Glisse-la pour qu'elle n'en ait aucune.", "Place-la avec c négatif : combien de solutions ?"],
+      defis: ["Glisse la parabole pour que l'équation ait exactement une solution.", "Glisse-la pour qu'elle n'en ait aucune.", "Place-la avec \\(c\\) négatif : combien de solutions ?"],
       play: (() => {
         const gx = (x) => 160 + (x - 2) * 34, gy = (y) => 90 - y * 7;
         const o = { W: 320, H: 182, aria: "parabole y = x² − 4x + c à glisser par son sommet",
@@ -233,7 +233,7 @@
          exemples qui montrent chaque étape (équation, forme « … = 0 », factorisation, solution écartée) au lieu du seul résultat. */
       retiens: { regle: "Méthode en 4 étapes : <b>1.</b> choisis l'inconnue (ici la largeur \\(x\\)) ; <b>2.</b> traduis l'énoncé en équation (aire = largeur · longueur : \\(x(x + 3) = 40\\)) ; <b>3.</b> ramène à « … = 0 » et résous (factorisation ou \\(\\Delta\\)) ; <b>4.</b> garde seulement les solutions qui ont un sens : une longueur est positive.",
         exemple: ["Aire 40 : \\(x(x + 3) = 40\\), donc \\(x^2 + 3x - 40 = 0\\), soit \\((x - 5)(x + 8) = 0\\) : \\(x = 5\\) ou \\(x = -8\\). Une largeur est positive : \\(x = 5\\), le rectangle mesure 5 sur 8.", "Aire 70 : \\(x^2 + 3x - 70 = 0\\), soit \\((x - 7)(x + 10) = 0\\) : on garde \\(x = 7\\) (rectangle 7 sur 10) et on écarte \\(-10\\)."] },
-      predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "5 · 8 = 40. L'équation x(x + 3) = 40 a aussi la solution −8, qu'on écarte : une largeur est positive." },
+      predict: { q: "Un rectangle a une longueur égale à sa largeur + 3 et une aire de 40. Sa largeur est…", choices: ["5", "8", "10"], good: 0, why: "\\(5 \\cdot 8 = 40\\). L'équation \\(x(x + 3) = 40\\) a aussi la solution \\(-8\\), qu'on écarte : une largeur est positive." },
       defis: ["Trouve la largeur pour une aire de 40.", "Trouve la largeur pour une aire de 70.", "Et pour une aire de 28 ?"],
       /* 16.12 (/contenu curseurs) : la largeur n'est plus réglée par − / + : on tire le coin du rectangle (longueur = largeur + 3),
          son aire se lit en dessous ; puis une question « à toi » tapée (la solution écartée, un autre rectangle). */
@@ -259,20 +259,20 @@
     eq3: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "On ramène tout à gauche, on met en évidence \\(x\\), on factorise ce qui reste, puis on annule chaque facteur. Une équation de degré 3 a au plus trois solutions.", exemple: ["\\(x^3 - 4x = 0\\), \\(x(x - 2)(x + 2) = 0\\) : \\(-2\\), \\(0\\), \\(2\\).", "\\(x^3 - 9x = 0\\), \\(x(x - 3)(x + 3) = 0\\) : \\(-3\\), \\(0\\), \\(3\\)."] },
-      predict: { q: "x³ − 4x = 0 : combien de solutions au plus ?", choices: ["1", "2", "3"], good: 2, why: "x(x − 2)(x + 2) = 0 : trois facteurs, trois solutions : −2, 0 et 2." },
-      defis: ["Trouve une solution positive de x³ − 4x = 0.", "Trouve une solution négative.", "Trouve la troisième."],
+      predict: { q: "\\(x^3 - 4x = 0\\) : combien de solutions au plus ?", choices: ["1", "2", "3"], good: 2, why: "\\(x(x - 2)(x + 2) = 0\\) : trois facteurs, trois solutions : −2, 0 et 2." },
+      defis: ["Trouve une solution positive de \\(x^3 - 4x = 0\\).", "Trouve une solution négative.", "Trouve la troisième."],
       play: hunt({ start: 1, min: -4, max: 4, show: (x) => `<div class="act-out">${nb(x)}³ − 4 · ${nb(x)} = ${nb(x ** 3)} − ${nb(4 * x).replace("−", "(−") + (x < 0 ? ")" : "")} = <b>${nb(x ** 3 - 4 * x)}</b></div>`,
         wins: [(x) => (x > 0 && x ** 3 === 4 * x ? "x = 2 : 8 − 8 = 0." : null), (x) => (x < 0 && x ** 3 === 4 * x ? "x = −2 : −8 + 8 = 0." : null), (x) => (x === 0 ? "x = 0 : x(x − 2)(x + 2) = 0 a trois solutions." : null)] }),
     },
     bicarre: {
-      predict: { q: "x⁴ − 5x² + 4 = 0. Si l'on pose X = x², l'équation devient…", choices: ["X² − 5X + 4 = 0", "X⁴ − 5X + 4 = 0", "X − 5X + 4 = 0"], good: 0, why: "x⁴ = (x²)² = X². C'est une équation du 2e degré en X : X = 1 ou X = 4." },
-      defis: ["Trouve une solution x de x⁴ − 5x² + 4 = 0.", "Trouve une solution x de valeur absolue différente.", "Trouve les quatre solutions."],
+      predict: { q: "\\(x^4 - 5x^2 + 4 = 0\\). Si l'on pose \\(X = x^2\\), l'équation devient…", choices: ["\\(X^2 - 5X + 4 = 0\\)", "\\(X^4 - 5X + 4 = 0\\)", "\\(X - 5X + 4 = 0\\)"], good: 0, why: "\\(x^4 = (x^2)^2 = X^2\\). C'est une équation du 2e degré en \\(X\\) : \\(X = 1\\) ou \\(X = 4\\)." },
+      defis: ["Trouve une solution \\(x\\) de \\(x^4 - 5x^2 + 4 = 0\\).", "Trouve une solution x de valeur absolue différente.", "Trouve les quatre solutions."],
       play: hunt({ start: 0, min: -3, max: 3, show: (x) => `<div class="act-out">X = x² = <b>${sq(x)}</b><br>X² − 5X + 4 = ${sq(x * x)} − ${nb(5 * x * x)} + 4 = <b>${nb(x ** 4 - 5 * x * x + 4)}</b><br>${x ** 4 - 5 * x * x + 4 === 0 ? "<b>Solution ✓</b>" : "Pas une solution"}</div>`, note: "Chaque valeur de X positive donne deux x opposés.",
         wins: [(x, s) => (x ** 4 - 5 * x * x + 4 === 0 ? (s.add(x), "x = " + nb(x) + " : X = " + sq(x) + ".") : null), (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return [...s].some((u) => Math.abs(u) !== Math.abs(x)) && x ** 4 - 5 * x * x + 4 === 0 ? "Deux valeurs de X : 1 et 4." : null; }, (x, s) => { if (x ** 4 - 5 * x * x + 4 === 0) s.add(x); return s.size === 4 ? "Quatre solutions : −2, −1, 1, 2 (X = 1 et X = 4 en donnent deux chacune)." : null; }] }),
     },
     eqirr: {
-      predict: { q: "√(x + 3) = x − 3. En élevant au carré, on trouve x = 6 ou x = 1. Les deux conviennent-elles ?", choices: ["Oui", "Non, seulement 6", "Non, seulement 1"], good: 1, why: "Pour 1 : √4 = 2, mais x − 3 = −2. Une racine n'est jamais négative : 1 est une solution « parasite »." },
-      defis: ["Trouve x tel que √(x + 7) = x + 1.", "Trouve un x tel que les carrés soient égaux mais pas les deux membres.", "Trouve x tel que √(x + 7) = 4."],
+      predict: { q: "\\(\\sqrt{x + 3} = x - 3\\). En élevant au carré, on trouve \\(x = 6\\) ou \\(x = 1\\). Les deux conviennent-elles ?", choices: ["Oui", "Non, seulement 6", "Non, seulement 1"], good: 1, why: "Pour 1 : \\(\\sqrt{4} = 2\\), mais \\(x - 3 = -2\\). Une racine n'est jamais négative : 1 est une solution « parasite »." },
+      defis: ["Trouve \\(x\\) tel que \\(\\sqrt{x + 7} = x + 1\\).", "Trouve un \\(x\\) tel que les carrés soient égaux mais pas les deux membres.", "Trouve \\(x\\) tel que \\(\\sqrt{x + 7} = 4\\)."],
       play: hunt({ start: 0, min: -7, max: 12, show: (x) => `<div class="act-out">Membre de gauche : √(x + 7) = <b>${nb(+Math.sqrt(x + 7).toFixed(3))}</b><br>Membre de droite : x + 1 = <b>${nb(x + 1)}</b><br><span class="small muted">Au carré, à gauche : x + 7 = ${nb(x + 7)}<br>Au carré, à droite : (x + 1)² = ${sq(x + 1)}</span></div>`,
         wins: [(x) => (Math.sqrt(x + 7) === x + 1 ? "x = 2 : √9 = 3 = 2 + 1." : null), (x) => (x + 7 === (x + 1) ** 2 && Math.sqrt(x + 7) !== x + 1 ? "x = −3 : 4 = 4 au carré, mais √4 = 2 ≠ −2. Le carré a « oublié » le signe : on vérifie toujours." : null), (x) => (Math.sqrt(x + 7) === 4 ? "x = 9 : x + 7 = 16." : null)] }),
     },

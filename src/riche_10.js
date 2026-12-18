@@ -1844,7 +1844,7 @@
   const parenDroite = () => { let a, b, d, x, c; do { a = R.int(2, 5); b = R.int(1, 6); d = R.int(1, 4); x = pk([-4, -3, -2, 2, 3, 4, 5, 6, 7]); c = a * (x - b) + d * x; } while (c <= 0);
     return Qv("Résous : " + M(a + "(x - " + b + ") = " + c + " - " + (d === 1 ? "" : d) + "x"), x, M(a + "x - " + a * b + " = " + c + " - " + (d === 1 ? "" : d) + "x") + " ; " + M((a + d) + "x = " + (c + a * b)) + " ; " + M("x = " + x) + ".",
       { ctx: "paren-droite", guide: [tGX("Développe le membre de gauche :", a + "*x-" + a * b, M(a + "x - " + a * b) + "."), GS("Regroupe les " + M("x") + " à gauche et les nombres à droite. Coefficient de " + M("x") + " ?", a + d, M(a + " + " + d + " = " + (a + d)) + " : " + M((a + d) + "x = " + c + " + " + a * b + " = " + (c + a * b)) + "."), GS(M("x") + " = ?", x, M("x = " + (c + a * b) + " \\div " + (a + d) + " = " + x) + ".")],
-        traps: [TR(r6((c + b) / (a + d)), "Tu n'as multiplié que le x : le facteur " + a + " multiplie aussi le " + b + "."), TR(r6((c + a * b) / (a - d)), "Pour faire passer " + M("-" + (d === 1 ? "" : d) + "x") + " à gauche, on l'ajoute des deux côtés.")] }); };
+        traps: [TR(r6((c + b) / (a + d)), "Tu n'as multiplié que le \\(x\\) : le facteur " + M(a) + " multiplie aussi le " + M(b) + "."), TR(r6((c + a * b) / (a - d)), "Pour faire passer " + M("-" + (d === 1 ? "" : d) + "x") + " à gauche, on l'ajoute des deux côtés.")] }); };
   const tiersMoitie = () => { const [p, q, wp, wq] = pk([[3, 2, "tiers", "moitié"], [4, 3, "quart", "tiers"], [4, 2, "quart", "moitié"], [5, 4, "cinquième", "quart"], [6, 3, "sixième", "tiers"]]), a = R.int(2, 9), x = (a * p * q) / (p - q);
     if (x !== Math.round(x) || x > 400) return null;
     return Qv("Si l'on ajoute " + a + " au " + wp + " d'un nombre, on obtient " + (wq === "moitié" ? "la " : "le ") + wq + " de ce nombre. Quel est ce nombre ?", x,
@@ -1897,7 +1897,7 @@
   const pct = (v) => M(D(v) + "\\,\\%");
   const sc10 = (n) => "1\\,:\\," + D(n);
   // ---- prop (10FA3.05) ----
-  const PROP_OUI = [["Le prix payé pour des pommes à 3,20 CHF le kilo et la masse de pommes achetée.", "prix au kilo constant"], ["La distance parcourue par un train qui roule à 80 km/h et la durée du trajet.", "vitesse constante"], ["Le périmètre d'un carré et la longueur de son côté.", "P = 4c"], ["La quantité de farine et le nombre de crêpes, pour une même recette.", "même recette"], ["Le nombre de litres d'essence et le prix payé, à 1,85 CHF le litre.", "prix au litre constant"]];
+  const PROP_OUI = [["Le prix payé pour des pommes à 3,20 CHF le kilo et la masse de pommes achetée.", "prix au kilo constant"], ["La distance parcourue par un train qui roule à 80 km/h et la durée du trajet.", "vitesse constante"], ["Le périmètre d'un carré et la longueur de son côté.", "\\(P = 4c\\)"], ["La quantité de farine et le nombre de crêpes, pour une même recette.", "même recette"], ["Le nombre de litres d'essence et le prix payé, à 1,85 CHF le litre.", "prix au litre constant"]];
   const PROP_NON = [["L'aire d'un carré et la longueur de son côté.", "Si le côté double, l'aire est multipliée par 4 (et non par 2)."], ["Le prix d'une course de taxi (6 CHF de prise en charge, puis 2,50 CHF par km) et la distance parcourue.", "La prise en charge fixe empêche la proportionnalité : 0 km ne coûte pas 0 CHF."], ["La taille d'un enfant et son âge.", "La taille ne double pas quand l'âge double."], ["La durée d'un morceau de musique et le nombre de musiciens qui le jouent.", "Le morceau dure le même temps, quel que soit le nombre de musiciens."], ["Le prix d'un abonnement à 30 CHF par mois (appels illimités) et la durée des appels.", "Le prix ne dépend pas de la durée des appels."], ["La température de l'eau et l'heure de la journée.", "Aucun coefficient constant ne relie ces deux grandeurs."]];
   const propReco = () => { const o = pk(PROP_OUI), ns = shf(PROP_NON.slice()).slice(0, 3);
     return QC("Laquelle de ces situations est une situation de proportionnalité ?", [[o[0], ""]].concat(ns.map((x) => [x[0], x[1]])), "Une situation de proportionnalité : quand une grandeur est multipliée par un nombre, l'autre est multipliée par le même nombre (" + o[1] + ").", "reco"); };
@@ -2070,8 +2070,8 @@
       "Coefficient : " + M(D(r6(xs[(i + 1) % 4 || 1] * k)) + " : " + D(xs[(i + 1) % 4 || 1]) + " = " + D(k)) + ". " + (inv ? M(D(r6(xs[i] * k)) + " : " + D(k) + " = " + D(v)) : M(D(xs[i]) + " \\cdot " + D(k) + " = " + D(v))) + ".",
       { ctx: "tab-prop", guide: [GS("Coefficient de proportionnalité (2e ligne : 1re ligne) ?", k, M(D(k)) + "."), GS("Nombre qui manque ?", v, (inv ? M(D(r6(xs[i] * k)) + " : " + D(k) + " = " + D(v)) : M(D(xs[i]) + " \\cdot " + D(k) + " = " + D(v))) + ".")],
         traps: [TR(inv ? r6(xs[i] * k * k) : r6(xs[i] / k), inv ? "Pour remonter de la 2e ligne à la 1re, on DIVISE par le coefficient." : "De la 1re ligne à la 2e, on MULTIPLIE par le coefficient.")] }); };
-  const VRAI_P = [["Une droite qui passe par l'origine représente une situation de proportionnalité.", "droite par l'origine"], ["À vitesse constante, la distance parcourue est proportionnelle à la durée.", "d = v · t"], ["Le périmètre d'un cercle est proportionnel à son rayon.", "P = 2πr"]];
-  const FAUX_P = [["L'aire d'un disque est proportionnelle à son rayon.", "L'aire est proportionnelle au CARRÉ du rayon : rayon doublé, aire × 4."], ["Toute droite représente une situation de proportionnalité.", "Une droite qui ne passe pas par l'origine représente une fonction affine, pas une proportionnalité."], ["Le prix d'une course de taxi avec prise en charge est proportionnel à la distance.", "La prise en charge fixe : 0 km ne coûte pas 0 CHF."], ["Si x augmente de 2, y augmente de 2 : c'est donc une situation de proportionnalité.", "Ajouter le même nombre ne suffit pas (ex. y = x + 3) : il faut MULTIPLIER par le même nombre."], ["Une courbe qui passe par l'origine représente toujours une situation de proportionnalité.", "Il faut une DROITE qui passe par l'origine (la courbe de y = x² passe par l'origine)."]];
+  const VRAI_P = [["Une droite qui passe par l'origine représente une situation de proportionnalité.", "droite par l'origine"], ["À vitesse constante, la distance parcourue est proportionnelle à la durée.", "\\(d = v \\cdot t\\)"], ["Le périmètre d'un cercle est proportionnel à son rayon.", "\\(P = 2\\pi r\\)"]];
+  const FAUX_P = [["L'aire d'un disque est proportionnelle à son rayon.", "L'aire est proportionnelle au CARRÉ du rayon : rayon doublé, aire × 4."], ["Toute droite représente une situation de proportionnalité.", "Une droite qui ne passe pas par l'origine représente une fonction affine, pas une proportionnalité."], ["Le prix d'une course de taxi avec prise en charge est proportionnel à la distance.", "La prise en charge fixe : 0 km ne coûte pas 0 CHF."], ["Si x augmente de 2, y augmente de 2 : c'est donc une situation de proportionnalité.", "Ajouter le même nombre ne suffit pas (ex. y = x + 3) : il faut MULTIPLIER par le même nombre."], ["Une courbe qui passe par l'origine représente toujours une situation de proportionnalité.", "Il faut une DROITE qui passe par l'origine (la courbe de \\(y = x^2\\) passe par l'origine)."]];
   const vraiProp = () => { const t = pk(VRAI_P), fs = shf(FAUX_P.slice()).slice(0, 3);
     return QC("Laquelle de ces affirmations est vraie ?", [[t[0], ""]].concat(fs.map((x) => [x[0], x[1]])), "Vraie : « " + t[0] + " » (" + t[1] + ").", "vrai-prop"); };
   add("fctlec", 1, [old("fctlec", 1, ["lire-image"]), old("fctlec", 1, ["lire-max"]), old("fctlec", 1, ["duree-hausse"]), old("fctlec", 2, ["reco-tableau"]), tabProp(1)]);
@@ -2728,7 +2728,7 @@
     return V("trap-base", "Un champ a la forme d'un trapèze d'aire " + M(D(A) + "\\ \\text{m}^2") + ". Ses côtés parallèles sont distants de " + M(h) + " m et le plus long mesure " + M(B0) + " m. Combien mesure l'autre côté parallèle (en m) ?", b,
       M("A = (B + b) \\cdot h : 2") + ", donc " + M("B + b = 2 \\cdot " + D(A) + " : " + h + " = " + (B0 + b)) + " et " + M("b = " + (B0 + b) + " - " + B0 + " = " + b) + " m.",
       [GS("Double de l'aire (m²) ?", r6(2 * A), M(D(r6(2 * A)))+ "."), GS("Somme des deux côtés parallèles (m) ?", B0 + b, M(D(r6(2 * A)) + " : " + h + " = " + (B0 + b)) + "."), GS("Petit côté parallèle (m) ?", b, M((B0 + b) + " - " + B0 + " = " + b) + ".")],
-      [TR(r6(A / h - B0), "Aire = (B + b) · h ÷ 2 : double d'abord l'aire."), TR(B0 + b, "C'est la somme des deux côtés parallèles."), TR(r6(2 * A / h), "Enlève encore le grand côté.")]); };
+      [TR(r6(A / h - B0), "Aire \\(= \\frac{(B + b) \\cdot h}{2}\\) : double d'abord l'aire."), TR(B0 + b, "C'est la somme des deux côtés parallèles."), TR(r6(2 * A / h), "Enlève encore le grand côté.")]); };
   set("grandmanq", 3, [B("grandmanq", 3, /parallélogramme de base/, "para-meme-aire"), B("grandmanq", 3, /triangle de base/, "tri-meme-aire"), B("grandmanq", 2, /trapèze/, "trap-haut"), rectPerim(true), rAire, rt(trapBaseN3)]);
   tech("grandmanq", 1, "trap-base");
 
@@ -2970,7 +2970,7 @@
     return QE("Un pavé droit a un volume de " + M(K + "x^3y") + " cm³. Sa base est un rectangle de " + M(a + "x") + " cm sur " + M(b + "x") + " cm. Exprime sa hauteur par un monôme.", c + "*x*y",
       "Plan : aire de la base, puis hauteur = volume ÷ aire de la base. Base : " + M(a + "x \\cdot " + b + "x = " + a * b + "x^2") + " ; hauteur : le monôme qui, multiplié par " + M(a * b + "x^2") + ", donne " + M(K + "x^3y") + " : " + M(c + "xy") + " (contrôle : " + M(a * b + "x^2 \\cdot " + c + "xy = " + K + "x^3y") + ").",
       { ctx: "mono-hauteur", guide: [tGX("Plan : aire de la base (monôme réduit) :", a * b + "*x^2", M(a * b + "x^2") + ".", "reduced"), GS("Coefficient de la hauteur ?", c, M(K + " \\div " + a * b + " = " + c) + "."), tGX("Hauteur :", c + "*x*y", M(c + "xy") + ".", "reduced")],
-        traps: [tTX((K - a * b) + "*x*y", "On divise le volume par l'aire de la base ; on ne soustrait pas."), tTX(c + "*x^2*y", "Exposant de x : 3 − 2 = 1."), tTX(c * a + "*x*y", "Divise par l'aire de toute la base (" + a + "x · " + b + "x).")] }); };
+        traps: [tTX((K - a * b) + "*x*y", "On divise le volume par l'aire de la base ; on ne soustrait pas."), tTX(c + "*x^2*y", "Exposant de x : 3 − 2 = 1."), tTX(c * a + "*x*y", "Divise par l'aire de toute la base (" + M(a + "x \\cdot " + b + "x") + ").")] }); };
   const cubeMono = () => { const k = R.int(2, 6), l = pk(["a", "x", "y"]), vol = R.rand() < 0.4;
     return vol ? QE("Un cube a une arête de " + M(k + l) + " cm. Exprime son volume par un monôme.", k ** 3 + "*" + l + "^3", "Plan : volume = arête · arête · arête. " + M("(" + k + l + ")^3 = " + k + l + " \\cdot " + k + l + " \\cdot " + k + l + " = " + k ** 3 + l + "^3") + " (cm³).",
         { ctx: "cube-mono", guide: [GS("Plan : volume = arête³. Coefficient : " + M(k + "^3") + " = ?", k ** 3, M(k ** 3) + "."), tGX("Volume :", k ** 3 + "*" + l + "^3", M(k ** 3 + l + "^3") + ".", "reduced")], traps: [tTX(k + "*" + l + "^3", "Tu n'as mis au cube que la lettre : le coefficient aussi est au cube."), tTX(3 * k + "*" + l + "^3", "Au cube : on multiplie " + k + " par lui-même trois fois.")] })
@@ -3126,13 +3126,13 @@
     return Hn(V("deux-carres", "L'aire d'un carré de côté " + M("x") + " (en m) est " + M("f(x) = x^2") + ". Un deuxième carré a un côté " + (k === 2 ? "deux" : "trois") + " fois plus long. Son aire dépasse celle du premier de " + M(D0) + " m². Quel est le côté du premier carré (en m) ?", x,
       "Plan : l'aire du grand carré est " + M("(" + k + "x)^2 = " + k * k + "x^2") + " ; l'écart vaut " + M(k * k - 1 + "x^2 = " + D0) + ", donc " + M("x^2 = " + x * x) + " et " + M("x = " + x) + " m.",
       [GS("L'aire du grand carré vaut combien de fois " + M("x^2") + " ?", k * k, M("(" + k + "x)^2 = " + k * k + "x^2") + "."), GS("Donc " + M(k * k - 1 + "x^2 = " + D0) + " : " + M("x^2") + " = ?", x * x, M(D0 + " \\div " + (k * k - 1) + " = " + x * x) + "."), GS("Côté " + M("x") + " (en m) ?", x, M("\\sqrt{" + x * x + "} = " + x) + ".")],
-      [TR(x * x, "C'est x² ; on demande le côté x."), TR(r6(D0 / (k - 1)), "Tu as multiplié l'aire par " + k + ", comme le côté : l'aire d'un carré augmente davantage (le côté est au carré)."), TR(k * x, "C'est le côté du grand carré.")]),
+      [TR(x * x, "C'est \\(x^2\\) ; on demande le côté \\(x\\)."), TR(r6(D0 / (k - 1)), "Tu as multiplié l'aire par " + k + ", comme le côté : l'aire d'un carré augmente davantage (le côté est au carré)."), TR(k * x, "C'est le côté du grand carré.")]),
       "Écris l'aire du grand carré avec x : son côté vaut " + k + "x."); };
   const chuteDeux = () => { const t1 = pk([3, 4, 5]), t2 = R.int(1, t1 - 1), d1 = 5 * t1 * t1, d2 = 5 * t2 * t2, df = d1 - d2;
     return Hn(V("chute-deux", "Un caillou lâché sans vitesse tombe de " + M("d = 5t^2") + " mètres en " + M("t") + " secondes. Lâché du haut d'un pont, il touche l'eau au bout de " + M(t1) + " s. On le lâche ensuite d'une fenêtre de la pile du pont, " + M(df) + " m plus bas. Au bout de combien de secondes touche-t-il l'eau ?", t2,
       "Plan : hauteur du pont, hauteur de la fenêtre, puis la durée. Pont : " + M("5 \\cdot " + t1 + "^2 = " + d1) + " m ; fenêtre : " + M(d1 + " - " + df + " = " + d2) + " m ; " + M("5t^2 = " + d2) + ", " + M("t^2 = " + t2 * t2) + ", " + M("t = " + t2) + " s.",
       [GS("Hauteur du pont au-dessus de l'eau (en m) ?", d1, M("5 \\cdot " + t1 + "^2 = " + d1) + " m."), GS("Hauteur de la fenêtre au-dessus de l'eau (en m) ?", d2, M(d1 + " - " + df + " = " + d2) + " m."), GS("Durée de la chute (en s) ?", t2, M("5t^2 = " + d2) + ", " + M("t^2 = " + t2 * t2) + ", " + M("t = " + t2) + ".")],
-      [TR(t2 * t2, "C'est t² ; prends encore la racine."), TR(r6(Math.sqrt(df / 5)), "C'est la durée pour tomber de " + df + " m ; la fenêtre est à " + d2 + " m de l'eau."), TR(r6((t1 * d2) / d1), "Le temps n'est pas proportionnel à la hauteur : passe par d = 5t².")]),
+      [TR(t2 * t2, "C'est \\(t^2\\) ; prends encore la racine."), TR(r6(Math.sqrt(df / 5)), "C'est la durée pour tomber de " + df + " m ; la fenêtre est à " + d2 + " m de l'eau."), TR(r6((t1 * d2) / d1), "Le temps n'est pas proportionnel à la hauteur : passe par \\(d = 5t^2\\).")]),
       "La hauteur du pont se calcule avec la durée de la première chute."); };
   // ---------- 17.12 soir (/contenu, attributs 10e lus) : vrais N3 pour les 6 notions à moins de 3 (racenc, vitesse, distrib, eqfrac, fracmul, repere) ----------
   /* 1re étape = un plan (choix parmi trois, modèle ordgr du 17.12) ; puis les calculs ; pièges nommés sans donner la réponse ; pas de figure. */
@@ -3393,15 +3393,15 @@ indicesForme("affine", {
   "temperature": "Les deux correspondances données sont deux points de la droite : calcule d'abord la pente.",
 }, { seul: 10 });
 indicesForme("fctlec", {
-  "coef-point": "La droite passe par l'origine : le coefficient est y ÷ x pour le point donné.",
+  "coef-point": "La droite passe par l'origine : le coefficient est \\(y \\div x\\) pour le point donné.",
   "duree-hausse": "Repère sur le graphique les intervalles où la courbe monte, puis additionne leurs durées.",
   "lire-image": "Repère la valeur sur l'axe horizontal, monte jusqu'à la courbe, puis lis sur l'axe vertical.",
   "lire-max": "Cherche le point le plus haut de la courbe, puis lis son abscisse.",
   "reco-critere": "Une situation de proportionnalité est représentée par des points alignés : sur quelle sorte de droite ?",
-  "reco-tableau": "Calcule y ÷ x pour chaque colonne : est-ce toujours le même nombre ?",
-  "coef-graphe": "Lis un point de la droite bien placé sur le quadrillage : le coefficient est y ÷ x.",
+  "reco-tableau": "Calcule \\(y \\div x\\) pour chaque colonne : est-ce toujours le même nombre ?",
+  "coef-graphe": "Lis un point de la droite bien placé sur le quadrillage : le coefficient est \\(y \\div x\\).",
   "difference": "Lis les deux valeurs aux instants demandés, puis calcule leur écart.",
-  "reco-points": "Calcule y ÷ x pour chaque point : est-ce toujours le même nombre ?",
+  "reco-points": "Calcule \\(y \\div x\\) pour chaque point : est-ce toujours le même nombre ?",
   "reco-situation": "Pour 0 séance, le prix est-il 0 ? Si non, ce n'est pas une proportionnalité.",
   "tab-prop": "Trouve le coefficient avec une colonne complète, puis applique-le à la case qui manque.",
   "vrai-prop": "Teste chaque affirmation sur un exemple : si on double une grandeur, l'autre double-t-elle ?",
@@ -3427,11 +3427,11 @@ indicesForme("litconv", {
   "court-signes": "Multiplier par un nombre négatif : écris le nombre (avec son signe) devant la lettre.",
   "equiv-aire": "Aire d'un rectangle = longueur × largeur : développe ce produit.",
   "equiv-deuxsimples": "Développe chaque parenthèse avec le signe de son facteur, puis réduis.",
-  "equiv-reduire": "x · x s'écrit x² ; on ne peut regrouper que les termes de même forme.",
+  "equiv-reduire": "\\(x \\cdot x\\) s'écrit \\(x^2\\) ; on ne peut regrouper que les termes de même forme.",
   "interp-inverse": "Remplace P par le prix payé : il reste une équation à résoudre.",
   "interp-lettre": "Le nombre qui multiplie la lettre est le prix d'une unité : la lettre compte combien d'unités ?",
   "interp-sit": "Lis l'expression terme par terme : combien d'entrées ? et le nombre seul ?",
-  "moins-carre": "Dans −x², le carré porte seulement sur x : calcule d'abord le carré.",
+  "moins-carre": "Dans \\(-x^2\\), le carré porte seulement sur \\(x\\) : calcule d'abord le carré.",
   "compte-equiv": "Réduis chaque expression proposée, puis compare-la à l'expression de départ réduite.",
   "conv-pieges": "Calcule chaque terme séparément : dans −x², le carré porte sur x seul ; dans (4x)², sur tout le produit.",
   "equiv-trou": "Développe le membre de gauche, puis compare avec le membre de droite : que manque-t-il ?",

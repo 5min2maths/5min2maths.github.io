@@ -485,7 +485,7 @@
           ["Écarts de coordonnées au carré, additionnés : " + M("AB^2 = (x_B - x_A)^2 + (y_B - y_A)^2") + ".", "Compare le plus grand des trois carrés avec la somme des deux autres."],
           "a) " + M(ab) + " ; b) " + M(bc) + " ; c) " + M(ac) + " ; d) " + M(S[0] + " + " + S[1] + " = " + (S[0] + S[1]) + (rect ? " = " : " \\neq ") + S[2]) + " : " + (rect ? "oui, rectangle (réciproque de Pythagore)" : "non, pas rectangle") + "."), { ctx: cx[0] }); },
       () => { const n = R.int(2, 7), a = n * n - 1, b = 2 * n, c = n * n + 1;
-        return Object.assign(P("Les côtés d'un triangle mesurent " + M("n^2 - 1") + ", " + M("2n") + " et " + M("n^2 + 1") + " (n entier, n ≥ 2). On prend " + M("n = " + n) + ".", [["a) Le plus grand côté", c], ["b) (n² − 1)² + (2n)² pour n = " + n, a * a + b * b], ["c) (n² + 1)² pour n = " + n, c * c]],
+        return Object.assign(P("Les côtés d'un triangle mesurent " + M("n^2 - 1") + ", " + M("2n") + " et " + M("n^2 + 1") + " (" + M("n") + " entier, " + M("n \\ge 2") + "). On prend " + M("n = " + n) + ".", [["a) Le plus grand côté", c], ["b) " + M("(n^2 - 1)^2 + (2n)^2") + " pour " + M("n = " + n), a * a + b * b], ["c) " + M("(n^2 + 1)^2") + " pour " + M("n = " + n), c * c]],
           ["Remplace n par " + n + ".", "Ces triangles sont toujours rectangles : vérifie en développant."], "a) " + M(c) + " ; b) " + M(a + "^2 + " + b + "^2 = " + a * a + " + " + b * b + " = " + (a * a + b * b)) + " ; c) " + M(c + "^2 = " + c * c) + " : égalité, le triangle est rectangle."), { ctx: "formule" }); },
       () => { const [p, q, s] = pk(TRIP.filter((t) => t[2] <= 25)), ks = [5, 10, 20].filter((z) => s * z <= 250 && Math.min(p, q) * z >= 30), k = ks.length ? pk(ks) : 10, a = p * k, b = q * k, d = s * k + pk([0, 0, -2, -1, 1, 2, 3]), ok = a * a + b * b === d * d ? 1 : 0, obj = pk([["Un menuisier vérifie un cadre de fenêtre", "cm"], ["Une maçonne vérifie l'angle d'une dalle", "cm"], ["Un jardinier vérifie le coin d'une plate-bande", "cm"]]);
         return Object.assign(P(obj[0] + " : deux côtés mesurent " + M(a) + " " + obj[1] + " et " + M(b) + " " + obj[1] + ", et la diagonale mesure " + M(d) + " " + obj[1] + ".", [["a) Somme des carrés des deux côtés", a * a + b * b], ["b) Carré de la diagonale", d * d], ["c) L'angle est-il droit ? Tape 1 pour oui, 0 pour non.", ok]],
@@ -575,7 +575,7 @@
   }
   Object.assign(HINTS_EXTRA, {
     pyth: "Repère l'hypoténuse (en face de l'angle droit). Hypoténuse² = somme des carrés des cathètes ; pour une cathète, on soustrait.",
-    pythfig: "Cherche le triangle rectangle caché : diagonale d'un rectangle, hauteur d'un triangle isocèle (demi-base), diagonale d'un pavé (a² + b² + c²), hauteur d'une pyramide.",
+    pythfig: "Cherche le triangle rectangle caché : diagonale d'un rectangle, hauteur d'un triangle isocèle (demi-base), diagonale d'un pavé (\\(a^2 + b^2 + c^2\\)), hauteur d'une pyramide.",
     pythrec: "Compare le carré du plus grand côté avec la somme des carrés des deux autres : égalité → rectangle ; sinon, pas rectangle.",
     vol: "Prisme et cylindre : V = aire de la base × hauteur. 1 L = 1 dm³ = 1000 cm³, 1 cL = 10 cm³.",
     volcone: "Pyramide et cône : V = ⅓ · aire de la base · hauteur. Boule : V = ⁴⁄₃ π r³ ; sphère : A = 4 π r². Agrandissement de rapport k : les aires sont multipliées par k², les volumes par k³.", /* 04.12 : phrase des agrandissements (hintFit garde celle de la question) */
@@ -691,10 +691,10 @@ indicesForme("volmanq", {
   "cyl": "Volume = aire de la base fois hauteur : calcule l'aire du disque (garde π), puis cherche la hauteur.",
   "base-donnee": "Volume = aire de la base fois hauteur : la hauteur est ce qui multiplie l'aire de base pour donner le volume.",
   "isoler": "h est multiplié par π r² : pour l'isoler, divise les deux membres par π r².",
-  "cone": "Écris la formule du volume du cône avec les valeurs connues, puis isole r².",
+  "cone": "Écris la formule du volume du cône avec les valeurs connues, puis isole \\(r^2\\).",
   "pyr": "Calcule l'aire de la base, puis écris la formule du volume de la pyramide et isole la hauteur.",
   "boite": "Convertis d'abord le volume en cm³ (1 L = 1000 cm³), puis divise par l'aire de la base.",
-  "boule": "Écris la formule du volume de la boule avec la valeur connue, puis isole r³.",
+  "boule": "Écris la formule du volume de la boule avec la valeur connue, puis isole \\(r^3\\).",
   "isoler-r": "Isole d'abord r² (divise par π h), puis prends la racine carrée.",
   "cuve-eau": "Convertis d'abord le volume d'eau en m³ (1 m³ = 1000 L), puis divise par l'aire de la base.",
   "entonnoir": "On donne le diamètre : prends le rayon, puis écris la formule du volume du cône et isole la hauteur.",

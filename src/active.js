@@ -358,7 +358,9 @@ function actPrep0(A) {
 }
 
 // Message d'aide sous une manipulation (sans valider le défi).
-function $hint(box, t) { let el = box.querySelector(".act-hint"); if (!el) { el = document.createElement("div"); el.className = "small act-hint"; box.appendChild(el); } el.textContent = t; }
+/* 17.12 (« belles maths partout ») : un coup de pouce qui contient une formule \( \) est mis en forme (avant, le TeX restait visible :
+   PRIO11_PLUS, questions ajoutées des leçons actives). Le texte reste posé par textContent (aucun HTML interprété). */
+function $hint(box, t) { let el = box.querySelector(".act-hint"); if (!el) { el = document.createElement("div"); el.className = "small act-hint"; box.appendChild(el); } el.textContent = t; if (/\\\(/.test(String(t)) && typeof typeset === "function") typeset(el); }
 
 // Écran de leçon active. cont : suite de la séance.
 // « Retiens » propre à la leçon active (24.11, règle du 15.11 : n'afficher que ce que les défis ont présenté, avec le

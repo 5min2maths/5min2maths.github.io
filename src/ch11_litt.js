@@ -66,7 +66,7 @@
       () => { const c = pk([["le nombre entier qui suit n", "n+1", "n + 1", "n*1"], ["le nombre pair qui suit 2n", "2*n+2", "2n + 2", "2*n+1"], ["la somme de trois nombres entiers consécutifs, le plus petit étant n", "3*n+3", "n + (n + 1) + (n + 2) = 3n + 3", "3*n"], ["le nombre impair qui suit 2n + 1", "2*n+3", "2n + 3", "2*n+2"], ["le produit d'un nombre entier n et de son successeur", "n*(n+1)", "n(n + 1)", "n+n+1"]]);
         const som = /^la somme/.test(c[0]); /* 03.12 (commentaire litelab-2-xgl) : au niveau 2, la somme est demandée sous forme réduite (calcul non accepté) */
         return Qx("Avec " + M("n") + " un nombre entier, écris " + (som ? "sous forme réduite " : "") + c[0].replace(/ (n|2n|2n \+ 1)( |$)/g, " \\($1\\)$2") + ".", c[1], M(c[2]) + ".",
-          { ...(som ? red : {}), ctx: "entiers", guide: [GX("Écris l'expression (essaie avec n = 5 pour vérifier).", c[1], M(c[2]) + ".")], traps: [TX(c[3], "Essaie avec n = 5 : ton expression ne donne pas le bon nombre.")] }); },
+          { ...(som ? red : {}), ctx: "entiers", guide: [GX("Écris l'expression (essaie avec " + M("n = 5") + " pour vérifier).", c[1], M(c[2]) + ".")], traps: [TX(c[3], "Essaie avec " + M("n = 5") + " : ton expression ne donne pas le bon nombre.")] }); },
       () => { const k = R.int(2, 9), w = pk(["x", "a"]), P = norm([[4, { [w]: 1 }], [2 * k, {}]]);
         return Qx("Un rectangle a une largeur " + M(w) + " et une longueur " + M(w + " + " + k) + ". Écris son périmètre sous forme réduite.", P, M("2 \\cdot " + w + " + 2(" + w + " + " + k + ") = " + tex(P)) + ".",
           { ...red, ctx: "perim", fig: FIG.rectFig(9, 5, w + " + " + k, w), guide: [GX("Additionne les quatre côtés : " + M(w + " + " + w + " + (" + w + " + " + k + ") + (" + w + " + " + k + ")") + ". Réduis.", P, M(tex(P)) + ".", "reduced")],
@@ -574,8 +574,8 @@
   const Pb = (q, parts, hints, sol, fig) => ({ fig, q, parts: parts.map(([label, value]) => ({ label, spec: { kind: "value", value } })), hints, sol });
   const PROBS = {
     litelab: [() => { const k = R.int(2, 6), x = R.int(3, 8), P = 4 * k + 2 * k; const per = 4 * R.int(k + 2, 12) + 2 * k, xs = (per - 2 * k) / 4;
-      return Pb("Un rectangle a une largeur de " + M("x") + " cm et une longueur de " + M("(x + " + k + ")") + " cm.", /* 15.12 (lecture du 14.12, n° 6) : « x + 3 cm » se lisait x + (3 cm) */ [["a) Périmètre pour x = " + x + " (cm)", 4 * x + 2 * k], ["b) Aire pour x = " + x + " (cm²)", x * (x + k)], ["c) Valeur de x pour un périmètre de " + per + " cm", xs]],
-        ["Périmètre : 4x + " + 2 * k + " ; aire : x(x + " + k + ").", "c) Résous 4x + " + 2 * k + " = " + per + "."], "a) " + M("4 \\cdot " + x + " + " + 2 * k + " = " + (4 * x + 2 * k)) + " cm. b) " + M(x + " \\cdot " + (x + k) + " = " + x * (x + k)) + " cm². c) Périmètre " + M("2x + 2(x + " + k + ") = 4x + " + 2 * k) + ", donc " + M("4x + " + 2 * k + " = " + per) + " ; on enlève " + M(2 * k) + " des deux côtés : " + M("4x = " + (per - 2 * k)) + " ; on divise par 4 : " + M("x = " + xs) + "."); /* 24.11 : étapes détaillées (retour testeur) */ }],
+      return Pb("Un rectangle a une largeur de " + M("x") + " cm et une longueur de " + M("(x + " + k + ")") + " cm.", /* 15.12 (lecture du 14.12, n° 6) : « x + 3 cm » se lisait x + (3 cm) */ [["a) Périmètre pour " + M("x = " + x) + " (cm)", 4 * x + 2 * k], ["b) Aire pour " + M("x = " + x) + " (cm²)", x * (x + k)], ["c) Valeur de " + M("x") + " pour un périmètre de " + per + " cm", xs]],
+        ["Périmètre : " + M("4x + " + 2 * k) + " ; aire : " + M("x(x + " + k + ")") + ".", "c) Résous " + M("4x + " + 2 * k + " = " + per) + "."], "a) " + M("4 \\cdot " + x + " + " + 2 * k + " = " + (4 * x + 2 * k)) + " cm. b) " + M(x + " \\cdot " + (x + k) + " = " + x * (x + k)) + " cm². c) Périmètre " + M("2x + 2(x + " + k + ") = 4x + " + 2 * k) + ", donc " + M("4x + " + 2 * k + " = " + per) + " ; on enlève " + M(2 * k) + " des deux côtés : " + M("4x = " + (per - 2 * k)) + " ; on divise par 4 : " + M("x = " + xs) + "."); /* 24.11 : étapes détaillées (retour testeur) */ }],
     valnum: [() => { const v1 = pk([40, 50, 60]), v2 = 2 * v1;
       return Pb("La distance de freinage d'une voiture (en m) est environ " + M("d = \\frac{v^2}{200}") + ", avec " + M("v") + " en km/h.", [["a) d pour v = " + v1 + " km/h (m)", v1 * v1 / 200], ["b) d pour v = " + v2 + " km/h (m)", v2 * v2 / 200], ["c) Si la vitesse double, la distance est multipliée par…", 4]],
         ["Remplace v par sa valeur, calcule le carré, divise par 200.", "Compare les deux distances."], "a) " + M("\\frac{" + v1 * v1 + "}{200} = " + dec(v1 * v1 / 200)) + " m. b) " + M(dec(v2 * v2 / 200)) + " m. c) 4 : la distance dépend du carré de la vitesse."); }],
@@ -590,8 +590,8 @@
       return Pb("On considère " + M("E = " + a + "x - (2x - " + b + ") - (x + " + c + ")") + ".", [["a) Coefficient de x dans E réduite", k], ["b) Terme constant de E réduite", cst], ["c) Valeur de E pour x = " + x, k * x + cst]],
         ["Chaque « − » devant une parenthèse change les signes à l'intérieur.", "E = " + k + "x " + (cst < 0 ? "− " + -cst : "+ " + cst) + "."], "a) " + M(a + "x - 2x + " + b + " - x - " + c + " = " + tex(lin(k, cst))) + " : " + k + ". b) " + cst + ". c) " + M(k + " \\cdot " + x + (cst < 0 ? " - " + -cst : " + " + cst) + " = " + (k * x + cst)) + "."); }],
     distrib: [() => { const a = R.int(2, 6), b = R.int(1, 5), x = R.int(2, 6);
-      return Pb("Dans un rectangle de " + M("(x + " + a + ")") + " sur " + M("(x + " + b + ")") + ", on retire un carré de côté " + M("x") + ".", [["a) Coefficient de x dans l'aire restante", a + b], ["b) Terme constant", a * b], ["c) Aire restante pour x = " + x, (a + b) * x + a * b]],
-        ["Aire du rectangle : (x + " + a + ")(x + " + b + ") ; retire x².", "Développe (x + " + a + ")(x + " + b + ") (quatre produits), puis retire x² : les deux réponses se lisent sur ce qui reste."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M("(x + " + a + ")(x + " + b + ") - x^2 = x^2 + " + (a + b) + "x + " + a * b + " - x^2 = " + (a + b) + "x + " + a * b) + " : le coefficient de " + M("x") + " est " + (a + b) + ". b) " + a * b + ". c) " /* 17.12 (lecture critique 11e ch. 5, n° 6 : corrigé « … − x² : 6 » cassé) */ + M((a + b) + " \\cdot " + x + " + " + a * b + " = " + ((a + b) * x + a * b)) + "."); }],
+      return Pb("Dans un rectangle de " + M("(x + " + a + ")") + " sur " + M("(x + " + b + ")") + ", on retire un carré de côté " + M("x") + ".", [["a) Coefficient de x dans l'aire restante", a + b], ["b) Terme constant", a * b], ["c) Aire restante pour " + M("x = " + x), (a + b) * x + a * b]],
+        ["Aire du rectangle : " + M("(x + " + a + ")(x + " + b + ")") + " ; retire " + M("x^2") + ".", "Développe " + M("(x + " + a + ")(x + " + b + ")") + " (quatre produits), puis retire " + M("x^2") + " : les deux réponses se lisent sur ce qui reste."] /* 15.12 (lecture du 14.12, n° 3) : l'indice donnait les réponses a et b */, "a) " + M("(x + " + a + ")(x + " + b + ") - x^2 = x^2 + " + (a + b) + "x + " + a * b + " - x^2 = " + (a + b) + "x + " + a * b) + " : le coefficient de " + M("x") + " est " + (a + b) + ". b) " + a * b + ". c) " /* 17.12 (lecture critique 11e ch. 5, n° 6 : corrigé « … − x² : 6 » cassé) */ + M((a + b) + " \\cdot " + x + " + " + a * b + " = " + ((a + b) * x + a * b)) + "."); }],
     idrem: [() => { const n = R.int(10, 40), m = R.int(20, 60);
       return Pb("On remarque que " + M("(n + 1)^2 - n^2 = 2n + 1") + ".", [["a) Calcule (n + 1)² − n² pour n = " + n, 2 * n + 1], ["b) Calcule mentalement 101² − 100²", 201], ["c) Pour quel n a-t-on (n + 1)² − n² = " + (2 * m + 1) + " ?", m]],
         ["Développe (n + 1)² = n² + 2n + 1.", "c) Résous 2n + 1 = " + (2 * m + 1) + "."], "a) " + M("2 \\cdot " + n + " + 1 = " + (2 * n + 1)) + ". b) " + M("2 \\cdot 100 + 1 = 201") + ". c) " + M("n = " + m) + "."); }],
@@ -647,20 +647,20 @@
     PROBS.litelab.push(
       () => { const k = R.int(2, 7), x = R.int(3, 9); let xs; do { xs = R.int(4, 15); } while (xs === x);
         return CXQ("triangle", Pb("Un triangle isocèle a une base de " + M("x") + " cm, et ses deux autres côtés mesurent chacun " + M("x + " + k) + " cm.",
-          [["a) Périmètre pour x = " + x + " (cm)", 3 * x + 2 * k], ["b) Valeur de x pour un périmètre de " + (3 * xs + 2 * k) + " cm", xs], ["c) Longueur d'un des côtés égaux quand le périmètre vaut " + (3 * xs + 2 * k) + " cm (cm)", xs + k]],
+          [["a) Périmètre pour " + M("x = " + x) + " (cm)", 3 * x + 2 * k], ["b) Valeur de " + M("x") + " pour un périmètre de " + (3 * xs + 2 * k) + " cm", xs], ["c) Longueur d'un des côtés égaux quand le périmètre vaut " + (3 * xs + 2 * k) + " cm (cm)", xs + k]],
           ["Périmètre : x + 2(x + " + k + ") = 3x + " + 2 * k + ".", "b) Résous 3x + " + 2 * k + " = " + (3 * xs + 2 * k) + "."],
           "a) " + M("3 \\cdot " + x + " + " + 2 * k + " = " + (3 * x + 2 * k)) + " cm. b) " + M("3x + " + 2 * k + " = " + (3 * xs + 2 * k)) + " ; " + M("3x = " + 3 * xs) + " ; " + M("x = " + xs) + ". c) " + M(xs + " + " + k + " = " + (xs + k)) + " cm.")); },
       () => { const k = R.int(2, 5), x = R.int(8, 14), nm = pk([["Tom", "sa sœur"], ["Lina", "son frère"], ["Noé", "sa sœur"]]); let xs; do { xs = R.int(8, 15); } while (xs === x);
         return CXQ("ages", Pb(nm[0] + " a " + M("x") + " ans. " + nm[1].charAt(0).toUpperCase() + nm[1].slice(1) + " a " + k + " ans de plus que " + (nm[0] === "Lina" ? "elle" : "lui") + ", et leur mère a le triple de l'âge de " + nm[0] + ".",
-          [["a) Somme des trois âges pour x = " + x + " (ans)", 5 * x + k], ["b) Valeur de x si la somme des trois âges vaut " + (5 * xs + k) + " ans", xs], ["c) Âge de la mère quand la somme des trois âges vaut " + (5 * xs + k) + " ans (ans)", 3 * xs]],
-          ["Somme : x + (x + " + k + ") + 3x = 5x + " + k + ".", "b) Résous 5x + " + k + " = " + (5 * xs + k) + "."],
+          [["a) Somme des trois âges pour " + M("x = " + x) + " (ans)", 5 * x + k], ["b) Valeur de x si la somme des trois âges vaut " + (5 * xs + k) + " ans", xs], ["c) Âge de la mère quand la somme des trois âges vaut " + (5 * xs + k) + " ans (ans)", 3 * xs]],
+          ["Somme : " + M("x + (x + " + k + ") + 3x = 5x + " + k) + ".", "b) Résous " + M("5x + " + k + " = " + (5 * xs + k)) + "."],
           "a) " + M("5 \\cdot " + x + " + " + k + " = " + (5 * x + k)) + " ans. b) " + M("5x = " + 5 * xs) + ", " + M("x = " + xs) + ". c) " + M("3 \\cdot " + xs + " = " + 3 * xs) + " ans.")); });
     PROBS.parenth.push(
       () => { let a, b, c, x; do { a = R.int(4, 7); b = R.int(2, 9); c = R.int(2, 9); x = R.int(3, 8); } while (b === c);
         const k = a - 3, cst = b - c;
         return CXQ("programme", Pb("Programme : « Choisis un nombre " + M("x") + ", multiplie-le par " + a + ", soustrais " + M("(2x - " + b + ")") + ", puis soustrais encore " + M("(x + " + c + ")") + ". » On obtient " + M("E = " + a + "x - (2x - " + b + ") - (x + " + c + ")") + ".",
-          [["a) Coefficient de x dans E réduite", k], ["b) Terme constant de E réduite", cst], ["c) Résultat du programme pour x = " + x, k * x + cst]],
-          ["Un signe − devant une parenthèse change le signe de chaque terme à l'intérieur.", "E = " + a + "x − 2x + " + b + " − x − " + c + "."],
+          [["a) Coefficient de x dans E réduite", k], ["b) Terme constant de E réduite", cst], ["c) Résultat du programme pour " + M("x = " + x), k * x + cst]],
+          ["Un signe − devant une parenthèse change le signe de chaque terme à l'intérieur.", M("E = " + a + "x - 2x + " + b + " - x - " + c) + "."],
           M("E = " + a + "x - 2x + " + b + " - x - " + c + " = " + (k === 1 ? "" : k) + "x " + (cst < 0 ? "- " + -cst : "+ " + cst)) + ". a) " + k + ". b) " + cst + ". c) " + M((k === 1 ? "" : k + " \\cdot ") + x + (cst < 0 ? " - " + -cst : " + " + cst) + " = " + (k * x + cst)) + ".")); },
       () => { let a, b, c, x; do { a = R.int(3, 7); b = R.int(3, 9); c = R.int(1, 3); x = R.int(4, 10); } while (x - c < 1);
         const k = a - 2, cst = a * b + 2 * c;
@@ -746,10 +746,10 @@
     litelab: "Le début de la phrase donne l'opération faite en dernier : « le double de la somme… » → 2(… + …) ; « la somme du double… » → 2… + ….",
     valnum: "Remplace la lettre par sa valeur entre parenthèses, puis respecte les priorités : puissances, puis · et ÷, puis + et −.",
     reduire: "On additionne seulement les termes semblables : même lettre, même exposant.", /* 30.11 (revue, q-reduire-4-tim) : la phrase sur x² ne collait pas aux variantes du 1er degré */
-    monomes: "Multiplie les coefficients ; pour chaque lettre, additionne les exposants (x = x¹).",
+    monomes: "Multiplie les coefficients ; pour chaque lettre, additionne les exposants (\\(x = x^1\\)).",
     parenth: "Un « − » devant une parenthèse change le signe de chaque terme à l'intérieur.",
     distrib: "Chaque terme de la première parenthèse multiplie chaque terme de la deuxième, puis on réduit.",
-    idrem: "(a + b)² = a² + 2ab + b² ; (a − b)² = a² − 2ab + b² ; (a + b)(a − b) = a² − b².",
+    idrem: "\\((a + b)^2 = a^2 + 2ab + b^2\\) ; \\((a - b)^2 = a^2 - 2ab + b^2\\) ; \\((a + b)(a - b) = a^2 - b^2\\).",
     factor: "Cherche d'abord un facteur commun, puis une identité remarquable ; vérifie en développant.",
   });
   /* 10.12 (lecture critique ch. 5 de 11e, n° 5 : indice général qui parle d'une autre situation, « le double de la somme… » pour
@@ -760,7 +760,7 @@
       [/^carre$/, "Le début de la phrase donne l'opération faite en dernier : « le carré de la somme » → on additionne, puis on élève au carré ; « la somme des carrés » → on élève chaque nombre au carré, puis on additionne."],
       [/^aire$/, "Aire d'un rectangle = longueur · largeur ; la longueur est toute la somme : mets-la entre parenthèses."],
       [/^perim$/, "Périmètre = somme des quatre côtés (deux longueurs et deux largeurs) ; écris-la, puis réduis."],
-      [/^entiers$/, "Deux entiers consécutifs : n et n + 1 ; deux nombres pairs consécutifs : 2n et 2n + 2. Vérifie ton expression avec n = 5."],
+      [/^entiers$/, "Pour passer d'un entier au suivant, on ajoute 1 ; d'un nombre pair au nombre pair suivant, on ajoute 2. Écris-le avec \\(n\\), puis vérifie ton expression avec \\(n = 5\\)."],
       [/^magie$/, "Écris chaque étape avec n, dans l'ordre ; quand on multiplie un résultat, il va entre parenthèses. Puis développe et réduis."],
       [/^decoupe$/, "Aire restante = aire de la grande figure − aire du carré découpé."],
       [/^age$/, "Écris l'âge de chacun avec x, puis additionne les deux âges et réduis."],
@@ -772,9 +772,9 @@
       [/^sens-cercle3?$/, "r est le rayon : 2r est le diamètre, 2πr la longueur du cercle, πr² l'aire du disque ; une fraction de ces nombres en donne une partie."],
       [/^sens-cube3?$/, "a est l'arête : quelle figure a une aire « côté × côté », quel solide un volume « côté × côté × côté » ? Compte ensuite combien de ces morceaux l'expression additionne."],
       [/^sens-cyl3$/, "πr² est l'aire d'un disque de base ; multiplié par h, c'est le volume ; 2πr est le tour de la base, et 2πrh l'aire latérale."],
-      [/^sens-entiers$/, "n est un entier quelconque : 2n est pair, 2n + 1 impair, n + 1 le suivant. Essaie avec n = 5 et lis le nombre obtenu."],
+      [/^sens-entiers$/, "\\(n\\) est un entier quelconque : \\(2n\\) est pair, \\(2n + 1\\) impair, \\(n + 1\\) le suivant. Essaie avec \\(n = 5\\) et lis le nombre obtenu."],
       [/^quelle-expr-/, "Essaie chaque proposition avec un nombre simple et compare avec ce que dit l'énoncé ; attention aux parenthèses."],
-      [/^coef-/, "Dans P = a · (nombre d'unités) + b, chaque unité de plus ajoute a ; la part fixe b ne change pas. Calcule l'écart d'unités, puis multiplie par a."],
+      [/^coef-/, "Dans \\(P = a \\cdot (\\text{nombre d'unités}) + b\\), chaque unité de plus ajoute \\(a\\) ; la part fixe \\(b\\) ne change pas. Calcule l'écart d'unités, puis multiplie par \\(a\\)."],
       [/^programme$/, "Suis le programme étape par étape avec n ; quand on multiplie le résultat d'une étape, il va entre parenthèses."],
       [/^programme-inverse$/, "Lis l'expression de l'intérieur vers l'extérieur : on calcule d'abord la parenthèse, puis ce qui la multiplie, puis le reste."],
       [/^compte-justes-/, "Choisis des valeurs simples pour les lettres, calcule le résultat attendu, puis teste chaque expression avec les mêmes valeurs."]]);
@@ -782,7 +782,7 @@
       [/^v27-dist-moins$/, "Un « − » devant la parenthèse multiplie chaque terme par −1 : tous les signes à l'intérieur changent."],
       [/^(simple|negatif|lettre|sortie)$/, "Le facteur devant la parenthèse multiplie CHAQUE terme de la parenthèse, avec son signe."],
       [/^v27-dist-aire$/, "Aire d'un rectangle = largeur · longueur : la largeur multiplie chaque terme de la longueur."],
-      [/^trinome$/, "Le monôme devant multiplie chacun des trois termes de la parenthèse ; pour les lettres, additionne les exposants (x · x² = x³)."],
+      [/^trinome$/, "Le monôme devant multiplie chacun des trois termes de la parenthèse ; pour les lettres, additionne les exposants (\\(x \\cdot x^2 = x^3\\))."],
       [/^erreur$/, "Refais chaque produit avec son signe : le facteur devant la parenthèse multiplie aussi le deuxième terme, et (−) · (−) donne (+)."],
       [/^degre3$/, "Chaque terme de la première parenthèse multiplie chacun des trois termes de la seconde (6 produits), puis regroupe les termes semblables."],
       [/^(difference|deuxdev)$/, "Développe chaque produit séparément ; le « − » devant le second produit change le signe de TOUS ses termes : garde-le entre parenthèses."]]); }
@@ -1005,7 +1005,7 @@
       return Qx("Soit " + M("n") + " un nombre entier. Écris, sous forme réduite, la différence entre le produit des deux nombres entiers qui " + (suit ? "suivent" : "précèdent") + " " + M("n") + " et le carré de " + M("n") + ".", L,
         M((suit ? "(n + 1)(n + 2)" : "(n - 1)(n - 2)") + " - n^2 = " + (suit ? "n^2 + 3n + 2" : "n^2 - 3n + 2") + " - n^2 = " + tex(L)) + ". Contrôle avec " + M("n = 5") + " : " + (suit ? "6 · 7 − 25 = 17" : "4 · 3 − 25 = −13") + ".",
         { ...red, ctx: "consec-prod", guide: [GX("Plan : écris d'abord les deux entiers qui " + (suit ? "suivent" : "précèdent") + " " + M("n") + ", puis l'expression complète :", e, M(e.replace(/\*/g, "").replace("^2", "^2")) + "."), GX("Développe le produit " + M(suit ? "(n + 1)(n + 2)" : "(n - 1)(n - 2)") + " :", suit ? "n^2+3*n+2" : "n^2-3*n+2", M(suit ? "n^2 + 3n + 2" : "n^2 - 3n + 2") + ".", "reduced"), GX("Soustrais " + M("n^2") + " et réduis :", L, M(tex(L)) + ".", "reduced")], /* 15.12 (lecture n° 7) : le produit a son étape */
-          traps: [TX(suit ? "n^2+3*n+2" : "n^2-3*n+2", "Il reste à soustraire le carré de " + M("n") + "."), TX(suit ? "2*n+2" : "-2*n+2", "Développe " + (suit ? "(n + 1)(n + 2)" : "(n − 1)(n − 2)") + " : quatre produits (double distributivité), chacun avec son signe.") /* 15.12 (lecture du 14.12, n° 3) : le message donnait la réponse */] }); };
+          traps: [TX(suit ? "n^2+3*n+2" : "n^2-3*n+2", "Il reste à soustraire le carré de " + M("n") + "."), TX(suit ? "2*n+2" : "-2*n+2", "Développe " + M(suit ? "(n + 1)(n + 2)" : "(n - 1)(n - 2)") + " : quatre produits (double distributivité), chacun avec son signe.") /* 15.12 (lecture du 14.12, n° 3) : le message donnait la réponse */] }); };
     add11("litelab", 1, [old("litelab", 1, ["phrase"]), old("litelab", 1, ["phrase-somme"]), old("litelab", 1, ["carre"]), litAireFig]);
     add11("litelab", 2, [old("litelab", 2, ["aire"]), old("litelab", 2, ["perim"]), old("litelab", 2, ["entiers"]), old("litelab", 3, ["age"]), old("litelab", 3, ["prix"]), old("litelab", 3, ["decoupe"])]);
     add11("litelab", 3, [old("litelab", 3, ["magie"]), old("litelab", 3, ["taxi"]), litBordure, litConsec]);
@@ -1241,7 +1241,7 @@
           "On remplace " + F(v) + " par " + F("(" + t + ")") + " ; l'exposant ne porte que sur ce qui le précède immédiatement : " + F(CAL) + ".",
           { ctx: "lire-" + k, guide: [GR(T[3][0], T[3][1], F(T[3][1]) + "."), GR("Valeur de l'expression ?", T[1], F(CAL) + ".")], traps: T[2].map(([x, m]) => TR(x, m)) }); },
       () => { const a = R.int(2, 6), b = R.int(2, 6), m = R.int(2, 4), n = R.int(2, 3); if (a === b) return null;
-        const VR = [["x \\cdot y \\cdot x = x^2y", "deux x : x²y."], [a + "x \\cdot " + b + "x = " + a * b + "x^2", "coefficients multipliés, x · x = x²."], ["-1 \\cdot a \\cdot b = -ab", "le coefficient −1 s'écrit seulement « − »."], ["(-x)^2 = x^2", "(−x)(−x) = x²."], ["x^{" + m + "} \\cdot x^{" + n + "} = x^{" + (m + n) + "}", "on additionne les exposants."], [a + "x^2 + " + b + "x^2 = " + (a + b) + "x^2", "termes semblables : on additionne les coefficients."]];
+        const VR = [["x \\cdot y \\cdot x = x^2y", "deux \\(x\\) : \\(x^2y\\)."], [a + "x \\cdot " + b + "x = " + a * b + "x^2", "coefficients multipliés, \\(x \\cdot x = x^2\\)."], ["-1 \\cdot a \\cdot b = -ab", "le coefficient −1 s'écrit seulement « − »."], ["(-x)^2 = x^2", "\\((-x)(-x) = x^2\\)."], ["x^{" + m + "} \\cdot x^{" + n + "} = x^{" + (m + n) + "}", "on additionne les exposants."], [a + "x^2 + " + b + "x^2 = " + (a + b) + "x^2", "termes semblables : on additionne les coefficients."]];
         const FX = [[a + "x \\cdot " + b + "x = " + a * b + "x", F("x \\cdot x = x^2") + " : " + F(a + "x \\cdot " + b + "x = " + a * b + "x^2") + "."], ["x + x = x^2", F("x + x = 2x") + " ; c'est " + F("x \\cdot x") + " qui vaut " + F("x^2") + "."], ["x^{" + m + "} \\cdot x^{" + n + "} = x^{" + m * n + "}", "Pour un produit, on additionne les exposants : " + F("x^{" + (m + n) + "}") + "."], [a + "x^2 + " + b + "x^2 = " + (a + b) + "x^4", "Quand on additionne, l'exposant ne change pas : " + F((a + b) + "x^2") + "."], ["(-x)^2 = -x^2", F("(-x)^2 = (-x) \\cdot (-x) = x^2") + "."], ["(" + a + "x)^2 = " + a + "x^2", "Le carré porte sur " + a + " aussi : " + F("(" + a + "x)^2 = " + a * a + "x^2") + "."]];
         const i = R.int(0, FX.length - 1), conf = { 0: 1, 2: 4, 3: 5, 4: 3 }[i], tru = shuf(VR.filter((_, j) => j !== conf)).slice(0, 3);
         if (i === 2 && m * n === m + n) return null;
@@ -1278,11 +1278,11 @@
   };
   const ECP = [
     () => { const k1 = R.int(2, 4), k2 = R.int(2, 5), k3 = R.int(2, 4), a = R.int(2, 4), b = R.int(2, 6), c = k1 * k2 * k3;
-      return P("Un pavé droit a pour dimensions " + F(k1 + "a") + ", " + F(k2 + "a") + " et " + F(k3 + "b") + " (en cm).", [["a) Coefficient du monôme qui exprime son volume", c], ["b) Degré de ce monôme", 3], ["c) Volume (en cm³) pour a = " + a + " et b = " + b, c * a * a * b]],
-        ["Volume = longueur · largeur · hauteur ; on multiplie les coefficients, puis les lettres.", "Le degré est la somme des exposants : a² · b."],
+      return P("Un pavé droit a pour dimensions " + F(k1 + "a") + ", " + F(k2 + "a") + " et " + F(k3 + "b") + " (en cm).", [["a) Coefficient du monôme qui exprime son volume", c], ["b) Degré de ce monôme", 3], ["c) Volume (en cm³) pour " + M("a = " + a) + " et " + M("b = " + b), c * a * a * b]],
+        ["Volume = longueur · largeur · hauteur ; on multiplie les coefficients, puis les lettres.", "Le degré est la somme des exposants : " + M("a^2 \\cdot b") + "."],
         "a) " + F(k1 + "a \\cdot " + k2 + "a \\cdot " + k3 + "b = " + c + "a^2b") + " ; b) degré " + F("2 + 1 = 3") + " ; c) " + F(c + " \\cdot " + a + "^2 \\cdot " + b + " = " + c * a * a * b) + " cm³."); },
     () => { const k = R.int(2, 5), t = R.int(2, 4), A = 6 * k * k;
-      return P("Un cube a une arête de " + F(k + "x") + " cm.", [["a) Coefficient du monôme qui exprime l'aire totale de ses faces", A], ["b) Coefficient du monôme qui exprime son volume", k ** 3], ["c) Aire totale (en cm²) pour x = " + t, A * t * t]],
+      return P("Un cube a une arête de " + F(k + "x") + " cm.", [["a) Coefficient du monôme qui exprime l'aire totale de ses faces", A], ["b) Coefficient du monôme qui exprime son volume", k ** 3], ["c) Aire totale (en cm²) pour " + M("x = " + t), A * t * t]],
         ["Une face : " + F("(" + k + "x)^2") + " ; le cube a 6 faces.", "Volume : " + F("(" + k + "x)^3") + " ; le coefficient aussi est au cube."],
         "a) " + F("6 \\cdot (" + k + "x)^2 = " + A + "x^2") + " ; b) " + F("(" + k + "x)^3 = " + k ** 3 + "x^3") + " ; c) " + F(A + " \\cdot " + t + "^2 = " + A * t * t) + " cm²."); },
   ];
@@ -1344,10 +1344,10 @@
     3: [
       () => sens(pk(["rect", "cube", "cercle", "cyl"]), true),
       () => { const k = R.int(2, 5), T = pk([
-          ["le périmètre d'un rectangle de longueur " + F("L") + " et de largeur " + F("l"), ["2L + 2l", "2(L + l)", "L + l + L + l", "(L + l) \\cdot 2"], ["2L + l", "L \\cdot l", "4(L + l)", "L + l"], "rect", "avec L = 5 et l = 3, le périmètre vaut 16"],
-          ["l'aire totale des faces d'un cube d'arête " + F("a"), ["6a^2", "6 \\cdot a \\cdot a", "2a^2 + 4a^2", "a^2 + a^2 + a^2 + a^2 + a^2 + a^2"], ["(6a)^2", "6a", "a^6", "6 + a^2"], "cube", "avec a = 2, l'aire vaut 24"],
-          ["la somme de trois nombres entiers consécutifs, le plus petit étant " + F("n"), ["n + (n + 1) + (n + 2)", "3n + 3", "3(n + 1)", "(n + 1) \\cdot 3"], ["3n + 1", "n + 1 + 2", "3n", "n^3 + 3"], "entiers", "avec n = 4, la somme vaut 4 + 5 + 6 = 15"],
-          ["le prix de " + k + " cahiers à " + F("c") + " CHF et de " + k + " stylos à " + F("s") + " CHF", [k + "c + " + k + "s", k + "(c + s)", "(c + s) \\cdot " + k, k + "s + " + k + "c"], [k + "c + s", "c + " + k + "s", k + "cs", k + " + c + s"], "prix", "avec c = 3 et s = 2, le prix vaut " + 5 * k + " CHF"]]);
+          ["le périmètre d'un rectangle de longueur " + F("L") + " et de largeur " + F("l"), ["2L + 2l", "2(L + l)", "L + l + L + l", "(L + l) \\cdot 2"], ["2L + l", "L \\cdot l", "4(L + l)", "L + l"], "rect", "avec \\(L = 5\\) et \\(l = 3\\), le périmètre vaut 16"],
+          ["l'aire totale des faces d'un cube d'arête " + F("a"), ["6a^2", "6 \\cdot a \\cdot a", "2a^2 + 4a^2", "a^2 + a^2 + a^2 + a^2 + a^2 + a^2"], ["(6a)^2", "6a", "a^6", "6 + a^2"], "cube", "avec \\(a = 2\\), l'aire vaut 24"],
+          ["la somme de trois nombres entiers consécutifs, le plus petit étant " + F("n"), ["n + (n + 1) + (n + 2)", "3n + 3", "3(n + 1)", "(n + 1) \\cdot 3"], ["3n + 1", "n + 1 + 2", "3n", "n^3 + 3"], "entiers", "avec \\(n = 4\\), la somme vaut \\(4 + 5 + 6 = 15\\)"],
+          ["le prix de " + k + " cahiers à " + F("c") + " CHF et de " + k + " stylos à " + F("s") + " CHF", [k + "c + " + k + "s", k + "(c + s)", "(c + s) \\cdot " + k, k + "s + " + k + "c"], [k + "c + s", "c + " + k + "s", k + "cs", k + " + c + s"], "prix", "avec \\(c = 3\\) et \\(s = 2\\), le prix vaut " + 5 * k + " CHF"]]);
         const nOk = R.int(2, 4), L = shuf(shuf(T[1]).slice(0, nOk).concat(shuf(T[2]).slice(0, 5 - nOk)));
         const x = QN("Parmi ces expressions, combien donnent " + T[0] + " ?" + L.map((e) => "<br>• " + F(e)).join(""), nOk, /* 15.12 (lecture du 14.12, n° 10) : une expression par ligne (« ; » disparaissait, liste collée) */
           "Les expressions justes sont " + L.filter((e) => T[1].includes(e)).map(F).join(", ") + " (" + nOk + " expressions) : elles sont équivalentes. Vérification " + T[4] + ".",
@@ -1357,7 +1357,7 @@
       () => { const a = R.int(2, 6), b = R.int(2, 9), c = R.int(2, 5); if (a === c) return null;
         if (R.rand() < 0.5) return QC("Programme de calcul : choisis un nombre " + F("n") + " ; multiplie-le par " + a + " ; ajoute " + b + " ; multiplie le résultat par " + c + ". Quelle expression donne le résultat ?",
           [[F(c + "(" + a + "n + " + b + ")"), ""], [F(a + "n + " + b + " \\cdot " + c), "Sans parenthèses, seul " + b + " serait multiplié par " + c + "."], [F(c + " \\cdot " + a + "n + " + b), "On ajoute " + b + " AVANT de multiplier par " + c + " : il faut des parenthèses."], [F(a + "(n + " + b + ") \\cdot " + c), "On multiplie " + F("n") + " par " + a + " avant d'ajouter " + b + "."]],
-          "Le résultat de « " + a + "n + " + b + " » est multiplié en entier par " + c + " : " + F(c + "(" + a + "n + " + b + ")") + ".", { ctx: "programme" });
+          "Le résultat de « " + M(a + "n + " + b) + " » est multiplié en entier par " + c + " : " + F(c + "(" + a + "n + " + b + ")") + ".", { ctx: "programme" });
         return QC("Quel programme de calcul correspond à l'expression " + F(c + "(n + " + b + ") - " + a) + " ?",
           [["Choisis " + F("n") + ", ajoute " + b + ", multiplie par " + c + ", soustrais " + a + ".", ""], ["Choisis " + F("n") + ", multiplie par " + c + ", ajoute " + b + ", soustrais " + a + ".", "Ça, c'est " + F(c + "n + " + b + " - " + a) + " : l'addition doit venir avant la multiplication (parenthèses)."], ["Choisis " + F("n") + ", ajoute " + b + ", soustrais " + a + ", multiplie par " + c + ".", "Ça, c'est " + F(c + "(n + " + b + " - " + a + ")") + " : le " + a + " n'est pas multiplié."], ["Choisis " + F("n") + ", soustrais " + a + ", ajoute " + b + ", multiplie par " + c + ".", "Ça, c'est " + F(c + "(n - " + a + " + " + b + ")") + "."]],
           "Les parenthèses se calculent d'abord : on ajoute " + b + ", puis on multiplie par " + c + ", et on soustrait " + a + " à la fin.", { ctx: "programme-inverse" }); },
@@ -1425,7 +1425,7 @@
         return QN("Les expressions " + F("A = " + T[0]) + " et " + F("B = " + T[1]) + " ne sont pas équivalentes. Calcule-les pour " + F("x = " + t) + ", puis tape " + F("A - B") + ".", d,
           "Pour " + F("x = " + t) + " : " + F("A = " + T[2]) + " et " + F("B = " + T[3]) + ", donc " + F("A - B = " + d) + ". Ce n'est pas 0 : ce seul contre-exemple suffit pour montrer que A et B ne sont pas équivalentes.",
           { ctx: "contre-exemple", guide: [GR("Valeur de " + F("A") + " pour " + F("x = " + t) + " ?", T[2], F(T[2]) + "."), GR("Valeur de " + F("B") + " ?", T[3], F(T[3]) + "."), GR(F("A - B") + " ?", d, F(T[2] + " - " + (T[3] < 0 ? "(" + T[3] + ")" : T[3]) + " = " + d) + ".")],
-            traps: [TR(0, "Calcule vraiment les deux expressions : elles ne donnent pas la même valeur."), TR(-d, "On calcule A moins B."), TR(T[2] + T[3], "On demande la différence A − B, pas la somme.")] }); },
+            traps: [TR(0, "Calcule vraiment les deux expressions : elles ne donnent pas la même valeur."), TR(-d, "On calcule A moins B."), TR(T[2] + T[3], "On demande la différence " + M("A - B") + ", pas la somme.")] }); },
       () => { const w = pk(NOMS), a = R.int(2, 6), same = R.rand() < 0.5;
         const S = pk([["(x + " + a + ")^2", "x^2 + " + a * a, 0, (x) => (x + a) ** 2, (x) => x * x + a * a], ["x^2", a + "x", a, (x) => x * x, (x) => a * x], ["(x + " + a + ")(x - " + a + ")", "x^2 - " + a + "x", a, (x) => (x + a) * (x - a), (x) => x * x - a * x]]);
         const t = same ? S[2] : R.int(1, 4) + (S[2] === 0 ? 0 : S[2]), vA = S[3](t), vB = S[4](t);
@@ -1495,7 +1495,7 @@
   };
   const EQP = [
     () => { const a = R.int(2, 6), t = R.int(2, 5), A = (t + a) ** 2 - t * t;
-      return P("On compare " + F("A = (x + " + a + ")^2 - x^2") + " et " + F("B = " + a + "(2x + " + a + ")") + ".", [["a) Valeur de A pour x = " + t, A], ["b) Valeur de B pour x = " + t, a * (2 * t + a)], ["c) Coefficient de x dans A réduite", 2 * a], ["d) Terme constant de A réduite", a * a]],
+      return P("On compare " + F("A = (x + " + a + ")^2 - x^2") + " et " + F("B = " + a + "(2x + " + a + ")") + ".", [["a) Valeur de A pour " + M("x = " + t), A], ["b) Valeur de B pour " + M("x = " + t), a * (2 * t + a)], ["c) Coefficient de " + M("x") + " dans A réduite", 2 * a], ["d) Terme constant de A réduite", a * a]],
         ["Remplace x par " + t + " (parenthèse d'abord).", F("(x + " + a + ")^2 = x^2 + " + 2 * a + "x + " + a * a) + "."],
         "a) " + F((t + a) + "^2 - " + t + "^2 = " + A) + " ; b) " + F(a + " \\cdot " + (2 * t + a) + " = " + a * (2 * t + a)) + " ; c), d) " + F("A = " + 2 * a + "x + " + a * a + " = B") + " : A et B sont équivalentes (le calcul le prouve, l'essai seul ne suffisait pas)."); },
     () => { const k = R.int(2, 5), t = R.int(2, 4), A = (t + k) ** 2, B = t * t + k * k;
@@ -1514,8 +1514,8 @@
       comps: ["Écrire un produit sous forme conventionnelle ; coefficient, partie littérale, degré, monômes semblables", "Lire une expression (où porte l'exposant, le signe −) ; exprimer une grandeur par un monôme ; degré d'un polynôme", "Calculer en plusieurs étapes : aire d'un pavé, valeur à deux lettres, problème inverse"], /* 11.12 : niveaux de la grille de difficulté */
       act: { retiens: { regle: "Coefficient devant, lettres ensuite dans l'ordre alphabétique ; \\(x \\cdot x = x^2\\) ; pas de 1 inutile. L'exposant ne porte que sur ce qui le précède : \\(3x^2 = 3 \\cdot x \\cdot x\\).", exemple: ["\\(2 \\cdot a \\cdot (-3) \\cdot b \\cdot a = -6a^2b\\).", "Degré de \\(-6a^2b\\) : \\(2 + 1 = 3\\) (somme des exposants).", /* 17.12 (lecture critique 11e ch. 5, n° 1 et 2) : monôme manquant hors des tirages du N3 (multiplicateur négatif, |m| ≤ 5) ; quotient de monômes et valeur d'un monôme (−4y² pour y = −2) préparés, nombres hors des tirages */ "Monôme manquant : \\(\\ldots \\cdot 3ab^2 = 24a^4b^3\\) : \\(24 \\div 3 = 8\\), exposants \\(4 - 1 = 3\\) et \\(3 - 2 = 1\\), c'est \\(8a^3b\\).", "Quotient : \\(18a^3b^2 \\div 6ab = 3a^2b\\) (on divise les coefficients, on soustrait les exposants).", "Valeur de \\(-3a^2\\) pour \\(a = -5\\) : le carré ne porte que sur \\(a\\), \\(-3 \\cdot (-5)^2 = -3 \\cdot 25 = -75\\)."], piege: "\\(x + x = 2x\\), mais \\(x \\cdot x = x^2\\)." },
         /* 15.12 (lecture du 14.12, n° 9 : monôme manquant, niveau 3) */
-        plus: [/* 17.12 (lecture critique 11e ch. 5, grave n° 1) : nombres hors des tirages du N3 (k ≤ 5, |m| ≤ 5), l'exemple ne résout plus la question */ { d: "Par quel monôme faut-il multiplier \\(6a^2b\\) pour obtenir \\(-42a^3b^4\\) ? Il s'écrit \\(k a b^3\\) : tape \\(k\\).", ans: -7, ok: "−42 ÷ 6 = −7 ; pour chaque lettre, on soustrait les exposants : a³ ÷ a² = a, b⁴ ÷ b = b³. C'est −7ab³.", no: "Divise les coefficients : (−42) ÷ 6. Attention au signe." }],
-        predict: { q: "\\(2x \\cdot 3x\\) s'écrit…", choices: ["\\(6x^2\\)", "\\(6x\\)", "\\(5x^2\\)"], good: 0, why: "On multiplie les coefficients (2 · 3 = 6) et les lettres (x · x = x²)." },
+        plus: [/* 17.12 (lecture critique 11e ch. 5, grave n° 1) : nombres hors des tirages du N3 (k ≤ 5, |m| ≤ 5), l'exemple ne résout plus la question */ { d: "Par quel monôme faut-il multiplier \\(6a^2b\\) pour obtenir \\(-42a^3b^4\\) ? Il s'écrit \\(k a b^3\\) : tape \\(k\\).", ans: -7, ok: "\\(-42 \\div 6 = -7\\) ; pour chaque lettre, on soustrait les exposants : \\(a^3 \\div a^2 = a\\), \\(b^4 \\div b = b^3\\). C'est \\(-7ab^3\\).", no: "Divise les coefficients : \\((-42) \\div 6\\). Attention au signe." }],
+        predict: { q: "\\(2x \\cdot 3x\\) s'écrit…", choices: ["\\(6x^2\\)", "\\(6x\\)", "\\(5x^2\\)"], good: 0, why: "On multiplie les coefficients (\\(2 \\cdot 3 = 6\\)) et les lettres (\\(x \\cdot x = x^2\\))." },
         defis: ["Écris \\(4 \\cdot y \\cdot (-2) \\cdot y \\cdot y\\) sous la forme \\(k y^3\\) : tape \\(k\\).", "Tape le degré du monôme \\(5a^2 \\cdot b \\cdot a\\)."],
         play: toi(["Multiplie les nombres : 4 · (−2).", "Écris d'abord le monôme : a² · a = a³, puis ajoute l'exposant de b."], [W(-8, "4 · (−2) = −8 : \\(-8y^3\\)."), W(4, "5a³b : degré 3 + 1 = 4.")]) } },
     { id: "litinterp", theme: "fa", label: "Interpréter une expression littérale", ex: "2L + 2l \\to \\text{périmètre}", CH: [11], lv: IN, probs: INP,
@@ -1530,8 +1530,8 @@
         defis: ["Un taxi coûte \\(P = 2{,}5k + 6\\) CHF pour \\(k\\) km. Tape de combien le prix augmente quand on passe de 10 km à 14 km.", "Avec \\(n = 7\\), tape la valeur de \\(n(n + 1)\\) (le produit de deux entiers consécutifs)."],
         play: toi(["4 km de plus, à 2,50 CHF chacun ; les 6 CHF ne changent pas.", "7 · 8."], [W(10, "4 · 2,5 = 10 CHF : la prise en charge ne compte qu'une fois."), W(56, "7 · 8 = 56.")]),
         /* 15.12 (lecture du 14.12, n° 8 : a et b à partir de deux valeurs, deux programmes égaux, niveau 3) */
-        plus: [/* 17.12 (lecture critique 11e ch. 5, grave n° 1) : contexte et nombres hors des tirages du N3 (vélo, 2 h et 5 h) */ { d: "Location de kayak : \\(P = a \\cdot h + b\\). Pour 3 h, on paie 47 CHF ; pour 7 h, 87 CHF. Tape \\(a\\), le prix d'une heure.", ans: 10, ok: "4 h de plus coûtent 87 − 47 = 40 CHF : a = 40 ÷ 4 = 10. Puis b = 47 − 3 · 10 = 17.", no: "De 3 h à 7 h : combien d'heures de plus, et combien de CHF de plus ?" },
-          { d: "Programme A : « × 3, puis − 5 ». Programme B : « + 1, puis × 2 ». Pour quel nombre donnent-ils le même résultat ?", ans: 7, ok: "3x − 5 = 2(x + 1) = 2x + 2, donc x = 7 : 3 · 7 − 5 = 16 et 2 · 8 = 16.", no: "Écris les deux expressions, 3x − 5 et 2(x + 1), puis cherche quand elles sont égales." }] } },
+        plus: [/* 17.12 (lecture critique 11e ch. 5, grave n° 1) : contexte et nombres hors des tirages du N3 (vélo, 2 h et 5 h) */ { d: "Location de kayak : \\(P = a \\cdot h + b\\). Pour 3 h, on paie 47 CHF ; pour 7 h, 87 CHF. Tape \\(a\\), le prix d'une heure.", ans: 10, ok: "4 h de plus coûtent \\(87 - 47 = 40\\) CHF : \\(a = 40 \\div 4 = 10\\). Puis \\(b = 47 - 3 \\cdot 10 = 17\\).", no: "De 3 h à 7 h : combien d'heures de plus, et combien de CHF de plus ?" },
+          { d: "Programme A : « × 3, puis − 5 ». Programme B : « + 1, puis × 2 ». Pour quel nombre donnent-ils le même résultat ?", ans: 7, ok: "\\(3x - 5 = 2(x + 1) = 2x + 2\\), donc \\(x = 7\\) : \\(3 \\cdot 7 - 5 = 16\\) et \\(2 \\cdot 8 = 16\\).", no: "Écris les deux expressions, \\(3x - 5\\) et \\(2(x + 1)\\), puis cherche quand elles sont égales." }] } },
     { id: "litequiv", theme: "fa", label: "Reconnaître des expressions équivalentes", ex: "(x - 3)^2 = (3 - x)^2", CH: [11], lv: EQ, probs: EQP,
       hint: "Deux expressions sont équivalentes si elles ont la même valeur pour TOUTES les valeurs des lettres : on le montre en développant et en réduisant les deux. Pour montrer qu'elles ne le sont pas, un seul contre-exemple suffit. Un essai qui marche ne prouve rien.",
       lesson: ["Reconnaître des expressions équivalentes", "Deux expressions sont équivalentes si elles donnent la même valeur pour toutes les valeurs de \\(x\\)." /* 12.12 (commentaire lecon-litequiv : « sont-elles équivalentes de manière générale ») : « pour toutes les valeurs de x » dit partout */,
@@ -1546,8 +1546,8 @@
            premier défi prend un autre couple, pour ne pas afficher sa réponse avant la question. */
         defis: ["Tape la valeur de \\((x + 2)^2 - (x^2 + 4)\\) pour \\(x = 3\\).", "\\((x + 5)^2 - (x - 5)^2\\) est équivalente à \\(k \\cdot x\\). Tape \\(k\\)."],
         play: toi(["(3 + 2)² = 25 et 3² + 4 = 13.", "Développe : (x² + 10x + 25) − (x² − 10x + 25)."], [W(12, "25 − 13 = 12, pas 0 : elles ne sont pas équivalentes."), W(20, "10x + 10x = 20x : k = 20.")]),
-        plus: [{ d: "\\(A = (x + 3)^2\\) et \\(B = x^2 + 15\\) ne sont pas équivalentes. Pour quelle valeur de \\(x\\) ont-elles pourtant la même valeur ?", ans: 1, ok: "A = x² + 6x + 9. A = B : les x² s'annulent, 6x + 9 = 15, x = 1 (A = B = 16).", no: "Développe A, écris A = B : les x² s'annulent ; résous." },
-          { d: "\\((x + 4)^2 - x(x + 8)\\) ne dépend pas de \\(x\\) : elle vaut un nombre \\(k\\). Tape \\(k\\).", ans: 16, ok: "x² + 8x + 16 − (x² + 8x) = 16.", no: "Développe les deux morceaux ; le « − » change les signes de x(x + 8) développé." }] } },
+        plus: [{ d: "\\(A = (x + 3)^2\\) et \\(B = x^2 + 15\\) ne sont pas équivalentes. Pour quelle valeur de \\(x\\) ont-elles pourtant la même valeur ?", ans: 1, ok: "\\(A = x^2 + 6x + 9\\). \\(A = B\\) : les \\(x^2\\) s'annulent, \\(6x + 9 = 15\\), \\(x = 1\\) (\\(A = B = 16\\)).", no: "Développe A, écris \\(A = B\\) : les \\(x^2\\) s'annulent ; résous." },
+          { d: "\\((x + 4)^2 - x(x + 8)\\) ne dépend pas de \\(x\\) : elle vaut un nombre \\(k\\). Tape \\(k\\).", ans: 16, ok: "\\(x^2 + 8x + 16 - (x^2 + 8x) = 16\\).", no: "Développe les deux morceaux ; le « − » change les signes de \\(x(x + 8)\\) développé." }] } },
   ]);
   if (typeof ORDRE !== "undefined" && ORDRE.CO) Object.assign(ORDRE.CO, { litecr: 42.2, litinterp: 42.4, litequiv: 42.6 });
   if (typeof ORDRE_THEME !== "undefined" && ORDRE_THEME.CO_BY) Object.assign(ORDRE_THEME.CO_BY, { litecr: { 11: "11C05" }, litinterp: { 11: "11C05" }, litequiv: { 11: "11C05" } });
@@ -1696,11 +1696,11 @@ indicesForme("litequiv", {
   "contre-exemple": "Remplace x par la valeur donnée dans A et dans B, en respectant les priorités.",
   "compte-carre3": "Développe une fois l'expression de départ, puis compare chaque proposition à ce résultat.",
   "vrai-faux-3": "Pour prouver « pour toutes les valeurs », il faut un calcul littéral ; vérifie aussi les signes du développement proposé.",
-  "vrai-faux": "Développe les deux carrés, ou pense que (b − a) est l'opposé de (a − b).",
+  "vrai-faux": "Développe les deux carrés, ou pense que \\((b - a)\\) est l'opposé de \\((a - b)\\).",
   "compte-carre": "Développe une fois l'expression de départ, puis compare chaque proposition à ce résultat.",
   "egale-a": "Développe et réduis l'expression donnée, puis compare.",
   "intrus": "Réduis chaque expression, puis repère celle qui est différente des autres.",
-  "meme-valeur": "Développe A, puis écris A = B : les x² s'éliminent et il reste une équation simple.",
+  "meme-valeur": "Développe A, puis écris \\(A = B\\) : les \\(x^2\\) s'éliminent et il reste une équation simple.",
   "trouve-k-lin": "Écris l'aire du rectangle moins celle du carré, développe chacune, puis réduis : k est le coefficient de x.",
   "trouve-k-diff": "Écris la différence des deux aires, développe les deux carrés et réduis : seul un terme en x reste.",
   "trouve-k-cst": "Écris l'aire du carré moins celle du rectangle, développe et réduis : les termes en x s'éliminent.",
@@ -1737,16 +1737,16 @@ indicesForme("litelab", {
 indicesForme("reduire", {
   "pyramide": "Remplis d'abord la rangée du milieu (somme des deux cases du dessous), puis le sommet.",
   "isocele": "Périmètre moins base : c'est la longueur des deux côtés égaux ensemble.",
-  "pos-x2": "Regroupe les termes en x², puis les termes en x ; on additionne seulement leurs coefficients.",
+  "pos-x2": "Regroupe les termes en \\(x^2\\), puis les termes en \\(x\\) ; on additionne seulement leurs coefficients.",
   "pos-lin": "Regroupe les termes en x, puis les nombres seuls.",
   "pos-xy": "Les termes en xy et les termes en x ne sont pas semblables : regroupe chaque sorte à part.",
   "pos-ab": "Les termes en a et les termes en b ne sont pas semblables : regroupe chaque sorte à part.",
   "trois": "Regroupe tous les termes en x avec leur signe ; un « −x » compte pour −1 x.",
   "xy": "Regroupe les termes en xy d'un côté et les termes en x de l'autre, chacun avec son signe.",
   "desordre": "Repère les termes en x², les termes en x et les nombres ; regroupe chaque sorte avec son signe, puis ordonne.",
-  "erreur": "Un terme en x et un terme en x² sont-ils semblables ? On n'additionne que les termes qui ont la même lettre et le même exposant.",
+  "erreur": "Un terme en \\(x\\) et un terme en \\(x^2\\) sont-ils semblables ? On n'additionne que les termes qui ont la même lettre et le même exposant.",
   "ab": "Regroupe les termes en a, puis les termes en b, chacun avec son signe.",
-  "x2": "Regroupe les termes en x², puis en x, puis les nombres, chacun avec son signe.",
+  "x2": "Regroupe les termes en \\(x^2\\), puis en \\(x\\), puis les nombres, chacun avec son signe.",
   "lin": "Regroupe les termes qui contiennent la lettre, avec leur signe, puis les nombres seuls.",
   "fractions-binomes": "Mets les deux fractions au même dénominateur ; le « − » devant la deuxième porte sur tout son numérateur.",
   "red-trou": "Le polynôme cherché est la différence entre ce qu'on veut obtenir et ce qu'on a.",
@@ -1770,7 +1770,7 @@ indicesForme("monomes", {
   "signe": "Le signe d'abord (règle des signes), puis les coefficients et les exposants.",
   "deuxlettres": "Traite chaque lettre à part : additionne les exposants de a, puis ceux de b.",
   "erreur": "Regarde l'exposant de l'élève : dans un produit de même lettre, les exposants s'additionnent-ils ou se multiplient-ils ?",
-  "carre": "Le carré porte sur le coefficient et sur la puissance : (xⁿ)² double l'exposant.",
+  "carre": "Le carré porte sur le coefficient et sur la puissance : \\((x^n)^2\\) double l'exposant.",
   "trois": "Signe d'abord, puis coefficients, puis exposants lettre par lettre.",
   "racine": "Cherche un monôme dont le carré donne celui-ci : son coefficient au carré, et un exposant qui double.",
   "quotient": "Divise les coefficients ; pour la même lettre, on soustrait les exposants.",
@@ -1779,28 +1779,28 @@ indicesForme("monomes", {
 indicesForme("idrem", {
   "agrandi-inverse": "Exprime l'augmentation d'aire en fonction du côté de départ (nouvelle aire moins ancienne) : elle doit valoir le nombre donné.",
   "astuce-diff": "C'est a² − b² : écris-le comme un produit de deux facteurs faciles.",
-  "carre-rect": "Écris l'aire du rectangle avec x, développe-la, puis soustrais-la de x².",
+  "carre-rect": "Écris l'aire du rectangle avec \\(x\\), développe-la, puis soustrais-la de \\(x^2\\).",
   "v27-idrem-trou": "Le terme du milieu est le double produit des deux termes de la parenthèse.",
-  "diff": "(a + b)(a − b) : les deux produits croisés s'annulent, il reste a² − b².",
+  "diff": "\\((a + b)(a - b)\\) : les deux produits croisés s'annulent, il reste \\(a^2 - b^2\\).",
   "plus": "(a + b)² donne trois termes : le carré du premier, le double produit, le carré du second.",
   "moins": "(a − b)² donne trois termes ; le double produit garde le signe « − ».",
   "erreur": (q) => "Il manque un terme dans la réponse " + deQui11(q) + " : (a + b)² en a trois, pense au double produit.",
   "coef": "Le premier terme a un coefficient : son carré porte sur le nombre et sur x.",
   "deuxlettres": "Applique (a − b)² avec a et b qui sont eux-mêmes des monômes : élève chacun au carré (nombre et lettre).",
-  "diff2": "C'est (a − b)(a + b) : il reste a² − b², où a contient le coefficient de x.",
+  "diff2": "C'est \\((a - b)(a + b)\\) : il reste \\(a^2 - b^2\\), où \\(a\\) contient le coefficient de \\(x\\).",
   "completer": "Le double produit est le terme en x : quel nombre, doublé, donne son coefficient ?",
   "mental": "Écris le nombre comme une somme facile (dizaine ronde plus un petit nombre), puis utilise (a + b)².",
   "v27-idrem-carre": "Aire d'un carré = côté au carré : développe le carré de la somme avec l'identité remarquable.",
-  "racines": "C'est (u − v)(u + v) = u² − v² ; le carré d'un produit avec une racine se calcule facteur par facteur.",
+  "racines": "C'est \\((u - v)(u + v) = u^2 - v^2\\) ; le carré d'un produit avec une racine se calcule facteur par facteur.",
   "diffcarres": "Développe chaque carré séparément ; le « − » devant le deuxième change le signe de tous ses termes.",
-  "agrandi": "Écris la nouvelle aire avec x, puis soustrais l'ancienne aire x².",
+  "agrandi": "Écris la nouvelle aire avec \\(x\\), puis soustrais l'ancienne aire \\(x^2\\).",
   "somme3": "Développe chaque produit séparément (deux identités), puis réduis.",
 }, { des: 11 });
 indicesForme("factor", {
   "nombre": "Cherche le plus grand nombre qui divise les deux termes, puis écris ce qui reste dans la parenthèse.",
   "lettre": "Les deux termes contiennent x : mets x en évidence (et un nombre si possible).",
   "carre": "Trois termes : vérifie si c'est le développement de (a + b)² (premier et dernier termes sont des carrés).",
-  "diffcarres": "Deux carrés séparés par un « − » : c'est a² − b² = (a − b)(a + b).",
+  "diffcarres": "Deux carrés séparés par un « − » : c'est \\(a^2 - b^2 = (a - b)(a + b)\\).",
   "diffcarres2": "Deux carrés séparés par un « − » : de quoi chaque terme est-il le carré ?",
   "maximal1": "Mets d'abord le facteur commun en évidence, puis regarde si la parenthèse est une identité.",
   "erreur": (q) => "Développe la réponse " + deQui11(q) + " : retrouves-tu les signes de l'expression ?",
@@ -1811,7 +1811,7 @@ indicesForme("factor", {
   "trinome-pos": "Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de x.",
   "trinome-complete": "Les deux nombres de la factorisation ont pour produit le terme constant.",
   "erreur-mise": (q) => "Développe la réponse " + deQui11(q) + " : retrouves-tu les deux termes ? Il reste quelque chose dans la parenthèse pour le terme mis en évidence en entier.",
-  "diffcarres-inv": "Deux carrés séparés par un « − » : c'est a² − b², ici dans l'ordre nombre puis x.",
+  "diffcarres-inv": "Deux carrés séparés par un « − » : c'est \\(a^2 - b^2\\), ici dans l'ordre nombre puis \\(x\\).",
   "lettre2": "Cherche le plus grand diviseur commun des coefficients et la plus petite puissance de x commune.",
   "trinome": "Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de x (attention aux signes).",
   "aire-l": "Aire restante = aire du grand carré moins aire du petit : c'est une différence de deux carrés.",
@@ -1850,6 +1850,6 @@ indicesForme("demoalg", {
   "produit-pairs": "Développe le produit, puis mets 4 en évidence.",
   "carres-ecart": "Développe le premier carré et soustrais n² ; puis mets en évidence le facteur demandé.",
   "impair-carre": "Développe (2k + 1)² : tous les termes sauf le 1 contiennent un facteur 2.",
-  "prog-consec": "Écris chaque étape avec n (l'entier suivant est n + 1), développe et réduis avant de diviser.",
+  "prog-consec": "Écris chaque étape avec \\(n\\) (pour l'entier suivant, on ajoute 1), développe et réduis avant de diviser.",
   "carres-consec": "Écris la somme des carrés de n et n + 1, développe, enlève 1, puis mets 2 en évidence.",
 }, { des: 11 });

@@ -369,7 +369,7 @@
       () => { const t1 = pickBy([1.3, 1.2, 1.4]), mn = 8, s = pickBy([20, 10, 30]), T = 60 * mn + s;
         return P(null, "La lumière va à environ " + M("300\\text{'}000" + u("km/s")) + ".",
           [["a) Elle met " + N(t1).replace("{,}", ",") + " s d'un satellite à la Terre : distance (km)", 300000 * t1], ["b) Elle met " + mn + " min " + s + " s pour venir du Soleil : durée en secondes", T], ["c) Distance Terre–Soleil (km)", 300000 * T]],
-          ["d = v · t, avec t en secondes.", "8 min = 480 s."],
+          ["\\(d = v \\cdot t\\), avec \\(t\\) en secondes.", "8 min = 480 s."],
           "a) " + M("300\\text{'}000 \\cdot " + N(t1) + " = " + N(300000 * t1)) + " km. b) " + M(mn + " \\cdot 60 + " + s + " = " + T) + " s. c) " + M("300\\text{'}000 \\cdot " + T + " = " + N(300000 * T)) + " km (environ 150 millions de km)."); },
       () => { const v = 100 / 9.58, d = 42195, t = d / v;
         return P(null, "Usain Bolt a couru le 100 m en " + M("9{,}58" + u("s")) + ". Un marathon mesure " + M("42\\text{'}195" + u("m")) + ".",
@@ -381,7 +381,7 @@
       () => { const d = pickBy([22, 24, 20]), e = pickBy([1.3, 1.5, 2]), V = Math.PI * (d / 20) ** 2 * (e / 10), m = V * 19.3;
         return P(null, "Bob le pirate a trouvé des pièces qui ont l'air d'être en or. Une pièce a un diamètre de " + Q(d, "mm") + " et une épaisseur de " + Q(e, "mm") + ". L'or a une masse volumique de " + M("19{,}3" + u("g/cm^3")) + ".",
           [["a) Rayon de la pièce en cm", d / 20], ["b) Volume de la pièce en cm³ (au centième)", V, 0.01], ["c) Masse qu'elle doit avoir si elle est en or (g, au dixième)", m, 0.1]],
-          ["Passe tout en cm : 10 mm = 1 cm. La pièce est un cylindre : V = π r² h.", "m = ρ · V."],
+          ["Passe tout en cm : 10 mm = 1 cm. La pièce est un cylindre : \\(V = \\pi r^2 h\\).", "\\(m = \\rho \\cdot V\\)."],
           "a) " + M(N(d / 20)) + " cm. b) " + M("\\pi \\cdot " + N(d / 20) + "^2 \\cdot " + N(e / 10) + " \\approx " + N(+V.toFixed(2))) + " cm³. c) " + M("19{,}3 \\cdot " + N(+V.toFixed(2)) + " \\approx " + N(+m.toFixed(1))) + " g. Si elle pèse moins, ce n'est pas de l'or massif."); },
       () => { const m = pickBy(MET.slice(0, 6)), L = pickBy([20, 25, 30]), l = pickBy([4, 5, 6]), h = pickBy([2, 3]), V = L * l * h, mass = r6(m[1] * V);
         return P(FIG.box(L + " cm", l + " cm", h + " cm"), "Une barre métallique (pavé droit) mesure " + Q(L, "cm") + " sur " + Q(l, "cm") + " sur " + Q(h, "cm") + " et a une masse de " + Q(mass / 1000, "kg") + ".",
@@ -419,8 +419,8 @@
   Object.assign(HINTS_EXTRA, {
     utemps: "Le temps se compte par 60 : 1 h = 60 min, 1 min = 60 s. 1,5 h = 1 h 30 min, pas 1 h 50.",
     ucomp: "Convertis chaque unité séparément : combien de mètres en une heure ? puis en une seconde ? (km/h → m/s : divise par 3,6.)",
-    vitesse: "v = d ÷ t, d = v · t, t = d ÷ v. Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
-    gquot: "Masse volumique : ρ = m ÷ V (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
+    vitesse: "\\(v = d \\div t\\), \\(d = v \\cdot t\\), \\(t = d \\div v\\). Écris la durée en heures décimales (1 h 45 min = 1,75 h).",
+    gquot: "Masse volumique : \\(\\rho = m \\div V\\) (masse d'un cm³ ou d'un m³). Débit : volume ÷ durée. Vérifie que les unités vont ensemble.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     utemps: ["Convertir des durées (h, min, s)", "Passer des heures décimales aux minutes", "Calculer une durée, écrire en h min s"],

@@ -162,7 +162,7 @@
           "Symétrie : " + M("A") + " est à " + M(Math.abs(a - c)) + " de l'axe, son image " + XYn("A'", A1) + " est à la même distance de l'autre côté. Translation : " + XYn("A''", A2) + ".",
           { ctx: "compose-point", fig: plotPts([[a, b, "A"]], { vlines: [c] }),
             guide: [GP("Image " + M("A'") + " par la symétrie d'axe " + M("x = " + c) + " ?", A1, XY(A1) + "."), GP("Puis la translation : " + M("A''") + " ?", A2, XY(A2) + ".")],
-            traps: [TP(inv, "L'ordre compte : d'abord la symétrie, ensuite la translation."), TP(A1, "C'est l'image après la symétrie seulement ; il reste la translation."), TP([a + dx, b + dy], "Tu n'as fait que la translation : commence par la symétrie d'axe x = " + c + ".")] }); },
+            traps: [TP(inv, "L'ordre compte : d'abord la symétrie, ensuite la translation."), TP(A1, "C'est l'image après la symétrie seulement ; il reste la translation."), TP([a + dx, b + dy], "Tu n'as fait que la translation : commence par la symétrie d'axe " + M("x = " + c) + ".")] }); },
       () => { const c1 = R.int(-3, 2), c2 = c1 + R.int(2, 5), a = c1 - R.int(1, 3), b = R.int(-3, 3), A1 = 2 * c1 - a, A2 = 2 * c2 - A1, d = A2 - a;
         return QN("On applique au point " + XYn("A", [a, b]) + " la symétrie d'axe " + M("x = " + c1) + ", puis la symétrie d'axe " + M("x = " + c2) + ". Le point final " + M("A''") + " est l'image de " + M("A") + " par une translation. De combien d'unités vers la droite ?", d,
           XYn("A'", [A1, b]) + " puis " + XYn("A''", [A2, b]) + " : " + M(A2 + " - (" + a + ") = " + d) + ". Deux symétries d'axes parallèles donnent une translation du double de la distance entre les axes : " + M("2 \\cdot " + (c2 - c1) + " = " + d) + ".",
@@ -198,7 +198,7 @@
       const B = [x0 + u, y0], C = [x0, y0 + v], Bx = 2 * h - B[0], Cy = 2 * k - C[1], O = h || k ? PC("\\Omega", h, k) : PC("O", 0, 0);
       return Object.assign(P("Le triangle " + M("ABC") + " a pour sommets " + PC("A", x0, y0) + ", " + PC("B", B[0], B[1]) + " et " + PC("C", C[0], C[1]) + ". On lui applique la symétrie de centre " + O + ".",
         [["a) Abscisse de B'", Bx], ["b) Ordonnée de C'", Cy], ["c) Aire du triangle A'B'C' (en unités d'aire)", (u * v) / 2]],
-        [h || k ? "Le centre Ω est le milieu de [BB'] et de [CC'] : x(B') = 2 · " + h + " − " + B[0] + "." : "Symétrie de centre O : les deux coordonnées changent de signe.", "Une isométrie conserve les aires : celle de ABC vaut " + u + " · " + v + " ÷ 2."],
+        [h || k ? "Le centre Ω est le milieu de [BB'] et de [CC'] : " + M("x(B') = 2 \\cdot " + h + " - " + (B[0] < 0 ? "(" + B[0] + ")" : B[0])) + "." : "Symétrie de centre O : les deux coordonnées changent de signe.", "Une isométrie conserve les aires : celle de ABC vaut " + u + " · " + v + " ÷ 2."],
         "a) " + M(h || k ? "2 \\cdot " + h + " - " + B[0] + " = " + Bx : "-" + B[0]) + " ; b) " + M(h || k ? "2 \\cdot " + pp(k) + " - " + C[1] + " = " + Cy : "-" + C[1]) + " ; c) le triangle est rectangle en A : " + M("\\frac{" + u + " \\cdot " + v + "}{2} = " + (u * v) / 2) + ", comme " + M("ABC") + "."), { ctx: "symetrie-centrale" }); },
     () => { const B = [R.int(-3, 3), R.int(-3, 3)], d = [nz(-5, 5), nz(-4, 4)], C = [B[0] + d[0], B[1] + d[1]], A = [R.int(-2, 6), R.int(-2, 6)], obj = pk(["un motif de frise", "une pièce de puzzle", "un logo"]);
       return Object.assign(P("Sur un quadrillage, on déplace " + obj + " par la translation qui envoie le point " + PC("B", B[0], B[1]) + " sur le point " + PC("C", C[0], C[1]) + ". Un sommet du motif est " + PC("A", A[0], A[1]) + ".",
@@ -498,8 +498,8 @@
       () => { const k = pk(["P", "A", "N"]), xs = pk([[1, 2, 3, 4], [2, 4, 5, 8], [1, 3, 5, 6]]), a = R.int(2, 6), b = nz(-6, 9);
         const ys = k === "P" ? xs.map((x) => a * x) : k === "A" ? xs.map((x) => a * x + b) : xs.map((x) => x * x + (R.rand() < 0.5 ? 0 : 1));
         const q0 = ys.map((v, i) => r6(v / xs[i])), ec = ys.slice(1).map((v, i) => r6((v - ys[i]) / (xs[i + 1] - xs[i])));
-        const why = k === "P" ? "Les quotients y ÷ x sont tous égaux à " + a + " : c'est proportionnel (y = " + a + "x)." : k === "A" ? "y augmente toujours de " + a + " quand x augmente de 1, mais y ÷ x n'est pas constant (" + dS(q0[0]) + " puis " + dS(q0[1]) + ") : c'est affine (y = " + a + "x " + (b < 0 ? "− " + -b : "+ " + b) + "), pas proportionnel." : "Les accroissements ne sont pas réguliers (y augmente de " + dS(ec[0]) + " puis de " + dS(ec[1]) + " par unité de x) : ni proportionnel, ni affine.";
-        const why9 = k === "P" ? why : "Les quotients y ÷ x ne sont pas tous égaux (" + dS(q0[0]) + " puis " + dS(q0[1]) + ") : ce n'est pas proportionnel.";
+        const why = k === "P" ? "Les quotients " + M("y \\div x") + " sont tous égaux à " + a + " : c'est proportionnel (" + M("y = " + a + "x") + ")." : k === "A" ? M("y") + " augmente toujours de " + a + " quand " + M("x") + " augmente de 1, mais " + M("y \\div x") + " n'est pas constant (" + dS(q0[0]) + " puis " + dS(q0[1]) + ") : c'est affine (" + M("y = " + a + "x " + (b < 0 ? "- " + -b : "+ " + b)) + "), pas proportionnel." : "Les accroissements ne sont pas réguliers (" + M("y") + " augmente de " + dS(ec[0]) + " puis de " + dS(ec[1]) + " par unité de " + M("x") + ") : ni proportionnel, ni affine.";
+        const why9 = k === "P" ? why : "Les quotients " + M("y \\div x") + " ne sont pas tous égaux (" + dS(q0[0]) + " puis " + dS(q0[1]) + ") : ce n'est pas proportionnel.";
         return reco(k, "Voici un tableau de valeurs : " + table(xs, ys) + ".", why, why9, "reco-tableau", [GR("Quotient " + M("y \\div x") + " pour la première colonne ?", q0[0], M(fT(ys[0]) + " \\div " + xs[0] + " = " + fT(q0[0])) + "."), GR("Et pour la deuxième colonne ?", q0[1], M(fT(ys[1]) + " \\div " + xs[1] + " = " + fT(q0[1])) + ".")]); },
       avecG((C, y, fig) => { const N = y.length - 1; for (let t = 0; t < 30; t++) { const a = R.int(0, N - 2), b = R.int(a + 2, N); if (y[b] < y[a]) { const d = y[a] - y[b];
           return QN("Le graphique représente " + C.nom + ". De combien la valeur a-t-elle diminué entre " + M(a) + " et " + M(b) + " " + C.ul + " (en " + C.uy + ") ?", d,
@@ -559,7 +559,7 @@
         return QN("Calcule " + M("-" + v + "^2") + " pour " + M(v + " = " + xv) + ".", r,
           M("-" + v + "^2 = -(" + v + "^2)") + " : on calcule d'abord le carré, puis on prend l'opposé. " + M("-(" + (neg ? "(" + xv + ")" : xv) + ")^2 = -" + x * x) + ".",
           { ctx: "moins-carre", guide: [GR("Carré de " + M(xv) + " ?", x * x, M((neg ? "(" + xv + ")" : xv) + "^2 = " + x * x) + "."), GR("Opposé ?", r, M(r) + ".")],
-            traps: [TR(x * x, "Le signe − devant " + v + "² s'applique après le carré : −" + v + "² = −(" + v + "²), un nombre négatif."), TR(-2 * x, v + "² = " + v + " · " + v + ".")] }); },
+            traps: [TR(x * x, "Le signe − devant " + M(v + "^2") + " s'applique après le carré : " + M("-" + v + "^2 = -(" + v + "^2)") + ", un nombre négatif."), TR(-2 * x, M(v + "^2 = " + v + " \\cdot " + v) + ".")] }); },
       () => { const v = LT(), c = R.int(2, 5), m = pk([
           [c + " \\cdot " + v + " \\cdot " + v + " \\cdot " + v, c + v + "^3", [["(" + c + v + ")^3", "Le cube ne porte que sur " + v + " : " + c + " n'est multiplié qu'une fois."], [3 * c + v, v + " · " + v + " · " + v + " est un produit de trois " + v + " : " + v + "³, pas 3" + v + "."], [c + "^3" + v, "Le nombre " + c + " n'apparaît qu'une fois : il n'est pas au cube."]]],
           [v + " \\cdot " + v + " + " + v + " \\cdot " + v, "2" + v + "^2", [[v + "^4", "On additionne deux " + v + "² : 2" + v + "², pas " + v + "⁴."], ["4" + v, v + " · " + v + " = " + v + "², pas 2" + v + "."], ["2" + v + "^4", v + "² + " + v + "² = 2" + v + "² : l'exposant ne change pas quand on additionne."]]],
@@ -572,7 +572,7 @@
         return QN("Calcule " + M(c + "(" + v + " + " + m + ")^2") + " pour " + M(v + " = " + x) + ".", r,
           "D'abord la parenthèse, puis le carré, puis la multiplication : " + M(c + " \\cdot (" + x + " + " + m + ")^2 = " + c + " \\cdot " + (x + m) + "^2 = " + c + " \\cdot " + (x + m) ** 2 + " = " + r) + ".",
           { ctx: "parenthese-carre", guide: [GR("Parenthèse : " + M(x + " + " + m) + " ?", x + m, M(x + m) + "."), GR("Son carré ?", (x + m) ** 2, M((x + m) ** 2) + "."), GR("Résultat ?", r, M(r) + ".")],
-            traps: [TR((c * (x + m)) ** 2, "Le carré ne porte que sur la parenthèse : on multiplie par " + c + " après."), TR(c * (x * x + m * m), "(" + v + " + " + m + ")² n'est pas " + v + "² + " + m + "² : calcule d'abord la parenthèse."), TR(c * 2 * (x + m), "Le carré : la parenthèse multipliée par elle-même, pas par 2.")] }); },
+            traps: [TR((c * (x + m)) ** 2, "Le carré ne porte que sur la parenthèse : on multiplie par " + c + " après."), TR(c * (x * x + m * m), M("(" + v + " + " + m + ")^2") + " n'est pas " + M(v + "^2 + " + m + "^2") + " : calcule d'abord la parenthèse."), TR(c * 2 * (x + m), "Le carré : la parenthèse multipliée par elle-même, pas par 2.")] }); },
     ],
     2: [
       () => { const v = LT(), k = R.int(2, 7), m = R.int(2, 9) * pk([1, -1]); if (k === Math.abs(m)) return null; const km = k * m;
@@ -581,17 +581,17 @@
           "Distributivité : " + M(k + "(" + v + sg(m) + ") = " + k + " \\cdot " + v + " + " + k + " \\cdot (" + m + ") = " + k + v + sg(km)) + ".",
           { ctx: "equiv-developpe", guide: [GR("Vérifie avec " + M(v + " = 1") + " : valeur de " + M(k + "(1" + sg(m) + ")") + " ?", k * (1 + m), M(k * (1 + m)) + ".")] }); },
       () => { const [a, b] = [R.int(2, 6), R.int(2, 6)], t = pk([
-          ["(a + b)^2", "a^2 + b^2", (a + b) ** 2, a * a + b * b, "(a + b)² n'est pas égal à a² + b² : il manque le terme 2ab."],
-          ["2(a + b)", "2a + b", 2 * (a + b), 2 * a + b, "2(a + b) = 2a + 2b : le 2 multiplie aussi b."],
-          ["(ab)^2", "ab^2", (a * b) ** 2, a * b * b, "(ab)² = a²b² : le carré porte sur a et sur b."],
+          ["(a + b)^2", "a^2 + b^2", (a + b) ** 2, a * a + b * b, "\\((a + b)^2\\) n'est pas égal à \\(a^2 + b^2\\) : il manque le terme \\(2ab\\)."],
+          ["2(a + b)", "2a + b", 2 * (a + b), 2 * a + b, "\\(2(a + b) = 2a + 2b\\) : le 2 multiplie aussi \\(b\\)."],
+          ["(ab)^2", "ab^2", (a * b) ** 2, a * b * b, "\\((ab)^2 = a^2b^2\\) : le carré porte sur \\(a\\) et sur \\(b\\)."],
         ]); if (a === b && t[0] === "(ab)^2") return null; const d = t[2] - t[3], w = pk(["Lina", "Noé", "Inès", "Yanis", "Mia", "Sam"]);
         return QN(w + " affirme que " + M(t[0] + " = " + t[1]) + " pour toutes les valeurs de " + M("a") + " et " + M("b") + ". Teste avec " + M("a = " + a) + " et " + M("b = " + b) + " : calcule " + M(t[0]) + " et " + M(t[1]) + ", puis tape la différence (la première valeur moins la deuxième).", d, /* 26.11 soir (vraisemblance) : « calcule (a + b)² moins a² + b² » se lisait (a + b)² − a² + b² */
           M(t[0]) + " vaut " + M(t[2]) + " et " + M(t[1]) + " vaut " + M(t[3]) + " : la différence est " + M(d) + ", pas 0. Une seule valeur suffit pour montrer que les expressions ne sont pas équivalentes. " + t[4],
           { ctx: "contre-exemple", guide: [GR("Valeur de " + M(t[0]) + " ?", t[2], M(t[2]) + "."), GR("Valeur de " + M(t[1]) + " ?", t[3], M(t[3]) + "."), GR("Différence ?", d, M(d) + ".")],
-            traps: [TR(0, "Calcule vraiment les deux expressions avec a = " + a + " et b = " + b + " : elles ne donnent pas la même valeur."), TR(-d, "On calcule la première moins la deuxième.")] }); },
+            traps: [TR(0, "Calcule vraiment les deux expressions avec " + M("a = " + a) + " et " + M("b = " + b) + " : elles ne donnent pas la même valeur."), TR(-d, "On calcule la première moins la deuxième.")] }); },
       () => { const v = LT(), a = R.int(3, 8), b = R.int(2, 5), c = R.int(1, a - 1);
         return QC("Laquelle de ces expressions est égale à " + M(a + v + " + " + b + v + " \\cdot " + v + " - " + mono(c, v)) + " ?",
-          [["\\(" + b + v + "^2 + " + mono(a - c, v) + "\\)", ""], ["\\(" + mono(a + b - c, v) + "^2\\)", "On ne peut pas additionner des " + v + " et des " + v + "² : ce ne sont pas des termes semblables."], ["\\(" + b + v + "^2 + " + mono(a + c, v) + "\\)", "Attention au signe : on soustrait " + mono(c, v) + "."], ["\\(" + mono(a + 2 * b - c, v) + "\\)", v + " · " + v + " = " + v + "², pas 2" + v + "."]],
+          [["\\(" + b + v + "^2 + " + mono(a - c, v) + "\\)", ""], ["\\(" + mono(a + b - c, v) + "^2\\)", "On ne peut pas additionner des " + M(v) + " et des " + M(v + "^2") + " : ce ne sont pas des termes semblables."], ["\\(" + b + v + "^2 + " + mono(a + c, v) + "\\)", "Attention au signe : on soustrait " + M(mono(c, v)) + "."], ["\\(" + mono(a + 2 * b - c, v) + "\\)", M(v + " \\cdot " + v + " = " + v + "^2") + ", pas " + M("2" + v) + "."]],
           M(b + v + " \\cdot " + v + " = " + b + v + "^2") + " ; on regroupe les termes en " + M(v) + " : " + M(a + v + " - " + mono(c, v) + " = " + mono(a - c, v)) + ". Résultat : " + M(b + v + "^2 + " + mono(a - c, v)) + ".",
           { ctx: "equiv-reduire", guide: [GR("Coefficient de " + M(v) + " après regroupement ?", a - c, M(a + " - " + c + " = " + (a - c)) + ".")] }); },
     ],
@@ -630,7 +630,7 @@
   };
   const LCP = [
     () => { const k = R.int(3, 6), m = R.int(2, 6), v = R.int(3, 7), A = k * (v + m) - v; /* 26.11 soir : k ≥ 3 (k = 2 donnait le coefficient 1, « B = x + … ») */
-      return P("On compare " + M("A = " + k + "(x + " + m + ") - x") + " et " + M("B = " + (k - 1 === 1 ? "" : k - 1) + "x + " + k * m) + ".", [["a) Valeur de A pour x = " + v, A], ["b) Valeur de B pour x = " + v, A], ["c) Coefficient de x dans A réduite", k - 1]],
+      return P("On compare " + M("A = " + k + "(x + " + m + ") - x") + " et " + M("B = " + (k - 1 === 1 ? "" : k - 1) + "x + " + k * m) + ".", [["a) Valeur de A pour " + M("x = " + v), A], ["b) Valeur de B pour " + M("x = " + v), A], ["c) Coefficient de " + M("x") + " dans A réduite", k - 1]],
         ["Remplace x par " + v + ", parenthèse d'abord.", "A = " + k + "x + " + k * m + " − x."], "a) " + M(k + " \\cdot " + (v + m) + " - " + v + " = " + A) + " ; b) " + M((k - 1) * v + " + " + k * m + " = " + A) + " ; c) " + M("A = " + (k - 1 === 1 ? "" : k - 1) + "x + " + k * m + " = B") + " : les expressions sont équivalentes."); },
   ];
 
@@ -674,9 +674,9 @@
         defis: ["Dans 4253, que vaut le chiffre 2 ? Tape sa valeur.", "Combien de dizaines y a-t-il en tout dans 2053 ? Tape ce nombre."],
         play: toi(["Positions de droite à gauche : unités, dizaines, centaines, milliers.", "On barre le chiffre des unités."], [W(200, "Le 2 est au rang des centaines : 2 · 100 = 200."), W(205, "2053 = 205 dizaines et 3 unités.")]) } },
     { id: "fctlec", theme: "fa", label: "Lire un graphique, reconnaître une fonction", ex: "\\text{droite par l'origine} \\to \\text{proportionnalité}", CH: [9], lv: FL, probs: FLP,
-      hint: "Le temps se lit sur l'axe horizontal, la valeur sur l'axe vertical. Proportionnel : droite qui passe par l'origine (y ÷ x constant). Affine : droite qui ne passe pas par l'origine.",
+      hint: "Le temps se lit sur l'axe horizontal, la valeur sur l'axe vertical. Proportionnel : droite qui passe par l'origine (\\(y \\div x\\) constant). Affine : droite qui ne passe pas par l'origine.",
       lesson: ["Lire un graphique, reconnaître une fonction", "Un graphique montre comment une grandeur varie en fonction d'une autre.",
-        "On lit une valeur en partant de l'axe horizontal (la variable, souvent le temps), on monte jusqu'au graphique, puis on lit sur l'axe vertical. Le graphique monte : la grandeur augmente ; il descend : elle diminue ; il est horizontal : elle reste constante. Une situation est proportionnelle si y ÷ x est toujours le même (graphique : droite qui passe par l'origine). Elle est affine si y augmente toujours de la même quantité quand x augmente de 1, avec une valeur de départ (graphique : droite qui ne passe pas par l'origine). Sinon, ce n'est ni l'un ni l'autre.",
+        "On lit une valeur en partant de l'axe horizontal (la variable, souvent le temps), on monte jusqu'au graphique, puis on lit sur l'axe vertical. Le graphique monte : la grandeur augmente ; il descend : elle diminue ; il est horizontal : elle reste constante. Une situation est proportionnelle si \\(y \\div x\\) est toujours le même (graphique : droite qui passe par l'origine). Elle est affine si \\(y\\) augmente toujours de la même quantité quand \\(x\\) augmente de 1, avec une valeur de départ (graphique : droite qui ne passe pas par l'origine). Sinon, ce n'est ni l'un ni l'autre.",
         ["Taxi : 6 CHF + 3 CHF par km : affine (6 CHF à 0 km).", "Croissants à 1,20 CHF : proportionnel (0 croissant, 0 CHF)."],
         "Une augmentation régulière ne suffit pas pour la proportionnalité : il faut aussi que la grandeur soit nulle au départ."],
       comps: ["Lire une valeur, un maximum, une durée", "Reconnaître une situation de proportionnalité ; lire une variation", "Reconnaître sur un graphique ; augmentation moyenne"],
@@ -685,14 +685,14 @@
         defis: ["Un taxi facture 6 CHF de prise en charge plus 2,50 CHF par km. Tape le prix (en CHF) d'une course de 4 km.", "Tape le prix d'une course de 8 km."],
         play: toi(["2,50 · 4, puis ajoute la prise en charge.", "2,50 · 8 + 6."], [W(16, "2,50 · 4 + 6 = 16 CHF."), W(26, "2,50 · 8 + 6 = 26 CHF : pas le double de 16, ce n'est pas proportionnel.")]) } },
     { id: "litconv", theme: "fa", label: "Écriture algébrique et expressions équivalentes", ex: "3x^2 = 3 \\cdot x \\cdot x", CH: [10], lv: LC, probs: LCP,
-      hint: "3x² = 3 · x · x (le carré ne porte que sur x) ; −x² = −(x²). Deux expressions sont équivalentes si elles se réduisent à la même forme ; une seule valeur qui donne deux résultats différents suffit à montrer qu'elles ne le sont pas.",
+      hint: "\\(3x^2 = 3 \\cdot x \\cdot x\\) (le carré ne porte que sur \\(x\\)) ; \\(-x^2 = -(x^2)\\). Deux expressions sont équivalentes si elles se réduisent à la même forme ; une seule valeur qui donne deux résultats différents suffit à montrer qu'elles ne le sont pas.",
       lesson: ["Écriture algébrique, expressions équivalentes", "Les conventions d'écriture disent exactement quel calcul une expression représente.",
         "On n'écrit pas le signe · devant une lettre ou une parenthèse : \\(3x = 3 \\cdot x\\), \\(2(x + 1) = 2 \\cdot (x + 1)\\). Un exposant ne porte que sur ce qui le précède immédiatement : \\(3x^2 = 3 \\cdot x \\cdot x\\), alors que \\((3x)^2 = 9x^2\\) ; \\(-x^2 = -(x^2)\\). Priorités : parenthèses, puissances, multiplications, additions. Deux expressions sont équivalentes si elles donnent la même valeur pour toutes les valeurs de la lettre : on le montre en développant et en réduisant. Pour montrer qu'elles ne le sont pas, une seule valeur suffit (un contre-exemple).",
         ["\\(3x^2\\) pour \\(x = 4\\) : \\(3 \\cdot 16 = 48\\) (et non \\(12^2 = 144\\)).", "\\((a + b)^2\\) et \\(a^2 + b^2\\) avec \\(a = 2\\), \\(b = 3\\) : 25 et 13, pas équivalentes."],
         "\\(-x^2\\) est toujours négatif (ou nul) : pour \\(x = -3\\), \\(-x^2 = -9\\)."],
       comps: ["Appliquer les conventions d'écriture", "Reconnaître une expression équivalente ; contre-exemple", "Comparer plusieurs expressions"],
       act: { retiens: { regle: "\\(3x^2 = 3 \\cdot x \\cdot x\\) ; \\(-x^2 = -(x^2)\\). Équivalentes : même forme réduite. Un contre-exemple suffit pour dire « pas équivalentes ».", exemple: ["\\(3x^2\\) pour \\(x = 4\\) : 48.", "\\((2 + 3)^2 = 25\\), mais \\(2^2 + 3^2 = 13\\)."], piege: "\\((a + b)^2\\) n'est pas égal à \\(a^2 + b^2\\)." },
-        predict: { q: "Pour \\(x = 4\\), que vaut \\(3x^2\\) ?", choices: ["48", "144", "24"], good: 0, why: "Le carré ne porte que sur x : 3 · 4² = 3 · 16 = 48. (3 · 4)² = 144 serait \\((3x)^2\\)." },
+        predict: { q: "Pour \\(x = 4\\), que vaut \\(3x^2\\) ?", choices: ["48", "144", "24"], good: 0, why: "Le carré ne porte que sur \\(x\\) : \\(3 \\cdot 4^2 = 3 \\cdot 16 = 48\\). \\((3 \\cdot 4)^2 = 144\\) serait \\((3x)^2\\)." },
         defis: ["Tape la valeur de \\(3x^2\\) pour \\(x = 4\\).", "Tape \\((a + b)^2 - (a^2 + b^2)\\) pour \\(a = 2\\) et \\(b = 3\\)."],
         play: toi(["D'abord 4², puis multiplie par 3.", "(2 + 3)² = 25 ; 2² + 3² = 13."], [W(48, "3 · 16 = 48."), W(12, "25 − 13 = 12 = 2 · 2 · 3 : les deux expressions ne sont pas équivalentes.")]) } },
   ]);
@@ -742,7 +742,7 @@
       () => { const L = R.int(2, 9), k = pk([-1.5, -2, -3, 2.5, -0.5, 1.5]), v = r6(Math.abs(k) * L); if (k === -0.5 && L % 2) return null;
         return QN("Une homothétie de rapport " + nT(k) + " envoie le segment " + M("[AB]") + " sur " + M("[A'B']") + ". On sait que " + M("AB = " + L) + " cm. Combien mesure " + M("A'B'") + " (en cm) ?", v,
           "Les longueurs sont multipliées par " + M("|k| = " + fT(Math.abs(k))) + " (une longueur est positive) : " + M("A'B' = " + fT(Math.abs(k)) + " \\cdot " + L + " = " + fT(v)) + " cm.",
-          { ctx: "hom-longueur", guide: [GR("Facteur des longueurs " + M("|k|") + " ?", Math.abs(k), M(fT(Math.abs(k))) + "."), GR(M("A'B'") + " ?", v, M(fT(v)) + " cm.")], traps: [TR(r6(k * L), "Une longueur n'est jamais négative : on multiplie par |k| = " + dS(Math.abs(k)) + "."), TR(r6(L / Math.abs(k)), "On multiplie par |k|, on ne divise pas."), TR(r6(k * k * L), "k², c'est pour les aires.")] }); },
+          { ctx: "hom-longueur", guide: [GR("Facteur des longueurs " + M("|k|") + " ?", Math.abs(k), M(fT(Math.abs(k))) + "."), GR(M("A'B'") + " ?", v, M(fT(v)) + " cm.")], traps: [TR(r6(k * L), "Une longueur n'est jamais négative : on multiplie par |k| = " + dS(Math.abs(k)) + "."), TR(r6(L / Math.abs(k)), "On multiplie par |k|, on ne divise pas."), TR(r6(k * k * L), "\\(k^2\\), c'est pour les aires.")] }); },
     ],
     3: [
       () => { const d = R.int(2, 8), k = pk([-1.5, -2, -2.5, -3, -0.5]), D = r6(-k * d);
@@ -759,7 +759,7 @@
       () => { const A = R.int(3, 20), k = pk([-2, -3, 1.5, -1.5, -0.5, 2.5]), v = r6(k * k * A);
         return QN("Une figure a une aire de " + M(A) + " cm². On lui applique une homothétie de rapport " + nT(k) + ". Quelle est l'aire de l'image (en cm²) ?", v,
           "Les longueurs sont multipliées par " + M(fT(Math.abs(k))) + ", les aires par " + M("k^2 = " + fT(k * k)) + " : " + M(A + " \\cdot " + fT(k * k) + " = " + fT(v)) + " cm².",
-          { ctx: "hom-aire", guide: [GR(M("k^2") + " ?", r6(k * k), M("(" + fT(k) + ")^2 = " + fT(k * k)) + "."), GR("Aire de l'image ?", v, M(fT(v)) + " cm².")], traps: [TR(r6(k * A), "Une aire est multipliée par k², et elle n'est jamais négative."), TR(r6(Math.abs(k) * A), "Les aires sont multipliées par k², pas par |k|."), TR(-v, "Un carré est toujours positif : (" + dS(k) + ")² = " + dS(k * k) + ".")] }); },
+          { ctx: "hom-aire", guide: [GR(M("k^2") + " ?", r6(k * k), M("(" + fT(k) + ")^2 = " + fT(k * k)) + "."), GR("Aire de l'image ?", v, M(fT(v)) + " cm².")], traps: [TR(r6(k * A), "Une aire est multipliée par \\(k^2\\), et elle n'est jamais négative."), TR(r6(Math.abs(k) * A), "Les aires sont multipliées par \\(k^2\\), pas par \\(|k|\\)."), TR(-v, "Un carré est toujours positif : " + M("(" + dec(k) + ")^2 = " + dec(k * k)) + ".")] }); },
     ],
   };
   // volcone : cône et sphère (31-SO2, 11e) : solides de révolution, sphère et boule, sections, génératrice.
@@ -785,7 +785,7 @@
         return QN("Un cône de révolution a une hauteur de " + M(h) + " cm et un rayon de base de " + M(r) + " cm. Quelle est la longueur de sa génératrice (du sommet à un point du cercle de base), en cm ?", g,
           "La hauteur, le rayon et la génératrice forment un triangle rectangle : " + M("g = \\sqrt{" + h + "^2 + " + r + "^2} = \\sqrt{" + g * g + "} = " + g) + " cm.",
           { ctx: "generatrice", fig: FIG.cone("r = " + r, "h = " + h), guide: [GR(M("g^2 = h^2 + r^2") + " ?", g * g, M(h * h + " + " + r * r + " = " + g * g) + "."), GR(M("g") + " ?", g, M(g) + " cm.")],
-            traps: [TR(h + r, "Pythagore : on additionne les carrés, puis on prend la racine."), TR(g * g, "C'est g² : prends la racine carrée."), TR(Math.sqrt(Math.abs(h * h - r * r)), "La génératrice est l'hypoténuse : on additionne les carrés."),
+            traps: [TR(h + r, "Pythagore : on additionne les carrés, puis on prend la racine."), TR(g * g, "C'est \\(g^2\\) : prends la racine carrée."), TR(Math.sqrt(Math.abs(h * h - r * r)), "La génératrice est l'hypoténuse : on additionne les carrés."),
               /* 28.11 (signal muet : 75 % d'échec, réponse « 3 » = le rayon) */ TR(r, "C'est le rayon. La génératrice va du sommet au bord de la base : c'est l'hypoténuse du triangle hauteur – rayon – génératrice."), TR(h, "C'est la hauteur. La génératrice va du sommet au bord de la base : c'est l'hypoténuse, plus longue que la hauteur.")] }); },
       () => { const t = pk(TRI), [d, rho] = R.rand() < 0.5 ? [t[0], t[1]] : [t[1], t[0]], Rr = t[2], o = Rr <= 6 ? "une orange" : Rr <= 13 ? "un ballon" : "une boule de polystyrène";
         return QN("On coupe " + o + " (une boule de rayon " + M(Rr) + " cm) par un plan situé à " + M(d) + " cm de son centre. La section est un disque. Quel est son rayon (en cm) ?", rho,
@@ -802,7 +802,7 @@
         return QN("Une boule de rayon " + M(Rr) + " cm est coupée par un plan ; la section est un disque de rayon " + M(rho) + " cm. À quelle distance du centre de la boule se trouve ce plan (en cm) ?", d,
           "Triangle rectangle : hypoténuse " + M(Rr) + " (rayon de la boule), côtés " + M(rho) + " et " + M("d") + " : " + M("d = \\sqrt{" + Rr + "^2 - " + rho + "^2} = " + d) + " cm.",
           { ctx: "section-distance", guide: [GR(M("d^2 = R^2 - r^2") + " ?", d * d, M(Rr * Rr + " - " + rho * rho + " = " + d * d) + "."), GR(M("d") + " ?", d, M(d) + " cm.")],
-            traps: [TR(Rr - rho, "Pythagore : on soustrait les carrés."), TR(d * d, "C'est d² : prends la racine.")] }); },
+            traps: [TR(Rr - rho, "Pythagore : on soustrait les carrés."), TR(d * d, "C'est \\(d^2\\) : prends la racine.")] }); },
       () => { const t = pk(TRI), [a, b] = R.rand() < 0.5 ? [t[0], t[1]] : [t[1], t[0]], g = t[2], p = 2 * a + 2 * g;
         return QN("Un triangle rectangle dont les côtés de l'angle droit mesurent " + M(a) + " cm et " + M(b) + " cm tourne autour du côté de " + M(b) + " cm. On coupe le cône obtenu par un plan qui contient son axe. Quel est le périmètre de la section (en cm) ?", p,
           "La section est un triangle isocèle : base = diamètre " + M(2 * a) + " cm, côtés = génératrices " + M("\\sqrt{" + a + "^2 + " + b + "^2} = " + g) + " cm. Périmètre : " + M(2 * a + " + 2 \\cdot " + g + " = " + p) + " cm.",

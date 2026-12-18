@@ -44,7 +44,7 @@
     /* 26.11 (vraisemblance, décision de l'enseignant) : un seul contexte (le carrelage) ; les boîtes empilées sont retirées. */
     return PB("On veut carreler sans découpe une salle rectangulaire de " + X(a) + " cm sur " + X(b) + " cm avec des carreaux carrés identiques, les plus grands possible. Les carreaux sont vendus par boîtes de 10.",
       [["a) Côté des carreaux, en cm (algorithme d'Euclide conseillé)", g], ["b) Nombre de carreaux", m * n], ["c) Nombre de boîtes à acheter, au minimum", Math.ceil((m * n) / 10)]],
-      ["Euclide : PGDC(a ; b) = PGDC(b ; reste de a ÷ b), jusqu'au reste nul.", "c) Il faut au moins le nombre de carreaux : on arrondit à la boîte supérieure."],
+      ["Euclide : \\(\\text{PGDC}(a ; b) = \\text{PGDC}(b ; \\text{reste de } a \\div b)\\), jusqu'au reste nul.", "c) Il faut au moins le nombre de carreaux : on arrondit à la boîte supérieure."],
       "a) PGDC(" + a + " ; " + b + ") = " + g + " cm. b) " + M((a / g) + " \\cdot " + (b / g) + " = " + m * n) + " carreaux. c) " + M(m * n + " \\div 10") + " arrondi à l'unité supérieure : " + Math.ceil((m * n) / 10) + " boîtes.");
   });
   // ---------- fracper : 1re Collège ----------
@@ -71,7 +71,7 @@
     const A = p * p * m, prod = 4 * m - nn, bb = pk([[7, 5], [11, 7], [13, 11], [10, 6], [8, 6]]);
     return PB("Calcul avec des racines carrées (sans calculatrice).",
       [["a) " + M("\\sqrt{" + A + "}") + " s'écrit " + M("a\\sqrt{" + m + "}") + " : que vaut " + M("a") + " ?", p], ["b) " + M("(2\\sqrt{" + m + "} + \\sqrt{" + nn + "})(2\\sqrt{" + m + "} - \\sqrt{" + nn + "})") + " = ?", prod], ["c) " + M("\\frac{1}{\\sqrt{" + bb[0] + "} - \\sqrt{" + bb[1] + "}} = \\frac{\\sqrt{" + bb[0] + "} + \\sqrt{" + bb[1] + "}}{d}") + " : que vaut " + M("d") + " ?", bb[0] - bb[1]]],
-      ["a) Cherche le plus grand carré qui divise " + A + ".", "b) Identité (u + v)(u − v) = u² − v². c) Multiplie haut et bas par la quantité conjuguée."],
+      ["a) Cherche le plus grand carré qui divise " + A + ".", "b) Identité \\((u + v)(u - v) = u^2 - v^2\\). c) Multiplie haut et bas par la quantité conjuguée."],
       "a) " + M("\\sqrt{" + A + "} = \\sqrt{" + p * p + " \\cdot " + m + "} = " + p + "\\sqrt{" + m + "}") + ". b) " + M("(2\\sqrt{" + m + "})^2 - (\\sqrt{" + nn + "})^2 = " + 4 * m + " - " + nn + " = " + prod) + ". c) " + M("(\\sqrt{" + bb[0] + "} - \\sqrt{" + bb[1] + "})(\\sqrt{" + bb[0] + "} + \\sqrt{" + bb[1] + "}) = " + bb[0] + " - " + bb[1] + " = " + (bb[0] - bb[1])) + ".");
   });
 })();
@@ -184,7 +184,7 @@
     while (rd(rho, 0.1) !== rd(m / rd(V, 0.01), 0.1) || rd(19.3 * V, 0.1) !== rd(19.3 * rd(V, 0.01), 0.1) || mid(rho * 10) || mid(V * 100) || Math.abs(rd(rho, 0.1) - met[1]) > 0.15);
     return PB("Bob le pirate a trouvé des pièces qui ont l'air d'être en or. Une pièce est un cylindre de " + X(d) + " mm de diamètre et de " + X(e) + " mm d'épaisseur. L'or a une masse volumique de " + M("19{,}3") + " g/cm³.",
       [["a) Rayon de la pièce (cm)", d / 20], ["b) Volume de la pièce (cm³, au centième)", V, 0.01], ["c) Masse qu'elle aurait si elle était en or massif (g, au dixième)", 19.3 * V, 0.1], ["d) Sur la balance, la pièce pèse " + T(m) + " g. Masse volumique de son métal (g/cm³, au dixième)", rho, 0.1]],
-      ["a) 10 mm = 1 cm ; le rayon est la moitié du diamètre.", "b) Cylindre très plat : V = π · r² · h, avec l'épaisseur h en cm.", "c) Masse = masse volumique · volume.", "d) Masse volumique = masse ÷ volume ; compare avec celle de l'or."],
+      ["a) 10 mm = 1 cm ; le rayon est la moitié du diamètre.", "b) Cylindre très plat : \\(V = \\pi \\cdot r^2 \\cdot h\\), avec l'épaisseur \\(h\\) en cm.", "c) Masse = masse volumique · volume.", "d) Masse volumique = masse ÷ volume ; compare avec celle de l'or."],
       "a) " + M(d + " \\text{ mm} = " + N(d / 10) + " \\text{ cm}") + ", rayon " + X(d / 20) + " cm. b) " + M("\\pi \\cdot " + N(d / 20) + "^2 \\cdot " + N(e / 10) + AP(V, 0.01)) + " cm³. c) " + M("19{,}3 \\cdot " + N(rd(V, 0.01)) + AP(19.3 * V, 0.1)) + " g. d) " + M(N(m) + " \\div " + N(rd(V, 0.01)) + AP(rho, 0.1)) + " g/cm³, bien moins que 19,3 : ce n'est pas de l'or (c'est proche de la masse volumique " + met[0] + ", " + T(met[1]) + " g/cm³).");
   });
 
@@ -246,7 +246,7 @@
     const k = 4 * a, A0 = k * (x0 + a), T1 = k * (x1 + a), nd = A0 / 0.25;
     return PB("Un bassin carré de " + M("x") + " m de côté est entouré d'une allée de " + X(a) + " m de large. L'aire de l'allée vaut " + M("A = (x + " + N(2 * a) + ")^2 - x^2") + " (en m²).",
       [["a) En factorisant, " + M("A") + " s'écrit " + M("k(x + " + N(a) + ")") + " : que vaut " + M("k") + " ?", k], ["b) Aire de l'allée pour " + M("x = " + x0) + " (m²)", A0], ["c) Côté du bassin si l'allée a une aire de " + T(T1) + " m² (m)", x1], ["d) On pave l'allée avec des dalles carrées de 50 cm de côté. Nombre de dalles pour " + M("x = " + x0), nd]],
-      ["a) Différence de deux carrés : u² − v² = (u − v)(u + v), avec u = x + " + T(2 * a) + " et v = x ; réduis chaque facteur, puis mets en évidence.", "b) Remplace x par " + x0 + " dans la forme factorisée (c'est plus rapide).", "c) Écris « k(x + " + T(a) + ") = " + T(T1) + " » : divise par k, puis soustrais " + T(a) + ".", "d) Une dalle couvre 0,5 · 0,5 m² ; divise l'aire de l'allée par l'aire d'une dalle."],
+      ["a) Différence de deux carrés : " + M("u^2 - v^2 = (u - v)(u + v)") + ", avec " + M("u = x + " + N(2 * a)) + " et " + M("v = x") + " ; réduis chaque facteur, puis mets en évidence.", "b) Remplace x par " + x0 + " dans la forme factorisée (c'est plus rapide).", "c) Écris " + M("k(x + " + N(a) + ") = " + N(T1)) + " : divise par " + M("k") + ", puis soustrais " + T(a) + ".", "d) Une dalle couvre 0,5 · 0,5 m² ; divise l'aire de l'allée par l'aire d'une dalle."],
       "a) " + M("(x + " + N(2 * a) + " - x)(x + " + N(2 * a) + " + x) = " + N(2 * a) + "(2x + " + N(2 * a) + ") = " + N(k) + "(x + " + N(a) + ")") + ", donc " + M("k = " + N(k)) + ". b) " + M(N(k) + " \\cdot " + N(x0 + a) + " = " + N(A0)) + " m². c) " + M(N(k) + "(x + " + N(a) + ") = " + N(T1) + " \\iff x + " + N(a) + " = " + N(x1 + a) + " \\iff x = " + x1) + " m. d) " + M(N(A0) + " \\div 0{,}25 = " + N(nd)) + " dalles.");
   });
 
@@ -317,7 +317,7 @@
     while (frac(n) < 0.05 || frac(n) > 0.95 || rd(Vt, 0.1) !== rd(rd(Vc, 0.1) + rd(Vb, 0.1), 0.1) || mid(Vc * 10) || mid(Vb * 10));
     return PB("Un cornet de glace est un cône de " + X(r) + " cm de rayon et de " + X(h) + " cm de profondeur, rempli de glace et surmonté d'une demi-boule de glace de même rayon.",
       [["a) Volume de glace dans le cône (cm³, au dixième)", Vc, 0.1], ["b) Volume de la demi-boule (cm³, au dixième)", Vb, 0.1], ["c) Volume total de glace d'un cornet (cm³, au dixième)", Vt, 0.1], ["d) Un bac contient " + T(B) + " L de glace. Nombre de cornets complets qu'on peut servir", Math.floor(n)]],
-      ["a) Cône : π · r² · h ÷ 3.", "b) Boule : 4 ÷ 3 · π · r³ ; la demi-boule en est la moitié.", "c) Additionne les deux volumes.", "d) 1 L = 1 dm³ = 1'000 cm³ ; divise, puis ne garde que les cornets complets."],
+      ["a) Cône : \\(\\pi \\cdot r^2 \\cdot h \\div 3\\).", "b) Boule : \\(4 \\div 3 \\cdot \\pi \\cdot r^3\\) ; la demi-boule en est la moitié.", "c) Additionne les deux volumes.", "d) 1 L = 1 dm³ = 1'000 cm³ ; divise, puis ne garde que les cornets complets."],
       "a) " + M("\\frac{\\pi \\cdot " + N(r) + "^2 \\cdot " + h + "}{3}" + AP(Vc, 0.1)) + " cm³. b) " + M("\\frac{2}{3} \\pi \\cdot " + N(r) + "^3" + AP(Vb, 0.1)) + " cm³. c) " + M(N(rd(Vc, 0.1)) + " + " + N(rd(Vb, 0.1)) + AP(Vt, 0.1)) + " cm³. d) " + M(N(B * 1000) + " \\div " + N(rd(Vt, 0.1)) + AP(n, 0.01)) + " : " + Math.floor(n) + " cornets complets.");
   });
 
@@ -359,7 +359,7 @@
     const A = Bk * Z, pR = Z / 2, Rm = pR * (A - Bk * pR), pB = (c + Z) / 2, Bm = (pB - c) * (A - Bk * pB);
     return PB("Un club vend des t-shirts. Une étude montre qu'au prix de " + M("p") + " CHF, il en vend " + M("n = " + A + " - " + Bk + "p") + ".",
       [["a) Prix qui donne la plus grande recette (CHF)", pR], ["b) Recette maximale (CHF)", Rm], ["c) Chaque t-shirt coûte " + c + " CHF au club. Prix qui donne le plus grand bénéfice (CHF)", pB], ["d) Bénéfice maximal (CHF)", Bm]],
-      ["a) Recette = prix · nombre vendu : écris R(p), cherche ses deux zéros ; le sommet de la parabole est au milieu.", "b) Remplace p par ce prix dans R(p).", "c) Bénéfice par t-shirt : p − " + c + " ; écris B(p) = (p − " + c + ")(" + A + " − " + Bk + "p), cherche ses zéros, puis leur milieu.", "d) Remplace p par ce prix dans B(p)."],
+      ["a) Recette = prix · nombre vendu : écris " + M("R(p)") + ", cherche ses deux zéros ; le sommet de la parabole est au milieu.", "b) Remplace " + M("p") + " par ce prix dans " + M("R(p)") + ".", "c) Bénéfice par t-shirt : " + M("p - " + c) + " ; écris " + M("B(p) = (p - " + c + ")(" + A + " - " + Bk + "p)") + ", cherche ses zéros, puis leur milieu.", "d) Remplace " + M("p") + " par ce prix dans " + M("B(p)") + "."],
       "a) " + M("R(p) = p(" + A + " - " + Bk + "p)") + " s'annule en 0 et en " + Z + " : sommet en " + M("p = " + N(pR)) + " CHF. b) " + M("R(" + N(pR) + ") = " + N(pR) + " \\cdot " + N(A - Bk * pR) + " = " + N(Rm)) + " CHF. c) " + M("B(p) = (p - " + c + ")(" + A + " - " + Bk + "p)") + " s'annule en " + c + " et en " + Z + " : " + M("p = \\frac{" + c + " + " + Z + "}{2} = " + N(pB)) + " CHF. d) " + M("(" + N(pB) + " - " + c + ") \\cdot " + N(A - Bk * pB) + " = " + N(Bm)) + " CHF (le prix qui maximise la recette ne maximise pas le bénéfice).");
   });
 
@@ -379,7 +379,7 @@
     const a = (-4 * hh) / (L * L), y1 = hh + a * (L / 2 - 1) ** 2, wid = 2 * Math.sqrt((hh - H3) / -a), ht = hh + a * (w / 2) ** 2, htf = Math.floor(ht * 100 + 1e-9) / 100;
     return PB("Une arche a la forme d'une parabole. Ses deux pieds sont au sol, à " + X(L) + " m l'un de l'autre, et son sommet est à " + X(hh) + " m de haut. Dans un repère d'origine au sol, au milieu des deux pieds, elle a pour équation " + M("y = ax^2 + " + hh) + " (en m).",
       [["a) Coefficient " + M("a") + " (fraction acceptée)", a], ["b) Hauteur de l'arche à 1 m d'un pied (m, au centième)", y1, 0.01], ["c) Largeur de l'arche à " + H3 + " m de hauteur (m, au centième)", wid, 0.01], ["d) Hauteur maximale d'un camion de " + T(w) + " m de large qui passe en roulant au milieu (m, au centième inférieur)", htf]],
-      ["a) Un pied est au point (" + T(L / 2) + " ; 0) : remplace x et y dans l'équation et isole a.", "b) Ce point est à " + T(L / 2 - 1) + " m du milieu : remplace x.", "c) Résous a x² + " + hh + " = " + H3 + " : deux solutions opposées, la largeur est leur écart.", "d) Les coins du toit du camion sont à " + T(w / 2) + " m du milieu : hauteur de l'arche à cet endroit."],
+      ["a) Un pied est au point (" + T(L / 2) + " ; 0) : remplace " + M("x") + " et " + M("y") + " dans l'équation et isole " + M("a") + ".", "b) Ce point est à " + T(L / 2 - 1) + " m du milieu : remplace " + M("x") + ".", "c) Résous " + M("a x^2 + " + N(hh) + " = " + N(H3)) + " : deux solutions opposées, la largeur est leur écart.", "d) Les coins du toit du camion sont à " + T(w / 2) + " m du milieu : hauteur de l'arche à cet endroit."],
       "a) " + M("0 = a \\cdot " + N(L / 2) + "^2 + " + hh + " \\iff a = -" + fr(4 * hh, L * L)) + ". b) " + M("y(" + N(L / 2 - 1) + ") = -" + fr(4 * hh, L * L) + " \\cdot " + N(L / 2 - 1) + "^2 + " + hh + AP(y1, 0.01)) + " m. c) " + M("x^2 = \\frac{" + (hh - H3) + "}{" + fr(4 * hh, L * L) + "} = " + N(r6((hh - H3) / -a))) + ", " + M("x = \\pm" + N(rd(wid / 2, 0.0001))) + " : largeur " + M("2 \\cdot " + N(rd(wid / 2, 0.0001)) + AP(wid, 0.01)) + " m. d) " + M("y(" + N(w / 2) + ") = -" + fr(4 * hh, L * L) + " \\cdot " + N(w / 2) + "^2 + " + hh + AP(ht, 0.0001)) + " m : au plus " + M(N(htf)) + " m (arrondi vers le bas, sinon le camion touche).");
   });
 
@@ -398,7 +398,7 @@
     let n, d, P, Xm, need; do { n = ri(4, 9); d = pk([2, 2.5, 3, 4, 5]); P = n * (n + 1) * d; Xm = pk([8, 10, 12, 15]); need = Math.ceil(P / Xm); } while (P < 60 || P > 400 || need <= n + 1 || Number.isInteger(P / Xm));
     return PB("Des amis se partagent équitablement le prix d'un cadeau de " + X(P) + " CHF. Si une personne de plus participait, chacun paierait " + X(d) + " CHF de moins.",
       [["a) Nombre d'amis", n], ["b) Part de chacun (CHF)", P / n], ["c) Part de chacun avec une personne de plus (CHF)", P / (n + 1)], ["d) Nombre minimal de participants pour que chacun paie au plus " + Xm + " CHF", need]],
-      ["a) Avec n amis, chacun paie " + T(P) + " ÷ n ; avec une personne de plus, " + T(P) + " ÷ (n + 1). Écris que la différence vaut " + T(d) + ", multiplie par n(n + 1) et résous (n > 0).", "b) Prix du cadeau ÷ nombre d'amis.", "c) Prix du cadeau ÷ (nombre d'amis + 1).", "d) Résous " + T(P) + " ÷ m ≤ " + Xm + ", puis arrondis le nombre de participants vers le haut."],
+      ["a) Avec " + M("n") + " amis, chacun paie " + M(N(P) + " \\div n") + " ; avec une personne de plus, " + M(N(P) + " \\div (n + 1)") + ". Écris que la différence vaut " + T(d) + ", multiplie par " + M("n(n + 1)") + " et résous (" + M("n > 0") + ").", "b) Prix du cadeau ÷ nombre d'amis.", "c) Prix du cadeau ÷ (nombre d'amis + 1).", "d) Résous " + M(N(P) + " \\div m \\le " + Xm) + ", puis arrondis le nombre de participants vers le haut."],
       "a) " + M("\\frac{" + N(P) + "}{n} - \\frac{" + N(P) + "}{n + 1} = " + N(d) + " \\iff n(n + 1) = " + n * (n + 1) + " \\iff n^2 + n - " + n * (n + 1) + " = 0") + ", " + M("n = " + n) + ". b) " + M(N(P) + " \\div " + n + " = " + N(P / n)) + " CHF. c) " + M(N(P) + " \\div " + (n + 1) + " = " + N(P / (n + 1))) + " CHF. d) " + M("m \\ge " + N(P) + " \\div " + Xm + AP(P / Xm, 0.01)) + " : " + need + " participants.");
   });
 
@@ -456,7 +456,7 @@
     let P1, P2, J, Mab, n, jour; do { P1 = pk([2, 2.5, 3]); P2 = pk([1.5, 2]); J = pk([12, 15, 18]); Mab = pk([60, 70, 80, 90]); n = Math.ceil((J - P1) / P2 - 1e-9) + 1; jour = P1 + 2 * P2; } while (20 * jour - Mab < 10 || P1 + 3 * P2 >= J);
     return PB("Un parking coûte " + X(P1) + " CHF pour la première heure (ou moins), puis " + X(P2) + " CHF par heure supplémentaire commencée, avec un plafond de " + X(J) + " CHF par jour.",
       [["a) Prix pour 4 heures (CHF)", P1 + 3 * P2], ["b) Prix pour 1 h 20 min (CHF)", P1 + P2], ["c) À partir de combien d'heures entières paie-t-on le plafond ?", n], ["d) Lia s'y gare 3 heures par jour, 20 jours par mois. Économie par mois avec un abonnement mensuel à " + Mab + " CHF (CHF)", 20 * jour - Mab]],
-      ["a) Première heure, puis 3 heures supplémentaires.", "b) Une heure commencée est due entière : 1 h 20 min = première heure + une heure commencée.", "c) Cherche le plus petit nombre entier d'heures n tel que " + T(P1) + " + (n − 1) · " + T(P2) + " ≥ " + J + ".", "d) Prix d'une journée de 3 heures, fois 20 jours, moins le prix de l'abonnement."],
+      ["a) Première heure, puis 3 heures supplémentaires.", "b) Une heure commencée est due entière : 1 h 20 min = première heure + une heure commencée.", "c) Cherche le plus petit nombre entier d'heures " + M("n") + " tel que " + M(N(P1) + " + (n - 1) \\cdot " + N(P2) + " \\ge " + J) + ".", "d) Prix d'une journée de 3 heures, fois 20 jours, moins le prix de l'abonnement."],
       "a) " + M(N(P1) + " + 3 \\cdot " + N(P2) + " = " + N(P1 + 3 * P2)) + " CHF. b) " + M(N(P1) + " + " + N(P2) + " = " + N(P1 + P2)) + " CHF. c) " + M(N(P1) + " + (n - 1) \\cdot " + N(P2) + " \\ge " + J + " \\iff n - 1 \\ge " + N(rd((J - P1) / P2, 0.01))) + " : dès " + n + " heures. d) " + M("20 \\cdot " + N(jour) + " = " + N(20 * jour)) + " CHF sans abonnement ; " + M(N(20 * jour) + " - " + Mab + " = " + N(20 * jour - Mab)) + " CHF d'économie.");
   });
 

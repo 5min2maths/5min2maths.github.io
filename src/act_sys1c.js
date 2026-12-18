@@ -80,8 +80,8 @@
     sysgraph: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { exemple: ["\\(y = 2x + 1\\) et \\(y = 2x - 3\\) : parallèles, aucune solution.", "\\(x + y = 4\\) et \\(y = -x + 4\\) : confondues, une infinité.", "\\(y = x + 1\\) et \\(y = -x + 5\\) : sécantes en \\((2 \\,;\\, 3)\\)."] },
-      predict: { q: "Le système y = 2x + 1 et y = 2x − 3 a…", choices: ["une solution", "aucune solution", "une infinité de solutions"], good: 1, why: "Même pente 2, ordonnées à l'origine différentes : droites parallèles, jamais de point commun." },
-      defis: ["Quelle pente m rend y = mx + 1 parallèle à y = 3x − 2 ?", "Quelle valeur de b rend y = −x + b confondue avec la droite x + y = 4 ?", "Quelle pente m fait couper y = mx et y = 2x + 4 en x = 2 ?"],
+      predict: { q: "Le système \\(y = 2x + 1\\) et \\(y = 2x - 3\\) a…", choices: ["une solution", "aucune solution", "une infinité de solutions"], good: 1, why: "Même pente 2, ordonnées à l'origine différentes : droites parallèles, jamais de point commun." },
+      defis: ["Quelle pente \\(m\\) rend \\(y = mx + 1\\) parallèle à \\(y = 3x - 2\\) ?", "Quelle valeur de \\(b\\) rend \\(y = -x + b\\) confondue avec la droite \\(x + y = 4\\) ?", "Quelle pente \\(m\\) fait couper \\(y = mx\\) et \\(y = 2x + 4\\) en \\(x = 2\\) ?"],
       play: hunt({ label: "Valeur :",
         show: (v, s) => { const base = [(t) => 3 * t - 2, (t) => 4 - t, (t) => 2 * t + 4][s], mine = v === null ? null : [(t) => v * t + 1, (t) => -t + v, (t) => v * t][s];
           const out = v === null ? `<div class="small muted">${["Deux droites parallèles ont la même pente.", "Isole y dans x + y = 4.", "Au point d'intersection, les deux droites ont le même y."][s]}</div>`
@@ -92,8 +92,8 @@
     sys3: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Un système « en escalier » (triangulaire) se résout de bas en haut : on trouve \\(z\\), puis on remonte pour \\(y\\), puis pour \\(x\\). Quand chaque ligne est la somme de deux inconnues, on additionne les trois lignes : on obtient \\(2(x + y + z)\\).", exemple: ["\\(\\begin{cases} x + y + z = 9 \\\\ y + z = 7 \\\\ z = 3 \\end{cases}\\) : \\(z = 3\\), \\(y = 4\\), \\(x = 2\\).", "\\(\\begin{cases} x + y = 7 \\\\ y + z = 9 \\\\ x + z = 8 \\end{cases}\\) : la somme des lignes donne \\(2x + 2y + 2z = 24\\), donc \\(x + y + z = 12\\)."] },
-      predict: { q: "x + y + z = 6, y + z = 5 et z = 2. Que vaut x ?", choices: ["1", "3", "4"], good: 0, why: "On remonte : z = 2, puis y = 5 − 2 = 3, puis x = 6 − 3 − 2 = 1." },
-      defis: ["Système x + y + z = 9, y + z = 7, z = 3 : que vaut y ?", "Même système : que vaut x ?", "x + y = 7, y + z = 9, x + z = 8 : additionne les trois lignes. Que vaut x + y + z ?"],
+      predict: { q: "\\(x + y + z = 6\\), \\(y + z = 5\\) et \\(z = 2\\). Que vaut \\(x\\) ?", choices: ["1", "3", "4"], good: 0, why: "On remonte : \\(z = 2\\), puis \\(y = 5 - 2 = 3\\), puis \\(x = 6 - 3 - 2 = 1\\)." },
+      defis: ["Système \\(x + y + z = 9\\), \\(y + z = 7\\), \\(z = 3\\) : que vaut \\(y\\) ?", "Même système : que vaut \\(x\\) ?", "\\(x + y = 7\\), \\(y + z = 9\\), \\(x + z = 8\\) : additionne les trois lignes. Que vaut \\(x + y + z\\) ?"],
       play: hunt({ label: "Ta réponse :",
         show: (v, s) => `<div class="act-out" style="text-align:left">${["x + y + z = 9<br>y + z = 7<br>z = 3", "x + y + z = 9<br>y + z = 7 (donc y = 4)<br>z = 3", "x + y = 7<br>y + z = 9<br>x + z = 8"][s]}</div>` + (v === null ? "" : `<div class="act-out">${[v === 4 ? "✓ y = 7 − 3 = 4" : "Avec z = 3 : y + 3 = 7…", v === 2 ? "✓ x = 9 − 4 − 3 = 2" : "x + 4 + 3 = 9…", v === 12 ? "✓ 2(x + y + z) = 24, donc 12" : "La somme des trois lignes vaut 24 = 2(x + y + z)…"][s]}</div>`),
         wins: [W(4, "z = 3, donc y = 7 − 3 = 4."), W(2, "x = 9 − 4 − 3 = 2 : solution (2 ; 4 ; 3)."), W(12, "2(x + y + z) = 24, donc x + y + z = 12 ; puis z = 12 − 7 = 5, x = 3, y = 4.")] }),
@@ -102,8 +102,8 @@
     affzero: {
       /* Retiens limité à ce que présentent les défis (24.11, règle du 15.11) */
       retiens: { regle: "Zéro : on résout \\(ax + b = 0\\), \\(x = -\\frac{b}{a}\\). Si \\(a > 0\\), la fonction est négative avant le zéro et positive après ; si \\(a < 0\\), c'est l'inverse." },
-      predict: { q: "f(x) = 3x − 12. Son zéro est…", choices: ["−12", "4", "12"], good: 1, why: "3x − 12 = 0 donne x = 4 : la droite coupe l'axe horizontal en 4. −12 est l'ordonnée à l'origine." },
-      defis: ["Zéro de f(x) = 2x − 6 ?", "Zéro de f(x) = −3x + 12 ?", "Zéro de f(x) = 0,5x + 2 ?"],
+      predict: { q: "\\(f(x) = 3x - 12\\). Son zéro est…", choices: ["−12", "4", "12"], good: 1, why: "\\(3x - 12 = 0\\) donne \\(x = 4\\) : la droite coupe l'axe horizontal en 4. −12 est l'ordonnée à l'origine." },
+      defis: ["Zéro de \\(f(x) = 2x - 6\\) ?", "Zéro de \\(f(x) = -3x + 12\\) ?", "Zéro de \\(f(x) = 0{,}5x + 2\\) ?"],
       play: hunt({ label: "x =",
         show: (v, s) => { const f = [(t) => 2 * t - 6, (t) => -3 * t + 12, (t) => 0.5 * t + 2][s];
           return plot([f], v) + (v === null ? `<div class="small muted">Le zéro est l'abscisse où la droite coupe l'axe horizontal.</div>` : `<div class="act-out">f(${nb(v)}) = <b>${nb(f(v))}</b> → ${Math.abs(f(v)) < 1e-9 ? '<b class="act-ok">zéro !</b>' : f(v) > 0 ? "positif" : "négatif"}</div>`); },

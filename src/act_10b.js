@@ -116,8 +116,8 @@
 
   Object.assign(ACTIVE, {
     eqverif: {
-      predict: { q: "Le nombre 3 est-il solution de l'équation 4x − 5 = x + 4 ?", choices: ["Oui", "Non"], good: 0, why: "On remplace x par 3 dans chaque membre, séparément : à gauche 4 · 3 − 5 = 7, à droite 3 + 4 = 7. Les deux membres sont égaux : 3 est solution." },
-      defis: ["Teste des valeurs de x jusqu'à équilibrer la balance 2x + 5 = 17.", "Équilibre 5x + 7 = 2x − 2 : cette fois, les deux plateaux changent.", "x² + 6 = 5x a deux solutions : trouve l'une d'elles."],
+      predict: { q: "Le nombre 3 est-il solution de l'équation \\(4x - 5 = x + 4\\) ?", choices: ["Oui", "Non"], good: 0, why: "On remplace \\(x\\) par 3 dans chaque membre, séparément : à gauche \\(4 \\cdot 3 - 5 = 7\\), à droite \\(3 + 4 = 7\\). Les deux membres sont égaux : 3 est solution." },
+      defis: ["Teste des valeurs de \\(x\\) jusqu'à équilibrer la balance \\(2x + 5 = 17\\).", "Équilibre \\(5x + 7 = 2x - 2\\) : cette fois, les deux plateaux changent.", "\\(x^2 + 6 = 5x\\) a deux solutions : trouve l'une d'elles."],
       play: hunt({ label: "x", start: 1, min: -10, max: 10,
         show: (x, s) => balance(x, s),
         wins: [W(6, "x = 6 : 2 · 6 + 5 = 17. Les deux membres sont égaux : 6 est solution."), W(-3, "x = −3 : à gauche 5 · (−3) + 7 = −8, à droite 2 · (−3) − 2 = −8. Une solution peut être négative."),

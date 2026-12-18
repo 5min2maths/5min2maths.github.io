@@ -17,24 +17,24 @@
     1: [
       () => { const [p, q] = pk([[1, 4], [2, 8], [4, 9], [3, 12], [1, 9], [4, 16], [9, 16]]), h = Math.sqrt(p * q);
         return Qv("Dans un triangle rectangle, la hauteur issue de l'angle droit découpe l'hypoténuse en segments de " + M(p) + " cm et " + M(q) + " cm. Calcule la hauteur (en cm).", h, "Théorème de la hauteur : " + M("h^2 = p \\cdot q = " + p * q) + ", donc " + M("h = " + h) + " cm.",
-          { ctx: "hauteur", fig: GF.altitude(p, q, { lp: p + " cm", lq: q + " cm", lh: "h = ?" }), guide: [GS(M("h^2 = p \\cdot q") + " = ?", p * q, M(p * q) + "."), GS(M("h") + " = ?", h, M(h) + " cm.")], traps: [TR((p + q) / 2, "C'est h² = p · q (produit), pas la moyenne."), TR(p * q, "N'oublie pas la racine.")] }); },
+          { ctx: "hauteur", fig: GF.altitude(p, q, { lp: p + " cm", lq: q + " cm", lh: "h = ?" }), guide: [GS(M("h^2 = p \\cdot q") + " = ?", p * q, M(p * q) + "."), GS(M("h") + " = ?", h, M(h) + " cm.")], traps: [TR((p + q) / 2, "C'est \\(h^2 = p \\cdot q\\) (produit), pas la moyenne."), TR(p * q, "N'oublie pas la racine.")] }); },
       () => { const [p, c] = pk([[4, 9], [2, 8], [1, 9], [9, 16], [4, 25], [3, 12]]), a = Math.sqrt(p * c);
         return Qv("Un triangle est rectangle en " + M("C") + ", d'hypoténuse " + M("c = " + c) + " cm. La projection de la cathète " + M("a") + " sur l'hypoténuse mesure " + M(p) + " cm. Calcule " + M("a") + " (en cm).", a, "Théorème d'Euclide : " + M("a^2 = p \\cdot c = " + p * c) + ", " + M("a = " + a) + " cm.",
-          { ctx: "cathete", fig: GF.altitude(p, c - p, { lp: p + " cm", lq: "", lh: "", lc: "c = " + c + " cm", la: "a = ?" }), guide: [GS(M("a^2 = p \\cdot c") + " = ?", p * c, M(p * c) + "."), GS(M("a") + " = ?", a, M(a) + " cm.")], traps: [TR(Math.sqrt(p * (c - p)), "Euclide : a² = p · c (hypoténuse entière), pas p · q."), TR(p * c, "N'oublie pas la racine.")] }); },
+          { ctx: "cathete", fig: GF.altitude(p, c - p, { lp: p + " cm", lq: "", lh: "", lc: "c = " + c + " cm", la: "a = ?" }), guide: [GS(M("a^2 = p \\cdot c") + " = ?", p * c, M(p * c) + "."), GS(M("a") + " = ?", a, M(a) + " cm.")], traps: [TR(Math.sqrt(p * (c - p)), "Euclide : \\(a^2 = p \\cdot c\\) (hypoténuse entière), pas \\(p \\cdot q\\)."), TR(p * c, "N'oublie pas la racine.")] }); },
       () => { const [a, c] = pk([[6, 9], [6, 12], [10, 20], [12, 16], [15, 25], [8, 16]]), p = (a * a) / c;
         return Qv("Un triangle rectangle a une hypoténuse de " + M(c) + " cm et une cathète " + M("a = " + a) + " cm. Calcule la projection " + M("p") + " de " + M("a") + " sur l'hypoténuse (en cm).", p, M("a^2 = p \\cdot c") + " : " + M("p = \\frac{" + a * a + "}{" + c + "} = " + N(p)) + " cm.",
-          { ctx: "projection", fig: GF.altitude(p, c - p, { lp: "p = ?", lq: "", lh: "", la: "a = " + a + " cm", lc: "c = " + c + " cm" }), guide: [GS(M("a^2") + " = ?", a * a, M(a * a) + "."), GS(M("p = a^2 : c") + " = ?", p, M(N(p)) + " cm.")], traps: [TR(a * a * c, "On divise a² par c."), TR(c - a, "La projection n'est pas une différence de longueurs.")] }); },
+          { ctx: "projection", fig: GF.altitude(p, c - p, { lp: "p = ?", lq: "", lh: "", la: "a = " + a + " cm", lc: "c = " + c + " cm" }), guide: [GS(M("a^2") + " = ?", a * a, M(a * a) + "."), GS(M("p = a^2 : c") + " = ?", p, M(N(p)) + " cm.")], traps: [TR(a * a * c, "On divise \\(a^2\\) par \\(c\\)."), TR(c - a, "La projection n'est pas une différence de longueurs.")] }); },
     ],
     2: [
       () => { const [a, b, c] = pk([[6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]), h = (a * b) / c;
         return Qv("Un triangle rectangle a des cathètes de " + M(a) + " cm et " + M(b) + " cm. Calcule la hauteur relative à l'hypoténuse (en cm, valeur exacte).", h, M("c = " + c) + " ; aire " + M("\\frac{a \\cdot b}{2} = \\frac{c \\cdot h}{2}") + ", donc " + M("h = \\frac{" + a * b + "}{" + c + "} = " + N(h)) + " cm.",
-          { ctx: "h-aire", fig: GF.altitude((a * a) / c, (b * b) / c, { lp: "", lq: "", lh: "h = ?", la: a + " cm", lb: b + " cm" }), guide: [GS("Hypoténuse " + M("c") + " ?", c, M(c) + " cm."), GS(M("h = \\frac{a \\cdot b}{c}") + " ?", h, M(N(h)) + " cm.")], traps: [TR((a + b) / 2, "Utilise l'aire : a · b = c · h."), TR(a * b, "Divise par l'hypoténuse.")] }); },
+          { ctx: "h-aire", fig: GF.altitude((a * a) / c, (b * b) / c, { lp: "", lq: "", lh: "h = ?", la: a + " cm", lb: b + " cm" }), guide: [GS("Hypoténuse " + M("c") + " ?", c, M(c) + " cm."), GS(M("h = \\frac{a \\cdot b}{c}") + " ?", h, M(N(h)) + " cm.")], traps: [TR((a + b) / 2, "Utilise l'aire : \\(a \\cdot b = c \\cdot h\\)."), TR(a * b, "Divise par l'hypoténuse.")] }); },
       () => { const [h, p] = pk([[6, 4], [6, 3], [12, 9], [8, 4], [10, 5], [12, 8]]), q = (h * h) / p;
         return Qv("Dans un triangle rectangle, la hauteur relative à l'hypoténuse mesure " + M(h) + " cm et l'un des segments de l'hypoténuse " + M(p) + " cm. Calcule l'autre segment (en cm).", q, M("h^2 = p \\cdot q") + " : " + M("q = \\frac{" + h * h + "}{" + p + "} = " + N(q)) + " cm.",
-          { ctx: "segment", fig: GF.altitude(p, q, { lp: p + " cm", lq: "?", lh: "h = " + h + " cm" }), guide: [GS(M("h^2") + " ?", h * h, M(h * h) + "."), GS(M("q = h^2 : p") + " ?", q, M(N(q)) + " cm.")], traps: [TR(h - p, "Ce n'est pas une différence : h² = p · q."), TR(h * h * p, "On divise h² par p.")] }); },
+          { ctx: "segment", fig: GF.altitude(p, q, { lp: p + " cm", lq: "?", lh: "h = " + h + " cm" }), guide: [GS(M("h^2") + " ?", h * h, M(h * h) + "."), GS(M("q = h^2 : p") + " ?", q, M(N(q)) + " cm.")], traps: [TR(h - p, "Ce n'est pas une différence : \\(h^2 = p \\cdot q\\)."), TR(h * h * p, "On divise \\(h^2\\) par \\(p\\).")] }); },
       () => { const [a, p] = pk([[6, 4], [10, 5], [12, 8], [15, 9], [20, 16]]), c = (a * a) / p;
         return Qv("Dans un triangle rectangle, une cathète mesure " + M(a) + " cm et sa projection sur l'hypoténuse " + M(p) + " cm. Calcule l'hypoténuse (en cm).", c, M("a^2 = p \\cdot c") + " : " + M("c = \\frac{" + a * a + "}{" + p + "} = " + N(c)) + " cm.",
-          { ctx: "hypotenuse", fig: GF.altitude(p, c - p, { lp: p + " cm", lq: "", lh: "", la: a + " cm", lc: "c = ?" }), guide: [GS(M("a^2") + " ?", a * a, M(a * a) + "."), GS(M("c") + " ?", c, M(N(c)) + " cm.")], traps: [TR(Math.sqrt(a * a - p * p), "Ça, c'est la hauteur (Pythagore dans le petit triangle) ; on demande c."), TR(a + p, "Utilise a² = p · c.")] }); },
+          { ctx: "hypotenuse", fig: GF.altitude(p, c - p, { lp: p + " cm", lq: "", lh: "", la: a + " cm", lc: "c = ?" }), guide: [GS(M("a^2") + " ?", a * a, M(a * a) + "."), GS(M("c") + " ?", c, M(N(c)) + " cm.")], traps: [TR(Math.sqrt(a * a - p * p), "Ça, c'est la hauteur (Pythagore dans le petit triangle) ; on demande \\(c\\)."), TR(a + p, "Utilise \\(a^2 = p \\cdot c\\).")] }); },
     ],
     3: [
       () => { const [p, q] = pk([[9, 16], [4, 9], [1, 4], [4, 16], [2, 8]]), h = Math.sqrt(p * q), A = ((p + q) * h) / 2;
@@ -75,7 +75,7 @@
     3: [
       () => { const [B, b, l, h] = pk([[14, 8, 5, 4], [20, 10, 13, 12], [16, 4, 10, 8], [22, 10, 10, 8]]), A = ((B + b) * h) / 2;
         return Qv("Un trapèze isocèle a des bases de " + M(B) + " cm et " + M(b) + " cm, et des côtés obliques de " + M(l) + " cm. Calcule son aire (en cm²).", A, "Débord de chaque côté " + M("\\frac{" + B + " - " + b + "}{2} = " + (B - b) / 2) + " ; hauteur " + M("\\sqrt{" + l + "^2 - " + (B - b) / 2 + "^2} = " + h) + " ; aire " + M("\\frac{(" + B + " + " + b + ") \\cdot " + h + "}{2} = " + A) + " cm².",
-          { ctx: "trapeze", fig: GF.trapIso(B, b, h, { lB: B + " cm", lb: b + " cm", ll: l + " cm", lh: "h" }), guide: [GS("Débord de chaque côté ?", (B - b) / 2, M((B - b) / 2) + " cm."), GS("Hauteur ?", h, M(h) + " cm."), GS("Aire ?", A, M(A) + " cm².")], traps: [TR((B + b) * h, "Aire d'un trapèze : (B + b) · h ÷ 2."), TR(((B + b) * l) / 2, "Il faut la hauteur, pas le côté oblique.")] }); },
+          { ctx: "trapeze", fig: GF.trapIso(B, b, h, { lB: B + " cm", lb: b + " cm", ll: l + " cm", lh: "h" }), guide: [GS("Débord de chaque côté ?", (B - b) / 2, M((B - b) / 2) + " cm."), GS("Hauteur ?", h, M(h) + " cm."), GS("Aire ?", A, M(A) + " cm².")], traps: [TR((B + b) * h, "Aire d'un trapèze : \\(\\frac{(B + b) \\cdot h}{2}\\)."), TR(((B + b) * l) / 2, "Il faut la hauteur, pas le côté oblique.")] }); },
       () => { const [r, h, g, obj] = pk([[3, 4, 5, "Un entonnoir"], [5, 12, 13, "Un chapeau pointu de fête"], [6, 8, 10, "Un abat-jour"], [8, 15, 17, "Un chapeau pointu de fête"]]); /* 26.11 (vraisemblance) : un cornet de glace de 16 cm de diamètre ou de 4 cm de haut n'existe pas */
         return Qv(obj + " (cône) a un rayon de " + M(r) + " cm et une hauteur de " + M(h) + " cm. Calcule son aire latérale " + M("\\pi r g") + " (valeur exacte avec π, en cm²).", Math.PI * r * g, "Génératrice " + M("g = \\sqrt{" + r + "^2 + " + h + "^2} = " + g) + " ; aire " + M("\\pi \\cdot " + r + " \\cdot " + g + " = " + r * g + "\\pi") + " cm².",
           { ctx: "cone", fig: FIG.cone("r = " + r, "h = " + h), guide: [GS("Génératrice " + M("g") + " ?", g, M(g) + " cm."), GS("Aire latérale (touche π) ?", Math.PI * r * g, M(r * g + "\\pi") + " cm².")], traps: [TR(Math.PI * r * h, "On utilise la génératrice g, pas la hauteur."), TR(Math.PI * r * r, "Ça, c'est l'aire de la base.")] }); },
@@ -205,7 +205,7 @@
     3: [
       () => { const n = pk([5, 6, 8, 9, 10, 12]), v = ((n - 2) * 180) / n;
         return Qv("Que mesure chaque angle d'un polygone régulier à " + M(n) + " côtés (en degrés) ?", v, "Somme des angles " + M("(" + n + " - 2) \\cdot 180° = " + (n - 2) * 180 + "°") + " ; chacun " + M((n - 2) * 180 + " : " + n + " = " + N(v) + "°") + ".",
-          { ctx: "polygone", guide: [GS("Somme des angles (" + M("(n - 2) \\cdot 180") + ") ?", (n - 2) * 180, M((n - 2) * 180) + "°."), GS("Chaque angle ?", v, M(N(v)) + "°.")], traps: [TR(360 / n, "Ça, c'est l'angle au centre (ou extérieur), pas l'angle intérieur."), TR(180 - 360 / n === v ? (n * 180) / n : (n * 180) / n, "La somme vaut (n − 2) · 180°.")] }); },
+          { ctx: "polygone", guide: [GS("Somme des angles (" + M("(n - 2) \\cdot 180") + ") ?", (n - 2) * 180, M((n - 2) * 180) + "°."), GS("Chaque angle ?", v, M(N(v)) + "°.")], traps: [TR(360 / n, "Ça, c'est l'angle au centre (ou extérieur), pas l'angle intérieur."), TR(180 - 360 / n === v ? (n * 180) / n : (n * 180) / n, "La somme vaut \\((n - 2) \\cdot 180°\\).")] }); },
       () => { const [p, q, r] = pk([[1, 2, 3], [2, 3, 4], [1, 3, 5], [2, 3, 5], [3, 4, 5]]), k = 180 / (p + q + r); if (!Number.isInteger(k)) return null;
         return Qv("Les angles d'un triangle sont proportionnels à " + M(p) + ", " + M(q) + " et " + M(r) + ". Que mesure le plus grand (en degrés) ?", r * k, M(p + " + " + q + " + " + r + " = " + (p + q + r)) + " parts ; une part " + M("180° : " + (p + q + r) + " = " + k + "°") + " ; le plus grand " + M(r + " \\cdot " + k + " = " + r * k + "°") + ".",
           { ctx: "proportion", guide: [GS("Une part (en degrés) ?", k, M(k) + "°."), GS("Plus grand angle ?", r * k, M(r * k) + "°.")], traps: [TR(r * 10, "Il faut d'abord trouver la valeur d'une part."), TR(k, "Ça, c'est une part ; le plus grand vaut " + r + " parts.")] }); },
@@ -224,11 +224,11 @@
     if (typeof PROB !== "undefined") delete PROB[id];
   }
   Object.assign(HINTS_EXTRA, {
-    euclide: "Triangle rectangle, hauteur h sur l'hypoténuse c = p + q : h² = p · q ; a² = p · c ; b² = q · c ; et a · b = c · h.",
+    euclide: "Triangle rectangle, hauteur \\(h\\) sur l'hypoténuse \\(c = p + q\\) : \\(h^2 = p \\cdot q\\) ; \\(a^2 = p \\cdot c\\) ; \\(b^2 = q \\cdot c\\) ; et \\(a \\cdot b = c \\cdot h\\).",
     geocomb: "Cherche le triangle rectangle caché (hauteur d'un isocèle, demi-diagonales, débord d'un trapèze), puis Pythagore.",
     droitesrem: "Centre de gravité : aux 2/3 de chaque médiane depuis le sommet. Triangle rectangle : le centre du cercle circonscrit est le milieu de l'hypoténuse.",
-    exactes: "Carré de côté a : diagonale a√2. Équilatéral de côté a : hauteur a√3/2. Garde les racines, ne passe pas aux décimaux.",
-    angtri: "Triangle : 180°. Quadrilatère : 360°. Polygone à n côtés : (n − 2) · 180°. Isocèle : angles à la base égaux.",
+    exactes: "Carré de côté \\(a\\) : diagonale \\(a\\sqrt{2}\\). Équilatéral de côté \\(a\\) : hauteur \\(\\frac{a\\sqrt{3}}{2}\\). Garde les racines, ne passe pas aux décimaux.",
+    angtri: "Triangle : 180°. Quadrilatère : 360°. Polygone à \\(n\\) côtés : \\((n - 2) \\cdot 180°\\). Isocèle : angles à la base égaux.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
     euclide: ["Hauteur, cathète, projection", "Hauteur par l'aire, segment, hypoténuse", "Aire, périmètre, écart"],

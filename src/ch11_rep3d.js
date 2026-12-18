@@ -109,8 +109,8 @@
       act: { retiens: { regle: "Un point de l'espace a trois coordonnées \\((x \\,;\\, y \\,;\\, z)\\) ; \\(z\\) est la hauteur. Distance à l'origine : \\(\\sqrt{x^2 + y^2 + z^2}\\).", exemple: ["Pavé posé à l'origine, de dimensions 4, 3 et 2 : le sommet opposé est \\(F(4 \\,;\\, 3 \\,;\\, 2)\\).", "\\(F(2 \\,;\\, 3 \\,;\\, 6)\\) : \\(OF = \\sqrt{4 + 9 + 36} = 7\\).", "Milieu de \\([FG]\\) : moyenne des coordonnées, \\(\\left(\\frac{x_F + x_G}{2} \\,;\\, \\frac{y_F + y_G}{2} \\,;\\, \\frac{z_F + z_G}{2}\\right)\\).", "\\(K\\) milieu de \\([PQ]\\) : \\(Q = 2K - P\\) ; \\(P(3 \\,;\\, 0 \\,;\\, 0)\\), \\(K(2 \\,;\\, 1{,}5 \\,;\\, 2)\\) : \\(Q(1 \\,;\\, 3 \\,;\\, 4)\\).", "Centre d'une face : une coordonnée reste celle de la face.", "\\(AB^2\\) = somme des carrés des écarts en \\(x\\), \\(y\\) et \\(z\\)."], piege: "La distance n'est pas la somme des coordonnées." },
         /* 15.12 (lecture critique ch. 3, n° 6) : Devine de 11e (l'ancien « combien de nombres ? » était de 9e) ; défis : centre d'une face, distance de deux points */
         predict: { q: "Pour F(1 ; 4 ; 8), la distance OF vaut…", choices: ["13", "9", "81"], good: 1, why: "OF² = 1² + 4² + 8² = 81, donc OF = 9 : on n'additionne pas les coordonnées." },
-        plus: [{ d: "Pour \\(F(4 \\,;\\, 6 \\,;\\, 2)\\), tape la hauteur z du centre de la face du dessus.", ans: 2, ok: "Le centre reste sur la face : z = 2.", no: "Le centre reste sur la face." },
-          { d: "Tape la distance de \\(A(1 \\,;\\, 2 \\,;\\, 0)\\) à \\(B(4 \\,;\\, 6 \\,;\\, 12)\\).", ans: 13, ok: "√(3² + 4² + 12²) = 13.", no: "Écarts en x, y et z, puis Pythagore." }],
+        plus: [{ d: "Pour \\(F(4 \\,;\\, 6 \\,;\\, 2)\\), tape la hauteur z du centre de la face du dessus.", ans: 2, ok: "Le centre reste sur la face : \\(z = 2\\).", no: "Le centre reste sur la face." },
+          { d: "Tape la distance de \\(A(1 \\,;\\, 2 \\,;\\, 0)\\) à \\(B(4 \\,;\\, 6 \\,;\\, 12)\\).", ans: 13, ok: "\\(\\sqrt{3^2 + 4^2 + 12^2} = 13\\).", no: "Écarts en \\(x\\), \\(y\\) et \\(z\\), puis Pythagore." }],
         defis: ["Un pavé de dimensions 4 (selon x), 3 (selon y) et 2 (selon z) est posé à l'origine. Tape la hauteur z de son sommet opposé F.", "Pour \\(F(2 \\,;\\, 3 \\,;\\, 6)\\), tape la distance \\(OF\\)."],
         play: toi(["z est la dimension verticale", "OF² = 2² + 3² + 6²"], [W(2, "F(4 ; 3 ; 2) : z = 2, la hauteur du pavé."), W(7, "√(4 + 9 + 36) = √49 = 7.")]) } },
   ]);
@@ -126,7 +126,7 @@ indicesForme("repere3d", {
   "pyramide-sommet": "Le sommet S est au-dessus du centre de la face du dessus : trouve ce centre, puis ajoute la hauteur à z.",
   "centre": "Le centre est le milieu de [OF] : moyenne des coordonnées de O et de F.",
   "diagonale": "Distance OF : somme des carrés des trois coordonnées de F, puis racine carrée.",
-  "cote-inverse": "Écris OA² avec les trois coordonnées : il reste une équation en z².",
+  "cote-inverse": "Écris \\(OA^2\\) avec les trois coordonnées : il reste une équation en \\(z^2\\).",
   "diag-volume": "Trouve d'abord la hauteur du pavé.",
   "dist-centre": "Trouve d'abord les coordonnées du centre (milieu de [OF]), puis sa distance à O.",
 });

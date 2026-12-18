@@ -5,12 +5,12 @@
 <link rel="stylesheet" href="../src/parents.css">
 <!-- Énoncés corrigés après les revues des élèves joués du 26.11 (triangles, contextes réels, TeX visible, décimaux, arrondis ; 3e passage : programme français, scènes, diamètres, divisions, deux-points, milliers).
      Page de thème (28.11, /entretien tests) : chaque section est une ancienne page de test, recopiée telle quelle
-     (mécanisme : tests/lot.js). Sections : pieges_reponse (17.12, passe globale 9e–11e : pièges et indices qui donnent la réponse, seuil 0 nouveau), causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), lecture_10_2 (17.12 : lecture critique 10e ch. 2), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
+     (mécanisme : tests/lot.js). Sections : maths_texte (17.12, « belles maths partout » : maths en texte brut hors \\( \\), compte par classe, ÉCHEC dans les classes nettoyées), pieges_reponse (17.12, passe globale 9e–11e : pièges et indices qui donnent la réponse, seuil 0 nouveau), causes (16.12, pilote 3 : pièges reconnus → cause de l'erreur, réponses simulées, valeurs recalculées), barres (16.12, pilote 2 : modèle en barres, réponses recalculées, figures lues), indices (14.12 : un indice propre à chaque forme, indicesForme ; toutes les sources, France et MP comprises), revue_26_11, p3_26_11, divsign, deux_points (14.12), pi_10e, lecture_11_3d (15.12 : lecture critique 11e ch. 3), lecture_11_5 (17.12 : lecture critique 11e ch. 5), lecture_10_2 (17.12 : lecture critique 10e ch. 2), eqverif_melange, figs_n1, litequiv_toutes, rappel_mots (12.12), pas_a_pas_maches (13.12 : pas à pas ni mâchés ni trop gros, N2–N3 et défis, tous profils).
      Une seule section : enonces.html#section=revue_26_11 -->
 <body><main id="app"></main>
 <script>window.MathJax={typesetPromise:()=>Promise.resolve()};try{localStorage.clear()}catch(e){};window.ensurePacks=()=>Promise.resolve();window.fetch=()=>Promise.resolve(new Response("{}"));if(navigator.sendBeacon)navigator.sendBeacon=()=>true;Element.prototype.scrollIntoView=function(){};window.confirm=()=>true;window.alert=()=>{};</script>
 <script src="../src/curriculum.js"></script><script src="../src/ordre.js"></script><script src="../src/expr.js"></script><script src="../src/figures.js"></script><script src="../src/geo.js"></script><script src="../src/generators.js"></script><script src="../src/gen2.js"></script><script src="../src/gen3.js"></script><script src="../src/variantes.js"></script><script src="../src/defis_9.js"></script><script src="../src/defis_910.js"></script><script src="../src/defis_2c.js"></script><script src="../src/defis_sec2.js"></script><script src="../src/competences.js"></script><script src="../src/referentiel.js"></script><script src="../src/trx.js"></script><script src="../src/ch11_prop.js"></script><script src="../src/ch11_litt.js"></script><script src="../src/ch1c_eq.js"></script><script src="../src/ch1c_sys.js"></script><script src="../src/ch11_no.js"></script><script src="../src/ch11_gm.js"></script><script src="../src/ch11_ang.js"></script><script src="../src/ch11_thales.js"></script><script src="../src/ch11_proba.js"></script><script src="../src/ch1c_no.js"></script><script src="../src/ch1c_fct.js"></script><script src="../src/ch1c_alg.js"></script><script src="../src/ch1c_f2b.js"></script><script src="../src/ch11_no2.js"></script><script src="../src/ch1c_geo.js"></script><script src="../src/ch1c_trig.js"></script><script src="../src/ch_mp1.js"></script><script src="../src/ch11_fct.js"></script><script src="../src/ch10_no.js"></script><script src="../src/ch_mp2.js"></script><script src="../src/ch_mp3.js"></script><script src="../src/ch_mp4.js"></script><script src="../src/fr_lycee.js"></script><script src="../src/fr_2nde.js"></script><script src="../src/ch3c_ana.js"></script><script src="../src/ch3c_geo.js"></script><script src="../src/ch4c_ana.js"></script><script src="../src/ch4c_trous.js"></script><script src="../src/ch2c.js"></script><script src="../src/ch1c_arg.js"></script><script src="../src/ch1c_trous.js"></script><script src="../src/ch1c_argact.js"></script><script src="../src/ch11_rep3d.js"></script><script src="../src/perco.js"></script><script src="../src/primaire.js"></script><script src="../src/fr_college.js"></script><script src="../src/fr_1re.js"></script><script src="../src/fr_3e.js"></script><script src="../src/fr_tle.js"></script><script src="../src/fr_fin.js"></script><script src="../src/fr_trous.js"></script><script src="../src/fr_couv.js"></script><script src="../src/ref_matu.js"></script><script src="../src/ref_fr.js"></script><script src="../src/ref_co.js"></script><script src="../src/ref_mp.js"></script><script src="../src/ref_formes.js"></script><script src="../src/jesais.js"></script><script src="../src/defis.js"></script><script src="../src/riche.js"></script><script src="../src/riche_11b.js"></script><script src="../src/riche_11c.js"></script><script src="../src/riche_1c.js"></script><script src="../src/riche_sys1c.js"></script><script src="../src/riche_9.js"></script><script src="../src/riche_10.js"></script><script src="../src/riche_mp2.js"></script><script src="../src/riche_mp1.js"></script><script src="../src/riche_2c.js"></script><script src="../src/riche_col34.js"></script><script src="../src/riche_mp34.js"></script><script src="../src/reflexion.js"></script><script src="../src/curieux.js"></script><script src="../src/histoire.js"></script><script src="../src/mineraux.js"></script><script src="../src/badges.js"></script><script src="../src/backup.js"></script><script src="../src/qr.js"></script><script src="../src/lessons.js"></script><script src="../src/lessons2.js"></script><script src="../src/dyn.js"></script><script src="../src/manip.js"></script><script src="../src/active.js"></script><script src="../src/act_prop11.js"></script><script src="../src/act_litt11.js"></script><script src="../src/act_eq1c.js"></script><script src="../src/act_sys1c.js"></script><script src="../src/act_ch11b.js"></script><script src="../src/act_ch11c.js"></script><script src="../src/act_9a.js"></script><script src="../src/act_9b.js"></script><script src="../src/act_10a.js"></script><script src="../src/act_10b.js"></script><script src="../src/act_11d.js"></script><script src="../src/act_1c.js"></script><script src="../src/act_mp2.js"></script><script src="../src/act_mp34.js"></script><script src="../src/act_2c.js"></script><script src="../src/act_col34.js"></script><script src="../src/act_col34b.js"></script><script src="../src/visu.js"></script><script src="../src/act_manip.js"></script><script src="../src/act_manip2.js"></script><script src="../src/fr_act.js"></script><script src="../src/sujet.js"></script><script src="../src/qcm.js"></script><script src="../src/engine.js"></script><script src="../src/parents.js"></script><script src="../src/presente.js"></script><script src="../src/app.js"></script>
-<script src="figcheck.js"></script><script src="lot.js"></script>
+<script src="figcheck.js"></script><script src="belles_maths.js"></script><script src="lot.js"></script>
 <script>
 /* ======== revue_26_11 (ancienne page tests/revue_26_11.html) ======== */
 Lot.section("revue_26_11", { html: `<main id="app" style="width:360px"></main><pre id="out">en cours</pre>` }, function () {
@@ -546,7 +546,7 @@ try {
   info.push(["repere3d-3:diag-volume", "volmanq-3:verre-cone", "airepyr-3:arete"].map((k) => k + " " + vus[k]).join(", "));
   /* n° 6 : un défi court et une ligne de Retiens par forme non préparée (11e) */
   const R6 = (id) => { const A = ACTIVE[id], r = typeof A.retiens === "function" ? A.retiens({}) : A.retiens; return { plus: (A.plus || []).map((x) => x.d + " " + x.ans).join(" | "), ret: JSON.stringify(r || {}), pred: A.predict.q }; };
-  for (const [id, plus, ret] of [["vol", /aire totale.* 132 \|.* 100$/, /périmètre de la base × longueur.*ellipse/], ["volcone", /rayon d'un cône par 3.* 9/, /Aires × k²/], ["airepyr", /apothème.* 8$/, /arête² = apothème² \+ demi-côté²/], ["volmanq", /Cône de hauteur 4.* 3/, /V × 3 avant de diviser/], ["repere3d", /face du dessus\. 2 \|.*distance.* 13$/, /écarts en/]]) {
+  for (const [id, plus, ret] of [["vol", /aire totale.* 132 \|.* 100$/, /périmètre de la base × longueur.*ellipse/], ["volcone", /rayon d'un cône par 3.* 9/, /Aires (?:× k²|\S*times k\^2)/ /* 18.12 : formules en \\( \\) acceptées (belles maths) */], ["airepyr", /apothème.* 8$/, /arête² = apothème² \+ demi-côté²/], ["volmanq", /Cône de hauteur 4.* 3/, /V (?:×|\S*times) 3\S* avant de diviser/], ["repere3d", /face du dessus\. 2 \|.*distance.* 13$/, /écarts en/]]) {
     const L = R6(id); ok(plus.test(L.plus), id + " : défi court manquant : " + L.plus.slice(-160)); ok(ret.test(L.ret), id + " : ligne de Retiens manquante"); }
   ok(!/Combien de nombres/.test(R6("repere3d").pred), "repere3d : Devine de 9e (n° 6)");
 } catch (e) { fails.push("EXC " + e.stack); }
@@ -601,7 +601,7 @@ try {
   ok(/somme des carrés/.test(RT("litelab")) && /Si Léo/.test(RT("litelab")), "litelab : Retiens sans carré de la somme ni mise en équation (n° 2)");
   ok(/6x \+ 1\)\^2/.test(RT("idrem")) && /Problème inverse/.test(RT("idrem")), "idrem : Retiens sans coefficient ni problème inverse (n° 2)");
   ok(/parenthèse peut être le facteur commun/.test(RT("factor")) && /Produit nul/.test(RT("factor")), "factor : Retiens sans parenthèse commune ni produit nul (n° 2)");
-  const PD = ACTIVE.distrib.predict; ok(PD.whyNo && /additionné/.test(PD.whyNo[PD.choices.indexOf("5x + 8")] || ""), "distrib : Devine « 5x + 8 » sans message sur l'addition (n° 7)");
+  const PD = ACTIVE.distrib.predict; ok(PD.whyNo && /additionné/.test(PD.whyNo[PD.choices.findIndex((c) => c.replace(/\\[()]/g, "").trim() === "5x + 8")] || ""), "distrib : Devine « 5x + 8 » sans message sur l'addition (n° 7)");
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
@@ -881,6 +881,7 @@ Lot.section("pas_a_pas_maches", { html: `<pre id="out">en cours</pre>` }, functi
 const CONNUS = {
   "fracconv|per1|A": "faux positif : « Donc 9x = a » rappelle l'étape 1 (10x − x = a, calculé par l'élève) ; méthode du chapitre au N2",
   "fracconv|per2|A": "faux positif : idem (100x − x)", "fracconv|permixte|A": "faux positif : idem (100x − 10x)",
+  "litinterp|compte-justes-prix|A": "faux positif (17.12, relevé depuis la mise en formule « belles maths ») : « avec \\(c = 3\\) et \\(s = 2\\) » donne les valeurs de test fixes, qui coïncident avec le nombre d'expressions justes",
 };
 const PR = [["4C", { system: "CH", grade: 15, track: "college" }], ["2C", { system: "CH", grade: 13, track: "college" }], ["1C", { system: "CH", grade: 12, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["9e", { system: "CH", grade: 9, track: "college" }],
   ["MP4", { system: "CH", grade: 15, track: "mp" }], ["MP1", { system: "CH", grade: 12, track: "mp" }],
@@ -1330,6 +1331,49 @@ function causesSection(N) {
 }
 const r = causesSection(+Lot.param("n") || 80);
 document.getElementById("out").textContent = (r.fails.length ? "ÉCHEC " + r.fails.length + "\n" + r.fails.join("\n") : "ok causes") + "\n" + r.info.join("\n");
+});
+/* ======== maths_texte (17.12, « belles maths partout ») ======== */
+Lot.section("maths_texte", { html: `<pre id="out">en cours</pre>` }, function () {
+/* 17.12 (enseignant : « dans les leçons les maths sont parfois écrites en texte, par exemple 1/x écrit tel quel ; on n'arrive pas
+   à écrire tout en belles maths partout ? ») : maths en texte brut HORS de \( \) dans ce que l'élève lit (énoncé, corrigé,
+   indice, étapes, pièges, leçon, À retenir, défis de leçon, rappels propres à une forme). Détecteur : tests/belles_maths.js
+   (types : fraction 1/x, puissance ^, exposant ² collé à une lettre, racine √ d'une expression, f(x) =, x ↦, · × ÷ entre
+   lettres, calcul littéral en clair ; tolérés : figures, touches, unités, dates, échelles, ÷ entre nombres).
+   Tirages réels, niveaux 1–4, graines 1–3, par classe. Classes NETTOYÉES (NETTES) : ÉCHEC si un cas apparaît hors des
+   exceptions justifiées (EXC_BM) ; autres classes : compte affiché, sans échec. Rapport : tools/archive/contenu_belles_maths_17-12.md.
+   Clé d'un cas : notion|niveau|forme|champ|type. Une seule classe : enonces.html#section=maths_texte&c=11e */
+const PROF = [["9e", { system: "CH", grade: 9, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }],
+  ["1re C", { system: "CH", grade: 12, track: "college" }], ["2e C", { system: "CH", grade: 13, track: "college" }],
+  ["FR 6e", { system: "FR", grade: 6 }], ["FR 5e", { system: "FR", grade: 7 }], ["FR 4e", { system: "FR", grade: 8 }], ["FR 3e", { system: "FR", grade: 9 }],
+  ["FR 2nde", { system: "FR", grade: 10 }], ["FR 1re", { system: "FR", grade: 11 }], ["FR Tle", { system: "FR", grade: 12 }]];
+const NETTES = new Set(["9e", "10e", "11e", "1re C", "2e C"]);
+const EXC_BM = { /* clé → raison (écriture simple voulue) */
+  "scicalc|N4|sang|énoncé|puissance ^": "touche du clavier : « tape la puissance de 10, ex. « 10^3 » » montre ce qu'il faut taper",
+  "formule|N3|boule|énoncé|fraction": "consigne de saisie : « la racine cubique de A s'écrit (A)^(1/3) » montre ce qu'il faut taper",
+  "formule|N3|boule|énoncé|puissance ^": "même consigne de saisie (A)^(1/3)",
+  "affine|N2|f-sup-g-droites|énoncé|calcul en clair": "consigne de saisie : « Réponds par une inégalité, par exemple « x > 2 » » montre ce qu'il faut taper",
+  "ineq|N3|parentheses|énoncé|calcul en clair": "consigne de saisie : « Réponds par exemple « x > 4 », « x <= -3 » » montre ce qu'il faut taper",
+  "ineq|N1|deux-membres|énoncé|calcul en clair": "même consigne de saisie « x > 4 », « x <= -3 » (2e C)",
+  "ineq|N1|parentheses|énoncé|calcul en clair": "même consigne de saisie « x > 4 », « x <= -3 » (2e C)",
+  "affzero|N1|signe+|énoncé|calcul en clair": "consigne de saisie : « Réponds par exemple « x > 4 » » (2e C)",
+  "ineqpoly|N1|zero-double|énoncé|calcul en clair": "consigne de saisie : « un point isolé s'écrit par exemple « x = 2 » » (2e C)",
+  "ineqpoly|N3|produit-4|énoncé|calcul en clair": "même consigne de saisie « x = 2 » pour un point isolé (2e C)",
+};
+const seule = Lot.param("c"), out = [], echecs = [], vus = new Set();
+for (const [nm, P] of PROF) {
+  if (seule && nm.replace(/\s/g, "") !== seule) continue;
+  const R = BelleMaths.scan(P, [1, 2, 3]), by = {}, byT = {}, tx = new Set(); let n = 0;
+  for (const [k, h] of Object.entries(R.defauts)) {
+    n++; by[h.champ] = (by[h.champ] || 0) + 1; byT[h.type] = (byT[h.type] || 0) + 1; tx.add(h.texte);
+    if (NETTES.has(nm) && !(k in EXC_BM)) echecs.push("ÉCHEC maths en texte brut (" + nm + ", " + k + ") « " + h.extrait + " » : " + h.texte.slice(0, 140));
+    if (k in EXC_BM) vus.add(k);
+  }
+  const f = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([a, b]) => a + " " + b).join(", ");
+  out.push((NETTES.has(nm) ? "[nette] " : "") + nm + " : " + n + " cas (" + tx.size + " textes, " + R.n + " textes lus) — " + f(by) + " — " + f(byT));
+}
+if (!seule) for (const k in EXC_BM) if (!vus.has(k)) out.push("info : exception plus relevée (" + k + ") : la retirer de EXC_BM");
+out.unshift((echecs.length ? "ÉCHEC " + echecs.length + " cas de maths en texte brut dans une classe nettoyée" : "OK maths en texte brut : 0 nouveau cas dans les classes nettoyées (" + ([...NETTES].join(", ") || "aucune") + ")") + " ; " + Object.keys(EXC_BM).length + " exceptions justifiées");
+document.getElementById("out").textContent = out.concat(echecs.slice(0, 40)).join("\n");
 });
 Lot.lance();
 </script>

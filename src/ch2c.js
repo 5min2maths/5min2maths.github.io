@@ -115,7 +115,7 @@
         return QS("Résous " + M("(x^2 + " + k + ")" + facT(a) + facT(b) + " " + opT(op) + " 0") + ". Donne l'ensemble des solutions (intervalles).", ivs,
           M("x^2 + " + k + " > 0") + " pour tout " + M("x") + " (pas de zéro) : le signe est celui de " + M(facT(a) + facT(b)) + ". " + M("S = " + ssT(ivs)) + ".",
           { ctx: "trinome-positif", guide: [GN("Combien de zéros réels a le facteur " + M("x^2 + " + k) + " ?", 0, "Aucun : " + M("x^2 + " + k + " \\ge " + k) + "."), GSS("Ensemble des solutions ?", ivs, M(ssT(ivs)) + ".")],
-            traps: [TS(sgn((x) => (x * x - k) * (x - a) * (x - b), [a, b, -Math.sqrt(k), Math.sqrt(k)].filter((v, i, t) => t.indexOf(v) === i), op), "x² + " + k + " ne s'annule jamais (il ne vaut pas (x − √" + k + ")(x + √" + k + "))."),
+            traps: [TS(sgn((x) => (x * x - k) * (x - a) * (x - b), [a, b, -Math.sqrt(k), Math.sqrt(k)].filter((v, i, t) => t.indexOf(v) === i), op), M("x^2 + " + k) + " ne s'annule jamais (il ne vaut pas " + M("(x - \\sqrt{" + k + "})(x + \\sqrt{" + k + "})") + ")."),
               TS(sgn(f, [a, b], NEG[op]), "Tu as pris les intervalles du signe contraire.")] }); },
       /* mise en évidence : a x³ − a m² x */
       () => { const m = R.int(2, 7), a = pk([1, 2, 3, -1, -2]), op = pk(["<", "<=", ">", ">="]), cs = [a, 0, -a * m * m, 0], f = (x) => pv(cs, x), rs = [-m, 0, m], ivs = sgn(f, rs, op);
@@ -140,7 +140,7 @@
         return QS("Résous " + M(P2(cs) + " " + opT(op) + " 0") + ". (Cherche d'abord une racine évidente.)", ivs,
           M("P(" + r1 + ") = 0") + ", donc " + M(P2(cs) + " = " + fac(r1) + "(" + P2(q) + ") = " + fac(r1) + fac(r2) + fac(r3)) + ". " + M("S = " + ssT(ivs)) + ".",
           { ctx: "racine-evidente", guide: [GN("Une racine évidente parmi ±1, ±2 ?", r1, M("P(" + r1 + ") = 0") + "."), GX("Quotient de la division par " + M(fac(r1)) + " ?", tp(q), M(P2(q)) + "."), GSet("Toutes les racines ?", rs, rs.join(" ; ") + "."), GSS("Ensemble des solutions ?", ivs, M(ssT(ivs)) + ".")],
-            traps: [TS(sgn(f, rs, NEG[op]), "Tu as pris les intervalles du signe contraire."), TS(sgn((x) => (x - r2) * (x - r3), [r2, r3].sort((u, v) => u - v), op), "N'oublie pas le facteur " + fac(r1).replace(/\\/g, "") + " dans le tableau des signes.")] }); },
+            traps: [TS(sgn(f, rs, NEG[op]), "Tu as pris les intervalles du signe contraire."), TS(sgn((x) => (x - r2) * (x - r3), [r2, r3].sort((u, v) => u - v), op), "N'oublie pas le facteur " + M(fac(r1)) + " dans le tableau des signes.")] }); },
       /* bicarrée */
       () => { const p = R.int(1, 3), q = p + R.int(1, 3), op = pk(["<", "<=", ">", ">="]), cs = [1, 0, -(p * p + q * q), 0, p * p * q * q], f = (x) => pv(cs, x), rs = [-q, -p, p, q], ivs = sgn(f, rs, op);
         return QS("Résous " + M(P2(cs) + " " + opT(op) + " 0") + ". Donne l'ensemble des solutions (intervalles).", ivs,
@@ -198,7 +198,7 @@
         return QN("Soit " + M(pt("A", ...A)) + ", " + M(pt("B", ...B)) + " et " + M("C(k \\,;\\, " + c + ")") + ". Pour quelle valeur de " + M("k") + " le triangle " + M("ABC") + " est-il rectangle en " + M("A") + " ?", k,
           "Rectangle en " + M("A") + " ⟺ " + M("\\vec{AB} \\cdot \\vec{AC} = 0") + " : " + M(cfac(p, "k", A[0]) + sg(q) + " \\cdot " + par(t) + " = 0") + ", donc " + M("k = " + k) + ".",
           { ctx: "angle-droit", guide: [GP("Composantes de " + M("\\vec{AB}") + " ?", [p, q], M(vcT(p, q)) + "."), GN(M("\\vec{AB} \\cdot \\vec{AC} = 0") + " : valeur de " + M("k") + " ?", k, M("k = " + k) + ".")],
-            traps: [TR(A[0] - s, "Vérifie le signe : AB · AC = " + p + "(k − " + A[0] + ") + " + q + " · " + (t < 0 ? "(" + t + ")" : t) + "."), TR(A[0] + p * t / q, "C'est la condition de colinéarité (déterminant nul) : pour un angle droit, le produit scalaire est nul.")] }); },
+            traps: [TR(A[0] - s, "Vérifie le signe : " + M("\\overrightarrow{AB} \\cdot \\overrightarrow{AC} = " + p + "(k - " + A[0] + ") + " + q + " \\cdot " + (t < 0 ? "(" + t + ")" : t)) + "."), TR(A[0] + p * t / q, "C'est la condition de colinéarité (déterminant nul) : pour un angle droit, le produit scalaire est nul.")] }); },
     ],
   };
   const par = (v) => (v < 0 ? "(" + fT(v) + ")" : fT(v));
@@ -210,12 +210,12 @@
       const eq = P2([a, 0]).replace(/x$/, "x") + (b < 0 ? " - " + (b === -1 ? "" : -b) : " + " + (b === 1 ? "" : b)) + "y" + (c ? sg(c) : "") + " = 0";
       return QX("Écris la droite " + M(eq) + " sous la forme " + M("y = mx + h") + ". (fractions acceptées) Écris « y = … ».", tp([m, h]), M("y = " + P2([m, h])) + " : on isole " + M("y") + ", puis on divise par " + M(b) + ".",
         { ctx: "cartesienne-reduite", guide: [GN("Pente " + M("m") + " ?", m, M("m = -\\frac{a}{b} = " + fT(m)) + "."), GX("Équation réduite ?", tp([m, h]), M("y = " + P2([m, h])) + ".")],
-          traps: [TX(tp([a / b, h]), "En isolant y, ax passe de l'autre côté : la pente est −a/b."), TX(tp([-a, -c]), "Divise aussi par le coefficient de y (" + b + ")."), TX(tp([m, -h]), "Vérifie le signe de l'ordonnée à l'origine : −c/b.")] }); },
+          traps: [TX(tp([a / b, h]), "En isolant \\(y\\), \\(ax\\) passe de l'autre côté : la pente est \\(-\\frac{a}{b}\\)."), TX(tp([-a, -c]), "Divise aussi par le coefficient de \\(y\\) (" + b + ")."), TX(tp([m, -h]), "Vérifie le signe de l'ordonnée à l'origine : \\(-\\frac{c}{b}\\).")] }); },
     () => { const a = nz(-6, 6), b = nz(-6, 6), c = R.int(-9, 9); if (Math.abs(a) === Math.abs(b)) return null; const m = -a / b, mp = b / a;
       return QN("Quelle est la pente d'une droite perpendiculaire à la droite " + M(P2([a, 0]) + (b < 0 ? " - " + (b === -1 ? "" : -b) : " + " + (b === 1 ? "" : b)) + "y = " + c) + " ? (fraction acceptée)", mp,
         "Pente de la droite : " + M(fT(m)) + " ; perpendiculaire : " + M("m' = -\\frac{1}{m} = " + fT(mp)) + " (produit des pentes " + M("= -1") + ").",
         { ctx: "pente-perp", guide: [GN("Pente de la droite donnée ?", m, M(fT(m)) + "."), GN("Pente perpendiculaire " + M("-\\frac{1}{m}") + " ?", mp, M(fT(mp)) + ".")],
-          traps: [TR(m, "C'est la pente de la droite donnée (parallèle)."), TR(-m, "Perpendiculaire : on prend l'inverse et on change le signe."), TR(1 / m, "N'oublie pas de changer le signe : m · m' = −1.")] }); },
+          traps: [TR(m, "C'est la pente de la droite donnée (parallèle)."), TR(-m, "Perpendiculaire : on prend l'inverse et on change le signe."), TR(1 / m, "N'oublie pas de changer le signe : \\(m \\cdot m' = -1\\).")] }); },
     () => { const p = pk([1, 2, -2, 3, 4]), q = nz(-6, 6), x0 = R.int(-5, 5), y0 = R.int(-6, 6), m = q / p, h = y0 - m * x0; if (den(m) > 4 || q % p === 0 && Math.abs(q / p) === 1 && R.rand() < 0.5) return null;
       return QX("Donne l'équation de la droite qui passe par " + M(pt("P", x0, y0)) + " et de vecteur directeur " + M("\\vec{d} = " + vcT(p, q)) + ". Écris « y = … » (fractions acceptées).", tp([m, h]),
         "Pente " + M("m = \\frac{" + q + "}{" + p + "} = " + fT(m)) + " ; " + M("y = " + cfac(m, "x", x0) + (y0 ? sg(y0) : "") + " = " + P2([m, h])) + ".",
@@ -230,19 +230,19 @@
       return QX("Détermine le polynôme " + M("P(x)") + " de degré 4 tel que : " + M(fT(r1)) + " et " + M(fT(r2)) + " sont des racines de " + M("P") + ", " + M("P(x)") + " est divisible par " + M("x^2 + 1") + ", et " + M("P(" + x0 + ") = " + v) + ". Donne " + M("P(x)") + " sous forme développée.", tp(cs),
         M("P(x) = a" + fac(r1) + fac(r2) + "(x^2 + 1)") + " ; " + M("P(" + x0 + ") = a \\cdot " + (x0 - r1) * (x0 - r2) * (x0 * x0 + 1) + " = " + v) + " donne " + M("a = " + a) + ", d'où " + M("P(x) = " + P2(cs)) + ".",
         { ctx: "deg4-conditions", guide: [GN("On écrit " + M("P(x) = a" + fac(r1) + fac(r2) + "(x^2 + 1)") + ". Que vaut " + M("a") + " ?", a, M("a = \\frac{" + v + "}{" + (x0 - r1) * (x0 - r2) * (x0 * x0 + 1) + "} = " + a) + "."), GX("Forme développée de " + M("P(x)") + " ?", tp(cs), M(P2(cs)) + ".")],
-          traps: [TX(tp(prod([1, -r1], [1, -r2], [1, 0, 1])), "Utilise la condition P(" + x0 + ") = " + v + " pour trouver le coefficient a."), TX(tp(prod([a], [1, r1], [1, r2], [1, 0, 1])), "Une racine r donne le facteur (x − r), pas (x + r).")] }); },
+          traps: [TX(tp(prod([1, -r1], [1, -r2], [1, 0, 1])), "Utilise la condition " + M("P(" + x0 + ") = " + v) + " pour trouver le coefficient \\(a\\)."), TX(tp(prod([a], [1, r1], [1, r2], [1, 0, 1])), "Une racine \\(r\\) donne le facteur \\((x - r)\\), pas \\((x + r)\\).")] }); },
     () => { const r = R.int(-3, 3); let s = R.int(-4, 4); if (s === r) return null; const x0 = pk([-2, -1, 1, 2, 3, 4].filter((v) => v !== r && v !== s)), a = pk([1, -1, 2, -2, 3, 0.5, -0.5]);
       const v = a * (x0 - r) ** 2 * (x0 - s); if (!Number.isInteger(v)) return null; const cs = prod([a], [1, -r], [1, -r], [1, -s]);
       return QX("Une fonction polynomiale " + M("f") + " de degré 3 a un zéro double en " + M(fT(r)) + ", un zéro simple en " + M(fT(s)) + ", et son graphe passe par " + M(pt("", x0, v)) + ". Donne " + M("f(x)") + " sous forme développée.", tp(cs),
         M("f(x) = a" + fac(r) + "^2" + fac(s)) + " ; " + M("f(" + x0 + ") = a \\cdot " + (x0 - r) ** 2 * (x0 - s) + " = " + v) + " donne " + M("a = " + fT(a)) + ", d'où " + M("f(x) = " + P2(cs)) + ".",
         { ctx: "zero-double-point", guide: [GN("Écris " + M("f(x)") + " sous forme factorisée à partir de ses zéros, avec un coefficient " + M("a") + " inconnu. En " + M("x = " + x0) + ", par quel nombre " + M("a") + " est-il multiplié ?", (x0 - r) ** 2 * (x0 - s), M("f(x) = a" + fac(r) + "^2" + fac(s)) + " ; " + M("f(" + x0 + ") = a \\cdot " + (x0 - r) ** 2 * (x0 - s)) + "."), GN("Utilise le point du graphe : " + M("a") + " = ?", a, M("a \\cdot " + (x0 - r) ** 2 * (x0 - s) + " = " + v) + ", donc " + M("a = " + fT(a)) + "."), GX("Forme développée ?", tp(cs), M(P2(cs)) + ".")],
-          traps: [TX(tp(prod([a], [1, -r], [1, -s])), "Zéro double : le facteur (x − " + r + ") apparaît au carré (degré 3)."), TX(tp(prod([1, -r], [1, -r], [1, -s])), "Utilise le point du graphe pour trouver a.")] }); },
+          traps: [TX(tp(prod([a], [1, -r], [1, -s])), "Zéro double : le facteur " + M(fac(r)) + " apparaît au carré (degré 3)."), TX(tp(prod([1, -r], [1, -r], [1, -s])), "Utilise le point du graphe pour trouver \\(a\\).")] }); },
     () => { const rs = []; while (rs.length < 3) { const r = R.int(-4, 4); if (!rs.includes(r)) rs.push(r); } const x0 = pk([-3, -2, -1, 1, 2, 3, 5].filter((v) => !rs.includes(v))), a = pk([1, -1, 2, -2, 0.5, -0.5]);
       const k = (x0 - rs[0]) * (x0 - rs[1]) * (x0 - rs[2]), v = a * k; if (!Number.isInteger(v)) return null; const cs = prod([a], [1, -rs[0]], [1, -rs[1]], [1, -rs[2]]);
       return QX("Une fonction polynomiale " + M("f") + " de degré 3 s'annule en " + rs.map(fT).map(M).join(", ") + " et vérifie " + M("f(" + x0 + ") = " + v) + ". Donne " + M("f(x)") + " sous forme développée.", tp(cs),
         M("f(x) = a" + rs.map(fac).join("")) + " ; " + M("f(" + x0 + ") = " + k + "a = " + v) + ", " + M("a = " + fT(a)) + " ; " + M("f(x) = " + P2(cs)) + ".",
         { ctx: "trois-zeros-point", guide: [GN("Que vaut " + M("a") + " dans " + M("f(x) = a" + rs.map(fac).join("")) + " ?", a, M("a = \\frac{" + v + "}{" + k + "} = " + fT(a)) + "."), GX("Forme développée ?", tp(cs), M(P2(cs)) + ".")],
-          traps: [TX(tp(prod([1, -rs[0]], [1, -rs[1]], [1, -rs[2]])), "Il manque le coefficient a, donné par f(" + x0 + ") = " + v + "."), TX(tp(prod([a], [1, rs[0]], [1, rs[1]], [1, rs[2]])), "Un zéro r donne le facteur (x − r).")] }); },
+          traps: [TX(tp(prod([1, -rs[0]], [1, -rs[1]], [1, -rs[2]])), "Il manque le coefficient \\(a\\), donné par " + M("f(" + x0 + ") = " + v) + "."), TX(tp(prod([a], [1, rs[0]], [1, rs[1]], [1, rs[2]])), "Un zéro \\(r\\) donne le facteur \\((x - r)\\).")] }); },
   ];
 
   // ======================= modexp : croissance exponentielle (étalon : épreuve 2MA2, question 4) =======================
@@ -305,7 +305,7 @@
       return QN("Soit " + M("f(x) = " + P2([a, 0, 0, b])) + " (bijection de " + M("\\mathbb{R}") + " vers " + M("\\mathbb{R}") + "). Calcule " + M("f^{-1}(" + v + ")") + ".", m,
         M(P2([a, 0, 0, b]) + " = " + v + " \\iff x^3 = \\frac{" + (v - b) + "}{" + a + "} = " + m ** 3 + " \\iff x = " + m) + ".",
         { ctx: "cube", guide: [GN("Valeur de " + M("x^3") + " ?", m ** 3, M(m ** 3) + "."), GN(M("f^{-1}(" + v + ")") + " ?", m, M("\\sqrt[3]{" + m ** 3 + "} = " + m) + ".")],
-          traps: [TR(a * v ** 3 + b, "C'est f(" + v + ") ; on cherche x tel que f(x) = " + v + "."), TR(Math.cbrt(v / a), "Retire d'abord " + b + ", puis divise par " + a + ".")] }); },
+          traps: [TR(a * v ** 3 + b, "C'est " + M("f(" + v + ")") + " ; on cherche \\(x\\) tel que " + M("f(x) = " + v) + "."), TR(Math.cbrt(v / a), "Retire d'abord " + b + ", puis divise par " + a + ".")] }); },
   ];
 
   // ======================= compo : niveau 3 (homographiques et domaines ; étalon 2MA2 Q1) =======================
@@ -375,12 +375,12 @@
       return QS("Résous " + M("|x" + sg(-a) + "| " + opT(op) + " " + b) + ". Donne l'ensemble des solutions (intervalle).", ivs,
         M("|x" + sg(-a) + "| " + opT(op) + " " + b) + " : la distance de " + M("x") + " à " + M(a) + " est " + (cl ? "au plus " : "inférieure à ") + b + ", donc " + M(ssT(ivs)) + ".",
         { ctx: "distance-inf", guide: [GSet("Solutions de " + M("|x" + sg(-a) + "| = " + b) + " ?", [a - b, a + b], (a - b) + " ; " + (a + b) + "."), GSS("Ensemble des solutions ?", ivs, M(ssT(ivs)) + ".")],
-          traps: [TS([[-Infinity, false, a - b, cl], [a + b, cl, Infinity, false]], "|x − a| petit : x est proche de a, donc entre les deux bornes."), TS([[-b - a, cl, b - a, cl]], "Le centre de l'intervalle est " + a + " (x" + (a < 0 ? " + " + -a : " − " + a) + " = 0).")] }); },
+          traps: [TS([[-Infinity, false, a - b, cl], [a + b, cl, Infinity, false]], M("|x - a|") + " petit : " + M("x") + " est proche de " + M("a") + ", donc entre les deux bornes."), TS([[-b - a, cl, b - a, cl]], "Le centre de l'intervalle est " + a + " (" + M("x" + (a < 0 ? " + " + -a : " - " + a) + " = 0") + ").")] }); },
     () => { const k = pk([2, 3]), a = nz(-7, 7), b = R.int(1, 7), op = pk([">", ">="]), cl = op === ">=", lo = (a - b) / k, hi = (a + b) / k, ivs = [[-Infinity, false, lo, cl], [hi, cl, Infinity, false]];
       return QS("Résous " + M("|" + P2([k, -a]) + "| " + opT(op) + " " + b) + ". Donne l'ensemble des solutions (intervalles ; fractions acceptées).", ivs,
         M(P2([k, -a]) + " " + opT(op) + " " + b) + " ou " + M(P2([k, -a]) + " " + (cl ? "\\le" : "<") + " -" + b) + " : " + M("x " + (cl ? "\\ge " : "> ") + fT(hi)) + " ou " + M("x " + (cl ? "\\le " : "< ") + fT(lo)) + ".",
         { ctx: "distance-sup", guide: [GSet("Solutions de " + M("|" + P2([k, -a]) + "| = " + b) + " ?", [lo, hi], M(fT(lo)) + " ; " + M(fT(hi)) + "."), GSS("Ensemble des solutions ?", ivs, M(ssT(ivs)) + ".")],
-          traps: [TS([[lo, !cl, hi, !cl]], "|…| > " + b + " : on est loin du centre, donc à l'extérieur des bornes."), TS([[hi, cl, Infinity, false]], "Il y a deux cas : " + P2([k, -a]).replace(/\\/g, "") + " ≥ " + b + " ou ≤ −" + b + ".")] }); },
+          traps: [TS([[lo, !cl, hi, !cl]], "|…| > " + b + " : on est loin du centre, donc à l'extérieur des bornes."), TS([[hi, cl, Infinity, false]], "Il y a deux cas : " + M(P2([k, -a]) + " \\ge " + b) + " ou " + M("\\le -" + b) + ".")] }); },
     () => { let a = R.int(-6, 6), b = R.int(-6, 6); if (Math.abs(a - b) < 2) return null; const m = (a + b) / 2, op = pk(["<", "<="]), ivs = a < b ? [[-Infinity, false, m, op === "<="]] : [[m, op === "<=", Infinity, false]];
       return QS("Résous " + M("|x" + sg(-a) + "| " + opT(op) + " |x" + sg(-b) + "|") + ". Donne l'ensemble des solutions (intervalle ; fraction acceptée).", ivs,
         "Points plus proches de " + M(a) + " que de " + M(b) + " : du côté de " + M(a) + " par rapport au milieu " + M(fT(m)) + ". " + M("S = " + ssT(ivs)) + ".",
@@ -397,12 +397,12 @@
       return QX("Effectue la division euclidienne de " + M("A(x) = " + P2(A)) + " par " + M("B(x) = " + P2(B)) + ". Donne le reste " + M("R(x)") + ".", tp(Rm),
         "Quotient " + M("Q(x) = " + P2(Q)) + " et " + M("A(x) = B(x)\\,Q(x) + " + P2(Rm)) + " : le reste " + M(P2(Rm)) + " est de degré 1, inférieur au degré du diviseur.",
         { ctx: "division-deg2", guide: [GX("Quotient " + M("Q(x)") + " ?", tp(Q), M(P2(Q)) + "."), GX("Reste " + M("R(x) = A(x) - B(x)\\,Q(x)") + " ?", tp(Rm), M(P2(Rm)) + ".")],
-          traps: [TX(tp(Q), "C'est le quotient ; on demande le reste."), TX(tp(Rm.map((c) => -c)), "Le reste est A − B·Q : vérifie les signes des soustractions."), TX(tp([Rm[1]]), "Il manque un terme : divisé par un polynôme de degré 2, le reste peut être de degré 1. Garde son terme en " + M("x") + ".") /* 14.12 (lecteur critique 13 ch2) : l'ancien message invoquait la règle du degré, que la réponse respectait */] }); },
+          traps: [TX(tp(Q), "C'est le quotient ; on demande le reste."), TX(tp(Rm.map((c) => -c)), "Le reste est \\(A - B \\cdot Q\\) : vérifie les signes des soustractions."), TX(tp([Rm[1]]), "Il manque un terme : divisé par un polynôme de degré 2, le reste peut être de degré 1. Garde son terme en " + M("x") + ".") /* 14.12 (lecteur critique 13 ch2) : l'ancien message invoquait la règle du degré, que la réponse respectait */] }); },
     () => { const r1 = nz(-3, 3); let r2 = nz(-3, 3), s = nz(-4, 4); if (r1 === r2 || s === r1 || s === r2) return null; const c0 = -r1 * r2 * s, a = -(r1 + r2 + s), b = r1 * r2 + r1 * s + r2 * s, B = prod([1, -r1], [1, -r2]);
       return QP("Détermine " + M("a") + " et " + M("b") + " pour que " + M("P(x) = x^3 + ax^2 + bx" + sg(c0)) + " soit divisible par " + M(P2(B)) + ". Réponds « a ; b ».", [a, b],
         M(P2(B) + " = " + fac(r1) + fac(r2)) + " : " + M(r1) + " et " + M(r2) + " sont racines de " + M("P") + ". Le produit des trois racines vaut " + M(fT(-c0)) + ", donc la troisième est " + M(s) + " et " + M("P(x) = " + fac(r1) + fac(r2) + fac(s) + " = " + P2([1, a, b, c0])) + " : " + M("a = " + a) + ", " + M("b = " + b) + ".",
         { ctx: "divisible-deg2", guide: [GSet("Racines de " + M(P2(B)) + " ?", [r1, r2], [r1, r2].sort((u, v) => u - v).join(" ; ") + "."), GN("On écrit " + M("P(x) = " + fac(r1) + fac(r2) + "(x - s)") + ". Le terme constant donne " + M("s") + " = ?", s, M(fT(r1 * r2) + " \\cdot (-s) = " + c0) + ", " + M("s = " + s) + "."), GP(M("a ; b") + " ?", [a, b], M("a = " + a) + ", " + M("b = " + b) + ".")],
-          traps: [TP([b, a], "L'ordre est « a ; b » : a est le coefficient de x²."), TP([-a, -b], "Développe (x − r₁)(x − r₂)(x − s) en gardant les signes.")] }); },
+          traps: [TP([b, a], "L'ordre est « \\(a\\) ; \\(b\\) » : \\(a\\) est le coefficient de \\(x^2\\)."), TP([-a, -b], "Développe \\((x - r_1)(x - r_2)(x - s)\\) en gardant les signes.")] }); },
   ];
 
   // ---------- enregistrement ----------
@@ -411,7 +411,7 @@
     { id: "ineqpoly", theme: "fa", label: "Inéquations polynomiales (tableau des signes)", ex: "(x + 2)(3 - x)(x - 5) \\le 0", CH: [13], lv: IP,
       hint: "Ramène tout d'un côté (… ≥ 0), factorise au maximum, cherche les zéros, puis dresse le tableau des signes : un facteur au carré ne change pas de signe.",
       lesson: ["Inéquations polynomiales", "Le tableau des signes : la méthode de 2e pour toutes les inéquations.", "1. Mettre l'inéquation sous la forme \\(P(x) \\ge 0\\) (ou \\(<\\), \\(\\le\\), \\(>\\)). 2. Factoriser \\(P(x)\\) au maximum (mise en évidence, identités, racine évidente). 3. Placer les zéros dans l'ordre et chercher le signe de chaque facteur. 4. Le signe du produit se lit colonne par colonne ; inégalité large : les zéros sont solutions. Un facteur \\((x - a)^2\\) ne change pas de signe ; un facteur \\(x^2 + k\\) (\\(k > 0\\)) est toujours positif.",
-        ["\\((x + 2)(x - 1)(x - 4) < 0\\) : \\(S = \\,]-\\infty \\,;\\, -2[\\, \\cup \\,]1 \\,;\\, 4[\\)", "\\(x^3 \\ge 4x^2 \\iff x^2(x - 4) \\ge 0\\) : \\(S = \\{0\\} \\cup [4 \\,;\\, +\\infty[\\)"], "Ne divise jamais une inéquation par une expression dont tu ne connais pas le signe (x, x², x − 1…) : factorise plutôt."],
+        ["\\((x + 2)(x - 1)(x - 4) < 0\\) : \\(S = \\,]-\\infty \\,;\\, -2[\\, \\cup \\,]1 \\,;\\, 4[\\)", "\\(x^3 \\ge 4x^2 \\iff x^2(x - 4) \\ge 0\\) : \\(S = \\{0\\} \\cup [4 \\,;\\, +\\infty[\\)"], "Ne divise jamais une inéquation par une expression dont tu ne connais pas le signe (\\(x\\), \\(x^2\\), \\(x - 1\\)…) : factorise plutôt."],
       comps: ["Résoudre une inéquation produit (tableau des signes)", "Factoriser puis résoudre (facteur toujours positif, zéro fractionnaire)", "Résoudre une inéquation polynomiale de degré 3 ou 4"], },
   ];
   for (const n of NEW) {

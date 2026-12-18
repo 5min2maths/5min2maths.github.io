@@ -53,7 +53,7 @@ geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de 
 notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (1 à la fois depuis le 15.12 ~22 h, dans cet ordre)
-- **EN TÊTE (enseignant, 17.12 soir) : « belles maths partout »** — maths écrites en texte brut (« 1/x », « x^(1/2) ») dans leçons, Retiens, défis, pièges, pas à pas : contrôle automatique (compte par classe) + passe 9e–11e → 1re C → reste (testeur avant/après) + contrôle durable dans la suite. Étiquettes de figures et touches : écriture simple tolérée. Rendre compte à l'enseignant.
+- **« belles maths partout » (enseignant, 17.12 soir) — FAIT 9e, 10e, 11e, 1re C, 2e C** (branche agent/contenu-maths, 0 cas hors 10 consignes de saisie, contrôle maths_texte dans la suite). RESTE : France (fr_*.js, FR 6e 9 → Tle 807 cas), 3e–4e C et MP (ch3c_*, ch4c_*, act_col34*), messages des manipulations (textContent, chantier /app).
 
 **CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
 puis 2e–4e Collège et France. Toute file, lecture de nuit ou audit se choisit dans cet ordre. 15.12 aussi : 3 idées reprises
@@ -127,6 +127,9 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
   solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
   notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse
   grandmanq voulues) ; suite 131 VERTE (rebasé sur d9188de7). Laissées sans figure : tools/archive/contenu_figures10_17-12.md.
+- 18.12 nuit (/contenu belles maths, agent/contenu-maths) : maths en texte brut → \( \) dans indices, pièges, leçons actives, défis, Retiens ; cas 9e 39 → 0,
+  10e 175 → 1, 11e 380 → 3, 1re C 784 → 3, 2e C 981 → 7 (restes = consignes de saisie « x > 4 », « 10^3 ») ; testeur 108'574 questions, 0 réponse changée ; 2'806 formules
+  MathJax 0 erreur ; section enonces maths_texte (ÉCHEC si nouveau cas) ; refs suisse/France voulues ; 9e 1'136/1'138 Ko ; suite 130 VERTE. FUSIONNÉ. contenu_belles_maths_17-12.md.
 - 17.12 nuit (/contenu N3 9e, agent/contenu, MUST 3) : vrais N3 de 9e 35/49 → 49/49 : 18 formes lues (valnum tarif-inverse, seuil-tarif, formule-boite ;
   fracadd, utemps 2 ; 11 notions 1), recalcul Python indépendant 1'257 tirages 0 écart ; chapitres à la demande (9e 1'135/1'138, TV 1'157) ; ppcm, moy-saut,
   train N1 → N2, ordgr partage/quotient N3 → N1 ; connues 138 → 133 ; suite 130 VERTE. FUSIONNÉ. À décider : plafond TV 9e, compo-inverse en point. contenu_n3_9e_17-12.md.

@@ -623,7 +623,7 @@
           "a) " + M(P0 + " \\cdot \\left(1 - " + fT(f[0], f[1]) + "\\right) = " + N(A)) + " ; b) " + M(P0 + " \\cdot " + N(r12(1 - p / 100)) + " = " + N(B)) + " ; c) " + M(P0 + " \\cdot " + N(r12(1 + h / 100)) + " \\cdot " + N(r12(1 - dv)) + " = " + N(C)) + " : le " + (best === A ? "premier" : best === B ? "deuxième" : "troisième") + " est le moins cher."), { ctx: "magasins" }); },
       () => { const d = R.int(1, 8), ab = pk([12, 18, 27, 36, 45, 54, 63, 72, 81, 15, 24, 42, 51, 57, 78]), u = R.int(1, 8), A = rq(d, 9), B = rq(ab, 99), C = rq(u + 1, 10);
         return Object.assign(P("Nombres périodiques : écris chacun sous forme de fraction irréductible (tape la fraction).", [["a) 0," + String(d).repeat(3) + "…", qv(A)], ["b) " + ("0," + String(ab).repeat(2) + "…"), qv(B)], ["c) 0," + u + "999…", qv(C)]],
-          ["a) Avec x = 0," + d + d + d + "… : 10x − x = " + d + ".", "c) 0,999… = 1, donc 0," + u + "999… = 0," + u + " + 0,0999… = 0," + (u + 1) + "."],
+          ["a) Avec " + M("x = 0{,}" + d + d + d + "\\ldots") + " : " + M("10x - x = " + d) + ".", "c) 0,999… = 1, donc 0," + u + "999… = 0," + u + " + 0,0999… = 0," + (u + 1) + "."],
           "a) " + M("9x = " + d) + ", donc " + M("x = " + fT(d, 9) + (A[1] !== 9 ? " = " + qT(A) : "")) + " ; b) " + M("99x = " + ab) + ", donc " + M("x = " + fT(ab, 99) + " = " + qT(B)) + " ; c) " + M("0{," + u + "}999\\ldots = 0{," + (u + 1) + "} = " + qT(C)) + "."), { ctx: "periodique" }); },
       () => { let a = 3, b = 8, p = 20, Nn = 200; for (let t = 0; t < 200; t++) { const [aa, bb] = pk([[3, 8], [1, 8], [5, 8], [2, 5], [3, 20], [7, 20], [1, 4]]), pp = pk([15, 20, 25, 30, 35, 12]), nn = 40 * R.int(3, 10), rr = 100 - (100 * aa) / bb - pp;
           if (rr >= 8 && Number.isInteger((nn * rr) / 100) && Number.isInteger((nn * aa) / bb)) { a = aa; b = bb; p = pp; Nn = nn; break; } }
@@ -723,7 +723,7 @@
     fracmul: "Numérateurs entre eux, dénominateurs entre eux ; diviser, c'est multiplier par l'inverse. Simplifie avant de multiplier.",
     fracconv: "Fraction → décimal : divise. Décimal → fraction : sur 10, 100, 1000…, puis simplifie. Pour cent = sur 100. Période de 1 chiffre : sur 9 ; de 2 chiffres : sur 99.",
     puiss: "Même base : on additionne les exposants (produit), on les soustrait (quotient), on les multiplie (puissance d'une puissance). Exposant négatif : inverse.",
-    sci: "a · 10ⁿ avec 1 ≤ a < 10 ; n compte les rangs dont on déplace la virgule (n < 0 pour un nombre plus petit que 1).",
+    sci: "\\(a \\cdot 10^n\\) avec \\(1 \\le a < 10\\) ; \\(n\\) compte les rangs dont on déplace la virgule (\\(n < 0\\) pour un nombre plus petit que 1).",
     scicalc: "On calcule séparément les nombres devant et les puissances de 10, puis on remet le nombre devant entre 1 et 10.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {

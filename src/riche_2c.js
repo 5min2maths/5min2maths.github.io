@@ -1421,7 +1421,7 @@
   { const G = globalThis.C2C13.grille13;
     G("modexp", { 1: ["1:capital", "1:modexp-n2-2", "1:modexp-n2-0", "1:modexp-n2-1"], 2: ["1:erreur", "1:taux-deux-ans", "1:modexp-n3-2|modexp-n3-1|modexp-n3-0", "2:taux-global", "2:demi-vie-inverse", "2:demi-seuil"], 3: ["3:seuil", "3:taux-mensuel", "3:comparer-placements", "3:demi-vie-calcul", "3:taux-cible", "2:remonter-le-temps"] });
     /* produit-racines au N3 : indice propre à la forme (l'indice du niveau parle d'exposant négatif) */
-    const prodRacH = (() => { const f = L13.expfrac[3]; return () => { for (let t = 0; t < 80; t++) { let q = null; try { q = f(); } catch (e) { q = null; } if (q && q.ctx === "produit-racines") { q.hint = "Écris chaque racine comme une puissance : la racine n-ième de x^p vaut x^(p/n) ; puis additionne les exposants."; return q; } } return null; }; })();
+    const prodRacH = (() => { const f = L13.expfrac[3]; return () => { for (let t = 0; t < 80; t++) { let q = null; try { q = f(); } catch (e) { q = null; } if (q && q.ctx === "produit-racines") { q.hint = "Écris chaque racine comme une puissance : \\(\\sqrt[n]{x^p} = x^{p/n}\\) ; puis additionne les exposants."; return q; } } return null; }; })();
     G("expfrac", { 1: ["1:x-puiss", "1:rac-somme", "1:puiss-simple", "1:racine-vers-puiss"], 2: ["2:puiss-negative-frac", "2:produit-racines2", "2:puiss-frac-base", "2:x-puiss-23"], 3: [prodRacH, "3:x-puiss-neg", "3:quotient-racines4", "3:calcul-mixte"] }); }
   __reg(Object.keys(L13).filter((k) => !__L0.has(k)), Object.keys(T13).filter((k) => !__T0.has(k)));
 })();
@@ -1535,7 +1535,7 @@
   const recipInter = () => { const a = pk([2, 3, 4, -2, -3]), x0 = nz(-6, 6), b = x0 * (1 - a);
     return QP("Soit " + M("f(x) = " + red(a, b).slice(4)) + ". Les graphes de " + M("f") + " et de " + M("f^{-1}") + ", symétriques par rapport à la droite " + M("y = x") + ", se coupent sur cette droite. Donne les coordonnées de leur point d'intersection. Réponds « x ; y ».", [x0, x0],
       "Le point est sur " + M("y = x") + " : on résout " + M("f(x) = x") + ", " + M(red(a, b).slice(4) + " = x") + ", " + M(tm(a - 1, "x", true) + " = " + fT(-b)) + ", " + M("x = " + x0) + ". Point " + M(pt("", x0, x0)) + ".",
-      { ctx: "recip-intersection", guide: [GR("Équation " + M("f(x) = x") + " : solution ?", x0, M("x = " + x0) + ".")], traps: [TP([-b / a, 0], "C'est le zéro de f (intersection avec l'axe des x), pas avec la droite y = x."), TP([x0, -x0], "Sur la droite y = x, les deux coordonnées sont égales."), TP([0, b], "C'est l'ordonnée à l'origine de f.")] }); };
+      { ctx: "recip-intersection", guide: [GR("Équation " + M("f(x) = x") + " : solution ?", x0, M("x = " + x0) + ".")], traps: [TP([-b / a, 0], "C'est le zéro de \\(f\\) (intersection avec l'axe des \\(x\\)), pas avec la droite \\(y = x\\)."), TP([x0, -x0], "Sur la droite \\(y = x\\), les deux coordonnées sont égales."), TP([0, b], "C'est l'ordonnée à l'origine de \\(f\\).")] }); };
   add("recip", 1, [oldT("recip", 1, /Calcule/, "recip-valeur"), old("recip", 2, ["recip-n3-0"]), cubeSimple, pointSym, recipInter]);
   add("recip", 2, [recipAffFrac, racineVal, old("recip", 2, ["recip-n2-0"]), verifRecip]);
   add("recip", 3, [old("recip", 3, ["sommet-restreint"]), old("recip", 3, ["parabole-restreinte"]), old("recip", 3, ["racine"]), old("recip", 3, ["cube"]), compoRecip, recipPoints]);
@@ -1879,7 +1879,7 @@
   const scalSimple = () => { const u = [nz(-5, 5), nz(-5, 5)], v = [nz(-5, 5), nz(-5, 5)], w = u[0] * v[0] + u[1] * v[1];
     return QN("Calcule le produit scalaire " + M("\\vec{u} \\cdot \\vec{v}") + " avec " + M("\\vec{u} = " + vc(u[0], u[1])) + " et " + M("\\vec{v} = " + vc(v[0], v[1])) + ".", w,
       M("\\vec{u} \\cdot \\vec{v} = " + par(u[0]) + " \\cdot " + par(v[0]) + " + " + par(u[1]) + " \\cdot " + par(v[1]) + " = " + w) + ".",
-      { ctx: "scalaire-simple", guide: [GR("Produit scalaire ?", w, M(w) + ".")], traps: [TR(u[0] * v[1] + u[1] * v[0], "On multiplie composante par composante : x avec x, y avec y."), TR(u[0] * v[0] - u[1] * v[1], "C'est une somme : x·x' + y·y'.")] }); };
+      { ctx: "scalaire-simple", guide: [GR("Produit scalaire ?", w, M(w) + ".")], traps: [TR(u[0] * v[1] + u[1] * v[0], "On multiplie composante par composante : \\(x\\) avec \\(x'\\), \\(y\\) avec \\(y'\\)."), TR(u[0] * v[0] - u[1] * v[1], "C'est une somme : \\(x x' + y y'\\).")] }); };
   add("vecteurs", 1, [oldT("vecteurs", 1, /composantes/, "composantes"), old("vecteurs", 1, ["v27-vec-A", "v27-vec-B", "v27-vec-jeu"]), combinaison, scalSimple]);
   add("vecteurs", 2, [() => (R.rand(), R.rand(), pk([paramPoint, paramDeuxPoints]))(), old("vecteurs", 2, ["vecteurs-n3-0"]), old("vecteurs", 2, ["vecteurs-n2-0"]), old("vecteurs", 3, ["colineaire"]), orthoK, old("vecteurs", 3, ["angle"]), () => (R.rand(), R.rand(), pk([paramT, paramReduite]))()]);
   add("vecteurs", 3, [old("vecteurs", 3, ["colineaire"]), old("vecteurs", 3, ["norme-combinaison"]), old("vecteurs", 3, ["angle"]), normeParam, () => (R.rand(), R.rand(), pk([paramReduite, paramAxe]))()]);
@@ -1965,7 +1965,7 @@ indicesForme("log", {
   "log-fraction": "Écris la fraction comme une puissance de la base (exposant négatif).",
   "prop-simple": "Une différence de logarithmes de même base est le logarithme d'un quotient.",
   "eq-log-simple": "Par définition du logarithme, l'argument vaut la base puissance le membre de droite.",
-  "erreur": "Le logarithme d'un carré n'est pas le produit de deux logarithmes : quelle propriété relie log(a²) et log(a) ?",
+  "erreur": "Le logarithme d'un carré n'est pas le produit de deux logarithmes : quelle propriété relie \\(\\log(a^2)\\) et \\(\\log(a)\\) ?",
   "exprimer": "Découpe l'expression : logarithme d'un quotient, puis d'une puissance (une racine est une puissance fractionnaire).",
   "log-base-inverse": "Écris la base et le nombre comme puissances de 2 : la base est une puissance négative.",
   "log-racine": "Écris la racine comme une puissance fractionnaire de la base.",
@@ -1994,11 +1994,11 @@ indicesForme("polydiv", {
   "div-x2": "Pose la division : divise le terme de plus haut degré de A par celui de B pour obtenir le premier terme du quotient.",
   "quotient-xa": "Diviser par x + a : utilise le schéma de Horner avec −a.",
   "racine-test": "Calcule P pour chaque nombre proposé : une racine annule P.",
-  "reste-xa": "Le reste de la division par x + a est la valeur de P en −a.",
+  "reste-xa": "Le reste de la division par \\(x + a\\) est la valeur de \\(P\\) en \\(-a\\).",
   "div-deg2-reste": "Pose la division : divise le terme de plus haut degré de A par celui de B ; continue jusqu'à un reste de degré plus petit que B.",
-  "param-k": "Divisible par x + a signifie que P s'annule en −a : écris cette condition, il reste une équation en k.",
+  "param-k": "Divisible par \\(x + a\\) signifie que \\(P\\) s'annule en \\(-a\\) : écris cette condition, il reste une équation en \\(k\\).",
   "quotient-reste": "Schéma de Horner avec 1 : n'oublie aucun coefficient (même nul).",
-  "reste-puissance": "Le reste de la division par x + 1 est la valeur de P en −1 : une puissance de −1 vaut 1 ou −1 selon la parité.",
+  "reste-puissance": "Le reste de la division par \\(x + 1\\) est la valeur de \\(P\\) en −1 : une puissance de −1 vaut 1 ou −1 selon la parité.",
   "divisible-deg2": "Trouve les zéros du diviseur : P doit s'annuler en chacun d'eux, cela donne deux équations.",
   "division-deg2": "Pose la division : divise le terme de plus haut degré de A par celui de B, puis continue.",
   "horner-2x": "Diviser par 2x − 1, c'est diviser par x − 1/2 puis par 2 : commence par le schéma de Horner avec 1/2.",
@@ -2013,10 +2013,10 @@ indicesForme("polyexpr", {
   "modele-domaine": "Les longueurs de la boîte doivent rester positives : quelles conditions sur x ?",
   "modele-volume": "Fais un croquis : après la découpe, la base mesure (longueur − 2x) sur (largeur − 2x) et la hauteur vaut x.",
   "signe-intervalle": "Étudie le signe de chaque facteur sur l'intervalle (un carré est toujours positif), puis la règle des signes.",
-  "zeros-point-valeur": "Écris f(x) = a(x − x₁)(x − x₂)(x − x₃) avec les zéros, puis trouve a avec le point.",
+  "zeros-point-valeur": "Écris \\(f(x) = a(x - x_1)(x - x_2)(x - x_3)\\) avec les zéros, puis trouve \\(a\\) avec le point.",
   "deg4-conditions": "Écris P(x) comme produit : facteurs des racines, x² + 1 et un coefficient a ; trouve a avec la valeur donnée.",
   "deux-conditions": "Remplace x par 0, puis par 2, dans l'expression : deux équations en b et c.",
-  "trois-zeros-point": "Écris f(x) = a(x − x₁)(x − x₂)(x − x₃) avec les zéros, trouve a avec la valeur donnée, puis développe.",
+  "trois-zeros-point": "Écris \\(f(x) = a(x - x_1)(x - x_2)(x - x_3)\\) avec les zéros, trouve \\(a\\) avec la valeur donnée, puis développe.",
   "zero-double-point": "Un zéro double donne un facteur au carré : écris f(x) avec a, trouve a avec le point, puis développe.",
 }, { seul: 13 });
 indicesForme("polyfact", {
@@ -2024,9 +2024,9 @@ indicesForme("polyfact", {
   "produit-nul": "Un produit est nul si l'un des facteurs est nul : résous chaque facteur séparément.",
   "valeur-P": "Remplace x par le nombre, puis respecte les priorités (puissances d'abord).",
   "zeros-facteurs": "Un produit est nul si l'un des facteurs est nul : résous chaque facteur séparément.",
-  "bicarree": "Pose t = x² : tu obtiens une équation du 2e degré en t.",
+  "bicarree": "Pose \\(t = x^2\\) : tu obtiens une équation du 2e degré en \\(t\\).",
   "bicarree-neg": "Pose t = x² ; une solution négative en t ne donne pas de x.",
-  "bicarree-simple": "Pose t = x² : tu obtiens une équation du 2e degré en t.",
+  "bicarree-simple": "Pose \\(t = x^2\\) : tu obtiens une équation du 2e degré en \\(t\\).",
   "evidence-zeros": "Mets d'abord x en évidence, puis résous le trinôme qui reste.",
   "factor-complet": "Mets d'abord en évidence le facteur commun, puis cherche une racine évidente parmi les diviseurs du terme constant.",
   "racine-evidente": "Essaie les diviseurs du terme constant ; puis divise par x moins la racine trouvée.",
@@ -2087,7 +2087,7 @@ indicesForme("trigeq", {
   "carre": "Prends la racine : le cosinus vaut la racine ou son opposé ; résous les deux équations.",
   "cos-intervalle": "Résous d'abord entre 0° et 360°, puis enlève 360° pour couvrir l'autre partie de l'intervalle.",
   "sin-egal-sin": "Deux sinus égaux : les angles sont égaux, ou supplémentaires (à 360° près) ; écris les deux cas.",
-  "sin-kx": "Pose u = 3x : u parcourt un intervalle trois fois plus grand ; trouve toutes les valeurs de u, puis divise.",
+  "sin-kx": "Pose \\(u = 3x\\) : \\(u\\) parcourt un intervalle trois fois plus grand ; trouve toutes les valeurs de \\(u\\), puis divise.",
 }, { seul: 13 });
 indicesForme("trigeq2", {
   "modele-max-bassin": "Le sinus vaut au plus 1 : remplace-le par 1.",
@@ -2103,7 +2103,7 @@ indicesForme("trigeq2", {
   "port-heure": "Marée haute : le sinus vaut 1 ; pour quel angle ? Déduis t.",
   "sinusoide-a": "L'amplitude est la moitié de l'écart entre le maximum et le minimum.",
   "sinusoide-d": "La valeur d est au milieu entre le maximum et le minimum.",
-  "triple-sin": "Pose u = 3x : u parcourt un intervalle trois fois plus grand ; trouve toutes les valeurs de u, puis divise.",
+  "triple-sin": "Pose \\(u = 3x\\) : \\(u\\) parcourt un intervalle trois fois plus grand ; trouve toutes les valeurs de \\(u\\), puis divise.",
   "cos-bx-0": "Pose u = l'angle entre parenthèses : u parcourt un intervalle plus grand ; trouve toutes les valeurs de u, puis divise.",
   "port-equation": "Isole le sinus, puis trouve les angles qui ont cette valeur ; reviens à t dans le premier cycle.",
   "roue-max": "L'axe donne la hauteur moyenne, le rayon l'amplitude : la cabine est au plus haut quand le sinus (ou cosinus) vaut son maximum.",

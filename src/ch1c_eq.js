@@ -962,7 +962,7 @@
         ["peintres", "Lina peint une clôture seule en # h ; Noé la peindrait seul en # h. Ils peignent ensemble.", "h", [[3, 6], [4, 12], [6, 12], [2, 3], [10, 15], [5, 20]]]]), [a, b] = pk(L), t = (a * b) / (a + b);
       let k = 0; const q = txt.replace(/#/g, () => [a, b][k++]), w = cx === "imprimantes" ? ["en 1 min par la première", "en 1 min par les deux", "Durée pour imprimer le lot ensemble (min)"] : cx === "peintres" ? ["en 1 h par Lina", "en 1 h par les deux", "Durée pour peindre la clôture ensemble (h)"] : ["en 1 h par le premier", "en 1 h par les deux ensemble", "Durée pour remplir la cuve ensemble (h)"];
       return Object.assign(Pb(q, [["a) Fraction du travail faite " + w[0], 1 / a], ["b) Fraction faite " + w[1], 1 / a + 1 / b], ["c) " + w[2], t]],
-        ["En 1 " + u + ", le premier fait 1/" + a + " du travail.", "Résous t/" + a + " + t/" + b + " = 1."], "a) " + M("\\frac{1}{" + a + "}") + ". b) " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = " + frac(a + b, a * b)) + ". c) " + M("\\frac{t}{" + a + "} + \\frac{t}{" + b + "} = 1 \\iff t = " + tn(t)) + " " + u + "."), { ctx: cx }); }],
+        ["En 1 " + u + ", le premier fait " + M("\\frac{1}{" + a + "}") + " du travail.", "Résous " + M("\\frac{t}{" + a + "} + \\frac{t}{" + b + "} = 1") + "."], "a) " + M("\\frac{1}{" + a + "}") + ". b) " + M("\\frac{1}{" + a + "} + \\frac{1}{" + b + "} = " + frac(a + b, a * b)) + ". c) " + M("\\frac{t}{" + a + "} + \\frac{t}{" + b + "} = 1 \\iff t = " + tn(t)) + " " + u + "."), { ctx: cx }); }],
     eqspec: [() => { const a = R.int(2, 9), m = pk([2, 3]);
       return Pb("Programme : « Choisis un nombre. Ajoute " + a + ". Multiplie par " + m + ". Retire " + m + " fois le nombre de départ. »", [["a) Résultat pour 5", m * a], ["b) Résultat pour −3", m * a], ["c) Combien de nombres donnent " + (m * a + 1) + " ?", 0]],
         ["Écris le programme avec n : " + m + "(n + " + a + ") − " + m + "n.", "c) Résous " + m + "(n + " + a + ") − " + m + "n = " + (m * a + 1) + "."], "a) et b) " + M(m * a) + " : " + M(m + "(n + " + a + ") - " + m + "n = " + m * a) + " pour tout " + M("n") + ". c) " + M(m * a + " = " + (m * a + 1)) + " est faux : aucun nombre, donc 0."); }],
@@ -971,7 +971,7 @@
         ["b) Isole C : C = 5(F − 32)/9.", "c) Résous x = 9x/5 + 32."], "a) " + M("\\frac{9 \\cdot " + C1 + "}{5} + 32 = " + ((9 * C1) / 5 + 32)) + ". b) " + M("C = \\frac{5(" + F2 + " - 32)}{9} = " + tn(((F2 - 32) * 5) / 9)) + ". c) " + M("x = \\frac{9x}{5} + 32 \\iff -\\frac{4x}{5} = 32 \\iff x = -40") + "."); }],
     probeq: [() => { const a = pk([8, 9, 10, 12]), b = pk([4, 5, 6].filter((v) => v < a)), x = R.int(10, 25), A = (a - b) * x;
       return Pb("Un musée propose l'entrée à " + a + " CHF, ou un abonnement de " + A + " CHF qui fait payer l'entrée " + b + " CHF.", [["a) Prix de 10 entrées sans abonnement (CHF)", 10 * a], ["b) Nombre d'entrées pour lequel les deux formules coûtent autant", x], ["c) Prix payé alors (CHF)", a * x]],
-        ["Sans abonnement : " + a + "x ; avec : " + A + " + " + b + "x.", "Résous " + a + "x = " + A + " + " + b + "x."], "a) " + 10 * a + " CHF. b) " + M((a - b) + "x = " + A) + ", " + M("x = " + x) + ". c) " + M(a + " \\cdot " + x + " = " + a * x) + " CHF : au-delà, l'abonnement est plus avantageux."); }],
+        ["Sans abonnement : " + M(a + "x") + " ; avec : " + M(A + " + " + b + "x") + ".", "Résous " + M(a + "x = " + A + " + " + b + "x") + "."], "a) " + 10 * a + " CHF. b) " + M((a - b) + "x = " + A) + ", " + M("x = " + x) + ". c) " + M(a + " \\cdot " + x + " = " + a * x) + " CHF : au-delà, l'abonnement est plus avantageux."); }],
     eq2fact: [() => { const T = pk([3, 4, 5]), h0 = 5 * T * T, t2 = T - 1;
       return Pb("On lâche une bille du haut d'une tour de " + h0 + " m. Sa hauteur est " + M("h = " + h0 + " - 5t^2") + " (m, " + M("t") + " en s).", [["a) Hauteur après 1 s (m)", h0 - 5], ["b) Instant où elle touche le sol (s)", T], ["c) Instant où elle est à " + (h0 - 5 * t2 * t2) + " m (s)", t2]],
         ["b) Résous " + h0 + " − 5t² = 0 (t positif).", "c) Résous " + h0 + " − 5t² = " + (h0 - 5 * t2 * t2) + "."], "a) " + (h0 - 5) + " m. b) " + M("t^2 = " + T * T) + ", " + M("t = " + T) + " s (" + M("t = -" + T) + " refusé). c) " + M("5t^2 = " + 5 * t2 * t2) + ", " + M("t = " + t2) + " s."); }],
@@ -979,26 +979,26 @@
       return Pb("On considère l'équation " + M("(" + xm(a) + ")(" + L(1, b) + ")(" + xm(c) + ") = 0") + ".", [["a) Nombre de solutions", 3], ["b) Plus grande solution", Math.max(a, -b, c)], ["c) Somme des solutions", a - b + c]],
         ["Un produit est nul si l'un de ses facteurs est nul.", "Les solutions : " + a + ", " + -b + " et " + c + "."], "a) 3 : chaque facteur donne une solution. b) " + Math.max(a, -b, c) + ". c) " + M(a + " + " + P(-b) + " + " + P(c) + " = " + (a - b + c)) + "."); }],
     eq2disc: [() => { let p, q; do { p = nz(-7, 7); q = nz(-7, 7); } while (p === q || p === -q); const b = -(p + q), c = p * q;
-      return Pb("On considère " + M(T2(1, b, c) + " = 0") + ".", [["a) Discriminant Δ", b * b - 4 * c], ["b) Plus petite solution", Math.min(p, q)], ["c) Valeur de k pour que x² " + (b < 0 ? "− " + -b : "+ " + b) + "x + k = 0 ait une seule solution", (b * b) / 4]],
-        ["Δ = b² − 4ac.", "c) Une seule solution quand Δ = 0."], "a) " + M("\\Delta = " + (b * b - 4 * c)) + ". b) " + M(Math.min(p, q)) + ". c) " + M(b * b + " - 4k = 0 \\iff k = " + tn((b * b) / 4)) + "."); }],
+      return Pb("On considère " + M(T2(1, b, c) + " = 0") + ".", [["a) Discriminant Δ", b * b - 4 * c], ["b) Plus petite solution", Math.min(p, q)], ["c) Valeur de " + M("k") + " pour que " + M("x^2 " + (b < 0 ? "- " + -b : "+ " + b) + "x + k = 0") + " ait une seule solution", (b * b) / 4]],
+        ["\\(\\Delta = b^2 - 4ac\\).", "c) Une seule solution quand \\(\\Delta = 0\\)."], "a) " + M("\\Delta = " + (b * b - 4 * c)) + ". b) " + M(Math.min(p, q)) + ". c) " + M(b * b + " - 4k = 0 \\iff k = " + tn((b * b) / 4)) + "."); }],
     probeq2: [() => { const w = pk([12, 15, 20]), h = pk([8, 10]), x = pk([2, 3, 4]), A = (w + 2 * x) * (h + 2 * x);
       return Pb("Une photo de " + w + " cm sur " + h + " cm est entourée d'un cadre de largeur " + M("x") + ". L'ensemble mesure " + A + " cm².", [["a) Aire de la photo (cm²)", w * h], ["b) Largeur du cadre (cm)", x], ["c) Aire du cadre seul (cm²)", A - w * h]],
         ["(" + w + " + 2x)(" + h + " + 2x) = " + A + ".", "Garde la solution positive."], "a) " + w * h + " cm². b) " + M("4x^2 + " + 2 * (w + h) + "x - " + (A - w * h) + " = 0") + ", " + M("x = " + x) + " cm. c) " + (A - w * h) + " cm²."); }],
     eq3: [() => { let p, q; do { p = R.int(1, 7); q = R.int(1, 7); } while (p === q);
       return Pb("On considère " + M(poly([1, -(p + q), p * q, 0]) + " = 0") + ".", [["a) Nombre de solutions", 3], ["b) Plus grande solution", Math.max(p, q)], ["c) Somme des solutions", p + q]],
-        ["Mets x en évidence, puis factorise le trinôme.", "x(x − " + p + ")(x − " + q + ") = 0."], "a) 3 : " + SS([0, p, q]) + ". b) " + Math.max(p, q) + ". c) " + (p + q) + "."); }],
+        ["Mets " + M("x") + " en évidence, puis factorise le trinôme.", M("x(x - " + p + ")(x - " + q + ") = 0") + "."], "a) 3 : " + SS([0, p, q]) + ". b) " + Math.max(p, q) + ". c) " + (p + q) + "."); }],
     bicarre: [
       () => { const p = R.int(1, 4), neg = R.rand() < 0.4, q = neg ? R.int(1, 9) : p + R.int(1, 3), X1 = neg ? -q : p * p, X2 = neg ? p * p : q * q, n = neg ? 2 : 4;
         return Object.assign(Pb("On considère " + M(poly([1, 0, -(X1 + X2), 0, X1 * X2]) + " = 0") + " et l'on pose " + M("X = x^2") + ".", [["a) Plus petite valeur de X", X1], ["b) Plus grande valeur de X", X2], ["c) Nombre de solutions x", n]],
-          ["X² " + (X1 + X2 < 0 ? "+ " + -(X1 + X2) : "− " + (X1 + X2)) + "X " + (X1 * X2 < 0 ? "− " + -(X1 * X2) : "+ " + X1 * X2) + " = 0 : cherche deux nombres de somme " + (X1 + X2) + " et de produit " + X1 * X2 + ".", "Chaque X positif donne deux valeurs de x ; un X négatif n'en donne aucune (x² ≥ 0)."],
+          [M("X^2 " + (X1 + X2 < 0 ? "+ " + -(X1 + X2) : "- " + (X1 + X2)) + "X " + (X1 * X2 < 0 ? "- " + -(X1 * X2) : "+ " + X1 * X2) + " = 0") + " : cherche deux nombres de somme " + (X1 + X2) + " et de produit " + X1 * X2 + ".", "Chaque " + M("X") + " positif donne deux valeurs de " + M("x") + " ; un " + M("X") + " négatif n'en donne aucune (" + M("x^2 \\ge 0") + ")."],
           "a) " + X1 + ". b) " + X2 + ". c) " + n + " : " + (neg ? M("x^2 = " + X1) + " est impossible, il reste " + SS([-p, p]) : SS([-q, -p, p, q])) + "."), { ctx: neg ? "bicarre-2" : "bicarre-4" }); },
       () => { const [p, q, d] = pk([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25]]), A = p * q;
-        return Object.assign(Pb("Un rectangle a une aire de " + M(A) + " cm² et une diagonale de " + M(d) + " cm. On note " + M("x") + " sa largeur : sa longueur vaut " + M("\\frac{" + A + "}{x}") + ", et Pythagore donne " + M("x^4 - " + d * d + "x^2 + " + A * A + " = 0") + ".", [["a) Plus petite valeur de X = x²", p * p], ["b) Largeur du rectangle (cm)", p], ["c) Longueur du rectangle (cm)", q]],
-          ["Pose X = x² : X² − " + d * d + "X + " + A * A + " = 0.", "Les deux valeurs positives de x sont la largeur et la longueur."],
+        return Object.assign(Pb("Un rectangle a une aire de " + M(A) + " cm² et une diagonale de " + M(d) + " cm. On note " + M("x") + " sa largeur : sa longueur vaut " + M("\\frac{" + A + "}{x}") + ", et Pythagore donne " + M("x^4 - " + d * d + "x^2 + " + A * A + " = 0") + ".", [["a) Plus petite valeur de " + M("X = x^2"), p * p], ["b) Largeur du rectangle (cm)", p], ["c) Longueur du rectangle (cm)", q]],
+          ["Pose " + M("X = x^2") + " : " + M("X^2 - " + d * d + "X + " + A * A + " = 0") + ".", "Les deux valeurs positives de " + M("x") + " sont la largeur et la longueur."],
           M("X^2 - " + d * d + "X + " + A * A + " = 0") + " donne " + M("X = " + p * p) + " ou " + M("X = " + q * q) + ". a) " + p * p + ". b) " + M("x = \\sqrt{" + p * p + "} = " + p) + " cm. c) " + M("\\frac{" + A + "}{" + p + "} = " + q) + " cm."), { ctx: "rectangle" }); },
       () => { let p, q; do { p = R.int(2, 8); q = R.int(3, 9); } while (p >= q);
-        return Object.assign(Pb("Le produit de deux nombres positifs vaut " + M(p * q) + " et la somme de leurs carrés vaut " + M(p * p + q * q) + ". En notant " + M("x") + " l'un d'eux, on obtient " + M("x^4 - " + (p * p + q * q) + "x^2 + " + p * p * q * q + " = 0") + ".", [["a) Plus grande valeur de X = x²", q * q], ["b) Le plus grand des deux nombres", q], ["c) Le plus petit des deux nombres", p]],
-          ["L'autre nombre vaut " + p * q + "/x : x² + (" + p * q + "/x)² = " + (p * p + q * q) + ".", "Pose X = x², résous, puis garde les racines positives."],
+        return Object.assign(Pb("Le produit de deux nombres positifs vaut " + M(p * q) + " et la somme de leurs carrés vaut " + M(p * p + q * q) + ". En notant " + M("x") + " l'un d'eux, on obtient " + M("x^4 - " + (p * p + q * q) + "x^2 + " + p * p * q * q + " = 0") + ".", [["a) Plus grande valeur de " + M("X = x^2"), q * q], ["b) Le plus grand des deux nombres", q], ["c) Le plus petit des deux nombres", p]],
+          ["L'autre nombre vaut " + M("\\frac{" + p * q + "}{x}") + " : " + M("x^2 + \\left(\\frac{" + p * q + "}{x}\\right)^2 = " + (p * p + q * q)) + ".", "Pose " + M("X = x^2") + ", résous, puis garde les racines positives."],
           M("X^2 - " + (p * p + q * q) + "X + " + p * p * q * q + " = 0") + " : " + M("X = " + p * p) + " ou " + M("X = " + q * q) + ". a) " + q * q + ". b) " + q + ". c) " + p + " (vérification : " + M(p + " \\cdot " + q + " = " + p * q) + ")."), { ctx: "nombres" }); },
     ],
     eqirr: [() => { const d1 = pk([18, 32, 50, 72]), v2 = pk([40, 60, 100]);
@@ -1036,24 +1036,24 @@
         const nm = pk([["Lina", "Tom"], ["Mia", "Noé"], ["Zoé", "Sam"]]);
         return CXQ("economies", Pb(nm[0] + " a " + A0 + " CHF dans sa tirelire et y ajoute " + a + " CHF chaque semaine. " + nm[1] + " a " + B0 + " CHF et y ajoute " + b + " CHF chaque semaine.",
           [["a) Somme de " + nm[0] + " après 4 semaines (CHF)", A0 + 4 * a], ["b) Au bout de combien de semaines ont-ils la même somme ?", t], ["c) Quelle est alors cette somme (CHF) ?", A0 + a * t]],
-          ["Somme de " + nm[0] + " : " + A0 + " + " + a + "t ; de " + nm[1] + " : " + B0 + " + " + b + "t.", "Résous " + A0 + " + " + a + "t = " + B0 + " + " + b + "t."],
+          ["Somme de " + nm[0] + " : " + M(A0 + " + " + a + "t") + " ; de " + nm[1] + " : " + M(B0 + " + " + b + "t") + ".", "Résous " + M(A0 + " + " + a + "t = " + B0 + " + " + b + "t") + "."],
           "a) " + M(A0 + " + 4 \\cdot " + a + " = " + (A0 + 4 * a)) + " CHF. b) " + M(A0 + " + " + a + "t = " + B0 + " + " + b + "t") + " donne " + M((a - b) + "t = " + (B0 - A0)) + ", " + M("t = " + t) + " semaines. c) " + M(A0 + " + " + a * t + " = " + (A0 + a * t)) + " CHF.")); });
     PROBS.probeq.push(
       () => { let p1, p2, F1, x, F2; do { p1 = pk([0.45, 0.5, 0.6]); p2 = pk([0.25, 0.3]); F1 = pk([40, 50, 60]); x = pk([150, 200, 250, 300]); F2 = +(F1 + (p1 - p2) * x).toFixed(6); } while (!Number.isInteger(F2));
         return CXQ("voiture", Pb("Pour louer une voiture une journée, l'agence A demande " + F1 + " CHF plus " + M(dec(p1)) + " CHF par km ; l'agence B demande " + F2 + " CHF plus " + M(dec(p2)) + " CHF par km.",
           [["a) Prix chez A pour 100 km (CHF)", +(F1 + 100 * p1).toFixed(6)], ["b) Nombre de km pour lequel les deux agences coûtent autant", x], ["c) Prix payé alors (CHF)", +(F1 + p1 * x).toFixed(6)]],
-          ["Chez A : " + F1 + " + " + decTxt(p1) + "x ; chez B : " + F2 + " + " + decTxt(p2) + "x.", "Résous " + F1 + " + " + decTxt(p1) + "x = " + F2 + " + " + decTxt(p2) + "x."],
+          ["Chez A : " + M(F1 + " + " + dec(p1) + "x") + " ; chez B : " + M(F2 + " + " + dec(p2) + "x") + ".", "Résous " + M(F1 + " + " + dec(p1) + "x = " + F2 + " + " + dec(p2) + "x") + "."],
           "a) " + M(F1 + " + 100 \\cdot " + dec(p1) + " = " + dec(+(F1 + 100 * p1).toFixed(6))) + " CHF. b) " + M(dec(+(p1 - p2).toFixed(6)) + "x = " + (F2 - F1)) + ", " + M("x = " + x) + " km. c) " + M(F1 + " + " + dec(p1) + " \\cdot " + x + " = " + dec(+(F1 + p1 * x).toFixed(6))) + " CHF : au-delà, l'agence B est plus avantageuse.")); },
       () => { let f1, a, f2, b, x; do { a = pk([1.2, 1.3, 1.5]); b = pk([0.6, 0.7, 0.8]); f1 = pk([30, 40, 50]); x = pk([100, 150, 200, 250]); f2 = +(f1 + (a - b) * x).toFixed(6); } while (!Number.isInteger(f2));
         return CXQ("imprimerie", Pb("Pour imprimer des affiches, l'imprimerie A facture " + f1 + " CHF de frais fixes plus " + M(dec(a)) + " CHF par affiche ; l'imprimerie B facture " + f2 + " CHF de frais fixes plus " + M(dec(b)) + " CHF par affiche.",
           [["a) Prix chez A pour 50 affiches (CHF)", +(f1 + 50 * a).toFixed(6)], ["b) Nombre d'affiches pour lequel les deux imprimeries coûtent autant", x], ["c) Prix payé alors (CHF)", +(f1 + a * x).toFixed(6)]],
-          ["Chez A : " + f1 + " + " + decTxt(a) + "x ; chez B : " + f2 + " + " + decTxt(b) + "x.", "Résous " + f1 + " + " + decTxt(a) + "x = " + f2 + " + " + decTxt(b) + "x."],
+          ["Chez A : " + M(f1 + " + " + dec(a) + "x") + " ; chez B : " + M(f2 + " + " + dec(b) + "x") + ".", "Résous " + M(f1 + " + " + dec(a) + "x = " + f2 + " + " + dec(b) + "x") + "."],
           "a) " + M(f1 + " + 50 \\cdot " + dec(a) + " = " + dec(+(f1 + 50 * a).toFixed(6))) + " CHF. b) " + M(dec(+(a - b).toFixed(6)) + "x = " + (f2 - f1)) + ", " + M("x = " + x) + ". c) " + M(f1 + " + " + dec(a) + " \\cdot " + x + " = " + dec(+(f1 + a * x).toFixed(6))) + " CHF.")); });
     PROBS.probeq2.push(
       () => { const n = R.int(8, 25);
         return CXQ("consecutifs", Pb("Le produit de deux nombres entiers positifs consécutifs vaut " + M(n * (n + 1)) + ". On note " + M("x") + " le plus petit : " + M("x(x + 1) = " + n * (n + 1)) + ".",
           [["a) Le plus petit des deux nombres", n], ["b) Le plus grand des deux nombres", n + 1], ["c) Somme de leurs carrés", n * n + (n + 1) * (n + 1)]],
-          ["x² + x − " + n * (n + 1) + " = 0 : cherche deux nombres de produit −" + n * (n + 1) + " et de somme 1.", "Garde la solution positive."],
+          [M("x^2 + x - " + n * (n + 1) + " = 0") + " : cherche deux nombres de produit −" + n * (n + 1) + " et de somme 1.", "Garde la solution positive."],
           M("x^2 + x - " + n * (n + 1) + " = (x - " + n + ")(x + " + (n + 1) + ") = 0") + " : " + M("x = " + n) + " (l'autre solution est négative). a) " + n + ". b) " + (n + 1) + ". c) " + M(n + "^2 + " + (n + 1) + "^2 = " + (n * n + (n + 1) * (n + 1))) + ".")); },
       () => { const c = R.int(6, 20), x = R.int(2, 6), D = x * (2 * c + x);
         return CXQ("carre", Pb("On agrandit un carré de " + c + " cm de côté en allongeant chaque côté de " + M("x") + " cm. Son aire augmente alors de " + D + " cm².",
@@ -1075,15 +1075,15 @@
   Object.assign(HINTS_EXTRA, {
     eq1: "Même opération des deux côtés : les x d'un côté, les nombres de l'autre, puis on divise par le coefficient (avec son signe).",
     eqfrac: "Multiplie chaque terme des deux membres par le dénominateur commun ; un « − » devant une fraction porte sur tout son numérateur.",
-    eqspec: "Si les x disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres. x = 0 est une vraie solution.",
+    eqspec: "Si les \\(x\\) disparaissent : égalité fausse → aucune solution ; égalité vraie → tous les nombres. \\(x = 0\\) est une vraie solution.",
     formule: "La lettre cherchée est l'inconnue : on défait les opérations de l'extérieur vers l'intérieur, les mêmes des deux côtés.",
     probeq: "Choisis l'inconnue, traduis l'énoncé en équation, résous, puis vérifie la réponse dans l'énoncé.",
     eq2fact: "Ramène à « … = 0 », factorise, puis annule chaque facteur. Ne divise jamais par x.",
     eq2: "Un produit est nul si (et seulement si) l'un de ses facteurs est nul — mais seulement avec 0 de l'autre côté.",
     eq2disc: "Δ = b² − 4ac ; Δ > 0 : x = (−b ± √Δ) / 2a ; Δ = 0 : x = −b / 2a ; Δ < 0 : aucune solution.",
     probeq2: "Pose l'inconnue, écris l'équation, ramène à ax² + bx + c = 0, résous et garde les solutions qui ont un sens.",
-    eq3: "Mets x (ou x²) en évidence, factorise ce qui reste, puis annule chaque facteur.",
-    bicarre: "Pose X = x², résous en X, puis reviens à x : x² = X donne ±√X si X ≥ 0, rien si X < 0.",
+    eq3: "Mets \\(x\\) (ou \\(x^2\\)) en évidence, factorise ce qui reste, puis annule chaque facteur.",
+    bicarre: "Pose \\(X = x^2\\), résous en \\(X\\), puis reviens à \\(x\\) : \\(x^2 = X\\) donne \\(\\pm\\sqrt{X}\\) si \\(X \\ge 0\\), rien si \\(X < 0\\).",
     eqirr: "Isole la racine, élève au carré, résous, puis vérifie chaque solution dans l'équation de départ.",
   });
   if (typeof COMPS !== "undefined") Object.assign(COMPS, {
@@ -1385,20 +1385,20 @@ indicesForme("formule", {
   "gaz": "T est multiplié par n et par R : divise les deux membres par ce qui l'accompagne.",
   "perimetre": "c est multiplié par 4 : divise les deux membres par 4.",
   "rectangle": "Défais d'abord la multiplication par 2, puis enlève a.",
-  "pythagore": "Isole d'abord a² (enlève b² des deux côtés), puis prends la racine carrée.",
+  "pythagore": "Isole d'abord \\(a^2\\) (enlève \\(b^2\\) des deux côtés), puis prends la racine carrée.",
   "cone": "Défais d'abord la division par 3, puis divise par ce qui multiplie h.",
   "moyenne3": "Défais d'abord la division par 3, puis enlève a et b.",
   "isocele": "Isole d'abord 2a (enlève b), puis divise par 2.",
   "cylindre-aire": "Isole d'abord le terme qui contient h (enlève l'autre terme), puis divise par ce qui multiplie h.",
   "disque": "Isole d'abord r² (divise par π), puis prends la racine carrée.",
   "choix-boule": "r est au cube : il faudra une racine cubique ; isole d'abord r³.",
-  "acceleration": "Isole d'abord le produit a·t (enlève u), puis divise par a.",
+  "acceleration": "Isole d'abord le produit \\(a \\cdot t\\) (enlève \\(u\\)), puis divise par \\(a\\).",
   "milieu": "Défais d'abord la division par 2, puis enlève a.",
-  "cylindre": "Isole d'abord r² (divise par ce qui le multiplie), puis prends la racine carrée.",
-  "puissance": "Isole d'abord I² (divise par R), puis prends la racine carrée.",
+  "cylindre": "Isole d'abord \\(r^2\\) (divise par ce qui le multiplie), puis prends la racine carrée.",
+  "puissance": "Isole d'abord \\(I^2\\) (divise par \\(R\\)), puis prends la racine carrée.",
   "chaleur": "Isole d'abord la parenthèse (divise par ce qui la multiplie), puis ajoute i.",
   "triangle": "Défais d'abord la division par 2, puis divise par b.",
-  "sphere": "Isole d'abord r² (divise par ce qui le multiplie), puis prends la racine carrée.",
+  "sphere": "Isole d'abord \\(r^2\\) (divise par ce qui le multiplie), puis prends la racine carrée.",
   "choix-disque": "Isole d'abord r² (divise par π), puis prends la racine carrée.",
   "choix-cone": "Défais d'abord la division par 3, puis divise par ce qui multiplie h.",
   "chute": "Isole d'abord t² (multiplie par 2, divise par g), puis prends la racine carrée.",
@@ -1407,10 +1407,10 @@ indicesForme("formule", {
   "prob-cone": "Repère la grandeur inconnue dans la formule, isole-la (elle est au carré), puis remplace par les nombres.",
   "prob-chute": "Repère la grandeur inconnue dans la formule, isole-la (elle est au carré), puis remplace par les nombres.",
   "prob-fahrenheit": "On connaît C et on cherche F : isole F en défaisant les opérations dans l'ordre inverse.",
-  "cone-r": "Isole d'abord r² (multiplie par 3, divise par ce qui le multiplie), puis prends la racine carrée.",
-  "cinetique": "Isole d'abord v² (multiplie par 2, divise par m), puis prends la racine carrée.",
+  "cone-r": "Isole d'abord \\(r^2\\) (multiplie par 3, divise par ce qui le multiplie), puis prends la racine carrée.",
+  "cinetique": "Isole d'abord \\(v^2\\) (multiplie par 2, divise par \\(m\\)), puis prends la racine carrée.",
   "temperature": "Isole d'abord la parenthèse (multiplie par 9, divise par 5), puis ajoute 32.",
-  "boule": "Isole d'abord r³ (multiplie par 3, divise par ce qui le multiplie), puis prends la racine cubique.",
+  "boule": "Isole d'abord \\(r^3\\) (multiplie par 3, divise par ce qui le multiplie), puis prends la racine cubique.",
 });
 
 // @paquet 11s (02.12, DECOUPE_0212 de build.py : avant 11)
@@ -1498,7 +1498,7 @@ indicesForme("formule", {
     const eqChoix = () => { const w = pk(["consec", "rect", "nombre", "carre"]), sh = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R.rand() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
       let txt, opts;
       if (w === "consec") { const n = R.int(5, 9), p = n * (n + 1); txt = "Le produit de deux entiers consécutifs vaut " + p + " ; " + M("n") + " est le plus petit. Quelle équation ?";
-        opts = [["n(n + 1) = " + p, ""], ["n + (n + 1) = " + p, "C'est la somme des deux nombres, pas leur produit."], ["n^2 + 1 = " + p, "Le nombre suivant est n + 1 : on multiplie n par (n + 1) en entier."], ["2n = " + p, "Les deux nombres ne sont pas égaux : le second est n + 1."]]; }
+        opts = [["n(n + 1) = " + p, ""], ["n + (n + 1) = " + p, "C'est la somme des deux nombres, pas leur produit."], ["n^2 + 1 = " + p, "Le nombre suivant est \\(n + 1\\) : on multiplie \\(n\\) par \\((n + 1)\\) en entier."], ["2n = " + p, "Les deux nombres ne sont pas égaux : le second est \\(n + 1\\)."]]; }
       else if (w === "rect") { const k = R.int(2, 5), x = R.int(4, 8), A = x * (x + k); if (A > 100) return null; txt = "Un rectangle de largeur " + M("x") + " cm est " + k + " cm plus long que large. Son aire vaut " + A + " cm². Quelle équation ?";
         opts = [["x(x + " + k + ") = " + A, ""], ["2x + 2(x + " + k + ") = " + A, "C'est le périmètre ; l'énoncé donne l'aire."], ["x^2 + " + k + " = " + A, "Aire = largeur · longueur, et la longueur est x + " + k + " en entier."], ["x \\cdot " + k + " = " + A, "La longueur n'est pas " + k + " : elle dépasse la largeur de " + k + "."]]; }
       else if (w === "nombre") { const a = R.int(2, 9), b = R.int(10, 60); txt = "Le carré d'un nombre " + M("x") + ", augmenté de " + a + " fois ce nombre, vaut " + b + ". Quelle équation ?";
@@ -1528,7 +1528,7 @@ indicesForme("formule", {
       return QV(o[0] + " a une aire de " + M(A) + " " + o[1] + "². On note " + M("x") + " son côté : " + M("x^2 = " + A) + ". Quel est son côté (en " + o[1] + ") ?", c,
         M("x^2 = " + A) + " a deux solutions, " + M("x = " + c) + " et " + M("x = -" + c) + " ; un côté est positif : " + M(c) + " " + o[1] + ".",
         { ctx: "aire-perimetre" /* étiquette d'une technique existante (TECH partagé avec la 1re) */, guide: [GS("Quel nombre positif a pour carré " + M(A) + " ?", c, M(c + "^2 = " + A) + ".")],
-          traps: [{ v: -c, m: "Une longueur ne peut pas être négative : garde la solution positive." }, { v: A / 2, m: "x² n'est pas 2x : cherche le nombre qui, multiplié par lui-même, donne " + A + "." }, { v: A / 4, m: "Ça serait le côté si " + A + " était le périmètre ; ici c'est l'aire." }] }); };
+          traps: [{ v: -c, m: "Une longueur ne peut pas être négative : garde la solution positive." }, { v: A / 2, m: "\\(x^2\\) n'est pas \\(2x\\) : cherche le nombre qui, multiplié par lui-même, donne " + A + "." }, { v: A / 4, m: "Ça serait le côté si " + A + " était le périmètre ; ici c'est l'aire." }] }); };
     const penseGuide = () => { const a = pk([3, 4, 5, 6, 7, 8, 9, 11, 12]), b = pk([1, 2, 3]), w = pk(["Léa", "Noé", "Inès", "Yanis", "Mia", "Sam"]);
       return Object.assign({ co: [11] }, { q: w + " pense à un nombre " + M("x") + ". Le carré de ce nombre, multiplié par " + M(b) + ", est égal à " + M(a * b) + " fois ce nombre : " + M(cq(b) + "x^2 = " + a * b + "x") + ", c'est-à-dire " + M(cq(b) + "x(x - " + a + ") = 0") + ". Quels nombres " + w + " a-t-" + (/^(Léa|Inès|Mia)$/.test(w) ? "elle" : "il") + " pu choisir ? Écris-les séparés par « ; ».", spec: { kind: "set", values: [0, a] },
         sol: "Produit nul : " + M("x = 0") + " ou " + M("x - " + a + " = 0") + ", donc " + M("x = 0") + " ou " + M("x = " + a) + ".",
@@ -1622,14 +1622,14 @@ indicesForme("eq2", {
 }, { des: 11 });
 indicesForme("eq2disc", {
   "delta-negatif": "Calcule le discriminant : son signe dit combien il y a de solutions.",
-  "delta": "Repère a, b et c avec leurs signes, puis calcule b² − 4ac.",
+  "delta": "Repère \\(a\\), \\(b\\) et \\(c\\) avec leurs signes, puis calcule \\(b^2 - 4ac\\).",
   "nb-solutions": "Le signe du discriminant suffit : pas besoin de calculer les solutions.",
   "formule-entiers": "Repère a, b et c, calcule le discriminant, puis applique la formule des deux solutions.",
   "racines-a": "Calcule le discriminant ; s'il n'est pas un carré parfait, garde sa racine dans les solutions exactes.",
   "autre-solution": "Développe le produit : le terme constant doit être celui de l'équation.",
-  "ramener1": "Ramène d'abord l'équation à la forme ax² + bx + c = 0 (tout du même côté).",
+  "ramener1": "Ramène d'abord l'équation à la forme \\(ax^2 + bx + c = 0\\) (tout du même côté).",
   "formule-a": "Repère a, b et c (a n'est pas 1), calcule le discriminant, puis la formule.",
-  "ramener": "Ramène d'abord l'équation à la forme ax² + bx + c = 0 (tout du même côté).",
+  "ramener": "Ramène d'abord l'équation à la forme \\(ax^2 + bx + c = 0\\) (tout du même côté).",
   "delta-nul": "Calcule le discriminant : s'il est nul, il n'y a qu'une solution.",
   "parametre": "Une seule solution : le discriminant doit être nul ; écris-le avec le paramètre.",
   "parametre-a": "Une seule solution : le discriminant doit être nul ; écris-le avec a.",
@@ -1638,38 +1638,38 @@ indicesForme("eq2disc", {
   "racines": "Calcule le discriminant ; il n'est pas un carré parfait : simplifie sa racine dans les solutions.",
 }, { des: 11 });
 indicesForme("eq2fact", {
-  "diffcarres1": "Factorise avec a² − b² = (a − b)(a + b), puis annule chaque facteur.",
+  "diffcarres1": "Factorise avec \\(a^2 - b^2 = (a - b)(a + b)\\), puis annule chaque facteur.",
   "trinome-simple": "Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de x, puis factorise.",
   "direct-frac": "Isole x² (divise par son coefficient) ; un nombre positif a deux racines carrées, une positive et une négative.",
   "direct": "Un nombre positif a deux racines carrées : une positive et son opposée.",
-  "direct-plus": "Isole d'abord x² ; un carré peut-il être négatif ?",
+  "direct-plus": "Isole d'abord \\(x^2\\) ; un carré peut-il être négatif ?",
   "methode": (q) => /racine carrée/.test(q.q) ? "Pour prendre directement la racine carrée, il ne faut pas de terme en x : seulement x² et un nombre." : /évidence/.test(q.q) ? "Pour mettre x en évidence, les deux termes doivent contenir x, avec 0 de l'autre côté." : "Une factorisation « somme et produit » sert pour trois termes : x², un terme en x et un nombre.",
   "evidence": "Ramène tout du même côté, puis mets la lettre en évidence ; ne divise pas par elle.",
   "evidence-frac": "Mets le facteur commun en évidence (nombre et lettre), puis annule chaque facteur.",
   "carre-egal": "Si un carré vaut un nombre positif, alors ce qui est au carré vaut sa racine ou l'opposé de sa racine.",
-  "frac-coef": "Chasse d'abord le dénominateur, puis isole x².",
+  "frac-coef": "Chasse d'abord le dénominateur, puis isole \\(x^2\\).",
   "carre-parfait": "Reconnais un carré parfait (a + b)² ; un carré est nul seulement si ce qui est au carré est nul.",
   "trinome": "Cherche deux nombres dont le produit est le terme constant et la somme le coefficient de x (attention aux signes).",
   "ramener-zero": "Le membre de droite n'est pas 0 : ramène tout du même côté, puis factorise.",
   "facteur-num": "Mets d'abord le facteur numérique en évidence, puis factorise le trinôme qui reste.",
-  "carre-desordre": "Ordonne les termes (x², puis x, puis le nombre) ; un facteur commun peut simplifier.",
+  "carre-desordre": "Ordonne les termes (\\(x^2\\), puis \\(x\\), puis le nombre) ; un facteur commun peut simplifier.",
   "facteur-commun": "La même parenthèse apparaît dans les deux termes : mets-la en évidence.",
-  "nombre-trinome": "Appelle x le nombre, traduis la phrase en équation, puis ramène tout du même côté.",
+  "nombre-trinome": "Appelle \\(x\\) le nombre, traduis la phrase en équation, puis ramène tout du même côté.",
   "carres-egaux": "Deux carrés égaux : ce qui est au carré est égal, ou opposé ; deux cas à résoudre.",
   "carre-fois": "Appelle x le nombre, écris l'équation ; deux carrés égaux donnent deux cas.",
   "erreur": "La règle du produit nul ne marche qu'avec 0 de l'autre côté : ramène tout à gauche d'abord.",
 }, { des: 11 });
 indicesForme("probeq2", {
   "aire-perimetre": "Quel nombre positif a ce carré ? Une longueur ne peut pas être négative.",
-  "mise-en-eq": "Deux entiers consécutifs s'écrivent n et n + 1 ; leur produit, c'est l'un fois l'autre.",
-  "chute": "Écris l'équation distance = hauteur de la falaise, puis isole t² ; une durée est positive.",
+  "mise-en-eq": "Deux entiers consécutifs s'écrivent \\(n\\) et \\(n + 1\\) ; leur produit, c'est l'un fois l'autre.",
+  "chute": "Écris l'équation distance = hauteur de la falaise, puis isole \\(t^2\\) ; une durée est positive.",
   "pense-nombre": "Produit nul : chaque facteur peut valoir 0.",
-  "balle": "La pierre touche l'eau quand la hauteur vaut 0 : résous h(t) = 0 et garde une durée positive.",
+  "balle": "La pierre touche l'eau quand la hauteur vaut 0 : résous \\(h(t) = 0\\) et garde une durée positive.",
   "rectangle": "Appelle x la largeur, écris la longueur avec x, puis l'aire ; ramène l'équation à 0.",
   "somme-produit": "Appelle x un des nombres ; l'autre est la somme moins x ; écris leur produit.",
-  "nombres": "Traduis la phrase avec n et n + 1, puis ramène tout du même côté.",
-  "balle-formule": "La balle touche le sol quand la hauteur vaut 0 : résous h(t) = 0 et garde une durée positive.",
-  "consecutifs": "Deux entiers consécutifs s'écrivent n et n + 1 : écris leur produit, puis ramène à 0.",
+  "nombres": "Traduis la phrase avec \\(n\\) et \\(n + 1\\), puis ramène tout du même côté.",
+  "balle-formule": "La balle touche le sol quand la hauteur vaut 0 : résous \\(h(t) = 0\\) et garde une durée positive.",
+  "consecutifs": "Deux entiers consécutifs s'écrivent \\(n\\) et \\(n + 1\\) : écris leur produit, puis ramène à 0.",
   "bordure": "La bande ajoute sa largeur des deux côtés : appelle x le côté cherché et écris le côté du grand carré.",
   "velo": "Écris la durée dans chaque cas (distance divisée par vitesse) : la deuxième vaut la première moins le temps gagné.",
   "cadre": "Le cadre ajoute sa largeur des deux côtés : écris les dimensions extérieures avec x, puis l'aire.",
