@@ -84,7 +84,7 @@ graphefct 92 %, racinv 60 %, trigrel 92 % ; implication et lectgraph 0 % (compte
 
 ## Références
 
-`tools/suisse_ref.py --voir` (après rebase sur master 11f0f74f) : **16 notions-profils, toutes voulues** — les 10 notions
+`tools/suisse_ref.py --voir` (après rebase sur master e696be6d, belles maths phase 2) : **16 notions-profils, toutes voulues** — les 10 notions
 cibles de 12college, et f2 de 13–15 college / mp (texte du piège a-zeros-f0, valeurs identiques). France : 10lycee|fimg et
 12lycee|f2 (mêmes pièges partagés). Au premier rebase (a788dc97), 18 profils étaient décalés sur master lui-même
 (grandmanq, 10e) ; master les a régénérés entre-temps (11f0f74f), rien à faire ici.

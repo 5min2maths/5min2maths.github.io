@@ -124,7 +124,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
-- 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : PRÊT À FUSIONNER (rebasé sur 11f0f74f). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
+- 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : PRÊT À FUSIONNER (rebasé sur e696be6d). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
   (implication, lectgraph 0 → 3, graphique = données à chercher ; 8 notions 1–2 → 3), recalcul Python indépendant 2'072 tirages 0 écart (signe faux
   d'inv-milieu trouvé et corrigé) ; 4 pièges / indices voisins remis en formules ; refs suisse 16 voulues (10 notions cibles + f2 2e–4e,
   texte de piège), France 2 ; suite 131 VERTE. À décider : lectgraph N3 avec figure, poids implication. tools/archive/contenu_n3_1c_18-12.md.
