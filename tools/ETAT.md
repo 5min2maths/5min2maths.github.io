@@ -53,7 +53,7 @@ geoesp (4e) gardée, **N1 à remonter au niveau de la 4e** (pas de diagonale de 
 notion sphère : retirer les questions sur les plans (sans sphère).
 
 ## File des agents (1 à la fois depuis le 15.12 ~22 h, dans cet ordre)
-- **REPRISE 18.12 8 h (usage épuisé vers 6 h ; 1 agent max)** : (a) branche agent/contenu = figures 11e + 9e PRÊTE (suite 130/131 : parcours nickel10_ch7 litelab ages-futur 3/80 < 4, tirage sans graine, flaky à confirmer sur master) → vérifier puis fusionner ; (b) agent 1re C vrais N3 (worktree entretien) peut-être interrompu : état du worktree, relancer ; (c) publication 16 h (fusionné + vert).
+- **REPRISE 18.12 8 h (usage épuisé vers 6 h ; 1 agent max)** : (a) branche agent/contenu = figures 11e + 9e PRÊTE (suite 130/131 : parcours nickel10_ch7 litelab ages-futur 3/80 < 4, tirage sans graine, flaky à confirmer sur master) → vérifier puis fusionner ; (b) 1re C vrais N3 42/42 FUSIONNÉ (18.12 ~6 h 40) ; (c) publication 16 h (fusionné + vert).
 - **« belles maths partout » (enseignant, 17.12 soir) — FAIT 9e, 10e, 11e, 1re C, 2e C (phase 1, fusionnée), FR 6e → 2nde, MP 1–2 (phase 2, agent/contenu, 18.12)** : 0 cas hors consignes de saisie, contrôle maths_texte strict. RESTE : FR 1re (149) et Tle (299), 3e C (128), 4e C (219), MP 3–4 (≈ 14 vrais restes) = chaînes concaténées des générateurs d'analyse (≈ 2 nuits) ; geocomb dans ch1c_geo (après /entretien) ; étiquettes SVG des figures et messages des manipulations (chantier /app).
 
 **CIBLE PRIORITAIRE (enseignant, 15.12) : le cycle CO 9e–10e–11e en premier** (« c'est ma cible prioritaire ») ; 1re Collège ensuite,
@@ -124,7 +124,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
-- 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : PRÊT À FUSIONNER (rebasé sur e696be6d). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
+- 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : FUSIONNÉ (rebasé sur e696be6d). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
   (implication, lectgraph 0 → 3, graphique = données à chercher ; 8 notions 1–2 → 3), recalcul Python indépendant 2'072 tirages 0 écart (signe faux
   d'inv-milieu trouvé et corrigé) ; 4 pièges / indices voisins remis en formules ; refs suisse 16 voulues (10 notions cibles + f2 2e–4e,
   texte de piège), France 2 ; suite 131 VERTE. À décider : lectgraph N3 avec figure, poids implication. tools/archive/contenu_n3_1c_18-12.md.
