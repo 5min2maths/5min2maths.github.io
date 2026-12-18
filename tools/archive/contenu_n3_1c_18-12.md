@@ -84,11 +84,10 @@ graphefct 92 %, racinv 60 %, trigrel 92 % ; implication et lectgraph 0 % (compte
 
 ## Références
 
-Après le rebase sur master a788dc97 (fusion « belles maths »), `tools/suisse_ref.py --voir` montrait 34 notions-profils :
-les 10 notions cibles, f2 de 2e–4e (texte du piège a-zeros-f0), et **18 déjà décalées sur master lui-même** (mesuré avec
-les sources de master : 10college distrib, eqfrac, fracmul, grandmanq, racenc, repere, scicalc, vitesse ; 11college
-grandmanq, thales ; grandmanq de 12college à 15mp) — reste des fusions N3 10e / figures 10e / belles maths. Toutes
-régénérées (sinon la suite reste rouge) ; à confirmer par la session principale. France : 2 notions-profils (pièges).
+`tools/suisse_ref.py --voir` (après rebase sur master 11f0f74f) : **16 notions-profils, toutes voulues** — les 10 notions
+cibles de 12college, et f2 de 13–15 college / mp (texte du piège a-zeros-f0, valeurs identiques). France : 10lycee|fimg et
+12lycee|f2 (mêmes pièges partagés). Au premier rebase (a788dc97), 18 profils étaient décalés sur master lui-même
+(grandmanq, 10e) ; master les a régénérés entre-temps (11f0f74f), rien à faire ici.
 
 ## Suite et poids
 
