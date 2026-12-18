@@ -762,8 +762,11 @@ document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.l
 Lot.section("figs_11e", { html: `<pre id="out">en cours</pre>` }, function () {
 const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
 try {
-  const CAS = { 1: { volcone: "pyr-base", airepyr: "face tot-lat", volmanq: "base-donnee" },
+  const CAS = { 1: { volcone: "pyr-base", airepyr: "face tot-lat", volmanq: "base-donnee", vol: "prisme-base" },
     2: { pyth: "echelle toboggan rampe", volcone: "pyrrect erreur", airepyr: "patron-arete patron-apo patron-aire", thales: "semblables-aire", simil: "longueur-image" } };
+  /* 18.12 (/contenu figures 11e suite, rapport tools/archive/contenu_figures11_9_18-12.md) : Pythagore en situation, hexagone,
+     prisme à base trapézoïdale, patron de cylindre, section d'une boule, ombres (Thalès) */
+  CAS[2].pyth += " mat cerfvolant isorect parc terrain erreur"; Object.assign(CAS[2], { pythfig: "hexagone-haut", vol: "trapeze patron-cyl-inv" }); CAS[2].volcone += " section-rayon"; CAS[2].thales += " homme-ombre";
   const norm = (t) => String(t).replace(/\\text\{'\}/g, "").replace(/\{,\}/g, ",").replace(/'/g, "");
   const nums = (t) => (norm(t).match(/\d+(?:,\d+)?/g) || []).map((x) => +x.replace(",", "."));
   const P = { system: "CH", grade: 11, track: "college" }, seen = {};
