@@ -834,6 +834,38 @@ try {
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
+/* ======== figs_angles (18.12, robot de la nuit : « figure : angle faux » angtri-1-iva — écrit 62°, dessiné 76° — et angles-2-bkk ;
+   « étiquette coupée par un trait » angles-2-v03, cercthales-2-iu9 ; rapport tools/archive/contenu_correctifs_18-12.md) ========
+   Triangle isocèle de 9e (src/riche_9.js) : angle au sommet dessiné = angle de l'énoncé (à 2° près), sauf figure marquée
+   « (pas à l'échelle) » (sommet de moins de 40°) ; angle au centre et triangle AOB (GF.centralTri) : angle en O fidèle ;
+   FigCheck sans « étiquette coupée par un trait » (tangente, angle au centre, isocèle). */
+Lot.section("figs_angles", { html: `<pre id="out">en cours</pre>` }, function () {
+const fails = [], ok = (c, m) => { if (!c) fails.push(m); }, info = [];
+try {
+  const pts = (fig) => { const m = /<polygon points="([^"]+)"/.exec(fig); return m ? m[1].trim().split(/\s+/).map((p) => p.split(",").map(Number)) : null; };
+  const ang = (V, A, B) => { const u = [A[0] - V[0], A[1] - V[1]], w = [B[0] - V[0], B[1] - V[1]]; return (Math.acos((u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w))) * 180) / Math.PI; };
+  const nb = (t) => (String(t).match(/\d+/g) || []).map(Number);
+  let nIso = 0, nEch = 0, nCen = 0;
+  for (const d of [1, 2]) for (let s = 1; s <= 300; s++) { let q; try { q = Engine.build("angtri", d, s, { system: "CH", grade: 9, track: "college" }); } catch (e) { fails.push("angtri EXC " + e.message); continue; }
+    if (!q || !q.fig || !/triangle isocèle/.test(q.fig)) continue; nIso++;
+    const P0 = pts(q.fig), x = nb(q.q)[0], apex = /au sommet de/.test(q.q) ? x : /à la base de/.test(q.q) ? 180 - 2 * x : null;
+    if (/pas à l'échelle/.test(q.fig)) { nEch++; ok(apex < 40, q.code + " : « pas à l'échelle » pour un sommet de " + apex + "°"); continue; }
+    if (P0 && apex != null) ok(Math.abs(ang(P0[2], P0[0], P0[1]) - apex) < 2, q.code + " : sommet écrit " + apex + "°, dessiné " + ang(P0[2], P0[0], P0[1]).toFixed(0) + "°");
+    for (const e of FigCheck.checkHTML(q.fig)) fails.push(q.code + " " + e.type + " : " + e.detail); }
+  for (const [g, tr] of [[11, "college"], [12, "mp"]]) for (const d of [1, 2]) for (let s = 1; s <= 200; s++) { let q; try { q = Engine.build("angles", d, s, { system: "CH", grade: g, track: tr }); } catch (e) { continue; }
+    if (!q || !q.fig || !/angle au centre et triangle AOB/.test(q.fig)) continue; nCen++;
+    const P0 = pts(q.fig), m = /\\widehat\{AOB\}\\\) mesure \\\((\d+)°/.exec(q.q); if (P0 && m) ok(Math.abs(ang(P0[1], P0[0], P0[2]) - +m[1]) < 2, q.code + " : angle en O écrit " + m[1] + "°, dessiné " + ang(P0[1], P0[0], P0[2]).toFixed(0) + "°");
+    for (const e of FigCheck.checkHTML(q.fig)) if (/coupée/.test(e.type)) fails.push(q.code + " " + e.type + " : " + e.detail); }
+  let nTan = 0; for (const d of [1, 2]) for (let s = 1; s <= 200; s++) { let q; try { q = Engine.build("cercthales", d, s, { system: "CH", grade: 12, track: "mp" }); } catch (e) { continue; }
+    if (!q || !q.fig || !/tangente au cercle/.test(q.fig)) continue; nTan++; for (const e of FigCheck.checkHTML(q.fig)) if (/coupée/.test(e.type)) fails.push(q.code + " " + e.type + " : " + e.detail); }
+  ok(nIso > 50 && nEch > 0, "isocèles : " + nIso + " tirages, dont " + nEch + " pas à l'échelle"); ok(nCen > 20, "angle au centre : " + nCen + " tirages"); ok(nTan > 10, "tangente : " + nTan + " tirages");
+  info.push("isocèles 9e " + nIso + " (pas à l'échelle " + nEch + "), angle au centre " + nCen + ", tangente " + nTan);
+  /* f2formes (robot, f2formes-1-q9x : k = 1) : jamais k = ±1 dans lire-k, dev-k-a, fact-k */
+  for (const [sy, g, tr] of [["FR", 12, "lycee"], ["CH", 12, "college"]]) for (const d of [1, 2]) for (let s = 1; s <= 300; s++) { let q; try { q = Engine.build("f2formes", d, s, { system: sy, grade: g, track: tr }); } catch (e) { continue; }
+    if (q && ["lire-k", "dev-k-a", "fact-k"].includes(q.ctx)) ok(Math.abs(q.spec.value) !== 1, q.code + " (" + q.ctx + ") : k = " + q.spec.value); }
+} catch (e) { fails.push("EXC " + e.stack); }
+document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
+});
 /* ======== litequiv_toutes (12.12, commentaire lecon-litequiv : « sont-elles équivalentes de manière générale ») ========
    La leçon dit « pour toutes les valeurs de x » dans sa définition, sa question « Devine », son Retiens et l'énoncé « conclure ». */
 Lot.section("litequiv_toutes", { html: `<pre id="out">en cours</pre>` }, function () {
