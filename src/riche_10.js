@@ -3924,7 +3924,7 @@ indicesForme("tabval", {
   const debout = (cyl, lA, lh, lV) => { const g = GEO(), h = 2.2, B = cyl ? Array.from({ length: 32 }, (_, i) => [1.3 * Math.cos((i * 360 * R) / 32), 0.42 * Math.sin((i * 360 * R) / 32)]) : [[-1.2, -0.25], [0.5, -0.4], [1.3, 0.1], [0.7, 0.45], [-0.9, 0.35]];
     prisme(g, B.map((p) => [p[0], p[1] + h]), [0, -h], () => cyl); const xr = Math.max(...B.map((p) => p[0])) + 0.35;
     g.seg([xr, 0], [xr, h]).seg([xr - 0.08, 0], [xr + 0.08, 0]).seg([xr - 0.08, h], [xr + 0.08, h]); tx(g, [xr, h / 2], lh, 7, 4, "start");
-    tx(g, [0, h], lA, 0, 5, "middle", 12); if (lV) tx(g, [0, h * 0.4], lV, 0, 5, "middle", 12); return g.svg(cyl ? "cylindre" : "prisme droit", 300, 170); };
+    tx(g, [0, h], lA, 0, 5, "middle", 12); if (lV) tx(g, [0, -0.42], lV, 0, 20, "middle", 12).add([0, -0.42]); /* 18.12 : volume sous le solide (dans le prisme, il touchait une arête cachée : FigCheck) */ return g.svg(cyl ? "cylindre" : "prisme droit", 300, 170); };
   const F = {
     pente: { toboggan: (q, n) => pente(S(n[1]), S(n[0]), "pente : ?", true), "pente-route": (q, n) => pente(S(n[1]), S(n[0]), "pente : ?"),
       denivele: (q, n) => pente(S(n[1]), "?", "pente : " + n[0].s + " %"), chemin: (q, n) => pente(S(n[1]), "?", "pente : " + n[0].s + " %"),
