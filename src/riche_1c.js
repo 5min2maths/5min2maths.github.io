@@ -3421,7 +3421,7 @@ indicesForme("trigrel", {
   "complementaire": "La tangente de l'angle complémentaire est \\(\\cos \\alpha \\div \\sin \\alpha\\) : calcule d'abord \\(\\cos \\alpha\\).",
   "simplifier": "Simplifie avant de calculer : \\(\\sin^2 + \\cos^2\\) vaut 1, et \\(\\tan \\alpha \\cdot \\cos \\alpha\\) vaut \\(\\sin \\alpha\\).",
   "somme-sin-cos": "Élève la somme au carré : \\(\\sin^2 + \\cos^2 = 1\\) donne le produit \\(\\sin \\alpha \\cdot \\cos \\alpha\\) ; puis sin et cos sont solutions d'une équation du 2e degré.",
-  "tan-entier-cos": "Une tangente entière est un quotient opposé ÷ adjacent avec adjacent 1 : calcule l'hypoténuse avec Pythagore.",
+  "tan-entier-cos": "Un \\(\\tan\\alpha\\) entier, c'est opposé ÷ adjacent avec un adjacent égal à 1 : calcule l'hypoténuse avec Pythagore.",
   "tan-entier-sin": "Un tan entier est un quotient opposé ÷ adjacent avec adjacent 1 : calcule l'hypoténuse avec Pythagore.",
 }, { seul: 12 });
 indicesForme("angtri", {
