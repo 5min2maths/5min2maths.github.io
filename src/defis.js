@@ -1200,7 +1200,7 @@ const DEFX = (() => {
         const f1 = pk([["pommes", 2.9, 4.2], ["poires", 3.5, 4.9], ["carottes", 1.9, 2.9]]), f2 = pk([["tomates", 3.9, 5.9], ["courgettes", 3.2, 4.8], ["cerises", 9.5, 14.5]]);
         const p1 = ri(f1[1] * 10, f1[2] * 10) / 10, p2 = ri(f2[1] * 10, f2[2] * 10) / 10, m1 = ri(12, 35) / 10, m2 = ri(4, 18) / 10;
         const a = r2c(m1 * p1), b = r2c(m2 * p2), t = r2c(a + b), B = t < 20 ? 20 : 50, r = r2c(B - t);
-        return Object.assign(P("Au marché, " + M(D(m1) + " \\text{ kg}") + " de " + f1[0] + " à " + M(CHF(p1)) + " CHF le kilo et " + M(D(m2) + " \\text{ kg}") + " de " + f2[0] + " à " + M(CHF(p2)) + " CHF le kilo.",
+        return Object.assign(P("Au marché, tu achètes " + M(D(m1) + " \\text{ kg}") + " de " + f1[0] + " à " + M(CHF(p1)) + " CHF le kilo et " + M(D(m2) + " \\text{ kg}") + " de " + f2[0] + " à " + M(CHF(p2)) + " CHF le kilo.",
           [["a) Prix des " + f1[0] + " (CHF, au centime)", a, 0.01], ["b) Prix total (CHF, au centime)", t, 0.01], ["c) On paie avec un billet de " + B + " CHF : monnaie rendue (CHF, au centime)", r, 0.01]],
           ["Prix = masse · prix au kilo, pour chaque produit.", "c) Billet − prix total."],
           "a) " + M(D(m1) + " \\cdot " + CHF(p1) + eqa(m1 * p1, a) + CHF(a)) + " CHF. b) " + M(D(m2) + " \\cdot " + CHF(p2) + eqa(m2 * p2, b) + CHF(b)) + " CHF, total " + M(CHF(a) + " + " + CHF(b) + " = " + CHF(t)) + " CHF. c) " + M(B + " - " + CHF(t) + " = " + CHF(r)) + " CHF."), { ctx: "marche" });
