@@ -124,7 +124,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
-- 18.12 (/contenu indices 9e, agent/contenu, MUST 3 et 8) : **PRÊT À FUSIONNER** (6 commits sur 0fa11c82). 166 indices PAR FORME pour les 11 notions 9e à indice unique
+- 18.12 (/contenu indices 9e, agent/contenu, MUST 3 et 8) : **FUSIONNÉ** (6 commits sur 0fa11c82). 166 indices PAR FORME pour les 11 notions 9e à indice unique
   (arith … fctlec ; premier pas de la question, relus sur tirages, 0 forme sans indice sur 150 tirages × N1–N3), en chapitre à la demande : 9e 1'137 / 1'138 Ko inchangé.
   ulong comparer : 4 mesures converties au corrigé. Figures : isom 0 défaut / 1'425 (lettres, A' contre B, axe, translation sans trait), simil-2 rapport-para sans cotes.
   Copies 9e : N1/N2 95 formes, N2/N3 41 ; aucun N1 > N2 net ; À DÉCIDER : retirer du N3 25 copies N2 = N3 (liste au rapport). Refs suisse 12 voulues ; suite 131 VERTE. contenu_indices9_18-12.md.
