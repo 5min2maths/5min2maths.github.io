@@ -51,7 +51,7 @@ window.DIFF_EXP = {  /* tests/difficulte.html : formes (ctx) prévues par classe
     "cercthales": {"1": ["diametre-circ", "milieu", "thales-sommet"], "2": ["angle", "circonscrit", "cote", "decoupe", "rectangle-oc", "sur-cercle"], "3": ["aire", "angle-chaine", "long-cercle", "rayon-circ"]},
   },
   "CH12": {
-    "f2": {"1": ["ordonnee", "sommet-canon", "sommet-lu", "zeros-lus"], "2": ["axe-sym", "canonique-lue", "equation-a", "max", "min", "sommet-dev", "zeros"], "3": ["a-sommet-point", "a-zeros-f0", "sommet-frac", "tangent-axe", "zeros-sommet"]},
+    "f2": {"1": ["ordonnee", "sommet-canon", "sommet-lu", "zeros-lus"], "2": ["axe-sym", "canonique-lue", "equation-a", "max", "min", "sommet-dev", "zeros"], "3": ["a-sommet-point", "a-zeros-f0", "f2-arche", "f2-jet", "sommet-frac", "tangent-axe", "zeros-sommet"]},
     "sysgraph": {"1": ["lecture-1", "nb-sol", "verif-point"], "2": ["bougies", "confondues", "egaliser", "egaliser-frac", "lecture", "lecture-general", "paralleles", "pente-lue-parallele", "propor", "trois-droites"], "3": ["concourantes", "concourantes-lues", "confondues2", "demi-unites", "lue-calculee", "param-carre", "unique"]},
   },
   "CH14MA1": {
