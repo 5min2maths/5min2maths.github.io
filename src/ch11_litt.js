@@ -760,7 +760,7 @@
       [/^carre$/, "Le début de la phrase donne l'opération faite en dernier : « le carré de la somme » → on additionne, puis on élève au carré ; « la somme des carrés » → on élève chaque nombre au carré, puis on additionne."],
       [/^aire$/, "Aire d'un rectangle = longueur · largeur ; la longueur est toute la somme : mets-la entre parenthèses."],
       [/^perim$/, "Périmètre = somme des quatre côtés (deux longueurs et deux largeurs) ; écris-la, puis réduis."],
-      [/^entiers$/, "Deux entiers consécutifs : \\(n\\) et \\(n + 1\\) ; deux nombres pairs consécutifs : \\(2n\\) et \\(2n + 2\\). Vérifie ton expression avec \\(n = 5\\)."],
+      [/^entiers$/, "Pour passer d'un entier au suivant, on ajoute 1 ; d'un nombre pair au nombre pair suivant, on ajoute 2. Écris-le avec \\(n\\), puis vérifie ton expression avec \\(n = 5\\)."],
       [/^magie$/, "Écris chaque étape avec n, dans l'ordre ; quand on multiplie un résultat, il va entre parenthèses. Puis développe et réduis."],
       [/^decoupe$/, "Aire restante = aire de la grande figure − aire du carré découpé."],
       [/^age$/, "Écris l'âge de chacun avec x, puis additionne les deux âges et réduis."],
@@ -1850,6 +1850,6 @@ indicesForme("demoalg", {
   "produit-pairs": "Développe le produit, puis mets 4 en évidence.",
   "carres-ecart": "Développe le premier carré et soustrais n² ; puis mets en évidence le facteur demandé.",
   "impair-carre": "Développe (2k + 1)² : tous les termes sauf le 1 contiennent un facteur 2.",
-  "prog-consec": "Écris chaque étape avec \\(n\\) (l'entier suivant est \\(n + 1\\)), développe et réduis avant de diviser.",
+  "prog-consec": "Écris chaque étape avec \\(n\\) (pour l'entier suivant, on ajoute 1), développe et réduis avant de diviser.",
   "carres-consec": "Écris la somme des carrés de n et n + 1, développe, enlève 1, puis mets 2 en évidence.",
 }, { des: 11 });

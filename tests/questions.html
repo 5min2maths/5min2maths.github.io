@@ -285,7 +285,7 @@ try {
   ok(forms.pythrec2.has("rac-sommet") && forms.pythrec2.has("cadre") && forms.pythrec2.has("repere-rect2"), "pythrec 2 : " + [...forms.pythrec2]);
   ok(forms.pythrec3.has("cadre-ecart") && forms.pythrec3.has("rac-pour-que"), "pythrec 3 : " + [...forms.pythrec3]);
   // leçons
-  ok(/6 · 8 = 48/.test(ACTIVE.pyth.predict.why) && /6 · 8 = 48/.test(ACTIVE.pythfig.predict.why), "Devine : 48 = produit non expliqué");
+  ok(/6 (?:·|\\cdot) 8 = 48/.test(ACTIVE.pyth.predict.why) && /6 (?:·|\\cdot) 8 = 48/.test(ACTIVE.pythfig.predict.why) /* 18.12 : produit en \\( \\) accepté (belles maths) */, "Devine : 48 = produit non expliqué");
   const X = actPrep(ACTIVE.pyth); ok(X.defis.some((d) => /repère/.test(d)), "pyth 11e : pas de question sur le repère");
   ok(/écart des abscisses/.test(ACTIVE.pyth.retiens.regle) && ACTIVE.pyth.retiens.exemple.some((e) => /sqrt\{37\}/.test(e)), "pyth 11e : Retiens sans le repère");
   const F = actPrep(ACTIVE.pythfig); ok(F.defis.some((d) => /isocèle/.test(d)), "pythfig : pas de question avec soustraction"); ok(/on soustrait/.test(ACTIVE.pythfig.retiens.regle), "pythfig : Retiens sans soustraction");

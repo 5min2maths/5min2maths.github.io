@@ -221,7 +221,7 @@ const FR_ZERO_COL = [
   [/\b([Ll])e zéro d(?:e |')(?=\\\(|[a-z]\b|la fonction|une fonction)/g, "$1'antécédent de 0 par "],
   [/\b([Ll]es|[Dd]es|[Ss]es) zéros d(?:e |')(?=\\\(|[a-z]\b|la fonction|une fonction|la parabole)/g, "$1 antécédents de 0 par "],
   [/\b([Uu]n) zéro\b(?= \(| se lit)/g, "$1 antécédent de 0"],
-  [/\b([Ll]es|[Dd]es|[Ss]es) zéros\b(?= \\\(| \(f| sont (?:exclus|inclus|solutions|symétriques|les|\d|\\\()| sur (?:un|le) graphique| [-−\d])/g, "$1 antécédents de 0"],
+  [/\b([Ll]es|[Dd]es|[Ss]es) zéros\b(?= \\\(| \(f| \(\\\(f| sont (?:exclus|inclus|solutions|symétriques|les|\d|\\\()| sur (?:un|le) graphique| [-−\d])/g, "$1 antécédents de 0"],
   [/\bZéros :/g, "Antécédents de 0 :"], [/\bzéros (?=\\\()/g, "antécédents de 0 "],
 ];
 const frZeroCol = (t) => FR_ZERO_COL.reduce((a, [re, by]) => a.replace(re, by), t);

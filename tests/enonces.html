@@ -546,7 +546,7 @@ try {
   info.push(["repere3d-3:diag-volume", "volmanq-3:verre-cone", "airepyr-3:arete"].map((k) => k + " " + vus[k]).join(", "));
   /* n° 6 : un défi court et une ligne de Retiens par forme non préparée (11e) */
   const R6 = (id) => { const A = ACTIVE[id], r = typeof A.retiens === "function" ? A.retiens({}) : A.retiens; return { plus: (A.plus || []).map((x) => x.d + " " + x.ans).join(" | "), ret: JSON.stringify(r || {}), pred: A.predict.q }; };
-  for (const [id, plus, ret] of [["vol", /aire totale.* 132 \|.* 100$/, /périmètre de la base × longueur.*ellipse/], ["volcone", /rayon d'un cône par 3.* 9/, /Aires × k²/], ["airepyr", /apothème.* 8$/, /arête² = apothème² \+ demi-côté²/], ["volmanq", /Cône de hauteur 4.* 3/, /V × 3 avant de diviser/], ["repere3d", /face du dessus\. 2 \|.*distance.* 13$/, /écarts en/]]) {
+  for (const [id, plus, ret] of [["vol", /aire totale.* 132 \|.* 100$/, /périmètre de la base × longueur.*ellipse/], ["volcone", /rayon d'un cône par 3.* 9/, /Aires (?:× k²|\S*times k\^2)/ /* 18.12 : formules en \\( \\) acceptées (belles maths) */], ["airepyr", /apothème.* 8$/, /arête² = apothème² \+ demi-côté²/], ["volmanq", /Cône de hauteur 4.* 3/, /V (?:×|\S*times) 3\S* avant de diviser/], ["repere3d", /face du dessus\. 2 \|.*distance.* 13$/, /écarts en/]]) {
     const L = R6(id); ok(plus.test(L.plus), id + " : défi court manquant : " + L.plus.slice(-160)); ok(ret.test(L.ret), id + " : ligne de Retiens manquante"); }
   ok(!/Combien de nombres/.test(R6("repere3d").pred), "repere3d : Devine de 9e (n° 6)");
 } catch (e) { fails.push("EXC " + e.stack); }
@@ -601,7 +601,7 @@ try {
   ok(/somme des carrés/.test(RT("litelab")) && /Si Léo/.test(RT("litelab")), "litelab : Retiens sans carré de la somme ni mise en équation (n° 2)");
   ok(/6x \+ 1\)\^2/.test(RT("idrem")) && /Problème inverse/.test(RT("idrem")), "idrem : Retiens sans coefficient ni problème inverse (n° 2)");
   ok(/parenthèse peut être le facteur commun/.test(RT("factor")) && /Produit nul/.test(RT("factor")), "factor : Retiens sans parenthèse commune ni produit nul (n° 2)");
-  const PD = ACTIVE.distrib.predict; ok(PD.whyNo && /additionné/.test(PD.whyNo[PD.choices.indexOf("5x + 8")] || ""), "distrib : Devine « 5x + 8 » sans message sur l'addition (n° 7)");
+  const PD = ACTIVE.distrib.predict; ok(PD.whyNo && /additionné/.test(PD.whyNo[PD.choices.findIndex((c) => c.replace(/\\[()]/g, "").trim() === "5x + 8")] || ""), "distrib : Devine « 5x + 8 » sans message sur l'addition (n° 7)");
 } catch (e) { fails.push("EXC " + e.stack); }
 document.getElementById("out").textContent = (fails.length ? "ÉCHEC " + fails.length + "\n" + [...new Set(fails)].slice(0, 30).join("\n") : "OK") + "\n" + info.join("\n");
 });
@@ -878,6 +878,7 @@ Lot.section("pas_a_pas_maches", { html: `<pre id="out">en cours</pre>` }, functi
 const CONNUS = {
   "fracconv|per1|A": "faux positif : « Donc 9x = a » rappelle l'étape 1 (10x − x = a, calculé par l'élève) ; méthode du chapitre au N2",
   "fracconv|per2|A": "faux positif : idem (100x − x)", "fracconv|permixte|A": "faux positif : idem (100x − 10x)",
+  "litinterp|compte-justes-prix|A": "faux positif (17.12, relevé depuis la mise en formule « belles maths ») : « avec \\(c = 3\\) et \\(s = 2\\) » donne les valeurs de test fixes, qui coïncident avec le nombre d'expressions justes",
 };
 const PR = [["4C", { system: "CH", grade: 15, track: "college" }], ["2C", { system: "CH", grade: 13, track: "college" }], ["1C", { system: "CH", grade: 12, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["9e", { system: "CH", grade: 9, track: "college" }],
   ["MP4", { system: "CH", grade: 15, track: "mp" }], ["MP1", { system: "CH", grade: 12, track: "mp" }],

@@ -102,7 +102,7 @@ sec("D", () => {
   state = Engine.newState({ system: "FR", grade: 10, minutes: 5 }); if (!/quartile|Q_1/i.test(lessonBody("quartiles"))) fail("leçon quartiles en 2nde");
   state = st0;
   // Leçons actives : « Devine » et premier défi pas identiques (mêmes nombres) ; filtre6 compare volontairement « moins de » et « au plus ».
-  const nums = (t) => (String(t).replace(/<[^>]+>/g, " ").match(/\d+(?:[.,]\d+)?/g) || []).join(" "); /* mêmes nombres, dans le même ordre */
+  const nums = (t) => (String(t).replace(/<[^>]+>/g, " ").replace(/\^\{?\d+\}?/g, " ") /* 18.12 : exposant TeX x^2 ignoré, comme l'exposant x² avant les belles maths */.match(/\d+(?:[.,]\d+)?/g) || []).join(" "); /* mêmes nombres, dans le même ordre */
   /* même objet, autre demande (le défi poursuit le « Devine ») : relu le 26.11, gardé */
   const SUITE = ["filtre6", "eq3", "bicarre", "absval", "ineq2", "ratden", "valint", "trigeq", "etudefct", "compdiff"];
   for (const [id, A] of Object.entries(ACTIVE)) { if (!A || !A.predict || !Array.isArray(A.defis) || typeof A.defis[0] !== "string" || SUITE.includes(id)) continue;
