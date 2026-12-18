@@ -80,7 +80,7 @@
       () => { /* 15.12 (même commentaire) : une fois sur deux, a = k/2 (f(2) = 6 donne a = 3/2) et f(r) non entière */
         const half = R.rand() < 0.5, a = half ? pk([-5, -3, -1, 1, 3, 5, 7]) / 2 : nz(-4, 5), x = half ? pk([2, -2]) : pk([2, 3, -2, -1]), y = a * x * x, r = half ? pk([1, 3, -3, 5]) : pk([1, 4, -3, 5].filter((t) => t !== x));
         return QN("Soit " + M("f(x) = ax^2") + " avec " + M("f(" + x + ") = " + y) + ". Calcule " + M("f(" + r + ")") + (half ? " (fraction acceptée)" : "") + ".", a * r * r, M("a \\cdot " + par(x) + "^2 = " + y) + " donne " + M("a = " + fT(a)) + " ; " + M("f(" + r + ") = " + fT(a) + " \\cdot " + par(r) + "^2 = " + fT(a * r * r)) + ".",
-          { ctx: "parametre", guide: [GS("Valeur de " + M("a") + " ?", a, M(y + " : " + par(x * x) + " = " + fT(a)) + "."), GS(M("f(" + r + ")") + " ?", a * r * r, M(fT(a * r * r)) + ".")], traps: [TR(y / x, "f(" + x + ") = a · " + x + "², donc a = " + y + " ÷ " + x * x + "."), TR(-a * r * r, "Un carré est positif : (" + r + ")² = " + r * r + ".")] }); },
+          { ctx: "parametre", guide: [GS("Valeur de " + M("a") + " ?", a, M(y + " : " + par(x * x) + " = " + fT(a)) + "."), GS(M("f(" + r + ")") + " ?", a * r * r, M(fT(a * r * r)) + ".")], traps: [TR(y / x, "C'est le carré de " + M(x) + " qui multiplie " + M("a") + " : " + M("f(" + x + ") = a \\cdot " + par(x) + "^2") + "."), TR(-a * r * r, "Un carré est positif : " + M(par(r) + "^2 = " + r * r) + ".")] }); },
     ],
   };
 
