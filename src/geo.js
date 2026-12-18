@@ -33,7 +33,7 @@ function GEO() {
         /* 30.11 (audit des figures, tests/figcheck.js : « ? » d'un angle aigu de 20° posé sur le côté opposé) : si l'étiquette
            touche un segment de la figure, autres distances sur la bissectrice, puis légèrement de part et d'autre. */
         if (label && an === "middle") {
-          const wl = String(label).length * 7 + 2, hit = (cx, cy) => { const b = [cx - wl / 2, cy - 11, cx + wl / 2, cy]; return ARC.some(([ax, ay, ar]) => { const nr = Math.hypot(Math.max(b[0] - ax, 0, ax - b[2]), Math.max(b[1] - ay, 0, ay - b[3])), fr = Math.max(Math.hypot(b[0] - ax, b[1] - ay), Math.hypot(b[2] - ax, b[1] - ay), Math.hypot(b[0] - ax, b[3] - ay), Math.hypot(b[2] - ax, b[3] - ay)); return nr <= ar + 1 && fr >= ar - 1; }) || LB.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]) || SG.some(([A0, B0]) => { const a0 = [T.X(A0), T.Y(A0)], b0 = [T.X(B0), T.Y(B0)]; for (let i = 0; i <= 30; i++) { const px = a0[0] + ((b0[0] - a0[0]) * i) / 30, py = a0[1] + ((b0[1] - a0[1]) * i) / 30; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]) return true; } return false; }); };
+          const wl = String(label).length * 7 + 2, hit = (cx, cy) => { const b = [cx - wl / 2, cy - 11, cx + wl / 2, cy + 2] /* 18.12 (robot, cercthales-2-iu9 : « 46° » posé sur [OP], ligne de base 0,2 px au-dessus) : bas des lettres compris */; return ARC.some(([ax, ay, ar]) => { const nr = Math.hypot(Math.max(b[0] - ax, 0, ax - b[2]), Math.max(b[1] - ay, 0, ay - b[3])), fr = Math.max(Math.hypot(b[0] - ax, b[1] - ay), Math.hypot(b[2] - ax, b[1] - ay), Math.hypot(b[0] - ax, b[3] - ay), Math.hypot(b[2] - ax, b[3] - ay)); return nr <= ar + 1 && fr >= ar - 1; }) || LB.some((q) => b[0] < q[2] && q[0] < b[2] && b[1] < q[3] && q[1] < b[3]) || SG.some(([A0, B0]) => { const a0 = [T.X(A0), T.Y(A0)], b0 = [T.X(B0), T.Y(B0)]; for (let i = 0; i <= 30; i++) { const px = a0[0] + ((b0[0] - a0[0]) * i) / 30, py = a0[1] + ((b0[1] - a0[1]) * i) / 30; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]) return true; } return false; }); };
           if (hit(lx, ly)) { const ba = Math.atan2(bis[1], bis[0]); let done = false;
             for (const d of [r + 12, r + 20, r + 28, r + 36, off + 10]) for (const da of [0, 0.25, -0.25, 0.5, -0.5].filter((x) => Math.abs(x) <= 0.4 * ang) /* 30.11 (robot, angles-1-fov : « 32° » passé sous d₁) : jamais hors de l'angle */) { if (done) break; const cx = x + d * Math.cos(ba + da), cy = y + d * Math.sin(ba + da) + 4; if (!hit(cx, cy)) { lx = cx; ly = cy; done = true; } } }
           LB.push([lx - wl / 2, ly - 11, lx + wl / 2, ly]); ARC.push([x, y, r]);
@@ -397,8 +397,12 @@ const GF = {
   // Angle au centre AOB d'un cercle de centre O et triangle AOB (isocèle) ; lo = angle en O, la = angle en A.
   centralTri(deg, lo, la) {
     const t = (deg * Math.PI) / 180, A = [Math.cos(-Math.PI / 2 - t / 2), Math.sin(-Math.PI / 2 - t / 2)], B = [Math.cos(-Math.PI / 2 + t / 2), Math.sin(-Math.PI / 2 + t / 2)];
-    const g = GEO().circle([0, 0], 1, "f-soft").pt("O", 0, 0).pt("A", ...A).pt("B", ...B).poly(["A", "O", "B"]).dot("O");
-    g.angle("O", "A", "B", lo, { r: 18 }).angle("A", "O", "B", la, { r: 22 });
+    /* 18.12 (robot, angles-2-bkk : « 46° » de l'angle au centre posé dans l'ouverture de l'angle en A ; angles-2-v03 : « ? » coupé
+       par l'arc en O) : le cercle entier réduisait le triangle à un tiers de la figure ; seul l'arc autour de A et B est tracé
+       (comme la tangente), le triangle occupe la figure et les étiquettes ont la place. */
+    const a0 = -Math.PI / 2 - t / 2 - 0.5, a1 = -Math.PI / 2 + t / 2 + 0.5, C = []; for (let i = 0; i <= 24; i++) { const u = a0 + ((a1 - a0) * i) / 24; C.push([Math.cos(u), Math.sin(u)]); }
+    const g = GEO().add(...C).under((Tr) => '<path d="M' + C.map((p) => Tr.X(p) + "," + Tr.Y(p)).join(" L") + '" class="f-soft" style="fill:none"/>').pt("O", 0, 0).pt("A", ...A).pt("B", ...B).poly(["A", "O", "B"]).dot("O");
+    g.angle("O", "A", "B", lo, { r: deg > 100 ? 10 : 18 /* triangle plat : étiquette au-dessus de [AB] */ }).angle("A", "O", "B", la, { r: 22 });
     return g.svg("angle au centre et triangle AOB");
   },
   // Triangle ABC et hauteur [AH] issue de A ; angle B donné (degrés, aigu), lb = son étiquette, lh = angle BAH.

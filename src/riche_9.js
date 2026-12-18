@@ -2739,7 +2739,11 @@ const RICHU = (() => {
   /* 16.12 (/contenu figures 9e) : figure pour les formes de N1 de géométrie les plus tirées qui n'en avaient pas (grille : au
      N1, tout sur la figure) ; cotes = nombres de l'énoncé, l'inconnue en « ? », jamais la réponse. N2 et N3 inchangés. */
   { const nb = (q) => (String(q.q).replace(/\{,\}/g, ".").match(/\d+(?:\.\d+)?/g) || []).map(Number), L = (v, q) => String(v).replace(".", ",") + (/cm/.test(q.q) ? " cm" : " m"), dg = (a) => (a * Math.PI) / 180,
-      iso = (ap, lc, la, lb) => { ap = Math.max(ap, 76); /* schéma : sommet trop pointu illisible */ const s = Math.sin(dg(ap / 2)); return GEO().pt("A", -s, 0, false).pt("B", s, 0, false).pt("C", 0, Math.cos(dg(ap / 2)), false).poly(["A", "B", "C"]).angle("C", "A", "B", lc, { r: 22 }).angle("A", "B", "C", la, { r: 26 }).angle("B", "C", "A", lb, { r: 15 }).svg("triangle isocèle"); },
+      iso = (ap0, lc, la, lb) => { /* 18.12 (robot, angtri-1-iva : écrit 62°, dessiné 76°) : angle au sommet dessiné fidèle (l'ancien minimum de 76° faussait la figure) ;
+        sous 40°, triangle trop pointu (étiquettes chassées hors de la figure) : dessiné à 40° avec « (pas à l'échelle) ». */
+        const fix = ap0 < 40, ap = fix ? 40 : ap0, s = Math.sin(dg(ap / 2)), g = GEO().pt("A", -s, 0, false).pt("B", s, 0, false).pt("C", 0, Math.cos(dg(ap / 2)), false).poly(["A", "B", "C"]).angle("C", "A", "B", lc, { r: ap > 100 ? 12 : 22 /* triangle plat : étiquette du sommet au-dessus de la base */ }).angle("A", "B", "C", la, { r: 26 }).angle("B", "C", "A", lb, { r: 15 });
+        if (fix) g.add([s + 0.9, -0.12]).raw((T) => '<text x="' + (T.X([s, 0]) + 92).toFixed(1) + '" y="' + (T.Y([0, 0]) + 2).toFixed(1) + '" class="f-txt" text-anchor="end" font-size="10">(pas à l\'échelle)</text>');
+        return g.svg("triangle isocèle"); },
       tri = (q, n) => FIG.triangleFig(L(n[0], q), L(n[1], q)),
       F = { aire1: { "tri-rect": (q, n) => GF.rightTri(n[0], n[1], { la: L(n[0], q), lb: L(n[1], q), names: false }), "tri-hauteur": (q, n) => FIG.triangleFig(L(n[1], q), "h = ?"), erreur: tri,
           "tri-moitie": (q, n) => GEO().pt("A", 0, 0, false).pt("B", n[0], 0, false).pt("C", n[0], n[1], false).pt("D", 0, n[1], false).poly(["A", "B", "C", "D"]).seg("A", "C").side("A", "B", L(n[0], q)).side("B", "C", L(n[1], q)).svg("rectangle et une diagonale") },
