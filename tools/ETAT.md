@@ -126,8 +126,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
 - 18.12 (/contenu correctifs du matin, agent/contenu, MUST 3 et 8) : **PRÊT À FUSIONNER** (4 commits sur 21d9a1f7). Robot : isocèle 9e dessiné fidèle
   (minimum de 76° retiré ; « pas à l'échelle » sous 40°), angle au centre en arc seul, étiquettes d'angle hors des traits, f2formes k ≠ ±1 ; sonde 54 angles faux → 0.
-  Lecture 9e ch. 2 n° 1–9 : are (Retiens, défi, indices), N3 copiés retirés + largeur-ha, indices par forme, pièges qui nomment l'erreur, camion, Retiens ulong/uvol.
-  Refs suisse 12 / France 2 voulues ; 9e 1'137/1'138 Ko ; suite 131 VERTE (act_9a corrigé ensuite, vert). Reste : indices de 11 notions 9e. contenu_correctifs_18-12.md.
+  Lecture 9e ch. 2 n° 1–9 : are (Retiens, défi, indices), N3 copiés retirés + largeur-ha, indices par forme, pièges qui nomment l'erreur, camion, Retiens ulong/uvol. Refs suisse 12 / France 2 voulues ; 9e 1'137/1'138 Ko ; suite 131 VERTE. contenu_correctifs_18-12.md.
 - 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : FUSIONNÉ (rebasé sur e696be6d). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
   (implication, lectgraph 0 → 3, graphique = données à chercher ; 8 notions 1–2 → 3), recalcul Python indépendant 2'072 tirages 0 écart (signe faux
   d'inv-milieu trouvé et corrigé) ; 4 pièges / indices voisins remis en formules ; refs suisse 16 voulues (10 notions cibles + f2 2e–4e,
@@ -148,5 +147,3 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - 18.12 nuit (/contenu belles maths, agent/contenu-maths) : maths en texte brut → \( \) dans indices, pièges, leçons actives, défis, Retiens ; cas 9e 39 → 0,
   10e 175 → 1, 11e 380 → 3, 1re C 784 → 3, 2e C 981 → 7 (restes = consignes de saisie « x > 4 », « 10^3 ») ; testeur 108'574 questions, 0 réponse changée ; 2'806 formules
   MathJax 0 erreur ; section enonces maths_texte (ÉCHEC si nouveau cas) ; refs suisse/France voulues ; 9e 1'136/1'138 Ko ; suite 130 VERTE. FUSIONNÉ. contenu_belles_maths_17-12.md.
-- 17.12 (FUSIONNÉS, détail dans les rapports tools/archive/) : N3 9e 49/49 (contenu_n3_9e_17-12.md) ; attributs 10e et 9e lus (contenu_attributs10/9_17-12.md) ; pièges qui donnaient la réponse, 232 messages (contenu_pieges_17-12.md) ; figures 11e (contenu_figures11_17-12.md) ; lecture critique 10e ch. 2 (contenu_lecture10c2_17-12.md) ; figures 9e 27 formes (contenu_figures9_17-12.md) ;
-  lecture critique 11e ch. 5 (contenu_lecture11c5_17-12.md) ; remédiation même forme + ETAT condensé (entretien_17-12_jour.md) ; figures 10e 37 formes, indices 9e, ordgr (contenu_17-12_jour.md).
