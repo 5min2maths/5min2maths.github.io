@@ -123,7 +123,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
-- 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : PRÊT À FUSIONNER. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
+- 18.12 nuit (/contenu figures 10e suite, agent/entretien-fig10, MUST 8) : FUSIONNÉ. 30 formes N1–N2 figurées (pente ×8 en profil, voldecomp ×6
   solides composés, rotation ×3, pyth ×4 dont carrés sur les côtés, pythfig ×3, polyreg roue / rapporteur, vol ×2, crayon, coins) ; sans figure 56 → 39,
   notions complètes 1 → 2/9 ; 10e 1'340 → 1'344 Ko (plafond 1'348) ; figs_10e étendue ; grandmanq para-meme-aire sans hauteur périodique (refs suisse
   grandmanq voulues) ; suite 131 VERTE (rebasé sur d9188de7). Laissées sans figure : tools/archive/contenu_figures10_17-12.md.
