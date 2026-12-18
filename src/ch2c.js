@@ -366,7 +366,7 @@
       return QSet("Résous " + M("\\sin(3x" + (b < 0 ? " - " + -b : " + " + b) + "°) = \\sin(x" + (c ? (c < 0 ? " - " + -c : " + " + c) + "°" : "") + ")") + " pour " + M("0° \\le x < 360°") + ". Sépare les solutions par « ; ».", S,
         M("\\sin A = \\sin B \\iff A = B + k \\cdot 360°") + " ou " + M("A = 180° - B + k \\cdot 360°") + " : " + M("2x = " + u + "° + k \\cdot 360°") + " ou " + M("4x = " + w + "° + k \\cdot 360°") + ", d'où " + S.map((x) => M(nb(x) + "°")).join(" ; ") + ".",
         { ctx: "sin-egal-sin", guide: [GSet("Cas " + M("3x" + (b < 0 ? " - " + -b : " + " + b) + " = x" + (c ? (c < 0 ? " - " + -c : " + " + c) : "") + " + k \\cdot 360") + " : solutions dans " + M("[0 \\,;\\, 360[") + " ?", in360([0, 1].map((j) => u / 2 + 180 * j)), "Solutions du 1er cas : " + in360([0, 1].map((j) => u / 2 + 180 * j)).join(" ; ") + "."), GSet("Toutes les solutions ?", S, S.join(" ; ") + ".")],
-          traps: [TSt(in360([0, 1].map((j) => u / 2 + 180 * j)), "Il y a un second cas : 3x + " + b + " = 180° − (x + " + c + ") + k · 360°."), TSt(in360([u / 2, w / 4]), "Ajoute les multiples de la période (180° pour 2x, 90° pour 4x).")] }); },
+          traps: [TSt(in360([0, 1].map((j) => u / 2 + 180 * j)), "Il y a un second cas : \\(3x " + (b < 0 ? "- " + -b : "+ " + b) + " = 180° - (x + " + c + ") + k \\cdot 360°\\)."), TSt(in360([u / 2, w / 4]), "Ajoute les multiples de la période (180° pour 2x, 90° pour 4x).")] }); },
   ];
 
   // ======================= absval : niveau 3, inéquations (variantes) =======================

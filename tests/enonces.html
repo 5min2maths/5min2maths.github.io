@@ -1350,7 +1350,7 @@ const PROF = [["9e", { system: "CH", grade: 9, track: "college" }], ["10e", { sy
   ["FR 2nde", { system: "FR", grade: 10 }], ["FR 1re", { system: "FR", grade: 11 }], ["FR Tle", { system: "FR", grade: 12 }],
   ["3e C", { system: "CH", grade: 14, track: "college" }], ["4e C", { system: "CH", grade: 15, track: "college" }], /* 18.12 (phase 2) : 3e–4e C et MP comptés */
   ["MP 1", { system: "CH", grade: 12, track: "mp" }], ["MP 2", { system: "CH", grade: 13, track: "mp" }], ["MP 3", { system: "CH", grade: 14, track: "mp" }], ["MP 4", { system: "CH", grade: 15, track: "mp" }]];
-const NETTES = new Set(["9e", "10e", "11e", "1re C", "2e C", "FR 6e", "FR 5e", "FR 4e", "FR 3e", "FR 2nde"]); /* 18.12 (phase 2) : France 6e → 2nde nettoyée */
+const NETTES = new Set(["9e", "10e", "11e", "1re C", "2e C", "FR 6e", "FR 5e", "FR 4e", "FR 3e", "FR 2nde", "MP 1", "MP 2"]); /* 18.12 (phase 2) : France 6e → 2nde, MP 1–2 nettoyées */
 const EXC_BM = { /* clé → raison (écriture simple voulue) */
   "scicalc|N4|sang|énoncé|puissance ^": "touche du clavier : « tape la puissance de 10, ex. « 10^3 » » montre ce qu'il faut taper",
   "formule|N3|boule|énoncé|fraction": "consigne de saisie : « la racine cubique de A s'écrit (A)^(1/3) » montre ce qu'il faut taper",
@@ -1362,7 +1362,12 @@ const EXC_BM = { /* clé → raison (écriture simple voulue) */
   "affzero|N1|signe+|énoncé|calcul en clair": "consigne de saisie : « Réponds par exemple « x > 4 » » (2e C)",
   "ineqpoly|N1|zero-double|énoncé|calcul en clair": "consigne de saisie : « un point isolé s'écrit par exemple « x = 2 » » (2e C)",
   "ineqpoly|N3|produit-4|énoncé|calcul en clair": "même consigne de saisie « x = 2 » pour un point isolé (2e C)",
-  "affine|N3|f-sup-g-droites|énoncé|calcul en clair": "même consigne de saisie « x > 2 » (FR 2nde, niveau 3)",
+  "affine|N3|f-sup-g-droites|énoncé|calcul en clair": "même consigne de saisie « x > 2 » (FR 2nde et MP 2, niveau 3)",
+  /* 18.12 (phase 2) : piège de geocomb (MP 2) écrit dans src/ch1c_geo.js, fichier de 1re C réservé ce jour-là à un autre agent :
+     à mettre en \( \) après sa fusion, puis retirer ces trois exceptions. */
+  "geocomb|N1|equilateral|piège|exposant ²": "à reprendre dans ch1c_geo.js (fichier de 1re C, autre agent le 18.12)",
+  "geocomb|N1|equilateral|piège|racine √": "idem",
+  "geocomb|N1|equilateral|piège|calcul en clair": "idem",
 };
 const seule = Lot.param("c"), out = [], echecs = [], vus = new Set();
 for (const [nm, P] of PROF) {
