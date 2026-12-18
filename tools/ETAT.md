@@ -124,7 +124,7 @@ AGENTS : 1 à la fois (15.12 ~22 h : « tu rebascules à 1 agent dès que possib
 - ÷ pour toute division (filtre divSign) ; « : » gardé pour nommer une droite ou un plan (𝒫 : …, d : …).
 
 ## Journal court (3 à 5 lignes par entrée, la plus récente en haut ; vider au-delà de 15 entrées)
-- 18.12 (/contenu correctifs du matin, agent/contenu, MUST 3 et 8) : **PRÊT À FUSIONNER** (6 commits sur 21d9a1f7). Robot : isocèle 9e dessiné fidèle
+- 18.12 (/contenu correctifs du matin, agent/contenu, MUST 3 et 8) : **FUSIONNÉ** (6 commits sur 21d9a1f7). Robot : isocèle 9e dessiné fidèle
   (minimum de 76° retiré ; « pas à l'échelle » sous 40°), angle au centre en arc seul, étiquettes d'angle hors des traits, f2formes k ≠ ±1 ; sonde 54 angles faux → 0.
   Lecture 9e ch. 2 n° 1–9 : are (Retiens, défi, indices), N3 copiés retirés + largeur-ha, indices par forme, pièges qui nomment l'erreur, camion, Retiens ulong/uvol. Refs suisse 12 / France 2 voulues ; 9e 1'137/1'138 Ko ; suite 131 VERTE. contenu_correctifs_18-12.md.
 - 18.12 (/contenu N3 1re, agent/entretien, MUST 3) : FUSIONNÉ (rebasé sur e696be6d). Vrais N3 de 1re 32/42 → 42/42 : 21 formes lues
