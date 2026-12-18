@@ -1698,7 +1698,7 @@ const RICHU = (() => {
     const e1 = base - 10 * R.int(1, 5), e2 = 10 * d + R.int(1, 9), e3 = base - R.int(1, 9) * 10, mil = (x) => D(x).replace(/(\d)(?=(\d{3})+(?!\d))/g, "$1\\text{'}");
     const o = masse ? [[M(D(d / 10) + "\\ \\text{t}"), base], [M(D(e1) + "\\ \\text{kg}"), e1], [M(D(e2) + "\\ \\text{kg}"), e2], [M(mil(e3 * 1000) + "\\ \\text{g}"), e3]]
       : [[M(D(d / 10) + "\\ \\text{km}"), base], [M(D(e1) + "\\ \\text{m}"), e1], [M(mil(e2 * 100) + "\\ \\text{cm}"), e2], [M(mil(e3 * 1000) + "\\ \\text{mm}"), e3]];
-    const u = masse ? "kg" : "m", conv = o.map((x, i) => i === 1 ? M(D(x[1]) + "\\ \\text{" + u + "}") : M(x[0].replace(/^\\\(|\\\)$/g, "") + " = " + D(x[1]) + "\\ \\text{" + u + "}")).join(" ; ");
+    const u = masse ? "kg" : "m", conv = o.map((x) => x[0].includes("\\text{" + u + "}") ? M(D(x[1]) + "\\ \\text{" + u + "}") : M(x[0].replace(/^\\\(|\\\)$/g, "") + " = " + D(x[1]) + "\\ \\text{" + u + "}")).join(" ; ");
     return QC("Quelle " + (masse ? "masse" : "longueur") + " est la plus grande ?", o.map((x, i) => [x[0], i ? "Convertis tout dans la même unité (" + u + ") avant de comparer." : ""]), "En " + u + " : " + conv + ". La plus grande est " + o[0][0] + ".", "comparer", false, [GS(masse ? "1 t = combien de kg ?" : "1 km = combien de m ?", 1000, masse ? "1 t = 1'000 kg : convertis chaque masse en kg." : "1 km = 1'000 m : convertis chaque longueur en m.")]); };
   const AIRES = [["m²", "dm²", 100], ["dm²", "cm²", 100], ["km²", "ha", 100], ["ha", "m²", 10000], ["cm²", "mm²", 100], ["a", "m²", 100]];
   const TU = (w) => "\\ \\text{" + w.replace("²", "") + "}" + (w.includes("²") ? "^2" : "");
