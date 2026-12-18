@@ -142,7 +142,7 @@
         return QN("La tangente au graphe de " + M("f") + " au point d'abscisse " + M(x0) + " a pour équation " + M("y = " + lin(m, p)) + ". Que vaut " + M(ask === "der" ? "f'(" + x0 + ")" : "f(" + x0 + ")") + " ?", ask === "der" ? m : y0,
           ask === "der" ? "Le nombre dérivé est la pente de la tangente : " + M("f'(" + x0 + ") = " + m) + "." : "Le point de contact est sur la tangente : " + M("f(" + x0 + ") = " + m + " \\cdot " + par(x0) + sg(p) + " = " + y0) + ".",
           { ctx: "eq-tangente-" + ask, guide: ask === "der" ? [GS("Pente de la droite " + M("y = " + lin(m, p)) + " ?", m, M(m) + " = " + M("f'(" + x0 + ")") + ".")] : [GS("Le point de contact est sur la tangente. Ordonnée de la tangente en " + M("x = " + x0) + " ?", y0, M(y0) + ".")],
-            traps: ask === "der" ? [TR(p, "p est l'ordonnée à l'origine ; le nombre dérivé est la pente m."), TR(y0, "C'est \\(f(" + x0 + ")\\)."), TR(-m, "Signe de la pente.")] : [TR(m, "m est la pente, c'est-à-dire f'(" + x0 + ")."), TR(p, "p est la valeur en x = 0, pas en x = " + x0 + "."), TR(m * x0 - p, "Ordonnée : m · x0 + p.")] }); },
+            traps: ask === "der" ? [TR(p, "p est l'ordonnée à l'origine ; le nombre dérivé est la pente m."), TR(y0, "C'est \\(f(" + x0 + ")\\)."), TR(-m, "Signe de la pente.")] : [TR(m, "\\(m\\) est la pente, c'est-à-dire \\(f'(" + x0 + ")\\)."), TR(p, "\\(p\\) est la valeur en \\(x = 0\\), pas en \\(x = " + x0 + "\\)."), TR(m * x0 - p, "Ordonnée : m · x0 + p.")] }); },
     ],
     2: [
       () => { const a = pk([1, -1, 2, -2, 3]), b = nz(-6, 6), c = R.int(-5, 5), x0 = nz(-3, 3), cs = [a, b, c], v = 2 * a * x0 + b; if (v === 0 || v === 1) return null; /* 28.11 (robot : réponse = 1) */
@@ -697,7 +697,7 @@
           "Quand " + M("x") + " s'approche de " + M(x0) + (g ? " par la gauche" : " par la droite") + ", la courbe se dirige vers la hauteur " + M(v) + ". " + (g ? "Ici, la limite à gauche (" + M(L1) + ") n'est pas égale à la limite à droite (" + M(L2) + ") : la courbe fait un saut." : "Ici, la limite à droite est égale à " + M("f(" + x0 + ")") + "."),
           { ctx: g ? "lecture-gauche" : "lecture-droite", fig: PL([{ f: f1, to: x0, cls: "f-accent" }, { f: f2, from: x0, cls: "f-accent" }], [[x0, L2, ""]]),
             guide: [G("Suis la courbe " + (g ? "à gauche" : "à droite") + " de " + M("x = " + x0) + " en te rapprochant de cette abscisse : vers quelle hauteur va-t-elle ?", v, M(v) + ".")],
-            traps: [TR(g ? L2 : L1, g ? "C'est la limite à droite (et f(" + T(x0) + ")) : on demande x < " + T(x0) + ", à gauche." : "C'est la limite à gauche : on demande x > " + T(x0) + ", à droite."), TR(-v, "Vérifie le signe de la hauteur lue."), TR(x0, "C'est l'abscisse ; la limite se lit sur l'axe vertical.")] }); },
+            traps: [TR(g ? L2 : L1, g ? "C'est la limite à droite (et \\(f(" + D(x0) + ")\\)) : on demande \\(x < " + D(x0) + "\\), à gauche." : "C'est la limite à gauche : on demande \\(x > " + D(x0) + "\\), à droite."), TR(-v, "Vérifie le signe de la hauteur lue."), TR(x0, "C'est l'abscisse ; la limite se lit sur l'axe vertical.")] }); },
       () => { const a = nz(-4, 4), p = pk([1, 2, -1, 3, -2]), q = nz(-6, 6), r = ri(-6, 6), cs = [p, q, r], v = pv(cs, a); if (Math.abs(v) <= 1) return null;
         return QN("Calcule " + M(lim(a) + " \\left(" + P2(cs) + "\\right)") + ".", v, "Un polynôme est continu : sa limite en " + M(a) + " est sa valeur en " + M(a) + ". " + M(fT(p) + " \\cdot " + par(a) + "^2" + (q < 0 ? " - " : " + ") + Math.abs(q) + " \\cdot " + par(a) + (r ? sg(r) : "") + " = " + v) + ".",
           { ctx: "polynome", guide: [G("Valeur de " + M(P2([p, 0, 0])) + " en " + M("x = " + a) + " ?", p * a * a, M(p * a * a) + "."), G("Valeur de " + M(P2([q, 0])) + " en " + M("x = " + a) + " ?", q * a, M(q * a) + "."), G("Limite ?", v, M(v) + ".")],
@@ -712,12 +712,12 @@
         return QN("Calcule " + M(lim(a) + " \\frac{" + P2(num) + "}{" + xm(a) + "}") + ".", v,
           "En " + M(a) + " : forme " + M("\\frac{0}{0}") + ". " + M(P2(num) + " = (" + xm(a) + ")(" + xm(b) + ")") + ", donc le quotient vaut " + M(xm(b)) + " pour " + M("x \\neq " + a) + " ; limite " + M(a + " - " + par(b) + " = " + v) + ".",
           { ctx: "factorisation", guide: [G("Le numérateur s'annule en " + M(a) + " : il se factorise en " + M("(" + xm(a) + ")(x - b)") + ". Que vaut " + M("b") + " ?", b, M(b) + "."), G("Après simplification, il reste " + M(xm(b)) + ". Limite en " + M(a) + " ?", v, M(v) + ".")],
-            traps: [TR(0, "0 ÷ 0 n'est pas un résultat : simplifie d'abord par (" + xmT(a) + ")."), TR(b - a, "Il reste " + xmT(b) + " : en x = " + T(a) + ", cela donne " + T(a) + " − (" + T(b) + ")."), TR(a + b, "Factorise le numérateur, simplifie, puis remplace x.")] }); },
+            traps: [TR(0, "\\(0 \\div 0\\) n'est pas un résultat : simplifie d'abord par \\((" + xm(a) + ")\\)."), TR(b - a, "Il reste " + xmT(b) + " : en x = " + T(a) + ", cela donne " + T(a) + " − (" + T(b) + ")."), TR(a + b, "Factorise le numérateur, simplifie, puis remplace x.")] }); },
       () => { const a = nz(-4, 4), c = ri(-5, 5); if (c === a || c === -a) return null; const v = (2 * a) / (a - c); if (Math.abs(v) === 1) return null; const num = [1, 0, -a * a], dn = [1, -(a + c), a * c];
         return QN("Calcule " + M(lim(a) + " \\frac{" + P2(num) + "}{" + P2(dn) + "}") + ".", v,
           "Forme " + M("\\frac{0}{0}") + ". " + M(P2(num) + " = (" + xm(a) + ")(" + xm(-a) + ")") + " et " + M(P2(dn) + " = (" + xm(a) + ")(" + xm(c) + ")") + ". On simplifie : " + M("\\frac{" + xm(-a) + "}{" + xm(c) + "}") + ", qui tend vers " + M("\\frac{" + 2 * a + "}{" + (a - c) + "}" + (den(v) < Math.abs(a - c) ? " = " + fT(v) : "")) + ".",
           { ctx: "deux-factorisations", guide: [G("Après simplification par " + M("(" + xm(a) + ")") + ", le numérateur devient " + M(xm(-a)) + ". Sa valeur en " + M(a) + " ?", 2 * a, M(2 * a) + "."), G("Le dénominateur devient " + M(xm(c)) + ". Sa valeur en " + M(a) + " ?", a - c, M(a - c) + "."), G("Limite ?", v, M(fT(v)) + ".")],
-            traps: [TR(0, "0 ÷ 0 n'est pas un résultat : factorise et simplifie."), TR((a - c) / (2 * a), "Numérateur divisé par dénominateur, pas l'inverse."), a + c ? TR((2 * a) / (a + c), "Le dénominateur se factorise en (" + xmT(a) + ")(" + xmT(c) + ").") : null] }); },
+            traps: [TR(0, "\\(0 \\div 0\\) n'est pas un résultat : factorise et simplifie."), TR((a - c) / (2 * a), "Numérateur divisé par dénominateur, pas l'inverse."), a + c ? TR((2 * a) / (a + c), "Le dénominateur se factorise en (" + xmT(a) + ")(" + xmT(c) + ").") : null] }); },
       () => { const a = pk([2, 3, -2, -3, 4]), v = 3 * a * a;
         return QN("Calcule " + M(lim(a) + " \\frac{" + P2([1, 0, 0, -(a ** 3)]) + "}{" + xm(a) + "}") + ".", v,
           "Forme " + M("\\frac{0}{0}") + ". " + M(P2([1, 0, 0, -(a ** 3)]) + " = (" + xm(a) + ")(" + P2([1, a, a * a]) + ")") + " : le quotient vaut " + M(P2([1, a, a * a])) + ", qui tend vers " + M(a * a + sg(a * a) + sg(a * a) + " = " + v) + ".",
@@ -776,7 +776,7 @@
       () => { const a = nz(-6, 6), c = pk([1, 2, 3, -1, -2]), e = pk([2, 3, 4, -2]), d = nz(-5, 5), f = nz(-5, 5), b = ri(-5, 5), v = a / (c * e), inf = pk(["+\\infty", "-\\infty"]); if (Math.abs(v) === 1) return null;
         return QN("Calcule " + M(lim(inf) + " \\frac{" + P2([a, b, 0]) + "}{(" + P2([c, d]) + ")(" + P2([e, f]) + ")}") + ".", v, "Le dénominateur développé commence par " + M(P2([c * e, 0, 0])) + ". Termes dominants : " + M("\\frac{" + P2([a, 0, 0]) + "}{" + P2([c * e, 0, 0]) + "} = " + fT(v)) + ".",
           { ctx: "produit", guide: [G("Terme dominant du dénominateur (produit des deux termes en x) : son coefficient ?", c * e, M(P2([c * e, 0, 0])) + "."), G("Limite ?", v, M(fT(v)) + ".")],
-            traps: [c + e ? TR(a / (c + e), "Les termes en x se multiplient : (" + pT([c, 0]) + ")(" + pT([e, 0]) + ") = " + pT([c * e, 0, 0]) + ".") : null, TR(a / c, "Le second facteur compte aussi."), TR(-v, "Les deux termes dominants sont en \\(x^2\\) : le signe de \\(x\\) ne change rien.")] }); },
+            traps: [c + e ? TR(a / (c + e), "Les termes en \\(x\\) se multiplient : \\((" + pT([c, 0]) + ")(" + pT([e, 0]) + ") = " + pT([c * e, 0, 0]).replace("²", "^2") + "\\).") : null, TR(a / c, "Le second facteur compte aussi."), TR(-v, "Les deux termes dominants sont en \\(x^2\\) : le signe de \\(x\\) ne change rien.")] }); },
     ],
     3: [
       () => { const a = pk([3, 4, 5, 6, 7, 8, -3, -4, -5, -6, -7, -8]), v = a / 2;
@@ -790,12 +790,12 @@
         return QN("Calcule " + M(lim("-\\infty") + " \\frac{" + P2([a, b]) + "}{\\sqrt{" + P2([kk, 0, c]) + "}}") + ".", v,
           "Pour " + M("x") + " très négatif, " + M("\\sqrt{" + P2([kk, 0, c]) + "} \\approx \\sqrt{" + kk + "x^2} = " + k + "|x| = -" + k + "x") + ". Donc " + M("\\frac{" + P2([a, 0]) + "}{-" + k + "x} = " + fT(v)) + ".",
           { ctx: "racine-moins-infini", guide: [G("Pour " + M("x < 0") + ", " + M("\\sqrt{" + kk + "x^2} = " + k + "|x| = mx") + ". Que vaut " + M("m") + " ?", -k, M("|x| = -x") + " pour " + M("x < 0") + "."), G("Limite ?", v, M(fT(v)) + ".")],
-            traps: [TR(a / k, "Pour \\(x < 0\\), √(" + kk + "x²) = " + k + "|x| = −" + k + "x, pas " + k + "x."), TR(-a / kk, "√(" + kk + "x²) = " + k + "|x| : la racine de " + kk + " est " + k + "."), TR(0, "Numérateur et dénominateur sont tous deux « de degré 1 »."), TR(a, "La racine de " + kk + "x² n'est pas x : n'oublie pas le facteur " + k + " (ni le signe).")] }); },
+            traps: [TR(a / k, "Pour \\(x < 0\\), \\(\\sqrt{" + kk + "x^2} = " + k + "|x| = -" + k + "x\\), pas \\(" + k + "x\\)."), TR(-a / kk, "\\(\\sqrt{" + kk + "x^2} = " + k + "|x|\\) : la racine de " + kk + " est " + k + "."), TR(0, "Numérateur et dénominateur sont tous deux « de degré 1 »."), TR(a, "La racine de " + kk + "x² n'est pas x : n'oublie pas le facteur " + k + " (ni le signe).")] }); },
       () => { const c = pk([2, 3, 4, 5]), L = pk([2, 3, -2, -3, 1.5, -1.5, 2.5, 0.5, -0.5]), k = r6(c * L); if (!Number.isInteger(k) || Math.abs(k) < 2) return null; const b = nz(-6, 6), d = nz(-9, 9);
         return QN("Pour quelle valeur de " + M("k") + " a-t-on " + M(lim("+\\infty") + " \\frac{kx^2" + lt(b) + "}{" + P2([c, 0, d]) + "} = " + fT(L)) + " ?", k,
           "La limite vaut " + M("\\frac{k}{" + c + "}") + " (termes dominants). " + M("\\frac{k}{" + c + "} = " + fT(L) + " \\iff k = " + k) + ".",
           { ctx: "parametre-infini", guide: [G("La limite est le quotient des coefficients dominants : " + M("\\frac{k}{" + c + "}") + ". Résous " + M("\\frac{k}{" + c + "} = " + fT(L)) + " : " + M("k") + " ?", k, M(k) + ".")],
-            traps: [TR(L, "La limite vaut k ÷ " + c + " : multiplie par " + c + "."), TR(L / c, "On multiplie par " + c + ", on ne divise pas."), TR(-k, "Vérifie le signe.")] }); },
+            traps: [TR(L, "La limite vaut \\(k \\div " + c + "\\) : multiplie par " + c + "."), TR(L / c, "On multiplie par " + c + ", on ne divise pas."), TR(-k, "Vérifie le signe.")] }); },
     ],
   };
 
@@ -846,7 +846,7 @@
         return QP("Soit " + M("f(x) = \\frac{" + P2([a, b, c]) + "}{" + xm(d) + "}") + ". Son asymptote oblique a pour équation " + M("y = mx + p") + ". Réponds « m ; p ».", [a, p],
           "Division : " + M(P2([a, b, c]) + " = (" + xm(d) + ")(" + P2([a, p]) + ")" + sg(rem)) + ", donc " + M("f(x) = " + P2([a, p]) + " + \\frac{" + rem + "}{" + xm(d) + "}") + ". La fraction tend vers 0 : asymptote " + M("y = " + P2([a, p])) + ".",
           { ctx: "oblique", guide: [G("Division de " + M(P2([a, b, c])) + " par " + M(xm(d)) + " : coefficient " + M("m") + " du quotient ?", a, M(a) + "."), G("Terme constant " + M("p") + " du quotient ?", p, M(p) + "."), GP("« m ; p » ?", [a, p], M("y = " + P2([a, p])) + ".")],
-            traps: [TP([a, b], "Il faut diviser : p n'est pas le coefficient de x du numérateur (p = " + T(b) + " + " + T(a) + " · " + T(d) + ")."), TP([a, b - a * d], "Signe : on divise par (" + xmT(d) + ")."), TP([p, a], "Dans l'ordre : m (la pente) puis p.")] }); },
+            traps: [TP([a, b], "Il faut diviser : \\(p\\) n'est pas le coefficient de \\(x\\) du numérateur \\((p = " + D(b) + " + " + D(a) + " \\cdot " + (d < 0 ? "(" + D(d) + ")" : D(d)) + ")\\)."), TP([a, b - a * d], "Signe : on divise par (" + xmT(d) + ")."), TP([p, a], "Dans l'ordre : m (la pente) puis p.")] }); },
       () => { const m = ri(2, 6), a = pk([-9, -7, -5, -3, -2, 2, 3, 4, 5, 7]);
         return QSet("Pour quelles valeurs de " + M("k") + " la fonction " + M("f(x) = \\frac{" + a + "}{x^2 + kx + " + m * m + "}") + " a-t-elle une seule asymptote verticale ? (valeurs séparées par « ; »)", [-2 * m, 2 * m],
           "Une seule asymptote : le dénominateur a une seule racine (double), donc " + M("\\Delta = k^2 - " + 4 * m * m + " = 0") + ", " + M("k = \\pm " + 2 * m) + ". (Pour " + M("k = " + 2 * m) + ", " + M("x^2 + " + 2 * m + "x + " + m * m + " = (x + " + m + ")^2") + ".)",
@@ -877,7 +877,7 @@
         return QN("On pose " + M("f(x) = \\frac{" + P2(num) + "}{" + xm(a) + "}") + " pour " + M("x \\neq " + a) + ", et " + M("f(" + a + ") = k") + ". Quelle valeur de " + M("k") + " rend " + M("f") + " continue en " + M(a) + " ?", k,
           "Pour " + M("x \\neq " + a) + ", " + M("f(x) = \\frac{" + m + "(" + xm(a) + ")(" + xm(b) + ")}{" + xm(a) + "} = " + m + "(" + xm(b) + ")") + ". Continuité : " + M("k = " + lim(a) + " f(x) = " + m + "(" + a + " - " + par(b) + ") = " + k) + ".",
           { ctx: "prolongement", guide: [G("Le numérateur se factorise en " + M(m + "(" + xm(a) + ")(x - b)") + ". Que vaut " + M("b") + " ?", b, M(b) + "."), G(M("k") + " = la limite en " + M(a) + " ?", k, M(m + "(" + a + " - " + par(b) + ") = " + k) + ".")],
-            traps: [TR(0, "0 ÷ 0 n'est pas une valeur : simplifie d'abord par (" + xmT(a) + ")."), TR(m * (b - a), "Il reste " + T(m) + "(" + xmT(b) + ") : en x = " + T(a) + ", vérifie le signe."), TR(a - b, "N'oublie pas le facteur " + T(m) + ".")] }); },
+            traps: [TR(0, "\\(0 \\div 0\\) n'est pas une valeur : simplifie d'abord par \\((" + xm(a) + ")\\)."), TR(m * (b - a), "Il reste \\(" + D(m) + "(" + xm(b) + ")\\) : en \\(x = " + D(a) + "\\), vérifie le signe."), TR(a - b, "N'oublie pas le facteur " + T(m) + ".")] }); },
     ],
     2: [
       () => { const x0 = nz(-3, 3), p = nz(-5, 5), m = nz(-4, 4), k = x0 * x0 + p * x0 - m * x0; if (Math.abs(k) <= 1) return null;
@@ -895,7 +895,7 @@
         return QN(C[0] + " " + M("P(x) = " + D(a) + "x") + " CHF pour " + M("x \\le " + D(s)) + " " + C[2] + ", puis " + M("P(x) = " + D(b) + "x + k") + " CHF au-delà. Quelle valeur de " + M("k") + " (en CHF) évite un saut du prix en " + M(D(s)) + " " + C[1] + " ?", k,
           "Les deux formules doivent donner le même prix en " + M(D(s)) + " : " + M(D(a) + " \\cdot " + D(s) + " = " + D(b) + " \\cdot " + D(s) + " + k") + ", donc " + M("k = " + D(as) + " - " + D(bs) + " = " + D(k)) + " CHF.",
           { ctx: "tarif-" + C[1], guide: [G("Prix en " + M(D(s)) + " " + C[1] + " avec la 1re formule ?", as, M(D(as)) + " CHF."), G(M(D(b) + " \\cdot " + D(s)) + " ?", bs, M(D(bs)) + "."), G(M("k") + " ?", k, M(D(k)) + " CHF.")],
-            traps: [TR(as, "C'est le prix en " + T(s) + " " + C[1] + " ; retire " + T(bs) + "."), TR(bs, "C'est b · s ; k = a · s − b · s."), TR(-k, "Vérifie le signe : le second tarif par unité est plus bas, k est positif.")] }); },
+            traps: [TR(as, "C'est le prix en " + T(s) + " " + C[1] + " ; retire " + T(bs) + "."), TR(bs, "C'est \\(b \\cdot s\\) ; \\(k = a \\cdot s - b \\cdot s\\)."), TR(-k, "Vérifie le signe : le second tarif par unité est plus bas, k est positif.")] }); },
     ],
     3: [
       () => { const x1 = nz(-3, 1), dd = pk([1, 2, 3]), x2 = x1 + dd, u = ri(-3, 3), a = pk([-3, -2, 2, 3]), y1 = x1 * x1 + u, v = y1 + a * dd, b = v - a * x2;
@@ -1376,7 +1376,7 @@
           "a) zéros " + M(p) + " et " + M(q) + " : f n'est pas dérivable en " + M(q) + " ; b) sur [" + p + " ; " + q + "], " + M("f'(x) = -2x" + (p + q ? (p + q < 0 ? " - " + -(p + q) : " + " + (p + q)) : "")) + ", pente en " + M(q) + " : " + M(-(q - p)) + " (à droite : " + M(q - p) + ") ; c) " + M("f(" + p + ") = f(" + q + ") = 0") + " et " + M("-2c" + (p + q ? (p + q < 0 ? " - " + -(p + q) : " + " + (p + q)) : "") + " = 0") /* 27.11 : p + q nul ou négatif (« −2x + 0 », « + −2 ») */ + " : " + M("c = " + (p + q) / 2) + "."), { ctx: cx }); }
       if (cx === "abs-somme") { let p, q; do { p = ri(-5, 2); q = ri(-1, 6); } while (q - p < 2 || p === 0 || q === 0);
         return Object.assign(P("Soit " + M("f(x) = |" + xm(p) + "| + |" + xm(q) + "|") + " sur " + M("\\mathbb{R}") + ".", [["a) Plus grande abscisse où f n'est pas dérivable", q], ["b) Pente de la demi-tangente à droite en ce point", 2], ["c) Valeur minimale de f", q - p]],
-          ["Chaque valeur absolue crée un point anguleux là où elle s'annule.", "Entre " + p + " et " + q + ", f(x) = (x − " + (p < 0 ? "(" + p + ")" : p) + ") + (" + q + " − x) est constante."],
+          ["Chaque valeur absolue crée un point anguleux là où elle s'annule.", "Entre " + p + " et " + q + ", \\(f(x) = (x - " + (p < 0 ? "(" + p + ")" : p) + ") + (" + q + " - x)\\) est constante."],
           "a) " + M(q) + " ; b) à droite de " + M(q) + ", " + M("f(x) = 2x " + (p + q < 0 ? "+ " + -(p + q) : "- " + (p + q))) + " : pente " + M(2) + " (à gauche : 0) ; c) entre " + M(p) + " et " + M(q) + ", " + M("f(x) = " + (q - p)) + " : minimum " + M(q - p) + "."), { ctx: cx }); }
       const b = ri(2, 6), c = b / Math.sqrt(3);
       return Object.assign(P("Soit " + M("f(x) = x^3") + " sur " + M("[0 \\,;\\, " + b + "]") + ". On applique le théorème des accroissements finis.", [["a) Taux d'accroissement de f entre 0 et " + b, b * b], ["b) Nombre c de ]0 ; " + b + "[ tel que f'(c) = ce taux (au centième)", (Math.round(c * 100) / 100), 0.01], ["c) f'(" + b + ")", 3 * b * b]],

@@ -146,7 +146,7 @@
         return QS("Résous " + M(P2(cs) + " " + opT(op) + " 0") + ". Donne l'ensemble des solutions (intervalles).", ivs,
           "Avec " + M("X = x^2") + " : " + M("X^2 - " + (p * p + q * q) + "X + " + p * p * q * q + " = (X - " + p * p + ")(X - " + q * q + ")") + ", donc " + M(P2(cs) + " = (x - " + p + ")(x + " + p + ")(x - " + q + ")(x + " + q + ")") + ". " + M("S = " + ssT(ivs)) + ".",
           { ctx: "bicarree", guide: [GSet("Valeurs de " + M("X = x^2") + " qui annulent " + M("X^2 - " + (p * p + q * q) + "X + " + p * p * q * q) + " ?", [p * p, q * q], p * p + " ; " + q * q + "."), GSet("Zéros en " + M("x") + " ?", rs, rs.join(" ; ") + "."), GSS("Ensemble des solutions ?", ivs, M(ssT(ivs)) + ".")],
-            traps: [TS(sgn((x) => (x - p * p) * (x - q * q), [p * p, q * q], op), "Ce sont les solutions en X = x² : reviens à x (x² = " + p * p + " donne x = ±" + p + ")."),
+            traps: [TS(sgn((x) => (x - p * p) * (x - q * q), [p * p, q * q], op), "Ce sont les solutions en \\(X = x^2\\) : reviens à \\(x\\) \\((x^2 = " + p * p + "\\) donne \\(x = \\pm " + p + ")\\)."),
               TS(sgn(f, rs, NEG[op]), "Tu as pris les intervalles du signe contraire.")] }); },
       /* comparer x³ et k·x² : ne pas diviser par x² */
       () => { const k = nz(-6, 6), op = pk(["<", "<=", ">", ">="]), f = (x) => x * x * (x - k), rs = [0, k].sort((u, v) => u - v), ivs = sgn(f, rs, op);
@@ -289,12 +289,12 @@
       return QN("La fonction " + M("f(x) = " + fac(h) + "^2" + (k ? sg(k) : "")) + " est une bijection de " + M("[" + h + " \\,;\\, +\\infty[") + " vers " + M("[" + k + " \\,;\\, +\\infty[") + ". Calcule " + M("f^{-1}(" + v + ")") + ".", h + m,
         M("f(x) = " + v + " \\iff " + fac(h) + "^2 = " + m * m + " \\iff x = " + h + " \\pm " + m) + " ; seule " + M("x = " + (h + m)) + " est dans " + M("[" + h + " \\,;\\, +\\infty[") + ".",
         { ctx: "parabole-restreinte", guide: [GSet("Solutions de " + M("f(x) = " + v) + " sur " + M("\\mathbb{R}") + " ?", [h - m, h + m], (h - m) + " ; " + (h + m) + "."), GN("Laquelle est dans l'ensemble de départ ?", h + m, M(h + m) + ".")],
-          traps: [TR(h - m, "Cette solution n'est pas dans [" + h + " ; +∞[ : la réciproque prend ses valeurs dans l'ensemble de départ."), TR((h + v) ** 2 + k, "C'est f(" + v + ") ; on demande f⁻¹(" + v + ").")] }); },
+          traps: [TR(h - m, "Cette solution n'est pas dans [" + h + " ; +∞[ : la réciproque prend ses valeurs dans l'ensemble de départ."), TR((h + v) ** 2 + k, "C'est \\(f(" + v + ")\\) ; on demande \\(f^{-1}(" + v + ")\\).")] }); },
     () => { const b = R.int(-3, 4), c = R.int(-4, 5), top = b * b + c, m = R.int(2, 5), v = top - m * m; if (Math.abs(b + m) <= 1) return null; /* 25.11 (robot) : réponse 0 ou ±1 écartée (recip-4-aab) */
       return QN("Soit " + M("f(x) = " + P2([-1, 2 * b, c])) + ". On la restreint à " + M("A = [" + b + " \\,;\\, +\\infty[") + " ; elle est alors une bijection de " + M("A") + " vers " + M("]-\\infty \\,;\\, " + top + "]") + ". Calcule " + M("f^{-1}(" + v + ")") + ".", b + m,
         M("f(x) = -" + facT(b) + "^2" + (top ? sg(top) : "")) + " ; " + M("f(x) = " + v + " \\iff " + facT(b) + "^2 = " + m * m) + ", et " /* 27.11 : b = 0 ou top = 0 sans « (x + 0) » ni « + 0 » */ + M("x \\ge " + b) + " donne " + M("x = " + (b + m)) + ".",
         { ctx: "sommet-restreint", guide: [GN("Ordonnée du sommet (maximum de " + M("f") + ") ?", top, M(top) + "."), GN(M(facT(b) + "^2") + " vaut ?", m * m, M(top + " - (" + v + ") = " + m * m) + "."), GN(M("f^{-1}(" + v + ")") + " ?", b + m, M(b + m) + ".")],
-          traps: [TR(b - m, "Cette solution est hors de A = [" + b + " ; +∞[."), TR(-(v * v) + 2 * b * v + c, "C'est f(" + v + ") ; on demande f⁻¹(" + v + ").")] }); },
+          traps: [TR(b - m, "Cette solution est hors de A = [" + b + " ; +∞[."), TR(-(v * v) + 2 * b * v + c, "C'est \\(f(" + v + ")\\) ; on demande \\(f^{-1}(" + v + ")\\).")] }); },
     () => { const a = pk([2, 3, 4, -2]), bb = R.int(-6, 6), c = nz(-4, 4);
       const ex = "((x" + (c < 0 ? "+" + -c : "-" + c) + ")^2" + (bb ? (bb < 0 ? "+" + -bb : "-" + bb) : "") + ")/(" + a + ")";
       return QX("Soit " + M("f(x) = \\sqrt{" + P2([a, bb]) + "}" + sg(c)) + ", bijection de son domaine vers " + M("[" + c + " \\,;\\, +\\infty[") + ". Donne l'expression de " + M("f^{-1}(x)") + ".", ex,
@@ -322,12 +322,12 @@
       return QSet("Soit " + M("f(x) = \\frac{" + P2([a, b]) + "}{x" + sg(c) + "}") + " et " + M("h(x) = \\frac{" + P2([al, be]) + "}{x" + sg(ga) + "}") + ". Quelles valeurs faut-il exclure du domaine de " + M("h \\circ f") + " ? Sépare-les par « ; » (fractions acceptées).", vals,
         M("f") + " n'est pas définie en " + M(fT(-c)) + " ; " + M("h(f(x))") + " ne l'est pas quand " + M("f(x) = " + fT(-ga)) + " : " + M(P2([a, b]) + " = " + fT(-ga) + "(x" + sg(c) + ") \\iff x = " + fT(x2)) + ".",
         { ctx: "domaine-composee", guide: [GN("Valeur interdite de " + M("f") + " ?", -c, M(fT(-c)) + "."), GN("Pour quel " + M("x") + " a-t-on " + M("f(x) = " + fT(-ga)) + " (valeur interdite de " + M("h") + ") ?", x2, M(fT(x2)) + "."), GSet("Valeurs exclues ?", vals, vals.map((v) => M(fT(v))).join(" ; ") + ".")],
-          traps: [TSt([-c, -ga], "La valeur interdite de h concerne f(x), pas x : il faut résoudre f(x) = " + (-ga) + "."), TSt([-c], "Il faut aussi exclure les x pour lesquels f(x) est la valeur interdite de h."), TSt([-ga], "N'oublie pas la valeur interdite de f elle-même.")] }); },
+          traps: [TSt([-c, -ga], "La valeur interdite de \\(h\\) concerne \\(f(x)\\), pas \\(x\\) : il faut résoudre \\(f(x) = " + (-ga) + "\\)."), TSt([-c], "Il faut aussi exclure les x pour lesquels f(x) est la valeur interdite de h."), TSt([-ga], "N'oublie pas la valeur interdite de f elle-même.")] }); },
     () => { const m = R.int(2, 7), op = pk(["fg", "gf"]); const ivs = op === "fg" ? [[-Infinity, false, -m, true], [m, true, Infinity, false]] : [[0, true, Infinity, false]];
       return QS("Soit " + M("f(x) = \\sqrt{x}") + " et " + M("g(x) = x^2 - " + m * m) + ". Donne le domaine de définition de " + M(op === "fg" ? "f \\circ g" : "g \\circ f") + " (intervalles).", ivs,
         op === "fg" ? M("(f \\circ g)(x) = \\sqrt{x^2 - " + m * m + "}") + " existe si " + M("x^2 \\ge " + m * m) + ", soit " + M("x \\le -" + m) + " ou " + M("x \\ge " + m) + "." : M("(g \\circ f)(x) = (\\sqrt{x})^2 - " + m * m) + " exige d'abord " + M("x \\ge 0") + " (domaine de " + M("f") + ") : " + M("D = [0 \\,;\\, +\\infty[") + ".",
         { ctx: "domaine-racine", guide: [op === "fg" ? GSet("Zéros de " + M("x^2 - " + m * m) + " ?", [-m, m], M("-" + m) + " ; " + M(m) + ".") : GN("On applique d'abord " + M("f(x) = \\sqrt{x}") + " : plus petite valeur de " + M("x") + " permise ?", 0, M("x \\ge 0") + "."), GSS("Domaine ?", ivs, M(ssT(ivs)) + ".")],
-          traps: op === "fg" ? [TS([[m, true, Infinity, false]], "x ≤ −" + m + " convient aussi : x² ≥ " + m * m + "."), TS([[-m, true, m, true]], "La racine exige x² − " + m * m + " ≥ 0 : à l'extérieur de [−" + m + " ; " + m + "]."), TS([[0, true, Infinity, false]], "C'est le domaine de g ∘ f.")]
+          traps: op === "fg" ? [TS([[m, true, Infinity, false]], "\\(x \\le -" + m + "\\) convient aussi : \\(x^2 \\ge " + m * m + "\\)."), TS([[-m, true, m, true]], "La racine exige \\(x^2 - " + m * m + " \\ge 0\\) : à l'extérieur de \\([-" + m + "\\,;\\," + m + "]\\)."), TS([[0, true, Infinity, false]], "C'est le domaine de g ∘ f.")]
             : [TS([[-Infinity, false, Infinity, false]], "g ∘ f se simplifie en x − " + m * m + ", mais √x doit d'abord exister : x ≥ 0."), TS([[m * m, true, Infinity, false]], "On applique f d'abord : seule la condition x ≥ 0 compte.")] }); },
   ];
 
@@ -343,7 +343,7 @@
       return QN("Quelle doit être la valeur de " + M("y") + " pour que " + M("\\vec{a} = \\begin{pmatrix} " + fT(a) + " \\\\ y \\end{pmatrix}") + " soit colinéaire à " + M("\\vec{u} = " + vcT(p, q)) + " ? (fraction acceptée)", y,
         "Colinéaires ⟺ " + M("\\det(\\vec{a}, \\vec{u}) = " + a + " \\cdot " + par(q) + " - y \\cdot " + par(p) + " = 0") + ", donc " + M("y = " + fT(y)) + ".",
         { ctx: "colineaire", guide: [GN("Facteur " + M("k") + " tel que " + M("\\vec{a} = k\\,\\vec{u}") + " (première composante) ?", a / p, M("k = \\frac{" + a + "}{" + p + "} = " + fT(a / p)) + "."), GN(M("y = k \\cdot " + par(q)) + " ?", y, M(fT(y)) + ".")],
-          traps: [TR(p * q / a, "Le facteur est a/p = " + fS(a / p) + " (de u vers a), pas l'inverse."), TR(-a * p / q, "Colinéaires (même direction), pas perpendiculaires.")] }); },
+          traps: [TR(p * q / a, "Le facteur est \\(\\frac{a}{p} = " + fS(a / p) + "\\) (de \\(\\vec{u}\\) vers \\(\\vec{a}\\)), pas l'inverse."), TR(-a * p / q, "Colinéaires (même direction), pas perpendiculaires.")] }); },
     () => { const u = [nz(-5, 5), nz(-5, 5)], v = [nz(-5, 5), nz(-5, 5)], k = pk([2, 3, -2]), l = pk([3, -3, 2, -1]), w = [k * u[0] + l * v[0], k * u[1] + l * v[1]], n = Math.hypot(...w); if (Number.isInteger(n) && R.rand() < 0.5 || !w[0] || !w[1]) return null;
       return QR("Soit " + M("\\vec{u} = " + vcT(...u)) + " et " + M("\\vec{v} = " + vcT(...v)) + ". Calcule " + M("\\|" + (k === 1 ? "" : k) + "\\vec{u}" + (l < 0 ? " - " + (l === -1 ? "" : -l) : " + " + l) + "\\vec{v}\\|") + " (au centième).", n, 0.01,
         M((k) + "\\vec{u}" + (l < 0 ? " - " + (l === -1 ? "" : -l) : " + " + l) + "\\vec{v} = " + vcT(...w)) + ", norme " + M("\\sqrt{" + w[0] ** 2 + " + " + w[1] ** 2 + "} \\approx " + nb(+n.toFixed(2))) + ".",

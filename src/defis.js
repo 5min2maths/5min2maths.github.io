@@ -2661,7 +2661,7 @@ const DEFX = (() => {
           [["a) Abscisses des points où la tangente est parallèle à la droite " + M("y = " + poly([m, 0])) + " (séparées par « ; »)", SET([a1, a2])],
            ["b) Ordonnée à l'origine de la tangente au point d'abscisse " + M(a2), n2], ["c) Plus petite pente possible d'une tangente au graphe de " + M("f"), mn]],
           ["Deux droites parallèles ont la même pente : résous \\(f'(x) = " + m + "\\), avec \\(f'(x) = 3x^2\\) " + (2 * B < 0 ? "− " + -2 * B : "+ " + 2 * B) + "x " + (C < 0 ? "− " + -C : "+ " + C) + ".",
-           "b) Tangente : y = f'(" + a2 + ")(x − " + tT(a2) + ") + f(" + a2 + "), puis \\(x = 0\\). c) \\(f'(x)\\) est un trinôme tourné vers le haut : sa plus petite valeur est à son sommet."],
+           "b) Tangente : \\(y = f'(" + a2 + ")(x - " + tT(a2) + ") + f(" + a2 + ")\\), puis \\(x = 0\\). c) \\(f'(x)\\) est un trinôme tourné vers le haut : sa plus petite valeur est à son sommet."],
           "a) " + M(poly([3, 2 * B, C]) + " = " + m + " \\iff " + poly([3, 2 * B, 3 * a1 * a2]) + " = 0 \\iff 3(" + xm(a1) + ")(" + xm(a2) + ") = 0") + " : " + M("x = " + a1) + " et " + M("x = " + a2) + ". b) " + M("f(" + a2 + ") = " + f(a2)) + ", " + M("y = " + m + "(" + xm(a2) + ")" + sg(f(a2)) + " = " + poly([m, n2])) + " : " + M(n2) + ". c) Sommet de " + M("f'") + " en " + M("x = " + D((a1 + a2) / 2)) + " : " + M("f'(" + D((a1 + a2) / 2) + ") = " + D(mn)) + ".");
       },
     ],
@@ -2739,7 +2739,7 @@ const DEFX = (() => {
         const xM = sgn > 0 ? a1 : a2, xm_ = sgn > 0 ? a2 : a1, vM = f(xM), vm = f(xm_);
         return P("Soit " + M("f(x) = " + poly(cs)) + ".",
           [["a) Abscisse du maximum local", xM], ["b) Valeur du maximum local", vM], ["c) Pour combien de nombres entiers " + M("k") + " l'équation " + M("f(x) = k") + " a-t-elle trois solutions ?", vM - vm - 1]],
-          ["f'(x) = " + pT([3 * cs[0], 2 * cs[1], cs[2]]) + " : factorise, puis tableau de signes de \\(f'\\) et des variations de f.",
+          ["f'(x) = " + pT([3 * cs[0], 2 * cs[1], cs[2]]) + " : factorise, puis tableau de signes de \\(f'\\) et des variations de \\(f\\).",
            "c) Une droite horizontale \\(y = k\\) coupe la courbe trois fois quand k est strictement entre le minimum local et le maximum local."],
           M("f'(x) = " + poly([3 * cs[0], 2 * cs[1], cs[2]]) + " = " + (sgn > 0 ? "" : "-") + "3(" + xm(a1) + ")(" + xm(a2) + ")") + ". a) Maximum local en " + M("x = " + xM) + ". b) " + M("f(" + xM + ") = " + vM) + ". c) Minimum local " + M("f(" + xm_ + ") = " + vm) + " : trois solutions pour " + M(vm + " < k < " + vM) + ", soit " + M(vM - vm - 1) + " entiers.");
       },
@@ -3413,7 +3413,7 @@ const DEFX = (() => {
           [["a) Niveau sonore de " + M(N) + " machines (dB, au dixième)", LN, 0.1], ["b) Nombre minimal de machines pour atteindre " + M(L1 + dl) + " dB", Nreq],
            ["c) Un son de " + M(L1 + 10 * j) + " dB est combien de fois plus intense qu'une machine ?", 10 ** j]],
           ["N machines : intensité \\(N \\cdot I\\), donc \\(L = 10\\log(N \\cdot I \\div I_0) = " + L1 + " + 10\\log N\\).",
-           "b) " + L1 + " + 10 log N ≥ " + (L1 + dl) + " ⇔ log N ≥ " + T(dl / 10) + " ⇔ \\(N ≥ 10^{" + D(dl / 10) + "}\\) ; prends l'entier supérieur. c) +10 dB = intensité × 10."],
+           "b) \\(" + L1 + " + 10\\log N \\ge " + (L1 + dl) + " \\iff \\log N \\ge " + D(dl / 10) + " \\iff N \\ge 10^{" + D(dl / 10) + "}\\) ; prends l'entier supérieur. c) +10 dB = intensité × 10."],
           "a) " + M(L1 + " + 10\\log " + N + " \\approx " + D(r1(LN))) + " dB. b) " + M("N \\geq 10^{" + D(dl / 10) + "} \\approx " + D(r2c(10 ** (dl / 10)))) + " : " + M(Nreq) + " machines. c) " + M("10\\log k = " + 10 * j + " \\iff k = 10^{" + j + "} = " + nb(10 ** j)) + ".");
       },
       () => { /* pH : définition, dilution, comparaison */
@@ -3486,7 +3486,7 @@ const DEFX = (() => {
         const dg = k * r, A = k * k * p * q;
         return Object.assign(P("Un écran rectangulaire a une diagonale de " + M(dg) + " cm et une aire de " + M(nb(A)) + " cm². On note " + M("x") + " un de ses côtés (en cm).",
           [["a) En posant " + M("X = x^2") + ", solutions de l'équation en " + M("X") + " (séparées par « ; »)", SET([(k * p) ** 2, (k * q) ** 2])], ["b) Longueur (le plus grand côté, cm)", k * q], ["c) Périmètre de l'écran (cm)", 2 * k * (p + q)]],
-          ["L'autre côté vaut " + nbT(A) + " ÷ x. Pythagore : x² + (" + nbT(A) + " ÷ x)² = " + dg + "². Multiplie par \\(x^2\\).",
+          ["L'autre côté vaut \\(" + D(A) + " \\div x\\). Pythagore : \\(x^2 + (" + D(A) + " \\div x)^2 = " + dg + "^2\\). Multiplie par \\(x^2\\).",
            "x⁴ − " + nbT(dg * dg) + "x² + " + nbT(A * A) + " = 0 : équation bicarrée. Avec \\(X = x^2\\), trouve X, puis \\(x = \\sqrt{X}\\) \\((x > 0)\\) : les deux valeurs sont les deux côtés."],
           M("x^4 - " + nb(dg * dg) + "x^2 + " + nb(A * A) + " = 0") + ", a) " + M("X^2 - " + nb(dg * dg) + "X + " + nb(A * A) + " = 0") + " : " + M("X = " + nb((k * p) ** 2)) + " ou " + M("X = " + nb((k * q) ** 2)) + ". b) " + M("x = " + k * p) + " ou " + M(k * q) + " : les côtés mesurent " + M(k * p) + " et " + M(k * q) + " cm. c) " + M("2(" + k * p + " + " + k * q + ") = " + 2 * k * (p + q)) + " cm."), { ctx: "ecran" });
       },
@@ -3539,7 +3539,7 @@ const DEFX = (() => {
         const ivs = outside ? [[-Infinity, false, lo, lo === z], [hi, hi === z, Infinity, false]] : [[lo, lo === z, hi, hi === z]];
         return P("On résout " + M("\\frac{" + poly([a, b]) + "}{" + xm(p) + "} " + (pos ? "\\geq " : "\\leq ") + k) + ".",
           [["a) Valeur interdite", p], ["b) En ramenant tout d'un côté : " + M("\\frac{" + "\\ldots" + "}{" + xm(p) + "} " + (pos ? "\\geq" : "\\leq") + " 0") + ". Zéro du nouveau numérateur", z], ["c) Ensemble des solutions (intervalles)", SOLS(ivs)]],
-          ["Ne multiplie pas par (" + xmT(p) + ") : son signe change ! Soustrais " + k + " et mets au même dénominateur.",
+          ["Ne multiplie pas par \\((" + xmT(p) + ")\\) : son signe change ! Soustrais " + k + " et mets au même dénominateur.",
            "Numérateur : " + pT([a, b]) + " − " + k + "(" + xmT(p) + "). Puis tableau de signes du quotient ; la valeur interdite est toujours exclue."],
           M("\\frac{" + poly([a, b]) + " - " + k + "(" + xm(p) + ")}{" + xm(p) + "} = \\frac{" + poly([al, -al * z]) + "}{" + xm(p) + "} " + (pos ? "\\geq" : "\\leq") + " 0") + ". a) " + M(p) + ". b) " + M(z) + ". c) " + M("S = " + SolSet.show(ivs, true)) + ".");
       },
@@ -3873,7 +3873,7 @@ const DEFX = (() => {
       const P1 = 2 * Math.PI * Math.sqrt(L1 / 9.81), L2 = 9.81 * (T2 / (2 * Math.PI)) ** 2, Lr = 9.81 * ((P1 - dT) / (2 * Math.PI)) ** 2;
       return CXP("pendule", P("Pour un pendule simple de longueur " + M("L") + " (m), la durée d'une oscillation vaut " + M("T = 2\\pi\\sqrt{\\frac{L}{9{,}81}}") + " (s). Un horloger règle le balancier d'une horloge.",
         [["a) Durée d'une oscillation pour " + M("L = " + D(L1)) + " m (s, au centième)", r2c(P1), 0.01], ["b) Longueur pour une oscillation de " + M(D(T2)) + " s (m, au centième)", r2c(L2), 0.01], ["c) De combien de cm faut-il raccourcir un pendule de " + M(D(L1)) + " m pour que " + M("T") + " diminue de 0,1 s ? (cm, au dixième)", r1((L1 - Lr) * 100), 0.1]],
-        ["b) Isole la racine (divise par \\(2\\pi\\)), puis élève au carré : \\(L = 9{,}81 \\cdot (T \\div 2\\pi)^2\\).", "c) Calcule la longueur qui donne T − 0,1 s (valeur de T non arrondie), puis la différence en cm."],
+        ["b) Isole la racine (divise par \\(2\\pi\\)), puis élève au carré : \\(L = 9{,}81 \\cdot (T \\div 2\\pi)^2\\).", "c) Calcule la longueur qui donne \\(T - 0{,}1\\) s (valeur de \\(T\\) non arrondie), puis la différence en cm."],
         "a) " + M("2\\pi\\sqrt{\\frac{" + D(L1) + "}{9{,}81}} \\approx " + D(r2c(P1))) + " s. b) " + M("L = 9{,}81 \\cdot \\left(\\frac{" + D(T2) + "}{2\\pi}\\right)^2 \\approx " + D(r2c(L2))) + " m. c) " + M("9{,}81 \\cdot \\left(\\frac{T - 0{,}1}{2\\pi}\\right)^2 \\approx " + D(+Lr.toFixed(4))) + " m : " + M("\\approx " + D(r1((L1 - Lr) * 100))) + " cm."));
     });
   /* RFIX sur toutes les formes (anciennes et nouvelles) des notions traitées par agent defisch3 */

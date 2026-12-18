@@ -5259,7 +5259,7 @@ function frDefis(G) {
       [GR("Rayon au carré ?", r * r, M(r * r) + ".")], [TR(r, "L'équation fait intervenir \\(r^2\\), pas r."), TR(2 * r, "\\(r^2 = r \\times r\\), pas \\(2r\\).")]); };
   const cPasse = (lv) => () => { const p = ab(); if (!p) return null; const [a, b] = p, dx = R.nz(-6, 6), dy = R.nz(-6, 6), k = dx * dx + dy * dy, mx = a + dx, my = b + dy;
     return V("Le cercle de centre " + M("\\Omega(" + a + " \\,;\\, " + b + ")") + " passe par " + M("A(" + mx + " \\,;\\, " + my + ")") + ". Son équation est " + M(bx(a, "x") + "^2 + " + bx(b, "y") + "^2 = k") + ". Que vaut " + M("k") + " ?", k, M("k = \\Omega A^2 = (" + mx + " - " + NP(a) + ")^2 + (" + my + " - " + NP(b) + ")^2 = " + dx * dx + " + " + dy * dy + " = " + k) + ".", "cercle-passe",
-      [GR(M("x_A - x_Ω") + " ?", dx, M(dx) + "."), GR(M("y_A - y_Ω") + " ?", dy, M(dy) + "."), GR("k = ΩA² ?", k, M(k) + ".")], [TR(Math.abs(dx) + Math.abs(dy), "On additionne les CARRÉS des écarts."), TR(Math.sqrt(k), "k est le carré du rayon.")]); };
+      [GR(M("x_A - x_Ω") + " ?", dx, M(dx) + "."), GR(M("y_A - y_Ω") + " ?", dy, M(dy) + "."), GR(M("k = \\Omega A^2") + " ?", k, M(k) + ".")], [TR(Math.abs(dx) + Math.abs(dy), "On additionne les CARRÉS des écarts."), TR(Math.sqrt(k), "k est le carré du rayon.")]); };
   const cDevR = () => { const p = ab(); if (!p) return null; const [a, b] = p, r = ri(2, 7), c = a * a + b * b - r * r; if (!c) return null;
     return V("Montre que l'équation " + M(cDev(a, b, c)) + " est celle d'un cercle, puis donne son rayon.", r, "On complète les carrés : " + M("(x " + (a > 0 ? "- " + a : "+ " + -a) + ")^2 - " + a * a + " + (y " + (b > 0 ? "- " + b : "+ " + -b) + ")^2 - " + b * b + sg(c) + " = 0") + ", soit " + M(cRed(a, b, r * r)) + " : rayon " + M(r) + ".", "cercle-dev",
       [GR("Abscisse du centre (moitié du coefficient de x, changé de signe) ?", a, M(a) + "."), GR("Ordonnée du centre ?", b, M(b) + "."), GR("r² = a² + b² − c ?", r * r, M(a * a + " + " + b * b + " - " + NP(c) + " = " + r * r) + ".")], [TR(r * r, "On demande le rayon, pas son carré.")]); };
@@ -5268,7 +5268,7 @@ function frDefis(G) {
       [GR("Abscisse du centre ?", a, M(a) + ".")], [{ spec: { kind: "pair", values: [-2 * a, -2 * b] }, m: "Le coefficient de x vaut −2a : divise par −2." }, { spec: { kind: "pair", values: [-a, -b] }, m: "Attention au signe : x² − 2ax = (x − a)² − a²." }]); };
   const cDiam = () => { const x1 = ri(-6, 4), y1 = ri(-6, 4), dx = 2 * R.nz(-4, 4), dy = 2 * R.nz(-4, 4), x2 = x1 + dx, y2 = y1 + dy, k = (dx * dx + dy * dy) / 4, a = x1 + dx / 2, b = y1 + dy / 2; if (!a || !b) return null;
     return V("Le cercle de diamètre " + M("[AB]") + ", avec " + M("A(" + x1 + " \\,;\\, " + y1 + ")") + " et " + M("B(" + x2 + " \\,;\\, " + y2 + ")") + ", a pour équation " + M(bx(a, "x") + "^2 + " + bx(b, "y") + "^2 = k") + ". Que vaut " + M("k") + " ?", k, "Le centre est le milieu " + M("\\Omega(" + a + " \\,;\\, " + b + ")") + " de " + M("[AB]") + " et " + M("r^2 = \\left(\\frac{AB}{2}\\right)^2 = \\frac{" + (dx * dx + dy * dy) + "}{4} = " + k) + ".", "cercle-diametre",
-      [GR("AB² ?", dx * dx + dy * dy, M(dx * dx + " + " + dy * dy + " = " + (dx * dx + dy * dy)) + "."), GR("r² = AB²/4 ?", k, M(k) + ".")], [TR(dx * dx + dy * dy, "\\(AB\\) est le diamètre : le rayon est \\(\\frac{AB}{2}\\), donc \\(r^2 = \\frac{AB^2}{4}\\)."), TR((dx * dx + dy * dy) / 2, "\\(r^2 = \\left(\\frac{AB}{2}\\right)^2 = \\frac{AB^2}{4}\\).")]); };
+      [GR(M("AB^2") + " ?", dx * dx + dy * dy, M(dx * dx + " + " + dy * dy + " = " + (dx * dx + dy * dy)) + "."), GR(M("r^2 = \\frac{AB^2}{4}") + " ?", k, M(k) + ".")], [TR(dx * dx + dy * dy, "\\(AB\\) est le diamètre : le rayon est \\(\\frac{AB}{2}\\), donc \\(r^2 = \\frac{AB^2}{4}\\)."), TR((dx * dx + dy * dy) / 2, "\\(r^2 = \\left(\\frac{AB}{2}\\right)^2 = \\frac{AB^2}{4}\\).")]); };
   const TRIP = [[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]];
   const cInter = (lv) => () => { const [b0, d, r] = pk(TRIP), a = R.nz(-5, 5), b = pk([b0, -b0]), yk = lv === 3 ? R.nz(-3, 3) : 0, B = b + yk; /* droite y = yk ; écart vertical b */
     const xs = [a - d, a + d];
@@ -5281,7 +5281,7 @@ function frDefis(G) {
   const cPos = () => { const p = ab(); if (!p) return null; const [a, b] = p, r = ri(3, 7), dx = R.nz(-6, 6), dy = R.nz(-6, 6), d2 = dx * dx + dy * dy, R2 = r * r; if (Math.abs(d2 - R2) > 12) return null;
     return choose("Le point " + M("M(" + (a + dx) + " \\,;\\, " + (b + dy) + ")") + " est-il à l'intérieur, sur ou à l'extérieur du cercle " + M(cRed(a, b, R2)) + " ?", [["à l'intérieur", d2 < R2, "Compare \\(\\Omega M^2\\) et \\(r^2\\)."], ["sur le cercle", d2 === R2, "ΩM² n'est pas égal à \\(r^2\\)."], ["à l'extérieur", d2 > R2, "Compare \\(\\Omega M^2\\) et \\(r^2\\)."]],
       M("\\Omega M^2 = " + NP(dx) + "^2 + " + NP(dy) + "^2 = " + d2) + (d2 < R2 ? " < " : d2 === R2 ? " = " : " > ") + M(R2) + " : " + (d2 < R2 ? "à l'intérieur" : d2 === R2 ? "sur le cercle" : "à l'extérieur") + ".", "cercle-position",
-      [GR("ΩM² ?", d2, M(d2) + ".")]); };
+      [GR(M("\\Omega M^2") + " ?", d2, M(d2) + ".")]); };
   own("cercle", { 1: [cRayon, cCentre, cEq, cPasse(1), cDiam, cPos],
     2: [cDevR, cDevC, cPasse(2), cDiam, cPos],
     3: [cInter(2), cInter(3), cNature, cDevR, cPos, cDiam] },

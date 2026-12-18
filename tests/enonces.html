@@ -1341,11 +1341,15 @@ Lot.section("maths_texte", { html: `<pre id="out">en cours</pre>` }, function ()
    lettres, calcul littéral en clair ; tolérés : figures, touches, unités, dates, échelles, ÷ entre nombres).
    Tirages réels, niveaux 1–4, graines 1–3, par classe. Classes NETTOYÉES (NETTES) : ÉCHEC si un cas apparaît hors des
    exceptions justifiées (EXC_BM) ; autres classes : compte affiché, sans échec. Rapport : tools/archive/contenu_belles_maths_17-12.md.
+   18.12 (phase 2) : France 6e → 2nde nettes ; FR 1re–Tle, 3e–4e C et MP comptées (reste : chaînes concaténées de générateurs),
+   rapport tools/archive/contenu_belles_maths2_18-12.md. Code Python (<pre>/<code>) et produits d'unités (g × cm³) tolérés.
    Clé d'un cas : notion|niveau|forme|champ|type. Une seule classe : enonces.html#section=maths_texte&c=11e */
 const PROF = [["9e", { system: "CH", grade: 9, track: "college" }], ["10e", { system: "CH", grade: 10, track: "college" }], ["11e", { system: "CH", grade: 11, track: "college" }],
   ["1re C", { system: "CH", grade: 12, track: "college" }], ["2e C", { system: "CH", grade: 13, track: "college" }],
   ["FR 6e", { system: "FR", grade: 6 }], ["FR 5e", { system: "FR", grade: 7 }], ["FR 4e", { system: "FR", grade: 8 }], ["FR 3e", { system: "FR", grade: 9 }],
-  ["FR 2nde", { system: "FR", grade: 10 }], ["FR 1re", { system: "FR", grade: 11 }], ["FR Tle", { system: "FR", grade: 12 }]];
+  ["FR 2nde", { system: "FR", grade: 10 }], ["FR 1re", { system: "FR", grade: 11 }], ["FR Tle", { system: "FR", grade: 12 }],
+  ["3e C", { system: "CH", grade: 14, track: "college" }], ["4e C", { system: "CH", grade: 15, track: "college" }], /* 18.12 (phase 2) : 3e–4e C et MP comptés */
+  ["MP 1", { system: "CH", grade: 12, track: "mp" }], ["MP 2", { system: "CH", grade: 13, track: "mp" }], ["MP 3", { system: "CH", grade: 14, track: "mp" }], ["MP 4", { system: "CH", grade: 15, track: "mp" }]];
 const NETTES = new Set(["9e", "10e", "11e", "1re C", "2e C", "FR 6e", "FR 5e", "FR 4e", "FR 3e", "FR 2nde"]); /* 18.12 (phase 2) : France 6e → 2nde nettoyée */
 const EXC_BM = { /* clé → raison (écriture simple voulue) */
   "scicalc|N4|sang|énoncé|puissance ^": "touche du clavier : « tape la puissance de 10, ex. « 10^3 » » montre ce qu'il faut taper",

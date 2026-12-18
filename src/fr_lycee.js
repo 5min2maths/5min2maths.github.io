@@ -787,7 +787,7 @@
         ["Loi \\(-2 ; 1 ; 5\\) avec \\(0{,}5 ; 0{,}3 ; 0{,}2\\) : \\(E(X) = -1 + 0{,}3 + 1 = 0{,}3\\)."],
         "Dans un jeu, le gain net retire la mise de chaque gain, même quand on gagne."] },
     { id: "suitelim", theme: "fa", label: "Limites de suites", ex: "\\lim q^n = 0 \\text{ si } -1 < q < 1", FR: [12, 0], g: SL,
-      hint: "\\(q^n \\to 0\\) si \\(-1 < q < 1\\) ; \\(\\frac{k}{n} \\to 0\\). Quotient de polynômes en n : termes de plus haut degré. Suite u(n+1) = a \\(u(n) + b\\) qui converge : ℓ = a ℓ + b.",
+      hint: "\\(q^n \\to 0\\) si \\(-1 < q < 1\\) ; \\(\\frac{k}{n} \\to 0\\). Quotient de polynômes en \\(n\\) : termes de plus haut degré. Suite \\(u(n+1) = a\\,u(n) + b\\) qui converge : \\(\\ell = a\\ell + b\\).",
       comps: ["Suites géométriques, quotients en n", "Point fixe, somme géométrique, quotients de degré 2", "Suite auxiliaire, seuil, croissances comparées"],
       lesson: ["Limites de suites", "Une suite converge vers \\(\\ell\\) si ses termes finissent par être aussi proches de \\(\\ell\\) qu'on veut.",
         /* 13.12 (commentaire de l'enseignant, lecon-suitelim : « le retenir est pas bon ici, attention aux sauts de lignes, mettre des
